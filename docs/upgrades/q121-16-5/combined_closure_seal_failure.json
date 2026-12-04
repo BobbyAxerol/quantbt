@@ -1,0 +1,33 @@
+{
+  "schema": "quantbt.q121165.combined_closure_seal_failure.v1",
+  "status": "FAIL_RETAINED_PRE_ENTRY_METADATA_ROSTER",
+  "baseline": "e53f006",
+  "error": "CLOSURE_UNREVIEWED_SOURCE_CHANGE: docs/upgrades/q121-16-5/COMBINED_SOURCE_REGISTRATION.md",
+  "seal_seconds": 0.220154440,
+  "failed_readonly_diagnostic_seconds": 0.047507257,
+  "readonly_diagnosis_seconds": 0.113544450,
+  "prior_source_upper_seconds": 586.694416059938,
+  "metadata_custody_upper_allowance_seconds": 30,
+  "current_source_upper_seconds": 617.075622206938,
+  "execution_upper_seconds_unchanged": 577.6772434144054,
+  "source_cap_seconds": 900,
+  "work_budget_seconds_not_reset": 180,
+  "remaining_gate_budget_seconds": 149,
+  "old_pins": 1249,
+  "unchanged_pins": 1244,
+  "approved_source_successors": 5,
+  "unreviewed_changes": [],
+  "old_metadata_missing_from_new_roster": {
+    "docs/upgrades/q121-16-5/COMBINED_SOURCE_REGISTRATION.md": "dfeb1180c08cc72b0440d8396f2638600de045631b7ffb98dc43cc6c8f723ab4",
+    "docs/upgrades/q121-16-5/G_REQUEST_ORACLE_ADMISSION.md": "f8c69f65768c2427dfa8f94cd145d11cf8e11d096e2ccf15686c9ca4a68b6bbc",
+    "docs/upgrades/q121-16-5/g_request_design_result.json": "1a5df51624aad1117e8d9b4307ecdab18efd217d23245fe26e015f34a3509ce0",
+    "docs/upgrades/q121-16-5/g_request_designs.json": "9e113b6abb4040e7a734ee59463880087dc8d8ff324a40e763ee124e57a2bd10"
+  },
+  "entry_exists": false,
+  "scratch_exists": false,
+  "tests": "NOT_RUN",
+  "architecture": "NOT_RUN",
+  "native_or_financial_calls": 0,
+  "owner_recovery": "APPROVED_ROSTER_ONLY_THEN_GATES_AFTER_SEAL_PASS",
+  "phase_16_6": "NOT_STARTED"
+}

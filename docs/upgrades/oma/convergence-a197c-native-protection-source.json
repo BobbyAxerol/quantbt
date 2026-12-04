@@ -1,0 +1,197 @@
+{
+  "base_commit": "0b8639203f8d2c762891b58e19ffbd588e448dbb",
+  "base_tree": "84e067070003ddb7b7f3caec67128e8c406c45c0",
+  "cleanup": {
+    "attempt-197-source": {
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32591872,
+      "observed_free_inodes": 21,
+      "pids": 175,
+      "pinned_files": 5,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    },
+    "attempt-197b-source": {
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32591872,
+      "observed_free_inodes": 21,
+      "pids": 174,
+      "pinned_files": 5,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    },
+    "attempt-197c": {
+      "inventory": [
+        "cache",
+        "tmp"
+      ],
+      "observed_free_bytes": 12288,
+      "observed_free_inodes": 3,
+      "pids": 174,
+      "pinned_files": 9,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    },
+    "attempt-197c-source": {
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32600064,
+      "observed_free_inodes": 21,
+      "pids": 174,
+      "pinned_files": 5,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    }
+  },
+  "cor12_selectors": [
+    "test_cor12_checkpoint_restores_pending_publication_with_exact_ledger[179999999999-0-SEALED_BATCH_FEEDBACK]",
+    "test_cor12_checkpoint_restores_pending_publication_with_exact_ledger[179999999999-0-SEQUENTIAL_FEEDBACK]",
+    "test_cor12_checkpoint_restores_pending_publication_with_exact_ledger[180000000019-3-SEALED_BATCH_FEEDBACK]",
+    "test_cor12_checkpoint_restores_pending_publication_with_exact_ledger[180000000019-3-SEQUENTIAL_FEEDBACK]",
+    "test_cor12_modeled_partial_profit_and_residual_stop_use_received_balance[OHLC-expected0-cursors0-balances_after0-SEALED_BATCH_FEEDBACK]",
+    "test_cor12_modeled_partial_profit_and_residual_stop_use_received_balance[OHLC-expected0-cursors0-balances_after0-SEQUENTIAL_FEEDBACK]",
+    "test_cor12_modeled_partial_profit_and_residual_stop_use_received_balance[OLHC-expected1-cursors1-balances_after1-SEALED_BATCH_FEEDBACK]",
+    "test_cor12_modeled_partial_profit_and_residual_stop_use_received_balance[OLHC-expected1-cursors1-balances_after1-SEQUENTIAL_FEEDBACK]",
+    "test_cor12_private_stop_cannot_change_synchronous_submission_capacity[3-SEALED_BATCH_FEEDBACK]",
+    "test_cor12_private_stop_cannot_change_synchronous_submission_capacity[3-SEQUENTIAL_FEEDBACK]",
+    "test_cor12_private_stop_cannot_change_synchronous_submission_capacity[9-SEALED_BATCH_FEEDBACK]",
+    "test_cor12_private_stop_cannot_change_synchronous_submission_capacity[9-SEQUENTIAL_FEEDBACK]"
+  ],
+  "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+  "elf_sha256": "65c7bc9274e8f9cb7024af275b0c8e2a1d443d81d68c3ac56e8d6e6e7d141186",
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-197-cleanup.py": "a61301b6a3a35a5ffa795569fdcad950e7694dd3b7a4a1d5dedd27780f3d8937",
+    ".maturin/convergence-acceptance/attempt-197-prelaunch.log": "a9be6d1acf0ebb4fe069a7a46856545ee32dbdde51dd60238b48ec677ffcd20f",
+    ".maturin/convergence-acceptance/attempt-197-source-runner.py": "9af21bad8f4624b604312762a56e813c491e71887a7543dcfddc4e7267d18f5a",
+    ".maturin/convergence-acceptance/attempt-197-source/cleanup.json": "e119e84919d9f3c833aced40d856edb93af6bb24c83fdbf0433d54940f10e8f7",
+    ".maturin/convergence-acceptance/attempt-197-source/entry.json": "c689667cab47353970f13a0ac7b4ca86a540552481f5fcbf62d5b9c8004d5485",
+    ".maturin/convergence-acceptance/attempt-197-source/install.log": "0837166e0667d95a253b76ff75cc42b17d095df9b1e23a61e3334a33b7980ef0",
+    ".maturin/convergence-acceptance/attempt-197-source/pytest.log": "3af6ce9088113e88746b6d9e68e356efd51e0f12244cebff3bfa8a7db8dac489",
+    ".maturin/convergence-acceptance/attempt-197-source/pytest.time": "e2403981e15b14456f6b52cc2290a2f59e630077b30e9bff9b8f4b3353c37b25",
+    ".maturin/convergence-acceptance/attempt-197-source/pytest.xml": "6e10f79c1303b2984d1e374942ba588337d7f04c8df6292a0c18b4579cd26cba",
+    ".maturin/convergence-acceptance/attempt-197b-source-runner.py": "33c1ae5991014d5f4ed30557555fb46dceb4e59950e245f73f860b1b44ecbb81",
+    ".maturin/convergence-acceptance/attempt-197b-source/cleanup.json": "9271dfec6685b65a90ea20db448bc4baeeb9d69681f36730c569b756e666e7d8",
+    ".maturin/convergence-acceptance/attempt-197b-source/entry.json": "618107ce990bcaa2af8c4b92d8ba53435c901ce91869fa152e8babeacf92b5f2",
+    ".maturin/convergence-acceptance/attempt-197b-source/install.log": "3eafb8744fcae70198f83891a1ea3549a1554e45f3600d23150846cb95d75405",
+    ".maturin/convergence-acceptance/attempt-197b-source/pytest.log": "b769e90998b5164de3e4ef9dc7c96fc9efae448060232294c3ba2bdd778cbc80",
+    ".maturin/convergence-acceptance/attempt-197b-source/pytest.time": "420507967d569d001953247ab10225dc163f5fd80cc3d8cb1073161f45e20458",
+    ".maturin/convergence-acceptance/attempt-197b-source/pytest.xml": "4c5cbc72220ed8e842254cea6d14e4fd603392cbacd73308068444a0e92e30ab",
+    ".maturin/convergence-acceptance/attempt-197c-cleanup.py": "66f895a7d8171e53c0cb9f4d71c0e475193df3b0db59b0dd3cfb73094d2e24c3",
+    ".maturin/convergence-acceptance/attempt-197c-runner.py": "5d9e81995bbb1d7e4ad93ed23e1549ca20cfbecb0e16c7d72106bda5f9a57963",
+    ".maturin/convergence-acceptance/attempt-197c-source-runner.py": "f69eb0a854d996327f3fd3c00f070917d4152bb55e7746e620b2caec1584cb9e",
+    ".maturin/convergence-acceptance/attempt-197c-source/cleanup.json": "a9a7ce93b4ee32bb83dafb7bc91d9079c51323622770a1413e9839ed962fba15",
+    ".maturin/convergence-acceptance/attempt-197c-source/entry.json": "1ced58ca25931ddf1904f35c1fa222e50b0dc72181458d6fd1faa6bf5a4bcb79",
+    ".maturin/convergence-acceptance/attempt-197c-source/install.log": "66fa128432e19a4e8de1f66c33d4b87eb4017b9464d8ebf20dd392e09f776f23",
+    ".maturin/convergence-acceptance/attempt-197c-source/pytest.log": "8337f6cd2b28f4e65854d052f776b8d4b74d0d6f7662d904a67eacaeaade51b9",
+    ".maturin/convergence-acceptance/attempt-197c-source/pytest.time": "91e1554a832dc1090d5db510b8cde89ece43a5f1d58aefaa7dff6d23b42ad84a",
+    ".maturin/convergence-acceptance/attempt-197c-source/pytest.xml": "b08fa8b6a071259a824b1405ea11fb56c9c1e07fe97af3cfbad9f9772e8e9c18",
+    ".maturin/convergence-acceptance/attempt-197c/cleanup.json": "53154fefbe1f9c12c862fdc1df633d165dbe68961bdd38b9e70d5617108b29c0",
+    ".maturin/convergence-acceptance/attempt-197c/entry.json": "0055fe2e96dd91dc9239ef26835a86c83ac272cd71f4e739bef9ed585ab86f8b",
+    ".maturin/convergence-acceptance/attempt-197c/native.json": "f65e70883145407de282084d7c08314ac5c33147b5a3687adca8d3df1f4534bd",
+    ".maturin/convergence-acceptance/attempt-197c/native.log": "bae1735dca3c86925b4ea1c9754ff5aa8196edc09f1c9371a78937083377d1b6",
+    ".maturin/convergence-acceptance/attempt-197c/native.time": "bfc72bf0607ca6715e0700965c35a26b1e5860c4bbd59a69e6b54e33bf1543a5",
+    ".maturin/convergence-acceptance/attempt-197c/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "beff14f93e9afd97b7e745517b2072b049a8a7dc42a12dc43a176ab1c24fdc9a",
+    ".maturin/convergence-acceptance/attempt-197c/rust-engine.json": "04c303375ee5b6f51c5cc1a57974728efc7495d21f34446813c862db8036ed6a",
+    ".maturin/convergence-acceptance/attempt-197c/rust-engine.log": "fc8c39bfbc61acba1ba48deb43750537eb033fc86018f74a20ea332d218607be",
+    ".maturin/convergence-acceptance/attempt-197c/rust-engine.time": "37ea03f11a2eabbf803da17e95b9e607c8f7c38a85e3857c513e74882b3638e2",
+    ".maturin/convergence-acceptance/attempt-197c/wheel.json": "d559dce6776f52fcbd365ab2b5e77dfebe823f1e5dc52fb311db1e45adf20dd2"
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "section": "10.7.4 and COR-12",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "native_wheel": ".maturin/convergence-acceptance/attempt-197c/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+  "native_wheel_sha256": "beff14f93e9afd97b7e745517b2072b049a8a7dc42a12dc43a176ab1c24fdc9a",
+  "oracle": {
+    "OHLC_fills": [
+      [
+        1,
+        95,
+        10
+      ],
+      [
+        -1,
+        106,
+        4
+      ],
+      [
+        -1,
+        91,
+        6
+      ]
+    ],
+    "OLHC_fills": [
+      [
+        1,
+        95,
+        10
+      ],
+      [
+        -1,
+        91,
+        10
+      ]
+    ],
+    "publication_ns": 180000000020,
+    "restore_fills_before": [
+      0,
+      3
+    ],
+    "restore_fills_held": [
+      3,
+      0
+    ],
+    "sealed_known_base": [
+      0
+    ],
+    "sequential_known_base": [
+      10,
+      6,
+      0
+    ]
+  },
+  "plan_pre_result_sha256": "8e95aab0f5322d93cfe4976126afd83611b8e114e66f859ac029e44491d27db8",
+  "prior_nonpass": {
+    "exposure": "A196D exposed private protection order capacity in synchronous submit.",
+    "failed_selectors": [
+      "test_cor12_private_stop_cannot_change_synchronous_submission_capacity[3-SEQUENTIAL_FEEDBACK]",
+      "test_cor12_private_stop_cannot_change_synchronous_submission_capacity[3-SEALED_BATCH_FEEDBACK]"
+    ],
+    "passed": 6
+  },
+  "python_tests": 480,
+  "remaining": [
+    "Two installed core roles and detached literal COR-12 recovery.",
+    "General amend/cancel, risk, liquidation and ambiguity under the full BAR1M guide.",
+    "Held-terminal namespace guard has an unexecuted candidate regression."
+  ],
+  "rust_ignored": 12,
+  "rust_tests": 1066,
+  "schema": "quantbt.convergence.a197c.cor12.source.v1",
+  "status": "PASS_SCOPED_SOURCE_AND_NATIVE",
+  "tested_overlay_sha256": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_suffix.rs": "22fda3b0a2a9cf4883d75501540d4e2902ec2cdf7ca598f2da8f28695824bd71",
+    "tests/q12116/test_oma_bar1m_suffix_protection.py": "a6e7651b5cbccb90767a9d79f5df7168f58561222802c6d556bc6253d183b682"
+  }
+}

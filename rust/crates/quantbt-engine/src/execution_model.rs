@@ -431,13 +431,24 @@ impl BarTouchV1 {
 /// Per-bar synthetic liquidity.  A finite capacity is only enabled when the
 /// declared model explicitly sets a participation cap; otherwise every symbol
 /// has infinite bar liquidity and preserves the legacy full-fill contract.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct LiquidityLedgerV1 {
     capacity: Vec<f64>,
     consumed: Vec<f64>,
 }
 
 impl LiquidityLedgerV1 {
+    pub(crate) fn validate_checkpoint_shape(&self, symbols: usize) -> Result<(), String> {
+        if self.capacity.len() != symbols
+            || self.consumed.len() != symbols
+            || self.capacity.iter().any(|v| v.is_nan() || *v < 0.0)
+            || self.consumed.iter().any(|v| !v.is_finite() || *v < 0.0)
+        {
+            return Err("invalid committed liquidity ledger".to_owned());
+        }
+        Ok(())
+    }
+
     #[must_use]
     pub fn unlimited(n_symbols: usize) -> Self {
         Self {
@@ -508,7 +519,7 @@ impl LiquidityLedgerV1 {
 
 /// Immutable cost parameters for deterministic OHLCV execution.  `spread_bps`
 /// is a full bid/ask spread; half is applied on the selected execution side.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct CostModelV1 {
     pub proportional_slippage: f64,
     pub spread_bps: f64,
@@ -555,7 +566,7 @@ impl CostModelV1 {
 /// Execution model plan resolved before a run.  `BarTouch` is the frozen
 /// legacy-compatible default.  `Cost` adds declared deterministic cost and
 /// participation semantics without changing touch eligibility.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum ExecutionModelPlanV1 {
     BarTouch { proportional_slippage: f64 },
     Cost(CostModelV1),

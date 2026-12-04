@@ -6,6 +6,15 @@ on:
   push:
     branches: [dev, main]
   workflow_dispatch:
+    inputs:
+      expected_commit:
+        description: Full commit SHA approved for certification
+        required: true
+        type: string
+      expected_tree:
+        description: Full tree SHA approved for certification
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -27,6 +36,18 @@ jobs:
           # Qualification verifies the recorded candidate is an ancestor of HEAD.
           fetch-depth: 0
 
+      - name: Verify exact dispatch checkout before setup
+        if: github.event_name == 'workflow_dispatch'
+        uses: ./.github/actions/verify-ci-dispatch-checkout
+        with:
+          expected-commit: ${{ inputs.expected_commit }}
+          expected-tree: ${{ inputs.expected_tree }}
+
+      - name: Verify clean source before setup
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          test -z "$(git status --porcelain --untracked-files=all)"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -41,10 +62,10 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        # The shared suite exercises Optuna, reporting, and plotting APIs.
+        # The shared suite exercises Optuna, reporting, plotting, and APF Parquet.
         # Keep the heavyweight optional Nautilus validation extra out of this
         # matrix; it has its own gate and creates avoidable RSS pressure.
-        run: uv sync --locked --extra optimization --extra reports --extra viz --dev
+        run: uv sync --locked --extra optimization --extra reports --extra viz --dev --group apf-parquet-tests
 
       - name: P3 source, registry, and public API gates
         if: matrix.python-version == '3.12'
@@ -76,12 +97,27 @@ jobs:
       - name: Install and pin workflow-built native for core parity tests
         run: |
           uv pip install --python .venv/bin/python --reinstall --no-deps native-smoke/quantbt_native-*.whl
-          .venv/bin/python -m tools.ci_native_identity --wheel-dir native-smoke --github-env "$GITHUB_ENV" --output .maturin/ci-native-identity.json
+          .venv/bin/python -m tools.ci_native_identity --wheel-dir native-smoke --github-env "$GITHUB_ENV" --output .maturin/ci-native-identity.json --export-u09
 
       - name: Test
         # Only the isolated fake-worker custody suite needs access to PID 1's
         # namespace. Keep its real guard; ordinary/financial tests stay non-root.
-        run: .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests
+        env:
+          # PyArrow is installed for Parquet tests. Its allocator thread must
+          # stay off in test processes that exercise the single-thread fork guard.
+          JE_ARROW_MALLOC_CONF: background_thread:false
+          Q121_CHRONOLOGY_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/owner
+          Q121_CHRONOLOGY_PUBLIC_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/public
+        run: .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests --v3-test-lane current --core-archive-current
+
+      - name: Retain bounded chronology fixture captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q121-chronology-captures-cp${{ matrix.python-version }}-attempt${{ github.run_attempt }}
+          path: .maturin/ci-chronology-captures/
+          include-hidden-files: true
+          if-no-files-found: ignore
 
       - name: Build package
         run: |
@@ -91,7 +127,7 @@ jobs:
       - name: Verify source-to-wheel module parity
         # Check the exact core snapshot immediately after its build, before
         # clean-install smoke. The native wheel is already pinned for tests.
-        run: .venv/bin/python tools/verify_wheels.py --dist dist --skip-install
+        run: .venv/bin/python tools/verify_wheels.py --dist dist --skip-install --bind-artifacts --json-out .maturin/ci-staged-verification.json
 
       - name: Validate distribution metadata
         run: uv run twine check dist/*
@@ -126,3 +162,16 @@ jobs:
 
       - name: Pool Alpha import compatibility smoke
         run: uv run python -c "from quantbt import QuantBTEndpoint; print(QuantBTEndpoint)"
+
+      - name: Retain exact CI gate artifacts
+        if: github.event_name == 'workflow_dispatch'
+        uses: ./.github/actions/retain-ci-gate-evidence
+        with:
+          expected-commit: ${{ inputs.expected_commit }}
+          expected-tree: ${{ inputs.expected_tree }}
+          artifact-name: quantbt-ci-cp${{ matrix.python-version }}-attempt${{ github.run_attempt }}
+          core-dir: dist
+          native-dir: native-smoke
+          staged-verification: .maturin/ci-staged-verification.json
+          native-identity: .maturin/ci-native-identity.json
+          staged-native: separate

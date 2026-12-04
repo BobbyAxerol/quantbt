@@ -1,0 +1,82 @@
+{
+  "actual_work": {
+    "build_or_restore": 0,
+    "current_scratch_paths": [],
+    "decompression_bytes": 0,
+    "deletions": 0,
+    "financial_or_native_calls": 0,
+    "host_pid_cleanup_claim": false,
+    "http_requests": 0,
+    "quantbt_imports": 0,
+    "test_suites": 0
+  },
+  "artifact_status": "EXACT_WHEEL_AND_303_RUST_INPUTS_MATCH; NOT_STAGED_OR_LOADED",
+  "base_commit": "159bf25264da2335676e5117a99b5a39a21fc637",
+  "branch": "feat/v1.2.1-economics-apf",
+  "captured_utc": "2026-11-11T19:06:25.616518+00:00",
+  "cleanup": "METADATA_ONLY_NO_SCRATCH_NO_DELETION",
+  "closed_read_only_reviewer": "01a1cbeb-3306-7332-8460-9ba7f2987bc9",
+  "entry_path": ".maturin/q121-16-5/attempt-001/limited-pilot-preparation-01/entry.json",
+  "entry_sha256": "09722793791f35d0c4c31c60a2724184f04d11d36efd6c4febff2aecdab1c26e",
+  "failed_metadata_command_seconds_retained": 0.031291376,
+  "freshness_locked_proposal": {
+    "global_and_per_price_age_ms": 250,
+    "interval_ms": 500,
+    "modeled_submit_feedback_ms": 1
+  },
+  "future_attempts_proposed": {
+    "algorithm_bundle_tasks": 0,
+    "source_model_runs": 6,
+    "source_probe_slots": 24,
+    "synthetic_controls": 2,
+    "synthetic_slots": 5
+  },
+  "future_lane_and_staging": "ABSENT_REQUIRES_SEPARATE_APPROVAL",
+  "future_limits_not_activated": {
+    "financial_requests": 8,
+    "gated_total_seconds": 2400,
+    "new_retained_bytes": 67108864,
+    "per_account_seconds": 120,
+    "rss_bytes": 2147483648,
+    "scratch_bytes": 268435456,
+    "whole_nonraw_phase_bytes": 100663296
+  },
+  "historical_source_sequence_receive_rules_framing": "UNQUALIFIED_UNCHANGED",
+  "native_bootstrap_proposal": "MODELED_EMPTY_SETUP_WITH_IN_WINDOW_RECONFIRMATION; never inject derived state as fresh",
+  "native_overlay_proposal": "D_next=absolute_size; C_next=min(C, D_next); ordinary snapshots preserve consumption; no recovery reset",
+  "new_metadata_allocated_before_receipt_bytes": 860160,
+  "new_metadata_and_current_pointers": {
+    ".maturin/q121-16-5/attempt-001/limited-pilot-preparation-01/entry.json": "09722793791f35d0c4c31c60a2724184f04d11d36efd6c4febff2aecdab1c26e",
+    ".maturin/q121-16-5/attempt-001/limited-pilot-preparation-01/historical-README.md": "0a8cb8b998794de358cff56eb58059670bb51249641ff34e3ac12e9ce6ae35a7",
+    ".maturin/q121-16-5/attempt-001/limited-pilot-preparation-01/source-span-check-fail.json": "b5f13f69af2a3944399a779e550ea1020bf23218c17d5042e4e6fa9d0c27dae0",
+    "docs/maintenance/Q121_16_5_LIMITED_PILOT_PREPARATION_CLEANUP.md": "c689a09e16f64989a4d9d250f8da1b82b59ba5b952eb210eace02e272dbe2faf",
+    "docs/upgrades/q121-16-5/LIMITED_PILOT_ADMISSION.md": "725df16c5346bbb3470270baea156e433467d3dbf32acf96e0d0b1d30605af7d",
+    "docs/upgrades/q121-16-5/README.md": "565cbf85bc3957131c07c1bb8052540035ecd1940e17682a6eeac0ea9b12f7bf",
+    "docs/upgrades/q121-16-5/limited_pilot_admission.json": "49d72a10871eec5b887224c2e2f2e96fd73e320f9fd76339161aa915fe3bc5c7",
+    "docs/upgrades/q121-16-5/limited_pilot_data_manifest.json": "fa32e47dd5aa7b768ef9b4c45c14998b9b054518d2db1a1699bff3a964ee8e8c",
+    "docs/upgrades/q121-16-5/limited_pilot_source_bindings.json": "8b2df338a4ff47b42a497f577dc37aea185cbae0ccf596bd15f859cde43422a9",
+    "docs/upgrades/q121-16-5/limited_pilot_task_manifest.json": "79f39eb40ae7859c1e5c3d9c3cd7053710cac186aa90a6b49a986b7e802b26fb"
+  },
+  "new_metadata_cap_bytes": 2097152,
+  "next_approval": "IMPLEMENT_DEDICATED_ADAPTER_REQUEST_WRITER_AND_PURE_COLD_GATES_ONLY; native finance still held",
+  "other_metadata_closeout_allowance_seconds": 60,
+  "phase16_6_or_ci_push_release": false,
+  "phase_status": "OPEN",
+  "postwrite_validation_path": ".maturin/q121-16-5/attempt-001/limited-pilot-preparation-01/final-checks.json",
+  "resources_at_exit": {
+    "free_bytes": 12583497728,
+    "free_inodes": 6204607
+  },
+  "schema": "quantbt.q121165.limited_pilot_preparation_receipt.v1",
+  "source_and_prior_members_verified": 4976,
+  "source_span_metadata_failure": {
+    "path": ".maturin/q121-16-5/attempt-001/limited-pilot-preparation-01/source-span-check-fail.json",
+    "sha256": "b5f13f69af2a3944399a779e550ea1020bf23218c17d5042e4e6fa9d0c27dae0",
+    "status": "FAIL_RETAINED_NOT_NATIVE; corrected source spans and reused existing task manifest"
+  },
+  "static_manifest_identity_clock_budget_units_checks": "PASS_METADATA_ONLY",
+  "status": "ADMISSION_PREPARED_ONLY_ADAPTER_AND_EXECUTION_PROOFS_PENDING",
+  "strict_replay_admissions": 0,
+  "validation_seconds_recorded": 1.397896938957274,
+  "validator_process_peak_rss_bytes": 20615168
+}

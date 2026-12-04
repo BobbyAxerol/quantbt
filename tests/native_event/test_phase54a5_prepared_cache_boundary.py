@@ -18,7 +18,7 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-NEXT_OPEN = 3
+NEXT_BAR_CLOSE = 2
 
 
 def _market(n_bars: int = 8) -> dict[str, np.ndarray]:
@@ -70,7 +70,7 @@ def _prepared_template(cache: NativeExecutionPreparationCache):
         maintenance_ratio=0.005,
         slippage_rate=0.0001,
         use_funding=True,
-        event_contract_code=NEXT_OPEN,
+        event_contract_code=NEXT_BAR_CLOSE,
     )
     return market, template
 
@@ -95,7 +95,7 @@ def test_prepared_cache_reuses_exact_content_and_invalidates_all_result_inputs()
         maintenance_ratio=0.005,
         slippage_rate=0.0001,
         use_funding=True,
-        event_contract_code=NEXT_OPEN,
+        event_contract_code=NEXT_BAR_CLOSE,
     )
     same_template = cache.prepare_template(
         second,
@@ -106,7 +106,7 @@ def test_prepared_cache_reuses_exact_content_and_invalidates_all_result_inputs()
         maintenance_ratio=0.005,
         slippage_rate=0.0001,
         use_funding=True,
-        event_contract_code=NEXT_OPEN,
+        event_contract_code=NEXT_BAR_CLOSE,
     )
     assert same_template.core is template.core
 
@@ -145,7 +145,7 @@ def test_prepared_cache_reuses_exact_content_and_invalidates_all_result_inputs()
         0.005,
         0.0001,
         True,
-        event_contract_code=NEXT_OPEN,
+        event_contract_code=NEXT_BAR_CLOSE,
         output_profile=2,
     )
     cached_output = request.core.execute_typed()
@@ -181,22 +181,24 @@ def test_prepared_cache_reuses_exact_content_and_invalidates_all_result_inputs()
         maintenance_ratio=0.005,
         slippage_rate=0.0001,
         use_funding=True,
-        event_contract_code=NEXT_OPEN,
+        event_contract_code=NEXT_BAR_CLOSE,
     )
     assert changed_fee.signature != template.signature
 
-    changed_contract = cache.prepare_template(
-        first,
-        contract_sizes=np.array([1.0]),
-        leverages=np.array([5.0]),
-        fee_rates=np.array([0.0002]),
-        initial_capital=10_000.0,
-        maintenance_ratio=0.005,
-        slippage_rate=0.0001,
-        use_funding=True,
-        event_contract_code=2,
-    )
-    assert changed_contract.signature != template.signature
+    before_retired_contract = cache.diagnostics
+    with pytest.raises(ValueError, match="EVENT_V3_RETIRED"):
+        cache.prepare_template(
+            first,
+            contract_sizes=np.array([1.0]),
+            leverages=np.array([5.0]),
+            fee_rates=np.array([0.0002]),
+            initial_capital=10_000.0,
+            maintenance_ratio=0.005,
+            slippage_rate=0.0001,
+            use_funding=True,
+            event_contract_code=3,
+        )
+    assert cache.diagnostics == before_retired_contract
 
     score_request = cache.command_request(
         template,

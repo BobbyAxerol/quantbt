@@ -1,0 +1,160 @@
+{
+  "a134": {
+    "accepted_restores": 8,
+    "diagnostics": {
+      "positive-SEALED_BATCH_FEEDBACK-valuation.json": {
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/direct/positive-SEALED_BATCH_FEEDBACK-valuation.json",
+        "sha256": "0aedcdcfeb0a252bd9d4b265ac0c6f91cafd63923622a0667c82548bd71b9d20"
+      },
+      "positive-SEQUENTIAL_FEEDBACK-valuation.json": {
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/direct/positive-SEQUENTIAL_FEEDBACK-valuation.json",
+        "sha256": "72460d825312b8d35a6d456efbebb1144807d082ff50ad9470612884911117e8"
+      },
+      "zero-SEALED_BATCH_FEEDBACK-valuation.json": {
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/direct/zero-SEALED_BATCH_FEEDBACK-valuation.json",
+        "sha256": "4c976ae19e081e7f0bf788f1c0c22bf99f49fbff76967f9fed01dc4ec9436e7c"
+      },
+      "zero-SEQUENTIAL_FEEDBACK-valuation.json": {
+        "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/direct/zero-SEQUENTIAL_FEEDBACK-valuation.json",
+        "sha256": "297155d47f731b2da40ef5e3b125c86b54259467970d671aed735d423ee2239a"
+      }
+    },
+    "equal_roles": true,
+    "failed_attempt": "FAIL_RETAINED",
+    "fresh_roots": 0,
+    "positive_terminal_nav": 19997,
+    "restores_in_failed_receipt": 8,
+    "zero_volume_terminal_nav": 20000
+  },
+  "abi": {
+    "core": "0.5",
+    "native_api": "0.4",
+    "native_elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "native_wheel": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647"
+  },
+  "ancillary_rebuild_sdist": {
+    "path": ".maturin/convergence-acceptance/attempt-149/artifacts-sdist-wheel/quantbt_engine-1.2.1.tar.gz",
+    "sha256": "71ca73754fd30f50de8086b23908a25e3787fa84d601d2fe49841bd566188d95"
+  },
+  "artifact_hashes": {
+    ".maturin/convergence-acceptance/attempt-149/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "12ee44ef4699dce47d93c42e3142a2797e863b3d19d9c5ba4417acbe98d679e2",
+    ".maturin/convergence-acceptance/attempt-149/artifacts-core/quantbt_engine-1.2.1.tar.gz": "c99e8adec155f611e937ad5d256b8ea41656fc525d32fd433c365459d5bf6126",
+    ".maturin/convergence-acceptance/attempt-149/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "12ee44ef4699dce47d93c42e3142a2797e863b3d19d9c5ba4417acbe98d679e2"
+  },
+  "evidence": {
+    "ADMISSION.md": {
+      "path": ".maturin/convergence-acceptance/attempt-149/ADMISSION.md",
+      "sha256": "1a99854689fb2f10dd0a3c672bd1bce33e23418d688535425eff3d0101049344"
+    },
+    "a134/entry.json": {
+      "path": ".maturin/convergence-acceptance/attempt-149/a134/entry.json",
+      "sha256": "177a40f32f039b8c3b67c4499e26d83a831a714f8b29016237b53905c588807a"
+    },
+    "a134/run/cleanup-receipt.json": {
+      "path": ".maturin/convergence-acceptance/attempt-149/a134/run/cleanup-receipt.json",
+      "sha256": "94a6838056859ea46ea7cec73a0bbcdbd963549d9d39ae9fb65324c6ac4fbd86"
+    },
+    "a134/run/execution-receipt.json": {
+      "path": ".maturin/convergence-acceptance/attempt-149/a134/run/execution-receipt.json",
+      "sha256": "f62280c83d9a2f2f71ba3080a0ba29142147ca97dcba6cdc59eb2d49a00bd4a4"
+    },
+    "a134b/entry.json": {
+      "path": ".maturin/convergence-acceptance/attempt-149/a134b/entry.json",
+      "sha256": "b5bfb921b396267a921ccbfc05564aeb103c9f0c73720578d5d2b99bff6e7b09"
+    },
+    "a134b/run/cleanup-receipt.json": {
+      "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/cleanup-receipt.json",
+      "sha256": "e3f66a21dd142bfe82c6b49f5bcf4c9b46258cdb2eab214dd90f7b55a106eb00"
+    },
+    "a134b/run/execution-receipt.json": {
+      "path": ".maturin/convergence-acceptance/attempt-149/a134b/run/execution-receipt.json",
+      "sha256": "4156bd3e421c4c4c4d0ce8fd2d4f0f5ddf447709c452791498dd163ff77eef3e"
+    },
+    "build-recovery.json": {
+      "path": ".maturin/convergence-acceptance/attempt-149/build-recovery.json",
+      "sha256": "727cd2a2d0a995f2e422fbe30a8922f2337b8c0cf78581e080f4726610d09031"
+    },
+    "build-retry.log": {
+      "path": ".maturin/convergence-acceptance/attempt-149/build-retry.log",
+      "sha256": "42598f4d057ee3d006c10bfa5ef34478901c81c80d896b9ae39b61ce614ea856"
+    },
+    "build-retry.time": {
+      "path": ".maturin/convergence-acceptance/attempt-149/build-retry.time",
+      "sha256": "60988f28fa43fe0f7f5f524b74117460f02c447af840b3135cc3dcdf0ced93a4"
+    },
+    "build.log": {
+      "path": ".maturin/convergence-acceptance/attempt-149/build.log",
+      "sha256": "927e98504fd11fea02ba75f9e72197003c7a3b2c742e44e38171092576e33744"
+    },
+    "build.time": {
+      "path": ".maturin/convergence-acceptance/attempt-149/build.time",
+      "sha256": "b9a81d3155ab5e830efa6123d25a6b87cd96695bf230df6e4a765ddd2c6b2da7"
+    },
+    "build_pair.py": {
+      "path": ".maturin/convergence-acceptance/attempt-149/build_pair.py",
+      "sha256": "a52e121abf7adefb222b646ba6c9219e16e68d9e3fc4055bd023b09cb908680a"
+    },
+    "cleanup-package.json": {
+      "path": ".maturin/convergence-acceptance/attempt-149/cleanup-package.json",
+      "sha256": "cc821e4538d8916251dcb0d19970886abf08a4b7b6eeb512887a5c25af48a20e"
+    },
+    "cleanup-preflight.log": {
+      "path": ".maturin/convergence-acceptance/attempt-149/cleanup-preflight.log",
+      "sha256": "c1b828e9fb50d60232ef3105570d3d6308170bb4dd14b1e588af0767d259c107"
+    },
+    "core-artifacts.json": {
+      "path": ".maturin/convergence-acceptance/attempt-149/core-artifacts.json",
+      "sha256": "c0dfa341d023ac979eebf0029034bed75c2bf9499b637339ae2b4108a0c768d5"
+    },
+    "source.json": {
+      "path": ".maturin/convergence-acceptance/attempt-149/source.json",
+      "sha256": "031710498fa5cdca825ad06c297f86b1e57619b41ddfb64f24e2de94130b72aa"
+    }
+  },
+  "hosted_ci": false,
+  "independent_review": "RI reviewer rehashed installed/package inputs and RECORD before cleanup",
+  "installed_roles": {
+    "sdist-wheel": {
+      "install": {
+        "path": ".maturin/convergence-acceptance/attempt-149/installed-sdist-wheel.json",
+        "sha256": "0e5beeefa83073f17cbdbcfb79fa9e127bff9f739bcd82ab9fcf5131a017d2d3"
+      },
+      "installed_tests": 104,
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-149/installed-sdist-wheel.xml",
+        "sha256": "5a6dbb81380df4dbb87d83b6adf6964b3173a7ce56e95f0f9f3cc03c4f14e1e6"
+      },
+      "time": {
+        "path": ".maturin/convergence-acceptance/attempt-149/installed-sdist-wheel.time",
+        "sha256": "fe824d17c909bc2fff2c70c42ffc519e31ab9a20bb64410115964bf5f3dc58fe"
+      }
+    },
+    "wheel": {
+      "install": {
+        "path": ".maturin/convergence-acceptance/attempt-149/installed-wheel.json",
+        "sha256": "11e021115df0859413a7612f2db52e3110071b90be60d726ab72abf4b2ba976d"
+      },
+      "installed_tests": 104,
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-149/installed-wheel.xml",
+        "sha256": "05f8fba03f007421f06e6c8cb9bf4074fbc380337432f0bb51a3edd7b58e925b"
+      },
+      "time": {
+        "path": ".maturin/convergence-acceptance/attempt-149/installed-wheel.time",
+        "sha256": "05c09faf629e42aea46d4289e17df9fdfdbe50453af565ac5070198d183ddc62"
+      }
+    }
+  },
+  "package_cleanup": {
+    "recovered_free_bytes": 145063936,
+    "retained_after_cleanup": 11243520,
+    "status": "PASS_CUSTODY"
+  },
+  "public_c11_producer": false,
+  "release": false,
+  "source": "076a486ceb9a392d14d58ed1a37341e285b2fcfd",
+  "source_members": 843,
+  "source_team_adoption": false,
+  "status": "PASS_SCOPED_A149B_A134_FIXED_FACT_BEFORE_CLIENT_RECEIPT",
+  "tree": "3d5df514bd7cdbe8c434c07c6eddc022416f2e06"
+}

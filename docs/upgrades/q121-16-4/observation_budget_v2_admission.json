@@ -1,0 +1,32 @@
+{
+  "schema": "quantbt.q121164.observation_budget_admission.v2",
+  "status": "OWNER_APPROVED_LOCAL_ONLY",
+  "input_schema_version": 2,
+  "output_schema_version": 1,
+  "maximum_snapshots": 200000,
+  "maximum_cells": 2000000,
+  "v1_maximum_snapshots_unchanged": 100000,
+  "v1_maximum_cells_unchanged": 1000000,
+  "native_capability": "financial_observation_budget_v2",
+  "native_constant": "FINANCIAL_OBSERVATION_BUDGET_SCHEMA_VERSION",
+  "numeric_threads": 1,
+  "maximum_owned_rss_bytes": 2147483648,
+  "maximum_scratch_bytes": 4294967296,
+  "maximum_entire_phase_retained_bytes": 67108864,
+  "minimum_free_disk_bytes": 5368709120,
+  "incremental_peak_forecast_bytes": 1073741824,
+  "minimum_free_inodes": 10000,
+  "maximum_seconds_per_command": 900,
+  "maximum_aggregate_correctness_build_seconds": 1800,
+  "automatic_retries": 0,
+  "new_http_requests": 0,
+  "pilot_budget_reset": false,
+  "long_campaign_admitted": false,
+  "ci_release_publication_admitted": false,
+  "scratch_inventory": [
+    ".maturin/q121-16-4/attempt-001/scratch/observation-v2-cargo",
+    ".maturin/q121-16-4/attempt-001/scratch/observation-v2-import",
+    ".maturin/q121-16-4/attempt-001/scratch/observation-v2-pytest"
+  ],
+  "wheel_directory": ".maturin/q121-16-4/attempt-001/native-wheel-observation-v2"
+}

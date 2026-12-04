@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 
 from quantbt import QuantBTEndpoint, OrderCommand, OrderSide, OrderType
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
 from quantbt.mode5.diagnostics.identity import digest
 from tools.mode5_economics import StressRequest
 
@@ -30,7 +31,7 @@ def test_fee_stress_changes_future_decisions_via_actual_equity():
     def run(fee):
         endpoint = QuantBTEndpoint.event_driven(input_mode="strategy", backend="python", profile="audit",
             symbols=["SYNTH"], initial_capital=20000., leverage=1., fee_rate=fee, slippage_bps=0.,
-            use_funding=False, execution_contract="event_lifecycle_v3_next_open")
+            use_funding=False, execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE)
         return endpoint.backtest(data=frame, strategy=EquityGuard())
     baseline = run(.0001)
     stressed = run(.01)

@@ -1,0 +1,23 @@
+{
+  "budget": "1 warmup + 9 repeats x 6 policies x 3 retention x 2 input-preparation = 36 cells",
+  "not_alpha_economics": true,
+  "private_strategy_runs": 0,
+  "public_policy_pilots": [
+    "bbo",
+    "chase",
+    "iceberg",
+    "twap",
+    "bracket",
+    "trailing"
+  ],
+  "receipt": {
+    "path": ".maturin/q121-10/attempt-001/policy-cost-002/receipt.json",
+    "sha256": "06aeee15cb603144ea79c576dd1cd344a5219de66e61b73420875516d1211ba1"
+  },
+  "required_branches": "actual fills except deliberate incomplete post-only chase with actual commands",
+  "schema": "quantbt.q12110.pilot_registry.v1",
+  "source": {
+    "path": "tools/q121_runtime/algorithm_measure.py",
+    "sha256": "4b09a6c114ecca9197bd34bd2acb7bb8b44a021bd00f4102ae05e6c209b5402d"
+  }
+}

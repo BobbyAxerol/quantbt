@@ -7,6 +7,43 @@ the current public auto-routing scope is maintained in
 [Public Rust Promotion](native/public_rust_promotion.md): only one-symbol
 Native Strategy IR v1 `score` at 2,000 or more bars is promoted, while static
 command tapes and callback/reactive routes remain Python-auto.
+Public V3 execution and planning requests raise `EVENT_V3_RETIRED`. Archived
+V3 receipts retain their original clocks. See [OHLCV execution](ohlcv_execution.md)
+for explicitly supported next-open V4 routes and their input requirements.
+
+## Candidate Callback Windows
+
+The local 1.2.1 candidate supports fresh/reset-flat legacy Python callback
+windows through the existing `PreparedNativeEventStrategyRunner.score(...)`
+and `run_window(...)` methods. This does not automatically add legacy callbacks
+to the numeric W3 scheduler or provide continuous deployed-account carry.
+See the [current qualification and limits](upgrades/q121-16/REACTIVE_CALLBACK_WINDOW_REPORT.md).
+
+- `start_bar` and exclusive `end_bar` must be integers, not booleans/floats.
+  The market remains shared; retained result paths contain only that window.
+- Callback and source-ledger bars remain absolute. Result arrays and the public
+  liquidation bar are window-local; metadata records the source offset and
+  absolute liquidation witness.
+- Initialize observes the first window bar with a fresh flat account. It does
+  not settle funding or execute earlier history. New commands first become
+  eligible on the following bar. End-close/finalize intents are audit-only,
+  even when a later row exists in the prepared market.
+- Non-full callback windows require `single_pass` and `native_trace` without
+  hidden oracle replay. Rust additionally requires capability
+  `native_event_callback_window_v1`; incompatible wheels reject before account
+  construction. V2 uses the legacy next-bar-close default. Archived V3
+  results retain their original next-open clock.
+- After liquidation, scalar reduction retains zero-account observations through
+  the requested horizon without calling the strategy again. This corrects prior
+  truncated bankruptcy scores, not the underlying bankruptcy outcome.
+- Fill budgets use actual committed fills, not retained ledger rows. The guard
+  checks after each committed bar, so an exceeded budget returns the original
+  error with `quantbt_partial_owner`; it does not undo fills or promise a
+  pre-fill stop. Safe-point cancellation likewise preserves the partial owner.
+
+Use a fresh strategy instance for each independent score/audit call. These
+windows do not certify arbitrary strategy code as causal, change selectors or
+samplers, or turn bar hit rates into closed-trade win rates.
 
 ## Phase 53A Pure Rust Core
 
@@ -205,12 +242,12 @@ does not change matching, accounting, fees, funding, margin, or liquidation.
 
 ### Phase 54B.2 static/IR/batch public promotion
 
-The generated `native-event-promotion-v2` table now enables only Stage-B E0,
-E3, and E6 rows. A public static V2/V3 command-tape request resolves
-`native_backend="auto"` to Rust at 10,000 or more bars. A bounded
-`NativeStrategyIR` v1 run, its shared batch scorer, or a causal
-`NativeIRFold` batch resolves to Rust at 2,000 or more bars. Both routes use a
-single Rust execution session and one Python-to-Rust boundary per run or batch.
+The Phase 54B.2 `native-event-promotion-v2` table enabled Stage-B E0, E3,
+and E6 rows. Under that historical policy, public static V2/V3 command tapes
+resolved `native_backend="auto"` to Rust at 10,000 or more bars. A bounded
+`NativeStrategyIR` v1 run, its batch scorer, or a causal `NativeIRFold` batch
+resolved to Rust at 2,000 or more bars. Both routes used one Rust execution
+session and one Python-to-Rust boundary per run or batch.
 
 The public `NativeIRExecutionRunner` and order-command facades adapt typed
 Rust outputs only after execution. Score/compact paths do not create audit rows
@@ -588,7 +625,7 @@ API 0.4 wire route remains available only through the explicit rollback flag
 bt = QuantBTEndpoint.event_driven(
     input_mode="orders",
     backend="rust",                 # strict: fail if the matching wheel cannot run
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
     native_static_abi="0.5",        # default; shown for provenance
     initial_capital=20_000,
 )
@@ -610,12 +647,11 @@ not replay market/accounting state. Result metadata records
 `native_static_execution_boundary_calls`, `native_result_v2`, and
 `native_metric_v2` for auditability.
 
-For `event_lifecycle_v3_next_open`, a prepared score request must supply the
-actual `open` array. The low-level
-`NativeEventBackend.run_compiled_tape_score(...)` fails closed without it;
-using close as a substitute would change the execution clock. V2 close-timing
-score requests may use close as their immutable open-equivalent because that is
-their declared clock.
+The example uses V2 next-bar-close execution. Its prepared score requests may
+use the close array as their reference. The separate V4 prepared scalar route
+requires a supported typed chronology profile, actual opens, verified
+`opening_ns`, and an explicit joint path. See the
+[V4 route qualification](upgrades/q121-16/EVENT_CHRONOLOGY_SCALAR_ADMISSION.md).
 
 Three retention choices share the same Rust execution and accounting path:
 
@@ -634,11 +670,10 @@ arbitrage, grid, options, or full pandas-report workloads. The public
 be slower than the low-retention score route; it is reported separately rather
 than hidden inside the kernel claim.
 
-The automatic A4 rule remains governed by the product registry: supported
-installed Linux x86_64 CPython wheels may auto-select this exact static V2/V3
-route at its certified workload threshold. Arbitrary Python callbacks,
-reactive strategies, generic portfolio/basket/arbitrage, options, vectorized,
-intrabar, and WFO orchestration are not promoted by Phase 61.
+The historical Phase 61 A4 rule could auto-select that static route on
+supported Linux x86_64 CPython wheels at its measured threshold. The current
+static route stays Python under `auto` and offers explicit Rust where
+supported. See [Public Rust Promotion](native/public_rust_promotion.md).
 
 ## Phase 48E.1 production-closure contract
 
@@ -1087,6 +1122,113 @@ Audit fill rows include `ambiguity_flag` and `same_bar_policy_id`. Direct native
 The route is not selected by `backend="auto"`, and it makes no claim for L2,
 queue priority, partial-fill matching, grid/DCA state machines, multi-symbol
 cross-margin, portfolio, package, or options execution.
+
+### Chronological Creator-Based Cancel Scopes Candidate
+
+The unpublished0.4.4 candidate adds separate capability
+`native_event_cancel_creator_scope_v1`. Explicit V4 `CANCEL_ALL` can combine
+tag/tag-prefix and campaign/cycle/level metadata with existing symbol/side/type/
+parent/group/OCO filters. Matching uses actual accepted live/waiting creator
+identities at dispatch. AMEND keeps that identity; REPLACE owns its new creator.
+Unknown/rejected/terminal/future creators cannot become targets by external-ID
+aliasing. MetadataNone keeps its declared matching semantics.
+
+Python prepares immutable int64 CSR predicates, not a stale list of per-order
+CANCEL commands. The existing Rust owner applies them; no second account,
+metadata matcher inside the financial loop or cross-run mutable cache is added.
+Prepared requests include the scope in immutable identity. No scope preserves
+the old path; an explicitly empty relation matches none. Old wheels reject a
+required capability before static execution or before a callback dispatch,
+retaining already committed owner state and unsubmitted commands on error.
+
+[Local qualification](upgrades/q121-16/CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md)
+covers static/callback/low-retention/scalar/prepared paths, exact transition
+pairs and a fixed future-metadata prefix witness. A shared typed trace consumer
+now joins native CANCEL1/REPLACE2/AMEND3 codes correctly; that correction does
+not change native money or rewrite old output. Final installed1.2.1/0.4.4,
+whole-WFO/performance and remaining P0--P3/16.7/16.8 still have separate gates.
+This is linear chronological V4, not venue attached orders, an L2 queue claim,
+or a new native-currency package/coordinator contract.
+
+### Chronological Native Event Net Outcomes Candidate
+
+The unpublished0.4.4 source adds capability
+`native_event_executed_outcomes_v1` for full Rust chronological V4 memory-audit
+results. Actual native fill/cost-basis/funding facts feed the shared net
+position-episode reporting reducer; bars or partial TP fills are not trades.
+Scale-in, partial reductions, reversal fee allocation and open residuals remain
+explicit. Producer/template, full calendar, public fill/path and liquidation
+witness identities must reconcile before a source is admitted.
+
+The current local candidate has [bounded original-public qualification](upgrades/q121-16/EVENT_OUTCOMES_NATIVE_REPORT.md)
+on twelve synthetic accounts, with complete cold readbacks and matched
+audit/score accounting. This is not final installed core/native-pair, whole
+WFO/performance or release acceptance. Old wheels and unsupported or
+truncated authority remain unavailable. Non-fill liquidation is reconciled as
+account economics, not an invented executed closing trade, and makes the whole
+automatic closed-trade report unavailable. Score/compact/default economics,
+legacy metric keys and ABI remain unchanged; no performance claim is made.
+
+The [callback/prepared qualification](upgrades/q121-16/EVENT_OUTCOMES_CALLBACK_REPORT.md)
+adds five original full-run controls on that same wheel. Explicit Rust V4
+`legacy_python_loop` / single-pass / native-trace audit callbacks and the
+prepared reactive runner return the same admitted outcome source and net
+reports as the matched static controls, with actual inventory feedback and
+funding. Score money agrees without materializing audit outcomes. The public
+profile owns low-level mode choices; direct single-symbol calls take a
+DataFrame, while preparation additionally accepts a symbol/frame mapping.
+This is not numeric-V4/IR, cross-fold or arbitrary-strategy causality proof.
+
+### Opt-In Multi-TP On The Existing Intrabar Route
+
+The unpublished0.4.4 candidate adds `native_intrabar_multi_tp_v1`/schema1.
+An explicit immutable plan is carried by the same `IntrabarIntentTape`; levels
+and share quotas resolve from the actual admitted entry, on the declared tick
+and lot grids. `multi_tp=None` keeps the scalar-TP path. Reference/Numba routes
+reject multi-TP before execution; their earlier parity certificate is scalar-only.
+This profile is full-eligible market entry, one campaign and modeled OHLC/OLHC,
+not observed partial liquidity or venue attached-order semantics.
+
+```python
+import pandas as pd
+from quantbt.endpoint import QuantBTEndpoint
+from quantbt.contracts.contingent import LevelSpecV1, QuantitySpecV1
+from quantbt.contracts.intrabar_multi_tp import IntrabarMultiTpPlanV1, MultiTpTargetV1
+from quantbt.contracts.numeric import RoundingMode
+from quantbt.core.execution_contract import EntryMarginPolicy, ExecutionContract, IntrabarSameBarPolicy
+from quantbt.core.intrabar_reference import IntrabarIntentTape
+
+data = pd.DataFrame({"open": [100., 100.], "high": [100., 145.],
+    "low": [100., 85.], "close": [100., 100.], "volume": [1000., 1000.]},
+    index=pd.date_range("2022-01-01", periods=2, freq="h", tz="UTC"))
+targets = tuple(MultiTpTargetV1(LevelSpecV1("distance_ticks", ticks),
+    QuantitySpecV1("share", 1, 5), RoundingMode.EXACT) for ticks in (10, 20, 30, 40))
+intent = IntrabarIntentTape.from_arrays(entry_side=[1, 0], entry_size=[10., 0.],
+    stop_value=[90., 90.], level_mode="absolute_price",
+    multi_tp=IntrabarMultiTpPlanV1.for_bars(targets, len(data)))
+contract = ExecutionContract.intrabar_bracket(same_bar_policy=IntrabarSameBarPolicy.OHLC_PATH,
+    entry_margin_policy=EntryMarginPolicy.POST_ENTRY_FEE_V1, close_on_last_bar=False)
+endpoint = QuantBTEndpoint.intrabar_bracket_rust(initial_capital=1000., leverage=2.,
+    execution_contract=contract, fee_rate=0., qty_step=1., tick_size=1.,
+    use_funding=False, report_level="audit")
+result = endpoint.backtest(data=data, intent=intent, symbols=["ETH"])
+fills = result.metadata["fills_report"]
+```
+
+This hand-calculated fixture returns1,180 after four two-unit targets and the
+two-unit runner stop. Reverse path order returns900; path choice is economically
+material and not inferred. Funding, gap and real opening margin failures remain
+active. SL/TP cannot use a range from before their actual parent entry.
+
+Use the same tape with `endpoint.prepare_intrabar(data=data, symbols=["ETH"]).run(intent)`
+or `PreparedIntrabarEvaluator`; neither implies whole Mode4/5 WFO qualification.
+Audit adds exact `campaign_id`/`target_index` columns. Metadata retains
+`multi_tp_terminal` and `multi_tp_liquidation`; these are final state/witnesses,
+not per-fill residual history. An invalid actual-entry quota raises `ValueError`
+with telemetry off or on, not a Rust panic. Complete native output remains
+attached to post-execution adaptation errors; broader native failure custody is
+not certified by that statement. See the
+[public qualification](upgrades/q121-16/INTRABAR_MULTI_TP_PUBLIC_REPORT.md).
 
 The controlled 2,000-bar evidence records exact Python-reference/Numba/Rust
 path and terminal parity, one native boundary, zero Python callbacks, bounded

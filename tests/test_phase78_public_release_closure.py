@@ -72,6 +72,17 @@ def test_phase78_checked_certificate_matches_exact_ir_registry_summary() -> None
     assert payload["routes"]["native_strategy_ir_v1"]["measurement"]["parity"]["auto_backend"] == "python"
 
 
+def test_phase78_current_certifier_uses_next_close_for_static_and_ir() -> None:
+    from quantbt.core.event_contracts import get_event_clock_contract
+
+    certifier = _certifier_module()
+    static = certifier._static_endpoint(backend="python")
+    ir = certifier._ir_backend(backend="python")
+    expected = "event_lifecycle_v2_next_bar_close"
+    assert get_event_clock_contract(static.config.execution_contract).contract_id == expected
+    assert get_event_clock_contract(ir.config.execution_contract).contract_id == expected
+
+
 def test_phase78_auto_policy_is_score_only_and_preserves_static_hold() -> None:
     promoted = resolve_native_event_promotion(_context(), environment={})
     assert (promoted.resolved_backend, promoted.reason, promoted.minimum_bars) == (
@@ -146,13 +157,22 @@ def test_phase78_installed_static_parity_uses_the_public_result_equity_series() 
     assert "static_rust_result.equity.iloc[-1]" in script
     assert "static_result.equity.iloc[-1]" in script
     assert "static_rust_result.final_equity" not in script
+    assert 'static_contract = "event_lifecycle_v2_next_bar_close"' in script
+    assert 'expected_equity = 10_000.9796' in script
+    assert 'assert result.metadata["execution_contract_id"] == static_contract' in script
+    assert 'retired_clock = get_event_clock_contract("event_lifecycle_v3_next_open")' in script
+    assert 'static_endpoint("rust", execution_contract=retired_clock)' in script
+    assert 'assert str(error).startswith("EVENT_V3_RETIRED:")' in script
+    compile(script, "<installed-native-release-probe>", "exec")
 
 
 def test_phase78_public_docs_and_inventory_describe_the_same_narrow_route() -> None:
     document = PUBLIC_PROMOTION_DOC.read_text(encoding="utf-8")
     assert "`score` only" in document
     assert "2,000 bars" in document
-    assert "Static command tapes" in document
+    assert "static V2 command tapes" in document
+    assert "Supported static Rust execution requires explicit\nselection." in document
+    assert "`EVENT_V3_RETIRED`" in document
     assert "A4 route promotion, not A5" in document
 
     inventory = json.loads(BASELINE_INVENTORY_PATH.read_text(encoding="utf-8"))

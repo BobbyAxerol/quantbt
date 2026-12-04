@@ -1,0 +1,130 @@
+{
+  "contract": {
+    "bytes": 16565,
+    "path": "docs/upgrades/q121-16-5/LIMITED_PILOT_ADMISSION.md",
+    "sha256": "725df16c5346bbb3470270baea156e433467d3dbf32acf96e0d0b1d30605af7d"
+  },
+  "current_grant": {
+    "decompression_bytes": 0,
+    "http_requests": 0,
+    "kind": "METADATA_ONLY_PREPARATION",
+    "native_calls": 0,
+    "new_retained_bytes_cap": 2097152,
+    "owned_rss_cap_bytes": 536870912,
+    "quantbt_imports": 0,
+    "recorded_validation_seconds_cap": 600,
+    "scratch_bytes": 0,
+    "test_suites": 0
+  },
+  "data": {
+    "bytes": 7297,
+    "path": "docs/upgrades/q121-16-5/limited_pilot_data_manifest.json",
+    "sha256": "fa32e47dd5aa7b768ef9b4c45c14998b9b054518d2db1a1699bff3a964ee8e8c"
+  },
+  "economics_proposed": {
+    "automatic_flatten": false,
+    "band_lower_mid_fraction": "0.75",
+    "band_upper_mid_fraction": "1.25",
+    "base_quantum": "0.000001",
+    "borrowing": false,
+    "closing_reference": "MODELED_ASOF_FRESH_BBO_MID_OR_INVALID",
+    "currency_rounding": "half_even",
+    "derivative_leverage": "NOT_APPLICABLE",
+    "fee_currency": "USDT",
+    "fee_minimum_count": 0,
+    "fee_rate": "0.0004",
+    "funding": "NOT_APPLICABLE",
+    "kind": "spot",
+    "maximum_lots": 10000000,
+    "minimum_lots": 100,
+    "minimum_quote_notional_count": 0,
+    "opening_eth": "0",
+    "opening_usdt": "20000",
+    "price_tick": "0.01",
+    "quote_quantum": "0.000000000001",
+    "reporting_currency": "USDT",
+    "risk_margin_gate": "UNCHANGED",
+    "size_lot": "0.000001",
+    "slippage": "0",
+    "symbol": "ETH-USDT"
+  },
+  "freshness_proposed": {
+    "age_equality_allowed": true,
+    "gap_policy": "BLOCK_REMAINDER_NO_RESET",
+    "global_max_age_ms": 250,
+    "maximum_interval_ms": 500,
+    "native_per_price_max_age_ms": 250
+  },
+  "future_execution_budget_proposed": {
+    "approved": false,
+    "disk_reserve_bytes": 5905580032,
+    "financial_workers": 1,
+    "maximum_book_facts_per_request": 12000,
+    "maximum_combined_scheduler_events": 100000,
+    "maximum_events_per_timestamp": 1024,
+    "maximum_levels_per_side": 400,
+    "maximum_microstep": 64,
+    "maximum_orders_per_request": 8,
+    "maximum_reports_per_order": 512,
+    "maximum_reports_per_request": 4096,
+    "minimum_available_ram_bytes": 536870912,
+    "native_financial_attempts": 8,
+    "new_retained_bytes": 67108864,
+    "nonraw_phase_retained_bytes": 100663296,
+    "normalized_expansion_bytes": 33554432,
+    "numeric_threads": 1,
+    "per_account_seconds": 120,
+    "rss_bytes": 2147483648,
+    "scratch_bytes": 268435456,
+    "source_model_runs": 6,
+    "synthetic_controls": 2,
+    "total_seconds_including_preparation_failure_cleanup": 2400
+  },
+  "future_paths_proposed": {
+    "retained": ".maturin/q121-16-5/attempt-001/limited-pilot-01",
+    "scratch": [
+      ".maturin/q121-16-5/attempt-001/scratch/limited-pilot-01/prepare",
+      ".maturin/q121-16-5/attempt-001/scratch/limited-pilot-01/native-stage",
+      ".maturin/q121-16-5/attempt-001/scratch/limited-pilot-01/run"
+    ]
+  },
+  "gates_required_before_execution": [
+    "OWNER_EXECUTION_GRANT",
+    "SOURCE_GRID_LINEAGE_GROUP_COMPATIBILITY",
+    "DEDICATED_ADAPTER_PURE_ORACLES",
+    "FULL_WRITER_COLD_CONSUMER",
+    "EXACT_WHEEL_SOURCE_AND_FRESH_HANDSHAKE",
+    "K01_K02_BEFORE_SOURCE_CASES",
+    "COLD_AUDIT_EACH_RUN"
+  ],
+  "new_data_download_or_native_build": "NOT_ALLOWED",
+  "phase16_6_or_ci_or_release": false,
+  "schema": "quantbt.q121165.limited_pilot_admission.v1",
+  "source_bindings": {
+    "bytes": 5453,
+    "path": "docs/upgrades/q121-16-5/limited_pilot_source_bindings.json",
+    "sha256": "8b2df338a4ff47b42a497f577dc37aea185cbae0ccf596bd15f859cde43422a9"
+  },
+  "status": "PREPARED_ONLY_EXECUTION_NOT_AUTHORIZED",
+  "tasks": {
+    "bytes": 22303,
+    "path": "docs/upgrades/q121-16-5/limited_pilot_task_manifest.json",
+    "sha256": "79f39eb40ae7859c1e5c3d9c3cd7053710cac186aa90a6b49a986b7e802b26fb"
+  },
+  "transport_proposed": {
+    "amend_latency_ms": 1,
+    "book_microsteps_from_source_rows": false,
+    "cancel_latency_ms": 1,
+    "exchange_sequence": null,
+    "feedback_latency_ms": 1,
+    "fidelity_enum": "synthetic",
+    "historical_received_at": null,
+    "integer_ms_to_ns_factor": 1000000,
+    "model_cursors": "DENSE_LOCAL_PER_SOURCE_PREFIX",
+    "model_id": 1655001,
+    "modeled_receipt": "EVENT_TIME_EXPLICIT",
+    "profile": "limited_taker_reconfirmation_v1",
+    "revision": 1,
+    "submit_latency_ms": 1
+  }
+}

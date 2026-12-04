@@ -1,0 +1,81 @@
+{
+  "booked_fees": 6,
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "1a813088d9828b0a1c060712518995add36de50e141e117dec4a5584741275b5",
+  "closed_metrics_by_horizon": {
+    "15": [
+      0,
+      0,
+      0,
+      null
+    ],
+    "20": [
+      1,
+      -3,
+      3,
+      0.0
+    ],
+    "35": [
+      2,
+      -1,
+      6,
+      0.5
+    ]
+  },
+  "cold_compatibility": {
+    "core": "acc3290b064d3326b4357db5a4b77c4b148c53b7a1d1f86e9e6253c4e90eaddb",
+    "native": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "packets": {
+      "cross": {
+        "delivered": [
+          20,
+          31
+        ],
+        "new_fills": 0,
+        "sha256": "d880754776ec2584b8baea2d01b8ab7d0627f47c1d5494bdb19ea035bcdd6334"
+      },
+      "isolated": {
+        "delivered": [
+          20,
+          31
+        ],
+        "new_fills": 0,
+        "sha256": "7cd1083d8ba8cd2fe68b727f99ab3339f74eef6e5de4b3a77fcf51ab8212a441"
+      }
+    },
+    "pid": 1354264,
+    "scratch_absent": true
+  },
+  "core_sdist_sha256": "fc2ebc1a48aa28ca8845818577323856101b566a936b3d4e3c30273dcdb5fc46",
+  "core_wheel_sha256": "acc3290b064d3326b4357db5a4b77c4b148c53b7a1d1f86e9e6253c4e90eaddb",
+  "margin_laws": [
+    "isolated_gross",
+    "pooled_cross_gross"
+  ],
+  "native_wheel_sha256": "fda5ef5920e6b6ea4f36cec6dab0178bdccbeaaadd31463e91877a4ec34018b1",
+  "qualified_tests": {
+    "derived-wheel": 8,
+    "direct-wheel": 8,
+    "source-02": 72
+  },
+  "status": "SCOPED_NATIVE_V6_DIRECT_POSITION_RECEIPT_PASS",
+  "terminal_cash_counts": [
+    97,
+    102
+  ],
+  "terminal_position_lots": [
+    0,
+    0
+  ],
+  "touched_requirements": [
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "whole_requested_program_complete": false
+}

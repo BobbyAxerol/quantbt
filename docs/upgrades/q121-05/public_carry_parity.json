@@ -1,0 +1,38 @@
+{
+  "default_route_promotion": false,
+  "execution_receipt": "evidence/native-qualified.json",
+  "legacy_proxy_is_exact_event_price": false,
+  "rows": [
+    {
+      "route": "fill_replay/accounting_backend=native_currency_v1",
+      "scope": "Actual native CarryBundle replay, no matching",
+      "status": "PASS"
+    },
+    {
+      "route": "vectorized target",
+      "scope": "Settled funding actual quantities, explicit numba and rust controls",
+      "status": "PASS"
+    },
+    {
+      "route": "native event order tape",
+      "scope": "Actual three-contract funding then reduction; explicit python and rust controls",
+      "status": "PASS"
+    },
+    {
+      "route": "portfolio/native_portfolio + native_vectorized",
+      "scope": "Fixed exposure daily/1h/1m and funding forwarding/settled binding; legacy model",
+      "status": "PASS"
+    },
+    {
+      "route": "arbitrage/native_vectorized + native_event",
+      "scope": "Enabled leg alias/missing/zero/disabled semantics and carry amounts under declared legacy contract",
+      "status": "PASS"
+    },
+    {
+      "remaining": "06/07/08/11/12/15",
+      "route": "target/portfolio/callback/intrabar/package with arbitrary debt/yield/redemption CarryBundle",
+      "status": "NOT_QUALIFIED"
+    }
+  ],
+  "schema": "quantbt.q12105.public_carry.v1"
+}

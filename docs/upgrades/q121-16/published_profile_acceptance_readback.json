@@ -1,0 +1,413 @@
+{
+  "ci_release": false,
+  "current_candidate": {
+    "core_artifact_manifest_sha256": "6cb3e0c46bdae14001cd69b2d15778d1ce7298803b0d7ea6bc3f3f9dfd717828",
+    "interrupted_build_cleanup_sha256": "e5c6d465a4688e709ff9ce5adba7e95f4dca482d0a891ae38048df4cbcdeed81",
+    "native_artifact_manifest_sha256": "10aedd137a30a793b4747543199fefdb6287919ac4dc469195c4dc00d3426d1a",
+    "runtime_depth_result": "depth_definition_epoch_result.json",
+    "runtime_depth_result_sha256": "0ff2bccbcd21f8d73d62e984c2ace93e3351f9bbf696ca693daebb2af622720e"
+  },
+  "historical_P0_P3": {
+    "artifact_scope": "HISTORICAL_PROFILE_AND_ARTIFACT",
+    "files_checked": 8558,
+    "groups_with_unmatched_pins": [],
+    "packet_index": {
+      "path": ".maturin/q121-16-8/attempt-002/portfolio-conditional-audit-01/historical-gates-current-read.json",
+      "sha256": "8edba082508ba16b60b620b2325addcde04be6289bf63cb21b37736dd94111d6"
+    },
+    "unmatched_paths": {},
+    "verified_groups": [
+      {
+        "gate": "action-net-pnl",
+        "original_status": "PASS_SIX_ACTUAL_NATIVE_MTP_ACTION_ACCOUNTS_AND_SHORT_GAP_NOT_WHOLE_PHASE",
+        "result_path": "docs/upgrades/q121-16/intrabar_action_public_result.json",
+        "result_sha256": "953a27b35dda6bcb90820ac27c15d4f22aca016682f59636a28c3b6613eeea32"
+      },
+      {
+        "gate": "ambiguity",
+        "original_status": "BOUNDED_PUBLIC_NATIVE_HISTORY_MONEY_PREFIX_OWNERSHIP_QUALIFIED",
+        "result_path": "docs/upgrades/q121-16/order_ambiguity_public_controls_result.json",
+        "result_sha256": "55c1e6291edb323cf048133f600c1090322a9fd5c45c560861305a01feb68b7c"
+      },
+      {
+        "gate": "async-completion-contract",
+        "original_status": "PASS_ASYNC_ACTION_COMPLETION_SOURCE_NOT_RUNTIME_QUALIFIED",
+        "result_path": "docs/upgrades/q121-16/async_action_completion_source_result.json",
+        "result_sha256": "23451dcab980fd4ad636a9dd59207926fdb6202eb48ac1efc2ecb8fe00e8f843"
+      },
+      {
+        "gate": "batch",
+        "original_status": "BOUNDED_STATIC_RUST_CONTROLS_QUALIFIED_FULL_P0_P1_P3_OPEN",
+        "result_path": "docs/upgrades/q121-16/event_chronology_batch_result.json",
+        "result_sha256": "7c78412bc432619c00689519abf7df2848da0d7bc97b29a4531aee7ac5214b67"
+      },
+      {
+        "gate": "close-all",
+        "original_status": "PASS_FIFTEEN_CLOSE_ALL_ACTUAL_PUBLIC_FULL_COLD",
+        "result_path": "docs/upgrades/q121-16/close_all_public_result.json",
+        "result_sha256": "acd494aba754a7679c0aa1e636e142fe969c4625a6fe1237dde9a152cf99b7cd"
+      },
+      {
+        "gate": "compiled-numba",
+        "original_status": "BOUNDED_COMPILED_CHRONOLOGY_AND_PREPARED_V2_QUALIFIED_FULL_P0_P3_OPEN",
+        "result_path": "docs/upgrades/q121-16/intrabar_numba_chronology_result.json",
+        "result_sha256": "7aecd99675772efff585de1c1210ff8b33683ee77d3723f09efdce7f6f099f23"
+      },
+      {
+        "gate": "event-callback-outcome",
+        "original_status": "BOUNDED_CALLBACK_PREPARED_AND_NET_REPORT_PASS_FULL_PHASE_OPEN",
+        "result_path": "docs/upgrades/q121-16/event_outcomes_callback_result.json",
+        "result_sha256": "5ca67e88bda2a0692f6fe3c5709e55f5ef4f437b5a0319632f9a6873504a987f"
+      },
+      {
+        "gate": "expiry-retention",
+        "original_status": null,
+        "result_path": "docs/upgrades/q121-16/fill_bracket_expiry_result.json",
+        "result_sha256": "0b3ab32018a63edffde7d77bded9ffb9da9ae997f46d77ca42a5c7e27e57bfc7"
+      },
+      {
+        "gate": "fee-admission",
+        "original_status": "BOUNDED_EXACT_NATIVE_PUBLIC_PREPARED_RETENTION_OWNERSHIP_QUALIFIED_FULL_P0_P1_P3_OPEN",
+        "result_path": "docs/upgrades/q121-16/intrabar_entry_margin_native_result.json",
+        "result_sha256": "08e7562b0bf547f5cedd4c0f4a87011b5030e596707d38eb7ec926647604e8a6"
+      },
+      {
+        "gate": "fill-replay-display",
+        "original_status": "FILL_REPLAY_V2_AUDIT_AND_DEFAULT_REPORT_SCOPED_QUALIFIED_FULL_EXM_P0_P3_OPEN",
+        "result_path": "docs/upgrades/q121-16/executed_outcomes_reporting_result.json",
+        "result_sha256": "66eecd7ced67a29681225b11441706a02be3177ba2f9de6e84706150f2c3f1fb"
+      },
+      {
+        "gate": "funded-correction-unpaid",
+        "original_status": "PASS_THREE_FUNDED_PUBLIC_CONTROLS_PENDING_CUSTODY",
+        "result_path": "docs/upgrades/q121-16/financial_funded_public_tail_result.json",
+        "result_sha256": "e1011ab44c33db48cc756bb4b4d78ad1ed0de8d42f01432ebbc4553a5cd0202c"
+      },
+      {
+        "gate": "multi-tp",
+        "original_status": "MULTI_TP_RUST_PUBLIC_PREPARED_SCOPED_QUALIFIED_P0_P3_16_7_16_8_OPEN",
+        "result_path": "docs/upgrades/q121-16/intrabar_multi_tp_public_result.json",
+        "result_sha256": "e050397f7f9eaf26fbf10fc6d739fee665d51f9a452545b946876ea2d81b136b"
+      },
+      {
+        "gate": "native-clock",
+        "original_status": "SCOPED_PUBLIC_RUST_WITH_COLD_RECOVERY_FULL_P0_OPEN",
+        "result_path": "docs/upgrades/q121-16/event_chronology_public_rust_result.json",
+        "result_sha256": "d96ec3a0d8df53994b26e0657d06163a0d59a44c6efb2da45a22abb5b9577f00"
+      },
+      {
+        "gate": "old-installed",
+        "original_status": "PASS_NAMED_INSTALLED_EXECUTION_EXPORT_COLD_CUSTODY_REQUIRED",
+        "result_path": "docs/upgrades/q121-16/installed_execution_result.json",
+        "result_sha256": "0da1b42480a2b3b0241ea1d86c604b3ef1d322c3febf3b64f578bd072915610d"
+      },
+      {
+        "gate": "opening-clock",
+        "original_status": "SCOPED_PUBLIC_PYTHON_V4_PASS_FULL_P0_AND_P3_OPEN",
+        "result_path": "docs/upgrades/q121-16/event_chronology_public_result.json",
+        "result_sha256": "51ab691ca91a5fb858af6410b12cbfc82c8a1bed6b38f927a0c8f8403844110a"
+      },
+      {
+        "gate": "partial-cancel",
+        "original_status": null,
+        "result_path": "docs/upgrades/q121-16/fill_bracket_lifecycle_result.json",
+        "result_sha256": "22745a6af3e4335e4274b7cf66628c8bb34fd534496721d2f67d2fdab8d00a6c"
+      },
+      {
+        "gate": "path-risk",
+        "original_status": "BOUNDED_CHRONOLOGICAL_INTRABAR_LOCAL_QUALIFIED_FULL_P0_P3_OPEN",
+        "result_path": "docs/upgrades/q121-16/intrabar_ordered_risk_result.json",
+        "result_sha256": "2de05641807e9f0af12a611485166c549f1c477b2787e2d79693f645c5a837e4"
+      },
+      {
+        "gate": "prepared",
+        "original_status": "SHARED_PREPARATION_AND_IMMUTABLE_CONSUMER_PASS_PUBLIC_IR_WFO_OPEN",
+        "result_path": "docs/upgrades/q121-16/event_chronology_prepared_result.json",
+        "result_sha256": "e268a4ea3d6290036f54f2fc3a4a47f59eb2af4bb99580d984af710ac9124dcb"
+      },
+      {
+        "gate": "recorded-algorithm",
+        "original_status": null,
+        "result_path": "docs/upgrades/q121-16/recorded_algorithm_public_result.json",
+        "result_sha256": "a70684fe6b91f9f022c180514997098a8439139466ca32a0931f3a1ec54497e6"
+      },
+      {
+        "gate": "recorded-lifecycle",
+        "original_status": null,
+        "result_path": "docs/upgrades/q121-16/recorded_lifecycle_public_result.json",
+        "result_sha256": "da7d23b2961b069252f50a46857b22d19fbc5ffd42b7d14186237e5bbf0b779e"
+      },
+      {
+        "gate": "scalar",
+        "original_status": "BOUNDED_EXISTING_OWNER_SCALAR_PASS_NATIVE_SCOPED_CANCEL_AND_FULL_P0_P3_OPEN",
+        "result_path": "docs/upgrades/q121-16/event_chronology_scalar_result.json",
+        "result_sha256": "974de83c4fc745b69826e3ab1021ccbbed26fed2916c1eee5af9d65793eccf73"
+      },
+      {
+        "gate": "score-boundary",
+        "original_status": "TYPED_PUBLIC_SCALAR_AND_PREPARED_CONSUMER_QUALIFIED_FULL_PUBLIC_WFO_OPEN",
+        "result_path": "docs/upgrades/q121-16/event_chronology_public_score_boundary_result.json",
+        "result_sha256": "7686973df004dc4eb4540c9e8e09bc743dece152ab240467f8cd9c5a0ab32f0b"
+      },
+      {
+        "gate": "typed-request",
+        "original_status": "BOUNDED_EXACT_TYPED_FFI_NATIVE_PASS_PYTHON_CACHE_IR_WFO_OPEN",
+        "result_path": "docs/upgrades/q121-16/event_chronology_request_ffi_result.json",
+        "result_sha256": "9fc2ddf0a998d47d7949797ed00fd46165f35f5547668f58c9323d21e466adba"
+      },
+      {
+        "gate": "venue-attached",
+        "original_status": "PASS_EIGHT_ACTUAL_ATTACHED_ACCOUNTS_FULL_COLD",
+        "result_path": "docs/upgrades/q121-16/venue_attached_public_result.json",
+        "result_sha256": "27c2afc9a413a45eb7140efaf8ed992bc6dd381b550e393476705070804b5a52"
+      },
+      {
+        "gate": "wfo-policy",
+        "original_status": "BOUNDED_SAVED_POLICY_AND_SELECTED_HOLDOUT_QUALIFIED",
+        "result_path": "docs/upgrades/q121-16/intrabar_policy_handoff_result.json",
+        "result_sha256": "3efff3f760f51d1830b9bf9e89ae7d482a8955f4edb8150b7782dcf99a4aaa01"
+      },
+      {
+        "gate": "wfo-scope",
+        "original_status": "SCOPED_COLD_REPORT_QUALIFIED_FULL_PHASE_OPEN",
+        "result_path": "docs/upgrades/q121-16/wfo_outcome_scope_result.json",
+        "result_sha256": "5fc7a5af91256e1697148a41facc5f810ea2a237c15d7e2c72b4c9418c062ceb"
+      }
+    ]
+  },
+  "new_account_runs": 0,
+  "optimizer_runs": 0,
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "register": {
+    "apf_terminal": {
+      "path": ".maturin/q121-16-8/attempt-002/apf-report-closure-01/closure/final-validation.json",
+      "sha256": "5fccd97ff72c4b6ebccd836443486fe46eef9bb9fdb99c3f5511287887bd6fbf"
+    },
+    "dispositions": {
+      "ACCEPTED_LIMIT_NOT_TEST_PASS": 3,
+      "OPEN_MAIN_LITERAL_ADOPTION": 126,
+      "QUALIFIED_SELECTED_LITERAL_PROFILE": 181
+    },
+    "fields": 734,
+    "manifests": [
+      {
+        "accepted_on_current_candidate": false,
+        "frozen_original": "docs/upgrades/q121-01/evidence/acceptance_coverage_matrix.json",
+        "original_bindings": {
+          "docs/upgrades/q121-01/evidence/acceptance_coverage_matrix.json": "MATCH",
+          "docs/upgrades/q121-16/acceptance_closure_v1_4.json": "MATCH",
+          "docs/upgrades/q121-16/final_coverage_overlay.json": "MATCH"
+        }
+      },
+      {
+        "accepted_on_current_candidate": false,
+        "frozen_original": "docs/upgrades/q121-01/evidence/acceptance_data_manifest.json",
+        "original_bindings": {
+          "docs/upgrades/q121-01/evidence/acceptance_data_manifest.json": "MATCH",
+          "docs/upgrades/q121-16/acceptance_data_manifest.json": "MATCH"
+        }
+      },
+      {
+        "accepted_on_current_candidate": false,
+        "frozen_original": "docs/upgrades/q121-01/evidence/certification_scope_matrix.json",
+        "original_bindings": {
+          "docs/upgrades/q121-01/evidence/certification_scope_matrix.json": "MATCH",
+          "docs/upgrades/q121-16/certification_scope_matrix.json": "MATCH",
+          "docs/upgrades/q121-16/release_capability_matrix.json": "MATCH"
+        }
+      },
+      {
+        "accepted_on_current_candidate": false,
+        "frozen_original": "docs/upgrades/q121-01/evidence/real_strategy_pilot_registry.json",
+        "original_bindings": {
+          "docs/upgrades/q121-01/evidence/real_strategy_pilot_registry.json": "MATCH",
+          "docs/upgrades/q121-16/documentation_example_results.json": "MATCH",
+          "docs/upgrades/q121-16/real_strategy_pilot_registry.json": "MATCH"
+        }
+      },
+      {
+        "accepted_on_current_candidate": false,
+        "frozen_original": "docs/upgrades/q121-01/evidence/test_execution_plan.json",
+        "original_bindings": {
+          "docs/upgrades/q121-01/evidence/test_execution_plan.json": "MATCH",
+          "docs/upgrades/q121-16/full_test_and_mutation_index.json": "MATCH",
+          "docs/upgrades/q121-16/test_execution_plan.json": "MATCH"
+        }
+      }
+    ],
+    "records": 310,
+    "register": {
+      "path": "docs/upgrades/q121-16/effective_requirement_register_apf_reporting.json",
+      "sha256": "c06212dc0c61f6ae2ada7d56eb7abd5ce00543d208a77c8a9802f52c8c0281ba"
+    },
+    "unresolved_record_ids": [
+      "T05",
+      "T06",
+      "T08",
+      "T11",
+      "T13",
+      "T14",
+      "T16",
+      "T19",
+      "T24",
+      "T32",
+      "T33",
+      "T35",
+      "T37",
+      "T39",
+      "T40",
+      "T43",
+      "T44",
+      "T49",
+      "T50",
+      "T55",
+      "T56",
+      "T57",
+      "T58",
+      "T63",
+      "T64",
+      "T67",
+      "T70",
+      "T72",
+      "T76",
+      "T77",
+      "T78",
+      "T79",
+      "T80",
+      "I72-07",
+      "I72-10",
+      "I72-12",
+      "I72-13",
+      "I72-16",
+      "I72-18",
+      "I72-20",
+      "I72-21",
+      "API-06",
+      "API-24",
+      "API-26",
+      "API-28",
+      "API-37",
+      "API-38",
+      "E121-09",
+      "E121-17",
+      "E121-19",
+      "E121-20",
+      "E121-21",
+      "E121-22",
+      "E121-24",
+      "E121-25",
+      "E121-27",
+      "E121-29",
+      "E121-30",
+      "E121-32",
+      "E121-33",
+      "E121-34",
+      "E121-36",
+      "E121-38",
+      "E121-39",
+      "E121-40",
+      "E121-41",
+      "E121-42",
+      "E121-43",
+      "E121-44",
+      "E121-45",
+      "E121-48",
+      "A121-07",
+      "A121-11",
+      "A121-12",
+      "A121-16",
+      "A121-18",
+      "A121-19",
+      "A121-21",
+      "A121-22",
+      "A121-24",
+      "HDA-01",
+      "HDA-02",
+      "HDA-04",
+      "HDA-07",
+      "HDA-08",
+      "HDA-09",
+      "HDA-11",
+      "HDA-13",
+      "HDA-14",
+      "HDA-15",
+      "HDA-16",
+      "LEG-03",
+      "LEG-07",
+      "LEG-08",
+      "LEG-10",
+      "LEG-11",
+      "LEG-12",
+      "ATM-01",
+      "ATM-02",
+      "ATM-03",
+      "ATM-04",
+      "ATM-05",
+      "ATM-06",
+      "ATM-11",
+      "ATM-12",
+      "CAU-08",
+      "ECO-01",
+      "ECO-02",
+      "ECO-03",
+      "ECO-04",
+      "ECO-06",
+      "ECO-07",
+      "ECO-08",
+      "ECO-10",
+      "ECO-11",
+      "ECO-12",
+      "ACC-01",
+      "ACC-04",
+      "ACC-05",
+      "ACC-06",
+      "ACC-07",
+      "ACC-08",
+      "ACC-09",
+      "ACC-10",
+      "ACC-11",
+      "ACC-12"
+    ],
+    "work_package_index": {
+      "path": "docs/upgrades/q121-16/current_acceptance_integration.json",
+      "sha256": "78db89d5dae60446d09464c156d41fb1bba499dea032ae2962bd5199119740a8"
+    },
+    "work_packages": 96
+  },
+  "saved_phase_terminals": {
+    "P3 route cost": {
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/execution-route-cost-01/final-custody.json",
+        "sha256": "126ca2a99dda6b463d638264c8dcd29818e474c7c926a6f1e0817b241f437e58"
+      },
+      "receipt_status": "PASS_P3_ROUTE_COST_HOST_CUSTODY_WITH_RETAINED_FAILURES",
+      "result": {
+        "path": "docs/upgrades/q121-16/execution_route_cost_result.json",
+        "sha256": "45faf0bc127eb5c725e40e5373907a63a43fd10d1517e427e475ad55ed5578ed"
+      }
+    },
+    "manifest integration": {
+      "receipt": {
+        "path": ".maturin/q121-16-8/attempt-002/final-acceptance-integration-01/final-custody.json",
+        "sha256": "42eebc83810d1d1e8125c378ba9880334496be5418955727d5d8d88189850645"
+      },
+      "receipt_status": "PASS_CURRENT_ACCEPTANCE_INTEGRATION_HOST_CUSTODY",
+      "result": {
+        "path": "docs/upgrades/q121-16/final_acceptance_integration_result.json",
+        "sha256": "3864aae972f1651b448854784c4adf0e7c575f7b9c09396ab516cdd44af97223"
+      }
+    },
+    "mature actual work": {
+      "receipt": {
+        "path": ".maturin/q121-16-8/attempt-002/work-lineage-closure-01/closure/final-validation.json",
+        "sha256": "428c81dca5509fd7226371cf9cc4cb7a56a575ab07bfed49315bb0b8b0d55727"
+      },
+      "receipt_status": "PASS_WORK_OWNER_CORRECTION_LIFETIME_ARTIFACT_AND_HOST_CUSTODY",
+      "result": {
+        "path": "docs/upgrades/q121-16/final_work_owner_result.json",
+        "sha256": "fbc37d9500030abfe67bccce9e264b31f1c462f3e4e7ecb6aaf962031d2900df"
+      }
+    }
+  }
+}

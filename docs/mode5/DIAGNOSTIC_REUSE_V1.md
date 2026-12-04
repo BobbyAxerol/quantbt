@@ -79,6 +79,17 @@ Recover validates chunk digests, the exact inventory and trial cardinality.
 An absent completion marker stays `PARTIAL_INTERRUPTED`, even when chunks are
 readable. Recovery is evidence inspection, not account/Optuna RNG continuation.
 
+New exports use completion schema `quantbt.mode5.diagnostic_audit.v2` and a
+durable `publication_pending.json` sentinel before the first chunk. A visible
+completion file alone is insufficient: recovery stays partial while pending
+exists. Pending is removed only after completion file/directory fsync succeeds.
+`PublicationCleanupError(data_committed=True)` means data commit succeeded but
+pending cleanup failed; the producer is sealed and the warning must be retained.
+Recovery exposes `pending` and `durability` separately from logical status.
+Historical V1 archives keep their logical result with `LEGACY_UNCERTIFIED`;
+they are never silently upgraded or rewritten. This protocol assumes a trusted
+POSIX local filesystem, not arbitrary remote storage or power-loss emulation.
+
 `recover_master_panels` reads every available baseline/T1/T2 comparison cell,
 not only a winner. Historical summary rows retain their original labels and
 missing full-trial/path status. Matching parameters alone never authorizes

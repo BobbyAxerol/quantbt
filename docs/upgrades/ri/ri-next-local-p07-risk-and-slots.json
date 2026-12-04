@@ -1,0 +1,216 @@
+{
+  "schema": "quantbt.ri.next_local_risk_slots_receipt.v1",
+  "phase": "ri-next-local-p07-risk-and-slots",
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-28T23:02:04.218263+00:00",
+  "steps": [
+    {
+      "step": 31,
+      "status": "SCOPED_PASS",
+      "observed": "Eight original risk observations and eight package books with original profile, account and reserve IDs."
+    },
+    {
+      "step": 32,
+      "status": "SCOPED_PASS",
+      "observed": "Pinned recall test at cutoff 24, independent finite isolated shock, coherent and basis pair, and explicit absent grid."
+    },
+    {
+      "step": 33,
+      "status": "SCOPED_PASS",
+      "observed": "Original GTD expiry, two same-order partial fills and reserve release; cancel-effectiveness retains the native fills."
+    },
+    {
+      "step": 34,
+      "status": "SCOPED_PASS",
+      "observed": "Original reduction executes under cash/risk pressure, stale IOC cancels. A unified full-slot protective roster remains open."
+    },
+    {
+      "step": 35,
+      "status": "SCOPED_PASS",
+      "observed": "Published native and APF scopes with plan-only matched slot arms, size and native path limitations."
+    }
+  ],
+  "approval": {
+    "local": "APPROVED",
+    "new_local": false,
+    "phase_8": "ADVANCE_APPROVED",
+    "separate": [
+      "fresh finance replay",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "baseline": {
+    "ri": "65990047b2339d8802b325ce17880d85de239ae3",
+    "q121": "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+    "source": "f78a3aa61913bc1b43b7a829fc9be08df517c3d3",
+    "tree": "f56b1e6967c414cea81ec427e172463d2b275c25",
+    "source_pack": {
+      "sha256": "d052eda4744424c8bf76ffd8f2c6db5b1dc333e43cc33eea30e83cc919238a02",
+      "bytes": 1405096,
+      "candidate_commit": "f78a3aa61913bc1b43b7a829fc9be08df517c3d3",
+      "candidate_tree": "f56b1e6967c414cea81ec427e172463d2b275c25",
+      "exact_parents": [
+        "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+        "65990047b2339d8802b325ce17880d85de239ae3"
+      ]
+    }
+  },
+  "parallel": {
+    "terminal": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/exit-custody.json",
+      "sha256": "902cf67c0e95b2ec9664c1991d2b2f66e7b7a36e7ac3acd779932b2445532217"
+    },
+    "shared_path": "upgrade/implement.md",
+    "hunks": "DISJOINT",
+    "overlap": [
+      "physical action status",
+      "cash reserves",
+      "FX receipt and valuation cutoffs"
+    ],
+    "owners": [
+      "Q121",
+      "RI-09",
+      "RI-10",
+      "APF"
+    ],
+    "order": "Stage terminal /61, then read RI scopes. Q121 /62 remains in flight.",
+    "inherited": {
+      "status": "OPEN",
+      "missing": 15988,
+      "changed": 3
+    }
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-09/next-local-risk-slots-01/attempt-001/admission.json",
+    "sha256": "c2673fcac4433a8f0589f8763b9c5e11095674d84ca646269911265519a59002"
+  },
+  "verification": {
+    "source_tests": 47,
+    "test_log": {
+      "path": "upgrade/private/ri/RI-09/next-local-risk-slots-01/attempt-001/logs/source-tests.log",
+      "sha256": "c6b074f9fd254a7d9a1fcf48132f3f191a1a28a527451f57c6ba19074446e698"
+    },
+    "cold": {
+      "path": "upgrade/private/ri/RI-09/next-local-risk-slots-01/attempt-001/retained-control/source-risk-slots.json",
+      "sha256": "e3ef54d7b860917e3bc1f1ac195698459383a7e2433342518a3373ae9635948d"
+    },
+    "risk_facts": {
+      "available_counts": 120000,
+      "due_counts": 1030000,
+      "full_actor_frontier_packet": "UNAVAILABLE_AT_24",
+      "native_quantum": "0.0001",
+      "nav": 59,
+      "qualification": "ORIGINAL_CERTIFIED_JUNIT_AND_PINNED_ASSERTIONS",
+      "shortfall_counts": 910000,
+      "status": "SolventButCurrencyShortfall",
+      "test_id": "test_recalled_financed_graph_is_solvent_but_cash_short_without_free_repayment"
+    },
+    "shock_scope": {
+      "basis_shock_change": -20,
+      "coherent_shock_change": 0,
+      "isolated_long_root_fraction": "3/38",
+      "no_breach": {
+        "status": "NO_BREACH_WITHIN_TESTED_RANGE",
+        "tested": [
+          0,
+          0.05
+        ]
+      },
+      "nonmonotone_case": {
+        "grid": [
+          0,
+          0.04,
+          0.07,
+          0.1
+        ],
+        "interpolation": null,
+        "margin": [
+          5,
+          -1,
+          2,
+          1
+        ],
+        "observed_breach": 0.04
+      },
+      "retained_joint_positions": [
+        1,
+        -1
+      ],
+      "sampled_first_breach_bracket": [
+        0.05,
+        0.1
+      ],
+      "source": "INDEPENDENT_REGISTERED_MATH_CONTROL",
+      "unsupported_native_joint_grid": {
+        "reason": "NO_ORIGINAL_SCENARIO_ROWS_OR_MATCHED_SIZE_BINDING",
+        "status": "UNAVAILABLE"
+      }
+    },
+    "slot_disposition": "PLAN_ONLY",
+    "native_book_count": 8,
+    "tested_source_pins": 815,
+    "replay_calls": 0,
+    "optimizer_calls": 0,
+    "holdout_looks": 0
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-09/next-local-risk-slots-01/attempt-001/custody.json",
+      "sha256": "7c3ad2dbade3f4be210eb188d397cb017ad9d55e62ffada4426381bf729ece49"
+    },
+    "status": "PASS",
+    "after": {
+      "bytes": 5426794496,
+      "inodes": 5556638
+    },
+    "observed_free_bytes": 37650432,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 82,
+    "retained_bytes": 1656181
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-09",
+        "RI-10",
+        "Q121"
+      ],
+      "status": "OPEN",
+      "item": "Native bounded scenario authority and scoped APF physical sizing bindings."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "Q121"
+      ],
+      "status": "OPEN",
+      "item": "Original full cutoff-24 cash-shortfall snapshot."
+    },
+    {
+      "owner": [
+        "Q121",
+        "portfolio owner"
+      ],
+      "status": "OPEN",
+      "items": [
+        "SAME_CAPITAL_MATCHED_SLOT_POLICY_ARMS",
+        "EXACT_CAMPAIGN_OPPORTUNITY_AND_ADMISSION_ROSTER",
+        "REJECT_MISS_EXPIRY_ROSTER",
+        "PRIORITY_AND_RESOURCE_DISPLACEMENT",
+        "FULL_SLOT_PROTECTED_REDUCE_RISK"
+      ]
+    },
+    {
+      "owner": [
+        "Q121"
+      ],
+      "status": "OPEN",
+      "item": "Inherited custody."
+    }
+  ],
+  "next_phase": "ri-next-local-p08-pilot-usability"
+}

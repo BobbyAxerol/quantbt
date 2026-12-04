@@ -1,0 +1,890 @@
+{
+  "architecture": "PASS",
+  "base_commit": "abcb43c313f86bd7d692a79f28e33c0c89573784",
+  "baseline": {
+    "elf": "0b6faf9c4afc8006c17a7913c0c4cfeb2f7a43fb7123009bc3f1d089e57e71f6",
+    "rows": {
+      "False/11": {
+        "client": {
+          "10": [
+            [
+              0,
+              1
+            ],
+            [
+              109,
+              0,
+              100,
+              0
+            ]
+          ]
+        },
+        "metrics": {
+          "allocated_fee": 0.0,
+          "allocated_funding_cost": 0.0,
+          "allocated_slippage_cost": 0.0,
+          "avg_loss": null,
+          "avg_pnl": null,
+          "avg_profit": null,
+          "breakeven_count": 0.0,
+          "closed_count": 0.0,
+          "expected_payoff": null,
+          "largest_loss": null,
+          "largest_win": null,
+          "loss_count": 0.0,
+          "max_loss_streak": 0.0,
+          "max_win_streak": 0.0,
+          "mean_holding_bars": null,
+          "mean_holding_days": null,
+          "mean_mae_net_pnl": null,
+          "mean_mfe_net_pnl": null,
+          "mean_r_multiple": null,
+          "mean_return": null,
+          "median_pnl": null,
+          "net_pnl": 0.0,
+          "open_at_observation_end_count": 2.0,
+          "open_realized_net_pnl": -9.0,
+          "open_unrealized_pnl": null,
+          "payoff_ratio": null,
+          "profit_factor": null,
+          "top_profit_concentration": null,
+          "win_count": 0.0,
+          "win_rate": null
+        },
+        "pending": [
+          [
+            144115188075855879,
+            33,
+            9223372036854775811,
+            null,
+            0,
+            15,
+            null
+          ]
+        ],
+        "postings": {
+          "account.cash_postings": [
+            {
+              "account": 0,
+              "after_count": 91,
+              "available_at": 9,
+              "before_count": 109,
+              "bucket": "Available",
+              "currency": 0,
+              "definition_revision": 1,
+              "economic_at": 9,
+              "operation_id": 33,
+              "row": 4,
+              "source_event_id": 32
+            }
+          ],
+          "account.position_postings": [
+            {
+              "account": 0,
+              "after_average_entry": 0.0,
+              "after_lots": 0,
+              "after_realized_native_count": -6,
+              "available_at": 9,
+              "before_average_entry": 0.0,
+              "before_lots": 0,
+              "before_realized_native_count": 11,
+              "economic_at": 9,
+              "instrument": 0,
+              "operation_id": 33,
+              "row": 3,
+              "source_event_id": 32
+            }
+          ]
+        },
+        "reason": null,
+        "refusal": "V6 requires qualified cash, debt or transfer claims, ordinary native fills and supported carries",
+        "status": "available",
+        "terminal": [
+          [
+            "open",
+            null
+          ],
+          [
+            "open",
+            null
+          ]
+        ]
+      },
+      "False/35": {
+        "client": {
+          "10": [
+            [
+              0,
+              1
+            ],
+            [
+              109,
+              0,
+              100,
+              0
+            ]
+          ],
+          "15": [
+            [
+              0,
+              1
+            ],
+            [
+              91,
+              0,
+              90,
+              10
+            ]
+          ]
+        },
+        "metrics": {
+          "allocated_fee": 6.0,
+          "allocated_funding_cost": 0.0,
+          "allocated_slippage_cost": null,
+          "avg_loss": -8.5,
+          "avg_pnl": -8.5,
+          "avg_profit": null,
+          "breakeven_count": 0.0,
+          "closed_count": 2.0,
+          "expected_payoff": -8.5,
+          "largest_loss": -9.0,
+          "largest_win": null,
+          "loss_count": 2.0,
+          "max_loss_streak": 2.0,
+          "max_win_streak": 0.0,
+          "mean_holding_bars": null,
+          "mean_holding_days": 4.050925925925926e-13,
+          "mean_mae_net_pnl": null,
+          "mean_mfe_net_pnl": null,
+          "mean_r_multiple": null,
+          "mean_return": null,
+          "median_pnl": -8.5,
+          "net_pnl": -17.0,
+          "open_at_observation_end_count": 0.0,
+          "open_realized_net_pnl": 0.0,
+          "open_unrealized_pnl": 0.0,
+          "payoff_ratio": null,
+          "profit_factor": 0.0,
+          "top_profit_concentration": null,
+          "win_count": 0.0,
+          "win_rate": 0.0
+        },
+        "pending": [
+          [
+            144115188075855879,
+            33,
+            9223372036854775811,
+            null,
+            0,
+            15,
+            18
+          ]
+        ],
+        "postings": {
+          "account.cash_postings": [
+            {
+              "account": 0,
+              "after_count": 91,
+              "available_at": 9,
+              "before_count": 109,
+              "bucket": "Available",
+              "currency": 0,
+              "definition_revision": 1,
+              "economic_at": 9,
+              "operation_id": 33,
+              "row": 4,
+              "source_event_id": 32
+            }
+          ],
+          "account.position_postings": [
+            {
+              "account": 0,
+              "after_average_entry": 0.0,
+              "after_lots": 0,
+              "after_realized_native_count": -6,
+              "available_at": 9,
+              "before_average_entry": 0.0,
+              "before_lots": 0,
+              "before_realized_native_count": 11,
+              "economic_at": 9,
+              "instrument": 0,
+              "operation_id": 33,
+              "row": 3,
+              "source_event_id": 32
+            }
+          ]
+        },
+        "reason": null,
+        "refusal": "V6 requires qualified cash, debt or transfer claims, ordinary native fills and supported carries",
+        "status": "available",
+        "terminal": [
+          [
+            "closed",
+            35
+          ],
+          [
+            "closed",
+            35
+          ]
+        ]
+      },
+      "True/11": {
+        "client": {
+          "10": [
+            [
+              0,
+              1
+            ],
+            [
+              109,
+              0,
+              100,
+              0
+            ]
+          ]
+        },
+        "metrics": {
+          "allocated_fee": 0.0,
+          "allocated_funding_cost": 0.0,
+          "allocated_slippage_cost": 0.0,
+          "avg_loss": null,
+          "avg_pnl": null,
+          "avg_profit": null,
+          "breakeven_count": 0.0,
+          "closed_count": 0.0,
+          "expected_payoff": null,
+          "largest_loss": null,
+          "largest_win": null,
+          "loss_count": 0.0,
+          "max_loss_streak": 0.0,
+          "max_win_streak": 0.0,
+          "mean_holding_bars": null,
+          "mean_holding_days": null,
+          "mean_mae_net_pnl": null,
+          "mean_mfe_net_pnl": null,
+          "mean_r_multiple": null,
+          "mean_return": null,
+          "median_pnl": null,
+          "net_pnl": 0.0,
+          "open_at_observation_end_count": 2.0,
+          "open_realized_net_pnl": -9.0,
+          "open_unrealized_pnl": null,
+          "payoff_ratio": null,
+          "profit_factor": null,
+          "top_profit_concentration": null,
+          "win_count": 0.0,
+          "win_rate": null
+        },
+        "pending": [
+          [
+            144115188075855879,
+            33,
+            9223372036854775811,
+            null,
+            0,
+            15,
+            null
+          ]
+        ],
+        "postings": {
+          "account.cash_postings": [
+            {
+              "account": 0,
+              "after_count": 91,
+              "available_at": 9,
+              "before_count": 109,
+              "bucket": "Available",
+              "currency": 0,
+              "definition_revision": 1,
+              "economic_at": 9,
+              "operation_id": 33,
+              "row": 4,
+              "source_event_id": 32
+            }
+          ],
+          "account.position_postings": [
+            {
+              "account": 0,
+              "after_average_entry": 0.0,
+              "after_lots": 0,
+              "after_realized_native_count": -6,
+              "available_at": 9,
+              "before_average_entry": 0.0,
+              "before_lots": 0,
+              "before_realized_native_count": 11,
+              "economic_at": 9,
+              "instrument": 0,
+              "operation_id": 33,
+              "row": 3,
+              "source_event_id": 32
+            }
+          ]
+        },
+        "reason": null,
+        "refusal": "V6 requires qualified cash, debt or transfer claims, ordinary native fills and supported carries",
+        "status": "available",
+        "terminal": [
+          [
+            "open",
+            null
+          ],
+          [
+            "open",
+            null
+          ]
+        ]
+      },
+      "True/35": {
+        "client": {
+          "10": [
+            [
+              0,
+              1
+            ],
+            [
+              109,
+              0,
+              100,
+              0
+            ]
+          ],
+          "15": [
+            [
+              0,
+              1
+            ],
+            [
+              91,
+              0,
+              90,
+              10
+            ]
+          ]
+        },
+        "metrics": {
+          "allocated_fee": 6.0,
+          "allocated_funding_cost": 0.0,
+          "allocated_slippage_cost": null,
+          "avg_loss": -8.5,
+          "avg_pnl": -8.5,
+          "avg_profit": null,
+          "breakeven_count": 0.0,
+          "closed_count": 2.0,
+          "expected_payoff": -8.5,
+          "largest_loss": -9.0,
+          "largest_win": null,
+          "loss_count": 2.0,
+          "max_loss_streak": 2.0,
+          "max_win_streak": 0.0,
+          "mean_holding_bars": null,
+          "mean_holding_days": 4.050925925925926e-13,
+          "mean_mae_net_pnl": null,
+          "mean_mfe_net_pnl": null,
+          "mean_r_multiple": null,
+          "mean_return": null,
+          "median_pnl": -8.5,
+          "net_pnl": -17.0,
+          "open_at_observation_end_count": 0.0,
+          "open_realized_net_pnl": 0.0,
+          "open_unrealized_pnl": 0.0,
+          "payoff_ratio": null,
+          "profit_factor": 0.0,
+          "top_profit_concentration": null,
+          "win_count": 0.0,
+          "win_rate": 0.0
+        },
+        "pending": [
+          [
+            144115188075855879,
+            33,
+            9223372036854775811,
+            null,
+            0,
+            15,
+            18
+          ]
+        ],
+        "postings": {
+          "account.cash_postings": [
+            {
+              "account": 0,
+              "after_count": 91,
+              "available_at": 9,
+              "before_count": 109,
+              "bucket": "Available",
+              "currency": 0,
+              "definition_revision": 1,
+              "economic_at": 9,
+              "operation_id": 33,
+              "row": 4,
+              "source_event_id": 32
+            }
+          ],
+          "account.position_postings": [
+            {
+              "account": 0,
+              "after_average_entry": 0.0,
+              "after_lots": 0,
+              "after_realized_native_count": -6,
+              "available_at": 9,
+              "before_average_entry": 0.0,
+              "before_lots": 0,
+              "before_realized_native_count": 11,
+              "economic_at": 9,
+              "instrument": 0,
+              "operation_id": 33,
+              "row": 3,
+              "source_event_id": 32
+            }
+          ]
+        },
+        "reason": null,
+        "refusal": "V6 requires qualified cash, debt or transfer claims, ordinary native fills and supported carries",
+        "status": "available",
+        "terminal": [
+          [
+            "closed",
+            35
+          ],
+          [
+            "closed",
+            35
+          ]
+        ]
+      }
+    },
+    "scratch_absent": true,
+    "wheel": "7261d8621b3b360b59cddf6c65119a49361aeb039580335778ba1c9831649fac"
+  },
+  "cases": {
+    "direct-wheel": {
+      "junit_sha256": "104077a7f3a60d9fd032ee4be57d469bef706772218d718251a40f505d290bd3",
+      "passed": 215
+    },
+    "focused-final": {
+      "junit_sha256": "567d45075010552c0ac3933e9475acaf63ce5a85bc5fad76bbb4d9a68727db87",
+      "passed": 11
+    },
+    "foreign_fee_installed": {
+      "junit_sha256": "fd0ad28cfb43645c3755af259d04bf786fb5a15352ffbc01e3887f2f73e73ad2",
+      "passed": 2
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "9412ea98565a841439c29e84a8ba8d92d4e161a1911b521be90979e6f2d61e45",
+  "cold": {
+    "capture": {
+      "core_wheel_sha256": "dcb4398801f1299904f4d049148f736ca3594a42dc594469dbe4ef379412e349",
+      "native_elf_sha256": "e90daf0f80812efbbcc15422f1f8b571433cc6984a19f0d387f31e43ca5b58aa",
+      "pid": 70,
+      "rows": {
+        "isolated-correction-after-cut-checkpoint.bin.gz": {
+          "archive": "b1c43e2d048742914c8ddc190d05d32573b8a096c02d6666285c80a24f4eb69c",
+          "content": "7433a0be42834708e8b448a3de1d7a17e0815cecece4531860cf7da34f0f5e4b"
+        },
+        "isolated-correction-after-cut-inputs.bin.gz": {
+          "archive": "887ca097dfdcb4633cedbe339bb4505a6be5ebaa97a38c13e42d281b2d459b34",
+          "content": "dda8eb2ad0db3b114ea57ca35c65915e33fe23faa6d7fc6b033f8664c824ef0e"
+        },
+        "isolated-fee-only-correction-checkpoint.bin.gz": {
+          "archive": "81c05eded5deb6a21eb5024be695858d212a9fda58122a350697729ca00630fe",
+          "content": "afd359dc889d1fc055e8b6ff37fec1aef73395d56f29cb3367ea54550fb4b056"
+        },
+        "isolated-fee-only-correction-inputs.bin.gz": {
+          "archive": "8cd478425bc3bcb42b13cc88ea605e425ec23d8d1b269c71b89411b35a8ed235",
+          "content": "3cbf14ae1ea9003f078ce463a922259370a4d8ac51727f75dc21f1293478da8d"
+        },
+        "pooled-pending-funding-and-correction-checkpoint.bin.gz": {
+          "archive": "62001adf10e983b4dfe4d8bd8da66c29971fb04e52fef9549986ca6b478b9dd2",
+          "content": "36238b3c115fd620de7cf1c05aa566c2488e9aba9ea513deb07bf8a707b756fc"
+        },
+        "pooled-pending-funding-and-correction-inputs.bin.gz": {
+          "archive": "bb0936bffb148b9fc08868373157254360d79305dbe8ec2e790584a3ab5f4144",
+          "content": "479b7172eacc7899c5b58a654f972e3c8af4fabda4fc794ddb2a13fe3f92582d"
+        }
+      },
+      "scratch_absent": true
+    },
+    "mixed": {
+      "core_wheel_sha256": "dcb4398801f1299904f4d049148f736ca3594a42dc594469dbe4ef379412e349",
+      "native_elf_sha256": "0b6faf9c4afc8006c17a7913c0c4cfeb2f7a43fb7123009bc3f1d089e57e71f6",
+      "pid": 11,
+      "rows": {
+        "isolated-fee-only-correction": {
+          "adapter": "REFUSED_PREDECESSOR",
+          "factory": "REFUSED_PREDECESSOR"
+        },
+        "pooled-pending-funding-and-correction": {
+          "adapter": "REFUSED_PREDECESSOR",
+          "factory": "REFUSED_PREDECESSOR"
+        }
+      },
+      "scratch_absent": true
+    },
+    "restore": {
+      "core_wheel_sha256": "dcb4398801f1299904f4d049148f736ca3594a42dc594469dbe4ef379412e349",
+      "native_elf_sha256": "e90daf0f80812efbbcc15422f1f8b571433cc6984a19f0d387f31e43ca5b58aa",
+      "pid": 74,
+      "rows": {
+        "isolated-correction-after-cut": {
+          "cash": [
+            [
+              0,
+              0,
+              91,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              92,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 13,
+          "fees": 6.0,
+          "final_receives": [
+            15,
+            31
+          ],
+          "net": -17.0,
+          "win_rate": 0.0
+        },
+        "isolated-fee-only-correction": {
+          "cash": [
+            [
+              0,
+              0,
+              108,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              92,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 13,
+          "fees": 6.0,
+          "final_receives": [
+            15,
+            31
+          ],
+          "net": 0.0,
+          "win_rate": 0.5
+        },
+        "pooled-pending-funding-and-correction": {
+          "cash": [
+            [
+              0,
+              0,
+              89,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              92,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 13,
+          "fees": 6.0,
+          "final_receives": [
+            18,
+            31
+          ],
+          "net": -19.0,
+          "win_rate": 0.0
+        },
+        "predecessor": {
+          "checkpoint": {
+            "archive": "9fa92802fb2a17db8dcf6c60a14b06311defff795fe769901024b588342b23b2",
+            "content": "e34d61193bd9df3690f4ffe18ba7f69b9c6ca06774ad33c637542518e1839327"
+          },
+          "inputs": {
+            "archive": "5d9287691cf1525c686283ffadf19a80e58a28361703528e63aaf5ec692eea0f",
+            "content": "923a90179f45c8b14fca9ddc5b83fee9bd296f503a41a79389c83f41f6d0e05a"
+          }
+        }
+      },
+      "scratch_absent": true
+    }
+  },
+  "core": {
+    "artifacts": {
+      "sdist": "28623e846f3858487590ddff252e2c34c51cb356b469a2b1a6b597fca340c2d1",
+      "sdist-wheel": "dcb4398801f1299904f4d049148f736ca3594a42dc594469dbe4ef379412e349",
+      "wheel": "dcb4398801f1299904f4d049148f736ca3594a42dc594469dbe4ef379412e349"
+    },
+    "build_manifest_sha256": "0546d5b7a19bc6917f080a7e3cd6af0fd9a3741d3e21c7a7579b13937e95685b"
+  },
+  "evidence_anchor": ".maturin/q121-16-8/attempt-002/imported-direct-correction-128",
+  "foreign_fee": {
+    "core_sha256": "dcb4398801f1299904f4d049148f736ca3594a42dc594469dbe4ef379412e349",
+    "native_elf_sha256": "e90daf0f80812efbbcc15422f1f8b571433cc6984a19f0d387f31e43ca5b58aa",
+    "rows": {
+      "False": {
+        "cash": [
+          [
+            0,
+            0,
+            385,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            392,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "closed": 2.0,
+        "fee": 9.0,
+        "fees": [
+          {
+            "currency": 1,
+            "fixing_at_ns": 4,
+            "journal_root_row": null,
+            "kind": "ORIGINAL_FEE_AUTHORITY_ONLY",
+            "native_fee_ordinal": 0,
+            "native_operation_row": 2,
+            "operation_id": 32,
+            "quote_available_at": 0,
+            "quote_dispatch_ordinal": 0,
+            "quote_economic_at": 0,
+            "quote_event_id": null,
+            "quote_maximum_age_ns": 100,
+            "quote_revision": 1,
+            "root_binding": "ACTUAL_NATIVE_CLOCK",
+            "root_dispatch_ordinal": 5,
+            "root_event_id": 32,
+            "source": "b284f8ee5af816be17bb69e685cbc57cb295be7efc8eeddd6a36a65bfceded8d",
+            "value_hex": "0x1.0000000000000p+1"
+          },
+          {
+            "currency": 1,
+            "fixing_at_ns": 4,
+            "journal_root_row": null,
+            "kind": "ORIGINAL_FEE_AUTHORITY_ONLY",
+            "native_fee_ordinal": 0,
+            "native_operation_row": 5,
+            "operation_id": 32,
+            "quote_available_at": 0,
+            "quote_dispatch_ordinal": 0,
+            "quote_economic_at": 0,
+            "quote_event_id": null,
+            "quote_maximum_age_ns": 100,
+            "quote_revision": 1,
+            "root_binding": "ACTUAL_NATIVE_CLOCK",
+            "root_dispatch_ordinal": 5,
+            "root_event_id": 32,
+            "source": "b284f8ee5af816be17bb69e685cbc57cb295be7efc8eeddd6a36a65bfceded8d",
+            "value_hex": "0x1.0000000000000p+1"
+          },
+          {
+            "account": 0,
+            "currency": 1,
+            "fixing_at_ns": 4,
+            "journal_root_row": null,
+            "kind": "CURRENT_FEE",
+            "native_count": 3,
+            "operation_id": 32,
+            "quote_available_at": 0,
+            "quote_dispatch_ordinal": 0,
+            "quote_economic_at": 0,
+            "quote_event_id": null,
+            "quote_maximum_age_ns": 100,
+            "quote_revision": 1,
+            "reporting_count": 6,
+            "root_binding": "ACTUAL_NATIVE_CLOCK",
+            "root_dispatch_ordinal": 5,
+            "root_event_id": 32,
+            "source": "b284f8ee5af816be17bb69e685cbc57cb295be7efc8eeddd6a36a65bfceded8d",
+            "value_hex": "0x1.0000000000000p+1"
+          }
+        ],
+        "net": 177.0,
+        "receive": [
+          26,
+          31
+        ]
+      },
+      "True": {
+        "cash": [
+          [
+            0,
+            0,
+            385,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            392,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "closed": 2.0,
+        "fee": 9.0,
+        "fees": [
+          {
+            "currency": 1,
+            "fixing_at_ns": 4,
+            "journal_root_row": null,
+            "kind": "ORIGINAL_FEE_AUTHORITY_ONLY",
+            "native_fee_ordinal": 0,
+            "native_operation_row": 2,
+            "operation_id": 32,
+            "quote_available_at": 0,
+            "quote_dispatch_ordinal": 0,
+            "quote_economic_at": 0,
+            "quote_event_id": null,
+            "quote_maximum_age_ns": 100,
+            "quote_revision": 1,
+            "root_binding": "ACTUAL_NATIVE_CLOCK",
+            "root_dispatch_ordinal": 5,
+            "root_event_id": 32,
+            "source": "d5f80b91ef837b15586cd2ce3d1ade3f3be3c17f446d8d92539882b7cd60d1d5",
+            "value_hex": "0x1.0000000000000p+1"
+          },
+          {
+            "currency": 1,
+            "fixing_at_ns": 4,
+            "journal_root_row": null,
+            "kind": "ORIGINAL_FEE_AUTHORITY_ONLY",
+            "native_fee_ordinal": 0,
+            "native_operation_row": 5,
+            "operation_id": 32,
+            "quote_available_at": 0,
+            "quote_dispatch_ordinal": 0,
+            "quote_economic_at": 0,
+            "quote_event_id": null,
+            "quote_maximum_age_ns": 100,
+            "quote_revision": 1,
+            "root_binding": "ACTUAL_NATIVE_CLOCK",
+            "root_dispatch_ordinal": 5,
+            "root_event_id": 32,
+            "source": "d5f80b91ef837b15586cd2ce3d1ade3f3be3c17f446d8d92539882b7cd60d1d5",
+            "value_hex": "0x1.0000000000000p+1"
+          },
+          {
+            "account": 0,
+            "currency": 1,
+            "fixing_at_ns": 4,
+            "journal_root_row": null,
+            "kind": "CURRENT_FEE",
+            "native_count": 3,
+            "operation_id": 32,
+            "quote_available_at": 0,
+            "quote_dispatch_ordinal": 0,
+            "quote_economic_at": 0,
+            "quote_event_id": null,
+            "quote_maximum_age_ns": 100,
+            "quote_revision": 1,
+            "reporting_count": 6,
+            "root_binding": "ACTUAL_NATIVE_CLOCK",
+            "root_dispatch_ordinal": 5,
+            "root_event_id": 32,
+            "source": "d5f80b91ef837b15586cd2ce3d1ade3f3be3c17f446d8d92539882b7cd60d1d5",
+            "value_hex": "0x1.0000000000000p+1"
+          }
+        ],
+        "net": 177.0,
+        "receive": [
+          26,
+          31
+        ]
+      }
+    }
+  },
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "f6634cb6b4873e082b6edd03c65e17b8e2d76c9d3b42a1b9f65f4664377eb036",
+    "shared_regression": "PASS_IDENTICAL_WHEEL_REGRESSION_JOIN",
+    "smoke_seconds": 6.310768413823098
+  },
+  "native": {
+    "build_receipt_sha256": "532e42d09efc032117fd14178b0b279d72d7b4012a2984753c33f20615cc8d71",
+    "elf_sha256": "e90daf0f80812efbbcc15422f1f8b571433cc6984a19f0d387f31e43ca5b58aa",
+    "wheel_sha256": "ef025b61d97b6f8a822688215760a2ca384ca49bac9bcdae6f29c60f98954b87"
+  },
+  "rust_ignored": 12,
+  "rust_passed": 1095,
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R4",
+    "R5",
+    "R6",
+    "R8",
+    "R10"
+  ],
+  "status": "SCOPED_IMPORTED_DIRECT_CORRECTIONS_PASS",
+  "whole_requested_program_complete": false
+}

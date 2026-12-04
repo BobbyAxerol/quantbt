@@ -116,12 +116,150 @@ Do not choose a new matching or cost-allocation algorithm in reporting.
 Partial exits, scale-in/out, reversals, rejection and forced closure require
 existing completed identities/cost allocation; insufficient inputs yield N/A.
 
+The versioned `native_fill_replay_v2` executed-outcome producer admits actual
+audit-account before/after positions, realized PnL, cash, fees and signed funding.
+Its immutable source binds the full trace, result paths, native counters,
+terminal totals, currency and horizon. It records flat-to-flat position episodes;
+partial exits accumulate, reversals split the actual fee pro rata closed/opened
+quantity, and open residuals remain open. It does not infer strategy actions or
+reconstruct account economics from candles. Completed `full_report()` adds
+`closed_outcomes_v1` through these existing reducers. Other/unretained producers
+remain unavailable; an audit profile name alone is not a completeness witness.
+See [public reporting and text migration](PUBLIC_REPORTING.md#automatic-closed-position-outcomes).
+
+The additional cold native-currency financial reporting bridge is opt-in through
+the audited V2 request, not the legacy V1/score path. Its exact before-execution
+request witness and committed owner/header must agree with complete operation,
+fee, position and cash facts. The first profile is static, flat-opening,
+single-native-currency linear position episodes. Native realized counts and
+signed fees are reconciled exactly before conversion to report amounts. Partial
+exits remain open; reversal fees use rational closed/opened-lot allocation.
+Independent slippage and open unrealized are unavailable when not recorded;
+actual fill-price slippage is not subtracted a second time. The observed opening
+Available balance supplies only the closed-ledger native-currency baseline,
+not a claim of FX NAV or a canonical account return panel.
+
+The ordinary-order profile additionally joins original native fill operations,
+Reserve/Release resources and explicit order/report-to-financial-root links.
+It requires flat opening Linear inventory, the same single native currency and
+discharged opening/terminal reservation obligations. Available and Reserved
+postings reconcile per operation and at the endpoint; transfers between those
+buckets are not economics. Native batch generation is not operation count.
+Actual global/actor clocks are checked without treating future receipt metadata
+as current knowledge. This produces position episodes, not completed economic
+actions. Unsupported resource consumption or other cost authority stays
+unavailable; no shadow buying-power or matching engine is introduced.
+
+Financial reports construct this source lazily and use the same ledger reducer.
+Default source budgets are4096 total page reads over two complete fact-identity
+passes/200000 population rows/32MiB raw JSON per snapshot; explicit core
+factory limits may be supplied. Budget excess or unqualified cost/lifetime/
+currency profiles are unavailable, never a truncated winning subset or an
+account replay. Correction restatement, funding entitlement-time allocation,
+carry-in and action completion require their own authority. An original native
+audit packet cannot retroactively gain a before-execution witness. Current
+actual-public/installed qualification remains separate from source tests; see
+the [source admission](../upgrades/q121-16/FINANCIAL_OUTCOME_REPORT_SOURCE_ADMISSION.md).
+
+The unpublished funded-source extension uses the same RecordedOutcome and
+ReportingContractV1, not another estimator. Native final paid funding counts
+are assigned through complete entitlement-time chronology and original fills.
+`net_pnl = realized_gross - signed_fees + signed_paid_funding`, while
+`allocated_funding_cost = -signed_paid_funding`. The original static/order
+profile never admits monetary carry merely because metadata requests it.
+A distinct typed source and funded cash-conservation projection are required.
+
+Both snapshots retain and compare the same original owner/header, complete
+pages and readonly int64 trace. Combined page/trace limits are explicit; missing
+or unpaid rights are unavailable, known contradictions invalid. Full native
+cash includes all signed paid-funding effects and discharged reservation
+transfers, while reporting still cannot infer FX NAV, unrealized/risk bases or
+action completion. Existing zero-lot opening realized baselines are excluded
+from current lifetime PnL. Final native payment revisions do not certify missing
+per-correction-event targets or general fill-restatement effects. See the
+[funded integration contract](../upgrades/q121-16/FINANCIAL_FUNDED_SOURCE_INTEGRATION_ADMISSION.md)
+for qualification boundaries; no actual native/installed claim follows from
+source doubles alone. Legacy contracts and non-funding identities are retained.
+
+Same-quantity static PositionFill corrections have a separate versioned
+attribution lens, `quantbt.financial.same_quantity_corrections.v1`. It consumes
+the original committed position/cash/fee journals, retains their knowledge time,
+and allocates each native correction delta to the original episode. It never
+recomputes PnL from price, creates another fill or silently changes the original
+snapshot. Net and effective fees reconcile to current native cash; the original
+closing clock remains the physical exit, not the later correction publication.
+Reports retain explicit `known_as_of` and correction lineage. Quantity-changing
+or void corrections and corrected reversal fills require broader native
+split-effect/boundary authority; missing evidence remains unavailable. This
+does not change the V1 estimator, optimizer objective or action-completion gate.
+
+The additional `native_intrabar_v1` producer uses the same episode accumulator
+over a versioned native audit journal. The native owner supplies actual realized
+fill deltas, signed funding and explicit zero-equity account adjustments. Net
+trade PnL excludes non-trading adjustments; reconcile them separately with open
+unrealized and terminal equity. Immutable source/fill/path/horizon identity and
+full native counts are mandatory. Truncated journals or necessary fills are
+unavailable. Bar labels and recorded event sequence order the full population;
+exact opening instants are not supplied, so elapsed holding time remains N/A
+while recorded holding bars may be reduced. No venue/strategy-action/whole-WFO
+attribution is inferred by this adapter.
+
 An action is an authoritative action/campaign/package ID. All its obligations
 must be closed/settled; unrelated open account positions do not block closure.
 Opposite-side legs aggregate net PnL **before** action win/loss classification.
 Timestamp/symbol equality alone is not an action ID. Existing bounded roll/
 pre-expiry flatten retains recorded IDs; do not invent hold-through-expiry or
 chain unrelated roll packages into one campaign.
+
+### Explicit Asynchronous Completion
+
+Legacy `ActionRoster` means a complete synchronous roster: all member outcomes
+closing is its closure rule. Do not use it for a partial asynchronous snapshot.
+For orders, settlements, debt or claims that can outlive the known position
+outcomes, use `ActionRosterV2` with immutable `ActionCompletionV1` from
+`quantbt.metrics.reporting.action_lifecycle`.
+
+The completion witness binds action/source/request/result identities, the exact
+ledger observation cutoff, availability, membership completeness and explicit
+pending obligation IDs. `status="open"` remains open even when every known leg
+is closed or inventory is flat. Its realized member PnL and recorded shared
+adjustment appear only in `open_realized_net_pnl`, not closed wins. Unsealed
+membership makes the entire action population unavailable, not an empty complete
+population. The leg/trade report remains a distinct population.
+
+`status="closed"` requires a complete roster, no pending obligations and a
+terminal economic timestamp/sequence with a completion witness already available
+at the observation cutoff. All member outcomes must be closed by that boundary.
+Action scope, holding duration and streak ordering use this terminal boundary,
+which can be later than the last leg close because settlement is still pending.
+The full witness is retained in provenance only with `retain_population=True`;
+the normal report includes its schema, counts and observation cutoff. Input
+identity always includes the entire immutable witness.
+
+Example: two closed legs net +117/-80 and shared cost -5 have +32 realized PnL.
+While a debt repayment is pending, closed-action count is 0 and open-action count
+is 1. Without a separate whole-action valuation, unrealized PnL remains N/A;
+flat legs do not prove a zero debt/claim mark. A finite `open_unrealized_pnl`
+with `valuation_witness` supplies the whole-action amount, not an extra amount
+to add to per-leg unrealized values. After an authoritative repayment/completion witness, the same recorded
+allocation contributes one closed action with +32; do not deduct those costs
+again. Future costs cannot be predicted or silently inserted by this reducer.
+
+Typed caller-supplied provenance is not a signature, automatic native action
+production or proof of complete economics. A native/package adapter must first
+join authoritative membership, realized/cost facts and terminal obligations.
+Current native-currency snapshots/package execution status alone do not supply
+that authority. Missing automatic route support continues to report N/A.
+
+The internal financial audit foundation preserves original committed operation
+payloads (including revisions and signed fees), full before/after realized
+position postings and opening/terminal state without replay. Its `Complete`
+capture means complete retained committed facts, not a successful original run,
+a full requested horizon or economic action completion. A separately captured
+package membership view retains actor and physical clocks independently. These
+foundations must be joined through an explicit public capture/source bridge
+before automatic financial action metrics become available; default score and
+legacy package adaptation do not silently enable this capture.
 
 For complete closed outcomes `x_i` in one currency, G=sum positive x,
 L=absolute sum negative x, N=closed_count:

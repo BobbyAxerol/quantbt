@@ -1,0 +1,102 @@
+{
+  "actual_liquidation": {
+    "fee": 0.95,
+    "fill_price": 95,
+    "inherited_fills": 1,
+    "physical_suffix_fills": 0,
+    "position_episode_status": "unavailable",
+    "result_bar": 2,
+    "source_bar": 4,
+    "terminal_equity": 0
+  },
+  "actual_public_work": {
+    "additional_predecessor_books_retained": 30,
+    "additional_predecessor_physical_fills": 30,
+    "caller_bytes": 1048576,
+    "cold_read_financial_replays": 0,
+    "fresh_process_restores": 18,
+    "inherited_fill_observations": 6,
+    "native_and_returned_books": 39,
+    "original_unretained_window_checkpoint_failures": 4,
+    "physical_original_fills": 38
+  },
+  "advances": [
+    "R1B",
+    "R2",
+    "R2B",
+    "R8",
+    "R10"
+  ],
+  "artifact_sha256": {
+    "core_sdist": "9d2a0b98a8a0344e96bddca45530f506afaf49f258df6fe8ab8bbed065a99cc5",
+    "core_sdist_rebuilt_wheel": "c2559898f3a81d2d967868fa122252d371fc6c4632480d1df71a58a5a6abc777",
+    "core_wheel": "c2559898f3a81d2d967868fa122252d371fc6c4632480d1df71a58a5a6abc777",
+    "native_elf": "1310a0486beacd5d5ad6efabc495ffdec3ccb6cd291abcaa5a6ca9e073c418dc",
+    "native_wheel": "d3f51050da5b0b3c037190744c485b69c67f20c13538a56cadeaa0931c3fd0a0"
+  },
+  "callback_coordinate": "absolute_source",
+  "ci_release_push_calls": 0,
+  "default_promotion": false,
+  "execution_coordinate": "window_local",
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "focused_source_passed": 385,
+  "full_explicit_caller_preserved": true,
+  "full_inherited_custody_passed": false,
+  "mutated_source_prefix_rejected": true,
+  "nautilus_scope": "opt-in owned stop",
+  "observed_free_delta_bytes": -12943360,
+  "ohlc_case": {
+    "entry_bar": 4,
+    "entry_price": 95,
+    "exit_bar": 5,
+    "exit_price": 106,
+    "fees": 2.01,
+    "net": 8.99,
+    "win_rate": 1.0
+  },
+  "ohlc_paths": "declared",
+  "olhc_case": {
+    "entry_bar": 4,
+    "entry_price": 95,
+    "exit_bar": 4,
+    "exit_price": 104.5,
+    "fees": 1.995,
+    "net": 7.505,
+    "win_rate": 1.0
+  },
+  "original_rust_boundaries_missing": true,
+  "prior_loaded_unadmitted_bar_rejected": true,
+  "readback_sha256": {
+    "sdist-wheel": "c8bc793b6f0323e53c402f57b870044fdd4180041cb229460e5df73c291394d5",
+    "source": "c8bc793b6f0323e53c402f57b870044fdd4180041cb229460e5df73c291394d5",
+    "wheel": "c8bc793b6f0323e53c402f57b870044fdd4180041cb229460e5df73c291394d5"
+  },
+  "removed_scratch_logical_bytes": 74396508,
+  "retained_failed_commands": [
+    "old-core-window-fixture-01",
+    "public-original-window-fixed-extreme-01",
+    "public-original-window-fixed-flat-01",
+    "public-source-window-ohlc-post-entry-prefix-01",
+    "public-source-window-ohlc-pre-entry-prefix-01",
+    "public-source-window-olhc-pre-entry-prefix-01",
+    "public-source-window-v5-olhc-pre-entry-prefix-01",
+    "source-window-cold-03",
+    "source-window-focused-01",
+    "source-window-pure-01"
+  ],
+  "retired_consumer_files": 3040,
+  "retired_consumer_logical_bytes": 33748946,
+  "reused_native_engine_ignored": 12,
+  "reused_native_engine_passed": 1035,
+  "route": "native_event/rust/v4-v5/chronological-callback/source-window/memory-audit",
+  "same_native_matcher": true,
+  "schema_version": 1,
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "start_bar": 2,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pure_per_target": 3319,
+  "terminal_custody_sha256": "e57d24b8a4ed351a88d2b38a85068df2f8691d2f503688b66bbad82d2b278eba",
+  "whole_requested_program_complete": false
+}

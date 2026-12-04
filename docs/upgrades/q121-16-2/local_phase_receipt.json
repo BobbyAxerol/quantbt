@@ -1,0 +1,100 @@
+{
+  "available_bytes": 14832955392,
+  "cleanup": {
+    "path": ".maturin/q121-16-2/attempt-001/cleanup-transport-final.json",
+    "sha256": "946fbad9114c2393c9b1b1a9adb91c713ac5f8f7d765eb997bafbc833d24ddbb"
+  },
+  "failed_evidence": "RETAINED_NOT_REWRITTEN",
+  "final_python_cases": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 3531
+  },
+  "financial_wfo": "NOT_ACTIVATED_REQUIRES_16_3",
+  "free_inodes": 6217294,
+  "future_subphases": "NOT_AUTHORIZED",
+  "native_candidate": {
+    "files": {
+      "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+      "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "b76eb0c869fbacea8a16b17e641b592430e3e86201db9447482b150d54fd5c45"
+    },
+    "schema": "quantbt.q121162.native_candidate.v1",
+    "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
+    "site_packages_modified": false,
+    "source_matched_reuse": {
+      "build_receipt": ".maturin/q121-16-2/attempt-001/native-transport-owner-build/receipt.json",
+      "rust_source_pins_sha256": "9fd56cedccda2878c291a731d272e6f1934820a17a2158d46901c0bb79580e7e"
+    },
+    "wheel": ".maturin/q121-16-2/attempt-001/native-wheel-v4/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "ff47e76cd9bf4987ee25133b29f87822df181eff4c7f0aae1631d3136684fe96"
+  },
+  "proofs": {
+    "native-transport-owner-build": {
+      "path": ".maturin/q121-16-2/attempt-001/native-transport-owner-build/receipt.json",
+      "sha256": "865bbd83b9765ccfaa9ad9feae716e19c32be7444b88c00ae0da9a9e79f98a5b"
+    },
+    "transport-architecture": {
+      "path": ".maturin/q121-16-2/attempt-001/transport-architecture/receipt.json",
+      "sha256": "08b58c4bb76b53085bd4fe6162ed16de60a43a477cf8cba78703b8a9f2676ad4"
+    },
+    "transport-artifact-probe": {
+      "path": ".maturin/q121-16-2/attempt-001/transport-artifact-probe/receipt.json",
+      "sha256": "a3f8f4f121399f4741777533f9b99e10e65eef03b341c7fa1ab8219a5774fbf8"
+    },
+    "transport-docs-links": {
+      "path": ".maturin/q121-16-2/attempt-001/transport-docs-links/receipt.json",
+      "sha256": "f46630dc885ce6443b2b35d73ff1927977e24907097027e801fd95e00d240b1a"
+    },
+    "transport-final-regression": {
+      "path": ".maturin/q121-16-2/attempt-001/transport-final-regression/receipt.json",
+      "sha256": "a08172ab6e2ad144922c9a1219ca49ac2b0f1017938a327e9c98625449b3d84f"
+    },
+    "transport-source-final": {
+      "path": ".maturin/q121-16-2/attempt-001/transport-source-final/receipt.json",
+      "sha256": "9b338f9da3bc046ba463a593afe76411bd553fbf991a854b0d95326f5322b67e"
+    }
+  },
+  "publication": "NOT_AUTHORIZED",
+  "push": "NOT_AUTHORIZED",
+  "qualification_scope": "LOCAL_SOURCE_PLUS_EXACT_NATIVE_CPYTHON312_NOT_FINAL_PACKAGE_OR_REMOTE",
+  "retained_bytes": 16244736,
+  "reused_rust_witnesses": {
+    "cases": 133,
+    "proofs": {
+      "native-account-regression-final": {
+        "path": ".maturin/q121-16-2/attempt-001/native-account-regression-final/receipt.json",
+        "sha256": "827128221260823d0beb7df9c57ef0c8ee0959b02a49734e2c6ef8cbf73979c0"
+      },
+      "native-nav-suites-final": {
+        "path": ".maturin/q121-16-2/attempt-001/native-nav-suites-final/receipt.json",
+        "sha256": "b453572605752865455d6333c341b452c7c3bcb4dd26094ecaf23c8032578169"
+      }
+    },
+    "reason": "EXACT_UNCHANGED_ENGINE_AND_DEPENDENCY_SOURCE_NOT_REEXECUTED",
+    "source_members_verified": 236
+  },
+  "schema": "quantbt.q121162.local_phase_receipt.v1",
+  "source": {
+    "historical_financial_invariance_claim_reissued": false,
+    "historical_inputs_checked": 8,
+    "inventory_scans": 1,
+    "members": 777,
+    "native_artifacts_qualified": false,
+    "pair": {
+      "core": "1.2.1",
+      "native": "0.4.4"
+    },
+    "publication": "NOT_AUTHORIZED",
+    "schema": "quantbt.q121162.source_qualification.v1",
+    "seconds": 0.16086255002301186,
+    "source_bytes_checked": 10276735,
+    "source_commit": "952c0dd05feb0a1a69db15c7b2231021a74aa7a0",
+    "status": "PASS_EXACT_CURRENT_SOURCE_ONLY"
+  },
+  "status": "LOCAL_SCOPE_COMPLETE_CLEANUP_PASS",
+  "workload_probe": {
+    "path": ".maturin/q121-16-2/attempt-001/transport_probe.json",
+    "sha256": "1e21c88682f24312219d6a04a7cdf23cf5487b4e7b6fc5a257824bee7ac2c1c4"
+  }
+}

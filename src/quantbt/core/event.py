@@ -38,6 +38,8 @@ REJECT_UNKNOWN_ORDER = 3
 REJECT_INVALID_AMEND = 4
 REJECT_REDUCE_ONLY_NO_POSITION = 5
 REJECT_UNSUPPORTED_ACTION = 6
+REJECT_PARENT_OUTCOME_NOT_ELIGIBLE = 7
+REJECT_MIN_NOTIONAL_AT_FILL = 8
 
 LIQ_NONE = 0
 LIQ_INTRABAR = 1
@@ -598,6 +600,54 @@ def _event_contract_touched_price(
 
 
 @njit(cache=True)
+def _event_resolve_slot(slot, replacement_slot):
+    start = slot
+    while slot >= 0 and replacement_slot[slot] >= 0:
+        slot = replacement_slot[slot]
+    while start >= 0 and replacement_slot[start] >= 0 and replacement_slot[start] != slot:
+        next_slot = replacement_slot[start]
+        replacement_slot[start] = slot
+        start = next_slot
+    return slot
+
+
+@njit(cache=True)
+def _event_parent_attachment(
+    command, replacing, n_ids, id_to_slot, replacement_slot, command_order_id,
+    command_parent_order_id, command_activation, waiting_parent, command_status,
+    fill_qty, working_qty,
+):
+    if command_activation[command] == ACTIVATION_IMMEDIATE:
+        return -1, False, False
+    parent_code = command_parent_order_id[command]
+    parent = -1
+    if 0 <= parent_code < n_ids:
+        parent = _event_resolve_slot(id_to_slot[parent_code], replacement_slot)
+    cursor = parent
+    for _ in range(len(replacement_slot) + 1):
+        if parent_code >= 0 and parent_code == command_order_id[command]:
+            return parent, False, True
+        if cursor < 0:
+            break
+        if cursor == replacing:
+            return parent, False, True
+        if waiting_parent[cursor] != 1:
+            break
+        parent_code = command_parent_order_id[cursor]
+        cursor = -1
+        if 0 <= parent_code < n_ids:
+            cursor = _event_resolve_slot(id_to_slot[parent_code], replacement_slot)
+    else:
+        return parent, False, True
+    if parent < 0:
+        return -1, False, False
+    eligible = fill_qty[parent] > 0.0
+    if command_activation[command] == ACTIVATION_ON_PARENT_FULL_FILL:
+        eligible = eligible and fill_qty[parent] + 1e-12 >= working_qty[parent]
+    return parent, eligible, not eligible and command_status[parent] != ORDER_STATUS_PENDING
+
+
+@njit(cache=True)
 def _engine_event_v2(
     n_bars:                 int,
     n_syms:                 int,
@@ -634,7 +684,19 @@ def _engine_event_v2(
     slippage:               float,
     use_funding:            bool,
     event_contract_code:    int,
+    ambiguity_evaluated=None,
+    ambiguity_first_bar=None,
+    ambiguity_first_code=None,
 ):
+    if event_contract_code != EVENT_CONTRACT_V2_NEXT_BAR_CLOSE and event_contract_code != EVENT_CONTRACT_V3_NEXT_OPEN:
+        raise ValueError("compiled event kernel supports only legacy V2/V3, not chronological V4")
+    if ambiguity_evaluated is not None:
+        if (ambiguity_first_bar is None or ambiguity_first_code is None
+                or len(ambiguity_evaluated)!=n_commands or len(ambiguity_first_bar)!=n_commands
+                or len(ambiguity_first_code)!=n_commands):
+            raise ValueError("complete optional order ambiguity buffers required")
+    elif ambiguity_first_bar is not None or ambiguity_first_code is not None:
+        raise ValueError("complete optional order ambiguity buffers required")
     equity_curve = np.zeros(n_bars, dtype=np.float64)
     pos_out      = np.zeros((n_bars, n_syms), dtype=np.float64)
     fee_arr      = np.zeros(n_bars, dtype=np.float64)
@@ -661,6 +723,8 @@ def _engine_event_v2(
     fill_reason = np.zeros(n_commands, dtype=np.int64)
     fill_ambiguity = np.zeros(n_commands, dtype=np.int64)
     id_to_slot = np.full(n_ids, -1, dtype=np.int64)
+    replacement_slot = np.full(n_commands, -1, dtype=np.int64)
+    matching_queue = np.empty(n_commands, dtype=np.int64)
 
     max_events = n_commands * 8 + n_bars
     event_bar = np.full(max_events, -1, dtype=np.int64)
@@ -729,13 +793,14 @@ def _engine_event_v2(
             equity_curve[i] = 0.0
             continue
 
-        # Expire active GTD orders before processing the current bar.
+        # Waiting children share the same GTD lifetime as active orders.
         for oid in range(n_commands):
             expiry_scan_count += 1
-            if active[oid] == 1 and command_status[oid] == ORDER_STATUS_PENDING:
+            if (active[oid] == 1 or waiting_parent[oid] == 1) and command_status[oid] == ORDER_STATUS_PENDING:
                 exp_bar = command_expires_bar[oid]
                 if exp_bar >= 0 and i >= exp_bar:
                     active[oid] = 0
+                    waiting_parent[oid] = 0
                     command_status[oid] = ORDER_STATUS_CANCELED
                     canceled_bar[i] += 1
                     event_count = _record_order_event(
@@ -748,10 +813,25 @@ def _engine_event_v2(
         for k in range(command_ptr[i], command_ptr[i + 1]):
             action = command_action[k]
             if action == COMMAND_ACTION_PLACE:
+                parent, eligible, invalid_parent = _event_parent_attachment(
+                    k, -1, n_ids, id_to_slot, replacement_slot, command_order_id,
+                    command_parent_order_id, command_activation, waiting_parent,
+                    command_status, fill_qty, working_qty,
+                )
+                if invalid_parent:
+                    command_status[k] = ORDER_STATUS_REJECTED
+                    reject_code[k] = REJECT_PARENT_OUTCOME_NOT_ELIGIBLE
+                    rejected_bar[i] += 1
+                    event_count = _record_order_event(
+                        event_count, event_bar, event_command, event_type,
+                        event_status, event_related_command, i, k,
+                        ORDER_EVENT_REJECT, ORDER_STATUS_REJECTED, parent,
+                    )
+                    continue
                 oid_code = command_order_id[k]
                 if oid_code >= 0 and oid_code < n_ids:
                     id_to_slot[oid_code] = k
-                if command_activation[k] == ACTIVATION_IMMEDIATE:
+                if command_activation[k] == ACTIVATION_IMMEDIATE or eligible:
                     active[k] = 1
                 else:
                     waiting_parent[k] = 1
@@ -760,11 +840,17 @@ def _engine_event_v2(
                     event_status, event_related_command, i, k,
                     ORDER_EVENT_PLACE, ORDER_STATUS_PENDING, -1,
                 )
+                if eligible:
+                    event_count = _record_order_event(
+                        event_count, event_bar, event_command, event_type,
+                        event_status, event_related_command, i, k,
+                        ORDER_EVENT_ACTIVATE, ORDER_STATUS_PENDING, parent,
+                    )
             elif action == COMMAND_ACTION_REPLACE:
                 target_code = command_target_order_id[k]
                 target = -1
                 if target_code >= 0 and target_code < n_ids:
-                    target = id_to_slot[target_code]
+                    target = _event_resolve_slot(id_to_slot[target_code], replacement_slot)
                 if target < 0 or command_status[target] != ORDER_STATUS_PENDING:
                     command_status[k] = ORDER_STATUS_REJECTED
                     reject_code[k] = REJECT_UNKNOWN_ORDER
@@ -775,26 +861,49 @@ def _engine_event_v2(
                         ORDER_EVENT_REJECT, ORDER_STATUS_REJECTED, target,
                     )
                 else:
+                    parent, eligible, invalid_parent = _event_parent_attachment(
+                        k, target, n_ids, id_to_slot, replacement_slot, command_order_id,
+                        command_parent_order_id, command_activation, waiting_parent,
+                        command_status, fill_qty, working_qty,
+                    )
+                    if invalid_parent:
+                        command_status[k] = ORDER_STATUS_REJECTED
+                        reject_code[k] = REJECT_PARENT_OUTCOME_NOT_ELIGIBLE
+                        rejected_bar[i] += 1
+                        event_count = _record_order_event(
+                            event_count, event_bar, event_command, event_type,
+                            event_status, event_related_command, i, k,
+                            ORDER_EVENT_REJECT, ORDER_STATUS_REJECTED, parent,
+                        )
+                        continue
                     active[target] = 0
                     waiting_parent[target] = 0
                     command_status[target] = ORDER_STATUS_CANCELED
                     canceled_bar[i] += 1
+                    replacement_slot[target] = k
                     oid_code = command_order_id[k]
                     if oid_code >= 0 and oid_code < n_ids:
                         id_to_slot[oid_code] = k
                     if target_code >= 0 and target_code < n_ids:
                         id_to_slot[target_code] = k
-                    active[k] = 1
+                    active[k] = 1 if command_activation[k] == ACTIVATION_IMMEDIATE or eligible else 0
+                    waiting_parent[k] = 1 if active[k] == 0 else 0
                     event_count = _record_order_event(
                         event_count, event_bar, event_command, event_type,
                         event_status, event_related_command, i, k,
                         ORDER_EVENT_REPLACE, ORDER_STATUS_PENDING, target,
                     )
+                    if eligible:
+                        event_count = _record_order_event(
+                            event_count, event_bar, event_command, event_type,
+                            event_status, event_related_command, i, k,
+                            ORDER_EVENT_ACTIVATE, ORDER_STATUS_PENDING, parent,
+                        )
             elif action == COMMAND_ACTION_CANCEL:
                 target_code = command_target_order_id[k]
                 target = -1
                 if target_code >= 0 and target_code < n_ids:
-                    target = id_to_slot[target_code]
+                    target = _event_resolve_slot(id_to_slot[target_code], replacement_slot)
                 if target < 0 or command_status[target] != ORDER_STATUS_PENDING:
                     command_status[k] = ORDER_STATUS_REJECTED
                     reject_code[k] = REJECT_UNKNOWN_ORDER
@@ -819,7 +928,7 @@ def _engine_event_v2(
                 target_code = command_target_order_id[k]
                 target = -1
                 if target_code >= 0 and target_code < n_ids:
-                    target = id_to_slot[target_code]
+                    target = _event_resolve_slot(id_to_slot[target_code], replacement_slot)
                 if target < 0 or command_status[target] != ORDER_STATUS_PENDING:
                     command_status[k] = ORDER_STATUS_REJECTED
                     reject_code[k] = REJECT_UNKNOWN_ORDER
@@ -878,9 +987,17 @@ def _engine_event_v2(
                 reject_code[k] = REJECT_UNSUPPORTED_ACTION
                 rejected_bar[i] += 1
 
-        # Match active order slots. Children activated by an earlier parent fill
-        # can fill in the same bar if they appear later in command order.
+        # Freeze eligible priority; newly activated children follow existing peers.
+        queue_end = 0
         for oid in range(n_commands):
+            matching_scan_count += 1
+            if active[oid] == 1 and command_status[oid] == ORDER_STATUS_PENDING:
+                matching_queue[queue_end] = oid
+                queue_end += 1
+        cursor = 0
+        while cursor < queue_end:
+            oid = matching_queue[cursor]
+            cursor += 1
             matching_scan_count += 1
             if active[oid] != 1 or command_status[oid] != ORDER_STATUS_PENDING:
                 continue
@@ -899,6 +1016,11 @@ def _engine_event_v2(
                 closes[i, sym], slippage,
             )
             trigger_armed[oid] = armed
+            if ambiguity_evaluated is not None:
+                ambiguity_evaluated[oid] = True
+                if ambiguity != 0 and ambiguity_first_code[oid] == 0:
+                    ambiguity_first_bar[oid] = i
+                    ambiguity_first_code[oid] = ambiguity
             fill_reason[oid] = reason
             fill_ambiguity[oid] = ambiguity
 
@@ -915,7 +1037,8 @@ def _engine_event_v2(
                 )
                 continue
 
-            qty = working_qty[oid]
+            original_working_qty = working_qty[oid]
+            qty = original_working_qty
             if command_reduce_only[oid] == 1:
                 current = current_pos[sym]
                 if current == 0.0 or (current > 0.0 and side > 0) or (current < 0.0 and side < 0):
@@ -932,6 +1055,18 @@ def _engine_event_v2(
                 max_reduce = abs(current)
                 if qty > max_reduce:
                     qty = max_reduce
+
+            parent_fully_filled = qty + 1e-12 >= original_working_qty
+            if tif == TIF_FOK and not parent_fully_filled:
+                active[oid] = 0
+                command_status[oid] = ORDER_STATUS_CANCELED
+                canceled_bar[i] += 1
+                event_count = _record_order_event(
+                    event_count, event_bar, event_command, event_type,
+                    event_status, event_related_command, i, oid,
+                    ORDER_EVENT_CANCEL, ORDER_STATUS_CANCELED, -1,
+                )
+                continue
 
             delta = qty * side
             cs = contract_sizes[sym]
@@ -975,16 +1110,26 @@ def _engine_event_v2(
                 ORDER_EVENT_FILL, ORDER_STATUS_FILLED, -1,
             )
 
-            order_id = command_order_id[oid]
             for child in range(n_commands):
                 relationship_scan_count += 1
-                if waiting_parent[child] == 1 and command_parent_order_id[child] == order_id:
+                parent_code = command_parent_order_id[child]
+                resolved_parent = -1
+                if 0 <= parent_code < n_ids:
+                    resolved_parent = _event_resolve_slot(id_to_slot[parent_code], replacement_slot)
+                if waiting_parent[child] == 1 and command_status[child] == ORDER_STATUS_PENDING and resolved_parent == oid:
                     if (
                         command_activation[child] == ACTIVATION_ON_PARENT_FIRST_FILL
-                        or command_activation[child] == ACTIVATION_ON_PARENT_FULL_FILL
+                        or (
+                            command_activation[child] == ACTIVATION_ON_PARENT_FULL_FILL
+                            and parent_fully_filled
+                        )
                     ):
                         waiting_parent[child] = 0
                         active[child] = 1
+                        if queue_end >= n_commands:
+                            raise RuntimeError("matching frontier exceeds command slots")
+                        matching_queue[queue_end] = child
+                        queue_end += 1
                         event_count = _record_order_event(
                             event_count, event_bar, event_command, event_type,
                             event_status, event_related_command, i, child,
@@ -995,7 +1140,7 @@ def _engine_event_v2(
             if oco_group >= 0:
                 for sibling in range(n_commands):
                     relationship_scan_count += 1
-                    if sibling != oid and active[sibling] == 1 and command_status[sibling] == ORDER_STATUS_PENDING:
+                    if sibling != oid and (active[sibling] == 1 or waiting_parent[sibling] == 1) and command_status[sibling] == ORDER_STATUS_PENDING:
                         if command_oco_group_id[sibling] == oco_group:
                             active[sibling] = 0
                             waiting_parent[sibling] = 0

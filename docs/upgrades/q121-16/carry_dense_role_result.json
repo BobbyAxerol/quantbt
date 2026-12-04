@@ -1,0 +1,525 @@
+{
+  "cases": {
+    "dense-audit": {
+      "actual_work": {
+        "callbacks": {
+          "definition": "user_event_callback_dispatches_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 2671
+        },
+        "commands": {
+          "definition": "submitted_execution_commands_including_rejected_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 254
+        },
+        "fills": {
+          "definition": "committed_nonzero_execution_fill_events_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 254
+        },
+        "native_boundary_calls": {
+          "definition": "execution_ffi_invocations_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 5345
+        },
+        "scored_bars": {
+          "definition": "actually_executed_scoring_bars_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        },
+        "strategy_evaluations": {
+          "definition": "strategy_evaluation_dispatches_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        }
+      },
+      "archive": {
+        "account_intents": 1,
+        "checkpoint_recovery": "NOT_PROVIDED",
+        "financial_execution": "NONE",
+        "head_sha256": "97b2a8b6d9de34dd143cec6f52bac9b4399e7833c06518ea48af7ab5c6f16f0d",
+        "intent_sha256": "fb937a2d25a91264a06813298aa129bd8a434f9ace1502c9d4f88ba320f25585",
+        "manifest_sha256": "46b2fb1a87208871860354c672f01be9e4af21a67aea13a095c4beeddba6eae3",
+        "record_count": 11,
+        "schema": "quantbt.q121167.complete_study_archive.native_refs.v1",
+        "status": "COMPLETE_EVIDENCE_NOT_WFO_CHECKPOINT",
+        "table_chunks": 5
+      },
+      "archive_storage": {
+        "allocated_bytes": 2166784,
+        "directories": 23,
+        "files": 88,
+        "logical_bytes": 1874759
+      },
+      "case": "dense-audit",
+      "execution_plus_capture_seconds": 11.41956888209097,
+      "financial_invocations": 1,
+      "fold": 16,
+      "full_archive_readback_seconds": 1.5098932271357626,
+      "full_study_admitted": false,
+      "independent_fill_oracle_passed": true,
+      "measurement_reason": null,
+      "measurement_status": "VALID",
+      "native_capture": {
+        "account": 0,
+        "capture_seconds": 1.3712943810969591,
+        "schema": "quantbt.q121167.live_study_capture.v1",
+        "scope": "ORIGINAL_NATIVE_BEFORE_MEASUREMENT",
+        "window": 1
+      },
+      "native_invocations": 1,
+      "native_storage": {
+        "allocated_bytes": 1204224,
+        "directories": 2,
+        "files": 36,
+        "logical_bytes": 1098398
+      },
+      "optimizer_proposals": 0,
+      "oracle": {
+        "daily_grids_checked": 730,
+        "fees_quote_count": 20061091137,
+        "funding_quote_count": 38749484522,
+        "maximum_daily_nav_abs_error": 3.637978807091713e-12,
+        "original_fills": 254,
+        "realized_perp_quote_count": 296627637000,
+        "scope": "PUBLIC_LINEAR_CARRY_NO_DEBT_TRANSFER_CORRECTION_OR_REQUESTED_FILL_SUBSTITUTION",
+        "status": "PASS_BOUNDED_ACTUAL_FILL_ORACLE",
+        "terminal_basis": "1898.15",
+        "terminal_nav": 20200.05825385,
+        "terminal_perp_lots": -1052,
+        "terminal_spot_count": 105200000
+      },
+      "oracle_seconds": 0.5514462781138718,
+      "original_fill_count": 254,
+      "params": {
+        "entry_bps": 0.5,
+        "funding_lookback": 3
+      },
+      "parity_sha256": "4be8d9ccb7137fb04aa774466759aca114de509071aea8fe235e0f620de9f473",
+      "phases": {
+        "account": 0,
+        "bridge_calls": {
+          "advance": {
+            "calls": 2672,
+            "seconds": 2.424752066610381
+          },
+          "close": {
+            "calls": 1,
+            "seconds": 0.02645607595331967
+          },
+          "construct": {
+            "calls": 1,
+            "seconds": 0.22355091013014317
+          },
+          "getter": {
+            "calls": 1,
+            "seconds": 1.761503517627716e-05
+          },
+          "result": {
+            "calls": 1,
+            "seconds": 0.005739869084209204
+          },
+          "submit": {
+            "calls": 2671,
+            "seconds": 0.03640142176300287
+          }
+        },
+        "bridge_owner_span_seconds": 2.8676391809713095,
+        "measurement_status": "DECLARED_ORIGINAL_SCORE_NOT_RECOMPUTED",
+        "phase_cost_scope": "INSTRUMENTED_BRIDGE_AND_PYTHON_NOT_NATIVE_ONLY_OR_MATCHED_LATENCY",
+        "pre_dispatch_seconds": 3.982976449886337,
+        "schema": "quantbt.q121167.live_study_capture.v1",
+        "seconds": 11.286908210953698,
+        "supplement_seconds": 1.4309434241149575,
+        "window": 1
+      },
+      "projection": {
+        "carry_events": 25540,
+        "closing_at_ns": 1682899200000000000,
+        "daily_endpoints": 730,
+        "decision_times": 730,
+        "opening_at_ns": 1619827200000000000,
+        "opportunities": 2918,
+        "request_contract": "1e137571edba4ea0a7cb45223fc37ab896d4d489ec8c416b0b1035334a9edfdc",
+        "retention": "audit"
+      },
+      "public_speedup_qualified": false,
+      "raw_sharpe": 3.502170114930876,
+      "request_custody": {
+        "account": 0,
+        "invocation": 1,
+        "native_start_status": "INTENT_ONLY_ACTUAL_WORK_OWNER_REQUIRED",
+        "request_bytes": 8698839,
+        "request_contract": "1e137571edba4ea0a7cb45223fc37ab896d4d489ec8c416b0b1035334a9edfdc",
+        "request_custody_seconds": 1.6627939499448985,
+        "schema": "quantbt.q121167.live_study_capture.v1",
+        "source_span_id": 1,
+        "window": 1
+      },
+      "retention": "audit",
+      "setup_seconds": 3.0718259329441935,
+      "status": "PASS_CURRENT_REFERENCE_ROLE_CONTROL",
+      "terminal_nav": 20200.05825385,
+      "timing_scope": "SINGLE_INSTRUMENTED_ROLE_NOT_NATIVE_ONLY_MATCHED_SPEEDUP_OR_STUDY_ETA",
+      "window": "IS"
+    },
+    "dense-score": {
+      "actual_work": {
+        "callbacks": {
+          "definition": "user_event_callback_dispatches_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 2671
+        },
+        "commands": {
+          "definition": "submitted_execution_commands_including_rejected_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 254
+        },
+        "fills": {
+          "definition": "committed_nonzero_execution_fill_events_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 254
+        },
+        "native_boundary_calls": {
+          "definition": "execution_ffi_invocations_v1",
+          "missing_invocations": [],
+          "status": "MEASURED",
+          "value": 5345
+        },
+        "scored_bars": {
+          "definition": "actually_executed_scoring_bars_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        },
+        "strategy_evaluations": {
+          "definition": "strategy_evaluation_dispatches_v1",
+          "missing_invocations": [],
+          "status": "NOT_APPLICABLE",
+          "value": null
+        }
+      },
+      "archive": {
+        "account_intents": 1,
+        "checkpoint_recovery": "NOT_PROVIDED",
+        "financial_execution": "NONE",
+        "head_sha256": "9e6baa1fa833312a48ff40ccdb7b4616085d6a41e1c2fdddabb11d18e52c70ba",
+        "intent_sha256": "7c4ea8634dd4bb1547b4cb4ad647492228be7deb47ca8f255597521bd792a2ae",
+        "manifest_sha256": "1749c7a9a2dfcc90a5eb09da7b3faffd3b8003ba6517d3e21db34154f745344d",
+        "record_count": 11,
+        "schema": "quantbt.q121167.complete_study_archive.native_refs.v1",
+        "status": "COMPLETE_EVIDENCE_NOT_WFO_CHECKPOINT",
+        "table_chunks": 5
+      },
+      "archive_storage": {
+        "allocated_bytes": 1863680,
+        "directories": 20,
+        "files": 82,
+        "logical_bytes": 1590859
+      },
+      "case": "dense-score",
+      "execution_plus_capture_seconds": 10.994249284034595,
+      "financial_invocations": 1,
+      "fold": 16,
+      "full_archive_readback_seconds": 1.340551523026079,
+      "full_study_admitted": false,
+      "independent_fill_oracle_passed": false,
+      "measurement_reason": null,
+      "measurement_status": "VALID",
+      "native_capture": {
+        "account": 0,
+        "capture_seconds": 1.2818678109906614,
+        "schema": "quantbt.q121167.live_study_capture.v1",
+        "scope": "ORIGINAL_NATIVE_BEFORE_MEASUREMENT",
+        "window": 1
+      },
+      "native_invocations": 1,
+      "native_storage": {
+        "allocated_bytes": 913408,
+        "directories": 2,
+        "files": 33,
+        "logical_bytes": 814534
+      },
+      "optimizer_proposals": 0,
+      "oracle": {
+        "authority": "QUALIFIED_CURRENT_ENGINE_SEPARATE_AUDIT_PAIR",
+        "status": "NO_NEW_PER_FILL_ORACLE_SCORE_ROLE"
+      },
+      "oracle_seconds": 2.4458859115839005e-06,
+      "original_fill_count": 254,
+      "params": {
+        "entry_bps": 0.5,
+        "funding_lookback": 3
+      },
+      "parity_sha256": "4be8d9ccb7137fb04aa774466759aca114de509071aea8fe235e0f620de9f473",
+      "phases": {
+        "account": 0,
+        "bridge_calls": {
+          "advance": {
+            "calls": 2672,
+            "seconds": 2.28831654577516
+          },
+          "close": {
+            "calls": 1,
+            "seconds": 0.025929406052455306
+          },
+          "construct": {
+            "calls": 1,
+            "seconds": 0.21781593305058777
+          },
+          "getter": {
+            "calls": 1,
+            "seconds": 7.944181561470032e-06
+          },
+          "result": {
+            "calls": 1,
+            "seconds": 0.0001835031434893608
+          },
+          "submit": {
+            "calls": 2671,
+            "seconds": 0.03405021340586245
+          }
+        },
+        "bridge_owner_span_seconds": 2.709832669934258,
+        "measurement_status": "DECLARED_ORIGINAL_SCORE_NOT_RECOMPUTED",
+        "phase_cost_scope": "INSTRUMENTED_BRIDGE_AND_PYTHON_NOT_NATIVE_ONLY_OR_MATCHED_LATENCY",
+        "pre_dispatch_seconds": 3.890081051038578,
+        "schema": "quantbt.q121167.live_study_capture.v1",
+        "seconds": 10.837194069987163,
+        "supplement_seconds": 1.1448227749206126,
+        "window": 1
+      },
+      "projection": {
+        "carry_events": 25540,
+        "closing_at_ns": 1682899200000000000,
+        "daily_endpoints": 730,
+        "decision_times": 730,
+        "opening_at_ns": 1619827200000000000,
+        "opportunities": 2918,
+        "request_contract": "7ed7071d5fb924dcff2465b3782745b316ab47f016bdd382face15c6da94fb28",
+        "retention": "score"
+      },
+      "public_speedup_qualified": false,
+      "raw_sharpe": 3.502170114930876,
+      "request_custody": {
+        "account": 0,
+        "invocation": 1,
+        "native_start_status": "INTENT_ONLY_ACTUAL_WORK_OWNER_REQUIRED",
+        "request_bytes": 8698839,
+        "request_contract": "7ed7071d5fb924dcff2465b3782745b316ab47f016bdd382face15c6da94fb28",
+        "request_custody_seconds": 1.7846741050016135,
+        "schema": "quantbt.q121167.live_study_capture.v1",
+        "source_span_id": 1,
+        "window": 1
+      },
+      "retention": "score",
+      "setup_seconds": 3.2744037811644375,
+      "status": "PASS_CURRENT_REFERENCE_ROLE_CONTROL",
+      "terminal_nav": 20200.05825385,
+      "timing_scope": "SINGLE_INSTRUMENTED_ROLE_NOT_NATIVE_ONLY_MATCHED_SPEEDUP_OR_STUDY_ETA",
+      "window": "IS"
+    }
+  },
+  "charged_seconds": 428.92737271194346,
+  "cleanup": {
+    "after": {
+      "combined_retained_bytes": 10895360,
+      "free_bytes": 12266373120,
+      "free_inodes": 6102854,
+      "global_other_retained_bytes": 1275801600,
+      "global_retained_bytes": 1283600384,
+      "prior_lane_retained_bytes": 3096576,
+      "ram_available_bytes": 8431661056,
+      "retained_bytes": 7798784,
+      "scratch_bytes": 4096
+    },
+    "before": {
+      "combined_retained_bytes": 10891264,
+      "free_bytes": 12260298752,
+      "free_inodes": 6102844,
+      "global_other_retained_bytes": 1275801600,
+      "global_retained_bytes": 1283596288,
+      "prior_lane_retained_bytes": 3096576,
+      "ram_available_bytes": 8440864768,
+      "retained_bytes": 7794688,
+      "scratch_bytes": 6082560
+    },
+    "host_pids_checked": 147,
+    "observed_free_delta_bytes": 6074368,
+    "protected_files": 8320,
+    "python_financial_calls": 0,
+    "removed": [
+      {
+        "allocated_file_bytes": 6041600,
+        "files": 2,
+        "path": ".maturin/q121-16-7/attempt-001/carry-dense-role-02/scratch/import",
+        "symlinks": {}
+      },
+      {
+        "allocated_file_bytes": 4096,
+        "files": 1,
+        "path": ".maturin/q121-16-7/attempt-001/carry-dense-role-02/scratch/pytest",
+        "symlinks": {}
+      }
+    ],
+    "source_artifact_evidence_preserved": true,
+    "status": "PASS_HOST_VERIFIED_CLEANUP",
+    "stop_reason": null,
+    "wall_seconds": 22.81380220106803
+  },
+  "commands": {
+    "architecture": {
+      "entry_sha256": "6998c0ada7d5f93e4e7ed73246ccd6fe0e86c4879e9e66d3fc9d63255dc65078",
+      "financial_attempt_slots_debited": 0,
+      "financial_census_authority": "ORIGINAL_SAVED_BRIDGE_NOT_OUTER_SLOT_COUNT",
+      "inner_receipt_sha256": "58e38e2c942c37e0feccf19ee1522c0904498cb31084bcb7b61140585af087da",
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 7.8519683121703565
+    },
+    "control-dense-audit": {
+      "entry_sha256": "f9e838f1b6abfc179beb9099656b870ddab7e580017f1f14ef23546f437d16f6",
+      "financial_attempt_slots_debited": 1,
+      "financial_census_authority": "ORIGINAL_SAVED_BRIDGE_NOT_OUTER_SLOT_COUNT",
+      "inner_receipt_sha256": "518bb3dd157c8bc8e8c48a0b45a592231dfbd7af49e994573641c3171354fbf0",
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 29.542644937057048
+    },
+    "control-dense-score": {
+      "entry_sha256": "f6c4da766c8e84924a5e128f1d7e49139f92f74c09fb6083f9bebb3f42625691",
+      "financial_attempt_slots_debited": 1,
+      "financial_census_authority": "ORIGINAL_SAVED_BRIDGE_NOT_OUTER_SLOT_COUNT",
+      "inner_receipt_sha256": "700ea6c2b96fc8e483d14ab57a4af65ca7346fca61643fa1747e62deddf9cfe2",
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 28.31085421796888
+    },
+    "prepare": {
+      "entry_sha256": "b30286b3facc994296cdc132ff92bb4ea91404dccc69e7934d9d2e1cee9891f9",
+      "financial_attempt_slots_debited": 0,
+      "financial_census_authority": "ORIGINAL_SAVED_BRIDGE_NOT_OUTER_SLOT_COUNT",
+      "inner_receipt_sha256": "ecd0815cbf0b82beaa046c74f5a30875c409b91487b82e03dd45ddcac7df0c10",
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 35.92788093397394
+    },
+    "pure": {
+      "entry_sha256": "5183f1afcc00aeb7c8f33861be21542ae07957e336bf0ff331731f77aaf51cff",
+      "financial_attempt_slots_debited": 0,
+      "financial_census_authority": "ORIGINAL_SAVED_BRIDGE_NOT_OUTER_SLOT_COUNT",
+      "inner_receipt_sha256": "6c300bacc5f153f5d2da312a7b34136b19049fab8a1d92ef256487cdf65fa1f6",
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 9.317333183949813
+    },
+    "reconcile": {
+      "entry_sha256": "10cc0de3014200c34497ae0e550a994239cee1917ab6ccbda1575e11f11ea280",
+      "financial_attempt_slots_debited": 0,
+      "financial_census_authority": "ORIGINAL_SAVED_BRIDGE_NOT_OUTER_SLOT_COUNT",
+      "inner_receipt_sha256": "9e731372244f6fc3798e38c0d0fe1188b86f8b97aa317e493dd2c0a63fca9c43",
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 8.738450654083863
+    },
+    "stage": {
+      "entry_sha256": "eac45d21da9e5b50542c109f4ddb391d5e2032e5bad9abf09ceff86b3540a920",
+      "financial_attempt_slots_debited": 0,
+      "financial_census_authority": "ORIGINAL_SAVED_BRIDGE_NOT_OUTER_SLOT_COUNT",
+      "inner_receipt_sha256": "0def3c6cf606a07e1820ca21a707ee77231c304e5e53f9fe4b70f3b07637ecdb",
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 8.707090637879446
+    },
+    "surface": {
+      "entry_sha256": "1a2f6c75dce4f3aee217dc78564a05c57161117fecb2e3453f6430449fa1ea3e",
+      "financial_attempt_slots_debited": 0,
+      "financial_census_authority": "ORIGINAL_SAVED_BRIDGE_NOT_OUTER_SLOT_COUNT",
+      "inner_receipt_sha256": "677ba6fd52ac3975fb2ac0c139b82f3dee5a556063c6cc27f46644d73a9808ea",
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 11.829858399927616
+    }
+  },
+  "current_valid_source_nodes": 21,
+  "fresh_source_nodes": 10,
+  "model_fits": 0,
+  "native_invocations": 2,
+  "optimizer_proposals": 0,
+  "params": {
+    "entry_bps": 0.5,
+    "funding_lookback": 3
+  },
+  "references": {
+    "audit": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-dense-role-02/cases/dense-audit/result.json",
+      "sha256": "85ab8d17699711ac65318b79c5789d6ab5444d42780bc70d8c97fad5e7530666"
+    },
+    "caller_budget": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-dense-role-02/caller-output-qualification.json",
+      "sha256": "a94ddd8049347acde16de4e4d081b8a436288841619a303b8d4da0d985239a89"
+    },
+    "cleanup": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-dense-role-02/cleanup/receipt.json",
+      "sha256": "e6b726d892a2206498731493b70a116973c7e15177486bc8c0f067c1759bc29d"
+    },
+    "pure": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-dense-role-02/commands/pure/test-results.json",
+      "sha256": "cea6df2fd31e75d2193903d63b942f525ec38153bfd5b077b1839d33fdf131e0"
+    },
+    "reconcile": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-dense-role-02/reconciliation.json",
+      "sha256": "ccbe0862bcc41e394d89957f680785e345df9c0bd656e0db9101e174bd4b735a"
+    },
+    "score": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-dense-role-02/cases/dense-score/result.json",
+      "sha256": "31ec6bf9e891bcb5fe1636287bd51c7e5bb56c96ef468dc82a12b9333ed985b8"
+    },
+    "seal": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-dense-role-02/seal.json",
+      "sha256": "7d6814ebbea2208c1e42926d9e5138af496b701a874c9d8a808c5a2d163ec4be"
+    }
+  },
+  "resources": {
+    "combined_retained_bytes": 10895360,
+    "free_bytes": 12266373120,
+    "free_inodes": 6102854,
+    "global_other_retained_bytes": 1275801600,
+    "global_retained_bytes": 1283600384,
+    "prior_lane_retained_bytes": 3096576,
+    "ram_available_bytes": 8431661056,
+    "retained_bytes": 7798784,
+    "scratch_bytes": 4096
+  },
+  "reused_source_nodes": [
+    "tests/q12116/test_carry167_dense_roles.py::test_exact_resource_witness_and_730_day_clock[dense-score-score]",
+    "tests/q12116/test_carry167_dense_roles.py::test_exact_resource_witness_and_730_day_clock[dense-audit-audit]",
+    "tests/q12116/test_carry167_dense_roles.py::test_wrong_windows_or_unregistered_cases_reject_before_finance[opening]",
+    "tests/q12116/test_carry167_dense_roles.py::test_wrong_windows_or_unregistered_cases_reject_before_finance[closing]",
+    "tests/q12116/test_carry167_dense_roles.py::test_wrong_windows_or_unregistered_cases_reject_before_finance[days]",
+    "tests/q12116/test_carry167_dense_roles.py::test_wrong_windows_or_unregistered_cases_reject_before_finance[retention]",
+    "tests/q12116/test_carry167_dense_roles.py::test_wrong_windows_or_unregistered_cases_reject_before_finance[bool]",
+    "tests/q12116/test_carry167_dense_roles.py::test_wrong_windows_or_unregistered_cases_reject_before_finance[name]",
+    "tests/q12116/test_carry167_dense_roles.py::test_research_role_binding_restores_original_without_replacing_executor[False]",
+    "tests/q12116/test_carry167_dense_roles.py::test_research_role_binding_restores_original_without_replacing_executor[True]",
+    "tests/q12116/test_carry167_dense_roles.py::test_nested_or_foreign_dependency_binding_is_rejected"
+  ],
+  "status": "PASS_DENSE_ORIGINAL_WRITER_PAIR_NOT_FULL_STUDY",
+  "wheel_sha256": "1913a40caa649dfc866c134e4dad055bf95e3d5007ddc9c2f676d3e3fb43f4f0",
+  "whole_study_admitted": false,
+  "window": {
+    "closing_at_ns": 1682899200000000000,
+    "days": 730,
+    "fold": 16,
+    "opening_at_ns": 1619827200000000000
+  }
+}

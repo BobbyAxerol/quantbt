@@ -19,8 +19,9 @@ import numpy as np
 import pandas as pd
 
 from ..core.event import ORDER_STATUS_CANCELED, ORDER_STATUS_PENDING, ORDER_STATUS_REJECTED
-from ..core.event_contracts import EventClockContract, get_event_clock_contract
+from ..core.event_contracts import EventClockContract, require_active_event_clock_contract
 from ..core.constraints import quantize_signed_quantity
+from ..core.quantity_request import quantize_requested_quantity_v2,deferred_target_quantity
 from ..core.order_compiler import CompiledOrderCommandArrays, command_tape_fingerprint
 from ..core.orders import OrderAction, OrderActivationPolicy, OrderCommand
 from ..core.reactive import NativeActiveOrderSnapshot, NativeFillEvent, NativeOrderEvent, NativeStrategyContext
@@ -46,6 +47,8 @@ from ..errors import CommandValidationError, EngineErrorContext, NativeProtocolE
 from ..preparation.cache import ResetScope
 from ..strategies.commands import CommandBatchView
 from .native_audit_projection import command_terminal_report, legacy_liquidity, terminal_columns, terminal_fill_summary
+from .native_reactive_window import ReactiveWindowV1
+from .native_step_access import step_access
 
 
 RUST_NATIVE_API_VERSION = "0.4"
@@ -592,6 +595,7 @@ class RustFullAuditResult:
         metadata: Optional[Mapping[str, object]] = None,
         include_audit_reports: bool = True,
         bar_offset: int = 0,
+        order_ambiguity=None,
     ):
         """Materialize the common result surface outside the Rust hot path."""
         from ..core.results import BacktestResultV2
@@ -680,12 +684,12 @@ class RustFullAuditResult:
                     side=OrderSide.BUY if int(side) > 0 else OrderSide.SELL,
                     qty=float(qty), price=float(price), fee=float(fee), order_id=order_id(order_code),
                     liquidity=label,
-                    metadata={"backend": "rust_full_contract", "bar": int(bar),
+                    metadata={**meta, "backend": "rust_full_contract", "bar": int(bar),
                               "liquidity_provenance": source, "liquidity_contract": "legacy_order_type_label_v1"},
                 )
-                for bar, order_code, symbol, side, qty, price, fee, label, source in zip(
+                for bar, order_code, symbol, side, qty, price, fee, label, source, meta in zip(
                     self.fill_bar, self.fill_order_id, self.fill_symbol, self.fill_side,
-                    self.fill_qty, self.fill_price, self.fill_fee, liquidity, liquidity_sources,
+                    self.fill_qty, self.fill_price, self.fill_fee, liquidity, liquidity_sources, fill_meta,
                 )
             )
         else:
@@ -755,6 +759,11 @@ class RustFullAuditResult:
             else -1
         )
         result_metadata["absolute_liquidation_bar"] = absolute_liquidation_bar
+        from .native_order_ambiguity_capture import project_native_capture
+        aliases = ({**dict(enumerate(self.id_values)), **dict(self.external_id_values)}
+            if order_ambiguity is not None else {})
+        result_metadata["order_ambiguity_history_v1"] = project_native_capture(order_ambiguity,
+            aliases=aliases, start=offset, end=offset+len(idx), omitted=not include_audit_reports)
         return BacktestResultV2(
             equity=equity,
             returns=equity.pct_change().replace([np.inf, -np.inf], np.nan).fillna(0.0),
@@ -1145,6 +1154,8 @@ def compile_rust_r1_command_batch(
     bar loop.
     """
     command_tuple = tuple(commands)
+    from ..core.order_group_policy import refuse_native_fill_group
+    refuse_native_fill_group(command_tuple)
     if buffer is None:
         codes = np.full((len(command_tuple), _R1_CODE_WIDTH), -1, dtype=np.int64)
         values = np.zeros((len(command_tuple), _R1_VALUE_WIDTH), dtype=np.float64)
@@ -1228,6 +1239,8 @@ def compile_rust_batched_tape(
     if tuple(compiled_commands.symbols) != (symbol,):
         raise NativeEventRustBackendError("Rust batched tape supports exactly one symbol")
     commands = tuple(command for _, command in compiled_commands.sorted_commands)
+    from ..core.order_group_policy import refuse_native_fill_group
+    refuse_native_fill_group(commands)
     n = len(commands)
     codes = np.full((n, _R1_CODE_WIDTH), -1, dtype=np.int64)
     values = np.zeros((n, _R1_VALUE_WIDTH), dtype=np.float64)
@@ -1298,6 +1311,8 @@ def compile_rust_full_tape(
     fields.  The compiler's stable row order remains authoritative.
     """
     commands = tuple(command for _, command in compiled_commands.sorted_commands)
+    from ..core.order_group_policy import refuse_native_fill_group
+    refuse_native_fill_group(commands)
     n = len(commands)
     if buffer is None:
         codes = np.full((n, _FULL_CODE_WIDTH), -1, dtype=np.int64)
@@ -1344,9 +1359,15 @@ def compile_rust_full_reactive_batch(
     intern_id: Callable[[Optional[str]], int],
     idx: pd.DatetimeIndex,
     buffer: Optional[RustFullCommandBuffer] = None,
+    owned_policy=None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Compile one callback batch for the full ABI without Python objects."""
     rows = tuple(commands)
+    from ..core.order_group_policy import refuse_native_fill_group
+    if owned_policy is None:refuse_native_fill_group(rows)
+    else:
+        from .native_owned_execution import require_support
+        require_support(owned_policy)
     if buffer is None:
         codes = np.full((len(rows), _FULL_CODE_WIDTH), -1, dtype=np.int64)
         values = np.zeros((len(rows), _FULL_VALUE_WIDTH), dtype=np.float64)
@@ -1478,6 +1499,7 @@ class RustFullRunner:
         prepared_market_core=None,
         max_tape_cache_bytes: int = 64 * 1024 * 1024,
         native_static_abi: str = "0.5",
+        native_order_ambiguity_capture_limit: int | None = None,
     ) -> None:
         self.idx = pd.DatetimeIndex(idx)
         self.symbols = tuple(symbols)
@@ -1491,7 +1513,7 @@ class RustFullRunner:
         self.maintenance_ratio = float(maintenance_ratio)
         self.slippage = float(slippage)
         self.use_funding = bool(use_funding)
-        self.event_contract = get_event_clock_contract(event_contract)
+        self.event_contract = require_active_event_clock_contract(event_contract)
         aliases = {
             "0.5": "0.5",
             "typed": "0.5",
@@ -1505,6 +1527,9 @@ class RustFullRunner:
         if requested_abi not in aliases:
             raise ValueError("native_static_abi must be '0.5' or '0.4_compat'")
         self.native_static_abi = aliases[requested_abi]
+        from ..core.order_ambiguity import validate_native_order_ambiguity_limit
+        self._native_order_ambiguity_capture_limit = validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+        self.order_ambiguity = None
         if int(max_tape_cache_bytes) < 0:
             raise ValueError("max_tape_cache_bytes must be >= 0")
         self.max_tape_cache_bytes = int(max_tape_cache_bytes)
@@ -1512,6 +1537,10 @@ class RustFullRunner:
             raise NativeEventRustBackendError("full Rust runner symbols do not match prepared market arrays")
         self._module = _require_r1_extension()
         status = probe_native_event_rust_extension(module=self._module)
+        self._parent_outcomes_capable = bool(status.capabilities.get('native_event_parent_outcomes_v1', False))
+        from .native_order_ambiguity_capture import require_native_capture
+        require_native_capture(self._module, status.capabilities, limit=self.native_order_ambiguity_capture_limit,
+            typed=self.native_static_abi == "0.5")
         required = {
             "native_event_v2_full_contract", "native_event_v2_multisymbol",
             "native_event_v2_funding", "native_event_v2_liquidation",
@@ -1544,8 +1573,8 @@ class RustFullRunner:
         self._cached_tape_arrays: Optional[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = None
         self._cached_tape_bytes = 0
         self._typed_template = None
-        self._typed_requests: dict[tuple[str, str], object] = {}
-        self._typed_runners: dict[tuple[str, str], object] = {}
+        self._typed_requests: dict[tuple[object, ...], object] = {}
+        self._typed_runners: dict[tuple[object, ...], object] = {}
         self._last_typed_diagnostics: Mapping[str, object] = {}
         self._typed_diagnostics: dict[tuple[str, str], Mapping[str, object]] = {}
         self._session = None
@@ -1590,9 +1619,15 @@ class RustFullRunner:
                 )
         else:
             self._session.set_event_contract(self.event_contract.contract_code)
+        if self.native_order_ambiguity_capture_limit is not None:
+            from .native_order_ambiguity_capture import configure_native_capture
+            configure_native_capture(self._session, limit=self.native_order_ambiguity_capture_limit,
+                start=0, end=len(self.idx), total_bars=len(self.idx))
         return self._session
 
     def _tape_arrays(self, compiled_commands: CompiledOrderCommandArrays):
+        if np.any(compiled_commands.command_activation != 0) and not self._parent_outcomes_capable:
+            raise NativeEventRustBackendError('parent-dependent requests require native_event_parent_outcomes_v1')
         fingerprint = getattr(compiled_commands, "tape_fingerprint", "") or _command_tape_fingerprint(
             compiled_commands
         )
@@ -1625,6 +1660,8 @@ class RustFullRunner:
         )
         normalized_profile = str(profile).lower().strip()
         key = (fingerprint, normalized_profile)
+        if self.native_order_ambiguity_capture_limit is not None:
+            key += ("native_order_ambiguity_v1", self.native_order_ambiguity_capture_limit)
         request = self._typed_requests.get(key)
         runner = self._typed_runners.get(key)
         if request is None or runner is None:
@@ -1637,6 +1674,8 @@ class RustFullRunner:
                 expiry,
                 output_profile=self._typed_profile_code(normalized_profile),
             )
+            if self.native_order_ambiguity_capture_limit is not None:
+                request = request.with_order_ambiguity_capture_v1(self.native_order_ambiguity_capture_limit)
             runner = request.new_runner()
             self._typed_requests[key] = request
             self._typed_runners[key] = runner
@@ -1650,17 +1689,31 @@ class RustFullRunner:
         optional cold-path behavior for existing callers.
         """
 
+        self.order_ambiguity = None
         if self.native_static_abi != "0.5":
             raise NativeEventRustBackendError(
                 "run_tape_typed requires native_static_abi='0.5'; ABI 0.4 is compatibility-only"
             )
+        from .native_static_work import static_runner_invocation
+
         request, runner = self._typed_request(compiled_commands, profile)
-        output = runner.execute_typed()
-        if hasattr(runner, "diagnostics"):
-            diagnostics = dict(runner.diagnostics())
-            self._last_typed_diagnostics = diagnostics
-            self._typed_diagnostics[(str(request.fingerprint), str(profile).lower().strip())] = diagnostics
-        return output
+        with static_runner_invocation(request, runner) as output:
+            self._capture_ambiguity(runner, compiled_commands, output)
+            if hasattr(runner, "diagnostics"):
+                diagnostics = dict(runner.diagnostics())
+                self._last_typed_diagnostics = diagnostics
+                self._typed_diagnostics[(str(request.fingerprint), str(profile).lower().strip())] = diagnostics
+            return output
+
+    def _capture_ambiguity(self, owner, compiled_commands, output):
+        if self.native_order_ambiguity_capture_limit is not None:
+            from .native_order_ambiguity_capture import capture_after_run
+            self.order_ambiguity = capture_after_run(owner, limit=self.native_order_ambiguity_capture_limit,
+                aliases=dict(enumerate(compiled_commands.id_values)), start=0, end=len(self.idx), output=output)
+
+    @property
+    def native_order_ambiguity_capture_limit(self):
+        return self._native_order_ambiguity_capture_limit
 
     @property
     def tape_cache_bytes(self) -> int:
@@ -1681,6 +1734,7 @@ class RustFullRunner:
         self._typed_runners.clear()
         self._last_typed_diagnostics = {}
         self._typed_diagnostics.clear()
+        self.order_ambiguity = None
         self._command_buffer.clear()
 
     def clear_caches(self) -> None:
@@ -1705,6 +1759,10 @@ class RustFullRunner:
         if self.native_static_abi == "0.5":
             typed = self._last_typed_diagnostics
             for key in (
+                "parent_outcome_record_count",
+                "parent_outcome_alias_count",
+                "parent_outcome_record_capacity",
+                "parent_outcome_alias_capacity",
                 "order_arena_slots",
                 "order_arena_capacity",
                 "order_compactions",
@@ -1781,15 +1839,24 @@ class RustFullRunner:
                     "relationship_scan_count": int(relationship),
                 }
             )
+        if self._session is not None and self._parent_outcomes_capable:
+            diagnostics = self._session.session_diagnostics()
+            for key in ('parent_outcome_record_count', 'parent_outcome_alias_count',
+                        'parent_outcome_record_capacity', 'parent_outcome_alias_capacity'):
+                info[key] = int(diagnostics[key])
         return info
 
     def run_tape_score(self, compiled_commands: CompiledOrderCommandArrays) -> Mapping[str, object]:
+        self.order_ambiguity = None
         if self.native_static_abi == "0.5":
             # Public compatibility helper only. Static endpoint execution uses
             # ``run_tape_typed`` directly and does not build this mapping.
             return dict(self.run_tape_typed(compiled_commands, profile="score").as_dict())
         ptr, codes, values, expiry = self._tape_arrays(compiled_commands)
-        return self._new_session().run_tape_score(ptr, codes, values, expiry)
+        owner = self._new_session()
+        payload = owner.run_tape_score(ptr, codes, values, expiry)
+        self._capture_ambiguity(owner, compiled_commands, payload)
+        return payload
 
     def run_tape_compact(self, compiled_commands: CompiledOrderCommandArrays) -> Mapping[str, object]:
         """Run one tape with dense account paths but without audit row ledgers.
@@ -1799,6 +1866,7 @@ class RustFullRunner:
         materialization; endpoint report adaptation remains outside Rust.
         """
 
+        self.order_ambiguity = None
         if self.native_static_abi == "0.5":
             payload = dict(self.run_tape_typed(compiled_commands, profile="compact").as_dict())
             for key in (
@@ -1814,6 +1882,7 @@ class RustFullRunner:
                 "installed _quantbt_native wheel does not expose the ABI 0.5 compact static-tape profile"
             )
         payload = dict(session.run_tape_compact(ptr, codes, values, expiry))
+        self._capture_ambiguity(session, compiled_commands, payload)
         for key in (
             "equity", "positions", "fees", "turnover", "funding", "initial_margin", "maintenance_margin",
         ):
@@ -1822,6 +1891,7 @@ class RustFullRunner:
         return payload
 
     def run_tape_audit(self, compiled_commands: CompiledOrderCommandArrays) -> RustFullAuditResult:
+        self.order_ambiguity = None
         if self.native_static_abi == "0.5":
             payload = self.run_tape_typed(compiled_commands, profile="audit")
             return RustFullAuditResult.from_audit_payload(
@@ -1837,7 +1907,9 @@ class RustFullRunner:
                 },
             )
         ptr, codes, values, expiry = self._tape_arrays(compiled_commands)
-        payload = self._new_session().run_tape_audit(ptr, codes, values, expiry)
+        owner = self._new_session()
+        payload = owner.run_tape_audit(ptr, codes, values, expiry)
+        self._capture_ambiguity(owner, compiled_commands, payload)
         return RustFullAuditResult.from_audit_payload(
             payload,
             n_bars=len(self.idx),
@@ -2161,10 +2233,86 @@ class RustReactiveSessionAdapter:
         retain_terminal_orders: bool = True,
         score_requirements=None,
         prepared_market_core=None,
+        chronology=None,
+        start_bar: int = 0,
+        end_bar: Optional[int] = None,
+        capture_executed_outcomes: bool = False,
+        executed_outcome_currency: Optional[str] = None,
+        native_order_ambiguity_capture_limit: int | None = None,
+        liquidation_execution=None,
+        bar_input_policy=None,
     ) -> None:
+        from ..core.liquidation_closeout import require_closeout_support
+        require_closeout_support(liquidation_execution,chronology=chronology,native_backend='rust')
+        self.liquidation_execution=liquidation_execution
+        self.window = ReactiveWindowV1.resolve(len(idx), start_bar=start_bar, end_bar=end_bar)
+        if bar_input_policy is not None:
+            from ..core.bar_input_stream import BarInputPolicyV1
+            if type(bar_input_policy) is not BarInputPolicyV1 or chronology is None:
+                raise TypeError("initial bar input policy requires a BarInputPolicyV1 and a chronological profile")
+        self._bar_input_uses_native_window = bar_input_policy is not None and not self.window.is_full
+        from ..core.order_ambiguity import validate_native_order_ambiguity_limit
+        self.native_order_ambiguity_capture_limit = validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+        self._ambiguity_last_committed_output = None
         self._module = _require_r1_extension()
+        if liquidation_execution is not None:
+            from ..core.capacity_closeout import is_capacity_closeout
+            if is_capacity_closeout(liquidation_execution):
+                from .native_capacity_closeout_rust import require_support
+            else:
+                from .native_forced_closeout import require_support
+            require_support(self._module)
         extension_status = probe_native_event_rust_extension(module=self._module)
+        from .native_order_ambiguity_capture import require_native_capture
+        require_native_capture(self._module, extension_status.capabilities,
+            limit=self.native_order_ambiguity_capture_limit, windowed=not self.window.is_full)
+        if not self.window.is_full:
+            full_core = getattr(self._module, "FullReactiveSessionCore", None)
+            if (
+                not extension_status.capabilities.get("native_event_callback_window_v1", False)
+                or not extension_status.capabilities.get("native_event_v2_full_contract", False)
+                or not hasattr(self._module, "FullPreparedMarketCore")
+                or not callable(getattr(full_core, "begin_fresh_at", None))
+            ):
+                raise NativeEventRustBackendError(
+                    "non-full callback windows require native_event_callback_window_v1 "
+                    "and FullReactiveSessionCore.begin_fresh_at; rebuild/install the native wheel "
+                    "or use backend='python'"
+                )
+        if self._bar_input_uses_native_window and (not self.window.is_full
+                and not callable(getattr(full_core, "from_prepared_window_v1", None))):
+            raise NativeEventRustBackendError("nonzero bar input stream requires the native prepared window constructor")
+        self._batch_chronology_capable = bool(extension_status.capabilities.get("native_event_chronological_batch_v1", False))
+        self._owned_projection=None
+        self._native_owned_configured=False
+        self._owned_capable=extension_status.capabilities.get('native_event_owned_execution_v1') is True
+        if liquidation_execution is not None and not self._owned_capable:
+            raise NativeEventRustBackendError('actual closeout requires native owned clock/lot authority')
+        self.chronology = chronology
+        self._command_ingress_capable=False
+        if chronology is not None:
+            from .native_event_chronology_wire import validate_chronology_descriptor
+
+            required = ("native_event_chronological_step_v1",
+                        "native_event_chronological_order_views_v1",
+                        "native_event_chronological_order_journal_v1")
+            if not all(extension_status.capabilities.get(name, False) for name in required):
+                raise NativeEventRustBackendError("chronological V4 requires typed step, order views and journal capabilities")
+            from ..core.close_ingress import CloseIngressOHLCV1
+            close=isinstance(chronology,CloseIngressOHLCV1)
+            from .native_event_chronology_orders import require_command_ingress_support
+            self._command_ingress_capable=require_command_ingress_support(self._module,
+                required=close or liquidation_execution is not None)
+            validate_chronology_descriptor((self._module.event_close_ingress_descriptor_v1() if close
+                else self._module.event_chronology_descriptor_v1()),profile=chronology)
+            chronology.validate_market(idx, market_arrays, opens_arr)
         self._full_contract = bool(extension_status.capabilities.get("native_event_v2_full_contract", False))
+        if chronology is not None and not self._full_contract:
+            raise NativeEventRustBackendError("chronological V4 requires the full native account owner")
+        if chronology is not None and (list(symbols) != list(market_arrays.symbols)
+                or not np.isfinite(slippage) or not 0 <= slippage < 1):
+            raise ValueError("chronology requires aligned market symbols and finite slippage in [0, 1)")
+        self._parent_outcomes_capable = bool(extension_status.capabilities.get('native_event_parent_outcomes_v1', False))
         if not self._full_contract:
             validate_rust_r1_support(
                 symbols=symbols,
@@ -2172,7 +2320,9 @@ class RustReactiveSessionAdapter:
                 use_funding=use_funding,
                 maintenance_ratio=maintenance_ratio,
             )
-        self.idx = idx
+        self.idx = idx.as_unit("ns") if chronology is not None else idx
+        idx = self.idx
+        self.result_idx = self.window.result_index(idx)
         self.symbols = list(symbols)
         self.symbols_tuple = tuple(symbols)
         self.market_arrays = market_arrays
@@ -2186,7 +2336,7 @@ class RustReactiveSessionAdapter:
         self.maintenance_ratio = float(maintenance_ratio)
         self.slippage = float(slippage)
         self.use_funding = bool(use_funding)
-        self.event_contract = get_event_clock_contract(event_contract)
+        self.event_contract = require_active_event_clock_contract(chronology if chronology is not None else event_contract)
         self.retain_terminal_orders = bool(retain_terminal_orders)
         self.score_requirements = score_requirements
         self.scalar_score = bool(
@@ -2274,21 +2424,22 @@ class RustReactiveSessionAdapter:
             positions=np.zeros(len(self.symbols), dtype=np.float64),
             equity=float(initial_capital),
         )
-        self.processed_bar = -1
+        self.processed_bar = self.window.start - 1
         self.generation = 0
         self.closed = False
         self.poisoned = False
         self.reset_count = 0
         n_bars = len(idx)
-        self.equity_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.pos_path = None if self.scalar_score else np.zeros((n_bars, len(self.symbols)), dtype=np.float64)
-        self.fee_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.turnover_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.funding_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.initial_margin_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.maintenance_margin_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.rejected_bar = None if self.scalar_score else np.zeros(n_bars, dtype=np.int64)
-        self.canceled_bar = None if self.scalar_score else np.zeros(n_bars, dtype=np.int64)
+        result_bars = self.window.size
+        self.equity_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.pos_path = None if self.scalar_score else np.zeros((result_bars, len(self.symbols)), dtype=np.float64)
+        self.fee_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.turnover_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.funding_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.initial_margin_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.maintenance_margin_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.rejected_bar = None if self.scalar_score else np.zeros(result_bars, dtype=np.int64)
+        self.canceled_bar = None if self.scalar_score else np.zeros(result_bars, dtype=np.int64)
         self.empty_fills: tuple[NativeFillEvent, ...] = ()
         self.empty_events: tuple[NativeOrderEvent, ...] = ()
         self.empty_active_orders: tuple[NativeActiveOrderSnapshot, ...] = ()
@@ -2315,14 +2466,55 @@ class RustReactiveSessionAdapter:
                     np.ascontiguousarray(market_arrays.funding, dtype=np.float64),
                     np.ascontiguousarray(market_arrays.is_funding_bar, dtype=np.bool_),
                 )
-            self._core = self._module.FullReactiveSessionCore.from_prepared(
-                self.prepared_market_core,
+            factory = self._module.FullReactiveSessionCore.from_prepared
+            market_args = (self.prepared_market_core,)
+            if self._bar_input_uses_native_window:
+                factory = self._module.FullReactiveSessionCore.from_prepared_window_v1
+                market_args += (self.window.start, self.window.end)
+            self._core = factory(
+                *market_args,
                 np.ascontiguousarray(self.contract_sizes, dtype=np.float64),
                 np.ascontiguousarray(self.leverages, dtype=np.float64),
                 np.ascontiguousarray(self.fee_rates, dtype=np.float64),
                 float(initial_capital), float(maintenance_ratio), float(slippage), bool(use_funding),
             )
-            if not hasattr(self._core, "set_event_contract"):
+            if chronology is not None:
+                from ..core.generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT
+
+                from ..core.close_ingress import CloseIngressOHLCV1
+                from ..core.generated_close_ingress_contracts import CLOSE_INGRESS_BUNDLE_FINGERPRINT
+                close=isinstance(chronology,CloseIngressOHLCV1)
+                configure=(self._core.set_close_ingress_ohlc_v1 if close else self._core.set_chronological_ohlc)
+                native_slice = self.window.slice if self._bar_input_uses_native_window else slice(None)
+                configure(
+                    np.asarray(chronology.opening_ns[native_slice], dtype=np.int64), chronology.path,
+                    np.ascontiguousarray(constraints.min_notional, dtype=np.float64),
+                    CLOSE_INGRESS_BUNDLE_FINGERPRINT if close else CHRONOLOGY_BUNDLE_FINGERPRINT,
+                )
+                if self._owned_capable:
+                    from .native_owned_execution import require_support
+                    from ..core.generated_owned_execution_contracts import OWNED_EXECUTION_FINGERPRINT,DEFAULT_LIMIT
+                    require_support(self._module)
+                    capacity=(None if chronology.fill_capacity is None else np.asarray(chronology.fill_capacity.quantities[native_slice],dtype=np.float64).ravel())
+                    self._core.set_owned_execution_v1(np.ascontiguousarray(constraints.qty_step,dtype=np.float64),
+                        np.ascontiguousarray(constraints.min_qty,dtype=np.float64),capacity,
+                        bool(self.retain_terminal_orders),DEFAULT_LIMIT,OWNED_EXECUTION_FINGERPRINT)
+                    self._batch_chronology_capable=False
+                    self._native_owned_configured=True
+                if liquidation_execution is not None:
+                    from ..core.capacity_closeout import is_capacity_closeout
+                    if is_capacity_closeout(liquidation_execution):
+                        self._core.set_capacity_closeout_v2(liquidation_execution.additional_fee_rate)
+                    else:
+                        self._core.set_forced_closeout_v1(liquidation_execution.additional_fee_rate)
+                    self._batch_chronology_capable=False
+                self._core.set_chronological_order_views(True)
+                self._core.set_chronological_order_journal(True)
+                if capture_executed_outcomes:
+                    from .native_event_outcomes import initialize_capture
+                    initialize_capture(self, requested=True, capabilities=extension_status.capabilities,
+                        currency=executed_outcome_currency)
+            elif not hasattr(self._core, "set_event_contract"):
                 if self.event_contract.contract_code != 2:
                     raise NativeEventRustBackendError(
                         "installed _quantbt_native wheel does not expose versioned event contracts"
@@ -2333,11 +2525,11 @@ class RustReactiveSessionAdapter:
             # the Python adapter.  Other projections are requested only when
             # the strategy/ledger can observe them.
             output_mask = _FULL_OUTPUT_POSITIONS
-            if self.retain_fill_ledger or self.emit_context_fills:
+            if chronology is not None or self.retain_fill_ledger or self.emit_context_fills:
                 output_mask |= _FULL_OUTPUT_FILLS
-            if self.retain_event_ledger or self.emit_context_events:
+            if chronology is not None or self.retain_event_ledger or self.emit_context_events:
                 output_mask |= _FULL_OUTPUT_EVENTS
-            if self.emit_context_active_orders:
+            if chronology is None and self.emit_context_active_orders:
                 output_mask |= _FULL_OUTPUT_ACTIVE_ORDERS
             self._core.set_output_mask(output_mask)
         elif self._prepared_market_core_capable and hasattr(self._module, "PreparedMarketCore"):
@@ -2381,7 +2573,59 @@ class RustReactiveSessionAdapter:
                 float(slippage),
                 False,
             )
+        if self.native_order_ambiguity_capture_limit is not None:
+            from .native_order_ambiguity_capture import configure_native_capture
+            configure_native_capture(self._core, limit=self.native_order_ambiguity_capture_limit,
+                start=self.window.start, end=self.window.end, total_bars=len(idx))
+        if not self.window.is_full and not self._bar_input_uses_native_window:
+            # Clock configuration must precede the seek, which advances last_bar.
+            self._core.begin_fresh_at(self.window.start)
         self.size_helper = self._size_order
+        self._chronology_projection = None
+        self._chronology_last_payload = None
+        if chronology is not None:
+            from .native_event_chronological_rust import RustChronologyProjection
+
+            self._chronology_projection = RustChronologyProjection(self)
+            if self._owned_capable:
+                from .native_owned_execution import NativeOwnedProjection
+                self._owned_projection=NativeOwnedProjection(self)
+
+        from .native_bar_controller import configuration_identity
+        self._bar_input_configuration_identity = configuration_identity(self)
+        self._bar_input_controller = None
+        if bar_input_policy is not None:
+            self.begin_bar_inputs(bar_input_policy)
+
+    def begin_bar_inputs(self, policy):
+        """Opt in to bounded prepared-input continuation before the first bar."""
+        from .native_bar_controller import begin
+        return begin(self, policy)
+
+    def append_bar_inputs(self, market, chronology, *, expected_generation):
+        """Admit a complete exact-prefix PreparedMarket; execute no financial bar."""
+        from .native_bar_controller import require_controller
+        return require_controller(self).append(self, market, chronology, expected_generation)
+
+    def bar_input_status(self):
+        from .native_bar_controller import require_controller
+        return require_controller(self).status(self)
+
+    def finalize_bar_inputs(self):
+        """Seal input observation; positions and actions may remain open."""
+        from .native_bar_controller import require_controller
+        return require_controller(self).finalize(self)
+
+    def checkpoint_bar_inputs(self, *, caller_schema, caller_state):
+        """Bounded controller/native bytes, including explicit opaque caller state."""
+        from .native_bar_controller_restore import export_checkpoint
+        return export_checkpoint(self, caller_schema, caller_state)
+
+    @classmethod
+    def restore_bar_inputs_checkpoint(cls, checkpoint, *, expected_sha256, caller_schema, **root_inputs):
+        """Restore into a fresh owner from its original known root, without replay."""
+        from .native_bar_controller_restore import restore_checkpoint
+        return restore_checkpoint(cls, checkpoint, expected_sha256, caller_schema, root_inputs)
 
     @property
     def current_pos(self) -> np.ndarray:
@@ -2456,6 +2700,10 @@ class RustReactiveSessionAdapter:
         if price <= 0.0:
             raise ValueError("price must be > 0")
         column = self.symbols.index(symbol)
+        if getattr(self,'chronology',None) is not None:
+            return abs(quantize_requested_quantity_v2(float(notional)/(float(price)*float(self.contract_sizes[column]))*side.sign,
+                float(price),float(self.contract_sizes[column]),float(self.constraints.qty_step[column]),
+                float(self.constraints.min_qty[column]),float(self.constraints.min_notional[column])))
         return abs(float(notional) / (float(price) * float(self.contract_sizes[column])))
 
     def _quantize_r2_commands(self, bar: int, commands: Sequence[OrderCommand]) -> tuple[OrderCommand, ...]:
@@ -2466,12 +2714,23 @@ class RustReactiveSessionAdapter:
         tape; this method makes explicit Rust follow that exact exchange-rule
         contract without changing the command tape or endpoint API.
         """
+        if not commands:
+            return ()
         if not self.constraints.enabled:
             self.execution_counters["constraint_preflight_skipped"] += int(bool(commands))
             return tuple(commands)
         self.execution_counters["constraint_preflight_calls"] += int(bool(commands))
+        quantize=quantize_requested_quantity_v2 if self.chronology is not None else quantize_signed_quantity
         out: list[OrderCommand] = []
         for command in commands:
+            if (deferred_target_quantity(command) if self.chronology is not None else
+                    command.portfolio_target is not None or command.metadata.get('portfolio_target_derived_placeholder')):
+                if command.portfolio_target is not None and self.chronology is not None:
+                    from ..contracts.requested_quantity import require_support
+                    if not getattr(self,'_requested_quantity_supported',False):
+                        require_support(self._module,owner_started=True);self._requested_quantity_supported=True
+                out.append(command)
+                continue
             if command.action not in (OrderAction.PLACE, OrderAction.REPLACE) or command.qty is None:
                 out.append(command)
                 continue
@@ -2481,25 +2740,39 @@ class RustReactiveSessionAdapter:
                 raise NativeEventRustBackendError(
                     f"quantity preflight received unknown symbol={command.symbol!r}"
                 ) from exc
-            close = float(self.market_arrays.closes[int(bar), column])
-            price = float(command.price) if command.price is not None else close
+            # V4 admits notional at the actual eligible native fill point.
+            # Quantity/lot filtering must not read that bar's future close.
+            price = (1.0 if self.chronology is not None else
+                     float(command.price) if command.price is not None else
+                     float(self.market_arrays.closes[int(bar), column]))
             signed = command.signed_qty
             quantity = abs(
-                quantize_signed_quantity(
+                quantize(
                     signed,
                     price,
                     float(self.contract_sizes[column]),
                     float(self.constraints.qty_step[column]),
-                    float(self.constraints.min_qty[column]),
-                    float(self.constraints.min_notional[column]),
+                    0.0 if command.reduce_only else float(self.constraints.min_qty[column]),
+                    0.0 if self.chronology is not None else float(self.constraints.min_notional[column]),
                 )
             )
             if quantity <= 0.0:
                 continue
-            if abs(quantity - float(command.qty)) > 1e-12:
-                out.append(replace(command, qty=quantity))
+            if (quantity!=float(command.qty) if self.chronology is not None else abs(quantity-float(command.qty))>1e-12):
+                actual = replace(command, qty=quantity,metadata=({**command.metadata,
+                    'requested_qty':float(command.qty),'quantity_quantized':True}
+                    if self.chronology is not None else command.metadata))
+                out.append(actual)
+                if self.chronology is not None and self.retain_terminal_orders:
+                    self._chronology_source_commands.append((actual, command))
             else:
                 out.append(command)
+        if self.chronology is not None and self.retain_terminal_orders:
+            retained = {id(command) for command in out}
+            self._chronology_dropped_commands.extend(command for command in commands
+                if command.action in (OrderAction.PLACE, OrderAction.REPLACE)
+                and id(command) not in retained
+                and not any(original is command for _, original in self._chronology_source_commands))
         self.execution_counters["commands_quantized"] += len(commands)
         return tuple(out)
 
@@ -2519,6 +2792,15 @@ class RustReactiveSessionAdapter:
             )
 
     def schedule(self, bar: int, commands: Sequence[OrderCommand]) -> None:
+        if not self.window.is_full and not self.window.start <= int(bar) < self.window.end:
+            return
+        if self.chronology is not None:
+            if commands and (int(bar) <= self.processed_bar or int(bar) <= 0):
+                raise ValueError("chronological commands must follow the opening observation and cannot backdate")
+            for command in commands:
+                self.chronology.validate_expiry(self.idx, command)
+        if any(command.activation_policy is not OrderActivationPolicy.IMMEDIATE for command in commands) and not self._parent_outcomes_capable:
+            raise NativeEventRustBackendError('parent-dependent requests require native_event_parent_outcomes_v1')
         if commands and int(bar) < len(self.idx):
             self.scheduled.setdefault(int(bar), []).extend(commands)
 
@@ -2530,13 +2812,17 @@ class RustReactiveSessionAdapter:
         bar as the compatibility command path.
         """
 
+        if self.chronology is not None:
+            raise NotImplementedError("chronological V4 primitive writer requires its own qualified identity contract")
         if not self._full_contract:
             raise NativeEventRustBackendError(
                 "numeric command batches require native_event_v2_full_contract"
             )
         batch._check()
         n_rows = int(batch.length)
-        if n_rows == 0 or int(bar) >= len(self.idx):
+        if n_rows == 0 or int(bar) >= self.window.end or (
+            not self.window.is_full and int(bar) < self.window.start
+        ):
             return {
                 "changed_count": 0,
                 "dropped_count": 0,
@@ -2544,6 +2830,8 @@ class RustReactiveSessionAdapter:
                 "dropped_rows": (),
             }
         writer = batch.writer
+        if np.any(writer.activation[:n_rows] != 0) and not self._parent_outcomes_capable:
+            raise NativeEventRustBackendError('parent-dependent requests require native_event_parent_outcomes_v1')
         actions = np.asarray(writer.action[:n_rows], dtype=np.int64)
         symbol_ids = np.asarray(writer.symbol_id[:n_rows], dtype=np.int64)
         sides = np.asarray(writer.side[:n_rows], dtype=np.int64)
@@ -2655,6 +2943,14 @@ class RustReactiveSessionAdapter:
                 "Rust reactive session is poisoned after a prior native failure",
                 context=EngineErrorContext(NativeProtocolError.error_code, "engine_run", bar_index=int(bar)),
             )
+        controller = getattr(self, "_bar_input_controller", None)
+        if controller is not None:
+            controller.check(self)
+            from ..core.bar_input_stream import _uint
+            if _uint(bar, "bar") >= self.window.end:
+                raise ValueError("reactive bar exceeds admitted callback stream inputs")
+        if not self.window.is_full and not self.window.start <= int(bar) < self.window.end:
+            raise ValueError("reactive bar must stay within the requested callback window")
         if bar <= self.processed_bar:
             return
         for current_bar in range(self.processed_bar + 1, int(bar) + 1):
@@ -2698,9 +2994,12 @@ class RustReactiveSessionAdapter:
                         intern_id=self._intern_id,
                         idx=self.idx,
                         buffer=self._full_command_buffer,
+                        owned_policy=self._module if self._owned_projection is not None else None,
                     )
                     command_count = len(commands)
                 batch = None
+                if self._chronology_projection is not None:
+                    self._chronology_projection.prepare(commands, full_codes, full_values, full_expiry)
             else:
                 batch = compile_rust_r1_command_batch(
                     commands,
@@ -2711,11 +3010,15 @@ class RustReactiveSessionAdapter:
                 command_count = len(commands)
             try:
                 if self._full_contract:
-                    for command in commands:
-                        if command.order_id:
-                            self._commands_by_id[command.order_id] = command
-                    step_method = getattr(self._core, "step_typed", self._core.step)
-                    payload = step_method(current_bar, full_codes, full_values, full_expiry)
+                    if self._chronology_projection is not None:
+                        payload, views, journal = self._chronology_projection.step_native(
+                            self._core, current_bar, full_codes, full_values, full_expiry)
+                    else:
+                        for command in commands:
+                            if command.order_id:
+                                self._commands_by_id[command.order_id] = command
+                        step_method = getattr(self._core, "step_typed", self._core.step)
+                        payload = step_method(current_bar, full_codes, full_values, full_expiry)
                 else:
                     for command in batch.commands:
                         if command.order_id:
@@ -2723,7 +3026,7 @@ class RustReactiveSessionAdapter:
                     payload = self._core.step(current_bar, batch.codes, batch.values, batch.expiry)
             except Exception as exc:
                 self.poisoned = True
-                raise NativeProtocolError(
+                error = NativeProtocolError(
                     f"Rust reactive step failed: {type(exc).__name__}: {exc}",
                     context=EngineErrorContext(
                         NativeProtocolError.error_code,
@@ -2731,8 +3034,21 @@ class RustReactiveSessionAdapter:
                         bar_index=int(current_bar),
                         timestamp_ns=int(self.idx.asi8[current_bar]),
                     ),
-                ) from exc
-            self._consume_step(current_bar, payload)
+                )
+                error.quantbt_partial_owner = self
+                raise error from exc
+            try:
+                if self.native_order_ambiguity_capture_limit is not None:
+                    self._ambiguity_last_committed_output = payload
+                if self._chronology_projection is not None:
+                    self._chronology_projection.consume(current_bar, payload, views, journal)
+                    if self._owned_projection is not None:self._owned_projection.consume()
+                else:
+                    self._consume_step(current_bar, payload)
+            except Exception as exc:
+                self.poisoned = True
+                exc.quantbt_partial_owner = self
+                raise
             self.processed_bar = current_bar
             self.execution_counters["bars_processed"] += 1
             self.execution_counters["commands_compiled"] += int(command_count)
@@ -2742,49 +3058,70 @@ class RustReactiveSessionAdapter:
                 if self._full_contract
                 else batch.codes.nbytes + batch.values.nbytes + batch.expiry.nbytes
             )
-            self.execution_counters["pyo3_calls"] += 1
-            self.execution_counters["gil_reacquisitions"] += 1
+            if self._chronology_projection is not None and getattr(self._chronology_projection, "cancel_scope", None) is not None:
+                from .native_chronological_cancel_scope import scope_bytes
+                self.execution_counters["bytes_copied_to_rust"] += scope_bytes(self._chronology_projection.cancel_scope)
+            self.execution_counters["pyo3_calls"] += 3 if self.chronology is not None else 1
+            self.execution_counters["gil_reacquisitions"] += 3 if self.chronology is not None else 1
             self.execution_counters["command_bytes_copied"] = self.execution_counters["bytes_copied_to_rust"]
             self.execution_counters["native_step_ns"] = self.execution_counters.get("native_step_ns", 0) + (
                 perf_counter_ns() - step_started_ns
             )
 
     def _consume_step(self, bar: int, payload) -> None:
+        self._consume_legacy_step(bar, payload)
+
+    def process_static_batch(self, first: int, end: int) -> None:
+        from .native_event_chronological_batch_runtime import process_static_batch
+
+        controller = getattr(self, "_bar_input_controller", None)
+        if controller is not None:
+            controller.check(self)
+            from ..core.bar_input_stream import _uint
+            if not _uint(first, "first") < _uint(end, "end") <= self.window.end:
+                raise ValueError("static batch exceeds admitted callback stream inputs")
+        if not self.window.is_full and not self.window.start <= first < end <= self.window.end:
+            raise ValueError("chronological static batch must stay within the requested callback window")
+        process_static_batch(self, first, end)
+
+    def _consume_legacy_step(self, bar: int, payload) -> None:
+        local_bar = self.window.local(bar)
+        read, has = step_access(payload)
         projection = self._projection
-        projection.equity = float(_step_value(payload, "equity", 0.0))
+        projection.equity = float(read("equity", 0.0))
         if self._full_contract:
-            positions = _step_value(payload, "positions")
+            positions = read("positions", None)
             if positions is not None:
                 projection.positions[:] = np.asarray(positions, dtype=np.float64)
         else:
-            projection.positions[0] = float(_step_value(payload, "position", 0.0))
-        fee = float(_step_value(payload, "fee", 0.0))
-        turnover = float(_step_value(payload, "turnover", 0.0))
-        funding = float(_step_value(payload, "funding", 0.0)) if self._full_contract else 0.0
-        initial_margin = float(_step_value(payload, "initial_margin", 0.0))
-        maintenance_margin = float(_step_value(payload, "maintenance_margin", 0.0))
+            projection.positions[0] = float(read("position", 0.0))
+        fee = float(read("fee", 0.0))
+        turnover = float(read("turnover", 0.0))
+        funding = float(read("funding", 0.0)) if self._full_contract else 0.0
+        initial_margin = float(read("initial_margin", 0.0))
+        maintenance_margin = float(read("maintenance_margin", 0.0))
         projection.initial_margin = initial_margin
         projection.maintenance_margin = maintenance_margin
-        projection.total_fee = float(_step_value(payload, "total_fee", projection.total_fee + fee))
-        projection.total_turnover = float(_step_value(payload, "total_turnover", projection.total_turnover + turnover))
-        projection.total_funding = float(_step_value(payload, "total_funding", projection.total_funding + funding))
+        projection.total_fee = float(read("total_fee", projection.total_fee + fee))
+        projection.total_turnover = float(read("total_turnover", projection.total_turnover + turnover))
+        projection.total_funding = float(read("total_funding", projection.total_funding + funding))
         if self.equity_path is not None:
-            self.equity_path[bar] = projection.equity
+            self.equity_path[local_bar] = projection.equity
         if self.pos_path is not None:
-            self.pos_path[bar, :] = projection.positions
+            self.pos_path[local_bar, :] = projection.positions
         if self.fee_path is not None:
-            self.fee_path[bar] = fee
+            self.fee_path[local_bar] = fee
         if self.turnover_path is not None:
-            self.turnover_path[bar] = turnover
+            self.turnover_path[local_bar] = turnover
         if self.funding_path is not None:
-            self.funding_path[bar] = funding
+            self.funding_path[local_bar] = funding
         if self.initial_margin_path is not None:
-            self.initial_margin_path[bar] = initial_margin
+            self.initial_margin_path[local_bar] = initial_margin
         if self.maintenance_margin_path is not None:
-            self.maintenance_margin_path[bar] = maintenance_margin
-        projection.liquidated = bool(_step_value(payload, "liquidated", False))
-        projection.liquidation_bar = int(_step_value(payload, "liquidation_bar", -1))
-        projection.liquidation_reason = int(_step_value(payload, "liquidation_reason", 0))
+            self.maintenance_margin_path[local_bar] = maintenance_margin
+        projection.liquidated = bool(read("liquidated", False))
+        projection.liquidation_bar = int(read("liquidation_bar", -1))
+        projection.liquidation_reason = int(read("liquidation_reason", 0))
         if self.online_score is not None:
             self.online_score.observe(
                 self.idx.asi8[bar],
@@ -2793,22 +3130,22 @@ class RustReactiveSessionAdapter:
                 initial_margin,
                 maintenance_margin,
             )
-        reported_fill_count = _step_has(payload, "fill_count")
-        reported_event_counts = _step_has(payload, "event_count")
+        reported_fill_count = has("fill_count")
+        reported_event_counts = has("event_count")
         if reported_fill_count:
-            projection.fill_count = int(_step_value(payload, "fill_end", projection.fill_count + int(_step_value(payload, "fill_count", 0))))
+            projection.fill_count = int(read("fill_end", projection.fill_count + int(read("fill_count", 0))))
         if reported_event_counts:
-            projection.event_count = int(_step_value(payload, "event_end", projection.event_count + int(_step_value(payload, "event_count", 0))))
-            rejected = int(_step_value(payload, "rejected_count", 0))
-            canceled = int(_step_value(payload, "canceled_count", 0))
-            projection.rejected_count = int(_step_value(payload, "total_rejected", projection.rejected_count + rejected))
-            projection.canceled_count = int(_step_value(payload, "total_canceled", projection.canceled_count + canceled))
+            projection.event_count = int(read("event_end", projection.event_count + int(read("event_count", 0))))
+            rejected = int(read("rejected_count", 0))
+            canceled = int(read("canceled_count", 0))
+            projection.rejected_count = int(read("total_rejected", projection.rejected_count + rejected))
+            projection.canceled_count = int(read("total_canceled", projection.canceled_count + canceled))
             if self.rejected_bar is not None:
-                self.rejected_bar[bar] += rejected
+                self.rejected_bar[local_bar] += rejected
             if self.canceled_bar is not None:
-                self.canceled_bar[bar] += canceled
+                self.canceled_bar[local_bar] += canceled
         fills = []
-        for fill_row in (_step_value(payload, "fills") or ()):
+        for fill_row in (read("fills", None) or ()):
             if self._full_contract:
                 order_code, symbol_code, side_sign, qty, price, fee = fill_row
                 symbol = self.symbols[int(symbol_code)]
@@ -2836,7 +3173,7 @@ class RustReactiveSessionAdapter:
         if fills:
             self.fills_by_bar[bar] = fills
         events = []
-        for event_row in (_step_value(payload, "events") or ()):
+        for event_row in (read("events", None) or ()):
             if self._full_contract:
                 event_kind, status, order_code, target_code = event_row[:4]
                 reject_code = int(event_row[5]) if len(event_row) > 5 else 0
@@ -2869,37 +3206,37 @@ class RustReactiveSessionAdapter:
                 projection.event_count += 1
                 if name == "reject":
                     if self.rejected_bar is not None:
-                        self.rejected_bar[bar] += 1
+                        self.rejected_bar[local_bar] += 1
                     projection.rejected_count += 1
                 if name == "cancel":
                     if self.canceled_bar is not None:
-                        self.canceled_bar[bar] += 1
+                        self.canceled_bar[local_bar] += 1
                     projection.canceled_count += 1
             if self.retain_event_ledger:
                 self.events.append(event)
         if events:
             self.events_by_bar[bar] = events
-        snapshots = self._decode_active_order_rows(_step_value(payload, "active_orders") or ())
+        snapshots = self._decode_active_order_rows(read("active_orders", None) or ())
         if self.emit_context_active_orders:
             self._active_snapshot_cache = snapshots
             self.execution_counters["active_snapshot_materializations"] += 1
         else:
             self._active_snapshot_cache = self.empty_active_orders
         projection.fill_cursor = (
-            int(_step_value(payload, "fill_begin", max(0, projection.fill_count - len(fills)))),
-            int(_step_value(payload, "fill_end", projection.fill_count)),
+            int(read("fill_begin", max(0, projection.fill_count - len(fills)))),
+            int(read("fill_end", projection.fill_count)),
         )
         projection.event_cursor = (
-            int(_step_value(payload, "event_begin", max(0, projection.event_count - len(events)))),
-            int(_step_value(payload, "event_end", projection.event_count)),
+            int(read("event_begin", max(0, projection.event_count - len(events)))),
+            int(read("event_end", projection.event_count)),
         )
         projection.order_delta_cursor = (
-            int(_step_value(payload, "order_delta_begin", projection.event_cursor[0])),
-            int(_step_value(payload, "order_delta_end", projection.event_cursor[1])),
+            int(read("order_delta_begin", projection.event_cursor[0])),
+            int(read("order_delta_end", projection.event_cursor[1])),
         )
         projection.position_delta_cursor = (
-            int(_step_value(payload, "position_delta_begin", 0)),
-            int(_step_value(payload, "position_delta_end", 0)),
+            int(read("position_delta_begin", 0)),
+            int(read("position_delta_end", 0)),
         )
         self.execution_counters["order_delta_rows"] += projection.order_delta_cursor[1] - projection.order_delta_cursor[0]
         self.execution_counters["position_delta_rows"] += projection.position_delta_cursor[1] - projection.position_delta_cursor[0]
@@ -2926,7 +3263,9 @@ class RustReactiveSessionAdapter:
                 group_id = None
                 oco_group_id = None
             order_id = self._id_from_code(int(order_code))
-            command = self._commands_by_id.get(order_id or "")
+            chronological = getattr(self, "_chronology_projection", None)
+            command = (chronological.creators.get(int(order_code)) if chronological is not None
+                       else self._commands_by_id.get(order_id or ""))
             side = OrderSide.BUY if int(side_sign) > 0 else OrderSide.SELL
             kind = {
                 _R1_ORDER_MARKET: OrderType.MARKET,
@@ -2953,6 +3292,8 @@ class RustReactiveSessionAdapter:
                     campaign_id=None if command is None else command.metadata.get("campaign_id"),
                     cycle_id=None if command is None else command.metadata.get("cycle_id"),
                     level_id=None if command is None else command.metadata.get("level_id"),
+                    policy_disabled=(bool(chronological.states.get(int(order_code)).policy_disabled)
+                        if chronological is not None and int(order_code) in chronological.states else False),
                 )
             )
         return tuple(snapshots) if snapshots else self.empty_active_orders
@@ -2962,11 +3303,30 @@ class RustReactiveSessionAdapter:
 
         if self.emit_context_active_orders:
             return self._active_snapshot_cache
+        if self._chronology_projection is not None:
+            self._active_snapshot_cache = self._chronology_projection.materialize_active()
+            return self._active_snapshot_cache
         if not self._full_contract or not hasattr(self._core, "terminal_active_orders"):
             return self._active_snapshot_cache
         self._active_snapshot_cache = self._decode_active_order_rows(self._core.terminal_active_orders())
         self.execution_counters["active_snapshot_materializations"] += 1
         return self._active_snapshot_cache
+
+    def order_ambiguity_history(self):
+        if self.closed or self.poisoned:
+            raise NativeProtocolError("native ambiguity history requires a live committed session")
+        from .native_order_ambiguity_capture import capture_after_run
+        output = self._ambiguity_last_committed_output
+        if getattr(self, "chronology", None) is not None:
+            output = dict(last_step=getattr(self, "_chronology_last_payload", None),
+                last_batch=getattr(self, "_chronology_last_batch", None))
+        try:
+            return capture_after_run(self._core, limit=self.native_order_ambiguity_capture_limit,
+                aliases=dict(enumerate(self._id_values)), start=self.window.start, end=self.window.end,
+                committed_end=max(self.window.start, min(self.window.end, self.processed_bar+1)), output=output)
+        except BaseException as error:
+            error.quantbt_partial_owner = self
+            raise
 
     def reset(self, scope: ResetScope | str = ResetScope.ACCOUNT_AND_ORDERS) -> None:
         """Reset mutable native state while retaining immutable market/capacity."""
@@ -2982,6 +3342,10 @@ class RustReactiveSessionAdapter:
         if scope is ResetScope.FULL_REBUILD:
             raise NotImplementedError("full_rebuild must be performed by the backend preparation layer")
         self._core.reset()
+        self._bar_input_controller = None
+        self._ambiguity_last_committed_output = None
+        if not self.window.is_full and not getattr(self, "_bar_input_uses_native_window", False):
+            self._core.begin_fresh_at(self.window.start)
         self._projection = _RustNativeProjection(
             positions=np.zeros(len(self.symbols), dtype=np.float64),
             equity=float(self.initial_capital),
@@ -3003,8 +3367,12 @@ class RustReactiveSessionAdapter:
         self._commands_by_id.clear()
         self._id_to_code.clear()
         self._id_values.clear()
+        if self._chronology_projection is not None:
+            self._chronology_projection.reset()
+            self._chronology_last_payload = None
+        if self._owned_projection is not None:self._owned_projection.reset()
         self._active_snapshot_cache = self.empty_active_orders
-        self.processed_bar = -1
+        self.processed_bar = self.window.start - 1
         self.generation += 1
         self.poisoned = False
         self.reset_count += 1
@@ -3023,16 +3391,27 @@ class RustReactiveSessionAdapter:
         self.fills_by_bar.clear()
         self.events_by_bar.clear()
 
+    def finalize_context_observability(self) -> None:
+        if self._parent_outcomes_capable:
+            diagnostics = self._core.session_diagnostics()
+            for key in ('parent_outcome_record_count', 'parent_outcome_alias_count',
+                        'parent_outcome_record_capacity', 'parent_outcome_alias_capacity'):
+                self.execution_counters[key] = int(diagnostics[key])
+        self.execution_counters["context_market_snapshot_copy_bytes"] = (
+            int(self.execution_counters["contexts_materialized"]) * len(self.symbols) * 5 * 8
+        )
+
     def context(self, bar: int) -> NativeStrategyContext:
         self.process_bar(bar)
+        local_bar = self.window.local(bar)
         self.execution_counters["contexts_materialized"] += 1
         initial_margin = (
-            float(self.initial_margin_path[int(bar)])
+            float(self.initial_margin_path[local_bar])
             if self.initial_margin_path is not None
             else float(self.last_initial_margin)
         )
         maintenance_margin = (
-            float(self.maintenance_margin_path[int(bar)])
+            float(self.maintenance_margin_path[local_bar])
             if self.maintenance_margin_path is not None
             else float(self.last_maintenance_margin)
         )
@@ -3067,6 +3446,8 @@ class RustReactiveSessionAdapter:
             liquidated=bool(self.liquidated),
             symbols=self.symbols_tuple,
             size_order=self.size_helper,
+            strategy_positions=(self.strategy_inventory.positions() if self._owned_projection is not None and self.strategy_inventory.enabled else {}),
+            strategy_inventory=(self.strategy_inventory.context_view() if self._owned_projection is not None and self.strategy_inventory.enabled else {}),
         )
 
 
@@ -3144,6 +3525,8 @@ class RustReactiveNumericCoRuntime:
             "numeric_sparse_wake_v1": "reactive_sparse_wake_r2",
             "numeric_block_intent_v1": "reactive_block_intent_r3",
         }.get(str(runtime))
+        if not bool(status.capabilities.get('native_event_parent_outcomes_v1', False)):
+            raise NativeEventRustBackendError('numeric reactive sessions require native_event_parent_outcomes_v1 before callbacks')
         if runtime_capability is None:
             raise NativeEventRustBackendError(f"unsupported reactive numeric runtime={runtime!r}")
         if not bool(status.capabilities.get(runtime_capability, False)):
@@ -3167,7 +3550,7 @@ class RustReactiveNumericCoRuntime:
         self.maintenance_ratio = float(maintenance_ratio)
         self.slippage = float(slippage)
         self.use_funding = bool(use_funding)
-        self.event_contract = get_event_clock_contract(event_contract)
+        self.event_contract = require_active_event_clock_contract(event_contract)
         self.requirements = requirements
         self.retain_fills = bool(retain_fills)
         self.retain_events = bool(retain_events)
@@ -3552,6 +3935,7 @@ class RustReactiveNumericCoRuntime:
         gil_policy: str = "held_for_session",
         runtime: str | None = None,
         include_detail_reports: bool = True,
+        work_capture=None,
     ) -> tuple[RustFullAuditResult, Mapping[str, object]]:
         """Run one prepared reactive tape.
 
@@ -3569,8 +3953,10 @@ class RustReactiveNumericCoRuntime:
             raise NativeEventRustBackendError(
                 f"installed _quantbt_native wheel lacks runner support for {selected_runtime!r}"
             )
-        output = getattr(self._core, runner_method)(strategy, gil_policy)
-        payload = self._pad_terminal_paths(dict(output.consume()))
+        from .reactive_work import consume_reactive_output
+
+        payload = self._pad_terminal_paths(consume_reactive_output(
+            self, runner_method, strategy, gil_policy, work_capture=work_capture))
         command_report = self._command_report(payload) if include_detail_reports else None
         audit = RustFullAuditResult.from_audit_payload(
             payload,
@@ -3670,6 +4056,8 @@ class RustReactiveNumericCoRuntime:
         }
         fingerprint = getattr(strategy, "quantbt_state_fingerprint", None)
         metadata["strategy_state_fingerprint"] = fingerprint() if callable(fingerprint) else None
+        if "physical_work" in payload:
+            metadata["physical_work"] = payload["physical_work"]
         return audit, {**payload, "metadata": metadata}
 
     def run_window(
@@ -3681,6 +4069,7 @@ class RustReactiveNumericCoRuntime:
         gil_policy: str = "held_for_session",
         runtime: str | None = None,
         include_detail_reports: bool = True,
+        work_capture=None,
     ) -> tuple[RustFullAuditResult, Mapping[str, object]]:
         """Run a fresh account over one absolute prepared-market bar window.
 
@@ -3705,8 +4094,10 @@ class RustReactiveNumericCoRuntime:
             raise NativeEventRustBackendError(
                 f"installed _quantbt_native wheel lacks window runner support for {selected_runtime!r}"
             )
-        output = getattr(self._core, runner_method)(strategy, start, end, gil_policy)
-        payload = self._pad_terminal_paths(dict(output.consume()), total_bars=end - start)
+        from .reactive_work import consume_reactive_output
+
+        payload = self._pad_terminal_paths(consume_reactive_output(
+            self, runner_method, strategy, start, end, gil_policy, work_capture=work_capture), total_bars=end - start)
         expected_bars = int(payload["bars_processed"])
         if not 0 < expected_bars <= end - start:
             raise NativeEventRustBackendError("reactive window result bars_processed is outside its requested range")
@@ -3817,6 +4208,8 @@ class RustReactiveNumericCoRuntime:
         payload["metadata"]["strategy_state_fingerprint"] = (
             fingerprint() if callable(fingerprint) else None
         )
+        if "physical_work" in payload:
+            payload["metadata"]["physical_work"] = payload["physical_work"]
         return audit, payload
 
     def run_scalar(
@@ -3825,6 +4218,7 @@ class RustReactiveNumericCoRuntime:
         *,
         gil_policy: str = "held_for_session",
         runtime: str | None = None,
+        work_capture=None,
     ) -> Mapping[str, object]:
         """Return one scalar-only reactive result without cold audit adaptation.
 
@@ -3847,8 +4241,9 @@ class RustReactiveNumericCoRuntime:
             raise NativeEventRustBackendError(
                 f"installed _quantbt_native wheel lacks runner support for {selected_runtime!r}"
             )
-        output = getattr(self._core, runner_method)(strategy, gil_policy)
-        payload = dict(output.consume())
+        from .reactive_work import consume_reactive_output
+
+        payload = consume_reactive_output(self, runner_method, strategy, gil_policy, work_capture=work_capture)
         if not bool(payload.get("score_metrics_present", False)):
             raise NativeEventRustBackendError(
                 "native reactive scalar run completed without a streaming metric snapshot"
@@ -3874,6 +4269,7 @@ class RustReactiveNumericCoRuntime:
         end_bar: int,
         gil_policy: str = "held_for_session",
         runtime: str | None = None,
+        work_capture=None,
     ) -> Mapping[str, object]:
         """Score a fresh absolute window without materializing public paths."""
 
@@ -3895,8 +4291,10 @@ class RustReactiveNumericCoRuntime:
             raise NativeEventRustBackendError(
                 f"installed _quantbt_native wheel lacks scalar window runner support for {selected_runtime!r}"
             )
-        output = getattr(self._core, runner_method)(strategy, start, end, gil_policy)
-        payload = dict(output.consume())
+        from .reactive_work import consume_reactive_output
+
+        payload = consume_reactive_output(self, runner_method, strategy, start, end, gil_policy,
+                                         work_capture=work_capture)
         if not bool(payload.get("score_metrics_present", False)):
             raise NativeEventRustBackendError(
                 "native reactive scalar window completed without a streaming metric snapshot"
@@ -3991,6 +4389,10 @@ class RustReactiveNumericCoRuntime:
 
     def reset(self) -> None:
         self._core.reset()
+        self._cancellation_token = (
+            self._core.cancellation_token()
+            if hasattr(self._core, "cancellation_token") else None
+        )
 
     def release_excess_capacity(self, max_capacity: int) -> None:
         self._core.release_excess_capacity(int(max_capacity))
@@ -4064,6 +4466,8 @@ class RustReactiveCandidateBatchCoRuntime:
                 "installed _quantbt_native wheel lacks reactive_candidate_batch_r3b; "
                 "rebuild/install the matching native wheel"
             )
+        if not bool(status.capabilities.get('native_event_parent_outcomes_v1', False)):
+            raise NativeEventRustBackendError('numeric candidate sessions require native_event_parent_outcomes_v1 before callbacks')
         if not hasattr(self._module, "ReactiveCandidateBatchRunnerCore"):
             raise NativeEventRustBackendError(
                 "installed _quantbt_native wheel lacks ReactiveCandidateBatchRunnerCore"
@@ -4082,7 +4486,7 @@ class RustReactiveCandidateBatchCoRuntime:
         self.maintenance_ratio = float(maintenance_ratio)
         self.slippage = float(slippage)
         self.use_funding = bool(use_funding)
-        self.event_contract = get_event_clock_contract(event_contract)
+        self.event_contract = require_active_event_clock_contract(event_contract)
         self.requirements = requirements
         self.retain_fills = bool(retain_fills)
         self.retain_events = bool(retain_events)
@@ -4189,7 +4593,7 @@ class RustReactiveCandidateBatchCoRuntime:
             )
         self._core.set_deadline_ms(None if deadline_ms is None else int(deadline_ms))
 
-    def run(self, strategy, *, gil_policy: str = "held_for_session") -> Mapping[str, object]:
+    def run(self, strategy, *, gil_policy: str = "held_for_session", work_capture=None) -> Mapping[str, object]:
         """Run exactly one shared market tape and return flat candidate payloads.
 
         Each element of ``candidate_outputs`` is the same cold-path SoA result
@@ -4197,8 +4601,9 @@ class RustReactiveCandidateBatchCoRuntime:
         error codes are local: a failed candidate does not poison its peers.
         """
 
-        output = self._core.run(strategy, gil_policy)
-        payload = dict(output.consume())
+        from .reactive_work import consume_reactive_output
+
+        payload = consume_reactive_output(self, "run", strategy, gil_policy, work_capture=work_capture)
         if self.scalar_score:
             self._assert_scalar_payload(payload)
         return payload
@@ -4210,6 +4615,7 @@ class RustReactiveCandidateBatchCoRuntime:
         start_bar: int,
         end_bar: int,
         gil_policy: str = "held_for_session",
+        work_capture=None,
     ) -> Mapping[str, object]:
         """Run all candidate accounts over one shared absolute market window."""
 
@@ -4217,8 +4623,10 @@ class RustReactiveCandidateBatchCoRuntime:
         end = int(end_bar)
         if not 0 <= start < end <= len(self.idx):
             raise ValueError("reactive candidate window must satisfy 0 <= start_bar < end_bar <= market bars")
-        output = self._core.run_window(strategy, start, end, gil_policy)
-        payload = dict(output.consume())
+        from .reactive_work import consume_reactive_output
+
+        payload = consume_reactive_output(self, "run_window", strategy, start, end, gil_policy,
+                                         work_capture=work_capture)
         payload["window_start_bar"] = start
         payload["window_end_bar"] = end
         if self.scalar_score:
@@ -4258,6 +4666,10 @@ class RustReactiveCandidateBatchCoRuntime:
 
     def reset(self) -> None:
         self._core.reset()
+        self._cancellation_tokens = (
+            tuple(self._core.cancellation_tokens())
+            if hasattr(self._core, "cancellation_tokens") else ()
+        )
 
 
 __all__ = [

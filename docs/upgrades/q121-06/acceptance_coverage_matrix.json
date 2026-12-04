@@ -1,0 +1,335 @@
+{
+  "schema": "quantbt.q12106.acceptance_coverage.v1",
+  "policy": "Only the named supplied-financial slice is qualified, not a full-chain certificate.",
+  "rows": [
+    {
+      "requirement_id": "T02",
+      "status": "PASS_LOCAL_FINANCIAL_SLICE",
+      "qualified_slice": "Linear/inverse variation counts, distinct market marks, quantity/trade basis preserved",
+      "assertions": [
+        "linear_cash_and_pending_four_six_payments_preserve_nav_and_trade_basis",
+        "inverse_settlement_discloses_one_over_eleven_quantum_wallet_and_delta_residual"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": null
+    },
+    {
+      "requirement_id": "E121-08",
+      "status": "PASS_LOCAL_FINANCIAL_SLICE",
+      "qualified_slice": "Linear/inverse variation counts, distinct market marks, quantity/trade basis preserved",
+      "assertions": [
+        "linear_cash_and_pending_four_six_payments_preserve_nav_and_trade_basis",
+        "inverse_settlement_discloses_one_over_eleven_quantum_wallet_and_delta_residual"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": null
+    },
+    {
+      "requirement_id": "E121-09",
+      "status": "PASS_LOCAL_FINANCIAL_SLICE",
+      "qualified_slice": "Linear/inverse variation counts, distinct market marks, quantity/trade basis preserved",
+      "assertions": [
+        "linear_cash_and_pending_four_six_payments_preserve_nav_and_trade_basis",
+        "inverse_settlement_discloses_one_over_eleven_quantum_wallet_and_delta_residual"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": null
+    },
+    {
+      "requirement_id": "T05",
+      "status": "PASS_TRANSFORMATION_GUARD_ONLY",
+      "qualified_slice": "Unqualified economic-definition/quanto/corporate transformations rejected without financial postings",
+      "assertions": [
+        "missing_fixing_unknown_profile_and_changed_economic_definition_fail_without_posting",
+        "test_unsupported_conventions_fail_before_execution"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "08 working-order definition revisions;12 qualified transformations"
+    },
+    {
+      "requirement_id": "E121-23",
+      "status": "PASS_TRANSFORMATION_GUARD_ONLY",
+      "qualified_slice": "Unqualified economic-definition/quanto/corporate transformations rejected without financial postings",
+      "assertions": [
+        "missing_fixing_unknown_profile_and_changed_economic_definition_fail_without_posting",
+        "test_unsupported_conventions_fail_before_execution"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "08 working-order definition revisions;12 qualified transformations"
+    },
+    {
+      "requirement_id": "E121-46",
+      "status": "PASS_TRANSFORMATION_GUARD_ONLY",
+      "qualified_slice": "Unqualified economic-definition/quanto/corporate transformations rejected without financial postings",
+      "assertions": [
+        "missing_fixing_unknown_profile_and_changed_economic_definition_fail_without_posting",
+        "test_unsupported_conventions_fail_before_execution"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "08 working-order definition revisions;12 qualified transformations"
+    },
+    {
+      "requirement_id": "T07",
+      "status": "PASS_LOCAL_FINANCIAL_SLICE",
+      "qualified_slice": "Dated profile remains funding-eligible during halt; fill blocked, obligations retained",
+      "assertions": [
+        "halt_rejects_supplied_fills_while_actual_funding_and_marks_continue"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "12/15 full dated strategy/evaluator integration"
+    },
+    {
+      "requirement_id": "E121-45",
+      "status": "PASS_LOCAL_FINANCIAL_SLICE",
+      "qualified_slice": "Dated profile remains funding-eligible during halt; fill blocked, obligations retained",
+      "assertions": [
+        "halt_rejects_supplied_fills_while_actual_funding_and_marks_continue"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "12/15 full dated strategy/evaluator integration"
+    },
+    {
+      "requirement_id": "T55",
+      "status": "PASS_LOCAL_FINANCIAL_SLICE",
+      "qualified_slice": "Official publication/fixing/expiry/payment clock; no lastclose substitute; residual hedge retained",
+      "assertions": [
+        "official_fixing_known_at_twenty_one_never_uses_last_mark_or_closes_hedge",
+        "test_expiry_unknown_fixing_and_delayed_publication_do_not_backfill"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "11/12 calendar package matching"
+    },
+    {
+      "requirement_id": "E121-12",
+      "status": "PASS_LOCAL_FINANCIAL_SLICE",
+      "qualified_slice": "Official publication/fixing/expiry/payment clock; no lastclose substitute; residual hedge retained",
+      "assertions": [
+        "official_fixing_known_at_twenty_one_never_uses_last_mark_or_closes_hedge",
+        "test_expiry_unknown_fixing_and_delayed_publication_do_not_backfill"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "11/12 calendar package matching"
+    },
+    {
+      "requirement_id": "T61",
+      "status": "PASS_LOCAL_FINANCIAL_SLICE",
+      "qualified_slice": "Official publication/fixing/expiry/payment clock; no lastclose substitute; residual hedge retained",
+      "assertions": [
+        "official_fixing_known_at_twenty_one_never_uses_last_mark_or_closes_hedge",
+        "test_expiry_unknown_fixing_and_delayed_publication_do_not_backfill"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "11/12 calendar package matching"
+    },
+    {
+      "requirement_id": "T57",
+      "status": "NOT_EVALUATED_FULL_PACKAGE_GUARD",
+      "qualified_slice": "Actual native currency fees and budget primitives only",
+      "assertions": [
+        "test_option_quantity_quantum_multiplier_and_third_currency_fee"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "11 package max-debit/min-credit matching"
+    },
+    {
+      "requirement_id": "T62",
+      "status": "PASS_UNSUPPORTED_PROFILE_GUARD",
+      "qualified_slice": "American/quanto/physical fail-fast; no native physical exercise claim",
+      "assertions": [
+        "test_unsupported_conventions_fail_before_execution"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": null
+    },
+    {
+      "requirement_id": "E121-13",
+      "status": "PASS_UNSUPPORTED_PROFILE_GUARD",
+      "qualified_slice": "American/quanto/physical fail-fast; no native physical exercise claim",
+      "assertions": [
+        "test_unsupported_conventions_fail_before_execution"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": null
+    },
+    {
+      "requirement_id": "E121-14",
+      "status": "PASS_UNSUPPORTED_PROFILE_GUARD",
+      "qualified_slice": "American/quanto/physical fail-fast; no native physical exercise claim",
+      "assertions": [
+        "test_unsupported_conventions_fail_before_execution"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": null
+    },
+    {
+      "requirement_id": "T63",
+      "status": "PASS_LOCAL_FINANCIAL_SLICE",
+      "qualified_slice": "Premium and futures-style option accounting; no theta/Greek cash posting",
+      "assertions": [
+        "european_call_put_premium_futures_and_coin_payoffs_have_strict_long_short_zero_counts",
+        "test_public_absolute_vega_and_year_theta_fixed_state"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": null
+    },
+    {
+      "requirement_id": "E121-11",
+      "status": "PASS_LOCAL_FINANCIAL_SLICE",
+      "qualified_slice": "Premium and futures-style option accounting; no theta/Greek cash posting",
+      "assertions": [
+        "european_call_put_premium_futures_and_coin_payoffs_have_strict_long_short_zero_counts",
+        "test_public_absolute_vega_and_year_theta_fixed_state"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": null
+    },
+    {
+      "requirement_id": "E121-48",
+      "status": "PASS_LOCAL_CONSERVATION_ONLY",
+      "qualified_slice": "Option/variation conservation under declared assumptions; native rounding residual explicit",
+      "assertions": [
+        "test_cash_option_expiry_native_payoff_long_short_zero_and_style"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "11/12 whole conversion/package cycles"
+    },
+    {
+      "requirement_id": "HDA-01",
+      "status": "PASS_LOCAL_FIXED_STATE_SLICE",
+      "qualified_slice": "Wallet/debt/claims/interest and position FX contributions in one account",
+      "assertions": [
+        "test_public_whole_nav_price_chain_and_three_bump_delta_gamma",
+        "q121_product_risk"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "11/12 actual multi-leg strategy execution"
+    },
+    {
+      "requirement_id": "HDA-04",
+      "status": "PASS_LOCAL_FIXED_STATE_SLICE",
+      "qualified_slice": "Wallet/debt/claims/interest and position FX contributions in one account",
+      "assertions": [
+        "test_public_whole_nav_price_chain_and_three_bump_delta_gamma",
+        "q121_product_risk"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "11/12 actual multi-leg strategy execution"
+    },
+    {
+      "requirement_id": "HDA-05",
+      "status": "PASS_LOCAL_FIXED_STATE_SLICE",
+      "qualified_slice": "Inverse whole value and three price bumps; missing/stale/kink and localzero/finite-shock distinction",
+      "assertions": [
+        "q121_product_risk",
+        "test_public_actual_local_zero_hedge_retains_finite_shock_pnl",
+        "test_public_factor_statuses_are_absent_not_zero_and_strict_json"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "07 hedge decision/margin policy;12 executed family"
+    },
+    {
+      "requirement_id": "HDA-06",
+      "status": "PASS_LOCAL_FIXED_STATE_SLICE",
+      "qualified_slice": "Inverse whole value and three price bumps; missing/stale/kink and localzero/finite-shock distinction",
+      "assertions": [
+        "q121_product_risk",
+        "test_public_actual_local_zero_hedge_retains_finite_shock_pnl",
+        "test_public_factor_statuses_are_absent_not_zero_and_strict_json"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "07 hedge decision/margin policy;12 executed family"
+    },
+    {
+      "requirement_id": "HDA-07",
+      "status": "PASS_LOCAL_FIXED_STATE_SLICE",
+      "qualified_slice": "Inverse whole value and three price bumps; missing/stale/kink and localzero/finite-shock distinction",
+      "assertions": [
+        "q121_product_risk",
+        "test_public_actual_local_zero_hedge_retains_finite_shock_pnl",
+        "test_public_factor_statuses_are_absent_not_zero_and_strict_json"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "07 hedge decision/margin policy;12 executed family"
+    },
+    {
+      "requirement_id": "LEG-11",
+      "status": "NOT_EVALUATED_CHILD_ORDER_INTEGRATION",
+      "qualified_slice": "Position accounting is not old-child/protection lifecycle certification",
+      "assertions": [
+        "q121_currency_ledger"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "08/10/11 order/child coordination"
+    },
+    {
+      "requirement_id": "ATM-12",
+      "status": "PASS_LOCAL_CLAIM_PROTECTION_ONLY",
+      "qualified_slice": "Signed unsettled product claims cannot be spent/settled by unrelated generic operations",
+      "assertions": [
+        "generic_receivable_and_payable_payments_cannot_steal_product_claims"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "11/12 matching-completed and cross-venue settlement"
+    },
+    {
+      "requirement_id": "CAU-07",
+      "status": "PASS_SUPPLIED_INPUT_PREFIX_SLICE",
+      "qualified_slice": "Later fixing/Greek/FX inputs do not alter earlier account/risk state",
+      "assertions": [
+        "future_fixing_mutation_prefix_duplicates_retention_and_pending_checkpoint_are_equal",
+        "test_public_risk_provenance_is_snapshot_not_terminal_nav"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "09/12/15 learned surface/beta/impact fitting not evaluated"
+    },
+    {
+      "requirement_id": "CAU-08",
+      "status": "PASS_SUPPLIED_INPUT_PREFIX_SLICE",
+      "qualified_slice": "Later fixing/Greek/FX inputs do not alter earlier account/risk state",
+      "assertions": [
+        "future_fixing_mutation_prefix_duplicates_retention_and_pending_checkpoint_are_equal",
+        "test_public_risk_provenance_is_snapshot_not_terminal_nav"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "09/12/15 learned surface/beta/impact fitting not evaluated"
+    },
+    {
+      "requirement_id": "ECO-04",
+      "status": "PASS_SAME_ACCOUNT_FINANCIAL_SLICE_ONLY",
+      "qualified_slice": "Options/hedge/debt/claim facts use one financial ledger, not spliced equity",
+      "assertions": [
+        "test_public_whole_nav_price_chain_and_three_bump_delta_gamma"
+      ],
+      "public_route": "Explicit QuantBTEndpoint.fill_replay(native_currency_v1) and named pure-Rust kernel",
+      "proof": "evidence/native-qualified.json; evidence/product-rust-qualified-final.json",
+      "remaining_dependency": "11/12 public package facade chain"
+    }
+  ]
+}

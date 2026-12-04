@@ -1,0 +1,36 @@
+"""Cold source test entry with a stable progress destination."""
+import hashlib
+import sys
+import driver as D
+
+P = D.load("_financial_audit_no_runtime", D.L.parent / "fill-anchored-bracket-public-01/entry.py")
+
+if __name__ == "__main__":
+    action = sys.argv[1]
+    P.packages()
+    sys.meta_path.insert(0, P.NoRuntime())
+    sys.setprofile(P.no_execution)
+    sys.addaudithook(P.no_external)
+    root = D.L
+    try:
+        import pytest
+
+        class Progress:
+            def pytest_collection_finish(self, session):
+                D.save(root / (action + "-collection.json"), dict(nodes=[item.nodeid for item in session.items]))
+
+            def pytest_runtest_logreport(self, report):
+                key = hashlib.sha256(report.nodeid.encode()).hexdigest()
+                D.save(root / "progress" / action / (key + "-" + report.when + ".json"),
+                    dict(nodeid=report.nodeid, when=report.when, outcome=report.outcome))
+
+        paths = [root / "publication/test_finish.py"] if action.startswith("publication-pure") else D.TESTS
+        status = pytest.main(["-p", "no:cacheprovider", "-vv", "-x", *map(str, paths),
+            "--basetemp=" + str(D.S / action), "--junitxml=" + str(root / (action + ".xml"))], plugins=[Progress()])
+    finally:
+        sys.setprofile(None)
+        D.save(root / (action + "-no-finance.json"), dict(blocked_calls=P.blocked,
+            native_modules=[name for name in sys.modules if name.split(".")[0] in {"_quantbt_native", "quantbt_native", "optuna"}],
+            financial_accounts=0, native_builds=0, optimizer_proposals=0, jit_compiles=0, source_namespace_only=True))
+    D.need(not P.blocked, "zero source runtime")
+    raise SystemExit(status)

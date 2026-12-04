@@ -186,13 +186,24 @@ def test_c02_t04_cancel_reaches_active_original_native_runner(monkeypatch):
     assert owners[0]._executor.closed and owners[0]._meta_witness.closed
 
 
+def _current_worker_fixture():
+    from tests import test_phase76_reactive_wfo as phase76
+    from tests.meta_selection.reactive_reset_fixture import reactive_reset_endpoint
+
+    # Reuse the historical worker setup with the current reset-flat endpoint.
+    # C02 checks transport and worker lifetime independently of V3 fill timing.
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(phase76, "_endpoint", reactive_reset_endpoint)
+        return phase76._worker_fixture()
+
+
 def _worker_lifetime():
     import random
     from quantbt.backends.reactive_wfo_workers import ForkReactiveWfoWorkerV1
     from quantbt.optimization.meta_selection.reactive_execution import OriginalReactiveWitnessExecutor
-    from tests.test_phase76_reactive_wfo import _worker_fixture, _TaskStrategy
+    from tests.test_phase76_reactive_wfo import _TaskStrategy
 
-    runtime, previous, marker = _worker_fixture()
+    runtime, previous, marker = _current_worker_fixture()
     previous.close()
     executor = OriginalReactiveWitnessExecutor(adapter=runtime._adapter,
         prepared_runner=runtime._prepared_runner, data=runtime.data, trading_days=365)
@@ -265,10 +276,10 @@ def test_c02_t03_t04_worker_observer_rng_death_recovery_cleanup():
 def _bad_replies():
     from quantbt.backends.reactive_wfo_workers import ForkReactiveWfoWorkerV1, ReactiveWfoWorkerError
     from quantbt.optimization.meta_selection.reactive_execution import OriginalReactiveWitnessExecutor
-    from tests.test_phase76_reactive_wfo import _worker_fixture, _TaskStrategy
+    from tests.test_phase76_reactive_wfo import _TaskStrategy
     import time
 
-    runtime, old, marker = _worker_fixture()
+    runtime, old, marker = _current_worker_fixture()
     old.close()
     executor = OriginalReactiveWitnessExecutor(adapter=runtime._adapter,
         prepared_runner=runtime._prepared_runner, data=runtime.data, trading_days=365)

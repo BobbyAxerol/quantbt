@@ -1,0 +1,480 @@
+use super::{CarrySessionV1, math::scaled_count, types::*};
+use crate::account::native_currency::*;
+
+impl CarrySessionV1 {
+    pub(crate) fn refresh_share_values(&mut self) -> FinancialResult<()> {
+        Self::update_shares(&self.state, &mut self.frame, &self.fx_validity)
+    }
+    pub(super) fn update_shares(
+        state: &CarryStateV1,
+        frame: &mut FinancialValuationFrameV1,
+        validity: &std::collections::BTreeMap<quantbt_domain::ids::CurrencyId, FxValidityV1>,
+    ) -> FinancialResult<()> {
+        for (&asset, &(underlying, ratio, available_at, revision)) in &state.share_ratios {
+            if asset == underlying || state.share_ratios.contains_key(&underlying) {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "nested/cyclic share ratio unsupported",
+                ));
+            }
+            if validity
+                .get(&asset)
+                .is_some_and(|row| row.invalid_reason.is_some())
+            {
+                frame.fx_to_reporting[asset.0 as usize] = None;
+                continue;
+            }
+            let ratio = decimal_float(ratio)?;
+            frame.fx_to_reporting[asset.0 as usize] = frame
+                .fx_to_reporting
+                .get(underlying.0 as usize)
+                .copied()
+                .flatten()
+                .map(|price| FinancialPriceV1 {
+                    value: price.value * ratio,
+                    available_at: price.available_at.max(available_at),
+                    revision: price.revision ^ u64::from(revision),
+                    ..price
+                });
+        }
+        Ok(())
+    }
+    pub(crate) fn income(
+        &self,
+        event: &CarryEventV1,
+        state: &mut CarryStateV1,
+        frame: &mut FinancialValuationFrameV1,
+        operations: &mut Vec<FinancialOperationV1>,
+        trace: &mut CarryTraceV1,
+    ) -> FinancialResult<bool> {
+        use CarryActionV1 as A;
+        use FinancialOperationKindV1 as K;
+        match &event.action {
+            A::ImportProductLifecycleV1(handoff) => {
+                handoff.install(self, state, event)?;
+                trace.disposition = CarryDispositionV1::Observation;
+            }
+            A::ImportDormantProductClaimsV1(_) => {
+                trace.disposition = CarryDispositionV1::Observation;
+            }
+            A::ImportFundingV1(handoff) => {
+                handoff.install(self, state, event)?;
+                trace.disposition = CarryDispositionV1::Observation;
+            }
+            A::ImportFundingWithHistoryV2(handoff) => {
+                handoff.install(self, state, event)?;
+                trace.disposition = CarryDispositionV1::Observation;
+            }
+            A::FundingEstimate {
+                account,
+                instrument,
+                rate,
+            } => {
+                let spec = self
+                    .account
+                    .plan
+                    .instruments
+                    .get(instrument.0 as usize)
+                    .ok_or(FinancialErrorV1::UnknownInstrument)?;
+                self.balance(*account, spec.settlement)?;
+                state
+                    .estimates
+                    .insert((*account, *instrument), (event.available_at, *rate));
+                trace.disposition = CarryDispositionV1::Observation;
+            }
+            A::FundingEntitlement {
+                account,
+                instrument,
+                requested_lots,
+                reference,
+            } => {
+                let spec = self
+                    .account
+                    .plan
+                    .instruments
+                    .get(instrument.0 as usize)
+                    .ok_or(FinancialErrorV1::UnknownInstrument)?;
+                self.balance(*account, spec.settlement)?;
+                if spec.product != FinancialProductV1::Linear || decimal_float(*reference)? <= 0.0 {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "funding needs linear entitlement and valid reference",
+                    ));
+                }
+                let lots = if event.available_at == event.economic_at {
+                    self.account
+                        .state()
+                        .positions
+                        .get(&(*account, *instrument))
+                        .map_or(0, |p| p.lots)
+                } else if let Some(history) = self.imported_funding_history() {
+                    self.account.position_lots_before_with_history(
+                        *account,
+                        *instrument,
+                        event.economic_at,
+                        event.available_at,
+                        Some(history),
+                    )?
+                } else {
+                    self.account.position_lots_before(
+                        *account,
+                        *instrument,
+                        event.economic_at,
+                        event.available_at,
+                    )?
+                };
+                state.entitlements.insert(
+                    event.event_id,
+                    FundingEntitlementV1 {
+                        account: *account,
+                        instrument: *instrument,
+                        lots,
+                        requested_lots: *requested_lots,
+                        reference: *reference,
+                        paid: false,
+                    },
+                );
+                trace.account = Some(*account);
+                trace.currency = Some(spec.settlement);
+                trace.eligible_count = lots;
+                trace.requested_count = *requested_lots;
+            }
+            A::FundingPayment { entitlement, rate } => {
+                let source = state.entitlements.get_mut(entitlement).ok_or(
+                    FinancialErrorV1::InvalidInput("missing funding entitlement"),
+                )?;
+                if source.paid {
+                    return Err(FinancialErrorV1::DuplicateConflict);
+                }
+                let instrument = &self.account.plan.instruments[source.instrument.0 as usize];
+                let spec = self.spec(instrument.settlement)?;
+                let count = spec.quantum.product_ratio_count(
+                    &[
+                        instrument.quantity_quantum.step(),
+                        instrument.multiplier,
+                        source.reference,
+                        *rate,
+                    ],
+                    negate(source.lots)?,
+                    1,
+                    spec.rounding,
+                )?;
+                if count != 0 {
+                    operations.push(Self::operation(
+                        event,
+                        0,
+                        K::SettledCashflow {
+                            account: source.account,
+                            amount: ResourceAmountV1 {
+                                currency: instrument.settlement,
+                                count,
+                            },
+                            channel: SettledCashflowChannelV1::Funding,
+                        },
+                    )?);
+                }
+                source.paid = true;
+                state.funding_payments.insert(
+                    event.event_id,
+                    FundingPaymentStateV1 {
+                        entitlement: *entitlement,
+                        amount: count,
+                        revision: event.revision,
+                    },
+                );
+                trace.account = Some(source.account);
+                trace.currency = Some(instrument.settlement);
+                trace.eligible_count = source.lots;
+                trace.requested_count = source.requested_lots;
+                trace.amount_count = count;
+            }
+            A::FundingCorrection { payment, rate } => {
+                let old = state
+                    .funding_payments
+                    .get_mut(payment)
+                    .ok_or(FinancialErrorV1::InvalidInput("unknown funding payment"))?;
+                if event.revision
+                    != old
+                        .revision
+                        .checked_add(1)
+                        .ok_or(FinancialErrorV1::Overflow)?
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "funding correction revision",
+                    ));
+                }
+                let source = &state.entitlements[&old.entitlement];
+                let instrument = &self.account.plan.instruments[source.instrument.0 as usize];
+                let spec = self.spec(instrument.settlement)?;
+                let corrected = spec.quantum.product_ratio_count(
+                    &[
+                        instrument.quantity_quantum.step(),
+                        instrument.multiplier,
+                        source.reference,
+                        *rate,
+                    ],
+                    negate(source.lots)?,
+                    1,
+                    spec.rounding,
+                )?;
+                let delta = corrected
+                    .checked_sub(old.amount)
+                    .ok_or(FinancialErrorV1::Overflow)?;
+                if delta != 0 {
+                    operations.push(Self::operation(
+                        event,
+                        0,
+                        K::SettledCashflow {
+                            account: source.account,
+                            amount: ResourceAmountV1 {
+                                currency: instrument.settlement,
+                                count: delta,
+                            },
+                            channel: SettledCashflowChannelV1::Funding,
+                        },
+                    )?);
+                }
+                old.amount = corrected;
+                old.revision = event.revision;
+                trace.account = Some(source.account);
+                trace.currency = Some(instrument.settlement);
+                trace.eligible_count = source.lots;
+                trace.requested_count = source.requested_lots;
+                trace.amount_count = delta;
+            }
+            A::YieldAccrual {
+                holder,
+                asset,
+                recipient,
+                reward,
+                per_unit,
+                include_locked,
+                include_reserved,
+            } => {
+                if event.economic_at != event.available_at {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "late yield requires a qualified historical entitlement",
+                    ));
+                }
+                let b = self.balance(*holder, *asset)?;
+                self.balance(*recipient, *reward)?;
+                let count = add(
+                    b.available.max(0),
+                    add(
+                        if *include_locked { b.locked } else { 0 },
+                        if *include_reserved { b.reserved } else { 0 },
+                    )?,
+                )?;
+                let received =
+                    scaled_count(self.spec(*asset)?, count, *per_unit, self.spec(*reward)?)?;
+                if received < 0 {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "negative distribution requires explicit loss contract",
+                    ));
+                }
+                if received > 0 {
+                    operations.push(Self::operation(
+                        event,
+                        0,
+                        K::AccrueReceivable {
+                            account: *recipient,
+                            amount: ResourceAmountV1 {
+                                currency: *reward,
+                                count: received,
+                            },
+                        },
+                    )?);
+                    state.claims.insert(
+                        event.event_id,
+                        IncomeClaimV1 {
+                            account: *recipient,
+                            currency: *reward,
+                            remaining: received,
+                        },
+                    );
+                }
+                trace.account = Some(*recipient);
+                trace.currency = Some(*reward);
+                trace.eligible_count = count;
+                trace.amount_count = received;
+            }
+            A::ClaimPayment { claim, count } => {
+                let source = state
+                    .claims
+                    .get_mut(claim)
+                    .ok_or(FinancialErrorV1::InvalidInput("unknown income claim"))?;
+                if *count <= 0 || *count > source.remaining {
+                    return Err(FinancialErrorV1::InvalidInput("claim payment amount"));
+                }
+                operations.push(Self::operation(
+                    event,
+                    0,
+                    K::SettleReceivable {
+                        account: source.account,
+                        amount: ResourceAmountV1 {
+                            currency: source.currency,
+                            count: *count,
+                        },
+                    },
+                )?);
+                source.remaining -= *count;
+                trace.account = Some(source.account);
+                trace.currency = Some(source.currency);
+                trace.amount_count = *count;
+            }
+            A::Rebase {
+                account,
+                asset,
+                ratio,
+                include_locked,
+            } => {
+                if event.economic_at != event.available_at {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "late rebase requires a qualified historical entitlement",
+                    ));
+                }
+                let b = self.balance(*account, *asset)?;
+                if b.reserved != 0
+                    || b.principal != 0
+                    || b.interest != 0
+                    || b.available < 0
+                    || decimal_float(*ratio)? < 0.0
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "rebase reserved units/native debt needs qualified profile",
+                    ));
+                }
+                let spec = self.spec(*asset)?;
+                let available_delta = scaled_count(spec, b.available, *ratio, spec)?
+                    .checked_sub(b.available)
+                    .ok_or(FinancialErrorV1::Overflow)?;
+                let locked_delta = if *include_locked {
+                    let mut old_claimed = 0;
+                    let mut new_claimed = 0;
+                    for redemption in state
+                        .redemptions
+                        .values_mut()
+                        .filter(|r| r.account == *account && r.asset == *asset)
+                    {
+                        old_claimed = add(old_claimed, redemption.locked)?;
+                        redemption.locked = scaled_count(spec, redemption.locked, *ratio, spec)?;
+                        new_claimed = add(new_claimed, redemption.locked)?;
+                    }
+                    if old_claimed > b.locked {
+                        return Err(FinancialErrorV1::InvalidInput(
+                            "redemption custody exceeds locked balance",
+                        ));
+                    }
+                    // Round per identified custody component, including the
+                    // unallocated remainder, never an unreported residual.
+                    add(
+                        new_claimed,
+                        scaled_count(spec, b.locked - old_claimed, *ratio, spec)?,
+                    )?
+                    .checked_sub(b.locked)
+                    .ok_or(FinancialErrorV1::Overflow)?
+                } else {
+                    0
+                };
+                operations.push(Self::operation(
+                    event,
+                    0,
+                    K::InventoryTransform {
+                        account: *account,
+                        currency: *asset,
+                        available_delta,
+                        locked_delta,
+                    },
+                )?);
+                trace.account = Some(*account);
+                trace.currency = Some(*asset);
+                trace.eligible_count = b.available;
+                trace.amount_count = add(available_delta, locked_delta)?;
+            }
+            A::ShareRatio {
+                asset,
+                underlying,
+                ratio,
+            } => {
+                self.spec(*asset)?;
+                self.spec(*underlying)?;
+                if decimal_float(*ratio)? <= 0.0 {
+                    return Err(FinancialErrorV1::InvalidInput("nonpositive share ratio"));
+                }
+                state.share_ratios.insert(
+                    *asset,
+                    (*underlying, *ratio, event.available_at, event.revision),
+                );
+                Self::update_shares(state, frame, &self.fx_validity)?;
+                trace.currency = Some(*asset);
+                trace.disposition = CarryDispositionV1::Observation;
+            }
+            _ => return self.price_observation(event, state, frame, trace),
+        }
+        Ok(true)
+    }
+
+    pub(in crate::account::carry) fn price_observation(
+        &self,
+        event: &CarryEventV1,
+        state: &CarryStateV1,
+        frame: &mut FinancialValuationFrameV1,
+        trace: &mut CarryTraceV1,
+    ) -> FinancialResult<bool> {
+        self.price_observation_with_validity(event, state, frame, trace, &self.fx_validity)
+    }
+    pub(super) fn price_observation_with_validity(
+        &self,
+        event: &CarryEventV1,
+        state: &CarryStateV1,
+        frame: &mut FinancialValuationFrameV1,
+        trace: &mut CarryTraceV1,
+        validity: &std::collections::BTreeMap<quantbt_domain::ids::CurrencyId, FxValidityV1>,
+    ) -> FinancialResult<bool> {
+        match &event.action {
+            CarryActionV1::FxObservation {
+                asset,
+                value,
+                maximum_age_ns,
+            } => {
+                self.spec(*asset)?;
+                if !value.is_finite() || *value <= 0.0 || *maximum_age_ns < 0 {
+                    return Err(FinancialErrorV1::InvalidInput("FX observation"));
+                }
+                frame.fx_to_reporting[asset.0 as usize] = Some(FinancialPriceV1 {
+                    value: *value,
+                    economic_at: event.economic_at,
+                    available_at: event.available_at,
+                    revision: u64::from(event.revision),
+                    maximum_age_ns: *maximum_age_ns,
+                });
+                Self::update_shares(state, frame, validity)?;
+                trace.currency = Some(*asset);
+                trace.disposition = CarryDispositionV1::Observation;
+            }
+            CarryActionV1::MarkObservation {
+                instrument,
+                value,
+                maximum_age_ns,
+            } => {
+                let spec = self
+                    .account
+                    .plan
+                    .instruments
+                    .get(instrument.0 as usize)
+                    .ok_or(FinancialErrorV1::UnknownInstrument)?;
+                if !spec.accepts_price(*value) || *maximum_age_ns < 0 {
+                    return Err(FinancialErrorV1::InvalidInput("mark observation"));
+                }
+                frame.instrument_marks[instrument.0 as usize] = Some(FinancialPriceV1 {
+                    value: *value,
+                    economic_at: event.economic_at,
+                    available_at: event.available_at,
+                    revision: u64::from(event.revision),
+                    maximum_age_ns: *maximum_age_ns,
+                });
+                trace.disposition = CarryDispositionV1::Observation;
+            }
+            _ => return Ok(false),
+        }
+        Ok(true)
+    }
+}

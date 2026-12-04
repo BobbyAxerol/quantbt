@@ -1,0 +1,723 @@
+{
+  "admission_sha256": "d211c4795f6bb4a9da39af99355ef39b7d6635a271277ddb5f1752f7b2efe4a3",
+  "architecture": "PASS",
+  "base_commit": "b0c5b4183799d1c71a5d42b225ac4e113075f920",
+  "baseline": {
+    "core": "9383b9e4eaebf34975ce2bddddfbf02f0d1726631772236f4c956b80c4c9e137",
+    "elf": "d1125a212368a490f06faa6d484c19073646c602384c4757b30dbf8450633cdd",
+    "rows": {
+      "False/2/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 5.0,
+        "net": -2.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "False/23/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              108,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 5.0,
+        "net": 0.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "False/24/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 5.0,
+        "net": -2.0,
+        "refusal": "financial stream: InvalidInput(\"financial stream seal/source/causal admission\")"
+      },
+      "False/24/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 5.0,
+        "net": -2.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "False/25/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              107,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 5.0,
+        "net": -1.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "True/2/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 5.0,
+        "net": -2.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "True/23/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              108,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 5.0,
+        "net": 0.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "True/24/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 5.0,
+        "net": -2.0,
+        "refusal": "financial stream: InvalidInput(\"financial stream seal/source/causal admission\")"
+      },
+      "True/24/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 5.0,
+        "net": -2.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "True/25/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              107,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "fees": 5.0,
+        "net": -1.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      }
+    },
+    "scratch_absent": true
+  },
+  "cases": {
+    "depth_94_95": 20,
+    "direct_junit": "9b9ea9874f64b20129bc5481e3fbe9f1ed599ab04cc75514155ef2d33b988e3a",
+    "direct_wheel": 746,
+    "focused": 27,
+    "new": 14
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "core_wheel_sha256": "99131cad3585c271eebc994868eb83a7f824c7e7929ee8ad80367b296194661b",
+    "host_processes": 191,
+    "native_wheel_sha256": "2ee77fdb7b09fc1e041a1c01e2f99fb38f3ca3a375776f2d1f5dcecf88880ce4",
+    "observed_reclaimed_bytes": 309211136,
+    "preserved_hashes": 671,
+    "scratch": "/tmp/quantbt-modeled-action-native-ye9xm5d4",
+    "scratch_bytes": 306405376,
+    "status": "PASS"
+  },
+  "cold": {
+    "capture": {
+      "archive": "68f0d79569edacf551277c474a0ba057846c8104fbc12cd0e4c486833043f1bf",
+      "cases": {
+        "before_entitlement": {
+          "cutoff": 2,
+          "packet": "819565787812724cf9d7d3bcbb232498800a4c923017348a8dd45164404e5e43",
+          "scheduled": [
+            1001,
+            1002,
+            1003
+          ]
+        },
+        "booked_unreceived": {
+          "cutoff": 24,
+          "packet": "34530dd3de4e4dc189d6aa232ed4a822504830c47e90f0fc4b32b11bfb63fc23",
+          "scheduled": [
+            1003
+          ]
+        }
+      },
+      "core_sha256": "99131cad3585c271eebc994868eb83a7f824c7e7929ee8ad80367b296194661b",
+      "native_elf_sha256": "1cb5dc6cd608c85df32cb4ac0651e44d13b6633d388e20e27aedd0897e4a9dfc",
+      "pid": 24
+    },
+    "restore": {
+      "archive": "68f0d79569edacf551277c474a0ba057846c8104fbc12cd0e4c486833043f1bf",
+      "cases": {
+        "before_entitlement": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                106,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                92,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "clock": [
+            [
+              1001,
+              1001,
+              0,
+              3,
+              3,
+              3,
+              0,
+              "Exchange"
+            ],
+            [
+              1002,
+              1002,
+              0,
+              24,
+              24,
+              30,
+              0,
+              "Exchange"
+            ],
+            [
+              1003,
+              1003,
+              0,
+              26,
+              26,
+              33,
+              0,
+              "Exchange"
+            ]
+          ],
+          "funding": [
+            {
+              "amount": -2,
+              "entitlement": 1001,
+              "payment_id": 1002,
+              "revision": 1
+            }
+          ],
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 2.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -8.0,
+            "avg_pnl": -1.0,
+            "avg_profit": 6.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": -1.0,
+            "largest_loss": -8.0,
+            "largest_win": 6.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.7037037037037036e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": -1.0,
+            "net_pnl": -2.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 0.75,
+            "profit_factor": 0.75,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 2
+        },
+        "booked_unreceived": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                106,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                92,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "clock": [
+            [
+              1003,
+              1003,
+              0,
+              26,
+              26,
+              33,
+              0,
+              "Exchange"
+            ]
+          ],
+          "funding": [
+            {
+              "amount": -2,
+              "entitlement": 1001,
+              "payment_id": 1002,
+              "revision": 1
+            }
+          ],
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 2.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -8.0,
+            "avg_pnl": -1.0,
+            "avg_profit": 6.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": -1.0,
+            "largest_loss": -8.0,
+            "largest_win": 6.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.7037037037037036e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": -1.0,
+            "net_pnl": -2.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 0.75,
+            "profit_factor": 0.75,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 0
+        }
+      },
+      "core_sha256": "99131cad3585c271eebc994868eb83a7f824c7e7929ee8ad80367b296194661b",
+      "native_elf_sha256": "1cb5dc6cd608c85df32cb4ac0651e44d13b6633d388e20e27aedd0897e4a9dfc",
+      "pid": 25
+    }
+  },
+  "cold_restore_count": 2,
+  "compatibility": {
+    "cases": {
+      "group": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              90,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              105,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "restored": 1,
+        "suffix_fills": 1
+      },
+      "product": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1091,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "restored": 1,
+        "suffix_fills": 2
+      }
+    },
+    "core": "99131cad3585c271eebc994868eb83a7f824c7e7929ee8ad80367b296194661b",
+    "current_elf": "1cb5dc6cd608c85df32cb4ac0651e44d13b6633d388e20e27aedd0897e4a9dfc",
+    "original": "e9c3ff057af7b352fca71f751c00d153e843a83ffa9886c448a9d80c8d1c428b",
+    "original_elf": "d1125a212368a490f06faa6d484c19073646c602384c4757b30dbf8450633cdd",
+    "pid": 14,
+    "scratch_absent": true
+  },
+  "core": {
+    "artifacts": {
+      "sdist": "aa77c2d9679e5db50f32ec6e5dd7a9d0800112776b1fb187c4b36ea9bebacbc3",
+      "sdist-wheel": "99131cad3585c271eebc994868eb83a7f824c7e7929ee8ad80367b296194661b",
+      "wheel": "99131cad3585c271eebc994868eb83a7f824c7e7929ee8ad80367b296194661b"
+    },
+    "build_manifest_sha256": "fba1a5657c2cde127ea8a50124920764016e5c2c1a54f4f98840c2491fe9fdf4",
+    "reused": false
+  },
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "966e07cc6091fb6be413723cd2cfcd5bf68ca35c8790a0c7f9a89bc220f849b7",
+    "smoke_seconds": 6.833169193007052
+  },
+  "native": {
+    "build_receipt_sha256": "d2243417e471b7bfe9c4c9b0c5862e9ce697e280161556cdcae7e37e55f98519",
+    "elf_sha256": "1cb5dc6cd608c85df32cb4ac0651e44d13b6633d388e20e27aedd0897e4a9dfc",
+    "wheel_sha256": "2ee77fdb7b09fc1e041a1c01e2f99fb38f3ca3a375776f2d1f5dcecf88880ce4"
+  },
+  "preserved_failure_sha256": {
+    "archived-product-receipt-oracle/cold.log": "ed95318432c890f8c72c5ce0dce28b7541ceecebae93669579a985c9b26286e7",
+    "baseline-expected-error/baseline.log": "5ec0c41515df9095f27f50f6014e8a16314d71b12bccc9a07add8655ceafa549",
+    "historical-entitlement-handshake/native85-source.log": "7b817d8ec6ea0f7b33d54497901bea3c392256a336222be5d1d213c5720b65bb",
+    "lifetime-funding-join/native85-source.log": "8043c1b562c2d7fc894d780b246ab98b6542f9ffa7194302bc9b93a48bb26fa3",
+    "unpaid-boundary-label/native85-source.log": "0a15adb623e879dd210502574d4c2f78aa4ed85b593269078de26a84d5a4c36d"
+  },
+  "rust": {
+    "ignored": 12,
+    "log_sha256": "a711e17e7cf14656f230e87d799a149b8e013c67f66c0787dc5139d7f3169bfd",
+    "passed": 1095
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "scratch_paths": [
+    "/tmp/quantbt-modeled-action-native-ye9xm5d4",
+    "/tmp/quantbt-wheel-join-omsdnx84",
+    "/tmp/quantbt-modeled-fx-core-f83iumdg",
+    "/tmp/quantbt-cumulative-handoff-z6gxcgt6",
+    "/tmp/quantbt-funding-handoff-cold-cb12z6_8",
+    "/tmp/quantbt-modeled-action-rust-5gx7e8_3",
+    "/tmp/quantbt-funding-archived-gj5ctklv",
+    "/tmp/quantbt-funding-handoff-baseline-_00a885r",
+    "/tmp/quantbt-funding-handoff-baseline-euwy32g1",
+    "/tmp/quantbt-funding-handoff-tests-4s1i5cot",
+    "/tmp/quantbt-funding-handoff-tests-wduuyndr",
+    "/tmp/quantbt-funding-handoff-tests-cpt404ew",
+    "/tmp/quantbt-funding-handoff-tests-0d5_12ux",
+    "/tmp/quantbt-funding-handoff-tests-4awrm61r"
+  ],
+  "status": "SCOPED_NATIVE_FUNDING_HANDOFF_PASS",
+  "whole_requested_program_complete": false
+}

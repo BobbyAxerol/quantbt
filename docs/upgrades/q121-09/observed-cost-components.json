@@ -1,0 +1,19 @@
+{
+  "schema": "quantbt.q12109.cold_cost_reconciliation.v1",
+  "classification": "READ_ONLY_ANALYTICS_FROM_RETAINED_ACTUAL_SOURCE_AND_FILL_FACTS",
+  "financial_runs_repeated": 0,
+  "benchmark": {"arrival_bid_ticks": 224115, "arrival_ask_ticks": 224116, "price_tick_usdt_per_eth": "0.01", "quantity_lot_eth": "0.0001", "decision_reference": "arrival midpoint", "reporting_base_valuation_in_financial_fixture": "frozen arrival ask, not midpoint or liquidation bid"},
+  "formula": {"spread": "filled_lots*lot*(ask-mid)*tick", "depth": "sum(fill_lots*lot*(fill_price-ask)*tick)", "total": "sum(fill_lots*lot*(fill_price-mid)*tick) == spread+depth"},
+  "rows": [
+    {"requested_lots": 100, "filled_lots": 100, "spread_usdt": "0.00005", "depth_usdt": "0", "total_shortfall_to_mid_usdt": "0.00005"},
+    {"requested_lots": 1000, "filled_lots": 1000, "spread_usdt": "0.0005", "depth_usdt": "0", "total_shortfall_to_mid_usdt": "0.0005"},
+    {"requested_lots": 10000, "filled_lots": 10000, "spread_usdt": "0.005", "depth_usdt": "0", "total_shortfall_to_mid_usdt": "0.005"},
+    {"requested_lots": 44655, "filled_lots": 44655, "spread_usdt": "0.0223275", "depth_usdt": "0.000001", "total_shortfall_to_mid_usdt": "0.0223285"},
+    {"requested_lots": 131918, "filled_lots": 131917, "spread_usdt": "0.0659585", "depth_usdt": "1.294494", "total_shortfall_to_mid_usdt": "1.3604525"}
+  ],
+  "delay": "0 by declared same decision/arrival benchmark, not a measured live latency estimate",
+  "commission": "0 in these explicitly fee-free integration fixtures; nonzero per-level fees qualified separately",
+  "additional_impact": "OFF",
+  "no_double_charge": "Components explain actual prices. They are not additional accounting debits",
+  "source_facts": [".maturin/q121-09/attempt-001/observed-slice/financial-proof-v2.json", ".maturin/q121-09/attempt-001/observed-slice/financial-depth-boundaries-v2.json"]
+}

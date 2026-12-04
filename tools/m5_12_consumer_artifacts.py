@@ -2,7 +2,10 @@
 
 from email.parser import BytesParser
 from hashlib import sha256
+import json
 from pathlib import Path, PurePosixPath
+import re
+import subprocess
 import tarfile
 from zipfile import ZipFile
 
@@ -34,6 +37,52 @@ def metadata_identity(members, suffix, name, version):
 def package_members(members, prefix):
     return {name.removeprefix(prefix): sha256(payload).hexdigest()
             for name, payload in members.items() if name.startswith(prefix)}
+
+
+def current_release_source(proof, artifacts):
+    """Bind the current release pair to the actual committed build inputs."""
+    pair = declared_pair()
+    if (proof.get("schema") != "qms-release-installed-pair-v1"
+            or (proof.get("core"), proof.get("native")) != pair):
+        return None
+
+    if (artifacts["core"], artifacts["native"]) != pair:
+        raise ValueError("current release source requires the exact artifact pair")
+    if proof["artifact_refs"] != artifacts["artifact_refs"]:
+        raise ValueError("current release source requires the exact build artifacts")
+
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "--no-optional-locks", *args], cwd=ROOT, text=True, timeout=30,
+        )
+
+    def checkout():
+        if git("status", "--porcelain=v1", "--untracked-files=all"):
+            raise ValueError("current release source requires a clean checkout")
+        commit, tree = git("rev-parse", "HEAD", "HEAD^{tree}").splitlines()
+        if not all(re.fullmatch(r"[a-f0-9]{40}", value) for value in (commit, tree)):
+            raise ValueError("current release source requires full commit and tree")
+        return commit, tree
+
+    commit, tree = checkout()
+    # The exact build witness compares all staged Python and Rust inputs,
+    # Cargo.lock, default features, artifact hashes and isolated consumer logs.
+    verify_pair(proof, source_revision=commit)
+    if checkout() != (commit, tree):
+        raise ValueError("current release source changed during build-proof verification")
+    inventory_raw = json.dumps(artifacts["core_inventory"], sort_keys=True, separators=(",", ":")).encode()
+    return {
+        "schema": "quantbt.m5_12.current_release_pair_source.v1",
+        "source_commit": commit,
+        "source_tree": tree,
+        "core": artifacts["core"],
+        "native": artifacts["native"],
+        "core_inventory_sha256": sha256(inventory_raw).hexdigest(),
+        "native_extension_sha256": artifacts["native_extension_sha256"],
+        "artifact_sha256": {record["path"]: record["sha256"] for record in artifacts["artifact_refs"]},
+        "historical_receipts_reused": False,
+        "publication": False,
+    }
 
 
 def artifact_manifest(proof, lane):

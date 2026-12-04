@@ -1,0 +1,544 @@
+{
+  "architecture": "PASS",
+  "base_commit": "a081c8ac038fd241c8968995da47e1322d12e54a",
+  "baseline": {
+    "exact_core": "53cc012a43c0372d3e6ec936cf9b48a59d63d6d5975a84a78308a2db8af3a43a",
+    "exact_elf": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+    "rows": {
+      "False": {
+        "cash": [
+          [
+            0,
+            0,
+            158,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            199,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fills": [
+          [
+            1,
+            20,
+            -95,
+            "2"
+          ],
+          [
+            0,
+            23,
+            -20,
+            "4"
+          ],
+          [
+            0,
+            25,
+            -16,
+            "5"
+          ]
+        ],
+        "pending": [
+          [
+            109,
+            0,
+            26
+          ],
+          [
+            109,
+            0,
+            28
+          ]
+        ],
+        "refusal": "modeled action receipts require the original owner checkpoint"
+      },
+      "True": {
+        "cash": [
+          [
+            0,
+            0,
+            158,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            199,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fills": [
+          [
+            1,
+            20,
+            -95,
+            "2"
+          ],
+          [
+            0,
+            23,
+            -20,
+            "4"
+          ],
+          [
+            0,
+            25,
+            -16,
+            "5"
+          ]
+        ],
+        "pending": [
+          [
+            109,
+            0,
+            26
+          ],
+          [
+            109,
+            0,
+            28
+          ]
+        ],
+        "refusal": "modeled action receipts require the original owner checkpoint"
+      }
+    },
+    "scratch_absent": true
+  },
+  "cases": {
+    "direct-wheel": {
+      "junit_sha256": "a31ee3a27ed24ea2195465a4843dc6a74b4e9f547e50d7260a079f85729089e4",
+      "passed": 638
+    },
+    "focused-final": {
+      "junit_sha256": "dbbd36d64ff680c8a2ab7dd11b96dca92e8f12e7beb954c62c93f56a17b3ed9f",
+      "passed": 18
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "01689cb64952f722ba76845ac1ef9dd7c16a46d5ea27ac67ff62554f08049ebf",
+  "client_cash": {
+    "exact_core": "eabfb792aa6873786a333c616f4141af2df4d6ccaea25a1084b26e92d74c74b1",
+    "exact_elf": "7764894090d5302f3df06bd7153177a05c81867c0b85fc65e722420d4cb42cff",
+    "rows": {
+      "False/False": {
+        "26": [
+          [
+            0,
+            79,
+            0,
+            0,
+            16
+          ],
+          [
+            0,
+            199,
+            0,
+            0,
+            0
+          ]
+        ],
+        "28": [
+          [
+            0,
+            158,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            199,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "False/True": {
+        "26": [
+          [
+            0,
+            80,
+            0,
+            1,
+            14
+          ],
+          [
+            0,
+            198,
+            0,
+            0,
+            0
+          ]
+        ],
+        "28": [
+          [
+            0,
+            150,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            198,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "True/False": {
+        "26": [
+          [
+            0,
+            79,
+            0,
+            0,
+            16
+          ],
+          [
+            0,
+            199,
+            0,
+            0,
+            0
+          ]
+        ],
+        "28": [
+          [
+            0,
+            158,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            199,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "True/True": {
+        "26": [
+          [
+            0,
+            80,
+            0,
+            1,
+            14
+          ],
+          [
+            0,
+            198,
+            0,
+            0,
+            0
+          ]
+        ],
+        "28": [
+          [
+            0,
+            150,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            198,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "scratch_absent": true
+  },
+  "cold": {
+    "capture": {
+      "core_wheel_sha256": "eabfb792aa6873786a333c616f4141af2df4d6ccaea25a1084b26e92d74c74b1",
+      "native_elf_sha256": "7764894090d5302f3df06bd7153177a05c81867c0b85fc65e722420d4cb42cff",
+      "pid": 19,
+      "rows": {
+        "isolated-after-import-before-receipts-checkpoint.bin.gz": {
+          "archive": "4c75fb6238e75ff06a2ec85fec9d1035076679a86f953509a93a780ce7d5d84f",
+          "content": "060b99b2c9072874f12e7fd0b803b2df8208118f79a70c20afd46c095641fe42"
+        },
+        "isolated-after-import-before-receipts-inputs.bin.gz": {
+          "archive": "878a9a54faa9efed085dc63a5fd18b08a363c4f771e73862aaa2b1cc46d67c9a",
+          "content": "9842d6c3644a71a73ba21d169ff673b93b843414595c55c24ce636062d1f4e05"
+        },
+        "pooled-after-first-receipt-checkpoint.bin.gz": {
+          "archive": "63e8e694cf5f5a9a7b1152d4244cce71485a8c8420e6a80873a9165c446576da",
+          "content": "ceceeb114fa379b12496ec300249919e165ac77d8809312c03515e7577a81600"
+        },
+        "pooled-after-first-receipt-inputs.bin.gz": {
+          "archive": "785b3e15ef2a1740e292d2ef3b84a52129739169d7afbcaaa471143b6b6afa5d",
+          "content": "62971eab4da276a75d73124e61c89fdb38510cb565be5eca1e26671714c0afc4"
+        },
+        "pooled-foreign-fee-checkpoint.bin.gz": {
+          "archive": "5b0e363bf0a562bae07d7d8886f21799eb070672cce83de022c6cfe1aa8bc5e6",
+          "content": "acec245b3ab6dcd2e764a0e770ddf9ad9586e274cfbca98abdb124fc4f9e293b"
+        },
+        "pooled-foreign-fee-inputs.bin.gz": {
+          "archive": "596b01859ed3376bc2549fe04788a6926aad41b5434b27de86e04a5590d94159",
+          "content": "698e5340c629fc9ddd70c00a53002bc6fee28d3f4570faed6963fd6a11fd5bcf"
+        }
+      },
+      "scratch_absent": true
+    },
+    "mixed": {
+      "exact_core": "eabfb792aa6873786a333c616f4141af2df4d6ccaea25a1084b26e92d74c74b1",
+      "exact_elf": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+      "rows": {
+        "previous_native_refusal": "MISSING_NATIVE_CAPABILITY: required_capabilities: financial_imported_modeled_terminal_receipts_v1; Correct the declared inputs or request a supported contract"
+      },
+      "scratch_absent": true
+    },
+    "restore": {
+      "core_wheel_sha256": "eabfb792aa6873786a333c616f4141af2df4d6ccaea25a1084b26e92d74c74b1",
+      "native_elf_sha256": "7764894090d5302f3df06bd7153177a05c81867c0b85fc65e722420d4cb42cff",
+      "pid": 23,
+      "rows": {
+        "isolated-after-import-before-receipts": {
+          "cash": [
+            [
+              0,
+              0,
+              158,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0
+            ]
+          ],
+          "client_receipts": [
+            26,
+            28
+          ],
+          "cutoff": 25,
+          "metrics": [
+            2.0,
+            -183.0,
+            19.0,
+            0.5
+          ],
+          "pending_at_checkpoint": [
+            [
+              0,
+              26
+            ],
+            [
+              0,
+              28
+            ]
+          ],
+          "suffix_fills": 0,
+          "terminal": {
+            "alpha": 28,
+            "beta": 23
+          }
+        },
+        "pooled-after-first-receipt": {
+          "cash": [
+            [
+              0,
+              0,
+              158,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0
+            ]
+          ],
+          "client_receipts": [
+            28
+          ],
+          "cutoff": 27,
+          "metrics": [
+            2.0,
+            -183.0,
+            19.0,
+            0.5
+          ],
+          "pending_at_checkpoint": [
+            [
+              0,
+              28
+            ]
+          ],
+          "suffix_fills": 0,
+          "terminal": {
+            "alpha": 28,
+            "beta": 23
+          }
+        },
+        "pooled-foreign-fee": {
+          "cash": [
+            [
+              0,
+              0,
+              150,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              198,
+              0,
+              0,
+              0
+            ]
+          ],
+          "client_receipts": [
+            26,
+            28
+          ],
+          "cutoff": 25,
+          "metrics": [
+            2.0,
+            -192.0,
+            25.0,
+            0.5
+          ],
+          "pending_at_checkpoint": [
+            [
+              0,
+              26
+            ],
+            [
+              0,
+              28
+            ]
+          ],
+          "suffix_fills": 0,
+          "terminal": {
+            "alpha": 28,
+            "beta": 23
+          }
+        },
+        "predecessor": {
+          "checkpoint": {
+            "archive": "dd4c02a0cdeab2772293b9cee6cbfbdcf826762467f13ecd1f4f5c15ccc15da0",
+            "content": "53c21604b477c42224660e8db8f350bfc48360a19913eac4e0bafa252f88ea20"
+          },
+          "inputs": {
+            "archive": "f6b36217530cc24273e79192a141b10cd031622fc279df50e1e227809fcf1cf6",
+            "content": "4ebfd3ec456a9c6711e07d13cd91c7b7c65a0591ca51cdb3c3718df1e7350632"
+          },
+          "metrics": [
+            2.0,
+            -183.0,
+            19.0,
+            0.5
+          ],
+          "pending_at_checkpoint": [
+            [
+              0,
+              26
+            ],
+            [
+              0,
+              28
+            ]
+          ],
+          "suffix_fills": 0
+        }
+      },
+      "scratch_absent": true
+    }
+  },
+  "core": {
+    "artifacts": {
+      "sdist": "747a414f43374dc718ce3c3ddd4895f955e9e5d653e3a7b7ae7baf2022a93b67",
+      "sdist-wheel": "eabfb792aa6873786a333c616f4141af2df4d6ccaea25a1084b26e92d74c74b1",
+      "wheel": "eabfb792aa6873786a333c616f4141af2df4d6ccaea25a1084b26e92d74c74b1"
+    },
+    "build_manifest_sha256": "4f8aa4ababcd05ff9a64bfbb180b7e0a48e94f961c5f95584d7f954834a3d33a"
+  },
+  "depth_profile_readback": {
+    "cases": 20
+  },
+  "evidence_anchor": ".maturin/q121-16-8/attempt-002/modeled-terminal-handoff-135",
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "692dd06bc5866fce837e574e64a6c0b2688fbebc28173edef53161b547020fae",
+    "shared_regression": "PASS_IDENTICAL_WHEEL_REGRESSION_JOIN",
+    "smoke_seconds": 6.337794490158558
+  },
+  "native": {
+    "build_receipt_sha256": "8fa7c814c78552516bb0d362b1bae2a527140c2a86d5683c8d4d125b35ddae77",
+    "elf_sha256": "7764894090d5302f3df06bd7153177a05c81867c0b85fc65e722420d4cb42cff",
+    "wheel_sha256": "36f7e7f1fb0a29329f91d55fa5d90abfcff2fd93774b1492c00949b2ded142f8"
+  },
+  "native_ffi_built_and_tested": true,
+  "preserved_failures": {
+    "client-cash-first.log": "26caba072fe0cd93f74795a7ee54a045c516e1e1ad007bf49197043215268902",
+    "focused-diagnostic.log": "7b86a8a9cf9c23ba1b4156daf4219acd3e5d0d20721195519c91e93bde241950",
+    "focused-frontier.xml": "b099177970a529532225a8567e798fc1a230596c57fdc748ba58331d1cdb4c76",
+    "native-build-frontier.log": "fd591f66777f11bfbdfc1b438dbe17726e8a00430dbe7a856e57ab6b74881bfc",
+    "native-build.log": "717573ee46131f648022e006196dca4679e8b049a9027a89d1063188d7797de6"
+  },
+  "rust_engine": {
+    "fresh_engine_run": true,
+    "ignored": 12,
+    "log_sha256": "e7c2b7a243d77577514f8bce36ef1fcaf089e2b9c199dd35e18bac7add3c7f67",
+    "passed": 1095
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "status": "SCOPED_MODELED_TERMINAL_HANDOFF_PASS",
+  "whole_requested_program_complete": false
+}

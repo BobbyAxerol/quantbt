@@ -1,0 +1,246 @@
+{
+  "checkout": {
+    "commit": "cb0d69560edff5a11f1ba0f94ea68a745a146746",
+    "tree": "adf6df891b63c7c785cffd9613cb0ac0bba31ff2"
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 5804089344,
+      "inodes": 5477578
+    },
+    "before": {
+      "bytes": 5804089344,
+      "inodes": 5477578
+    },
+    "deleted": [],
+    "scratch_inventory": []
+  },
+  "current_producer": {
+    "asserted": [
+      "actual position movement, fees, funding and stitched account",
+      "native prepared and zero fallback",
+      "released cache, compact audit and financial path",
+      "complete-work assertions and zero minute preparation"
+    ],
+    "roles": [
+      {
+        "archive_and_live_render_graph_preserved": false,
+        "live_public_case_completed": true,
+        "recorded_proposals": 4,
+        "registered_mode4_case": "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_4_is_only_robust-per_fold_causal]",
+        "role": "direct"
+      },
+      {
+        "archive_and_live_render_graph_preserved": false,
+        "live_public_case_completed": true,
+        "recorded_proposals": 4,
+        "registered_mode4_case": "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_4_is_only_robust-per_fold_causal]",
+        "role": "rebuilt"
+      }
+    ],
+    "runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10"
+  },
+  "evidence": [
+    {
+      "bytes": 2720,
+      "path": "docs/upgrades/q121-16/convergence-a143-mode4-producer.json",
+      "sha256": "bbcb4a57499672de49a89a3ca6f185c4d5b59389670acd3cfe3c7feb2f94ef4b"
+    },
+    {
+      "bytes": 13113,
+      "path": "docs/upgrades/oma/convergence-a164-modeled-policy-coarse-sdk.json",
+      "sha256": "b9b50c1da502c92c060a5535545eb26a291358add7eb698837c8bc7b32d299c4"
+    },
+    {
+      "bytes": 660,
+      "path": ".maturin/convergence-acceptance/attempt-174/ADMISSION.md",
+      "sha256": "2f913af0b5d56e9866e936e16607c9f7e08ac08f2d9980ba939df92411b89438"
+    },
+    {
+      "bytes": 6927,
+      "path": ".maturin/convergence-acceptance/attempt-174/readback.py",
+      "sha256": "0467f34a58a7c22808aec4bb4d8e3e7abcb4270a1538242fadc07b13f95967db"
+    },
+    {
+      "bytes": 5379,
+      "path": ".maturin/convergence-acceptance/attempt-143b/run/direct-cold.json",
+      "sha256": "dd9b43d68b7305cac4d3270fb093772a0b2ffd6d1ce1a653c85a401934ece45d"
+    },
+    {
+      "bytes": 5462,
+      "path": ".maturin/convergence-acceptance/attempt-143c/run/rebuilt-cold.json",
+      "sha256": "7a7856b7feeef862e87327c15856f81a200ddff17f6474630560c4a50d64c467"
+    },
+    {
+      "bytes": 3636,
+      "path": ".maturin/convergence-acceptance/attempt-164/run.py",
+      "sha256": "81c2ffc011b77c9401b207ef6e755a1e3fd3195b02c9e5bcd823191946a27e60"
+    },
+    {
+      "bytes": 3309,
+      "path": ".maturin/convergence-acceptance/attempt-164/worker.py",
+      "sha256": "b7b3e9789e98ada7a30fdf2a6717c9f4e86368f5958c5185a1cf5b0a4fa41f30"
+    },
+    {
+      "bytes": 818,
+      "path": ".maturin/convergence-acceptance/attempt-164/selectors.txt",
+      "sha256": "5246dd58c2d832d15dc9941ab0a4ae66df3b25f65f5e0b54a4fcd8aa54c734b9"
+    },
+    {
+      "bytes": 10125,
+      "path": "tests/carry_q12105/test_venue_order_quota.py",
+      "sha256": "07c5561d706a1ceaf37ebc6cfbbf949f23811430663d2bb786939a2967d75ae2"
+    },
+    {
+      "bytes": 10597,
+      "path": "tests/risk_q12107/test_venue_maintenance.py",
+      "sha256": "59e8b30536a6717a2748394752fbb0c9695b4eca05f06c8a8e805994ee2cc7f8"
+    },
+    {
+      "bytes": 4300,
+      "path": "tests/q12116/test_oma_sdk_integration.py",
+      "sha256": "0c27be1919b1c432f1ecd09ed3c4abbe2a19721a04142675b0927905429dd35e"
+    },
+    {
+      "bytes": 16705,
+      "path": "tests/q12115/test_wfo_contracts.py",
+      "sha256": "27ced5afb845f32d70994a398ed5cca9a4826d55ea4e0710af6bd93e5e4a4daa"
+    },
+    {
+      "bytes": 30299,
+      "path": "docs/upgrades/oma/venue_profile_specs/okx-binance-public-2026-12-01.json",
+      "sha256": "04d1d2851cc2b160be6ef39d26072037ce3f0306b218e641ce0d129f6fc201c3"
+    },
+    {
+      "bytes": 2644317,
+      "path": ".maturin/convergence-acceptance/attempt-151/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117"
+    },
+    {
+      "bytes": 2644317,
+      "path": ".maturin/convergence-acceptance/attempt-151/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117"
+    },
+    {
+      "bytes": 7962315,
+      "path": ".maturin/convergence-acceptance/attempt-090/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647"
+    },
+    {
+      "bytes": 1438,
+      "path": ".maturin/convergence-acceptance/attempt-164/inputs.sha256",
+      "sha256": "280e1e87ae48b7877968ab57ba8f4ab412998da0e463eab47f5e830b887e0f91"
+    },
+    {
+      "bytes": 1712,
+      "path": ".maturin/convergence-acceptance/attempt-164/direct.json",
+      "sha256": "805fad098a942be6b36b22fd213708cc51489ff4af0cd70759588e58cef25a65"
+    },
+    {
+      "bytes": 1339,
+      "path": ".maturin/convergence-acceptance/attempt-164/direct.xml",
+      "sha256": "0cfff57ca6d60464701c427e6798a1ecc843365a05bbfaccf593f5bc0fb23a61"
+    },
+    {
+      "bytes": 1717,
+      "path": ".maturin/convergence-acceptance/attempt-164/rebuilt.json",
+      "sha256": "f4aae320b9700b10e44e4d82b6a9fb50fbd3b00b2745b807dd581124833229b1"
+    },
+    {
+      "bytes": 1339,
+      "path": ".maturin/convergence-acceptance/attempt-164/rebuilt.xml",
+      "sha256": "403f1b56feb5729151e406691da43fcc80838781aad6f43782605dc50aab7366"
+    }
+  ],
+  "historic_cold": {
+    "archived_render_pages": 3,
+    "exact_dimensions": {
+      "artist_structure": true,
+      "fold_attempts": true,
+      "fold_rows": true,
+      "native_work": true,
+      "sampler_digests": true
+    },
+    "incomplete_direct_audit": true,
+    "observed_trial_states": [
+      {
+        "fold_id": 0,
+        "proposals": 2,
+        "seed": 71,
+        "terminal_states": {
+          "COMPLETE": 2
+        }
+      },
+      {
+        "fold_id": 1,
+        "proposals": 2,
+        "seed": 1000074,
+        "terminal_states": {
+          "COMPLETE": 1,
+          "PRUNED": 1
+        }
+      }
+    ],
+    "observed_work_per_role": {
+      "fallback_rows": 0,
+      "native_batches": 5,
+      "native_rows": 11,
+      "native_scored_bars": 1264
+    },
+    "research_tables_rebuilt": 10,
+    "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842"
+  },
+  "initial_indexing_attempt": {
+    "detail": "The first indexer expected a count list. The source retains four fields per fold, including seed and trial states.",
+    "files": [
+      {
+        "bytes": 6403,
+        "path": ".maturin/convergence-acceptance/attempt-174/readback-first.py",
+        "sha256": "7250162cb3cb36b23a9c34a18ce28b07a8d7806c64f06246ba5c0ba9567d916e"
+      },
+      {
+        "bytes": 0,
+        "path": ".maturin/convergence-acceptance/attempt-174/readback-first.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 300,
+        "path": ".maturin/convergence-acceptance/attempt-174/readback-first.stderr",
+        "sha256": "b94d760eb22fcc0a6ecf31290b1a61577bafa89135ad250bdfa45b870a2e8658"
+      },
+      {
+        "bytes": 77,
+        "path": ".maturin/convergence-acceptance/attempt-174/readback-first.time",
+        "sha256": "74921a294f8e64e04e329af674d543d187a87d10567c97161e1eb951de2f33db"
+      }
+    ],
+    "status": "FAIL_RETAINED"
+  },
+  "operations": {
+    "new_accounts": 0,
+    "new_native_imports": 0,
+    "new_proposals": 0,
+    "new_renders": 0
+  },
+  "r06_status": "PARTIAL_COMPONENT_EVIDENCE",
+  "readback_outputs": [
+    {
+      "bytes": 61,
+      "path": ".maturin/convergence-acceptance/attempt-174/readback.stdout",
+      "sha256": "b3a1c03fa26e697a6829d92ffd39dd0298d7e293a9f9580a68239497a8a3c8ee"
+    },
+    {
+      "bytes": 0,
+      "path": ".maturin/convergence-acceptance/attempt-174/readback.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 39,
+      "path": ".maturin/convergence-acceptance/attempt-174/readback.time",
+      "sha256": "8ef7698ca96f733d329bbbe0e2b8d1e1f2793cb88ef755883e841661a75acf5e"
+    }
+  ],
+  "remaining": "If full Mode 4 public result parity and live rendering are claimed, capture both live returns under an admitted exact workload and compare complete sealed graphs. The old eight-proposal A143 allowance is exhausted. R05 Mode 1 remains separate.",
+  "schema": "quantbt.q121.convergence-a174-r06-component-join.v1",
+  "status": "PASS_SCOPED_RETAINED_RENDER_AND_CURRENT_PRODUCER_JOIN"
+}

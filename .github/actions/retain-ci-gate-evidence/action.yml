@@ -1,0 +1,82 @@
+name: Retain exact CI gate evidence
+description: Preserve the checked-out source identity, exact distributions and installed verification after a certification run.
+inputs:
+  expected-commit:
+    description: Full commit SHA approved for certification
+    required: true
+  expected-tree:
+    description: Full tree SHA approved for certification
+    required: true
+  artifact-name:
+    description: Unique artifact name for the workflow, interpreter and attempt
+    required: true
+  core-dir:
+    description: Directory containing the core wheel and sdist
+    required: true
+  native-dir:
+    description: Directory containing the native companion wheel
+    required: true
+  staged-verification:
+    description: JSON report from the staged wheel verifier
+    required: true
+  native-identity:
+    description: JSON report from installed native wheel verification
+    required: true
+  staged-native:
+    description: Whether the native wheel was included in staged verification or verified separately
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Recheck approved checkout before retention
+      uses: ./.github/actions/verify-ci-dispatch-checkout
+      with:
+        expected-commit: ${{ inputs.expected-commit }}
+        expected-tree: ${{ inputs.expected-tree }}
+
+    - name: Bind artifact hashes to the checked-out tree
+      shell: bash
+      env:
+        EXPECTED_COMMIT: ${{ inputs.expected-commit }}
+        EXPECTED_TREE: ${{ inputs.expected-tree }}
+        GATE_CORE_DIR: ${{ inputs.core-dir }}
+        GATE_NATIVE_DIR: ${{ inputs.native-dir }}
+        GATE_STAGED_REPORT: ${{ inputs.staged-verification }}
+        GATE_NATIVE_REPORT: ${{ inputs.native-identity }}
+        GATE_STAGED_NATIVE: ${{ inputs.staged-native }}
+      run: |
+        shopt -s nullglob
+        core=( "$GATE_CORE_DIR"/quantbt_engine-*.whl )
+        sdist=( "$GATE_CORE_DIR"/quantbt_engine-*.tar.gz )
+        native=( "$GATE_NATIVE_DIR"/quantbt_native-*.whl )
+        [[ "${#core[@]}" == 1 && "${#sdist[@]}" == 1 && "${#native[@]}" == 1 ]]
+        git diff --quiet HEAD --
+        [[ -z "$(git ls-files --others --exclude-standard -- src rust tests tools benchmarks .github setup.py setup.cfg)" ]]
+        mkdir ci-gate-evidence
+        cp "$GATE_STAGED_REPORT" ci-gate-evidence/staged-verification.json
+        cp "$GATE_NATIVE_REPORT" ci-gate-evidence/native-identity.json
+        artifact_sums="$(PYTHONPATH="$GITHUB_WORKSPACE" python -m tools.check_ci_gate_artifacts \
+          --core-wheel "${core[0]}" --core-sdist "${sdist[0]}" --native-wheel "${native[0]}" \
+          --staged-report ci-gate-evidence/staged-verification.json \
+          --native-identity ci-gate-evidence/native-identity.json --staged-native "$GATE_STAGED_NATIVE")"
+        {
+          printf 'commit=%s\ntree=%s\nexpected_commit=%s\nexpected_tree=%s\nref=%s\nrun=%s\nattempt=%s\n' \
+            "$(git rev-parse --verify HEAD)" "$(git rev-parse --verify 'HEAD^{tree}')" \
+            "$EXPECTED_COMMIT" "$EXPECTED_TREE" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          python -VV
+        } | tee ci-gate-evidence/checkout.txt
+        {
+          printf '%s\n' "$artifact_sums"
+          sha256sum ci-gate-evidence/checkout.txt
+        } | tee ci-gate-evidence/SHA256SUMS
+
+    - name: Upload exact artifact pair and custody reports
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: |
+          ${{ inputs.core-dir }}/quantbt_engine-*.whl
+          ${{ inputs.core-dir }}/quantbt_engine-*.tar.gz
+          ${{ inputs.native-dir }}/quantbt_native-*.whl
+          ci-gate-evidence/
+        if-no-files-found: error

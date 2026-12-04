@@ -1,0 +1,38 @@
+{
+  "schema": "q12104.reference.v1",
+  "evidence_status": "HAND_EXPECTATIONS_TESTS_NOT_RUN",
+  "units": {"USD": "USD", "BASE": "BASE units", "quantity": "signed BASE units", "price": "USD per BASE", "fx": "USD per asset unit"},
+  "posting_quantum": {"USD": "0.01", "BASE": "0.001"},
+  "numeric_contract": "All native postings are exactly on their declared quantum; fee_amount is an actual amount, not a fee rate. Reserved is a subset of assets, not an additional holding or liability.",
+  "limitations": ["Precommit failure rows specify expected account equality; only a native fault-injection harness can prove rollback of tasks, liquidity, queues, RNG and metrics.", "Reservation release amounts are supplied outcomes, not a future-order sizing policy."],
+  "cases": [
+    {
+      "case_id": "spot_buy_two_base_fee",
+      "reporting_asset": "USD",
+      "fx": {"BASE": "50"},
+      "opening": {"assets": {"USD": "1000"}},
+      "opening_expected": {"nav": "1000", "fill_count": 0},
+      "hand_calculation": "Buy gross 2 BASE at 50 USD/BASE: USD decreases 100, BASE increases 2-0.002=1.998. NAV=900+1.998*50=999.90 USD. No extra USD fee debit or derivative UPL. Mark 60 gives 1019.88; sale of 1.998 at 60 produces 119.88 USD.",
+      "events": [
+        {"operation_id": "spot-buy-2", "source_event_id": "venue-fill-base-1", "timestamp_ns": 100, "sequence": 0, "kind": "spot_fill", "base": "BASE", "quote": "USD", "quantity": "2", "price": "50", "fee_asset": "BASE", "fee_amount": "0.002", "expected": {"status": "COMMITTED", "assets": {"USD": "900", "BASE": "1.998"}, "fees": {"BASE": "0.002"}, "net_native": {"BASE": "1.998"}, "nav": "999.90", "pnl_ex_external": "-0.10", "fill_count": 1}},
+        {"operation_id": "base-mark-60", "timestamp_ns": 200, "sequence": 0, "kind": "fx", "asset": "BASE", "reporting_per_unit": "60", "expected": {"assets": {"USD": "900", "BASE": "1.998"}, "nav": "1019.88", "pnl_ex_external": "19.88", "fill_count": 1}},
+        {"operation_id": "sell-net-owned", "source_event_id": "venue-fill-base-2", "timestamp_ns": 300, "sequence": 0, "kind": "spot_fill", "base": "BASE", "quote": "USD", "quantity": "-1.998", "price": "60", "fee_asset": "USD", "fee_amount": "0", "expected": {"assets": {"USD": "1019.88", "BASE": "0"}, "fees": {"BASE": "0.002"}, "nav": "1019.88", "pnl_ex_external": "19.88", "fill_count": 2}}
+      ]
+    },
+    {
+      "case_id": "reserved_budget_is_not_owned_base",
+      "reporting_asset": "USD",
+      "fx": {"BASE": "20"},
+      "opening": {"assets": {"USD": "100", "BASE": "0"}},
+      "opening_expected": {"nav": "100", "assets": {"BASE": "0"}, "available": {"USD": "100"}, "fill_count": 0},
+      "hand_calculation": "Reserve 40 USD for projected 2 BASE: still own 100 USD and 0 BASE; available=100-40=60. Actual 0.5 BASE costs 10 USD and consumes 10 of the reservation: owned USD90, reserved USD30, available USD60, NAV90+0.5*20=100. Release 30 restores availability to 90, not 120.",
+      "events": [
+        {"operation_id": "reserve-40", "timestamp_ns": 100, "sequence": 0, "kind": "reserve", "asset": "USD", "amount": "40", "projected_base_quantity": "2", "expected": {"assets": {"USD": "100", "BASE": "0"}, "reserved": {"USD": "40"}, "available": {"USD": "60"}, "net_native": {"BASE": "0"}, "nav": "100", "fill_count": 0}},
+        {"operation_id": "fail-at-precommit", "timestamp_ns": 100, "sequence": 1, "kind": "precommit_failure", "fault_stage": "precommit", "staged_candidate": {"quantity_base": "2", "debit_usd": "40"}, "expected": {"status": "ROLLED_BACK", "assets": {"USD": "100", "BASE": "0"}, "reserved": {"USD": "40"}, "available": {"USD": "60"}, "nav": "100", "fill_count": 0}},
+        {"operation_id": "actual-partial", "source_event_id": "partial-fill-1", "timestamp_ns": 200, "sequence": 0, "kind": "spot_fill", "base": "BASE", "quote": "USD", "quantity": "0.5", "price": "20", "fee_asset": "USD", "fee_amount": "0", "release_reserved": "10", "expected": {"assets": {"USD": "90", "BASE": "0.5"}, "reserved": {"USD": "30"}, "available": {"USD": "60"}, "net_native": {"BASE": "0.5"}, "nav": "100", "fill_count": 1}},
+        {"operation_id": "release-remainder", "timestamp_ns": 300, "sequence": 0, "kind": "release", "asset": "USD", "amount": "30", "expected": {"assets": {"USD": "90", "BASE": "0.5"}, "reserved": {"USD": "0"}, "available": {"USD": "90"}, "nav": "100", "fill_count": 1}},
+        {"operation_id": "reject-unfilled-proposal", "timestamp_ns": 300, "sequence": 1, "kind": "proposal_rejected", "candidate": {"quantity_base": "10", "price_usd_per_base": "20"}, "expected": {"status": "REJECTED", "assets": {"USD": "90", "BASE": "0.5"}, "reserved": {"USD": "0"}, "available": {"USD": "90"}, "nav": "100", "fill_count": 1}}
+      ]
+    }
+  ]
+}

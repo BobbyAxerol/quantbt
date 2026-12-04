@@ -1,0 +1,283 @@
+{
+  "schema": "quantbt.ri.full_closure_phase.v1",
+  "phase": 7,
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-29T02:27:10.911270+00:00",
+  "baseline": {
+    "ri": "5a3e4dda9d5bdf664eb8dc8da2d12a0b63eebc38",
+    "q121": "6a9eeff08f0b7bb121ebd1e356eb326b800cb3c6",
+    "source": "dc3f32a7ac08f7c1c5f136913d2c5d0b7fb012e7",
+    "tree": "5aa5ef89ff9a37001e8e97c10da17efe2f9ab6e9"
+  },
+  "source_pack": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/retained-control/candidate-parent-relative.pack",
+    "sha256": "f48869321f0940fee257ccadd5263ebb995f0b14a7f9951be4420496c180db8f",
+    "bytes": 1450835
+  },
+  "steps": [
+    {
+      "step": 31,
+      "status": "SCOPED_PASS",
+      "evidence": "Exact baseline-first common capital and return/risk profile. Resource membership readback bound to identity and interval under same scope. Physical capacity remains outside the admitted diagnostics."
+    },
+    {
+      "step": 32,
+      "status": "SCOPED_PASS",
+      "evidence": "Low-return-correlation case preserves shared collateral and venue warning. Null and attested empty evidence differ. Scopes, capital and numeric paths match exactly."
+    },
+    {
+      "step": 33,
+      "status": "BLOCKED_ORIGINAL_SLOT_POLICY",
+      "evidence": "Retained expiry, partial reservation, release and protect cases are original. No owner-backed rejected expired slot campaign and no-midboarding pair."
+    },
+    {
+      "step": 34,
+      "status": "SCOPED_ROUTE_GUARDS",
+      "evidence": "Public chronological order, portfolio, arb and option capability owners. No matched owner-backed multi-timeframe artifact to qualify INT-09."
+    },
+    {
+      "step": 35,
+      "status": "PLAN_ONLY",
+      "evidence": "Eight current retained owner books share opening 2,000 counts; differing original package/horizon/profile preclude a same-capital behavioral claim."
+    }
+  ],
+  "verification": {
+    "tests": 99,
+    "scope": "source on eligible /71 and exact retained physical/read-side controls",
+    "financial_replays": 0,
+    "independent_looks": 0,
+    "numeric_and_capital_parity": true,
+    "routes": [
+      "orders",
+      "portfolio",
+      "arbitrage",
+      "options"
+    ],
+    "owner_books": 8,
+    "test_roster": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/retained-control/pytest.xml",
+      "sha256": "5f086cee375b663c6130594836010a210578f507e71a83f2ac8112a8a49a8711",
+      "bytes": 15109
+    },
+    "audit": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/retained-control/portfolio-audit.json",
+      "sha256": "9b19eec395b9cd36420d06883f7ecc7318f5f6f9594994906c6f7eb1ee25617b",
+      "bytes": 17340
+    },
+    "literal_resource_source": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/retained-control/literal-resource-source.json",
+      "sha256": "750a86369ff5522d3aff8e6acbc8484ca35c919032afd6aee8baee5b09a8b344",
+      "bytes": 1236
+    },
+    "source_evidence_pins": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/retained-control/inventory.json",
+      "sha256": "1fb97e7bf99aed9b0b545d8b3c496222de4c2e550db348d4bfff49d3c95c39ba",
+      "bytes": 2013
+    },
+    "command_resources": {
+      "stage-sync": {
+        "wall_seconds": 6.49,
+        "max_rss_kib": 35988,
+        "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/logs/stage-sync.log",
+        "sha256": "7da10343b57e29c74ac6cc7b171decb0fb0bf4e15cde628c7a2d8957ee6f434e",
+        "bytes": 196
+      },
+      "test-inputs": {
+        "wall_seconds": 0.08,
+        "max_rss_kib": 16412,
+        "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/logs/test-inputs.log",
+        "sha256": "e37a261fab988c3e8ed22c7fcdcca572211711eb8b1c7be6fac58b12d67540d6",
+        "bytes": 127
+      },
+      "retain-source": {
+        "wall_seconds": 0.59,
+        "max_rss_kib": 16388,
+        "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/logs/retain-source.log",
+        "sha256": "0b4c2623cd68c24b47234adff69413169f13f7b6b6f424705be3f358b12f725e",
+        "bytes": 118
+      },
+      "tests-source": {
+        "wall_seconds": 43.02,
+        "max_rss_kib": 240588,
+        "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/logs/tests-source.log",
+        "sha256": "52baf11641a75c1b4937a52d997cdeda123534aacd283ae30790b3ab0928c25f",
+        "bytes": 227
+      },
+      "stage-overlay": {
+        "wall_seconds": 0.17,
+        "max_rss_kib": 16672,
+        "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/logs/stage-overlay.log",
+        "sha256": "86b8bbbff16783d711ef0281cf114b02631d820f15786af9cef41d2e66b0abb2",
+        "bytes": 150
+      },
+      "cold-resources": {
+        "wall_seconds": 3.92,
+        "max_rss_kib": 182896,
+        "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/logs/cold-resources.log",
+        "sha256": "26ed1efa1d9a786d00981a83a0b4712c8fc481b266aac8cde7779df8333ea20e",
+        "bytes": 137
+      }
+    }
+  },
+  "resource_oracle": {
+    "pearson": {
+      "n": 90,
+      "reason": null,
+      "status": "VALID",
+      "unit": "ratio",
+      "value": -0.013706297711925074
+    },
+    "collateral": {
+      "candidate_shared": [
+        {
+          "columns": [
+            0,
+            2
+          ],
+          "resource_id": "pool-7"
+        }
+      ],
+      "missing_columns": [],
+      "observed_account_count": 3,
+      "reason": "CANDIDATE_SHARES_RESOURCE_WITH_BASELINE",
+      "shared_groups": [
+        {
+          "columns": [
+            0,
+            2
+          ],
+          "resource_id": "pool-7"
+        }
+      ],
+      "status": "SHARED_RESOURCE"
+    },
+    "venue": {
+      "candidate_shared": [
+        {
+          "columns": [
+            0,
+            2
+          ],
+          "resource_id": "X"
+        }
+      ],
+      "missing_columns": [],
+      "observed_account_count": 3,
+      "reason": "CANDIDATE_SHARES_RESOURCE_WITH_BASELINE",
+      "shared_groups": [
+        {
+          "columns": [
+            0,
+            2
+          ],
+          "resource_id": "X"
+        }
+      ],
+      "status": "SHARED_RESOURCE"
+    }
+  },
+  "coverage": {
+    "before": {
+      "SCOPED": 209,
+      "NOT_ESTABLISHED": 7
+    },
+    "after": {
+      "SCOPED": 210,
+      "NOT_ESTABLISHED": 6
+    },
+    "APX_08": "SCOPED_REGISTERED_MEMBERSHIP",
+    "ALC_05": "ORIGINAL_SLOT_POLICY_MISSING",
+    "INT_09": "PUBLIC_ROUTE_GUARDS_ONLY"
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-09/10",
+        "Q121",
+        "portfolio owner"
+      ],
+      "item": "Authoritative per-interval physical collateral, capacity, finance and risk telemetry for actual portfolios."
+    },
+    {
+      "owner": [
+        "RI-10/12",
+        "Q121"
+      ],
+      "item": "Actual public multi-timeframe owner-backed traces across order, portfolio, arb and option profiles."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "Q121",
+        "portfolio and strategy owners"
+      ],
+      "item": "Same-capital slot challenger and incumbent, exact horizon, opportunities, protections, accepted/rejected, expiry and displacement."
+    },
+    {
+      "owner": [
+        "Q121",
+        "resource producers"
+      ],
+      "item": "Additional original canonical authorized collateral and venue membership. The positive resource control is a sealed synthetic development record."
+    }
+  ],
+  "admission": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/admission.json",
+    "sha256": "54b46653d753d7db84585191f843029114850adc96233bc83f53ed8bbacd6e69",
+    "bytes": 5117
+  },
+  "admission_plan_patch": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/retained-control/plan-admission.patch",
+    "sha256": "adb64e640b9e71b45186b2cc9ac715f5dfbebaf850d0ff1144edb586f656507e",
+    "bytes": 1392
+  },
+  "cleanup": {
+    "protected_paths": 75,
+    "allocated_scratch_bytes": 20963328,
+    "observed_free_bytes": 20967424,
+    "remaining_scratch_bytes": 0,
+    "reviewed_process_entries": 177,
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p07/attempt-001/custody.json",
+      "sha256": "ec6093a0d93c6d9bd126193c8847f3b3a027d392bf30c6d510185d0cc6581009",
+      "bytes": 127611
+    }
+  },
+  "parallel": {
+    "owner": "Q121 owns native and imported lifecycle; RI owns descriptive authorized resource joins",
+    "terminal": "6a9eeff08f0b7bb121ebd1e356eb326b800cb3c6",
+    "worktree": [
+      "M src/quantbt/core/financial_action_history.py",
+      " M upgrade/implement.md",
+      "?? tests/q12116/test_imported_product_lifecycle.py",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "shared_files": [
+      "upgrade/implement.md"
+    ],
+    "pre_commit_checkpoint": {
+      "current_terminal": "d0245b4e5ddb4a5ebeb4c195661460cc4588ce69",
+      "receipt_sha256": "eb8581fa442c7bf0121fe476ef94b1b7374ef905b6af6f2b99190fb2a1f426a6",
+      "current_source_delta": [
+        "src/quantbt/core/financial_action_history.py"
+      ],
+      "proof_scope": "Native V6 imported action history and product authority",
+      "affected_test_scope": "No Phase 7 resource or retained slot fixture consumes the new imported action writer.",
+      "disposition": "Retain exact /71 test tuple. /72 goes first for Phase 8 and subsequent imported consumers."
+    }
+  },
+  "approval": {
+    "phase7_local_exit": "ready",
+    "next_phase": 8,
+    "further_for_next_phase": false,
+    "separate": [
+      "new data rights",
+      "fresh finance/optimizer",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  }
+}

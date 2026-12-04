@@ -1,0 +1,489 @@
+{
+  "aggregate_execution_cleanup_seconds": 406.76628682704177,
+  "approved_predecessor_deltas": {
+    "tests/liquidity_q121165/test_fxnative165_packages.py": {
+      "current": "346d7bc201916d878e758a31679443a58f1a8509e8a4f624dc42309397770f17",
+      "previous": "610a08bb4bfebb3a9bd094f317c90098879620d1d9e111ecf41b71255e7c3954",
+      "previous_git_commit": "d6ef516"
+    },
+    "tests/tools/test_fxnative165_qualification.py": {
+      "current": "df45940ce41de6f01aecc63960530e260a799a0d370c72d3b272850605541da0",
+      "previous": "4d0ba609681814eb3c0085374b3201555d249cb1d30289f49a588138604a866f",
+      "previous_git_commit": "d6ef516"
+    },
+    "tools/q121_runtime/fxnative165/candidate.py": {
+      "current": "60d8d43cb094aaa841f12e0ea60bda9ba882d78723d933352a12c254a64b0460",
+      "previous": "20aa91953761858061658a4a9bcbea34659028779dc279c4b26a568a1154f2a4",
+      "previous_git_commit": "d6ef516"
+    },
+    "tools/q121_runtime/fxnative165/cleanup.py": {
+      "current": "767e6bb73197292e58f88ebef9413e27c74ffaaa5ac29fea19bedece2043feb6",
+      "previous": "1756241214635af89f1efb162f37eb04460a032940f6abcae74921b570280114",
+      "previous_git_commit": "d6ef516"
+    },
+    "tools/q121_runtime/fxnative165/consumer.py": {
+      "current": "6fdb3b55278e6bf0097b60a9a6d69e8d95916ce76449c1d3d3f470b41774e2f7",
+      "previous": "706360cc44489dfcd32ff05dd76c70d17a81a90bfd1f0f72126caf5da8220ab6",
+      "previous_git_commit": "d6ef516"
+    },
+    "tools/q121_runtime/fxnative165/context.py": {
+      "current": "446ad6c803a95fce87907310d78ea02d0bafddfafc2965c9ffd175eedda8b19c",
+      "previous": "22caf4d0e68c8f36aaa10aa5c8d3425a5c61a22fe8c5131135770af6ac5310d8",
+      "previous_git_commit": "d6ef516"
+    },
+    "tools/q121_runtime/fxnative165/register.py": {
+      "current": "42cd20fe2682861c163b4856b5f6f83de88083f3198361718d119ae2adaa0c5a",
+      "previous": "27cc65e96aec4399df9e9ff6c1d2947212450c250e57da8439b48e5d66bc8ed4",
+      "previous_git_commit": "d6ef516"
+    },
+    "tools/q121_runtime/fxnative165/run.py": {
+      "current": "3b92523487d6e8cc7cfe72a8bdef53770b14bcff56d8265821fd303fc914c48d",
+      "previous": "df44186be21693a1d4223fa8d5776c200904c943c2a58e8b033ff2417157918d",
+      "previous_git_commit": "d6ef516"
+    }
+  },
+  "architecture_execution_gate": "NOT_RUN_PREDECESSOR_FAILED",
+  "baseline_unchanged_pins": 1164,
+  "charged_seconds_before_final_static": 437.33369537605904,
+  "cleanup": {
+    "after_free_bytes": 12340002816,
+    "before_free_bytes": 12333391872,
+    "busy_owners": [],
+    "cumulative_command_seconds": 406.76628682704177,
+    "error": null,
+    "host_pids_checked": 145,
+    "observed_free_bytes_delta": 6610944,
+    "preserved_historical_payloads": "STAT_IDENTITY_ONLY_NO_PAYLOAD_OPEN",
+    "protected_files": 1485,
+    "protected_mismatches": [],
+    "removed_paths": [
+      ".maturin/q121-16-5/attempt-001/scratch/fx-public-import",
+      ".maturin/q121-16-5/attempt-001/scratch/fx-public-pytest"
+    ],
+    "resources": {
+      "free_bytes": 12340002816,
+      "free_inodes": 6203713,
+      "phase_nonraw_bytes": 37883904,
+      "ram_available_bytes": 7822073856,
+      "retained_bytes": 1376256,
+      "scratch_bytes": 0
+    },
+    "scope": "OPERATIONAL_ONLY_NOT_NATIVE_OR_MARKET_PASS",
+    "scratch_absent": true,
+    "seconds": 0.7824532699305564,
+    "services_stopped": 0,
+    "status": "PASS"
+  },
+  "cold_metadata_seconds": 0.5674085490172729,
+  "collect_only": {
+    "account_calls": 0,
+    "cases": 43,
+    "native_import_attempts": 0,
+    "native_loaded": false,
+    "package_cases": 19,
+    "public_cases": 24,
+    "status": "PASS"
+  },
+  "commands": {
+    "collect": {
+      "sampled_rss_bytes": 235655168,
+      "seconds": 3.485744451987557,
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "fx": {
+      "cases": 24,
+      "errors": 0,
+      "failures": 1,
+      "sampled_rss_bytes": 249155584,
+      "seconds": 3.3982037659734488,
+      "skips": 0,
+      "source_unchanged": true,
+      "status": "FAIL_RETAINED"
+    },
+    "identity": {
+      "sampled_rss_bytes": 241389568,
+      "seconds": 2.4436981099424884,
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "pure": {
+      "cases": 43,
+      "errors": 0,
+      "failures": 0,
+      "sampled_rss_bytes": 77225984,
+      "seconds": 2.0510540390387177,
+      "skips": 0,
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "stage": {
+      "sampled_rss_bytes": 55189504,
+      "seconds": 0.9604448169702664,
+      "source_unchanged": true,
+      "status": "PASS"
+    }
+  },
+  "context": "fx-public-v2",
+  "current_budget_seconds": 1800,
+  "evidence_pins": {
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/collect/command.log": "3b2d1f93de1d1386e4b0a445712d94a83aa14484513a4f299e912dc4c91e64f8",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/collect/entry.json": "17c4800ce3a0ee62075fb1e9c7b45c1b85792b4f64b325ed4555f2fd41a452bd",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/collect/environment.json": "66314605fb860f6b9a39c4c13275a7117ec4d378e0323cba92666c4cc40d7ebc",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/collect/receipt.json": "133b616f3c837156af1e331cd74b9facfb11422cd28ecaed3161bef7915b488a",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/collect/result.json": "d47aa81163dc6557d569ae8072950bc2ab8dfb3b89d46b12c4d0608559ee88c9",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/collect/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/fx/collected.json": "68058c7b91178458aa1d298a8e1c87748e06229de49277892b9105d922c58916",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/fx/command.log": "25a47abbe7957a0789b8edee4215e18553c564973abb324540efd7092f9c5545",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/fx/entry.json": "bf790aa50e1ba95c9a2c179b46c8420a4c03e243beaf7cc57b2dd9d22766efdf",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/fx/environment.json": "3963a3b492778edaaa0b3e3a3095045cf363ce37bd5830bedc57735214a9e5c6",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/fx/identity.json": "884f3bfe9b4250b91128894cf774f27b8e6c08b5181218015fb11e4e4efab476",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/fx/junit.xml": "8c4a7475594461ab32be8fec8cdd27d383d009fb19a21eb80dce54c9f8606b44",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/fx/receipt.json": "c090de5d01864f5a232b026cd72647b844a37ff807192b0107d8acc27924bd3b",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/fx/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/fx/test-results.json": "a6f1ad171f88edee9f110359e42cc1e0205afc85daa01981f57f85f218aa8203",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/identity/command.log": "19b3c743747577069a9a3f4a71cd60509dd061e3126721dd17bafd3afb0a8988",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/identity/entry.json": "aca87b43f2de6c058dcc24cceec4e078e68aa79069ad31fa6a1e63dc8d891990",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/identity/environment.json": "3963a3b492778edaaa0b3e3a3095045cf363ce37bd5830bedc57735214a9e5c6",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/identity/identity.json": "884f3bfe9b4250b91128894cf774f27b8e6c08b5181218015fb11e4e4efab476",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/identity/receipt.json": "d412c36ddad23553968f8414597d34c5c961309bb00e5241134ccd01fcc125af",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/identity/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/pure/command.log": "00d7dc75c2c9a20bcb6593218474fd94dc2fd25e812dc48cbf95ff8dd73370b6",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/pure/entry.json": "8b28267326e5d2194df11c3cb880b4f55e8e4ba8901da8100b16879d32563650",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/pure/environment.json": "66314605fb860f6b9a39c4c13275a7117ec4d378e0323cba92666c4cc40d7ebc",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/pure/junit.xml": "5cae4f55767696557f6ea3e54495167c43ea0878a8ff5d64d6dbb46e6f7cd21e",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/pure/receipt.json": "2f6e2bad7c3ba3f7fa0b7f8890ef9dd96f514a2ac2c91a8f5c7702a1970dbfd8",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/pure/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/stage/command.log": "badc02f609368cce1d59a34c3fbb8ec4f6d17368d73eca265fb044b8ffecc790",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/stage/entry.json": "3c4ae36b6caf3e9c97fbfea103a12d9fb01b9fd076c19a65b1be3c5b73475751",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/stage/environment.json": "66314605fb860f6b9a39c4c13275a7117ec4d378e0323cba92666c4cc40d7ebc",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/stage/receipt.json": "10cdb615bb4ae69fa255cd3648904d05cad381093e3fcc1863b214005e14f144",
+    ".maturin/q121-16-5/attempt-001/fx-public-successor-01/commands/stage/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc"
+  },
+  "external_metadata_charge_seconds": 30,
+  "full_output_bounds": "UNKNOWN_HOLD",
+  "identity": {
+    "core_origin": "/root/bobby/pool_alpha/quantbt/src/quantbt/__init__.py",
+    "descriptor": {
+      "core_abi": "0.5",
+      "data_schema": "quantbt.data_capability_manifest.v1",
+      "instrument_schema": "quantbt.instrument_definition.v1",
+      "native_api": "0.4",
+      "numeric_policy": "quantbt.numeric_policy.v1",
+      "request_schema": "quantbt.execution_request.q121.v1",
+      "required_capabilities": [
+        "financial_envelope_v1",
+        "financial_account_v1",
+        "financial_carry_v1",
+        "financial_products_v1",
+        "financial_risk_v1",
+        "order_execution_v1",
+        "order_recorded_reports_v1",
+        "financial_observations_v1",
+        "order_effective_rules_v1",
+        "liquidity_execution_v1",
+        "order_algorithms_v1",
+        "package_execution_v1",
+        "historical_funding_entitlement_v1",
+        "order_risk_observations_v1",
+        "financial_observation_budget_v2",
+        "financial_fx_invalidation_v1"
+      ],
+      "result_schema": "quantbt.execution_result.q121.v1"
+    },
+    "extension": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/scratch/fx-public-import/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "extension_sha256": "b0f31794c6429a271e228acc85beb2cdd852cd4f7b0d212cef07d10192e46c65",
+    "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+  },
+  "market_pilots": 0,
+  "network": 0,
+  "new_attempt_cap": 64,
+  "new_attempts_consumed": 24,
+  "phase": "Q121-16.5_OPEN",
+  "predecessor_charge_seconds": 392.72121739620343,
+  "predecessor_evidence_verified": true,
+  "public": {
+    "attempted_new_calls": 24,
+    "calls": [
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-000-intent.json",
+        "intent_sha256": "c7c8444188651cda7097b95fe27777647d8e2355a38a0d3dce53395509328740",
+        "label": "N02-compiled-bool_reason",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-000-result.json",
+        "result_sha256": "4435aafea06838e0412f658983aa2b8aef7857dc2a913b7db3d58bd82f648fce",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-001-intent.json",
+        "intent_sha256": "bad63da9d79f7c22c93c1e8e9aff1c20ee1d48b9cdf9775b7a7ded65f8e870e8",
+        "label": "N02-compiled-float_asset",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-001-result.json",
+        "result_sha256": "a5f16e7709e8c4c786aa7526b76f393ac2ef644113fe30a3d04a56167758ecc3",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-002-intent.json",
+        "intent_sha256": "e10aaf4195663dd6e23dfbb6e0cad6b83a9a746a1344dd938c8590c2e79b7a26",
+        "label": "N02-compiled-mutable_payload",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-002-result.json",
+        "result_sha256": "933b867ffe2b17944611aede4c9522f9b5a29e905cc9a81503d0a4128ff0400f",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-003-intent.json",
+        "intent_sha256": "a8d997f91b5cdea48ce2972e2198b523aa4acea6ba4c305749c6c6d055d4db51",
+        "label": "N02-compiled-reason_zero",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-003-result.json",
+        "result_sha256": "4effedbf606e851ee012881ef05b44aa7ba34a6b2634e33d3301ba87facf57cf",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-004-intent.json",
+        "intent_sha256": "66595c9fa8860c551730feb51b4b01f4468ebb0d3a71a74f6a17f7795ab9d3ad",
+        "label": "N02-compiled-reason_six",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-004-result.json",
+        "result_sha256": "4effedbf606e851ee012881ef05b44aa7ba34a6b2634e33d3301ba87facf57cf",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-005-intent.json",
+        "intent_sha256": "4cc85368f3658e9f199ffc782288833219e50798c19795cd26fb6674f57f1305",
+        "label": "N02-compiled-unknown_asset",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-005-result.json",
+        "result_sha256": "dcac8e14faa1a9cd77790d6c1d8ef1a4cd7082d50eaf3842bad637d7cbb10e09",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-006-intent.json",
+        "intent_sha256": "e686f79f002b1edbad782b5a9d3b844508daa3ccdec563ec9841a8f31cac258d",
+        "label": "N02-compiled-reporting_asset",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-006-result.json",
+        "result_sha256": "dcac8e14faa1a9cd77790d6c1d8ef1a4cd7082d50eaf3842bad637d7cbb10e09",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-007-intent.json",
+        "intent_sha256": "b1308a0d3468913b5686cdaa7b300120742d28f60249f8b034ba5e67200151ef",
+        "label": "N02-compiled-unused_rate",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-007-result.json",
+        "result_sha256": "1fbf57dfc7ef7e009834339e03fc9ab46b348ea9a700fa7ab85abc1b5e43cfc5",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-008-intent.json",
+        "intent_sha256": "6a1912c8a22f2b9c83bce55da7ef693794714812076bd7366a8e0460d774562b",
+        "label": "N02-compiled-unused_reference",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-008-result.json",
+        "result_sha256": "5b883a857099ea5cea6ca84e7a0d91578f9d2d441eff38cf6cb89d4f71a999d7",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-009-intent.json",
+        "intent_sha256": "ea5a6957b792f64cb56c58adbabb62bb9d24e696abd9267e4eca605f954eab6e",
+        "label": "N02-compiled-nonempty_fees",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-009-result.json",
+        "result_sha256": "404c578ee8edba90420b323e2581508d97edbb1b2dc5a718a7550949c2202478",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-010-intent.json",
+        "intent_sha256": "7c63be8eb2285d20ca4f5f99e154428c2d7001959ef45b96fb649791228b5292",
+        "label": "N02-compiled-mutable_fees",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-010-result.json",
+        "result_sha256": "e5a909b127d4022e3d212080ac1f2358167939f9e2e7fdd697eb40493b31293c",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-011-intent.json",
+        "intent_sha256": "4022cbcc579e571aba63d1b5f7996164845cdd510627b776befdbd30cd720ac1",
+        "label": "N02-public-unused-law",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-011-result.json",
+        "result_sha256": "cfa0168ffae971564ae11071539c8e770c86272f24835bc4714d27781a40f362",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-012-intent.json",
+        "intent_sha256": "85eae7047fedd8e9ae22b33166a59f4dbf53a4e8acdae442101f19ffc54ac74c",
+        "label": "N04-score-bare",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-012-result.json",
+        "result_sha256": "fe733cd2d7a7a2e5fe41469f4f17bdfc500752e0d939e287008ccecc8607b456",
+        "status": "RETURNED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-013-intent.json",
+        "intent_sha256": "d880cdc11c2008dba9f6a930feedaa773e6801fe090f51b28318652685283b75",
+        "label": "N04-compact-envelope",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-013-result.json",
+        "result_sha256": "5de86ab8fe3a8adb7beccfd65f9b7df56ff8521ed675e1c4f5ab6d185ca0bc3e",
+        "status": "RETURNED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-014-intent.json",
+        "intent_sha256": "aec2e87107007bd8a9ce6fec42a431bd955f307e4279b80e7cbf3fb5c08f0fb3",
+        "label": "N04-audit-mapping",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-014-result.json",
+        "result_sha256": "9a7a484fa22e399c61b4a1f3d8175e6a07e86a2f1fe58ec700d373996502d8be",
+        "status": "RETURNED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-015-intent.json",
+        "intent_sha256": "972d90e5c97f4f8bdd2fa9dfca128ea3c6d297e211b8847ba536392ce171d329",
+        "label": "N03-N06-N14-history-restore",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-015-result.json",
+        "result_sha256": "3b8ba3c587ec375905f19ac5e931e0de321159fb236fc47edb6433aec8c0ac70",
+        "status": "RETURNED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-016-intent.json",
+        "intent_sha256": "ed79a6ae0581ce011aeb1d1bc8dd873906db984063346c40bd42e7e01553ce5c",
+        "label": "N05-zero-versus-debt",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-016-result.json",
+        "result_sha256": "3639485e7a4557c7d2f01ea9a2c9b69fac496533ed1b67138d8221e52cb94717",
+        "status": "RETURNED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-017-intent.json",
+        "intent_sha256": "8e319da34134f9794ad0001f82da564c6b9897d8a8f379237568c0bbf186de06",
+        "label": "N07-direct-share-tombstone",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-017-result.json",
+        "result_sha256": "7447ed73693e53751bc7e400a7bea7bb89ac05588b377e4895091407951d88fb",
+        "status": "RETURNED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-018-intent.json",
+        "intent_sha256": "91c0ad0475f88715283d6d09bfa6ae0de253454162c482b204e369ed9c9890d4",
+        "label": "N08-old_quote",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-018-result.json",
+        "result_sha256": "9a8bafb80c7c826450bc7173622903b71439d8f6316da2bcb0bc9a6798431f0e",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-019-intent.json",
+        "intent_sha256": "7832197aff39eba23ec72918389d2564161ad67e6e3f8da712c9dda2ec89e5f5",
+        "label": "N08-source_changed",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-019-result.json",
+        "result_sha256": "9a8bafb80c7c826450bc7173622903b71439d8f6316da2bcb0bc9a6798431f0e",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-020-intent.json",
+        "intent_sha256": "94425d29c105a7444a9f4f1ef5fd27ee6a909bbab393323a03dab9282f1868bf",
+        "label": "N08-sequence_reused",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-020-result.json",
+        "result_sha256": "5e929cc98114bcf111b04c915a811bc9bdb478002a385dfcc30c6070876f2346",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-021-intent.json",
+        "intent_sha256": "4369954d07d9dd404b7926f9133855b6a06533699ea566eac4a6037a163a2947",
+        "label": "N08-revision_regressed",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-021-result.json",
+        "result_sha256": "9a8bafb80c7c826450bc7173622903b71439d8f6316da2bcb0bc9a6798431f0e",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-022-intent.json",
+        "intent_sha256": "b1834e9aab46896e57b011da7559e216526b5c44c81a783226fad03d7c58ff01",
+        "label": "N08-event_conflict",
+        "result": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-022-result.json",
+        "result_sha256": "76e52d14096303094a2ea3cd7c5595eabb85571d4c967675d4184e8e3f13ceeb",
+        "status": "RAISED"
+      },
+      {
+        "intent": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/synthetic-calls/call-023-intent.json",
+        "intent_sha256": "2e9d7bf1c9be2de5e3c160d159d624ba9bb170963e7f5d3ba68837356395fabc",
+        "label": "N07-N14-financial-owner",
+        "result": null,
+        "result_sha256": null,
+        "status": "OUTPUT_CAPTURE_INCOMPLETE"
+      }
+    ],
+    "failed_nodes": [
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n07_n14_financial_owner_rejects_legacy_rewind_and_owns_output"
+    ],
+    "failed_owner_terminal_output_available": false,
+    "failure": "encoder enumerated a legacy getter on NativeFeedbackSessionCore; getter correctly rejects financial callbacks",
+    "financial_expectations_changed": false,
+    "new_accounting_defect_reproduced": false,
+    "owner_assertions_executed": false,
+    "package_cases_not_run": 19,
+    "passed_nodes": [
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[bool_reason]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[float_asset]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[mutable_payload]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[reason_zero]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[reason_six]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[unknown_asset]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[reporting_asset]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[unused_rate]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[unused_reference]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[nonempty_fees]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[mutable_fees]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_public_bare_unused_law_rejects_before_dispatch",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n04_money_golden_retention_and_legacy_no_history[score-bare]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n04_money_golden_retention_and_legacy_no_history[compact-envelope]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n04_money_golden_retention_and_legacy_no_history[audit-mapping]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n03_n06_n14_constructor_activation_history_and_fresh_restore",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n05_zero_buckets_and_offsetting_debt_use_account_masks",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n07_share_tombstone_survives_underlying_refresh",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n08_rejected_provenance_preserves_committed_prefix[old_quote]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n08_rejected_provenance_preserves_committed_prefix[source_changed]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n08_rejected_provenance_preserves_committed_prefix[sequence_reused]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n08_rejected_provenance_preserves_committed_prefix[revision_regressed]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n08_rejected_provenance_preserves_committed_prefix[event_conflict]"
+    ],
+    "status": "PARTIAL_23_PASS_ONE_CAPTURE_FAIL"
+  },
+  "regression": "NOT_RUN_PREDECESSOR_FAILED",
+  "resources": {
+    "free_bytes": 12339826688,
+    "free_inodes": 6203688,
+    "phase_nonraw_bytes": 37888000,
+    "ram_available_bytes": 7821451264,
+    "retained_bytes": 1380352,
+    "scratch_bytes": 0
+  },
+  "retained_payload_decode": 0,
+  "reused_rust": {
+    "dependents": 82,
+    "engine": 580,
+    "new_fx_included": 16,
+    "rebuild": false,
+    "rerun": false
+  },
+  "reviewer_closed": "01a1cee5-6944-76c3-8435-7f297b5e8363",
+  "rust_inputs_sha256": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+  "schema": "quantbt.q121165.fx_public_successor_result.v1",
+  "seal_sha256": "5ca2b4e84e4cf87baa460f9440e98043ef6ede6d095206342f4907c8796b2aff",
+  "source_cases": "SIX_HELD",
+  "source_pins": 1375,
+  "status": "FAIL_RETAINED_OPAQUE_OWNER_CAPTURE",
+  "terminal_static_verification": {
+    "aggregate_charged_seconds": 438.25598880508915,
+    "doc_pins": {
+      "docs/BUILD_TEST_CLEANUP.md": "f4a26ac4a861ea16587d961ae08ade224f05207f78fa38d9f5e6a0c23ba36995",
+      "docs/maintenance/Q121_16_5_FX_PUBLIC_SUCCESSOR_CLEANUP.md": "b6582619d29ed28274a7f414e564244abb0783323014727a5250d002e8c179c9",
+      "docs/upgrades/q121-16-5/FX_OWNER_CAPTURE_SUCCESSOR_PROPOSAL.md": "62eaba596a614ea43c7e1ccfc901fcfb9e73604270d5cbcbbff90b2dd5640f8f",
+      "docs/upgrades/q121-16-5/FX_PUBLIC_SUCCESSOR_REGISTRATION.md": "de1b15e74cf3d4913122ebe013b39421ad91e40ca02ee7d95eea236b571fe8bf",
+      "docs/upgrades/q121-16-5/FX_PUBLIC_SUCCESSOR_REPORT.md": "ed882f221bcc09665c17b2c5915051bfc67f6914d4f3a888c20d3e7adbe7d031",
+      "docs/upgrades/q121-16-5/README.md": "71f46aa11df376a24ffbe0f9e54963048b3c8aaba75d5a68ac20c69c30beae25",
+      "upgrade/implement.md": "c214014f6febbc00ece18e00cf5dbd7a5e6f2e327b901fa04c92272162a749a6"
+    },
+    "elapsed_seconds": 0.9222934290301055,
+    "new_account_calls": 0,
+    "receipt_path": ".maturin/q121-16-5/attempt-001/fx-public-successor-01/static-exit.json",
+    "receipt_sha256": "d077951d26ff2601eb9b9ddf749f204fec739669fc7a2f86a553c387add0c7b6",
+    "resources": {
+      "free_bytes": 12339294208,
+      "free_inodes": 6203683,
+      "phase_nonraw_bytes": 37916672,
+      "ram_available_bytes": 7783313408,
+      "retained_bytes": 1409024,
+      "scratch_bytes": 0
+    },
+    "scope": "POST_FAILURE_DOCUMENTATION_AND_CUSTODY_NOT_DOMAIN_GATE_RESUMPTION",
+    "source_seal_unchanged": true,
+    "status": "PASS"
+  },
+  "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "quantbt.q12106.pilots.v1",
+  "status": "NO_PRIVATE_ALPHA_OR_OBSERVED_VENUE_PILOT_AUTHORIZED_OR_RUN",
+  "rows": [],
+  "planned_public_controls": "Synthetic actual native replay and existing options functional regression",
+  "later_dependency": "12/15/16 family/data/strategy installed qualification; synthetic test is not a historical economic pilot"
+}

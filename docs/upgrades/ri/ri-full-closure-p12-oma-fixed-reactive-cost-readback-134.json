@@ -1,0 +1,224 @@
+{
+  "artifacts": {
+    "direct": {
+      "core_digest": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+      "elf_digest": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "wheel_digest": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+    },
+    "oma112": {
+      "core_digest": "b8e9b51a955c43c9ec3be51c48e17279498868ee76d9185b83d39e38e1e1da9d",
+      "elf_digest": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+      "wheel_digest": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+    }
+  },
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "case_fills": {
+    "mode_1_decay-batch": 8,
+    "mode_1_decay-scalar": 8,
+    "mode_4_is_only_robust-batch": 8,
+    "mode_4_is_only_robust-scalar": 8,
+    "mode_5_full_robust-batch": 2,
+    "mode_5_full_robust-scalar": 2
+  },
+  "case_folds": {
+    "mode_1_decay-batch": 4,
+    "mode_1_decay-scalar": 4,
+    "mode_4_is_only_robust-batch": 4,
+    "mode_4_is_only_robust-scalar": 4,
+    "mode_5_full_robust-batch": 1,
+    "mode_5_full_robust-scalar": 1
+  },
+  "case_output_sha256": {
+    "mode_1_decay-batch": "2de3523d08bf9124597c3a6c1468947a89794be1565ce6e8bed0a681cee419db",
+    "mode_1_decay-scalar": "cac7d2cab76aa757c9214978ba07a0e56afe5a4cc6f5a63e24529cb942fe537a",
+    "mode_4_is_only_robust-batch": "337bd95c62642c08c424df9d808eb3080a4fef632eb6a89743d022075887ffa5",
+    "mode_4_is_only_robust-scalar": "cac760aea24dea896a7d5259bee6e4b08931795f47fa5fe955961624934dd06a",
+    "mode_5_full_robust-batch": "3bd59e62a70b21f42a0b1ca7ace4adb2310106f25b490932a6531b40144ab32d",
+    "mode_5_full_robust-scalar": "6c8cef5ee509a5a69bc0bde8914adb93a21938f35b809c162df677b4ae5b7c9d"
+  },
+  "checked_core_members_per_process": 262,
+  "checkout": {
+    "oma": "f8f445902e910e259fb12adf98b4b070b378a653",
+    "q121": "a081c8ac038fd241c8968995da47e1322d12e54a",
+    "ri": "07b2f1d20b0496cb67513d681f44bed22272d5bb"
+  },
+  "cleanup": {
+    "after": {
+      "available_bytes": 13090004992,
+      "free_inodes": 5619083
+    },
+    "before": {
+      "available_bytes": 13090004992,
+      "free_inodes": 5619083
+    },
+    "rehashed": 95,
+    "scratch": 0
+  },
+  "comparative_mode4_batch_cpu_ns": {
+    "first": {
+      "direct": 3400798126,
+      "oma112": 3239891176
+    },
+    "reused": {
+      "direct": 257814421,
+      "oma112": 260924634
+    }
+  },
+  "continuous_equity_available": false,
+  "control_counts": {
+    "minute_prepare_calls": 0,
+    "minute_reads": 0,
+    "optimizer_calls": 0
+  },
+  "fixture_bars": 180,
+  "holdout_looks": 0,
+  "independent_review_open": true,
+  "lower_bar_workload_open": true,
+  "mode5_full_sample_calibration": true,
+  "new_financial_executions": 0,
+  "new_optimizer_executions": 0,
+  "nonpassing_attempts": [
+    "FAIL_BENCHMARK_COUNTER_LIFETIME",
+    "FAIL_BENCHMARK_MODE5_FOLD_ORACLE",
+    "FAIL_BENCHMARK_CLOCK_COUNT_CLASSIFICATION"
+  ],
+  "owner_scratch_reclaimed_bytes": 108433408,
+  "pins": {
+    "upgrade/local/oma-v1.2/docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+    "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-12-reactive-wfo-fixed-cost.json": "bf76e7b63762ccd6ff6549216267b816859b767bf69ccd269cd9845789e0ad31",
+    "upgrade/local/oma-v1.2/tests/test_phase76_reactive_wfo.py": "ab4e3b66915e12566d0c4e2cd47917b1561252e4a182a12d6e1dbd91bb6100e3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-17/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "b8e9b51a955c43c9ec3be51c48e17279498868ee76d9185b83d39e38e1e1da9d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-17/producer/core-artifacts.json": "d04115689103e43260d0fd3494b29e7f4154c5a3bd4ae45786ca767492165499",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/test_phase76_reactive_wfo.py": "ab4e3b66915e12566d0c4e2cd47917b1561252e4a182a12d6e1dbd91bb6100e3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-12/cleanup.json": "1e77acd98903b5a8fc26dc9b431912bc0a17f8d3683a9fc021a9ce09c807f7ec",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/admission.json": "0b9d60cf711cf1a28e8390466cfef34ebd4a3b834f5f0deeea8c4e385acf7060",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/cleanup.json": "0bd3f69a3899d847494e4c7d4eadcffd3f4cab0903ead3436b718dd89b0502b3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/cleanup.py": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/direct-install.log": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/direct-install.time": "6d3f0cc1893262a6082440d6a93b1cbd6c032e8d65aaed8999e4b609631d253e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/journal.jsonl": "43cace6e1d5b08e2d32539ea8e6d8ea4656c51998a280bc204b05b81e927bf0c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/oma112-install.log": "29b65cc575c03530db0636a0369a1d077503d4a7b570c00bfff1001efeea4882",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/oma112-install.time": "42e8c81f9372c6817d3fe6e9689f1bc2d5833c5efba589796022625575d5b355",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/probe.py": "ce43d03d968c59de36d1c77a6008caa39d4de5cd7c4c85129ebb3adbc2214d56",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/reactive-0-oma112.log": "beebb5d7c22cc79789be37f159db9c7016e6788e598a0f000488a1bae5d7e4e6",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/reactive-0-oma112.time": "84bd3d732cd2d6450ae3d58c4c1a9c0b83ea9367dd54ca0d4dbd2b01f8e7aa8a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/retained-mode_1_decay-scalar.json": "cac7d2cab76aa757c9214978ba07a0e56afe5a4cc6f5a63e24529cb942fe537a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-28/run.py": "67c1ae61a31686c99819279248f2c91536bdd4c005d04b2776eab908f68ffb33",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/admission.json": "2be354bfc8df70d14cd0c6fd37d83e1849ce48542612fb7dcdc205986fee4a30",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/cleanup.json": "9823572733ea53c01994a04c7c67e53af27219c52b8e315685e01a699d3ef0bd",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/cleanup.py": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/direct-install.log": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/direct-install.time": "39d8d2b8e5ec23f98c1b9755aa7ea6ce0df988b2609a38269eb670dbe4ba0360",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/journal.jsonl": "79f1a16f0d8c5db0843c73cebb731355eb2cbc4cc1d7a780b6fca28c9c0287e5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/oma112-install.log": "29b65cc575c03530db0636a0369a1d077503d4a7b570c00bfff1001efeea4882",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/oma112-install.time": "8885e4fcbee1d827263552193223c889c6ed7dff80f5dcdc26ccf4caf1d2df71",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/probe.py": "e7b1eba9b1a24d4fb82b6a66ed72f1428855a9729ab87360577d64445ebfc16d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/reactive-0-oma112.log": "acc15ac3ecbf9dc1adac899eb75399994ba46ec791ccdc605dd47d18dc525636",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/reactive-0-oma112.time": "c4362dc565ace53781e0c9a5610f2be4b1234099d5c3e2dd4d8a36e325374e74",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/retained-mode_1_decay-batch.json": "2de3523d08bf9124597c3a6c1468947a89794be1565ce6e8bed0a681cee419db",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/retained-mode_1_decay-scalar.json": "cac7d2cab76aa757c9214978ba07a0e56afe5a4cc6f5a63e24529cb942fe537a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/retained-mode_4_is_only_robust-batch.json": "337bd95c62642c08c424df9d808eb3080a4fef632eb6a89743d022075887ffa5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/retained-mode_4_is_only_robust-scalar.json": "cac760aea24dea896a7d5259bee6e4b08931795f47fa5fe955961624934dd06a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-29/run.py": "67c1ae61a31686c99819279248f2c91536bdd4c005d04b2776eab908f68ffb33",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/admission.json": "f16de623faf51f5119479d37d8542f2253aa9740edd8985f9c087578f8fc1e7e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/cleanup.json": "64ee4a03eab2cb89b990b1c59227e203f391cdb9ccfe93835c56731e9755603a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/cleanup.py": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/direct-install.log": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/direct-install.time": "af2cabb02e8e3ec2fab059731190643c74f15577cd285dc86b6eb299e104c644",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/journal.jsonl": "3e8202a81f2c2f2a5c750238ad8f2a21e40f9caf0454fdfd67baa2a185f34395",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/measurement-0-oma112.json": "04c62b77cc8767b2a4899e2c96eb8915c529a359339ef66ef65f23a59a547b72",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/measurement-1-direct.json": "d1202e04704e92fc089b51ae5c51bcdc2eed6892e95c067baff41c5782472f3d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/oma112-install.log": "29b65cc575c03530db0636a0369a1d077503d4a7b570c00bfff1001efeea4882",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/oma112-install.time": "afaa188fafd3db4940220acf250f32e9acdb955bafe707061c9c131001171b99",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/probe.py": "dc21322977c83bfa8a952a15b7282546b55725694c4508254ddaf1053543e88f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/reactive-0-oma112.log": "fda07dbeb4a5948b4be80cb4fec5ae4d7b825fb44ca8ec454ad40a2f472d6d6f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/reactive-0-oma112.time": "719983e8e5150c012ac32da662c8ab3949609e97ceb7acd043c35d9c33979d99",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/reactive-1-direct.log": "fda07dbeb4a5948b4be80cb4fec5ae4d7b825fb44ca8ec454ad40a2f472d6d6f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/reactive-1-direct.time": "be3621f1deccb3d94ef3ebcdc4cec902d62b3c7d4cd955f9811c9b8d6a730feb",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/retained-mode_1_decay-batch.json": "2de3523d08bf9124597c3a6c1468947a89794be1565ce6e8bed0a681cee419db",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/retained-mode_1_decay-scalar.json": "cac7d2cab76aa757c9214978ba07a0e56afe5a4cc6f5a63e24529cb942fe537a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/retained-mode_4_is_only_robust-batch.json": "337bd95c62642c08c424df9d808eb3080a4fef632eb6a89743d022075887ffa5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/retained-mode_4_is_only_robust-scalar.json": "cac760aea24dea896a7d5259bee6e4b08931795f47fa5fe955961624934dd06a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/retained-mode_5_full_robust-batch.json": "3bd59e62a70b21f42a0b1ca7ace4adb2310106f25b490932a6531b40144ab32d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/retained-mode_5_full_robust-scalar.json": "6c8cef5ee509a5a69bc0bde8914adb93a21938f35b809c162df677b4ae5b7c9d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-30/run.py": "67c1ae61a31686c99819279248f2c91536bdd4c005d04b2776eab908f68ffb33",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/admission.json": "f7eb4b3abf3e6d8e7232b5140a2869267cd49f608607ea3dbbb3fff368495223",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/cleanup.json": "88e23bebadcafa9ab2b06cc3fec2b616acdc18112072ce2c3adda14a1c4a98fb",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/cleanup.py": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/direct-install.log": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/direct-install.time": "a88560d4cb5d16e6bb4b6c79f0a8fbafae9aa7f880f34634ac014685e1c4ebf8",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/journal.jsonl": "c46dda913428ed1382a3c2b6866606cc3ce229b1e53408bc31c5f2432a2d8e7c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/measurement-0-oma112.json": "69eba3e33e61868ce06cbdf6aad2a2d3147b571a08f18e6903f9deb7dbe08161",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/measurement-1-direct.json": "d3067928c9b1e5f94932180112b96651119c260218105a992379dd472ca770e6",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/measurement-2-direct.json": "91f2709b4e9205b6e1f907be1c7a9d0ab65b363b48bddf2849c89384ce07a666",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/measurement-3-oma112.json": "e5c649870af51534a3f6ce74f36ac5b03a34c14f90b1eda29f53844816b7d262",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/oma112-install.log": "29b65cc575c03530db0636a0369a1d077503d4a7b570c00bfff1001efeea4882",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/oma112-install.time": "07681de383d1775dfbdae80074f612944ce36094c2c9adc20e3f46c1a996e6df",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/probe.py": "ec2c3f7380272f653c99265667a5d31bedd03b5627092a9cb4376e48bbed3047",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/reactive-0-oma112.log": "fda07dbeb4a5948b4be80cb4fec5ae4d7b825fb44ca8ec454ad40a2f472d6d6f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/reactive-0-oma112.time": "284cb12114ad09754116a3f655a126c2001db6577e2fa830b2ac02d718f78b45",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/reactive-1-direct.log": "fda07dbeb4a5948b4be80cb4fec5ae4d7b825fb44ca8ec454ad40a2f472d6d6f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/reactive-1-direct.time": "603da49f0f066668ce84077fa85cccf5db722751ed3bbc3b5c50ef4f502e9105",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/reactive-2-direct.log": "fda07dbeb4a5948b4be80cb4fec5ae4d7b825fb44ca8ec454ad40a2f472d6d6f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/reactive-2-direct.time": "67a09479e860963f32d570c8f08730ca02fce10d6f1d519076cfe6a7da626895",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/reactive-3-oma112.log": "fda07dbeb4a5948b4be80cb4fec5ae4d7b825fb44ca8ec454ad40a2f472d6d6f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/reactive-3-oma112.time": "591f0904490020553773d96b70ce3ee606594626d1867a6156896012357105ef",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/retained-mode_1_decay-batch.json": "2de3523d08bf9124597c3a6c1468947a89794be1565ce6e8bed0a681cee419db",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/retained-mode_1_decay-scalar.json": "cac7d2cab76aa757c9214978ba07a0e56afe5a4cc6f5a63e24529cb942fe537a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/retained-mode_4_is_only_robust-batch.json": "337bd95c62642c08c424df9d808eb3080a4fef632eb6a89743d022075887ffa5",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/retained-mode_4_is_only_robust-scalar.json": "cac760aea24dea896a7d5259bee6e4b08931795f47fa5fe955961624934dd06a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/retained-mode_5_full_robust-batch.json": "3bd59e62a70b21f42a0b1ca7ace4adb2310106f25b490932a6531b40144ab32d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/retained-mode_5_full_robust-scalar.json": "6c8cef5ee509a5a69bc0bde8914adb93a21938f35b809c162df677b4ae5b7c9d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-31/run.py": "67c1ae61a31686c99819279248f2c91536bdd4c005d04b2776eab908f68ffb33",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/core-artifacts.json": "daec4e3d301190ceda0d3b8db01aa772f7ba70db9948e5f1d2622962a09fb3a3",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-risk-lifecycle-cost-readback-132.json": "821ef1d53092f08f646bc4b6adf176bd3e90f971fa89cd68f6e3a810e6ca0a14",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-fixed-reactive-cost-readback-134/admission.md": "45c151513330857e1a5b0ac1d1fd65353ba45495b38cd13919b1af13e4b108e9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-fixed-reactive-cost-readback-134/verify-first.log": "92a21db388b045e920ef60eac38e3f073574ecb2a7ed8fae66f8270151012b2a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-fixed-reactive-cost-readback-134/verify-first.py": "e9e9fa98ce8ad78e96a44fd64148afc5839b0a2fcd9c1f309971676d188e6be1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-fixed-reactive-cost-readback-134/verify.py": "5cf25cf666643e785df13a8eff925081323e950293a580ed81cd422d0264ab38"
+  },
+  "predecessor": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "process_order": [
+    "oma112",
+    "direct",
+    "direct",
+    "oma112"
+  ],
+  "process_timings": {
+    "peak_process_rss_bytes": {
+      "direct": 286724096,
+      "oma112": 286924800
+    },
+    "setup": {
+      "direct": {
+        "cpu_ns": 3978468275,
+        "wall_ns": 4004069998
+      },
+      "oma112": {
+        "cpu_ns": 4031566230,
+        "wall_ns": 4071517170
+      }
+    },
+    "total_process": {
+      "direct": {
+        "cpu_ns": 9316697840,
+        "wall_ns": 9647731303
+      },
+      "oma112": {
+        "cpu_ns": 9199852179,
+        "wall_ns": 9268677490
+      }
+    }
+  },
+  "publication": "2f036cd6f3e786bea27d5053b6186f5c71698d80",
+  "representative_cost_open": true,
+  "ri_verifier_first_failure": {
+    "kind": "CLEANUP_EMPTY_OWNER_LIST_SCHEMA",
+    "log_sha256": "92a21db388b045e920ef60eac38e3f073574ecb2a7ed8fae66f8270151012b2a"
+  },
+  "status": "SCOPED_OMA_FIXED_REACTIVE_WFO_READBACK",
+  "verification_log_sha256": "2648a275ab1bd381dbc4bdf8b81696d525f01259cea20c2f07cad2d4618499b9"
+}

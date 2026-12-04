@@ -1,0 +1,39 @@
+{
+  "schema": "q12106.reference.v1",
+  "pack_id": "Q12106-FEES-FX-QUANTITY-UNITS-PUBLIC-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {"classification": "PUBLIC_SYNTHETIC", "source": "Hand-calculated synthetic unit/fee/FX examples. The base-fee2 ->1.998 and hedge1.99 residual0.008 follow guide38.6; other balances/FX rates are explicitly chosen extensions.", "guide_sections": ["6.1", "6.2", "16.2", "30.5", "30.6", "38.4", "38.6", "Q121-06.W04"]},
+  "numeric_contract": {"encoding": "Exact decimal/rational strings; no implicit currency conversion or binary floats.", "rounding": "IDEAL_EXACT except explicit hedge lot floor; not a venue posting precision claim.", "units": {"buy_base": "BASE, actual gross fill not contracts or quote notional", "quote_per_base": "QUOTE/BASE", "fee_base": "BASE", "fee_token": "FEE, signed cost; negative is explicitly supported synthetic rebate", "quote_per_fee_token": "QUOTE/FEE", "reporting_per_quote": "REPORT/QUOTE", "hedge_lot_base": "BASE", "nav_quote": "QUOTE", "nav_reporting": "REPORT", "delta_price": "REPORT/(QUOTE/BASE)", "delta_fx": "REPORT/(REPORT/QUOTE) = QUOTE"}},
+  "clock_contract": {"opening_balances": {"economic_second": 0, "known_second": 0, "paid_second": 0}, "fill_and_fee": {"economic_second": 5, "known_second": 5, "paid_second": 5}, "valuation_fx": {"economic_second": 5, "known_second": 5, "paid_second": null}, "shocked_fx": {"economic_second": 5, "known_second": 5, "paid_second": null, "role": "Counterfactual frozen-state risk alternative, not future data or a cash conversion."}},
+  "limitations": ["Fills and native fee currency are supplied facts; no route, FX trade, margin, matching or hedge selection is certified.", "FEE-token fee is debited only in FEE; its reporting expense is not a second QUOTE cash debit.", "Base fee reduces actual inventory before actual exposure. Lot-floor and closest-lot mandates are distinct; only the declared floor calculation is supplied here.", "FX sensitivities use the same frozen holdings and FX factor, not an added cashflow or a numeraire-invariant delta claim."],
+  "cases": [
+    {
+      "case_id": "base_fee_actual_inventory_and_floor_hedge",
+      "kind": "base_fee",
+      "inputs": {"wallet_quote": "1000", "buy_base": "2", "quote_per_base": "100", "fee_base": "0.002", "hedge_lot_base": "0.01", "reporting_per_quote": "1.2"},
+      "hand_calculation": "Cash1000-2*100=800. Actual base2-0.002=1.998. NAV800+1.998*100=999.8 QUOTE=1199.76 REPORT. Short2 at the same basis leaves-0.002 BASE; floor1.998 on0.01 lattice ->short1.99 leaves+0.008.",
+      "expected": {"wallet_quote": "800", "actual_base": "1.998", "nav_quote": "999.8", "nav_reporting": "1199.76", "naive_hedge_residual_base": "-0.002", "floor_hedge_base": "-1.99", "floor_hedge_residual_base": "0.008"}
+    },
+    {
+      "case_id": "fee_in_third_token_no_quote_double_debit",
+      "kind": "token_fee",
+      "inputs": {"wallet_quote": "1000", "wallet_fee_token": "5", "buy_base": "2", "quote_per_base": "100", "fee_token": "1", "quote_per_fee_token": "2", "reporting_per_quote": "1.2", "shocked_reporting_per_quote": "1.3"},
+      "hand_calculation": "Opening NAV1010 QUOTE includes owned5 FEE at2. After trade:800 QUOTE+2 BASE*100+4 FEE*2=1008. Fee loss2 QUOTE (2.4 REPORT atX1.2). X1.3 changes value to1310.4 REPORT without changing cash. No extra2 debit from cash800.",
+      "expected": {"wallet_quote": "800", "actual_base": "2", "wallet_fee_token": "4", "nav_quote": "1008", "nav_reporting": "1209.6", "shocked_nav_reporting": "1310.4"}
+    },
+    {
+      "case_id": "explicit_negative_fee_rebate_not_clamped",
+      "kind": "token_fee",
+      "inputs": {"wallet_quote": "1000", "wallet_fee_token": "5", "buy_base": "2", "quote_per_base": "100", "fee_token": "-0.25", "quote_per_fee_token": "2", "reporting_per_quote": "1.2", "shocked_reporting_per_quote": "1.3"},
+      "hand_calculation": "Declared rebate0.25 FEE increases FEE balance to5.25. NAV800+200+10.5=1010.5, not a silently clamped1010.",
+      "expected": {"wallet_quote": "800", "actual_base": "2", "wallet_fee_token": "5.25", "nav_quote": "1010.5", "nav_reporting": "1212.6", "shocked_nav_reporting": "1313.65"}
+    },
+    {
+      "case_id": "guide_fx_product_rule_and_cross_term",
+      "kind": "fx",
+      "inputs": {"base": "2", "price": "50", "fx": "1.2", "price_shock": "5", "fx_shock": "0.1"},
+      "hand_calculation": "V=q*P*X=120 REPORT. dV/dP=2.4 REPORT/(QUOTE/BASE); dV/dX=100 QUOTE. Joint shock gives2*55*1.3=143: change23=price12+FX10+cross1. No extra posting23 is created by explanatory attribution.",
+      "expected": {"nav_reporting": "120", "delta_price": "2.4", "delta_fx": "100", "shocked_nav_reporting": "143", "pnl_reporting": "23", "price_term": "12", "fx_term": "10", "cross_term": "1"}
+    }
+  ]
+}

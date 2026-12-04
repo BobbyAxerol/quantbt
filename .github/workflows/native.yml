@@ -6,6 +6,15 @@ on:
   push:
     branches: [dev, main]
   workflow_dispatch:
+    inputs:
+      expected_commit:
+        description: Full commit SHA approved for certification
+        required: true
+        type: string
+      expected_tree:
+        description: Full tree SHA approved for certification
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -22,6 +31,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Verify exact dispatch checkout before setup
+        if: github.event_name == 'workflow_dispatch'
+        uses: ./.github/actions/verify-ci-dispatch-checkout
+        with:
+          expected-commit: ${{ inputs.expected_commit }}
+          expected-tree: ${{ inputs.expected_tree }}
+
+      - name: Verify clean source before setup
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          test -z "$(git status --porcelain --untracked-files=all)"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -59,10 +80,14 @@ jobs:
 
       - name: Rust format, lint, and tests
         working-directory: rust
+        env:
+          PYO3_PYTHON: ${{ github.workspace }}/.venv/bin/python
         run: |
           cargo fmt --all --check
           cargo clippy --workspace --all-targets --locked -- -D warnings
-          cargo test --workspace --locked
+          # The embedded interpreter needs the locked NumPy used by the native tests.
+          PYTHONPATH="$("$PYO3_PYTHON" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')" \
+            cargo test --workspace --locked
 
       - name: Build core wheel from this ref
         run: uv build --out-dir dist/core
@@ -123,12 +148,18 @@ jobs:
         run: |
           mkdir -p dist/staged
           cp dist/core/*.whl dist/core/*.tar.gz dist/native/*.whl dist/staged/
-          .venv/bin/python tools/verify_wheels.py --dist dist/staged --require-native
+          .venv/bin/python tools/verify_wheels.py --dist dist/staged --require-native --bind-artifacts --json-out .maturin/native-gate-staged-verification.json
 
       # The P0 contracts execute explicit-Rust oracle paths. Keep this clean
       # CI environment aligned with the staged-pair gate before running them.
       - name: Install native wheel into core test environment
-        run: uv pip install --python .venv/bin/python --no-deps dist/native/quantbt_native-*.whl
+        run: uv pip install --python .venv/bin/python --reinstall --no-deps dist/native/quantbt_native-*.whl
+
+      - name: Verify installed native wheel identity for certification
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          .venv/bin/python -m tools.ci_native_identity --wheel-dir dist/native \
+            --github-env "$GITHUB_ENV" --output .maturin/native-gate-identity.json
 
       - name: P0 ledger, numeric, trace, and transaction contracts
         run: |
@@ -138,8 +169,8 @@ jobs:
             tests/native_event/contract/test_phase51b_portfolio_package.py \
             tests/native_event/contract/test_phase51b_capability_wheel.py
 
-      - name: Native Event full suite
-        run: .venv/bin/python -m pytest -q tests/native_event
+      - name: Current Native Event suite
+        run: .venv/bin/python -m pytest -q -p tools.v3_test_roster --v3-test-lane=current tests/native_event
 
       - name: API 0.4 full-contract closure tests
         env:
@@ -159,3 +190,16 @@ jobs:
         env:
           QUANTBT_NATIVE_BACKEND: rust
         run: .venv/bin/python benchmarks/native_event/benchmark_reactive_session.py --backend rust
+
+      - name: Retain exact Native Event Gate artifacts
+        if: github.event_name == 'workflow_dispatch'
+        uses: ./.github/actions/retain-ci-gate-evidence
+        with:
+          expected-commit: ${{ inputs.expected_commit }}
+          expected-tree: ${{ inputs.expected_tree }}
+          artifact-name: quantbt-native-event-cp${{ matrix.python-version }}-attempt${{ github.run_attempt }}
+          core-dir: dist/core
+          native-dir: dist/native
+          staged-verification: .maturin/native-gate-staged-verification.json
+          native-identity: .maturin/native-gate-identity.json
+          staged-native: included

@@ -1,0 +1,137 @@
+{
+  "artifact_manifest_readiness": "PENDING_FINAL_A_TO_D_AND_EXACT_CHECKOUT_APPROVAL",
+  "budget": {
+    "minimum_free_bytes": 5368709120,
+    "minimum_free_inodes": 10000,
+    "new_retained_mib": 2,
+    "rss_mib": 256,
+    "seconds": 45,
+    "workers": 1
+  },
+  "cases": [
+    {
+      "actual_exit": 0,
+      "case": "matching exact commit, event and tree",
+      "event_sha": "6d3296f2802a2e605f7d027dc20abbad3205854a",
+      "expected_commit": "6d3296f2802a2e605f7d027dc20abbad3205854a",
+      "expected_exit": 0,
+      "expected_tree": "32f5c0b21de5ebb4fbb7236fac2a861f917140f6",
+      "pass": true,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "actual_exit": 1,
+      "case": "short approved commit",
+      "event_sha": "6d3296f2802a2e605f7d027dc20abbad3205854a",
+      "expected_commit": "6d3296f",
+      "expected_exit": 1,
+      "expected_tree": "32f5c0b21de5ebb4fbb7236fac2a861f917140f6",
+      "pass": true,
+      "stderr": "Certification requires full lowercase commit and tree SHAs.\n",
+      "stdout": ""
+    },
+    {
+      "actual_exit": 1,
+      "case": "wrong approved commit",
+      "event_sha": "6d3296f2802a2e605f7d027dc20abbad3205854a",
+      "expected_commit": "0000000000000000000000000000000000000000",
+      "expected_exit": 1,
+      "expected_tree": "32f5c0b21de5ebb4fbb7236fac2a861f917140f6",
+      "pass": true,
+      "stderr": "The checked-out commit differs from the dispatch event or approved commit.\n",
+      "stdout": ""
+    },
+    {
+      "actual_exit": 1,
+      "case": "wrong event SHA",
+      "event_sha": "0000000000000000000000000000000000000000",
+      "expected_commit": "6d3296f2802a2e605f7d027dc20abbad3205854a",
+      "expected_exit": 1,
+      "expected_tree": "32f5c0b21de5ebb4fbb7236fac2a861f917140f6",
+      "pass": true,
+      "stderr": "The checked-out commit differs from the dispatch event or approved commit.\n",
+      "stdout": ""
+    },
+    {
+      "actual_exit": 1,
+      "case": "wrong approved tree",
+      "event_sha": "6d3296f2802a2e605f7d027dc20abbad3205854a",
+      "expected_commit": "6d3296f2802a2e605f7d027dc20abbad3205854a",
+      "expected_exit": 1,
+      "expected_tree": "0000000000000000000000000000000000000000",
+      "pass": true,
+      "stderr": "The checked-out tree differs from the approved tree.\n",
+      "stdout": ""
+    }
+  ],
+  "checkpoint": "6d3296f2802a2e605f7d027dc20abbad3205854a",
+  "cleanup": {
+    "after": {
+      "free_bytes": 5587369984,
+      "free_inodes": 5478838
+    },
+    "before": {
+      "free_bytes": 5587369984,
+      "free_inodes": 5478838
+    },
+    "deleted_paths": [],
+    "scratch_inventory": []
+  },
+  "dispatch_authorized": false,
+  "evidence": {
+    "ADMISSION.md": {
+      "path": ".maturin/convergence-acceptance/attempt-159/ADMISSION.md",
+      "sha256": "f6244a58f18e35eb7b25749a57746202f6a45e41cabab7f6e4d95db1ad80ac1a"
+    },
+    "check_gate.py": {
+      "path": ".maturin/convergence-acceptance/attempt-159/check_gate.py",
+      "sha256": "a0f940b7559946d36cd1875a0d2266e63f3424a1323da34126657186705ec072"
+    },
+    "offline-checkout-guard.json": {
+      "path": ".maturin/convergence-acceptance/attempt-159/offline-checkout-guard.json",
+      "sha256": "74e0e36da9993d03dace7fac3be899ec8598ed84a10887b186f8d1bbbceafa69"
+    },
+    "offline.log": {
+      "path": ".maturin/convergence-acceptance/attempt-159/offline.log",
+      "sha256": "d3d253233da7010d1fbfccfaa138eb83a5f46d1186a7b9da3b15658e894bc5b6"
+    },
+    "offline.time": {
+      "path": ".maturin/convergence-acceptance/attempt-159/offline.time",
+      "sha256": "34c43fbbbefd5ebf25fcc4419923562d3d0199efe52af0749add314d72de672f"
+    }
+  },
+  "hosted_ci": false,
+  "input_hashes": {
+    ".github/actions/retain-ci-gate-evidence/action.yml": "d0b2a372096d5207f43308e9cafd4517aa46563a8b10123b72cb9568bbd40ef7",
+    ".github/actions/verify-ci-dispatch-checkout/action.yml": "df47f90edd255103106b0a6355d90ad3ce9916aa89153568518f90b43ee9e361",
+    ".github/workflows/ci.yml": "835b75e56a96f9cd60e805e667532435a5d2568a472a870263924d0ad10896af",
+    ".github/workflows/native.yml": "3fad9b80a973c8442b1b39b09d2241588d960b63c98d26a5d0a1f030eac0471a",
+    "tests/v3_history_roster.json": "08ac71cd75aad4f026e623445cca063c5c5b34541bfab017af681c08e0f65e39",
+    "tools/run_test_shards.py": "12bd202ccad355e312dfa1035e64d44978700c684b0b63475bc92651f2f5e463"
+  },
+  "schema": "quantbt.convergence.a159-offline-checkout-guard.v1",
+  "scope": "Existing composite run locally; both planned hosted workflows only read and checked for matching gate inputs, matrix and current V3 lane.",
+  "status": "PASS_OFFLINE_CHECKOUT_GUARD",
+  "tree": "32f5c0b21de5ebb4fbb7236fac2a861f917140f6",
+  "workflows": {
+    "CI": {
+      "current_test_command": ".venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests --v3-test-lane current",
+      "matrix": [
+        "3.11",
+        "3.12",
+        "3.13"
+      ],
+      "workflow": ".github/workflows/ci.yml"
+    },
+    "Native Event API 0.4 Gate": {
+      "current_test_command": ".venv/bin/python -m pytest -q -p tools.v3_test_roster --v3-test-lane=current tests/native_event",
+      "matrix": [
+        "3.11",
+        "3.12",
+        "3.13"
+      ],
+      "workflow": ".github/workflows/native.yml"
+    }
+  }
+}

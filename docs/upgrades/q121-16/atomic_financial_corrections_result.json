@@ -1,0 +1,141 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "1bbaffb1bc8f74ee36f225edde0a76606d7050c5",
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_bytes": 0,
+    "observed_delta": 0,
+    "verified_hashes_twice": 1384
+  },
+  "cleanup_sha256": "c31d55da0ad8098474183d68e098efffdd78c16c327083aa4abccb8767ef43e8",
+  "core_manifest_sha256": "8cb5008604f833b661b0d96d12289c1b1803084eae64c8688082ac447ffab5c8",
+  "existing_order_checkpoints": {
+    "linear-cross": {
+      "client_clocks": [
+        18,
+        21,
+        22,
+        31,
+        32,
+        38
+      ],
+      "inherited": 5,
+      "physical_suffix": 1
+    },
+    "linear-isolated": {
+      "client_clocks": [
+        18,
+        21,
+        22,
+        31,
+        32,
+        38
+      ],
+      "inherited": 5,
+      "physical_suffix": 1
+    },
+    "predecessor-working": {
+      "client_clocks": [
+        11,
+        14,
+        18,
+        20
+      ],
+      "inherited": 1,
+      "packet": {
+        "client_clocks": [
+          7
+        ],
+        "raw_sha256": "7e0b7981dd0bd382f4df0ebc0f682658eef2b4ae8f531d18bb3ea83d53f81286",
+        "stored_sha256": "aae1368ee7246d88fcc1b08d3e0b166728b41b05dd88a4c03f9d226bdeac7f3e"
+      },
+      "physical_suffix": 1
+    },
+    "spot-13": {
+      "client_clocks": [
+        22,
+        27,
+        32
+      ],
+      "inherited": 2,
+      "physical_suffix": 1
+    },
+    "spot-20": {
+      "client_clocks": [
+        22,
+        27,
+        32
+      ],
+      "inherited": 2,
+      "physical_suffix": 1
+    },
+    "spot-25": {
+      "client_clocks": [
+        27,
+        32
+      ],
+      "inherited": 3,
+      "physical_suffix": 0
+    }
+  },
+  "full_inherited_custody_passed": false,
+  "installed": {
+    "junit_sha256": "1f969bc001e4817e401a6f6f41ff6c4435f158bfe26ee983dc9cb84b354f0b36",
+    "passed": 398
+  },
+  "native": {
+    "elf_sha256": "f0537352b0e77ed9f91f2526adcfe7524942c03ff29f360270fd4417602b6abc",
+    "wheel_sha256": "79cbcb61a8c065def2768312ede6ddfcbb727c1bebfb3a7ec33471bbe3cd769e"
+  },
+  "native_manifest_sha256": "6b0667f7002b6383a7f828752313192f5f049dc74907479638e6e4e4a3a0879d",
+  "open_scope": [
+    "public multi-root recorded-order ingress, lifecycle and shared receipt",
+    "general outcome imports, action ownership and durable restore",
+    "general native margin, partial liquidity, async, FX and hedge",
+    "old Rust boundary evidence"
+  ],
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "reused_core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-cumulative-restatement-109/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "8333184db9fe6adec638c458b40c6cee71a4cfff78bd50717c1b56b45be565f4"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-cumulative-restatement-109/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "e7e60866f26bed6cbe2690e94b330236ea7845677092fd2b9a6a1b2c4c2857ca"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-cumulative-restatement-109/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "e7e60866f26bed6cbe2690e94b330236ea7845677092fd2b9a6a1b2c4c2857ca"
+    }
+  },
+  "rust": {
+    "engine": {
+      "ignored": 12,
+      "passed": 1039
+    },
+    "log_sha256": "bff1baa88f61bfc274f5ec27bd41f90e5c8dbcd621e2463ec076a134c8eac31b",
+    "new_controls": [
+      "correction_group_funds_its_reservation_only_from_the_revised_book",
+      "correction_group_rolls_back_failed_members_and_retries_exactly_after_restore",
+      "grouped_linear_corrections_project_only_the_final_owned_position_and_pnl",
+      "grouped_spot_corrections_do_not_post_an_intermediate_inventory_shortfall"
+    ],
+    "product": {
+      "passed": 47
+    },
+    "recorded": {
+      "passed": 6
+    }
+  },
+  "source_freeze_sha256": "ca1bdcf37976f4ad35dfd91072defe00a60b0c046c6f6fb3e55ba481c929d3a5",
+  "status": "SCOPED_ATOMIC_FINANCIAL_CORRECTIONS_PASS",
+  "supported_scope": [
+    "explicit native financial correction group across distinct roots",
+    "spot inventory and linear realized PnL, as-observed and revised auditors",
+    "joint reserve approval with final-book spendability",
+    "precommit rollback, checkpoint decode and exact retry"
+  ],
+  "whole_requested_program_complete": false
+}

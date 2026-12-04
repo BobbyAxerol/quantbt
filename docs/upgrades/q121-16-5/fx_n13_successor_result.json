@@ -1,0 +1,300 @@
+{
+  "approved_predecessor_deltas": {
+    "tests/liquidity_q121165/fxnative165_package_fixtures.py": {
+      "current": "c3e17d2bfa47cb6af41a6a926987d308bc00ae51f3dc8a8644b16ca89387994d",
+      "previous": "458ad78ea6b33746a857919364d86d83d7c09aa11203db0599fd4110c6cc5a0d",
+      "previous_git_commit": "7253813"
+    },
+    "tests/liquidity_q121165/test_fxnative165_packages.py": {
+      "current": "9a272cd703dc112f1a5adcf1970d432565a3f6c7694f20673946fbca3d3088c8",
+      "previous": "346d7bc201916d878e758a31679443a58f1a8509e8a4f624dc42309397770f17",
+      "previous_git_commit": "7253813"
+    },
+    "tests/tools/test_fxnative165_qualification.py": {
+      "current": "7b0f17aeef425a97c2f9304ab75dbc49c759183679a2223af86a2d1087de5148",
+      "previous": "893a772bdb2ebd6b9a2cee6ac2d6da31bb0fa85f068463497391867bde0cad40",
+      "previous_git_commit": "7253813"
+    },
+    "tools/q121_runtime/fxnative165/context.py": {
+      "current": "3c21ca9d4081de1bb656a509a425c0cbfeadff4d1c97a005b02fae6ae8e9c8b7",
+      "previous": "7d5529355b7e1c8acc74d965dc628286c1f93556d01a5016aa334483ac833b18",
+      "previous_git_commit": "7253813"
+    },
+    "tools/q121_runtime/fxnative165/register.py": {
+      "current": "5c0376197c5dbfab6b564aaab3c8c64c10b66af7bb733cf7a0228d094e89795e",
+      "previous": "62cf6f44d2e0d66f165acc671ce4cdae5d2932dd864fea548bc1d2d05c3698ef",
+      "previous_git_commit": "7253813"
+    },
+    "tools/q121_runtime/fxnative165/run.py": {
+      "current": "7aee64c0675967e4a5c03954f94dc9a71848a8cc0553b81623a2432bd4e171b1",
+      "previous": "3b92523487d6e8cc7cfe72a8bdef53770b14bcff56d8265821fd303fc914c48d",
+      "previous_git_commit": "7253813"
+    }
+  },
+  "architecture": "NOT_RUN_PREDECESSOR_FAILED",
+  "baseline_unchanged_pins": 1164,
+  "bounded_attempt_cap": 64,
+  "charged_seconds_before_final_static": 572.8854979173047,
+  "cleanup": {
+    "after_free_bytes": 12305846272,
+    "before_free_bytes": 12295856128,
+    "busy_owners": [],
+    "cumulative_command_seconds": 542.3190018073656,
+    "error": null,
+    "host_pids_checked": 145,
+    "observed_free_bytes_delta": 9990144,
+    "preserved_historical_payloads": "STAT_IDENTITY_ONLY_NO_PAYLOAD_OPEN",
+    "protected_files": 1416,
+    "protected_mismatches": [],
+    "removed_paths": [
+      ".maturin/q121-16-5/attempt-001/scratch/fx-n13-import",
+      ".maturin/q121-16-5/attempt-001/scratch/fx-n13-pytest"
+    ],
+    "resources": {
+      "free_bytes": 12305846272,
+      "free_inodes": 6203497,
+      "phase_nonraw_bytes": 44589056,
+      "ram_available_bytes": 7774027776,
+      "retained_bytes": 3751936,
+      "scratch_bytes": 0
+    },
+    "scope": "OPERATIONAL_ONLY_NOT_NATIVE_OR_MARKET_PASS",
+    "scratch_absent": true,
+    "seconds": 0.9922619010321796,
+    "services_stopped": 0,
+    "status": "PASS"
+  },
+  "cold_exit_receipt_path": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/cold-exit.json",
+  "cold_exit_receipt_sha256": "ecf7027843e54b5b10ab0ebf21bcf91862a58c374215d4a2f150e250e6c8b252",
+  "commands": {
+    "cold": {
+      "sampled_rss_bytes": 43745280,
+      "scratch_peak_bytes": 675840,
+      "seconds": 1.0340799710247666,
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "identity": {
+      "sampled_rss_bytes": 238104576,
+      "scratch_peak_bytes": 6520832,
+      "seconds": 2.780007027089596,
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "pure": {
+      "errors": 0,
+      "executed_cases": 248,
+      "failures": 0,
+      "sampled_rss_bytes": 92639232,
+      "scratch_peak_bytes": 675840,
+      "seconds": 2.80037405109033,
+      "skips": 0,
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "regression": {
+      "errors": 0,
+      "executed_cases": 2710,
+      "failures": 1,
+      "sampled_rss_bytes": 876396544,
+      "scratch_peak_bytes": 9457664,
+      "seconds": 46.416220688959584,
+      "skips": 0,
+      "source_unchanged": true,
+      "status": "FAIL_RETAINED"
+    },
+    "stage": {
+      "sampled_rss_bytes": 52756480,
+      "scratch_peak_bytes": 6520832,
+      "seconds": 1.335102739976719,
+      "source_unchanged": true,
+      "status": "PASS"
+    }
+  },
+  "context": "fx-n13-v4",
+  "cumulative_bounded_attempts": 45,
+  "current_budget_seconds": 1800,
+  "evidence_pins": {
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/cleanup/protected-pins.json": "5bc72862edba7bd7b0477ef7228e7ef3101b806f31ec95b035fac2bc6aae179c",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/cleanup/receipt.json": "b2ca6b484c0d2bc0a4c7c2e6164c2c490a0eb3739adcafae1053e62c005cdeb8",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/cold-exit.json": "ecf7027843e54b5b10ab0ebf21bcf91862a58c374215d4a2f150e250e6c8b252",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/cold/command.log": "f504f4d419239325e66599369e65d9fa51520281a6d50b16a1f4638cca39910a",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/cold/entry.json": "a582f39d2a33626136afbc4ea588665026bedceb1fcf34e7721817b9f485a936",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/cold/environment.json": "cca0fa4c5ea5c00468105846ce0f23c2bdaed1ff2f609db1c88e4816eb99c4f6",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/cold/receipt.json": "87f6cfc58f288587e50209b982e5eb8ac3aee21f5a20b7e2be3382793a9b3173",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/cold/result.json": "dc7642ae88f8472fa126ec965b5ed6adfefa06758e04c6e991e93d982dd06718",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/cold/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/identity/command.log": "57fb4e8812577ac995e716b1915d79b9ca7dbd5c4652686d1ec726f3b77b5a81",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/identity/entry.json": "c734895f8925c804f6da501688a58e1777a5226bcd944e68344a994c97d1a4eb",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/identity/environment.json": "4c181174b9509dfad2cdd249a912668396bdb5207419b4fc03f80259c363514a",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/identity/identity.json": "8f8e6620ce8549017be146c93b5dff02e15f72f31bcc0fb552cc3eed7e3cd840",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/identity/receipt.json": "06744a7320a1196dca211ee498460f6b54ca83a4d9ce7ca5f4e84a19b227088c",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/identity/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/pure/command.log": "344306188c627fb6c460d49a9021ce6a6e80eb34491c5ece0b98acecb2b892fb",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/pure/entry.json": "af17bbcfc8e34b79a17599732eeccf554bf84bff5a2377a8672d828f75e63fbd",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/pure/environment.json": "cca0fa4c5ea5c00468105846ce0f23c2bdaed1ff2f609db1c88e4816eb99c4f6",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/pure/junit.xml": "31ba21bca93dcdab2d02cea9b8782a850497a6dfa7e7ed98d5c23760978ec398",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/pure/receipt.json": "a19fb3852c1d5aab882c3373b6133137309191150304a8a31b3716928c6acab1",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/pure/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/collected.json": "1db85c14e5c2092a36cf33440640fbd8330f3caf2fd1aefe058afd840a63ed44",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/command.log": "05bca8b69d245d1c6340e1acaece07ab141ac2769b145bdc29ad4188f5326819",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/entry.json": "b0a615a9d6c97813cd7c9827137cc2b0035a682890a8d688686b74dfce75324b",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/environment.json": "4c181174b9509dfad2cdd249a912668396bdb5207419b4fc03f80259c363514a",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/identity.json": "8f8e6620ce8549017be146c93b5dff02e15f72f31bcc0fb552cc3eed7e3cd840",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/junit.xml": "ed972f99704af248c7a38fe0a47889a397e540415792f51fd021458c54eedecb",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/receipt.json": "ffe6203cd20bfa1c8d0625e6dfcd2c54fb3035475fa6eedf6d9518190364804c",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json": "4ea9478a3a61d375887f61badb079860fce1d4a9d8dde07999fa26940ca19a0a",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/stage/command.log": "badc02f609368cce1d59a34c3fbb8ec4f6d17368d73eca265fb044b8ffecc790",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/stage/entry.json": "f8f86b4a0bedb3a75ce3fc5bc0120814991eca7910c61ccb69b8c3c7a1100b43",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/stage/environment.json": "cca0fa4c5ea5c00468105846ce0f23c2bdaed1ff2f609db1c88e4816eb99c4f6",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/stage/receipt.json": "d15a90b795ad7f61afe0fccc25abb6cd25f945cb018851b6e4d4e70d1edc22fc",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/stage/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/seal.json": "22e2660f88746872b0475c4f9049a0ed59b67dfdf437c67bb6b3085ad7cf1253"
+  },
+  "external_metadata_charge_seconds": 30,
+  "full_output_bounds": "UNKNOWN_HOLD",
+  "identity": {
+    "core_origin": "/root/bobby/pool_alpha/quantbt/src/quantbt/__init__.py",
+    "descriptor": {
+      "core_abi": "0.5",
+      "data_schema": "quantbt.data_capability_manifest.v1",
+      "instrument_schema": "quantbt.instrument_definition.v1",
+      "native_api": "0.4",
+      "numeric_policy": "quantbt.numeric_policy.v1",
+      "request_schema": "quantbt.execution_request.q121.v1",
+      "required_capabilities": [
+        "financial_envelope_v1",
+        "financial_account_v1",
+        "financial_carry_v1",
+        "financial_products_v1",
+        "financial_risk_v1",
+        "order_execution_v1",
+        "order_recorded_reports_v1",
+        "financial_observations_v1",
+        "order_effective_rules_v1",
+        "liquidity_execution_v1",
+        "order_algorithms_v1",
+        "package_execution_v1",
+        "historical_funding_entitlement_v1",
+        "order_risk_observations_v1",
+        "financial_observation_budget_v2",
+        "financial_fx_invalidation_v1"
+      ],
+      "result_schema": "quantbt.execution_result.q121.v1"
+    },
+    "extension": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/scratch/fx-n13-import/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "extension_sha256": "b0f31794c6429a271e228acc85beb2cdd852cd4f7b0d212cef07d10192e46c65",
+    "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+  },
+  "market_pilots": 0,
+  "n13": {
+    "actual_native_rerun": false,
+    "cumulative_new_control_attempts": 45,
+    "native_import_attempts": 0,
+    "native_loaded": false,
+    "new_control_accounts": 0,
+    "oracle": {
+      "cash_counts": 99300,
+      "direction": "WITHDRAWAL",
+      "posting_counts": [
+        100000,
+        99300
+      ]
+    },
+    "original_native_pytest_status": "FAIL_RETAINED_UNCHANGED",
+    "packet_pins": {
+      ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-019-intent.json": "819427632cf3b4d779e9c4ff1c2443a867a93fef9974edb4168b64fd1ac0d57b",
+      ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-019-result.json": "e1517e3ae67e87f58b6f8e12357a4fe5b684b50e5d02341a6bd21457d5003373",
+      ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-020-intent.json": "77946e7ee0188ce3df355db05657b01696e12a59405088570ef597e9e80d4644",
+      ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-020-result.json": "19bc2c15b6056bf09edf47138d9b994e0156f70907421ac74d129412eec316e3",
+      ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/snapshot-004.json": "f2104a1335a8e201d986979441e357cf3e16241dc636cff78d8198c5dac22987"
+    },
+    "reused_actual_passes": 42,
+    "status": "PASS_COLD_SAVED_PACKET_QUALIFICATION"
+  },
+  "network": 0,
+  "new_bounded_control_accounts": 0,
+  "original_n13_native_pytest_status": "FAIL_RETAINED_UNCHANGED",
+  "phase": "Q121-16.5_OPEN",
+  "predecessor_charge_seconds": 485.8176910422044,
+  "predecessor_evidence_verified": true,
+  "prior_owner_terminal_output": "MISSING_UNCHANGED",
+  "production_unchanged": true,
+  "regression": {
+    "accounting_defect_demonstrated": false,
+    "actual_failures": 1,
+    "actual_passes": 2709,
+    "actual_retained_market_payload_open_demonstrated": false,
+    "blocked_open_flags": 720896,
+    "blocked_open_name": ".maturin",
+    "collected": 2816,
+    "diagnosis": "READ_GUARD_MISCLASSIFIES_DIR_FD_O_DIRECTORY_SCRATCH_TRAVERSAL",
+    "failed_nodes": [
+      "tests/liquidity_q121165/test_fxoutput_ledger.py::test_golden_separate_principal_and_fee_preserve_all_posting_ordinals"
+    ],
+    "legacy_account_invocation_count": "NOT_INSTRUMENTED",
+    "not_run": 106,
+    "passed_nodeids_sha256": "099bc519351e557c80b13797f373fdd47156f87a5a18437ec881b50b390674b1",
+    "remaining_cases": 107,
+    "test_results_path": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+    "test_results_sha256": "4ea9478a3a61d375887f61badb079860fce1d4a9d8dde07999fa26940ca19a0a"
+  },
+  "resources": {
+    "free_bytes": 12305510400,
+    "free_inodes": 6203469,
+    "phase_nonraw_bytes": 44593152,
+    "ram_available_bytes": 7722704896,
+    "retained_bytes": 3756032,
+    "scratch_bytes": 0
+  },
+  "retained_market_decode": 0,
+  "reused_actual_fx_passes": 42,
+  "reused_rust": {
+    "dependents": 82,
+    "engine": 580,
+    "new_fx_included": 16,
+    "rebuild": false,
+    "rerun": false
+  },
+  "reviewer_closed": "01a1cf48-fbd8-7ee0-b118-15be28dd98f0",
+  "rust_builds": 0,
+  "rust_inputs_sha256": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+  "rust_test_executions": 0,
+  "schema": "quantbt.q121165.fx_n13_successor_result.v1",
+  "seal_sha256": "22e2660f88746872b0475c4f9049a0ed59b67dfdf437c67bb6b3085ad7cf1253",
+  "source_cases": "SIX_HELD",
+  "source_pins": 1380,
+  "status": "N13_COLD_PASS_REGRESSION_GUARD_FAIL_RETAINED",
+  "terminal_static_verification": {
+    "aggregate_charged_seconds": 573.5348806813126,
+    "checked_new_document_links": 13,
+    "doc_pins": {
+      "docs/BUILD_TEST_CLEANUP.md": "6bc56f46bbe895627ee049c6c99887e06fb3082e5a693800b3aa02e091c5a5e7",
+      "docs/maintenance/Q121_16_5_FX_N13_SUCCESSOR_CLEANUP.md": "c49597cf560780d14b9bff5b6811d98800c8898995e926941831ee423b630927",
+      "docs/upgrades/q121-16-5/FX_N13_SUCCESSOR_REGISTRATION.md": "f590e6fdda41476c7bd33432bec140d98fb592eec1c4dcaccaad9fcc676bd55a",
+      "docs/upgrades/q121-16-5/FX_N13_SUCCESSOR_REPORT.md": "0c2705f8e9677dd9f797cb5cd59f38bbb0cc88fcbc4d0b7b12be0a418627b783",
+      "docs/upgrades/q121-16-5/FX_REGRESSION_GUARD_SUCCESSOR_PROPOSAL.md": "a8cfa52320c9771835c2244221157f41cd8820738dcaa1bfe440bff304c2bc27",
+      "docs/upgrades/q121-16-5/README.md": "e9a19ad33e27b94f5011d2f219e285641c26c30c8d51b0ec0f379abc0ca60961",
+      "upgrade/implement.md": "ce05ac44b3f0a05677bd004b4dc1e0c23590884db60c30d6d92391562751bd29"
+    },
+    "elapsed_seconds": 0.6493827640078962,
+    "historical_stat_identities_unchanged": true,
+    "new_control_accounts": 0,
+    "receipt_path": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/static-exit.json",
+    "receipt_sha256": "49ab385ba7801f6402bd3d433d3716f5af2bc54464b0f2c5ba3cd17d503c3a65",
+    "resources": {
+      "free_bytes": 12305510400,
+      "free_inodes": 6203469,
+      "phase_nonraw_bytes": 44593152,
+      "ram_available_bytes": 7722704896,
+      "retained_bytes": 3756032,
+      "scratch_bytes": 0
+    },
+    "scope": "POST_FAILURE_CUSTODY_AND_DOCUMENTATION_NOT_DOMAIN_GATE_RESUMPTION",
+    "scratch_absent": true,
+    "source_seal_unchanged": true,
+    "status": "PASS"
+  },
+  "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+}

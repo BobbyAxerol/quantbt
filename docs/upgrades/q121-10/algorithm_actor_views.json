@@ -1,0 +1,15 @@
+{
+  "actors": {
+    "client": "received quantity-complete source facts only",
+    "native": "eligible physical facts at modeled local frontier"
+  },
+  "audit_omissions": "EXPLICIT_MASKS_AND_TRACE_DROPPED",
+  "canonical_fields": "view-data-spec.md",
+  "late_quantity_gap_closure": "current frontier, original observation timestamp retained",
+  "renderer": "NOT_RUN_Q12115_16_SCOPE",
+  "schema": "quantbt.q12110.actor_views.v1",
+  "trace_artifact": {
+    "path": ".maturin/q121-10/attempt-001/policy-cost-v2-traces.json",
+    "sha256": "3b4cec6a15d83b9c16b23431749117d65b236c673934eddb6c9f32bc9c063814"
+  }
+}

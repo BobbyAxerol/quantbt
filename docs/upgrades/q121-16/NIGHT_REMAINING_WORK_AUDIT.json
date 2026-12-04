@@ -1,0 +1,283 @@
+{
+  "schema": "quantbt.night.remaining_work_cold_audit.v1",
+  "captured_utc": "2026-11-13T15:29:04.186929+00:00",
+  "workload_rows_inspected": 420,
+  "actual_recorded_proposals": 6720,
+  "missing": {
+    "wfo_mode1": {
+      "successful_public_rows": 84,
+      "attempts": 1344,
+      "counter_fields_unavailable": [
+        "callbacks",
+        "commands",
+        "fills"
+      ],
+      "retained_sequence_lengths_are_actual_counts": false
+    },
+    "wfo_mode2": {
+      "successful_public_rows": 84,
+      "attempts": 1344,
+      "counter_fields_unavailable": [
+        "callbacks",
+        "commands",
+        "fills"
+      ],
+      "retained_sequence_lengths_are_actual_counts": false
+    },
+    "wfo_mode3": {
+      "successful_public_rows": 84,
+      "attempts": 1344,
+      "counter_fields_unavailable": [
+        "callbacks",
+        "commands",
+        "fills"
+      ],
+      "retained_sequence_lengths_are_actual_counts": false
+    },
+    "wfo_mode4": {
+      "successful_public_rows": 84,
+      "attempts": 1344,
+      "counter_fields_unavailable": [
+        "callbacks",
+        "commands",
+        "fills"
+      ],
+      "retained_sequence_lengths_are_actual_counts": false
+    },
+    "wfo_mode5": {
+      "successful_public_rows": 84,
+      "attempts": 1344,
+      "counter_fields_unavailable": [
+        "callbacks",
+        "commands",
+        "fills"
+      ],
+      "retained_sequence_lengths_are_actual_counts": false
+    }
+  },
+  "medians": {
+    "wfo_mode1": {
+      "warm_public_p50_seconds": {
+        "B0": 0.750992147,
+        "B1": 0.8387321034999999,
+        "B2": 0.831016788
+      },
+      "entry_over_legacy_p50_descriptive": 1.1168320559016442,
+      "candidate_over_entry_p50_descriptive": 0.9908012159451103
+    },
+    "wfo_mode2": {
+      "warm_public_p50_seconds": {
+        "B0": 0.7730427985,
+        "B1": 0.7843827,
+        "B2": 0.827557817
+      },
+      "entry_over_legacy_p50_descriptive": 1.0146691768191927,
+      "candidate_over_entry_p50_descriptive": 1.0550434335178478
+    },
+    "wfo_mode3": {
+      "warm_public_p50_seconds": {
+        "B0": 0.781741647,
+        "B1": 0.7961301455,
+        "B2": 0.789310291
+      },
+      "entry_over_legacy_p50_descriptive": 1.018405695225804,
+      "candidate_over_entry_p50_descriptive": 0.9914337441704122
+    },
+    "wfo_mode4": {
+      "warm_public_p50_seconds": {
+        "B0": 1.0881102385,
+        "B1": 1.136286439,
+        "B2": 1.091810808
+      },
+      "entry_over_legacy_p50_descriptive": 1.0442751099984249,
+      "candidate_over_entry_p50_descriptive": 0.9608587857132738
+    },
+    "wfo_mode5": {
+      "warm_public_p50_seconds": {
+        "B0": 0.6769769035,
+        "B1": 0.7079647725,
+        "B2": 0.717795643
+      },
+      "entry_over_legacy_p50_descriptive": 1.0457738939685999,
+      "candidate_over_entry_p50_descriptive": 1.0138861012325298
+    }
+  },
+  "representative_row_refs": [
+    {
+      "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/wfo_mode1/warm-03-B2.json",
+      "sha256": "d5b100e004785441b16b5d14e9f98295e0aedeffc6ba1087f8a550cace6fbbe4"
+    },
+    {
+      "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/wfo_mode2/warm-03-B2.json",
+      "sha256": "c51cf84f46e04cfb6e22c285cf4ed95191cedac498afefd19befbfeaea9cdabc"
+    },
+    {
+      "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/wfo_mode3/warm-03-B2.json",
+      "sha256": "c3342fe75ac4dff6edbe99fa72d3138f467e7a7d0c4536db98c69446a8dd6c7c"
+    },
+    {
+      "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/wfo_mode4/warm-03-B2.json",
+      "sha256": "d0e81201bfe1ff744e847eafc4b72762c0454ae852778c988864b34f0b802d86"
+    },
+    {
+      "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/wfo_mode5/warm-03-B2.json",
+      "sha256": "568a83fcdc32c865ff52d52234c2a51ce6e284ba7ebe64863766483dfea1aa2d"
+    }
+  ],
+  "new_finance": 0,
+  "new_optimizer": 0,
+  "new_native_or_build": 0,
+  "counter_recovery": "NOT_POSSIBLE_FROM_RETAINED_SEQUENCE_LENGTHS_OR_HASHES",
+  "new_gate_or_ci": "NOT_COMPUTED_EXISTING_6_PASS_28_INCONCLUSIVE_UNCHANGED",
+  "installed_reuse": {
+    "captured_utc": "2026-11-13T15:30:24.382808+00:00",
+    "old_manifest": {
+      "path": ".maturin/q121-16/attempt-001/core-artifacts-v3.json",
+      "sha256": "22523376acf73038a63c07e6b1347119fca4f568489575ae854066f6c98af774"
+    },
+    "new_manifest": {
+      "path": ".maturin/q121-16-8/attempt-001/night-n05-03/core-artifacts.json",
+      "sha256": "7566b1fdc86d8e3646d3502c9c235d63d48327ae6d20b2ca68da9f2bbbd3e818"
+    },
+    "historical_installed_receipts": {
+      "path": "docs/upgrades/q121-16/installed_artifact_receipts.json",
+      "sha256": "4c104521a9b62bcf234d0fdd5540b75b2d181c1b25d55dc09b5ab5c272e24e6f"
+    },
+    "old_package_members": 467,
+    "new_package_members": 487,
+    "added": [
+      "quantbt/backends/financial_observations.py",
+      "quantbt/backends/financial_wfo_adapter.py",
+      "quantbt/backends/financial_wfo_policy.py",
+      "quantbt/backends/financial_wfo_runtime.py",
+      "quantbt/backends/financial_wfo_scorer.py",
+      "quantbt/core/financial_observations.py",
+      "quantbt/core/financial_research_audit.py",
+      "quantbt/core/financial_transport.py",
+      "quantbt/core/financial_wfo.py",
+      "quantbt/core/financial_wfo_clock.py",
+      "quantbt/core/financial_wfo_economics.py",
+      "quantbt/core/fx_invalidation.py",
+      "quantbt/core/order_recorded.py",
+      "quantbt/core/order_risk_observations.py",
+      "quantbt/financial_wfo.py",
+      "quantbt/metrics/_financial_wfo_evidence.py",
+      "quantbt/metrics/_financial_wfo_identity.py",
+      "quantbt/metrics/financial_wfo.py",
+      "quantbt/optimization/meta_selection/domains/financial.py",
+      "quantbt/optimization/meta_selection/financial_metrics.py"
+    ],
+    "changed": [
+      "quantbt/backends/financial_order_adapter.py",
+      "quantbt/backends/financial_replay_adapter.py",
+      "quantbt/core/financial_replay.py",
+      "quantbt/core/order_execution.py",
+      "quantbt/core/research_audit_artifact.py",
+      "quantbt/endpoint.py",
+      "quantbt/optimization/meta_selection/domains/contracts.py",
+      "quantbt/optimization/meta_selection/domains/registry.py",
+      "quantbt/optimization/meta_selection/runtime.py",
+      "quantbt/walkforward.py",
+      "quantbt/wfo_execution.py"
+    ],
+    "removed": [],
+    "unchanged_viz_members": [
+      "quantbt/viz/domain_apf.py",
+      "quantbt/viz/themes.py",
+      "quantbt/viz/domain_account.py",
+      "quantbt/viz/domain_financial_detail.py",
+      "quantbt/viz/domain_views.py",
+      "quantbt/viz/domain_data.py",
+      "quantbt/viz/domain_research.py",
+      "quantbt/viz/domain_wfo.py",
+      "quantbt/viz/plots.py",
+      "quantbt/viz/__init__.py",
+      "quantbt/viz/domain_financial.py",
+      "quantbt/viz/domain_types.py",
+      "quantbt/viz/domain_api.py",
+      "quantbt/viz/domain_layout.py",
+      "quantbt/viz/domain_renderer.py",
+      "quantbt/viz/domain_retained.py"
+    ],
+    "old_artifacts": [
+      {
+        "path": ".maturin/q121-16/attempt-001/artifacts-core-v3/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "30229ff6794c53e1a7c4ea14364037706d8eed0f0067fd0a0a01fdebec129b33"
+      },
+      {
+        "path": ".maturin/q121-16/attempt-001/artifacts-core-v3/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "cb2b78d3256124fb6009100e7f1ce09dc8196c0db5fdfd02c4829b59d6c2408f"
+      },
+      {
+        "path": ".maturin/q121-16/attempt-001/artifacts-sdist-wheel-v3/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "d4a9f4084a30c2ad1be606d73369ecf7f057a136046935e5c69ab0a6a63b9186"
+      },
+      {
+        "path": ".maturin/q121-16/attempt-001/artifacts-native/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+        "sha256": "03156032f84357b0c328b66a7f5fa84260ddb28a80554b788a495a0b6646671f"
+      }
+    ],
+    "new_artifacts": [
+      {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-001/night-n05-03/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "02b7df7f7c8fe10120d29b660e8d91079bce5fd1c6ca57a18dd12d60655931fa"
+      },
+      {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-001/night-n05-03/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "f93303ac5fc08177402441befb36f31bf616ea9dc5bdf90668d90b4eda164d4e"
+      },
+      {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-001/night-n05-03/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "f93303ac5fc08177402441befb36f31bf616ea9dc5bdf90668d90b4eda164d4e"
+      },
+      {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/native-wheel-fx-v1/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+        "sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+      }
+    ],
+    "artifact_hashes_recomputed": 8,
+    "direct_installed_evidence_reuse": "NOT_VALID_FOR_CHANGED_EXACT_PAIR",
+    "changed_bytes_prove_behavioral_bug": false
+  },
+  "runtime_authority": {
+    "scope": "READ_ONLY_TERMINAL_AUDIT_ONLY",
+    "n04_current_driver": "MEASUREMENT_ONLY_NO_NEW_CONTROL_OR_STUDY",
+    "n04_deadline": "2026-11-13T15:38:00Z",
+    "n05_deadline": "2026-11-13T13:27:00Z",
+    "overall_deadline": "2026-11-13T20:22:48Z",
+    "approval_does_not_reset_clock": true,
+    "source_origin_recoveries_used": 2,
+    "source_origin_recovery_cap": 2,
+    "no_implicit_new_successor": true
+  },
+  "metadata_forecast_bytes": 32768,
+  "new_scratch_paths": [],
+  "deletions": [],
+  "cleanup": "NO_NEW_SCRATCH_OR_RUNTIME; N04/N05 previous host cleanup receipts remain unchanged",
+  "goal_complete": false,
+  "whole_guide_pass": false,
+  "release_ready": false,
+  "next_step_proposal": {
+    "status": "PROPOSED_NOT_AUTHORIZED",
+    "scope": "SOURCE_ONLY_ACCEPTANCE_PREPARATION_WITHIN_EXISTING_PHASES",
+    "work_packages": [
+      "Define observed actual-work counters and unavailable semantics; do not retroactively re-gate timings",
+      "Seal one complete P-EXEC control request and independent expected amounts before any account",
+      "Inventory exact installed Mode5/CLI/plot controls and dependency-scoped source/artifact invalidation"
+    ],
+    "max_wall_minutes": 30,
+    "max_command_seconds": 300,
+    "max_owned_rss_bytes": 536870912,
+    "max_new_retained_bytes": 8388608,
+    "max_scratch_bytes": 33554432,
+    "minimum_free_disk_bytes": 5368709120,
+    "financial_calls": 0,
+    "optimizer_proposals": 0,
+    "native_builds": 0,
+    "network_calls": 0,
+    "ci_or_release": false,
+    "original_n04_n05_deadlines_reset": false,
+    "overall_deadline_utc": "2026-11-13T20:22:48Z",
+    "runtime_requires_separate_prospective_admission": true
+  }
+}

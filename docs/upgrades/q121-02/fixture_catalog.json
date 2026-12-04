@@ -1,0 +1,20 @@
+{
+  "packs": [
+    {
+      "classification": "SYNTHETIC",
+      "files": {
+        "expected_trace.json": "8f8f9db1bcd63e052d2f8e43505eb682478068191f38f81d7a8fbd38f931f2d7",
+        "manifest.json": "68298792c7de771b9f9949676b968747986bf6490bfbfe2a00e746c1d3bb4b67",
+        "request.json": "a5fff5d34d12ff361a9f0a316766eaa1be18607a0ceb4b4c03a30d78727c7d65",
+        "rows.json": "cdf17620f5a7c03f9d348cee38a666f0e7f4c8be03a3be917063686320f357ad"
+      },
+      "instruments": 2,
+      "opening_state": "START_FLAT_BY_DESIGN",
+      "pack_id": "ADP-CORE-Q12102-CONSUMER",
+      "path": "tests/fixtures/q12102_data/adp_core",
+      "rows": 13,
+      "scope": "CONSUMER_AND_NUMERIC_SUBSET_NOT_FULL_FINANCIAL_CHAIN"
+    }
+  ],
+  "schema": "quantbt.q12102.fixtures.v1"
+}

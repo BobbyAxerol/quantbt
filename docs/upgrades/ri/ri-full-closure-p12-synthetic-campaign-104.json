@@ -1,0 +1,126 @@
+{
+  "campaign_oracle": {
+    "closed_net": -1,
+    "loser_net": -2,
+    "profit_factor": 0.5,
+    "winner_net": 1
+  },
+  "candidate": "6a2e695ef0355921a772d6daeced2fb8e0fb96d9",
+  "cases": {
+    "test_acc01_ledger_overflow": [
+      "test_report_keeps_a_small_net_after_large_signed_outcomes[values0-closed_trade-python]",
+      "test_report_keeps_a_small_net_after_large_signed_outcomes[values0-closed_trade-numba]",
+      "test_report_keeps_a_small_net_after_large_signed_outcomes[values0-closed_action-python]",
+      "test_report_keeps_a_small_net_after_large_signed_outcomes[values0-closed_action-numba]",
+      "test_report_keeps_a_small_net_after_large_signed_outcomes[values1-closed_trade-python]",
+      "test_report_keeps_a_small_net_after_large_signed_outcomes[values1-closed_trade-numba]",
+      "test_report_keeps_a_small_net_after_large_signed_outcomes[values1-closed_action-python]",
+      "test_report_keeps_a_small_net_after_large_signed_outcomes[values1-closed_action-numba]",
+      "test_action_adjustment_is_added_before_classifying_the_outcome[python]",
+      "test_action_adjustment_is_added_before_classifying_the_outcome[numba]",
+      "test_open_action_reconciles_realized_legs_and_shared_adjustment",
+      "test_derived_net_deducts_allocator_costs_without_intermediate_overflow",
+      "test_f12_two_finite_extreme_outcomes_are_json_safe_without_losing_population[closed_trade-python]",
+      "test_f12_two_finite_extreme_outcomes_are_json_safe_without_losing_population[closed_trade-numba]",
+      "test_f12_two_finite_extreme_outcomes_are_json_safe_without_losing_population[closed_action-python]",
+      "test_f12_two_finite_extreme_outcomes_are_json_safe_without_losing_population[closed_action-numba]",
+      "test_f12_overflowed_loss_denominator_is_not_a_fabricated_zero_ratio[python]",
+      "test_f12_overflowed_loss_denominator_is_not_a_fabricated_zero_ratio[numba]",
+      "test_f12_open_outcome_overflow_does_not_erase_closed_metrics[python]",
+      "test_f12_open_outcome_overflow_does_not_erase_closed_metrics[numba]",
+      "test_f12_overflow_within_one_action_preserves_count_costs_and_holding[python]",
+      "test_f12_overflow_within_one_action_preserves_count_costs_and_holding[numba]",
+      "test_f12_derived_recorded_net_overflow_is_not_classified_as_breakeven[python]",
+      "test_f12_derived_recorded_net_overflow_is_not_classified_as_breakeven[numba]",
+      "test_f12_nonoverflowing_symbol_and_shared_adjustment_provenance_survive[closed_trade]",
+      "test_f12_nonoverflowing_symbol_and_shared_adjustment_provenance_survive[closed_action]",
+      "test_f12_normal_signed_outcomes_keep_handwritten_statistics[closed_trade-python]",
+      "test_f12_normal_signed_outcomes_keep_handwritten_statistics[closed_trade-numba]",
+      "test_f12_normal_signed_outcomes_keep_handwritten_statistics[closed_action-python]",
+      "test_f12_normal_signed_outcomes_keep_handwritten_statistics[closed_action-numba]",
+      "test_f12_python_numba_have_identical_metric_contracts[closed_trade-values0]",
+      "test_f12_python_numba_have_identical_metric_contracts[closed_trade-values1]",
+      "test_f12_python_numba_have_identical_metric_contracts[closed_trade-values2]",
+      "test_f12_python_numba_have_identical_metric_contracts[closed_action-values0]",
+      "test_f12_python_numba_have_identical_metric_contracts[closed_action-values1]",
+      "test_f12_python_numba_have_identical_metric_contracts[closed_action-values2]"
+    ],
+    "test_campaign_residual": [
+      "test_campaign_keeps_signed_action_residual"
+    ],
+    "test_regime_conditional_risk": [
+      "test_conditional_owner_ratios_tail_mix_and_order",
+      "test_short_and_all_loss_populations_are_disclosed",
+      "test_campaign_cohorts_reuse_authoritative_net_and_retain_unfinished"
+    ]
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 6442450944,
+      "inodes": 1274046
+    },
+    "before": {
+      "bytes": 6429696000,
+      "inodes": 1273129
+    },
+    "host_processes": 177,
+    "removed": [
+      "git-objects",
+      "numba-cache",
+      "pytest",
+      "source"
+    ],
+    "scratch_bytes_reclaimed": 12754944,
+    "verified_pins": 21
+  },
+  "financial_executions": 0,
+  "fixture_files": {
+    "tests/apf_q12113/fixtures.py": "8d91c5baeeee42dbe82fc199ae1d11d4db42ffd45ae7bb8b831a21160c82b86a",
+    "tests/apf_q12113/test_sources.py": "98136505924c79620039ea79c43f2419f0648149a5be08099f8b50d27ebd6d09",
+    "tests/conftest.py": "552f4e461d2135978f209fbd516feb343bce18044dead3bbec675e5bb8fb717c",
+    "tests/diagnostics/test_quick_preflight.py": "1b2df9adadf693fc458c4874ccf4d603b2f89a702218f8af63592b98b5b59582",
+    "tests/diagnostics/test_regime_conditional_risk.py": "7189a385e63017e826d5f9396aebf42848486a9102c06b29b65004f642738952",
+    "tests/metrics/test_acc01_ledger_overflow.py": "905a6b0313ee69a62b87c37c849bcac8d1324a918ce1f2e60ef4b031a157086b"
+  },
+  "holdout_looks": 0,
+  "imported_source_modules": 378,
+  "junit_sha256": "0f6557c18dab3f6157471426bd0be21c7e17e3784d5dc3f57637afebb279b038",
+  "phase12_step": 57,
+  "pins": {
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/admission.json": "df9a6c8716c3e4ed8b98629520dd809cd85be769fc924d00c54481ab975b8048",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/admission.md": "cb5d5c8ea2922258e44d345a91f4e913ad1c4d553d4ad98b89381d98b67fb35a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/cleanup.py": "46a40d203f5113d876b8c2a7abe97998f1d0954339f31f1832a9f3ac10f3c395",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/execute.sh": "e5183b1e45933364d02387d2ea4358454547e4151d97495c40723caf8a8cf2cd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/journal.jsonl": "de8231f76615e65e9170d431d5720c1498fe73ed85cdf92e512f41205f7238e8",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/logs/restore.log": "59f919602706c1e4842ad13bcd47f5ce1652ab2e0d6071167234c95edac6f916",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/logs/source.log": "7f73be5b33923cfe2074a1d6b98941b7d83deaceea31540e59aed0e38ca25f63",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/mount.sh": "81ce2d9ab0d960cbda688f386b3b4f4bf4669a49c681d5cecb6403995084425a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/probe.py": "48e0c27b04f08a7304548eb859c32082daa8bcf290cd63b59573c59414f3ad9c",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/restore.py": "417aaf8f900e5c4bae21cd8a235ab0289d561e82d2d26f82a247f0a9f216a439",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/retained-control/cleanup.json": "5fbc9fe1a1b725b85418d968ce78a78ce5bd7ac4bcc1f810bcd7682d73c35571",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/retained-control/mount.log": "fe293a11894853d0326eed06b3f1e6805ddc3d835ab5dbbeecf263cee912fe85",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/retained-control/restore.json": "9b3c4ba07b9c9ecabece0557ff37edf20188b89a2f616575f46532fa547c4292",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/retained-control/synthetic-source.xml": "0f6557c18dab3f6157471426bd0be21c7e17e3784d5dc3f57637afebb279b038",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/retained-control/tests.json": "84b21cc321ce3ff6bc8ac9412a4b9e6b537903607e01baa0f8b117b021779eb0",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-056-synthetic-campaign-104/test_campaign_residual.py": "cb35eaff787866404e667da4838db09cde4136617df39dce81a657e4d93870d7"
+  },
+  "protected_inputs": {
+    "docs/upgrades/ri/ri-full-closure-p01-handoff-ledger-signed-pnl-104.json": "5e057b83362ef437dfd392b2ace124dc692d37bb937d075301892b267f999366",
+    "docs/upgrades/ri/ri-full-closure-p12-static-ledger-signed-pnl-104.json": "b7f795e50d6b85b12295c136c6a1939e6c3d94091c9d5b63ebaeec1965ff5161",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retained-control/candidate-parent-relative.pack": "5cb32f85d7587cb341a52b44e0cb4b12b806842a7a6727146999b1bf53222e3e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retained-control/candidate_pack.json": "0d8b356f0c8f0e032b4550dafb411aa8c2c1699497f3a45c9b43d9ef26b50e91",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retained-control/synchronization.json": "e77116782e109532ef80face18da8b4073b4fb803394f9aca78bab4f013e4e0c"
+  },
+  "remaining": [
+    "offline distribution and installed qualification on final tuple",
+    "affected approved native/runtime",
+    "original evidence",
+    "independent confirmation",
+    "review signoffs and release gates"
+  ],
+  "scratch_empty_unmounted": true,
+  "source_files": 827,
+  "status": "SCOPED_SYNTHETIC_SOURCE_PASS",
+  "test_count": 40
+}

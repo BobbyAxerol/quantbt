@@ -1,0 +1,383 @@
+{
+  "checkout": {
+    "commit": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+    "tree": "7579923ab4037cf60a5c42720bab1506fc50fee6"
+  },
+  "evidence": [
+    {
+      "bytes": 882,
+      "path": ".maturin/convergence-acceptance/attempt-171/ADMISSION.md",
+      "sha256": "5e18927bf08cb22dd3cad75f582b33c7222d2bbc090edcd1ae4dd7aefe75bd73"
+    },
+    {
+      "bytes": 8916,
+      "path": ".maturin/convergence-acceptance/attempt-171/runner.py",
+      "sha256": "41c7ec6fe7dc1495c390f9b32f605176bc960cca43ffc985e932fff83ef990ab"
+    },
+    {
+      "bytes": 8535,
+      "path": ".maturin/convergence-acceptance/attempt-171/seal.py",
+      "sha256": "8632deff70040468ddd9c7fa88baabd0511f5725b036e0bb0620c2fea31d71fd"
+    },
+    {
+      "bytes": 11930,
+      "path": ".maturin/convergence-acceptance/attempt-171/admission.json",
+      "sha256": "a6403fe42cfb7dc60fa57f6218d6ac2c8faedfa49c87328f3aaa7bd22d6c85c2"
+    },
+    {
+      "bytes": 1451,
+      "path": ".maturin/convergence-acceptance/attempt-171/qualification.json",
+      "sha256": "a0f69f2ea7f32f7f95a5826c5325bf7ce29f7d8b8dbd3b418376c3991d715af0"
+    },
+    {
+      "bytes": 112272,
+      "path": ".maturin/convergence-acceptance/attempt-171/cleanup.json",
+      "sha256": "1684366baa61de03770a503f6ead0f1c1e721379e205b7a3ef8b2dba4865f4de"
+    },
+    {
+      "bytes": 20934,
+      "path": ".maturin/convergence-acceptance/attempt-171/source.xml",
+      "sha256": "93014fd0afa78040df7e08a2af28f698aafd2eac456795af4f3adff6724bce16"
+    },
+    {
+      "bytes": 271,
+      "path": ".maturin/convergence-acceptance/attempt-171/source-origin.json",
+      "sha256": "9089afdef8f3477f9f2c9139e04ffec365e49042e8328166641194aa1dd6ed0f"
+    },
+    {
+      "bytes": 180,
+      "path": ".maturin/convergence-acceptance/attempt-171/source.log",
+      "sha256": "4cb139710410777eed3e85a62399d4670bb73f2dfb36c7eb167651224a711a29"
+    },
+    {
+      "bytes": 946,
+      "path": ".maturin/convergence-acceptance/attempt-171/source.time",
+      "sha256": "77c774edf344700023686e7ae9610c4742a147e8f7d425e64651007e5df28da1"
+    }
+  ],
+  "external_authority": {
+    "a171_is_original_or_signed_producer_evidence": false,
+    "int02": "PENDING_AUTHORITY",
+    "original_reads": 0,
+    "ri_f_first_looks": 0
+  },
+  "first_archive_index_attempt": {
+    "cause": "The first verifier tried to hash A106 XML ID pairs before converting the JSON lists to node strings.",
+    "status": "FAIL_RETAINED",
+    "verifier": {
+      "bytes": 8244,
+      "path": ".maturin/convergence-acceptance/attempt-171/seal-first.py",
+      "sha256": "a0ae03b4570d22e0c35107dbfd63f206ae18e9da7810c5a9201620c3d75a6568"
+    }
+  },
+  "installed_501_partition": {
+    "artifact": "A090 on historical runs, A151 in A152 only",
+    "by_role": {
+      "direct": {
+        "a090_named_unchanged_route_scope_ids": 497,
+        "a152_installed_affected_nodes": [
+          "tests/diagnostics/test_regime_native_evidence.py::test_original_native_account_to_existing_mechanism_reader",
+          "tests/diagnostics/test_regime_native_evidence.py::test_original_target_capture_joins_explicit_uint64_coordinates",
+          "tests/diagnostics/test_regime_native_panel.py::test_native_target_reset_panel",
+          "tests/diagnostics/test_regime_native_transition.py::test_v5_actual_transition_recovery_and_cost"
+        ],
+        "old_digest": "c1b47378e24a6e5209353f2b78b2b9f0a62942510e9814de5caf89e963931d73",
+        "old_exact_nodes": 501,
+        "references": [
+          {
+            "bytes": 32914,
+            "path": ".maturin/convergence-acceptance/attempt-002/suite-direct-ri-reader-exact.xml",
+            "sha256": "fa762a658ad3ec241b8136414a5dd57e5dc3afb60a2878807a42e57c4a9125de"
+          },
+          {
+            "bytes": 49493,
+            "path": ".maturin/convergence-acceptance/attempt-002/suite-direct-ri-native-exact.xml",
+            "sha256": "2a5f13f54722685425430bc29cff5249b8ccc2a80c004bff58f98116b4592b6c"
+          },
+          {
+            "bytes": 32914,
+            "path": ".maturin/convergence-acceptance/attempt-106/direct-reader.xml",
+            "sha256": "09af713a6b7090126e04e6994d8d90bc66c792db8c7e4821f6ae4922fd8e84d3"
+          },
+          {
+            "bytes": 43111,
+            "path": ".maturin/convergence-acceptance/attempt-106/direct-native.xml",
+            "sha256": "25acda8b91792e07280a5708c5951da28b73ef4bf83d7b52d1bd581e2acc00d0"
+          },
+          {
+            "bytes": 6278,
+            "path": ".maturin/convergence-acceptance/attempt-152/direct.xml",
+            "sha256": "96d909a52c6678d2d8151557fcacbfa4824a2a1d123bf5ce9de60bc050319f0a"
+          }
+        ]
+      },
+      "rebuilt": {
+        "a090_named_unchanged_route_scope_ids": 497,
+        "a152_installed_affected_nodes": [
+          "tests/diagnostics/test_regime_native_evidence.py::test_original_native_account_to_existing_mechanism_reader",
+          "tests/diagnostics/test_regime_native_evidence.py::test_original_target_capture_joins_explicit_uint64_coordinates",
+          "tests/diagnostics/test_regime_native_panel.py::test_native_target_reset_panel",
+          "tests/diagnostics/test_regime_native_transition.py::test_v5_actual_transition_recovery_and_cost"
+        ],
+        "old_digest": "c1b47378e24a6e5209353f2b78b2b9f0a62942510e9814de5caf89e963931d73",
+        "old_exact_nodes": 501,
+        "references": [
+          {
+            "bytes": 32914,
+            "path": ".maturin/convergence-acceptance/attempt-002/suite-rebuilt-ri-reader-exact.xml",
+            "sha256": "d639605fd25d74eeb49b7916e14a740b1a388d8c966fc7dd8847a01cd51f0b76"
+          },
+          {
+            "bytes": 49493,
+            "path": ".maturin/convergence-acceptance/attempt-002/suite-rebuilt-ri-native-exact.xml",
+            "sha256": "a81699c08713f2840d32675599eb87b33092380aedb05dc0a5604b62b2f7c755"
+          },
+          {
+            "bytes": 32914,
+            "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-reader.xml",
+            "sha256": "a7f6e6dd4071c3574f274be1b6ee1e9363bcb6d6556df3b5d38aa502db8375c8"
+          },
+          {
+            "bytes": 43111,
+            "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-native.xml",
+            "sha256": "a8a17476a8e6967e4ef54ba3f6d9aeedb35c89627cb45979926959a30904318b"
+          },
+          {
+            "bytes": 6278,
+            "path": ".maturin/convergence-acceptance/attempt-152/rebuilt.xml",
+            "sha256": "14bd3cd047e0df71efaa6cc44358afbb05b931abd5b23774d330cc330d70d52a"
+          }
+        ]
+      }
+    },
+    "changed_package_files_A090_to_A151": [
+      "src/quantbt/api/event_driven.py",
+      "src/quantbt/backends/_native_event_rust.py",
+      "src/quantbt/backends/native_event.py",
+      "src/quantbt/backends/native_strategy_ir.py",
+      "src/quantbt/backends/native_wfo_target.py",
+      "src/quantbt/core/event_contracts.py",
+      "src/quantbt/core/ohlcv_sequence_notice.py",
+      "src/quantbt/core/prepared_execution_v2.py",
+      "src/quantbt/endpoint.py",
+      "src/quantbt/engine_spi/native_event.py",
+      "src/quantbt/engines.py",
+      "src/quantbt/metrics/_financial_wfo_evidence.py",
+      "src/quantbt/mode5/event_producer.py",
+      "src/quantbt/planning/resolve.py",
+      "src/quantbt/preparation/native_event.py",
+      "src/quantbt/preparation/native_execution.py",
+      "src/quantbt/preparation/native_target_requests.py"
+    ],
+    "historical_runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+    "inputs": [
+      {
+        "bytes": 5253,
+        "path": "docs/upgrades/ri/convergence-exact-installed-partition-receipt.json",
+        "sha256": "ff0f9f92b85b92a46320bcb5833497e3fe6c377e563728cfd6ec7a5eb18b44a4"
+      },
+      {
+        "bytes": 185206,
+        "path": ".maturin/convergence-acceptance/attempt-106/admission.json",
+        "sha256": "8a153dd1b5ff5519217f406696d4d293540c8aeaa868957b47e989fe5469c0ac"
+      },
+      {
+        "bytes": 65224,
+        "path": ".maturin/convergence-acceptance/attempt-002/cleanup-receipt.json",
+        "sha256": "c95f8cd6b81bc91bb6ace32ced77f5003e871713ab0981a620b2bc90539976d1"
+      },
+      {
+        "bytes": 5356,
+        "path": "docs/upgrades/convergence-a152-retirement-delta.json",
+        "sha256": "7daf1ea538891f8d807a4416f724b381a15329079e3b1b033e0640dfa77e611b"
+      },
+      {
+        "bytes": 69089,
+        "path": "tests/v3_history_roster.json",
+        "sha256": "08ac71cd75aad4f026e623445cca063c5c5b34541bfab017af681c08e0f65e39"
+      }
+    ],
+    "retired_V3_roster_overlap": 0,
+    "review_scope": {
+      "current": "Four exact changed Endpoint/V5 and NativeTargetWfoRuntimeV2 routes passed on both A151 roles in A152.",
+      "historical": "295 use dedicated financial projection, native-stream and recorded V6 adapters. The other 202 reader tests use typed/cold reducer, APF/RI and projection fixtures. The RI tree review found no A151 timing-change call on those named routes. Retain historical execution provenance.",
+      "not_covered": "Original custody, signed actual producer records, or a fresh 501 test execution on A151. Runtime applicability is bounded by source and fixture links."
+    },
+    "same_rust_tree": true,
+    "same_test_source_modules": [
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/apf_q12114/test_attribution.py",
+        "registered_ids": 132,
+        "same_blob_at_both": "814bb50ba4d3f48d557482536419c87d0f486755"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/apf_q12114/test_execution_stages.py",
+        "registered_ids": 7,
+        "same_blob_at_both": "1b284c5829570575de7d606c81527dcc9aa26f05"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/apf_q12114/test_regime_dossier.py",
+        "registered_ids": 5,
+        "same_blob_at_both": "8383d55fd79f565a326d94e03bd46cb90c82791a"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/diagnostics/test_policy_migration.py",
+        "registered_ids": 8,
+        "same_blob_at_both": "6d0557bed4552a8202259bff2b5ab0df5b888647"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/diagnostics/test_quick_preflight.py",
+        "registered_ids": 25,
+        "same_blob_at_both": "04e5f7a5ec231ef5de61c3946e1cd93ca7b82c25"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/diagnostics/test_regime_mechanism.py",
+        "registered_ids": 13,
+        "same_blob_at_both": "4c94b6bfc2faa05a3aa5b82569f660882632c711"
+      },
+      {
+        "a152_installed_affected": 2,
+        "path": "tests/diagnostics/test_regime_native_evidence.py",
+        "registered_ids": 2,
+        "same_blob_at_both": "031ce57feab4922f0c9e357e211df3ccc4d49d89"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/diagnostics/test_regime_native_lifecycle_budget.py",
+        "registered_ids": 3,
+        "same_blob_at_both": "6b3528c3dc92d02e64bf062c0df594acab1f1f62"
+      },
+      {
+        "a152_installed_affected": 1,
+        "path": "tests/diagnostics/test_regime_native_panel.py",
+        "registered_ids": 1,
+        "same_blob_at_both": "56a1cec6da6cb6089ac81be29dc41aef406a4205"
+      },
+      {
+        "a152_installed_affected": 1,
+        "path": "tests/diagnostics/test_regime_native_transition.py",
+        "registered_ids": 2,
+        "same_blob_at_both": "a47a67aa5b221339f7948d10c5a853b2715f0ed9"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/diagnostics/test_regime_provider_vintages.py",
+        "registered_ids": 4,
+        "same_blob_at_both": "74a2c88be0b1c4bcc54959122a916ac3e77af8ac"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/meta_selection/test_ri_mode4_regime_gate.py",
+        "registered_ids": 4,
+        "same_blob_at_both": "bd4f638219581522773d035f3017558f093d04ba"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/q12116/test_async_action_completion.py",
+        "registered_ids": 96,
+        "same_blob_at_both": "6bc36bddb0462558c65542cb7f41449857bbad89"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/q12116/test_executed_position_outcomes.py",
+        "registered_ids": 24,
+        "same_blob_at_both": "c6b400736d8b80b581cabdc1c8d003945c6bf7b0"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/q12116/test_financial_action_funding.py",
+        "registered_ids": 48,
+        "same_blob_at_both": "9b03eec929316981a9b96b54be3828dd68860453"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/q12116/test_financial_order_outcome_projection.py",
+        "registered_ids": 110,
+        "same_blob_at_both": "880f71a4caa4d88871b8798f616cea8113d551bd"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/q12116/test_imported_cash_receipts.py",
+        "registered_ids": 11,
+        "same_blob_at_both": "7ee8ef2f1b14f0aa1c26703b532029315c8d521f"
+      },
+      {
+        "a152_installed_affected": 0,
+        "path": "tests/q12116/test_physical_action_durable_receipts.py",
+        "registered_ids": 6,
+        "same_blob_at_both": "cc3f379f46c1799437a5d161be545367fc88b3dd"
+      }
+    ]
+  },
+  "local_proof": {
+    "cleanup": {
+      "after": {
+        "bytes": 5533097984,
+        "inodes": 5477705
+      },
+      "before": {
+        "bytes": 5529862144,
+        "inodes": 5476849
+      },
+      "fixtures_retained": 517,
+      "host_processes": 191,
+      "observed_free_bytes_delta": 3235840,
+      "observed_free_inodes_delta": 856,
+      "removed": ".maturin/convergence-acceptance/attempt-171/scratch",
+      "retained_bytes": 1908736,
+      "source": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+      "status": "PASS"
+    },
+    "count": 130,
+    "identities_sha256": "e9c9a3c97808cfde0622bb89d817e10b5c03becc9c2770c5f2ede84fb2676427",
+    "metadata_only_authority_access": true,
+    "partition": "source checkout, authored archive fixture, isolated package namespace, zero native",
+    "run": {
+      "admitted_sha256": "a6403fe42cfb7dc60fa57f6218d6ac2c8faedfa49c87328f3aaa7bd22d6c85c2",
+      "after": {
+        "bytes": 5532557312,
+        "inodes": 5477534
+      },
+      "before": {
+        "bytes": 5535854592,
+        "inodes": 5478394
+      },
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-171/source.time",
+        "/usr/bin/timeout",
+        "--kill-after=2s",
+        "60s",
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-I",
+        "-B",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-171/runner.py",
+        "tests"
+      ],
+      "count": 130,
+      "elapsed_budget": 60,
+      "exit": 0,
+      "oracle_ids_equal": true,
+      "outputs": {
+        ".maturin/convergence-acceptance/attempt-171/source-origin.json": "9089afdef8f3477f9f2c9139e04ffec365e49042e8328166641194aa1dd6ed0f",
+        ".maturin/convergence-acceptance/attempt-171/source.log": "4cb139710410777eed3e85a62399d4670bb73f2dfb36c7eb167651224a711a29",
+        ".maturin/convergence-acceptance/attempt-171/source.time": "77c774edf344700023686e7ae9610c4742a147e8f7d425e64651007e5df28da1",
+        ".maturin/convergence-acceptance/attempt-171/source.xml": "93014fd0afa78040df7e08a2af28f698aafd2eac456795af4f3adff6724bce16"
+      },
+      "rss_kib": 89864,
+      "scratch_bytes": 3231744,
+      "source": "afc59e3d027d81ec77fd4d18fec962fd0a1c5e29",
+      "status": "PASS_SCOPED"
+    }
+  },
+  "schema": "quantbt.ri.convergence-a171-rerun-partition.v1",
+  "status": "PASS_SCOPED_SOURCE_AND_AFFECTED_INSTALLED_BINDINGS"
+}

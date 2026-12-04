@@ -1,0 +1,155 @@
+{
+  "admission": "docs/upgrades/q121-16-4/COLD_SUPPLEMENT_ADMISSION.md",
+  "all_qualification_attempts_seconds": 6.428007778828032,
+  "cleanup": {
+    "path": ".maturin/q121-16-4/attempt-001/cold-supplement-01/cleanup-01.json",
+    "scratch_remaining": false,
+    "sha256": "52acdbf44765a200784156ec189d7599b7c6ee6e57ccba5676be1bb8a74ba372",
+    "status": "PASS_HOST_CLEANUP_AND_CUSTODY"
+  },
+  "cleanup_seconds": 1.5669083059765399,
+  "command_receipts": [
+    {
+      "max_rss_kib": 35356,
+      "path": ".maturin/q121-16-4/attempt-001/cold-supplement-01/commands/saved-01/receipt.json",
+      "seconds": 0.19771599699743092,
+      "sha256": "ef4e814f90e34b0273d3f02ae7365d8e3bafb35e1ac1d2eedcd2aa5809b85c2e",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "max_rss_kib": 35492,
+      "path": ".maturin/q121-16-4/attempt-001/cold-supplement-01/commands/saved-02/receipt.json",
+      "seconds": 0.18398982204962522,
+      "sha256": "9ebef862d14474ff3aacf1786000d4388ef84af1dbab0c2f0edd4a41fe8e520f",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "max_rss_kib": 54016,
+      "path": ".maturin/q121-16-4/attempt-001/cold-supplement-01/commands/tests-01/receipt.json",
+      "seconds": 1.5294545179931447,
+      "sha256": "d8b95c1ea165fdcbd1fa3a319206fbab74ad70db31a4fc47d235ab550da3099d",
+      "status": "FAIL_RETAINED"
+    },
+    {
+      "max_rss_kib": 52140,
+      "path": ".maturin/q121-16-4/attempt-001/cold-supplement-01/commands/tests-02/receipt.json",
+      "seconds": 0.8579735580133274,
+      "sha256": "cd7000b7de9cf9fa93e9925601dd6c578c129b38cde06dc44ef77d3f9c268fe3",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "max_rss_kib": 52812,
+      "path": ".maturin/q121-16-4/attempt-001/cold-supplement-01/commands/tests-03/receipt.json",
+      "seconds": 1.2158303739270195,
+      "sha256": "0fb953887cf09623fe926e559f84b6ebb1f44150679df0c85f0438949bbe6954",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "max_rss_kib": 53120,
+      "path": ".maturin/q121-16-4/attempt-001/cold-supplement-01/commands/tests-04/receipt.json",
+      "seconds": 1.0820299339247867,
+      "sha256": "e377912af9c2ea595161f65459706c34b7b9cfc4107f5a0c4c1c420f25ac9546",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "max_rss_kib": 53316,
+      "path": ".maturin/q121-16-4/attempt-001/cold-supplement-01/commands/tests-05/receipt.json",
+      "seconds": 1.3610135759226978,
+      "sha256": "1cce057890f4d6dacf45cd5767158bd61dcd0b55a8609f540cfebd6f8d0f0952",
+      "status": "PASS_COLD_ONLY"
+    }
+  ],
+  "core_rust_accounting_default_tolerance_changes": false,
+  "evidence_root": ".maturin/q121-16-4/attempt-001/cold-supplement-01",
+  "existing_intent_counts": {
+    "long-campaign/native-session-intents": 9,
+    "native-session-intents": 16,
+    "stage1-native-bands-v2/native-session-intents": 8,
+    "stage1-native/native-session-intents": 2,
+    "stage2-native/native-session-intents": 8,
+    "stage3-native/native-session-intents": 5,
+    "stage3-shared-clock/native-session-intents": 2,
+    "stage3-shared-successor/native-session-intents": 3,
+    "traded-financing/native-session-intents": 4
+  },
+  "existing_intent_total": 57,
+  "final_execution_entry_sha256": "41137f8b4d56536f02187a2f45f13c85658357ebea0342c6f9590b735caf0b84",
+  "final_source_tests": {
+    "additional_passing_subtests_not_independent_cases": 34,
+    "class_counts": {
+      "tests.tools.test_campaign164_store": 26,
+      "tests.tools.test_cold164_archives": 26,
+      "tests.tools.test_cold164_oracles": 42,
+      "tests.tools.test_cold164_packets": 23,
+      "tests.tools.test_cold164_trace.ColdTriangleTraceTests": 19
+    },
+    "errors": 0,
+    "failed": 0,
+    "junit": ".maturin/q121-16-4/attempt-001/cold-supplement-01/commands/tests-05/junit.xml",
+    "junit_sha256": "d940893dc9819c4ba706d4e34f2b711b6a6bdbff57a329ed357df18d01fdb075",
+    "skipped": 0,
+    "tests": 136
+  },
+  "maximum_child_rss_kib": 54016,
+  "new_native_financial_accounts": 0,
+  "new_optimizer_model_fit_build_restore_http": 0,
+  "new_whole_card_passes": 0,
+  "phase": "Q121-16.4_OPEN_NOT_FULL_GUIDE_PASS",
+  "remaining_authority": {
+    "d01_d02": "PENDING_OWNER_SCOPE_DECISION",
+    "later_phase_ci_release": "NOT_ACTIVATED",
+    "native_and_u09": "SEPARATE_APPROVAL_REQUIRED",
+    "u08_checkpoint": "PROPOSED_NOT_APPROVED_NOT_EXECUTED",
+    "u08_positive_chain": "NOT_RUN",
+    "u11": "DEPENDENCY_Q121_16_8"
+  },
+  "report": "docs/upgrades/q121-16-4/COLD_SUPPLEMENT_REPORT.md",
+  "schema": "quantbt.q121164.cold_supplement_result.v1",
+  "status": "COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED",
+  "u08": [
+    {
+      "blockers": [
+        "CHECKPOINT_CONVENTION_NOT_APPROVED",
+        "DUPLICATE_MARK_TIMES_REQUIRE_REVIEWED_PROJECTION"
+      ],
+      "canonical_returns": null,
+      "distinct_sampled_times": 11,
+      "event_tape_sha256": "8d102d4f3df0ddfb71ce4177c3827ffb915f565913a6f1cf041e3834a8b8fa74",
+      "invalid_indices": [
+        27
+      ],
+      "native_wheel_sha256": "0554d6dedfcd4238155fb5ffe5103e792b3b9c816947b08561bf95ed4bbc244c",
+      "remaining_obligations": [
+        "account0/instrument0: open lots=599",
+        "account0/instrument1: open lots=-199"
+      ],
+      "run_id": "calendar_spread-adverse-family",
+      "snapshots": 55
+    },
+    {
+      "blockers": [
+        "CHECKPOINT_CONVENTION_NOT_APPROVED",
+        "DUPLICATE_MARK_TIMES_REQUIRE_REVIEWED_PROJECTION"
+      ],
+      "canonical_returns": null,
+      "distinct_sampled_times": 181,
+      "event_tape_sha256": "f725b06ea2cb2393b6e0a65c44b78c14ec30bee255e67df5d5dae18b25c6bd4b",
+      "invalid_indices": [],
+      "native_wheel_sha256": "7b0fc622079364bc9523fb3801eb3fa1d1352c1343afa817bc4c363ac7c1f19c",
+      "remaining_obligations": [
+        "account0/currency0: debt=50000000000,interest=48230594,claim=0,payable=0,locked=1500000000000,cash=349749623515"
+      ],
+      "run_id": "portfolio-adverse-generic",
+      "snapshots": 406
+    }
+  ],
+  "u10": {
+    "corrupt_delta": 1980001,
+    "corruption_field": "fill_delta_lots",
+    "corruption_time": 15,
+    "expected_delta": 1980000,
+    "full_trace_status": "NOT_QUALIFIED",
+    "scope": "TRIANGLE_NONZERO_REPORT_PROJECTION_V1_NOT_FULL_TRACE",
+    "status": "MATCH_LIMITED_PROJECTION"
+  }
+}

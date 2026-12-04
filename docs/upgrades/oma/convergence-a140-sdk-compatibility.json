@@ -1,0 +1,199 @@
+{
+  "status": "PASS_SCOPED_A090_OMA_SDK_02_14_LEGACY_ROUTES_BOTH_ROLES",
+  "checkout": "d48424ce93a90c8a26121018a27a8d5b76faf09b",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-140/entry.json",
+    "sha256": "11b4c99b1dd09a1f32565051b5f581d15b67eb694daf1bbaa0870d9cbe4b94d0",
+    "bytes": 113471
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-140/run/execution-receipt.json",
+    "sha256": "50c05ceb1abbbd4fd13f6c599dda712738894df829c3b0130dc6e6695c805e08",
+    "bytes": 4217
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-140/run/cleanup-receipt.json",
+    "sha256": "9c9035ae146cfcdbbbbc6ca9504d3f0b08463642cf8a32740afd2ea9c6a23cfc",
+    "bytes": 455
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 1368064,
+    "actual_free_inodes_delta": 51,
+    "execution_status": "PASS_SCOPED_A090_OMA_SDK_02_14_LEGACY_ROUTES_BOTH_ROLES",
+    "global_retained_bytes": 549883904,
+    "processes_reviewed": 172,
+    "protected_hash_count": 610,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-140/scratch",
+    "retained_bytes": 540672,
+    "status": "PASS_CUSTODY"
+  },
+  "workers": 1,
+  "elapsed_seconds": 23.196811186149716,
+  "peak_observed_tree_rss_bytes": 308248576,
+  "command_terminals": {
+    "direct": {
+      "path": ".maturin/convergence-acceptance/attempt-140/run/commands/direct/receipt.json",
+      "sha256": "95db8a61a94019992138be883a179175c08d1fa4cd60a1da0e739abd077ffeb7",
+      "bytes": 500
+    },
+    "rebuilt": {
+      "path": ".maturin/convergence-acceptance/attempt-140/run/commands/rebuilt/receipt.json",
+      "sha256": "f1150c447ed6ce7a49a8b7d902a497e99778666c6b6346af50ab6a4872a41bbe",
+      "bytes": 501
+    }
+  },
+  "schema": "quantbt.convergence.oma-a140-sdk-compatibility.v1",
+  "roles": {
+    "direct": {
+      "witnesses": {
+        "sdk": {
+          "path": ".maturin/convergence-acceptance/attempt-140/run/sdk-direct.json",
+          "sha256": "7023a6eda5154c5d30551f746ecde0561b679c29bd82c0808f6274640e0d785b",
+          "bytes": 163348
+        },
+        "controls": {
+          "path": ".maturin/convergence-acceptance/attempt-140/run/controls-direct.json",
+          "sha256": "2a775d51ee94e0a6096dc259869af1cb9f5bc282633dc60ac37978cee646b4c3",
+          "bytes": 6227
+        }
+      },
+      "counts": {
+        "method_signatures": 50,
+        "exports": 571,
+        "public_imports": 9,
+        "legacy_backtests": 16
+      },
+      "terminal_equity": {
+        "pct_equity-defaults": 100000.0,
+        "pct_equity-funded": 109967.0002,
+        "signal_notional-defaults": 100000.0,
+        "signal_notional-funded": 100199.56
+      },
+      "controls": {
+        "early_minute": "BAR_KNOWN_BEFORE_CLOSE",
+        "early_parent": "BAR_KNOWN_BEFORE_CLOSE",
+        "trace_difference": {
+          "bar": 0,
+          "event_kind": "ACCOUNT_SNAPSHOT",
+          "field": "equity_after",
+          "left": 998.3885749127993,
+          "passed": false,
+          "phase": "SNAPSHOT",
+          "right": 999.3885749127993,
+          "row": 0
+        },
+        "trace_equal": {
+          "fingerprint": "4924d0845ea0dff7f67954f5bc7f1a4b9f529ecf109b5f0fd8d50a1612faead8",
+          "passed": true,
+          "row_count": 38
+        },
+        "trace_length": {
+          "field": "row_count",
+          "left": 38,
+          "passed": false,
+          "right": 37,
+          "row": 37
+        }
+      }
+    },
+    "rebuilt": {
+      "witnesses": {
+        "sdk": {
+          "path": ".maturin/convergence-acceptance/attempt-140/run/sdk-rebuilt.json",
+          "sha256": "6baf8f64933e296dede9656471adeb9fbfc404a9e2d86061ba532e1166062b97",
+          "bytes": 163349
+        },
+        "controls": {
+          "path": ".maturin/convergence-acceptance/attempt-140/run/controls-rebuilt.json",
+          "sha256": "4a649b49b8adf5b2a29dca793addf490c607083c604072389470403e802dd718",
+          "bytes": 6228
+        }
+      },
+      "counts": {
+        "method_signatures": 50,
+        "exports": 571,
+        "public_imports": 9,
+        "legacy_backtests": 16
+      },
+      "terminal_equity": {
+        "pct_equity-defaults": 100000.0,
+        "pct_equity-funded": 109967.0002,
+        "signal_notional-defaults": 100000.0,
+        "signal_notional-funded": 100199.56
+      },
+      "controls": {
+        "early_minute": "BAR_KNOWN_BEFORE_CLOSE",
+        "early_parent": "BAR_KNOWN_BEFORE_CLOSE",
+        "trace_difference": {
+          "bar": 0,
+          "event_kind": "ACCOUNT_SNAPSHOT",
+          "field": "equity_after",
+          "left": 998.3885749127993,
+          "passed": false,
+          "phase": "SNAPSHOT",
+          "right": 999.3885749127993,
+          "row": 0
+        },
+        "trace_equal": {
+          "fingerprint": "4924d0845ea0dff7f67954f5bc7f1a4b9f529ecf109b5f0fd8d50a1612faead8",
+          "passed": true,
+          "row_count": 38
+        },
+        "trace_length": {
+          "field": "row_count",
+          "left": 38,
+          "passed": false,
+          "right": 37,
+          "row": 37
+        }
+      }
+    }
+  },
+  "pinned_a058_runtime": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+  "changed_imports": {
+    "direct": {
+      "quantbt/contracts/bundle.py": {
+        "a058": "ae3ea68d7dc9b222c2f11326f74ed8e5c9b43f479527761fa5e615cba5dbf73a",
+        "a090": "8e7782df153a3c88706c6376b07f08e37adbb603513565c36f1ab219d515160f"
+      },
+      "quantbt/core/execution_trace.py": {
+        "a058": "deb5171c3e584a44d82df697a3e6eaaa01513a06c111f5aae8a84f2023696537",
+        "a090": "d2000a2c617f514e39c0889ed9bc4c97c43fd1a4c2f6af1b98bf1254b6a5888e"
+      }
+    },
+    "rebuilt": {
+      "quantbt/contracts/bundle.py": {
+        "a058": "ae3ea68d7dc9b222c2f11326f74ed8e5c9b43f479527761fa5e615cba5dbf73a",
+        "a090": "8e7782df153a3c88706c6376b07f08e37adbb603513565c36f1ab219d515160f"
+      },
+      "quantbt/core/execution_trace.py": {
+        "a058": "deb5171c3e584a44d82df697a3e6eaaa01513a06c111f5aae8a84f2023696537",
+        "a090": "d2000a2c617f514e39c0889ed9bc4c97c43fd1a4c2f6af1b98bf1254b6a5888e"
+      }
+    }
+  },
+  "retained_preflight": {
+    "path": ".maturin/convergence-acceptance/attempt-140/pre-freeze-drift.log",
+    "sha256": "462270d8107107c5bd83b6e23259fc42639f44637a4fba57dc5ba965a162d800",
+    "bytes": 507
+  },
+  "scope": {
+    "requirements": [
+      "OMA:SDK-02",
+      "OMA:SDK-14"
+    ],
+    "legacy_calls": 32,
+    "a090_native_accounts": 0,
+    "minute_preparations": 0,
+    "native_interface_imports": 2,
+    "qualification": "exact named Python legacy SDK defaults, forms and reports; live offline ABI descriptor",
+    "remaining": [
+      "SDK-14 final change and migration review on accepted release tuple",
+      "provider BAR1M and shared A134 resolution",
+      "partner owner and release review"
+    ]
+  }
+}

@@ -7,6 +7,29 @@
 - After each coherent change is implemented and verified, create a commit immediately.
 - Preserve unrelated dirty changes; do not revert or include them without explicit user approval.
 
+## Parallel Upgrades And Phase Review
+
+- When upgrades run in parallel, check Git and the handoff of each relevant
+  branch before editing a shared area, syncing the base, or committing. Check
+  overlapping files, symbols, and contracts even when the changes live in
+  different files. Record the checkpoint and overlap in the plan or phase
+  report, agree on who owns the change and the integration order, and rerun
+  affected tests on the synchronized base. Continue independent work within
+  its approved scope. Use the [Q121, RI and OMA handoff](upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+  for the three-worktree check and conflict resolution procedure.
+- If a detailed guide differs from the codebase, document the actual source
+  and behavior, explain the mismatch, and propose a binding or adaptation that
+  meets the guide's objective. Reuse an equivalent existing contract when
+  verified. Bring changes to approved scope, semantics, defaults, or acceptance
+  criteria to the owner before implementing them.
+- At each phase review, state whether the phase is complete against its
+  approved exit gates and cite actual verification. List remaining technical
+  debt and evidence or coverage gaps, or explicitly record when none were
+  found. Give each open item's impact, owner, and disposition. State what
+  decisions or approvals are needed for the current phase and whether the
+  next phase is ready and being submitted for approval. Start the next phase
+  only with explicit owner approval for that phase.
+
 ## Build And Test Cleanup
 
 - Every build/test phase must include a disk budget and an explicit cleanup
@@ -22,6 +45,21 @@
 - Verify preserved artifact/log hashes and source state after cleanup. Report
   actual free-space changes; hard-linked directory sizes are not reclaimable
   bytes. Cleaned consumer environments require fresh installation before rerun.
+
+## Event Execution Clocks
+
+- For new next-open event simulations, use `QuantBTEndpoint.event_driven_chronological`
+  with `ChronologicalOHLCV1`, verified UTC opening clocks and an explicit
+  `OHLC` or `OLHC` modeled path. New V3 execution, aliases, and code 3 fail
+  with `EVENT_V3_RETIRED`. Use archived V3 identifiers only for retained
+  receipts or explicit tape migration. Select V2 only when next-close
+  economics are intended. See [OHLCV execution](docs/ohlcv_execution.md).
+- For strategies that make decisions on a higher timeframe and depend on limit
+  touches, supported TP/SL protection, or order revisions, recommend explicit
+  BAR1M on the qualified Rust native-currency strategy route when complete
+  minute data is available. Keep the parent signal and execution-minute sources
+  separate. Label the modeled path and use registered OHLC and OLHC scenarios
+  when their order could change the result. See [BAR1M route selection](docs/ohlcv_execution.md#when-to-use-bar1m).
 
 ## Shared Architecture And Future WFO Methodology
 

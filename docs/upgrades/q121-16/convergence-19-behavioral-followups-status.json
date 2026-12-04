@@ -1,0 +1,556 @@
+{
+  "schema": "quantbt.convergence.q121-explicit-behavioral-followups-status.v1",
+  "status": "ALL_19_BEHAVIORAL_FOLLOWUPS_RECONCILED_WITH_SCOPED_AND_OPEN_VERDICTS",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "indexes": {
+    "original": {
+      "path": "docs/upgrades/q121-16/current_acceptance_integration.json",
+      "sha256": "78db89d5dae60446d09464c156d41fb1bba499dea032ae2962bd5199119740a8",
+      "bytes": 2914723
+    },
+    "A097": {
+      "path": "docs/upgrades/q121-16/convergence_current_field_join.json",
+      "sha256": "34c4857cd9c1e0c551476d98c82fbbd29ac4bc01c65b8a273c548fc97870642d",
+      "bytes": 213492
+    },
+    "A090": {
+      "path": "docs/upgrades/convergence-declared-terminal-finalization-receipt.json",
+      "sha256": "e67023ba1c953f76b9273d5b0efdc36e782faa729d26936890646be0ac9885f1",
+      "bytes": 12225
+    },
+    "A107_A114_exact": {
+      "path": "docs/upgrades/q121-16/convergence-r121-behavioral-field-successor.json",
+      "sha256": "1aeda9f97e41421860155fedc07484b2227046023d2f8f7e6e808a74ad2f2cab",
+      "bytes": 5385
+    },
+    "A112": {
+      "path": "docs/upgrades/q121-16/convergence-carry-and-apf-finite-clauses-receipt.json",
+      "sha256": "70b653e3468556a8a37dfbfc4adf11bc2e1d101b3f8ee9b9708e6d0a056aa81a",
+      "bytes": 10509
+    },
+    "A116": {
+      "path": "docs/upgrades/q121-16/convergence-w04-w03-p3-a116-receipt.json",
+      "sha256": "c75a200f49a737a3d2908358152482f041280f98f1edeb251952a1bcc00891f2",
+      "bytes": 2810
+    },
+    "A049": {
+      "path": ".maturin/convergence-acceptance/attempt-049/terminal-index.json",
+      "sha256": "2a91b69a5c043e155c9e53d7afe7e80dc3fafa7b2c3f7a97c84d06ec1ec430d7",
+      "bytes": 2477
+    },
+    "A030": {
+      "path": ".maturin/convergence-acceptance/attempt-030/terminal-index.json",
+      "sha256": "a89e32e2b2e6d4908605f879ffc0c423fcb33efc80acf710baa2586ff788ba8f",
+      "bytes": 4201
+    },
+    "A106_supplement": {
+      "path": "docs/upgrades/q121-16/convergence-a12121-supplied-attribution-receipt.json",
+      "sha256": "cc42eca6f0ecf8080512381a5459def77f94aa842d7c7aade455e458136ec79d",
+      "bytes": 6099
+    },
+    "historical_env_overlap": {
+      "path": "docs/upgrades/q121-16/behavioral_witness_result.json",
+      "sha256": "007d9cca476ae0079f04c3becc822948e223711027a9cf787b78f9f97850b4e2",
+      "bytes": 7159
+    },
+    "historical_claim_fee": {
+      "path": "docs/upgrades/q121-16/claim_next_leg_result.json",
+      "sha256": "c030c2f2206e7c00c4f56e0b901bc251115228ac4fae4d0ed8b45284c9158f64",
+      "bytes": 2842
+    },
+    "historical_inverse_risk": {
+      "path": "docs/upgrades/q121-16/risk_leg_composition_result.json",
+      "sha256": "0b05731174426ef7906fda7cdc472acc2791d68131c69ba16979bd3820378bae",
+      "bytes": 2944
+    },
+    "historical_weights": {
+      "path": "docs/upgrades/q121-16/apf_endpoint_weights_result.json",
+      "sha256": "7870909a9d467e16262bb091f87936a9466ebe6e594e0984f4a6e8c803b01b3b",
+      "bytes": 27078
+    },
+    "owner_join": {
+      "path": "docs/upgrades/convergence-owner-evidence-join.json",
+      "sha256": "a9500131edc30441862abcf8cc9391fb83c6af5d4f4e4cf4a6a5864a11d87bfb",
+      "bytes": 488656
+    },
+    "schedule": {
+      "path": "src/quantbt/walkforward.py",
+      "sha256": "d3122779d5040ab4271ac748f9c14f4dd417f0d593b93fedba18baf072c3711e",
+      "bytes": 270308
+    }
+  },
+  "status_counts": {
+    "EXACT_CURRENT_SCOPED": 6,
+    "HISTORICAL_SCOPE_PENDING_CURRENT": 7,
+    "PARTIAL_CURRENT": 4,
+    "GUARDED_UNSUPPORTED_SCOPE": 1,
+    "EXACT_REUSED_CORE_SCOPED": 1
+  },
+  "followups": [
+    {
+      "id": "Q121:I72-02",
+      "pointer": "/rows/81/fields/0",
+      "status": "EXACT_CURRENT_SCOPED",
+      "evidence_id": "A112",
+      "scope": "Six flow-timing cases preserve return and dependence; real capital path differs.",
+      "remaining": null,
+      "original_followup_pointer": "/explicit_behavioral_followups/items/0",
+      "whole_requirement_pass": false,
+      "local_roles": {
+        "direct": {
+          "junit": {
+            "bytes": 4360,
+            "path": ".maturin/convergence-acceptance/attempt-112/run/direct.xml",
+            "sha256": "d4f4c72304a1647ec28cfbe31c30e947dfd66f1553859dfd6887d65dfe09711c"
+          },
+          "ids": [
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-0]",
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-16]",
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-32]",
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-0]",
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-16]",
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-32]"
+          ]
+        },
+        "rebuilt": {
+          "junit": {
+            "bytes": 4360,
+            "path": ".maturin/convergence-acceptance/attempt-112/run/rebuilt.xml",
+            "sha256": "0f7adc87347bd20fb6d80d6a2abef1b568f384e47c71403a9ca938a66fa38265"
+          },
+          "ids": [
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-0]",
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-16]",
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-32]",
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-0]",
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-16]",
+            "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-32]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q121:API-29",
+      "pointer": "/rows/130/fields/0",
+      "status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+      "evidence_id": "historical_env_overlap",
+      "scope": "Historical explicit environment segments and refusal to stitch.",
+      "remaining": "Bind the four-stage public qualifier to the final route, including automatic discovery if claimed.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/1",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:R121-07",
+      "pointer": "/rows/196/fields/2",
+      "status": "EXACT_CURRENT_SCOPED",
+      "evidence_id": "A107_A114_exact",
+      "scope": "Liquidated reset then tiny result equals fresh for both fixed ingress paths.",
+      "remaining": "Additional RNG, eligibility and funding/cashflow cursor coverage stays open.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/2",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:HDA-03",
+      "pointer": "/rows/232/fields/0",
+      "status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+      "evidence_id": "historical_claim_fee",
+      "scope": "Historical locked/spendable claim and payout controls.",
+      "remaining": "Bind the compound native payout and custody effect to A090.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/3",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:HDA-05",
+      "pointer": "/rows/234/fields/0",
+      "status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+      "evidence_id": "historical_inverse_risk",
+      "scope": "Historical inverse-wallet pre/post settlement revaluation controls.",
+      "remaining": "Bind the compound delta and native output to A090.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/4",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:HDA-06",
+      "pointer": "/rows/235/fields/0",
+      "status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+      "evidence_id": "historical_inverse_risk",
+      "scope": "Historical finite domain, one-sided kink and policy-frozen bump controls.",
+      "remaining": "Bind the compound and caught negatives to the correct current public route.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/5",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:LEG-09",
+      "pointer": "/rows/254/fields/0",
+      "status": "PARTIAL_CURRENT",
+      "evidence_id": "A116",
+      "scope": "Public no-instant-cross-venue-prefund witness. Earlier A002 isolated reject with surviving fill is scoped to prior ELF.",
+      "remaining": "Rerun or qualify the exact same-position partition reject/other fill compound on A090.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/6",
+      "whole_requirement_pass": false,
+      "local_roles": {
+        "direct": {
+          "archive_member": "run/direct/junit.xml",
+          "raw_sha256": "a85ca38fa722a91357ecb2bebdb9960b3cdfc7765d95407540bbb97793959912",
+          "ids": [
+            "tests.families_q12112.test_triangle_venues::test_primary_fill_cannot_prefund_the_other_venue_instantly"
+          ]
+        },
+        "rebuilt": {
+          "archive_member": "run/rebuilt/junit.xml",
+          "raw_sha256": "d005d9944415d448f3d34db222e1a39138e7e61da938760e1c57dcecee1d8946",
+          "ids": [
+            "tests.families_q12112.test_triangle_venues::test_primary_fill_cannot_prefund_the_other_venue_instantly"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q121:ACC-04",
+      "pointer": "/rows/301/fields/0",
+      "status": "EXACT_CURRENT_SCOPED",
+      "evidence_id": "A112",
+      "scope": "Eight sparse 120-day native posting, rounding and rate/repayment cases.",
+      "remaining": "Claim scoped to registered data and retention.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/7",
+      "whole_requirement_pass": false,
+      "local_roles": {
+        "direct": {
+          "junit": {
+            "bytes": 4360,
+            "path": ".maturin/convergence-acceptance/attempt-112/run/direct.xml",
+            "sha256": "d4f4c72304a1647ec28cfbe31c30e947dfd66f1553859dfd6887d65dfe09711c"
+          },
+          "ids": [
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[audit-False]",
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[audit-True]",
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[compact-False]",
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[compact-True]",
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[score-False]",
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[score-True]",
+            "tests.carry_q12105.test_native_carry::test_rate_change_and_partial_payments_preserve_expense_once",
+            "tests.carry_q12105.test_native_carry::test_round_each_event_not_aggregate_interest_and_no_hidden_terminal_payment"
+          ]
+        },
+        "rebuilt": {
+          "junit": {
+            "bytes": 4360,
+            "path": ".maturin/convergence-acceptance/attempt-112/run/rebuilt.xml",
+            "sha256": "0f7adc87347bd20fb6d80d6a2abef1b568f384e47c71403a9ca938a66fa38265"
+          },
+          "ids": [
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[audit-False]",
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[audit-True]",
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[compact-False]",
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[compact-True]",
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[score-False]",
+            "tests.carry_q12105.test_native_carry::test_120_day_native_postings_match_independent_decimal_quantum_oracle[score-True]",
+            "tests.carry_q12105.test_native_carry::test_rate_change_and_partial_payments_preserve_expense_once",
+            "tests.carry_q12105.test_native_carry::test_round_each_event_not_aggregate_interest_and_no_hidden_terminal_payment"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q121:R121-05",
+      "pointer": "/rows/194/fields/2",
+      "status": "EXACT_CURRENT_SCOPED",
+      "evidence_id": "A107_A114_exact",
+      "scope": "Compound callback keeps business reject semantics, committed prefix and original exception.",
+      "remaining": "Broader public endpoint coverage stays open.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/8",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:API-21",
+      "pointer": "/rows/122/fields/0",
+      "status": "EXACT_CURRENT_SCOPED",
+      "evidence_id": "A112",
+      "scope": "Eleven tests for inception, not-listed, listing gap, missing, stale and unvalued.",
+      "remaining": null,
+      "original_followup_pointer": "/explicit_behavioral_followups/items/9",
+      "whole_requirement_pass": false,
+      "local_roles": {
+        "direct": {
+          "junit": {
+            "bytes": 4360,
+            "path": ".maturin/convergence-acceptance/attempt-112/run/direct.xml",
+            "sha256": "d4f4c72304a1647ec28cfbe31c30e947dfd66f1553859dfd6887d65dfe09711c"
+          },
+          "ids": [
+            "tests.apf_q12114.test_literal_eligibility::test_explicit_listing_segment_does_not_stitch_prelisting_gap",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-0]",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-2]",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-4]",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-0]",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-2]",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-4]",
+            "tests.apf_q12114.test_literal_eligibility::test_unknown_listing_state_still_fails_before_normalization",
+            "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[MISSING]",
+            "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[STALE]",
+            "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[UNVALUED]"
+          ]
+        },
+        "rebuilt": {
+          "junit": {
+            "bytes": 4360,
+            "path": ".maturin/convergence-acceptance/attempt-112/run/rebuilt.xml",
+            "sha256": "0f7adc87347bd20fb6d80d6a2abef1b568f384e47c71403a9ca938a66fa38265"
+          },
+          "ids": [
+            "tests.apf_q12114.test_literal_eligibility::test_explicit_listing_segment_does_not_stitch_prelisting_gap",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-0]",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-2]",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-4]",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-0]",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-2]",
+            "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-4]",
+            "tests.apf_q12114.test_literal_eligibility::test_unknown_listing_state_still_fails_before_normalization",
+            "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[MISSING]",
+            "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[STALE]",
+            "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[UNVALUED]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q121:A121-08",
+      "pointer": "/rows/213/fields/2",
+      "status": "EXACT_CURRENT_SCOPED",
+      "evidence_id": "A112",
+      "scope": "One realized APF dependence/outage fixture; API-21 supplies separate eligibility controls.",
+      "remaining": "Scope is the declared common-clock fixture.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/10",
+      "whole_requirement_pass": false,
+      "local_roles": {
+        "direct": {
+          "junit": {
+            "bytes": 4360,
+            "path": ".maturin/convergence-acceptance/attempt-112/run/direct.xml",
+            "sha256": "d4f4c72304a1647ec28cfbe31c30e947dfd66f1553859dfd6887d65dfe09711c"
+          },
+          "ids": [
+            "tests.apf_q12114.test_composed_identity_risk::test_a121_08_delayed_stale_missing_clone_keeps_common_clock_dependence"
+          ]
+        },
+        "rebuilt": {
+          "junit": {
+            "bytes": 4360,
+            "path": ".maturin/convergence-acceptance/attempt-112/run/rebuilt.xml",
+            "sha256": "0f7adc87347bd20fb6d80d6a2abef1b568f384e47c71403a9ca938a66fa38265"
+          },
+          "ids": [
+            "tests.apf_q12114.test_composed_identity_risk::test_a121_08_delayed_stale_missing_clone_keeps_common_clock_dependence"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q121:A121-12",
+      "pointer": "/rows/217/fields/2",
+      "status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+      "evidence_id": "historical_env_overlap",
+      "scope": "Historical two windows, 32 common observations, four blocks, one lineage.",
+      "remaining": "Join explicit support and overlaps on the authenticated final route.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/11",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:A121-17",
+      "pointer": "/rows/222/fields/2",
+      "status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+      "evidence_id": "historical_weights",
+      "scope": "Historical post-outcome weight revision yields EXPLORATORY with same materiality.",
+      "remaining": "Run exact final APF public path; APF dependency bytes changed.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/12",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:A121-21",
+      "pointer": "/rows/226/fields/2",
+      "status": "PARTIAL_CURRENT",
+      "evidence_id": "A106_supplement",
+      "scope": "Eight per-role observations validate supplied allocation, totals and unallocated remainder.",
+      "remaining": "Authority for actual shared fee/netting/collateral residual remains with ledger owner.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/13",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:CAU-11",
+      "pointer": "/rows/280/fields/0",
+      "status": "GUARDED_UNSUPPORTED_SCOPE",
+      "evidence_id": "schedule",
+      "scope": "Current schedule guard limits supported modes.",
+      "remaining": "Dynamic refit and namespace/market clock proof remain owner-gated.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/14",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:LEG-05",
+      "pointer": "/rows/250/fields/0",
+      "status": "PARTIAL_CURRENT",
+      "evidence_id": "A116",
+      "scope": "Three retention cases preserve 49.5A and 288.06C for 300C partial budget.",
+      "remaining": "Lifecycle/sweep flags have distinct public evidence. Any unwind claim needs separately executed evidence.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/15",
+      "whole_requirement_pass": false,
+      "local_roles": {
+        "direct": {
+          "archive_member": "run/direct/junit.xml",
+          "raw_sha256": "a85ca38fa722a91357ecb2bebdb9960b3cdfc7765d95407540bbb97793959912",
+          "ids": [
+            "tests.families_q12112.test_triangle_venues::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-audit]",
+            "tests.families_q12112.test_triangle_venues::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-compact]",
+            "tests.families_q12112.test_triangle_venues::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-score]"
+          ]
+        },
+        "rebuilt": {
+          "archive_member": "run/rebuilt/junit.xml",
+          "raw_sha256": "d005d9944415d448f3d34db222e1a39138e7e61da938760e1c57dcecee1d8946",
+          "ids": [
+            "tests.families_q12112.test_triangle_venues::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-audit]",
+            "tests.families_q12112.test_triangle_venues::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-compact]",
+            "tests.families_q12112.test_triangle_venues::test_triangle_net_output_reuses_common_owner_through_arbitrage[True-score]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q121:LEG-06",
+      "pointer": "/rows/251/fields/0",
+      "status": "PARTIAL_CURRENT",
+      "evidence_id": "A116",
+      "scope": "Fee-currency, four-currency dust and independent quote oracle applied to registered cases.",
+      "remaining": "Next-leg sizing/minimum/zero-rounded and spendable vs allocated compound remains.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/16",
+      "whole_requirement_pass": false,
+      "local_roles": {
+        "direct": {
+          "archive_member": "run/direct/junit.xml",
+          "raw_sha256": "a85ca38fa722a91357ecb2bebdb9960b3cdfc7765d95407540bbb97793959912",
+          "ids": [
+            "tests.families_q12112.test_triangle_venues::test_four_currency_cycle_posts_four_actual_net_outputs_with_rounding_dust",
+            "tests.families_q12112.test_triangle_venues::test_independent_fraction_reference_preserves_fees_and_first_divergence",
+            "tests.families_q12112.test_triangle_venues::test_input_output_and_third_asset_fees_use_physical_currency[0-base_quantity-110-0-200]",
+            "tests.families_q12112.test_triangle_venues::test_input_output_and_third_asset_fees_use_physical_currency[1-quote_notional-100-0-180]",
+            "tests.families_q12112.test_triangle_venues::test_input_output_and_third_asset_fees_use_physical_currency[2-native_per_lot-100-10-200]"
+          ]
+        },
+        "rebuilt": {
+          "archive_member": "run/rebuilt/junit.xml",
+          "raw_sha256": "d005d9944415d448f3d34db222e1a39138e7e61da938760e1c57dcecee1d8946",
+          "ids": [
+            "tests.families_q12112.test_triangle_venues::test_four_currency_cycle_posts_four_actual_net_outputs_with_rounding_dust",
+            "tests.families_q12112.test_triangle_venues::test_independent_fraction_reference_preserves_fees_and_first_divergence",
+            "tests.families_q12112.test_triangle_venues::test_input_output_and_third_asset_fees_use_physical_currency[0-base_quantity-110-0-200]",
+            "tests.families_q12112.test_triangle_venues::test_input_output_and_third_asset_fees_use_physical_currency[1-quote_notional-100-0-180]",
+            "tests.families_q12112.test_triangle_venues::test_input_output_and_third_asset_fees_use_physical_currency[2-native_per_lot-100-10-200]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q121:API-06",
+      "pointer": "/rows/107/fields/0",
+      "status": "EXACT_REUSED_CORE_SCOPED",
+      "evidence_id": "A049",
+      "scope": "Two sealed table members plus four negatives. Exact A090 core bytes and zero native imports.",
+      "remaining": "Multi-chunk live scope only when explicitly claimed and witnessed.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/17",
+      "whole_requirement_pass": false
+    },
+    {
+      "id": "Q121:API-14",
+      "pointer": "/rows/115/fields/0",
+      "status": "HISTORICAL_SCOPE_PENDING_CURRENT",
+      "evidence_id": "A030",
+      "scope": "Historical actual constant/null API, result and display with 64 observations. Source delta limited to three named modules.",
+      "remaining": "Exact A090 installed public retest if closing final route scope. Historical run has a different core hash.",
+      "original_followup_pointer": "/explicit_behavioral_followups/items/18",
+      "whole_requirement_pass": false
+    }
+  ],
+  "historical_terminal_inputs": {
+    "historical_env_overlap": {
+      "required_final_validation": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/behavior-witness-01/closure/final-validation.json",
+        "sha256": "149f2393e9b863a2292f746dafb5ca9ca54cf89ada558a54c9c71864a24e304f",
+        "bytes": 477
+      },
+      "required_terminal_receipt": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/behavior-witness-01/closure/custody.json",
+        "sha256": "b1fd0e069a63896c1358e17417ef35e3e6dbc6f017a411bc38fe4d92f5121974",
+        "bytes": 612
+      }
+    },
+    "historical_claim_fee": {
+      "required_cold_receipt": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/claim-next-leg-01/closure/final-cold-result.json",
+        "sha256": "91e1916612200e17a4ad7faffee7eb6a397120162d861e761234c0c75dc4f102",
+        "bytes": 302
+      },
+      "required_final_validation": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/claim-next-leg-01/closure/final-validation.json",
+        "sha256": "41ae9dd7e917587cf59021abee40aca2291be21122d0333dec23b3503858da36",
+        "bytes": 470
+      },
+      "required_terminal_receipt": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/claim-next-leg-01/closure/custody.json",
+        "sha256": "8c7cb8e072b88d70cdfc011e28e1c3c26e6eb4d8074c3c55133db4ab79819306",
+        "bytes": 630
+      }
+    },
+    "historical_inverse_risk": {
+      "required_cold_receipt": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/risk-leg-composition-01/closure/final-cold-result.json",
+        "sha256": "a81b6535a301ea18ee4b6070a53fb9b87ae7f4d612b20094e3c6d8988a71fe62",
+        "bytes": 315
+      },
+      "required_final_validation": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/risk-leg-composition-01/closure/final-validation.json",
+        "sha256": "61a6478442f7db9ae6d83d04d0baf02c26cd8acc9ffce37ee52efc75c40ef77d",
+        "bytes": 477
+      },
+      "required_terminal_receipt": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/risk-leg-composition-01/closure/custody.json",
+        "sha256": "8d18b71420b78be540fff12651fd474311e1d2520204f9405a4350f3f7751127",
+        "bytes": 624
+      }
+    }
+  },
+  "A116_archive": {
+    "path": ".maturin/convergence-acceptance/attempt-116/raw-evidence.tar.xz",
+    "sha256": "1681f64f039033e6852dcfb771c4572a5230930665b5b6f796e77167332ac4b0",
+    "bytes": 17116
+  },
+  "A049_qualification": {
+    "path": ".maturin/convergence-acceptance/attempt-049/retained/qualification.json",
+    "sha256": "65202d19a44c18c51845404c408678173332c3f2c3161e7be652715dee1eb195",
+    "bytes": 2201
+  },
+  "A030_source_delta": [
+    "src/quantbt/core/financial_replay.py",
+    "src/quantbt/diagnostics/quick_native_cash.py",
+    "src/quantbt/diagnostics/quick_populations.py"
+  ],
+  "historical_leg09_role_oracles": {
+    "direct": {
+      "path": ".maturin/convergence-acceptance/attempt-002/leg09-direct.json",
+      "sha256": "2d6c2ad5c12474fb31d048c273b3e74d27629c3be30791290be19ba861136779",
+      "bytes": 1009
+    },
+    "rebuilt": {
+      "path": ".maturin/convergence-acceptance/attempt-002/leg09-rebuilt.json",
+      "sha256": "e38e251be42784f4310f13840d9ee3392e63268723b58339e4cfeb145cda5b95",
+      "bytes": 1010
+    }
+  },
+  "acc09_universal_complete": false,
+  "acc12_signed": false,
+  "A097_global_census_modified": false,
+  "new_runtime_runs": 0,
+  "new_private_data_reads": 0,
+  "ci_runs": 0
+}

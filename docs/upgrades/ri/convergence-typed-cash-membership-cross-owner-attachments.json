@@ -1,0 +1,352 @@
+{
+  "schema": "quantbt.convergence.typed-cash-membership-cross-owner-attachments.v1",
+  "status": "SCOPED_SYNTHETIC_LEDGER_AND_MEMBERSHIP_ATTACHMENTS_SIGNED_ORIGINAL_OPEN",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "indexes": {
+    "A090_A089": {
+      "path": "docs/upgrades/convergence-declared-terminal-finalization-receipt.json",
+      "sha256": "e67023ba1c953f76b9273d5b0efdc36e782faa729d26936890646be0ac9885f1",
+      "bytes": 12225
+    },
+    "A100": {
+      "path": "docs/upgrades/ri/convergence-predecessor-archive-readback-receipt.json",
+      "sha256": "555d41a472f8aa32c338f82a86a12500d899c6a29899804b0999e565ceb61974",
+      "bytes": 5701
+    },
+    "A101": {
+      "path": "docs/upgrades/ri/convergence-imported-cash-and-membership-receipt.json",
+      "sha256": "b097d6bc184305883c0fb035d7e27e9194fc9d68abac2fb4104de87f320510c5",
+      "bytes": 8457
+    },
+    "A106": {
+      "path": "docs/upgrades/ri/convergence-exact-installed-partition-receipt.json",
+      "sha256": "ff0f9f92b85b92a46320bcb5833497e3fe6c377e563728cfd6ec7a5eb18b44a4",
+      "bytes": 5253
+    },
+    "A112": {
+      "path": "docs/upgrades/q121-16/convergence-carry-and-apf-finite-clauses-receipt.json",
+      "sha256": "70b653e3468556a8a37dfbfc4adf11bc2e1d101b3f8ee9b9708e6d0a056aa81a",
+      "bytes": 10509
+    }
+  },
+  "role_evidence": {
+    "direct": {
+      "quick_archive_clock_A089": {
+        "junit": {
+          "bytes": 2182,
+          "path": ".maturin/convergence-acceptance/attempt-089/direct/reader/result.xml",
+          "sha256": "7f83b07c6198582c9c8fd20c71c2dcf3c4ace668722b3b88cf42c6c5f3827446"
+        },
+        "exact_passed_ids": [
+          "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+          "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_opt_in_one_shot_stream[21-nets0-receipts0]",
+          "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_opt_in_one_shot_stream[24-nets1-receipts1]",
+          "tests.diagnostics.test_quick_native_cash::test_native_cash_refuses_other_results_manifests_and_account_routes",
+          "tests.diagnostics.test_quick_native_cash::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[finalized-stream]",
+          "tests.diagnostics.test_quick_native_cash::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[static]"
+        ]
+      },
+      "A100_detached_archive_positive_economics": {
+        "account_manifest": {
+          "bytes": 1903,
+          "path": ".maturin/convergence-acceptance/attempt-100/run/direct/account-directory/manifest.json",
+          "sha256": "366d332887d49f1b2faac8cf92ce5cbc1216e06bd2e006f6dd28da1720cb78b0"
+        },
+        "consumer": {
+          "bytes": 41716,
+          "path": ".maturin/convergence-acceptance/attempt-100/run/direct/cold-reader-authority.json",
+          "sha256": "c82241486e829621c6fde71532e4d2581150a618b4e1145ab20aa71282d1cf5a"
+        },
+        "membership": {
+          "bytes": 19029,
+          "path": ".maturin/convergence-acceptance/attempt-100/run/direct/owned-spot-inventory.json",
+          "sha256": "d8672393e0d4df90626f51f7f77773181013f12a4ae3ee95bd19c411b690fcc0"
+        },
+        "producer": {
+          "bytes": 31240,
+          "path": ".maturin/convergence-acceptance/attempt-100/run/direct/producer-authority.json",
+          "sha256": "ed340ab55eb8e2e0ffd4afa3923772611803a14d3b9bb1874f7d6b0655108b90"
+        }
+      },
+      "imported_cash_both_owners_and_funding_A101": {
+        "junit": {
+          "bytes": 5629,
+          "path": ".maturin/convergence-acceptance/attempt-101/direct.xml",
+          "sha256": "74ac230497c135b717687ed6bc7dd2a1b708c7c2d75077892bd1e980b57bcae1"
+        },
+        "exact_passed_ids": [
+          "tests.q12116.test_imported_cash_receipts::test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[correction-isolated]",
+          "tests.q12116.test_imported_cash_receipts::test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[correction-pooled-cross]",
+          "tests.q12116.test_imported_cash_receipts::test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[payment-isolated]",
+          "tests.q12116.test_imported_cash_receipts::test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[payment-pooled-cross]",
+          "tests.q12116.test_imported_cash_receipts::test_mixed_receipts_restore_and_preserve_both_transfer_participants[isolated]",
+          "tests.q12116.test_imported_cash_receipts::test_mixed_receipts_restore_and_preserve_both_transfer_participants[pooled-cross]",
+          "tests.q12116.test_imported_cash_receipts::test_shared_cash_receipt_rejects_altered_clock_or_affected_owner[clock]",
+          "tests.q12116.test_imported_cash_receipts::test_shared_cash_receipt_rejects_altered_clock_or_affected_owner[owners]",
+          "tests.q12116.test_imported_cash_receipts::test_shared_transfer_receipt_blocks_both_actions_across_multiple_handoffs",
+          "tests.q12116.test_imported_cash_receipts::test_zero_funding_with_a_real_fee_transfers_only_its_actual_receipt[correction]",
+          "tests.q12116.test_imported_cash_receipts::test_zero_funding_with_a_real_fee_transfers_only_its_actual_receipt[payment]"
+        ]
+      },
+      "shared_cost_and_unsealed_membership_A106": {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-106/direct-native.xml",
+          "sha256": "25acda8b91792e07280a5708c5951da28b73ef4bf83d7b52d1bd581e2acc00d0",
+          "bytes": 43111
+        },
+        "exact_passed_ids": [
+          "tests.q12116.test_async_action_completion::test_closed_signed_funding_and_shared_cost_are_counted_once[117.0]",
+          "tests.q12116.test_async_action_completion::test_closed_signed_funding_and_shared_cost_are_counted_once[None]",
+          "tests.q12116.test_async_action_completion::test_unsealed_membership_invalidates_entire_closed_action_population"
+        ]
+      },
+      "resource_allocation_bounds_A106": {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-106/direct-reader.xml",
+          "sha256": "09af713a6b7090126e04e6994d8d90bc66c792db8c7e4821f6ae4922fd8e84d3",
+          "bytes": 32914
+        },
+        "exact_passed_ids": [
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[after_window]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[available_after_record]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[available_before_observation]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[bad_sha]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[before_window]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[bool_clock]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[duplicate_allocation]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[duplicate_resource]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[negative_allocation]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[negative_total]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[overallocated]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[unknown_sleeve]",
+          "tests.apf_q12114.test_attribution::test_resource_observations_remain_nonadditive_support_not_netting_or_collateral_savings"
+        ]
+      },
+      "APF_fixed_flow_and_comparable_population_A112": {
+        "junit": {
+          "bytes": 4360,
+          "path": ".maturin/convergence-acceptance/attempt-112/run/direct.xml",
+          "sha256": "d4f4c72304a1647ec28cfbe31c30e947dfd66f1553859dfd6887d65dfe09711c"
+        },
+        "exact_passed_ids": [
+          "tests.apf_q12114.test_composed_identity_risk::test_a121_08_delayed_stale_missing_clone_keeps_common_clock_dependence",
+          "tests.apf_q12114.test_literal_eligibility::test_explicit_listing_segment_does_not_stitch_prelisting_gap",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-0]",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-2]",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-4]",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-0]",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-2]",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-4]",
+          "tests.apf_q12114.test_literal_eligibility::test_unknown_listing_state_still_fails_before_normalization",
+          "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[MISSING]",
+          "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[STALE]",
+          "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[UNVALUED]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-0]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-16]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-32]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-0]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-16]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-32]"
+        ]
+      }
+    },
+    "rebuilt": {
+      "quick_archive_clock_A089": {
+        "junit": {
+          "bytes": 2182,
+          "path": ".maturin/convergence-acceptance/attempt-089/rebuilt/reader/result.xml",
+          "sha256": "1375c94de974746fd3fa1c418fe055d26966b556e47a1aab3dd4a7f04612e77d"
+        },
+        "exact_passed_ids": [
+          "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+          "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_opt_in_one_shot_stream[21-nets0-receipts0]",
+          "tests.diagnostics.test_quick_native_cash::test_native_cash_reads_opt_in_one_shot_stream[24-nets1-receipts1]",
+          "tests.diagnostics.test_quick_native_cash::test_native_cash_refuses_other_results_manifests_and_account_routes",
+          "tests.diagnostics.test_quick_native_cash::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[finalized-stream]",
+          "tests.diagnostics.test_quick_native_cash::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[static]"
+        ]
+      },
+      "A100_detached_archive_positive_economics": {
+        "account_manifest": {
+          "bytes": 1903,
+          "path": ".maturin/convergence-acceptance/attempt-100/run/rebuilt/account-directory/manifest.json",
+          "sha256": "366d332887d49f1b2faac8cf92ce5cbc1216e06bd2e006f6dd28da1720cb78b0"
+        },
+        "consumer": {
+          "bytes": 41717,
+          "path": ".maturin/convergence-acceptance/attempt-100/run/rebuilt/cold-reader-authority.json",
+          "sha256": "4e7796222918756621f3a112ac0be0246180be2d5d20bef94b8695c9f58ac93d"
+        },
+        "membership": {
+          "bytes": 19029,
+          "path": ".maturin/convergence-acceptance/attempt-100/run/rebuilt/owned-spot-inventory.json",
+          "sha256": "d8672393e0d4df90626f51f7f77773181013f12a4ae3ee95bd19c411b690fcc0"
+        },
+        "producer": {
+          "bytes": 31249,
+          "path": ".maturin/convergence-acceptance/attempt-100/run/rebuilt/producer-authority.json",
+          "sha256": "717f48aa345be26fca011aff8c308ee9d75270a4eaae4b94dcf9343e41aac1a1"
+        }
+      },
+      "imported_cash_both_owners_and_funding_A101": {
+        "junit": {
+          "bytes": 5629,
+          "path": ".maturin/convergence-acceptance/attempt-101/rebuilt.xml",
+          "sha256": "245324ff36bc00d07942f8c2b52e805526f539e9eaf6c33d0c8070e7ec724648"
+        },
+        "exact_passed_ids": [
+          "tests.q12116.test_imported_cash_receipts::test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[correction-isolated]",
+          "tests.q12116.test_imported_cash_receipts::test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[correction-pooled-cross]",
+          "tests.q12116.test_imported_cash_receipts::test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[payment-isolated]",
+          "tests.q12116.test_imported_cash_receipts::test_funding_credit_equal_to_fee_keeps_receipt_and_gross_cost[payment-pooled-cross]",
+          "tests.q12116.test_imported_cash_receipts::test_mixed_receipts_restore_and_preserve_both_transfer_participants[isolated]",
+          "tests.q12116.test_imported_cash_receipts::test_mixed_receipts_restore_and_preserve_both_transfer_participants[pooled-cross]",
+          "tests.q12116.test_imported_cash_receipts::test_shared_cash_receipt_rejects_altered_clock_or_affected_owner[clock]",
+          "tests.q12116.test_imported_cash_receipts::test_shared_cash_receipt_rejects_altered_clock_or_affected_owner[owners]",
+          "tests.q12116.test_imported_cash_receipts::test_shared_transfer_receipt_blocks_both_actions_across_multiple_handoffs",
+          "tests.q12116.test_imported_cash_receipts::test_zero_funding_with_a_real_fee_transfers_only_its_actual_receipt[correction]",
+          "tests.q12116.test_imported_cash_receipts::test_zero_funding_with_a_real_fee_transfers_only_its_actual_receipt[payment]"
+        ]
+      },
+      "shared_cost_and_unsealed_membership_A106": {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-native.xml",
+          "sha256": "a8a17476a8e6967e4ef54ba3f6d9aeedb35c89627cb45979926959a30904318b",
+          "bytes": 43111
+        },
+        "exact_passed_ids": [
+          "tests.q12116.test_async_action_completion::test_closed_signed_funding_and_shared_cost_are_counted_once[117.0]",
+          "tests.q12116.test_async_action_completion::test_closed_signed_funding_and_shared_cost_are_counted_once[None]",
+          "tests.q12116.test_async_action_completion::test_unsealed_membership_invalidates_entire_closed_action_population"
+        ]
+      },
+      "resource_allocation_bounds_A106": {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-reader.xml",
+          "sha256": "a7f6e6dd4071c3574f274be1b6ee1e9363bcb6d6556df3b5d38aa502db8375c8",
+          "bytes": 32914
+        },
+        "exact_passed_ids": [
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[after_window]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[available_after_record]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[available_before_observation]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[bad_sha]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[before_window]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[bool_clock]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[duplicate_allocation]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[duplicate_resource]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[negative_allocation]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[negative_total]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[overallocated]",
+          "tests.apf_q12114.test_attribution::test_observed_resource_allocations_do_not_exceed_support_or_knowledge[unknown_sleeve]",
+          "tests.apf_q12114.test_attribution::test_resource_observations_remain_nonadditive_support_not_netting_or_collateral_savings"
+        ]
+      },
+      "APF_fixed_flow_and_comparable_population_A112": {
+        "junit": {
+          "bytes": 4360,
+          "path": ".maturin/convergence-acceptance/attempt-112/run/rebuilt.xml",
+          "sha256": "0f7adc87347bd20fb6d80d6a2abef1b568f384e47c71403a9ca938a66fa38265"
+        },
+        "exact_passed_ids": [
+          "tests.apf_q12114.test_composed_identity_risk::test_a121_08_delayed_stale_missing_clone_keeps_common_clock_dependence",
+          "tests.apf_q12114.test_literal_eligibility::test_explicit_listing_segment_does_not_stitch_prelisting_gap",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-0]",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-2]",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[100.0-4]",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-0]",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-2]",
+          "tests.apf_q12114.test_literal_eligibility::test_not_listed_opening_interior_terminal_is_not_a_zero_return[None-4]",
+          "tests.apf_q12114.test_literal_eligibility::test_unknown_listing_state_still_fails_before_normalization",
+          "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[MISSING]",
+          "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[STALE]",
+          "tests.apf_q12114.test_literal_flow_inception::test_before_inception_is_absent_not_flat_and_missing_is_not_zero[UNVALUED]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-0]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-16]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[-100.0-32]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-0]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-16]",
+          "tests.apf_q12114.test_literal_flow_inception::test_investor_flow_timing_cannot_create_return_correlation[100.0-32]"
+        ]
+      }
+    }
+  },
+  "owner_scope": {
+    "path": "docs/upgrades/convergence-owner-evidence-join.json",
+    "sha256": "a9500131edc30441862abcf8cc9391fb83c6af5d4f4e4cf4a6a5864a11d87bfb",
+    "bytes": 488656
+  },
+  "current_signoff_index": {
+    "path": "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+    "sha256": "c265ea5627e55e4d03ea3bba6c9967a7119e05a556c942728c66fe79987ad446",
+    "bytes": 43954
+  },
+  "attachments_by_owner_claim": {
+    "RI:SIGNOFF-04": [
+      "APF_fixed_flow_and_comparable_population_A112"
+    ],
+    "RI:SIGNOFF-09": [
+      "quick_archive_clock_A089",
+      "A100_detached_archive_positive_economics",
+      "imported_cash_both_owners_and_funding_A101"
+    ],
+    "RI:SIGNOFF-17": [
+      "shared_cost_and_unsealed_membership_A106",
+      "resource_allocation_bounds_A106",
+      "APF_fixed_flow_and_comparable_population_A112"
+    ],
+    "RI:SIGNOFF-19": [
+      "quick_archive_clock_A089",
+      "A100_detached_archive_positive_economics",
+      "imported_cash_both_owners_and_funding_A101"
+    ],
+    "OMA:owner-group-10": [
+      "quick_archive_clock_A089",
+      "A100_detached_archive_positive_economics",
+      "imported_cash_both_owners_and_funding_A101"
+    ],
+    "Q121:A121-21": [
+      "resource_allocation_bounds_A106"
+    ]
+  },
+  "synthetic_archived_scope": {
+    "inherited_fills": 4,
+    "new_suffix_fills": 0,
+    "sale_economic_ns": 21,
+    "sale_available_ns": 21,
+    "sale_received_ns": 24,
+    "archive_ready_ns": 25,
+    "membership_package_ids": [
+      91,
+      92
+    ],
+    "member_net": [
+      18,
+      -22
+    ],
+    "member_fees": [
+      2,
+      2
+    ],
+    "A089_tamper_fixture_rule": "Quick native-cash fixture retained after intentional mutation; use A100 intact raw positive samples."
+  },
+  "shared_cost_literal_scope": {
+    "leg_net_sum": 37,
+    "shared_net_adjustment": -5,
+    "population_net_sum": 32,
+    "allocated_funding_cost": -2,
+    "scope": "Modeled reduction with sealed membership and unavailable result when membership is unsealed."
+  },
+  "limits": {
+    "counting": "A089/A100/A101/A106/A112 attach existing cases. Participation in multiple owner checks never increases executed roster.",
+    "signed_original": "Signed original audit-page/source/producer identity, exact account/currency and integer quantum, signed amount/counts, entitled native groups, registered full membership/statuses, requested cutoff and both available/client clocks, authorized profile/vintage and signed grants. Install exact typed ingress and reconcile omissions, duplication, revision, late arrivals and wrong owner before/outside cutoff.",
+    "scope_extension": "Shared-sleeve/netting, fee or collateral benefit requires separate producer allocation under signed ledger and membership."
+  },
+  "signoffs_closed": 0,
+  "authority_rows_closed": 0,
+  "new_tests": 0,
+  "original_data_reads": 0,
+  "ci_runs": 0
+}

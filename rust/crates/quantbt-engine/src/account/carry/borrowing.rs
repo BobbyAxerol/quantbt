@@ -1,0 +1,220 @@
+use super::{CarrySessionV1, math::interest_count, types::*};
+use crate::account::native_currency::*;
+use quantbt_domain::ids::{AccountId, CurrencyId};
+
+impl CarrySessionV1 {
+    pub(crate) fn accrue_into(
+        &self,
+        event: &CarryEventV1,
+        state: &mut CarryStateV1,
+        account: AccountId,
+        currency: CurrencyId,
+        operations: &mut Vec<FinancialOperationV1>,
+    ) -> FinancialResult<i64> {
+        let loan = state
+            .borrow
+            .get_mut(&(account, currency))
+            .ok_or(FinancialErrorV1::InvalidInput("missing borrow terms"))?;
+        let interest = interest_count(
+            self.spec(currency)?,
+            self.balance(account, currency)?.principal,
+            &loan.terms,
+            loan.accrued_through,
+            event.economic_at,
+        )?;
+        loan.accrued_through = event.economic_at;
+        if interest > 0 {
+            operations.push(Self::operation(
+                event,
+                operations.len() as u64,
+                FinancialOperationKindV1::AccrueInterest {
+                    account,
+                    amount: ResourceAmountV1 {
+                        currency,
+                        count: interest,
+                    },
+                },
+            )?);
+        }
+        Ok(interest)
+    }
+
+    pub(crate) fn borrowing(
+        &self,
+        event: &CarryEventV1,
+        state: &mut CarryStateV1,
+        operations: &mut Vec<FinancialOperationV1>,
+        trace: &mut CarryTraceV1,
+    ) -> FinancialResult<bool> {
+        use CarryActionV1 as A;
+        use FinancialOperationKindV1 as K;
+        let (account, currency) = match &event.action {
+            A::BorrowTerms {
+                account, currency, ..
+            }
+            | A::Borrow {
+                account, currency, ..
+            }
+            | A::Accrue {
+                account, currency, ..
+            }
+            | A::Repay {
+                account, currency, ..
+            }
+            | A::Recall { account, currency } => (*account, *currency),
+            _ => return Ok(false),
+        };
+        let balance = self.balance(account, currency)?;
+        trace.account = Some(account);
+        trace.currency = Some(currency);
+        match &event.action {
+            A::BorrowTerms { terms, .. } => {
+                self.guard_order_quota_activation((account, currency), terms.law)?;
+                if terms.available_at != event.available_at
+                    || event.economic_at != event.available_at
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "late borrow terms need authorized correction",
+                    ));
+                }
+                interest_count(
+                    self.spec(currency)?,
+                    0,
+                    terms,
+                    event.economic_at,
+                    event.economic_at,
+                )?;
+                if state.borrow.contains_key(&(account, currency)) {
+                    trace.amount_count =
+                        self.accrue_into(event, state, account, currency, operations)?;
+                }
+                let recalled = state
+                    .borrow
+                    .get(&(account, currency))
+                    .is_some_and(|old| old.recalled);
+                state.borrow.insert(
+                    (account, currency),
+                    BorrowStateV1 {
+                        terms: terms.clone(),
+                        accrued_through: event.economic_at,
+                        recalled,
+                    },
+                );
+                trace.disposition = CarryDispositionV1::Observation;
+            }
+            A::Borrow { count, .. } => {
+                if *count <= 0 {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "positive borrowing required",
+                    ));
+                }
+                self.accrue_into(event, state, account, currency, operations)?;
+                let loan = &state.borrow[&(account, currency)];
+                trace.requested_count = *count;
+                if loan.terms.law.order_quota().is_some()
+                    || loan.recalled
+                    || add(balance.principal, *count)? > loan.terms.capacity
+                    || add(balance.principal, *count)? > self.spec(currency)?.principal_limit
+                {
+                    trace.disposition = CarryDispositionV1::Rejected;
+                } else {
+                    operations.push(Self::operation(
+                        event,
+                        operations.len() as u64,
+                        K::Borrow {
+                            account,
+                            amount: ResourceAmountV1 {
+                                currency,
+                                count: *count,
+                            },
+                        },
+                    )?);
+                    trace.amount_count = *count;
+                }
+            }
+            A::Accrue { capitalize, .. } => {
+                let new = self.accrue_into(event, state, account, currency, operations)?;
+                trace.eligible_count = balance.principal;
+                trace.amount_count = new;
+                if *capitalize {
+                    let count = add(balance.interest, new)?;
+                    if count > 0 {
+                        // Capitalization honors the debt contract even when
+                        // it exceeds a new-borrow quota; it is not new cash.
+                        operations.push(Self::operation(
+                            event,
+                            operations.len() as u64,
+                            K::CapitalizeInterest {
+                                account,
+                                amount: ResourceAmountV1 { currency, count },
+                            },
+                        )?);
+                    }
+                }
+            }
+            A::Repay {
+                budget,
+                interest_first,
+                partial,
+                ..
+            } => {
+                if *budget <= 0 {
+                    return Err(FinancialErrorV1::InvalidInput("positive repayment budget"));
+                }
+                let accrued = self.accrue_into(event, state, account, currency, operations)?;
+                let interest = add(balance.interest, accrued)?;
+                let due = add(balance.principal, interest)?;
+                let requested = (*budget).min(due);
+                let funds = balance.available.max(0);
+                trace.requested_count = requested;
+                if !partial && requested > funds {
+                    trace.disposition = CarryDispositionV1::Shortfall;
+                } else {
+                    let paid = requested.min(funds);
+                    let first = if *interest_first {
+                        interest
+                    } else {
+                        balance.principal
+                    };
+                    let first_paid = paid.min(first);
+                    let second_paid = paid - first_paid;
+                    for (is_interest, count) in [
+                        (*interest_first, first_paid),
+                        (!interest_first, second_paid),
+                    ] {
+                        if count > 0 {
+                            let amount = ResourceAmountV1 { currency, count };
+                            operations.push(Self::operation(
+                                event,
+                                operations.len() as u64,
+                                if is_interest {
+                                    K::PayInterest { account, amount }
+                                } else {
+                                    K::Repay { account, amount }
+                                },
+                            )?);
+                        }
+                    }
+                    trace.amount_count = paid;
+                    if paid < requested {
+                        trace.disposition = CarryDispositionV1::Shortfall;
+                    }
+                }
+            }
+            A::Recall { .. } => {
+                trace.amount_count =
+                    self.accrue_into(event, state, account, currency, operations)?;
+                state.borrow.get_mut(&(account, currency)).unwrap().recalled = true;
+                trace.requested_count = add(
+                    balance.principal,
+                    add(balance.interest, trace.amount_count)?,
+                )?;
+                if trace.requested_count > balance.available.max(0) {
+                    trace.disposition = CarryDispositionV1::Shortfall;
+                }
+            }
+            _ => unreachable!(),
+        }
+        Ok(true)
+    }
+}

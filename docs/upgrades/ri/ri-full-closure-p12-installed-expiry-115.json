@@ -1,0 +1,2330 @@
+{
+  "apf_projection_roles": 4,
+  "authority_preflight_counts": {
+    "component.ACCEPTED_WITHOUT_AUTHORITY": 12,
+    "component.REFUSED": 4,
+    "mapping.REFUSED": 16,
+    "product.REFUSED": 16,
+    "typed.REFUSED": 16
+  },
+  "authority_preflight_open": {
+    "native_mutations_exercised": 0,
+    "owner": "Q121",
+    "producer_runtime_guard": "commit_product_expiry_and_orders",
+    "route": "native_financial_module bare component",
+    "source": "src/quantbt/core/financial_replay.py"
+  },
+  "calibration_nodes": 5,
+  "calibration_report_streams": {
+    "dominant": {
+      "promotions": 0,
+      "report_stream_sha256": "6fe4e94162ebc9450b4951157f4d5771d65d9e93944a46648ccea9e017628d10",
+      "sample_count": 128
+    },
+    "exact-null": {
+      "promotions": 102,
+      "report_stream_sha256": null,
+      "sample_count": 4096
+    },
+    "null": {
+      "promotions": 2,
+      "report_stream_sha256": "f0b45257157513ada8d4a18649f44148dd3a07f023d1bc814ca8832dc53b65f1",
+      "sample_count": 128
+    },
+    "strong": {
+      "promotions": 128,
+      "report_stream_sha256": "04cb3836ce77337fd7ae91e8035f682d0d3fcb95f548209384a5283e1fb2767c",
+      "sample_count": 128
+    },
+    "weak": {
+      "promotions": 29,
+      "report_stream_sha256": "8b8f3eb1abd6b0fda25126185e92ad8a7bdf59f7ad0d2420c74063b22ab55d68",
+      "sample_count": 128
+    }
+  },
+  "candidate": "fd155c42abd78b26f9c5183680a3e6c5e74eb0a9",
+  "capability": "order_recorded_linear_product_expiry_retirement_v1",
+  "changed": {
+    "src/quantbt/core/financial_action_plan.py": [
+      "256f479f645c02b7d891988c8b3ee66e852bda699644ecfa824556ee8fee035c",
+      "b3e0f07992e4368883b253848762ea1c6caf385583e8d7fd2195273b997e6fb7"
+    ],
+    "src/quantbt/core/financial_action_receipts.py": [
+      "a2303c52484e70dd9bbf2e02f4a5829c23caca2e637aa8c5ffc2cbc684886032",
+      "f294e129a2867d981f3602d5b2e69b495672711a75cd76353649a44e406a1d42"
+    ],
+    "src/quantbt/core/financial_transport.py": [
+      "764f7d16832dc713032ce59eef39eb946ef0cbd693f20f8ee3b64a814d4b3660",
+      "f208d771f7d1ab158e8b599ba11ad0cf5d61eea2c42a8ef3341240d6d1b5b4a0"
+    ],
+    "src/quantbt/core/order_risk_observations.py": [
+      "fbab4a558e60d50301058fca230407295373f1d080937e7a25d4185a66496a38",
+      "71cb6ca2d6a1ee25a6c44dd0f8c8e8490f233d6612f60646b0dda499591d6f7f"
+    ],
+    "src/quantbt/diagnostics/regime_opportunity.py": [
+      "fd180a24d40dc6cb366523ec09a6b9179fdce8d36ad19ca8dcf1d57ba51681e9",
+      "1cfc0becd31a25efb173870538e9372314237f07d2d96e11eb1e4235c52409cd"
+    ]
+  },
+  "cleanup": {
+    "build": {
+      "direct": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6418714624,
+          "inodes": 1272274
+        },
+        "checked_host_processes": 174,
+        "observed_tmpfs_reclaimed": 23736320,
+        "phase": "direct",
+        "remaining_paths": [],
+        "removed": [
+          "git-objects",
+          "source",
+          "backend-tmp"
+        ],
+        "verified_hashes": 26
+      },
+      "rebuilt": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6420516864,
+          "inodes": 1272298
+        },
+        "checked_host_processes": 174,
+        "observed_tmpfs_reclaimed": 21934080,
+        "phase": "rebuilt",
+        "remaining_paths": [],
+        "removed": [
+          "sdist",
+          "backend-tmp"
+        ],
+        "verified_hashes": 30
+      },
+      "sdist": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6429528064,
+          "inodes": 1273141
+        },
+        "checked_host_processes": 174,
+        "observed_tmpfs_reclaimed": 12922880,
+        "phase": "package",
+        "remaining_paths": [],
+        "removed": [
+          "git-objects",
+          "source",
+          "backend-tmp"
+        ],
+        "verified_hashes": 22
+      }
+    },
+    "durable_after": {
+      "bytes": 15121997824,
+      "inodes": 5645025
+    },
+    "durable_before": {
+      "bytes": 15121997824,
+      "inodes": 5645025
+    },
+    "ingress": {
+      "direct-current": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6402760704,
+          "inodes": 1273152
+        },
+        "host_processes": 188,
+        "observed_tmpfs_reclaimed": 39690240,
+        "scope": [
+          "numba-cache",
+          "site"
+        ],
+        "verified_pins": 35
+      },
+      "direct-predecessor": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6402805760,
+          "inodes": 1273152
+        },
+        "host_processes": 180,
+        "observed_tmpfs_reclaimed": 39645184,
+        "scope": [
+          "numba-cache",
+          "site"
+        ],
+        "verified_pins": 38
+      },
+      "rebuilt-current": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6402760704,
+          "inodes": 1273152
+        },
+        "host_processes": 177,
+        "observed_tmpfs_reclaimed": 39690240,
+        "scope": [
+          "numba-cache",
+          "site"
+        ],
+        "verified_pins": 41
+      },
+      "rebuilt-predecessor": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6402805760,
+          "inodes": 1273152
+        },
+        "host_processes": 177,
+        "observed_tmpfs_reclaimed": 39645184,
+        "scope": [
+          "numba-cache",
+          "site"
+        ],
+        "verified_pins": 44
+      }
+    },
+    "mounts_inactive": true,
+    "observed_tmpfs_reclaimed": 278482944,
+    "readers": {
+      "direct": {
+        "after": {
+          "bytes": 6429245440,
+          "inodes": 1273103
+        },
+        "before": {
+          "bytes": 6411190272,
+          "inodes": 1270808
+        },
+        "host_processes": 173,
+        "observed_tmpfs_reclaimed": 18055168,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest",
+          "site"
+        ],
+        "verified_pins": 34
+      },
+      "rebuilt": {
+        "after": {
+          "bytes": 6429245440,
+          "inodes": 1273103
+        },
+        "before": {
+          "bytes": 6411190272,
+          "inodes": 1270808
+        },
+        "host_processes": 180,
+        "observed_tmpfs_reclaimed": 18055168,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest",
+          "site"
+        ],
+        "verified_pins": 38
+      },
+      "source": {
+        "after": {
+          "bytes": 6429245440,
+          "inodes": 1273103
+        },
+        "before": {
+          "bytes": 6422183936,
+          "inodes": 1271685
+        },
+        "host_processes": 173,
+        "observed_tmpfs_reclaimed": 7061504,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest"
+        ],
+        "verified_pins": 30
+      },
+      "terminal": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6429245440,
+          "inodes": 1273103
+        },
+        "host_processes": 180,
+        "observed_tmpfs_reclaimed": 13205504,
+        "removed": [
+          "git-objects",
+          "source"
+        ],
+        "verified_pins": 39
+      }
+    },
+    "retained_pins": {
+      ".maturin/q121-16-8/attempt-002/product-order-expiry-115/native52/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "db9c899bc34830e6695fe51c4c227094575cc3c0d6d81287185fe51c93edf4de",
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-crossfit-calibration-114.json": "d3317060523c9195cc2d0a24b963d088ae659359a1ff3f783c093a49f75e9aea",
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-product-order-expiry-115.json": "523ee929ab92ccf29e2f549b946b95749935a6e441ab470acb23713d36b767ed",
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-115.json": "130d4f3a8ad01549751393b2bd9c4b9da78fe6a6e0088e4219d18b18474f5547",
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-batch-114.json": "6755975855ebdc8a813aa287c1c4122b7a59e7457364e2c2c2a91d84a69df2db",
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-opportunity-cancel-ordering-114.json": "a27ee3a2f1d298a415cd4c85df187517124779141b18671cedd09eb84349b0d4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-118-static-batch-114/retained-control/synchronization.json": "8c98241369c4c1918b05bd7e922fe2e7fcbde311c5b7a15889122166a255fb91",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-121-reader-batch-114/retained-control/direct.json": "a7f7892de37c592cbf8edf89f78b1a7ba2442694f24034c857806017458aeda7",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-121-reader-batch-114/retained-control/rebuilt.json": "6b5fd37897b5db991090e827080c0162b3398503786d5b87e2e64591a0c03d7b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-121-reader-batch-114/retained-control/restore.json": "8dbc4d35880d49b543a314db68dedd61003e3ceedfc72a302c4b0ebc523c252c",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-121-reader-batch-114/retained-control/source.json": "117a7621639153a4f6ab28e33ee8c12cb2670c1dbe100b4d9a384bc4102724d9",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/admission.json": "361c2bcbb9b683395821512404a3d04120361f9e387fa7bf0027950c2abe923b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/admission.md": "87fb4d157d4227d8918533201b40b080f208984d0ffdf2415cafcc7b0490101f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/journal.jsonl": "dbdf3f08c22451b8f4dbf23b4179d2f837182dee6567eaee52fc7c882c6efbbe",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/logs/links.log": "f1103b9cc1c28372d85e37e38c04caa42575d13a6c6add3df0874392230ef6c0",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/logs/pack.log": "d9eb0361e40f0bca2902b9785e36cf762b3b8680cee566d8e93d153267694b06",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/logs/sync.log": "d9c46e11984e85dde5fd7b88943682c2a6ea2187154867d8abd463524074322d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/mount.sh": "be8dd07cb12631c1604f94041115b2e084a0bfd176d4e54873058ebc1b2cb5d9",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/retained-control/candidate-parent-relative.pack": "fd1e10dc3d4f5ec81b9153eea0f1eb2a60d2e749433aa816eed93f7160c05ccb",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/retained-control/candidate_pack.json": "357e9276b8db6bc6154ca94cf7196970efc54c180716bec5722ffa2169ee4b4b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/retained-control/composed-links.json": "7b1f1d15286dc14067f567b8bf02a98e7e7eabdf52546e55e00fe7d7ac80130f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/retained-control/mount.log": "90e29216e2d7c0b51d2cd246899491967d5203c6ac688795a6c50b42aaf70192",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/retained-control/package-source.json": "6b745883a94b1c82ed5c92c733a5be56caffee245731c3bfc99098065f2467c5",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/retained-control/retire-composition.json": "d162f44b39c3376c47f58b91ec2909706a52f23348d14e5efa1d038ce0b8303d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/retained-control/synchronization.json": "6b745883a94b1c82ed5c92c733a5be56caffee245731c3bfc99098065f2467c5",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/retire.py": "461fcd33be76a2137be8f633f738adb052db12574a39cb56f5f06473ddef72d7",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/stage_sync.py": "af505a7cc0be826142d9e8ab0c8a74294775b0c0f5181c2cee4bc6fd107a9a98",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/static-exit.py": "3b48c500f7149d064bb2ac35e68e45c40ae50b50ef1bf6e52cb231cbdf69a284",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/static.sh": "552afa73c7d76f00adaf302af4d9ef06c8d2ae0a6443f50c43edce471fb13c78",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/verified.json": "97b7521f0ba250267e3ef6344f64787c25f1d3186fc096dcb4ec17c65b2ca8cb",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/admission.json": "c5df838a58e2c7e0925eae5c98a872cd9c7aa43d3b21cf0fed95ba77c39a8603",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/admission.md": "ec4aae72494d9aeaf54275dd900b7b00dd80425ed59e1b62df9d57f21b844f7d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/artifacts/quantbt_engine-1.2.1.tar.gz": "9edaf1e174853d731b0b004af44c3a8dc6fe955579c9a4b90e3a05d3c91480c6",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/candidate-sdist.py": "219d633dee59256867dd4f33f72f0e3f7905b3cf69e5e965cc1fd01b8850995f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/journal.jsonl": "636d8e43c5d7a69c2056a26adfc6b528beb3ab18aceee013a5fb1d63b176bb66",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/logs/build.log": "17aa86016f40c665de74f2dd37c1958673a7dc48dd3ab96c8d5ae8ac2ab6935d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/logs/restore.log": "ab28e2030ea95df3d9bea6388170fe10a7149fbb7fc84c475428ca9dca1e2005",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/mount.sh": "2466ede876dc8a2e2488e4d2e6c7c659b0d46aca286c64f7adef51071674a208",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/package.sh": "1f3aa3e86bc7ae7637c0a6103646970884d7a09c265985d5f52c9a6fc61e2180",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/retained-control/mount.log": "22ae6eb29d599dc89f34811dc28339ac02f2d3884a8d84bd6f1038cd988e3cb7",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/retained-control/restored.json": "f188da29f921108f3603c7b911a9dacc7f5d7bcca0ef2172687cd94105f588f4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/retained-control/retire-package.json": "419d16bb98542cb4a63a4a8309bea24a076b4b8f7531c1955d1535e885900d17",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/retained-control/sdist.json": "f751b9bfad9845376ec237980a265c02c87a257055f7ccd107113e3d1eec5d79",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/retire.py": "f16db1122169c2d27b74b833d97482da6d1292860bd7d46857304ebb00df6156",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/admission.json": "b02a70b1c1c6e4d92e9d41165803ec9f685a66a35fa1a6d9bac0f261ba374dce",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/admission.md": "f8aebf1daa635f652b0670212240a8670306f6c355a41ab4ca2370728d07759f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/candidate-sdist.py": "219d633dee59256867dd4f33f72f0e3f7905b3cf69e5e965cc1fd01b8850995f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/journal.jsonl": "89517dcaf29c04a64ebf6ee40bd4a3485f89541820b111fded2e1a1f7dbe7f20",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/logs/direct.log": "1b1811f64e76b2c43256315266c4d3e2e200fca2e99a571685a6cb45c57477ac",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/logs/rebuilt.log": "af805e700f12f34a757f538a1e6cf0468c95533b15106d6ae15ead92dce00040",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/logs/restore.log": "dec0d6faf5c13e71b062c69d5d6f28be648bc72f917cdd95e84355aa5aae4b54",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/mount.sh": "52d95fdfdd4d8c6f0c2e2771ba73aa5ffa0aa95c281c2f0d41008a78c735046f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/package.sh": "a16b0b80a326d64ec8dca4d7b2a84dc2f2acdcf1d0655ecebc9167ba08e3c11d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/retained-control/direct.json": "fa29229fb018db1281c1715dc936fc7991a338b8f37954792e556eebdaa478fd",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/retained-control/mount.log": "391805c2a915cca78a4ad95c30978ad1d0841d9bb5ffc7dddc08185a9f948e6e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/retained-control/rebuilt.json": "078611848570fa674a42ef20cdd9b46439fb5107502df3d3e4dc397ded6fa14e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/retained-control/restored.json": "f188da29f921108f3603c7b911a9dacc7f5d7bcca0ef2172687cd94105f588f4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/retained-control/retire-direct.json": "fd6f96101fcfc719899361f3069834fa0abcf5884f567b94aa2fe2a619e340a7",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/retained-control/retire-rebuilt.json": "fdf498fa5b4104f570e396983645b308922a50fe23684f2dd025d53709b1c20e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/retire.py": "3d7604a137d60e46dd63cc533a7272243534dd51b445f7882cdfbd0fe49b1c0b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/wheel.py": "f8582278001e94d7a0300e285565bf83ccfbdfbd9a644ff0ccdb1830f7d6eb90",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/admission.json": "4585800c51343312e13da84793f671afe461de606abf3e1d9b2ecd3999a3275a",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/admission.md": "5dbcd223b9f79ee9ebde00e6ea058a318a8ea1ea0cb8e302960801431d2b845f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/cleanup.py": "a719e0b953f0fce766e7d51b0f4e9b73d0ca3da6525fdf096fad78f0f3e0da9e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/execute.sh": "209a0a219dedf82466021ee06a7a15cf71829ffa03fb2a3635248671358680b4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/journal.jsonl": "509ef960922ae0d10d4e3063e9ec605897572a5bbc39b48451adbd4e09f3f065",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/logs/direct.log": "88e02121aab80b515c1cb273562740b5edec2fc905edab4c9730588755d4527e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/logs/rebuilt.log": "d98fdeb67d25ff5bb9405abc5941d186af397b8139fc4eb4517c8eedd3c561b1",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/logs/restore.log": "157581147ec8c9e074914352fb9b50be290cc9a119bde9dd9d9bbdd077f007ce",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/logs/source.log": "3cc68b35095279af42792382b4fe43ac7d88ba7fe8a4ed48433d582899fff46f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/mount.sh": "94f736ed6e42cbeb4c7a1e5a29801ca043931e8175c318ae509abe086b9f7b72",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/probe.py": "c2b4b1f3f6d3b0941d884e68c20ad3941c318236c262d1583cba3e650634690f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/restore.py": "417aaf8f900e5c4bae21cd8a235ab0289d561e82d2d26f82a247f0a9f216a439",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/cleanup-direct.json": "d9d9023519bb2c93996d69c2f52be0195600175a73e9ccff944ef976a20dd29c",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/cleanup-rebuilt.json": "5509bf4cb5640de319c858f2341ae7212a00afe00ac3d58b3948ce9e3e13ed94",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/cleanup-source.json": "ca76675e2b777a16fc04b9b55e60d3d48d39b4e031b00fa17871e82ef3268919",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/cleanup-terminal.json": "4d8f08f37489c3bc4caaeb8b96fa005746ec96b09bb4f3fd9079de9c0a96f140",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/direct.json": "0246856e322b1342c997a75d5e955c8d1c58e0e8013a673a4f38a24532223e8d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/mount.log": "58fbfa1fed8ce1a679451cc8b00fce01efdd41448f3d9b4d9be1b0072de091d4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/readers-direct.xml": "6c7d7fc1f6f9a15826540a717d23a7de71f200e93cd0ebcd885f79e28ab55b11",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/readers-rebuilt.xml": "527c164428c9827e4b926161fb3de8b27be876c8dd04d32a5e7643075138511d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/readers-source.xml": "dc5c0dd622aa4019a6a326ae7820d75fb1d552ab07b51e7da5b6e48e0be8ce07",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/rebuilt.json": "89f90e5547b1bbc3c089b614d65b580192a47ba2e0804af9aec7dd9bbe1ab244",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/restore.json": "6a4353f12c50d1c48eaaa927a4e98a9fe8c332a0cc4f0ff6859dce185b345df4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/retained-control/source.json": "0f5b754c6e07d5ce95e96c56318baf96021f1bf1e15cf47d77a1f67873061170",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/ri_reader_guard.py": "7186826918e2a57bfe50b57786df6020623a8d61040cdbc8f4f997f05bb3a767",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/sitecustomize.py": "e362b2bbc871860770ec441b89ceb504fbd82719df593a3d58470d9cb6a8c69b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-126-reader-expiry-115/test_campaign_residual.py": "cb35eaff787866404e667da4838db09cde4136617df39dce81a657e4d93870d7",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-127-ingress-expiry-115/expiry_ingress.py": "8ddfa1e672d7841f3074a10b80c3951f1af7d627b4a516a6608de18d08a00e2e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-127-ingress-expiry-115/journal.jsonl": "4420bfaee56b036efe8ac7b9ff755ec4188b56d5c93210a2f8f0e7c95732ba23",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-127-ingress-expiry-115/logs/direct-current.log": "4ca6482fded2fb4e15ba91d1f87633f54bc4d040196fb605421092b57deb498b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-128-ingress-expiry-115/expiry_ingress.py": "6fffbd97c91998c1f6fec041c3d1ebb59079d2006629c8c740c86a6cfaa0b072",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-128-ingress-expiry-115/journal.jsonl": "d15dfc48fde0c1ac073f8b96df4aea58cb4cfd8dd019a210ee54ee11e7dbde02",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-128-ingress-expiry-115/logs/direct-current.log": "bcd8859ff57f447741045d967211adef2a30e8abd840d745cfa0cef3ef1cea10",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/admission.json": "a1053dbda35d4508e207720ccc2a61f96540a5b1813aefde4caea14758f4d470",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/admission.md": "02752ee1836d4d3470f8164a7a2c00c3440264bd70186a1cb0f7e86546bfd2d1",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/batch_ingress.py": "f4fe67c8cbd26d87bd7424f8ce642ebd902dc0a5dcd2f10821fd4989d8cbb5e0",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/cleanup.py": "5f6e869d57d31c83cb0cd305aee22a9ffaf00affe8a3841a9608d5fce82f5ffd",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/execute.sh": "da98d8a50afd548cd337b0bb1571674552d4d4f75655206d320f777c4720bd9b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/expiry_ingress.py": "31d2571db2d7ea94415cec945161474b4aa0571d8df143f1e34943731becd009",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/journal.jsonl": "96f58ab2c19a18534f5fa15ec825be4d27872b1e130e0372f3810c2d9c3d4bcd",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/logs/direct-current.log": "90d869a4d119317802a86a123c7f74e7890e3fc4b7b7910e0d96b7d94de58f10",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/logs/direct-predecessor.log": "436a85b324ad39636f7aab839375af6bceec2da499e75b82cd871c08fd4fa4bc",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/logs/rebuilt-current.log": "174b869bb5b2eec7c0e3c93ff759b11099e25fc2e2f303b182482585182c2a5b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/logs/rebuilt-predecessor.log": "8f44a4e510f07d6fdbb404b418d7287bc05a699bb0e8da2d0da83f39b9496e73",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/mount.sh": "3069ab4772560425033abcfce4fe3ddda5ac1bacd7518320b8c164d9c45e6b4b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/probe.py": "4f7c13f256174e8fa98dc197d7e4af13adbf18475f870ef1f36792067ea56e68",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/restatement_ingress.py": "49df123466d84d9b03261ee9d58218e1a9d510ef4157342f7bdd063254b4ccd1",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/cleanup-direct-current.json": "9be8fda80ce9cb1475a30e8da346203d02c3979672fa2ffafabbf7b160c1b41d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/cleanup-direct-predecessor.json": "d98f3a71704d3551540a6665f9941a20f4775d7ad24a2c2bc1340a3ae5450572",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/cleanup-rebuilt-current.json": "65178524e1067c9d35640e256ee75a017e98837298189eb844c065a4edd34b2e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/cleanup-rebuilt-predecessor.json": "2a01d5d6eb11bab15dda6e2971a6b6c7719bc98b4a88ba1ddc498727eca7a875",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/direct-current.json": "0b1ab69456792b3bac2ff0db70e4fbf5b2f4c3290508356c518518185baff322",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/direct-predecessor.json": "6c068d8a768a405704c8fbcc0b0fc4b502a251f1ef33e18b5e331b523a808e9d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/mount.log": "871e397188af1cc0ec8094a25f28a9ebd60a7ceed6d4893a6a1a4d5ca25ae266",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/rebuilt-current.json": "962fe780bd487998393a56be5da9adc8462445914562e6c47c20be136888dc75",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/rebuilt-predecessor.json": "93744758a58f003b6509762cf729accd10d8f768bd9e371c218aea16e012d7be",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/single_ingress.py": "bdd433944ce308f78df1afd3f2214beac70fd351d70ebbf40c0bbe4af7348803",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-115/verification-admission.md": "2444e318edb1814efa34d441512dbf0b9c415a974372a4c2780bc86bf3f7e629",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-115/verify.py": "9fbe6b743b137d58fbab43d3f926afa6fb6c8ae1e82f9e75fe12a8bb94716178"
+    },
+    "scratch": 0,
+    "static": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6437609472,
+        "inodes": 1273991
+      },
+      "checked_host_processes": 178,
+      "observed_tmpfs_reclaimed": 4841472,
+      "phase": "composition",
+      "remaining_paths": [],
+      "removed": [
+        "git-index",
+        "git-objects",
+        "verify-candidate"
+      ],
+      "verified_hashes": 29
+    }
+  },
+  "custody_index_paths": 541159,
+  "distributions": {
+    "direct": {
+      "artifact": {
+        "bytes": 2573967,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "fd155c42abd78b26f9c5183680a3e6c5e74eb0a9",
+      "members": 825,
+      "record_rows": 830,
+      "role": "direct",
+      "sdist_sha256": "9edaf1e174853d731b0b004af44c3a8dc6fe955579c9a4b90e3a05d3c91480c6",
+      "tree": "55923eb897b240d2333e2d28224040bf0f7c90f3"
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2573967,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "fd155c42abd78b26f9c5183680a3e6c5e74eb0a9",
+      "members": 825,
+      "record_rows": 830,
+      "role": "rebuilt",
+      "sdist_sha256": "9edaf1e174853d731b0b004af44c3a8dc6fe955579c9a4b90e3a05d3c91480c6",
+      "tree": "55923eb897b240d2333e2d28224040bf0f7c90f3"
+    },
+    "sdist": {
+      "added": [],
+      "artifact": {
+        "bytes": 2166632,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-124-sdist-expiry-115/artifacts/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "9edaf1e174853d731b0b004af44c3a8dc6fe955579c9a4b90e3a05d3c91480c6"
+      },
+      "backend": "setuptools 82.0.1 build_meta.build_sdist",
+      "candidate": "fd155c42abd78b26f9c5183680a3e6c5e74eb0a9",
+      "metadata": {
+        "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+        "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+        "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+        "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+        "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+      },
+      "other_members": 12,
+      "package_members": 825,
+      "replaced": [
+        "src/quantbt/core/financial_action_plan.py",
+        "src/quantbt/core/financial_action_receipts.py",
+        "src/quantbt/core/financial_transport.py",
+        "src/quantbt/core/order_risk_observations.py",
+        "src/quantbt/diagnostics/regime_opportunity.py"
+      ]
+    }
+  },
+  "expiry_projection_roles": 4,
+  "external_bindings_open": 10,
+  "fixture_files": 38,
+  "holdout_looks": 0,
+  "independent_outcome_reads": 0,
+  "links": {
+    "local_links": 5823,
+    "markdown_anchors": 1871
+  },
+  "native_boundary_roles": {
+    "direct-current": {
+      "apf_projection": {
+        "actual_account_delta_authority": "Q121_SEALED_PRODUCER",
+        "cutoffs": [
+          28,
+          29,
+          40
+        ],
+        "expected_fee_counts": [
+          3,
+          2
+        ],
+        "new_financial_dispatches": 0,
+        "observed_counts": [
+          0,
+          2,
+          3
+        ],
+        "quantities": [
+          -1,
+          1
+        ],
+        "report_ids": [
+          21,
+          22
+        ],
+        "scope": "LITERAL_Q121_REPORT_COLUMN_FIXTURE",
+        "single_terminal_nav": 1033
+      },
+      "baseline_fingerprint": "59d063c21c3fe4fb8e064aa604a1046c83787e712920cfaddda35c3ca07d8fc7",
+      "batch_ingress": {
+        "capability": "order_recorded_correction_batch_v1",
+        "clock_ns": [
+          11,
+          18,
+          29
+        ],
+        "duplicate_order": "REFUSED",
+        "financial_dispatch_calls": 0,
+        "orders": [
+          10,
+          20
+        ],
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        }
+      },
+      "candidate": "fd155c42abd78b26f9c5183680a3e6c5e74eb0a9",
+      "capabilities": [
+        "financial_account_v1",
+        "financial_action_receipt_frontier_v1",
+        "financial_actual_clock_v2",
+        "financial_actual_work_v1",
+        "financial_bar_controller_actual_work_v1",
+        "financial_carry_trace_rows_v1",
+        "financial_carry_v1",
+        "financial_cross_margin_gross_v1",
+        "financial_envelope_v1",
+        "financial_fx_invalidation_v1",
+        "financial_imported_fx_invalidation_boundary_v1",
+        "financial_imported_fx_source_boundary_v1",
+        "financial_imported_opening_frontier_v1",
+        "financial_imported_product_boundary_v1",
+        "financial_observation_budget_v2",
+        "financial_observations_v1",
+        "financial_ohlc_controller_audit_v2",
+        "financial_ohlc_controller_v1",
+        "financial_outcome_audit_v1",
+        "financial_product_claim_revision_v2",
+        "financial_product_fill_revision_v1",
+        "financial_product_model_restatement_v3",
+        "financial_products_v1",
+        "financial_risk_v1",
+        "financial_stream_committed_risk_report_v1",
+        "historical_funding_entitlement_v1",
+        "liquidity_execution_v1",
+        "order_account_close_all_v1",
+        "order_algorithms_v1",
+        "order_business_responses_v1",
+        "order_contingent_bracket_v1",
+        "order_depth_definition_epoch_v1",
+        "order_depth_quote_fok_residual_v1",
+        "order_effective_rules_v1",
+        "order_execution_v1",
+        "order_maintenance_ioc_v1",
+        "order_maintenance_latency_v1",
+        "order_modeled_immediate_match_frontier_v1",
+        "order_modeled_immediate_match_ownership_v1",
+        "order_modeled_opportunity_eligibility_v1",
+        "order_modeled_price_grid_reserve_v1",
+        "order_protective_expiry_v1",
+        "order_protective_handoff_v2",
+        "order_raw_correction_authority_v1",
+        "order_recorded_algorithms_v1",
+        "order_recorded_checkpoint_integrity_v1",
+        "order_recorded_correction_batch_v1",
+        "order_recorded_correction_group_v1",
+        "order_recorded_cumulative_confirmation_v1",
+        "order_recorded_cumulative_restatement_v2",
+        "order_recorded_cumulative_working_correction_v1",
+        "order_recorded_filled_terminal_frontier_v1",
+        "order_recorded_gross_linear_product_restatement_v1",
+        "order_recorded_gross_linear_product_risk_v1",
+        "order_recorded_gross_risk_v1",
+        "order_recorded_limit_and_reduce_integrity_v1",
+        "order_recorded_linear_product_expiry_retirement_v1",
+        "order_recorded_reports_v1",
+        "order_recorded_revision_frontier_v1",
+        "order_recorded_spot_reduce_integrity_v1",
+        "order_recorded_working_linear_no_hold_correction_v1",
+        "order_recorded_working_linear_reduction_correction_v1",
+        "order_recorded_working_spot_correction_v1",
+        "order_recorded_working_spot_quantity_correction_v1",
+        "order_recorded_working_spot_reduction_correction_v1",
+        "order_recorded_working_spot_reduction_group_v1",
+        "order_report_frontiers_v1",
+        "order_revised_reduce_integrity_v1",
+        "order_revised_spot_reduce_integrity_v1",
+        "order_risk_observations_v1",
+        "order_risk_observations_v2",
+        "order_spot_liquid_owned_reduction_v1",
+        "package_execution_v1",
+        "package_parent_control_v1"
+      ],
+      "checkpoint_reads": 0,
+      "core": {
+        "bytes": 2573967,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099"
+      },
+      "core_modules": 424,
+      "correction_group_ingress": {
+        "clock_ns": [
+          11,
+          18,
+          21
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_group_shapes": {
+          "different_order": "REFUSED",
+          "reversed_sequence": "REFUSED",
+          "single_member": "REFUSED"
+        },
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        },
+        "request_fingerprint": "b40bda0c03b3e8795ae643d3107b0f43afd80376b52014b7940f52447b7cc772",
+        "source_roots": [
+          1000,
+          1001
+        ],
+        "through": [
+          101,
+          2
+        ]
+      },
+      "elf_path": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "2d06a4187b6a237b1b4f0cc60cf5c41f615bf405fdaf31594509293061f6fe3b",
+      "expiry_ingress": {
+        "capability": "order_recorded_linear_product_expiry_retirement_v1",
+        "economic_availability_receipt_ns": [
+          16,
+          17,
+          18
+        ],
+        "financial_dispatch_calls": 0,
+        "missing_authority": {
+          "isolated/without_bundle": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "isolated/without_plan": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "pooled-cross/without_bundle": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "pooled-cross/without_plan": {
+            "component": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            },
+            "mapping": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            }
+          }
+        },
+        "outcomes": {
+          "isolated/legacy": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "isolated/retirement": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "pooled-cross/legacy": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "pooled-cross/retirement": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          }
+        }
+      },
+      "expiry_projection": {
+        "actual_cash_authority": "Q121_SEALED_PRODUCER",
+        "correction_clock_ns": [
+          12,
+          24
+        ],
+        "cutoffs": [
+          17,
+          18,
+          23,
+          24,
+          35
+        ],
+        "expiry_clock_ns": [
+          16,
+          18
+        ],
+        "financial_dispatches": 0,
+        "observed_counts": [
+          0,
+          1,
+          1,
+          2,
+          3
+        ],
+        "projected_quantities": [
+          0,
+          -1
+        ],
+        "report_ids": [
+          31,
+          32
+        ],
+        "scope": "LITERAL_EXPIRY_AND_CORRECTION_COLUMNS"
+      },
+      "financial_executions": 0,
+      "ingress": {
+        "authenticated_clock": [
+          10,
+          18,
+          20
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_v2_shapes": {
+          "invalid_total": "REFUSED",
+          "no_correction": "REFUSED",
+          "non_integer_total": "REFUSED",
+          "same_replacement": "REFUSED",
+          "same_root": "REFUSED"
+        },
+        "outcomes": {
+          "V1-component": "ACCEPTED",
+          "V1-mapping": "ACCEPTED",
+          "V1-typed": "ACCEPTED",
+          "V2-component": "ACCEPTED",
+          "V2-mapping": "ACCEPTED",
+          "V2-typed": "ACCEPTED"
+        },
+        "request_fingerprints": {
+          "V1": "d59d5491b6330b729c2ddafd24f75464ae822b1832ba10cd7bf8feed70cc348e",
+          "V2": "33a396462277556caf2783e3153246eeab86358bed817663344f5844908a9e90"
+        }
+      },
+      "native_wheel_sha256": "db9c899bc34830e6695fe51c4c227094575cc3c0d6d81287185fe51c93edf4de",
+      "recorded_restatement_guard": "BOUNDARY_ACCEPTED",
+      "required_fingerprint": "a5a1164c5948c5dd97d65d952fa11679f98b4fcea3f0c351f79ade109e6172e6",
+      "single_working_spot_pin": {
+        "advertised": true,
+        "financial_dispatch_calls": 0,
+        "forms": {
+          "cumulative": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "0a7bfa9c51b2b232cc166c1d653acd557deec8c14a51fbd34ec79603a60a40a3",
+            "mode": "cumulative",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 1
+          },
+          "incremental": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "f619787a0a348e83dcd8ff57b12de5fecbf2b37efc56b6b5fb10658c32e54ba4",
+            "mode": "incremental",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 1
+          },
+          "restatement": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "c3bd4df796817daa402cd9268d17d14766ac273ec9309ab51c511a6288b5f16e",
+            "mode": "cumulative",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 2
+          }
+        }
+      },
+      "stream_descriptor": {
+        "append_binding": "BEFORE_SUFFIX_ADMISSION",
+        "before_witness_max_bytes": 262144,
+        "caller_max_bytes": 1048576,
+        "checkpoint_magic": "QBTFC002",
+        "chunk_finalizes_observations": false,
+        "default_promotion": false,
+        "maximum_admissions": 4096,
+        "owner_metadata_max_bytes": 4194304,
+        "root_binding": "BEFORE_ORIGINAL_EXECUTION",
+        "schema": "quantbt.financial_input_stream_descriptor.v2"
+      },
+      "versions": {
+        "core_abi": "0.5",
+        "data_schema": "quantbt.data_capability_manifest.v1",
+        "instrument_schema": "quantbt.instrument_definition.v1",
+        "native_api": "0.4",
+        "numeric_policy": "quantbt.numeric_policy.v1",
+        "request_schema": "quantbt.execution_request.q121.v1",
+        "result_schema": "quantbt.execution_result.q121.v1"
+      },
+      "working_spot_pin": {
+        "clock_ns": [
+          11,
+          18,
+          21
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_group_shapes": {
+          "different_order": "REFUSED",
+          "reversed_sequence": "REFUSED",
+          "single_member": "REFUSED"
+        },
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        },
+        "request_fingerprint": "0df57b8515678b91d91e367ee357fa7f7fcc2fb2779b0b618ac57be701680ce1",
+        "source_roots": [
+          1000,
+          1001
+        ],
+        "through": [
+          101,
+          2
+        ]
+      }
+    },
+    "direct-predecessor": {
+      "apf_projection": {
+        "actual_account_delta_authority": "Q121_SEALED_PRODUCER",
+        "cutoffs": [
+          28,
+          29,
+          40
+        ],
+        "expected_fee_counts": [
+          3,
+          2
+        ],
+        "new_financial_dispatches": 0,
+        "observed_counts": [
+          0,
+          2,
+          3
+        ],
+        "quantities": [
+          -1,
+          1
+        ],
+        "report_ids": [
+          21,
+          22
+        ],
+        "scope": "LITERAL_Q121_REPORT_COLUMN_FIXTURE",
+        "single_terminal_nav": 1033
+      },
+      "baseline_fingerprint": "59d063c21c3fe4fb8e064aa604a1046c83787e712920cfaddda35c3ca07d8fc7",
+      "batch_ingress": {
+        "capability": "order_recorded_correction_batch_v1",
+        "clock_ns": [
+          11,
+          18,
+          29
+        ],
+        "duplicate_order": "REFUSED",
+        "financial_dispatch_calls": 0,
+        "orders": [
+          10,
+          20
+        ],
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        }
+      },
+      "candidate": "fd155c42abd78b26f9c5183680a3e6c5e74eb0a9",
+      "capabilities": [
+        "financial_account_v1",
+        "financial_action_receipt_frontier_v1",
+        "financial_actual_clock_v2",
+        "financial_actual_work_v1",
+        "financial_bar_controller_actual_work_v1",
+        "financial_carry_trace_rows_v1",
+        "financial_carry_v1",
+        "financial_cross_margin_gross_v1",
+        "financial_envelope_v1",
+        "financial_fx_invalidation_v1",
+        "financial_imported_fx_invalidation_boundary_v1",
+        "financial_imported_fx_source_boundary_v1",
+        "financial_imported_opening_frontier_v1",
+        "financial_imported_product_boundary_v1",
+        "financial_observation_budget_v2",
+        "financial_observations_v1",
+        "financial_ohlc_controller_audit_v2",
+        "financial_ohlc_controller_v1",
+        "financial_outcome_audit_v1",
+        "financial_product_claim_revision_v2",
+        "financial_product_fill_revision_v1",
+        "financial_product_model_restatement_v3",
+        "financial_products_v1",
+        "financial_risk_v1",
+        "financial_stream_committed_risk_report_v1",
+        "historical_funding_entitlement_v1",
+        "liquidity_execution_v1",
+        "order_account_close_all_v1",
+        "order_algorithms_v1",
+        "order_business_responses_v1",
+        "order_contingent_bracket_v1",
+        "order_depth_definition_epoch_v1",
+        "order_depth_quote_fok_residual_v1",
+        "order_effective_rules_v1",
+        "order_execution_v1",
+        "order_maintenance_ioc_v1",
+        "order_maintenance_latency_v1",
+        "order_modeled_immediate_match_frontier_v1",
+        "order_modeled_immediate_match_ownership_v1",
+        "order_modeled_opportunity_eligibility_v1",
+        "order_modeled_price_grid_reserve_v1",
+        "order_protective_expiry_v1",
+        "order_protective_handoff_v2",
+        "order_raw_correction_authority_v1",
+        "order_recorded_algorithms_v1",
+        "order_recorded_checkpoint_integrity_v1",
+        "order_recorded_correction_batch_v1",
+        "order_recorded_correction_group_v1",
+        "order_recorded_cumulative_confirmation_v1",
+        "order_recorded_cumulative_restatement_v2",
+        "order_recorded_cumulative_working_correction_v1",
+        "order_recorded_filled_terminal_frontier_v1",
+        "order_recorded_gross_linear_product_restatement_v1",
+        "order_recorded_gross_linear_product_risk_v1",
+        "order_recorded_gross_risk_v1",
+        "order_recorded_limit_and_reduce_integrity_v1",
+        "order_recorded_reports_v1",
+        "order_recorded_revision_frontier_v1",
+        "order_recorded_spot_reduce_integrity_v1",
+        "order_recorded_working_linear_no_hold_correction_v1",
+        "order_recorded_working_linear_reduction_correction_v1",
+        "order_recorded_working_spot_correction_v1",
+        "order_recorded_working_spot_quantity_correction_v1",
+        "order_recorded_working_spot_reduction_correction_v1",
+        "order_recorded_working_spot_reduction_group_v1",
+        "order_report_frontiers_v1",
+        "order_revised_reduce_integrity_v1",
+        "order_revised_spot_reduce_integrity_v1",
+        "order_risk_observations_v1",
+        "order_risk_observations_v2",
+        "order_spot_liquid_owned_reduction_v1",
+        "package_execution_v1",
+        "package_parent_control_v1"
+      ],
+      "checkpoint_reads": 0,
+      "core": {
+        "bytes": 2573967,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099"
+      },
+      "core_modules": 424,
+      "correction_group_ingress": {
+        "clock_ns": [
+          11,
+          18,
+          21
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_group_shapes": {
+          "different_order": "REFUSED",
+          "reversed_sequence": "REFUSED",
+          "single_member": "REFUSED"
+        },
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        },
+        "request_fingerprint": "b40bda0c03b3e8795ae643d3107b0f43afd80376b52014b7940f52447b7cc772",
+        "source_roots": [
+          1000,
+          1001
+        ],
+        "through": [
+          101,
+          2
+        ]
+      },
+      "elf_path": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "68391e3bc388758c9b107cb38a960cba95f339000bc52dc0534e0edf41dbba3f",
+      "expiry_ingress": {
+        "capability": "order_recorded_linear_product_expiry_retirement_v1",
+        "economic_availability_receipt_ns": [
+          16,
+          17,
+          18
+        ],
+        "financial_dispatch_calls": 0,
+        "missing_authority": {
+          "isolated/without_bundle": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "isolated/without_plan": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "pooled-cross/without_bundle": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "pooled-cross/without_plan": {
+            "component": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            },
+            "mapping": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            }
+          }
+        },
+        "outcomes": {
+          "isolated/legacy": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "isolated/retirement": {
+            "component": "MISSING_NATIVE_CAPABILITY",
+            "mapping": "MISSING_NATIVE_CAPABILITY",
+            "typed": "MISSING_NATIVE_CAPABILITY"
+          },
+          "pooled-cross/legacy": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "pooled-cross/retirement": {
+            "component": "MISSING_NATIVE_CAPABILITY",
+            "mapping": "MISSING_NATIVE_CAPABILITY",
+            "typed": "MISSING_NATIVE_CAPABILITY"
+          }
+        }
+      },
+      "expiry_projection": {
+        "actual_cash_authority": "Q121_SEALED_PRODUCER",
+        "correction_clock_ns": [
+          12,
+          24
+        ],
+        "cutoffs": [
+          17,
+          18,
+          23,
+          24,
+          35
+        ],
+        "expiry_clock_ns": [
+          16,
+          18
+        ],
+        "financial_dispatches": 0,
+        "observed_counts": [
+          0,
+          1,
+          1,
+          2,
+          3
+        ],
+        "projected_quantities": [
+          0,
+          -1
+        ],
+        "report_ids": [
+          31,
+          32
+        ],
+        "scope": "LITERAL_EXPIRY_AND_CORRECTION_COLUMNS"
+      },
+      "financial_executions": 0,
+      "ingress": {
+        "authenticated_clock": [
+          10,
+          18,
+          20
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_v2_shapes": {
+          "invalid_total": "REFUSED",
+          "no_correction": "REFUSED",
+          "non_integer_total": "REFUSED",
+          "same_replacement": "REFUSED",
+          "same_root": "REFUSED"
+        },
+        "outcomes": {
+          "V1-component": "ACCEPTED",
+          "V1-mapping": "ACCEPTED",
+          "V1-typed": "ACCEPTED",
+          "V2-component": "ACCEPTED",
+          "V2-mapping": "ACCEPTED",
+          "V2-typed": "ACCEPTED"
+        },
+        "request_fingerprints": {
+          "V1": "d59d5491b6330b729c2ddafd24f75464ae822b1832ba10cd7bf8feed70cc348e",
+          "V2": "33a396462277556caf2783e3153246eeab86358bed817663344f5844908a9e90"
+        }
+      },
+      "native_wheel_sha256": "29563d143caf07fafc2ae8a08a05b432113ed4625487deb595ca813de1199423",
+      "recorded_restatement_guard": "BOUNDARY_ACCEPTED",
+      "required_fingerprint": "a5a1164c5948c5dd97d65d952fa11679f98b4fcea3f0c351f79ade109e6172e6",
+      "single_working_spot_pin": {
+        "advertised": true,
+        "financial_dispatch_calls": 0,
+        "forms": {
+          "cumulative": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "0a7bfa9c51b2b232cc166c1d653acd557deec8c14a51fbd34ec79603a60a40a3",
+            "mode": "cumulative",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 1
+          },
+          "incremental": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "f619787a0a348e83dcd8ff57b12de5fecbf2b37efc56b6b5fb10658c32e54ba4",
+            "mode": "incremental",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 1
+          },
+          "restatement": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "c3bd4df796817daa402cd9268d17d14766ac273ec9309ab51c511a6288b5f16e",
+            "mode": "cumulative",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 2
+          }
+        }
+      },
+      "stream_descriptor": {
+        "append_binding": "BEFORE_SUFFIX_ADMISSION",
+        "before_witness_max_bytes": 262144,
+        "caller_max_bytes": 1048576,
+        "checkpoint_magic": "QBTFC002",
+        "chunk_finalizes_observations": false,
+        "default_promotion": false,
+        "maximum_admissions": 4096,
+        "owner_metadata_max_bytes": 4194304,
+        "root_binding": "BEFORE_ORIGINAL_EXECUTION",
+        "schema": "quantbt.financial_input_stream_descriptor.v2"
+      },
+      "versions": {
+        "core_abi": "0.5",
+        "data_schema": "quantbt.data_capability_manifest.v1",
+        "instrument_schema": "quantbt.instrument_definition.v1",
+        "native_api": "0.4",
+        "numeric_policy": "quantbt.numeric_policy.v1",
+        "request_schema": "quantbt.execution_request.q121.v1",
+        "result_schema": "quantbt.execution_result.q121.v1"
+      },
+      "working_spot_pin": {
+        "clock_ns": [
+          11,
+          18,
+          21
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_group_shapes": {
+          "different_order": "REFUSED",
+          "reversed_sequence": "REFUSED",
+          "single_member": "REFUSED"
+        },
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        },
+        "request_fingerprint": "0df57b8515678b91d91e367ee357fa7f7fcc2fb2779b0b618ac57be701680ce1",
+        "source_roots": [
+          1000,
+          1001
+        ],
+        "through": [
+          101,
+          2
+        ]
+      }
+    },
+    "rebuilt-current": {
+      "apf_projection": {
+        "actual_account_delta_authority": "Q121_SEALED_PRODUCER",
+        "cutoffs": [
+          28,
+          29,
+          40
+        ],
+        "expected_fee_counts": [
+          3,
+          2
+        ],
+        "new_financial_dispatches": 0,
+        "observed_counts": [
+          0,
+          2,
+          3
+        ],
+        "quantities": [
+          -1,
+          1
+        ],
+        "report_ids": [
+          21,
+          22
+        ],
+        "scope": "LITERAL_Q121_REPORT_COLUMN_FIXTURE",
+        "single_terminal_nav": 1033
+      },
+      "baseline_fingerprint": "59d063c21c3fe4fb8e064aa604a1046c83787e712920cfaddda35c3ca07d8fc7",
+      "batch_ingress": {
+        "capability": "order_recorded_correction_batch_v1",
+        "clock_ns": [
+          11,
+          18,
+          29
+        ],
+        "duplicate_order": "REFUSED",
+        "financial_dispatch_calls": 0,
+        "orders": [
+          10,
+          20
+        ],
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        }
+      },
+      "candidate": "fd155c42abd78b26f9c5183680a3e6c5e74eb0a9",
+      "capabilities": [
+        "financial_account_v1",
+        "financial_action_receipt_frontier_v1",
+        "financial_actual_clock_v2",
+        "financial_actual_work_v1",
+        "financial_bar_controller_actual_work_v1",
+        "financial_carry_trace_rows_v1",
+        "financial_carry_v1",
+        "financial_cross_margin_gross_v1",
+        "financial_envelope_v1",
+        "financial_fx_invalidation_v1",
+        "financial_imported_fx_invalidation_boundary_v1",
+        "financial_imported_fx_source_boundary_v1",
+        "financial_imported_opening_frontier_v1",
+        "financial_imported_product_boundary_v1",
+        "financial_observation_budget_v2",
+        "financial_observations_v1",
+        "financial_ohlc_controller_audit_v2",
+        "financial_ohlc_controller_v1",
+        "financial_outcome_audit_v1",
+        "financial_product_claim_revision_v2",
+        "financial_product_fill_revision_v1",
+        "financial_product_model_restatement_v3",
+        "financial_products_v1",
+        "financial_risk_v1",
+        "financial_stream_committed_risk_report_v1",
+        "historical_funding_entitlement_v1",
+        "liquidity_execution_v1",
+        "order_account_close_all_v1",
+        "order_algorithms_v1",
+        "order_business_responses_v1",
+        "order_contingent_bracket_v1",
+        "order_depth_definition_epoch_v1",
+        "order_depth_quote_fok_residual_v1",
+        "order_effective_rules_v1",
+        "order_execution_v1",
+        "order_maintenance_ioc_v1",
+        "order_maintenance_latency_v1",
+        "order_modeled_immediate_match_frontier_v1",
+        "order_modeled_immediate_match_ownership_v1",
+        "order_modeled_opportunity_eligibility_v1",
+        "order_modeled_price_grid_reserve_v1",
+        "order_protective_expiry_v1",
+        "order_protective_handoff_v2",
+        "order_raw_correction_authority_v1",
+        "order_recorded_algorithms_v1",
+        "order_recorded_checkpoint_integrity_v1",
+        "order_recorded_correction_batch_v1",
+        "order_recorded_correction_group_v1",
+        "order_recorded_cumulative_confirmation_v1",
+        "order_recorded_cumulative_restatement_v2",
+        "order_recorded_cumulative_working_correction_v1",
+        "order_recorded_filled_terminal_frontier_v1",
+        "order_recorded_gross_linear_product_restatement_v1",
+        "order_recorded_gross_linear_product_risk_v1",
+        "order_recorded_gross_risk_v1",
+        "order_recorded_limit_and_reduce_integrity_v1",
+        "order_recorded_linear_product_expiry_retirement_v1",
+        "order_recorded_reports_v1",
+        "order_recorded_revision_frontier_v1",
+        "order_recorded_spot_reduce_integrity_v1",
+        "order_recorded_working_linear_no_hold_correction_v1",
+        "order_recorded_working_linear_reduction_correction_v1",
+        "order_recorded_working_spot_correction_v1",
+        "order_recorded_working_spot_quantity_correction_v1",
+        "order_recorded_working_spot_reduction_correction_v1",
+        "order_recorded_working_spot_reduction_group_v1",
+        "order_report_frontiers_v1",
+        "order_revised_reduce_integrity_v1",
+        "order_revised_spot_reduce_integrity_v1",
+        "order_risk_observations_v1",
+        "order_risk_observations_v2",
+        "order_spot_liquid_owned_reduction_v1",
+        "package_execution_v1",
+        "package_parent_control_v1"
+      ],
+      "checkpoint_reads": 0,
+      "core": {
+        "bytes": 2573967,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099"
+      },
+      "core_modules": 424,
+      "correction_group_ingress": {
+        "clock_ns": [
+          11,
+          18,
+          21
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_group_shapes": {
+          "different_order": "REFUSED",
+          "reversed_sequence": "REFUSED",
+          "single_member": "REFUSED"
+        },
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        },
+        "request_fingerprint": "b40bda0c03b3e8795ae643d3107b0f43afd80376b52014b7940f52447b7cc772",
+        "source_roots": [
+          1000,
+          1001
+        ],
+        "through": [
+          101,
+          2
+        ]
+      },
+      "elf_path": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "2d06a4187b6a237b1b4f0cc60cf5c41f615bf405fdaf31594509293061f6fe3b",
+      "expiry_ingress": {
+        "capability": "order_recorded_linear_product_expiry_retirement_v1",
+        "economic_availability_receipt_ns": [
+          16,
+          17,
+          18
+        ],
+        "financial_dispatch_calls": 0,
+        "missing_authority": {
+          "isolated/without_bundle": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "isolated/without_plan": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "pooled-cross/without_bundle": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "pooled-cross/without_plan": {
+            "component": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            },
+            "mapping": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            }
+          }
+        },
+        "outcomes": {
+          "isolated/legacy": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "isolated/retirement": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "pooled-cross/legacy": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "pooled-cross/retirement": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          }
+        }
+      },
+      "expiry_projection": {
+        "actual_cash_authority": "Q121_SEALED_PRODUCER",
+        "correction_clock_ns": [
+          12,
+          24
+        ],
+        "cutoffs": [
+          17,
+          18,
+          23,
+          24,
+          35
+        ],
+        "expiry_clock_ns": [
+          16,
+          18
+        ],
+        "financial_dispatches": 0,
+        "observed_counts": [
+          0,
+          1,
+          1,
+          2,
+          3
+        ],
+        "projected_quantities": [
+          0,
+          -1
+        ],
+        "report_ids": [
+          31,
+          32
+        ],
+        "scope": "LITERAL_EXPIRY_AND_CORRECTION_COLUMNS"
+      },
+      "financial_executions": 0,
+      "ingress": {
+        "authenticated_clock": [
+          10,
+          18,
+          20
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_v2_shapes": {
+          "invalid_total": "REFUSED",
+          "no_correction": "REFUSED",
+          "non_integer_total": "REFUSED",
+          "same_replacement": "REFUSED",
+          "same_root": "REFUSED"
+        },
+        "outcomes": {
+          "V1-component": "ACCEPTED",
+          "V1-mapping": "ACCEPTED",
+          "V1-typed": "ACCEPTED",
+          "V2-component": "ACCEPTED",
+          "V2-mapping": "ACCEPTED",
+          "V2-typed": "ACCEPTED"
+        },
+        "request_fingerprints": {
+          "V1": "d59d5491b6330b729c2ddafd24f75464ae822b1832ba10cd7bf8feed70cc348e",
+          "V2": "33a396462277556caf2783e3153246eeab86358bed817663344f5844908a9e90"
+        }
+      },
+      "native_wheel_sha256": "db9c899bc34830e6695fe51c4c227094575cc3c0d6d81287185fe51c93edf4de",
+      "recorded_restatement_guard": "BOUNDARY_ACCEPTED",
+      "required_fingerprint": "a5a1164c5948c5dd97d65d952fa11679f98b4fcea3f0c351f79ade109e6172e6",
+      "single_working_spot_pin": {
+        "advertised": true,
+        "financial_dispatch_calls": 0,
+        "forms": {
+          "cumulative": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "0a7bfa9c51b2b232cc166c1d653acd557deec8c14a51fbd34ec79603a60a40a3",
+            "mode": "cumulative",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 1
+          },
+          "incremental": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "f619787a0a348e83dcd8ff57b12de5fecbf2b37efc56b6b5fb10658c32e54ba4",
+            "mode": "incremental",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 1
+          },
+          "restatement": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "c3bd4df796817daa402cd9268d17d14766ac273ec9309ab51c511a6288b5f16e",
+            "mode": "cumulative",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 2
+          }
+        }
+      },
+      "stream_descriptor": {
+        "append_binding": "BEFORE_SUFFIX_ADMISSION",
+        "before_witness_max_bytes": 262144,
+        "caller_max_bytes": 1048576,
+        "checkpoint_magic": "QBTFC002",
+        "chunk_finalizes_observations": false,
+        "default_promotion": false,
+        "maximum_admissions": 4096,
+        "owner_metadata_max_bytes": 4194304,
+        "root_binding": "BEFORE_ORIGINAL_EXECUTION",
+        "schema": "quantbt.financial_input_stream_descriptor.v2"
+      },
+      "versions": {
+        "core_abi": "0.5",
+        "data_schema": "quantbt.data_capability_manifest.v1",
+        "instrument_schema": "quantbt.instrument_definition.v1",
+        "native_api": "0.4",
+        "numeric_policy": "quantbt.numeric_policy.v1",
+        "request_schema": "quantbt.execution_request.q121.v1",
+        "result_schema": "quantbt.execution_result.q121.v1"
+      },
+      "working_spot_pin": {
+        "clock_ns": [
+          11,
+          18,
+          21
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_group_shapes": {
+          "different_order": "REFUSED",
+          "reversed_sequence": "REFUSED",
+          "single_member": "REFUSED"
+        },
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        },
+        "request_fingerprint": "0df57b8515678b91d91e367ee357fa7f7fcc2fb2779b0b618ac57be701680ce1",
+        "source_roots": [
+          1000,
+          1001
+        ],
+        "through": [
+          101,
+          2
+        ]
+      }
+    },
+    "rebuilt-predecessor": {
+      "apf_projection": {
+        "actual_account_delta_authority": "Q121_SEALED_PRODUCER",
+        "cutoffs": [
+          28,
+          29,
+          40
+        ],
+        "expected_fee_counts": [
+          3,
+          2
+        ],
+        "new_financial_dispatches": 0,
+        "observed_counts": [
+          0,
+          2,
+          3
+        ],
+        "quantities": [
+          -1,
+          1
+        ],
+        "report_ids": [
+          21,
+          22
+        ],
+        "scope": "LITERAL_Q121_REPORT_COLUMN_FIXTURE",
+        "single_terminal_nav": 1033
+      },
+      "baseline_fingerprint": "59d063c21c3fe4fb8e064aa604a1046c83787e712920cfaddda35c3ca07d8fc7",
+      "batch_ingress": {
+        "capability": "order_recorded_correction_batch_v1",
+        "clock_ns": [
+          11,
+          18,
+          29
+        ],
+        "duplicate_order": "REFUSED",
+        "financial_dispatch_calls": 0,
+        "orders": [
+          10,
+          20
+        ],
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        }
+      },
+      "candidate": "fd155c42abd78b26f9c5183680a3e6c5e74eb0a9",
+      "capabilities": [
+        "financial_account_v1",
+        "financial_action_receipt_frontier_v1",
+        "financial_actual_clock_v2",
+        "financial_actual_work_v1",
+        "financial_bar_controller_actual_work_v1",
+        "financial_carry_trace_rows_v1",
+        "financial_carry_v1",
+        "financial_cross_margin_gross_v1",
+        "financial_envelope_v1",
+        "financial_fx_invalidation_v1",
+        "financial_imported_fx_invalidation_boundary_v1",
+        "financial_imported_fx_source_boundary_v1",
+        "financial_imported_opening_frontier_v1",
+        "financial_imported_product_boundary_v1",
+        "financial_observation_budget_v2",
+        "financial_observations_v1",
+        "financial_ohlc_controller_audit_v2",
+        "financial_ohlc_controller_v1",
+        "financial_outcome_audit_v1",
+        "financial_product_claim_revision_v2",
+        "financial_product_fill_revision_v1",
+        "financial_product_model_restatement_v3",
+        "financial_products_v1",
+        "financial_risk_v1",
+        "financial_stream_committed_risk_report_v1",
+        "historical_funding_entitlement_v1",
+        "liquidity_execution_v1",
+        "order_account_close_all_v1",
+        "order_algorithms_v1",
+        "order_business_responses_v1",
+        "order_contingent_bracket_v1",
+        "order_depth_definition_epoch_v1",
+        "order_depth_quote_fok_residual_v1",
+        "order_effective_rules_v1",
+        "order_execution_v1",
+        "order_maintenance_ioc_v1",
+        "order_maintenance_latency_v1",
+        "order_modeled_immediate_match_frontier_v1",
+        "order_modeled_immediate_match_ownership_v1",
+        "order_modeled_opportunity_eligibility_v1",
+        "order_modeled_price_grid_reserve_v1",
+        "order_protective_expiry_v1",
+        "order_protective_handoff_v2",
+        "order_raw_correction_authority_v1",
+        "order_recorded_algorithms_v1",
+        "order_recorded_checkpoint_integrity_v1",
+        "order_recorded_correction_batch_v1",
+        "order_recorded_correction_group_v1",
+        "order_recorded_cumulative_confirmation_v1",
+        "order_recorded_cumulative_restatement_v2",
+        "order_recorded_cumulative_working_correction_v1",
+        "order_recorded_filled_terminal_frontier_v1",
+        "order_recorded_gross_linear_product_restatement_v1",
+        "order_recorded_gross_linear_product_risk_v1",
+        "order_recorded_gross_risk_v1",
+        "order_recorded_limit_and_reduce_integrity_v1",
+        "order_recorded_reports_v1",
+        "order_recorded_revision_frontier_v1",
+        "order_recorded_spot_reduce_integrity_v1",
+        "order_recorded_working_linear_no_hold_correction_v1",
+        "order_recorded_working_linear_reduction_correction_v1",
+        "order_recorded_working_spot_correction_v1",
+        "order_recorded_working_spot_quantity_correction_v1",
+        "order_recorded_working_spot_reduction_correction_v1",
+        "order_recorded_working_spot_reduction_group_v1",
+        "order_report_frontiers_v1",
+        "order_revised_reduce_integrity_v1",
+        "order_revised_spot_reduce_integrity_v1",
+        "order_risk_observations_v1",
+        "order_risk_observations_v2",
+        "order_spot_liquid_owned_reduction_v1",
+        "package_execution_v1",
+        "package_parent_control_v1"
+      ],
+      "checkpoint_reads": 0,
+      "core": {
+        "bytes": 2573967,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099"
+      },
+      "core_modules": 424,
+      "correction_group_ingress": {
+        "clock_ns": [
+          11,
+          18,
+          21
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_group_shapes": {
+          "different_order": "REFUSED",
+          "reversed_sequence": "REFUSED",
+          "single_member": "REFUSED"
+        },
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        },
+        "request_fingerprint": "b40bda0c03b3e8795ae643d3107b0f43afd80376b52014b7940f52447b7cc772",
+        "source_roots": [
+          1000,
+          1001
+        ],
+        "through": [
+          101,
+          2
+        ]
+      },
+      "elf_path": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "68391e3bc388758c9b107cb38a960cba95f339000bc52dc0534e0edf41dbba3f",
+      "expiry_ingress": {
+        "capability": "order_recorded_linear_product_expiry_retirement_v1",
+        "economic_availability_receipt_ns": [
+          16,
+          17,
+          18
+        ],
+        "financial_dispatch_calls": 0,
+        "missing_authority": {
+          "isolated/without_bundle": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "isolated/without_plan": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "pooled-cross/without_bundle": {
+            "component": {
+              "status": "ACCEPTED_WITHOUT_AUTHORITY"
+            },
+            "mapping": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            }
+          },
+          "pooled-cross/without_plan": {
+            "component": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            },
+            "mapping": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            },
+            "product": {
+              "message": "product expiry retirement requires recorded gross order risk authority",
+              "status": "REFUSED"
+            },
+            "typed": {
+              "message": "cross gross order margin requires live V2 ordinary or depth orders",
+              "status": "REFUSED"
+            }
+          }
+        },
+        "outcomes": {
+          "isolated/legacy": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "isolated/retirement": {
+            "component": "MISSING_NATIVE_CAPABILITY",
+            "mapping": "MISSING_NATIVE_CAPABILITY",
+            "typed": "MISSING_NATIVE_CAPABILITY"
+          },
+          "pooled-cross/legacy": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "pooled-cross/retirement": {
+            "component": "MISSING_NATIVE_CAPABILITY",
+            "mapping": "MISSING_NATIVE_CAPABILITY",
+            "typed": "MISSING_NATIVE_CAPABILITY"
+          }
+        }
+      },
+      "expiry_projection": {
+        "actual_cash_authority": "Q121_SEALED_PRODUCER",
+        "correction_clock_ns": [
+          12,
+          24
+        ],
+        "cutoffs": [
+          17,
+          18,
+          23,
+          24,
+          35
+        ],
+        "expiry_clock_ns": [
+          16,
+          18
+        ],
+        "financial_dispatches": 0,
+        "observed_counts": [
+          0,
+          1,
+          1,
+          2,
+          3
+        ],
+        "projected_quantities": [
+          0,
+          -1
+        ],
+        "report_ids": [
+          31,
+          32
+        ],
+        "scope": "LITERAL_EXPIRY_AND_CORRECTION_COLUMNS"
+      },
+      "financial_executions": 0,
+      "ingress": {
+        "authenticated_clock": [
+          10,
+          18,
+          20
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_v2_shapes": {
+          "invalid_total": "REFUSED",
+          "no_correction": "REFUSED",
+          "non_integer_total": "REFUSED",
+          "same_replacement": "REFUSED",
+          "same_root": "REFUSED"
+        },
+        "outcomes": {
+          "V1-component": "ACCEPTED",
+          "V1-mapping": "ACCEPTED",
+          "V1-typed": "ACCEPTED",
+          "V2-component": "ACCEPTED",
+          "V2-mapping": "ACCEPTED",
+          "V2-typed": "ACCEPTED"
+        },
+        "request_fingerprints": {
+          "V1": "d59d5491b6330b729c2ddafd24f75464ae822b1832ba10cd7bf8feed70cc348e",
+          "V2": "33a396462277556caf2783e3153246eeab86358bed817663344f5844908a9e90"
+        }
+      },
+      "native_wheel_sha256": "29563d143caf07fafc2ae8a08a05b432113ed4625487deb595ca813de1199423",
+      "recorded_restatement_guard": "BOUNDARY_ACCEPTED",
+      "required_fingerprint": "a5a1164c5948c5dd97d65d952fa11679f98b4fcea3f0c351f79ade109e6172e6",
+      "single_working_spot_pin": {
+        "advertised": true,
+        "financial_dispatch_calls": 0,
+        "forms": {
+          "cumulative": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "0a7bfa9c51b2b232cc166c1d653acd557deec8c14a51fbd34ec79603a60a40a3",
+            "mode": "cumulative",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 1
+          },
+          "incremental": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "f619787a0a348e83dcd8ff57b12de5fecbf2b37efc56b6b5fb10658c32e54ba4",
+            "mode": "incremental",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 1
+          },
+          "restatement": {
+            "clock_ns": [
+              10,
+              18,
+              20
+            ],
+            "explicit_fingerprint": "c3bd4df796817daa402cd9268d17d14766ac273ec9309ab51c511a6288b5f16e",
+            "mode": "cumulative",
+            "outcomes": {
+              "component": "ACCEPTED",
+              "mapping": "ACCEPTED",
+              "typed": "ACCEPTED"
+            },
+            "schema": 2
+          }
+        }
+      },
+      "stream_descriptor": {
+        "append_binding": "BEFORE_SUFFIX_ADMISSION",
+        "before_witness_max_bytes": 262144,
+        "caller_max_bytes": 1048576,
+        "checkpoint_magic": "QBTFC002",
+        "chunk_finalizes_observations": false,
+        "default_promotion": false,
+        "maximum_admissions": 4096,
+        "owner_metadata_max_bytes": 4194304,
+        "root_binding": "BEFORE_ORIGINAL_EXECUTION",
+        "schema": "quantbt.financial_input_stream_descriptor.v2"
+      },
+      "versions": {
+        "core_abi": "0.5",
+        "data_schema": "quantbt.data_capability_manifest.v1",
+        "instrument_schema": "quantbt.instrument_definition.v1",
+        "native_api": "0.4",
+        "numeric_policy": "quantbt.numeric_policy.v1",
+        "request_schema": "quantbt.execution_request.q121.v1",
+        "result_schema": "quantbt.execution_result.q121.v1"
+      },
+      "working_spot_pin": {
+        "clock_ns": [
+          11,
+          18,
+          21
+        ],
+        "financial_dispatch_calls": 0,
+        "invalid_group_shapes": {
+          "different_order": "REFUSED",
+          "reversed_sequence": "REFUSED",
+          "single_member": "REFUSED"
+        },
+        "outcomes": {
+          "component": "ACCEPTED",
+          "mapping": "ACCEPTED",
+          "typed": "ACCEPTED"
+        },
+        "request_fingerprint": "0df57b8515678b91d91e367ee357fa7f7fcc2fb2779b0b618ac57be701680ce1",
+        "source_roots": [
+          1000,
+          1001
+        ],
+        "through": [
+          101,
+          2
+        ]
+      }
+    }
+  },
+  "new_financial_executions": 0,
+  "new_restore_executions": 0,
+  "oma_at_exit": "ee431a9196ceff73cad4af571ea838989a3c7c40",
+  "opportunity_regression_cases": 6,
+  "pack_sha256": "fd1e10dc3d4f5ec81b9153eea0f1eb2a60d2e749433aa816eed93f7160c05ccb",
+  "parents": [
+    "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+    "6f18f1aa3656f650e1b3735026f8418baf756161"
+  ],
+  "pre_session_decisions": {
+    "ACCEPTED": 132,
+    "MISSING_NATIVE_CAPABILITY": 12
+  },
+  "prior_reader_candidate": "db48aaa67fb88788d1c0280aee5f7c90c4cdd0a3",
+  "prior_reader_cases_per_role": 173,
+  "q121": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+  "q121_observed_at_exit": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+  "reader_cases_per_role": 184,
+  "retained_failed_ingress_attempts": {
+    "attempt-127-ingress-expiry-115": {
+      "exit_code": 1,
+      "key": "direct-current",
+      "last_allocated_bytes": 39690240,
+      "sha256": "4ca6482fded2fb4e15ba91d1f87633f54bc4d040196fb605421092b57deb498b",
+      "unmounted": true
+    },
+    "attempt-128-ingress-expiry-115": {
+      "exit_code": 1,
+      "key": "direct-current",
+      "last_allocated_bytes": 39690240,
+      "sha256": "bcd8859ff57f447741045d967211adef2a30e8abd840d745cfa0cef3ef1cea10",
+      "unmounted": true
+    }
+  },
+  "roles": {
+    "direct": {
+      "artifact": {
+        "bytes": 2573967,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099"
+      },
+      "cli_children": 3,
+      "cli_import_counts": [
+        387,
+        377,
+        375
+      ],
+      "imported_modules": 499,
+      "junit_sha256": "6c7d7fc1f6f9a15826540a717d23a7de71f200e93cd0ebcd885f79e28ab55b11",
+      "total": 184
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2573967,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099"
+      },
+      "cli_children": 3,
+      "cli_import_counts": [
+        387,
+        377,
+        375
+      ],
+      "imported_modules": 499,
+      "junit_sha256": "527c164428c9827e4b926161fb3de8b27be876c8dd04d32a5e7643075138511d",
+      "total": 184
+    },
+    "source": {
+      "artifact": null,
+      "cli_children": 3,
+      "cli_import_counts": [
+        387,
+        377,
+        375
+      ],
+      "imported_modules": 499,
+      "junit_sha256": "dc5c0dd622aa4019a6a326ae7820d75fb1d552ab07b51e7da5b6e48e0be8ce07",
+      "total": 184
+    }
+  },
+  "rust_changed": [
+    "rust/crates/quantbt-engine/src/account/carry/imported_product_boundary.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/account_feedback.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/mod.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/product_expiry.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/reports.rs",
+    "rust/crates/quantbt-engine/src/account/carry/runtime.rs",
+    "rust/crates/quantbt-engine/src/account/products/settlement.rs",
+    "rust/crates/quantbt-engine/src/account/products/types.rs",
+    "rust/crates/quantbt-engine/src/checkpoint_codec/labels.rs",
+    "rust/native_event/src/financial_transport.rs",
+    "rust/native_event/src/product_request.rs"
+  ],
+  "status": "SCOPED_115_READERS_APF_VALID_INGRESS_PASS_COMPONENT_AUTHORITY_OPEN",
+  "tree": "55923eb897b240d2333e2d28224040bf0f7c90f3"
+}

@@ -1,0 +1,227 @@
+{
+  "archived_members": 6,
+  "combined_scope_owner_gates": [
+    "Independent signoff",
+    "Checkpoint cross-generation and rollback",
+    "Full signed result readback and representative actual/venue/profile gates"
+  ],
+  "foreign_refusals": {
+    "direct": 3,
+    "oma112": 3,
+    "rebuilt": 3
+  },
+  "holdout_looks": 0,
+  "new_financial_executions": 0,
+  "oma_candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "oma_cleanup_protected_files": 89,
+  "oma_families": [
+    "campaign",
+    "package-budget",
+    "stp"
+  ],
+  "oma_publication": "b79f0bbb5049145edce7dd2b74b9f35d2d916e1c",
+  "oma_receipt_sha256": "9cd26785cf76a044cb1463de6b196bc75f868dbcff07b436bf2adbe803ce7d3c",
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/cold-capture.json": "43de9628c372d3e6642a1d20fb29a76f215674f21482ac6b56701f5c06b55adf",
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/exit-custody.json": "4c74062b3cae7cfca78f299937a9bd79b4d20ed5784a7514110210694c8330f2",
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/isolated-inputs.bin.gz": "1d885424a9850b361279572e22d7daf3bba4c61e3f2a9c536f7253e20fb57ffa",
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/isolated-opening.bin.gz": "c722207f68d244dcb9e32273fc2187d4b3602f06feceda861778919c069929c3",
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/isolated-partial.bin.gz": "45eba841c2c2cae7a6335c2850e5a8f32f47d487ed17721cb22e22af595fd1ba",
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/native61/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "ced1592c1adeeb19b5b2f044a75923f8c4508deff1af0b1020a40107f6841ff9",
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/pooled-cross-inputs.bin.gz": "fc949791213e2f400a869c591af2a9cb551a32b08bfe777a6ba32e8ab9dc7a33",
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/pooled-cross-opening.bin.gz": "a6f894f7fcbc35b4dd35bf4db81434766041d33d2687bab5559598d84f1e0748",
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/pooled-cross-partial.bin.gz": "4e5ba44ac32e3adc35edd25e4fff3fe54907e0edf3e429a1a0fbf48a00667c55",
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/producer-final/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "acec90c83dc00dce01eb1f7f69e8dcc0488bd93c0e2255f45db1db25dd9122e8",
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/producer-final/core-artifacts.json": "08c636388eefb8b4f1f3dea546a0ab84c45760bc64fbce12343eead8e804f600",
+    "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-12-checkpoint-and-rollback.json": "9cd26785cf76a044cb1463de6b196bc75f868dbcff07b436bf2adbe803ce7d3c",
+    "upgrade/local/oma-v1.2/tests/packages_q12111/test_package_cash_budget.py": "4efec2cdb1cc2211723c0e9c5effd867c0e7e27591e839d1cdcefbde4f48107c",
+    "upgrade/local/oma-v1.2/tests/q12116/test_oma_campaign_entry_slots.py": "cebd9c1f642140579c2030b3a2ba2955aa7f9695c8365c16da25669d09c95a12",
+    "upgrade/local/oma-v1.2/tests/q12116/test_oma_matching_constraints.py": "439ba8a40370d897e742d73241f277b57ffa6e47330f5fd824a1fb871a1792ec",
+    "upgrade/local/oma-v1.2/tests/q12116/test_physical_action_durable_receipts.py": "5eb031705072e5e706d9b922d86672a0237ae313538c14f480c1ed25085b7fd0",
+    "upgrade/local/oma-v1.2/tests/q12116/test_physical_imported_root_restore.py": "3d5d6c8b46586068022fe55fe1b74cc1b957d96e7a8d1f1ad5f4884fc036b432",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-17/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "b8e9b51a955c43c9ec3be51c48e17279498868ee76d9185b83d39e38e1e1da9d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-17/producer/core-artifacts.json": "d04115689103e43260d0fd3494b29e7f4154c5a3bd4ae45786ca767492165499",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/rust/crates/quantbt-engine/src/account/carry/stream_checkpoint.rs": "f1d4a1bf37eb0ea729b08d7f4f1489d28b7f9896d2188fa730dca527573a238e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/rust/crates/quantbt-engine/src/orders/execution_v1/types.rs": "8e6a11327cc45ed8151677804a642af0c44942ee09499584d2dfa8beb507addb",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/packages_q12111/test_package_cash_budget.py": "4efec2cdb1cc2211723c0e9c5effd867c0e7e27591e839d1cdcefbde4f48107c",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/q12116/test_imported_terminal_order_receipts.py": "604430fadecb785a224a66a8370c0c67295cbb69d9b2bcd80d48e2a7d0ba148b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/q12116/test_imported_working_order_handoff.py": "884724aa01b17672b9f92921c1a7060bdcefb9f600021452b8080b05b25393ef",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/q12116/test_oma_campaign_entry_slots.py": "cebd9c1f642140579c2030b3a2ba2955aa7f9695c8365c16da25669d09c95a12",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/q12116/test_oma_matching_constraints.py": "439ba8a40370d897e742d73241f277b57ffa6e47330f5fd824a1fb871a1792ec",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/q12116/test_physical_action_durable_receipts.py": "5eb031705072e5e706d9b922d86672a0237ae313538c14f480c1ed25085b7fd0",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/tests/q12116/test_physical_imported_root_restore.py": "3d5d6c8b46586068022fe55fe1b74cc1b957d96e7a8d1f1ad5f4884fc036b432",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/admission.json": "3f6264d444dc025037d62445ac29ffaa4035728dc0d87261319ac00b1e7ef090",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/checkpoint_probe.py": "9b798bd200d5a804e3cfd1809a65747ed512b6b27b15553ed870fb6cb59085c1",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/cleanup.json": "645c72ef12ab1745961b221b8bbfbff93c1ee4ef34cfae4f7783177e5023e515",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/cleanup.py": "1457619f1bfd374d457378e6e485338acc05f4396ab93bcb3983e72bd7445ff7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/composed-campaign.checkpoint": "b06a0144fffbfd76a5c674181ca2b90a8087f2d1560d5e28c7b5923a259f62d2",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/composed-capture.json": "3a94819a29a7fe920cedc6787a22ec9edd5c2b8467b3da677674fa8da807cd56",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/composed-package-budget.checkpoint": "d4e2d3ebbdafb0366a13f89e16edead93bb89430e686b218e721407dc50a0ced",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/composed-stp.checkpoint": "d878471a206fb12c7a1597148740369e0ad2da5886cbea6c7ca0e4ac11f74b19",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/direct-capture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/direct-capture.time": "4536468d92906b26d414bb5941f4ab6489fa66626e6119d9cc130cc4eb7ca4e3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/direct-install.log": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/direct-install.time": "d70b98279e4a89cb2cd41600bdd0f11b03fe783abca0d224dc92cebe55fc2228",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/direct-oma-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/direct-oma-check.time": "d69462657a27e451f3ab8ab5607f4d9e2bb0865578bea84a2aadf5e938daed1f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/direct-q121-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/direct-q121-check.time": "9d7fef2fe4061084475e99bfce5d01d78ee6e82fc4c29b5ccf26ba25b74e16a0",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/journal.jsonl": "c76b370a7fa9be9ce622ce1c0a9d8fc597745d76ae79167a46a96cc72aeb3041",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-campaign.checkpoint": "c142c2535a2a73d6576e97d6a42f36547809a6f10d296023f12d447a1bbd59b0",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-capture.json": "29a5f612e5a588acd5b53f01c781bb11c25df76ad749ef880d89a9d59497fea7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-capture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-capture.time": "90d07c80b05f110392ea3ef98ec726214305867f879d080cb5d5c2863fcc9fce",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-install.log": "29b65cc575c03530db0636a0369a1d077503d4a7b570c00bfff1001efeea4882",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-install.time": "e4896432a6b47abb53107993ebd81fc1e03507a35cc76e4bc0e55d95d21942f4",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-oma-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-oma-check.time": "4b95cd5c4da0687a51d56f1de7b27ffa6b07e8e624385fe153805cfa0436ad48",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-package-budget.checkpoint": "147b84d4c8c9ecf22140e8498b995f7ef385cd6009b3d65ec51c51f1ffe7e3af",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-stp.checkpoint": "101eebe73ac066b306946e6f2ca2a49bc944c67998792d5db2b898ff0c4d5b95",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/probe_entry.py": "91b8f1577a5a61edb99ae596f2727df012ba5223dcd02aa04c046b2ac77fde0a",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/q121122-install.log": "5c8fd90145cdeda099985846f3fe78764371719474358f8ed765e4a0515bee29",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/q121122-install.time": "5b3ece0a6dc5793b24049010b313abc680b792cf61aebfa51e64e6a1fe26e444",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/q121122-q121-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/q121122-q121-check.time": "e207d1704194897bf3bf95e997681abd94323332f4badc19dfda07c7037fc7bf",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/rebuilt-install.log": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/rebuilt-install.time": "362e7263b72e1593aa11b4d7f1f616192aa9259185ec56f99b4472a5c85e0d48",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/rebuilt-oma-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/rebuilt-oma-check.time": "25a7945624d5f829f929a998ad0b8a6d81fcd2dcd7d8e625206922c7f1842bae",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/rebuilt-q121-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/rebuilt-q121-check.time": "9e47c1c47d6a90088036519973a88e458b31b32827322f0c6e2d51480a1aa92d",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/run.py": "d8a355fa1a8ab5c755d9a51bbb06020222585c25030795dfd81a82c8a3a0500f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-direct-capture.json": "3856e856b0fb8ca95446c2ae6035609fd3aef454fd682675285911bf33ac9dd8",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-direct-oma-check.json": "2afad2c51b44eda25aa5669d164a2642e4ca0d6ef3cded0ac4dd5c8fd7114882",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-direct-q121-check.json": "469a25d79b2ec596666353c00b0b0b8034968716444a539dfbfd435158200e01",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-oma112-capture.json": "82b245fc59a8114fdc5f10079c946146be46d68dc9b84881fd17a2ec6b656fb7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-oma112-oma-check.json": "4494d6731d8e0dd65518fbdfbdd1c86a2876182cecb052e2d9d0b286e5fb6074",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-q121122-q121-check.json": "53d380dc1555a6858b927838a51805945b354bec9ceaa6623bef086a95928fbd",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-rebuilt-oma-check.json": "e64a7840134a31a394c71acd869765011257d44c14a0814eac180f22945b3351",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-rebuilt-q121-check.json": "a88c95753b8c7945ec460fc069a9b939240a333e010781df88c9fe21802b3088",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/core-artifacts.json": "daec4e3d301190ceda0d3b8db01aa772f7ba70db9948e5f1d2622962a09fb3a3",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-6/cleanup.json": "faf9222681d1fa5407e41550b66f025ba0a25dcf86e4a384eaba2965cf6e14ff",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-7/approved-producer-owner-receipt.json": "ce9a19a5bfd9f09222dd074a24461d552399a2fe0d704d206ed4d922384bb68f",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-7/cleanup.json": "64d60f11c2c0338ab7a69e0a79b826ab75737562816fa9ccacc3daf7814a87dd",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-7/oma112-capture.log": "03956ab9f18cc276b0dd6779545378fa365a02a96e62480030b732de5a5159a9",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-7/q121122-q121-check.json": "f09d338cc011dbbe908bd5951d3cbed3061471c36f9b3f9a9c9f5f21d89362f0",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-9/cleanup.json": "1a9a2ce21d9331ad8c87d8c4e7e15abbff4cb8fdc8bd8df7f758e195fa4abb2b",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-9/oma112-campaign.checkpoint": "c142c2535a2a73d6576e97d6a42f36547809a6f10d296023f12d447a1bbd59b0",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-9/oma112-capture.json": "29a5f612e5a588acd5b53f01c781bb11c25df76ad749ef880d89a9d59497fea7",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-9/oma112-capture.log": "dba3659cc4225a663806f7cb2b0fb5ee1a450ffe536db7c18fa3d5935116f0d6",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-9/oma112-package-budget.checkpoint": "147b84d4c8c9ecf22140e8498b995f7ef385cd6009b3d65ec51c51f1ffe7e3af",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-9/oma112-stp.checkpoint": "101eebe73ac066b306946e6f2ca2a49bc944c67998792d5db2b898ff0c4d5b95",
+    "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-9/q121122-q121-check.json": "53d380dc1555a6858b927838a51805945b354bec9ceaa6623bef086a95928fbd",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-business-response-frontier-130.json": "f21a3cf76696a2fd5113a834183993a8a76001afdeee2e34572eafe3ecac6597",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-130-business-response-frontier.json": "4f086c688e76abce03025c3a565aef1e527f4c7f0167b1ce2920cb5be7394fd8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-checkpoint-rollback-readback-130/admission.md": "f73f848676de72d5f65351aa264145f8a5ce8bde1bae6b807abdf99b8235de85",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/oma-checkpoint-rollback-readback-130/verify.py": "29218e9519074b8f367ba176612c7b1474be8ae16a9c3b08ed8f68a01f63ac2b"
+  },
+  "producer_cases": {
+    "isolated-opening.bin.gz": {
+      "callbacks": [
+        17,
+        18,
+        23,
+        31,
+        34
+      ],
+      "fills": [
+        220,
+        255
+      ],
+      "outcome": [
+        2.0,
+        6.0,
+        6.0,
+        0.5
+      ],
+      "terminal": [
+        34,
+        31
+      ]
+    },
+    "isolated-partial.bin.gz": {
+      "callbacks": [
+        17,
+        18,
+        23,
+        31,
+        34
+      ],
+      "fills": [
+        220,
+        255
+      ],
+      "outcome": [
+        2.0,
+        6.0,
+        6.0,
+        0.5
+      ],
+      "terminal": [
+        34,
+        31
+      ]
+    },
+    "pooled-cross-opening.bin.gz": {
+      "callbacks": [
+        17,
+        18,
+        23,
+        31,
+        34
+      ],
+      "fills": [
+        220,
+        255
+      ],
+      "outcome": [
+        2.0,
+        6.0,
+        6.0,
+        0.5
+      ],
+      "terminal": [
+        34,
+        31
+      ]
+    },
+    "pooled-cross-partial.bin.gz": {
+      "callbacks": [
+        17,
+        18,
+        23,
+        31,
+        34
+      ],
+      "fills": [
+        220,
+        255
+      ],
+      "outcome": [
+        2.0,
+        6.0,
+        6.0,
+        0.5
+      ],
+      "terminal": [
+        34,
+        31
+      ]
+    }
+  },
+  "producer_roles": 3,
+  "q121_producer": "fd80034017df2cdc9c6a6cc721689429118810aa",
+  "retained_failed_attempts": 2,
+  "ri_130_consumer": "95dcdcc4deb37e7e0946c3521abc95ac1fc534c3",
+  "ri_final_rollback_open": true,
+  "ri_hashes_checked_twice": 97,
+  "ri_scratch_roots": 0,
+  "same_owner_matches": 9,
+  "scoped_checkpoint_and_rollback_closed_for_oma": true,
+  "status": "SCOPED_OMA_CHECKPOINT_AND_ROLLBACK_READBACK"
+}

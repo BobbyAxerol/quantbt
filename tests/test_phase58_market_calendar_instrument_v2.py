@@ -101,7 +101,7 @@ def _run_static_lifecycle(
         execution=ExecutionConfig(),
         native_backend=native_backend,
         backend_policy="certified_only",
-        execution_contract="event_lifecycle_v3_next_open",
+        execution_contract="event_lifecycle_v2_next_bar_close",
         report_level="audit",
         audit_sink="memory",
         audit_sink_path=None,
@@ -292,6 +292,7 @@ def test_phase58_v2_prepared_plan_rejects_symbol_mismatch_and_binds_matching_han
     market = QuantBTEndpoint.prepare_market({"BTC": _frame(_index(0, 1, 2), 100.0)})
     matching = QuantBTEndpoint.prepare_instruments(symbols=["BTC"], contract_size=1.0)
     plan = QuantBTEndpoint.prepare_execution_plan(market=market, instruments=matching)
+    assert plan.timing_contract == "event_lifecycle_v2_next_bar_close"
     assert plan.metadata()["market_fingerprint"] == market.fingerprint
     mismatch = QuantBTEndpoint.prepare_instruments(symbols=["ETH"], contract_size=1.0)
     with pytest.raises(ValueError, match="symbols differ"):
@@ -317,7 +318,7 @@ def test_phase58_static_event_v2_adapter_uses_prepared_market_and_registry(monke
         execution=ExecutionConfig(),
         native_backend="python",
         backend_policy="certified_only",
-        execution_contract="event_lifecycle_v3_next_open",
+        execution_contract="event_lifecycle_v2_next_bar_close",
         report_level="minimal",
         audit_sink="none",
         audit_sink_path=None,
@@ -347,7 +348,7 @@ def test_phase58_static_event_v2_adapter_uses_prepared_market_and_registry(monke
         initial_capital=10_000.0,
         leverage=3.0,
         fee_rate=0.0005,
-        execution_contract="event_lifecycle_v3_next_open",
+        execution_contract="event_lifecycle_v2_next_bar_close",
     )
     # A prepared V2 execution must not fall back to facade normalization or
     # reconstruct open/volume maps from pandas before entering the kernel.

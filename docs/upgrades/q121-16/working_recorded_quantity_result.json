@@ -1,0 +1,95 @@
+{
+  "actual_public_work": {
+    "caller_bytes": 1048576,
+    "cold_read_financial_replays": 0,
+    "fresh_process_restores": 6,
+    "inherited_observations": 6,
+    "native_books": 24,
+    "physical_original_fills": 42
+  },
+  "advances": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R5",
+    "R8",
+    "R10"
+  ],
+  "artifact_sha256": {
+    "core_sdist": "88db449822d0bb209d6ae88216c275af356b3cb50685dddca5338e6e23970554",
+    "core_sdist_rebuilt_wheel": "0db6c0556d63218e4435e21b3662a6691743555b36a43f4919a82ac114a84990",
+    "core_wheel": "0db6c0556d63218e4435e21b3662a6691743555b36a43f4919a82ac114a84990",
+    "native_elf": "1310a0486beacd5d5ad6efabc495ffdec3ccb6cd291abcaa5a6ca9e073c418dc",
+    "native_wheel": "d3f51050da5b0b3c037190744c485b69c67f20c13538a56cadeaa0931c3fd0a0"
+  },
+  "bust": {
+    "available": 697,
+    "corrected_lots": 0,
+    "fees": 2,
+    "gross": 7,
+    "net": 5,
+    "reserve": 303,
+    "terminal_cash": 1005
+  },
+  "capability": "order_recorded_working_spot_quantity_correction_v1",
+  "ci_release_push_calls": 0,
+  "correction_available_at": 8,
+  "correction_received_at": 14,
+  "default_promotion": false,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "focused_source_passed": 77,
+  "full_inherited_custody_passed": false,
+  "increase": {
+    "available": 602,
+    "corrected_lots": 2,
+    "fees": 6,
+    "gross": 23,
+    "net": 17,
+    "reserve": 202,
+    "terminal_cash": 1017
+  },
+  "maintained_native_tests_per_target": 3,
+  "native_engine_ignored": 12,
+  "native_engine_passed": 1035,
+  "nautilus_scope": "opt-in owned stop",
+  "observed_free_delta_bytes": 580263936,
+  "ohlc_paths": "declared",
+  "original_economic_at": 5,
+  "original_received_at": 11,
+  "original_rust_boundaries_missing": true,
+  "prelaunch_refusals": [
+    "public-original-quantity-increase-01",
+    "public-original-quantity-bust-01",
+    "public-original-quantity-bust-retained-fee-01",
+    "source-quantity-guards-01"
+  ],
+  "readback_sha256": {
+    "sdist-wheel": "15234c1e92f01603bab16319325e339daf6fd8c83383f3cccf10d2dacfb98ba6",
+    "source": "15234c1e92f01603bab16319325e339daf6fd8c83383f3cccf10d2dacfb98ba6",
+    "wheel": "15234c1e92f01603bab16319325e339daf6fd8c83383f3cccf10d2dacfb98ba6"
+  },
+  "removed_scratch_logical_bytes": 449443525,
+  "retained_failed_commands": [
+    "public-source-quantity-maintained-regressions-01",
+    "public-wheel-quantity-maintained-regressions-01"
+  ],
+  "retired_consumer_files": 4560,
+  "retired_consumer_logical_bytes": 50596870,
+  "route": "event_driven/orders/rust/audit/recorded-ordinary-spot",
+  "schema_version": 1,
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pure_per_target": 3313,
+  "terminal_custody_sha256": "ec529626cfcf6ba5ff3e74d9d61216bdd41852d240ac414deeaa5ee197c377e0",
+  "unfunded_bust": {
+    "available": 0,
+    "corrections": 0,
+    "original_fills": 1,
+    "owned_lots": 1,
+    "reserve": 202
+  },
+  "whole_requested_program_complete": false
+}

@@ -1,0 +1,221 @@
+{
+  "accounts": [
+    0,
+    75
+  ],
+  "canonical_financial_source_changed": false,
+  "cleanup": {
+    "busy": [],
+    "directories_deleted": 0,
+    "files_deleted": 0,
+    "final_free_bytes": 8981925888,
+    "final_free_inodes": 5935013,
+    "financial_executions": 0,
+    "host_pids_checked": 189,
+    "links_deleted": 0,
+    "native_executions": 0,
+    "observed_free_delta_bytes": -4096,
+    "original_pins_verified": 7977,
+    "original_source_data_evidence_artifacts_env_cache_preserved": true,
+    "parent": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-cleanup-01/protected-delta.json",
+    "protected_files": 19337,
+    "remaining_scratch_bytes": 0,
+    "retained_bytes": 1167360,
+    "retained_limit_bytes": 33554432,
+    "self_lifetime_peak_rss_bytes": 32489472,
+    "status": "PASS_STREAMED_HOST_CUSTODY_NO_DISPOSABLE_SCRATCH",
+    "wall_seconds": 6.4111562399193645
+  },
+  "current_source_nodes": 32,
+  "evidence": {
+    "carry-exact-measure-cleanup-01/command-receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-exact-measure-cleanup-01/command-receipt.json",
+      "sha256": "937b905bcf1fbb883353e30800e20aeeab31f2b199120982f39be5806cce44f1"
+    },
+    "carry-exact-measure-cleanup-01/poststate.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-exact-measure-cleanup-01/poststate.json",
+      "sha256": "bcff93df82c8f11e623869c0299b9356e10dda823355b40dc6524ba91c4b8136"
+    },
+    "carry-exact-measure-cleanup-01/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-exact-measure-cleanup-01/receipt.json",
+      "sha256": "2a24c04c314ac7b44158628e4a7253ce90a401e80b08680a3803c8f929440e4b"
+    },
+    "carry-exact-measure-pilot-01/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-exact-measure-pilot-01/result.json",
+      "sha256": "bb42076cd274bf519981b99f0bf91d64af8c7b430a334ce150f326b07e28982d"
+    },
+    "carry-exact-measure-request-01/preflight.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-exact-measure-request-01/preflight.json",
+      "sha256": "5140bfa3dd0496a268acbd0dc3aa39bed8a18a25138572dd753ed706c12cd66d"
+    },
+    "carry-exact-measure-request-01/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-exact-measure-request-01/result.json",
+      "sha256": "578fbe7b7119046a011971c68073315b6f0b29df11226dc80b83def792285cbb"
+    },
+    "carry-exact-measure-source-01/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-exact-measure-source-01/receipt.json",
+      "sha256": "40c3090047a1a91afcc66de3ff25212812ea6bc2fad38ef8bf08887ad7d7321c"
+    },
+    "carry-exact-measure-source-02/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-exact-measure-source-02/receipt.json",
+      "sha256": "49c90520b26a1ee80645e2f929cd7fb206a616a44d9a26e65bcca18069e42782"
+    },
+    "carry-exact-measure-source-03/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-exact-measure-source-03/receipt.json",
+      "sha256": "0538096fa0cecf9d37343de1a5b3567028f0b6104c0d0a2d3e290ff3f0b335bd"
+    },
+    "carry-exact-measure-source-04/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-exact-measure-source-04/receipt.json",
+      "sha256": "eeae610be716797ab8fbadac7ebe736ff6265dd24766271784aec67e6f5e6139"
+    }
+  },
+  "financial_executions": 0,
+  "model_fits": 0,
+  "native_executions": 0,
+  "optimizer_proposals": 0,
+  "original_study_complete_origins": 27,
+  "original_study_receipt": "FAIL_RETAINED",
+  "original_study_required_origins": 28,
+  "preserved_source_failures": 6,
+  "remaining_rights": [
+    "independent_market_input_signature",
+    "complete_observation_output_ref_digest",
+    "reviewed_revision_availability_permissions",
+    "bulk_2125_ref_witnesses",
+    "causal_model_readiness_suffix_and_deployment"
+  ],
+  "remeasurement": {
+    "execution_denials": [],
+    "financial_executions": 0,
+    "io_denials": [],
+    "native_denials": [],
+    "native_executions": 0,
+    "native_file_reads": 40,
+    "native_read_bytes": 830906,
+    "pure_measurements": 2,
+    "results": [
+      {
+        "account": 0,
+        "complete_exact_score_equal": true,
+        "complete_native_history_equal": true,
+        "independent_market_signature_verified": false,
+        "kind": "IS_730D",
+        "native_capital_flow_rows": 0,
+        "native_read_bytes": 761431,
+        "original_fill_count": 24,
+        "original_request_and_economics_joined": true,
+        "physical_rows": 35507,
+        "raw_sharpe": 8.361735129984215,
+        "sample_count": 730,
+        "score_identity": "1aac3206274c0d7928d8a149c2e411f0c8c11080f603687893493c6a4168f3cd",
+        "self_peak_rss_bytes": 278384640,
+        "source_identity": "0a0b451de3ee11e1d509d32334bd0b4d32d950205c9a39d404542bd2bccc2642",
+        "status": "VALID",
+        "supplement_read_debit": {
+          "checkpoint_qualified": false,
+          "decoded_debit": 1703583,
+          "delivered_raw_bytes": 1703581,
+          "financial_execution": false,
+          "objects_completed": 1,
+          "original_delivered_bytes": 193218
+        },
+        "verified_history_import_right": false,
+        "wall_seconds": 8.516660979017615
+      },
+      {
+        "account": 75,
+        "complete_exact_score_equal": true,
+        "complete_native_history_equal": true,
+        "independent_market_signature_verified": false,
+        "kind": "FORWARD_MONTHLY",
+        "native_capital_flow_rows": 0,
+        "native_read_bytes": 830906,
+        "original_fill_count": 8,
+        "original_request_and_economics_joined": true,
+        "physical_rows": 1580,
+        "raw_sharpe": -1.0040565912314923,
+        "sample_count": 31,
+        "score_identity": "4f57505ded5eef59b52429fbfd32c256988a083ed36dabc66e2f0a070b9591a7",
+        "self_peak_rss_bytes": 278384640,
+        "source_identity": "3f0408b18672880fe6e5938ceddc8e07070e3e108e307e3fff02302977df066f",
+        "status": "VALID",
+        "supplement_read_debit": {
+          "checkpoint_qualified": false,
+          "decoded_debit": 1826685,
+          "delivered_raw_bytes": 1826682,
+          "financial_execution": false,
+          "objects_completed": 2,
+          "original_delivered_bytes": 208084
+        },
+        "verified_history_import_right": false,
+        "wall_seconds": 0.3585275919176638
+      }
+    ],
+    "self_peak_rss_bytes": 278384640,
+    "status": "PASS_TWO_EXACT_NATIVE_SOURCE_DAILY_RETURN_REMEASUREMENTS_INPUT_RIGHTS_HELD",
+    "supplement_read_debit": {
+      "checkpoint_qualified": false,
+      "decoded_debit": 1826685,
+      "delivered_raw_bytes": 1826682,
+      "financial_execution": false,
+      "objects_completed": 2,
+      "original_delivered_bytes": 208084
+    },
+    "verified_history_import_witnesses": 0,
+    "wall_seconds": 9.617497122846544
+  },
+  "requests": {
+    "financial_executions": 0,
+    "model_fits": 0,
+    "native_reads": 0,
+    "read_debit": {
+      "checkpoint_qualified": false,
+      "decoded_debit": 9046999,
+      "delivered_raw_bytes": 9046989,
+      "financial_execution": false,
+      "objects_completed": 2,
+      "original_delivered_bytes": 567773
+    },
+    "results": [
+      {
+        "account": 0,
+        "accounts": [
+          0
+        ],
+        "captured_raw_sha256": "3ffa0d838d0fdb2f7cbd7ed7985c80165455a0fd93e858ecf7b463008fdec079",
+        "closing_at_ns": 1640995200000000000,
+        "daily_grid_points": 730,
+        "economics_identity": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "opening_at_ns": 1577923200000000000,
+        "original_operations": 0,
+        "reporting_currency": 0,
+        "request_identity": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "root_type": "quantbt.core.financial_replay.FinancialReplayRequest"
+      },
+      {
+        "account": 75,
+        "accounts": [
+          0
+        ],
+        "captured_raw_sha256": "9d864a8dc61cbd324da8bcc6328692ccbc82955851928241915b94f19ad0cb00",
+        "closing_at_ns": 1643673600000000000,
+        "daily_grid_points": 31,
+        "economics_identity": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "opening_at_ns": 1640995200000000000,
+        "original_operations": 0,
+        "reporting_currency": 0,
+        "request_identity": "2c5cdfb1a2020260404ddc88007a68d107afe745542f70cf7b83f9557c0bee0a",
+        "root_type": "quantbt.core.financial_replay.FinancialReplayRequest"
+      }
+    ],
+    "self_peak_rss_bytes": 170389504,
+    "status": "PASS_TWO_ORIGINAL_TYPED_REQUEST_AND_ECONOMICS_JOINS",
+    "wall_seconds": 6.958714804146439
+  },
+  "research_source_commit": "2ffa9e8",
+  "reviewed_revision_ids": 0,
+  "schema": "quantbt.q121167.exact_cold_measurement.v1",
+  "status": "PASS_TWO_EXACT_NATIVE_SOURCE_DAILY_RETURN_REMEASUREMENTS_INPUT_RIGHTS_HELD",
+  "test_invocations": 77,
+  "verified_history_import_witnesses": 0
+}

@@ -31,10 +31,12 @@ not an automatic fallback. Existing public
 `run_order_commands(..., report_level="audit")` behavior is unchanged and
 adapts a typed audit result without replaying the tape.
 
-For `event_lifecycle_v3_next_open`, the score API requires an explicit `opens`
-array. A missing open price raises instead of silently substituting close. V2
-uses its declared close-timing contract and can use the close array when no
-separate open source is supplied.
+V2 uses its declared close clock and can use the close array when no separate
+open source is supplied. New V3 requests raise `EVENT_V3_RETIRED`. The
+separately qualified V4 prepared scalar route requires typed
+`ChronologicalOHLCV1`, verified opening timestamps, an explicit OHLC or OLHC
+path, actual opens and a bound compiled tape. See the
+[V4 route qualification](upgrades/q121-16/EVENT_CHRONOLOGY_SCALAR_ADMISSION.md).
 
 ## Certification Before Timing
 

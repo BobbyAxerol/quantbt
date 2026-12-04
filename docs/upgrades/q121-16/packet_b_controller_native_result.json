@@ -1,0 +1,96 @@
+{
+  "schema": "quantbt.phase_report.v1_3",
+  "phase_id": "Q121-16.6",
+  "status": "BLOCKED_HARNESS_SURFACE_FAIL_RETAINED",
+  "source": {
+    "approved_base_sha": "3bfdc75",
+    "candidate_sha": null,
+    "candidate_identity": "CONTROLLER_NATIVE_01_SOURCE_SEAL_AND_EXACT_WHEEL",
+    "dirty_tree_recorded": true,
+    "core_version": "1.2.1",
+    "native_version": "0.4.4",
+    "financial_source_changed": false,
+    "source_pins": 1373,
+    "rust_map_sha256": "a31e2a76a330b58eca5619be01dc6a0768eb3344df67ff9ceab347fd3966f230",
+    "wheel_sha256": "6516330464a11e4921e35fd6136f9b6656b37dabcfd2a6404f70bf700d301cd0",
+    "extension_sha256": "04747f99432c6cfb12aa1f037ba67f2bf2954413abddb572e3a30af5ba7cdc93"
+  },
+  "execution": {
+    "repository_modified": true,
+    "market_backtest_run": false,
+    "rust_synthetic_test_accounts_executed": true,
+    "python_financial_calls": 0,
+    "optimizer_runs": 0,
+    "network_calls": 0,
+    "private_api_called": false,
+    "live_actions_authorized": false,
+    "builds": 1,
+    "retries": 0,
+    "currently_staged": false,
+    "ci_release_authorized": false
+  },
+  "work_packages": [
+    {"work": "harness pure gates", "status": "PASS", "parents": 181},
+    {"work": "Rust engine", "status": "PASS", "tests": 601, "named_controller_witnesses": 9},
+    {"work": "Rust six dependent crates", "status": "PASS", "tests": 82},
+    {"work": "Rust FFI", "status": "PASS", "tests": 11},
+    {"work": "release-default build and RECORD", "status": "PASS", "wheel_bytes": 2470653, "record_members": 6},
+    {"work": "origin handshake class surface", "status": "FAIL_RETAINED"},
+    {"work": "architecture", "status": "NOT_RUN_AFTER_FIRST_FAILURE"},
+    {"work": "host cleanup", "status": "PASS_HOST_VERIFIED_CLEANUP"}
+  ],
+  "contracts_changed": [],
+  "issue_refs": [68, 69, 70, 71, 72],
+  "tests": {
+    "planned": 877,
+    "run": 876,
+    "passed": 875,
+    "failed": 1,
+    "skipped": 0,
+    "not_run": 1,
+    "counting_scope": "181 Python cases + 694 Rust cases + one surface gate + one architecture gate; producer/staging/cleanup gates reported separately",
+    "rust_run_passed": 694,
+    "rust_failed": 0,
+    "rust_ignored": 0,
+    "python_parents_passed": 181,
+    "surface_attempts_failed": 1,
+    "architecture_gate_not_run": 1,
+    "result_manifest": ".maturin/q121-16-6/attempt-001/controller-native-01/commands"
+  },
+  "validity": {
+    "financial": "PASS_NINE_LITERAL_RUST_WITNESSES_NOT_PYTHON_OR_LONG_REPLAY",
+    "causality": "BOUNDED_RUST_TIMING_WITNESSES_ONLY",
+    "numeric": "PASS_DECLARED_RUST_FIXTURES",
+    "data_coverage": "SYNTHETIC_NO_NEW_MARKET_OUTCOME",
+    "public_route": "HELD_BOOTSTRAP_FAILURE"
+  },
+  "performance": {
+    "status": "NOT_A_SPEED_BENCHMARK",
+    "command_seconds": 473.39454133214895,
+    "metadata_allowance_seconds": 30,
+    "cleanup_seconds": 2.1306709019700065,
+    "total_debit_seconds": 505.52521223411895,
+    "peak_owned_rss_bytes": 1313779712,
+    "peak_scratch_bytes": 2573615104
+  },
+  "cleanup": {
+    "status": "PASS_HOST_VERIFIED_CLEANUP",
+    "host_pids_checked": 164,
+    "protected_files": 1967,
+    "allocated_file_bytes_removed": 2569826304,
+    "observed_free_delta_bytes": 2570924032,
+    "scratch_remaining_bytes": 0,
+    "retained_bytes": 5951488,
+    "disk_free_after_bytes": 10768687104
+  },
+  "claims": {
+    "allowed": ["694 Rust tests passed", "one new exact-source wheel built", "RECORD/staging passed", "host cleanup passed"],
+    "not_allowed": ["native surface qualified", "Python financial profile qualified", "whole phase complete", "release ready", "economics benefit"],
+    "evidence_class": "COMPILED_ARTIFACT_PARTIAL_NOT_PUBLIC_FINANCIAL_ACCEPTANCE"
+  },
+  "open_defects": [{"id": "CONTROLLER_SURFACE_BOOTSTRAP_GUARD", "kind": "HARNESS_ORDERING", "status": "FAIL_RETAINED_NOT_REPAIRED"}],
+  "declared_limitations": ["two nonfatal private_interfaces warnings", "long full-audit bound HELD", "five joint accounts NOT_RUN", "surface target cleaned"],
+  "scope_changes": [],
+  "review": {"reviewer": "parent integration review and source-only surface sidecar", "receipt": "docs/upgrades/q121-16/PACKET_B_CONTROLLER_NATIVE_REPORT.md", "merge_state": "NOT_REQUESTED", "release_state": "NOT_AUTHORIZED"},
+  "artifacts": [".maturin/q121-16-6/attempt-001/controller-native-01/seal.json", ".maturin/q121-16-6/attempt-001/controller-native-01/candidate.json", ".maturin/q121-16-6/attempt-001/controller-native-01/cleanup/receipt.json"]
+}

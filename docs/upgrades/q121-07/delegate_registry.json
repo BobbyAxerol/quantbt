@@ -1,0 +1,11 @@
+{
+  "schema": "quantbt.q12107.delegates.v1",
+  "delegates": [
+    {"id": "01a1ae99-2fe2-7c01-ae84-47b6996ef61e", "scope": "single-owner module and author-only tests", "status": "CLOSED"},
+    {"id": "01a1ae9b-afe3-7b91-8b93-85c5ec34d3a6", "scope": "native risk modules and author-only tests", "status": "CLOSED"},
+    {"id": "01a1ae9f-7648-74c3-9e8c-5d34ea4ae1b9", "scope": "independent public risk oracle tests", "status": "CLOSED"},
+    {"id": "01a1aebe-7421-7931-afe9-cbc1c6cf8e48", "scope": "read-only bounded planner boundary review", "status": "CLOSED"}
+  ],
+  "build_test_owner": "main agent only, kernel lock enforced",
+  "authority": "tool-returned agent lifecycle; no delegate test/build runs authorized"
+}

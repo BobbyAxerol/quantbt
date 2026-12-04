@@ -1,0 +1,86 @@
+{
+  "affected_requirements": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R8",
+    "R10"
+  ],
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "a55df66087eb83f9f524c86a1ff3a92adf1949e1d9b87675dde23f61e947121d",
+  "closed_action_aggregate": {
+    "count": 2,
+    "fees": 5,
+    "net_pnl": 0,
+    "win_rate": 0.5
+  },
+  "closed_action_pnl": [
+    8,
+    -8
+  ],
+  "current_core_sdist_sha256": "b95b9e0ca71a04534d0ffe791ec0bde508595780cfe267079b3465da30609506",
+  "current_core_wheel_sha256": "bc2615cf07137743c60b83a7db3eb28bfd5fa166cda23d273e77dab5972cae8e",
+  "junit_sha256": {
+    "direct-wheel": "2e4061b02fa242696ade38f451608ddf24d5cb9cad91f234adb320ecb5ba462f",
+    "sdist-wheel": "b416daff7f6c8641b5d506a1d5abc4cd2917612431a07bc7d460d5f459ab2c06",
+    "source-02": "1aae4a110190ba3a51c1ed03923ecea83ef9aba463b25e7426a647b415781fc2"
+  },
+  "native_transfer": {
+    "original": 30,
+    "returned": 20,
+    "settled": 10
+  },
+  "native_wheel_sha256": "fda5ef5920e6b6ea4f36cec6dab0178bdccbeaaadd31463e91877a4ec34018b1",
+  "qualified_tests": {
+    "direct-wheel": 2,
+    "sdist-wheel": 2,
+    "source-02": 39
+  },
+  "restored": {
+    "core_wheel_sha256": "bc2615cf07137743c60b83a7db3eb28bfd5fa166cda23d273e77dab5972cae8e",
+    "native_binary_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "publisher_pid": 1395137,
+    "rows": {
+      "cross": {
+        "ending_cash": [
+          98,
+          102
+        ],
+        "new_fills": 0,
+        "packet": "04f37f5d2cd3a385e3e2fce34c0d507324a671ca3187831a0ed60f8d1a048057",
+        "pending_settlement_receipt": 28,
+        "prefix": "fc45c7d0c864c21135291dc56c13867bcc50e16e39415f246eaff1e346552cd1",
+        "receipts": [
+          28,
+          32
+        ],
+        "remaining": 20
+      },
+      "isolated": {
+        "ending_cash": [
+          98,
+          102
+        ],
+        "new_fills": 0,
+        "packet": "70ddf08fc44f34392a2c61019266853021b4e509ad00a51838846d0017e7e0ab",
+        "pending_settlement_receipt": 28,
+        "prefix": "9b32b72dee802376733f58d56078ee1d8888f02a28ef128c3ee639829afdca26",
+        "receipts": [
+          28,
+          32
+        ],
+        "remaining": 20
+      }
+    },
+    "scratch_absent": true
+  },
+  "status": "SCOPED_IMPORTED_V6_TRANSFER_RECEIPTS_PASS",
+  "terminal_available": [
+    98,
+    102
+  ],
+  "whole_requested_program_complete": false
+}

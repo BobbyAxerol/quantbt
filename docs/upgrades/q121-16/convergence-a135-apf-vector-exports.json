@@ -1,0 +1,364 @@
+{
+  "schema": "quantbt.convergence.q121-a135-vector-exports.v1",
+  "status": "PASS_SCOPED_A090_APF_SVG_PDF_AND_NO_FILL_CARRY_MARK",
+  "checkout": "d010494c50af3dfb5663c882bc09509684e01ce9",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-135/entry.json",
+    "sha256": "fa5e43983f58202ecd7f5e19c3fed89bd6e3a8fdedec70c3f2a610f09f5ad4d3",
+    "bytes": 12559
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-135/run/execution-receipt.json",
+    "sha256": "587c4b83f1608ad2c5d03dcc886619cece2a2950390e03430d2c038bd1820a0b",
+    "bytes": 16354
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-135/run/cleanup-receipt.json",
+    "sha256": "091d50722e7f79fba69fd0795316c9483cf2ead6b299fddddf71a7a42b072d15",
+    "bytes": 447
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 53248,
+    "actual_free_inodes_delta": 3,
+    "execution_status": "PASS_SCOPED_A090_APF_SVG_PDF_AND_NO_FILL_CARRY_MARK",
+    "global_retained_bytes": 548073472,
+    "processes_reviewed": 177,
+    "protected_hash_count": 99,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-135/scratch",
+    "retained_bytes": 978944,
+    "status": "PASS_CUSTODY"
+  },
+  "workers": 1,
+  "elapsed_seconds": 28.067864330951124,
+  "peak_observed_rss_bytes": 275939328,
+  "renderer": {
+    "backend": "Agg",
+    "font": {
+      "path": "/root/bobby/pool_alpha/quantbt/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
+      "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+    },
+    "poppler_pdfinfo_sha256": "8ca6e6d0b2e6b3f135a82feb07b3d5750498eb77e6f66412803f425eb8471a8e"
+  },
+  "roles": {
+    "direct": {
+      "witness": {
+        "path": ".maturin/convergence-acceptance/attempt-135/run/direct/result.json",
+        "sha256": "fae0868965b04c8659d48cb78b64e6889428583fd3f4bea0e406fe11bc0a030c",
+        "bytes": 2201
+      },
+      "cases": {
+        "offset": {
+          "theme": "light",
+          "figsize": [
+            14.0,
+            9.0
+          ],
+          "apf_result": {
+            "path": ".maturin/convergence-acceptance/attempt-135/run/direct/offset-apf.json",
+            "sha256": "6dc6abd64c29eca7c332730021264418abf56f282d5081ab090e6bfb3c8b2c73",
+            "bytes": 16660
+          },
+          "exports": {
+            "offset.svg": {
+              "path": ".maturin/convergence-acceptance/attempt-135/run/direct/offset.svg",
+              "sha256": "c25706a1d37da4001ddf872fec4dc6b238ecdcce4156671aae80bef67b275a91",
+              "bytes": 125163,
+              "structure": {
+                "drawing_paths": 104,
+                "point_dimensions": [
+                  1008.0,
+                  648.0
+                ],
+                "view_box": [
+                  0.0,
+                  0.0,
+                  1008.0,
+                  648.0
+                ]
+              }
+            },
+            "offset.pdf": {
+              "path": ".maturin/convergence-acceptance/attempt-135/run/direct/offset.pdf",
+              "sha256": "c0580e531f98afdf2767adf4408b36fcd92edff036caf400e721f44c0270d06b",
+              "bytes": 21276,
+              "structure": {
+                "page_sizes_points": {
+                  "1": [
+                    1008.0,
+                    648.0
+                  ]
+                },
+                "pages": 1,
+                "parser": "EXACT_PINNED_POPPLER_PDFINFO_NOT_RASTERIZED_PAGE_COMPARISON"
+              }
+            }
+          },
+          "pdfinfo": {
+            "path": ".maturin/convergence-acceptance/attempt-135/run/commands/direct-offset-pdfinfo/command.log",
+            "sha256": "7a7eb86fa767ab2b1c99ae39b66c50c9037d6a628b7ff36090f819ddaf0e7dcf",
+            "bytes": 741
+          },
+          "overwrite_refusal": true,
+          "canonical_panel_keys": [
+            "0:dd",
+            "0:physical",
+            "0:unit",
+            "research"
+          ]
+        },
+        "carry": {
+          "theme": "dark",
+          "figsize": [
+            7.2,
+            11.0
+          ],
+          "apf_result": {
+            "path": ".maturin/convergence-acceptance/attempt-135/run/direct/carry-apf.json",
+            "sha256": "c0637cb739b94cdd097c0017b6d6c91f023214741b61a1e161b44b20e2ab2a96",
+            "bytes": 19819
+          },
+          "exports": {
+            "carry.page-001.svg": {
+              "path": ".maturin/convergence-acceptance/attempt-135/run/direct/carry.page-001.svg",
+              "sha256": "fd630a2b40dcd95cff402c339d3f91bdfc2859f6d4b4adf9cdc5f68d56ad762c",
+              "bytes": 95244,
+              "structure": {
+                "drawing_paths": 88,
+                "point_dimensions": [
+                  518.4,
+                  792.0
+                ],
+                "view_box": [
+                  0.0,
+                  0.0,
+                  518.4,
+                  792.0
+                ]
+              }
+            },
+            "carry.page-002.svg": {
+              "path": ".maturin/convergence-acceptance/attempt-135/run/direct/carry.page-002.svg",
+              "sha256": "322389655e17e9cd8af3620d9cc70170845c1f65401994cfcfc93c004acace25",
+              "bytes": 65988,
+              "structure": {
+                "drawing_paths": 74,
+                "point_dimensions": [
+                  518.4,
+                  792.0
+                ],
+                "view_box": [
+                  0.0,
+                  0.0,
+                  518.4,
+                  792.0
+                ]
+              }
+            },
+            "carry.pdf": {
+              "path": ".maturin/convergence-acceptance/attempt-135/run/direct/carry.pdf",
+              "sha256": "1bd870222115f394c1df4cd4ba6b1c6c9b11b6e8cb689d06ed723d87219b200a",
+              "bytes": 23004,
+              "structure": {
+                "page_sizes_points": {
+                  "1": [
+                    518.4,
+                    792.0
+                  ],
+                  "2": [
+                    518.4,
+                    792.0
+                  ]
+                },
+                "pages": 2,
+                "parser": "EXACT_PINNED_POPPLER_PDFINFO_NOT_RASTERIZED_PAGE_COMPARISON"
+              }
+            }
+          },
+          "pdfinfo": {
+            "path": ".maturin/convergence-acceptance/attempt-135/run/commands/direct-carry-pdfinfo/command.log",
+            "sha256": "a0f115a2fe4b7d40468213147d1eeeb8d1184aa10074548f0cd46041973cfe08",
+            "bytes": 1079
+          },
+          "overwrite_refusal": true,
+          "canonical_panel_keys": [
+            "0:dd",
+            "0:physical",
+            "0:unit",
+            "research"
+          ]
+        }
+      }
+    },
+    "rebuilt": {
+      "witness": {
+        "path": ".maturin/convergence-acceptance/attempt-135/run/rebuilt/result.json",
+        "sha256": "bd619db69481cbb0e1b2e84d0c1e9236401a71df80ce2ba385b3b1c5ac5f6a81",
+        "bytes": 2204
+      },
+      "cases": {
+        "offset": {
+          "theme": "light",
+          "figsize": [
+            14.0,
+            9.0
+          ],
+          "apf_result": {
+            "path": ".maturin/convergence-acceptance/attempt-135/run/rebuilt/offset-apf.json",
+            "sha256": "6dc6abd64c29eca7c332730021264418abf56f282d5081ab090e6bfb3c8b2c73",
+            "bytes": 16660
+          },
+          "exports": {
+            "offset.svg": {
+              "path": ".maturin/convergence-acceptance/attempt-135/run/rebuilt/offset.svg",
+              "sha256": "6d8c8a83753d0e939a1b42557fa0591094d64f3c4c9aba0056ce213a58a4bc28",
+              "bytes": 125163,
+              "structure": {
+                "drawing_paths": 104,
+                "point_dimensions": [
+                  1008.0,
+                  648.0
+                ],
+                "view_box": [
+                  0.0,
+                  0.0,
+                  1008.0,
+                  648.0
+                ]
+              }
+            },
+            "offset.pdf": {
+              "path": ".maturin/convergence-acceptance/attempt-135/run/rebuilt/offset.pdf",
+              "sha256": "c0580e531f98afdf2767adf4408b36fcd92edff036caf400e721f44c0270d06b",
+              "bytes": 21276,
+              "structure": {
+                "page_sizes_points": {
+                  "1": [
+                    1008.0,
+                    648.0
+                  ]
+                },
+                "pages": 1,
+                "parser": "EXACT_PINNED_POPPLER_PDFINFO_NOT_RASTERIZED_PAGE_COMPARISON"
+              }
+            }
+          },
+          "pdfinfo": {
+            "path": ".maturin/convergence-acceptance/attempt-135/run/commands/rebuilt-offset-pdfinfo/command.log",
+            "sha256": "7a7eb86fa767ab2b1c99ae39b66c50c9037d6a628b7ff36090f819ddaf0e7dcf",
+            "bytes": 741
+          },
+          "overwrite_refusal": true,
+          "canonical_panel_keys": [
+            "0:dd",
+            "0:physical",
+            "0:unit",
+            "research"
+          ]
+        },
+        "carry": {
+          "theme": "dark",
+          "figsize": [
+            7.2,
+            11.0
+          ],
+          "apf_result": {
+            "path": ".maturin/convergence-acceptance/attempt-135/run/rebuilt/carry-apf.json",
+            "sha256": "c0637cb739b94cdd097c0017b6d6c91f023214741b61a1e161b44b20e2ab2a96",
+            "bytes": 19819
+          },
+          "exports": {
+            "carry.page-001.svg": {
+              "path": ".maturin/convergence-acceptance/attempt-135/run/rebuilt/carry.page-001.svg",
+              "sha256": "73230fad87558a9779e5c028ba373027afa26b6ad59bb72db34b2f89babda1f8",
+              "bytes": 95244,
+              "structure": {
+                "drawing_paths": 88,
+                "point_dimensions": [
+                  518.4,
+                  792.0
+                ],
+                "view_box": [
+                  0.0,
+                  0.0,
+                  518.4,
+                  792.0
+                ]
+              }
+            },
+            "carry.page-002.svg": {
+              "path": ".maturin/convergence-acceptance/attempt-135/run/rebuilt/carry.page-002.svg",
+              "sha256": "75d480b28a62a871d0789f4cc5e42b8bcbbe16f85f4cff161edf793de61f474a",
+              "bytes": 65988,
+              "structure": {
+                "drawing_paths": 74,
+                "point_dimensions": [
+                  518.4,
+                  792.0
+                ],
+                "view_box": [
+                  0.0,
+                  0.0,
+                  518.4,
+                  792.0
+                ]
+              }
+            },
+            "carry.pdf": {
+              "path": ".maturin/convergence-acceptance/attempt-135/run/rebuilt/carry.pdf",
+              "sha256": "1bd870222115f394c1df4cd4ba6b1c6c9b11b6e8cb689d06ed723d87219b200a",
+              "bytes": 23004,
+              "structure": {
+                "page_sizes_points": {
+                  "1": [
+                    518.4,
+                    792.0
+                  ],
+                  "2": [
+                    518.4,
+                    792.0
+                  ]
+                },
+                "pages": 2,
+                "parser": "EXACT_PINNED_POPPLER_PDFINFO_NOT_RASTERIZED_PAGE_COMPARISON"
+              }
+            }
+          },
+          "pdfinfo": {
+            "path": ".maturin/convergence-acceptance/attempt-135/run/commands/rebuilt-carry-pdfinfo/command.log",
+            "sha256": "a0f115a2fe4b7d40468213147d1eeeb8d1184aa10074548f0cd46041973cfe08",
+            "bytes": 1079
+          },
+          "overwrite_refusal": true,
+          "canonical_panel_keys": [
+            "0:dd",
+            "0:physical",
+            "0:unit",
+            "research"
+          ]
+        }
+      }
+    }
+  },
+  "scope": {
+    "requirement": "Q121-16-W03/M07",
+    "no_fill": {
+      "opening_nav": 900,
+      "closing_nav": 930,
+      "external_flow": 0,
+      "pnl": 30,
+      "twr": "1/30",
+      "investment_drawdown": "5/932",
+      "trade_metrics": null
+    },
+    "synthetic_apf_replay": false,
+    "native_imports": 0,
+    "vector_artifacts": 10,
+    "remaining": [
+      "broader financial and WFO result families on exact final pair",
+      "Q121-16.7/16.8 and ACC-09"
+    ]
+  }
+}

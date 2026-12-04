@@ -1,0 +1,759 @@
+{
+  "broader_open": [
+    "general imported history and restore",
+    "correction/funding/product composition",
+    "explicit action intervals",
+    "multi-currency packages and shared ownership",
+    "general native margin/partial/async/FX/hedge"
+  ],
+  "capability": "financial_action_receipt_frontier_v1",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "25a35ffa95e1e14f8e1f283696604aea830fbebc79aed7d75b0f3b7c17b69840",
+  "cold": {
+    "books": 27,
+    "financial_owners": 0,
+    "original_order_fills": 51,
+    "replayed_fills": 0
+  },
+  "constructor_cache_cleanup_sha256": "9738b8a7d44fc76fd1741d8bb64899440a9d1d3a134e614da098431819cc8f22",
+  "default_promotion": false,
+  "exact_artifacts": {
+    "native-wheel": "7bbd3c56c8d57eb393f441c1505bdd6207f86d7063755fd5ea0e48083e9ce531",
+    "sdist": "c8716e8fe759fbf040afaea48158e3ef858804d7611f878b14d6ed8311a9007d",
+    "sdist-wheel": "162a41749fd26710b983c579a36307ee421eac0f4decd2288a971fdf58ec17f6",
+    "wheel": "162a41749fd26710b983c579a36307ee421eac0f4decd2288a971fdf58ec17f6"
+  },
+  "general_status": "OPEN",
+  "maintained_native_per_target": 16,
+  "observed_free_delta_bytes": 138715136,
+  "outcomes": {
+    "('cross', 17, 'fees')": {
+      "aggregates": {
+        "allocated_fee": 2.0,
+        "closed_count": 1.0,
+        "net_pnl": 8.0,
+        "win_rate": 1.0
+      },
+      "cash": [
+        [
+          108,
+          0
+        ],
+        [
+          92,
+          0
+        ]
+      ],
+      "exact": [
+        [
+          310,
+          10,
+          0,
+          14,
+          15
+        ],
+        [
+          320,
+          20,
+          1,
+          31,
+          null
+        ]
+      ],
+      "fills": [
+        [
+          210,
+          0,
+          "110",
+          -1
+        ],
+        [
+          220,
+          1,
+          "95",
+          -1
+        ]
+      ],
+      "manifest": [
+        [
+          "alpha",
+          8,
+          2,
+          "closed",
+          14,
+          15,
+          []
+        ],
+        [
+          "beta",
+          -8,
+          3,
+          "open",
+          null,
+          null,
+          [
+            "client-receipt:144115188075855879",
+            "orders:no-received-monetary-exit"
+          ]
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          -5
+        ]
+      ]
+    },
+    "('cross', 17, 'standard')": {
+      "aggregates": {
+        "allocated_fee": 0.0,
+        "closed_count": 1.0,
+        "net_pnl": 10.0,
+        "win_rate": 1.0
+      },
+      "cash": [
+        [
+          110,
+          0
+        ],
+        [
+          95,
+          0
+        ]
+      ],
+      "exact": [
+        [
+          310,
+          10,
+          0,
+          14,
+          15
+        ],
+        [
+          320,
+          20,
+          1,
+          31,
+          null
+        ]
+      ],
+      "fills": [
+        [
+          210,
+          0,
+          "110",
+          -1
+        ],
+        [
+          220,
+          1,
+          "95",
+          -1
+        ]
+      ],
+      "manifest": [
+        [
+          "alpha",
+          10,
+          0,
+          "closed",
+          14,
+          15,
+          []
+        ],
+        [
+          "beta",
+          -5,
+          0,
+          "open",
+          null,
+          null,
+          [
+            "client-receipt:144115188075855879",
+            "orders:no-received-monetary-exit"
+          ]
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          -5
+        ]
+      ]
+    },
+    "('cross', 35, 'fees')": {
+      "aggregates": {
+        "allocated_fee": 5.0,
+        "closed_count": 2.0,
+        "net_pnl": 0.0,
+        "win_rate": 0.5
+      },
+      "cash": [
+        [
+          108,
+          0
+        ],
+        [
+          92,
+          0
+        ]
+      ],
+      "exact": [
+        [
+          310,
+          10,
+          0,
+          14,
+          15
+        ],
+        [
+          320,
+          20,
+          1,
+          31,
+          16
+        ]
+      ],
+      "fills": [
+        [
+          210,
+          0,
+          "110",
+          -1
+        ],
+        [
+          220,
+          1,
+          "95",
+          -1
+        ]
+      ],
+      "manifest": [
+        [
+          "alpha",
+          8,
+          2,
+          "closed",
+          14,
+          15,
+          []
+        ],
+        [
+          "beta",
+          -8,
+          3,
+          "closed",
+          31,
+          16,
+          []
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          -5
+        ]
+      ]
+    },
+    "('cross', 35, 'standard')": {
+      "aggregates": {
+        "allocated_fee": 0.0,
+        "closed_count": 2.0,
+        "net_pnl": 5.0,
+        "win_rate": 0.5
+      },
+      "cash": [
+        [
+          110,
+          0
+        ],
+        [
+          95,
+          0
+        ]
+      ],
+      "exact": [
+        [
+          310,
+          10,
+          0,
+          14,
+          15
+        ],
+        [
+          320,
+          20,
+          1,
+          31,
+          16
+        ]
+      ],
+      "fills": [
+        [
+          210,
+          0,
+          "110",
+          -1
+        ],
+        [
+          220,
+          1,
+          "95",
+          -1
+        ]
+      ],
+      "manifest": [
+        [
+          "alpha",
+          10,
+          0,
+          "closed",
+          14,
+          15,
+          []
+        ],
+        [
+          "beta",
+          -5,
+          0,
+          "closed",
+          31,
+          16,
+          []
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          -5
+        ]
+      ]
+    },
+    "('cross', 35, 'tie')": {
+      "aggregates": {
+        "allocated_fee": 0.0,
+        "closed_count": 2.0,
+        "net_pnl": 5.0,
+        "win_rate": 0.5
+      },
+      "cash": [
+        [
+          110,
+          0
+        ],
+        [
+          95,
+          0
+        ]
+      ],
+      "exact": [
+        [
+          310,
+          10,
+          0,
+          14,
+          15
+        ],
+        [
+          320,
+          20,
+          1,
+          14,
+          16
+        ]
+      ],
+      "fills": [
+        [
+          210,
+          0,
+          "110",
+          -1
+        ],
+        [
+          220,
+          1,
+          "95",
+          -1
+        ]
+      ],
+      "manifest": [
+        [
+          "alpha",
+          10,
+          0,
+          "closed",
+          14,
+          15,
+          []
+        ],
+        [
+          "beta",
+          -5,
+          0,
+          "closed",
+          14,
+          16,
+          []
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          -5
+        ]
+      ]
+    },
+    "('isolated', 10, 'unknown')": {
+      "aggregates": {
+        "allocated_fee": 0.0,
+        "closed_count": 0.0,
+        "net_pnl": 0.0,
+        "win_rate": null
+      },
+      "cash": [
+        [
+          110,
+          0
+        ],
+        [
+          90,
+          10
+        ]
+      ],
+      "exact": [
+        [
+          310,
+          10,
+          0,
+          14,
+          null
+        ]
+      ],
+      "fills": [
+        [
+          210,
+          0,
+          "110",
+          -1
+        ]
+      ],
+      "manifest": [
+        [
+          "alpha",
+          10,
+          0,
+          "open",
+          null,
+          null,
+          [
+            "carry:unassigned-future-events",
+            "client-receipt:144115188075855878",
+            "orders:no-received-monetary-exit"
+          ]
+        ],
+        [
+          "beta",
+          0,
+          0,
+          "open",
+          null,
+          null,
+          [
+            "account.terminal_positions:1:0",
+            "account.terminal_reservations:1:2305843009213693952",
+            "balance:1:0:reserved",
+            "carry:unassigned-future-events",
+            "client-receipt:144115188075855877",
+            "order:20",
+            "orders:no-received-monetary-exit",
+            "orders:reserved-resources"
+          ]
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "('isolated', 17, 'standard')": {
+      "aggregates": {
+        "allocated_fee": 0.0,
+        "closed_count": 1.0,
+        "net_pnl": 10.0,
+        "win_rate": 1.0
+      },
+      "cash": [
+        [
+          110,
+          0
+        ],
+        [
+          95,
+          0
+        ]
+      ],
+      "exact": [
+        [
+          310,
+          10,
+          0,
+          14,
+          15
+        ],
+        [
+          320,
+          20,
+          1,
+          31,
+          null
+        ]
+      ],
+      "fills": [
+        [
+          210,
+          0,
+          "110",
+          -1
+        ],
+        [
+          220,
+          1,
+          "95",
+          -1
+        ]
+      ],
+      "manifest": [
+        [
+          "alpha",
+          10,
+          0,
+          "closed",
+          14,
+          15,
+          []
+        ],
+        [
+          "beta",
+          -5,
+          0,
+          "open",
+          null,
+          null,
+          [
+            "client-receipt:144115188075855879",
+            "orders:no-received-monetary-exit"
+          ]
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          -5
+        ]
+      ]
+    },
+    "('isolated', 35, 'compatibility')": {
+      "aggregates": {
+        "allocated_fee": 0.0,
+        "closed_count": 2.0,
+        "net_pnl": 5.0,
+        "win_rate": 0.5
+      },
+      "cash": [
+        [
+          110,
+          0
+        ],
+        [
+          95,
+          0
+        ]
+      ],
+      "exact": [
+        [
+          310,
+          10,
+          0,
+          14,
+          15
+        ],
+        [
+          320,
+          20,
+          1,
+          31,
+          16
+        ]
+      ],
+      "fills": [
+        [
+          210,
+          0,
+          "110",
+          -1
+        ],
+        [
+          220,
+          1,
+          "95",
+          -1
+        ]
+      ],
+      "manifest": [
+        [
+          "alpha",
+          10,
+          0,
+          "closed",
+          35,
+          0,
+          []
+        ],
+        [
+          "beta",
+          -5,
+          0,
+          "closed",
+          35,
+          1,
+          []
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          -5
+        ]
+      ]
+    },
+    "('isolated', 35, 'standard')": {
+      "aggregates": {
+        "allocated_fee": 0.0,
+        "closed_count": 2.0,
+        "net_pnl": 5.0,
+        "win_rate": 0.5
+      },
+      "cash": [
+        [
+          110,
+          0
+        ],
+        [
+          95,
+          0
+        ]
+      ],
+      "exact": [
+        [
+          310,
+          10,
+          0,
+          14,
+          15
+        ],
+        [
+          320,
+          20,
+          1,
+          31,
+          16
+        ]
+      ],
+      "fills": [
+        [
+          210,
+          0,
+          "110",
+          -1
+        ],
+        [
+          220,
+          1,
+          "95",
+          -1
+        ]
+      ],
+      "manifest": [
+        [
+          "alpha",
+          10,
+          0,
+          "closed",
+          14,
+          15,
+          []
+        ],
+        [
+          "beta",
+          -5,
+          0,
+          "closed",
+          31,
+          16,
+          []
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          -5
+        ]
+      ]
+    }
+  },
+  "plan": "quantbt.financial-action-plan.v6",
+  "removed_scratch_logical_bytes": 109251894,
+  "retained_harness_failures": [
+    "public-action-receipt-source-isolated-10-unknown-01",
+    "public-action-receipt-source-isolated-10-unknown-02"
+  ],
+  "retired_core_extraction_logical_bytes": 16938524,
+  "rust_regression": {
+    "ignored": 12,
+    "passed": 1035
+  },
+  "scratch_cleanup_complete": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pytest_per_target": 3319,
+  "superseded_extraction_cleanup_sha256": "0c591dfa5e6c9d618489a03918cc84ecd0018c505ce28635cb9f8fa45bd85698",
+  "whole_inherited_custody_repeated": false,
+  "whole_requested_program_complete": false
+}

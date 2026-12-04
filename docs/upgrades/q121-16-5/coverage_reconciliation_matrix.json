@@ -1,0 +1,770 @@
+{
+  "algorithm_support": [
+    {
+      "contract_witness": {
+        "result_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+        "selector": "tests/algorithms_q12110/test_q12110_public.py::test_bbo_resolve_clocks_select_decision_submit_or_actual_arrival_book[arrival-native-2-3-110]",
+        "status": "PASS_WITHIN_SCOPE",
+        "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+      },
+      "count_reason": "Old regression invocations were not instrumented; cold parameter cases and repeated tests are not unique admitted tasks",
+      "current_source_panel_algorithm_fills": 0,
+      "current_source_panel_algorithm_tasks": 0,
+      "family": "BBO",
+      "historical_aggregate_fill_count": null,
+      "historical_aggregate_task_count": null,
+      "registered_observed_support": "NOT_RUN_NOT_SATISFIED",
+      "required_fills": 30,
+      "required_tasks": 100
+    },
+    {
+      "contract_witness": {
+        "result_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+        "selector": "tests/algorithms_q12110/test_q12110_public.py::test_chase_deadline_cancels_honest_remainder_without_implicit_market_order",
+        "status": "PASS_WITHIN_SCOPE",
+        "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+      },
+      "count_reason": "Old regression invocations were not instrumented; cold parameter cases and repeated tests are not unique admitted tasks",
+      "current_source_panel_algorithm_fills": 0,
+      "current_source_panel_algorithm_tasks": 0,
+      "family": "CHASE",
+      "historical_aggregate_fill_count": null,
+      "historical_aggregate_task_count": null,
+      "registered_observed_support": "NOT_RUN_NOT_SATISFIED",
+      "required_fills": 30,
+      "required_tasks": 100
+    },
+    {
+      "contract_witness": {
+        "result_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+        "selector": "tests/algorithms_q12110/test_q12110_public.py::test_two_lot_children_complete_five_actual_lots_on_sparse_opportunities[visible-slicing]",
+        "status": "PASS_WITHIN_SCOPE",
+        "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+      },
+      "count_reason": "Old regression invocations were not instrumented; cold parameter cases and repeated tests are not unique admitted tasks",
+      "current_source_panel_algorithm_fills": 0,
+      "current_source_panel_algorithm_tasks": 0,
+      "family": "VISIBLE_SLICING",
+      "historical_aggregate_fill_count": null,
+      "historical_aggregate_task_count": null,
+      "registered_observed_support": "NOT_RUN_NOT_SATISFIED",
+      "required_fills": 30,
+      "required_tasks": 100
+    },
+    {
+      "contract_witness": {
+        "result_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+        "selector": "tests/algorithms_q12110/test_q12110_public.py::test_two_lot_children_complete_five_actual_lots_on_sparse_opportunities[twap]",
+        "status": "PASS_WITHIN_SCOPE",
+        "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+      },
+      "count_reason": "Old regression invocations were not instrumented; cold parameter cases and repeated tests are not unique admitted tasks",
+      "current_source_panel_algorithm_fills": 0,
+      "current_source_panel_algorithm_tasks": 0,
+      "family": "TWAP",
+      "historical_aggregate_fill_count": null,
+      "historical_aggregate_task_count": null,
+      "registered_observed_support": "NOT_RUN_NOT_SATISFIED",
+      "required_fills": 30,
+      "required_tasks": 100
+    },
+    {
+      "contract_witness": {
+        "result_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+        "selector": "tests/algorithms_q12110/test_q12110_public.py::test_split_profit_targets_exit_two_then_three_lots_without_overselling",
+        "status": "PASS_WITHIN_SCOPE",
+        "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+      },
+      "count_reason": "Old regression invocations were not instrumented; cold parameter cases and repeated tests are not unique admitted tasks",
+      "current_source_panel_algorithm_fills": 0,
+      "current_source_panel_algorithm_tasks": 0,
+      "family": "BRACKET_OCO",
+      "historical_aggregate_fill_count": null,
+      "historical_aggregate_task_count": null,
+      "registered_observed_support": "NOT_RUN_NOT_SATISFIED",
+      "required_fills": 30,
+      "required_tasks": 100
+    },
+    {
+      "contract_witness": {
+        "result_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+        "selector": "tests/algorithms_q12110/test_q12110_public.py::test_ordered_trailing_100_110_105_executes_only_after_the_downward_crossing",
+        "status": "PASS_WITHIN_SCOPE",
+        "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+      },
+      "count_reason": "Old regression invocations were not instrumented; cold parameter cases and repeated tests are not unique admitted tasks",
+      "current_source_panel_algorithm_fills": 0,
+      "current_source_panel_algorithm_tasks": 0,
+      "family": "TRAILING",
+      "historical_aggregate_fill_count": null,
+      "historical_aggregate_task_count": null,
+      "registered_observed_support": "NOT_RUN_NOT_SATISFIED",
+      "required_fills": 30,
+      "required_tasks": 100
+    }
+  ],
+  "automatic_new_run_allowance": 0,
+  "axis_definition": "Guide37.2: conformance, observed integration and empirical calibration are independent; PASS_WITHIN_SCOPE never implies the other axes",
+  "baseline": "43deecc",
+  "calibration": [
+    {
+      "component": "DISPLAYED_SPREAD_DEPTH",
+      "current_scope": "SOURCE_FILL_PRICE_FRESHNESS_AND_PRINCIPAL_VERIFIED_NOT_FULL_COST_BREAKDOWN",
+      "disposition": "DETERMINISTIC_ARITHMETIC_NOT_FIT",
+      "fresh_decomposition": false,
+      "historical_ref": "../q121-09/observed-cost-components.json"
+    },
+    {
+      "actual_source_fee_rows": 11,
+      "component": "COMMISSION",
+      "current_rate": "0.0004",
+      "disposition": "SUPPLIED_MODELED_FEE_ACCOUNTING_PASS",
+      "historical_venue_fee_qualification": false
+    },
+    {
+      "component": "MODELED_DELAY_PRICE_MOVEMENT",
+      "disposition": "NO_EMPIRICAL_LATENCY_CALIBRATION",
+      "feedback_ns": 1000000,
+      "fresh_decomposition": false,
+      "submit_ns": 1000000
+    },
+    {
+      "component": "PASSIVE_QUEUE_PRIORITY",
+      "disposition": "NOT_IDENTIFIABLE_FROM_INVENTORIED_TARGETS",
+      "missing": "Independent actual own-order/fill/ack or market-response validation cohort"
+    },
+    {
+      "component": "ACTUAL_COMMAND_ACK_LATENCY",
+      "disposition": "NOT_IDENTIFIABLE_FROM_INVENTORIED_TARGETS",
+      "missing": "Independent actual own-order/fill/ack or market-response validation cohort"
+    },
+    {
+      "component": "ADDITIONAL_MARKET_IMPACT",
+      "disposition": "NOT_IDENTIFIABLE_FROM_INVENTORIED_TARGETS",
+      "missing": "Independent actual own-order/fill/ack or market-response validation cohort"
+    },
+    {
+      "component": "VENUE_RFQ_NATIVE_SPREAD",
+      "disposition": "BLOCKED_VENUE_QUOTE_AND_ACCESS_EVIDENCE",
+      "modeled_firm_quote_tests": "REUSED_CONFORMANCE_ONLY"
+    }
+  ],
+  "direct_gaps": [
+    {
+      "cells": [
+        "P04"
+      ],
+      "id": "G01",
+      "missing": "Combined working-TP plus stop-place rejection, direct order/account/known traces",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "P05"
+      ],
+      "id": "G02",
+      "missing": "Combined working-TP plus stop expiry and bounded next-decision behavior",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "P06"
+      ],
+      "id": "G03",
+      "missing": "Rejected OCO sibling cancel preserving commitments and KNOWN_CANCEL_REJECTED",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C01"
+      ],
+      "id": "G04",
+      "missing": "Algorithm and package in ONE account/session sharing accessible depth",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C02"
+      ],
+      "id": "G05",
+      "missing": "Algorithm and package in ONE account/session sharing actual cash/reservations",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C03"
+      ],
+      "id": "G06",
+      "missing": "Algorithm-owned committed fill survives package precommit rejection; historical independent order is not algorithm ownership",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C04"
+      ],
+      "id": "G07",
+      "missing": "Algorithm coexistence with matched partial; direct parent cancel/replacement ATM-10 remains a separate contract/source feasibility obligation, not an invented trace",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C05"
+      ],
+      "id": "G08",
+      "missing": "Disjoint algorithm plus package partial/cancel/late-fill residual trace",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C06"
+      ],
+      "id": "G09",
+      "missing": "Disjoint algorithm plus mandate change while opposite hedge pending; full reversal/protection teardown LEG-11 not certified by this arithmetic",
+      "native_requests": null
+    }
+  ],
+  "full_guide_pass": false,
+  "guarded_capabilities": [
+    {
+      "capability": "SPOT_BASE_FEE_PROTECTION",
+      "current_result_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+      "guard_witness": "tests/algorithms_q12110/test_q12110_boundaries.py::test_spot_base_fee_protection_is_explicitly_rejected_not_gross_inventory_assumed",
+      "required_before_activation": "Approve net acquired ownership, exit fee reserves, rounding/minima/revisions/dust; all18literal traces use zero fees",
+      "status": "UNSUPPORTED_EXPLICIT_REJECTION"
+    },
+    {
+      "capability": "NESTED_ALGORITHM_PACKAGE_LEGS",
+      "guard_witness": "tests/liquidity_q121165/test_cold_preflight.py::test_nested_algorithm_trade",
+      "required_before_activation": "Separate typed ingress/lifecycle/ownership design; disjoint coexistence does not implement nesting",
+      "status": "UNSUPPORTED_TYPED_ORDER_TEMPLATE_ONLY"
+    }
+  ],
+  "historical_matrices_unchanged": [
+    "acceptance_coverage_matrix.json",
+    "certification_scope_matrix.json",
+    "parent_package_expected_traces.json"
+  ],
+  "limits": [
+    "C04 coexistence is not full ATM-10 cancel/replacement conformance",
+    "C06 mandate-change arithmetic is not full LEG-11 close/reopen/protective teardown",
+    "Changed C05 clock/lattice and reference reserves are not exact native bucket/margin qualification",
+    "Exact output certificates apply only to the eight sealed source/control inputs; new nonempty algorithm/package requests need their own bounds"
+  ],
+  "parent_package_cells": [
+    {
+      "gap": null,
+      "id": "P01",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W01"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Fill OCO: all ten lots committed to working split TP"
+    },
+    {
+      "gap": null,
+      "id": "P02",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W02"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Fill OCO partial TP, stop fill, pending cancel late TP and replacement"
+    },
+    {
+      "gap": null,
+      "id": "P03",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W03"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Trigger OCO rearmed after partial TP knowledge"
+    },
+    {
+      "gap": "G01",
+      "id": "P04",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W01",
+        "W02"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Stop place rejected while TP remains working"
+    },
+    {
+      "gap": "G02",
+      "id": "P05",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W02"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Stop expires unfilled while TP remains working"
+    },
+    {
+      "gap": "G03",
+      "id": "P06",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W02"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Failed sibling cancel preserves TP leaves and stops policy"
+    },
+    {
+      "gap": null,
+      "id": "P07",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W04"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Slice cancel-pending late fill counted once"
+    },
+    {
+      "gap": null,
+      "id": "P08",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W05"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Liquidity at cancel-effective boundary is not a pre-cancel fill"
+    },
+    {
+      "gap": null,
+      "id": "P09",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W06"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Client deadline retains commitment until terminal feedback"
+    },
+    {
+      "gap": null,
+      "id": "P10",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W07"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Incremental protection waits for received partial entry"
+    },
+    {
+      "gap": null,
+      "id": "P11",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W08",
+        "W09"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Full-or-cancel activation waits for entry cancel receipt"
+    },
+    {
+      "gap": null,
+      "id": "P12",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W09"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Full-fill-only activation never protects terminal partial entry"
+    },
+    {
+      "gap": "G04",
+      "id": "C01",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W13"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Disjoint algorithm/package share accessible depth"
+    },
+    {
+      "gap": "G05",
+      "id": "C02",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W13"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Disjoint package cannot spend algorithm's reference reserve"
+    },
+    {
+      "gap": "G06",
+      "id": "C03",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W12",
+        "W15",
+        "W16"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Failed simulated package transaction preserves prior algorithm fill"
+    },
+    {
+      "gap": "G07",
+      "id": "C04",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W11"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Disjoint algorithm and modeled matched-partial package retain parent remainder"
+    },
+    {
+      "gap": "G08",
+      "id": "C05",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W10"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Disjoint algorithm plus actual partial package hedge/cancel race"
+    },
+    {
+      "gap": "G09",
+      "id": "C06",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W10",
+        "W14"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Mandate change cannot reuse opposite cancel-pending hedge"
+    }
+  ],
+  "phase_pass": false,
+  "registered_windows": [
+    {
+      "actual_source": "EXISTING_REAL_PUBLIC_ROWS",
+      "bounded_row_order_integration": "PASS_WITHIN_SCOPE",
+      "current_cases": [
+        "W0-BASE",
+        "W0-COMPETE",
+        "W0-GAP"
+      ],
+      "end_exclusive_utc": "2026-11-04T00:03:00+00:00",
+      "id": "OKX-ETH-20261104-0000",
+      "receive_clock": "MODELED_NOT_OBSERVED",
+      "start_utc": "2026-11-04T00:00:00+00:00",
+      "strict_ADP_L2": "BLOCKED_DATA",
+      "venue_sequence": "NOT_PROVIDED"
+    },
+    {
+      "actual_source": "EXISTING_REAL_PUBLIC_ROWS",
+      "bounded_row_order_integration": "PASS_WITHIN_SCOPE",
+      "current_cases": [
+        "W1-BASE",
+        "W1-COMPETE",
+        "W1-GAP"
+      ],
+      "end_exclusive_utc": "2026-11-04T12:03:00+00:00",
+      "id": "OKX-ETH-20261104-1200",
+      "receive_clock": "MODELED_NOT_OBSERVED",
+      "start_utc": "2026-11-04T12:00:00+00:00",
+      "strict_ADP_L2": "BLOCKED_DATA",
+      "venue_sequence": "NOT_PROVIDED"
+    },
+    {
+      "actual_source": "NOT_ACQUIRED_IN_REGISTERED_EVIDENCE",
+      "bounded_row_order_integration": "NOT_RUN",
+      "current_cases": [],
+      "end_exclusive_utc": "2026-11-05T00:03:00+00:00",
+      "id": "OKX-ETH-20261105-0000",
+      "receive_clock": "NOT_QUALIFIED",
+      "start_utc": "2026-11-05T00:00:00+00:00",
+      "strict_ADP_L2": "BLOCKED_DATA",
+      "venue_sequence": "NOT_QUALIFIED"
+    },
+    {
+      "actual_source": "NOT_ACQUIRED_IN_REGISTERED_EVIDENCE",
+      "bounded_row_order_integration": "NOT_RUN",
+      "current_cases": [],
+      "end_exclusive_utc": "2026-11-05T12:03:00+00:00",
+      "id": "OKX-ETH-20261105-1200",
+      "receive_clock": "NOT_QUALIFIED",
+      "start_utc": "2026-11-05T12:00:00+00:00",
+      "strict_ADP_L2": "BLOCKED_DATA",
+      "venue_sequence": "NOT_QUALIFIED"
+    },
+    {
+      "actual_source": "NOT_ACQUIRED_IN_REGISTERED_EVIDENCE",
+      "bounded_row_order_integration": "NOT_RUN",
+      "current_cases": [],
+      "end_exclusive_utc": "2026-11-06T00:03:00+00:00",
+      "id": "OKX-ETH-20261106-0000",
+      "receive_clock": "NOT_QUALIFIED",
+      "start_utc": "2026-11-06T00:00:00+00:00",
+      "strict_ADP_L2": "BLOCKED_DATA",
+      "venue_sequence": "NOT_QUALIFIED"
+    },
+    {
+      "actual_source": "NOT_ACQUIRED_IN_REGISTERED_EVIDENCE",
+      "bounded_row_order_integration": "NOT_RUN",
+      "current_cases": [],
+      "end_exclusive_utc": "2026-11-06T12:03:00+00:00",
+      "id": "OKX-ETH-20261106-1200",
+      "receive_clock": "NOT_QUALIFIED",
+      "start_utc": "2026-11-06T12:00:00+00:00",
+      "strict_ADP_L2": "BLOCKED_DATA",
+      "venue_sequence": "NOT_QUALIFIED"
+    }
+  ],
+  "release_ready": false,
+  "rows": [
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "Native/cold shared consumption, no-refill and stale/gap rules in fixed row-order profile; venue continuity remains unproved",
+        "status": "PASS_WITHIN_SCOPE"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "Deterministic declared representation/depletion contract, not a fitted probability model",
+        "status": "NOT_APPLICABLE"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "Two real-source windows under explicitly modeled clocks; not strict sequenced ADP-L2",
+        "status": "PASS_WITHIN_SCOPE",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "LQ01",
+      "original_record": "acceptance_coverage_matrix.json#LQ01",
+      "requirements": "CAU-05/08/13;LEG-08",
+      "subject": "Snapshot/absolute/sequence and shared depletion"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "Eight complete current packets: two tiny controls plus six fixed source scenarios",
+        "status": "PASS_WITHIN_SCOPE"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "No independent own-order targets or held-out-date calibration",
+        "status": "BLOCKED_DATA"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "Two windows/one date; old Binance14s cell is historical and separate",
+        "status": "PASS_WITHIN_SCOPE",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "LQ02",
+      "original_record": "acceptance_coverage_matrix.json#LQ02",
+      "requirements": "HDA-12;ACC-02",
+      "subject": "One observed taker slice"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "Current-wheel named BBO resolve-clock witness; current source orders are precomputed IOC, not BBO algorithm tasks",
+        "status": "PASS_WITHIN_SCOPE"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "Actual command/ack target absent; declared delay is not calibrated latency",
+        "status": "BLOCKED_DATA"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "No BBO algorithm bundle on registered source panel",
+        "status": "NOT_RUN",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "PA01",
+      "original_record": "acceptance_coverage_matrix.json#PA01",
+      "requirements": "CAU-04;ECO-03",
+      "subject": "BBO general level and resolve clock"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "P04-P06/G01-G03 working-TP plus rejected/expired stop or rejected cancel remain direct combined gaps; other parent obligations reused",
+        "status": "NOT_RUN"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "State-transition conformance is not statistical calibration",
+        "status": "NOT_APPLICABLE"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "Six source cases have no protective algorithm bundle",
+        "status": "NOT_RUN",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "PA02",
+      "original_record": "acceptance_coverage_matrix.json#PA02",
+      "requirements": "LEG-03/10/11;ATM-10",
+      "subject": "Working split TP / stop rejection / failed cancel / late fill"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "W01-W03 distinguish waiting fill-OCO from trigger-OCO; no fabricated protection",
+        "status": "PASS_WITHIN_SCOPE"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "OCO semantics are declared contracts, not fitted parameters",
+        "status": "NOT_APPLICABLE"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "No observed-source bracket/OCO task panel",
+        "status": "NOT_RUN",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "PA03",
+      "original_record": "acceptance_coverage_matrix.json#PA03",
+      "requirements": "LEG-03/10;ATM-10",
+      "subject": "Fill OCO waiting versus trigger OCO"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "Nonzero spot base-fee protection is unsupported; explicit rejection guard has named current PASS",
+        "status": "NOT_RUN"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "Needs net-owned/exit-fee/rounding semantics before activation, not calibration",
+        "status": "NOT_APPLICABLE"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "Unsupported protection is not promoted by quote-fee source checks",
+        "status": "NOT_RUN",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "PA04",
+      "original_record": "acceptance_coverage_matrix.json#PA04",
+      "requirements": "LEG-06/11",
+      "subject": "Spot base-fee protection guard"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "Named current-wheel chase, visible-slicing, TWAP and trailing witnesses authenticated",
+        "status": "PASS_WITHIN_SCOPE"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "Completion/latency/queue/impact targets absent",
+        "status": "BLOCKED_DATA"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "No algorithm bundle tasks;100/30 support not met by generic-order fills",
+        "status": "NOT_RUN",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "PA05",
+      "original_record": "acceptance_coverage_matrix.json#PA05",
+      "requirements": "LEG-03/10;CAU-04",
+      "subject": "Slicing/TWAP/chase/trailing"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "W10/W14 partial hedge, pending cancel and mandate revision in existing package-only fixtures",
+        "status": "PASS_WITHIN_SCOPE"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "Residual and commitment arithmetic is conformance, not fitting",
+        "status": "NOT_APPLICABLE"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "Algorithm plus package C05/C06 direct tuples remain unexecuted",
+        "status": "NOT_RUN",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "PK01",
+      "original_record": "acceptance_coverage_matrix.json#PK01",
+      "requirements": "HDA-08/09;LEG-01/02/03",
+      "subject": "Actual partial hedge / cancel-pending / residual"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "W11 modeled-native-spread matched ratios/remainder only; not venue-native spread proof",
+        "status": "PASS_WITHIN_SCOPE"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "No independent RFQ/spread execution target",
+        "status": "BLOCKED_DATA"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "No executable firm venue quote/access cohort",
+        "status": "BLOCKED_DATA",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "PK02",
+      "original_record": "acceptance_coverage_matrix.json#PK02",
+      "requirements": "ATM-04/05/06",
+      "subject": "Matched partial and incomplete parent"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "C01-C06/G04-G09 shared algorithm/package tuples absent; namespace acceptance is not actual composition; nesting unsupported",
+        "status": "NOT_RUN"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "Composition contract needs direct deterministic traces before any empirical calibration",
+        "status": "NOT_APPLICABLE"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "Current source scenarios have neither algorithm nor package bundle",
+        "status": "NOT_RUN",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "PK03",
+      "original_record": "acceptance_coverage_matrix.json#PK03",
+      "requirements": "ATM-10;LEG-08/11",
+      "subject": "Parent/package coexistence and namespaces"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "W12/W15/W16 preserve independent fills and pre/postcommit boundaries within named fixture scope",
+        "status": "PASS_WITHIN_SCOPE"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "Internal atomicity/failure custody is not a fitted market model",
+        "status": "NOT_APPLICABLE"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "No new parent-package or observed durable-output-failure transaction",
+        "status": "NOT_RUN",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "PK04",
+      "original_record": "acceptance_coverage_matrix.json#PK04",
+      "requirements": "ATM-07/08",
+      "subject": "Atomic fault boundaries / committed-output failure"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "Historical five-size exact spread/depth identity; current source principal and eleven actual quote-fee rows checked",
+        "status": "PASS_WITHIN_SCOPE"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "Deterministic observed-price arithmetic and supplied fee schedule are not trained-model calibration",
+        "status": "NOT_APPLICABLE"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "Current modeled source-fill/fee joins only; no fresh full decision/arrival/delay/depth decomposition",
+        "status": "PASS_WITHIN_SCOPE",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "CC01",
+      "original_record": "acceptance_coverage_matrix.json#CC01",
+      "requirements": "ECO-08",
+      "subject": "Spread/depth/commission arithmetic"
+    },
+    {
+      "CONTRACT_CONFORMANCE": {
+        "scope": "No new queue/impact/latency model or fitted component activated",
+        "status": "NOT_RUN"
+      },
+      "EMPIRICAL_MODEL_CALIBRATION": {
+        "reason": "NOT_IDENTIFIABLE_FROM_CURRENT_INPUTS; do not fit simulator output as venue truth",
+        "status": "BLOCKED_DATA"
+      },
+      "OBSERVED_DATA_INTEGRATION": {
+        "scope": "No own order/fill/ack or counterfactual-impact target",
+        "status": "BLOCKED_DATA",
+        "strict_six_window_profile": "BLOCKED_DATA_OR_NOT_RUN"
+      },
+      "id": "CC02",
+      "original_record": "acceptance_coverage_matrix.json#CC02",
+      "requirements": "R-LIQ;ACC-02",
+      "subject": "Queue / impact / execution latency targets"
+    }
+  ],
+  "schema": "quantbt.q121165.coverage_reconciliation_matrix.v1",
+  "smallest_new_request_count": null,
+  "status": "CURRENT_SCOPE_RECONCILED_NOT_FULL_PHASE_PASS"
+}

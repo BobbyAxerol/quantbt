@@ -1,0 +1,170 @@
+{
+  "apf": {
+    "indices_sha256": "676bd70a4b74325ee0ee1c9e66a14165efd38dbf02f808702789c7988c21398e",
+    "report_bytes": 2538750,
+    "report_sha256": "70a40af17000653eb6e873acd3646bafa72884cc3617b6f26331e11963dffe1a",
+    "retained_index_bytes": 67108800
+  },
+  "available_bytes": 5399384064,
+  "available_inodes": 5641278,
+  "candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+  "cleanup": [
+    {
+      "after": {
+        "bytes": 5391269888,
+        "inodes": 5640443
+      },
+      "before": {
+        "bytes": 5382148096,
+        "inodes": 5639698
+      },
+      "checked_host_processes": 182,
+      "phase": "composition",
+      "remaining_paths": [
+        "integrated"
+      ],
+      "removed": [
+        "git-index",
+        "git-objects",
+        "verify-candidate"
+      ],
+      "verified_hashes": 35
+    },
+    {
+      "after": {
+        "bytes": 5399388160,
+        "inodes": 5641273
+      },
+      "before": {
+        "bytes": 5376688128,
+        "inodes": 5638407
+      },
+      "checked_host_processes": 178,
+      "phase": "terminal",
+      "remaining_paths": [],
+      "removed": [
+        "integrated",
+        "site-native",
+        "pytest-source",
+        "mpl",
+        "numba-cache"
+      ],
+      "verified_hashes": 56
+    }
+  ],
+  "cold_restores": 8,
+  "depth_controls": 7,
+  "final_signoffs": 29,
+  "holdout_looks": 0,
+  "impact": {
+    "added": [
+      "src/quantbt/core/financial_action_transfers.py"
+    ],
+    "candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+    "changed": {
+      "src/quantbt/core/financial_action_debt.py": [
+        "2d99a0eaac698fd0ee198928d6c1d384b54bdc47b768f62ecdac64e5996bd670",
+        "c6ced63998b17e8ce580871f411b11e56abe5c80b2886da154f476ac35f2517f"
+      ],
+      "src/quantbt/core/financial_action_import.py": [
+        "c33cf929725997395ee5ee03efe1f374f6660b5bc0d7b2aea93f9f112d1af35d",
+        "addce1746e80a0d0387130e76c2fd6b9c835b4b84b7322566822acf6324ceb9e"
+      ],
+      "src/quantbt/core/financial_action_partition.py": [
+        "a67b87d09a1831883d32d1c7008268070999f0ff076a44a90f38694e0b27214e",
+        "a05b5d7248e4a7898621cb320de9c00c52c852fccaac2ac1b22003d547d83e7f"
+      ],
+      "src/quantbt/core/financial_action_plan.py": [
+        "1c28f1f8d5cde868a53ca225d5530d13b737a0ecad075695b113f3cd7e53b25f",
+        "2dd805710a9f2c66d44d66605bf07fa5e5c41befdc711ef6f3d2e8ec4349c51c"
+      ],
+      "src/quantbt/core/financial_action_receipts.py": [
+        "c9f386b435994bc8abdede6e5f875e14ffc6453ffff0c9ef72c0f42630d85383",
+        "5af06104bb9b79cc0a566fc22ec8dcbcf79f1c2f12de7acec297bc2992476013"
+      ]
+    },
+    "previous_candidate": "0a054603eaf847de92792be84d3b3898ae4ca386",
+    "removed": [],
+    "unchanged": 819
+  },
+  "installed_standard_wheels": "PENDING",
+  "links": {
+    "local_links": 5609,
+    "markdown_anchors": 1858
+  },
+  "native": {
+    "exit_code": 0,
+    "file_bytes": 28014208,
+    "installed_artifact_claim": false,
+    "linux_seals": 15,
+    "mem_available_before": 3740700672,
+    "members": 6,
+    "native_elf_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "wheel_sha256": "fda5ef5920e6b6ea4f36cec6dab0178bdccbeaaadd31463e91877a4ec34018b1"
+  },
+  "owner_at_verification": "2e93c71b02c237f56b262c8153584aa3e17d4813",
+  "parents": [
+    "2e93c71b02c237f56b262c8153584aa3e17d4813",
+    "191417c56a4be74d31d927031c0ab515acf9f65a"
+  ],
+  "parquet": "PENDING",
+  "peak_rss_bytes": 280891392,
+  "retained_pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/admission-plan.patch": "37dd9541203861d8591a6692aaaf82344e6b28e9cd94d5945ac8a62cda1e9eb2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/admission.json": "af936f013bdc864ac7b6239875b336ca76b24a41da1bbded7c4ef4d6d65eeca7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/apf-parity.py": "d5fc9615d8259bb869a82774ee5d32d3abe5a1a097d23c4fea0228fc40ab90d9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/cold-readback.py": "40216e47aff59d7e0477ccbb33c4fc53795db5be0a7e6f5bc2933d85804df006",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/cold-transfer.py": "1061cd6b4704befda235ddd3f8dc01653a35cb7fecd74034a82c431dc5b6c28a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/depth-gate.py": "71467f774c7d5258127c95e151b94f97f1ef69ed515e645a4ae71808a0e051d2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/journal.jsonl": "f550e0599360acbf33ceb878fddbf4f83ff3ceac3ffe69a11266c500046ff649",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/logs/apf-source.log": "0f429d3c7d2d4155ac26b48f154edede79d54248f7284307d073654e90b3bc78",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/logs/cold-source.log": "c2b77c36e115e7fab224387dc4067195acca14eb7162bf9cdd2bf0096044817b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/logs/cold-transfer-source.log": "b55a19d1b3c2886062ab76e88d8219bb6ae59f21d65404b4572ac22e9bff83f6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/logs/depth-source.log": "cb9e3b9219d8d7b7d9c9badccb83ab0052819f51cd30441160b7245ac2cda9aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/logs/links.log": "e9c400ad646c92b06f161632c549f4ca63cc8f1e1965853d8fc4379892c4c35a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/logs/native-session.log": "9d656b62f3364d7b915f28c23727ba4eb3fd8def6eb2eaad69df6c6184cd1097",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/logs/pack.log": "536bbc576a18b64eb19b64bae4eb95bd9ebdbc28ec63f483004b2c961d34fa7a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/logs/q121-source.log": "2cb5246b85044f32182e1106f77fddcec409a2274c584550e38817928e1325e7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/logs/ri-source.log": "17f9029e1fc2bb6d36d151079e024a66d00d610b5422de8e816f43413583bd05",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/logs/sync.log": "13ebd07be0534aaa847cecdde5a9277f347f84ee73391a5442818a76b2547501",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/native_projection.py": "094eb6c82da9fad04c7d592ed9dd3cb648250a0148fec799e593832fcc00d658",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/pytest-entry.py": "6a8ba71117694c4ef27a5b37390fe23317c54a58f52f6479b138148921b2008e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/apf-source.json": "17fa7f902f65fd10bda96f04d6c3a7815a50a31ad2939c3b03266621bbdac6ea",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/candidate-parent-relative.pack": "c109ef135720dce5ca79801c35192472be5f1ce716e9fa4d3c7c66a1b38861ef",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/candidate_pack.json": "6d6c2e9be4661a64a4fb809b61ffeb94fb82bef8229451185c5a99c93cc65b30",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/cold-source.json": "8924952a9a2576b9956c288fec978d3dc39cd858252b8f62484db7f6cc01d72d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/cold-transfer-source.json": "9148040dd82f558073bd904c726f4c0558e96fb2fd9274ee067d0d4ce462a373",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/composed-links.json": "27a2bc10c614f154b3db725e148850949ade1564a5508c437ad57417dab62bb6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/depth-source-current.json": "7eeb6fd1da20dde3d024fb3622f1ef204398bee926d026970afdd1b4dd11df7e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/imports-source.json": "c5b3ebe6bc6bae5fc9d27d1f938825751d55e959e96ac75da2280ecbe242b488",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/native-projection.json": "c8d87f978a9966c87b0c5c73a41c3681628d637369e44955b9601c0b23c3de89",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/package-source.json": "061f1353b95aa9999e53901e4383d0ef3b4a92b286cdbd15ce46ee54eb1cfa40",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/pytest-source.xml": "2fd8929b21e40311b84f2a2ed3ddeeb7a1672a58c19b9eb5835fe05a8d42ef1d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/qimports-source.json": "8ab6c45925ffa7a0e5c46d92c8414aa0bf499926414c81a4735eef2117a92b70",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/qpytest-source.xml": "eead68c0b2a3260d16c1c1145d8580e8b5f4465c969bc4c6569125646cc2fac9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/retire-composition.json": "ebd517f7483235bcef3bc117212be2a61b13ba604edfff73afa0f24034cdb5f3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/retire-terminal.json": "23fcbebd31867620d5725e7c27fcd7559e2289b453b5f5fddfdf4a35eb54424d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/source-impact.json": "983f2e54e5268da28fbc76ec5894c74e02d3b17af102d7da87abcc8b61ba4855",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retained-control/synchronization.json": "061f1353b95aa9999e53901e4383d0ef3b4a92b286cdbd15ce46ee54eb1cfa40",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/retire.py": "461fcd33be76a2137be8f633f738adb052db12574a39cb56f5f06473ddef72d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/source.sh": "638a86923173d266cd9e92bf98c758884c7f8c1a25526c810723b18299bbfb88",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/stage_sync.py": "98667a2bc772a1600848170e57ee961f72f9640e4818dc3038b638959ff0ac19",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/suite.txt": "c6da61b7d11a3fb9d0f924e0683ec9993906fe56243b301c01ecf886be239474",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-039-source-transfer-fx-99/verify-exit.py": "341f4f0fb00b099ebf433c2b016b8382aed3c2bbc5ff50cd5b6e2fc8ec1a60c0"
+  },
+  "status": "SCOPED_COMPOSED_SOURCE_QUALIFIED",
+  "tests": {
+    "pytest-source": {
+      "sha256": "2fd8929b21e40311b84f2a2ed3ddeeb7a1672a58c19b9eb5835fe05a8d42ef1d",
+      "tests": 276
+    },
+    "qpytest-source": {
+      "sha256": "eead68c0b2a3260d16c1c1145d8580e8b5f4465c969bc4c6569125646cc2fac9",
+      "tests": 37
+    }
+  },
+  "tree": "b95987bc22eaab579ad055e941b0a54f786ad5e8"
+}

@@ -1,0 +1,1418 @@
+{
+  "schema": "quantbt.q121165.actual_roster.v1",
+  "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa",
+  "sources": {
+    "rust/native_event/src/financial_output.rs": "3f69c4a4772d6be1c094dba44d7455b4d1d56431e2e5b6d6587c53a5756c0ec5",
+    "rust/native_event/src/order_output/execution.rs": "9d07d283f4df64b15761ea853d50bdca0be27793427ecec35aa9a2492ad7096f",
+    "rust/native_event/src/order_output/execution_api.rs": "a29d3485ccc65a65a08126a30901069db02e7cd3cffaab351aa0339e2048c318",
+    "rust/native_event/src/order_output/liquidity.rs": "8090126b59909dd37b4b41d5c2ec3004dfc7317d595186ae68b23c23a343c981",
+    "rust/native_event/src/order_output/algorithms.rs": "281ea6f0d0574d4cd776de88bcaf8d8430509ffd534fce445e11dbfaa02dc82b",
+    "rust/native_event/src/order_output/packages.rs": "f675ddae874a2fa6e51c3ad9eba7264ee400e18990e67f22b96fbdab3bc5f4aa",
+    "rust/native_event/src/financial_observations.rs": "8010f5e9e891d9e89b287e3df648770432128ffeb95066b583d55e675a8a56d4",
+    "rust/native_event/src/order_output.rs": "f04c4b990628a683fb97f87e7473bec776c2a9b7aaeee2fe70665740ed6f0888"
+  },
+  "classes": {
+    "FinancialReplayOutputCore": {
+      "getters": {
+        "schema_version": {
+          "rust_type": "u32",
+          "dtype": null,
+          "optional": false
+        },
+        "nav": {
+          "rust_type": "Option<f64>",
+          "dtype": null,
+          "optional": true
+        },
+        "collateral_adjusted_value": {
+          "rust_type": "Option<f64>",
+          "dtype": null,
+          "optional": true
+        },
+        "accepted_operations": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "duplicate_operations": {
+          "rust_type": "Option<usize>",
+          "dtype": null,
+          "optional": true
+        },
+        "posting_count": {
+          "rust_type": "u64",
+          "dtype": null,
+          "optional": false
+        },
+        "audit_posting_rows": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "last_committed_operation": {
+          "rust_type": "Option<u64>",
+          "dtype": null,
+          "optional": true
+        },
+        "status": {
+          "rust_type": "&'static str",
+          "dtype": null,
+          "optional": false
+        },
+        "valuation_issues": {
+          "rust_type": "Vec<String>",
+          "dtype": null,
+          "optional": false
+        },
+        "risk_discrepancies": {
+          "rust_type": "Vec<String>",
+          "dtype": null,
+          "optional": false
+        },
+        "carry_visited": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "carry_observations": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "carry_shortfalls": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "carry_rejected": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "carry_pending_events": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "lifecycle_status": {
+          "rust_type": "&'static str",
+          "dtype": null,
+          "optional": false
+        },
+        "carry_outstanding": {
+          "rust_type": "Vec<String>",
+          "dtype": null,
+          "optional": false
+        },
+        "product_status": {
+          "rust_type": "Vec<String>",
+          "dtype": null,
+          "optional": false
+        },
+        "product_risk_as_of": {
+          "rust_type": "Option<i64>",
+          "dtype": null,
+          "optional": true
+        },
+        "product_risk_event_id": {
+          "rust_type": "Option<u64>",
+          "dtype": null,
+          "optional": true
+        },
+        "product_risk_base_nav": {
+          "rust_type": "Option<f64>",
+          "dtype": null,
+          "optional": true
+        },
+        "observation_history": {
+          "rust_type": "Option<crate::financial_observations::FinancialObservationOutputCore>",
+          "dtype": null,
+          "optional": true
+        },
+        "order_execution": {
+          "rust_type": "Option<crate::order_output::OrderExecutionOutputCore>",
+          "dtype": null,
+          "optional": true
+        },
+        "carry_trace": {
+          "rust_type": "Bound<'py,PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "fx_validity_metadata": {
+          "rust_type": "Bound<'py,PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "fx_validity_ids": {
+          "rust_type": "Bound<'py,PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "fx_validity_schema": {
+          "rust_type": "Vec<(&'static str, &'static str, Vec<&'static str>)>",
+          "dtype": null,
+          "optional": false
+        },
+        "product_trace_metadata": {
+          "rust_type": "Bound<'py,PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "product_trace_basis": {
+          "rust_type": "Bound<'py,PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "product_pending_claims": {
+          "rust_type": "Bound<'py,PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "product_basis_keys": {
+          "rust_type": "Bound<'py,PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "product_trade_basis": {
+          "rust_type": "Bound<'py,PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "product_risk_metadata": {
+          "rust_type": "Bound<'py,PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "product_risk_values": {
+          "rust_type": "Bound<'py,PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "product_risk_valid": {
+          "rust_type": "Bound<'py,PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "product_profile_metadata": {
+          "rust_type": "Bound<'py,PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "product_profile_strike": {
+          "rust_type": "Bound<'py,PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "product_scenario_ids": {
+          "rust_type": "Bound<'py,PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "product_scenario_values": {
+          "rust_type": "Bound<'py,PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "product_scenario_valid": {
+          "rust_type": "Bound<'py,PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "carry_liquidity": {
+          "rust_type": "Bound<'py,PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "balance_keys": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "balance_counts": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "position_keys": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "position_lots": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "position_basis": {
+          "rust_type": "Bound<'py, PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "posting_metadata": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "posting_counts": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "capital_flows": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "account_ids": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "account_nav": {
+          "rust_type": "Bound<'py, PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "account_nav_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "position_posting_keys": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "position_posting_lots": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "position_posting_basis": {
+          "rust_type": "Bound<'py, PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "reservation_metadata": {
+          "rust_type": "PyResult<Bound<'py, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "reservation_metadata_u64": {
+          "rust_type": "Bound<'py, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "reservation_resources": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "position_realized_counts": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "liquidity_counts": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "risk_unit_keys": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "risk_unit_values": {
+          "rust_type": "Bound<'py, PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "risk_unit_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "withdrawable_status": {
+          "rust_type": "&'static str",
+          "dtype": null,
+          "optional": false
+        },
+        "available_margin_status": {
+          "rust_type": "&'static str",
+          "dtype": null,
+          "optional": false
+        },
+        "transfer_claims": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        }
+      },
+      "methods": [
+        "risk_summary"
+      ]
+    },
+    "OrderExecutionOutputCore": {
+      "getters": {
+        "packages": {
+          "rust_type": "Option<super::packages::PackageExecutionCore>",
+          "dtype": null,
+          "optional": true
+        },
+        "algorithms": {
+          "rust_type": "Option<super::algorithms::AlgorithmExecutionCore>",
+          "dtype": null,
+          "optional": true
+        },
+        "liquidity": {
+          "rust_type": "Option<super::liquidity::LiquidityExecutionCore>",
+          "dtype": null,
+          "optional": true
+        },
+        "schema_version": {
+          "rust_type": "u32",
+          "dtype": null,
+          "optional": false
+        },
+        "profile_revision": {
+          "rust_type": "u64",
+          "dtype": null,
+          "optional": false
+        },
+        "report_mode_code": {
+          "rust_type": "u8",
+          "dtype": null,
+          "optional": false
+        },
+        "report_mode": {
+          "rust_type": "&'static str",
+          "dtype": null,
+          "optional": false
+        },
+        "maximum_orders": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "maximum_reports_per_order": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "maximum_commands_per_callback": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "submit_latency_ns": {
+          "rust_type": "i64",
+          "dtype": null,
+          "optional": false
+        },
+        "cancel_latency_ns": {
+          "rust_type": "i64",
+          "dtype": null,
+          "optional": false
+        },
+        "amend_latency_ns": {
+          "rust_type": "i64",
+          "dtype": null,
+          "optional": false
+        },
+        "feedback_latency_ns": {
+          "rust_type": "i64",
+          "dtype": null,
+          "optional": false
+        },
+        "command_count": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "order_count": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "instrument_count": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "report_count": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "original_fill_count": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "correction_count": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "rejected_count": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "callback_failed": {
+          "rust_type": "bool",
+          "dtype": null,
+          "optional": false
+        },
+        "reports_available": {
+          "rust_type": "bool",
+          "dtype": null,
+          "optional": false
+        },
+        "account_report_count": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "delivered_account_report_count": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "instrument_quantum_exact": {
+          "rust_type": "Vec<String>",
+          "dtype": null,
+          "optional": false
+        },
+        "fee_rate_exact": {
+          "rust_type": "Vec<String>",
+          "dtype": null,
+          "optional": false
+        },
+        "array_schema": {
+          "rust_type": "Vec<ArraySchema>",
+          "dtype": null,
+          "optional": false
+        },
+        "enum_schema": {
+          "rust_type": "Vec<EnumSchema>",
+          "dtype": null,
+          "optional": false
+        },
+        "definition_keys": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "definition_ids": {
+          "rust_type": "Bound<'py, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "definition_times": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "definition_tick_multiples": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "definition_aliases": {
+          "rust_type": "Vec<String>",
+          "dtype": null,
+          "optional": false
+        },
+        "report_definitions": {
+          "rust_type": "Option<Bound<'py, PyArray1<u64>>>",
+          "dtype": "uint64",
+          "optional": true
+        },
+        "fee_volume_keys": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "fee_volume_counts": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "account_report_ids": {
+          "rust_type": "Option<Bound<'py, PyArray1<u64>>>",
+          "dtype": "uint64",
+          "optional": true
+        },
+        "account_report_times": {
+          "rust_type": "Option<Bound<'py, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": true
+        },
+        "account_operation_ptr": {
+          "rust_type": "Option<Bound<'py, PyArray1<u64>>>",
+          "dtype": "uint64",
+          "optional": true
+        },
+        "account_operation_ids": {
+          "rust_type": "Option<Bound<'py, PyArray1<u64>>>",
+          "dtype": "uint64",
+          "optional": true
+        },
+        "account_report_delivered": {
+          "rust_type": "Option<Bound<'py, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        },
+        "command_ids": {
+          "rust_type": "Bound<'py, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "command_ids_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "command_keys": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "command_keys_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "command_times": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "command_times_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "command_counts": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "command_counts_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "command_codes": {
+          "rust_type": "Bound<'py, PyArray1<u8>>",
+          "dtype": "uint8",
+          "optional": false
+        },
+        "command_codes_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "command_sides": {
+          "rust_type": "Bound<'py, PyArray1<i8>>",
+          "dtype": "int8",
+          "optional": false
+        },
+        "command_sides_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "command_flags": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "command_flags_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "command_early_rejections": {
+          "rust_type": "Vec<Option<&'static str>>",
+          "dtype": null,
+          "optional": false
+        },
+        "order_ids": {
+          "rust_type": "Bound<'py, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "order_ids_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "order_keys": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "order_quantities": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "order_quantities_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "order_terms": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "order_terms_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "order_times": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "order_times_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "order_codes": {
+          "rust_type": "Bound<'py, PyArray1<u8>>",
+          "dtype": "uint8",
+          "optional": false
+        },
+        "order_codes_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "order_sides": {
+          "rust_type": "Bound<'py, PyArray1<i8>>",
+          "dtype": "int8",
+          "optional": false
+        },
+        "order_flags": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "reserve_ids": {
+          "rust_type": "Bound<'py, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "reserve_ids_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "reserve_currencies": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "reserve_counts": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "instrument_revisions": {
+          "rust_type": "Bound<'py, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "instrument_keys": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "instrument_keys_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "instrument_kinds": {
+          "rust_type": "Bound<'py, PyArray1<u8>>",
+          "dtype": "uint8",
+          "optional": false
+        },
+        "instrument_counts": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "instrument_counts_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "instrument_quantum_coefficients": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "instrument_quantum_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "instrument_quantum_scales": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "instrument_fee_symbols": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "instrument_fee_currencies": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "instrument_fee_codes": {
+          "rust_type": "Bound<'py, PyArray1<u8>>",
+          "dtype": "uint8",
+          "optional": false
+        },
+        "instrument_fee_counts": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "instrument_fee_counts_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "instrument_fee_rate_scales": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "report_ids": {
+          "rust_type": "Option<Bound<'py, PyArray1<u64>>>",
+          "dtype": "uint64",
+          "optional": true
+        },
+        "report_ids_valid": {
+          "rust_type": "Option<Bound<'py, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        },
+        "report_keys": {
+          "rust_type": "Option<Bound<'py, PyArray1<u32>>>",
+          "dtype": "uint32",
+          "optional": true
+        },
+        "report_keys_valid": {
+          "rust_type": "Option<Bound<'py, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        },
+        "report_times": {
+          "rust_type": "Option<Bound<'py, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": true
+        },
+        "report_quantities": {
+          "rust_type": "Option<Bound<'py, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": true
+        },
+        "report_quantities_valid": {
+          "rust_type": "Option<Bound<'py, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        },
+        "report_fill_delta_lots": {
+          "rust_type": "Option<Bound<'py, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": true
+        },
+        "report_fill_price_ticks": {
+          "rust_type": "Option<Bound<'py, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": true
+        },
+        "report_fill_price_valid": {
+          "rust_type": "Option<Bound<'py, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        },
+        "report_codes": {
+          "rust_type": "Option<Bound<'py, PyArray1<u8>>>",
+          "dtype": "uint8",
+          "optional": true
+        },
+        "report_codes_valid": {
+          "rust_type": "Option<Bound<'py, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        },
+        "report_sides": {
+          "rust_type": "Option<Bound<'py, PyArray1<i8>>>",
+          "dtype": "int8",
+          "optional": true
+        },
+        "report_sides_valid": {
+          "rust_type": "Option<Bound<'py, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        },
+        "report_fee_report_ids": {
+          "rust_type": "Option<Bound<'py, PyArray1<u64>>>",
+          "dtype": "uint64",
+          "optional": true
+        },
+        "report_fee_currencies": {
+          "rust_type": "Option<Bound<'py, PyArray1<u32>>>",
+          "dtype": "uint32",
+          "optional": true
+        },
+        "report_fee_counts": {
+          "rust_type": "Option<Bound<'py, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": true
+        },
+        "report_reasons": {
+          "rust_type": "Option<Vec<Option<&'static str>>>",
+          "dtype": null,
+          "optional": true
+        }
+      },
+      "methods": []
+    },
+    "LiquidityExecutionCore": {
+      "getters": {
+        "schema_version": {
+          "rust_type": "u32",
+          "dtype": null,
+          "optional": false
+        },
+        "revision": {
+          "rust_type": "u64",
+          "dtype": null,
+          "optional": false
+        },
+        "model_id": {
+          "rust_type": "u64",
+          "dtype": null,
+          "optional": false
+        },
+        "fidelity": {
+          "rust_type": "&'static str",
+          "dtype": null,
+          "optional": false
+        },
+        "maximum_levels": {
+          "rust_type": "usize",
+          "dtype": null,
+          "optional": false
+        },
+        "maximum_age_ns": {
+          "rust_type": "i64",
+          "dtype": null,
+          "optional": false
+        },
+        "participation_ppm": {
+          "rust_type": "Option<u32>",
+          "dtype": null,
+          "optional": true
+        },
+        "counters": {
+          "rust_type": "Vec<u64>",
+          "dtype": null,
+          "optional": false
+        },
+        "queue_counters": {
+          "rust_type": "Vec<u64>",
+          "dtype": null,
+          "optional": false
+        },
+        "array_schema": {
+          "rust_type": "Vec<ArraySchema>",
+          "dtype": null,
+          "optional": false
+        },
+        "counter_names": {
+          "rust_type": "Vec<&'static str>",
+          "dtype": null,
+          "optional": false
+        },
+        "queue_counter_names": {
+          "rust_type": "Vec<&'static str>",
+          "dtype": null,
+          "optional": false
+        },
+        "level_keys": {
+          "rust_type": "Option<Bound<'py, PyArray1<u64>>>",
+          "dtype": "uint64",
+          "optional": true
+        },
+        "level_sides": {
+          "rust_type": "Option<Bound<'py, PyArray1<i8>>>",
+          "dtype": "int8",
+          "optional": true
+        },
+        "level_values": {
+          "rust_type": "Option<Bound<'py, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": true
+        },
+        "level_valid": {
+          "rust_type": "Option<Bound<'py, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        },
+        "queue_keys": {
+          "rust_type": "Option<Bound<'py, PyArray1<u64>>>",
+          "dtype": "uint64",
+          "optional": true
+        },
+        "queue_sides": {
+          "rust_type": "Option<Bound<'py, PyArray1<i8>>>",
+          "dtype": "int8",
+          "optional": true
+        },
+        "queue_values": {
+          "rust_type": "Option<Bound<'py, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": true
+        },
+        "queue_valid": {
+          "rust_type": "Option<Bound<'py, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        }
+      },
+      "methods": []
+    },
+    "AlgorithmExecutionCore": {
+      "getters": {
+        "schema_version": {
+          "rust_type": "u32",
+          "dtype": null,
+          "optional": false
+        },
+        "audit_available": {
+          "rust_type": "bool",
+          "dtype": null,
+          "optional": false
+        },
+        "locus": {
+          "rust_type": "Vec<&'static str>",
+          "dtype": null,
+          "optional": false
+        },
+        "quantity_unit": {
+          "rust_type": "Vec<&'static str>",
+          "dtype": null,
+          "optional": false
+        },
+        "policy_kind": {
+          "rust_type": "Vec<&'static str>",
+          "dtype": null,
+          "optional": false
+        },
+        "known_status": {
+          "rust_type": "Vec<String>",
+          "dtype": null,
+          "optional": false
+        },
+        "actual_status": {
+          "rust_type": "Vec<&'static str>",
+          "dtype": null,
+          "optional": false
+        },
+        "reasons": {
+          "rust_type": "Vec<Option<&'static str>>",
+          "dtype": null,
+          "optional": false
+        },
+        "trace_dropped": {
+          "rust_type": "Vec<usize>",
+          "dtype": null,
+          "optional": false
+        },
+        "trace_kinds": {
+          "rust_type": "Option<Vec<&'static str>>",
+          "dtype": null,
+          "optional": true
+        },
+        "trace_descriptions": {
+          "rust_type": "Option<Vec<String>>",
+          "dtype": null,
+          "optional": true
+        },
+        "child_roles": {
+          "rust_type": "Option<Vec<String>>",
+          "dtype": null,
+          "optional": true
+        },
+        "array_schema": {
+          "rust_type": "Vec<ArraySchema>",
+          "dtype": null,
+          "optional": false
+        },
+        "task_ids": {
+          "rust_type": "Bound<'py, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "task_times": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "task_time_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "task_values": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "trace_ids": {
+          "rust_type": "Option<Bound<'py, PyArray1<u64>>>",
+          "dtype": "uint64",
+          "optional": true
+        },
+        "trace_id_valid": {
+          "rust_type": "Option<Bound<'py, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        },
+        "trace_values": {
+          "rust_type": "Option<Bound<'py, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": true
+        },
+        "trace_valid": {
+          "rust_type": "Option<Bound<'py, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        },
+        "child_ids": {
+          "rust_type": "Option<Bound<'py, PyArray1<u64>>>",
+          "dtype": "uint64",
+          "optional": true
+        },
+        "child_values": {
+          "rust_type": "Option<Bound<'py, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": true
+        }
+      },
+      "methods": []
+    },
+    "PackageExecutionCore": {
+      "getters": {
+        "schema_version": {
+          "rust_type": "u32",
+          "dtype": null,
+          "optional": false
+        },
+        "audit_available": {
+          "rust_type": "bool",
+          "dtype": null,
+          "optional": false
+        },
+        "policies": {
+          "rust_type": "Vec<&'static str>",
+          "dtype": null,
+          "optional": false
+        },
+        "loci": {
+          "rust_type": "Vec<&'static str>",
+          "dtype": null,
+          "optional": false
+        },
+        "reasons": {
+          "rust_type": "Vec<Option<&'static str>>",
+          "dtype": null,
+          "optional": false
+        },
+        "adverse_status": {
+          "rust_type": "Vec<&'static str>",
+          "dtype": null,
+          "optional": false
+        },
+        "leg_dispositions": {
+          "rust_type": "Vec<&'static str>",
+          "dtype": null,
+          "optional": false
+        },
+        "leg_units": {
+          "rust_type": "Vec<&'static str>",
+          "dtype": null,
+          "optional": false
+        },
+        "trace_kinds": {
+          "rust_type": "Option<Vec<&'static str>>",
+          "dtype": null,
+          "optional": true
+        },
+        "trace_reasons": {
+          "rust_type": "Option<Vec<Option<&'static str>>>",
+          "dtype": null,
+          "optional": true
+        },
+        "array_schema": {
+          "rust_type": "Vec<ArraySchema>",
+          "dtype": null,
+          "optional": false
+        },
+        "package_ids": {
+          "rust_type": "Bound<'p, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "mandate_ids": {
+          "rust_type": "Bound<'p, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "mandate_values": {
+          "rust_type": "Bound<'p, PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "mandate_clocks": {
+          "rust_type": "Bound<'p, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "mandate_valid": {
+          "rust_type": "Bound<'p, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "match_ids": {
+          "rust_type": "Bound<'p, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "match_valid": {
+          "rust_type": "Bound<'p, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "match_values": {
+          "rust_type": "Bound<'p, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "package_values": {
+          "rust_type": "Bound<'p, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "package_flags": {
+          "rust_type": "Bound<'p, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "package_risk": {
+          "rust_type": "Bound<'p, PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "package_risk_valid": {
+          "rust_type": "Bound<'p, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "leg_ids": {
+          "rust_type": "Bound<'p, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "leg_values": {
+          "rust_type": "Bound<'p, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "balance_ids": {
+          "rust_type": "Bound<'p, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "balance_counts": {
+          "rust_type": "Bound<'p, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "trace_ids": {
+          "rust_type": "Option<Bound<'p, PyArray1<u64>>>",
+          "dtype": "uint64",
+          "optional": true
+        },
+        "trace_valid": {
+          "rust_type": "Option<Bound<'p, PyArray1<bool>>>",
+          "dtype": "bool",
+          "optional": true
+        },
+        "trace_values": {
+          "rust_type": "Option<Bound<'p, PyArray1<i64>>>",
+          "dtype": "int64",
+          "optional": true
+        }
+      },
+      "methods": []
+    },
+    "FinancialObservationOutputCore": {
+      "getters": {
+        "schema_version": {
+          "rust_type": "u32",
+          "dtype": null,
+          "optional": false
+        },
+        "complete": {
+          "rust_type": "bool",
+          "dtype": null,
+          "optional": false
+        },
+        "issues": {
+          "rust_type": "Vec<Vec<String>>",
+          "dtype": null,
+          "optional": false
+        },
+        "clocks": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "identities": {
+          "rust_type": "Bound<'py, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "kinds": {
+          "rust_type": "Bound<'py, PyArray1<u8>>",
+          "dtype": "uint8",
+          "optional": false
+        },
+        "nav": {
+          "rust_type": "Bound<'py, PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "account_offsets": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "account_ids": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "account_nav": {
+          "rust_type": "Bound<'py, PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "account_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "wallet_offsets": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "wallet_keys": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "wallet_counts": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "position_offsets": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "position_keys": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "position_lots": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "position_basis": {
+          "rust_type": "Bound<'py, PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "position_value": {
+          "rust_type": "Bound<'py, PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        },
+        "position_valid": {
+          "rust_type": "Bound<'py, PyArray1<bool>>",
+          "dtype": "bool",
+          "optional": false
+        },
+        "flow_counts": {
+          "rust_type": "Bound<'py, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "price_offsets": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "price_keys": {
+          "rust_type": "Bound<'py, PyArray1<u32>>",
+          "dtype": "uint32",
+          "optional": false
+        },
+        "price_clocks": {
+          "rust_type": "Bound<'py, PyArray1<i64>>",
+          "dtype": "int64",
+          "optional": false
+        },
+        "price_revisions": {
+          "rust_type": "Bound<'py, PyArray1<u64>>",
+          "dtype": "uint64",
+          "optional": false
+        },
+        "price_values": {
+          "rust_type": "Bound<'py, PyArray1<f64>>",
+          "dtype": "float64",
+          "optional": false
+        }
+      },
+      "methods": []
+    }
+  }
+}

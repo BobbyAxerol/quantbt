@@ -1,0 +1,601 @@
+{
+  "archived_findings": 16,
+  "candidate": "6ece518d7f7d9bf9df714be6c12039d65cc96edf",
+  "changed_modules_since_102": [
+    "src/quantbt/backends/financial_stream_adapter.py",
+    "src/quantbt/core/financial_replay.py"
+  ],
+  "changed_modules_since_95": [
+    "src/quantbt/backends/financial_stream_adapter.py",
+    "src/quantbt/core/financial_action_import.py",
+    "src/quantbt/core/financial_action_plan.py",
+    "src/quantbt/core/financial_action_receipts.py",
+    "src/quantbt/core/financial_fx_knowledge.py",
+    "src/quantbt/core/financial_replay.py",
+    "src/quantbt/diagnostics/quick_analysis.py",
+    "src/quantbt/diagnostics/quick_dossier.py"
+  ],
+  "checkpoint_restores": 0,
+  "definitions": {
+    "src/quantbt/backends/financial_stream_adapter.py:NativeFinancialStreamSessionV2.__init__": {
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "last_line": 92,
+      "line": 43,
+      "sha256": "d48afdf178cd1f042ffb7a34dc6f639d606f10bf6a6bd82fd9f43d8a79bb3f44"
+    },
+    "src/quantbt/core/financial_action_import.py:_native_imported_owner_boundary": {
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "last_line": 148,
+      "line": 125,
+      "sha256": "addce1746e80a0d0387130e76c2fd6b9c835b4b84b7322566822acf6324ceb9e"
+    },
+    "src/quantbt/core/financial_action_plan.py:FinancialActionPlanV6.validate_request": {
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "last_line": 177,
+      "line": 103,
+      "sha256": "2dd805710a9f2c66d44d66605bf07fa5e5c41befdc711ef6f3d2e8ec4349c51c"
+    },
+    "src/quantbt/core/financial_action_receipts.py:collect_action_receipts": {
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "last_line": 425,
+      "line": 317,
+      "sha256": "2248586c5dd34afa8f952050b8e2e7997e479f11589606a3af8955b31c7d2371"
+    },
+    "src/quantbt/core/financial_fx_knowledge.py:FinancialFxKnowledgeV1.validate_successor_opening": {
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "last_line": 160,
+      "line": 133,
+      "sha256": "6ab5261fa0f0acebd38180a25964d518c68a11d1f95b6cae963664b955b0583e"
+    },
+    "src/quantbt/core/financial_replay.py:native_financial_module": {
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "last_line": 329,
+      "line": 122,
+      "sha256": "5abf34d0d58906f6d7c35004312e28cc7ec2abf0dd87148cbef200d1e85b49fb"
+    },
+    "src/quantbt/core/financial_replay.py:run_financial_replay": {
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "last_line": 349,
+      "line": 332,
+      "sha256": "5abf34d0d58906f6d7c35004312e28cc7ec2abf0dd87148cbef200d1e85b49fb"
+    },
+    "src/quantbt/core/order_risk_observations.py:validate_recorded_order_risk_continuity": {
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "last_line": 120,
+      "line": 106,
+      "sha256": "fbab4a558e60d50301058fca230407295373f1d080937e7a25d4185a66496a38"
+    },
+    "src/quantbt/diagnostics/apf/inference.py:contrast_intervals": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 78,
+      "line": 38,
+      "sha256": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1"
+    },
+    "src/quantbt/diagnostics/apf/inference.py:paired_indices": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 25,
+      "line": 10,
+      "sha256": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1"
+    },
+    "src/quantbt/diagnostics/apf/regime_cohort.py:describe_regime_cohort": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 102,
+      "line": 68,
+      "sha256": "2b6e6e5d9d88cda65883eef22ca22b9be1cf89413021efcbdc12278293d47ce4"
+    },
+    "src/quantbt/diagnostics/apf/research_dossier.py:ResearchDossier.export": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 198,
+      "line": 192,
+      "sha256": "7c81de436215d7277d630b60b9edd3b65b764ca91ed263c18d7a6ac03031f966"
+    },
+    "src/quantbt/diagnostics/apf/research_dossier.py:ResearchDossier.plot_exposure": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 148,
+      "line": 139,
+      "sha256": "7c81de436215d7277d630b60b9edd3b65b764ca91ed263c18d7a6ac03031f966"
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 135,
+      "line": 127,
+      "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 191,
+      "line": 146,
+      "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_joint_replays": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 223,
+      "line": 207,
+      "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 232,
+      "line": 225,
+      "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.plan_regime_allocation": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 239,
+      "line": 234,
+      "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.qualify_regime_axes": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 144,
+      "line": 137,
+      "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.research_dossier": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 246,
+      "line": 241,
+      "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+    },
+    "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.analyze": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 188,
+      "line": 59,
+      "sha256": "baf69233e669100d3731642b41e9c6426ede9b34c095570e33898898049b14e0"
+    },
+    "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.qualify_regime_panel": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 197,
+      "line": 190,
+      "sha256": "baf69233e669100d3731642b41e9c6426ede9b34c095570e33898898049b14e0"
+    },
+    "src/quantbt/diagnostics/calibration/worksheet.py:CalibrationRecipe.continuous": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 85,
+      "line": 45,
+      "sha256": "6e5510f99ba0aa21458c412f1d78e4f9a05aa091da6e7c1c27f1f0f61885030d"
+    },
+    "src/quantbt/diagnostics/calibration/worksheet.py:CalibrationWorksheet": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 314,
+      "line": 156,
+      "sha256": "6e5510f99ba0aa21458c412f1d78e4f9a05aa091da6e7c1c27f1f0f61885030d"
+    },
+    "src/quantbt/diagnostics/decisions/confirmation_results.py:analyze_pair": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 253,
+      "line": 205,
+      "sha256": "84bf233e63d963fcfd4f30fe4f300905323cd8cf757f54a014ed9701154fc66f"
+    },
+    "src/quantbt/diagnostics/decisions/forward_comparison.py:compare_forward_origins": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 208,
+      "line": 167,
+      "sha256": "d3cb21a45140d232890837ea765a417826f15117109257e312b12bd2f6868694"
+    },
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.authorize": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 333,
+      "line": 326,
+      "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4"
+    },
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.compare_forward_origins": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 137,
+      "line": 129,
+      "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4"
+    },
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.from_result": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 165,
+      "line": 162,
+      "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4"
+    },
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.qualify_forward_origin": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 126,
+      "line": 118,
+      "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4"
+    },
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.review_migration": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 115,
+      "line": 111,
+      "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4"
+    },
+    "src/quantbt/diagnostics/decisions/response_study.py:_features": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 140,
+      "line": 126,
+      "sha256": "5ae807be2a0f547e2b5155b2ed9888cd7d0a92bf66d93df668918fe8a6554137"
+    },
+    "src/quantbt/diagnostics/decisions/response_study.py:compare_regime_representations": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 361,
+      "line": 305,
+      "sha256": "5ae807be2a0f547e2b5155b2ed9888cd7d0a92bf66d93df668918fe8a6554137"
+    },
+    "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 72,
+      "line": 57,
+      "sha256": "1b1debe52b38bb236ab5d3500a26aa17d209060f09fe6302f9d19de201c4bbab"
+    },
+    "src/quantbt/diagnostics/quick_analysis.py:_episodes": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 144,
+      "line": 98,
+      "sha256": "a0ef3838b218fcb987726ce8b5ffd6198b9d72686978dcd36c50c3e16f308c4e"
+    },
+    "src/quantbt/diagnostics/quick_dossier.py:QuickDossier.export": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 272,
+      "line": 251,
+      "sha256": "bbe47d49d632a8af59711dbc9f7a4645dc337b24e576e1e9ba2e23fb7386c167"
+    },
+    "src/quantbt/diagnostics/quick_dossier.py:QuickDossier.plot": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 175,
+      "line": 169,
+      "sha256": "bbe47d49d632a8af59711dbc9f7a4645dc337b24e576e1e9ba2e23fb7386c167"
+    },
+    "src/quantbt/diagnostics/quick_efficiency.py:build_quick_efficiency_tape": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 167,
+      "line": 88,
+      "sha256": "40eafea54ca63588935032b23f9faf5f2fe0766ad83fbc9ac1a992741e93edd7"
+    },
+    "src/quantbt/diagnostics/regime_feature_bins.py:RegimeFeatureBinsV1.describe": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 92,
+      "line": 34,
+      "sha256": "365ed99394ceef572ecdb1c8e192b785d513923cbc123daa9d46f78be1ca8e10"
+    },
+    "src/quantbt/diagnostics/regime_trial_evidence.py:freeze_regime_trial_ledger": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 35,
+      "line": 19,
+      "sha256": "a1bf83c3e6de18eb359dfe294100afa62ff4610647b177a3cbb20da5cfe0dc8e"
+    },
+    "src/quantbt/diagnostics/regime_vintages.py:review_regime_namespaces": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 175,
+      "line": 123,
+      "sha256": "eea6eb9f56c7ab0d396e3ef75dcd58d406a0d91ac8e848f4f434878511b04f69"
+    },
+    "src/quantbt/endpoint.py:EndpointConfig.canonical_one_way_fee_rate": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 419,
+      "line": 418,
+      "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe"
+    },
+    "src/quantbt/endpoint.py:QuantBTEndpoint.walk_forward": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 2493,
+      "line": 2173,
+      "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe"
+    },
+    "src/quantbt/mode5/geometry/schema.py:EffectiveGeometry.resolve": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 123,
+      "line": 90,
+      "sha256": "0888f105144a73f598b0be4aae7a2c0cf47e9a285bab48df8ee2c7178fd3a907"
+    },
+    "src/quantbt/mode5/selection/selectors.py:select": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 60,
+      "line": 11,
+      "sha256": "d76471c2ec227c6faaa24149b4b4db2ec31a126fbbd68c500d93ae6eb85662d4"
+    },
+    "src/quantbt/preparation/intrabar_profile.py:bind_intrabar_profile_v2": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 67,
+      "line": 43,
+      "sha256": "26206729b591fa336787919cf5e12a240278672d9ad7d2b827b4f2f853154675"
+    },
+    "src/quantbt/walkforward.py:WalkForwardConfig": {
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "last_line": 870,
+      "line": 373,
+      "sha256": "d3122779d5040ab4271ac748f9c14f4dd417f0d593b93fedba18baf072c3711e"
+    }
+  },
+  "final_signoffs_open": 29,
+  "full_requirements_open": [
+    "INT-02",
+    "V11-01"
+  ],
+  "guide_native_call_sites": [
+    "native_financial_module",
+    "NativeFinancialStreamSessionV2.__init__"
+  ],
+  "guide_operations": 31,
+  "installed_current_source_qualified": false,
+  "modules": {
+    "src/quantbt/backends/financial_stream_adapter.py": {
+      "changed_since_95": true,
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "sha256": "d48afdf178cd1f042ffb7a34dc6f639d606f10bf6a6bd82fd9f43d8a79bb3f44"
+    },
+    "src/quantbt/core/financial_action_import.py": {
+      "changed_since_95": true,
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "sha256": "addce1746e80a0d0387130e76c2fd6b9c835b4b84b7322566822acf6324ceb9e"
+    },
+    "src/quantbt/core/financial_action_plan.py": {
+      "changed_since_95": true,
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "sha256": "2dd805710a9f2c66d44d66605bf07fa5e5c41befdc711ef6f3d2e8ec4349c51c"
+    },
+    "src/quantbt/core/financial_action_receipts.py": {
+      "changed_since_95": true,
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "sha256": "2248586c5dd34afa8f952050b8e2e7997e479f11589606a3af8955b31c7d2371"
+    },
+    "src/quantbt/core/financial_fx_knowledge.py": {
+      "changed_since_95": true,
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "sha256": "6ab5261fa0f0acebd38180a25964d518c68a11d1f95b6cae963664b955b0583e"
+    },
+    "src/quantbt/core/financial_replay.py": {
+      "changed_since_95": true,
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "sha256": "5abf34d0d58906f6d7c35004312e28cc7ec2abf0dd87148cbef200d1e85b49fb"
+    },
+    "src/quantbt/core/order_risk_observations.py": {
+      "changed_since_95": false,
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "sha256": "fbab4a558e60d50301058fca230407295373f1d080937e7a25d4185a66496a38"
+    },
+    "src/quantbt/diagnostics/apf/inference.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1"
+    },
+    "src/quantbt/diagnostics/apf/regime_cohort.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "2b6e6e5d9d88cda65883eef22ca22b9be1cf89413021efcbdc12278293d47ce4"
+    },
+    "src/quantbt/diagnostics/apf/research_dossier.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "7c81de436215d7277d630b60b9edd3b65b764ca91ed263c18d7a6ac03031f966"
+    },
+    "src/quantbt/diagnostics/apf/service.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+    },
+    "src/quantbt/diagnostics/assessment.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "baf69233e669100d3731642b41e9c6426ede9b34c095570e33898898049b14e0"
+    },
+    "src/quantbt/diagnostics/calibration/worksheet.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "6e5510f99ba0aa21458c412f1d78e4f9a05aa091da6e7c1c27f1f0f61885030d"
+    },
+    "src/quantbt/diagnostics/decisions/confirmation_results.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "84bf233e63d963fcfd4f30fe4f300905323cd8cf757f54a014ed9701154fc66f"
+    },
+    "src/quantbt/diagnostics/decisions/forward_comparison.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "d3cb21a45140d232890837ea765a417826f15117109257e312b12bd2f6868694"
+    },
+    "src/quantbt/diagnostics/decisions/report.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4"
+    },
+    "src/quantbt/diagnostics/decisions/response_study.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "5ae807be2a0f547e2b5155b2ed9888cd7d0a92bf66d93df668918fe8a6554137"
+    },
+    "src/quantbt/diagnostics/geometry/regime.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "1b1debe52b38bb236ab5d3500a26aa17d209060f09fe6302f9d19de201c4bbab"
+    },
+    "src/quantbt/diagnostics/quick_analysis.py": {
+      "changed_since_95": true,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "a0ef3838b218fcb987726ce8b5ffd6198b9d72686978dcd36c50c3e16f308c4e"
+    },
+    "src/quantbt/diagnostics/quick_dossier.py": {
+      "changed_since_95": true,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "bbe47d49d632a8af59711dbc9f7a4645dc337b24e576e1e9ba2e23fb7386c167"
+    },
+    "src/quantbt/diagnostics/quick_efficiency.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "40eafea54ca63588935032b23f9faf5f2fe0766ad83fbc9ac1a992741e93edd7"
+    },
+    "src/quantbt/diagnostics/regime_feature_bins.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "365ed99394ceef572ecdb1c8e192b785d513923cbc123daa9d46f78be1ca8e10"
+    },
+    "src/quantbt/diagnostics/regime_trial_evidence.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "a1bf83c3e6de18eb359dfe294100afa62ff4610647b177a3cbb20da5cfe0dc8e"
+    },
+    "src/quantbt/diagnostics/regime_vintages.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "eea6eb9f56c7ab0d396e3ef75dcd58d406a0d91ac8e848f4f434878511b04f69"
+    },
+    "src/quantbt/endpoint.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe"
+    },
+    "src/quantbt/mode5/geometry/schema.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "0888f105144a73f598b0be4aae7a2c0cf47e9a285bab48df8ee2c7178fd3a907"
+    },
+    "src/quantbt/mode5/selection/selectors.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "d76471c2ec227c6faaa24149b4b4db2ec31a126fbbd68c500d93ae6eb85662d4"
+    },
+    "src/quantbt/preparation/intrabar_profile.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "26206729b591fa336787919cf5e12a240278672d9ad7d2b827b4f2f853154675"
+    },
+    "src/quantbt/walkforward.py": {
+      "changed_since_95": false,
+      "git_parent": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "sha256": "d3122779d5040ab4271ac748f9c14f4dd417f0d593b93fedba18baf072c3711e"
+    }
+  },
+  "native_guard": "order_recorded_cumulative_confirmation_v1",
+  "new_native_sessions": 0,
+  "open_originals": [
+    "A01",
+    "A04",
+    "A06"
+  ],
+  "parents": [
+    "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+    "e7fab96710e715a95c5283e8dc760ec770ed3d1a"
+  ],
+  "pins": {
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-102.json": "ed000c8c90196b71b2f09caceb7e9b1803cad3779fbdfc5fc9c2d9975ac53b41",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-95.json": "b97a877d1020564a5f0b31bc8cccafb2a56f476c1fbfdce894abb7cf112c1efe",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-confirmation-107.json": "e043165a5ea36ddf460ac6254bcabb34038e610b36eb7fbedb52af270268c9df",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-confirmation-107.json": "f5bcbdf247e874350668bcca0118b488f00f269f05379c5a258060466858f2a7",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-107.json": "6500fe72500fcbfe23660490628b8c7bf7e5f1423bd80cb3c5e5017f886284bf",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-99.json": "427c0823f4c524572fbf43bb582c7dce68b4f304ee687f63fd375ee61ec1edb9",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-static-cumulative-confirmation-107.json": "ef0f739a4481c903cc495de85ad41ce2c0994dad08e2302dff2fca691f4532ef",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri_coverage_matrix.json": "1ba9d3fd7a15e1363c9ff5dad19fbba3f95a8a9361dd3518f6885246c8f16c0b",
+    "upgrade/local/ri-v1.2/upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-107-case-roster/admission.md": "3410fbf42f44cf193f26517f3a7d1d30d20ff562994618790fac635a94f4f80d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-107-case-roster/verify.py": "5f9d20d41db81c4afc5107b9c75bf7c3c802b3f2d724752f477ffc56856676c7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-071-static-cumulative-confirmation-107/retained-control/candidate-parent-relative.pack": "0d6d5ae56e6f9e174e25bf94aed485ca083952d82d7629dae5029dbbe91caa08",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-071-static-cumulative-confirmation-107/retained-control/synchronization.json": "9dd5caa9a3821aadc350333bc33b4301ee5ddb0f8d9839d7ae0a299336ceea43",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-074-synthetic-cumulative-confirmation-107/retained-control/synthetic-source.xml": "8eb5683a85df162f6884ec17c33a67ff62821faf7bcec92571b0c35f8d68c1d8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-075-installed-cumulative-confirmation-107/retained-control/installed-direct.xml": "68a98d882ae50132e7af093fcc8d91cc8704d830a05411d07eaf63b2756e6d07",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-075-installed-cumulative-confirmation-107/retained-control/installed-rebuilt.xml": "bd92d95b995112b597e23db74dee8d263ec4fafb93b1ac3eea4d306265a52d4b"
+  },
+  "preliminary_verifier_outputs": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-107/verified.json": "8f6d9a71648621a34bffddbb4410515b608e82a3a58c36cccac64b5ed45c66c6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-107/verify.log": "4036bdda118cf917c57c8b9e0e0d958906c8108978226f732ad02e96452eb7bb"
+  },
+  "recorded_descriptor_case_count": 4,
+  "recorded_envelope_cumulative_revision_guard": true,
+  "recorded_guard_precedes_stream_factory": true,
+  "recorded_scope_test_ids": {
+    "test_order_business_contract": [
+      "test_supported_reader_negotiation_is_cold_and_never_executes_an_account[direct]",
+      "test_supported_reader_negotiation_is_cold_and_never_executes_an_account[envelope]",
+      "test_supported_reader_negotiation_is_cold_and_never_executes_an_account[mapping]",
+      "test_direct_legacy_defaults_do_not_gain_new_handshake_requirements"
+    ],
+    "test_q121_recorded_contract": [
+      "test_invalid_report_shape_rejects[changes0]",
+      "test_invalid_report_shape_rejects[changes1]",
+      "test_invalid_report_shape_rejects[changes2]",
+      "test_invalid_report_shape_rejects[changes3]",
+      "test_invalid_report_shape_rejects[changes4]",
+      "test_invalid_report_shape_rejects[changes5]",
+      "test_invalid_report_shape_rejects[changes6]",
+      "test_invalid_report_shape_rejects[changes7]",
+      "test_invalid_report_shape_rejects[changes8]",
+      "test_invalid_report_shape_rejects[changes9]",
+      "test_invalid_report_shape_rejects[changes10]",
+      "test_invalid_report_shape_rejects[changes11]",
+      "test_invalid_report_shape_rejects[changes12]",
+      "test_invalid_report_shape_rejects[changes13]",
+      "test_invalid_report_shape_rejects[changes14]",
+      "test_cumulative_shapes_require_explicit_correction_and_refuse_incremental_fields"
+    ]
+  },
+  "recorded_source_bindings": {
+    "src/quantbt/backends/financial_stream_adapter.py": {
+      "definitions": {
+        "NativeFinancialStreamSessionV2.__init__": {
+          "last_line": 92,
+          "line": 43
+        }
+      },
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "previous_guide_module": true,
+      "sha256": "d48afdf178cd1f042ffb7a34dc6f639d606f10bf6a6bd82fd9f43d8a79bb3f44"
+    },
+    "src/quantbt/core/financial_replay.py": {
+      "definitions": {
+        "native_financial_module": {
+          "last_line": 329,
+          "line": 122
+        }
+      },
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "previous_guide_module": true,
+      "sha256": "5abf34d0d58906f6d7c35004312e28cc7ec2abf0dd87148cbef200d1e85b49fb"
+    },
+    "src/quantbt/core/financial_transport.py": {
+      "definitions": {
+        "FinancialExecutionRequestV1": {
+          "last_line": 396,
+          "line": 336
+        },
+        "_required_capabilities": {
+          "last_line": 235,
+          "line": 138
+        }
+      },
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "previous_guide_module": false,
+      "sha256": "9849fd1524efdddabe4a90b27ae05e8b2e9011d53b6cdf5054f665844c48c246"
+    },
+    "src/quantbt/core/order_recorded.py": {
+      "definitions": {
+        "OrderExecutionRecordedReport": {
+          "last_line": 75,
+          "line": 18
+        },
+        "OrderExecutionRecordedReport.__post_init__": {
+          "last_line": 75,
+          "line": 47
+        }
+      },
+      "git_parent": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "previous_guide_module": false,
+      "sha256": "33e29e14d33081bccb1b6d67e8e5a17cd9a2fbdc4598cdf9d29f9c4c9a4e33a6"
+    }
+  },
+  "required_rows": 216,
+  "scoped_installed_consumer_and_descriptor_qualified": true,
+  "stage": {
+    "after": {
+      "bytes": 15856259072,
+      "inodes": 5650321
+    },
+    "before": {
+      "bytes": 15856259072,
+      "inodes": 5650321
+    },
+    "peak_rss_bytes": 71610368,
+    "scratch_paths": []
+  },
+  "status": "SCOPED_CURRENT_SOURCE_BINDINGS",
+  "unresolved_custody": {
+    "EXTERNAL_CHANGED": 3,
+    "MISSING": 15988
+  },
+  "v11_rows": 40,
+  "verifier_outputs": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-107-case-roster/verified.json": "02d2937df653cf2e1635431d15f0df17ebad4a04df795eecf1cf0f622fd1b181",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-107-case-roster/verify.log": "fa04ca8c2eb5e42b50e642db1849d110b92e6e8459ce9629ff7bcd584c5e3055"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "quantbt.q12114.test_execution_plan.v1",
+  "status": "OWNER_APPROVED_IMPLEMENTATION_ADMITTED_TESTS_NOT_RUN",
+  "baseline": "9800fea",
+  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": "NONE", "new_environments": 0, "optimizer_or_private_alpha_runs": 0},
+  "scratch_inventory": [".maturin/q121-14/attempt-001/scratch/cargo", ".maturin/q121-14/attempt-001/scratch/pytest", ".maturin/q121-14/attempt-001/scratch/numba", ".maturin/q121-14/attempt-001/scratch/hypothesis", ".maturin/q121-14/attempt-001/scratch/native-import", ".maturin/q121-14/attempt-001/scratch/native-import-v2", ".maturin/q121-14/attempt-001/scratch/native-import-v3", ".maturin/q121-14/attempt-001/scratch/native-import-v4"],
+  "owner_lock": ".maturin/q121-runtime-owner.lock",
+  "execution_owner": "MAIN_ONLY",
+  "delegates": "STATIC_MAP_OR_DISJOINT_AUTHOR_NO_IMPORT_TEST_BUILD_NETWORK",
+  "native_build": "NONE_REUSE_EXACT_Q12112_ARTIFACT_IF_REQUIRED",
+  "source_scope": "ALL_SRC_RUST_CURRENT_APF_METRICS_DIAGNOSTICS_AND_HARNESS",
+  "fixture_recipe": {"calendar": "UTC_24x7", "frequency": "daily", "capital_usd": 20000, "candidate_role": "diversifier_or_replacement", "sizes": [0.0, 0.05, 0.10], "rebalance": "daily_pre_return", "cash_yield_and_allocator_cost": "EXPLICIT_PER_PERIOD_NOT_DOUBLE_SLEEVE_FEES", "primary": "mean_net_return_per_day", "materiality": 0.00005, "dd_noninferiority": 0.02, "es_noninferiority": 0.002, "scope": "PUBLIC_SYNTHETIC_CONFORMANCE_NOT_GLOBAL_DEFAULT_OR_ALPHA_EDGE"},
+  "statistics_recipe": {"train_days": 128, "evaluation_days": 256, "covariance": "sample_ddof1_shrink_diagonal_0.10", "factor_allocator": "TRAIN_ONLY_AVAILABLE_PREFIX", "min_pair_observations": 16, "rolling_days": 32, "lags": [-2, -1, 0, 1, 2], "es_tail_mass": 0.10, "min_tail_effective_observations": 4, "mi": "EXPLICIT_DISCRETE_OR_FIXED_BINS_NO_JITTER", "block_days": 8, "bootstrap_draws": 1024, "seed": 731, "family_confidence": 0.95, "min_evaluation_blocks": 16, "inference_scope": "FROZEN_OUTCOME_CONDITIONAL_ON_FIT", "null_control_seeds": [731, 732, 733, 734, 735, 736, 737, 738]},
+  "benchmark_registration": {"rows": [384, 2048], "runs": 3, "repeats": 5, "measure": ["prepare", "dependence", "contribution_inference", "serialization", "render"], "claim": "BOUNDED_NEW_PUBLIC_WORKLOAD_NO_VERSION_SPEEDUP"},
+  "cleanup_forecast": {"incremental_peak_bytes": 268435456, "protect": "source, artifacts, all historical/current receipts, existing environment/offline dependencies, private data", "remove": "EXACT_REGISTERED_INACTIVE_SCRATCH_AFTER_HOST_PID_FD_MAP_CHECKS"},
+  "skip_or_timeout_is_pass": false,
+  "publication": "NOT_AUTHORIZED"
+}

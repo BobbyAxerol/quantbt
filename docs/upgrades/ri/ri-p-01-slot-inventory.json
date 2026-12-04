@@ -1,0 +1,301 @@
+{
+  "schema": "quantbt.ri.apf_package_step.v1",
+  "step": 1,
+  "status": "SCOPED_COMPLETE",
+  "owner_approval": "ADVANCE_APPROVED_STEPS_1_TO_5",
+  "admission": {
+    "event": "ADMITTED_PACKAGE_STEP",
+    "utc": "2026-11-28T00:30:45.660697+00:00",
+    "step": 1,
+    "ri": "c9a4c4070e6631b7c60f275bc0ec4840e339e8a3",
+    "q121_base": "353fa51",
+    "budget": {
+      "peak_bytes": 268435456,
+      "reserve_bytes": 5368709120,
+      "scratch_bytes": 234881024,
+      "retained_bytes": 33554432,
+      "workers": 1,
+      "rss_bytes": 1073741824,
+      "timeout_seconds": 120
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-10/apf-package-01/attempt-001/scratch"
+    ],
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "docs/upgrades/ri/ri-09-inventory-report.json": "99aa3898902419fa02385d043613563f71b08b2869cc104fd07a9ed78c8a9c65",
+      "docs/upgrades/q121-16/phase_16_6_acceptance.json": "ffabce0ea2b67dbe122455da49fafca44db654f54a5e394c1b0f78bfa951cd7b",
+      "docs/upgrades/q121-16/package_action_authority_result.json": "fd21166bea9939384c86105a33c600c94028c74f95b8d5dd08ce70f23e28b7f1",
+      "docs/upgrades/q121-16/async_action_completion_source_result.json": "23451dcab980fd4ad636a9dd59207926fdb6202eb48ac1efc2ecb8fe00e8f843",
+      "docs/diagnostics/APF_JOINT_REPLAY.md": "fabb6eda4f0ecbc0a1faf44f647a924523391bec5877ac4ac813bba5ca1aa743",
+      "src/quantbt/diagnostics/apf/recipes.py": "6da89574b5d66a57758065e7926522038d401046f1b36a8b6ff5c35fef31eeb3",
+      "src/quantbt/diagnostics/apf/baseline.py": "24d71bf2b6f02a0f6be93de34c6ecfce1d549c77b6a5361fd72dbafc6f56f61c",
+      "src/quantbt/diagnostics/apf/allocation_groups.py": "ce65d6ed0cde1762c18cc7e6af210c4083093e4f003f13cf992f8b1ab079506d",
+      "src/quantbt/diagnostics/apf/research_inputs.py": "1eb4a6009e879b7c822b142ed0b18cd637271ad7d3f070d5d861f13a83c868bb",
+      "src/quantbt/diagnostics/apf/contribution.py": "a729a822436b0a0dcec9e26351ab6bdc8baae2d5d3757af226cc7fd5d8097a5b",
+      "src/quantbt/diagnostics/apf/replay_contracts.py": "970b17c2fd11e151bdf1d14b3ade0eccc8ac73ccdc57e6cce8cda741915893b9",
+      "src/quantbt/diagnostics/apf/joint_replay.py": "36f5acc12e97464d4a586a8c99430dc427ed0c7bb28ba7fa1c79e595f5f31d53",
+      "src/quantbt/diagnostics/apf/execution_capture.py": "f9e1f769ed173707ef8ae531194ffd9fcf1d28ad7d6cc0983fe1f43f7d9c3952",
+      "src/quantbt/core/orders.py": "3c39c62c5a8b5eab3e85a0bf811c808a856582da49eb74e20f98ac9f1b2962f6",
+      "src/quantbt/core/order_execution.py": "a61c65d509e728845e18f95532711f473f3a6ecf564c53207c3bb33c2e52b5c9",
+      "src/quantbt/core/order_business.py": "9b0d6937918a5a526f8d7c71b0c4832b09f1c1019c81d8bd5bddebb8bf616d89",
+      "src/quantbt/core/order_algorithms.py": "8f7f41ca7957d9708b11cccba0125d9b129391dbcd1a5b37487841fbd21c1318"
+    },
+    "before": {
+      "free_bytes": 7476531200,
+      "free_inodes": 5617887
+    },
+    "parallel": {
+      "primary": "ed410fe19f87394490706ee7cbd893c03c0bbd0f",
+      "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+      "handoff_sha256": {
+        "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "3b470f4dd8f91d4a47a5be29476b629018f4d04b8ebad7f925f1f9040790798a",
+        "docs/upgrades/q121-16/LIVE_ORDER_RISK_V2_ADMISSION.md": "86e5a30e87e3382d0f21244d6e5f300bf7db5f916ae22fb36e3bcf0fa5605e38",
+        "docs/adr/ADR-Q121-034-live-risk-composition.md": "e2dcee1520e841c6fb45635931ee265e2e140c2fbd165a7f53be2095776af73b",
+        "docs/adr/ADR-Q121-035-owned-protection-handoff.md": "4b56b81ba39e871b8b50c3d3aa6662e7beb89eeaa4e260921614631d5ec59484"
+      },
+      "primary_plan_hunks": [
+        "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+        "@@ -57356,0 +57357,21 @@ commit; revert only that new optimization through approved flags/artifact select"
+      ]
+    }
+  },
+  "commands": {
+    "inventory-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-10/apf-package-01/attempt-001/read_inventory.py",
+        "upgrade/private/ri/RI-10/apf-package-01/attempt-001"
+      ],
+      "exit_code": 1,
+      "log_sha256": "d364923233faccc1ce6be53de6d669ac748469b4f59d41abf4a374f6fbd2d765",
+      "wall_seconds": 0.1,
+      "max_rss_kib": 17440
+    },
+    "inventory-v2": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-10/apf-package-01/attempt-001/read_inventory.py",
+        "upgrade/private/ri/RI-10/apf-package-01/attempt-001"
+      ],
+      "exit_code": 0,
+      "log_sha256": "daaa8998f17f812bdcf99f8114311064aa74e2da93e5891697166fd9c4615d11",
+      "wall_seconds": 0.07,
+      "max_rss_kib": 17636
+    },
+    "cold-owners-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-10/apf-package-01/attempt-001/scratch/cold-owners-v1",
+        "tests/apf_q12114/test_joint_replay.py",
+        "tests/q12116/test_joint166_apf_inputs.py",
+        "tests/apf_q12114/test_bridge.py",
+        "tests/apf_q12113/test_sources.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e53bb986b9fd33a8f0f9e858ea3a5ca03fa21342412e941141e27ca84229c4a3",
+      "wall_seconds": 98.07,
+      "max_rss_kib": 261720
+    },
+    "docs-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "tools/check_docs_links.py",
+        "--check-anchors",
+        "--file",
+        "upgrade/implement.md",
+        "--file",
+        "docs/upgrades/ri/ri-p-01-slot-inventory.md"
+      ],
+      "exit_code": 0,
+      "log_sha256": "c28ecbb26e9096e9f15cf095e5ca7d94553d76afda9f01a2cb6657aacf090403",
+      "wall_seconds": 0.9,
+      "max_rss_kib": 36768
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T00:33:26.487269+00:00",
+    "before": {
+      "bytes": 7466975232,
+      "inodes": 5617476
+    },
+    "after": {
+      "bytes": 7467606016,
+      "inodes": 5617630
+    },
+    "observed_free_bytes": 630784,
+    "allocated_scratch_bytes": 626688,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 65,
+    "reviewed_process_entries": 170,
+    "retained_bytes": 20926
+  },
+  "custody_sha256": "12e0a83e7897281756459fe76c83350ef9695c8c4789d38b9c4f5fd78899699c",
+  "inventory": {
+    "scope": "read_only source and sealed historical receipts",
+    "new_financial_replays": 0,
+    "native_slots": "PLAN_ONLY",
+    "qualified_historical_joint": {
+      "profile": "Q121-16.6 TA/carry fixed-opening-capital modeled historical",
+      "date_range": [
+        "2022-01-01",
+        "2024-01-01"
+      ],
+      "capital": 20000,
+      "currency": "USDT",
+      "q121_phase": "Q121-16.6",
+      "native_wheel": ".maturin/q121-16-6/attempt-001/joint-audit-native-06/wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+      "native_wheel_sha256": "03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3",
+      "native_elf_sha256": "47f1c3a83410d06c52f89814aa597c80158b1bbbda73d6accc53003d0750fb8a",
+      "original_cases": {
+        "P0": {
+          "binding": {
+            "case_id": "P0",
+            "request_sha256": "bdecb2495489d064e9c84fa5aeab0a34c6053beff170b5099d393a79f19e4077",
+            "source_seal_sha256": "b03ebecbbaf7dcf3c01cb0eaf8593e5b2ca4da286b8b2cbf18b6619003bb4084",
+            "wheel_sha256": "03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3"
+          },
+          "packet_manifest": "f9c49ac74a6fc71118414c0a9198b06649cf9282dc5b5ccad3ff9ab6d66e1a86",
+          "native_fills": 42,
+          "eligible_daily_endpoints": 730,
+          "invalid_event_marks": 0,
+          "retained_case": ".maturin/q121-16-6/attempt-001/joint-long-runtime-01/cases/P0"
+        },
+        "Pcash10": {
+          "binding": {
+            "case_id": "Pcash10",
+            "request_sha256": "c101ea520a98729e05285acc273b9aa3b1a65be5bde93a1e72c6a745193452b1",
+            "source_seal_sha256": "039c295e0ac0d817efc2f0d94ef62107e5f67eb5e3a4aaf22878f8e6a2fda7dd",
+            "wheel_sha256": "03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3"
+          },
+          "packet_manifest": "eef38a8800a029b72e5120c8dc83abb855604c674a88371061d18fdaea7495d6",
+          "native_fills": 42,
+          "eligible_daily_endpoints": 730,
+          "invalid_event_marks": 3,
+          "retained_case": ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pcash10"
+        },
+        "Pcash5": {
+          "binding": {
+            "case_id": "Pcash5",
+            "request_sha256": "00b00cafcff8d8fcdb749e19c556b324fede0bc07c1d1dc917f0439e381c36ea",
+            "source_seal_sha256": "b03ebecbbaf7dcf3c01cb0eaf8593e5b2ca4da286b8b2cbf18b6619003bb4084",
+            "wheel_sha256": "03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3"
+          },
+          "packet_manifest": "bb2992124b057a39aeffda370c5ed5ac153580a6c7b31f48c059a65bbf4769b8",
+          "native_fills": 42,
+          "eligible_daily_endpoints": 730,
+          "invalid_event_marks": 3,
+          "retained_case": ".maturin/q121-16-6/attempt-001/joint-long-runtime-01/cases/Pcash5"
+        },
+        "Pnew10": {
+          "binding": {
+            "case_id": "Pnew10",
+            "request_sha256": "b7488ecb2b86d992d52853e2554d813eb45d661d94d754712a33e7c3bf3269fd",
+            "source_seal_sha256": "039c295e0ac0d817efc2f0d94ef62107e5f67eb5e3a4aaf22878f8e6a2fda7dd",
+            "wheel_sha256": "03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3"
+          },
+          "packet_manifest": "463885639df9c7f0c5b4af2a1eebf3a9d3b16ac265d3ccfc0a355a8b71fd31e8",
+          "native_fills": 618,
+          "eligible_daily_endpoints": 730,
+          "invalid_event_marks": 9,
+          "retained_case": ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pnew10"
+        },
+        "Pnew5": {
+          "binding": {
+            "case_id": "Pnew5",
+            "request_sha256": "6fac0e22df740c1c1bbcc6c6b91dfaa185bd6badabe39b909e3d5172b4872126",
+            "source_seal_sha256": "039c295e0ac0d817efc2f0d94ef62107e5f67eb5e3a4aaf22878f8e6a2fda7dd",
+            "wheel_sha256": "03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3"
+          },
+          "packet_manifest": "fae4d61e5f32740c8a909e27ea44527d4ac0adbabcbe9e3e8082e6ee234ae1a9",
+          "native_fills": 618,
+          "eligible_daily_endpoints": 730,
+          "invalid_event_marks": 9,
+          "retained_case": ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pnew5"
+        }
+      },
+      "retained_failed_prefixes": 1,
+      "economics_status": "PASS_CORRECTED_COLD_DEPENDENCE_AND_PUBLIC_SUMMARY",
+      "role": "retrospective bounded historical family",
+      "ri_joint_slot_ready": false
+    },
+    "sibling_receipts": {
+      "package_scope": "NATIVE_PACKAGE_PHYSICAL_ACTION_AND_IMMUTABLE_REQUEST_PROCESS_RESTORE",
+      "package_status": "PASS_SCOPED_GATES_REQUIRES_EXIT_CUSTODY",
+      "async_status": "PASS_ASYNC_ACTION_COMPLETION_SOURCE_NOT_RUNTIME_QUALIFIED"
+    },
+    "readiness": {
+      "apf_common_cohort": "READY_SYNTHETIC_OPT_IN",
+      "allocation_plan": "READY_PREFIX_ONLY",
+      "slot_policy_execution": "BLOCKED_MISSING_MATCHED_AUTHORIZED_ROSTER"
+    },
+    "gaps": [
+      {
+        "id": "ALC-05",
+        "required": "campaign/root attempt roster including rejected and expired entry, exact validity and actor clocks"
+      },
+      {
+        "id": "ALC-06",
+        "required": "one slot replay with linked reservation/partial/cancel request, effective ack, reversal, obligation and release"
+      },
+      {
+        "id": "ALC-07",
+        "required": "paired full-slot controls with actual protective/reduce-risk authority and feedback"
+      },
+      {
+        "id": "ALC-08",
+        "required": "registered causally ordered FIFO/tilt comparison and measured actual resource and cost displacement"
+      },
+      {
+        "id": "INT-06/09",
+        "required": "matching decision, execution, retained event and account identity for exact RI slot capability tuple"
+      }
+    ],
+    "protected": {
+      "upgrade/local/ri-v1.2/docs/upgrades/q121-16/phase_16_6_acceptance.json": "ffabce0ea2b67dbe122455da49fafca44db654f54a5e394c1b0f78bfa951cd7b",
+      ".maturin/q121-16-6/attempt-001/completion-controls-05/result.json": "f32fb24b05134439a013879073b76abcd7c90fbac9a1b99797511bf6ccc3934c",
+      ".maturin/q121-16-6/attempt-001/joint-pilot-runtime-03/result.json": "72518e406c80e67119af30097d23874e6de6a498ba37912f9cf9ae1990e2146e",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/result.json": "3f9296024376a9aed4b39b2fec56ef0d8ad713a88f1a29b52bf683eb8a8f7d25",
+      ".maturin/q121-16-6/attempt-001/joint-economics-02/result.json": "4a32bc3c54810912d1857976e2dc8cded6cd738e0f90942865c52a504960a415",
+      ".maturin/q121-16-6/attempt-001/preset166-binding-source-02/result.json": "333c52c17a4cb8f67b211ab1080ca34c139ca6d60c386a9ff55773fb92ea9944",
+      ".maturin/q121-16-6/attempt-001/u08-consumer166-source-01/result.json": "99c96774231dea13ab0fa08548d131f17ff9496202aa198d8fdb5f70f95897d0",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/candidate.json": "9e8ff21c58f29107d53fbbf5ae5707f3504458df19c9b43d778cacfd38570223",
+      ".maturin/q121-16-6/attempt-001/joint-audit-native-06/wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl": "03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-01/cases/P0/result.json": "9b93eb09236fdab5993d4aef0cb5c0885dd6b6b418f57737e26e357e720a1646",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-01/cases/P0/capture.json": "6238f51b48887bcf6814d20f4c02fa2bc2efef9cd35fe6f4ed9c1d2739ebe2d7",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-01/cases/P0/account-intent.json": "a490350f340aac6ff32ba0b6c3c8ba5efe154c92748bc65816312362b47d1bb9",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-01/cases/P0/packet/manifest.json": "f9c49ac74a6fc71118414c0a9198b06649cf9282dc5b5ccad3ff9ab6d66e1a86",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pcash10/result.json": "d31fa5eb61b75e231a25f38959566ce10a1bc43818741770557da2c5a38f3811",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pcash10/capture.json": "008cc258634f72dabb53e7a7786c9332119c331caefb7af21fd3089561de58b5",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pcash10/account-intent.json": "c0f2d4643b59d3b47fa17b45587ec7b7af90a32a1819a4aa7f8206f69f509026",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pcash10/packet/manifest.json": "eef38a8800a029b72e5120c8dc83abb855604c674a88371061d18fdaea7495d6",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-01/cases/Pcash5/result.json": "a551d2ca706b207a90df91840cebba549aa14ec85456ca8899cf8663b1c244b0",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-01/cases/Pcash5/capture.json": "df23856580f75227fd2cbf11ed548778c62bcbd4af12f6543e9d9d1ed89cdcd9",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-01/cases/Pcash5/account-intent.json": "f07051a39e57972b74550041f903712f157ffc8854d852ac551a8d281efa040b",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-01/cases/Pcash5/packet/manifest.json": "bb2992124b057a39aeffda370c5ed5ac153580a6c7b31f48c059a65bbf4769b8",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pnew10/result.json": "b96aa6ee2d31a7d819c585207f5f24a2af79dab81f4d505861c5e834ebb95243",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pnew10/capture.json": "17d1bb26934264a7071ea5696e0d50ac82178cfab2ffa5a1828d43a5142ec82e",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pnew10/account-intent.json": "143e2e0cb11591efad773210a50ff5332f74acd917c22e23c83fe2337b0e3537",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pnew10/packet/manifest.json": "463885639df9c7f0c5b4af2a1eebf3a9d3b16ac265d3ccfc0a355a8b71fd31e8",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pnew5/result.json": "9ab6379ac5ae95601307a2a679b92844f1a5e6522a2541d7666fd279683b2806",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pnew5/capture.json": "ab2706bb583d21c0c2220d4130fe0c7c277182399ab2b09875a906767d4b99db",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pnew5/account-intent.json": "2355dee0eddb1e848194c1b4430e5069f05224ba70edbf0bab4c6d074e18be92",
+      ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/cases/Pnew5/packet/manifest.json": "fae4d61e5f32740c8a909e27ea44527d4ac0adbabcbe9e3e8082e6ee234ae1a9",
+      "upgrade/local/ri-v1.2/docs/upgrades/q121-16/package_action_authority_result.json": "fd21166bea9939384c86105a33c600c94028c74f95b8d5dd08ce70f23e28b7f1",
+      "upgrade/local/ri-v1.2/docs/upgrades/q121-16/async_action_completion_source_result.json": "23451dcab980fd4ad636a9dd59207926fdb6202eb48ac1efc2ecb8fe00e8f843"
+    }
+  }
+}

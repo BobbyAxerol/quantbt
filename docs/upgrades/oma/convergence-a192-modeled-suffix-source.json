@@ -1,0 +1,128 @@
+{
+  "attempt": "A192",
+  "build_budget": {
+    "evidence_bytes": 25165824,
+    "free_bytes": 5368709120,
+    "free_inodes": 10000,
+    "new_disk_bytes": 234881024,
+    "rss_kib": 2097152,
+    "source_build_seconds": 300,
+    "workers": 1
+  },
+  "checked": [
+    "Short root and pending arrival across checkpoint",
+    "Strictly later price tick at open and after arrival",
+    "OHLC late miss and OLHC late hit",
+    "Native earlier fill funds later buy; H104 rejects later buy after the common publication",
+    "Modeled order arrival and path provenance, unchanged captured client prefix, posted-once cash and immediately prior regressions"
+  ],
+  "cleanup": {
+    "build": {
+      "host_processes": 175,
+      "inventory": [
+        "cache",
+        "tmp"
+      ],
+      "observed_free_bytes": 12288,
+      "observed_free_inodes": 3,
+      "pins_rehashed": 33,
+      "removed": ".maturin/convergence-acceptance/attempt-192/scratch",
+      "runtime_status": "PASS_RUST_ENGINE_BUILD",
+      "status": "PASS_CUSTODY"
+    },
+    "source": {
+      "host_processes": 175,
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32374784,
+      "observed_free_inodes": 21,
+      "pins_rehashed": 30,
+      "removed": ".maturin/convergence-acceptance/attempt-192-source/scratch",
+      "runtime_status": "PASS_424_SOURCE",
+      "status": "PASS_CUSTODY"
+    }
+  },
+  "elf_sha256": "43281759b6376248d9e9686a221080c52303cf466f9af52778b165e83f4a5b55",
+  "entry_commit_tree": [
+    "e62b164c722010e55fbbd0ab435c98a05a8f7ab7",
+    "ba734f5d06d382d33c34a5a501e7dac50497290e"
+  ],
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-192-runner.py": "1609f0e9c40b9f8194a63c6c8d5534bb3cdefbc844b6650a8cd947859a8786b7",
+    ".maturin/convergence-acceptance/attempt-192-source-runner.py": "eebabb52407a499bb4a4b56dacb05f7996c4bdd4d261c8c3a0d2425f6b4e921a",
+    ".maturin/convergence-acceptance/attempt-192-source/cleanup.json": "e00deba4e7fd6c0da12207d0a9943cb3fa91c0e193ad949ab3010b02ea6477c5",
+    ".maturin/convergence-acceptance/attempt-192-source/entry.json": "592f19f6eb5a1d7b09e933a9c6537b6ca2c0f6b28130a772c95d4124b4dedd5c",
+    ".maturin/convergence-acceptance/attempt-192-source/install.log": "bd352976698520db98bb17988237e8e6f07ecedf590081aebe188f16bd4c7a99",
+    ".maturin/convergence-acceptance/attempt-192-source/pytest.log": "5470961c201e6763d63b66e3bf25ce0598f82336148d206f4785fc992edfdfac",
+    ".maturin/convergence-acceptance/attempt-192-source/pytest.time": "219cd3301f15d8dee20617244772a563823ef89e3fe8cac36856499aa4a378f9",
+    ".maturin/convergence-acceptance/attempt-192-source/pytest.xml": "441f68807ec4443aea5cf248434776b02d0911dedef6ad9ced52361453a1f008",
+    ".maturin/convergence-acceptance/attempt-192/cleanup.json": "6ff9e9eb196b78536f296d5a41d71bc9faf57683f4982f51189569d09734acd7",
+    ".maturin/convergence-acceptance/attempt-192/entry.json": "05416b99028d8349b8942df308604ad22fe247e6e51ba6c2023ffa27227019a6",
+    ".maturin/convergence-acceptance/attempt-192/native.json": "e4dcee977ec2b332f748fb0be5479e8e2e2e33e47934f9d5076bcf864c79ed72",
+    ".maturin/convergence-acceptance/attempt-192/native.log": "98f2f9f8d14ed1f52a3d8168ae5967653e6282e59427533859e26b66e6bc5dd6",
+    ".maturin/convergence-acceptance/attempt-192/native.time": "efeefe9ad560c08f8580b6f6664b9090a2600cec7ddabacf08f104ce2de93798",
+    ".maturin/convergence-acceptance/attempt-192/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "622e94adcb504562e5455ab4eee2384463e505da6bb10bfecb6059f4725f38ce",
+    ".maturin/convergence-acceptance/attempt-192/rust-engine.json": "35d9b69b58493831a1733f22e358ac6cafcf54b9c86a5566da8358de4bdb85ec",
+    ".maturin/convergence-acceptance/attempt-192/rust-engine.log": "f005292234b2a3191a761d83b967235236ddb18fffc38e42df7d4d612236133f",
+    ".maturin/convergence-acceptance/attempt-192/rust-engine.time": "a2a3291d139136d9755161b5df35455f00a0ba28582938fd69374b736c6c417c",
+    ".maturin/convergence-acceptance/attempt-192/wheel.json": "0a032441e5f4654cd596dcd43a38987f181171003bbbc40f895bed38180e083a"
+  },
+  "native_wheel": ".maturin/convergence-acceptance/attempt-192/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+  "python_tests": 424,
+  "remaining": [
+    "Installed direct and rebuilt core roles, detached restore and predecessor compatibility",
+    "Native protection and conditional children, dynamic cancel/amend, ambiguity/risk and full BAR1M route exit",
+    "Hosted CI after remaining scope and separate approval"
+  ],
+  "rust_ignored": 12,
+  "rust_tests": 1064,
+  "scope": "Explicit equal-thirds OHLC/OLHC cash spot. Deferred native GTC admission on a completed minute.",
+  "status": "PASS_SOURCE_C1_4_MODELED_PLAIN_LIMIT_SUFFIX",
+  "suffix_selectors": [
+    "test_an_earlier_modeled_sell_can_fund_later_cash_admission[SEALED_BATCH_FEEDBACK]",
+    "test_an_earlier_modeled_sell_can_fund_later_cash_admission[SEQUENTIAL_FEEDBACK]",
+    "test_checkpoint_restores_pending_arrival_and_then_held_receipt[SEALED_BATCH_FEEDBACK]",
+    "test_checkpoint_restores_pending_arrival_and_then_held_receipt[SEQUENTIAL_FEEDBACK]",
+    "test_intraminute_arrival_uses_only_the_remaining_path[OHLC-130000000000-cursor0-SEALED_BATCH_FEEDBACK]",
+    "test_intraminute_arrival_uses_only_the_remaining_path[OHLC-130000000000-cursor0-SEQUENTIAL_FEEDBACK]",
+    "test_intraminute_arrival_uses_only_the_remaining_path[OHLC-145000000000-None-SEALED_BATCH_FEEDBACK]",
+    "test_intraminute_arrival_uses_only_the_remaining_path[OHLC-145000000000-None-SEQUENTIAL_FEEDBACK]",
+    "test_intraminute_arrival_uses_only_the_remaining_path[OLHC-145000000000-cursor2-SEALED_BATCH_FEEDBACK]",
+    "test_intraminute_arrival_uses_only_the_remaining_path[OLHC-145000000000-cursor2-SEQUENTIAL_FEEDBACK]",
+    "test_order_arriving_at_open_cannot_consume_the_open_tick[SEALED_BATCH_FEEDBACK]",
+    "test_order_arriving_at_open_cannot_consume_the_open_tick[SEQUENTIAL_FEEDBACK]"
+  ],
+  "tested_overlay_sha256": {
+    "rust/crates/quantbt-engine/src/account/carry/checkpoint.rs": "4c06e78225f3cdd1f62f418be444e0ee917a62a85e297f912c03cb18191ad02f",
+    "rust/crates/quantbt-engine/src/account/carry/inputs.rs": "7ece7e151b15ce74e57c3d3045fe83c86438002007231f5b780b337d116dc1f1",
+    "rust/crates/quantbt-engine/src/account/carry/orders/bar_path.rs": "503947408f7c35e9cb1c3ba6cf8a0acd534f3bd01ecb58b1c214100f9e4bf564",
+    "rust/crates/quantbt-engine/src/account/carry/orders/bar_terminal.rs": "6e576d196ef01254934eb068b0e76526e4a5a80237d419e8e93921f8671ff554",
+    "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs": "dc50bb0f8e359bb37a0335a3e49eb555798262f65df7089171e3cb8e7141447c",
+    "rust/crates/quantbt-engine/src/account/carry/orders/liquidity.rs": "b8a33b40336e041d0efe3204bcd6a0f952d922fd65f570be76b025d5a0498124",
+    "rust/crates/quantbt-engine/src/account/carry/orders/mod.rs": "2e7b658fc0b851895edbc0d07be98d78951998aa6f1f3d81980e28faa0fd1cb4",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_execution.rs": "7aae1d45678bd483855081ebd011857a3326d2448df29a0846e996be05d3b13a",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_suffix.rs": "8ca750f0f61f58401c3646bab31443ece77af026573ff01dee5a89d8ac655b8a",
+    "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs": "6b94deffa34d13990e9eaa54e7f7a6521adf882776f853f7e875d7e66a7c6893",
+    "rust/crates/quantbt-engine/src/orders/liquidity_v1/book.rs": "07bfea5511653c527681a5fac0c4a8ab487ce46b3b5dd2f68de8c0c0de45f392",
+    "rust/crates/quantbt-engine/src/orders/liquidity_v1/events.rs": "940bf3ac47b44134e02a93798a39218ff703d6ec15f864acf77191fcf9dcd278",
+    "rust/crates/quantbt-engine/src/orders/liquidity_v1/types.rs": "d825c2123fcb7753d982016eb30b2ec8edc3342e6c2b1ae16083fd5dae6d3ab3",
+    "rust/native_event/src/feedback_financial.rs": "12c9a534f23580029413deae4ea2ba67e2fec86e1354552d6b8291b3f8fed64b",
+    "rust/native_event/src/financial_output.rs": "bc1183f9c15e6c1030428fc452f47852ec8515f60ea97cd7e7fd000d49da219a",
+    "rust/native_event/src/financial_transport.rs": "b491c3b42164dcd38ad312b4ca527ec8bf069e50564e4aa2f28e1566fd46dd01",
+    "rust/native_event/src/order_output/liquidity.rs": "bc1e50c4a0e70b7619dca9eac642e1de34b2061e95a903fdc75a6c4824de8622",
+    "rust/native_event/src/order_request/liquidity.rs": "7ec415690bec53742153d4b88c32088932a8bdb0d829417b910f8eb312a4149f",
+    "src/quantbt/backends/bar1m_stream_adapter.py": "f0612a350f0da0faa72632952ce9eead0ba46eba3182718846ff49dee5d54d7d",
+    "src/quantbt/contracts/bar1m.py": "75309dd72bd36ef9f0d890938940dc9cb9fbb2160c0efe32fa7b78618f4ecc77",
+    "src/quantbt/core/financial_transport.py": "3b3395d7eedb950c4fea2c28bfb75994acd410fdbf91fa1fdf506eb9076244a4",
+    "src/quantbt/core/liquidity_execution.py": "54d64824e9183dc4b5fc70cfb78b49b022f114657a6497a76256f9a8ef476deb",
+    "src/quantbt/planning/bar1m.py": "a572d6de65de655b6d45beb4a234adfb150abf07646b08a367eff1e672bc6bbe",
+    "tests/q12116/test_oma_bar1m_modeled_suffix.py": "8dab4ea4704566f5efc4d7bbc37bfe5f23f34fafa8a54ca18fad8147548d4ae8"
+  },
+  "wheel_sha256": "622e94adcb504562e5455ab4eee2384463e505da6bb10bfecb6059f4725f38ce"
+}

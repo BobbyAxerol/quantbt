@@ -108,9 +108,33 @@ def command_tape_fingerprint(compiled: CompiledOrderCommandArrays) -> str:
     """
 
     digest = hashlib.blake2b(digest_size=16)
+    target_rows=tuple((i,command.portfolio_target.to_metadata())
+        for i,(_,command) in enumerate(compiled.sorted_commands) if command.portfolio_target is not None)
+    if target_rows:
+        digest.update(b'portfolio_target_v1');digest.update(repr(target_rows).encode('utf-8'))
+    strategy_rows=tuple((i,command.strategy_id) for i,(_,command) in enumerate(compiled.sorted_commands)
+                        if command.strategy_id is not None)
+    if strategy_rows:
+        digest.update(b'strategy_inventory_v1')
+        digest.update(repr(strategy_rows).encode('utf-8'))
+    protection_rows=tuple((i,command.owned_protection.to_metadata())
+        for i,(_,command) in enumerate(compiled.sorted_commands) if command.owned_protection is not None)
+    if protection_rows:
+        digest.update(b'owned_protection_v2');digest.update(repr(protection_rows).encode('utf-8'))
     digest.update(repr(compiled.index_signature).encode("utf-8"))
     digest.update(repr(tuple(compiled.symbols)).encode("utf-8"))
     digest.update(repr(tuple(compiled.id_values)).encode("utf-8"))
+    closure_rows=tuple(i for i,(_,command) in enumerate(compiled.sorted_commands)
+                       if command.close_group_on_flat_fill)
+    if closure_rows:
+        digest.update(b'close_group_on_flat_fill_v1')
+        digest.update(repr(closure_rows).encode('ascii'))
+    adaptive_rows=tuple((i,command.actual_fill_group.to_metadata())
+                        for i,(_,command) in enumerate(compiled.sorted_commands)
+                        if command.actual_fill_group is not None)
+    if adaptive_rows:
+        digest.update(b'actual_fill_group_v1')
+        digest.update(repr(adaptive_rows).encode('ascii'))
     for name in (
         "command_ptr",
         "command_bar",

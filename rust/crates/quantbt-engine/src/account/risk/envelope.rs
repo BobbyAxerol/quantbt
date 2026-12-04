@@ -1,0 +1,192 @@
+use super::{
+    assessment::{merge_flags, snapshot, status},
+    types::*,
+    validation::invalid,
+};
+use crate::account::{carry::LiquidityPointV1, native_currency::*};
+
+pub(super) fn completion_paths(
+    account: &FinancialAccountV1,
+    request: &RiskRequestV1,
+    ladder: &[LiquidityPointV1],
+    actual: &RiskSnapshotV1,
+) -> FinancialResult<Vec<RiskCompletionPathV1>> {
+    let count = 1_usize << request.commitments.len();
+    let mut paths = Vec::with_capacity(count);
+    paths.push(RiskCompletionPathV1 {
+        completed_mask: 0,
+        completed_commitments: Vec::new(),
+        snapshot: Some(actual.clone()),
+        rejection: None,
+    });
+    for mask in 1..count {
+        let mut fork = account.fork_checkpoint()?;
+        let mut error = None;
+        let mut completed_commitments = Vec::new();
+        for (index, packet) in request.commitments.iter().enumerate() {
+            if mask & (1 << index) == 0 {
+                continue;
+            }
+            completed_commitments.push(packet.commitment_id);
+            if error.is_none() {
+                error = apply_packet(&mut fork, &packet.operations, request, ladder).err();
+            }
+        }
+        let result = if let Some(error) = error {
+            Err(error)
+        } else {
+            snapshot(&fork, request, ladder, mask as u16)
+        };
+        let (snapshot, rejection) = match result {
+            Ok(value) => (Some(value), None),
+            Err(error) => (None, Some(error)),
+        };
+        paths.push(RiskCompletionPathV1 {
+            completed_mask: mask as u16,
+            completed_commitments,
+            snapshot,
+            rejection,
+        });
+    }
+    Ok(paths)
+}
+
+pub(super) fn apply_packet(
+    fork: &mut FinancialAccountV1,
+    operations: &[FinancialOperationV1],
+    request: &RiskRequestV1,
+    ladder: &[LiquidityPointV1],
+) -> FinancialResult<()> {
+    for operation in operations {
+        if operation.available_at > request.frame.as_of
+            || operation.economic_at > request.frame.as_of
+        {
+            return invalid("risk packet uses future financial facts");
+        }
+        if fork.applied.contains_key(&operation.operation_id) {
+            return Err(FinancialErrorV1::DuplicateConflict);
+        }
+        validate_credit(fork, operation, request, ladder)?;
+        fork.apply(
+            std::slice::from_ref(operation),
+            FinancialAdmissionV1::ModelProposal,
+            FinancialFaultV1::None,
+        )?;
+    }
+    Ok(())
+}
+
+pub(super) fn validate_credit(
+    account: &FinancialAccountV1,
+    operation: &FinancialOperationV1,
+    request: &RiskRequestV1,
+    ladder: &[LiquidityPointV1],
+) -> FinancialResult<()> {
+    let FinancialOperationKindV1::Borrow {
+        account: physical,
+        amount,
+    } = &operation.kind
+    else {
+        return Ok(());
+    };
+    let terms = request
+        .planner
+        .as_ref()
+        .and_then(|p| {
+            p.credit
+                .iter()
+                .find(|c| c.account == *physical && c.currency == amount.currency)
+        })
+        .map(|c| &c.terms)
+        .ok_or(FinancialErrorV1::BorrowCapacity)?;
+    if ladder
+        .iter()
+        .find(|p| p.account == *physical && p.currency == amount.currency)
+        .and_then(|p| p.borrow_terms.as_ref())
+        .is_some_and(|actual| actual != terms)
+    {
+        return Err(FinancialErrorV1::BorrowCapacity);
+    }
+    let now = request.frame.as_of;
+    if terms.available_at > operation.economic_at
+        || terms.available_at > now
+        || i128::from(now) - i128::from(terms.available_at) > i128::from(terms.maximum_age_ns)
+        || ladder
+            .iter()
+            .any(|p| p.account == *physical && p.currency == amount.currency && p.recalled)
+    {
+        return Err(FinancialErrorV1::BorrowCapacity);
+    }
+    account.validate_key((*physical, amount.currency))?;
+    let principal = account
+        .state
+        .balances
+        .get(&(*physical, amount.currency))
+        .map(|b| b.principal)
+        .unwrap_or(0);
+    let projected = add(principal, amount.count)?;
+    if amount.count <= 0
+        || projected > terms.capacity
+        || projected > account.plan.currencies[amount.currency.0 as usize].principal_limit
+    {
+        return Err(FinancialErrorV1::BorrowCapacity);
+    }
+    Ok(())
+}
+
+pub(super) fn adverse(
+    actual: &RiskSnapshotV1,
+    paths: &[RiskCompletionPathV1],
+) -> Vec<RiskAdverseUnitV1> {
+    actual
+        .units
+        .iter()
+        .map(|base| {
+            let mut result = RiskAdverseUnitV1 {
+                account: base.account,
+                minimum_nav: base.nav,
+                minimum_collateral: base.eligible_collateral,
+                maximum_initial_shortfall: base.initial_shortfall,
+                maximum_maintenance_shortfall: base.maintenance_shortfall,
+                maximum_currency_shortfall_risk_value: base.currency_shortfall_risk_value,
+                flags: base.flags.clone(),
+                status: base.status,
+            };
+            for unit in paths
+                .iter()
+                .filter_map(|p| p.snapshot.as_ref())
+                .flat_map(|s| &s.units)
+                .filter(|u| u.account == base.account)
+            {
+                result.minimum_nav = extrema(result.minimum_nav, unit.nav, f64::min);
+                result.minimum_collateral = extrema(
+                    result.minimum_collateral,
+                    unit.eligible_collateral,
+                    f64::min,
+                );
+                result.maximum_initial_shortfall = extrema(
+                    result.maximum_initial_shortfall,
+                    unit.initial_shortfall,
+                    f64::max,
+                );
+                result.maximum_maintenance_shortfall = extrema(
+                    result.maximum_maintenance_shortfall,
+                    unit.maintenance_shortfall,
+                    f64::max,
+                );
+                result.maximum_currency_shortfall_risk_value = extrema(
+                    result.maximum_currency_shortfall_risk_value,
+                    unit.currency_shortfall_risk_value,
+                    f64::max,
+                );
+                merge_flags(&mut result.flags, &unit.flags);
+            }
+            result.status = status(&result.flags);
+            result
+        })
+        .collect()
+}
+
+fn extrema(a: Option<f64>, b: Option<f64>, f: fn(f64, f64) -> f64) -> Option<f64> {
+    a.zip(b).map(|(a, b)| f(a, b))
+}

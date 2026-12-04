@@ -1,0 +1,99 @@
+{
+  "cleaned": {
+    "after": {
+      "bytes": 5462663168,
+      "inodes": 5640742
+    },
+    "before": {
+      "bytes": 5449973760,
+      "inodes": 5640712
+    },
+    "host_count": 172,
+    "observed_recovered_bytes": 12689408,
+    "pins": 22,
+    "scratch_remaining": 0
+  },
+  "fixture_sha256": {
+    "nested-0.json": "77485a5d44bb10f48c6fee18190585f7c3d862ee834a6c325d2bd5f262535e4d",
+    "nested-1.json": "a262d003ee77fa097a171fc43dca50e217a7bb31512583e5a13738135fd011dc",
+    "sparse-0.json": "7a2a3e59f3abb116f56bee58ba969862083112633fb087ef0c71d584daa10534",
+    "sparse-1.json": "8e5d0e2b4d789e7f5446fe14f90ca00e79a64b652d2d62f3b09d319c898f251f"
+  },
+  "profiles": {
+    "nested": {
+      "detached_sha256": [
+        "1c00c4150edbb4afd7399fda29b766da3bd921a71a9577ce390030ee9a76ca4a",
+        "9ddbbcc40f5630cc7efd3276c2abd09c5ecceb183eb6c872ce8421e864b62f75"
+      ],
+      "matrix_bytes": 44004,
+      "matrix_sha256": "5cbed3b2392f342085a7ae4a97f0ba337f31bd81058c14f5a2aa74f3222b089a",
+      "metrics": {
+        "baseline": {
+          "max_process_rss_bytes": 297590784,
+          "median_traced_elapsed_ns": 1770028106,
+          "median_traced_live_bytes": 22273800,
+          "median_traced_peak_bytes": 33408208
+        },
+        "candidate": {
+          "max_process_rss_bytes": 274366464,
+          "median_traced_elapsed_ns": 629908310,
+          "median_traced_live_bytes": 22273734,
+          "median_traced_peak_bytes": 22273848
+        }
+      },
+      "source_bytes": 4194304
+    },
+    "sparse": {
+      "detached_sha256": [
+        "80fdcd5f3d8dbf9c2200e6d6df3445ea1eba8814067ea4a39fa2bf4e381a9dbf",
+        "e9532d8cb152572bcb7430b90c996cbb11753e3a684207d6e5db9ba50c6d7b31"
+      ],
+      "matrix_bytes": 41810,
+      "matrix_sha256": "e0825f0bec77f64d609e19eec36e2e19fd4f63e2566010be09e80b22725c1085",
+      "metrics": {
+        "baseline": {
+          "max_process_rss_bytes": 181219328,
+          "median_traced_elapsed_ns": 244347,
+          "median_traced_live_bytes": 380,
+          "median_traced_peak_bytes": 2200
+        },
+        "candidate": {
+          "max_process_rss_bytes": 179298304,
+          "median_traced_elapsed_ns": 84880,
+          "median_traced_live_bytes": 380,
+          "median_traced_peak_bytes": 592
+        }
+      },
+      "source_bytes": 2097152
+    }
+  },
+  "q121_at_exit": "80c12213609aed12819b221fc2f3b96227717774",
+  "q121_terminal_at_entry": "80c12213609aed12819b221fc2f3b96227717774",
+  "retained": {
+    ".maturin/q121-16-8/attempt-002/zero-funding-action-clock-100/exit-custody.json": "2332c3657a2cb092d69191efe0f2fc80424a64bd46a39e9ec9ae173c79d18c86",
+    ".venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "0aa2c376f106606baa9009853de883cb67927dd24263318c0b72953226adadec",
+    "upgrade/local/ri-v1.2/src/quantbt/mode5/dossier/evidence.py": "39237aa1e903c1df3837c6ddba6637b43c2f90bc735380a875ccaea68514b36b",
+    "upgrade/local/ri-v1.2/tests/mode5/test_dossier_governance.py": "cbad053aefe6d3350a27adf84b1fec351ff39c1cccc9a83f3a1fe3f84ea0955f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/admission.md": "0ccdc23bab4c3f4b6536254e5a247cf6a30395283983c7fb84f26347328b0559",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/evidence-before.py": "0b3cea7e4ce3a26c896957be255d9d9ababd299924af77f352ff2cbebb497030",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/baseline-nested-1.json": "edf482e5c3c2e2cd76f836104bc2145e72451998231b6ce3e07e38274ffd08bd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/baseline-nested-2.json": "d415a6a90f852d32fc2fcef34d9f85d89ba35f494927d9de92f7dbf9d0c424c4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/baseline-nested-3.json": "0d7c7d0edf57d4111fa60727a79f8ed8b4cbffe129f4d55210a1cbfc9b73c310",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/baseline-sparse-1.json": "6033b4a7971cb0e4e4d001744f956177f8be24770dd47d92dde09de05da37c5d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/baseline-sparse-2.json": "727f0829a16a1daf3dcf4bbe12cb1745d2b7ff48ed1a5d443841e5eb63f594c5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/baseline-sparse-3.json": "321c5a061822da2d805f36354d3c3cf66820edefbe07dcf8e46c8bb5c1c88322",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/candidate-nested-1.json": "0f086ce075d17da259a822341ed643d23109d2a1ee0626d1773db4834bdf2bda",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/candidate-nested-2.json": "e8459a3d4d517968db777f7220939235dcc01dcaca6d72470fdca3af414aa57d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/candidate-nested-3.json": "78fa6fddfa2582422522008f68ad3dd33d972bd35b08755e6fe1ea927ac74d0f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/candidate-sparse-1.json": "9de20241b502f0b63a3533088bb395769dc057d6b5cd65873181bc1ab17b735d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/candidate-sparse-2.json": "4954b2231c952d3a359934a88df5a86cc29f5ec348cd72dc38c5bbdb7707866a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/candidate-sparse-3.json": "bcfa3260214ae5db784b568c0a30c1c334bb3af27e0c99767008d5c3c469a5ac",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/catalog.log": "6600b6d84b31bfd35acf21de73b30142f74e65acd5e40974e2f4750d17f3d7f8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/logs/catalog.xml": "a31b16c662afd4407167fc51994bb164e9080fbdd5aca25b22e270ac3b3cacf8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/probe.py": "c2ef7ca8135ee7d04b4fe87854ddac7c4cdcf455f1c0d6338aacba631d31e62d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-detached-copy-100/retire.py": "4fb7929aa731b81a7df7465af5c28143750e0f84522dc6e6da07b0bd86be9040"
+  },
+  "ri_baseline": "364bcf6",
+  "status": "SOURCE_ONLY_SCOPED_PASS",
+  "tests": 9
+}

@@ -1,0 +1,309 @@
+{
+  "schema": "quantbt.ri.native_transition_phase_exit.v1",
+  "status": "LOCAL_EXIT_COMPLETE",
+  "steps": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "plan": "3e25047",
+  "phase1_commit": "b42ddf6",
+  "checkpoint": {
+    "event": "ADMITTED",
+    "utc": "2026-11-28T12:00:52.148917+00:00",
+    "authorization": "Owner approved both phases and ten steps in 3e25047",
+    "scope": [
+      "RI-05/12 native transition costs and observed recovery",
+      "up to two native V5 accounts per execution target"
+    ],
+    "ri": "b42ddf6167552ac5baeb95b7589ff4247e2416d5",
+    "primary_candidate": "df92e4e210e071fcf6b40f9005f637abe4fa069c",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "primary_status": [
+      "M upgrade/implement.md",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "detached_status": [
+      "?? tests/q12116/test_carry167_bulk_controller.py"
+    ],
+    "primary_handoff": "3bcd8b64e37a362bc20ec0dc682ee383eb6ed28ca65128a2d96277dc0a33123d",
+    "shared": [
+      "unified plan in disjoint hunks",
+      "native capture/clock and account reducers",
+      "committed /44 stream outcome restoration distinct from static public V5 close-ingress result"
+    ],
+    "owner": {
+      "Q121": "native producer and custody",
+      "RI": "retained-path adapter, grants and diagnostic reporting"
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-05/native-transition-01/attempt-001/scratch"
+    ],
+    "scratch_inventory": [
+      "exact synchronized Git export and temporary index",
+      "pytest caches and disposable fixtures",
+      "package source stage and sdist extract",
+      "isolated direct and rebuilt wheel installs"
+    ],
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "../../../.maturin/q121-16-8/attempt-002/bar-stream-outcome-44/exit-custody.json": "364f4382dd4d1524e5853169a99a5e663d7380e128bbf52f47d81c3cc4a14517",
+      "../../../.maturin/q121-16-8/attempt-002/native-maintenance-latency-42/native23-artifact.json": "5fa841d3a02cd276af8bba2c8a79ddcb47eef795caf9ece2e42db15246613ffd"
+    },
+    "before": {
+      "free_bytes": 6574608384,
+      "free_inodes": 5584111
+    },
+    "budget": {
+      "peak_bytes": 469762048,
+      "scratch_bytes": 402653184,
+      "retained_bytes": 67108864,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "timeout_seconds": 240,
+      "rss_bytes": 1073741824
+    }
+  },
+  "lane": "upgrade/private/ri/RI-05/native-transition-01/attempt-001",
+  "candidate_pack": {
+    "sha256": "6b45cf53055b1fb2d2d136cf2495fe97b5edf9ff1f62f1d08a87f4aa154e0c26",
+    "bytes": 1390277,
+    "candidate_commit": "ceaeb3565515606bde29ee80291493cb0c984f6a",
+    "candidate_tree": "ef2ede8923a552b1999f231728adaf7d2167614c",
+    "exact_parents": [
+      "df92e4e210e071fcf6b40f9005f637abe4fa069c",
+      "b42ddf6167552ac5baeb95b7589ff4247e2416d5"
+    ]
+  },
+  "core_artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/native-transition-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "0ff7ff68ae26374df89b8bc8dc091e0ad366b0901c8d733d8e388e3cbe686dd6",
+      "bytes": 2415495
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/native-transition-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "418ea3e7df39f888207cd57318d2645019dec5ce596645a91005a54bf56ff0c8",
+      "bytes": 2036309
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/native-transition-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "0ff7ff68ae26374df89b8bc8dc091e0ad366b0901c8d733d8e388e3cbe686dd6",
+      "bytes": 2415495
+    }
+  },
+  "cold": {
+    "status": "PASS",
+    "synchronized_tree": "ef2ede8923a552b1999f231728adaf7d2167614c",
+    "synchronized_commit": "ceaeb3565515606bde29ee80291493cb0c984f6a",
+    "q121": "df92e4e210e071fcf6b40f9005f637abe4fa069c",
+    "q121_custody_status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "q121_missing_paths": 15988,
+    "q121_changed_paths": 3,
+    "rust_source_pins": 549,
+    "account_sha256": "753be7b5ad0b1ef170e796a49da74ef82423d64a500d8a854202dca399bbb7f4",
+    "facts_sha256": "fe3f615fb28c627d9734919d66e44d14aa671c4de72652131d686c262912e7ed",
+    "roster_sha256": "89d1f05d4711eb60f588106019e4849c082af0a5d39dfd04e63c9131a75f88aa",
+    "report_sha256": "068b00c24096a4223df0db8a9dcf87b9af9676ff3c2f963c1894e956a0e48614",
+    "transition": {
+      "coverage": {
+        "COMPETING_NATIVE_EXIT": 1,
+        "OVERLAP_EXCLUDED": 1,
+        "RECOVERED": 1,
+        "RIGHT_CENSORED": 1,
+        "STATE_NOT_CONFIRMED_AT_BOUNDARY": 1
+      },
+      "bounds": [
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "duration_ns": 28800000000000,
+      "post": {
+        "carry": -0.96,
+        "fee": -0.048,
+        "gross_before_fee_carry": 6.0,
+        "net_pnl": 4.991999999999962
+      },
+      "competing_post": {
+        "carry": 0.0,
+        "fee": -0.0475,
+        "gross_before_fee_carry": -2.0,
+        "net_pnl": -2.0475000000000136
+      }
+    },
+    "phase_1_restored_panels_per_target": 2,
+    "account_replays": 0
+  },
+  "cleanup": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T12:08:11.209822+00:00",
+    "before": {
+      "bytes": 6336884736,
+      "inodes": 5569389
+    },
+    "after": {
+      "bytes": 6473367552,
+      "inodes": 5578443
+    },
+    "observed_free_bytes": 136482816,
+    "allocated_scratch_bytes": 136478720,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 135,
+    "reviewed_process_entries": 175,
+    "retained_bytes": 9367183
+  },
+  "custody_sha256": "6737fee9263dde7d73227f69c4b023e3e7cb9d7fe525ac1a4bfb8cc4d8d9b7ad",
+  "log_receipts": [
+    {
+      "event": "END",
+      "key": "sync",
+      "utc": "2026-11-28T12:00:56.228711+00:00",
+      "exit_code": 1,
+      "sha256": "f67129cd1cbf503bfab6221d7e96fedd8629e495f7617aeddf4226478e66a124"
+    },
+    {
+      "event": "END",
+      "key": "sync-v2",
+      "utc": "2026-11-28T12:04:50.847497+00:00",
+      "exit_code": 0,
+      "sha256": "69af32c03526b3a1f777ef40f711ab5843117f335f888acb3a3158ab6e2b93ba"
+    },
+    {
+      "event": "END",
+      "key": "native-source",
+      "utc": "2026-11-28T12:04:57.245769+00:00",
+      "exit_code": 1,
+      "sha256": "466b31c154b2fa07d93772ba08439ae573098a661f9e870c85058594b263fafc"
+    },
+    {
+      "event": "END",
+      "key": "native-source-v2",
+      "utc": "2026-11-28T12:05:22.074003+00:00",
+      "exit_code": 0,
+      "sha256": "e43138667d4893fb235e09e74ec2c098db025086addde545914b37be0de8f2b8"
+    },
+    {
+      "event": "END",
+      "key": "overlay",
+      "utc": "2026-11-28T12:06:14.630739+00:00",
+      "exit_code": 0,
+      "sha256": "3940a77b37754dde9c834653b45c9bf98c03ce8d9ccd9c4cad4841b2dbdfc65a"
+    },
+    {
+      "event": "END",
+      "key": "pack",
+      "utc": "2026-11-28T12:06:15.239339+00:00",
+      "exit_code": 0,
+      "sha256": "80ff761a4e4761a95c0c463b42c5f89af094a5404e72b1dc410c50734d8c9a61"
+    },
+    {
+      "event": "END",
+      "key": "offline-package",
+      "utc": "2026-11-28T12:06:22.135189+00:00",
+      "exit_code": 0,
+      "sha256": "71bd038499797f30cc81ee7faacd8a43a1e8f25e6706204d3d00705adc1e8eb7"
+    },
+    {
+      "event": "END",
+      "key": "source-regression",
+      "utc": "2026-11-28T12:06:50.734910+00:00",
+      "exit_code": 0,
+      "sha256": "1c09994a65685b07ad54d594794051286e7467738cc39e3b9146eff9e345bd6f"
+    },
+    {
+      "event": "END",
+      "key": "phase-1-cold-source",
+      "utc": "2026-11-28T12:06:54.216630+00:00",
+      "exit_code": 0,
+      "sha256": "9dafc4361897c029117c75b5e3fd4f7b57b2f94b0090a843f5db05258f7f7589"
+    },
+    {
+      "event": "END",
+      "key": "install-wheel",
+      "utc": "2026-11-28T12:06:54.715344+00:00",
+      "exit_code": 0,
+      "sha256": "6fd0caab5c1b749b6d512976fa44d1d0afafd776631b08e8111cc3ee8ec34ec7"
+    },
+    {
+      "event": "END",
+      "key": "read-wheel",
+      "utc": "2026-11-28T12:07:00.873396+00:00",
+      "exit_code": 0,
+      "sha256": "85458ca634230668516264829e3ada4b9d120acfdfc0180c68236e701ce9ed9b"
+    },
+    {
+      "event": "END",
+      "key": "phase-1-cold-wheel",
+      "utc": "2026-11-28T12:07:04.210866+00:00",
+      "exit_code": 0,
+      "sha256": "871e136c8a27b88ba21aa770621e3e99b40023bee9932d195cc111e03901527c"
+    },
+    {
+      "event": "END",
+      "key": "install-sdist-wheel",
+      "utc": "2026-11-28T12:07:04.563474+00:00",
+      "exit_code": 0,
+      "sha256": "b066f885776cc2df2fbf20314d706b515b0494367dfb776d35ee78ea135c6d81"
+    },
+    {
+      "event": "END",
+      "key": "read-sdist-wheel",
+      "utc": "2026-11-28T12:07:10.966004+00:00",
+      "exit_code": 0,
+      "sha256": "fcb264c7663a188cc8db8bda941761db03714ada7cfefab5b6c1ea65691cfbaf"
+    },
+    {
+      "event": "END",
+      "key": "phase-1-cold-sdist-wheel",
+      "utc": "2026-11-28T12:07:14.502966+00:00",
+      "exit_code": 0,
+      "sha256": "f2336132ae6d50c55e827e891b2e1f95ecf85629b6e70ad8c56c345d4a61f8b3"
+    },
+    {
+      "event": "END",
+      "key": "cold",
+      "utc": "2026-11-28T12:07:37.837627+00:00",
+      "exit_code": 0,
+      "sha256": "25fc197f356969e3b82bc44dca463f659d96918e85ea2cb16b6eafaa20335678"
+    }
+  ],
+  "tests": {
+    "source_native_and_terminal_control": 2,
+    "source_regressions": 195,
+    "direct_wheel": 45,
+    "rebuilt_sdist_wheel": 45,
+    "phase1_original_panels_per_target": 2,
+    "financial_replays_from_reporting": 0
+  },
+  "owners": {
+    "RI": "Opt-in analysis, clocks, transition roster, evidence grants and documentation",
+    "Q121": "Native execution, financial recognition owners and custody",
+    "study": "Holdout owner and independent reviewer",
+    "inherited": "Q121, original guide and workstation custodians"
+  },
+  "open_items": {
+    "scientific_confirmation": {
+      "status": "OPEN",
+      "requires": [
+        "untouched holdout manifest",
+        "exact read grant",
+        "frozen UTC cutoff",
+        "independent reviewer"
+      ]
+    },
+    "inherited_q121": {
+      "status": "OPEN",
+      "missing": 15988,
+      "changed": 3,
+      "guide_v1_required_sha256": "2f6390fac60b1271888e905d2cc6d00102150b90cdafb9981cd42577b992352e"
+    },
+    "broader_native_profiles": "Separate gates for liquidation, venue settlement and policy counterfactuals"
+  },
+  "next_approval": "None for the two approved local exits"
+}

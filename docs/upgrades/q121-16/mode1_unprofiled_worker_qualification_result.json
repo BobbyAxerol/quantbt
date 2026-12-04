@@ -1,0 +1,460 @@
+{
+  "actual_work": {
+    "census_totals": {
+      "account_starts": 61,
+      "bridge_crossings": 61,
+      "entered_scoring_bars": 23076,
+      "generation_source_entries": 64,
+      "native_input_slots": 61,
+      "opening_baseline_observations": 61,
+      "physical_task_slots": 61,
+      "received_native_input_slots": 61,
+      "scored_bars": 23076
+    },
+    "counters": {
+      "callbacks": {
+        "definition": "user_event_callback_dispatches_v1",
+        "missing_invocations": [],
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "commands": {
+        "definition": "submitted_execution_commands_including_rejected_v1",
+        "missing_invocations": [],
+        "status": "MEASURED",
+        "value": 1543
+      },
+      "fills": {
+        "definition": "committed_nonzero_execution_fill_events_v1",
+        "missing_invocations": [],
+        "status": "MEASURED",
+        "value": 1543
+      },
+      "native_boundary_calls": {
+        "definition": "execution_ffi_invocations_v1",
+        "missing_invocations": [],
+        "status": "MEASURED",
+        "value": 61
+      },
+      "scored_bars": {
+        "definition": "actually_executed_scoring_bars_v1",
+        "missing_invocations": [],
+        "status": "MEASURED",
+        "value": 23076
+      },
+      "strategy_evaluations": {
+        "definition": "strategy_evaluation_dispatches_v1",
+        "missing_invocations": [],
+        "status": "MEASURED",
+        "value": 64
+      }
+    },
+    "proposal_census": {
+      "attempts": [
+        {
+          "duplicate": false,
+          "selected": true,
+          "state": "COMPLETE",
+          "trial_id": 0
+        },
+        {
+          "duplicate": false,
+          "selected": true,
+          "state": "COMPLETE",
+          "trial_id": 1
+        },
+        {
+          "duplicate": false,
+          "selected": false,
+          "state": "COMPLETE",
+          "trial_id": 2
+        },
+        {
+          "duplicate": false,
+          "selected": false,
+          "state": "COMPLETE",
+          "trial_id": 3
+        },
+        {
+          "duplicate": true,
+          "selected": false,
+          "state": "PRUNED",
+          "trial_id": 4
+        },
+        {
+          "duplicate": false,
+          "selected": true,
+          "state": "COMPLETE",
+          "trial_id": 5
+        },
+        {
+          "duplicate": false,
+          "selected": false,
+          "state": "COMPLETE",
+          "trial_id": 6
+        },
+        {
+          "duplicate": false,
+          "selected": true,
+          "state": "COMPLETE",
+          "trial_id": 7
+        },
+        {
+          "duplicate": true,
+          "selected": false,
+          "state": "PRUNED",
+          "trial_id": 8
+        },
+        {
+          "duplicate": true,
+          "selected": false,
+          "state": "PRUNED",
+          "trial_id": 9
+        },
+        {
+          "duplicate": true,
+          "selected": false,
+          "state": "PRUNED",
+          "trial_id": 10
+        },
+        {
+          "duplicate": true,
+          "selected": false,
+          "state": "PRUNED",
+          "trial_id": 11
+        },
+        {
+          "duplicate": true,
+          "selected": false,
+          "state": "PRUNED",
+          "trial_id": 12
+        },
+        {
+          "duplicate": true,
+          "selected": false,
+          "state": "PRUNED",
+          "trial_id": 13
+        },
+        {
+          "duplicate": true,
+          "selected": false,
+          "state": "PRUNED",
+          "trial_id": 14
+        },
+        {
+          "duplicate": true,
+          "selected": false,
+          "state": "PRUNED",
+          "trial_id": 15
+        }
+      ],
+      "counts": {
+        "attempts": 16,
+        "post_selection_candidates": 4,
+        "pruned_duplicates": 9,
+        "roles": {
+          "candidate_is": 44,
+          "counterfactual_forward": 16,
+          "deployment": 1
+        },
+        "source_tasks": 61,
+        "unique_is_attempts": 7
+      },
+      "duplicate_trial_ids": [
+        4,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "post_selection_evaluations": 32,
+      "selected_trial_ids": [
+        1,
+        7,
+        5,
+        0
+      ],
+      "states": {
+        "COMPLETE": 7,
+        "PRUNED": 9
+      },
+      "unique_trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    "source_tasks": 61
+  },
+  "candidate_rows": 4,
+  "canonical_admission_commit": "e82c5ea",
+  "ci_push_release_publish": false,
+  "compared_columns": [
+    "is_subperiod_count",
+    "mean_decay",
+    "mean_is_sharpe",
+    "mean_oos_sharpe",
+    "objective",
+    "params",
+    "pruned",
+    "selection_metadata",
+    "std_decay",
+    "temporal_count",
+    "temporal_mad",
+    "temporal_median",
+    "temporal_q25",
+    "temporal_score",
+    "trial_id"
+  ],
+  "current_runtime_cleanup": {
+    "historical_free_delta_not_supplied": true,
+    "host_pids_checked": 147,
+    "new_deletions": 0,
+    "original_cleanup_fail_unchanged": true,
+    "original_cleanup_resource_pass_not_claimed": true,
+    "original_pins_verified": 7977,
+    "previous_disposal_files": 4,
+    "protected_files": 31514,
+    "resources": {
+      "disk_reserve_bytes": 5368709120,
+      "free_bytes": 8522215424,
+      "free_inodes": 5921182,
+      "launch_inherited_lifetime_ru_maxrss_bytes": 575373312,
+      "peak_limit_bytes": 536870912,
+      "process_local_peak_rss_bytes": 37203968,
+      "retained_bytes": 12726272,
+      "retained_limit_bytes": 939524096
+    },
+    "scratch_remaining_bytes": 0,
+    "status": "PASS_CURRENT_HOST_CUSTODY_AND_EMPTY_SCRATCH_RECONCILIATION",
+    "wall_seconds": 6.294260723982006
+  },
+  "exact_original_entry_configuration": true,
+  "excluded_columns": [],
+  "financial_retries": 0,
+  "full_goal_complete": false,
+  "immediate_prefix_final_graph_header_equal": true,
+  "independent_new_financial_oracle": false,
+  "main_runtime_command_seconds": 103.39157127216458,
+  "matched_performance_qualified": false,
+  "matched_timing_samples": 0,
+  "native_extension_sha256": "9402f3dd55409ffd8610c642b08625e9a4b4ec8bae17589dab3257c56a60745e",
+  "native_owners": 61,
+  "native_scalar_value_bit_parity": true,
+  "native_wheel_sha256": "1913a40caa649dfc866c134e4dad055bf95e3d5007ddc9c2f676d3e3fb43f4f0",
+  "new_economic_superiority_claim": false,
+  "old_mode1_p50_ratio": 1.106559,
+  "operational_failures_retained": [
+    "Aggregate cleanup resource FAIL: original operands/local peak not retained; historical resource PASS not claimed",
+    "Method cold reader used wrong entry codec; corrected without financial replay",
+    "Redundant whole-input JSON decode reached AS cap; same-bound raw-byte comparison retained every chunk/hash check"
+  ],
+  "optimizer_retries": 0,
+  "original_input_bytes": 8822133,
+  "original_input_sha256": "53c5b195b70254de0fdad8476523cbe0e2825a2a293489c7e341d261c116e8cb",
+  "original_public_calls": 1,
+  "phase_16_6": "CLOSED_SCOPED",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "process_receipts": {
+    "cold": {
+      "command_debit_seconds": 103.39157127216458,
+      "exit_code": 0,
+      "guard_error": null,
+      "log_sha256": "4807c5c21bea305468c945795b328e4f038b2fb098b21839d531f4ff0b2fa738",
+      "owned_peak_rss_bytes": 354013184,
+      "reserved_financial_slots_debited": 0,
+      "reserved_proposals_debited": 0,
+      "status": "PASS",
+      "wall_seconds": 22.24468326405622
+    },
+    "execution": {
+      "command_debit_seconds": 81.14688800810836,
+      "exit_code": 0,
+      "guard_error": null,
+      "log_sha256": "c2c868de0a7e5c5cc2298b0019d59b8d01e0efb2acd4a36013b25337f51701f3",
+      "owned_peak_rss_bytes": 456302592,
+      "reserved_financial_slots_debited": 129,
+      "reserved_proposals_debited": 16,
+      "status": "PASS",
+      "wall_seconds": 66.29605898610316
+    },
+    "startup": {
+      "command_debit_seconds": 14.8508290220052,
+      "exit_code": 0,
+      "guard_error": null,
+      "log_sha256": "e86d64318e41cd70229441a22cd7d827895934888f231516fbdf305da35f446b",
+      "owned_peak_rss_bytes": 224452608,
+      "reserved_financial_slots_debited": 0,
+      "reserved_proposals_debited": 0,
+      "status": "PASS",
+      "wall_seconds": 14.610443070996553
+    }
+  },
+  "proposal_attempts": 16,
+  "public_trial_rows": 20,
+  "references": {
+    "cleanup-reconciliation/protected-delta.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/cleanup-reconciliation/protected-delta.json",
+      "sha256": "933a2c15b9fa0b8eaed104a91000bf962d5564de3121d25419c96a718639eb90"
+    },
+    "cleanup-reconciliation/resource-operands.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/cleanup-reconciliation/resource-operands.json",
+      "sha256": "121f5288c179456be1aaaff960f745a4822e86c1d3cf52fde510dbeb8e09eb05"
+    },
+    "cleanup-reconciliation/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/cleanup-reconciliation/result.json",
+      "sha256": "4f1dc4eddbb34a6a4763f74550978d40d68642d3d5fd531c6f93e545ad6b4d34"
+    },
+    "cleanup/failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/cleanup/failure.json",
+      "sha256": "443e1909e9b35a1a82bdad4efb65ce0d8ccc76f9a595ac7b4fb312430936ef59"
+    },
+    "cleanup/inventory.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/cleanup/inventory.json",
+      "sha256": "402415dfe5170f4ef9a945140c2eefcbd5c9ae897ac51911147c9c3d438e98c2"
+    },
+    "cleanup/protected-delta.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/cleanup/protected-delta.json",
+      "sha256": "4120775463a1f6e2109d6d489870952f989e64c567209612ae3d748b221c61a3"
+    },
+    "cold-receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/cold-receipt.json",
+      "sha256": "21d86e1fb477352752a9bb42ee7fd5b37a5e842ae684df9da7140538387661b4"
+    },
+    "cold-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/cold-result.json",
+      "sha256": "aaffefd591321e3b01c6249324afde1313e4e472c0c7edf4763c0127e0382c02"
+    },
+    "execution-receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/execution-receipt.json",
+      "sha256": "1181f041c3eeabbd9253235c367523080ed6d1740b9577fe003590a7019709f4"
+    },
+    "method-parity-02-entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/method-parity-02-entry.json",
+      "sha256": "8d5736a7daf3d7beb08acb3c2d82513e1797bb0972e0e70aa4baab87b7ec3c02"
+    },
+    "method-parity-02-failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/method-parity-02-failure.json",
+      "sha256": "6e3afd6b737b4ed9081cd15e877d1f2da495aa07b7ef06edea4afee7dc81bd16"
+    },
+    "method-parity-02-successor.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/method-parity-02-successor.json",
+      "sha256": "af239e866d3772616f76e75cb85a2f4d1b977e2c31bfc6b8ba6800ec42d0ddc6"
+    },
+    "method-parity-03-entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/method-parity-03-entry.json",
+      "sha256": "cc88b6f05cef3cd4c996e6368b4a96237c5dc5b2c1327418c46facf174cbbd04"
+    },
+    "method-parity-03-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/method-parity-03-result.json",
+      "sha256": "b85a7718a4ae3f4bb76813dfe1c3d09d0c9779624eb797968e755b2e4433b140"
+    },
+    "method-parity-03-successor.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/method-parity-03-successor.json",
+      "sha256": "e0b3ca1ca0b2efec18f36459360f032dec7c399a5a5f2d7d8199d3a3abdcce25"
+    },
+    "method-parity-entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/method-parity-entry.json",
+      "sha256": "7a2a2074a2c5ab28e05bf99ee50744f463b8678cce3a1af24995ee65f536a522"
+    },
+    "method-parity-failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/method-parity-failure.json",
+      "sha256": "e118c10d1754476cb0e9431305f1a971cabca242adbf3ba6dd9687484bf10141"
+    },
+    "parity-entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/parity-entry.json",
+      "sha256": "19510bf0038756c8cb15e1adc2669527a083b17070bd589c2c1c10debe30e7d7"
+    },
+    "parity-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/parity-result.json",
+      "sha256": "b605b4da8c6eed20fe159b0b40a45dc7dd0905beb5d191b827f6be0e8f177735"
+    },
+    "result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/result.json",
+      "sha256": "bd7cbc45cbd4f74eed6f007067b55ee4180f5c20d66cf691eaeed2979e0cf817"
+    },
+    "runtime-config.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/runtime-config.json",
+      "sha256": "07958b6dbbd773f807f5708500a62d9f33b74e378ba6f911c3f95427d3a9545e"
+    },
+    "runtime-entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/runtime-entry.json",
+      "sha256": "253c2fb21ef3f5b72e95f177f61a310a6da8d2b555c3c4e95519c7d7a6e1be33"
+    },
+    "source-qualification/REVIEW.md": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/source-qualification/REVIEW.md",
+      "sha256": "79984e0c5c0a74c95da912c34ffde7d131f048536bf5c8ff5dc2fdc3ac11c2dd"
+    },
+    "source-qualification/architecture-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/source-qualification/architecture-result.json",
+      "sha256": "5f5db4c654aff59e6a4879e0290453ea4c91078d199eb393cd21f0571fb348f7"
+    },
+    "source-qualification/entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/source-qualification/entry.json",
+      "sha256": "9e9d0469e634777f9999d32c6b0b97e91d37053c50b34fa79e076ee0a3798eb8"
+    },
+    "source-qualification/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/source-qualification/result.json",
+      "sha256": "c341099423bae99fa9c1470a2acba7dbc4f12b274bc05087b3c71783cfad5b20"
+    },
+    "startup-receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-unprofiled-qualification-01/startup-receipt.json",
+      "sha256": "2af16bcecdbff67781f7d1280243e52909c8772c29761714872a53db35a9202e"
+    }
+  },
+  "remaining_required": [
+    "Mode1 original matched warm/cold campaign and historical work-authority limitations",
+    "Canonical Python/Rust source integration and affected exact artifact qualification",
+    "Other native/prepared/shared/Numba/reset/cancel/fault/resource-soak owners",
+    "Q121-16.8 requirement/artifact/installed/docs/privacy/migration/handoff closure"
+  ],
+  "resources_at_publication": {
+    "free_bytes": 8521035776,
+    "free_inodes": 5921142,
+    "retained_bytes": 12840960,
+    "scratch_bytes": 0
+  },
+  "scalar_rows": 60,
+  "schema": "quantbt.q121167.mode1_unprofiled_worker_qualification.v1",
+  "scope_reduced": false,
+  "source_sha256": "fea1956d46fe668e43f59b41a080b67b3291c44e22f4aa660c7bbe7220400d38",
+  "source_tests": {
+    "actual_public_or_native_invocations_in_source_tests": 0,
+    "current_distinct_authored_nodes": 65,
+    "current_harness_nodes": 22,
+    "current_worker_helper_nodes": 43,
+    "independent_review": "FOUR_WORKER_P2_AND_ONE_OPTIMIZED_INTERPRETER_P2_FIXED_BEFORE_FINANCE"
+  },
+  "source_worker_cleanup": {
+    "actual_financial_executions": 0,
+    "actual_native_executions": 0,
+    "files_deleted": 783,
+    "final_free_bytes": 8543612928,
+    "final_free_inodes": 5922209,
+    "host_pids_checked": 148,
+    "links_deleted": 0,
+    "observed_free_delta_bytes": 5369856,
+    "original_pins_verified": 7977,
+    "process_local_hwm_bytes": 37756928,
+    "protected_files": 30620,
+    "retained_bytes": 753664,
+    "retained_limit_bytes": 16777216,
+    "scratch_remaining_bytes": 0,
+    "scratch_roots_deleted": 2,
+    "status": "PASS_EXACT_SYNTHETIC_HOST_CLEANUP_PROTECTED_EVIDENCE_UNCHANGED",
+    "wall_seconds": 7.073531202040613
+  },
+  "source_worktree_commit": "f2636b3",
+  "status": "PASS_SCOPED_ORIGINAL_OWNER_WORKER_INPUT_AND_FINANCIAL_METHOD_PARITY",
+  "timing_scope": "UNPROFILED_ORIGINAL_CALL_WITH_AUDIT_CUSTODY_NOT_MATCHED_LATENCY",
+  "whole_old_new_public_graph_hash_equality_not_claimed": true
+}

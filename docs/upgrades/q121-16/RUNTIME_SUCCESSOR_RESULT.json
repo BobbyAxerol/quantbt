@@ -1,0 +1,71 @@
+{
+  "schema": "quantbt.runtime_successor.closeout.v1",
+  "status": "FAIL_RETAINED_RUNTIME_NOT_ADMITTED",
+  "entry": {
+    "path": ".maturin/q121-16-8/attempt-001/runtime-successor-01/entry.json",
+    "sha256": "e6ee342edfb0471061b4e7205f4b8f207d38cdf2a7db624897719418a1762844"
+  },
+  "source_pins": 907,
+  "tests": {"collected": 63, "passed": 17, "failed": 1, "not_run": 45},
+  "failure": {
+    "node": "tests/tools/test_runtime_pexec.py::test_sealed_source_and_full_bounds_are_finite_without_production",
+    "kind": "CONSERVATIVE_SOURCE_BOUND_REJECT_NOT_ACTUAL_PACKET_OVERFLOW",
+    "header_upper_bytes": 299187,
+    "header_cap_bytes": 262144,
+    "header_excess_bytes": 37043,
+    "array_count_upper": 133,
+    "array_bytes_upper": 105298,
+    "expanded_npy_bytes_upper": 122322,
+    "archive_bytes_upper": 155174,
+    "encoded_bytes_upper": 454626,
+    "caps_changed": false,
+    "retry_performed": false
+  },
+  "installed_complete_output_bound": "HOLD_UNPROVEN_COMPLETE_OUTPUT_BOUND",
+  "architecture": "NOT_RUN_AFTER_FIRST_FAILURE",
+  "installation": "NOT_RUN",
+  "zero_account_handshake": "NOT_RUN",
+  "new_quantbt_native_imports": 0,
+  "new_native_accounts": 0,
+  "new_financial_invocations": 0,
+  "new_optimizer_proposals": 0,
+  "command_receipts": [
+    {
+      "path": ".maturin/q121-16-8/attempt-001/runtime-successor-01/commands/collect/receipt.json",
+      "sha256": "1a8da219dd6b41f332e3c29abce7e6da7074c4d1708a3d01de95bfb034fe8949",
+      "status": "PASS",
+      "seconds": 1.9098315660376102
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-001/runtime-successor-01/commands/pure/receipt.json",
+      "sha256": "901bd992f4abeb5bcb832af8f7197e98d86c60da0ff8f40c783e7d72855384a9",
+      "status": "FAIL_RETAINED",
+      "seconds": 2.1168447169475257
+    }
+  ],
+  "cleanup": {
+    "path": ".maturin/q121-16-8/attempt-001/runtime-successor-01/cleanup.json",
+    "sha256": "1dd39733df4a89411975c3a0f2150d19f21846ba6c394c8ca188a1fd78081538",
+    "status": "PASS_SCOPED_CLEANUP",
+    "host_pids_checked": 174,
+    "protected_files": 8,
+    "busy": [],
+    "removed_allocated_bytes": 16384,
+    "observed_free_delta_bytes": 20480,
+    "scratch_remaining_bytes": 0,
+    "seconds": 0.42255293496418744
+  },
+  "guarded_and_cleanup_seconds": 4.449229217949323,
+  "seal_seconds_allowance": 1,
+  "metadata_commit_seconds_allowance": 45,
+  "command_seconds_upper": 50.449230,
+  "peak_owned_rss_bytes": 114135040,
+  "core_native_artifacts_changed": false,
+  "production_changed": false,
+  "original_deadlines_reset": false,
+  "started_utc": "2026-11-13T16:01:40Z",
+  "deadline_utc": "2026-11-13T17:01:40Z",
+  "whole_guide_pass": false,
+  "goal_complete": false,
+  "ci_release_publication": "NOT_AUTHORIZED_NOT_RUN"
+}

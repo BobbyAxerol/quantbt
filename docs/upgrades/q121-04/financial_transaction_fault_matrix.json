@@ -1,0 +1,16 @@
+{
+  "schema": "quantbt.q12104.financial_fault_matrix.v1",
+  "authority": "FinancialAccountV1.preview_batch/commit",
+  "scope": "SIM_ACCOUNT_TRANSACTION, not VENUE_MATCHED_PACKAGE or SETTLEMENT_FINALITY",
+  "rows": [
+    {"stage":"AfterValidate","expected":"no staged or committed economic effect","test":"all_declared_precommit_faults_leave_no_reservation_fee_position_or_fill"},
+    {"stage":"AfterReserve","expected":"staged reservation/resource deltas discarded, no real escrow consumed","test":"all_declared_precommit_faults_leave_no_reservation_fee_position_or_fill"},
+    {"stage":"AfterRiskPreview","expected":"visited currency/credit check cannot publish proposed changes","test":"all_declared_precommit_faults_leave_no_reservation_fee_position_or_fill"},
+    {"stage":"AfterPostings","expected":"staged operation postings discarded","test":"all_declared_precommit_faults_leave_no_reservation_fee_position_or_fill"},
+    {"stage":"BeforeCommit / last operation rejects","expected":"all previously staged balance, claim, position, fee and capital deltas unchanged in authority","test":"last_operation_failure_discards_all_staged_debt_claim_position_and_flow_deltas"},
+    {"stage":"AfterCommit / RequiredOutput","expected":"actual fill/state and watermark retained, account poisoned, no retry/rollback","test":"postcommit_failures_preserve_exact_fill_watermark_and_poison_retry_in_each_retention"},
+    {"stage":"replay later input/valuation error","expected":"typed failure owns committed prefix and identifies failed/uncertain operation; FFI carries immutable partial buffers","test":"test_native_retention_owned_buffers_and_failure_prefix"}
+  ],
+  "unvisited_fault_stage": "explicit input error, not a successful injection certificate",
+  "future_integration": "Orders/tasks/liquidity/generated-event/RNG transactions are requalified when their domain phases connect to this financial owner; they are not fabricated in this account-only fixture."
+}

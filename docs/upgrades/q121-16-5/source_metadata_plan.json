@@ -1,0 +1,53 @@
+{
+  "schema": "quantbt.q121165.source_metadata_plan.v1",
+  "maximum_requests": 8,
+  "maximum_body_bytes": 2097152,
+  "maximum_per_body_bytes": 524288,
+  "total_seconds": 300,
+  "request_timeout_seconds": 25,
+  "objects": [
+    {
+      "id": "official-history-script",
+      "url": "https://www.okx.com/cdn/assets/okfe/broker-center/assets/brokerHistory-DF7doxYI.js",
+      "maximum_bytes": 262144,
+      "provenance": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-history.body",
+      "required_literal": "https://www.okx.com/cdn/assets/okfe/broker-center/assets/brokerHistory-DF7doxYI.js"
+    },
+    {
+      "id": "sdk-project-metadata",
+      "url": "https://pypi.org/pypi/python-okx/json",
+      "maximum_bytes": 262144,
+      "provenance": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-catalog-doc.body",
+      "required_literal": "https://pypi.org/project/python-okx/"
+    },
+    {
+      "id": "sdk-public-source",
+      "url": "https://raw.githubusercontent.com/okxapi/python-okx/master/okx/PublicData.py",
+      "maximum_bytes": 262144,
+      "requires_complete": "sdk-project-metadata",
+      "required_literal": "https://github.com/okxapi/python-okx"
+    },
+    {
+      "id": "sdk-route-constants",
+      "url": "https://raw.githubusercontent.com/okxapi/python-okx/master/okx/consts.py",
+      "maximum_bytes": 262144,
+      "requires_complete": "sdk-project-metadata",
+      "required_literal": "https://github.com/okxapi/python-okx"
+    }
+  ],
+  "derived_catalog_slots": {
+    "maximum_objects": 4,
+    "maximum_bytes_each": 262144,
+    "host": "www.okx.com",
+    "path": "/api/v5/public/market-data-history",
+    "instrument": "ETH-USDT",
+    "dates_utc": ["2026-11-04", "2026-11-05", "2026-11-06"],
+    "require_complete_primary_schema": true,
+    "seal_exact_urls_before_fetch": true,
+    "unknown_parameter_or_enum": "DO_NOT_REQUEST"
+  },
+  "archives": 0,
+  "credentials": false,
+  "redirects": 0,
+  "retries": 0
+}

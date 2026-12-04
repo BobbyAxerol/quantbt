@@ -10,7 +10,8 @@ from quantbt.optimization.meta_selection.common import MetaRecordError
 from quantbt.optimization.meta_selection.config import MetaHistoryContext
 from quantbt.optimization.meta_selection.history import MetaHistory
 from quantbt.backends.reactive_wfo_support import ReactiveWfoRuntimeConfigV1
-from tests.test_phase76_reactive_wfo import _bars, _endpoint, _config, _ReactiveFactory
+from tests.meta_selection.reactive_reset_fixture import reactive_reset_endpoint
+from tests.test_phase76_reactive_wfo import _bars, _config, _ReactiveFactory
 
 
 def execute(mode=None, *, data=None, history=None, settings=None, runtime_config=None):
@@ -20,7 +21,7 @@ def execute(mode=None, *, data=None, history=None, settings=None, runtime_config
         calendar_contract="exact_v2", strategy_lifecycle_policy="isolated_v1",
         meta_selection=dict(mode=mode, native_batch_policy="reference", min_matured_origins=1,
                             label_observer=True, **(settings or {})) if mode else None)
-    runtime = _endpoint(data).prepare_reactive_walk_forward(data=data, strategy_factory=_ReactiveFactory(),
+    runtime = reactive_reset_endpoint(data).prepare_reactive_walk_forward(data=data, strategy_factory=_ReactiveFactory(),
         walkforward_config=cfg, symbols=["BTC"], runtime_config=runtime_config)
     context = MetaHistoryContext(history or MetaHistory(), "w3-local-test", "BTC-linear", "1D", "w3-test")
     result = runtime.backtest(param_ranges={"direction": [-1., 1.]},
@@ -82,7 +83,7 @@ def test_w3_unsupported_preflight(change):
     else:
         runtime = replace(runtime, optimizer_schedule="throughput_batch_v1")
     with pytest.raises((ValueError, NotImplementedError), match="META_"):
-        _endpoint(data).prepare_reactive_walk_forward(data=data, strategy_factory=_ReactiveFactory(),
+        reactive_reset_endpoint(data).prepare_reactive_walk_forward(data=data, strategy_factory=_ReactiveFactory(),
             walkforward_config=cfg, runtime_config=runtime, symbols=["BTC"])
 
 
@@ -91,7 +92,7 @@ def test_w3_missing_history_does_not_execute_strategy():
     cfg = replace(_config(mode="mode_4_is_only_robust"), optimization_schedule="per_fold_causal",
         scoring_backend="endpoint", calendar_contract="exact_v2", strategy_lifecycle_policy="isolated_v1",
         optuna_trials=8, meta_selection=dict(mode="active", native_batch_policy="reference"))
-    runtime = _endpoint(data).prepare_reactive_walk_forward(data=data, strategy_factory=_ReactiveFactory(),
+    runtime = reactive_reset_endpoint(data).prepare_reactive_walk_forward(data=data, strategy_factory=_ReactiveFactory(),
                                                           walkforward_config=cfg, symbols=["BTC"])
     with pytest.raises(MetaRecordError, match="HISTORY_INCOMPATIBLE"):
         runtime.backtest(param_ranges={"direction": [-1., 1.]})
@@ -140,7 +141,7 @@ def test_original_scalar_score_and_witness_share_full_tape_native_pass():
     from types import SimpleNamespace
 
     data = _bars()
-    endpoint = _endpoint(data)
+    endpoint = reactive_reset_endpoint(data)
     runner = endpoint.prepare_native_event_strategy(data=data, symbols=["BTC"])
     task = SimpleNamespace(fold_id=0, start_bar=0, end_bar=len(data))
     try:

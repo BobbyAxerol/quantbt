@@ -1,0 +1,151 @@
+{
+  "artifacts": {
+    "breach_and_terminal_traces/native_recovery.json": {
+      "path": "docs/upgrades/oma/oma-10-evidence/breach_and_terminal_traces/native_recovery.json",
+      "sha256": "e4b2d255a49e698fd7da8dd60e00efb25f0526945e2cc2173380d9924e538072"
+    },
+    "liquidation_state_table.md": {
+      "path": "docs/upgrades/oma/oma-10-evidence/liquidation_state_table.md",
+      "sha256": "a2805d2b64926830b84fc69aaeb6a54294f4a7494a9cb340458ddae8c07c7b06"
+    },
+    "risk_action_limitations.json": {
+      "path": "docs/upgrades/oma/oma-10-evidence/risk_action_limitations.json",
+      "sha256": "7862739035fa7a061a79fc7b031e48f99c54583d3e4a05c4870498c67fa70f26"
+    },
+    "risk_action_profiles.md": {
+      "path": "docs/upgrades/oma/oma-10-evidence/risk_action_profiles.md",
+      "sha256": "8d8b3646d61ec5af6eb84247ee4b8c79f98690334efd31ab6cbb88ac0c667234"
+    }
+  },
+  "certificates": {
+    "admission.json": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/admission.json",
+      "sha256": "11b241b438c751e6afade1056c0a18ad3e7a217a9925f60ba8514cbfdfcab0b7"
+    },
+    "cleanup.json": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/cleanup.json",
+      "sha256": "50a1c1ad9d981b8765f362b4df67c07caa0d930cfb6f459b874cc7f9266e1fc2"
+    },
+    "journal.jsonl": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/journal.jsonl",
+      "sha256": "91a63f5cbf307262c51182dc16634e5c15b04903eee0584ec177a5d1ef6bd98d"
+    },
+    "parity.json": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/parity.json",
+      "sha256": "2f8b82c65593bd9b0700841c51bea58a40cd003957d8ec43007da1db0715bc2e"
+    },
+    "trace-admission.json": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/trace-admission.json",
+      "sha256": "b0fe860395ec2d37b760fb07c1e618ef740e3a66a46062b1635e3aa77e2cf57f"
+    },
+    "trace-journal.jsonl": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/trace-journal.jsonl",
+      "sha256": "d6c0280a992b04d24c2c3aaa9d14e5ba92174d8739bd3c478ea5b6af56eecd41"
+    },
+    "trace-parity.json": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/trace-parity.json",
+      "sha256": "628d3a61fb3f71019af5da290599e106d2ab4da05188a0e536bcc4687b52189e"
+    }
+  },
+  "core_authority": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-17/producer/core-artifacts.json",
+    "sha256": "d04115689103e43260d0fd3494b29e7f4154c5a3bd4ae45786ca767492165499"
+  },
+  "documentary_head_at_run": "c8f94a21addc185dcc1c68b555156ba5bc262b1c",
+  "exact_roster": {
+    "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/nodes.json",
+    "sha256": "3eea451d66d0b2022614436596f12fd0a0867cf9f902585cf551d64eb05d3693"
+  },
+  "native": {
+    "elf_sha256": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+  },
+  "native_source_commit": "7067b50e2438c6acce60f44189ed6e9fee83076c",
+  "next_independent_scope": "OMA-11 public SDK, retained fixed-fact valuation, native result and archive readers, and bounded synthetic default WFO.",
+  "parallel_review": {
+    "active_producer_pin_changed": false,
+    "integration_retest": "Native action wire, imported facts, stream transport, reader scope and plan anchors.",
+    "q121": "abcb43c313f86bd7d692a79f28e33c0c89573784",
+    "ri": "0aea6d2784c9ad5933a3794e924789516e8734f3",
+    "shared_q121_paths": 23
+  },
+  "phase": "OMA-10",
+  "phase_claim_closed": false,
+  "predecessor": {
+    "elf_sha256": "3c168f2975c5daf9a7fc8719d9bb4c35ef05030d27a0aea9430c68746badb4c8",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-13/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "a1d8af7e298110d433eb6a5b6897729c190884f97aebab6910f9229c40b2e837"
+  },
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "remaining_authority": {
+    "path": "docs/upgrades/oma/oma-10-evidence/risk_action_limitations.json",
+    "sha256": "7862739035fa7a061a79fc7b031e48f99c54583d3e4a05c4870498c67fa70f26"
+  },
+  "resources": {
+    "observed_free_bytes_delta": 239063040,
+    "observed_free_inodes_delta": 6597,
+    "peak_sampled_rss_bytes": 329220096,
+    "peak_sampled_scratch_bytes": 239058944,
+    "protected_files": 1472,
+    "scratch_paths_removed": true
+  },
+  "roles": {
+    "direct": {
+      "checked_modules": 485,
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/direct.xml",
+        "sha256": "f59e52c9ac5ecb30ed6cd1070cfeb50b77e3b7ce5989288c8250508b2df88677"
+      },
+      "origin_receipt": {
+        "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/direct-origins.json",
+        "sha256": "c309fe2103bb960e747b6a2f4c08c62e3f36d8d9f729ef86bebb137f9e48b3e6"
+      },
+      "predecessor": {
+        "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/direct-predecessor.xml",
+        "sha256": "c59fcae5170a8c81c6f8f4930bb3cbd147906e6a12bdf9a00f3247b94b400ae2"
+      },
+      "test_count": 1383
+    },
+    "rebuilt": {
+      "checked_modules": 485,
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/rebuilt.xml",
+        "sha256": "7d172f3dae31ada62b87faae280789ae9c4d5360c4d4761ff85c35f29db759a5"
+      },
+      "origin_receipt": {
+        "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/rebuilt-origins.json",
+        "sha256": "13ce41601c9495b7528f2ec60fcec5a0ccd34de8c325b88fa41183a0d77dccf0"
+      },
+      "predecessor": {
+        "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/rebuilt-predecessor.xml",
+        "sha256": "439c5b8915ce4d1062ee102fd6e3920d7d85364dce99e3cd92bdd0a260476f55"
+      },
+      "test_count": 1383
+    },
+    "source": {
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-6/source.xml",
+        "sha256": "5248fdc6ae22a7f20534204047faed3ece0c40474a6b7e4928fc2ed587c7ad8f"
+      },
+      "test_count": 1383
+    }
+  },
+  "schema": "quantbt.oma.phase10.local_handoff.v1",
+  "status": "LOCAL_HANDOFF_READY_EXACT_CHANNEL_GATES_OPEN",
+  "supporting_source_receipts": [
+    {
+      "path": "docs/upgrades/oma/oma-10-maintenance-actual-slice-source.json",
+      "sha256": "bf273878298a6338ef341f45154dc672a997c0e3efb09a8d53e1ab844147d74a"
+    },
+    {
+      "path": "docs/upgrades/oma/oma-10-cancel-haircut-debt-source.json",
+      "sha256": "950c38c018ad46aa672a631812f244731f30f90350e907ee0169b91f8d80b165"
+    }
+  ],
+  "unchanged_core_source": "08bb60e4d896c909df9ce4a0f223e64b7100ba0f",
+  "verified_test_source": {
+    "tests/q12116/test_oma_risk_actions.py": "2007063575de694c369ac205a471520ce4ad735fbb398c447cb60760112e6dfd",
+    "tests/q12116/test_oma_risk_recovery.py": "43a883d69c5e1ee62799ba5c6ad072a36b317ad937c3416e9b5b806bd4d8e7de"
+  }
+}

@@ -32,8 +32,11 @@ def test_m509_current_plan_status_and_historical_receipts_are_distinct():
     assert "COMPLETE_LOCAL_DOSSIER_GOVERNANCE" in phase
     assert "DEFER_CALIBRATION" in phase and "zero" in phase
     assert "M509.01..06" in phase and "M5T-081..090" in phase
-    top = text.split('## Current Mode 5 Diagnostics-First Upgrade -', 1)[1].split('\n## ', 1)[0]
-    assert "M4-ML-09" in top and "M5-11.7" in top
+    _, heading, remainder = text.partition("## Previous Mode 5 Diagnostics-First Upgrade - Historical Checkpoints")
+    assert heading
+    checkpoints = remainder.split("\n## ", 1)[0]
+    assert "[M4-ML-09](#m4-ml-09-closeout)" in checkpoints
+    assert "[M5-11.7](#mode5-m5-11-7)" in checkpoints
     next_phase = text.split('### Phase M5-10 -', 1)[1].split('### Phase M5-11 -', 1)[0]
     assert "COMPLETE_LOCAL_PUBLIC_OPT_IN" in next_phase
     package_phase = text.split('### Phase M5-12 -', 1)[1].split('\n### ', 1)[0]

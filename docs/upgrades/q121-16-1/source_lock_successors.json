@@ -1,0 +1,293 @@
+{
+  "current_execution_status": "NOT_RUN",
+  "historical_inventory": {
+    "path": ".maturin/q121-16/attempt-001/historical-source-locks-v2.json",
+    "sha256": "5144dbbf4e0743c199caafb95c81700607558b94a23e1755bd2f380a930c8051"
+  },
+  "historical_status": "HISTORICAL_NOT_PASS_UNCHANGED",
+  "rows": [
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/apf_q12113/test_current_source.py::test_financial_and_scientific_source_matches_reviewed_q121_successor",
+      "historical_node": "tests/apf_q12113/test_current_source.py::test_raw_financial_sources_and_legacy_scientific_contracts_are_unchanged",
+      "historical_receipt": ".maturin/q121-15/attempt-001/reporting-regression-current/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/apf_q12114/test_source_contract.py::test_financial_and_wfo_authorities_match_reviewed_q121_successor",
+      "historical_node": "tests/apf_q12114/test_source_contract.py::test_financial_and_wfo_authorities_are_unchanged_from_q12113_exit",
+      "historical_receipt": ".maturin/q121-15/attempt-001/historical-phase14-byte-lock/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/diagnostics/test_completed_research_reporting.py::test_current_endpoint_and_result_accessors_match_reviewed_q121_source",
+      "historical_node": "tests/diagnostics/test_completed_research_reporting.py::test_existing_endpoint_and_result_code_ast_is_unchanged_except_new_accessors",
+      "historical_receipt": ".maturin/q121-15/attempt-001/diagnostics-regression-plain-v1/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[pyproject.toml]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[pyproject.toml]",
+      "historical_receipt": ".maturin/q121-16/attempt-001/reporting.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[rust/Cargo.lock]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[rust/Cargo.lock]",
+      "historical_receipt": ".maturin/q121-16/attempt-001/reporting.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[rust/crates/quantbt-domain/src/generated_product_contracts.rs]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[rust/crates/quantbt-domain/src/generated_product_contracts.rs]",
+      "historical_receipt": ".maturin/q121-16/attempt-001/reporting.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[rust/crates/quantbt-domain/src/lib.rs]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[rust/crates/quantbt-domain/src/lib.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[rust/crates/quantbt-domain/src/numeric.rs]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[rust/crates/quantbt-domain/src/numeric.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[rust/crates/quantbt-engine/src/account/mod.rs]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[rust/crates/quantbt-engine/src/account/mod.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[rust/crates/quantbt-engine/src/orders/mod.rs]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[rust/crates/quantbt-engine/src/orders/mod.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[rust/crates/quantbt-engine/src/session.rs]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[rust/crates/quantbt-engine/src/session.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[rust/native_event/Cargo.toml]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[rust/native_event/Cargo.toml]",
+      "historical_receipt": ".maturin/q121-16/attempt-001/reporting.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[rust/native_event/pyproject.toml]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[rust/native_event/pyproject.toml]",
+      "historical_receipt": ".maturin/q121-16/attempt-001/reporting.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[rust/native_event/src/lib.rs]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[rust/native_event/src/lib.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[rust/native_event/src/reactive_numeric.rs]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[rust/native_event/src/reactive_numeric.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/__init__.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/__init__.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/backends/_native_event_rust.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/backends/_native_event_rust.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/backends/native_event.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/backends/native_event.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/backends/native_portfolio_package.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/backends/native_portfolio_package.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/backends/native_vectorized.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/backends/native_vectorized.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/backtester.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/backtester.py]",
+      "historical_receipt": ".maturin/q121-15/attempt-001/metrics-regression-current/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/core/event.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/event.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/core/generated_product_contracts.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/generated_product_contracts.py]",
+      "historical_receipt": ".maturin/q121-16/attempt-001/reporting.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/core/instrument_registry_v2.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/instrument_registry_v2.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/core/market_calendar_v2.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/market_calendar_v2.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/core/prepared_execution_v2.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/prepared_execution_v2.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/core/preprocessor.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/preprocessor.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/core/reactive.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/reactive.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/core/results.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/results.py]",
+      "historical_receipt": ".maturin/q121-15/attempt-001/metrics-regression-current/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/core/types.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/types.py]",
+      "historical_receipt": ".maturin/q121-15/attempt-001/metrics-regression-current/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/endpoint.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/endpoint.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/engines.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/engines.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/portfolio.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/portfolio.py]",
+      "historical_receipt": ".maturin/q121-15/attempt-001/metrics-regression-current/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/preparation/native_event.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/preparation/native_event.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/viz/__init__.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/viz/__init__.py]",
+      "historical_receipt": ".maturin/q121-15/attempt-001/metrics-regression-current/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/viz/plots.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/viz/plots.py]",
+      "historical_receipt": ".maturin/q121-15/attempt-001/metrics-regression-current/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_boundaries.py::test_t01_t08_current_source_matches_reviewed_q121_profile[src/quantbt/wfo_execution.py]",
+      "historical_node": "tests/metrics/test_boundaries.py::test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/wfo_execution.py]",
+      "historical_receipt": ".maturin/q121-15/attempt-001/metrics-regression-current/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_reporting_conformance.py::test_met02_t08_t10_protected_sources_privacy_no_hot_consumer_or_oracle_import",
+      "historical_node": "tests/metrics/test_reporting_conformance.py::test_met02_t08_t10_protected_sources_privacy_no_hot_consumer_or_oracle_import",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_source_amendments.py::test_current_source_matches_reviewed_q121_successor[rust/crates/quantbt-engine/src/output/mod.rs]",
+      "historical_node": "tests/metrics/test_source_amendments.py::test_current_source_is_exact_final_reviewed_blob[rust/crates/quantbt-engine/src/output/mod.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_source_amendments.py::test_current_source_matches_reviewed_q121_successor[rust/crates/quantbt-engine/src/output/static_tape.rs]",
+      "historical_node": "tests/metrics/test_source_amendments.py::test_current_source_is_exact_final_reviewed_blob[rust/crates/quantbt-engine/src/output/static_tape.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_source_amendments.py::test_current_source_matches_reviewed_q121_successor[rust/crates/quantbt-engine/src/session.rs]",
+      "historical_node": "tests/metrics/test_source_amendments.py::test_current_source_is_exact_final_reviewed_blob[rust/crates/quantbt-engine/src/session.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_source_amendments.py::test_current_source_matches_reviewed_q121_successor[rust/crates/quantbt-execution/src/lib.rs]",
+      "historical_node": "tests/metrics/test_source_amendments.py::test_current_source_is_exact_final_reviewed_blob[rust/crates/quantbt-execution/src/lib.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_source_amendments.py::test_current_source_matches_reviewed_q121_successor[rust/crates/quantbt-execution/src/target.rs]",
+      "historical_node": "tests/metrics/test_source_amendments.py::test_current_source_is_exact_final_reviewed_blob[rust/crates/quantbt-execution/src/target.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_source_amendments.py::test_current_source_matches_reviewed_q121_successor[rust/native_event/src/lib.rs]",
+      "historical_node": "tests/metrics/test_source_amendments.py::test_current_source_is_exact_final_reviewed_blob[rust/native_event/src/lib.rs]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_source_amendments.py::test_current_source_matches_reviewed_q121_successor[src/quantbt/backends/_native_event_rust.py]",
+      "historical_node": "tests/metrics/test_source_amendments.py::test_current_source_is_exact_final_reviewed_blob[src/quantbt/backends/_native_event_rust.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_source_amendments.py::test_current_source_matches_reviewed_q121_successor[src/quantbt/backends/native_event.py]",
+      "historical_node": "tests/metrics/test_source_amendments.py::test_current_source_is_exact_final_reviewed_blob[src/quantbt/backends/native_event.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    },
+    {
+      "claim": "Exact approved current source and applicable semantic/privacy checks; not historical financial invariance.",
+      "current_node": "tests/metrics/test_source_amendments.py::test_current_source_matches_reviewed_q121_successor[src/quantbt/optimization/wfo_study.py]",
+      "historical_node": "tests/metrics/test_source_amendments.py::test_current_source_is_exact_final_reviewed_blob[src/quantbt/optimization/wfo_study.py]",
+      "historical_receipt": ".maturin/q121-13/attempt-001/boundary-rights-regression-v3/junit.xml"
+    }
+  ],
+  "schema": "quantbt.q121161.source_lock_successors.v1"
+}

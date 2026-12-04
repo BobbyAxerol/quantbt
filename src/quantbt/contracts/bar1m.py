@@ -1,0 +1,213 @@
+"""Inputs for an explicitly requested modeled minute close."""
+
+from dataclasses import dataclass
+from typing import Literal
+
+from ._shared import require_identifier
+from .bundle import QualifiedMiniBundle, _instant
+from .data import DataIntervalV1, _check, _decimal, _integer
+from .point_risk import PointRiskMarketInputsV1
+from ..core.carry import CarryEvent
+from ..core.order_execution import OrderExecutionOpportunity
+from ..core.order_maintenance import MAX_BAR1M_MAINTENANCE_CHECKS, validate_maintenance_check
+
+
+MODELED_BAR_PATH_LIFECYCLE_POLICY = "native_limit_lifecycle_v1"
+MAX_BAR1M_EXTERNAL_ID = (1 << 56) - 1
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Bar1MExecutableQuoteV1:
+    """One declared synthetic execution quote on the native order grid."""
+
+    event: OrderExecutionOpportunity
+    known_at: int
+    source_record_id: str
+
+    def __post_init__(self):
+        event = self.event
+        _check(type(event) is OrderExecutionOpportunity, "BAR1M_RISK_QUOTE", "event",
+               "expected an exact native order opportunity")
+        event.__post_init__()
+        require_identifier(self.source_record_id, "source_record_id")
+        _check(type(self.known_at) is int and event.economic_at <= self.known_at <= event.available_at,
+               "BAR1M_RISK_QUOTE_CLOCK", "known_at", "native known time must lie between economic time and availability")
+        _check(0 < event.event_id <= MAX_BAR1M_EXTERNAL_ID and 0 < event.source_id <= MAX_BAR1M_EXTERNAL_ID
+               and event.role == "taker" and event.microstep == 0,
+               "BAR1M_RISK_QUOTE", "event", "expected a taker quote with external identity at the source frontier")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Bar1MFundingInputsV1:
+    """One authored funding entitlement and payment on the native carry tape."""
+
+    entitlement: CarryEvent
+    payment: CarryEvent
+
+    def __post_init__(self):
+        entitlement, payment = self.entitlement, self.payment
+        for name, event, kind in (("entitlement", entitlement, "funding_entitlement"),
+                                  ("payment", payment, "funding_payment")):
+            _check(type(event) is CarryEvent and event.kind == kind
+                   and type(event.payload) is tuple and all(type(value) is int for value in event.payload)
+                   and type(event.causes) is tuple and type(event.fees) is tuple and not event.fees
+                   and type(event.microstep) is int and event.microstep == 0
+                   and type(event.revision) is int and event.revision == 0 and event.law == "per_period",
+                   "BAR1M_FUNDING_SOURCE", name, "expected an exact uncorrected native funding event")
+            _check(all(type(value) is int and 0 < value <= MAX_BAR1M_EXTERNAL_ID
+                       for value in (event.event_id, event.source_id))
+                   and type(event.source_sequence) is int and 0 <= event.source_sequence < (1 << 63),
+                   "BAR1M_FUNDING_SOURCE", name, "funding source and event IDs are required")
+            _check(all(type(value) is int and -(1 << 63) <= value < (1 << 63)
+                       for value in (event.economic_at, event.available_at, event.received_at))
+                   and event.economic_at <= event.available_at <= event.received_at,
+                   "BAR1M_FUNDING_CLOCK", name, "expected explicit source economic, availability and receipt clocks")
+        _check(len(entitlement.payload) == 3 and entitlement.causes == () and entitlement.rate == "0"
+               and type(entitlement.reference) is str and _decimal(entitlement.reference, "entitlement.reference") > 0
+               and payment.payload == payment.causes == (entitlement.event_id,)
+               and payment.event_id != entitlement.event_id and payment.reference == "0" and type(payment.rate) is str,
+               "BAR1M_FUNDING_SOURCE", "funding", "payment must bind one specific entitlement and rate")
+        _decimal(payment.rate, "payment.rate")
+        _check(entitlement.economic_at == entitlement.available_at < payment.economic_at,
+               "BAR1M_FUNDING_CLOCK", "funding", "funding entitlement must precede the payment")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Bar1MActiveMaintenanceInputsV1:
+    """Bind maintenance mandates to independent qualified mark, FX and depth.
+
+    An empty executable quote tuple explicitly declares zero covered depth.
+    The modeled trade path has its own liquidity and does not fund maintenance.
+    Additional mandates use disjoint identities at strictly later frontiers.
+    """
+
+    point_risk: PointRiskMarketInputsV1
+    maintenance: CarryEvent
+    executable_quotes: tuple[Bar1MExecutableQuoteV1, ...]
+    additional_checks: tuple[CarryEvent, ...] = ()
+    funding: Bar1MFundingInputsV1 | None = None
+    additional_funding: tuple[Bar1MFundingInputsV1, ...] = ()
+
+    @property
+    def checks(self) -> tuple[CarryEvent, ...]:
+        return (self.maintenance, *getattr(self, "additional_checks", ()))
+
+    @property
+    def funding_pairs(self) -> tuple[Bar1MFundingInputsV1, ...]:
+        funding = getattr(self, "funding", None)
+        return () if funding is None else (funding, *getattr(self, "additional_funding", ()))
+
+    def __post_init__(self):
+        _check(type(self.point_risk) is PointRiskMarketInputsV1, "BAR1M_RISK_SCOPE", "point_risk",
+               "expected qualified point mark and scope-appropriate FX inputs")
+        self.point_risk.__post_init__()
+        additional = getattr(self, "additional_checks", ())
+        _check(type(additional) is tuple and len(additional) < MAX_BAR1M_MAINTENANCE_CHECKS,
+               "BAR1M_RISK_MANDATE", "additional_checks", "expected a bounded tuple of additional mandates")
+        checks = self.checks
+        for check in checks:
+            validate_maintenance_check(check)
+        _check(all(left.available_at < right.available_at for left, right in zip(checks, checks[1:])),
+               "BAR1M_RISK_MANDATE", "additional_checks", "mandate clocks must be strictly increasing")
+        _check(type(self.executable_quotes) is tuple and len(self.executable_quotes) <= len(checks)
+               and all(type(quote) is Bar1MExecutableQuoteV1 for quote in self.executable_quotes),
+               "BAR1M_RISK_QUOTE", "executable_quotes", "declare at most one modeled quote per mandate")
+        for quote in self.executable_quotes:
+            quote.__post_init__()
+        additional_funding = getattr(self, "additional_funding", ())
+        _check(type(additional_funding) is tuple and (not additional_funding or self.funding is not None),
+               "BAR1M_FUNDING_SOURCE", "additional_funding", "append authored pairs after the initial funding pair")
+        for pair in self.funding_pairs:
+            _check(type(pair) is Bar1MFundingInputsV1, "BAR1M_FUNDING_SOURCE", "funding",
+                   "expected authored funding pairs")
+            pair.__post_init__()
+        _check(all(left.payment.available_at < right.entitlement.available_at
+                   for left, right in zip(self.funding_pairs, self.funding_pairs[1:])),
+               "BAR1M_FUNDING_CLOCK", "funding", "funding pairs must be in chronological order")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Bar1MCloseInputsV1:
+    """Keep supplied parent information separate from minute execution data.
+
+    The clock origin maps UTC nanoseconds to the existing financial request's
+    clocks by subtraction. Receipt assumptions are explicit for synthetic data.
+    The default profile uses one cash-spot instrument and one parent close.
+    The default uses the next trade minute. An explicit execution interval
+    declares consecutive trade minutes beginning at the parent close.
+    An explicit modeled path selects the private order of OHLC price touches.
+    An explicit arrival policy binds in-minute orders to the eligible suffix
+    of that path. The three segment durations describe the simulation model.
+    The optional lifecycle policy admits ordinary GTC amend and cancel on
+    that suffix. Active maintenance explicitly selects the isolated linear
+    profile. Account, latency and size limits stay in their native owners.
+    """
+
+    parent_source: QualifiedMiniBundle
+    parent_minutes: QualifiedMiniBundle
+    execution_minutes: QualifiedMiniBundle
+    parent_interval: DataIntervalV1
+    instrument_id: str
+    base_asset_id: str
+    quote_asset_id: str
+    clock_origin_ns: int
+    participation_ppm: int
+    market_receipt_delay_ns: int
+    parent_receipt_ns: int | None = None
+    execution_interval: DataIntervalV1 | None = None
+    modeled_path: Literal["OHLC", "OLHC"] | None = None
+    modeled_arrival_policy: Literal["equal_thirds_v1"] | None = None
+    modeled_lifecycle_policy: Literal["native_limit_lifecycle_v1"] | None = None
+    active_maintenance: Bar1MActiveMaintenanceInputsV1 | None = None
+    cross_margin_pool_id: int | None = None
+
+    def __post_init__(self):
+        for name in ("parent_source", "parent_minutes", "execution_minutes"):
+            _check(type(getattr(self, name)) is QualifiedMiniBundle, "INVALID_SCHEMA", name,
+                   "expected an exact byte-owned qualified mini bundle")
+        _check(type(self.parent_interval) is DataIntervalV1, "INVALID_SCHEMA", "parent_interval",
+               "expected an explicit UTC parent interval")
+        if self.execution_interval is not None:
+            _check(type(self.execution_interval) is DataIntervalV1, "INVALID_SCHEMA", "execution_interval",
+                   "expected an explicit UTC execution interval")
+            _check(self.execution_interval.start_ns == self.parent_interval.end_ns,
+                   "BAR1M_EXECUTION_INTERVAL", "execution_interval", "must begin at the UTC parent close")
+        if self.modeled_path is not None:
+            _check(type(self.modeled_path) is str and self.modeled_path in ("OHLC", "OLHC"),
+                   "BAR1M_MODELED_PATH", "modeled_path", "select an explicit OHLC or OLHC path")
+        arrival_policy = getattr(self, "modeled_arrival_policy", None)
+        if arrival_policy is not None:
+            _check(type(arrival_policy) is str and arrival_policy == "equal_thirds_v1"
+                   and self.modeled_path is not None, "BAR1M_MODELED_ARRIVAL_POLICY",
+                   "modeled_arrival_policy", "equal_thirds_v1 requires an explicit modeled path")
+        lifecycle_policy = getattr(self, "modeled_lifecycle_policy", None)
+        if lifecycle_policy is not None:
+            _check(type(lifecycle_policy) is str and lifecycle_policy == MODELED_BAR_PATH_LIFECYCLE_POLICY
+                   and arrival_policy == "equal_thirds_v1" and self.modeled_path in ("OHLC", "OLHC"),
+                   "BAR1M_MODELED_LIFECYCLE_POLICY", "modeled_lifecycle_policy",
+                   "native_limit_lifecycle_v1 requires equal_thirds_v1 and an explicit OHLC or OLHC path")
+        active = getattr(self, "active_maintenance", None)
+        if active is not None:
+            _check(type(active) is Bar1MActiveMaintenanceInputsV1 and lifecycle_policy is not None
+                   and self.execution_interval is not None, "BAR1M_RISK_SCOPE", "active_maintenance",
+                   "active maintenance requires the declared path lifecycle and finite execution interval")
+            active.__post_init__()
+        pool = getattr(self, "cross_margin_pool_id", None)
+        if pool is not None:
+            _integer(pool, "cross_margin_pool_id", maximum=(1 << 64) - 1)
+            _check(active is not None, "BAR1M_CROSS_MARGIN_SCOPE", "cross_margin_pool_id",
+                   "a shared gross pool requires the active native maintenance profile")
+        for name in ("instrument_id", "base_asset_id", "quote_asset_id"):
+            require_identifier(getattr(self, name), name)
+        _check(self.base_asset_id != self.quote_asset_id, "MARKET_ASSET_MISMATCH", "quote_asset_id",
+               "execution requires distinct base and quote assets")
+        _instant(self.clock_origin_ns, "clock_origin_ns")
+        _check(self.clock_origin_ns <= self.parent_interval.start_ns, "INVALID_TIMESTAMP", "clock_origin_ns",
+               "clock origin must be at or before the parent opening")
+        _integer(self.participation_ppm, "participation_ppm", maximum=1_000_000)
+        _integer(self.market_receipt_delay_ns, "market_receipt_delay_ns", maximum=(1 << 63) - 1)
+        if self.parent_receipt_ns is not None:
+            _instant(self.parent_receipt_ns, "parent_receipt_ns")
+
+
+__all__ = ["Bar1MCloseInputsV1", "Bar1MActiveMaintenanceInputsV1", "Bar1MExecutableQuoteV1", "Bar1MFundingInputsV1"]

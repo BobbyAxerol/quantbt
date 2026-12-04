@@ -1,0 +1,30 @@
+{
+  "findings": [
+    {
+      "correction": "join six command receipts, producer/runtime/artifact identities and case roster",
+      "id": "P1-capture-admission",
+      "status": "CLOSED"
+    },
+    {
+      "correction": "actual exported bounded helper, no generic arbitrage edge",
+      "id": "P2-bounded-package-route",
+      "status": "CLOSED"
+    },
+    {
+      "correction": "release/certification/tuple/WP rosters and no-demotion guards",
+      "id": "P2-frozen-scope",
+      "status": "CLOSED"
+    }
+  ],
+  "original_failures_preserved": true,
+  "retained_receipts": {
+    "data-visual-review.md": "1f724249b76b1b5c6fcc8dc70c2802bd9b77a03ad30585f749b03cc97ed6123c",
+    "independent-review.md": "9277ac8381930c9510cb919402d4b0e166ae741ad67ca8c6ef3af0e88bff732e",
+    "review-counterexamples-before-fix.json": "76aafb948e5ab41b6df3cf4e973ba244b10e3ea9ed574fc544a218f179699e6b",
+    "review-followup.md": "3a2c5760259d29668b56b15922e39a3286fdca0942302c16aca7d90e24aa3b99",
+    "source-review.md": "4cbf3a6700176c32c140bceeb9f4e9c5cb9440a42ae7bddedff56e9140712614"
+  },
+  "schema": "quantbt.q121.review_summary.v1",
+  "scope": "read-only source/provenance review; reviewer did not run finance/tests",
+  "status": "THREE_IN_SCOPE_TOOLING_FINDINGS_CLOSED"
+}

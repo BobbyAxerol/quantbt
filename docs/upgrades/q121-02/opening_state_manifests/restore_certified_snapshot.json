@@ -1,0 +1,12 @@
+{
+  "financial_restore_status": "NOT_IMPLEMENTED_IN_Q121_02",
+  "mini_reader": "REJECTS_NOT_IMPLEMENTED",
+  "mode": "RESTORE_CERTIFIED_SNAPSHOT",
+  "required_artifacts": [
+    "artifact_ref",
+    "sha256",
+    "certification_ref"
+  ],
+  "schema": "quantbt.q12102.opening_mode.v1",
+  "schema_status": "SUPPORTED"
+}

@@ -1,0 +1,182 @@
+{
+  "all_pin_census": {
+    "all_differences_are_known_source": true,
+    "checked": 15721,
+    "differences": [
+      {
+        "already_in_source_census": true,
+        "current_sha256": "84a05be2ad7d3b338f7090bffbd53549793f839126b5c31340f27c6081cb9686",
+        "historical_sha256": "4049b31e25c7e82a242c6d5a7e6288f9b9c76826fe02167a8c8ae24e3284b6b4",
+        "path": "src/quantbt/endpoint.py"
+      },
+      {
+        "already_in_source_census": true,
+        "current_sha256": "7b3c4bbd4a8034f06debff5d7d727b84db024818f07c63df3e14f44020aaf136",
+        "historical_sha256": "3034aa6f39a5fb7c4a117bd3b2fe3e58e130838720545f5cb923c542c7eba99c",
+        "path": "src/quantbt/optimization/wfo_work_lineage.py"
+      },
+      {
+        "already_in_source_census": true,
+        "current_sha256": "8d918814ec6e257a8c08fe1bd04f2c9c881849bfef5457027bf6c6a9754745e7",
+        "historical_sha256": "cc19e216a96f3efd99b2a6a7d809dd02c5f0c6bf58c59a625f5a8681ebc91e54",
+        "path": "src/quantbt/optimization/work_capture.py"
+      },
+      {
+        "already_in_source_census": true,
+        "current_sha256": "d03d2e82095bdde6aca3a95f068356613f37ec09e1583fd5fbe56ecc33f91c62",
+        "historical_sha256": "8d8a29f8eb85aba98a78b62c53b5fcd90b570ba8c1a4d31db4b9676374806348",
+        "path": "src/quantbt/optimization/work_lineage.py"
+      },
+      {
+        "already_in_source_census": true,
+        "current_sha256": "d8b26755f81c1392b96ef16b61a1631d7499663320fce6f6b8e5c152a828b8c4",
+        "historical_sha256": "e53c0ebf98f8635de1d89edf2547e771351b0002b2f2a248afda742d4813c52d",
+        "path": "tests/q12116/test_carry167_coordinator.py"
+      },
+      {
+        "already_in_source_census": true,
+        "current_sha256": "7c6d422d4fdd3d9c6a943cb9c383b7b962707173d5cdf2a5092e01095cb80ab2",
+        "historical_sha256": "20362d142a96353aea6bde72d3f986611318cd2785de0daec12bfd705b6c6918",
+        "path": "tests/q12116/test_carry167_full_lane.py"
+      },
+      {
+        "already_in_source_census": true,
+        "current_sha256": "2fe34f60fa30dab3aa81b4f854b3ee5bbbf72eef06db986122036122242bd561",
+        "historical_sha256": "c0495290b5454495efffd151a07b1eb34a42bac69e0bc971421d47105b0563b9",
+        "path": "tools/q121_runtime/carry167_capacity_lane.py"
+      },
+      {
+        "already_in_source_census": true,
+        "current_sha256": "4831b549db9cc2a0d08dbbe0fc06d28f8ea7eb14dad77e38d5a592faf8712952",
+        "historical_sha256": "8f06083fb3829ced7cd496a6c83a47d2d5b738c62c24f417996a83deca9faee8",
+        "path": "tools/q121_runtime/carry167_coordinator.py"
+      },
+      {
+        "already_in_source_census": true,
+        "current_sha256": "31ff55057700de8eb753e68d0534b22f65f78bb255026fa54258af17e6c5b502",
+        "historical_sha256": "2d58b8095abbcc66a20e49867926d32bab3a8c70247e664b3e92909f6a876788",
+        "path": "tools/q121_runtime/controller_native/run.py"
+      }
+    ],
+    "missing": [],
+    "read_bytes": 757698165,
+    "seconds": 3.4745926309842616
+  },
+  "financial_invocations": 0,
+  "optimizer_proposals": 0,
+  "original_index_sha256": "9756ea979cac5fa8bdaedece89d3b0bbdfb6b0b248c3131b00bd45974e903d37",
+  "prior_failure": {
+    "conservative_seconds": 10,
+    "exception_type": "builtins.FileExistsError",
+    "original_index_unchanged": true,
+    "prior_scan_result": "NOT_RETAINED_NOT_CERTIFIED",
+    "status": "FAIL_RETAINED_CREATE_ONLY_PUBLICATION"
+  },
+  "request_bodies_decoded": 0,
+  "schema": "quantbt.q121167.preparation_all_pin_audit.v1",
+  "source_census": {
+    "added": [
+      {
+        "current_sha256": "ec19576f5fc11790412841d2b48dfc2cf35f33b4ea66d2030cb18b2d437bada9",
+        "path": "src/quantbt/optimization/legacy_work_ledger.py"
+      },
+      {
+        "current_sha256": "996322a30a684c50f1c56eebe237f86a88a73212ceedf50cd1c6a358edb24fb5",
+        "path": "src/quantbt/optimization/source_work_plan.py"
+      },
+      {
+        "current_sha256": "ddf2f915bb884c5acbc4625cfa6772637b076b63eed6101964199f97f463906d",
+        "path": "tools/q121_runtime/carry167_authority_source.py"
+      },
+      {
+        "current_sha256": "cab6bd2802051c36fbea6511132e7f53f8f60db6e1f8e049ba3e23d0c1cbdbd1",
+        "path": "tools/q121_runtime/carry167_capacity_recovery.py"
+      },
+      {
+        "current_sha256": "11812e612f0fac20222c42774aa6e07223c88d8ede36a4bc3a7ee50d4c14ad3b",
+        "path": "tools/q121_runtime/carry167_dedup_approved.py"
+      },
+      {
+        "current_sha256": "65ef46fa745a0196caf26d14ce8cecfde259e8dcfa505d1f16204886c381dc9f",
+        "path": "tools/q121_runtime/carry167_immutable_dedup.py"
+      },
+      {
+        "current_sha256": "4efe755dc08b5d949b402ffbcb8be014729864c48db286a63e9288bdb74d53c0",
+        "path": "tools/q121_runtime/carry167_metadata_cold.py"
+      },
+      {
+        "current_sha256": "a6a6355b95ad312d11dcd4ee8995f40d09e4718e509954a595a76725ede71c14",
+        "path": "tools/q121_runtime/legacy167_whole_source.py"
+      }
+    ],
+    "changed": [
+      {
+        "authenticated_git_preimage": "8ba5fd6be1279c4ba12249f035ad796f4e949a85",
+        "current_sha256": "84a05be2ad7d3b338f7090bffbd53549793f839126b5c31340f27c6081cb9686",
+        "historical_sha256": "4049b31e25c7e82a242c6d5a7e6288f9b9c76826fe02167a8c8ae24e3284b6b4",
+        "path": "src/quantbt/endpoint.py"
+      },
+      {
+        "authenticated_git_preimage": "8ba5fd6be1279c4ba12249f035ad796f4e949a85",
+        "current_sha256": "7b3c4bbd4a8034f06debff5d7d727b84db024818f07c63df3e14f44020aaf136",
+        "historical_sha256": "3034aa6f39a5fb7c4a117bd3b2fe3e58e130838720545f5cb923c542c7eba99c",
+        "path": "src/quantbt/optimization/wfo_work_lineage.py"
+      },
+      {
+        "authenticated_git_preimage": "8ba5fd6be1279c4ba12249f035ad796f4e949a85",
+        "current_sha256": "8d918814ec6e257a8c08fe1bd04f2c9c881849bfef5457027bf6c6a9754745e7",
+        "historical_sha256": "cc19e216a96f3efd99b2a6a7d809dd02c5f0c6bf58c59a625f5a8681ebc91e54",
+        "path": "src/quantbt/optimization/work_capture.py"
+      },
+      {
+        "authenticated_git_preimage": "8ba5fd6be1279c4ba12249f035ad796f4e949a85",
+        "current_sha256": "d03d2e82095bdde6aca3a95f068356613f37ec09e1583fd5fbe56ecc33f91c62",
+        "historical_sha256": "8d8a29f8eb85aba98a78b62c53b5fcd90b570ba8c1a4d31db4b9676374806348",
+        "path": "src/quantbt/optimization/work_lineage.py"
+      },
+      {
+        "authenticated_git_preimage": "8ba5fd6be1279c4ba12249f035ad796f4e949a85",
+        "current_sha256": "d8b26755f81c1392b96ef16b61a1631d7499663320fce6f6b8e5c152a828b8c4",
+        "historical_sha256": "e53c0ebf98f8635de1d89edf2547e771351b0002b2f2a248afda742d4813c52d",
+        "path": "tests/q12116/test_carry167_coordinator.py"
+      },
+      {
+        "authenticated_git_preimage": "8ba5fd6be1279c4ba12249f035ad796f4e949a85",
+        "current_sha256": "7c6d422d4fdd3d9c6a943cb9c383b7b962707173d5cdf2a5092e01095cb80ab2",
+        "historical_sha256": "20362d142a96353aea6bde72d3f986611318cd2785de0daec12bfd705b6c6918",
+        "path": "tests/q12116/test_carry167_full_lane.py"
+      },
+      {
+        "authenticated_git_preimage": "bb7fc16a466f85d1dda8f2a819435cbd4b933697",
+        "current_sha256": "2fe34f60fa30dab3aa81b4f854b3ee5bbbf72eef06db986122036122242bd561",
+        "historical_sha256": "c0495290b5454495efffd151a07b1eb34a42bac69e0bc971421d47105b0563b9",
+        "path": "tools/q121_runtime/carry167_capacity_lane.py"
+      },
+      {
+        "authenticated_git_preimage": "8ba5fd6be1279c4ba12249f035ad796f4e949a85",
+        "current_sha256": "4831b549db9cc2a0d08dbbe0fc06d28f8ea7eb14dad77e38d5a592faf8712952",
+        "historical_sha256": "8f06083fb3829ced7cd496a6c83a47d2d5b738c62c24f417996a83deca9faee8",
+        "path": "tools/q121_runtime/carry167_coordinator.py"
+      },
+      {
+        "authenticated_git_preimage": "8ba5fd6be1279c4ba12249f035ad796f4e949a85",
+        "current_sha256": "31ff55057700de8eb753e68d0534b22f65f78bb255026fa54258af17e6c5b502",
+        "historical_sha256": "2d58b8095abbcc66a20e49867926d32bab3a8c70247e664b3e92909f6a876788",
+        "path": "tools/q121_runtime/controller_native/run.py"
+      }
+    ],
+    "finance": 0,
+    "historical_seal_sha256": "cfeaca18581b8b356e05093e166ede7c6937ef68b4ba06e2f551beef4628a529",
+    "historical_source_files": 2056,
+    "index_sha256": "c20d709838906138c5b86b66d4ec8ecc07ace1767ed5ce8fc865dd6fda3ae45a",
+    "matched": 2047,
+    "missing": [],
+    "optimizer_proposals": 0,
+    "request_bodies_decoded": 0,
+    "schema": "quantbt.q121167.preparation_dependency_audit.v1",
+    "seconds": 0.23202905617654324,
+    "source_mutations": 0,
+    "status": "READ_ONLY_DRIFT_CENSUS_NOT_REQUALIFICATION"
+  },
+  "status": "READ_ONLY_FULL_PIN_DRIFT_CENSUS_NOT_BODY_REQUALIFICATION"
+}

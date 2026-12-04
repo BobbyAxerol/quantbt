@@ -1,0 +1,74 @@
+{
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "9afb2f1fbcb7a4285fafb7441eb0949dcf8f66e348f1c0b0d49877596958197b",
+  "cold_source_sha256": "39489ebf6ea824013c9534fe5e9c51ea9893641c8add3f9664d661dda9633b08",
+  "core_artifact_manifest_sha256": "39eec597a5f6d91552dff7025d44e22f2a70919d4f4c002be6c67d498993f9a7",
+  "demonstrated_original": {
+    "allocated_fee": [
+      13,
+      22
+    ],
+    "altered_starting_quote": [
+      1,
+      10
+    ],
+    "margin_modes": [
+      "isolated",
+      "pooled cross"
+    ],
+    "real_cash_unchanged": true,
+    "scope_baseline": [
+      2364,
+      2814
+    ]
+  },
+  "expected_values": {
+    "before_exit_baseline": [
+      2359,
+      2404
+    ],
+    "closed_actions": 2,
+    "closed_net": -27,
+    "fees_with_later_fx": 14,
+    "fees_without_later_fx": 13,
+    "first_window_baseline": 2364,
+    "funding": 14,
+    "native_cash": [
+      1269,
+      0,
+      1104,
+      0
+    ],
+    "win_rate": 0.5
+  },
+  "general_status": "OPEN",
+  "inherited_global_custody_passed": false,
+  "native_wheel_sha256": "9c3aa3dd6cf43137bef2f370ec33310cbe5f34b2d7610300ece8b1dc31d2b250",
+  "per_role": {
+    "changed_fx_roots_refused": 8,
+    "cold_packets": 8,
+    "maintained": 186,
+    "original_product_violations_refused": 4,
+    "original_valid_packets_restored": 4,
+    "strict_pure": 3319
+  },
+  "rust_unchanged": {
+    "ignored": 12,
+    "passed": 1035,
+    "product_passed": 47
+  },
+  "software_gate_receipts": {
+    "build-core-import-fx-01": "0cbeb8e77991666001975626536a7929b996d42a86539825029da2b936ac9cf8",
+    "maintained-sdist-wheel-01": "7d23cf9775cec3f6709cd4d83e3049ed4a6919782f9f3fbc5253ea6eef1e7ff4",
+    "maintained-source-01": "b41e90a1b75500563386d0c31545b2b40c5fc965cdaffbd5a702a02e736245c6",
+    "maintained-wheel-01": "359126d84a0b1fe1fb96511c15ba949688c1d1514c7738339368a763756be155",
+    "public-fx-cold-sdist-wheel-01": "cf42ae885b531a3b712bef8498b4c70df4fc2c04d2c9accc1cd55f3a4f82c13e",
+    "public-fx-cold-source-01": "32e2b2513cad750dc5d9c8ad9ccca71e02172b299855a739749a483c68f715ba",
+    "public-fx-cold-wheel-01": "be43ed16a6fe0d667694a40c8ad9001606744ed1568486527af0d1162018bbb8",
+    "strict-recorded-integrity-sdist-wheel-01": "8af55309a5679b7340e59e6535782bece232a8372cf52f12d5268e12229ab411",
+    "strict-recorded-integrity-source-01": "3cbd1edf58d115fd9cdba09fed86b320eb1fc968473a3d82b078d2c844cd5f97",
+    "strict-recorded-integrity-wheel-01": "2121dc247caf30dd19ed31869ef5712d22f9c41799e078431b043acdc5a23130"
+  },
+  "status": "SCOPED_NATIVE_IMPORTED_V6_FX_OPENING_CONTINUITY_PASS",
+  "whole_requested_program_complete": false
+}

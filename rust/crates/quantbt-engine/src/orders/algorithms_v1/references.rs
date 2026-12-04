@@ -1,0 +1,101 @@
+use super::*;
+use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
+use crate::orders::liquidity_v1::LiquidityLevelViewV1;
+
+/// Price-encoding counts are quantized passively for the requested order side.
+pub(super) fn quantize(value: i64, side: i8, multiple: i64) -> FinancialResult<i64> {
+    if value <= 0 || multiple <= 0 || !matches!(side, -1 | 1) {
+        return Err(Error::InvalidInput("algorithm price/grid"));
+    }
+    let remainder = value % multiple;
+    let value = if side == 1 {
+        value - remainder
+    } else if remainder == 0 {
+        value
+    } else {
+        value
+            .checked_add(multiple - remainder)
+            .ok_or(Error::Overflow)?
+    };
+    if value <= 0 {
+        return Err(Error::InvalidInput("algorithm quantized zero price"));
+    }
+    Ok(value)
+}
+
+impl AlgorithmStateV1 {
+    pub(super) fn resolve_reference(
+        &mut self,
+        reference: BboReferenceV1,
+        at: i64,
+        levels: &[LiquidityLevelViewV1],
+        multiple: i64,
+    ) -> FinancialResult<i64> {
+        let side = if reference.same_side {
+            self.spec.template.side
+        } else {
+            -self.spec.template.side
+        };
+        // Selection never consults available/consumed overlay. MAIN supplies
+        // actor-visible source rows; invalid/missing ranks cannot be invented.
+        let mut selected: Vec<_> = levels
+            .iter()
+            .filter(|row| {
+                row.symbol == self.spec.template.symbol
+                    && row.side == side
+                    && row.displayed_lots != 0
+            })
+            .take(1_001)
+            .collect();
+        if selected.len() > 1_000 {
+            return Err(Error::Capacity);
+        }
+        selected.sort_by_key(|row| {
+            if side == 1 {
+                -i128::from(row.price_ticks)
+            } else {
+                i128::from(row.price_ticks)
+            }
+        });
+        if selected
+            .windows(2)
+            .any(|pair| pair[0].price_ticks == pair[1].price_ticks)
+        {
+            return Err(Error::InvalidInput(
+                "algorithm duplicate reference price level",
+            ));
+        }
+        let row = selected
+            .get(reference.level - 1)
+            .ok_or(Error::InvalidInput("algorithm reference depth unavailable"))?;
+        let age = at.checked_sub(row.known_at).ok_or(Error::Overflow)?;
+        if !row.valid
+            || row.price_ticks <= 0
+            || row.displayed_lots <= 0
+            || age < 0
+            || age > reference.maximum_age_ns
+        {
+            return Err(Error::InvalidInput(
+                "algorithm reference invalid/stale/unavailable",
+            ));
+        }
+        let raw = row
+            .price_ticks
+            .checked_add(reference.offset_ticks)
+            .ok_or(Error::Overflow)?;
+        let result = quantize(raw, self.spec.template.side, multiple)?;
+        self.push_trace(
+            at,
+            None,
+            AlgorithmTraceKindV1::Reference {
+                resolve: reference.resolve,
+                side,
+                level: reference.level,
+                known_at: row.known_at,
+                age_ns: age,
+                price_ticks: result,
+            },
+        );
+        Ok(result)
+    }
+}

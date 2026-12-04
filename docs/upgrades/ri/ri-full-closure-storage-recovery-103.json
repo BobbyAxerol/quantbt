@@ -1,0 +1,31 @@
+{
+  "after": {
+    "bytes": 5371437056,
+    "inodes": 5639952
+  },
+  "before": {
+    "bytes": 5366353920,
+    "inodes": 5639951
+  },
+  "custody_entries_checked": 539834,
+  "duplicate_allocations_retired": 2,
+  "expected_last_link_bytes": 5087232,
+  "host_processes_checked": 170,
+  "observed_workspace_bytes_recovered": 5083136,
+  "paths_preserved_and_rehashed": 6,
+  "proofs": {
+    ".maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/exit-custody.json": "eafc69f49d9abee829c92b811dd71ba30a2626457e1798d5bc953717e69db690",
+    ".maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/publication-delta.json": "bc1c04d5827b2d97d32a3b2f2e85c5fbeba507a9224cca6a5c5613cf56bfecef",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-wheels-catalog-101.json": "96f538776914be63c7b0c560e2e6b70d7c7b2f9ba8779370110a9cc982fff040",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-08/follow-on-frozen-runtime-01/attempt-001/custody.json": "ff51424d3ebc340af9b11bed15d898cf67e4d3e187f01768c67777b4ae7835c6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-08/follow-on-frozen-runtime-01/attempt-001/retained-control/producer.json": "3ea9463ae361d0f33ff23832ea857f86a00b02a53d67f8d09919d2c4cffe31da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-recovery-last-link-103/admission.md": "2137236d77c2b1bd7ce1a0f1b7cc52abf181c4e092f2f21d812da610882125e9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-recovery-last-link-103/dedup.py": "34b750e4061d608a319ef25b55bbab54247e1d62006f3ff15a401d19a20305c1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-recovery-last-link-103/inventory.json": "4eaf9d61e7b7924685adbb4a0786915c6846c5a033e8c4a3d944c45ea546e749",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/follow-on-differential-01/attempt-001/custody.json": "49d10b8bbafb75844beb1e6b60865e55ed1fe921b0d750bebbf2663c76efc09b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/follow-on-differential-01/attempt-001/retained-control/producer.json": "df6ed4d5b8be1b13dad8aacc7e5d4892d6f8aac704e61f04b10ebed613a3d675"
+  },
+  "q121": "9ebc46e4673b1702073c08ca120d1f286471895d",
+  "scratch_paths": [],
+  "status": "PASS"
+}

@@ -1,0 +1,38 @@
+{
+  "classification": "PUBLIC_SYNTHETIC_EXACT_FINANCIAL_INPUTS",
+  "fixture_history": "Original EXPECTED_DATA_ONLY/TESTS_NOT_RUN labels are retained; execution is a separate receipt",
+  "fixtures": [
+    {
+      "case_count": 4,
+      "pack_id": "ADP-SPARSE-Q12105-DEBT-SYNTHETIC",
+      "path": "tests/carry_q12105/fixtures/debt_sparse.json",
+      "sha256": "18df60057808cbc6db3e5cf3fccd6a238343e2393530b7e9695ae5b65bfe7897"
+    },
+    {
+      "case_count": 1,
+      "pack_id": "ADP-CARRY-Q12105-FUNDING-SYNTHETIC",
+      "path": "tests/carry_q12105/fixtures/funding.json",
+      "sha256": "9d3ccc1fbc8bbc00845045e2826a99130fd02d69df40dfa0f46c918dc89c90a2"
+    },
+    {
+      "case_count": 3,
+      "pack_id": "ADP-RECEIPT-Q12105-PENDING-SYNTHETIC",
+      "path": "tests/carry_q12105/fixtures/pending_operations.json",
+      "sha256": "7c81b5028ab6ca05d72c7b734de02568173912a6be6281de8db65c9d47a147dd"
+    },
+    {
+      "case_count": 4,
+      "pack_id": "ADP-RECEIPT-Q12105-YIELD-SYNTHETIC",
+      "path": "tests/carry_q12105/fixtures/yield_forms.json",
+      "sha256": "eaad8cf6cf21c67f2b275b064d91741574378281a445f9c00a8c738c64fac8cc"
+    }
+  ],
+  "independent_oracle": "tests/carry_q12105/reference_oracle.py; Decimal precision512, no production imports",
+  "native_execution": "evidence/native-qualified.json",
+  "native_trace_manifest": "financing_claim_traces/manifest.json",
+  "observed_venue_data": false,
+  "opening_state": "Explicit native snapshot, not reconstructed from future trades",
+  "private_alpha_used": false,
+  "schema": "quantbt.q12105.acceptance_data.v1",
+  "symbolic_native_boundary": "1e-360 compounded oracle is analytical-only, native per-event goldens separately use1e-8"
+}

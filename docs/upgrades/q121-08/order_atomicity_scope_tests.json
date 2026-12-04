@@ -1,0 +1,1356 @@
+{
+  "actual": {
+    "arrays": {
+      "account_operation_ids": {
+        "available": true,
+        "columns": [
+          "operation_id"
+        ],
+        "dtype": "uint64",
+        "values": [],
+        "width": 1
+      },
+      "account_operation_ptr": {
+        "available": true,
+        "columns": [
+          "offset"
+        ],
+        "dtype": "uint64",
+        "values": [
+          0
+        ],
+        "width": 1
+      },
+      "account_report_delivered": {
+        "available": true,
+        "columns": [
+          "delivered"
+        ],
+        "dtype": "bool",
+        "values": [],
+        "width": 1
+      },
+      "account_report_ids": {
+        "available": true,
+        "columns": [
+          "report_id",
+          "source_event_id"
+        ],
+        "dtype": "uint64",
+        "values": [],
+        "width": 2
+      },
+      "account_report_times": {
+        "available": true,
+        "columns": [
+          "economic_at",
+          "available_at",
+          "received_at"
+        ],
+        "dtype": "int64",
+        "values": [],
+        "width": 3
+      },
+      "command_codes": {
+        "available": true,
+        "columns": [
+          "command_kind",
+          "demand_unit",
+          "style",
+          "tif"
+        ],
+        "dtype": "uint8",
+        "values": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "width": 4
+      },
+      "command_codes_valid": {
+        "available": true,
+        "columns": [
+          "command_kind",
+          "demand_unit",
+          "style",
+          "tif"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "width": 4
+      },
+      "command_counts": {
+        "available": true,
+        "columns": [
+          "demand_count",
+          "price_ticks"
+        ],
+        "dtype": "int64",
+        "values": [
+          1000,
+          10000
+        ],
+        "width": 2
+      },
+      "command_counts_valid": {
+        "available": true,
+        "columns": [
+          "demand_count",
+          "price_ticks"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true
+        ],
+        "width": 2
+      },
+      "command_flags": {
+        "available": true,
+        "columns": [
+          "reduce_only",
+          "post_only"
+        ],
+        "dtype": "bool",
+        "values": [
+          false,
+          false
+        ],
+        "width": 2
+      },
+      "command_flags_valid": {
+        "available": true,
+        "columns": [
+          "reduce_only",
+          "post_only"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true
+        ],
+        "width": 2
+      },
+      "command_ids": {
+        "available": true,
+        "columns": [
+          "command_id",
+          "order_id",
+          "task_id",
+          "revision_id"
+        ],
+        "dtype": "uint64",
+        "values": [
+          10,
+          10,
+          10,
+          1
+        ],
+        "width": 4
+      },
+      "command_ids_valid": {
+        "available": true,
+        "columns": [
+          "command_id",
+          "order_id",
+          "task_id",
+          "revision_id"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "width": 4
+      },
+      "command_keys": {
+        "available": true,
+        "columns": [
+          "account",
+          "symbol"
+        ],
+        "dtype": "uint32",
+        "values": [
+          0,
+          0
+        ],
+        "width": 2
+      },
+      "command_keys_valid": {
+        "available": true,
+        "columns": [
+          "account",
+          "symbol"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true
+        ],
+        "width": 2
+      },
+      "command_sides": {
+        "available": true,
+        "columns": [
+          "side"
+        ],
+        "dtype": "int8",
+        "values": [
+          1
+        ],
+        "width": 1
+      },
+      "command_sides_valid": {
+        "available": true,
+        "columns": [
+          "side"
+        ],
+        "dtype": "bool",
+        "values": [
+          true
+        ],
+        "width": 1
+      },
+      "command_times": {
+        "available": true,
+        "columns": [
+          "requested_at",
+          "expires_at"
+        ],
+        "dtype": "int64",
+        "values": [
+          0,
+          0
+        ],
+        "width": 2
+      },
+      "command_times_valid": {
+        "available": true,
+        "columns": [
+          "requested_at",
+          "expires_at"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          false
+        ],
+        "width": 2
+      },
+      "definition_ids": {
+        "available": true,
+        "columns": [
+          "definition_revision"
+        ],
+        "dtype": "uint64",
+        "values": [
+          1
+        ],
+        "width": 1
+      },
+      "definition_keys": {
+        "available": true,
+        "columns": [
+          "symbol"
+        ],
+        "dtype": "uint32",
+        "values": [
+          0
+        ],
+        "width": 1
+      },
+      "definition_tick_multiples": {
+        "available": true,
+        "columns": [
+          "price_tick_multiple"
+        ],
+        "dtype": "int64",
+        "values": [
+          1
+        ],
+        "width": 1
+      },
+      "definition_times": {
+        "available": true,
+        "columns": [
+          "effective_at",
+          "available_at"
+        ],
+        "dtype": "int64",
+        "values": [
+          0,
+          0
+        ],
+        "width": 2
+      },
+      "fee_volume_counts": {
+        "available": true,
+        "columns": [
+          "committed_gross_quote_count"
+        ],
+        "dtype": "int64",
+        "values": [
+          0
+        ],
+        "width": 1
+      },
+      "fee_volume_keys": {
+        "available": true,
+        "columns": [
+          "account",
+          "currency"
+        ],
+        "dtype": "uint32",
+        "values": [
+          0,
+          0
+        ],
+        "width": 2
+      },
+      "instrument_counts": {
+        "available": true,
+        "columns": [
+          "minimum_lots",
+          "maximum_lots",
+          "minimum_quote_notional_count",
+          "lower_price_ticks",
+          "upper_price_ticks"
+        ],
+        "dtype": "int64",
+        "values": [
+          1,
+          100000,
+          0,
+          1,
+          10000
+        ],
+        "width": 5
+      },
+      "instrument_counts_valid": {
+        "available": true,
+        "columns": [
+          "minimum_lots",
+          "maximum_lots",
+          "minimum_quote_notional_count",
+          "lower_price_ticks",
+          "upper_price_ticks"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "width": 5
+      },
+      "instrument_fee_codes": {
+        "available": true,
+        "columns": [
+          "liquidity_role",
+          "fee_basis"
+        ],
+        "dtype": "uint8",
+        "values": [],
+        "width": 2
+      },
+      "instrument_fee_counts": {
+        "available": true,
+        "columns": [
+          "rate_coefficient",
+          "minimum_count"
+        ],
+        "dtype": "int64",
+        "values": [],
+        "width": 2
+      },
+      "instrument_fee_counts_valid": {
+        "available": true,
+        "columns": [
+          "rate_coefficient",
+          "minimum_count"
+        ],
+        "dtype": "bool",
+        "values": [],
+        "width": 2
+      },
+      "instrument_fee_currencies": {
+        "available": true,
+        "columns": [
+          "currency"
+        ],
+        "dtype": "uint32",
+        "values": [],
+        "width": 1
+      },
+      "instrument_fee_rate_scales": {
+        "available": true,
+        "columns": [
+          "rate_scale"
+        ],
+        "dtype": "uint32",
+        "values": [],
+        "width": 1
+      },
+      "instrument_fee_symbols": {
+        "available": true,
+        "columns": [
+          "symbol"
+        ],
+        "dtype": "uint32",
+        "values": [],
+        "width": 1
+      },
+      "instrument_keys": {
+        "available": true,
+        "columns": [
+          "symbol",
+          "base",
+          "quote",
+          "instrument"
+        ],
+        "dtype": "uint32",
+        "values": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "width": 4
+      },
+      "instrument_keys_valid": {
+        "available": true,
+        "columns": [
+          "symbol",
+          "base",
+          "quote",
+          "instrument"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "width": 4
+      },
+      "instrument_kinds": {
+        "available": true,
+        "columns": [
+          "instrument_kind"
+        ],
+        "dtype": "uint8",
+        "values": [
+          0
+        ],
+        "width": 1
+      },
+      "instrument_quantum_coefficients": {
+        "available": true,
+        "columns": [
+          "price_quantum",
+          "quantity_quantum"
+        ],
+        "dtype": "int64",
+        "values": [
+          1,
+          1
+        ],
+        "width": 2
+      },
+      "instrument_quantum_scales": {
+        "available": true,
+        "columns": [
+          "price_quantum",
+          "quantity_quantum"
+        ],
+        "dtype": "uint32",
+        "values": [
+          2,
+          2
+        ],
+        "width": 2
+      },
+      "instrument_quantum_valid": {
+        "available": true,
+        "columns": [
+          "price_quantum",
+          "quantity_quantum"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true
+        ],
+        "width": 2
+      },
+      "instrument_revisions": {
+        "available": true,
+        "columns": [
+          "definition_revision"
+        ],
+        "dtype": "uint64",
+        "values": [
+          1
+        ],
+        "width": 1
+      },
+      "order_codes": {
+        "available": true,
+        "columns": [
+          "demand_unit",
+          "style",
+          "tif",
+          "lifecycle",
+          "pending_action",
+          "terminal_reason"
+        ],
+        "dtype": "uint8",
+        "values": [
+          0,
+          1,
+          2,
+          4,
+          0,
+          2
+        ],
+        "width": 6
+      },
+      "order_codes_valid": {
+        "available": true,
+        "columns": [
+          "demand_unit",
+          "style",
+          "tif",
+          "lifecycle",
+          "pending_action",
+          "terminal_reason"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "width": 6
+      },
+      "order_flags": {
+        "available": true,
+        "columns": [
+          "reduce_only",
+          "post_only"
+        ],
+        "dtype": "bool",
+        "values": [
+          false,
+          false
+        ],
+        "width": 2
+      },
+      "order_ids": {
+        "available": true,
+        "columns": [
+          "order_id",
+          "task_id",
+          "revision_id",
+          "reservation_id",
+          "pending_command_id",
+          "terminal_economic_ordinal"
+        ],
+        "dtype": "uint64",
+        "values": [
+          10,
+          10,
+          1,
+          0,
+          0,
+          24
+        ],
+        "width": 6
+      },
+      "order_ids_valid": {
+        "available": true,
+        "columns": [
+          "order_id",
+          "task_id",
+          "revision_id",
+          "reservation_id",
+          "pending_command_id",
+          "terminal_economic_ordinal"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "width": 6
+      },
+      "order_keys": {
+        "available": true,
+        "columns": [
+          "account",
+          "symbol"
+        ],
+        "dtype": "uint32",
+        "values": [
+          0,
+          0
+        ],
+        "width": 2
+      },
+      "order_quantities": {
+        "available": true,
+        "columns": [
+          "original_total",
+          "accepted_total",
+          "filled",
+          "leaves",
+          "working",
+          "pending_submission",
+          "terminal_remainder",
+          "actual_fill_lots"
+        ],
+        "dtype": "int64",
+        "values": [
+          1000,
+          1000,
+          0,
+          1000,
+          0,
+          0,
+          1000,
+          0
+        ],
+        "width": 8
+      },
+      "order_quantities_valid": {
+        "available": true,
+        "columns": [
+          "original_total",
+          "accepted_total",
+          "filled",
+          "leaves",
+          "working",
+          "pending_submission",
+          "terminal_remainder",
+          "actual_fill_lots"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "width": 8
+      },
+      "order_sides": {
+        "available": true,
+        "columns": [
+          "side"
+        ],
+        "dtype": "int8",
+        "values": [
+          1
+        ],
+        "width": 1
+      },
+      "order_terms": {
+        "available": true,
+        "columns": [
+          "demand_count",
+          "price_ticks"
+        ],
+        "dtype": "int64",
+        "values": [
+          1000,
+          10000
+        ],
+        "width": 2
+      },
+      "order_terms_valid": {
+        "available": true,
+        "columns": [
+          "demand_count",
+          "price_ticks"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true
+        ],
+        "width": 2
+      },
+      "order_times": {
+        "available": true,
+        "columns": [
+          "expires_at",
+          "terminal_economic_at",
+          "terminal_available_at",
+          "terminal_received_at"
+        ],
+        "dtype": "int64",
+        "values": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "width": 4
+      },
+      "order_times_valid": {
+        "available": true,
+        "columns": [
+          "expires_at",
+          "terminal_economic_at",
+          "terminal_available_at",
+          "terminal_received_at"
+        ],
+        "dtype": "bool",
+        "values": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "width": 4
+      },
+      "report_codes": {
+        "available": true,
+        "columns": [
+          "report_kind",
+          "liquidity_role"
+        ],
+        "dtype": "uint8",
+        "values": [
+          1,
+          0,
+          7,
+          0
+        ],
+        "width": 2
+      },
+      "report_codes_valid": {
+        "available": true,
+        "columns": [
+          "report_kind",
+          "liquidity_role"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "width": 2
+      },
+      "report_definitions": {
+        "available": true,
+        "columns": [
+          "report_id",
+          "definition_revision"
+        ],
+        "dtype": "uint64",
+        "values": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "width": 2
+      },
+      "report_fee_counts": {
+        "available": true,
+        "columns": [
+          "count"
+        ],
+        "dtype": "int64",
+        "values": [],
+        "width": 1
+      },
+      "report_fee_currencies": {
+        "available": true,
+        "columns": [
+          "currency"
+        ],
+        "dtype": "uint32",
+        "values": [],
+        "width": 1
+      },
+      "report_fee_report_ids": {
+        "available": true,
+        "columns": [
+          "report_id"
+        ],
+        "dtype": "uint64",
+        "values": [],
+        "width": 1
+      },
+      "report_fill_delta_lots": {
+        "available": true,
+        "columns": [
+          "fill_delta_lots"
+        ],
+        "dtype": "int64",
+        "values": [
+          0,
+          0
+        ],
+        "width": 1
+      },
+      "report_fill_price_ticks": {
+        "available": true,
+        "columns": [
+          "fill_price_ticks"
+        ],
+        "dtype": "int64",
+        "values": [
+          0,
+          0
+        ],
+        "width": 1
+      },
+      "report_fill_price_valid": {
+        "available": true,
+        "columns": [
+          "fill_price_ticks"
+        ],
+        "dtype": "bool",
+        "values": [
+          false,
+          false
+        ],
+        "width": 1
+      },
+      "report_ids": {
+        "available": true,
+        "columns": [
+          "report_id",
+          "order_id",
+          "task_id",
+          "command_id",
+          "revision_id",
+          "execution_detail_watermark"
+        ],
+        "dtype": "uint64",
+        "values": [
+          1,
+          10,
+          10,
+          10,
+          1,
+          0,
+          2,
+          10,
+          10,
+          10,
+          1,
+          0
+        ],
+        "width": 6
+      },
+      "report_ids_valid": {
+        "available": true,
+        "columns": [
+          "report_id",
+          "order_id",
+          "task_id",
+          "command_id",
+          "revision_id",
+          "execution_detail_watermark"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "width": 6
+      },
+      "report_keys": {
+        "available": true,
+        "columns": [
+          "symbol",
+          "account"
+        ],
+        "dtype": "uint32",
+        "values": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "width": 2
+      },
+      "report_keys_valid": {
+        "available": true,
+        "columns": [
+          "symbol",
+          "account"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "width": 2
+      },
+      "report_quantities": {
+        "available": true,
+        "columns": [
+          "accepted_count",
+          "filled_count",
+          "working_count",
+          "terminal_unfilled_count",
+          "actual_fill_lots"
+        ],
+        "dtype": "int64",
+        "values": [
+          1000,
+          0,
+          1000,
+          0,
+          0,
+          1000,
+          0,
+          0,
+          1000,
+          0
+        ],
+        "width": 5
+      },
+      "report_quantities_valid": {
+        "available": true,
+        "columns": [
+          "accepted_count",
+          "filled_count",
+          "working_count",
+          "terminal_unfilled_count",
+          "actual_fill_lots"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "width": 5
+      },
+      "report_sides": {
+        "available": true,
+        "columns": [
+          "side"
+        ],
+        "dtype": "int8",
+        "values": [
+          1,
+          1
+        ],
+        "width": 1
+      },
+      "report_sides_valid": {
+        "available": true,
+        "columns": [
+          "side"
+        ],
+        "dtype": "bool",
+        "values": [
+          true,
+          true
+        ],
+        "width": 1
+      },
+      "report_times": {
+        "available": true,
+        "columns": [
+          "economic_at",
+          "available_at",
+          "received_at"
+        ],
+        "dtype": "int64",
+        "values": [
+          0,
+          0,
+          2000000000,
+          0,
+          0,
+          2000000000
+        ],
+        "width": 3
+      },
+      "reserve_counts": {
+        "available": true,
+        "columns": [
+          "count"
+        ],
+        "dtype": "int64",
+        "values": [],
+        "width": 1
+      },
+      "reserve_currencies": {
+        "available": true,
+        "columns": [
+          "currency"
+        ],
+        "dtype": "uint32",
+        "values": [],
+        "width": 1
+      },
+      "reserve_ids": {
+        "available": true,
+        "columns": [
+          "order_id",
+          "reservation_id"
+        ],
+        "dtype": "uint64",
+        "values": [],
+        "width": 2
+      },
+      "reserve_ids_valid": {
+        "available": true,
+        "columns": [
+          "order_id",
+          "reservation_id"
+        ],
+        "dtype": "bool",
+        "values": [],
+        "width": 2
+      }
+    },
+    "balance_counts": [
+      2000000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "balance_keys": [
+      0,
+      0
+    ],
+    "definition_aliases": [
+      "symbol:0"
+    ],
+    "enum_schema": [
+      [
+        "report_kind",
+        [
+          [
+            0,
+            "Submitted"
+          ],
+          [
+            1,
+            "Accepted"
+          ],
+          [
+            2,
+            "Rejected"
+          ],
+          [
+            3,
+            "Filled"
+          ],
+          [
+            4,
+            "Corrected"
+          ],
+          [
+            5,
+            "Reconciled"
+          ],
+          [
+            6,
+            "CancelPending"
+          ],
+          [
+            7,
+            "Canceled"
+          ],
+          [
+            8,
+            "AmendPending"
+          ],
+          [
+            9,
+            "Amended"
+          ],
+          [
+            10,
+            "Expired"
+          ]
+        ]
+      ],
+      [
+        "command_kind",
+        [
+          [
+            0,
+            "Place"
+          ],
+          [
+            1,
+            "Cancel"
+          ],
+          [
+            2,
+            "Amend"
+          ]
+        ]
+      ],
+      [
+        "demand_unit",
+        [
+          [
+            0,
+            "Lots"
+          ],
+          [
+            1,
+            "TradeNotional"
+          ],
+          [
+            2,
+            "FeeInclusive"
+          ]
+        ]
+      ],
+      [
+        "style",
+        [
+          [
+            0,
+            "Market"
+          ],
+          [
+            1,
+            "Limit"
+          ]
+        ]
+      ],
+      [
+        "tif",
+        [
+          [
+            0,
+            "Gtc"
+          ],
+          [
+            1,
+            "Ioc"
+          ],
+          [
+            2,
+            "Fok"
+          ],
+          [
+            3,
+            "Gtd"
+          ]
+        ]
+      ],
+      [
+        "lifecycle",
+        [
+          [
+            0,
+            "Created"
+          ],
+          [
+            1,
+            "Submitted"
+          ],
+          [
+            2,
+            "Working"
+          ],
+          [
+            3,
+            "PartiallyFilled"
+          ],
+          [
+            4,
+            "Terminal"
+          ]
+        ]
+      ],
+      [
+        "terminal_reason",
+        [
+          [
+            0,
+            "Filled"
+          ],
+          [
+            1,
+            "Rejected"
+          ],
+          [
+            2,
+            "Canceled"
+          ],
+          [
+            3,
+            "Expired"
+          ]
+        ]
+      ],
+      [
+        "pending_action",
+        [
+          [
+            0,
+            "None"
+          ],
+          [
+            1,
+            "Submit"
+          ],
+          [
+            2,
+            "Amend"
+          ],
+          [
+            3,
+            "Cancel"
+          ]
+        ]
+      ],
+      [
+        "liquidity_role",
+        [
+          [
+            0,
+            "Maker"
+          ],
+          [
+            1,
+            "Taker"
+          ]
+        ]
+      ],
+      [
+        "report_mode",
+        [
+          [
+            0,
+            "Incremental"
+          ],
+          [
+            1,
+            "Cumulative"
+          ]
+        ]
+      ],
+      [
+        "instrument_kind",
+        [
+          [
+            0,
+            "Spot"
+          ],
+          [
+            1,
+            "Position"
+          ]
+        ]
+      ],
+      [
+        "fee_basis",
+        [
+          [
+            0,
+            "QuoteNotional"
+          ],
+          [
+            1,
+            "BaseQuantity"
+          ],
+          [
+            2,
+            "NativePerLot"
+          ]
+        ]
+      ]
+    ],
+    "nav": 20000.0,
+    "position_lots": [],
+    "report_reasons": [
+      null,
+      "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"
+    ],
+    "summary": {
+      "carry_events": 9,
+      "carry_rejected": 0,
+      "carry_shortfalls": 0,
+      "collateral_adjusted_value": 20000.0,
+      "financial_contract": "native_currency_v1",
+      "financial_status": "COMPLETE",
+      "lifecycle_status": "NO_OUTSTANDING_OBLIGATIONS",
+      "nav": 20000.0,
+      "orders": {
+        "command_count": 1,
+        "completion_unit_policy": "DECLARED_DEMAND_UNIT_NOT_SUM_OF_MIXED_LEGS",
+        "correction_count": 0,
+        "order_count": 1,
+        "original_fill_count": 0,
+        "profile_revision": 1,
+        "rejected_command_count": 0,
+        "report_count": 2,
+        "report_detail_status": "AVAILABLE",
+        "schema_version": 1
+      },
+      "outstanding": [],
+      "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL"
+    }
+  },
+  "eligible_lots": 999,
+  "expected_fills": 0,
+  "expected_nav": 20000,
+  "order_requested_lots": 1000,
+  "schema": "quantbt.q12108.atomicity_witness.v1",
+  "scope": "One FOK order with no financial/resource/fee commit; not atomic package execution",
+  "status": "PASS"
+}

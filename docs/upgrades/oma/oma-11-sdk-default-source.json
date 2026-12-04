@@ -1,0 +1,98 @@
+{
+  "cleanup": {
+    "observed_free_bytes_delta": 29130752,
+    "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-1/cleanup.json",
+    "protected_files": 43,
+    "sha256": "707c40ef3f2c31cf86b29a34867aa3a651205eb065f5be4ac9579468166cf920"
+  },
+  "handoff": {
+    "path": "docs/upgrades/oma/oma-10-closeout.json",
+    "sha256": "723e280ebf82dd98aafdf606a7237f4067968ea00ad38b42d506d0f7daa5bead"
+  },
+  "literal_witnesses": [
+    "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_1_decay-global]",
+    "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_4_is_only_robust-per_fold_causal]",
+    "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_5_full_robust-global]",
+    "tests/q12116/test_oma_sdk_integration.py::test_explicit_fixed_fact_grid_reads_prepared_observations_without_replay",
+    "tests/q12116/test_oma_sdk_integration.py::test_existing_archive_reader_preserves_identity_with_zero_engine_or_minute_calls"
+  ],
+  "method_signatures": {
+    "artifact": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-1/sdk-census.json",
+      "sha256": "cfa2db4cd00a81a8a31f946bb89428838a17e8d5eff2a471fb0f25cc4c244161"
+    },
+    "changed": [
+      "backtest feedback_policy=None (inherited approved OMA-06)"
+    ],
+    "count": 50
+  },
+  "native": {
+    "elf_sha256": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+  },
+  "phase": "OMA-11",
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "qualification": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-1/admission.json",
+      "sha256": "5dd10072a7ae9ceeee03ce8887f15f720362aacecb73c971a69890c98240c665"
+    },
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-1/journal.jsonl",
+      "sha256": "641c9b7f7e41a31149143981b0ab538b5db8fc58bf6a7c7a40ea79c841527b6b"
+    },
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-1/source.xml",
+      "sha256": "48894da9f79fed78fe3a377195d401f0dcdbf1717b00baee7134239ab1b23f0b"
+    },
+    "nodes": 257,
+    "roster": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-1/nodes.json",
+      "sha256": "b0fa003f63180bdd3c28c39280faf32a0f145e889bbf00b2d0c8d8c6aa46dced"
+    }
+  },
+  "remaining": [
+    "Installed SDK roles and code-bound example.",
+    "Complete result population, RI check and consumer schema matrix.",
+    "Full explicit BAR1M producer, whole public WFO cost and cross-owner integration gates."
+  ],
+  "samples": {
+    "apf_directory_archive": {
+      "execution_calls": 0,
+      "lower_bar_preparation_calls": 0,
+      "retained_identity_unchanged": true
+    },
+    "default_mode_1_4_5": {
+      "attempts_per_study": 2,
+      "observed_declared_lower_bar_preparation_calls": 0,
+      "periods": 366,
+      "shared_modes": [
+        "1",
+        "4",
+        "5"
+      ]
+    },
+    "retained_fact_grid": {
+      "canonical_mdd": 0.25,
+      "common_execution_distinct_projection_identity": true,
+      "economic_nav": [
+        100,
+        120,
+        108,
+        90,
+        110
+      ],
+      "extra_replay_calls": 0,
+      "postings": 0
+    }
+  },
+  "schema": "quantbt.oma.phase11.sdk_default_source.v1",
+  "scope": "Existing public default WFO, explicit retained fixed-fact valuation, current authorized APF archive reader.",
+  "source": {
+    "path": "tests/q12116/test_oma_sdk_integration.py",
+    "sha256": "0c27be1919b1c432f1ecd09ed3c4abbe2a19721a04142675b0927905429dd35e"
+  },
+  "source_parent": "81114e5b7c7c29001109c6c04c4df8e9fc31f4c3",
+  "status": "PASS_SOURCE_SCOPED"
+}

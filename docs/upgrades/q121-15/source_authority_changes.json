@@ -1,0 +1,160 @@
+{
+  "baseline": "cd508830ba370de7a36a4558e7e48f77d8cad7ac",
+  "financial_claim": "No blanket financial-unchanged claim; narrow BarTouch compatibility is tested independently.",
+  "historical_q12114_byte_lock": "NOT_APPLICABLE_TO_APPROVED_Q12115_CHANGES_NOT_RELABELLED_PASS",
+  "members": {
+    "rust/crates/quantbt-engine/src/session.rs": {
+      "baseline_sha256": "7bcfc01a8105db830f5caafdb6b2f07dca5762e40a9a576a73b17d8c20e3d0d1",
+      "current_sha256": "13b748c38081b983257ab6e2a13b94acb088c63fdbd6423012169863f30808c5",
+      "responsibility": "legacy_bartouch_compatibility_not_new_accounting"
+    },
+    "rust/crates/quantbt-engine/src/session/q121_order_semantics_tests.rs": {
+      "baseline_sha256": "d252a936ebe3119c4d15cc8c3259d25c400aed5ec1a8365c80601e16a67eb63b",
+      "current_sha256": "48371b59a5f8020f8f4f9235dcb984c2bb167cc38e40e47698e24b7a618017af",
+      "responsibility": "legacy_bartouch_compatibility_not_new_accounting"
+    },
+    "src/quantbt/backends/_native_event_rust.py": {
+      "baseline_sha256": "de83c3b67794c44c8a24b9420ac87803f22190846eae7822fc16da53ccdf11c9",
+      "current_sha256": "49920890efc35025c1cc796defb57c73f1b2d2e3f9ca696c2bf33663ffe0c117",
+      "responsibility": "step_dispatch_and_actual_counters"
+    },
+    "src/quantbt/backends/financial_replay_adapter.py": {
+      "baseline_sha256": "664a489acf65142925e918807da81e3e3c980d9f5ffcce3d962556e3d924ad0d",
+      "current_sha256": "9ad4c059bcd4e5261e8771d3327e2634b11780e995f37443eb70134ba85cecc9",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/backends/native_event.py": {
+      "baseline_sha256": "7d554180361ae1937d38800fe8901a88a57b59e97b48763eb47702497f460ce1",
+      "current_sha256": "ea1cc795f070efea706ed0281ae943553d2fafd7e0d10936c2f86783716472ae",
+      "responsibility": "step_dispatch_and_actual_counters"
+    },
+    "src/quantbt/backends/native_step_access.py": {
+      "baseline_sha256": null,
+      "current_sha256": "d702f4f2b72fe298697d37caa0a82587e2b3800e82019d93a6f87f3257d630b1",
+      "responsibility": "step_dispatch_and_actual_counters"
+    },
+    "src/quantbt/backtester.py": {
+      "baseline_sha256": "01cb49bbd89c63770640592b0afc83a5f1de01cf1009314b53a844753192977b",
+      "current_sha256": "e1e4ecaa0c738ab176381d706b8a71be4f3b0c70a9056e0fc127b1f279525ff5",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/core/results.py": {
+      "baseline_sha256": "bc353f9314b45db19c21611ee08d0f7f8d787fca8e2ffe3ed89d534948044339",
+      "current_sha256": "0637e164d32ea303da22e07a2a609a810e8cad6834eacc1ec3fee002686588d5",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/core/types.py": {
+      "baseline_sha256": "c01da85d019fab2853600ee5a742ec485739bc3fa29a3231c9dcf4ed172e4037",
+      "current_sha256": "76c162a779a00f7ef2d0fbb6b8b68b8af820212eb3a824b9bfc64122f74f12e1",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/diagnostics/apf/results.py": {
+      "baseline_sha256": "364da57c9d9b3a2eff13f986029b4bdea84b528acbf92439d9e8f7f0511a71f0",
+      "current_sha256": "8f88c2338eecc0490aa61c8e32679084eb81341e12865d1cf561802cb89769ee",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/diagnostics/apf/service.py": {
+      "baseline_sha256": "a05a3a51aa411ff449eff3a0910b4a9de43ce50a2f97e315c9e2777b606d3d07",
+      "current_sha256": "69a5e243f2bfa0b31b0083bdae265e923e12785c9e28df3c46b19560d65a3c2b",
+      "responsibility": "apf_validation_cache_and_identical_depth_recurrence"
+    },
+    "src/quantbt/diagnostics/decisions/report.py": {
+      "baseline_sha256": "0380c3af690b191850d374df76c5eedf9835c3bb315ab9f4c747deb5e7f31f53",
+      "current_sha256": "b0b1230f49391b28dbb4cb60d936ba747ea23158e5dd8f6bb2b3dea709ef9be9",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/endpoint.py": {
+      "baseline_sha256": "c2dc01a1bb7230ed36ab93318807155de96f6dac97adef98b5bd0f83cadd9547",
+      "current_sha256": "d828d609cfbee9dc22a963a3a023a85455adbdf3151596e729ca4a6d2fdc0c96",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/metrics/reporting/drawdown.py": {
+      "baseline_sha256": "c64f5ff987b97a09b5d5d2ac4a5bb0b6de81225b05f5acaf45179e8fbf202311",
+      "current_sha256": "c9971eae467f05ee0155f859b8b3e7a19383bbcd8aa8aa9d89e39e0ddf957b7a",
+      "responsibility": "apf_validation_cache_and_identical_depth_recurrence"
+    },
+    "src/quantbt/portfolio.py": {
+      "baseline_sha256": "42e62ed7736ccf439bb1edc891d03d8aa0ba65b2b4551d9c63d0635b9ef56a38",
+      "current_sha256": "2ce2a1d4c4ebb73ab81df7588a6866c8c4c737a155104b824612be20108dade8",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/__init__.py": {
+      "baseline_sha256": "d3469dc0e606bdc5fecd644ff9165be05236763a764d57d9fb6ff93a25b09a47",
+      "current_sha256": "d61f3cb213676a04ff371e566afb7d1dcafd92b1a0dc3557bf476491a2301888",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_account.py": {
+      "baseline_sha256": null,
+      "current_sha256": "d08dfaf8c71fe192e00367e52d1ca81b9316ee214285f2c566e24d3ec66417fb",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_apf.py": {
+      "baseline_sha256": null,
+      "current_sha256": "5dc5ae88f86613c373630c243eb9c17e60d8522bc7b093dbac251482137f63cd",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_api.py": {
+      "baseline_sha256": null,
+      "current_sha256": "6fc59ec72da4ade744c8b7227e2c5c306868d0af3dfe837242929004c810b6ce",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_data.py": {
+      "baseline_sha256": null,
+      "current_sha256": "521e4e94a97eb44c154f3e218b0035fa65d895ed91d5693a9244db32fe3bff0a",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_financial.py": {
+      "baseline_sha256": null,
+      "current_sha256": "b22c08f949b09c9ce804f0358d798e34d125162e9ce08f19fe2565ea960a7c6b",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_layout.py": {
+      "baseline_sha256": null,
+      "current_sha256": "cf61583b75dd5e660a1185f60061da7e8dd82c438472f89d9145c22022c31827",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_renderer.py": {
+      "baseline_sha256": null,
+      "current_sha256": "3dfb7f175300ae8c41bcc4ab77f20c483abb42ecc02909790a3c934e09d16e0e",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_research.py": {
+      "baseline_sha256": null,
+      "current_sha256": "b5bd85fae3bcd9613800e4c0d67107f3e642df72272b917008b1556afd751569",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_retained.py": {
+      "baseline_sha256": null,
+      "current_sha256": "e0bb692cf226d6adf408ed2d3f35f8ff9c5277c908cab680a539bc79bfd5962c",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_types.py": {
+      "baseline_sha256": null,
+      "current_sha256": "a2daa951487f7555965b656b463faa42eb8c567577c7bd7cc3419b3642e4f7bf",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_views.py": {
+      "baseline_sha256": null,
+      "current_sha256": "237ff9001a18e742246711bfcefb3a7a0901fd445cbf906e7ea00cf335d98f79",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/domain_wfo.py": {
+      "baseline_sha256": null,
+      "current_sha256": "18674691a48a64823d321f2e37d058e9cb2c10758774bbad58f7d617e0c38960",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/viz/plots.py": {
+      "baseline_sha256": "68ce68eea6e2bfb51cd4c2ee035f04b08c03fb00036491dfd456f5c845911f81",
+      "current_sha256": "d73db6687286395691c9b98010bb4257fa46ba89e08f47c621d8a620b1b0b6d9",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    },
+    "src/quantbt/wfo_execution.py": {
+      "baseline_sha256": "21ef1731ff388a0c7d4eaac7f6da715106aed7f174ccf3dd43a35e449624f6d4",
+      "current_sha256": "0bb5c364712a7ce799a4ee4c5e40bc1a22c37655315eb69ac8a43a69b4543578",
+      "responsibility": "cold_public_views_and_explicit_unsupported_wfo"
+    }
+  },
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12115.current_source_scope.v1",
+  "scope": "SOURCE_BOUND_ONLY_NOT_INSTALLED_OR_RELEASE_CERTIFICATION"
+}

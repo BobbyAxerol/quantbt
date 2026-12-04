@@ -1,5 +1,17 @@
 # Fast Intrabar Bracket And Fill Replay
 
+Read [conditional execution and portfolio boundaries](conditional_execution.md)
+before treating an intrabar signal as a limit entry or portfolio protection.
+The bracket family enters at the eligible open. TP/SL order depends on its
+declared policy/path; accounting or net-episode win rate cannot establish
+observed intrabar chronology.
+
+For a new declared-path experiment, use
+[`QuantBTEndpoint.intrabar_bracket_chronological`](ohlcv_execution.md).
+It requires OHLC/OLHC, uses post-fee entry admission and ordered maintenance,
+and defaults to audit without forced terminal close. The historical examples
+below preserve their original factory/default reproduction contract.
+
 Optional meta-enabled WFO uses the existing financial endpoint through
 `QuantBTEndpoint.walk_forward(execution_endpoint=financial, target_mode="intrabar", ...)`.
 The [stable typed call and fold-account contract](meta_selection/EXECUTION_WFO.md)
@@ -163,6 +175,42 @@ For a short, the same conservative loss-first rule applies.
 Gap stops fill at the open when the open is worse than the trigger. Take-profit
 uses limit-style behavior by default.
 
+The candidate adds the opt-in contract
+`ExecutionContract.intrabar_bracket_chronological(same_bar_policy=...)` to the
+existing reference, compiled Numba (scalar/session) and explicit Rust routes. An explicit `OHLC_PATH` or
+`OLHC_PATH` is mandatory. It uses post-entry-fee admission, checks genuine
+opening maintenance before ordinary exits, rechecks after funding, and orders
+maintenance/SL/TP by first passage along the declared path (risk first at ties).
+The Rust route requires `native_intrabar_ordered_risk_v1` schema1 and rejects
+older wheels before execute. Numba executes this single-TP contract with actual
+nopython kernels; multi-TP remains explicitly unsupported there. The legacy
+`intrabar_bracket_v1` default remains unchanged for
+reproduction; agreement with it is not proof of chronological margin correctness.
+This is a modeled last-price gross-cross/netting convention, not exchange
+liquidation or observed tick order. Current qualification is recorded in the
+[P0 report](upgrades/q121-16/INTRABAR_ORDERED_RISK_REPORT.md) and
+[compiled continuation](upgrades/q121-16/INTRABAR_NUMBA_CHRONOLOGY_REPORT.md):
+matched account/retention/prepared controls and full cold readbacks are qualified locally. That does not certify
+whole WFO or the final installed core artifact pair.
+
+The reference endpoint preserves the oracle's `result.liquidated` and
+`result.liquidation_bar` on the common result surface, including `False/-1`
+when liquidation did not occur. These agree with its metadata and actual fill
+trace; projecting them does not rerun execution or change the liquidation model.
+
+Explicit `ohlc_path` and `olhc_path` start at the open. If exactly one carried
+protection is crossed there, including equality, it wins before later high/low
+touches. Stops still use worse-open pricing and declared slippage/tick rules;
+TP still uses the declared conservative limit or open-improvement gap policy.
+If neither or both protections cross at the open, the existing named H/L
+priority applies. Conservative/stop-first/TP-first defaults are unchanged.
+The ambiguity flag continues to record whole-bar dual touches, even when an
+explicit named path resolves their order. This is a modeled path, not observed
+tick chronology or an OKX venue guarantee. The candidate correction changes
+explicit named-path gap outcomes; affected native/compiled/installed paths
+require fresh qualification before release. See the
+[source admission](upgrades/q121-16/INTRABAR_NAMED_OPEN_SOURCE_ADMISSION.md).
+
 ## Report Levels
 
 | Level | Best use | Fill ledger |
@@ -318,6 +366,17 @@ The prepared runner caches strict OHLCV arrays, timestamps, funding arrays,
 quantity constraints, validation certificate, data signature, and frozen profile
 metadata. Use this in WFO/Optuna loops where market tape is fixed and only the
 intent changes.
+
+The candidate uses `quantbt.intrabar.prepared_financial.v2` for Python prepared
+profile identity. The complete execution contract and preparation config are
+bound, not just market/account fields. Changing financial config, active funding
+values/index, configured clocks or runner-owned contract/session policy requires
+fresh preparation and fails before execution. Old serialized/unbound handles
+also require fresh preparation. `profile_metadata` is an inspection projection;
+editing it or a previous result cannot change the authoritative binding. Output
+retention overrides remain allowed. Native request IDs are not changed by this
+Python profile version. Active Series funding-config validation hashes the full
+Series, so its per-run cost must be budgeted rather than called constant-time.
 
 With `QuantBTEndpoint.intrabar_bracket_rust(...)`, the same runner additionally
 owns one validated native market handle and its UTC timestamp index. Each new

@@ -1,0 +1,961 @@
+{
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "closing_test": "Admit a versioned producer/reader contract for a full lower-bar route. Preserve finalized observation phases and prefix across stream grid delivery and restart, verify full V2 lineage and signed observations, and rerun relevant END/EX1 cases with Q121, endpoint, metrics and RI owner evidence.",
+  "fixture": {
+    "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/fixture.json",
+    "sha256": "7aef90cee96bdf21fcd87e7ffc65075de778dc0549d5471d2510845c443718dc"
+  },
+  "group": 7,
+  "guide_cases": [
+    "OMA:DAT-04",
+    "OMA:DAT-05",
+    "OMA:DAT-06",
+    "OMA:END-08",
+    "OMA:MET-04"
+  ],
+  "inspected_tip": {
+    "OMA": "2ac36e00d1da8c01207a1132a909ea90e4bc223d",
+    "Q121": "130087e76c53e982961832c9b7590c7a3ac7714b",
+    "RI": "3d82bb7ce4502b0eec5baa9da582f4c2aebc944d"
+  },
+  "lane_receipts": {
+    "initial_append_harness": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-24/admission.json",
+        "sha256": "51626c6d8272bbd4f81341ce49a8587e56f8c4506ad2ba6584d7310954d3112b"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-24/cleanup.json",
+        "sha256": "8c4d9786a4561440c8338149adfd4e0317a2c2881bcbc0f9eb85422553ca5ccc"
+      },
+      "disposition": "NONPASS_HARNESS_REACHED_IMMUTABLE_NATIVE_GRID_REFUSAL",
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-24/journal.jsonl",
+        "sha256": "ecb05d527dbc27a54ea6cdf58fbdd700362d129a269967a3b7e9d3de7bcf9318"
+      },
+      "max_allocated_scratch_bytes": 30031872,
+      "max_rss_bytes": 217440256,
+      "observed_free_bytes_delta": 30035968,
+      "observed_free_inodes_delta": 25,
+      "protected_files": 30,
+      "runs": [
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-24/source-install.log",
+            "sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc"
+          },
+          "name": "source-install",
+          "wall_seconds": 1.6
+        },
+        {
+          "exit_code": 1,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-24/source-stream.log",
+            "sha256": "9d96611b0988043b3575af6465d9463aa31ced8dd7aa2e6a5b093dab42a1e17a"
+          },
+          "name": "source-stream",
+          "wall_seconds": 5.57
+        }
+      ]
+    },
+    "initial_grid_harness": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-22/admission.json",
+        "sha256": "ef8afb1b9765f681de7c2cec3ab7f73ca4c454da2d62e19c313fd0b4862fbef5"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-22/cleanup.json",
+        "sha256": "48490ba0cf96f6a7083977cb90b7b8fc74eaea4ac75734462366a8328a7d2294"
+      },
+      "disposition": "NONPASS_HARNESS_ASSUMED_SINGLE_GRID_AND_TERMINAL_CLOCK_ROW",
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-22/journal.jsonl",
+        "sha256": "bd11702e4338290d1fe31151d54b8e49a1d78e0b7096f2513fa05f90ea0873dc"
+      },
+      "max_allocated_scratch_bytes": 30031872,
+      "max_rss_bytes": 215597056,
+      "observed_free_bytes_delta": 30035968,
+      "observed_free_inodes_delta": 25,
+      "protected_files": 24,
+      "runs": [
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-22/source-install.log",
+            "sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc"
+          },
+          "name": "source-install",
+          "wall_seconds": 1.8
+        },
+        {
+          "exit_code": 1,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-22/source-minute.log",
+            "sha256": "b6570daffc25a5ccc50e1b4c3b343b99e33ac8208b348b6e737469e1bdd8099e"
+          },
+          "name": "source-minute",
+          "wall_seconds": 5.45
+        }
+      ]
+    },
+    "prepared_and_consumers": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/admission.json",
+        "sha256": "b879454320856131c5b2439e40c7e67363e00ece141fdf66df4d03c5e57223e3"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/cleanup.json",
+        "sha256": "265f73290dd8d5ad9308211ed29251f9402b9bc7ac1eabc962a9d06cbe692eae"
+      },
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/journal.jsonl",
+        "sha256": "73ea77af8eb08c7ee337d9733f16fd6adbb2edb16ee23a3f0e415595d346f399"
+      },
+      "max_allocated_scratch_bytes": 141647872,
+      "max_rss_bytes": 216293376,
+      "observed_free_bytes_delta": 141651968,
+      "observed_free_inodes_delta": 3585,
+      "protected_files": 58,
+      "runs": [
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/source-install.log",
+            "sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc"
+          },
+          "name": "source-install",
+          "wall_seconds": 1.74
+        },
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/source-minute.log",
+            "sha256": "89058c0d35ef33930d756d7041c431209897a64f12261b407090b2120df53006"
+          },
+          "name": "source-minute",
+          "wall_seconds": 6.47
+        },
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/direct-install.log",
+            "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+          },
+          "name": "direct-install",
+          "wall_seconds": 4.14
+        },
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/direct-minute.log",
+            "sha256": "fdd508a7f4f81fa1b63feca15eef27bc4e218bcf57e3d1ee163ab86808550e04"
+          },
+          "name": "direct-minute",
+          "wall_seconds": 5.45
+        },
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/rebuilt-install.log",
+            "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+          },
+          "name": "rebuilt-install",
+          "wall_seconds": 4.22
+        },
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/rebuilt-minute.log",
+            "sha256": "35e6e947245f07b534ab4e5c68436da4fc8f2b9233ca25aefabe24aadfdce853"
+          },
+          "name": "rebuilt-minute",
+          "wall_seconds": 5.4
+        }
+      ]
+    },
+    "stream_boundary": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/admission.json",
+        "sha256": "70d64c6f4a0549e82be28adb9dfdbb33e0e26645fc9d678bf63e3a4ffecf1d9b"
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/cleanup.json",
+        "sha256": "79cacb46b957c6f68ba9ce4d210dfdd0c19ed70d2b35bb6d0a4e3e1005e5acb8"
+      },
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/journal.jsonl",
+        "sha256": "09d5b54db6aa447ac4d63b4f3842e9ca85f5aad17913e6b3eef2081332774218"
+      },
+      "max_allocated_scratch_bytes": 141647872,
+      "max_rss_bytes": 217374720,
+      "observed_free_bytes_delta": 141651968,
+      "observed_free_inodes_delta": 3585,
+      "protected_files": 43,
+      "runs": [
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/source-install.log",
+            "sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc"
+          },
+          "name": "source-install",
+          "wall_seconds": 2.33
+        },
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/source-stream.log",
+            "sha256": "1e6be0837a6583da5cea553ac1a1eb8280926d1035b7434aeb2618878e7e4ef7"
+          },
+          "name": "source-stream",
+          "wall_seconds": 8.99
+        },
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/direct-install.log",
+            "sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e"
+          },
+          "name": "direct-install",
+          "wall_seconds": 5.17
+        },
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/direct-stream.log",
+            "sha256": "3c5444f193dfe012fb15ec201710a72aa2b88286cfa429af39b04ffe8f071925"
+          },
+          "name": "direct-stream",
+          "wall_seconds": 5.55
+        },
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/rebuilt-install.log",
+            "sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818"
+          },
+          "name": "rebuilt-install",
+          "wall_seconds": 5.39
+        },
+        {
+          "exit_code": 0,
+          "log": {
+            "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/rebuilt-stream.log",
+            "sha256": "c5dcffaf7af0e0d4e5b536270aa175807b36c77faf3afdc1a29df6bc694f0ca5"
+          },
+          "name": "rebuilt-stream",
+          "wall_seconds": 6.0
+        }
+      ]
+    }
+  },
+  "raw_qualified_inputs": {
+    "baseline": {
+      "market_manifest": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/baseline-market-manifest.json",
+        "sha256": "96171c6e712e2b29dceba670160caf548945016ccc960146b3aff7a7c27e8e0f"
+      },
+      "market_rows": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/baseline-market-rows.json",
+        "sha256": "4fc4dd58db44f6513465939c1c605574f1c5863d6b334656cd2b59f37a82c225"
+      },
+      "parent_manifest": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/baseline-parent-manifest.json",
+        "sha256": "6a36cc857f4d3d5dc35bc914d05af773bf5f567728fb42ae92b531bcfa9977c0"
+      },
+      "parent_rows": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/baseline-parent-rows.json",
+        "sha256": "2d086e58999d82e4b56c695b1fd321205966d8a383758a2a426ae6d0e399f7ee"
+      }
+    },
+    "on-time-mark": {
+      "market_manifest": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/on-time-mark-market-manifest.json",
+        "sha256": "a891cbd4f56efe7474462690df325159651405d794cd636e0c81a5acc8eb109e"
+      },
+      "market_rows": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/on-time-mark-market-rows.json",
+        "sha256": "962d0ec5fa2384411e506648d25395988e488370b4eeda0eb02156c4e5c930e0"
+      },
+      "parent_manifest": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/on-time-mark-parent-manifest.json",
+        "sha256": "6a36cc857f4d3d5dc35bc914d05af773bf5f567728fb42ae92b531bcfa9977c0"
+      },
+      "parent_rows": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/on-time-mark-parent-rows.json",
+        "sha256": "2d086e58999d82e4b56c695b1fd321205966d8a383758a2a426ae6d0e399f7ee"
+      }
+    },
+    "revised-mark": {
+      "market_manifest": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/revised-mark-market-manifest.json",
+        "sha256": "a052bb6861e05a701e9e3c950b44e8628fea9da78923870ce6dfecc660e4198b"
+      },
+      "market_rows": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/revised-mark-market-rows.json",
+        "sha256": "3824175fcae20125a8bc5b016e066ce1c70fa009794f759feea54330910a61e5"
+      },
+      "parent_manifest": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/revised-mark-parent-manifest.json",
+        "sha256": "6a36cc857f4d3d5dc35bc914d05af773bf5f567728fb42ae92b531bcfa9977c0"
+      },
+      "parent_rows": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/revised-mark-parent-rows.json",
+        "sha256": "2d086e58999d82e4b56c695b1fd321205966d8a383758a2a426ae6d0e399f7ee"
+      }
+    },
+    "zero-volume": {
+      "market_manifest": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/zero-volume-market-manifest.json",
+        "sha256": "88a226fd659b8ceca0cbf381ca36dec32d722b03d5aa23e2fbda556730782b25"
+      },
+      "market_rows": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/zero-volume-market-rows.json",
+        "sha256": "1f543d02bc26a26f52cd49b220aa3eeb9741e35681edd57c1843ee7c3e482e7f"
+      },
+      "parent_manifest": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/zero-volume-parent-manifest.json",
+        "sha256": "f74ce96828d530e4e7bb18b526ce613f9831cd5cf09718fdced391c3772c0b23"
+      },
+      "parent_rows": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/zero-volume-parent-rows.json",
+        "sha256": "76424aba9adf2cd7bc3632e40e001d14cef697e3b826a714e265962043ef1192"
+      }
+    }
+  },
+  "roles": {
+    "direct": {
+      "control_cases": 8,
+      "elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/direct.xml",
+        "sha256": "fe80811bb3cf2ff19d3190e7376ee7c0944d3f597e8aa662d539fdeb1668de59"
+      },
+      "minute_result": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/direct-result.json",
+        "sha256": "b691b9e6e174a962c68bd90e671e03b4e088401907390ba6ff541608125e8731"
+      },
+      "stream_result": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/direct-result.json",
+        "sha256": "983079fd28ef56ee49d3cf900e35439a1a6dabfb24fa1e5a46dc6960e318f803"
+      }
+    },
+    "rebuilt": {
+      "control_cases": 8,
+      "elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/rebuilt.xml",
+        "sha256": "37e006d207edfd93933831a92668e38aea173dc8cf480c5b1a5b70baaa821fb7"
+      },
+      "minute_result": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/rebuilt-result.json",
+        "sha256": "32f0eb27cab9ae1654c2f227edd4d107ba853765fe1fcf6cd1311e35f530849d"
+      },
+      "stream_result": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/rebuilt-result.json",
+        "sha256": "9ac4d8a2e8dead9698b128b40258e23fd8c97d80502ae364a980382d4bffcf74"
+      }
+    },
+    "source": {
+      "control_cases": 8,
+      "elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/source.xml",
+        "sha256": "9d52c13693f0e8c1a56aa2edadbbf6d62c1c9351da33f2dfefd316bda2c76d70"
+      },
+      "minute_result": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/source-result.json",
+        "sha256": "4d4629d50b0af4f11faab9291d1b4e7f8777df03a6721f50581f6439e96a7124"
+      },
+      "stream_result": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/source-result.json",
+        "sha256": "3d36b61655c3a20aec88ddbd35b6612a9e2ba0c3ca2d836bbe9b1d26c66bd947"
+      }
+    }
+  },
+  "route_authorities": [
+    {
+      "evidence": "Separate qualified trade, mark, index, FX and missing debt; retained parent signal; reject unavailable final minute.",
+      "owner": "data/preparation",
+      "route": "resolve_minute_data",
+      "source": "src/quantbt/contracts/minute_resolution.py"
+    },
+    {
+      "evidence": "Trade-volume mutations affect finite modeled fills after the qualified market boundary; client prefix remains equal before the receipt.",
+      "owner": "Q121 and OMA modeled profile",
+      "route": "QuantBTEndpoint.event_driven(..., input_mode=strategy).simulate",
+      "source": "src/quantbt/endpoint.py and existing native financial owner"
+    },
+    {
+      "evidence": "Late mark remains unavailable at minute 1; independent grid and terminal observations at minute 2; zero cash postings and unchanged existing position.",
+      "owner": "Q121 ledger with OMA/metrics projection",
+      "route": "QuantBTEndpoint.fill_replay followed by result.fixed_fact_valuation",
+      "source": "src/quantbt/metrics/financial_fixed_valuation.py"
+    },
+    {
+      "evidence": "Grid changes refuse before session state changes. Finalized unchanged-grid append validates full original chain and equals matched static retained observations. Fixed-fact reader refuses stream binding V2.",
+      "owner": "Q121 with OMA/RI reader review",
+      "route": "NativeFinancialStreamSessionV2.append and result",
+      "source": "rust/native_event/src/feedback_financial/stream.rs and src/quantbt/core/financial_stream_binding.py"
+    }
+  ],
+  "schema": "quantbt.oma.phase12.minute-route-boundary.v1",
+  "scope": "One supplied synthetic parent signal and two final trade minutes. Explicit harness lowering into two separate existing routes. No dynamic producer or shared market/risk execution claim.",
+  "status": "SCOPED_PREPARATION_AND_CONSUMERS_PASS_FULL_PRODUCER_OPEN",
+  "stream_boundary": {
+    "append_changed_grid_rejection": "financial stream: changed immutable observation/risk/audit/execution policy",
+    "appended_stream_rejection": "VALUATION_EXECUTION_BINDING_REQUIRED: result: use an executed audited static financial request; Correct the declared inputs or request a supported contract",
+    "chain_generations": 2,
+    "changed_grid_preserved_frontier": true,
+    "dense_one_shot_retained": {
+      "clocks": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          60000000000,
+          60000000000,
+          60000000000,
+          60000000000
+        ],
+        [
+          120000000000,
+          120000000000,
+          120000000000,
+          120000000000
+        ],
+        [
+          120000000000,
+          120000000000,
+          120000000000,
+          120000000000
+        ]
+      ],
+      "complete": true,
+      "flows": [],
+      "kinds": [
+        0,
+        4,
+        4,
+        5
+      ],
+      "nav": [
+        1000.0,
+        null,
+        990.0,
+        990.0
+      ],
+      "postings": 0
+    },
+    "full_retained": {
+      "clocks": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          60000000000,
+          60000000000,
+          60000000000,
+          60000000000
+        ],
+        [
+          120000000000,
+          120000000000,
+          120000000000,
+          120000000000
+        ]
+      ],
+      "complete": true,
+      "flows": [],
+      "kinds": [
+        0,
+        4,
+        5
+      ],
+      "nav": [
+        1000.0,
+        null,
+        990.0
+      ],
+      "postings": 0
+    },
+    "identical_native_observations": true,
+    "mark_record": "mark-0",
+    "one_stream_rejection": "VALUATION_EXECUTION_BINDING_REQUIRED: result: use an executed audited static financial request; Correct the declared inputs or request a supported contract",
+    "raw_prefix": {
+      "clocks": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          60000000000,
+          60000000000,
+          60000000000,
+          60000000000
+        ]
+      ],
+      "complete": false,
+      "flows": [],
+      "kinds": [
+        0,
+        4
+      ],
+      "nav": [
+        1000.0,
+        null
+      ],
+      "postings": 0
+    },
+    "requested_grid": [
+      60000000000,
+      120000000000
+    ],
+    "static_fixed_path": [
+      1000.0,
+      null,
+      990.0,
+      990.0
+    ],
+    "static_status": "UNAVAILABLE"
+  },
+  "utc": "2026-12-01T04:43:50.912289+00:00",
+  "variant_summary": {
+    "baseline": {
+      "data_fingerprint": "1164a9d36be781b857d6f16bfee6e4a4285e60bd2cb07f7baaab69332eee6b90",
+      "execution_ids": [
+        "trade-0",
+        "trade-1"
+      ],
+      "market_source_sha256": "b7b5dc064b0d291831daa7855cd73620fc0dc650483c12b06c60560cbdb29750",
+      "order_fill_clocks": [
+        [
+          10,
+          60000000000,
+          60000000020
+        ],
+        [
+          20,
+          120000000000,
+          120000000020
+        ]
+      ],
+      "order_fills": [
+        [
+          10,
+          100,
+          10
+        ],
+        [
+          20,
+          100,
+          5
+        ]
+      ],
+      "parent_source_sha256": "bbd7319daa6e2fddd2cd2702acfb1bb06442533574109d7c0450ea50fbbe9703",
+      "preparation_error": "MINUTE_UNAVAILABLE: known_at_ns: confirmed bar is outside the declared availability cutoff; Correct the declared inputs or request a supported contract",
+      "recipient_responses": {
+        "1": 60000000022
+      },
+      "roles": {
+        "debt": {
+          "record_ids": [
+            null,
+            null
+          ],
+          "status": [
+            "ROLE_NOT_QUALIFIED",
+            "ROLE_NOT_QUALIFIED"
+          ]
+        },
+        "fx": {
+          "record_ids": [
+            "fx-0",
+            "fx-0"
+          ],
+          "status": [
+            "READY",
+            "READY"
+          ]
+        },
+        "index": {
+          "record_ids": [
+            "index-0",
+            "index-0"
+          ],
+          "status": [
+            "READY",
+            "READY"
+          ]
+        },
+        "mark": {
+          "record_ids": [
+            null,
+            "mark-0"
+          ],
+          "status": [
+            "UNAVAILABLE",
+            "READY"
+          ]
+        }
+      },
+      "valuation": {
+        "drawdown_depth": null,
+        "economic_nav": [
+          1000.0,
+          null,
+          990.0,
+          990.0
+        ],
+        "observation_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "positions": [
+          1
+        ],
+        "postings": 0,
+        "projected_mark_record_ids": [
+          "mark-0"
+        ],
+        "reason": "INVALID_NATIVE_NAV:StaleMark(InstrumentId(0))",
+        "status": "UNAVAILABLE",
+        "times": [
+          0,
+          60000000000,
+          120000000000,
+          120000000000
+        ]
+      }
+    },
+    "on-time-mark": {
+      "data_fingerprint": "fdf259c611c32e96ef2efcfa41e51a6eff9f162dcc8e480e93442c16f84121da",
+      "execution_ids": [
+        "trade-0",
+        "trade-1"
+      ],
+      "market_source_sha256": "e57d29ca94c40793d62fccf8f1280f551656a26699720577582fb56c17a1813b",
+      "order_fill_clocks": [
+        [
+          10,
+          60000000000,
+          60000000020
+        ],
+        [
+          20,
+          120000000000,
+          120000000020
+        ]
+      ],
+      "order_fills": [
+        [
+          10,
+          100,
+          10
+        ],
+        [
+          20,
+          100,
+          5
+        ]
+      ],
+      "parent_source_sha256": "bbd7319daa6e2fddd2cd2702acfb1bb06442533574109d7c0450ea50fbbe9703",
+      "preparation_error": "MINUTE_UNAVAILABLE: known_at_ns: confirmed bar is outside the declared availability cutoff; Correct the declared inputs or request a supported contract",
+      "recipient_responses": {
+        "1": 60000000022
+      },
+      "roles": {
+        "debt": {
+          "record_ids": [
+            null,
+            null
+          ],
+          "status": [
+            "ROLE_NOT_QUALIFIED",
+            "ROLE_NOT_QUALIFIED"
+          ]
+        },
+        "fx": {
+          "record_ids": [
+            "fx-0",
+            "fx-0"
+          ],
+          "status": [
+            "READY",
+            "READY"
+          ]
+        },
+        "index": {
+          "record_ids": [
+            "index-0",
+            "index-0"
+          ],
+          "status": [
+            "READY",
+            "READY"
+          ]
+        },
+        "mark": {
+          "record_ids": [
+            "mark-0",
+            "mark-0"
+          ],
+          "status": [
+            "READY",
+            "READY"
+          ]
+        }
+      },
+      "valuation": {
+        "drawdown_depth": 0.010000000000000009,
+        "economic_nav": [
+          1000.0,
+          990.0,
+          990.0,
+          990.0
+        ],
+        "observation_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "positions": [
+          1
+        ],
+        "postings": 0,
+        "projected_mark_record_ids": [
+          "mark-0"
+        ],
+        "reason": null,
+        "status": "VALID",
+        "times": [
+          0,
+          60000000000,
+          120000000000,
+          120000000000
+        ]
+      }
+    },
+    "revised-mark": {
+      "data_fingerprint": "c9f1c3e265893438b5876b6dc0fa9f50d42330c22ca75bbf1edbe9acd896a0e4",
+      "execution_ids": [
+        "trade-0",
+        "trade-1"
+      ],
+      "market_source_sha256": "34986e828ae983d0d65b326d6fe3ac6cac6d18a4c78e62f2c88f617c259052c2",
+      "order_fill_clocks": [
+        [
+          10,
+          60000000000,
+          60000000020
+        ],
+        [
+          20,
+          120000000000,
+          120000000020
+        ]
+      ],
+      "order_fills": [
+        [
+          10,
+          100,
+          10
+        ],
+        [
+          20,
+          100,
+          5
+        ]
+      ],
+      "parent_source_sha256": "bbd7319daa6e2fddd2cd2702acfb1bb06442533574109d7c0450ea50fbbe9703",
+      "preparation_error": "MINUTE_UNAVAILABLE: known_at_ns: confirmed bar is outside the declared availability cutoff; Correct the declared inputs or request a supported contract",
+      "recipient_responses": {
+        "1": 60000000022
+      },
+      "roles": {
+        "debt": {
+          "record_ids": [
+            null,
+            null
+          ],
+          "status": [
+            "ROLE_NOT_QUALIFIED",
+            "ROLE_NOT_QUALIFIED"
+          ]
+        },
+        "fx": {
+          "record_ids": [
+            "fx-0",
+            "fx-0"
+          ],
+          "status": [
+            "READY",
+            "READY"
+          ]
+        },
+        "index": {
+          "record_ids": [
+            "index-0",
+            "index-0"
+          ],
+          "status": [
+            "READY",
+            "READY"
+          ]
+        },
+        "mark": {
+          "record_ids": [
+            null,
+            "mark-0"
+          ],
+          "status": [
+            "UNAVAILABLE",
+            "READY"
+          ]
+        }
+      },
+      "valuation": {
+        "drawdown_depth": null,
+        "economic_nav": [
+          1000.0,
+          null,
+          980.0,
+          980.0
+        ],
+        "observation_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "positions": [
+          1
+        ],
+        "postings": 0,
+        "projected_mark_record_ids": [
+          "mark-0"
+        ],
+        "reason": "INVALID_NATIVE_NAV:StaleMark(InstrumentId(0))",
+        "status": "UNAVAILABLE",
+        "times": [
+          0,
+          60000000000,
+          120000000000,
+          120000000000
+        ]
+      }
+    },
+    "zero-volume": {
+      "data_fingerprint": "9b2720f3c77abd25e0f0afb468d818fcb55078072ace5faf30f978dcedad7c94",
+      "execution_ids": [
+        "trade-0",
+        "trade-1"
+      ],
+      "market_source_sha256": "721b8ffa80948eaca46c9f9e41583a49e7775643c3033b048b450b14a25b058f",
+      "order_fill_clocks": [
+        [
+          10,
+          120000000000,
+          120000000020
+        ]
+      ],
+      "order_fills": [
+        [
+          10,
+          100,
+          5
+        ]
+      ],
+      "parent_source_sha256": "095dc58d1bc7833a9cf3430ea268b62e9621c3205b057d24f645d6770d349f3a",
+      "preparation_error": "MINUTE_UNAVAILABLE: known_at_ns: confirmed bar is outside the declared availability cutoff; Correct the declared inputs or request a supported contract",
+      "recipient_responses": {
+        "2": 60000000022
+      },
+      "roles": {
+        "debt": {
+          "record_ids": [
+            null,
+            null
+          ],
+          "status": [
+            "ROLE_NOT_QUALIFIED",
+            "ROLE_NOT_QUALIFIED"
+          ]
+        },
+        "fx": {
+          "record_ids": [
+            "fx-0",
+            "fx-0"
+          ],
+          "status": [
+            "READY",
+            "READY"
+          ]
+        },
+        "index": {
+          "record_ids": [
+            "index-0",
+            "index-0"
+          ],
+          "status": [
+            "READY",
+            "READY"
+          ]
+        },
+        "mark": {
+          "record_ids": [
+            null,
+            "mark-0"
+          ],
+          "status": [
+            "UNAVAILABLE",
+            "READY"
+          ]
+        }
+      },
+      "valuation": {
+        "drawdown_depth": null,
+        "economic_nav": [
+          1000.0,
+          null,
+          990.0,
+          990.0
+        ],
+        "observation_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "positions": [
+          1
+        ],
+        "postings": 0,
+        "projected_mark_record_ids": [
+          "mark-0"
+        ],
+        "reason": "INVALID_NATIVE_NAV:StaleMark(InstrumentId(0))",
+        "status": "UNAVAILABLE",
+        "times": [
+          0,
+          60000000000,
+          120000000000,
+          120000000000
+        ]
+      }
+    }
+  },
+  "verified_goal_cleanup_count": 55
+}

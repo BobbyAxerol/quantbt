@@ -1,0 +1,82 @@
+{
+  "baseline": {
+    "maintenance_per_account": [
+      10,
+      40
+    ],
+    "margin_modes": [
+      "isolated",
+      "pooled cross"
+    ],
+    "new_fills": 0,
+    "pooled_maintenance": [
+      20,
+      80
+    ],
+    "unchanged_cash_positions_and_marks": true
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "3676b434c01e08c2d303c0aff1b77e59313f2de9b4d7d08f3e4f29d8bd586dfe",
+  "core_artifact_manifest_sha256": "ad18a76030f846451d5184deabd4f52a900b63139bedb3b9433cdf41b8554a1d",
+  "current": {
+    "available_cash": [
+      100,
+      100,
+      100,
+      100
+    ],
+    "lots": [
+      1,
+      -1
+    ],
+    "maintenance_per_account": [
+      10,
+      10
+    ],
+    "pooled_maintenance": 20
+  },
+  "direct_final_risk": {
+    "cases": 2,
+    "cash": [
+      423,
+      0,
+      201,
+      0
+    ],
+    "horizons": [
+      35,
+      45
+    ]
+  },
+  "general_status": "OPEN",
+  "inherited_global_custody_passed": false,
+  "native_wheel_sha256": "b1b1aa7e05bbbd311da1ba5818233d0a1ddb1d282960112847f7043156d48ae8",
+  "original_readback_sha256": "a9719a5a62bcd1960bc22052c913cf68d31a69de04d97159f668dd5e040ed7e0",
+  "per_role": {
+    "affected_native": 68,
+    "original_changed_packets_refused": 2,
+    "original_valid_packets_restored": 2
+  },
+  "rust": {
+    "ignored": 12,
+    "product": 47,
+    "unit": 1035
+  },
+  "software_gate_receipts": {
+    "build-core-import-risk-policy-02": "dd6f3bddc1d02bc825a4dacf55f9603b7926942b859463f7f8f46c98dbd44b84",
+    "build-native-import-risk-policy-01": "6829a3a1993c875a834b482c970cbf80bc134974132385432ea8a8afd71e4bba",
+    "focused-sdist-wheel-02": "ccc1e6f2d9ad06d63422e7df1997262fa988e61833fc855fd3d019d66f569597",
+    "focused-source-03": "effa377c792dfeabd07df81b9a51646c6c13d000a8153edbea23207c95d39ee3",
+    "focused-wheel-02": "bc019368f4eb75ef7a30de931439cbb287bb7161ec687fcbafd8c9540871855b",
+    "native-risk-policy-rust-01": "478ff2b3afbc266470c74fd98dcaf38a79b8e88426192667d315629af7955578",
+    "public-cold-sdist-wheel-02": "f679d022d8f364c7fb6557b9135deb33d791adc757ca4101b8fabdb51d8fed9e",
+    "public-cold-source-02": "69a142f3a35b6e765cab71da9ec434ce6b61444ec7cb8b9a727d1c86047e453a",
+    "public-cold-wheel-02": "328990bb4a24547f37d2f730839dc9b1625ebcaef33f3b4d3b351e2930a31e4e",
+    "public-direct-risk-02": "3a182db36b1d8fe645db26607e4a475e4d5d94d6ec4f060163bc7b8634b9f1ca",
+    "public-risk-smoke-04": "ef2a442ffb2bf1f8b0cb2de61fd71d4174b15afc42c13326b1ea7a770c69e9b4",
+    "strict-recorded-integrity-source-01": "980a3f027a4862e43251fadb5767c0c09e76a3e70762f3f1505282d7d31fce59"
+  },
+  "status": "SCOPED_NATIVE_IMPORTED_V6_RISK_POLICY_CONTINUITY_PASS",
+  "strict_pure_source": 3319,
+  "whole_requested_program_complete": false
+}

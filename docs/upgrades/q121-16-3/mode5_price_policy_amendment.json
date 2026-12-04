@@ -1,0 +1,18 @@
+{
+  "schema": "quantbt.q121163.mode5_price_policy_amendment.v1",
+  "status": "OWNER_APPROVED_NARROW_PREFLIGHT_EXTENSION",
+  "owner_reply": "Duyet sua hep Mode5/global + test (Khuyen nghi)",
+  "scope": "Opt-in prune_nonpositive_price_v1 on legacy Mode5/global execution search only",
+  "source": "src/quantbt/walkforward.py",
+  "before_sha256": "e729f52c10322bce40567e3330477063102608fd0aed0660bf957eabb916a2d2",
+  "after_sha256": "08c088986bd2ff0812c8788b2cf902a7045cfe16f6c5bc30a0bcf0b589edb6df",
+  "preserved": [
+    "Default raise behavior and typed finite-price cause requirement",
+    "All 256 attempts including PRUNED reasons and original rejected prices",
+    "Objectives, selectors, sampler, RNG, account and native artifact",
+    "No pruning of realized forward outcomes",
+    "No diagnostics-first Mode5 activation or other new mode/schedule activation"
+  ],
+  "historical_controls": "Prior native/account control receipts remain historical; final-source tests must qualify this preflight successor",
+  "later_phase_ci_publication": "NOT_AUTHORIZED"
+}

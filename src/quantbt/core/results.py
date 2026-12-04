@@ -12,6 +12,7 @@ from typing import Dict, List, Mapping, Sequence
 import numpy as np
 import pandas as pd
 
+from ..metrics.work_capture import observe_metric_call
 from .orders import Fill, OrderIntent, Trade
 from .types import BacktestResult
 
@@ -69,6 +70,7 @@ class BacktestResultV2:
     def daily_returns(self) -> pd.Series:
         return self.daily_equity.pct_change().dropna()
 
+    @observe_metric_call(source="BacktestResultV2.full_report", operation="report_request")
     def full_report(self, trading_days: int = 365, scope: str = "auto", *, reporting=None) -> Dict:
         """Return the standard QuantBT metrics dictionary for this result."""
         if reporting is not None:
@@ -92,8 +94,13 @@ class BacktestResultV2:
         print(format_metrics_report(report))
         return report
 
-    def quick_plot(self, theme: str = "dark", figsize: tuple = (14, 6), scope: str = "auto", *, reporting=None):
-        """Plot cumulative return and drawdown for this result."""
+    def quick_plot(self, theme: str = "dark", figsize: tuple = (14, 6), scope: str = "auto", *, reporting=None,
+                   view=None, preset=None, export=None):
+        """Plot this completed result; canonical domain views return a Figure."""
+        if view is not None or preset is not None or export is not None:
+            from ..viz.domain_api import plot_domain_result
+            return plot_domain_result(self,view=view,preset=preset,export=export,reporting=reporting,
+                scope=scope,theme=theme,figsize=figsize)
         if reporting is not None:
             from ..metrics.reporting.public import plot_completed_report
             return plot_completed_report(self, reporting, scope=scope, theme=theme, figsize=figsize)
@@ -101,11 +108,19 @@ class BacktestResultV2:
 
         return quick_plot(self, theme=theme, figsize=figsize, scope=scope)
 
-    def tearsheet(self, theme: str = "dark", benchmark=None, scope: str = "auto"):
+    def tearsheet(self, theme: str = "dark", benchmark=None, scope: str = "auto", *,
+                  view=None, preset=None, export=None, figsize=None):
         """Render the QuantBT tearsheet for this result."""
+        if view is not None or preset is not None or export is not None:
+            if benchmark is not None:
+                raise ValueError("domain comparisons require canonical baseline data, not an unqualified benchmark Series")
+            from ..viz.domain_api import plot_domain_result
+            return plot_domain_result(self,view=view,preset=preset,export=export,
+                scope=scope,theme=theme,figsize=figsize or (14,9))
         from ..viz import tearsheet
 
-        return tearsheet(self, theme=theme, benchmark=benchmark, scope=scope)
+        options = {} if figsize is None else {"figsize":figsize}
+        return tearsheet(self, theme=theme, benchmark=benchmark, scope=scope,**options)
 
     @classmethod
     def from_legacy(cls, result: BacktestResult) -> "BacktestResultV2":
@@ -160,6 +175,7 @@ class BacktestScalarScoreResult:
 
         return ResearchDecisionReport.from_result(self, access=access, source_ref=source_ref, **options)
 
+    @observe_metric_call(source="BacktestScalarScoreResult.full_report", operation="report_read")
     def full_report(self, trading_days: int = 365, scope: str = "auto", *, reporting=None) -> Dict:
         """Return the immutable report captured by the score execution."""
         if reporting is not None:
@@ -294,6 +310,7 @@ class NativeEventScoreResult:
     def maintenance_margin(self) -> np.ndarray:
         return self.accounting.maintenance_margin
 
+    @observe_metric_call(source="NativeEventScoreResult.full_report", operation="report_request")
     def full_report(self, trading_days: int = 365, scope: str = "auto", *, reporting=None) -> Dict:
         if reporting is not None:
             from ..metrics.reporting.public import reporting_metadata
@@ -380,6 +397,7 @@ class NativeEventScalarScoreResult:
     def total_turnover(self) -> float:
         return float(self.metadata.get("total_turnover", 0.0))
 
+    @observe_metric_call(source="NativeEventScalarScoreResult.full_report", operation="report_read")
     def full_report(self, trading_days: int = 365, scope: str = "auto", *, reporting=None) -> Dict:
         """Return the online report captured for this score run.
 

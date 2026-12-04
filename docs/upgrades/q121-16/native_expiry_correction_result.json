@@ -1,0 +1,1230 @@
+{
+  "admission_sha256": "9832edd2b082221a8e93aee65eae6a74b5bea830d8502d9554b2c20e517a5656",
+  "architecture": "PASS",
+  "base_commit": "34975f1d786fa473270f91c820eb6cc411892e76",
+  "baseline": {
+    "core": "f22e47eb041a675499871500b5f64bc77b80b5c22c4163478a571a7b541cee66",
+    "elf": "31f74506089b891a4df523254db7066426f1f069638d52bb2d4babee60f17af6",
+    "rows": {
+      "False/False/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1107,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "net": 78.0,
+        "reason": "financial stream: InvalidInput(\"execution after the imported native product trading boundary\")",
+        "stage": "middle-append",
+        "status": "FAIL"
+      },
+      "False/False/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1107,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "claims": {
+          "2002": [
+            0,
+            -2,
+            1
+          ],
+          "2003": [
+            10,
+            6,
+            1
+          ]
+        },
+        "net": 78.0,
+        "stage": "final-outcome",
+        "status": "PASS"
+      },
+      "False/True/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1091,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "net": 62.0,
+        "reason": "financial stream: InvalidInput(\"execution after the imported native product trading boundary\")",
+        "stage": "middle-append",
+        "status": "FAIL"
+      },
+      "False/True/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1091,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "claims": {
+          "2002": [
+            0,
+            -2,
+            1
+          ],
+          "2003": [
+            -10,
+            -6,
+            1
+          ]
+        },
+        "net": 62.0,
+        "stage": "final-outcome",
+        "status": "PASS"
+      },
+      "True/False/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1107,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "net": 78.0,
+        "reason": "financial stream: InvalidInput(\"execution after the imported native product trading boundary\")",
+        "stage": "middle-append",
+        "status": "FAIL"
+      },
+      "True/False/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1107,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "claims": {
+          "2002": [
+            0,
+            -2,
+            1
+          ],
+          "2003": [
+            10,
+            6,
+            1
+          ]
+        },
+        "net": 78.0,
+        "stage": "final-outcome",
+        "status": "PASS"
+      },
+      "True/True/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1091,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "net": 62.0,
+        "reason": "financial stream: InvalidInput(\"execution after the imported native product trading boundary\")",
+        "stage": "middle-append",
+        "status": "FAIL"
+      },
+      "True/True/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1091,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "claims": {
+          "2002": [
+            0,
+            -2,
+            1
+          ],
+          "2003": [
+            -10,
+            -6,
+            1
+          ]
+        },
+        "net": 62.0,
+        "stage": "final-outcome",
+        "status": "PASS"
+      }
+    },
+    "scratch_absent": true
+  },
+  "baseline_probe": {
+    "core": "f22e47eb041a675499871500b5f64bc77b80b5c22c4163478a571a7b541cee66",
+    "elf": "31f74506089b891a4df523254db7066426f1f069638d52bb2d4babee60f17af6",
+    "rows": {
+      "terminal-cumulative": {
+        "cut": 17,
+        "native_correction_bytes": 1762,
+        "native_order_bytes": 2622,
+        "native_pending_count": 3,
+        "python_preserved_correction": false
+      }
+    },
+    "scratch_absent": true
+  },
+  "cases": {
+    "depth_94_95": 20,
+    "direct_junit": "4f5ad69ec475140764eff1edf29401137cee40a92481b3795218dd60c23427de",
+    "direct_wheel": 783,
+    "focused": 18,
+    "new": 10
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "core_wheel_sha256": "10789d404149a2df0df78b7275f1b801b9af0d1c3a428dd57cd65f7621515b89",
+    "deduplicated_core_pairs": 3,
+    "host_processes": 166,
+    "native_producer_reused": true,
+    "native_wheel_sha256": "7ff67f4ad27a5279d723ce5a3b0f6bbef5e2c295b402a69ac475adaff8d6ff9a",
+    "observed_reclaimed_bytes": 7204864,
+    "preserved_hashes": 723,
+    "status": "PASS"
+  },
+  "cold": {
+    "capture": {
+      "archive": "13c7d0a2b1fd18a1e4304ac33f6c3cb4c96b44e5e6270087ac6724802b98e687",
+      "cases": {
+        "learned-hedged": {
+          "booked": {
+            "2002": [
+              0,
+              -2,
+              1
+            ],
+            "2003": [
+              -10,
+              -6,
+              1
+            ]
+          },
+          "cutoff": 17,
+          "packet": "2a2356bf9d18bce7d5f38f17221eabe221c828bf3a5ec3a3643bafb1bab0d4f0",
+          "registered": false
+        },
+        "registered-same-side": {
+          "booked": {
+            "2002": [
+              0,
+              -2,
+              1
+            ],
+            "2003": [
+              10,
+              6,
+              1
+            ]
+          },
+          "cutoff": 17,
+          "packet": "f6df11b714287822c9a0ce244f6500e972621ff93cfc493009566f4a56339d44",
+          "registered": true
+        }
+      },
+      "core_sha256": "10789d404149a2df0df78b7275f1b801b9af0d1c3a428dd57cd65f7621515b89",
+      "native_elf_sha256": "31f74506089b891a4df523254db7066426f1f069638d52bb2d4babee60f17af6",
+      "pid": 59
+    },
+    "compatibility": {
+      "archive": "498574246f208898f2e66cc62a9fe18b72b451fd25e5f05e884b3fb7486abffb",
+      "cases": {
+        "booked_unreceived": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                111,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                95,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": {
+            "2002": [
+              5,
+              0,
+              0
+            ],
+            "2003": [
+              5,
+              0,
+              0
+            ]
+          },
+          "clock": [
+            [
+              2004,
+              2004,
+              0,
+              22,
+              22,
+              26,
+              0,
+              "Exchange"
+            ],
+            [
+              2005,
+              2005,
+              0,
+              23,
+              23,
+              27,
+              0,
+              "Exchange"
+            ],
+            [
+              2052,
+              2052,
+              0,
+              28,
+              28,
+              31,
+              0,
+              "Exchange"
+            ],
+            [
+              2053,
+              2053,
+              0,
+              29,
+              29,
+              32,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 4.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -5.0,
+            "avg_pnl": 3.0,
+            "avg_profit": 11.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 3.0,
+            "largest_loss": -5.0,
+            "largest_win": 11.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.6458333333333334e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 3.0,
+            "net_pnl": 6.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 2.2,
+            "profit_factor": 2.2,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 0
+        },
+        "due_unbooked": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                111,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                95,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": {
+            "2002": [
+              5,
+              0,
+              0
+            ],
+            "2003": [
+              5,
+              0,
+              0
+            ]
+          },
+          "clock": [
+            [
+              2002,
+              2002,
+              0,
+              16,
+              17,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              2003,
+              2003,
+              0,
+              16,
+              17,
+              21,
+              0,
+              "Exchange"
+            ],
+            [
+              2004,
+              2004,
+              0,
+              22,
+              22,
+              26,
+              0,
+              "Exchange"
+            ],
+            [
+              2005,
+              2005,
+              0,
+              23,
+              23,
+              27,
+              0,
+              "Exchange"
+            ],
+            [
+              2052,
+              2052,
+              0,
+              28,
+              28,
+              31,
+              0,
+              "Exchange"
+            ],
+            [
+              2053,
+              2053,
+              0,
+              29,
+              29,
+              32,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 4.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -5.0,
+            "avg_pnl": 3.0,
+            "avg_profit": 11.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 3.0,
+            "largest_loss": -5.0,
+            "largest_win": 11.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.6458333333333334e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 3.0,
+            "net_pnl": 6.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 2.2,
+            "profit_factor": 2.2,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 0
+        }
+      },
+      "core_sha256": "10789d404149a2df0df78b7275f1b801b9af0d1c3a428dd57cd65f7621515b89",
+      "native_elf_sha256": "31f74506089b891a4df523254db7066426f1f069638d52bb2d4babee60f17af6",
+      "pid": 61
+    },
+    "restore": {
+      "archive": "13c7d0a2b1fd18a1e4304ac33f6c3cb4c96b44e5e6270087ac6724802b98e687",
+      "cases": {
+        "learned-hedged": {
+          "before_receipt": {
+            "2002": [
+              0,
+              -2,
+              1
+            ],
+            "2003": [
+              -10,
+              -6,
+              1
+            ]
+          },
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                1371,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                1091,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": {
+            "2002": [
+              0,
+              0,
+              1
+            ],
+            "2003": [
+              -10,
+              0,
+              1
+            ]
+          },
+          "clock": [
+            [
+              2050,
+              2050,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              2051,
+              2051,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              350,
+              350,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ],
+            [
+              351,
+              351,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 10.0,
+            "allocated_funding_cost": -1.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -109.0,
+            "avg_pnl": 31.0,
+            "avg_profit": 171.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 31.0,
+            "largest_loss": -109.0,
+            "largest_win": 171.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.9351851851851855e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 31.0,
+            "net_pnl": 62.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 1.5688073394495412,
+            "profit_factor": 1.5688073394495412,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 2
+        },
+        "registered-same-side": {
+          "before_receipt": {
+            "2002": [
+              0,
+              -2,
+              1
+            ],
+            "2003": [
+              10,
+              6,
+              1
+            ]
+          },
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                1371,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                1107,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": {
+            "2002": [
+              0,
+              0,
+              1
+            ],
+            "2003": [
+              10,
+              0,
+              1
+            ]
+          },
+          "clock": [
+            [
+              2050,
+              2050,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              2051,
+              2051,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              350,
+              350,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ],
+            [
+              351,
+              351,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 10.0,
+            "allocated_funding_cost": 11.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -93.0,
+            "avg_pnl": 39.0,
+            "avg_profit": 171.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 39.0,
+            "largest_loss": -93.0,
+            "largest_win": 171.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.9351851851851855e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 39.0,
+            "net_pnl": 78.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 1.8387096774193548,
+            "profit_factor": 1.8387096774193548,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 2
+        }
+      },
+      "core_sha256": "10789d404149a2df0df78b7275f1b801b9af0d1c3a428dd57cd65f7621515b89",
+      "native_elf_sha256": "31f74506089b891a4df523254db7066426f1f069638d52bb2d4babee60f17af6",
+      "pid": 60
+    }
+  },
+  "cold_restore_count": 2,
+  "core": {
+    "artifacts": {
+      "sdist": "7ea9d53a916953f433a77124e7852f693ae46769a62c206e8ad4b03de465a6f5",
+      "sdist-wheel": "10789d404149a2df0df78b7275f1b801b9af0d1c3a428dd57cd65f7621515b89",
+      "wheel": "10789d404149a2df0df78b7275f1b801b9af0d1c3a428dd57cd65f7621515b89"
+    },
+    "build_manifest_sha256": "1f2f9da63574f2221f73d9126c75e898eb90d12a6c2265e6d384d0906ffdcc18",
+    "reused": false
+  },
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "direct_seconds": 2207.256,
+    "installed_smoke": "PASS",
+    "join_sha256": "bf4c9e04d22c2d6da50c8858d91f6d78da993e3570e2543951875198c90de79e",
+    "smoke_seconds": 6.248148421756923
+  },
+  "native": {
+    "build_receipt_sha256": "b8e068fa4e4b4f0e0af707edc863c667cd1b70af71a56c863b233471e6298182",
+    "elf_sha256": "31f74506089b891a4df523254db7066426f1f069638d52bb2d4babee60f17af6",
+    "wheel_sha256": "7ff67f4ad27a5279d723ce5a3b0f6bbef5e2c295b402a69ac475adaff8d6ff9a"
+  },
+  "prior_cold_restore_count": 2,
+  "rust": {
+    "ignored": 12,
+    "log_sha256": "aed2b07ab692d75de954ac75917766fb76d4e0489dd76f905502ca35c6b2084f",
+    "passed": 1096,
+    "reused": true
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "scratch_paths": [
+    "/tmp/quantbt-wheel-join-_5s85se2",
+    "/tmp/quantbt-modeled-fx-core-nehorom6",
+    "/tmp/quantbt-cumulative-handoff-zz6vzjhw",
+    "/tmp/quantbt-expiry-correction-cold-6h950k0u",
+    "/tmp/quantbt-expiry-correction-baseline-abv9qhip",
+    "/tmp/quantbt-expiry-correction-baseline-1kuuffxq",
+    "/tmp/quantbt-cumulative-handoff-iwrp7myo",
+    "/tmp/quantbt-expiry-correction-cold-m8h7vpbn",
+    "/tmp/quantbt-cumulative-handoff-tvclrkuz",
+    "/tmp/quantbt-expiry-correction-cold-qq5b93de",
+    "/tmp/quantbt-expiry-correction-tests-w19nzc32",
+    "/tmp/quantbt-expiry-correction-tests-lxa6o6b5",
+    "/tmp/quantbt-expiry-correction-tests-p6weqovj"
+  ],
+  "status": "SCOPED_NATIVE_EXPIRY_CORRECTION_PASS",
+  "superseded_candidates": [
+    {
+      "case": "test_second_detached_owner_carries_only_the_unpaid_remainder[isolated]",
+      "failed": 1,
+      "passed": 50,
+      "receipt_sha256": "af8accc4b6019c13e22023d969b7d75bb3b44daaead48608243dd265f0a98847"
+    },
+    {
+      "case": "test_detached_product_receipts_preserve_actual_completion[39-isolated]",
+      "failed": 1,
+      "passed": 235,
+      "receipt_sha256": "3a2d381babfbc9270bac7d5b496f8cbde8332714fe161c5cba3b0bff55a34e5f"
+    }
+  ],
+  "whole_requested_program_complete": false
+}

@@ -87,6 +87,33 @@ keeps its existing update semantics. For safety review use the
 [independent carry/session tests](../../tests/meta_selection/test_e06_intrabar_fold_contract.py).
 Do not place duplicate account/fee/backend settings on the WFO wrapper.
 
+### Opt-In Multi-TP Windows
+
+The local Q121 candidate additionally transports `IntrabarMultiTpPlanV1` through
+the same `WfoExecutionWindow`. This requires the explicit Rust intrabar endpoint
+with a chronological post-entry-fee contract, positive lot/tick grids and
+`metadata={"wfo_intrabar_multi_tp_policy": "intrabar_multi_tp_v1"}`. Return
+`WfoExecutionWindow("intrabar", index, intent=intent, multi_tp=plan,
+schema="wfo-intrabar-multi-tp-window-v2")` on every scored/deployment window.
+The plan must cover exactly those rows with a fixed target count across folds;
+`take_profit_value` must be absent or all NaN. Scalar V1 windows and their
+defaults remain unchanged. Missing/unknown policy, mixed scalar/plan windows,
+or unsupported Python/Numba execution are rejected, not silently approximated.
+
+The engine allocates targets from the actual entry quantity. Slicing/stitching
+preserves exact target rows, pending next-open entries and session quotas;
+new fold parameters do not amend a held campaign. A new campaign takes the
+new entry row's plan. Inactive padding never authorizes a new entry. The policy
+marker separates scalar and multi-TP meta-history compatibility, but is not
+evidence that an old scalar model is qualified on the new contract.
+
+Run `python -m examples.wfo_intrabar_multi_tp` for the small synthetic transport
+example. Its two-candidate panel is software conformance, not enough trials
+for economic research, sampler comparison or mature-meta qualification.
+Mode 4 uses two causal monthly folds; `make_endpoint(mode="mode_5_full_robust")`
+instead calibrates one dict on the full sample, without an independent-OOS claim.
+See the [actual controls, accounting and limitations](../upgrades/q121-16/INTRABAR_WFO_POLICY_REPORT.md).
+
 For callbacks, return
 `WfoExecutionWindow("event_driven", test_index, strategy_factory=factory)`.
 Each factory must return a new alpha instance implementing the existing
@@ -119,11 +146,13 @@ Existing fills, pending orders, fees, funding, margin and liquidation remain
 owned by the original engine. A held intrabar position retains its original
 protection when the next fold chooses different parameters.
 
-Callback alpha instances switch at the first close of each new fold; new commands
-use the financial endpoint's declared clock. The legacy default is
-`event_lifecycle_v2_next_bar_close`; explicitly pass
-`execution_contract="event_lifecycle_v3_next_open"` on the financial endpoint
-for next-open semantics. The account and pending orders do not reset.
+Callback alpha instances switch at the first close of each new fold. New
+commands use the financial endpoint's declared clock. The compatibility
+default is `event_lifecycle_v2_next_bar_close`. New V3 requests raise
+`EVENT_V3_RETIRED`. V4 requires verified opening timestamps and a declared
+OHLC or OLHC path on its supported routes. Continuous WFO support needs
+route-specific qualification. See [OHLCV execution](../ohlcv_execution.md).
+The account and pending orders do not reset between folds.
 `initialize` runs for each new child; `finalize` runs only for the final child.
 `context.bar_index` is fold-local; `context.timestamp` stays absolute. Order IDs
 must stay unique across the final tape. The original result's
@@ -215,6 +244,32 @@ not their indicator/decision code. Numeric meta backend is recorded separately.
 
 ## Inspect The Actual Meta Run
 
+Native-currency financial WFO has a separate daily NAV scorer. By default it
+raises on undefined OOS Sharpe. For causal per-fold Mode 1/4 only, callers may
+explicitly set this in the existing `optimization_config` metadata:
+
+```python
+optimization_config = {
+    "metadata": {"financial_undefined_oos_policy": "preserve_undefined_v1"},
+}
+```
+
+This preserves a financially valid zero-variance/insufficient-sample outer OOS
+fold and its applied params/account output, with null unavailable metrics and
+typed reasons in the fold/report evidence. It does not prune OOS, create a zero
+Sharpe/label, change inner-validation/search ranking, or reset deployment state.
+Undefined observations are excluded from valid Ridge labels and paired R/Q;
+the report retains their fold IDs, statuses and support denominators. Missing
+mark/FX, bankruptcy or accounting/provenance failures still raise. IS search
+pruning is a separate opt-in. See the
+[exact contract](../upgrades/q121-16-3/undefined_oos_amendment.md).
+
+`FinancialWfoWindowV1` uses its explicit financial provider/request contract.
+Its inherited optional `multi_tp` field must remain `None`; non-`None` values
+are rejected at construction rather than silently ignored. Intrabar multi-TP
+uses the separate explicitly enabled intrabar route described above, not a
+financial-window conversion or an automatic replacement for its callback policy.
+
 The ordinary endpoint returns the complete WFO result and its existing financial
 reports. Access the opt-in sidecar without keeping the caller's history alive:
 
@@ -279,7 +334,8 @@ registered real-market R/Q confidence or deployment evidence. Read the
 
 ## Invalid Price Trials
 
-Default WFO behavior remains fail-fast. Causal Mode 4 execution routes may
+Default WFO behavior remains fail-fast. Causal Mode 4 (`per_fold_causal`) and
+legacy Mode 5 (`global`, without `mode5_calibration`) execution routes may
 explicitly set
 `optimization_config={"invalid_execution_intent_policy": "prune_nonpositive_price_v1"}`.
 A strategy adapter must identify a finite non-positive requested limit/stop/
@@ -287,13 +343,19 @@ amend price and raise `quantbt.core.wfo_failures.NonPositiveExecutionPrice`
 with its value, field, order type and aware timestamp. QuantBT does not infer
 this disposition by matching arbitrary `ValueError` text.
 
-Only the current IS optimizer handles this typed failure as a pruned attempted
+Only the current search optimizer handles this typed failure as a pruned attempted
 trial. It records `NON_POSITIVE_EXECUTION_PRICE` and the original invalid value;
 no order is repaired, no objective of zero is fabricated, and the row cannot
 become an eligible meta candidate or label. Unknown errors, NaN/inf and resource
 failures remain fatal. A forward-realization failure cannot prune/reselect a
 parameter set after observing its OOS performance. Observer failures keep their
 existing publication/status handling.
+
+In legacy Mode 5 the search uses the declared full-development account, not
+causal OOS. Pruned attempts still count toward the full requested budget (for
+example256); this option does not activate diagnostics-first Mode 5 or authorize
+filtering a realized deployment outcome. Other mode/schedule combinations and
+nonexecution targets reject this opt-in before search.
 
 The nondefault policy changes admissibility and is bound into meta-family
 compatibility, so histories from another policy are not silently mixed. Default

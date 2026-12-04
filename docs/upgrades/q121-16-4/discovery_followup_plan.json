@@ -1,0 +1,75 @@
+{
+  "schema": "quantbt.q121164.public_discovery_plan.v1",
+  "phase": "Q121-16.4",
+  "status": "PROSPECTIVE_NOT_EXECUTED_NOT_DATA_ADMISSION",
+  "authorization": "REMAINING_OWNER_APPROVED_32_REQUEST_16_MIB_DISCOVERY_BUDGET",
+  "predecessor": {
+    "commit": "feb2a5d",
+    "receipt": "docs/upgrades/q121-16-3/local_phase_receipt.json",
+    "sha256": "c212705bae998a407b7febffd3e831dcd7f476eb418ec462b52163ec45cca76b",
+    "required_status": "LOCAL_SCOPE_COMPLETE"
+  },
+  "previous_discovery": {
+    "receipt": ".maturin/q121-16-4/attempt-001/discovery-01/receipt.json",
+    "sha256": "f31370fd3416f8579b67ec0a44a7203883eebeb5d43a444c2f6ce3f60428332e"
+  },
+  "limits": {
+    "maximum_http_requests_including_failed_and_redirects": 32,
+    "maximum_response_body_bytes_read": 16777216,
+    "planned_initial_requests": 15,
+    "automatic_retries": 0,
+    "automatic_redirects": 0,
+    "credentials": "FORBIDDEN",
+    "methods": ["GET"],
+    "per_request_timeout_seconds": 20,
+    "maximum_job_seconds": 600,
+    "numeric_threads": 1,
+    "owned_rss_bytes": 2147483648,
+    "retained_lane_bytes": 67108864,
+    "scratch_bytes": 1048576,
+    "minimum_free_disk_bytes": 5368709120,
+    "minimum_available_memory_bytes": 536870912
+  },
+  "output": ".maturin/q121-16-4/attempt-001/discovery-02",
+  "planned_objects": [
+    {"id": "future-mar-metadata", "family": "calendar_spread", "maximum_bytes": 65536, "url": "https://www.deribit.com/api/v2/public/get_instrument?instrument_name=ETH_USDC-27MAR26"},
+    {"id": "future-jun-metadata", "family": "calendar_spread", "maximum_bytes": 65536, "url": "https://www.deribit.com/api/v2/public/get_instrument?instrument_name=ETH_USDC-26JUN26"},
+    {"id": "future-sep-metadata", "family": "calendar_spread", "maximum_bytes": 65536, "url": "https://www.deribit.com/api/v2/public/get_instrument?instrument_name=ETH_USDC-25SEP26"},
+    {"id": "call-mar-metadata", "family": "european_options_hedge", "maximum_bytes": 65536, "url": "https://www.deribit.com/api/v2/public/get_instrument?instrument_name=ETH_USDC-27MAR26-2500-C"},
+    {"id": "call-jun-metadata", "family": "european_options_hedge", "maximum_bytes": 65536, "url": "https://www.deribit.com/api/v2/public/get_instrument?instrument_name=ETH_USDC-26JUN26-2500-C"},
+    {"id": "call-sep-metadata", "family": "european_options_hedge", "maximum_bytes": 65536, "url": "https://www.deribit.com/api/v2/public/get_instrument?instrument_name=ETH_USDC-25SEP26-2500-C"},
+    {"id": "usdc-delivery-history", "family": "dated_options_fixing", "maximum_bytes": 65536, "url": "https://www.deribit.com/api/v2/public/get_delivery_prices?index_name=eth_usdc&offset=0&count=250"},
+    {"id": "future-mar-chart", "family": "calendar_spread", "maximum_bytes": 262144, "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-27MAR26&start_timestamp=1773993600000&end_timestamp=1774684800000&resolution=60"},
+    {"id": "future-jun-chart", "family": "calendar_spread", "maximum_bytes": 262144, "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-26JUN26&start_timestamp=1781856000000&end_timestamp=1782547200000&resolution=60"},
+    {"id": "future-sep-chart", "family": "calendar_spread", "maximum_bytes": 262144, "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-25SEP26&start_timestamp=1789718400000&end_timestamp=1790409600000&resolution=60"},
+    {"id": "call-mar-chart", "family": "european_options_hedge", "maximum_bytes": 262144, "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-27MAR26-2500-C&start_timestamp=1773993600000&end_timestamp=1774684800000&resolution=60"},
+    {"id": "call-jun-chart", "family": "european_options_hedge", "maximum_bytes": 262144, "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-26JUN26-2500-C&start_timestamp=1781856000000&end_timestamp=1782547200000&resolution=60"},
+    {"id": "call-sep-chart", "family": "european_options_hedge", "maximum_bytes": 262144, "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-25SEP26-2500-C&start_timestamp=1789718400000&end_timestamp=1790409600000&resolution=60"},
+    {"id": "usdc-perpetual-metadata", "family": "european_options_hedge", "maximum_bytes": 65536, "url": "https://www.deribit.com/api/v2/public/get_instrument?instrument_name=ETH_USDC-PERPETUAL"},
+    {"id": "usdc-perpetual-chart", "family": "european_options_hedge", "maximum_bytes": 524288, "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=ETH_USDC-PERPETUAL&start_timestamp=1772323200000&end_timestamp=1790467200000&resolution=1D"}
+  ],
+  "selection_rights": {
+    "purpose": "deterministic three-quarter source feasibility, not campaign parameter selection or economic outcomes",
+    "date_candidates": ["2026-03-27", "2026-06-26", "2026-09-25"],
+    "instrument_names": "candidates to verify, not proof of past existence/universe membership",
+    "option_strike": "fixed 2500 source probe, not an admitted trading rule or selected profitable strike",
+    "fixing_index": "eth_usdc as declared in actual USDC instrument metadata; do not substitute eth_usd or assume a peg",
+    "unknown_publication_payment": "keep missing or explicitly modeled in a later owner-admitted policy; retrieval is not historical availability",
+    "product_risk": "OrderRiskObservationPlan from16.3does not support product_bundle; no automatic margin fidelity inferred"
+  },
+  "dispositions": {
+    "http_200_with_rpc_error": "INTERFACE_REJECTED_NOT_DATA_AVAILABLE",
+    "chart_no_data_or_missing_contract": "BLOCKED_FOR_THIS_SOURCE_TUPLE_NOT_GLOBAL_ABSENCE",
+    "empty_current_or_truncated": "NOT_HISTORICAL_COVERAGE",
+    "automatic_retry_after_exhaustion": "FORBIDDEN",
+    "finance_or_wider_collection": "PROSPECTIVE_RECIPE_DATA_ADMISSION_REQUIRED"
+  },
+  "retention_cleanup": {
+    "retain": "all prior source bodies/status/receipts, necessary new bounded samples and failure evidence",
+    "eligible_scratch": ".maturin/q121-16-4/attempt-001/scratch/pytest only after terminal host checks",
+    "prior_artifacts": "PROTECTED_NO_REWRITE_NO_SOURCE_RECEIPT_RECERTIFICATION"
+  },
+  "financial_executions": 0,
+  "optimizer_attempts": 0,
+  "ci_publication": "NOT_AUTHORIZED"
+}

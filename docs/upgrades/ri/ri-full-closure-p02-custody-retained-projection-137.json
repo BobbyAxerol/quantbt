@@ -1,0 +1,443 @@
+{
+  "alias_payload_reads": 0,
+  "budget": {
+    "free_inodes": 10000,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 524288,
+    "rss_bytes": 805306368,
+    "timeout_seconds": 90,
+    "workers": 1
+  },
+  "changed_paths": 3,
+  "cleanup": {
+    "after": {
+      "bytes": 12764561408,
+      "inodes": 5616033
+    },
+    "before": {
+      "bytes": 12764684288,
+      "inodes": 5616045
+    },
+    "scratch": 0,
+    "verified_pins": 83
+  },
+  "current_owner": "fb8e8ba1f18f919281372f1dccddf766a82881fa",
+  "distinct_expected_digests": 15927,
+  "events_on_known_gaps": 0,
+  "external_payload_reads": 0,
+  "first_attempt_correction": {
+    "field": "previous_reader_cases",
+    "first": 281,
+    "projection_and_gaps_identical": true,
+    "verified": 285
+  },
+  "holdout_looks": 0,
+  "index_paths": 543915,
+  "index_sha256": "74137235ce7b245f9e8195efdb5ee0381c9062eac8dce735d00dd74bee8e76cb",
+  "missing_paths": 15988,
+  "observed_q121": "fb8e8ba1f18f919281372f1dccddf766a82881fa",
+  "overlay_layer": {
+    "added": 62,
+    "changed": 10,
+    "commit": "fb8e8ba1f18f919281372f1dccddf766a82881fa",
+    "files": {
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/architecture.log": {
+        "after": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/baseline-scratch.json": {
+        "after": "6bf92630ad32dfdef69bb079d7fcac40484868bb7377306e8653eb4bbe597ca1",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/baseline.json": {
+        "after": "f2fe8e84affbf4113652ccec574f1433352a14b2310643507b5019692a4b54fa",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/baseline.log": {
+        "after": "589fbde19b238749848fcf2c9f5e969e8ace5da9fdd22d243ca16a3b127e9ab0",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/baseline.py": {
+        "after": "60692778de26a9ea2411b38607acd2416c48e2da1fe385e3256178fb6837efcd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/build_native.py": {
+        "after": "c3354547ed965ab0b2e5e6b2aa6224569ec594a2127cb77427915f68195ac5a7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/candidate-cleanup.json": {
+        "after": "d063365cb330ef162596b00689796795afe54ef361470af34d54bf3e4ff32e7a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cleanup.py": {
+        "after": "f861dcb90f8abe5e7fec416a114b94861d7e66de4dd7defcfcdf0e87194e523f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold-capture.json": {
+        "after": "1dc4a35581e67df0308870aff017b06736a6f0e3dd2bfec18b6bd04173e816c7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold-restore.json": {
+        "after": "a0c4841f5356613823af98031f88efe2bd51233b8e82ee19066bae2fd544db64",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold-result.json": {
+        "after": "34b8f459fe82fe3032c7ed0648e4c28885ba2596a10fe2e68487e1b5c0148bd8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold-scratch.json": {
+        "after": "53335f369e9e1d20044ea1bda4a65bcb5cc6b1128282fa9475952db07b42e027",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold.log": {
+        "after": "3e65645f827452cfbd372f13e3a7f24cc79da1ae9c67f01dcf3ed1534c67b8cd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold.py": {
+        "after": "f52a6e8a56e527b8d42beaf890f6cdf00d4314da90d111cc2055e2301bafbecf",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-entry.json": {
+        "after": "49731d3eeef94b41c7ceb628183ef4f5baaf44a6e82b1408d068d4008d9bc090",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-result.json": {
+        "after": "47a5a80f605bbed45370e9ec7da840a5171541f70b50b110375af9e2d63c4f9d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-scratch.json": {
+        "after": "a87ffa1848b27e422ae804d699d69df3afab5a6272c3cc7ae457069be8b97ccc",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-shard-0.log": {
+        "after": "065161fba99598fe0a6ae1d9997c187260e1895f7e619ad302f2e27b6b55daa1",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-shard-1.log": {
+        "after": "d8f8a9cfb46e0c520222fea7a0b252f99fad387ca652a5387214796436c3989c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-shard-2.log": {
+        "after": "924e5e488cbfae1cf6a570d6c62b1ead7b48584763a10412e65cd4f6ab7397e9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel.log": {
+        "after": "b8f501986637fec5388b6ba4883bd667fdcd5ee7801e2206b9ee5d23965532c9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel.xml": {
+        "after": "b1dbc9a7cecb0b8e6b62577c461af60590294858ab2c58728d057b638387b055",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/document.py": {
+        "after": "0cfe877b3c51ef732d43fbf0a4649851fff99970241e87099c61bf5af624642c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/documentation.log": {
+        "after": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/focused.py": {
+        "after": "d8b5241277b083845a5182cf190003f8d81a7441de4ec6360b54731ff76c3b00",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/green-freeze.json": {
+        "after": "6ec5ac438880627e8fa5cf97376bf6dccff607ea0a37a40082fce5b24479d587",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/installed-join.json": {
+        "after": "c2122560f3ea23c10634cc0d12a7ac9a3b4215192b73fab5c713a8355e49277a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/installed-join.log": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/installed_join.py": {
+        "after": "74d8cd43dca7b048cccc1aa446a4d4bd862e538d15de41de124cc569e70d6886",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native-build.log": {
+        "after": "ffa7b3424094be21f77c0f7a96e80466836116ad6f623f8a3458d3ac537b9602",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native-scratch.json": {
+        "after": "115e6d395565906ca9ba4884a31182be76874661e05c565c43aea609d3509ca8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78-focused.json": {
+        "after": "a462c40e26fc65a15e374574f9847c785745a4dbcd3a137a753c954944167496",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78-focused.log": {
+        "after": "e2862884d2c96b168791615c98684f6b88b796e5412aec32382461d654c7496e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78-focused.scratch.json": {
+        "after": "eb3747222df48881562d5048e6c9ac00b0bd7f14dbdaee4198fdff6e738e1ecc",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78-focused.xml": {
+        "after": "3aefcc45ad0f863a763f9b0bb0225b195f6821df3c411f93334452d2c9741546",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78-wheel.json": {
+        "after": "dceab43327dc451bf34623b58141d3b9613bb008ee1e6bfbc6335e1dbc681495",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": {
+        "after": "cb2fce29339802cf0e1acb1de5af6aceff8684ea5e9a1ce273b0fad98039fd97",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/owned-plan.patch": {
+        "after": "b5aad836f4baa77fdcf27441962592aa405d96318039020b6016f9b19b618c96",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/placement-cold.bin.gz": {
+        "after": "6f1aca8b4691f6abb98e3675fbbe28f9209e5ee7988b8be14b66f251f2d821b3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/native_session_checkpoint.md": {
+        "after": "1370b697faa21833032ef57bccd9b05b239efd470652baeeb370778b1a17dd09",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+        "after": "6288747c3d31d63d2a63e24533206239087085f6d2680ce580974e9aece4a8fb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+        "after": "99292d1a061aa111e428e3ed75f579191ff3dfc3c2a71d8a486af3a16a905812",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+        "after": "6a76cdff87115faa7a66291de5e8528a5eda583a27184eacf8a547893f31ab9e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+        "after": "7f09452390d94b4459b7f090853828a988d40b01c7fd8dc8f7d9eadb731af043",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+        "after": "95ff2c3c4f3bbfc1cd26f57b1b53b7e5a8e81818a0fac054616520536d7eaaf5",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/migration.md": {
+        "after": "f56698eb3b13c2254866d3e1ee1134ade8324b9e34bb173f680a79b9433d6691",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_modeled_orders.rs": {
+        "after": "316f8b323bf1b8cb74ef3e94a179de57cb21882a68c9d3a8980d02944b42d654",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs": {
+        "after": "539583f3d6bcb9d02981ff1ce017ffd801bbe66499e302bb8849dce3656629d7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/upgrade/implement.md": {
+        "after": "19b2bc9161baa09d841950bf6ecb13fe05a5ab757cf63ef0ee54a2d3a7bf405a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/publish.py": {
+        "after": "13ee8c2fa7a8664ca0fcef4b2be83084c209c69fc8b010360df54b0dd909244c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/qualified-result.json": {
+        "after": "5d0a8ddd3234af99ac3a30aa17076fec31f34d5bd1e4f645fdd3744e227b2f75",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/regressions.txt": {
+        "after": "a579838503a3b2f79ecd0b7e969134f4b8d6e0ef083fca388e35d8b1136bf85e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/reuse-gate.log": {
+        "after": "58f5159c5c1d74b2a1b344beeea1954c39f613042d699f3e7dc36dfceb1886b2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/run.py": {
+        "after": "1b7fd627da1d1f31b9fd709e1a2140f028c63f91fd63fe37e020a6c1141855c2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/rust-result.json": {
+        "after": "9591dd7611c57a467a3fa5c785b00003adf63854b33823b870ab424bb70e8262",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/rust-scratch.json": {
+        "after": "478c09892304e7f12087f26cf9ef10bb15b8fc03929f54d9e59051c92f51ea00",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/rust.log": {
+        "after": "e85a9183e1e055dd0dbc1d07c82d6fbe726a0c5e1575c4b435f42df88e043a71",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/rust_tests.py": {
+        "after": "ec507ca56ab6b6e123821470fc2de9f9744d7b01fa39ea21a92a398e607da49f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/verify.py": {
+        "after": "18f47231b7653dbf6699d3c635c325e10ee4d97bc9a4f99eca39ac77c7e1e057",
+        "before": null
+      },
+      "docs/native_session_checkpoint.md": {
+        "after": "623bd3ec0bc2a647d14eb2c1b912a02e0861b5bd594f110ddba58fc4dc901f2f",
+        "before": "1370b697faa21833032ef57bccd9b05b239efd470652baeeb370778b1a17dd09"
+      },
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+        "after": "647beaf5ee05ece652dbf6e41532fd70b9a586f25aa5c1bc427e82745a8e64a4",
+        "before": "6288747c3d31d63d2a63e24533206239087085f6d2680ce580974e9aece4a8fb"
+      },
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+        "after": "4d619b7013d94206b2f22a341b52caf7e91c330080429c55ada9a82c109789f4",
+        "before": "99292d1a061aa111e428e3ed75f579191ff3dfc3c2a71d8a486af3a16a905812"
+      },
+      "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+        "after": "273a6290f0b39d099856ac47822cef6ef011b4757c03c8717431d616cc9e9fd1",
+        "before": "6a76cdff87115faa7a66291de5e8528a5eda583a27184eacf8a547893f31ab9e"
+      },
+      "docs/upgrades/q121-16/MODELED_PLACEMENT_HANDOFF_REPORT.md": {
+        "after": "a5689a46fd3adad6cff252f8691e01d40296c08c0d270ff8df0ba37d78fe72e1",
+        "before": null
+      },
+      "docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+        "after": "c0b410d4537ff2aab4a74e07afbadefd9924e8b02205c2455e6afa020f24b753",
+        "before": "7f09452390d94b4459b7f090853828a988d40b01c7fd8dc8f7d9eadb731af043"
+      },
+      "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+        "after": "1db4fa2bef8ad9cd003aec418cd713c1cc72a7460c815b2f57226fe6531453a2",
+        "before": "95ff2c3c4f3bbfc1cd26f57b1b53b7e5a8e81818a0fac054616520536d7eaaf5"
+      },
+      "docs/upgrades/q121-16/migration.md": {
+        "after": "692150f894bab07cf66b1928a093c05c364469061e6afbe530e87487ec3fc6a0",
+        "before": "f56698eb3b13c2254866d3e1ee1134ade8324b9e34bb173f680a79b9433d6691"
+      },
+      "docs/upgrades/q121-16/modeled_placement_handoff_result.json": {
+        "after": "5d0a8ddd3234af99ac3a30aa17076fec31f34d5bd1e4f645fdd3744e227b2f75",
+        "before": null
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/imported_modeled_orders.rs": {
+        "after": "f7d3297590baba385691d8e328ba3ddbba0732a35dfd47689efde9cd2b44a004",
+        "before": "316f8b323bf1b8cb74ef3e94a179de57cb21882a68c9d3a8980d02944b42d654"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs": {
+        "after": "2d8a707ccc6de7ffe895ebd94a3db64654f2e57f94615e93759e314396aae82a",
+        "before": "539583f3d6bcb9d02981ff1ce017ffd801bbe66499e302bb8849dce3656629d7"
+      },
+      "tests/q12116/test_modeled_placement_handoff.py": {
+        "after": "5dcddc9e2fba7f8596840bbef09fb5986f85c290b6fe184f642f34e0ce9f4b80",
+        "before": null
+      },
+      "upgrade/implement.md": {
+        "after": "b3d9dcefff5a9e89eabb8f57a57fdc0a9401fd640765e81a4aa466902e7faef9",
+        "before": "de526a00d03771709e211f2ddf369c7c5439bd680c9737f160ee69be6d4fbeaa"
+      }
+    },
+    "kind": "OWNER_RETAINED_PUBLICATION_AND_OWNED_PLAN",
+    "removed": 0
+  },
+  "owner_sealed_retained_entries": 71,
+  "owner_wide_index_open": true,
+  "owner_wide_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/detached-completed-correction-124/publication-delta.json": "3269efe48fe3ecf64536504ec104a48c8823f2ffffef6ea6e2d6bc0ba10efd06",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/architecture.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/baseline-scratch.json": "6bf92630ad32dfdef69bb079d7fcac40484868bb7377306e8653eb4bbe597ca1",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/baseline.json": "f2fe8e84affbf4113652ccec574f1433352a14b2310643507b5019692a4b54fa",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/baseline.log": "589fbde19b238749848fcf2c9f5e969e8ace5da9fdd22d243ca16a3b127e9ab0",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/baseline.py": "60692778de26a9ea2411b38607acd2416c48e2da1fe385e3256178fb6837efcd",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/build_native.py": "c3354547ed965ab0b2e5e6b2aa6224569ec594a2127cb77427915f68195ac5a7",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/candidate-cleanup.json": "d063365cb330ef162596b00689796795afe54ef361470af34d54bf3e4ff32e7a",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cleanup.py": "f861dcb90f8abe5e7fec416a114b94861d7e66de4dd7defcfcdf0e87194e523f",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold-capture.json": "1dc4a35581e67df0308870aff017b06736a6f0e3dd2bfec18b6bd04173e816c7",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold-restore.json": "a0c4841f5356613823af98031f88efe2bd51233b8e82ee19066bae2fd544db64",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold-result.json": "34b8f459fe82fe3032c7ed0648e4c28885ba2596a10fe2e68487e1b5c0148bd8",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold-scratch.json": "53335f369e9e1d20044ea1bda4a65bcb5cc6b1128282fa9475952db07b42e027",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold.log": "3e65645f827452cfbd372f13e3a7f24cc79da1ae9c67f01dcf3ed1534c67b8cd",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/cold.py": "f52a6e8a56e527b8d42beaf890f6cdf00d4314da90d111cc2055e2301bafbecf",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-entry.json": "49731d3eeef94b41c7ceb628183ef4f5baaf44a6e82b1408d068d4008d9bc090",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-result.json": "47a5a80f605bbed45370e9ec7da840a5171541f70b50b110375af9e2d63c4f9d",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-scratch.json": "a87ffa1848b27e422ae804d699d69df3afab5a6272c3cc7ae457069be8b97ccc",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-shard-0.log": "065161fba99598fe0a6ae1d9997c187260e1895f7e619ad302f2e27b6b55daa1",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-shard-1.log": "d8f8a9cfb46e0c520222fea7a0b252f99fad387ca652a5387214796436c3989c",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel-shard-2.log": "924e5e488cbfae1cf6a570d6c62b1ead7b48584763a10412e65cd4f6ab7397e9",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel.log": "b8f501986637fec5388b6ba4883bd667fdcd5ee7801e2206b9ee5d23965532c9",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/direct-wheel.xml": "b1dbc9a7cecb0b8e6b62577c461af60590294858ab2c58728d057b638387b055",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/document.py": "0cfe877b3c51ef732d43fbf0a4649851fff99970241e87099c61bf5af624642c",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/documentation.log": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/exit-custody.json": "bbdb130fb4f9c9d01c01d19a6aa782379c3580fe5a88106f159f439890724a6e",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/focused.py": "d8b5241277b083845a5182cf190003f8d81a7441de4ec6360b54731ff76c3b00",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/green-freeze.json": "6ec5ac438880627e8fa5cf97376bf6dccff607ea0a37a40082fce5b24479d587",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/installed-join.json": "c2122560f3ea23c10634cc0d12a7ac9a3b4215192b73fab5c713a8355e49277a",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/installed-join.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/installed_join.py": "74d8cd43dca7b048cccc1aa446a4d4bd862e538d15de41de124cc569e70d6886",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native-build.log": "ffa7b3424094be21f77c0f7a96e80466836116ad6f623f8a3458d3ac537b9602",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native-scratch.json": "115e6d395565906ca9ba4884a31182be76874661e05c565c43aea609d3509ca8",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78-focused.json": "a462c40e26fc65a15e374574f9847c785745a4dbcd3a137a753c954944167496",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78-focused.log": "e2862884d2c96b168791615c98684f6b88b796e5412aec32382461d654c7496e",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78-focused.scratch.json": "eb3747222df48881562d5048e6c9ac00b0bd7f14dbdaee4198fdff6e738e1ecc",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78-focused.xml": "3aefcc45ad0f863a763f9b0bb0225b195f6821df3c411f93334452d2c9741546",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78-wheel.json": "dceab43327dc451bf34623b58141d3b9613bb008ee1e6bfbc6335e1dbc681495",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/native78/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "cb2fce29339802cf0e1acb1de5af6aceff8684ea5e9a1ce273b0fad98039fd97",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/owned-plan.patch": "b5aad836f4baa77fdcf27441962592aa405d96318039020b6016f9b19b618c96",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/placement-cold.bin.gz": "6f1aca8b4691f6abb98e3675fbbe28f9209e5ee7988b8be14b66f251f2d821b3",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/native_session_checkpoint.md": "1370b697faa21833032ef57bccd9b05b239efd470652baeeb370778b1a17dd09",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "6288747c3d31d63d2a63e24533206239087085f6d2680ce580974e9aece4a8fb",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "99292d1a061aa111e428e3ed75f579191ff3dfc3c2a71d8a486af3a16a905812",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "6a76cdff87115faa7a66291de5e8528a5eda583a27184eacf8a547893f31ab9e",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "7f09452390d94b4459b7f090853828a988d40b01c7fd8dc8f7d9eadb731af043",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "95ff2c3c4f3bbfc1cd26f57b1b53b7e5a8e81818a0fac054616520536d7eaaf5",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/docs/upgrades/q121-16/migration.md": "f56698eb3b13c2254866d3e1ee1134ade8324b9e34bb173f680a79b9433d6691",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_modeled_orders.rs": "316f8b323bf1b8cb74ef3e94a179de57cb21882a68c9d3a8980d02944b42d654",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs": "539583f3d6bcb9d02981ff1ce017ffd801bbe66499e302bb8849dce3656629d7",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/preimages/upgrade/implement.md": "19b2bc9161baa09d841950bf6ecb13fe05a5ab757cf63ef0ee54a2d3a7bf405a",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/publish.py": "13ee8c2fa7a8664ca0fcef4b2be83084c209c69fc8b010360df54b0dd909244c",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/qualified-result.json": "5d0a8ddd3234af99ac3a30aa17076fec31f34d5bd1e4f645fdd3744e227b2f75",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/regressions.txt": "a579838503a3b2f79ecd0b7e969134f4b8d6e0ef083fca388e35d8b1136bf85e",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/reuse-gate.log": "58f5159c5c1d74b2a1b344beeea1954c39f613042d699f3e7dc36dfceb1886b2",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/run.py": "1b7fd627da1d1f31b9fd709e1a2140f028c63f91fd63fe37e020a6c1141855c2",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/rust-result.json": "9591dd7611c57a467a3fa5c785b00003adf63854b33823b870ab424bb70e8262",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/rust-scratch.json": "478c09892304e7f12087f26cf9ef10bb15b8fc03929f54d9e59051c92f51ea00",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/rust.log": "e85a9183e1e055dd0dbc1d07c82d6fbe726a0c5e1575c4b435f42df88e043a71",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/rust_tests.py": "ec507ca56ab6b6e123821470fc2de9f9744d7b01fa39ea21a92a398e607da49f",
+    ".maturin/q121-16-8/attempt-002/modeled-placement-handoff-137/verify.py": "18f47231b7653dbf6699d3c635c325e10ee4d97bc9a4f99eca39ac77c7e1e057",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-placement-137.json": "73a28b8b4c59db64ab7345c462be9084a75dec3e4b71bc2342dc83aebbca193f",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-124.json": "ee22be566f5839b0ca1002ad2adc54c914cbfa0b9da2f4ca22f4b13cc0f7e074",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-125.json": "312a223a3608e76e3e278a7d78f59794be0d2ba6780858ce98d302fa4307e0d0",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.json": "501d9e0d1cb5b68dea09cdeefabd66741156560fe9a3b06ac37444eeaa650479",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-127.json": "c7bfa32fa954fd63616053173556acd8e225014d52734d802177a05c94a2d0f4",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-128.json": "3199346531cf3b9090b4d7b6aad3490d97bd09fb8b7ad40c3817bd54957790a6",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-129.json": "ffd0443638b4b3f0790a8c8594746afb74dbb0b4fb2a255771450724420d078a",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-130.json": "8b0167d1295754e4f447ffc44249496845f89a786796cbefe387c67a0dfc5173",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-131.json": "891e0b024b08c4bbdee292aa1dec951e6e7aba531b3cdb2b08b6bc0ff018cd4e",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.json": "ba73fbc360ba5b78d0c8c88e1b13506aec4c4fadbcc4b6dc4311f3b057c2f0cd",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-133.json": "ebb66b52985c6d35dca26a0b986ea1578b32b54d6ae79d93071a561d5b6fde08",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-134.json": "d4b9b622d4bbf336da3c66f94f2738b3a4ae071554a45b62e74bd4bc2762e9f2",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-135.json": "1bfe0f8f0211cb06671b256476190595c180025d289c5bba7ab5e69e30b64a8b",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-136.json": "f713ab132f2d24dc2e4f76b7a6937e8caf2e225dea7c5fb6a39cec28c2beecd1",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-modeled-working-orders-136.json": "ef1a6a6eb3d29ab5ab98c21026272ecc9585b9fcc16c17c23c10ae935d3c8c9f",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-137/attempt-02/admission.md": "3c6d818017eb96bad2ecb8c13e2f022f4fd7bc0fe7916fa2250a1191c794c14c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-137/attempt-02/preflight.json": "c3d2272193415998c0955a96be2b98b129e78b7c7956ce358b2dfaf69316d893",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-137/attempt-02/verify.py": "fdea26ea980a5d355c85ba7e58e76614d57403a5814b5157855de495b79f0353"
+  },
+  "preceding_index_paths": 543853,
+  "preceding_index_sha256": "816075fabacadd80f88d3628aad99242af827eb32052f80da9da02ce80631a56",
+  "previous_reader_candidate": "a7b995c021493c13a0cd52d421255f1d8d2c4c17",
+  "previous_reader_cases": 285,
+  "repository_metadata_aliases": 0,
+  "ri": "1c389877ed4c94aa957e1b33a2367f3de01422a7",
+  "starting_owner": "48eab264fdb117fc57f43266c5c0c0a686f33cdd",
+  "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+  "verification_hashes": {
+    "upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-137/attempt-02/owner.log": "cb0a56848eef0e80a21c5d9f5601a0cf20a7786ba34febafbe3072ab45f81b16",
+    "upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-137/attempt-02/preflight.json": "c3d2272193415998c0955a96be2b98b129e78b7c7956ce358b2dfaf69316d893",
+    "upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-137/attempt-02/preflight.log": "17e798a4d6a200dcf01b39ae24e3a191cacd9315f2a9f42f4c6d5fc979e3e2cb",
+    "upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-137/attempt-02/verified.json": "445d08140c0e12a8a2a845fffaf2faea5920c753bb76e2f2b4c862155b9b388b",
+    "upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-137/attempt-02/verify.py": "fdea26ea980a5d355c85ba7e58e76614d57403a5814b5157855de495b79f0353",
+    "upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-137/owner.log": "15ca4c3ca3b3f2abc571c7a34b7dfa5bd7199af2c9f50200d27c8be7e3e2eca5",
+    "upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-137/verified.json": "c6cd211df2113e32530b993fe2b85ea17014e5bb96ccf4f62841dc5f6bfa5a6b",
+    "upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-137/verify.py": "53e8095773578381d43ceb77990a6c9c76e4d5ba37948dcec5a44858819e5702"
+  },
+  "verified_expected_sha256": 15991
+}

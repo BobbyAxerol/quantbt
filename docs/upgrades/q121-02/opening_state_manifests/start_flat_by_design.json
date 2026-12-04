@@ -1,0 +1,7 @@
+{
+  "mini_reader": "SUPPORTED",
+  "mode": "START_FLAT_BY_DESIGN",
+  "required_artifacts": [],
+  "schema": "quantbt.q12102.opening_mode.v1",
+  "schema_status": "SUPPORTED"
+}

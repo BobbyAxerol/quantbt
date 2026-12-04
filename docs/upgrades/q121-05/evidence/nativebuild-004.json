@@ -1,0 +1,25 @@
+{
+  "child_high_water_rss_bytes": 752631808,
+  "command": [
+    "/root/bobby/pool_alpha/.venv/bin/maturin",
+    "build",
+    "--manifest-path",
+    "rust/native_event/Cargo.toml",
+    "--release",
+    "--locked",
+    "--offline",
+    "--out",
+    ".maturin/q121-05/attempt-001/native-wheel-v4"
+  ],
+  "exit_code": 0,
+  "log_sha256": "b08f52d7eac49168cba4018647c44505f50e227aa0df05b4f5ed897096167ac5",
+  "observed_tree_peak_rss_bytes": 58703872,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12105.command.v1",
+  "source_pins_sha256": "e014e4b955b3db25e45beb722ad99579c6593ab79e649e819777bca652c3c801",
+  "source_scope": "RUST_ONLY",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 116.5872417340288
+}

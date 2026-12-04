@@ -1,0 +1,70 @@
+{
+  "ci_release": false,
+  "cold_result": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-outcome-source-01/cold.json",
+  "cold_sha256": "b1d222e23130c4a0fd96d6fd7ed51950529bf4590b39c803c5e39eaacf3bcd27",
+  "current_gates": {
+    "architecture": {
+      "action": "architecture-s2",
+      "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-outcome-source-01/commands/architecture-s2/receipt.json",
+      "sha256": "31b6a6c4245a0103e7bac567ec35f2df0e731e71660f4f6385ad65967a4a4366"
+    },
+    "cold": {
+      "action": "cold-s2",
+      "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-outcome-source-01/commands/cold-s2/receipt.json",
+      "sha256": "4fece40e6858e95811e187bcc0f91cc5aeb151364056ec41b908b728ebe29acf"
+    },
+    "pure": {
+      "action": "pure-s2",
+      "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-outcome-source-01/commands/pure-s2/receipt.json",
+      "sha256": "c7d6381340fdd3ddb08f2df049b39e044f882c3d379493fc4768c712bb2c442a"
+    }
+  },
+  "jit_compiles": 0,
+  "native_builds": 0,
+  "native_imports": 0,
+  "new_financial_invocations": 0,
+  "official_financial_report_qualified": false,
+  "optimizer_proposals": 0,
+  "original_public_financial_invocations": 12,
+  "parent_delta": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-audit-public-controls-01/publication/final-protected-delta.json",
+  "projected_controls": [
+    "A02",
+    "A03",
+    "A04"
+  ],
+  "raw_complete_controls": [
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10"
+  ],
+  "request_binding_qualified": false,
+  "required_exit_custody": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-outcome-source-01/publication/final-custody.json",
+  "schema": "quantbt.q121167.financial_outcome_source.result.v1",
+  "source_baseline": "4519ba0",
+  "source_files": {
+    "/root/bobby/pool_alpha/quantbt/src/quantbt/core/financial_outcome_pages.py": "9535dc3aa9ab88c1027e0ff2608c4d08e4b57304eba338c9d365154209b814a2",
+    "/root/bobby/pool_alpha/quantbt/src/quantbt/core/financial_position_episodes.py": "60c932c3b047e931fd7dccdb7a01bbac3fe8d9a744e81ec4ee4f003a97271e94",
+    "/root/bobby/pool_alpha/quantbt/tests/q12116/test_financial_outcome_pages.py": "8ce0a4859396cd56cf2c07486cba74aa7ce0319fd10a0ca9aa7ce9fefaf107a6",
+    "/root/bobby/pool_alpha/quantbt/tests/q12116/test_financial_position_episodes.py": "914bc8e76ed982e788be102b15a6cb7901a4f36aa5d6b4e33436e7a2cc1d0c23"
+  },
+  "source_nodes": 407,
+  "status": "PASS_SOURCE_PAGES_AND_EXACT_COUNTS_NOT_EXECUTED_SOURCE",
+  "unsupported_controls": {
+    "A01": "NO_RETAINED_FINANCIAL_AUDIT",
+    "A05": "CORRECTION_EFFECTIVE_EPISODE_AUTHORITY_UNSUPPORTED",
+    "A06": "UNPRICEABLE_MIXED_CURRENCY",
+    "A07": "CARRY_IN_OPENING_HISTORY_UNSUPPORTED",
+    "A08": "CARRY_IN_OPENING_HISTORY_UNSUPPORTED",
+    "A09": "FUNDING_EPISODE_ATTRIBUTION_UNSUPPORTED",
+    "A10": "FINANCIAL_PREFIX_INCOMPLETE",
+    "A11": "CAPTURE_PARTIAL",
+    "A12": "NO_RETAINED_FINANCIAL_AUDIT"
+  },
+  "whole_phase_complete": false
+}

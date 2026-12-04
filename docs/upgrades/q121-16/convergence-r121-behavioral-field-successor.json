@@ -1,0 +1,119 @@
+{
+  "schema": "quantbt.convergence.q121-current-behavioral-field-successor.v1",
+  "status": "TWO_REGISTERED_MISSING_BEHAVIORAL_FOLLOWUPS_HAVE_EXACT_SCOPED_WITNESSES",
+  "candidate": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "original": {
+    "path": "docs/upgrades/q121-16/current_acceptance_integration.json",
+    "sha256": "78db89d5dae60446d09464c156d41fb1bba499dea032ae2962bd5199119740a8",
+    "bytes": 2914723
+  },
+  "current_field_join": {
+    "path": "docs/upgrades/q121-16/convergence_current_field_join.json",
+    "sha256": "34c4857cd9c1e0c551476d98c82fbbd29ac4bc01c65b8a273c548fc97870642d",
+    "bytes": 213492
+  },
+  "closed_scoped_followups": 2,
+  "whole_requirement_promotions": 0,
+  "fields": {
+    "Q121:R121-05": {
+      "status": "PASS_SCOPED_EXACT_BEHAVIORAL_FOLLOWUP",
+      "owner_phases": [
+        "Q121-03",
+        "Q121-08",
+        "Q121-10"
+      ],
+      "field_pointer": "/rows/194/fields/2",
+      "registered_followup_pointer": "/explicit_behavioral_followups/items/8",
+      "registered_absence": "COMBINED_CALLBACK_SUCCESS_NOT_ESTABLISHED",
+      "expected_sha256": "c1856a2c3ac1fa6a72371559185a84289cf7e2f90d46cc50db0c25b23acee6a9",
+      "prior_current_field_status": {
+        "prior_status": "HISTORICAL_REQUIRES_DEPENDENCY_JOIN",
+        "role": "expected_result"
+      },
+      "closure_evidence": {
+        "path": "docs/upgrades/q121-16/convergence-r12105-compound-callback-receipt.json",
+        "sha256": "fa4948930079fbaf07210dd95620bd895a6c8c320bbb2c60d3bc1f1eb8320f3b",
+        "bytes": 4288
+      },
+      "installed": {
+        "direct": {
+          "junit": {
+            "bytes": 392,
+            "path": ".maturin/convergence-acceptance/attempt-114/run/direct.xml",
+            "sha256": "d43951914ddb1a0b70fb5b106405f7e2242f3039ed4c5275cfd55558d9e09e75"
+          },
+          "exact_passed_ids": [
+            "tests.native_event.test_q12103_ffi::test_q12103_business_rejection_then_later_callback_fault_preserves_fill"
+          ]
+        },
+        "rebuilt": {
+          "junit": {
+            "bytes": 392,
+            "path": ".maturin/convergence-acceptance/attempt-114/run/rebuilt.xml",
+            "sha256": "2adf9fabfb07d39b21df6a4ae25f57310aac6d37cd50fedebd070546ca621798"
+          },
+          "exact_passed_ids": [
+            "tests.native_event.test_q12103_ffi::test_q12103_business_rejection_then_later_callback_fault_preserves_fill"
+          ]
+        }
+      },
+      "literal": "One compound callback witness with a successful per-command business reject and fill, then a separate raising callback arm. Preserves the original exception and equal committed prefix; discards one newly staged row.",
+      "remaining_scope": "Scope is direct synthetic FFI. Extending the claim to Q121-08 and Q121-10 public routes needs route-specific evidence.",
+      "whole_requirement_pass": false
+    },
+    "Q121:R121-07": {
+      "status": "PASS_SCOPED_EXACT_BEHAVIORAL_FOLLOWUP",
+      "owner_phases": [
+        "Q121-03",
+        "Q121-09",
+        "Q121-15"
+      ],
+      "field_pointer": "/rows/196/fields/2",
+      "registered_followup_pointer": "/explicit_behavioral_followups/items/2",
+      "registered_absence": "REQUIRED_COMPOSITION_NOT_LOCATED",
+      "expected_sha256": "1fc8078adb7a76d2348c2b0a8c12958fae04999278252eb6143f04c2805bda15",
+      "prior_current_field_status": {
+        "prior_status": "HISTORICAL_REQUIRES_DEPENDENCY_JOIN",
+        "role": "expected_result"
+      },
+      "closure_evidence": {
+        "path": "docs/upgrades/q121-16/convergence-r12107-liquidation-reset-receipt.json",
+        "sha256": "6a161470280178205f1825915f2c0d837ac486997a21a40689d8892bc064ba36",
+        "bytes": 3005
+      },
+      "installed": {
+        "direct": {
+          "junit": {
+            "bytes": 529,
+            "path": ".maturin/convergence-acceptance/attempt-107/run/direct.xml",
+            "sha256": "ade150af48b7b2be7e124e46de798131aa8762ae16160678c8b9dda60e95894e"
+          },
+          "exact_passed_ids": [
+            "tests.q12115.test_acceptance_composition::test_liquidation_reset_then_tiny_run_equals_fresh[step]",
+            "tests.q12115.test_acceptance_composition::test_liquidation_reset_then_tiny_run_equals_fresh[step_typed]"
+          ]
+        },
+        "rebuilt": {
+          "junit": {
+            "bytes": 529,
+            "path": ".maturin/convergence-acceptance/attempt-107/run/rebuilt.xml",
+            "sha256": "c9664086b4b5a7e3f4a57865e054c2a721e750da3f44c0f1a7f8f546ef1da9b8"
+          },
+          "exact_passed_ids": [
+            "tests.q12115.test_acceptance_composition::test_liquidation_reset_then_tiny_run_equals_fresh[step]",
+            "tests.q12115.test_acceptance_composition::test_liquidation_reset_then_tiny_run_equals_fresh[step_typed]"
+          ]
+        }
+      },
+      "literal": "The same owner liquidates, resets and produces the same tiny output as a fresh owner through both step and step_typed.",
+      "remaining_scope": "Scope is the registered liquidation-reset fixture, not all RNG, eligibility, funding/cashflow cursor, error and churn combinations.",
+      "whole_requirement_pass": false
+    }
+  },
+  "acc09_universal_closed": false,
+  "acc12_owner_scope_signed": false,
+  "new_tests": 0,
+  "ci_runs": 0
+}

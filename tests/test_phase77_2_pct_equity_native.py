@@ -73,13 +73,40 @@ def _pct_kwargs(*, funding_rate=0.0, alloc_per_trade=0.5, leverage=3.0) -> dict[
     }
 
 
-def _assert_endpoint_parity(reference, native) -> None:
+def _assert_account_paths(reference, native) -> None:
     np.testing.assert_allclose(reference.equity.to_numpy(), native.equity.to_numpy(), rtol=0.0, atol=1e-10)
     np.testing.assert_allclose(reference.returns.to_numpy(), native.returns.to_numpy(), rtol=0.0, atol=1e-12)
     np.testing.assert_allclose(reference.positions.to_numpy(), native.positions.to_numpy(), rtol=0.0, atol=0.0)
     assert reference.liquidated is native.liquidated
     assert reference.liquidation_bar == native.liquidation_bar
-    assert reference.full_report() == native.full_report()
+
+
+def _assert_endpoint_parity(reference, native) -> None:
+    _assert_account_paths(reference, native)
+    reference_report = reference.full_report()
+    native_report = native.full_report()
+    assumptions_key = "ohlcv_execution_assumptions_v1"
+    assert assumptions_key not in reference_report
+    assumptions = native_report.pop(assumptions_key)
+    assert reference_report == native_report
+    assert assumptions == {
+        "schema": "quantbt.ohlcv.execution-assumptions.v1",
+        "contract_id": "close_target_v2",
+        "sequence_basis": "CLOSE_TARGET_SIMULTANEOUS_ADVERSE_EXTREMES_RISK",
+        "path": None,
+        "observed_intrabar_order": False,
+        "joint_sequence_certified": False,
+        "certification_scope": "DECLARED_MODEL_ONLY",
+        "supports_limit_entry": False,
+        "individual_fill_ambiguity_is_joint_sequence_proof": False,
+        "summary": (
+            "Close targets execute at close with shared-capital netting; TP/SL/limit orders are unsupported. "
+            "Risk uses simultaneous adverse symbol extrema, not observed joint intrabar chronology. "
+            "Use explicit event orders for conditional execution. Targets use sequential symbol-order "
+            "admission; partial rebalance acceptance is possible."
+        ),
+        "target_admission": "sequential_symbol_order",
+    }
 
 
 def test_pct_equity_rust_transition_matches_legacy_with_funding_and_lots() -> None:
@@ -463,7 +490,8 @@ def test_prepared_pct_equity_wfo_worker_count_has_no_effect_on_scores_or_account
 
     serial = run(1)
     parallel = run(2)
-    _assert_endpoint_parity(serial, parallel)
+    _assert_account_paths(serial, parallel)
+    assert serial.full_report() == parallel.full_report()
     serial_wf = serial.metadata["walk_forward"]
     parallel_wf = parallel.metadata["walk_forward"]
     assert serial_wf["best_trial"]["params"] == parallel_wf["best_trial"]["params"]

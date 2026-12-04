@@ -1,0 +1,18 @@
+{
+  "schema": "quantbt.q121164.shared_clock_recovery.v2",
+  "status": "OWNER_APPROVED_SCOPE_COLD_WIRING_SUCCESSOR_NO_NEW_FINANCE",
+  "prior_authority_sha256": "67f958a4b146f1bc648206f10bef3318d27579077cae262f0f7f48e47382bf67",
+  "failed_cold_command": "reconcile-cancel-01",
+  "reconciliation_command": "reconcile-cancel-02",
+  "new_financial_sessions": 0,
+  "maximum_cumulative_stage3_sessions": 10,
+  "maximum_total_seconds": 600,
+  "protected_pins": {
+    ".maturin/q121-16-4/attempt-001/stage3-shared-clock/commands/reconcile-cancel-01/command.log": "276986e1244cff1ed9e0a1b969155c9c55a46c5b49000e7c23b5b7d7df7468ba",
+    ".maturin/q121-16-4/attempt-001/stage3-shared-clock/commands/reconcile-cancel-01/entry.json": "c1773b835f413a31a085b05c902207527aaf83fd0343d6ad4925de3d11f9a15b",
+    ".maturin/q121-16-4/attempt-001/stage3-shared-clock/commands/reconcile-cancel-01/receipt.json": "35b7aec452805c94a733a8418ba317ce390e088bff1f49970c571b7fa9e7357d",
+    ".maturin/q121-16-4/attempt-001/stage3-shared-clock/commands/reconcile-cancel-01/source-pins.json": "3a1873a42edb37f0e69ce51e14fbac655a22f224c8e3d3acd736ce6c2e24f2bc",
+    ".maturin/q121-16-4/attempt-001/stage3-shared-clock/commands/reconcile-cancel-01/test-roster.json": "c52d95aa9a8f08846222eef9d920c7332d51da73f7a6e8b86c03d7ee83962f9a",
+    ".maturin/q121-16-4/attempt-001/stage3-shared-clock/commands/reconcile-cancel-01/pure-boundary.json": "a6ce343e3a26552cc4150c03ac1a39b5ee52900736b4f4411f739427eda41874"
+  }
+}

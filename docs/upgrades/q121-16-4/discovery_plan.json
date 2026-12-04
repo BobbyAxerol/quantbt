@@ -1,0 +1,74 @@
+{
+  "schema": "quantbt.q121164.public_discovery_plan.v1",
+  "phase": "Q121-16.4",
+  "status": "PROSPECTIVE_NOT_EXECUTED_NOT_DATA_ADMISSION",
+  "authorization": "OWNER_APPROVED_BOUNDED_PUBLIC_DISCOVERY_AFTER_Q121_16_3",
+  "predecessor": {
+    "commit": "feb2a5d",
+    "receipt": "docs/upgrades/q121-16-3/local_phase_receipt.json",
+    "sha256": "c212705bae998a407b7febffd3e831dcd7f476eb418ec462b52163ec45cca76b",
+    "required_status": "LOCAL_SCOPE_COMPLETE"
+  },
+  "limits": {
+    "maximum_http_requests_including_failed_and_redirects": 32,
+    "maximum_response_body_bytes_read": 16777216,
+    "planned_initial_requests": 17,
+    "automatic_retries": 0,
+    "automatic_redirects": 0,
+    "credentials": "FORBIDDEN",
+    "methods": ["GET"],
+    "per_request_timeout_seconds": 20,
+    "maximum_job_seconds": 600,
+    "numeric_threads": 1,
+    "owned_rss_bytes": 2147483648,
+    "retained_lane_bytes": 67108864,
+    "scratch_bytes": 1048576,
+    "minimum_free_disk_bytes": 5368709120,
+    "minimum_available_memory_bytes": 536870912
+  },
+  "output": ".maturin/q121-16-4/attempt-001/discovery-01",
+  "planned_objects": [
+    {"id": "btc-spot-checksum", "family": "pair_basket_triangle", "maximum_bytes": 512, "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-01.zip.CHECKSUM"},
+    {"id": "btc-spot-sample", "family": "pair_basket_triangle", "maximum_bytes": 2097152, "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-01.zip"},
+    {"id": "ethbtc-cross-checksum", "family": "triangular", "maximum_bytes": 512, "url": "https://data.binance.vision/data/spot/monthly/klines/ETHBTC/1h/ETHBTC-1h-2024-01.zip.CHECKSUM"},
+    {"id": "ethbtc-cross-sample", "family": "triangular", "maximum_bytes": 2097152, "url": "https://data.binance.vision/data/spot/monthly/klines/ETHBTC/1h/ETHBTC-1h-2024-01.zip"},
+    {"id": "sol-spot-checksum", "family": "index_basket", "maximum_bytes": 512, "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1h/SOLUSDT-1h-2024-01.zip.CHECKSUM"},
+    {"id": "sol-spot-sample", "family": "index_basket", "maximum_bytes": 2097152, "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1h/SOLUSDT-1h-2024-01.zip"},
+    {"id": "dated-price-checksum", "family": "calendar_spread", "maximum_bytes": 512, "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_240329/1h/ETHUSDT_240329-1h-2024-03.zip.CHECKSUM"},
+    {"id": "dated-price-sample", "family": "calendar_spread", "maximum_bytes": 2097152, "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_240329/1h/ETHUSDT_240329-1h-2024-03.zip"},
+    {"id": "eth-expired-futures", "family": "calendar_spread", "maximum_bytes": 262144, "url": "https://www.deribit.com/api/v2/public/get_instruments?currency=ETH&kind=future&expired=true"},
+    {"id": "usdc-expired-futures", "family": "calendar_spread", "maximum_bytes": 262144, "url": "https://www.deribit.com/api/v2/public/get_instruments?currency=USDC&kind=future&expired=true"},
+    {"id": "usdc-expired-options", "family": "european_options_hedge", "maximum_bytes": 2097152, "url": "https://www.deribit.com/api/v2/public/get_instruments?currency=USDC&kind=option&expired=true"},
+    {"id": "eth-delivery-prices", "family": "dated_options_fixing", "maximum_bytes": 65536, "url": "https://www.deribit.com/api/v2/public/get_delivery_prices?index_name=eth_usd&offset=0&count=10"},
+    {"id": "index-identities", "family": "dated_options_fixing", "maximum_bytes": 65536, "url": "https://www.deribit.com/api/v2/public/get_index_price_names"},
+    {"id": "second-venue-spot", "family": "cross_exchange", "maximum_bytes": 131072, "url": "https://www.okx.com/api/v5/market/history-candles?instId=ETH-USDT&bar=1H&after=1704153600000&limit=24"},
+    {"id": "second-venue-perpetual", "family": "cross_exchange", "maximum_bytes": 131072, "url": "https://www.okx.com/api/v5/market/history-candles?instId=ETH-USDT-SWAP&bar=1H&after=1704153600000&limit=24"},
+    {"id": "second-venue-product-metadata", "family": "cross_exchange", "maximum_bytes": 262144, "url": "https://www.okx.com/api/v5/public/instruments?instType=SWAP&instFamily=ETH-USDT"},
+    {"id": "receipt-current-protocol", "family": "receipt_debt_hedge", "maximum_bytes": 131072, "url": "https://eth-api.lido.fi/v1/protocol/steth/stats"}
+  ],
+  "selection_rights": {
+    "archive_sample_period": "2024-01 aligned with retained ETH pack; dated March2024 price sample is not an expiry/fixing certificate",
+    "catalog_selection": "metadata and schema feasibility only; no strategy outcomes or profitable-window selection",
+    "current_metadata": "CURRENT_ONLY; never silently backdated as historical instrument/receipt facts",
+    "retrieved_at": "custody clock only; not historical publication or available_at",
+    "funding_boundary_supplement": "reuse only the already admitted May1 closing fact; no later May row enters signals"
+  },
+  "dispositions": {
+    "http_error_or_timeout": "retain status/bytes/hash; no retry and no global-unavailability claim",
+    "redirect": "retain 3xx without following",
+    "truncated_body": "retain explicit incomplete status; do not parse/admit as complete",
+    "checksum_failure": "block source sample, preserve original bytes",
+    "mandatory_product_expiry_fixing_receipt_clock_missing": "BLOCKED_NOT_ZERO_OR_LAST_CLOSE",
+    "wider_collection_or_finance": "PROSPECTIVE_RECIPE_DATA_ADMISSION_REQUIRED"
+  },
+  "retention_cleanup": {
+    "retain": "source manifests, response clocks/status/hash, necessary bounded raw samples and failed evidence",
+    "eligible_scratch": ".maturin/q121-16-4/attempt-001/scratch/pytest only after terminal owner/host checks",
+    "raw_removal": "only after parsed facts and custody support have been explicitly retained; no deletion during active probe",
+    "existing_16_3_data_artifacts": "PROTECTED_NO_REDOWLOAD_OR_OPTIMIZER_RERUN"
+  },
+  "financial_executions": 0,
+  "optimizer_attempts": 0,
+  "private_alpha_access": "FORBIDDEN",
+  "ci_publication": "NOT_AUTHORIZED"
+}

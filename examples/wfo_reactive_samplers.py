@@ -1,4 +1,4 @@
-"""Runnable synthetic W3 recipe/scheduler example; not an economic study."""
+"""Synthetic W3 recipe and scheduler example using the V2 close clock."""
 
 import json
 
@@ -110,7 +110,7 @@ def execute(recipe="tpe_legacy", *, scheduler="certified_sequential_v1", worker=
         fee_rate=.0004, use_funding=True, funding_rate=data.funding_rate,
         native_backend="rust", reactive_kernel_mode="single_pass",
         reactive_runtime="numeric_every_bar_v1", report_level="minimal",
-        execution_contract="event_lifecycle_v3_next_open", execution=ExecutionConfig(slippage_bps=1.))
+        execution_contract="event_lifecycle_v2_next_bar_close", execution=ExecutionConfig(slippage_bps=1.))
     runtime = endpoint.prepare_reactive_walk_forward(data=data, strategy_factory=factory or Factory(),
         walkforward_config=config, symbols=["BTC"], runtime_config=ReactiveWfoRuntimeConfigV1(
             optimizer_schedule=scheduler, worker_mode=worker, candidate_batch_size=batch_size))

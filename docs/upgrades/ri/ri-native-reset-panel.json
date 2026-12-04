@@ -1,0 +1,293 @@
+{
+  "schema": "quantbt.ri.native_reset_phase_exit.v1",
+  "status": "LOCAL_EXIT_COMPLETE",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "plan": "3e25047",
+  "phase2_approved": true,
+  "checkpoint": {
+    "event": "ADMITTED",
+    "utc": "2026-11-28T11:51:25.892720+00:00",
+    "authorization": "Owner approved both phases and ten steps in 3e25047",
+    "scope": [
+      "RI-06/12 native candidate paths and comparable regime cells",
+      "3 candidates x 2 reset folds per execution target"
+    ],
+    "ri": "3e250473bbae325717ae994f17295a89a85f9213",
+    "primary_candidate": "a9f55ed50e41f5413473d92ee26b4717e8cc3071",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "primary_status": [
+      "M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json",
+      " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      " M docs/upgrades/q121-16/migration.md",
+      " M src/quantbt/backends/native_bar_controller.py",
+      " M src/quantbt/backends/native_bar_controller_restore.py",
+      " M src/quantbt/backends/native_bar_controller_state.py",
+      " M src/quantbt/backends/native_event_outcomes.py",
+      " M src/quantbt/core/event_outcome_source.py",
+      " M src/quantbt/core/event_outcomes.py",
+      " M src/quantbt/core/executed_outcomes.py",
+      " M src/quantbt/metrics/reporting/completed_outcomes.py",
+      " M tests/q12116/test_event_outcomes.py",
+      " M upgrade/implement.md",
+      "?? docs/upgrades/q121-16/BAR_STREAM_OUTCOME_ADMISSION.md",
+      "?? docs/upgrades/q121-16/BAR_STREAM_OUTCOME_REPORT.md",
+      "?? docs/upgrades/q121-16/bar_stream_outcome_result.json",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "detached_status": [
+      "?? tests/q12116/test_carry167_bulk_controller.py"
+    ],
+    "primary_handoff": "3ae0244ded52e42e5863ad69cce3362325a19ab2b05fad2f1605c37c665bda9b",
+    "shared": [
+      "unified plan in disjoint hunks",
+      "native capture/clock and account reducers",
+      "pending /44 event outcome source and completed-trade reporting independent of direct-target paths"
+    ],
+    "owner": {
+      "Q121": "native producer and custody",
+      "RI": "retained-path adapter, grants and diagnostic reporting"
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-06/native-panel-01/attempt-001/scratch"
+    ],
+    "scratch_inventory": [
+      "exact synchronized Git export and temporary index",
+      "pytest caches and disposable fixtures",
+      "package source stage and sdist extract",
+      "isolated direct and rebuilt wheel installs"
+    ],
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "../../../.maturin/q121-16-8/attempt-002/package-action-fx-43/exit-custody.json": "9c54083ec5e429272077025c9e9a1cd0b158fd4851468f1f09d997c786b84f43",
+      "../../../.maturin/q121-16-8/attempt-002/native-maintenance-latency-42/native23-artifact.json": "5fa841d3a02cd276af8bba2c8a79ddcb47eef795caf9ece2e42db15246613ffd"
+    },
+    "before": {
+      "free_bytes": 6575005696,
+      "free_inodes": 5582328
+    },
+    "budget": {
+      "peak_bytes": 469762048,
+      "scratch_bytes": 402653184,
+      "retained_bytes": 67108864,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "timeout_seconds": 240,
+      "rss_bytes": 1073741824
+    }
+  },
+  "cold": {
+    "status": "PASS",
+    "synchronized_tree": "beb4ecf8c4ab71a01288b36be7020658d2a3e9da",
+    "synchronized_commit": "d5afb7610bc1e5cbd70d1525a6b9c3ebe2d050e7",
+    "q121": "a9f55ed50e41f5413473d92ee26b4717e8cc3071",
+    "q121_custody_status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "rust_source_pins": 549,
+    "folds": {
+      "10": {
+        "source": "PARTIAL",
+        "installed": "COMPLETE",
+        "comparable": {
+          "opening": 3,
+          "following": 3,
+          "UNKNOWN": 0
+        },
+        "capture_id": "5da47e79c7560fecc3ee1eea85669e1de2ed46cf3d0b0fd72cbb79e7d11f9b6f",
+        "path_sha256": [
+          "63eb26bc512c8a98c6a159980d0d2e481400dd096a17fef1eb25f58a15c8d422",
+          "33fcff0554f748b7c91dc5c34cc01b886d864bebcc39d9a6ac00b02fddad1fce",
+          "8c90bc464c97e7b98eeb732859e6526e7893f6b050ad71f3929e787385ee54d0"
+        ]
+      },
+      "20": {
+        "source": "COMPLETE",
+        "installed": "COMPLETE",
+        "comparable": {
+          "opening": 3,
+          "following": 3,
+          "UNKNOWN": 0
+        },
+        "capture_id": "5da47e79c7560fecc3ee1eea85669e1de2ed46cf3d0b0fd72cbb79e7d11f9b6f",
+        "path_sha256": [
+          "55a8db2e2e7c794728fcc7374178eb559cc5dcbd22efa077c65cfab785949c03",
+          "79e45e26879d6b58145f70c64773f7c9ce1d4bf4dc36963248d51721f90c73e6",
+          "5e53fda31448666e01dcaa740dae55429b88e883211f2a8a004e87ceabecd19b"
+        ]
+      }
+    },
+    "account_replays": 0
+  },
+  "candidate_pack": {
+    "sha256": "0297c0467d2d2a3a3a443de896eef5ee71d861e64a4c5d128bf82a265c05a1e7",
+    "bytes": 1378160,
+    "candidate_commit": "d5afb7610bc1e5cbd70d1525a6b9c3ebe2d050e7",
+    "candidate_tree": "beb4ecf8c4ab71a01288b36be7020658d2a3e9da",
+    "exact_parents": [
+      "a9f55ed50e41f5413473d92ee26b4717e8cc3071",
+      "3e250473bbae325717ae994f17295a89a85f9213"
+    ]
+  },
+  "core_artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/native-panel-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "8d1d0f554948c8d2a46fe8235c56ca1367be0c3feeacfcfe6e9e83b35af3835e",
+      "bytes": 2408698
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/native-panel-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "2e497dc601d64c9a7ab5f2fb7e1d9839891c1d52b8692dc3ec2b522b1c9fcb8b",
+      "bytes": 2030284
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/native-panel-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "8d1d0f554948c8d2a46fe8235c56ca1367be0c3feeacfcfe6e9e83b35af3835e",
+      "bytes": 2408698
+    }
+  },
+  "cleanup": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T11:59:41.660212+00:00",
+    "before": {
+      "bytes": 6470656000,
+      "inodes": 5577015
+    },
+    "after": {
+      "bytes": 6606561280,
+      "inodes": 5585963
+    },
+    "observed_free_bytes": 135905280,
+    "allocated_scratch_bytes": 135901184,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 133,
+    "reviewed_process_entries": 173,
+    "retained_bytes": 9245056
+  },
+  "custody_sha256": "f9da6a70e651825f97ea479fb6bcdae8162bb36a7d9667c2eaed84e63ecea10b",
+  "lane": "upgrade/private/ri/RI-06/native-panel-01/attempt-001",
+  "log_receipts": [
+    {
+      "event": "END",
+      "key": "sync",
+      "utc": "2026-11-28T11:51:32.541106+00:00",
+      "exit_code": 1,
+      "sha256": "94437b274b9a580bae8f7c69542a762d3bf20c4860b2755425386b4b0e6c3402"
+    },
+    {
+      "event": "END",
+      "key": "sync-v2",
+      "utc": "2026-11-28T11:51:58.923178+00:00",
+      "exit_code": 0,
+      "sha256": "635370893ee08c510e00f3abc1c145c1d2cb4e1585ead3907f1037b51a9c1b01"
+    },
+    {
+      "event": "END",
+      "key": "native-source-v1",
+      "utc": "2026-11-28T11:55:45.012282+00:00",
+      "exit_code": 1,
+      "sha256": "87a936a27fdd6e385f530667f838dec98101311702e9795a838d760fa4a330c4"
+    },
+    {
+      "event": "END",
+      "key": "native-source-v2",
+      "utc": "2026-11-28T11:56:49.206919+00:00",
+      "exit_code": 0,
+      "sha256": "6a303ed81cafe9b4b61da8cc55336bc755b9f77a9edd566685526692232d79cc"
+    },
+    {
+      "event": "END",
+      "key": "overlay",
+      "utc": "2026-11-28T11:57:30.040507+00:00",
+      "exit_code": 0,
+      "sha256": "76ea7aada533994ce21253f938366d17ece8f95b4e2fb56b4dcc27280030631b"
+    },
+    {
+      "event": "END",
+      "key": "pack",
+      "utc": "2026-11-28T11:57:30.713876+00:00",
+      "exit_code": 0,
+      "sha256": "fe01b756df705fc066e284115279387e942c9a780c53b8cb228a94b19f535c30"
+    },
+    {
+      "event": "END",
+      "key": "offline-package",
+      "utc": "2026-11-28T11:57:38.037259+00:00",
+      "exit_code": 0,
+      "sha256": "c6ee7f9b33b3f314c6d905d889abf66dcb9f0763bf9a3f2d3a87e10f641f271c"
+    },
+    {
+      "event": "END",
+      "key": "source-regression",
+      "utc": "2026-11-28T11:57:44.524148+00:00",
+      "exit_code": 0,
+      "sha256": "fcbddb1743e8c0d29da9bb33701bd5ce621d490f2095925b0b6ddbb68ca75d14"
+    },
+    {
+      "event": "END",
+      "key": "install-wheel",
+      "utc": "2026-11-28T11:57:44.987697+00:00",
+      "exit_code": 0,
+      "sha256": "7d13679613f06e58838928a41683432a4809421d7d7b53c59d70b03e25f425c4"
+    },
+    {
+      "event": "END",
+      "key": "read-wheel",
+      "utc": "2026-11-28T11:57:51.007590+00:00",
+      "exit_code": 0,
+      "sha256": "41966062b689e8a2b564ca7164be169b32698f6afac050106282b8c2078537f3"
+    },
+    {
+      "event": "END",
+      "key": "install-sdist-wheel",
+      "utc": "2026-11-28T11:57:51.435157+00:00",
+      "exit_code": 0,
+      "sha256": "b7ea0be995906c241e9568db043d371d5ef98766ff2405abb12da5f2f39d749c"
+    },
+    {
+      "event": "END",
+      "key": "read-sdist-wheel",
+      "utc": "2026-11-28T11:57:57.288391+00:00",
+      "exit_code": 0,
+      "sha256": "7c18c2f50670008c8149fc87dfb6c71dd1ece665e7305583e0169fa93610bb46"
+    },
+    {
+      "event": "END",
+      "key": "cold",
+      "utc": "2026-11-28T11:58:55.906978+00:00",
+      "exit_code": 0,
+      "sha256": "d50fdac525e6a40a3cd699aee6bb3213e5fa7331c9b4ea04e5dfaa5c31ed1a27"
+    }
+  ],
+  "tests": {
+    "source_native": 1,
+    "source_regressions": 52,
+    "direct_wheel": 32,
+    "rebuilt_sdist_wheel": 32
+  },
+  "open_items": {
+    "source_materialization": "Fold 10 candidate 0 unavailable in the source-original lane after the adapter import error; both installed targets qualified.",
+    "inherited_custody": {
+      "status": "OPEN",
+      "owner": "Q121 and original workstation or guide custodians"
+    },
+    "science": {
+      "status": "OPEN",
+      "owner": "Study owner and independent reviewer"
+    },
+    "wider_profiles": {
+      "status": "OPEN",
+      "owner": "RI research owner"
+    }
+  }
+}

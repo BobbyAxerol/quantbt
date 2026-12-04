@@ -1,0 +1,211 @@
+{
+  "cells": [
+    {
+      "cache_bytes": 129735,
+      "financial_replays": 0,
+      "public_request": {
+        "allowed_roles": [
+          "strict_OOS",
+          "observed"
+        ],
+        "allowed_stages": [
+          "research",
+          "paper",
+          "sandbox",
+          "live"
+        ],
+        "asof_ns": 8553600000000000,
+        "calendar": "UTC_24x7",
+        "frequency_ns": 86400000000000,
+        "min_overlap": 2,
+        "normalization": "net_mtm_twr_v1",
+        "purpose": "POSITIONING",
+        "reporting_currency": "USD",
+        "risk_numeraire": "USD",
+        "selection_mode": "pinned_run_set",
+        "year_days": 365
+      },
+      "repeats": 5,
+      "result_bytes": 137257,
+      "result_id": "bde76973472b75597d1ca9bea6030bbd868cb43682f4992daa30d1a70bd1f782",
+      "rows": 100,
+      "timings": {
+        "cached": {
+          "p50_seconds": 0.025367296999320388,
+          "p95_definition": "nearest_rank_5_repeats_max_not_precision_claim",
+          "p95_seconds": 0.031225683982484043,
+          "raw_seconds": [
+            0.031225683982484043,
+            0.020338464993983507,
+            0.025367296999320388,
+            0.024705151037778705,
+            0.030329374014399946
+          ]
+        },
+        "catalog": {
+          "p50_seconds": 0.0016939869965426624,
+          "p95_definition": "nearest_rank_5_repeats_max_not_precision_claim",
+          "p95_seconds": 0.0018351090257056057,
+          "raw_seconds": [
+            0.0016939869965426624,
+            0.0018351090257056057,
+            0.0015795090002939105,
+            0.0018040320137515664,
+            0.0014327570097520947
+          ]
+        },
+        "directory_full": {
+          "p50_seconds": 0.055212987994309515,
+          "p95_definition": "nearest_rank_5_repeats_max_not_precision_claim",
+          "p95_seconds": 0.059686566004529595,
+          "raw_seconds": [
+            0.04811130999587476,
+            0.05908496800111607,
+            0.05151266301982105,
+            0.055212987994309515,
+            0.059686566004529595
+          ]
+        },
+        "fresh": {
+          "p50_seconds": 0.04031190101522952,
+          "p95_definition": "nearest_rank_5_repeats_max_not_precision_claim",
+          "p95_seconds": 0.047041875950526446,
+          "raw_seconds": [
+            0.03710591298295185,
+            0.04031190101522952,
+            0.04000434104818851,
+            0.04138137097470462,
+            0.047041875950526446
+          ]
+        },
+        "serialization": {
+          "p50_seconds": 4.5559718273580074e-06,
+          "p95_definition": "nearest_rank_5_repeats_max_not_precision_claim",
+          "p95_seconds": 5.751964636147022e-06,
+          "raw_seconds": [
+            3.873021341860294e-06,
+            4.803994670510292e-06,
+            3.7470017559826374e-06,
+            4.5559718273580074e-06,
+            5.751964636147022e-06
+          ]
+        }
+      },
+      "work": {
+        "cache_evictions": 0,
+        "cache_hits": 9,
+        "financial_replays": 0,
+        "normalizations": 1
+      }
+    },
+    {
+      "cache_bytes": 2601895,
+      "financial_replays": 0,
+      "public_request": {
+        "allowed_roles": [
+          "strict_OOS",
+          "observed"
+        ],
+        "allowed_stages": [
+          "research",
+          "paper",
+          "sandbox",
+          "live"
+        ],
+        "asof_ns": 172713600000000000,
+        "calendar": "UTC_24x7",
+        "frequency_ns": 86400000000000,
+        "min_overlap": 2,
+        "normalization": "net_mtm_twr_v1",
+        "purpose": "POSITIONING",
+        "reporting_currency": "USD",
+        "risk_numeraire": "USD",
+        "selection_mode": "pinned_run_set",
+        "year_days": 365
+      },
+      "repeats": 5,
+      "result_bytes": 2683275,
+      "result_id": "bbb629161ac2e122eb3d7f91ef9d17e51cdb867f2039f25dedd31f991bb65d29",
+      "rows": 2000,
+      "timings": {
+        "cached": {
+          "p50_seconds": 0.5951541379909031,
+          "p95_definition": "nearest_rank_5_repeats_max_not_precision_claim",
+          "p95_seconds": 0.7454986980301328,
+          "raw_seconds": [
+            0.6086360409972258,
+            0.4293003029888496,
+            0.5951541379909031,
+            0.7454986980301328,
+            0.5049954419955611
+          ]
+        },
+        "catalog": {
+          "p50_seconds": 0.001529997040051967,
+          "p95_definition": "nearest_rank_5_repeats_max_not_precision_claim",
+          "p95_seconds": 0.0027863840223290026,
+          "raw_seconds": [
+            0.0012568359961733222,
+            0.0017990880296565592,
+            0.0027863840223290026,
+            0.0014190690126270056,
+            0.001529997040051967
+          ]
+        },
+        "directory_full": {
+          "p50_seconds": 0.9965211630333215,
+          "p95_definition": "nearest_rank_5_repeats_max_not_precision_claim",
+          "p95_seconds": 1.1519628380192444,
+          "raw_seconds": [
+            0.7987390229827724,
+            0.9965211630333215,
+            1.0278094370150939,
+            0.8490023859776556,
+            1.1519628380192444
+          ]
+        },
+        "fresh": {
+          "p50_seconds": 0.7985645119915716,
+          "p95_definition": "nearest_rank_5_repeats_max_not_precision_claim",
+          "p95_seconds": 0.9684119750163518,
+          "raw_seconds": [
+            0.7985645119915716,
+            0.7408062169561163,
+            0.9684119750163518,
+            0.6529067530063912,
+            0.8820323219988495
+          ]
+        },
+        "serialization": {
+          "p50_seconds": 1.0247982572764158e-05,
+          "p95_definition": "nearest_rank_5_repeats_max_not_precision_claim",
+          "p95_seconds": 1.2106029316782951e-05,
+          "raw_seconds": [
+            1.2106029316782951e-05,
+            9.401002898812294e-06,
+            9.66398511081934e-06,
+            1.12500274553895e-05,
+            1.0247982572764158e-05
+          ]
+        }
+      },
+      "work": {
+        "cache_evictions": 0,
+        "cache_hits": 9,
+        "financial_replays": 0,
+        "normalizations": 1
+      }
+    }
+  ],
+  "contract": "same_prepared_in_memory_source_and_same_plan; directory includes discovery/read/normalization",
+  "limitations": [
+    "Not a WFO, Rust or version-to-version speed comparison.",
+    "Fresh means new service with prepared in-memory evidence, not interpreter cold import.",
+    "to_json measures immutable JSON readback; canonical encoding is included in each service request.",
+    "Five repeats describe this host, not a precise tail-latency estimate.",
+    "Source revalidation remains on cache-hit requests; no financial execution is skipped."
+  ],
+  "schema": "quantbt.q12113.public_cost.v1",
+  "sources": "PUBLIC_SYNTHETIC_NO_ALPHA_OR_EXECUTION",
+  "threads": 1
+}

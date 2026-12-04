@@ -1,0 +1,95 @@
+{
+  "added": [],
+  "archive_stream": true,
+  "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+  "changed": {
+    "src/quantbt/core/executed_outcomes.py": [
+      "232eef28c2e5bccb881107c9a2fc1201476336b432f50f64f12a3a1c21dbdd86",
+      "7e86ee7c366bffe4a584e059854e8ab954f5d0c049e4089d8147fbb369615424"
+    ],
+    "src/quantbt/core/financial_outcome_history.py": [
+      "984b3889705279a67b22643c0ed12806ad9e321b84fc80d1041b37e0693a1471",
+      "48cc1e0f6fb16a53969607c96349594d05356907e847bb4b0e47aa04ff665439"
+    ],
+    "src/quantbt/core/financial_outcome_history_v2.py": [
+      "7cf1b656da3d498c5ddcbe290f923d8c4fcfc6071552f092443e7c41509aced0",
+      "8a3ebdb830d56d14dafe21c0ee5136a795557dcc28e66d85f657340421531f88"
+    ],
+    "src/quantbt/core/financial_outcome_scope.py": [
+      "0d56e780c58335b129599b18e7bbd6dbc77dc4f529b0bc28009668253337bf85",
+      "982707ee99c8d48218551806bc2cff61adb0a21f1bf7e99d1a717d7db975d83e"
+    ]
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 6442450944,
+      "inodes": 1274046
+    },
+    "before": {
+      "bytes": 6437679104,
+      "inodes": 1273991
+    },
+    "checked_host_processes": 176,
+    "mount_inactive": true,
+    "observed_scratch_reclaimed_bytes": 4771840,
+    "phase": "composition",
+    "remaining_paths": [],
+    "removed": [
+      "git-index",
+      "git-objects",
+      "verify-candidate"
+    ],
+    "verified_hashes": 26
+  },
+  "cleanup_pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/admission.json": "1cd10788157296c0b09de0aa4cd614667c87ec6100eab0cb77640d1ed26e4536",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/admission.md": "708da8a437615c160482293dce863e0cdc54bef4bfbc184013b53449271fc98b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/journal.jsonl": "ffca4770e6afe21b892f93b9bd914d402da31c6109be6f87b93a7ed5eb803698",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/logs/links.log": "ada5f11080f96a47b2ba8e106b3e2aef7f5d237903dc99fce00369652291fb52",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/logs/pack.log": "ddb63ed839a66abe9bfd422bd267d7b60b9032ec2c66b67ed3861cd3e92717dd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/logs/sync.log": "98e5abee1e35488dc6e6971854d3a44cb669db58815161340a5c83d3272c2a41",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/mount.sh": "39e3a9c2ca5f5973c86f2095e042847a74ec2fa704109de1b8816d8ae5d1f81c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retained-control/candidate-parent-relative.pack": "d5bffa9ac6954b46a03296b8aab5dcf4a92082ce4d2db414a1223554fa56eec2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retained-control/candidate_pack.json": "4d395989ada9c494c2eb110f5a445bfe4a7c866d7ea0e803442ccaca4df24f04",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retained-control/composed-links.json": "8a7628277e9f3d2309f0c60104501155bed7c384752cef6332a5a1f487c0fc34",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retained-control/mount.log": "6b888f986eb887a81c0db7f223e44b60ff870fbd7aefac34765cb328fff1e725",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retained-control/package-source.json": "5629d3df96825e4cf47f1efa0e88dad7cf9b3469ec9c20c66d993a857c72e731",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retained-control/retire-composition.json": "a8510eba52cd1778e775a393847d683f8af2c2dc3645b61d96524bbb6a2fa15b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retained-control/synchronization.json": "5629d3df96825e4cf47f1efa0e88dad7cf9b3469ec9c20c66d993a857c72e731",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retire.py": "461fcd33be76a2137be8f633f738adb052db12574a39cb56f5f06473ddef72d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/stage_sync.py": "493828e2e4551fa4b91c22ea25519f553e666089755af7e46937eb1e61a57635",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/static-exit.py": "034cd003b8fa2ad226e5283d44a428b2934c1579ed4af1313eb591366901cc00",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/static.sh": "552afa73c7d76f00adaf302af4d9ef06c8d2ae0a6443f50c43edce471fb13c78"
+  },
+  "durable_available_bytes": 16059375616,
+  "links": {
+    "local_links": 5689,
+    "markdown_anchors": 1866
+  },
+  "materialized_source_trees": 0,
+  "native": {
+    "elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/native39/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64"
+  },
+  "overlap": [
+    "src/quantbt/metrics/reporting/ledger.py",
+    "upgrade/implement.md"
+  ],
+  "pack_sha256": "d5bffa9ac6954b46a03296b8aab5dcf4a92082ce4d2db414a1223554fa56eec2",
+  "parents": [
+    "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+    "74c0acc92940251eb7f798ddf6e1393bd39de720"
+  ],
+  "peak_rss_bytes": 17076224,
+  "q121_at_exit": "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+  "runtime_checks": "GATES_OPEN",
+  "rust_changed": [],
+  "source_files": 827,
+  "staged_files": 830,
+  "status": "SCOPED_COMPOSED_STATIC_PASS",
+  "tree": "36c13bbb408f66363864768dee934d1b1244657c"
+}

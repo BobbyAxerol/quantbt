@@ -1,0 +1,80 @@
+{
+  "all_scenario_json_byte_equal_to_source": true,
+  "elf_sha256": "baa0d29e802ace4be27638d2bf91a772e3a5f07e980d686d61ec649022fa532e",
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-199-installed/direct-install.log": "02b791b232295994dbb9a93dfb8ad97cbb958e28a0cc1f4c83dcf36f69e76296",
+    ".maturin/convergence-acceptance/attempt-199-installed/direct-install.time": "f4465be04c3543fd1b30de9ba292546fcda32cdc2e883e8321747c669f447b3b",
+    ".maturin/convergence-acceptance/attempt-199-installed/direct-tests.log": "deb258f5322c2c11761a5f59afb9828c02ccd24fe5b7e8bb6681e57f50bbe4ec",
+    ".maturin/convergence-acceptance/attempt-199-installed/direct-tests.time": "127ad0df2773010a74a0b4f5fb12cf91d322e73f2e419cdb207342c7f906300a",
+    ".maturin/convergence-acceptance/attempt-199-installed/direct.json": "b0b79bdb7908c789b28b1b7b119cdadd419dfa6a2b27352444c3eaf26a66d83f",
+    ".maturin/convergence-acceptance/attempt-199-installed/direct.xml": "68dd20b0e5b6be4f3329f5c43054fb7f31c40e2cf63e1425433e9adfe6c4d411",
+    ".maturin/convergence-acceptance/attempt-199-installed/entry.json": "9d97118f72a4a42e1fede9ff9f5c7711df48f0fce15bdd0b72baa1966089f2dc",
+    ".maturin/convergence-acceptance/attempt-199-installed/execution.json": "17337538ec4efc51e2e14da3cce2cc787181e0c60a3ef74db1720e835cd60f34",
+    ".maturin/convergence-acceptance/attempt-199-installed/rebuilt-install.log": "94cb59acd3825767d0703c1066eb10af33bc7114ba71ff91460f93f581ed0f71",
+    ".maturin/convergence-acceptance/attempt-199-installed/rebuilt-install.time": "f133ac0770ee2482b1b5cc7f03540b89356094a96b40b6b89825dc958596b52f",
+    ".maturin/convergence-acceptance/attempt-199-installed/retained/direct/tmp/pytest/test_paired_cash_spot_paths_re0/modeled-bar-path-scenarios.json": "d86ff531c1f906bac409761c193b3c0e4bf7e1645f7875000c50ef277f8d5b49",
+    ".maturin/convergence-acceptance/attempt-199-installed/retained/direct/tmp/pytest/test_paired_cash_spot_paths_re1/modeled-bar-path-scenarios.json": "6a284e429941edead83d18489ceafc96b2bf9aad62dede0d4d83140a2a5a2781",
+    ".maturin/convergence-acceptance/attempt-199b-installed/entry.json": "634e601f76367073f079f8e357591ab944a9d5dd95c4f8e63dd0b438ac08b59b",
+    ".maturin/convergence-acceptance/attempt-199b-installed/execution.json": "950acc871e898fd31f9a335b39c862583986687d512c14d68fb86319de438e9e",
+    ".maturin/convergence-acceptance/attempt-199b-installed/rebuilt-install.log": "c63d35898d24d075eadd09cf12769a77b2a098bdb2b55ce4a1ceb459103a483a",
+    ".maturin/convergence-acceptance/attempt-199b-installed/rebuilt-install.time": "bb41c5d888ab4d61747e75d8809b52a3a2904115529c6c8b9cd397b807f67be6",
+    ".maturin/convergence-acceptance/attempt-199b-installed/rebuilt-tests.log": "7ff3665f48e9c15494260f77763d4a5d7217776570d771746dde1f044e77f496",
+    ".maturin/convergence-acceptance/attempt-199b-installed/rebuilt-tests.time": "6f0d4d94d361769b55126b7d6138e53fd425b16bf79e9b9fa55ad05f0163a684",
+    ".maturin/convergence-acceptance/attempt-199b-installed/rebuilt.json": "bfd12e7852aa323141be3be94ebed6404d0be1d1b69c37f08d8d98658c710e3f",
+    ".maturin/convergence-acceptance/attempt-199b-installed/rebuilt.xml": "f37a2b86a1eccbc08c2d56aedf39849ce2942bb9a5d1b92ff0dd47d8b82bc9b5",
+    ".maturin/convergence-acceptance/attempt-199b-installed/retained/rebuilt/tmp/pytest/test_paired_cash_spot_paths_re0/modeled-bar-path-scenarios.json": "d86ff531c1f906bac409761c193b3c0e4bf7e1645f7875000c50ef277f8d5b49",
+    ".maturin/convergence-acceptance/attempt-199b-installed/retained/rebuilt/tmp/pytest/test_paired_cash_spot_paths_re1/modeled-bar-path-scenarios.json": "6a284e429941edead83d18489ceafc96b2bf9aad62dede0d4d83140a2a5a2781",
+    "docs/upgrades/oma/convergence-a199-risk-and-scenarios-source.json": "fc4bd5aec8e9ced8fb79a20df829380fef58cac67e217c00d67e351b37e96750"
+  },
+  "prior_lane": {
+    "cause": "Both staged sites occupied the 64 MiB shared scratch budget before rebuilt pytest.",
+    "direct_passed": 84,
+    "rebuilt_tests_started": false,
+    "recovery": "Preserve direct JUnit and raw failed lane; rebuilt-only clean install with the same budget and immutable pins.",
+    "status": "FAIL_RETAINED"
+  },
+  "qualification_commit_tree": [
+    "1a4f886962464c77736f617b0bedd38f4a36dbd9",
+    "11b2e4be2b8f014d2c3bcc8a07ab8326c4cf454e"
+  ],
+  "quote_pnl_bounds": [
+    -40,
+    20
+  ],
+  "remaining": "Fine qualified risk-data public composition, wider profile authority, paper/live receipt, hosted CI and release.",
+  "roles": {
+    "direct": {
+      "junit": ".maturin/convergence-acceptance/attempt-199-installed/direct.xml",
+      "lane_status": "FAIL_RETAINED",
+      "observed_bytes_reclaimed": 88535040,
+      "observed_inodes_reclaimed": 1833,
+      "origins": ".maturin/convergence-acceptance/attempt-199-installed/direct.json",
+      "passed": 84,
+      "scenarios": {
+        "SEALED_BATCH_FEEDBACK": ".maturin/convergence-acceptance/attempt-199-installed/retained/direct/tmp/pytest/test_paired_cash_spot_paths_re1/modeled-bar-path-scenarios.json",
+        "SEQUENTIAL_FEEDBACK": ".maturin/convergence-acceptance/attempt-199-installed/retained/direct/tmp/pytest/test_paired_cash_spot_paths_re0/modeled-bar-path-scenarios.json"
+      },
+      "status": "PASS_SCOPED"
+    },
+    "rebuilt": {
+      "junit": ".maturin/convergence-acceptance/attempt-199b-installed/rebuilt.xml",
+      "lane_status": "PASS_SCOPED",
+      "observed_bytes_reclaimed": 44331008,
+      "observed_inodes_reclaimed": 920,
+      "origins": ".maturin/convergence-acceptance/attempt-199b-installed/rebuilt.json",
+      "passed": 84,
+      "scenarios": {
+        "SEALED_BATCH_FEEDBACK": ".maturin/convergence-acceptance/attempt-199b-installed/retained/rebuilt/tmp/pytest/test_paired_cash_spot_paths_re1/modeled-bar-path-scenarios.json",
+        "SEQUENTIAL_FEEDBACK": ".maturin/convergence-acceptance/attempt-199b-installed/retained/rebuilt/tmp/pytest/test_paired_cash_spot_paths_re0/modeled-bar-path-scenarios.json"
+      },
+      "status": "PASS_SCOPED"
+    }
+  },
+  "runtime_artifact_commit": "cab1ba0d7b0f99c52eb50a051c80753502804cb3",
+  "schema": "quantbt.convergence.a199.risk_and_scenarios_installed.v1",
+  "status": "PASS_SCOPED_BOTH_ROLES_WITH_REBUILT_RETRY",
+  "terminal_nav_bounds": [
+    19960,
+    20020
+  ]
+}

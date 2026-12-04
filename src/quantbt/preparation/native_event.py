@@ -10,7 +10,13 @@ from typing import Mapping, Sequence
 import numpy as np
 import pandas as pd
 
+from ..core.event_contracts import reject_retired_event_contract
 from ..core.constraints import quantize_signed_quantity
+from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2,deferred_target_quantity
+from ..core.event_chronology_contract import (
+    ChronologicalOHLCV1,
+    CHRONOLOGICAL_CONTRACT_IDS,
+)
 from ..core.instrument_contracts import compile_instrument_table
 from ..core.instrument_registry_v2 import InstrumentRegistryV2
 from ..core.market_calendar_v2 import PreparedMarketHandleV2
@@ -109,38 +115,53 @@ def _apply_quantity_preflight(
     closes: np.ndarray,
     symbols: tuple[str, ...],
     table,
+    defer_notional: bool = False,
 ) -> tuple[tuple[OrderCommand, ...], dict[str, object]]:
+    notional_metadata = {"notional_deferred": True,"requested_quantity_rule":REQUESTED_QUANTITY_RULE_V2} if defer_notional else {}
+    quantize=quantize_requested_quantity_v2 if defer_notional else quantize_signed_quantity
     constraints_enabled = bool(
         np.any(table.qty_step > 0.0)
         or np.any(table.min_qty > 0.0)
-        or np.any(table.min_notional > 0.0)
+        or (not defer_notional and np.any(table.min_notional > 0.0))
     )
     if not constraints_enabled:
-        return tuple(commands), {"changed_count": 0, "dropped_count": 0, "dropped_orders": []}
+        return tuple(commands), {
+            "changed_count": 0,
+            "dropped_count": 0,
+            "dropped_orders": [],
+            **notional_metadata,
+        }
     symbol_to_col = {symbol: col for col, symbol in enumerate(symbols)}
     index_ns = index.view("int64")
     changed = 0
     dropped: list[dict[str, object]] = []
     output: list[OrderCommand] = []
     for command_index, command in enumerate(commands):
+        if defer_notional and deferred_target_quantity(command):
+            output.append(command)
+            continue
         if command.action not in {OrderAction.PLACE, OrderAction.REPLACE} or command.symbol is None:
             output.append(command)
             continue
         if command.symbol not in symbol_to_col:
             raise ValueError(f"command symbol {command.symbol!r} is not in symbols")
         col = symbol_to_col[command.symbol]
-        timestamp = pd.Timestamp(command.timestamp)
-        timestamp = timestamp.tz_localize("UTC") if timestamp.tz is None else timestamp.tz_convert("UTC")
-        bar = min(int(np.searchsorted(index_ns, timestamp.value, side="left")), len(index) - 1)
-        price = float(command.price) if command.price is not None else float(closes[bar, col])
+        if defer_notional:
+            # Quantity-only preflight must not observe a future close.
+            price = 1.0
+        else:
+            timestamp = pd.Timestamp(command.timestamp)
+            timestamp = timestamp.tz_localize("UTC") if timestamp.tz is None else timestamp.tz_convert("UTC")
+            bar = min(int(np.searchsorted(index_ns, timestamp.value, side="left")), len(index) - 1)
+            price = float(command.price) if command.price is not None else float(closes[bar, col])
         quantity = abs(
-            quantize_signed_quantity(
+            quantize(
                 command.signed_qty,
                 price,
                 float(table.contract_size[col]),
                 float(table.qty_step[col]),
-                float(table.min_qty[col]),
-                float(table.min_notional[col]),
+                0.0 if defer_notional and command.reduce_only else float(table.min_qty[col]),
+                0.0 if defer_notional else float(table.min_notional[col]),
             )
         )
         if quantity <= 0.0:
@@ -152,7 +173,7 @@ def _apply_quantity_preflight(
                 }
             )
             continue
-        if command.qty is not None and abs(quantity - float(command.qty)) > 1e-12:
+        if command.qty is not None and (quantity!=float(command.qty) if defer_notional else abs(quantity-float(command.qty))>1e-12):
             changed += 1
             command = replace(
                 command,
@@ -168,6 +189,7 @@ def _apply_quantity_preflight(
         "changed_count": changed,
         "dropped_count": len(dropped),
         "dropped_orders": dropped,
+        **notional_metadata,
     }
 
 
@@ -235,6 +257,7 @@ def prepare_native_event_lifecycle(
     market_handle: PreparedMarketHandleV2 | None = None,
     instrument_registry: InstrumentRegistryV2 | None = None,
     calendar_contract: str = "legacy_v1",
+    chronology: ChronologicalOHLCV1 | None = None,
 ) -> NativeEventPreparation:
     """Normalize and compile a static lifecycle request exactly once.
 
@@ -244,8 +267,18 @@ def prepare_native_event_lifecycle(
     ``calendar_contract='exact_v2'`` without a handle is intentionally
     rejected so a source frame cannot be reconstructed from already-aligned
     legacy series by accident.
+
+    The chronological V4 contract additionally requires its explicit profile
+    and exact OHLC inputs; only minimum-notional checks are deferred to fills.
     """
 
+    reject_retired_event_contract(plan.contract_id)
+    if chronology is not None and not isinstance(chronology, ChronologicalOHLCV1):
+        raise TypeError("chronology must be a ChronologicalOHLCV1 profile")
+    if (plan.contract_id in CHRONOLOGICAL_CONTRACT_IDS) != (chronology is not None):
+        raise ValueError(
+            "a chronological clock and its explicit chronology profile must be supplied together"
+        )
     contract_mode = str(calendar_contract).lower().strip()
     if contract_mode not in {"legacy_v1", "exact_v2"}:
         raise ValueError("calendar_contract must be legacy_v1 or exact_v2")
@@ -258,6 +291,15 @@ def prepare_native_event_lifecycle(
         raise ValueError("V2 native-event preparation requires market_handle and instrument_registry together")
 
     if market_handle is not None:
+        instrument_registry.validate_execution(market_handle, use_funding=use_funding)
+        if instrument_registry.canonical_binding is not None:
+            from ..contracts._shared import ContractError
+
+            settlement = instrument_registry.canonical_binding.definitions[0].units.settlement_asset
+            if account.base_currency != settlement:
+                raise ContractError("ACCOUNT_NUMERAIRE_MISMATCH", "account.base_currency", "canonical linear account must use the declared settlement asset; FX is not implicit")
+            if execution.allow_partial_fill:
+                raise ContractError("VOLUME_UNIT_CONVERSION_REQUIRED", "execution.allow_partial_fill", "canonical legacy lowering has no certified base-volume to contract-capacity conversion")
         view = market_handle.execution_view()
         symbol_values = tuple(symbols or view.symbols)
         if symbol_values != view.symbols or symbol_values != instrument_registry.symbols:
@@ -281,12 +323,20 @@ def prepare_native_event_lifecycle(
         opens_array = view.opens
         volumes_array = view.volumes
     else:
-        index = validate_datetime(datetime_index)
+        index = (
+            pd.DatetimeIndex(pd.to_datetime(datetime_index, utc=True)).as_unit("ns")
+            if chronology is not None
+            else validate_datetime(datetime_index)
+        )
         if len(index) == 0:
             raise ValueError("native-event preparation requires at least one market bar")
         symbol_values = tuple(symbols or closes.keys())
         if not symbol_values:
             raise ValueError("native-event preparation requires symbols")
+        if chronology is not None:
+            if opens is None:
+                raise ValueError("event_lifecycle_v4_chronological requires explicit open prices")
+            chronology.validate_source(index, symbol_values, closes, highs, lows, opens)
         close_map = align_series(closes, list(symbol_values), index)
         high_map = align_series(highs, list(symbol_values), index, fallback=close_map)
         low_map = align_series(lows, list(symbol_values), index, fallback=close_map)
@@ -300,8 +350,6 @@ def prepare_native_event_lifecycle(
             funding_dict=funding_map,
         )
         if opens is None:
-            if plan.contract_id == "event_lifecycle_v3_next_open":
-                raise ValueError("event_lifecycle_v3_next_open requires explicit open prices")
             opens_array = np.ascontiguousarray(market_arrays.closes, dtype=np.float64)
         else:
             open_map = align_series(opens, list(symbol_values), index)
@@ -315,6 +363,14 @@ def prepare_native_event_lifecycle(
             volumes_array = np.ascontiguousarray(
                 np.column_stack([volume_map[symbol].fillna(0.0).to_numpy(dtype=np.float64) for symbol in symbol_values])
             )
+    if chronology is not None:
+        if opens_array is None:
+            raise ValueError("event_lifecycle_v4_chronological requires explicit open prices")
+        if np.asarray(chronology.opening_ns).shape != (len(index),):
+            raise ValueError("chronology opening_ns must match the market calendar shape")
+        chronology.validate_market(index, market_arrays, opens_array)
+        for command in commands:
+            chronology.validate_expiry(index, command)
     timestamps_ns = np.ascontiguousarray(index.view("int64"), dtype=np.int64)
     market_fingerprint = _hash_parts(
         plan.market_layout.value,
@@ -368,12 +424,17 @@ def prepare_native_event_lifecycle(
         fingerprint=instrument_fingerprint,
     )
 
+    if instrument_registry is not None and instrument_registry.canonical_binding is not None:
+        from ..contracts.legacy_validation import validate_canonical_commands
+
+        commands = validate_canonical_commands(commands, instrument_registry)
     effective_commands, preflight = _apply_quantity_preflight(
         index=index,
         commands=commands,
         closes=market.closes,
         symbols=symbol_values,
         table=table,
+        defer_notional=chronology is not None,
     )
     compiled = compile_order_commands(
         idx=index,
@@ -389,6 +450,9 @@ def prepare_native_event_lifecycle(
         leverages,
         fee_rates,
     )
+    if chronology is not None:
+        from ..contracts.requested_quantity import QUANTITY_AMENDMENT_RULE_V1
+        account_fingerprint = _hash_parts(account_fingerprint, chronology.fingerprint,REQUESTED_QUANTITY_RULE_V2,QUANTITY_AMENDMENT_RULE_V1)
     prepared_account = PreparedAccount(
         initial_capital=float(account.initial_capital),
         maintenance_ratio=float(account.maintenance_ratio),

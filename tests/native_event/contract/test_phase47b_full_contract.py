@@ -196,7 +196,7 @@ def test_phase47b_full_contract_multisymbol_funding_parent_and_oco_parity():
         "A": pd.Series(0.0, index=index),
         "B": pd.Series(0.0, index=index),
     }
-    funding["A"].iloc[9] = 0.001  # 16:00 UTC, after the entry at 08:00.
+    funding["A"].iloc[9] = 0.001  # 16:00 UTC, before the bracket is submitted.
     commands = (
         OrderCommand(
             timestamp=index[1], symbol="A", side=OrderSide.BUY,
@@ -207,13 +207,13 @@ def test_phase47b_full_contract_multisymbol_funding_parent_and_oco_parity():
             order_type=OrderType.MARKET, qty=1.0, order_id="entry-b",
         ),
         OrderCommand(
-            timestamp=index[2], symbol="A", side=OrderSide.SELL,
+            timestamp=index[10], symbol="A", side=OrderSide.SELL,
             order_type=OrderType.LIMIT, qty=2.0, price=100.25,
             reduce_only=True, order_id="tp-a", parent_order_id="entry-a",
             activation_policy="on_parent_first_fill", oco_group_id="exit-a",
         ),
         OrderCommand(
-            timestamp=index[2], symbol="A", side=OrderSide.SELL,
+            timestamp=index[10], symbol="A", side=OrderSide.SELL,
             order_type=OrderType.STOP_MARKET, qty=2.0, trigger_price=99.0,
             reduce_only=True, order_id="sl-a", parent_order_id="entry-a",
             activation_policy="on_parent_first_fill", oco_group_id="exit-a",
@@ -223,7 +223,11 @@ def test_phase47b_full_contract_multisymbol_funding_parent_and_oco_parity():
     rust = _run("rust", index, closes, highs, lows, funding, commands)
     _assert_numeric_parity(python, rust)
     assert rust.metadata["rust_contract"] == "native_event_v2_full_contract"
-    assert float(rust.funding.sum()) > 0.0
+    assert rust.positions.loc[index[9], "Position_A"] == 2.0
+    assert rust.funding.loc[index[9]] == pytest.approx(2.0 * 102.25 * 0.001)
+    assert rust.funding.sum() == pytest.approx(rust.funding.loc[index[9]])
+    assert rust.positions.loc[index[10], "Position_A"] == 0.0
+    assert [fill.order_id for fill in rust.fills] == ["entry-a", "entry-b", "tp-a"]
 
 
 def test_phase47b_full_contract_tif_expiry_cancel_all_parity():

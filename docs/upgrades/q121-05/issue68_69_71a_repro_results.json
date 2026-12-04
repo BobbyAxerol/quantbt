@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "details": "Existing daily interval fix retained; missing enabled aliases now explicit, portfolio vectorized facade forwards funding, settled events not forward-filled",
+      "evidence": "evidence/native-qualified.json",
+      "issue": "68",
+      "not_claimed": "Universal event-reference-price parity or carry-enabled WFO",
+      "status": "PUBLIC_FUNDING_BINDING_AND_CLOCK_SLICE_QUALIFIED"
+    },
+    {
+      "details": "Actual principal/accrual/capitalization/repayment/recall with bounded exogenous credit",
+      "evidence": "evidence/rust-qualified.json",
+      "issue": "69",
+      "remaining": "Collateral-sensitive borrowing/risk,07/11/12",
+      "status": "NATIVE_DEBT_LIFECYCLE_SLICE_QUALIFIED"
+    },
+    {
+      "details": "Equivalent distribution/rebase/share value, debt-adjusted exposure and locked/pending custody",
+      "evidence": "evidence/rust-qualified.json",
+      "issue": "71A",
+      "remaining": "Observed receipt conventions, adaptive hedge execution,06/07/11/12",
+      "status": "YIELD_REPRESENTATION_AND_CLAIM_SLICE_QUALIFIED"
+    }
+  ],
+  "schema": "quantbt.q12105.issue_disposition.v1"
+}

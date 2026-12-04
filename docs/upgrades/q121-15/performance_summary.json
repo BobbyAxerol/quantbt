@@ -1,0 +1,2188 @@
+{
+  "gates": {
+    "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE": 22,
+    "INCONCLUSIVE_BENCHMARK": 5,
+    "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET": 7
+  },
+  "schema": "quantbt.q12115.public_performance_summary.v1",
+  "scope": "Local source; five fresh interpreters are not cold OS caches; no installed/public release claim",
+  "status": "MEASUREMENTS_COMPLETE_PERFORMANCE_OWNER_REVIEW",
+  "workloads": {
+    "bounded_package": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0045314231438973,
+            "p50_ns": 1.0192542439366121,
+            "p95_ns": 0.9609110812718137
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 213852160,
+              "max_working_rss_bytes": 206995456,
+              "p50_ns": 2375117826.0,
+              "p95_ns": 2766157476.8
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 215126016,
+              "max_working_rss_bytes": 207933440,
+              "p50_ns": 2420848924.0,
+              "p95_ns": 2658031372.0
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9609669297896909,
+            "p50_ns": 0.7118507981423721,
+            "p95_ns": 0.7424952845815165
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 224010240,
+              "max_working_rss_bytes": 216379392,
+              "p50_ns": 3400781358.0,
+              "p95_ns": 3579862966.4
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 215126016,
+              "max_working_rss_bytes": 207933440,
+              "p50_ns": 2420848924.0,
+              "p95_ns": 2658031372.0
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-domains-final/summary.json",
+        "sha256": "4a66371424522808a942811d23402c54ab989bf52416743a6b11f69ae38b6ced"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.771863413111061,
+              1.0709269813813673
+            ],
+            "p95_ns": [
+              0.7037691654663573,
+              1.5425613586400124
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.008200026885334,
+            "p50_ns": 0.9579649379442546,
+            "p95_ns": 0.8265728568784527
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 214368256,
+              "max_working_rss_bytes": 213291008,
+              "p50_ns": 13089763.0,
+              "p95_ns": 19198103.25
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 216117248,
+              "max_working_rss_bytes": 215040000,
+              "p50_ns": 12539534.0,
+              "p95_ns": 15868631.050000008
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.8579381237532123,
+              1.0634380417436815
+            ],
+            "p95_ns": [
+              0.3873242592310218,
+              1.5170419521164165
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9641165020016895,
+            "p50_ns": 0.9732884864037062,
+            "p95_ns": 0.4479670048440282
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 224059392,
+              "max_working_rss_bytes": 223043584,
+              "p50_ns": 12883676.5,
+              "p95_ns": 35423660.4
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 216117248,
+              "max_working_rss_bytes": 215040000,
+              "p50_ns": 12539534.0,
+              "p95_ns": 15868631.050000008
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-extended-final/summary.json",
+        "sha256": "42154cffa74f3b481bcd8be99d78e17dd052fcb2ce1d9eb01aad60a224564f70"
+      }
+    },
+    "generic_callback": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0086240813307523,
+            "p50_ns": 0.6664991755672878,
+            "p95_ns": 0.6415254718793058
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 260272128,
+              "max_working_rss_bytes": 260272128,
+              "p50_ns": 16925271515.0,
+              "p95_ns": 18038870787.0
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 262516736,
+              "max_working_rss_bytes": 262516736,
+              "p50_ns": 11280679511.0,
+              "p95_ns": 11572395093.8
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9612015957287261,
+            "p50_ns": 0.5840293207371302,
+            "p95_ns": 0.5821386300076119
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 273113088,
+              "max_working_rss_bytes": 273113088,
+              "p50_ns": 19315262283.0,
+              "p95_ns": 19879105246.2
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 262516736,
+              "max_working_rss_bytes": 262516736,
+              "p50_ns": 11280679511.0,
+              "p95_ns": 11572395093.8
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-generic-low-final/summary.json",
+        "sha256": "abbe7761f8529c9b26e2e8403c106ac90170160175006bef066dbb91bb960669"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "latency_rss_only_gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.5931901264866477,
+              0.6412865834873239
+            ],
+            "p95_ns": [
+              0.5836283672684411,
+              0.6453710616677099
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.0062228179107744,
+            "p50_ns": 0.6051763246605271,
+            "p95_ns": 0.6128086882375448
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 299491328,
+              "max_working_rss_bytes": 299491328,
+              "p50_ns": 15262728959.5,
+              "p95_ns": 16172303106.95
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 301355008,
+              "max_working_rss_bytes": 301355008,
+              "p50_ns": 9236642216.0,
+              "p95_ns": 9910527852.75
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "latency_rss_only_gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.5161484473109661,
+              0.5540529920517243
+            ],
+            "p95_ns": [
+              0.5003668669408318,
+              0.5531042615503216
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.0300879256272402,
+            "p50_ns": 0.5310209248580988,
+            "p95_ns": 0.5280646214637561
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 292552704,
+              "max_working_rss_bytes": 292552704,
+              "p50_ns": 17394120991.5,
+              "p95_ns": 18767642159.55
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 301355008,
+              "max_working_rss_bytes": 301355008,
+              "p50_ns": 9236642216.0,
+              "p95_ns": 9910527852.75
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-generic-low-complete/aggregation.json",
+        "sha256": "64540fcfe0303baf8b98a0d4f0623b1989bc1573b0f16ab81bbc5dcdb3233070"
+      }
+    },
+    "generic_high_churn": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0051046025104602,
+            "p50_ns": 0.8352128372260439,
+            "p95_ns": 0.7863514256081395
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 305033216,
+              "max_working_rss_bytes": 293683200,
+              "p50_ns": 23616566676.0,
+              "p95_ns": 26611212779.6
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 306204672,
+              "max_working_rss_bytes": 295182336,
+              "p50_ns": 19724859659.0,
+              "p95_ns": 20925765106.4
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.978001547084289,
+            "p50_ns": 0.7152330199161766,
+            "p95_ns": 0.7150898988779849
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 312209408,
+              "max_working_rss_bytes": 301821952,
+              "p50_ns": 27578228507.0,
+              "p95_ns": 29263125013.0
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 306204672,
+              "max_working_rss_bytes": 295182336,
+              "p50_ns": 19724859659.0,
+              "p95_ns": 20925765106.4
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-generic-high-final/summary.json",
+        "sha256": "8b9c3042a00464ce32caaa36a177d369682df83bc5f487cff5b4c6f3c97fe100"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "latency_rss_only_gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.7795867692561809,
+              0.8186053452929241
+            ],
+            "p95_ns": [
+              0.7553973726719457,
+              0.823330603817762
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.0169304650365072,
+            "p50_ns": 0.8043029157461915,
+            "p95_ns": 0.8038175219710144
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 335441920,
+              "max_working_rss_bytes": 334348288,
+              "p50_ns": 20991612671.0,
+              "p95_ns": 22072523710.350002
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 340832256,
+              "max_working_rss_bytes": 340008960,
+              "p50_ns": 16883615277.5,
+              "p95_ns": 17742281312.5
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "latency_rss_only_gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.7060550827113509,
+              0.7395721469255434
+            ],
+            "p95_ns": [
+              0.7081225417586493,
+              0.7512535047199458
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9829601297824723,
+            "p50_ns": 0.7198409000151151,
+            "p95_ns": 0.7267935905599799
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 345903104,
+              "max_working_rss_bytes": 345903104,
+              "p50_ns": 23454648488.5,
+              "p95_ns": 24411719562.4
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 340832256,
+              "max_working_rss_bytes": 340008960,
+              "p50_ns": 16883615277.5,
+              "p95_ns": 17742281312.5
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-generic-high-complete-v2/aggregation.json",
+        "sha256": "726852d6a68b3925a00bf4c8f9e83dad886fbbfb51d4d76422f453de0c5b05c3"
+      }
+    },
+    "intrabar": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0030997326685582,
+            "p50_ns": 0.9736251676916085,
+            "p95_ns": 1.025902592074003
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 255172608,
+              "max_working_rss_bytes": 249745408,
+              "p50_ns": 2629763374.0,
+              "p95_ns": 2835955636.8
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 255922176,
+              "max_working_rss_bytes": 250519552,
+              "p50_ns": 2560403806.0,
+              "p95_ns": 2909414238.8
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9588173509539262,
+            "p50_ns": 0.7435746540260224,
+            "p95_ns": 0.735823069466377
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 266674176,
+              "max_working_rss_bytes": 261279744,
+              "p50_ns": 3443371546.0,
+              "p95_ns": 3953958987.6
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 255922176,
+              "max_working_rss_bytes": 250519552,
+              "p50_ns": 2560403806.0,
+              "p95_ns": 2909414238.8
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-domains-final/summary.json",
+        "sha256": "4a66371424522808a942811d23402c54ab989bf52416743a6b11f69ae38b6ced"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9782187639044408,
+              1.1124736838022362
+            ],
+            "p95_ns": [
+              0.8908029722621943,
+              2.234666153030372
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9985345459247447,
+            "p50_ns": 1.0480821395165112,
+            "p95_ns": 1.2013430763310804
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 285093888,
+              "max_working_rss_bytes": 285093888,
+              "p50_ns": 184693466.0,
+              "p95_ns": 233988093.4
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 284676096,
+              "max_working_rss_bytes": 284676096,
+              "p50_ns": 193573923.0,
+              "p95_ns": 281099975.95000017
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.8956595340093136,
+              1.0417838960291623
+            ],
+            "p95_ns": [
+              0.7820916459898504,
+              1.1987147549505262
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9614059841474042,
+            "p50_ns": 0.9984225532198158,
+            "p95_ns": 0.855544757162174
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 296103936,
+              "max_working_rss_bytes": 296103936,
+              "p50_ns": 193879758.0,
+              "p95_ns": 328562560.40000004
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 284676096,
+              "max_working_rss_bytes": 284676096,
+              "p50_ns": 193573923.0,
+              "p95_ns": 281099975.95000017
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-extended-final/summary.json",
+        "sha256": "42154cffa74f3b481bcd8be99d78e17dd052fcb2ce1d9eb01aad60a224564f70"
+      }
+    },
+    "numeric_every_bar": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0074387624887173,
+            "p50_ns": 1.0326140383844413,
+            "p95_ns": 1.033981393966289
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 263200768,
+              "max_working_rss_bytes": 263200768,
+              "p50_ns": 2630092569.0,
+              "p95_ns": 2919728387.2
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 265158656,
+              "max_working_rss_bytes": 265158656,
+              "p50_ns": 2715870509.0,
+              "p95_ns": 3018944827.8
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9635914381828466,
+            "p50_ns": 0.7255504946476511,
+            "p95_ns": 0.7397412212373482
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 275177472,
+              "max_working_rss_bytes": 275177472,
+              "p50_ns": 3743186076.0,
+              "p95_ns": 4081082331.4
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 265158656,
+              "max_working_rss_bytes": 265158656,
+              "p50_ns": 2715870509.0,
+              "p95_ns": 3018944827.8
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-fast-final/summary.json",
+        "sha256": "a37a454516b44a7e8800087cc05b46fe5851315358ed8f4ed85df31756bbe9a9"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "latency_rss_only_gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.8684600796481036,
+              1.0113409975140113
+            ],
+            "p95_ns": [
+              0.7759619969895959,
+              0.9927169793011658
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.0064623603412126,
+            "p50_ns": 0.9503445882750539,
+            "p95_ns": 0.8842291634662757
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 285220864,
+              "max_working_rss_bytes": 285220864,
+              "p50_ns": 348263953.5,
+              "p95_ns": 422187676.65000004
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 287064064,
+              "max_working_rss_bytes": 287064064,
+              "p50_ns": 330970763.5,
+              "p95_ns": 373310656.15000004
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "latency_rss_only_gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9567982589786588,
+              1.031167754738993
+            ],
+            "p95_ns": [
+              0.7278989566582101,
+              1.077426034933129
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9687871499267369,
+            "p50_ns": 0.9899307833091827,
+            "p95_ns": 0.8645151249024332
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 296312832,
+              "max_working_rss_bytes": 296312832,
+              "p50_ns": 334337278.0,
+              "p95_ns": 431815066.50000006
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 287064064,
+              "max_working_rss_bytes": 287064064,
+              "p50_ns": 330970763.5,
+              "p95_ns": 373310656.15000004
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-fast-final/summary.json",
+        "sha256": "8e051e27ff864c1aa69b955f92e0e9199320737636bae5a9aa95fb31a8040b86"
+      }
+    },
+    "numeric_high_churn": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0089194083911863,
+            "p50_ns": 1.0057929614423193,
+            "p95_ns": 0.9423780332303651
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 271400960,
+              "max_working_rss_bytes": 271400960,
+              "p50_ns": 2756688640.0,
+              "p95_ns": 3024170322.0
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 273821696,
+              "max_working_rss_bytes": 273821696,
+              "p50_ns": 2772658031.0,
+              "p95_ns": 2849911680.2
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9830884839928825,
+            "p50_ns": 0.7492227946279983,
+            "p95_ns": 0.6720096928109578
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 278532096,
+              "max_working_rss_bytes": 278532096,
+              "p50_ns": 3700712326.0,
+              "p95_ns": 4240878830.6
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 273821696,
+              "max_working_rss_bytes": 273821696,
+              "p50_ns": 2772658031.0,
+              "p95_ns": 2849911680.2
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-fast-final/summary.json",
+        "sha256": "a37a454516b44a7e8800087cc05b46fe5851315358ed8f4ed85df31756bbe9a9"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_BENCHMARK",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              1.0141724558732403,
+              1.1428055083440314
+            ],
+            "p95_ns": [
+              0.9336453324802829,
+              1.6634748643647186
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.0132553606237817,
+            "p50_ns": 1.06842576065756,
+            "p95_ns": 1.0475605004083666
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 294174720,
+              "max_working_rss_bytes": 294174720,
+              "p50_ns": 473320511.0,
+              "p95_ns": 581360704.0
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 298074112,
+              "max_working_rss_bytes": 298074112,
+              "p50_ns": 505707827.0,
+              "p95_ns": 609010510.0000002
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_BENCHMARK",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9108059085090046,
+              1.0827831760537407
+            ],
+            "p95_ns": [
+              0.8631907310892133,
+              1.4497853151219469
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9847894337988524,
+            "p50_ns": 1.003638553193329,
+            "p95_ns": 1.005645981961039
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 302948352,
+              "max_working_rss_bytes": 302678016,
+              "p50_ns": 503874453.0,
+              "p95_ns": 605591352.1500001
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 298074112,
+              "max_working_rss_bytes": 298074112,
+              "p50_ns": 505707827.0,
+              "p95_ns": 609010510.0000002
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-extended-final/summary.json",
+        "sha256": "42154cffa74f3b481bcd8be99d78e17dd052fcb2ce1d9eb01aad60a224564f70"
+      }
+    },
+    "options": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0016639578979956,
+            "p50_ns": 1.0798671192531832,
+            "p95_ns": 1.0767124476630916
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 211697664,
+              "max_working_rss_bytes": 211697664,
+              "p50_ns": 3465947709.0,
+              "p95_ns": 3580438700.2
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 212049920,
+              "max_working_rss_bytes": 212049920,
+              "p50_ns": 3742762968.0,
+              "p95_ns": 3855102916.6
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9827445471630061,
+            "p50_ns": 0.8353263652534175,
+            "p95_ns": 0.745635546265051
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 215773184,
+              "max_working_rss_bytes": 215773184,
+              "p50_ns": 4480599588.0,
+              "p95_ns": 5170224161.0
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 212049920,
+              "max_working_rss_bytes": 212049920,
+              "p50_ns": 3742762968.0,
+              "p95_ns": 3855102916.6
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-fast-final/summary.json",
+        "sha256": "a37a454516b44a7e8800087cc05b46fe5851315358ed8f4ed85df31756bbe9a9"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_BENCHMARK",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9316226282239913,
+              1.0357376742868518
+            ],
+            "p95_ns": [
+              0.8012889447128264,
+              1.1640928952455074
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.000384733764235,
+            "p50_ns": 0.9834762796116978,
+            "p95_ns": 0.9129736747772683
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 212926464,
+              "max_working_rss_bytes": 212926464,
+              "p50_ns": 1321389129.5,
+              "p95_ns": 1693999359.65
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 213008384,
+              "max_working_rss_bytes": 213008384,
+              "p50_ns": 1299554865.0,
+              "p95_ns": 1546576820.45
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "latency_rss_only_gate": "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9197807707066917,
+              1.0411877664126161
+            ],
+            "p95_ns": [
+              0.9361572492519498,
+              1.0075562936511158
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9763442475217783,
+            "p50_ns": 0.983945895742319,
+            "p95_ns": 0.9770151581574699
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 218169344,
+              "max_working_rss_bytes": 218169344,
+              "p50_ns": 1320758459.0,
+              "p95_ns": 1582960927.0
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 213008384,
+              "max_working_rss_bytes": 213008384,
+              "p50_ns": 1299554865.0,
+              "p95_ns": 1546576820.45
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-fast-final/summary.json",
+        "sha256": "8e051e27ff864c1aa69b955f92e0e9199320737636bae5a9aa95fb31a8040b86"
+      }
+    },
+    "pct_transition": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0073828879261386,
+            "p50_ns": 0.9984898965417165,
+            "p95_ns": 1.068165968672399
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 252432384,
+              "max_working_rss_bytes": 252432384,
+              "p50_ns": 2651822945.0,
+              "p95_ns": 2761317758.2
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 254296064,
+              "max_working_rss_bytes": 254296064,
+              "p50_ns": 2647818418.0,
+              "p95_ns": 2949545658.0
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9630502900753886,
+            "p50_ns": 0.687577467077496,
+            "p95_ns": 0.7073257039367399
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 264052736,
+              "max_working_rss_bytes": 264052736,
+              "p50_ns": 3850938323.0,
+              "p95_ns": 4169996426.8
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 254296064,
+              "max_working_rss_bytes": 254296064,
+              "p50_ns": 2647818418.0,
+              "p95_ns": 2949545658.0
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-domains-final/summary.json",
+        "sha256": "4a66371424522808a942811d23402c54ab989bf52416743a6b11f69ae38b6ced"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              1.01696139369995,
+              1.3738023751091981
+            ],
+            "p95_ns": [
+              0.8879329787440916,
+              1.6045233520631106
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.005207862969987,
+            "p50_ns": 1.1866259074076502,
+            "p95_ns": 1.084710072543015
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 272130048,
+              "max_working_rss_bytes": 272130048,
+              "p50_ns": 301738557.0,
+              "p95_ns": 477671185.2
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 273547264,
+              "max_working_rss_bytes": 273547264,
+              "p50_ns": 358050789.0,
+              "p95_ns": 518134745.95
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9836979226572219,
+              1.2930487026945536
+            ],
+            "p95_ns": [
+              0.7735257957522996,
+              1.4084718630786413
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9722804565571861,
+            "p50_ns": 1.1285144312101314,
+            "p95_ns": 1.1346686854707828
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 281346048,
+              "max_working_rss_bytes": 281346048,
+              "p50_ns": 317276216.5,
+              "p95_ns": 456639680.4500001
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 273547264,
+              "max_working_rss_bytes": 273547264,
+              "p50_ns": 358050789.0,
+              "p95_ns": 518134745.95
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-extended-final/summary.json",
+        "sha256": "42154cffa74f3b481bcd8be99d78e17dd052fcb2ce1d9eb01aad60a224564f70"
+      }
+    },
+    "plot_report": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9995519601742378,
+            "p50_ns": 0.955131558233313,
+            "p95_ns": 1.0462496114854924
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 329113600,
+              "max_working_rss_bytes": 329113600,
+              "p50_ns": 5194794600.0,
+              "p95_ns": 5365687019.4
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 328966144,
+              "max_working_rss_bytes": 328966144,
+              "p50_ns": 4961712261.0,
+              "p95_ns": 5613847959.4
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9971815597025118,
+            "p50_ns": 0.7644073334744658,
+            "p95_ns": 0.7971835206646084
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 329895936,
+              "max_working_rss_bytes": 329895936,
+              "p50_ns": 6490927080.0,
+              "p95_ns": 7042102369.0
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 328966144,
+              "max_working_rss_bytes": 328966144,
+              "p50_ns": 4961712261.0,
+              "p95_ns": 5613847959.4
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-domains-final/summary.json",
+        "sha256": "4a66371424522808a942811d23402c54ab989bf52416743a6b11f69ae38b6ced"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9077138818465464,
+              1.025555751403031
+            ],
+            "p95_ns": [
+              0.9504411713589638,
+              1.2612976123267727
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.0111528343039597,
+            "p50_ns": 0.9462991240725661,
+            "p95_ns": 1.1688406326568512
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 369459200,
+              "max_working_rss_bytes": 364322816,
+              "p50_ns": 602797309.0,
+              "p95_ns": 747574930.95
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 368386048,
+              "max_working_rss_bytes": 368386048,
+              "p50_ns": 570426565.5,
+              "p95_ns": 873795955.25
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9191917500985675,
+              1.1023378975515268
+            ],
+            "p95_ns": [
+              0.8526965238166416,
+              1.3625350084711223
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9845429666119321,
+            "p50_ns": 1.0053952692391175,
+            "p95_ns": 1.139896744803629
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 374169600,
+              "max_working_rss_bytes": 374169600,
+              "p50_ns": 567365476.0,
+              "p95_ns": 766557110.75
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 368386048,
+              "max_working_rss_bytes": 368386048,
+              "p50_ns": 570426565.5,
+              "p95_ns": 873795955.25
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-wfo345-report-v2/summary.json",
+        "sha256": "56c3fadc48e22f2e9669a06da6f551866e80ea7f793e62241be5caf9db0ff717"
+      }
+    },
+    "shared_portfolio": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0014059506862796,
+            "p50_ns": 1.018790801568937,
+            "p95_ns": 1.0713267014678058
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 249348096,
+              "max_working_rss_bytes": 233066496,
+              "p50_ns": 3009105641.0,
+              "p95_ns": 3226691842.8
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 249683968,
+              "max_working_rss_bytes": 233394176,
+              "p50_ns": 3065649148.0,
+              "p95_ns": 3456841128.6
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9664512627419054,
+            "p50_ns": 0.6863524367625593,
+            "p95_ns": 0.7576088035039266
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 257355776,
+              "max_working_rss_bytes": 241496064,
+              "p50_ns": 4466581575.0,
+              "p95_ns": 4562831256.2
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 249683968,
+              "max_working_rss_bytes": 233394176,
+              "p50_ns": 3065649148.0,
+              "p95_ns": 3456841128.6
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-domains-final/summary.json",
+        "sha256": "4a66371424522808a942811d23402c54ab989bf52416743a6b11f69ae38b6ced"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.8841432699283125,
+              1.117018404371315
+            ],
+            "p95_ns": [
+              0.8044497205336153,
+              1.5272650765205549
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.00171200949233,
+            "p50_ns": 0.9551624829783284,
+            "p95_ns": 1.1300753793710152
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 249532416,
+              "max_working_rss_bytes": 241643520,
+              "p50_ns": 85058479.0,
+              "p95_ns": 118913575.15000002
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 250421248,
+              "max_working_rss_bytes": 242057216,
+              "p50_ns": 81244668.0,
+              "p95_ns": 134381303.55
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9234358390817089,
+              1.1721484013845287
+            ],
+            "p95_ns": [
+              0.6846366554990502,
+              1.3774880061158437
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.963794115728358,
+            "p50_ns": 1.0056276201219798,
+            "p95_ns": 0.8943158597355834
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 258945024,
+              "max_working_rss_bytes": 251150336,
+              "p50_ns": 80790012.5,
+              "p95_ns": 150261568.20000002
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 250421248,
+              "max_working_rss_bytes": 242057216,
+              "p50_ns": 81244668.0,
+              "p95_ns": 134381303.55
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-extended-final/summary.json",
+        "sha256": "42154cffa74f3b481bcd8be99d78e17dd052fcb2ce1d9eb01aad60a224564f70"
+      }
+    },
+    "static_commands": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0109663933108217,
+            "p50_ns": 0.9298175100281051,
+            "p95_ns": 0.9576751534963903
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 254730240,
+              "max_working_rss_bytes": 254730240,
+              "p50_ns": 2633571067.0,
+              "p95_ns": 2760259503.6
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 257523712,
+              "max_working_rss_bytes": 257523712,
+              "p50_ns": 2448740492.0,
+              "p95_ns": 2643431943.8
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9610516661571384,
+            "p50_ns": 0.6956310645152824,
+            "p95_ns": 0.685560455719296
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 267960320,
+              "max_working_rss_bytes": 267960320,
+              "p50_ns": 3520171276.0,
+              "p95_ns": 3855869926.2
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 257523712,
+              "max_working_rss_bytes": 257523712,
+              "p50_ns": 2448740492.0,
+              "p95_ns": 2643431943.8
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-fast-final/summary.json",
+        "sha256": "a37a454516b44a7e8800087cc05b46fe5851315358ed8f4ed85df31756bbe9a9"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_BENCHMARK",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              1.0471892286224402,
+              1.318905519733947
+            ],
+            "p95_ns": [
+              1.0162576772509624,
+              1.8900718694065948
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9947384223845813,
+            "p50_ns": 1.1504566452337026,
+            "p95_ns": 1.2065778132503784
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 286478336,
+              "max_working_rss_bytes": 286478336,
+              "p50_ns": 214471580.5,
+              "p95_ns": 285969199.55
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 285241344,
+              "max_working_rss_bytes": 284971008,
+              "p50_ns": 246740255.0,
+              "p95_ns": 345044091.4500001
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_BENCHMARK",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.8863610081046192,
+              1.1772588090882563
+            ],
+            "p95_ns": [
+              0.9344279830169391,
+              1.6383103957164296
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9659160326539679,
+            "p50_ns": 1.037406151450538,
+            "p95_ns": 1.1090335884597935
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 295026688,
+              "max_working_rss_bytes": 295026688,
+              "p50_ns": 237843447.0,
+              "p95_ns": 311121407.9
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 285241344,
+              "max_working_rss_bytes": 284971008,
+              "p50_ns": 246740255.0,
+              "p95_ns": 345044091.4500001
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-fast-final/summary.json",
+        "sha256": "8e051e27ff864c1aa69b955f92e0e9199320737636bae5a9aa95fb31a8040b86"
+      }
+    },
+    "target_units": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0074890015783995,
+            "p50_ns": 0.9586812581450227,
+            "p95_ns": 0.9228112243842941
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 243933184,
+              "max_working_rss_bytes": 243933184,
+              "p50_ns": 2747580587.0,
+              "p95_ns": 3068252438.4
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 245760000,
+              "max_working_rss_bytes": 245760000,
+              "p50_ns": 2634054014.0,
+              "p95_ns": 2831417789.4
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9588647041902387,
+            "p50_ns": 0.7445500582622642,
+            "p95_ns": 0.7716958796090876
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 256303104,
+              "max_working_rss_bytes": 256303104,
+              "p50_ns": 3537779609.0,
+              "p95_ns": 3669085016.8
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 245760000,
+              "max_working_rss_bytes": 245760000,
+              "p50_ns": 2634054014.0,
+              "p95_ns": 2831417789.4
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-domains-final/summary.json",
+        "sha256": "4a66371424522808a942811d23402c54ab989bf52416743a6b11f69ae38b6ced"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9371902483702833,
+              1.1942080190360675
+            ],
+            "p95_ns": [
+              1.0883136900572268,
+              1.9775197934772297
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.0117111365011089,
+            "p50_ns": 1.0899160688627956,
+            "p95_ns": 1.7486387220940023
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 243867648,
+              "max_working_rss_bytes": 243777536,
+              "p50_ns": 284529982.5,
+              "p95_ns": 355137577.25
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 246632448,
+              "max_working_rss_bytes": 246632448,
+              "p50_ns": 310113800.0,
+              "p95_ns": 621007319.25
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9030521592649151,
+              1.1391329683145073
+            ],
+            "p95_ns": [
+              0.8130985011152297,
+              1.795297006224715
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9617921891222746,
+            "p50_ns": 1.0253360335578972,
+            "p95_ns": 1.4975815984498921
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 256536576,
+              "max_working_rss_bytes": 256430080,
+              "p50_ns": 302450894.0,
+              "p95_ns": 414673444.1
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 246632448,
+              "max_working_rss_bytes": 246632448,
+              "p50_ns": 310113800.0,
+              "p95_ns": 621007319.25
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-extended-final/summary.json",
+        "sha256": "42154cffa74f3b481bcd8be99d78e17dd052fcb2ce1d9eb01aad60a224564f70"
+      }
+    },
+    "wfo_mode1": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.003281944984238,
+            "p50_ns": 1.053523733819091,
+            "p95_ns": 0.9297427624652738
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 284553216,
+              "max_working_rss_bytes": 284553216,
+              "p50_ns": 4303975294.0,
+              "p95_ns": 4978873831.0
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 285487104,
+              "max_working_rss_bytes": 285487104,
+              "p50_ns": 4534340122.0,
+              "p95_ns": 4629071909.6
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0021711623626848,
+            "p50_ns": 0.8888957111734063,
+            "p95_ns": 0.8945699249378946
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 284868608,
+              "max_working_rss_bytes": 284868608,
+              "p50_ns": 5101093486.0,
+              "p95_ns": 5174633956.0
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 285487104,
+              "max_working_rss_bytes": 285487104,
+              "p50_ns": 4534340122.0,
+              "p95_ns": 4629071909.6
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-wfo-final/summary.json",
+        "sha256": "c19e1726c25d510865a2990489c805198362d70d1673555b0e4d5051ca91836d"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9402054724439226,
+              1.260320855425022
+            ],
+            "p95_ns": [
+              0.8711129823381023,
+              1.2339710184904975
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.008863785703301,
+            "p50_ns": 1.0465175015661405,
+            "p95_ns": 1.0231967617767466
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 292974592,
+              "max_working_rss_bytes": 292974592,
+              "p50_ns": 889731017.5,
+              "p95_ns": 1146572644.75
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 295571456,
+              "max_working_rss_bytes": 295571456,
+              "p50_ns": 931119081.5,
+              "p95_ns": 1173169417.25
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.920610859640156,
+              1.230941910840868
+            ],
+            "p95_ns": [
+              0.875970981897835,
+              1.202558362804338
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9928454479162367,
+            "p50_ns": 0.9942830090804065,
+            "p95_ns": 1.0238958412869572
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 299294720,
+              "max_working_rss_bytes": 297701376,
+              "p50_ns": 936472888.5,
+              "p95_ns": 1145789805.9
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 295571456,
+              "max_working_rss_bytes": 295571456,
+              "p50_ns": 931119081.5,
+              "p95_ns": 1173169417.25
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-wfo12-final/summary.json",
+        "sha256": "19e30cfcce205c95b9f8c3283633bb51d304dd843b76a7a3ea54533025a7cef4"
+      }
+    },
+    "wfo_mode2": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0021435764638182,
+            "p50_ns": 1.0255508288724853,
+            "p95_ns": 1.0151215708339854
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 284712960,
+              "max_working_rss_bytes": 284712960,
+              "p50_ns": 4260050566.0,
+              "p95_ns": 4554307310.8
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 285323264,
+              "max_working_rss_bytes": 285323264,
+              "p50_ns": 4368898389.0,
+              "p95_ns": 4623175591.4
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0003159240059163,
+            "p50_ns": 0.810845173015673,
+            "p95_ns": 0.8568018595920545
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 285233152,
+              "max_working_rss_bytes": 285233152,
+              "p50_ns": 5388079666.0,
+              "p95_ns": 5395851490.8
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 285323264,
+              "max_working_rss_bytes": 285323264,
+              "p50_ns": 4368898389.0,
+              "p95_ns": 4623175591.4
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-wfo-final/summary.json",
+        "sha256": "c19e1726c25d510865a2990489c805198362d70d1673555b0e4d5051ca91836d"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9058569642995133,
+              1.1101981860816583
+            ],
+            "p95_ns": [
+              0.9956020597376246,
+              1.1528898844581834
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9978606951351652,
+            "p50_ns": 0.9829090313920766,
+            "p95_ns": 1.1097448660162947
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 294854656,
+              "max_working_rss_bytes": 294854656,
+              "p50_ns": 933844498.0,
+              "p95_ns": 1066089052.7
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 294223872,
+              "max_working_rss_bytes": 294223872,
+              "p50_ns": 917884191.0,
+              "p95_ns": 1183086852.95
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.9467357162281623,
+              1.1794024097793767
+            ],
+            "p95_ns": [
+              0.8883933454499885,
+              1.0553291416446775
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9930874301830448,
+            "p50_ns": 1.0833232129760066,
+            "p95_ns": 0.9255231243810021
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 296468480,
+              "max_working_rss_bytes": 296271872,
+              "p50_ns": 847285630.0,
+              "p95_ns": 1278289890.1000001
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 294223872,
+              "max_working_rss_bytes": 294223872,
+              "p50_ns": 917884191.0,
+              "p95_ns": 1183086852.95
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-wfo12-final/summary.json",
+        "sha256": "19e30cfcce205c95b9f8c3283633bb51d304dd843b76a7a3ea54533025a7cef4"
+      }
+    },
+    "wfo_mode3": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0005223543937127,
+            "p50_ns": 1.1111802433452107,
+            "p95_ns": 1.1215782494837112
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 345022464,
+              "max_working_rss_bytes": 345022464,
+              "p50_ns": 4981557832.0,
+              "p95_ns": 5370874903.8
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 345202688,
+              "max_working_rss_bytes": 345202688,
+              "p50_ns": 5535408644.0,
+              "p95_ns": 6023856472.8
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 0.9953937733264043,
+            "p50_ns": 0.8831235426649582,
+            "p95_ns": 0.9419678885159571
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 346800128,
+              "max_working_rss_bytes": 346800128,
+              "p50_ns": 6267988992.0,
+              "p95_ns": 6394970090.0
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 345202688,
+              "max_working_rss_bytes": 345202688,
+              "p50_ns": 5535408644.0,
+              "p95_ns": 6023856472.8
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-wfo-final/summary.json",
+        "sha256": "c19e1726c25d510865a2990489c805198362d70d1673555b0e4d5051ca91836d"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.8366121395015774,
+              1.130307511957886
+            ],
+            "p95_ns": [
+              0.8366063587608354,
+              1.2598179681053545
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.0006579403005749,
+            "p50_ns": 0.9565383787591012,
+            "p95_ns": 0.9323307469686493
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 354852864,
+              "max_working_rss_bytes": 354852864,
+              "p50_ns": 947242344.5,
+              "p95_ns": 1199427064.2
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 355086336,
+              "max_working_rss_bytes": 355086336,
+              "p50_ns": 906073656.5,
+              "p95_ns": 1118262730.7
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.868432524994985,
+              1.1705958456853855
+            ],
+            "p95_ns": [
+              0.8349709153821215,
+              1.2474258679240269
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9999538612376723,
+            "p50_ns": 0.9975096905073895,
+            "p95_ns": 0.9396235273308576
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 355102720,
+              "max_working_rss_bytes": 355102720,
+              "p50_ns": 908335693.5,
+              "p95_ns": 1190117848.45
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 355086336,
+              "max_working_rss_bytes": 355086336,
+              "p50_ns": 906073656.5,
+              "p95_ns": 1118262730.7
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-wfo345-report-v2/summary.json",
+        "sha256": "56c3fadc48e22f2e9669a06da6f551866e80ea7f793e62241be5caf9db0ff717"
+      }
+    },
+    "wfo_mode4": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.000746489720955,
+            "p50_ns": 1.0066584832442722,
+            "p95_ns": 1.0333741461813455
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 345681920,
+              "max_working_rss_bytes": 345681920,
+              "p50_ns": 5506777543.0,
+              "p95_ns": 5783111728.2
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 345939968,
+              "max_working_rss_bytes": 345939968,
+              "p50_ns": 5543444329.0,
+              "p95_ns": 5976118144.4
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0007109173203157,
+            "p50_ns": 0.8576517527704673,
+            "p95_ns": 0.8751120825599594
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 345694208,
+              "max_working_rss_bytes": 345694208,
+              "p50_ns": 6463514254.0,
+              "p95_ns": 6828974554.8
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 345939968,
+              "max_working_rss_bytes": 345939968,
+              "p50_ns": 5543444329.0,
+              "p95_ns": 5976118144.4
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-wfo-final/summary.json",
+        "sha256": "c19e1726c25d510865a2990489c805198362d70d1673555b0e4d5051ca91836d"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.916078295781746,
+              1.0959913768885852
+            ],
+            "p95_ns": [
+              0.8954266986551168,
+              1.1085179664833424
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9988463047139989,
+            "p50_ns": 0.9941738657172676,
+            "p95_ns": 1.0135639511615255
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 355033088,
+              "max_working_rss_bytes": 355033088,
+              "p50_ns": 1192120909.5,
+              "p95_ns": 1402421029.3500001
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 354623488,
+              "max_working_rss_bytes": 354623488,
+              "p50_ns": 1185175453.0,
+              "p95_ns": 1421443399.7
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.8798790907466512,
+              1.1370955590293879
+            ],
+            "p95_ns": [
+              0.8917449994215061,
+              1.0281355840363875
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9967074967765702,
+            "p50_ns": 1.0215538756520872,
+            "p95_ns": 0.968203931643212
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 355794944,
+              "max_working_rss_bytes": 355794944,
+              "p50_ns": 1160169308.0,
+              "p95_ns": 1468123969.8
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 354623488,
+              "max_working_rss_bytes": 354623488,
+              "p50_ns": 1185175453.0,
+              "p95_ns": 1421443399.7
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-wfo345-report-v2/summary.json",
+        "sha256": "56c3fadc48e22f2e9669a06da6f551866e80ea7f793e62241be5caf9db0ff717"
+      }
+    },
+    "wfo_mode5": {
+      "cold": [
+        {
+          "comparator": "B2/B0",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.0054417070527857,
+            "p50_ns": 1.0439153755378658,
+            "p95_ns": 1.0494412254365493
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 343986176,
+              "max_working_rss_bytes": 343986176,
+              "p50_ns": 5032679928.0,
+              "p95_ns": 5473290983.6
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 345858048,
+              "max_working_rss_bytes": 345858048,
+              "p50_ns": 5253691957.0,
+              "p95_ns": 5743897197.0
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE",
+          "ratios": {
+            "max_working_rss_bytes": 1.001518206618432,
+            "p50_ns": 0.8912213609717623,
+            "p95_ns": 0.9218392336767057
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 345333760,
+              "max_working_rss_bytes": 345333760,
+              "p50_ns": 5894934959.0,
+              "p95_ns": 6230909888.8
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 345858048,
+              "max_working_rss_bytes": 345858048,
+              "p50_ns": 5253691957.0,
+              "p95_ns": 5743897197.0
+            }
+          }
+        }
+      ],
+      "cold_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/cold-wfo-final/summary.json",
+        "sha256": "c19e1726c25d510865a2990489c805198362d70d1673555b0e4d5051ca91836d"
+      },
+      "warm": [
+        {
+          "comparator": "B2/B0",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.7813977022074258,
+              1.1496756250700306
+            ],
+            "p95_ns": [
+              0.6964984550743671,
+              1.0439230156084676
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 1.0021006452810919,
+            "p50_ns": 0.9572609312727391,
+            "p95_ns": 0.8315451530920264
+          },
+          "timing": {
+            "B0": {
+              "max_process_peak_rss_bytes": 352927744,
+              "max_working_rss_bytes": 352927744,
+              "p50_ns": 799384615.0,
+              "p95_ns": 1121617275.3000002
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 353669120,
+              "max_working_rss_bytes": 353669120,
+              "p50_ns": 765219661.0,
+              "p95_ns": 932675408.9000001
+            }
+          }
+        },
+        {
+          "comparator": "B2/B1",
+          "gate": "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE",
+          "latency_rss_only_gate": "INCONCLUSIVE_BENCHMARK",
+          "ratio_intervals": {
+            "p50_ns": [
+              0.8886250984617549,
+              1.1260615244681949
+            ],
+            "p95_ns": [
+              0.8322216005148193,
+              1.0080022061425526
+            ]
+          },
+          "ratios": {
+            "max_working_rss_bytes": 0.9962846296745013,
+            "p50_ns": 1.0219092931705345,
+            "p95_ns": 0.8981358996243347
+          },
+          "timing": {
+            "B1": {
+              "max_process_peak_rss_bytes": 354988032,
+              "max_working_rss_bytes": 354988032,
+              "p50_ns": 748813682.5,
+              "p95_ns": 1038456885.3000001
+            },
+            "B2": {
+              "max_process_peak_rss_bytes": 353669120,
+              "max_working_rss_bytes": 353669120,
+              "p50_ns": 765219661.0,
+              "p95_ns": 932675408.9000001
+            }
+          }
+        }
+      ],
+      "warm_evidence": {
+        "path": ".maturin/q121-15/attempt-001/public15-benchmarks/warm-wfo345-report-v2/summary.json",
+        "sha256": "56c3fadc48e22f2e9669a06da6f551866e80ea7f793e62241be5caf9db0ff717"
+      }
+    }
+  }
+}

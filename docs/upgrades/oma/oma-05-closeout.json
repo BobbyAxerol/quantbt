@@ -1,0 +1,226 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate": "d8e1d6f7b4db02aacb93f2d339bdc13045239f71",
+  "cleanup": {
+    "available_after": {
+      "bytes": 14989242368,
+      "inodes": 5643608
+    },
+    "available_before": {
+      "bytes": 14797860864,
+      "inodes": 5636254
+    },
+    "host_pids_checked": 175,
+    "observed_free_bytes_delta": 191381504,
+    "observed_free_inodes_delta": 7354,
+    "protected_files": 156,
+    "retained_allocated_bytes": 9682944,
+    "scratch_absent": true,
+    "status": "PASS"
+  },
+  "core_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-05/attempt-6/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "1f81cc9a8d58acef5f8a3191a6994d934915a9ca0186c7397f35c710289fd94e"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-05/attempt-6/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "aec0b19df39638ee87f11a38ea49423ae9fb755b5307cc158bcfeaba7079c531"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-05/attempt-6/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "aec0b19df39638ee87f11a38ea49423ae9fb755b5307cc158bcfeaba7079c531"
+    }
+  },
+  "cross_phase_merged_duplicates": 41,
+  "elapsed_seconds": 239.04,
+  "evidence_root": "upgrade/local/oma-02-05-goal/oma-05/attempt-6",
+  "inherited_nodes": 1155,
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "next_phase": "OMA-06_REQUIRES_SEPARATE_APPROVAL",
+  "peak_rss_bytes": 466960384,
+  "peak_scratch_bytes": 191377408,
+  "phase": "OMA-05",
+  "phase_nodes": 303,
+  "remaining": [
+    {
+      "actual": "Native declared gross/scenario fixtures and typed exact-venue refusal",
+      "closing_test": "PMR-02/04/05 eligible reference risk-unit and order-side breakdown",
+      "destination": "OMA-05",
+      "exit_effect": "Blocks exact venue PM and venue-order-inclusive risk; scoped synthetic result passes",
+      "expected": "Versioned account-effective eligibility, spot-in-use, payable borrowing and MR1\u2013MR9 per position/order variant",
+      "guide": [
+        "PMR-02",
+        "PMR-04",
+        "PMR-05",
+        "INT-05",
+        "COR-04"
+      ],
+      "id": "OMA-05/venue-pm/spot-in-use-and-mr",
+      "next_input": "Credential-free dated account and venue parameters, scope, risk-unit mapping and literal comparators",
+      "owner": "OMA venue reference and Q121 risk owner",
+      "status": "BLOCKED_PROFILE/DATA",
+      "tuple": "Exact OKX product/currency/risk-unit, profile window and model/account attributes",
+      "why": "Missing account-effective authority and independent per-component account oracles"
+    },
+    {
+      "actual": "Premium, fee and native generic gross result for both option sides; exact venue exemption guarded",
+      "closing_test": "COR-02 exact long/short maintenance and liquidation basis",
+      "destination": "OMA-05",
+      "exit_effect": "Blocks specific venue option margin exemption",
+      "expected": "Option value included in NAV and eligibility-specific margin numerator and side exemption",
+      "guide": [
+        "COR-02",
+        "COR-04"
+      ],
+      "id": "OMA-05/option-scope/exact-side-exemption",
+      "next_input": "Dated selection law and independent long/short and PM controls",
+      "owner": "OMA option policy and Q121 payoff and account owners",
+      "status": "BLOCKED_PROFILE/DATA",
+      "tuple": "Exact venue account, option side, written contract and scope",
+      "why": "Account-specific eligible exemption and selector evidence is absent"
+    },
+    {
+      "actual": "Exact finite declared subsets; typed unavailable target/venue risk on current result",
+      "closing_test": "PMR-08 declared bounds versus independent continuation oracle",
+      "destination": "OMA-05/08",
+      "exit_effect": "Blocks wider adaptive reachability claims, not finite model qualification",
+      "expected": "Producer-certified continuation/target and qualified bound or unknown",
+      "guide": [
+        "PMR-05",
+        "PMR-06",
+        "PMR-08"
+      ],
+      "id": "OMA-05/reachable/continuing-execution",
+      "next_input": "Explicit trajectory producer and scoped representative fixture",
+      "owner": "Q121 immediate execution and OMA risk policy owners; RI reader keeps current scope",
+      "status": "BLOCKED_SOURCE",
+      "tuple": "Executable target or evolving order universe beyond bounded declared finite subsets",
+      "why": "Current projection completes only declared packets under one native request"
+    }
+  ],
+  "roles": {
+    "direct": {
+      "core_sha256": "aec0b19df39638ee87f11a38ea49423ae9fb755b5307cc158bcfeaba7079c531",
+      "elapsed_seconds": 71.5,
+      "junit_sha256": "424f2d96777384efd3d70c1d59b1d8830140e65236a5f5b52acff7ed2525b44a",
+      "log_sha256": "4059f0b5cc2e5d0927c62b0677adc7a835b0fbf2ca38f27ca70673c624ae134e",
+      "origins_sha256": "7bb0a9e522ac3cb58b8c3e8f9dfd1ff56f981e71f9b99ac006514b1300c0dcd5",
+      "passed": 1417,
+      "peak_rss_bytes": 466960384,
+      "status": "PASS",
+      "verified_module_origins": 398
+    },
+    "rebuilt": {
+      "core_sha256": "aec0b19df39638ee87f11a38ea49423ae9fb755b5307cc158bcfeaba7079c531",
+      "elapsed_seconds": 71.34,
+      "junit_sha256": "f20b76614f45999d5dd8ec565dcf02e4d7966cd748ee74953ae93404635ac8ee",
+      "log_sha256": "dbc7630aa6c57b6a7e6aaf151f2b326086ecc87ae4a4b8509a973313ed76e6bd",
+      "origins_sha256": "80e1318d7f4fde69c70867c4c9ad5093ba0b750da50c336cf122a845ef9d309c",
+      "passed": 1417,
+      "peak_rss_bytes": 466567168,
+      "status": "PASS",
+      "verified_module_origins": 398
+    },
+    "source": {
+      "elapsed_seconds": 72.51,
+      "junit_sha256": "4511e46ba49b216172f83738ece3279e48f3a174da14f473215b3728f6894bab",
+      "log_sha256": "60ea921eceedbb025d39ba1aff315c535c9e959b23c1635e018658aade600848",
+      "passed": 1417,
+      "peak_rss_bytes": 457867264,
+      "status": "PASS"
+    }
+  },
+  "rollback": {
+    "core_candidate": "9d98e0bf06454ead8aa6376082adfb3e0e044610",
+    "native_wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "roster_pin": {
+    "expected": 1417,
+    "path": "upgrade/local/oma-02-05-goal/oma-05/attempt-6/nodes.json",
+    "sha256": "f6c389b6a337e354c07d250b0ce25825d7d86a8e20684727f3a7a5ab947929f3"
+  },
+  "schema": "quantbt.oma.phase-closeout.v1",
+  "seals": {
+    "admission.json": "88b791bfac520fe1789ebff700b91348a6dafaee205ed292b0183010e447e58d",
+    "cleanup.json": "27a3d15150966893b33f986b0614c5ee96a4dfd1619b6506216ae07c01b263e6",
+    "journal.jsonl": "bacc04bcdd02554fd3d816a2ca62ad66db6ee7b08d574a66ccebe9cd66fd7a74",
+    "producer/core-artifacts.json": "71bfd5d11a1b4b7d210806271f1c2551544c016e4e9c740eb553947ec0ea7459"
+  },
+  "siblings": {
+    "Q121": "377d983edab31eb91224482aa291f88c70f9166e",
+    "RI": "539e68fe78adbe99128b66af34cd6b1a7ff5f2fe"
+  },
+  "status": "CLOSED_QUALIFIED_LOCAL_SYNTHETIC",
+  "work_packages": {
+    "W1": {
+      "evidence": "Physical unit, inventory, debt and haircut, qualified shared pool identity, retained payoff/receipt factor tests; exact spot-in-use blocked.",
+      "ids": [
+        "PMR-01",
+        "PMR-02",
+        "INT-05"
+      ],
+      "status": "IMPLEMENTED_VERIFIED_SCOPED"
+    },
+    "W2": {
+      "evidence": "Coherent price shock and separated basis loss, scenarios and exact synthetic charge/loss/IM/MM arithmetic; payoff controls.",
+      "ids": [
+        "PMR-03",
+        "PMR-04"
+      ],
+      "status": "VERIFIED_EXISTING_SCOPED"
+    },
+    "W3": {
+      "evidence": "Actual, all-declared-completed, enumerated, and adverse component views; signed headroom and explicit missing venue/target authority.",
+      "ids": [
+        "PMR-05",
+        "PMR-06",
+        "COR-02",
+        "SDK-10"
+      ],
+      "status": "IMPLEMENTED_VERIFIED_SCOPED"
+    },
+    "W4": {
+      "evidence": "Native subsets and joint infeasibility, mandated hedge-worsening controls, risk identity changes for account/mark/FX/profile; no synthetic actual fills.",
+      "ids": [
+        "PMR-07",
+        "PMR-08"
+      ],
+      "status": "IMPLEMENTED_VERIFIED_SCOPED"
+    },
+    "W5": {
+      "evidence": "Guide references pinned, per-tuple applicability and exact venue profile guard kept alongside literal local synthetic proofs.",
+      "ids": [
+        "PMR-02",
+        "PMR-04",
+        "PMR-05"
+      ],
+      "status": "VERIFIED_LOCAL_GUARD_EXACT_PROFILE_BLOCKED"
+    },
+    "W6": {
+      "evidence": "Minute-coherent fixed marks/FX, late/missing control, separate risk marks and signed headroom without a claim about intrabar breach timing.",
+      "ids": [
+        "DAT-04",
+        "DAT-08",
+        "R1M-04",
+        "R1M-06",
+        "COR-07"
+      ],
+      "status": "IMPLEMENTED_VERIFIED_SCOPED"
+    },
+    "W7": {
+      "evidence": "Native long/short premium, payoff and lifecycle; generic actual margin kept and unqualified venue exemption refused.",
+      "ids": [
+        "COR-02",
+        "COR-04",
+        "COR-13",
+        "SDK-10"
+      ],
+      "status": "VERIFIED_EXISTING_SCOPED"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "artifact_runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "called_per_role": 1,
+  "calls_after_original_runs": 0,
+  "cold_readback": {
+    "direct": {
+      "path": ".maturin/convergence-acceptance/attempt-143b/run/direct-cold.json",
+      "sha256": "dd9b43d68b7305cac4d3270fb093772a0b2ffd6d1ce1a653c85a401934ece45d"
+    },
+    "rebuilt": {
+      "path": ".maturin/convergence-acceptance/attempt-143c/run/rebuilt-cold.json",
+      "sha256": "7a7856b7feeef862e87327c15856f81a200ddff17f6474630560c4a50d64c467"
+    }
+  },
+  "cpython": "3.12",
+  "direct_full_audit_available": false,
+  "equality": [
+    "canonical folds",
+    "sampler lineage",
+    "measured native work",
+    "three-page artist structure"
+  ],
+  "evidence": {
+    "attempt-143": {
+      "ADMISSION.md": "06b0107a8fb7252fce072b095e49af037e5cd5998b0f2d3fc9f4debeb8945254",
+      "entry.json": "8f672d47b4932eee7f7794db8afef2f31226f0183c57d107e123360db8817979",
+      "original_status": "FAIL_RETAINED",
+      "run/cleanup-receipt.json": "a882680e2404da2b378f8d0eb2e592c9603010a15de82a3841c5aada36d1c5b4",
+      "run/execution-receipt.json": "7481ce8b8a09eefaea96df404e0d09d1903d7468fc823ad3d6ec803184dbb921"
+    },
+    "attempt-143b": {
+      "ADMISSION.md": "82a03fa6f4eb36592cb16779e74b30e5fe067bf428d5277ae90eb146c1cf2f42",
+      "entry.json": "1546cfa365c9e1749d62c9ba8ec226c3f6244c1f102479049b2dc2b79a98c013",
+      "original_status": "FAIL_RETAINED",
+      "run/cleanup-receipt.json": "bfb60ff23c1e4ac06620b3fbf76c1e56af487b1a4d088511db94438d01a45ddf",
+      "run/execution-receipt.json": "111d1aef751f1c86ed92c85a57a08f9c6d77462b09f268e0398e9886ed5c0bbf"
+    },
+    "attempt-143c": {
+      "ADMISSION.md": "c3aa59ecc9bb3169123af1717b0ac95c6472baf20bf90eecc2738f85e3eb567d",
+      "entry.json": "95f583b8a72cac8e76422fb9a67dbac214d25982d16d50c925afecce1de6b3b2",
+      "original_status": "PASS_SCOPED_A143C_REBUILT_COLD_ARCHIVE_AND_RENDERER",
+      "run/cleanup-receipt.json": "12f862cd57defd30048cea8dec2459fa8d98bc7ac6e09e15936cf9e9bd96fd3d",
+      "run/execution-receipt.json": "41bf7d1450d696fbaf5fe1132986ce64c2f6c97987bad133b4d89b91813d80df"
+    }
+  },
+  "live_output_parity": false,
+  "measured_work_per_role": {
+    "fallback_rows": 0,
+    "native_batches": 5,
+    "native_rows": 11,
+    "native_scored_bars": 1264
+  },
+  "optuna_total_proposals": 8,
+  "proposals_per_role": {
+    "direct": 4,
+    "rebuilt": 4
+  },
+  "r05": "SEPARATE_MODE1_INCONCLUSIVE",
+  "rebuilt_audit_tables": [
+    "analysis",
+    "deployment",
+    "evaluations",
+    "financial",
+    "financial_path",
+    "objective_components",
+    "performance",
+    "replay",
+    "selection",
+    "trials"
+  ],
+  "status": "PASS_SCOPED_MODE4_PRODUCER_AND_COLD_RENDER"
+}

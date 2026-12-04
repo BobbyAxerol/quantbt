@@ -1,0 +1,150 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "ec558eaa43bf092ff3f4e4d45c54a99893506428",
+  "checkpoints": {
+    "linear-cross": {
+      "client_clocks": [
+        18,
+        21,
+        22,
+        31,
+        32,
+        38
+      ],
+      "inherited": 5,
+      "physical_suffix": 1
+    },
+    "linear-isolated": {
+      "client_clocks": [
+        18,
+        21,
+        22,
+        31,
+        32,
+        38
+      ],
+      "inherited": 5,
+      "physical_suffix": 1
+    },
+    "predecessor-single": {
+      "client_clocks": [
+        22,
+        27,
+        32
+      ],
+      "inherited": 2,
+      "packet": {
+        "client_clocks": [
+          3,
+          12,
+          13
+        ],
+        "raw_sha256": "e7f3b95dab3521e700cd72ba9f51ab29e4ca75c2fed2a621e0cc0aa262d8e202",
+        "stored_sha256": "678cdb71857972e7dc7352cd2ae79c6cdb320433b39ac1901afd0aa2f339393e"
+      },
+      "physical_suffix": 1
+    },
+    "spot-11": {
+      "client_clocks": [
+        12,
+        13,
+        29
+      ],
+      "inherited": 2,
+      "physical_suffix": 0
+    },
+    "spot-20": {
+      "client_clocks": [
+        29
+      ],
+      "inherited": 2,
+      "physical_suffix": 0
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_bytes": 2363392,
+    "observed_delta": 2363392,
+    "verified_hashes_twice": 1428
+  },
+  "cleanup_sha256": "f8d4de2c9ca805b0522b1b8c5664d2fee8d4bd266e33b0a51866de7f2315caae",
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-order-correction-group-111/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "8d4938f30136d63394f74f7c66d3849facfed84227200f086ef8f93b936137c6"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-order-correction-group-111/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "48043242ccc633467e34ce9a082989115ed2197caa419fcfaebec8a196aca65f"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-order-correction-group-111/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "48043242ccc633467e34ce9a082989115ed2197caa419fcfaebec8a196aca65f"
+    }
+  },
+  "core_manifest_sha256": "156aa6607b1c89618b71d4cf300cf1c2331579406a7f8b9def51f4d818defb0b",
+  "endpoint_limits": {
+    "Nautilus": "opt-in owned stop",
+    "OHLC/OLHC": "declared simulated paths"
+  },
+  "focused": {
+    "junit_sha256": "32814556556a787540b7212b1342353c8fd68e1a9847c5a059ddf2f8139b028e",
+    "passed": 8
+  },
+  "full_inherited_custody_passed": false,
+  "mixed_pair": {
+    "append": "REFUSED_PREDECESSOR",
+    "component": "REFUSED_PREDECESSOR",
+    "typed": "REFUSED_PREDECESSOR"
+  },
+  "native": {
+    "elf_sha256": "5cd90c5281075164d0f14a1f282160c75a7881f34360e40d41855689ec3004ae",
+    "wheel_sha256": "00f8a2372d6defeba79453bb7a7e92bf6ba72a0f9f6b82058646dd7e4484a15b"
+  },
+  "native_manifest_sha256": "6ce530459f911233c5c80f81997d6913dacaf3763601d33308c740e3db72ac7f",
+  "open_scope": [
+    "multi-order groups, working spot reduce-only groups and general dependent product claims",
+    "general outcome imports, action ownership and durable restore",
+    "general native margin, partial liquidity, async, FX and hedge",
+    "old Rust boundary evidence"
+  ],
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_regression_count": 398,
+  "rust": {
+    "engine": {
+      "ignored": 12,
+      "passed": 1039
+    },
+    "log_sha256": "caf70fa79daf8cef02cf567305431378b4619b220bd6ce0db9f821812a9c0ad5",
+    "product": {
+      "passed": 47
+    },
+    "recorded": {
+      "passed": 8
+    }
+  },
+  "source_freeze_sha256": "192c72bec813333c341a8f09f0f6db3d86079ff079c8e82f47e80c78447389ab",
+  "status": "SCOPED_RECORDED_CORRECTION_GROUP_PASS",
+  "supported_scope": [
+    "public Rust one-order cumulative correction group with distinct financial roots",
+    "cash, accepted quantity, last committed frontier and revised reserve in one transaction",
+    "isolated and pooled cross linear V6 with one actual client receipt",
+    "durable readback of original group and pending receipt"
+  ],
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "231b5229805cfab0fed5b224b4795ce3d2bd3faebd2ca1151b74b7841cd8533d",
+      "passed": 406
+    },
+    "qualified-source": {
+      "junit_sha256": "9832c220b2daafdebe8c562604f91e286b5d3adc007cce97ba99e3e7d7871028",
+      "passed": 406
+    },
+    "sdist-wheel": {
+      "junit_sha256": "65d575bb63b09ac236730a820e7af882e98a87d9b9c01895b7533dde27f26fcc",
+      "passed": 406
+    }
+  },
+  "whole_requested_program_complete": false
+}

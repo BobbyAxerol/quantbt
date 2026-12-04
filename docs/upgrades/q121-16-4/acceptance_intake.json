@@ -1,0 +1,74 @@
+{
+  "schema": "quantbt.q121164.acceptance_intake.v1",
+  "status": "SOURCE_BOUND_SCOPE_INTAKE_NOT_EXECUTION_OR_WHOLE_RECORD_PASS",
+  "entry_commit": "23138a96cda40e2ebff8839c62feade0b753016d",
+  "active_q121163_source_snapshot": {
+    "source_pins": ".maturin/q121-16-3/attempt-001/study-qualification-final-03/source-pins.json",
+    "source_pins_sha256": "794d5766e34f6f0d4ccfe9d7af942f3ddb1cebb65d1fbc5df880f39ffbb85906",
+    "members_checked": 1648,
+    "mismatches": [],
+    "runtime_tests_tools_examples_changed_by_this_intake": false,
+    "not_a_q121164_financial_source_certificate": true
+  },
+  "input_projection": ".maturin/q121-16-1/attempt-001/projection-final-v4/current_projection.json",
+  "input_projection_sha256": "3b3a937beeaa8b9fe1430d4a0a8b8fa7f8b6db95b38cbf00d748eb94098e28f5",
+  "input_rows": 310,
+  "primary_next_gate": "Q121-16.4",
+  "primary_cards": 74,
+  "input_expected_clauses": "REFERENCED_UNCHANGED_NOT_REPLACED_BY_THIS_GROUPING",
+  "groups": [
+    {
+      "id": "identity_units_profiles",
+      "cards": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T75", "T76", "T77", "E121-01", "E121-02", "HDA-04", "CAU-07"],
+      "required_evidence": "ACTUAL_CAMPAIGN_METADATA_RENAME_UNITS_LOTS_PRICE_DOMAINS_PROFILE_VINTAGES_AND_REQUIRED_MISSING_INPUT_NEGATIVES",
+      "status": "INTAKEN_NOT_NEWLY_EXECUTED"
+    },
+    {
+      "id": "ledger_financing_carry",
+      "cards": ["T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22", "T23", "T24", "E121-04", "E121-05", "E121-06", "E121-15", "E121-16", "E121-17", "E121-19", "E121-20", "E121-22", "E121-31", "ACC-04"],
+      "required_evidence": "PER_EVENT_CURRENCY_COUNTS_ENTITLEMENT_DEBT_CLAIMS_SPENDABILITY_AND_INDEPENDENT_ACCOUNT_BRIDGE",
+      "status": "INTAKEN_NOT_NEWLY_EXECUTED"
+    },
+    {
+      "id": "product_lifecycle_risk",
+      "cards": ["T57", "T58", "T59", "T60", "T61", "T62", "T63", "T64", "E121-08", "E121-09", "E121-10", "E121-11", "E121-12", "E121-13", "E121-14", "E121-27", "E121-28", "E121-45", "E121-46", "HDA-05", "HDA-06", "HDA-07"],
+      "required_evidence": "ACTUAL_DATED_PRODUCT_CLOCKS_PREMIUM_SETTLEMENT_PAYOFF_FROZEN_STATE_GREEKS_JOINT_RISK_AND_UNSUPPORTED_SUBTYPE_GUARDS",
+      "status": "INTAKEN_NOT_NEWLY_EXECUTED"
+    },
+    {
+      "id": "actual_public_routes",
+      "cards": ["T73", "T78", "ECO-11", "ACC-10"],
+      "required_evidence": "CURRENT_FACADE_REQUEST_AND_BEHAVIOR_BINDINGS_PLUS_INDEPENDENT_COMMON_CONTRACT_REFERENCE_AND_HONEST_UNEVALUABLE_OUTCOMES",
+      "status": "INTAKEN_NOT_NEWLY_EXECUTED"
+    },
+    {
+      "id": "runtime_ownership",
+      "cards": ["R121-04", "R121-06"],
+      "required_evidence": "EXACT_DEPENDENCY_MATCHED_PRIOR_VIEW_LIFETIME_CANCEL_LOCK_WITNESSES_PLUS_NEW_CALLBACK_OWNERSHIP_IF_CHANGED",
+      "status": "REUSE_BINDING_OR_TARGETED_SUCCESSOR_REQUIRED_NOT_AUTOMATIC_TEST_RERUN"
+    },
+    {
+      "id": "producer_scope_then_apf_consumer_16_6",
+      "cards": ["CAU-12", "CAU-15", "ECO-09", "ECO-10"],
+      "required_evidence": "Q121164_PRODUCES_REVISION_AWARE_ARCHIVES_WITH_DATA_RIGHTS_AND_LINEAGE_Q121166_QUALIFIES_THE_APF_CONSUMER_ESTIMATOR_AND_DECISION_CLAUSES",
+      "status": "CROSS_PHASE_DEPENDENCY_NOT_A_SCOPE_WAIVER",
+      "original_owner": "Q121-16.4",
+      "consumer_dependency": "Q121-16.6",
+      "original_row_reassigned": false
+    }
+  ],
+  "group_integrity": {
+    "mapped_primary_cards": 74,
+    "unmapped": [],
+    "duplicates": [],
+    "whole_requirement_pass": false
+  },
+  "route_binding_policy": "HISTORICAL_PUBLIC_ROUTE_OR_NOT_IMPLEMENTED_AT_B1_LABELS_ARE_NOT_CURRENT_API_ASSERTIONS_RECONCILE_TO_LIVE_SOURCE",
+  "evidence_axes": ["contract_conformance", "observed_input_integration", "empirical_calibration", "platform_artifact_qualification"],
+  "axes_not_interchangeable": true,
+  "parent_310_records_modified": false,
+  "old_receipts_modified": false,
+  "new_financial_or_test_cases_executed": 0,
+  "later_subphase_execution_authorized": false,
+  "publication": "NOT_AUTHORIZED"
+}

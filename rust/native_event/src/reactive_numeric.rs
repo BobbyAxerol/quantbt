@@ -6,6 +6,13 @@
 //! every bar still calls Python, but it does not return to Python between the
 //! engine transition and the next callback boundary.
 
+mod score_completion;
+mod work;
+use work::ReactiveWorkV1;
+pub(crate) const REACTIVE_PHYSICAL_WORK_SCHEMA_V1: &str = work::SCHEMA;
+pub(crate) const REACTIVE_REDUCER_WORK_SCHEMA_V1: &str = work::REDUCER_SCHEMA;
+pub(crate) const REACTIVE_SCORING_CALENDAR_SCHEMA_V1: &str = work::CALENDAR_SCHEMA;
+
 use std::collections::{BTreeMap, HashSet};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -22,6 +29,10 @@ use quantbt_engine::{FullMarketData, FullSession};
 use crate::FullPreparedMarketCore;
 use crate::reactive_hot_loop::ReusableWakeObservationV1;
 use crate::reactive_score::{ReactiveOnlineScoreV1, ReactiveScoreSnapshotV1};
+
+#[path = "reactive_ffi_safety.rs"]
+mod ffi_safety;
+use ffi_safety::{contain_panic, owned_readonly_array};
 
 const MARKET_OPEN: u8 = 1 << 0;
 const MARKET_HIGH: u8 = 1 << 1;
@@ -93,7 +104,8 @@ fn stale_command_error() -> PyErr {
 ///
 /// The token owns no market, account, command, or strategy state.  A caller
 /// may retain it past a run/reset without being able to mutate an earlier
-/// result.  The runner checks it only at deterministic native bar intervals
+/// result or cancel the next independent run. Reset creates a new token epoch.
+/// The runner checks it only at deterministic native bar intervals
 /// and aborts before publishing a partial score.
 #[pyclass(name = "ReactiveCancellationTokenV1", module = "_quantbt_native")]
 pub(crate) struct ReactiveCancellationTokenCore {
@@ -1491,37 +1503,37 @@ impl ReactiveCandidateBatchContextV1 {
     #[getter]
     fn candidate_ids<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray1<i64>>> {
         self.check()?;
-        Ok(PyArray1::from_vec(py, self.candidate_ids.clone()))
+        Ok(owned_readonly_array(py, self.candidate_ids.clone()))
     }
 
     #[getter]
     fn equity<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray1<f64>>> {
         self.check()?;
-        Ok(PyArray1::from_vec(py, self.equities.clone()))
+        Ok(owned_readonly_array(py, self.equities.clone()))
     }
 
     #[getter]
     fn positions_flat<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray1<f64>>> {
         self.check()?;
-        Ok(PyArray1::from_vec(py, self.positions.clone()))
+        Ok(owned_readonly_array(py, self.positions.clone()))
     }
 
     #[getter]
     fn fill_counts<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray1<i64>>> {
         self.check()?;
-        Ok(PyArray1::from_vec(py, self.fill_counts.clone()))
+        Ok(owned_readonly_array(py, self.fill_counts.clone()))
     }
 
     #[getter]
     fn event_counts<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray1<i64>>> {
         self.check()?;
-        Ok(PyArray1::from_vec(py, self.event_counts.clone()))
+        Ok(owned_readonly_array(py, self.event_counts.clone()))
     }
 
     #[getter]
     fn wake_reason_masks<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray1<i64>>> {
         self.check()?;
-        Ok(PyArray1::from_vec(py, self.wake_reason_masks.clone()))
+        Ok(owned_readonly_array(py, self.wake_reason_masks.clone()))
     }
 
     fn position_qty(&self, candidate_id: i64, symbol_id: usize) -> PyResult<f64> {
@@ -1570,10 +1582,6 @@ impl ReactiveCandidateCommandBatchV1 {
                 .borrow_mut()
                 .begin_callback();
         }
-    }
-
-    fn end_candidate(&mut self, py: Python<'_>, candidate: usize) {
-        self.writers[candidate].bind(py).borrow_mut().end_callback();
     }
 
     fn invalidate_internal(&mut self) {
@@ -1649,6 +1657,7 @@ impl Default for ReactiveRetentionProfileV1 {
 
 #[derive(Default)]
 struct ReactiveRunData {
+    physical_work: Option<ReactiveWorkV1>,
     equity: Vec<f64>,
     positions: Vec<f64>,
     fees: Vec<f64>,
@@ -1763,6 +1772,16 @@ struct ReactiveRunData {
 #[pyclass(name = "ReactiveNumericRunOutputV1", module = "_quantbt_native")]
 pub(crate) struct ReactiveNumericRunOutputCore {
     data: Option<ReactiveRunData>,
+    physical_work: Option<ReactiveWorkV1>,
+}
+
+impl ReactiveNumericRunOutputCore {
+    fn from_data(data: ReactiveRunData) -> Self {
+        Self {
+            physical_work: data.physical_work.clone(),
+            data: Some(data),
+        }
+    }
 }
 
 fn put_i64(
@@ -1794,6 +1813,29 @@ fn put_bool(
 
 #[pymethods]
 impl ReactiveNumericRunOutputCore {
+    fn scoring_calendar_snapshot<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work
+            .as_ref()
+            .map_or(Ok(None), |work| work.calendar_payload(py))
+    }
+
+    fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work
+            .as_ref()
+            .map(|work| work.payload(py, None))
+            .transpose()
+    }
+
+    fn scoring_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work
+            .as_ref()
+            .map(|work| work.scoring_payload(py))
+            .transpose()
+    }
+
     #[getter]
     fn consumed(&self) -> bool {
         self.data.is_none()
@@ -1809,6 +1851,9 @@ impl ReactiveNumericRunOutputCore {
         })?;
         let score_snapshot = data.score_snapshot;
         let payload = PyDict::new(py);
+        if let Some(work) = self.physical_work_snapshot(py)? {
+            payload.set_item("physical_work", work)?;
+        }
         put_f64(py, &payload, "equity", data.equity)?;
         put_f64(py, &payload, "positions", data.positions)?;
         put_f64(py, &payload, "fees", data.fees)?;
@@ -2036,6 +2081,7 @@ impl ReactiveNumericRunOutputCore {
 #[pyclass]
 pub(crate) struct ReactiveNumericRunnerCore {
     inner: FullSession,
+    physical_work: Option<ReactiveWorkV1>,
     context: Py<ReactiveContextBufferV1>,
     writer: Py<ReactiveCommandBufferV2>,
     step_buffers: full::StepBuffers,
@@ -2058,6 +2104,9 @@ pub(crate) struct ReactiveNumericRunnerCore {
     last_callback_bar: i64,
     last_callback_state_dirty: bool,
     last_callback_staged_rows_discarded: usize,
+    run_completed: bool,
+    last_failure_kind: String,
+    last_failure_message: String,
 }
 
 #[derive(Default)]
@@ -2381,6 +2430,85 @@ impl ReactiveBatchCallbackAccessPlanV1 {
 }
 
 impl ReactiveNumericRunnerCore {
+    // PyO3 0.29 keeps the runner exclusively borrowed for this call. Only
+    // native work is detached; context/writer borrows are dropped before
+    // invoking Python. There is no engine mutex or worker join under the GIL.
+    fn with_run_boundary<T>(
+        &mut self,
+        py: Python<'_>,
+        execute: impl FnOnce(&mut Self) -> PyResult<T>,
+    ) -> PyResult<T> {
+        if self
+            .physical_work
+            .as_ref()
+            .is_some_and(|work| !work.active())
+        {
+            return Err(PyRuntimeError::new_err(
+                "finished reactive capture requires reset before another run",
+            ));
+        }
+        let previous_runs = self.run_count;
+        let (result, panicked) = contain_panic(|| execute(self));
+        if self.run_count != previous_runs || panicked {
+            match &result {
+                Ok(_) => {
+                    self.run_completed = true;
+                    self.active_deadline = None;
+                    self.finish_physical_work(true);
+                }
+                Err(error) => {
+                    self.abort_failed_run(py, error, panicked);
+                    self.finish_physical_work(false);
+                    if let Ok(diagnostics) = self.session_diagnostics(py) {
+                        // Preserve the original exception type and traceback.
+                        let _ = error
+                            .value(py)
+                            .setattr("quantbt_session_diagnostics", diagnostics);
+                    }
+                }
+            }
+        }
+        if result.is_err() && self.run_count == previous_runs && !panicked {
+            self.finish_physical_work(false);
+        }
+        result
+    }
+
+    fn abort_failed_run(&mut self, py: Python<'_>, error: &PyErr, panicked: bool) {
+        self.poisoned = true;
+        self.run_completed = false;
+        let deadline_expired = self
+            .active_deadline
+            .is_some_and(|deadline| Instant::now() >= deadline);
+        self.active_deadline = None;
+        let mut writer = self.writer.bind(py).borrow_mut();
+        if writer.active {
+            self.last_callback_staged_rows_discarded = writer.discard_callback();
+            self.last_callback_state_dirty = true;
+        }
+        drop(writer);
+        self.context.bind(py).borrow_mut().invalidate_internal();
+        if self.last_failure_kind.is_empty() {
+            let message = error.to_string();
+            self.last_failure_kind = if let Some(failure) = self.inner.runtime_status().failure {
+                format!("{:?}", failure.code).to_ascii_lowercase()
+            } else if panicked {
+                "panic".to_owned()
+            } else if self.last_callback_state_dirty {
+                "callback".to_owned()
+            } else if self.cancel_requested.load(Ordering::Acquire) {
+                "canceled".to_owned()
+            } else if deadline_expired {
+                "deadline".to_owned()
+            } else {
+                "ffi_error".to_owned()
+            };
+            self.last_failure_message = message;
+        }
+        // Keep native financial facts and previously submitted future commands.
+        // Reset, not a retry of this strategy, is the independent-run boundary.
+    }
+
     fn normalize_gil_policy(value: &str) -> PyResult<bool> {
         match value.to_ascii_lowercase().as_str() {
             "held" | "held_for_session" => Ok(false),
@@ -2405,6 +2533,15 @@ impl ReactiveNumericRunnerCore {
             return Err(REACTIVE_DEADLINE_MESSAGE.to_owned());
         }
         Ok(())
+    }
+
+    fn check_interrupt(&self, output: &mut ReactiveRunData) -> PyResult<()> {
+        output.native_cancellation_checks = output.native_cancellation_checks.saturating_add(1);
+        output.native_deadline_checks = output
+            .native_deadline_checks
+            .saturating_add(usize::from(self.active_deadline.is_some()));
+        Self::check_native_interrupt(self.cancel_requested.as_ref(), self.active_deadline)
+            .map_err(PyRuntimeError::new_err)
     }
 
     fn required_payload<'py>(
@@ -2831,13 +2968,20 @@ impl ReactiveNumericRunnerCore {
         output.bars_processed = output.bars_processed.saturating_add(1);
         if let Some(reducer) = output.score_reducer.as_mut() {
             let timestamp_ns = inner.timestamp_ns_at(bar)?;
-            reducer.observe(
+            if let Some(work) = &output.physical_work {
+                work.enter_observation(bar);
+            }
+            let observation = reducer.observe(
                 timestamp_ns,
                 step.equity,
                 &inner.positions,
                 step.initial_margin,
                 step.maintenance_margin,
-            )?;
+            );
+            if let Some(work) = &output.physical_work {
+                work.complete_observation(bar, observation.is_ok(), reducer.work_snapshot());
+            }
+            observation?;
         }
         if retain_fills {
             for row in 0..step_buffers.fills.order_id.len() {
@@ -2947,6 +3091,8 @@ impl ReactiveNumericRunnerCore {
             let wake_reason_mask =
                 Self::wake_reasons_native(inner, plan, bar, &step, previous, current)?;
             if wake_reason_mask != 0 || step.liquidated || bar + 1 == end_bar {
+                output.native_cancellation_checks =
+                    output.native_cancellation_checks.saturating_add(1);
                 output.native_deadline_checks = output
                     .native_deadline_checks
                     .saturating_add(usize::from(active_deadline.is_some()));
@@ -3026,12 +3172,7 @@ impl ReactiveNumericRunnerCore {
         release_between_callbacks: bool,
         output: &mut ReactiveRunData,
     ) -> PyResult<full::FullStepResult> {
-        output.native_cancellation_checks = output.native_cancellation_checks.saturating_add(1);
-        output.native_deadline_checks = output
-            .native_deadline_checks
-            .saturating_add(usize::from(self.active_deadline.is_some()));
-        Self::check_native_interrupt(self.cancel_requested.as_ref(), self.active_deadline)
-            .map_err(PyRuntimeError::new_err)?;
+        self.check_interrupt(output)?;
         let scheduled = self.scheduled_commands.remove(&bar).unwrap_or_default();
         let command_count = scheduled.command_count();
         let started = Instant::now();
@@ -3062,6 +3203,7 @@ impl ReactiveNumericRunnerCore {
         .map_err(PyValueError::new_err)?;
         output.engine_ns += started.elapsed().as_nanos();
         self.record_step(output, bar, &result)?;
+        self.check_interrupt(output)?;
         Ok(result)
     }
 
@@ -3183,9 +3325,9 @@ impl ReactiveNumericRunnerCore {
         // Validate every structural timing field before scheduling any row.
         // Dynamic quantity/margin admission remains per-command below so a
         // normal business rejection never becomes accidental batch atomicity.
-        for row in 0..writer.length {
+        for &requested in &writer.effective_bar[..writer.length] {
             Self::effective_bar_for_request(
-                writer.effective_bar[row],
+                requested,
                 source_bar,
                 default_effective_bar,
                 allow_future,
@@ -3342,6 +3484,9 @@ impl ReactiveNumericRunnerCore {
                 .callback_position_0
                 .push(context_values.positions.first().copied().unwrap_or(0.0));
         }
+        if let Some(work) = &self.physical_work {
+            work.callback();
+        }
         let started = Instant::now();
         let response = callable.bind(py).call1((context, writer));
         output.callback_ns += started.elapsed().as_nanos();
@@ -3405,6 +3550,9 @@ impl ReactiveNumericRunnerCore {
                 .push(context_values.positions.first().copied().unwrap_or(0.0));
             output.wake_bar.push(bar as i64);
             output.wake_reason_mask.push(wake_reason_mask);
+        }
+        if let Some(work) = &self.physical_work {
+            work.callback();
         }
         let started = Instant::now();
         let response = callable.bind(py).call1((context, writer));
@@ -3472,6 +3620,9 @@ impl ReactiveNumericRunnerCore {
             output.wake_bar.push(bar as i64);
             output.wake_reason_mask.push(wake_reason_mask);
         }
+        if let Some(work) = &self.physical_work {
+            work.callback();
+        }
         let started = Instant::now();
         let response = callable
             .bind(py)
@@ -3520,7 +3671,7 @@ impl ReactiveNumericRunnerCore {
             ));
         }
         let n_symbols = self.inner.market.n_symbols;
-        let score_reducer = if self.retention.scalar_metrics {
+        let mut score_reducer = if self.retention.scalar_metrics {
             Some(
                 ReactiveOnlineScoreV1::new(
                     self.inner.initial_capital,
@@ -3539,7 +3690,16 @@ impl ReactiveNumericRunnerCore {
         } else {
             None
         };
+        if self.physical_work.is_some()
+            && let Some(reducer) = score_reducer.as_mut()
+        {
+            reducer.enable_work_capture();
+        }
+        if let Some(work) = &self.physical_work {
+            work.bind_calendar_window(start_bar, end_bar);
+        }
         Ok(ReactiveRunData {
+            physical_work: self.physical_work.clone(),
             final_positions: vec![0.0; n_symbols],
             native_entry_calls: 1,
             callback_binding_mode: CallbackBindingModeV1::DynamicCompatibility
@@ -3661,6 +3821,7 @@ impl ReactiveNumericRunnerCore {
         )?;
         Ok(Self {
             inner,
+            physical_work: None,
             context,
             writer,
             step_buffers: full::StepBuffers::default(),
@@ -3683,6 +3844,9 @@ impl ReactiveNumericRunnerCore {
             last_callback_bar: -1,
             last_callback_state_dirty: false,
             last_callback_staged_rows_discarded: 0,
+            run_completed: false,
+            last_failure_kind: String::new(),
+            last_failure_message: String::new(),
         })
     }
 
@@ -3707,6 +3871,9 @@ impl ReactiveNumericRunnerCore {
     fn finish_run_output(&self, output: &mut ReactiveRunData) {
         if let Some(mut reducer) = output.score_reducer.take() {
             output.score_snapshot = Some(reducer.finish());
+            if let Some(work) = &output.physical_work {
+                work.record_score_receipt(reducer.work_snapshot());
+            }
         }
         self.capture_terminal_active_orders(output);
     }
@@ -3836,8 +4003,16 @@ impl ReactiveNumericRunnerCore {
         if release_between_callbacks {
             output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
         }
+        self.check_interrupt(&mut output)?;
+        self.complete_terminal_score_calendar(
+            py,
+            release_between_callbacks,
+            &mut output,
+            start_bar,
+            end_bar,
+        )?;
         self.finish_run_output(&mut output);
-        Py::new(py, ReactiveNumericRunOutputCore { data: Some(output) })
+        Py::new(py, ReactiveNumericRunOutputCore::from_data(output))
     }
 
     fn run_sparse_range(
@@ -3959,8 +4134,16 @@ impl ReactiveNumericRunnerCore {
         if release_between_callbacks {
             output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
         }
+        self.check_interrupt(&mut output)?;
+        self.complete_terminal_score_calendar(
+            py,
+            release_between_callbacks,
+            &mut output,
+            start_bar,
+            end_bar,
+        )?;
         self.finish_run_output(&mut output);
-        Py::new(py, ReactiveNumericRunOutputCore { data: Some(output) })
+        Py::new(py, ReactiveNumericRunOutputCore::from_data(output))
     }
 
     fn run_block_range(
@@ -4103,13 +4286,44 @@ impl ReactiveNumericRunnerCore {
         if release_between_callbacks {
             output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
         }
+        self.check_interrupt(&mut output)?;
+        self.complete_terminal_score_calendar(
+            py,
+            release_between_callbacks,
+            &mut output,
+            start_bar,
+            end_bar,
+        )?;
         self.finish_run_output(&mut output);
-        Py::new(py, ReactiveNumericRunOutputCore { data: Some(output) })
+        Py::new(py, ReactiveNumericRunOutputCore::from_data(output))
     }
 }
 
 #[pymethods]
 impl ReactiveNumericRunnerCore {
+    fn enable_scoring_calendar_capture(&mut self) -> PyResult<()> {
+        self.enable_scoring_calendar_work()
+    }
+
+    fn scoring_calendar_snapshot<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_calendar_payload(py)
+    }
+
+    fn begin_physical_work_capture(&mut self, request_fingerprint: &str) -> PyResult<()> {
+        self.start_physical_work(request_fingerprint)
+    }
+
+    fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work_payload(py)
+    }
+
+    fn scoring_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_work_payload(py)
+    }
+
     #[classmethod]
     #[allow(clippy::too_many_arguments)]
     #[pyo3(signature = (
@@ -4296,7 +4510,9 @@ impl ReactiveNumericRunnerCore {
         strategy: Py<PyAny>,
         gil_policy: &str,
     ) -> PyResult<Py<ReactiveNumericRunOutputCore>> {
-        self.run_every_bar_window(py, strategy, 0, None, gil_policy)
+        self.with_run_boundary(py, |runner| {
+            runner.run_every_bar_window(py, strategy, 0, None, gil_policy)
+        })
     }
 
     #[pyo3(signature = (strategy, start_bar=0, end_bar=None, gil_policy="held_for_session"))]
@@ -4308,7 +4524,9 @@ impl ReactiveNumericRunnerCore {
         end_bar: Option<usize>,
         gil_policy: &str,
     ) -> PyResult<Py<ReactiveNumericRunOutputCore>> {
-        self.run_every_bar_window(py, strategy, start_bar, end_bar, gil_policy)
+        self.with_run_boundary(py, |runner| {
+            runner.run_every_bar_window(py, strategy, start_bar, end_bar, gil_policy)
+        })
     }
 
     #[pyo3(signature = (strategy, gil_policy="held_for_session"))]
@@ -4318,7 +4536,9 @@ impl ReactiveNumericRunnerCore {
         strategy: Py<PyAny>,
         gil_policy: &str,
     ) -> PyResult<Py<ReactiveNumericRunOutputCore>> {
-        self.run_sparse_range(py, strategy, 0, None, gil_policy)
+        self.with_run_boundary(py, |runner| {
+            runner.run_sparse_range(py, strategy, 0, None, gil_policy)
+        })
     }
 
     #[pyo3(signature = (strategy, start_bar=0, end_bar=None, gil_policy="held_for_session"))]
@@ -4330,7 +4550,9 @@ impl ReactiveNumericRunnerCore {
         end_bar: Option<usize>,
         gil_policy: &str,
     ) -> PyResult<Py<ReactiveNumericRunOutputCore>> {
-        self.run_sparse_range(py, strategy, start_bar, end_bar, gil_policy)
+        self.with_run_boundary(py, |runner| {
+            runner.run_sparse_range(py, strategy, start_bar, end_bar, gil_policy)
+        })
     }
 
     #[pyo3(signature = (strategy, gil_policy="held_for_session"))]
@@ -4340,7 +4562,9 @@ impl ReactiveNumericRunnerCore {
         strategy: Py<PyAny>,
         gil_policy: &str,
     ) -> PyResult<Py<ReactiveNumericRunOutputCore>> {
-        self.run_block_range(py, strategy, 0, None, gil_policy)
+        self.with_run_boundary(py, |runner| {
+            runner.run_block_range(py, strategy, 0, None, gil_policy)
+        })
     }
 
     #[pyo3(signature = (strategy, start_bar=0, end_bar=None, gil_policy="held_for_session"))]
@@ -4352,39 +4576,47 @@ impl ReactiveNumericRunnerCore {
         end_bar: Option<usize>,
         gil_policy: &str,
     ) -> PyResult<Py<ReactiveNumericRunOutputCore>> {
-        self.run_block_range(py, strategy, start_bar, end_bar, gil_policy)
+        self.with_run_boundary(py, |runner| {
+            runner.run_block_range(py, strategy, start_bar, end_bar, gil_policy)
+        })
     }
 
     fn reset(&mut self, py: Python<'_>) -> PyResult<()> {
+        let next_reset_count = self.reset_count.checked_add(1).ok_or_else(|| {
+            PyRuntimeError::new_err("reactive session reset generation exhausted; recreate runner")
+        })?;
         self.inner.reset();
+        self.physical_work = None;
         self.step_buffers.clear();
         self.scheduled_commands.clear();
         self.context.bind(py).borrow_mut().invalidate_internal();
         self.writer.bind(py).borrow_mut().reset_session();
         self.started = false;
         self.poisoned = false;
-        self.cancel_requested.store(false, Ordering::Release);
+        self.cancel_requested = Arc::new(AtomicBool::new(false));
         self.active_deadline = None;
         self.last_callback_name.clear();
         self.last_callback_bar = -1;
         self.last_callback_state_dirty = false;
         self.last_callback_staged_rows_discarded = 0;
-        self.reset_count = self.reset_count.checked_add(1).ok_or_else(|| {
-            PyRuntimeError::new_err("reactive session reset generation exhausted; recreate runner")
-        })?;
+        self.run_completed = false;
+        self.last_failure_kind.clear();
+        self.last_failure_message.clear();
+        self.reset_count = next_reset_count;
         Ok(())
     }
 
     fn release_excess_capacity(&mut self, max_capacity: usize) {
         self.inner.release_resettable_scratch_capacity(max_capacity);
         self.step_buffers.release_excess_capacity(max_capacity);
-        self.scheduled_commands.clear();
     }
 
-    /// Cold-path reuse observability. The result is scalar metadata only and
-    /// never exposes mutable account, command, or scratch buffers.
+    /// Cold-path observability, including owned financial snapshots on failure.
     fn session_diagnostics(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
         let payload = PyDict::new(py);
+        if let Some(work) = self.physical_work_payload(py)? {
+            payload.set_item("physical_work", work)?;
+        }
         let versions = self.inner.derived_account_versions();
         let (fills, events, active) = self.step_buffers.capacity_signature();
         payload.set_item("reset_manifest", "quantbt-native-reset-manifest-v1")?;
@@ -4424,10 +4656,61 @@ impl ReactiveNumericRunnerCore {
             self.inner.active_external_alias_count(),
         )?;
         payload.set_item(
+            "parent_outcome_record_count",
+            self.inner.parent_outcome_record_count(),
+        )?;
+        payload.set_item(
+            "parent_outcome_alias_count",
+            self.inner.parent_outcome_alias_count(),
+        )?;
+        payload.set_item(
+            "parent_outcome_record_capacity",
+            self.inner.parent_outcome_record_capacity(),
+        )?;
+        payload.set_item(
+            "parent_outcome_alias_capacity",
+            self.inner.parent_outcome_alias_capacity(),
+        )?;
+        payload.set_item(
             "order_arena_retired_slots",
             self.inner.order_arena_retired_slots(),
         )?;
         payload.set_item("scheduled_command_buckets", self.scheduled_commands.len())?;
+        payload.set_item(
+            "scheduled_command_rows",
+            self.scheduled_commands
+                .values()
+                .map(ScheduledCommandBatch::command_count)
+                .sum::<usize>(),
+        )?;
+        let status = self.inner.runtime_status();
+        payload.set_item("committed_bar", status.committed_bar)?;
+        payload.set_item(
+            "committed_timestamp_ns",
+            status
+                .committed_bar
+                .map(|bar| self.inner.timestamp_ns_at(bar))
+                .transpose()
+                .map_err(PyValueError::new_err)?,
+        )?;
+        payload.set_item("next_bar", status.next_bar)?;
+        payload.set_item("pending_orders", status.pending_orders)?;
+        payload.set_item("tentative_bar", status.tentative_bar)?;
+        payload.set_item("uncertain_bar", status.uncertain_bar)?;
+        payload.set_item("uncertain_bar", status.uncertain_bar)?;
+        payload.set_item("native_runtime_epoch", status.epoch)?;
+        payload.set_item(
+            "financial_state_at_committed_boundary",
+            status.uncertain_bar.is_none() && status.tentative_bar.is_none(),
+        )?;
+        payload.set_item("run_completed", self.run_completed)?;
+        payload.set_item("last_failure_kind", &self.last_failure_kind)?;
+        payload.set_item("last_failure_message", &self.last_failure_message)?;
+        payload.set_item("equity", self.inner.equity)?;
+        payload.set_item(
+            "positions",
+            owned_readonly_array(py, self.inner.positions.clone()),
+        )?;
         payload.set_item("poisoned", self.poisoned)?;
         payload.set_item("last_callback_state_dirty", self.last_callback_state_dirty)?;
         payload.set_item(
@@ -4455,6 +4738,8 @@ struct CandidateRuntimeState {
 #[pyclass(name = "ReactiveCandidateBatchRunOutputV1", module = "_quantbt_native")]
 pub(crate) struct ReactiveCandidateBatchRunOutputCore {
     data: Option<Vec<ReactiveRunData>>,
+    physical_work: Option<ReactiveWorkV1>,
+    participant_work: Option<Vec<Option<ReactiveWorkV1>>>,
     candidate_ids: Vec<i64>,
     candidate_error_codes: Vec<i64>,
     batch_callback_count: usize,
@@ -4464,6 +4749,21 @@ pub(crate) struct ReactiveCandidateBatchRunOutputCore {
 
 #[pymethods]
 impl ReactiveCandidateBatchRunOutputCore {
+    fn scoring_calendar_snapshot<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_calendar_payload(py)
+    }
+
+    fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work_payload(py)
+    }
+
+    fn scoring_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_work_payload(py)
+    }
+
     #[getter]
     fn consumed(&self) -> bool {
         self.data.is_none()
@@ -4477,9 +4777,7 @@ impl ReactiveCandidateBatchRunOutputCore {
         })?;
         let candidates = PyList::empty(py);
         for candidate_data in data {
-            let mut output = ReactiveNumericRunOutputCore {
-                data: Some(candidate_data),
-            };
+            let mut output = ReactiveNumericRunOutputCore::from_data(candidate_data);
             candidates.append(output.consume(py)?)?;
         }
         let payload = PyDict::new(py);
@@ -4501,6 +4799,9 @@ impl ReactiveCandidateBatchRunOutputCore {
             PyArray1::from_vec(py, self.batch_callback_candidate_count.clone()),
         )?;
         payload.set_item("candidate_outputs", candidates)?;
+        if let Some(work) = self.physical_work_payload(py)? {
+            payload.set_item("physical_work", work)?;
+        }
         Ok(payload.unbind())
     }
 }
@@ -4509,6 +4810,7 @@ impl ReactiveCandidateBatchRunOutputCore {
 /// sessions. Python receives one batch callback per coalesced wake bar.
 #[pyclass]
 pub(crate) struct ReactiveCandidateBatchRunnerCore {
+    physical_work: Option<ReactiveWorkV1>,
     candidates: Vec<CandidateRuntimeState>,
     context: Py<ReactiveCandidateBatchContextV1>,
     writer: Py<ReactiveCandidateCommandBatchV1>,
@@ -4520,17 +4822,60 @@ pub(crate) struct ReactiveCandidateBatchRunnerCore {
 }
 
 impl ReactiveCandidateBatchRunnerCore {
-    fn candidate_error(&mut self, py: Python<'_>, candidate: usize, code: i64) {
+    fn with_run_boundary<T>(
+        &mut self,
+        py: Python<'_>,
+        execute: impl FnOnce(&mut Self) -> PyResult<T>,
+    ) -> PyResult<T> {
+        if self
+            .physical_work
+            .as_ref()
+            .is_some_and(|work| !work.active())
+        {
+            return Err(PyRuntimeError::new_err(
+                "finished batch work requires reset before another run",
+            ));
+        }
+        let previous_runs = self.run_count;
+        let (result, panicked) = contain_panic(|| execute(self));
+        if (self.run_count != previous_runs || panicked)
+            && let Err(error) = &result
+        {
+            self.poisoned = true;
+            for candidate in &mut self.candidates {
+                candidate.core.abort_failed_run(py, error, panicked);
+                candidate.active = false;
+            }
+            self.writer.bind(py).borrow_mut().invalidate_internal();
+            self.context.bind(py).borrow_mut().invalidate_internal();
+            self.finish_physical_work(false);
+            if let Ok(diagnostics) = self.session_diagnostics(py) {
+                let _ = error
+                    .value(py)
+                    .setattr("quantbt_session_diagnostics", diagnostics);
+            }
+        }
+        if result.is_ok() {
+            self.finish_physical_work(true);
+        } else if self.run_count == previous_runs && !panicked {
+            self.finish_physical_work(false);
+        }
+        result
+    }
+
+    fn candidate_error(
+        &mut self,
+        py: Python<'_>,
+        candidate: usize,
+        code: i64,
+        output: &mut ReactiveRunData,
+    ) {
         let runtime = &mut self.candidates[candidate];
         runtime.active = false;
         runtime.error_code = code;
-        runtime.core.writer.bind(py).borrow_mut().end_callback();
-        runtime
-            .core
-            .context
-            .bind(py)
-            .borrow_mut()
-            .invalidate_internal();
+        runtime.core.abort_callback_boundary(py, output);
+        runtime.core.last_failure_kind = "candidate_callback".to_owned();
+        runtime.core.last_failure_message = format!("candidate callback rejected with code {code}");
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -4595,6 +4940,9 @@ impl ReactiveCandidateBatchRunnerCore {
         self.last_callback_bar = bar as i64;
         let context = self.context.bind(py);
         let writer = self.writer.bind(py);
+        if let Some(work) = &self.physical_work {
+            work.callback();
+        }
         let started = Instant::now();
         let response = callable.bind(py).call1((context, writer));
         let callback_ns = started.elapsed().as_nanos();
@@ -4604,65 +4952,15 @@ impl ReactiveCandidateBatchRunnerCore {
             outputs[candidate].callback_ns += callback_ns;
             outputs[candidate].python_callback_calls += 1;
         }
-        let response = match response {
-            Ok(value) => value,
-            Err(error) => {
-                self.poisoned = true;
-                for &candidate in candidates {
-                    self.writer
-                        .bind(py)
-                        .borrow_mut()
-                        .end_candidate(py, candidate);
-                    self.candidates[candidate]
-                        .core
-                        .context
-                        .bind(py)
-                        .borrow_mut()
-                        .invalidate_internal();
-                }
-                self.writer.bind(py).borrow_mut().invalidate_internal();
-                self.context.bind(py).borrow_mut().invalidate_internal();
-                return Err(error);
-            }
-        };
+        let response = response?;
         let typed_wires = match response.call_method0("as_native_wire") {
             Ok(value) => Some(value.extract::<CandidateWakePlanWireV1>().map_err(|_| {
-                self.poisoned = true;
-                for &candidate in candidates {
-                    self.writer
-                        .bind(py)
-                        .borrow_mut()
-                        .end_candidate(py, candidate);
-                    self.candidates[candidate]
-                        .core
-                        .context
-                        .bind(py)
-                        .borrow_mut()
-                        .invalidate_internal();
-                }
-                self.writer.bind(py).borrow_mut().invalidate_internal();
-                self.context.bind(py).borrow_mut().invalidate_internal();
                 PyTypeError::new_err(
                     "CandidateWakePlansV1.as_native_wire() must return typed candidate wake rows",
                 )
             })?),
             Err(error) if error.is_instance_of::<PyAttributeError>(py) => None,
             Err(_) => {
-                self.poisoned = true;
-                for &candidate in candidates {
-                    self.writer
-                        .bind(py)
-                        .borrow_mut()
-                        .end_candidate(py, candidate);
-                    self.candidates[candidate]
-                        .core
-                        .context
-                        .bind(py)
-                        .borrow_mut()
-                        .invalidate_internal();
-                }
-                self.writer.bind(py).borrow_mut().invalidate_internal();
-                self.context.bind(py).borrow_mut().invalidate_internal();
                 return Err(PyTypeError::new_err(
                     "numeric candidate batch on_wake_batch must return CandidateWakePlansV1",
                 ));
@@ -4684,10 +4982,27 @@ impl ReactiveCandidateBatchRunnerCore {
         } else {
             None
         };
+        if let Some(wires) = typed_wires.as_ref() {
+            let mut seen = HashSet::with_capacity(wires.len());
+            for (candidate_id, _) in wires {
+                if *candidate_id < 0
+                    || !candidates.contains(&(*candidate_id as usize))
+                    || !seen.insert(*candidate_id)
+                {
+                    return Err(PyValueError::new_err(
+                        "candidate batch wake rows must have unique active candidate IDs",
+                    ));
+                }
+            }
+        }
         let failed_codes = self.writer.bind(py).borrow().failed_codes.clone();
+        // Complete batch envelope inspection before native admission. A bad
+        // individual plan/command remains the declared INVALID_COMMAND local
+        // rejection; a batch transport error cannot submit an earlier writer.
+        let mut validated_plans = Vec::with_capacity(candidates.len());
         for &candidate in candidates {
             if let Some(code) = failed_codes.get(&candidate).copied() {
-                self.candidate_error(py, candidate, code);
+                validated_plans.push((candidate, Err(code)));
                 continue;
             }
             let plan = if let Some(wires) = typed_wires.as_ref() {
@@ -4706,13 +5021,13 @@ impl ReactiveCandidateBatchRunnerCore {
                     .expect("legacy payload is required without typed wire");
                 let plan_value = payload.get_item(candidate as i64)?;
                 let Some(plan_value) = plan_value else {
-                    self.candidate_error(py, candidate, 2);
+                    validated_plans.push((candidate, Err(2)));
                     continue;
                 };
                 let plan_payload = match plan_value.cast::<PyDict>() {
                     Ok(value) => value,
                     Err(_) => {
-                        self.candidate_error(py, candidate, 2);
+                        validated_plans.push((candidate, Err(2)));
                         continue;
                     }
                 };
@@ -4720,10 +5035,24 @@ impl ReactiveCandidateBatchRunnerCore {
                     .core
                     .parse_wake_payload(plan_payload, bar)
             };
+            let plan = plan.and_then(|plan| {
+                let writer = self.candidates[candidate].core.writer.bind(py).borrow();
+                ReactiveNumericRunnerCore::validate_writer_envelope(
+                    &writer,
+                    bar,
+                    bar + 1,
+                    false,
+                    None,
+                )?;
+                Ok(plan)
+            });
+            validated_plans.push((candidate, plan.map_err(|_| 2)));
+        }
+        for (candidate, plan) in validated_plans {
             let plan = match plan {
                 Ok(plan) => plan,
-                Err(_) => {
-                    self.candidate_error(py, candidate, 2);
+                Err(code) => {
+                    self.candidate_error(py, candidate, code, &mut outputs[candidate]);
                     continue;
                 }
             };
@@ -4736,7 +5065,7 @@ impl ReactiveCandidateBatchRunnerCore {
                 &mut outputs[candidate],
             );
             if ingest.is_err() {
-                self.candidate_error(py, candidate, 2);
+                self.candidate_error(py, candidate, 2, &mut outputs[candidate]);
                 continue;
             }
             self.candidates[candidate].plan = plan;
@@ -4781,6 +5110,8 @@ impl ReactiveCandidateBatchRunnerCore {
         // the identical operation for every isolated account rather than
         // attempting to replay the zero-position prefix.
         for candidate in &mut self.candidates {
+            candidate.core.started = true;
+            candidate.core.run_count = candidate.core.run_count.saturating_add(1);
             candidate.core.begin_fresh_window(start_bar)?;
             candidate.core.begin_runtime_deadline();
         }
@@ -4863,11 +5194,25 @@ impl ReactiveCandidateBatchRunnerCore {
             }
         }
 
+        for (candidate, output) in self.candidates.iter().zip(outputs.iter_mut()) {
+            candidate.core.check_interrupt(output)?;
+        }
         for (candidate, output) in self.candidates.iter_mut().zip(outputs.iter_mut()) {
             if release_between_callbacks {
                 output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
             }
+            if candidate.error_code == 0 {
+                candidate.core.complete_terminal_score_calendar(
+                    py,
+                    release_between_callbacks,
+                    output,
+                    start_bar,
+                    end_bar,
+                )?;
+            }
             candidate.core.finish_run_output(output);
+            candidate.core.run_completed = candidate.error_code == 0;
+            candidate.core.active_deadline = None;
         }
         let candidate_error_codes = self
             .candidates
@@ -4880,6 +5225,13 @@ impl ReactiveCandidateBatchRunnerCore {
         Py::new(
             py,
             ReactiveCandidateBatchRunOutputCore {
+                physical_work: self.physical_work.clone(),
+                participant_work: self.physical_work.as_ref().map(|_| {
+                    self.candidates
+                        .iter()
+                        .map(|candidate| candidate.core.physical_work.clone())
+                        .collect()
+                }),
                 data: Some(outputs),
                 candidate_ids,
                 candidate_error_codes,
@@ -4893,6 +5245,55 @@ impl ReactiveCandidateBatchRunnerCore {
 
 #[pymethods]
 impl ReactiveCandidateBatchRunnerCore {
+    fn enable_scoring_calendar_capture(&mut self) -> PyResult<()> {
+        self.enable_scoring_calendar_work()
+    }
+
+    fn scoring_calendar_snapshot<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_calendar_payload(py)
+    }
+
+    fn begin_physical_work_capture(
+        &mut self,
+        batch_fingerprint: &str,
+        request_fingerprints: &Bound<'_, PyAny>,
+    ) -> PyResult<()> {
+        if !request_fingerprints.is_exact_instance_of::<PyList>() {
+            return Err(PyTypeError::new_err(
+                "reactive work requires an exact identity list",
+            ));
+        }
+        let values = request_fingerprints.cast::<PyList>()?;
+        if values.len() != self.candidates.len() {
+            return Err(PyValueError::new_err(
+                "reactive work identity roster must match all candidates",
+            ));
+        }
+        let values = values
+            .iter()
+            .map(|value| {
+                if !value.is_exact_instance_of::<pyo3::types::PyString>() || value.len()? != 64 {
+                    return Err(PyValueError::new_err(
+                        "reactive work identities require exact 64-character strings",
+                    ));
+                }
+                value.extract::<String>()
+            })
+            .collect::<PyResult<Vec<_>>>()?;
+        self.start_physical_work(batch_fingerprint, &values)
+    }
+
+    fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work_payload(py)
+    }
+
+    fn scoring_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_work_payload(py)
+    }
+
     #[classmethod]
     #[allow(clippy::too_many_arguments)]
     #[pyo3(signature = (
@@ -5034,6 +5435,7 @@ impl ReactiveCandidateBatchRunnerCore {
             .collect();
         Ok(Self {
             candidates,
+            physical_work: None,
             context: Py::new(
                 py,
                 ReactiveCandidateBatchContextV1::new_internal(market.n_symbols),
@@ -5067,6 +5469,18 @@ impl ReactiveCandidateBatchRunnerCore {
     #[getter]
     fn candidate_count(&self) -> usize {
         self.candidates.len()
+    }
+
+    #[getter]
+    fn poisoned(&self) -> bool {
+        self.poisoned
+    }
+
+    fn session_diagnostics(&self, py: Python<'_>) -> PyResult<Vec<Py<PyDict>>> {
+        self.candidates
+            .iter()
+            .map(|candidate| candidate.core.session_diagnostics(py))
+            .collect()
     }
 
     /// Cooperative cancellation is shared only as a stop request. Candidate
@@ -5113,7 +5527,9 @@ impl ReactiveCandidateBatchRunnerCore {
         strategy: Py<PyAny>,
         gil_policy: &str,
     ) -> PyResult<Py<ReactiveCandidateBatchRunOutputCore>> {
-        self.run_range(py, strategy, 0, None, gil_policy)
+        self.with_run_boundary(py, |runner| {
+            runner.run_range(py, strategy, 0, None, gil_policy)
+        })
     }
 
     #[pyo3(signature = (strategy, start_bar=0, end_bar=None, gil_policy="held_for_session"))]
@@ -5125,10 +5541,13 @@ impl ReactiveCandidateBatchRunnerCore {
         end_bar: Option<usize>,
         gil_policy: &str,
     ) -> PyResult<Py<ReactiveCandidateBatchRunOutputCore>> {
-        self.run_range(py, strategy, start_bar, end_bar, gil_policy)
+        self.with_run_boundary(py, |runner| {
+            runner.run_range(py, strategy, start_bar, end_bar, gil_policy)
+        })
     }
 
     fn reset(&mut self, py: Python<'_>) -> PyResult<()> {
+        self.physical_work = None;
         for candidate in &mut self.candidates {
             candidate.core.reset(py)?;
             candidate.active = true;

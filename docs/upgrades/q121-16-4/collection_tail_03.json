@@ -1,0 +1,20 @@
+{
+  "schema": "quantbt.q121164.static_tail.v1",
+  "status": "PROSPECTIVE_SAME_REMAINING_COLLECTION_BUDGET",
+  "previous_receipts": [
+    {"path": ".maturin/q121-16-4/attempt-001/collection-01/collection.json", "sha256": "86f2eb2fcf531a6308e1e5d65f42b2543298f1bada38daa9d2c86c906c3a0d5f"},
+    {"path": ".maturin/q121-16-4/attempt-001/collection-02/collection.json", "sha256": "a4b839beaf6940ad1053c11b6656fb84dba71d83c3ffe21e95395681981a0652"}
+  ],
+  "reason": "resolve actual post-April option convention before financial admission, and a third deterministic monthly calendar-cycle source candidate;not economic-outcome selection",
+  "objects": [
+    {"id": "actual-linear-option-convention", "url": "https://support.deribit.com/api/v2/help_center/en-us/articles/31424932728093.json", "maximum_bytes": 524288, "purpose": "TRUE_OPTION_PRODUCT_RULE_REQUIRED_BEFORE_SIMULATION"},
+    {"id": "actual-linear-future-convention", "url": "https://support.deribit.com/api/v2/help_center/en-us/articles/31424954805405.json", "maximum_bytes": 524288, "purpose": "TRUE_FUTURE_DELIVERY_UNITS_AND_FUNDING_RULE"},
+    {"id": "actual-settlement-convention", "url": "https://support.deribit.com/api/v2/help_center/en-us/articles/29734325712413.json", "maximum_bytes": 524288, "purpose": "EXPLICIT_FIXING_SETTLEMENT_CLOCK_AND_CASHFLOW_RULE"},
+    {"id": "near-oct-definition", "url": "https://www.deribit.com/api/v2/public/get_instrument?instrument_name=ETH_USDC-30OCT26", "maximum_bytes": 65536, "purpose": "THIRD_ACTUAL_CALENDAR_CYCLE_LISTING_FEASIBILITY_BEFORE_PRICES"}
+  ],
+  "finance_optimizer_builds": 0,
+  "maximum_rss_bytes": 2147483648,
+  "minimum_disk_reserve_bytes": 5368709120,
+  "retained_lane_bytes": 67108864,
+  "cleanup": "inactive test scratch only;retain all raw/receipts/artifacts"
+}

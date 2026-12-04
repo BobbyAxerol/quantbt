@@ -1,0 +1,32 @@
+{
+  "schema": "quantbt.native_financial_trace.v1",
+  "request_version": 1,
+  "result_type": "_quantbt_native.FinancialReplayOutputCore",
+  "join_contract": "Retain exact typed request, currency quantum, instrument and source-definition bindings; IDs refer to that manifest, not ticker names. Flat buffers are read-only owned arrays.",
+  "buffers": {
+    "balance_keys": ["account_id", "currency_id"],
+    "balance_counts": ["available", "reserved", "locked", "principal", "interest", "receivable", "payable"],
+    "liquidity_counts": ["available_balance", "spendable", "reserved", "locked", "borrow_capacity"],
+    "position_keys": ["account_id", "instrument_id"],
+    "position_lots": ["exact_signed_lots"],
+    "position_basis": ["binary_pricing_average_entry"],
+    "position_realized_counts": ["native_settlement_count_attribution_already_in_cash_not_added_to_NAV"],
+    "posting_metadata": ["operation_id", "source_event_id", "economic_at", "available_at", "account_id", "currency_id", "bucket_code"],
+    "posting_counts": ["before_count", "after_count"],
+    "position_posting_keys": ["operation_id", "source_event_id", "economic_at", "available_at", "account_id", "instrument_id"],
+    "position_posting_lots": ["before_lots", "after_lots"],
+    "position_posting_basis": ["before_average_entry", "after_average_entry"],
+    "reservation_metadata": ["reservation_id", "account_id", "parent_id", "package_id"],
+    "reservation_resources": ["reservation_id", "currency_id", "funded_remaining_count"],
+    "transfer_claims": ["claim_id", "source_account", "destination_account", "currency_id", "remaining_count_indexed_in_source_receivable"],
+    "capital_flows": ["operation_id", "economic_at", "from_account_or_minus1_external", "to_account_or_minus1_external", "currency_id", "count"],
+    "account_ids": ["account_id"],
+    "account_nav": ["reporting_value_valid_only_when_corresponding_account_nav_valid_is_true"],
+    "account_nav_valid": ["validity_boolean"]
+  },
+  "bucket_codes": {"0":"available","1":"reserved","2":"locked","3":"principal","4":"interest","5":"receivable","6":"payable"},
+  "status": {"COMPLETE":"financial tape consumed; open obligations may remain", "UNPRICEABLE":"financial facts retained but missing/stale/unavailable valuation", "INCOMPLETE":"exception partial state, never a successful score"},
+  "unavailable_queries": ["withdrawable without qualified risk profile", "available margin without qualified risk profile"],
+  "retention": "score/compact omit posting rows; audit retains account/position rows. Financial state/counters remain the same. Operational history required for corrections is bounded separately.",
+  "not_claimed": ["self-contained durable full-session checkpoint", "observed matching", "public endpoint promotion"]
+}

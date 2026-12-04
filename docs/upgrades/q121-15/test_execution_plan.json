@@ -1,0 +1,20 @@
+{
+  "schema": "quantbt.q12115.test_execution_plan.v1",
+  "status": "OWNER_APPROVED_REGISTERED_BEFORE_OPTIMIZATION",
+  "baseline": "cd508830ba370de7a36a4558e7e48f77d8cad7ac",
+  "guide": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+  "owner_approvals": ["Q121-15 implementation", "same-contract p50<=1.05/p95<=1.10/RSS<=1.10", "additive keyword-only view/preset/export with unchanged legacy defaults"],
+  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": "NONE", "new_environments": 0},
+  "owner_lock": ".maturin/q121-runtime-owner.lock",
+  "execution_owner": "MAIN_ONLY",
+  "scratch_inventory": [".maturin/q121-15/attempt-001/scratch/cargo", ".maturin/q121-15/attempt-001/scratch/pytest", ".maturin/q121-15/attempt-001/scratch/numba", ".maturin/q121-15/attempt-001/scratch/hypothesis", ".maturin/q121-15/attempt-001/scratch/native-import", ".maturin/q121-15/attempt-001/scratch/native-import-v2", ".maturin/q121-15/attempt-001/scratch/native-import-v3", ".maturin/q121-15/attempt-001/scratch/native-import-v4", ".maturin/q121-15/attempt-001/scratch/source-b1"],
+  "cleanup_forecast": {"initial_peak_bytes": 268435456, "if_native_rebuild_peak_bytes": 2147483648, "protect": "all source, failed/passing evidence, exact artifacts, existing environment/offline dependencies and private inputs", "remove": "EXACT_REGISTERED_INACTIVE_SCRATCH_AFTER_HOST_PID_FD_MAP_CHECKS"},
+  "comparators": {"B0": "installed 1.2.0/0.4.3 with exact wheel member verification", "B1": "immutable git source cd50883 plus source-matched private Q121-12 native artifact", "B2": "candidate source and exact source-bound private native artifact; fresh affected public qualification required"},
+  "benchmarks": {"inherited_roster": "docs/upgrades/q121-01/evidence/benchmark_plan.json", "warmups": 3, "paired_alternating_repeats": 20, "cold_fresh_process_repeats": 5, "confidence": 0.95, "gate": {"p50_ratio_max": 1.05, "p95_ratio_max": 1.10, "working_rss_ratio_max": 1.10}, "noisy_short_cells": "INCONCLUSIVE_BENCHMARK_NOT_PASS", "changed_economics": "SEPARATE_CORRECTED_CONTRACT_NO_LEGACY_FINANCIAL_PARITY", "sharding": "bounded commands may split paired repetitions without changing total budget or sample order", "apf_research_additional": {"rows": [384, 2048], "runs": 3, "train_rows": 128, "draws": 1024, "seed": 731, "repeats": 5, "baseline": "exact Q121-14 recipe; cost-only, no new economics"}},
+  "plotting": {"dependency": "existing optional Matplotlib only", "api": "additive keyword-only view/preset/export; legacy default unchanged", "themes": ["light", "dark"], "formats": ["png", "svg", "pdf"], "viewports_inches": [[8, 6], [14, 9]], "authority": "canonical result/events/reducers only; no re-execution, implicit metrics or interpolated gaps"},
+  "workload_policy": "public synthetic integration with nonzero behavior; not user-alpha economics or venue calibration",
+  "methodology_policy": "no changes to folds, asks/tells/prunes, RNG, selected params, label maturity, metrics or financial execution to meet timing",
+  "native_policy": "source-matched private artifact reuse only while Rust inputs exact; otherwise offline bounded rebuild with new receipt; no public release certificate",
+  "publication": "NOT_AUTHORIZED",
+  "skip_or_timeout_is_pass": false
+}

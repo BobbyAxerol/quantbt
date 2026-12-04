@@ -1,0 +1,150 @@
+{
+  "schema": "quantbt.ri.research_package_phase.v1",
+  "step": 2,
+  "status": "SCOPED_COMPLETE",
+  "owner_approval": "ADVANCE_APPROVED_PHASES_1_TO_5_AND_STEPS_1_TO_15",
+  "admission": {
+    "event": "ADMITTED_PACKAGE_STEP",
+    "utc": "2026-11-28T01:33:41.791940+00:00",
+    "step": 2,
+    "ri": "60e75e82c03cc2cd251eb3af1e09b43a993c3bf8",
+    "q121_base": "353fa51",
+    "budget": {
+      "peak_bytes": 268435456,
+      "reserve_bytes": 5368709120,
+      "scratch_bytes": 234881024,
+      "retained_bytes": 33554432,
+      "workers": 1,
+      "rss_bytes": 1073741824,
+      "timeout_seconds": 120
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-06/research-package-02/attempt-001/scratch"
+    ],
+    "inputs": {
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "src/quantbt/diagnostics/contracts.py": "dbe7562b3461e21df8030c5771fe1d72b96d75990b4f63f1cadbd9a876ba0f19",
+      "src/quantbt/diagnostics/research_contracts.py": "34a556965a50be89485047f770585f1d23faaefcb1bf29b679d37f6d60b33ed1",
+      "examples/shared_presearch_researcher.py": "37bbaf2a6490e7e006191366b91a17b8850ed988a48ae3a4cad4708e4758586e",
+      "tests/diagnostics/test_regime_trial_evidence.py": "d2efe53eabd203c6f176778394488a414f9dd636aa2400d069e6287ec981f373"
+    },
+    "before": {
+      "free_bytes": 7566905344,
+      "free_inodes": 5615994
+    },
+    "parallel": {
+      "primary": "2f9a9856dd8291079aecab81a74aed6a25646985",
+      "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+      "handoff_sha256": {
+        "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "a9f0be290e2ef62ca1a3ab671032bc000b54123798694dfad5d925c0b92faea6",
+        "docs/upgrades/q121-16/STREAM_ACTION_OWNERSHIP_ADMISSION.md": "ff5210185163e8d13389f7df1513827004df764cee3a9e8ef892b1e5325dd4aa"
+      },
+      "primary_plan_hunks": [
+        "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay."
+      ]
+    }
+  },
+  "commands": {
+    "panel-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-06/research-package-02/attempt-001/scratch/pytest",
+        "tests/diagnostics/test_regime_parameter_panel.py",
+        "tests/diagnostics/test_regime_trial_evidence.py",
+        "tests/diagnostics/test_regime_mechanism.py"
+      ],
+      "exit_code": 1,
+      "log_sha256": "296c7d9b2372b3174e28b49dfdfb7b5173ceac2c28ed19f48952e74bb8e8a646",
+      "wall_seconds": 4.68,
+      "max_rss_kib": 189596,
+      "pytest_passed": 33
+    },
+    "panel-v2": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-06/research-package-02/attempt-001/scratch/pytest-v2",
+        "tests/diagnostics/test_regime_parameter_panel.py",
+        "tests/diagnostics/test_regime_trial_evidence.py",
+        "tests/diagnostics/test_regime_mechanism.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "20f15c903d6d856037203f357c8c5117d5745d07c7854c067cd736456d18a44c",
+      "wall_seconds": 4.41,
+      "max_rss_kib": 187216,
+      "pytest_passed": 42
+    },
+    "panel-v3": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-06/research-package-02/attempt-001/scratch/pytest-v3",
+        "tests/diagnostics/test_regime_parameter_panel.py",
+        "tests/diagnostics/test_regime_trial_evidence.py",
+        "tests/diagnostics/test_regime_mechanism.py",
+        "tests/diagnostics/test_shared_alpha.py",
+        "tests/diagnostics/test_presearch_researcher.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "a0d9582c7731df9abdf09d54e13c8cec000c72fe6f463cf99860ff3cee820112",
+      "wall_seconds": 10.83,
+      "max_rss_kib": 246612,
+      "pytest_passed": 153
+    },
+    "documentation-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "tools/check_docs_links.py",
+        "--check-anchors",
+        "--file",
+        "docs/upgrades/ri/ri-r-02-parameter-panel.md",
+        "--file",
+        "upgrade/implement.md"
+      ],
+      "exit_code": 0,
+      "log_sha256": "8c5f0ecb16f823eb4774a4f9cb2aa01f2f64afd90c5010e418027faf58002957",
+      "wall_seconds": 0.97,
+      "max_rss_kib": 36848
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T01:38:43.067514+00:00",
+    "before": {
+      "bytes": 7146586112,
+      "inodes": 5614512
+    },
+    "after": {
+      "bytes": 7148724224,
+      "inodes": 5615034
+    },
+    "observed_free_bytes": 2138112,
+    "allocated_scratch_bytes": 2134016,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 30,
+    "reviewed_process_entries": 171,
+    "retained_bytes": 24470
+  },
+  "custody_sha256": "c916363e287b68135e1ea77e65b2d3b1841fdc04f52f613ed9b1ba29b5803c1a"
+}

@@ -1,5 +1,6 @@
 """Content-addressed immutable metadata, including copy/pickle round trips."""
 from dataclasses import dataclass
+from hashlib import sha256
 import json
 
 from quantbt.mode5.diagnostics.identity import canonical, digest
@@ -24,6 +25,9 @@ class Record:
 
     @property
     def identity(self):
+        if type(self) is Record and type(self.payload) is str:
+            # Construction already verified these bytes as canonical JSON.
+            return sha256(self.payload.encode()).hexdigest()
         return digest(self.data)
 
 

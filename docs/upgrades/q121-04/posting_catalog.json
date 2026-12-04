@@ -1,0 +1,25 @@
+{
+  "schema": "quantbt.q12104.posting_catalog.v1",
+  "units": "signed int64 counts of declared native currency quantum; not mixed-currency quantities summed together",
+  "authority": "quantbt_engine::account::native_currency::FinancialAccountV1",
+  "rows": [
+    {"operation":"borrow","asset": "+b","principal":"+b","constant_price_nav":"0","gate":"explicit principal capacity; recorded discrepancy separate"},
+    {"operation":"accrue_interest","interest":"+i","constant_price_nav":"-FX*i"},
+    {"operation":"capitalize_interest","interest":"-i","principal":"+i","constant_price_nav":"0 at capitalization"},
+    {"operation":"pay_interest","available":"-i","interest":"-i","constant_price_nav":"0 at payment"},
+    {"operation":"repay","available":"-b","principal":"-b","constant_price_nav":"0"},
+    {"operation":"accrue_receivable/accrue_payable","receivable_or_payable":"+q","constant_price_nav":"+FX*q / -FX*q"},
+    {"operation":"settle_receivable/settle_payable","claim":"-q","available":"+q / -q","constant_price_nav":"0; protected transfer claims cannot be collected as generic income"},
+    {"operation":"lock/unlock","owned":"unchanged","available_and_locked":"opposite signed counts","constant_price_nav":"0"},
+    {"operation":"reserve/release","owned":"unchanged","available_and_reserved":"opposite signed counts","constant_price_nav":"0"},
+    {"operation":"spot_fill","base":"actual signed native quantity","quote":"one rounded signed actual cash posting","fees":"native debit/rebate once","constant_price_nav":"fill/mark difference and fees only"},
+    {"operation":"position_fill/linear","lots_basis":"canonical open/reduce/reverse law","cash":"realized closing PnL only, minus actual fees","nav":"cash plus unbooked UPL; no gross-notional asset"},
+    {"operation":"position_fill/premium","lots":"signed actual quantity","cash":"signed premium exchange minus fee","nav":"cash plus signed marked premium value, not double expense/income"},
+    {"operation":"fee","available":"-actual fee; negative fee credits rebate","gate":"single native fee source; partial operation receipts and reservations remain distinct"},
+    {"operation":"funding_cashflow/income_cashflow","available":"actual signed settled amount","not_claimed":"entitlement/rate/calendar generation"},
+    {"operation":"capital","from_to":"settled physical source/destination IDs","nav":"aggregate internal neutral, external capital not alpha PnL"},
+    {"operation":"transfer_pending","source_available":"-q","source_receivable":"+q","claim_index":"destination and remaining q, NOT another value","nav":"aggregate unchanged"},
+    {"operation":"settle_transfer/return_transfer","source_receivable":"-q","recipient_available":"+q at destination/source respectively","claim_index":"remaining reduced; no early spend","nav":"aggregate unchanged"},
+    {"operation":"correction","reference":"original operation/source and monotone revision","effect":"financial-only restatement net difference at available_at; original records immutable","not_claimed":"strategy or matching replay"}
+  ]
+}

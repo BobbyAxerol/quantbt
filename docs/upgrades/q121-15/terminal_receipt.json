@@ -1,0 +1,31 @@
+{
+  "approved_retained_bytes": 100663296,
+  "available_bytes": 15196119040,
+  "cleanup": {
+    "path": ".maturin/q121-15/attempt-001/cleanup-terminal-handoff.json",
+    "sha256": "f1f6ccd18427df12636d46366ddad8530232cf2b4240070c44067900b6d28606"
+  },
+  "cleanup_pins": {
+    "path": ".maturin/q121-15/attempt-001/cleanup-protected-pins-terminal-handoff.json",
+    "sha256": "74c7b536c3d479548a4698f51cd6216b2d541aa5a03ad7ae29a80a33fab119e2"
+  },
+  "historical_failures": "RETAINED_NOT_RELABELLED",
+  "installed_candidate": "Q12116_NOT_RUN_NOT_AUTHORIZED",
+  "observed_cleanup_free_bytes_delta": 204800,
+  "owned_scratch_idle_host_verified": true,
+  "phase_exit": "HELD_FOR_PERFORMANCE_DISPOSITION",
+  "protected_files_reverified": 2410,
+  "protected_mismatches": [],
+  "publication": "NOT_AUTHORIZED",
+  "resource_amendment": {
+    "path": "docs/upgrades/q121-15/retention_amendment_v2.json",
+    "sha256": "622f50006ddf96e6afa075357506786af7713e91d90707d98d72eaafca990c91"
+  },
+  "retained_allocated_bytes": 78901248,
+  "schema": "quantbt.q12115.terminal.v1",
+  "source_summary": {
+    "path": "docs/upgrades/q121-15/evidence_index.json",
+    "sha256": "9e86e08746b810efb5ba3eec1513e321b4622f6957f4930017d48e3e7189d8aa"
+  },
+  "status": "SOURCE_QUALIFIED_PERFORMANCE_OWNER_REVIEW"
+}

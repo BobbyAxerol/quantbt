@@ -1,0 +1,96 @@
+{
+  "actual_total_work": {
+    "constructors": 52,
+    "fills": 39,
+    "restores": 36,
+    "steps": 60
+  },
+  "additional_native_snapshot_packets": 117,
+  "all_native_sources_exact": true,
+  "automatic_closed_outcome_source_qualified": false,
+  "bounded_durable_python_controller_restore": true,
+  "ci_release_push_calls": 0,
+  "cleanup_observed_free_delta_bytes": 171302912,
+  "cleanup_terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/bar-controller-restore-33/exit-custody.json",
+  "completed_source_finance_replayed_for_readers_or_packaging": 0,
+  "controller_scope": "FULL_PREPARED_SOURCE_START_ZERO_V4_V5_ORIGINAL_ROOT",
+  "core_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/bar-controller-restore-33/producer-current/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "73b16f2ac7ec02f5e1bca0de9e05e976885ca2b96066e6c964f05f43f402a6d7"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/bar-controller-restore-33/producer-current/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "7fc7c064d820beff294899bb837cba451b5257e0cac8a689a9f9bbf9779dd66a"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/bar-controller-restore-33/producer-current/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "7fc7c064d820beff294899bb837cba451b5257e0cac8a689a9f9bbf9779dd66a"
+    }
+  },
+  "core_producers": 3,
+  "count_label_erratum": {
+    "historical32package_inputs": 746,
+    "historical32python_modules": 743,
+    "historical32resources": 3,
+    "historical_receipts_not_rewritten": true,
+    "old_mixed_map_resources_omitted": true
+  },
+  "current_installed_registry": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/bar-controller-restore-33/installed-v3.json",
+  "economic_lifetimes": 15,
+  "financial_kernels_unchanged": true,
+  "full_inherited_custody_passed": false,
+  "general_durable_restore": false,
+  "general_outcome_restore_margin_partial_async_fx_hedge_complete": false,
+  "host_final_validation_sha256": "bab2ee647f9aa72998e6505e3fb99c9919c07f98514ff845917eb4c7aaddfe29",
+  "inactive_scratch_remaining_bytes": 0,
+  "inherited_custody": "TWO_FULL_COMPARISONS_REQUIRED_EXTERNAL_MISSING_OR_CHANGED_FILES_MUST_REMAIN_GAPS",
+  "inherited_gap_files": 15991,
+  "inherited_missing_files": 15988,
+  "known_old_rust_boundary_gaps_preserved": true,
+  "logical_lifetimes": 18,
+  "main_checkpoint_views": 153,
+  "main_controller_packets": 36,
+  "main_controls": {
+    "constructors": 36,
+    "fills": 39,
+    "restores": 21,
+    "steps": 60
+  },
+  "malformed_candidates_before_constructor_per_target": 5,
+  "malformed_candidates_rejected_after_private_restore_per_target": 4,
+  "malformed_projection_cases_per_target": 9,
+  "native_elf_sha256": "3b3d50263fe312efd3a6a766d0577469ab8e627473bce5b8a975918ce4bae6eb",
+  "native_producers": 0,
+  "native_source_inputs": 540,
+  "native_wheel_path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/bar-stream-driver-31/native16c/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+  "native_wheel_sha256": "356003d0a7599930a9bfaee36412bfabaf28f95d4236f043b4e8c3fbaf615043",
+  "nautilus": "OPT_IN_OWNED_STOP",
+  "non_python_resources": 3,
+  "nonzero_callback_stream_windows": false,
+  "ohlc_olhc": "DECLARED_MODELED_PATHS",
+  "ordinary_defaults_changed": false,
+  "original_real_defects": [
+    "BOOLEAN_SCORE_COUNTER_ACCEPTED",
+    "RESTORED_SHARED_INPUT_PATHS_NOT_REBOUND"
+  ],
+  "package_inputs": 753,
+  "passive_returned_book_audits": 24,
+  "pristine_lifetimes": 3,
+  "pure_per_target": 3127,
+  "python_modules": 750,
+  "retained_ceiling": 268435456,
+  "retained_failed_commands": [
+    "public-source-cache-join-original-01",
+    "public-source-score-schema-original-01",
+    "publication-01",
+    "source-pure-collect-03"
+  ],
+  "returned_common_books": 24,
+  "schema": "quantbt.q121.bar_controller_restore.v1",
+  "scratch_ceiling": 536870912,
+  "status": "BOUNDED_RESTORE_TESTS_AND_CLEANUP_COMPLETE_FULL_INHERITED_CUSTODY_OPEN",
+  "superseded_consumer_roots_removed": 2,
+  "unchanged_old_package_inputs": 744,
+  "whole_requested_program_complete": false
+}

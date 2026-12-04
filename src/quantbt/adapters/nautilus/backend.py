@@ -16,6 +16,7 @@ from ...core.schema import OrderSide
 from ._dependency import require_nautilus
 from .instruments import ensure_utc_ohlcv, make_binance_perpetual, timeframe_to_nautilus
 from .reports import result_from_nautilus_reports
+from .execution_facts import NautilusExecutionRecorder,attach_error_prefix,finish_native_engine
 
 
 @dataclass(frozen=True)
@@ -35,8 +36,18 @@ class NautilusBackendConfig:
     force_flat_on_stop: Optional[bool] = None
     use_test_instrument: bool = True
     metadata: Dict = field(default_factory=dict)
+    execution_profile: object = None
+    leverage: float = 1.
 
     def __post_init__(self) -> None:
+        if self.execution_profile is not None:
+            from ...core.nautilus_liquidity import is_native_candle_profile
+            if not is_native_candle_profile(self.execution_profile):raise TypeError('typed native candle profile required')
+            if self.close_positions_on_stop or self.force_flat_on_stop:
+                raise ValueError('native candle profile retains open inventory at data end; forced post-data close is unsupported')
+            import math
+            if not math.isfinite(self.leverage) or self.leverage<1.:
+                raise ValueError('positive native leverage at least1 required')
         if self.force_flat_on_stop is not None:
             object.__setattr__(self, "close_positions_on_stop", bool(self.force_flat_on_stop))
         if self.starting_balance <= 0.0:
@@ -130,6 +141,7 @@ class NautilusBacktestEngine:
                 order_id_tag=self.config.strategy_id.rsplit("-", 1)[-1],
             )
         )
+        primary_error=None;completed_result=None
         try:
             engine.add_strategy(strategy=strategy)
             engine.run()
@@ -141,7 +153,7 @@ class NautilusBacktestEngine:
             if hasattr(engine.trader, "generate_order_fills_report"):
                 fills_report = engine.trader.generate_order_fills_report()
 
-            return result_from_nautilus_reports(
+            completed_result=result_from_nautilus_reports(
                 account_report=account_report,
                 orders_report=orders_report,
                 fills_report=fills_report,
@@ -149,6 +161,7 @@ class NautilusBacktestEngine:
                 symbols=[str(instrument.id)],
                 initial_capital=self.config.starting_balance,
                 closes={str(instrument.id): df["close"]},
+                execution_facts=strategy.execution_recorder.freeze(),
                 metadata={
                     "instrument_id": str(instrument.id),
                     "bar_type": str(bar_type),
@@ -161,9 +174,14 @@ class NautilusBacktestEngine:
                     **(params or {}),
                 },
             )
+            self.result=completed_result
+            return completed_result
+        except BaseException as error:
+            primary_error=error
+            attach_error_prefix(error,engine,strategy,nt.BINANCE_VENUE)
+            raise
         finally:
-            engine.reset()
-            engine.dispose()
+            finish_native_engine(engine,primary_error=primary_error,completed_result=completed_result)
 
     def run_order_packages(
         self,
@@ -180,6 +198,10 @@ class NautilusBacktestEngine:
         stable `package_order_map` linking quantbt package intents to symbols,
         target units, and original package metadata.
         """
+        if self.config.execution_profile is not None:
+            from .owned_candle import run_owned_candle
+            self.result=run_owned_candle(self.config,data,orders,symbols,params)
+            return self.result
         if not orders:
             raise ValueError("run_order_packages requires at least one OrderIntent")
         nt = require_nautilus()
@@ -236,6 +258,7 @@ class NautilusBacktestEngine:
                 close_positions_on_stop=self.config.close_positions_on_stop,
             )
         )
+        primary_error=None;completed_result=None
         try:
             engine.add_strategy(strategy=strategy)
             engine.run()
@@ -249,7 +272,7 @@ class NautilusBacktestEngine:
 
             instrument_symbols = [str(instruments[symbol].id) for symbol in symbol_list]
             close_map = {str(instruments[symbol].id): frames[symbol]["close"] for symbol in symbol_list}
-            return result_from_nautilus_reports(
+            completed_result=result_from_nautilus_reports(
                 account_report=account_report,
                 orders_report=orders_report,
                 fills_report=fills_report,
@@ -257,6 +280,7 @@ class NautilusBacktestEngine:
                 symbols=instrument_symbols,
                 initial_capital=self.config.starting_balance,
                 closes=close_map,
+                execution_facts=strategy.execution_recorder.freeze(),
                 metadata={
                     "backend": "nautilus",
                     "engine": "nautilus_package_orders",
@@ -271,14 +295,21 @@ class NautilusBacktestEngine:
                     "package_orders_count": int(len(package_order_map)),
                     "oco_cancellation_policy": "cancel_sibling_on_first_exit_fill",
                     "oco_cancellations": list(getattr(strategy, "canceled_siblings", [])),
+                    "oco_cancel_errors":list(strategy.cancel_errors),
+                    "oco_cancel_acknowledgments":list(strategy.cancel_acknowledgments),
                     "close_positions_on_stop": self.config.close_positions_on_stop,
                     **self.config.metadata,
                     **(params or {}),
                 },
             )
+            self.result=completed_result
+            return completed_result
+        except BaseException as error:
+            primary_error=error
+            attach_error_prefix(error,engine,strategy,nt.BINANCE_VENUE)
+            raise
         finally:
-            engine.reset()
-            engine.dispose()
+            finish_native_engine(engine,primary_error=primary_error,completed_result=completed_result)
 
     def _make_instrument(self, nt):
         if not self.config.use_test_instrument:
@@ -334,6 +365,7 @@ class NautilusBacktestEngine:
                 self.instrument = None
                 self.current_signal = 0.0
                 self.first_price = 0.0
+                self.execution_recorder=NautilusExecutionRecorder()
 
             def on_start(self):
                 self.instrument = self.cache.instrument(self.instrument_id)
@@ -417,6 +449,9 @@ class NautilusBacktestEngine:
                     return -float(pos.quantity)
                 return 0.0
 
+            def on_order_filled(self,event):
+                self.execution_recorder.capture(event)
+
             def on_stop(self):
                 self.cancel_all_orders(self.instrument_id)
                 if self.config.close_positions_on_stop:
@@ -444,6 +479,10 @@ class NautilusBacktestEngine:
                 self.client_to_group = {}
                 self.client_to_role = {}
                 self.canceled_siblings = []
+                self.execution_recorder=NautilusExecutionRecorder()
+                self.order_sources={}
+                self.cancel_errors=[]
+                self.cancel_acknowledgments=[]
 
             def on_start(self):
                 for instrument_id in self.instrument_ids:
@@ -474,6 +513,7 @@ class NautilusBacktestEngine:
                 self.submitted_timestamps.add(ts_event)
 
             def _register_group_order(self, item, order):
+                self.order_sources[str(order.client_order_id)]=item
                 group_id = item.get("oco_group_id")
                 role = item.get("leg_role")
                 if not group_id:
@@ -485,6 +525,7 @@ class NautilusBacktestEngine:
 
             def on_order_filled(self, event):
                 client_order_id = str(event.client_order_id)
+                self.execution_recorder.capture(event,source=self.order_sources.get(client_order_id))
                 role = self.client_to_role.get(client_order_id)
                 if role not in {"take_profit", "stop_loss"}:
                     return
@@ -506,8 +547,16 @@ class NautilusBacktestEngine:
                                 "canceled_client_order_id": sibling_id,
                             }
                         )
-                    except Exception:
-                        continue
+                    except Exception as error:
+                        self.cancel_errors.append(dict(client_order_id=sibling_id,error=repr(error)))
+
+            def on_order_canceled(self,event):
+                self.cancel_acknowledgments.append(dict(client_order_id=str(event.client_order_id),
+                    timestamp_ns=int(event.ts_event),status='ACK_CANCELED'))
+
+            def on_order_cancel_rejected(self,event):
+                self.cancel_errors.append(dict(client_order_id=str(event.client_order_id),
+                    timestamp_ns=int(event.ts_event),status='REJECTED',reason=str(event.reason)))
 
             def _make_order(self, item, instrument_id, instrument, side):
                 quantity = instrument.make_qty(Decimal(str(item["qty"])))

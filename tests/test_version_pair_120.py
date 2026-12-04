@@ -25,28 +25,29 @@ def literal_assignment(path, name):
         and any(isinstance(target, ast.Name) and target.id == name for target in node.targets))
 
 
-def test_core_120_native_043_metadata_and_generated_pair_are_exact():
+def test_current_candidate_metadata_and_generated_pair_are_exact():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     locked = tomllib.loads((ROOT / "uv.lock").read_text())["package"]
     registry = json.loads((ROOT / "contracts/native_event_product_registry.json").read_text())
     generated = ROOT / "src/quantbt/core/generated_product_contracts.py"
-    assert project["version"] == literal_assignment(ROOT / "src/quantbt/__init__.py", "__version__") == "1.2.0"
-    assert next(p["version"] for p in locked if p["name"] == "quantbt-engine") == "1.2.0"
-    assert registry["versions"]["core_package"]["version"] == "1.2.0"
-    assert literal_assignment(generated, "NATIVE_EVENT_CORE_PACKAGE_VERSION") == "1.2.0"
-    assert literal_assignment(generated, "NATIVE_EVENT_NATIVE_PACKAGE_VERSION") == "0.4.3"
-    assert [(row["core_version"], row["native_version"]) for row in registry["compatibility"]] == [("1.2.0", "0.4.3")]
-    assert registry["versions"]["native_package"]["version"] == "0.4.3"
+    core, native = "1.2.1", "0.4.4"
+    assert project["version"] == literal_assignment(ROOT / "src/quantbt/__init__.py", "__version__") == core
+    assert next(p["version"] for p in locked if p["name"] == "quantbt-engine") == core
+    assert registry["versions"]["core_package"]["version"] == core
+    assert literal_assignment(generated, "NATIVE_EVENT_CORE_PACKAGE_VERSION") == core
+    assert literal_assignment(generated, "NATIVE_EVENT_NATIVE_PACKAGE_VERSION") == native
+    assert [(row["core_version"], row["native_version"]) for row in registry["compatibility"]] == [(core, native)]
+    assert registry["versions"]["native_package"]["version"] == native
     assert registry["versions"]["native_package"]["published"] is False
-    assert next(p["version"] for p in locked if p["name"] == "quantbt-native") == "0.4.3"
-    assert tomllib.loads((ROOT / "rust/native_event/pyproject.toml").read_text())["project"]["version"] == "0.4.3"
-    assert tomllib.loads((ROOT / "rust/native_event/Cargo.toml").read_text())["package"]["version"] == "0.4.3"
-    assert len([dep for dep in project["dependencies"] if dep.startswith("quantbt-native==0.4.3;")]) == 1
+    assert next(p["version"] for p in locked if p["name"] == "quantbt-native") == native
+    assert tomllib.loads((ROOT / "rust/native_event/pyproject.toml").read_text())["project"]["version"] == native
+    assert tomllib.loads((ROOT / "rust/native_event/Cargo.toml").read_text())["package"]["version"] == native
+    assert len([dep for dep in project["dependencies"] if dep.startswith(f"quantbt-native=={native};")]) == 1
     rust = (ROOT / "rust/crates/quantbt-domain/src/generated_product_contracts.rs").read_text()
-    assert 'pub const CORE_PACKAGE_VERSION: &str = "1.2.0";' in rust
-    assert 'pub const NATIVE_PACKAGE_VERSION: &str = "0.4.3";' in rust
+    assert f'pub const CORE_PACKAGE_VERSION: &str = "{core}";' in rust
+    assert f'pub const NATIVE_PACKAGE_VERSION: &str = "{native}";' in rust
     cases = json.loads((ROOT / "tests/corpus/generated/product_contract_cases.json").read_text())["cases"]
-    assert all(case["core_version"] == "1.2.0" for case in cases if "core_version" in case)
+    assert all(case["core_version"] == core for case in cases if "core_version" in case)
 
 
 @pytest.mark.parametrize("core,native,explicit,expected", [
@@ -56,6 +57,7 @@ def test_core_120_native_043_metadata_and_generated_pair_are_exact():
     ("1.2.0", "0.4.2", False, False),
     ("1.2.1", "0.4.3", False, False),
     ("1.2.1", "0.4.3", True, True),
+    ("1.2.1", "0.4.4", False, True),
 ])
 def test_public_cli_keeps_required_qms_for_both_approved_pairs(monkeypatch, core, native, explicit, expected):
     from tools import verify_public_native_consumer as public
@@ -81,6 +83,7 @@ def test_public_cli_keeps_required_qms_for_both_approved_pairs(monkeypatch, core
     ("1.1.1", "0.4.2", 0),
     ("1.2.0", "0.4.2", 0),
     ("1.2.1", "0.4.3", 0),
+    ("1.2.1", "0.4.4", 1),
 ])
 def test_public_workflow_exact_pair_predicate(tmp_path, core, native, expected):
     source = (ROOT / ".github/workflows/public-native-consumer.yml").read_text()

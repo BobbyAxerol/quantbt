@@ -1,0 +1,1053 @@
+{
+  "bounded_WFO": {
+    "disposition": "Wall and RSS measured without a performance parity claim. Candidate values are higher in this lane. Whole-WFO and full approved fine workloads remain group 8.",
+    "measurement": {
+      "composed": {
+        "cases": {
+          "mode_1_decay": {
+            "chronological_bars": 366,
+            "observations": [
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 4,
+                  "native_rows": 8,
+                  "native_scored_bars": 1088
+                },
+                "retained_output_sha256": "040e4f5110f8d221c6a7827ad26c90e36becac6b000ef579698f53b4858293dc",
+                "wall_ns": 3007936564
+              },
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 4,
+                  "native_rows": 8,
+                  "native_scored_bars": 1088
+                },
+                "retained_output_sha256": "040e4f5110f8d221c6a7827ad26c90e36becac6b000ef579698f53b4858293dc",
+                "wall_ns": 125575239
+              }
+            ],
+            "schedule": "global",
+            "trial_attempts": 2
+          },
+          "mode_4_is_only_robust": {
+            "chronological_bars": 366,
+            "observations": [
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 5,
+                  "native_rows": 11,
+                  "native_scored_bars": 1264
+                },
+                "retained_output_sha256": "d449b63fb2f7b88706d87b1bbe725a24b06972a6b4c7db599b3fdf26b2bf9fc9",
+                "wall_ns": 3843438069
+              },
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 5,
+                  "native_rows": 11,
+                  "native_scored_bars": 1264
+                },
+                "retained_output_sha256": "d449b63fb2f7b88706d87b1bbe725a24b06972a6b4c7db599b3fdf26b2bf9fc9",
+                "wall_ns": 180421675
+              }
+            ],
+            "schedule": "per_fold_causal",
+            "trial_attempts": 2
+          },
+          "mode_5_full_robust": {
+            "chronological_bars": 366,
+            "observations": [
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 2,
+                  "native_rows": 4,
+                  "native_scored_bars": 1464
+                },
+                "retained_output_sha256": "9390d26fa2ae299a55b0bae47c023214b5101b3992b9c859ca88aa25726dab46",
+                "wall_ns": 131861401
+              },
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 2,
+                  "native_rows": 4,
+                  "native_scored_bars": 1464
+                },
+                "retained_output_sha256": "9390d26fa2ae299a55b0bae47c023214b5101b3992b9c859ca88aa25726dab46",
+                "wall_ns": 137356837
+              }
+            ],
+            "schedule": "global",
+            "trial_attempts": 2
+          }
+        },
+        "lower_bar_preparation_calls": 0,
+        "raw_witness": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/composed-default-cost.json",
+          "sha256": "dd2d8cb2809f55e252589140d06a3296cd87a41e75d7fe510ea3fe9cb630cf49"
+        },
+        "rss_bytes": 350232576,
+        "scope": "bounded synthetic public WFO",
+        "sentinel_reads": 0
+      },
+      "oma112": {
+        "cases": {
+          "mode_1_decay": {
+            "chronological_bars": 366,
+            "observations": [
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 4,
+                  "native_rows": 8,
+                  "native_scored_bars": 1088
+                },
+                "retained_output_sha256": "040e4f5110f8d221c6a7827ad26c90e36becac6b000ef579698f53b4858293dc",
+                "wall_ns": 2166242628
+              },
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 4,
+                  "native_rows": 8,
+                  "native_scored_bars": 1088
+                },
+                "retained_output_sha256": "040e4f5110f8d221c6a7827ad26c90e36becac6b000ef579698f53b4858293dc",
+                "wall_ns": 113831346
+              }
+            ],
+            "schedule": "global",
+            "trial_attempts": 2
+          },
+          "mode_4_is_only_robust": {
+            "chronological_bars": 366,
+            "observations": [
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 5,
+                  "native_rows": 11,
+                  "native_scored_bars": 1264
+                },
+                "retained_output_sha256": "d449b63fb2f7b88706d87b1bbe725a24b06972a6b4c7db599b3fdf26b2bf9fc9",
+                "wall_ns": 1189092801
+              },
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 5,
+                  "native_rows": 11,
+                  "native_scored_bars": 1264
+                },
+                "retained_output_sha256": "d449b63fb2f7b88706d87b1bbe725a24b06972a6b4c7db599b3fdf26b2bf9fc9",
+                "wall_ns": 131865487
+              }
+            ],
+            "schedule": "per_fold_causal",
+            "trial_attempts": 2
+          },
+          "mode_5_full_robust": {
+            "chronological_bars": 366,
+            "observations": [
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 2,
+                  "native_rows": 4,
+                  "native_scored_bars": 1464
+                },
+                "retained_output_sha256": "9390d26fa2ae299a55b0bae47c023214b5101b3992b9c859ca88aa25726dab46",
+                "wall_ns": 106060519
+              },
+              {
+                "prepared_counts": {
+                  "fallback_rows": 0,
+                  "native_batches": 2,
+                  "native_rows": 4,
+                  "native_scored_bars": 1464
+                },
+                "retained_output_sha256": "9390d26fa2ae299a55b0bae47c023214b5101b3992b9c859ca88aa25726dab46",
+                "wall_ns": 108706350
+              }
+            ],
+            "schedule": "global",
+            "trial_attempts": 2
+          }
+        },
+        "lower_bar_preparation_calls": 0,
+        "raw_witness": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/oma112-default-cost.json",
+          "sha256": "0d2208a803b0ba41d49dc3360992d198f24022c3d917851c1dffcb72c67606d2"
+        },
+        "rss_bytes": 345710592,
+        "scope": "bounded synthetic public WFO",
+        "sentinel_reads": 0
+      }
+    },
+    "scope": "Two ordered observations on each of three fixed 366-bar synthetic Mode 1/4/5 schedules. Retained output digests and counters match."
+  },
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "candidate_tree": "c5cda808afa3ff86b89a1874e0358418fe37b5f0",
+  "evidence": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/admission.json",
+      "sha256": "98cfa43a29943af0ab5db2790dbb47e9b4850abfd2293551a350f6a7faaf8e4f"
+    },
+    "cleanup": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/cleanup.json",
+      "sha256": "a4030313f72b9f7fa013fe8f9f08e239c3d4af6c167c75f0920d9f8502548d9c"
+    },
+    "commands": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/journal.jsonl",
+      "sha256": "1db478d5f0f3668b590d9dff05df15e71d8886c28c4b74c733ebcc35e5e433dc"
+    },
+    "freed_bytes": 196222976,
+    "peak_RSS_bytes": 354656256,
+    "peak_scratch_bytes": 196227072,
+    "protected_files": 215,
+    "roster": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/nodes.json",
+      "sha256": "f9d2ed3bf76e956c123cf48f8a78835d670d85456e5798bbad91d5bbc04c0828"
+    }
+  },
+  "native_and_core": {
+    "core_manifest": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/core-artifacts.json",
+      "sha256": "daec4e3d301190ceda0d3b8db01aa772f7ba70db9948e5f1d2622962a09fb3a3"
+    },
+    "native": {
+      "baseline": {
+        "elf_sha256": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+        "wheel_sha256": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+      },
+      "candidate_parent": "37eb0729817cfe785ff4d8010108238a4436fb0f",
+      "elf_member": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+    }
+  },
+  "prelaunch": {
+    "cleanup": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-8/cleanup.json",
+      "sha256": "61fe4f172a74be9d86750f11dd885b97b4d0d71e0de09963cf65bee71adcbdef"
+    },
+    "exact_roster_path_normalization": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-8/collect.log",
+      "sha256": "078af10a1b5e3523572abda4f34543c95cfb960885fa1496a9414526c30c8a6f"
+    }
+  },
+  "public_surface": {
+    "composed": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+    "sealed_oma11": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+    "unchanged_program_paths": {
+      "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404",
+      "src/quantbt/__init__.py": "7e76023817e9597a3e687f20b9b22e977d71bc37cc2b0ff776df17f0b2bccd01",
+      "src/quantbt/endpoint.py": "70192a47a99f5f48b8aa3e0b7a611cf8fe5d1281e9581f079029e0b5b448e41f",
+      "src/quantbt/planning/models.py": "3482c08ac569e748de289740c67f5b02e7c1cb7b73ed37ac9ed34132c8cbae1a"
+    }
+  },
+  "reader_evidence_manifest": {
+    "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/retained-reader-manifest.json",
+    "sha256": "9cd3c2da69184246e4ecc12ebe16592d07f9781154f5cf38dc82f0a962cc3f03"
+  },
+  "reader_gates": [
+    "Native close-ingress linear owner evidence and RI/APF original result readbacks pass. Source cutoff, finance non-replay and source authority are scoped to the tested producer.",
+    "Native cash/package executable signed results are retained on their exact owner. Existing RI close profile refuses re-labeling the result; group 10 requires a separately approved exact native-currency reader profile and owner."
+  ],
+  "retained_evidence_bytes": 705603,
+  "retained_evidence_files": 138,
+  "roles": [
+    {
+      "cash_boundary": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/retained-reader/source/test_signed_cash_native_popula0/oma12-signed-cash-reader-boundary.json",
+        "sha256": "b13e7cad2f1ee34668dfd0fce8a234846de7fb4758ff6cb482e7c86c3f01cff8"
+      },
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/source.xml",
+        "sha256": "40cddda156f3bc9155fe23bd455245dbee92f3863f032732fb5468dbd918a03d"
+      },
+      "log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/source.log",
+        "sha256": "4089490d4c285c4dc0458c9dfc0b99b967b632b278051a31d220d158836da4c4"
+      },
+      "mechanism_report": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/retained-reader/source/test_original_native_account_t0/ri05-native-mechanism-report.json",
+        "sha256": "3c0d9215e7b3e8c088286b43dfc1c7e08064d615b7db4fc219d2350a63db1fbc"
+      },
+      "native_cash_identity": "b4c8847772affd1bd1630c4e242e7a4f784223deb752e6c4eddabf4abfa5713c",
+      "native_components": {
+        "COST_ATTRIBUTION": {
+          "account": {
+            "observed_components": {
+              "carry": -1.08,
+              "fee": -0.22000000000000003,
+              "gross_before_fee_carry": 12.0,
+              "net_pnl": 10.699999999999932
+            },
+            "periods": 5,
+            "reconciled_periods": 5
+          },
+          "currency": "USD",
+          "periods": [
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767240000000000000,
+              "fee": -0.10400000000000001,
+              "fee_ids": [
+                "native-fee-1"
+              ],
+              "gross_before_fee_carry": 0.0,
+              "gross_id": "native-gross-1",
+              "label": "EFFICIENT",
+              "net_pnl": -0.10400000000004184,
+              "residual": -4.182765245275277e-14,
+              "start_ns": 1767225600000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": -1.08,
+              "carry_ids": [
+                "native-carry-2"
+              ],
+              "end_ns": 1767254400000000000,
+              "fee": 0.0,
+              "fee_ids": [],
+              "gross_before_fee_carry": 4.0,
+              "gross_id": "native-gross-2",
+              "label": "EFFICIENT",
+              "net_pnl": 2.919999999999959,
+              "residual": -4.085620730620576e-14,
+              "start_ns": 1767240000000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767268800000000000,
+              "fee": 0.0,
+              "fee_ids": [],
+              "gross_before_fee_carry": 4.0,
+              "gross_id": "native-gross-3",
+              "label": "EFFICIENT",
+              "net_pnl": 4.0,
+              "residual": 0.0,
+              "start_ns": 1767254400000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767283200000000000,
+              "fee": -0.116,
+              "fee_ids": [
+                "native-fee-4"
+              ],
+              "gross_before_fee_carry": 4.0,
+              "gross_id": "native-gross-4",
+              "label": "EFFICIENT",
+              "net_pnl": 3.8840000000000146,
+              "residual": 1.4654943925052066e-14,
+              "start_ns": 1767268800000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767297600000000000,
+              "fee": 0.0,
+              "fee_ids": [],
+              "gross_before_fee_carry": 0.0,
+              "gross_id": "native-gross-5",
+              "label": "EFFICIENT",
+              "net_pnl": 0.0,
+              "residual": 0.0,
+              "start_ns": 1767283200000000000,
+              "status": "RECONCILED"
+            }
+          ],
+          "reason": null,
+          "recognition_interval": "(opening, closing]",
+          "states": [
+            {
+              "label": "EFFICIENT",
+              "observed_components": {
+                "carry": -1.08,
+                "fee": -0.22000000000000003,
+                "gross_before_fee_carry": 12.0,
+                "net_pnl": 10.699999999999932
+              },
+              "periods": 5,
+              "reconciled_periods": 5
+            }
+          ],
+          "status": "COMPLETE"
+        },
+        "PARTICIPATION": {
+          "account": {
+            "admission_rate_given_attempt": 0.5,
+            "admitted_mature_roots": 1,
+            "any_fill_mature_roots": 1,
+            "attempt_rate": 0.6666666666666666,
+            "attempted_mature_roots": 2,
+            "excluded_attempts": 0,
+            "late_opportunity_reports": 0,
+            "mature_roots": 3,
+            "observed_any_fill_given_admission": 1.0,
+            "observed_fills": 1,
+            "pending_roots": 0,
+            "rejected_attempts": 1,
+            "roots": 3
+          },
+          "attempts": [
+            {
+              "exclusion": null,
+              "id": "enter",
+              "opportunity_id": "eligible-filled"
+            },
+            {
+              "exclusion": null,
+              "id": "reject",
+              "opportunity_id": "eligible-rejected"
+            }
+          ],
+          "cohort_clock": "FIRST_PRODUCER_AVAILABILITY",
+          "denominator": "POLICY_ELIGIBLE",
+          "fill_basis": "OBSERVED_THROUGH_ACCOUNT_CLOSE",
+          "fill_links": [
+            {
+              "attempt_id": "enter",
+              "id": "native-fill-1"
+            }
+          ],
+          "outside_known_window_roots": 0,
+          "registered_roots": 3,
+          "roots": [
+            {
+              "admitted_attempts": 1,
+              "available_ns": 1767240000000000000,
+              "cohort_label": "EFFICIENT",
+              "eligible_attempts": 1,
+              "excluded_attempts": 0,
+              "expires_ns": 1767254400000000000,
+              "id": "eligible-filled",
+              "late_report": false,
+              "maturity": "MATURE_ELIGIBILITY_WINDOW",
+              "observed_fills": 1,
+              "observed_ns": 1767240000000000000,
+              "rejected_attempts": 0
+            },
+            {
+              "admitted_attempts": 0,
+              "available_ns": 1767254400000000000,
+              "cohort_label": "EFFICIENT",
+              "eligible_attempts": 1,
+              "excluded_attempts": 0,
+              "expires_ns": 1767268800000000000,
+              "id": "eligible-rejected",
+              "late_report": false,
+              "maturity": "MATURE_ELIGIBILITY_WINDOW",
+              "observed_fills": 0,
+              "observed_ns": 1767254400000000000,
+              "rejected_attempts": 1
+            },
+            {
+              "admitted_attempts": 0,
+              "available_ns": 1767268800000000000,
+              "cohort_label": "EFFICIENT",
+              "eligible_attempts": 0,
+              "excluded_attempts": 0,
+              "expires_ns": 1767283200000000000,
+              "id": "eligible-skipped",
+              "late_report": false,
+              "maturity": "MATURE_ELIGIBILITY_WINDOW",
+              "observed_fills": 0,
+              "observed_ns": 1767268800000000000,
+              "rejected_attempts": 0
+            }
+          ],
+          "states": [
+            {
+              "admission_rate_given_attempt": 0.5,
+              "admitted_mature_roots": 1,
+              "any_fill_mature_roots": 1,
+              "attempt_rate": 0.6666666666666666,
+              "attempted_mature_roots": 2,
+              "excluded_attempts": 0,
+              "label": "EFFICIENT",
+              "late_opportunity_reports": 0,
+              "mature_roots": 3,
+              "observed_any_fill_given_admission": 1.0,
+              "observed_fills": 1,
+              "pending_roots": 0,
+              "rejected_attempts": 1,
+              "roots": 3
+            }
+          ],
+          "status": "COMPLETE",
+          "window_maturity_basis": "REGISTERED_ELIGIBILITY_EXPIRY"
+        },
+        "REALIZED_EXPOSURE_TIME": {
+          "account": {
+            "active_ns": 43200000000000,
+            "calendar_ns": 72000000000000,
+            "covered_ns": 72000000000000,
+            "inactive_ns": 28800000000000,
+            "label": null,
+            "uncovered_ns": 0
+          },
+          "measure": "ACTUAL_OPEN_POSITION",
+          "reason": null,
+          "states": [
+            {
+              "active_ns": 43200000000000,
+              "calendar_ns": 72000000000000,
+              "covered_ns": 72000000000000,
+              "inactive_ns": 28800000000000,
+              "label": "EFFICIENT",
+              "uncovered_ns": 0
+            }
+          ],
+          "status": "COMPLETE",
+          "unit": "nanosecond"
+        }
+      },
+      "role": "source",
+      "tests": 185
+    },
+    {
+      "cash_boundary": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/retained-reader/direct/test_signed_cash_native_popula0/oma12-signed-cash-reader-boundary.json",
+        "sha256": "b13e7cad2f1ee34668dfd0fce8a234846de7fb4758ff6cb482e7c86c3f01cff8"
+      },
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/direct.xml",
+        "sha256": "bfbc130fdf152e841a7d568157f00b32b86c55366e89161ff52453e663633c48"
+      },
+      "log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/direct.log",
+        "sha256": "c39bebf4c8e8ee16e72c32925ee253a1f27730b315a00e0effde5e94fabe249a"
+      },
+      "mechanism_report": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/retained-reader/direct/test_original_native_account_t0/ri05-native-mechanism-report.json",
+        "sha256": "3c0d9215e7b3e8c088286b43dfc1c7e08064d615b7db4fc219d2350a63db1fbc"
+      },
+      "native_cash_identity": "b4c8847772affd1bd1630c4e242e7a4f784223deb752e6c4eddabf4abfa5713c",
+      "native_components": {
+        "COST_ATTRIBUTION": {
+          "account": {
+            "observed_components": {
+              "carry": -1.08,
+              "fee": -0.22000000000000003,
+              "gross_before_fee_carry": 12.0,
+              "net_pnl": 10.699999999999932
+            },
+            "periods": 5,
+            "reconciled_periods": 5
+          },
+          "currency": "USD",
+          "periods": [
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767240000000000000,
+              "fee": -0.10400000000000001,
+              "fee_ids": [
+                "native-fee-1"
+              ],
+              "gross_before_fee_carry": 0.0,
+              "gross_id": "native-gross-1",
+              "label": "EFFICIENT",
+              "net_pnl": -0.10400000000004184,
+              "residual": -4.182765245275277e-14,
+              "start_ns": 1767225600000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": -1.08,
+              "carry_ids": [
+                "native-carry-2"
+              ],
+              "end_ns": 1767254400000000000,
+              "fee": 0.0,
+              "fee_ids": [],
+              "gross_before_fee_carry": 4.0,
+              "gross_id": "native-gross-2",
+              "label": "EFFICIENT",
+              "net_pnl": 2.919999999999959,
+              "residual": -4.085620730620576e-14,
+              "start_ns": 1767240000000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767268800000000000,
+              "fee": 0.0,
+              "fee_ids": [],
+              "gross_before_fee_carry": 4.0,
+              "gross_id": "native-gross-3",
+              "label": "EFFICIENT",
+              "net_pnl": 4.0,
+              "residual": 0.0,
+              "start_ns": 1767254400000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767283200000000000,
+              "fee": -0.116,
+              "fee_ids": [
+                "native-fee-4"
+              ],
+              "gross_before_fee_carry": 4.0,
+              "gross_id": "native-gross-4",
+              "label": "EFFICIENT",
+              "net_pnl": 3.8840000000000146,
+              "residual": 1.4654943925052066e-14,
+              "start_ns": 1767268800000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767297600000000000,
+              "fee": 0.0,
+              "fee_ids": [],
+              "gross_before_fee_carry": 0.0,
+              "gross_id": "native-gross-5",
+              "label": "EFFICIENT",
+              "net_pnl": 0.0,
+              "residual": 0.0,
+              "start_ns": 1767283200000000000,
+              "status": "RECONCILED"
+            }
+          ],
+          "reason": null,
+          "recognition_interval": "(opening, closing]",
+          "states": [
+            {
+              "label": "EFFICIENT",
+              "observed_components": {
+                "carry": -1.08,
+                "fee": -0.22000000000000003,
+                "gross_before_fee_carry": 12.0,
+                "net_pnl": 10.699999999999932
+              },
+              "periods": 5,
+              "reconciled_periods": 5
+            }
+          ],
+          "status": "COMPLETE"
+        },
+        "PARTICIPATION": {
+          "account": {
+            "admission_rate_given_attempt": 0.5,
+            "admitted_mature_roots": 1,
+            "any_fill_mature_roots": 1,
+            "attempt_rate": 0.6666666666666666,
+            "attempted_mature_roots": 2,
+            "excluded_attempts": 0,
+            "late_opportunity_reports": 0,
+            "mature_roots": 3,
+            "observed_any_fill_given_admission": 1.0,
+            "observed_fills": 1,
+            "pending_roots": 0,
+            "rejected_attempts": 1,
+            "roots": 3
+          },
+          "attempts": [
+            {
+              "exclusion": null,
+              "id": "enter",
+              "opportunity_id": "eligible-filled"
+            },
+            {
+              "exclusion": null,
+              "id": "reject",
+              "opportunity_id": "eligible-rejected"
+            }
+          ],
+          "cohort_clock": "FIRST_PRODUCER_AVAILABILITY",
+          "denominator": "POLICY_ELIGIBLE",
+          "fill_basis": "OBSERVED_THROUGH_ACCOUNT_CLOSE",
+          "fill_links": [
+            {
+              "attempt_id": "enter",
+              "id": "native-fill-1"
+            }
+          ],
+          "outside_known_window_roots": 0,
+          "registered_roots": 3,
+          "roots": [
+            {
+              "admitted_attempts": 1,
+              "available_ns": 1767240000000000000,
+              "cohort_label": "EFFICIENT",
+              "eligible_attempts": 1,
+              "excluded_attempts": 0,
+              "expires_ns": 1767254400000000000,
+              "id": "eligible-filled",
+              "late_report": false,
+              "maturity": "MATURE_ELIGIBILITY_WINDOW",
+              "observed_fills": 1,
+              "observed_ns": 1767240000000000000,
+              "rejected_attempts": 0
+            },
+            {
+              "admitted_attempts": 0,
+              "available_ns": 1767254400000000000,
+              "cohort_label": "EFFICIENT",
+              "eligible_attempts": 1,
+              "excluded_attempts": 0,
+              "expires_ns": 1767268800000000000,
+              "id": "eligible-rejected",
+              "late_report": false,
+              "maturity": "MATURE_ELIGIBILITY_WINDOW",
+              "observed_fills": 0,
+              "observed_ns": 1767254400000000000,
+              "rejected_attempts": 1
+            },
+            {
+              "admitted_attempts": 0,
+              "available_ns": 1767268800000000000,
+              "cohort_label": "EFFICIENT",
+              "eligible_attempts": 0,
+              "excluded_attempts": 0,
+              "expires_ns": 1767283200000000000,
+              "id": "eligible-skipped",
+              "late_report": false,
+              "maturity": "MATURE_ELIGIBILITY_WINDOW",
+              "observed_fills": 0,
+              "observed_ns": 1767268800000000000,
+              "rejected_attempts": 0
+            }
+          ],
+          "states": [
+            {
+              "admission_rate_given_attempt": 0.5,
+              "admitted_mature_roots": 1,
+              "any_fill_mature_roots": 1,
+              "attempt_rate": 0.6666666666666666,
+              "attempted_mature_roots": 2,
+              "excluded_attempts": 0,
+              "label": "EFFICIENT",
+              "late_opportunity_reports": 0,
+              "mature_roots": 3,
+              "observed_any_fill_given_admission": 1.0,
+              "observed_fills": 1,
+              "pending_roots": 0,
+              "rejected_attempts": 1,
+              "roots": 3
+            }
+          ],
+          "status": "COMPLETE",
+          "window_maturity_basis": "REGISTERED_ELIGIBILITY_EXPIRY"
+        },
+        "REALIZED_EXPOSURE_TIME": {
+          "account": {
+            "active_ns": 43200000000000,
+            "calendar_ns": 72000000000000,
+            "covered_ns": 72000000000000,
+            "inactive_ns": 28800000000000,
+            "label": null,
+            "uncovered_ns": 0
+          },
+          "measure": "ACTUAL_OPEN_POSITION",
+          "reason": null,
+          "states": [
+            {
+              "active_ns": 43200000000000,
+              "calendar_ns": 72000000000000,
+              "covered_ns": 72000000000000,
+              "inactive_ns": 28800000000000,
+              "label": "EFFICIENT",
+              "uncovered_ns": 0
+            }
+          ],
+          "status": "COMPLETE",
+          "unit": "nanosecond"
+        }
+      },
+      "origin": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/direct-origins.json",
+        "sha256": "94cc11e20b65bf60e6ebaf433bcbc40aac979b40fa30ad1e981dae7352c7b859"
+      },
+      "role": "direct",
+      "tests": 185
+    },
+    {
+      "cash_boundary": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/retained-reader/rebuilt/test_signed_cash_native_popula0/oma12-signed-cash-reader-boundary.json",
+        "sha256": "b13e7cad2f1ee34668dfd0fce8a234846de7fb4758ff6cb482e7c86c3f01cff8"
+      },
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/rebuilt.xml",
+        "sha256": "0e225400acb6b42a9146e03ac48bb0aefb1a2f83c5acbc751be4e9e03fa45431"
+      },
+      "log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/rebuilt.log",
+        "sha256": "0ccaf5a1841622e1f4c9b17706a7a369a0053a354fedf29502d6643f533a569d"
+      },
+      "mechanism_report": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/retained-reader/rebuilt/test_original_native_account_t0/ri05-native-mechanism-report.json",
+        "sha256": "3c0d9215e7b3e8c088286b43dfc1c7e08064d615b7db4fc219d2350a63db1fbc"
+      },
+      "native_cash_identity": "b4c8847772affd1bd1630c4e242e7a4f784223deb752e6c4eddabf4abfa5713c",
+      "native_components": {
+        "COST_ATTRIBUTION": {
+          "account": {
+            "observed_components": {
+              "carry": -1.08,
+              "fee": -0.22000000000000003,
+              "gross_before_fee_carry": 12.0,
+              "net_pnl": 10.699999999999932
+            },
+            "periods": 5,
+            "reconciled_periods": 5
+          },
+          "currency": "USD",
+          "periods": [
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767240000000000000,
+              "fee": -0.10400000000000001,
+              "fee_ids": [
+                "native-fee-1"
+              ],
+              "gross_before_fee_carry": 0.0,
+              "gross_id": "native-gross-1",
+              "label": "EFFICIENT",
+              "net_pnl": -0.10400000000004184,
+              "residual": -4.182765245275277e-14,
+              "start_ns": 1767225600000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": -1.08,
+              "carry_ids": [
+                "native-carry-2"
+              ],
+              "end_ns": 1767254400000000000,
+              "fee": 0.0,
+              "fee_ids": [],
+              "gross_before_fee_carry": 4.0,
+              "gross_id": "native-gross-2",
+              "label": "EFFICIENT",
+              "net_pnl": 2.919999999999959,
+              "residual": -4.085620730620576e-14,
+              "start_ns": 1767240000000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767268800000000000,
+              "fee": 0.0,
+              "fee_ids": [],
+              "gross_before_fee_carry": 4.0,
+              "gross_id": "native-gross-3",
+              "label": "EFFICIENT",
+              "net_pnl": 4.0,
+              "residual": 0.0,
+              "start_ns": 1767254400000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767283200000000000,
+              "fee": -0.116,
+              "fee_ids": [
+                "native-fee-4"
+              ],
+              "gross_before_fee_carry": 4.0,
+              "gross_id": "native-gross-4",
+              "label": "EFFICIENT",
+              "net_pnl": 3.8840000000000146,
+              "residual": 1.4654943925052066e-14,
+              "start_ns": 1767268800000000000,
+              "status": "RECONCILED"
+            },
+            {
+              "carry": 0.0,
+              "carry_ids": [],
+              "end_ns": 1767297600000000000,
+              "fee": 0.0,
+              "fee_ids": [],
+              "gross_before_fee_carry": 0.0,
+              "gross_id": "native-gross-5",
+              "label": "EFFICIENT",
+              "net_pnl": 0.0,
+              "residual": 0.0,
+              "start_ns": 1767283200000000000,
+              "status": "RECONCILED"
+            }
+          ],
+          "reason": null,
+          "recognition_interval": "(opening, closing]",
+          "states": [
+            {
+              "label": "EFFICIENT",
+              "observed_components": {
+                "carry": -1.08,
+                "fee": -0.22000000000000003,
+                "gross_before_fee_carry": 12.0,
+                "net_pnl": 10.699999999999932
+              },
+              "periods": 5,
+              "reconciled_periods": 5
+            }
+          ],
+          "status": "COMPLETE"
+        },
+        "PARTICIPATION": {
+          "account": {
+            "admission_rate_given_attempt": 0.5,
+            "admitted_mature_roots": 1,
+            "any_fill_mature_roots": 1,
+            "attempt_rate": 0.6666666666666666,
+            "attempted_mature_roots": 2,
+            "excluded_attempts": 0,
+            "late_opportunity_reports": 0,
+            "mature_roots": 3,
+            "observed_any_fill_given_admission": 1.0,
+            "observed_fills": 1,
+            "pending_roots": 0,
+            "rejected_attempts": 1,
+            "roots": 3
+          },
+          "attempts": [
+            {
+              "exclusion": null,
+              "id": "enter",
+              "opportunity_id": "eligible-filled"
+            },
+            {
+              "exclusion": null,
+              "id": "reject",
+              "opportunity_id": "eligible-rejected"
+            }
+          ],
+          "cohort_clock": "FIRST_PRODUCER_AVAILABILITY",
+          "denominator": "POLICY_ELIGIBLE",
+          "fill_basis": "OBSERVED_THROUGH_ACCOUNT_CLOSE",
+          "fill_links": [
+            {
+              "attempt_id": "enter",
+              "id": "native-fill-1"
+            }
+          ],
+          "outside_known_window_roots": 0,
+          "registered_roots": 3,
+          "roots": [
+            {
+              "admitted_attempts": 1,
+              "available_ns": 1767240000000000000,
+              "cohort_label": "EFFICIENT",
+              "eligible_attempts": 1,
+              "excluded_attempts": 0,
+              "expires_ns": 1767254400000000000,
+              "id": "eligible-filled",
+              "late_report": false,
+              "maturity": "MATURE_ELIGIBILITY_WINDOW",
+              "observed_fills": 1,
+              "observed_ns": 1767240000000000000,
+              "rejected_attempts": 0
+            },
+            {
+              "admitted_attempts": 0,
+              "available_ns": 1767254400000000000,
+              "cohort_label": "EFFICIENT",
+              "eligible_attempts": 1,
+              "excluded_attempts": 0,
+              "expires_ns": 1767268800000000000,
+              "id": "eligible-rejected",
+              "late_report": false,
+              "maturity": "MATURE_ELIGIBILITY_WINDOW",
+              "observed_fills": 0,
+              "observed_ns": 1767254400000000000,
+              "rejected_attempts": 1
+            },
+            {
+              "admitted_attempts": 0,
+              "available_ns": 1767268800000000000,
+              "cohort_label": "EFFICIENT",
+              "eligible_attempts": 0,
+              "excluded_attempts": 0,
+              "expires_ns": 1767283200000000000,
+              "id": "eligible-skipped",
+              "late_report": false,
+              "maturity": "MATURE_ELIGIBILITY_WINDOW",
+              "observed_fills": 0,
+              "observed_ns": 1767268800000000000,
+              "rejected_attempts": 0
+            }
+          ],
+          "states": [
+            {
+              "admission_rate_given_attempt": 0.5,
+              "admitted_mature_roots": 1,
+              "any_fill_mature_roots": 1,
+              "attempt_rate": 0.6666666666666666,
+              "attempted_mature_roots": 2,
+              "excluded_attempts": 0,
+              "label": "EFFICIENT",
+              "late_opportunity_reports": 0,
+              "mature_roots": 3,
+              "observed_any_fill_given_admission": 1.0,
+              "observed_fills": 1,
+              "pending_roots": 0,
+              "rejected_attempts": 1,
+              "roots": 3
+            }
+          ],
+          "status": "COMPLETE",
+          "window_maturity_basis": "REGISTERED_ELIGIBILITY_EXPIRY"
+        },
+        "REALIZED_EXPOSURE_TIME": {
+          "account": {
+            "active_ns": 43200000000000,
+            "calendar_ns": 72000000000000,
+            "covered_ns": 72000000000000,
+            "inactive_ns": 28800000000000,
+            "label": null,
+            "uncovered_ns": 0
+          },
+          "measure": "ACTUAL_OPEN_POSITION",
+          "reason": null,
+          "states": [
+            {
+              "active_ns": 43200000000000,
+              "calendar_ns": 72000000000000,
+              "covered_ns": 72000000000000,
+              "inactive_ns": 28800000000000,
+              "label": "EFFICIENT",
+              "uncovered_ns": 0
+            }
+          ],
+          "status": "COMPLETE",
+          "unit": "nanosecond"
+        }
+      },
+      "origin": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/rebuilt-origins.json",
+        "sha256": "4851c56f6ad191ef10f38c5e426594806cd97cdbd122af40617ff8be22f3f411"
+      },
+      "role": "rebuilt",
+      "tests": 185
+    }
+  ],
+  "schema": "quantbt.oma.phase12.scoped-reader-and-bounded-cost.v1",
+  "scope": "Modeled close-ingress reader, cash-native boundary, shared synthetic regressions and bounded default WFO",
+  "status": "PASS_SCOPED_MODEL_NATIVE_READBACK_AUTHORITY_AND_FULL_PERFORMANCE_OPEN"
+}

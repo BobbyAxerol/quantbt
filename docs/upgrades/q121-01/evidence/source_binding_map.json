@@ -1,0 +1,468 @@
+{
+  "notes": [
+    "SOURCE_VERIFIED is not runtime qualification",
+    "native_portfolio default is Numba, options ledger is Python",
+    "Rust specialized executors are not generic-route promotion",
+    "APF facade absent; closest reuse surfaces explicit"
+  ],
+  "routes": [
+    {
+      "financial_or_policy_authority": {
+        "line": 28,
+        "path": "src/quantbt/core/vectorized.py",
+        "sha256": "739133d9d70360a6539d9c9dc184c0b570c3feed731f48dc9ffd136e5c6543da",
+        "symbol": "def _engine_units_v2("
+      },
+      "id": "target",
+      "lowering": {
+        "line": 404,
+        "path": "src/quantbt/backends/native_vectorized.py",
+        "sha256": "e1ad341ff27e984a5d7e462e1b1e0b6d19f7cb2897f2720dea63ae52287ca116",
+        "symbol": "def run_target_units("
+      },
+      "public_binding": {
+        "line": 1191,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def signal_notional("
+      },
+      "public_entry": "QuantBTEndpoint.signal_notional",
+      "scope": "Numba close-target by default; explicit target_runtime=rust selects direct-target Rust",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 199,
+        "path": "src/quantbt/core/engine.py",
+        "sha256": "a00cb0bc98eadc95e57de15fc7eccb94ab0e952e2df8ccf2edaeffe4479d9915",
+        "symbol": "def _engine_pct_equity("
+      },
+      "id": "pct_equity",
+      "lowering": {
+        "line": 3292,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def _run_pct_equity_transition_native("
+      },
+      "public_binding": {
+        "line": 1175,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def pct_equity("
+      },
+      "public_entry": "QuantBTEndpoint.pct_equity",
+      "scope": "Legacy Numba default; explicit certified Rust transition is a separate lowering",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 957,
+        "path": "rust/crates/quantbt-engine/src/session.rs",
+        "sha256": "247793a93171e7a1129d950b0cc7f77deafd0de71bb6ba10438624fa0f599ff0",
+        "symbol": "pub struct FullSession"
+      },
+      "id": "static_event",
+      "lowering": {
+        "line": 44,
+        "path": "src/quantbt/api/event_driven.py",
+        "sha256": "59fbd0e77ff70aaac429eac01550af519a430a5133ffa51883420fbb6943b6d2",
+        "symbol": "def execute_native_event_lifecycle("
+      },
+      "public_binding": {
+        "line": 1423,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def event_driven("
+      },
+      "public_entry": "QuantBTEndpoint.event_driven",
+      "scope": "Explicit Python lifecycle/Numba versus explicit Rust FullSession; auto has shape gates",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 943,
+        "path": "src/quantbt/backends/native_event.py",
+        "sha256": "1bfb34c9321d5356786a78fae20a9e4f0415bb9e4954985e9855dbd1e3e267af",
+        "symbol": "class _NativeEventReactiveSession"
+      },
+      "id": "callback",
+      "lowering": {
+        "line": 3687,
+        "path": "src/quantbt/backends/native_event.py",
+        "sha256": "1bfb34c9321d5356786a78fae20a9e4f0415bb9e4954985e9855dbd1e3e267af",
+        "symbol": "def run_strategy("
+      },
+      "public_binding": {
+        "line": 1499,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def native_event_strategy("
+      },
+      "public_entry": "QuantBTEndpoint.native_event_strategy",
+      "scope": "Python strategy remains Python; selected Python/Rust sessions own finances under declared runtime",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 2037,
+        "path": "rust/native_event/src/reactive_numeric.rs",
+        "sha256": "6bd4f51b9ee7dc64e249accd2b7532163b0bc35521ff343e05b4bdb572d30a5a",
+        "symbol": "struct ReactiveNumericRunnerCore"
+      },
+      "id": "reactive_numeric",
+      "lowering": {
+        "line": 2211,
+        "path": "src/quantbt/backends/native_event.py",
+        "sha256": "1bfb34c9321d5356786a78fae20a9e4f0415bb9e4954985e9855dbd1e3e267af",
+        "symbol": "def _run_reactive_numeric_coruntime("
+      },
+      "public_binding": {
+        "line": 1499,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def native_event_strategy("
+      },
+      "public_entry": "QuantBTEndpoint.native_event_strategy",
+      "scope": "Opt-in numeric every-bar/sparse/block shapes; not arbitrary Python conversion",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 156,
+        "path": "src/quantbt/core/intrabar_kernel.py",
+        "sha256": "d406d8be0441d663ae71b7cd46dd190b6198df7f9a596f9165feb075af565695",
+        "symbol": "def run_intrabar_kernel("
+      },
+      "id": "intrabar",
+      "lowering": {
+        "line": 2822,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def _run_intrabar_bracket_fast("
+      },
+      "public_binding": {
+        "line": 1248,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def intrabar_bracket("
+      },
+      "public_entry": "QuantBTEndpoint.intrabar_bracket",
+      "scope": "Specialized reference/Numba bracket/session contracts retained",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 471,
+        "path": "rust/crates/quantbt-execution/src/intrabar.rs",
+        "sha256": "20627717aeff7d8b4b8c420e218c0b248cf708bcefc0769ef129463ae36bc8cd",
+        "symbol": "pub fn execute(&self)"
+      },
+      "id": "intrabar_rust",
+      "lowering": {
+        "line": 436,
+        "path": "src/quantbt/backends/native_intrabar_rust.py",
+        "sha256": "ab7897f62993a52a22fb5e119939248d5e64e4473d698178d9211414f6a016d0",
+        "symbol": "def run_rust_intrabar_kernel("
+      },
+      "public_binding": {
+        "line": 1288,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def intrabar_bracket_rust("
+      },
+      "public_entry": "QuantBTEndpoint.intrabar_bracket_rust",
+      "scope": "Specialized single-symbol Rust; not FullSession order replay",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 290,
+        "path": "rust/crates/quantbt-engine/src/account/linear_v1.rs",
+        "sha256": "e38f2d416dbc3d6f32d985da81084302a9cf032742c5f65a4781b2cc9fb8f843",
+        "symbol": "pub struct LinearGrossCrossAccountV1"
+      },
+      "id": "fill_replay",
+      "lowering": {
+        "line": 232,
+        "path": "src/quantbt/core/fill_replay_v2.py",
+        "sha256": "37f9ee84bdf45f334390bd7182cc5aaff2715d3a0ba1347ff58d23fc2d90bd1b",
+        "symbol": "def run_fill_replay_v2_native("
+      },
+      "public_binding": {
+        "line": 1341,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def fill_replay("
+      },
+      "public_entry": "QuantBTEndpoint.fill_replay",
+      "scope": "Recorded facts; Numba default or explicit Rust V2; not matcher certification",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 695,
+        "path": "src/quantbt/core/engine.py",
+        "sha256": "a00cb0bc98eadc95e57de15fc7eccb94ab0e952e2df8ccf2edaeffe4479d9915",
+        "symbol": "def _engine_portfolio("
+      },
+      "id": "portfolio",
+      "lowering": {
+        "line": 74,
+        "path": "src/quantbt/backends/native_portfolio.py",
+        "sha256": "faad4a7aca2590b1719ec59e09c10874afc6add90056f8c8b61f341c98c11c0d",
+        "symbol": "def run_signals("
+      },
+      "public_binding": {
+        "line": 1916,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def portfolio("
+      },
+      "public_entry": "QuantBTEndpoint.portfolio",
+      "scope": "Current generic native_portfolio executes Numba gross-cross/netting; lower-level Rust targets are distinct",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 695,
+        "path": "src/quantbt/core/engine.py",
+        "sha256": "a00cb0bc98eadc95e57de15fc7eccb94ab0e952e2df8ccf2edaeffe4479d9915",
+        "symbol": "def _engine_portfolio("
+      },
+      "id": "legacy_portfolio",
+      "lowering": {
+        "line": 48,
+        "path": "src/quantbt/portfolio.py",
+        "sha256": "42e62ed7736ccf439bb1edc891d03d8aa0ba65b2b4551d9c63d0635b9ef56a38",
+        "symbol": "class MultiSymbolPortfolio"
+      },
+      "public_binding": {
+        "line": 1916,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def portfolio("
+      },
+      "public_entry": "QuantBTEndpoint.portfolio",
+      "scope": "Legacy preparation shares a numeric kernel, not identical sizing/report contracts",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 134,
+        "path": "src/quantbt/core/event.py",
+        "sha256": "3e80f260ea4eaeef91794b605bfdeab9dfa0e861bb7c5b08a5299729e43b47b7",
+        "symbol": "def _engine_event_v1("
+      },
+      "id": "basket",
+      "lowering": {
+        "line": 6808,
+        "path": "src/quantbt/backends/native_event.py",
+        "sha256": "1bfb34c9321d5356786a78fae20a9e4f0415bb9e4954985e9855dbd1e3e267af",
+        "symbol": "def run_basket("
+      },
+      "public_binding": {
+        "line": 1672,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def basket("
+      },
+      "public_entry": "QuantBTEndpoint.basket",
+      "scope": "Frozen generated orders use compatibility run_orders; policy metadata is not venue atomicity",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 28,
+        "path": "src/quantbt/core/vectorized.py",
+        "sha256": "739133d9d70360a6539d9c9dc184c0b570c3feed731f48dc9ffd136e5c6543da",
+        "symbol": "def _engine_units_v2("
+      },
+      "id": "arbitrage",
+      "lowering": {
+        "line": 1247,
+        "path": "src/quantbt/backends/native_vectorized.py",
+        "sha256": "e1ad341ff27e984a5d7e462e1b1e0b6d19f7cb2897f2720dea63ae52287ca116",
+        "symbol": "def run_package_arbitrage("
+      },
+      "public_binding": {
+        "line": 1683,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def arbitrage("
+      },
+      "public_entry": "QuantBTEndpoint.arbitrage",
+      "scope": "Basis/stat-arb/calendar/funding/spot-perp/index variants use existing linear targets; new currency graph absent",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 1390,
+        "path": "rust/crates/quantbt-execution/src/lib.rs",
+        "sha256": "91cf49fa8337df14f811a83ef0052d30903e838c3132c6a3d758e7eed910e92f",
+        "symbol": "fn execute_package_market_v2("
+      },
+      "id": "bounded_package",
+      "lowering": {
+        "line": 209,
+        "path": "src/quantbt/preparation/native_package_requests.py",
+        "sha256": "73ce4781fa601bb159a322cd5f2301205ffb2a2e4622a30bfd5366647c08ede3",
+        "symbol": "def prepare_package_market_v2_request("
+      },
+      "public_binding": {
+        "line": 454,
+        "path": "src/quantbt/backends/native_portfolio_package.py",
+        "sha256": "212a43c9627773e175f14a5428c94667302f49cae097365cac109266cf91391a",
+        "symbol": "def run_bounded_package_market("
+      },
+      "public_entry": "quantbt.backends.native_portfolio_package.run_bounded_package_market",
+      "scope": "Exported bounded helper uses FullSession commitment; NOT reached by generic arbitrage facade",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 37,
+        "path": "src/quantbt/options/ledger.py",
+        "sha256": "fbb81b2afb5edd7b6df3d2e574577e208ffafde0a71361400a3b4036843cfc82",
+        "symbol": "class OptionLedger"
+      },
+      "id": "options",
+      "lowering": {
+        "line": 177,
+        "path": "src/quantbt/backends/native_option.py",
+        "sha256": "3af3bc8b02601755eea10b39375e77ce86f27f16512cae65aa8576b0003ef406",
+        "symbol": "def run("
+      },
+      "public_binding": {
+        "line": 1517,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def options("
+      },
+      "public_entry": "QuantBTEndpoint.options",
+      "scope": "Current option finance authority is Python preview/commit ledger; unified option/perp book is a target",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 5007,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "class _WalkForwardEndpointScorer"
+      },
+      "id": "wfo",
+      "lowering": {
+        "line": 1013,
+        "path": "src/quantbt/walkforward.py",
+        "sha256": "3f5583b7fff0c97b0e221cf69e3227de338a50341e770ff625dd5904148d0cfc",
+        "symbol": "class WalkForwardEngine"
+      },
+      "public_binding": {
+        "line": 1943,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def walk_forward("
+      },
+      "public_entry": "QuantBTEndpoint.walk_forward",
+      "scope": "Mode1..5 retain original schedule/cutoffs; actual evaluation routes own finance",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 10,
+        "path": "src/quantbt/optimization/study_schedule.py",
+        "sha256": "7d22465737cd5931381967b245ae435da175ccb4f27e5232bf89248eca7f6ff2",
+        "symbol": "def run_ordered_study("
+      },
+      "id": "prepared_wfo",
+      "lowering": {
+        "line": 68,
+        "path": "src/quantbt/backends/native_wfo_public.py",
+        "sha256": "219169dcf385586cb605d67fae877f48768429e4896e31ea8e1d8bd3a6ad7cec",
+        "symbol": "class NativePreparedPublicWfoScorerV1"
+      },
+      "public_binding": {
+        "line": 1943,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def walk_forward("
+      },
+      "public_entry": "QuantBTEndpoint.walk_forward",
+      "scope": "Prepared reuse is route/contract-gated and preserves sequential versus batch semantics",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 11,
+        "path": "src/quantbt/diagnostics/report.py",
+        "sha256": "22e65fbc59989c776db7a929bb2acab3f1500c39db1793e3b0ae28738b307bd4",
+        "symbol": "AUTHORITY"
+      },
+      "id": "diagnostics",
+      "lowering": {
+        "line": 21,
+        "path": "src/quantbt/diagnostics/assessment.py",
+        "sha256": "cc5d0816e6935307cf67532a9c66b4588e2624333d4d028b5f65a2769682fa1c",
+        "symbol": "class AlphaDiagnostics"
+      },
+      "public_binding": {
+        "line": 21,
+        "path": "src/quantbt/diagnostics/assessment.py",
+        "sha256": "cc5d0816e6935307cf67532a9c66b4588e2624333d4d028b5f65a2769682fa1c",
+        "symbol": "class AlphaDiagnostics"
+      },
+      "public_entry": "AlphaDiagnostics",
+      "scope": "Existing pre-search geometry/archive/decision reports; not APF contribution analytics",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 146,
+        "path": "src/quantbt/mode5/continuous_runtime.py",
+        "sha256": "d652fd3d71bf84dff49317aa717de8119f87dfb0198cf3520912a03bed058a3c",
+        "symbol": "class PublicContinuousMode5Runtime"
+      },
+      "id": "mode5",
+      "lowering": {
+        "line": 23,
+        "path": "src/quantbt/mode5/runtime.py",
+        "sha256": "a34e76d21fb1c1c128a813be49fb7d9def6e9d3e54e2ab1c928e36f1ef6449eb",
+        "symbol": "class PublicMode5Runtime"
+      },
+      "public_binding": {
+        "line": 1943,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "def walk_forward("
+      },
+      "public_entry": "QuantBTEndpoint.walk_forward",
+      "scope": "Opt-in sealed full-development calibration; do not relabel independent OOS",
+      "status": "SOURCE_VERIFIED_EXISTING_NOT_RUNTIME_CERTIFIED"
+    },
+    {
+      "financial_or_policy_authority": {
+        "line": 28,
+        "path": "src/quantbt/metrics/reporting/public.py",
+        "sha256": "7b3ce205fb9e04a87749ca866f15705f040ed8e40cdae3cfd6465d978fadece3",
+        "symbol": "def build_completed_report("
+      },
+      "id": "apf",
+      "lowering": {
+        "line": 21,
+        "path": "src/quantbt/diagnostics/assessment.py",
+        "sha256": "cc5d0816e6935307cf67532a9c66b4588e2624333d4d028b5f65a2769682fa1c",
+        "symbol": "class AlphaDiagnostics"
+      },
+      "public_binding": {
+        "line": 802,
+        "path": "src/quantbt/endpoint.py",
+        "sha256": "71d8fa32c5080e1bcf6199a402d57e525f517ad8d87551750c657680e10ed052",
+        "symbol": "class QuantBTEndpoint"
+      },
+      "public_entry": "NOT_IMPLEMENTED_AT_B1",
+      "scope": "Closest reuse surfaces inspected; proposed APF API not fabricated",
+      "status": "NEW_SERVICE_REQUIRED"
+    }
+  ],
+  "schema": "quantbt.source_binding_map.v1",
+  "source_commit": "9cb5288db577c97c2a8c00eb4458143f221d0d38"
+}

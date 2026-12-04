@@ -1,0 +1,33 @@
+{
+  "schema": "quantbt.q121164.cold_readback.v1",
+  "status": "SOURCE_ONLY_NOT_FINANCIAL_ADMISSION",
+  "previous_receipts": [
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-01/collection.json",
+      "sha256": "86f2eb2fcf531a6308e1e5d65f42b2543298f1bada38daa9d2c86c906c3a0d5f"
+    },
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-02/collection.json",
+      "sha256": "a4b839beaf6940ad1053c11b6656fb84dba71d83c3ffe21e95395681981a0652"
+    },
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-03/collection.json",
+      "sha256": "212577ead4b6648954bb4234611caadd88eb12e4502a4b86ef1ea3a4debc0dd1"
+    },
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-04/collection.json",
+      "sha256": "7bb846054d1767a1114366b2c4f328ac498ae72462049f4e5b19b19cf53927ec"
+    },
+    {
+      "path": ".maturin/q121-16-4/attempt-001/collection-05/collection.json",
+      "sha256": "dbbd584ebabf7b01c97c36280beb3de0345b966e1f2674119b1636298aeb5911"
+    }
+  ],
+  "network_requests": 0,
+  "financial_executions": 0,
+  "optimizer_attempts": 0,
+  "maximum_seconds": 120,
+  "maximum_rss_bytes": 2147483648,
+  "retained_lane_bytes": 67108864,
+  "minimum_disk_reserve_bytes": 5368709120
+}

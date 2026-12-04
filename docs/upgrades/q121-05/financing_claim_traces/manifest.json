@@ -1,0 +1,37 @@
+{
+  "actual_short3_requested10": {
+    "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+    "nav": 1000.3,
+    "path": "actual_short3_requested10.json",
+    "sha256": "e3a94176c3a243b6b417871bd06e1e2862c91d0b7fffb494449d43beb706b1cc",
+    "visited": 2
+  },
+  "debt120_capitalize_False": {
+    "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+    "nav": 38.0,
+    "path": "debt120_capitalize_False.json",
+    "sha256": "13ae63c4f042bd14016821f83d9f49e9f8e25489821576612aa59ef16d51f581",
+    "visited": 121
+  },
+  "debt120_capitalize_True": {
+    "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+    "nav": 37.25707513,
+    "path": "debt120_capitalize_True.json",
+    "sha256": "2a86d0ece248a41307fe573e9a2e949d9134679fc5842f6990a4e6ff3457f644",
+    "visited": 121
+  },
+  "partial_transfer_retained_fee": {
+    "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+    "nav": 98.0,
+    "path": "partial_transfer_retained_fee.json",
+    "sha256": "4fc228d668e137245e6c6f8195b974efb1ad7a7b42a8038428d78e3bf6cef8ca",
+    "visited": 3
+  },
+  "pending_redemption_not_spendable": {
+    "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+    "nav": 1510.0,
+    "path": "pending_redemption_not_spendable.json",
+    "sha256": "616450a614332dfbf5ca473587226646fd1d4ca7ae66c282260e41cdc4895ccb",
+    "visited": 4
+  }
+}

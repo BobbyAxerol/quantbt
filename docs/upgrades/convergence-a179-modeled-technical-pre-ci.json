@@ -1,0 +1,450 @@
+{
+  "schema": "quantbt.convergence.a179-modeled-technical-pre-ci.v1",
+  "status": "PASS_SCOPED_LOCAL_TECHNICAL_CONTROLS",
+  "scope_decision": {
+    "date_utc": "2026-12-02",
+    "authority": "Bobby, repository maintainer",
+    "source": "Current conversation",
+    "effect": "Decide the modeled technical pre-CI scope from actual test results. Prior requests for Original archive and historical first-shadow materials are discovery or deferred research inputs.",
+    "custody_or_original_certification_granted": false,
+    "hosted_ci_granted": false,
+    "release_granted": false
+  },
+  "source": {
+    "checkout": "2bd9689eddfd69f477e7f5625a1f5f3b88018a30",
+    "checkout_tree": "c5bbc3c18fe2b6334f451f6159dbf73e5f7aa0dc",
+    "runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+    "runtime_tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+  },
+  "artifact": {
+    "core_sha256_each_role": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+    "sdist_sha256": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7",
+    "native": {
+      "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+      "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    }
+  },
+  "untouched_handoffs": {
+    "Q121": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+    "RI": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+    "OMA": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e"
+  },
+  "ri": {
+    "technical_scope": "SCOPED_SYNTHETIC_A01_A04_A06_AND_PRIOR_ADMITTED_LOCAL_CONTROLS",
+    "findings": {
+      "A01": {
+        "current_status": "PASS_SCOPED",
+        "current_route": "Public prepared V2 next-close orders on synthetic hourly bars",
+        "oracle": "Two prepared fee alias arms agree. Fill 20 at 100, notional 2,000, fee 0.8, NAV 9,999.2.",
+        "historical_status": "NEEDS_REPRO"
+      },
+      "A04": {
+        "current_status": "PASS_SCOPED",
+        "test": "tests/orders_q12108/test_public_recorded_reports.py::test_cancel_overtakes_details_terminal_correction_and_future_prefix_are_causal",
+        "oracle": "Cancel overtakes details. At 27 base balance still zero; correction count 1; changing the late correction leaves prefix through 30 identical. Terminal quote 98,200 vs 98,400 integer units.",
+        "historical_status": "NEEDS_REPRO"
+      },
+      "A06": {
+        "current_status": "PASS_SCOPED",
+        "current_route": "Public Rust intrabar direct and prepared",
+        "oracle": "Same 1h request and cash path, 250 notional, 2.5 funding, NAV 997.5 and distinct 30m preparation signatures.",
+        "historical_status": "NEEDS_REPRO"
+      },
+      "Regime Lab": {
+        "current_status": "OUTSIDE_MODELED_TECHNICAL_CLAIM",
+        "historical_status": "ORIGINAL_LAB_ARCHIVE_UNAVAILABLE"
+      }
+    },
+    "original_payloads_read": 0,
+    "originals_admitted": 0,
+    "ri_f_looks": 0,
+    "ri10_production": "PLAN_ONLY",
+    "step58_original_signoffs_retained": 29,
+    "original_scope_excluded_from_gate_e_package": true
+  },
+  "q121": {
+    "r04": "Historical first-shadow stays UNKNOWN. Carry actual reductions, calendar controls, A105 cold and A166 installed transport. No full shadow/work claim.",
+    "r05": "INCONCLUSIVE_BENCHMARK",
+    "r06_r07": "Named component scopes only; no full live audit/render parity or whole resource plateau.",
+    "acceptance": "Named conformance, corrections, cash/FX and rollback in A178, within tested modeled profiles."
+  },
+  "oma": {
+    "technical_review": "A172 modeled scope with A178 technical-input join, A161/A162C fixed facts and sealed feedback/rollback.",
+    "excluded": [
+      "C1.1",
+      "full BAR1M",
+      "venue/external authority claims"
+    ],
+    "bar1m_default": "OFF"
+  },
+  "roles": {
+    "direct": {
+      "installed_record": {
+        "core_members": 843,
+        "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+        "files": 863,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 852,
+            "sha256": "4f7508bce2f9dfd7de2ea011aa36b263c411d562846078b6b537a85ff1a23e96"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+          }
+        }
+      },
+      "a01_a06_controls": {
+        "path": ".maturin/convergence-acceptance/attempt-179/direct-controls.json",
+        "bytes": 4582,
+        "sha256": "4f0d4da31082293b8e7e93a7484f2c07212bbd7c47522088899b78ef723767cb"
+      },
+      "a04_junit": {
+        "path": ".maturin/convergence-acceptance/attempt-179/direct.xml",
+        "bytes": 413,
+        "sha256": "2c1c70945bdc4386018c1586cf4cba42306397a0f4e90b0c1d1f71b05632149a"
+      },
+      "import_origins": {
+        "path": ".maturin/convergence-acceptance/attempt-179/direct-origins.json",
+        "bytes": 746,
+        "sha256": "9d544bc1b65854d136630222a510e745463be165d3346c4a951edf72cd3814d7"
+      },
+      "cleanup": {
+        "freed_role_allocated_bytes": 43675648,
+        "named_inventory": [
+          "cache",
+          "mpl",
+          "numba",
+          "site",
+          "tmp",
+          "uv"
+        ],
+        "observed_freed_bytes": 43675648,
+        "observed_freed_inodes": 914,
+        "retained_files_rehashed": 17,
+        "reviewed_processes": 187,
+        "status": "PASS_CUSTODY"
+      }
+    },
+    "rebuilt": {
+      "installed_record": {
+        "core_members": 843,
+        "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+        "files": 863,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 852,
+            "sha256": "b42772bc8f61a92a01ad6616fe0c02a6a0adbb44be4ff4f0b04fa028546d9b4a"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+          }
+        }
+      },
+      "a01_a06_controls": {
+        "path": ".maturin/convergence-acceptance/attempt-179/rebuilt-controls.json",
+        "bytes": 4582,
+        "sha256": "4f0d4da31082293b8e7e93a7484f2c07212bbd7c47522088899b78ef723767cb"
+      },
+      "a04_junit": {
+        "path": ".maturin/convergence-acceptance/attempt-179/rebuilt.xml",
+        "bytes": 413,
+        "sha256": "9a4098696ab5a6169c57a31e14d14604a976fff60bdac3f7e0fc1a8455432a8f"
+      },
+      "import_origins": {
+        "path": ".maturin/convergence-acceptance/attempt-179/rebuilt-origins.json",
+        "bytes": 750,
+        "sha256": "2d005eda0434ac2d8c549d1ed9aca30e08df7552bfba27a24f6fec2b0a1eda64"
+      },
+      "cleanup": {
+        "freed_role_allocated_bytes": 43675648,
+        "named_inventory": [
+          "cache",
+          "mpl",
+          "numba",
+          "site",
+          "tmp",
+          "uv"
+        ],
+        "observed_freed_bytes": 43675648,
+        "observed_freed_inodes": 914,
+        "retained_files_rehashed": 29,
+        "reviewed_processes": 187,
+        "status": "PASS_CUSTODY"
+      }
+    }
+  },
+  "evidence": {
+    "A178": {
+      "path": "docs/upgrades/convergence-a178-b6-local-proof-successor.json",
+      "bytes": 31989,
+      "sha256": "eba0061310c07de559e2e7c8f36fceb9db893983faf7853a10436ee7b68e89d6"
+    },
+    "INT-02 inventory": {
+      "path": "docs/upgrades/ri/convergence-int02-source-intake.json",
+      "bytes": 10102,
+      "sha256": "1b2bed6563625a2f10859ba4b5e4537fac1229b45ab71b4b25f685f3c2474902"
+    },
+    "R04 measured reductions": {
+      "path": "docs/upgrades/q121-16/FINAL_WORK_AND_OWNER_RECONCILIATION.md",
+      "bytes": 5084,
+      "sha256": "be33806f92195cb730f0d044af05e5a9b8d3c7538e255e6c3e9dfa2b198b8390"
+    },
+    "R04 shadow writer failure": {
+      "path": "docs/upgrades/q121-16/REACTIVE_MATURE_METRIC_CLOSEOUT.md",
+      "bytes": 2034,
+      "sha256": "dfbbe94db2733a77fd66837a9980c405367e2dc4b96d26f502bc78b777c43614"
+    },
+    "R04 cold provenance": {
+      "path": "docs/upgrades/q121-16/convergence-current-r04-report-provenance-receipt.json",
+      "bytes": 4598,
+      "sha256": "b59de6461045a8d7de850c708069f19788799fa01bb84d33e3a8967a6640bd40"
+    },
+    "A166": {
+      "path": "docs/upgrades/q121-16/convergence-a166-issues-examples-a151.json",
+      "bytes": 18813,
+      "sha256": "aaab74df8eefddf77b4d3155eb4bcc8aa63dc3461f9745afabe5342fbf3f695f"
+    },
+    "A172": {
+      "path": "docs/upgrades/convergence-a172-pre-ci-dossier.json",
+      "bytes": 16008,
+      "sha256": "33e593c5621dd484b8092f246cbbac22b8d151d242715b859e441f8126b0c9ad"
+    },
+    "A178 R07 source": {
+      "path": "docs/upgrades/q121-16/convergence-r07-resource-dispositions.json",
+      "bytes": 17899,
+      "sha256": "663308509863caec316962e471bdab568cfe732d9effb6e6a4a0d73ef224931b"
+    }
+  },
+  "historical_controls": [
+    {
+      "finding": "A01",
+      "predecessor_role": "direct",
+      "raw": {
+        "path": ".maturin/convergence-acceptance/attempt-019/ri-a01-direct-first.json",
+        "bytes": 3898,
+        "sha256": "8b9c84df16b6211a5683736275f45133b5ed27649b093942285969e3e835c9f1"
+      }
+    },
+    {
+      "finding": "A06",
+      "predecessor_role": "direct",
+      "raw": {
+        "path": ".maturin/convergence-acceptance/attempt-019/ri-a06-direct-first.json",
+        "bytes": 3257,
+        "sha256": "2a93a522ab0e36d901765f2b9cc522dbb7f451064b740ce302f6d457f829d32a"
+      }
+    }
+  ],
+  "raw_evidence": [
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/ADMISSION.md",
+      "bytes": 1499,
+      "sha256": "4bee4fe95cdf7353f4b89e81aa6910236862213cbf85e66f793d9fc90ef7bb43"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/current_controls.py",
+      "bytes": 6786,
+      "sha256": "47f725d98034ae0367aeb2df957a7b21486f3abfbfb3a68f9ae0f2bfdfa20482"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct-cleanup.json",
+      "bytes": 300,
+      "sha256": "0d4f210258d388c0370b3eaddbbce042db2ca1952f8aa687f23ffaa166ff951e"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct-controls.json",
+      "bytes": 4582,
+      "sha256": "4f0d4da31082293b8e7e93a7484f2c07212bbd7c47522088899b78ef723767cb"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct-install.process.json",
+      "bytes": 1175,
+      "sha256": "98c1171f0eb0c69cd016256cfe73a9246a16f2c2743e452ae87ab313616692c4"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct-install.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct-install.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct-install.time",
+      "bytes": 1400,
+      "sha256": "5362e91269a340b2255b7bb81acc8cf642c53b17fd9b9f9b140b2c1ba395a637"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct-origins.json",
+      "bytes": 746,
+      "sha256": "9d544bc1b65854d136630222a510e745463be165d3346c4a951edf72cd3814d7"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct.process.json",
+      "bytes": 874,
+      "sha256": "0c342811e41caa227c4872879f09d629124fee2fc0267eefb07ac492694f9361"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct.stderr",
+      "bytes": 618,
+      "sha256": "994251d59eb79759d5328780da2d6384d599006cfcfd79b3ea0c5797d5797c08"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct.stdout",
+      "bytes": 98,
+      "sha256": "866432d567eb30f716ad0380ad29e9453b6fd80645780de4fbe94565dc3eab20"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct.time",
+      "bytes": 1172,
+      "sha256": "4511ae3ca566d191a883e3764eb32e5144080bc182868e607080ba1a60177edf"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/direct.xml",
+      "bytes": 413,
+      "sha256": "2c1c70945bdc4386018c1586cf4cba42306397a0f4e90b0c1d1f71b05632149a"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/entry.json",
+      "bytes": 8065,
+      "sha256": "a4f44f096e032d6d92d7f98c38e96629657ff7298c050b5fe9456ce5f7f5b20c"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/execution.json",
+      "bytes": 3387,
+      "sha256": "6ee03ddc21fb0b8f5da650eeb406b7b8406959267ad940c3556cf7d95e21a5f8"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt-cleanup.json",
+      "bytes": 300,
+      "sha256": "0c4eeedf1dab930c91e09064af7a5bc86bc5f67936cd010bef3c6005df9e1e4d"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt-controls.json",
+      "bytes": 4582,
+      "sha256": "4f0d4da31082293b8e7e93a7484f2c07212bbd7c47522088899b78ef723767cb"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt-install.process.json",
+      "bytes": 1184,
+      "sha256": "9f2079545b8dae99d4dd908f554a75b980ccb2b6f5b15ccc7aac2292efe66225"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt-install.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt-install.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt-install.time",
+      "bytes": 1412,
+      "sha256": "d6541c524aac9cd0c42a5a7b3b8234b845f14855c11ef403445493dca811d9b6"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt-origins.json",
+      "bytes": 750,
+      "sha256": "2d005eda0434ac2d8c549d1ed9aca30e08df7552bfba27a24f6fec2b0a1eda64"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt.process.json",
+      "bytes": 878,
+      "sha256": "2bd6435b2586f12b9471179b06ed4334ffa74ac95afb351102620108f1e27930"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt.stderr",
+      "bytes": 618,
+      "sha256": "994251d59eb79759d5328780da2d6384d599006cfcfd79b3ea0c5797d5797c08"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt.stdout",
+      "bytes": 98,
+      "sha256": "b336bfbb42d8a55315e2f7350d4a6528e0fd95453f81c1e21f96f9ae7c5d2932"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt.time",
+      "bytes": 1171,
+      "sha256": "e9b86c3fe0eec8e8e47c2c8b325712e6670200bcba6f1d5060afe17ffc689f9a"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/rebuilt.xml",
+      "bytes": 413,
+      "sha256": "9a4098696ab5a6169c57a31e14d14604a976fff60bdac3f7e0fc1a8455432a8f"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/run.py",
+      "bytes": 15359,
+      "sha256": "b184d50a618f1fde6ce534fc4865dfcead0871cca52b0a788be406a358b366c5"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/selectors.json",
+      "bytes": 178,
+      "sha256": "7f4fc33579af2101c9f5da61e3043aa92e2c6c950e4ca681d6429acc21a21688"
+    },
+    {
+      "path": ".maturin/convergence-acceptance/attempt-179/worker.py",
+      "bytes": 2518,
+      "sha256": "d94ac64d3426ec941f45a0466d6fcbadac605f1f81656753c8b226b364d531ec"
+    }
+  ],
+  "resources": {
+    "limits": {
+      "free_bytes": 5368709120,
+      "free_inodes": 10000,
+      "pytest_role_seconds": 65,
+      "retained_bytes": 1048576,
+      "role_seconds": 90,
+      "rss_kib": 524288,
+      "scratch_bytes": 134217728,
+      "seconds": 180
+    },
+    "entry_capacity": {
+      "free": 5861232640,
+      "inodes": 5477331
+    },
+    "serialized_workers": 1,
+    "wall_seconds": 12.53,
+    "peak_rss_kib": 211504,
+    "peak_scratch_bytes": 85610496,
+    "retained_file_allocated_bytes": 139264
+  },
+  "cleanup": {
+    "status": "PASS_CUSTODY",
+    "scratch_roots_remaining": 0,
+    "sealed_input_rehash_count": 22,
+    "observed_recovered_bytes": 87351296,
+    "observed_recovered_inodes": 1828
+  },
+  "gate_e": {
+    "state": "READY_TO_REQUEST_APPROVAL_AFTER_FINAL_COMMIT",
+    "workflow_paths": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/native.yml"
+    ],
+    "matrix": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "authorization": "PENDING_SEPARATE_EXACT_SHA_TREE_APPROVAL",
+    "hosted_ci_runs": 0
+  },
+  "new_builds": 0,
+  "new_optimizer_runs": 0,
+  "new_external_reads": 0
+}

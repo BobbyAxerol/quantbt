@@ -15,9 +15,171 @@ while a governed Rust/PyO3 companion accelerates certified event workloads.
 Completed research/audit runs use the shared result/report surface. Explicit
 score/compact profiles retain only their documented outputs, not full audit data.
 
+This branch prepares **core 1.2.1 / native 0.4.4**, not a publication receipt.
+Current source adds explicit V4/V5 causal execution, strategy-owned partial
+TP/SL, adaptive safety/amendments and portfolio targets with limits on the same
+Python or qualified Rust account. Native capability descriptors and exact
+artifact identities are required; version alone is insufficient. See the
+[actual Rust source report](docs/upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md)
+and [current acceptance](docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+for installed status, migration and modeled-execution boundaries.
+The explicit Python V4 static DCA cycle can retire pending safety orders when
+an exit makes the position flat. Select `cancel_pending_on_exit_v1` with declared
+reference prices and quantities; legacy defaults retain their documented risks.
+See [execution/migration](docs/conditional_execution.md) and the
+[general portfolio upgrade](docs/portfolio_execution_upgrade.md).
+The Q121 candidate adds typed native-currency ledger/debt/carry/product/order/
+liquidity/package contracts and read-only APF evidence analysis. Capability,
+data fidelity and accounting scope are explicit: modeled execution is not a
+venue-calibrated exchange simulator. See the
+[Q121 qualification scope](docs/upgrades/q121-16/registration.md) and
+[public contract boundaries](docs/upgrades/q121-15/qualification_boundaries.md).
+
 ```python
 from quantbt import QuantBTEndpoint
 ```
+
+For OHLCV TP/SL/limit experiments, read
+[conditional execution and portfolio assumptions](docs/conditional_execution.md).
+Legacy V2 and archived V3 results can reuse pre-entry extrema. V4 requires
+verified opening timestamps and an explicit modeled OHLC or OLHC path.
+Portfolio targets do not execute conditional orders, and default legacy static
+DCA exits do not automatically cancel pending safety orders. The candidate exposes warnings,
+input refusals and report assumptions; no version upgrade silently changes the
+selected model. These are local candidate changes, not a release receipt.
+
+### APF Evidence And Returns (Unreleased Q121 Candidate)
+
+`QuantBTDiagnostics` / `APF` provide opt-in, read-only qualification of retained
+account evidence from folders, frames or a caller-provided resolver. The same
+service supplies exact flow-adjusted simple/log returns, unit NAV, investment
+drawdown, separate physical-funds views, provenance and unavailable reasons.
+It does not rerun a strategy, alter scores/capital, assume stablecoin pegs or
+turn full-sample calibration into OOS evidence. Missing flows or valuation
+boundaries block exact TWR rather than being guessed.
+
+See the [APF contracts and limits](docs/upgrades/q121-13/apf_contracts.md),
+[folder/frame example](docs/upgrades/q121-13/folder_and_frames_examples.py) and
+[migration guide](docs/upgrades/q121-13/legacy_archive_migration.md).
+The Q121-14 candidate adds an explicit `analysis_recipe` to the same service:
+signed dependence and tail/activity panels, available-prefix factor/covariance
+fits, common-capital P0/Pcash/Pnew controls, paired-block uncertainty and
+separate execution discrepancies. The frozen research grid is not an automatic
+allocator. Cash dilution, duplicate lineages and return-screen versus actual
+shared-account replay remain visible.
+
+See the [research contracts](docs/upgrades/q121-14/research_contract.md),
+[runnable synthetic example](docs/upgrades/q121-14/public_example.py) and
+[qualification status](docs/upgrades/q121-14/phase-report.md). `APFRecipe` and
+`APFMandate` are available from `quantbt.diagnostics.apf`. Capturing an explicitly
+requested native replay is separate from the read-only analyzer; normalization
+never triggers execution. Shared rendering/performance has a scoped Q121-15
+disposition; installed release certification belongs to Q121-16. These additions do not
+claim that the currently published package already contains them.
+
+The candidate also offers an explicit [joint-account path comparison](docs/diagnostics/APF_JOINT_REPLAY.md)
+through `compare_joint_replays`: exact named account paths, common-capital and
+numeraire checks, paired uncertainty, JSON/Markdown and canonical view-data.
+Supplied provenance is not native execution certification; the analyzer never
+adds standalone curves or launches a financial replay.
+
+Optional [shared-account attribution](docs/diagnostics/APF_ACCOUNT_ATTRIBUTION.md)
+binds explicit net sleeve/capital assignments and native fee/resource facts to
+the same account window. Signed unallocated residual stays visible; fees are
+not charged twice, and netting/collateral benefits are not inferred. This is
+read-only supplied-provenance reconciliation, not automatic allocation.
+
+An optional [research registration](docs/diagnostics/APF_RESEARCH_REGISTRATION.md)
+labels post-outcome recipe/mandate/baseline revisions explicitly as exploratory.
+`APFResearchRegistration` and CLI `--research-registration` use caller-declared
+audit clocks; they do not authenticate human access or certify independent OOS.
+Omitting the option preserves the existing output and numerical analysis.
+
+Frozen allocator research also exposes `analysis.allocator.capital_risk` in full
+JSON and Markdown: fixed opening mandate capital scales the frozen return model,
+with variance/components in currency squared and volatility/components in currency
+per declared model interval, not annualized. Status/reason remain explicit;
+unavailable is not zero. This is not current-NAV risk, realized PnL, VaR,
+collateral or guaranteed hedge safety. See the
+[capital-risk units and limits](docs/upgrades/q121-16/migration.md#apf-fixed-capital-model-risk).
+
+Read-only result reporting also provides `result.sample_coverage()` and
+`result.plot(view="coverage")`: pairwise valid/eligible support stays separate
+from evaluation and joint-training covariance samples. `result.research_warnings()`
+and Markdown expose observed shared losses even when linear correlation is low.
+Normalized panels retain bounded worst-period references and canonical elapsed
+drawdown details including open MTM, with missing-clock/segment limitations.
+See [reporting views, units and examples](docs/diagnostics/APF_REPORTING_VIEWS.md).
+
+### Atomic Package Parent Controls (Unreleased Q121 Candidate)
+
+Opt-in `PackageExecutionBundleV2` takes `PackageParentControlPlanV1` containing
+`PackageParentCommandV1` actions `cancel` or `replace_total`. Replacement is an
+accepted package-unit TOTAL, not additional units. The core 1.2.1 / native 0.4.4
+candidate requires explicit `package_parent_control_v1` capability support, not
+just matching version labels. V1 remains unchanged; unsupported profiles reject.
+Native effectiveness uses actual matched units, while client-known state follows
+delivered receipts. Late feedback cannot resurrect a terminal parent; amendments
+do not undo committed fills/fees or reset resource/quote debits and work budgets.
+See the [parent contract and pending qualification](docs/upgrades/q121-16/migration.md#atomic-package-parent-controls).
+Check the [current acceptance scope](docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+for exact source/artifact/public-route qualification; native/source checkpoints
+alone are not that qualification.
+
+### Venue Translation Profiles (Unreleased Q121 Candidate)
+
+Explicit Binance USD-M and OKX SWAP research adapters now preserve declared
+units, multiplier, grids, rule vintage, routing and conditional/attached fields.
+Source-qualified translation is **not** venue matching or financial acceptance.
+Only representable commands lower with explicit modeled-execution consent and
+matching original account/grid configuration and exact calendar/opening clocks.
+Effective close labels cannot backdate decisions to earlier opens. See [usage and limits](docs/venue_execution_profiles.md)
+and the [source qualification](docs/upgrades/q121-16/VENUE_PROFILE_SOURCE_REPORT.md).
+
+### Canonical Domain Plots (Unreleased Q121 Candidate)
+
+Completed endpoints and results accept additive keyword-only `view`, `preset`
+and `export` options. Legacy calls retain their existing behavior. Explicit
+canonical calls return a Matplotlib Figure without showing it or rerunning
+execution; Matplotlib remains optional and is imported only when rendering.
+
+```python
+# endpoint has already completed simulate()/backtest().
+figure = endpoint.quick_plot(view="canonical", preset="portfolio", theme="light")
+# Export only to an explicit, new .png, .svg or .pdf path:
+figure = endpoint.quick_plot(view="canonical", preset="event", export="event-audit.png")
+```
+
+Panels use retained account, position, cost and domain facts with explicit units
+and availability. Missing audit detail is not zero activity. A native-currency
+financial snapshot does not imply a historical NAV/Sharpe path; APF unit NAV and
+physical funds remain separate. WFO scope/selection views require their retained
+canonical evidence rather than stitching independent fold-account equity.
+When native observation history was explicitly retained, native-financial
+`arbitrage`, `portfolio` and `replay` presets expose its original NAV/masks,
+wallet buckets, native lots, reported fees and package/leg progress. They do
+not infer TWR, leg PnL or missing observations; default financial plots remain
+terminal snapshots. See the [projection contract](docs/upgrades/q121-15/public_plot_contract.md).
+Native-currency WFO is a separate opt-in through
+`quantbt.core.financial_wfo.FinancialWfoProviderV1`, explicit account/window
+clocks and the versioned daily-NAV/exact-TWR scorer. A provider builds actual
+requests, never an equity curve; independent candidate accounts remain separate
+from continuous carried deployment. Unsupported tuples reject before search:
+Mode 2 financial execution and diagnostics-first financial Mode 5 are not
+supported. Existing bars/commands/intent WFO contracts are qualified separately.
+See the [financial contract](docs/upgrades/q121-16-3/financial_wfo_contract.md),
+[bounded route qualification](docs/upgrades/q121-16-3/BOUNDED_QUALIFICATION_REPORT.md)
+and [current public-report witness](docs/upgrades/q121-16/FINANCIAL_ORIGINAL_PUBLIC_WFO_REPORT.md).
+The unreleased Q121-16.2 candidate additionally offers an opt-in
+[typed financial envelope, recorded-report ingress](docs/upgrades/q121-16-2/TRANSPORT_USAGE.md)
+and [explicit NAV observations](docs/upgrades/q121-16-2/NAV_USAGE.md).
+These reuse the existing native financial authority and reject unsupported
+schema/capability combinations. Recorded quantities never invent fills/fees;
+requested observations survive score retention. An ordinary financial envelope
+does not activate the separate WFO provider or claim venue authentication/calibration;
+terminal NAV alone is never inferred to be a historical Sharpe path.
+Source qualification is Q121-15; installed-package/export qualification remains
+Q121-16. These options are not a claim about the currently published package.
 
 ## Install
 
@@ -42,10 +204,11 @@ Release pair declared by this source revision:
 
 | Distribution | Version | Purpose |
 |---|---:|---|
-| `quantbt-engine` | `1.2.0` | Public API, Python/Numba engines, reports, compatibility oracle |
-| `quantbt-native` | `0.4.3` | Internal PyO3 extension, including default QMS numerics and prepared witnesses |
+| `quantbt-engine` | `1.2.1` candidate | Public API, Python/Numba engines, APF, reports and compatibility oracle |
+| `quantbt-native` | `0.4.4` candidate | Internal PyO3 extension, Q121 typed native contracts and existing QMS capabilities |
 
-The previous release pair was `1.1.1 / 0.4.2`. QMS is opt-in: enabling its
+The preceding published pair is recorded as `1.2.0 / 0.4.3` in retained release
+evidence; this table does not verify a live package index. QMS is opt-in: enabling its
 compiled capability does not enable meta selection or change an existing
 endpoint/account policy. See the
 [QMS release handoff](docs/meta_selection/RELEASE_HANDOFF.md) for exact artifact,
@@ -96,6 +259,11 @@ The four populations stay separate: `account_period`, `execution`,
 (percentages are display-only); PnL/costs retain their currency, durations their
 declared units, and each metric its sample count, coverage and validity.
 Declare the baseline, clock, sampling and annual periods explicitly.
+Completed reports also include `closed_outcomes_v1`: an admitted native
+FillReplay V2 or Rust intrabar audit account exposes net closed-position-episode statistics;
+unsupported or omitted outcome evidence stays N/A. Default metrics text
+separates this population from legacy bar/state statistics. See
+[automatic outcomes and legacy text migration](docs/metrics/PUBLIC_REPORTING.md#automatic-closed-position-outcomes).
 Missing outcome attribution is metric-specific N/A with a reason, not a guessed
 trade count or zero. Undefined bankruptcy-period ratios and invalid overflow
 remain null with status; no-loss ratios are not JSON Infinity. Legacy scientific
@@ -182,6 +350,7 @@ implementation language.
 | Explicit Rust intrabar bracket | `intrabar_bracket_rust(...)` | one-symbol `IntrabarIntentTape` | typed whole-tape Rust, explicit-only |
 | Explicit fill/funding accounting audit | `fill_replay(accounting_backend="rust_v2")` | typed fill + funding tapes | Rust linear account authority |
 | Stateful event strategy (default) | `event_driven(input_mode="strategy")` | strategy protocol | Python callback engine |
+| Higher-timeframe signals with minute execution | `event_driven(input_mode="strategy", backend="rust", accounting_backend="native_currency_v1")` with `Bar1MCloseInputsV1` | qualified parent signal and separate trade minutes | explicit BAR1M for the supported account and order profiles |
 | Numeric every-bar reactive strategy (explicit) | `native_event_strategy(..., reactive_runtime="numeric_every_bar_v1")` | numeric context + primitive command writer | Rust simulation/accounting; Python decision |
 | Stateful reactive WFO (explicit) | `endpoint.prepare_reactive_walk_forward(...)` | prepared R1/R2/R3 strategy factory | Rust account scoring with reset-flat fold accounts; Python decision |
 | Canonical command tape | `event_driven(input_mode="orders")` | `OrderCommand` tape | auto: Python; Rust remains explicit and capability-gated |
@@ -189,7 +358,7 @@ implementation language.
 | Structural DCA/grid levels | `dca_ladder(...)` | ladder signal + OHLC | compatibility engine |
 | Multi-symbol portfolio | `portfolio(...)` | target matrix | native portfolio / Numba |
 | Pair or basket package | `basket(...)` | `BasketSpec` | native event package |
-| Basis, stat-arb, carry, funding | `arbitrage(...)` | arbitrage spec | native event package |
+| Linear basis, stat-arb, funding | `arbitrage(...)` | arbitrage spec | native event package; zero borrow/yield |
 | Option strategy/package | `options(...)` | option spec + market data | native option engine |
 | Walk-forward optimization | `walk_forward(...)` | strategy + parameter space | WFO orchestration; opt-in prepared Rust scorer for certified scalar targets |
 | One train/test holdout | `train_test_split(...)` | strategy + parameter space | WFO scoring stack; inherits eligible prepared Rust scoring |
@@ -311,13 +480,18 @@ registered alpha/window/objective/comparison scope.
 
 New order-sensitive integrations should use `event_driven(...)`. Its three
 profiles change result retention, not fill or accounting semantics.
+V2 keeps the legacy next-bar-close market fill clock and close-risk ordering.
+The V3 ID, its aliases and code `3` raise `EVENT_V3_RETIRED` on execution
+and planning. Historical V3 results retain their original contract identity.
+For next-open execution on the supported chronological routes, explicitly
+provide the V4 input shown below.
 
 ```python
 bt = QuantBTEndpoint.event_driven(
     input_mode="strategy",          # strategy | orders
     profile="research",             # research | optimize | audit
     backend="auto",                 # auto | python | rust
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
     initial_capital=20_000,
     leverage=5,
     fee_rate=0.0005,
@@ -330,6 +504,52 @@ result = bt.simulate(
     symbols=["BTCUSDT"],
 )
 ```
+
+For the source candidate's explicit chronology, provide verified UTC
+`opening_times` in the same order/length as the close-labelled `df.index`:
+
+```python
+from quantbt import ChronologicalOHLCV1
+
+clock = ChronologicalOHLCV1(
+    opening_ns=tuple(int(value) for value in opening_times.as_unit("ns").asi8),
+    path="OLHC",
+)
+bt = QuantBTEndpoint.event_driven(
+    input_mode="orders", profile="audit", backend="python",
+    execution_contract=clock,
+)
+result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
+```
+
+Choose one joint OHLC/OLHC model before outcomes, not a favorable sequence per
+trade. This is modeled last-price/gross-cross execution, not observed intrabar
+ticks or exchange liquidation. V4 audit is single-pass plus independent
+accounting, not a hidden replay. Rust static/callback/prepared and scalar routes
+have bounded local qualification; this does not certify every Numba/WFO/export
+combination or the final installed release pair. The candidate also supports
+creator-based tag/prefix/campaign/cycle/level `CANCEL_ALL` scopes on V4: filters
+apply to actual working orders at dispatch, not a prior callback snapshot.
+AMEND retains creator identity; REPLACE creates a new one. Missing capability
+rejects explicitly. See the [current scoped report](docs/upgrades/q121-16/CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md).
+
+For strategies that decide on 15-minute, hourly or coarser bars and depend on
+the order of limit touches, partial fills or protective exits, use the
+[supported BAR1M profiles](docs/ohlcv_execution.md#when-to-use-bar1m) when you
+have complete minute data. Keep strategy signals on the parent timeframe and
+opt in to the separate minute execution source. The smaller bars constrain more
+of the modeled sequence and help identify which results are sensitive to the
+execution assumptions before paper or live validation.
+
+The explicit Rust intrabar route also accepts `IntrabarMultiTpPlanV1`: exact
+grid target quotas and remaining-stop/runner behavior resolve from actual entry
+fills under its declared OHLC/OLHC policy. Fresh, prepared and evaluator paths
+share the same financial contract. This is not orderbook liquidity or a partial
+parent-fill model; Python/Numba multi-TP shapes reject explicitly. See the
+[supported control matrix](docs/upgrades/q121-16/INTRABAR_MULTI_TP_PUBLIC_REPORT.md).
+Native-financial actual-fill bracket and quantity-free Close-All are separate
+opt-in lifecycles, not aliases for that intrabar plan or full venue equivalence;
+their [profiles and limits](docs/venue_execution_profiles.md) remain explicit.
 
 | Profile | Intended use | Retained output |
 |---|---|---|
@@ -403,9 +623,9 @@ exact trace/accounting parity and a zero warm-RSS tail spread. This is a
 workload-specific score claim, not a generic event-driven, WFO, callback, or
 reporting claim.
 
-Static V2/V3 command tapes remain Python under `backend="auto"`: their matched
-public score fixture measured `52.850 ms` Rust versus `48.642 ms` Python, so
-the speed gate was intentionally held. Static tapes and diagnostic Native
+Static V2 command tapes remain Python under `backend="auto"`. The historical
+static-tape benchmark measured `52.850 ms` Rust versus `48.642 ms` Python
+and held automatic promotion. Static tapes and diagnostic Native
 Strategy IR profiles remain available through explicit Rust selection where
 their documented capability contract applies. The full predicate, fallback
 reasons, benchmark scope, and rollback controls are in
@@ -734,8 +954,14 @@ Evidence:
   minimum quantity, and minimum notional constraints.
 - Target weight, target notional, target units, risk parity, beta neutrality,
   gross/net exposure limits, and per-symbol attribution.
-- Basis, calendar spread, funding, stat-arb pair, spot-perp carry, and index
-  basket specifications.
+- Basis, calendar spread, funding, stat-arb pair, and index basket
+  specifications; legacy package execution is linear-only with zero
+  borrow/yield.
+- `SpotPerpCashCarrySpec` schema, `schema_only` for legacy packages. Real spot
+  execution requires the explicit `native_currency_v1` `FamilyExecutionSpec`
+  [family route](docs/upgrades/q121-12/actual_route_examples/README.md#existing-facades-one-financial-owner),
+  a local source candidate, with no automatic legacy-spec translation or
+  spot-as-linear proxy.
 - Linear and inverse option contracts, multi-leg spreads, covered calls,
   delta-hedged options, and gamma-scalping adapters.
 - Five WFO optimization modes, strict fold-local causal schedules, train/test
@@ -813,6 +1039,7 @@ Start with the [documentation map](docs/README.md).
 | Nautilus validation and bundles | [Nautilus backend](docs/nautilus_backend.md) |
 | Reproduce benchmark evidence | [Benchmarking governance](docs/performance/benchmarking.md) |
 | Inspect workload counters and evidence freshness | [Native Measurement Contract V1](docs/performance/measurement_contract_v1.md) |
+| Opt-in source/legacy work evidence and candidate qualification limits | [Actual Work Telemetry](docs/actual_work_telemetry.md) |
 | Runnable examples | [Examples](examples/README.md) |
 
 ## Development

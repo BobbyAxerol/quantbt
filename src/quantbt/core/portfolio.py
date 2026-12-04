@@ -193,10 +193,25 @@ def portfolio_capability_matrix() -> pd.DataFrame:
                     and sizing in LEGACY_PORTFOLIO_SIZING_MODES,
                     "native_supported": sizing in NATIVE_PORTFOLIO_SUPPORTED_SIZING_MODES,
                     "native_roadmap": True,
+                    "native_supported_backend": "native_portfolio",
+                    "execution_profile": "close_target_gross_cross_netting",
+                    "target_fill_phase": "close",
+                    "conditional_order_matcher": False,
+                    "vectorized_allocation_mode_supported": mode == 'longshort',
+                    "risk_parity_method": "inverse_rolling_volatility" if mode == 'risk_parity' else None,
+                    "allocation_contract": "beta_neutral_two_sided_v2" if mode=='beta_neutral' else None,
                     "nautilus_validation_phase": "phase_4",
                 }
             )
-    return pd.DataFrame(rows)
+    result=pd.DataFrame(rows)
+    result.attrs['conditional_execution_v1']=dict(contract='PortfolioConditionalV1',
+        backend='native_event',native_backend='python',native_backends=('python','rust'),mode='longshort',
+        basis=('units','notional','weight'),target_observation='close',effective='next_open',
+        protection='OwnedProtectionV2',limit_entry=True,partial_capacity='CandleFillCapacityV1',
+        default_enabled=False,native_transport=True,
+        profiles={'ChronologicalOHLCV1':'next_open','CloseIngressOHLCV1':'next_close_after_funding'},
+        native_requirements={'rust':('native_event_owned_execution_v1','exact_owned_and_clock_descriptors')})
+    return result
 
 
 def validate_portfolio_result_contract(

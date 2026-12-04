@@ -1,0 +1,156 @@
+{
+  "actual_output_bound": "HOLD_UNKNOWN",
+  "build_input_pins": 305,
+  "cleanup": {
+    "background_workers_created": 0,
+    "deletions": [],
+    "host_wide_inactivity_claim": false,
+    "reclaimed_bytes_claim": 0,
+    "scratch_created": false,
+    "staging_created": false
+  },
+  "counters": {
+    "account_calls": 0,
+    "builds": 0,
+    "cargo_commands": 0,
+    "native_imports": 0,
+    "network": 0,
+    "payload_opens_or_decodes": 0,
+    "rust_tests": 0,
+    "staging": 0
+  },
+  "current_resources": {
+    "free_bytes": 12437794816,
+    "free_inodes": 6203949,
+    "phase_nonraw_bytes": 33558528,
+    "preparation_retained_bytes": 204800,
+    "ram_available_bytes": 7842340864
+  },
+  "elapsed_seconds": 0.5943212780402973,
+  "future_paths": {
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01": "ABSENT_IGNORED_NOT_CREATED",
+    ".maturin/q121-16-5/attempt-001/native-candidate-fx-v1.json": "ABSENT_IGNORED_NOT_CREATED",
+    ".maturin/q121-16-5/attempt-001/native-wheel-fx-v1": "ABSENT_IGNORED_NOT_CREATED",
+    ".maturin/q121-16-5/attempt-001/scratch/fx-native-cargo": "ABSENT_IGNORED_NOT_CREATED",
+    ".maturin/q121-16-5/attempt-001/scratch/fx-native-import": "ABSENT_IGNORED_NOT_CREATED",
+    ".maturin/q121-16-5/attempt-001/scratch/fx-native-pytest": "ABSENT_IGNORED_NOT_CREATED"
+  },
+  "generated_at_utc": "2026-11-12T00:30:43Z",
+  "harness_status": "NEW_CONTEXT_REQUIRED_NOT_IMPLEMENTED",
+  "historical_charges": {
+    "decompression_upper_debit_bytes": 1806944841,
+    "normalized_command_seconds": 556.9901464398718,
+    "source_commands_and_static_seconds": 44.627628
+  },
+  "historical_stat_file_count": 540,
+  "historical_stat_identity_sha256": "3f0d96cf8c2e18935313268bd1b4d710ad96a6a8e2572a54e76dd77c0b83789c",
+  "maturin_distribution_version": "1.15.0",
+  "maturin_executed": false,
+  "missing_cache": [],
+  "old_wheel": {
+    "fresh_hash_or_decode": false,
+    "mtime_ns": 1794360336012000000,
+    "path": ".maturin/q121-16-4/attempt-001/native-wheel-carry-price-fee/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "qualified_for_current_source": false,
+    "sha256_from_historical_receipt": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b",
+    "size_bytes": 2400429
+  },
+  "peak_rss_bytes": 23752704,
+  "phase": "Q121-16.5_OPEN",
+  "preparation_checks": "SOURCE_METADATA_ONLY",
+  "proposed_execution_caps": {
+    "authorized": false,
+    "command_seconds": 900,
+    "cumulative_seconds": 1800,
+    "disk_reserve_bytes": 5368709120,
+    "new_retained_bytes": 16777216,
+    "phase_nonraw_bytes": 100663296,
+    "rss_bytes": 2147483648,
+    "scratch_bytes": 4294967296
+  },
+  "public_roster": {
+    "ids": [
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16"
+    ],
+    "status": "PLANNED_NOT_IMPLEMENTED_NOT_RUN"
+  },
+  "python_version": "3.12.13",
+  "registry_packages": 55,
+  "reviewer": {
+    "closed": true,
+    "id": "01a1cd22-80f4-7310-80ed-15a4ed24447a",
+    "mode": "READ_ONLY"
+  },
+  "runtime_baseline": "bde7438e0ee1257ea15e352174ac35fb2929afe7",
+  "rust_lock_sha256": "78021634003f2cd183545775238aa880ca0db643597a5c17de2d02052fb0f5d9",
+  "rust_witnesses": {
+    "names": [
+      "invalidation_clears_derived_fx_not_raw_account_or_lifecycle",
+      "older_quote_cannot_resurrect_with_only_new_publication",
+      "invalidation_retry_and_identity_conflict_are_not_resurrection",
+      "invalid_source_revision_and_currency_leave_observation_atomic",
+      "derived_share_failure_rolls_back_fx_tombstone_and_trace",
+      "checkpoint_owns_validity_and_restoration_without_changing_parent",
+      "all_retentions_preserve_validity_and_no_ledger_side_effects",
+      "invalidation_reason_registry_rejects_unknown_codes",
+      "available_frontier_does_not_rewrite_earlier_valuation",
+      "age_equality_remains_valid_and_revoke_is_immediate",
+      "invalidation_cannot_reuse_cached_valid_nav",
+      "cash_only_zero_buckets_differ_from_offsetting_debt",
+      "direct_share_revocation_survives_underlying_and_periodic_refresh",
+      "delayed_positive_or_missing_feedback_cannot_replace_a_newer_vintage",
+      "missing_risk_numeraire_invalidates_all_cross_rates_in_full_packets",
+      "unchanged_observation_still_emits_direct_and_derived_fx_authority"
+    ],
+    "status": "NOT_RUN"
+  },
+  "rustup_settings_sha256": "cc95689d80fe410a8f70af522e18bd4a8fa41168e3f8a040313b143bd3598e7b",
+  "schema": "quantbt.q121165.fx_native_admission.v1",
+  "source_cases": "SIX_HELD",
+  "source_pin_inventory": ".maturin/q121-16-5/attempt-001/fx-native-admission-01/source-build-pins.json",
+  "source_pin_inventory_sha256": "985494f012665abc05cb09772a27245f2d3b2a3bec8904107aa6ead75a7873c1",
+  "source_pins": 1164,
+  "stable_toolchain_path": "/root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu",
+  "status": "PREPARED_ONLY_EXECUTION_NOT_AUTHORIZED",
+  "terminal_static_verification": {
+    "build_pin_count": 305,
+    "checks_are_static_not_domain_tests": true,
+    "deleted_paths": [],
+    "doc_pins": {
+      "docs/BUILD_TEST_CLEANUP.md": "c114a2753dc1b565de9c8f41dfd743fb3ce55a5184ae617f359f99df1df921fd",
+      "docs/maintenance/Q121_16_5_FX_NATIVE_ADMISSION_CLEANUP.md": "7aeccbe0fa7a479167151ba0172ed1de3b0f76016988189ea160653160f6bdfd",
+      "docs/upgrades/q121-16-5/FX_NATIVE_ACCEPTANCE_PLAN.md": "b22255e0c79b25d7b820da3aecb9f38c820faa7be02ed96d2949191abf43f775",
+      "docs/upgrades/q121-16-5/FX_NATIVE_QUALIFICATION_ADMISSION.md": "5211e2b01674a4fc019c5b3b79ccb0d0a54b207f6e3caf5d90d4fe3b383dea97",
+      "docs/upgrades/q121-16-5/README.md": "f7564d7abc6575f4e2896f55a726168e27ab33297035e64d81c2f37a1e73bced",
+      "upgrade/implement.md": "5385a775f1b0d5bdc03a8c6af9ac2c4dec0e0fc4ab6c7cdc1af83e0a6f61af7c"
+    },
+    "elapsed_seconds": 1.7820196020184085,
+    "future_paths_absent": true,
+    "historical_stat_file_count": 540,
+    "historical_stat_identities_unchanged": true,
+    "old_wheel_receipt_and_stat_identity_unchanged": true,
+    "peak_rss_self_bytes": 18055168,
+    "receipt_path": ".maturin/q121-16-5/attempt-001/fx-native-admission-01/static-exit.json",
+    "receipt_sha256": "60a661a0a2d58dc873e5fd6fdf0c1f190d23bf4f5f56b434b01d9eafc8d4478c",
+    "source_and_build_hashes_unchanged": true,
+    "source_pin_count": 1164,
+    "status": "PASS"
+  },
+  "toolchain_executed": false,
+  "total_metadata_command_seconds": 2.376340880058706
+}

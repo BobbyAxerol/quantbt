@@ -53,9 +53,14 @@ def source_pins():
     return result
 
 
-def qualified_source(proof):
+def qualified_source(proof, artifacts):
     if proof["schema"] == PROOF_SCHEMA:
         return proof["source"]
+    from tools.m5_12_consumer_artifacts import current_release_source
+
+    current = current_release_source(proof, artifacts)
+    if current is not None:
+        return current
     from tools.m5_12_source_guard import verify_current_source
     return verify_current_source()
 
@@ -215,7 +220,7 @@ def qualify(lane, *, kind):
         raise ValueError("ordinary release-pair or fresh-native v2 provenance required; no historical proof overlay")
     proof_hash = verify_proof_custody(proof_path, proof)
     artifacts = artifact_manifest(proof, lane)
-    source = qualified_source(proof)
+    source = qualified_source(proof, artifacts)
     pins = source_pins()
     manifest = dict(schema=SCHEMA, kind=kind, **artifacts, prefixes={kind: str(prefix)},
         interpreter=lane.name, source=source, source_sha256=pins,
@@ -266,7 +271,7 @@ def qualify(lane, *, kind):
         try:
             verify_proof_custody(proof_path, proof, expected_sha256=proof_hash)
             if (artifact_manifest(proof, lane) != artifacts or source_pins() != pins
-                    or qualified_source(proof) != source or digest(request) != request_hash):
+                    or qualified_source(proof, artifacts) != source or digest(request) != request_hash):
                 raise ValueError("pct source/artifacts/request changed during proof")
         except Exception as exc:
             write_json(directory / "custody.json", dict(status="FAIL_RETAINED", error=str(exc)))

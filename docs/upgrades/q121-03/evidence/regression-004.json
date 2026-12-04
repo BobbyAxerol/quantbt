@@ -1,0 +1,32 @@
+{
+  "child_high_water_rss_bytes": 568131584,
+  "command": [
+    "/root/bobby/pool_alpha/.venv/bin/python",
+    "-B",
+    "tools/q121_runtime/pytest_runner.py",
+    "-q",
+    "tests/native_event",
+    "tests/test_phase62_reactive_numeric_coruntime.py",
+    "tests/test_phase63_sparse_block_reactive.py",
+    "tests/test_perf_02_session_reuse.py",
+    "tests/test_perf_03_reactive_boundary.py",
+    "tests/test_phase75_reactive_scalar_retention.py",
+    "tests/test_phase76_reactive_wfo.py",
+    "tests/mode5/test_transactional_feedback.py",
+    "--basetemp",
+    ".maturin/q121-03/attempt-001/scratch/pytest/regression-004",
+    "--junitxml",
+    ".maturin/q121-03/attempt-001/regression-004.xml"
+  ],
+  "exit_code": 0,
+  "log_sha256": "619828b1b680d0990bbd4d51604e50ffc17bab57fbd18f4645118e6a0827158c",
+  "observed_tree_peak_rss_bytes": 608247808,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12103.command.v1",
+  "source_pins_sha256": "3eda5a6263a5922284893b7090e4347b096713773fb6283841bf021cb6c6a8c3",
+  "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 250.80321459501283
+}

@@ -1,0 +1,93 @@
+{
+  "added": [],
+  "archive_stream": true,
+  "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+  "changed": {
+    "src/quantbt/backends/financial_stream_adapter.py": [
+      "190f7f0182a966c47f43697d0a18244f5d44808a33cc57200749c80589ad5034",
+      "b3c7e8a4189fe7e67a76ebe0035fe87f3c7cc572a7aeaf072aac1b5514127c74"
+    ],
+    "src/quantbt/core/financial_replay.py": [
+      "2934fdc965bbb2bbf097d378ddc4d7ea2ec2a66f807151f65d14d820bfe0c017",
+      "5caa4f7c22d5ed81ec731da73a0f4bed8c2463d2c109b74b0a033afc1cbca85c"
+    ]
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 6442450944,
+      "inodes": 1274046
+    },
+    "before": {
+      "bytes": 6437666816,
+      "inodes": 1273991
+    },
+    "checked_host_processes": 179,
+    "mount_inactive": true,
+    "observed_scratch_reclaimed_bytes": 4784128,
+    "phase": "composition",
+    "remaining_paths": [],
+    "removed": [
+      "git-index",
+      "git-objects",
+      "verify-candidate"
+    ],
+    "verified_hashes": 26
+  },
+  "cleanup_pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/admission.json": "552430a8919761654565107959ca8018a4857f66b9a3270a935e29645af5ddc2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/admission.md": "2a37c660c7f1583ef8ecc9f4ea672688b9dd40596dc8ebd387cf5ef96ae3c56a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/journal.jsonl": "0a9bd85bd8f5216bb7e005a4ab08c2abb521cd6faae077900d5d5886811213d3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/logs/links.log": "51e8c3c7da0938902e1a8f185ff42db658364da19e7ade24891a48ca100f9dbc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/logs/pack.log": "c062a3ce2f343daad598a94e53bc2fb59c97c9c3cda7fb851e701b8c6d3cd633",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/logs/sync.log": "e43713ebf9792083b3bb5747e13abb67659bebb36fbcec5389f017267c4a8ddc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/mount.sh": "d3383c6c1337b8af3ca41e9c13c99fe3f412a37dcdd3299e7176d968026bb4b9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retained-control/candidate-parent-relative.pack": "69377e06ef2fa31bf6fedae980c07d1a6bd7d3f89553f7044b34d2e186a0cf37",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retained-control/candidate_pack.json": "94d6a33d133a891d3346f492624cb8a05a0c706bdff7715c7ed32d0648677dcb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retained-control/composed-links.json": "60ce65bcbc835fe13745768c91d2eb9b8778432a7a45d986b569a608ea76dc1e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retained-control/mount.log": "17354486c4ab8b3f7bb3938455926307845fc0842b0ca2ca46c4d96faa013fc5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retained-control/package-source.json": "25a1f979a33d8f9969dbff3ac8250a90661ee1f2005fe8f494a721b6d2954633",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retained-control/retire-composition.json": "14af7d7749f2e173cb62a0b7e85604fd66193c439eb488a50008da1dbbfc2aa2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retained-control/synchronization.json": "25a1f979a33d8f9969dbff3ac8250a90661ee1f2005fe8f494a721b6d2954633",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retire.py": "461fcd33be76a2137be8f633f738adb052db12574a39cb56f5f06473ddef72d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/stage_sync.py": "25697f47c5e8c2562b453b2408eb2d570a7b3f4da3f88f5d6b0ec44e2efa87bd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/static-exit.py": "05e064d70d5096bd79be45ee13b55362c583308774de1dd4f0c3a6814299a85d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/static.sh": "552afa73c7d76f00adaf302af4d9ef06c8d2ae0a6443f50c43edce471fb13c78"
+  },
+  "durable_available_bytes": 15985238016,
+  "links": {
+    "local_links": 5701,
+    "markdown_anchors": 1866
+  },
+  "materialized_source_trees": 0,
+  "native": {
+    "elf_sha256": "fdeec1f4d7d8b55d67a7879a189ebbf4f30da4d1e8fd2bf7cc3a3fd4ccd60887",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/native41/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "8ac63858cbd5d164bd0a0d1751268dff01f43727e875b351bed4b6d608711eb5"
+  },
+  "overlap": [
+    "src/quantbt/metrics/reporting/ledger.py",
+    "upgrade/implement.md"
+  ],
+  "pack_sha256": "69377e06ef2fa31bf6fedae980c07d1a6bd7d3f89553f7044b34d2e186a0cf37",
+  "parents": [
+    "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+    "235632d8d7b3afa469166d5e8ea1ed906b90ce04"
+  ],
+  "peak_rss_bytes": 17113088,
+  "q121_at_exit": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+  "required_capability": "order_modeled_immediate_match_ownership_v1",
+  "runtime_checks": "GATES_OPEN",
+  "rust_changed": [
+    "rust/crates/quantbt-engine/src/account/carry/orders/emission.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/immediate.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/matching.rs",
+    "rust/native_event/src/financial_transport.rs"
+  ],
+  "source_files": 827,
+  "staged_files": 830,
+  "status": "SCOPED_COMPOSED_STATIC_PASS",
+  "tree": "2fcb38e4c77f29a1ed6a0c2a3e014ab978af2933"
+}

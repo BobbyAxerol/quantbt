@@ -1,0 +1,19 @@
+{
+  "status": "PASS_FIVE_CURRENT_PUBLIC_FINANCIAL_OUTCOMES_CUSTODY",
+  "baseline_commit": "e2717c6",
+  "required_exit_custody": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-outcome-public-controls-01/publication/final-custody.json",
+  "actual_financial_invocations": 5,
+  "qualified_controls": 5,
+  "cold_financial_invocations": 0,
+  "native_builds": 0,
+  "optimizer_proposals": 0,
+  "public_capture_qualified": true,
+  "actual_outcome_producer_qualified": true,
+  "actual_public_execution_qualified": true,
+  "official_financial_report_qualified": true,
+  "distinct_current_source_tests": 163,
+  "controls": ["F01", "F02", "F03", "F04", "F05"],
+  "whole_phase_complete": false,
+  "installed_consumers_qualified": false,
+  "ci_release": false
+}

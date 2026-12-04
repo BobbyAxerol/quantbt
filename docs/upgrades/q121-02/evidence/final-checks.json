@@ -1,0 +1,12 @@
+{
+  "docs_link_gate": "PASS",
+  "guide_package_lock_and_rules_unchanged": true,
+  "historical_plan_body_preserved_except_existing_owner_hunk": true,
+  "owner_hunk_not_to_be_staged": true,
+  "private_alpha_and_evidence_not_tracked": true,
+  "remote_and_release": "NOT_RUN",
+  "scratch_after_final_docs": "NO_NEW_SCRATCH_CREATED",
+  "source_pins_readback": 494,
+  "status": "PASS",
+  "strict_public_json_files": 20
+}

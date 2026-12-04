@@ -1,0 +1,28 @@
+{
+  "schema": "quantbt.q121164.collection_followup_admission.v1",
+  "status": "PROSPECTIVE_REMAINING_APPROVED_BUDGET_NOT_NEW_ALLOWANCE",
+  "previous_collection": ".maturin/q121-16-4/attempt-001/collection-01/collection.json",
+  "previous_collection_sha256": "86f2eb2fcf531a6308e1e5d65f42b2543298f1bada38daa9d2c86c906c3a0d5f",
+  "previous_requests": 144,
+  "previous_body_bytes": 2675955,
+  "remaining_requests_at_entry": 48,
+  "remaining_body_bytes_at_entry": 30878477,
+  "maximum_followup_requests": 31,
+  "maximum_job_seconds": 1800,
+  "output": ".maturin/q121-16-4/attempt-001/collection-02",
+  "objects": {
+    "deribit_fixing_pages": [100, 200],
+    "hedge_hourly_and_funding_windows": ["2026-03-20T08:00:00Z/2026-03-28T08:00:00Z", "2026-06-19T08:00:00Z/2026-06-27T08:00:00Z", "2026-09-18T08:00:00Z/2026-09-26T08:00:00Z"],
+    "far_products": ["ETH_USDC-25SEP26", "ETH_USDC-25DEC26"],
+    "conditional_calendar_alternative": "ETH_USDC-8NOV26_vs_ETH_USDC-25DEC26_2026-11-01T08:00:00Z_to_2026-11-08T20:00:00Z",
+    "calendar_alternative_right": "3_contingency_requests_for_same_missing_actual_calendar_cycle;registered_before_prices_not_campaign_outcome_selection",
+    "okx": "ETH-USDT_1Dutc_2022_2023_maximum9pages100rows_strict_backward_progress",
+    "conventions": "maximum8official_support_GETs:two_topic_searches_plus_at_most3unique_numeric_article_IDs_each"
+  },
+  "source_registry": "tools.q121_runtime.collection164_followup",
+  "november_listing_boundary": "start_at_max_registered_start_and_first_full_hour_strictly_after_both_creation_timestamps;fetch_only_if_before_near_expiry;no_prices_used_to_pick_window",
+  "dynamic_urls": "exact_URL_object_cap_and_parent_reference_saved_exclusively_before_each_GET",
+  "no_retry_redirect_credentials": true,
+  "financial_runs_optimizer_builds": 0,
+  "financial_admission": "SEPARATE_TRUE_DATA_RECIPE_PILOT_GATE_REMAINS"
+}

@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING, Mapping, Sequence
 import numpy as np
 import pandas as pd
 
-from ..core.event_contracts import EventClockContract, get_event_clock_contract
+from ..core.event_contracts import EventClockContract, require_active_event_clock_contract
 from ..core.order_compiler import compile_order_commands
 from ..planning import (
     BacktestRequest,
@@ -602,7 +602,7 @@ class NativeIRExecutionRunner:
         self.contract_sizes = np.ascontiguousarray(np.asarray(contract_sizes, dtype=np.float64))
         self.leverages = np.ascontiguousarray(np.asarray(leverages, dtype=np.float64))
         self.fee_rates = np.ascontiguousarray(np.asarray(fee_rates, dtype=np.float64))
-        self.execution_contract = get_event_clock_contract(execution_contract)
+        self.execution_contract = require_active_event_clock_contract(execution_contract)
         if not self.symbols or len(self.symbols) != self.market_arrays.closes.shape[1]:
             raise ValueError("native IR symbols do not match the prepared market")
         if self.opens_arr.shape != self.market_arrays.closes.shape:
@@ -644,16 +644,7 @@ class NativeIRExecutionRunner:
         return RunProfile(normalized)
 
     def _required_capabilities(self) -> tuple[str, ...]:
-        required = set(_PROMOTED_IR_CAPABILITIES)
-        if self.execution_contract.contract_id == "event_lifecycle_v3_next_open":
-            required.update(
-                {
-                    "event_contract_registry_v1",
-                    "event_lifecycle_v3_next_open",
-                    "bar_fill_reason_v1",
-                }
-            )
-        return tuple(sorted(required))
+        return tuple(sorted(_PROMOTED_IR_CAPABILITIES))
 
     def _load_capabilities(self) -> CapabilitySnapshot:
         if self._capability_snapshot is None:

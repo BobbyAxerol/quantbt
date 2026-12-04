@@ -1,0 +1,12 @@
+{
+  "schema": "quantbt.q12109.fill_cost_calibration_plan.v1",
+  "status": "CONTRACT_MODEL_QUALIFICATION_NOT_VENUE_PARAMETER_FIT",
+  "commission": "Existing effective role/currency fee schedule; staged actual notional volume, commit only after successful financial packet",
+  "fill_price": "Actual per-level price, not a synthetic average-price financial operation",
+  "decomposition": "Decision benchmark -> arrival mid (delay), arrival mid -> best executable quote (spread), best quote -> actual depth prices (depth); fee separately in its currency",
+  "additional_impact": {"enabled": false, "fit_window": null, "evaluation_window": null, "reason": "No eligible observed execution/impact calibration cohort; no arbitrary extra bps or inferred queue from OHLC"},
+  "uncertainty": "Declared scenario/fidelity differences, not live confidence intervals",
+  "prefix_rule": "Source availability and receive frontiers; no parameter fitting to unseen suffix",
+  "revisions_invalidate": ["market snapshot", "profile", "model", "effective rules", "calibration", "reactive generated tapes"],
+  "claims": {"observed_mini_slice_can_certify": "Ingestion/reconstruction and bounded taker replay only", "cannot_certify": ["live latency", "hidden queue", "unobserved liquidity", "market impact", "all sizes or regimes"]}
+}

@@ -74,7 +74,11 @@ def test_delivery_leg_cannot_accumulate_perpetual_funding():
         validate_execution_route(bad, cfg.walkforward_config)
 
 
-@pytest.mark.parametrize("clock", ("event_lifecycle_v2_next_bar_close", "event_lifecycle_v3_next_open"))
+@pytest.mark.parametrize("clock", (
+    "event_lifecycle_v2_next_bar_close",
+    "event_lifecycle_v3_next_open",
+    "event_lifecycle_v4_chronological",
+))
 def test_quarterly_roll_flatten_prices_and_each_one_way_fee(clock):
     data = frame()
     data.loc[data.index[3]:, ["open", "close"]] = 104.
@@ -83,10 +87,18 @@ def test_quarterly_roll_flatten_prices_and_each_one_way_fee(clock):
     idx = data.index
     lifecycle = DeliveryLifecycle((DeliveryContract("Q1", idx[4], idx[3], "synthetic-contract-v1"),
         DeliveryContract("Q2", idx[-1]+pd.Timedelta(hours=2), idx[-1]+pd.Timedelta(hours=1), "synthetic-contract-v1")))
-    endpoint = QuantBTEndpoint.event_driven(input_mode="orders", profile="audit", backend="python",
+    options = dict(input_mode="orders", profile="audit", backend="python",
         symbols=["Q1", "Q2"], initial_capital=1000., leverage=3., fee_rate=.001,
-        slippage_bps=0., use_funding=False, execution_contract=clock,
+        slippage_bps=0., use_funding=False,
         metadata={"delivery_lifecycle": lifecycle})
+    if clock == "event_lifecycle_v4_chronological":
+        from quantbt import ChronologicalOHLCV1
+
+        opening_ns = tuple(map(int, (idx - pd.Timedelta(minutes=30)).as_unit("ns").asi8))
+        endpoint = QuantBTEndpoint.event_driven_chronological(
+            chronology=ChronologicalOHLCV1(opening_ns, "OLHC"), **options)
+    else:
+        endpoint = QuantBTEndpoint.event_driven(execution_contract=clock, **options)
     commands = (OrderCommand(idx[1], symbol="Q1", side=OrderSide.BUY,
         order_type=OrderType.MARKET, qty=.5, order_id="old"),
         OrderCommand(idx[3], symbol="Q2", side=OrderSide.BUY,
@@ -97,6 +109,8 @@ def test_quarterly_roll_flatten_prices_and_each_one_way_fee(clock):
     assert result.positions.Position_Q2.iloc[-1] == .5
     assert result.fees.sum() == pytest.approx(.05+.052+.052)
     assert result.equity.iloc[-1] == pytest.approx(1000.+2.-.154)
+    if clock == "event_lifecycle_v4_chronological":
+        assert result.metadata["wfo_execution_window"]["execution_contract_id"] == clock
     assert result.metadata["delivery_lifecycle"]["expiry_flat_reconciled"]
     assert not result.metadata["delivery_lifecycle"]["cash_settlement"]
 

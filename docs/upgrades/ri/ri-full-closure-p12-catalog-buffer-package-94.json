@@ -1,0 +1,367 @@
+{
+  "schema": "quantbt.ri.phase12.catalog_raw_buffer_package.v1",
+  "status": "QUALIFIED_LOCAL_CATALOG_BUFFER_OFFLINE_BOTH_FORMATS",
+  "q121": "c66928d48f149fa8768cfea95fdf9b2355d38597",
+  "base_ri": "853372c4c3c34a5c2a4fa3bce1a1e43da2c04ab7",
+  "synchronized_candidate": {
+    "sha256": "73779d451b88d563dd356a0571ebfbea1f012bd4b15a0ef8720b883a98520259",
+    "bytes": 1467753,
+    "candidate_commit": "02a6093cbea71451da5c109244530d633fc34b64",
+    "candidate_tree": "3a757b604b13d54096197e369055ebf4518331ed",
+    "exact_parents": [
+      "c66928d48f149fa8768cfea95fdf9b2355d38597",
+      "853372c4c3c34a5c2a4fa3bce1a1e43da2c04ab7"
+    ]
+  },
+  "previous_candidate": {
+    "sha256": "63b18bffebcb1d74bf00d49b15d4bbc44fb114174c72d77f1cb4d1d48c77355b",
+    "bytes": 1466253,
+    "candidate_commit": "45741bdfbd2a169c565e01cc96443936f90f41f0",
+    "candidate_tree": "2287c363c766c9b63c21f25536f3b79aad87aed9",
+    "exact_parents": [
+      "c66928d48f149fa8768cfea95fdf9b2355d38597",
+      "34ffee3610544502fdf26e64041c00f862862957"
+    ]
+  },
+  "artifact_identity": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "c6f9fa48d8858476425a0f5477e5a44088060b2b427d4555aae03452e9d945e4",
+      "bytes": 2561313
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "f62fd6cb1c62d3421743028b3f698e1c5a8448809fee6ff42138ff0f2e70aa20",
+      "bytes": 2155843
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "c6f9fa48d8858476425a0f5477e5a44088060b2b427d4555aae03452e9d945e4",
+      "bytes": 2561313
+    }
+  },
+  "tests": {
+    "source": {
+      "passed": 90,
+      "junit": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-buffer-94/tests-sequential.xml",
+        "sha256": "fb4508efbe6ba9f9a570d39845c68ee6ec41429bb298f4c8517308afb0618c94",
+        "bytes": 13031
+      }
+    },
+    "wheel": {
+      "passed": 90,
+      "junit": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/retained-control/pytest-wheel.xml",
+        "sha256": "14c82b117fb0e437d39e539867438364077dee0ce3c4bc0ef7339fc7c096a6f5",
+        "bytes": 13030
+      }
+    },
+    "sdist-wheel": {
+      "passed": 90,
+      "junit": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/retained-control/pytest-sdist-wheel.xml",
+        "sha256": "08be63a1fd20aa8d627952f8fc485ab6f0f60a1f24d864bb9aae48f7fdb1964d",
+        "bytes": 13030
+      }
+    }
+  },
+  "package": {
+    "unchanged_members": 820,
+    "members": 821,
+    "changed_members": {
+      "quantbt/mode5/dossier/evidence.py": [
+        "32cb93e0ff9e35753bd684ead452f84084e48607b4ce72abf2e943614758b768",
+        "0b3cea7e4ce3a26c896957be255d9d9ababd299924af77f352ff2cbebb497030"
+      ]
+    },
+    "both_wheels_identical": true
+  },
+  "bench": {
+    "wheel": {
+      "sparse": {
+        "raw_intake": [
+          [
+            2120,
+            2099337
+          ],
+          [
+            3302,
+            2100519
+          ]
+        ],
+        "live_after_parse_bytes": 2644,
+        "parse_peak_bytes": 4200428,
+        "parse_seconds": 0.03897251607850194,
+        "exact_root_identities": {
+          "sparse-0": "7fa38717610ca5fc777aecef53bc49ef67aa09395ab2f58ba20c6f67595805a4",
+          "sparse-1": "6d5005f277ac95d38f26aca32390d2deab2dccf8f9d9f7d481dfab30eba4a0de"
+        },
+        "matrix_sha256": "694cbc47b853aa7b5ee0985d5b933beaa308d2ce8d4a9e7de24ca6cf3a810d39",
+        "matrix_bytes": 1414,
+        "cap_and_cutoff_preflight": true,
+        "version": "candidate",
+        "profile": "sparse",
+        "attempt": 1,
+        "source_sha256": "0b3cea7e4ce3a26c896957be255d9d9ababd299924af77f352ff2cbebb497030",
+        "max_rss_bytes": 182255616,
+        "raw_source_bytes": 4194304,
+        "receipt": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/retained-control/wheel-sparse-1.json",
+          "sha256": "2779e22c235ec5e4cad8710d6acb283ddf52fd20a2287076253b4c12b6e25c1f",
+          "bytes": 769
+        }
+      },
+      "dense": {
+        "raw_intake": [
+          [
+            2120,
+            2099337
+          ],
+          [
+            7873177,
+            9970586
+          ]
+        ],
+        "live_after_parse_bytes": 15746354,
+        "parse_peak_bytes": 19944118,
+        "parse_seconds": 0.6389464247040451,
+        "exact_root_identities": {
+          "dense-0": "f1487e0b290a375b9e955a568815a9c164f8949b23817b00257d50a1473aa55c",
+          "dense-1": "1a2d3294528a8ccee9708266cf14e76af7a417a0012c331c1e41302a25e83c41"
+        },
+        "matrix_sha256": "d225b588c930fc32a0714bd5f56de03f49a319a133155c2eec11b09c69bd8e91",
+        "matrix_bytes": 1590,
+        "cap_and_cutoff_preflight": true,
+        "version": "candidate",
+        "profile": "dense",
+        "attempt": 1,
+        "source_sha256": "0b3cea7e4ce3a26c896957be255d9d9ababd299924af77f352ff2cbebb497030",
+        "max_rss_bytes": 218083328,
+        "raw_source_bytes": 4194304,
+        "receipt": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/retained-control/wheel-dense-1.json",
+          "sha256": "75576ac2f91d48fe81ef863325f076a8181710ff6aa82114d33d8d52fe181be5",
+          "bytes": 773
+        }
+      }
+    },
+    "sdist-wheel": {
+      "sparse": {
+        "raw_intake": [
+          [
+            2120,
+            2099337
+          ],
+          [
+            3302,
+            2100519
+          ]
+        ],
+        "live_after_parse_bytes": 2644,
+        "parse_peak_bytes": 4200428,
+        "parse_seconds": 0.03881401987746358,
+        "exact_root_identities": {
+          "sparse-0": "7fa38717610ca5fc777aecef53bc49ef67aa09395ab2f58ba20c6f67595805a4",
+          "sparse-1": "6d5005f277ac95d38f26aca32390d2deab2dccf8f9d9f7d481dfab30eba4a0de"
+        },
+        "matrix_sha256": "694cbc47b853aa7b5ee0985d5b933beaa308d2ce8d4a9e7de24ca6cf3a810d39",
+        "matrix_bytes": 1414,
+        "cap_and_cutoff_preflight": true,
+        "version": "candidate",
+        "profile": "sparse",
+        "attempt": 1,
+        "source_sha256": "0b3cea7e4ce3a26c896957be255d9d9ababd299924af77f352ff2cbebb497030",
+        "max_rss_bytes": 181624832,
+        "raw_source_bytes": 4194304,
+        "receipt": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/retained-control/sdist-wheel-sparse-1.json",
+          "sha256": "797c9e47b1fefcd3108d11eb25b46a9f6172d3157ad46aac34a3e689c3ca0dca",
+          "bytes": 769
+        }
+      },
+      "dense": {
+        "raw_intake": [
+          [
+            2120,
+            2099337
+          ],
+          [
+            7873177,
+            9970586
+          ]
+        ],
+        "live_after_parse_bytes": 15746354,
+        "parse_peak_bytes": 19944118,
+        "parse_seconds": 0.6455475422553718,
+        "exact_root_identities": {
+          "dense-0": "f1487e0b290a375b9e955a568815a9c164f8949b23817b00257d50a1473aa55c",
+          "dense-1": "1a2d3294528a8ccee9708266cf14e76af7a417a0012c331c1e41302a25e83c41"
+        },
+        "matrix_sha256": "d225b588c930fc32a0714bd5f56de03f49a319a133155c2eec11b09c69bd8e91",
+        "matrix_bytes": 1590,
+        "cap_and_cutoff_preflight": true,
+        "version": "candidate",
+        "profile": "dense",
+        "attempt": 1,
+        "source_sha256": "0b3cea7e4ce3a26c896957be255d9d9ababd299924af77f352ff2cbebb497030",
+        "max_rss_bytes": 218517504,
+        "raw_source_bytes": 4194304,
+        "receipt": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/retained-control/sdist-wheel-dense-1.json",
+          "sha256": "25605f96c86505a0b2604e29e2f9e55b2337ec2347ba3435ce79719b49b843c4",
+          "bytes": 773
+        }
+      }
+    }
+  },
+  "native_reused": {
+    "prior_candidate": "45741bdfbd2a169c565e01cc96443936f90f41f0",
+    "artifact": {
+      "path": ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/native36/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "sha256": "9f265b181864e3d1013ccf8d4600fadc29d50c1a2330ae04ceac412b2972f684",
+      "bytes": 7123924
+    },
+    "elf_sha256": "6114064fd006182a97d1949d464970e24e4940235af43c8ddc19347b417b022b",
+    "native_executions": 0
+  },
+  "previous_ri_qualification": {
+    "path": "docs/upgrades/ri/ri-full-closure-p12-installed-94.json",
+    "sha256": "cb7c3230707897a47f8337ef0728e1f82e964218baf901ebac24a8f4c6e9c07e",
+    "scoped_paths_preserved": true,
+    "untouched_full_roster_rerun": false
+  },
+  "composed_plan_links": {
+    "budget": {
+      "reserve_bytes": 5368709120,
+      "retained_bytes": 2097152,
+      "rss_bytes": 402653184,
+      "scratch": [],
+      "timeout_seconds": 60,
+      "workers": 1
+    },
+    "candidate": "02a6093cbea71451da5c109244530d633fc34b64",
+    "checks": {
+      "local_links": 5502,
+      "markdown_anchors": 1838
+    },
+    "observed_findings": [],
+    "observed_free_delta_bytes": 0,
+    "peak_rss_bytes": 62750720,
+    "plan_sha256": "48636a4bba2519706a2fda09cefb087faf88f2555f85c29a8b7ca46a30c16d89",
+    "prior_targets": [
+      "docs/upgrades/q121-16/IMPORTED_ACTION_FX_HISTORY_REPORT.md",
+      "docs/upgrades/q121-16/RECORDED_WORKING_MARGIN_REPORT.md",
+      "docs/upgrades/q121-16/PHYSICAL_ACTION_SCOPE_REPORT.md",
+      "docs/upgrades/q121-16/PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md",
+      "docs/upgrades/q121-16/PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md"
+    ],
+    "scratch_created": 0,
+    "status": "PASS",
+    "targets": 2774
+  },
+  "stopped_build_preflight": {
+    "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-034-installed-catalog-buffer-94/build-01.log",
+    "sha256": "049d826deee6c626f44ea495eb7d227c77517a4573c10fa42d55494aa8d32ec5",
+    "bytes": 1014
+  },
+  "cleanup": {
+    "status": "PASS",
+    "files_reverified": 126,
+    "host_processes_reviewed": 171,
+    "process_entries_unreadable": {},
+    "remaining_scratch_bytes": 0,
+    "final_scratch_removed": {
+      "allocated_bytes": 8433664,
+      "directories": 11,
+      "files": 4
+    },
+    "observed_final_free_bytes_change": 8437760,
+    "free_before": {
+      "bytes": 5393698816,
+      "inodes": 5635293
+    },
+    "free_after": {
+      "bytes": 5402136576,
+      "inodes": 5635309
+    },
+    "retained_lane_bytes": 10416240
+  },
+  "observed_serial_free_bytes_change": 75390976,
+  "approval": {
+    "release_ready": false,
+    "financial_runs": 0,
+    "optimizer_runs": 0,
+    "independent_looks": 0,
+    "ci_merge_release": false
+  },
+  "retained": {
+    "admission-plan.patch": "608bb6462d76e495ea0d90c1b31c0fe9830cc99f1d37cdd9dde189b2f4ae8973",
+    "admission.json": "026dd936af87bc751acb316ab6580c62c3c52bef97d18501610a536e28decc8e",
+    "admit.py": "eda80c23fb98eafecdc357e1d8ceb7d78ae7fa9de8536d3cb553214565b7b33d",
+    "build-01.log": "049d826deee6c626f44ea495eb7d227c77517a4573c10fa42d55494aa8d32ec5",
+    "build-02.log": "479b2663a89ac7c663c79d24db3d254a521d125c996d4c6c134c0e951f2a1edd",
+    "build-resumed.sh": "f064c04435704b53f36903a5d9a929856ee22263221a1e128760f1d2d44e9114",
+    "build.sh": "e59c1a8c8045e26ca6d3c2a1952aaba575dbe65bd05ebe46f46435a28cd67de6",
+    "check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+    "check_test_origins.py": "a9400f7011c5fa8279390afe48e9f4663657dc50feeb8bbfa2465c7336c40ccb",
+    "custody.json": "96a334f764a5c841a0c3eda997a054f5b8dd8a162ce88ab06381ea7457b4eaac",
+    "custody.py": "aecf75c2d519a5e20f665d2d9585ca3019b80877cc3396aed6c4a58d9676e124",
+    "installed-bench.py": "84650de16ee674223ca5bfbd0421847cf5d1e46e0acf558c10240775524ad5c9",
+    "journal.jsonl": "af0acfa90f3138f14b8a7b640d9228e83276e46357424bcd0c362134065961b1",
+    "logs/bench-sdist-wheel-dense.log": "7a8b9f6fc2b2a5bc96071b668f89f5f70c8608e82bb6ecf8b9edff4bea9694f3",
+    "logs/bench-sdist-wheel-sparse.log": "a59eb833d4ba4d5af33bfc4aa6c5848adca064dc67efc1a8dcbd779a947ffde5",
+    "logs/bench-wheel-dense.log": "d0a53c28cbd44572dfc27f8ba89aa75797dfdac39248ea185f6c4090aff5db3f",
+    "logs/bench-wheel-sparse.log": "eb2ee385b656122ea21f9ba5ce68654aaea62d1256213f695223e520dea67940",
+    "logs/build-direct.log": "6225e4c94c55e2ca4be6724d0d1e02ac2502f70acb32d6a244e0934f0d4cf655",
+    "logs/build-rebuilt.log": "f2e14298051da085214258116d6d69d15b6c4eff444161e20841b9f553a7fcf2",
+    "logs/composed-links.log": "457dffd3209ab3da747d04ecf6d51fb66d12602e092697dc0198f5aba508f309",
+    "logs/generate-fixtures.log": "fc43be37a511d9bd9efcc7559e5e7676ac646e78ed356bf943c12e823b80417c",
+    "logs/install-sdist-wheel.log": "8ce188d12f6ac12c4b4bc721736b1a3be894f6452e13e566fee5e18b4ae06771",
+    "logs/install-wheel.log": "9522cdc47f5edd8257a347336edfb33c8e5d05a58c3d8684964a2e12d58eb990",
+    "logs/retain-candidate.log": "c4e471fcd1729e96a091018341df502ed1b8fe636a1e4af8671276b54fc642db",
+    "logs/retire-direct.log": "d6e6848269146f2b4379c9d3f8f87f8d78a93ced421891a48c77b9a2dbc2c517",
+    "logs/retire-isolated-index.log": "3b78ece48f72091b5c88989089af624a803cf90dc7b0ec3e70d0823f4c5f34d3",
+    "logs/retire-rebuilt.log": "156a9d2146e30506bcdda5e3fb23208e6461131c96c694cfbd0129c5d9a796a3",
+    "logs/retire-sdist-wheel.log": "ba82ebd41d6042fecb56cc3d758ce9fe9a88fb36de26f9d16a8c6d05ed48f123",
+    "logs/retire-wheel.log": "32f18908bdbceffa606df3b747bb94d8845ab3b5951640f0ef59a0c6539ca9e0",
+    "logs/source-test-pins.log": "f5838d84716da006a82b3ce703f04327831c6a5f8099a439b7abefa25f8a7d1d",
+    "logs/stage-sync.log": "a8a1eb68f986e1a5e9bd3f39de3db71309c022bb198b6605404ebf8e41b7290a",
+    "logs/tests-sdist-wheel.log": "72de33b83a7fb1c1ded9e93aecf1d1d6e994f36de0e34162ee3e0ed218a08723",
+    "logs/tests-wheel.log": "6adfb6badc82481e90fe19c89f75ada37fd8cf098fe0a18695c7912104a879a3",
+    "logs/verify-delta.log": "78eb4ded2e16484b54af7fa4dee5e5d9a43b39e4fd71bc565553dc54242dc497",
+    "package.py": "177d555340cf2ad4c33ba8cf62a7521d3ad7b83bd35d3d8b5938183e8d1a2369",
+    "prune.py": "ac40fc90d0b3511a040f06a9caf33955380c3aacc900d1818c68a9c474073742",
+    "publish.py": "cd11e890f290e4a40b8f8dc2670adc4e508983340574e5ef48f355ed39ed3367",
+    "qualify-01.log": "7d25e74e497466a261e017ee3d95b8a52f74e9d14983be3ab960aa34820a6e05",
+    "qualify.sh": "1e0c346870686d8484742e9ef909a3971f677227218d58265b7c2ff1c076291e",
+    "retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "retained-control/candidate-parent-relative.pack": "73779d451b88d563dd356a0571ebfbea1f012bd4b15a0ef8720b883a98520259",
+    "retained-control/candidate_pack.json": "4a11c36889d7fa23421735cd61d2f0094cad13ddd18441c9f0f4cb78b9304704",
+    "retained-control/composed-links.json": "be7f23794be985b6905053264bac30da23b6471af39fa82d6e748052b6571664",
+    "retained-control/consumer-verification.json": "2a7173904b8c8df6894e1bf22cdba112d11741533fdca6a56f001bac93aedb31",
+    "retained-control/differential-members.json": "43e00babdad4559cb847ec3b9463d496da4db274c19e6ab7ecda228014615796",
+    "retained-control/direct-receipt.json": "3edbb7dd962ad94464d5d05478ee008ce11f522e8e8e7c09f447669843ada0aa",
+    "retained-control/package-source.json": "98f5404bf22fb1faae69886ef5e8f8ce89809317581b3e335d2696b8c25ac834",
+    "retained-control/producer.json": "e6c46ed1044e42cb094a40e0d66b3b21372298674683a6aea5c16d0d6d2b1aa8",
+    "retained-control/pytest-sdist-wheel.xml": "08be63a1fd20aa8d627952f8fc485ab6f0f60a1f24d864bb9aae48f7fdb1964d",
+    "retained-control/pytest-wheel.xml": "14c82b117fb0e437d39e539867438364077dee0ce3c4bc0ef7339fc7c096a6f5",
+    "retained-control/retirement-direct.json": "311642f71b0a4b01f1319d461bebc0ce060d1f9121c7e289001b78e78dc043ac",
+    "retained-control/retirement-isolated-index.json": "439e2a20bd8b3b66174145028f12e85c39b2c5ffe587d76917044cc0c0f1a218",
+    "retained-control/retirement-rebuilt.json": "bdf16d7b7c9be27f80eb352d0b7a7f3acb27291bfe33d0a212637f290a315d8c",
+    "retained-control/retirement-sdist-wheel.json": "61488b47bcceb0efe628fb006a44e66fd207139f73d814511557f5d9f8eee73c",
+    "retained-control/retirement-wheel.json": "6a39d5a2d3b6904d48c823902c3941905971cd51a40c55b77739eb5f30c15409",
+    "retained-control/sdist-wheel-dense-1.json": "25605f96c86505a0b2604e29e2f9e55b2337ec2347ba3435ce79719b49b843c4",
+    "retained-control/sdist-wheel-sparse-1.json": "797c9e47b1fefcd3108d11eb25b46a9f6172d3157ad46aac34a3e689c3ca0dca",
+    "retained-control/synchronization.json": "98f5404bf22fb1faae69886ef5e8f8ce89809317581b3e335d2696b8c25ac834",
+    "retained-control/test-origin-pins.json": "5a55220be6fee90b0c7557ec9190d9bad0ddc642cfa1aee00afd0eebb38ea1b9",
+    "retained-control/wheel-dense-1.json": "75576ac2f91d48fe81ef863325f076a8181710ff6aa82114d33d8d52fe181be5",
+    "retained-control/wheel-sparse-1.json": "2779e22c235ec5e4cad8710d6acb283ddf52fd20a2287076253b4c12b6e25c1f",
+    "run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "stage_sync.py": "98667a2bc772a1600848170e57ee961f72f9640e4818dc3038b638959ff0ac19",
+    "suite.txt": "688a2db9a0c55d486374eb3fca71ac10892e2f3cf6a87ba35c5c81a1c3184797",
+    "synthetic-inputs.json": "48ea4dab47d2e9d58805b909d0366bc349ba9f084501f0acb0cfb1deb6020600",
+    "verify-consumers.py": "f4162f28f495dd6c9e0357dd09db0982ca331f466bb6e8c73b05e438125fa93c",
+    "verify_package_delta.py": "b9f7bddd7867d7df5a5df951be224280040876cc3b6bdc94a0188ecde0a1fbbf"
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "approved_composition": {
+    "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+    "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+    "source_parent": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7"
+  },
+  "artifact_sha256": {
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1.tar.gz": "cb67a1373a4d11c2d3cf5248c7f5daafce7d3cc83a61851cebde5e4c9132c444",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/venue-native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "5fa3aa1d0a24f8bac41b1f79fbb3df0982ac5091d05469b73738c7de375f8801"
+  },
+  "closing_tests": {
+    "OMA:MAR-07": {
+      "capability": "financial_tiered_maintenance_v1",
+      "expected": "exact threshold selection and deductions, post-fee admit at equality and deny below",
+      "gaps": [
+        "authenticated account effective tiers",
+        "broader joint-risk and product scopes"
+      ],
+      "owner": "OMA schedule and Q121 native margin",
+      "route": "QuantBTEndpoint.fill_replay and event_driven with committed live V2 order risk",
+      "scope": "one physical account and one linear instrument, OKX BTC-USDT-SWAP and Binance BTCUSDT",
+      "status": "PASS_LOCAL_MODELED"
+    },
+    "OMA:RES-03": {
+      "capability": "financial_order_quota_borrow_v1",
+      "expected": "hold until effective cancel, actual shortfall draw with fill, age debt from draw, durable restoration",
+      "gaps": [
+        "joint risk and other spot routes",
+        "private eligibility and Binance borrow-on-placement"
+      ],
+      "owner": "OMA policy and Q121 matching and ledger",
+      "route": "QuantBTEndpoint.event_driven input_mode=orders plus audited durable stream",
+      "scope": "OKX Lv1 ordinary spot limit sell on quote opportunities",
+      "status": "PASS_LOCAL_MODELED"
+    }
+  },
+  "document_id": "QBT-OMA-UPGRADE-V1.2",
+  "evidence_sha256": {
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/admission.json": "6eb9a9c507090c96ea994af35c177b5aa8a7d5171a8d018b3552aede6b304a58",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/candidate-overlap.json": "b31f084f9e032d49334588289069faa12cf0274a9f35da7df140f98fa993709c",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/cleanup-first-failure.txt": "a83cb7ef9ac36ea39a3639dafdc75698d284234b748083193ddf9d4b4e86aae2",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/cleanup.json": "40c95b41997c3b6748a3a08768839d0ace90f2f93e52ec9b42cafc01bd63ca6c",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/installed-direct.json": "4b51ca97a0b25702b785e1dbc9cf9c81df9108eea21d4140275b463c2f7c81f7",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/installed-rollback.json": "2d4cf776ddd7ce9967fd23b434fe8959130f128b2673caff3065de890783d77f",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/installed-sdist.json": "d94ba924e483cb792ce67a6c540dcbb4ea06cb26809ee3bcd7ffb30be6118959",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-direct-first-failed.stderr": "df736d4fff3d2c1d9d3785c52ebf80d4b451ebada188c90e0bba471c61a4df1c",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-direct.json": "fc4d46c8babd52a240eb38fd0aaa0fe16dbf3770f8ec7cf823e77959c28d30f4",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/live-margin-sdist.json": "5c25471f764e07e6f7d6e5f09821b504470bdf0ddf88b8b66b1b40273615ca15",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/mar07-build.log": "e89f5132d3f70a4a0d775ac3a69c8b78a77404707d2be79e79f1d010e8433632",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/package.json": "f5f7c994ec5213783af7b0e64a45db793d4841ae23f79b539e38575bbaa5ae19",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/res03-pytest-first.log": "ee846babe573af2e60baa52f26e65470b9d7637debf7284172903143186822f2",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-build-retry.log": "88a5bb4e5fc0ee2d222affbe61113b558df9651152b28a90a6ff14effa721021",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-build.log": "b8507786dd1e453dc57ca9cb5d5e89bba7cd48974c5773bd3abe5047762f2e7f",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-direct-collection-failed.xml": "a1ff692e36f566bd2495a7b083979d42b40babecb1ec0956d8aac22743c4b9c3",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-direct.log": "6b6dddcce79a63aad4a68a5891f3245f33a6f8c1d19a5247dff5e414feaf7030",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-direct.xml": "df95f76ceb3780d051f107262df49a195daaaad5ab3d1bde8f18c95db07efb27",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-rollback.log": "d879c3c47aa86f027898bfdc785869dc11ed71e8c0eca873000aed79d678b015",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-sdist.log": "d896b2f7b14af52b4da0348fa5ce1157d5679e9369e28e96872465bead5e0e41",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-installed-sdist.xml": "d80480bbb919953ebd0e9390cc59a0147b6e1416e8e7872cf370d912df49f736",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-source.log": "a9b3c7750f101b992a0a107b6fc23d9d43a893559196f78a14d87598cf9a70ca",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-50/venue-source.xml": "4c174c3cb91c914c8b9aec289d02e10d451a20004528eccd7d09c1eed0ec14e5"
+  },
+  "exact_package_members": 838,
+  "final_exit_open": [
+    "independent candidate reviewer",
+    "mandatory producer and reader or source authority inputs",
+    "named destination and exact integrated acceptance"
+  ],
+  "guide_sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+  "live_margin_order_gate": {
+    "direct": [
+      {
+        "cash": 750,
+        "expected_maintenance": 250,
+        "fills": [
+          [
+            1,
+            0,
+            7,
+            500,
+            "100"
+          ]
+        ],
+        "final_nav": 250.0,
+        "lots": 500,
+        "reasons": [
+          null,
+          null
+        ],
+        "risk_status": "SolventAndLiquid"
+      },
+      {
+        "cash": 749,
+        "expected_maintenance": 250,
+        "fills": [],
+        "final_nav": 749.0,
+        "lots": 500,
+        "reasons": [
+          "order risk worsens maintenance deficit"
+        ],
+        "risk_status": "SolventAndLiquid"
+      },
+      {
+        "cash": 1150,
+        "expected_maintenance": 450,
+        "fills": [
+          [
+            1,
+            0,
+            7,
+            700,
+            "100"
+          ]
+        ],
+        "final_nav": 450.0,
+        "lots": 700,
+        "reasons": [
+          null,
+          null
+        ],
+        "risk_status": "SolventAndLiquid"
+      },
+      {
+        "cash": 1149,
+        "expected_maintenance": 450,
+        "fills": [],
+        "final_nav": 1149.0,
+        "lots": 700,
+        "reasons": [
+          "order risk worsens maintenance deficit"
+        ],
+        "risk_status": "SolventAndLiquid"
+      }
+    ],
+    "sdist": [
+      {
+        "cash": 750,
+        "expected_maintenance": 250,
+        "fills": [
+          [
+            1,
+            0,
+            7,
+            500,
+            "100"
+          ]
+        ],
+        "final_nav": 250.0,
+        "lots": 500,
+        "reasons": [
+          null,
+          null
+        ],
+        "risk_status": "SolventAndLiquid"
+      },
+      {
+        "cash": 749,
+        "expected_maintenance": 250,
+        "fills": [],
+        "final_nav": 749.0,
+        "lots": 500,
+        "reasons": [
+          "order risk worsens maintenance deficit"
+        ],
+        "risk_status": "SolventAndLiquid"
+      },
+      {
+        "cash": 1150,
+        "expected_maintenance": 450,
+        "fills": [
+          [
+            1,
+            0,
+            7,
+            700,
+            "100"
+          ]
+        ],
+        "final_nav": 450.0,
+        "lots": 700,
+        "reasons": [
+          null,
+          null
+        ],
+        "risk_status": "SolventAndLiquid"
+      },
+      {
+        "cash": 1149,
+        "expected_maintenance": 450,
+        "fills": [],
+        "final_nav": 1149.0,
+        "lots": 700,
+        "reasons": [
+          "order risk worsens maintenance deficit"
+        ],
+        "risk_status": "SolventAndLiquid"
+      }
+    ]
+  },
+  "native_elf_sha256": {
+    "direct": "cb84f8545177a54e0b2222f0221ae2548ea87bd5cde1bab5fe8b4cd17e22fc97",
+    "sdist": "cb84f8545177a54e0b2222f0221ae2548ea87bd5cde1bab5fe8b4cd17e22fc97"
+  },
+  "resources": {
+    "cleanup_observed_bytes": 567271424,
+    "cleanup_observed_inodes": 6898,
+    "free_bytes_after": 12221919232,
+    "test_and_packaging_rss_bytes": {
+      "package": 148357120,
+      "venue-build-retry": 856571904,
+      "venue-installed-direct": 406822912,
+      "venue-installed-sdist": 406654976,
+      "venue-source": 402493440
+    }
+  },
+  "ri_reader_source_checkpoint": {
+    "commit": "2a0eea4edebc425b8a0304dc39d41b7ab214aafe",
+    "member_sha256": {
+      "docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.json": "d05d33306994cef74ed422ac6909124a98ddef88eaec4a53169afa4e2482da0d",
+      "docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.md": "2b61c6f20a5c5125d1a50708c1d847954858848b5ed92d8f9f7a06fe9ea9e2bd"
+    },
+    "purpose": "read-only textual preview and affected reader contract",
+    "runtime_reader_replayed": false
+  },
+  "rollback": {
+    "legacy_spot_witness": "PASS",
+    "new_opt_in_guards": 3,
+    "predecessor_wheel_sha256": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+  },
+  "schema": "quantbt.oma.venue_policy_runtime.v1",
+  "sibling_heads": {
+    "Q121": {
+      "approved_pin": "fd80034017df2cdc9c6a6cc721689429118810aa",
+      "compared_head": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+      "head_summary": "Preserve predeclared quotes and recorded fills across native owners",
+      "overlaps": [
+        "rust/crates/quantbt-engine/src/account/carry/audit_snapshot.rs",
+        "rust/crates/quantbt-engine/src/account/carry/financial.rs",
+        "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs",
+        "rust/crates/quantbt-engine/src/account/carry/orders/financial.rs",
+        "rust/crates/quantbt-engine/src/account/carry/orders/mod.rs",
+        "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs",
+        "rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs",
+        "rust/native_event/src/financial_transport.rs",
+        "src/quantbt/core/financial_transport.py",
+        "src/quantbt/core/order_risk_observations.py"
+      ]
+    },
+    "RI": {
+      "approved_pin": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+      "compared_head": "fde0189557587dff98b23d639d29457efa9a4f9e",
+      "head_summary": "Register Q121 140 market and report evidence and refresh RI handoff",
+      "overlaps": []
+    }
+  },
+  "source": {
+    "candidate": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+    "margin_commit": "757349325d0398eec1a0faa222729c3ba9f2c7db",
+    "worktree": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/scratch/candidate"
+  },
+  "source_manifest": {
+    "path": "docs/upgrades/oma/venue_profile_specs/okx-binance-public-2026-12-01.json",
+    "sha256": "04d1d2851cc2b160be6ef39d26072037ce3f0306b218e641ce0d129f6fc201c3"
+  },
+  "status": "LOCAL_MODELED_CLOSING_TESTS_PASS_FINAL_OMA12_OPEN",
+  "tests": {
+    "direct": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 502
+    },
+    "sdist": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 502
+    },
+    "source": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 502
+    }
+  }
+}

@@ -136,7 +136,10 @@ class ResearchAuditArtifactV1:
 
     def finalize_financial(self, result: Any) -> None:
         """Attach selected-final financial retention without replaying execution."""
-
+        from ..backends.financial_wfo_runtime import FinancialWfoResultV1
+        if isinstance(result, FinancialWfoResultV1):
+            from .financial_research_audit import finalize_financial_wfo_audit
+            return finalize_financial_wfo_audit(self, result)
         equity = getattr(result, "equity", None)
         if equity is None:
             raise ResearchAuditError("selected-final financial retention requires a result with an equity path")

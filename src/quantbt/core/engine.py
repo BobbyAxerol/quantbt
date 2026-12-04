@@ -23,6 +23,8 @@ slippage            fraction applied at execution price; always a cost
 import numpy as np
 from numba import njit
 
+from . import numba_portfolio_work as _portfolio_work
+
 
 @njit(cache=True)
 def _quantize_signed_qty(qty: float, price: float, contract_size: float, qty_step: float, min_qty: float, min_notional: float) -> float:
@@ -714,6 +716,7 @@ def _engine_portfolio(
     min_notionals=None,
     funding_paid=None,
     attribution=None,
+    work=None,
 ):
     """
     Numba portfolio simulation kernel.
@@ -722,6 +725,7 @@ def _engine_portfolio(
     The kernel applies cross-margin buying-power gates and returns the actual
     accepted positions, equity, per-symbol cumulative PnL, fees, and turnover.
     """
+    _portfolio_work.begin(work)
     equity_curve = np.zeros(n_bars, dtype=np.float64)
     pos_out      = np.zeros((n_bars, n_syms), dtype=np.float64)
     sym_pnl      = np.zeros((n_bars, n_syms), dtype=np.float64)
@@ -735,14 +739,20 @@ def _engine_portfolio(
     liq_flag     = False
     liq_idx      = -1
 
+    _portfolio_work.started(work)
     equity_curve[0] = equity
+    _portfolio_work.opening(work)
 
     for i in range(1, n_bars):
+        _portfolio_work.enter(work, i)
         if liq_flag:
             equity_curve[i] = 0.0
             for s in range(n_syms):
                 pos_out[i, s] = 0.0
                 sym_pnl[i, s] = current_pnl[s]
+            if work is not None:
+                _portfolio_work.bump(work, _portfolio_work.TAIL_STEPS)
+            _portfolio_work.complete(work, i)
             continue
 
         # 1. Mark carried positions to close.
@@ -774,6 +784,9 @@ def _engine_portfolio(
                 pos_out[i, s] = 0.0
                 sym_pnl[i, s] = current_pnl[s]
             equity_curve[i] = 0.0
+            if work is not None:
+                _portfolio_work.bump(work, _portfolio_work.LIQUIDATIONS)
+            _portfolio_work.complete(work, i)
             continue
 
         # 3. Funding on carried positions. Funding rates are per event.
@@ -805,9 +818,14 @@ def _engine_portfolio(
                 pos_out[i, s] = 0.0
                 sym_pnl[i, s] = current_pnl[s]
             equity_curve[i] = 0.0
+            if work is not None:
+                _portfolio_work.bump(work, _portfolio_work.LIQUIDATIONS)
+            _portfolio_work.complete(work, i)
             continue
 
         # 4. Cross-margin buying-power gate for target portfolio.
+        if work is not None:
+            _portfolio_work.bump(work, _portfolio_work.REBALANCES)
         cur_im = 0.0
         target_im = 0.0
         target_mm = 0.0
@@ -824,6 +842,7 @@ def _engine_portfolio(
             target_mm += abs(target_pos[i, s]) * c * cs * maint_ratio
 
             delta = target_pos[i, s] - current_pos[s]
+            _portfolio_work.submitted(work, target_pos[i, s], current_pos[s], delta)
             if not np.isfinite(target_pos[i, s]):
                 invalid_target = True
             if current_pos[s] * target_pos[i, s] < 0.0 or abs(target_pos[i, s]) > abs(current_pos[s]) + 1e-12:
@@ -866,6 +885,8 @@ def _engine_portfolio(
 
                     turn_arr[i] += tv
                     current_pos[s] = target_pos[i, s]
+                    if work is not None:
+                        _portfolio_work.bump(work, _portfolio_work.EXECUTED_LEGS)
 
         # 6. Post-fee maintenance check.
         close_mm = 0.0
@@ -884,6 +905,9 @@ def _engine_portfolio(
                 pos_out[i, s] = 0.0
                 sym_pnl[i, s] = current_pnl[s]
             equity_curve[i] = 0.0
+            if work is not None:
+                _portfolio_work.bump(work, _portfolio_work.LIQUIDATIONS)
+            _portfolio_work.complete(work, i)
             continue
 
         for s in range(n_syms):
@@ -892,6 +916,9 @@ def _engine_portfolio(
 
         equity_curve[i] = equity
 
+        _portfolio_work.complete(work, i)
+
+    _portfolio_work.returned(work)
     return equity_curve, pos_out, sym_pnl, fee_arr, slip_arr, turn_arr, liq_flag, liq_idx
 
 
@@ -925,6 +952,7 @@ def _engine_portfolio_equity_sizing(
     tradable: np.ndarray,
     funding_paid=None,
     attribution=None,
+    work=None,
 ):
     """
     Portfolio kernel for sizing modes which depend on live equity.
@@ -939,6 +967,7 @@ def _engine_portfolio_equity_sizing(
       0 = longshort, 1 = market_neutral, 2 = directional, 3 = equal_weight,
       4 = risk_parity, 5 = beta_neutral.
     """
+    _portfolio_work.begin(work)
     equity_curve = np.zeros(n_bars, dtype=np.float64)
     target_out = np.zeros((n_bars, n_syms), dtype=np.float64)
     pos_out = np.zeros((n_bars, n_syms), dtype=np.float64)
@@ -954,14 +983,20 @@ def _engine_portfolio_equity_sizing(
     equity = init_capital
     liq_flag = False
     liq_idx = -1
+    _portfolio_work.started(work)
     equity_curve[0] = equity
+    _portfolio_work.opening(work)
 
     for i in range(1, n_bars):
+        _portfolio_work.enter(work, i)
         if liq_flag:
             equity_curve[i] = 0.0
             for s in range(n_syms):
                 pos_out[i, s] = 0.0
                 sym_pnl[i, s] = current_pnl[s]
+            if work is not None:
+                _portfolio_work.bump(work, _portfolio_work.TAIL_STEPS)
+            _portfolio_work.complete(work, i)
             continue
 
         for s in range(n_syms):
@@ -991,6 +1026,9 @@ def _engine_portfolio_equity_sizing(
                 pos_out[i, s] = 0.0
                 sym_pnl[i, s] = current_pnl[s]
             equity_curve[i] = 0.0
+            if work is not None:
+                _portfolio_work.bump(work, _portfolio_work.LIQUIDATIONS)
+            _portfolio_work.complete(work, i)
             continue
 
         if is_funding_bar[i] and use_funding:
@@ -1021,6 +1059,9 @@ def _engine_portfolio_equity_sizing(
                 pos_out[i, s] = 0.0
                 sym_pnl[i, s] = current_pnl[s]
             equity_curve[i] = 0.0
+            if work is not None:
+                _portfolio_work.bump(work, _portfolio_work.LIQUIDATIONS)
+            _portfolio_work.complete(work, i)
             continue
 
         sum_abs_sig = 0.0
@@ -1075,6 +1116,8 @@ def _engine_portfolio_equity_sizing(
         slip_est = 0.0
         invalid_target = False
         pure_reduction = True
+        if work is not None:
+            _portfolio_work.bump(work, _portfolio_work.REBALANCES)
         for s in range(n_syms):
             c = closes[i, s]
             cs = contract_sizes[s]
@@ -1083,6 +1126,7 @@ def _engine_portfolio_equity_sizing(
             target_im += abs(target_units[s]) * c * cs / lev
             target_mm += abs(target_units[s]) * c * cs * maint_ratio
             delta = target_units[s] - current_pos[s]
+            _portfolio_work.submitted(work, target_units[s], current_pos[s], delta)
             if not np.isfinite(target_units[s]):
                 invalid_target = True
             if current_pos[s] * target_units[s] < 0.0 or abs(target_units[s]) > abs(current_pos[s]) + 1e-12:
@@ -1122,6 +1166,8 @@ def _engine_portfolio_equity_sizing(
                         attribution[i, s, 1] += slip
                     turn_arr[i] += tv
                     current_pos[s] = target_units[s]
+                    if work is not None:
+                        _portfolio_work.bump(work, _portfolio_work.EXECUTED_LEGS)
 
         close_mm = 0.0
         for s in range(n_syms):
@@ -1139,6 +1185,9 @@ def _engine_portfolio_equity_sizing(
                 pos_out[i, s] = 0.0
                 sym_pnl[i, s] = current_pnl[s]
             equity_curve[i] = 0.0
+            if work is not None:
+                _portfolio_work.bump(work, _portfolio_work.LIQUIDATIONS)
+            _portfolio_work.complete(work, i)
             continue
 
         for s in range(n_syms):
@@ -1146,6 +1195,9 @@ def _engine_portfolio_equity_sizing(
             sym_pnl[i, s] = current_pnl[s]
         equity_curve[i] = equity
 
+        _portfolio_work.complete(work, i)
+
+    _portfolio_work.returned(work)
     return equity_curve, target_out, pos_out, sym_pnl, fee_arr, slip_arr, turn_arr, liq_flag, liq_idx
 
 

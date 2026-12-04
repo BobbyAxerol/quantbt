@@ -1,0 +1,17 @@
+{
+  "schema": "quantbt.q12107.acceptance_coverage.v1",
+  "status": "LOCAL_SNAPSHOT_CONFORMANCE_PASS_WITH_DOWNSTREAM_INTEGRATION_ROWS",
+  "public_route": "QuantBTEndpoint.fill_replay(accounting_backend=native_currency_v1).simulate(financial_request=...) whole native request",
+  "source_manifest": "2865f409c10bce7ea6c91d91044509d7b6af4c73daeafe717361cb9f1905ed89",
+  "proof": ".maturin/q121-07/attempt-001/native-final-v3.xml",
+  "evidence_axes": {"contract_conformance": "PASS_WITHIN_FIXED_SNAPSHOT_SCOPE", "observed_data_integration": "NOT_APPLICABLE_NO_VENUE_HISTORY_CLAIM", "empirical_model_calibration": "NOT_RUN_NOT_CLAIMED"},
+  "rows": [
+    {"ids": ["T11", "T12", "T13", "T14", "T15"], "controls": "quota, tiers, liability exposure, shared reservations, physical partitions", "tests": ["test_collateral.py", "test_liquidity_and_carry.py", "test_planner.py", "test_review_boundaries.py"], "status": "PASS_SCOPED_ARITHMETIC_AND_PREVIEW"},
+    {"ids": ["T58"], "controls": "short option post-fill risk and exact financial preview", "tests": ["test_short_premium_option_shock_preserves_signed_value_and_actual_cash"], "status": "ASSESSMENT_PASS_ORDER_ADMISSION_INTEGRATION_PENDING_08_11"},
+    {"ids": ["T59", "T60", "E121-27", "E121-28", "E121-29", "R121-09"], "controls": "closing hedge, joint shocks, full-value debt/FX, cache equality", "tests": ["test_scenarios_and_paths.py", "test_factor_bands.py", "test_cache.rs"], "status": "PASS_SCOPED_SNAPSHOT_AND_PLANNER"},
+    {"ids": ["E121-19", "E121-30", "E121-44", "HDA-14", "CAU-07"], "controls": "due/recall, commitments, terminal obligations, partitions, known-at rejection", "tests": ["test_liquidity_and_carry.py", "test_vintages_and_identity.py", "test_review_boundaries.py"], "status": "PASS_SCOPED_SNAPSHOT_NO_FULL_MATCHING_CLAIM"},
+    {"ids": ["HDA-16"], "controls": "account/factor bands, null risk and exact residual-time reducer", "tests": ["test_factor_bands.py", "products/residual.rs::golden_partial_hedge_integral_is_27_not_projected_zero"], "status": "PRIMITIVE_PASS_ORDER_TIME_SERIES_INTEGRATION_PENDING_11_12_15"},
+    {"ids": ["HDA-05", "HDA-06", "HDA-07"], "controls": "existing independent inverse/option FD oracles revalidated on current native source, plus scoped factors/scenarios", "tests": ["tests/products_q12106/test_public_risk.py", "test_factor_bands.py"], "status": "PASS_CURRENT_SOURCE_FIXED_STATE_NOT_POLICY_REHEDGE"},
+    {"ids": ["T64", "LEG-09", "ATM-06"], "controls": "07 arithmetic/planner/fee preview only; actual execution and atomic liquidity pending08/11/12", "status": "PLANNING_COMPONENT_PASS_FULL_CHAIN_INTEGRATION_PENDING"}
+  ]
+}

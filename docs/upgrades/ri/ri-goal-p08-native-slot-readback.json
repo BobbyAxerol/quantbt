@@ -1,0 +1,233 @@
+{
+  "schema": "quantbt.ri.goal_phase_08_native_slot_readback.v1",
+  "phase": 8,
+  "status": "NATIVE_PACKAGE_COMPONENTS_VERIFIED_SLOT_REPLAY_PLAN_ONLY",
+  "steps": {
+    "36": "PARTIAL_SAME_OPENING_CONTROLS_MATCHED_POLICY_MISSING",
+    "37": "PARTIAL_NATIVE_ORDER_RESERVE_RELEASE_FILL_AND_RECEIPT_JOIN",
+    "38": "PARTIAL_EXACT_ORIGINAL_COMPONENTS_ADOPTED_MATCHED_ARMS_MISSING",
+    "39": "PARTIAL_CASH_COST_AND_INCOMPATIBILITY_VERIFIED",
+    "40": "PASS_SCOPE_LIMITED_INSTALLED_READBACK_AND_PLAN_ONLY"
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-10/goal-native-slot-readback-01/attempt-001/admission.json",
+    "sha256": "a2473503bdef8545ff117c54fb1b8631444ab2a3a1a325c8cc0a21835c8465d3"
+  },
+  "source": {
+    "ri": "45cefb57e242a39afca57909eea1dbe35b3dc6e1",
+    "q121": "7ff1fe9e4b623e449875d5bcf7bedec499a45c9f",
+    "candidate_commit": "4d68b57c1ffc9bf0f50795e7dfae3e5062049f4d",
+    "candidate_tree": "5fa0de2b52b21390fdfd6aa91c39e9372c9578a7"
+  },
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "356970bb49041e47ad01631c9a14ba8b0a04d3bb49804cdb0aa47f5a2f1a3e15",
+      "bytes": 2455876
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "65dfd12cd13001433978c3bebaf1bf2ab34bc3d090f002a729f6174a713a8a5c",
+      "bytes": 2069463
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/goal-native-risk-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "356970bb49041e47ad01631c9a14ba8b0a04d3bb49804cdb0aa47f5a2f1a3e15",
+      "bytes": 2455876
+    }
+  },
+  "verification": {
+    "targets": {
+      "source": {
+        "tests": 53,
+        "junit": {
+          "path": "upgrade/private/ri/RI-10/goal-native-slot-readback-01/attempt-001/retained-control/pytest-source.xml",
+          "sha256": "656376acc76f78a6c3ba99c4e43cc431ed4d182de641e7023ef8c29d28835137"
+        },
+        "readback": {
+          "path": "upgrade/private/ri/RI-10/goal-native-slot-readback-01/attempt-001/retained-control/source.json",
+          "sha256": "9df064a0ba7e421e677c1bb47f90e3a380620ba7a4ffa8ebd2ce598704c56c29"
+        }
+      },
+      "wheel": {
+        "tests": 53,
+        "junit": {
+          "path": "upgrade/private/ri/RI-10/goal-native-slot-readback-01/attempt-001/retained-control/pytest-wheel.xml",
+          "sha256": "19990cbfa23e2ffd4614b5b8bc10d06b6766ee02150b5eb34463f3a1e54a64ad"
+        },
+        "readback": {
+          "path": "upgrade/private/ri/RI-10/goal-native-slot-readback-01/attempt-001/retained-control/wheel.json",
+          "sha256": "9df064a0ba7e421e677c1bb47f90e3a380620ba7a4ffa8ebd2ce598704c56c29"
+        }
+      },
+      "sdist-wheel": {
+        "tests": 53,
+        "junit": {
+          "path": "upgrade/private/ri/RI-10/goal-native-slot-readback-01/attempt-001/retained-control/pytest-sdist-wheel.xml",
+          "sha256": "cd3048554aeaf6066ce67ecde0f69a85fd4011cf3a47ce1d4652fec1694f5628"
+        },
+        "readback": {
+          "path": "upgrade/private/ri/RI-10/goal-native-slot-readback-01/attempt-001/retained-control/sdist-wheel.json",
+          "sha256": "9df064a0ba7e421e677c1bb47f90e3a380620ba7a4ffa8ebd2ce598704c56c29"
+        }
+      }
+    },
+    "result": {
+      "opening_control": {
+        "account_id": 7,
+        "opening_count": 2000,
+        "reporting_currency_id": 0
+      },
+      "disposition": "PLAN_ONLY",
+      "first_verified_difference": {
+        "fields": [
+          "package_order_roster",
+          "original_evaluation_horizon",
+          "native_spot_profile"
+        ],
+        "status": "INCOMPATIBLE_REGISTERED_CONTRACTS"
+      },
+      "unavailable": [
+        "SAME_CAPITAL_MATCHED_SLOT_POLICY_ARMS",
+        "EXACT_CAMPAIGN_OPPORTUNITY_AND_ADMISSION_ROSTER",
+        "REJECT_MISS_EXPIRY_ROSTER",
+        "PRIORITY_AND_RESOURCE_DISPLACEMENT",
+        "FULL_SLOT_PROTECTED_REDUCE_RISK"
+      ],
+      "books": {
+        "shared-package-actions-50/candidate-v2/wheel/static/shared/22/original-native.pkl.gz": {
+          "horizon": 22,
+          "closing_count": 1996,
+          "total_fee_count": 4,
+          "source_sha256": "5604aca55caf6659a0a1c90aee5c177f31c001fb4c2659c97c093c73d0aa3b23",
+          "pending_packages": [
+            92
+          ],
+          "live_reservations": [],
+          "actual_fill_rows": 4,
+          "original_reservation_rows": 4
+        },
+        "shared-package-actions-50/candidate-v2/wheel/static/shared/24/original-native.pkl.gz": {
+          "horizon": 24,
+          "closing_count": 1996,
+          "total_fee_count": 4,
+          "source_sha256": "299464893c75cce6ace3e31631647853c059ab084cf4891400f57a39765af450",
+          "pending_packages": [],
+          "live_reservations": [],
+          "actual_fill_rows": 4,
+          "original_reservation_rows": 4
+        },
+        "shared-package-actions-50/candidate-v2/wheel/stream/shared/suffix/original-native.pkl.gz": {
+          "horizon": 24,
+          "closing_count": 1996,
+          "total_fee_count": 4,
+          "source_sha256": "bfe9b92e21869aa13d36b33e61782713add9d81739ea602c505334bb45a6fe96",
+          "pending_packages": [],
+          "live_reservations": [],
+          "actual_fill_rows": 4,
+          "original_reservation_rows": 4
+        },
+        "shared-package-conversion-51/candidate/wheel/static/borrowed/31/native.pkl.gz": {
+          "horizon": 31,
+          "closing_count": 2060,
+          "total_fee_count": 8,
+          "source_sha256": "3da478b1459e4310a4943d2dede1868e2d5d0c982dd1a71a60329d418a92e0c3",
+          "pending_packages": [],
+          "live_reservations": [],
+          "actual_fill_rows": 8,
+          "original_reservation_rows": 8
+        },
+        "shared-package-conversion-51/candidate/wheel/static/normal/27/native.pkl.gz": {
+          "horizon": 27,
+          "closing_count": 1841,
+          "total_fee_count": 7,
+          "source_sha256": "f3a812d7abebf8c3bf19c225df204daed0b4f8da8e7e713eb52fb2f35c43b9f6",
+          "pending_packages": [],
+          "live_reservations": [
+            92
+          ],
+          "actual_fill_rows": 7,
+          "original_reservation_rows": 8
+        },
+        "shared-package-conversion-51/candidate/wheel/static/normal/29/native.pkl.gz": {
+          "horizon": 29,
+          "closing_count": 2020,
+          "total_fee_count": 8,
+          "source_sha256": "5c90942279f49dbbeb9a492b6387b8b9ab5e94a6684cea430e7ce8201ac4465f",
+          "pending_packages": [
+            92
+          ],
+          "live_reservations": [],
+          "actual_fill_rows": 8,
+          "original_reservation_rows": 8
+        },
+        "shared-package-conversion-51/candidate/wheel/static/normal/31/native.pkl.gz": {
+          "horizon": 31,
+          "closing_count": 2020,
+          "total_fee_count": 8,
+          "source_sha256": "26d6399379b6bbcceb9bbc7e69aed2789c6284786345a7f42f6c3d663463a1eb",
+          "pending_packages": [],
+          "live_reservations": [],
+          "actual_fill_rows": 8,
+          "original_reservation_rows": 8
+        },
+        "shared-package-conversion-51/candidate/wheel/stream/suffix/native.pkl.gz": {
+          "horizon": 31,
+          "closing_count": 2020,
+          "total_fee_count": 8,
+          "source_sha256": "6f6145aa2dc1c45fd496ad00a1d6dcaa94d857b39e03e9ee20b82212e7af7670",
+          "pending_packages": [],
+          "live_reservations": [],
+          "actual_fill_rows": 8,
+          "original_reservation_rows": 8
+        }
+      }
+    },
+    "original_financial_replays": 0,
+    "retained_failed_attempts": [
+      {
+        "event": "END",
+        "key": "cold-source",
+        "utc": "2026-11-28T17:55:07.564191+00:00",
+        "exit_code": 1,
+        "sha256": "8e95154716118197e4065ca10f4073b53263a487989120b9dea73d453eab5bd2"
+      }
+    ]
+  },
+  "cleanup": {
+    "path": "upgrade/private/ri/RI-10/goal-native-slot-readback-01/attempt-001/custody.json",
+    "sha256": "7b1979000dba0bb95409bdb976efbcc6be4a224a312ab3fd4be50f9fa07adcea",
+    "protected_paths": 60,
+    "remaining_scratch_bytes": 0,
+    "observed_free_bytes": 59097088,
+    "before": {
+      "bytes": 5461987328,
+      "inodes": 5559699
+    },
+    "after": {
+      "bytes": 5521084416,
+      "inodes": 5563229
+    }
+  },
+  "debt": [
+    {
+      "owner": "RI",
+      "issue": "The package readback does not implement a new dispatch engine.",
+      "impact": "Supported slot priority and protective handling must use the existing native execution owner."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": "Q121 execution owner and portfolio methodology owner",
+      "issue": "Matched incumbent and candidate slot-policy arms and original campaign intents are missing.",
+      "impact": "Candidate displacement, rejects/misses/expiry, protected handling under a full slot budget and incremental policy value stay open.",
+      "next": "Supply the signed point-in-time roster, priority, identical opening and horizon, plus original joined admission and account evidence."
+    }
+  ],
+  "approvals": {
+    "verified_scope": null,
+    "prospective_launch": "physical profile and matched policy admission",
+    "next_phase": 9,
+    "next_phase_state": "ADVANCE_APPROVED_METADATA_ONLY"
+  }
+}

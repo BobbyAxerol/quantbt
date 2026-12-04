@@ -1,0 +1,25 @@
+{
+  "builds": 0,
+  "ci_release": false,
+  "final_observed_free_bytes": 12459311104,
+  "financial_calls": 0,
+  "full_carry": "NOT_ADMITTED",
+  "groups": 429,
+  "observed_operation_free_delta_bytes": 3021918208,
+  "optimizer_proposals": 0,
+  "paths": 2611,
+  "paths_replaced": 2182,
+  "refs": {
+    ".maturin/q121-16-7/attempt-001/carry-dedup-approved-04/cleanup-summary.json": "b26245194b0f17e3c8f73439fdf2b9a9d326c40c8d588b782862d537469ebeea",
+    ".maturin/q121-16-7/attempt-001/carry-dedup-approved-04/events.jsonl": "77da7855d6a34f24da49d559c76569839c0ad9c0c7cd063f91473db8bafa4e91",
+    ".maturin/q121-16-7/attempt-001/carry-dedup-approved-04/metadata-source-successor/cleanup/receipt.json": "ed6f22ab35de958f864ca2b9ccb19861590189252d18abc793744a97ce553deb",
+    ".maturin/q121-16-7/attempt-001/carry-dedup-approved-04/metadata-source-successor/receipt.json": "6d720c59f5b8bdd74418f74b50c04ef973d463a16574c0f4069c716949fb79fb",
+    ".maturin/q121-16-7/attempt-001/carry-dedup-approved-04/operation-result.json": "dd4ab8b0a009ea95ba821ae501ae479b17d6ce3731800c578e71837cee41ef72",
+    ".maturin/q121-16-7/attempt-001/carry-dedup-approved-04/receipt.json": "6d05fd677e83daeb564fc575954d4f74232ccf3d9fe58bc0a89b2423536ed8a4"
+  },
+  "released_allocated_bytes": 3024433152,
+  "schema": "quantbt.q121167.approved_dedup_closeout.v1",
+  "source_dispatch_regression": "PASS_NO_DECODE",
+  "status": "PASS_EXACT_APPROVED_DEDUP_RESOURCE_EXCEPTION_RETAINED",
+  "subsequent_source_cleanup": "FAIL_RETAINED_COMBINED_RETAINED_CAP"
+}

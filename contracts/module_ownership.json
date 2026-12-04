@@ -12,6 +12,11 @@
   },
   "subsystems": [
     {
+      "path_prefix": "src/quantbt/contracts/",
+      "owner": "correctness",
+      "responsibility": "Versioned identity, units, profile/data capability schemas and cold-path preparation validation; no financial engine or provider."
+    },
+    {
       "path_prefix": "src/quantbt/core/",
       "owner": "correctness",
       "responsibility": "Execution contracts, order/fill semantics, market validation, accounting primitives, and canonical traces."

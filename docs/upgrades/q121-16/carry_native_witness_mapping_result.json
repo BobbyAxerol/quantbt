@@ -1,0 +1,366 @@
+{
+  "accounts": 2536,
+  "cleanup": {
+    "busy": [],
+    "directories_deleted": 0,
+    "files_deleted": 0,
+    "final_free_bytes": 8992890880,
+    "final_free_inodes": 5935101,
+    "financial_executions": 0,
+    "host_pids_checked": 176,
+    "links_deleted": 0,
+    "native_executions": 0,
+    "observed_free_delta_bytes": -294912,
+    "original_pins_verified": 7977,
+    "original_source_data_evidence_artifacts_env_cache_preserved": true,
+    "parent": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-poststate-01/protected-delta.json",
+    "protected_files": 19278,
+    "remaining_scratch_bytes": 0,
+    "retained_bytes": 11067392,
+    "retained_limit_bytes": 16777216,
+    "self_lifetime_peak_rss_bytes": 32505856,
+    "status": "PASS_STREAMED_HOST_CUSTODY_NO_DISPOSABLE_SCRATCH",
+    "wall_seconds": 6.209183513885364
+  },
+  "complete_declarations": 2535,
+  "distinct_native_packets": 2,
+  "evidence": {
+    "carry-witness-cleanup-01/command-receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-cleanup-01/command-receipt.json",
+      "sha256": "d3518c76ff5d6699765c87ac2714f2f8f7fe846fb86cf8b9f3c66e9b4dc45024"
+    },
+    "carry-witness-cleanup-01/poststate.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-cleanup-01/poststate.json",
+      "sha256": "0077430d1a6e3fd71c920ae599a149e056e94694717309b69c1706885584511a"
+    },
+    "carry-witness-cleanup-01/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-cleanup-01/receipt.json",
+      "sha256": "234e82cd24c2cf28df5645c8fea4b863ce7a720160a4d39c276220c038790024"
+    },
+    "carry-witness-map-01/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-map-01/result.json",
+      "sha256": "d8ade68d135cc9f6a2edbaa6492ade12ab2cf3ee97abd21325059f140a7a9f6c"
+    },
+    "carry-witness-pilot-01/failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-pilot-01/failure.json",
+      "sha256": "9fad570a41ebe6356405eb7564ce3b1cdbe4d7cbdb13b9eeffb6eccca3431230"
+    },
+    "carry-witness-pilot-02/calendar-diagnosis.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-pilot-02/calendar-diagnosis.json",
+      "sha256": "8ecb20cae0350a4ede71c2ed3624c937a655867c438280b29364c2774063fcb2"
+    },
+    "carry-witness-pilot-02/failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-pilot-02/failure.json",
+      "sha256": "4dc1a086c49fa92e362ab6c99a0d83f852bbc8f1066f5c27bdc6019bfd223e34"
+    },
+    "carry-witness-pilot-03/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-pilot-03/result.json",
+      "sha256": "ee6fa6ba0136ba371011f5c5ff8ec6a02d482b6b20cd4b4823920808567aa278"
+    },
+    "carry-witness-preflight-01/failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-preflight-01/failure.json",
+      "sha256": "601fb5943f5dffe950485f04846a85faf4fed055e176fc0d08148a66ee321f1c"
+    },
+    "carry-witness-preflight-02/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-witness-preflight-02/result.json",
+      "sha256": "8591194d8ee94d4da7c825792da061036593a043978e99f78975804b3ef6ecba"
+    }
+  },
+  "financial_executions": 0,
+  "import_verified_witnesses": 0,
+  "integer_grid_cases": 6,
+  "map_pages": 20,
+  "model_fits": 0,
+  "native_executions": 0,
+  "native_original_read_bytes": 1592337,
+  "optimizer_proposals": 0,
+  "original_native_decode_attempts": 3,
+  "pending_account": 2535,
+  "pending_original_completion": "UNKNOWN",
+  "pilot_accounts": [
+    0,
+    75
+  ],
+  "pilots": [
+    {
+      "account": 0,
+      "cumulative_native_read_bytes": 0,
+      "full_witness_verified": false,
+      "kind": "IS_730D",
+      "market_signature_independently_verified": false,
+      "metadata": {
+        "algorithm_authority": "NOT_CONFIGURED",
+        "algorithm_profile_scope": "GENERIC_MODELED_NOT_VENUE_NATIVE_CERTIFICATION",
+        "algorithm_schema": null,
+        "backend": "rust",
+        "bar_clock": "NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS",
+        "business_response_fidelity": null,
+        "business_response_schema": null,
+        "callback_invocations": 2053,
+        "callback_ownership": "PYTHON_USER_LOGIC_RECEIVED_FACTS_ONLY",
+        "carry_schema": 1,
+        "correction_policy": "retain_observed_entitlement_v1",
+        "currency_units": [
+          [
+            0,
+            "0.00000001",
+            "half_even"
+          ],
+          [
+            1,
+            "0.00000001",
+            "half_even"
+          ]
+        ],
+        "economic_fidelity": "DECLARED_SYNTHETIC_OPPORTUNITIES_NOT_VENUE_CALIBRATION",
+        "empirical_model_calibration": "NOT_CERTIFIED",
+        "engine_id": "native_currency_order_events_v1",
+        "financial_contract": "native_currency_v1",
+        "financial_observation_schema": 1,
+        "financial_wfo_economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "financial_wfo_request_identity": "9853eaa6711c139ee74688a047fcd59a7baa0f5a534549f29dea9f5e4f398404",
+        "financial_wfo_source_signature": "dbd1ca5907b17237782484c82e2a633f847eb4fe35ccff2f0380d4a126346fad",
+        "funding_entitlement_policy": "declared_timely_snapshot_phase_v1",
+        "instrument_units": [
+          [
+            0,
+            0,
+            "0.001",
+            "1",
+            "linear",
+            "positive"
+          ]
+        ],
+        "liquidity_model_id": null,
+        "liquidity_profile_revision": null,
+        "liquidity_schema": null,
+        "matching_certified": false,
+        "matching_status": "MODELED_ORDER_PROFILE_V1_CANDIDATE",
+        "order_input_mode": "strategy",
+        "order_profile_revision": 121163,
+        "order_report_mode": "incremental",
+        "order_schema": 1,
+        "package_authority": "NOT_CONFIGURED",
+        "package_profile_scope": "GENERIC_MODELED_NOT_OBSERVED_NATIVE_SPREAD_OR_VENUE_RFQ",
+        "package_risk_execution": "NOT_CONFIGURED",
+        "package_schema": null,
+        "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+        "product_schema": null,
+        "queue_scope": "NOT_CONFIGURED",
+        "recorded_report_inputs": 0,
+        "recorded_report_schema": null,
+        "report_frontier_schema": null,
+        "reporting_numeraire": "currency:0",
+        "retention": "score",
+        "risk_configuration_json": null,
+        "risk_execution_status": "COMMITTED_CARRY_PRICES_COMPLETION_ENVELOPE_V1",
+        "risk_observation_source": "committed_carry_prices_v1",
+        "risk_schema": null,
+        "valuation_asof_ns": 1640995200000000000,
+        "wfo_execution_window": {
+          "account_role": "independent_diagnostic",
+          "closing_at_ns": 1640995200000000000,
+          "closing_decision_policy": "VALUATION_AND_PASSIVE_ECONOMICS_ONLY",
+          "diagnostic_account": "DECLARED_INDEPENDENT_OPENING_STATE",
+          "final_stitch": "ONE_NATIVE_ACCOUNT_FROM_SEALED_POLICIES",
+          "financial_replays": 0,
+          "first_permitted_action_at_ns": 1577926800000000000,
+          "opening_at_ns": 1577923200000000000,
+          "route": "event_driven",
+          "schema": "financial-wfo-window-v1"
+        }
+      },
+      "native_array_count": 117,
+      "native_segments": 10,
+      "native_status": "NOT_SAVED_IN_COLD_SIDECAR",
+      "native_to_daily_returns_independently_rederived": false,
+      "original_fill_count": 24,
+      "physical_rows": 35507,
+      "self_peak_rss_bytes": 235937792,
+      "source_capture_complete": true,
+      "supplement_read_debit": {
+        "checkpoint_qualified": false,
+        "decoded_debit": 0,
+        "delivered_raw_bytes": 0,
+        "financial_execution": false,
+        "objects_completed": 0,
+        "original_delivered_bytes": 0
+      },
+      "wall_seconds": 1.2038267098832875,
+      "window_and_request_joined": true,
+      "witness": {
+        "activity_status": "AVAILABLE",
+        "full_witness_verified": false,
+        "met_sharpe_status": "valid",
+        "native_fill_count_joined": true,
+        "native_physical_joined": true,
+        "original_fill_count": 24,
+        "physical_row_count": 35507,
+        "raw_sharpe": 8.361735129984215,
+        "reason": null,
+        "remaining_coverage": [
+          "source_identity_provenance",
+          "request_account_binding",
+          "economics",
+          "input_signature",
+          "independent_clocks",
+          "native_capture_completeness",
+          "native_to_daily_nav_and_returns"
+        ],
+        "reporting_checked": true,
+        "sample_count": 730,
+        "sample_std": 0.0004659964979607431,
+        "score_identity": "1aac3206274c0d7928d8a149c2e411f0c8c11080f603687893493c6a4168f3cd",
+        "source_identity": "0a0b451de3ee11e1d509d32334bd0b4d32d950205c9a39d404542bd2bccc2642",
+        "status": "VALID"
+      }
+    },
+    {
+      "account": 75,
+      "cumulative_native_read_bytes": 69475,
+      "full_witness_verified": false,
+      "kind": "FORWARD_MONTHLY",
+      "market_signature_independently_verified": false,
+      "metadata": {
+        "algorithm_authority": "NOT_CONFIGURED",
+        "algorithm_profile_scope": "GENERIC_MODELED_NOT_VENUE_NATIVE_CERTIFICATION",
+        "algorithm_schema": null,
+        "backend": "rust",
+        "bar_clock": "NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS",
+        "business_response_fidelity": null,
+        "business_response_schema": null,
+        "callback_invocations": 113,
+        "callback_ownership": "PYTHON_USER_LOGIC_RECEIVED_FACTS_ONLY",
+        "carry_schema": 1,
+        "correction_policy": "retain_observed_entitlement_v1",
+        "currency_units": [
+          [
+            0,
+            "0.00000001",
+            "half_even"
+          ],
+          [
+            1,
+            "0.00000001",
+            "half_even"
+          ]
+        ],
+        "economic_fidelity": "DECLARED_SYNTHETIC_OPPORTUNITIES_NOT_VENUE_CALIBRATION",
+        "empirical_model_calibration": "NOT_CERTIFIED",
+        "engine_id": "native_currency_order_events_v1",
+        "financial_contract": "native_currency_v1",
+        "financial_observation_schema": 1,
+        "financial_wfo_economics_id": "7b85a93447597d4ea4fd7e7829dd5db9a5d7c9f13ae073ea298de4b98fd6fda5",
+        "financial_wfo_request_identity": "2c5cdfb1a2020260404ddc88007a68d107afe745542f70cf7b83f9557c0bee0a",
+        "financial_wfo_source_signature": "67af2685ec5a16437615cdc43106787c3a39fa76d0bb837c5ea8d60f2cd7f2f4",
+        "funding_entitlement_policy": "declared_timely_snapshot_phase_v1",
+        "instrument_units": [
+          [
+            0,
+            0,
+            "0.001",
+            "1",
+            "linear",
+            "positive"
+          ]
+        ],
+        "liquidity_model_id": null,
+        "liquidity_profile_revision": null,
+        "liquidity_schema": null,
+        "matching_certified": false,
+        "matching_status": "MODELED_ORDER_PROFILE_V1_CANDIDATE",
+        "order_input_mode": "strategy",
+        "order_profile_revision": 121163,
+        "order_report_mode": "incremental",
+        "order_schema": 1,
+        "package_authority": "NOT_CONFIGURED",
+        "package_profile_scope": "GENERIC_MODELED_NOT_OBSERVED_NATIVE_SPREAD_OR_VENUE_RFQ",
+        "package_risk_execution": "NOT_CONFIGURED",
+        "package_schema": null,
+        "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+        "product_schema": null,
+        "queue_scope": "NOT_CONFIGURED",
+        "recorded_report_inputs": 0,
+        "recorded_report_schema": null,
+        "report_frontier_schema": null,
+        "reporting_numeraire": "currency:0",
+        "retention": "score",
+        "risk_configuration_json": null,
+        "risk_execution_status": "COMMITTED_CARRY_PRICES_COMPLETION_ENVELOPE_V1",
+        "risk_observation_source": "committed_carry_prices_v1",
+        "risk_schema": null,
+        "valuation_asof_ns": 1643673600000000000,
+        "wfo_execution_window": {
+          "account_role": "independent_diagnostic",
+          "closing_at_ns": 1643673600000000000,
+          "closing_decision_policy": "VALUATION_AND_PASSIVE_ECONOMICS_ONLY",
+          "diagnostic_account": "DECLARED_INDEPENDENT_OPENING_STATE",
+          "final_stitch": "ONE_NATIVE_ACCOUNT_FROM_SEALED_POLICIES",
+          "financial_replays": 0,
+          "first_permitted_action_at_ns": 1640998800000000000,
+          "opening_at_ns": 1640995200000000000,
+          "route": "event_driven",
+          "schema": "financial-wfo-window-v1"
+        }
+      },
+      "native_array_count": 117,
+      "native_segments": 2,
+      "native_status": "COMPLETE",
+      "native_to_daily_returns_independently_rederived": false,
+      "original_fill_count": 8,
+      "physical_rows": 1580,
+      "self_peak_rss_bytes": 235937792,
+      "source_capture_complete": true,
+      "supplement_read_debit": {
+        "checkpoint_qualified": false,
+        "decoded_debit": 123102,
+        "delivered_raw_bytes": 123101,
+        "financial_execution": false,
+        "objects_completed": 1,
+        "original_delivered_bytes": 14866
+      },
+      "wall_seconds": 0.17592147388495505,
+      "window_and_request_joined": true,
+      "witness": {
+        "activity_status": "AVAILABLE",
+        "full_witness_verified": false,
+        "met_sharpe_status": "valid",
+        "native_fill_count_joined": true,
+        "native_physical_joined": true,
+        "original_fill_count": 8,
+        "physical_row_count": 1580,
+        "raw_sharpe": -1.0040565912314923,
+        "reason": null,
+        "remaining_coverage": [
+          "source_identity_provenance",
+          "request_account_binding",
+          "economics",
+          "input_signature",
+          "independent_clocks",
+          "native_capture_completeness",
+          "native_to_daily_nav_and_returns"
+        ],
+        "reporting_checked": true,
+        "sample_count": 31,
+        "sample_std": 4.062551034789665e-05,
+        "score_identity": "4f57505ded5eef59b52429fbfd32c256988a083ed36dabc66e2f0a070b9591a7",
+        "source_identity": "3f0408b18672880fe6e5938ceddc8e07070e3e108e307e3fff02302977df066f",
+        "status": "VALID"
+      }
+    }
+  ],
+  "remaining": [
+    "native_to_daily_source_identity_and_exact_returns",
+    "input_market_signature",
+    "complete_MetricObservation_output_ref_and_digest",
+    "reviewed_revision_clock_permission_rights",
+    "history_model_readiness_and_suffix_deployment",
+    "Mode1_remaining_owners_soak_and_16_8"
+  ],
+  "schema": "quantbt.q121167.native_measurement_mapping.v1",
+  "source_commit": "b10f983",
+  "source_distinct_tests": 135,
+  "source_total_test_invocations": 257,
+  "status": "PASS_COMPLETE_MAP_AND_TWO_COLD_SCORE_PILOTS_IMPORT_RIGHTS_HELD",
+  "supplement_original_read_bytes": 401302
+}

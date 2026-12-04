@@ -1,0 +1,54 @@
+{
+  "schema": "quantbt.q12115.audit_retention_parity.v1",
+  "status": "SOURCE_SCOPED_WITNESSES_NOT_INSTALLED_ARTIFACT_CERTIFICATE",
+  "source_manifest": "docs/upgrades/q121-15/source_authority_changes_v4.json",
+  "native_receipt": ".maturin/q121-15/attempt-001/native-candidate-v2.json",
+  "publication": "NOT_AUTHORIZED",
+  "checks": [
+    {
+      "case": "static tape score versus audit",
+      "receipt": "native-regression-final",
+      "test": "tests/native_event/test_rust_batched_full_tape.py::test_rust_batched_score_and_audit_have_exact_internal_parity",
+      "compared": ["final equity", "final quantity", "total fee", "turnover", "fills", "events", "rejections", "cancellations"],
+      "meaning": "same financial tape and retention-independent safety totals; no audit replay invented by the renderer"
+    },
+    {
+      "case": "minimal, standard and audit native fill totals",
+      "receipt": "public-final-source-v4",
+      "test": "tests/q12115/test_observed_counters.py::test_actual_fill_total_survives_retention_without_extra_replay",
+      "compared": ["actual native fill total", "native execution count", "retained row availability"],
+      "meaning": "actual work is not estimated by retained audit table length"
+    },
+    {
+      "case": "prepared score output and queue release",
+      "receipt": "native-regression-final",
+      "test_file": "tests/native_event/test_reactive_memory_lifetime.py",
+      "meaning": "score omits terminal order/audit objects; consumed queues release; retained financial arrays remain explicit",
+      "allocation_limit": "the 30-score tracemalloc control bounds Python allocations, not native RSS"
+    },
+    {
+      "case": "prepared market, compiled tape and session reset ownership",
+      "receipt": "native-regression-final",
+      "test_file": "tests/native_event/test_rust_phase46d_ownership.py",
+      "meaning": "owned market survives caller release; immutable tape identity, bounded/clearable cache and reset parity are tested"
+    },
+    {
+      "case": "clipped reduce-only legacy lifecycle",
+      "receipts": ["rust-lifecycle-lib", "native-compat-focused-v2", "native-regression-final"],
+      "meaning": "legacy BarTouch one-fill completion is restored without weakening explicit cost-model leaves, IOC/FOK or accepted-demand rules",
+      "historical_failure": "the original financial arrays matched but eight native lifecycle events differed from the seven-event Python/public control; its failing receipt is retained"
+    },
+    {
+      "case": "read-only canonical rendering",
+      "receipt": "public-final-source-v4",
+      "test_files": ["tests/q12115/test_actual_route_rendering.py", "tests/q12115/test_public_plots.py", "tests/q12115/test_domain_layout.py"],
+      "meaning": "rendering consumes retained snapshots, does not run finance/fit/report reductions, preserves gaps and does not overwrite an existing export"
+    }
+  ],
+  "limits": [
+    "Missing historical work counters remain unavailable rather than zero.",
+    "Different execution fidelities are not forced into event/price equality.",
+    "A matching terminal NAV does not certify a missing historical NAV or full execution trace.",
+    "Streaming/backpressure and final installed-artifact certification retain their own named evidence and phase boundaries."
+  ]
+}

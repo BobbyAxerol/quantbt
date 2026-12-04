@@ -107,7 +107,9 @@ def process_matrix():
 
 def test_c03_t02_actual_safe_process_matrix():
     environment = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1",
-        NUMBA_NUM_THREADS="1", PYTHONPATH=str(Path.cwd() / "src") + ":" + str(Path.cwd()))
+        NUMBA_NUM_THREADS="1")
+    environment["PYTHONPATH"] = os.pathsep.join(filter(None, (
+        os.environ.get("PYTHONPATH"), str(Path.cwd() / "src"), str(Path.cwd()))))
     result = subprocess.run([sys.executable, "-c",
         "from tests.meta_selection.test_c03_schedulers import process_matrix; process_matrix()"],
         env=environment, capture_output=True, text=True, timeout=120)

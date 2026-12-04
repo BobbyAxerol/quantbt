@@ -1,0 +1,57 @@
+{
+  "evidence": {
+    "admission": {
+      "bytes": 11931,
+      "path": ".maturin/convergence-acceptance/attempt-080/admission.json",
+      "sha256": "692a36a0eba525a196324ea532311574c916c66ec8ffb4ab5125f3af6df34927"
+    },
+    "cleanup": {
+      "bytes": 112206,
+      "path": ".maturin/convergence-acceptance/attempt-080/cleanup.json",
+      "sha256": "aef2b0de7287064cfd8ee90bca3c8b9c76e13eedf5bd24da4728925c8d20e272"
+    },
+    "original_a002_roster": {
+      "bytes": 20934,
+      "path": ".maturin/convergence-acceptance/attempt-002/suite-source-ri-archive-source.xml",
+      "sha256": "09a96a56a61d8d5b582f3af0923267f6a4ea886133b724b02fe553f82fdb0032"
+    },
+    "qualification": {
+      "bytes": 1451,
+      "path": ".maturin/convergence-acceptance/attempt-080/qualification.json",
+      "sha256": "eff895e0b8ea52a2114ad3b151bc49550023cf87d6f9c86c3cc3e8466777b46c"
+    },
+    "source_junit": {
+      "bytes": 20934,
+      "path": ".maturin/convergence-acceptance/attempt-080/source.xml",
+      "sha256": "77c961b05dd66fff39304302021d4303b482e0f9020a7f6d8ba52f4735833a04"
+    },
+    "source_origin": {
+      "bytes": 271,
+      "path": ".maturin/convergence-acceptance/attempt-080/source-origin.json",
+      "sha256": "9089afdef8f3477f9f2c9139e04ffec365e49042e8328166641194aa1dd6ed0f"
+    }
+  },
+  "hashes": {
+    "admission_manifest": 6,
+    "cleanup_protected": 525,
+    "raw_output": 4
+  },
+  "historical_execution_source": "0245cac61847a3a61e7658122fec13cc546735dd",
+  "path_trees_identical": {
+    "src/quantbt": "b55868eae811bdb65776eac04cddd8ac7689616f",
+    "tests/q12116": "1e41f148acbfa743329fa2951c20d583a7f6c053",
+    "tools/q121_runtime": "ac03c2443475fdd31a421b586f5c7d61676ff04a"
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.convergence.ri_source_archive_carry_forward.v1",
+  "scope": {
+    "artifact_role": "source only",
+    "native_imported_in_qualified_run": false,
+    "new_test_executions": 0,
+    "original_run_observed_ids": 130,
+    "partition": "A080 source-only IDs preserved separately from installed RI roster",
+    "private_original_evidence": false
+  },
+  "status": "PASS_SCOPED_INHERITED_UNCHANGED_SOURCE_130"
+}

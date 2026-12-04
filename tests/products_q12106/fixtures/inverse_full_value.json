@@ -1,0 +1,51 @@
+{
+  "schema": "q12106.reference.v1",
+  "pack_id": "Q12106-INVERSE-FULL-VALUE-PUBLIC-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {"classification": "PUBLIC_SYNTHETIC", "guide_sections": ["6.2", "30.3", "30.5", "38.3", "38.4", "Q121-06.I"], "source": "Exact hypothetical guide golden; not a venue profile or risk-free/margin-free claim."},
+  "numeric_contract": {
+    "encoding": "Exact decimal or reduced-fraction strings. In particular -1/11 is not a rounded cash posting.",
+    "rounding": "IDEAL_EXACT_NO_QUANTIZATION",
+    "units": {"wallet_base": "BASE", "signed_face_quote": "QUOTE = signed contracts * QUOTE/contract", "basis": "QUOTE/BASE", "price": "QUOTE/BASE", "upl_base": "BASE", "nav_quote": "QUOTE", "delta_quote_per_price": "QUOTE/(QUOTE/BASE) = BASE", "native_upl_derivative": "BASE/(QUOTE/BASE); NOT whole-account quote delta"}
+  },
+  "clock_contract": {"scenario_grid": "Separate frozen-state alternatives, not sequential fills or strategy reruns.", "before": {"economic_second": 5, "known_second": 5, "paid_second": null}, "settlement": {"economic_second": 10, "known_second": 11, "paid_second": 11}, "after": {"economic_second": 15, "known_second": 15, "paid_second": null}},
+  "limitations": ["No fees, funding, credit, rounding, margin, collateral haircut or venue partition is modeled.", "An inverse derivative is enabled for this exact fixed quote-face formula only; inverse/coin/quanto options are not inferred.", "Wallet and UPL both convert at the bumped price; freezing wallet quote value would be the wrong valuation function."],
+  "cases": [
+    {
+      "case_id": "guide_short_face100_wallet1",
+      "kind": "inverse",
+      "instrument_id": "SYNTH-INVERSE-20300131",
+      "contracts": "-1",
+      "quote_face_per_contract": "100",
+      "inputs": {"wallet_base": "1", "signed_face_quote": "-100", "basis": "100", "prices": ["80", "100", "125"], "settlement_price": "110", "bumps": ["1", "0.1", "0.01"]},
+      "hand_calculation": "UPL=-100*(1/100-1/S); V=S*(1+UPL)=100. At110 UPL=-1/11; wallet becomes10/11 and basis110. Delta before=1-100/100=0; after=10/11-100/110=0. Native UPL derivative -100/S^2 is not0.",
+      "expected": {
+        "before": [
+          {"wallet_base": "1", "basis": "100", "price": "80", "upl_base": "1/4", "total_base": "5/4", "nav_quote": "100", "delta_quote_per_price": "0", "native_upl_derivative": "-1/64"},
+          {"wallet_base": "1", "basis": "100", "price": "100", "upl_base": "0", "total_base": "1", "nav_quote": "100", "delta_quote_per_price": "0", "native_upl_derivative": "-1/100"},
+          {"wallet_base": "1", "basis": "100", "price": "125", "upl_base": "-1/5", "total_base": "4/5", "nav_quote": "100", "delta_quote_per_price": "0", "native_upl_derivative": "-4/625"}
+        ],
+        "settlement_native": "-1/11",
+        "settlement_before": {"wallet_base": "1", "basis": "100", "price": "110", "upl_base": "-1/11", "total_base": "10/11", "nav_quote": "100", "delta_quote_per_price": "0", "native_upl_derivative": "-1/121"},
+        "settlement_after": {"wallet_base": "10/11", "basis": "110", "price": "110", "upl_base": "0", "total_base": "10/11", "nav_quote": "100", "delta_quote_per_price": "0", "native_upl_derivative": "-1/121"},
+        "finite_difference": [
+          {"price": "80", "step": "1", "before_delta": "0", "after_delta": "0"},
+          {"price": "80", "step": "0.1", "before_delta": "0", "after_delta": "0"},
+          {"price": "80", "step": "0.01", "before_delta": "0", "after_delta": "0"},
+          {"price": "100", "step": "1", "before_delta": "0", "after_delta": "0"},
+          {"price": "100", "step": "0.1", "before_delta": "0", "after_delta": "0"},
+          {"price": "100", "step": "0.01", "before_delta": "0", "after_delta": "0"},
+          {"price": "125", "step": "1", "before_delta": "0", "after_delta": "0"},
+          {"price": "125", "step": "0.1", "before_delta": "0", "after_delta": "0"},
+          {"price": "125", "step": "0.01", "before_delta": "0", "after_delta": "0"}
+        ],
+        "after": [
+          {"wallet_base": "10/11", "basis": "110", "price": "80", "upl_base": "15/44", "total_base": "5/4", "nav_quote": "100", "delta_quote_per_price": "0"},
+          {"wallet_base": "10/11", "basis": "110", "price": "100", "upl_base": "1/11", "total_base": "1", "nav_quote": "100", "delta_quote_per_price": "0"},
+          {"wallet_base": "10/11", "basis": "110", "price": "125", "upl_base": "-6/55", "total_base": "4/5", "nav_quote": "100", "delta_quote_per_price": "0"}
+        ]
+      },
+      "finite_difference_contract": {"function": "V_quote=S*(wallet_base+face*(1/basis-1/S)) with the same frozen state for both bumps", "prices": ["80", "100", "125"], "bumps_quote_per_base": ["1", "0.1", "0.01"], "expected_central_delta_before_and_after": "0", "absolute_tolerance": "0", "relative_tolerance": "0", "arithmetic": "Exact rational oracle; production floating comparisons need their own pre-registered unit/scale tolerances."}
+    }
+  ]
+}

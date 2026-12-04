@@ -131,6 +131,93 @@ monthly/730D, RSI/365D and quarterly research variants are not pooled. A missing
 calendar slot stays in the denominator. Cohort IDs must be distinct, ordered
 and inside the roster; an empty cohort is empty, never an all-calendar fallback.
 
+## Forward origin evidence preflight
+
+`ResearchDecisionReport.qualify_forward_origin` checks one retained Mode 4
+origin against a separately registered comparison. It uses the existing
+typed `FoldDecisionEvidence`, sealed QMS revision, native anchor and
+recorded decision. It returns an immutable evidence record.
+
+```python
+report = ResearchDecisionReport.qualify_forward_origin(
+    fold, access=current_access, catalog=catalog,
+    registration_ref=catalog.ref("registered-origin"),
+    evidence_ref=catalog.ref("original-fold"),
+)
+comparison = report.data["comparison"]
+```
+
+The origin registration uses `quantbt.ri.forward_origin_registration.v1`
+with these exact fields. Its registered witness must be ready strictly
+before the original information cutoff.
+
+| Fields | Required binding |
+| --- | --- |
+| `fold_id`, `family_id`, `origin_ns` | Original fold, QMS comparison family and origin |
+| `forward_start_ns`, `forward_stop_ns` | Exact forward mark window, with exclusive stop at original last mark plus one nanosecond |
+| `role` | Original fold evidence role |
+| `comparator`, `challenger` | `NATIVE_ANCHOR` and either `PROPOSED` or `APPLIED` |
+
+Store `freeze_regime_forward_evidence(fold).payload` as a separate
+`EvidenceCatalog` source. The policy owner registers each source with
+`bind_regime_evidence_source`, using its exact SHA-256, role and clocks.
+The reader rechecks grants for both sources and the original fold at
+the current cutoff, then reverifies the catalog bytes. It currently
+accepts development diagnostic catalog access.
+
+The QMS revision and all its labels must be published before the read
+frontier. At equal timestamps, both the original publication order and
+`cutoff_order` from the same event stream are required, and publication
+must precede the cutoff order. Nominal maturity, actual label availability
+and revision publication remain separate in the report. Failed, missing
+and same-evaluation arms carry scoped blockers. Matched retained labels
+support the same-task comparison evidence. Forward response and
+full-policy economics have separate outstanding evidence.
+
+Run the [public synthetic readback](../../examples/ri_forward_origin.py)
+from the repository root with `python -m examples.ri_forward_origin` and a
+new destination directory. It reloads the original QMS revision and
+decision and checks both catalog sources.
+[RI-07 scope](../../upgrade/implement.md#ri-07)
+
+## Develop A Regime Response Comparison
+
+`ResearchDecisionReport.compare_regime_representations` checks a fixed
+decision rule on completed development labels. Supply two separate
+content-bound catalog sources with the same development role and a
+current diagnostic access policy.
+
+```python
+response = ResearchDecisionReport.compare_regime_representations(
+    catalog=catalog, plan_ref=catalog.ref("registered-plan"),
+    evidence_ref=catalog.ref("development-labels"), access=current_access,
+    asof_ns=historical_evaluation_cutoff_ns,
+)
+scores = response.data["comparison"]
+```
+
+The version-one plan freezes the origin and forward windows, feature
+names, outcome unit, fit cutoff and readiness, minimum support, ridge
+penalty, block recipe and scenario register. The label archive binds the
+plan identity and keeps one disposition per group. Each observed
+outcome is a matched candidate return minus anchor return in decimal
+return units. Training uses features that were available at the origin
+cutoff and labels that had matured by the fit cutoff. `asof_ns` controls
+the historical evaluation, while `current_access` authorizes the complete
+archive used to reconstruct that view.
+
+The four arms use a centered fixed-penalty ridge learner with an
+unpenalized intercept. They receive zero columns, all source columns,
+the fixed signed interaction, and the joint representation respectively.
+Aliases name the same coordinate. The report contains the precise
+training roster, estimated coefficients, loss and ranking on matched
+groups, plus missing, immature and failed dispositions. Block intervals
+are conditional on the fitted arms and complete registered evaluation
+support. Sensitivity reports range across observed scenarios on the
+same groups and preserve unavailable scenarios. This operation has no
+financial execution and grants no selection or holdout access.
+[Qualified example and source schema](../upgrades/ri/ri-follow-on-p06-representation.md)
+
 ## Quantities And Masks
 
 For candidate `s` and native anchor `a`, all Sharpe values use the original raw

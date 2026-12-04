@@ -1,0 +1,478 @@
+{
+  "schema": "quantbt.ri.full_closure_installed_82.v1",
+  "status": "QUALIFIED_LOCAL_82_BOTH_DISTRIBUTIONS_RELEASE_GATED",
+  "base_ri": "2683a069b0756e561bc8d6c4233040c230aa7213",
+  "q121": "2badecb329f0c45b81a94850e29d6aea06cd75ca",
+  "synchronized_candidate": {
+    "sha256": "3563d36bf1c4dfcae44671cb158c176afe69f37895bdaf1b466a101a574e5fe3",
+    "bytes": 1445984,
+    "candidate_commit": "25cae83fc7fc2d334ee82dc8f1fe895e96ac6472",
+    "candidate_tree": "c76a10c870b3ddf3ca9e1e38aee5eed259a7e8b7",
+    "exact_parents": [
+      "2badecb329f0c45b81a94850e29d6aea06cd75ca",
+      "2683a069b0756e561bc8d6c4233040c230aa7213"
+    ]
+  },
+  "previous_candidate": {
+    "sha256": "15f34cb3f97a42bd0a6d8aea9b22b4a8499f7970c424c12a70403c40bcfc5b0e",
+    "bytes": 1444586,
+    "candidate_commit": "a93d0212c1518fa66afe6d41b774e53ba94de725",
+    "candidate_tree": "384e941072c2a2d4f4128e82579a0536b0f81cff",
+    "exact_parents": [
+      "5769c1e8d3d9916a9386fd337d10de88c75503b0",
+      "1c5bb7c43278c39d3bb7e085b48382ff3e045e54"
+    ]
+  },
+  "artifact_identity": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "93da95418227348690f88a09ed4c69be5006a645910ac822f9322096162697fe",
+      "bytes": 2558093
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "de4ec72a1a66d1c360ffe4764adccacc0492ed41716841944350ba2df92d0403",
+      "bytes": 2152565
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "93da95418227348690f88a09ed4c69be5006a645910ac822f9322096162697fe",
+      "bytes": 2558093
+    }
+  },
+  "package": {
+    "members": 821,
+    "unchanged_members": 819,
+    "changed_members": {
+      "quantbt/backends/financial_stream_adapter.py": [
+        "812f732908a86250db3827e4d97086efaf58adbceb3b9334d174a92f101a0b5e",
+        "ceba8c311acc2ae44c916cfc927123f45bb169aa5c8ec6bf91fbeef538804e30"
+      ],
+      "quantbt/core/financial_action_import.py": [
+        "df020054cc36947102d623af25d0de30ec0f03941f3cc4d498b99aff07750b05",
+        "a520d0c06ae00c9a8a5d792dd2249d34add4cfaeeb26d1994a6653980945c29b"
+      ]
+    },
+    "both_wheels_identical": true
+  },
+  "tests": {
+    "source": {
+      "passed": 205,
+      "seconds": 64.458,
+      "junit": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/retained-control/pytest-source.xml",
+        "sha256": "f6842d63f0521d58d4764c9949f071ca73ee50b4cf40231ee6d603fdc7ca8dda",
+        "bytes": 31601
+      }
+    },
+    "wheel": {
+      "passed": 205,
+      "seconds": 62.491,
+      "junit": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/retained-control/pytest-wheel.xml",
+        "sha256": "7ea1f521e2f720b9ab0d5d78be09e01254bed55c23b7d294535038b080ede348",
+        "bytes": 31601
+      }
+    },
+    "sdist-wheel": {
+      "passed": 205,
+      "seconds": 61.423,
+      "junit": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/retained-control/pytest-sdist-wheel.xml",
+        "sha256": "eb7f50ab732193b1df41fc972e8de12d3d1f1ec8c6b9cc719268d7cb5c5ebd19",
+        "bytes": 31601
+      }
+    }
+  },
+  "installed_native": {
+    "wheel": {
+      "existing_posting_controls": {
+        "elf_sha256": "85f1818acc2de7338ce83437a922eca2409335b05deb85cda90c25fe7b257796",
+        "native_wheel_sha256": "9c3aa3dd6cf43137bef2f370ec33310cbe5f34b2d7610300ece8b1dc31d2b250",
+        "capabilities": [
+          "order_recorded_gross_linear_product_restatement_v1",
+          "order_recorded_gross_linear_product_risk_v1"
+        ],
+        "fixture_pins": {
+          "tests/q12116/__init__.py": "448f2307f1332797b5a445af6aa31ac37b01a132358fc228bf2bde3751b2c011",
+          "tests/q12116/test_physical_action_corrected_receipts.py": "6104fe9dd350089d50ea03be19295f075d24f3a6876cf1a4e16fd323c88e4c68",
+          "tests/q12116/test_physical_action_durable_receipts.py": "5eb031705072e5e706d9b922d86672a0237ae313538c14f480c1ed25085b7fd0",
+          "tests/q12116/test_physical_action_fx_receipts.py": "89fb97c6ebbabd28cd887445d37c7ba9f7edc87a7bda5a88e1fa59f91816f69f",
+          "tests/q12116/test_physical_action_product_funding.py": "70e9685fec6e41481b2136de07ed01a67333887581fa4362814a8ff74e6a1ac9",
+          "tests/q12116/test_physical_action_receipts.py": "6af877e9d0100627e0d9bfb0634ba89e60475cb8d814be65ad13bfafdc9c4c0d",
+          "tests/q12116/test_physical_late_product_restatement.py": "3fb4f2c075a7663ef2a5df57d348b81bf3b75adef0213c92c78a1da6560c526b",
+          "tests/q12116/test_recorded_working_quantity_native.py": "a7e9b7e219742a20a7f1de39e891dc780863d34c8bcf699befd22811413b60d7"
+        },
+        "original_request_preflight": "PASS",
+        "modeled_restatement_descriptor": "PASS",
+        "receipt_controls": {
+          "receivable": {
+            "before": [
+              16,
+              11,
+              0
+            ],
+            "after": [
+              8,
+              3,
+              1
+            ],
+            "original_payment": 5
+          },
+          "payable": {
+            "before": [
+              10,
+              2,
+              0
+            ],
+            "after": [
+              5,
+              -3,
+              1
+            ],
+            "original_payment": 8
+          },
+          "wrong_posting": "REJECTED"
+        },
+        "financial_calls": 0
+      },
+      "imported_product_gate": {
+        "new": {
+          "core": "wheel",
+          "native_role": "new",
+          "wheel_sha256": "9c3aa3dd6cf43137bef2f370ec33310cbe5f34b2d7610300ece8b1dc31d2b250",
+          "elf_sha256": "85f1818acc2de7338ce83437a922eca2409335b05deb85cda90c25fe7b257796",
+          "existing_capabilities": "PASS",
+          "imported_product_capability": "PASS",
+          "legacy_error": null,
+          "default_factory_argument_count": 2,
+          "imported_factory_calls": 1,
+          "prefix_forwarded": true,
+          "new_financial_calls": 0
+        },
+        "old": {
+          "core": "wheel",
+          "native_role": "old",
+          "wheel_sha256": "49636d2605a0313e72b4fec6d42e5548e12d6f3241a6aed444112a57c0753791",
+          "elf_sha256": "cdcd98c1eecc97cc9fead7cd0aa3171efab2d5ec7a57d0a8c0ab3a2f10eff371",
+          "existing_capabilities": "PASS",
+          "imported_product_capability": "REJECTED_REQUIRED",
+          "legacy_error": "MISSING_NATIVE_CAPABILITY: required_capabilities: financial_imported_product_boundary_v1; Correct the declared inputs or request a supported contract",
+          "default_factory_argument_count": 2,
+          "imported_factory_calls": 0,
+          "prefix_forwarded": false,
+          "new_financial_calls": 0
+        }
+      }
+    },
+    "sdist-wheel": {
+      "existing_posting_controls": {
+        "elf_sha256": "85f1818acc2de7338ce83437a922eca2409335b05deb85cda90c25fe7b257796",
+        "native_wheel_sha256": "9c3aa3dd6cf43137bef2f370ec33310cbe5f34b2d7610300ece8b1dc31d2b250",
+        "capabilities": [
+          "order_recorded_gross_linear_product_restatement_v1",
+          "order_recorded_gross_linear_product_risk_v1"
+        ],
+        "fixture_pins": {
+          "tests/q12116/__init__.py": "448f2307f1332797b5a445af6aa31ac37b01a132358fc228bf2bde3751b2c011",
+          "tests/q12116/test_physical_action_corrected_receipts.py": "6104fe9dd350089d50ea03be19295f075d24f3a6876cf1a4e16fd323c88e4c68",
+          "tests/q12116/test_physical_action_durable_receipts.py": "5eb031705072e5e706d9b922d86672a0237ae313538c14f480c1ed25085b7fd0",
+          "tests/q12116/test_physical_action_fx_receipts.py": "89fb97c6ebbabd28cd887445d37c7ba9f7edc87a7bda5a88e1fa59f91816f69f",
+          "tests/q12116/test_physical_action_product_funding.py": "70e9685fec6e41481b2136de07ed01a67333887581fa4362814a8ff74e6a1ac9",
+          "tests/q12116/test_physical_action_receipts.py": "6af877e9d0100627e0d9bfb0634ba89e60475cb8d814be65ad13bfafdc9c4c0d",
+          "tests/q12116/test_physical_late_product_restatement.py": "3fb4f2c075a7663ef2a5df57d348b81bf3b75adef0213c92c78a1da6560c526b",
+          "tests/q12116/test_recorded_working_quantity_native.py": "a7e9b7e219742a20a7f1de39e891dc780863d34c8bcf699befd22811413b60d7"
+        },
+        "original_request_preflight": "PASS",
+        "modeled_restatement_descriptor": "PASS",
+        "receipt_controls": {
+          "receivable": {
+            "before": [
+              16,
+              11,
+              0
+            ],
+            "after": [
+              8,
+              3,
+              1
+            ],
+            "original_payment": 5
+          },
+          "payable": {
+            "before": [
+              10,
+              2,
+              0
+            ],
+            "after": [
+              5,
+              -3,
+              1
+            ],
+            "original_payment": 8
+          },
+          "wrong_posting": "REJECTED"
+        },
+        "financial_calls": 0
+      },
+      "imported_product_gate": {
+        "new": {
+          "core": "sdist-wheel",
+          "native_role": "new",
+          "wheel_sha256": "9c3aa3dd6cf43137bef2f370ec33310cbe5f34b2d7610300ece8b1dc31d2b250",
+          "elf_sha256": "85f1818acc2de7338ce83437a922eca2409335b05deb85cda90c25fe7b257796",
+          "existing_capabilities": "PASS",
+          "imported_product_capability": "PASS",
+          "legacy_error": null,
+          "default_factory_argument_count": 2,
+          "imported_factory_calls": 1,
+          "prefix_forwarded": true,
+          "new_financial_calls": 0
+        },
+        "old": {
+          "core": "sdist-wheel",
+          "native_role": "old",
+          "wheel_sha256": "49636d2605a0313e72b4fec6d42e5548e12d6f3241a6aed444112a57c0753791",
+          "elf_sha256": "cdcd98c1eecc97cc9fead7cd0aa3171efab2d5ec7a57d0a8c0ab3a2f10eff371",
+          "existing_capabilities": "PASS",
+          "imported_product_capability": "REJECTED_REQUIRED",
+          "legacy_error": "MISSING_NATIVE_CAPABILITY: required_capabilities: financial_imported_product_boundary_v1; Correct the declared inputs or request a supported contract",
+          "default_factory_argument_count": 2,
+          "imported_factory_calls": 0,
+          "prefix_forwarded": false,
+          "new_financial_calls": 0
+        }
+      }
+    }
+  },
+  "compatibility": {
+    "legacy": {
+      "source": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/retained-control/legacy-source.json",
+        "sha256": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+        "bytes": 347
+      },
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/retained-control/legacy-wheel.json",
+        "sha256": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+        "bytes": 347
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/retained-control/legacy-sdist-wheel.json",
+        "sha256": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+        "bytes": 347
+      },
+      "prior": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/retained-control/legacy-prior.json",
+        "sha256": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+        "bytes": 347
+      }
+    },
+    "response-v1": {
+      "source": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/retained-control/response-v1-source.json",
+        "sha256": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+        "bytes": 102
+      },
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/retained-control/response-v1-wheel.json",
+        "sha256": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+        "bytes": 102
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/retained-control/response-v1-sdist-wheel.json",
+        "sha256": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+        "bytes": 102
+      },
+      "prior": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-013-import-82/retained-control/response-v1-prior.json",
+        "sha256": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+        "bytes": 102
+      }
+    }
+  },
+  "owner_scope": {
+    "receipt": {
+      "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-producer-82.json",
+      "sha256": "52b3103af5f538972fbccd09fb4a28bedf7ec481e4d524908f3ea4709e5a8f23",
+      "bytes": 18360
+    },
+    "original_checkpoint_identities": 8,
+    "total_dispositions": 24,
+    "old_native_refusals": 2,
+    "processed_live_suffix_fills": [
+      0,
+      0
+    ]
+  },
+  "bindings": {
+    "status": "SAME_QUALIFIED_RI_SYMBOLS_ON_82_FINAL_EXTERNAL_GATES_OPEN",
+    "relevant_source_unchanged": 21,
+    "symbols": 37,
+    "logical_operations": 31,
+    "v11_rows": 40,
+    "archived_findings": 16,
+    "guide_delivery_checks": 29,
+    "final_signoffs_open": 29,
+    "owner_adapter_changes": [
+      "quantbt/backends/financial_stream_adapter.py",
+      "quantbt/core/financial_action_import.py"
+    ],
+    "attestation": "The imported-product wrapper changes downstream behavior. Previous original corrective exits and other missing original evidence stay outside this source-map proof.",
+    "input_sha256": {
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-81.json": "0c9c71bf39c9bb4a920b7f9f2b538eb5f701f7967cdc327fa5369666f1c3cb28",
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-80.json": "b558c242706f3be8787236b76374ee8bdf9b0a2ca16579177b16333c30b230cf",
+      "upgrade/local/ri-v1.2/upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+    }
+  },
+  "cleanup": {
+    "status": "PASS",
+    "files_reverified": 181,
+    "host_processes_reviewed": 177,
+    "process_entries_unreadable": {},
+    "remaining_scratch_bytes": 0,
+    "final_scratch_removed": {
+      "allocated_bytes": 102400,
+      "directories": 14,
+      "files": 1
+    },
+    "observed_final_free_bytes_change": 106496,
+    "free_before": {
+      "bytes": 6149382144,
+      "inodes": 5642326
+    },
+    "free_after": {
+      "bytes": 6149488640,
+      "inodes": 5642342
+    },
+    "retained_lane_bytes": 9964510
+  },
+  "approval": {
+    "release_ready": false,
+    "ci_merge_release": false,
+    "financial_runs": 0,
+    "optimizer_runs": 0,
+    "holdout_looks": 0
+  },
+  "retained": {
+    "admission-plan.patch": "40cb9a811840ce5555844777cb94865fada2664124233b3b686b5925d45a9d93",
+    "admission.json": "e7994dddc6183a9d405f04aff9b662f00b150df933df8d53753db955ccd3e33f",
+    "admission.log": "b01d06cb31187263a46894a582af55aa16158669ffe69627d4f4901e6b8f0897",
+    "admit.py": "eef6318ee9b3b0d705d18b998bf8adcc361ca8e4c9565987b591ccbb34bf6836",
+    "bench.py": "b7ddabcb8c93f275fd2bb694dacdadc2e295c591af97caa90c5f20b476db2c1e",
+    "check_test_origins.py": "2be6c5fda1bf5ba7e0e31d579f19e2fd5b8ca7bbb2d6bd76604389894d9adaae",
+    "closeout.py": "cc66a6c4d1129d367e76779fb12a771b7a088a0a0beac6cd1a66883807df18e7",
+    "consume.sh": "3eeb05a10a951661297771c13f221b52a7905e20e53bc8b5e2b6b431158f9cfb",
+    "custody.json": "fb6612f8c13c99855718b1dba46811d2a84e3c5e957aea983d70e19572ecd20a",
+    "custody.py": "37d6ce51fe9d787f89c700e33cc6286e405dcd9cb54ff745b5043040fcbf98ca",
+    "import_native_gate.py": "80f2e4ea25738b00b42c5d79bf56a93b33a9ee8c54c68ea7e1d5b8757711f399",
+    "journal.jsonl": "6b84628e6a97726e05802ed84f09e9bd89f2851c74b3e73082fe1f7816014a11",
+    "legacy-check.py": "e22175772037c73fb0ea5a07cada3ef4b5bcb71c9afe9e1b46d4c2573145829a",
+    "legacy-response.py": "65243c926cc22463bde51db9f400d9b9d3c8a5f375bb334a2c5367396f169569",
+    "logs/bench-prior.log": "ad032eebe7c000dafbe1a69d9e2347e23a4d70695ee0db8fdab8aceb199aedd6",
+    "logs/bench-sdist-wheel.log": "5bef249460d8b57d7212e366cc257a02d23f932fce8c890954a518f4c9abfdaf",
+    "logs/bench-source.log": "40463dcfa74a37bc08bb5fd9c9897c0ced178082d8d1dca798cc19250b0b29c5",
+    "logs/bench-wheel.log": "a516269ffc467601ec843bb90abe229e369cd1486b801d622ac05f2d3d747260",
+    "logs/build-direct.log": "910a287ecc168a9127a9a23da5f344eabb9de57bd5a8f744c414b09a2ada1bfd",
+    "logs/defaults-prior.log": "93aabdb1c057e10bd3bfcdf8021cf778709e201a66112ed032068a2e4c6b44a4",
+    "logs/defaults-sdist-wheel.log": "c01951adacaf0a48fee7282d260077fa9bb81c0295c61b3370b71d976db67dd4",
+    "logs/defaults-source.log": "728ab78b785fef5e984d3e011069cbda1c991c2b2413f2240baecf478f14b4f3",
+    "logs/defaults-wheel.log": "fb5c372938a9303677ea584225ac263ddef612061394dd8f6cde151e1364e1e6",
+    "logs/import-gate-sdist-wheel-new.log": "c22cf49bd4dea106a7a49becc926679a58548b124af58366b6144350bb05742a",
+    "logs/import-gate-sdist-wheel-old.log": "bd7defa91acad9b88a7d6fc704ed4357eeb6ddf4aa445ab2e17e4a4a22b22ea7",
+    "logs/import-gate-wheel-new.log": "d4f1037be17c7c4ade9a8f7e39d405f2f667911698c25d354a907f701d182958",
+    "logs/import-gate-wheel-old.log": "d789de970d9804cdb05ab0ec4941e2180196be2ff94b9050c9d70b406abfb088",
+    "logs/install-prior.log": "e81beb80519147978ab804cf02743a882f9f31d3dadf2415c6aa16907e93a1bf",
+    "logs/install-sdist-wheel-old-native.log": "af43cd3d559bc0133505a4a95dc1961949c16bd8ebde1db44da090d30e889baa",
+    "logs/install-sdist-wheel.log": "fe800ca687e62ca8bc6b5c5ead63800d9ac35007ade98d5b408f2b9b95efaccf",
+    "logs/install-wheel-old-native.log": "31ab2e6682b392c56f636a5a6ae33a6de19f366a8b5a795763a8726dc1c8ff6e",
+    "logs/install-wheel.log": "915441de5e31fac6bc5ec0a7287fd63c856f367a62d24af25847d015f4dcde5e",
+    "logs/native-restatement-sdist-wheel.log": "24e7974e56595aff0e39c8b1cdc553e938fb67e21619eed4c693e8c8da363255",
+    "logs/native-restatement-wheel.log": "b83f961ca2b819b371956d22593f3102ba44cb711f4b0c980c8aec489231e411",
+    "logs/rebuild-sdist.log": "908a4709657a5b7e129e716a96c42a84cf76fa59d6886024115027c8fd6f05d8",
+    "logs/response-v1-prior.log": "866de12046b9add5471fce1208b784cd4171e60f8ccb3d29526298adc13f9591",
+    "logs/response-v1-sdist-wheel.log": "113a1eebec308a243fd0baebc6037a2c7b31cbfa0073e44a2eb6e25c886130a6",
+    "logs/response-v1-source.log": "80ed4f167061c09e7ed43abfc4dd1aa99834b90b2644b1e4639f2a59f128b131",
+    "logs/response-v1-wheel.log": "bbfce31dbccee95d9e8f23f0d13947ba2fe46be85a9dc2d420ccd473adaa0f76",
+    "logs/retain-candidate.log": "089ac44d05947c0b3d7efa0ce3d9cdbf319e9ad6990dbedae9c54d9e78ea5a24",
+    "logs/retire-direct.log": "fa941efa3756c8b6e873a1a36ea58aae4b43389aa83667251779398fd555c855",
+    "logs/retire-isolated-index.log": "f60d2cc0df94bbbc47eb330344983c989812f46330877f3ed9f12fdc0ea46e5a",
+    "logs/retire-legacy-sdist-wheel-core.log": "fc755062be3652a12235b8850f1a9d6ae501fc72c2fc83921873592f463dbcf2",
+    "logs/retire-legacy-wheel-core.log": "98363876b342a6cc76a458414788c18da64a68be742999a663cb109c4f6b932f",
+    "logs/retire-native-old.log": "d693ba58dd5a99683eff0d69a677700499bc8ab0cb5a66cfc28554d1846ce017",
+    "logs/retire-native.log": "7d291f1ded93378c4d1e18558c50b9f321240479f68415e464b4687edfd5ba2d",
+    "logs/retire-prior-fixture.log": "23f7409c6c016173c2695a9f84ec1f53d63b57caf4c4e38792e2ccd630445c59",
+    "logs/retire-prior.log": "bfd5ef258dee4692ad5f56fcecabbf1500e2ad1dab9aeabfc9a9cbc17e459d2a",
+    "logs/retire-rebuilt.log": "b92e46fa5030d9a7df80f2f8f581ef88a8e9730cda96cd169608587c14f7bdda",
+    "logs/retire-sdist-tests.log": "d848054a16e0bf885c8d0ea57515c052282c37d62cab4e9cac4f34428fe7378d",
+    "logs/retire-sdist-wheel.log": "2042658eb83f9fb80d557a0aacc962790b4db57cae012f2c3db457c2151756bc",
+    "logs/retire-source-stage.log": "f2f46b14e82a84a35e4f7c3ee7fb0d05b7a3a5c571bc10e22b3c694837315548",
+    "logs/retire-wheel.log": "d73ff36989581ce2a3c55839e3d29cb0dcaea004678178edecd8f12eab7fa56a",
+    "logs/stage-native.log": "20234bed2c8a131f5c8b24d8246acc1cf14356dea7999d5d90eeffe75b1830a7",
+    "logs/stage-old-native.log": "a15061d1c031371bd45b2ade22b216b26a3288be69884a334decb96ea5e660d3",
+    "logs/stage-sync.log": "1639b824dba53305036ba80aae5651935f8f7e67e6e79ea0a5d9eef8355338fe",
+    "logs/test-origins.log": "2e1b6879c9be8b58e92f31f21a06c72eba9dbf875d57b59f47adc54301bc12bd",
+    "logs/tests-sdist-wheel.log": "5a641ea7f588e7f69e2b59185748c3243d017416a17b4b8eaccd56d14aaf7e47",
+    "logs/tests-source.log": "4718f36724e1789a6a3713908de2c9c1e9c532fa7fc759874d363efcdeb2b7ab",
+    "logs/tests-wheel.log": "7f48e17ef01acd0843eed51328e0e2910d8e811789b1755e7bd7220c74c06532",
+    "logs/verify-delta.log": "0410e56546040e0212aee83225da303c7f1069a57296a7d3b5020ce82a01e461",
+    "native.py": "c553d0b0263dded654c79a9e89847258634b14ea44c874eefba0e1978afd76f5",
+    "package.py": "61f60f4d4b30eda004ccff07a5fa2e3c747f262e22ef03caa304ee2b6d411180",
+    "prior.py": "f834fa6de63036ad8342361ce2e86ddc1ee35077dba495456513ebd25ed41573",
+    "prune-consumers.py": "96e4cfecd6cedb60d833c2c10a8799e89ceefada0c0c0bb4cabbec6017488afd",
+    "prune.py": "46a2c2a2801a50c76c40c76325529596ba7b0b065dfee5904dde98d304d17c4c",
+    "qualify.sh": "01c0b798b424e21dc70f50d640b78af3507bda6f385e1028317f3ac38705c533",
+    "retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "retained-control/bench-prior.json": "9dac5812158e02700645371190c116b815379fc321e9be2ca18515f2a6347f44",
+    "retained-control/bench-sdist-wheel.json": "22168d0c4af12e252640703812e81fdc43efa8791d6355ec01ed7a4d8efb44b4",
+    "retained-control/bench-source.json": "9b362e4bda1b3b6269c35c07f90601725ceaadc157407d4542cfbcc1126193b8",
+    "retained-control/bench-wheel.json": "bf8c39cdad12ec38d0eee446e7b7b4038aa113bbe1f9298148c3b9eb95a0ecef",
+    "retained-control/binding-continuity.json": "a744609663682d4deda1701384cf847627aea0424d5b391d483b5468cbd21f9b",
+    "retained-control/candidate-parent-relative.pack": "3563d36bf1c4dfcae44671cb158c176afe69f37895bdaf1b466a101a574e5fe3",
+    "retained-control/candidate_pack.json": "37497105404a76e00d953c3134b00aae38bfea02d21fc26636fd8f5520bfbb9a",
+    "retained-control/consumer-verification.json": "08c96c9ba4b4aad1de070cad9f11ba774ba2c9da9eff0e997e0c2d3b90d5f660",
+    "retained-control/differential-members.json": "3e49213f837abb1b74521ce9d23babea3fd213cda2acb60b2a9581284cf5ca7a",
+    "retained-control/direct-receipt.json": "0aa8c73acc437ee0d31654009300ba26be10b0add0d45bc7d5fca7b084fd3cdc",
+    "retained-control/import-gate-sdist-wheel-new.json": "a9c2485e5c92ace32afacb44c45271b6e21204b48c592c983ffed69ec3a3a3d7",
+    "retained-control/import-gate-sdist-wheel-old.json": "d3d0ec3e0d31031a9ec348a437c3287372f4aa230b25766e67f54cf002c2d62e",
+    "retained-control/import-gate-wheel-new.json": "71230af1565327fc4b45b6dc23db1ca2a6c4d1fc33c8c22e7837c1d8819e39fe",
+    "retained-control/import-gate-wheel-old.json": "4164303dd6d6778b8f9e2f77d811633b26eb4f3bc9b6a2a76d46994c91016a15",
+    "retained-control/legacy-prior.json": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+    "retained-control/legacy-sdist-wheel.json": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+    "retained-control/legacy-source.json": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+    "retained-control/legacy-wheel.json": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+    "retained-control/native-origins-sdist-wheel.json": "ece98fbf743bd167f28e35b6be81de2c82b003a61c4fcbeb739e1179c0d0d9ab",
+    "retained-control/native-origins-wheel.json": "ece98fbf743bd167f28e35b6be81de2c82b003a61c4fcbeb739e1179c0d0d9ab",
+    "retained-control/package-source.json": "0af33bdbec1f61739830d8718b81c0e29a50aa5499a9ce578ea64a3e56dae0cb",
+    "retained-control/producer.json": "74f717d71e44d210d327f5c55e6e64daef2edf4f50b76ca5122029261e64bf5d",
+    "retained-control/pytest-sdist-wheel.xml": "eb7f50ab732193b1df41fc972e8de12d3d1f1ec8c6b9cc719268d7cb5c5ebd19",
+    "retained-control/pytest-source.xml": "f6842d63f0521d58d4764c9949f071ca73ee50b4cf40231ee6d603fdc7ca8dda",
+    "retained-control/pytest-wheel.xml": "7ea1f521e2f720b9ab0d5d78be09e01254bed55c23b7d294535038b080ede348",
+    "retained-control/response-v1-prior.json": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+    "retained-control/response-v1-sdist-wheel.json": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+    "retained-control/response-v1-source.json": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+    "retained-control/response-v1-wheel.json": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+    "retained-control/retirement-direct.json": "2e04a20e03605ff15f5a94b907593334659eac53a480beb3bc9b4e1cf20d4ace",
+    "retained-control/retirement-isolated-index.json": "854f2002f408f1c294fcda078da1e150b09c70acdf4730e008310b116ceac58c",
+    "retained-control/retirement-legacy-sdist-wheel-core.json": "c2b884aaccd9e44c0339d0499341117b4e295c51793cfc882e76edb43658858a",
+    "retained-control/retirement-legacy-wheel-core.json": "f57e8190098cb91eb3aab80f0fd23687ccbd573feb1ee8f3f2afed71788bb7ed",
+    "retained-control/retirement-native-old.json": "6f0b6ee1c90da07f089de5cc5dad9c75c3b02c47f3d694c48fb729b23d38672b",
+    "retained-control/retirement-native.json": "ab71209985826b4617344726d33dfde0882c9757f6efca8902e752a452130253",
+    "retained-control/retirement-prior-fixture.json": "48b83330e87cf19d2edda21351776407c59dd47bdb059de0828423607617c260",
+    "retained-control/retirement-prior.json": "eaa167f6dfe243bfac6ec51c095699e42d14d78c5f681d792534426fa29b2a2d",
+    "retained-control/retirement-rebuilt.json": "daf07691a307ab83e4b3fe0c1d0811724558e0fa1fcf6e6a638a0d8a7ca8a3c5",
+    "retained-control/retirement-sdist-tests.json": "4023034062d031efb4a0ac28b1a726a5492f723ea3588dc0a34e478e4b3949a0",
+    "retained-control/retirement-sdist-wheel.json": "23320776ebdea4458e54e303d12c466a237a8cc57cfe09e560918d708c951d6d",
+    "retained-control/retirement-source-stage.json": "0d1429b0ceb4fcc03569d058c96fd19521d54c09b595253792026b6de4920c74",
+    "retained-control/retirement-wheel.json": "06750d5b859b7dccab62d6e09a77038bfd46102eeb5ce6069b66fdfd2aeecced",
+    "retained-control/synchronization.json": "0af33bdbec1f61739830d8718b81c0e29a50aa5499a9ce578ea64a3e56dae0cb",
+    "retained-control/test-origin-pins.json": "63f4ec9e6f2598c358449e13fca9a773a8c684ab5de20d5ba056a5ff4c9c3de9",
+    "run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "stage_sync.py": "98667a2bc772a1600848170e57ee961f72f9640e4818dc3038b638959ff0ac19",
+    "suite.txt": "510c4387cb0c511a546571e96f7680716b562bdf71e31e2400bca8fa3ccd46da",
+    "verify_bindings.py": "db570600ac960e51600895aba0b529b171b80fcc072091afc3b90cd8c3d3d3ef",
+    "verify_consumers.py": "764c41a69e013cf00d6f475d473c2a9f3d9f932b99857bb12fbbccac3befc211",
+    "verify_delta.py": "42104c87ac50a919ca450936ed1cca261f886fc6861fac5216dc65ae21646536"
+  }
+}

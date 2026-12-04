@@ -6,10 +6,12 @@ import json
 
 import pytest
 
+from support.portfolio_qualification import verify_historical_portfolio_source
+
 from tools import portfolio_repair_source_guard as guard
 
 
-def test_current_qualification_preserves_historical_claims_without_reissuing_them(monkeypatch):
+def test_current_qualification_preserves_historical_claims_without_reissuing_them(monkeypatch, tmp_path):
     from tools import qms_c02_source_guard, qms_e04_source_guard
 
     def historical_verify():
@@ -17,7 +19,7 @@ def test_current_qualification_preserves_historical_claims_without_reissuing_the
 
     monkeypatch.setattr(qms_c02_source_guard, "verify", historical_verify)
     monkeypatch.setattr(qms_e04_source_guard, "verify", historical_verify)
-    source = guard.verify_current_source()
+    source = verify_historical_portfolio_source(tmp_path, monkeypatch)
     assert source["current_source_qualified"] is True
     from tools.m5_12_ci_rust_amendment import SOURCE_COMMIT
     from tools.m5_12_release120_amendment import SOURCE_COMMIT as release120_commit

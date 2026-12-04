@@ -1,0 +1,167 @@
+{
+  "attempts": {
+    "baseline_focused": {
+      "benchmark": {
+        "populated": {
+          "elapsed_ns": [
+            11927471,
+            10757342,
+            9973095,
+            10172641,
+            9838724
+          ],
+          "input_bytes": 118096,
+          "median_ns": 10172641,
+          "report_bytes": 116616,
+          "report_sha256": "dda13f4b7bef85582ad6a68cb29dcfb7a0d15a9f29f0fd571ba2f9658db79317",
+          "rows": 1347
+        },
+        "sparse": {
+          "input_bytes": 27767,
+          "outcomes": {
+            "27767": "ACCEPTED",
+            "81401": "ACCEPTED",
+            "81402": "ACCEPTED"
+          },
+          "report_bytes": 81402,
+          "report_sha256": "412493a65efeecc77c457b2343a53d359931d47846f044fa9e93d150bcd2e572"
+        }
+      },
+      "failed": 2,
+      "passed": 7,
+      "tests": {
+        "test_age_condition_and_recovery_competition": "PASS",
+        "test_aggregate_row_budget_precedes_mark_validation": "FAIL",
+        "test_missing_grid_and_clock_mismatch_are_explicit": "PASS",
+        "test_pending_tail_and_future_cash_are_cutoff_bound": "PASS",
+        "test_recovery_preserves_terminal_precedence_and_unobserved_mark": "PASS",
+        "test_recovery_report_byte_budget_preserves_exact_fit": "FAIL",
+        "test_sparse_and_censored_survivor_summary": "PASS",
+        "test_unknown_onset_and_no_survivors[change0-UNKNOWN_ONSET]": "PASS",
+        "test_unknown_onset_and_no_survivors[change1-EMPTY_SURVIVOR_SET]": "PASS"
+      }
+    },
+    "baseline_initial": {
+      "failed": 3,
+      "native_route_stopped": "UNSUPPORTED_PAIR_BEFORE_PREPARATION",
+      "passed": 7
+    },
+    "candidate": {
+      "benchmark": {
+        "populated": {
+          "elapsed_ns": [
+            11551044,
+            9812324,
+            9832007,
+            10018009,
+            10123415
+          ],
+          "input_bytes": 118096,
+          "median_ns": 10018009,
+          "report_bytes": 116616,
+          "report_sha256": "dda13f4b7bef85582ad6a68cb29dcfb7a0d15a9f29f0fd571ba2f9658db79317",
+          "rows": 1347
+        },
+        "sparse": {
+          "input_bytes": 27767,
+          "outcomes": {
+            "27767": "recovery cohort report byte budget exceeded",
+            "81401": "recovery cohort report byte budget exceeded",
+            "81402": "ACCEPTED"
+          },
+          "report_bytes": 81402,
+          "report_sha256": "412493a65efeecc77c457b2343a53d359931d47846f044fa9e93d150bcd2e572"
+        }
+      },
+      "failed": 0,
+      "passed": 9,
+      "tests": {
+        "test_age_condition_and_recovery_competition": "PASS",
+        "test_aggregate_row_budget_precedes_mark_validation": "PASS",
+        "test_missing_grid_and_clock_mismatch_are_explicit": "PASS",
+        "test_pending_tail_and_future_cash_are_cutoff_bound": "PASS",
+        "test_recovery_preserves_terminal_precedence_and_unobserved_mark": "PASS",
+        "test_recovery_report_byte_budget_preserves_exact_fit": "PASS",
+        "test_sparse_and_censored_survivor_summary": "PASS",
+        "test_unknown_onset_and_no_survivors[change0-UNKNOWN_ONSET]": "PASS",
+        "test_unknown_onset_and_no_survivors[change1-EMPTY_SURVIVOR_SET]": "PASS"
+      }
+    }
+  },
+  "cleanup": {
+    "active_mounts": 0,
+    "disk_after": [
+      14902169600,
+      5642859
+    ],
+    "disk_before": [
+      14902824960,
+      5642881
+    ],
+    "observed_tmpfs_reclaimed": 286720,
+    "pinned_twice": 34,
+    "retained_pins": {
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/admission.md": "9ef5ab01aef4750ae0372a0c62cd770ed66e13eb92c758086534ff2fed1f0f8f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline-focused.bench-time.txt": "9df145f440c92f81be8b15330a89ba174d07484e850b75abca84a7f2b205fad8",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline-focused.bench.json": "110008528719b27e984ea6310ba0902857872290147251e8d0f47087d04cccd4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline-focused.disk-after.txt": "7dcb0b91e804d3b3a4a514fd6f6ff2fa679feed6e2beca7464b574c7ff8deab9",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline-focused.log": "8c136587ad0941abe19d38bbfd7c82fe0654cddbb42103477dc2140b6766414d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline-focused.pytest-exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline-focused.pytest-time.txt": "ddfa542dc240482702a9225f926bf9f49394d0ebed759074b84d5e9e3f10a600",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline-focused.scratch-before-exit.txt": "cbe97096369879843a9ed2711868edb8fea9fd863eea2b8b0cd35b9554acfcd0",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline-focused.scratch-start.txt": "3fa2bc991a031239bad6ab6f5ab9680175a12d8352ae96c5372051a13f7e13b3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline-focused.xml": "5e678ee2bbb20f41be4f5beb836d254260a8c153d54407eb8d03cf775d8f86c2",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline.bench-time.txt": "2678d23cb1c07472b92dcf1f833a6b6a98374a050f48e5987089a52929e8f605",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline.bench.json": "33a5323cf71f0e40ffc47139a675763bdd4f6bb979b233af10af8c671b5a359d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline.disk-after.txt": "03e2c361cb19c2f22e3a018a4030e0ea2802b2b069a3d63cc30dc0bf1940a741",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline.log": "2ad8745e010e8db2b9ed2525718ce02e6ee2cba73aa4c4b8e7dbf66b872c8af8",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline.pytest-exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline.pytest-time.txt": "cd16466d087139391c36da5dca74b5750e2c5a4b1b2062baa2a3f57327ffe63d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline.scratch-before-exit.txt": "f382d533ce37c33f2cf13db0b75e1b57b13f581950804b30dacfa0f059ec3207",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline.scratch-start.txt": "3fa2bc991a031239bad6ab6f5ab9680175a12d8352ae96c5372051a13f7e13b3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/baseline.xml": "18101c12a8bf267e39e60469bccb3c9eeaa53258cb22a94822cb5a88c68919b9",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/bench.py": "31717deb002e5138ec594bb8af5b17b41199a09fd55dbbd64cd1bd4de289f543",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/candidate.bench-time.txt": "af3fe1f94ab0bfb65a648fdb15a82e6c0f3d7eb54aa3d539dcdee332b77dc57b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/candidate.bench.json": "308c6401a2654aac2f261ed557c5d693fd7c2039a9fad002963e166bd2aa2f42",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/candidate.disk-after.txt": "80d216a9602fe55852cc3b00b1f421db8f50a986dd663a0c277dc72292bcf41f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/candidate.log": "cbe35d080ddfaa601d8a53af80306175b47582f8488b901fb23a0ec96bc86ea2",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/candidate.pytest-exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/candidate.pytest-time.txt": "88a019deeb5fd7553ca8ca805c0be31a09885d9a34b4c83ade99cf1811b028bc",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/candidate.scratch-before-exit.txt": "cbe97096369879843a9ed2711868edb8fea9fd863eea2b8b0cd35b9554acfcd0",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/candidate.scratch-start.txt": "3fa2bc991a031239bad6ab6f5ab9680175a12d8352ae96c5372051a13f7e13b3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/candidate.xml": "e9793a4b6f825bbd6b8cd7eb9dbdb7d0ae9faaa1ef30f05df35ca4220ad6da87",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/disk-entry.txt": "b7099ffbf617ddcd77c435f00861a399b88b6cb0c4e812908ade8a48a3a61de8",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/preimage-run.sh": "c7abe621ada68679defb26741475779cd10b991e377060836b12f1862559f290",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/protected-entry.sha256": "fb0c3cc7bc9fcacf1a5d60ef414bb7307becb38f0d7ff5ab0d24e670698bdee0",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/run.sh": "59232834cfe4c91c1962ea29d48c022bd7d758f19d2ce88330fb06e2e286b417",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/recovery-cohort-budget-118/verify-source.py": "2d7ea2045d47226c365c41a23f6eccf116c2442610cdffd7b052b0970066c7bf"
+    },
+    "scratch": 0
+  },
+  "current": {
+    "docs/upgrades/ri/ri-full-closure-p12-installed-imported-claims-118.json": "51d700ca7ca3d621a214a8175ab34931d05fe81fedf3215fd2b641b2e599b98c",
+    "src/quantbt/diagnostics/regime_recovery.py": "61030d94d4a156d2a742d0be69a99f99442e67ec10080bcf98a885e9f81be995",
+    "tests/diagnostics/test_regime_native_transition.py": "c2c00b1394e7e317fe49d6857537bec4a5e70e93bc30e4947818e1bf3cea30e9",
+    "tests/diagnostics/test_regime_recovery.py": "3ece33b75b7eca5f272b1512e880334a14cf5be02a53da6866a9a4181d54121c"
+  },
+  "holdout_looks": 0,
+  "new_financial_executions": 0,
+  "path": "QuantBTDiagnostics.analyze_regime_mechanism.recovery_as_known_ns",
+  "preimages": {
+    "docs/upgrades/ri/ri-full-closure-p12-installed-imported-claims-118.json": "51d700ca7ca3d621a214a8175ab34931d05fe81fedf3215fd2b641b2e599b98c",
+    "src/quantbt/diagnostics/regime_recovery.py": "a6616b1f214ee69a79cb652c047e94042628e345bc5ecabf7d657b6974eed5f5",
+    "tests/diagnostics/test_regime_native_transition.py": "c2c00b1394e7e317fe49d6857537bec4a5e70e93bc30e4947818e1bf3cea30e9",
+    "tests/diagnostics/test_regime_recovery.py": "0af4756bc9993576be9c5867c7bca5c2a596768d12b14e86c4e33147b8701357"
+  },
+  "q121": "f0253b99063c92bc6f9e3cf5751955d1bf40af10",
+  "ri_parent": "c0ef054aa0c678ed51784a309487216ee9a757c5",
+  "scope": {
+    "exact_fit_preserved": true,
+    "input_catalog_parse_precedes_row_guard": true,
+    "performance_claim": "DESCRIPTIVE_MEASUREMENT_ONLY",
+    "report_cap_before_record_retention": true,
+    "row_cap_before_mark_validation": true,
+    "valid_output_byte_identical": true
+  },
+  "status": "SCOPED_SOURCE_RECOVERY_BUDGET_PASS"
+}

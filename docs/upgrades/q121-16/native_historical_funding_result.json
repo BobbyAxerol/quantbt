@@ -1,0 +1,749 @@
+{
+  "admission_sha256": "ebb8b6cf1c66db28a26fa55f84931494d996f425c8dcc1040e7d76843e1901f4",
+  "architecture": "PASS",
+  "base_commit": "68451fe464bba1842fc6cabd41b56edf6cf54873",
+  "baseline": {
+    "core": "99131cad3585c271eebc994868eb83a7f824c7e7929ee8ad80367b296194661b",
+    "elf": "1cb5dc6cd608c85df32cb4ac0651e44d13b6633d388e20e27aedd0897e4a9dfc",
+    "rows": {
+      "False/23/3/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "client_terminal": [
+          33,
+          31
+        ],
+        "lots": 1,
+        "net": -2.0,
+        "refusal": "financial stream: InvalidInput(\"late funding entitlement requires original position history\")"
+      },
+      "False/23/3/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "client_terminal": [
+          33,
+          31
+        ],
+        "lots": 1,
+        "net": -2.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "False/8/8/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "client_terminal": [
+          33,
+          31
+        ],
+        "lots": 1,
+        "net": -2.0,
+        "refusal": "financial stream: InvalidInput(\"late funding entitlement requires original position history\")"
+      },
+      "True/23/3/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "client_terminal": [
+          33,
+          31
+        ],
+        "lots": 1,
+        "net": -2.0,
+        "refusal": "financial stream: InvalidInput(\"late funding entitlement requires original position history\")"
+      },
+      "True/23/3/True": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "client_terminal": [
+          33,
+          31
+        ],
+        "lots": 1,
+        "net": -2.0,
+        "refusal": "unrestored client receipt authority at action history boundary; use full-state durable restore"
+      },
+      "True/8/8/False": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              106,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "client_terminal": [
+          33,
+          31
+        ],
+        "lots": 1,
+        "net": -2.0,
+        "refusal": "financial stream: InvalidInput(\"late funding entitlement requires original position history\")"
+      }
+    },
+    "scratch_absent": true
+  },
+  "cases": {
+    "depth_94_95": 20,
+    "direct_junit": "45553a88e38f415ac46e85e47bc86ea00886e346dc26bab87d84028d5b932230",
+    "direct_wheel": 757,
+    "focused": 40,
+    "new": 7,
+    "prior_posthoc_added": 4
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "core_wheel_sha256": "4c835d581bedcacb9a422df6c1e2f36002efc11b459066942662be42e18debb6",
+    "host_processes": 173,
+    "native_wheel_sha256": "e0ab770d5c4e6c6d7d4388fcd4b54e6fdcb687cb0af4fb0b8fdb169df74bcfbc",
+    "observed_reclaimed_bytes": 310013952,
+    "preserved_hashes": 662,
+    "scratch": "/tmp/quantbt-modeled-action-native-_5kn12ky",
+    "scratch_bytes": 307208192,
+    "status": "PASS"
+  },
+  "cold": {
+    "capture": {
+      "archive": "c95d2078a872a015099815d839d8b28efad4f3ce60f76d482fe01bc00ae68fe9",
+      "cases": {
+        "learned": {
+          "cutoff": 23,
+          "economic": 3,
+          "packet": "ea9d20bc70a6ea53adb9a778a3ea0add963f51568178accb09d3df2f413c9471"
+        },
+        "registered": {
+          "cutoff": 8,
+          "economic": 8,
+          "packet": "6b9d998dd955e9c39a59e4c68f38a6c4bef03adb24825fab418488060da854ef"
+        }
+      },
+      "core_sha256": "4c835d581bedcacb9a422df6c1e2f36002efc11b459066942662be42e18debb6",
+      "native_elf_sha256": "b2ed088b5450587e23cea70c6c90fb89e8d5815d8b63a8ada64971cbc6c5d323",
+      "pid": 19
+    },
+    "compatibility": {
+      "archive": "68f0d79569edacf551277c474a0ba057846c8104fbc12cd0e4c486833043f1bf",
+      "cases": {
+        "before_entitlement": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                106,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                92,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "clock": [
+            [
+              1001,
+              1001,
+              0,
+              3,
+              3,
+              3,
+              0,
+              "Exchange"
+            ],
+            [
+              1002,
+              1002,
+              0,
+              24,
+              24,
+              30,
+              0,
+              "Exchange"
+            ],
+            [
+              1003,
+              1003,
+              0,
+              26,
+              26,
+              33,
+              0,
+              "Exchange"
+            ]
+          ],
+          "funding": [
+            {
+              "amount": -2,
+              "entitlement": 1001,
+              "payment_id": 1002,
+              "revision": 1
+            }
+          ],
+          "lots": 1,
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 2.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -8.0,
+            "avg_pnl": -1.0,
+            "avg_profit": 6.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": -1.0,
+            "largest_loss": -8.0,
+            "largest_win": 6.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.7037037037037036e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": -1.0,
+            "net_pnl": -2.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 0.75,
+            "profit_factor": 0.75,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 2
+        },
+        "booked_unreceived": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                106,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                92,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "clock": [
+            [
+              1003,
+              1003,
+              0,
+              26,
+              26,
+              33,
+              0,
+              "Exchange"
+            ]
+          ],
+          "funding": [
+            {
+              "amount": -2,
+              "entitlement": 1001,
+              "payment_id": 1002,
+              "revision": 1
+            }
+          ],
+          "lots": 1,
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 2.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -8.0,
+            "avg_pnl": -1.0,
+            "avg_profit": 6.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": -1.0,
+            "largest_loss": -8.0,
+            "largest_win": 6.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.7037037037037036e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": -1.0,
+            "net_pnl": -2.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 0.75,
+            "profit_factor": 0.75,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 0
+        }
+      },
+      "core_sha256": "4c835d581bedcacb9a422df6c1e2f36002efc11b459066942662be42e18debb6",
+      "native_elf_sha256": "b2ed088b5450587e23cea70c6c90fb89e8d5815d8b63a8ada64971cbc6c5d323",
+      "pid": 21
+    },
+    "restore": {
+      "archive": "c95d2078a872a015099815d839d8b28efad4f3ce60f76d482fe01bc00ae68fe9",
+      "cases": {
+        "learned": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                106,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                92,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "clock": [
+            [
+              1001,
+              1001,
+              0,
+              3,
+              25,
+              25,
+              0,
+              "Exchange"
+            ],
+            [
+              1002,
+              1002,
+              0,
+              26,
+              26,
+              30,
+              0,
+              "Exchange"
+            ],
+            [
+              1003,
+              1003,
+              0,
+              27,
+              27,
+              33,
+              0,
+              "Exchange"
+            ]
+          ],
+          "funding": [
+            {
+              "amount": -2,
+              "entitlement": 1001,
+              "payment_id": 1002,
+              "revision": 1
+            }
+          ],
+          "lots": 1,
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 2.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -8.0,
+            "avg_pnl": -1.0,
+            "avg_profit": 6.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": -1.0,
+            "largest_loss": -8.0,
+            "largest_win": 6.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.7037037037037036e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": -1.0,
+            "net_pnl": -2.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 0.75,
+            "profit_factor": 0.75,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 0
+        },
+        "registered": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                106,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                92,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "clock": [
+            [
+              1001,
+              1001,
+              0,
+              8,
+              25,
+              25,
+              0,
+              "Exchange"
+            ],
+            [
+              1002,
+              1002,
+              0,
+              26,
+              26,
+              30,
+              0,
+              "Exchange"
+            ],
+            [
+              1003,
+              1003,
+              0,
+              27,
+              27,
+              33,
+              0,
+              "Exchange"
+            ]
+          ],
+          "funding": [
+            {
+              "amount": -2,
+              "entitlement": 1001,
+              "payment_id": 1002,
+              "revision": 1
+            }
+          ],
+          "lots": 1,
+          "metrics": {
+            "allocated_fee": 5.0,
+            "allocated_funding_cost": 2.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -8.0,
+            "avg_pnl": -1.0,
+            "avg_profit": 6.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": -1.0,
+            "largest_loss": -8.0,
+            "largest_win": 6.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.7037037037037036e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": -1.0,
+            "net_pnl": -2.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 0.75,
+            "profit_factor": 0.75,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 1
+        }
+      },
+      "core_sha256": "4c835d581bedcacb9a422df6c1e2f36002efc11b459066942662be42e18debb6",
+      "native_elf_sha256": "b2ed088b5450587e23cea70c6c90fb89e8d5815d8b63a8ada64971cbc6c5d323",
+      "pid": 20
+    }
+  },
+  "cold_restore_count": 2,
+  "core": {
+    "artifacts": {
+      "sdist": "61fc498ceba4b521b5ecb39ce28899eba0c152b1e07fcc561fc512b8d721db96",
+      "sdist-wheel": "4c835d581bedcacb9a422df6c1e2f36002efc11b459066942662be42e18debb6",
+      "wheel": "4c835d581bedcacb9a422df6c1e2f36002efc11b459066942662be42e18debb6"
+    },
+    "build_manifest_sha256": "82c829412751a218129f36fa0e4d906aecf58d5042e7ed99ccade6ccb45baf4c",
+    "reused": false
+  },
+  "direct_first_attempt": {
+    "admission-consumers.json": "b9aa2477da67e743cabb36965ee18867d6c6e02d917689c6d7f7f8d8b39efb66",
+    "cold-capture.json": "b8f07d513b1c0921f9522d24c16f743198f519468965ddb433647acbfb769bfc",
+    "cold-compatibility.json": "aa6fbff44f791c63db4fe6edea2947bf72476730c16c38dbeab97113aa7e0942",
+    "cold-restore.json": "d911eebabc6957656782362e4fae77d21278de616ab98bd7079a13d6d29b1053",
+    "cold-result.json": "cd1e24c17bac33ae70e571379da3541ea65d1e7cb5ff09213b5010372a4a9ecb",
+    "cold-scratch.json": "8c81ca8ba519841f961cd2ad24692596adcdd6cc341c13b6760dea36f037997e",
+    "cold.log": "6f6d4f8473e24cff57e192e6d2a493c805d21931350e4b859dec0e43063ee3e8",
+    "direct-wheel-entry.json": "1b6bde4b92a6116dc8cb5ef4909672aa3f01b16cd4b08ceb8c9a0b3a1747e02f",
+    "direct-wheel-result.json": "40b564e67cb5550f5e78db316a0a40ff924b3085f3abf3d971bb3414d44422e6",
+    "direct-wheel-scratch.json": "ef666d8f8603727b5764e1820cbc903d711de498c7b0e59fdcad74bcd16d2cf0",
+    "direct-wheel.log": "39ac5389e9ec7f8284852c5c88ca1f91facd7c1ebf7a23424e474ad86513c7ff",
+    "direct-wheel.xml": "862730dc98193dcf1ea933c384a764f3ad8dff7315ca89b055fad1f10a4efade",
+    "green-freeze.json": "c3a8943efeadc0b1ef3697dce5c64afc30d0ca73e6bf5fefcc4bbfce972bfb81",
+    "historical-funding-cold.bin.gz": "c95d2078a872a015099815d839d8b28efad4f3ce60f76d482fe01bc00ae68fe9",
+    "installed-join.log": "e943659efb7e58fe0b24f0f486d7c8273abe4964631257473739125d3b15efd5",
+    "native86-source.json": "fda53989bd732af2befff779b667b54cc461c44046818eade07fdd7b37ce4e16",
+    "native86-source.log": "caa51a36e0bf5df412a872b6ed211da717c8dfb6953f8889ea81c1e500b38025",
+    "native86-source.scratch.json": "9b218a5aa55b12a7343755ec3bc1e0949dbd8fc89d142bce51f25edea1a55550",
+    "native86-source.xml": "a382552797f6c0ac77ebfb4fb389392d7533b1e6f8bfa712d5302e9a0474dd4c",
+    "source_focused.py": "98281b897b9146d31a0b0bd67a6ab7ea08963d5b86476e4288818b9cc7301846"
+  },
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "8f202ad04b79b9cb2314374bbe2d1afa9e886692da7759ad92449b6cbd8094f3",
+    "smoke_seconds": 6.39938706997782
+  },
+  "native": {
+    "build_receipt_sha256": "465cb57e3c7329fe64a07be490b8cadbd86c1527aa3b90785e8a9f465fac0e5a",
+    "elf_sha256": "b2ed088b5450587e23cea70c6c90fb89e8d5815d8b63a8ada64971cbc6c5d323",
+    "wheel_sha256": "e0ab770d5c4e6c6d7d4388fcd4b54e6fdcb687cb0af4fb0b8fdb169df74bcfbc"
+  },
+  "rust": {
+    "ignored": 12,
+    "log_sha256": "d30cbf07d1329006277fcd01e07000b2ae4a5a7e5f8936557350aa64257d124c",
+    "passed": 1096
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R8",
+    "R10"
+  ],
+  "scratch_paths": [
+    "/tmp/quantbt-modeled-action-native-_5kn12ky",
+    "/tmp/quantbt-wheel-join-ol4d90_j",
+    "/tmp/quantbt-modeled-fx-core-9ebrbzqv",
+    "/tmp/quantbt-cumulative-handoff-c0cqoltm",
+    "/tmp/quantbt-historical-funding-cold-9x34lww7",
+    "/tmp/quantbt-modeled-action-rust-cn8iln39",
+    "/tmp/quantbt-historical-funding-baseline-myhsbx6z",
+    "/tmp/quantbt-cumulative-handoff-tqcxidax",
+    "/tmp/quantbt-historical-funding-cold-rem83mnq",
+    "/tmp/quantbt-funding-handoff-tests-huyrjvhu",
+    "/tmp/quantbt-funding-handoff-tests-5xh_mwd5"
+  ],
+  "status": "SCOPED_HISTORICAL_NATIVE_FUNDING_PASS",
+  "whole_requested_program_complete": false
+}

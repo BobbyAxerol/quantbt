@@ -1,0 +1,157 @@
+{
+  "cleanup": {
+    "attempt-195": {
+      "inventory": [
+        "cache",
+        "tmp"
+      ],
+      "observed_free_bytes": 12288,
+      "observed_free_inodes": 3,
+      "pids": 177,
+      "pinned_files": 9,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    },
+    "attempt-195-source": {
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32440320,
+      "observed_free_inodes": 21,
+      "pids": 177,
+      "pinned_files": 5,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    },
+    "attempt-195b-source": {
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32440320,
+      "observed_free_inodes": 21,
+      "pids": 176,
+      "pinned_files": 5,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    }
+  },
+  "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+  "elf_sha256": "807ba1574d7a08ee8f976bc2c1e8348455406c24afe408b34f6ce784473231cb",
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-195-prep/ADMISSION.md": "32b8be9fd8b94dcd0b7c11bd4141541d5f007a099f3c6aaad560008d16847a5e",
+    ".maturin/convergence-acceptance/attempt-195-prep/cleanup.py": "c632c11f3fb7ba153f95a053eeed573277669ab5124d768a8744d21e21c5af19",
+    ".maturin/convergence-acceptance/attempt-195-prep/test_failed_preimage.py": "71d702a58e927175ac6aa5aa002ca1c9af26465710edc083f0499e33857f96de",
+    ".maturin/convergence-acceptance/attempt-195-runner.py": "7fc60a018a6e6709846bd885fcbc524a5c86a689ef81ed83a52b5df158f17a7a",
+    ".maturin/convergence-acceptance/attempt-195-source-runner.py": "b11de72fc1630ad109596e544a67517ad416fa2c8d04f1ccacac2ec01a3c2ee6",
+    ".maturin/convergence-acceptance/attempt-195-source/cleanup.json": "5772ca747b9a137baa5fad21d555ffdc105c7d259810f32dd06abac515896bae",
+    ".maturin/convergence-acceptance/attempt-195-source/entry.json": "4fdc06fdbd43985ce2c57e016623971859b2022fbff4fcc8429b607a5a429dae",
+    ".maturin/convergence-acceptance/attempt-195-source/install.log": "ff287475aeed97f79e2d9679021c153600306ce63882197e1618b91490175202",
+    ".maturin/convergence-acceptance/attempt-195-source/pytest.log": "1b5d5fc6f47d67f276877f517a5913fcee7f9b9b3b5b052934b3290e11975c2d",
+    ".maturin/convergence-acceptance/attempt-195-source/pytest.time": "beef3f4757f371d5c8166cbc274996c35e169ff8f82853f21bc91e9b253a0b80",
+    ".maturin/convergence-acceptance/attempt-195-source/pytest.xml": "f87ef2e036bfe80e19fcc72cbf168f85f6695b12679264e81ff737f22831dbaf",
+    ".maturin/convergence-acceptance/attempt-195/cleanup.json": "035cdbbfd29312ddf036680e0a4ce8b73fb36b262a8925d35d91350e097c2a51",
+    ".maturin/convergence-acceptance/attempt-195/entry.json": "a2dabeee556a7a77f696a00f8d86a03ba5da2c78bbdd75a96f1981f8a994bfed",
+    ".maturin/convergence-acceptance/attempt-195/native.json": "72949af6a5db73ea24ce6e52c6c2fd0b62461154cc506086d41b6cdb5223c1a9",
+    ".maturin/convergence-acceptance/attempt-195/native.log": "1ba136e25ad20f1a1f1e5a600c218a574703944618bcaf91e994cfee82104f01",
+    ".maturin/convergence-acceptance/attempt-195/native.time": "b921ba1edf625844fde9e8ae26503339da0027e140c0587fc7d5a5ed1c0a7a2d",
+    ".maturin/convergence-acceptance/attempt-195/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "c90cf9cb68f7220f29a0d76c4e8d81a6f17a4fd83df491d6f4f5f6fcbe9244d4",
+    ".maturin/convergence-acceptance/attempt-195/rust-engine.json": "ea5521b5868d63592f768a2c67b92609c1c32f544b8598d3677bef927d16323d",
+    ".maturin/convergence-acceptance/attempt-195/rust-engine.log": "c1d6362bb2e27c18dcbe2661f18f147e0b81db85e2a0cba6ffbca042d34ea0a4",
+    ".maturin/convergence-acceptance/attempt-195/rust-engine.time": "4267321b6b15225ada65d853efd50e4cd738ff14f7b90e6095ea90de1461ecb6",
+    ".maturin/convergence-acceptance/attempt-195/wheel.json": "710f118fb770703de7927e892c95bccdc01832d863464e0c14402d7901294933",
+    ".maturin/convergence-acceptance/attempt-195b-source-runner.py": "92ea3fb0d85781614a7861dac9b78b5408e107418fb9332d6bd00321af22776e",
+    ".maturin/convergence-acceptance/attempt-195b-source/cleanup.json": "29d68d8753739ce0a9ad83737f8ceb448e6961cdbe9f186b20e56d50b3bd5409",
+    ".maturin/convergence-acceptance/attempt-195b-source/entry.json": "99b796f19e368c8a67243d7024bff84878fd4eb542056d9bc664046aa27425ec",
+    ".maturin/convergence-acceptance/attempt-195b-source/install.log": "5a749dc12c43a3269e30a7f4c0116bb31625201f0f858497c8ad5b8b453ddcba",
+    ".maturin/convergence-acceptance/attempt-195b-source/pytest.log": "5da65f93c1c32dd77b63398f2ccd491d7e548c6d624b8d3369cecf66b75ca41b",
+    ".maturin/convergence-acceptance/attempt-195b-source/pytest.time": "dca032d6349dbaab7a5a645c3ab757df2f9f908f957dffae9211e865fee99357",
+    ".maturin/convergence-acceptance/attempt-195b-source/pytest.xml": "996396d804d47a7b29c5fe5f2d3e258442bed855b78689b7bbd1873e8ef79f50"
+  },
+  "native_entry_commit_tree": [
+    "8bf3382d17e635e1692cf69c8732e92735d66643",
+    "14ce152dfbd24c1b6956b86394386db902553e9a"
+  ],
+  "native_wheel": ".maturin/convergence-acceptance/attempt-195/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+  "native_wheel_sha256": "c90cf9cb68f7220f29a0d76c4e8d81a6f17a4fd83df491d6f4f5f6fcbe9244d4",
+  "prior_nonpass": {
+    "cause": "Fixture omitted the third native known-balance bucket argument. Candidate ELF unchanged across the two source runs.",
+    "failed_test_ids": [
+      "test_private_clock_budget_does_not_surface_in_the_prepublication_submit[15-False-SEQUENTIAL_FEEDBACK]",
+      "test_private_clock_budget_does_not_surface_in_the_prepublication_submit[15-False-SEALED_BATCH_FEEDBACK]",
+      "test_private_clock_budget_does_not_surface_in_the_prepublication_submit[20-True-SEQUENTIAL_FEEDBACK]",
+      "test_private_clock_budget_does_not_surface_in_the_prepublication_submit[20-True-SEALED_BATCH_FEEDBACK]",
+      "test_zero_latency_close_submit_uses_public_microstep_budget[2-False-SEQUENTIAL_FEEDBACK]",
+      "test_zero_latency_close_submit_uses_public_microstep_budget[2-False-SEALED_BATCH_FEEDBACK]",
+      "test_zero_latency_close_submit_uses_public_microstep_budget[4-True-SEQUENTIAL_FEEDBACK]",
+      "test_zero_latency_close_submit_uses_public_microstep_budget[4-True-SEALED_BATCH_FEEDBACK]"
+    ],
+    "passed": 430
+  },
+  "python_tests": 438,
+  "remaining": [
+    "Two core wheels and independent-process resume on this tuple",
+    "Full BAR1M protection and dynamic admit/cancel/amend, risk and ambiguity gates",
+    "Broader release signoffs and separate hosted CI on approved tree"
+  ],
+  "rust_ignored": 12,
+  "rust_tests": 1065,
+  "schema": "quantbt.convergence.a195b.modeled_suffix_causal_guards.v1",
+  "scope": [
+    "Plain cash-spot GTC modeled suffix in explicit OHLC and OLHC",
+    "Zero-volume admission, exact close belongs to next exclusive open",
+    "Public budget equality for fill/miss with positive- and zero-latency submit, and no partial on early callback failure",
+    "Durable committed-touch geometry and operation checks, including rejection of rehashed wrong cursor"
+  ],
+  "source_entry_commit_tree": [
+    "8bf3382d17e635e1692cf69c8732e92735d66643",
+    "14ce152dfbd24c1b6956b86394386db902553e9a"
+  ],
+  "status": "PASS_SOURCE_NATIVE_SCOPE",
+  "suffix_selectors": [
+    "test_intraminute_arrival_uses_only_the_remaining_path[OHLC-130000000000-cursor0-SEQUENTIAL_FEEDBACK]",
+    "test_intraminute_arrival_uses_only_the_remaining_path[OHLC-130000000000-cursor0-SEALED_BATCH_FEEDBACK]",
+    "test_intraminute_arrival_uses_only_the_remaining_path[OHLC-145000000000-None-SEQUENTIAL_FEEDBACK]",
+    "test_intraminute_arrival_uses_only_the_remaining_path[OHLC-145000000000-None-SEALED_BATCH_FEEDBACK]",
+    "test_intraminute_arrival_uses_only_the_remaining_path[OLHC-145000000000-cursor2-SEQUENTIAL_FEEDBACK]",
+    "test_intraminute_arrival_uses_only_the_remaining_path[OLHC-145000000000-cursor2-SEALED_BATCH_FEEDBACK]",
+    "test_order_arriving_at_open_cannot_consume_the_open_tick[SEQUENTIAL_FEEDBACK]",
+    "test_order_arriving_at_open_cannot_consume_the_open_tick[SEALED_BATCH_FEEDBACK]",
+    "test_an_earlier_modeled_sell_can_fund_later_cash_admission[SEQUENTIAL_FEEDBACK]",
+    "test_an_earlier_modeled_sell_can_fund_later_cash_admission[SEALED_BATCH_FEEDBACK]",
+    "test_checkpoint_restores_pending_arrival_and_then_held_receipt[SEQUENTIAL_FEEDBACK]",
+    "test_checkpoint_restores_pending_arrival_and_then_held_receipt[SEALED_BATCH_FEEDBACK]",
+    "test_zero_capacity_still_admits_without_scheduling_a_touch[SEQUENTIAL_FEEDBACK]",
+    "test_zero_capacity_still_admits_without_scheduling_a_touch[SEALED_BATCH_FEEDBACK]",
+    "test_arrival_at_close_belongs_to_the_exclusive_next_open[SEQUENTIAL_FEEDBACK]",
+    "test_arrival_at_close_belongs_to_the_exclusive_next_open[SEALED_BATCH_FEEDBACK]",
+    "test_private_clock_budget_does_not_surface_in_the_prepublication_submit[15-False-SEQUENTIAL_FEEDBACK]",
+    "test_private_clock_budget_does_not_surface_in_the_prepublication_submit[15-False-SEALED_BATCH_FEEDBACK]",
+    "test_private_clock_budget_does_not_surface_in_the_prepublication_submit[20-True-SEQUENTIAL_FEEDBACK]",
+    "test_private_clock_budget_does_not_surface_in_the_prepublication_submit[20-True-SEALED_BATCH_FEEDBACK]",
+    "test_zero_latency_close_submit_uses_public_microstep_budget[2-False-SEQUENTIAL_FEEDBACK]",
+    "test_zero_latency_close_submit_uses_public_microstep_budget[2-False-SEALED_BATCH_FEEDBACK]",
+    "test_zero_latency_close_submit_uses_public_microstep_budget[4-True-SEQUENTIAL_FEEDBACK]",
+    "test_zero_latency_close_submit_uses_public_microstep_budget[4-True-SEALED_BATCH_FEEDBACK]",
+    "test_prepublication_strategy_failure_has_no_exchange_truth_partial[SEQUENTIAL_FEEDBACK]",
+    "test_prepublication_strategy_failure_has_no_exchange_truth_partial[SEALED_BATCH_FEEDBACK]"
+  ],
+  "tested_overlay_sha256": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/control.rs": "2c945e77932dc4f508399a82cb95242a4fd9ec6501e86eba2b581ccc0bc3b020",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_suffix.rs": "f0da394368e4ce0a35107bef180065769ecb2f23827bfa4fa577d11c135841d6",
+    "rust/crates/quantbt-engine/src/account/carry/stream_checkpoint_modeled_suffix_tests.rs": "6641ce1ad96daf5d785bdf4bfc79560e5159d75d0509e31a4963f48fac65fe47",
+    "rust/crates/quantbt-engine/src/account/carry/stream_checkpoint_tests.rs": "98f240cd873c9fc3377ef1a288211b8cf83e8054adbfe5c68f3889b24d073d1d",
+    "rust/crates/quantbt-engine/src/session/causal_clock.rs": "968a1db59e406e185a1dca4ef09122d63efdcae78cccfe6c583dbfa98c58c4bb",
+    "rust/native_event/src/feedback_financial.rs": "22de023b8ee5ffcf8976e7a88a83bd166a6948476dd16dcb59c7666891cfcbd2",
+    "tests/q12116/test_oma_bar1m_modeled_suffix.py": "3d2367f681bf96846e238d4b69e094604384ce5c41341127da6c9e6e142f43f7"
+  }
+}

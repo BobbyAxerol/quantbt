@@ -1,0 +1,21 @@
+{
+  "schema": "quantbt.q12106.acceptance_data.v1",
+  "status": "CURRENT_SUPPLIED_SYNTHETIC_MANIFEST_EXECUTION_SEPARATE",
+  "fixture_catalog": "settlement_fixture_catalog.json",
+  "actual_execution": "evidence/native-qualified.json",
+  "classification": "PUBLIC_SYNTHETIC_NO_PRIVATE_ALPHA_OR_VENUE_DATA",
+  "binding": "Existing native financial replay + shared causal carry session",
+  "inputs": [
+    "tests/products_q12106/fixtures",
+    "tests/products_q12106/reference_oracle.py"
+  ],
+  "clock": "Explicit last trade, fixing window/economic/available, expiry and payment; no last-close substitute",
+  "observed_venue_data": false,
+  "history": "Keep independent expected-data labels and failed execution receipts immutable",
+  "later_data": [
+    "Actual dated instrument and revision metadata",
+    "Official publication/fixing/payment calendars",
+    "Supplied/model option marks and Greeks with units, actor availability and staleness",
+    "Venue exercise/settlement/collateral profiles before observed-data claims"
+  ]
+}

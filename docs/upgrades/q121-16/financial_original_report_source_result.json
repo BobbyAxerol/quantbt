@@ -1,0 +1,61 @@
+{
+  "actual_public_caller_qualified": false,
+  "baseline": "4a0432c",
+  "ci_release": false,
+  "current_receipts": {
+    "architecture": {
+      "receipt": ".maturin/q121-16-7/attempt-001/financial-original-report-source-01/commands/architecture/receipt.json",
+      "sha256": "e3b2fb59ed560e30a33b46362dc44c28139c7fa4f22bd5ffcf714615cc38c072"
+    },
+    "pure-financial-s2": {
+      "receipt": ".maturin/q121-16-7/attempt-001/financial-original-report-source-01/commands/pure-financial-s2/receipt.json",
+      "sha256": "7d1a3e6187f4887b28f90912cec46dd57c4e5a468e5b40e02095165600e000e8"
+    },
+    "pure-new-s2": {
+      "receipt": ".maturin/q121-16-7/attempt-001/financial-original-report-source-01/commands/pure-new-s2/receipt.json",
+      "sha256": "06d5e7c4cb7e0311520d07bdf2bb10ee3c7c265ba484a76d4c9337a47c2e9a7f"
+    },
+    "pure-reactive-s2": {
+      "receipt": ".maturin/q121-16-7/attempt-001/financial-original-report-source-01/commands/pure-reactive-s2/receipt.json",
+      "sha256": "9e812f70007a65bd0bb69926d7ac938299b6591e919f2663938dc4c75300dfc1"
+    },
+    "source-compare": {
+      "receipt": ".maturin/q121-16-7/attempt-001/financial-original-report-source-01/commands/source-compare/receipt.json",
+      "sha256": "c9476337000df848d5031997208b9945f08174cbcbf97688ab0c889010ced615"
+    }
+  },
+  "financial_invocations": 0,
+  "historical_repeated_pass_executions": 457,
+  "installed_core_qualified": false,
+  "lane": ".maturin/q121-16-7/attempt-001/financial-original-report-source-01",
+  "native_builds": 0,
+  "optimizer_proposals": 0,
+  "preservation": "GENUINE_PREIMAGES_AND_TWO_HOST_HASH_PASSES_REQUIRED",
+  "protected_delta": ".maturin/q121-16-7/attempt-001/financial-original-report-source-01/publication/final-protected-delta.json",
+  "publisher_nodes_expected": 5,
+  "remaining": [
+    "finite affected actual-public caller provenance qualification",
+    "independent required-metric population and remaining R04/R05",
+    "remaining Q121-16.7 and final Q121-16.8"
+  ],
+  "retained_failure_actions": [
+    "pure-new",
+    "pure-financial"
+  ],
+  "schema": "quantbt.q121167.financial_original_report_source_result.v1",
+  "scope_exclusions": [
+    "no new phase/account model/financial profile",
+    "no optimizer or prior completed account replay",
+    "no native rebuild for unchanged Rust"
+  ],
+  "source_comparison": ".maturin/q121-16-7/attempt-001/financial-original-report-source-01/source-compare.json",
+  "source_counts": {
+    "pure-financial-s2": 191,
+    "pure-new-s2": 161,
+    "pure-reactive-s2": 103
+  },
+  "source_nodes": 455,
+  "status": "PASS_SOURCE_REQUIRES_FINAL_HOST_CUSTODY",
+  "terminal_receipt": ".maturin/q121-16-7/attempt-001/financial-original-report-source-01/publication/final-custody.json",
+  "whole_phase_complete": false
+}

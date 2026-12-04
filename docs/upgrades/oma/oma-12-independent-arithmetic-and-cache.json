@@ -1,0 +1,408 @@
+{
+  "actual_rust_source_pins": {
+    "rust/Cargo.lock": "cbaf03a34a884f19d0b4fc7fd75e1f5b405567dd674633776983ec31ef2d4dd4",
+    "rust/Cargo.toml": "f229e80fca44c127bbf2bf5c0a27d1916a991fe58afe9d56f6a18036e0c44e06",
+    "rust/crates/quantbt-engine/Cargo.toml": "ae6b9e827027f6689c307c8051ba46df36c6e93b6a029e764efb3616863ff67a",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_test_support.rs": "b1635f800da8d7c2cb9a2c19f1d15d3b6163cb66c425bec94322d2ed62160d58",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs": "a71b601e3a610fac8ba5aeb4548143ada4b980af757c9be9c346f24fce2043e9",
+    "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs": "04e2d5505a6ec0816568921e62bb87efc4c39a23ecc529742bbc645d99da2cf1",
+    "rust/crates/quantbt-engine/src/account/native_currency/actual_work_tests.rs": "4b9588a7c166b608289c48e6c584bd2370097d47d43d3516e82cf6dd7e893ddd",
+    "rust/crates/quantbt-engine/src/account/native_currency/fees.rs": "276e74914d22022f0359658790b6c3ff5e19dd24a4b507582dcef056e51e3adb",
+    "rust/crates/quantbt-engine/src/account/native_currency/transaction.rs": "ef2d3c08ccab6f5398e173c1fba6f51af4a03b3abdc848bb90cb02a40a4a49f7",
+    "rust/crates/quantbt-engine/src/account/risk/cache.rs": "dd071c7df1d9f0737dd7c2f7d15ec81905700674bd6d089d839dd9999291123f",
+    "rust/crates/quantbt-engine/src/account/risk/test_cache.rs": "ae7b817a61c92c9ebc5721db87199742513b9af9c60c83ee5a9daef18c52a643",
+    "rust/crates/quantbt-engine/src/account/risk/test_support.rs": "065d53b42f239f7fcb297bc0f0b7774fdb9e2ae509ad632a912828b689fbbde0"
+  },
+  "arithmetic_witness": {
+    "actual": "Candidate baseline passes the modeled book and quote golden. Separate live-source mutations exercise the real order reserve and native fee journal in an archived test copy. The first checked wallet diverges in both intentionally failing runs.",
+    "artifacts": "Candidate source, registry, native wheel and published wheel identities were kept. Mutants are bounded Rust test builds and are never installed.",
+    "expected": "1000 opening quote minus 7+1 independent buy, minus (40-48+6) principal across three legs, minus 4+6+2 fees, minus 14 held = 968 available; 14 still reserved.",
+    "ordered_fields": [
+      "available",
+      "reserved",
+      "locked",
+      "principal",
+      "interest",
+      "receivable",
+      "payable"
+    ]
+  },
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "duplicate_fee_repeat": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-17/admission.json",
+      "sha256": "1d5cd8f27064bb8c6fb222b3523c33cb8cd391f9d75c1da4f6d24fb75e973a36"
+    },
+    "allocations": {
+      "incremental_disk_bytes": 1073741824,
+      "reserve_bytes": 5368709120,
+      "rss_bytes": 4294967296
+    },
+    "build_mode": "Offline locked dev test, single Cargo job, debug info disabled",
+    "cleanup": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-17/cleanup.json",
+      "sha256": "caac4e09607d7d43db10476ee31cb2661b152c8cb264b7b122b034895fbec9da"
+    },
+    "derived_cash_and_hold": "Duplicate debits reduce total quote (available plus reserved) by 1+4+6+2=13. The resting 2 lots require 2 x (6+2)=16 held because admission uses the same mutated financial fee preview. Expected available is 968+14-13-16=953.",
+    "executions": [
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--offline",
+          "--locked",
+          "-p",
+          "quantbt-engine",
+          "--lib",
+          "account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state",
+          "--",
+          "--exact",
+          "--test-threads=1"
+        ],
+        "exit_code": 101,
+        "first_divergence": {
+          "actual": [
+            953,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "assertion": "thread 'account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state' (278) panicked at crates/quantbt-engine/src/account/carry/orders/packages/atomic_test_support.rs:660:5:",
+          "expected": [
+            968,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "free_bytes": 13132898304,
+        "free_inodes": 5618770,
+        "log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-17/duplicate-fee-posting.log",
+          "sha256": "30407abe335a20cb4efb395e2c1a0eff899793ef11b4f5eafb2f671264dc932e"
+        },
+        "log_sha256": "30407abe335a20cb4efb395e2c1a0eff899793ef11b4f5eafb2f671264dc932e",
+        "mutated_source": {
+          "crates/quantbt-engine/src/account/native_currency/fees.rs": "081bb46185f79d3c8521044300988db6059ac5cca3d6ad1cb2c51eb05dc17b02"
+        },
+        "name": "duplicate-fee-posting",
+        "result_line": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1050 filtered out; finished in 0.01s",
+        "rss_bytes": 1726402560,
+        "scratch_bytes": 87457792,
+        "utc": "2026-12-01T04:22:20.235261+00:00",
+        "wall_seconds": 98.48
+      }
+    ],
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-17/journal.jsonl",
+      "sha256": "a56b1674fffe405e4a760f22671f0244d553000d01ac69c8d1e7e2c89c590b08"
+    },
+    "lane_disposition": "EXPECTED_ASSERTION_REPRODUCED",
+    "observed_free_bytes_delta": 85106688,
+    "observed_free_inodes_delta": 820,
+    "protected_files_at_cleanup": 24
+  },
+  "exact_source": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-15/admission.json",
+      "sha256": "cdb1ef4c27156297a1ca897f2a44b96e8c61cd1917b8092e1d4b49976ad6d121"
+    },
+    "allocations": {
+      "incremental_disk_bytes": 1073741824,
+      "reserve_bytes": 5368709120,
+      "rss_bytes": 4294967296
+    },
+    "build_mode": "Offline locked dev test, single Cargo job, debug info disabled",
+    "cleanup": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-15/cleanup.json",
+      "sha256": "d53d1bca25af175d68a0b977688647d359fb9fb03c77a93236c159c63d713ccd"
+    },
+    "executions": [
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/rust/Cargo.toml",
+          "--offline",
+          "--locked",
+          "-p",
+          "quantbt-engine",
+          "--lib",
+          "account::risk::test_cache::",
+          "--",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "free_bytes": 13166735360,
+        "free_inodes": 5620444,
+        "log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-15/risk-cache.log",
+          "sha256": "a72a35b763b1c977761506321862048fa43008a7983eafc8e1f42a39a73a673b"
+        },
+        "log_sha256": "a72a35b763b1c977761506321862048fa43008a7983eafc8e1f42a39a73a673b",
+        "name": "risk-cache",
+        "result_line": "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1048 filtered out; finished in 0.01s",
+        "rss_bytes": 1782132736,
+        "scratch_bytes": 78381056,
+        "utc": "2026-12-01T04:15:44.377301+00:00",
+        "wall_seconds": 75.15
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/rust/Cargo.toml",
+          "--offline",
+          "--locked",
+          "-p",
+          "quantbt-engine",
+          "--lib",
+          "account::native_currency::actual_work_tests::",
+          "--",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "free_bytes": 13166714880,
+        "free_inodes": 5620440,
+        "log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-15/actual-work.log",
+          "sha256": "586b71e605b4902c4ec09a19b8856af52864ee760e0923d33ee026526ec1f0e6"
+        },
+        "log_sha256": "586b71e605b4902c4ec09a19b8856af52864ee760e0923d33ee026526ec1f0e6",
+        "name": "actual-work",
+        "result_line": "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 1041 filtered out; finished in 0.00s",
+        "rss_bytes": 31154176,
+        "scratch_bytes": 78381056,
+        "utc": "2026-12-01T04:15:44.648032+00:00",
+        "wall_seconds": 0.22
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate/rust/Cargo.toml",
+          "--offline",
+          "--locked",
+          "-p",
+          "quantbt-engine",
+          "--lib",
+          "account::carry::orders::packages::atomic_tests::",
+          "--",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "free_bytes": 13166698496,
+        "free_inodes": 5620436,
+        "log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-15/atomic-package.log",
+          "sha256": "d352a34d86e21c23c27dcfa15e944bd70fbc4c087861931b84155d9d9e13d8db"
+        },
+        "log_sha256": "d352a34d86e21c23c27dcfa15e944bd70fbc4c087861931b84155d9d9e13d8db",
+        "name": "atomic-package",
+        "result_line": "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 1046 filtered out; finished in 0.12s",
+        "rss_bytes": 30961664,
+        "scratch_bytes": 78381056,
+        "utc": "2026-12-01T04:15:44.918006+00:00",
+        "wall_seconds": 0.21
+      }
+    ],
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-15/journal.jsonl",
+      "sha256": "c71b34ac18266aaa233f03ed8a519d558b0be7a088e78711663a8badb7316f86"
+    },
+    "observed_free_bytes_delta": 76029952,
+    "observed_free_inodes_delta": 163,
+    "protected_files_at_cleanup": 22
+  },
+  "guide_cases": [
+    "OMA:VAL-01",
+    "OMA:VAL-05",
+    "OMA:VAL-06"
+  ],
+  "isolated_mutations": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-16/admission.json",
+      "sha256": "9b302b3fd95062873818fa227a10e44d73288db3e9cc7eb6960516216a4743ac"
+    },
+    "allocations": {
+      "incremental_disk_bytes": 1073741824,
+      "reserve_bytes": 5368709120,
+      "rss_bytes": 4294967296
+    },
+    "build_mode": "Offline locked dev test, single Cargo job, debug info disabled",
+    "cleanup": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-16/cleanup.json",
+      "sha256": "cf4c2b79317a1fa564ae1949e2effcadb4589f78045dd4636b8a7371c4d09fb7"
+    },
+    "executions": [
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--offline",
+          "--locked",
+          "-p",
+          "quantbt-engine",
+          "--lib",
+          "account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state",
+          "--",
+          "--exact",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "free_bytes": 13137879040,
+        "free_inodes": 5618920,
+        "log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-16/baseline.log",
+          "sha256": "90418e972c77f31339bbaec9ff0b547f162540325ff679adb6ec19e164829e25"
+        },
+        "log_sha256": "90418e972c77f31339bbaec9ff0b547f162540325ff679adb6ec19e164829e25",
+        "mutated_source": {},
+        "name": "baseline",
+        "result_line": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1050 filtered out; finished in 0.01s",
+        "rss_bytes": 1787027456,
+        "scratch_bytes": 87576576,
+        "utc": "2026-12-01T04:17:21.617002+00:00",
+        "wall_seconds": 72.82
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--offline",
+          "--locked",
+          "-p",
+          "quantbt-engine",
+          "--lib",
+          "account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state",
+          "--",
+          "--exact",
+          "--test-threads=1"
+        ],
+        "exit_code": 101,
+        "first_divergence": {
+          "actual": [
+            982,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "assertion": "thread 'account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state' (319) panicked at crates/quantbt-engine/src/account/carry/orders/packages/atomic_test_support.rs:660:5:",
+          "expected": [
+            968,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "free_bytes": 13135376384,
+        "free_inodes": 5618883,
+        "log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-16/lost-resting-hold.log",
+          "sha256": "861c592ef6465c37fad848f1a1e22eeecd0579fccc36cd399040d5bd6aa6afbd"
+        },
+        "log_sha256": "861c592ef6465c37fad848f1a1e22eeecd0579fccc36cd399040d5bd6aa6afbd",
+        "mutated_source": {
+          "crates/quantbt-engine/src/account/carry/orders/resources.rs": "285c86be3bf500bc2f0a536d48001f27393022092d1a749e36b9d5585778c18d"
+        },
+        "name": "lost-resting-hold",
+        "result_line": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1050 filtered out; finished in 0.01s",
+        "rss_bytes": 1766506496,
+        "scratch_bytes": 87568384,
+        "utc": "2026-12-01T04:18:29.158395+00:00",
+        "wall_seconds": 67.49
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--offline",
+          "--locked",
+          "-p",
+          "quantbt-engine",
+          "--lib",
+          "account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state",
+          "--",
+          "--exact",
+          "--test-threads=1"
+        ],
+        "exit_code": 101,
+        "first_divergence": {
+          "actual": [
+            953,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "assertion": "thread 'account::carry::orders::packages::atomic_tests::three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state' (361) panicked at crates/quantbt-engine/src/account/carry/orders/packages/atomic_test_support.rs:660:5:",
+          "expected": [
+            968,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "free_bytes": 13134643200,
+        "free_inodes": 5618839,
+        "log": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-16/duplicate-fee-posting.log",
+          "sha256": "7df4e7988f26dc56a091cddcb63d38e336e6596ebb5955079f2a09e16e5252d3"
+        },
+        "log_sha256": "7df4e7988f26dc56a091cddcb63d38e336e6596ebb5955079f2a09e16e5252d3",
+        "mutated_source": {
+          "crates/quantbt-engine/src/account/native_currency/fees.rs": "081bb46185f79d3c8521044300988db6059ac5cca3d6ad1cb2c51eb05dc17b02"
+        },
+        "name": "duplicate-fee-posting",
+        "result_line": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1050 filtered out; finished in 0.01s",
+        "rss_bytes": 1689092096,
+        "scratch_bytes": 87457792,
+        "utc": "2026-12-01T04:19:47.093383+00:00",
+        "wall_seconds": 77.85
+      }
+    ],
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-16/journal.jsonl",
+      "sha256": "21dffc6e8843122b4994cf903ef5e65dcd84868eecd7ecdd8f69e941d9da4dac"
+    },
+    "lane_disposition": "BASELINE_AND_LOST_HOLD_PASS; FEE_MUTANT_CAUGHT_BUT_HARNESS_EXPECTATION_FAILED",
+    "observed_free_bytes_delta": 85102592,
+    "observed_free_inodes_delta": 820,
+    "protected_files_at_cleanup": 24
+  },
+  "native_source_tree": "c5cda808afa3ff86b89a1874e0358418fe37b5f0",
+  "normal_tests": {
+    "atomic_package": 5,
+    "native_actual_work": 10,
+    "risk_cache": 3
+  },
+  "owned_route": "quantbt-engine CarrySessionV1, FinancialAccountV1, RiskCacheV1",
+  "remaining": "Independent reviewer and wider venue, tuple and public-route gates stay open.",
+  "risk_cache_witness": {
+    "actual": "Three tests pass. The main transition sequence has 14 recomputations and 1 cache hit, including same-revision margin, marks, FX, interest, reserve, pending order and fee, obligation, scenario and horizon. Separate tests cover unchanged balances with different identity and external-cause eligibility, and recall with due outflow 0 then 12.",
+    "expected": "Every full RiskReportV1 field matches uncached assess_risk_v1. Same inputs hit; each scoped structural change recomputes.",
+    "scope": "The existing native structural cache owner and its declared commitments. Other producers remain tied to their applicable tuple and independent review."
+  },
+  "schema": "quantbt.oma.phase12.independent-arithmetic-and-cache.v1",
+  "status": "PASS_SCOPED_SOURCE_WITNESSES"
+}

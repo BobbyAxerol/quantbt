@@ -1,0 +1,48 @@
+{
+  "after": {
+    "free_bytes": 6376075264,
+    "free_inodes": 5482481
+  },
+  "allocated_bytes_forecast": 687214592,
+  "before": {
+    "free_bytes": 5688860672,
+    "free_inodes": 5476245
+  },
+  "consumer_rerun_requires_fresh_install": [
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-060/scratch/site-direct",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-060/scratch/site-rebuilt",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-070/scratch/site-direct",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-070/scratch/site-rebuilt",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt"
+  ],
+  "entry_commit": "d280b8c",
+  "host_pids_checked": [
+    176,
+    176
+  ],
+  "inventory": {
+    "removed_paths": 6236,
+    "retired_consumer_sites": 6,
+    "retired_rust_test_executables": 26,
+    "retired_test_staging_fixtures": 1
+  },
+  "observed_free_bytes_delta": 687214592,
+  "observed_free_inodes_delta": 6236,
+  "pinned_local_evidence": {
+    ".maturin/convergence-acceptance/attempt-193-prep/cleanup-a193b.json": "b4d801c56997fc6cd07761ca0729f87f448b891d11c8ab5b1e6c868776655889",
+    ".maturin/convergence-acceptance/attempt-193-prep/preflight-a193b.json": "aa793ed8440891e1865773e136cc7c56d747fc4ac99f38c5ed3ab5271fdcd4d7",
+    ".maturin/convergence-acceptance/attempt-193-prep/retire_reproducible.py": "b1d5070f37bfa6a029e7a68331815f1f1d74cf65cd39dde84c43269041e76edf"
+  },
+  "prior_nonpass": "Initial host dry preflight failed because the JUnit parser import was missing. No deletion occurred.",
+  "protected_files": 1848,
+  "protected_mismatches": [],
+  "retained": [
+    "sealed wheel and sdist inputs, original logs and JUnit",
+    "latest A192 engine executable, exact wheel, results and source",
+    "warmed build target, repo environment and offline dependency caches"
+  ],
+  "schema": "quantbt.convergence.a193b.scratch_retirement.summary.v1",
+  "source_unchanged": true,
+  "status": "PASS_CUSTODY"
+}

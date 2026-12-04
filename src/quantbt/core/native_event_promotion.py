@@ -155,10 +155,26 @@ def current_native_platform_tags() -> tuple[str, ...]:
     )
 
 
-def native_event_workload_id(*, workload: str, strategy_mode: str) -> str:
-    """Map planner-level workload/mode values to one registry descriptor."""
+def native_event_workload_id(
+    *, workload: str, strategy_mode: str, execution_contract_id: str | None = None,
+) -> str:
+    """Map the explicit clock and workload/mode to one registry descriptor."""
 
     key = (str(workload), str(strategy_mode))
+    if execution_contract_id == 'event_lifecycle_v5_close_chronological':
+        if key in {('static_command_tape','static_commands'),('python_callback','python_callback_compat')}:
+            return 'event_chronological_close_v5'
+        raise NativePromotionError('chronological close ingress requires static commands or supported object callbacks')
+    if execution_contract_id == "event_lifecycle_v4_chronological":
+        if key in {
+            ("static_command_tape", "static_commands"),
+            ("python_callback", "python_callback_compat"),
+        }:
+            return "event_chronological_v4"
+        raise NativePromotionError(
+            "chronological V4 supports only static_commands and "
+            "python_callback_compat workloads"
+        )
     mapping = {
         ("static_command_tape", "static_commands"): "event_static_tape_v2_v3",
         ("python_callback", "python_callback_compat"): "event_python_callback_v2_v3",
@@ -228,6 +244,11 @@ def _effective_stage(policy_table: Mapping[str, object], environment: Mapping[st
 
 
 def _workload_descriptor(workload_id: str, registry: Mapping[str, object]) -> Mapping[str, object]:
+    # Additive clock descriptor; the historical product registry stays exact.
+    if workload_id=='event_chronological_close_v5' and registry is NATIVE_EVENT_PRODUCT_REGISTRY:
+        base=_workload_descriptor('event_chronological_v4',registry)
+        return {**base,'id':workload_id,'contracts':['event_lifecycle_v5_close_chronological'],
+            'promotion_hold_reason':'explicit_python_close_ingress_native_qualification_pending'}
     for item in registry["workloads"]:
         if str(item["id"]) == workload_id:
             return item

@@ -1,0 +1,648 @@
+{
+  "schema": "quantbt.ri.full_closure_installed_78.v1",
+  "status": "QUALIFIED_LOCAL_78_BOTH_DISTRIBUTIONS_RELEASE_GATED",
+  "base_ri": "22c6e3d322c670d125b217b9e9482e3d086a9ed2",
+  "q121": "91c84d9f210f274371e45b69a4c8374b033dfb39",
+  "synchronized_candidate": {
+    "sha256": "1c4a1f1b8a1ebf67f38e7f05105a03e98576bb809857e563423219bf07f9788f",
+    "bytes": 1435248,
+    "candidate_commit": "f1d6cd4f5eb4ec5cb1db7bccb9ecb6a0d1eecbd1",
+    "candidate_tree": "f336efa8a46fe8405897a211ec09e0cf06ff8b86",
+    "exact_parents": [
+      "91c84d9f210f274371e45b69a4c8374b033dfb39",
+      "22c6e3d322c670d125b217b9e9482e3d086a9ed2"
+    ]
+  },
+  "package_members": 821,
+  "artifact_identity": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-008/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "2d4bb5856695de7fa8305ac6c9b3c9b1cf30da4fc9c208423ea4980fba44fa60",
+      "bytes": 2555717
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-008/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "fbe71ecf8bc8f7f3909af8da327ba63c4b53226305af0d94b2c488719faeee2a",
+      "bytes": 2150209
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-008/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "2d4bb5856695de7fa8305ac6c9b3c9b1cf30da4fc9c208423ea4980fba44fa60",
+      "bytes": 2555717
+    }
+  },
+  "source_diff_from_77": {
+    "quantbt/core/financial_action_debt.py": "97fe9b8e3f7cd8d8048999c12610710327f5e6fdf5b535685fb69019a9afc951",
+    "quantbt/core/financial_action_import.py": "df020054cc36947102d623af25d0de30ec0f03941f3cc4d498b99aff07750b05",
+    "quantbt/core/financial_action_partition.py": "2c4a325f98f517af492dda7778cd868ac8248f41fc5143dddbd7e88170128fe9",
+    "quantbt/core/financial_action_plan.py": "3294067b34d2c6cb1618d3cd742a98de24a623f869f6afe24a86cd60f1a69cb5"
+  },
+  "q121_native": {
+    "wheel": {
+      "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-008/scratch/site-wheel/quantbt/__init__.py",
+      "native_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-008/scratch/site-native/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "native_wheel_sha256": "0ef72e97a2f10f1b9a63acc360a97b44ad4eb9c86799ade662fef651c954354d",
+      "elf_sha256": "3bab4ca8dafb3564c032fd827a5557683f8f74897abe6b38a02b8297c03fe6f2",
+      "version": "0.4.4",
+      "api": "0.4",
+      "boundary": "1e5be3f645badac39d4c536694cb9dd666056431b91b92fdef5b5e45afe13730",
+      "required_capabilities": [
+        "order_recorded_checkpoint_integrity_v1",
+        "order_revised_reduce_integrity_v1",
+        "order_recorded_spot_reduce_integrity_v1",
+        "order_revised_spot_reduce_integrity_v1",
+        "order_spot_liquid_owned_reduction_v1"
+      ],
+      "root_authority": {
+        "isolated": "PASS",
+        "cross": "PASS"
+      },
+      "root_identities": {
+        "isolated": {
+          "root_identity": "1fcadee76b3cc7c44e46b01fc35625f98d123fe8ce8a727bbb4c75e9befc5332",
+          "alternate_predecessor_identity": "b5b33da832485f8d57f1f2a76cf48d37434a160cdc1855be4aaebb4506fa50b3"
+        },
+        "cross": {
+          "root_identity": "89abca5dd914f4c7c2e7d76032176a8fc63155dc84441abebfca41f54a5e91b9",
+          "alternate_predecessor_identity": "c9607e99bf370ad6546c027d5abb6f9b84ee43c49d5576ccb9ecbbd710779a28"
+        }
+      },
+      "owner_fixture_sources": {
+        "tests/q12116/__init__.py": "448f2307f1332797b5a445af6aa31ac37b01a132358fc228bf2bde3751b2c011",
+        "tests/q12116/test_physical_action_corrected_receipts.py": "6104fe9dd350089d50ea03be19295f075d24f3a6876cf1a4e16fd323c88e4c68",
+        "tests/q12116/test_physical_action_durable_receipts.py": "5eb031705072e5e706d9b922d86672a0237ae313538c14f480c1ed25085b7fd0",
+        "tests/q12116/test_physical_action_imported_receipts.py": "f66d16073fcb431a69e7ec0b1bd3c5ce75ecd00d24c637281794bd4ec24cbc05",
+        "tests/q12116/test_physical_action_receipts.py": "6af877e9d0100627e0d9bfb0634ba89e60475cb8d814be65ad13bfafdc9c4c0d",
+        "tests/q12116/test_physical_imported_debt_restore.py": "abc1cf0d2faaab77cbf01043fe9f52aecce07a76c7ce755b673e53b4c701f50e",
+        "tests/q12116/test_recorded_working_quantity_native.py": "a7e9b7e219742a20a7f1de39e891dc780863d34c8bcf699befd22811413b60d7"
+      },
+      "untyped_public_prefix": "REJECTED_BEFORE_NATIVE_OWNER",
+      "missing_root_prefix": "REJECTED_BEFORE_NATIVE_OWNER",
+      "debt_posting_counts": {
+        "borrowed_principal_count": 20,
+        "repaid_principal_count": 20,
+        "accrued_interest_count": 4,
+        "paid_interest_count": 4
+      },
+      "opening_debt_by_cutoff": {
+        "24": 24,
+        "25": 4,
+        "30": 4,
+        "31": 0
+      },
+      "forged_principal_posting": "REJECTED",
+      "financial_calls": 0
+    },
+    "sdist-wheel": {
+      "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-008/scratch/site-sdist-wheel/quantbt/__init__.py",
+      "native_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-008/scratch/site-native/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "native_wheel_sha256": "0ef72e97a2f10f1b9a63acc360a97b44ad4eb9c86799ade662fef651c954354d",
+      "elf_sha256": "3bab4ca8dafb3564c032fd827a5557683f8f74897abe6b38a02b8297c03fe6f2",
+      "version": "0.4.4",
+      "api": "0.4",
+      "boundary": "1e5be3f645badac39d4c536694cb9dd666056431b91b92fdef5b5e45afe13730",
+      "required_capabilities": [
+        "order_recorded_checkpoint_integrity_v1",
+        "order_revised_reduce_integrity_v1",
+        "order_recorded_spot_reduce_integrity_v1",
+        "order_revised_spot_reduce_integrity_v1",
+        "order_spot_liquid_owned_reduction_v1"
+      ],
+      "root_authority": {
+        "isolated": "PASS",
+        "cross": "PASS"
+      },
+      "root_identities": {
+        "isolated": {
+          "root_identity": "1fcadee76b3cc7c44e46b01fc35625f98d123fe8ce8a727bbb4c75e9befc5332",
+          "alternate_predecessor_identity": "b5b33da832485f8d57f1f2a76cf48d37434a160cdc1855be4aaebb4506fa50b3"
+        },
+        "cross": {
+          "root_identity": "89abca5dd914f4c7c2e7d76032176a8fc63155dc84441abebfca41f54a5e91b9",
+          "alternate_predecessor_identity": "c9607e99bf370ad6546c027d5abb6f9b84ee43c49d5576ccb9ecbbd710779a28"
+        }
+      },
+      "owner_fixture_sources": {
+        "tests/q12116/__init__.py": "448f2307f1332797b5a445af6aa31ac37b01a132358fc228bf2bde3751b2c011",
+        "tests/q12116/test_physical_action_corrected_receipts.py": "6104fe9dd350089d50ea03be19295f075d24f3a6876cf1a4e16fd323c88e4c68",
+        "tests/q12116/test_physical_action_durable_receipts.py": "5eb031705072e5e706d9b922d86672a0237ae313538c14f480c1ed25085b7fd0",
+        "tests/q12116/test_physical_action_imported_receipts.py": "f66d16073fcb431a69e7ec0b1bd3c5ce75ecd00d24c637281794bd4ec24cbc05",
+        "tests/q12116/test_physical_action_receipts.py": "6af877e9d0100627e0d9bfb0634ba89e60475cb8d814be65ad13bfafdc9c4c0d",
+        "tests/q12116/test_physical_imported_debt_restore.py": "abc1cf0d2faaab77cbf01043fe9f52aecce07a76c7ce755b673e53b4c701f50e",
+        "tests/q12116/test_recorded_working_quantity_native.py": "a7e9b7e219742a20a7f1de39e891dc780863d34c8bcf699befd22811413b60d7"
+      },
+      "untyped_public_prefix": "REJECTED_BEFORE_NATIVE_OWNER",
+      "missing_root_prefix": "REJECTED_BEFORE_NATIVE_OWNER",
+      "debt_posting_counts": {
+        "borrowed_principal_count": 20,
+        "repaid_principal_count": 20,
+        "accrued_interest_count": 4,
+        "paid_interest_count": 4
+      },
+      "opening_debt_by_cutoff": {
+        "24": 24,
+        "25": 4,
+        "30": 4,
+        "31": 0
+      },
+      "forged_principal_posting": "REJECTED",
+      "financial_calls": 0
+    }
+  },
+  "tests": {
+    "source": {
+      "passed": 204,
+      "seconds": 63.412,
+      "junit": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-008/retained-control/pytest-source.xml",
+        "sha256": "75085aaaefd56c1f98852db6368e297e3c05c230e0d0d72d49d14f7a719130bd"
+      }
+    },
+    "wheel": {
+      "passed": 204,
+      "seconds": 63.079,
+      "junit": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-008/retained-control/pytest-wheel.xml",
+        "sha256": "00da29264b72ed97c9f7d26a468ef6f7929692dd11f395c2cba842e9d8a531f8"
+      }
+    },
+    "sdist-wheel": {
+      "passed": 204,
+      "seconds": 63.76,
+      "junit": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-008/retained-control/pytest-sdist-wheel.xml",
+        "sha256": "25851927b78d33513fe448a05b779033ac67adb1126520ae018f17638ba8b805"
+      }
+    }
+  },
+  "benchmarks": {
+    "source": {
+      "schema": "quantbt.ri.quick_differential_benchmark.v1",
+      "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+      "fixed_work": {
+        "archives": 1,
+        "marks": 4,
+        "intervals": 3,
+        "repetitions": 11,
+        "workers": 1,
+        "outputs": [
+          "STATE_NET_PNL",
+          "STATE_PERIOD_RETURNS",
+          "EPISODES",
+          "CLOSED_ACTION_RECOVERY"
+        ]
+      },
+      "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "retained_output_bytes": 7170,
+      "service_work": {
+        "normalizations": 1,
+        "cache_hits": 11,
+        "cache_evictions": 0,
+        "financial_replays": 0
+      },
+      "cold_compute_ns": 8422375,
+      "warm_samples_ns": [
+        4879973,
+        5017199,
+        4862857,
+        4735333,
+        4699810,
+        4768656,
+        4720695,
+        4760286,
+        5161601,
+        4806784,
+        4850202
+      ],
+      "warm_median_ns": 4806784,
+      "peak_rss_kib": 172756
+    },
+    "wheel": {
+      "schema": "quantbt.ri.quick_differential_benchmark.v1",
+      "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+      "fixed_work": {
+        "archives": 1,
+        "marks": 4,
+        "intervals": 3,
+        "repetitions": 11,
+        "workers": 1,
+        "outputs": [
+          "STATE_NET_PNL",
+          "STATE_PERIOD_RETURNS",
+          "EPISODES",
+          "CLOSED_ACTION_RECOVERY"
+        ]
+      },
+      "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "retained_output_bytes": 7170,
+      "service_work": {
+        "normalizations": 1,
+        "cache_hits": 11,
+        "cache_evictions": 0,
+        "financial_replays": 0
+      },
+      "cold_compute_ns": 8782783,
+      "warm_samples_ns": [
+        4897162,
+        5458213,
+        4914336,
+        6621270,
+        5219615,
+        4575431,
+        4624108,
+        4864581,
+        4902865,
+        5267057,
+        4708398
+      ],
+      "warm_median_ns": 4902865,
+      "peak_rss_kib": 173012
+    },
+    "sdist-wheel": {
+      "schema": "quantbt.ri.quick_differential_benchmark.v1",
+      "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+      "fixed_work": {
+        "archives": 1,
+        "marks": 4,
+        "intervals": 3,
+        "repetitions": 11,
+        "workers": 1,
+        "outputs": [
+          "STATE_NET_PNL",
+          "STATE_PERIOD_RETURNS",
+          "EPISODES",
+          "CLOSED_ACTION_RECOVERY"
+        ]
+      },
+      "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "retained_output_bytes": 7170,
+      "service_work": {
+        "normalizations": 1,
+        "cache_hits": 11,
+        "cache_evictions": 0,
+        "financial_replays": 0
+      },
+      "cold_compute_ns": 8447162,
+      "warm_samples_ns": [
+        5053304,
+        4886730,
+        4914351,
+        4815340,
+        4794878,
+        4757644,
+        4827773,
+        4995284,
+        4791684,
+        4741915,
+        4710299
+      ],
+      "warm_median_ns": 4815340,
+      "peak_rss_kib": 173720
+    }
+  },
+  "prior_rollback": {
+    "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-002/retained-control/legacy-prior.json",
+    "sha256": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428"
+  },
+  "owner_terminal": {
+    "owner": {
+      "ci_release_push_calls": 0,
+      "cleanup_sha256": "cbc7b58f17f352530c5efe9ded346d53781d69fc2cfeaed53f6c0404a36e83de",
+      "commit": "91c84d9f210f274371e45b69a4c8374b033dfb39",
+      "current_core": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-imported-debt-78/producer/core-artifacts.json",
+      "current_native": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-imported-debt-78/native36-wheel.json",
+      "external_changed_paths": 3,
+      "external_missing_paths": 15988,
+      "final_validation": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-imported-debt-78/final-validation.json",
+      "final_validation_sha256": "033d4204de7f4d84c86b4293ec65d2f220d45302a429a220baf06937de9c31cf",
+      "full_inherited_custody_passed": false,
+      "late_append_only_pins": {
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-imported-debt-78/commit.log": "d003ab433016f83540877b9428fd2d626c351c74040119810136ded19c590cfa",
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-imported-debt-78/stage-receipt.json": "010bc434b993e173fd3289da78415547636cc9a28f220ee9311e17b2e2281985",
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-imported-debt-78/staged-plan.patch": "03f2af226eaf8e8ea31d36302070bc7a48f403dd69be86eb4e3034489e312773"
+      },
+      "parent": "4fa59a7f2d5fba43b50f914f13f0b934c27b071e",
+      "publication_delta": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-imported-debt-78/publication-delta.json",
+      "publication_delta_sha256": "cddecb467544173b60937f113f09ca2374f2051348c8ca0c3fe89df9ce254e87",
+      "status": "SCOPED_NATIVE_IMPORTED_V6_DEBT_RESTORE_PASS",
+      "whole_requested_program_complete": false
+    },
+    "retained": {
+      "distinct_process_runs": 18,
+      "durable_terminal_receipts": [
+        36
+      ],
+      "original_native_books": 4,
+      "physical_replays": 0,
+      "status": "PASS",
+      "terminal_restored_books": 6
+    },
+    "retained_seals": 48,
+    "imported_debt_controls": {
+      "source": {
+        "isolated": {
+          "sidecar_identity": "da40e49a572766a96fbb2daf7ceff85cc886143d9d24ee88ce929a5fa4e68268",
+          "terminal": [
+            2.0,
+            20.0,
+            12.0,
+            0.5
+          ],
+          "scoped": [
+            1.0,
+            119.0,
+            5.0,
+            1.0
+          ],
+          "receipts": [
+            36
+          ],
+          "closing_fx_fills": 0,
+          "baseline_before_repayment": 826,
+          "debt": {
+            "accrued_interest_count": 4,
+            "borrowed_principal_count": 20,
+            "paid_interest_count": 4,
+            "repaid_principal_count": 20
+          }
+        },
+        "cross": {
+          "sidecar_identity": "310a6c36612ca65b1f9b749e83d3d067e1eaf3fd2287be6aa5e710c9d4f19f14",
+          "terminal": [
+            2.0,
+            20.0,
+            12.0,
+            0.5
+          ],
+          "scoped": [
+            1.0,
+            119.0,
+            5.0,
+            1.0
+          ],
+          "receipts": [
+            36
+          ],
+          "closing_fx_fills": 0,
+          "baseline_before_repayment": 826,
+          "debt": {
+            "accrued_interest_count": 4,
+            "borrowed_principal_count": 20,
+            "paid_interest_count": 4,
+            "repaid_principal_count": 20
+          }
+        }
+      },
+      "wheel": {
+        "isolated": {
+          "sidecar_identity": "da40e49a572766a96fbb2daf7ceff85cc886143d9d24ee88ce929a5fa4e68268",
+          "terminal": [
+            2.0,
+            20.0,
+            12.0,
+            0.5
+          ],
+          "scoped": [
+            1.0,
+            119.0,
+            5.0,
+            1.0
+          ],
+          "receipts": [
+            36
+          ],
+          "closing_fx_fills": 0,
+          "baseline_before_repayment": 826,
+          "debt": {
+            "accrued_interest_count": 4,
+            "borrowed_principal_count": 20,
+            "paid_interest_count": 4,
+            "repaid_principal_count": 20
+          }
+        },
+        "cross": {
+          "sidecar_identity": "310a6c36612ca65b1f9b749e83d3d067e1eaf3fd2287be6aa5e710c9d4f19f14",
+          "terminal": [
+            2.0,
+            20.0,
+            12.0,
+            0.5
+          ],
+          "scoped": [
+            1.0,
+            119.0,
+            5.0,
+            1.0
+          ],
+          "receipts": [
+            36
+          ],
+          "closing_fx_fills": 0,
+          "baseline_before_repayment": 826,
+          "debt": {
+            "accrued_interest_count": 4,
+            "borrowed_principal_count": 20,
+            "paid_interest_count": 4,
+            "repaid_principal_count": 20
+          }
+        }
+      },
+      "sdist-wheel": {
+        "isolated": {
+          "sidecar_identity": "da40e49a572766a96fbb2daf7ceff85cc886143d9d24ee88ce929a5fa4e68268",
+          "terminal": [
+            2.0,
+            20.0,
+            12.0,
+            0.5
+          ],
+          "scoped": [
+            1.0,
+            119.0,
+            5.0,
+            1.0
+          ],
+          "receipts": [
+            36
+          ],
+          "closing_fx_fills": 0,
+          "baseline_before_repayment": 826,
+          "debt": {
+            "accrued_interest_count": 4,
+            "borrowed_principal_count": 20,
+            "paid_interest_count": 4,
+            "repaid_principal_count": 20
+          }
+        },
+        "cross": {
+          "sidecar_identity": "310a6c36612ca65b1f9b749e83d3d067e1eaf3fd2287be6aa5e710c9d4f19f14",
+          "terminal": [
+            2.0,
+            20.0,
+            12.0,
+            0.5
+          ],
+          "scoped": [
+            1.0,
+            119.0,
+            5.0,
+            1.0
+          ],
+          "receipts": [
+            36
+          ],
+          "closing_fx_fills": 0,
+          "baseline_before_repayment": 826,
+          "debt": {
+            "accrued_interest_count": 4,
+            "borrowed_principal_count": 20,
+            "paid_interest_count": 4,
+            "repaid_principal_count": 20
+          }
+        }
+      }
+    },
+    "regressions": {
+      "maintained": {
+        "source": {
+          "passed": 152,
+          "receipt_sha256": "da7d50c77c8f7dae64aec28b0cd7c7536a0ccbfc05bc693a40b23f31579cf2ff",
+          "log_sha256": "77028fbe65ec9ea0cc272fd8d609fd449f4db0b84a9b3f15b96a16a1129b76ea"
+        },
+        "wheel": {
+          "passed": 152,
+          "receipt_sha256": "3bfd1e77890c7fd6bfa4c0b0e702dae0033cb7f29e60b174e413e89a770e4651",
+          "log_sha256": "29965e75f09b473d91aed60d6064167b0b8c527e137f60ac94a01aca62578220"
+        },
+        "sdist-wheel": {
+          "passed": 152,
+          "receipt_sha256": "c6c571c8b679724e3c15da53bff5ba1f68c890d6a7619e4bf59c04b1f4bd45d4",
+          "log_sha256": "c1015fb0006c69cdb53eb24a16f6463bd8cf352f6660cf107b7754e8a1f7a4a1"
+        }
+      },
+      "strict-recorded-integrity": {
+        "source": {
+          "passed": 3319,
+          "receipt_sha256": "150583ff81ac387a2ab4267659dd256b861017ae400af8541ea1c9335aa34cfd",
+          "log_sha256": "3ad105543b840d2dd7925487f3de2c6304dfebb18df869b857151016a213c75e"
+        },
+        "wheel": {
+          "passed": 3319,
+          "receipt_sha256": "d8d07dbd6d79650568538a4aec17b30c60378d685714f10007125e9d86d8de38",
+          "log_sha256": "f2e681a7f04a9dd243253bd2b0a44685c8cd3a71b10f79e0f7a432c32b1068b2"
+        },
+        "sdist-wheel": {
+          "passed": 3319,
+          "receipt_sha256": "b5e31d96a33ca6dccc6d00d27a5176e91b55e370cae899b8241cbe4c31f3d699",
+          "log_sha256": "3b883438b800f981879193778f82d316e80b4433d9b7fc97b4325ee4fec3891b"
+        }
+      }
+    }
+  },
+  "native_test_scope": "OWNER_RECORDS_PLUS_TWO_IMPORTED_DEBT_PREFLIGHTS_AND_POSTING_CONTROLS",
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-29T11:42:29.081384+00:00",
+    "admitted_ri": "22c6e3d322c670d125b217b9e9482e3d086a9ed2",
+    "workspace_head": "22c6e3d322c670d125b217b9e9482e3d086a9ed2",
+    "before": {
+      "bytes": 6499799040,
+      "inodes": 5641938
+    },
+    "after": {
+      "bytes": 6550573056,
+      "inodes": 5644737
+    },
+    "observed_free_bytes": 50774016,
+    "allocated_scratch_bytes": 50769920,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 189,
+    "reviewed_process_entries": 180,
+    "retained_bytes": 9784341
+  },
+  "release_ready": false,
+  "new_financial_calls": 0,
+  "new_optimizer_calls": 0,
+  "independent_looks": 0,
+  "ci_merge_release": false,
+  "retained": {
+    "admission.json": "d4ecd66c574afe52fca95a12a2e92b9e032da451f33a66cd6d31b492d42ddd0d",
+    "admit_terminal.py": "531402d9ad5e7ade738cb96c2d6115188381770827c893c2760517e668ff9946",
+    "bench.py": "b7ddabcb8c93f275fd2bb694dacdadc2e295c591af97caa90c5f20b476db2c1e",
+    "bind-coverage.py": "51afe4557fad71ec0e877d9e8f082f12ed2b2d9016a5d418146b8881dfad2357",
+    "check_test_origins.py": "2be6c5fda1bf5ba7e0e31d579f19e2fd5b8ca7bbb2d6bd76604389894d9adaae",
+    "closeout-record.py": "fe65efb11c9b53ae9d8b76d69f90b4f46191402dc27da7bb462c8139a2c3603b",
+    "consume.sh": "482cfb38cc923dcd439840f3ac8843dcabd942cc6c048c15317df2770bb3978c",
+    "custody.json": "cba0793caca1daeab130e95dbcefb1724d15da70b262b373f76788183591f034",
+    "custody.py": "58bdb0d8ce312426ba0d1b23902e6a8db9a3df67fd94ad755041b585d83e8906",
+    "differential.py": "c7a3c3fc84011a1be6e321d49b5e849f55422cf51518060fe25eec66bd62b195",
+    "journal.jsonl": "4ec030c8bb94d6d13c974f85bee82841492c5057626667da6262545fd5de76e4",
+    "legacy-check.py": "e22175772037c73fb0ea5a07cada3ef4b5bcb71c9afe9e1b46d4c2573145829a",
+    "legacy-response.py": "65243c926cc22463bde51db9f400d9b9d3c8a5f375bb334a2c5367396f169569",
+    "logs/bench-sdist-wheel.log": "76af27715fd318ccb7625d69c161023e504686b2b47f485b63def822a6c8a91d",
+    "logs/bench-source.log": "05d8a7ff33c198b06aafa5905dd8051445fc51a684e45ee2b653fb3741dc084c",
+    "logs/bench-wheel.log": "c5db7ce24eacb29e8569b11c5e517a64be46bbcec15fa47e50d27f8be4a66780",
+    "logs/build-direct-source-wheel.log": "2f9d44e60ddc1044281066ee557ca631652fe9398a123c6714afcf7388e4c06f",
+    "logs/defaults-sdist-wheel.log": "1a9a78bf1238c0f0f18e5b381051c3d891f0c6d5a05217ace4fdc8980a1f783c",
+    "logs/defaults-source.log": "35395c0f4efa87d19680ab24231ea615bc11f306b40e40346f47a40e2bde4bf4",
+    "logs/defaults-wheel.log": "4e88777c9c7802cc7ccaea1fee1b565a5dcc6e5fbbaf1095df2d25f6e0aa345a",
+    "logs/differential-package.log": "f614fa7ae54de57de8579414c0c87559112dc700ba6ba96e0addb4436731e58e",
+    "logs/install-exact-78-native.log": "1971333b0b37ca6acd473cd681e7a7ea90fbe457712c8d621c3c3e3671b85049",
+    "logs/install-sdist-wheel.log": "5831925aee4e2a67422b08d0abac416d64b9e54aa388665d06e7630324cdd493",
+    "logs/install-wheel.log": "a45983993635b747f06a401af8ee798b83ae61d17ea88f6c7300caaf49c29921",
+    "logs/native-smoke-sdist-wheel.log": "35d3c6b24ba380b2aa4cf2647a5919061dd369547fb47b48becddd628a43758d",
+    "logs/native-smoke-wheel.log": "ae1d71bb5d5ae6edd7018ad04ec98580ba592fb2e246e318d7b75715414ba7d1",
+    "logs/rebuild-offline-source-wheel.log": "1820a5a80accf3293760e60e16a2966b2f318884098af81994794edbfe321799",
+    "logs/response-v1-sdist-wheel.log": "316e4446d8ac50b8939e81b2fc450c0b883bd287947dc5639f2df1d5feef67e0",
+    "logs/response-v1-source.log": "c694dd3cb593b87164777cb16c7bc857aeb806ac27af95c706a4c407691dae3f",
+    "logs/response-v1-wheel.log": "79299aeaaeaead4c8f1df1c2bf48a869335f5a23b4c462b36fc379522f2f0525",
+    "logs/retain-candidate.log": "408618b59b88477bd15b1680caaffe61c458a999475fd33075efbd10cbc1822e",
+    "logs/synchronize.log": "94069a717ec68e8588a580925b0c4b88886558e8a58db5b4571e2a586cf10fce",
+    "logs/test-origin-pins.log": "fc7bc521e426a6eb1fc60a4e625d24e29491af03e2bc08f26ad1bb4718a020ca",
+    "logs/tests-sdist-wheel.log": "72a532122908f51f94dab310ab3b84ced6471509ef2a4df836d9a904c6860a04",
+    "logs/tests-source.log": "c60ec3750d088660aa3846f569c3f44f0840f811df6f30ed32cd0c6cc8239ea0",
+    "logs/tests-wheel.log": "44cd1be6de1978674c3f55fe461b26338e9129d4ee2a4e02de6ed7311352dd51",
+    "native.py": "4633daa67f12b9988dfdf573bb1fe730fd862bf1771583c928c546aaf612fee0",
+    "package.py": "61f60f4d4b30eda004ccff07a5fa2e3c747f262e22ef03caa304ee2b6d411180",
+    "prior.py": "f834fa6de63036ad8342361ce2e86ddc1ee35077dba495456513ebd25ed41573",
+    "prune.py": "46a2c2a2801a50c76c40c76325529596ba7b0b065dfee5904dde98d304d17c4c",
+    "report-draft.md": "29b77ad09e6de6d4ffaeda3880d62dc1ff89352441e9c0b108d344c896204003",
+    "retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "retained-control/bench-sdist-wheel.json": "b103c30b6b108cffe80be30af531eac59ffaa6c6f138f79c606650ae45687d59",
+    "retained-control/bench-source.json": "4e30a9564f88b0c538137fb2fba363488497a3138e9eeca9829b8522e3aeb3b9",
+    "retained-control/bench-wheel.json": "011efc799ff6598485417c150bc2b4fe7d23030202a4547c801d2cd9bf858c47",
+    "retained-control/candidate-parent-relative.pack": "1c4a1f1b8a1ebf67f38e7f05105a03e98576bb809857e563423219bf07f9788f",
+    "retained-control/candidate_pack.json": "6facdef31247935c08c07cceb2f64ae14d49c69cc0b865c5947579e84270fa93",
+    "retained-control/differential-members.json": "d22a45c45c861ceb72c204c099d292964b12543b6da395a1ba64bda157df4bec",
+    "retained-control/direct-receipt.json": "1f386c2a1bd650cab364c1d68466f10cfb76f1ff30d33bfe0f9ceb35ae0979fc",
+    "retained-control/inventory.json": "bd5f6130421edf0983880ef6aaa15a7cb8fdfe659899df613cea15e7d8ebe68a",
+    "retained-control/legacy-sdist-wheel.json": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+    "retained-control/legacy-source.json": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+    "retained-control/legacy-wheel.json": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+    "retained-control/native-origins-sdist-wheel.json": "134bcca589dc32dd414d42b6a28bae28a0da2d044b36bcc3e9cc2fbecdc922d3",
+    "retained-control/native-origins-wheel.json": "0f53a23e2453dc8358b157cd994d5d687e109a7e68f0a273586b92d0bf5018d7",
+    "retained-control/owner-terminal.json": "c0b26951d78e58664b94dba2432cbaabc9ca3cdadf7db704b404f41f97365668",
+    "retained-control/package-source.json": "c0098f8c0f863dc389734777c9416d7d85835bc37b01281aa61b3049bdd6c741",
+    "retained-control/plan-admission.patch": "fb970b18af7e291d99c6cd9b509984a0139e6c1d22a1c3d6110777d6b8d74dd7",
+    "retained-control/producer.json": "50709b466df925d06452dcf5c1cf6aee93443ec3dd7da6cf3294e7f1f543db1d",
+    "retained-control/pytest-sdist-wheel.xml": "25851927b78d33513fe448a05b779033ac67adb1126520ae018f17638ba8b805",
+    "retained-control/pytest-source.xml": "75085aaaefd56c1f98852db6368e297e3c05c230e0d0d72d49d14f7a719130bd",
+    "retained-control/pytest-wheel.xml": "00da29264b72ed97c9f7d26a468ef6f7929692dd11f395c2cba842e9d8a531f8",
+    "retained-control/response-v1-sdist-wheel.json": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+    "retained-control/response-v1-source.json": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+    "retained-control/response-v1-wheel.json": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+    "retained-control/retirement-direct.json": "b209567f503bb0d4dfa47c601a7bcf6afed8b975ad06b5af6f1ad956b34a3170",
+    "retained-control/retirement-rebuilt.json": "f6ed64e131b046abfffc93b9402364ade70fb2a080602f5135301bc02adce84e",
+    "retained-control/retirement-source-stage.json": "62d1166ca5e896c253932bca87d84e8559c505f247428e172542349716d37118",
+    "retained-control/retirement-wheel.json": "a91fa4b506e9dea02a6fb547080d2b294d63ffcd3424184878ef3ae217a88868",
+    "retained-control/synchronization.json": "c0098f8c0f863dc389734777c9416d7d85835bc37b01281aa61b3049bdd6c741",
+    "retained-control/test-origin-pins.json": "133c4b31a570ee48e7a2ab7f484623770e85b6116c73d4792fedc4b1a6d537a9",
+    "run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "stage_sync.py": "98667a2bc772a1600848170e57ee961f72f9640e4818dc3038b638959ff0ac19",
+    "suite.txt": "510c4387cb0c511a546571e96f7680716b562bdf71e31e2400bca8fa3ccd46da"
+  }
+}

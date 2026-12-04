@@ -1,0 +1,130 @@
+{
+  "schema": "quantbt.ri.research_package_phase.v1",
+  "step": 3,
+  "status": "SCOPED_COMPLETE",
+  "owner_approval": "ADVANCE_APPROVED_PHASES_1_TO_5_AND_STEPS_1_TO_15",
+  "admission": {
+    "event": "ADMITTED_PACKAGE_STEP",
+    "utc": "2026-11-28T01:40:33.774635+00:00",
+    "step": 3,
+    "ri": "c2cebd8c4f5335f75ad917321e441521602cd7f5",
+    "q121_base": "353fa51",
+    "budget": {
+      "peak_bytes": 268435456,
+      "reserve_bytes": 5368709120,
+      "scratch_bytes": 234881024,
+      "retained_bytes": 33554432,
+      "workers": 1,
+      "rss_bytes": 1073741824,
+      "timeout_seconds": 120
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-07/research-package-03/attempt-001/scratch"
+    ],
+    "inputs": {
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "examples/shared_decision_reporting.py": "aaacc390693f2fc727085b939599c5a37efc8d81d6de85bb65518fc0544a5678",
+      "src/quantbt/diagnostics/decisions/forward_evidence.py": "96a6394f0a792a3ab04a99ed5dfb844fa03791e76970fa8f579d1587db39aa4c",
+      "src/quantbt/optimization/meta_selection/history.py": "f14de2e18c84c58859acb28aa74d515a2644d2140dd25808215255ba5c0f8071",
+      "src/quantbt/diagnostics/decisions/contracts.py": "bdff03f1a774267d62e76f9c96b3117c3f91252cf19c4b1b2cd1abad81e9f3e0"
+    },
+    "before": {
+      "free_bytes": 7143235584,
+      "free_inodes": 5614924
+    },
+    "parallel": {
+      "primary": "2f9a9856dd8291079aecab81a74aed6a25646985",
+      "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+      "handoff_sha256": {
+        "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "034bceb798efcac73663b1f2c4acaee6d98795f0e7f2e1eb3e988fd8706b8bf3",
+        "docs/upgrades/q121-16/STREAM_ACTION_OWNERSHIP_ADMISSION.md": "ff5210185163e8d13389f7df1513827004df764cee3a9e8ef892b1e5325dd4aa"
+      },
+      "primary_plan_hunks": [
+        "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+        "@@ -57356,0 +57357,13 @@ commit; revert only that new optimization through approved flags/artifact select"
+      ]
+    }
+  },
+  "commands": {
+    "forward-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-07/research-package-03/attempt-001/scratch/pytest",
+        "tests/diagnostics/test_regime_forward_comparison.py",
+        "tests/diagnostics/test_forward_evidence.py",
+        "tests/diagnostics/test_decision_report_safety.py",
+        "tests/diagnostics/test_decision_reports.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d91c07e345c205a2714cea850803c3bb88e3cadd3fe72b7920a3f1aff3d140dc",
+      "wall_seconds": 20.26,
+      "max_rss_kib": 195168,
+      "pytest_passed": 105
+    },
+    "forward-v2": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-07/research-package-03/attempt-001/scratch/pytest-v2",
+        "tests/diagnostics/test_regime_forward_comparison.py",
+        "tests/diagnostics/test_forward_evidence.py",
+        "tests/diagnostics/test_decision_report_safety.py",
+        "tests/diagnostics/test_decision_reports.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ad69ff23f2b181877ca8812a8d9180077fc0c0c7bdd4ecba39c5167e0b7376d9",
+      "wall_seconds": 22.17,
+      "max_rss_kib": 196968,
+      "pytest_passed": 107
+    },
+    "documentation-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "tools/check_docs_links.py",
+        "--check-anchors",
+        "--file",
+        "docs/upgrades/ri/ri-r-03-forward.md",
+        "--file",
+        "upgrade/implement.md"
+      ],
+      "exit_code": 0,
+      "log_sha256": "8c5f0ecb16f823eb4774a4f9cb2aa01f2f64afd90c5010e418027faf58002957",
+      "wall_seconds": 0.97,
+      "max_rss_kib": 36848
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T01:43:52.261564+00:00",
+    "before": {
+      "bytes": 7137382400,
+      "inodes": 5613912
+    },
+    "after": {
+      "bytes": 7142113280,
+      "inodes": 5614913
+    },
+    "observed_free_bytes": 4730880,
+    "allocated_scratch_bytes": 4726784,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 29,
+    "reviewed_process_entries": 174,
+    "retained_bytes": 3761
+  },
+  "custody_sha256": "de406318bbb025e1f40eb62dfb4eb3499cbbd2ef0df81eab527a0ab838123556"
+}

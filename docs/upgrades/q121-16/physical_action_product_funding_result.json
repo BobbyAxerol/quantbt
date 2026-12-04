@@ -1,0 +1,511 @@
+{
+  "broader_open": [
+    "general imported history and restore",
+    "general correction/funding/product composition",
+    "arbitrary earlier-end action reconstruction",
+    "multi-currency packages and shared ownership",
+    "general native margin/partial/async/FX/hedge"
+  ],
+  "capability": "order_recorded_gross_linear_product_risk_v1",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "c0928caa81b33eb5843dd75bad854d3bcac793c67f5dc5d5a9f9f337c2ebbdd7",
+  "cold": {
+    "candidate_books": 12,
+    "corrections": 12,
+    "financial_owners": 0,
+    "original_order_fills": 36,
+    "raw_fills": 48,
+    "reference_books": 2,
+    "replayed_fills": 0
+  },
+  "default_promotion": false,
+  "exact_artifacts": {
+    "native-wheel": "34367765af5dd50e5639968bc7a05c75626288c1ee0edb03e3a25d32d75918de",
+    "sdist": "9bbd41551380b83ff571d1b7a6e01ccc8a26e4e3a27639282bcb120b2b3e32c5",
+    "sdist-wheel": "7eb32e9325bf72902b5b33567ae5359e702a2c8d2e689385f55a07a2ad0bb345",
+    "wheel": "7eb32e9325bf72902b5b33567ae5359e702a2c8d2e689385f55a07a2ad0bb345"
+  },
+  "general_status": "OPEN",
+  "maintained_native_per_target": 53,
+  "native_tmpfs_cleanup_sha256": "701eb6ecdbd9e25a7c9c96adbcbbbe263f1feda0f9ee2ebeace735e56e9704dc",
+  "observed_free_delta_bytes": 24576,
+  "outcomes": {
+    "cross-29": {
+      "cash": [
+        [
+          0,
+          0,
+          1260,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1104,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "closed": [
+        1,
+        60,
+        5,
+        14,
+        1.0
+      ],
+      "conversions": [
+        [
+          50,
+          0,
+          -87,
+          "3"
+        ],
+        [
+          51,
+          1,
+          -105,
+          "1"
+        ]
+      ],
+      "original": [
+        [
+          21,
+          0,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          0,
+          -2,
+          "96",
+          true
+        ],
+        [
+          220,
+          1,
+          -1,
+          "108",
+          false
+        ],
+        [
+          23,
+          0,
+          -1,
+          "98",
+          false
+        ]
+      ],
+      "receipts": {
+        "1002": [
+          0,
+          13,
+          true
+        ],
+        "1005": [
+          0,
+          15,
+          true
+        ],
+        "2003": [
+          0,
+          18,
+          true
+        ],
+        "2004": [
+          0,
+          21,
+          true
+        ],
+        "50": [
+          0,
+          29,
+          true
+        ],
+        "51": [
+          1,
+          33,
+          false
+        ]
+      },
+      "times": [
+        29,
+        null
+      ]
+    },
+    "cross-35": {
+      "cash": [
+        [
+          0,
+          0,
+          1260,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1104,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "closed": [
+        2,
+        -36,
+        12,
+        14,
+        0.5
+      ],
+      "conversions": [
+        [
+          50,
+          0,
+          -87,
+          "3"
+        ],
+        [
+          51,
+          1,
+          -105,
+          "1"
+        ]
+      ],
+      "original": [
+        [
+          21,
+          0,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          0,
+          -2,
+          "96",
+          true
+        ],
+        [
+          220,
+          1,
+          -1,
+          "108",
+          false
+        ],
+        [
+          23,
+          0,
+          -1,
+          "98",
+          false
+        ]
+      ],
+      "receipts": {
+        "1002": [
+          0,
+          13,
+          true
+        ],
+        "1005": [
+          0,
+          15,
+          true
+        ],
+        "2003": [
+          0,
+          18,
+          true
+        ],
+        "2004": [
+          0,
+          21,
+          true
+        ],
+        "50": [
+          0,
+          29,
+          true
+        ],
+        "51": [
+          1,
+          33,
+          true
+        ]
+      },
+      "times": [
+        29,
+        33
+      ]
+    },
+    "isolated-29": {
+      "cash": [
+        [
+          0,
+          0,
+          1260,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1104,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "closed": [
+        1,
+        60,
+        5,
+        14,
+        1.0
+      ],
+      "conversions": [
+        [
+          50,
+          0,
+          -87,
+          "3"
+        ],
+        [
+          51,
+          1,
+          -105,
+          "1"
+        ]
+      ],
+      "original": [
+        [
+          21,
+          0,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          0,
+          -2,
+          "96",
+          true
+        ],
+        [
+          220,
+          1,
+          -1,
+          "108",
+          false
+        ],
+        [
+          23,
+          0,
+          -1,
+          "98",
+          false
+        ]
+      ],
+      "receipts": {
+        "1002": [
+          0,
+          13,
+          true
+        ],
+        "1005": [
+          0,
+          15,
+          true
+        ],
+        "2003": [
+          0,
+          18,
+          true
+        ],
+        "2004": [
+          0,
+          21,
+          true
+        ],
+        "50": [
+          0,
+          29,
+          true
+        ],
+        "51": [
+          1,
+          33,
+          false
+        ]
+      },
+      "times": [
+        29,
+        null
+      ]
+    },
+    "isolated-35": {
+      "cash": [
+        [
+          0,
+          0,
+          1260,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1104,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "closed": [
+        2,
+        -36,
+        12,
+        14,
+        0.5
+      ],
+      "conversions": [
+        [
+          50,
+          0,
+          -87,
+          "3"
+        ],
+        [
+          51,
+          1,
+          -105,
+          "1"
+        ]
+      ],
+      "original": [
+        [
+          21,
+          0,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          0,
+          -2,
+          "96",
+          true
+        ],
+        [
+          220,
+          1,
+          -1,
+          "108",
+          false
+        ],
+        [
+          23,
+          0,
+          -1,
+          "98",
+          false
+        ]
+      ],
+      "receipts": {
+        "1002": [
+          0,
+          13,
+          true
+        ],
+        "1005": [
+          0,
+          15,
+          true
+        ],
+        "2003": [
+          0,
+          18,
+          true
+        ],
+        "2004": [
+          0,
+          21,
+          true
+        ],
+        "50": [
+          0,
+          29,
+          true
+        ],
+        "51": [
+          1,
+          33,
+          true
+        ]
+      },
+      "times": [
+        29,
+        33
+      ]
+    }
+  },
+  "plan": "quantbt.financial-action-plan.v6",
+  "removed_scratch_logical_bytes": 0,
+  "retained_harness_stops": [
+    "build-core-funded-product-01",
+    "public-native-product-funding-receipt-isolated-29-01",
+    "strict-product-funded-source-01"
+  ],
+  "retired_core_extraction_logical_bytes": 16977638,
+  "rust_regression": {
+    "ignored": 12,
+    "passed": 1035
+  },
+  "scratch_cleanup_complete": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pytest_per_target": 3319,
+  "whole_inherited_custody_repeated": false,
+  "whole_requested_program_complete": false
+}

@@ -1,0 +1,2151 @@
+{
+  "archive": {
+    "commit": "5903c7391c3be5821f7f347239f4dfd01e128bc0",
+    "local_cases": 268,
+    "manifest_sha256": "534c2f84569a3623d9f618c7e7a5eca14270a315ea5835b56075831425db224f",
+    "path": ".maturin/convergence-acceptance/gate-e-5903c73/core-archive-local-rebound.json",
+    "sha256": "53cb407c7289cadef86285cad9f809541a80bd233560ba42d8b7cc35ab718d00",
+    "status": "PASS_CORE_ARCHIVE_LOCAL",
+    "tree": "1c9c4090f48b209f22b2f3fce9fa9dd9d5755a76",
+    "verification": {
+      "path": ".maturin/convergence-acceptance/gate-e-5903c73/core-archive-verification.json",
+      "sha256": "6026f8396f88897c1b12cf54b5a690aa5aca85e79630a9f0a52cbdd76f6b15ae"
+    }
+  },
+  "commit": "5903c7391c3be5821f7f347239f4dfd01e128bc0",
+  "core_isolated_shards_per_python": 209,
+  "core_shards": {
+    "path": ".maturin/convergence-acceptance/gate-e-5903c73/core-47179648931-attempt1-checked-shards.json",
+    "sha256": "a3d69487413d598be71596d7a9ad85dade4e01d9f9326daacddfdc67301ea08a"
+  },
+  "hosted_jobs": {
+    "ci.yml": {
+      "attempt": 1,
+      "jobs": [
+        {
+          "artifact": 15770606238,
+          "artifact_sha256": "197d099ef62f5e64603f7c4e0b407809ca08f1538fac144175aae7ffd7367dd3",
+          "attempt": 1,
+          "checkout_sha256": "be023ad8bfc04d3a80d9caa89459a954384259fd94daec5aae7a74e3f3c42eff",
+          "distribution_sha256s": {
+            "checkout.txt": "be023ad8bfc04d3a80d9caa89459a954384259fd94daec5aae7a74e3f3c42eff",
+            "native-identity.json": "bda9be1eb1d6a7f3c09960e4f94779933617b4242a37e2dc99d3d897786372ba",
+            "quantbt_engine-1.2.1-py3-none-any.whl": "3feae1692060614e22072201f3d6f474906f72a87633908df91bc4992540ce10",
+            "quantbt_engine-1.2.1.tar.gz": "a06b7e139c214b53f9b771248ec2a411f71a9351827def04b1ff39aea9208ec2",
+            "quantbt_native-0.4.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "dccb0fda7385a6228333d4613a79a07b7a14cf3081bd22a2c5f1fac961029bbc",
+            "staged-verification.json": "fc06e740986fbaa79056a6beddbbae73d94204c7c2538cafe374fe62f7672725"
+          },
+          "elf_sha256": "1c65cb111894ad3452697f964e530d1e68280382f514d21eef79ae760e7cd48e",
+          "job": 144515028144,
+          "primary_log_member": "Python 3.11/13_Test.txt",
+          "primary_log_sha256": "c10fd8af2e6947d9f61961a631dd1858b872686c26ee38aa0d93713af71363c6",
+          "python": "3.11",
+          "run": 47179648931,
+          "steps": {
+            "Clean sdist install smoke": {
+              "name": "Python 3.11/20_Clean sdist install smoke.txt",
+              "sha256": "31a3478b909cacbd3b8fdbb4600f3e6ab1405541cef0891ef542cc22e3cbc062"
+            },
+            "Clean wheel install smoke": {
+              "name": "Python 3.11/19_Clean wheel install smoke.txt",
+              "sha256": "cfa105ca4f3be14eec538fd8cdfb33c49e469153996c12b03264fce34256cd20"
+            },
+            "Retain exact CI gate artifacts": {
+              "name": "Python 3.11/22_Retain exact CI gate artifacts.txt",
+              "sha256": "fbed2066894094a683de4b4ab61144150da30c82f667dfedf2bf536f293a77cc"
+            },
+            "Test": {
+              "name": "Python 3.11/13_Test.txt",
+              "sha256": "c10fd8af2e6947d9f61961a631dd1858b872686c26ee38aa0d93713af71363c6"
+            },
+            "Verify clean source before setup": {
+              "name": "Python 3.11/4_Verify clean source before setup.txt",
+              "sha256": "5b7f36ceee653454f5f347914e853a814dd04c1ae00e6a72dce83f236f0d0f56"
+            },
+            "Verify exact dispatch checkout before setup": {
+              "name": "Python 3.11/3_Verify exact dispatch checkout before setup.txt",
+              "sha256": "6b2d40bb84cf0b4608accbbde6a88b66359b8b9b43b728acf7cd8d5379547ce4"
+            },
+            "Verify source-to-wheel module parity": {
+              "name": "Python 3.11/16_Verify source-to-wheel module parity.txt",
+              "sha256": "2ac03c60b5c13d2063d3f6d24e5517e4f25190d6ba3164333bd697493f9d340e"
+            }
+          }
+        },
+        {
+          "artifact": 15771465184,
+          "artifact_sha256": "c9b72bfebb775fd2d9cc891efa935c402702db92f722770ad77997f6efeba529",
+          "attempt": 1,
+          "checkout_sha256": "2b80d12e2e2dc5b4e2e9e4c64c066879990d88bdaae7637fd457ec2050d1f0b9",
+          "distribution_sha256s": {
+            "checkout.txt": "2b80d12e2e2dc5b4e2e9e4c64c066879990d88bdaae7637fd457ec2050d1f0b9",
+            "native-identity.json": "69e6ade7e59d5f9adbcc99be858d6c22db9cdc717c7138af65cde672f0ee2238",
+            "quantbt_engine-1.2.1-py3-none-any.whl": "14284692207ffa6bcb21d5b39a7888ac5e411d0d664b63234f8a73d385ce5994",
+            "quantbt_engine-1.2.1.tar.gz": "37201459932b41fe3da312894a09c60bf82ed9a624ab71b4b2e0126bcfdf4bc6",
+            "quantbt_native-0.4.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "751c5e5e631c4b5b0e4df30d095bdf2e8b6db894788a08558495af4b2b6fedcd",
+            "staged-verification.json": "4a6456555582cf601753d5f577992acfcd7370cb7c9117cea44a0066905d1589"
+          },
+          "elf_sha256": "9411255010afb2b8327213e8b21851073d7f4a7daeaa8199306daf26603429cd",
+          "job": 144515028714,
+          "primary_log_member": "Python 3.12/13_Test.txt",
+          "primary_log_sha256": "18b70aa29194d1290fcb312b67ba760e8447fb5d92efba88c95984059d3d9585",
+          "python": "3.12",
+          "run": 47179648931,
+          "steps": {
+            "Clean sdist install smoke": {
+              "name": "Python 3.12/20_Clean sdist install smoke.txt",
+              "sha256": "2b149ae509d490e1904bf1455c7dbf85bdb0e9381ccfd7865175696d1c105563"
+            },
+            "Clean wheel install smoke": {
+              "name": "Python 3.12/19_Clean wheel install smoke.txt",
+              "sha256": "c33319029718924a1c154ff17834eaf103ce0c761895feb77fb11bdb9038dc3c"
+            },
+            "P3 source, registry, and public API gates": {
+              "name": "Python 3.12/9_P3 source, registry, and public API gates.txt",
+              "sha256": "ad42e2de115871e95e6648630d87eaed5967436fc086cdf00bc271b087394f3e"
+            },
+            "Retain exact CI gate artifacts": {
+              "name": "Python 3.12/22_Retain exact CI gate artifacts.txt",
+              "sha256": "4f82f9a6206e2cde5634cbfb772fa26b4eb586850d500c0eebcc54e8b009ede0"
+            },
+            "Test": {
+              "name": "Python 3.12/13_Test.txt",
+              "sha256": "18b70aa29194d1290fcb312b67ba760e8447fb5d92efba88c95984059d3d9585"
+            },
+            "Verify clean source before setup": {
+              "name": "Python 3.12/4_Verify clean source before setup.txt",
+              "sha256": "d88aa682deb800e81b6690688c6b656f19d881e3de675d42978a4d3e37262d39"
+            },
+            "Verify exact dispatch checkout before setup": {
+              "name": "Python 3.12/3_Verify exact dispatch checkout before setup.txt",
+              "sha256": "91211f8b95939ab0ef2c024307685ca9e3960e86c2209d7264f82960bf8a0177"
+            },
+            "Verify source-to-wheel module parity": {
+              "name": "Python 3.12/16_Verify source-to-wheel module parity.txt",
+              "sha256": "3ed8e5e56c26c129b2caa3ea26eaa2dd92895809ef13d64a949f4ed58c21eaa2"
+            }
+          }
+        },
+        {
+          "artifact": 15773205702,
+          "artifact_sha256": "c9b78f5d491a07dca024cd6795f48d268fa8f1b55ad11a237dc71f31049a6412",
+          "attempt": 1,
+          "checkout_sha256": "efdecb2b8f07af3a7ac7aadf7cb8143976dd66c0d7059880502fc15a50181439",
+          "distribution_sha256s": {
+            "checkout.txt": "efdecb2b8f07af3a7ac7aadf7cb8143976dd66c0d7059880502fc15a50181439",
+            "native-identity.json": "518f35ffa9f8cf3fe74478afe317cdb4afaa80b987adcdfa62a01e6d129f377c",
+            "quantbt_engine-1.2.1-py3-none-any.whl": "1c099a4913b2439b23dbbdd04365a05de8423880a161d4c9f2a6f6134fd03df6",
+            "quantbt_engine-1.2.1.tar.gz": "c1f000316a7041856d84f4a88b95309e1ced33913736524e83e76c1e094544fb",
+            "quantbt_native-0.4.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "5d3ed519abff19fe3eda45be398e6fb748c287eef66879a768b3876f45002633",
+            "staged-verification.json": "bd22af7b902a621c47482f9c6da9be1463604812183d0c29f3be126a8564a5c1"
+          },
+          "elf_sha256": "3722aa348cd21c864bfb6446a6d6e37040b1d87f48999dda478bee7d68830aa7",
+          "job": 144515028593,
+          "primary_log_member": "Python 3.13/13_Test.txt",
+          "primary_log_sha256": "cab24e8e3d0513032cf1df74bb0a7fdb075b10f33fef332493bf1775ad44c7ce",
+          "python": "3.13",
+          "run": 47179648931,
+          "steps": {
+            "Clean sdist install smoke": {
+              "name": "Python 3.13/20_Clean sdist install smoke.txt",
+              "sha256": "8fe61b93304a1027951cc255fe7cb4bcb4cb4011c91077f51288187f7ca438da"
+            },
+            "Clean wheel install smoke": {
+              "name": "Python 3.13/19_Clean wheel install smoke.txt",
+              "sha256": "fe18dd345661723bee38c96d638b1a20ce5c0bd95d1f8b9761e9b52d24506d3b"
+            },
+            "Retain exact CI gate artifacts": {
+              "name": "Python 3.13/22_Retain exact CI gate artifacts.txt",
+              "sha256": "fa2b135c7434d00b0170909e237a43f5e192527b882ff54cf3a5ebc341d215ee"
+            },
+            "Test": {
+              "name": "Python 3.13/13_Test.txt",
+              "sha256": "cab24e8e3d0513032cf1df74bb0a7fdb075b10f33fef332493bf1775ad44c7ce"
+            },
+            "Verify clean source before setup": {
+              "name": "Python 3.13/4_Verify clean source before setup.txt",
+              "sha256": "7da54cc03091a92390aa2c0bb4041372cb661f200e24efa3bb25e39823bc98c5"
+            },
+            "Verify exact dispatch checkout before setup": {
+              "name": "Python 3.13/3_Verify exact dispatch checkout before setup.txt",
+              "sha256": "a28697f3a2edc733aa44470274921e9d0f53643f153d5bdff3fa9db43753cb63"
+            },
+            "Verify source-to-wheel module parity": {
+              "name": "Python 3.13/16_Verify source-to-wheel module parity.txt",
+              "sha256": "012a38ff466b56961819ae2b9582655f68e2c3bfdd09df7159d1dfcd4877d8a7"
+            }
+          }
+        }
+      ],
+      "log_zip_sha256": "e866a2a48d6b42f91942f2a0dec52f40712cae074743f0b9604617a28aa1da6d",
+      "run": 47179648931
+    },
+    "native.yml": {
+      "attempt": 1,
+      "jobs": [
+        {
+          "artifact": 15763420607,
+          "artifact_sha256": "4cbb8deb343d6c290db19694c72b32e03d9a16f68517cd8c0007bec9a9992062",
+          "attempt": 1,
+          "checkout_sha256": "730fe29a23e44a654c1582d2d077ceb2fa2ba4aae238348c4f4b749e170592ca",
+          "distribution_sha256s": {
+            "checkout.txt": "730fe29a23e44a654c1582d2d077ceb2fa2ba4aae238348c4f4b749e170592ca",
+            "native-identity.json": "38d123ec4a75febcb304cec723033bb20dae77441100539469b9e5017dfe736e",
+            "quantbt_engine-1.2.1-py3-none-any.whl": "0e92b6175b4df260cadadea657310d0509e18fac35db16ad8a1cb5b9b5ab9633",
+            "quantbt_engine-1.2.1.tar.gz": "08e344b002d902d69510ef69569e4f7656ef6d3941edc1af948d290266e6cfdb",
+            "quantbt_native-0.4.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "d9550ba84eafe987a9ffaafcb5f022eaf1cbaea09ed216737c7965f1e37a6537",
+            "staged-verification.json": "98d7595ae109b992df0aacd8d0346ff21ae19bd6b5d6d60d0a429af9e02d1471"
+          },
+          "elf_sha256": "1c65cb111894ad3452697f964e530d1e68280382f514d21eef79ae760e7cd48e",
+          "job": 144515057487,
+          "primary_log_member": "Native Event API 0.4 _ CPython 3.11/18_Current Native Event suite.txt",
+          "primary_log_sha256": "b30cbceab8e1b80e735397fc6dfd325053a039f8a6e4d59ec0a19142aef9826b",
+          "python": "3.11",
+          "run": 47179656669,
+          "steps": {
+            "API 0.4 full-contract closure tests": {
+              "name": "Native Event API 0.4 _ CPython 3.11/19_API 0.4 full-contract closure tests.txt",
+              "sha256": "cfb682ef0f3134a644a6ee128974726d78e22938f53cc367f9faf276e26478ec"
+            },
+            "Clean combined core and native wheel install smoke": {
+              "name": "Native Event API 0.4 _ CPython 3.11/13_Clean combined core and native wheel install smoke.txt",
+              "sha256": "153b2b3b51408ba748866aaa68f0a5baf5e3ea86799d0b5592013f35087bd7a0"
+            },
+            "Current Native Event suite": {
+              "name": "Native Event API 0.4 _ CPython 3.11/18_Current Native Event suite.txt",
+              "sha256": "b30cbceab8e1b80e735397fc6dfd325053a039f8a6e4d59ec0a19142aef9826b"
+            },
+            "P0 ledger, numeric, trace, and transaction contracts": {
+              "name": "Native Event API 0.4 _ CPython 3.11/17_P0 ledger, numeric, trace, and transaction contracts.txt",
+              "sha256": "2d01dcb540927f5ad0bef54506ddf53cfce634e9c4abe2aab1ac5d7d5cef262c"
+            },
+            "P3 source, registry, and public API gates": {
+              "name": "Native Event API 0.4 _ CPython 3.11/9_P3 source, registry, and public API gates.txt",
+              "sha256": "5eb4e668aa7e64441a1a571f2e34851e9240b2f51c00847e84418db37c8b8e5f"
+            },
+            "Retain exact Native Event Gate artifacts": {
+              "name": "Native Event API 0.4 _ CPython 3.11/22_Retain exact Native Event Gate artifacts.txt",
+              "sha256": "b32b4cc0d6b24d11f70dd2136119e17c7b6bb056c2026a5c7c5fd0314c27ddf6"
+            },
+            "Rust format, lint, and tests": {
+              "name": "Native Event API 0.4 _ CPython 3.11/10_Rust format, lint, and tests.txt",
+              "sha256": "9dde4121cecca4038ea7f578c8e1b5eda3c57a7a7c1c9a53669a8f5990c19eb9"
+            },
+            "Verify clean source before setup": {
+              "name": "Native Event API 0.4 _ CPython 3.11/4_Verify clean source before setup.txt",
+              "sha256": "7b049bd03eb77182b4051eab32b6ae81611aefefd35ad22c468bd14325852a51"
+            },
+            "Verify exact dispatch checkout before setup": {
+              "name": "Native Event API 0.4 _ CPython 3.11/3_Verify exact dispatch checkout before setup.txt",
+              "sha256": "6c35e23461528edea669923cb5350e30ede7a95191b20438c47ff92558289a8f"
+            },
+            "Verify installed native wheel identity for certification": {
+              "name": "Native Event API 0.4 _ CPython 3.11/16_Verify installed native wheel identity for certification.txt",
+              "sha256": "ceb60df31d57dd0fcead65bc8d5be0c2cdbe43717389f926ed40ee7eb595db3a"
+            },
+            "Verify staged core/native pair and source parity": {
+              "name": "Native Event API 0.4 _ CPython 3.11/14_Verify staged core_native pair and source parity.txt",
+              "sha256": "9b3bd683308577329fd0c4159903d50c2ffaa25df9a023f1288e734436604cfb"
+            }
+          }
+        },
+        {
+          "artifact": 15763011990,
+          "artifact_sha256": "151878b469fd6c0c4656385df67a1c68ddf09bc281c5586be65d1f2e5019f975",
+          "attempt": 1,
+          "checkout_sha256": "2806e4acde00dbc8c6db5797e2bbc8adf5bb593c11548e2f30713bc379620f65",
+          "distribution_sha256s": {
+            "checkout.txt": "2806e4acde00dbc8c6db5797e2bbc8adf5bb593c11548e2f30713bc379620f65",
+            "native-identity.json": "2e5bd4e8476b991b7527b8f3dade36807c386b0abb94f2bfd5c296e9a85d7c14",
+            "quantbt_engine-1.2.1-py3-none-any.whl": "4354e82961ff66d36f82b21bbd8a526b7d5081b801b63061be308f60fbff5dd1",
+            "quantbt_engine-1.2.1.tar.gz": "9858f201f6e783414efd7dc369498ebad7ec119a397cfd658b32ac7c7feeb191",
+            "quantbt_native-0.4.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "863d9de76fc3d67f9dbd2d7077d175a8a6e325660f2d0cb3f4d91ea12efe9f32",
+            "staged-verification.json": "dbed05fa9d950a8dba138fe62aa3c5a7b3dec7accdfcab78edfe08d2082db68d"
+          },
+          "elf_sha256": "9411255010afb2b8327213e8b21851073d7f4a7daeaa8199306daf26603429cd",
+          "job": 144515057637,
+          "primary_log_member": "Native Event API 0.4 _ CPython 3.12/18_Current Native Event suite.txt",
+          "primary_log_sha256": "a280521b181b509acffb406380d99dff32f7c2ae039b14ac317b37e080f4daf0",
+          "python": "3.12",
+          "run": 47179656669,
+          "steps": {
+            "API 0.4 full-contract closure tests": {
+              "name": "Native Event API 0.4 _ CPython 3.12/19_API 0.4 full-contract closure tests.txt",
+              "sha256": "dd4e3f240ffe239c814d50c1950366eabfb343b38adc1bdc7f5ad4f19e868f8b"
+            },
+            "Clean combined core and native wheel install smoke": {
+              "name": "Native Event API 0.4 _ CPython 3.12/13_Clean combined core and native wheel install smoke.txt",
+              "sha256": "52cec8baf4e2be99a39396aceb925945484e8f918ade7263b1d05a6552f36d2d"
+            },
+            "Current Native Event suite": {
+              "name": "Native Event API 0.4 _ CPython 3.12/18_Current Native Event suite.txt",
+              "sha256": "a280521b181b509acffb406380d99dff32f7c2ae039b14ac317b37e080f4daf0"
+            },
+            "P0 ledger, numeric, trace, and transaction contracts": {
+              "name": "Native Event API 0.4 _ CPython 3.12/17_P0 ledger, numeric, trace, and transaction contracts.txt",
+              "sha256": "2fd2c084d0179fec9e345e22e4182d4b33f456a90bae79b899da818801b7254c"
+            },
+            "P3 source, registry, and public API gates": {
+              "name": "Native Event API 0.4 _ CPython 3.12/9_P3 source, registry, and public API gates.txt",
+              "sha256": "b569dfc6932b208ac524ef632dc16bb10660d81081348b40c18696a69649c765"
+            },
+            "Retain exact Native Event Gate artifacts": {
+              "name": "Native Event API 0.4 _ CPython 3.12/22_Retain exact Native Event Gate artifacts.txt",
+              "sha256": "169d0be51002b6185ac1c4880ac741e8d4e40ac4495f4b3f9762080a7665a8f4"
+            },
+            "Rust format, lint, and tests": {
+              "name": "Native Event API 0.4 _ CPython 3.12/10_Rust format, lint, and tests.txt",
+              "sha256": "e93664ea7d419511541da7dc131e628b4957a121ebf38a3621a81cd02d896d6b"
+            },
+            "Verify clean source before setup": {
+              "name": "Native Event API 0.4 _ CPython 3.12/4_Verify clean source before setup.txt",
+              "sha256": "3e3ea45b406a809e452f63268959f3c897fe3678a88f0d9b93d0be4b3b59899f"
+            },
+            "Verify exact dispatch checkout before setup": {
+              "name": "Native Event API 0.4 _ CPython 3.12/3_Verify exact dispatch checkout before setup.txt",
+              "sha256": "ab2c5fc60f11ce71e4a3438f454b50dc1fc76019fbd7a4b711f05cbcd0b67afd"
+            },
+            "Verify installed native wheel identity for certification": {
+              "name": "Native Event API 0.4 _ CPython 3.12/16_Verify installed native wheel identity for certification.txt",
+              "sha256": "e5cc5633f26b59a0ddf569e0dcffbd8e94f91370dda01791c4deb5a83a6b35f3"
+            },
+            "Verify staged core/native pair and source parity": {
+              "name": "Native Event API 0.4 _ CPython 3.12/14_Verify staged core_native pair and source parity.txt",
+              "sha256": "8aa15d8e7093e77b4906c4e12050cd9710ab505d64e234c7f72d05a2e91a4fb6"
+            }
+          }
+        },
+        {
+          "artifact": 15763092089,
+          "artifact_sha256": "b674da9acd002a8196787062a971b2210a37d27b46ed2ae73ea810ff1aa7bf37",
+          "attempt": 1,
+          "checkout_sha256": "3fac1abf80c6582883313454230c417a98aa1764eede7b661f2cce571d12b23b",
+          "distribution_sha256s": {
+            "checkout.txt": "3fac1abf80c6582883313454230c417a98aa1764eede7b661f2cce571d12b23b",
+            "native-identity.json": "03dc403eb87607b290f3d12d869056b555424ea6855d61d90e65593cc5dabd0f",
+            "quantbt_engine-1.2.1-py3-none-any.whl": "3c0a3693c10c80d6a83163ff286250ccc9ff24340b390b76d8902398dbbe52cd",
+            "quantbt_engine-1.2.1.tar.gz": "b233e4abd52363e8ede95d9408e80f8e65fcc9ddb1d6f730b3ee15d1774b7462",
+            "quantbt_native-0.4.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "8eec87e069e7682b7169af070cbf707d24b9a69c09bb6cb2d486b6745dca531a",
+            "staged-verification.json": "b7b78d997df5fe165c6c650ea543e487ac6bd4e1de08065a68f8925f8c4871e4"
+          },
+          "elf_sha256": "3722aa348cd21c864bfb6446a6d6e37040b1d87f48999dda478bee7d68830aa7",
+          "job": 144515056921,
+          "primary_log_member": "Native Event API 0.4 _ CPython 3.13/18_Current Native Event suite.txt",
+          "primary_log_sha256": "1afa59b9a5438c02d48f39feb601e8ab6d420d20ca8bb673c40e9389d695c472",
+          "python": "3.13",
+          "run": 47179656669,
+          "steps": {
+            "API 0.4 full-contract closure tests": {
+              "name": "Native Event API 0.4 _ CPython 3.13/19_API 0.4 full-contract closure tests.txt",
+              "sha256": "ff29da6ed0f1d0de687a4e2a6b1e3960f2c169e067c15cf5b9ebba281738a9d2"
+            },
+            "Clean combined core and native wheel install smoke": {
+              "name": "Native Event API 0.4 _ CPython 3.13/13_Clean combined core and native wheel install smoke.txt",
+              "sha256": "c364fb01a77f5e59c48df0167a979b4cfa26e38e6e373c1541b33f5ccfb45dc2"
+            },
+            "Current Native Event suite": {
+              "name": "Native Event API 0.4 _ CPython 3.13/18_Current Native Event suite.txt",
+              "sha256": "1afa59b9a5438c02d48f39feb601e8ab6d420d20ca8bb673c40e9389d695c472"
+            },
+            "P0 ledger, numeric, trace, and transaction contracts": {
+              "name": "Native Event API 0.4 _ CPython 3.13/17_P0 ledger, numeric, trace, and transaction contracts.txt",
+              "sha256": "9b513b6a395d6f2155acb1d2292ed77284cd7e8de3bbf34b6591c46671a65a55"
+            },
+            "P3 source, registry, and public API gates": {
+              "name": "Native Event API 0.4 _ CPython 3.13/9_P3 source, registry, and public API gates.txt",
+              "sha256": "cf8b1af91e29b381ecb2d92703c85b22e0c1f18d5d8d2672f5ced9d095b3fcab"
+            },
+            "Retain exact Native Event Gate artifacts": {
+              "name": "Native Event API 0.4 _ CPython 3.13/22_Retain exact Native Event Gate artifacts.txt",
+              "sha256": "914998fbc1d0bb7b4f9054768e872d429d3173fcf0e469f0fef72d89387317d4"
+            },
+            "Rust format, lint, and tests": {
+              "name": "Native Event API 0.4 _ CPython 3.13/10_Rust format, lint, and tests.txt",
+              "sha256": "019995102660be2a39a83285739d5eea9476ce7dca917af09275e492bc358068"
+            },
+            "Verify clean source before setup": {
+              "name": "Native Event API 0.4 _ CPython 3.13/4_Verify clean source before setup.txt",
+              "sha256": "8965791de646112cbf97920ee334cbda1953bd70d4766fa4430c2729efa36ad0"
+            },
+            "Verify exact dispatch checkout before setup": {
+              "name": "Native Event API 0.4 _ CPython 3.13/3_Verify exact dispatch checkout before setup.txt",
+              "sha256": "a97437d4e0d9be3890139176cf088174ca36ce2e40c43478f96108c4d0a517e6"
+            },
+            "Verify installed native wheel identity for certification": {
+              "name": "Native Event API 0.4 _ CPython 3.13/16_Verify installed native wheel identity for certification.txt",
+              "sha256": "3baa12d724891f2bde2a333dbe9dbccd0d90f54434e8de164c088c7abac1c4e6"
+            },
+            "Verify staged core/native pair and source parity": {
+              "name": "Native Event API 0.4 _ CPython 3.13/14_Verify staged core_native pair and source parity.txt",
+              "sha256": "48f62fbe5d1df05a300752f2e1c3ea193a1fef5930b4b639029e7f428b66c5f4"
+            }
+          }
+        }
+      ],
+      "log_zip_sha256": "e111c6caa5b0291610f7c5e692537ca2ac6aebdd4ed6c2298ddf6859e0c4c342",
+      "run": 47179656669
+    }
+  },
+  "hosted_pair": {
+    "path": ".maturin/convergence-acceptance/gate-e-5903c73/gate-e-six-job-verified.json",
+    "sha256": "4a5b670c9e9428bc9f70a9ad354772100f6c08f88d1a80037593f69bcc9c3984"
+  },
+  "publication": false,
+  "release": {
+    "ri10_production": "PLAN_ONLY",
+    "ri_f_looks": 0,
+    "ri_f_outcomes_read": 0,
+    "signoffs_open": 29,
+    "status": "SEPARATE_OWNER_DECISION"
+  },
+  "ri": {
+    "installed_artifact": {
+      "artifact": 15763011990,
+      "artifact_sha256": "151878b469fd6c0c4656385df67a1c68ddf09bc281c5586be65d1f2e5019f975",
+      "attempt": 1,
+      "elf_sha256": "9411255010afb2b8327213e8b21851073d7f4a7daeaa8199306daf26603429cd",
+      "job": 144515057637,
+      "primary_log_member": "Native Event API 0.4 _ CPython 3.12/18_Current Native Event suite.txt",
+      "primary_log_sha256": "a280521b181b509acffb406380d99dff32f7c2ae039b14ac317b37e080f4daf0",
+      "python": "3.12",
+      "run": 47179656669
+    },
+    "installed_distinct_ids": 60,
+    "local_audit": {
+      "path": ".maturin/convergence-acceptance/gate-e-5903c73/ri-e5-local-witness-audit.json",
+      "sha256": "2b99d28ca792812719f5a301664d68fd2cc7d3550888015ff4244977bce6e63d"
+    },
+    "rollback": {
+      "boundary": {
+        "path": ".maturin/convergence-acceptance/gate-e-5903c73/a207-rollback-rebind.boundary.json",
+        "sha256": "1687f09ff6ba1776607296b8e0b35ca9876ff794e64c3f19f91e6e774400e771"
+      },
+      "control_fills": 2,
+      "historical_elf_sha256": "728192bfab0d91dfe67c1a14f52f76ad068706ee549f835744eec1f4b73210e6",
+      "probe": {
+        "path": ".maturin/convergence-acceptance/gate-e-5903c73/a207-rollback-rebind.probe.log",
+        "sha256": "98651111488e3a01491f1182f36784e992050bf7479bf9ab880e8628fcd77a17"
+      },
+      "probe_body_sha256": "1c9ca9c761c4b7c7c295ad70f32f77b689e6e23bd11114f0ee6bb17cff27307d",
+      "refusals": [
+        "bar1m_multi_minute_funding_v1",
+        "bar1m_delayed_maintenance_v1",
+        "bar1m_cross_margin_gross_v1"
+      ]
+    },
+    "rows": {
+      "01": {
+        "hosted_job_ids": [
+          144515028144,
+          144515028714,
+          144515028593,
+          144515057487,
+          144515057637,
+          144515056921
+        ],
+        "installed_ids": {
+          "native": [
+            "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+            "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_opt_in_one_shot_stream[21-nets0-receipts0]",
+            "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_opt_in_one_shot_stream[24-nets1-receipts1]",
+            "tests/liquidity_q12109/test_public_depth.py::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity"
+          ],
+          "reader": [
+            "tests/diagnostics/test_quick_populations.py::test_static_reporting_inventory_refuses_original_stream_requests",
+            "tests/liquidity_q12109/test_public_depth.py::test_delayed_native_bar_availability_refuses_before_import[component-orders]",
+            "tests/liquidity_q12109/test_public_depth.py::test_delayed_native_bar_availability_refuses_before_import[component-strategy]",
+            "tests/liquidity_q12109/test_public_depth.py::test_delayed_native_bar_availability_refuses_before_import[envelope-orders]",
+            "tests/liquidity_q12109/test_public_depth.py::test_delayed_native_bar_availability_refuses_before_import[envelope-strategy]"
+          ]
+        },
+        "scope": "Exact installed V11-01 roles and candidate checkout/source parity/ABI",
+        "status": "PASS_SCOPED"
+      },
+      "11": {
+        "hosted_job_ids": [
+          144515057487,
+          144515057637,
+          144515056921
+        ],
+        "installed_ids": {
+          "supplement": [
+            "tests/liquidity_q12109/test_public_depth.py::test_depth_cap_never_reveals_deeper_levels_after_top_consumption[1-observed_l1]",
+            "tests/liquidity_q12109/test_public_depth.py::test_depth_cap_never_reveals_deeper_levels_after_top_consumption[1-synthetic]",
+            "tests/liquidity_q12109/test_public_depth.py::test_depth_cap_never_reveals_deeper_levels_after_top_consumption[2-observed_l2]",
+            "tests/liquidity_q12109/test_public_depth.py::test_fok_insufficient_depth_is_no_money_no_fill_no_depletion[6]",
+            "tests/liquidity_q12109/test_public_depth.py::test_fok_insufficient_depth_is_no_money_no_fill_no_depletion[7]",
+            "tests/liquidity_q12109/test_public_depth.py::test_fok_insufficient_depth_is_no_money_no_fill_no_depletion[100]",
+            "tests/q12116/test_recorded_correction_group.py::test_recorded_linear_group_restores_pending_receipt_and_no_prefix_fills[isolated]",
+            "tests/q12116/test_recorded_correction_group.py::test_recorded_linear_group_restores_pending_receipt_and_no_prefix_fills[pooled-cross]",
+            "tests/q12116/test_imported_action_transfer_receipts.py::test_imported_transfer_receipts_gate_both_actions_after_restore[isolated]",
+            "tests/q12116/test_imported_action_transfer_receipts.py::test_imported_transfer_receipts_gate_both_actions_after_restore[pooled-cross]",
+            "tests/q12116/test_imported_action_funding_completion.py::test_legacy_funding_prefix_restores_and_reports_from_its_original_exchange_clock[isolated]",
+            "tests/q12116/test_imported_action_funding_completion.py::test_legacy_funding_prefix_restores_and_reports_from_its_original_exchange_clock[pooled-cross]"
+          ]
+        },
+        "scope": "Exact installed durable lifecycle and imported cash with Native Rust/ABI/clean install",
+        "status": "PASS_SCOPED"
+      },
+      "12": {
+        "hosted_job_ids": [
+          144515028144,
+          144515028714,
+          144515028593,
+          144515057487,
+          144515057637,
+          144515056921
+        ],
+        "scope": "Both hosted workflows, all six exact jobs and complete exact local archive",
+        "status": "PASS_SCOPED"
+      },
+      "19": {
+        "hosted_job_ids": [
+          144515057637
+        ],
+        "installed_ids": {
+          "outcomes": [
+            "tests/q12116/test_financial_correction_reporting.py::test_same_quantity_revision_uses_official_shared_reducer",
+            "tests/q12116/test_financial_funded_reporting.py::test_partial_funding_is_open_realized_net_not_closed_win_or_unrealized_pnl",
+            "tests/q12116/test_financial_funded_reporting.py::test_summary_calls_actual_common_producer_consumer_and_reducer_once[LONG_DEBIT]",
+            "tests/q12116/test_financial_funded_reporting.py::test_summary_calls_actual_common_producer_consumer_and_reducer_once[ORDER_DEBIT]",
+            "tests/q12116/test_financial_funded_reporting.py::test_summary_literal_net_uses_signed_paid_funding_and_never_relabels_fees[LOSS_TO_WIN-0.92-1-0--21.0]",
+            "tests/q12116/test_financial_funded_reporting.py::test_summary_literal_net_uses_signed_paid_funding_and_never_relabels_fees[WIN_TO_LOSS--1.08-0-1-21.0]",
+            "tests/q12116/test_financial_order_outcome_projection.py::test_client_may_lag_committed_fill_and_future_receipt_metadata",
+            "tests/q12116/test_financial_order_outcome_projection.py::test_static_projection_remains_unchanged_and_uses_same_episode_results"
+          ],
+          "supplement": [
+            "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[static]",
+            "tests/diagnostics/test_quick_native_cash.py::test_quick_archive_preserves_cash_capped_member_and_publication_cutoff[finalized-stream]",
+            "tests/diagnostics/test_regime_native_evidence.py::test_original_native_account_to_existing_mechanism_reader",
+            "tests/apf_q12114/test_native_replay.py::test_recorded_fill_accounting_preserves_historical_funding_and_future_prefix",
+            "tests/q12116/test_imported_action_transfer_receipts.py::test_imported_transfer_receipts_gate_both_actions_after_restore[isolated]",
+            "tests/q12116/test_imported_action_transfer_receipts.py::test_imported_transfer_receipts_gate_both_actions_after_restore[pooled-cross]"
+          ],
+          "v11_01_native": [
+            "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_complete_appended_and_restored_stream_chain"
+          ]
+        },
+        "scope": "Exact installed canonical producer, typed replay, Quick cash and outcome projection",
+        "status": "PASS_SCOPED"
+      },
+      "27": {
+        "hosted_job_ids": [
+          144515057637
+        ],
+        "installed_ids": {
+          "supplement": [
+            "tests/diagnostics/test_regime_provider_vintages.py::test_calendar_preset_is_sealed_and_read_through_reviewed_intervals",
+            "tests/diagnostics/test_regime_provider_vintages.py::test_namespace_permutation_and_mapping_revision_do_not_inflate_transitions",
+            "tests/diagnostics/test_regime_provider_vintages.py::test_namespace_review_seals_each_retained_tape_once",
+            "tests/diagnostics/test_regime_provider_vintages.py::test_funding_uses_inclusive_publication_cutoff_and_separate_rate_vintages",
+            "tests/diagnostics/test_regime_native_lifecycle_budget.py::test_native_lifecycle_budgets_every_granted_catalog_source[exact]",
+            "tests/diagnostics/test_regime_native_lifecycle_budget.py::test_native_lifecycle_budgets_every_granted_catalog_source[single_source]",
+            "tests/diagnostics/test_regime_native_lifecycle_budget.py::test_native_lifecycle_budgets_every_granted_catalog_source[aggregate]",
+            "tests/diagnostics/test_regime_joint_context.py::test_confirmation_one_shot_chunk_and_cold_checkpoint_are_identical"
+          ]
+        },
+        "scope": "Exact installed provider vintages and lifecycle budget",
+        "status": "PASS_SCOPED"
+      },
+      "28": {
+        "hosted_job_ids": [
+          144515028714,
+          144515057637
+        ],
+        "installed_ids": {
+          "cli": [
+            "tests/apf_q12114/test_regime_dossier.py::test_example_memory_directory_and_actual_cli",
+            "tests/diagnostics/test_dossier_publication.py::test_chunk_failure_short_write_retry_and_snapshot_reader"
+          ],
+          "supplement": [
+            "tests/diagnostics/test_dossier_publication.py::test_publication_keeps_export_bound_to_original_generation[quick]",
+            "tests/diagnostics/test_dossier_publication.py::test_publication_keeps_export_bound_to_original_generation[research]",
+            "tests/diagnostics/test_dossier_publication.py::test_research_failure_and_abstention_keep_original_scope",
+            "tests/diagnostics/test_forward_evidence.py::test_exact_origin_vintage_and_label_clocks_without_reduction"
+          ]
+        },
+        "scope": "Exact installed Quick, Research, Forward and APF dossier with package parity/smoke",
+        "status": "PASS_SCOPED"
+      },
+      "29": {
+        "hosted_job_ids": [
+          144515028144,
+          144515028714,
+          144515028593,
+          144515057487,
+          144515057637,
+          144515056921
+        ],
+        "installed_ids": {
+          "cancel_hedge_late_report": [
+            "tests/q12116/test_compound_orders.py::test_exact_opportunity_retry_in_cumulative_late_cancel_does_not_double_hedge_or_fee"
+          ],
+          "fee_currency_triangle": [
+            "tests/packages_q12111/test_public_packages.py::test_triangle_three_leg_actual_net_received[False-1000000]",
+            "tests/packages_q12111/test_public_packages.py::test_triangle_three_leg_actual_net_received[True-970299]",
+            "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency[0-base_quantity-110-0-200]",
+            "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency[1-quote_notional-100-0-180]",
+            "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency[2-native_per_lot-100-10-200]"
+          ],
+          "funding_boundary_partial": [
+            "tests/financial_wfo_q121163/test_continuous_boundary.py::test_policy_switch_carries_pending_partial_fills_reservation_loan_and_funding_before_fill"
+          ],
+          "receipt_debt_margin": [
+            "tests/families_q12112/test_receipt_options.py::test_receipt_locked_redemption_partial_payment_is_not_spendable_claim[distribution]",
+            "tests/families_q12112/test_receipt_options.py::test_receipt_locked_redemption_partial_payment_is_not_spendable_claim[rebase]",
+            "tests/families_q12112/test_receipt_options.py::test_receipt_locked_redemption_partial_payment_is_not_spendable_claim[share]",
+            "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills[distribution]",
+            "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills[rebase]",
+            "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills[share]"
+          ]
+        },
+        "rollback": {
+          "control_fills": 2,
+          "older_native_elf_sha256": "728192bfab0d91dfe67c1a14f52f76ad068706ee549f835744eec1f4b73210e6",
+          "probe": {
+            "path": "a207-rollback-rebind.probe.log",
+            "sha256": "98651111488e3a01491f1182f36784e992050bf7479bf9ab880e8628fcd77a17"
+          },
+          "refusals": 3
+        },
+        "scope": "Full E4 plus archive, exact A207 rollback, installed critical-pair/pilot controls, reviewed inherited V12 dispositions",
+        "status": "PASS_SCOPED",
+        "v12_inherited_record": {
+          "counts": {
+            "SCOPED_EVIDENCE_FULL_GATE_OPEN": 64
+          },
+          "matrix": {
+            "path": "docs/upgrades/ri/ri_coverage_matrix.json",
+            "sha256": "fe0e471d47105cb221036903715d4b675f899f235cd2f605e3a25f4ee1ddf0e4"
+          },
+          "requirements": {
+            "V12-01": {
+              "evidence": [
+                "ri-11-quick-report:0",
+                "baseline",
+                "q121-118-ri-imported-claim-handoff",
+                "q121-118-ri-installed-claims",
+                "q121-119-ri-imported-receipt-handoff",
+                "q121-119-ri-installed-receipts",
+                "q121-120-ri-imported-receipt-handoff",
+                "q121-120-ri-installed-receipts",
+                "q121-121-ri-terminal-order-handoff",
+                "q121-121-ri-installed-receipts",
+                "q121-122-ri-working-order-handoff",
+                "q121-122-ri-installed-working-orders-and-unitization",
+                "ri-122-terminal-return-numeric-installed",
+                "ri-122-redemption-scope-installed",
+                "ri-122-crossfit-egress-installed",
+                "q121-123-ri-detached-correction-handoff",
+                "q121-123-ri-installed-detached-correction",
+                "q121-124-ri-completed-correction-handoff",
+                "q121-124-ri-installed-completed-correction",
+                "q121-125-ri-settlement-dispatch-handoff",
+                "q121-125-ri-installed-settlement-and-crossfit",
+                "q121-126-ri-cumulative-handoff",
+                "q121-126-ri-installed-cumulative-and-forward",
+                "q121-127-ri-position-receipt-handoff",
+                "q121-127-ri-installed-position-receipts-and-response",
+                "q121-128-ri-direct-correction-handoff",
+                "q121-128-ri-installed-direct-correction-and-checkpoint",
+                "q121-129-ri-direct-claim-correction-handoff",
+                "q121-129-ri-installed-direct-claim-correction",
+                "q121-130-ri-business-frontier-handoff",
+                "q121-130-ri-installed-business-response-frontier",
+                "oma-129-ri-expiry-guard-portability",
+                "q121-131-ri-maintenance-ack-handoff",
+                "q121-131-ri-installed-maintenance-ack",
+                "oma-130-ri-scoped-checkpoint-rollback",
+                "oma-130-ri-modeled-reader-capture-and-cost",
+                "q121-132-ri-modeled-amend-ack-handoff",
+                "q121-132-ri-installed-modeled-amend-ack",
+                "oma-ri-minute-consumer-and-comparator-132",
+                "q121-133-ri-modeled-physical-receipt-handoff",
+                "q121-133-ri-installed-modeled-physical-receipts",
+                "oma-ri-native-cash-cutoff-and-expiry-132",
+                "q121-134-ri-modeled-spot-fx-handoff",
+                "q121-134-ri-installed-modeled-spot-fx",
+                "oma-ri-installed-apf-archive-134",
+                "oma-ri-installed-legacy-sdk-134",
+                "q121-135-ri-modeled-terminal-owner-receipts",
+                "q121-135-ri-installed-terminal-owner-ingress",
+                "q121-ri-fixed-mode4-source-native-capture-135",
+                "q121-135-ri-current-source-and-regression-bindings",
+                "q121-136-ri-installed-working-order-ingress",
+                "q121-137-ri-installed-placement-ingress",
+                "q121-138-ri-installed-native-pending-arrival",
+                "q121-138-ri-installed-physical-drawdown-policy",
+                "q121-139-installed-predeclared-submissions",
+                "ri-139-catalog-deep-snapshot-installed",
+                "q121-140-predeclared-market-reports",
+                "q121-140-retained-custody",
+                "q121-140-installed-predeclared-market-reports",
+                "oma-ri-140-venue-policy-source-overlap",
+                "oma-ri-140-venue-policy-installed-readback",
+                "q121-141-predeclared-report-lineage",
+                "q121-141-retained-custody",
+                "q121-141-installed-predeclared-report-lineage",
+                "q121-142-joint-atomic-receipt-cutoff",
+                "q121-142-joint-oma-corrected-policy",
+                "q121-143-expiry-authority-and-funding",
+                "q121-143-retained-custody-projection",
+                "q121-144-ri-retained-custody-projection",
+                "q121-145-ri-integrated-expiry-and-restore",
+                "q121-145-ri-retained-custody-projection"
+              ],
+              "open": {
+                "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-01",
+                "RI-02",
+                "RI-04",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-02": {
+              "evidence": [
+                "ri-02-quick-report:1",
+                "ri-04-quick-report:1",
+                "ri-11-quick-report:1",
+                "quick-package",
+                "quick-canonical-flow-fx",
+                "follow-on-population-report"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-04",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-03": {
+              "evidence": [
+                "ri-02-quick-report:1",
+                "baseline",
+                "quick-canonical-flow-fx",
+                "ri-122-redemption-scope-source",
+                "ri-122-redemption-scope-installed",
+                "ri-137-strict-physical-depth-debt",
+                "ri-138-physical-drawdown-numeric-policy"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+              },
+              "owners": [
+                "RI-02",
+                "RI-04"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-04": {
+              "evidence": [
+                "baseline",
+                "follow-on-population-report"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-04",
+                "RI-05"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-05": {
+              "evidence": [
+                "ri-02-quick-report:2",
+                "ri-06-evidence-report:0",
+                "research-panel",
+                "reset-panel",
+                "public-mode5-reset",
+                "public-mode5-continuous",
+                "follow-on-population-report",
+                "ri-120-opportunity-current-purpose-source",
+                "q121-120-ri-installed-receipts",
+                "q121-121-ri-installed-receipts",
+                "q121-122-ri-installed-working-orders-and-unitization",
+                "q121-145-ri-native-feedback-and-catalog-cutoffs"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+                "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-06",
+                "RI-08"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-06": {
+              "evidence": [
+                "ri-02-quick-report:2",
+                "ri-06-evidence-report:0",
+                "ri-11-quick-report:1",
+                "research-panel",
+                "reset-panel",
+                "public-mode5-reset",
+                "public-mode5-continuous",
+                "ri-120-opportunity-current-purpose-source",
+                "q121-120-ri-installed-receipts",
+                "q121-121-ri-installed-receipts",
+                "q121-122-ri-installed-working-orders-and-unitization"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+                "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-06",
+                "RI-08",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-07": {
+              "evidence": [
+                "ri-02-quick-report:2",
+                "ri-11-quick-report:1",
+                "follow-on-population-report",
+                "follow-on-dossier-publication"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-08": {
+              "evidence": [
+                "ri-02-quick-report:1",
+                "ri-06-evidence-report:0",
+                "mode5-inventory",
+                "research-panel",
+                "native-capture",
+                "reset-panel",
+                "public-mode5-reset",
+                "public-mode5-continuous",
+                "ri-143-development-target-capture",
+                "q121-145-ri-native-feedback-and-catalog-cutoffs"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+                "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-06",
+                "RI-08"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-09": {
+              "evidence": [
+                "ri-11-quick-report:1",
+                "baseline",
+                "mode5-inventory",
+                "public-mode5-reset",
+                "public-mode5-continuous",
+                "ri-143-development-mode4-pair"
+              ],
+              "open": {
+                "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-08",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-10": {
+              "evidence": [
+                "ri-02-quick-report:3",
+                "ri-04-quick-report:1",
+                "baseline",
+                "quick-canonical-flow-fx",
+                "ri-121-unitization-investment-boundary-source",
+                "q121-122-ri-installed-working-orders-and-unitization",
+                "ri-122-terminal-return-numeric-source",
+                "ri-122-terminal-return-numeric-installed",
+                "ri-122-redemption-scope-source",
+                "ri-122-redemption-scope-installed"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+              },
+              "owners": [
+                "RI-02",
+                "RI-04"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-11": {
+              "evidence": [
+                "ri-04-quick-report:1",
+                "quick-canonical-flow-fx",
+                "ri-122-terminal-return-numeric-source",
+                "ri-122-terminal-return-numeric-installed",
+                "ri-122-redemption-scope-source",
+                "ri-122-redemption-scope-installed"
+              ],
+              "open": {
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+              },
+              "owners": [
+                "RI-04",
+                "RI-07"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-12": {
+              "evidence": [
+                "ri-04-quick-report:1",
+                "quick-canonical-flow-fx",
+                "ri-122-terminal-return-numeric-source",
+                "ri-122-terminal-return-numeric-installed",
+                "ri-137-strict-physical-depth-debt",
+                "ri-138-physical-drawdown-numeric-policy"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-04",
+                "RI-09"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-13": {
+              "evidence": [
+                "ri-07-evidence-report:0",
+                "research-forward",
+                "next-local-chronological-crossfit"
+              ],
+              "open": {
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+              },
+              "owners": [
+                "RI-04",
+                "RI-07",
+                "RI-09"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-14": {
+              "evidence": [
+                "follow-on-response-representation"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-04",
+                "RI-07"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-15": {
+              "evidence": [
+                "follow-on-response-representation"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-07"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-16": {
+              "evidence": [
+                "ri-07-evidence-report:0",
+                "research-forward",
+                "follow-on-response-representation"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-07"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-17": {
+              "evidence": [
+                "original-mode5-common-bank-geometry"
+              ],
+              "open": {
+                "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+              },
+              "owners": [
+                "RI-06",
+                "RI-07"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-18": {
+              "evidence": [
+                "next-local-chronological-crossfit",
+                "full-closure-p06-crossfit",
+                "ri-81-crossfit-package-output-budget",
+                "q121-109-ri-installed",
+                "q121-108-ri-reader-surfaces",
+                "q121-110-ri-reuse",
+                "q121-111-ri-static",
+                "q121-111-ri-packages",
+                "q121-112-ri-crossfit",
+                "q121-112-ri-static",
+                "q121-112-ri-packages",
+                "q121-112-ri-installed",
+                "ri-114-registered-crossfit-calibration",
+                "q121-115-ri-installed",
+                "q121-116-ri-installed",
+                "ri-124-crossfit-finite-domain-source",
+                "q121-125-ri-installed-settlement-and-crossfit"
+              ],
+              "open": {
+                "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+              },
+              "owners": [
+                "RI-06",
+                "RI-07"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-19": {
+              "evidence": [
+                "original-mode5-common-bank-geometry",
+                "ri-114-registered-crossfit-calibration",
+                "q121-115-ri-installed",
+                "q121-116-ri-installed"
+              ],
+              "open": {
+                "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+              },
+              "owners": [
+                "RI-06"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-20": {
+              "evidence": [
+                "follow-on-response-representation",
+                "ri-114-registered-crossfit-calibration",
+                "q121-115-ri-installed",
+                "q121-116-ri-installed"
+              ],
+              "open": {
+                "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-06",
+                "RI-07",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-21": {
+              "evidence": [
+                "follow-on-response-representation"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-05",
+                "RI-07"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-22": {
+              "evidence": [
+                "follow-on-response-representation"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-07"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-23": {
+              "evidence": [
+                "follow-on-response-representation"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-07"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-24": {
+              "evidence": [
+                "observer",
+                "mode4-pair",
+                "mode4-application",
+                "confirmation-engineering",
+                "current-controls",
+                "independent-frozen-metadata-only",
+                "next-local-chronological-crossfit",
+                "q121-84-ri-one-descriptor-review",
+                "q121-112-booking-ri-source",
+                "q121-112-booking-ri-installed"
+              ],
+              "open": {
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+                "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-07",
+                "RI-08",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-25": {
+              "evidence": [
+                "confirmation-engineering",
+                "current-controls",
+                "independent-frozen-metadata-only",
+                "next-local-chronological-crossfit",
+                "q121-84-ri-one-descriptor-review",
+                "q121-112-booking-ri-source",
+                "q121-112-booking-ri-installed"
+              ],
+              "open": {
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-07",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-26": {
+              "evidence": [
+                "observer",
+                "mode4-pair",
+                "mode4-application",
+                "confirmation-engineering",
+                "next-local-chronological-crossfit"
+              ],
+              "open": {
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+                "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-07",
+                "RI-08",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-27": {
+              "evidence": [
+                "two-axis-checkpoint",
+                "ri-127-confirmation-checkpoint-bound-source",
+                "ri-127-confirmation-checkpoint-bound-installed"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-28": {
+              "evidence": [
+                "ri-03-quick-report:1",
+                "two-axis-checkpoint"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+              },
+              "owners": [
+                "RI-03"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-29": {
+              "evidence": [
+                "ri-03-quick-report:1",
+                "ri-07-evidence-report:0",
+                "two-axis-checkpoint",
+                "follow-on-provider-vintages",
+                "ri-121-namespace-identity-work-source",
+                "ri-121-namespace-identity-work-installed"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-07"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-30": {
+              "evidence": [
+                "two-axis-checkpoint",
+                "q121-82-imported-product-native-preflight",
+                "q121-83-fx-opening-and-catalog-ordering",
+                "q121-84-mark-opening-consumer",
+                "q121-85-imported-fx-source-consumer",
+                "q121-86-opening-frontier-and-refit",
+                "q121-87-recorded-risk-and-collateral-continuity",
+                "q121-88-invalidated-fx-source-and-restore"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-08",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-31": {
+              "evidence": [
+                "transition",
+                "next-local-recovery-cohorts"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-05"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-32": {
+              "evidence": [
+                "transition",
+                "next-local-recovery-cohorts"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-05"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-33": {
+              "evidence": [
+                "next-local-opportunity-lineage",
+                "ri-114-opportunity-cancel-chronology"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-05"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-34": {
+              "evidence": [
+                "native-capture",
+                "next-local-opportunity-lineage"
+              ],
+              "open": {
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+              },
+              "owners": [
+                "RI-05"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-35": {
+              "evidence": [
+                "native-capture",
+                "next-local-opportunity-lineage"
+              ],
+              "open": {
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open."
+              },
+              "owners": [
+                "RI-05",
+                "RI-10"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-36": {
+              "evidence": [
+                "native-capture",
+                "next-local-opportunity-lineage",
+                "ri-115-opportunity-completion-clock",
+                "q121-116-ri-installed"
+              ],
+              "open": {
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open."
+              },
+              "owners": [
+                "RI-05",
+                "RI-10"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-37": {
+              "evidence": [
+                "native-capture",
+                "native-package-owned-lifecycle",
+                "next-local-opportunity-lineage"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-05",
+                "RI-10"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-38": {
+              "evidence": [
+                "next-local-opportunity-lineage"
+              ],
+              "open": {
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open."
+              },
+              "owners": [
+                "RI-04",
+                "RI-05",
+                "RI-10"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-39": {
+              "evidence": [
+                "research-mechanism",
+                "native-capture",
+                "transition",
+                "funded-linear-settlement",
+                "next-local-original-economics",
+                "q121-78-imported-reporting-debt",
+                "q121-79-imported-foreign-debt",
+                "q121-81-authorized-late-linear-expiry-restatement"
+              ],
+              "open": {
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+              },
+              "owners": [
+                "RI-04",
+                "RI-05"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-40": {
+              "evidence": [
+                "transition",
+                "next-local-opportunity-lineage"
+              ],
+              "open": {
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open."
+              },
+              "owners": [
+                "RI-05",
+                "RI-07",
+                "RI-10"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-41": {
+              "evidence": [
+                "ri-05-evidence-report:0",
+                "research-mechanism",
+                "transition",
+                "funded-linear-settlement",
+                "next-local-original-economics",
+                "next-local-opportunity-lineage",
+                "ri-143-development-native-account"
+              ],
+              "open": {
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+              },
+              "owners": [
+                "RI-04",
+                "RI-05"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-42": {
+              "evidence": [
+                "follow-on-response-representation",
+                "q121-80-ict-v13-order-chronology"
+              ],
+              "open": {
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+              },
+              "owners": [
+                "RI-05",
+                "RI-07",
+                "RI-09"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-43": {
+              "evidence": [
+                "next-local-reactive-migration"
+              ],
+              "open": {
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open."
+              },
+              "owners": [
+                "RI-07",
+                "RI-10"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-44": {
+              "evidence": [
+                "quick-canonical-flow-fx",
+                "sampled-native-risk-lifetimes",
+                "follow-on-apf-cohort-audit"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-04",
+                "RI-09"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-45": {
+              "evidence": [
+                "apf-screen",
+                "apf-multi-size",
+                "sampled-native-risk-lifetimes",
+                "follow-on-apf-cohort-audit",
+                "next-local-risk-and-slot-controls",
+                "q121-80-ict-v13-order-chronology"
+              ],
+              "open": {
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-07",
+                "RI-09",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-46": {
+              "evidence": [
+                "apf-screen",
+                "apf-multi-size",
+                "next-local-risk-and-slot-controls"
+              ],
+              "open": {
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open."
+              },
+              "owners": [
+                "RI-09",
+                "RI-10"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-47": {
+              "evidence": [
+                "risk-inventory",
+                "apf-screen",
+                "next-local-risk-and-slot-controls"
+              ],
+              "open": {
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open."
+              },
+              "owners": [
+                "RI-09",
+                "RI-10"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-48": {
+              "evidence": [
+                "apf-screen",
+                "apf-multi-size",
+                "next-local-risk-and-slot-controls"
+              ],
+              "open": {
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open."
+              },
+              "owners": [
+                "RI-04",
+                "RI-09",
+                "RI-10"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-49": {
+              "evidence": [
+                "apf-screen",
+                "two-axis-checkpoint",
+                "next-local-stage-discrepancy",
+                "q121-81-authorized-late-linear-expiry-restatement",
+                "q121-83-fx-opening-and-catalog-ordering",
+                "q121-84-mark-opening-consumer",
+                "q121-85-imported-fx-source-consumer"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-03",
+                "RI-09",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-50": {
+              "evidence": [
+                "next-local-stage-discrepancy",
+                "q121-80-ict-v13-order-chronology",
+                "q121-86-opening-frontier-and-refit",
+                "q121-87-recorded-risk-and-collateral-continuity",
+                "q121-88-invalidated-fx-source-and-restore",
+                "ri-116-stage-chronology-source",
+                "q121-116-ri-stage-installed",
+                "q121-117-ri-exact-evidence-carry",
+                "ri-117-apf-bridge-unit-source",
+                "q121-117-ri-apf-bridge-installed",
+                "q121-118-ri-installed-claims",
+                "q121-119-ri-installed-receipts",
+                "q121-120-ri-installed-receipts",
+                "q121-121-ri-installed-receipts",
+                "q121-122-ri-installed-working-orders-and-unitization"
+              ],
+              "open": {
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-09",
+                "RI-10",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-51": {
+              "evidence": [
+                "two-axis-checkpoint",
+                "follow-on-dossier-publication",
+                "next-local-stage-discrepancy",
+                "q121-84-mark-opening-consumer",
+                "q121-85-imported-fx-source-consumer",
+                "q121-86-opening-frontier-and-refit",
+                "q121-87-recorded-risk-and-collateral-continuity",
+                "q121-88-invalidated-fx-source-and-restore",
+                "q121-112-ri-publication-source",
+                "q121-112-ri-publication-installed",
+                "q121-113-ri-installed",
+                "q121-114-ri-installed",
+                "q121-115-ri-installed",
+                "q121-116-ri-installed",
+                "q121-117-ri-foreign-claim-evidence",
+                "q121-117-ri-exact-evidence-carry",
+                "ri-117-apf-bridge-unit-source",
+                "q121-117-ri-apf-bridge-installed",
+                "q121-118-ri-imported-claim-handoff",
+                "q121-118-ri-installed-claims",
+                "q121-119-ri-imported-receipt-handoff",
+                "q121-119-ri-installed-receipts",
+                "q121-120-ri-imported-receipt-handoff",
+                "q121-120-ri-installed-receipts",
+                "q121-121-ri-terminal-order-handoff",
+                "q121-121-ri-installed-receipts",
+                "q121-122-ri-working-order-handoff",
+                "q121-122-ri-installed-working-orders-and-unitization",
+                "q121-123-ri-detached-correction-handoff",
+                "q121-123-ri-installed-detached-correction",
+                "q121-124-ri-completed-correction-handoff",
+                "q121-124-ri-installed-completed-correction",
+                "q121-125-ri-settlement-dispatch-handoff",
+                "q121-125-ri-installed-settlement-and-crossfit",
+                "q121-126-ri-cumulative-handoff",
+                "q121-126-ri-installed-cumulative-and-forward",
+                "q121-127-ri-position-receipt-handoff",
+                "q121-127-ri-installed-position-receipts-and-response",
+                "q121-128-ri-direct-correction-handoff",
+                "q121-128-ri-installed-direct-correction-and-checkpoint",
+                "q121-129-ri-direct-claim-correction-handoff",
+                "q121-129-ri-installed-direct-claim-correction",
+                "q121-130-ri-business-frontier-handoff",
+                "q121-130-ri-installed-business-response-frontier",
+                "q121-131-ri-maintenance-ack-handoff",
+                "q121-131-ri-installed-maintenance-ack",
+                "oma-130-ri-scoped-checkpoint-rollback",
+                "q121-132-ri-modeled-amend-ack-handoff",
+                "q121-132-ri-installed-modeled-amend-ack",
+                "oma-ri-minute-consumer-and-comparator-132",
+                "q121-133-ri-modeled-physical-receipt-handoff",
+                "q121-133-ri-installed-modeled-physical-receipts",
+                "oma-ri-native-cash-cutoff-and-expiry-132",
+                "q121-134-ri-modeled-spot-fx-handoff",
+                "q121-134-ri-installed-modeled-spot-fx",
+                "oma-ri-installed-apf-archive-134",
+                "q121-135-ri-modeled-terminal-owner-receipts",
+                "q121-135-ri-installed-terminal-owner-ingress",
+                "q121-ri-fixed-mode4-source-native-capture-135",
+                "oma-ri-joined-hedge-cold-receipts-135"
+              ],
+              "open": {
+                "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-02",
+                "RI-09",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-52": {
+              "evidence": [
+                "ri-05-evidence-report:0",
+                "ri-11-quick-report:2",
+                "research-mechanism",
+                "funded-linear-settlement",
+                "follow-on-exposure-reference"
+              ],
+              "open": {
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+                "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-05",
+                "RI-08",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-53": {
+              "evidence": [
+                "ri-11-quick-report:2",
+                "quick-package",
+                "apf-package",
+                "quick-canonical-flow-fx",
+                "follow-on-conditional-risk"
+              ],
+              "open": {
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-04",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-54": {
+              "evidence": [
+                "ri-06-evidence-report:0",
+                "ri-11-quick-report:1",
+                "quick-package",
+                "research-panel",
+                "research-package",
+                "apf-allocation",
+                "apf-package",
+                "reset-panel",
+                "current-controls",
+                "public-mode5-reset",
+                "public-mode5-continuous",
+                "apf-multi-size",
+                "quick-headless",
+                "apf-research-headless",
+                "original-mode5-common-bank-geometry",
+                "follow-on-geometry-robustness",
+                "follow-on-dossier-publication",
+                "q121-ri-fixed-mode4-source-native-capture-135",
+                "q121-136-ri-installed-working-order-ingress",
+                "ri-137-dossier-markdown-stream",
+                "q121-137-ri-installed-placement-ingress",
+                "q121-138-ri-installed-native-pending-arrival",
+                "q121-138-ri-installed-physical-drawdown-policy",
+                "q121-139-installed-predeclared-submissions",
+                "ri-139-catalog-deep-snapshot-installed",
+                "q121-140-installed-predeclared-market-reports",
+                "q121-141-installed-predeclared-report-lineage",
+                "q121-142-joint-atomic-receipt-cutoff",
+                "q121-143-expiry-authority-and-funding",
+                "q121-145-ri-native-feedback-and-catalog-cutoffs"
+              ],
+              "open": {
+                "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-06",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-55": {
+              "evidence": [
+                "ri-05-evidence-report:0",
+                "research-mechanism",
+                "follow-on-exposure-reference",
+                "next-local-six-family-usability"
+              ],
+              "open": {
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open."
+              },
+              "owners": [
+                "RI-05",
+                "RI-07",
+                "RI-11"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-56": {
+              "evidence": [
+                "baseline",
+                "follow-on-frozen-mode5-runtime"
+              ],
+              "open": {
+                "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-06",
+                "RI-10",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-57": {
+              "evidence": [
+                "baseline",
+                "mode5-inventory",
+                "public-mode5-reset",
+                "public-mode5-continuous",
+                "follow-on-frozen-mode5-runtime"
+              ],
+              "open": {
+                "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-08",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-58": {
+              "evidence": [
+                "baseline",
+                "mode5-inventory",
+                "follow-on-frozen-mode5-runtime",
+                "q121-82-imported-product-native-preflight",
+                "oma-ri-native-lifecycle-and-cost-132",
+                "oma-ri-fixed-reactive-wfo-134"
+              ],
+              "open": {
+                "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+                "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-03",
+                "RI-08",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-59": {
+              "evidence": [
+                "research-package",
+                "apf-package",
+                "current-controls",
+                "public-mode5-reset",
+                "follow-on-frozen-mode5-runtime",
+                "next-local-acceptance-and-custody",
+                "ri-81-crossfit-package-output-budget",
+                "q121-83-fx-opening-and-catalog-ordering",
+                "q121-86-opening-frontier-and-refit",
+                "q121-88-ri-canonical-record-identity",
+                "q121-94-ri-catalog-buffer-lifetime",
+                "q121-94-ri-catalog-full-core-roster",
+                "q121-94-ri-apf-index-budget",
+                "q121-95-ri-installed-depth-apf",
+                "q121-96-ri-installed-percentile",
+                "q121-99-ri-installed-growth-transfer-parquet",
+                "ri-catalog-detached-copy-100",
+                "q121-101-ri-installed-catalog",
+                "q121-101-ri-apf-and-read-side-rollback",
+                "q121-103-ri-installed-catalog",
+                "q121-111-ri-forecast",
+                "q121-112-ri-crossfit",
+                "ri-118-recovery-budget-source",
+                "ri-118-recovery-budget-installed",
+                "ri-119-lifecycle-budget-source",
+                "ri-119-lifecycle-budget-installed",
+                "ri-120-catalog-parsed-shape",
+                "ri-120-opportunity-output-admission-source",
+                "q121-121-ri-installed-receipts",
+                "ri-121-opportunity-section-budget-source",
+                "ri-121-namespace-identity-work-source",
+                "ri-121-namespace-identity-work-installed",
+                "ri-122-crossfit-egress-source",
+                "ri-122-crossfit-egress-installed",
+                "ri-125-forward-origin-byte-admission-source",
+                "ri-125-forward-origin-byte-admission-installed",
+                "q121-126-ri-installed-cumulative-and-forward",
+                "ri-126-response-gather-bound-source",
+                "ri-126-response-gather-bound-installed",
+                "ri-127-confirmation-checkpoint-bound-source",
+                "ri-127-confirmation-checkpoint-bound-installed",
+                "oma-ri-native-lifecycle-and-cost-132",
+                "oma-ri-fixed-reactive-wfo-134",
+                "ri-137-dossier-markdown-stream",
+                "q121-137-ri-installed-placement-ingress",
+                "q121-138-ri-installed-native-pending-arrival",
+                "q121-138-ri-installed-physical-drawdown-policy",
+                "ri-139-catalog-deep-snapshot-source",
+                "ri-139-catalog-deep-snapshot-installed",
+                "q121-140-retained-custody",
+                "q121-141-retained-custody",
+                "q121-143-retained-custody-projection",
+                "q121-144-ri-retained-custody-projection",
+                "q121-145-ri-retained-custody-projection"
+              ],
+              "open": {
+                "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-06",
+                "RI-11",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-60": {
+              "evidence": [
+                "ri-11-quick-report:0",
+                "quick-package",
+                "current-controls",
+                "quick-canonical-flow-fx"
+              ],
+              "open": {
+                "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+                "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-01",
+                "RI-04",
+                "RI-11",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-61": {
+              "evidence": [
+                "ri-06-evidence-report:0",
+                "research-panel",
+                "research-package",
+                "reset-panel",
+                "public-mode5-reset",
+                "public-mode5-continuous",
+                "original-mode5-common-bank-geometry"
+              ],
+              "open": {
+                "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-06",
+                "RI-11",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-62": {
+              "evidence": [
+                "research-forward",
+                "apf-package",
+                "observer",
+                "mode4-pair",
+                "mode4-application",
+                "confirmation-engineering",
+                "ri-143-development-mode4-pair"
+              ],
+              "open": {
+                "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+                "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+                "RI-10": "Matched slot replay and original resource feedback remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-07",
+                "RI-08",
+                "RI-09",
+                "RI-10",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-63": {
+              "evidence": [
+                "baseline",
+                "risk-inventory",
+                "native-capture",
+                "next-local-six-family-usability",
+                "oma-ri-native-lifecycle-and-cost-132",
+                "oma-ri-minute-consumer-and-comparator-132",
+                "oma-ri-native-cash-cutoff-and-expiry-132",
+                "oma-ri-fixed-reactive-wfo-134",
+                "oma-ri-inherited-regression-dispositions-134",
+                "oma-ri-joined-native-hedge-134",
+                "oma-ri-joined-hedge-cold-receipts-135",
+                "q121-136-ri-custody-projection",
+                "q121-137-ri-custody-projection",
+                "q121-138-ri-custody-projection",
+                "q121-139-retained-custody",
+                "oma-ri-140-venue-policy-installed-readback",
+                "q121-142-joint-oma-corrected-policy"
+              ],
+              "open": {
+                "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+                "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+                "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-01",
+                "RI-05",
+                "RI-09",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            },
+            "V12-64": {
+              "evidence": [
+                "ri-11-quick-report:1",
+                "quick-package",
+                "research-package",
+                "confirmation-engineering",
+                "transition",
+                "current-controls",
+                "public-mode5-reset",
+                "follow-on-dossier-publication",
+                "follow-on-differential-local-qualification",
+                "next-local-six-family-usability",
+                "next-local-acceptance-and-custody",
+                "q121-90-recorded-revision-frontier",
+                "q121-91-owned-amendment-preflight",
+                "q121-92-recorded-filled-terminal-frontier",
+                "q121-93-modeled-immediate-match-frontier",
+                "q121-94-depth-quote-fok-residual",
+                "q121-99-ri-installed-growth-transfer-parquet",
+                "q121-101-ri-parquet-export",
+                "q121-101-ri-apf-and-read-side-rollback",
+                "q121-105-ri-synthetic-consumer",
+                "q121-105-ri-offline-distributions",
+                "q121-105-ri-installed-consumer",
+                "q121-106-ri-offline-distributions",
+                "q121-106-ri-installed-consumer-and-native-descriptor",
+                "q121-106-ri-apf-parquet",
+                "q121-106-ri-apf-response-rollback",
+                "q121-107-ri-offline-distributions",
+                "q121-107-ri-installed-consumer-and-recorded-abi",
+                "q121-108-ri-static",
+                "q121-108-ri-package",
+                "q121-108-ri-installed",
+                "q121-109-ri-static",
+                "q121-109-ri-package",
+                "q121-109-ri-installed",
+                "q121-110-ri-reuse",
+                "q121-110-ri-installed",
+                "q121-111-ri-static",
+                "q121-111-ri-packages",
+                "q121-111-ri-installed",
+                "q121-112-ri-static",
+                "q121-112-ri-packages",
+                "q121-112-ri-installed",
+                "q121-112-booking-ri-installed",
+                "q121-112-ri-publication-installed",
+                "q121-113-ri-installed",
+                "q121-114-ri-installed",
+                "q121-115-ri-installed",
+                "q121-116-ri-installed",
+                "q121-116-ri-stage-installed",
+                "q121-117-ri-exact-evidence-carry",
+                "q121-117-ri-apf-bridge-installed",
+                "q121-118-ri-installed-claims",
+                "ri-118-recovery-budget-installed",
+                "q121-119-ri-installed-receipts",
+                "ri-119-lifecycle-budget-installed",
+                "q121-120-ri-installed-receipts",
+                "q121-121-ri-installed-receipts",
+                "ri-121-namespace-identity-work-installed",
+                "q121-122-ri-installed-working-orders-and-unitization",
+                "ri-122-crossfit-egress-installed",
+                "q121-123-ri-installed-detached-correction",
+                "q121-124-ri-installed-completed-correction",
+                "q121-125-ri-installed-settlement-and-crossfit",
+                "ri-125-forward-origin-byte-admission-installed",
+                "q121-126-ri-installed-cumulative-and-forward",
+                "ri-126-response-gather-bound-installed",
+                "q121-127-ri-installed-position-receipts-and-response",
+                "ri-127-confirmation-checkpoint-bound-installed",
+                "q121-128-ri-installed-direct-correction-and-checkpoint",
+                "q121-129-ri-installed-direct-claim-correction",
+                "q121-130-ri-installed-business-response-frontier",
+                "oma-129-ri-expiry-guard-portability",
+                "q121-131-ri-installed-maintenance-ack",
+                "oma-130-ri-scoped-checkpoint-rollback",
+                "oma-130-ri-modeled-reader-capture-and-cost",
+                "q121-132-ri-installed-modeled-amend-ack",
+                "q121-133-ri-installed-modeled-physical-receipts",
+                "q121-134-ri-installed-modeled-spot-fx",
+                "oma-ri-installed-apf-archive-134",
+                "oma-ri-installed-legacy-sdk-134",
+                "q121-135-ri-installed-terminal-owner-ingress",
+                "q121-136-ri-modeled-working-orders",
+                "q121-136-ri-installed-working-order-ingress",
+                "q121-137-ri-modeled-placement",
+                "q121-137-ri-installed-placement-ingress",
+                "q121-138-ri-native-pending-arrival",
+                "q121-138-ri-installed-native-pending-arrival",
+                "q121-138-ri-installed-physical-drawdown-policy",
+                "q121-139-predeclared-submissions",
+                "q121-139-installed-predeclared-submissions",
+                "q121-140-installed-predeclared-market-reports",
+                "q121-141-installed-predeclared-report-lineage",
+                "q121-142-joint-atomic-receipt-cutoff",
+                "q121-142-joint-oma-corrected-policy",
+                "q121-143-expiry-authority-and-funding",
+                "q121-145-ri-integrated-expiry-and-restore"
+              ],
+              "open": {
+                "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+                "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+                "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+              },
+              "owners": [
+                "RI-01",
+                "RI-11",
+                "RI-12"
+              ],
+              "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN"
+            }
+          }
+        }
+      }
+    },
+    "step58_join": {
+      "path": ".maturin/convergence-acceptance/gate-e-5903c73/ri-e5-seven-technical-rows.json",
+      "sha256": "25e5594eaa4a37e2caf06f822ca47a4125a2245ab59c68bc32bdcaed360cf9e0"
+    }
+  },
+  "schema": "quantbt.convergence.gate-e-technical-receipt.v1",
+  "status": "PASS_SCOPED_GATE_E",
+  "tree": "1c9c4090f48b209f22b2f3fce9fa9dd9d5755a76"
+}

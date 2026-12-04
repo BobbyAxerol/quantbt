@@ -1,0 +1,164 @@
+{
+  "artifact_receipts": [
+    {
+      "candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+      "package_members": 823,
+      "record_rows": 828,
+      "role": "direct",
+      "source_metadata": {
+        "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+        "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+        "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+        "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+        "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+      },
+      "unchanged_metadata_members": 4,
+      "wheel": {
+        "bytes": 2567139,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/artifacts/direct-3/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "a875ca45e2718bbaee8787c5bc762d752aacea0b293719ff93b0223f8615cca8"
+      }
+    },
+    {
+      "candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+      "package_members": 823,
+      "record_rows": 828,
+      "role": "rebuilt",
+      "source_metadata": {
+        "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+        "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+        "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+        "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+        "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+      },
+      "unchanged_metadata_members": 4,
+      "wheel": {
+        "bytes": 2567139,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/artifacts/rebuilt-1/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "a875ca45e2718bbaee8787c5bc762d752aacea0b293719ff93b0223f8615cca8"
+      }
+    }
+  ],
+  "candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+  "cleanup": [
+    {
+      "after": {
+        "bytes": 5381201920,
+        "inodes": 5641237
+      },
+      "attempt": "2",
+      "before": {
+        "bytes": 5379190784,
+        "inodes": 5641203
+      },
+      "checked_host_processes": 171,
+      "files": 17,
+      "projected_inodes": 0,
+      "remaining_paths": [],
+      "role": "direct",
+      "verified_hashes": 18
+    },
+    {
+      "after": {
+        "bytes": 5378297856,
+        "inodes": 5641230
+      },
+      "attempt": "3",
+      "before": {
+        "bytes": 5375807488,
+        "inodes": 5640286
+      },
+      "checked_host_processes": 172,
+      "files": 1668,
+      "projected_inodes": 823,
+      "remaining_paths": [],
+      "role": "direct",
+      "verified_hashes": 24
+    },
+    {
+      "after": {
+        "bytes": 5375557632,
+        "inodes": 5641224
+      },
+      "attempt": "1",
+      "before": {
+        "bytes": 5374877696,
+        "inodes": 5640303
+      },
+      "checked_host_processes": 172,
+      "files": 1658,
+      "projected_inodes": 823,
+      "remaining_paths": [],
+      "role": "rebuilt",
+      "verified_hashes": 29
+    }
+  ],
+  "commands": {
+    "build-direct": {
+      "event": "END",
+      "exit_code": 1,
+      "key": "build-direct",
+      "sha256": "e9bbdd5c241ec2d0790ace9b71688cb47a0e2e627a1cd0f3300fa702c53c4279",
+      "utc": "2026-11-30T11:53:00.933688+00:00"
+    },
+    "build-direct-03": {
+      "event": "END",
+      "exit_code": 0,
+      "key": "build-direct-03",
+      "sha256": "f7cf9510a96d6e1730395a987119d4f62dd8b778efa8a051f22c59ad19153377",
+      "utc": "2026-11-30T11:53:56.661521+00:00"
+    },
+    "build-direct-retry": {
+      "event": "END",
+      "exit_code": 1,
+      "key": "build-direct-retry",
+      "sha256": "591fe5d6549be36815928a4aeccd5c242704d9a36b5bbb21578dade9d662b3e9",
+      "utc": "2026-11-30T11:53:08.780955+00:00"
+    },
+    "build-rebuilt": {
+      "event": "END",
+      "exit_code": 0,
+      "key": "build-rebuilt",
+      "sha256": "0351b371cc85e12380fd7c14e17925b4a21b36c208609f9c5f0d47338e6ea448",
+      "utc": "2026-11-30T11:54:11.644672+00:00"
+    }
+  },
+  "free_bytes": 5375225856,
+  "free_inodes": 5641209,
+  "parquet": "PENDING",
+  "preflight_stop": {
+    "command_launched": false,
+    "exact_scratch": [],
+    "observed_free_bytes": 5382443008,
+    "requested_free_bytes": 5384437760,
+    "stage": "restore-direct",
+    "state": "STOPPED_IN_DISK_PREFLIGHT"
+  },
+  "q121": "2e93c71b02c237f56b262c8153584aa3e17d4813",
+  "retained": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/admission-plan.patch": "118c16daa3a839c292b9784830ba315fbb1fca81d12f6453d18d0824dc982dfc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/admission.json": "cbeaddcd8edc6fc02a5791bd9669a6244f5518ea60bf151997f77c22476ee4ad",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/artifacts/direct-3/quantbt_engine-1.2.1-py3-none-any.whl": "a875ca45e2718bbaee8787c5bc762d752aacea0b293719ff93b0223f8615cca8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/artifacts/rebuilt-1/quantbt_engine-1.2.1-py3-none-any.whl": "a875ca45e2718bbaee8787c5bc762d752aacea0b293719ff93b0223f8615cca8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/backend.py": "c9bb88f2c287fd81c52e37eb9ed14d17e68e9a3ddae1053080ab4b086aeb0e20",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/journal.jsonl": "38f19e8b282ab3511ab5a8818c69e990afa47775071f681c8d82ad15b6265846",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/logs/build-direct-03.log": "f7cf9510a96d6e1730395a987119d4f62dd8b778efa8a051f22c59ad19153377",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/logs/build-direct-retry.log": "591fe5d6549be36815928a4aeccd5c242704d9a36b5bbb21578dade9d662b3e9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/logs/build-direct.log": "e9bbdd5c241ec2d0790ace9b71688cb47a0e2e627a1cd0f3300fa702c53c4279",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/logs/build-rebuilt.log": "0351b371cc85e12380fd7c14e17925b4a21b36c208609f9c5f0d47338e6ea448",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retained-control/package-manifest.json": "907a691912681bf83615cd11077180779d7c058099bd601ac51edb0e095e0710",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retained-control/preflight-stop.json": "8268e00bd2edd0e0d18d4321585abda067b733f76b52732d8efb7e976ae11a76",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retained-control/restored-direct-3.json": "f1338c55e62568e0ddb89e4b2a3a600039b719944958bb989208803b99c2fa02",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retained-control/restored-rebuilt-1.json": "d7716912bb47bf8e88f79a08e17d49416cd4afb5982f65cac839d10a1920ed81",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retained-control/retire-direct-2.json": "fc1ef1d50cdd9ad7b031d5c21ef0f74bed2bf0fa26878156855329f7212d7321",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retained-control/retire-direct-3.json": "41c67a2100d9710257f6c2a14068362408a9fc5a4a281fa656264b18c20bb344",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retained-control/retire-rebuilt-1.json": "9b206d2c3ad328d5eeef5fc5812f3246ce1d06a1336b734e21957035ec3a48ea",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retained-control/wheel-direct.json": "0045c75127249c0a40f689221ca8a5a51537cff3c28e187343a917895eaac7c5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retained-control/wheel-rebuilt.json": "b985a98d379f545135a878c58c18d8388524131c52fc96964c0e4ccd19e92f47",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/retire.py": "facc9eb59111ef7d3fc8d08af25cd0f15bc8f05ee49a9f2919975cfbb39d55dd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-041-wheels-transfer-fx-99/wheel.py": "6efc7f4af11a9b08dc9f7e732db852ef9d99c9e689b62e46cf13b1bdde75ad84"
+  },
+  "runtime_installation": "PENDING",
+  "status": "EXACT_DIRECT_AND_SDIST_REBUILT_WHEELS"
+}

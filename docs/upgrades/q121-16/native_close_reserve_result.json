@@ -1,0 +1,149 @@
+{
+  "actual_public_work": {
+    "caller_bytes": 1048576,
+    "candidate_books": 27,
+    "candidate_fills": 69,
+    "fresh_process_restores": 6,
+    "inherited_fill_observations": 18,
+    "original_reference_fills": 9,
+    "reference_books": 4,
+    "total_fill_observations": 96
+  },
+  "advances": [
+    "R2",
+    "R4",
+    "R5",
+    "R8",
+    "R10"
+  ],
+  "artifact_sha256": {
+    "core_sdist": "451de619444866a8be8e24ddbbe77bfac339c6e62ac0a88d2ced8d9582fa9a54",
+    "core_sdist_rebuilt_wheel": "cfe8baea359158b3125d9f8c4446709bf2f2e74bc753635e757ea488f71f30b0",
+    "core_wheel": "cfe8baea359158b3125d9f8c4446709bf2f2e74bc753635e757ea488f71f30b0",
+    "native_elf": "0d68e2e2b9330f1cb5d2ddc680656929c69f4c3f9e2eaa6269635bdfb82e1eb2",
+    "native_wheel": "9923bc6ad7fcd77dc39117b1b4c3383b0560d2f0a89fa11c7362dd4df354b831"
+  },
+  "ci_release_push_calls": 0,
+  "corresponding_repaired_case": {
+    "cash": {
+      "0": 183,
+      "1": 39
+    },
+    "fills": [
+      [
+        0,
+        3,
+        4,
+        100
+      ],
+      [
+        1,
+        5,
+        -1,
+        100
+      ],
+      [
+        0,
+        9,
+        -1,
+        60
+      ]
+    ],
+    "loss_reserves": [
+      [
+        7,
+        41
+      ]
+    ],
+    "lots": {
+      "0": 3,
+      "1": -1
+    },
+    "path": "originals/source-competing-transfer/original-native.pkl.gz",
+    "pnl": {
+      "0": -40
+    },
+    "pool": [
+      142.0,
+      120.0,
+      0.0
+    ],
+    "reserve": {
+      "0": 0,
+      "1": 0
+    },
+    "sha256": "659d01843f1b534f37c9e64bb12b80c456f487f41404f621e368a5ea73976a39",
+    "state": [
+      "Filled",
+      null
+    ],
+    "transfer": "rejected"
+  },
+  "default_promotion": false,
+  "exact_prior_failed_books_retained": true,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "full_inherited_custody_passed": false,
+  "general_liquidation_complete": false,
+  "historical_v2_v3_frozen": true,
+  "native_full_engine_ignored": 12,
+  "native_full_engine_passed": 1032,
+  "nautilus_scope": "opt-in owned stop",
+  "observed_free_delta_bytes": 352555008,
+  "ohlc_paths": "declared",
+  "oracle": "literal Decimal price, PnL, cash, fees and actual matcher",
+  "original_rust_boundaries_missing": true,
+  "reference_counterexample": {
+    "cash": {
+      "0": 14,
+      "1": 39
+    },
+    "fills": [
+      [
+        0,
+        3,
+        4,
+        100
+      ],
+      [
+        1,
+        5,
+        -1,
+        100
+      ]
+    ],
+    "loss_reserves": [],
+    "lots": {
+      "0": 4,
+      "1": -1
+    },
+    "path": "originals/reduction_cash_competition/original-native.pkl.gz",
+    "pnl": {},
+    "pool": [
+      -67.0,
+      150.0,
+      217.0
+    ],
+    "reserve": {
+      "0": 0,
+      "1": 0
+    },
+    "sha256": "bd1f5c16a0b5be7958c882e67df03afab732667b9bf582372ca6bb44a4799801",
+    "state": [
+      "Canceled",
+      "INSUFFICIENT_NATIVE_CURRENCY"
+    ],
+    "transfer": "applied"
+  },
+  "reserve_cold_sha256": "a499af11441a8fb47e0a7a852bce5c4a6ab0c5865ce861fc6fc437eb3fcc0049",
+  "reserve_stream_cold_sha256": "633bccc1b2491e0ac1a2e07a2e36686809450a1537198231966e06c47cc6b5d2",
+  "route": "event_driven/orders/rust/native_currency_v1/audit",
+  "schema_version": 1,
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "source_pure_artifacts_from": "/37",
+  "source_pure_regression_reused_per_target": 3183,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "terminal_custody_sha256": "090fe1b62ed175635ab29c8159ca30fe88ed42a4b1743e53e04c0c5aa1d8d1da",
+  "whole_requested_program_complete": false
+}

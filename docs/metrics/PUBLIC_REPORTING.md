@@ -3,8 +3,181 @@
 Reporting observes a **completed result**. It does not rerun execution, change
 account state, allocate guessed trades or alter WFO/meta scoring. The optional
 `reporting=` keyword is available on endpoint/result `full_report()`,
-`show_metrics()` and `quick_plot()`. Existing calls and dictionaries are unchanged.
-`tearsheet()` and `quantbt.metrics.full_report()` retain their legacy contract.
+`show_metrics()` and `quick_plot()`. Existing call signatures and legacy numeric
+keys are retained. Completed `full_report()` adds `closed_outcomes_v1`; default
+metrics text includes its clearly named net closed-position section. This does
+not change `tearsheet()` or any optimizer/scientific metric formula.
+
+## Automatic Closed-Position Outcomes
+
+The admitted native FillReplay V2, Rust intrabar and Rust chronological V4
+memory-**audit** routes supply
+immutable executed account facts. Completed endpoint/result `full_report()` reduces those facts
+through the shared Reporting V1 ledger reducer into `closed_outcomes_v1`.
+`show_metrics()` displays closed count, net win count/rate, net PnL, net profit
+factor and expected net payoff, with units, support and validity. This is a
+position episode, not an individual fill, order or strategy campaign.
+
+An episode runs from flat to flat per symbol. Scale-ins and partial exits stay
+together; a reversal closes one episode and starts another. Actual native
+realized PnL is authority, not a price-based rematching algorithm. Recorded
+fees and signed funding are allocated once; a reversal's single fee is split
+by actual closed/opened quantity. Embedded slippage is not charged twice.
+Open episodes remain open and do not enter closed win rate. Breakevens stay in
+the closed denominator; zero closed episodes has undefined win rate, not 0%.
+
+The automatic group requires the exact full result, source identity, calendar,
+complete required source facts and terminal account reconciliation. Scoped clones cannot reuse
+the full population implicitly. Compact/score output and other routes without
+an admitted source return N/A, not a manufactured empty complete ledger.
+Generic event results outside the admitted Rust V4 scope remain unqualified.
+Closed actions need their separate authoritative roster and remain unavailable.
+Formatting never replays an account or constructs missing ledger evidence.
+
+```python
+report = bt.full_report()  # after an admitted native audit run
+group = report["closed_outcomes_v1"]
+bt.show_metrics()
+
+from quantbt.endpoint import format_metrics_report
+old_text = format_metrics_report(report, display_version="legacy_v1")
+```
+
+`legacy_v1` reproduces the old formatter text explicitly. Default text labels
+the compatibility metrics as state/period populations, never closed trades.
+Explicit `ReportingRequest(...)` behavior is unchanged and still requires its
+own declared population, scope and evidence. See the
+[executed-outcome qualification](../upgrades/q121-16/EXECUTED_OUTCOMES_REPORTING_REPORT.md)
+for actual native controls and remaining route limitations.
+
+Rust intrabar's versioned native capability is
+`native_intrabar_executed_outcomes_v1`. It records actual accepted quantities,
+owner realized deltas, fee/funding order and any zero-equity liquidation
+adjustment. TP1--TP4 plus a runner are **one position episode**, not five wins.
+The default report separately reconciles opening equity, all-episode realized
+net, open unrealized, non-trading account adjustment and terminal equity. A
+model liquidation adjustment is not silently added to trading PnL or funding;
+it can be positive or negative under the existing zero-equity convention.
+This is simulated native authority, not venue-calibrated liquidation.
+
+The journal has its own bounded audit retention; it does not displace existing
+fill/ambiguity rows. Any missing/truncated necessary detail returns N/A. Native
+score/compact allocate no journal. On older wheels without its capability,
+automatic closed outcomes remain unavailable rather than reconstructed from
+bars. Facts are immutable through result copy/pickle. Recorded holding bars
+remain available, but exact elapsed holding time is N/A because OHLC bar labels
+do not supply precise opening/fill instants. These controls apply to completed
+full-scope results, not implicit cross-fold campaign attribution. See the
+[intrabar outcome qualification](../upgrades/q121-16/INTRABAR_OUTCOMES_REPORT.md).
+
+Rust chronological event support uses `native_event_executed_outcomes_v1` on
+the unpublished local0.4.4 candidate. Native producer/template and full-calendar
+identity, accepted fills, account paths and liquidation witnesses must agree.
+One optional audit journal retains at most16,384 rows; score/compact do not
+allocate it. Its non-fill liquidation convention is reconciled as account
+economics, not fabricated into an executed closing trade: the whole automatic
+trade report is unavailable rather than a selected winning subset. Twelve
+original public controls qualify the bounded behavior; they do not establish
+venue fidelity, broad WFO or performance. See the
+[native event public qualification](../upgrades/q121-16/EVENT_OUTCOMES_NATIVE_REPORT.md).
+
+Five additional [callback/prepared controls](../upgrades/q121-16/EVENT_OUTCOMES_CALLBACK_REPORT.md)
+qualify explicit Rust legacy-Python V4 callbacks and the existing prepared
+runner on that exact wheel. They check complete native facts and official
+net reports against the saved static baselines without rerunning them.
+Audit/score money, actual inventory feedback, funding and future-prefix
+isolation pass in the bounded fixtures. This does not establish numeric-V4/IR,
+cross-fold episode attribution, arbitrary strategy causality or performance.
+
+WFO's default `auto` report uses its OOS/test view. If that view is a proper
+subset of the executed account, the full native witness cannot automatically
+certify its closed-trade population: closed outcomes remain N/A, not zero.
+Use `full_report(scope="full")["closed_outcomes_v1"]` for admitted full-account
+episodes. This does not make retrospective Mode5 data independent OOS or turn
+fold IS/OOS scores into trade outcomes. See the actual saved-account
+[scope qualification](../upgrades/q121-16/WFO_OUTCOME_SCOPE_REPORT.md).
+
+## Native-Currency Financial Results
+
+Audited V2 financial results have a separate before/after execution binding.
+Their `summary()` and endpoint `full_report()` / JSON `show_metrics()` add the
+same `closed_outcomes_v1` group lazily. Legacy financial V1/score reports retain
+their existing keys and do not read an audit or hash the request for this group.
+The first source profile is static recorded fills, flat opening positions and
+one native settlement/reporting currency with Linear instruments. Net episode
+PnL comes from native realized-count deltas and signed fees, not candles or
+requested order quantities. Currency names are declared native IDs such as
+`currency:0`, with their actual quantum, not an inferred USD/stablecoin peg.
+
+The additional ordinary-order profile uses original committed fills and fully
+reconciled Reserve/Release facts, flat opening inventory and discharged endpoint
+reservation obligations in that same native currency. Available-to-Reserved
+transfers are not PnL or trades. Fill/position/fee links, original financial root
+IDs, batch counters and actual clock frontiers are validated; receipt metadata
+does not advance client knowledge. It uses the same episode/reducer contract,
+not a second account or matching model. See the
+[order source scope](../upgrades/q121-16/FINANCIAL_ORDER_OUTCOME_SOURCE_REPORT.md).
+
+Closed count, win rate, net PnL, PF and expectancy use the existing reducer.
+Multiple partial exits are not multiple wins. Open residual realized net is
+reported separately; missing unrealized value, holding bars, denominators and
+action-completion authority stay unavailable. Raw NAV and account status remain
+separate from these native-currency cash/episode checks; no account-return panel
+is inferred from terminal NAV. Adverse cash and diagnostic flags are not removed
+to improve the reported population.
+
+The lazy source factory defaults to4096 total page reads over two complete
+fact-identity passes/200000 population rows/32MiB raw JSON per snapshot. Owner /
+generation alone is not enough: full retained content is checked again before
+reduction, without executing the account. The second snapshot is transient.
+`quantbt.core.financial_outcome_source.build_financial_outcome_source`
+accepts explicit positive `maximum_pages`, `maximum_rows`, `maximum_bytes` for a
+bounded caller-controlled report query. Exceeding a limit makes the closed group
+unavailable with its reason; the original native audit remains pageable. No
+financial horizon reduction, audit truncation or replay is performed. Unsupported
+broader funding/correction/carry-in/product/currency/action and unqualified order /
+algorithm/reservation tuples remain explicit.
+A bare audit profile or a newly paired request/old result is not a complete
+source. Source tests and archived-count checks are not current public/installed
+qualification; see the
+[registered source scope](../upgrades/q121-16/FINANCIAL_OUTCOME_REPORT_SOURCE_ADMISSION.md)
+and [current public-control admission](../upgrades/q121-16/FINANCIAL_OUTCOME_PUBLIC_CONTROLS_ADMISSION.md).
+
+The unpublished candidate's funded extension composes that original execution
+binding with complete native entitlement/payment pages and a readonly carry
+chronology. It follows the same report factory, typed producer registry and
+ledger reducer. Episode net is native realized gross minus recorded fees plus
+signed funding paid by the result's as-of horizon; allocated funding cost is the
+negative of that credit. Payment after close remains assigned to the episode
+entitled at the economic boundary, not the position held when cash arrives.
+Funding precedes an equal-time fill. Open residuals remain open; unpaid or
+unattributable funding does not become zero cost or a complete population.
+
+Combined page/trace row and JSON limits apply to both fact-reading passes.
+Report metadata retains identities/counts without duplicating the full trace;
+the original complete native facts remain accessible. Funding payment vintages
+are as-of values, not a claim of per-correction-event lineage, FX NAV, fill
+restatement or economic action completion. Explicit zero-lot opening rows and
+prior realized baselines are preserved without counting old PnL as new profit.
+This extension is undergoing separate
+[bound-source qualification](../upgrades/q121-16/FINANCIAL_FUNDED_SOURCE_INTEGRATION_ADMISSION.md);
+source/getter-double proofs do not certify a current public or installed funded
+run. Legacy V1/score and the qualified non-funding profiles keep their contracts.
+
+The unpublished `corrected_static_linear_position_episode_v1` source profile
+adds same-quantity PositionFill revisions on the flat-opening/common-currency
+static Linear route. It joins the original target and replacement revision,
+attributes native realized-count deltas and fee differences exactly once, and
+preserves the original physical episode IDs/times and raw as-observed pages.
+`native_correction_attribution` in report reconciliation identifies the known
+revision and each allocated delta; corrections do not add fills or trades.
+This is current-known explanatory attribution, not a rewritten causal run.
+Quantity-changing/void revisions, corrected reversal fills, obligation-bearing
+profiles and unrepresentable derived count offsets remain unavailable, never
+fabricated zero costs or invalid-account claims. See the
+[source/cold contract](../upgrades/q121-16/FINANCIAL_CORRECTION_SOURCE_ADMISSION.md).
+Synthetic shared-report and saved-packet proofs are distinct from current live
+owner and installed-artifact qualification.
 
 ## Account Report
 
@@ -92,6 +265,10 @@ convert audit row counts into full counters or charge embedded slippage twice.
 |---|---|---|
 | Legacy vectorized, pct-equity, portfolio, basket/package | Retained equity | Explicit recorded attribution required |
 | Intrabar, command/event, numeric W3 segment | Retained recorded equity | Explicit recorded attribution required |
+| Admitted FillReplay V2 audit | Exact retained native account and full calendar | Automatic `closed_outcomes_v1`, flat-to-flat position episodes; no inferred actions |
+| Admitted Rust intrabar audit | Native journal and full calendar, single or multi-TP | Automatic position episodes and separate account-adjustment reconciliation; no precise intrabar holding clock or inferred actions |
+| Admitted Rust chronological V4 memory audit | Native facts, exact producer/calendar and full result | Automatic net position episodes; non-fill liquidation reconciles money but leaves whole trade report unavailable |
+| Audited native-currency V2, declared static/ordinary-order profile | Bound complete native counts; not an inferred FX NAV/return panel | Lazy position episodes from realized counts/fees; flat opening/single currency and reconciled costs/resources required; no inferred actions |
 | Options/Nautilus-compatible result with equity | Recorded equity only; no new domain certification | Do not reinterpret package/settlement tables implicitly |
 | Native V2 compact/audit | Explicit native index; truncated detail disclosed | Never infer completeness from profile name |
 | Scalar/native V2 score | N/A if paths omitted; no rerun | N/A unless separate authoritative ledger supplied |

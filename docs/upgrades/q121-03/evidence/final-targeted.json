@@ -1,0 +1,33 @@
+{
+  "child_high_water_rss_bytes": 419344384,
+  "command": [
+    "/root/bobby/pool_alpha/.venv/bin/python",
+    "-B",
+    "tools/q121_runtime/pytest_runner.py",
+    "-q",
+    "tests/contracts",
+    "tests/native_event/test_q12103_ffi.py",
+    "tests/native_event/test_q12103_checkpoint.py",
+    "tests/native_event/test_q12103_context_snapshot.py",
+    "tests/native_event/test_q12103_legacy_status.py",
+    "tests/mode5/test_transactional_feedback.py",
+    "tests/test_perf_03_reactive_boundary.py",
+    "tests/test_acc01_event_vectorized.py",
+    "tests/test_acc01_clocks_funding.py",
+    "--basetemp",
+    ".maturin/q121-03/attempt-001/scratch/pytest/final-targeted",
+    "--junitxml",
+    ".maturin/q121-03/attempt-001/final-targeted.xml"
+  ],
+  "exit_code": 0,
+  "log_sha256": "e7c3d8f1f26437e04cde1eaa10e9dabcac88aba9394a4fb8372dd4e4e77e5596",
+  "observed_tree_peak_rss_bytes": 491933696,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12103.command.v1",
+  "source_pins_sha256": "caa3a8bf122ce7f476701a83e69cf2fe6d169c25d061a2caac9cdc251adba1ed",
+  "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 44.85486314701848
+}

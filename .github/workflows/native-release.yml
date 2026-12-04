@@ -45,7 +45,7 @@ jobs:
           enable-cache: true
 
       - name: Install certification environment
-        run: uv sync --locked --extra optimization --extra reports --extra viz --dev
+        run: uv sync --locked --extra optimization --extra reports --extra viz --dev --group apf-parquet-tests
 
       - name: Verify release tag/version contract
         # See publish-native.yml: workflow_dispatch keeps the branch ref in
@@ -128,12 +128,15 @@ jobs:
         if: matrix.python-version == '3.12'
         run: |
           uv pip install --python .venv/bin/python --reinstall --no-deps dist/native/quantbt_native-*.whl
-          .venv/bin/python -m tools.ci_native_identity --wheel-dir dist/native --github-env "$GITHUB_ENV" --output .maturin/native-release-identity.json
+          .venv/bin/python -m tools.ci_native_identity --wheel-dir dist/native --github-env "$GITHUB_ENV" --output .maturin/native-release-identity.json --export-u09
 
       - name: Full source regression and certified workload benchmarks
         if: matrix.python-version == '3.12'
         env:
           MPLCONFIGDIR: /tmp
+          JE_ARROW_MALLOC_CONF: background_thread:false
+          Q121_CHRONOLOGY_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/owner
+          Q121_CHRONOLOGY_PUBLIC_CAPTURE_DIR: ${{ github.workspace }}/.maturin/ci-chronology-captures/public
         run: |
           # Evidence is written before the certificate captures candidate
           # identity. Keep generated evidence ignored and make any future
@@ -146,7 +149,7 @@ jobs:
           }
           .venv/bin/python tools/certify_phase78_public_promotion.py \
             --output native-release-evidence/phase78-public-promotion.json
-          .venv/bin/python tools/run_test_shards.py --profile release --max-files-per-shard 8 --keep-going --sudo-host-tests
+          .venv/bin/python tools/run_test_shards.py --profile release --max-files-per-shard 8 --keep-going --sudo-host-tests --v3-test-lane current --core-archive-current
           .venv/bin/python benchmarks/native_event/benchmark_phase54b2_public_routes.py \
             --static-bars 10000 --ir-bars 2000 --scenarios 64 --repeats 5 \
             --output native-release-evidence/phase54b2-public-routes.json

@@ -1,0 +1,22 @@
+{
+  "baseline": "43deecc",
+  "charged_upper_seconds": 1,
+  "diagnosis": "Retain failed assertion. Report historical source drift and authenticate later source-bound qualification; do not amend historical pins or replay accounts.",
+  "elapsed_exact_seconds": null,
+  "error": "AssertionError: rust/crates/quantbt-engine/src/account/carry/orders/packages/lifecycle.rs",
+  "first_divergence": {
+    "current_sha256": "2dd853564e8e47e130bf89c778acce423e8250cd87d4dc3e5892204435808548",
+    "historical_sha256": "53df1d95fac98a691e2cac3ab2e8e774b04dcf96c04f9ee9eeadff9ade6c37f0",
+    "id": "cancel",
+    "matches_current_rust_build": true,
+    "path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/lifecycle.rs"
+  },
+  "new_financial_calls": 0,
+  "new_tests": 0,
+  "no_old_receipt_rewrite": true,
+  "reason": "Initial metadata assertion incorrectly required every historical runtime-module hash to be unchanged instead of distinguishing historical and current qualification.",
+  "schema": "quantbt.q121165.coverage_first_check_failure.v1",
+  "scope": "METADATA_PIN_COMPARISON_NOT_FINANCIAL_EXECUTION",
+  "source_changed_this_review": false,
+  "status": "FAIL_RETAINED"
+}

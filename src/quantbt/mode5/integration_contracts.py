@@ -12,6 +12,10 @@ from ..optimization.config import SamplerConfig
 from ..optimization.parameter_space import NormalizedSearchSpace
 
 
+RI_RESET_CLOCK = "observed_daily_utc_v1"
+_MAX_RI_RESET_DAILY_ROWS = 20_000
+
+
 @dataclass(frozen=True)
 class CalibrationWindow:
     environment_id: str
@@ -90,6 +94,10 @@ class Mode5Calibration:
         return AccessPolicy(**{**p, "roles": tuple(p["roles"]), "manifests": tuple(p["manifests"])})
 
     @property
+    def retain_ri_reset_clock(self):
+        return self.plan.record.data["recipe"]["retention"].get("ri_reset_clock") == RI_RESET_CLOCK
+
+    @property
     def reference(self):
         return FrozenReference(**self.binding.data["reference"])
 
@@ -123,6 +131,16 @@ class Mode5Calibration:
             incumbent={"contract_id"}, failure={"contract_id"},
             retention={"contract_id", "runtime_binding_identity"},
             probes={"contract_id", "design", "budget"})
+        retention = recipe["retention"]
+        if "ri_reset_clock" in retention:
+            if (not self.retain_ri_reset_clock or type(self) is not Mode5Calibration
+                    or b["local_offsets"]):
+                raise NotImplementedError("RI daily clock retention requires reset calibration without local probes")
+            daily_rows = sum(w.end_ns // 86_400_000_000_000 - w.start_ns // 86_400_000_000_000 + 1
+                             for w in self.windows)
+            if daily_rows * (self.plan.record.data["search_budget"] + 1) > _MAX_RI_RESET_DAILY_ROWS:
+                raise ValueError("RI daily clock retention exceeds the declared row budget")
+            supported_fields["retention"].add("ri_reset_clock")
         for section, fields in supported_fields.items():
             if set(recipe[section]) != fields:
                 raise NotImplementedError("unbound runtime policy fields in sealed "+section)

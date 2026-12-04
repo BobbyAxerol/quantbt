@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from ...core.runtime_governance import RuntimeBudgetError, RuntimeCanceledError
+from ...metrics.work_capture import metric_work_scope, observe_metric_call
 
 from .common import MetaRecordError, digest, utc
 from .records import (
@@ -125,6 +126,7 @@ class ResultMetricAdapter:
         self.contract = contract
         self._accepted_contract_units = contract == supported[1]
 
+    @observe_metric_call(source="ResultMetricAdapter.observe", operation="observation")
     def observe(
         self,
         result,
@@ -140,10 +142,7 @@ class ResultMetricAdapter:
         from ...core.results import BacktestResultV2
         from ...metrics.performance import _array_returns_for_stats
 
-        original_result = result
-        if isinstance(result, BacktestResultV2):
-            result = result.to_legacy()
-        if not isinstance(result, BacktestResult):
+        if not isinstance(result, (BacktestResult, BacktestResultV2)):
             raise MetaRecordError(
                 "META_METRIC_SUPPORT_MISSING: original financial result required"
             )
@@ -172,16 +171,28 @@ class ResultMetricAdapter:
             or not expected_index.is_unique
         ):
             raise MetaRecordError("invalid expected diagnostic index")
+        account_paths = []
+        if result.metadata.get("wfo_execution_window") is not None:
+            for name in ("fees", "funding", "margin"):
+                values = getattr(result, name, None)
+                if not isinstance(values, (pd.Series, pd.DataFrame)) or not values.index.equals(result.equity.index):
+                    raise MetaRecordError("META_DOMAIN_RESULT_UNBOUND: original execution costs/margin missing")
+                account_paths.append((name, values))
         start, end = utc(expected_index[0]), utc(expected_index[-1])
         if report is None:
             report = result.full_report(
                 trading_days=self.contract.trading_days, scope="full"
             )
-        sample = _array_returns_for_stats(
-            result.equity.index,
-            result.equity.to_numpy(dtype=float),
-            result.returns.to_numpy(dtype=float),
-        )
+        with metric_work_scope(
+            source="ResultMetricAdapter.return_sample", operation="return_sample_support",
+        ) as metric_work:
+            sample = _array_returns_for_stats(
+                result.equity.index,
+                result.equity.to_numpy(dtype=float),
+                result.returns.to_numpy(dtype=float),
+            )
+            if metric_work is not None:
+                metric_work.record_sample_count(len(sample), unit="canonical_returns_v1")
         count = len(sample)
         std = float(np.std(sample, ddof=1)) if count > 1 else None
         raw = float(report["sharpe"])
@@ -221,18 +232,14 @@ class ResultMetricAdapter:
             witness.update(array.tobytes())
         if actual_config is not None and actual_config["mode"] == "portfolio":
             from .domains.portfolio_contract import update_account_witness
-            update_account_witness(witness, original_result)
+            update_account_witness(witness, result)
         if actual_config is not None and actual_config["mode"] in {"basket", "arbitrage"}:
             from .domains.package_contract import update_package_witness
-            update_package_witness(witness, original_result)
-        if result.metadata.get("wfo_execution_window") is not None:
-            for name in ("fees", "funding", "margin"):
-                values = getattr(original_result, name, None)
-                if not isinstance(values, (pd.Series, pd.DataFrame)) or not values.index.equals(result.equity.index):
-                    raise MetaRecordError("META_DOMAIN_RESULT_UNBOUND: original execution costs/margin missing")
-                array = np.ascontiguousarray(values.to_numpy(dtype=np.float64))
-                witness.update(digest({"execution_account_v1": name, "shape": array.shape}).encode())
-                witness.update(array.tobytes())
+            update_package_witness(witness, result)
+        for name, values in account_paths:
+            array = np.ascontiguousarray(values.to_numpy(dtype=np.float64))
+            witness.update(digest({"execution_account_v1": name, "shape": array.shape}).encode())
+            witness.update(array.tobytes())
         return MetricObservation(
             status,
             raw if np.isfinite(raw) else None,

@@ -1,0 +1,106 @@
+{
+  "schema": "quantbt.oma.12.parallel-funding-overlap.v1",
+  "status": "STATIC_OVERLAP_VERIFIED_SUCCESSOR_DECISION_OPEN",
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+    "requirements": ["OMA:INT-06", "OMA:INT-12", "OMA:VAL-05", "OMA:SDK-16"]
+  },
+  "approved_oma": {
+    "candidate": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1",
+    "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+    "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+    "oma_11_exit": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+    "funding_witness": {
+      "path": "docs/upgrades/oma/oma-12-current-int06-pol04.json",
+      "sha256": "fa80d1e64f3b193317492c61510cb8f6ddf4e52912773fa0ae269bc3e8c850ba",
+      "scope": "Synthetic joined hedge, entitlement, fee, booked funding and client receipt, with four cold restores per role."
+    }
+  },
+  "peer_input": {
+    "q121_144": "740e667e18edfa6145510bd5a563b8e0bc3589f2",
+    "q121_143": "68451fe464bba1842fc6cabd41b56edf6cf54873",
+    "ri_143_composition": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+    "ri_review": "920739c4eeff0f4dd25685509476fe644b1cf81f",
+    "q121_evidence": {
+      "path": "docs/upgrades/q121-16/native_historical_funding_result.json",
+      "sha256": "6c4806df2428ed2714f2a193fdb67c5df4be33d260d0a2cbb3a1e01cdfc18744",
+      "status": "SCOPED_HISTORICAL_NATIVE_FUNDING_PASS",
+      "source_cases": 40,
+      "direct_wheel_cases": 757,
+      "sdist_wheel_smoke": "PASS",
+      "core_and_sdist_wheel_sha256": "4c835d581bedcacb9a422df6c1e2f36002efc11b459066942662be42e18debb6",
+      "native_elf_sha256": "b2ed088b5450587e23cea70c6c90fb89e8d5815d8b63a8ada64971cbc6c5d323",
+      "q121_143_baseline_refusals": 6,
+      "historical_lots": 1,
+      "final_payment": -2,
+      "payment_revision": 1,
+      "terminal_cash_counts": [106, 92],
+      "client_terminal_clocks": [33, 31]
+    },
+    "ri_evidence": {
+      "path": "docs/upgrades/ri/ri-full-closure-p12-review-register-143-expiry.json",
+      "sha256": "9de9f98b330efa1881d30b2ad74589272ac8e6c49c2d4f1fea7a6c999615c34c",
+      "scope": "The RI review pins the /143 producer and isolated composition.",
+      "expiry_owner_adoption": "PENDING_Q121_REVIEW_AND_INTEGRATION"
+    }
+  },
+  "overlap": {
+    "method": "Intersect git diff --name-only from Q121 /143 to /144 with the approved candidate paths changed since /122. Compare complete trees in memory via three-argument git merge-tree from their Git merge base. Inspect the shared symbols and reader contract.",
+    "q121_delta_paths": 27,
+    "delta_paths_shared_with_oma_candidate": [
+      "rust/crates/quantbt-engine/src/account/carry/types.rs",
+      "rust/native_event/src/feedback_financial/stream.rs",
+      "upgrade/implement.md"
+    ],
+    "delta_paths_shared_with_ri": ["upgrade/implement.md"],
+    "oma_to_q121_merge_base": "fd80034017df2cdc9c6a6cc721689429118810aa",
+    "full_oma_candidate_to_q121_text_conflicts": [
+      "rust/crates/quantbt-engine/src/account/carry/orders/business.rs",
+      "rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance.rs",
+      "rust/crates/quantbt-engine/src/orders/execution_v1/business.rs",
+      "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+      "rust/native_event/src/feedback_financial/stream.rs",
+      "src/quantbt/core/order_business.py"
+    ],
+    "full_ri_143_composition_to_q121_base": "68451fe464bba1842fc6cabd41b56edf6cf54873",
+    "full_ri_143_composition_to_q121_text_conflicts": [],
+    "contracts": [
+      {
+        "owner": "Q121 financial account and checkpoint",
+        "route": "NativeFinancialStreamSessionV2 and detached predecessor",
+        "symbols": ["CarryActionV1::ImportFundingWithHistoryV2", "ImportedFundingBoundaryV2", "FundingPositionHistoryV1", "FinancialStreamCheckpointV2::validate_imported_opening_frontier"],
+        "clock_and_capability": "Measure historical lots at entitlement within certified history. Funding precedes same-clock fills. Payment, revision and client receipt keep distinct authority.",
+        "closing_test": "Carry the historical-lot journal over two cutoffs. Compare isolated and pooled cross, newly learned and predeclared, including same-clock close, to uninterrupted literal cash, position, fee, correction and receipt clocks. Preserve the old checkpoint variant and prove fail-closed admission when history is unavailable."
+      },
+      {
+        "owner": "Q121 native bridge and endpoint with OMA feedback policy",
+        "route": "Native financial feedback stream and joined hedge",
+        "symbols": ["imported_boundary", "policy_identity", "OrderFeedbackDeliveryV1", "collect_action_receipts"],
+        "clock_and_capability": "Keep admitted predecessor and feedback delivery identity, and publish only committed book changes at their received clock. A position-history-only prefix creates no funding obligation.",
+        "closing_test": "On both installed wheel roles, repeat producer /143 rollback, fresh historical packet restore, legacy and opt-in policy mismatch failure, and all 26 OMA joined hedge cells with four cold restores per role."
+      },
+      {
+        "owner": "RI/APF reader with Q121 outcome owner",
+        "route": "Recorded ledger and retained archive through RI/APF",
+        "symbols": ["collect_action_receipts", "unposted_funding_discharge_v1", "allocated_funding_cost"],
+        "clock_and_capability": "Use admitted producer receipt and population membership at a signed cutoff. History-only entries have no payable event.",
+        "closing_test": "Check pre-receipt versus received outcome, funding allocation and closed-action metrics, signed native currency membership and original artifact lineage. Repeat RI expiry refusal, cutoff and rollback on the same approved tuple."
+      }
+    ]
+  },
+  "remaining_decisions": {
+    "successor": "Maintainer approval of exact Q121 and RI pins plus source, wheel and ELF custody is required for an OMA successor execution.",
+    "expiry": "Q121 adoption of the expiry guard remains open on the current RI register.",
+    "signoff": "The assigned independent OMA reviewer must bind the candidate, tree, ELF, reviewed conditions and disposition.",
+    "scope": "Owner gates remain for venue settlement, signed native cash, and other mandatory claims in the existing ten-group register."
+  },
+  "resources": {
+    "inventory": [],
+    "scratch_paths_created": [],
+    "scratch_paths_removed": [],
+    "source_or_runtime_workloads_run": 0,
+    "retained_receipt_and_journal_budget_bytes": 1048576
+  }
+}

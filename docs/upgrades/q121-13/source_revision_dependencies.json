@@ -1,0 +1,18 @@
+{
+  "derived_finance": "NO_IMPLICIT_REPLAY_OR_RECOMPUTATION",
+  "policy": "EXACT_SOURCE_REVISION_DAG_OR_INDEPENDENT_PROVENANCE; UNKNOWN_RECONCILIATION_BLOCKS",
+  "schema": "quantbt.q12113.revisions.v1",
+  "source_kinds": [
+    "valuation",
+    "fill",
+    "fee",
+    "carry",
+    "settlement",
+    "reward",
+    "flow",
+    "fx",
+    "capital"
+  ],
+  "vintage": "ORIGINAL_SNAPSHOTS_IMMUTABLE; RESTATEMENTS_NEW_RUNKEY_REVISION",
+  "witness": "asof_archive_mutation_tests.json"
+}

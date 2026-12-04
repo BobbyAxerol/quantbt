@@ -137,6 +137,19 @@ pub fn canonical_trace_hash_v2(
     hasher.finish()
 }
 
+/// Exact ordered clock identity using the existing dual-FNV evidence hash.
+/// Domain and count prevent concatenation with a different field vocabulary.
+#[must_use]
+pub fn clock_identity_hash_v2(domain: &[u8], timestamps: &[i64]) -> TraceHashV2 {
+    let mut hasher = TraceHasherV2::new();
+    hasher.update_bytes(domain);
+    hasher.update_bytes(&(timestamps.len() as u64).to_le_bytes());
+    for value in timestamps {
+        hasher.update_bytes(&value.to_le_bytes());
+    }
+    hasher.finish()
+}
+
 impl CanonicalTraceRowV2 {
     fn write_canonical(self, hasher: &mut TraceHasherV2, policy: TraceToleranceV2) {
         hasher.update_bytes(&self.sequence.to_le_bytes());

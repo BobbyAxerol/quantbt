@@ -1,0 +1,399 @@
+{
+  "schema": "quantbt.ri.follow_on_dossier_publication.v1",
+  "phase": 8,
+  "status": "REVIEW_READY_LOCAL_SCOPE",
+  "source": {
+    "ri": "4dcc92651dd30a32bbaa72d389601ca8d3ed1de6",
+    "q121": "2a4ddcc708910612cd3be2d3f5a47212cb050c25",
+    "candidate_commit": "3d77accda203d454e15daf98bf400cf16ba4b408",
+    "candidate_tree": "505219cd6275a66b19f497e86fe69233478f847a",
+    "overlay_files": [
+      "src/quantbt/diagnostics/apf/__main__.py",
+      "src/quantbt/diagnostics/apf/exports.py",
+      "src/quantbt/diagnostics/apf/dossier_publication.py",
+      "src/quantbt/diagnostics/apf/dossier_review.py",
+      "src/quantbt/diagnostics/apf/research_dossier.py",
+      "src/quantbt/diagnostics/quick_dossier.py",
+      "tests/diagnostics/test_dossier_publication.py"
+    ],
+    "source_pack": {
+      "sha256": "67e0ffeb8cbb6ba40f8c7bf53adbeb745852f4702abbd2136d8a3d30989e3e94",
+      "bytes": 1424162,
+      "candidate_commit": "3d77accda203d454e15daf98bf400cf16ba4b408",
+      "candidate_tree": "505219cd6275a66b19f497e86fe69233478f847a",
+      "exact_parents": [
+        "2a4ddcc708910612cd3be2d3f5a47212cb050c25",
+        "4dcc92651dd30a32bbaa72d389601ca8d3ed1de6"
+      ]
+    }
+  },
+  "q121": {
+    "terminal_sha256": "84ff1b61eb19dd74fef79f0bed682be59a542581c2d43ae4d4b86b3252e22786",
+    "missing": 15988,
+    "changed": 3,
+    "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN"
+  },
+  "package_members": 807,
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/follow-on-dossier-publication-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "3a8eeb2a4afa928fdcfe96d05a8901b9b0cea7a3f662aa30193ae018391eceb6",
+      "bytes": 2506383
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/follow-on-dossier-publication-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "f93ded1f5fb7b62ca3ef16a5fe1857246dd2de0a50a7d9c460261d5449feddb7",
+      "bytes": 2111273
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/follow-on-dossier-publication-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "3a8eeb2a4afa928fdcfe96d05a8901b9b0cea7a3f662aa30193ae018391eceb6",
+      "bytes": 2506383
+    }
+  },
+  "environments": {
+    "source": {
+      "tests": 57,
+      "wall_seconds": 25.55,
+      "max_rss_kib": 280880,
+      "test_log_sha256": "aa5e58a8fdc1a0259c8b2ea49000a6828d9c612f10d23fa9e056a99ec0031f19",
+      "cold_log_sha256": "7ca1ada4283dd7d8328576f50fc8bc42b88fbdc1e77267bbfb9bc9ca85ecbe3f",
+      "readback": {
+        "cold-receipt.json": "920f03da6ecc9ed0e21c6550bb989a6ee4f87905d5a302d1a6f405484a47921d",
+        "failed.json": "4714a51b9c3b1ceade3013178b55041255488c156dcce47b7e5efc0e9c55eb1c",
+        "failed.md": "c2a374db8af513203d9f65903cf268e0cdd72dd3da48159c22346e9d960c9b7b",
+        "missing_observer.json": "6333a182c7d5482a5acaea989f15af63319e661c4301610e4df475965ec4458c",
+        "missing_observer.md": "32167664acdc1167b665c45cbc45f980db32c0a3833b7ba24ffb1fae1391e7c5",
+        "quick-review.json": "0e99efb49212e1c20990263c91ba325e5ed8be07edc55b09d838e0d0d0e5fb41",
+        "quick-review.md": "a8503ffc4092bfe96075e93be1c718f50cfdaf9549d43b988148fb9f2c88c24b"
+      }
+    },
+    "wheel": {
+      "tests": 56,
+      "wall_seconds": 23.67,
+      "max_rss_kib": 280800,
+      "test_log_sha256": "87a554352742d978dd51cb58b0a73be483f799300cb63ab4915b3a246a783f73",
+      "cold_log_sha256": "754550d57c95f3636ecaaab31b25900c1910fdc635219a95fff8f5963b1ca49d",
+      "readback": {
+        "cold-receipt.json": "920f03da6ecc9ed0e21c6550bb989a6ee4f87905d5a302d1a6f405484a47921d",
+        "failed.json": "4714a51b9c3b1ceade3013178b55041255488c156dcce47b7e5efc0e9c55eb1c",
+        "failed.md": "c2a374db8af513203d9f65903cf268e0cdd72dd3da48159c22346e9d960c9b7b",
+        "missing_observer.json": "6333a182c7d5482a5acaea989f15af63319e661c4301610e4df475965ec4458c",
+        "missing_observer.md": "32167664acdc1167b665c45cbc45f980db32c0a3833b7ba24ffb1fae1391e7c5",
+        "quick-review.json": "0e99efb49212e1c20990263c91ba325e5ed8be07edc55b09d838e0d0d0e5fb41",
+        "quick-review.md": "a8503ffc4092bfe96075e93be1c718f50cfdaf9549d43b988148fb9f2c88c24b"
+      }
+    },
+    "sdist-wheel": {
+      "tests": 56,
+      "wall_seconds": 24.5,
+      "max_rss_kib": 280988,
+      "test_log_sha256": "7f233e9414cb4471df17ded03a6c96cb02e6d59ee7849bf1f50cec13c918ae7c",
+      "cold_log_sha256": "fac9fd14044544a08c692c1206561de1dd0c25b13cccb9d2ea31a66fa64602ea",
+      "readback": {
+        "cold-receipt.json": "920f03da6ecc9ed0e21c6550bb989a6ee4f87905d5a302d1a6f405484a47921d",
+        "failed.json": "4714a51b9c3b1ceade3013178b55041255488c156dcce47b7e5efc0e9c55eb1c",
+        "failed.md": "c2a374db8af513203d9f65903cf268e0cdd72dd3da48159c22346e9d960c9b7b",
+        "missing_observer.json": "6333a182c7d5482a5acaea989f15af63319e661c4301610e4df475965ec4458c",
+        "missing_observer.md": "32167664acdc1167b665c45cbc45f980db32c0a3833b7ba24ffb1fae1391e7c5",
+        "quick-review.json": "0e99efb49212e1c20990263c91ba325e5ed8be07edc55b09d838e0d0d0e5fb41",
+        "quick-review.md": "a8503ffc4092bfe96075e93be1c718f50cfdaf9549d43b988148fb9f2c88c24b"
+      }
+    }
+  },
+  "recovery_controls": [
+    "Interrupted chunk retains prior CURRENT",
+    "Short write retains prior CURRENT",
+    "Failed pointer switch leaves sealed inactive generation",
+    "Fresh attempt advances exact predecessor",
+    "Stale predecessor and watermark fail closed",
+    "Open checks viewer grant and tampered export marker"
+  ],
+  "originals": {
+    "quick": {
+      "cli": true,
+      "dossier_id": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "files": {
+        "COMMITTED": "d9783bd87354b3a2a711ca4250115d02244c3781bb28c29985e5a6b2438bb531",
+        "dossier.json": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+        "report.md": "8b5448da287ba7f24c916bc62d08439a3eb1150d8bf5ed560a34f71072b22fb1",
+        "ri_manifest.json": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778"
+      },
+      "publication": {
+        "export_sha256": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778",
+        "intent": {
+          "attempt_id": "d4d04e346692048b41279e17d4fb5033ba49f89891fc2d1a125585e31db6d274",
+          "previous_attempt_id": null,
+          "registration": {
+            "dossier_id": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+            "dossier_schema": "quantbt.ri.quick_dossier.v1",
+            "ready_ns": 10800000000000,
+            "role": "synthetic",
+            "source_watermark_ns": 10800000000000,
+            "start_ns": 0,
+            "stream_id": "quick-sealed-development"
+          },
+          "schema": "quantbt.ri.dossier_publication.v1"
+        }
+      }
+    },
+    "research": {
+      "cli": true,
+      "dossier_id": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+      "files": {
+        "COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+        "dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+        "report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+        "ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a"
+      },
+      "publication": {
+        "export_sha256": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+        "intent": {
+          "attempt_id": "f17c7eb891f94b144f8874d6ef2384e479851724b54a845c87cfd63eabc3c155",
+          "previous_attempt_id": null,
+          "registration": {
+            "dossier_id": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+            "dossier_schema": "quantbt.ri.research_dossier.v1",
+            "ready_ns": 1790812800000000001,
+            "role": "synthetic",
+            "source_watermark_ns": 1790812800000000001,
+            "start_ns": 0,
+            "stream_id": "research-sealed-development"
+          },
+          "schema": "quantbt.ri.dossier_publication.v1"
+        }
+      }
+    }
+  },
+  "drilldowns": {
+    "quick": {
+      "cutoff_ns": 10800000000000,
+      "dossier_id": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "episode": {
+        "closing_unit_nav": 0.88,
+        "end_ns": 7200000000000,
+        "label": "CHOP_LIKE",
+        "left_boundary": "STATE_CHANGE",
+        "left_censored": false,
+        "local_max_drawdown": 0.20000000000000007,
+        "net_pnl": {
+          "eligible_periods": 1,
+          "missing_periods": 0,
+          "net_pnl": -22.0,
+          "periods": 1,
+          "reason": null,
+          "status": "COMPLETE"
+        },
+        "opening_global_drawdown": 0.0,
+        "opening_unit_nav": 1.1,
+        "periods": 1,
+        "return_reason": null,
+        "right_boundary": "STATE_CHANGE",
+        "right_censored": false,
+        "simple_return": -0.20000000000000007,
+        "start_ns": 3600000000000,
+        "worst_global_drawdown": 0.20000000000000007
+      },
+      "episode_pointer": "/analysis/episodes/episodes/1",
+      "event_ledger": {
+        "reason": "EVENT_REFS_NOT_RETAINED",
+        "status": "UNAVAILABLE"
+      },
+      "mark_table": {
+        "bundle_id": "b3566861c9bfb487fc039d868c1aae65641f9aefe1351427cd619095bee9271f",
+        "manifest_id": "65cc0b46a76bcf61f575747059c3568c9b863b86783230289e9b7bbb840d5809",
+        "name": "economic_path"
+      },
+      "marks": [
+        {
+          "available_at_ns": 3600000000000,
+          "equity": 110.0,
+          "event_refs": [],
+          "source_key": [
+            3600000000000,
+            2,
+            "s1"
+          ],
+          "status": "VALID"
+        },
+        {
+          "available_at_ns": 7200000000000,
+          "equity": 88.0,
+          "event_refs": [],
+          "source_key": [
+            7200000000000,
+            2,
+            "s1"
+          ],
+          "status": "VALID"
+        }
+      ],
+      "schema": "quantbt.ri.quick_episode_review.v1",
+      "witness_ids": [
+        "26d59072a245bcde5b3c37e3299358ddb8de1482c1ea8fb799552d77c170cb8e",
+        "105402e16c2272744012bc5b62487d8998724847873ea59f4fa2ef090f07da9f"
+      ]
+    },
+    "failed": {
+      "cutoff_ns": 1790812800000000001,
+      "disposition": "FAILED_OPERAND",
+      "dossier_id": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+      "ledger_status": "RETAINED",
+      "origin": {
+        "fold_id": "failed",
+        "group_id": "failed",
+        "information_cutoff_ns": 1656630000000000000,
+        "nominal_ns": 1664582400000000000,
+        "origin_ns": 1656630000000000000,
+        "start_ns": 1656633600000000000,
+        "stop_ns": 1664578800000000001
+      },
+      "origin_pointer": "/sections/forward/origins/2",
+      "reason": "OUTCOME_FAILED",
+      "references": {
+        "evidence": {
+          "pointer": "",
+          "sha256": "4cf6e6ff6047b7640d588151eea6c2ae5606cf01733af4670e7fc78a7c238a08",
+          "source": "failed-evidence"
+        },
+        "registration": {
+          "pointer": "",
+          "sha256": "82f89855fbaadd531da7af7760c27850f7fc5fb57be2ee6e9be09472676ba5bd",
+          "source": "failed-registration"
+        },
+        "roster": {
+          "pointer": "",
+          "sha256": "3537637b918d4378458d6b28d3df15f2013f64a375b5cb959d81096378451996",
+          "source": "roster"
+        }
+      },
+      "schema": "quantbt.ri.forward_origin_review.v1",
+      "source_ledger": {
+        "operands": {
+          "anchor": {
+            "candidate_id": "candidate-6-0",
+            "evaluation_id": "evaluation-6-0",
+            "label_available_ns": 1664582400000000000,
+            "nominal_maturity_ns": 1664582400000000000,
+            "observation_id": "1613fde4474c665a7872595b782b4d96dd04aa72c82490fafc52ff1e2fe38cf0",
+            "output_ref": "forward-6-0",
+            "publication_order": null,
+            "reason": null,
+            "status": "VALID"
+          },
+          "challenger": {
+            "candidate_id": "candidate-6-1",
+            "evaluation_id": "evaluation-6-1",
+            "label_available_ns": 1664582400000000000,
+            "nominal_maturity_ns": 1664582400000000000,
+            "observation_id": "72510f142419cbaef9213a54554170632abf72171939d50d13d17484542e9980",
+            "output_ref": "forward-6-1",
+            "publication_order": null,
+            "reason": "OUTCOME_FAILED",
+            "status": "OUTCOME_FAILED"
+          }
+        },
+        "ref": "synthetic-record-6",
+        "vintage": {
+          "applied_evaluation_id": "evaluation-6-1",
+          "decision_id": "801e04eaff5e1be8a5ae3cf27d911ee3172456a25abf24abbe44fe8ddd70c211",
+          "decision_information_as_of_ns": 1656630000000000000,
+          "decision_ready_ns": 1656630010000000000,
+          "decision_sealed_ns": 1656630010000000000,
+          "parent_revision_id": null,
+          "proposed_evaluation_id": "evaluation-6-1",
+          "publication_order": null,
+          "revision_available_ns": 1664582400000000000,
+          "revision_id": "5d37d411449a8ded73ec7ff5dd242b16bf6f87f400a8ae13871ca1da0a3ba25a"
+        },
+        "witness_id": "6cd14e55a0992f95ed98b3829ea755a637103fe146ef0fa3544a57c504830fa5"
+      }
+    },
+    "missing_observer": {
+      "cutoff_ns": 1790812800000000001,
+      "disposition": "MISSING_AT_CUTOFF",
+      "dossier_id": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+      "ledger_status": "NOT_AVAILABLE_AT_DOSSIER_CUTOFF",
+      "origin": {
+        "fold_id": "missing_observer",
+        "group_id": "missing_observer",
+        "information_cutoff_ns": 1751324400000000000,
+        "nominal_ns": 1759276800000000000,
+        "origin_ns": 1751324400000000000,
+        "start_ns": 1751328000000000000,
+        "stop_ns": 1759273200000000001
+      },
+      "origin_pointer": "/sections/forward/origins/8",
+      "reason": "RETAINED_OBSERVER_NOT_AVAILABLE_AT_CUTOFF",
+      "references": {
+        "roster": {
+          "pointer": "",
+          "sha256": "3537637b918d4378458d6b28d3df15f2013f64a375b5cb959d81096378451996",
+          "source": "roster"
+        }
+      },
+      "schema": "quantbt.ri.forward_origin_review.v1",
+      "source_ledger": null
+    }
+  },
+  "failure": {
+    "key": "wheel-tests",
+    "log_sha256": "13a863437036d05f8e90f394c9700e528741d0a12395a52eb7163eb23f7791eb",
+    "cause": "Historical source-only reader assertion requires module filepath to equal source checkout; installed file bytes separately matched.",
+    "scope": "Source passes the assertion; both installed runs use exact package origin and source SHA equality."
+  },
+  "coverage": [
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        36,
+        37
+      ],
+      "scope": "Two original committed dossiers plus source-linked failure, adverse episode and abstention"
+    },
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        38
+      ],
+      "scope": "Opt-in local generation recovery and bounded access"
+    },
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        39,
+        40
+      ],
+      "scope": "Exact Python/CLI installed parity and custody"
+    }
+  ],
+  "open_gates": {
+    "RI11": "Wider event and dossier types, longer windows and external store recovery.",
+    "QMS": "Original missing observer evidence remains unavailable.",
+    "Q121": "Missing original Quick market/campaign ledger and inherited custody entries."
+  },
+  "approval": {
+    "local": "RECORDED",
+    "next": "PHASE_09_ADVANCE_APPROVAL",
+    "external": "SEPARATE"
+  },
+  "financial_replays": 0,
+  "holdout_looks": 0,
+  "cleanup": {
+    "before": {
+      "bytes": 5764165632,
+      "inodes": 5559168
+    },
+    "after": {
+      "bytes": 5891928064,
+      "inodes": 5569953
+    },
+    "observed_free_bytes": 127762432,
+    "allocated_scratch_bytes": 127758336,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 124,
+    "retained_bytes": 9466241,
+    "reviewed_process_entries": 169,
+    "sha256": "bde68b59bee89cd68e98e5083f61926c6f246ff64debdd201b527db435ff0db3"
+  }
+}

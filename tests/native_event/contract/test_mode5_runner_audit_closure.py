@@ -13,7 +13,7 @@ def _run(backend, commands, frame):
     runner = NativeEventBackend(NativeEventConfig(
         account=AccountConfig(initial_capital=20_000.0, leverage=3.0),
         native_backend=backend, use_funding=False, fee_rate=0.0004,
-        execution_contract="event_lifecycle_v3_next_open",
+        execution_contract="event_lifecycle_v2_next_bar_close",
     ))
     return runner.run_order_commands(
         datetime_index=frame.index, commands=commands, symbols=["TEST"],

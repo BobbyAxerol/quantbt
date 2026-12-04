@@ -1,0 +1,283 @@
+use crate::{carry_request, financial_output::FinancialReplayOutputCore, financial_request};
+use pyo3::{exceptions::PyValueError, prelude::*};
+use quantbt_engine::account::carry::{
+    CarryActionV1, CarryBundleV1, run_budgeted_financial_carry_v1,
+    run_financial_carry_with_final_observer_v1,
+};
+use quantbt_engine::account::native_currency::{
+    FinancialObservationPlan, run_budgeted_financial_replay_v1,
+};
+use quantbt_engine::orders::execution_v1::{OrderActionV1, WorkingOrderHandoffV1};
+
+pub(crate) struct LoweredFinancialRequestV1 {
+    pub financial: quantbt_engine::account::native_currency::FinancialReplayRequestV1,
+    pub carry: Option<quantbt_engine::account::carry::CarryBundleV1>,
+    pub risk: Option<quantbt_engine::account::risk::RiskRequestV1>,
+    pub committed_stream_risk: bool,
+    pub recorded_order_risk: bool,
+    pub has_orders: bool,
+    pub observations: Option<FinancialObservationPlan>,
+    pub audit: Option<crate::financial_audit_request::FinancialAuditPlanV1>,
+}
+
+pub(crate) fn lower_request(
+    request: &Bound<'_, PyAny>,
+    working: Option<&WorkingOrderHandoffV1>,
+    streaming: bool,
+) -> PyResult<LoweredFinancialRequestV1> {
+    let (component, committed_stream_risk, modeled_receipts, modeled_handoff, modeled_working) =
+        crate::financial_transport::component(request)?;
+    let request = &component;
+    let mut audit = crate::financial_audit_request::lower(request)?;
+    let mut carry = carry_request::lower(request)?;
+    let native = financial_request::lower(request)?;
+    crate::product_request::merge(request, &native.valuation, &mut carry)?;
+    let mut risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
+    let initial = crate::order_request::initial_risk(request, &native)?;
+    let has_orders = crate::order_request::merge(
+        request,
+        &native,
+        initial.as_ref(),
+        &mut carry,
+        working,
+        streaming,
+    )?;
+    let recorded_order_risk = crate::order_request::has_recorded_risk(carry.as_ref());
+    if modeled_receipts {
+        let Some(plan) = audit
+            .as_mut()
+            .filter(|_| has_orders && !recorded_order_risk)
+        else {
+            return Err(PyValueError::new_err(
+                "modeled action receipts require an audited modeled order owner",
+            ));
+        };
+        plan.modeled_action_receipts = true;
+        plan.modeled_terminal_handoff = modeled_handoff;
+        plan.modeled_working_handoff = modeled_working;
+    }
+    if recorded_order_risk {
+        if risk.is_some() || committed_stream_risk {
+            return Err(PyValueError::new_err(
+                "recorded risk reports use the same initial_risk policy at the actual frontier",
+            ));
+        }
+        risk = initial.map(|mut initial| {
+            initial.frame.as_of = native.valuation.as_of;
+            initial
+        });
+    }
+    let observations = crate::financial_observations::lower(request, native.valuation.as_of)?;
+    Ok(LoweredFinancialRequestV1 {
+        financial: native,
+        carry,
+        risk,
+        committed_stream_risk,
+        recorded_order_risk,
+        has_orders,
+        observations,
+        audit,
+    })
+}
+
+pub(crate) fn has_modeled_bar_lifecycle(carry: Option<&CarryBundleV1>) -> bool {
+    carry.is_some_and(|bundle| {
+        bundle.events.iter().any(|event| {
+            matches!(&event.action, CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
+                if spec.fidelity.has_modeled_order_lifecycle())
+        })
+    })
+}
+
+#[pyfunction]
+pub(crate) fn run_financial_account_v1(
+    py: Python<'_>,
+    request: &Bound<'_, PyAny>,
+) -> PyResult<FinancialReplayOutputCore> {
+    let LoweredFinancialRequestV1 {
+        financial: request,
+        carry,
+        risk: risk_request,
+        committed_stream_risk,
+        recorded_order_risk,
+        observations,
+        audit,
+        ..
+    } = lower_request(request, None, false)?;
+    if committed_stream_risk {
+        return Err(PyValueError::new_err(
+            "committed risk reporting requires a native financial input stream",
+        ));
+    }
+    if has_modeled_bar_lifecycle(carry.as_ref()) {
+        return Err(PyValueError::new_err(
+            "modeled BAR path lifecycle requires explicit causal feedback delivery",
+        ));
+    }
+    let (output, captured) = py.detach(|| {
+        let (executed, captured, observed_risk) = if let Some(bundle) = carry {
+            let (executed, observed) = if audit.is_some() || recorded_order_risk {
+                run_financial_carry_with_final_observer_v1(
+                    request,
+                    bundle,
+                    observations,
+                    |session| {
+                        let captured = audit.map(|plan| plan.observe_session(session, false));
+                        let risk = if recorded_order_risk {
+                            risk_request
+                                .as_ref()
+                                .map(|risk| session.assess_committed_order_risk_v2(risk))
+                        } else {
+                            None
+                        };
+                        (captured, risk)
+                    },
+                )
+            } else {
+                (
+                    run_budgeted_financial_carry_v1(request, bundle, observations),
+                    None,
+                )
+            };
+            let (captured, risk) = observed.unwrap_or_default();
+            (
+                executed
+                    .map(|(output, report, ladder)| (output, Some((report, ladder))))
+                    .map_err(|failure| (failure.financial, Some((failure.report, failure.ladder)))),
+                captured,
+                risk,
+            )
+        } else {
+            let executed = run_budgeted_financial_replay_v1(request, observations);
+            let captured = audit.and_then(|plan| match &executed {
+                Ok(output) => Some(plan.observe_account(&output.account)),
+                Err(failure) => failure
+                    .account
+                    .as_ref()
+                    .map(|account| plan.observe_account(account)),
+            });
+            (
+                executed
+                    .map(|output| (output, None))
+                    .map_err(|failure| (failure, None)),
+                captured,
+                None,
+            )
+        };
+        (
+            executed.map(|(output, carry)| {
+                let ladder = carry
+                    .as_ref()
+                    .map_or(&[][..], |(_, ladder)| ladder.as_slice());
+                let risk = if recorded_order_risk {
+                    observed_risk
+                } else {
+                    risk_request.as_ref().map(|request| {
+                        quantbt_engine::account::risk::assess_risk_v1(
+                            &output.account,
+                            request,
+                            ladder,
+                        )
+                    })
+                };
+                (output, carry, risk)
+            }),
+            captured,
+        )
+    });
+    match output {
+        Ok((output, carry, risk)) => {
+            let mut result = FinancialReplayOutputCore::adapt(
+                &output.account,
+                Some(&output.valuation),
+                output.accepted_operations,
+                Some(output.duplicate_operations),
+                if output.valuation.nav.is_some() {
+                    "COMPLETE"
+                } else {
+                    "UNPRICEABLE"
+                },
+            );
+            result.observations = output.observations;
+            if let Some((report, ladder)) = carry {
+                result.attach_carry(report, ladder);
+            }
+            let audit_error = match (audit, captured) {
+                (Some(plan), Some(observed)) => result.attach_audit(plan, observed).err(),
+                (Some(_), None) => {
+                    Some("requested audit has no final native owner observation".into())
+                }
+                _ => None,
+            };
+            match risk {
+                Some(Ok(risk)) => {
+                    result.financial_risk = Some(risk);
+                    result.financial_risk_uses_committed_prices = recorded_order_risk;
+                }
+                Some(Err(error)) => {
+                    let error = PyValueError::new_err(format!(
+                        "risk assessment failed after financial replay: {error}"
+                    ));
+                    if let Some(reason) = audit_error {
+                        let _ = error
+                            .value(py)
+                            .setattr("quantbt_financial_audit_error", reason);
+                    }
+                    let _ = error
+                        .value(py)
+                        .setattr("quantbt_financial_partial", Py::new(py, result)?);
+                    return Err(error);
+                }
+                None => (),
+            }
+            if let Some(reason) = audit_error {
+                let error = PyValueError::new_err(format!(
+                    "financial audit required output failed after committed execution: {reason}"
+                ));
+                let _ = error
+                    .value(py)
+                    .setattr("quantbt_financial_audit_error", reason);
+                let _ = error
+                    .value(py)
+                    .setattr("quantbt_financial_partial", Py::new(py, result)?);
+                return Err(error);
+            }
+            Ok(result)
+        }
+        Err((failure, carry)) => {
+            let error = PyValueError::new_err(failure.to_string());
+            if let Some(account) = failure.account {
+                let mut partial = FinancialReplayOutputCore::adapt(
+                    &account,
+                    None,
+                    account.operation_count(),
+                    None,
+                    "INCOMPLETE",
+                );
+                partial.observations = failure.observations;
+                if let Some((report, ladder)) = carry {
+                    partial.attach_carry(report, ladder);
+                    partial.lifecycle_status = "CARRY_INCOMPLETE";
+                }
+                if let (Some(plan), Some(observed)) = (audit, captured)
+                    && let Err(reason) = partial.attach_audit(plan, observed)
+                {
+                    let _ = error
+                        .value(py)
+                        .setattr("quantbt_financial_audit_error", reason);
+                }
+                let partial = Py::new(py, partial)?;
+                let _ = error
+                    .value(py)
+                    .setattr("quantbt_financial_partial", partial);
+                let _ = error
+                    .value(py)
+                    .setattr("uncertain_operation", failure.uncertain_operation);
+                let _ = error
+                    .value(py)
+                    .setattr("failed_operation", failure.failed_operation);
+            }
+            Err(error)
+        }
+    }
+}

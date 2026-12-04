@@ -1,0 +1,31 @@
+{
+  "rollback": "Select an earlier immutable version for an eligible run; retain all original financial facts and receipts",
+  "rows": [
+    {
+      "check": "test_legacy_mapping_and_attached_fingerprints_keep_exact_serialization",
+      "effect": "unchanged profile, mapping and attached digests",
+      "scope": "legacy callers without opt-in policy"
+    },
+    {
+      "check": "test_rollout_uses_account_effective_time_and_ignores_unseen_suffix",
+      "effect": "exact account and instrument policy rebind; preserve actual facts",
+      "scope": "known fixture revision becomes account effective"
+    },
+    {
+      "check": "test_later_confirmation_only_resolves_unknown_at_its_knowledge_clock",
+      "effect": "typed historical refusal until exact account activation is visible",
+      "scope": "unresolved rollout"
+    },
+    {
+      "check": "test_order_lowering_requires_rebinding_after_account_policy_expires",
+      "effect": "request must rebind policy and definition before lowering",
+      "scope": "revision expires between decision and opening"
+    },
+    {
+      "effect": "separate proven policy/ledger applicable boundary",
+      "scope": "venue live account/position migration, mode or liability",
+      "status": "BLOCKED_PROFILE/DATA for exact venue migration"
+    }
+  ],
+  "schema": "quantbt.oma.policy-migration-matrix.v1"
+}

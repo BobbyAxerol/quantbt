@@ -1,0 +1,258 @@
+{
+  "cleanup": {
+    "observed_free_bytes_delta": 106496,
+    "observed_free_inodes_delta": 27,
+    "protected_files": 1851,
+    "receipt": {
+      "bytes": 449807,
+      "path": ".maturin/convergence-acceptance/attempt-102/run/cleanup.json",
+      "sha256": "af81449c58c6f6c6bf88eda14f0ee0d384340d36e361585cc4eb1e48610de898"
+    },
+    "status": "PASS"
+  },
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    "admission": {
+      "bytes": 457309,
+      "path": ".maturin/convergence-acceptance/attempt-102/admission.json",
+      "sha256": "0ccd432edf31ca741a506d244b04e41e0edd7274651d3d7c411bf52ad1adceae"
+    },
+    "receipt": {
+      "bytes": 12982,
+      "path": ".maturin/convergence-acceptance/attempt-102/run/receipt.json",
+      "sha256": "7012493ab9c19da54cc0ea238c09b8195dc5582b278f4156cfa4fb99827a19ca"
+    }
+  },
+  "roles": {
+    "direct": {
+      "package": {
+        "previous_trace": {
+          "bytes": 10176,
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-61/package-direct.json",
+          "sha256": "9d1de4d4a58e437a5d06e2d44d784e6294927ee616f3688927b7d2477975f6ba"
+        },
+        "raw": {
+          "bytes": 10176,
+          "path": ".maturin/convergence-acceptance/attempt-102/run/direct/package/trace.json",
+          "sha256": "9d1de4d4a58e437a5d06e2d44d784e6294927ee616f3688927b7d2477975f6ba"
+        },
+        "rss_kib": 218660,
+        "seconds": 3.63
+      },
+      "risk": {
+        "previous_trace": {
+          "bytes": 12583,
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-61/risk-direct.json",
+          "sha256": "e4b2d255a49e698fd7da8dd60e00efb25f0526945e2cc2173380d9924e538072"
+        },
+        "raw": {
+          "bytes": 12583,
+          "path": ".maturin/convergence-acceptance/attempt-102/run/direct/risk/trace.json",
+          "sha256": "e4b2d255a49e698fd7da8dd60e00efb25f0526945e2cc2173380d9924e538072"
+        },
+        "rss_kib": 217956,
+        "seconds": 3.93
+      },
+      "tests": {
+        "raw": {
+          "bytes": 5099,
+          "path": ".maturin/convergence-acceptance/attempt-102/run/direct/tests/report.xml",
+          "sha256": "f71ef4cccb0d1eb9abcaefa4c6a1b6461d50ede121e364bb7ab1bfc061e89f11"
+        },
+        "rss_kib": 216884,
+        "seconds": 7.3
+      }
+    },
+    "rebuilt": {
+      "package": {
+        "previous_trace": {
+          "bytes": 10176,
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-61/package-rebuilt.json",
+          "sha256": "9d1de4d4a58e437a5d06e2d44d784e6294927ee616f3688927b7d2477975f6ba"
+        },
+        "raw": {
+          "bytes": 10176,
+          "path": ".maturin/convergence-acceptance/attempt-102/run/rebuilt/package/trace.json",
+          "sha256": "9d1de4d4a58e437a5d06e2d44d784e6294927ee616f3688927b7d2477975f6ba"
+        },
+        "rss_kib": 218588,
+        "seconds": 3.69
+      },
+      "risk": {
+        "previous_trace": {
+          "bytes": 12583,
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-12/attempt-61/risk-rebuilt.json",
+          "sha256": "e4b2d255a49e698fd7da8dd60e00efb25f0526945e2cc2173380d9924e538072"
+        },
+        "raw": {
+          "bytes": 12583,
+          "path": ".maturin/convergence-acceptance/attempt-102/run/rebuilt/risk/trace.json",
+          "sha256": "e4b2d255a49e698fd7da8dd60e00efb25f0526945e2cc2173380d9924e538072"
+        },
+        "rss_kib": 218272,
+        "seconds": 4.06
+      },
+      "tests": {
+        "raw": {
+          "bytes": 5099,
+          "path": ".maturin/convergence-acceptance/attempt-102/run/rebuilt/tests/report.xml",
+          "sha256": "73b760e6611134f8d511be24bfba44464fd7806df187f1993e673e9d7b4d7663"
+        },
+        "rss_kib": 216824,
+        "seconds": 7.4
+      }
+    }
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "schema": "quantbt.convergence.oma_modeled_package_risk_recovery.v1",
+  "scope": {
+    "cancel_economic_ns": [
+      9,
+      14
+    ],
+    "cancel_received_ns": [
+      12,
+      17
+    ],
+    "cases_per_role": 31,
+    "exact_cases": [
+      [
+        "tests.packages_q12111.test_oma_package_contention",
+        "test_atomic_package_stp_refuses_before_resource_mutation_at_both_boundaries"
+      ],
+      [
+        "tests.packages_q12111.test_oma_package_contention",
+        "test_grouped_package_restores_pending_arrival_with_the_original_hold"
+      ],
+      [
+        "tests.packages_q12111.test_oma_package_contention",
+        "test_modeled_spread_matches_six_to_three_and_retains_parent_remainder"
+      ],
+      [
+        "tests.packages_q12111.test_oma_package_contention",
+        "test_package_fok_uses_grouped_stp_and_only_one_physical_liquidity_owner[2]"
+      ],
+      [
+        "tests.packages_q12111.test_oma_package_contention",
+        "test_package_fok_uses_grouped_stp_and_only_one_physical_liquidity_owner[3]"
+      ],
+      [
+        "tests.packages_q12111.test_oma_package_contention",
+        "test_package_stp_sees_maker_amend_only_after_its_effective_clock[0-2]"
+      ],
+      [
+        "tests.packages_q12111.test_oma_package_contention",
+        "test_package_stp_sees_maker_amend_only_after_its_effective_clock[2-0]"
+      ],
+      [
+        "tests.packages_q12111.test_oma_package_contention",
+        "test_three_same_clock_packages_share_only_twenty_thousand_quote_counts"
+      ],
+      [
+        "tests.packages_q12111.test_oma_package_contention",
+        "test_triangle_uses_one_point_998_net_and_keeps_currency_dust"
+      ],
+      [
+        "tests.q12116.test_oma_risk_actions",
+        "test_due_funding_crosses_maintenance_at_the_same_mark_once"
+      ],
+      [
+        "tests.q12116.test_oma_risk_actions",
+        "test_funding_reduces_equity_below_the_unchanged_native_requirement"
+      ],
+      [
+        "tests.q12116.test_oma_risk_actions",
+        "test_gap_partial_recovery_uses_actual_depth_and_leaves_negative_equity"
+      ],
+      [
+        "tests.q12116.test_oma_risk_actions",
+        "test_missing_depth_cannot_erase_the_deficit_or_open_position"
+      ],
+      [
+        "tests.q12116.test_oma_risk_actions",
+        "test_partial_maintenance_preserves_fill_and_pending_receipt_after_cold_restore[after-partial-before-receipt]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_actions",
+        "test_partial_maintenance_preserves_fill_and_pending_receipt_after_cold_restore[before-arrival]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_actions",
+        "test_threshold_and_mark_risk_stay_independent_of_matching[80-0-8.0-8.0]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_actions",
+        "test_threshold_and_mark_risk_stay_independent_of_matching[81-10-8.1-0]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_actions",
+        "test_unfunded_actual_close_preserves_cash_position_and_fees"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_cancel_effective_releases_margin_in_two_recovery_steps[13-expected3]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_cancel_effective_releases_margin_in_two_recovery_steps[14-expected4]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_cancel_effective_releases_margin_in_two_recovery_steps[5-expected0]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_cancel_effective_releases_margin_in_two_recovery_steps[8-expected1]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_cancel_effective_releases_margin_in_two_recovery_steps[9-expected2]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_cancel_recovery_restore_preserves_economic_and_receipt_clocks"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_haircut_changes_eligible_collateral_without_nav_or_debt_restatement"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_haircut_triggers_funded_partial_with_separate_unpayable_recalled_debt"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_native_admission_restricts_new_risk_until_both_cancels_effective[13-True]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_native_admission_restricts_new_risk_until_both_cancels_effective[6-False]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_native_admission_restricts_new_risk_until_both_cancels_effective[8-False]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_recalled_debt_and_partial_fill_survive_restore[after-repayment]"
+      ],
+      [
+        "tests.q12116.test_oma_risk_recovery",
+        "test_recalled_debt_and_partial_fill_survive_restore[before-repayment]"
+      ]
+    ],
+    "history_trace_matches_per_role": 2,
+    "modeled_debt_principal": 600,
+    "modeled_residual_deficit": 152.5,
+    "owner_authority_ids_closed": 0,
+    "packages": {
+      "contention": 9,
+      "risk_action": 9,
+      "risk_recovery": 13
+    },
+    "previous_A088_overlaps": 0,
+    "remaining_position_for_limited_depth": 6
+  },
+  "status": "PASS_SCOPED_OMA_W2_PACKAGE_RISK"
+}

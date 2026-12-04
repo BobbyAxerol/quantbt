@@ -1,0 +1,251 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+  "capture_hashes": {
+    "isolated-hedged.bin.gz": {
+      "raw": "8b01f18ded8e63252379112f2e8e6d2565912f671ec47ef95fb8c46718cbd8d5",
+      "stored": "f57beccdb9fdbf1822863d4c66703bfab76d8523ed4a37c6c83a126249f05116"
+    },
+    "isolated-imported-prefix.bin.gz": {
+      "raw": "4287dda9f81b85144f8164befde8679155aa67375bd958a73fb04440f9e7a68e",
+      "stored": "91e488c779099cff531319a4327bd68d0ef632208b6f9447eb536820163c3bc6"
+    },
+    "isolated-imported.bin.gz": {
+      "raw": "f5885b9651eb8c20b6e8f6c2061bef0735a977a652d20c7b2ad2bcd953dc0fdb",
+      "stored": "7273dfbb07fa0074e770efdbbdd0521272f2c4384faac492d0739067ce46e1b3"
+    },
+    "pooled-cross-hedged.bin.gz": {
+      "raw": "a42a767bc792698b5d0f987140f13051b26f59adff0ad113e1f6d9b33f72b49f",
+      "stored": "c45e9348525259ee2d7350b1903c820ef0df3794e3e598f0b362905b3c741dce"
+    },
+    "pooled-cross-imported-prefix.bin.gz": {
+      "raw": "053f6c5a409b51bb9b17401d60e7d451649a660ade1bb61945ae7672b7086679",
+      "stored": "2d278415f3a9b8053ac668683a41185d058d8284fc782e5757c328632c77814c"
+    },
+    "pooled-cross-imported.bin.gz": {
+      "raw": "c1c053976fe2856d9ea0439a736bd816fa2dafbac299e24e38bc9fadb3214660",
+      "stored": "50e45eb456dcfd84b9dc0f49fab01a0e5092f84115d0e5b84ebb9ba58e7bd279"
+    }
+  },
+  "checkpoints": {
+    "isolated-hedged.bin.gz": {
+      "inherited": 4,
+      "outcome": {
+        "cash": [
+          1371,
+          0,
+          1091,
+          0
+        ],
+        "fee": 10.0,
+        "funding": -1.0,
+        "net": [
+          171,
+          -109
+        ],
+        "pnl": 62.0,
+        "win_rate": 0.5
+      },
+      "receipts": [
+        21,
+        22,
+        29,
+        29,
+        31,
+        31,
+        32,
+        33,
+        35
+      ],
+      "suffix": 2
+    },
+    "isolated-imported.bin.gz": {
+      "inherited": 0,
+      "outcome": {
+        "cash": [
+          1371,
+          0,
+          1107,
+          0
+        ],
+        "fee": 10.0,
+        "funding": 11.0,
+        "net": [
+          171,
+          -93
+        ],
+        "pnl": 78.0,
+        "win_rate": 0.5
+      },
+      "prefix": "bea00c611438f28eee6757f247a04c8f428659067126579e5734f3c1d8a92221",
+      "receipts": [
+        41,
+        43
+      ],
+      "suffix": 2
+    },
+    "pooled-cross-hedged.bin.gz": {
+      "inherited": 4,
+      "outcome": {
+        "cash": [
+          1371,
+          0,
+          1091,
+          0
+        ],
+        "fee": 10.0,
+        "funding": -1.0,
+        "net": [
+          171,
+          -109
+        ],
+        "pnl": 62.0,
+        "win_rate": 0.5
+      },
+      "receipts": [
+        21,
+        22,
+        29,
+        29,
+        31,
+        31,
+        32,
+        33,
+        35
+      ],
+      "suffix": 2
+    },
+    "pooled-cross-imported.bin.gz": {
+      "inherited": 0,
+      "outcome": {
+        "cash": [
+          1371,
+          0,
+          1107,
+          0
+        ],
+        "fee": 10.0,
+        "funding": 11.0,
+        "net": [
+          171,
+          -93
+        ],
+        "pnl": 78.0,
+        "win_rate": 0.5
+      },
+      "prefix": "354e3cda90d12c40ea680aee7fedd2d19580820cb2be383e05b65cdc11853926",
+      "receipts": [
+        41,
+        43
+      ],
+      "suffix": 2
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_bytes": 0,
+    "observed_delta": -4096,
+    "verified_hashes_twice": 1884
+  },
+  "cleanup_sha256": "f09e04d7050f4e712ca287355c7fc898d038429f6020eeb8289a3c7d11045fda",
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/product-claim-correction-batch-116/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "6eab7024c9a53f5761ac06dfa5d5f51f3b1512a611e6673cf6007663a204ca7e"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/product-claim-correction-batch-116/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cc46c21f66fee2525b2dcd9bb633582f3568abc321da094ae08eaf162f429731"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/product-claim-correction-batch-116/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cc46c21f66fee2525b2dcd9bb633582f3568abc321da094ae08eaf162f429731"
+    }
+  },
+  "core_manifest_sha256": "e19617cc26ac6b2010b2aa9aff30e3ff06a8c9193dac4fbf49168331e40b919a",
+  "endpoint_limits": {
+    "Nautilus": "opt-in owned stop",
+    "OHLC/OLHC": "declared simulated paths"
+  },
+  "focused": {
+    "junit_sha256": "69fbaf34c3d246321a0b5b8b70608f0e763160c7004fe9557813f2aa53a4c1ae",
+    "passed": 10
+  },
+  "full_inherited_custody_passed": false,
+  "initial_fixture": {
+    "failed": 6,
+    "fixture_sha256": "2c761996cdb012d02fe8d496cf51af204cb7768a270cb455916b914388a1ea33",
+    "junit_sha256": "5b5e42a6ff530125b3060b7fd8b45d77f0cd3900ed5979d44e7a251ad94584ff"
+  },
+  "native": {
+    "elf_sha256": "25403d358aaa86a99b86cfca08a54b51072007251ae210492d2fda97ce55f4af",
+    "wheel_sha256": "c66d1f96520d0b351ab8b0806d928014e8e0a7d9c480e5cf14baed8f1b6ff9d2"
+  },
+  "native_manifest_sha256": "930dc83a6b6683b1f33164b1daf6c4cc9a49b83df81cfddd18044e0fbe592a3d",
+  "open_scope": [
+    "strategy or package partition of a shared physical account",
+    "unresolved product or receipt authority across detached owners",
+    "general outcome, durable restore, native margin/partial/async/FX/hedge",
+    "old Rust boundary evidence"
+  ],
+  "outcome_counts": {
+    "imported_scope_second_receipt": {
+      "baseline": 2478,
+      "fee": 1,
+      "funding_cost": 6,
+      "net_pnl": -93,
+      "win_rate": 0
+    },
+    "opposite_side": {
+      "fee": 10,
+      "funding_cost": -1,
+      "net_pnl": [
+        171,
+        -109
+      ],
+      "total": 62,
+      "win_rate": 0.5
+    },
+    "same_side": {
+      "fee": 10,
+      "funding_cost": 11,
+      "net_pnl": [
+        171,
+        -93
+      ],
+      "total": 78,
+      "win_rate": 0.5
+    }
+  },
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "previous_rust_result_reused": true,
+  "previous_source_and_each_artifact_passes": 529,
+  "production_artifact_role": "REUSED_EXACT_116_WITH_NEW_COMPOSITION_CONTROLS",
+  "status": "SCOPED_PRODUCT_CLAIM_CORRECTION_FX_PASS",
+  "supported_scope": [
+    "recorded linear futures claims and historical fees and funding in a foreign settlement currency",
+    "independent physical long/short owners under isolated and pooled cross margin",
+    "actual FX conversion fills and receipt-gated PnL with authoritative original fixing clocks",
+    "durable restore and detached imported cash continuation after prior receipt discharge",
+    "inclusive outcome scope using the second actual imported receipt"
+  ],
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "304ffdab9025cbdf09b875552975ebfa0782b23838283b63d7674ab49680ef13",
+      "passed": 97,
+      "prior_roster_overlap": 64
+    },
+    "qualified-source": {
+      "junit_sha256": "7519cf94b948d43450f7369dc5a09827419d4e56311016de42a909a46d195393",
+      "passed": 97,
+      "prior_roster_overlap": 64
+    },
+    "sdist-wheel": {
+      "junit_sha256": "ed0d94e2a26bfacdb36e48fb339e923cb9cdcee667ad39a18ad8e50823c88227",
+      "passed": 97,
+      "prior_roster_overlap": 64
+    }
+  },
+  "whole_requested_program_complete": false
+}

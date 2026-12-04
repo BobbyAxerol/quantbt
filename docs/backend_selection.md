@@ -64,10 +64,16 @@ bt = QuantBTEndpoint.event_driven(
     input_mode="orders",
     profile="audit",
     backend="auto",
-    execution_contract="event_lifecycle_v3_next_open",
+    execution_contract="event_lifecycle_v2_next_bar_close",
 )
 result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
 ```
+
+This example uses the V2 next-bar-close clock. V3 requests raise
+`EVENT_V3_RETIRED`. For a supported next-open route, use
+`event_driven_chronological(..., chronology=...)` with a
+`ChronologicalOHLCV1` request containing verified `opening_ns` and an
+explicit OHLC or OLHC path. See [OHLCV execution](ohlcv_execution.md).
 
 `profile` controls retention:
 
@@ -130,10 +136,10 @@ recover one-minute or L2 microstructure that was not supplied.
 
 For `quantbt-engine==1.1.1` and `quantbt-native==0.4.2`, only bounded Native
 Strategy IR v1 `score` requests with one symbol and at least 2,000 bars are
-Rust-auto after the exact wheel/capability/contract gate passes. Static V2/V3
-command tapes remain explicit Rust because their matched public score evidence
-did not preserve a speed advantage. IR materialized profiles and sub-threshold
-requests also remain Python-auto.
+Rust-auto after the exact wheel/capability/contract gate passes. Static V2
+command tapes remain Python-auto and can request Rust explicitly because the
+historical public score benchmark did not show a stable Rust advantage. IR
+materialized profiles and sub-threshold requests also remain Python-auto.
 
 Explicit bounded portfolio-target and Package V2 helpers are certified but not
 auto-promoted through generic endpoints. Callback, reactive, generic

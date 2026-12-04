@@ -1,0 +1,218 @@
+{
+  "baseline_source_blob": "5ac1b0f66597098dc16aac3c91ea865f5d90131d",
+  "benchmark": {
+    "empty": {
+      "baseline": {
+        "access_id": "7ad7b328f59e839c747a5c561033be1fb019b2f6bcfcd11c00d2196ab40e96dd",
+        "cap": 8388608,
+        "converted_emissions": 0,
+        "elapsed_seconds": 0.0006795241497457027,
+        "mode": "empty",
+        "observations": 0,
+        "payload": {
+          "bytes": 539,
+          "sha256": "c1fef78b1e35ab615cf5930a09f4a8458477f39d4dd6046abedbab0b532fb440"
+        },
+        "process_max_rss_kib": 173052,
+        "traced_peak_bytes": 5683
+      },
+      "candidate": {
+        "access_id": "7ad7b328f59e839c747a5c561033be1fb019b2f6bcfcd11c00d2196ab40e96dd",
+        "cap": 8388608,
+        "converted_emissions": 0,
+        "elapsed_seconds": 0.0008587776683270931,
+        "mode": "empty",
+        "observations": 0,
+        "payload": {
+          "bytes": 539,
+          "sha256": "c1fef78b1e35ab615cf5930a09f4a8458477f39d4dd6046abedbab0b532fb440"
+        },
+        "process_max_rss_kib": 172384,
+        "traced_peak_bytes": 6355
+      }
+    },
+    "full": {
+      "baseline": {
+        "access_id": "116660d20e49f58d6a23ee9621eb14d0a785ec8aba0bcd1975d9447081cd1a40",
+        "cap": 8388608,
+        "converted_emissions": 2048,
+        "elapsed_seconds": 1.089205945841968,
+        "mode": "full",
+        "observations": 2048,
+        "payload": {
+          "bytes": 1698003,
+          "sha256": "92de9396d328daae36974d7f84ea5080979151bfa98efc23366294ad3a7b11fb"
+        },
+        "process_max_rss_kib": 188004,
+        "traced_peak_bytes": 10832061
+      },
+      "candidate": {
+        "access_id": "116660d20e49f58d6a23ee9621eb14d0a785ec8aba0bcd1975d9447081cd1a40",
+        "cap": 8388608,
+        "converted_emissions": 2048,
+        "elapsed_seconds": 1.2303443141281605,
+        "mode": "full",
+        "observations": 2048,
+        "payload": {
+          "bytes": 1698003,
+          "sha256": "92de9396d328daae36974d7f84ea5080979151bfa98efc23366294ad3a7b11fb"
+        },
+        "process_max_rss_kib": 184244,
+        "traced_peak_bytes": 8746161
+      }
+    },
+    "limited": {
+      "baseline": {
+        "access_id": "116660d20e49f58d6a23ee9621eb14d0a785ec8aba0bcd1975d9447081cd1a40",
+        "cap": 65536,
+        "converted_emissions": 2048,
+        "elapsed_seconds": 1.015814802609384,
+        "mode": "limited",
+        "observations": 2048,
+        "payload": null,
+        "process_max_rss_kib": 187116,
+        "traced_peak_bytes": 10829562
+      },
+      "candidate": {
+        "access_id": "116660d20e49f58d6a23ee9621eb14d0a785ec8aba0bcd1975d9447081cd1a40",
+        "cap": 65536,
+        "converted_emissions": 89,
+        "elapsed_seconds": 0.028111008927226067,
+        "mode": "limited",
+        "observations": 2048,
+        "payload": null,
+        "process_max_rss_kib": 174788,
+        "traced_peak_bytes": 291666
+      }
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 13532430336,
+      "free_inodes": 5626067
+    },
+    "allocated_scratch_bytes": 856064,
+    "before": {
+      "free_bytes": 13531553792,
+      "free_inodes": 5625902
+    },
+    "deleted": [
+      "cache",
+      "mpl",
+      "numba",
+      "pytest-green",
+      "tmp"
+    ],
+    "host_processes": 189,
+    "observed_free_byte_change": 876544,
+    "observed_free_inode_change": 165,
+    "protected_digests": {
+      "docs/upgrades/ri/ri-full-closure-p12-installed-position-response-127.json": "28f1628f719dd059b535b3ecfa9d481197de70c3d95fce4a7ef1e9228600fd84",
+      "docs/upgrades/ri/ri-full-closure-p12-review-register-127-position-receipts.json": "36240f9d08152d9ac9f0c25ecc28e8a638e9e74a59966c5b80cf14d0b75b0169",
+      "src/quantbt/diagnostics/apf/contracts.py": "8b74eda654fc9ef4e19acece050a2d6f8aebb0995839775eea8d0571a536df62",
+      "src/quantbt/diagnostics/quick_context.py": "43fde0ed62ae2fa0ec4716f71b88f22873563c11760cae20a8a78ad3d8e45c1c",
+      "src/quantbt/diagnostics/regime_axis.py": "d4ae32f5e28509abbc4eaaa0bc06e952660814985d408108e4970c94707bbc6b",
+      "src/quantbt/mode5/diagnostics/identity.py": "6b7aa568629606457c116c6280cd93c04c5ac8f787fc278bacad113826cc498e",
+      "tests/diagnostics/test_regime_joint_context.py": "a76df640616faa41b977c0fc1459f61fe3b4be88826526a6d98d3d55211e3302",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/admission.md": "40801a9d48be56cad3ca6e4ed0e3195ceb9c90f42d33a294756be5049a7e47a1",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/base-source-blob.txt": "09263f3918b16c02a61a97c342004d7de91744988e199feac4d35c70ab171214",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-empty-checkpoint.json": "c1fef78b1e35ab615cf5930a09f4a8458477f39d4dd6046abedbab0b532fb440",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-empty.json": "1dc80bf21315d3536931a477846c6e604a737106175e5e33967aa829d40abf7f",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-empty.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-full-checkpoint.json": "92de9396d328daae36974d7f84ea5080979151bfa98efc23366294ad3a7b11fb",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-full.json": "52c05f5066d462f9c7fb0879f7a6d1a13ae50de64cbf80f4deeb69417ab25d4d",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-full.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-limited.json": "204475d728035b9b273506e6802830322e8618c829b4291b4e0ea0b8cdf5da6b",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-limited.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/bench.py": "b849a73cc5fe26ecdf18a5cccf4bdf3da208a531352bd5bb0c4750b96c603cc7",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-empty-checkpoint.json": "c1fef78b1e35ab615cf5930a09f4a8458477f39d4dd6046abedbab0b532fb440",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-empty.json": "4e3ec24bd5cb6316c355d2d62722b4a162baa3e9517334b89672b5f0d6882da9",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-empty.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-full-checkpoint.json": "92de9396d328daae36974d7f84ea5080979151bfa98efc23366294ad3a7b11fb",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-full.json": "3059cc59d77d786be845a493cd8be70ac08366ba546daf23c046c8cb53ce6783",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-full.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-limited.json": "1977fc49b24e33bcaabc483822605e7989043ee753953f3fca9a614d272bcfff",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-limited.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/cleanup.py": "459199243e9eb584a3769b5314c02cf99b87a5faa7772bc0f6d2782314faaf6c",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/head.txt": "0840ca56bc7bd535021e173784daa898a91d5f6a031e7ff30cdd0cccc79766e7",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/pytest-green.log": "60aa704503001afa90639bbb82c24863302053126866af9ad817db73fdc591f0",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/pytest-green.xml": "0def610e6dcbc782b5f0eabb63f2ece597163fc09b2f34c28e2796bc4078dffa",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/pytest-red.log": "50df90fac5a8951a49f64f48e75030974859b58a6256ed07178cc2172331afd5",
+      "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/pytest-red.xml": "7294e55d8429cb0182af738dedb0eeb507544cf77de1a8cca7444e2b3653a85d"
+    },
+    "scratch_entries_remaining": 0,
+    "status": "PASS"
+  },
+  "evidence": {
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/admission.md": "40801a9d48be56cad3ca6e4ed0e3195ceb9c90f42d33a294756be5049a7e47a1",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/base-source-blob.txt": "09263f3918b16c02a61a97c342004d7de91744988e199feac4d35c70ab171214",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-empty-checkpoint.json": "c1fef78b1e35ab615cf5930a09f4a8458477f39d4dd6046abedbab0b532fb440",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-empty.json": "1dc80bf21315d3536931a477846c6e604a737106175e5e33967aa829d40abf7f",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-empty.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-full-checkpoint.json": "92de9396d328daae36974d7f84ea5080979151bfa98efc23366294ad3a7b11fb",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-full.json": "52c05f5066d462f9c7fb0879f7a6d1a13ae50de64cbf80f4deeb69417ab25d4d",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-full.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-limited.json": "204475d728035b9b273506e6802830322e8618c829b4291b4e0ea0b8cdf5da6b",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/baseline-limited.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/bench.py": "b849a73cc5fe26ecdf18a5cccf4bdf3da208a531352bd5bb0c4750b96c603cc7",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-empty-checkpoint.json": "c1fef78b1e35ab615cf5930a09f4a8458477f39d4dd6046abedbab0b532fb440",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-empty.json": "4e3ec24bd5cb6316c355d2d62722b4a162baa3e9517334b89672b5f0d6882da9",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-empty.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-full-checkpoint.json": "92de9396d328daae36974d7f84ea5080979151bfa98efc23366294ad3a7b11fb",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-full.json": "3059cc59d77d786be845a493cd8be70ac08366ba546daf23c046c8cb53ce6783",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-full.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-limited.json": "1977fc49b24e33bcaabc483822605e7989043ee753953f3fca9a614d272bcfff",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/candidate-limited.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/cleanup.json": "4da0839988fea3ebd527e92b9c1baed38fa813c06ac5690e4c17402cfd20f825",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/cleanup.py": "459199243e9eb584a3769b5314c02cf99b87a5faa7772bc0f6d2782314faaf6c",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/head.txt": "0840ca56bc7bd535021e173784daa898a91d5f6a031e7ff30cdd0cccc79766e7",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/pytest-green.log": "60aa704503001afa90639bbb82c24863302053126866af9ad817db73fdc591f0",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/pytest-green.xml": "0def610e6dcbc782b5f0eabb63f2ece597163fc09b2f34c28e2796bc4078dffa",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/pytest-red.log": "50df90fac5a8951a49f64f48e75030974859b58a6256ed07178cc2172331afd5",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/pytest-red.xml": "7294e55d8429cb0182af738dedb0eeb507544cf77de1a8cca7444e2b3653a85d",
+    "upgrade/private/ri/RI-12/full-closure-p03/confirmation-checkpoint-bound-127/attempt-1/record.py": "cd0709d5cf2c4ce9867072f86b92e2c7bd40eb376506587b32dfa12e5454b434"
+  },
+  "financial_executions": 0,
+  "holdout_looks": 0,
+  "phases": [
+    3,
+    9
+  ],
+  "prior_installed_candidate": "3871c1afece30cd699eb08f4834d1ef1f892c012",
+  "prior_installed_receipt_sha256": "28f1628f719dd059b535b3ecfa9d481197de70c3d95fce4a7ef1e9228600fd84",
+  "q121_terminal": "abcb43c313f86bd7d692a79f28e33c0c89573784",
+  "regression": {
+    "baseline": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 1
+    },
+    "candidate": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 60
+    },
+    "cold_resume_verified": true,
+    "exact_cap_verified": true,
+    "one_byte_short_refused": true,
+    "replay_frontier_preserved": true
+  },
+  "requirements": [
+    "V12-27",
+    "V12-59"
+  ],
+  "ri_parent": "c0d96ddbf237a241b0336f6479db7ac899b4d99f",
+  "source_sha256": {
+    "src/quantbt/diagnostics/regime_axis.py": "d4ae32f5e28509abbc4eaaa0bc06e952660814985d408108e4970c94707bbc6b",
+    "tests/diagnostics/test_regime_joint_context.py": "a76df640616faa41b977c0fc1459f61fe3b4be88826526a6d98d3d55211e3302"
+  },
+  "status": "LOCAL_CONFIRMATION_CHECKPOINT_BOUND_PASS",
+  "steps": [
+    12,
+    15,
+    41,
+    45
+  ]
+}

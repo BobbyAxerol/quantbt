@@ -1,0 +1,2626 @@
+{
+  "schema": "quantbt.q121.night.closeout.v1",
+  "captured_utc": "2026-11-13T15:06:55.442273+00:00",
+  "status": "BOUNDED_LOCAL_WORK_RECONCILED_WITH_MANDATORY_HOLDS",
+  "whole_guide_pass": false,
+  "release_ready": false,
+  "goal_achieved": false,
+  "publication": "NOT_AUTHORIZED",
+  "authority": {
+    "guide_sha256": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc",
+    "historical_data_companion_sha256": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa",
+    "launch_utc": "2026-11-13T08:22:48Z",
+    "overall_deadline_utc": "2026-11-13T20:22:48Z",
+    "n04_deadline_utc": "2026-11-13T15:38:00Z",
+    "n05_deadline_utc": "2026-11-13T13:27:00Z",
+    "reapproval_resets_deadline": false,
+    "original_global_successor_cap": 6,
+    "further_successors_implicitly_authorized": false,
+    "owner_exceptions": "Recorded separately in immutable successor registrations; historical cap 6 was exceeded only by explicit owner approvals, not reset."
+  },
+  "historical_register": {
+    "guide_work_package_ids": 96,
+    "exact_16_by_6_id_roster": true,
+    "baseline_requirement_records": 310,
+    "unique_requirement_ids": 310,
+    "baseline_overlay_id_sets_match": true,
+    "five_manifest_join_references_checked": 9,
+    "all_nine_references_hash_match": true,
+    "historical_overlay_named_rows": 157,
+    "historical_overlay_phase_suite_rows": 153,
+    "these_counts_are_new_pass_certificates": false,
+    "join": "docs/upgrades/q121-16/five_manifest_reconciliation.json",
+    "join_snapshot_preserved": true
+  },
+  "historical_checkpoint": {
+    "path": "docs/upgrades/q121-16/NIGHT_REQUIREMENTS_CHECKPOINT.json",
+    "sha256": "7b8d145623a32f0d75f53a1161f65f1515d122a4630fc0ce3ac2227437b011ef"
+  },
+  "current_entry": {
+    "path": ".maturin/q121-16-7/attempt-001/night-n04-010/arms-final.json",
+    "sha256": "3da94139e873f968bd55355382b1db98c2811375eb699d04740419d3b722dfd3"
+  },
+  "current_source_pins_checked": 873,
+  "current_source_pin_mismatches": [],
+  "n04": {
+    "comparison_counts": {
+      "B2/B0": {
+        "INCONCLUSIVE": 13,
+        "PASS": 4
+      },
+      "B2/B1": {
+        "INCONCLUSIVE": 15,
+        "PASS": 2
+      }
+    },
+    "successful_public_calls": 1428,
+    "additional_unknown_interrupted_attempts": 1,
+    "total_public_attempts_upper": 1429,
+    "benchmark_optimizer_attempts": 6720,
+    "study_optimizer_attempts": 3584,
+    "historical_inconclusive_preserved": 27,
+    "cells": [
+      {
+        "workload": "bounded_package",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/bounded_package/result.json",
+          "sha256": "a714a3bbb89d14484805cd5c4e0d47fff1f758ae65fc1f6ba437cdbddf2f4e9a"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.1296432393873466,
+              "p95": 1.0524045679355356,
+              "rss": 1.0094242631939685
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8407266189359754,
+                1.4982700395970536
+              ],
+              "p95": [
+                0.8685855840838188,
+                1.4311332912857073
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.010979323,
+              "p95": 0.019585648550000005
+            },
+            "candidate_seconds": {
+              "p50": 0.012402718,
+              "p95": 0.020612026000000002
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20
+            },
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.1276569310132027,
+              "p95": 1.3690599795765095,
+              "rss": 0.999448615175807
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8760308927189224,
+                1.4277874780259179
+              ],
+              "p95": [
+                0.9139151234330902,
+                1.6420614908054103
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.010998662499999999,
+              "p95": 0.015055604800000004
+            },
+            "candidate_seconds": {
+              "p50": 0.012402718,
+              "p95": 0.020612026000000002
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20
+            },
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "generic_callback",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/generic_callback/result.json",
+          "sha256": "72d83b5a7ee1e46d34ce7682e145b5a21397b021d9b92ad2b1de43ffb9bb5f6f"
+        },
+        "status": "MEASURED_WITH_RETAINED_TIME_GUARD_AND_APPROVED_COLD_SUCCESSOR",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "PASS",
+            "latency_gate": "PASS",
+            "ratios": {
+              "p50": 0.5696256687710277,
+              "p95": 0.6112808160026649,
+              "rss": 1.0117999714516819
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.5546450447774094,
+                0.5803243716584107
+              ],
+              "p95": [
+                0.5394425782115732,
+                0.684580843903562
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 14.7957434655,
+              "p95": 15.51149921235
+            },
+            "candidate_seconds": {
+              "p50": 8.4280352665,
+              "p95": 9.481881895950002
+            },
+            "work_qualified": true,
+            "reasons": [],
+            "missing_counts": {},
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0033040637720012,
+              "p95": 1.054103302645748,
+              "rss": 0.9981225064538841
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9799196328451287,
+                1.056823223598678
+              ],
+              "p95": [
+                0.9705412891824089,
+                1.1805031494454947
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 8.400280205000001,
+              "p95": 8.99521125885
+            },
+            "candidate_seconds": {
+              "p50": 8.4280352665,
+              "p95": 9.481881895950002
+            },
+            "work_qualified": true,
+            "reasons": [
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {},
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "generic_high_churn",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/generic_high_churn/result.json",
+          "sha256": "c392402a712cb70999f85e73a3938d4102815847a4e35be65756ac59c599e546"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "PASS",
+            "latency_gate": "PASS",
+            "ratios": {
+              "p50": 0.7748819091177986,
+              "p95": 0.8083136611669085,
+              "rss": 1.001320292080942
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.7637009877293266,
+                0.7933864860091109
+              ],
+              "p95": [
+                0.7612932754607471,
+                0.8435331921564388
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 21.1966979655,
+              "p95": 22.17239568335
+            },
+            "candidate_seconds": {
+              "p50": 16.4249377865,
+              "p95": 17.922250331649998
+            },
+            "work_qualified": true,
+            "reasons": [],
+            "missing_counts": {},
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "PASS",
+            "latency_gate": "PASS",
+            "ratios": {
+              "p50": 0.9979194822842404,
+              "p95": 1.0308665280013707,
+              "rss": 0.9985221807238628
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9683424855233199,
+                1.0101675213486128
+              ],
+              "p95": [
+                0.9695721331409091,
+                1.0620298801400014
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 16.459181405000002,
+              "p95": 17.38561670675
+            },
+            "candidate_seconds": {
+              "p50": 16.4249377865,
+              "p95": 17.922250331649998
+            },
+            "work_qualified": true,
+            "reasons": [],
+            "missing_counts": {},
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "intrabar",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/intrabar/result.json",
+          "sha256": "fd36772bc2143ec6cbafabe2f800bcbc041c87283caf5bd8f22788784125ea56"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0820873450151836,
+              "p95": 1.0699510260869587,
+              "rss": 1.0102134980839916
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.922051782323883,
+                1.2555606722043462
+              ],
+              "p95": [
+                1.0041283654827753,
+                1.2501330783585938
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.18709598900000002,
+              "p95": 0.24300834385
+            },
+            "candidate_seconds": {
+              "p50": 0.202454202,
+              "p95": 0.26000702685
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20
+            },
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0266456012185312,
+              "p95": 0.862849779252454,
+              "rss": 0.9989637305699481
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9043690241969059,
+                1.22578592238552
+              ],
+              "p95": [
+                0.7441670388691753,
+                1.1775713729518063
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.1971996975,
+              "p95": 0.3013352186
+            },
+            "candidate_seconds": {
+              "p50": 0.202454202,
+              "p95": 0.26000702685
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20
+            },
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "numeric_every_bar",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/numeric_every_bar/result.json",
+          "sha256": "2df7955cab2e0d6d4864a3d01c73f582ba88b082a8d8bbd787a07d849411ad87"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0056539976019538,
+              "p95": 0.8953572550098237,
+              "rss": 1.0076436478650501
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8390112407593732,
+                1.207291268449096
+              ],
+              "p95": [
+                0.8396882536330124,
+                1.396915969711203
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.3273752715,
+              "p95": 0.49500743415000004
+            },
+            "candidate_seconds": {
+              "p50": 0.3292262505,
+              "p95": 0.44320849745000007
+            },
+            "work_qualified": true,
+            "reasons": [
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {},
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 0.9498149872878973,
+              "p95": 1.0896840877425682,
+              "rss": 1.000123109120847
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8380885558269927,
+                1.1928376019234852
+              ],
+              "p95": [
+                0.9572725389933855,
+                1.363310782791827
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.3466214525,
+              "p95": 0.4067311824
+            },
+            "candidate_seconds": {
+              "p50": 0.3292262505,
+              "p95": 0.44320849745000007
+            },
+            "work_qualified": true,
+            "reasons": [
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {},
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "numeric_high_churn",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/numeric_high_churn/result.json",
+          "sha256": "a74c2f629efd31440970e3cff88439d42dcdfc8ce1d0ed6a4d048729c07efc81"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.031204122627822,
+              "p95": 1.0741815539080972,
+              "rss": 1.0013709480867659
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9376744261783919,
+                1.0669700083631026
+              ],
+              "p95": [
+                0.7625184502720902,
+                1.34176327458428
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.441604549,
+              "p95": 0.59667735735
+            },
+            "candidate_seconds": {
+              "p50": 0.45538443149999996,
+              "p95": 0.6409398109000001
+            },
+            "work_qualified": true,
+            "reasons": [
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {},
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 0.9668505978100537,
+              "p95": 0.9393528280630362,
+              "rss": 0.9934413347034999
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8445109852297149,
+                1.001594316721372
+              ],
+              "p95": [
+                0.5584805190941199,
+                1.1089718624126215
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.4709977245,
+              "p95": 0.6823206273000002
+            },
+            "candidate_seconds": {
+              "p50": 0.45538443149999996,
+              "p95": 0.6409398109000001
+            },
+            "work_qualified": true,
+            "reasons": [
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {},
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "options",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/options/result.json",
+          "sha256": "123e28d3dbdde6ed266fa3fb286fdeddb74c7a40974cdc9025a36d6dd90f9d2d"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "PASS",
+            "latency_gate": "PASS",
+            "ratios": {
+              "p50": 0.9978578727338284,
+              "p95": 0.9154089757760653,
+              "rss": 0.9948830089656681
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9474573168296444,
+                1.0115145062522746
+              ],
+              "p95": [
+                0.8192376564089041,
+                0.9566299221318104
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 1.2436156535,
+              "p95": 1.5209687698
+            },
+            "candidate_seconds": {
+              "p50": 1.2409516704999999,
+              "p95": 1.39230846375
+            },
+            "work_qualified": true,
+            "reasons": [],
+            "missing_counts": {},
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.021427106334395,
+              "p95": 0.9252588775026164,
+              "rss": 0.9953400861974666
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9035683389863365,
+                1.0553396355096805
+              ],
+              "p95": [
+                0.8666372795251323,
+                0.9682159423079265
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 1.2149194620000001,
+              "p95": 1.50477720085
+            },
+            "candidate_seconds": {
+              "p50": 1.2409516704999999,
+              "p95": 1.39230846375
+            },
+            "work_qualified": true,
+            "reasons": [
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {},
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "pct_transition",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/pct_transition/result.json",
+          "sha256": "c548517f6888f3e6e08ee45372f141a6f7ed519c1c182acc164623264b1fd74b"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0597497907512876,
+              "p95": 0.9908173832677072,
+              "rss": 1.0061761678349102
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9472529513955661,
+                1.2395450070118523
+              ],
+              "p95": [
+                0.7531274827541764,
+                1.3894957217404467
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.300605195,
+              "p95": 0.4971780902
+            },
+            "candidate_seconds": {
+              "p50": 0.3185662925,
+              "p95": 0.49261269435000005
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0138411325076822,
+              "p95": 1.0248077643449385,
+              "rss": 1.0003573807241832
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8704988648549411,
+                1.1718817228149068
+              ],
+              "p95": [
+                0.8185764339249243,
+                1.2444000597520157
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.314217171,
+              "p95": 0.48068790215
+            },
+            "candidate_seconds": {
+              "p50": 0.3185662925,
+              "p95": 0.49261269435000005
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "plot_report",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/plot_report/result.json",
+          "sha256": "df68c1e3124dfd41f0509cdb7c02b806aebe61ce27d0680496133a6e43529244"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0053254158817981,
+              "p95": 0.9945488722835871,
+              "rss": 1.00235374737438
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8804724623501864,
+                1.0538002276198772
+              ],
+              "p95": [
+                0.8763438081310416,
+                1.09442508019399
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.540672797,
+              "p95": 0.67862396415
+            },
+            "candidate_seconds": {
+              "p50": 0.5435521045,
+              "p95": 0.67492469825
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0227528877637264,
+              "p95": 1.1202451892352203,
+              "rss": 1.002070115866917
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9700127800937803,
+                1.0315294812610447
+              ],
+              "p95": [
+                1.0471449311836192,
+                1.1738916557878625
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.5314598580000001,
+              "p95": 0.60247944355
+            },
+            "candidate_seconds": {
+              "p50": 0.5435521045,
+              "p95": 0.67492469825
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "shared_portfolio",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/shared_portfolio/result.json",
+          "sha256": "dc4751d2ba507b67eeafbca8a32408d2894bf2c0fb98cd03c1590f29a1c02eae"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 0.9424462006648608,
+              "p95": 0.952256182304492,
+              "rss": 1.0036815379035182
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8446893086734234,
+                1.0391315311728933
+              ],
+              "p95": [
+                0.6063171591893777,
+                1.1354672653602003
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.082265933,
+              "p95": 0.14455818435000004
+            },
+            "candidate_seconds": {
+              "p50": 0.077531216,
+              "p95": 0.13765642475
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20
+            },
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 0.9788293626831255,
+              "p95": 0.8129556148132082,
+              "rss": 1.0041003683074188
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8701243784642876,
+                1.0258453399327951
+              ],
+              "p95": [
+                0.5537700184552694,
+                1.2081384517716953
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.079208102,
+              "p95": 0.16932834000000005
+            },
+            "candidate_seconds": {
+              "p50": 0.077531216,
+              "p95": 0.13765642475
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20
+            },
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "static_commands",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/static_commands/result.json",
+          "sha256": "1a348b2bb6b521e6d23a7fdb5e098d4126f587c272631505b0a4785a2412a33e"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "PASS",
+            "latency_gate": "PASS",
+            "ratios": {
+              "p50": 0.8540142603673321,
+              "p95": 0.8337784309217148,
+              "rss": 1.0025100166814773
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8050948426578438,
+                0.9513929576570913
+              ],
+              "p95": [
+                0.7226932934305043,
+                1.0832231557772611
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.24245799,
+              "p95": 0.33667453815000004
+            },
+            "candidate_seconds": {
+              "p50": 0.207062581,
+              "p95": 0.28071196815000005
+            },
+            "work_qualified": true,
+            "reasons": [],
+            "missing_counts": {},
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "PASS",
+            "latency_gate": "PASS",
+            "ratios": {
+              "p50": 0.9717587756940047,
+              "p95": 0.7729727936798659,
+              "rss": 0.9997823315401598
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8664804134327322,
+                1.0421214065974986
+              ],
+              "p95": [
+                0.6958015113945811,
+                0.9776962538342888
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.2130802275,
+              "p95": 0.36315892415
+            },
+            "candidate_seconds": {
+              "p50": 0.207062581,
+              "p95": 0.28071196815000005
+            },
+            "work_qualified": true,
+            "reasons": [],
+            "missing_counts": {},
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "target_units",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/target_units/result.json",
+          "sha256": "d2b51a0df72a260ad20c5ec221d388503d9680c018854a4fe196c17dceeb3967"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 0,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 0.9651812058627246,
+              "p95": 0.9639184563394552,
+              "rss": 1.0063289981525179
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8559087043927058,
+                1.0617540395228178
+              ],
+              "p95": [
+                0.723592971906752,
+                1.1236728878652713
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.2958762575,
+              "p95": 0.43254230880000005
+            },
+            "candidate_seconds": {
+              "p50": 0.285574203,
+              "p95": 0.4169355146
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 0.9560608730469279,
+              "p95": 0.9338322522997811,
+              "rss": 1.000691198137403
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8266405458016484,
+                1.0193150943176794
+              ],
+              "p95": [
+                0.7019023052836689,
+                1.193698070843791
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.298698766,
+              "p95": 0.4464779553
+            },
+            "candidate_seconds": {
+              "p50": 0.285574203,
+              "p95": 0.4169355146
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "wfo_mode1",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/wfo_mode1/result.json",
+          "sha256": "c8feeab8ff2098d6e46594fa25ee3076d2b45508fc96a8d6c7ed350181feab83"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 1344,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "REGRESSION",
+            "ratios": {
+              "p50": 1.1065585589938265,
+              "p95": 1.1166564445179743,
+              "rss": 1.0107442306784753
+            },
+            "ratio_intervals": {
+              "p50": [
+                1.0666042641018658,
+                1.1532912881398423
+              ],
+              "p95": [
+                0.9998783017844598,
+                1.4551020373572352
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.750992147,
+              "p95": 0.9246537707
+            },
+            "candidate_seconds": {
+              "p50": 0.831016788,
+              "p95": 1.0325205920000002
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING"
+            ],
+            "missing_counts": {
+              "callbacks": 20,
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 0.9908012159451103,
+              "p95": 0.969481925563655,
+              "rss": 1.0000311284046692
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9329567316902396,
+                1.061946990124132
+              ],
+              "p95": [
+                0.8597021809761026,
+                1.2601142943128678
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.8387321034999999,
+              "p95": 1.06502304455
+            },
+            "candidate_seconds": {
+              "p50": 0.831016788,
+              "p95": 1.0325205920000002
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "callbacks": 20,
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "wfo_mode2",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/wfo_mode2/result.json",
+          "sha256": "988d743871871ace00cd4797a54f4aa4b2aac3062a1447a0a77b87371a0ce982"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 1344,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0705200521960492,
+              "p95": 1.0991236945119105,
+              "rss": 1.0119536850946396
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9984515708348636,
+                1.1645422250303583
+              ],
+              "p95": [
+                0.9251178315676052,
+                1.3084207762202749
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.7730427985,
+              "p95": 0.9538152463500001
+            },
+            "candidate_seconds": {
+              "p50": 0.827557817,
+              "p95": 1.0483609374500003
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "callbacks": 20,
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0550434335178478,
+              "p95": 1.1561336289024464,
+              "rss": 0.9982836936097178
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9834040858408579,
+                1.1785152762017435
+              ],
+              "p95": [
+                1.0765384690092243,
+                1.4166375384902243
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.7843827,
+              "p95": 0.9067818038000001
+            },
+            "candidate_seconds": {
+              "p50": 0.827557817,
+              "p95": 1.0483609374500003
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "callbacks": 20,
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "wfo_mode3",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/wfo_mode3/result.json",
+          "sha256": "47758dcc52a28cb3383e1e2c82fb5d7d782e3f385184feaaa7a9d28f7a9df8ea"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 1344,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0096817715021904,
+              "p95": 0.9849693665665011,
+              "rss": 1.0084447845996187
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8417692344980594,
+                1.105771754411851
+              ],
+              "p95": [
+                0.7978612598230397,
+                1.159271034789671
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.781741647,
+              "p95": 1.0271316387500002
+            },
+            "candidate_seconds": {
+              "p50": 0.789310291,
+              "p95": 1.0116931996
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "callbacks": 20,
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 0.9914337441704122,
+              "p95": 0.9523440292791084,
+              "rss": 0.9994214822909301
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8396632509134766,
+                1.0530149748572681
+              ],
+              "p95": [
+                0.8508804021160029,
+                1.0717751063572936
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.7961301455,
+              "p95": 1.0623190449
+            },
+            "candidate_seconds": {
+              "p50": 0.789310291,
+              "p95": 1.0116931996
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "callbacks": 20,
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "wfo_mode4",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/wfo_mode4/result.json",
+          "sha256": "4104a44a510fe09d7ada487a4becfb214bd1805ddaf6f7d1ae8f44c4b9509d5d"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 1344,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.003400914143682,
+              "p95": 1.0457653400697937,
+              "rss": 1.0086432551509654
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9234546220164338,
+                1.0975427599733323
+              ],
+              "p95": [
+                0.9430633370429244,
+                1.1629929825248482
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 1.0881102385,
+              "p95": 1.2853478147500002
+            },
+            "candidate_seconds": {
+              "p50": 1.091810808,
+              "p95": 1.3441721946
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "callbacks": 20,
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "PASS",
+            "ratios": {
+              "p50": 0.9608587857132738,
+              "p95": 0.9867630468862371,
+              "rss": 1.0003341429874952
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8759217433058726,
+                1.03812798453532
+              ],
+              "p95": [
+                0.8841981176454912,
+                1.0640017632638132
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 1.136286439,
+              "p95": 1.36220362005
+            },
+            "candidate_seconds": {
+              "p50": 1.091810808,
+              "p95": 1.3441721946
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING"
+            ],
+            "missing_counts": {
+              "callbacks": 20,
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          }
+        ]
+      },
+      {
+        "workload": "wfo_mode5",
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/benchmarks/wfo_mode5/result.json",
+          "sha256": "e57b6c30ca8711b30ba6c3fbf5142550b7db2722edd11f60d0bf4951e11813fe"
+        },
+        "status": "MEASURED_NO_UNIVERSAL_SPEEDUP_CLAIM",
+        "public_calls": 84,
+        "benchmark_optimizer_attempts": 1344,
+        "comparisons": [
+          {
+            "comparison": "B2/B0",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0602956161265849,
+              "p95": 1.2913251298461763,
+              "rss": 1.0154529700712713
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.9091589610305479,
+                1.1681730408781206
+              ],
+              "p95": [
+                1.0220716729692298,
+                1.4695916958632473
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.6769769035,
+              "p95": 0.89780889015
+            },
+            "candidate_seconds": {
+              "p50": 0.717795643,
+              "p95": 1.15936318165
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "callbacks": 20,
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          },
+          {
+            "comparison": "B2/B1",
+            "gate": "INCONCLUSIVE",
+            "latency_gate": "INCONCLUSIVE",
+            "ratios": {
+              "p50": 1.0138861012325298,
+              "p95": 1.1873258135815208,
+              "rss": 1.0050811828581008
+            },
+            "ratio_intervals": {
+              "p50": [
+                0.8633143585994997,
+                1.0608596427402937
+              ],
+              "p95": [
+                0.7545302550724913,
+                1.3901801685920496
+              ]
+            },
+            "baseline_seconds": {
+              "p50": 0.7079647725,
+              "p95": 0.9764490659500003
+            },
+            "candidate_seconds": {
+              "p50": 0.717795643,
+              "p95": 1.15936318165
+            },
+            "work_qualified": false,
+            "reasons": [
+              "WORK_COUNTER_SUPPORT_MISSING",
+              "TIMING_UNCERTAINTY"
+            ],
+            "missing_counts": {
+              "callbacks": 20,
+              "commands": 20,
+              "fills": 20
+            },
+            "difference_counts": {}
+          }
+        ]
+      }
+    ],
+    "apf": [
+      {
+        "arm": "B1",
+        "rows": 2048,
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/apf/B1-2048/result.json",
+          "sha256": "fc4410fc455fa6ba225e567d379890be4e8e74dbb732b34a9dc2805a291b8c26"
+        },
+        "result_id": "15000bda40dd753f5b143e825f2e3419056db057bd6306af324f84fbfbd595e9",
+        "timings": {
+          "fresh": {
+            "descriptive_max_ns": 16728156573,
+            "p50_ns": 15309358861,
+            "raw_ns": [
+              16728156573,
+              15289487601,
+              15085743138,
+              15338524433,
+              15309358861
+            ],
+            "repeats": 5
+          },
+          "json_readback": {
+            "descriptive_max_ns": 8058,
+            "p50_ns": 5345,
+            "raw_ns": [
+              3135,
+              8058,
+              5345,
+              5152,
+              6306
+            ],
+            "repeats": 5
+          },
+          "prepared": {
+            "descriptive_max_ns": 687151703,
+            "p50_ns": 328867145,
+            "raw_ns": [
+              328867145,
+              320030120,
+              506993295,
+              687151703,
+              323615653
+            ],
+            "repeats": 5
+          }
+        },
+        "work": {
+          "analysis_cache_hits": 5,
+          "analysis_runs": 1,
+          "cache_evictions": 3,
+          "cache_hits": 0,
+          "financial_replays": 0,
+          "normalizations": 3
+        },
+        "peak_rss_bytes": 455020544,
+        "financial_calls": 0,
+        "status": "MEASURED_DESCRIPTIVE_NOT_20_PAIR_GATE"
+      },
+      {
+        "arm": "B1",
+        "rows": 384,
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/apf/B1-384/result.json",
+          "sha256": "a54907c55896d740cb6943dee6735013533266dbe8bc5cf77250da3ca1eecaaf"
+        },
+        "result_id": "18465413bd52fe995715d195c4fcc2ed62ccf1c33e4bf557a7960a598c78c13a",
+        "timings": {
+          "fresh": {
+            "descriptive_max_ns": 3853173907,
+            "p50_ns": 3389799161,
+            "raw_ns": [
+              3838303610,
+              3389799161,
+              3294543559,
+              3853173907,
+              3356813036
+            ],
+            "repeats": 5
+          },
+          "json_readback": {
+            "descriptive_max_ns": 6867,
+            "p50_ns": 6498,
+            "raw_ns": [
+              3881,
+              6698,
+              6867,
+              5923,
+              6498
+            ],
+            "repeats": 5
+          },
+          "prepared": {
+            "descriptive_max_ns": 81491179,
+            "p50_ns": 74251033,
+            "raw_ns": [
+              65858248,
+              74251033,
+              81491179,
+              79515104,
+              73153801
+            ],
+            "repeats": 5
+          }
+        },
+        "work": {
+          "analysis_cache_hits": 5,
+          "analysis_runs": 1,
+          "cache_evictions": 0,
+          "cache_hits": 0,
+          "financial_replays": 0,
+          "normalizations": 3
+        },
+        "peak_rss_bytes": 267747328,
+        "financial_calls": 0,
+        "status": "MEASURED_DESCRIPTIVE_NOT_20_PAIR_GATE"
+      },
+      {
+        "arm": "B2",
+        "rows": 2048,
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/apf/B2-2048/result.json",
+          "sha256": "1ca5a66601a94fac6bc50ed39ab3dc4f341494d9ca46742c07cf7dd127e7f24e"
+        },
+        "result_id": "15000bda40dd753f5b143e825f2e3419056db057bd6306af324f84fbfbd595e9",
+        "timings": {
+          "fresh": {
+            "descriptive_max_ns": 16132276782,
+            "p50_ns": 14990773227,
+            "raw_ns": [
+              15067600297,
+              14916950638,
+              16132276782,
+              14990773227,
+              14501960795
+            ],
+            "repeats": 5
+          },
+          "json_readback": {
+            "descriptive_max_ns": 6287,
+            "p50_ns": 5610,
+            "raw_ns": [
+              3311,
+              6287,
+              4670,
+              6225,
+              5610
+            ],
+            "repeats": 5
+          },
+          "prepared": {
+            "descriptive_max_ns": 409622661,
+            "p50_ns": 355670454,
+            "raw_ns": [
+              355670454,
+              366048031,
+              355106768,
+              409622661,
+              299967051
+            ],
+            "repeats": 5
+          }
+        },
+        "work": {
+          "analysis_cache_hits": 5,
+          "analysis_runs": 1,
+          "cache_evictions": 3,
+          "cache_hits": 0,
+          "financial_replays": 0,
+          "normalizations": 3
+        },
+        "peak_rss_bytes": 455536640,
+        "financial_calls": 0,
+        "status": "MEASURED_DESCRIPTIVE_NOT_20_PAIR_GATE"
+      },
+      {
+        "arm": "B2",
+        "rows": 384,
+        "result": {
+          "path": ".maturin/q121-16-7/attempt-001/night-n04-010/apf/B2-384/result.json",
+          "sha256": "b11f3f8f8a7a9942985a0f6bfda2bc6f85a51f63fceb4bdb2d685e64122010be"
+        },
+        "result_id": "18465413bd52fe995715d195c4fcc2ed62ccf1c33e4bf557a7960a598c78c13a",
+        "timings": {
+          "fresh": {
+            "descriptive_max_ns": 3717813578,
+            "p50_ns": 3398659495,
+            "raw_ns": [
+              3489505741,
+              3398659495,
+              3240634977,
+              3386764872,
+              3717813578
+            ],
+            "repeats": 5
+          },
+          "json_readback": {
+            "descriptive_max_ns": 5939,
+            "p50_ns": 5802,
+            "raw_ns": [
+              3095,
+              5802,
+              5924,
+              5649,
+              5939
+            ],
+            "repeats": 5
+          },
+          "prepared": {
+            "descriptive_max_ns": 73220978,
+            "p50_ns": 63254396,
+            "raw_ns": [
+              73220978,
+              63254396,
+              60728197,
+              64774263,
+              59007141
+            ],
+            "repeats": 5
+          }
+        },
+        "work": {
+          "analysis_cache_hits": 5,
+          "analysis_runs": 1,
+          "cache_evictions": 0,
+          "cache_hits": 0,
+          "financial_replays": 0,
+          "normalizations": 3
+        },
+        "peak_rss_bytes": 269791232,
+        "financial_calls": 0,
+        "status": "MEASURED_DESCRIPTIVE_NOT_20_PAIR_GATE"
+      }
+    ],
+    "command_receipts": [
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-01/commands/collection-launch/receipt.json",
+        "sha256": "acbe1c6ac9280b2fef18ca39542c2a055efcb97e37b50be55aab0d62bc7b3236",
+        "status": "FAIL_RETAINED",
+        "seconds": 5,
+        "peak_owned_rss": null,
+        "error": "SyntaxError: '(' was never closed; night167.py line29 fixed-control tuple comprehension"
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/apf-benchmark-B1-2048/receipt.json",
+        "sha256": "1be84f1ca87a47bb0843a3609495f3697ad96774d8d181b0f413c2b6ef71ac33",
+        "status": "PASS",
+        "seconds": 106.79565237497445,
+        "peak_owned_rss": 483016704,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/apf-benchmark-B1-384/receipt.json",
+        "sha256": "e6210125fef063c35e9f67b6582f4695b17c1a15122d84b6d23711b77d5e4266",
+        "status": "PASS",
+        "seconds": 31.496132493950427,
+        "peak_owned_rss": 302137344,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/apf-benchmark-B2-2048/receipt.json",
+        "sha256": "a66f8f2ae28a4bb41b8ec306b5918fc6fc9e497b2d62bb80f944bf7abcdd4d46",
+        "status": "PASS",
+        "seconds": 101.58069935301319,
+        "peak_owned_rss": 496709632,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/apf-benchmark-B2-384/receipt.json",
+        "sha256": "ce8212241d8ce615f25d42e2f784c0a9c39cde7b410e0023b512a7f6e13fd589",
+        "status": "PASS",
+        "seconds": 30.929372571990825,
+        "peak_owned_rss": 302518272,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-bounded-package/receipt.json",
+        "sha256": "152e1f6c979dc54b773798bae709d77c3dd01ee8ea6272bb9ed4832b810238e4",
+        "status": "PASS",
+        "seconds": 206.85637073998805,
+        "peak_owned_rss": 676884480,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-generic-high-churn/receipt.json",
+        "sha256": "33d91ac54fd6ccb5c937aef69364b78c90dc09606d8203f5975a284ca8b7f493",
+        "status": "PASS",
+        "seconds": 1716.1809195820242,
+        "peak_owned_rss": 1009348608,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-intrabar/receipt.json",
+        "sha256": "a0a68bed00c1a224954c5aa3836e214ef9a4598d67e90902e74d6bb691c7e379",
+        "status": "PASS",
+        "seconds": 207.20013449690305,
+        "peak_owned_rss": 885702656,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-numeric-every-bar/receipt.json",
+        "sha256": "d20dafdd3604050fa99bc01a1c00247ef89310d9ebad998cdea89ef4d3f7a977",
+        "status": "PASS",
+        "seconds": 196.67336635501124,
+        "peak_owned_rss": 896843776,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-numeric-high-churn/receipt.json",
+        "sha256": "a355718ba9a6fc6977ccd6104a88618c33c82728ee9da9b473d802313fe792c5",
+        "status": "PASS",
+        "seconds": 199.30683452100493,
+        "peak_owned_rss": 911376384,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-options/receipt.json",
+        "sha256": "c23d65c9aebc95881e385fb7ea84db3002baf3f8731064522348589606a14bdb",
+        "status": "PASS",
+        "seconds": 276.8695292660268,
+        "peak_owned_rss": 666062848,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-pct-transition/receipt.json",
+        "sha256": "27205024fece200ecf52b9edc186627472362580c8c6ddea3453cb92eca8814f",
+        "status": "PASS",
+        "seconds": 207.00568348600063,
+        "peak_owned_rss": 858058752,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-plot-report/receipt.json",
+        "sha256": "d8c8eb46bdfa75622ec1f7b69ad3e8f6c721acf65e5f8a867299e4c1f5cf3a38",
+        "status": "PASS",
+        "seconds": 242.0467584299622,
+        "peak_owned_rss": 916176896,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-shared-portfolio/receipt.json",
+        "sha256": "de4757c7d4863992981b28b45e2a72664e5351824dd960dc88dfd9333a35abb1",
+        "status": "PASS",
+        "seconds": 209.59868003602605,
+        "peak_owned_rss": 715079680,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-static-commands/receipt.json",
+        "sha256": "a32f44789089e6943b2e232933c4930572bb58c7aca882b73f019d506e59b4fb",
+        "status": "PASS",
+        "seconds": 198.38099391502328,
+        "peak_owned_rss": 893685760,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-target-units/receipt.json",
+        "sha256": "f122395eb743474a555c558e11ad58a666d1ccfe4bc48e0facc480eec8c3bd0b",
+        "status": "PASS",
+        "seconds": 200.35603547096252,
+        "peak_owned_rss": 752148480,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-wfo-mode1/receipt.json",
+        "sha256": "fa913711521391f8eee01e064d62b26b103b8d3079c3416f99b2d3e4b2514e3b",
+        "status": "PASS",
+        "seconds": 232.38886214001104,
+        "peak_owned_rss": 890576896,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-wfo-mode2/receipt.json",
+        "sha256": "b8ad51ae7b8dcaf19fed5b684b589ec6965f15f832c6b1e0e0511de799e296ef",
+        "status": "PASS",
+        "seconds": 237.40849985100795,
+        "peak_owned_rss": 930959360,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-wfo-mode3/receipt.json",
+        "sha256": "0fbe4c18fe0df1b81f5762f394425d47267986745e59ed673e6e7d44a5e7c0ce",
+        "status": "PASS",
+        "seconds": 258.2228795409901,
+        "peak_owned_rss": 1057284096,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-wfo-mode4/receipt.json",
+        "sha256": "27d798db5849bb10e760f9d37551a8b3bb96749e816c7773cb2999a362a2f00c",
+        "status": "PASS",
+        "seconds": 309.3832210120745,
+        "peak_owned_rss": 1057693696,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/benchmark-wfo-mode5/receipt.json",
+        "sha256": "7f51fe8b1034e9ff58149d2feaef3ef2ddef381c3722019ae7f22b2a83a3d781",
+        "status": "PASS",
+        "seconds": 257.7864922650624,
+        "peak_owned_rss": 1058271232,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/continue-generic-callback/receipt.json",
+        "sha256": "d7bd8e95ced23f13f9c4e3fdf257b1d0b71adce607d873d365274508fbe17743",
+        "status": "PASS",
+        "seconds": 127.74733430997003,
+        "peak_owned_rss": 346689536,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/measurement-architecture/receipt.json",
+        "sha256": "460af163fb7abfd894c8d5de7f911d349d8b98b112eecfc2c297f863abf6dee7",
+        "status": "PASS",
+        "seconds": 2.9434845680370927,
+        "peak_owned_rss": 26902528,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/measurement-preflight/receipt.json",
+        "sha256": "c191cb39b526027604d244afc5cf062eea95a855d9c57831bb09aa30b44ec9a7",
+        "status": "PASS",
+        "seconds": 9.726877495995723,
+        "peak_owned_rss": 278904832,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-010/commands/refresh-arms/receipt.json",
+        "sha256": "c8461bbaa68957e661b81f66ac41d2a1c005ed21a212f8a4b773737a612b8021",
+        "status": "PASS",
+        "seconds": 2.519936510012485,
+        "peak_owned_rss": 27185152,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/architecture/receipt.json",
+        "sha256": "1659c74d500af90c8859e56a2b5c5114cf5e2b0d0ed3877b3c91e21970f51594",
+        "status": "PASS",
+        "seconds": 0.6487545340787619,
+        "peak_owned_rss": 37781504,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/collect/receipt.json",
+        "sha256": "22a7a7b9ae436080732684b16850ab3c5a7ca56f9c1b323f14775d24e9e4f695",
+        "status": "PASS",
+        "seconds": 5.08902516704984,
+        "peak_owned_rss": 259649536,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/control-carry-forward-0/receipt.json",
+        "sha256": "4083fb05f6131821dc1c07871d18e5ce32c016889243dacb8e2bae95d354a22c",
+        "status": "PASS",
+        "seconds": 7.262431776965968,
+        "peak_owned_rss": 346136576,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/control-carry-forward-27/receipt.json",
+        "sha256": "cc8a09b48fabd2e2572a156df120d1f716e95165f3884147c0ebc83f5ffbb103",
+        "status": "PASS",
+        "seconds": 7.613464390975423,
+        "peak_owned_rss": 350502912,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/control-carry-is-0/receipt.json",
+        "sha256": "0b860fc712ba8d5aa3d22f1eeced125fd1b8a0591dd65c81912f5b838614193d",
+        "status": "PASS",
+        "seconds": 34.76745371997822,
+        "peak_owned_rss": 824987648,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/control-carry-is-13/receipt.json",
+        "sha256": "48e93e461e528cf6633b5f0c0b9eb61692852927074502e823a912fc2e46d158",
+        "status": "PASS",
+        "seconds": 45.07796612207312,
+        "peak_owned_rss": 827916288,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/control-carry-is-27/receipt.json",
+        "sha256": "3bb01e66808bba93d53ab18eddd062fa18d0690c5137e16e2edee9d6cdc1e5b4",
+        "status": "PASS",
+        "seconds": 34.73233234102372,
+        "peak_owned_rss": 858419200,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/control-ta-forward-0/receipt.json",
+        "sha256": "2736483def64c5950751444d4c53073505d6f3b14d46b8ab90a615c051465bef",
+        "status": "PASS",
+        "seconds": 6.365873715025373,
+        "peak_owned_rss": 298037248,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/control-ta-forward-27/receipt.json",
+        "sha256": "99f58f909a430d4a384377ae1a75692aee3a4d7eceb97c137c5ddadece3283bf",
+        "status": "PASS",
+        "seconds": 6.121420260984451,
+        "peak_owned_rss": 298278912,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/control-ta-is-0/receipt.json",
+        "sha256": "d16a638267f791ec7673755c0de35a4a7af8736ace65851a6e4148c98d2dd7a4",
+        "status": "PASS",
+        "seconds": 7.455522580887191,
+        "peak_owned_rss": 356675584,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/control-ta-is-13/receipt.json",
+        "sha256": "f0a0ab302c6acdc56c7e708ac7253ed95601163e13f8fe3fe1a37aa56e67b6aa",
+        "status": "PASS",
+        "seconds": 8.138626232976094,
+        "peak_owned_rss": 360230912,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/control-ta-is-27/receipt.json",
+        "sha256": "fe4303e0a6751fd49a790ef355edcdb3d09973b25f4160b5a444a0da40d18bc9",
+        "status": "PASS",
+        "seconds": 7.504971108050086,
+        "peak_owned_rss": 357068800,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/identity/receipt.json",
+        "sha256": "0ea1cef7a974336fe6510b70c20b1ad964fb7ab80df23e5f75822915cf6eaef3",
+        "status": "PASS",
+        "seconds": 2.0482774690026417,
+        "peak_owned_rss": 198131712,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/perfcollect/receipt.json",
+        "sha256": "4a912702a6de15fa9b8c3d75df32449922e80021821744136569d365382a4a23",
+        "status": "PASS",
+        "seconds": 5.41863835894037,
+        "peak_owned_rss": 264245248,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/perftests/receipt.json",
+        "sha256": "fe7f1ad63915594cbecdcc5f30904601b9ef4f9ccd0ed4b75f7c3d2c2e227009",
+        "status": "FAIL_RETAINED",
+        "seconds": 6.750908906105906,
+        "peak_owned_rss": 274804736,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/pure/receipt.json",
+        "sha256": "32db562d943f9b0b3f05cfb512854d359db9d8626d48d78061878b1d6d69479c",
+        "status": "PASS",
+        "seconds": 6.7675791449146345,
+        "peak_owned_rss": 283525120,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-02/commands/stage/receipt.json",
+        "sha256": "3bb65fabfd7670791149d1027be78e530d17cdeacf8f15efaa71355e860d9934",
+        "status": "PASS",
+        "seconds": 1.1956173819489777,
+        "peak_owned_rss": 54394880,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/benchmark-wrapper-entry/receipt.json",
+        "sha256": "ecf182e7f726354cd99eec7853268df73d4ffcad67315338c93fc5ff0c80ecf9",
+        "status": "FAIL_RETAINED",
+        "seconds": 5,
+        "peak_owned_rss": null,
+        "error": "ValueError: NIGHT_REGISTERED_COMMAND_REQUIRED"
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/control-carry-is-0-opt1/receipt.json",
+        "sha256": "e679c5ec4ccd687e3548c0eba56c1faf614f245ab275d2bab35f698de1f283f7",
+        "status": "PASS",
+        "seconds": 40.72034107602667,
+        "peak_owned_rss": 853970944,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/forecast/receipt.json",
+        "sha256": "79a11b7854e45b8874fbb92741ca288d1cc09976b1dc28f16792577e159d51d7",
+        "status": "PASS",
+        "seconds": 0.5440963109722361,
+        "peak_owned_rss": 22413312,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/hash-benchmark/receipt.json",
+        "sha256": "5148dfb77cc2e2a3208ef244a9ebf77de18c106720f40eaca568bd4ab5ca1aa4",
+        "status": "PASS",
+        "seconds": 14.029842640971765,
+        "peak_owned_rss": 305283072,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/identity/receipt.json",
+        "sha256": "951bf392e4adad1e292a3edef158c13c8972b917cbb6a12d84382342c73575a6",
+        "status": "PASS",
+        "seconds": 2.2982895500026643,
+        "peak_owned_rss": 200249344,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/measurement-architecture/receipt.json",
+        "sha256": "6f6976739fe74e41c0b3e292e241b5bd4fc1b3e4d08cf3c9ee162884bd8305cf",
+        "status": "PASS",
+        "seconds": 0.5505478429840878,
+        "peak_owned_rss": 23072768,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/measurement-preflight/receipt.json",
+        "sha256": "120db22840a17fbf51ea1bf60f1abec6c9c9985d6920108a3e0f8f17067beda2",
+        "status": "PASS",
+        "seconds": 0.8756388630717993,
+        "peak_owned_rss": 52301824,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/perfarchitecture/receipt.json",
+        "sha256": "c5101b5d4a752e10bd5d3afbba4565fba58fbedf27ea99f824b16c7e89a372db",
+        "status": "PASS",
+        "seconds": 0.5552199049852788,
+        "peak_owned_rss": 23482368,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/perfcollect/receipt.json",
+        "sha256": "49468db579c3da881fc175e2570d968203b194afbabcdb27ead11365bb3f2481",
+        "status": "PASS",
+        "seconds": 5.1194308859994635,
+        "peak_owned_rss": 264847360,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/perftests/receipt.json",
+        "sha256": "d544a6ecc40d57c079cd23b07f889749c747e3540a9ccb8563d68cf3ea623db7",
+        "status": "PASS",
+        "seconds": 6.5317628510529175,
+        "peak_owned_rss": 294551552,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/refresh-arms/receipt.json",
+        "sha256": "f5a7b9afa28cd9774e6482992f4203afa8e179242cb4d2a359c9aac34a10657a",
+        "status": "PASS",
+        "seconds": 0.8854016460245475,
+        "peak_owned_rss": 23121920,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/commands/study-ta/receipt.json",
+        "sha256": "c354ea2bead9aa727544abe47cf0fac27ea2a3927e76084eead4043d6e46a859",
+        "status": "PASS",
+        "seconds": 456.6902961099986,
+        "peak_owned_rss": 1517215744,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-04/commands/benchmark-generic-callback/receipt.json",
+        "sha256": "936bda4b70564615f7431ac1d2d636c03b2574c7e7f55d1cd071b667e9cd87a8",
+        "status": "FAIL_RETAINED",
+        "seconds": 1.596789269009605,
+        "peak_owned_rss": 83087360,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-04/commands/measurement-architecture/receipt.json",
+        "sha256": "5cde9269ec6eca5c061764a9b5ea82827a39cfeadc16f67fef78a6abf51baf07",
+        "status": "PASS",
+        "seconds": 0.5357916250359267,
+        "peak_owned_rss": 24260608,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-04/commands/measurement-preflight/receipt.json",
+        "sha256": "7da517bcd348743c83bbf28f80701857bc91d5bfc99e68db7eb0e67d8131ca35",
+        "status": "PASS",
+        "seconds": 4.352619859040715,
+        "peak_owned_rss": 261648384,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-04/commands/refresh-arms/receipt.json",
+        "sha256": "d08bc5895b35080cfd00fec286c02981a5408db49577cd9ce4fe51d29f6b8f04",
+        "status": "PASS",
+        "seconds": 0.9011365609476343,
+        "peak_owned_rss": 46080000,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-05/commands/benchmark-generic-callback/receipt.json",
+        "sha256": "3037453bbdb62eaeccf9a37d7f4e7eeb2f45e24702e532b5fa9056dcef09f26f",
+        "status": "FAIL_RETAINED",
+        "seconds": 2.7097140330588445,
+        "peak_owned_rss": 87203840,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-05/commands/measurement-architecture/receipt.json",
+        "sha256": "0862bf192a7c2c5af2c81a74a20c07b3c8d9e3e001ede888818458d14f6e7272",
+        "status": "PASS",
+        "seconds": 0.6219679799396545,
+        "peak_owned_rss": 24334336,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-05/commands/measurement-preflight/receipt.json",
+        "sha256": "72ffa22f3d8b08370b8582aadb1f23a4b4c5f6aad820885d9cd046e189f6e2d8",
+        "status": "PASS",
+        "seconds": 7.0981243790593,
+        "peak_owned_rss": 265883648,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-05/commands/refresh-arms/receipt.json",
+        "sha256": "b7550611f71570891f64bf53c42bf7c09e77c6b4dcb56110565f9e5a77323161",
+        "status": "PASS",
+        "seconds": 0.7516052599530667,
+        "peak_owned_rss": 24018944,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-06/commands/measurement-architecture/receipt.json",
+        "sha256": "615763bfbea7ea282f182e20638a28f3eef3738a72f68ae631b89b3a9c091ed4",
+        "status": "PASS",
+        "seconds": 0.9877676729811355,
+        "peak_owned_rss": 24690688,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-06/commands/measurement-preflight/receipt.json",
+        "sha256": "581ad2958210ff56274a3fc2843f4ae387e9656d752968e302a5c9993e6b7eef",
+        "status": "PASS",
+        "seconds": 7.831444281968288,
+        "peak_owned_rss": 267862016,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-06/commands/refresh-arms/receipt.json",
+        "sha256": "009092752868782a0c63853345fa5c63ec0496e628c478db26319861290ef6d3",
+        "status": "PASS",
+        "seconds": 0.972543495008722,
+        "peak_owned_rss": 26316800,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-06/commands/startup-preflight/receipt.json",
+        "sha256": "1ff124fc83938090c238bbb88053d2f644483e4bf268188439873f0ef3452055",
+        "status": "FAIL_RETAINED",
+        "seconds": 237.29677757399622,
+        "peak_owned_rss": 258945024,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-07/commands/measurement-architecture/receipt.json",
+        "sha256": "036f806de85c562262af3177975806fc9f23fba2dc5ddad36db7e922f45c6b2e",
+        "status": "PASS",
+        "seconds": 1.401805789093487,
+        "peak_owned_rss": 26521600,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-07/commands/measurement-preflight/receipt.json",
+        "sha256": "f4dcc59e60e56796248b9d5fbbe94a2075c92e17a40ce3ec6ca2800ffcb2e74a",
+        "status": "PASS",
+        "seconds": 9.707838917034678,
+        "peak_owned_rss": 271351808,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-07/commands/refresh-arms/receipt.json",
+        "sha256": "e7b83f3ee53def293f0f40e6df4a754076353797c70c99d072425394fd570ce6",
+        "status": "PASS",
+        "seconds": 1.3331638899398968,
+        "peak_owned_rss": 26370048,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-07/commands/startup-preflight/receipt.json",
+        "sha256": "21601ba406f99dd9770b5c549f406e09cbdf38f0b39b732dc5b2a01cc285eb9c",
+        "status": "FAIL_RETAINED",
+        "seconds": 1.4652919120853767,
+        "peak_owned_rss": 26558464,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-08/commands/benchmark-generic-callback/receipt.json",
+        "sha256": "f76d4bcb3f781b2fd4d209d905a62d6ef356d1ab7285d1e79172479ce71ed789",
+        "status": "FAIL_RETAINED",
+        "seconds": 901.6067368180957,
+        "peak_owned_rss": 868528128,
+        "error": "RuntimeError('NIGHT_STAGE_TIME_RSS_GUARD')"
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-08/commands/measurement-architecture/receipt.json",
+        "sha256": "495d1edfdf302e83c2d993aff01d96cc23a93a087b528112100a0969320fa196",
+        "status": "PASS",
+        "seconds": 1.9193877449724823,
+        "peak_owned_rss": 26935296,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-08/commands/measurement-preflight/receipt.json",
+        "sha256": "9ae0177eb6e9b2cec47bbf4e5e20c0fe4884533ccbb4d62845f497fa04e6ffa8",
+        "status": "PASS",
+        "seconds": 9.371761056943797,
+        "peak_owned_rss": 274305024,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-08/commands/refresh-arms/receipt.json",
+        "sha256": "7345b268853c42d628804fea7e5c8f5b9a53bd7284dc260c49503b4ccb39f250",
+        "status": "PASS",
+        "seconds": 1.9028178630396724,
+        "peak_owned_rss": 27385856,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-08/commands/startup-preflight/receipt.json",
+        "sha256": "03ce3783b83a50bf0f3a79910950f6eafe28fafc2816e396b79fc56210146cb6",
+        "status": "PASS",
+        "seconds": 19.552046756027266,
+        "peak_owned_rss": 279359488,
+        "error": null
+      },
+      {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-09/commands/measurement-preflight/receipt.json",
+        "sha256": "744e02c4791a4839ab0f17c517ba8b128a88b0f0b93ed081058b176ed514ca27",
+        "status": "FAIL_RETAINED",
+        "seconds": 6.101046332041733,
+        "peak_owned_rss": 277159936,
+        "error": null
+      }
+    ],
+    "guarded_seconds_subtotal": 7521.182660748367,
+    "failed_command_receipts": 9,
+    "max_measured_owned_rss_bytes": 1517215744,
+    "observed_post_command_minimum": {
+      "free_bytes": 11473432576,
+      "ram_available": 5737721856
+    },
+    "cleanup": {
+      "path": ".maturin/q121-16-7/attempt-001/night-n04-cleanup-final.json",
+      "sha256": "a3706fbf3b2e3369ee3374f8c50cb3be9fc7e71f75f31a2f89814c06fb8fd712",
+      "busy": [],
+      "host_pids_checked": 171,
+      "observed_free_delta_bytes": 113311744,
+      "preserved": "source/data/artifacts/all_PASS_FAIL_logs_packets_receipts",
+      "protected_files": 7621,
+      "removed_allocated_bytes": 115286016,
+      "removed_paths": [
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/scratch/night-n04-07",
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/scratch/night-n04-08",
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/scratch/night-n04-02",
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/scratch/night-n04-05",
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/scratch/night-n04-09",
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/scratch/night-n04-06",
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/scratch/night-n04-010",
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/scratch/night-n04-03",
+        "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/scratch/night-n04-04"
+      ],
+      "retained_bytes": 137674752,
+      "round": "final",
+      "scratch_remaining_bytes": 0,
+      "seconds": 13.201896111946553,
+      "stage": 4,
+      "status": "PASS_CLEANUP_NOT_QUALIFICATION"
+    },
+    "conservative_metadata_reporting_allowance_seconds": 180,
+    "command_cleanup_metadata_upper_seconds": 7714.384556860314,
+    "performance_scope": "20 warm pairs/comparison; 3 warmups and 5 fresh-process cold samples/arm; per-cell CI only, no family or economic-superiority inference",
+    "operational_exception": {
+      "original_generic_time_guard": "FAIL_RETAINED",
+      "warm_calls_reused": 69,
+      "complete_cold_calls_reused": 7,
+      "new_cold_calls": 8,
+      "allowed_unknown_cold_replacements": 1,
+      "used_unknown_cold_replacements": 1,
+      "no_completed_warm_or_cold_rerun": true,
+      "cold_comparison": "DESCRIPTIVE_SPLIT_PROCESS_EPOCHS"
+    },
+    "study": {
+      "result": {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/study-ta/result.json",
+        "sha256": "f1ea28fbfa3a8fb004046e364353bb7b80b841a0f60937e0b2462184c8562688"
+      },
+      "decision_report": {
+        "path": ".maturin/q121-16-7/attempt-001/night-n04-03/study-ta/decision-report.json",
+        "sha256": "8667919c94dab23faa8fa37d15153aea609187dee5c3a933d648b9fd90e97efe"
+      },
+      "folds": 28,
+      "trials_per_fold": 128,
+      "attempts": 3584,
+      "complete": 1959,
+      "pruned": 1625,
+      "actual_mature_fit_origins": 15,
+      "mature_calendar_days": 425,
+      "uncertainty": "NOT_ESTIMATED",
+      "economic_superiority": "NOT_CLAIMED",
+      "details": "N04_STUDY_AND_TIMING_CHECKPOINT.md"
+    }
+  },
+  "n05_handoff": {
+    "path": "docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_RESULT.json",
+    "sha256": "7df0ec558d74fdf7fc116608102a5e7631a02ed7ccb8e8442de887f70ba88eae"
+  },
+  "new_report_forecast_bytes": 131072,
+  "global_deadline_resets": false,
+  "obligations": [
+    {
+      "id": "N01-A",
+      "status": "PASS_SCOPED_SOURCE_BINDING",
+      "evidence": "docs/upgrades/q121-16/N01_SOURCE_COLD_REPORT.md",
+      "detail": "198 reviewed Rust identities, getter/request/layout/wheel binding; not native execution"
+    },
+    {
+      "id": "N01-B",
+      "status": "PASS_SOURCE_CERTIFICATES",
+      "evidence": "docs/upgrades/q121-16/N01_SOURCE_COLD_REPORT.md",
+      "detail": "Seven unchanged bounded output domains; measured native proof belongs to N02"
+    },
+    {
+      "id": "N01-C",
+      "status": "PASS_SCOPED_COLD_PREREQUISITES",
+      "evidence": "docs/upgrades/q121-16/N01_SOURCE_COLD_REPORT.md",
+      "detail": "Six non-D04 positive prerequisites plus historical D04; corruption controls retained"
+    },
+    {
+      "id": "N01-D",
+      "status": "PASS_SCOPED_DURABLE_ADMISSION",
+      "evidence": "docs/upgrades/q121-16/N01_SOURCE_COLD_REPORT.md",
+      "detail": "33 qualified current nodes over three retained lanes; historical311 separate"
+    },
+    {
+      "id": "N01-E",
+      "status": "PASS_ARCHITECTURE_CUSTODY_CLEANUP",
+      "evidence": "docs/upgrades/q121-16/N01_SOURCE_COLD_REPORT.md",
+      "detail": "Host-verified cleanup, 1003520B retained, zero scratch; every FAIL preserved"
+    },
+    {
+      "id": "N02-A",
+      "status": "PASS_EXACT_WHEEL_ZERO_ACCOUNT_HANDSHAKE",
+      "evidence": "docs/upgrades/q121-16/N02_NATIVE_REPORT.md",
+      "detail": "Core1.2.1/native0.4.4/API0.4/ABI0.5; exact wheel, not arbitrary same-version artifact"
+    },
+    {
+      "id": "N02-B",
+      "status": "PASS_SEVEN_TERMINAL_ATTEMPTS",
+      "evidence": "docs/upgrades/q121-16/N02_NATIVE_REPORT.md",
+      "detail": "Seven cases,18fills, no replacement/retry; partial terminal states preserved"
+    },
+    {
+      "id": "N02-C",
+      "status": "PASS_SEVEN_INDEPENDENT_COLD_VERDICTS",
+      "evidence": "docs/upgrades/q121-16/N02_NATIVE_REPORT.md",
+      "detail": "Actual cash/postings/reserves/ownership/depletion/residual clocks, not requested quantities"
+    },
+    {
+      "id": "N02-D",
+      "status": "SCOPED_DISPOSITION_WITH_EXACT_TUPLES_HELD",
+      "evidence": "docs/upgrades/q121-16/N02_NATIVE_REPORT.md",
+      "detail": "D01N is a variant; G01-G03 exact ingress, observed/calibration coverage remain held"
+    },
+    {
+      "id": "N02-E",
+      "status": "PASS_BOUNDED_LOCAL_HANDOFF_CLEANUP",
+      "evidence": "docs/upgrades/q121-16/N02_NATIVE_REPORT.md",
+      "detail": "954368B retained, zero scratch; continuation does not imply whole-guide PASS"
+    },
+    {
+      "id": "N03-A",
+      "status": "PASS_SCOPED_ACTUAL_RETURN_TRANSPORT",
+      "evidence": "docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md",
+      "detail": "Two native-anchor account chunks/four annual panels via frame/folder/resolver/CLI; full meta schedules not decoded"
+    },
+    {
+      "id": "N03-B",
+      "status": "PASS_SCOPED_NO_FLOW_RETURN_ORACLES",
+      "evidence": "docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md",
+      "detail": "365days/panel, net costs not charged twice; trade/action attribution unavailable"
+    },
+    {
+      "id": "N03-C",
+      "status": "HOLD_COORDINATOR_AND_NUMERAIRE",
+      "evidence": "docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md",
+      "detail": "Zero joint replay attempts; cannot sum sleeve curves or invent USD/USDT conversion"
+    },
+    {
+      "id": "N03-D",
+      "status": "NOT_EVALUATED_EXECUTED_CONTRASTS",
+      "evidence": "docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md",
+      "detail": "Nine-coordinate inference and train-fit allocator on actual shared replay not certified"
+    },
+    {
+      "id": "N03-E",
+      "status": "PASS_SCOPED_APF_VISUALS_OTHER_PRESETS_NOT_EVALUATED",
+      "evidence": "docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md",
+      "detail": "Eight requests/12newFigures/32exports; no new finance or fabricated unavailable panels"
+    },
+    {
+      "id": "N04-A",
+      "status": "MEASURED_ALL_17_CELLS_SIX_PASS_28_INCONCLUSIVE",
+      "evidence": "docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md",
+      "detail": "All 17 complete; 1428 successful public calls plus one retained unknown interrupted attempt. Measurement completion is not a universal performance PASS."
+    },
+    {
+      "id": "N04-B",
+      "status": "PASS_ELEVEN_FIXED_CONTROLS_WITH_NAMED_HOLDS",
+      "evidence": "docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md",
+      "detail": "Eleven controls and conservative forecast complete; twelfth full P-EXEC request remains not registered or executed."
+    },
+    {
+      "id": "N04-C",
+      "status": "PASS_ONE_EXACT_ENCODER_OPTIMIZATION",
+      "evidence": "docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md",
+      "detail": "One bounded request-identity optimization with stream/digest/account parity; kernel timing is not whole-study speedup."
+    },
+    {
+      "id": "N04-D",
+      "status": "PARTIAL_TA_COMPLETE_CARRY_HELD_PEXEC_NOT_RUN",
+      "evidence": "docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md",
+      "detail": "P-TA28x128 complete with15mature fits/425days; fresh carry forecast exceeds stage wall; no historical substitution."
+    },
+    {
+      "id": "N04-E",
+      "status": "PARTIAL_PERFORMANCE_QUALIFICATION_CLEANUP_PASS",
+      "evidence": "docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md",
+      "detail": "All timing/APF cells and host cleanup done; missing work counters, noisy intervals and Mode1 legacy latency regression remain."
+    },
+    {
+      "id": "N05-A",
+      "status": "PASS_SCOPED_OFFLINE_SOURCE_TOOLING",
+      "evidence": "docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md",
+      "detail": "Offline exact origins/RECORD and final source gates qualified; failed preparation receipts retained."
+    },
+    {
+      "id": "N05-B",
+      "status": "PASS_ONE_CORE_PRODUCER_AND_SDIST_REBUILD",
+      "evidence": "docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md",
+      "detail": "One core producer sequence; wheel and sdist-built wheel byte-identical; exact native retained unchanged."
+    },
+    {
+      "id": "N05-C",
+      "status": "PASS_SIX_INSTALLED_LOCAL_CONTROLS",
+      "evidence": "docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md",
+      "detail": "Wheel and sdist three account controls each plus APF return transport; no optimizer. Broader installed paths not certified."
+    },
+    {
+      "id": "N05-D",
+      "status": "PASS_BOUNDED_FINAL_SOURCE_ARTIFACT_REGRESSION",
+      "evidence": "docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md",
+      "detail": "Final326 source nodes/architecture, exact origins/artifacts/consumer accounting within registered local scope."
+    },
+    {
+      "id": "N05-E",
+      "status": "PARTIAL_HANDOFF_WITH_EXPLICIT_COVERAGE_HOLDS",
+      "evidence": "docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md",
+      "detail": "Current obligations reconciled;96WP/310IDs historical roster is not310 fresh PASSs. Mandatory holds remain."
+    },
+    {
+      "id": "N05-F",
+      "status": "PASS_HOST_VERIFIED_FINAL_CLEANUP",
+      "evidence": "docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md",
+      "detail": "174hostPIDs/5218protectedfiles/zero busy; targets removed, evidence/artifacts preserved."
+    }
+  ],
+  "remaining_holds": [
+    {
+      "id": "N02_EXACT_TUPLES",
+      "status": "HOLD",
+      "detail": "G01-G03 exact ingress tuples; D01N is a labeled variant, not exact certification."
+    },
+    {
+      "id": "OBSERVED_CALIBRATION",
+      "status": "HOLD",
+      "detail": "No exchange queue, latency, all-venue cost/calibration or unsupported lifecycle claim from bounded observed or modeled controls."
+    },
+    {
+      "id": "N03_JOINT_REPLAY",
+      "status": "HOLD_COORDINATOR_AND_NUMERAIRE",
+      "detail": "Missing existing-compatible ownership coordinator and explicit USD/USDT numeraire witness; zero P0/Pcash/Pnew/replacement joint replays, no nine-coordinate inference."
+    },
+    {
+      "id": "N04_PERFORMANCE",
+      "status": "PARTIAL",
+      "detail": "Six PASS and 28 INCONCLUSIVE comparisons; missing work counters and timing uncertainty. Mode1 B2/B0 latency alone REGRESSION, overall INCONCLUSIVE, not a PASS."
+    },
+    {
+      "id": "N04_CARRY_STUDY",
+      "status": "NOT_ADMITTED",
+      "detail": "Fresh full 28x128 carry forecast 37313.792709 seconds exceeds available N04 wall; historical study not substituted."
+    },
+    {
+      "id": "N04_PEXEC",
+      "status": "NOT_REGISTERED_NOT_RUN",
+      "detail": "Twelfth complete-policy fixed control has no sealed request; not implicitly executed."
+    },
+    {
+      "id": "N04_BROAD_PERFORMANCE",
+      "status": "NOT_CERTIFIED",
+      "detail": "No independent full-study meta-off/on cost claim, universal speedup or blanket memory-soak qualification."
+    },
+    {
+      "id": "N05_INSTALLED_SCOPE",
+      "status": "NOT_EVALUATED_HERE",
+      "detail": "Installed CLI/exports, installed Mode5 optimizer and all family observed profiles are outside the six registered account controls."
+    },
+    {
+      "id": "REMOTE_RELEASE",
+      "status": "NOT_AUTHORIZED_NOT_RUN",
+      "detail": "No manylinux portability or CPython3.11/3.13/remote/PyPI/public availability certification from local cp312 proof."
+    }
+  ],
+  "metadata_aggregation_note": "First read-only aggregation exceeded stdout display bound; compact metadata reread used. No source mutation, account, benchmark or artifact execution was repeated."
+}

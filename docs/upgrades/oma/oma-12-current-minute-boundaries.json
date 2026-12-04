@@ -1,0 +1,634 @@
+{
+  "additional_work_packages": [
+    "OMA-12/W6"
+  ],
+  "budget": {
+    "limits": {
+      "free_inodes": 10000,
+      "reserve_bytes": 5368709120,
+      "retained_bytes": 25165824,
+      "rss_bytes": 2147483648,
+      "scratch_bytes": 536870912,
+      "subprocess_seconds": 100,
+      "wall_seconds": 420,
+      "workers": 1
+    },
+    "observed": {
+      "maximum_rss_bytes": 363831296,
+      "minimum_free_bytes": 10889773056,
+      "minimum_free_inodes": 5560782,
+      "peak_sampled_scratch_bytes": 115134464,
+      "wall_seconds": 83.97
+    }
+  },
+  "candidate": {
+    "approved_inputs": {
+      "oma_11": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+      "q121_112": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "q121_122": "fd80034017df2cdc9c6a6cc721689429118810aa",
+      "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+    },
+    "artifacts": {
+      "core_sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "cb67a1373a4d11c2d3cf5248c7f5daafce7d3cc83a61851cebde5e4c9132c444"
+      },
+      "cores": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+        },
+        "sdist": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+        }
+      },
+      "native": {
+        "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+        "sha256": "13e66ae8d5d7268649aacb2e6e12671c16eb54e74494b67c44130fecd2f27829",
+        "wheel": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/retained/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+      }
+    },
+    "commit": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1"
+  },
+  "cleanup": {
+    "free_bytes_delta": 115138560,
+    "free_inodes_delta": 2069,
+    "host_processes": 177,
+    "prior_receipts_rehashed": 82,
+    "protected_hashes": 191,
+    "receipt": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/cleanup.json",
+      "sha256": "a884964d7efbfc26d7f0473977d8894e0a853d8097e8922ad6431c81ef8d35f3"
+    },
+    "receipt_count": 83
+  },
+  "custody": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/admission.json",
+      "sha256": "3ad1df64989dfd1385fce36390274d0af1a4524e7f7ffdac1e9676e59fc5e61f"
+    },
+    "historical_receipt": {
+      "path": "docs/upgrades/oma/oma-12-bar1m-route-boundary.json",
+      "sha256": "8974bd7582fbb4b0f74d20f4125ed90d732764b6b88e7390a26a33d2cacfdb0c"
+    },
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/journal.jsonl",
+      "sha256": "953dd14e9e63f643ed793374d71318d6697e0f2c70a17a63cd1d02731fb9db11"
+    },
+    "raw_index": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/verified.json",
+      "sha256": "ded3b85711c85f559928e20f8da9b9ce2ee7ff978030bfdd4874428d2fd76ac8"
+    },
+    "reviewer_index": {
+      "path": "docs/upgrades/oma/oma-12-current-review-inputs.json",
+      "sha256": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee"
+    },
+    "runner": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/run.py",
+      "sha256": "7f73a1c65facb638402a0dd5ed3d6a7ba3d2ae00526f0dad910799c338747609"
+    },
+    "stream_program_change": "Only resolve the original tape path from the nested output directory; assertions and inputs are byte-identical to the previous probe.",
+    "verifier": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/verify.py",
+      "sha256": "4e011e00f8809b41389384178aa7e0f3db8740e4176ed4fb7805bde3c5ca670b"
+    }
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "lane_group": 7,
+  "original_nonpass": {
+    "log": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/verify-first-failed.log",
+      "sha256": "8953d0432db7dcaef05d1a87bdbad1650bbf05f6dfc32ccfb8b832ea2d99fddb"
+    },
+    "program": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/verify-first.py",
+      "sha256": "215dfb4a38729e7cc2ee2bad19d6d80db800341968c713ccaee18d6389c4b844"
+    },
+    "reason": "Initial verifier attributed the preserved five-lot fill to child ID 20 instead of parent ID 10. Corrected check verifies the frozen expected fill and its minute-two receipt clock."
+  },
+  "peer": {
+    "authority": "Separate /142 scoped policy and receipt readback. RI carries forward the exact /122 Group 10 receipt with adoption and typed cash scope open. Formal OMA reviewer approval remains open.",
+    "bare_expiry_omissions": {
+      "direct": 3,
+      "preceding-native": 3,
+      "rebuilt": 3
+    },
+    "exact_142_candidate": "fdec2749a5784abaa253b6c49543698a992ce4bc",
+    "exact_restore_each": 4,
+    "group10_oma": {
+      "path": "docs/upgrades/oma/oma-12-current-reader-cutoffs.json",
+      "sha256": "b6660945092e177826922f38fac525e702f79199edc1f1ba8452f4c94f83dd7f"
+    },
+    "installed_each": 390,
+    "receipt": {
+      "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-142.json",
+      "sha256": "29d68a1f3673ee8381ee8d325b550e5d403e515c2e4e59b1a56ac159543eec86"
+    },
+    "receipt_commit": "2a49d33634600831a30bc9c08e38e59d8f5825a4",
+    "receipt_cutoff_each": 6,
+    "reviewed_register": {
+      "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-142-joint-oma-policy.json",
+      "sha256": "12ff64c501c427ac1484e3300e8365d4890d7503c66fe4e5be55bf301355594c"
+    },
+    "ri_reporting_tip": "0b15083877378717804ed5bff5f1e1676533172d",
+    "source_only_minute_comparison": {
+      "immutable_policy_guard_in_both_trees": "rust/native_event/src/feedback_financial/stream.rs",
+      "joint_paths_absent": [
+        "src/quantbt/contracts/minute_resolution.py",
+        "src/quantbt/metrics/financial_fixed_valuation.py"
+      ],
+      "oma_paths_and_blobs": {
+        "src/quantbt/contracts/minute_resolution.py": "f7ddb6c4c9033a56c6873b47d13083a274324397",
+        "src/quantbt/metrics/financial_fixed_valuation.py": "7023b2db37982c04fd848bcf60bc52cc53bdd6db"
+      }
+    },
+    "verified_readbacks": {
+      "expiry-recheck-direct": {
+        "path": "../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-142/attempt-002/expiry-recheck-direct.json",
+        "sha256": "66e483f8176f83e7725bb46eff968fed1bb987b49854dde0e4efdeffddc1a16a"
+      },
+      "expiry-recheck-preceding-native": {
+        "path": "../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-142/attempt-002/expiry-recheck-preceding-native.json",
+        "sha256": "2cddd68e38b633f796e5ff5c9c39a573c3a790f74393753be71729e2fdac6550"
+      },
+      "expiry-recheck-rebuilt": {
+        "path": "../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-142/attempt-002/expiry-recheck-rebuilt.json",
+        "sha256": "363f44b0d430e1974388910aa419c6ff7440ee78c1867b1412b0a5fd1bb2fd80"
+      },
+      "installed_direct": {
+        "path": "../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-142/attempt-002/suite-direct.xml",
+        "sha256": "d3c827e033a0292d2f8e994e8c5afcf8f1196f99e664dfa175d6fe9894b9ac49"
+      },
+      "installed_rebuilt": {
+        "path": "../ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/joint-oma-policy-q121-142/attempt-002/suite-rebuilt.xml",
+        "sha256": "00850dee0160dfc463a47dd75017ed1f9d719c79f0f882f18fa7811c78bc4698"
+      }
+    }
+  },
+  "rosters": {
+    "additional": {
+      "direct": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/direct-selected.xml",
+        "sha256": "3ee550f9ec10a04e6dd102c447949c2ab1b87aa54c0406fed163c6218456d9cf"
+      },
+      "sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/sdist-selected.xml",
+        "sha256": "66fdb2cc43ba4381e9ca795bb786fad5c8b2bfc196c61cbfaf68af40bb299f1c"
+      },
+      "source": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/source-selected.xml",
+        "sha256": "7066b120144aa337d29bba07fffd702dc6b5b8f3ed1220b39c3aed2838abc29a"
+      }
+    },
+    "minute_controls": {
+      "direct": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/minute/direct.xml",
+        "sha256": "5a784af76d5ec54d36e2572f0b4490c77a515471b8c3e98e69e90cb8e77a00eb"
+      },
+      "sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/minute/sdist.xml",
+        "sha256": "10891d5070b479ff0e54bc6678700e1f0fcfb978b7174cb217205c7ff28fa7b6"
+      },
+      "source": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/minute/source.xml",
+        "sha256": "b589aafd9512a38956d2232bd48fcb543f5a4e9f7cb8182d38f23c3acbaa4cbf"
+      }
+    }
+  },
+  "route_checks": [
+    {
+      "clock_capability": "Qualified parent remains independent of two synthetic trade rows; source roles and delayed receipt explicitly recorded.",
+      "guide": [
+        "OMA:DAT-04",
+        "OMA:DAT-05",
+        "OMA:DAT-06",
+        "OMA:END-08"
+      ],
+      "local_exit": "All four historical witness objects and all 16 qualified raw bundle files reproduce across all exact roles.",
+      "owner": "Data/preparation and Q121 execution with OMA",
+      "public_route": "Finite modeled event-driven orders after explicit minute data preparation",
+      "symbols": [
+        "src/quantbt/contracts/minute_resolution.py::resolve_minute_data"
+      ]
+    },
+    {
+      "clock_capability": "Static marks evaluated only when known; joint account observations use the declared union grid; V2 continuation preserves immutable policy.",
+      "closing_test": "Admit exact public lower-bar producer, full market roles, known and economic clocks and feedback. Bind supported finalized observation provenance through reader and approved continuation, then run all applicable END/EX1, joint-clock, missing-mark, future-suffix and resume tests.",
+      "guide": [
+        "OMA:MET-04",
+        "OMA:MET-07",
+        "OMA:MET-08",
+        "OMA:SDK-05"
+      ],
+      "local_exit": "Late mark and on-time control retain distinct valuation and drawdown; verified changed-grid refusal without frontier mutation and stable-grid append observations.",
+      "owner": "Endpoint/Q121, OMA, metrics and RI/APF by contract",
+      "public_route": "Existing static fixed-fact valuation, public coarse WFO and RI compatibility readers",
+      "symbols": [
+        "src/quantbt/metrics/financial_fixed_valuation.py::fixed_fact_valuation",
+        "src/quantbt/backends/financial_replay_adapter.py::fixed_fact_valuation",
+        "src/quantbt/core/financial_stream_binding.py::FinancialExecutedBindingV2"
+      ]
+    }
+  ],
+  "schema": "quantbt.oma.current-minute-boundaries.v1",
+  "status": "LOCAL_FINITE_AND_FIXED_FACT_WITNESSES_PASS_FULL_ROUTE_OPEN",
+  "test_outcomes": {
+    "minute_fixture_tests": 8,
+    "new_by_module": {
+      "tests/accounting_q12104/test_oma_fixed_valuation.py": 7,
+      "tests/contracts/test_oma_minute_resolution.py": 7,
+      "tests/diagnostics/test_regime_opportunity.py": 18,
+      "tests/native_event/test_financial_observation_budget_v2_contract.py": 130,
+      "tests/q12116/test_oma_minute_feedback.py": 1,
+      "tests/q12116/test_oma_sdk_integration.py": 5,
+      "tests/test_q121_financial_observations_contract.py": 181
+    },
+    "new_case_ids": 349,
+    "overlap": 0,
+    "selected_regressions": 341,
+    "union_with_prior": 1297,
+    "unique_this_lane": 349
+  },
+  "traces": {
+    "minute": {
+      "current": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/minute/direct-result.json",
+          "sha256": "a263077359f7a96235e7afab16f928e553b913d7130cdc17529af917f9180545"
+        },
+        "sdist": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/minute/sdist-result.json",
+          "sha256": "da519e9d1252ef13c0ece518fbc34d3b5804f94ff38634bdaeafd22e10eb1cf9"
+        },
+        "source": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/minute/source-result.json",
+          "sha256": "9e65f50b4f929f47db504c17bc7c4e072ee780aadc4041f7f9b7706370ab2ef9"
+        }
+      },
+      "original": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/direct-result.json",
+          "sha256": "b691b9e6e174a962c68bd90e671e03b4e088401907390ba6ff541608125e8731"
+        },
+        "rebuilt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/rebuilt-result.json",
+          "sha256": "32f0eb27cab9ae1654c2f227edd4d107ba853765fe1fcf6cd1311e35f530849d"
+        },
+        "source": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-23/source-result.json",
+          "sha256": "4d4629d50b0af4f11faab9291d1b4e7f8777df03a6721f50581f6439e96a7124"
+        }
+      },
+      "variant_outcomes": {
+        "baseline": {
+          "drawdown": null,
+          "fills": [
+            [
+              10,
+              100,
+              10
+            ],
+            [
+              20,
+              100,
+              5
+            ]
+          ],
+          "nav": [
+            1000.0,
+            null,
+            990.0,
+            990.0
+          ],
+          "qualified_roles": {
+            "debt": {
+              "record_ids": [
+                null,
+                null
+              ],
+              "status": [
+                "ROLE_NOT_QUALIFIED",
+                "ROLE_NOT_QUALIFIED"
+              ]
+            },
+            "fx": {
+              "record_ids": [
+                "fx-0",
+                "fx-0"
+              ],
+              "status": [
+                "READY",
+                "READY"
+              ]
+            },
+            "index": {
+              "record_ids": [
+                "index-0",
+                "index-0"
+              ],
+              "status": [
+                "READY",
+                "READY"
+              ]
+            },
+            "mark": {
+              "record_ids": [
+                null,
+                "mark-0"
+              ],
+              "status": [
+                "UNAVAILABLE",
+                "READY"
+              ]
+            }
+          },
+          "receipt_clocks": [
+            [
+              10,
+              60000000000,
+              60000000020
+            ],
+            [
+              20,
+              120000000000,
+              120000000020
+            ]
+          ],
+          "valuation_status": "UNAVAILABLE"
+        },
+        "on-time-mark": {
+          "drawdown": 0.010000000000000009,
+          "fills": [
+            [
+              10,
+              100,
+              10
+            ],
+            [
+              20,
+              100,
+              5
+            ]
+          ],
+          "nav": [
+            1000.0,
+            990.0,
+            990.0,
+            990.0
+          ],
+          "qualified_roles": {
+            "debt": {
+              "record_ids": [
+                null,
+                null
+              ],
+              "status": [
+                "ROLE_NOT_QUALIFIED",
+                "ROLE_NOT_QUALIFIED"
+              ]
+            },
+            "fx": {
+              "record_ids": [
+                "fx-0",
+                "fx-0"
+              ],
+              "status": [
+                "READY",
+                "READY"
+              ]
+            },
+            "index": {
+              "record_ids": [
+                "index-0",
+                "index-0"
+              ],
+              "status": [
+                "READY",
+                "READY"
+              ]
+            },
+            "mark": {
+              "record_ids": [
+                "mark-0",
+                "mark-0"
+              ],
+              "status": [
+                "READY",
+                "READY"
+              ]
+            }
+          },
+          "receipt_clocks": [
+            [
+              10,
+              60000000000,
+              60000000020
+            ],
+            [
+              20,
+              120000000000,
+              120000000020
+            ]
+          ],
+          "valuation_status": "VALID"
+        },
+        "revised-mark": {
+          "drawdown": null,
+          "fills": [
+            [
+              10,
+              100,
+              10
+            ],
+            [
+              20,
+              100,
+              5
+            ]
+          ],
+          "nav": [
+            1000.0,
+            null,
+            980.0,
+            980.0
+          ],
+          "qualified_roles": {
+            "debt": {
+              "record_ids": [
+                null,
+                null
+              ],
+              "status": [
+                "ROLE_NOT_QUALIFIED",
+                "ROLE_NOT_QUALIFIED"
+              ]
+            },
+            "fx": {
+              "record_ids": [
+                "fx-0",
+                "fx-0"
+              ],
+              "status": [
+                "READY",
+                "READY"
+              ]
+            },
+            "index": {
+              "record_ids": [
+                "index-0",
+                "index-0"
+              ],
+              "status": [
+                "READY",
+                "READY"
+              ]
+            },
+            "mark": {
+              "record_ids": [
+                null,
+                "mark-0"
+              ],
+              "status": [
+                "UNAVAILABLE",
+                "READY"
+              ]
+            }
+          },
+          "receipt_clocks": [
+            [
+              10,
+              60000000000,
+              60000000020
+            ],
+            [
+              20,
+              120000000000,
+              120000000020
+            ]
+          ],
+          "valuation_status": "UNAVAILABLE"
+        },
+        "zero-volume": {
+          "drawdown": null,
+          "fills": [
+            [
+              10,
+              100,
+              5
+            ]
+          ],
+          "nav": [
+            1000.0,
+            null,
+            990.0,
+            990.0
+          ],
+          "qualified_roles": {
+            "debt": {
+              "record_ids": [
+                null,
+                null
+              ],
+              "status": [
+                "ROLE_NOT_QUALIFIED",
+                "ROLE_NOT_QUALIFIED"
+              ]
+            },
+            "fx": {
+              "record_ids": [
+                "fx-0",
+                "fx-0"
+              ],
+              "status": [
+                "READY",
+                "READY"
+              ]
+            },
+            "index": {
+              "record_ids": [
+                "index-0",
+                "index-0"
+              ],
+              "status": [
+                "READY",
+                "READY"
+              ]
+            },
+            "mark": {
+              "record_ids": [
+                null,
+                "mark-0"
+              ],
+              "status": [
+                "UNAVAILABLE",
+                "READY"
+              ]
+            }
+          },
+          "receipt_clocks": [
+            [
+              10,
+              120000000000,
+              120000000020
+            ]
+          ],
+          "valuation_status": "UNAVAILABLE"
+        }
+      },
+      "witness_sha256": "ad08b95a04313876112ce327c3b4db566d03460cbd0c9d64a02fd79a6cae7d27"
+    },
+    "stream": {
+      "boundaries": {
+        "dense_static_parity": [
+          1000.0,
+          null,
+          990.0,
+          990.0
+        ],
+        "fixed_fact_stream_refusal": "VALUATION_EXECUTION_BINDING_REQUIRED: result: use an executed audited static financial request; Correct the declared inputs or request a supported contract",
+        "generations": 2,
+        "grid_change_refusal": "financial stream: changed immutable observation/risk/audit/execution policy",
+        "same_grid_append_parity": [
+          1000.0,
+          null,
+          990.0
+        ]
+      },
+      "current": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/stream/direct-result.json",
+          "sha256": "d9c5921666b6d43915f6a58100a715b621274e945381aad621ed8dd0acd0584e"
+        },
+        "sdist": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/stream/sdist-result.json",
+          "sha256": "bb378f11d0133223d14d994a388258199547c1dfd3c03e4607ddb79806d228c4"
+        },
+        "source": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-57/stream/source-result.json",
+          "sha256": "273d1a43b6a6f0b2eb99277e64868d33b7164af6263ecdb4009cefe712368f87"
+        }
+      },
+      "original": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/direct-result.json",
+          "sha256": "983079fd28ef56ee49d3cf900e35439a1a6dabfb24fa1e5a46dc6960e318f803"
+        },
+        "rebuilt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/rebuilt-result.json",
+          "sha256": "9ac4d8a2e8dead9698b128b40258e23fd8c97d80502ae364a980382d4bffcf74"
+        },
+        "source": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-25/source-result.json",
+          "sha256": "3d36b61655c3a20aec88ddbd35b6612a9e2ba0c3ca2d836bbe9b1d26c66bd947"
+        }
+      },
+      "witness_sha256": "328d842ecf5aaa44ad9cf722577d5bdb0ebfbfae79fdd11226dbddd52ca1b0fd"
+    }
+  },
+  "utc": "2026-12-01T16:07:44.113301+00:00"
+}

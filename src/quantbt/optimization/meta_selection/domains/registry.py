@@ -32,6 +32,8 @@ CAPABILITIES = (
       for route in ("basket", "arbitrage")],
     DomainCapability("intrabar", "intrabar", InputKind.INTRABAR_INTENT, "SOFTWARE_VALIDATED_OPT_IN", "E06", "SYNTHETIC_CONFORMANCE_ONLY"),
     DomainCapability("event_driven", "callback", InputKind.REACTIVE_WINDOW, "SOFTWARE_VALIDATED_OPT_IN", "E07", "SYNTHETIC_CONFORMANCE_ONLY"),
+    DomainCapability("financial_event_driven", "financial", InputKind.FINANCIAL_REQUEST,
+        "SOFTWARE_QUALIFICATION_PENDING", "Q121-16.3", "FINANCIAL_QUALIFICATION_PENDING"),
     DomainCapability("reactive_reset", "reactive", InputKind.REACTIVE_WINDOW, "QUALIFIED_EXISTING", "E07", "ENGINEERING_ONLY_DOMAIN_ALPHA_PENDING"),
     DomainCapability("order_commands", "orders", InputKind.ORDER_COMMANDS, "SOFTWARE_VALIDATED_OPT_IN", "E07", "SYNTHETIC_CONFORMANCE_ONLY"),
     DomainCapability("delivery_arbitrage", "delivery", InputKind.ORDER_COMMANDS, "SOFTWARE_VALIDATED_OPT_IN", "E05_DELIVERY", "SYNTHETIC_CONFORMANCE_ONLY"),
@@ -79,6 +81,9 @@ def check_route_inventory(routes):
 def adapter_for(runtime):
     scorer = runtime.engine.scorer
     explicit = getattr(scorer, "meta_route_id", "original-endpoint-reset-v1")
+    if explicit == "native-financial-window-v1":
+        from .financial import FinancialDomainAdapter
+        return FinancialDomainAdapter(runtime)
     if explicit == "reactive-native-original-reset-v1":
         capability("reactive_reset", require_active=True)
         from .reactive import ReactiveDomainAdapter

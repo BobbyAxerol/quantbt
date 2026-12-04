@@ -6,8 +6,12 @@ license.workspace = true
 repository.workspace = true
 publish = false
 
+[features]
+runtime-profiling = []
+
 [dependencies]
 quantbt-domain = { path = "../quantbt-domain" }
+serde = { version = "=1.0.228", features = ["derive", "rc"] }
 
 [lints]
 workspace = true

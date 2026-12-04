@@ -1,0 +1,224 @@
+{
+  "architecture": "PASS",
+  "canonical_profile_request_preparations": 24,
+  "canonical_source_commit": "d042dac",
+  "cleanup": {
+    "files_deleted": 6,
+    "final_free_bytes": 8449880064,
+    "final_free_inodes": 5919413,
+    "host_pids_checked": 147,
+    "links_deleted": 0,
+    "new_financial_jit_or_rust_calls": 0,
+    "observed_free_delta_bytes": 18325504,
+    "original_live_pins_unchanged": 7969,
+    "original_pins_total": 7977,
+    "original_source_pins_resolved_from_exact_preimages": 8,
+    "previous_command_seconds": 10.61547783925198,
+    "process_local_peak_rss_bytes": 53071872,
+    "protected_files": 33118,
+    "retained_bytes": 3731456,
+    "retained_limit_bytes": 33554432,
+    "scratch_remaining_bytes": 0,
+    "status": "PASS_TARGET_FFI_HOST_CUSTODY_AND_EXACT_STAGE_CLEANUP",
+    "wall_seconds": 7.055389381013811
+  },
+  "conservative_other_preparation_booking_seconds": 180,
+  "counter_recovery": "WORKER_TASKS_VALIDATED_AS_CUMULATIVE_LOGICAL_ROWS_NOT_ACCOUNT_STARTS",
+  "executing_batches": 15,
+  "failed_prefix_rows_in_on_captures": 2,
+  "financial_and_terminal_bitwise_parity": true,
+  "financial_execution_ffi_attempts": 18,
+  "financial_retries": 0,
+  "full_goal_complete": false,
+  "guarded_command_seconds_before_cleanup": 10.61547783925198,
+  "independent_currency_max_abs_error": 1.8189894035458565e-12,
+  "independent_decimal_accounting_rows": 12,
+  "known_cancelled_zero_account_batches": 1,
+  "long_plateau_soak_qualified": false,
+  "matched_performance_qualified": false,
+  "measured_capture_account_starts": 50,
+  "measured_commands": 141,
+  "measured_committed_fills": 141,
+  "measured_completed_scoring_bars": 148,
+  "measured_entered_scoring_bars": 150,
+  "measured_opening_observations": 50,
+  "measured_packet_array_count_peak": 17,
+  "measured_packet_json_peak_bytes": 35734,
+  "measured_packet_raw_array_peak_bytes": 666,
+  "native_builds": 0,
+  "native_preexecution_rejections": 2,
+  "native_wheel_sha256": "796637c2b25773981833f2a0fdb51d05e03e83397c5eea525b94dc0ab128c393",
+  "no_ci_push_release_publish": true,
+  "optimizer_fits_or_alpha_studies": 0,
+  "original_four_executions_repeated": false,
+  "original_two_checker_failures_retained": true,
+  "phase_16_6": "CLOSED_SCOPED",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "prior_two_capsules_cross_process_live_recovery": false,
+  "prior_two_capsules_terminal_copy_and_cold_qualified": true,
+  "production_source_changed": false,
+  "profile_request_fingerprints_individually_verified": true,
+  "references": {
+    "candidate-02.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/candidate-02.json",
+      "sha256": "a2593c9f542c8765036af1e7a51e458bdb5c3159644662052987388d18bf7a92"
+    },
+    "candidate-03.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/candidate-03.json",
+      "sha256": "035e2f17f9321926b1f0219cefb67bef0849edf9cdea8d023a0f1db882c50ec9"
+    },
+    "candidate.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/candidate.json",
+      "sha256": "da93f78973d67c1a8302aab1ab73657df3713c4c6a3df45b2415e7d7f7cf3b8a"
+    },
+    "cleanup/entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/cleanup/entry.json",
+      "sha256": "97ed19fb4be2d03b87f88e46e1d962dcac56e5f0bc4717080d2ebd3590078313"
+    },
+    "cleanup/inventory.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/cleanup/inventory.json",
+      "sha256": "9f238b902aa401a5d756aee0641481f280320e5ce5960e1aa850c869fe6e7cb7"
+    },
+    "cleanup/predelete-operands.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/cleanup/predelete-operands.json",
+      "sha256": "80b57fe0cb14b4f495f44a4ff6138c561605c259421f9af7ec503437110cb4bb"
+    },
+    "cleanup/protected-delta.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/cleanup/protected-delta.json",
+      "sha256": "4ca429577cab75ebb617c2b250a57154855953f9d63740d06ef3537872a1eba7"
+    },
+    "cleanup/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/cleanup/result.json",
+      "sha256": "2c9e5ff5c68e1c7b0c1f4b05587c94cbca20b0174960c8f809b74aa5e74c3207"
+    },
+    "cold-02-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/cold-02-result.json",
+      "sha256": "4762f1c6e3fb2a1aa04968dce48140fd3026d241467be319b85f5f24daa3965e"
+    },
+    "cold-03-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/cold-03-result.json",
+      "sha256": "2d06ade7cf599471d7661f126dd4134476a5bee9717ddef407d540982c16005a"
+    },
+    "commands/architecture-03/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/commands/architecture-03/receipt.json",
+      "sha256": "af3ce65791689674c0d7a27fca97ec31bd2ccbf66c48aec869a16df2b0307671"
+    },
+    "commands/cold-02/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/commands/cold-02/receipt.json",
+      "sha256": "4ce275ec17c8b4cf8685040e8f4b79f4f2922066d3ea051a8e8d886021d7da5b"
+    },
+    "commands/cold-03/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/commands/cold-03/receipt.json",
+      "sha256": "c3da446010499a5cf9f7c83c5182a8777fd6b2b632dc0a1766b55d0de34a8b80"
+    },
+    "commands/final-cold/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/commands/final-cold/receipt.json",
+      "sha256": "f6669cc0c22cb0484fa82c96eacbcab984016a46fcdcab5b7be8f7f3116c38ef"
+    },
+    "commands/pure/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/commands/pure/receipt.json",
+      "sha256": "dd823d030000d77cca63ed1b0bf54c8b6089a5e4d0a046befbe6d73bdd7934ee"
+    },
+    "commands/request-preparation-03/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/commands/request-preparation-03/receipt.json",
+      "sha256": "85c167570518fdc2badb9af189017d949f63c769e26d276691e995ef2fdc725d"
+    },
+    "commands/runtime-02/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/commands/runtime-02/receipt.json",
+      "sha256": "3d0bb3f2b1f12ec36b46d8209cf6740d64dcdd57cb106525e41ac4397bb91918"
+    },
+    "commands/runtime-03/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/commands/runtime-03/receipt.json",
+      "sha256": "8fd043da459dbf507c89242b284e09fdc2487b23f93a99dba8952772427f4c57"
+    },
+    "commands/runtime/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/commands/runtime/receipt.json",
+      "sha256": "ae14df66672a877238ef873a430f89627bd85fb0ff8956fb7da429f766425530"
+    },
+    "expected-money.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/expected-money.json",
+      "sha256": "9d342dd966f4edd38a48478a7898ad276ea9986c81a406f34bbfb027e0de6e88"
+    },
+    "failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/failure.json",
+      "sha256": "bc9a61e9c341ca3819586f6c29651782b03c957fd86286b6a5ee6e9ec2946b00"
+    },
+    "final-cold-entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/final-cold-entry.json",
+      "sha256": "745cd1b9c5aa573b7f1a96b500fbb26f6881895b8788589bebd9d4a51e21f99f"
+    },
+    "final-cold-receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/final-cold-receipt.json",
+      "sha256": "840f6287dcbbc17cbda9c5556b5698275d47966931e2137354511711554455a6"
+    },
+    "final-cold-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/final-cold-result.json",
+      "sha256": "6a74a72523c5aca8be5678d41a2e99c3b794453728e44e23df74c74755082942"
+    },
+    "financial-manifest.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/financial-manifest.json",
+      "sha256": "5f3ec60b08505e8cf6981f205221e6795efce6833d60bb386d9a225064dcbae8"
+    },
+    "measured-packet-bounds.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/measured-packet-bounds.json",
+      "sha256": "db62c2e0e0448a80127da264978f0fe65c1b1d1ed16174296f0a6060d3bf23b5"
+    },
+    "publication-syntax-failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/publication-syntax-failure.json",
+      "sha256": "cd1dbb27641de4c74af347108bb99e5377277ef2762984db570ef5fa21d33aa1"
+    },
+    "publish-syntax-preimage.py.txt": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/publish-syntax-preimage.py.txt",
+      "sha256": "763f6093707a174f43c70048857479469b3a7c1bc1f4209cb42f43e3aaad86ab"
+    },
+    "pure-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/pure-result.json",
+      "sha256": "8fad1a5061f15baef056ca11aeeaa522a7c896b54a7d5c77cc4add34722c33a5"
+    },
+    "recovery-02-failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/recovery-02-failure.json",
+      "sha256": "99d9077c48c11892d4d3f81efc0f53295dd8393fa9ebffe2ed42771884daf5f6"
+    },
+    "registration.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/registration.json",
+      "sha256": "e986147def6f764f92927d62c2feae36d7d61ec1a180ce79a21dbcc26e9cd3e5"
+    },
+    "result-03.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/result-03.json",
+      "sha256": "cb5a328dfaa9a6ccd844d68a1a7f5069dd714f130a304c05405d717b5029bccb"
+    },
+    "runtime-failure-02.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/runtime-failure-02.json",
+      "sha256": "e0ef08bf51d6e1ec9965a7697026cd455cec558788112c08779e7b4857ecbb1b"
+    },
+    "runtime-failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/runtime-failure.json",
+      "sha256": "6029ac2f3a1499500c57d4785119ecbfb2b45ed27adaceff589f597a1372e1aa"
+    },
+    "runtime-result-03.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/runtime-result-03.json",
+      "sha256": "984299c655dac5c531e991f6bc5a482af9750a4591a3ee62be0a626adc5d2a7a"
+    },
+    "successor-02.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/successor-02.json",
+      "sha256": "da7607e25f14d5d01c7e505395d0f116fce735039567458ab1f7f2de84c1d2ae"
+    },
+    "successor-03.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/target-ffi-controls-01/successor-03.json",
+      "sha256": "bf6322a55ea0aea13227b5cb4e70725173a44861f01ee570c70c6ebd5811cc8c"
+    }
+  },
+  "request_recovery": "OUTPUT_PROFILE_PART_OF_CANONICAL_REQUEST_HASH_NOT_TERMINAL_ECONOMICS",
+  "reset_cancel_clear_and_copy_isolation": true,
+  "retained_live_snapshots_current_process": 8,
+  "selected_audit_row_parity": true,
+  "source_derived_executing_candidate_fold_rows": 82,
+  "source_identity_scope": "PROCESS_CONTEXT_PLUS_RUNTIME_GENERATION_CALL_ID_NOT_GLOBAL_CALL_ID_ALONE",
+  "status": "SCOPED_TARGET_WFO_ACTUAL_FFI_AND_CAPTURE_QUALIFIED",
+  "total_booked_seconds": 197.6708672202658,
+  "uncaptured_executing_rows": 32,
+  "uncaptured_measured_account_starts": null,
+  "whole_public_wfo_ledger_qualified": false,
+  "wide_uint64_ids_exact": true
+}

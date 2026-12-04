@@ -1,0 +1,198 @@
+{
+  "affected_roster": {
+    "direct": 2264,
+    "rebuilt": 2264,
+    "source": 2264
+  },
+  "artifact": {
+    "core": {
+      "retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5",
+      "retained/core-direct/quantbt_engine-1.2.1.tar.gz": "cb4b5841d2b8a705bc3d917c48e4483fccb5fe86635d737c8bea634ed66fb156",
+      "retained/core-rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5"
+    },
+    "members": 843,
+    "native": {
+      "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "505c3c3747dba22d00c149afd808929d5b62103b4f33ddbfdc991ccba4ffda40",
+      "sha256": "3ca9752e0648bee5511bbb80029f46acf8ab05e73b535f274bb88f5b39fb19da",
+      "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    }
+  },
+  "candidate": "202c0b662e431f1253b3ca2cb68b6797cabf03a8",
+  "durable_roles": {
+    "direct": 68,
+    "rebuilt": 68
+  },
+  "evidence": {
+    "affected_roster_admission": {
+      "bytes": 17193,
+      "path": ".maturin/convergence-acceptance/attempt-075/admission.json",
+      "sha256": "46218aa64859cfa21d8cb4e00404075481741be2943aaa61d7dc3ef15f1706cc"
+    },
+    "affected_roster_direct": {
+      "bytes": 2406,
+      "path": ".maturin/convergence-acceptance/attempt-075/direct-combined.json",
+      "sha256": "a53bd279bfd9f3aa2f5ef8b94662c2adcbec1a4645cce253e70f87b525ed1a34"
+    },
+    "affected_roster_rebuilt": {
+      "bytes": 2413,
+      "path": ".maturin/convergence-acceptance/attempt-075/rebuilt-combined.json",
+      "sha256": "f270fb3026bd4adc79b95a467a2a2e2a7e477beecde136330c0917c76f77b03f"
+    },
+    "affected_roster_source": {
+      "bytes": 2405,
+      "path": ".maturin/convergence-acceptance/attempt-075/source-combined.json",
+      "sha256": "322003f1987a3909c2e6019a4f2e8e37c3b96ea0f03e6f77db21f45ad4662976"
+    },
+    "checkpoint_failure_reproduction": {
+      "bytes": 123861,
+      "path": ".maturin/convergence-acceptance/attempt-064/negative-run-1/seed/result.json",
+      "sha256": "be70dc80344426cc0f12b67bb63f1f356235ee727f9d943e6dce72bfe45e7617"
+    },
+    "clippy_strict": {
+      "bytes": 534,
+      "path": ".maturin/convergence-acceptance/attempt-070/clippy-strict.exit.json",
+      "sha256": "2f9320dc8cd19888db169e2aea6d86e4e57a2b5bd4e880637ee8471babe0aef5"
+    },
+    "durable_direct": {
+      "bytes": 10643,
+      "path": ".maturin/convergence-acceptance/attempt-070/durable-direct.json",
+      "sha256": "93ed5f0a1f70630ef5dc575db47e4b96245c97515e05f7870f8cda2abb5b5f2d"
+    },
+    "durable_rebuilt": {
+      "bytes": 10644,
+      "path": ".maturin/convergence-acceptance/attempt-070/durable-rebuilt.json",
+      "sha256": "fdc90a2665c0fb5d23f5cb3c13ad5fa6afe4136219d7ee74c694bc12e567f996"
+    },
+    "durable_regression_admission": {
+      "bytes": 2628,
+      "path": ".maturin/convergence-acceptance/attempt-070/durable-admission.json",
+      "sha256": "25719b3979f0f826657f3eb8db27330cc996586d85a32f392658c117d4813c84"
+    },
+    "legacy_negative_cleanup": {
+      "bytes": 47959,
+      "path": ".maturin/convergence-acceptance/attempt-074/run-1/cleanup-receipt.json",
+      "sha256": "717bf6a522062f0c2421b93af6cfa61da8ffdea621ac3f3f7e2266d375941d5c"
+    },
+    "legacy_negative_controls": {
+      "bytes": 88332,
+      "path": ".maturin/convergence-acceptance/attempt-074/run-1/requalify/result.json",
+      "sha256": "7e24160ef28b72e43b5f0b0bc298cdd77018ce661c7a9de42f97ed098ccd92bb"
+    },
+    "model_terminal_blocker": {
+      "bytes": 139907,
+      "path": ".maturin/convergence-acceptance/attempt-069/run-1/result.json",
+      "sha256": "e67e76a19e79bffa21ac0ac9d0cd56c5459087fefc65d1e57d67d5b45e337dae"
+    },
+    "native": {
+      "bytes": 313,
+      "path": ".maturin/convergence-acceptance/attempt-070/native-artifact.json",
+      "sha256": "d643a8a99582eea2ae1d8e59c580873fa7983fac7333ebbcf2465994e96b4b72"
+    },
+    "native_build": {
+      "bytes": 932,
+      "path": ".maturin/convergence-acceptance/attempt-070/native-build.exit.json",
+      "sha256": "b066a6d58013a73ce9bb391207c4ca1217e35f07cb83bab1dc13800a8a5eecf3"
+    },
+    "package": {
+      "bytes": 2253,
+      "path": ".maturin/convergence-acceptance/attempt-070/package-qualification.json",
+      "sha256": "6679a99e06125c1cd564d4bbd8c45a08f757bf5f9dc7fa1467813110eefdd850"
+    },
+    "q121_export_cleanup": {
+      "bytes": 477534,
+      "path": ".maturin/convergence-acceptance/attempt-073/run-1/cleanup-receipt.json",
+      "sha256": "b3094e90f431c1809c4f256137cb990e08bdf42c78fc6519a2aeb9032b387341"
+    },
+    "q121_export_independent_readback": {
+      "bytes": 421,
+      "path": ".maturin/convergence-acceptance/attempt-073/run-1/cold-readback.json",
+      "sha256": "0337bdc5a8e0295581ab59d3c1ae006fc44f135828a038c42ed0931ffeaea5db"
+    },
+    "q121_installed_export": {
+      "bytes": 28883,
+      "path": ".maturin/convergence-acceptance/attempt-073/run-1/execution-receipt.json",
+      "sha256": "5a2bb4d863a9a26b9ec140973eca26b0198066724b445474e9c32bbb6cb7472e"
+    },
+    "repeat_checkpoint_cleanup": {
+      "bytes": 51365,
+      "path": ".maturin/convergence-acceptance/attempt-064/successor-run-1/cleanup-receipt.json",
+      "sha256": "f9bd57a8d92106c0429176af9710ff4981d364a9c5195c832ca372204ec173df"
+    },
+    "repeat_checkpoint_cold": {
+      "bytes": 85113,
+      "path": ".maturin/convergence-acceptance/attempt-064/successor-run-1/cold/result.json",
+      "sha256": "c6da32de6680dc1ce839fcadae25ab76afdfc7324d3f5f15e004a7c83ac2f7e6"
+    },
+    "repeat_checkpoint_warm": {
+      "bytes": 124175,
+      "path": ".maturin/convergence-acceptance/attempt-064/successor-run-1/seed/result.json",
+      "sha256": "d9ce19457ccac1dd4953688553bec758222c2bb0f7c5c65b92ca4871533476d6"
+    },
+    "resource_monitor_interruption": {
+      "bytes": 826,
+      "path": ".maturin/convergence-acceptance/attempt-070/resource-monitor-failure/terminal.json",
+      "sha256": "8141f5d5ecda3baa2075b4d536a0826244b61cb84dd2f36e0ce90bdbb0312a84"
+    },
+    "ri_portable_checkpoint": {
+      "bytes": 5874,
+      "path": ".maturin/convergence-acceptance/attempt-072/run/qualification.json",
+      "sha256": "679e3783b5116df531776e3b5713e451f01c5af55ed30cc3da290a9664009094"
+    },
+    "ri_portable_checkpoint_cleanup": {
+      "bytes": 6338,
+      "path": ".maturin/convergence-acceptance/attempt-072/run/cleanup.json",
+      "sha256": "e10862ae0bae7d17b1b15ef43edea507bbcad3ee7c21d38d00d12fd54ea7d0cb"
+    },
+    "rust_workspace": {
+      "bytes": 510,
+      "path": ".maturin/convergence-acceptance/attempt-070/rust-workspace.exit.json",
+      "sha256": "6e63c6d3b4cd49b491cd1dd0b4a48ac2b664831e3985ad5098179f1c0b8ea457"
+    },
+    "rustfmt": {
+      "bytes": 448,
+      "path": ".maturin/convergence-acceptance/attempt-070/rustfmt.exit.json",
+      "sha256": "992e5b6a3c8d34aa391914f6342334e0cf859d4869e7a078151586f5fb78e391"
+    },
+    "source_manifest": {
+      "bytes": 673,
+      "path": ".maturin/convergence-acceptance/attempt-070/source.json",
+      "sha256": "323662f3209818131afd0ce869450a54ed673ff0860977988576dd0090ea3a14"
+    },
+    "test_scratch_cleanup": {
+      "bytes": 723950,
+      "path": ".maturin/convergence-acceptance/attempt-070/cleanup-test-scratch-receipt.json",
+      "sha256": "ada0a0dba4ea0a70a2d97760ef22214e5b9d4f1578687c6d957a049d86e799c1"
+    }
+  },
+  "hosted_ci": "separate approval before remote action",
+  "oma": {
+    "declared_terminal": "A069 policy unresolved; A071 prepared without measured execution",
+    "poisoned_prior_packets_refused": 8,
+    "recheckpoint_warm_cold": 4,
+    "safe_prior_packets": 4
+  },
+  "python": "3.12",
+  "q121": {
+    "exact_fills": 8,
+    "installed_I03_I04_calls": 4,
+    "r05": "INCONCLUSIVE"
+  },
+  "ri": {
+    "added_fills": 0,
+    "inherited_fills": 4,
+    "old_A048_packet_reopen_roles": 2,
+    "owner_state": "model fixture; Original, signed cash/FX, membership and RI-F open",
+    "published_counts": [
+      18,
+      -22
+    ]
+  },
+  "rust": {
+    "failed": 0,
+    "ignored": 12,
+    "passed": 1857
+  },
+  "status": "PASS_SCOPED_WITH_OPEN_OWNER_AND_PRE_CI_GATES",
+  "tree": "3189a81d22bffd63825e4c60f236c104d391d850"
+}

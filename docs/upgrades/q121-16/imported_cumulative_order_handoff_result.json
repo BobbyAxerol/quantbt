@@ -1,0 +1,193 @@
+{
+  "affected_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R4",
+    "R5",
+    "R6",
+    "R8",
+    "R10"
+  ],
+  "base_commit": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "7c6642fd2ddb1a6681c4a82115f6ea8d6a057108d8d3b440ada7510c3cdaaf14",
+  "cleanup_summary": {
+    "compiler_tmpfs_bytes": 308797440,
+    "duplicate_disk_bytes": 4767744,
+    "verified_hashes_twice": 1993
+  },
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/imported-cumulative-order-handoff-126/producer-final-compat/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "c4be91b1bf2b127d209301f389ec493a33db82a60aab5ba4623e76a1e12c46a8"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/imported-cumulative-order-handoff-126/producer-final-compat/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cc204d9f27123e5c3e5cdb37118e60dac6bd9c11fe569dbadbc9c86fa44090c5"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/imported-cumulative-order-handoff-126/producer-final-compat/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cc204d9f27123e5c3e5cdb37118e60dac6bd9c11fe569dbadbc9c86fa44090c5"
+    }
+  },
+  "core_manifest_sha256": "a8bc99779ea8040c1a6ed9ce1e1a26d578ccc0951dfbce7ea1f73e7cc2bba77f",
+  "full_inherited_custody_passed": false,
+  "grouped_product_probe": {
+    "core_wheel_sha256": "cc204d9f27123e5c3e5cdb37118e60dac6bd9c11fe569dbadbc9c86fa44090c5",
+    "native_elf_sha256": "51b0e05346bb709ad3c47b53dad191b84db1e00d1a8200f04a901b0f9b5360da",
+    "rows": {
+      "isolated": {
+        "claims": {
+          "2002": [
+            0,
+            0,
+            1
+          ],
+          "2003": [
+            10,
+            0,
+            1
+          ]
+        },
+        "net": 32.0,
+        "suffix_fills": 0
+      },
+      "pooled-cross": {
+        "claims": {
+          "2002": [
+            0,
+            0,
+            1
+          ],
+          "2003": [
+            10,
+            0,
+            1
+          ]
+        },
+        "net": 32.0,
+        "suffix_fills": 0
+      }
+    },
+    "status": "PASS"
+  },
+  "historical_rust_boundary": "MISSING_EVIDENCE",
+  "installed_join_sha256": "a328efe90be471e35c02468edc186df0a4470769b17cfd9a24571d299362ce8a",
+  "installed_sdist": "BYTE_IDENTICAL_WITH_FRESH_INSTALL_VERIFICATION",
+  "mixed": {
+    "isolated-before-correction": {
+      "adapter": "REFUSED_PREDECESSOR",
+      "factory": "REFUSED_PREDECESSOR"
+    },
+    "pooled-after-correction": {
+      "adapter": "REFUSED_PREDECESSOR",
+      "factory": "REFUSED_PREDECESSOR"
+    }
+  },
+  "native": {
+    "build_receipt_sha256": "8cf7e179fdfd29ebe5f0301cb56babfbbcaa7c027a56295e3cd16de031a9016b",
+    "elf_sha256": "51b0e05346bb709ad3c47b53dad191b84db1e00d1a8200f04a901b0f9b5360da",
+    "wheel_sha256": "f1afba357c7eaea424d14dc1ec1d9b1310ba03b6385e944358bd6972dcb8b43c"
+  },
+  "nautilus": "OPT_IN_OWNED_STOP",
+  "new_native_capability": "financial_imported_cumulative_order_history_v1",
+  "ohlc_olhc": "DECLARED_SIMULATED_PATHS",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_baseline_sha256": "1ca047ea33f6733fa9fcc79830ccd9d9d0241b8ca3a083b675531aeeca35b328",
+  "raw_opening_feedback": {
+    "account": 1,
+    "core_wheel_sha256": "cc204d9f27123e5c3e5cdb37118e60dac6bd9c11fe569dbadbc9c86fa44090c5",
+    "native_elf_sha256": "51b0e05346bb709ad3c47b53dad191b84db1e00d1a8200f04a901b0f9b5360da",
+    "received_at": 8,
+    "root": 31,
+    "status": "OPEN"
+  },
+  "rebuilt_wheel_install_seconds": 6.2037014500238,
+  "recovered_prior_cases": 15,
+  "rejected_terminal_regression_junit_sha256": "313b0eab6e8d72fa7e11e46c9461b9ab5dcb0afcc382f4af57b3cc90fa0d5a83",
+  "restored": {
+    "isolated-before-correction": {
+      "cash": [
+        [
+          0,
+          0,
+          92,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          105,
+          0,
+          0,
+          0
+        ]
+      ],
+      "fees": 6.0,
+      "final_receives": [
+        32,
+        31
+      ],
+      "net": -3.0,
+      "suffix_fills": 1,
+      "win_rate": 0.5
+    },
+    "pooled-after-correction": {
+      "cash": [
+        [
+          0,
+          0,
+          92,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          105,
+          0,
+          0,
+          0
+        ]
+      ],
+      "fees": 6.0,
+      "final_receives": [
+        32,
+        31
+      ],
+      "net": -3.0,
+      "suffix_fills": 1,
+      "win_rate": 0.5
+    },
+    "predecessor": {
+      "checkpoint": {
+        "archive": "9a4174948eb5e44472b6f6b544d617ed922ab138b1a21467787ea3cd6e716df6",
+        "content": "49c27dec65895944da3d3b7ad215865d98914cc896bad3dc6f5bc5194c85ecfb"
+      },
+      "inputs": {
+        "archive": "233b9d53d0e6aae0aa5fa98214d92b069f3a420b1f06c325250361453f3d6f81",
+        "content": "30ce8c729cbd7891a7f50a0ccb45a5a3d97272d5bcf74edfc5441d9bb43c7a74"
+      }
+    }
+  },
+  "rust_ignored": 12,
+  "rust_passed": 1095,
+  "source_freeze_sha256": "b865c57204e81a7a73e0e9551ae38c462420771592bf4e2fcbb0559752a515ec",
+  "status": "SCOPED_IMPORTED_CUMULATIVE_ORDER_HANDOFF_PASS",
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "b6deada04d75a46d3610bad4cbc86dcc1dcd44f110ddb9de5eb86b6558eeb0a5",
+      "passed": 197
+    },
+    "focused": {
+      "junit_sha256": "4960afa9bf288fcc7c99849ef0b0979b501ab4245ea26b74560f8cb51201cb99",
+      "passed": 23
+    }
+  },
+  "whole_requested_program_complete": false
+}

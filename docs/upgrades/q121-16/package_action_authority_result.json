@@ -1,0 +1,133 @@
+{
+  "additional_actual_request_guards": 7,
+  "additional_financial_calls_for_guard": 0,
+  "artifact_qualification": "CURRENT_REPORT_POLICY_PAIR_PURE_COLD_AND_EXACT_PRIOR_EXECUTION_JOIN",
+  "artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/package-action-authority-27/producer-v3/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "1ea6e7401756715b0fcb7314a028f8c03d83a0db115b886dd257bb16f5d9a537"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/package-action-authority-27/producer-v3/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cf876e468a7536a1b727dc7dfe26fc6bcacf9ccb1e7de44c1012e3289a958483"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/package-action-authority-27/producer-v3/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cf876e468a7536a1b727dc7dfe26fc6bcacf9ccb1e7de44c1012e3289a958483"
+    }
+  },
+  "ci_release_push_calls": 0,
+  "corrected_open_book_views_per_target": 6,
+  "exit_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/package-action-authority-27/exit-custody.json",
+  "financial_work": {
+    "accepted_public_returns": 15,
+    "ci_release_push_calls": 0,
+    "durable_inherited_fills": 6,
+    "durable_logical_lifetimes": 3,
+    "durable_native_process_instances": 6,
+    "durable_physical_suffix_fills": 3,
+    "durable_total_fills": 9,
+    "financial_replays": 0,
+    "native_builds": 0,
+    "native_unit_accounts": 0,
+    "preflight_refusals_without_owner": 1,
+    "public_endpoint_attempts": 16,
+    "public_fills": 48,
+    "public_native_instances": 15,
+    "public_physical_account_lifetimes": 18,
+    "total_logical_physical_lifetimes": 21,
+    "total_native_instances": 21,
+    "total_new_fill_executions": 57,
+    "total_physical_account_instances": 24
+  },
+  "guards": [
+    "frozen legacy reproducibility",
+    "ordinary close-target portfolio",
+    "Nautilus opt-in owned stop",
+    "OHLC/OLHC declared simulated paths"
+  ],
+  "historical_missing_boundaries_and_unknowns_preserved": true,
+  "inherited_native_unit_counts": [
+    992,
+    166,
+    47,
+    6,
+    12
+  ],
+  "knowledge": "NATIVE_PACKAGE_ACTOR_TERMINAL_REPORT_AND_ALL_PHYSICAL_OBLIGATIONS",
+  "membership": "BEFORE_BOUND_ONE_CLIENT_SEQUENTIAL_TRADE_PACKAGE_PER_PHYSICAL_ACCOUNT",
+  "metadata_guard": "V3_EXACT_ORDER_SCHEMA_V1_REQUIRED_BEFORE_NO_ORDER_RETURN",
+  "native_builds": 0,
+  "native_elf_sha256": "9ad8854f0ef75777c5a255afb801c0a30346b970538dc20feb21d5d0d4ec7890",
+  "native_source_inputs": 515,
+  "native_units_rerun": false,
+  "native_wheel_sha256": "daa0e0cac719ca0ab3cf303fc1fcc53f4929e07c47844e0b19f71fa441b75f2f",
+  "negative_original_book_views_per_target": 72,
+  "new_original_paths": 63,
+  "new_pure_nodes": 35,
+  "open": [
+    "general imported/shared-owner outcome",
+    "arbitrary append and generic durable caller/retention restore",
+    "general native margin/partial/async/FX/hedge",
+    "shared strategy physical inventory and independent hedge margin"
+  ],
+  "open_net_pnl_policy": "UNAVAILABLE_UNTIL_NATIVE_PACKAGE_COMPLETION",
+  "original_path_union": 2227,
+  "outcome_source": "quantbt.financial-action-source.v5",
+  "predecessor_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/package-action-authority-27/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "07b2016d477fdeaa664f36b0143b227a27ad3917a9175dd5bbb3cd480e2cecf7"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/package-action-authority-27/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "a2d346203e86edfe34589921347c0953569ef541062f55af189e881ff126f549"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/package-action-authority-27/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "a2d346203e86edfe34589921347c0953569ef541062f55af189e881ff126f549"
+    }
+  },
+  "preserved_original_v4_reporting_counterexample": {
+    "current_open_realized_net_pnl": null,
+    "old_open_realized_net_pnl": -101.0,
+    "open_partial_quote_cash_delta": -101.0
+  },
+  "public_plan": "quantbt.financial-action-plan.v3",
+  "scope": "NATIVE_PACKAGE_PHYSICAL_ACTION_AND_IMMUTABLE_REQUEST_PROCESS_RESTORE",
+  "second_pair_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/package-action-authority-27/producer-v2/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "678d4506d2b20ac27b0f3543ee9ef66091ac8c0b2121753873a60c094580c7f9"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/package-action-authority-27/producer-v2/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "335d9906859cb3db95b4cea56f61f77191fdd0a31c334a61fc73119e094cc45d"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/package-action-authority-27/producer-v2/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "335d9906859cb3db95b4cea56f61f77191fdd0a31c334a61fc73119e094cc45d"
+    }
+  },
+  "source_join": {
+    "changed_reporting_modules": [
+      "src/quantbt/core/financial_action_orders.py",
+      "src/quantbt/core/financial_action_partition.py"
+    ],
+    "financial_execution_modules_unchanged": true,
+    "financial_replays": 0,
+    "legacy_partition_ast_exact_after_declared_V3_policy_normalization": true,
+    "native_inputs_unchanged": 515,
+    "old_reader_body_identical_after_new_guard": true,
+    "original_books_with_exact_schema1": 18,
+    "package_source_version": 5,
+    "status": "PASS_EXACT_EXECUTION_AND_V3_ONLY_NET_POLICY_JOIN",
+    "unchanged_production_modules": 737
+  },
+  "source_members": 739,
+  "status": "PASS_SCOPED_GATES_REQUIRES_EXIT_CUSTODY",
+  "strict_pure_nodes_per_source_and_target": 2580,
+  "total_core_producers": 3,
+  "total_sdist_wheel_rebuilds": 3,
+  "whole_requested_program_complete": false
+}

@@ -1,0 +1,33 @@
+{
+  "after_available_bytes": 16032440320,
+  "after_free_inodes": 6224567,
+  "before_available_bytes": 15230201856,
+  "busy_owners": [],
+  "captured_utc": "2026-11-06T03:09:54.129513+00:00",
+  "delegates_closed": [
+    "01a1ae99-2fe2-7c01-ae84-47b6996ef61e",
+    "01a1ae9b-afe3-7b91-8b93-85c5ec34d3a6",
+    "01a1ae9f-7648-74c3-9e8c-5d34ea4ae1b9",
+    "01a1aebe-7421-7931-afe9-cbc1c6cf8e48"
+  ],
+  "earlier_delegate_registry_status": null,
+  "executed": true,
+  "host_pid1": "systemd",
+  "host_pids_checked": 148,
+  "observed_free_bytes_delta": 802238464,
+  "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
+  "protected_files": 893,
+  "protected_mismatches": [],
+  "removed_paths": [
+    ".maturin/q121-07/attempt-001/scratch/cargo",
+    ".maturin/q121-07/attempt-001/scratch/pytest",
+    ".maturin/q121-07/attempt-001/scratch/numba",
+    ".maturin/q121-07/attempt-001/scratch/hypothesis",
+    ".maturin/q121-07/attempt-001/scratch/native-import",
+    ".maturin/q121-07/attempt-001/scratch/native-import-v2",
+    ".maturin/q121-07/attempt-001/scratch/native-import-v3"
+  ],
+  "schema": "quantbt.q12107.cleanup.v1",
+  "source_unchanged": true,
+  "status": "PASS"
+}

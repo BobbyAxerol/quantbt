@@ -1,0 +1,77 @@
+{
+  "affected_native": {
+    "sdist-wheel": 124,
+    "source": 124,
+    "wheel": 124
+  },
+  "aliases_preserve_depth": true,
+  "changed_rules": [
+    "tick_multiple",
+    "lower_price_bound",
+    "upper_price_bound"
+  ],
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "f461e535c194cb648cda2bb47e8df8b0315ba2b3ac692b8d31e21f7ef27633f9",
+  "core_artifact_manifest_sha256": "6cb3e0c46bdae14001cd69b2d15778d1ce7298803b0d7ea6bc3f3f9dfd717828",
+  "corrected_base": 2,
+  "corrected_fee_cash": 19793,
+  "corrected_fills": [
+    [
+      10,
+      100,
+      1
+    ],
+    [
+      12,
+      105,
+      1
+    ]
+  ],
+  "general_status": "OPEN",
+  "inherited_global_custody_passed": false,
+  "native_wheel_sha256": "fda5ef5920e6b6ea4f36cec6dab0178bdccbeaaadd31463e91877a4ec34018b1",
+  "original_packets_sha256": "12c1cfd2b8d367b5ebc8b7db9572278ca36dd31b638fc600c5e69ac5ff28d3f5",
+  "original_readback_sha256": "002b72d5f359d2d21340a2b6d15cfb08e92e155bb9d6551beb5199f9d5a21ee5",
+  "predecessor_native_with_current_core": "REFUSED_BEFORE_OWNER",
+  "prior_invalid_fills": [
+    [
+      10,
+      100,
+      1
+    ],
+    [
+      11,
+      100,
+      1
+    ],
+    [
+      12,
+      105,
+      1
+    ]
+  ],
+  "refused_prior_invalid_checkpoints_per_role": 3,
+  "rust": {
+    "ignored": 12,
+    "product": 47,
+    "unit": 1035
+  },
+  "software_gate_receipts": {
+    "build-core-depth-definition-01": "5f66bd9f9092275aa5699d360519f2c6c84072dfb37377575e5f8b1922aa8df7",
+    "build-native-depth-definition-03": "bcdec834d982eac30635ca69b227949055de317225df58a2de3942a7143f070f",
+    "focused-sdist-wheel-02": "19d9c9679b978d76173114a6d9c3ae79824fabe4df4f746fe1117bc8471e3954",
+    "focused-source-02": "ce53265a38e64cfc058a0811626932bc3764ffc8b76bf70a476155d136c1fb3d",
+    "focused-wheel-02": "a391284f73bb484957ef0641180dfe5c18f80cdf0e09b3adaa6c21f2c06b52d6",
+    "native-depth-definition-rust-01": "db631a53d0ae43dde2c680d30548b4e7e7bd7a5e556a4081b4d5495568c72f27",
+    "public-cold-sdist-wheel-01": "31fe02f1ce49e3511203ac373f136dafe528b88bc6d86047637b8fdc4910ae20",
+    "public-cold-source-01": "df185b44b9359f8a123ae2cb5dabf1e658632f184da8b44c9553c49185c649ae",
+    "public-cold-wheel-01": "15ae5be0a477e4aa10325eed435e2d7dbda75fd0f3d0440ce8a4f128c044f821",
+    "public-depth-definition-smoke-02": "5fb0f6f49dca44e1413cb9804fa750977d8fae1b5bf52049a3c97af4324c9269",
+    "public-mixed-pair-01": "d3cf41c2da4f73235b612b7b779becc096647c5c71793120c3aa485f7bbdde49",
+    "strict-depth-definition-source-01": "9ad8729677d3818816e6446761f39fb30fd581f9e5d077894bb315e80ea3ec57"
+  },
+  "status": "SCOPED_NATIVE_DEPTH_DEFINITION_EPOCH_PASS",
+  "strict_pure_source": 3319,
+  "tested_predecessor_checkpoints_per_role": 5,
+  "whole_requested_program_complete": false
+}

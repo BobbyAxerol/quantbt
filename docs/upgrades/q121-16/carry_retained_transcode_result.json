@@ -1,0 +1,810 @@
+{
+  "cases": {
+    "continuous-audit": {
+      "after": {
+        "array_bytes": 17429012,
+        "arrays": 139,
+        "objects": 5,
+        "scalars": 643,
+        "sha256": "f1f892580fba0c6293f792abf02cf22ef0a1f6eb73b79699c486969e15a29b17"
+      },
+      "before": {
+        "array_bytes": 17429012,
+        "arrays": 139,
+        "objects": 5,
+        "scalars": 643,
+        "sha256": "f1f892580fba0c6293f792abf02cf22ef0a1f6eb73b79699c486969e15a29b17"
+      },
+      "financial_qualification": "NOT_PERFORMED_BY_TRANSCODE",
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "original_manifest_sha256": "fbebd4f1a90962fbc534383421301aa607b93cc5a6493610a837feff51c6825a",
+      "original_provenance": {
+        "fidelity": "REAL_PRICES_AND_RATES_MODELED_EXECUTION",
+        "kind": "actual_native"
+      },
+      "packed_encoded_bytes": 980680,
+      "packed_manifest_sha256": "fbc1ea1ff0f99910dbb99d75719ce5bb45f2ecb31494e19beacbc680ea7cc55c",
+      "packed_segments": 12,
+      "packed_storage": {
+        "allocated_bytes": 1101824,
+        "directories": 2,
+        "files": 39,
+        "logical_bytes": 984208
+      },
+      "phases": {
+        "comparison_seconds": 0.26795194880105555,
+        "packed_read_seconds": 0.36283299908973277,
+        "packed_write_seconds": 1.0172205970156938,
+        "source_read_seconds": 0.35901852999813855
+      },
+      "schema": "quantbt.q121167.retained_transcode.v1",
+      "source": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/accounts/001",
+      "source_encoded_bytes": 1087043,
+      "source_segments": 120,
+      "source_storage": {
+        "allocated_bytes": 2236416,
+        "directories": 2,
+        "files": 332,
+        "logical_bytes": 1047129
+      },
+      "status": "PASS_FULL_CAPTURE_TREE_EQUAL",
+      "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/continuous-audit/packet"
+    },
+    "high-audit": {
+      "after": {
+        "array_bytes": 16871972,
+        "arrays": 139,
+        "objects": 5,
+        "scalars": 679,
+        "sha256": "af381764f51dc849540ff91f959306c0c373f4bf25fc8421d300e061511a50ae"
+      },
+      "before": {
+        "array_bytes": 16871972,
+        "arrays": 139,
+        "objects": 5,
+        "scalars": 679,
+        "sha256": "af381764f51dc849540ff91f959306c0c373f4bf25fc8421d300e061511a50ae"
+      },
+      "financial_qualification": "NOT_PERFORMED_BY_TRANSCODE",
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "original_manifest_sha256": "042ba75cc1ee8eaa2ced48f8cd5dd60fb50c4e0ad46f9907cb58709e1b410ca7",
+      "original_provenance": {
+        "fidelity": "REAL_PRICES_AND_RATES_MODELED_EXECUTION",
+        "kind": "actual_native"
+      },
+      "packed_encoded_bytes": 995589,
+      "packed_manifest_sha256": "49826bab7b84a390ef6261049a625a8d46f9b831a0b99a73ea9032f9d5258c01",
+      "packed_segments": 11,
+      "packed_storage": {
+        "allocated_bytes": 1101824,
+        "directories": 2,
+        "files": 36,
+        "logical_bytes": 998975
+      },
+      "phases": {
+        "comparison_seconds": 0.23740064003504813,
+        "packed_read_seconds": 0.3396969810128212,
+        "packed_write_seconds": 0.9428735619876534,
+        "source_read_seconds": 0.33509948500432074
+      },
+      "schema": "quantbt.q121167.retained_transcode.v1",
+      "source": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-audit/accounts/001",
+      "source_encoded_bytes": 1102854,
+      "source_segments": 119,
+      "source_storage": {
+        "allocated_bytes": 2211840,
+        "directories": 2,
+        "files": 331,
+        "logical_bytes": 1023068
+      },
+      "status": "PASS_FULL_CAPTURE_TREE_EQUAL",
+      "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/high-audit/packet"
+    },
+    "high-score": {
+      "after": {
+        "array_bytes": 14864012,
+        "arrays": 116,
+        "objects": 5,
+        "scalars": 663,
+        "sha256": "f33d665ee11c5c5729519a5baef4b6b137351aa287ca498f6c058522553cfade"
+      },
+      "before": {
+        "array_bytes": 14864012,
+        "arrays": 116,
+        "objects": 5,
+        "scalars": 663,
+        "sha256": "f33d665ee11c5c5729519a5baef4b6b137351aa287ca498f6c058522553cfade"
+      },
+      "financial_qualification": "NOT_PERFORMED_BY_TRANSCODE",
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "original_manifest_sha256": "ac5b9b531ae0cc96a2777b3fc06f0cb962738fd0abded2230e2dd7c4fea17f50",
+      "original_provenance": {
+        "fidelity": "REAL_PRICES_AND_RATES_MODELED_EXECUTION",
+        "kind": "actual_native"
+      },
+      "packed_encoded_bytes": 744427,
+      "packed_manifest_sha256": "c361b5de2e155e044667581ee785424bfd54a24f275b3f963b55a57d9a0b4e92",
+      "packed_segments": 10,
+      "packed_storage": {
+        "allocated_bytes": 843776,
+        "directories": 2,
+        "files": 33,
+        "logical_bytes": 747694
+      },
+      "phases": {
+        "comparison_seconds": 0.22356396703980863,
+        "packed_read_seconds": 0.3378384290263057,
+        "packed_write_seconds": 0.8688504199963063,
+        "source_read_seconds": 0.31541679706424475
+      },
+      "schema": "quantbt.q121167.retained_transcode.v1",
+      "source": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/high-score/accounts/001",
+      "source_encoded_bytes": 822327,
+      "source_segments": 89,
+      "source_storage": {
+        "allocated_bytes": 1622016,
+        "directories": 2,
+        "files": 245,
+        "logical_bytes": 739729
+      },
+      "status": "PASS_FULL_CAPTURE_TREE_EQUAL",
+      "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/high-score/packet"
+    },
+    "late-audit": {
+      "after": {
+        "array_bytes": 15133656,
+        "arrays": 139,
+        "objects": 5,
+        "scalars": 638,
+        "sha256": "e538521cf9e0c1fd1ff0d72fdf3107b52e88a37151416d0681918c0a54b050be"
+      },
+      "before": {
+        "array_bytes": 15133656,
+        "arrays": 139,
+        "objects": 5,
+        "scalars": 638,
+        "sha256": "e538521cf9e0c1fd1ff0d72fdf3107b52e88a37151416d0681918c0a54b050be"
+      },
+      "financial_qualification": "NOT_PERFORMED_BY_TRANSCODE",
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "original_manifest_sha256": "ba396f0c0b8f69f6384d79b61232c82eb7ad9ccb01061af28dad5a91c928b67a",
+      "original_provenance": {
+        "fidelity": "REAL_PRICES_AND_RATES_MODELED_EXECUTION",
+        "kind": "actual_native"
+      },
+      "packed_encoded_bytes": 854012,
+      "packed_manifest_sha256": "79e6caf3402db9094a0edbfe4ddb5aa8c6f8bc754a9ac2bc6f4fa3719e74f0bd",
+      "packed_segments": 10,
+      "packed_storage": {
+        "allocated_bytes": 954368,
+        "directories": 2,
+        "files": 33,
+        "logical_bytes": 857280
+      },
+      "phases": {
+        "comparison_seconds": 0.2662474908865988,
+        "packed_read_seconds": 0.35440122708678246,
+        "packed_write_seconds": 1.0101775720249861,
+        "source_read_seconds": 0.3581962219905108
+      },
+      "schema": "quantbt.q121167.retained_transcode.v1",
+      "source": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/late-audit/accounts/001",
+      "source_encoded_bytes": 960881,
+      "source_segments": 118,
+      "source_storage": {
+        "allocated_bytes": 2129920,
+        "directories": 2,
+        "files": 330,
+        "logical_bytes": 926812
+      },
+      "status": "PASS_FULL_CAPTURE_TREE_EQUAL",
+      "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/late-audit/packet"
+    },
+    "low-audit": {
+      "after": {
+        "array_bytes": 18006106,
+        "arrays": 139,
+        "objects": 5,
+        "scalars": 782,
+        "sha256": "2698c94cd6ee38f99321dbbe43149d72a043e2d9fcb1adb4a36ce62d74e95720"
+      },
+      "before": {
+        "array_bytes": 18006106,
+        "arrays": 139,
+        "objects": 5,
+        "scalars": 782,
+        "sha256": "2698c94cd6ee38f99321dbbe43149d72a043e2d9fcb1adb4a36ce62d74e95720"
+      },
+      "financial_qualification": "NOT_PERFORMED_BY_TRANSCODE",
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "original_manifest_sha256": "2bb312b3000f155de07357b084830ddda32b3a547d39d5da3a3d179e3eed1c72",
+      "original_provenance": {
+        "fidelity": "REAL_PRICES_AND_RATES_MODELED_EXECUTION",
+        "kind": "actual_native"
+      },
+      "packed_encoded_bytes": 1185724,
+      "packed_manifest_sha256": "086dd403fb4a5c4985052fc0e4d71c5390a3185fa4c5eb12beb2b18a4a42e908",
+      "packed_segments": 11,
+      "packed_storage": {
+        "allocated_bytes": 1294336,
+        "directories": 2,
+        "files": 36,
+        "logical_bytes": 1189108
+      },
+      "phases": {
+        "comparison_seconds": 0.23779756389558315,
+        "packed_read_seconds": 0.3445787411183119,
+        "packed_write_seconds": 1.0094153240788728,
+        "source_read_seconds": 0.35943919885903597
+      },
+      "schema": "quantbt.q121167.retained_transcode.v1",
+      "source": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-audit/accounts/001",
+      "source_encoded_bytes": 1292981,
+      "source_segments": 119,
+      "source_storage": {
+        "allocated_bytes": 2351104,
+        "directories": 2,
+        "files": 333,
+        "logical_bytes": 1146552
+      },
+      "status": "PASS_FULL_CAPTURE_TREE_EQUAL",
+      "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/low-audit/packet"
+    },
+    "low-score": {
+      "after": {
+        "array_bytes": 15852878,
+        "arrays": 116,
+        "objects": 5,
+        "scalars": 698,
+        "sha256": "54d14ec01fc533be02dba37c8d6c79b9aa81732774f1864ff398a5cee9c47ada"
+      },
+      "before": {
+        "array_bytes": 15852878,
+        "arrays": 116,
+        "objects": 5,
+        "scalars": 698,
+        "sha256": "54d14ec01fc533be02dba37c8d6c79b9aa81732774f1864ff398a5cee9c47ada"
+      },
+      "financial_qualification": "NOT_PERFORMED_BY_TRANSCODE",
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "original_manifest_sha256": "e98b6d9abf912eafe01732c992a35b5fe9d3022e8551ac1910e6fe0fed5ce538",
+      "original_provenance": {
+        "fidelity": "REAL_PRICES_AND_RATES_MODELED_EXECUTION",
+        "kind": "actual_native"
+      },
+      "packed_encoded_bytes": 903348,
+      "packed_manifest_sha256": "28f2243c6ffd7b8442a6ab77e844eac977beda4d639875e39a2d27ed04b17c3a",
+      "packed_segments": 10,
+      "packed_storage": {
+        "allocated_bytes": 1003520,
+        "directories": 2,
+        "files": 33,
+        "logical_bytes": 906612
+      },
+      "phases": {
+        "comparison_seconds": 0.22677451185882092,
+        "packed_read_seconds": 0.3670465941540897,
+        "packed_write_seconds": 0.9207435119897127,
+        "source_read_seconds": 0.30758528085425496
+      },
+      "schema": "quantbt.q121167.retained_transcode.v1",
+      "source": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/low-score/accounts/001",
+      "source_encoded_bytes": 981410,
+      "source_segments": 89,
+      "source_storage": {
+        "allocated_bytes": 1728512,
+        "directories": 2,
+        "files": 247,
+        "logical_bytes": 832174
+      },
+      "status": "PASS_FULL_CAPTURE_TREE_EQUAL",
+      "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/low-score/packet"
+    },
+    "mid-audit": {
+      "after": {
+        "array_bytes": 17537387,
+        "arrays": 139,
+        "objects": 5,
+        "scalars": 686,
+        "sha256": "8416a1fa95255e97103ce64a66e02dbbbb835ac4cc4d649b3c71ac8901874fc3"
+      },
+      "before": {
+        "array_bytes": 17537387,
+        "arrays": 139,
+        "objects": 5,
+        "scalars": 686,
+        "sha256": "8416a1fa95255e97103ce64a66e02dbbbb835ac4cc4d649b3c71ac8901874fc3"
+      },
+      "financial_qualification": "NOT_PERFORMED_BY_TRANSCODE",
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "original_manifest_sha256": "433d69af1356374d68f58ca5d01b107aa7665517148b66870cb71e0031384b7f",
+      "original_provenance": {
+        "fidelity": "REAL_PRICES_AND_RATES_MODELED_EXECUTION",
+        "kind": "actual_native"
+      },
+      "packed_encoded_bytes": 1120950,
+      "packed_manifest_sha256": "1c1ed2a7bb51ffd537216f03abe51a4e2412986c9fd2ac4bca4c5c172d4bed0e",
+      "packed_segments": 11,
+      "packed_storage": {
+        "allocated_bytes": 1224704,
+        "directories": 2,
+        "files": 36,
+        "logical_bytes": 1124333
+      },
+      "phases": {
+        "comparison_seconds": 0.28999913088046014,
+        "packed_read_seconds": 0.3697061650454998,
+        "packed_write_seconds": 1.161885960958898,
+        "source_read_seconds": 0.3712845300324261
+      },
+      "schema": "quantbt.q121167.retained_transcode.v1",
+      "source": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-audit/accounts/001",
+      "source_encoded_bytes": 1227706,
+      "source_segments": 119,
+      "source_storage": {
+        "allocated_bytes": 2301952,
+        "directories": 2,
+        "files": 333,
+        "logical_bytes": 1103430
+      },
+      "status": "PASS_FULL_CAPTURE_TREE_EQUAL",
+      "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/mid-audit/packet"
+    },
+    "mid-score": {
+      "after": {
+        "array_bytes": 15448936,
+        "arrays": 116,
+        "objects": 5,
+        "scalars": 666,
+        "sha256": "0f8330093d181a1f2ed933edfa9035357bf4fa116077cca4fc4da231b6348d47"
+      },
+      "before": {
+        "array_bytes": 15448936,
+        "arrays": 116,
+        "objects": 5,
+        "scalars": 666,
+        "sha256": "0f8330093d181a1f2ed933edfa9035357bf4fa116077cca4fc4da231b6348d47"
+      },
+      "financial_qualification": "NOT_PERFORMED_BY_TRANSCODE",
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "original_manifest_sha256": "8bc07a3a61915c6ea3799bb2c311d66594c7828c971f0fc6c988bbe4682a315c",
+      "original_provenance": {
+        "fidelity": "REAL_PRICES_AND_RATES_MODELED_EXECUTION",
+        "kind": "actual_native"
+      },
+      "packed_encoded_bytes": 850629,
+      "packed_manifest_sha256": "bced357fe551b60d8c4b0ca03a48e7c17d9186f3c7c1e44202c17e77a8bd1ffa",
+      "packed_segments": 10,
+      "packed_storage": {
+        "allocated_bytes": 950272,
+        "directories": 2,
+        "files": 33,
+        "logical_bytes": 853892
+      },
+      "phases": {
+        "comparison_seconds": 0.23738383478485048,
+        "packed_read_seconds": 0.3390109420288354,
+        "packed_write_seconds": 0.8877505650743842,
+        "source_read_seconds": 0.3164321731310338
+      },
+      "schema": "quantbt.q121167.retained_transcode.v1",
+      "source": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/mid-score/accounts/001",
+      "source_encoded_bytes": 928151,
+      "source_segments": 89,
+      "source_storage": {
+        "allocated_bytes": 1687552,
+        "directories": 2,
+        "files": 247,
+        "logical_bytes": 801061
+      },
+      "status": "PASS_FULL_CAPTURE_TREE_EQUAL",
+      "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/mid-score/packet"
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 9602031616,
+      "free_inodes": 6134231,
+      "ram_available_bytes": 8515424256,
+      "retained_bytes": 14430208,
+      "scratch_bytes": 4096
+    },
+    "before": {
+      "free_bytes": 9551073280,
+      "free_inodes": 6122253,
+      "ram_available_bytes": 8518991872,
+      "retained_bytes": 14426112,
+      "scratch_bytes": 50966528
+    },
+    "host_pids_checked": 159,
+    "observed_free_delta_bytes": 50958336,
+    "protected_files": 5525,
+    "python_financial_calls": 0,
+    "removed": [
+      {
+        "allocated_file_bytes": 47677440,
+        "files": 11372,
+        "path": ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/scratch/pytest",
+        "symlinks": {
+          "pure-controller-v1/16b83f39eb99218397db612b/alias": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/scratch/pytest/pure-controller-v1/16b83f39eb99218397db612b/real",
+          "pure-controller-v1/96cf78d0b432bea6bd1a60b7/parent": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/scratch/pytest/pure-controller-v1/96cf78d0b432bea6bd1a60b7",
+          "pure-controller-v1/9be5a8dcdb44cb861fcebab2/alias": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/scratch/pytest/pure-controller-v1/9be5a8dcdb44cb861fcebab2/actual",
+          "pure-controller-v1/b51eb449d2c6fe461c4b9ed7/symlink/segment-0000.json": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/scratch/pytest/pure-controller-v1/b51eb449d2c6fe461c4b9ed7/external",
+          "pure-controller-v1/c02525ede94df468375628eb/symlink/intent.json": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/scratch/pytest/pure-controller-v1/c02525ede94df468375628eb/external",
+          "pure-controller-v1/d387bb3d03f2fa8ecf6d3cca/symlink/blobs/.campaign164-store.lock": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/scratch/pytest/pure-controller-v1/d387bb3d03f2fa8ecf6d3cca/external",
+          "pure-controller-v1/f39fcd4f11007e00466bfaa0/other/694735d2026dd25f1fcedb44649393c5ae6c3644b717e84d9cc9f44750c50e2a.blob": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-retained-transcode-01/scratch/pytest/pure-controller-v1/f39fcd4f11007e00466bfaa0/real/694735d2026dd25f1fcedb44649393c5ae6c3644b717e84d9cc9f44750c50e2a.blob"
+        }
+      }
+    ],
+    "source_artifact_evidence_preserved": true,
+    "status": "PASS_HOST_VERIFIED_CLEANUP",
+    "stop_reason": null,
+    "wall_seconds": 3.1793260800186545
+  },
+  "cold_phase_ranges": {
+    "comparison_seconds": {
+      "max_seconds": 0.28999913088046014,
+      "min_seconds": 0.22356396703980863
+    },
+    "packed_read_seconds": {
+      "max_seconds": 0.3697061650454998,
+      "min_seconds": 0.3378384290263057
+    },
+    "packed_write_seconds": {
+      "max_seconds": 1.161885960958898,
+      "min_seconds": 0.8688504199963063
+    },
+    "source_read_seconds": {
+      "max_seconds": 0.3712845300324261,
+      "min_seconds": 0.30758528085425496
+    }
+  },
+  "command_seconds": 77.98332244949415,
+  "commands": {
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/architecture/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "tools/check_module_architecture.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+      "observed_scratch_peak_bytes": 50966528,
+      "observed_tree_peak_rss_bytes": 31346688,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 2.0066262241452932
+    },
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-continuous-audit/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_transcode_lane",
+        "worker",
+        "cold-continuous-audit"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_scratch_peak_bytes": 50966528,
+      "observed_tree_peak_rss_bytes": 120070144,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 4.638212885009125
+    },
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-high-audit/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_transcode_lane",
+        "worker",
+        "cold-high-audit"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_scratch_peak_bytes": 50966528,
+      "observed_tree_peak_rss_bytes": 119058432,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 4.367040753131732
+    },
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-high-score/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_transcode_lane",
+        "worker",
+        "cold-high-score"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_scratch_peak_bytes": 50966528,
+      "observed_tree_peak_rss_bytes": 122568704,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 4.341910975985229
+    },
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-late-audit/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_transcode_lane",
+        "worker",
+        "cold-late-audit"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_scratch_peak_bytes": 50966528,
+      "observed_tree_peak_rss_bytes": 116781056,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 4.610366690903902
+    },
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-low-audit/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_transcode_lane",
+        "worker",
+        "cold-low-audit"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_scratch_peak_bytes": 50966528,
+      "observed_tree_peak_rss_bytes": 127696896,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 4.67986757401377
+    },
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-low-score/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_transcode_lane",
+        "worker",
+        "cold-low-score"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_scratch_peak_bytes": 50966528,
+      "observed_tree_peak_rss_bytes": 122343424,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 4.471000476041809
+    },
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-mid-audit/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_transcode_lane",
+        "worker",
+        "cold-mid-audit"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_scratch_peak_bytes": 50966528,
+      "observed_tree_peak_rss_bytes": 126926848,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 4.951502776006237
+    },
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-mid-score/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_transcode_lane",
+        "worker",
+        "cold-mid-score"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_scratch_peak_bytes": 50966528,
+      "observed_tree_peak_rss_bytes": 119660544,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 4.548817296046764
+    },
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/pure/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_transcode_lane",
+        "worker",
+        "pure"
+      ],
+      "exit_code": 0,
+      "log_sha256": "06ace6b0234e0adb2a833fb031bbb20b20e31be64cc8f2eae4ce366c9afb078c",
+      "observed_scratch_peak_bytes": 50966528,
+      "observed_tree_peak_rss_bytes": 360845312,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": {
+        "financial_calls": 0,
+        "passed": 265
+      },
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 37.2322474361863
+    },
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/reconcile/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_transcode_lane",
+        "worker",
+        "reconcile"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_scratch_peak_bytes": 50966528,
+      "observed_tree_peak_rss_bytes": 63803392,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 2.1357293620239943
+    }
+  },
+  "current_cold_tests": 265,
+  "directory_allocation_reduction_percent": 47.9103726082578,
+  "economics_or_alpha_edge_newly_evaluated": false,
+  "evidence": {
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/continuous-audit/packet-comparison.json": "9f70f34dd870622e7cfd50dd5a98c4d6f719bea9027c1440c6bdd6a3623b30b8",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/continuous-audit/packet/COMMIT": "fa5532500b6f7068368f44c223405df533fe1dc7744a7aa242b7ba0ea4f0fe8f",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/continuous-audit/packet/manifest.json": "fbc1ea1ff0f99910dbb99d75719ce5bb45f2ecb31494e19beacbc680ea7cc55c",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/continuous-audit/result.json": "9f70f34dd870622e7cfd50dd5a98c4d6f719bea9027c1440c6bdd6a3623b30b8",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/high-audit/packet-comparison.json": "97f5d16c98ce65eb03ccd47fa8087677fa7aad36580d3603a65d5eafe2198e11",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/high-audit/packet/COMMIT": "770707ca1a31965894615289fad330b799e20ea7f87d727b2b22b0e93f78b325",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/high-audit/packet/manifest.json": "49826bab7b84a390ef6261049a625a8d46f9b831a0b99a73ea9032f9d5258c01",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/high-audit/result.json": "97f5d16c98ce65eb03ccd47fa8087677fa7aad36580d3603a65d5eafe2198e11",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/high-score/packet-comparison.json": "96ed151256690ff9091ac756d3cd74ccdf3848cda0ee13e2812457a77c4e23b3",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/high-score/packet/COMMIT": "c94b196d6102cfb8ca0a8c6bd9a5aae5acde3c8aff4b825631384bf4148d2547",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/high-score/packet/manifest.json": "c361b5de2e155e044667581ee785424bfd54a24f275b3f963b55a57d9a0b4e92",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/high-score/result.json": "96ed151256690ff9091ac756d3cd74ccdf3848cda0ee13e2812457a77c4e23b3",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/late-audit/packet-comparison.json": "8b98d5eb57ba68f62f8bfa21c53fa70b1ffc2e782b0aacf2f5420386ec5eac53",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/late-audit/packet/COMMIT": "43a41e174622fea112b47662670d8a686a48a4e5a584f6aa5052a0b57248929f",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/late-audit/packet/manifest.json": "79e6caf3402db9094a0edbfe4ddb5aa8c6f8bc754a9ac2bc6f4fa3719e74f0bd",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/late-audit/result.json": "8b98d5eb57ba68f62f8bfa21c53fa70b1ffc2e782b0aacf2f5420386ec5eac53",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/low-audit/packet-comparison.json": "2304bffd2ae60a8d7a5e228b4c43fb0255e95afcd69b7df1c04b4c02a5ece8cf",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/low-audit/packet/COMMIT": "4be2089be0e07e2ab588e04df9d82ab1cb775efdd8a1b9610bcc16f4af3058e3",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/low-audit/packet/manifest.json": "086dd403fb4a5c4985052fc0e4d71c5390a3185fa4c5eb12beb2b18a4a42e908",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/low-audit/result.json": "2304bffd2ae60a8d7a5e228b4c43fb0255e95afcd69b7df1c04b4c02a5ece8cf",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/low-score/packet-comparison.json": "0bc1aa2ce75c0071bfbef7c686d0814c031b249f65bfdec99b2ca9ff424df146",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/low-score/packet/COMMIT": "0ef6dfff080c20b4a0955231f316085f916b88255b1a9b371cf9530f95ceef3c",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/low-score/packet/manifest.json": "28f2243c6ffd7b8442a6ab77e844eac977beda4d639875e39a2d27ed04b17c3a",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/low-score/result.json": "0bc1aa2ce75c0071bfbef7c686d0814c031b249f65bfdec99b2ca9ff424df146",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/mid-audit/packet-comparison.json": "4ab11f5337f5f321b468364cff5c8cf6b6d30b958d34f42b52fa262cb1840d40",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/mid-audit/packet/COMMIT": "bec23972e50384ecceeb5e374ef961f5df59042ab3cb802ef495e2892a2ccd60",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/mid-audit/packet/manifest.json": "1c1ed2a7bb51ffd537216f03abe51a4e2412986c9fd2ac4bca4c5c172d4bed0e",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/mid-audit/result.json": "4ab11f5337f5f321b468364cff5c8cf6b6d30b958d34f42b52fa262cb1840d40",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/mid-score/packet-comparison.json": "d6241ca5214d6e88f0d6cf2321a6e733ed932dc0fdf2376d7b81e7c5453f25ce",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/mid-score/packet/COMMIT": "283c460cc2202b8fc8eebe31f7c5168eb76d38eb129cf77d7a04fbf3d112e86b",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/mid-score/packet/manifest.json": "bced357fe551b60d8c4b0ca03a48e7c17d9186f3c7c1e44202c17e77a8bd1ffa",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cases/mid-score/result.json": "d6241ca5214d6e88f0d6cf2321a6e733ed932dc0fdf2376d7b81e7c5453f25ce",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cleanup/protected.json": "1277790a6842fa22a0c1ab714dc69c0429a8d4a79273dd1074ea96f75d22939e",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/cleanup/receipt.json": "1d1d70f5cc9a4e1d8bca5ced51e2b43718d060da823ec0cbc95c2e33eaf87edf",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/architecture/receipt.json": "df6d33902102a9708de41b7586acc4761c4302867658ce52a063e27f51e660c6",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-continuous-audit/boundary.json": "1cc4d69ab5876a2e829ee6edbb3b608081b2f151d6e86a2606a8e7572cafcfc5",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-continuous-audit/receipt.json": "baea3c81ae92189ee4bfba253fb54347a2114b978a9c94fa69f81b3823c0d651",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-high-audit/boundary.json": "1cc4d69ab5876a2e829ee6edbb3b608081b2f151d6e86a2606a8e7572cafcfc5",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-high-audit/receipt.json": "4af7ae9f74b026ccafa45fd4913ab112e03ec1cd45b57c54d749ed7a0290281c",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-high-score/boundary.json": "1cc4d69ab5876a2e829ee6edbb3b608081b2f151d6e86a2606a8e7572cafcfc5",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-high-score/receipt.json": "f3610a3016a9cdfd40be493078b03487ad03fbc2284b7265e63afad97e2e0d23",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-late-audit/boundary.json": "1cc4d69ab5876a2e829ee6edbb3b608081b2f151d6e86a2606a8e7572cafcfc5",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-late-audit/receipt.json": "46b8147032cbf47ac764c804904d19651778266bae1669c3df0e18dd1d1fecb0",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-low-audit/boundary.json": "1cc4d69ab5876a2e829ee6edbb3b608081b2f151d6e86a2606a8e7572cafcfc5",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-low-audit/receipt.json": "e85f65750b67a64623d0e511b409dbb2c83bf0165db97b0cdaa73f8a7cefaeaf",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-low-score/boundary.json": "1cc4d69ab5876a2e829ee6edbb3b608081b2f151d6e86a2606a8e7572cafcfc5",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-low-score/receipt.json": "e3cfc742e06196aaf3efeb2ffe9ef5687d1473ef279a98d8a00d57d8271dd28e",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-mid-audit/boundary.json": "1cc4d69ab5876a2e829ee6edbb3b608081b2f151d6e86a2606a8e7572cafcfc5",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-mid-audit/receipt.json": "81e03c878630569e4c0fd8524ea7242ad0643eb773da4bb84c3f783031b219d5",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-mid-score/boundary.json": "1cc4d69ab5876a2e829ee6edbb3b608081b2f151d6e86a2606a8e7572cafcfc5",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/cold-mid-score/receipt.json": "870f3237aa1a206f28356864b17a60ec9e95a7d2b6657bdc83bdc483981454b8",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/pure/boundary.json": "1cc4d69ab5876a2e829ee6edbb3b608081b2f151d6e86a2606a8e7572cafcfc5",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/pure/receipt.json": "a96dff58fc61a01dbd762912e94f7b59d88d44d33cbd3025631ab75c558d0243",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/pure/test-results.json": "d86af007a677f94e91c04ec257b65567af27b2bba610b5a3cf266d0ea222b74d",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/reconcile/boundary.json": "1cc4d69ab5876a2e829ee6edbb3b608081b2f151d6e86a2606a8e7572cafcfc5",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/commands/reconcile/receipt.json": "f189b646c99820932e35c0a986ae0d5cca04e1dd3c1a75288b98972c8826ea15",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/reconciliation.json": "02c72abd7d7a13a62dda54d12f4f6ed680ad8153f72eb8db7d1527fb3befa292",
+    ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/seal.json": "16943cd70e511a2307a473e4749f50e97eedd08b1fa8eb8e97aacb652c9c3f8c"
+  },
+  "full_current_carry_qualified": false,
+  "full_study_writer_qualified": false,
+  "mandatory_remaining": [
+    "score_wrapper_request_registry_complete_study_ledger_writer",
+    "execution_forward_phase_cost_and_feasible_whole_queue_clock_disk_admission",
+    "full28x128_mature_meta_continuous_public_return",
+    "legacy_native_owners_mode1_matched_soak_resources",
+    "phase16_8_final_artifacts_installed_coverage_docs_handoff"
+  ],
+  "new_builds": 0,
+  "new_native_accounts": 0,
+  "new_optimizer_proposals": 0,
+  "original_packets_unchanged": true,
+  "packed_codec_accounted_encoded_bytes": 7635359,
+  "packed_directory_allocated_bytes": 8474624,
+  "packed_files": 279,
+  "peak_observed_rss_bytes": 360845312,
+  "peak_observed_scratch_bytes": 50966528,
+  "public_speedup_qualified": false,
+  "schema": "quantbt.q121167.retained_transcode_result.v1",
+  "source_codec_accounted_encoded_bytes": 8403353,
+  "source_data_arrays": 1043,
+  "source_directory_allocated_bytes": 16269312,
+  "source_files": 2398,
+  "source_logical_array_bytes": 131143959,
+  "source_pins_manifest": {
+    "path": ".maturin/q121-16-7/attempt-001/carry-retained-transcode-01/seal.json",
+    "pins": 4356,
+    "sha256": "16943cd70e511a2307a473e4749f50e97eedd08b1fa8eb8e97aacb652c9c3f8c"
+  },
+  "status": "PASS_EIGHT_REAL_RETAINED_PACKETS_FULL_TREE_EQUAL",
+  "whole_phase_qualified": false
+}

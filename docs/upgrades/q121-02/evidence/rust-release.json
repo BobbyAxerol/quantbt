@@ -1,0 +1,9 @@
+{
+  "ignored": 0,
+  "passed": 18,
+  "profile": "release",
+  "raw_log_sha256": "42a493fc3600b0f98a36c898e2ed0a727da8dec42e9fa931d7394afd330f0bc8",
+  "scope": "PURE_RUST_DOMAIN_UNIT_ONLY_NOT_EXTENSION",
+  "source_commit": "15c6a7e",
+  "status": "PASS"
+}

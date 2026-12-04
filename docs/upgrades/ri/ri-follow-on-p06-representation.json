@@ -1,0 +1,386 @@
+{
+  "schema": "quantbt.ri.follow_on_response_study.v1",
+  "phase": 6,
+  "status": "REVIEW_READY_LOCAL_SCOPE",
+  "source": {
+    "ri": "87e5d09e46b379547b892dc2b877dbb06f4a8a3c",
+    "q121": "cfdb48f375f00bf3832afe80edf5d1b0bd024523",
+    "candidate_commit": "3a778aa47218e391fb81381a72570dfec92ca11a",
+    "candidate_tree": "3953f795b69bc1061a67afabe326809b1e4117ba",
+    "overlay_files": [
+      "src/quantbt/diagnostics/decisions/report.py",
+      "src/quantbt/diagnostics/decisions/response_estimators.py",
+      "src/quantbt/diagnostics/decisions/response_study.py",
+      "tests/diagnostics/test_regime_response_estimators.py",
+      "tests/diagnostics/test_regime_response_study.py"
+    ],
+    "source_pack": {
+      "sha256": "72e5368bfbbad2c7d98325d78c46759095aeb8705a799e01733277802c9c153f",
+      "bytes": 1416472,
+      "candidate_commit": "3a778aa47218e391fb81381a72570dfec92ca11a",
+      "candidate_tree": "3953f795b69bc1061a67afabe326809b1e4117ba",
+      "exact_parents": [
+        "cfdb48f375f00bf3832afe80edf5d1b0bd024523",
+        "87e5d09e46b379547b892dc2b877dbb06f4a8a3c"
+      ]
+    }
+  },
+  "q121": {
+    "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "terminal_sha256": "5d8239fe5e15eca9824340693ec240301c2777ba6455a0b545dfa676b73d1929",
+    "changed": 3,
+    "missing": 15988
+  },
+  "registration": {
+    "event": "ADMITTED_DEVELOPMENT_CONTROL_V2_BEFORE_FIRST_MODEL_RUN",
+    "utc": "2026-11-28T19:36:00.498628+00:00",
+    "correction": "The v1 fixture evaluation clock began at 250. Move evaluation clocks by 20 to match registered first origin 270 and fit readiness 251.",
+    "retained_v1_sha256": "afd03c099ae887b8ba82bdd67bff0d8c88d68a682520a23d56d426937599574d",
+    "registered_v2_sha256": "4a232fac4fc06550c63ce51474a6e9b6f969851778a80886f67cfe12068e501c",
+    "prior_runs": [
+      "Probability arithmetic only; no roster, fitted response or evaluation output read."
+    ],
+    "outcome_values_and_order_changed": false,
+    "holdout_looks": 0
+  },
+  "archive": {
+    "receipt": "docs/upgrades/ri/ri-goal-p09-confirmation-admission.json",
+    "sha256": "0d76a976aa10ebc0e005beae9da37245bdadeb2010ff06318435e1e520bc49f3",
+    "outcomes_read": 0,
+    "looks": 0
+  },
+  "package_members": 804,
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/follow-on-representation-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "2918f473702b2af037c105ffba13ecd856570d0238bdf10a06e4c16ff9bb7aa8",
+      "bytes": 2495948
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/follow-on-representation-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "a5c3a8476da617b1b1c58034fc256e190a8562a98745768462ac36fdf83c0bc9",
+      "bytes": 2102545
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/follow-on-representation-01/attempt-002/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "2918f473702b2af037c105ffba13ecd856570d0238bdf10a06e4c16ff9bb7aa8",
+      "bytes": 2495948
+    }
+  },
+  "environments": {
+    "source": {
+      "tests": 160,
+      "wall_seconds": 39.79,
+      "max_rss_kib": 199128,
+      "log_sha256": "9de08cff92a1e651e7b4c6b17d10e8d515452286334d71760a3bda6af65a541d",
+      "cold_log_sha256": "169295c1f1bed230342c4805628ac8689450b018ff8301e31c16191d407eef92",
+      "controls": {
+        "positive": "8eb77d9789c065cfc6b1513a4d7371d2f9c6d86b3fae447c71d90b8e7a84198b",
+        "null": "c3aff1e3aab910170003aad178413fa9758f40a66157fe2cedf6c658aa331e5b",
+        "estimands": "c834794f5b43111b6b763c0b6d8f593ec3e63a12d87fc996d98eed47654b65dd"
+      }
+    },
+    "wheel": {
+      "tests": 160,
+      "wall_seconds": 41.51,
+      "max_rss_kib": 199984,
+      "log_sha256": "3751b120a862c4e7f2445006ce93f1e56d059a6400d1a371242185721bd53a02",
+      "cold_log_sha256": "bfea5efd4c3dd6fe254341ac10f2483e162f8b44ae86ea687befe67b6cc96a33",
+      "controls": {
+        "positive": "8eb77d9789c065cfc6b1513a4d7371d2f9c6d86b3fae447c71d90b8e7a84198b",
+        "null": "c3aff1e3aab910170003aad178413fa9758f40a66157fe2cedf6c658aa331e5b",
+        "estimands": "c834794f5b43111b6b763c0b6d8f593ec3e63a12d87fc996d98eed47654b65dd"
+      }
+    },
+    "sdist-wheel": {
+      "tests": 160,
+      "wall_seconds": 39.99,
+      "max_rss_kib": 193968,
+      "log_sha256": "e3e0318fe3191edb18dbae9f006c9f48a4dfbc5e6bb8f3b04de56c31ce59ea45",
+      "cold_log_sha256": "cd2064f09956b0017e53fcdd655a255df9202aa3c45b0e59f11405a8506f3398",
+      "controls": {
+        "positive": "8eb77d9789c065cfc6b1513a4d7371d2f9c6d86b3fae447c71d90b8e7a84198b",
+        "null": "c3aff1e3aab910170003aad178413fa9758f40a66157fe2cedf6c658aa331e5b",
+        "estimands": "c834794f5b43111b6b763c0b6d8f593ec3e63a12d87fc996d98eed47654b65dd"
+      }
+    }
+  },
+  "failures": [
+    {
+      "key": "ri-response-public",
+      "reason": "Synthetic test tried to construct a holdout catalog; the catalog denied it before opening any file.",
+      "sha256": "4b648bcf5b74a6807fc73eca995d07148901206fb7d199f0ad1470d37e8513f1"
+    },
+    {
+      "key": "source-final-tests",
+      "reason": "Historical Q121-16.2 source SHA mismatch at endpoint.py.",
+      "sha256": "4a7e2ca53f325e2ede30f0e18d2f15e2f45d453e466677c4be833b10c4c3d3da"
+    },
+    {
+      "key": "source-scoped-tests",
+      "reason": "Absolute test selector did not match the historical node id; test ran again.",
+      "sha256": "69fbb9cee93f08dcc6a9ac86d06986dd49c3a33fae870075687688387ec86353"
+    }
+  ],
+  "current_source_accessor_proof": {
+    "result": {
+      "src/quantbt/endpoint.py": {
+        "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe",
+        "methods": 1
+      },
+      "src/quantbt/core/types.py": {
+        "sha256": "53062b561afb285673d7460219423fee73c4374114be3b275dd0aa796b3db88c",
+        "methods": 1
+      },
+      "src/quantbt/core/results.py": {
+        "sha256": "0b031febfe9a8b42a07ae14c4db028b2d7af54f35cc1c6766efd55610af8694b",
+        "methods": 4
+      }
+    },
+    "log_sha256": "66833b48e09f794d2417f8973052dc18efefd78e5866b458428ab67d184c8dac"
+  },
+  "positive": {
+    "loss_differences": {
+      "combined_minus_full_source": -0.0003999574875119566,
+      "full_source_minus_no_context": 0.0,
+      "labels_minus_full_source": -0.0003999574875119566
+    },
+    "mean_squared_error": {
+      "A_NO_CONTEXT": 0.00039999999999999996,
+      "B_FULL_SOURCE_FEATURES": 0.00039999999999999996,
+      "C_LABELS_ONLY": 4.25124880433607e-08,
+      "D_FEATURES_AND_LABELS": 4.251248804336356e-08
+    },
+    "paired_groups": 24,
+    "ranking": {
+      "comparable_pairs": 144,
+      "concordance": {
+        "A_NO_CONTEXT": 0.5,
+        "B_FULL_SOURCE_FEATURES": 0.5,
+        "C_LABELS_ONLY": 1.0,
+        "D_FEATURES_AND_LABELS": 1.0
+      }
+    },
+    "status": "DESCRIPTIVE_EVALUATION",
+    "uncertainty": {
+      "block_size": 4,
+      "complete_groups": 24,
+      "draws": 256,
+      "family_confidence": 0.9,
+      "intervals": {
+        "combined_minus_full_source": [
+          -0.00039995748751195663,
+          -0.00039995748751195663
+        ],
+        "full_source_minus_no_context": [
+          0.0,
+          0.0
+        ],
+        "labels_minus_full_source": [
+          -0.00039995748751195663,
+          -0.00039995748751195663
+        ]
+      },
+      "method": "PAIRED_ORDERED_ORIGIN_GROUP_BLOCKS_BONFERRONI",
+      "reason": null,
+      "registered_groups": 24,
+      "seed": 7311906,
+      "status": "CONDITIONAL_FIXED_FIT",
+      "whole_blocks": 6
+    }
+  },
+  "null": {
+    "loss_differences": {
+      "combined_minus_full_source": 0.0,
+      "full_source_minus_no_context": 0.0,
+      "labels_minus_full_source": 0.0
+    },
+    "mean_squared_error": {
+      "A_NO_CONTEXT": 0.00039999999999999996,
+      "B_FULL_SOURCE_FEATURES": 0.00039999999999999996,
+      "C_LABELS_ONLY": 0.00039999999999999996,
+      "D_FEATURES_AND_LABELS": 0.00039999999999999996
+    },
+    "paired_groups": 24,
+    "ranking": {
+      "comparable_pairs": 144,
+      "concordance": {
+        "A_NO_CONTEXT": 0.5,
+        "B_FULL_SOURCE_FEATURES": 0.5,
+        "C_LABELS_ONLY": 0.5,
+        "D_FEATURES_AND_LABELS": 0.5
+      }
+    },
+    "status": "DESCRIPTIVE_EVALUATION",
+    "uncertainty": {
+      "block_size": 4,
+      "complete_groups": 24,
+      "draws": 256,
+      "family_confidence": 0.9,
+      "intervals": {
+        "combined_minus_full_source": [
+          0.0,
+          0.0
+        ],
+        "full_source_minus_no_context": [
+          0.0,
+          0.0
+        ],
+        "labels_minus_full_source": [
+          0.0,
+          0.0
+        ]
+      },
+      "method": "PAIRED_ORDERED_ORIGIN_GROUP_BLOCKS_BONFERRONI",
+      "reason": null,
+      "registered_groups": 24,
+      "seed": 7311906,
+      "status": "CONDITIONAL_FIXED_FIT",
+      "whole_blocks": 6
+    }
+  },
+  "model_sensitivity": {
+    "coverage": 2,
+    "declared": 3,
+    "model_range": [
+      -0.003,
+      0.002
+    ],
+    "scenarios": {
+      "HIGH_COST_STRESS": {
+        "groups": 24,
+        "mean_net_delta": -0.003,
+        "status": "OBSERVED_COMMON_COHORT"
+      },
+      "PINNED_BASE_COST": {
+        "groups": 24,
+        "mean_net_delta": 0.002,
+        "status": "OBSERVED_COMMON_COHORT"
+      },
+      "UNOBSERVED_EXECUTION": {
+        "reason": "SCENARIO_EVIDENCE_NOT_SUPPLIED",
+        "status": "UNAVAILABLE"
+      }
+    },
+    "scope": "TESTED_EXECUTION_ASSUMPTIONS",
+    "uncertainty_kind": "SCENARIO_SENSITIVITY",
+    "unit": "decimal_return"
+  },
+  "estimands": {
+    "direct_response": {
+      "conditional_mean": 0.8,
+      "observed": true,
+      "scope": "FINITE_EXACT_FEATURE_CELL",
+      "semantics": "DIRECT_CONDITIONAL_RESPONSE",
+      "support": 10
+    },
+    "forecast_probability": 0.8,
+    "fractional_attribution": {
+      "absent_mean": 0.31999999999999995,
+      "absent_weight": 10.0,
+      "naive_mixture_control": 0.608,
+      "naive_mixture_scope": "UNQUALIFIED_ECONOMIC_RESPONSE",
+      "overall_mean": 0.5,
+      "present_mean": 0.68,
+      "present_weight": 10.0,
+      "sample_count": 20,
+      "scope": "DESCRIPTIVE_ONLY",
+      "semantics": "FRACTIONAL_ATTRIBUTION",
+      "status": "OBSERVED",
+      "weighted_contributions": [
+        0.34,
+        0.15999999999999998
+      ]
+    },
+    "latent_response": {
+      "assumptions": "Y equals a Bernoulli state at each probability",
+      "expected_value": 0.8,
+      "model_id": "6835c6acb803b1835f9f97c882a5630071ea18e2a1fe0747d07ee8095acb15da",
+      "semantics": "LATENT_MIXTURE_RESPONSE",
+      "status": "ASSUMPTION_SCOPED"
+    },
+    "unit": "binary_outcome"
+  },
+  "coverage": [
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        26,
+        27
+      ],
+      "scope": "Frozen 48-group synthetic matched response arms"
+    },
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        28
+      ],
+      "scope": "Literal probability estimands and representation alias controls"
+    },
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        29
+      ],
+      "scope": "Clock/failed rows, paired inference and scenario scope"
+    },
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        30
+      ],
+      "scope": "Source, wheel, rebuilt-sdist parity on zero-look development receipts"
+    }
+  ],
+  "open_gates": {
+    "response_generalization": "RI-03/RI-07 own unobserved response data, live feature/label horizons and full-fit uncertainty.",
+    "economic_policy": "Study owner and Q121 own actual matched cost, decision and account outcome sources.",
+    "independent_confirmation": "Data owner and independent reviewer own the untouched manifest, cutoff, grant and review.",
+    "inherited_custody": "Q121 and original custodians own 15988 missing and 3 changed paths."
+  },
+  "approval": {
+    "local_scope": "RECORDED",
+    "next_phase": "PHASE_07_ADVANCE_APPROVAL",
+    "holdout": "SEPARATE",
+    "new_replay": "SEPARATE",
+    "ci": "SEPARATE",
+    "merge": "SEPARATE",
+    "release": "SEPARATE"
+  },
+  "cleanup": [
+    {
+      "allocated_scratch_bytes": 548864,
+      "observed_free_bytes": 552960,
+      "remaining_scratch_bytes": 0,
+      "protected_paths": 39,
+      "retained_bytes": 66034,
+      "reviewed_process_entries": 189,
+      "before": {
+        "bytes": 5587816448,
+        "inodes": 5558485
+      },
+      "after": {
+        "bytes": 5588369408,
+        "inodes": 5558563
+      },
+      "sha256": "e203e638d92c9bca1ec78b85d450a7aa39e780a0a8cc0c6f2a7f24d556de161b"
+    },
+    {
+      "allocated_scratch_bytes": 117067776,
+      "observed_free_bytes": 117071872,
+      "remaining_scratch_bytes": 0,
+      "protected_paths": 90,
+      "retained_bytes": 9418529,
+      "reviewed_process_entries": 178,
+      "before": {
+        "bytes": 5477052416,
+        "inodes": 5556247
+      },
+      "after": {
+        "bytes": 5594124288,
+        "inodes": 5566007
+      },
+      "sha256": "87674096316b4c6892df9ee6cc486b3d45ee2d14a9d160ae9057f190ee95f117"
+    }
+  ]
+}

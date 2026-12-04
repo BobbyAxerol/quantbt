@@ -1,0 +1,129 @@
+{
+  "base_commit": "f4df279eb95d06ecaa6f05f1106abe9764748f35",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "9146ef63b19ac05b8c4a6cbb592ec48bca17abf52570526c5ae647880b13d0b7",
+  "cold_pending_and_working_packets": {
+    "core_wheel_sha256": "c6ed3edf7e140f5bfe6a8e4f61eb6bbf9076dbd306050f0c03a7ce8865d32f80",
+    "native_elf_sha256": "b48e5a6e704bce8e15f6a436bbb511c682c61992a6197f661df053aa5da99332",
+    "pid": 1480028,
+    "rows": {
+      "isolated": {
+        "historical_accepted_fills": [
+          [
+            104,
+            0,
+            15,
+            -1,
+            "100"
+          ]
+        ],
+        "historical_reserve": 52,
+        "pending": {
+          "raw_sha256": "2abfb09d77afdf0ab43f9f7336041f9df15bdd264d5aaa9b8bf131156f55963e",
+          "stored_sha256": "c5bcc98098894c5c32b2e0f82f7bfe33771762a3f2969fc068a008eefc9793da"
+        },
+        "recovered_fills": [
+          [
+            103,
+            0,
+            11,
+            -1,
+            "100"
+          ],
+          [
+            104,
+            0,
+            15,
+            -1,
+            "100"
+          ]
+        ],
+        "working": {
+          "raw_sha256": "cbd8b9c105d5564077599c8c38ac63e461dc21fc4792749b2cf041741ed113e6",
+          "stored_sha256": "ace7b7c4c98ab5aee37331866beca623b1b07a02beb60132c67ebcfd1763e571"
+        },
+        "working_packet_disposition": "REFUSED_OFF_GRID_RESERVATION"
+      },
+      "pooled-cross": {
+        "historical_accepted_fills": [
+          [
+            104,
+            0,
+            15,
+            -1,
+            "100"
+          ]
+        ],
+        "historical_reserve": 52,
+        "pending": {
+          "raw_sha256": "ae2b749841cf762a68d11e8b8b22cbd6c1a849394f5da1b5fcf975e108fb5ab2",
+          "stored_sha256": "552440582ce3c8924fa84923448c30cb555a99733f96247359b692aa6c26ed7b"
+        },
+        "recovered_fills": [
+          [
+            103,
+            0,
+            11,
+            -1,
+            "100"
+          ],
+          [
+            104,
+            0,
+            15,
+            -1,
+            "100"
+          ]
+        ],
+        "working": {
+          "raw_sha256": "94b539345095777f19b15421182c239e9a721ecc4d0236a6e39c2e108e4dcef6",
+          "stored_sha256": "a8d50e51b7b778bcf70ad582f6e783b6a6a663556a58dfc6152cbc455b2597b7"
+        },
+        "working_packet_disposition": "REFUSED_OFF_GRID_RESERVATION"
+      }
+    },
+    "scratch_absent": true
+  },
+  "core_sdist_sha256": "8be07d82141054c18a87a9e6730dc40df347df1a95a3ba6af1f0d73f5a58a6c3",
+  "core_wheel_sha256": "c6ed3edf7e140f5bfe6a8e4f61eb6bbf9076dbd306050f0c03a7ce8865d32f80",
+  "junit_sha256": {
+    "direct-wheel": "1ce40fe505b622ca5e59433dc87281098d8ef02dddfc5a772823752574c92ea0",
+    "green-02": "e3db2ae93b7bea5bf709b4094dfc8c78aa2531eebee5dc03507b6ef0fdd4c8b2",
+    "sdist-wheel": "ff0d8c4894698c43d124ab2c7cc680de44737b706ec057b58fd171f1c3fe83b8"
+  },
+  "mixed_pair": {
+    "core_wheel_sha256": "c6ed3edf7e140f5bfe6a8e4f61eb6bbf9076dbd306050f0c03a7ce8865d32f80",
+    "native_elf_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "pid": 1480139,
+    "rows": {
+      "isolated": {
+        "component_and_envelope": "REFUSED_PREDECESSOR"
+      },
+      "pooled-cross": {
+        "component_and_envelope": "REFUSED_PREDECESSOR"
+      }
+    },
+    "scratch_absent": true
+  },
+  "native_elf_sha256": "b48e5a6e704bce8e15f6a436bbb511c682c61992a6197f661df053aa5da99332",
+  "native_wheel_sha256": "b2918e57bf6e17d57d6fcf4cc672148860c9e09c61660f535c49787a07d859ab",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_tests": {
+    "failed": 4,
+    "junit_sha256": "0a0ed8e036d45068a39ba12fd2ac51607aa18371d9e1371903a34073d9363744",
+    "passed": 2
+  },
+  "qualified_tests": {
+    "direct-wheel": 10,
+    "green-02": 119,
+    "sdist-wheel": 10
+  },
+  "rust_qualification": {
+    "engine_ignored": 12,
+    "engine_passed": 1035,
+    "product_passed": 47
+  },
+  "status": "SCOPED_NATIVE_MODELED_PRICE_GRID_RESERVE_PASS",
+  "whole_requested_program_complete": false
+}

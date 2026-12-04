@@ -1,0 +1,157 @@
+{
+  "actual_recipe": {
+    "allocator": "inverse_vol",
+    "block_size": 8,
+    "confidence": 0.95,
+    "draws": 1024,
+    "evaluation_end_ns": 33177600000000000,
+    "evaluation_start_ns": 11059200000000000,
+    "factor_runs": [],
+    "lags": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "max_discrete_states": 16,
+    "max_weight": 1.0,
+    "mi_bins": [],
+    "min_blocks": 16,
+    "min_pair": 16,
+    "min_tail_mass": 4.0,
+    "recipe_id": "owner-approved-synthetic-v1",
+    "rolling_window": 32,
+    "seed": 731,
+    "shrinkage": 0.1,
+    "tail_mass": 0.1
+  },
+  "global_default_changed": false,
+  "mandate": {
+    "allocator_cost_per_period": 0.0,
+    "candidate_cap": 1.0,
+    "candidate_role": "diversifier",
+    "cash_return_per_period": 0.0,
+    "dd_noninferiority": 0.02,
+    "es_noninferiority": 0.002,
+    "funding_rule": "proportional",
+    "initial_capital": 20000.0,
+    "materiality": 5e-05,
+    "replacement": null,
+    "reserve_floor": 0.0,
+    "sizes": [
+      0.0,
+      0.05,
+      0.1
+    ]
+  },
+  "registration": {
+    "baseline": "9800fea",
+    "benchmark_registration": {
+      "claim": "BOUNDED_NEW_PUBLIC_WORKLOAD_NO_VERSION_SPEEDUP",
+      "measure": [
+        "prepare",
+        "dependence",
+        "contribution_inference",
+        "serialization",
+        "render"
+      ],
+      "repeats": 5,
+      "rows": [
+        384,
+        2048
+      ],
+      "runs": 3
+    },
+    "cleanup_forecast": {
+      "incremental_peak_bytes": 268435456,
+      "protect": "source, artifacts, all historical/current receipts, existing environment/offline dependencies, private data",
+      "remove": "EXACT_REGISTERED_INACTIVE_SCRATCH_AFTER_HOST_PID_FD_MAP_CHECKS"
+    },
+    "delegates": "STATIC_MAP_OR_DISJOINT_AUTHOR_NO_IMPORT_TEST_BUILD_NETWORK",
+    "execution_owner": "MAIN_ONLY",
+    "fixture_recipe": {
+      "calendar": "UTC_24x7",
+      "candidate_role": "diversifier_or_replacement",
+      "capital_usd": 20000,
+      "cash_yield_and_allocator_cost": "EXPLICIT_PER_PERIOD_NOT_DOUBLE_SLEEVE_FEES",
+      "dd_noninferiority": 0.02,
+      "es_noninferiority": 0.002,
+      "frequency": "daily",
+      "materiality": 5e-05,
+      "primary": "mean_net_return_per_day",
+      "rebalance": "daily_pre_return",
+      "scope": "PUBLIC_SYNTHETIC_CONFORMANCE_NOT_GLOBAL_DEFAULT_OR_ALPHA_EDGE",
+      "sizes": [
+        0.0,
+        0.05,
+        0.1
+      ]
+    },
+    "limits": {
+      "concurrent_build_or_test_owners": 1,
+      "cpu_threads": 1,
+      "disk_reserve_bytes": 5368709120,
+      "network": "NONE",
+      "new_environments": 0,
+      "optimizer_or_private_alpha_runs": 0,
+      "retained_bytes": 67108864,
+      "scratch_bytes": 4294967296,
+      "suite_timeout_seconds": 900,
+      "working_rss_bytes": 2147483648
+    },
+    "native_build": "NONE_REUSE_EXACT_Q12112_ARTIFACT_IF_REQUIRED",
+    "owner_lock": ".maturin/q121-runtime-owner.lock",
+    "publication": "NOT_AUTHORIZED",
+    "schema": "quantbt.q12114.test_execution_plan.v1",
+    "scratch_inventory": [
+      ".maturin/q121-14/attempt-001/scratch/cargo",
+      ".maturin/q121-14/attempt-001/scratch/pytest",
+      ".maturin/q121-14/attempt-001/scratch/numba",
+      ".maturin/q121-14/attempt-001/scratch/hypothesis",
+      ".maturin/q121-14/attempt-001/scratch/native-import",
+      ".maturin/q121-14/attempt-001/scratch/native-import-v2",
+      ".maturin/q121-14/attempt-001/scratch/native-import-v3",
+      ".maturin/q121-14/attempt-001/scratch/native-import-v4"
+    ],
+    "skip_or_timeout_is_pass": false,
+    "source_scope": "ALL_SRC_RUST_CURRENT_APF_METRICS_DIAGNOSTICS_AND_HARNESS",
+    "statistics_recipe": {
+      "block_days": 8,
+      "bootstrap_draws": 1024,
+      "covariance": "sample_ddof1_shrink_diagonal_0.10",
+      "es_tail_mass": 0.1,
+      "evaluation_days": 256,
+      "factor_allocator": "TRAIN_ONLY_AVAILABLE_PREFIX",
+      "family_confidence": 0.95,
+      "inference_scope": "FROZEN_OUTCOME_CONDITIONAL_ON_FIT",
+      "lags": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "mi": "EXPLICIT_DISCRETE_OR_FIXED_BINS_NO_JITTER",
+      "min_evaluation_blocks": 16,
+      "min_pair_observations": 16,
+      "min_tail_effective_observations": 4,
+      "null_control_seeds": [
+        731,
+        732,
+        733,
+        734,
+        735,
+        736,
+        737,
+        738
+      ],
+      "rolling_days": 32,
+      "seed": 731,
+      "train_days": 128
+    },
+    "status": "OWNER_APPROVED_IMPLEMENTATION_ADMITTED_TESTS_NOT_RUN"
+  },
+  "schema": "quantbt.q12114.recipes.v1",
+  "source_recipe_id": "e2ab7b507aff23e1e3beba9b15036cdd670e0fb288c50dc5457f8fe73b9737a0"
+}

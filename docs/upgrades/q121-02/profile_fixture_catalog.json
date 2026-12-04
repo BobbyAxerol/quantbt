@@ -1,0 +1,46 @@
+{
+  "basis": "SYNTHETIC_ONLY",
+  "legacy_lowering_subset": [
+    {
+      "fields": [
+        "policy"
+      ],
+      "kind": "product",
+      "policy": "linear_quote_v1"
+    },
+    {
+      "fields": [
+        "policy",
+        "rate"
+      ],
+      "kind": "fee",
+      "policy": "one_way_quote_rate_v1"
+    },
+    {
+      "fields": [
+        "policy"
+      ],
+      "kind": "carry",
+      "policy": "disabled_v1"
+    },
+    {
+      "fields": [
+        "policy",
+        "leverage_limit"
+      ],
+      "kind": "risk",
+      "policy": "linear_gross_cross_v1"
+    },
+    {
+      "fields": [
+        "policy"
+      ],
+      "kind": "settlement",
+      "policy": "quote_cash_v1"
+    }
+  ],
+  "new_products_execution": "NOT_QUALIFIED",
+  "other_profile_payloads": "REJECT_ON_LEGACY_LOWERING",
+  "schema": "quantbt.q12102.profile_catalog.v1",
+  "tests": "tests/contracts/test_q121_identity_profiles.py"
+}

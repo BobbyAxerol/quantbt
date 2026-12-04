@@ -1,0 +1,151 @@
+{
+  "base_commit_tree": [
+    "46164ee454984aff7749cb06c55f3fb86af7fea7",
+    "fe5d276fef2a27beb9d252feb7735833db050618"
+  ],
+  "cleanup": {
+    "attempt-198": {
+      "inventory": [
+        "cache",
+        "tmp"
+      ],
+      "observed_free_bytes": 12288,
+      "observed_free_inodes": 3,
+      "pids": 185,
+      "pinned_files": 9,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    },
+    "attempt-198-source": {
+      "inventory": [
+        "cache",
+        "mpl",
+        "native",
+        "numba",
+        "tmp",
+        "uv"
+      ],
+      "observed_free_bytes": 32694272,
+      "observed_free_inodes": 21,
+      "pids": 185,
+      "pinned_files": 5,
+      "source_matches_tested_overlay": true,
+      "status": "PASS_CUSTODY"
+    }
+  },
+  "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+  "elf_sha256": "baa0d29e802ace4be27638d2bf91a772e3a5f07e980d686d61ec649022fa532e",
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-198-prep/cleanup.py": "c273d0e616ee8b779b4cf76cccd9c52559a56e328d68da158f66cfef0281f3b1",
+    ".maturin/convergence-acceptance/attempt-198-prep/run_native.py": "1a1c22e802afd41af8f533eafab4faa3101031f6f2df8e2d25424c378eda4002",
+    ".maturin/convergence-acceptance/attempt-198-prep/run_source.py": "2ffbde1f4fee30ba0a352bd4668e22f8701f62809a20f78db1028eec894e3815",
+    ".maturin/convergence-acceptance/attempt-198-source/cleanup.json": "7a08bd6147b9569d7053d10ea402de456bfe1f86e140b64b54dd6c8e730a4ad4",
+    ".maturin/convergence-acceptance/attempt-198-source/entry.json": "86adcbadeba0b96bcd6d2f551a4bc6c804b346dc0abba302508d991374866604",
+    ".maturin/convergence-acceptance/attempt-198-source/install.log": "3e197b243687136ec90ac55e0a828b48a05552b44282c4f192605f0b61204171",
+    ".maturin/convergence-acceptance/attempt-198-source/pytest.log": "b8c01bc6aa6b92fc286fb3cf6ad2fec6c2699582c31215c6bbfad03c979a4b13",
+    ".maturin/convergence-acceptance/attempt-198-source/pytest.time": "904921d52e3a611904f19769a7c5abfe41126bd4d800c80e119ec87671791295",
+    ".maturin/convergence-acceptance/attempt-198-source/pytest.xml": "d2d8ac5e979cfa437d3d892e8c2549e1159b2ccd42168a1b886bbfa425466840",
+    ".maturin/convergence-acceptance/attempt-198/cleanup.json": "bbb3f73bed2c383a9119ee993275ced954637bcbfc5de9d458826e56fea483e8",
+    ".maturin/convergence-acceptance/attempt-198/entry.json": "f2adc396fb59a234edfcc8cdeeef6bcfc6eedff1c889c2ea8e330af2fcea3f89",
+    ".maturin/convergence-acceptance/attempt-198/native.json": "bac033a42ce04365213bd2231a12a2ce038551e4a658c638d7c92566773f962a",
+    ".maturin/convergence-acceptance/attempt-198/native.log": "6c4cd5f336fc581cf37f381f575a351cfd5b7393dcc0f5a18198119244a6a594",
+    ".maturin/convergence-acceptance/attempt-198/native.time": "10eee4f989d0c9b6b43f07554345aebbd3e6bd6c6161a4292c69e370dd1942f4",
+    ".maturin/convergence-acceptance/attempt-198/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "1e78144174dc953ef8aff9135f0fac006d1f7dbce3bc37754bc9fd67bef5f01e",
+    ".maturin/convergence-acceptance/attempt-198/rust-engine.json": "cab86923c80f0a7d9dbac984727627be7faf9916a1701b3af18c39f68c5d6b3a",
+    ".maturin/convergence-acceptance/attempt-198/rust-engine.log": "da709200051a2817f6b6a5ccb767aae39a96b8d4652c3af06d97070a2ed41dc6",
+    ".maturin/convergence-acceptance/attempt-198/rust-engine.time": "e7a3f8bca235f98adfc43b5965226d8d04d270fd43dfc2df9c302c7d53f17ab8",
+    ".maturin/convergence-acceptance/attempt-198/wheel.json": "522455acdd1f6252c5f9e1c1f57cb06cef3dbe0c06dbdd6ac58136e1c913595b"
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sections": [
+      "10.7",
+      "COR-12",
+      "TRG-04",
+      "TRG-07",
+      "MTX-08"
+    ],
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "lifecycle_selectors": [
+    "test_amend_checkpoint_preserves_live_revision_and_late_receipt[amended-with-held-reports-SEALED_BATCH_FEEDBACK]",
+    "test_amend_checkpoint_preserves_live_revision_and_late_receipt[amended-with-held-reports-SEQUENTIAL_FEEDBACK]",
+    "test_amend_checkpoint_preserves_live_revision_and_late_receipt[queued-amend-SEALED_BATCH_FEEDBACK]",
+    "test_amend_checkpoint_preserves_live_revision_and_late_receipt[queued-amend-SEQUENTIAL_FEEDBACK]",
+    "test_amend_priority_preserves_native_lattice_rank[increase-loses-rank-SEALED_BATCH_FEEDBACK]",
+    "test_amend_priority_preserves_native_lattice_rank[increase-loses-rank-SEQUENTIAL_FEEDBACK]",
+    "test_amend_priority_preserves_native_lattice_rank[reduce-keeps-rank-SEALED_BATCH_FEEDBACK]",
+    "test_amend_priority_preserves_native_lattice_rank[reduce-keeps-rank-SEQUENTIAL_FEEDBACK]",
+    "test_amended_limit_uses_only_the_new_revision_suffix[ohlc-after-high-SEALED_BATCH_FEEDBACK]",
+    "test_amended_limit_uses_only_the_new_revision_suffix[ohlc-after-high-SEQUENTIAL_FEEDBACK]",
+    "test_amended_limit_uses_only_the_new_revision_suffix[ohlc-before-high-SEALED_BATCH_FEEDBACK]",
+    "test_amended_limit_uses_only_the_new_revision_suffix[ohlc-before-high-SEQUENTIAL_FEEDBACK]",
+    "test_amended_limit_uses_only_the_new_revision_suffix[olhc-before-high-SEALED_BATCH_FEEDBACK]",
+    "test_amended_limit_uses_only_the_new_revision_suffix[olhc-before-high-SEQUENTIAL_FEEDBACK]",
+    "test_cancel_effective_cursor_keeps_already_due_fills[after-touch-SEALED_BATCH_FEEDBACK]",
+    "test_cancel_effective_cursor_keeps_already_due_fills[after-touch-SEQUENTIAL_FEEDBACK]",
+    "test_cancel_effective_cursor_keeps_already_due_fills[before-touch-SEALED_BATCH_FEEDBACK]",
+    "test_cancel_effective_cursor_keeps_already_due_fills[before-touch-SEQUENTIAL_FEEDBACK]",
+    "test_cancel_effective_cursor_keeps_already_due_fills[exact-touch-SEALED_BATCH_FEEDBACK]",
+    "test_cancel_effective_cursor_keeps_already_due_fills[exact-touch-SEQUENTIAL_FEEDBACK]",
+    "test_legacy_suffix_checkpoint_does_not_restore_under_lifecycle_plan",
+    "test_lifecycle_and_protection_combination_requires_a_separate_capability",
+    "test_lifecycle_native_requires_typed_capability_and_explicit_feedback",
+    "test_lifecycle_opt_in_requires_typed_suffix_and_changes_plan_identity",
+    "test_partial_fill_keeps_its_original_revision_after_amend[accepted-revision-two-SEALED_BATCH_FEEDBACK]",
+    "test_partial_fill_keeps_its_original_revision_after_amend[accepted-revision-two-SEQUENTIAL_FEEDBACK]",
+    "test_partial_fill_keeps_its_original_revision_after_amend[below-filled-SEALED_BATCH_FEEDBACK]",
+    "test_partial_fill_keeps_its_original_revision_after_amend[below-filled-SEQUENTIAL_FEEDBACK]"
+  ],
+  "native_wheel": ".maturin/convergence-acceptance/attempt-198/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+  "native_wheel_sha256": "1e78144174dc953ef8aff9135f0fac006d1f7dbce3bc37754bc9fd67bef5f01e",
+  "oracle": {
+    "after_touch_cancel_fills": 1,
+    "at_touch_cancel_fills": 1,
+    "before_touch_cancel_fills": 0,
+    "late_receipt_ns_after_close": 20,
+    "partial_cash_final": 20325,
+    "partial_sell": [
+      {
+        "lots": 2,
+        "price": 108,
+        "revision": 1
+      },
+      {
+        "lots": 1,
+        "price": 109,
+        "revision": 2
+      }
+    ]
+  },
+  "python_tests": 512,
+  "remaining": [
+    "Installed source delta and detached exact lifecycle recovery.",
+    "Lifecycle shared with protected orders, active risk/ambiguity and broader advertised profile proof."
+  ],
+  "rust_ignored": 12,
+  "rust_tests": 1066,
+  "schema": "quantbt.convergence.a198.modeled_cash_spot_lifecycle_source.v1",
+  "status": "PASS_SCOPED_SOURCE_AND_NATIVE",
+  "tested_overlay_sha256": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/metadata.rs": "39f0469daa47e64eaea1fd94189ff9eaabba4170df8717fb9edb2ead2b125a08",
+    "rust/crates/quantbt-engine/src/account/carry/orders/mod.rs": "6a060c1691bbe21d1a0390e40ac96790f5a9a021d05361927578b5853925d8f5",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_execution.rs": "3d492b3d4c98b313a5de6a50b14aad9222699c5af551b7995dd259bf0d163cc1",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_lifecycle.rs": "c0232be3b4fec1043bb84817cc557e702f47c1f31973429b4bd15039de8e0412",
+    "rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_suffix.rs": "7a2bac6e55c4f73bd4b46e906f918d1c351999e265f1de9b7d1a0c8142cb0dc7",
+    "rust/crates/quantbt-engine/src/account/carry/orders/scheduling.rs": "4e17491442328d77b75224fa5e2e508371443ee4ead22e3d5f5e7d68d12286e6",
+    "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs": "63efe474b4a6c9f3a2693afa300269cf9ced9a314e31611e9440519f18d1b786",
+    "rust/crates/quantbt-engine/src/orders/liquidity_v1/types.rs": "5de38564eff5ab8060bb13da82bc4f29f5baf13a1620264681e013c3e7d17685",
+    "rust/native_event/src/feedback_financial/stream.rs": "3ba03b783f614323d64e3d79c8c42960058d78e18491951d7918843a7e8b332d",
+    "rust/native_event/src/financial_replay.rs": "dc0ccdb042c7c80a2fb1135254bc069a1cadb1524829265ee13d5a7bbd8161a3",
+    "rust/native_event/src/financial_transport.rs": "25865754967be56ab2a58e0308c57c61630138d5233e37e98961c6d2bb1208aa",
+    "rust/native_event/src/order_output/liquidity.rs": "1ddaa0f7a58588112fea7c034d0d9ec72516664b3eaf51a21fd71bfb29a14983",
+    "rust/native_event/src/order_request/liquidity.rs": "3e0aa43ea33b652454c87f7085173d4600daa093af441787b99a310f1c860a61",
+    "src/quantbt/backends/bar1m_stream_adapter.py": "1ece15b75ba77b5a8296e633d06a303872a8c9039ca0432fe121ca62d134cf9b",
+    "src/quantbt/contracts/bar1m.py": "fcaa70ffca40b0325a22f791abeaccd023b64fc395c8ed49de858e0b2b1047ca",
+    "src/quantbt/core/financial_transport.py": "757f67585f3d03a871cc0f6f6085f440627fddb3c76153f07fff19d07c272fdf",
+    "src/quantbt/core/liquidity_execution.py": "43deedaddc5f96549201c7907ba242319a1e0b4e03e6f3f100b4451c58e1ca89",
+    "src/quantbt/planning/bar1m.py": "be7ac2e9bbd9d6e6c3d22c8deb12ce6c20b745a0fe8cef15d568c27bb0eb290b",
+    "tests/q12116/test_oma_bar1m_lifecycle.py": "1cf7bc70879d876817719f99d08e7a0f9ad8b2f96bd406f9089404b2191efe0d"
+  }
+}

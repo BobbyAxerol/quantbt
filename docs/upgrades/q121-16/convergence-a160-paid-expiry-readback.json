@@ -1,0 +1,499 @@
+{
+  "artifacts": {
+    "core_wheel_both_roles_sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+    "native": {
+      "elf_entry": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+      "sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+      "wheel": "quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+    },
+    "sdist_sha256": "fa81a02e9c92c9de82825fa370ffed5132c0df788b41b4f77dfb78053f061af7"
+  },
+  "benchmark_calls": 0,
+  "checkpoint_counts": {
+    "fresh_prefix_executions": 0,
+    "installed_roles": 2,
+    "new_rollback_packets": 0,
+    "successful_checks_across_roles": 4,
+    "unique_frozen_packet_ids": 2
+  },
+  "evidence": {
+    "ADMISSION.md": {
+      "path": ".maturin/convergence-acceptance/attempt-160b/ADMISSION.md",
+      "sha256": "78ad4239c68b54e4cb9741d0cb89d873706e7d3fe8b0f9435d9e1148ec296e20"
+    },
+    "direct-cold.stderr": {
+      "bytes": 0,
+      "path": ".maturin/convergence-acceptance/attempt-160b/direct-cold.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "direct-install.stderr": {
+      "bytes": 0,
+      "path": ".maturin/convergence-acceptance/attempt-160/direct-install.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "direct-install.stdout": {
+      "bytes": 0,
+      "path": ".maturin/convergence-acceptance/attempt-160/direct-install.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "entry.json": {
+      "path": ".maturin/convergence-acceptance/attempt-160b/entry.json",
+      "sha256": "bfc25b046f0bb45f63d1751f703740a31f8087ca36f078ad8d2b208c7dd4a922"
+    },
+    "execution.json": {
+      "path": ".maturin/convergence-acceptance/attempt-160b/execution.json",
+      "sha256": "15200b83370b15817c7bf01cec31d4c14c59d780cd06be36d394746bcc994246"
+    },
+    "rebuilt-cold.stderr": {
+      "bytes": 0,
+      "path": ".maturin/convergence-acceptance/attempt-160b/rebuilt-cold.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rebuilt-install.stderr": {
+      "bytes": 0,
+      "path": ".maturin/convergence-acceptance/attempt-160b/rebuilt-install.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rebuilt-install.stdout": {
+      "bytes": 0,
+      "path": ".maturin/convergence-acceptance/attempt-160b/rebuilt-install.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run.py": {
+      "path": ".maturin/convergence-acceptance/attempt-160b/run.py",
+      "sha256": "a382f3c55bd10b9c3fc81569227bd8e592421b4cbe1b636cc6783f488922d039"
+    },
+    "worker.py": {
+      "path": ".maturin/convergence-acceptance/attempt-160b/worker.py",
+      "sha256": "38559cbc284bc6984f8af53b55fc04e3f7659623a71a52469c12557133276a39"
+    }
+  },
+  "fixture": {
+    "archive_sha256": "1fcb08908287686df11519d9d8c05f4ca17d06d226b1fd40d8dbc1097128e642",
+    "fixture_source": {
+      "bytes": 7790,
+      "path": "tests/q12116/test_expiry_correction_composition.py",
+      "sha256": "f9098cb3bccf64f295389879ffb542b4df824825506643ffa0472b8db14652f0"
+    },
+    "helper": {
+      "bytes": 3576,
+      "path": ".maturin/convergence-acceptance/attempt-040/helpers/paid_expiry_cold.py",
+      "sha256": "0c7acd8ccc50f946a86a28ace11d0e8f54b029eed8abff91dbf308e3dd0b61aa"
+    },
+    "outcomes_once_by_packet": {
+      "reopened-same-side": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1107,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "claims": {
+          "2002": [
+            0,
+            0,
+            1
+          ],
+          "2003": [
+            10,
+            0,
+            1
+          ]
+        },
+        "client_clocks": [
+          [
+            2050,
+            2050,
+            0,
+            20,
+            20,
+            20,
+            0,
+            "Exchange"
+          ],
+          [
+            2051,
+            2051,
+            0,
+            20,
+            20,
+            20,
+            0,
+            "Exchange"
+          ],
+          [
+            350,
+            350,
+            0,
+            12,
+            20,
+            29,
+            0,
+            "Exchange"
+          ],
+          [
+            351,
+            351,
+            0,
+            12,
+            20,
+            29,
+            0,
+            "Exchange"
+          ]
+        ],
+        "net_pnl": 78.0,
+        "packet_sha256": "c47f7ebc95bd00490b0d1692cffa349f12500709ad80a3e114bf56af404211a0",
+        "suffix_fills": 2
+      },
+      "unopened-hedged": {
+        "cash": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1371,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1091,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "claims": {
+          "2002": [
+            0,
+            0,
+            1
+          ],
+          "2003": [
+            -10,
+            0,
+            1
+          ]
+        },
+        "client_clocks": [
+          [
+            2050,
+            2050,
+            0,
+            20,
+            20,
+            20,
+            0,
+            "Exchange"
+          ],
+          [
+            2051,
+            2051,
+            0,
+            20,
+            20,
+            20,
+            0,
+            "Exchange"
+          ],
+          [
+            350,
+            350,
+            0,
+            12,
+            20,
+            29,
+            0,
+            "Exchange"
+          ],
+          [
+            351,
+            351,
+            0,
+            12,
+            20,
+            29,
+            0,
+            "Exchange"
+          ]
+        ],
+        "net_pnl": 62.0,
+        "packet_sha256": "fb3c53e451b83527d0af2350a844b39ff8e0c2d19b8f7b031997a87b6aac95ab",
+        "suffix_fills": 2
+      }
+    },
+    "producer_commit": "208548c813896940d7c18653da0b988b577b874a"
+  },
+  "hosted_ci": 0,
+  "new_builds": 0,
+  "new_public_or_private_inputs": 0,
+  "observed_integration_or_calibration_promoted": false,
+  "optimizer_calls": 0,
+  "predecessor_rollback": {
+    "core_sha256": "8362ebf2c61d116349653dfd20e30bb4c012ea97ed3c982a9a60e3fc7465d20f",
+    "elf_sha256": "269d17f9ab8fa7463a2ad9296881f8d73a3f121d10031a2eb29e8142c2870e51",
+    "native_sha256": "6e0c5903f2a5397c400bc9dad016a6d962de77848f92cbc71e0b79209f003168",
+    "new_trials": 0,
+    "raw_readback": {
+      "bytes": 8309,
+      "path": ".maturin/convergence-acceptance/attempt-045/rollback-147.json",
+      "sha256": "80b87928906d36f30ed520988f4b0305e0e5491c49250054db05f721267c5624"
+    },
+    "scope": "Four original /146 and /147 synthetic packets to their retained /147 predecessor pair. Reuse exact A045 receipt; no A151-to-predecessor new-packet trial.",
+    "terminal_custody": {
+      "bytes": 2631,
+      "path": ".maturin/convergence-acceptance/attempt-045/terminal-index.json",
+      "sha256": "84700e32b813c42f2d444f0864cf98b93d48933d6f3cacd416711b20004109b6"
+    },
+    "unique_historical_packets": 4
+  },
+  "release": false,
+  "resource_and_cleanup": {
+    "cleanup_status": "PASS_CUSTODY",
+    "limits": {
+      "free_bytes": 5368709120,
+      "free_inodes": 10000,
+      "retained_bytes": 524288,
+      "rss_kib": 524288,
+      "scratch_bytes": 167772160,
+      "seconds": 120
+    },
+    "max_allocated_scratch_bytes": 87367680,
+    "max_peak_rss_kib": 214412,
+    "observed_free_bytes_recovered": 87388160,
+    "observed_free_inodes_recovered": 1835,
+    "retained_allocated_bytes_two_lanes": 151552,
+    "scratch_roots_remaining": 0,
+    "timed_subprocess_seconds_including_retained_initial_install": 27.91,
+    "worker_processes_simultaneous": 1
+  },
+  "retained_initial_failure": {
+    "actual": "Original direct installation achieved exact RECORD member bytes. The inventory guard stopped on uv .lock; the sandbox PID view stopped cleanup. No restore was attempted in that process.",
+    "diagnosis": {
+      "bytes": 280,
+      "path": ".maturin/convergence-acceptance/attempt-160b/a160-precondition-readback.json",
+      "sha256": "f4fbf794abe23d1cf462928244bb55cf2172a89f85eea5806a8f69138a0740bb"
+    },
+    "evidence": {
+      "bytes": 138,
+      "path": ".maturin/convergence-acceptance/attempt-160/execution.json",
+      "sha256": "b434fcc8da75e501c5a2ca78563488cce472b169a589820d07c69668143097fd"
+    },
+    "first_freeze_failure": {
+      "bytes": 339,
+      "path": ".maturin/convergence-acceptance/attempt-160/freeze-initial-error.json",
+      "sha256": "db70f8553b2b1eefb8fc3a170e3a920ce570f886d1a117d41bf7e6ef2c9d2354"
+    },
+    "install_exit": 0,
+    "install_receipt": {
+      "bytes": 1175,
+      "path": ".maturin/convergence-acceptance/attempt-160/direct-install.process.json",
+      "sha256": "5c56030855870cf9e5a16c41a0258e7359d2ac2fdf4b4804c99222caecd028ea"
+    },
+    "stage": "A160",
+    "successor": "A160B reverified the original direct site and accepted strictly the regular empty uv .lock outside RECORD. The rebuilt site was installed only after direct host cleanup."
+  },
+  "roles": {
+    "direct": {
+      "cleanup_receipt": {
+        "bytes": 379,
+        "path": ".maturin/convergence-acceptance/attempt-160b/direct-cleanup.json",
+        "sha256": "131f99ab56e24cd4565a264f2920a3bb0e107d6a273cb558a158a13a77d27bb5"
+      },
+      "cold_process": {
+        "bytes": 884,
+        "path": ".maturin/convergence-acceptance/attempt-160b/direct-cold.process.json",
+        "sha256": "701166934745369b0318b5c375758796b5785ba8fbaefe47760a8900878c4174"
+      },
+      "cold_time": {
+        "bytes": 1187,
+        "path": ".maturin/convergence-acceptance/attempt-160b/direct-cold.time",
+        "sha256": "102b8d371e6f2664870433f02c87be1ba7f372e4bd6de3a10c3c6400dac55ced"
+      },
+      "exact_json_object_match": true,
+      "loaded_origins": {
+        "bytes": 428,
+        "path": ".maturin/convergence-acceptance/attempt-160b/direct-origins.json",
+        "sha256": "01d24b1d18dd79b495bf9c9872836f74d81867439daf5dd96815cacf9ef1d55e"
+      },
+      "raw_readback": {
+        "bytes": 1212,
+        "path": ".maturin/convergence-acceptance/attempt-160b/direct-cold.stdout",
+        "sha256": "9842ab9fc85f5cbf73bf360d56a3b2ab6d0777d01f6266fbcc31ec48df413608"
+      },
+      "same_role_a093_oracle": {
+        "bytes": 3416,
+        "path": ".maturin/convergence-acceptance/attempt-093/paid-cold-direct.json",
+        "sha256": "1c6e66a9d38fdbc904d1fbeb7c07201b7328cc9ecbf24537a505edfac79a78c0"
+      },
+      "status": "PASS_SCOPED",
+      "verified_before_after": {
+        "core_members": 843,
+        "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+        "files": 863,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 852,
+            "sha256": "4f7508bce2f9dfd7de2ea011aa36b263c411d562846078b6b537a85ff1a23e96"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+          }
+        }
+      }
+    },
+    "rebuilt": {
+      "cleanup_receipt": {
+        "bytes": 379,
+        "path": ".maturin/convergence-acceptance/attempt-160b/rebuilt-cleanup.json",
+        "sha256": "a2c6c7994fedcbc18d40d65973f283d7c09a7b3d8992463c135d9db1f8945dfd"
+      },
+      "cold_process": {
+        "bytes": 889,
+        "path": ".maturin/convergence-acceptance/attempt-160b/rebuilt-cold.process.json",
+        "sha256": "fbd7dd1cb01fbac199b0c4189389bb0445bb4c9e111c3ffd0ca7d1ce7b92bba7"
+      },
+      "cold_time": {
+        "bytes": 1182,
+        "path": ".maturin/convergence-acceptance/attempt-160b/rebuilt-cold.time",
+        "sha256": "ddd8f323136e041b9fc5d82c77bec9c4e4ea9b2c923cf5580e07555209f2ef0e"
+      },
+      "exact_json_object_match": true,
+      "loaded_origins": {
+        "bytes": 433,
+        "path": ".maturin/convergence-acceptance/attempt-160b/rebuilt-origins.json",
+        "sha256": "56af5c821b79f58c3a8cd503916c2989ef15a4a277b3ceb1302e256fd41ed41d"
+      },
+      "raw_readback": {
+        "bytes": 1213,
+        "path": ".maturin/convergence-acceptance/attempt-160b/rebuilt-cold.stdout",
+        "sha256": "41b1de4c5f44db222fc9bf43c06591c14cc5bbccc8456a89991815d2f4a47099"
+      },
+      "same_role_a093_oracle": {
+        "bytes": 3417,
+        "path": ".maturin/convergence-acceptance/attempt-093/paid-cold-rebuilt.json",
+        "sha256": "c80714783cdb2dcb7a0c896d0409f00c53f931b9aa07de860512d57765467437"
+      },
+      "status": "PASS_SCOPED",
+      "verified_before_after": {
+        "core_members": 843,
+        "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+        "files": 863,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 852,
+            "sha256": "b42772bc8f61a92a01ad6616fe0c02a6a0adbb44be4ff4f0b04fa028546d9b4a"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "e848555aed36e51e7fae2dc92d875962481aad333801c7d81255f1ecb77f88ab"
+          }
+        }
+      }
+    }
+  },
+  "schema": "quantbt.convergence.a160-q121-installed-paid-expiry.v1",
+  "scope": {
+    "acc05_whole_requirement_pass": false,
+    "acc12_whole_requirement_pass": false,
+    "guide": "Q121 V1.4 Q121-16 W02/W05 and ACC-05",
+    "profile": "frozen synthetic recorded V6 linear futures paid-expiry corrections only",
+    "q121_16_7_and_16_8": "OPEN_APPLICABLE_EXITS",
+    "qualification_axis": "CONTRACT_CONFORMANCE",
+    "required_proof": "Exact A093 JSON oracle per role; original A040 helper also verifies caller bytes, positions, terminal reserves and no second PositionSettlement.",
+    "route": "NativeFinancialStreamSessionV2.restore, append, result and finalized outcome readback"
+  },
+  "source": {
+    "checkout": "6d3296f2802a2e605f7d027dc20abbad3205854a",
+    "checkout_tree": "32f5c0b21de5ebb4fbb7236fac2a861f917140f6",
+    "runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+    "runtime_tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198"
+  },
+  "status": "PASS_SCOPED_A151_BOTH_ROLES_PAID_EXPIRY_COLD_RESTORE"
+}

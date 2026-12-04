@@ -49,6 +49,54 @@ def assert_invalid(metric, count):
 
 @pytest.mark.parametrize("backend", ["python", "numba"])
 @pytest.mark.parametrize("unit", ["closed_trade", "closed_action"])
+@pytest.mark.parametrize("values", [
+    (float(2**53), 1., -float(2**53)),
+    (1e308, 1e308, 1., -1e308, -1e308),
+])
+def test_report_keeps_a_small_net_after_large_signed_outcomes(values, backend, unit):
+    rows = [replace(outcome(i, value, action=str(i)), allocated_fee=value)
+            for i, value in enumerate(values)]
+    result = reduce_ledger(observations(rows), policy(unit, end=len(rows) * DAY), backend=backend)
+    assert result.metric(unit + ".net_pnl").value == 1
+    assert result.metric(unit + ".avg_pnl").value == 1 / len(rows)
+    assert result.metric(unit + ".allocated_fee").value == 1
+    provenance = result.to_metadata()["provenance"]
+    assert provenance["population_net_sum"] == provenance["leg_net_sum"] == 1
+    assert provenance["symbol_closed_pnl"] == {"X": 1}
+
+
+@pytest.mark.parametrize("backend", ["python", "numba"])
+def test_action_adjustment_is_added_before_classifying_the_outcome(backend):
+    large = float(2**53)
+    rows = [outcome(0, large, action="A"), outcome(1, 1., action="A")]
+    data = observations(rows, groups={"A": ("trade-0", "trade-1")}, adjustments={"A": -large})
+    result = reduce_ledger(data, policy("closed_action"), backend=backend)
+    assert result.metric("closed_action.net_pnl").value == 1
+    assert result.metric("closed_action.win_rate").value == 1
+    assert result.metric("closed_action.breakeven_count").value == 0
+
+
+def test_open_action_reconciles_realized_legs_and_shared_adjustment():
+    large = float(2**53)
+    rows = [outcome(0, large, action="A"), outcome(1, 1., action="A"),
+            replace(outcome(2, 0., action="A"), closed_at_ns=None)]
+    data = observations(rows, groups={"A": ("trade-0", "trade-1", "trade-2")}, adjustments={"A": -large})
+    result = reduce_ledger(data, policy("closed_action"))
+    assert result.metric("closed_action.closed_count").value == 0
+    assert result.metric("closed_action.open_at_observation_end_count").value == 1
+    assert result.metric("closed_action.open_realized_net_pnl").value == 1
+
+
+def test_derived_net_deducts_allocator_costs_without_intermediate_overflow():
+    row = replace(outcome(0, 0.), net_pnl=None, gross_pnl=1e308, allocated_fee=-1e308,
+                  allocated_funding_cost=1e308)
+    result = reduce_ledger(observations([row], end=2 * DAY), policy())
+    assert result.metric("closed_trade.net_pnl").value == 1e308
+    assert result.metric("closed_trade.win_rate").value == 1
+
+
+@pytest.mark.parametrize("backend", ["python", "numba"])
+@pytest.mark.parametrize("unit", ["closed_trade", "closed_action"])
 def test_f12_two_finite_extreme_outcomes_are_json_safe_without_losing_population(backend, unit):
     rows = (outcome(0, 1e308, action="A"), outcome(1, 1e308, action="B"))
     obs = observations(rows)

@@ -1,0 +1,126 @@
+{
+  "schema": "quantbt.phase_planning.v1",
+  "package_id": "Q121_PACKET_A_NIGHT_V2",
+  "status": "PROPOSED_PENDING_PACKAGE_APPROVAL",
+  "source_base": "532483f09df5bb4f07128ea64fd8a110bc0df659",
+  "owner_approved_prior_scope": "CODEC_ORACLE_SOURCE_COLD_DIRECTION_ONLY",
+  "authority": {
+    "native_execution_activated": false,
+    "goal_created": false,
+    "builds_allowed": false,
+    "next_phase_16_6_allowed": false,
+    "ci_release_allowed": false,
+    "package_approval_required": true
+  },
+  "phases": [
+    {
+      "id": "Q121-N06",
+      "purpose": "LOSSLESS_CODEC_AND_COMPLETE_OUTPUT_BOUNDS",
+      "wall_target_seconds": 7200,
+      "command_allocation_seconds": 1800,
+      "new_retained_mib": 10
+    },
+    {
+      "id": "Q121-N07",
+      "purpose": "WHOLE_PACKET_ORACLES_AND_RUNTIME_ADMISSION",
+      "wall_target_seconds": 10800,
+      "command_allocation_seconds": 1800,
+      "new_retained_mib": 10
+    },
+    {
+      "id": "Q121-N08",
+      "purpose": "CONDITIONAL_EXACT_NATIVE_PUBLIC_CONTROLS",
+      "wall_target_seconds": 7200,
+      "command_allocation_seconds": 3000,
+      "new_retained_mib": 120
+    },
+    {
+      "id": "Q121-N09",
+      "purpose": "16_5_DISPOSITION_AND_CLEANUP_ONLY",
+      "wall_target_seconds": 3600,
+      "command_allocation_seconds": 600,
+      "new_retained_mib": 4
+    }
+  ],
+  "proposed_global_budget": {
+    "wall_seconds": 43200,
+    "recovery_reserve_seconds": 14400,
+    "command_seconds": 7200,
+    "new_retained_mib": 144,
+    "scratch_mib": 512,
+    "source_rss_mib": 512,
+    "runtime_rss_mib": 1024,
+    "financial_workers": 1,
+    "numeric_threads": 1,
+    "planned_unique_financial_invocations": 15,
+    "instrumentation_only_replacement_reserve": 3,
+    "maximum_financial_invocations": 18
+  },
+  "proposed_retained_amendment": {
+    "activated": false,
+    "prior_phase_nonraw_cap_mib": 96,
+    "proposed_phase_nonraw_cap_mib": 256,
+    "existing_phase_nonraw_bytes": 83406848,
+    "projected_phase_nonraw_bytes": 234401792,
+    "proposed_phase_nonraw_cap_bytes": 268435456,
+    "headroom_bytes": 34033664
+  },
+  "unchanged_output_caps": {
+    "arrays": 256,
+    "header_bytes": 262144,
+    "native_wire_bytes": 4194304,
+    "financial_json_bytes": 262144,
+    "public_json_bytes": 2097152,
+    "depth": 24
+  },
+  "launch_forecast": {
+    "sampled_free_bytes": 10623848448,
+    "sampled_free_inodes": 6191691,
+    "maximum_incremental_bytes": 687865856,
+    "reserve_bytes": 5368709120,
+    "initial_required_free_bytes": 6056574976,
+    "is_runtime_admission": false
+  },
+  "recovery": {
+    "source_cold_successor_count_quota": null,
+    "bounded_by_global_budgets": true,
+    "successful_account_reruns_allowed": false,
+    "financial_error_retries_allowed": false,
+    "cold_recover_saved_outputs_first": true,
+    "out_of_scope_action": "HOLD_DEPENDENT_BRANCH_AND_REPORT_AT_CLOSEOUT",
+    "old_receipts_and_costs_immutable": true
+  },
+  "planning_checks": {
+    "structure": "PASS_PLANNING_STRUCTURE_AND_BUDGET",
+    "phase_count": 4,
+    "required_fields_per_phase": 15,
+    "historical_plan_preserved": true,
+    "current_source_pins_readback": 2509,
+    "protected_historical_hashes_verified": 5,
+    "docs_links_anchors": "PASS",
+    "diff_hygiene": "PASS",
+    "production_research_code_unchanged": true,
+    "new_package_scratch_root_absent": true,
+    "protected_hashes": {
+      "docs/upgrades/q121-16-5/PACKET_A_RESPONSE_CONTRACT.md": "9346192b0905aec2e3eba63b7f81b696c201cc775308428f24ae6965bba38080",
+      "docs/upgrades/q121-16-5/packet_a_whole_cold_result.json": "8d2f91689a69861c1198190f9c0a4796aeb5d804379f5c5dc3a89f3629f569f6",
+      "docs/upgrades/q121-16-5/parent_package_expected_traces.json": "869f6bf57742f9aba4e12f1796a0aec708e458b0990672d408683dd51375e6e9",
+      "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa",
+      "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"
+    },
+    "independent_read_only_review": "NO_ACTIONABLE_FINDINGS_IN_REQUESTED_SCOPE",
+    "reviewer_closed": true
+  },
+  "execution": {
+    "domain_tests": 0,
+    "native_imports": 0,
+    "native_accounts": 0,
+    "optimizer": 0,
+    "builds": 0,
+    "staging": 0,
+    "network": 0,
+    "new_scratch": 0,
+    "deletions": 0,
+    "goal_created": false
+  }
+}

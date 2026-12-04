@@ -1,0 +1,72 @@
+{
+  "artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/shared-package-conversion-51/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "049fd8f3bd8d4101a800acbda5c6ad61f7a6a98f2ed8e8eb6a969a5acd702d89"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/shared-package-conversion-51/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "0c9e2b9c1e0b02b3258ff65ee65df09a01313cde8f8fd68500f48eae4c77a056"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/shared-package-conversion-51/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "0c9e2b9c1e0b02b3258ff65ee65df09a01313cde8f8fd68500f48eae4c77a056"
+    }
+  },
+  "borrowed_currency_negative": {
+    "action_report": "unavailable",
+    "physical_cash": 2060,
+    "physical_fills": 8
+  },
+  "caller_bytes": 1048576,
+  "ci_release_push_calls": 0,
+  "cold_receipts": {
+    "sdist-wheel": "c92999cdf505b9b3c28e1a9f61c280c2a6131209f7f8d4deea7897341566c75c",
+    "source": "c92999cdf505b9b3c28e1a9f61c280c2a6131209f7f8d4deea7897341566c75c",
+    "wheel": "c92999cdf505b9b3c28e1a9f61c280c2a6131209f7f8d4deea7897341566c75c"
+  },
+  "default_promotion": false,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "full_inherited_custody_passed": false,
+  "general_status": "OPEN",
+  "native_wheel_sha256": "acc5f59851fe52b40e87135c149189e9b61aae6c3fb524b98c40154e59c7c36e",
+  "observed_free_delta_bytes": 79859712,
+  "oracle": {
+    "actual_receipts": [
+      27,
+      31
+    ],
+    "closed_net": [
+      64,
+      -44
+    ],
+    "closing_reporting": 2020,
+    "fees": [
+      4,
+      4
+    ],
+    "opening_reporting": 2000,
+    "win_rate": 0.5
+  },
+  "removed_scratch_logical_bytes": 37291856,
+  "retired_consumer_files": 1522,
+  "retired_consumer_logical_bytes": 16922820,
+  "schema": "quantbt.q121.owned-spot-conversion.v1",
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "terminal_custody_sha256": "efbbdca0becd64cfdf2cc4661a631676f026fcd028b5582f9118c2464d4ac5b5",
+  "tests_per_target": {
+    "native_compatibility": 12,
+    "strict_pure": 3319
+  },
+  "whole_requested_program_complete": false,
+  "work": {
+    "books": 24,
+    "financial_replays": 0,
+    "inherited": 24,
+    "physical": 161,
+    "restores": 3
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "artifacts": {
+    ".maturin/q121-14/attempt-001/contribution-dark.png": "9890e2e4c0df263c6f74f95ec1abd9d8a7ee370696aeb9b37e81f33b76ae5a89",
+    ".maturin/q121-14/attempt-001/contribution-light.png": "db193fe603107ff6d479a9e71145118f389b91b4ad5699a3dcfcb71395b90c57",
+    ".maturin/q121-14/attempt-001/positioning-dark.png": "395a6ce9f5e6f2948b566f3e0422edc970da03d7ad69227ede3851304ab81459",
+    ".maturin/q121-14/attempt-001/positioning-light.png": "0409035aff310a539b95fd0b136e58d1a0b3593a1a6a21808fe8bf93197e4b4c",
+    ".maturin/q121-14/attempt-001/public-report/COMMITTED": "4151ec3a1695cf1998cb81052232f10fc856674e38dc1c703b2794f5c21b6871",
+    ".maturin/q121-14/attempt-001/public-report/marginal_allocation_surface.parquet": "ddfa41c18a9db09c05cf0a329dae077eac3910ce22f9b480b1cbb7c276dd358a",
+    ".maturin/q121-14/attempt-001/public-report/report.json": "18465413bd52fe995715d195c4fcc2ed62ccf1c33e4bf557a7960a598c78c13a",
+    ".maturin/q121-14/attempt-001/public-report/report.md": "3647d47869ab5e978acb77c4120ee09490252829ba04e7658257363caa8ee568"
+  },
+  "baseline": "9800fea",
+  "cleanup": {
+    "after_available_bytes": 15486545920,
+    "after_free_inodes": 6220537,
+    "before_available_bytes": 15472508928,
+    "busy_owners": [],
+    "captured_utc": "2026-11-07T00:45:24.160347+00:00",
+    "delegates_closed": [
+      "01a1b31f-bdf1-73d1-a670-b8a282b7c510",
+      "01a1b324-3ea3-7593-ad07-2d66b114602b",
+      "01a1b335-5f59-7e93-98c3-0efbec8cf916"
+    ],
+    "earlier_delegate_registry_status": null,
+    "executed": true,
+    "host_pid1": "systemd",
+    "host_pids_checked": 151,
+    "observed_free_bytes_delta": 14036992,
+    "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
+    "protected_files": 1359,
+    "protected_mismatches": [],
+    "removed_paths": [
+      ".maturin/q121-14/attempt-001/scratch/pytest",
+      ".maturin/q121-14/attempt-001/scratch/numba",
+      ".maturin/q121-14/attempt-001/scratch/native-import"
+    ],
+    "schema": "quantbt.q12114.cleanup.v1",
+    "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+    "source_unchanged": true,
+    "status": "PASS"
+  },
+  "evidence_axes": {
+    "contract_conformance": "PASS_WITHIN_DECLARED_PUBLIC_SYNTHETIC_SCOPE",
+    "empirical_calibration": "EIGHT_SEED_BOUNDED_NULL_CONTROLS_NOT_UNIVERSAL_ERROR_RATE_OR_MARKET_CALIBRATION",
+    "execution": "ACTUAL_GENERIC_NATIVE_PILOTS_NOT_VENUE_PARITY",
+    "installed_release": "Q12116_NOT_RUN_NOT_AUTHORIZED",
+    "observed_data_integration": "NOT_RUN_NO_OBSERVED_ARCHIVE_ADMITTED"
+  },
+  "extension_policy": "TWO_ADDITIVE_BOOKKEEPING_FILES_AND_EXACT_MET_CONSUMER_ADMISSION; ALL_PRODUCER_PRODUCTION_AND_SCIENTIFIC_INPUTS_EXACT_UNCHANGED",
+  "native": {
+    "files": {
+      "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+      "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "d04644f8b1073aff878db186c56c03a8c8ffe7458d578729bedc7d9ad94fe926"
+    },
+    "schema": "quantbt.q12114.native_candidate.v1",
+    "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
+    "site_packages_modified": false,
+    "source_matched_reuse": {
+      "build_receipt": ".maturin/q121-12/attempt-001/late-native-build/receipt.json",
+      "rust_source_pins_sha256": "60246788401c92ecf6fc2c7a50047e0ac5c923e4bac203d93b3deec04417e0b8"
+    },
+    "wheel": ".maturin/q121-12/attempt-001/native-wheel-v2/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "a52a0a9d55edcb0d6f87c32f4f71a0716134fcc6a20569f19fb99930bccbd024"
+  },
+  "native_builds": 0,
+  "optimizer_runs": 0,
+  "private_alpha": false,
+  "producer_source_extensions": {
+    "api-inventory-final": [],
+    "architecture-final": [],
+    "final-functional-v2": [],
+    "native-shared-resource-regression": [],
+    "public-controls-and-cli": [
+      "tools/q121_runtime/apf14_closeout.py",
+      "tools/q121_runtime/apf14_regression.py"
+    ],
+    "public-cost-2048": [],
+    "public-cost-384": [
+      "tools/q121_runtime/apf14_closeout.py",
+      "tools/q121_runtime/apf14_regression.py"
+    ]
+  },
+  "publication": "NOT_AUTHORIZED",
+  "receipts": {
+    "api-inventory-final": {
+      "path": ".maturin/q121-14/attempt-001/api-inventory-final/receipt.json",
+      "sha256": "f945aee7e9ff18113c80d5a1eb83dd757540240bed6eb91334c9e9524e7a127f"
+    },
+    "architecture-final": {
+      "path": ".maturin/q121-14/attempt-001/architecture-final/receipt.json",
+      "sha256": "642cfcadc3841a772382c45845c2ec64ed40c0dfc04e4c8126362e959d009568"
+    },
+    "final-functional-v2": {
+      "path": ".maturin/q121-14/attempt-001/final-functional-v2/receipt.json",
+      "sha256": "0506665cbd0e9dc0dbae2e65f5e3d48e80263b928365863195a9da661ff456f2"
+    },
+    "native-shared-resource-regression": {
+      "path": ".maturin/q121-14/attempt-001/native-shared-resource-regression/receipt.json",
+      "sha256": "8eb0721e5bdc5988ce2bd76d421a10642c51413ae74cf036a1e37c7e0557c739"
+    },
+    "public-controls-and-cli": {
+      "path": ".maturin/q121-14/attempt-001/public-controls-and-cli/receipt.json",
+      "sha256": "bd3b9466bdda4da6e9f582335a85a847543ddbe2409afd289d171f814cb07fea"
+    },
+    "public-cost-2048": {
+      "path": ".maturin/q121-14/attempt-001/public-cost-2048/receipt.json",
+      "sha256": "f6e65928c882e3992d08acce83bb76039fe113999811821636e7335b66e05de1"
+    },
+    "public-cost-384": {
+      "path": ".maturin/q121-14/attempt-001/public-cost-384/receipt.json",
+      "sha256": "7231541a303c823cbc0e49ec38f768c50026fe61323bae4ebf3d926a48a1ff9e"
+    }
+  },
+  "reviewed_source_reconciliations": {
+    "api-inventory-final": {
+      "tests/metrics/test_boundaries.py": {
+        "after_sha256": "faeb85eda68bf7500fd7eb0fe92e5eb2f6a6c5aea17747a12cc46970ede2c777",
+        "before_sha256": "d4af0c40559a014666dd09ac26770ac72e1cfc4b39b272f61b03819fc61f65fc",
+        "role": "SINGLE_POSTRUN_CONSUMER_ADMISSION_NO_METRIC_OR_PRODUCTION_CHANGE"
+      },
+      "tools/q121_runtime/apf14_closeout.py": {
+        "after_sha256": "46f92b3e521e4d67e8b945bc6896d45a98e7b2780fcdd529e195838fa128a273",
+        "before_sha256": "1dd473799f8b4f331f2df347f9c7bb65c02f94657563555b15172b69ff550a81",
+        "role": "FINAL_RECEIPT_NAMING_AND_EXPLICIT_SOURCE_RECONCILIATION_ONLY"
+      },
+      "tools/q121_runtime/apf14_regression.py": {
+        "after_sha256": "dee1d67717628524745ace1eb135f581b34d194e84d23459e6ec3b35518dffb8",
+        "before_sha256": "85e9db989172517899abe5208028aa97289c6112edd603cfd543efbb539a4c2b",
+        "role": "FINAL_RECEIPT_NAMING_AND_EXPLICIT_SOURCE_RECONCILIATION_ONLY"
+      }
+    },
+    "architecture-final": {
+      "tests/metrics/test_boundaries.py": {
+        "after_sha256": "faeb85eda68bf7500fd7eb0fe92e5eb2f6a6c5aea17747a12cc46970ede2c777",
+        "before_sha256": "d4af0c40559a014666dd09ac26770ac72e1cfc4b39b272f61b03819fc61f65fc",
+        "role": "SINGLE_POSTRUN_CONSUMER_ADMISSION_NO_METRIC_OR_PRODUCTION_CHANGE"
+      },
+      "tools/q121_runtime/apf14_closeout.py": {
+        "after_sha256": "46f92b3e521e4d67e8b945bc6896d45a98e7b2780fcdd529e195838fa128a273",
+        "before_sha256": "1dd473799f8b4f331f2df347f9c7bb65c02f94657563555b15172b69ff550a81",
+        "role": "FINAL_RECEIPT_NAMING_AND_EXPLICIT_SOURCE_RECONCILIATION_ONLY"
+      },
+      "tools/q121_runtime/apf14_regression.py": {
+        "after_sha256": "dee1d67717628524745ace1eb135f581b34d194e84d23459e6ec3b35518dffb8",
+        "before_sha256": "85e9db989172517899abe5208028aa97289c6112edd603cfd543efbb539a4c2b",
+        "role": "FINAL_RECEIPT_NAMING_AND_EXPLICIT_SOURCE_RECONCILIATION_ONLY"
+      }
+    },
+    "final-functional-v2": {},
+    "native-shared-resource-regression": {},
+    "public-controls-and-cli": {
+      "tests/metrics/test_boundaries.py": {
+        "after_sha256": "faeb85eda68bf7500fd7eb0fe92e5eb2f6a6c5aea17747a12cc46970ede2c777",
+        "before_sha256": "d4af0c40559a014666dd09ac26770ac72e1cfc4b39b272f61b03819fc61f65fc",
+        "role": "SINGLE_POSTRUN_CONSUMER_ADMISSION_NO_METRIC_OR_PRODUCTION_CHANGE"
+      }
+    },
+    "public-cost-2048": {
+      "tests/metrics/test_boundaries.py": {
+        "after_sha256": "faeb85eda68bf7500fd7eb0fe92e5eb2f6a6c5aea17747a12cc46970ede2c777",
+        "before_sha256": "d4af0c40559a014666dd09ac26770ac72e1cfc4b39b272f61b03819fc61f65fc",
+        "role": "SINGLE_POSTRUN_CONSUMER_ADMISSION_NO_METRIC_OR_PRODUCTION_CHANGE"
+      },
+      "tools/q121_runtime/apf14_closeout.py": {
+        "after_sha256": "46f92b3e521e4d67e8b945bc6896d45a98e7b2780fcdd529e195838fa128a273",
+        "before_sha256": "1dd473799f8b4f331f2df347f9c7bb65c02f94657563555b15172b69ff550a81",
+        "role": "FINAL_RECEIPT_NAMING_AND_EXPLICIT_SOURCE_RECONCILIATION_ONLY"
+      },
+      "tools/q121_runtime/apf14_regression.py": {
+        "after_sha256": "dee1d67717628524745ace1eb135f581b34d194e84d23459e6ec3b35518dffb8",
+        "before_sha256": "85e9db989172517899abe5208028aa97289c6112edd603cfd543efbb539a4c2b",
+        "role": "FINAL_RECEIPT_NAMING_AND_EXPLICIT_SOURCE_RECONCILIATION_ONLY"
+      }
+    },
+    "public-cost-384": {
+      "tests/metrics/test_boundaries.py": {
+        "after_sha256": "faeb85eda68bf7500fd7eb0fe92e5eb2f6a6c5aea17747a12cc46970ede2c777",
+        "before_sha256": "d4af0c40559a014666dd09ac26770ac72e1cfc4b39b272f61b03819fc61f65fc",
+        "role": "SINGLE_POSTRUN_CONSUMER_ADMISSION_NO_METRIC_OR_PRODUCTION_CHANGE"
+      }
+    }
+  },
+  "schema": "quantbt.q12114.local_qualification.v1",
+  "source_pins_sha256": "76978615bac1d6051a0d88fa6c69a4aab89bd3a05551172cbfac2252142826bf",
+  "status": "LOCAL_SCOPED_PASS",
+  "tests": {
+    "failures": 0,
+    "functional_passed": 1192,
+    "historical_met_source_lock_nonpass": 31,
+    "native_resource_regressions_passed": 37,
+    "q12114_passed": 69,
+    "skips": 0
+  }
+}

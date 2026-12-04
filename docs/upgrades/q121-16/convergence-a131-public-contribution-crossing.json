@@ -1,0 +1,119 @@
+{
+  "schema": "quantbt.convergence.q121-a131-public-contribution-crossing.v1",
+  "status": "PASS_SCOPED_A131_A090_PUBLIC_APF_CONTRIBUTION_CROSSING_WEIGHTS_REVISION",
+  "checkout": "2cfb786b1a195879ee88d9a5a8936e234f3cdbbc",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-131/entry.json",
+    "bytes": 6880,
+    "sha256": "708b29253dd9eb2c52a99c743ed0f1d23562b37ccf75608b616ffe85f39c787f"
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-131/run/execution-receipt.json",
+    "bytes": 5002,
+    "sha256": "a0e428a952ba00070f28b1723137e209741207b93403aeec471c646145d3bacf"
+  },
+  "archive": {
+    "path": ".maturin/convergence-acceptance/attempt-131/run/a131-packets.tar.xz",
+    "bytes": 184996,
+    "sha256": "46c65f672101a2b6c4eac8d659a10b87447ed64d078be8b1d062997d07186524"
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-131/run/cleanup-receipt.json",
+    "bytes": 471,
+    "sha256": "0072179057eac21307d82474a8a8e1f817911ae99ad8f1d7593df2e8b587062f"
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 10629120,
+    "actual_free_inodes_delta": 22,
+    "execution_status": "PASS_SCOPED_A131_A090_PUBLIC_APF_CONTRIBUTION_CROSSING_WEIGHTS_REVISION",
+    "global_retained_bytes": 544735232,
+    "processes_reviewed": 177,
+    "protected_hash_count": 38,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-131/scratch",
+    "retained_bytes": 270336,
+    "status": "PASS_CUSTODY"
+  },
+  "elapsed_seconds": 19.90318227559328,
+  "source_pointer": "/rows/222/fields/2",
+  "roles": {
+    "direct": {
+      "bounds": {
+        "matching": [
+          -5.13164716162002e-05,
+          0.00010943231882025923
+        ],
+        "revised": [
+          -5.13164716162002e-05,
+          0.00010943231882025923
+        ]
+      },
+      "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/__init__.py",
+      "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+      "fit_attempts": 0,
+      "independent_bounds": [
+        -5.1316471616199796e-05,
+        0.00010943231882026039
+      ],
+      "matching": "REGISTERED_CHOICES_MATCH_NOT_CONFIRMATORY",
+      "materiality": 5e-05,
+      "native_imports": 0,
+      "numeric_sha256": "0a8f2d80932e0d6522e4ec8857957b3461fecdaf37cf87fbed3bf31bca8c8b73",
+      "optimizer_imports": 0,
+      "reason": "PRIMARY_OR_RISK_BOUNDS_DO_NOT_ESTABLISH_MATERIALITY",
+      "revised": "EXPLORATORY_POST_OUTCOME_REVISION",
+      "role": "direct",
+      "status": "PASS_SCOPED_A131_A090_PUBLIC_APF_CONTRIBUTION_CROSSING_WEIGHTS_REVISION",
+      "work": {
+        "analysis_runs": 2,
+        "cache_evictions": 0,
+        "cache_hits": 3,
+        "financial_replays": 0,
+        "normalizations": 3
+      }
+    },
+    "rebuilt": {
+      "bounds": {
+        "matching": [
+          -5.13164716162002e-05,
+          0.00010943231882025923
+        ],
+        "revised": [
+          -5.13164716162002e-05,
+          0.00010943231882025923
+        ]
+      },
+      "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/__init__.py",
+      "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+      "fit_attempts": 0,
+      "independent_bounds": [
+        -5.1316471616199796e-05,
+        0.00010943231882026039
+      ],
+      "matching": "REGISTERED_CHOICES_MATCH_NOT_CONFIRMATORY",
+      "materiality": 5e-05,
+      "native_imports": 0,
+      "numeric_sha256": "0a8f2d80932e0d6522e4ec8857957b3461fecdaf37cf87fbed3bf31bca8c8b73",
+      "optimizer_imports": 0,
+      "reason": "PRIMARY_OR_RISK_BOUNDS_DO_NOT_ESTABLISH_MATERIALITY",
+      "revised": "EXPLORATORY_POST_OUTCOME_REVISION",
+      "role": "rebuilt",
+      "status": "PASS_SCOPED_A131_A090_PUBLIC_APF_CONTRIBUTION_CROSSING_WEIGHTS_REVISION",
+      "work": {
+        "analysis_runs": 2,
+        "cache_evictions": 0,
+        "cache_hits": 3,
+        "financial_replays": 0,
+        "normalizations": 3
+      }
+    }
+  },
+  "raw_custody_members": 18,
+  "peak_observed_tree_rss_bytes": 217870336,
+  "data_scope": "Exact historical public synthetic noise seed 731. Both current arms omit the optional training snapshot. Same source marks, baseline, mandate and contribution recipe within the test.",
+  "covered": "Actual public contribution plus threshold/zero crossing, unchanged verdict and complete canonical numerics when only priority metadata changes, with independent seeded paired block oracle.",
+  "remaining": "Synthetic return-screen scope. No broader claim for rank change, observed execution fidelity, or full ACC-09/12. A127 and its helper roster retain separate custody.",
+  "hosted_ci_runs": 0
+}

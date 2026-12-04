@@ -1,0 +1,209 @@
+{
+  "build": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-2/admission.json",
+      "sha256": "0a4ced97347c869d0740fdba8445e6e90ea83a7c579686694286a9c9ab610787"
+    },
+    "artifacts": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-2/native-artifact.json",
+      "sha256": "9ac9af8880fae5a9878e13b53ecabbb8af268b943a5edf52196423f6bd364188"
+    },
+    "native_log": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-2/native.log",
+      "sha256": "addfc98fec77ae2a159e6d70fa5a2bb3ac49d67e29d0213b57faba4ffec655f4"
+    },
+    "peak_disk_bytes": 328527872,
+    "peak_rss_bytes": 1413779456,
+    "result": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-2/native-build-result.json",
+      "sha256": "1de90bf226dd502a0dfb4ad4ac2a156df885113cb54d3170897d019414b22cbb"
+    }
+  },
+  "candidate_parent": "2e3afad07bbd7169adcab8c9919459c65b4b5949",
+  "cleanup": {
+    "attempt-1": {
+      "observed_free_bytes_delta": 28815360,
+      "observed_free_inodes_delta": 23,
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-1/cleanup.json",
+      "protected_files": 54,
+      "sha256": "090bfc795d5aee79e1285de7654668e3af6711b51b89dc9a214485eba2bda4a8"
+    },
+    "attempt-2": {
+      "observed_free_bytes_delta": 293490688,
+      "observed_free_inodes_delta": 479,
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-2/cleanup.json",
+      "protected_files": 583,
+      "sha256": "ba51ce692747a5c9cfb7f9b0a99ff4a8235f6f3c24ac1e749e151573549215dd"
+    },
+    "attempt-3": {
+      "observed_free_bytes_delta": 57585664,
+      "observed_free_inodes_delta": 38,
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-3/cleanup.json",
+      "protected_files": 659,
+      "sha256": "529030038cbb11c958a9291118c36404651a19886d649e3c4aef0de857882c7d"
+    }
+  },
+  "fallback": "The existing maintenance authority still validates at arrival. On a whole-close native funds refusal, the quote IOC may attempt the actual slice. The existing matcher checks actual risk, fee and native spendability before posting.",
+  "goal": "oma-09-12-completion-and-resource-recovery",
+  "native": {
+    "elf_sha256": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+  },
+  "oracle": {
+    "cold_restore": {
+      "actual_lots_each": 4,
+      "postfill_inherited_and_new": [
+        1,
+        0
+      ],
+      "prearrival_inherited_and_new": [
+        0,
+        1
+      ],
+      "prefix_ends": [
+        6,
+        9
+      ],
+      "resume_ending": 12
+    },
+    "funding": {
+      "after_equity": 950,
+      "before_equity": 1000,
+      "maintenance": 970,
+      "maintenance_shortfall": 20,
+      "no_price_change": true,
+      "posted_once": -50
+    },
+    "near_threshold_funding": {
+      "headroom_after": -0.1,
+      "headroom_before": 1.9,
+      "maintenance": 8.1,
+      "posted_once": -2
+    },
+    "partial": {
+      "actual_fee": 2,
+      "actual_fill_clock": 7,
+      "actual_lots": 4,
+      "actual_realized_count": -96,
+      "after_equity": -48,
+      "after_maintenance_shortfall": 52.5,
+      "before_equity": -50,
+      "before_maintenance_shortfall": 57.5,
+      "decision_clock": 5,
+      "fill_price": 76,
+      "quote_opening_count": 200,
+      "remaining_lots": 6,
+      "requested_lots": 10
+    },
+    "threshold": {
+      "exact": "8000/99",
+      "headroom_at_80": -8.0,
+      "headroom_at_81": 1.9
+    },
+    "zero_fill_cases": [
+      "no eligible quote",
+      "exact available slice over spendable native funds"
+    ]
+  },
+  "original_failure": {
+    "disposition": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-1/disposition.json",
+      "sha256": "153dc411b78c84de150fe417db341e9277d3544cf1ac6432d0095530ea117e14"
+    },
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-1/source.xml",
+      "sha256": "cd9c21067fa074ae0f40e828ef34c4727a678ae6c6beebb1b2d9dc8a00da2990"
+    },
+    "native_funds_reason": "INSUFFICIENT_NATIVE_CURRENCY",
+    "raw_diagnostic": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-1/diagnose.log",
+      "sha256": "3f3b7dad37d2ec51a00a6f2105656715df3ef7ced4543df9c881fd5f90eb0579"
+    }
+  },
+  "parallel_review": {
+    "overlap": "No file conflict at edited admission or maintenance functions. Retest risk, imports, admission and reader lineage on the final approved local recipe.",
+    "q121": "abcb43c313f86bd7d692a79f28e33c0c89573784",
+    "ri": "95348ceb7e3bd2ee87a5a393620ae6508042ee98"
+  },
+  "phase": "OMA-10",
+  "predecessor": {
+    "elf_sha256": "3c168f2975c5daf9a7fc8719d9bb4c35ef05030d27a0aea9430c68746badb4c8",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-13/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "a1d8af7e298110d433eb6a5b6897729c190884f97aebab6910f9229c40b2e837"
+  },
+  "previous_controls": {
+    "cases": 2,
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-3/predecessor.xml",
+      "sha256": "ea80868ec72017188f088281cbd531f4ed8287cf5c9e435bf41a0362eb8f9155"
+    },
+    "script": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-3/predecessor.py",
+      "sha256": "12d2c5bd297030771bed3005ccdfbd66f40cc5cd2b99faee912608b3fba0c372"
+    }
+  },
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "remaining": [
+    "LIQ-01 multi-release cancellation and restriction under shortage.",
+    "LIQ-03 and INT-08 joined haircut and relevant liability recovery.",
+    "Remaining local liability and sparse/risk-channel witnesses, fresh installed role parity.",
+    "OMA-10/exact-settlement-channel owner and source authority."
+  ],
+  "requirements_scoped": [
+    "OMA:LIQ-02",
+    "OMA:LIQ-04",
+    "OMA:LIQ-05",
+    "OMA:LIQ-08 (no-depth and unfunded)",
+    "OMA:R1M-06",
+    "OMA:R1M-07",
+    "OMA:R1M-08",
+    "OMA:COR-07 (modeled IOC)"
+  ],
+  "run": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-3/admission.json",
+      "sha256": "e2102506bb249d786c5679801057252a8a3d81d5bdba03d752811b79500dcb90"
+    },
+    "cases": 1305,
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-3/journal.jsonl",
+      "sha256": "808b761d25c840156cfe1ee549507f30aabcb8c8243ebf13d108644dabc51303"
+    },
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-3/source.xml",
+      "sha256": "8833a2abd43e2fe3d7def1048cef817841da0bcff329f3844dd948c24f5ba940"
+    },
+    "literal_nodes": [
+      "tests/q12116/test_oma_risk_actions.py::test_threshold_and_mark_risk_stay_independent_of_matching[81-10-8.1-0]",
+      "tests/q12116/test_oma_risk_actions.py::test_threshold_and_mark_risk_stay_independent_of_matching[80-0-8.0-8.0]",
+      "tests/q12116/test_oma_risk_actions.py::test_due_funding_crosses_maintenance_at_the_same_mark_once",
+      "tests/q12116/test_oma_risk_actions.py::test_funding_reduces_equity_below_the_unchanged_native_requirement",
+      "tests/q12116/test_oma_risk_actions.py::test_gap_partial_recovery_uses_actual_depth_and_leaves_negative_equity",
+      "tests/q12116/test_oma_risk_actions.py::test_missing_depth_cannot_erase_the_deficit_or_open_position",
+      "tests/q12116/test_oma_risk_actions.py::test_unfunded_actual_close_preserves_cash_position_and_fees",
+      "tests/q12116/test_oma_risk_actions.py::test_partial_maintenance_preserves_fill_and_pending_receipt_after_cold_restore[before-arrival]",
+      "tests/q12116/test_oma_risk_actions.py::test_partial_maintenance_preserves_fill_and_pending_receipt_after_cold_restore[after-partial-before-receipt]"
+    ],
+    "peak_rss_bytes": 322347008,
+    "peak_sampled_disk_bytes": 57581568,
+    "roster": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-3/nodes.json",
+      "sha256": "221d6920a6277f867488ffa0f32f1058ca018158053586ab8680cf106153bd03"
+    }
+  },
+  "schema": "quantbt.oma.phase10.modeled_maintenance_source.v1",
+  "scope": "Explicit native maintenance IOC, linear position, quote-opportunity matcher, funded actual reduction.",
+  "source_files": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/admission.rs": "eb5f4d8296e05ea868847b6ff73ab4a7a4afbef8afcb3adbd1de4698ef574859",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance.rs": "4381d3adeadb4f828469e8038a385e3846130da5cdca46eb46378e3dc60afc69",
+    "tests/q12116/test_oma_risk_actions.py": "2007063575de694c369ac205a471520ce4ad735fbb398c447cb60760112e6dfd"
+  },
+  "status": "PASS_SOURCE_SCOPED",
+  "work_packages": [
+    "W1",
+    "W3",
+    "W4",
+    "W6"
+  ]
+}

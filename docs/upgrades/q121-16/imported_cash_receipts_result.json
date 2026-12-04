@@ -1,0 +1,454 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "9b72c21047ca31b3e770733f15a966af27998471",
+  "baseline_probe_sha256": "a16dc8987c8e85a5cb6f96889c3b3f94a0eb73c4deb2dfd27b10bd948c83075f",
+  "captures": {
+    "isolated-inputs.bin.gz": {
+      "raw": "7ee4ae813692950dc302c24277bae8e0f5f2e78e1dda5d9e98d96a061befdfa7",
+      "stored": "97a23fb31a478867139b084530bf0662fff0cbbcc5cf0830bb818906123a3f38"
+    },
+    "isolated-offsetting-inputs.bin.gz": {
+      "raw": "45953e4bef928ad281f2c0e9405e3a48e7c0667371e04102d1c0ee1b4abe282c",
+      "stored": "0031906354562f47d3fa8e9acd97db646769cc56519138bdfc98566236246ac8"
+    },
+    "isolated-offsetting.bin.gz": {
+      "raw": "5e4878fa5524353e918125836b4f48f32918f2967630d0995a867c179f69d07e",
+      "stored": "dc67e496567d245552969cea19ce108512f568a6198efe1e9a8494ad0b4f3fb1"
+    },
+    "isolated-opening.bin.gz": {
+      "raw": "6f14ddff92381445d34d5c3c8ae5432b83cce01a5a9d9ea8df2aa8bad52eaa4f",
+      "stored": "f9c4ca82979dafcda26afcf4bcbc6ef9d3aceff9d8ff62ed09788aeecbafe915"
+    },
+    "isolated-partial.bin.gz": {
+      "raw": "a77db7726a5930f24a1fa3b4876d74d1ba8557afa7c2db03e53df053a4fc7e96",
+      "stored": "4770b071f716a47a323b8e73a4d37730e713d71bd5aa1684f81e1241486a2701"
+    },
+    "pooled-cross-inputs.bin.gz": {
+      "raw": "8a838c931191b99cdff51b2592a883326e5b3875e3cced1e7689e26e505b26c1",
+      "stored": "badf5eec66b16fdf77a67838f8569fe50968436ba37d6f0b2d4cb1d9050bc7ee"
+    },
+    "pooled-cross-offsetting-inputs.bin.gz": {
+      "raw": "3fef1eb3a6dc62e4ae6410b0b31c66890f95d7b300da6ce11014f5f3210bcd85",
+      "stored": "621ffab25b32836254d4be7dbb723756640a7fb9fc6f7c9ba354c283c35e816d"
+    },
+    "pooled-cross-offsetting.bin.gz": {
+      "raw": "951867bca582a13373a3379f4e8a88e089a51963f9e31286edd0bc8bdf41be8f",
+      "stored": "777f8a139e297219070704d0c8396a8b1801fc6274c62f9babd4556fd80da383"
+    },
+    "pooled-cross-opening.bin.gz": {
+      "raw": "10ae92d825807c89c9ef83afd966c37a47f09c7a11efab0a559b6a79ea206e49",
+      "stored": "80afcce1cb6a9c3a56c8b5042e20e4c865a5636cdfaefe595557aef1c895a8b3"
+    },
+    "pooled-cross-partial.bin.gz": {
+      "raw": "326b5b2891d8ac782116ed28684aed1768eda686f13150e19f6760599a48f283",
+      "stored": "9b4e079be2ddd781b6f0f6933153e5176e98cd456c4daa90d7ec308f1ed78f81"
+    }
+  },
+  "checkpoints": {
+    "isolated-offsetting.bin.gz": {
+      "fee": 6.0,
+      "fills": 0,
+      "final": [
+        [
+          40,
+          108,
+          92,
+          0
+        ]
+      ],
+      "funding": -1.0,
+      "local": [],
+      "pnl": 0.0
+    },
+    "isolated-opening.bin.gz": {
+      "early": [
+        [
+          33,
+          96,
+          104,
+          30
+        ],
+        [
+          34,
+          95,
+          114,
+          20
+        ],
+        [
+          36,
+          115,
+          114,
+          0
+        ],
+        [
+          37,
+          115,
+          112,
+          0
+        ],
+        [
+          40,
+          113,
+          112,
+          0
+        ],
+        [
+          43,
+          113,
+          118,
+          0
+        ]
+      ],
+      "fills": 0,
+      "final": [
+        [
+          44,
+          112,
+          118,
+          0
+        ]
+      ],
+      "local": [],
+      "pnl": 30.0
+    },
+    "isolated-partial.bin.gz": {
+      "early": [
+        [
+          33,
+          96,
+          104,
+          30
+        ],
+        [
+          34,
+          95,
+          114,
+          20
+        ],
+        [
+          36,
+          115,
+          114,
+          0
+        ],
+        [
+          37,
+          115,
+          112,
+          0
+        ],
+        [
+          40,
+          113,
+          112,
+          0
+        ],
+        [
+          43,
+          113,
+          118,
+          0
+        ]
+      ],
+      "fills": 0,
+      "final": [
+        [
+          44,
+          112,
+          118,
+          0
+        ]
+      ],
+      "local": [],
+      "pnl": 30.0
+    },
+    "pooled-cross-offsetting.bin.gz": {
+      "fee": 6.0,
+      "fills": 0,
+      "final": [
+        [
+          40,
+          108,
+          92,
+          0
+        ]
+      ],
+      "funding": -1.0,
+      "local": [],
+      "pnl": 0.0
+    },
+    "pooled-cross-opening.bin.gz": {
+      "early": [
+        [
+          33,
+          96,
+          104,
+          30
+        ],
+        [
+          34,
+          95,
+          114,
+          20
+        ],
+        [
+          36,
+          115,
+          114,
+          0
+        ],
+        [
+          37,
+          115,
+          112,
+          0
+        ],
+        [
+          40,
+          113,
+          112,
+          0
+        ],
+        [
+          43,
+          113,
+          118,
+          0
+        ]
+      ],
+      "fills": 0,
+      "final": [
+        [
+          44,
+          112,
+          118,
+          0
+        ]
+      ],
+      "local": [],
+      "pnl": 30.0
+    },
+    "pooled-cross-partial.bin.gz": {
+      "early": [
+        [
+          33,
+          96,
+          104,
+          30
+        ],
+        [
+          34,
+          95,
+          114,
+          20
+        ],
+        [
+          36,
+          115,
+          114,
+          0
+        ],
+        [
+          37,
+          115,
+          112,
+          0
+        ],
+        [
+          40,
+          113,
+          112,
+          0
+        ],
+        [
+          43,
+          113,
+          118,
+          0
+        ]
+      ],
+      "fills": 0,
+      "final": [
+        [
+          44,
+          112,
+          118,
+          0
+        ]
+      ],
+      "local": [],
+      "pnl": 30.0
+    },
+    "predecessor": {
+      "inputs": {
+        "raw": "549d7b8cee0fceea337e704476393f0d177afe7b4a665da7c171d86dfe775e3a",
+        "stored": "693f228f6b00d1c199d37bc5e3af98b29f7a4fc82ba301bae70bfd80a4ca12e2"
+      },
+      "packet": {
+        "raw": "a540f3dbdbd9872eec3e6cd69414188f83f884d03af0b5bb2c0d97d86359555a",
+        "stored": "f58fa0ac0d5a94e25b20085f07555144f4e275fbdf06c52e0bb4ea6e81fb9783"
+      }
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_bytes": 4751360,
+    "observed_delta": 4751360,
+    "scratch_paths_removed": 23,
+    "verified_hashes_twice": 2005
+  },
+  "cleanup_sha256": "1e3c27898db8c226b0b6e2117b40ada5e64da34b1d4697ac6670e0dcbb976709",
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/imported-cash-receipts-120/producer-final/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "2557a734f517f798d341a45c0767f66cb177cd46baf154494d4af6a2841ef0a8"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/imported-cash-receipts-120/producer-final/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "18229ac9018640c662a3a5a9d8c7d97cc873cf145ef2ccd3775b5fb3efd0f320"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/imported-cash-receipts-120/producer-final/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "18229ac9018640c662a3a5a9d8c7d97cc873cf145ef2ccd3775b5fb3efd0f320"
+    }
+  },
+  "core_manifest_sha256": "d53682d84c314317d4a5da7f35d355d7c695fc966d583ce925b1cecf2ea00869",
+  "endpoint_limits": {
+    "Nautilus": "opt-in owned stop",
+    "OHLC/OLHC": "declared simulated paths"
+  },
+  "focused": {
+    "junit_sha256": "6ea397e728bee592ec65a96c3e993b2753ada04a047ba9b41eb7ccef4f629807",
+    "passed": 11
+  },
+  "foreign_transfer_tests": {
+    "foreign-direct-wheel": {
+      "junit_sha256": "32fa6df77de863be8416a25103eaf6a80f3aa57c0e3713ad4764928606998128",
+      "passed": 2
+    },
+    "foreign-sdist-wheel": {
+      "junit_sha256": "e84bcc6155351241b1453306554aec0ec27a5c8c6341df3eb6686daa0d71eb54",
+      "passed": 2
+    },
+    "foreign-source": {
+      "junit_sha256": "3697daaa5a84e5110e6a5723ebd8738a676df8d1e7682cf7cf54d20fc1447018",
+      "passed": 2
+    }
+  },
+  "full_inherited_custody_passed": false,
+  "literal_controls": {
+    "account_receipts": [
+      33,
+      34,
+      36,
+      37,
+      40,
+      43,
+      44
+    ],
+    "allocated_fees": 5,
+    "allocated_funding_cost": 5,
+    "closed": 2,
+    "completion": {
+      "account_0": 44,
+      "account_1": 43
+    },
+    "foreign_transfer": {
+      "fees": 18,
+      "original_quote_event": 790,
+      "pnl": [
+        269,
+        311
+      ],
+      "receipt_times": [
+        21,
+        28,
+        36,
+        40,
+        41
+      ],
+      "settlement_capital_reporting_count": 30
+    },
+    "new_fills": 0,
+    "new_payment_operations": 0,
+    "offsetting_funding": {
+      "fee": 1,
+      "gross_credit": 1,
+      "net_cash_delta": 0,
+      "received_at": 40
+    },
+    "pnl": {
+      "account_0": 22,
+      "account_1": 8,
+      "total": 30
+    },
+    "shared_transfer_owners": [
+      0,
+      1
+    ],
+    "wins": 2
+  },
+  "mixed_pair": {
+    "adapter": "REFUSED_PREDECESSOR",
+    "direct": "REFUSED_PREDECESSOR"
+  },
+  "native": {
+    "elf_sha256": "2afcd4dd7fc9cb9e3ed423d3384f0098fa26fa558b93b83bf6657e2062649c9f",
+    "wheel_sha256": "31b035b764e26c7d76b576846d65dd60636919ba041159acfa1560a9c36c5d41"
+  },
+  "native_manifest_sha256": "826524f3296542e8a84b6024941dab9b87586b7887a7a3a29c29aae724bcf4fc",
+  "open_scope": [
+    "outstanding order feedback through detached handoff",
+    "imported live products, other obligations and cross-owner fill correction",
+    "general outcome and durable restore, native margin/partial/async/FX/hedge",
+    "old Rust boundary evidence"
+  ],
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_reproduction": {
+    "fixture_sha256": "58f93d39368fcb13938ad727f092493f2f63cc37e0f4aa4cdd674127c3cc2a16",
+    "junit_sha256": "d62acd334b9d26510f1059c80b4b6ef3d928e6f68697a0037173efce66e0adf7",
+    "offsetting_funding_fixture_sha256": "98d549fe4d40bf6bd1c092722e50ad3e60e80bf7a04f9a668e5fbbf39eefcc86",
+    "offsetting_funding_junit_sha256": "b32ce50a65fd01fed9707d0502404f1fcdc5e39ce14d4137c7c966fcebfb2826"
+  },
+  "rust": {
+    "engine": {
+      "ignored": 12,
+      "passed": 1039
+    },
+    "log_sha256": "17dcc6d1e37a38db35410463bf9d54cf91ed5053ca9dde85d9476d0616d3990c",
+    "product": {
+      "passed": 47
+    },
+    "recorded": {
+      "passed": 8
+    }
+  },
+  "source_freeze_sha256": "77532df68cb60a6de2fcb7353adde182d84e249c0755386a99a9279b87d91f66",
+  "status": "SCOPED_IMPORTED_CASH_RECEIPTS_PASS",
+  "supported_scope": [
+    "sealed native booked funding, funding correction, transfer initiation, settlement and return receipts",
+    "both transfer participants retained independently of the native receipt's balance-effect owner",
+    "original causal clock and native cash-effect validation with fee-only zero-cash funding payments",
+    "mixed product, funding and transfer receipts across detached owners and fresh checkpoints",
+    "a foreign initiation and settlement receipt across two handoffs, followed by actual currency conversions"
+  ],
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "619856cfaf66f1b6dc2a43accb0c08c8fa0aa08745c3b4a479bf85f561c3a458",
+      "passed": 97,
+      "previous_overlap": 78
+    },
+    "qualified-source": {
+      "junit_sha256": "7208c6a7e9a5f08c55590040171528dd8cc083e061750c43ce2e3d1a41afde73",
+      "passed": 97,
+      "previous_overlap": 78
+    },
+    "sdist-wheel": {
+      "junit_sha256": "71c91888247ffc9ffde519debfedfbdb09680fb022215cbc208463d3a271b957",
+      "passed": 97,
+      "previous_overlap": 78
+    }
+  },
+  "whole_requested_program_complete": false
+}

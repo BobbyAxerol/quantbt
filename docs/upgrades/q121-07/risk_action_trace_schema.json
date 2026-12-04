@@ -1,0 +1,11 @@
+{
+  "schema": "quantbt.risk_action_trace.v1",
+  "role": "BOUNDED_PLANNING_NOT_ACTUAL_EXECUTION",
+  "identity": ["risk_currency", "as_of", "physical_account", "profile_id", "profile_revision", "action_id"],
+  "unit_buffers": {"keys": "risk_unit_keys:uint32, physical account", "values": "risk_unit_values:float64 width8", "valid": "risk_unit_valid:bool width8", "columns": ["nav", "eligible_collateral", "gross_exposure", "initial_margin", "maintenance_margin", "initial_shortfall", "maintenance_shortfall", "currency_shortfall_risk_value"], "missing": "validity=false; zero storage placeholder is not zero risk"},
+  "action_fields": ["priority in request", "disposition", "financial_error", "maintenance_deficit_reduction", "currency_shortfall_reduction", "actual_fee_cost", "preview", "ranked_action_ids", "retry_budget", "attempted"],
+  "currency_counts": ["horizon", "available_count", "reserved_count", "locked_count", "due_outflow_count", "liquidity_count", "shortfall_count"],
+  "views": ["actual", "projected all-completed or rejected", "all completion subsets", "componentwise adverse envelope"],
+  "json_policy": "finite values or null; explicit issues/status; cold rendering only",
+  "execution_integration_pending": ["Q121-08", "Q121-11", "Q121-12"]
+}

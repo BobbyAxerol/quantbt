@@ -1,0 +1,842 @@
+{
+  "baseline": "335dc69",
+  "common": {
+    "account": 0,
+    "admission": "model_proposal",
+    "algorithm_deadline_at": 90,
+    "algorithm_locus": "client",
+    "algorithm_namespace": {
+      "command_id_base": 10000,
+      "maximum_actions": 32,
+      "order_id_base": 10000,
+      "policy_id": 1,
+      "task_id": 77
+    },
+    "carry_events": [],
+    "clock_unit": "signed_int64_nanoseconds",
+    "endpoint": "QuantBTEndpoint.event_driven",
+    "endpoint_kwargs": {
+      "accounting_backend": "native_currency_v1",
+      "backend": "rust",
+      "input_mode": "orders",
+      "profile": "audit"
+    },
+    "external_flows": [],
+    "fees": [],
+    "full_output_admission": "HOLD_OUTPUT_BOUND",
+    "mixed_lattice": {
+      "currency_quantum": "0.0001",
+      "price_quantum": "1",
+      "spot_quantity_quantum": "0.0001"
+    },
+    "native_execution_granted": false,
+    "observation_capture": {
+      "capture_events": true,
+      "maximum_snapshots": 1024,
+      "opening_at": 0,
+      "status": "SOURCE_EVENT_EXPANSION_PROOF_REQUIRED",
+      "type": "FinancialObservationPlan"
+    },
+    "operations": [],
+    "opportunity_common": {
+      "role": "taker",
+      "source_sequence": 0
+    },
+    "optional_envelope_type": "FinancialExecutionRequestV1",
+    "package_namespace": {
+      "maximum_steps": 256,
+      "package_id": 1,
+      "trade_command_bases": [
+        100000,
+        200000
+      ],
+      "trade_order_bases": [
+        100000,
+        200000
+      ],
+      "trade_task_ids": [
+        1,
+        2
+      ]
+    },
+    "request_type": "FinancialReplayRequest",
+    "retention": "audit",
+    "simulate_keyword": "financial_request",
+    "slicing": {
+      "cadence_ns": 10,
+      "kind": "slicing",
+      "minimum_child_count": 1,
+      "random_seed": null,
+      "reference": null,
+      "twap": false
+    },
+    "slicing_place": {
+      "account": 0,
+      "action": "place",
+      "demand_unit": "lots",
+      "post_only": false,
+      "reduce_only": false,
+      "revision_id": 1,
+      "side": 1,
+      "style": "limit",
+      "tif": "gtc"
+    },
+    "source_oracle_tests": "NOT_RUN",
+    "typed_constructor_gate": "NOT_RUN"
+  },
+  "financial_execution": "NOT_RUN_NOT_APPROVED",
+  "gaps": [
+    {
+      "cell": "P04",
+      "gap": "G01",
+      "reason": "Native report changes wake and drain same-clock decisions; literal post-report/pre-decision state is not terminal public output.",
+      "reuse": [
+        "W01",
+        "W02"
+      ],
+      "status": "HOLD_EXACT_TUPLE",
+      "variant": {
+        "as_of": 100,
+        "currency_quantum": "1",
+        "deadline_at": 100,
+        "entry": {
+          "demand_count": 10,
+          "demand_unit": "lots",
+          "price_ticks": 100,
+          "side": 1,
+          "style": "limit",
+          "symbol": 0,
+          "tif": "gtc"
+        },
+        "entry_opportunity": {
+          "at": 1,
+          "event_id": 500001,
+          "lots": 10,
+          "maximum_age_ns": 0,
+          "price_ticks": 100,
+          "side": 1,
+          "source_id": 501
+        },
+        "exit_opportunities": [],
+        "fx": [
+          "1",
+          "100"
+        ],
+        "id": "D01N",
+        "instrument_band": {
+          "lower_price_ticks": 100,
+          "upper_price_ticks": 1000
+        },
+        "locus": "native",
+        "maximum_actions": 6,
+        "observations": [
+          {
+            "at": 2,
+            "event_id": 500002,
+            "price_ticks": 110,
+            "source_id": 502,
+            "source_sequence": 0
+          },
+          {
+            "at": 4,
+            "event_id": 500003,
+            "price_ticks": 90,
+            "source_id": 502,
+            "source_sequence": 1
+          }
+        ],
+        "opening_balances": [
+          [
+            0,
+            0,
+            [
+              2000,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            0,
+            1,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "oracle": {
+          "entry_fill_lots": 10,
+          "exit_fill_lots": 0,
+          "gross_base_counts": 10,
+          "gross_quote_counts": 1000,
+          "nav": "2000",
+          "next_decision": "Bounded stop retry then MAXIMUM_ACTIONS correction cancel; do not assert permanent no-retry or intermediate Running as final.",
+          "stop_rejection": "PRICE_BAND"
+        },
+        "owner_scope_disposition": "REQUIRED_BEFORE_SUBSTITUTING_FOR_P04",
+        "policy": {
+          "activation": "incremental",
+          "kind": "bracket",
+          "oco": "fill",
+          "source": "last",
+          "stop_limit_ticks": 94,
+          "stop_ticks": 95,
+          "take_profits": [
+            {
+              "limit_ticks": 110,
+              "lots": 4,
+              "trigger_ticks": 110
+            }
+          ]
+        },
+        "price_quantum": "1",
+        "quantity_quantum": "1",
+        "recorded_reports": [],
+        "starts_at": 0,
+        "status": "PUBLIC_NATURAL_REJECTION_DESIGN_NOT_LITERAL_EQUALITY",
+        "submit_at": 0
+      }
+    },
+    {
+      "cell": "P05",
+      "conditional_reference_balances": {
+        "base": "10",
+        "quote": "1000",
+        "reference_base_encumbered": "4"
+      },
+      "existing_next_decision": "Before deadline retry stop6 subject to action budget; at deadline existing deadline policy applies.",
+      "gap": "G02",
+      "needed_approval": "Independent source-policy report witness or explicit versioned early protective-child expiry ingress; not recorded quantity injection.",
+      "reason": "Protective TP/stop use GTD at the same parent deadline; no stop-only early-expiry public control while TP remains working.",
+      "required_report_not_injectable": {
+        "kind": "Expired",
+        "known_at": 5,
+        "stop_accepted": 6,
+        "stop_filled": 0,
+        "stop_terminal": 6,
+        "stop_working": 0,
+        "tp_working": 4
+      },
+      "reuse": [
+        "W02"
+      ],
+      "status": "HOLD_EXACT_TUPLE"
+    },
+    {
+      "cell": "P06",
+      "conditional_reference_balances": {
+        "base": "5",
+        "quote": "1502",
+        "reference_base_encumbered": "5"
+      },
+      "existing_next_decision": "Incomplete/KNOWN_CANCEL_REJECTED; retain TP2 executable, request correction of other live children, no automatic market exit.",
+      "gap": "G03",
+      "needed_approval": "Source-policy report witness or separately specified public pending-action race; no arbitrary cancel-rejection injection.",
+      "reason": "Ordinary admitted cancel is accepted; a terminal-order rejection cannot leave TP2 executable. Another pending action changes the literal control chain.",
+      "required_report_not_injectable": {
+        "command_role": "OCO_cancel_not_place",
+        "kind": "Rejected",
+        "known_at": 6,
+        "tp_accepted": 4,
+        "tp_filled": 2,
+        "tp_terminal": 0,
+        "tp_working": 2
+      },
+      "reuse": [
+        "W02"
+      ],
+      "status": "HOLD_EXACT_TUPLE"
+    },
+    {
+      "algorithm": {
+        "child_count": 6000,
+        "price_ticks": 2,
+        "starts_at": 2,
+        "submit_at": 2,
+        "symbol": 0,
+        "target_lots": 6000
+      },
+      "as_of": 100,
+      "base_fixture": "tests/packages_q12111/test_public_packages.py::request",
+      "cell": "C01",
+      "fx": [
+        "1",
+        "2",
+        "1"
+      ],
+      "gap": "G04",
+      "grid_times": [
+        3,
+        6,
+        89,
+        93
+      ],
+      "id": "D04",
+      "instruments": [
+        {
+          "base": 1,
+          "kind": "spot",
+          "quote": 0,
+          "symbol": 0
+        }
+      ],
+      "latencies_ns": {
+        "amend": 0,
+        "cancel": 2,
+        "feedback": 0,
+        "submit": 0
+      },
+      "opening_quote_counts": 1000000,
+      "opportunities": [
+        {
+          "at": 3,
+          "event_id": 510001,
+          "liquidity_id": 51,
+          "lots": 10000,
+          "maximum_age_ns": 100,
+          "price_ticks": 2,
+          "side": 1,
+          "source_id": 511,
+          "symbol": 0
+        }
+      ],
+      "oracle": {
+        "algorithm_fill_lots": 6000,
+        "base_counts": 10000,
+        "nav": "100",
+        "new_fill_count_expected": 2,
+        "package_fill_lots": 4000,
+        "package_original_lots": 6000,
+        "package_unfilled_lots": 2000,
+        "quote_total_counts": 980000,
+        "source_consumed_lots": 10000
+      },
+      "package": {
+        "deadline_at": 90,
+        "locus": "client",
+        "maximum_attempts": 4,
+        "nodes": [
+          {
+            "demand_count": 6000,
+            "demand_unit": "lots",
+            "node_id": 1,
+            "price_ticks": 2,
+            "side": 1,
+            "symbol": 0,
+            "tif": "gtc"
+          }
+        ],
+        "policy": "concurrent",
+        "starts_at": 5
+      },
+      "reuse": [
+        "W13"
+      ],
+      "status": "PUBLIC_BLUEPRINT_PENDING_COLD_GATES"
+    },
+    {
+      "cell": "C02",
+      "gap": "G05",
+      "grid_times": [
+        3,
+        6,
+        11,
+        93
+      ],
+      "id": "D05",
+      "inherit_design": "D04",
+      "opening_quote_counts": 20000,
+      "opportunities": [
+        {
+          "at": 10,
+          "event_id": 520001,
+          "liquidity_id": 52,
+          "lots": 6000,
+          "maximum_age_ns": 0,
+          "price_ticks": 2,
+          "side": 1,
+          "source_id": 521,
+          "symbol": 0
+        }
+      ],
+      "oracle": {
+        "algorithm_fill_lots": 6000,
+        "base_counts": 6000,
+        "nav": "2",
+        "new_fill_count_expected": 1,
+        "package_fill_lots": 0,
+        "package_rejection_required": true,
+        "package_required_quote_counts": 12000,
+        "quote_before_fill": {
+          "available": 8000,
+          "reserved": 12000,
+          "total": 20000
+        },
+        "quote_total_counts": 8000
+      },
+      "reuse": [
+        "W13"
+      ],
+      "status": "PUBLIC_BLUEPRINT_PENDING_COLD_GATES"
+    },
+    {
+      "algorithm": {
+        "child_count": 1,
+        "price_ticks": 10,
+        "starts_at": 2,
+        "submit_at": 2,
+        "symbol": 0,
+        "target_lots": 1
+      },
+      "base_fixture": "tests/packages_q12111/test_public_atomic.py::atomic_request",
+      "cell": "C03",
+      "changes": {
+        "fx": [
+          "1",
+          "10",
+          "8"
+        ],
+        "scheduled_commands": []
+      },
+      "fixture_kwargs": {
+        "policy": "sim_account_atomic",
+        "target": 1
+      },
+      "gap": "G06",
+      "grid_times": [
+        6,
+        11,
+        39
+      ],
+      "id": "D06",
+      "opportunities": [
+        {
+          "at": 5,
+          "event_id": 10000,
+          "liquidity_id": 1,
+          "lots": 3,
+          "maximum_age_ns": 100,
+          "price_ticks": 10,
+          "side": 1,
+          "source_id": 100,
+          "symbol": 0
+        },
+        {
+          "at": 5,
+          "event_id": 10001,
+          "liquidity_id": 2,
+          "lots": 2,
+          "maximum_age_ns": 100,
+          "price_ticks": 8,
+          "side": -1,
+          "source_id": 101,
+          "symbol": 1
+        }
+      ],
+      "oracle": {
+        "algorithm_fill_lots": 1,
+        "first_base_counts": 1,
+        "full_fault_fingerprint_claim": false,
+        "nav": "100.08",
+        "new_fill_count_expected": 1,
+        "package_committed_fills": 0,
+        "package_matched_units": 0,
+        "prior_algorithm_fill_survives": true,
+        "quote_total_counts": 999990,
+        "second_base_counts": 100,
+        "source_first_consumed_lots": 1,
+        "source_second_consumed_lots": 0
+      },
+      "reuse": [
+        "W12",
+        "W15",
+        "W16"
+      ],
+      "status": "PUBLIC_BLUEPRINT_PENDING_COLD_GATES"
+    },
+    {
+      "algorithm": {
+        "child_count": 1,
+        "price_ticks": 10,
+        "starts_at": 2,
+        "submit_at": 2,
+        "symbol": 0,
+        "target_lots": 1
+      },
+      "base_fixture": "tests/packages_q12111/test_public_atomic.py::atomic_request",
+      "cell": "C04",
+      "changes": {
+        "fx": [
+          "1",
+          "10",
+          "8"
+        ]
+      },
+      "fixture_kwargs": {
+        "capacity": 2,
+        "feedback": 0,
+        "locus": "native",
+        "net_limit": -4,
+        "net_price": -4,
+        "policy": "modeled_native_spread",
+        "prices": [
+          10,
+          8
+        ],
+        "target": 5
+      },
+      "gap": "G07",
+      "grid_times": [
+        4,
+        11,
+        39
+      ],
+      "id": "D07",
+      "opportunities": [
+        {
+          "at": 4,
+          "event_id": 540001,
+          "liquidity_id": 54,
+          "lots": 1,
+          "maximum_age_ns": 0,
+          "price_ticks": 10,
+          "side": 1,
+          "source_id": 541,
+          "symbol": 0
+        }
+      ],
+      "oracle": {
+        "algorithm_fill_lots": 1,
+        "first_base_counts": 5,
+        "full_ATM10_claim": false,
+        "lifecycle_complete": false,
+        "nav": "100.08",
+        "new_fill_count_expected": 3,
+        "package_first_fill_lots": 4,
+        "package_matched_units": 2,
+        "package_remaining_units": 3,
+        "package_second_fill_lots": 6,
+        "package_target_units": 5,
+        "quantity_complete": false,
+        "quote_total_counts": 999998,
+        "second_base_counts": 94
+      },
+      "reuse": [
+        "W11"
+      ],
+      "status": "PUBLIC_BLUEPRINT_PENDING_COLD_GATES"
+    },
+    {
+      "algorithm": {
+        "child_count": 10000,
+        "price_ticks": 1,
+        "starts_at": 3,
+        "submit_at": 3,
+        "symbol": 2,
+        "target_lots": 10000
+      },
+      "base_fixture": "tests/packages_q12111/test_public_hedge.py::hedge_request",
+      "cell": "C05",
+      "changes": {
+        "as_of": 40,
+        "opening_quote_counts": 1010000,
+        "reason": "Extra10000 funds the disjoint algorithm without spending primary reserve; horizon precedes primary deadline90."
+      },
+      "extra_instruments": [
+        {
+          "base": 2,
+          "kind": "spot",
+          "quote": 0,
+          "symbol": 2
+        }
+      ],
+      "extra_opportunities": [
+        {
+          "at": 4,
+          "event_id": 550001,
+          "liquidity_id": 55,
+          "lots": 10000,
+          "maximum_age_ns": 0,
+          "price_ticks": 1,
+          "side": 1,
+          "source_id": 551,
+          "symbol": 2
+        }
+      ],
+      "fixture_kwargs": {
+        "locus": "client"
+      },
+      "gap": "G08",
+      "grid_times": [
+        3,
+        6,
+        11,
+        17,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        39
+      ],
+      "id": "D08",
+      "oracle": {
+        "absolute_residual_seconds": "0.000000027",
+        "actual_residual": "0",
+        "algorithm_fill_lots": 10000,
+        "first_base_counts": 30000,
+        "hedge_net_position_lots": -30000,
+        "lifecycle_complete": false,
+        "nav": "101",
+        "new_fill_count_expected": 5,
+        "primary_fill_lots": 30000,
+        "primary_original_lots": 100000,
+        "quantity_complete": false,
+        "quote_available_counts": 0,
+        "quote_reserved_counts": 700000,
+        "quote_total_counts": 700000,
+        "third_base_counts": 10000
+      },
+      "reuse": [
+        "W10"
+      ],
+      "status": "PUBLIC_BLUEPRINT_PENDING_COLD_GATES"
+    },
+    {
+      "cell": "C06",
+      "extra_positive_hedge_opportunity": {
+        "at": 30,
+        "event_id": 560001,
+        "liquidity_id": 56,
+        "lots": 50000,
+        "maximum_age_ns": 0,
+        "price_ticks": 10,
+        "side": 1,
+        "source_id": 561,
+        "symbol": 1
+      },
+      "gap": "G09",
+      "grid_times": [
+        3,
+        6,
+        11,
+        17,
+        20,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        39
+      ],
+      "hedge_update": {
+        "available_at": 19,
+        "economic_at": 19,
+        "event_id": 950000,
+        "package_id": 1,
+        "preserve_other_mandate_fields": true,
+        "received_at": 23,
+        "revision": 2,
+        "source_id": 950000,
+        "source_sequence": 0,
+        "target": "4"
+      },
+      "id": "D09",
+      "inherit_design": "D08",
+      "oracle": {
+        "cancel_effective_at": 24,
+        "cancel_received_at": 26,
+        "cancel_request_at": 20,
+        "conditional_final_position_lots_expression": "-25000 + replacement_buy_lots",
+        "conditional_final_residual_expression": "0.0001 * replacement_buy_lots - 3.5",
+        "first_base_counts": 30000,
+        "full_LEG11_claim": false,
+        "incomplete_or_rejected_branch": "Preserve packet/status/accounting; does not PASS the intended combined witness.",
+        "intended_absolute_residual_seconds": "0.000000049",
+        "intended_replacement_buy_lots": 35000,
+        "intended_terminal_position_lots": 10000,
+        "nav": "101",
+        "new_fill_count_expected_if_intended_branch": 5,
+        "no_opposite_buy_place_before_old_cancel_receipt": true,
+        "positive_branch_must_be_observed_to_close_gap": true,
+        "post23_client_target": "4",
+        "pre23_client_target": "0",
+        "quote_available_counts": 0,
+        "quote_reserved_counts": 700000,
+        "quote_total_counts": 700000,
+        "third_base_counts": 10000
+      },
+      "reuse": [
+        "W10",
+        "W14"
+      ],
+      "status": "PUBLIC_BLUEPRINT_PENDING_SIGNED_CLOCK_ORACLE"
+    }
+  ],
+  "output_admission": {
+    "algorithm_trace_upper_formula": "8 * maximum_actions + 32",
+    "input_domain_maxima": {
+      "accounts": 1,
+      "algorithm_actions": 32,
+      "algorithms": 1,
+      "currencies": 3,
+      "hedge_updates": 1,
+      "observation_snapshots": 1024,
+      "opportunities": 8,
+      "order_symbols": 3,
+      "package_attempts_per_node": 8,
+      "package_steps": 256,
+      "package_trade_nodes": 2,
+      "packages": 1,
+      "positions": 1,
+      "scheduled_cancels": 1
+    },
+    "no_truncation_or_dtype_cast": true,
+    "package_trace_upper_formula": "8 * maximum_steps + 32",
+    "reason": "Current buy-only IOC source certificate has no nonempty algorithm/package/risk/history domain.",
+    "reuse_roster": "tools/q121_runtime/limited165/actual_roster.json",
+    "reuse_shared_modules": [
+      "wire_schema.py",
+      "wire_capture.py",
+      "packets.py"
+    ],
+    "satisfied_ceiling_is_not_source_certificate": true,
+    "status": "HOLD_OUTPUT_BOUND",
+    "unknown_before_cold_implementation": [
+      "source-bound scheduler total and clock fanout",
+      "all command/report/fill/operation/posting/reservation rows",
+      "risk/adverse scenario and summary shapes",
+      "snapshot event/cell expansion and duplicate history aliases",
+      "nonempty algorithm/package full layout and masks",
+      "formatted trace descriptions and reason string bounds",
+      "complete normal/partial/error publication byte proof"
+    ],
+    "writer_ceilings_unchanged": {
+      "archive_plus_header_bytes": 4194304,
+      "array_bytes": 4194304,
+      "array_occurrences": 256,
+      "encoded_bytes": 4194304,
+      "expanded_npy_bytes": 4194304,
+      "header_bytes": 262144,
+      "nesting": 24
+    }
+  },
+  "phase": "Q121-16.5_OPEN",
+  "predecessor_pins": {
+    ".maturin/q121-10/attempt-001/final-public-regression-002/junit.xml": "140bebf2f646206f1cbeded24596c8abea3a24ed117204cbfdb7247dbe6af25a",
+    ".maturin/q121-10/attempt-001/final-public-regression-002/receipt.json": "72309b3c05dcbe44e5ca852b43365f142187fec4a5270f4fdb622e72c5e0f747",
+    ".maturin/q121-10/attempt-001/rust-oracles-007/command.log": "cf12c5beb8b8085a9b250a3ceb2637141ae13cc8e92857ebb009b7f97792a7f0",
+    ".maturin/q121-10/attempt-001/rust-oracles-007/receipt.json": "35430bdb88f54306fb6ab4f8be061ceb01f74841263d6075c608f0ebcf392ad2",
+    ".maturin/q121-11/attempt-001/public-certified/junit.xml": "8d75d4916f3c71c2cea1bea7c306c4577a5a0f58c249d8de3961fcf245d78018",
+    ".maturin/q121-11/attempt-001/public-certified/receipt.json": "f38a19344f9914d2431cfa5b0cf0439bd88c4ffd1eebdbf65d521e6386313f25",
+    ".maturin/q121-11/attempt-001/rust-domain-certified/command.log": "222162f3622c6d370ae20bf3012c8fc86754a0bd00c2a7f5ef4a6807a89001d0",
+    ".maturin/q121-11/attempt-001/rust-domain-certified/receipt.json": "12e7115e57f4e45f62c73da0e3f62f665a949814ee78f2ab9c102a6eecba105b",
+    ".maturin/q121-16-5/attempt-001/actual-case-execution-01/commands/prepare/receipt.json": "6e8cb978c7f0528b0fc0a2c5d02858e25b0025919712b737bb94f67fb9da28e4",
+    ".maturin/q121-16-5/attempt-001/actual-case-execution-01/entry.json": "90c31295c7d33f2469aa82f9d3ff9597b19e61ccc63250ac84574c55373c2118",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K01/result.json": "1a3473d38c0c51ab6c539853e139e88723a86880d082f09af145a68efa6617e0",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K02/result.json": "98b4e573140d4e101257a7e3d282069d179529eef70ba03eec43c717839bb97f",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/W0-BASE/receipt.json": "bc0bf9eabc33c949ba40bcd67d53cb56f2e31351956d6a21c7cbf1c735b4be0a",
+    ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/entry.json": "fac109e091cee5e5cf20ba18dfb499e6bd06f07c0d8056fb2beaf0261d946642",
+    ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/W0-COMPETE/result.json": "7d6fd2cd1bcc487206dd11206a28bc5bcc0fbffe96456f2578bff14eee869d6c",
+    ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/W0-GAP/result.json": "579dbf5adc88cdfbc1bf6a17b8ee8bcfd27469d561e78e061dae3eeab4c78806",
+    ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/W1-BASE/result.json": "ba91bb3ab8a4befd6ad7a30cc50a5da1153b011ff2af4d6d32a45a8349116bc1",
+    ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/W1-COMPETE/result.json": "eb11a2bdc187c92e59d0bff6e7ade68020d8e89e03a814b050e1377179a96a18",
+    ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/W1-GAP/result.json": "ababd56ebef19095af8883171f2f2673d648edf2b7dfbd11cbf0fec99d9b7598",
+    ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/cold/result.json": "b6d14d89ad19f215abf8f31d708464ed911e29481049b7728d0314c46a47ba0f",
+    ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/entry.json": "325dd9e2fb0dacb1795c69f36de5e0d99a44e6ed9571ee7f3f872c734b9a54c8",
+    ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json": "4ea9478a3a61d375887f61badb079860fce1d4a9d8dde07999fa26940ca19a0a",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/command.log": "abdba20da14a2c80262bcdf533184fe48905a8e4d6d11d231d1edc476cda1012",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/receipt.json": "ca7e2863ca59b2a7ee01a3e756c46a03bfa7636ca3b4bac772c9f4e3dd0ea87f",
+    ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-regression-guard-successor-01/commands/regression/test-results.json": "d973c8b5a9a75f21f752efec1e6408d48189fa9123cae07d5e3c1ee9641a6f2a",
+    "docs/upgrades/q121-09/observed-cost-components.json": "e55a57c6e9be57604ed82744b91446bf2a608f43cffe4e0682d5e127306c1ef2",
+    "docs/upgrades/q121-10/oco_bracket_profiles.md": "9afe1625edaf3d8fe56a0714e46ee3c9785b6dcef3f53d67a9cb627977cafecd",
+    "docs/upgrades/q121-16-5/acceptance_coverage_matrix.json": "47189afa5d9197cd34d3341ffb3819c473aaaa45cefe0421916b639a2a1b9bda",
+    "docs/upgrades/q121-16-5/certification_scope_matrix.json": "c574c93709b6517ba9a7115891db5373b8a0438c700f93fc7110fe2a5b23173c",
+    "docs/upgrades/q121-16-5/cold_catalog_result.json": "34b4c1e5b89cf447758fe9890591c9a1dd8d83d34fcb3ddc52c9ed6e9cfc826e",
+    "docs/upgrades/q121-16-5/coverage_reconciliation_first_check_failure.json": "601fb6fa1a26450e021fc2a5b1a1dfef40c6a7678ab0ef846ce6bbabb6f268e5",
+    "docs/upgrades/q121-16-5/coverage_reconciliation_matrix.json": "94d6038c966ce94da014d93851a72dcfb463f7ac28cd7de8b5e4afbd438e580e",
+    "docs/upgrades/q121-16-5/coverage_reconciliation_result.json": "321af685de962666b4463323a13da78aa08721f0a8772c203917a8a6dd90cde1",
+    "docs/upgrades/q121-16-5/expected_unpriceable_cold_result.json": "e08c3119433788d26f9cce18b2faffae55f4bf965c2454e604ae2cb85889a3be",
+    "docs/upgrades/q121-16-5/fx_native_qualification_result.json": "add4af8e12b64d14eacd7498fe94352501907ed060b88c18dabd04e89a1c5715",
+    "docs/upgrades/q121-16-5/fx_regression_guard_result.json": "2352ef14ef5e73c1f87c05865b001cd383a12be482bb77b7ddfc917cf1b86aa8",
+    "docs/upgrades/q121-16-5/limited_pilot_task_manifest.json": "79f39eb40ae7859c1e5c3d9c3cd7053710cac186aa90a6b49a986b7e802b26fb",
+    "docs/upgrades/q121-16-5/one_day_source_result.json": "a08a88cd514c40d455968f87f2b82afe0b87ad5167b9d945286c30a72e7f191a",
+    "docs/upgrades/q121-16-5/parent_package_expected_traces.json": "869f6bf57742f9aba4e12f1796a0aec708e458b0990672d408683dd51375e6e9",
+    "docs/upgrades/q121-16-5/source_trace_result.json": "0adaf30e65bab584e71b1e58b2c7cd0d31796afe7629fbeb0ad43f87bea1c910",
+    "tests/algorithms_q12110/test_q12110_boundaries.py": "e7cc4ca5f2fd9d35a5a300152af9bc4d034d8c8db29c9980d08afb1af3befd4f",
+    "tests/algorithms_q12110/test_q12110_public.py": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+    "tests/packages_q12111/test_public_atomic.py": "4f51b614c8a35b3ab2c37987699b3a46aaf6461cdac4201fbb9ec30d6c51c6a2",
+    "tests/packages_q12111/test_public_hedge.py": "c925ecc9b0094a96aac1de69c7c982d775a1abf2d082a6a56436e6124a3541a4",
+    "tests/packages_q12111/test_public_prefix_and_sharing.py": "fbc28ccea3cac097c2219f6ad7ca255aa4fe4fd6243fa17b5316f23c16b94589",
+    "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"
+  },
+  "schema": "quantbt.q121165.g_request_design.v1",
+  "source_pins": {
+    "AGENTS.md": "bbfe9a1a0446e0e3e4d6549079fef74fab67a82519345409fe2d05eee460c0bf",
+    "rust/crates/quantbt-engine/src/account/carry/orders/admission.rs": "85aed048f393ce0f561db17a12ad9f68907ef2cb55def3619ee8f81f2bfb7437",
+    "rust/crates/quantbt-engine/src/account/carry/orders/algorithms.rs": "4a54f1cae297789a9509ac3e1663d75fdc3a3cb223a379f4427b7c0579b14bee",
+    "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs": "6fa33517a75428e2ff2d9ea24543cb08cd2a80d80c7fb795adf9d2873d9024ee",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic.rs": "faa63de6c371e2bcabf247339b666a2f231f485cb6002dfdb760a5cd15ee4a87",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/hedge.rs": "2762474267a36f3854a728a4b5edd72d0d58fe5087bb9ecf265707602c3ac8f7",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/lifecycle.rs": "2dd853564e8e47e130bf89c778acce423e8250cd87d4dc3e5892204435808548",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/runtime.rs": "b1bb8e09931dd03fd06f8c85df79970c3f2ffd6f8a59a3d5a1c99c1c052c6e84",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/trade.rs": "d9eafaeaa23b951e0be7875d1aab5e1fd7b4d0f2d31b1b2ce8f7a4d5bcbe502f",
+    "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs": "1eb1c1468b15804e0513010e2e649cb1d0de8449701a64dd7e14df39fdae9f75",
+    "rust/crates/quantbt-engine/src/account/carry/orders/scheduling.rs": "e6ce48ec91106b9b967980f17ad15ce460545b31fa9443f07d85904dfa05d60b",
+    "rust/crates/quantbt-engine/src/orders/algorithms_v1/execution.rs": "4c424dedd5581397251882fc174fde394bbf801b495c4d19b41cc9b7c9f028b2",
+    "rust/crates/quantbt-engine/src/orders/algorithms_v1/protection.rs": "8d3162ad9a9db4f8b269d2bf6dd44f6ac1befdf1357d0d40ba69d9e2126e2fd1",
+    "rust/crates/quantbt-engine/src/orders/algorithms_v1/reports.rs": "a45c980825b42ad46b3a1e3fb9b0adae72d27304e020190f214e7703b598b413",
+    "rust/crates/quantbt-engine/src/orders/algorithms_v1/state.rs": "04e77e3977ced485d2adf40404e81ce1fc9ce4f4f1bce5f4b3c5bbe8277a23a8",
+    "rust/crates/quantbt-engine/src/orders/packages_v1/math.rs": "720de27dafc816b5543706854ca4e5e5c27d441a778ab6cf3bb66bf933e885be",
+    "rust/crates/quantbt-engine/src/orders/packages_v1/types.rs": "55e07db4012e0b57891ad7536bc38f6ea95e641edf9ae975664a7d1f8f1baff8",
+    "rust/native_event/src/financial_observations.rs": "8010f5e9e891d9e89b287e3df648770432128ffeb95066b583d55e675a8a56d4",
+    "rust/native_event/src/financial_output.rs": "3f69c4a4772d6be1c094dba44d7455b4d1d56431e2e5b6d6587c53a5756c0ec5",
+    "rust/native_event/src/order_output.rs": "f04c4b990628a683fb97f87e7473bec776c2a9b7aaeee2fe70665740ed6f0888",
+    "rust/native_event/src/order_output/algorithms.rs": "281ea6f0d0574d4cd776de88bcaf8d8430509ffd534fce445e11dbfaa02dc82b",
+    "rust/native_event/src/order_output/execution.rs": "9d07d283f4df64b15761ea853d50bdca0be27793427ecec35aa9a2492ad7096f",
+    "rust/native_event/src/order_output/execution_api.rs": "a29d3485ccc65a65a08126a30901069db02e7cd3cffaab351aa0339e2048c318",
+    "rust/native_event/src/order_output/liquidity.rs": "8090126b59909dd37b4b41d5c2ec3004dfc7317d595186ae68b23c23a343c981",
+    "rust/native_event/src/order_output/packages.rs": "f675ddae874a2fa6e51c3ad9eba7264ee400e18990e67f22b96fbdab3bc5f4aa",
+    "src/quantbt/core/_package_compatibility.py": "697e6e8f08ee7220062376a464b4e41080b5cfb3d2d75464d4efe20a65b7ab89",
+    "src/quantbt/core/financial_observations.py": "339db3855c754e783b5a2d79004f068617d15af1817f60daa15ab2e341782458",
+    "src/quantbt/core/financial_transport.py": "8ec8c0a0a16bd980b648cacb06df9a11eb887a2108e106cb19a9f347b8b6f0e2",
+    "src/quantbt/core/order_algorithms.py": "17abb779dfe909141fcc2d9248d5e9ec982338e1742d53aef7b3f68112a20af3",
+    "src/quantbt/core/order_execution.py": "f14127c871b3e971ed7a3c790b3740c052d7173ce9e6e7cec684ed3f68968ce2",
+    "src/quantbt/core/order_recorded.py": "0f14e38e550a28a78b2f154bd8f0725fdb085b48a4ad424d96f0f44535184790",
+    "src/quantbt/core/package_events.py": "4308725d9f8c2ba9284ba06d0fbbbb2496d47b4fb7605fc9056a44632a98f691",
+    "src/quantbt/core/package_execution.py": "21a89f6a4193401195b54d6299c5baf9c860e292b3b0e0a23c7c6438bee47c8b",
+    "tests/algorithms_q12110/test_q12110_boundaries.py": "e7cc4ca5f2fd9d35a5a300152af9bc4d034d8c8db29c9980d08afb1af3befd4f",
+    "tests/algorithms_q12110/test_q12110_public.py": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+    "tests/packages_q12111/test_public_atomic.py": "4f51b614c8a35b3ab2c37987699b3a46aaf6461cdac4201fbb9ec30d6c51c6a2",
+    "tests/packages_q12111/test_public_hedge.py": "c925ecc9b0094a96aac1de69c7c982d775a1abf2d082a6a56436e6124a3541a4",
+    "tests/packages_q12111/test_public_packages.py": "fa96928d545d14b1ab476c85a3b3a84bd5c9bfda9b165df7f01aece745b09208",
+    "tests/packages_q12111/test_public_prefix_and_sharing.py": "fbc28ccea3cac097c2219f6ad7ca255aa4fe4fd6243fa17b5316f23c16b94589",
+    "tools/q121_runtime/limited165/actual_admission.py": "500dbfbcd63197c3d0a9c4b20006dedc900686e938a9395c56f17d38fb247fc0",
+    "tools/q121_runtime/limited165/actual_counts.py": "4d1e4fcb2c44bc33825e26cb883937caa429093c36ed33c41ff2cd070d9b4881",
+    "tools/q121_runtime/limited165/actual_domains.py": "70d2fc2b8fc7932d075a2bb727da1a090c2e7ba5af7279eb3ab183f619f4f78a",
+    "tools/q121_runtime/limited165/actual_roster.json": "e233ceab6b24648d800fc13122366f0238dc4ed5f5be3baf56c380f825419faa",
+    "tools/q121_runtime/limited165/packets.py": "8348f4e46590e266f0c16cf1d917a51bef68a65a4c26d1526e5fdcf15787ce71",
+    "tools/q121_runtime/limited165/wire_capture.py": "287f916bd6cc2f6f8414f535766c32fdb9fed58afdce9db0c9cf5110bb7c79ad",
+    "tools/q121_runtime/limited165/wire_schema.py": "163a9392df9c58202c3d2b7b577e649b08b280a7567fb776f33d33723a9289b1",
+    "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa",
+    "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"
+  },
+  "status": "DESIGN_ONLY_NOT_EXECUTABLE_TRANSPORT",
+  "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+}

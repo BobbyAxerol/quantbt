@@ -18,6 +18,7 @@ class PreparedMetricWitness:
         self.max_entries, self.max_bytes = max_entries, max_bytes
         self.rows = pd.util.hash_pandas_object(frame, index=True).to_numpy(copy=True)
         self.rows.flags.writeable = False
+        self._source_index = frame.index.copy(deep=True)
         self.schema = digest({"columns": list(frame.columns),
                               "dtypes": [str(d) for d in frame.dtypes]}).encode()
         self.funding = (config.funding_rate.copy(deep=True)
@@ -70,9 +71,37 @@ class PreparedMetricWitness:
         return all(np.shares_memory(frame[c].to_numpy(), self.frame[c].to_numpy())
                    for c in frame.columns)
 
+    def _validate_prefix(self, index):
+        if self.closed:
+            raise MetaRecordError("META_WITNESS_CLOSED")
+        schema = digest({"columns": list(self.frame.columns),
+                         "dtypes": [str(d) for d in self.frame.dtypes]}).encode()
+        if schema != self.schema:
+            raise MetaRecordError("META_WITNESS_SOURCE_MUTATED")
+        # Use the registered calendar so a changed timestamp cannot hide a row.
+        stop = int(self._source_index.searchsorted(index[-1], side="right"))
+        try:
+            current_stop = int(self.frame.index.searchsorted(index[-1], side="right"))
+        except (TypeError, ValueError) as error:
+            raise MetaRecordError("META_WITNESS_SOURCE_MUTATED") from error
+        rows = pd.util.hash_pandas_object(self.frame.iloc[:stop], index=True).to_numpy()
+        if current_stop != stop or not np.array_equal(rows, self.rows[:stop]):
+            raise MetaRecordError("META_WITNESS_SOURCE_MUTATED")
+        current = self.config.funding_rate
+        if isinstance(current, pd.Series) != (self.funding is not None):
+            raise MetaRecordError("META_WITNESS_FUNDING_MUTATED")
+        if self.funding is not None:
+            try:
+                unchanged = current.reindex(index).equals(self.funding.reindex(index))
+            except (TypeError, ValueError) as error:
+                raise MetaRecordError("META_WITNESS_FUNDING_MUTATED") from error
+            if not unchanged:
+                raise MetaRecordError("META_WITNESS_FUNDING_MUTATED")
+
     def market_signature(self, frame, index):
         from .observer import market_signature
 
+        self._validate_prefix(index)
         if not self._owned_prefix(frame):
             self.stats["reference_fallbacks"] += 1
             return market_signature(frame, index, config=self.config)
@@ -92,8 +121,11 @@ class PreparedMetricWitness:
         return value
 
     def header(self, index, *, initial_capital, economics_id, metric_id, input_signature):
+        if self.closed:
+            raise MetaRecordError("META_WITNESS_CLOSED")
         key = ("header", self.calendar_key(index), digest(initial_capital),
                economics_id, metric_id, input_signature)
+        self._validate_prefix(index)
         value, hit = self._get(key, lambda: hashlib.sha256(digest({
             "index": [utc(t).isoformat() for t in index],
             "initial_capital": initial_capital, "economics": economics_id,
@@ -111,8 +143,8 @@ class PreparedMetricWitness:
         if schema != self.schema or not np.array_equal(rows, self.rows):
             raise MetaRecordError("META_WITNESS_SOURCE_MUTATED")
         current = self.config.funding_rate
-        if self.funding is not None and (not isinstance(current, pd.Series)
-                                        or not current.equals(self.funding)):
+        if (isinstance(current, pd.Series) != (self.funding is not None)
+                or self.funding is not None and not current.equals(self.funding)):
             raise MetaRecordError("META_WITNESS_FUNDING_MUTATED")
 
     @property
@@ -120,6 +152,7 @@ class PreparedMetricWitness:
         return dict(schema="qms-prepared-witness-v1", **self.stats,
                     entries=len(self.cache), retained_bytes=self.bytes,
                     owned_row_hash_bytes=self.rows.nbytes,
+                    owned_calendar_bytes=0 if self.closed else self._source_index.nbytes,
                     max_entries=self.max_entries, max_bytes=self.max_bytes,
                     closed=self.closed)
 
@@ -127,5 +160,6 @@ class PreparedMetricWitness:
         self.cache.clear()
         self.bytes = 0
         self.rows = np.empty(0, dtype=np.uint64)
+        self._source_index = None
         self.frame = self.config = self.funding = None
         self.closed = True

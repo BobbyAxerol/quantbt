@@ -1,0 +1,37 @@
+{
+  "cleanup": "PENDING_TERMINAL_RECEIPT",
+  "full_receipts": "Local ignored .maturin evidence; not distributed package resources",
+  "public_summary": {
+    "path": "docs/upgrades/q121-15/performance_summary.json",
+    "sha256": "381b96c60b021380540f018980eaceefc966ff4af91a40bd986beb39ff4b363a"
+  },
+  "publication": "NOT_AUTHORIZED",
+  "qualification_status": "SOURCE_CHECKS_PASS_PERFORMANCE_OWNER_REVIEW",
+  "schema": "quantbt.q12115.evidence_index.v1",
+  "source_artifacts": {
+    "bounded_test_resource_receipts.json": {
+      "path": ".maturin/q121-15/attempt-001/closeout-v1/bounded_test_resource_receipts.json",
+      "sha256": "71946bc3b5aaa9974403d4b5f4708989b0e9c469598068e0fc1b69c7e25c816d"
+    },
+    "local_qualification.json": {
+      "path": ".maturin/q121-15/attempt-001/closeout-v1/local_qualification.json",
+      "sha256": "b9caa82c4b72a5be6d86ba0d0367263fb03931c7d0f73a4e211ec0eedd572a18"
+    },
+    "memory_soak_report.json": {
+      "path": ".maturin/q121-15/attempt-001/closeout-v1/memory_soak_report.json",
+      "sha256": "ccd97dcd0b0712a21e5ba3ab103a0418f035a52aade330fac25025ba529a5b70"
+    },
+    "performance_paired_results.json": {
+      "path": ".maturin/q121-15/attempt-001/closeout-v1/performance_paired_results.json",
+      "sha256": "db5f221c83696f93c8490ea7d4493f62cbbf2877c141448c0f8e8e71839d6054"
+    },
+    "wfo_methodology_regression.json": {
+      "path": ".maturin/q121-15/attempt-001/closeout-v1/wfo_methodology_regression.json",
+      "sha256": "9cc4b0514f4ddbc7619f24c188145b4ad95695cbd38c37be39981d17e70d820a"
+    }
+  },
+  "source_scope": {
+    "path": "docs/upgrades/q121-15/source_authority_changes_v4.json",
+    "sha256": "d6c1fcc3f55ee629ab9668b8c1eda9689d13acb36de2cabfcc703b7d3919e574"
+  }
+}

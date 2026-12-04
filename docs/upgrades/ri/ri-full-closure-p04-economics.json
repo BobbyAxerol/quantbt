@@ -1,0 +1,297 @@
+{
+  "schema": "quantbt.ri.full_closure_phase.v1",
+  "phase": 4,
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-29T02:02:48.224940+00:00",
+  "baseline": {
+    "ri": "668cd341b053df5c33ceb00e98e48fedbf7052ea",
+    "q121": "55e0595d7a20745abbfa4a466412e1121d2553b0",
+    "source": "820315de0484dfb836ae0ba1fb7d47134e8bf0c3",
+    "tree": "7205fc576d66c58a4a80ae57daa1533899deb8f1"
+  },
+  "source_pack": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/retained-control/candidate-parent-relative.pack",
+    "sha256": "9fbc9efe4cc3481fdd082c7f8f7d386b6901542cd69b6fed82b82f79542c30b6",
+    "bytes": 1439239
+  },
+  "steps": [
+    {
+      "step": 16,
+      "status": "SCOPED_PASS",
+      "evidence": "Authority matrix binds canonical NAV/flows/FX, physical recorded lifecycle, retained fee and risk scope and three owner terminals."
+    },
+    {
+      "step": 17,
+      "status": "SCOPED_PASS",
+      "evidence": "Exact combined native EUR reporting USD deposit/withdrawal and FX; late, stale, missing and conflicting witness cases fail closed."
+    },
+    {
+      "step": 18,
+      "status": "SCOPED_PASS",
+      "evidence": "Hard plus UNKNOWN contribution, separate soft-response control, canonical conditional distributions and episodes; selected-period growth oracle and replay guard."
+    },
+    {
+      "step": 19,
+      "status": "SCOPED_PASS",
+      "evidence": "Exact native fee/carry readback and attribution, original owner historic FX and receipt visibility, no second cash charge; recapitalization and terminal controls."
+    },
+    {
+      "step": 20,
+      "status": "SCOPED_PASS",
+      "evidence": "Quick/APF canonical fields and dossier match by identity. Research declares unsupported same flow/FX scope and qualifies the separately tested native same-currency cost route."
+    }
+  ],
+  "authority": {
+    "cashflows": "APF source=declared physical account scope, event/availability, flow identity, external direction and pre/post-flow valuations; native quantity and reporting FX",
+    "valuations": "Q121/APF full economic NAV; canonical prepare_returns and metrics.reporting.flow_units.exact_interval",
+    "historical_fx": "Q121 product-specific fixing provenance; APF authorized FXView uses event and knowledge times",
+    "fees_and_carry": "Native fee/carry postings and original entitlement; Research costs use native single-currency same-account close profile",
+    "expiry_and_settlement": "Q121 original /68 imported physical receipts, /69 partial/cancel original, /70 accepted recorded-order revision guard",
+    "observation_only": "Quick START_ASOF and block unsupported counterfactual; replay authorization required"
+  },
+  "verification": {
+    "tests_exact_source_native": 248,
+    "excluded_phase_6_case": "test_original_target_capture_joins_explicit_uint64_coordinates",
+    "synthetic_integration_fixture_count": 2,
+    "registered_new_development_financial_runs": 0,
+    "optimizer_runs": 0,
+    "holdout_looks": 0,
+    "audit": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/retained-control/economics-audit.json",
+      "sha256": "76c5b489245511164bddc5d835bef316b214c08c66ec33a0f73f4c6acb50ded6",
+      "bytes": 30487
+    },
+    "roster": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/retained-control/pytest-exact-native.xml",
+      "sha256": "04295887e76dd939677255aa7c49dcfd258bdc27c8b9018f4351602516b576ca",
+      "bytes": 38666
+    },
+    "resources": {
+      "stage-sync": {
+        "wall_seconds": 6.11,
+        "max_rss_kib": 36060,
+        "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/logs/stage-sync.log",
+        "sha256": "6b9ec29cb855f267c9c180cad4a22536c7e587dbf15b26d5b5b12083f086fe88",
+        "bytes": 196
+      },
+      "test-inputs": {
+        "wall_seconds": 0.09,
+        "max_rss_kib": 16448,
+        "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/logs/test-inputs.log",
+        "sha256": "97e396232dc9d89c29707bfcb4c4f234ad8136bf7de8baa1df9fc6036fc1bcb7",
+        "bytes": 128
+      },
+      "install-native": {
+        "wall_seconds": 0.36,
+        "max_rss_kib": 32604,
+        "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/logs/install-native.log",
+        "sha256": "c958c9d28b5594cbd64bb87a4372481e695b9a50d1d04bea0cd4a6d9c5b27f42",
+        "bytes": 413
+      },
+      "economics-audit": {
+        "wall_seconds": 3.85,
+        "max_rss_kib": 178900,
+        "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/logs/economics-audit.log",
+        "sha256": "ce20258a9f3deb5cec2cce277bc84b8ec8e67164b1f684515e7417c40aabb5b0",
+        "bytes": 143
+      },
+      "retain-source": {
+        "wall_seconds": 0.54,
+        "max_rss_kib": 16412,
+        "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/logs/retain-source.log",
+        "sha256": "ed06937fe2443a3451ebc8d90c63c802d96c82b866d783163a4bb8342257cd4a",
+        "bytes": 118
+      },
+      "tests-source-exact-native": {
+        "wall_seconds": 23.27,
+        "max_rss_kib": 222128,
+        "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/logs/tests-source-exact-native.log",
+        "sha256": "9688bd3e37ffbce9557732a9326d3550af3e1a8db9e38891e386027a0bc6f3a7",
+        "bytes": 402
+      },
+      "tests-source": {
+        "wall_seconds": 24.49,
+        "max_rss_kib": 214040,
+        "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/logs/tests-source.log",
+        "sha256": "e448f0d2b91d92ec39f8ed5f94d892794e501150f94a93ea750d09320aecaf72",
+        "bytes": 12826
+      },
+      "stage-overlay": {
+        "wall_seconds": 0.12,
+        "max_rss_kib": 16648,
+        "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/logs/stage-overlay.log",
+        "sha256": "e30a32e98b64872206ba8709753291b231b7a1b75d6df1bf4d347c2a7e46046c",
+        "bytes": 150
+      }
+    },
+    "native": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/retained-control/native-import.json",
+      "sha256": "1c8b436b7209e2b5c83e13d861f144aa088393268099b92d27d06a6708673f70",
+      "bytes": 74745
+    },
+    "archived_owner_members": 359,
+    "formed_exact_core_wheel": false,
+    "phase_12_owns_final_installed_revalidation": true
+  },
+  "oracle": {
+    "external_flows": [
+      62.5,
+      -20.4,
+      0.0
+    ],
+    "net_pnl_by_period": [
+      24.5,
+      62.9,
+      -229.5
+    ],
+    "simple_returns": [
+      0.32000000000000006,
+      0.36363636363636354,
+      -1.0
+    ],
+    "net_pnl": -142.1,
+    "reporting_currency": "USD",
+    "terminal_log": "NONPOSITIVE_GROSS_RETURN",
+    "research_same_fx_scope": "NO_EXTERNAL_FLOW_ATTESTATION_REQUIRED",
+    "adverse_inputs": {
+      "stale": [
+        "FX_MISSING_OR_STALE"
+      ],
+      "late": [
+        "FX_MISSING_OR_STALE"
+      ],
+      "missing_flow_marks": [
+        "finite amount required"
+      ],
+      "conflicting_close": [
+        "FX_REVISION_CONFLICT"
+      ]
+    },
+    "selected_period_scope": {
+      "disposition": "SCOPED_ORACLE",
+      "selected_A": 0.20999999999999996,
+      "full_twr": -0.03200000000000003,
+      "global_mdd": 0.20000000000000007,
+      "scope": "descriptive oracle over public verified panel"
+    }
+  },
+  "coverage": {
+    "before": {
+      "SCOPED": 207,
+      "NOT_ESTABLISHED": 9
+    },
+    "after": {
+      "SCOPED": 208,
+      "NOT_ESTABLISHED": 8
+    },
+    "MET_02": "SCOPED_COMBINED_FLOW_FX"
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-04/11",
+        "APF"
+      ],
+      "item": "Dedicated selected-growth presentation and general producer-bound soft membership account attribution. This phase retained an independent selected-growth oracle and separate soft-response arithmetic."
+    },
+    {
+      "owner": [
+        "RI-05/07",
+        "Q121"
+      ],
+      "item": "Reporting-currency Research cost authority and wider producer-specific flow and FX scopes. The current Research route is single-currency and bounded."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "Q121",
+        "data owners"
+      ],
+      "item": "Broader owner-backed joint deposit, withdrawal, historical fixing and source profiles."
+    },
+    {
+      "owner": [
+        "Q121",
+        "RI-07/10"
+      ],
+      "item": "Matched replay is still required for any counterfactual economic claim."
+    },
+    {
+      "owner": [
+        "RI-12",
+        "Q121"
+      ],
+      "item": "Final release tuple and installed consumer revalidation."
+    }
+  ],
+  "stops": [
+    {
+      "status": "FAILED_PRECONDITION",
+      "evidence": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/retained-control/pytest-source.xml",
+        "sha256": "4e4415a7c7315327e7b8e52be7beebffea2b9d9ad2ec2d2d9d48edf7c24ef9c6",
+        "bytes": 51501
+      },
+      "scope": "Source test run saw the ambient native 0.4.2 and two original modeled test lanes stopped at dispatch; exact offline Q121 native 0.4.4 rerun passes."
+    }
+  ],
+  "admission": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/admission.json",
+    "sha256": "34ba0924ccf8f40391590d609c166b1c805bc51f484d79b2d1173616a8541172",
+    "bytes": 8578
+  },
+  "initial_admission": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/retained-control/original-admission.json",
+    "sha256": "1a49bb18d63c014eeb418c6dca2717983c1913741d1e61b75b856b88ad45887f",
+    "bytes": 8496
+  },
+  "native_continuation": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/retained-control/native-continuation.json",
+    "sha256": "35adf87cd09f5393ff1782370b3698c58c6de776654cb7f5ab59f4275d32fc05",
+    "bytes": 1290
+  },
+  "cleanup": {
+    "protected_paths": 481,
+    "allocated_scratch_bytes": 48177152,
+    "observed_free_bytes": 48181248,
+    "remaining_scratch_bytes": 0,
+    "reviewed_process_entries": 177,
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p04/attempt-001/custody.json",
+      "sha256": "fed547234a1ef6c14e5d9886880320da33c0e1ecc759a56c8a87f39c7b6008f8",
+      "bytes": 212192
+    }
+  },
+  "parallel": {
+    "owner": "Q121 owns account and recorded-order checkpoint/transport; RI owns diagnostic return classification",
+    "admitted_dirty": [
+      "M rust/crates/quantbt-engine/src/account/carry/orders/observed.rs",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+      " M rust/crates/quantbt-engine/src/account/carry/stream_checkpoint.rs",
+      " M rust/native_event/src/financial_transport.rs",
+      " M src/quantbt/backends/financial_stream_adapter.py",
+      " M tests/q12116/test_recorded_order_integrity.py",
+      " M upgrade/implement.md",
+      "?? rust/crates/quantbt-engine/src/account/carry/orders/observed/checkpoint.rs",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "terminal": "55e0595d7a20745abbfa4a466412e1121d2553b0",
+    "shared_files": [
+      "upgrade/implement.md"
+    ]
+  },
+  "approval": {
+    "phase4_local_exit": "ready",
+    "next_phase": 5,
+    "further_for_next_phase": false,
+    "separate": [
+      "new data rights",
+      "fresh finance/optimizer",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  }
+}

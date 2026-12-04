@@ -1,0 +1,30 @@
+{
+  "schema": "quantbt.q12106.option_conventions.v1",
+  "status": "QUALIFIED_LOCAL_SUPPLIED_FINANCIAL_SLICE",
+  "evidence": "evidence/native-qualified.json",
+  "enabled": [
+    "premium_call",
+    "premium_put",
+    "futures_call",
+    "futures_put",
+    "inverse_call",
+    "inverse_put",
+    "inverse_futures_call",
+    "inverse_futures_put"
+  ],
+  "exercise": "European",
+  "delivery": "Cash only",
+  "premium": "Already-booked opening state or actual PositionFill cash; no duplicate premium posting",
+  "linear_payoff": "max(sign*(S-K),0) * signed quantity * multiplier",
+  "inverse_payoff": "linear payoff / positive official S",
+  "futures_style": "Payoff minus last settlement basis, in same native currency",
+  "cross_premium_currency": "Premium-paid only: premium instrument native currency may differ from payout; actual whole NAV includes each FX leg, no mixed-currency realized scalar",
+  "unsupported": [
+    "American",
+    "Quanto",
+    "Physical delivery",
+    "Implicit instrument transformation/redenomination/dividend",
+    "Arbitrary historical settled-basis correction"
+  ],
+  "downstream": "Generic matching, venue margin and whole-WFO product lowering are not certified by this matrix"
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "quantbt.convergence.oma-c11-source-producer.v1",
+  "status": "PASS_SCOPED_SOURCE_PUBLIC_CLOSE",
+  "base_commit_tree": [
+    "53c3b32ccdd504b73928a3ca4ca03f6fcd3f11e4",
+    "a952c9343949b7c3838dc2434b7f72ebe334433c"
+  ],
+  "execution": "Source Python with fresh offline A090 native wheel installation",
+  "native_wheel_sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+  "native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "route": "QuantBTEndpoint.event_driven().simulate(financial_request=..., market_inputs=Bar1MCloseInputsV1(...))",
+  "oracle": {
+    "visible_parent_price": "110",
+    "parent_close": "C2",
+    "admission": "C2+1",
+    "positive_fill": "3@101 at C3",
+    "client_report": "C3+20",
+    "nav_positive": 19997,
+    "negative": "zero volume/100000 ppm, missed or late minute, wrong asset/role/grid, future suffix mutation, IOC/FOK and no opt-in"
+  },
+  "scope": "Authored C1.1 cash-spot close-only; both sequential and sealed feedback policies. A047/A125/A128 supply the oracle; new tracked compact fixtures model those clocks and economics.",
+  "final_source_inputs_sha256": {
+    "src/quantbt/backends/financial_order_adapter.py": "4183339b08f2604ec1b9ae1d81bf52f2bec669ddbf1eec6dbe7ac13f3cea525b",
+    "src/quantbt/contracts/information.py": "d527cbbfb7725bc4ee57b8c9fd7e5b344d9c4a506e7550481a9fdd5983ad24a7",
+    "src/quantbt/core/order_execution.py": "aeeb4a644eced5598ef78fb42321d50b6ac39258d3c1d88e132de8b248cdb957",
+    "src/quantbt/endpoint.py": "f47f985153733d5a3cf5747a35ad96bfc660eb0306956b8baeb450a5f062c73a",
+    "src/quantbt/planning/models.py": "fcbb7c8b757f935f9eccb0bcc50612179e57995a644e025b2456b4fafd53a328",
+    "tests/contracts/test_oma_minute_resolution.py": "2caef4801232b811db624dbef2fb7a57ccb134ba3042d4ef15b9ef7f4090bf27",
+    "tests/contracts/test_q121_information_vintages.py": "e0f0c724e03462c2fdd8a72b4328312e6ca4c9e5947b9229542d58f7cab2338e",
+    "src/quantbt/contracts/bar1m.py": "79060e0d9546fa30553a80f786c96ff19b597bbde09a382bbd6e3a9a9fda6804",
+    "src/quantbt/planning/bar1m.py": "00e4b3fc52e9bf1ec4069529d8dcb40cadc20ea1f036ed7db3b1e933071c52b6",
+    "tests/q12116/test_oma_bar1m_public_close.py": "a5c50627e3bc0a4c48ef59d46740fedfffd700e45887c7ddcb9b2e16918c6c8f"
+  },
+  "runs": {
+    "180": {
+      "count": 265,
+      "public_close_cases": 13,
+      "peak_pytest_rss_kib": 203352,
+      "cleanup": {
+        "status": "PASS_CUSTODY",
+        "host_processes_reviewed": 192,
+        "removed": ".maturin/convergence-acceptance/attempt-180/scratch",
+        "allocated_bytes": 32206848,
+        "before": {
+          "bytes": 5777739776,
+          "inodes": 5477249
+        },
+        "after": {
+          "bytes": 5809946624,
+          "inodes": 5477270
+        },
+        "observed_free_bytes_delta": 32206848,
+        "observed_free_inodes_delta": 21,
+        "retained_items_rehashed": 6
+      },
+      "evidence": [
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180/cleanup.json",
+          "bytes": 404,
+          "sha256": "8e6e6b94d1629e2cdb70187b9dd3f4e68de4a8aaf678941885536b75cdc6a3ea"
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180/entry.json",
+          "bytes": 1860,
+          "sha256": "d38ca702a81757736032eb27e4567b6470c056ec1ac0b6f6830592c67bcdcee3"
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180/install.log",
+          "bytes": 385,
+          "sha256": "33db376077eab87c8de2daa6249d4dd16616a2fef0bf92cf79f935b32daefd26"
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180/pytest.log",
+          "bytes": 625,
+          "sha256": "1634a560a5920eb3cf5395c4f4447c0e1837160aee49b520e958c73c3d957710"
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180/pytest.time",
+          "bytes": 1782,
+          "sha256": "d8e001e425eb0797c6f12a74698a27480eb5cacd055208dc10e9d9245d759617"
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180/pytest.xml",
+          "bytes": 47703,
+          "sha256": "aefd0d373433b86996be65ba8484558410c26eb2ee4552d1a40c944d9cdb7d9f"
+        }
+      ]
+    },
+    "180b": {
+      "count": 269,
+      "public_close_cases": 17,
+      "peak_pytest_rss_kib": 204124,
+      "cleanup": {
+        "status": "PASS_CUSTODY",
+        "host_processes_reviewed": 192,
+        "removed": ".maturin/convergence-acceptance/attempt-180b/scratch",
+        "allocated_bytes": 32210944,
+        "before": {
+          "bytes": 5809942528,
+          "inodes": 5477269
+        },
+        "after": {
+          "bytes": 5842153472,
+          "inodes": 5477290
+        },
+        "observed_free_bytes_delta": 32210944,
+        "observed_free_inodes_delta": 21,
+        "retained_items_rehashed": 6
+      },
+      "evidence": [
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180b/cleanup.json",
+          "bytes": 405,
+          "sha256": "12c93f5c1698efaefc33f59f77df6dc284223e345521a0040aed74b4a472d85d"
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180b/entry.json",
+          "bytes": 1861,
+          "sha256": "d7a397354700dbbddc4d989d5e985a98c42808781376160e070636cb77474c41"
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180b/install.log",
+          "bytes": 385,
+          "sha256": "47d2560a4a3654d2b4485de0b4a32b4e23d1e2eadfffc561b6055eb990372d05"
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180b/pytest.log",
+          "bytes": 626,
+          "sha256": "8a0aa51b198d568efd732281707e3a27a48c482bd88bd89fac2a99c5a5116b93"
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180b/pytest.time",
+          "bytes": 1776,
+          "sha256": "095bcb8b0ae04acb9f8385cae97a1dd34c6d1d39cac3afa1052352c4d13466f1"
+        },
+        {
+          "path": ".maturin/convergence-acceptance/attempt-180b/pytest.xml",
+          "bytes": 48415,
+          "sha256": "1226140446bd770c57d5eb0ce922b92272985e86d155fc339507ca4d1d55c78d"
+        }
+      ]
+    }
+  },
+  "processes_parallel": 1,
+  "static_gates": [
+    "git diff --check",
+    "tools/check_module_architecture.py",
+    "tools/generate_public_api_inventory.py --check"
+  ],
+  "remaining": [
+    "Same prepared plan warm/cold stream / wrong plan guards",
+    "Rebuilt and direct installed core runs on the complete C1.1 candidate",
+    "Full BAR1M profiles and OMA authority evidence outside the modeled cell"
+  ],
+  "hosted_ci_started": false
+}

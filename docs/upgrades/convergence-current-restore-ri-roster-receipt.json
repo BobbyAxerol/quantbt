@@ -1,0 +1,122 @@
+{
+  "checkout": "0245cac61847a3a61e7658122fec13cc546735dd",
+  "evidence": {
+    "bar_reverse_cases": {
+      "bytes": 108043,
+      "path": ".maturin/convergence-acceptance/attempt-077/run-1/rollback/result.json",
+      "sha256": "52417e8f6a35210e3f887853e90d9a8e1aae1fddfd7b3e4549e5cd653d2234c8"
+    },
+    "bar_reverse_cleanup": {
+      "bytes": 54558,
+      "path": ".maturin/convergence-acceptance/attempt-077/run-1/cleanup-receipt.json",
+      "sha256": "a48ffe994e4b23a55360248baf3571110999e2a88e5e321a231297350cb9d131"
+    },
+    "bar_reverse_execution": {
+      "bytes": 1670,
+      "path": ".maturin/convergence-acceptance/attempt-077/run-1/execution-receipt.json",
+      "sha256": "31e5c8937faf957fbc8d6bbfa06bc6cf7694dfa7a4ef40083a291a2e4dc6770f"
+    },
+    "predecessor_147_rollback": {
+      "bytes": 2631,
+      "path": ".maturin/convergence-acceptance/attempt-045/terminal-index.json",
+      "sha256": "84700e32b813c42f2d444f0864cf98b93d48933d6f3cacd416711b20004109b6"
+    },
+    "q121_readers": {
+      "bytes": 24349,
+      "path": ".maturin/convergence-acceptance/attempt-079/summary.json",
+      "sha256": "365725dc6eb74edafa3419fba3a38c75e876ecdd730ab7a215ecde8e47e3e35c"
+    },
+    "q121_readers_cleanup": {
+      "bytes": 22659,
+      "path": ".maturin/convergence-acceptance/attempt-079/cleanup-receipt.json",
+      "sha256": "d3e115e7fac296d3591ff10389905837c826e64d37a2a26f81b29d96518f23b1"
+    },
+    "q121_readers_inputs": {
+      "bytes": 63419,
+      "path": ".maturin/convergence-acceptance/attempt-079/admission.json",
+      "sha256": "c7fadbea11305b9c0ca452c5e306893ef24f5c2fde751a557a8485a6bc19d210"
+    },
+    "ri_exact_partitions": {
+      "bytes": 3920,
+      "path": ".maturin/convergence-acceptance/attempt-081/ri-exact-partition.json",
+      "sha256": "e377c55efcf250cf435ea682506f728f92d5cc5bf89d6f1e398650005d5016b8"
+    },
+    "ri_remaining_readers": {
+      "bytes": 5647,
+      "path": ".maturin/convergence-acceptance/attempt-081/qualification.json",
+      "sha256": "44f09b3cdca4ac6fbf65c4315399f63fd0a83ac06e442adf0b96d722560d7dfe"
+    },
+    "ri_remaining_readers_cleanup": {
+      "bytes": 121479,
+      "path": ".maturin/convergence-acceptance/attempt-081/cleanup.json",
+      "sha256": "7b115bf9e60ab313f7b57cb2125b1a272d778c638615a2b6b99122a7fef3bd5a"
+    },
+    "ri_signed_native": {
+      "bytes": 4421,
+      "path": ".maturin/convergence-acceptance/attempt-078/qualification.json",
+      "sha256": "07b153be49591696f1cd784a024b2f8bb1adc391deda583c1cc4a19e3e985875"
+    },
+    "ri_signed_native_cleanup": {
+      "bytes": 2105,
+      "path": ".maturin/convergence-acceptance/attempt-078/cleanup.json",
+      "sha256": "f03a0b16496cc1b3769850f27c71f7fe53b32d6d9eaf48d1cffe25c8ed229c3f"
+    },
+    "ri_source_archive": {
+      "bytes": 1451,
+      "path": ".maturin/convergence-acceptance/attempt-080/qualification.json",
+      "sha256": "eff895e0b8ea52a2114ad3b151bc49550023cf87d6f9c86c3cc3e8466777b46c"
+    },
+    "ri_source_archive_cleanup": {
+      "bytes": 112206,
+      "path": ".maturin/convergence-acceptance/attempt-080/cleanup.json",
+      "sha256": "aef2b0de7287064cfd8ee90bca3c8b9c76e13eedf5bd24da4728925c8d20e272"
+    },
+    "seeded_diagnostic_baseline": {
+      "bytes": 65519,
+      "path": ".maturin/convergence-acceptance/attempt-045/retained/oma-cold-direct/direct-result.json",
+      "sha256": "9b0b420ccdf712202b278fa27f27f1c129af6c123ef8b2be2cd8a286e54e5a59"
+    },
+    "seeded_diagnostic_cleanup": {
+      "bytes": 21024,
+      "path": ".maturin/convergence-acceptance/attempt-076/cleanup-receipt.json",
+      "sha256": "c2ea9bcad1fe5ec1e6e51aabc48049635c3ac0f425fbda47b439ade40efea116"
+    },
+    "seeded_diagnostic_harness_stop": {
+      "bytes": 662,
+      "path": ".maturin/convergence-acceptance/attempt-076/run.log",
+      "sha256": "086bf937fca74796e5dd4714603115fee4cdc395e84a32ffb8d041085274fbe1"
+    },
+    "seeded_diagnostic_runtime": {
+      "bytes": 65519,
+      "path": ".maturin/convergence-acceptance/attempt-076/retained/oma-cold-direct/direct-result.json",
+      "sha256": "03d2e04991aa77c8d4277f38db4fc191a5bb409fbefe9f537d442102cfa2abc8"
+    }
+  },
+  "hosted_ci_dispatches": 0,
+  "inherited_147_rollback_packets": 4,
+  "oma_A070_to_A060_rollback_packets": 4,
+  "oma_current_reader_commands": 13,
+  "original_signoff": "OPEN",
+  "q121_packets_by_role": {
+    "direct": 16,
+    "rebuilt": 16
+  },
+  "ri_installed": {
+    "direct": {
+      "a075": 6,
+      "a078": 32,
+      "a081": 463,
+      "current": 501
+    },
+    "rebuilt": {
+      "a075": 6,
+      "a078": 32,
+      "a081": 463,
+      "current": 501
+    }
+  },
+  "ri_isolated_source_only": 130,
+  "runtime": "202c0b662e431f1253b3ca2cb68b6797cabf03a8",
+  "status": "PASS_SCOPED",
+  "synthetic_scope": true
+}

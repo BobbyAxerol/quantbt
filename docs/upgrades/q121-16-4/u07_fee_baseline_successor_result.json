@@ -1,0 +1,107 @@
+{
+  "schema": "quantbt.q121164.u07_fee_baseline_successor_result.v1",
+  "status": "PURE_SUCCESSOR_QUALIFIED_NATIVE_NOT_RUN_PHASE_OPEN",
+  "phase": "Q121-16.4",
+  "admission": "docs/upgrades/q121-16-4/U07_FEE_BASELINE_SUCCESSOR_ADMISSION.md",
+  "entry": ".maturin/q121-16-4/attempt-001/u07-fee-baseline-successor-02/entry.json",
+  "entry_sha256": "11ca75226e3764c9cae6cddb0feae0c26efd5e631680fd2fd0d9d5dfb25190fc",
+  "source_pins": 1262,
+  "historical_files": 3283,
+  "financial_intents_before": 62,
+  "financial_intents_after": 62,
+  "test_results": {
+    "passed": 306,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_test_cases": 66,
+    "receipt": ".maturin/q121-16-4/attempt-001/u07-fee-baseline-successor-02/commands/tests/receipt.json",
+    "receipt_sha256": "252ba9627d3289f6097864334ca899fc702f6a00f54d3e19ae86fbece602e199",
+    "boundary_status": "PASS_CONTRACT_ONLY_BOUNDARY",
+    "boundary_violations": []
+  },
+  "seal": {
+    "cases": 13,
+    "manifest": ".maturin/q121-16-4/attempt-001/u07-fee-baseline-successor-02/commands/seal/sealed/case-manifest.json",
+    "manifest_sha256": "bea380c999654c808638e668cd3da0f85a9f33029f4900858e92bbbcb3b3ec39",
+    "predecessor_manifest_sha256": "b5a7afc5acdb24d6726795cc2876542589b78cb97a0a4f49a55dd711ac8af6cd",
+    "expected_blobs_copied": 0,
+    "encoded_request_blob_bytes": 23025,
+    "receipt_sha256": "51c7e4154ee2302894eed985a1cda452fb2f62d51f0b6e355854cc06b795b57f"
+  },
+  "change": {
+    "kind": "PREPEND_EXPLICIT_INITIAL_FEE_SCHEDULE_ONLY",
+    "revision": 1,
+    "effective_at": 0,
+    "available_at": 0,
+    "basis": "native_per_lot",
+    "rate": "1",
+    "currency": 0,
+    "minimum_count": 0,
+    "later_revision": "UNCHANGED_REVISION2_EFFECTIVE6_AVAILABLE6_OR12",
+    "expected_amounts": "BYTE_IDENTICAL_HISTORICAL_REFERENCES",
+    "core_rust_api": "UNCHANGED"
+  },
+  "main_case": {
+    "key": "U07-main-cancel-remainder",
+    "predecessor_number": 28,
+    "original_request_sha256": "d97f80134439c4a456c67726a17ca532680fedcb0deac2be8371f87369540a9f",
+    "successor_request_sha256": "7bc2983007d200d7677c4b4904fc4ece830cff879fb9cbb3023aa68104158db3",
+    "unchanged_expected_sha256": "580bbe10d80cf3adf69ef8708b0e2b8bf17bae7275054d6cdbf6551106c38b9c",
+    "native_execution": "NOT_RUN",
+    "expected_nav_not_observed": "24",
+    "old_native_outcome": "INCOMPLETE_NAV_NULL_FAIL_RETAINED"
+  },
+  "historical_pure_failure": {
+    "status": "FAIL_RETAINED",
+    "junit_passed": 305,
+    "reason": "WRAPPER_COUNTED_23_SYNTHETIC_SCRATCH_INTENT_FILES",
+    "receipt_sha256": "ca6932dce16953264f991b0fb99e26f1af7b896bb014da0af829797219c69e26",
+    "source_snapshot_manifest_sha256": "fb5c3c2b3fa73db4f1399f10ea548027929e4cdfe78160f5d712056930d9a9e3",
+    "reconciled_by": "SEPARATE_CURRENT_SOURCE_PURE_ENTRY_AND_REGRESSION_NOT_REWRITTEN"
+  },
+  "resources": {
+    "maximum_rss_kib": 140832,
+    "new_charged_seconds_including_failed_attempt": 26.593980806064792,
+    "prior_seconds": 157.43199266609736,
+    "external_cold_metadata_allowance_seconds": 30,
+    "aggregate_charged_seconds": 214.02597347216215,
+    "combined_scratch_bytes_before_cleanup": 3174400,
+    "combined_retained_bytes_at_cleanup_capture": 1769472,
+    "phase_retained_bytes_at_cleanup_capture": 120311808,
+    "resource_measurement_scope": "GUARDED_COMMAND_LEDGER_NOT_CONVERSATION_WALL_TIME_OR_BENCHMARK"
+  },
+  "cleanup": {
+    "status": "PASS_REGISTERED_INACTIVE_SCRATCH_CLEANUP",
+    "receipt_sha256": "e20b62a3524f338a19b630a41648da5d6f49724bcb57479c81113c11a72caa2a",
+    "host_pids_checked": 151,
+    "protected_mismatches": [],
+    "observed_free_bytes_delta": 5279744,
+    "after_free_bytes": 13038452736,
+    "scratch_absent": true
+  },
+  "authority": {
+    "native_imports": 0,
+    "native_accounts": 0,
+    "staging": 0,
+    "rust_edits": 0,
+    "builds": 0,
+    "network": 0,
+    "u04_u05_u06_reruns": 0,
+    "ci_push_release": false,
+    "next_phase_activated": false
+  },
+  "final_metadata": {
+    "receipt": ".maturin/q121-16-4/attempt-001/u07-fee-baseline-successor-02/metadata-closeout.json",
+    "receipt_sha256": "0378c492e9d58fb67d5ac0cd85ab6110814e360ad2e580d0c2fc6873bc8b02da",
+    "status": "PASS_FINAL_METADATA_SOURCE_ARTIFACT_AND_CUSTODY_ONLY",
+    "source_pins": 1262,
+    "historical_files": 3283,
+    "rust_pins": 303,
+    "local_document_links_and_anchors": "PASS",
+    "combined_retained_bytes_at_metadata_capture": 1781760,
+    "phase_retained_bytes_at_metadata_capture": 120324096,
+    "native_calls": 0
+  },
+  "next_decision": "SEPARATE_ADMISSION_FOR_ONE_NEW_U07_SUCCESSOR_PILOT_AND_FRESH_EXACT_WHEEL_HANDSHAKE"
+}

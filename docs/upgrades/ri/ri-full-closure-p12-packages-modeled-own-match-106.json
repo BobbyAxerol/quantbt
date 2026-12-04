@@ -1,0 +1,187 @@
+{
+  "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+  "cleanup": {
+    "direct": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6418776064,
+        "inodes": 1272274
+      },
+      "checked_host_processes": 173,
+      "observed_scratch_reclaimed_bytes": 23674880,
+      "phase": "direct",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 25
+    },
+    "rebuilt": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6420557824,
+        "inodes": 1272298
+      },
+      "checked_host_processes": 173,
+      "observed_scratch_reclaimed_bytes": 21893120,
+      "phase": "rebuilt",
+      "remaining_paths": [],
+      "removed": [
+        "sdist",
+        "backend-tmp"
+      ],
+      "verified_hashes": 29
+    },
+    "sdist": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6429569024,
+        "inodes": 1273141
+      },
+      "checked_host_processes": 174,
+      "observed_scratch_reclaimed_bytes": 12881920,
+      "phase": "package",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 21
+    }
+  },
+  "cleanup_mounts_inactive": true,
+  "native_identity": {
+    "elf_sha256": "fdeec1f4d7d8b55d67a7879a189ebbf4f30da4d1e8fd2bf7cc3a3fd4ccd60887",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/native41/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "8ac63858cbd5d164bd0a0d1751268dff01f43727e875b351bed4b6d608711eb5"
+  },
+  "parents": [
+    "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+    "235632d8d7b3afa469166d5e8ea1ed906b90ce04"
+  ],
+  "phase12_step": 57,
+  "pinned_inputs_and_outputs": {
+    ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/native41/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "8ac63858cbd5d164bd0a0d1751268dff01f43727e875b351bed4b6d608711eb5",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-own-match-106.json": "adf2648a539d79c48d714f4e38468ee8023b65f6f4f3156513921d8ef4350626",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-static-modeled-own-match-106.json": "1ecd7aba0dda6f4f6d62133c23d9ab5e839a6e2d160c402f31db1391dbd5f4c4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retained-control/synchronization.json": "5629d3df96825e4cf47f1efa0e88dad7cf9b3469ec9c20c66d993a857c72e731",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retained-control/candidate-parent-relative.pack": "69377e06ef2fa31bf6fedae980c07d1a6bd7d3f89553f7044b34d2e186a0cf37",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retained-control/candidate_pack.json": "94d6a33d133a891d3346f492624cb8a05a0c706bdff7715c7ed32d0648677dcb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-063-static-modeled-own-match-106/retained-control/synchronization.json": "25a1f979a33d8f9969dbff3ac8250a90661ee1f2005fe8f494a721b6d2954633",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/admission.json": "4aadaab223d14f7149e3decbd47e754cede52b9d0e142cdf5e79370cfdd61c57",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/admission.md": "ea7d8d275f617153a10424537e6a5727b3878799cf6b017f2588c8bb18a5da19",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/artifacts/quantbt_engine-1.2.1.tar.gz": "4ea450ff8ad6c36e14bb27fe96dfaf77ca5958469dd9978618f180078b54d7b8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/candidate-sdist.py": "2d78a7cb9105a14f7b158a3366500096290610dd76c207c6f4b0e634341cd883",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/journal.jsonl": "5e076ed72dc4f64eda9a134713362b8fddbe758fa2d7448dabbe5d7576d33106",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/logs/build.log": "91b4c0e66df69acdd692215081fa688cb2898cdd69592029d2d3f5f2a9d05da1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/logs/restore.log": "b60dd18a3d8def193e854c000e24be2a217f3d6663e0860592b8524029eaeb2b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/mount.sh": "cd885b5cc760735727f6b962721461b7a737e89f004fae3f99fe7b91e05c94d4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/package.sh": "1f3aa3e86bc7ae7637c0a6103646970884d7a09c265985d5f52c9a6fc61e2180",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/retained-control/mount.log": "93b9301674f9c0a022074e65758d84b046533fa20676e415b2f8a4cb8682a174",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/retained-control/restored.json": "d0b45c7a9935bbf39549feb214631fcf432b12446806cdad5302ba23dde354d4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/retained-control/retire-package.json": "69281563e9aff44375a8737c617b00446461cb3f15e424f7b2660a149ed2fe69",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/retained-control/sdist.json": "a5cf718c6c9b8fb6ecc7c1e627b667e4203d3a07d0fb49e399cb9f2dff7b75cf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/retire.py": "f16db1122169c2d27b74b833d97482da6d1292860bd7d46857304ebb00df6156",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/admission.json": "ae5166247b02f03fc6b210dc784b2d9a169f6756ff78f1da68c5a35ef72f7d2a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/admission.md": "b7ab0c03cf353882802dc0dd2fb56eaed87546b04b11839f762641831a54f01b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "de904ac23f1fe3ccf0dfcd65943d1965d54c61386e3cb71c96f5941cfc3898d2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "de904ac23f1fe3ccf0dfcd65943d1965d54c61386e3cb71c96f5941cfc3898d2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/candidate-sdist.py": "2d78a7cb9105a14f7b158a3366500096290610dd76c207c6f4b0e634341cd883",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/journal.jsonl": "6f7fc805019c57bbb130659649d42f71de6d36e9ef7bc7cb15c79fe17145c100",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/logs/direct.log": "df87e2d2ce8b7da2189bc71ec39c872a89b97fddc2e22dd3ba5345bb61baeb05",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/logs/rebuilt.log": "41fea32bc428a9ba714a2535fc51d130089dfc4807ea842cf0a4cf14f4d929cc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/logs/restore.log": "cdf4f53efd0bc11f9c0a07db861fa94e36ee4598acbf326f121b3db9ae262d61",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/mount.sh": "7393181aedc6eb306867a0d96576dceff5a57f39e584d87c5e3dccbbeb395ce2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/package.sh": "a16b0b80a326d64ec8dca4d7b2a84dc2f2acdcf1d0655ecebc9167ba08e3c11d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/retained-control/direct.json": "4e232191bc3a3c830ac4f714d6a0a4c14349e7e67a95b00538c2250dd46b1c16",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/retained-control/mount.log": "5811fd38f5e97b23bf7c27a18b75f2f5173c7d1c638a2380a0bda01ffc6051c9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/retained-control/rebuilt.json": "de09f2be6a5ee5afe3cb759b1ba4725433f96c4ed3da855d72c5127c3a2da8c2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/retained-control/restored.json": "d0b45c7a9935bbf39549feb214631fcf432b12446806cdad5302ba23dde354d4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/retained-control/retire-direct.json": "9e4d79347ce28e4bb51ef3ace50ebf27aff0bf21a4e19a0da3e67adc91c88809",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/retained-control/retire-rebuilt.json": "46d8f1c65b05b8b9a2852331aa2a7ece6433516da43d79ff5c018a11b7b1ab5d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/retire.py": "3d7604a137d60e46dd63cc533a7272243534dd51b445f7882cdfbd0fe49b1c0b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/wheel.py": "a0a756be86b905689a72dab8fa8c4f33a06ae33ca99b4eff79121f0fdc4719e9"
+  },
+  "remaining": [
+    "independent installed and native boundary checks",
+    "separately admitted runtime",
+    "final owner gates"
+  ],
+  "sdist": {
+    "added": [],
+    "artifact": {
+      "bytes": 2163523,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-064-sdist-modeled-own-match-106/artifacts/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "4ea450ff8ad6c36e14bb27fe96dfaf77ca5958469dd9978618f180078b54d7b8"
+    },
+    "backend": "setuptools 82.0.1 build_meta.build_sdist",
+    "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+    "metadata": {
+      "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+      "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+      "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+      "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+      "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+    },
+    "other_members": 12,
+    "package_members": 825,
+    "replaced": [
+      "src/quantbt/backends/financial_stream_adapter.py",
+      "src/quantbt/core/financial_replay.py"
+    ]
+  },
+  "source_pack_sha256": "69377e06ef2fa31bf6fedae980c07d1a6bd7d3f89553f7044b34d2e186a0cf37",
+  "status": "SCOPED_OFFLINE_DISTRIBUTION_PASS",
+  "tree": "2fcb38e4c77f29a1ed6a0c2a3e014ab978af2933",
+  "wheel_bytes_equal": true,
+  "wheel_roles": {
+    "direct": {
+      "artifact": {
+        "bytes": 2570800,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "de904ac23f1fe3ccf0dfcd65943d1965d54c61386e3cb71c96f5941cfc3898d2"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+      "members": 825,
+      "record_rows": 830,
+      "role": "direct",
+      "sdist_sha256": "4ea450ff8ad6c36e14bb27fe96dfaf77ca5958469dd9978618f180078b54d7b8",
+      "tree": "2fcb38e4c77f29a1ed6a0c2a3e014ab978af2933"
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2570800,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-065-wheels-modeled-own-match-106/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "de904ac23f1fe3ccf0dfcd65943d1965d54c61386e3cb71c96f5941cfc3898d2"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+      "members": 825,
+      "record_rows": 830,
+      "role": "rebuilt",
+      "sdist_sha256": "4ea450ff8ad6c36e14bb27fe96dfaf77ca5958469dd9978618f180078b54d7b8",
+      "tree": "2fcb38e4c77f29a1ed6a0c2a3e014ab978af2933"
+    }
+  }
+}

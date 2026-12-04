@@ -1,0 +1,211 @@
+{
+  "actual_public_qualified": false,
+  "carry_progress": {
+    "accounting_and_study_qualified": false,
+    "observed_origins": 13,
+    "receipts": [
+      {
+        "origin": "2022-01-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-00.json",
+        "sha256": "beac1febedafdc1d6076e854525be1180a2a4da268314b5d5b0bdb9c5eb41f16"
+      },
+      {
+        "origin": "2022-02-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-01.json",
+        "sha256": "e332cf1e6da6888e3edebffd014778d3affb7b05b0a361ccc533d1036ff30e0d"
+      },
+      {
+        "origin": "2022-03-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-02.json",
+        "sha256": "ecf961cf273a5a76c8cc7fcb5ce37fa407afec12fa37ed0d9ff6aa7532f2900f"
+      },
+      {
+        "origin": "2022-04-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-03.json",
+        "sha256": "9529a37db8a4f20d2c160074e3f03a86d7bdfb410d279748516ee83a24df5693"
+      },
+      {
+        "origin": "2022-05-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-04.json",
+        "sha256": "8de2c74289a8d65f6e60af04b47a5df6784cd171990075c612369938373de9fe"
+      },
+      {
+        "origin": "2022-06-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-05.json",
+        "sha256": "662e360bd849b8379c84bee18821db22570949ad3900e133f7259c6241730cec"
+      },
+      {
+        "origin": "2022-07-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-06.json",
+        "sha256": "bf6e31bdbf2feb15b17211256d5a4f4e4e41a776ba8d5f9337776604ecd70dfb"
+      },
+      {
+        "origin": "2022-08-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-07.json",
+        "sha256": "8d02b2b681848ba28b4e7d00ba2b4db21134be730e9399bbe625657873173baf"
+      },
+      {
+        "origin": "2022-09-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-08.json",
+        "sha256": "4a92526eeb10f506b197b72a37f7b35108e0fbd738a5a6fbcc894e0934f9c90b"
+      },
+      {
+        "origin": "2022-10-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-09.json",
+        "sha256": "8446b0b87f6fb416f0954111837c53fb13a6f80dc795f7748f3f871c6acb5474"
+      },
+      {
+        "origin": "2022-11-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-10.json",
+        "sha256": "16f63860acbe20d36b0bd66a64daba8da906da4624c191ab228a30dbc29bfff5"
+      },
+      {
+        "origin": "2022-12-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-11.json",
+        "sha256": "e20347ea955578584b37a88c7ea1e74dd28fc5ea7dec855f6b48140e4b8a6198"
+      },
+      {
+        "origin": "2023-01-01T00:00:00+00:00",
+        "outcomes": 16,
+        "path": ".maturin/q121-16-7/attempt-001/carry-full-runtime-01/study/origin-12.json",
+        "sha256": "c187a79fbb2d91e868d2df5c44f5f747069c8c3b68a986007b7033cd143c92f6"
+      }
+    ],
+    "registered_origins": 28
+  },
+  "current_unique_nodes": 497,
+  "final_authentication_index_booking_seconds": 1.0,
+  "financial_invocations": 0,
+  "first_matrix_pass": 492,
+  "jit_kernel_executions": 0,
+  "native_invocations": 0,
+  "numba_collector_backend_ledger_qualified": false,
+  "old_349_executed_once_for_shared_process_regression": true,
+  "receipts": {
+    "forecast": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-driver-numba-collect-01/execution-forecast.json",
+      "sha256": "5435695d08ada0e31b3c715e509bee9aa2fe6cdb922d758429beefd3b6a39948"
+    },
+    "mode1-driver-numba-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-driver-numba-01/receipt.json",
+      "receipt": {
+        "cumulative_charged_seconds": 115.74828041507863,
+        "error": "ValueError('cold matrix failed; retained original outputs')",
+        "financial_invocations": 0,
+        "peak_owned_rss": 152719360,
+        "proof_allocated_bytes": 15466496,
+        "scratch_allocated_bytes": 0,
+        "seconds": 45.443129278952256,
+        "source_pins": 2206,
+        "status": "FAIL_RETAINED",
+        "tests_passed": 492,
+        "worktree_allocated_bytes": 89411584
+      },
+      "sha256": "62ffdc9b8d0b06964f0ddc99e905aa7bdc917fe4899855cf1daf9d93b52085f4"
+    },
+    "mode1-driver-numba-closeout-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-driver-numba-closeout-01/receipt.json",
+      "receipt": {
+        "architecture_log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+        "automatic_retry": false,
+        "canonical_runtime_lock_untouched": true,
+        "canonical_seal_sha256": "698aa1e6cee9d92d93f18acb0230999563bba1f17a2f7402ebbf1c82411c58db",
+        "canonical_source_artifact_pins_unchanged": true,
+        "charged_seconds": 160.0314966472797,
+        "error": null,
+        "financial_invocations": 0,
+        "free_bytes": 10881781760,
+        "free_delta_not_attributed_to_cleanup": true,
+        "free_inodes": 6031370,
+        "host_pids_checked": 158,
+        "observed_free_delta_bytes": -2342912,
+        "peak_owned_rss_bytes": 36478976,
+        "prior_charged_seconds": 136.74701843806542,
+        "proof_allocated_bytes": 15724544,
+        "protected_files": 5051,
+        "removed_files": 0,
+        "removed_links": 0,
+        "source_pins": 2206,
+        "status": "PASS_COLD_ARCHITECTURE_HOST_AUDIT",
+        "wall_seconds": 23.284478209214285,
+        "worktree_allocated_bytes": 89669632
+      },
+      "sha256": "d5ab573f24e1cfc29302925aa583f178f492ce2e01140ed6f16556be713b25d3"
+    },
+    "mode1-driver-numba-collect-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-driver-numba-collect-01/receipt.json",
+      "receipt": {
+        "collected_nodes": 494,
+        "cumulative_charged_seconds": 69.30515113612637,
+        "error": null,
+        "financial_invocations": 0,
+        "nodes_executed": 0,
+        "peak_owned_rss": 134914048,
+        "proof_allocated_bytes": 8732672,
+        "scratch_allocated_bytes": 0,
+        "seconds": 24.30515113612637,
+        "source_pins": 2206,
+        "status": "PASS_COLLECTION_ONLY_ZERO_NODES_EXECUTED",
+        "worktree_allocated_bytes": 82677760
+      },
+      "sha256": "1b123e65d91a23b0f986af286ef8ad85def1a4fc2f294f7146f18f8af14b01dd"
+    },
+    "mode1-driver-numba-recovery-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-driver-numba-recovery-01/receipt.json",
+      "receipt": {
+        "cumulative_charged_seconds": 136.74701843806542,
+        "error": null,
+        "financial_invocations": 0,
+        "peak_owned_rss": 36204544,
+        "proof_allocated_bytes": 15708160,
+        "scratch_allocated_bytes": 0,
+        "seconds": 18.9987380229868,
+        "source_pins": 2206,
+        "status": "PASS_SOURCE_COLD_SUCCESSOR",
+        "tests_passed": 5,
+        "worktree_allocated_bytes": 89653248
+      },
+      "sha256": "7728bdbd4db6bc6910615b77964e701243c09f18f443c349bbc6032903c780c7"
+    },
+    "original_kernel_authentication": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-driver-numba-closeout-01/original-kernel-authentication.json",
+      "sha256": "53f1cb2e6126e9671428dc0e7569b70a78595a66902d0538ee895a74b889a7f9"
+    },
+    "reuse_proof": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-driver-numba-recovery-01/reuse-proof.json",
+      "sha256": "5c38963fdd02ccbbea1e65de98d8d65e47cd5a4d70666dc914857109b17cbad9"
+    }
+  },
+  "remaining": [
+    "Numba collector/content digest/backend/ledger",
+    "actual JIT12valueparity/defaultspecialization/owner controls",
+    "actual public Mode1 original owner writer/census/profile",
+    "remaining prepared/event/intrabar/package owners",
+    "matched Mode1 performance",
+    "reset/cancel/soak",
+    "final artifacts/installed consumers/310requirements/96WPs"
+  ],
+  "retained_first_matrix_fail": 1,
+  "reused_after_test_only_recovery": 492,
+  "schema": "quantbt.q121167.mode1_driver_numba_source_result.v1",
+  "scored_bars": null,
+  "scored_bars_reason": "NUMBA_SCORING_CALENDAR_MAPPING_UNRATIFIED",
+  "source_grant_charged_seconds": 160.0314966472797,
+  "source_integrated": false,
+  "status": "SCOPED_SOURCE_COLD_PASS_ACTUAL_PUBLIC_NUMBA_PENDING",
+  "successor_executed_pass": 5,
+  "worktree": "upgrade/local/q121-16-7-owner-followup",
+  "worktree_commit": "48f52e7"
+}

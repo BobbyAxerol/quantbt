@@ -1,0 +1,179 @@
+{
+  "build": {
+    "admission": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-6/admission.json",
+      "sha256": "41a1dc3590418e95fef4df370d4d64fd7282f634474ae4fabe149fa15d4e1081"
+    },
+    "cleanup": {
+      "host_pids_checked": 174,
+      "observed_free_bytes_delta": 292995072,
+      "observed_free_inodes_delta": 479,
+      "protected_files": 1348,
+      "receipt": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-6/cleanup.json",
+        "sha256": "234f38f8634a8b37defd59c1da3f063034a270d3b12781ab42e5594203c679e6"
+      }
+    },
+    "record": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-6/native-build-result.json",
+      "sha256": "d1335b327f721c5b7a24c6e1eba8e8f8fbad446627e975199793fbdf402e3c73"
+    }
+  },
+  "capability": "order_campaign_entry_slots_v1",
+  "native": {
+    "elf_sha256": "0ec44ec8c790c3f274564f09e4801ea394a5191b4a3ede00550d5606f4da7781",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-6/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "c999810963af4e0a5d15aebf5edb75b762cf8730bb23ea5e29b60f5839bee72f"
+  },
+  "parallel_sources": {
+    "Q121": {
+      "head": "c79d52d111c18ad14bc0d61ed01b50132f3f390b",
+      "local_change_overlap": [
+        "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs",
+        "rust/crates/quantbt-engine/src/account/carry/orders/scheduling.rs",
+        "rust/crates/quantbt-engine/src/checkpoint_codec/labels.rs",
+        "rust/crates/quantbt-engine/src/orders/execution_v1/mod.rs",
+        "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+        "rust/native_event/src/financial_transport.rs",
+        "rust/native_event/src/order_request/mod.rs",
+        "src/quantbt/core/financial_replay.py",
+        "src/quantbt/core/financial_transport.py",
+        "src/quantbt/core/order_execution.py"
+      ],
+      "merge_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "status": [
+        "M rust/crates/quantbt-engine/src/account/carry/audit_snapshot.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/audit_snapshot_tests.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/execution_clock.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/imported_opening_frontier.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/imported_product_boundary.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/mod.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/financial.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/revised_reductions.rs",
+        " M rust/crates/quantbt-engine/src/account/native_currency/modeled_restatement/tests.rs",
+        " M rust/crates/quantbt-engine/src/account/native_currency/transaction.rs",
+        " M rust/crates/quantbt-engine/src/account/products/modeled_restatement.rs",
+        " M rust/crates/quantbt-engine/src/orders/execution_v1/audit_links.rs",
+        " M rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+        " M rust/native_event/src/feedback_financial/stream.rs",
+        " M rust/native_event/src/financial_audit.rs",
+        " M rust/native_event/src/financial_output.rs",
+        " M rust/native_event/src/financial_stream.rs",
+        " M rust/native_event/src/financial_transport.rs",
+        " M src/quantbt/backends/financial_stream_adapter.py",
+        " M src/quantbt/core/financial_action_cash.py",
+        " M src/quantbt/core/financial_action_funding.py",
+        " M src/quantbt/core/financial_action_history.py",
+        " M src/quantbt/core/financial_action_import.py",
+        " M src/quantbt/core/financial_action_receipts.py",
+        " M src/quantbt/core/financial_fx_attribution.py",
+        " M src/quantbt/core/financial_fx_source.py",
+        " M src/quantbt/core/financial_imported_order_receipts.py",
+        " M src/quantbt/core/financial_imported_product_claims.py",
+        " M src/quantbt/core/financial_transport.py",
+        " M upgrade/implement.md",
+        "?? rust/crates/quantbt-engine/src/account/carry/imported_correction.rs",
+        "?? rust/crates/quantbt-engine/src/account/native_currency/transaction/correction_lineage.rs",
+        "?? src/quantbt/core/financial_correction_history.py",
+        "?? tests/q12116/test_imported_modeled_correction.py",
+        "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ]
+    },
+    "RI": {
+      "head": "709cfe30e34db0a02600644391191a6b844fe98c",
+      "local_change_overlap": [],
+      "merge_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+      "status": []
+    }
+  },
+  "predecessor": {
+    "elf_sha256": "91810b5c8aafaeafa797c14c44b2c767e5a7c6e8266c524f9ae21fe9690c98b0",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-11/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "a7721e44268b7dc61f3cb50a762f6a562dd3b7214a233f8afe13ee763753d201"
+  },
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "remaining": {
+    "native_venue_exclusivity": "BLOCKED_SOURCE (external profile and group authority)",
+    "whole_phase": "Dynamic Grid comparative controls, capability/migration checks and installed/cross-phase gates remain open"
+  },
+  "requirements": [
+    "OMA:ALG-04",
+    "OMA:ALG-05",
+    "OMA:ALG-06",
+    "OMA:ALG-07",
+    "OMA:INT-03 (modeled coordinator)"
+  ],
+  "schema": "quantbt.oma.campaign_slots.source.v1",
+  "scope_and_owner": {
+    "affected_integration": "Shared action indices, request handshake, dispatch and receipt chronology require joint predecessor/risk/cold restore gates before integration.",
+    "owner": "Q121 order producer owns physical admissions, fills and receipt delivery. OMA owns the optional campaign policy and conformance. RI is read-only.",
+    "scope": "Exclusive modeled flat position account/symbol; immutable primary side. All scheduled and callback entries share native staging. No external position packets or independent algorithms in this tuple."
+  },
+  "source": {
+    "admission": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-7/admission.json",
+      "sha256": "3f23973f15cbb908e8f31d8624596b96b574fed09d86cd2c1539142feb0ac9c7"
+    },
+    "cleanup": {
+      "host_pids_checked": 179,
+      "observed_free_bytes_delta": 57417728,
+      "observed_free_inodes_delta": 38,
+      "protected_files": 1385,
+      "receipt": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-7/cleanup.json",
+        "sha256": "71f5bb6d421ffb97586892cb025548984fd20d9a08dd68c29a6bccc8fdd94a5e"
+      }
+    },
+    "nodes": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-7/nodes.json",
+      "sha256": "9372606dfaaf3fe4b0f84131429bd49a64f1596be6bd77bd60459fe92cab60dc"
+    },
+    "predecessor": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 2
+      },
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-7/predecessor.xml",
+        "sha256": "887807a121c2d477bd14af45d2042c28d4fd9056cf4c1af0fef66e3657417ec0"
+      }
+    },
+    "qualified_controls": [
+      "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission",
+      "tests/q12116/test_oma_campaign_entry_slots.py::test_one_callback_batch_reserves_two_slots_before_scheduling_the_third",
+      "tests/q12116/test_oma_campaign_entry_slots.py::test_filled_and_working_children_are_one_campaign_during_competing_signals",
+      "tests/q12116/test_oma_campaign_entry_slots.py::test_close_of_empty_campaign_waits_for_effective_cancel_and_received_terminal",
+      "tests/q12116/test_oma_campaign_entry_slots.py::test_slot_policy_and_unreceived_cancel_survive_durable_restore",
+      "tests/q12116/test_oma_campaign_entry_slots.py::test_partial_entry_keeps_slot_after_cancel_until_close_receipt",
+      "tests/q12116/test_oma_campaign_entry_slots.py::test_physical_reduce_only_can_displace_another_campaign_and_parent_budget_refuses_it",
+      "tests/q12116/test_oma_campaign_entry_slots.py::test_slot_route_refuses_unattributed_opening_inventory",
+      "tests/q12116/test_oma_parent_lot_budget.py::test_sliced_parent_100_reserves_30_live_and_releases_only_its_real_remainder"
+    ],
+    "suite": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 634
+      },
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-7/source.xml",
+        "sha256": "f852d04c434411d5bcebaca02f11884b048d6b0cf3ddbb92b250d2d800cdf1ec"
+      }
+    }
+  },
+  "source_parent": "802c1fddc9cf681ab55a0c1478b32c2d4edcc6b1",
+  "status": "PASS_SCOPED_SOURCE",
+  "witnesses": {
+    "cancel": "Blocked while cancel pending at 7 and after effect 9 before receipt 12. Campaign accepts at 13. Exact cold restore repeats it.",
+    "filled_after_cancel": "A partially filled slot survives terminal cancel receipt. Actual close at 15, known at 18, enables a new campaign only afterward.",
+    "occupied_campaign": "Actual 10 and still working 15 in one campaign leave the second existing campaign one slot. Same-campaign child consumes no new slot.",
+    "parent_twap": "Q100/F40/live30 leaves free30; no new child while cancel pending. A late30 fill reduces the post-terminal child to 30. Final actual90 and remainder10.",
+    "physical_and_parent": "Actual legacy A10+B10 closes 10 at90 and 10 at89 for -210 and zero position. The scoped campaign controller rejects the second A close, leaves B10, loss100.",
+    "static_and_callback": "Native stage commits no order record for a gated third campaign. Two fills versus legacy three on identical tape."
+  }
+}

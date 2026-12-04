@@ -1,0 +1,1564 @@
+{
+  "schema": "quantbt.ri.confirmation_phase_1.v1",
+  "recorded_at": "2026-11-28T10:41:47.074250+00:00",
+  "status": "LOCAL_COMPLETE",
+  "approved_steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "admission": {
+    "event": "ADMITTED_PHASE_1",
+    "utc": "2026-11-28T10:34:30.074100+00:00",
+    "authorization": "Both phases and steps 1\u201310 approved",
+    "ri": "1d1b7fdea4581e43815d8042947d94e733811621",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "primary_candidate": "a07a7780ec645d8c345ecc177de65c9e11a41b3b",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "detached_status": [
+      "?? tests/q12116/test_carry167_bulk_controller.py"
+    ],
+    "primary_status": [
+      "M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json",
+      " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      " M docs/upgrades/q121-16/migration.md",
+      " M src/quantbt/backends/financial_replay_adapter.py",
+      " M src/quantbt/core/financial_fx_source.py",
+      " M src/quantbt/core/financial_stream_binding.py",
+      " M tests/q12116/test_financial_stream_binding.py",
+      " M upgrade/implement.md",
+      "?? docs/upgrades/q121-16/RESTORED_ACTION_FX_ADMISSION.md",
+      "?? docs/upgrades/q121-16/RESTORED_ACTION_FX_REPORT.md",
+      "?? docs/upgrades/q121-16/restored_action_fx_result.json",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "primary_plan_hunks": [
+      "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+      "@@ -57356,0 +57357,10 @@ commit; revert only that new optimization through approved flags/artifact select"
+    ],
+    "owner_scope": {
+      "Q121": "Financial replay, native and risk/FX, original capture",
+      "RI": "Application gate, comparisons/readback and phase publication",
+      "Shared": "Separate unified plan hunks, result identity, ledger/decision clocks, original account, observer and capture"
+    },
+    "handoff": {
+      "primary_working_sha256": "3b0c141d7dfd30c14e132409f72e7725d6506a95934b3168d9696a76d245038c",
+      "capture_committed_sha256": "05e9ee2bbe18a4afbf50a3b7a11007475ec76a330780b3ed8c4ebbbb73ff52d4",
+      "capture_head_subject": "Compose unprofiled original-owner worker with durable immediate return custody",
+      "capture_scope": "Existing isolated Mode 1 original-owner capture; no Mode 4 ID crosswalk admitted",
+      "next_primary": "Observed FX /41 is uncommitted with cleanup pending"
+    },
+    "q121_terminal_status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "q121_inherited_missing": 15988,
+    "q121_inherited_changed": 3,
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "docs/upgrades/ri/ri-mode4-paired-policy.json": "65a008a98967310415bc159ba388422217443ba3a8bb314c26ef53fd844f1572",
+      "docs/upgrades/ri/ri-mode4-native-integration.json": "91501d2dbbe79c4985c3147ced85369929f6511072b29eabdb31b910aef19a00",
+      "src/quantbt/optimization/meta_selection/regime_gate.py": "12e6ef504748161ab7e0731e01b8d57d1f7b2ed609e7e3a833926c9c07bf60cf",
+      "tests/meta_selection/pre_e06_02_support.py": "9ed0c353212b0f5444e40a0f997fe2839b2c8c3d81613f8e281b6379fbe1ec87"
+    },
+    "testing": [
+      "isolated parents/tree",
+      "targeted source/pinned accessors",
+      "offline artifacts, exact ELF and 2 installed consumers",
+      "registered native null pair",
+      "distinct application and chronology",
+      "custody and links"
+    ],
+    "budget": {
+      "peak_bytes": 469762048,
+      "retained_bytes": 67108864,
+      "scratch_bytes": 402653184,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "rss_bytes": 1073741824,
+      "timeout_seconds": 180
+    },
+    "scratch_inventory": [
+      "integration tree and Git objects",
+      "temp package trees",
+      "two extracted consumer sites",
+      "pytest fixtures, transient caches and reconstruction probe"
+    ],
+    "scratch": [
+      "upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/scratch"
+    ],
+    "before": {
+      "free_bytes": 6961094656,
+      "free_inodes": 5594604
+    }
+  },
+  "synchronization": {
+    "candidate_commit": "1c80c672760eaa4e5d5c2a294c900a00cac62b99",
+    "candidate_tree": "909c7a1f23ceb5c12465a27ab62648e3414b5231",
+    "q121": "a07a7780ec645d8c345ecc177de65c9e11a41b3b",
+    "ri": "1d1b7fdea4581e43815d8042947d94e733811621",
+    "merge_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "changed_from_ri": 131,
+    "changed_from_q121": 122,
+    "merged_shared_paths": [
+      "upgrade/implement.md"
+    ],
+    "unified_plan_sha256": "3fb8f7595b5d90073ef391ca4dab33e84c56e030bd17ef5c87b36dc5c8d134a2"
+  },
+  "source_file_count": 780,
+  "reconstruction": {
+    "sha256": "338b0574ddf41805ab4ef9b70b3cb9feae25d6e16b72ef8c6f540c9330a1b486",
+    "bytes": 1357131,
+    "candidate_commit": "1c80c672760eaa4e5d5c2a294c900a00cac62b99",
+    "candidate_tree": "909c7a1f23ceb5c12465a27ab62648e3414b5231",
+    "exact_parents": [
+      "a07a7780ec645d8c345ecc177de65c9e11a41b3b",
+      "1d1b7fdea4581e43815d8042947d94e733811621"
+    ]
+  },
+  "offline_producer": {
+    "source_commit": "1c80c672760eaa4e5d5c2a294c900a00cac62b99",
+    "source_tree": "909c7a1f23ceb5c12465a27ab62648e3414b5231",
+    "build_requirements": {
+      "setuptools": "82.0.1",
+      "wheel": "0.46.3"
+    },
+    "source_metadata": {
+      "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404",
+      "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+      "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+      "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+      "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1"
+    },
+    "record_rows": {
+      "wheel": 783,
+      "sdist-wheel": 783
+    },
+    "native_scope": [
+      "no native execution route in approved RI-R scope",
+      "core package metadata retains existing dependency declaration"
+    ],
+    "artifacts": {
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "53791abc6d348df53b2c1c31b7ba7319ef4144045fa1c0e8da798456323dbc86",
+        "bytes": 2385675
+      },
+      "sdist": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "58a2f61eabea2d179b76600d88ed81da6f6e08e88ae5af9fefd34996de4de163",
+        "bytes": 2011194
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "53791abc6d348df53b2c1c31b7ba7319ef4144045fa1c0e8da798456323dbc86",
+        "bytes": 2385675
+      }
+    }
+  },
+  "package_file_count": 778,
+  "targeted_source_tests_passed": 845,
+  "exact_accessor_replacement": {
+    "src/quantbt/endpoint.py": {
+      "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe",
+      "accessor_count": 1
+    },
+    "src/quantbt/core/types.py": {
+      "sha256": "53062b561afb285673d7460219423fee73c4374114be3b275dd0aa796b3db88c",
+      "accessor_count": 1
+    },
+    "src/quantbt/core/results.py": {
+      "sha256": "0b031febfe9a8b42a07ae14c4db028b2d7af54f35cc1c6766efd55610af8694b",
+      "accessor_count": 4
+    }
+  },
+  "installed": {
+    "wheel": {
+      "native": {
+        "target": "wheel",
+        "core_version": "1.2.1",
+        "native_version": "0.4.4",
+        "native_api": "0.4",
+        "native_wheel_sha256": "205c439e26859b1686e8775fe797573d162291e335e1a8472041b19663383323",
+        "native_elf_sha256": "c7102f47b12ad77379504c2525d30de3c1594154bea9f93a4d1979618c25ae30",
+        "rust_source_members": 549,
+        "readiness": "DESCRIPTOR_COMPATIBLE",
+        "native_account_constructions": 0,
+        "financial_replays": 0,
+        "regime_gate_future_close_guard": "PASS"
+      },
+      "research": {
+        "kind": "wheel",
+        "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/scratch/site-wheel/quantbt/__init__.py",
+        "core_version": "1.2.1",
+        "dependencies": {
+          "numpy": "2.2.6",
+          "pandas": "2.3.3",
+          "numba": "0.65.1",
+          "llvmlite": "0.47.0"
+        },
+        "dossier_identity": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+        "request_sha256": "72658ee1dfa6a5773f586debb4ed28cafc15394fc1d506ffb2f88f6546cdebe4",
+        "export_hashes": {
+          "COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+          "dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+          "report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+          "ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a"
+        },
+        "legacy": {
+          "apf_sha256": "cfe0953ed898bc8dbb7640f863dfacf405547f2b86ebebbfc2d2ac813140479b",
+          "quick_sha256": "e9d89aed19031b8ba17e3eba41867b8bb9392f3db89e6c6e9f20feffc1165018"
+        },
+        "checks": [
+          "original sealed Research vs installed Python vs installed CLI byte equality",
+          "independent funnel, duration, money, rank and Forward arithmetic",
+          "legacy Quick and APF"
+        ],
+        "native_loaded": false,
+        "financial_replays": 0,
+        "optional_environment": "ABSENT_SIMULATED",
+        "benchmark": {
+          "workload": "Retained 3-section Research request, identical JSON stdout and hash",
+          "runs": [
+            {
+              "cold_ms": 2941.050806,
+              "warm_ms": [
+                10.538393,
+                10.372845,
+                10.360064,
+                10.238851,
+                10.456113
+              ],
+              "cold_peak_rss_kib": 175264,
+              "process_peak_rss_kib": 175264,
+              "stdout_bytes": 43415,
+              "stdout_sha256": "6902e5e0d47f065e8e798320c93d691979ddeda14d7b973b12af83c42f6d4cb8"
+            }
+          ],
+          "cold_median_ms": 2941.050806,
+          "warm_median_ms": 10.372845,
+          "cold_peak_rss_kib": 175264,
+          "process_peak_rss_kib": 175264
+        }
+      }
+    },
+    "sdist-wheel": {
+      "native": {
+        "target": "sdist-wheel",
+        "core_version": "1.2.1",
+        "native_version": "0.4.4",
+        "native_api": "0.4",
+        "native_wheel_sha256": "205c439e26859b1686e8775fe797573d162291e335e1a8472041b19663383323",
+        "native_elf_sha256": "c7102f47b12ad77379504c2525d30de3c1594154bea9f93a4d1979618c25ae30",
+        "rust_source_members": 549,
+        "readiness": "DESCRIPTOR_COMPATIBLE",
+        "native_account_constructions": 0,
+        "financial_replays": 0,
+        "regime_gate_future_close_guard": "PASS"
+      },
+      "research": {
+        "kind": "sdist-wheel",
+        "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/scratch/site-sdist-wheel/quantbt/__init__.py",
+        "core_version": "1.2.1",
+        "dependencies": {
+          "numpy": "2.2.6",
+          "pandas": "2.3.3",
+          "numba": "0.65.1",
+          "llvmlite": "0.47.0"
+        },
+        "dossier_identity": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+        "request_sha256": "72658ee1dfa6a5773f586debb4ed28cafc15394fc1d506ffb2f88f6546cdebe4",
+        "export_hashes": {
+          "COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+          "dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+          "report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+          "ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a"
+        },
+        "legacy": {
+          "apf_sha256": "cfe0953ed898bc8dbb7640f863dfacf405547f2b86ebebbfc2d2ac813140479b",
+          "quick_sha256": "e9d89aed19031b8ba17e3eba41867b8bb9392f3db89e6c6e9f20feffc1165018"
+        },
+        "checks": [
+          "original sealed Research vs installed Python vs installed CLI byte equality",
+          "independent funnel, duration, money, rank and Forward arithmetic",
+          "legacy Quick and APF"
+        ],
+        "native_loaded": false,
+        "financial_replays": 0,
+        "optional_environment": "ABSENT_SIMULATED",
+        "benchmark": {
+          "workload": "Retained 3-section Research request, identical JSON stdout and hash",
+          "runs": [
+            {
+              "cold_ms": 2832.39817,
+              "warm_ms": [
+                10.938068,
+                10.679456,
+                10.819196,
+                10.683021,
+                10.708432
+              ],
+              "cold_peak_rss_kib": 176468,
+              "process_peak_rss_kib": 176468,
+              "stdout_bytes": 43415,
+              "stdout_sha256": "6902e5e0d47f065e8e798320c93d691979ddeda14d7b973b12af83c42f6d4cb8"
+            }
+          ],
+          "cold_median_ms": 2832.39817,
+          "warm_median_ms": 10.708432,
+          "cold_peak_rss_kib": 176468,
+          "process_peak_rss_kib": 176468
+        }
+      }
+    }
+  },
+  "exact_historical_profile_parity": {
+    "status": "MATCHED_ONE_MODELED_ORDER_COST_PROFILE",
+    "fields": [
+      "equity",
+      "returns",
+      "positions",
+      "fees",
+      "funding",
+      "margin"
+    ],
+    "arms": {
+      "C0": {
+        "python_originals": {
+          "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/raw-financial-account.npz": "d1c41175ae79d54399be2a684b2a000df746f3c1428c79174cce00db07f955be",
+          "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/original-fills.json": "7eefe8dc309335635b2f6fbdad52ee8398f8e44693bfddbca57ed09c399f6892"
+        },
+        "max_abs_difference": {
+          "equity": 0.0,
+          "returns": 0.0,
+          "positions": 0.0,
+          "fees": 0.0,
+          "funding": 0.0,
+          "margin": 0.0
+        },
+        "ordered_source_fill_economic_rows": 96
+      },
+      "C1": {
+        "python_originals": {
+          "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/raw-financial-account.npz": "d1c41175ae79d54399be2a684b2a000df746f3c1428c79174cce00db07f955be",
+          "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/original-fills.json": "7eefe8dc309335635b2f6fbdad52ee8398f8e44693bfddbca57ed09c399f6892"
+        },
+        "max_abs_difference": {
+          "equity": 0.0,
+          "returns": 0.0,
+          "positions": 0.0,
+          "fees": 0.0,
+          "funding": 0.0,
+          "margin": 0.0
+        },
+        "ordered_source_fill_economic_rows": 96
+      }
+    },
+    "no_account_replay": true
+  },
+  "null_pair": {
+    "arms": {
+      "C0": {
+        "backend": {
+          "backend": "native_event",
+          "backend_alias": "native_event",
+          "native_event_backend_requested": "rust",
+          "native_event_backend_resolved": "rust"
+        },
+        "economics": {
+          "actual_fills": 96,
+          "fees": 2.7556277638496045,
+          "first_ns": 1577836800000000000,
+          "funding": 0.21864584664428327,
+          "initial_capital": 20000.0,
+          "last_ns": 1664496000000000000,
+          "liquidated": false,
+          "liquidation_bar": -1,
+          "retained_account_rows": 1004,
+          "terminal_equity": 20001.99218640028
+        },
+        "observer_attempts": 19,
+        "observer_failures": 0,
+        "retained_decisions": 5,
+        "trial_rows": 40
+      },
+      "C1": {
+        "backend": {
+          "backend": "native_event",
+          "backend_alias": "native_event",
+          "native_event_backend_requested": "rust",
+          "native_event_backend_resolved": "rust"
+        },
+        "economics": {
+          "actual_fills": 96,
+          "fees": 2.7556277638496045,
+          "first_ns": 1577836800000000000,
+          "funding": 0.21864584664428327,
+          "initial_capital": 20000.0,
+          "last_ns": 1664496000000000000,
+          "liquidated": false,
+          "liquidation_bar": -1,
+          "retained_account_rows": 1004,
+          "terminal_equity": 20001.99218640028
+        },
+        "observer_attempts": 19,
+        "observer_failures": 0,
+        "retained_decisions": 5,
+        "trial_rows": 40
+      }
+    },
+    "calibration_revisions": 25,
+    "causal_regimes": {
+      "EFFICIENT": 4,
+      "MIXED_EFFICIENCY": 1
+    },
+    "changed_application_folds": [],
+    "independent_holdout": "NOT_AVAILABLE",
+    "native_backend": "rust",
+    "original_scope": "PUBLIC_SYNTHETIC_DEVELOPMENT_NATIVE_MODELED_OHLCV",
+    "paired_origins": [
+      {
+        "C0": {
+          "account_net_change": -1.973656296646368,
+          "bars": 31,
+          "cutoff_ns": 1651276800000000000,
+          "decision": {
+            "id": "70e2f9a3a5dab3baa7ba09d2dd6f2c69fec08dfae05f18780d6e7a3c7452b71d",
+            "revision_id": "691c58a921d3029f1d57ee8f4ba531111b3a00986b91a82040f744a18ee3814b"
+          },
+          "end_ns": 1653955200000000000,
+          "fill_count": 20,
+          "fold_id": 0,
+          "is_start_ns": 1643587200000000000,
+          "label_statuses": {
+            "VALID": 3
+          },
+          "start_ns": 1651363200000000000,
+          "status": "OBSERVED"
+        },
+        "C1": {
+          "account_net_change": -1.973656296646368,
+          "bars": 31,
+          "cutoff_ns": 1651276800000000000,
+          "decision": {
+            "id": "8b79925fb0f7dc078cabfa90499f72e5ee732b3a97da797613471144fb4199ac",
+            "revision_id": "21fd412e67e2f95cf35bbe8ac511872823d18487529a7c2a03ddc5c423c34633"
+          },
+          "end_ns": 1653955200000000000,
+          "fill_count": 20,
+          "fold_id": 0,
+          "is_start_ns": 1643587200000000000,
+          "label_statuses": {
+            "VALID": 3
+          },
+          "start_ns": 1651363200000000000,
+          "status": "OBSERVED"
+        },
+        "fold_id": 0,
+        "net_delta": 0.0
+      },
+      {
+        "C0": {
+          "account_net_change": 3.2821968306889175,
+          "bars": 30,
+          "cutoff_ns": 1653955200000000000,
+          "decision": {
+            "id": "b88dec019e46a92a95601e06caafc6e11fafe50b496e1c9f83c86945d85a806b",
+            "revision_id": "128458d68092d02b51bda7f76e28d3649bff0c263743e4c1636e4d2b37235130"
+          },
+          "end_ns": 1656547200000000000,
+          "fill_count": 18,
+          "fold_id": 1,
+          "is_start_ns": 1646265600000000000,
+          "label_statuses": {
+            "VALID": 4
+          },
+          "start_ns": 1654041600000000000,
+          "status": "OBSERVED"
+        },
+        "C1": {
+          "account_net_change": 3.2821968306889175,
+          "bars": 30,
+          "cutoff_ns": 1653955200000000000,
+          "decision": {
+            "id": "c1ac2e51a317cbcae72a6b0e3601f227a0016179ad78a83cb53a0bffce41b5a4",
+            "revision_id": "498a05a773966224c20b20e98ef64bfcc065df88461fc4d715296f8a8f250610"
+          },
+          "end_ns": 1656547200000000000,
+          "fill_count": 18,
+          "fold_id": 1,
+          "is_start_ns": 1646265600000000000,
+          "label_statuses": {
+            "VALID": 4
+          },
+          "start_ns": 1654041600000000000,
+          "status": "OBSERVED"
+        },
+        "fold_id": 1,
+        "net_delta": 0.0
+      },
+      {
+        "C0": {
+          "account_net_change": -1.6676780298403173,
+          "bars": 31,
+          "cutoff_ns": 1656547200000000000,
+          "decision": {
+            "id": "538840d4ef3f8b4237ec007b6fe7846a6e73574fd33dc4074f6256ac4f3da713",
+            "revision_id": "9e3d7b9e2981b7c16bfb4f19b9091aa8453cc3c2d53b8a29ee226ed6f88160a6"
+          },
+          "end_ns": 1659225600000000000,
+          "fill_count": 20,
+          "fold_id": 2,
+          "is_start_ns": 1648857600000000000,
+          "label_statuses": {
+            "VALID": 4
+          },
+          "start_ns": 1656633600000000000,
+          "status": "OBSERVED"
+        },
+        "C1": {
+          "account_net_change": -1.6676780298403173,
+          "bars": 31,
+          "cutoff_ns": 1656547200000000000,
+          "decision": {
+            "id": "a94d542a981d94e835aff81c183dfe183975f1aa5972f51b1dcac79d072b2b3a",
+            "revision_id": "61b458ec1361f93e48dbccbad87dc4d523a8370a2a43e7b0dcbfc4e8df2054f2"
+          },
+          "end_ns": 1659225600000000000,
+          "fill_count": 20,
+          "fold_id": 2,
+          "is_start_ns": 1648857600000000000,
+          "label_statuses": {
+            "VALID": 4
+          },
+          "start_ns": 1656633600000000000,
+          "status": "OBSERVED"
+        },
+        "fold_id": 2,
+        "net_delta": 0.0
+      },
+      {
+        "C0": {
+          "account_net_change": 2.5447670283137995,
+          "bars": 31,
+          "cutoff_ns": 1659225600000000000,
+          "decision": {
+            "id": "677fe5442220c4926a2415593960c346af2e765889503b6bafc8064ad51a4ff1",
+            "revision_id": "570d3282983a26af252fbc1504e2f1cdd80300b6afd48216985230c35a702a77"
+          },
+          "end_ns": 1661904000000000000,
+          "fill_count": 20,
+          "fold_id": 3,
+          "is_start_ns": 1651536000000000000,
+          "label_statuses": {
+            "VALID": 4
+          },
+          "start_ns": 1659312000000000000,
+          "status": "OBSERVED"
+        },
+        "C1": {
+          "account_net_change": 2.5447670283137995,
+          "bars": 31,
+          "cutoff_ns": 1659225600000000000,
+          "decision": {
+            "id": "495ba0bc864c094582830c64ab62774e12ab4c1d318bbe7e5c484aa175b67c5f",
+            "revision_id": "139fe481f6c2657e741b2f69d6ef00fdfdf63c9e565c6f9bbba0ead6a5f1f7d9"
+          },
+          "end_ns": 1661904000000000000,
+          "fill_count": 20,
+          "fold_id": 3,
+          "is_start_ns": 1651536000000000000,
+          "label_statuses": {
+            "VALID": 4
+          },
+          "start_ns": 1659312000000000000,
+          "status": "OBSERVED"
+        },
+        "fold_id": 3,
+        "net_delta": 0.0
+      },
+      {
+        "C0": {
+          "account_net_change": -0.19344313223700738,
+          "bars": 30,
+          "cutoff_ns": 1661904000000000000,
+          "decision": {
+            "id": "fc98290dd0dee824592ca132004b24afe25d48b9ef248416baa424dbe0429dea",
+            "revision_id": "813b0de4ff687549518c9ff9ee5746473ae7ec9b025ae6386148bfa0696bb065"
+          },
+          "end_ns": 1664496000000000000,
+          "fill_count": 18,
+          "fold_id": 4,
+          "is_start_ns": 1654214400000000000,
+          "label_statuses": {
+            "VALID": 4
+          },
+          "start_ns": 1661990400000000000,
+          "status": "OBSERVED"
+        },
+        "C1": {
+          "account_net_change": -0.19344313223700738,
+          "bars": 30,
+          "cutoff_ns": 1661904000000000000,
+          "decision": {
+            "id": "cc02430a84bdd170fbbef76b2a3be6646d36f8eea24a4aca0e14c7ed2ee8669c",
+            "revision_id": "4f9186362374422946b6e32484e0c9f24c116346a18b591bba91f03ebd912d6d"
+          },
+          "end_ns": 1664496000000000000,
+          "fill_count": 18,
+          "fold_id": 4,
+          "is_start_ns": 1654214400000000000,
+          "label_statuses": {
+            "VALID": 4
+          },
+          "start_ns": 1661990400000000000,
+          "status": "OBSERVED"
+        },
+        "fold_id": 4,
+        "net_delta": 0.0
+      }
+    ],
+    "registration_sha256": "12763295318beba97b55aee2b2bf4e74f2e3c074422d1b8851df9666cbb8e33e",
+    "same_ordered_trial_count": 40,
+    "source_tree": "909c7a1f23ceb5c12465a27ab62648e3414b5231",
+    "terminal_delta_usd": 0.0
+  },
+  "application_control": {
+    "future_decision_invariance": "PASS",
+    "matched_attempts_per_arm": 16,
+    "new_financial_replays": 0,
+    "prior_failed_reporting_log_sha256": "b9a99cf3edc979d8555be1bea9afa87b19a04558fa28a6232ea6dfd006148c22",
+    "prior_failure": "Backend metadata shape in audit wrapper, original results retained",
+    "registration_sha256": "9e65bf57b7971f998c304b37073ed70deaea1838918329755da3fecdfd34a27f",
+    "same_cutoff_close_guard": "PASS",
+    "status": "PASS",
+    "synthetic": true,
+    "variants": {
+      "future": {
+        "C0": {
+          "actual_route": "native Rust modeled order_commands",
+          "applied_window": 9,
+          "decisions": [
+            {
+              "decision_sealed_at": "2022-04-30T00:00:30+00:00",
+              "effective_at": "2022-05-01T00:00:00+00:00",
+              "final_selection_reason": "META_MODEL_PROPOSAL",
+              "information_as_of": "2022-04-30T00:00:00+00:00",
+              "native_selected_evaluation_id": "49bde4e66078075c83a3c004a838d0cdd2e4a72fb35589de5bfc7b1104eb067b",
+              "panel_members": [
+                "49bde4e66078075c83a3c004a838d0cdd2e4a72fb35589de5bfc7b1104eb067b",
+                "c4a7b65a6d5ed21aead73afc008e88a78dd9370c4d3cedcf715116804144314a",
+                "4156fd3cb8581b155dc6c3c16e005d80d02e20c14c8249f2b92b0e5182752338"
+              ],
+              "ready_at": "2022-04-30T00:00:30+00:00",
+              "selected_evaluation_id": "4156fd3cb8581b155dc6c3c16e005d80d02e20c14c8249f2b92b0e5182752338",
+              "selected_params": {
+                "window": 9
+              },
+              "training_revision_ids": [
+                "20ace959af84fdf1f69f74ec167c8e4fc38522185323d77f467af0e9a451140d",
+                "03522098e7bc847c0b0dd0c79c4ec8bf346562b555fa9bb93769b7da497cdaf1",
+                "d204600cab7b9e88c754570f0c288b4111d86929f713833de4a95c9cc2b3a737",
+                "39f5c81e1c9f36a51758e8e47c3924eebf85762392357c2c6e334ee14586c183",
+                "9831a49c17ca7773922dcb3c9db1966a9220b4dbbf00ee2196f96bd5be871b00",
+                "9c10d4434a6769627d3b8107f476c5377dbe41ba5ee3a7b4f61a3b08ff66f4bb",
+                "84c2d6b93d68c1e2b868bf41686bd268480acbbfcea947ae5101d5f3b9aef6bc",
+                "d4e3c1d7941c224887dab5073373931ddf42f3bbb1e72a31f9baaea97bebc42e",
+                "08be5be9441723124c7f77d8f16154d5a99cb0df8a17ba5c342881dc4ad330d4",
+                "81cb723203bc6dc5185da6ca9d0bb32f2b0bfbe1b10cd4120972306ad8797f4c",
+                "5877c03856d2f8ba5860a3d9d2e40ed9d4c1e2b6a76925512bd624e547a9cdfe",
+                "7268365fd394ed3bce0a76efa69bd3ba41af7697f6206ccf1fb6f8c9cc6f7ddc",
+                "95b87e7e395c8b17a0234e47bfb482a1cff555c8a96d7aea053c9630e0a02723",
+                "f67211989cd5e812a0ce762c90f47d8c5e3915478b99a7216ca4abb24bbcd7db",
+                "cfb1ff9ec950c7c259eeda6726526514f7f2c2a5143b93928655af42f08e0b6c",
+                "d2ecb77c7cb3ae5ca313d0e654a6a35bf3ef2bb1d4067dc6008bf414702b3773"
+              ]
+            },
+            {
+              "decision_sealed_at": "2022-05-31T00:00:30+00:00",
+              "effective_at": "2022-06-01T00:00:00+00:00",
+              "final_selection_reason": "META_MODEL_PROPOSAL",
+              "information_as_of": "2022-05-31T00:00:00+00:00",
+              "native_selected_evaluation_id": "6723b3d1911e068cf37f434aa91723616f2aac2cbee5157e14dced88735cfa79",
+              "panel_members": [
+                "6723b3d1911e068cf37f434aa91723616f2aac2cbee5157e14dced88735cfa79",
+                "9fa74a02491ad963ef2f7105202d892794bab50a70abe2f2d6499477d10aac5d",
+                "e1bc21f5eb094b964b37b539ef6fb162447cae6b7e5456688886c4cca801e992",
+                "6072e315396b3ae6f0c32278475e2108734eaf594092e89457178a4b584c4eb3"
+              ],
+              "ready_at": "2022-05-31T00:00:30+00:00",
+              "selected_evaluation_id": "6072e315396b3ae6f0c32278475e2108734eaf594092e89457178a4b584c4eb3",
+              "selected_params": {
+                "window": 9
+              },
+              "training_revision_ids": [
+                "20ace959af84fdf1f69f74ec167c8e4fc38522185323d77f467af0e9a451140d",
+                "03522098e7bc847c0b0dd0c79c4ec8bf346562b555fa9bb93769b7da497cdaf1",
+                "d204600cab7b9e88c754570f0c288b4111d86929f713833de4a95c9cc2b3a737",
+                "39f5c81e1c9f36a51758e8e47c3924eebf85762392357c2c6e334ee14586c183",
+                "9831a49c17ca7773922dcb3c9db1966a9220b4dbbf00ee2196f96bd5be871b00",
+                "9c10d4434a6769627d3b8107f476c5377dbe41ba5ee3a7b4f61a3b08ff66f4bb",
+                "84c2d6b93d68c1e2b868bf41686bd268480acbbfcea947ae5101d5f3b9aef6bc",
+                "d4e3c1d7941c224887dab5073373931ddf42f3bbb1e72a31f9baaea97bebc42e",
+                "08be5be9441723124c7f77d8f16154d5a99cb0df8a17ba5c342881dc4ad330d4",
+                "81cb723203bc6dc5185da6ca9d0bb32f2b0bfbe1b10cd4120972306ad8797f4c",
+                "5877c03856d2f8ba5860a3d9d2e40ed9d4c1e2b6a76925512bd624e547a9cdfe",
+                "7268365fd394ed3bce0a76efa69bd3ba41af7697f6206ccf1fb6f8c9cc6f7ddc",
+                "95b87e7e395c8b17a0234e47bfb482a1cff555c8a96d7aea053c9630e0a02723",
+                "f67211989cd5e812a0ce762c90f47d8c5e3915478b99a7216ca4abb24bbcd7db",
+                "cfb1ff9ec950c7c259eeda6726526514f7f2c2a5143b93928655af42f08e0b6c",
+                "d2ecb77c7cb3ae5ca313d0e654a6a35bf3ef2bb1d4067dc6008bf414702b3773"
+              ]
+            }
+          ],
+          "economics": {
+            "actual_fills": 14,
+            "fees": 0.41682517376141276,
+            "first_ns": 1577836800000000000,
+            "funding": 0.02246666086449183,
+            "initial_capital": 20000.0,
+            "last_ns": 1656547200000000000,
+            "liquidated": false,
+            "liquidation_bar": -1,
+            "retained_account_rows": 912,
+            "terminal_equity": 20000.275016305903
+          },
+          "june_fill_count": 6
+        },
+        "C1": {
+          "actual_route": "native Rust modeled order_commands",
+          "applied_window": 3,
+          "decisions": [
+            {
+              "decision_sealed_at": "2022-04-30T00:00:30+00:00",
+              "effective_at": "2022-05-01T00:00:00+00:00",
+              "final_selection_reason": "META_MODEL_PROPOSAL",
+              "information_as_of": "2022-04-30T00:00:00+00:00",
+              "native_selected_evaluation_id": "49bde4e66078075c83a3c004a838d0cdd2e4a72fb35589de5bfc7b1104eb067b",
+              "panel_members": [
+                "49bde4e66078075c83a3c004a838d0cdd2e4a72fb35589de5bfc7b1104eb067b",
+                "c4a7b65a6d5ed21aead73afc008e88a78dd9370c4d3cedcf715116804144314a",
+                "4156fd3cb8581b155dc6c3c16e005d80d02e20c14c8249f2b92b0e5182752338"
+              ],
+              "ready_at": "2022-04-30T00:00:30+00:00",
+              "selected_evaluation_id": "4156fd3cb8581b155dc6c3c16e005d80d02e20c14c8249f2b92b0e5182752338",
+              "selected_params": {
+                "window": 9
+              },
+              "training_revision_ids": [
+                "20ace959af84fdf1f69f74ec167c8e4fc38522185323d77f467af0e9a451140d",
+                "03522098e7bc847c0b0dd0c79c4ec8bf346562b555fa9bb93769b7da497cdaf1",
+                "d204600cab7b9e88c754570f0c288b4111d86929f713833de4a95c9cc2b3a737",
+                "39f5c81e1c9f36a51758e8e47c3924eebf85762392357c2c6e334ee14586c183",
+                "9831a49c17ca7773922dcb3c9db1966a9220b4dbbf00ee2196f96bd5be871b00",
+                "9c10d4434a6769627d3b8107f476c5377dbe41ba5ee3a7b4f61a3b08ff66f4bb",
+                "84c2d6b93d68c1e2b868bf41686bd268480acbbfcea947ae5101d5f3b9aef6bc",
+                "d4e3c1d7941c224887dab5073373931ddf42f3bbb1e72a31f9baaea97bebc42e",
+                "08be5be9441723124c7f77d8f16154d5a99cb0df8a17ba5c342881dc4ad330d4",
+                "81cb723203bc6dc5185da6ca9d0bb32f2b0bfbe1b10cd4120972306ad8797f4c",
+                "5877c03856d2f8ba5860a3d9d2e40ed9d4c1e2b6a76925512bd624e547a9cdfe",
+                "7268365fd394ed3bce0a76efa69bd3ba41af7697f6206ccf1fb6f8c9cc6f7ddc",
+                "95b87e7e395c8b17a0234e47bfb482a1cff555c8a96d7aea053c9630e0a02723",
+                "f67211989cd5e812a0ce762c90f47d8c5e3915478b99a7216ca4abb24bbcd7db",
+                "cfb1ff9ec950c7c259eeda6726526514f7f2c2a5143b93928655af42f08e0b6c",
+                "d2ecb77c7cb3ae5ca313d0e654a6a35bf3ef2bb1d4067dc6008bf414702b3773"
+              ]
+            },
+            {
+              "decision_sealed_at": "2022-05-31T00:00:30+00:00",
+              "effective_at": "2022-06-01T00:00:00+00:00",
+              "final_selection_reason": "RI_REGIME_ANCHOR_FALLBACK",
+              "information_as_of": "2022-05-31T00:00:00+00:00",
+              "native_selected_evaluation_id": "6723b3d1911e068cf37f434aa91723616f2aac2cbee5157e14dced88735cfa79",
+              "panel_members": [
+                "6723b3d1911e068cf37f434aa91723616f2aac2cbee5157e14dced88735cfa79",
+                "9fa74a02491ad963ef2f7105202d892794bab50a70abe2f2d6499477d10aac5d",
+                "e1bc21f5eb094b964b37b539ef6fb162447cae6b7e5456688886c4cca801e992",
+                "6072e315396b3ae6f0c32278475e2108734eaf594092e89457178a4b584c4eb3"
+              ],
+              "ready_at": "2022-05-31T00:00:30+00:00",
+              "selected_evaluation_id": "6723b3d1911e068cf37f434aa91723616f2aac2cbee5157e14dced88735cfa79",
+              "selected_params": {
+                "window": 3
+              },
+              "training_revision_ids": [
+                "20ace959af84fdf1f69f74ec167c8e4fc38522185323d77f467af0e9a451140d",
+                "03522098e7bc847c0b0dd0c79c4ec8bf346562b555fa9bb93769b7da497cdaf1",
+                "d204600cab7b9e88c754570f0c288b4111d86929f713833de4a95c9cc2b3a737",
+                "39f5c81e1c9f36a51758e8e47c3924eebf85762392357c2c6e334ee14586c183",
+                "9831a49c17ca7773922dcb3c9db1966a9220b4dbbf00ee2196f96bd5be871b00",
+                "9c10d4434a6769627d3b8107f476c5377dbe41ba5ee3a7b4f61a3b08ff66f4bb",
+                "84c2d6b93d68c1e2b868bf41686bd268480acbbfcea947ae5101d5f3b9aef6bc",
+                "d4e3c1d7941c224887dab5073373931ddf42f3bbb1e72a31f9baaea97bebc42e",
+                "08be5be9441723124c7f77d8f16154d5a99cb0df8a17ba5c342881dc4ad330d4",
+                "81cb723203bc6dc5185da6ca9d0bb32f2b0bfbe1b10cd4120972306ad8797f4c",
+                "5877c03856d2f8ba5860a3d9d2e40ed9d4c1e2b6a76925512bd624e547a9cdfe",
+                "7268365fd394ed3bce0a76efa69bd3ba41af7697f6206ccf1fb6f8c9cc6f7ddc",
+                "95b87e7e395c8b17a0234e47bfb482a1cff555c8a96d7aea053c9630e0a02723",
+                "f67211989cd5e812a0ce762c90f47d8c5e3915478b99a7216ca4abb24bbcd7db",
+                "cfb1ff9ec950c7c259eeda6726526514f7f2c2a5143b93928655af42f08e0b6c",
+                "d2ecb77c7cb3ae5ca313d0e654a6a35bf3ef2bb1d4067dc6008bf414702b3773"
+              ]
+            }
+          ],
+          "economics": {
+            "actual_fills": 26,
+            "fees": 0.7992804088414478,
+            "first_ns": 1577836800000000000,
+            "funding": 0.06073951958996551,
+            "initial_capital": 20000.0,
+            "last_ns": 1656547200000000000,
+            "liquidated": false,
+            "liquidation_bar": -1,
+            "retained_account_rows": 912,
+            "terminal_equity": 20002.922660320077
+          },
+          "june_fill_count": 18
+        }
+      },
+      "original": {
+        "C0": {
+          "actual_route": "native Rust modeled order_commands",
+          "applied_window": 9,
+          "decisions": [
+            {
+              "decision_sealed_at": "2022-04-30T00:00:30+00:00",
+              "effective_at": "2022-05-01T00:00:00+00:00",
+              "final_selection_reason": "META_MODEL_PROPOSAL",
+              "information_as_of": "2022-04-30T00:00:00+00:00",
+              "native_selected_evaluation_id": "49bde4e66078075c83a3c004a838d0cdd2e4a72fb35589de5bfc7b1104eb067b",
+              "panel_members": [
+                "49bde4e66078075c83a3c004a838d0cdd2e4a72fb35589de5bfc7b1104eb067b",
+                "c4a7b65a6d5ed21aead73afc008e88a78dd9370c4d3cedcf715116804144314a",
+                "4156fd3cb8581b155dc6c3c16e005d80d02e20c14c8249f2b92b0e5182752338"
+              ],
+              "ready_at": "2022-04-30T00:00:30+00:00",
+              "selected_evaluation_id": "4156fd3cb8581b155dc6c3c16e005d80d02e20c14c8249f2b92b0e5182752338",
+              "selected_params": {
+                "window": 9
+              },
+              "training_revision_ids": [
+                "20ace959af84fdf1f69f74ec167c8e4fc38522185323d77f467af0e9a451140d",
+                "03522098e7bc847c0b0dd0c79c4ec8bf346562b555fa9bb93769b7da497cdaf1",
+                "d204600cab7b9e88c754570f0c288b4111d86929f713833de4a95c9cc2b3a737",
+                "39f5c81e1c9f36a51758e8e47c3924eebf85762392357c2c6e334ee14586c183",
+                "9831a49c17ca7773922dcb3c9db1966a9220b4dbbf00ee2196f96bd5be871b00",
+                "9c10d4434a6769627d3b8107f476c5377dbe41ba5ee3a7b4f61a3b08ff66f4bb",
+                "84c2d6b93d68c1e2b868bf41686bd268480acbbfcea947ae5101d5f3b9aef6bc",
+                "d4e3c1d7941c224887dab5073373931ddf42f3bbb1e72a31f9baaea97bebc42e",
+                "08be5be9441723124c7f77d8f16154d5a99cb0df8a17ba5c342881dc4ad330d4",
+                "81cb723203bc6dc5185da6ca9d0bb32f2b0bfbe1b10cd4120972306ad8797f4c",
+                "5877c03856d2f8ba5860a3d9d2e40ed9d4c1e2b6a76925512bd624e547a9cdfe",
+                "7268365fd394ed3bce0a76efa69bd3ba41af7697f6206ccf1fb6f8c9cc6f7ddc",
+                "95b87e7e395c8b17a0234e47bfb482a1cff555c8a96d7aea053c9630e0a02723",
+                "f67211989cd5e812a0ce762c90f47d8c5e3915478b99a7216ca4abb24bbcd7db",
+                "cfb1ff9ec950c7c259eeda6726526514f7f2c2a5143b93928655af42f08e0b6c",
+                "d2ecb77c7cb3ae5ca313d0e654a6a35bf3ef2bb1d4067dc6008bf414702b3773"
+              ]
+            },
+            {
+              "decision_sealed_at": "2022-05-31T00:00:30+00:00",
+              "effective_at": "2022-06-01T00:00:00+00:00",
+              "final_selection_reason": "META_MODEL_PROPOSAL",
+              "information_as_of": "2022-05-31T00:00:00+00:00",
+              "native_selected_evaluation_id": "6723b3d1911e068cf37f434aa91723616f2aac2cbee5157e14dced88735cfa79",
+              "panel_members": [
+                "6723b3d1911e068cf37f434aa91723616f2aac2cbee5157e14dced88735cfa79",
+                "9fa74a02491ad963ef2f7105202d892794bab50a70abe2f2d6499477d10aac5d",
+                "e1bc21f5eb094b964b37b539ef6fb162447cae6b7e5456688886c4cca801e992",
+                "6072e315396b3ae6f0c32278475e2108734eaf594092e89457178a4b584c4eb3"
+              ],
+              "ready_at": "2022-05-31T00:00:30+00:00",
+              "selected_evaluation_id": "6072e315396b3ae6f0c32278475e2108734eaf594092e89457178a4b584c4eb3",
+              "selected_params": {
+                "window": 9
+              },
+              "training_revision_ids": [
+                "20ace959af84fdf1f69f74ec167c8e4fc38522185323d77f467af0e9a451140d",
+                "03522098e7bc847c0b0dd0c79c4ec8bf346562b555fa9bb93769b7da497cdaf1",
+                "d204600cab7b9e88c754570f0c288b4111d86929f713833de4a95c9cc2b3a737",
+                "39f5c81e1c9f36a51758e8e47c3924eebf85762392357c2c6e334ee14586c183",
+                "9831a49c17ca7773922dcb3c9db1966a9220b4dbbf00ee2196f96bd5be871b00",
+                "9c10d4434a6769627d3b8107f476c5377dbe41ba5ee3a7b4f61a3b08ff66f4bb",
+                "84c2d6b93d68c1e2b868bf41686bd268480acbbfcea947ae5101d5f3b9aef6bc",
+                "d4e3c1d7941c224887dab5073373931ddf42f3bbb1e72a31f9baaea97bebc42e",
+                "08be5be9441723124c7f77d8f16154d5a99cb0df8a17ba5c342881dc4ad330d4",
+                "81cb723203bc6dc5185da6ca9d0bb32f2b0bfbe1b10cd4120972306ad8797f4c",
+                "5877c03856d2f8ba5860a3d9d2e40ed9d4c1e2b6a76925512bd624e547a9cdfe",
+                "7268365fd394ed3bce0a76efa69bd3ba41af7697f6206ccf1fb6f8c9cc6f7ddc",
+                "95b87e7e395c8b17a0234e47bfb482a1cff555c8a96d7aea053c9630e0a02723",
+                "f67211989cd5e812a0ce762c90f47d8c5e3915478b99a7216ca4abb24bbcd7db",
+                "cfb1ff9ec950c7c259eeda6726526514f7f2c2a5143b93928655af42f08e0b6c",
+                "d2ecb77c7cb3ae5ca313d0e654a6a35bf3ef2bb1d4067dc6008bf414702b3773"
+              ]
+            }
+          ],
+          "economics": {
+            "actual_fills": 14,
+            "fees": 0.39650367057281527,
+            "first_ns": 1577836800000000000,
+            "funding": 0.02246666086449183,
+            "initial_capital": 20000.0,
+            "last_ns": 1656547200000000000,
+            "liquidated": false,
+            "liquidation_bar": -1,
+            "retained_account_rows": 912,
+            "terminal_equity": 20000.164828830584
+          },
+          "june_fill_count": 6
+        },
+        "C1": {
+          "actual_route": "native Rust modeled order_commands",
+          "applied_window": 3,
+          "decisions": [
+            {
+              "decision_sealed_at": "2022-04-30T00:00:30+00:00",
+              "effective_at": "2022-05-01T00:00:00+00:00",
+              "final_selection_reason": "META_MODEL_PROPOSAL",
+              "information_as_of": "2022-04-30T00:00:00+00:00",
+              "native_selected_evaluation_id": "49bde4e66078075c83a3c004a838d0cdd2e4a72fb35589de5bfc7b1104eb067b",
+              "panel_members": [
+                "49bde4e66078075c83a3c004a838d0cdd2e4a72fb35589de5bfc7b1104eb067b",
+                "c4a7b65a6d5ed21aead73afc008e88a78dd9370c4d3cedcf715116804144314a",
+                "4156fd3cb8581b155dc6c3c16e005d80d02e20c14c8249f2b92b0e5182752338"
+              ],
+              "ready_at": "2022-04-30T00:00:30+00:00",
+              "selected_evaluation_id": "4156fd3cb8581b155dc6c3c16e005d80d02e20c14c8249f2b92b0e5182752338",
+              "selected_params": {
+                "window": 9
+              },
+              "training_revision_ids": [
+                "20ace959af84fdf1f69f74ec167c8e4fc38522185323d77f467af0e9a451140d",
+                "03522098e7bc847c0b0dd0c79c4ec8bf346562b555fa9bb93769b7da497cdaf1",
+                "d204600cab7b9e88c754570f0c288b4111d86929f713833de4a95c9cc2b3a737",
+                "39f5c81e1c9f36a51758e8e47c3924eebf85762392357c2c6e334ee14586c183",
+                "9831a49c17ca7773922dcb3c9db1966a9220b4dbbf00ee2196f96bd5be871b00",
+                "9c10d4434a6769627d3b8107f476c5377dbe41ba5ee3a7b4f61a3b08ff66f4bb",
+                "84c2d6b93d68c1e2b868bf41686bd268480acbbfcea947ae5101d5f3b9aef6bc",
+                "d4e3c1d7941c224887dab5073373931ddf42f3bbb1e72a31f9baaea97bebc42e",
+                "08be5be9441723124c7f77d8f16154d5a99cb0df8a17ba5c342881dc4ad330d4",
+                "81cb723203bc6dc5185da6ca9d0bb32f2b0bfbe1b10cd4120972306ad8797f4c",
+                "5877c03856d2f8ba5860a3d9d2e40ed9d4c1e2b6a76925512bd624e547a9cdfe",
+                "7268365fd394ed3bce0a76efa69bd3ba41af7697f6206ccf1fb6f8c9cc6f7ddc",
+                "95b87e7e395c8b17a0234e47bfb482a1cff555c8a96d7aea053c9630e0a02723",
+                "f67211989cd5e812a0ce762c90f47d8c5e3915478b99a7216ca4abb24bbcd7db",
+                "cfb1ff9ec950c7c259eeda6726526514f7f2c2a5143b93928655af42f08e0b6c",
+                "d2ecb77c7cb3ae5ca313d0e654a6a35bf3ef2bb1d4067dc6008bf414702b3773"
+              ]
+            },
+            {
+              "decision_sealed_at": "2022-05-31T00:00:30+00:00",
+              "effective_at": "2022-06-01T00:00:00+00:00",
+              "final_selection_reason": "RI_REGIME_ANCHOR_FALLBACK",
+              "information_as_of": "2022-05-31T00:00:00+00:00",
+              "native_selected_evaluation_id": "6723b3d1911e068cf37f434aa91723616f2aac2cbee5157e14dced88735cfa79",
+              "panel_members": [
+                "6723b3d1911e068cf37f434aa91723616f2aac2cbee5157e14dced88735cfa79",
+                "9fa74a02491ad963ef2f7105202d892794bab50a70abe2f2d6499477d10aac5d",
+                "e1bc21f5eb094b964b37b539ef6fb162447cae6b7e5456688886c4cca801e992",
+                "6072e315396b3ae6f0c32278475e2108734eaf594092e89457178a4b584c4eb3"
+              ],
+              "ready_at": "2022-05-31T00:00:30+00:00",
+              "selected_evaluation_id": "6723b3d1911e068cf37f434aa91723616f2aac2cbee5157e14dced88735cfa79",
+              "selected_params": {
+                "window": 3
+              },
+              "training_revision_ids": [
+                "20ace959af84fdf1f69f74ec167c8e4fc38522185323d77f467af0e9a451140d",
+                "03522098e7bc847c0b0dd0c79c4ec8bf346562b555fa9bb93769b7da497cdaf1",
+                "d204600cab7b9e88c754570f0c288b4111d86929f713833de4a95c9cc2b3a737",
+                "39f5c81e1c9f36a51758e8e47c3924eebf85762392357c2c6e334ee14586c183",
+                "9831a49c17ca7773922dcb3c9db1966a9220b4dbbf00ee2196f96bd5be871b00",
+                "9c10d4434a6769627d3b8107f476c5377dbe41ba5ee3a7b4f61a3b08ff66f4bb",
+                "84c2d6b93d68c1e2b868bf41686bd268480acbbfcea947ae5101d5f3b9aef6bc",
+                "d4e3c1d7941c224887dab5073373931ddf42f3bbb1e72a31f9baaea97bebc42e",
+                "08be5be9441723124c7f77d8f16154d5a99cb0df8a17ba5c342881dc4ad330d4",
+                "81cb723203bc6dc5185da6ca9d0bb32f2b0bfbe1b10cd4120972306ad8797f4c",
+                "5877c03856d2f8ba5860a3d9d2e40ed9d4c1e2b6a76925512bd624e547a9cdfe",
+                "7268365fd394ed3bce0a76efa69bd3ba41af7697f6206ccf1fb6f8c9cc6f7ddc",
+                "95b87e7e395c8b17a0234e47bfb482a1cff555c8a96d7aea053c9630e0a02723",
+                "f67211989cd5e812a0ce762c90f47d8c5e3915478b99a7216ca4abb24bbcd7db",
+                "cfb1ff9ec950c7c259eeda6726526514f7f2c2a5143b93928655af42f08e0b6c",
+                "d2ecb77c7cb3ae5ca313d0e654a6a35bf3ef2bb1d4067dc6008bf414702b3773"
+              ]
+            }
+          ],
+          "economics": {
+            "actual_fills": 26,
+            "fees": 0.7379815590371323,
+            "first_ns": 1577836800000000000,
+            "funding": 0.05663885615509333,
+            "initial_capital": 20000.0,
+            "last_ns": 1656547200000000000,
+            "liquidated": false,
+            "liquidation_bar": -1,
+            "retained_account_rows": 912,
+            "terminal_equity": 20002.528796700386
+          },
+          "june_fill_count": 18
+        }
+      }
+    }
+  },
+  "checks": {
+    "synchronize-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/synchronize-v1.log",
+      "sha256": "e27a27b53fccf3143ca058e45e06f22a5799a54fa75699fb998a1b15af759daf",
+      "wall_seconds": 8.34,
+      "max_rss_kib": 35684
+    },
+    "native-register-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/native-register-v1.log",
+      "sha256": "a8e360d11575214233a0786d4b4adef90aeb7682ca5a46b60aca4b833597dd70",
+      "wall_seconds": 4.01,
+      "max_rss_kib": 187968
+    },
+    "source-regressions-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/source-regressions-v1.log",
+      "sha256": "8ef4a813c5710767ae1cea51f9bc869c244b33467c9446d470fb8f65dc3c1836",
+      "wall_seconds": 90.39,
+      "max_rss_kib": 363600
+    },
+    "exact-accessors-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/exact-accessors-v1.log",
+      "sha256": "87fa308a8e8a545bee7b17b5ec1b3f24b644fe26b84331cb28d8deebc032df8c",
+      "wall_seconds": 0.26,
+      "max_rss_kib": 40304
+    },
+    "package-build-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/package-build-v1.log",
+      "sha256": "a35bf81f09311fd4fe859c531c1aae3ef84909e8f38fcec995d7f2014f3689c4",
+      "wall_seconds": 7.07,
+      "max_rss_kib": 35104
+    },
+    "consume-wheel-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/consume-wheel-v1.log",
+      "sha256": "c8501e20a51b5439f9e65dbb07cf0f9345ee98593825f0d517e013af463b4182",
+      "wall_seconds": 7.17,
+      "max_rss_kib": 176884
+    },
+    "native-installed-wheel-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/native-installed-wheel-v1.log",
+      "sha256": "94fe0dca633202d58ea0536ed479b2bfe4f99649ce569d44a268326f209c6421",
+      "wall_seconds": 3.61,
+      "max_rss_kib": 186320
+    },
+    "consume-sdist-wheel-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/consume-sdist-wheel-v1.log",
+      "sha256": "3a5dc5b2154a8b59fae4dbf2474ebe3bf6a2938acd14bbd5a19c27a656fce4cb",
+      "wall_seconds": 6.84,
+      "max_rss_kib": 178132
+    },
+    "native-installed-sdist-wheel-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/native-installed-sdist-wheel-v1.log",
+      "sha256": "9f49b469dd86229cb168c798e27b96dde576ea057bdf04cfedca645c9da228c1",
+      "wall_seconds": 2.95,
+      "max_rss_kib": 183368
+    },
+    "retain-candidate-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/retain-candidate-v1.log",
+      "sha256": "49ed69636e9cbe329e00a5f67c3194eb3b2ae85b03a7fb6684fe6f46ceb7538f",
+      "wall_seconds": 0.59,
+      "max_rss_kib": 16544
+    },
+    "native-execute-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/native-execute-v1.log",
+      "sha256": "cb697d484f74e4c639fbf58bb9472df5e53723e85b9a2ec0c6df9686f49c8806",
+      "wall_seconds": 53.15,
+      "max_rss_kib": 297800
+    },
+    "native-cold-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/native-cold-v1.log",
+      "sha256": "ca4bedfaa9b09fe292a10649a52f51f403e640c6df61a15101c42892b4464bc7",
+      "wall_seconds": 3.79,
+      "max_rss_kib": 177668
+    },
+    "profile-parity-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/profile-parity-v1.log",
+      "sha256": "1b1d54ced34137af0b03b92429f3e3d34fcc938f70dab3ab16acfb03cb4fa9b3",
+      "wall_seconds": 0.79,
+      "max_rss_kib": 75476
+    },
+    "application-register-v1": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/application-register-v1.log",
+      "sha256": "3e9277d79102900e8c43e4f322cb24df2c446aeb999855693820bf46d79526dd",
+      "wall_seconds": 3.8,
+      "max_rss_kib": 185688
+    },
+    "application-execute-v1": {
+      "code": 1,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/application-execute-v1.log",
+      "sha256": "b9a99cf3edc979d8555be1bea9afa87b19a04558fa28a6232ea6dfd006148c22",
+      "wall_seconds": 18.35,
+      "max_rss_kib": 294080
+    },
+    "application-cold-v2": {
+      "code": 0,
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/logs/application-cold-v2.log",
+      "sha256": "40210d566f01ecfe961e99aeb8cb846f7f5628ce2db032cb2531be47bc56c36f",
+      "wall_seconds": 3.97,
+      "max_rss_kib": 179648
+    }
+  },
+  "next_phase": "APPROVED",
+  "scientific_verdict": "OPEN",
+  "gaps": {
+    "RI-05": {
+      "owner": "Q121 execution and RI-05",
+      "status": "ORIGINAL_NATIVE_COMPLETED_ACCOUNT_JOIN_REQUIRED",
+      "required": [
+        "account/revision identity, clock, currency and regime grant",
+        "eligible opportunity roster",
+        "attempt/fill lifecycle",
+        "realized exposure intervals",
+        "fee/carry/settlement recognition postings"
+      ]
+    },
+    "RI-06": {
+      "owner": "Q121 capture and RI-06",
+      "status": "PRODUCER_CROSSWALK_REQUIRED",
+      "required": [
+        "native uint64 capture row to effective-parameters SHA256",
+        "trial/branch, objective, result and clock identity",
+        "candidate paths and matched regime partitions for the full panel"
+      ]
+    },
+    "Q121": {
+      "owner": "Q121 integration",
+      "status": "INHERITED_CUSTODY_AND_FUTURE_ADOPTION_OPEN"
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T10:40:48.842698+00:00",
+    "before": {
+      "bytes": 6694367232,
+      "inodes": 5583035
+    },
+    "after": {
+      "bytes": 6990131200,
+      "inodes": 5597922
+    },
+    "observed_free_bytes": 295763968,
+    "allocated_scratch_bytes": 295759872,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 431,
+    "reviewed_process_entries": 174,
+    "retained_bytes": 12218271,
+    "exact_receipt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/custody.json",
+    "sha256": "78ca0a4e69a226bbebd9aa62742e22b84a0fd01a2006bc6dbe700678ae4198f5"
+  },
+  "protected_original_receipts": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/attempt-001/artifacts/core/quantbt_engine-1.2.1.tar.gz": "c32d0abad91f37cb10ed1b4315bb4ff1c75df5842ac7e9f6210c2411a91271e8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/attempt-001/artifacts/from-sdist/quantbt_engine-1.2.1-py3-none-any.whl": "6f27fef61252e9bb0e182bfb7c84583aafcdbbb149fb4d611910c9225cc36982",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/attempt-001/artifacts/core/quantbt_engine-1.2.1-py3-none-any.whl": "6f27fef61252e9bb0e182bfb7c84583aafcdbbb149fb4d611910c9225cc36982",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/attempt-001/artifacts/core-v2/quantbt_engine-1.2.1.tar.gz": "720c67e345027987b2a8a94cb752bc91435b3af9152d5d5cfbaeeab1671226f3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/attempt-001/artifacts/from-sdist-v2/quantbt_engine-1.2.1-py3-none-any.whl": "f70b9b70cd878110ef8c9bb5744b5cbb743c1b08151911640419c350807d4579",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/attempt-001/artifacts/core-v2/quantbt_engine-1.2.1-py3-none-any.whl": "f70b9b70cd878110ef8c9bb5744b5cbb743c1b08151911640419c350807d4579",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/apf-package-05/attempt-001/retained-control/producer.json": "96b1a6a95559ee19164a25a470d4232235a35dfea14a1b4602e81c0a7eb63921",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/apf-package-05/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "ccd2b1dba0b95c6d2ff240aaaf7d5ea400f97efde6128e94fb0640f6d78f17ae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/apf-package-05/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz": "fbf0629c65817170d5e282d8944180d7543cf606219eb6ef2b4b885c32211ba4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/apf-package-05/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "ccd2b1dba0b95c6d2ff240aaaf7d5ea400f97efde6128e94fb0640f6d78f17ae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/synchronization.json": "05c5dbb5a0a5766b80096802224312c0198ebfe658eb63033cda015bde24afc8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-registration.json": "9e65bf57b7971f998c304b37073ed70deaea1838918329755da3fecdfd34a27f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/inventory.json": "145ce37094915c25ef8bf4295b1d4ab1e36060105b6e21ac93306adf934f4a4f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/candidate-parent-relative.pack": "338b0574ddf41805ab4ef9b70b3cb9feae25d6e16b72ef8c6f540c9330a1b486",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-registration.json": "12763295318beba97b55aee2b2bf4e74f2e3c074422d1b8851df9666cbb8e33e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/python-native-parity.json": "46bc2a5994db2bc5e3db1289c3a933ff6d2111c3012eb2c890fb6a9643527414",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native_pair_sdist-wheel.json": "8f5c91ac9836387c8ea3853b1002b8680eedc8eaf5740c6086599fd28f412577",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/accessors.json": "ad9ca75a0f9ff6881960906bcfb9dbcde3aa6059e494c90ca9caa505b5a30ee1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-audit.json": "50cca78fe594701e63f2c28dd02f03d60bacd7ae3226807da6b04dd85b7e10f6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/producer.json": "7150e643f51783fc05269dd812e0a148d56a3cf1e64648ef0e1e50d65c951a16",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native_pair_wheel.json": "0af951766032f52dbcfa9119a19ac4c4dae987bce85a831de79a79b361b34f31",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-audit.json": "a07d6353b686eca8a1d27da47990b008792a6a21aa460534957e01f5cd84051b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/candidate_pack.json": "235c01e3a09f375e91cf50b2dfad7869eec124d24d9484e999d40721e1831995",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/qualified.json": "39ff8fc18540a98ad5cdf59ac942da08ded3fce79b89a50d8ae631ac74e805b0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/run.json": "cf8698accd8c59f5d88b3daf89db8b27812f381ee1a8a252e0211dcbb565c8a9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/qualified.json": "4c52ff6c605dfe87057011ae4430d6438716cce5ab891e6f9647ba045c38e4d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/5.json": "939a78c789766611ebde1c86ca9c39d2d08ce4032251cdcdeed211ff13aabb8c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/10.json": "cfa4d2e626c5cf3674f18fcc4c9bd6bd3341ac58d570cf8454a24a2e33b61706",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/3.json": "2fb824b8b14d5e552ceed1ac0627061b94b3ce593548068a45a35fd38272bc4e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/12.json": "c05208cb0fa69984108d12d1e5324e26db00ff068246f24bfbaecd7d14e25a97",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/1.json": "9df0089a2837434bba1233239023f3c266ec397befa80bd5926fde7ff0b49bea",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/0.json": "f0ff4b0243eba336be3f1f9a38df203d4f1f2e256845c98b3c0e76bf3a678115",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/9.json": "427e7aaa3876395b86264236c879db649e18306b9b6fd8fc99b05bb4afcda7b6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/15.json": "81e066a6d396350db2226a19e3b46c99340c64348c0fd6ad0ccc5cd61d705f34",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/13.json": "8b3276c9d659a086b9895dc809abba856baf3f41acc1d192973b3619c23d3895",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/2.json": "2041486f97683b693814307a351a90ba5165371c6195e666133cda0c0ca9896c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/11.json": "6db38eee735d0e6fe99d5186d23ff9c133d1c0246dd451c3f01df59906118756",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/14.json": "c9cd4f2729bdc292a7178430ebeb8c7dbdd719d382eb533be26ad9d902d31da0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/7.json": "aee36eed4e885d9bcd3a367641ca9a57e231c1bef4f833996292b603c017cc7d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/6.json": "f5ea14ab92f3418f7478f01624e16eebcc06cc2d625c2085ebecc19a4375a3f0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/4.json": "0fb8b4bd8e8399ad697908ab28a21c718872cad36f9734da8b956b9cd9331b22",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-training/8.json": "fd3dcb59040f0e785f8d53c325f09ab7a06d2047acb37ea1db928a091c7ba507",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/candidate_table.json": "b43a3cbe0d41f056371026a782cbf70291503ed843415e5484eb9ded7f07d07d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/origin-dispositions.json": "7fdac2d6669617cbc942d62b1456cf4ae10d588b3af6f9ca4fee49c08dd7aa41",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/original-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/failure.json": "7d7667969e10fc4172aff0da7bf0e9c8f94a7e4f1d1e1e36b951f172d0bdd29f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/raw-financial-fills.json": "685f74a1e01c0b06426c3094dc7c87a534c554e7af628518bbf8499522530c77",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/raw-financial-account.npz": "ca93809f99bc7ff69558e6084d63132e8d820230490088f8b4769e5d35680c47",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/trial_table.json": "f7b100fff8870f8a27182c519bdc8b044a5b40353dcaeb2ca9a02c3515ea87b7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/raw-financial-metadata.json": "53cafe935ff1d335155f651e81dfcc0be06e33dfe986fa0182be7da0c1ad287c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/fold_table.json": "275e3c93a7e1e962d647e082e90f5941967a2b12c70e7ec4c6938106e0ed1226",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/raw-financial-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/original-fills.json": "685f74a1e01c0b06426c3094dc7c87a534c554e7af628518bbf8499522530c77",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/account-summary.json": "34240c6a206e42c1c1ecce359fa9e579c7cd91a815bc6b1c99f81ef1fd54a81c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/original-continuous-account.npz": "57f265d4e614bf981db03ecf7bb8e5fdaab69358be07b2c94ab8ca6ffe79ae68",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/fold_selection_table.json": "3a3743a107e6941e00041704ec389b031f17907193f894c40356ff862be2304e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/candidate_table.json": "b43a3cbe0d41f056371026a782cbf70291503ed843415e5484eb9ded7f07d07d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/origin-dispositions.json": "a33558284536d3c177ac5c33dd3c5750d3f92859949b50e7d2e53d71f2bef20e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/original-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/failure.json": "7d7667969e10fc4172aff0da7bf0e9c8f94a7e4f1d1e1e36b951f172d0bdd29f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/raw-financial-fills.json": "8d2ed6ba909250787c50d963a7677f05369279ac76dbb1de6001bda15c05afe2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/raw-financial-account.npz": "078a25b4be4ed8c19bee29ec08ca05e6532e3ed01179ed5a00affe830445c3cc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/trial_table.json": "f7b100fff8870f8a27182c519bdc8b044a5b40353dcaeb2ca9a02c3515ea87b7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/raw-financial-metadata.json": "53cafe935ff1d335155f651e81dfcc0be06e33dfe986fa0182be7da0c1ad287c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/fold_table.json": "275e3c93a7e1e962d647e082e90f5941967a2b12c70e7ec4c6938106e0ed1226",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/raw-financial-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/original-fills.json": "8d2ed6ba909250787c50d963a7677f05369279ac76dbb1de6001bda15c05afe2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/account-summary.json": "d88649bbd5461a9dec7bdfc01c226277a5a60c0d23e529c484038ee0b3fb4031",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/original-continuous-account.npz": "8136f4fec3f0d2e0d17b0e1c8a931a2623b3d4dfbc934089abb8bb07ba8071c8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/fold_selection_table.json": "388e2f71e98d5bdbe03cb2c7c7a101cbe1c46b85723cd5b0a628d666eba645c9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/candidate_table.json": "b43a3cbe0d41f056371026a782cbf70291503ed843415e5484eb9ded7f07d07d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/origin-dispositions.json": "4d2a7ddd084be1fb883b6f5791f2dd9bd4ff87efe531c6a87a9789185f2fe838",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/original-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/failure.json": "7d7667969e10fc4172aff0da7bf0e9c8f94a7e4f1d1e1e36b951f172d0bdd29f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/raw-financial-fills.json": "fa3cd42a26f0f0bacac62d90eff09e77dd4348185e99f5fbf84697aefd88eab5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/raw-financial-account.npz": "17fd3e323f063f7731534bc3fd713af36c21b0f666f779eee4b434bc181fc9f6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/trial_table.json": "f7b100fff8870f8a27182c519bdc8b044a5b40353dcaeb2ca9a02c3515ea87b7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/raw-financial-metadata.json": "53cafe935ff1d335155f651e81dfcc0be06e33dfe986fa0182be7da0c1ad287c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/fold_table.json": "275e3c93a7e1e962d647e082e90f5941967a2b12c70e7ec4c6938106e0ed1226",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/raw-financial-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/original-fills.json": "fa3cd42a26f0f0bacac62d90eff09e77dd4348185e99f5fbf84697aefd88eab5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/account-summary.json": "985ede09f4fdcd47d296fa96b43d4bb1fc92fdbe99fd9345ee5079a087c6efe8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/original-continuous-account.npz": "f8e3c695770a0930bc665a468fe4a727b4e5eb2523fda59de3735cb59a8b78a0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/fold_selection_table.json": "c456e25acec1ba9a5823d64d2f8625afc5d50b987bd331ea6474febd9795412e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/candidate_table.json": "b43a3cbe0d41f056371026a782cbf70291503ed843415e5484eb9ded7f07d07d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/origin-dispositions.json": "422bea12bedcb2a2b655e292d1ed1e617a93e49715ad2f92469df69dfd8d3c69",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/original-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/failure.json": "7d7667969e10fc4172aff0da7bf0e9c8f94a7e4f1d1e1e36b951f172d0bdd29f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/raw-financial-fills.json": "71dddcb94dc545260235e08a44578adac0d419360a1a06fa211a998adfaa1ee4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/raw-financial-account.npz": "b4a4f398bfb7d2216eaf1c78f45fc1120af8f95499e2a691d8152cdad9d6512e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/trial_table.json": "f7b100fff8870f8a27182c519bdc8b044a5b40353dcaeb2ca9a02c3515ea87b7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/raw-financial-metadata.json": "53cafe935ff1d335155f651e81dfcc0be06e33dfe986fa0182be7da0c1ad287c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/fold_table.json": "275e3c93a7e1e962d647e082e90f5941967a2b12c70e7ec4c6938106e0ed1226",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/raw-financial-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/original-fills.json": "71dddcb94dc545260235e08a44578adac0d419360a1a06fa211a998adfaa1ee4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/account-summary.json": "8c9393631b5b0d7ac7305f9c5f4b8f2a14398cbb20b670455dbe9f6750a85bba",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/original-continuous-account.npz": "96810f58ec24f91cca3124f3c2d0d37b68070388670d3a8de46d963ba223e6bf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/fold_selection_table.json": "19eed7d94867f5be8a8f561034f8a6f591a122311bc3f2a0d2a79482e6240ebc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/qms/revision-1.json": "924a45bf7329c24fbd1cc11d1bd7b614c3fc21d796465b531491933b30b1138e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/qms/folds.json": "5b7995c36599dae03c1dd0b779b31f76de8e16431ec8d7a7dd58fc63dc784449",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/qms/revision-0.json": "ae3f5688db80213d2c4fa53631cb017c23478de9f6cc976062379df7cc5200b4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/qms/decision-1.json": "ce3159285838579ebde68a3eca2b18f352ba442448c5d7ee0a6fa66ef401ccb0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C0/qms/decision-0.json": "204400cc92faf427be1f7e2f138f1f8ca8f006420f98069970e3296532dc5693",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/qms/revision-1.json": "bc2d6940a90f74a399d58ff66258c88aa9a956e288215e7ff64e882eb4bacf65",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/qms/folds.json": "3a68a262c80a4c5376617c52a26b189a5d1176c2b6dd29e3486f16c5c79a8e2a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/qms/revision-0.json": "28a84e8fa1b38579b424ca0cf31b2cd3a99d3416d076f3ab3559d35eda3ea629",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/qms/decision-1.json": "0c3d793906253b0f7f0371c6cc5d1e513eebd1b32145700044761fcc5687b3ef",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C1/qms/decision-0.json": "70c94f545cc2eb9ee1834f774933f7aac106a01b88284a017ac8069ed5d07f39",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/qms/revision-1.json": "1574cc45fcb5392864da0c1f3fdc1602c0a045d56eebde9f8230677f94586800",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/qms/folds.json": "e5a9f885c0c4faf26f757ceead8cd476c1573472a909c3a45c0492ac98d4976f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/qms/revision-0.json": "a9965c467a94b26762885cd66fe824a926e57bc81751de70eac1b00d78b34452",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/qms/decision-1.json": "8cb678e11ff75b36ed9383a6563bbb4fda929b17489d9f388b03f6b476b85b88",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/future-C1/qms/decision-0.json": "af02be334fe0785ced6670141c57322d6099c68d9b67d636a6e302f47963ad7d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/qms/revision-1.json": "7b99700f9abeedffdd0fe7c40d56d69eb02ec2f26dfe952aa1fb1699b80c865c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/qms/folds.json": "f185b65ae7e11a4f5fae8702d4d4927380ce3bb78514baf5cf2bd1631a021bb4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/qms/revision-0.json": "c11f9381a9220b4b58ad1d22181a79e5e0cb6aaf31d79441c615767946042fdc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/qms/decision-1.json": "ea626a5e955f172efbf748ed2adcffd3564da19fc9e93a8456ae6cce5bf26443",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/application-originals/original-C0/qms/decision-0.json": "9b2838dfaaf3f2120d0fabdf78ed152344743ba94d35295533a50b597a4609aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/request/mechanism.json": "8d3d186154cc02eb0aecd635726e355a91a468ebbb13d20f9269bbb06162bdac",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/request/COMMITTED": "b796dd00fa290a6e9498f87271d1a8bb16e8f3e94e885eaa93329393653123d5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/request/request.json": "72658ee1dfa6a5773f586debb4ed28cafc15394fc1d506ffb2f88f6546cdebe4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/request/forward.json": "3b94107855b12f54d0b9dff9a8d8733a2aaee791b178515e0475d891613da5b0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/request/parameter_panel.json": "a76ae2673a820b5892c91ddd2e8f73bbd77f520cd3bdf3f9c6faf12d98013e23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/dossier/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/dossier/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/dossier/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/dossier/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/panel-inputs/ledger.json": "aba30588dd8713c19ee9d971f748881de6f78b9d5f10649a84b7559f0d73df3d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/panel-inputs/paths.json": "8de1918787842a9b8c928843f89f705ab35d89fbc02d7e5d738bef3d32d57b33",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/panel-inputs/bank.json": "659fd33393af3fcc16cdb09fe13ad05c0313b4ff91c6a50da6bc97ddd23ef5ee",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/panel-inputs/partition.json": "01437d41b0073aca52513072139341ce91d4b5f4c0cc4901b60fb9e8b0fb19bc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/mechanism-inputs/mechanisms.json": "c013d5398aa9866a32db06e18ad58a7db5d033a544c96e5bfd7380a89beffd84",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/roster.json": "3537637b918d4378458d6b28d3df15f2013f64a375b5cb959d81096378451996",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/cli/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/cli/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/cli/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/cli/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/mechanism-inputs/archive/economic_path.json": "88e39fd258cb9c19d456f287fb912cd7929d124549bd1dff824aba8045ace4fe",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/mechanism-inputs/archive/manifest.json": "c06b7a1514af3725af36f841b72c3c0680823097418e67d753377cb34e58caa4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/mechanism-inputs/archive/COMMITTED": "7f787bf69f202c2a8d6fd70f4f24bc1d915fe36a8b8b2793cab1cebb160d3ac3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/failed/failed-evidence.json": "4cf6e6ff6047b7640d588151eea6c2ae5606cf01733af4670e7fc78a7c238a08",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/failed/original-revision.json": "56b8facdf5f857161ac7d1bf3e6b3a436249db33228940803548dde4573e3695",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/failed/original-decision.json": "e25a5e2151c0ace3a9996422dc9c804b00b01dd4e10fd987be5a263954c6dd3e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/failed/failed-registration.json": "82f89855fbaadd531da7af7760c27850f7fc5fb57be2ee6e9be09472676ba5bd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/same/same-evidence.json": "a3a284c53c39dd4aded303ec0b982260633da860eb0160e42e765bb14621da6e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/same/same-registration.json": "efd0c3933d91cab466deea371dd647d3bb643fec000c58e212504c8404758a84",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/same/original-revision.json": "f52d51b14e74b4282231227d92b112c09425a25e6d3347d9b5def0140f58b371",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/same/original-decision.json": "f0b7593c5d9cb7288268134787bff44e67747055d6acd955fc02db744da80e44",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/late/late-evidence.json": "ac2ed5c026540524ae2939e6bc0cfe6ea2c3c35e55aa9d0fe6fdc5a27416953a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/late/late-registration.json": "f4534970a4225623caf4b7623ecd8eff66bc93daa6387da40b81a9508bedaa4d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/late/original-revision.json": "1b4ac96e0ebce04d5a9a86b90862c4095098d67aa64898c2aff89906c24ba932",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/late/original-decision.json": "a6d2168a51019548b5327aca8b8ec6d54b0d171b0927e5070bc039982e9e61bb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/embargoed/embargoed-registration.json": "860ce43787f74aa9497da1e3b7bfd47278dd5b931bc096b88bbca0c044702215",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/embargoed/embargoed-evidence.json": "0f3fe4e866d14a423e3c96d8975b650d7ac638ca4886fea377caeb0b812a5614",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/embargoed/original-revision.json": "edde289d50e99bc360f753c9c16c262e51a118d5552f9aa44249fa35042b7ca5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/embargoed/original-decision.json": "00e689f1f5db720c6552f871d186c39fb7627e71a0548dcf18fe250990e9fe2a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/null/null-evidence.json": "a8ec71fd7cf3f19674b9d7cad8a7623aa046d0402ff8d92021c144d008ee29cf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/null/null-registration.json": "9aa41e972ace95d391dc09ebf5e7cecb4ca5f9612ef539edbc64c9007d9d4f3b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/null/original-revision.json": "af628e1e671fabca4f88f24ed920dcf64ab49ea1598da4321ad44284b29835fc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/null/original-decision.json": "b31240e90e72d28e947019968cb21edc7606fce802e68716d49d6a38e2220d82",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/purged/purged-evidence.json": "d29dfcc6b4512c7ce5b39eff9fedfbb3ac8e33b1eab539fe34a2cb9b4c0322b6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/purged/original-revision.json": "66b9f04dc2ef3cda62ffc346bf3c227942084c4c314b8e8dd843da8b7c40cbf5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/purged/original-decision.json": "9de6612f93f5b96b290f9405d366f4b34def4ceba4da79bc51b5d2b22defa0d4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/purged/purged-registration.json": "bf5d10aef312f458ae2ada3036c9841d041caf96558ff8bf2ef502d5bf25a2d2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/overlap/overlap-registration.json": "138e5beba6fda8084f971f588db7e2af2acd35c67cefc9f8d2afbb0f1574e47e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/overlap/overlap-evidence.json": "aee65bbbb884e343fe531ccadf011220d49b24d9231e6d1cd241fa9cb6c1b6f6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/overlap/original-revision.json": "7b48b2405fe18dc59608775fe37a8205d109523813cf5b0074526045cb62c2fd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/overlap/original-decision.json": "ab38b6d8153d7329e3fc6f064c812dc0fec6d1019dd418005f8098057b5d73b0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/missing_operand/original-revision.json": "7fec9d958791b42bdf5960f6ba12c98f1a8f08daded093daaa357f7447fa2f40",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/missing_operand/missing_operand-registration.json": "ea18c6d647b7a4dbbbb3d5e8cde3cdd698367d26e7ef6b22cccdd3ea87266516",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/missing_operand/original-decision.json": "4e114e69e975fac873df4c37daa9fe84b72fa21b13415a39beb02c1961a894a7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/missing_operand/missing_operand-evidence.json": "27029c7b0d1d9e69a99a12bf8d053136cc78054ed8c1f558b7661d5657a35a53",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/future/future-registration.json": "5f6773a3ec21a4fc4c9caa2ff181b3d0d91893118f55261f8de54c8d52280b35",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/future/future-evidence.json": "ca11397e781c9c68bbce727021d64e03dec1bf7bc6e8cba67914a70d6b6d2b9a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/future/original-revision.json": "682905d91bffd2a42d9552f4223ef98015554b430826b347e74ab98d556ce63f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/future/original-decision.json": "476be214a6aa665812f71f1f9b33758671b9b5f5ebdb04202edf994fe777c1d8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/overlap-alias/overlap-alias-evidence.json": "d30b1d06ec4ba0bbb7f437ec6dbb1c2f0bacd5f4ba780f481dbc791baa208179",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/overlap-alias/original-revision.json": "7b48b2405fe18dc59608775fe37a8205d109523813cf5b0074526045cb62c2fd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/overlap-alias/overlap-alias-registration.json": "3eb5a5382d1db6fb7f77ca7b153e5ecd8bec666c2c231bfdef156da81d88c2a9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/overlap-alias/original-decision.json": "ab38b6d8153d7329e3fc6f064c812dc0fec6d1019dd418005f8098057b5d73b0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/positive/positive-registration.json": "a7cc08893222f306b11bbf290437433c2cc241deed4f4e4b9ba54ab1c9fb4dae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/positive/positive-evidence.json": "d7d5a73449c72ff9fb332a72409a7769ff87c046975580d693bd371ba7e57773",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/positive/original-revision.json": "f253f15a3f1b85c92281e7e2344a5e24c86147f7c267439ff8f17b6a0921bb76",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/sdist-wheel/forward-inputs/positive/original-decision.json": "fc6195ae4bd3825dc9e55677e137ec37c225553caaa0cb5a92a50b849bcfe855",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/native-route.json": "2105ab2be0cb263f755d2acc1b12fdd2b298794386c8595894a32bf6ef8ac7fd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/candidate_table.json": "af6eebae591b51011d07169cc561cb66deab266bef74dd0757acf32292d837da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/origin-dispositions.json": "0aa363f4295f33ae99673c4479a31372a07dc8c2e93660b3567ffcb5f33691ad",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/original-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/raw-financial-fills.json": "41ba3f1a5d3e06dcd85373775cbdeca20294fcad2c42208504baa259e3a65995",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/raw-financial-account.npz": "7af85b9025417769e59609dc05bb0007fa331a531740cf94c5ad9371cdfca0d3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/trial_table.json": "72c45a88eb4cb5f68d41b09bc1d286026abb8007078cf1cf8f1f3d32ede03459",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/raw-financial-metadata.json": "53cafe935ff1d335155f651e81dfcc0be06e33dfe986fa0182be7da0c1ad287c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/fold_table.json": "deac8735275d9b1f369f5dc2e6e4d263ef1929ee91de6b026cd2e550471656fa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/raw-financial-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/readback.json": "520a6407893536809958ce9c5504197f9daf43e341b3368747e65b7450ea189e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/original-fills.json": "41ba3f1a5d3e06dcd85373775cbdeca20294fcad2c42208504baa259e3a65995",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/account-summary.json": "401ae4a7530ea46270b6c691c39b81a3f91b4384d02b9c44f1caaa87927774b5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/original-continuous-account.npz": "d1c41175ae79d54399be2a684b2a000df746f3c1428c79174cce00db07f955be",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/fold_selection_table.json": "e5375456a23875da550953b8c490b2cd74ae0ca81772d56020b78a5e9fb99321",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/native-route.json": "2105ab2be0cb263f755d2acc1b12fdd2b298794386c8595894a32bf6ef8ac7fd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/candidate_table.json": "af6eebae591b51011d07169cc561cb66deab266bef74dd0757acf32292d837da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/origin-dispositions.json": "efc6964fe41e2e55dd438509a0e264ad789e890d309e66ab1f100674408ece11",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/original-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/raw-financial-fills.json": "41ba3f1a5d3e06dcd85373775cbdeca20294fcad2c42208504baa259e3a65995",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/raw-financial-account.npz": "7af85b9025417769e59609dc05bb0007fa331a531740cf94c5ad9371cdfca0d3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/trial_table.json": "72c45a88eb4cb5f68d41b09bc1d286026abb8007078cf1cf8f1f3d32ede03459",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/raw-financial-metadata.json": "53cafe935ff1d335155f651e81dfcc0be06e33dfe986fa0182be7da0c1ad287c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/fold_table.json": "deac8735275d9b1f369f5dc2e6e4d263ef1929ee91de6b026cd2e550471656fa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/raw-financial-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/readback.json": "f0ee99e57e097b38de125a4b8522000055f654909a0ff3018380257e2efd4fb5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/original-fills.json": "41ba3f1a5d3e06dcd85373775cbdeca20294fcad2c42208504baa259e3a65995",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/account-summary.json": "401ae4a7530ea46270b6c691c39b81a3f91b4384d02b9c44f1caaa87927774b5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/original-continuous-account.npz": "d1c41175ae79d54399be2a684b2a000df746f3c1428c79174cce00db07f955be",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/fold_selection_table.json": "e2d75166a7f8b2fe9936eb453ff57c65ad306bc1169b208fde1c2bfaf4c81a1c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/raw-financial-fills.json": "ae53fac0761a1929000ec8427526482ab5361117a2cd83b43d8d8ffa220476da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/raw-financial-account.npz": "efc424efe459f9944c0b497d2888f92abdb4625d20ff05df231d196893883b99",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/raw-financial-metadata.json": "53cafe935ff1d335155f651e81dfcc0be06e33dfe986fa0182be7da0c1ad287c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/raw-financial-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/qms/revision-2.json": "dbc72a4a15abaa1c80f1e0e20d5ebae65c44be6f4f0d6bac26af0708df0e41b6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/qms/revision-3.json": "c5226b7f0fb9813e090cb2c16d7cc4d201d811b41151425a34dbf68bdb734088",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/qms/decision-4.json": "bd1c7be93076f4033c86432db4cbb3703d7fa00a0a80c6b950c99771fff59852",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/qms/revision-1.json": "b1edca56ef8c875cbb56538a142411357477537c9e9b5dfb17eab2a8c78bf646",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/qms/folds.json": "8b6859d3bb4a3a82658a96b1e1ec5e12736736e19581e4bba3a64271cfd3ead5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/qms/revision-0.json": "1f8917c2d1cca05dc5982fbf97930dc5e1d569da9fd7d352aa57aec89896add2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/qms/decision-1.json": "90227c0463eaa859e9bd22fea47c46e29041b58d45399677c4065e95f3ee8be1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/qms/decision-3.json": "1a74fe85e74218130c9afd209d956c67f083ac359b4c8c19673d8567d3b3417a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/qms/revision-4.json": "f628e3b955fb061dc19b14be826640b6ecae4a359b7e410fceedf770065f134c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/qms/decision-2.json": "60049803a47d734b45c307da1e4daf4f30fda92e3e4f5a5265130a76b90ce45b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C1/qms/decision-0.json": "33cd35a0e5d3b463cde9ba2a4fdb2f377cfad053b1eea88a3aea72403cf02299",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/qms/revision-2.json": "25c2fadb38e56a4c603ba5feee8d0510e4ab2fe59eb259c83fdb98eb925b9e97",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/qms/revision-3.json": "c10b6066d27a5c9f1778772df76d276be9c9d69c93bc7d869fe70ed700bdddac",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/qms/decision-4.json": "efc627772727a3d8f1b51c78f4d2bfe557e1228f0f97413f5b9ad2a8bcb68d71",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/qms/revision-1.json": "df154a6995adb986094d5373b5d5b05b99cdb38fa0daa76e8c39080f24b340b6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/qms/folds.json": "075bf3231de53fa327f9d6770de33cfd160814e3db6c54291a967c31da6eb7ce",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/qms/revision-0.json": "044dcda581e78ae92d88404cbc8fe697552c52c6566fce91d650f6a2dc0a660b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/qms/decision-1.json": "4bc9b8ca5db74ca0589f12c522d05ac34d446273c5af841841c5b7de7006c180",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/qms/decision-3.json": "44152e5b1afcebc5a60915ff64ebba30183710ed1fb1206bfe90cb01d98eacfd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/qms/revision-4.json": "593294ea335675e7d6f997146ddd5199d61416488eaf22b54c5d957765d24c7a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/qms/decision-2.json": "1d74ae74fbae191cfd29ad6bb1114ef721cb686ad9fbbec85ed1e9aceb7e19ec",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/C0/qms/decision-0.json": "34136a1a1cdbe86dd617b4341ff96d1c193e9fa4eae70c236a1081a580d6f4da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-24.json": "b4bceba2018d82444cd304541df9cd818f915088f19c86a6f8f2cab1042491dd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-8.json": "d647f1c23b7e1f7a1fd8ec74c7bbf96a7a1539f1e1ed4fe6f719867fab8af743",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-5.json": "5b4f4c7d8ab4ffb702f81e9373c0dff308ad2a0d400fce70ef15b4a7bf1113e7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-12.json": "d19019e699c62c8fa719a048faee40e63417dff1d0bcfce7ebd4e2cfb34d02b2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-22.json": "95a5c4ea87973f7322b99dc9867e79d400bde5068f3bcaa40ea0f5273f401dd5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-18.json": "f1365a8e47fddddf70d071ed38ba8c1de6023030ad41221cfd0fda9e96dab38a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-2.json": "580c820bdbec66b670a55b182320e37b557bec272b6241aa601a473528dbcc52",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-15.json": "dbb3c1ab84c7cc8f98cd17a6c244cf264072302a07b237a6cfbb92e01181368b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-3.json": "e59aee2c0264a78f5a3efb930a3351e6d5d69834e1fe746bf91413530da194f8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-12.json": "4b144ea42537464319d10578b87e199e1a970e862e1369dfbb203de9431b0ef0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-4.json": "1614d5741b905a4009c96b97a30eaeb025e132f0bea99bd723a315083adcfd8d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-1.json": "fafe7256db16b6fd61dff0a76499eb34b4dce3e1029c6e8417bbe590aac4e58b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-18.json": "a19bb33a21e05feb39a0e3cf690b861b5bc94f2d3a4c456305ba6a4c8de5bd07",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-21.json": "5c1c35257c20575a1e645ed1484379f9987df003ad0b58785c9b3b5697971e1b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-5.json": "3583d5b6774bf687fa190ce2e368cd23f61ccc89eca068ddb4df8f63c5409b64",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-19.json": "8e6f1f32fe63ccce1ad2d94b5623fd4e8b637624a61bd1f64dfa0b31d9febb5e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-13.json": "c81afa24599af08506e7e64a3812a8febe91e07c904d85694b0a248942f159da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-11.json": "568b47b8b191192289b4a0ee6555ccb96785d33895d73eb235a25a9d8c5b5705",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-8.json": "b0bb08fa5ec66fb3e08f77d0756dd85e240021bd429be88d9103f257c822a6cb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-9.json": "1e3b38bdb0b2a1c81981d1ad3ab67a3cd4c179f3099ed0416980c932d01d43a2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-10.json": "6d0e7451b80556a65b9f10860e7f211908b57001708491d45f98e8562ce5082e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-13.json": "8ac7e54def3b6889827674957ec3e765db80346b6ab825bc37df31184c71ca78",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-14.json": "3264eae19a9d1acceed8ec36fab26b82a44e35fa4cfb1357bc062913e583019c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/folds.json": "6e130c24966e2f79b7944811721d2b8bd9c8458c8bf3b9d607a52d0d082c2d9e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-23.json": "64906b10230b969cfb627f29fddcbad016d13856adb299e07072bfd13e4b9f25",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-23.json": "745d0fb2da37f54dc6d95b41857d65f4ab3cdd60e826c4782805fd7a218dab06",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-17.json": "2d8b929c10bbfcaac1ee046b5f6af8251e620d4673f8b5f85de166014ce31654",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-16.json": "06bce8114edb078805273784a88a3ab72b8c80fc964f4578d8e750c97fe1228a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-20.json": "c57cd36a21ef2081d740f9d263658fd3cb18a52d14a3129d17110743394969f4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-16.json": "4e17f63f56eb6bce526e566a3ce4cd7403cd995a652887d1552352d1c37db610",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-24.json": "ec7908d4ad4ca7f3d25643c38fad4cefbebd4da4275a734f2d54883b7c8b9927",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-7.json": "b622193422b1337721f3dd21231bfa264a70ca308f416c4d5c794ebd43fb84b0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-20.json": "0f710e3d16dd7dc4aec93e16eacad931ffb18dd9aa108e23a804bae3c7c52a4d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-9.json": "54d57955fb3373a81a7ba0eb09ade5b89a51172e822474b2cb20d9091adabda6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-10.json": "7893e6d7d293b57a13486090761914bebab56aa5faee13199153723b25ec116e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-0.json": "54f33a06aefeb8c48a65cf90bd79df3205238a870dfd6fa9b82f037c4b840d26",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-1.json": "aa8febcd568b6e5caffd1edabbf9174a4eb90134dd30bab9feb1f51e40a51a07",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-6.json": "58b1bb94ec4f709070448a7b1e471844f6a5cdfd27782b727f09dc12fd4d2645",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-3.json": "bc17d8816d3f61372726d1b3eefa1a6b18708c80287502d310143939ca8e5b80",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-6.json": "ed5ace7b096e4c8e3c7343a862ffd325c5208f47a17885da5b8e359484c65a66",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-4.json": "ca02b0b5c20906c0afe3a8d3297f160d32eb025b95811ddba4fdea39983bfc9d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-2.json": "490f489996895f3835626b2f043b6817014711cb86769c00b73106f086486231",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-0.json": "1a0e420fe0ad795a7263ca15735e6f7c6c04cc910d32625e2f318e8904ddf032",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-15.json": "d50666e7aebe8a8ee0aa848cd3f600ea146956e72bd95350935be8151b251dad",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-21.json": "215cd913c0d288177e637a94dd40fb19d00b1a7cb03abbae0ff6bd631f41c958",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-17.json": "44ed41efa62b0ba167ddb5e72fb36d22359ff4ec02b232795ec6cb8e73b01374",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-14.json": "9b30b54edd96d12dee343045f47b6de9c8663c778712e4c04ebf5a91ee3b7f8d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/revision-7.json": "45804b2438511def2aa2e15eab5d0678ed1635b5e0bd9f25ec4bedec15079a5f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-11.json": "68029cdbae319e5eed0d4a1e0089c0aef69dfbae6fb2ec5373751f1a9652109d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-22.json": "34186d1fe2b47d25f551a8b1f5f439ffdf7fc5a8005ccb9bab42e6b501d6adeb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/native-originals/calibration/qms/decision-19.json": "fc8e81e7da5a06cba8fa2fb5472ec6eff8bc3cbbd445eb6c74dd9e1c0602ccc5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/request/mechanism.json": "8d3d186154cc02eb0aecd635726e355a91a468ebbb13d20f9269bbb06162bdac",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/request/COMMITTED": "b796dd00fa290a6e9498f87271d1a8bb16e8f3e94e885eaa93329393653123d5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/request/request.json": "72658ee1dfa6a5773f586debb4ed28cafc15394fc1d506ffb2f88f6546cdebe4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/request/forward.json": "3b94107855b12f54d0b9dff9a8d8733a2aaee791b178515e0475d891613da5b0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/request/parameter_panel.json": "a76ae2673a820b5892c91ddd2e8f73bbd77f520cd3bdf3f9c6faf12d98013e23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/dossier/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/dossier/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/dossier/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/dossier/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/panel-inputs/ledger.json": "aba30588dd8713c19ee9d971f748881de6f78b9d5f10649a84b7559f0d73df3d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/panel-inputs/paths.json": "8de1918787842a9b8c928843f89f705ab35d89fbc02d7e5d738bef3d32d57b33",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/panel-inputs/bank.json": "659fd33393af3fcc16cdb09fe13ad05c0313b4ff91c6a50da6bc97ddd23ef5ee",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/panel-inputs/partition.json": "01437d41b0073aca52513072139341ce91d4b5f4c0cc4901b60fb9e8b0fb19bc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/mechanism-inputs/mechanisms.json": "c013d5398aa9866a32db06e18ad58a7db5d033a544c96e5bfd7380a89beffd84",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/roster.json": "3537637b918d4378458d6b28d3df15f2013f64a375b5cb959d81096378451996",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/cli/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/cli/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/cli/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/cli/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/mechanism-inputs/archive/economic_path.json": "88e39fd258cb9c19d456f287fb912cd7929d124549bd1dff824aba8045ace4fe",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/mechanism-inputs/archive/manifest.json": "c06b7a1514af3725af36f841b72c3c0680823097418e67d753377cb34e58caa4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/mechanism-inputs/archive/COMMITTED": "7f787bf69f202c2a8d6fd70f4f24bc1d915fe36a8b8b2793cab1cebb160d3ac3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/failed/failed-evidence.json": "4cf6e6ff6047b7640d588151eea6c2ae5606cf01733af4670e7fc78a7c238a08",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/failed/original-revision.json": "56b8facdf5f857161ac7d1bf3e6b3a436249db33228940803548dde4573e3695",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/failed/original-decision.json": "e25a5e2151c0ace3a9996422dc9c804b00b01dd4e10fd987be5a263954c6dd3e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/failed/failed-registration.json": "82f89855fbaadd531da7af7760c27850f7fc5fb57be2ee6e9be09472676ba5bd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/same/same-evidence.json": "a3a284c53c39dd4aded303ec0b982260633da860eb0160e42e765bb14621da6e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/same/same-registration.json": "efd0c3933d91cab466deea371dd647d3bb643fec000c58e212504c8404758a84",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/same/original-revision.json": "f52d51b14e74b4282231227d92b112c09425a25e6d3347d9b5def0140f58b371",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/same/original-decision.json": "f0b7593c5d9cb7288268134787bff44e67747055d6acd955fc02db744da80e44",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/late/late-evidence.json": "ac2ed5c026540524ae2939e6bc0cfe6ea2c3c35e55aa9d0fe6fdc5a27416953a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/late/late-registration.json": "f4534970a4225623caf4b7623ecd8eff66bc93daa6387da40b81a9508bedaa4d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/late/original-revision.json": "1b4ac96e0ebce04d5a9a86b90862c4095098d67aa64898c2aff89906c24ba932",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/late/original-decision.json": "a6d2168a51019548b5327aca8b8ec6d54b0d171b0927e5070bc039982e9e61bb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/embargoed/embargoed-registration.json": "860ce43787f74aa9497da1e3b7bfd47278dd5b931bc096b88bbca0c044702215",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/embargoed/embargoed-evidence.json": "0f3fe4e866d14a423e3c96d8975b650d7ac638ca4886fea377caeb0b812a5614",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/embargoed/original-revision.json": "edde289d50e99bc360f753c9c16c262e51a118d5552f9aa44249fa35042b7ca5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/embargoed/original-decision.json": "00e689f1f5db720c6552f871d186c39fb7627e71a0548dcf18fe250990e9fe2a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/null/null-evidence.json": "a8ec71fd7cf3f19674b9d7cad8a7623aa046d0402ff8d92021c144d008ee29cf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/null/null-registration.json": "9aa41e972ace95d391dc09ebf5e7cecb4ca5f9612ef539edbc64c9007d9d4f3b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/null/original-revision.json": "af628e1e671fabca4f88f24ed920dcf64ab49ea1598da4321ad44284b29835fc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/null/original-decision.json": "b31240e90e72d28e947019968cb21edc7606fce802e68716d49d6a38e2220d82",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/purged/purged-evidence.json": "d29dfcc6b4512c7ce5b39eff9fedfbb3ac8e33b1eab539fe34a2cb9b4c0322b6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/purged/original-revision.json": "66b9f04dc2ef3cda62ffc346bf3c227942084c4c314b8e8dd843da8b7c40cbf5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/purged/original-decision.json": "9de6612f93f5b96b290f9405d366f4b34def4ceba4da79bc51b5d2b22defa0d4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/purged/purged-registration.json": "bf5d10aef312f458ae2ada3036c9841d041caf96558ff8bf2ef502d5bf25a2d2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/overlap/overlap-registration.json": "138e5beba6fda8084f971f588db7e2af2acd35c67cefc9f8d2afbb0f1574e47e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/overlap/overlap-evidence.json": "aee65bbbb884e343fe531ccadf011220d49b24d9231e6d1cd241fa9cb6c1b6f6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/overlap/original-revision.json": "7b48b2405fe18dc59608775fe37a8205d109523813cf5b0074526045cb62c2fd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/overlap/original-decision.json": "ab38b6d8153d7329e3fc6f064c812dc0fec6d1019dd418005f8098057b5d73b0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/missing_operand/original-revision.json": "7fec9d958791b42bdf5960f6ba12c98f1a8f08daded093daaa357f7447fa2f40",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/missing_operand/missing_operand-registration.json": "ea18c6d647b7a4dbbbb3d5e8cde3cdd698367d26e7ef6b22cccdd3ea87266516",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/missing_operand/original-decision.json": "4e114e69e975fac873df4c37daa9fe84b72fa21b13415a39beb02c1961a894a7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/missing_operand/missing_operand-evidence.json": "27029c7b0d1d9e69a99a12bf8d053136cc78054ed8c1f558b7661d5657a35a53",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/future/future-registration.json": "5f6773a3ec21a4fc4c9caa2ff181b3d0d91893118f55261f8de54c8d52280b35",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/future/future-evidence.json": "ca11397e781c9c68bbce727021d64e03dec1bf7bc6e8cba67914a70d6b6d2b9a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/future/original-revision.json": "682905d91bffd2a42d9552f4223ef98015554b430826b347e74ab98d556ce63f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/future/original-decision.json": "476be214a6aa665812f71f1f9b33758671b9b5f5ebdb04202edf994fe777c1d8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/overlap-alias/overlap-alias-evidence.json": "d30b1d06ec4ba0bbb7f437ec6dbb1c2f0bacd5f4ba780f481dbc791baa208179",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/overlap-alias/original-revision.json": "7b48b2405fe18dc59608775fe37a8205d109523813cf5b0074526045cb62c2fd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/overlap-alias/overlap-alias-registration.json": "3eb5a5382d1db6fb7f77ca7b153e5ecd8bec666c2c231bfdef156da81d88c2a9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/overlap-alias/original-decision.json": "ab38b6d8153d7329e3fc6f064c812dc0fec6d1019dd418005f8098057b5d73b0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/positive/positive-registration.json": "a7cc08893222f306b11bbf290437433c2cc241deed4f4e4b9ba54ab1c9fb4dae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/positive/positive-evidence.json": "d7d5a73449c72ff9fb332a72409a7769ff87c046975580d693bd371ba7e57773",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/positive/original-revision.json": "f253f15a3f1b85c92281e7e2344a5e24c86147f7c267439ff8f17b6a0921bb76",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/retained-control/wheel/forward-inputs/positive/original-decision.json": "fc6195ae4bd3825dc9e55677e137ec37c225553caaa0cb5a92a50b849bcfe855",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "53791abc6d348df53b2c1c31b7ba7319ef4144045fa1c0e8da798456323dbc86",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz": "58a2f61eabea2d179b76600d88ed81da6f6e08e88ae5af9fefd34996de4de163",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "53791abc6d348df53b2c1c31b7ba7319ef4144045fa1c0e8da798456323dbc86",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-ioc-40/exit-custody.json": "bb9c7b18ea12d61eacb0b9eee637333cd0008bdcca1f6cb6b893cca4dbc80820",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-ioc-40/native22b-artifact.json": "f2a34d5d8b30b4fe595475874a2ed23927d25c067213dc000ec59c867719becc",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-ioc-40/producer-v2/core-artifacts.json": "ebcf17986952deb5efb093eb5fa75958e78153f8285c07f3d672674ad3128ad3",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-ioc-40/native22b/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "205c439e26859b1686e8775fe797573d162291e335e1a8472041b19663383323",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-ioc-40/native-consumer22b/site/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "c7102f47b12ad77379504c2525d30de3c1594154bea9f93a4d1979618c25ae30",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-ioc-40/late-finalization/final-validation.json": "158070cc1bc16460dcefcb63bf587a680c09f26ce0de270033909f34e0fb3700",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-ioc-40/closure/final-validation.json": "56251ef19399aadcb4590b96c2b2b8c48fdcede4517775d3e4982b22fe26063b",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-ioc-40/late-finalization/publication-delta.json": "7a27c567d2db84c0e7ae19220c7dbdfb2c3417d4e6ca2e79a4bcda6d42ba735a",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-ioc-40/producer-v2/artifacts-core/quantbt_engine-1.2.1.tar.gz": "3f432f367b56bdac01a0e0e02c84c0c79845e29d5bbd02594530abc648445d34",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-ioc-40/producer-v2/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "f8385af49658a10db8eb48e8330bae843e9102b1d8368178a7847c11fc15e4ce",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-ioc-40/producer-v2/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "f8385af49658a10db8eb48e8330bae843e9102b1d8368178a7847c11fc15e4ce",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-registration.json": "11bd9d18905e31e36b2653882e3e609398653c9d7250507ee25e1b7b5a6c005e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-audit.json": "e91c639a9b7943551fda4fddfa1ec7041352092aa3da55e59842b5963e827287",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/run.json": "31e9c79e2766e70dd279f052e7938dec70912b612f827ac346bc0b47b75e58ef",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/C1/raw-financial-fills.json": "41ba3f1a5d3e06dcd85373775cbdeca20294fcad2c42208504baa259e3a65995",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/C1/raw-financial-account.npz": "7af85b9025417769e59609dc05bb0007fa331a531740cf94c5ad9371cdfca0d3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/C1/raw-financial-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/C0/raw-financial-fills.json": "41ba3f1a5d3e06dcd85373775cbdeca20294fcad2c42208504baa259e3a65995",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/C0/raw-financial-account.npz": "7af85b9025417769e59609dc05bb0007fa331a531740cf94c5ad9371cdfca0d3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/C0/raw-financial-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/calibration/raw-financial-fills.json": "ae53fac0761a1929000ec8427526482ab5361117a2cd83b43d8d8ffa220476da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/calibration/raw-financial-account.npz": "efc424efe459f9944c0b497d2888f92abdb4625d20ff05df231d196893883b99",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/calibration/raw-financial-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "parallel_before_commit": {
+    "q121": "57c6063898b00700d87b42c484c70ff5db713dcb",
+    "q121_receipt_status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "q121_terminal_sha256": "98ddfca0e3022800078091e4248883c12e2841056db3f145f9db3e6ec9d96787",
+    "basis_for_phase_1": "Exact /40 remains the qualified phase 1 experimental baseline",
+    "next_owner_action": "Check /41 applicability with its exact restored action FX source for phase 2",
+    "worktree_overlap": "Disjoint unified plan hunks",
+    "capture": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6"
+  }
+}

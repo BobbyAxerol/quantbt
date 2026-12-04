@@ -54,11 +54,21 @@ def quick_plot(
     figsize:   tuple = (14, 6),
     title:     Optional[str] = None,
     scope:     str = "auto",
-) -> None:
+    *,
+    view=None,
+    preset=None,
+    export=None,
+) -> object | None:
     """
     Two-panel figure: cumulative return (top) and drawdown (bottom).
     Suitable as a fast sanity-check or inline notebook output.
+    An explicit canonical view/preset returns the shared domain Figure instead
+    of displaying the legacy plot; optional export is never implicit.
     """
+    if view is not None or preset is not None or export is not None:
+        from .domain_api import plot_domain_result
+        return plot_domain_result(result,view=view,preset=preset,export=export,
+            scope=scope,theme=theme,figsize=figsize,title=title)
     from ..core.scopes import scoped_result
 
     result = scoped_result(result, scope=scope)
@@ -135,7 +145,11 @@ def tearsheet(
     benchmark:     Optional[pd.Series] = None,
     title:         Optional[str] = None,
     scope:         str = "auto",
-) -> None:
+    *,
+    view=None,
+    preset=None,
+    export=None,
+) -> object | None:
     """
     Full performance tearsheet.
 
@@ -148,6 +162,12 @@ def tearsheet(
     5  Per-symbol PnL contribution
     6  Daily position exposure
     """
+    if view is not None or preset is not None or export is not None:
+        if benchmark is not None:
+            raise ValueError("domain comparisons require canonical baseline data")
+        from .domain_api import plot_domain_result
+        return plot_domain_result(result,view=view,preset=preset,export=export,
+            scope=scope,theme=theme,figsize=figsize,title=title)
     from ..core.scopes import scoped_result
 
     result = scoped_result(result, scope=scope)

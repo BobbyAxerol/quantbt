@@ -15,7 +15,7 @@ from typing import Any, Dict, Optional
 import numpy as np
 import pandas as pd
 
-from ..core.execution_contract import ExecutionContract, IntrabarSameBarPolicy, TakeProfitGapPolicy
+from ..core.execution_contract import EntryMarginPolicy, ExecutionContract, IntrabarSameBarPolicy, TakeProfitGapPolicy
 from ..core.intrabar_kernel import NativeIntrabarKernelResult
 from ..core.intrabar_reference import IntrabarFill, IntrabarFillReason, IntrabarIntentTape, IntrabarLevelMode, IntrabarSizingMode
 from ..core.intrabar_session import (
@@ -27,10 +27,15 @@ from ..core.intrabar_session import (
 )
 from ..core.market_tape import PreparedMarketTape
 from ..core.schema import AccountConfig
+from ..core.quantity_request import requested_quantity_metadata
 from ..preparation.native_execution import (
     NativeExecutionPreparationCache,
     NativePreparedMarket,
     NativePreparedRequest,
+)
+from .native_intrabar_multi_tp import (
+    add_multi_tp_fill_columns, multi_tp_detail_limit, multi_tp_output_metadata,
+    multi_tp_request_kwargs, retained_intrabar_output,
 )
 
 
@@ -161,8 +166,19 @@ def _profile_code(report_level: str) -> int:
     raise ValueError("report_level must be minimal, standard, audit, or score")
 
 
+def _entry_margin_metadata(contract: ExecutionContract, payload: Dict[str, Any]) -> Dict[str, str]:
+    expected = contract.entry_margin_policy.value
+    actual = payload.get("entry_margin_policy", EntryMarginPolicy.LEGACY_PRE_FEE_V1.value)
+    if actual != expected:
+        error = RuntimeError(f"native intrabar entry margin policy mismatch: expected {expected!r}, received {actual!r}")
+        error.quantbt_native_intrabar_output = payload
+        error.quantbt_execution_complete = True
+        raise error
+    return {} if actual == EntryMarginPolicy.LEGACY_PRE_FEE_V1.value else {"entry_margin_policy": actual}
+
+
 def _contract_codes(contract: ExecutionContract, tape: PreparedMarketTape) -> tuple[int, int, int]:
-    if contract.engine_id != "intrabar_bracket_v1":
+    if contract.engine_id not in {"intrabar_bracket_v1", "intrabar_bracket_chronological_v1"}:
         raise ValueError("Rust intrabar adapter requires intrabar_bracket_v1")
     same_bar = contract.same_bar_policy.value
     if same_bar not in _SAME_BAR_CODE:
@@ -242,7 +258,7 @@ def _fills_report(fills: tuple[IntrabarFill, ...], payload: Dict[str, Any]) -> p
     same_bar_policy = np.asarray(payload["fill_same_bar_policy"], dtype=np.uint8)
     if len(ambiguity) != len(fills) or len(same_bar_policy) != len(fills):
         raise RuntimeError("Rust intrabar audit fill columns do not match the materialized fill count")
-    return pd.DataFrame(
+    return add_multi_tp_fill_columns(pd.DataFrame(
         [
             {
                 "bar_index": fill.bar_index,
@@ -258,7 +274,7 @@ def _fills_report(fills: tuple[IntrabarFill, ...], payload: Dict[str, Any]) -> p
             }
             for index, fill in enumerate(fills)
         ]
-    )
+    ), payload)
 
 
 @dataclass(frozen=True, slots=True)
@@ -366,15 +382,21 @@ def prepare_rust_intrabar_request(
         raise NotImplementedError("Rust intrabar authority is certified for one symbol only")
     if len(intent.entry_side) != tape.n_bars:
         raise ValueError("intent length must match market tape")
-    _native_module()
+    profile = _profile_code(report_level)
+    if profile == 2 and (not isinstance(account.base_currency, str) or not account.base_currency.strip()):
+        raise ValueError("audit intrabar outcomes require an explicit base_currency")
+    target_kwargs = multi_tp_request_kwargs(intent, contract, qty_step=qty_step, tick_size=tick_size)
+    native=_native_module()
+    strict_quantity=contract.engine_id=='intrabar_bracket_chronological_v1' or intent.multi_tp is not None
+    if strict_quantity:
+        from ..contracts.requested_quantity import require_support
+        require_support(native)
     bar_timestamp_semantics, same_bar_policy, take_profit_gap_policy = _contract_codes(contract, tape)
     n = tape.n_bars
     level_mode = intent.level_mode.value if hasattr(intent.level_mode, "value") else str(intent.level_mode)
     sizing = sizing_mode.value if hasattr(sizing_mode, "value") else str(sizing_mode)
-    profile = _profile_code(report_level)
     if audit_detail_limit is None:
-        # At most three fills plus one ambiguity marker can occur per bar.
-        audit_detail_limit = max(1, n * 4 + 4)
+        audit_detail_limit = multi_tp_detail_limit(intent, n)
 
     if prepared_market is None:
         prepared_market = prepare_rust_intrabar_market(
@@ -422,8 +444,14 @@ def prepare_rust_intrabar_request(
         output_profile=profile,
         audit_detail_limit=int(audit_detail_limit),
         reuse_request=bool(reuse_request),
+        **({"entry_margin_policy": 2} if contract.entry_margin_policy is EntryMarginPolicy.POST_ENTRY_FEE_V1 else {}),
+        **({"risk_order_policy": 2} if contract.engine_id == "intrabar_bracket_chronological_v1" else {}),
         **_session_kwargs(session_policy, session_tape),
+        **target_kwargs,
     )
+    if strict_quantity:
+        from ..contracts.requested_quantity import require_core_support
+        require_core_support(request.core)
     return PreparedRustIntrabarRequestV1(
         request=request,
         prepared_market=prepared_market,
@@ -490,7 +518,42 @@ def run_rust_intrabar_kernel(
             "report_level='score' is a direct NativeIntrabarRequestCore primitive and cannot "
             "produce the public BacktestResultV2 surface; use minimal, standard, or audit"
         )
-    payload = dict(prepared_request.request.core.execute())
+    from ..optimization.legacy_work_capture import direct_identity, legacy_invocation
+
+    def identity():
+        request = prepared_request.request
+        if request.signature != request.core.fingerprint:
+            raise ValueError("intrabar work request fingerprint mismatch")
+        return direct_identity(request)
+
+    with legacy_invocation(identity) as work:
+        payload = dict(prepared_request.request.core.execute() if work is None else
+                       work.call_native(prepared_request.request.core, dictionary=True))
+        with retained_intrabar_output(payload):
+            return _adapt_rust_intrabar_output(
+                payload=payload, prepared_request=prepared_request, tape=tape, intent=intent, account=account,
+                contract=contract, sizing_mode=sizing_mode, fixed_notional=fixed_notional,
+                equity_fraction=equity_fraction, risk_fraction=risk_fraction, qty_step=qty_step,
+                min_qty=min_qty, min_notional=min_notional, tick_size=tick_size,
+                session_policy=session_policy, session_tape=session_tape, report_level=report_level,
+                prepared_market=prepared_market, reuse_request=reuse_request,
+            )
+
+
+def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, account, contract,
+        sizing_mode, fixed_notional, equity_fraction, risk_fraction, qty_step,
+        min_qty, min_notional, tick_size, session_policy, session_tape, report_level,
+        prepared_market, reuse_request):
+    profile = prepared_request.output_profile
+    entry_margin_metadata = _entry_margin_metadata(contract, payload)
+    expected_risk_order = ("chronological_path_v1" if contract.engine_id == "intrabar_bracket_chronological_v1"
+        else "legacy_protection_first_v1")
+    if payload.get("risk_order_policy", "legacy_protection_first_v1") != expected_risk_order:
+        error = RuntimeError("native intrabar risk order policy mismatch")
+        error.quantbt_native_intrabar_output = payload
+        error.quantbt_execution_complete = True
+        raise error
+    target_metadata = multi_tp_output_metadata(intent, payload)
 
     _bar_timestamp_semantics, same_bar_policy, _take_profit_gap_policy = _contract_codes(contract, tape)
     sizing = sizing_mode.value if hasattr(sizing_mode, "value") else str(sizing_mode)
@@ -511,7 +574,8 @@ def run_rust_intrabar_kernel(
     session_enabled = bool(payload["session_execution_enabled"])
     metadata = {
         "engine": "intrabar_bracket_rust_v1" if not session_enabled else "intrabar_session_bracket_rust_v1",
-        "engine_id": "intrabar_bracket_v1",
+        **requested_quantity_metadata(contract,multi_tp=intent.multi_tp is not None),
+        "engine_id": contract.engine_id,
         "backend": "rust_intrabar",
         "backend_alias": "rust_intrabar_session" if session_enabled else "rust_intrabar",
         "kernel_version": "bracket_intrabar_rust_v1" if not session_enabled else "session_intrabar_rust_v1",
@@ -558,6 +622,9 @@ def run_rust_intrabar_kernel(
         "ambiguity_policy_id": int(same_bar_policy),
         "ambiguity_bar": ambiguity_bar,
         "ambiguity_policy": ambiguity_policy,
+        **entry_margin_metadata,
+        **({"risk_order_policy": expected_risk_order} if contract.engine_id == "intrabar_bracket_chronological_v1" else {}),
+        **target_metadata,
     }
     if session_enabled:
         metadata.update(
@@ -577,7 +644,7 @@ def run_rust_intrabar_kernel(
         )
     else:
         metadata["session_execution_enabled"] = False
-    return NativeIntrabarKernelResult(
+    result = NativeIntrabarKernelResult(
         equity=pd.Series(np.asarray(payload["equity"], dtype=np.float64), index=index, name="equity"),
         position=pd.Series(np.asarray(payload["position"], dtype=np.float64), index=index, name=f"Position_{tape.symbols[0]}"),
         average_entry=pd.Series(np.asarray(payload["average_entry"], dtype=np.float64), index=index, name="average_entry"),
@@ -598,3 +665,11 @@ def run_rust_intrabar_kernel(
         report_level=str(report_level).lower().strip(),
         metadata=metadata,
     )
+    if "executed_outcome_facts_v1" in payload:
+        from ..core.intrabar_outcome_source import build_intrabar_outcome_source
+        metadata["native_account_currency"] = account.base_currency
+        metadata["executed_outcome_source_v1"] = build_intrabar_outcome_source(
+            payload=payload, result=result, tape=tape, account=account)
+        from ..core.intrabar_action_source import attach_intrabar_action_source
+        attach_intrabar_action_source(payload=payload, result=result, source=metadata["executed_outcome_source_v1"])
+    return result

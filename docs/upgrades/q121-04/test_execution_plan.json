@@ -1,0 +1,53 @@
+{
+  "schema": "quantbt.q12104.test_execution_plan.v1",
+  "status": "REGISTERED_BEFORE_EXECUTION",
+  "approval": "Q121-04 only; local implementation/qualification; no push/CI/release",
+  "baseline_commit": "6560fe6",
+  "approved_pair": {"core": "1.2.1", "native": "0.4.4"},
+  "version_bump_in_this_phase": false,
+  "limits": {
+    "cpu_threads": 1,
+    "concurrent_build_or_test_owners": 1,
+    "working_rss_bytes": 2147483648,
+    "scratch_bytes": 4294967296,
+    "retained_bytes": 67108864,
+    "disk_reserve_bytes": 5368709120,
+    "suite_timeout_seconds": 900,
+    "network": false,
+    "new_environments": 0,
+    "optimizer_or_alpha_financial_runs": 0
+  },
+  "entry_observations": {"available_disk_bytes": 16264060928, "ram_available_bytes": 7538708480},
+  "suite_order": [
+    "tiny hand-computed exact currency postings and independent Decimal oracles",
+    "reservation/preview/commit/correction/fault/retention and generated differential cases",
+    "native typed replay adapter using the exact isolated local extension",
+    "affected linear/fill-replay/session/portfolio/package and Python contract regressions",
+    "bounded fixed-operation valuation/replay costs, source/artifact reconciliation and cleanup"
+  ],
+  "numeric_contract": "Reuse Q121-02 checked int64 native quantum counts; exact postings. Existing linear pricing/basis f64 law reused with explicit per-posting quantum/rounding. Analytical NAV comparisons abs1e-9+rel1e-12; no tolerance on counts/IDs.",
+  "benchmark": {
+    "class": "BOUNDED_FIXED_ACCOUNT_OPERATIONS_NOT_WFO_SPEEDUP",
+    "operations": 10000,
+    "warmups": 3,
+    "measured_repetitions": 20,
+    "random_seed": 731,
+    "financial_equality_required": true,
+    "claims": "Report actual operation/valuation work and retention costs; no new latency promise for new semantics. Q121-03 old-control misses remain owner-approved deferred, not PASS."
+  },
+  "scratch_inventory": [
+    ".maturin/q121-04/attempt-001/scratch/cargo",
+    ".maturin/q121-04/attempt-001/scratch/pytest",
+    ".maturin/q121-04/attempt-001/scratch/numba",
+    ".maturin/q121-04/attempt-001/scratch/hypothesis",
+    ".maturin/q121-04/attempt-001/scratch/native-import",
+    ".maturin/q121-04/attempt-001/scratch/native-import-v2",
+    ".maturin/q121-04/attempt-001/scratch/native-import-v3",
+    ".maturin/q121-04/attempt-001/scratch/native-import-v4"
+  ],
+  "retain": ["source/Git/user changes", "all failed/passing receipts, logs, pins and exact wheels", "environments/offline dependencies/private evidence"],
+  "cleanup": "Host PID/maps/FD check, exact ignored inactive paths only, protected hashes before/after, actual filesystem delta; no global caches/services/private data removal.",
+  "not_claimed": ["observed venue matching", "rate accrual calendars/risk/liquidation/product lifecycle not implemented until later phases", "automatic full-WFO durable checkpoint", "public advanced-endpoint promotion", "remote or installed-release certification"],
+  "skipped_or_failed_is_pass": false,
+  "candidate_amendment": "Register v2/v3/v4 isolated imports before extraction; preserve every earlier wheel/proof as historical. Same4GiB scratch/64MiB retention/5GiB reserve, no extra environment or publication. Final proof loads exact v4 after signed-posting rounding and required source/destination transfer-claim postings; no lifecycle schedule generation."
+}

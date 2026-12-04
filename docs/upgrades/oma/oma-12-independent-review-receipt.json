@@ -1,0 +1,117 @@
+{
+  "schema": "quantbt.oma.12.independent-review.v1",
+  "date_utc": "2026-12-01",
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "authority": {
+    "approved_goal": "oma-09-12-completion-and-resource-recovery",
+    "package": {
+      "path": "upgrade/QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md",
+      "sha256": "027ad79467f0d0aac8671f0c9190dae49124635057fff07073f39e1158474f4b"
+    },
+    "reviewer_assignment": "Maintainer requested independent parallel subagent review in the OMA task thread.",
+    "scope": "Local read-only review of the exact candidate by separate agents outside the implementation role. Includes direct archive, file and source verification and independent recomputation against retained runtime outputs."
+  },
+  "review": {
+    "reviewer": ["oma_artifact_review", "oma_economic_gate_review", "oma_runtime_review"],
+    "reviewed_sha": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "reviewed_tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1",
+    "native_elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+    "q121_producer": "fd80034017df2cdc9c6a6cc721689429118810aa",
+    "ri_reader": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+    "oma_11_exit": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+    "decision": "INDEPENDENT_REVIEW_COMPLETE_FOR_RETAINED_LOCAL_EVIDENCE",
+    "full_oma_12_exit": "OPEN_MANDATORY_OWNER_EVIDENCE",
+    "release_authority": "SEPARATE_MAINTAINER_DECISION"
+  },
+  "review_inputs": {
+    "path": "docs/upgrades/oma/oma-12-current-review-inputs.json",
+    "sha256": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee"
+  },
+  "reviewer_findings": [
+    {
+      "reviewer": "oma_artifact_review",
+      "work_packages": ["W4", "W5", "W7"],
+      "decision": "PASS_SCOPED",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/oma-12-current-installed-compatibility.json",
+          "sha256": "015805e7d51713510bd989d924fd38b7e0d88662e4d36406e6915589e78927c0"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-current-exact-rollback.json",
+          "sha256": "ad1c9bc499ddac571b54b5c7aacbe5339d6323330ecf6e7ac35682539c8b3ca7"
+        }
+      ],
+      "checks": [
+        "Read the four actual artifacts and recomputed exact outer hashes and embedded ELF. Validated 843 RECORD rows on each core wheel and six on the native wheel. Compared 838 packaged Python files with the detached source.",
+        "Verified all nine attempt-58 offline subprocesses and matched imported file hashes to their role wheels. Checked 50 SDK signatures, 571 exports, nine imports, default and funded fixtures, and archived APF replay refusal and valuation.",
+        "Rehashed six historical and nine live raw packets on attempt 59. Reconciled nine pristine foreign denials, 18 active denials, nine cold restores and nine matching root restores. Four original Q121 /122 packets per installed role retain their economic suffix and terminal clocks."
+      ]
+    },
+    {
+      "reviewer": "oma_economic_gate_review",
+      "work_packages": ["W1", "W2", "W6"],
+      "decision": "PASS_SCOPED",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/oma-12-current-wallet-fault-oracle.json",
+          "sha256": "644a8714fce966d59a693f7d412cb827cbc7ac11d4b72dac7c361c0599313164"
+        },
+        {
+          "path": "docs/upgrades/oma/venue_profile_specs/okx-binance-public-2026-12-01.json",
+          "sha256": "04d1d2851cc2b160be6ef39d26072037ce3f0306b218e641ce0d129f6fc201c3"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-current-minute-boundaries.json",
+          "sha256": "c64aa9de3b308feba22d24fa88a2ef95756507ed27f6b11a8063cc795748d1fe"
+        }
+      ],
+      "checks": [
+        "Verified attempt-62 baseline and cache runs and the two intentional faults. The dropped hold removed 14 units of reserve with total 982 conserved. The double fee removed 13 units of total cash.",
+        "Independently derived that principal 12 plus remaining quota 9 exceeds cap 20, verified the corrected and noncapitalized contrast, and recomputed the Binance upper tier at 478518000 and OKX first boundary pair at 2400 and 3000.03. Three exact attempt-53 JUnit rosters each pass 669 cases.",
+        "Rehashed the 52 pilot cases per role and matched shared-package and risk traces. Verified corresponding raw minute tapes and mark revision with five lots filled in minute two and NAV 990 followed by revised NAV 980 on attempt 57."
+      ]
+    },
+    {
+      "reviewer": "oma_runtime_review",
+      "work_packages": ["W3"],
+      "decision": "PASS_SCOPED",
+      "evidence": [
+        {
+          "path": "docs/upgrades/oma/oma-12-current-lifecycle-rng.json",
+          "sha256": "23e04a1268faf720482ef3b4ac5440b52b733e0176e3bfe2ff80987ee4a3054b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-current-affected-routes-and-fixed-cost.json",
+          "sha256": "bf6b677eba7eedbcf668abbc5255bfd7d32626e63edc8cf1c86d902049940a96"
+        },
+        {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/cleanup.json",
+          "sha256": "fe0ce82744a347502f25ea9438e9bc3a1d5776a22b739e8f15814e60dad56bbe"
+        }
+      ],
+      "checks": [
+        "Recomputed identical unions of 1356 passing JUnit node IDs per role. Independently checked 32 reuse cycles, callback state, 10 RNG draws, 31 lots, 16 restored callbacks and exact checkpoint bytes at clock 23.",
+        "Rehashed and compared six fixed synthetic 180-bar WFO measurement processes and retained outputs. Verified work and output parity on the named Mode 1, 4 and 5 runs.",
+        "Rehashed 188 protected paths, reconciled 89 cleanup receipts, observed that attempt-63 scratch is absent and verified all four staging checkouts remain in custody."
+      ]
+    }
+  ],
+  "remaining_authority": {
+    "register": {
+      "path": "docs/upgrades/oma/oma-12-current-pilot-portfolio-risk.json",
+      "sha256": "6f64a06aa5eff239eda774106b84a4ff270e47ac30467a42f9f9cf2e69ed0191"
+    },
+    "owner_groups_open": 10,
+    "requirements_awaiting_authority": 23,
+    "includes": ["Original strategy and data", "exact venue account, exclusivity, quote and settlement authority", "full BAR1M producer and feedback", "representative WFO workload", "licensed exact Nautilus comparison", "Q121 guard adoption and signed RI/APF native cash scope"]
+  },
+  "resource_receipt": {
+    "runtime_executions": 0,
+    "scratch_created": [],
+    "scratch_removed": []
+  }
+}

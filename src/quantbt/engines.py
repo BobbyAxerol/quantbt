@@ -9,6 +9,7 @@ Nautilus validation runs.
 from __future__ import annotations
 
 from dataclasses import replace
+import warnings
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 import pandas as pd
@@ -24,11 +25,12 @@ from .backends import (
     NativeVectorizedConfig,
 )
 from .api import execute_native_event_lifecycle
+from .core.event_contracts import reject_retired_event_contract
 from .core.orders import OrderAction, OrderCommand, OrderIntent, order_intents_to_lifecycle_commands
 from .core.instrument_registry_v2 import InstrumentRegistryV2
 from .core.market_calendar_v2 import PreparedMarketHandleV2
 from .core.preprocessor import validate_datetime
-from .core.portfolio_validation import validate_portfolio_configuration
+from .core.portfolio_validation import validate_portfolio_configuration, validate_portfolio_backend_mode
 from .core.results import BacktestResultV2, OptionBacktestResult
 from .core.runtime_governance import RuntimeBudgetV1
 from .core.schema import AccountConfig, BasketSpec, ExecutionConfig, InstrumentSpec, OrderSide, OrderType, TimeInForce
@@ -112,7 +114,24 @@ class BacktestEngineV2:
         prepared_instruments: Optional[InstrumentRegistryV2] = None,
         calendar_contract: str = "legacy_v1",
         auto_run: bool = True,
+        native_order_ambiguity_capture_limit: Optional[int] = None,
     ):
+        from .core.order_ambiguity import validate_native_order_ambiguity_limit
+
+        reject_retired_event_contract(execution_contract)
+        reject_retired_event_contract(event_engine_version)
+
+        validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+        if native_order_ambiguity_capture_limit is not None:
+            if (str(backend).lower().strip() != "native_event"
+                    or str(native_backend or "auto").lower().strip() not in {"auto", "rust"}):
+                raise NotImplementedError("native order ambiguity capture requires the resolved Rust native-event backend")
+            if str(reactive_runtime).lower().strip() != "legacy_python_loop":
+                raise NotImplementedError("native order ambiguity capture does not support numeric co-runtime or IR")
+            if orders is not None and len(orders):
+                raise NotImplementedError("native order ambiguity capture requires OrderCommand inputs, not OrderIntent")
+            if any(value is not None for value in (signals, positions, target_units, basket, signal)):
+                raise NotImplementedError("native order ambiguity capture does not support signal or basket inputs")
         self.backend = backend.lower().strip()
         if self.backend not in self.VALID_BACKENDS:
             raise ValueError(f"backend must be one of {sorted(self.VALID_BACKENDS)}")
@@ -121,9 +140,16 @@ class BacktestEngineV2:
         self.native_backend = native_backend
         self.backend_policy = backend_policy
         self.native_static_abi = str(native_static_abi)
+        self.native_order_ambiguity_capture_limit = native_order_ambiguity_capture_limit
         self.target_runtime = str(target_runtime).lower().strip()
         self.signals = signals
         self.account = account or AccountConfig(initial_capital=100_000.0)
+        if self.account.liquidation_execution is not None and self.backend != 'native_event':
+            raise NotImplementedError('executed liquidation requires the explicit chronological event owner')
+        if self.account.liquidation_execution is not None:
+            from .core.liquidation_closeout import require_closeout_support
+            require_closeout_support(self.account.liquidation_execution,
+                chronology=execution_contract,native_backend=native_backend)
         self.execution = execution or ExecutionConfig()
         self.fee_rate = float(fee_rate)
         self.use_funding = bool(use_funding)
@@ -134,7 +160,9 @@ class BacktestEngineV2:
         self.target_units = target_units
         self.orders = tuple(orders or ())
         self.order_commands = tuple(order_commands or ())
-        self._explicit_order_commands = order_commands is not None
+        self._explicit_order_commands = order_commands is not None or (
+            native_order_ambiguity_capture_limit is not None and orders is not None
+        )
         self.strategy = strategy
         self.event_engine_version = str(event_engine_version).lower().strip()
         self.execution_contract = execution_contract
@@ -186,6 +214,8 @@ class BacktestEngineV2:
             self.run()
 
     def run(self) -> BacktestResultV2:
+        reject_retired_event_contract(self.execution_contract)
+        reject_retired_event_contract(self.event_engine_version)
         if self.backend == "native_vectorized":
             self.result = self._run_native_vectorized()
         elif self.backend == "native_event":
@@ -253,7 +283,10 @@ class BacktestEngineV2:
 
     def _run_native_event(self) -> BacktestResultV2:
         if self.prepared_market is not None:
-            if self.strategy is not None or self.basket is not None or not (self.order_commands or self.orders):
+            if (self.strategy is not None or self.basket is not None
+                    or not (self._explicit_order_commands or self.order_commands or self.orders
+                            or (self.native_order_ambiguity_capture_limit is not None
+                                and self._explicit_order_commands))):
                 raise NotImplementedError(
                     "PreparedMarketHandleV2 currently lowers explicit static order tapes only; "
                     "reactive/basket/signal lowering remains on its certified route"
@@ -291,6 +324,7 @@ class BacktestEngineV2:
                     native_backend=self.native_backend,
                     backend_policy=self.backend_policy,
                     native_static_abi=self.native_static_abi,
+                    native_order_ambiguity_capture_limit=self.native_order_ambiguity_capture_limit,
                     execution_contract=(
                         self.execution_contract
                         if self.execution_contract is not None
@@ -365,16 +399,12 @@ class BacktestEngineV2:
                 min_notional=self.min_notional,
             )
 
-        if self.order_commands or self.event_engine_version in {
+        if self.order_commands or self.native_order_ambiguity_capture_limit is not None or self.event_engine_version in {
             "v2",
             "event_v2",
             "lifecycle",
             "lifecycle_v2",
-            "v3",
-            "event_v3",
-            "lifecycle_v3",
             "event_lifecycle_v2_next_bar_close",
-            "event_lifecycle_v3_next_open",
         }:
             commands = self.order_commands
             if not commands and self.orders:
@@ -423,6 +453,7 @@ class BacktestEngineV2:
                 native_backend=self.native_backend,
                 backend_policy=self.backend_policy,
                 native_static_abi=self.native_static_abi,
+                native_order_ambiguity_capture_limit=self.native_order_ambiguity_capture_limit,
                 execution_contract=(
                     self.execution_contract
                     if self.execution_contract is not None
@@ -747,6 +778,7 @@ class PortfolioBacktestEngine:
 
     def run(self) -> BacktestResultV2:
         if self.backend in {"legacy", "legacy_portfolio", "portfolio", "native_portfolio", "native_vectorized"}:
+            validate_portfolio_backend_mode(self.mode,self.backend)
             validate_portfolio_configuration(self.account, self.execution)
         if self.backend in {"legacy", "legacy_portfolio", "portfolio"}:
             asset_type = self.asset_type.lower()
@@ -790,6 +822,12 @@ class PortfolioBacktestEngine:
             return self.result
 
         if self.backend == "native_vectorized":
+            warnings.warn(
+                "native_vectorized portfolio uses sequential symbol-order admission; "
+                "a rebalance can accept only some targets. Use native_portfolio for portfolio rebalance admission.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
             engine = BacktestEngineV2(
                 positions=self.positions,
                 closes=self.closes,
@@ -801,6 +839,7 @@ class PortfolioBacktestEngine:
                 execution=self.execution,
                 fee_rate=self.fee_rate or 0.0,
                 use_funding=bool(self.use_funding),
+                funding_rate=self.funding_rate if self.funding_rate is not None else 0.0,
                 alloc_per_trade=self.alloc_per_trade,
                 hedge_type=self.hedge_type,
                 contract_size=self.contract_size or 1.0,

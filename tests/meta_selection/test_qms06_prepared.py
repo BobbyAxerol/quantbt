@@ -663,20 +663,25 @@ def test_q6_t04_witness_abi_fails_closed(violation):
 
 def test_q6_t04_source_lock_allows_only_reviewed_additive_witness():
     from hashlib import sha256
+    import json
     import subprocess
+    from tests.meta_selection.current_source_assertions import current_source_rejects_historical_certificate
+    from tests.metrics.source_guard import committed_blob
     from tools.qms06_source_guard import without_qms06_witness
-    from tools.qms_g01_source_guard import without_g01, verify
+    from tools.qms_g01_source_guard import MANIFEST, without_g01, verify
 
+    current_source_rejects_historical_certificate(verify)
     root = Path(__file__).resolve().parents[2]
     name = "rust/crates/quantbt-engine/src/metrics_v2.rs"
-    current = (root / name).read_bytes()
-    from current_source_assertions import current_source_rejects_historical_certificate
-    current_source_rejects_historical_certificate(verify)
-    prior = without_g01(current, name)
+    reviewed = committed_blob(
+        "a9a11ad6f02ed789bf6f5a4701c3741431f15b18", name,
+        json.loads(MANIFEST.read_bytes())["source_sha256"][name],
+    )
+    prior = without_g01(reviewed, name)
     baseline = subprocess.check_output(["git", "show", f"3c69cb8:{name}"], cwd=root)
     assert without_qms06_witness(prior, name) == baseline
-    assert b"self.m2 / denominator as f64" in current
-    changed = current.replace(
+    assert b"self.m2 / denominator as f64" in reviewed
+    changed = reviewed.replace(
         b"self.m2 / denominator as f64", b"self.m2 / self.count as f64"
     )
     with pytest.raises(AssertionError, match="unreviewed G01"):
@@ -687,10 +692,14 @@ def test_q6_t04_source_lock_allows_only_reviewed_additive_witness():
         != sha256(baseline).digest()
     )
     name = "rust/native_event/src/prepared_evaluation.rs"
-    current = (root / name).read_bytes()
+    reviewed = committed_blob(
+        "46356637fa00f3a465a2c21890ccbc3138edc0f0", name,
+        "32edd940ca1435cdcca50264c781851fdd8f7b9e1130b2dfe3befcd7e9e01bbe",
+    )
+    assert b"fn qms_metric_support_columns_v1" in reviewed
     with pytest.raises(AssertionError, match="getter"):
         without_qms06_witness(
-            current.replace(
+            reviewed.replace(
                 b"fn qms_metric_support_columns_v1", b"fn broken_metric_support"
             ),
             name,

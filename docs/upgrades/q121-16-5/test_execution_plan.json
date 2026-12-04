@@ -1,0 +1,415 @@
+{
+  "schema": "quantbt.q121165.test_execution_plan.v1",
+  "status": "METADATA_VERIFICATION_ONLY_FUTURE_TESTS_NOT_RUN",
+  "current": {
+    "test_suites": 0,
+    "native_imports": 0,
+    "financial_requests": 0,
+    "http_requests": 0,
+    "builds": 0,
+    "scratch_bytes": 0,
+    "retained_limit_bytes": 2097152,
+    "ram_available_minimum_bytes": 536870912,
+    "free_inode_minimum": 10000,
+    "disk_reserve_bytes": 5368709120,
+    "checks": [
+      "Strict JSON/manifest consistency",
+      "Repository links and Markdown anchors",
+      "Historical source/intent/evidence and exact wheel custody",
+      "git diff --check and unrelated-hunk preservation",
+      "No-scratch/resource inventory"
+    ]
+  },
+  "proposed_next": {
+    "status": "OWNER_APPROVAL_REQUIRED",
+    "cold_case_ids": [
+      "O01",
+      "O02",
+      "O03",
+      "O04",
+      "O05",
+      "O06",
+      "O07",
+      "O08",
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08"
+    ],
+    "groups": {
+      "O01-O08": "OCO selected mode, trigger source, activation, clock, deadline, action/batch capacity",
+      "F01-F08": "Base fee binding/maker/taker/minimum/definition/revision/quote-fee positive guard",
+      "P01-P08": "Parent/package namespace, unbound symbol, starts/availability and unsupported nested shape"
+    },
+    "worker_threads": 1,
+    "rss_limit_bytes": 536870912,
+    "command_timeout_seconds": 120,
+    "total_cold_seconds": 600,
+    "scratch_limit_bytes": 33554432,
+    "new_retained_limit_bytes": 8388608,
+    "disk_forecast_bytes": 67108864,
+    "native_imports_allowed": false,
+    "financial_requests_allowed": 0,
+    "builds_allowed": 0,
+    "catalog_probe": {
+      "approval_required": true,
+      "http_requests_max": 12,
+      "aggregate_body_bytes_max": 4194304,
+      "body_bytes_max": 524288,
+      "total_seconds": 300,
+      "automatic_retry": false,
+      "automatic_redirect": false,
+      "archive_download": false,
+      "credentials": false
+    },
+    "case_contracts": [
+      {
+        "id": "O01",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_oco_invalid",
+        "parameter_instances": 1,
+        "inputs": {
+          "oco": "auto"
+        },
+        "expected": "ValueError: oco",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "O02",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_oco_fill",
+        "parameter_instances": 1,
+        "inputs": {
+          "oco": "fill"
+        },
+        "expected": "Accepted cold spec; retains fill exactly; no protective execution claim",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "O03",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_oco_trigger",
+        "parameter_instances": 1,
+        "inputs": {
+          "oco": "trigger"
+        },
+        "expected": "Accepted cold spec; retains trigger exactly; no protective execution claim",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "O04",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_source_invalid",
+        "parameter_instances": 1,
+        "inputs": {
+          "source": "future"
+        },
+        "expected": "ValueError: source",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "O05",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_activation_invalid",
+        "parameter_instances": 1,
+        "inputs": {
+          "activation": "guess"
+        },
+        "expected": "ValueError: activation",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "O06",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_deadline_invalid",
+        "parameter_instances": 1,
+        "inputs": {
+          "starts_at": 0,
+          "submit_at": 2,
+          "deadline_at": 1
+        },
+        "expected": "ValueError: task times",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "O07",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_action_budget_invalid",
+        "parameter_instances": 1,
+        "inputs": {
+          "maximum_actions": 0
+        },
+        "expected": "ValueError: maximum_actions",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "O08",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_split_capacity",
+        "parameter_instances": 1,
+        "inputs": {
+          "take_profit_count": 3,
+          "maximum_commands_per_callback": 4
+        },
+        "expected": "ValueError: split protection exceeds command batch capacity",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "F01",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_maker_base_fee",
+        "parameter_instances": 1,
+        "inputs": {
+          "fee_side": "maker",
+          "currency": "BASE",
+          "basis": "base_quantity",
+          "rate": "0.001",
+          "minimum_count": 0
+        },
+        "expected": "ValueError: base-denominated",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "F02",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_taker_base_fee",
+        "parameter_instances": 1,
+        "inputs": {
+          "fee_side": "taker",
+          "currency": "BASE",
+          "basis": "base_quantity",
+          "rate": "0.001",
+          "minimum_count": 0
+        },
+        "expected": "ValueError: base-denominated",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "F03",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_minimum_base_fee",
+        "parameter_instances": 1,
+        "inputs": {
+          "currency": "BASE",
+          "basis": "base_quantity",
+          "rate": "0",
+          "minimum_count": 1
+        },
+        "expected": "ValueError: base-denominated",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "F04",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_quote_fee_positive",
+        "parameter_instances": 1,
+        "inputs": {
+          "currency": "QUOTE",
+          "basis": "quote_notional",
+          "rate": "0",
+          "minimum_count": 1
+        },
+        "expected": "Cold construction accepted, no financial run",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "F05",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_definition_base_fee",
+        "parameter_instances": 1,
+        "inputs": {
+          "initial_base_fee": false,
+          "definition_revision": 2,
+          "definition_fee_currency": "BASE",
+          "definition_fee_rate": "0.001"
+        },
+        "expected": "ValueError: base-denominated; definition coverage is not dropped",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "F06",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_scheduled_base_fee",
+        "parameter_instances": 1,
+        "inputs": {
+          "scope": "account0/QUOTE",
+          "tier_maker_currency": "BASE",
+          "tier_maker_rate": "0.001"
+        },
+        "expected": "ValueError: base-denominated",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "F07",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_scheduled_minimum_base_fee",
+        "parameter_instances": 1,
+        "inputs": {
+          "scope": "account0/QUOTE",
+          "tier_taker_currency": "BASE",
+          "tier_taker_rate": "0",
+          "tier_taker_minimum_count": 1
+        },
+        "expected": "ValueError: base-denominated",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "F08",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_zero_base_fee",
+        "parameter_instances": 1,
+        "inputs": {
+          "currency": "BASE",
+          "basis": "base_quantity",
+          "rate": "0",
+          "minimum_count": 0
+        },
+        "expected": "Cold construction accepted; zero fee is not nonzero-base-fee capability",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "P01",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_disjoint_namespaces",
+        "parameter_instances": 1,
+        "inputs": {
+          "package_command_id": 1000,
+          "package_order_id": 1000,
+          "package_maximum_steps": 1,
+          "package_maximum_attempts": 1,
+          "algorithm_command_id_base": 2000,
+          "algorithm_order_id": 2000,
+          "algorithm_maximum_actions": 8
+        },
+        "expected": "Cold bundle accepted; no shared-account execution claim",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "P02",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_command_namespace_overlap",
+        "parameter_instances": 1,
+        "inputs": {
+          "package_command_interval": [
+            1000,
+            1034
+          ],
+          "algorithm_command_interval": [
+            1034,
+            1042
+          ]
+        },
+        "expected": "ValueError: package overlaps execution-algorithm namespace",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "P03",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_order_namespace_overlap",
+        "parameter_instances": 1,
+        "inputs": {
+          "package_order_interval": [
+            1000,
+            1003
+          ],
+          "algorithm_order_interval": [
+            1003,
+            1011
+          ],
+          "algorithm_command_id_base": 2000
+        },
+        "expected": "ValueError: package overlaps execution-algorithm namespace",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "P04",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_package_unbound_symbol",
+        "parameter_instances": 1,
+        "inputs": {
+          "bound_symbols": [
+            0
+          ],
+          "package_trade_symbol": 1
+        },
+        "expected": "ValueError: package trade symbol must bind an order instrument",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "P05",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_package_start_before_setup",
+        "parameter_instances": 1,
+        "inputs": {
+          "order_started_at": 2,
+          "package_starts_at": 1
+        },
+        "expected": "ValueError: package starts before order setup",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "P06",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_quote_before_setup",
+        "parameter_instances": 1,
+        "inputs": {
+          "order_started_at": 2,
+          "quote_available_at": 1
+        },
+        "expected": "ValueError: package observation precedes order setup",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "P07",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_risk_before_setup",
+        "parameter_instances": 1,
+        "inputs": {
+          "order_started_at": 2,
+          "risk_update_available_at": 1
+        },
+        "expected": "ValueError: package observation precedes order setup",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      },
+      {
+        "id": "P08",
+        "prospective_selector": "tests/liquidity_q121165/test_cold_preflight.py::test_nested_algorithm_trade",
+        "parameter_instances": 1,
+        "inputs": {
+          "package_node": "PackageTrade",
+          "command_value": "ExecutionAlgorithmTask instead of OrderExecutionCommand"
+        },
+        "expected": "TypeError: command requires OrderExecutionCommand; no nested fallback",
+        "status": "SPECIFIED_NOT_IMPLEMENTED_NOT_RUN"
+      }
+    ],
+    "base_fixture": {
+      "kind": "Prospective dedicated cold factories, not imported old public test helpers",
+      "account": 0,
+      "symbol": 0,
+      "base": 1,
+      "quote": 0,
+      "price_quantum": "1",
+      "quantity_quantum": "1",
+      "demand_lots": 5,
+      "side": 1,
+      "price_ticks": 100,
+      "bracket": {
+        "activation": "incremental",
+        "oco": "fill",
+        "source": "last",
+        "stop_ticks": 95,
+        "take_profits": []
+      },
+      "task_times": {
+        "starts_at": 0,
+        "submit_at": 1,
+        "deadline_at": 20
+      },
+      "maximum_actions": 8,
+      "command_id_base": 2000,
+      "order_id": 2000
+    },
+    "import_guard": "Fresh process: deny _quantbt_native imports and all financial/native factories before importing only cold constructors; no QuantBTEndpoint, simulate, run, restore, old public/native test module selection. Seal source/selectors after implementation before commands.",
+    "prospective_command": "/root/bobby/pool_alpha/.venv/bin/python -B -m pytest -q tests/liquidity_q121165/test_cold_preflight.py --basetemp=<fresh registered scratch> (only after source/collection/import gates; module not yet implemented)"
+  },
+  "future_native": {
+    "status": "NOT_ADMITTED",
+    "parent_race_cells_proposed": 12,
+    "disjoint_composition_cells_proposed": 6,
+    "atomic_fault_source_cells_to_reconcile": 16,
+    "actual_new_run_ceiling": null,
+    "rule": "Fresh admission, exact candidate source/origin, lossless writer and cold accounting gates before any financial request; no automatic retry"
+  },
+  "next_phase_authorized": false,
+  "ci_push_release": false
+}

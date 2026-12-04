@@ -1,0 +1,228 @@
+{
+  "schema": "quantbt.convergence.q121-a118-leg05-leg09.v1",
+  "status": "PASS_SCOPED_A118_LEG05_LEG09_BOTH_ROLES",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-118/entry.json",
+    "sha256": "ff719be6790e6b21352ce6e69988a7f2dbbe96b652c2edb6da225bee666c430e",
+    "bytes": 6377
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-118/run/execution-receipt.json",
+    "sha256": "a638ab13fb5334f7dc3602781190fddf3303ae72e5e04144d939793c7f836651",
+    "bytes": 7362
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-118/run/cleanup-receipt.json",
+    "sha256": "532fd634979c3afc125a8bafc76f8d447efd52c9383ac1263f648d457bbdee7c",
+    "bytes": 435
+  },
+  "roles": {
+    "direct": {
+      "LEG-05": {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-118/run/direct-leg05.xml",
+          "sha256": "d98a626b3f99a73cea768d023a7178db150d1bd68b7e555d0555e13b4769d04b",
+          "bytes": 386
+        },
+        "id": "tests.packages_q12111.test_public_packages::test_triangle_partial_resource_is_leftover_not_swept_cash"
+      },
+      "LEG-09": {
+        "command_log": {
+          "path": ".maturin/convergence-acceptance/attempt-118/run/commands/direct-leg09/command.log",
+          "sha256": "ad51ddbf5fd0f6e710862b808c13040c1415b62cca84593958ec6b584c791e46",
+          "bytes": 1009
+        },
+        "result": {
+          "balances": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                79800,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                200,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "case": "Q121:LEG-09",
+          "control_fill_count": 2,
+          "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+          "native_reports": [
+            {
+              "economic_at": 2,
+              "fill_lots": 0,
+              "kind": 1,
+              "order_id": 100000,
+              "reason": null,
+              "received_at": 2
+            },
+            {
+              "economic_at": 2,
+              "fill_lots": 0,
+              "kind": 2,
+              "order_id": 200000,
+              "reason": "INSUFFICIENT_NATIVE_CURRENCY",
+              "received_at": 2
+            },
+            {
+              "economic_at": 5,
+              "fill_lots": 200,
+              "kind": 3,
+              "order_id": 100000,
+              "reason": null,
+              "received_at": 5
+            }
+          ],
+          "nav": 998.0,
+          "role": "direct",
+          "status": "PASS_SCOPED"
+        }
+      },
+      "command_receipts": {
+        "leg05": {
+          "path": ".maturin/convergence-acceptance/attempt-118/run/commands/direct-leg05/receipt.json",
+          "sha256": "60fcea27dbbe307c8d3c6c4f268053e677d7909e4f7f2bcbd53d34989dad0bc1",
+          "bytes": 496
+        },
+        "leg09": {
+          "path": ".maturin/convergence-acceptance/attempt-118/run/commands/direct-leg09/receipt.json",
+          "sha256": "419179fd9b2b5084c399be68e5264294e2ad914f019354aa4b8c4e0e180bd1f7",
+          "bytes": 497
+        }
+      }
+    },
+    "rebuilt": {
+      "LEG-05": {
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-118/run/rebuilt-leg05.xml",
+          "sha256": "61378f6f4fbe3ec94f3491924a8cff27d730f117266f6000d3bfaba02828d94b",
+          "bytes": 386
+        },
+        "id": "tests.packages_q12111.test_public_packages::test_triangle_partial_resource_is_leftover_not_swept_cash"
+      },
+      "LEG-09": {
+        "command_log": {
+          "path": ".maturin/convergence-acceptance/attempt-118/run/commands/rebuilt-leg09/command.log",
+          "sha256": "7b1fa5e488b1f7ce51ecbb7177377942a7f8c66e7d22ab128a9f9e020f2fc7de",
+          "bytes": 1010
+        },
+        "result": {
+          "balances": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                79800,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                200,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "case": "Q121:LEG-09",
+          "control_fill_count": 2,
+          "elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+          "native_reports": [
+            {
+              "economic_at": 2,
+              "fill_lots": 0,
+              "kind": 1,
+              "order_id": 100000,
+              "reason": null,
+              "received_at": 2
+            },
+            {
+              "economic_at": 2,
+              "fill_lots": 0,
+              "kind": 2,
+              "order_id": 200000,
+              "reason": "INSUFFICIENT_NATIVE_CURRENCY",
+              "received_at": 2
+            },
+            {
+              "economic_at": 5,
+              "fill_lots": 200,
+              "kind": 3,
+              "order_id": 100000,
+              "reason": null,
+              "received_at": 5
+            }
+          ],
+          "nav": 998.0,
+          "role": "rebuilt",
+          "status": "PASS_SCOPED"
+        }
+      },
+      "command_receipts": {
+        "leg05": {
+          "path": ".maturin/convergence-acceptance/attempt-118/run/commands/rebuilt-leg05/receipt.json",
+          "sha256": "198298ee288b8ccda90742d28f52ebae6bc3630ce771f826caf9c8e9aa455ea7",
+          "bytes": 496
+        },
+        "leg09": {
+          "path": ".maturin/convergence-acceptance/attempt-118/run/commands/rebuilt-leg09/receipt.json",
+          "sha256": "59a2bd7f5a8689c7131580a46778b05a2847d00661c91c506f1a27c678fc7341",
+          "bytes": 497
+        }
+      }
+    }
+  },
+  "observed": {
+    "retained_bytes": 126976,
+    "global_retained_bytes": 537001984,
+    "processes_reviewed": 187,
+    "protected_hash_count": 45,
+    "actual_free_bytes_delta": 12288,
+    "actual_free_inodes_delta": 3
+  },
+  "elapsed_seconds": 19.47674448415637,
+  "remaining": "Unwind only on its separate specified route; broader LEG-09 compound and shared venue authority stay open.",
+  "local_budget_approved_bytes": 16777216,
+  "global_retained_cap_bytes": 671088640,
+  "new_wheel_builds": 0,
+  "hosted_ci_runs": 0
+}

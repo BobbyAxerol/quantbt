@@ -1,0 +1,173 @@
+{
+  "candidate": "d47f32967ff4fa6214bb7a3ddc6e3903d0faf9dc",
+  "checkpoint_source_commit": "0aea6d2784c9ad5933a3794e924789516e8734f3",
+  "cleanup": {
+    "host_available_bytes_at_exit": 13755027456,
+    "observed_tmpfs_reclaimed_bytes": 115654656,
+    "scratch_roots_remaining": 0,
+    "stages": {
+      "reader": [
+        {
+          "receipt_sha256": "4016e8c55172cd135816acaf492092f3209b63daf3155a456a2f1ac62e8a87ce",
+          "tmpfs_reclaimed_bytes": 9789440
+        },
+        {
+          "receipt_sha256": "34e401fb7ea2a9248b478d94fbd788969ed85da05193ac2c9d061bd0e4808737",
+          "tmpfs_reclaimed_bytes": 20881408
+        },
+        {
+          "receipt_sha256": "5839016ef89522d9133f79efade63382cfb9cbefeae905f17e75d483a0526afe",
+          "tmpfs_reclaimed_bytes": 20881408
+        }
+      ],
+      "sdist": [
+        {
+          "receipt_sha256": "1b65c8e6c1cf8618a2051bd7aa2ea89d5c27a00c488a2da41dce78a578806e38",
+          "tmpfs_reclaimed_bytes": 13058048
+        }
+      ],
+      "static": [
+        {
+          "receipt_sha256": "2ceb5895f9c64cb84eb9870efd1d58a87fd5f495856d381dd4938dbfa3158f56",
+          "tmpfs_reclaimed_bytes": 4943872
+        }
+      ],
+      "wheels": [
+        {
+          "receipt_sha256": "3b4ee261bd99bc3a0aa9b1d69d6961479ce6d0449b54cbaf1bd09bf094103293",
+          "tmpfs_reclaimed_bytes": 23969792
+        },
+        {
+          "receipt_sha256": "7bf02a8798a7498fa23baa6a2815eaa01fc09b5ac8f0a7a65a92080e4ba0c0d4",
+          "tmpfs_reclaimed_bytes": 22130688
+        }
+      ]
+    }
+  },
+  "distributions": {
+    "direct": {
+      "bytes": 2593813,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-236-wheels-confirmation-checkpoint-127/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "e19412957d73b4c8f3dbb4cc3490f10fa4be7cb3ab0d182505be74440f724d6d"
+    },
+    "rebuilt": {
+      "bytes": 2593813,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-236-wheels-confirmation-checkpoint-127/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "e19412957d73b4c8f3dbb4cc3490f10fa4be7cb3ab0d182505be74440f724d6d"
+    },
+    "sdist": {
+      "bytes": 2182962,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-235-sdist-confirmation-checkpoint-127/artifacts/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "3114b338c56050a6fc1f75cea08e8b1d6249067fd1ca53d796013719c4f7de69"
+    }
+  },
+  "fixture_files": 50,
+  "historical_source_profile_open": true,
+  "holdout_looks": 0,
+  "inherited_cases": 277,
+  "native": {
+    "elf_sha256": "0b6faf9c4afc8006c17a7913c0c4cfeb2f7a43fb7123009bc3f1d089e57e71f6",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-position-receipts-127/native69/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "e6c32789c0396083b808471a7a2bb715118f0bdb623d79df117cff5d4392bb65"
+  },
+  "new_checkpoint_cases": [
+    "tests.diagnostics.test_regime_joint_context::test_confirmation_checkpoint_caps_serialization_without_changing_state",
+    "tests.diagnostics.test_regime_joint_context::test_confirmation_one_shot_chunk_and_cold_checkpoint_are_identical",
+    "tests.diagnostics.test_regime_joint_context::test_joint_report_uses_original_opening_microsteps_and_separates_restated_vintage",
+    "tests.diagnostics.test_regime_joint_context::test_stale_and_corrected_inputs_cannot_advance_original_checkpoint"
+  ],
+  "new_financial_executions": 0,
+  "pack_sha256": "700f091629014d811d7f174866203219e37c14ffe3a3e4333d181fe8b45c8f99",
+  "parents": [
+    "abcb43c313f86bd7d692a79f28e33c0c89573784",
+    "0aea6d2784c9ad5933a3794e924789516e8734f3"
+  ],
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/imported-position-receipts-127/native69/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "e6c32789c0396083b808471a7a2bb715118f0bdb623d79df117cff5d4392bb65",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-position-receipts-127.json": "69aadf77573eff17271b93e202de4c60378c10e30e481122fb2be6c926c11387",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p03-confirmation-checkpoint-bound-127.json": "e7e56ae2ebfc66f32a5798e3390a1457c569039823a1fd9db9f953f4a44c5250",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-position-response-127.json": "28f1628f719dd059b535b3ecfa9d481197de70c3d95fce4a7ef1e9228600fd84",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-127-position-receipts.json": "36240f9d08152d9ac9f0c25ecc28e8a638e9e74a59966c5b80cf14d0b75b0169",
+    "upgrade/local/ri-v1.2/src/quantbt/diagnostics/regime_axis.py": "d4ae32f5e28509abbc4eaaa0bc06e952660814985d408108e4970c94707bbc6b",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_joint_context.py": "a76df640616faa41b977c0fc1459f61fe3b4be88826526a6d98d3d55211e3302",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-229-static-position-receipts-127/retained-control/synchronization.json": "ca98959ef7baf551cb4b6810b826533b889b0b4289635889cf9e3d5483b43abf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-231-wheels-position-receipts-127/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "f7d124a21e96d37af587105b00163e9efaf1c3f31f1caaaac120f6f5f6311d8e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-231-wheels-position-receipts-127/retained-control/direct.json": "dbe3b4ec872a7bb7a6b657874bbbc253c7cce16f1e64867ae276720ecf04d1a6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-232-reader-position-receipts-127/retained-control/restore.json": "abef7792bc2ef8982775643a4f1aea9c5932a588450c717f2c1528e291419a6c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-232-reader-position-receipts-127/retained-control/source.json": "e72aa1ec2d9c0a562cde2066bf6e1792e611d558b4ea04b1b87d94ebd2c3b448",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-234-static-confirmation-checkpoint-127/admission.json": "c9f7528b7e1dfc8f3f687f009d02891c10a70aa308ce80eb040ba076db003a9c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-234-static-confirmation-checkpoint-127/journal.jsonl": "2380748a3c3c1553be6c5ab4a98e00a263dd806cc4bca71c11df11898df80549",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-234-static-confirmation-checkpoint-127/retained-control/candidate-parent-relative.pack": "700f091629014d811d7f174866203219e37c14ffe3a3e4333d181fe8b45c8f99",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-234-static-confirmation-checkpoint-127/retained-control/candidate_pack.json": "4396abe49244560baeac5b06f57a8d8f49d77cfc0fc84496ffbcba03e3f986c4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-234-static-confirmation-checkpoint-127/retained-control/retire-composition.json": "2ceb5895f9c64cb84eb9870efd1d58a87fd5f495856d381dd4938dbfa3158f56",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-234-static-confirmation-checkpoint-127/retained-control/synchronization.json": "1c164da664bfb8b3bbe27302cb9709f08b466ae3af281170b330a115cfc1d8e2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-234-static-confirmation-checkpoint-127/verified.json": "b8a0952d654e3f8a76348679ab3485d5737da34b3460197bce658c1fb6e5e8c5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-235-sdist-confirmation-checkpoint-127/admission.json": "163bdd3b95a65b3e05becaf17e1933836e53fd802b66d0ec4eb12e0c6350f13c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-235-sdist-confirmation-checkpoint-127/artifacts/quantbt_engine-1.2.1.tar.gz": "3114b338c56050a6fc1f75cea08e8b1d6249067fd1ca53d796013719c4f7de69",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-235-sdist-confirmation-checkpoint-127/journal.jsonl": "b734613add927749e69b2e66aa755f911720175cb8f417ea4cf40898d6e3ed1a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-235-sdist-confirmation-checkpoint-127/retained-control/retire-package.json": "1b65c8e6c1cf8618a2051bd7aa2ea89d5c27a00c488a2da41dce78a578806e38",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-235-sdist-confirmation-checkpoint-127/retained-control/sdist.json": "626afdc7c6ab622a8eadcacdcbb8646bf59821893804509684b37701a187fae4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-236-wheels-confirmation-checkpoint-127/admission.json": "5547f7dd6a0412694cb02fef1c0190b679e97fbb335cffc32eb6bd462a912bc1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-236-wheels-confirmation-checkpoint-127/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "e19412957d73b4c8f3dbb4cc3490f10fa4be7cb3ab0d182505be74440f724d6d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-236-wheels-confirmation-checkpoint-127/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "e19412957d73b4c8f3dbb4cc3490f10fa4be7cb3ab0d182505be74440f724d6d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-236-wheels-confirmation-checkpoint-127/journal.jsonl": "dc7056605a767d8b23bd7bc87775dd6779731c1fb5c181af1aaa3fb00c697c77",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-236-wheels-confirmation-checkpoint-127/retained-control/direct.json": "618c272d12b768c9acd389376e98566c7aa305e134111ab98290a51eda4736f5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-236-wheels-confirmation-checkpoint-127/retained-control/rebuilt.json": "bec3c3d54c2e2a93c3d5af64e82b109051207d612c97e944a56afef424eee7eb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-236-wheels-confirmation-checkpoint-127/retained-control/retire-direct.json": "3b4ee261bd99bc3a0aa9b1d69d6961479ce6d0449b54cbaf1bd09bf094103293",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-236-wheels-confirmation-checkpoint-127/retained-control/retire-rebuilt.json": "7bf02a8798a7498fa23baa6a2815eaa01fc09b5ac8f0a7a65a92080e4ba0c0d4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/admission.json": "32ab8daa24e1b338d0b8ef198d6c2516e512855b04f6b1291d960af2c09c0d56",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/journal.jsonl": "ea9fab812b013f24b11662ea5802a951d0b9d5c1d9677e3654ba60af2d43d8f4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/retained-control/cleanup-direct.json": "34e401fb7ea2a9248b478d94fbd788969ed85da05193ac2c9d061bd0e4808737",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/retained-control/cleanup-rebuilt.json": "5839016ef89522d9133f79efade63382cfb9cbefeae905f17e75d483a0526afe",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/retained-control/cleanup-source.json": "4016e8c55172cd135816acaf492092f3209b63daf3155a456a2f1ac62e8a87ce",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/retained-control/cleanup-terminal.json": "88684cabeb192103aeb20b9424bb5210d66d67298c1767e0990fb8ff5e6dca20",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/retained-control/direct.json": "759439f1e81833c6bb1ff50f9ef301096eedea89e6ab38df76dc5c9582351189",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/retained-control/readers-direct.xml": "c4435530cc1176bde1f9dccb562ed44fda76cba353ac035527cfd4a912b07830",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/retained-control/readers-rebuilt.xml": "bf7941a628090ffae61d766d43601885bf5849bbfce8b784450e4a39dcf2b0bd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/retained-control/readers-source.xml": "b3707a997042f1dc6d1eab08d5c20ba326480cf8419329dcaaccdb64a39330b3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/retained-control/rebuilt.json": "abe9ffad46338a8db6aa3d6c3862cc790974604a497c57ac950772b17acd2408",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/retained-control/restore.json": "6337a24b4149d88a883d93470069d31d72fc82763a4309a5591fb172e8da067d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-237-reader-confirmation-checkpoint-127/retained-control/source.json": "48b8b5feba2d4cbb678aea0dd957f6f550284962606e6ac36a350ed4ca2545c3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-confirmation-checkpoint-127/attempt-234-static-confirmation-checkpoint-127.outer.log": "522a4370ea38d9e8c361f09026376db1dc19d3ac778d41ee601a392d511b8876",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-confirmation-checkpoint-127/attempt-235-sdist-confirmation-checkpoint-127.outer.log": "0ca61947f9e748661c456bbb987907a6f80c86bc25e3ad511554acc8f7465878",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-confirmation-checkpoint-127/attempt-236-wheels-confirmation-checkpoint-127.outer.log": "3130f0c154e3ee0785c2f4c6cdd441295a0b59958577dcc7f11fcab024f9d522",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-confirmation-checkpoint-127/attempt-237-reader-confirmation-checkpoint-127.outer.log": "5dd2671d6ab59e919a0dbb9713ae9c621507df3c10b483ae4403f8b30c21cdb0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-confirmation-checkpoint-127/execute.sh": "a08223b679e73da8f6101db2f788ae9d7935512340a7636c80a3ccc828dcf8d8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-confirmation-checkpoint-127/prepare.py": "d189f0ac96f55c2179aadd37a758b752dfda354834d271f20cf5d6dff85a3bdf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-confirmation-checkpoint-127/verification-admission.md": "bfaded1e82c7bfe1082437690ba045fcb0ac404a353bc761e2224ce8b376ad61",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-confirmation-checkpoint-127/verify.py": "2aab6cd08f5e71a4cbd0b5c2b5794a50154b02eea0c2cfa03fad783d2317169f"
+  },
+  "preserved_checkpoint_sha256": {
+    "empty": "c1fef78b1e35ab615cf5930a09f4a8458477f39d4dd6046abedbab0b532fb440",
+    "full": "92de9396d328daae36974d7f84ea5080979151bfa98efc23366294ad3a7b11fb"
+  },
+  "prior_expiry_authority_gate": true,
+  "prior_installed_candidate": "3871c1afece30cd699eb08f4834d1ef1f892c012",
+  "prior_native_pairings": 24,
+  "producer": "abcb43c313f86bd7d692a79f28e33c0c89573784",
+  "producer_at_exit": "abcb43c313f86bd7d692a79f28e33c0c89573784",
+  "raw_opening_scope_closed": true,
+  "reader_cases_per_role": 281,
+  "refusal_emissions_converted": 89,
+  "roles": {
+    "direct": {
+      "cases": 281,
+      "junit_sha256": "c4435530cc1176bde1f9dccb562ed44fda76cba353ac035527cfd4a912b07830",
+      "native_imports": 0
+    },
+    "rebuilt": {
+      "cases": 281,
+      "junit_sha256": "bf7941a628090ffae61d766d43601885bf5849bbfce8b784450e4a39dcf2b0bd",
+      "native_imports": 0
+    },
+    "source": {
+      "cases": 281,
+      "junit_sha256": "b3707a997042f1dc6d1eab08d5c20ba326480cf8419329dcaaccdb64a39330b3",
+      "native_imports": 0
+    }
+  },
+  "source_change": "src/quantbt/diagnostics/regime_axis.py",
+  "status": "SCOPED_CONFIRMATION_CHECKPOINT_INSTALLED_PASS",
+  "tree": "fbb6302cdd3064e7950b6c3677cf38d380d0892c",
+  "verifier_output_sha256": "a2210133bd6f75066decde9eb9473687ca9852f96a6e5cd711913f2d2de1c698"
+}

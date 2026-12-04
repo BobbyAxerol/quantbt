@@ -1,0 +1,10 @@
+{
+  "schema": "quantbt.q12107.residual_profile.v1",
+  "default_universal_band": null,
+  "request_contract": "physical account + factor ID/unit + risk numeraire + target + nonnegative tolerance",
+  "fixture_band": {"target_variants": [0, 1], "tolerance": 0.1, "actual_delta": 2, "projected_delta": 1, "unit": "risk currency per price unit"},
+  "missing_policy": "delta/gamma/above_band null with factor status; never zero/false substitute",
+  "time_reducer": {"primitive": "products::residual::ResidualAccumulatorV1", "golden_absolute_residual_seconds": 27, "valid_above_band_seconds": 18, "unknown_intervals": "retained separately", "integration": "actual fill time-series collection pending08/11/12/15"},
+  "band_is_not_automatic_hedge_policy": true,
+  "tolerance_changed_after_outcomes": false
+}

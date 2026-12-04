@@ -1,0 +1,55 @@
+{
+  "actual_public_work": {
+    "caller_bytes": 1048576,
+    "cold_read_financial_replays": 0,
+    "fresh_process_restores": 9,
+    "native_books": 36,
+    "physical_original_fills": 77,
+    "retained_inherited_fills": 18
+  },
+  "advances": [
+    "R1",
+    "R2",
+    "R4",
+    "R5",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "artifact_sha256": {
+    "core_sdist": "71e295e442b9019b29bb6fd879cb5dcb0c6d5a691db668551ecebeceec4f9dfb",
+    "core_sdist_rebuilt_wheel": "414185da6aa8505dfd044cb552df00d861bcfbd7d9b091fae340039868aee78b",
+    "core_wheel": "414185da6aa8505dfd044cb552df00d861bcfbd7d9b091fae340039868aee78b",
+    "native_elf": "b5bb57a0ab36889e2ce3fce5c88652a02384cad3c175bd43f518655c7811e10d",
+    "native_wheel": "1ff3161f146cc98bfab0cb503a28d36232351aebfa39c08617b575e72b704f86"
+  },
+  "ci_release_push_calls": 0,
+  "default_promotion": false,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "full_inherited_custody_passed": false,
+  "nautilus_scope": "opt-in owned stop",
+  "observed_free_delta_bytes": 372260864,
+  "ohlc_paths": "declared",
+  "old_provider_refused_before_owner": true,
+  "original_rust_boundaries_missing": true,
+  "readback_sha256": "8b8b00ce613843a485be56201bd78562cdbc4d2cb7e87f0a56f929b2764a4e68",
+  "removed_scratch_logical_bytes": 449429124,
+  "retained_cold_harness_failures": [
+    "sdist-wheel-delay-cold-01",
+    "source-delay-cold-01",
+    "source-delay-cold-02",
+    "wheel-delay-cold-01"
+  ],
+  "route": "event_driven/orders/rust/audit/native_currency_v1/order_maintenance_latency_v1",
+  "rust_engine_ignored": 12,
+  "rust_engine_passed": 1035,
+  "schema_version": 1,
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "stale_maintenance_authority_refused_at_arrival": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pure_per_target": 3193,
+  "terminal_custody_sha256": "1075e83ad5fb9b400f9812e98df99e448bc91e89d2102d66e66697fbbe67b48d",
+  "whole_requested_program_complete": false
+}

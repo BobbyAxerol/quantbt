@@ -1,0 +1,425 @@
+{
+  "new_independent_requirement_records": 0,
+  "note": "Requirement records are not test counts; downstream statistics/replay/render/remote gates remain open.",
+  "original_register_records": 310,
+  "rows": [
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-01",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-02",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-03",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-04",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-05",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-06",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-07",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-08",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-09",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-10",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-11",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-12",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-13",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-14",
+      "status": "CONSTANT_RETURN_PREREQUISITE_ONLY_CORRELATION_Q12114_NOT_RUN"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-15",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-16",
+      "status": "SIMPLE_LOG_ALGEBRA_ONLY_PORTFOLIO_Q12114_NOT_RUN"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-17",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-18",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-19",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-20",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-21",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-22",
+      "status": "SAMPLE_PLAN_ONLY_COVARIANCE_Q12114_NOT_RUN"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-23",
+      "status": "ASOF_MEMBERSHIP_ONLY_ALLOCATOR_Q12114_NOT_RUN"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-24",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-25",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-26",
+      "status": "LINEAGE_COUNTS_ONLY_DIVERSITY_Q12114_NOT_RUN"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-27",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-35",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-36",
+      "status": "UNIVERSE_INVALIDATION_ONLY_COVARIANCE_Q12114_NOT_RUN"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-37",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-38",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-39",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "downstream": "Q12114_15_16_RETAIN_THEIR_OWNING_CLAIMS",
+      "evidence": "local_qualification.json",
+      "requirement": "API-40",
+      "status": "PASS_WITHIN_Q12113_SCOPE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-01",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-02",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-03",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-04",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-05",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-06",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-07",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-08",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-11",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-12",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-14",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-23",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "A121-24",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "R121-10",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "R121-16",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "CAU-12",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "CAU-15",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "ECO-09",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    },
+    {
+      "evidence": "local_qualification.json",
+      "requirement": "ECO-10",
+      "scope": "READ_ONLY_SNAPSHOT_NORMALIZATION_AND_INSTALLED_LOCAL_PUBLIC_API",
+      "status": "Q12113_CHILD_EVIDENCE_ONLY_NOT_CROSS_PHASE_CLOSURE"
+    }
+  ],
+  "schema": "quantbt.q12113.coverage.v1",
+  "test_cases": {
+    "tests.apf_q12113.test_boundaries_and_rights": [
+      "test_flow_boundary_peak_is_not_hidden_from_drawdown",
+      "test_investment_event_boundary_can_reveal_drawdown_without_investor_flow",
+      "test_insolvency_before_deposit_retains_crossing_not_fake_recapitalized_growth",
+      "test_explicit_recap_preserves_old_segment_boundary_loss",
+      "test_full_withdrawal_is_not_a_100_percent_investment_loss",
+      "test_same_timestamp_boundary_peak_and_opening_baseline_are_retained",
+      "test_straddling_is_oos_is_not_labeled_strict_oos",
+      "test_unavailable_valuation_is_masked_from_all_physical_outputs",
+      "test_incomplete_physical_horizon_not_reported_as_full_period",
+      "test_future_revision_mutation_cannot_change_asof_membership_or_result",
+      "test_baseline_existing_alpha_requires_explicit_update_action",
+      "test_simple_capital_algebra_is_not_a_log_mix",
+      "test_public_summary_keeps_requested_role_support_without_private_ids",
+      "test_exposure_availability_follows_returned_values_not_empty_table_presence",
+      "test_non_economic_capital_denominator_does_not_become_twr",
+      "test_shared_account_without_sleeve_attribution_stays_account_only",
+      "test_retired_alias_and_worker_retry_do_not_inflate_lineages_or_disappear",
+      "test_export_failure_never_leaves_a_successful_commit"
+    ],
+    "tests.apf_q12113.test_content_and_cache": [
+      "test_manifest_pin_rejects_semantic_table_tampering_and_resolver_relabel",
+      "test_immutable_payload_fast_identity_and_export_match_canonical_record",
+      "test_flow_correction_misses_cache_under_exact_same_plan_and_keeps_old_result",
+      "test_fx_correction_misses_cache_without_future_join"
+    ],
+    "tests.apf_q12113.test_current_source": [
+      "test_raw_financial_sources_and_legacy_scientific_contracts_are_unchanged",
+      "test_prior_exact_native_and_public_artifacts_are_retained",
+      "test_apf_level_r_needs_no_optimizer_plot_native_or_portal_dependency"
+    ],
+    "tests.apf_q12113.test_returns": [
+      "test_no_flow_and_canonical_metrics",
+      "test_begin_mid_end_deposit[0-100.0-150.0-165.0]",
+      "test_begin_mid_end_deposit[15768000000000000-100.0-150.0-165.0]",
+      "test_begin_mid_end_deposit[31536000000000000-110.0-160.0-160.0]",
+      "test_withdrawal_does_not_create_investment_drawdown",
+      "test_bankruptcy_retains_crossing_loss[0.0-1.0]",
+      "test_bankruptcy_retains_crossing_loss[-50.0-1.5]",
+      "test_no_negative_denominator_continuation_and_explicit_recap",
+      "test_unknown_flows_and_missing_boundary_never_infer_zero",
+      "test_investment_economics_are_not_investor_flows[FUNDING]",
+      "test_investment_economics_are_not_investor_flows[FEE]",
+      "test_investment_economics_are_not_investor_flows[INTEREST]",
+      "test_investment_economics_are_not_investor_flows[REWARD]",
+      "test_investment_economics_are_not_investor_flows[PNL]",
+      "test_investment_economics_are_not_investor_flows[BORROW_PRINCIPAL]",
+      "test_internal_transfer_has_linked_legs_and_scope_is_not_a_label",
+      "test_missing_not_flat_zero[MISSING]",
+      "test_missing_not_flat_zero[STALE]",
+      "test_missing_not_flat_zero[UNVALUED]",
+      "test_no_fill_still_has_held_asset_mark_to_market",
+      "test_revision_graph_mismatch_and_independent_carry",
+      "test_fx_depeg_and_no_future_join",
+      "test_immutable_after_copy_pickle_and_caller_mutation",
+      "test_decimal_independent_unitization_oracle_100_seeds",
+      "test_boundary_reconciliation_has_no_absolute_currency_epsilon",
+      "test_positive_tiny_nav_is_not_mislabeled_bankrupt_by_rounded_simple_return",
+      "test_constant_scale_log_and_simple_invariance",
+      "test_old_no_flow_reporting_contract_still_rejects_flows"
+    ],
+    "tests.apf_q12113.test_service": [
+      "test_service_and_apf_are_same_implementation_and_digest",
+      "test_cache_is_bound_to_flow_fx_role_revision_and_plan",
+      "test_bounded_cache_and_no_partial_output_for_resource_limit",
+      "test_universe_and_common_sample_change_invalidates_sample_plan",
+      "test_no_overlap_no_row_number_alignment",
+      "test_retrospective_role_stage_and_risk_mismatch_are_visible",
+      "test_report_copy_pickle_pages_and_public_disclosure",
+      "test_explicit_resampling_compounds_and_respects_gaps",
+      "test_legacy_explicit_mapping_and_real_result_adapter",
+      "test_mixed_data_roles_not_promoted_by_container_name"
+    ],
+    "tests.apf_q12113.test_sources": [
+      "test_folder_frame_resolver_parity_and_requested_order",
+      "test_catalog_and_bundle_are_detached_immutable_values",
+      "test_manifest_first_cutoff_does_not_read_heavy_tables",
+      "test_conflicting_eligible_key_is_rejected_even_when_not_requested",
+      "test_duplicate_runs_use_semantic_not_transport_identity",
+      "test_archive_member_paths_are_strictly_relative[../outside.json]",
+      "test_archive_member_paths_are_strictly_relative[/tmp/outside.json]",
+      "test_archive_member_paths_are_strictly_relative[tables/../x.json]",
+      "test_archive_member_paths_are_strictly_relative[tables//x.json]",
+      "test_archive_member_paths_are_strictly_relative[./x.json]",
+      "test_archive_member_paths_are_strictly_relative[file:///tmp/x.json]",
+      "test_archive_member_paths_are_strictly_relative[https://example.invalid/x]",
+      "test_archive_member_paths_are_strictly_relative[tables\\\\x.json]",
+      "test_strict_json_rejects_duplicate_and_nonfinite_fields[{\"x\":1,\"x\":2}]",
+      "test_strict_json_rejects_duplicate_and_nonfinite_fields[{\"x\":{\"y\":1,\"y\":2}}]",
+      "test_strict_json_rejects_duplicate_and_nonfinite_fields[{\"x\":NaN}]",
+      "test_strict_json_rejects_duplicate_and_nonfinite_fields[{\"x\":Infinity}]",
+      "test_strict_json_rejects_duplicate_and_nonfinite_fields[{\"x\":-Infinity}]",
+      "test_strict_json_rejects_duplicate_and_nonfinite_fields[{\"x\":1e999}]",
+      "test_table_json_rejects_nested_duplicate_fields",
+      "test_append_only_sealed_prefix_is_exact_and_immutable[COMMITTED-False]",
+      "test_append_only_sealed_prefix_is_exact_and_immutable[SEALED_PREFIX-True]",
+      "test_incomplete_commit_and_changed_commit_are_rejected",
+      "test_symlink_root_parent_and_table_parent_are_rejected",
+      "test_parent_symlink_swap_at_open_cannot_escape",
+      "test_exact_limits_and_global_duplicate_root_budget",
+      "test_resolver_cannot_relabel_manifest_or_return_uri",
+      "test_global_snapshot_rows_and_catalog_run_limits"
+    ]
+  }
+}

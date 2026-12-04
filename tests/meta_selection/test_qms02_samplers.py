@@ -84,17 +84,34 @@ def test_q2_t01_omitted_config_exact_released_search_and_account(mode, schedule)
         "equity",
         "positions",
         "stitched_signal",
-        "report",
-        "account_contract",
     ):
-        if field == "report":
-            extra = {"metric_population", "position_state_count", "period_expected_return_pct"}
-            assert set(actual[field]) - set(expected[field]) == extra
-            assert {key: actual[field][key] for key in expected[field]} == expected[field]
-            assert isinstance(actual[field]["metric_population"], dict)
-            assert actual[field]["position_state_count"] == expected[field]["num_trades"]
-        else:
-            assert actual[field] == expected[field], field
+        assert actual[field] == expected[field], field
+    assert actual["account_contract"] == expected["account_contract"] | {"liquidation_execution": None}
+
+    report = actual["report"]
+    frozen_report = expected["report"]
+    assert set(report) - set(frozen_report) == {
+        "metric_population", "position_state_count", "period_expected_return_pct",
+        "closed_outcomes_v1", "ohlcv_execution_assumptions_v1",
+    }
+    assert {key: report[key] for key in frozen_report} == frozen_report
+    assert isinstance(report["metric_population"], dict)
+    assert report["position_state_count"] == frozen_report["num_trades"]
+    outcomes = report["closed_outcomes_v1"]
+    assert outcomes["version"] == "quantbt.closed-outcomes-report.v1"
+    assert outcomes["status"] == "unavailable"
+    assert outcomes["reason"] == "typed executed-outcome source authority unavailable"
+    assert outcomes["source"] is None and outcomes["metrics"] == []
+    assert outcomes["closed_action"]["status"] == "unavailable"
+    assert outcomes["closed_action"]["metrics"] == []
+    assumptions = report["ohlcv_execution_assumptions_v1"]
+    assert assumptions["schema"] == "quantbt.ohlcv.execution-assumptions.v1"
+    assert assumptions["contract_id"] == "close_target_v2"
+    assert assumptions["sequence_basis"] == "CLOSE_TARGET_SIMULTANEOUS_ADVERSE_EXTREMES_RISK"
+    assert assumptions["target_admission"] == "sequential_symbol_order"
+    assert assumptions["certification_scope"] == "DECLARED_MODEL_ONLY"
+    assert assumptions["observed_intrabar_order"] is False
+    assert assumptions["joint_sequence_certified"] is False
     for field in (
         "params",
         "params_by_fold",
@@ -620,6 +637,7 @@ def test_q2_t08_installed_native_and_oracle_account_parity(recipe):
 
 def test_q2_t08_package_dependency_and_protected_financial_modules():
     import tomllib
+    from current_source_assertions import current_source_rejects_historical_certificate
 
     project = tomllib.loads((baseline.ROOT / "pyproject.toml").read_text())
     lock = tomllib.loads((baseline.ROOT / "uv.lock").read_text())
@@ -629,8 +647,7 @@ def test_q2_t08_package_dependency_and_protected_financial_modules():
     assert importlib.metadata.version("cmaes") == "0.12.0"
     identity = json.loads(baseline.MANIFEST.read_text())["source"]
     baseline.validate_identity(identity, historical=True)
-    from current_source_assertions import current_source_rejects_historical_certificate
-    current_source_rejects_historical_certificate(
+    current = current_source_rejects_historical_certificate(
         lambda: baseline.validate_identity(identity), error=ValueError,
     )
     old_versions = {
@@ -639,10 +656,16 @@ def test_q2_t08_package_dependency_and_protected_financial_modules():
             "package"
         ]
     }
-    assert {
-        (p["name"], {"quantbt-engine": "1.1.1", "quantbt-native": "0.4.2"}.get(p["name"], p["version"]))
-        for p in lock["package"] if p["name"] != "cmaes"
-    } == old_versions
+    current_versions = {(p["name"], p["version"]) for p in lock["package"]}
+    assert current_versions - old_versions == {
+        ("cmaes", "0.12.0"),
+        ("quantbt-engine", current["pair"]["core"]),
+        ("quantbt-native", current["pair"]["native"]),
+    }
+    assert old_versions - current_versions == {
+        ("quantbt-engine", "1.1.1"),
+        ("quantbt-native", "0.4.2"),
+    }
 
 
 def test_q2_t01_adaptive_trajectory_factory_and_public_observer_are_lossless():

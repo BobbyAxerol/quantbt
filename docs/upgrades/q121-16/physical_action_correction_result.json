@@ -1,0 +1,988 @@
+{
+  "broader_open": [
+    "general imported history and restore",
+    "general correction/funding/product composition",
+    "arbitrary earlier-end action reconstruction",
+    "multi-currency packages and shared ownership",
+    "general native margin/partial/async/FX/hedge"
+  ],
+  "capability": "financial_action_receipt_frontier_v1",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "5d61267f76fee58b96dc6ee6c73863ab2488a50e79c2c012926db91320b2b9f5",
+  "cold": {
+    "candidate_books": 30,
+    "corrections": 30,
+    "financial_owners": 0,
+    "incumbent_books": 6,
+    "original_order_fills": 120,
+    "replayed_fills": 0
+  },
+  "default_promotion": false,
+  "exact_artifacts": {
+    "native-wheel": "7bbd3c56c8d57eb393f441c1505bdd6207f86d7063755fd5ea0e48083e9ce531",
+    "sdist": "994f94678d7baff4d8c679ce76af6d997f1eec84fce480ba69e6712c7f6a4c28",
+    "sdist-wheel": "6518d27f6f25e5b73c7b35bf2c3fd375f38f2a70005a975b9652721a083f9e61",
+    "wheel": "6518d27f6f25e5b73c7b35bf2c3fd375f38f2a70005a975b9652721a083f9e61"
+  },
+  "general_status": "OPEN",
+  "maintained_native_per_target": 31,
+  "observed_free_delta_bytes": 102375424,
+  "outcomes": {
+    "cross-17-ordinary": {
+      "fees": [
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "fills": [
+        [
+          21,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          -2,
+          "96",
+          true
+        ],
+        [
+          23,
+          -1,
+          "98",
+          false
+        ],
+        [
+          220,
+          -1,
+          "108",
+          false
+        ],
+        [
+          24,
+          -1,
+          "105",
+          false
+        ]
+      ],
+      "full": [
+        0,
+        0,
+        0,
+        null,
+        2
+      ],
+      "received": [
+        [
+          302,
+          0,
+          14,
+          18
+        ],
+        [
+          320,
+          1,
+          31,
+          null
+        ],
+        [
+          304,
+          0,
+          22,
+          null
+        ]
+      ],
+      "scoped": [
+        0.0,
+        0.0,
+        0.0,
+        null,
+        2.0
+      ],
+      "terminal_times": [
+        null,
+        null
+      ]
+    },
+    "cross-24-delayed": {
+      "fees": [
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "fills": [
+        [
+          21,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          -2,
+          "96",
+          true
+        ],
+        [
+          23,
+          -1,
+          "98",
+          false
+        ],
+        [
+          220,
+          -1,
+          "108",
+          false
+        ],
+        [
+          24,
+          -1,
+          "105",
+          false
+        ]
+      ],
+      "full": [
+        0,
+        0,
+        0,
+        null,
+        2
+      ],
+      "received": [
+        [
+          302,
+          0,
+          32,
+          null
+        ],
+        [
+          320,
+          1,
+          31,
+          null
+        ],
+        [
+          304,
+          0,
+          22,
+          23
+        ]
+      ],
+      "scoped": [
+        0.0,
+        0.0,
+        0.0,
+        null,
+        2.0
+      ],
+      "terminal_times": [
+        null,
+        null
+      ]
+    },
+    "cross-24-ordinary": {
+      "fees": [
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "fills": [
+        [
+          21,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          -2,
+          "96",
+          true
+        ],
+        [
+          23,
+          -1,
+          "98",
+          false
+        ],
+        [
+          220,
+          -1,
+          "108",
+          false
+        ],
+        [
+          24,
+          -1,
+          "105",
+          false
+        ]
+      ],
+      "full": [
+        1,
+        -8,
+        3,
+        0.0,
+        1
+      ],
+      "received": [
+        [
+          302,
+          0,
+          14,
+          18
+        ],
+        [
+          320,
+          1,
+          31,
+          null
+        ],
+        [
+          304,
+          0,
+          22,
+          24
+        ]
+      ],
+      "scoped": [
+        1.0,
+        -8.0,
+        3.0,
+        0.0,
+        1.0
+      ],
+      "terminal_times": [
+        22,
+        null
+      ]
+    },
+    "cross-35-delayed": {
+      "fees": [
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "fills": [
+        [
+          21,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          -2,
+          "96",
+          true
+        ],
+        [
+          23,
+          -1,
+          "98",
+          false
+        ],
+        [
+          220,
+          -1,
+          "108",
+          false
+        ],
+        [
+          24,
+          -1,
+          "105",
+          false
+        ]
+      ],
+      "full": [
+        2,
+        -3,
+        6,
+        0.5,
+        0
+      ],
+      "received": [
+        [
+          302,
+          0,
+          32,
+          25
+        ],
+        [
+          320,
+          1,
+          31,
+          24
+        ],
+        [
+          304,
+          0,
+          22,
+          23
+        ]
+      ],
+      "scoped": [
+        1.0,
+        -8.0,
+        3.0,
+        0.0,
+        0.0
+      ],
+      "terminal_times": [
+        32,
+        31
+      ]
+    },
+    "cross-35-ordinary": {
+      "fees": [
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "fills": [
+        [
+          21,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          -2,
+          "96",
+          true
+        ],
+        [
+          23,
+          -1,
+          "98",
+          false
+        ],
+        [
+          220,
+          -1,
+          "108",
+          false
+        ],
+        [
+          24,
+          -1,
+          "105",
+          false
+        ]
+      ],
+      "full": [
+        2,
+        -3,
+        6,
+        0.5,
+        0
+      ],
+      "received": [
+        [
+          302,
+          0,
+          14,
+          18
+        ],
+        [
+          320,
+          1,
+          31,
+          25
+        ],
+        [
+          304,
+          0,
+          22,
+          24
+        ]
+      ],
+      "scoped": [
+        1.0,
+        5.0,
+        3.0,
+        1.0,
+        0.0
+      ],
+      "terminal_times": [
+        22,
+        31
+      ]
+    },
+    "isolated-17-ordinary": {
+      "fees": [
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "fills": [
+        [
+          21,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          -2,
+          "96",
+          true
+        ],
+        [
+          23,
+          -1,
+          "98",
+          false
+        ],
+        [
+          220,
+          -1,
+          "108",
+          false
+        ],
+        [
+          24,
+          -1,
+          "105",
+          false
+        ]
+      ],
+      "full": [
+        0,
+        0,
+        0,
+        null,
+        2
+      ],
+      "received": [
+        [
+          302,
+          0,
+          14,
+          18
+        ],
+        [
+          320,
+          1,
+          31,
+          null
+        ],
+        [
+          304,
+          0,
+          22,
+          null
+        ]
+      ],
+      "scoped": [
+        0.0,
+        0.0,
+        0.0,
+        null,
+        2.0
+      ],
+      "terminal_times": [
+        null,
+        null
+      ]
+    },
+    "isolated-24-delayed": {
+      "fees": [
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "fills": [
+        [
+          21,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          -2,
+          "96",
+          true
+        ],
+        [
+          23,
+          -1,
+          "98",
+          false
+        ],
+        [
+          220,
+          -1,
+          "108",
+          false
+        ],
+        [
+          24,
+          -1,
+          "105",
+          false
+        ]
+      ],
+      "full": [
+        0,
+        0,
+        0,
+        null,
+        2
+      ],
+      "received": [
+        [
+          302,
+          0,
+          32,
+          null
+        ],
+        [
+          320,
+          1,
+          31,
+          null
+        ],
+        [
+          304,
+          0,
+          22,
+          23
+        ]
+      ],
+      "scoped": [
+        0.0,
+        0.0,
+        0.0,
+        null,
+        2.0
+      ],
+      "terminal_times": [
+        null,
+        null
+      ]
+    },
+    "isolated-24-ordinary": {
+      "fees": [
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "fills": [
+        [
+          21,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          -2,
+          "96",
+          true
+        ],
+        [
+          23,
+          -1,
+          "98",
+          false
+        ],
+        [
+          220,
+          -1,
+          "108",
+          false
+        ],
+        [
+          24,
+          -1,
+          "105",
+          false
+        ]
+      ],
+      "full": [
+        1,
+        -8,
+        3,
+        0.0,
+        1
+      ],
+      "received": [
+        [
+          302,
+          0,
+          14,
+          18
+        ],
+        [
+          320,
+          1,
+          31,
+          null
+        ],
+        [
+          304,
+          0,
+          22,
+          24
+        ]
+      ],
+      "scoped": [
+        1.0,
+        -8.0,
+        3.0,
+        0.0,
+        1.0
+      ],
+      "terminal_times": [
+        22,
+        null
+      ]
+    },
+    "isolated-35-delayed": {
+      "fees": [
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "fills": [
+        [
+          21,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          -2,
+          "96",
+          true
+        ],
+        [
+          23,
+          -1,
+          "98",
+          false
+        ],
+        [
+          220,
+          -1,
+          "108",
+          false
+        ],
+        [
+          24,
+          -1,
+          "105",
+          false
+        ]
+      ],
+      "full": [
+        2,
+        -3,
+        6,
+        0.5,
+        0
+      ],
+      "received": [
+        [
+          302,
+          0,
+          32,
+          25
+        ],
+        [
+          320,
+          1,
+          31,
+          24
+        ],
+        [
+          304,
+          0,
+          22,
+          23
+        ]
+      ],
+      "scoped": [
+        1.0,
+        -8.0,
+        3.0,
+        0.0,
+        0.0
+      ],
+      "terminal_times": [
+        32,
+        31
+      ]
+    },
+    "isolated-35-ordinary": {
+      "fees": [
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "fills": [
+        [
+          21,
+          -1,
+          "95",
+          false
+        ],
+        [
+          21,
+          -2,
+          "96",
+          true
+        ],
+        [
+          23,
+          -1,
+          "98",
+          false
+        ],
+        [
+          220,
+          -1,
+          "108",
+          false
+        ],
+        [
+          24,
+          -1,
+          "105",
+          false
+        ]
+      ],
+      "full": [
+        2,
+        -3,
+        6,
+        0.5,
+        0
+      ],
+      "received": [
+        [
+          302,
+          0,
+          14,
+          18
+        ],
+        [
+          320,
+          1,
+          31,
+          25
+        ],
+        [
+          304,
+          0,
+          22,
+          24
+        ]
+      ],
+      "scoped": [
+        1.0,
+        5.0,
+        3.0,
+        1.0,
+        0.0
+      ],
+      "terminal_times": [
+        22,
+        31
+      ]
+    }
+  },
+  "plan": "quantbt.financial-action-plan.v6",
+  "removed_scratch_logical_bytes": 66219361,
+  "retained_harness_stops": [
+    "build-action-correction-core-artifacts-01"
+  ],
+  "retired_core_extraction_logical_bytes": 16964982,
+  "scratch_cleanup_complete": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pytest_per_target": 3319,
+  "unchanged_native_regression": {
+    "ignored": 12,
+    "passed": 1035,
+    "producer_commit": "66b7ee5"
+  },
+  "whole_inherited_custody_repeated": false,
+  "whole_requested_program_complete": false
+}

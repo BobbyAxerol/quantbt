@@ -1,0 +1,316 @@
+{
+  "schema": "quantbt.ri.apf_multi_size_qualification.v1",
+  "status": "LOCAL_SCOPE_COMPLETE",
+  "admission": {
+    "event": "ADMITTED",
+    "utc": "2026-11-28T14:21:26.035280+00:00",
+    "approval": "eb2daca steps APF multi-size screen under subsequent closure request",
+    "ri": "f0280c002f498c96af74c7e7ae314ec4163d7180",
+    "primary_candidate": "4953139a4822fa2115da31b1fe3c504ab00a22f8",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "primary_status": [
+      "M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json",
+      " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      " M docs/upgrades/q121-16/migration.md",
+      " M src/quantbt/backends/_native_event_rust.py",
+      " M src/quantbt/backends/native_bar_controller.py",
+      " M src/quantbt/backends/native_bar_controller_history.py",
+      " M src/quantbt/backends/native_bar_controller_restore.py",
+      " M src/quantbt/backends/native_bar_controller_state.py",
+      " M src/quantbt/backends/native_event_chronological_rust.py",
+      " M src/quantbt/backends/native_event_outcomes.py",
+      " M src/quantbt/backends/native_owned_execution.py",
+      " M src/quantbt/core/event_outcome_source.py",
+      " M tests/q12116/test_bar_controller_continuation.py",
+      " M tests/q12116/test_controller_history.py",
+      " M tests/q12116/test_event_outcomes.py",
+      " M tests/q12116/test_reactive_callback_window_contract.py",
+      " M tests/q12116/test_reactive_callback_window_rust_preflight.py",
+      " M upgrade/implement.md",
+      "?? docs/upgrades/q121-16/NATIVE_BAR_SOURCE_WINDOW_ADMISSION.md",
+      "?? docs/upgrades/q121-16/NATIVE_BAR_SOURCE_WINDOW_REPORT.md",
+      "?? docs/upgrades/q121-16/native_bar_source_window_result.json",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "detached_status": [
+      "?? tests/q12116/test_carry167_bulk_controller.py"
+    ],
+    "primary_handoff": "a61e4b09595564a772718213192e6f89048275c15aed307ac9cb36eb3599ce01",
+    "terminal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/exit-custody.json",
+    "native": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/native25-artifact.json",
+    "shared": [
+      "unified plan disjoint hunks",
+      "access/readback/financial reporting identity",
+      "Recorded spot corrections remain with Q121; RI scopes use retained close-order evidence or the public reset calibration"
+    ],
+    "owner": {
+      "Q121": "financial producer, native artifact and custody",
+      "RI": "coverage, installed controls and retained readback",
+      "Mode5": "sealed calibration, original observation and scheduler"
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-09/apf-multi-size-01/attempt-001/scratch"
+    ],
+    "scratch_inventory": [
+      "isolated Git export, objects and index",
+      "exact temporary consumers",
+      "package staging and extracted sdist",
+      "pytest and Python/Numba caches",
+      "throwaway copies of retained synthetic fixture and temporary exports"
+    ],
+    "expected": {
+      "max_studies_per_target": 0,
+      "max_sizes": 9,
+      "required_targets": 3,
+      "financial_replays_from_readback": 0,
+      "independent_reads": 0,
+      "install_targets": 2
+    },
+    "budget": {
+      "peak_bytes": 301989888,
+      "scratch_bytes": 234881024,
+      "retained_bytes": 67108864,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "timeout_seconds": 240,
+      "rss_bytes": 1073741824
+    },
+    "before": {
+      "bytes": 5869142016,
+      "inodes": 5568280
+    },
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+      "docs/upgrades/ri/ri-native-reset-panel.json": "0e0031c150282930e8f7cd80c77b2b18bdcf023a1fcb1e6500cb80af7dba9768",
+      "docs/upgrades/ri/ri-native-transition.json": "b9a5337e0f36aa38b6a29f8383ebd93d2949d0c5fc0c39c4f204ad10ca4c4eca",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/exit-custody.json": "828ed681af409caa7452fbcc516144d476e849da976f0eb62b9ee20c2ab05c8c",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/native25-artifact.json": "8c51233141487929373bd850fa358170b390b459fadb327459cd11fac9ca50ba",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/producer/core-artifacts.json": "13ad38de24ea01d544c8b4278d636ecba0d55429ec3e5ddfa6bdc161f7bc3189"
+    }
+  },
+  "verification": {
+    "sync": {
+      "q121": "4953139a4822fa2115da31b1fe3c504ab00a22f8",
+      "ri": "f0280c002f498c96af74c7e7ae314ec4163d7180",
+      "candidate_commit": "32e1b00c6e0817bf3c9ec27226d524f1805ca1b8",
+      "candidate_tree": "198c36e4b4e8d8487f11e28f001e7d20d6e33609",
+      "overlay_files": [
+        "src/quantbt/diagnostics/apf/regime_contracts.py",
+        "src/quantbt/diagnostics/apf/regime_comparison.py",
+        "tests/apf_q12114/test_regime_comparison.py"
+      ]
+    },
+    "targets": {
+      "source": {
+        "tests": 61,
+        "report_sha256": "f9db26d7afd3c899ceec629191cca6f785c1602e825840e070e6382773900770",
+        "retained_two_point_artifact_count": 4,
+        "readback_financial_replays": 0,
+        "wall_seconds": 18.12,
+        "max_rss_kib": 198756,
+        "test_log_sha256": "11cab9789f9b38be4edc4ce052a449516def665b53fbe9281703bb33b5091099",
+        "retained_single_log_sha256": "673ea42ecfc0f40b376c2bf40861d2ed3375aaea39c933822df4305e404a7eb4"
+      },
+      "wheel": {
+        "tests": 61,
+        "report_sha256": "f9db26d7afd3c899ceec629191cca6f785c1602e825840e070e6382773900770",
+        "retained_two_point_artifact_count": 4,
+        "readback_financial_replays": 0,
+        "wall_seconds": 18.59,
+        "max_rss_kib": 199184,
+        "test_log_sha256": "a7bcb2e305d520f2963fd0aac003c5aa10791fb511b7bdb450e94df428a00972",
+        "retained_single_log_sha256": "09d2d906860b425182f8401b9d50b7058c6c18237011b94b343cfd28a06d87d1"
+      },
+      "sdist-wheel": {
+        "tests": 61,
+        "report_sha256": "f9db26d7afd3c899ceec629191cca6f785c1602e825840e070e6382773900770",
+        "retained_two_point_artifact_count": 4,
+        "readback_financial_replays": 0,
+        "wall_seconds": 17.07,
+        "max_rss_kib": 197048,
+        "test_log_sha256": "4f927c9edcc144d52d5f25960cd77888611612d0fd578c7573f6fd7a652f73ae",
+        "retained_single_log_sha256": "a8ee67137637c360f8a51191f86eff6643ee6daa24519d7ab003485ced6d05b6"
+      }
+    },
+    "artifacts": {
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/apf-multi-size-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "ebba3af22055a7d61a6a47ed611adb78af53227dc14a1d5b1c21d840bbf040e7",
+        "bytes": 2425636
+      },
+      "sdist": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/apf-multi-size-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "a3a5d950860701a7397a36f44c9389e1d91de7ad490d7fbf4a81aca52b54792f",
+        "bytes": 2044087
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/apf-multi-size-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "ebba3af22055a7d61a6a47ed611adb78af53227dc14a1d5b1c21d840bbf040e7",
+        "bytes": 2425636
+      }
+    },
+    "package_members": 786,
+    "same_capital": {
+      "currency": "USD",
+      "funding": 100.0,
+      "active_sizes": [
+        0.1,
+        0.2
+      ],
+      "blocked_size": 0.7,
+      "zero_anchor": true,
+      "eligible_periods": 8,
+      "tail_status": "PARTIAL",
+      "estimate": "RETURN_MIXTURE",
+      "native_risk_qualified": false
+    },
+    "prior_two_point_artifacts": {
+      "COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842",
+      "dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+      "report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+      "ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d"
+    },
+    "protected_paths": 19,
+    "q121": {
+      "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+      "terminal_sha256": "828ed681af409caa7452fbcc516144d476e849da976f0eb62b9ee20c2ab05c8c",
+      "missing": 15988,
+      "changed": 3
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T14:26:43.105312+00:00",
+    "before": {
+      "bytes": 5855948800,
+      "inodes": 5568508
+    },
+    "after": {
+      "bytes": 5988712448,
+      "inodes": 5578927
+    },
+    "observed_free_bytes": 132763648,
+    "allocated_scratch_bytes": 132759552,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 76,
+    "reviewed_process_entries": 177,
+    "retained_bytes": 9620752
+  },
+  "custody_sha256": "75d1254fdb439e0a147efc2b02b70c6bec944c02f84235c35f32b45ee63ecaa0",
+  "log_receipts": [
+    {
+      "event": "END",
+      "key": "sync",
+      "utc": "2026-11-28T14:21:32.006862+00:00",
+      "exit_code": 0,
+      "sha256": "68516e0add05900af0304bdad7c94127ef6951360090dfdd91a5c81bf84fe63a"
+    },
+    {
+      "event": "END",
+      "key": "overlay",
+      "utc": "2026-11-28T14:23:11.804039+00:00",
+      "exit_code": 0,
+      "sha256": "014238fd3e68395962fa94da466ca43f46d7cb15012347b402b6e6e819fc08de"
+    },
+    {
+      "event": "END",
+      "key": "pack",
+      "utc": "2026-11-28T14:23:12.475548+00:00",
+      "exit_code": 0,
+      "sha256": "cc0d6ebf5701c370a189f562d0ccbd8fb780a0bdeca4524864856318b7e1937f"
+    },
+    {
+      "event": "END",
+      "key": "build",
+      "utc": "2026-11-28T14:23:20.210345+00:00",
+      "exit_code": 0,
+      "sha256": "397945ebe5bc2494ca3fa13a674872ead9ff6eae74fa7d3b6c10c0a98a36150f"
+    },
+    {
+      "event": "END",
+      "key": "qualify-source",
+      "utc": "2026-11-28T14:23:38.449002+00:00",
+      "exit_code": 0,
+      "sha256": "11cab9789f9b38be4edc4ce052a449516def665b53fbe9281703bb33b5091099"
+    },
+    {
+      "event": "END",
+      "key": "install-wheel",
+      "utc": "2026-11-28T14:23:39.013185+00:00",
+      "exit_code": 0,
+      "sha256": "5a042b926c6028d101eab442f5fc40fcc304b4efdf725a2a88f1f42899d82486"
+    },
+    {
+      "event": "END",
+      "key": "qualify-wheel",
+      "utc": "2026-11-28T14:23:57.808505+00:00",
+      "exit_code": 0,
+      "sha256": "a7bcb2e305d520f2963fd0aac003c5aa10791fb511b7bdb450e94df428a00972"
+    },
+    {
+      "event": "END",
+      "key": "install-sdist-wheel",
+      "utc": "2026-11-28T14:23:58.217290+00:00",
+      "exit_code": 0,
+      "sha256": "fe4395d0bb7582c4ec7d6be8d8212f3f7213d7716f9f2b0a04b3eba2a5648614"
+    },
+    {
+      "event": "END",
+      "key": "qualify-sdist-wheel",
+      "utc": "2026-11-28T14:24:15.462562+00:00",
+      "exit_code": 0,
+      "sha256": "4f927c9edcc144d52d5f25960cd77888611612d0fd578c7573f6fd7a652f73ae"
+    },
+    {
+      "event": "END",
+      "key": "retained-single-source",
+      "utc": "2026-11-28T14:25:32.603937+00:00",
+      "exit_code": 0,
+      "sha256": "673ea42ecfc0f40b376c2bf40861d2ed3375aaea39c933822df4305e404a7eb4"
+    },
+    {
+      "event": "END",
+      "key": "retained-single-wheel",
+      "utc": "2026-11-28T14:25:36.375090+00:00",
+      "exit_code": 0,
+      "sha256": "09d2d906860b425182f8401b9d50b7058c6c18237011b94b343cfd28a06d87d1"
+    },
+    {
+      "event": "END",
+      "key": "retained-single-sdist-wheel",
+      "utc": "2026-11-28T14:25:40.278477+00:00",
+      "exit_code": 0,
+      "sha256": "a8ee67137637c360f8a51191f86eff6643ee6daa24519d7ab003485ced6d05b6"
+    }
+  ],
+  "candidate_pack": {
+    "sha256": "9d98856123638bb3a0fdd3277fc10c8a7a670a8e1a7d3bff70b88de351919479",
+    "bytes": 1381881,
+    "candidate_commit": "32e1b00c6e0817bf3c9ec27226d524f1805ca1b8",
+    "candidate_tree": "198c36e4b4e8d8487f11e28f001e7d20d6e33609",
+    "exact_parents": [
+      "4953139a4822fa2115da31b1fe3c504ab00a22f8",
+      "f0280c002f498c96af74c7e7ae314ec4163d7180"
+    ]
+  },
+  "owners": {
+    "RI": "modeled one-axis reporting",
+    "APF": "mandate, mixture and funding",
+    "Q121": "native risk, original slot lifecycle and inherited custody"
+  },
+  "terminal_gates": {
+    "native_risk": "OPEN",
+    "matched_slots": "OPEN",
+    "independent": "OPEN",
+    "inherited": "OPEN",
+    "release": "OPEN"
+  }
+}

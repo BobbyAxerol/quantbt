@@ -10,6 +10,7 @@ from quantbt.core.research_audit import (
 )
 from quantbt.optimization.continuation.storage import read_checkpoint, write_checkpoint
 
+from . import audit_publication as publication
 from .identity import canonical, digest
 
 
@@ -45,7 +46,6 @@ class DiagnosticAudit:
         self.directory = Path(directory)
         if self.directory.exists():
             raise ValueError("fresh audit directory required; never overwrite historical evidence")
-        self.directory.mkdir(parents=True, mode=0o700)
         self._trials = set()
         self._chunk_refs = []
         self._sealed = False
@@ -56,8 +56,11 @@ class DiagnosticAudit:
         self.writer = ResearchAuditWriterV1(plan=ResearchRetentionPlanV1(
             financial_retention="compact", research_retention="full_trial_ledger",
             chunk_rows=chunk_rows, max_retained_chunks=max_chunks), export_hook=self._export)
+        publication.begin(self.directory)
 
     def _export(self, table, chunk_id, chunk):
+        if not publication.pending(self.directory):
+            raise ValueError("audit publication pending sentinel required before chunks")
         if not table.isascii() or not table.replace("_", "").isalnum():
             raise ValueError("safe table name required")
         name = chunk_id.replace(":", "-")+".json"
@@ -87,6 +90,8 @@ class DiagnosticAudit:
     def close(self, *, expected_trial_ids, expected_rows, cancelled=False, reason=None, missing_range=None):
         if self._sealed:
             raise ValueError("audit already sealed")
+        if not publication.pending(self.directory):
+            raise ValueError("audit publication pending sentinel required before completion")
         expected_trial_ids = tuple(expected_trial_ids)
         if len(set(expected_trial_ids)) != len(expected_trial_ids):
             raise ValueError("duplicate scheduled trial IDs")
@@ -104,19 +109,26 @@ class DiagnosticAudit:
         metadata = self.writer.metadata()
         if metadata["writer_state"] not in {"memory_complete", "canceled"}:
             raise ValueError("failed flush cannot become COMPLETE")
-        marker = dict(schema="quantbt.mode5.diagnostic_audit.v1",
+        marker = dict(schema=publication.COMPLETION_SCHEMA,
+            publication_version=publication.PUBLICATION_VERSION,
             status="PARTIAL_CANCELLED" if cancelled else "COMPLETE", chunks=self._chunk_refs,
-            source_writer=metadata, crash_durable="POSIX_LOCAL_CHUNKS_AND_FINAL_MARKER",
+            source_writer=metadata, crash_durable=publication.DURABILITY,
             expected_trial_ids=sorted(self._trials), scheduled_trial_ids=sorted(expected_trial_ids),
             expected_rows=dict(expected_rows), owned_bytes=self._owned_bytes, max_bytes=self.max_bytes)
         write_checkpoint(self.directory / "completion.json", canonical(marker))
         self._sealed = True
+        publication.release_pending(self.directory)
         return recover(self.directory)
 
 
 def recover(directory):
-    """Inspect committed chunks; absent final marker is always partial."""
+    """Inspect chunks without promoting pending or legacy durability claims.
+
+    V1 retains its logical status, but durability is LEGACY_UNCERTIFIED. A v2
+    marker is certified only after pending release; pending always means partial.
+    """
     directory = Path(directory)
+    has_pending = publication.pending(directory)
     rows, refs = {}, []
     for path in sorted(directory.glob("*-*.json")):
         if path.is_symlink():
@@ -134,10 +146,15 @@ def recover(directory):
         refs.append(dict(file=path.name, digest=digest(payload), rows=chunk.row_count, table=chunk.table_name))
         rows.setdefault(chunk.table_name, []).extend(chunk.to_records())
     marker_path = directory / "completion.json"
-    marker = json.loads(read_checkpoint(marker_path)) if marker_path.exists() else None
-    if marker is not None:
-        if (marker.get("schema") != "quantbt.mode5.diagnostic_audit.v1"
-                or sorted(marker["chunks"], key=lambda r: r["file"]) != refs):
+    if marker_path.is_symlink():
+        raise ValueError("symlinked audit completion record")
+    marker_exists = marker_path.exists()
+    marker = json.loads(read_checkpoint(marker_path)) if marker_exists else None
+    # Retain an observed pending state if release races this read.
+    has_pending = publication.pending(directory) or has_pending
+    if marker_exists:
+        publication.validate_version(marker, has_pending=has_pending)
+        if sorted(marker["chunks"], key=lambda r: r["file"]) != refs:
             raise ValueError("audit marker/chunk inventory mismatch")
         if marker["status"] not in {"COMPLETE", "PARTIAL_CANCELLED"}:
             raise ValueError("invalid audit completion status")
@@ -152,5 +169,9 @@ def recover(directory):
         for name, count in marker["source_writer"]["table_rows"].items():
             if count != len(rows.get(name, [])):
                 raise ValueError("table cardinality mismatch")
-    return dict(status="PARTIAL_INTERRUPTED" if marker is None else marker["status"],
-                rows=rows, chunks=refs, marker=marker)
+    durability = "NOT_CERTIFIED"
+    if marker is not None and not has_pending:
+        durability = ("LEGACY_UNCERTIFIED" if marker["schema"] == publication.LEGACY_SCHEMA
+                      else publication.DURABILITY)
+    return dict(status="PARTIAL_INTERRUPTED" if marker is None or has_pending else marker["status"],
+                rows=rows, chunks=refs, marker=marker, pending=has_pending, durability=durability)

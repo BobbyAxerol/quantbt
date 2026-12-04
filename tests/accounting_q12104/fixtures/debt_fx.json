@@ -1,0 +1,61 @@
+{
+  "schema": "q12104.reference.v1",
+  "evidence_status": "HAND_EXPECTATIONS_TESTS_NOT_RUN",
+  "scope": "Synthetic Q121-04 account arithmetic only; no venue calendars, admission, settlement policy or private alpha.",
+  "units": {"USD": "USD", "EUR": "EUR", "TOKEN": "TOKEN units", "fx": "USD per asset unit"},
+  "posting_quantum": {"USD": "0.01", "EUR": "0.01", "TOKEN": "0.001"},
+  "numeric_contract": "All supplied posting amounts lie exactly on their asset quantum. Decimal precision 50; no rounding-mode expectation or binary-float tolerance is selected here. NAV is unquantized reporting value.",
+  "cases": [
+    {
+      "case_id": "borrow_accrue_partial_pay_repay",
+      "reporting_asset": "USD",
+      "opening": {"assets": {"USD": "1000"}},
+      "opening_expected": {"assets": {"USD": "1000"}, "nav": "1000", "pnl_ex_external": "0", "fill_count": 0},
+      "hand_calculation": "Borrow: 1100-100=1000. Accrue: 1100-100-2.50=997.50. Partial pay: 1099-100-1.50=997.50. Final interest pay: 1097.50-100=997.50. Repay principal: 997.50-0=997.50. Interest expense is 2.50 once.",
+      "events": [
+        {"operation_id": "borrow-100", "timestamp_ns": 100, "sequence": 0, "kind": "borrow", "asset": "USD", "amount": "100", "expected": {"status": "COMMITTED", "assets": {"USD": "1100"}, "principal": {"USD": "100"}, "nav": "1000", "pnl_ex_external": "0", "external_flow_reporting": "0"}},
+        {"operation_id": "accrue-2.50", "timestamp_ns": 200, "sequence": 0, "kind": "accrue_interest", "asset": "USD", "amount": "2.50", "expected": {"assets": {"USD": "1100"}, "interest": {"USD": "2.50"}, "interest_expense": {"USD": "2.50"}, "nav": "997.50", "pnl_ex_external": "-2.50"}},
+        {"operation_id": "pay-1", "timestamp_ns": 200, "sequence": 1, "kind": "pay_interest", "asset": "USD", "amount": "1", "expected": {"assets": {"USD": "1099"}, "interest": {"USD": "1.50"}, "interest_expense": {"USD": "2.50"}, "nav": "997.50", "pnl_ex_external": "-2.50"}},
+        {"operation_id": "pay-1.50", "timestamp_ns": 300, "sequence": 0, "kind": "pay_interest", "asset": "USD", "amount": "1.50", "expected": {"assets": {"USD": "1097.50"}, "interest": {"USD": "0"}, "interest_expense": {"USD": "2.50"}, "nav": "997.50", "pnl_ex_external": "-2.50"}},
+        {"operation_id": "repay-100", "timestamp_ns": 400, "sequence": 0, "kind": "repay_principal", "asset": "USD", "amount": "100", "expected": {"assets": {"USD": "997.50"}, "principal": {"USD": "0"}, "interest": {"USD": "0"}, "interest_expense": {"USD": "2.50"}, "nav": "997.50", "external_flow_reporting": "0", "fill_count": 0}}
+      ]
+    },
+    {
+      "case_id": "opening_debt_capitalized_interest",
+      "reporting_asset": "USD",
+      "opening": {"assets": {"USD": "150"}, "principal": {"USD": "100"}},
+      "opening_expected": {"nav": "50", "principal": {"USD": "100"}},
+      "hand_calculation": "150-100=50; accrue 2 gives 48. Capitalization replaces payable interest 2 with principal 2: 150-102=48. Principal payment leaves cash 48, not a second expense.",
+      "events": [
+        {"operation_id": "accrue-2", "timestamp_ns": 100, "sequence": 0, "kind": "accrue_interest", "asset": "USD", "amount": "2", "expected": {"interest": {"USD": "2"}, "interest_expense": {"USD": "2"}, "nav": "48", "pnl_ex_external": "-2"}},
+        {"operation_id": "capitalize-2", "timestamp_ns": 100, "sequence": 1, "kind": "capitalize_interest", "asset": "USD", "amount": "2", "expected": {"assets": {"USD": "150"}, "principal": {"USD": "102"}, "interest": {"USD": "0"}, "interest_expense": {"USD": "2"}, "nav": "48"}},
+        {"operation_id": "repay-102", "timestamp_ns": 200, "sequence": 0, "kind": "repay_principal", "asset": "USD", "amount": "102", "expected": {"assets": {"USD": "48"}, "principal": {"USD": "0"}, "interest_expense": {"USD": "2"}, "nav": "48", "pnl_ex_external": "-2"}}
+      ]
+    },
+    {
+      "case_id": "foreign_asset_debt_claim_fx",
+      "reporting_asset": "USD",
+      "fx": {"EUR": "1.20", "TOKEN": "20"},
+      "opening": {"assets": {"USD": "100", "EUR": "10", "TOKEN": "5"}, "principal": {"EUR": "4", "TOKEN": "2"}, "interest": {"EUR": "1"}, "receivable": {"EUR": "2"}, "payable": {"EUR": "0.50"}},
+      "opening_expected": {"net_native": {"USD": "100", "EUR": "6.50", "TOKEN": "3"}, "nav": "167.80", "available": {"EUR": "10"}},
+      "hand_calculation": "Opening NAV=100+(10+2-4-1-0.50)*1.20+(5-2)*20=167.80 USD. EUR FX 1.50 adds 6.50*0.30=1.95 USD; TOKEN mark 25 adds 3*5=15 USD. Paying recognized claims/interest or principal leaves net units and NAV unchanged.",
+      "events": [
+        {"operation_id": "eur-fx-1.50", "timestamp_ns": 100, "sequence": 0, "kind": "fx", "asset": "EUR", "reporting_per_unit": "1.50", "expected": {"valuation_status": "VALID", "net_native": {"EUR": "6.50"}, "nav": "169.75", "pnl_ex_external": "1.95"}},
+        {"operation_id": "token-fx-25", "timestamp_ns": 200, "sequence": 0, "kind": "fx", "asset": "TOKEN", "reporting_per_unit": "25", "expected": {"net_native": {"TOKEN": "3"}, "nav": "184.75", "pnl_ex_external": "16.95"}},
+        {"operation_id": "pay-opening-interest", "timestamp_ns": 300, "sequence": 0, "kind": "pay_interest", "asset": "EUR", "amount": "1", "expected": {"assets": {"EUR": "9"}, "interest": {"EUR": "0"}, "net_native": {"EUR": "6.50"}, "nav": "184.75"}},
+        {"operation_id": "collect-receivable", "timestamp_ns": 300, "sequence": 1, "kind": "pay_receivable", "asset": "EUR", "amount": "2", "expected": {"assets": {"EUR": "11"}, "receivable": {"EUR": "0"}, "net_native": {"EUR": "6.50"}, "nav": "184.75"}},
+        {"operation_id": "repay-token", "timestamp_ns": 400, "sequence": 0, "kind": "repay_principal", "asset": "TOKEN", "amount": "2", "expected": {"assets": {"TOKEN": "3"}, "principal": {"TOKEN": "0"}, "net_native": {"EUR": "6.50", "TOKEN": "3"}, "nav": "184.75", "fill_count": 0}}
+      ]
+    },
+    {
+      "case_id": "missing_fx_is_not_zero",
+      "reporting_asset": "USD",
+      "opening": {"assets": {"USD": "100", "EUR": "5"}, "principal": {"EUR": "2"}},
+      "opening_expected": {"net_native": {"EUR": "3"}, "nav": null, "valuation_status": "MISSING_INPUT", "missing_inputs": ["fx:EUR"], "pnl_ex_external": null},
+      "hand_calculation": "Without EUR FX the 3 EUR net holding is unvalued, not zero. Supplying 1.20 gives 100+3*1.20=103.60 USD; no historical baseline PnL is invented.",
+      "events": [
+        {"operation_id": "supply-eur-fx", "timestamp_ns": 100, "sequence": 0, "kind": "fx", "asset": "EUR", "reporting_per_unit": "1.20", "expected": {"nav": "103.60", "valuation_status": "VALID", "missing_inputs": [], "pnl_ex_external": null, "fill_count": 0}}
+      ]
+    }
+  ]
+}

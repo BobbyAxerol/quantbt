@@ -1,0 +1,35 @@
+{
+  "native_producer": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "rows": [
+    {
+      "attached": "typed modeled static binding under its separate capability",
+      "conditional": "translation only for unsupported lowering variants",
+      "margin": "ordinary profile only",
+      "ordinary": "public fill witnessed",
+      "route": "OKXSwapExecutionAdapter.translate / existing modeled OrderCommand",
+      "scope": "OKX synthetic SWAP cross/net"
+    },
+    {
+      "attached": "unsupported",
+      "conditional": "distinct Algo service in translator",
+      "margin": "ordinary profile only",
+      "ordinary": "public fill witnessed",
+      "route": "BinanceUsdMExecutionAdapter.translate / existing modeled OrderCommand",
+      "scope": "Binance synthetic USD-M cross/net"
+    },
+    {
+      "attached": "unsupported",
+      "conditional": "separate lifecycle qualification",
+      "margin": "own settled cash and inventory",
+      "ordinary": "CashSpotVenueBindingV1 with Q121 /112 funded recorded cash spot; full uint32 account identity",
+      "route": "QuantBTEndpoint.simulate(financial_request=..., venue_binding=...)",
+      "scope": "synthetic cash spot owned inventory"
+    },
+    {
+      "route": "declared profile and native owner required",
+      "scope": "Exact ordinary net/hedge, isolated, account migration, option and venue PM",
+      "status": "BLOCKED_PROFILE/DATA for exact venue attribution"
+    }
+  ],
+  "schema": "quantbt.oma.account-product-order-matrix.v1"
+}

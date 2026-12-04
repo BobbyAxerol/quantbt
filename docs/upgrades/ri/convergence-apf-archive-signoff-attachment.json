@@ -1,0 +1,219 @@
+{
+  "schema": "quantbt.convergence.ri-apf-archive-signoff-attachment.v1",
+  "status": "PASS_SCOPED_CURRENT_APF_READER_ATTACHMENT_ALL_RI_SIGNOFFS_OPEN",
+  "audited_checkout": "020b005c338826f37a475f455c55b2e984b4b38c",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "bindings": {
+    "ri_signoff": {
+      "path": "docs/upgrades/ri/convergence-current-signoff-attachments.json",
+      "sha256": "c265ea5627e55e4d03ea3bba6c9967a7119e05a556c942728c66fe79987ad446",
+      "bytes": 43954
+    },
+    "prior_pre_ci": {
+      "path": "docs/upgrades/ri/convergence-pre-ci-signoff-evidence-successor.json",
+      "sha256": "b28eb717de78e2c9d1479d4399ef21132e8f5065bc3bb47cc05361e20dd3b7ba",
+      "bytes": 8921
+    },
+    "ri_handoff": {
+      "path": "docs/upgrades/ri/RI_CONVERGENCE_HANDOFF.md",
+      "sha256": "7aff3c8a62c90aed32383b882053452c46b18c83ae5205217f1df9c3bb18e2e7",
+      "bytes": 22026
+    },
+    "a122": {
+      "path": "docs/upgrades/q121-16/convergence-a122-installed-guards.json",
+      "sha256": "8a08427fa4dd3c5cbb0122f9350dadffb6f1577e676924ef04a426bc9415d2a6",
+      "bytes": 8595
+    },
+    "a119": {
+      "path": "docs/upgrades/q121-16/convergence-a119-public-followups.json",
+      "sha256": "0728fb4eddeda53663d835f675fe068a391083d4ca7e37ada29ef5ee93bfab69",
+      "bytes": 9514
+    },
+    "a106": {
+      "path": "docs/upgrades/ri/convergence-exact-installed-partition-receipt.json",
+      "sha256": "ff0f9f92b85b92a46320bcb5833497e3fe6c377e563728cfd6ec7a5eb18b44a4",
+      "bytes": 5253
+    },
+    "a080": {
+      "path": "docs/upgrades/ri/convergence-source-archive-carry-forward-receipt.json",
+      "sha256": "6e23101b8a883d593c977490cad5dbbe260ce4dbe5e1cafc47c20251c14c0a76",
+      "bytes": 2251
+    },
+    "a100": {
+      "path": "docs/upgrades/ri/convergence-predecessor-archive-readback-receipt.json",
+      "sha256": "555d41a472f8aa32c338f82a86a12500d899c6a29899804b0999e565ceb61974",
+      "bytes": 5701
+    }
+  },
+  "current_source": {
+    "sources": {
+      "path": "src/quantbt/diagnostics/apf/sources.py",
+      "sha256": "1c39855e22e658f5887a43084ed216082d112de4e1a2443d95b08e0314443ae6",
+      "bytes": 20981
+    },
+    "safe_io": {
+      "path": "src/quantbt/diagnostics/apf/safe_io.py",
+      "sha256": "1e71e96ec31eb188bcc31aa48c5c87229f0daab94312ad5f554edcafc0149c9d",
+      "bytes": 11881
+    },
+    "archive": {
+      "path": "src/quantbt/diagnostics/archive.py",
+      "sha256": "48af8a347cc4b69fe4c3eb39ccb72f1bf645d2304d07c2dc37e016cd02cb1a11",
+      "bytes": 10295
+    },
+    "evidence": {
+      "path": "src/quantbt/mode5/dossier/evidence.py",
+      "sha256": "6a70c2606cb20f117d9b2cf22ddf7e94222cc3730dda6968bcd8bacc94748e5b",
+      "bytes": 8296
+    }
+  },
+  "separate_routes": {
+    "qualified_here": "APF DirectoryEvidenceSource -> safe_io",
+    "existing_ri_route": "RI ArchiveReview -> EvidenceCatalog.require_ref/verify_current"
+  },
+  "affected_rows": {
+    "RI:SIGNOFF-20": {
+      "pre_ci": "Bind 15 APF directory controls (A122B) and six already counted RI reader controls (A106) per installed role. A100 retains ranked ownership/cutoff scope. Preserve 13 cited archive controls from the independent A080 source-only partition.",
+      "remaining": "Signed exact source inventory, authenticity, Original and required production grant/cutoff/readback remain under owner authority.",
+      "release": "OPEN"
+    },
+    "RI:SIGNOFF-08": {
+      "related_only": "Two explicit refusal cases for unsupported built-in schedules. Production Mode 1/4/5 remains under registered scope.",
+      "release": "OPEN"
+    },
+    "RI:SIGNOFF-10": {
+      "related_only": "A119 public APF API/CLI parity for one endpoint weights revision. RI dossier transport and panels retain independent gates.",
+      "release": "OPEN"
+    },
+    "RI:SIGNOFF-28": {
+      "related_only": "A119 public APF API/CLI parity for one fixture. Exact CI attachment and dossier/pilot scope remain independent.",
+      "release": "OPEN"
+    }
+  },
+  "proof_by_installed_role": {
+    "direct": {
+      "source_junit": "run/direct.xml",
+      "junit_sha256": "4c3c41120cb5ccc4f5e77696c8e991d98c2f287196fe847452e5f80abc1ab4db",
+      "directory": [
+        "tests.apf_q12113.test_archive_format_rejection::test_json_positive_control_uses_current_reader_and_same_public_route",
+        "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[npz]",
+        "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[parquet]",
+        "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[pickle]",
+        "tests.apf_q12113.test_archive_format_rejection::test_pickle_payload_labeled_json_is_not_unpickled",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[../outside.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[./x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[/tmp/outside.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[file:///tmp/x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[https://example.invalid/x]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables/../x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables//x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables\\\\x.json]",
+        "tests.apf_q12113.test_sources::test_parent_symlink_swap_at_open_cannot_escape",
+        "tests.apf_q12113.test_sources::test_symlink_root_parent_and_table_parent_are_rejected"
+      ],
+      "schedule_guard": [
+        "tests.q12115.test_acceptance_composition::test_unexposed_model_triggers_are_not_accepted_as_builtin_wfo_schedules[dynamic_refit]",
+        "tests.q12115.test_acceptance_composition::test_unexposed_model_triggers_are_not_accepted_as_builtin_wfo_schedules[namespace_only]"
+      ]
+    },
+    "rebuilt": {
+      "source_junit": "run/rebuilt.xml",
+      "junit_sha256": "8d41a749ffd618c3bf1d889408a4daa0957d4be8c89abf5f5f135e4da46ac1ae",
+      "directory": [
+        "tests.apf_q12113.test_archive_format_rejection::test_json_positive_control_uses_current_reader_and_same_public_route",
+        "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[npz]",
+        "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[parquet]",
+        "tests.apf_q12113.test_archive_format_rejection::test_non_json_descriptor_is_rejected_before_table_access[pickle]",
+        "tests.apf_q12113.test_archive_format_rejection::test_pickle_payload_labeled_json_is_not_unpickled",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[../outside.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[./x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[/tmp/outside.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[file:///tmp/x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[https://example.invalid/x]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables/../x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables//x.json]",
+        "tests.apf_q12113.test_sources::test_archive_member_paths_are_strictly_relative[tables\\\\x.json]",
+        "tests.apf_q12113.test_sources::test_parent_symlink_swap_at_open_cannot_escape",
+        "tests.apf_q12113.test_sources::test_symlink_root_parent_and_table_parent_are_rejected"
+      ],
+      "schedule_guard": [
+        "tests.q12115.test_acceptance_composition::test_unexposed_model_triggers_are_not_accepted_as_builtin_wfo_schedules[dynamic_refit]",
+        "tests.q12115.test_acceptance_composition::test_unexposed_model_triggers_are_not_accepted_as_builtin_wfo_schedules[namespace_only]"
+      ]
+    }
+  },
+  "post_ci_exact_rows": [
+    "RI:SIGNOFF-01",
+    "RI:SIGNOFF-11",
+    "RI:SIGNOFF-12",
+    "RI:SIGNOFF-19",
+    "RI:SIGNOFF-27",
+    "RI:SIGNOFF-28",
+    "RI:SIGNOFF-29"
+  ],
+  "total_ri_signoffs_open": 29,
+  "existing_ri_installed_roster": 501,
+  "existing_ri_source_only_roster": 130,
+  "new_ri_test_cases_claimed": 0,
+  "new_financial_runs": 0,
+  "hosted_ci_runs": 0,
+  "existing_ri_reader_subset": {
+    "direct": {
+      "junit": {
+        "bytes": 32914,
+        "path": ".maturin/convergence-acceptance/attempt-106/direct-reader.xml",
+        "sha256": "09af713a6b7090126e04e6994d8d90bc66c792db8c7e4821f6ae4922fd8e84d3"
+      },
+      "total_on_partition": 206,
+      "selected_ids": [
+        "tests.apf_q12114.test_regime_dossier::test_cli_refuses_changed_runs_and_source_bound_allocation_id",
+        "tests.apf_q12114.test_regime_dossier::test_failed_export_has_no_commit_marker_and_source_is_protected",
+        "tests.diagnostics.test_regime_mechanism::test_archive_permissions_cutoff_and_tamper_rechecked_on_warm_read",
+        "tests.diagnostics.test_regime_native_lifecycle_budget::test_native_lifecycle_budgets_every_granted_catalog_source[aggregate]",
+        "tests.diagnostics.test_regime_native_lifecycle_budget::test_native_lifecycle_budgets_every_granted_catalog_source[exact]",
+        "tests.diagnostics.test_regime_native_lifecycle_budget::test_native_lifecycle_budgets_every_granted_catalog_source[single_source]"
+      ]
+    },
+    "rebuilt": {
+      "junit": {
+        "bytes": 32914,
+        "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-reader.xml",
+        "sha256": "a7f6e6dd4071c3574f274be1b6ee1e9363bcb6d6556df3b5d38aa502db8375c8"
+      },
+      "total_on_partition": 206,
+      "selected_ids": [
+        "tests.apf_q12114.test_regime_dossier::test_cli_refuses_changed_runs_and_source_bound_allocation_id",
+        "tests.apf_q12114.test_regime_dossier::test_failed_export_has_no_commit_marker_and_source_is_protected",
+        "tests.diagnostics.test_regime_mechanism::test_archive_permissions_cutoff_and_tamper_rechecked_on_warm_read",
+        "tests.diagnostics.test_regime_native_lifecycle_budget::test_native_lifecycle_budgets_every_granted_catalog_source[aggregate]",
+        "tests.diagnostics.test_regime_native_lifecycle_budget::test_native_lifecycle_budgets_every_granted_catalog_source[exact]",
+        "tests.diagnostics.test_regime_native_lifecycle_budget::test_native_lifecycle_budgets_every_granted_catalog_source[single_source]"
+      ]
+    }
+  },
+  "existing_source_only_subset": {
+    "junit": {
+      "bytes": 20934,
+      "path": ".maturin/convergence-acceptance/attempt-080/source.xml",
+      "sha256": "77c961b05dd66fff39304302021d4303b482e0f9020a7f6d8ba52f4735833a04"
+    },
+    "total_on_partition": 130,
+    "selected_ids": [
+      "tests.q12116.test_carry167_native_reference::test_archive_rejects_unknown_supplement_dialects[None]",
+      "tests.q12116.test_carry167_native_reference::test_archive_rejects_unknown_supplement_dialects[True]",
+      "tests.q12116.test_carry167_native_reference::test_archive_rejects_unknown_supplement_dialects[]",
+      "tests.q12116.test_carry167_native_reference::test_archive_rejects_unknown_supplement_dialects[inline]",
+      "tests.q12116.test_carry167_native_reference::test_archive_rejects_unknown_supplement_dialects[native_refs_v2]",
+      "tests.q12116.test_carry167_native_reference::test_reference_archive_rehashed_final_census_still_fails_on_exhaustion",
+      "tests.q12116.test_carry167_native_reference::test_reference_archive_requires_original_native_source_at_readback[commit]",
+      "tests.q12116.test_carry167_native_reference::test_reference_archive_requires_original_native_source_at_readback[manifest]",
+      "tests.q12116.test_carry167_native_reference::test_reference_archive_requires_original_native_source_at_readback[missing]",
+      "tests.q12116.test_carry167_native_reference::test_reference_archive_resolves_each_original_account_and_complete_chunk_census",
+      "tests.q12116.test_carry167_native_reference::test_resealed_archive_supplement_cannot_reference_another_account_binding[account]",
+      "tests.q12116.test_carry167_native_reference::test_resealed_archive_supplement_cannot_reference_another_account_binding[native_binding_sha256]",
+      "tests.q12116.test_carry167_native_reference::test_resealed_archive_supplement_cannot_reference_another_account_binding[native_manifest_sha256]"
+    ]
+  }
+}

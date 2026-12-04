@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field, replace
 import hashlib
 import math
+import os
 from pathlib import Path
 from time import perf_counter_ns
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Union
@@ -51,7 +52,10 @@ from ..core.event import (
     ORDER_TYPE_STOP_LIMIT,
     ORDER_TYPE_STOP_MARKET,
     REJECT_INSUFFICIENT_MARGIN,
+    REJECT_INVALID_AMEND,
     REJECT_NONE,
+    REJECT_PARENT_OUTCOME_NOT_ELIGIBLE,
+    REJECT_MIN_NOTIONAL_AT_FILL,
     REJECT_REDUCE_ONLY_NO_POSITION,
     REJECT_UNKNOWN_ORDER,
     REJECT_UNSUPPORTED_ACTION,
@@ -72,11 +76,19 @@ from ..core.event_contracts import (
     LifecycleOrderStatus,
     WorkingOrderView,
     EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
-    EVENT_LIFECYCLE_V3_NEXT_OPEN,
-    get_event_clock_contract,
+    require_active_event_clock_contract,
     decide_bar_fill,
 )
-from ..core.constraints import build_quantity_constraints, quantize_signed_quantity
+from ..core.constraints import QuantityConstraints, build_quantity_constraints, quantize_signed_quantity
+from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2,deferred_target_quantity
+from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
+from .native_event_chronological import (
+    ChronologicalOHLCV1, check_risk, margin_allows_fill, point_fill,
+    process_bar as process_chronological_bar,
+)
+from ..core.event_chronology_contract import EVENT_LIFECYCLE_V4_CHRONOLOGICAL,CHRONOLOGICAL_CONTRACT_IDS
+from ..core.close_ingress import CloseIngressOHLCV1
+from .native_reactive_window import ReactiveWindowV1, retain_partial_owner
 from ..core.native_event_promotion import NativeBackendPolicy
 from ..core.arbitrage import (
     ArbitrageSpec,
@@ -165,6 +177,7 @@ from ._native_event_rust import (
     _build_rust_command_intent_report,
     resolve_native_event_backend,
 )
+from .native_event_fill_order import fill_order_from_events
 
 
 def _event_type_name(event_type: int) -> str:
@@ -191,8 +204,15 @@ _LEGACY_EVENT_TO_LIFECYCLE_KIND = {
     ORDER_EVENT_REJECT: LifecycleEventKind.REJECT,
 }
 
+_CHRONOLOGY_RUST_CAPABILITIES = (
+    "native_event_chronological_step_v1",
+    "native_event_chronological_order_views_v1",
+    "native_event_chronological_order_journal_v1",
+)
+
+
 def _event_engine_name(clock: EventClockContract, suffix: str) -> str:
-    version = "v3" if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN else "v2"
+    version = f"v{clock.contract_version}"
     return f"event_{version}_{suffix}"
 
 
@@ -213,8 +233,9 @@ class NativeEventConfig:
     audit_mode: Optional[str] = None
     oracle_sample_rate: float = 0.0
     oracle_sample_seed: int = 0
-    execution_contract: Union[str, EventClockContract] = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
+    execution_contract: Union[str, EventClockContract, ChronologicalOHLCV1] = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
     native_static_abi: str = "0.5"
+    native_order_ambiguity_capture_limit: int | None = None
     diagnostics: bool = False
     prepared_cache_max_bytes: int = 256 * 1024 * 1024
     prepared_cache_max_entries: int = 8
@@ -222,7 +243,13 @@ class NativeEventConfig:
     shadow_evidence_dir: Optional[str] = None
 
     def __post_init__(self) -> None:
-        validate_gross_cross_account(self.account)
+        clock = require_active_event_clock_contract(self.execution_contract)
+        from ..core.order_ambiguity import validate_native_order_ambiguity_limit
+        validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
+        from ..core.liquidation_closeout import require_closeout_support
+        require_closeout_support(self.account.liquidation_execution,
+            chronology=self.execution_contract, native_backend=self.native_backend)
+        validate_gross_cross_account(self.account, allow_liquidation_execution=True)
         defaults = ExecutionConfig()
         for name in ("fill_price_policy", "same_bar_policy", "allow_partial_fill", "reject_on_insufficient_margin"):
             if getattr(self.execution, name) != getattr(defaults, name):
@@ -246,7 +273,26 @@ class NativeEventConfig:
             raise ValueError("oracle_sample_rate must be between 0 and 1")
         object.__setattr__(self, "oracle_sample_rate", float(self.oracle_sample_rate))
         object.__setattr__(self, "oracle_sample_seed", int(self.oracle_sample_seed))
-        object.__setattr__(self, "execution_contract", get_event_clock_contract(self.execution_contract))
+        if isinstance(self.execution_contract,CloseIngressOHLCV1):
+            requested=str(self.native_backend or os.environ.get('QUANTBT_NATIVE_BACKEND','auto')).lower().strip()
+            if requested=='rust':
+                from ..core.order_group_policy import require_chronological_owner
+                require_chronological_owner(self.execution_contract,requested,self.reactive_runtime)
+            elif requested!='python':
+                raise NotImplementedError('close-ingress native transport is not yet qualified; explicit Python is required')
+        if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
+            if not isinstance(self.execution_contract, ChronologicalOHLCV1):
+                raise ValueError("V4 requires a ChronologicalOHLCV1 request with explicit path and opening clocks")
+            requested = str(self.native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip()
+            if self.execution_contract.fill_capacity is not None and requested=='rust':
+                from ..core.order_group_policy import require_chronological_owner
+                require_chronological_owner(self.execution_contract,requested,self.reactive_runtime)
+            elif self.execution_contract.fill_capacity is not None and requested!='python':
+                raise NotImplementedError('predeclared candle capacity currently requires explicit Python V4; native transport is not qualified')
+            if requested == "replay_certified" or self.reactive_runtime != "legacy_python_loop":
+                raise NotImplementedError("chronological V4 does not support replay or numeric co-runtime execution")
+        else:
+            object.__setattr__(self, "execution_contract", clock)
         object.__setattr__(self, "native_static_abi", _normalize_native_static_abi(self.native_static_abi))
         if self.native_backend is not None:
             selected = str(self.native_backend).lower().strip()
@@ -264,6 +310,12 @@ class NativeEventConfig:
             object.__setattr__(self, "backend_policy", selected_policy)
         if self.prepared_cache_max_bytes < 0 or self.prepared_cache_max_entries < 0:
             raise ValueError("prepared cache budgets must be >= 0")
+        from ..core.ohlcv_sequence_notice import warn_legacy_sequence
+        warn_legacy_sequence(clock.contract_id)
+
+    @property
+    def chronology(self) -> Optional[ChronologicalOHLCV1]:
+        return self.execution_contract if isinstance(self.execution_contract, ChronologicalOHLCV1) else None
 
 
 @dataclass(frozen=True, slots=True)
@@ -654,6 +706,17 @@ class _ReactiveOrderState:
     working_trigger: float = 0.0
     reject_code: int = 0
     trigger_armed: bool = False
+    aliases: tuple[str, ...] = ()
+    parent_facts: Optional[ParentOutcomeFacts] = None
+    terminal_event: str = ""
+    executed_qty: float = 0.0
+    executed_price: float = 0.0
+    executed_fee: float = 0.0
+    ambiguity_history: Optional[tuple[int, int]] = None
+    policy_disabled: bool = False
+    cancelled_qty: float = 0.0
+    target_units: Optional[float] = None
+    target_reducing: bool = False
 
 
 def _compact_score_command(command: OrderCommand) -> OrderCommand:
@@ -942,11 +1005,10 @@ class _OnlineScoreState:
 
 class _NativeEventReactiveSession:
     """
-    Lightweight per-bar state used only to feed reactive strategy callbacks.
+    Per-bar Python account owner for callbacks and chronological command tapes.
 
-    Final accounting still replays the emitted command tape through the Numba
-    v2 kernel once. Keeping this session Python-level avoids repeated compile
-    and report construction while preserving a single final source of truth.
+    Single-pass results read this authority. An explicitly requested legacy
+    replay certification is a separate comparison, never implied by this class.
     """
 
     def __init__(
@@ -968,7 +1030,39 @@ class _NativeEventReactiveSession:
         event_contract: Union[str, EventClockContract] = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
         retain_terminal_orders: bool = True,
         score_requirements: Optional[NativeEventScoreRequirements] = None,
+        chronology: Optional[ChronologicalOHLCV1] = None,
+        start_bar: int = 0,
+        end_bar: Optional[int] = None,
+        liquidation_execution=None,
     ) -> None:
+        from ..core.liquidation_closeout import require_closeout_support
+        require_closeout_support(liquidation_execution, chronology=chronology, native_backend='python')
+        self.liquidation_execution = liquidation_execution
+        self.window = ReactiveWindowV1.resolve(len(idx), start_bar, end_bar)
+        self.result_idx = self.window.result_index(idx)
+        if chronology is not None:
+            if not isinstance(chronology, ChronologicalOHLCV1):
+                raise TypeError("chronology requires ChronologicalOHLCV1")
+            if tuple(symbols) != tuple(market_arrays.symbols):
+                raise ValueError("chronology symbols must match prepared market columns")
+            if not np.isfinite(slippage) or not 0.0 <= slippage < 1.0:
+                raise ValueError("chronology slippage must be finite and in [0, 1)")
+            chronology.validate_market(idx, market_arrays, opens_arr)
+            if chronology.fill_capacity is not None:
+                chronology.fill_capacity.validate_quantity_steps(tuple(map(float,constraints.qty_step)))
+        self.chronology = chronology
+        self._chronology_policy_fingerprint = None if chronology is None else chronology.fingerprint
+        self._chronology_prices = (
+            None if chronology is None else market_arrays.closes[self.window.start].copy()
+        )
+        self._chronology_trace = {}
+        self._chronology_current_command = None
+        self._chronology_current_outcome = None
+        self._chronology_command_outcomes = []
+        self._chronology_source_commands = []
+        self._chronology_dropped_commands = []
+        self._chronology_liquidation = None
+        self._capacity_closeout = None
         self.idx = idx
         # ``DatetimeIndex.asi8`` is immutable for this validated market clock.
         # Keep one direct view for hot contexts instead of resolving the Pandas
@@ -992,7 +1086,7 @@ class _NativeEventReactiveSession:
         self.maintenance_ratio = float(maintenance_ratio)
         self.slippage = float(slippage)
         self.use_funding = bool(use_funding)
-        self.event_contract = get_event_clock_contract(event_contract)
+        self.event_contract = require_active_event_clock_contract(event_contract)
         self.retain_terminal_orders = bool(retain_terminal_orders)
         self.score_requirements = score_requirements
         self.retain_fill_ledger = bool(
@@ -1037,6 +1131,7 @@ class _NativeEventReactiveSession:
         self.orders: List[_ReactiveOrderState] = []
         self.pending: List[_ReactiveOrderState] = []
         self.id_to_order: Dict[str, _ReactiveOrderState] = {}
+        self.parent_outcomes = ParentOutcomeStore()
         self.scheduled: Dict[int, List[OrderCommand]] = {}
         self.fills_by_bar: Dict[int, List[NativeFillEvent]] = {}
         self.events_by_bar: Dict[int, List[NativeOrderEvent]] = {}
@@ -1050,10 +1145,21 @@ class _NativeEventReactiveSession:
         self.total_fee = 0.0
         self.total_funding = 0.0
         self.total_turnover = 0.0
+        self._bar_outcome_journal = None
         self.children_by_parent_id: Dict[str, List[_ReactiveOrderState]] = {}
         self.members_by_oco_group: Dict[str, List[_ReactiveOrderState]] = {}
+        self.closed_order_groups: set[tuple[str,str]] = set()
+        self.actual_fill_groups = {}
+        from ..core.strategy_inventory import StrategyInventoryBook
+        self.strategy_inventory = (None if chronology is None else StrategyInventoryBook(
+            symbols,contract_sizes,retain_details=self.retain_fill_ledger,quantity_steps=constraints.qty_step))
+        self.inventory_order_owners = {}
+        self.owned_protection_groups = {}
+        self._capacity_bar=-1
+        self._capacity_used=np.zeros(len(symbols),dtype=float)
+        self._capacity_total=np.zeros(len(symbols),dtype=float)
         self.expiry_by_bar: Dict[int, List[_ReactiveOrderState]] = {}
-        self.processed_bar = -1
+        self.processed_bar = self.window.start - 1
         self.generation = 0
         self.last_initial_margin = 0.0
         self.last_maintenance_margin = 0.0
@@ -1063,6 +1169,7 @@ class _NativeEventReactiveSession:
             symbols=self.symbols,
             constraints=self.constraints,
             contract_sizes=self.contract_sizes,
+            chronology=self.chronology,
         )
         self.empty_fills: tuple[NativeFillEvent, ...] = ()
         self.empty_events: tuple[NativeOrderEvent, ...] = ()
@@ -1088,7 +1195,7 @@ class _NativeEventReactiveSession:
             "commands_retimed": 0,
             "commands_quantized": 0,
         }
-        n_bars = len(idx)
+        n_bars = self.window.size
         n_syms = len(symbols)
         requirements = score_requirements
         self.equity_path = np.zeros(n_bars, dtype=np.float64) if requirements is None or requirements.need_equity_path else None
@@ -1105,11 +1212,19 @@ class _NativeEventReactiveSession:
             if requirements is not None and requirements.need_trade_stats
             else None
         )
-        self._record_bar(0)
+        self._record_bar(self.window.start)
 
     def schedule(self, bar: int, commands: Sequence[OrderCommand]) -> None:
-        if not commands or bar >= len(self.idx):
+        if not commands or bar < self.window.start or bar >= self.window.end:
             return
+        self.window.local(bar)
+        from ..core.order_group_policy import validate_fill_group_commands
+        validate_fill_group_commands(commands,self.chronology,'python',complete_batch=False)
+        if self.chronology is not None:
+            if bar <= self.window.start or bar <= self.processed_bar:
+                raise ValueError("chronology commands require an unprocessed bar after opening observation")
+            for command in commands:
+                self.chronology.validate_expiry(self.idx, command)
         self.scheduled.setdefault(int(bar), []).extend(commands)
 
     def release_bar_payload(self, bar: int) -> None:
@@ -1122,6 +1237,8 @@ class _NativeEventReactiveSession:
             self.events_by_bar.pop(int(bar), None)
 
     def process_bar(self, bar: int) -> None:
+        self.window.local(bar)
+        bar = int(bar)
         if bar <= self.processed_bar:
             return
         started_ns = perf_counter_ns()
@@ -1178,6 +1295,11 @@ class _NativeEventReactiveSession:
             liquidated=bool(self.liquidated),
             symbols=self.symbols_tuple,
             size_order=self.size_helper,
+            strategy_positions=(self.strategy_inventory.positions() if self.strategy_inventory is not None
+                                and self.strategy_inventory.enabled else {}),
+            strategy_inventory=(self.strategy_inventory.context_view(prices=self._chronology_prices,
+                account_positions=self.current_pos,account_pnl=self.equity-self.initial_capital)
+                if self.strategy_inventory is not None and self.strategy_inventory.enabled else {}),
             _timestamp_is_ns=True,
         )
 
@@ -1185,14 +1307,26 @@ class _NativeEventReactiveSession:
         """Freeze lazy Timestamp work performed during this engine run."""
 
         materialized = int(self._timestamp_materialization_counter[0])
+        self.execution_counters['parent_outcome_record_count'] = self.parent_outcomes.record_count
+        self.execution_counters['parent_outcome_alias_count'] = self.parent_outcomes.alias_count
         self.execution_counters["timestamp_objects_materialized"] = materialized
         self.execution_counters["timestamp_objects_materialized_during_run"] = materialized
+        self.execution_counters["context_market_snapshot_copy_bytes"] = (
+            int(self.execution_counters["contexts_materialized"]) * len(self.symbols) * 5 * 8
+        )
 
     def _process_single_bar(self, bar: int) -> None:
+        local_bar = self.window.local(bar)
+        if self.chronology is not None:
+            if bar == self.window.start:
+                self._record_bar(bar)
+                return
+            process_chronological_bar(self, bar)
+            return
         if self.liquidated:
             self._record_bar(bar)
             return
-        if bar > 0:
+        if bar > self.window.start:
             for s in range(len(self.symbols)):
                 p = self.current_pos[s]
                 if p != 0.0:
@@ -1201,11 +1335,11 @@ class _NativeEventReactiveSession:
                         * (self.market_arrays.closes[bar, s] - self.market_arrays.closes[bar - 1, s])
                         * self.contract_sizes[s]
                     )
-        if bar > 0 and self._liquidated_intrabar(bar):
+        if bar > self.window.start and self._liquidated_intrabar(bar):
             self._liquidate(bar, LIQ_INTRABAR)
             self._record_bar(bar)
             return
-        if bar > 0 and self.use_funding and self.market_arrays.is_funding_bar[bar]:
+        if bar > self.window.start and self.use_funding and self.market_arrays.is_funding_bar[bar]:
             funding_cost = 0.0
             for s in range(len(self.symbols)):
                 p = self.current_pos[s]
@@ -1219,8 +1353,8 @@ class _NativeEventReactiveSession:
             self.equity -= funding_cost
             self.total_funding += float(funding_cost)
             if self.funding_path is not None:
-                self.funding_path[bar] += funding_cost
-        if bar > 0:
+                self.funding_path[local_bar] += funding_cost
+        if bar > self.window.start:
             _, close_mm = self._refresh_close_margin(bar)
             if close_mm > 0.0 and self.equity <= close_mm:
                 self._liquidate(bar, LIQ_AFTER_FUNDING)
@@ -1238,17 +1372,19 @@ class _NativeEventReactiveSession:
         self._record_bar(bar)
 
     def _record_bar(self, bar: int) -> None:
-        if bar < 0 or bar >= len(self.idx):
-            return
+        if self.strategy_inventory is not None and self.strategy_inventory.enabled:
+            self.strategy_inventory.record(bar=bar,prices=self._chronology_prices,
+                account_positions=self.current_pos,account_pnl=self.equity-self.initial_capital)
+        local_bar = self.window.local(bar)
         init_margin, maint_margin = self._refresh_close_margin(bar)
         if self.equity_path is not None:
-            self.equity_path[bar] = float(self.equity)
+            self.equity_path[local_bar] = float(self.equity)
         if self.pos_path is not None:
-            self.pos_path[bar, :] = self.current_pos
+            self.pos_path[local_bar, :] = self.current_pos
         if self.initial_margin_path is not None:
-            self.initial_margin_path[bar] = float(init_margin)
+            self.initial_margin_path[local_bar] = float(init_margin)
         if self.maintenance_margin_path is not None:
-            self.maintenance_margin_path[bar] = float(maint_margin)
+            self.maintenance_margin_path[local_bar] = float(maint_margin)
         if self.online_score is not None and self.online_score.last_observed_bar != int(bar):
             self.online_score.observe(
                 self.idx.asi8[bar],
@@ -1260,10 +1396,40 @@ class _NativeEventReactiveSession:
             self.online_score.last_observed_bar = int(bar)
 
     def _apply_command(self, bar: int, command: OrderCommand) -> None:
+        if getattr(self, '_capacity_closeout', None) is not None:
+            from ..core.capacity_closeout import REJECT_LATCHED_LIQUIDATION_V2
+            self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
+                        reject_code=REJECT_LATCHED_LIQUIDATION_V2)
+            return
+        inventory=getattr(self,'strategy_inventory',None)
+        if command.strategy_id is not None:
+            if inventory is None:
+                raise ValueError('strategy_id requires chronological strategy inventory support')
+            inventory.enable()
+        if inventory is not None and inventory.enabled:
+            target=self._lookup_pending(command.target_order_id)
+            if target is not None and target.command.strategy_id!=command.strategy_id:
+                self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=11)
+                return
+        from .owned_protection import amend_policy,blocks_mutation as blocks_owned_mutation
+        if amend_policy(self,bar,command):return
+        if blocks_owned_mutation(self,command):
+            self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=12)
+            return
+        from .actual_fill_group import blocks_mutation,REJECT_ADAPTIVE_GROUP_CONFLICT
+        if blocks_mutation(self,command):
+            self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_ADAPTIVE_GROUP_CONFLICT)
+            return
         action = command.action
         if action is OrderAction.PLACE:
+            from .portfolio_target import supersede
+            supersede(self,bar,command)
             self._place_order(bar, command, "place")
         elif action is OrderAction.REPLACE:
+            from .fill_group_lifecycle import group_is_closed,REJECT_CLOSED_ORDER_GROUP
+            if group_is_closed(self,command):
+                self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_CLOSED_ORDER_GROUP)
+                return
             target = self._lookup_pending(command.target_order_id)
             if target is None:
                 self._event(
@@ -1275,10 +1441,13 @@ class _NativeEventReactiveSession:
                     reject_code=REJECT_UNKNOWN_ORDER,
                 )
             else:
+                aliases = tuple(alias for alias in dict.fromkeys((*target.aliases, command.order_id)) if alias)
+                if self._parent_attachment_rejected(command, aliases):
+                    self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
+                                reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
+                    return
                 self._cancel_state(bar, target, "replace", ORDER_STATUS_CANCELED, command)
-                replacement = self._place_order(bar, command, "replace")
-                if command.target_order_id and replacement is not None:
-                    self.id_to_order[command.target_order_id] = replacement
+                self._place_order(bar, command, "replace", aliases=aliases)
         elif action is OrderAction.CANCEL:
             target = self._lookup_pending(command.target_order_id)
             if target is None:
@@ -1304,8 +1473,19 @@ class _NativeEventReactiveSession:
                     reject_code=REJECT_UNKNOWN_ORDER,
                 )
             else:
-                if command.qty is not None and command.qty > 0.0:
-                    target.working_qty = float(command.qty)
+                quantity = command.qty
+                if quantity is not None and self.chronology is not None:
+                    from .native_event_quantity_amend import requested_amendment_quantity
+                    try:
+                        quantity = requested_amendment_quantity(self, target, quantity)
+                    except ValueError:
+                        quantity = 0.
+                    if quantity <= 0.:
+                        self._event(bar, command, "reject", ORDER_STATUS_REJECTED,
+                                    target_order_id=command.target_order_id, reject_code=REJECT_INVALID_AMEND)
+                        return
+                if quantity is not None and quantity > 0.0:
+                    target.working_qty = float(quantity)
                 if command.price is not None and command.price > 0.0:
                     target.working_price = float(command.price)
                 if command.trigger_price is not None and command.trigger_price > 0.0:
@@ -1314,7 +1494,11 @@ class _NativeEventReactiveSession:
         elif action is OrderAction.CANCEL_ALL:
             targets = self.pending if self._cancel_all_unfiltered(command) else tuple(self.pending)
             for target in targets:
-                if self._is_pending(target) and self._cancel_all_matches(command, target.command):
+                if (self._is_pending(target) and self._cancel_all_matches(command, target.command)
+                        and (inventory is None or not inventory.enabled
+                             or target.command.strategy_id==command.strategy_id)):
+                    from .owned_protection import preserve_on_cancel_all
+                    if preserve_on_cancel_all(self,target):continue
                     self._cancel_state(bar, target, "cancel", ORDER_STATUS_CANCELED, command)
             self._event(bar, command, "cancel", ORDER_STATUS_FILLED)
         else:
@@ -1326,84 +1510,223 @@ class _NativeEventReactiveSession:
                 reject_code=REJECT_UNSUPPORTED_ACTION,
             )
 
-    def _place_order(self, bar: int, command: OrderCommand, event_name: str) -> Optional[_ReactiveOrderState]:
+    def _parent_attachment_rejected(self, command: OrderCommand, aliases: tuple[str, ...]) -> bool:
+        if command.activation_policy is OrderActivationPolicy.IMMEDIATE:
+            return False
+        if (self.strategy_inventory is not None and self.strategy_inventory.enabled
+                and self.inventory_order_owners.get(command.parent_order_id)!=command.strategy_id):
+            return True
+        parent_id = command.parent_order_id
+        visited = set()
+        while parent_id:
+            if parent_id in aliases or parent_id in visited:
+                return True
+            visited.add(parent_id)
+            state = self._lookup_pending(parent_id)
+            if state is None or not state.waiting_parent:
+                break
+            parent_id = state.command.parent_order_id
+        facts = self.parent_outcomes.lookup(command.parent_order_id)
+        return bool(facts is not None and facts.terminal and not self._parent_eligible(command, facts))
+
+    @staticmethod
+    def _parent_eligible(command: OrderCommand, facts: ParentOutcomeFacts) -> bool:
+        return (facts.ever_filled if command.activation_policy is OrderActivationPolicy.ON_PARENT_FIRST_FILL
+                else facts.full_fill_reached)
+
+    def _place_order(
+        self, bar: int, command: OrderCommand, event_name: str, *, aliases: tuple[str, ...] = (),
+    ) -> Optional[_ReactiveOrderState]:
         if command.symbol is None or command.symbol not in self.symbol_to_col:
             self._event(bar, command, "reject", ORDER_STATUS_REJECTED)
             return None
-        stored_command = _compact_score_command(command) if self.compact_score_state else command
+        from .fill_group_lifecycle import group_is_closed,REJECT_CLOSED_ORDER_GROUP
+        if group_is_closed(self,command):
+            self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_CLOSED_ORDER_GROUP)
+            return None
+        from .actual_fill_group import admits_place,REJECT_ADAPTIVE_GROUP_CONFLICT
+        if not admits_place(self,command):
+            self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_ADAPTIVE_GROUP_CONFLICT)
+            return None
+        from .owned_protection import admits as admits_owned
+        if not admits_owned(self,command):
+            self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=12)
+            return None
+        aliases = tuple(alias for alias in dict.fromkeys((*aliases, command.order_id)) if alias)
+        if self.strategy_inventory is not None and self.strategy_inventory.enabled:
+            if command.oco_group_id and any(self._is_pending(s) and
+                    s.command.oco_group_id==command.oco_group_id and
+                    s.command.strategy_id!=command.strategy_id for s in self.pending):
+                self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=11)
+                return None
+            if len(self.inventory_order_owners)+len(aliases)>self.strategy_inventory.limit:
+                raise ValueError('strategy inventory order owner capacity exceeded before placement')
+        if self._parent_attachment_rejected(command, aliases):
+            self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
+                        reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
+            return None
+        admits_place(self,command,commit=True)
+        admits_owned(self,command,commit=True)
+        if self.strategy_inventory is not None and self.strategy_inventory.enabled:
+            for alias in aliases:
+                self.inventory_order_owners[alias]=command.strategy_id
+        parent = self.parent_outcomes.lookup(command.parent_order_id)
+        late_activation = (command.activation_policy is not OrderActivationPolicy.IMMEDIATE
+                           and parent is not None and self._parent_eligible(command, parent))
+        # V4 cancel scopes can match campaign/cycle/level metadata. Retention
+        # must not strip facts that participate in financial order selection.
+        stored_command = (_compact_score_command(command)
+            if self.compact_score_state and self.chronology is None else command)
         state = _ReactiveOrderState(
             command=stored_command,
             command_index=self.command_seq,
             symbol_col=self.symbol_to_col[command.symbol],
-            active=command.activation_policy is OrderActivationPolicy.IMMEDIATE,
-            waiting_parent=command.activation_policy is not OrderActivationPolicy.IMMEDIATE,
+            active=command.activation_policy is OrderActivationPolicy.IMMEDIATE or late_activation,
+            waiting_parent=command.activation_policy is not OrderActivationPolicy.IMMEDIATE and not late_activation,
             working_qty=0.0 if command.qty is None else float(command.qty),
             working_price=0.0 if command.price is None else float(command.price),
             working_trigger=0.0 if command.trigger_price is None else float(command.trigger_price),
+            aliases=aliases,
+            parent_facts=self.parent_outcomes.register(command.order_id, aliases),
         )
         self.command_seq += 1
         self.pending.append(state)
         if self.retain_terminal_orders:
             self.orders.append(state)
-        if command.order_id:
-            self.id_to_order[command.order_id] = state
-        if command.parent_order_id:
+        for alias in aliases:
+            self.id_to_order[alias] = state
+        if command.parent_order_id and state.waiting_parent:
             self.children_by_parent_id.setdefault(command.parent_order_id, []).append(state)
         if command.oco_group_id:
             self.members_by_oco_group.setdefault(command.oco_group_id, []).append(state)
-        if command.expires_at is not None:
+        if command.expires_at is not None and self.chronology is None:
             expiry_bar = max(self._expiry_bar(command.expires_at), int(bar) + 1)
-            if 0 <= expiry_bar < len(self.idx):
+            if self.window.start <= expiry_bar < self.window.end:
                 self.expiry_by_bar.setdefault(expiry_bar, []).append(state)
         self._active_snapshot_dirty = True
         self._event(bar, command, event_name, ORDER_STATUS_PENDING)
+        if late_activation:
+            self._event(bar, command, 'activate', ORDER_STATUS_PENDING,
+                        related_order_id=parent.primary_id)
+        if command.owned_protection is not None:
+            from .owned_protection import synchronize
+            synchronize(self,bar)
         return state
 
     def _match_orders(self, bar: int) -> None:
-        for state in tuple(self.pending):
+        matching_queue = [state for state in self.pending if state.active and state.status == ORDER_STATUS_PENDING]
+        cursor = 0
+        while cursor < len(matching_queue):
+            state = matching_queue[cursor]
+            cursor += 1
             if not state.active or state.status != ORDER_STATUS_PENDING:
                 continue
+            if state.command.portfolio_target is not None:
+                from .portfolio_target import resolve
+                if not resolve(self,bar,state):continue
             command = state.command
+            reducing = command.reduce_only or getattr(state,'target_reducing',False)
             if command.side is None or command.order_type is None:
                 continue
-            touched, exec_price, trigger_armed, _, _ = self._touched_price(
+            from .owned_protection import ready_to_fill
+            if not ready_to_fill(self,state):
+                state.status=ORDER_STATUS_REJECTED;state.reject_code=12
+                self._event(bar,command,'reject',state.status,reject_code=12);self._terminalize_state(state)
+                continue
+            point = None if self._chronology_prices is None else float(self._chronology_prices[state.symbol_col])
+            was_armed = state.trigger_armed
+            touched, exec_price, trigger_armed, _, ambiguity = self._touched_price(
                 command.order_type,
                 command.side,
                 state.working_price,
                 state.working_trigger,
                 state.trigger_armed,
-                self.opens_arr[bar, state.symbol_col],
-                self.market_arrays.highs[bar, state.symbol_col],
-                self.market_arrays.lows[bar, state.symbol_col],
-                self.market_arrays.closes[bar, state.symbol_col],
+                self.opens_arr[bar, state.symbol_col] if point is None else point,
+                self.market_arrays.highs[bar, state.symbol_col] if point is None else point,
+                self.market_arrays.lows[bar, state.symbol_col] if point is None else point,
+                self.market_arrays.closes[bar, state.symbol_col] if point is None else point,
             )
             state.trigger_armed = trigger_armed
+            if self.retain_terminal_orders:
+                previous = state.ambiguity_history
+                if previous is None or previous[1] == 0:
+                    state.ambiguity_history = (int(bar), int(ambiguity)) if ambiguity else (-1, 0)
+            if self.chronology is not None and trigger_armed and not was_armed:
+                self._event(bar, command, "trigger", ORDER_STATUS_PENDING)
+                if command.owned_protection is not None and command.reduce_only:
+                    from .owned_protection import entries_stop
+                    entries_stop(self,bar,state)
             if not touched:
+                if (self.chronology is not None and not trigger_armed
+                    and command.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT)):
+                    continue
                 if command.tif in (TimeInForce.GTC, TimeInForce.GTD):
                     continue
                 self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
                 continue
 
-            qty = float(state.working_qty)
+            original_working_qty = float(state.working_qty)
+            qty = original_working_qty
             side_sign = command.side.sign
-            if command.reduce_only:
+            if reducing:
                 current = self.current_pos[state.symbol_col]
+                if self.strategy_inventory is not None and self.strategy_inventory.enabled:
+                    current=self.strategy_inventory.quantity(command.strategy_id,state.symbol_col)
                 if current == 0.0 or (current > 0.0 and side_sign > 0) or (current < 0.0 and side_sign < 0):
                     state.reject_code = REJECT_REDUCE_ONLY_NO_POSITION
                     self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
                     continue
                 qty = min(qty, abs(current))
 
+            from .chronological_capacity import quantity as capacity_quantity,configured as capacity_configured
+            qty=capacity_quantity(self,state,qty)
+            step=float(self.constraints.qty_step[state.symbol_col])
+            if self.chronology is not None and step>0.:
+                from ..core.quantity_lattice import normalize_lot_quantity
+                qty=normalize_lot_quantity(float(qty),step)
+            if qty<=0.:
+                if command.tif not in (TimeInForce.GTC,TimeInForce.GTD):
+                    self._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,command)
+                continue
+            if self.chronology is not None:
+                requested_leaves=(normalize_lot_quantity(original_working_qty,step) if step>0. else original_working_qty)
+                parent_fully_filled=qty>=requested_leaves
+            else:
+                parent_fully_filled = qty + 1e-12 >= original_working_qty
+            if command.tif is TimeInForce.FOK and not parent_fully_filled:
+                self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
+                continue
+            if (capacity_configured(self) and not reducing
+                    and qty<self.constraints.min_qty[state.symbol_col]):
+                state.status=ORDER_STATUS_REJECTED;state.reject_code=13
+                self._event(bar,command,'reject',state.status,reject_code=13);self._terminalize_state(state)
+                continue
+
             delta = qty * side_sign
+            if self.strategy_inventory is not None:
+                self.strategy_inventory.check_capacity(command.strategy_id,state.symbol_col)
             cs = float(self.contract_sizes[state.symbol_col])
-            close = float(self.market_arrays.closes[bar, state.symbol_col])
+            close = float(self.market_arrays.closes[bar, state.symbol_col] if self._chronology_prices is None
+                          else self._chronology_prices[state.symbol_col])
             trade_notional = abs(delta) * float(exec_price) * cs
+            if (self.chronology is not None and not reducing
+                and trade_notional < self.constraints.min_notional[state.symbol_col]):
+                state.status = ORDER_STATUS_REJECTED
+                state.reject_code = REJECT_MIN_NOTIONAL_AT_FILL
+                self._event(bar, command, "reject", state.status, reject_code=state.reject_code)
+                self._terminalize_state(state)
+                continue
             fee_cost = trade_notional * float(self.fee_rates[state.symbol_col])
-            required, cur_im = self._margin_required(bar, state.symbol_col, delta, float(exec_price), fee_cost)
-            if not _event_margin_allows_fill(
-                command.reduce_only, self.current_pos[state.symbol_col], delta,
-                self.equity, cur_im, required, close, float(exec_price), cs, fee_cost,
-            ):
+            if self.chronology is not None:
+                allows_fill = margin_allows_fill(self, bar, state.symbol_col, delta, float(exec_price),
+                                                  fee_cost, reducing)
+            else:
+                required, cur_im = self._margin_required(bar, state.symbol_col, delta, float(exec_price), fee_cost)
+                allows_fill = _event_margin_allows_fill(
+                    command.reduce_only, self.current_pos[state.symbol_col], delta,
+                    self.equity, cur_im, required, close, float(exec_price), cs, fee_cost,
+                )
+            if not allows_fill:
                 state.status = ORDER_STATUS_REJECTED
                 state.reject_code = REJECT_INSUFFICIENT_MARGIN
                 self._event(
@@ -1416,64 +1739,61 @@ class _NativeEventReactiveSession:
                 self._terminalize_state(state)
                 continue
 
-            self.equity += delta * (close - float(exec_price)) * cs - fee_cost
-            self.current_pos[state.symbol_col] += delta
-            self.margin_dirty = True
-            if self.fee_path is not None:
-                self.fee_path[bar] += fee_cost
-            if self.turnover_path is not None:
-                self.turnover_path[bar] += trade_notional
-            self.total_fee += float(fee_cost)
-            self.total_turnover += float(trade_notional)
-            state.status = ORDER_STATUS_FILLED
-            fill = None
-            if self.emit_context_fills or self.retain_fill_ledger:
-                fill = NativeFillEvent(
-                    timestamp=self.idx[bar],
-                    symbol=command.symbol or self.symbols[state.symbol_col],
-                    side=command.side,
-                    qty=float(qty),
-                    price=float(exec_price),
-                    fee=float(fee_cost),
-                    order_id=command.order_id,
-                    tag=command.tag,
-                    campaign_id=command.metadata.get("campaign_id"),
-                    cycle_id=command.metadata.get("cycle_id"),
-                    level_id=command.metadata.get("level_id"),
-                    parent_order_id=command.parent_order_id,
-                    oco_group_id=command.oco_group_id,
-                    metadata=dict(command.metadata),
-                )
-            if self.emit_context_fills:
-                self.fills_by_bar.setdefault(bar, []).append(fill)
-            self.fill_count += 1
-            if self.retain_fill_ledger and fill is not None:
-                self.fills.append(fill)
-            self._event(bar, command, "fill", ORDER_STATUS_FILLED)
-            self._terminalize_state(state)
-            self._activate_children(bar, state)
+            from .native_event_commit import commit_execution
+            commit_execution(self,bar,state,qty=qty,exec_price=exec_price,fee_cost=fee_cost,
+                close=close,trade_notional=trade_notional,parent_fully_filled=parent_fully_filled)
+            self._activate_children(bar, state, parent_fully_filled, matching_queue)
             self._cancel_oco_siblings(bar, state)
+            if command.actual_fill_group is not None:
+                from .actual_fill_group import after_fill
+                after_fill(self,bar,state)
+            if command.close_group_on_flat_fill:
+                from .fill_group_lifecycle import close_group_after_fill
+                close_group_after_fill(self,bar,state)
+            from .owned_protection import after_fill as after_owned_fill
+            after_owned_fill(self,bar,state)
+            if (capacity_configured(self) and state.status==ORDER_STATUS_PENDING
+                    and command.tif is TimeInForce.IOC):
+                self._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,command)
+            if self.chronology is not None and check_risk(self, bar, LIQ_AFTER_ORDER):
+                break
+        from .owned_protection import synchronize
+        synchronize(self,bar)
 
-    def _activate_children(self, bar: int, parent: _ReactiveOrderState) -> None:
-        parent_id = parent.command.order_id
-        if not parent_id:
+    def _activate_children(
+        self, bar: int, parent: _ReactiveOrderState, parent_fully_filled: bool,
+        matching_queue: List[_ReactiveOrderState],
+    ) -> None:
+        if not parent.aliases:
             return
-        children = self.children_by_parent_id.get(parent_id, ())
-        for child in tuple(children):
-            if child.waiting_parent and child.command.parent_order_id == parent_id:
-                if child.command.activation_policy in (
-                    OrderActivationPolicy.ON_PARENT_FIRST_FILL,
-                    OrderActivationPolicy.ON_PARENT_FULL_FILL,
+        children = [child for alias in parent.aliases for child in self.children_by_parent_id.get(alias, ())]
+        children.sort(key=lambda child: child.command_index)
+        for child in children:
+            if child.waiting_parent and child.status == ORDER_STATUS_PENDING:
+                if (
+                    child.command.activation_policy is OrderActivationPolicy.ON_PARENT_FIRST_FILL
+                    or (
+                        child.command.activation_policy is OrderActivationPolicy.ON_PARENT_FULL_FILL
+                        and parent_fully_filled
+                    )
                 ):
                     child.waiting_parent = False
                     child.active = True
+                    matching_queue.append(child)
                     self._active_snapshot_dirty = True
-                    self._event(bar, child.command, "activate", ORDER_STATUS_PENDING, related_order_id=parent_id)
-        self.children_by_parent_id[parent_id] = [child for child in children if self._is_pending(child)]
-        if not self.children_by_parent_id[parent_id]:
-            self.children_by_parent_id.pop(parent_id, None)
+                    self._event(bar, child.command, "activate", ORDER_STATUS_PENDING,
+                                related_order_id=parent.command.order_id)
+        for alias in parent.aliases:
+            remaining = [child for child in self.children_by_parent_id.get(alias, ()) if self._is_pending(child)]
+            if remaining:
+                self.children_by_parent_id[alias] = remaining
+            else:
+                self.children_by_parent_id.pop(alias, None)
 
     def _cancel_oco_siblings(self, bar: int, filled: _ReactiveOrderState) -> None:
+        if (filled.command.owned_protection is not None and filled.command.reduce_only
+                and self.strategy_inventory.quantity(filled.command.strategy_id,filled.symbol_col)!=0):
+            return
         group = filled.command.oco_group_id
         if not group:
             return
@@ -1501,12 +1821,17 @@ class _NativeEventReactiveSession:
         event_status: int,
         command: OrderCommand,
     ) -> None:
+        from .chronological_capacity import configured as capacity_configured
+        if capacity_configured(self):
+            state.cancelled_qty+=state.working_qty
+            state.working_qty=0.
         state.active = False
         state.waiting_parent = False
         state.status = ORDER_STATUS_CANCELED
+        state.terminal_event = event_name
         self.canceled_count += 1
         if self.canceled_bar is not None:
-            self.canceled_bar[bar] += 1
+            self.canceled_bar[self.window.local(bar)] += 1
         self._event(
             bar,
             command,
@@ -1528,12 +1853,59 @@ class _NativeEventReactiveSession:
         related_order_id: Optional[str] = None,
         reject_code: int = REJECT_NONE,
     ) -> None:
+        if self.chronology is not None and self._chronology_current_command is command:
+            self._chronology_current_outcome = (event_name != "reject", int(reject_code))
         if event_name == "reject":
             self.rejected_count += 1
             if self.rejected_bar is not None:
-                self.rejected_bar[bar] += 1
+                self.rejected_bar[self.window.local(bar)] += 1
         if event_name == "expire":
             self.expired_count += 1
+        chronology_detail = {}
+        if self.chronology is not None:
+            subject = command.order_id if event_name == "activate" else target_order_id or related_order_id or command.order_id
+            target = self.id_to_order.get(subject)
+            if event_name == "reject" and command.action not in {OrderAction.PLACE, OrderAction.REPLACE}:
+                subject, lifecycle_status = None, "COMMAND_REJECTED"
+            elif event_name in {"expire", "liquidate"}:
+                lifecycle_status = "EXPIRED" if event_name == "expire" else "LIQUIDATED"
+            elif target is not None:
+                lifecycle_status = {0: "WAITING_PARENT" if target.waiting_parent else
+                                    "POLICY_DISABLED" if getattr(target,'policy_disabled',False) else "ACTIVE",
+                                    1: "FILLED", 2: "CANCELED", 3: "REJECTED"}[target.status]
+            else:
+                lifecycle_status = "REJECTED" if event_name == "reject" else "COMMAND_ACCEPTED"
+                if command.action is OrderAction.CANCEL_ALL:
+                    subject = None
+            chronology_detail = dict(subject_order_id=subject, lifecycle_order_status=lifecycle_status,
+                                     chronological_event_sequence=self.event_count)
+            if reject_code == REJECT_MIN_NOTIONAL_AT_FILL:
+                chronology_detail["reject_reason"] = "MIN_NOTIONAL_AT_ELIGIBLE_FILL_PRICE"
+            from .fill_group_lifecycle import REJECT_CLOSED_ORDER_GROUP
+            if reject_code == REJECT_CLOSED_ORDER_GROUP:
+                chronology_detail['reject_reason']='ORDER_GROUP_CLOSED_AFTER_FLAT_EXIT'
+            if reject_code == 10:
+                chronology_detail['reject_reason']='ADAPTIVE_GROUP_EXCLUSIVE_SYMBOL_CONFLICT'
+            if reject_code == 11:
+                chronology_detail['reject_reason']='STRATEGY_INVENTORY_LIFECYCLE_OWNER_CONFLICT'
+            if reject_code == 12:
+                chronology_detail['reject_reason']='OWNED_PROTECTION_POLICY_OR_LIFECYCLE_CONFLICT'
+            if reject_code == 13:
+                chronology_detail['reject_reason']='CAPACITY_FILL_BELOW_MINIMUM_QUANTITY'
+            if reject_code == 14:
+                chronology_detail['reject_reason']='LIQUIDATION_LATCHED_ORDINARY_EXECUTION_DISABLED'
+            if reject_code == REJECT_INVALID_AMEND:
+                chronology_detail['reject_reason']='INVALID_REQUESTED_QUANTITY_AMENDMENT'
+            if event_name == 'amend' and target is not None:
+                from ..contracts.requested_quantity import QUANTITY_AMENDMENT_RULE_V1
+                chronology_detail.update(requested_qty=command.qty, effective_remaining_qty=target.working_qty,
+                    resolved_target_symbol=target.command.symbol, quantity_amendment_rule=QUANTITY_AMENDMENT_RULE_V1)
+            if event_name=='portfolio_target_resolved':
+                chronology_detail['portfolio_target_resolution']=command.metadata['portfolio_target_resolution']
+            if event_name in ('actual_fill_reprice','owned_protection_reprice') and target is not None:
+                chronology_detail.update(working_qty=target.working_qty,
+                    working_price=target.working_price,working_trigger=target.working_trigger,
+                    policy_disabled=getattr(target,'policy_disabled',False))
         event = None
         if self.emit_context_events or self.retain_event_ledger:
             event = NativeOrderEvent(
@@ -1542,7 +1914,8 @@ class _NativeEventReactiveSession:
                 event_name=event_name,
                 status=int(status),
                 order_id=command.order_id,
-                target_order_id=target_order_id or command.target_order_id,
+                target_order_id=(related_order_id if event_name == 'activate'
+                                 else target_order_id or command.target_order_id or related_order_id),
                 parent_order_id=command.parent_order_id,
                 oco_group_id=command.oco_group_id,
                 tag=command.tag,
@@ -1551,7 +1924,8 @@ class _NativeEventReactiveSession:
                 level_id=command.metadata.get("level_id"),
                 original_index=-1,
                 related_original_index=-1,
-                metadata={"reject_code": int(reject_code)},
+                metadata={"reject_code": int(reject_code), **self._chronology_trace, **chronology_detail,
+                          **({'strategy_id':command.strategy_id} if command.strategy_id is not None else {})},
             )
         if self.emit_context_events and event is not None:
             self.events_by_bar.setdefault(bar, []).append(event)
@@ -1569,14 +1943,18 @@ class _NativeEventReactiveSession:
 
     @staticmethod
     def _is_pending(state: _ReactiveOrderState) -> bool:
-        return state.status == ORDER_STATUS_PENDING and (state.active or state.waiting_parent)
+        return state.status == ORDER_STATUS_PENDING and (state.active or state.waiting_parent
+                                                         or getattr(state,'policy_disabled',False))
 
     def _terminalize_state(self, state: _ReactiveOrderState) -> None:
         state.active = False
         state.waiting_parent = False
-        order_id = state.command.order_id
-        if order_id and self.id_to_order.get(order_id) is state:
-            self.id_to_order.pop(order_id, None)
+        state.policy_disabled = False
+        if state.parent_facts is not None:
+            state.parent_facts.terminal = True
+        for alias in state.aliases:
+            if self.id_to_order.get(alias) is state:
+                self.id_to_order.pop(alias, None)
         parent_id = state.command.parent_order_id
         if parent_id and parent_id in self.children_by_parent_id:
             children = [child for child in self.children_by_parent_id[parent_id] if child is not state and self._is_pending(child)]
@@ -1632,6 +2010,7 @@ class _NativeEventReactiveSession:
                     campaign_id=command.metadata.get("campaign_id"),
                     cycle_id=command.metadata.get("cycle_id"),
                     level_id=command.metadata.get("level_id"),
+                    policy_disabled=getattr(state,'policy_disabled',False),
                 )
             )
         self._active_snapshot_cache = tuple(out) if out else self.empty_active_orders
@@ -1652,7 +2031,8 @@ class _NativeEventReactiveSession:
         for s in range(len(self.symbols)):
             p = self.current_pos[s]
             if p != 0.0:
-                notional = abs(p) * self.market_arrays.closes[bar, s] * self.contract_sizes[s]
+                mark = self.market_arrays.closes[bar, s] if self._chronology_prices is None else self._chronology_prices[s]
+                notional = abs(p) * mark * self.contract_sizes[s]
                 init_margin += notional / self.leverages[s]
                 maint_margin += notional * self.maintenance_ratio
         self.last_initial_margin = float(init_margin)
@@ -1666,7 +2046,7 @@ class _NativeEventReactiveSession:
 
     def _margin_required(self, bar: int, sym: int, delta: float, exec_price: float, fee_cost: float) -> tuple[float, float]:
         cur_im, _ = self._refresh_close_margin(bar)
-        close = float(self.market_arrays.closes[bar, sym])
+        close = float(self.market_arrays.closes[bar, sym] if self._chronology_prices is None else self._chronology_prices[sym])
         old_im = abs(self.current_pos[sym]) * close * self.contract_sizes[sym] / self.leverages[sym]
         new_im = abs(self.current_pos[sym] + delta) * exec_price * self.contract_sizes[sym] / self.leverages[sym]
         required = float(fee_cost)
@@ -1688,13 +2068,48 @@ class _NativeEventReactiveSession:
         return worst_mm > 0.0 and worst_equity <= worst_mm
 
     def _liquidate(self, bar: int, reason: int) -> None:
+        if self.liquidation_execution is not None:
+            from ..core.capacity_closeout import is_capacity_closeout
+            if is_capacity_closeout(self.liquidation_execution):
+                from .native_capacity_closeout import advance
+                advance(self, bar, reason)
+                return
+            from .native_liquidation_closeout import execute_closeout
+            execute_closeout(self,bar,reason)
+            return
+        if self.strategy_inventory is not None:
+            self.strategy_inventory.terminate(self._chronology_prices,self.equity)
+        if self._bar_outcome_journal is not None:
+            self._bar_outcome_journal.terminate(bar=bar, positions=self.current_pos,
+                prices=self._chronology_prices, pre_equity=self.equity)
+        if self.chronology is not None:
+            self._chronology_liquidation = dict(pre_liquidation_equity=float(self.equity),
+                maintenance_margin=float(self._refresh_close_margin(bar)[1]),
+                positions=tuple(map(float, self.current_pos)), prices=tuple(map(float, self._chronology_prices)),
+                reason=int(reason), **self._chronology_trace)
+            self._chronology_account_event(bar, "account_liquidate", self._chronology_liquidation)
         self.liquidated = True
         self.liquidation_bar = int(bar)
         self.liquidation_reason = int(reason)
         self.equity = 0.0
         self.current_pos[:] = 0.0
+        self.actual_fill_groups.clear()
+        self.owned_protection_groups.clear()
         self.margin_dirty = True
         self._active_snapshot_dirty = True
+
+    def _chronology_account_event(self, bar, name, details):
+        event = None
+        if self.emit_context_events or self.retain_event_ledger:
+            event = NativeOrderEvent(timestamp=self.idx[bar], bar=bar, event_name=name,
+                status=ORDER_STATUS_PENDING, metadata={**self._chronology_trace, **details,
+                    "lifecycle_order_status": "ACCOUNT_EVENT", "subject_order_id": None,
+                    "chronological_event_sequence": self.event_count})
+        self.event_count += 1
+        if self.emit_context_events and event is not None:
+            self.events_by_bar.setdefault(bar, []).append(event)
+        if self.retain_event_ledger and event is not None:
+            self.events.append(event)
 
     def _touched_price(
         self,
@@ -1708,6 +2123,10 @@ class _NativeEventReactiveSession:
         low: float,
         close: float,
     ) -> tuple[bool, float, bool, int, int]:
+        if self.chronology is not None:
+            # The walker passes the same point to all price roles. Never use
+            # high/low/close here: those may still be future path observations.
+            return point_fill(order_type, side.sign, price, trigger_price, trigger_armed, float(open_price), self.slippage)
         order_code = {
             OrderType.MARKET: ORDER_TYPE_MARKET,
             OrderType.LIMIT: ORDER_TYPE_LIMIT,
@@ -1828,6 +2247,10 @@ class NativeEventBackend:
         self._backend_selection = resolve_native_event_backend(
             requested=config.native_backend,
             backend_policy=config.backend_policy,
+            workload_id=('event_chronological_close_v5' if isinstance(config.chronology,CloseIngressOHLCV1)
+                else "event_chronological_v4" if config.chronology is not None else "event_python_callback_v2_v3"),
+            execution_contract_id=require_active_event_clock_contract(config.execution_contract).contract_id,
+            required_capabilities=(() if config.chronology is None else _CHRONOLOGY_RUST_CAPABILITIES),
             defer_explicit_error=True,
         )
         # Keys use object identity in addition to the immutable market
@@ -1892,6 +2315,21 @@ class NativeEventBackend:
         self._runtime_telemetry.increment(
             "native_runs" if selection.resolved == "rust" else "python_runs"
         )
+
+    def _require_ambiguity_route(self, selection, *, runtime=None, kernel_mode=None, force_python=False):
+        if self.config.native_order_ambiguity_capture_limit is None:
+            return
+        if (selection.resolved != "rust" or force_python
+                or runtime not in (None, "legacy_python_loop")
+                or kernel_mode not in (None, "single_pass")
+                or self.config.audit_mode not in (None, "native_trace")):
+            raise NotImplementedError("native ambiguity capture requires primary full-contract Rust execution without replay or numeric co-runtime")
+        if selection.extension.capabilities.get("native_event_order_ambiguity_history_v1") is not True:
+            raise NativeEventRustBackendError("requested native ambiguity capture requires native_event_order_ambiguity_history_v1")
+
+    def _reject_ambiguity_route(self, route):
+        if self.config.native_order_ambiguity_capture_limit is not None:
+            raise NotImplementedError(f"native ambiguity capture is unsupported for {route}")
 
     def _shadow_evidence_dir(self) -> Path:
         if self.config.shadow_evidence_dir:
@@ -2089,6 +2527,9 @@ class NativeEventBackend:
         accidentally repacks the market or evolves a different account setup.
         """
 
+        self._reject_ambiguity_route("numeric reactive co-runtime")
+        if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
+            raise NotImplementedError("numeric Rust co-runtime does not yet implement chronological V4")
         cache_kwargs = {
             "market_arrays": market_arrays,
             "opens_arr": opens_arr,
@@ -2277,8 +2718,11 @@ class NativeEventBackend:
         )
         result_adapt_started_ns = perf_counter_ns()
         try:
+            work_options = {}
             if metric_witness_control is not None:
-                metric_witness_control.attach(runner)
+                work_capture = metric_witness_control.attach(runner)
+                if work_capture is not None:
+                    work_options["work_capture"] = work_capture
             window_start = int(start_bar)
             window_end = len(idx) if end_bar is None else int(end_bar)
             if window_start == 0 and window_end == len(idx):
@@ -2287,6 +2731,7 @@ class NativeEventBackend:
                     gil_policy=gil_policy,
                     runtime=runtime,
                     include_detail_reports=bool(plan.materialize_python_objects),
+                    **work_options,
                 )
             else:
                 audit, payload = runner.run_window(
@@ -2296,6 +2741,7 @@ class NativeEventBackend:
                     gil_policy=gil_policy,
                     runtime=runtime,
                     include_detail_reports=bool(plan.materialize_python_objects),
+                    **work_options,
                 )
         except Exception as exc:
             callback = runner.last_callback_name or "reactive_numeric"
@@ -2688,7 +3134,16 @@ class NativeEventBackend:
         execution semantics fail explicitly under backend='rust' rather than
         silently switching domain behavior.
         """
+        if self.config.chronology is not None:
+            kwargs.setdefault("chronology", self.config.chronology)
+        if self.config.account.liquidation_execution is not None:
+            kwargs['liquidation_execution'] = self.config.account.liquidation_execution
+        capture_outcomes = kwargs.pop("capture_executed_outcomes", False)
+        self._require_ambiguity_route(backend_selection)
         if backend_selection.resolved == "rust":
+            kwargs["capture_executed_outcomes"] = capture_outcomes
+            kwargs["executed_outcome_currency"] = self.config.account.base_currency
+            kwargs["native_order_ambiguity_capture_limit"] = self.config.native_order_ambiguity_capture_limit
             key = self._reactive_market_cache_key(kwargs)
             cached_core = self._rust_prepared_market_cores.get(key)
             kwargs["prepared_market_core"] = cached_core
@@ -2701,7 +3156,10 @@ class NativeEventBackend:
                     size_bytes=self._reactive_market_bytes(kwargs),
                 )
             return session
-        return _NativeEventReactiveSession(**kwargs)
+        session = _NativeEventReactiveSession(**kwargs)
+        from .bar_outcome_binding import initialize_python_capture
+        initialize_python_capture(session, requested=capture_outcomes, currency=self.config.account.base_currency)
+        return session
 
     def _backend_selection_metadata(
         self,
@@ -2716,7 +3174,11 @@ class NativeEventBackend:
         """
 
         selection = self._backend_selection if selection is None else selection
+        from ..core.order_ambiguity import native_order_ambiguity_request_metadata
+        from ..core.ohlcv_sequence_notice import sequence_assumptions
         return {
+            "ohlcv_execution_assumptions_v1": sequence_assumptions(selection.promotion.execution_contract_id,
+                path=None if self.config.chronology is None else self.config.chronology.path),
             "native_event_backend_requested": selection.requested,
             "native_event_backend_resolved": selection.resolved,
             "native_event_rust_available": bool(selection.extension.available),
@@ -2728,6 +3190,7 @@ class NativeEventBackend:
             "native_event_promotion_v1": selection.promotion.to_dict(),
             "prepared_market_cache": self._rust_prepared_market_cores.diagnostics,
             "runtime_governance_v1": self.runtime_diagnostics,
+            **native_order_ambiguity_request_metadata(self.config.native_order_ambiguity_capture_limit),
         }
 
     def clear_prepared_caches(self) -> None:
@@ -2813,7 +3276,9 @@ class NativeEventBackend:
         if self.config.execution.min_order_notional > 0.0:
             raise NotImplementedError("prepared batched runner cannot enforce min_order_notional; use run_order_commands with constraints")
         idx = validate_datetime(datetime_index)
-        clock = get_event_clock_contract(execution_contract or self.config.execution_contract)
+        clock = require_active_event_clock_contract(execution_contract or self.config.execution_contract)
+        if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
+            raise NotImplementedError("Rust batched execution does not yet implement chronological V4")
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
         market_arrays = self.prepare_market_arrays(
             datetime_index=idx,
@@ -2824,10 +3289,6 @@ class NativeEventBackend:
             symbols=symbol_list,
         )
         if opens is None:
-            if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
-                raise ValueError(
-                    "event_lifecycle_v3_next_open requires explicit open prices for a Rust prepared runner"
-                )
             opens_arr = np.ascontiguousarray(market_arrays.closes, dtype=np.float64)
         else:
             open_map = align_series(opens, symbol_list, idx)
@@ -2859,6 +3320,7 @@ class NativeEventBackend:
             event_contract=clock,
             prepared_market_core=prepared_market_core,
             native_static_abi=self.config.native_static_abi,
+            native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
         )
 
     def prepare_native_strategy_ir(
@@ -2892,6 +3354,9 @@ class NativeEventBackend:
         and symbol layout and are never copied per scenario.
         """
 
+        self._reject_ambiguity_route("Native-IR")
+        if require_active_event_clock_contract(execution_contract or self.config.execution_contract).contract_id in CHRONOLOGICAL_CONTRACT_IDS:
+            raise NotImplementedError("Native-IR execution does not yet implement chronological V4")
         from .native_strategy_ir import NativeIRExecutionRunner
         from ..strategies.native_ir import NativeStrategyIR
 
@@ -2905,7 +3370,7 @@ class NativeEventBackend:
             raise ValueError("native IR preparation requires at least one symbol")
         if int(program.symbol_id) >= len(symbol_list) or symbol_list[int(program.symbol_id)] != program.symbol:
             raise ValueError("NativeStrategyIR symbol/symbol_id must match the prepared symbol order")
-        clock = get_event_clock_contract(execution_contract or self.config.execution_contract)
+        clock = require_active_event_clock_contract(execution_contract or self.config.execution_contract)
         if market_arrays is None:
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
@@ -2922,8 +3387,6 @@ class NativeEventBackend:
             if opens_arr.shape != market_arrays.closes.shape:
                 raise ValueError("prepared native IR open prices do not match the market shape")
         elif opens is None:
-            if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
-                raise ValueError("event_lifecycle_v3_next_open requires explicit open prices for native IR")
             opens_arr = np.ascontiguousarray(market_arrays.closes, dtype=np.float64)
         else:
             open_map = align_series(opens, symbol_list, idx)
@@ -3020,12 +3483,13 @@ class NativeEventBackend:
         _prepared_contract_sizes: Optional[np.ndarray] = None,
         _prepared_leverages: Optional[np.ndarray] = None,
         _prepared_fee_rates: Optional[np.ndarray] = None,
-        execution_contract: Optional[Union[str, EventClockContract]] = None,
+        _prepared_quantity_constraints=None,
+        execution_contract: Optional[Union[str, EventClockContract, ChronologicalOHLCV1]] = None,
         diagnostics_enabled: Optional[bool] = None,
         _force_python_backend: bool = False,
     ) -> BacktestResultV2:
         """
-        Execute Phase 30B lifecycle `OrderCommand` tapes through event v2.
+        Execute `OrderCommand` tapes under their explicit lifecycle contract.
 
         This is intentionally opt-in. Existing `run_orders(OrderIntent...)`
         remains routed to event v1 until endpoint parity is promoted in a later
@@ -3034,6 +3498,8 @@ class NativeEventBackend:
         diagnostics_requested = self.config.diagnostics if diagnostics_enabled is None else bool(diagnostics_enabled)
         total_started_ns = perf_counter_ns() if diagnostics_requested else 0
         self._runtime_safe_point()
+        from ..core.owned_protection import expand_owned_brackets
+        commands=expand_owned_brackets(commands)
         command_rows = tuple(commands)
         self._runtime_limit("max_commands", len(command_rows), "MAX_COMMANDS")
         order_rows = sum(
@@ -3043,7 +3509,10 @@ class NativeEventBackend:
         self._runtime_limit("max_orders", order_rows, "MAX_ORDERS")
         # A static order can fill at most once in the currently certified
         # no-partial-fill contract, so this is an exact admission upper bound.
-        self._runtime_limit("max_fills", order_rows, "MAX_FILLS")
+        chronology=execution_contract or self.config.chronology
+        fill_bound=(order_rows*max(0,len(datetime_index)-1) if isinstance(chronology,ChronologicalOHLCV1)
+                    and chronology.fill_capacity is not None else order_rows)
+        self._runtime_limit("max_fills", fill_bound, "MAX_FILLS")
         idx = validate_datetime(datetime_index)
         if len(idx) == 0:
             raise ValueError("native-event command execution requires at least one market bar")
@@ -3071,7 +3540,21 @@ class NativeEventBackend:
         except RuntimeBudgetError:
             self._runtime_telemetry.increment("budget_rejections")
             raise
-        clock = get_event_clock_contract(execution_contract or self.config.execution_contract)
+        clock = require_active_event_clock_contract(execution_contract or self.config.execution_contract)
+        chronology = execution_contract if isinstance(execution_contract, ChronologicalOHLCV1) else self.config.chronology
+        from ..core.order_group_policy import validate_fill_group_commands
+        validate_fill_group_commands(command_rows,chronology,self.config.native_backend,self.config.reactive_runtime)
+        if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
+            if chronology is None:
+                raise ValueError("V4 requires a ChronologicalOHLCV1 request")
+            requested = str(self.config.native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip()
+            if requested == "replay_certified":
+                raise NotImplementedError("chronological V4 does not support replay-certified execution")
+        elif chronology is not None:
+            raise ValueError("chronological profile cannot execute with a legacy clock override")
+        if _prepared_quantity_constraints is not None:
+            if chronology is None or not isinstance(_prepared_quantity_constraints, QuantityConstraints):
+                raise ValueError("prepared chronology constraints require V4 and QuantityConstraints")
         requested_report_level = self.config.report_level if report_level is None else report_level
         level = _normalize_native_event_report_level(requested_report_level)
         plan = _native_event_artifact_plan(level)
@@ -3121,6 +3604,8 @@ class NativeEventBackend:
             fee_rates = self._per_symbol_array(configured_fee, symbol_list, default=0.0)
 
         if market_arrays is None:
+            if chronology is not None:
+                chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
                 closes=closes,
@@ -3131,14 +3616,16 @@ class NativeEventBackend:
             )
         elif market_arrays.signature != self._market_signature(idx, symbol_list):
             raise ValueError("prepared market arrays do not match datetime_index/symbols")
+        if chronology is not None and market_arrays is not None and _prepared_opens_arr is None:
+            chronology.validate_open_source(idx, symbol_list, opens)
         if _prepared_opens_arr is not None:
             opens_arr = np.asarray(_prepared_opens_arr, dtype=np.float64)
             if opens_arr.shape != market_arrays.closes.shape or not opens_arr.flags.c_contiguous:
                 raise ValueError("prepared open prices must be contiguous and match prepared market shape")
         elif opens is None:
-            if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
+            if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
                 raise ValueError(
-                    "event_lifecycle_v3_next_open requires explicit open prices; "
+                    f"{clock.contract_id} requires explicit open prices; "
                     "pass opens={symbol: series} or use an endpoint DataFrame with an open column"
                 )
             opens_arr = np.ascontiguousarray(market_arrays.closes, dtype=np.float64)
@@ -3149,7 +3636,7 @@ class NativeEventBackend:
             )
         prepare_finished_ns = perf_counter_ns() if diagnostics_requested else 0
 
-        constraints = self._quantity_constraints(
+        constraints = _prepared_quantity_constraints or self._quantity_constraints(
             symbol_list,
             instruments=instruments,
             qty_step=qty_step,
@@ -3158,6 +3645,16 @@ class NativeEventBackend:
             min_qty=min_qty,
             min_notional=min_notional,
         )
+        if _prepared_quantity_constraints is not None:
+            constraints = replace(constraints, min_notional=np.maximum(
+                constraints.min_notional, self.config.execution.min_order_notional))
+        if chronology is not None:
+            chronology.validate_market(idx, market_arrays, opens_arr)
+            if tuple(constraints.symbols) != tuple(symbol_list):
+                raise ValueError("prepared quantity constraints do not match chronological symbols")
+            for values in (constraints.qty_step, constraints.min_qty, constraints.min_notional):
+                if np.shape(values) != (len(symbol_list),) or not np.isfinite(values).all() or np.any(values < 0):
+                    raise ValueError("chronological quantity constraints require aligned finite nonnegative values")
         required = {
             "native_event_v2_full_contract",
             "native_event_v2_multisymbol",
@@ -3168,18 +3665,16 @@ class NativeEventBackend:
             "native_event_v2_relationships",
             "native_event_v2_quantity_preflight",
         }
-        if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
-            required.update(
-                {
-                    "event_contract_registry_v1",
-                    "event_lifecycle_v3_next_open",
-                    "bar_fill_reason_v1",
-                }
-            )
+        if any(command.activation_policy is not OrderActivationPolicy.IMMEDIATE for command in command_rows):
+            required.add('native_event_parent_outcomes_v1')
+        if chronology is not None:
+            required.update(_CHRONOLOGY_RUST_CAPABILITIES)
+            required.add("native_event_chronological_batch_v1")
         static_selection = resolve_native_event_backend(
             requested=self.config.native_backend,
             backend_policy=self.config.backend_policy,
-            workload_id="event_static_tape_v2_v3",
+            workload_id=('event_chronological_close_v5' if isinstance(chronology,CloseIngressOHLCV1)
+                else "event_chronological_v4" if chronology is not None else "event_static_tape_v2_v3"),
             execution_contract_id=clock.contract_id,
             strategy_mode="static_commands",
             profile=level,
@@ -3189,6 +3684,7 @@ class NativeEventBackend:
         )
         if not _force_python_backend:
             static_selection = self._runtime_route_selection(static_selection)
+        self._require_ambiguity_route(static_selection, force_python=_force_python_backend)
         self._record_runtime_route(
             static_selection if not _force_python_backend else replace(static_selection, resolved="python")
         )
@@ -3206,6 +3702,7 @@ class NativeEventBackend:
             symbol_list=symbol_list,
             contract_sizes=contract_sizes,
             constraints=constraints,
+            defer_notional=chronology is not None,
         )
         if quantity_preflight["changed_count"] or quantity_preflight["dropped_count"]:
             compiled_commands = None
@@ -3225,6 +3722,14 @@ class NativeEventBackend:
         ):
             raise ValueError("compiled commands do not match prepared market arrays")
 
+        if chronology is not None:
+            from .native_event_chronological_public import run_static
+            return run_static(self, chronology=chronology, compiled=compiled_commands, commands=effective_commands,
+                level=level, plan=plan, selection=static_selection, quantity_preflight=quantity_preflight,
+                audit_sink=sink, audit_sink_path=sink_path, idx=idx, symbols=symbol_list,
+                market_arrays=market_arrays, opens_arr=opens_arr, constraints=constraints,
+                contract_sizes=contract_sizes, leverages=leverages, fee_rates=fee_rates)
+
         if static_selection.resolved == "rust" and not _force_python_backend:
             runner = RustFullRunner(
                 idx=idx,
@@ -3240,6 +3745,7 @@ class NativeEventBackend:
                 opens_arr=opens_arr,
                 event_contract=clock,
                 native_static_abi=self.config.native_static_abi,
+                native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             )
             engine_started_ns = perf_counter_ns() if diagnostics_requested else 0
             # A public ``score`` request still needs dense account paths for a
@@ -3316,6 +3822,7 @@ class NativeEventBackend:
                 initial_capital=float(self.config.account.initial_capital),
                 leverage=float(np.mean(leverages)),
                 include_audit_reports=rust_output_profile == "audit",
+                order_ambiguity=runner.order_ambiguity,
                 metadata={
                     **self._backend_selection_metadata(static_selection),
                     "quantity_preflight": quantity_preflight,
@@ -3393,6 +3900,9 @@ class NativeEventBackend:
                 attach_canonical_execution_trace(result)
             return result
 
+        ambiguity_evaluated = np.zeros(compiled_commands.n_commands, dtype=bool) if plan.keep_command_terminal_state else None
+        ambiguity_first_bar = np.full(compiled_commands.n_commands, -1, dtype=np.int64) if plan.keep_command_terminal_state else None
+        ambiguity_first_code = np.zeros(compiled_commands.n_commands, dtype=np.int64) if plan.keep_command_terminal_state else None
         (
             equity_arr,
             pos_arr,
@@ -3465,15 +3975,24 @@ class NativeEventBackend:
             slippage=self.config.execution.slippage_rate,
             use_funding=bool(self.config.use_funding),
             event_contract_code=clock.contract_code,
+            ambiguity_evaluated=ambiguity_evaluated,
+            ambiguity_first_bar=ambiguity_first_bar,
+            ambiguity_first_code=ambiguity_first_code,
         )
         engine_finished_ns = perf_counter_ns() if diagnostics_requested else 0
 
+        fill_order = fill_order_from_events(
+            fill_bar=fill_bar, fill_qty=fill_qty, event_count=int(event_count),
+            event_bar=event_bar, event_command=event_command, event_type=event_type,
+            fill_event_code=ORDER_EVENT_FILL,
+        )
         fill_ledger = self._build_compact_fill_ledger(
             compiled_commands=compiled_commands,
             fill_bar=fill_bar,
             fill_qty=fill_qty,
             fill_price=fill_price,
             fill_fee=fill_fee,
+            fill_order=fill_order,
         )
         command_ledger = self._build_compact_command_ledger(
             compiled_commands=compiled_commands,
@@ -3498,7 +4017,7 @@ class NativeEventBackend:
             event_related_command=event_related_command,
         )
         fills = (
-            self._build_fills(compiled_commands.sorted_commands, idx, fill_bar, fill_qty, fill_price, fill_fee)
+            self._build_fills(compiled_commands.sorted_commands, idx, fill_bar, fill_qty, fill_price, fill_fee, fill_order=fill_order)
             if plan.materialize_python_objects
             else ()
         )
@@ -3595,6 +4114,15 @@ class NativeEventBackend:
                 "fill_ambiguity_code": fill_ambiguity,
             }
         )
+        from ..core.order_ambiguity import history_from_buffers
+        from .order_ambiguity_projection import unavailable_history
+        history_end = int(liq_idx) + 1 if liq_flag else len(idx)
+        ambiguity_history = (history_from_buffers(
+            order_ids=tuple(None if int(code)<0 else compiled_commands.id_values[int(code)]
+                for code in compiled_commands.command_order_id),
+            actions=tuple(map(int,compiled_commands.command_action)),evaluated=ambiguity_evaluated,
+            first_bar=ambiguity_first_bar,first_code=ambiguity_first_code,start_bar=0,end_bar=history_end)
+            if ambiguity_evaluated is not None else unavailable_history(0,history_end,omitted=True))
         report_finished_ns = perf_counter_ns() if diagnostics_requested else 0
         metadata = {
             "backend": "native_event",
@@ -3627,6 +4155,7 @@ class NativeEventBackend:
             "event_clock_contract": clock.to_metadata(),
             "execution_contract_id": clock.contract_id,
             "fill_policy_diagnostics": fill_policy_diagnostics,
+            "order_ambiguity_history_v1": ambiguity_history.metadata(),
         }
         if diagnostics_requested:
             metadata["engine_diagnostics_v1"] = EngineDiagnosticsV1(
@@ -3726,7 +4255,7 @@ class NativeEventBackend:
         _metric_witness_control=None,
     ) -> Union[BacktestResultV2, NativeEventScoreResult]:
         """
-        Run a reactive strategy against native-event v2 lifecycle semantics.
+        Run a reactive strategy against its declared lifecycle semantics.
 
         Strategy callbacks observe post-bar engine state and may emit commands
         for the next bar. ``replay_certified`` remains the explicit oracle
@@ -3747,7 +4276,6 @@ class NativeEventBackend:
                 "omit it or use a static/prepared route until that counter is certified"
             )
         backend_selection = self._runtime_route_selection(self._backend_selection)
-        self._record_runtime_route(backend_selection)
         kernel_mode = _normalize_reactive_kernel_mode(
             self.config.reactive_kernel_mode if reactive_kernel_mode is None else reactive_kernel_mode
         )
@@ -3757,8 +4285,13 @@ class NativeEventBackend:
         gil_policy = _normalize_reactive_gil_policy(
             self.config.reactive_gil_policy if reactive_gil_policy is None else reactive_gil_policy
         )
+        if self.config.chronology is not None:
+            if kernel_mode != "single_pass" or runtime != "legacy_python_loop" or self.config.audit_mode not in {None, "native_trace"}:
+                raise NotImplementedError("chronological callbacks require single_pass, legacy_python_loop and native_trace audit, without hidden replay")
         if backend_selection.resolved == "replay_certified":
             kernel_mode = "replay_certified"
+        self._require_ambiguity_route(backend_selection, runtime=runtime, kernel_mode=kernel_mode)
+        self._record_runtime_route(backend_selection)
         requested_report_level = self.config.report_level if report_level is None else report_level
         level = _normalize_native_event_report_level(requested_report_level)
         plan = _native_event_artifact_plan(level)
@@ -3770,6 +4303,10 @@ class NativeEventBackend:
             score_requirements = _score_requirements or NativeEventScoreRequirements.public_score_contract()
         else:
             score_requirements = None
+        if self.config.chronology is not None:
+            from .native_event_chronological_public import validate_sink
+            validate_sink(level, self.config.audit_sink if audit_sink is None else _normalize_native_event_audit_sink(audit_sink),
+                self.config.audit_sink_path if audit_sink_path is None else audit_sink_path)
 
         strategy_prepare_started_ns = perf_counter_ns()
         strategy_adapter = PreparedStrategyAdapter.prepare(strategy)
@@ -3797,7 +4334,7 @@ class NativeEventBackend:
                 input_mode="strategy",
                 requested_backend=backend_selection.requested,
                 backend_policy=self.config.backend_policy or "certified_only",
-                execution_contract_id=get_event_clock_contract(self.config.execution_contract).contract_id,
+                execution_contract_id=require_active_event_clock_contract(self.config.execution_contract).contract_id,
                 strategy_mode=StrategyMode.PYTHON_CALLBACK_COMPAT,
                 workload=WorkloadClass.PYTHON_CALLBACK,
                 profile=RunProfile(level),
@@ -3811,14 +4348,19 @@ class NativeEventBackend:
                     or hasattr(strategy, "native_context_requirements")
                 ),
                 required_capabilities=(
-                    ("native_event_v2_full_contract",)
-                    if backend_selection.extension.capabilities.get("native_event_v2_full_contract", False)
-                    else ()
+                    _CHRONOLOGY_RUST_CAPABILITIES
+                    if self.config.chronology is not None
+                    else (
+                        ("native_event_v2_full_contract",)
+                        if backend_selection.extension.capabilities.get("native_event_v2_full_contract", False)
+                        else ()
+                    )
                 ),
                 metadata=(
                     ("context_mode", strategy_adapter.requirements.context_mode),
                     ("strategy_id", strategy_adapter.strategy_id),
-                ),
+                ) + (() if self.config.native_order_ambiguity_capture_limit is None else
+                    (("native_order_ambiguity_capture_v1", {"limit": self.config.native_order_ambiguity_capture_limit}),)),
             )
         )
         planning_ns = perf_counter_ns() - planning_started_ns
@@ -3837,10 +4379,14 @@ class NativeEventBackend:
             idx = validate_datetime(datetime_index)
         if len(idx) == 0:
             raise ValueError("native-event strategy execution requires at least one market bar")
-        score_start_bar = int(_start_bar)
-        score_end_bar = len(idx) if _end_bar is None else int(_end_bar)
-        if not 0 <= score_start_bar < score_end_bar <= len(idx):
-            raise ValueError("reactive score window must satisfy 0 <= start_bar < end_bar <= market bars")
+        callback_window = ReactiveWindowV1.resolve(len(idx), _start_bar, _end_bar)
+        score_start_bar, score_end_bar = callback_window.start, callback_window.end
+        self._runtime_limit("max_bars", callback_window.size, "MAX_BARS")
+        if runtime == "legacy_python_loop" and not callback_window.is_full:
+            if kernel_mode != "single_pass" or self.config.audit_mode not in {None, "native_trace"}:
+                raise NotImplementedError(
+                    "prepared callback windows require single_pass and native_trace without hidden replay"
+                )
         if (
             not _return_score
             and (score_start_bar != 0 or score_end_bar != len(idx))
@@ -3850,9 +4396,11 @@ class NativeEventBackend:
                 "windowed reactive execution is reserved for the prepared scalar WFO route; "
                 "public result runs must use one explicit cold segment"
             )
-        clock = get_event_clock_contract(self.config.execution_contract)
+        clock = require_active_event_clock_contract(self.config.execution_contract)
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
         if market_arrays is None:
+            if self.config.chronology is not None:
+                self.config.chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
                 closes=closes,
@@ -3864,9 +4412,11 @@ class NativeEventBackend:
         elif market_arrays.signature != self._market_signature(idx, symbol_list):
             raise ValueError("prepared market arrays do not match datetime_index/symbols")
         if opens_arr is None:
-            if opens is None and clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
+            if self.config.chronology is not None:
+                self.config.chronology.validate_open_source(idx, symbol_list, opens)
+            if opens is None and clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
                 raise ValueError(
-                    "event_lifecycle_v3_next_open requires explicit open prices; "
+                    f"{clock.contract_id} requires explicit open prices; "
                     "pass opens={symbol: series} or prepared opens_arr"
                 )
             open_dict = align_series(opens, symbol_list, idx, fallback=align_series(closes, symbol_list, idx))
@@ -3880,6 +4430,8 @@ class NativeEventBackend:
             volumes_arr = np.ascontiguousarray(volumes_arr, dtype=np.float64)
         if opens_arr.shape != market_arrays.closes.shape or volumes_arr.shape != market_arrays.closes.shape:
             raise ValueError("prepared opens/volumes arrays must match market array shape")
+        if self.config.chronology is not None:
+            self.config.chronology.validate_market(idx, market_arrays, opens_arr)
         opens_arr.setflags(write=False)
         volumes_arr.setflags(write=False)
         prepared_market_cache_key = self._trusted_reactive_market_cache_key(
@@ -4065,6 +4617,9 @@ class NativeEventBackend:
             event_contract=clock,
             retain_terminal_orders=level != "score",
             score_requirements=score_requirements,
+            capture_executed_outcomes=(level == "audit" and
+                (self.config.audit_sink if audit_sink is None else _normalize_native_event_audit_sink(audit_sink)) == "memory"),
+            **({"start_bar": score_start_bar, "end_bar": score_end_bar} if not callback_window.is_full else {}),
         )
         execution_counters = getattr(session, "execution_counters", None)
         if execution_counters is None:
@@ -4123,7 +4678,8 @@ class NativeEventBackend:
             if not _return_score:
                 emitted_audit_tape.extend(commands)
 
-        session.process_bar(0)
+        with retain_partial_owner(session):
+            session.process_bar(score_start_bar)
 
         def expand_scoped(commands, bar: int, *, context=None):
             if isinstance(commands, CommandBatchView):
@@ -4133,6 +4689,8 @@ class NativeEventBackend:
             rows = commands if isinstance(commands, tuple) else tuple(commands)
             if not rows:
                 return ()
+            if self.config.chronology is not None:
+                return rows
             if not any(
                 command.action is OrderAction.CANCEL_ALL and self._has_string_cancel_scope(command)
                 for command in rows
@@ -4159,12 +4717,18 @@ class NativeEventBackend:
                 symbol_list=symbol_list,
                 contract_sizes=contract_sizes,
                 constraints=constraints,
+                defer_notional=self.config.chronology is not None,
             )
             if execution_counters:
                 execution_counters["commands_quantized"] += len(commands)
             quantity_preflight_summary["changed_count"] += int(preflight["changed_count"])
             quantity_preflight_summary["dropped_count"] += int(preflight["dropped_count"])
             quantity_preflight_summary["dropped_orders"].extend(preflight["dropped_orders"])
+            if self.config.chronology is not None and session.retain_terminal_orders:
+                dropped = {row["original_index"] for row in preflight["dropped_orders"]}
+                accepted = [command for index, command in enumerate(commands) if index not in dropped]
+                session._chronology_source_commands.extend(zip(effective, accepted))
+                session._chronology_dropped_commands.extend(command for index, command in enumerate(commands) if index in dropped)
             return effective
 
         def schedule_reactive_batch(
@@ -4182,7 +4746,7 @@ class NativeEventBackend:
                 execution_counters["bars_with_commands"] += 1
                 execution_counters["commands_retimed"] += 1
             if isinstance(commands, CommandBatchView) and hasattr(session, "schedule_command_batch"):
-                if effective_bar >= len(idx):
+                if effective_bar >= score_end_bar:
                     command_compile_ns += perf_counter_ns() - compile_started_ns
                     return (), len(commands)
                 materialized = ()
@@ -4240,6 +4804,9 @@ class NativeEventBackend:
                     session=session,
                     bar=max(0, effective_bar - 1),
                 )
+            if effective_bar >= score_end_bar:
+                command_compile_ns += perf_counter_ns() - compile_started_ns
+                return (), len(commands)
             scheduled, ignored = self._retime_reactive_commands(
                 commands=commands,
                 effective_bar=effective_bar,
@@ -4247,6 +4814,9 @@ class NativeEventBackend:
                 emitted_order_ids=emitted_order_ids,
             )
             if scheduled:
+                from ..core.order_group_policy import validate_fill_group_commands
+                validate_fill_group_commands(scheduled,self.config.chronology,
+                    self.config.native_backend,self.config.reactive_runtime)
                 record_scheduled(scheduled)
                 session.schedule(effective_bar, quantize_reactive_schedule(scheduled))
             command_compile_ns += perf_counter_ns() - compile_started_ns
@@ -4268,85 +4838,85 @@ class NativeEventBackend:
         # receives the already-projected final bar. Numeric callbacks use
         # guarded views and do not need a Python context object here.
         compatibility_context = strategy_adapter.requirements.context_mode == "compatibility"
-        initial_context = session.context(0) if compatibility_context else None
-        last_context = initial_context
-        initial_commands = expand_scoped(
-            strategy_adapter.call(session, "initialize", 0, context=initial_context),
-            0,
-            context=initial_context,
-        )
-        scheduled, ignored = schedule_reactive_batch(initial_commands, 1)
-        ignored_commands_after_end += ignored
-        if ignored:
-            record_outside_tape(
-                self._record_reactive_commands_outside_tape(
-                    commands=materialize_outside_tape(initial_commands, 0),
-                    effective_bar=1,
-                    emitted_order_ids=emitted_order_ids,
-                ),
-                count=ignored,
+        with retain_partial_owner(session):
+            initial_context = session.context(score_start_bar) if compatibility_context else None
+            last_context = initial_context
+            initial_commands = expand_scoped(
+                strategy_adapter.call(session, "initialize", score_start_bar, context=initial_context),
+                score_start_bar,
+                context=initial_context,
             )
+            scheduled, ignored = schedule_reactive_batch(initial_commands, score_start_bar + 1)
+            ignored_commands_after_end += ignored
+            if ignored:
+                record_outside_tape(
+                    self._record_reactive_commands_outside_tape(
+                        commands=materialize_outside_tape(initial_commands, score_start_bar),
+                        effective_bar=score_start_bar + 1,
+                        emitted_order_ids=emitted_order_ids,
+                    ),
+                    count=ignored,
+                )
 
-        for bar in range(len(idx)):
-            self._runtime_safe_point(started_ns=run_started_ns)
-            session.process_bar(bar)
-            self._runtime_limit("max_fills", len(getattr(session, "fills", ())), "MAX_FILLS")
-            if session.liquidated:
-                session.release_bar_payload(bar)
-                break
-            callback_allowed = strategy_adapter.should_callback(session, bar)
-            # Sparse compatibility strategies should pay for a snapshot only
-            # when their declared schedule actually wakes them. ``finalize``
-            # historically receives the terminal-bar snapshot, so retain that
-            # one even if its on-bar callback is suppressed.
-            needs_context = compatibility_context and (callback_allowed or bar == len(idx) - 1)
-            bar_context = session.context(bar) if needs_context else None
-            if bar_context is not None:
-                last_context = bar_context
-            before_callbacks = strategy_adapter.callback_count
-            commands = expand_scoped(
-                strategy_adapter.call(
-                    session,
-                    "on_bar_close",
+        with retain_partial_owner(session):
+            for bar in range(score_start_bar, score_end_bar):
+                self._runtime_safe_point(started_ns=run_started_ns)
+                session.process_bar(bar)
+                self._runtime_limit("max_fills", int(session.fill_count), "MAX_FILLS")
+                if session.liquidated:
+                    session.release_bar_payload(bar)
+                    continue
+                callback_allowed = strategy_adapter.should_callback(session, bar)
+                # Keep a terminal snapshot even when a sparse callback is suppressed.
+                needs_context = compatibility_context and (callback_allowed or bar == score_end_bar - 1)
+                bar_context = session.context(bar) if needs_context else None
+                if bar_context is not None:
+                    last_context = bar_context
+                before_callbacks = strategy_adapter.callback_count
+                commands = expand_scoped(
+                    strategy_adapter.call(
+                        session,
+                        "on_bar_close",
+                        bar,
+                        context=bar_context,
+                        callback_allowed=callback_allowed,
+                    ),
                     bar,
                     context=bar_context,
-                    callback_allowed=callback_allowed,
-                ),
-                bar,
-                context=bar_context,
-            )
-            callback_count += strategy_adapter.callback_count - before_callbacks
-            session.release_bar_payload(bar)
-            scheduled, ignored = schedule_reactive_batch(commands, bar + 1)
-            ignored_commands_after_end += ignored
-            if ignored:
-                record_outside_tape(
-                    self._record_reactive_commands_outside_tape(
-                        commands=materialize_outside_tape(commands, bar),
-                        effective_bar=bar + 1,
-                        emitted_order_ids=emitted_order_ids,
-                    ),
-                    count=ignored,
                 )
+                callback_count += strategy_adapter.callback_count - before_callbacks
+                session.release_bar_payload(bar)
+                scheduled, ignored = schedule_reactive_batch(commands, bar + 1)
+                ignored_commands_after_end += ignored
+                if ignored:
+                    record_outside_tape(
+                        self._record_reactive_commands_outside_tape(
+                            commands=materialize_outside_tape(commands, bar),
+                            effective_bar=bar + 1,
+                            emitted_order_ids=emitted_order_ids,
+                        ),
+                        count=ignored,
+                    )
 
-        last_bar = max(0, min(len(idx) - 1, int(session.processed_bar)))
-        if not session.liquidated:
-            final_commands = expand_scoped(
-                strategy_adapter.call(session, "finalize", last_bar, context=last_context),
-                last_bar,
-                context=last_context,
-            )
-            scheduled, ignored = schedule_reactive_batch(final_commands, len(idx))
-            ignored_commands_after_end += ignored
-            if ignored:
-                record_outside_tape(
-                    self._record_reactive_commands_outside_tape(
-                        commands=materialize_outside_tape(final_commands, last_bar),
-                        effective_bar=len(idx),
-                        emitted_order_ids=emitted_order_ids,
-                    ),
-                    count=ignored,
+        last_bar = max(score_start_bar, min(score_end_bar - 1, int(session.processed_bar)))
+        with retain_partial_owner(session):
+            if not session.liquidated:
+                final_commands = expand_scoped(
+                    strategy_adapter.call(session, "finalize", last_bar, context=last_context),
+                    last_bar,
+                    context=last_context,
                 )
+                scheduled, ignored = schedule_reactive_batch(final_commands, score_end_bar)
+                ignored_commands_after_end += ignored
+                if ignored:
+                    record_outside_tape(
+                        self._record_reactive_commands_outside_tape(
+                            commands=materialize_outside_tape(final_commands, last_bar),
+                            effective_bar=score_end_bar,
+                            emitted_order_ids=emitted_order_ids,
+                        ),
+                        count=ignored,
+                    )
 
         finalize_context_observability = getattr(session, "finalize_context_observability", None)
         if callable(finalize_context_observability):
@@ -4430,12 +5000,6 @@ class NativeEventBackend:
         result_adapt_started_ns = perf_counter_ns()
         replay_result = None
         if replay_required:
-            replay_opens = opens
-            if replay_opens is None and clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
-                replay_opens = {
-                    symbol: pd.Series(opens_arr[:, col], index=idx)
-                    for col, symbol in enumerate(symbol_list)
-                }
             replay_result = self.run_order_commands(
                 datetime_index=idx,
                 commands=tuple(emitted),
@@ -4457,7 +5021,7 @@ class NativeEventBackend:
                 report_level=level,
                 audit_sink=audit_sink,
                 audit_sink_path=audit_sink_path,
-                opens=replay_opens,
+                opens=opens,
                 execution_contract=clock,
                 _force_python_backend=True,
             )
@@ -4625,6 +5189,12 @@ class NativeEventBackend:
         slippage: Optional[float] = None,
         use_funding: Optional[bool] = None,
         trading_days: int = 365,
+        instruments=None,
+        qty_step=None,
+        lot_size=None,
+        slot_size=None,
+        min_qty=None,
+        min_notional=None,
     ) -> NativeEventScalarScoreResult:
         """Run a prepared static command tape and retain scalar state only.
 
@@ -4639,10 +5209,14 @@ class NativeEventBackend:
         The method is intentionally internal-facing: quantity preflight and
         capability validation must happen before compiling the tape. It does
         not change the public endpoint default or the audit ``run_orders``
-        contract.
+        contract. Chronological callers must pass the same instrument/quantity
+        rules as audit; compiling commands alone does not preserve a lot lattice.
         """
+        self._require_ambiguity_route(self._backend_selection)
         if market_arrays is None:
             raise ValueError("run_compiled_tape_score requires prepared market_arrays")
+        if self.config.chronology is not None and not isinstance(compiled_commands, CompiledOrderCommandArrays):
+            raise TypeError("chronological score requires CompiledOrderCommandArrays")
         idx = validate_datetime(datetime_index)
         symbol_list = list(compiled_commands.symbols)
         if not symbol_list:
@@ -4652,11 +5226,11 @@ class NativeEventBackend:
         if compiled_commands.index_signature != market_arrays.signature:
             raise ValueError("compiled commands do not match prepared market arrays")
 
-        clock = get_event_clock_contract(self.config.execution_contract)
+        clock = require_active_event_clock_contract(self.config.execution_contract)
         if opens is None:
-            if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
+            if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
                 raise ValueError(
-                    "run_compiled_tape_score with event_lifecycle_v3_next_open requires explicit opens"
+                    "run_compiled_tape_score with " + clock.contract_id + " requires explicit opens"
                 )
             opens_arr = np.ascontiguousarray(market_arrays.closes, dtype=np.float64)
         elif isinstance(opens, np.ndarray):
@@ -4687,6 +5261,18 @@ class NativeEventBackend:
         if initial <= 0.0 or maint < 0.0 or slip < 0.0 or np.any(contract_sizes <= 0.0) or np.any(leverages <= 0.0):
             raise ValueError("invalid scalar score account or execution configuration")
 
+        if self.config.chronology is not None:
+            from .native_event_chronological_score import run_score
+            constraints=self._quantity_constraints(symbol_list,instruments=instruments,
+                qty_step=qty_step,lot_size=lot_size,slot_size=slot_size,min_qty=min_qty,min_notional=min_notional)
+            return run_score(self, idx=idx, symbols=symbol_list, compiled=compiled_commands,
+                market_arrays=market_arrays, opens_arr=opens_arr, contract_sizes=contract_sizes,
+                leverages=leverages, fee_rates=fee_rates, initial=initial, maint=maint, slip=slip,
+                funding_enabled=funding_enabled, trading_days=trading_days,constraints=constraints)
+
+        if instruments is not None or any(v is not None for v in (qty_step,lot_size,slot_size,min_qty,min_notional)):
+            raise NotImplementedError('compiled legacy score does not transport quantity constraints; use an explicit chronological profile')
+
         if self._backend_selection.resolved == "rust":
             runner = RustFullRunner(
                 idx=idx,
@@ -4702,6 +5288,7 @@ class NativeEventBackend:
                 opens_arr=opens_arr,
                 event_contract=clock,
                 native_static_abi=self.config.native_static_abi,
+                native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             )
             # Metrics still need dense equity/position paths, but never an
             # audit ledger. ABI 0.5 compact is therefore the narrowest exact
@@ -4779,6 +5366,10 @@ class NativeEventBackend:
                 "native_metric_v2": native_metric_v2,
                 "native_result_v2": native_result_v2,
             }
+            if self.config.native_order_ambiguity_capture_limit is not None:
+                from ..core.order_ambiguity import native_order_ambiguity_request_metadata
+                metadata.update(native_order_ambiguity_request_metadata(self.config.native_order_ambiguity_capture_limit))
+                metadata["order_ambiguity_history_v1"] = runner.order_ambiguity.metadata()
             metrics.update({
                 "total_fee": float(audit.total_fee),
                 "total_funding": float(audit.total_funding),
@@ -4882,6 +5473,10 @@ class NativeEventBackend:
         min_notional: Optional[Union[float, Dict[str, float]]] = None,
         _retain_account_attribution: bool = False,
     ) -> BacktestResultV2:
+        self._reject_ambiguity_route("legacy OrderIntent execution")
+        if require_active_event_clock_contract(self.config.execution_contract).contract_id != EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE:
+            raise NotImplementedError("legacy OrderIntent execution does not implement the selected clock; "
+                "use the event_driven lifecycle facade with OrderCommand inputs for V3/V4")
         idx = validate_datetime(datetime_index)
         symbol_list = symbols or list(closes.keys())
 
@@ -5130,39 +5725,49 @@ class NativeEventBackend:
         symbol_list: List[str],
         contract_sizes: np.ndarray,
         constraints,
+        defer_notional: bool = False,
     ) -> tuple[tuple[OrderCommand, ...], Dict]:
+        rule={"requested_quantity_rule":REQUESTED_QUANTITY_RULE_V2} if defer_notional else {}
+        quantize=quantize_requested_quantity_v2 if defer_notional else quantize_signed_quantity
         if not constraints.enabled:
-            return tuple(commands), {"changed_count": 0, "dropped_count": 0, "dropped_orders": []}
+            return tuple(commands), {"changed_count": 0, "dropped_count": 0, "dropped_orders": [],**rule}
         sym_to_col = {symbol: j for j, symbol in enumerate(symbol_list)}
         changed = 0
         dropped = []
         out: list[OrderCommand] = []
         idx_ns = idx.view("int64")
         for command_idx, command in enumerate(commands):
+            if (deferred_target_quantity(command) if defer_notional else
+                    command.portfolio_target is not None or command.metadata.get('portfolio_target_derived_placeholder')):
+                out.append(command)
+                continue
             if command.action not in (OrderAction.PLACE, OrderAction.REPLACE) or command.symbol is None:
                 out.append(command)
                 continue
             if command.symbol not in sym_to_col:
                 raise ValueError(f"command symbol {command.symbol!r} is not in symbols")
             col = sym_to_col[command.symbol]
-            ts = pd.Timestamp(command.timestamp)
-            if ts.tz is None:
-                ts = ts.tz_localize("UTC")
+            if defer_notional:
+                price = 1.0
             else:
-                ts = ts.tz_convert("UTC")
-            bar = int(np.searchsorted(idx_ns, ts.value, side="left"))
-            if bar >= len(idx):
-                bar = len(idx) - 1
-            price = float(command.price) if command.price is not None else float(closes[bar, col])
+                ts = pd.Timestamp(command.timestamp)
+                if ts.tz is None:
+                    ts = ts.tz_localize("UTC")
+                else:
+                    ts = ts.tz_convert("UTC")
+                bar = int(np.searchsorted(idx_ns, ts.value, side="left"))
+                if bar >= len(idx):
+                    bar = len(idx) - 1
+                price = float(command.price) if command.price is not None else float(closes[bar, col])
             signed = command.signed_qty
             q = abs(
-                quantize_signed_quantity(
+                quantize(
                     signed,
                     price,
                     float(contract_sizes[col]),
                     float(constraints.qty_step[col]),
                     0.0 if command.reduce_only else float(constraints.min_qty[col]),
-                    0.0 if command.reduce_only else float(constraints.min_notional[col]),
+                    0.0 if command.reduce_only or defer_notional else float(constraints.min_notional[col]),
                 )
             )
             if q <= 0.0:
@@ -5174,29 +5779,12 @@ class NativeEventBackend:
                     }
                 )
                 continue
-            if command.qty is not None and abs(q - float(command.qty)) > 1e-12:
+            if command.qty is not None and (q!=float(command.qty) if defer_notional else abs(q-float(command.qty))>1e-12):
                 changed += 1
                 out.append(
-                    OrderCommand(
-                        timestamp=command.timestamp,
-                        action=command.action,
-                        symbol=command.symbol,
-                        side=command.side,
-                        order_type=command.order_type,
+                    replace(
+                        command,
                         qty=q,
-                        price=command.price,
-                        trigger_price=command.trigger_price,
-                        tif=command.tif,
-                        reduce_only=command.reduce_only,
-                        order_id=command.order_id,
-                        target_order_id=command.target_order_id,
-                        parent_order_id=command.parent_order_id,
-                        group_id=command.group_id,
-                        oco_group_id=command.oco_group_id,
-                        activation_policy=command.activation_policy,
-                        expires_at=command.expires_at,
-                        tag=command.tag,
-                        tag_prefix=command.tag_prefix,
                         metadata={
                             **command.metadata,
                             "requested_qty": float(command.qty),
@@ -5206,7 +5794,7 @@ class NativeEventBackend:
                 )
             else:
                 out.append(command)
-        return tuple(out), {"changed_count": changed, "dropped_count": len(dropped), "dropped_orders": dropped}
+        return tuple(out), {"changed_count": changed, "dropped_count": len(dropped), "dropped_orders": dropped,**rule}
 
     @staticmethod
     def _reactive_session_score_result(
@@ -5219,6 +5807,17 @@ class NativeEventBackend:
         metadata: Dict[str, object],
     ) -> NativeEventScoreResult:
         """Build direct score arrays from session state without pandas objects."""
+        if (getattr(session, "chronology", None) is not None
+            and require_active_event_clock_contract(session.event_contract).contract_id not in CHRONOLOGICAL_CONTRACT_IDS):
+            raise NotImplementedError("internal chronology is not a public V2/V3 score contract")
+        idx = getattr(session, "result_idx", session.idx)
+        window = getattr(session, "window", None)
+        start = 0 if window is None else int(window.start)
+        end = len(session.idx) if window is None else int(window.end)
+        absolute_liquidation_bar = int(session.liquidation_bar)
+        liquidation_bar = (
+            absolute_liquidation_bar - start if absolute_liquidation_bar >= start else -1
+        )
         required = {
             "equity_path": session.equity_path,
             "pos_path": session.pos_path,
@@ -5238,6 +5837,7 @@ class NativeEventBackend:
         }
         score_metadata = {
             **metadata,
+            **(window.metadata() if window is not None else {}),
             "lifecycle_counters": counters,
             "execution_counters": dict(getattr(session, "execution_counters", {})),
             "score_direct_arrays": True,
@@ -5246,7 +5846,29 @@ class NativeEventBackend:
             "score_requirements": asdict(requirements),
             "score_primitive_order_state": bool(getattr(session, "compact_score_state", False)),
             "trading_days": int(trading_days),
+            "prepared_market_window": {
+                "start_bar": start,
+                "end_bar": end,
+                "bar_coordinate": "absolute_prepared_market",
+            },
+            "bar_coordinate": "absolute_prepared_market" if start else "local_market",
+            "prepared_market_bar_offset": start,
+            "result_bar_coordinate": "window_local",
+            "ledger_bar_coordinate": "absolute_prepared_market",
+            "liquidation_bar_coordinate": "window_local",
+            "absolute_liquidation_bar": absolute_liquidation_bar,
         }
+        capture_limit = getattr(session, "native_order_ambiguity_capture_limit", None)
+        if capture_limit is not None:
+            from ..core.order_ambiguity import native_order_ambiguity_request_metadata
+            score_metadata.update(native_order_ambiguity_request_metadata(capture_limit))
+            score_metadata["order_ambiguity_history_v1"] = session.order_ambiguity_history().metadata()
+        if getattr(session, "chronology", None) is not None:
+            score_metadata.update(chronological_profile_v1=session.chronology.to_metadata(),
+                execution_policy_fingerprint=session.chronology.fingerprint,
+                chronology_journal_retained=False)
+        if getattr(session,'liquidation_execution',None) is not None:
+            score_metadata['liquidation_execution_v1']=session.liquidation_execution.to_metadata()
         all_paths = all(value is not None for value in required.values())
         if all_paths:
             equity = required["equity_path"]
@@ -5256,7 +5878,7 @@ class NativeEventBackend:
                     returns[1:] = equity[1:] / equity[:-1] - 1.0
                 returns[~np.isfinite(returns)] = 0.0
             accounting = NativeAccountingArrays(
-                timestamps=np.ascontiguousarray(session.idx.asi8, dtype=np.int64),
+                timestamps=np.ascontiguousarray(idx.asi8, dtype=np.int64),
                 equity=equity,
                 returns=returns,
                 positions=required["pos_path"],
@@ -5268,12 +5890,12 @@ class NativeEventBackend:
                 initial_capital=float(session.initial_capital),
                 leverage=float(np.mean(leverages)),
                 liquidated=bool(session.liquidated),
-                liquidation_bar=int(session.liquidation_bar),
+                liquidation_bar=liquidation_bar,
             )
             from ..metrics.performance import compute_performance_metrics
 
             metrics = compute_performance_metrics(
-                timestamps=session.idx,
+                timestamps=idx,
                 equity=accounting.equity,
                 returns=accounting.returns,
                 positions=accounting.positions,
@@ -5289,7 +5911,7 @@ class NativeEventBackend:
                 rejection_count=counters["rejected_count"],
                 cancellation_count=counters["canceled_count"],
                 liquidated=bool(session.liquidated),
-                liquidation_bar=int(session.liquidation_bar),
+                liquidation_bar=liquidation_bar,
                 metrics=metrics,
                 metadata=score_metadata,
             )
@@ -5297,7 +5919,7 @@ class NativeEventBackend:
         online = getattr(session, "online_score", None)
         if online is None:
             raise RuntimeError("scalar native-event score requires online metric state")
-        metrics = online.finish(session.idx)
+        metrics = online.finish(idx)
         metrics["liquidated"] = bool(session.liquidated)
         metrics["total_fee"] = float(getattr(session, "total_fee", 0.0))
         metrics["total_funding"] = float(getattr(session, "total_funding", 0.0))
@@ -5318,7 +5940,7 @@ class NativeEventBackend:
             rejection_count=counters["rejected_count"],
             cancellation_count=counters["canceled_count"],
             liquidated=bool(session.liquidated),
-            liquidation_bar=int(session.liquidation_bar),
+            liquidation_bar=liquidation_bar,
             metrics=metrics,
             metadata=score_metadata,
         )
@@ -5338,8 +5960,24 @@ class NativeEventBackend:
         audit_sink: Optional[str],
         audit_sink_path: Optional[str],
     ) -> BacktestResultV2:
-        idx = session.idx
-        clock = get_event_clock_contract(session.event_contract)
+        if getattr(session, "_bar_input_controller", None) is not None:
+            from .native_bar_controller import prepare_result
+            prepare_result(session)
+            market_arrays = session.market_arrays
+            leverages = session.leverages
+        if (getattr(session, "chronology", None) is not None
+            and require_active_event_clock_contract(session.event_contract).contract_id not in CHRONOLOGICAL_CONTRACT_IDS):
+            raise NotImplementedError("internal chronology is not a public V2/V3 result contract")
+        idx = getattr(session, "result_idx", session.idx)
+        window = getattr(session, "window", None)
+        start = 0 if window is None else int(window.start)
+        end = len(session.idx) if window is None else int(window.end)
+        market_slice = slice(None) if window is None else window.slice
+        absolute_liquidation_bar = int(session.liquidation_bar)
+        liquidation_bar = (
+            absolute_liquidation_bar - start if absolute_liquidation_bar >= start else -1
+        )
+        clock = require_active_event_clock_contract(session.event_contract)
         equity = pd.Series(session.equity_path.copy(), index=idx, name="equity")
         returns = equity.pct_change().replace([np.inf, -np.inf], np.nan).fillna(0.0)
         positions = pd.DataFrame(
@@ -5347,7 +5985,7 @@ class NativeEventBackend:
             index=idx,
         )
         closes = pd.DataFrame(
-            {f"Close_{symbol}": market_arrays.closes[:, j].copy() for j, symbol in enumerate(symbol_list)},
+            {f"Close_{symbol}": market_arrays.closes[market_slice, j].copy() for j, symbol in enumerate(symbol_list)},
             index=idx,
         )
         margin = pd.DataFrame(
@@ -5406,6 +6044,7 @@ class NativeEventBackend:
             )
 
         metadata = {
+            **(window.metadata() if window is not None else {}),
             "backend": "native_event",
             "engine": _event_engine_name(clock, "reactive_single_pass"),
             "report_level": report_level,
@@ -5428,12 +6067,36 @@ class NativeEventBackend:
             "liquidation_reason": int(session.liquidation_reason),
             "lifecycle_counters": lifecycle_counters,
             "execution_counters": dict(getattr(session, "execution_counters", {})),
+            "observed_total_fill_count": int(session.fill_count),
             "single_pass_accounting_source": "reactive_session_state",
             "single_pass_replay_certified": bool(replay_result is not None),
             "event_clock_contract": clock.to_metadata(),
             "execution_contract_id": clock.contract_id,
+            "prepared_market_window": {
+                "start_bar": start,
+                "end_bar": end,
+                "bar_coordinate": "absolute_prepared_market",
+            },
+            "bar_coordinate": "absolute_prepared_market" if start else "local_market",
+            "prepared_market_bar_offset": start,
+            "result_bar_coordinate": "window_local",
+            "ledger_bar_coordinate": "absolute_prepared_market",
+            "liquidation_bar_coordinate": "window_local",
+            "absolute_liquidation_bar": absolute_liquidation_bar,
         }
-        return BacktestResultV2(
+        from .order_ambiguity_projection import reactive_history, unavailable_history
+        if getattr(session, "native_order_ambiguity_capture_limit", None) is not None:
+            ambiguity_history = session.order_ambiguity_history().metadata()
+        elif replay_result is not None:
+            ambiguity_history = replay_result.metadata.get("order_ambiguity_history_v1")
+        elif isinstance(session,_NativeEventReactiveSession):
+            ambiguity_history = reactive_history(session).metadata()
+        else:
+            ambiguity_history = unavailable_history(start,min(end,int(session.processed_bar)+1),
+                omitted=not plan.keep_command_terminal_state).metadata()
+        metadata["order_ambiguity_history_v1"] = (ambiguity_history if ambiguity_history is not None else
+            unavailable_history(start,end).metadata())
+        result = BacktestResultV2(
             equity=equity,
             returns=returns,
             positions=positions,
@@ -5442,7 +6105,7 @@ class NativeEventBackend:
             initial_capital=self.config.account.initial_capital,
             leverage=float(np.mean(leverages)),
             liquidated=bool(session.liquidated),
-            liquidation_bar=int(session.liquidation_bar),
+            liquidation_bar=liquidation_bar,
             orders=orders,
             fills=fills,
             fees=pd.Series(session.fee_path.copy(), index=idx, name="fees"),
@@ -5451,6 +6114,17 @@ class NativeEventBackend:
             diagnostics=diagnostics,
             metadata=metadata,
         )
+        if getattr(session, "chronology", None) is not None:
+            from .native_event_chronological_public import project_result
+            try:
+                project_result(result, session=session, commands=primary_commands, report_level=report_level)
+                if report_level == "audit" and metadata["audit_sink"] == "memory":
+                    from .native_event_outcomes import attach_outcome_source
+                    attach_outcome_source(result, session=session)
+            except BaseException as error:
+                error.quantbt_partial_owner = session
+                raise
+        return result
 
     @staticmethod
     def _attach_reactive_accounting_trace(
@@ -5469,8 +6143,20 @@ class NativeEventBackend:
         from ..core.accounting_contracts import attach_native_accounting_audit
         from ..core.execution_trace import attach_canonical_execution_trace
 
-        attach_native_accounting_audit(result, contract_sizes=contract_sizes)
+        if result.metadata.get("execution_contract_id") in CHRONOLOGICAL_CONTRACT_IDS:
+            from ..core.accounting_contracts import NativeAccountingPolicyV1
+            capacity_closeout = (result.metadata.get('liquidation_execution_v1') or {}).get('schema') == 'quantbt.liquidation-closeout.v2'
+            attach_native_accounting_audit(result, contract_sizes=contract_sizes, policy=NativeAccountingPolicyV1(
+                liquidation_model=('continuing_capacity_closeout_with_flat_only_insolvency_v2' if capacity_closeout else
+                    'actual_fill_closeout_with_separate_insolvency_v1'
+                    if result.metadata.get('liquidation_execution_v1') is not None else 'zero_equity_legacy'),
+                multisymbol_intrabar_policy="declared_joint_linear_ohlc_or_olhc",
+                funding_model="actual_position_before_close_fills_modeled_settlement"))
+        else:
+            attach_native_accounting_audit(result, contract_sizes=contract_sizes)
         attach_canonical_execution_trace(result)
+        if result.metadata.get("execution_contract_id") in CHRONOLOGICAL_CONTRACT_IDS:
+            result.metadata["canonical_trace_execution_order_authority"] = "chronology_lifecycle_v1_not_grouped_v1_projection"
         return result
 
     @staticmethod
@@ -5494,6 +6180,11 @@ class NativeEventBackend:
                 target_events.setdefault(event.target_order_id, []).append(event)
                 if event.event_name in {"cancel", "replace"}:
                     canceled_ids.add(event.target_order_id)
+            if event.event_name in {"cancel", "expire"} and event.status == ORDER_STATUS_CANCELED:
+                # Native autonomous cancellation names the order, not a target.
+                canceled_id = event.target_order_id if event.target_order_id is not None else event.order_id
+                if canceled_id is not None:
+                    canceled_ids.add(canceled_id)
             if event.event_name == "reject":
                 rejected_ids.add(event.order_id or event.target_order_id)
         active = {snapshot.order_id: snapshot for snapshot in getattr(session, "_active_snapshot_cache", ())}
@@ -5812,6 +6503,7 @@ class NativeEventBackend:
             symbols=symbols,
             constraints=constraints,
             contract_sizes=contract_sizes,
+            chronology=getattr(self.config,'chronology',None),
         )
         return NativeStrategyContext(
             bar_index=int(bar_index),
@@ -5976,13 +6668,21 @@ class NativeEventBackend:
         fn = getattr(strategy, callback, None)
         if fn is None:
             return ()
+        from ..optimization.work_capture import current_capture, work_span
+
         try:
-            commands = fn(context)
+            if current_capture() is None:
+                commands = fn(context)
+            else:
+                with work_span("user_callback", "NativeEventBackend._call_strategy_callback",
+                               labels=(("callback", callback),)):
+                    commands = fn(context)
         except Exception as exc:
             raise NativeEventStrategyError(callback, context.bar_index, context.timestamp, exc) from exc
         if commands is None:
             return ()
-        return tuple(commands)
+        from ..core.owned_protection import expand_owned_brackets
+        return expand_owned_brackets(tuple(commands))
 
     @staticmethod
     def _fill_to_native_event(fill: Fill) -> NativeFillEvent:
@@ -6060,8 +6760,9 @@ class NativeEventBackend:
         return tuple(out)
 
     @staticmethod
-    def _reactive_size_helper(symbols: List[str], constraints, contract_sizes: np.ndarray):
+    def _reactive_size_helper(symbols: List[str], constraints, contract_sizes: np.ndarray,*,chronology=None):
         symbol_to_col = {symbol: j for j, symbol in enumerate(symbols)}
+        quantize=quantize_requested_quantity_v2 if chronology is not None else quantize_signed_quantity
 
         def size_order(symbol: str, notional: float, price: float, side: OrderSide = OrderSide.BUY) -> float:
             if symbol not in symbol_to_col:
@@ -6071,7 +6772,7 @@ class NativeEventBackend:
             col = symbol_to_col[symbol]
             signed_qty = (float(notional) / (float(price) * float(contract_sizes[col]))) * side.sign
             return abs(
-                quantize_signed_quantity(
+                quantize(
                     signed_qty,
                     float(price),
                     float(contract_sizes[col]),
@@ -6091,19 +6792,20 @@ class NativeEventBackend:
         fill_qty: np.ndarray,
         fill_price: np.ndarray,
         fill_fee: np.ndarray,
+        fill_order: Optional[np.ndarray] = None,
     ) -> CompactFillLedger:
         mask = (fill_bar >= 0) & (fill_qty != 0.0)
-        command_index = np.nonzero(mask)[0].astype(np.int64)
+        command_index = np.nonzero(mask)[0].astype(np.int64) if fill_order is None else fill_order
         return CompactFillLedger(
-            bar=np.ascontiguousarray(fill_bar[mask], dtype=np.int64),
+            bar=np.ascontiguousarray(fill_bar[command_index], dtype=np.int64),
             command_index=np.ascontiguousarray(command_index, dtype=np.int64),
-            original_index=np.ascontiguousarray(compiled_commands.original_index[mask], dtype=np.int64),
-            order_id_code=np.ascontiguousarray(compiled_commands.command_order_id[mask], dtype=np.int64),
-            symbol_code=np.ascontiguousarray(compiled_commands.command_symbol[mask], dtype=np.int64),
-            side=np.ascontiguousarray(compiled_commands.command_side[mask], dtype=np.int64),
-            qty=np.ascontiguousarray(fill_qty[mask], dtype=np.float64),
-            price=np.ascontiguousarray(fill_price[mask], dtype=np.float64),
-            fee=np.ascontiguousarray(fill_fee[mask], dtype=np.float64),
+            original_index=np.ascontiguousarray(compiled_commands.original_index[command_index], dtype=np.int64),
+            order_id_code=np.ascontiguousarray(compiled_commands.command_order_id[command_index], dtype=np.int64),
+            symbol_code=np.ascontiguousarray(compiled_commands.command_symbol[command_index], dtype=np.int64),
+            side=np.ascontiguousarray(compiled_commands.command_side[command_index], dtype=np.int64),
+            qty=np.ascontiguousarray(fill_qty[command_index], dtype=np.float64),
+            price=np.ascontiguousarray(fill_price[command_index], dtype=np.float64),
+            fee=np.ascontiguousarray(fill_fee[command_index], dtype=np.float64),
             id_values=tuple(compiled_commands.id_values),
             symbols=tuple(compiled_commands.symbols),
         )
@@ -6768,7 +7470,11 @@ class NativeEventBackend:
                     "related_sorted_index": related_idx,
                     "related_original_index": related_original_idx,
                     "order_id": None if command is None else command.order_id,
-                    "target_order_id": None if command is None else command.target_order_id,
+                    "target_order_id": (
+                        compiled_commands.sorted_commands[related_idx][1].order_id
+                        if event_code == ORDER_EVENT_ACTIVATE and 0 <= related_idx < len(compiled_commands.sorted_commands)
+                        else None if command is None else command.target_order_id
+                    ),
                     "parent_order_id": None if command is None else command.parent_order_id,
                     "oco_group_id": None if command is None else command.oco_group_id,
                     "tag": None if command is None else command.tag,
@@ -6899,7 +7605,7 @@ class NativeEventBackend:
         close_dict = align_series(closes, symbols, idx)
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
-        stat_funding = self._funding_for_spec(spec, funding_rate)
+        stat_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         rebalance_threshold = spec.hedge_policy.rebalance_threshold
         if not spec.hedge_policy.freeze_on_entry and rebalance_threshold is None:
             rebalance_threshold = 0.0
@@ -7019,7 +7725,7 @@ class NativeEventBackend:
         close_dict = align_series(closes, symbols, idx)
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
-        basis_funding = self._funding_for_spec(spec, funding_rate)
+        basis_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
 
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
@@ -7124,7 +7830,7 @@ class NativeEventBackend:
         close_dict = align_series(closes, symbols, idx)
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
-        package_funding = self._funding_for_spec(spec, funding_rate)
+        package_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
             spec=spec,
@@ -7483,13 +8189,8 @@ class NativeEventBackend:
 
     @staticmethod
     def _funding_for_spec(spec: ArbitrageSpec, funding_rate: Union[float, pd.Series, Dict]):
-        funding_symbols = {leg.symbol for leg in spec.legs if leg.funding_enabled}
-        if isinstance(funding_rate, dict):
-            return {
-                leg.symbol: funding_rate.get(leg.symbol, 0.0) if leg.symbol in funding_symbols else 0.0
-                for leg in spec.legs
-            }
-        return {leg.symbol: funding_rate if leg.symbol in funding_symbols else 0.0 for leg in spec.legs}
+        from .linear_arbitrage_validation import linear_arbitrage_funding
+        return linear_arbitrage_funding(spec, funding_rate)
 
     @staticmethod
     def _stat_arb_basket_from_spec(spec: StatArbPairSpec) -> BasketSpec:
@@ -7736,9 +8437,13 @@ class NativeEventBackend:
         return pd.DataFrame(rows)
 
     @staticmethod
-    def _build_fills(sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee) -> List[Fill]:
+    def _build_fills(sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee, *, fill_order=None) -> List[Fill]:
         fills: List[Fill] = []
         filled_indices = np.flatnonzero(fill_bar >= 0)
+        if fill_order is None:
+            filled_indices = filled_indices[np.argsort(fill_bar[filled_indices], kind="stable")]
+        else:
+            filled_indices = fill_order
         for sorted_idx in filled_indices:
             order = sorted_orders[int(sorted_idx)][1]
             bar = int(fill_bar[sorted_idx])

@@ -1,0 +1,89 @@
+{
+  "actual_work_public_metadata": "NOT_YET_QUALIFIED",
+  "builds": 0,
+  "cases": 141,
+  "cleanup": "PASS_HOST_VERIFIED_CLEANUP",
+  "combined_retained_bytes": 60678144,
+  "fresh_cases": 28,
+  "full_study_admitted": false,
+  "largest_by_role": {
+    "authored128x18_live_snapshot": {
+      "gzip_bytes": 807637,
+      "logical_digest": "0d0a50e626db2a94b9d065db710d31bb692cf7619d310d6d7ee107bf4bfde150",
+      "ordinal": 27,
+      "raw_bytes": 11603906,
+      "raw_sha256": "9bd81363810bcb2170ae5a80e329c4f9d172e6c8787596618c6c8a905578d29b",
+      "role": "authored128x18_live_snapshot"
+    },
+    "authored128x18_public_snapshot": {
+      "gzip_bytes": 807384,
+      "logical_digest": "c18fb6343dcc953717595062c7ddc9525effff6739d3a2d8536744930523b2d4",
+      "ordinal": 27,
+      "raw_bytes": 11603858,
+      "raw_sha256": "ff8eb6b79e737fd0d534e6f3d0e19f2f58da08b87bb2893555b1dec4ae05e510",
+      "role": "authored128x18_public_snapshot"
+    },
+    "current_calendar_layout": {
+      "gzip_bytes": 4243206,
+      "logical_digest": "aaab1a6aea8ec2f2e4fb610670c9a690a74b65745aa2235614c5bb591faeef3b",
+      "ordinal": 0,
+      "raw_bytes": 7289643,
+      "raw_sha256": "195d5d6fdcd36d867d103bcacabe35539e97ad2af565360839f632953f13798d",
+      "role": "current_calendar_layout"
+    },
+    "historical_live_snapshot": {
+      "gzip_bytes": 661425,
+      "logical_digest": "ea5254b37b98f5e19824176bca2f697921b99441c8d5890f95f9cdb6930c3ca9",
+      "ordinal": 27,
+      "raw_bytes": 7211514,
+      "raw_sha256": "8b6ad53d5ad9015b75f3c1c2ff2756792ed9cc34674a65117eccdbfccf461639",
+      "role": "historical_live_snapshot"
+    },
+    "historical_public_snapshot": {
+      "gzip_bytes": 661570,
+      "logical_digest": "23978f299925fa3d55301d98ab1b67a10af1f44bb87f8e51ec5cbe78fc872bf8",
+      "ordinal": 27,
+      "raw_bytes": 7211466,
+      "raw_sha256": "382c2dc41c131261eaa685618af97eb570b2c1c4e512d6dd530a5ac9817b53ad",
+      "role": "historical_public_snapshot"
+    },
+    "original_revision": {
+      "gzip_bytes": 32471,
+      "logical_digest": "a657b25176c37d7d9bce3a8415adc370d4c067a76e3f6fb88a2a157a1f1cdcbb",
+      "ordinal": 6,
+      "raw_bytes": 325162,
+      "raw_sha256": "a00fb5f3dc7fc1078e437e2503cabf446e9a2df4290354774ae08eaac585f8a7",
+      "role": "original_revision"
+    }
+  },
+  "model_fits": 0,
+  "native_accounts": 0,
+  "native_wheel_sha256": "1913a40caa649dfc866c134e4dad055bf95e3d5007ddc9c2f676d3e3fb43f4f0",
+  "optimizer_proposals": 0,
+  "original_revision_trust": "UNVERIFIED_NOT_AUTHORIZED_FOR_FIT",
+  "reconstructed_prior_bodies": 5,
+  "refs": {
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/cleanup/receipt.json": "a5b5fedc8de38f7d7ba46e28da206c93eb2ea7329d9dc00c3a499683a6256623",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/commands/architecture/custody.json": "680eb649e570b8e5cc5d7419cb0ef7e03b1a18a0be892988aaa75772bc6cfd6c",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/commands/architecture/receipt.json": "b8656266871aad2c103da1574f9deb6e09309bdcaebe94c2e7e1c3319842ec2a",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/commands/inspect/custody.json": "f88b177944835f4bccf829d4a4f76b00ec19b938e166dc05c7e335e1a39533ad",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/commands/inspect/receipt.json": "16e7dade2f175779fa3bfa21605cedd03c395beb1815ec506238b0242926bc19",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/commands/pure/custody.json": "b3ee7239d90813b93fb85cc57296a0d3f97b8f0c2573ec879b0353ddbde47cea",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/commands/pure/receipt.json": "d28126bd391ad16958e319607aa260d6a6d0398f4e90c352858ac46fb4bca7b3",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/inspection/authored128x18_live_snapshot.json.gz": "d3a2ce4d333089f780e955be012d107ef9acde2334a576a51cb861f674743685",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/inspection/authored128x18_public_snapshot.json.gz": "e36891013c1bdf532116d2feda2d5b8817de3ab74cb1684fa6b3d914c68d5778",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/inspection/current_calendar_layout.json.gz": "5ab0d45ce8d21fc02e74286f5125f27e82171a39142b0c41616ec8f05d0da7e3",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/inspection/historical_live_snapshot.json.gz": "6a86e8af934208a04db37866b024faeea77eb4d49bcb4b9a67cc8bc31899c701",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/inspection/historical_public_snapshot.json.gz": "eabefd2c710ec3e487a48e3db625f1b37aacdcce94ebc28a8b8ec0dc2637d2de",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/inspection/original-revisions.json": "3310a50e2c18ded4ce37a9080189aa0f971bb894787dfdfebacade85ee0ddb92",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/inspection/original_revision.json.gz": "2df3e8699ba75121327b356e977c80bf928646fab8a493ae9df78ada1e6fed07",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/inspection/result.json": "ea817bc0e89ccc4ad13e3ed029182c4e189290a7af4bb11a86d66d9670832a35",
+    ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04/seal.json": "fdf20cf6c665a4b198210f6411059fdfeba59513a63f665ca3131d9c321da57f"
+  },
+  "reused_cases": 113,
+  "schema": "quantbt.q121167.cold_metadata_completion.v1",
+  "source_tests_current": 12,
+  "source_tests_prior": 285,
+  "status": "PASS_SCOPED_STORAGE_NOT_FULL_STUDY",
+  "test_counts_overlap": true
+}

@@ -1,0 +1,517 @@
+{
+  "artifacts": {
+    "a090_core_both_roles_sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5",
+    "a090_native_elf_sha256": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+    "a090_native_wheel_sha256": "007a54d564a8a138201278d1b3c51aeb92634d5fe374c2d264b8e426cba59647",
+    "a151_core_both_roles_sha256": "e9d0ac89a3b92bfbfd2b31252ef4bbf44f3ee46d0a7b5675202e996f9951c117",
+    "inherited_installed_current_delta": {
+      "path": "docs/upgrades/convergence-a152-retirement-delta.json",
+      "sha256": "7daf1ea538891f8d807a4416f724b381a15329079e3b1b033e0640dfa77e611b"
+    },
+    "verified_before_and_after": {
+      "path": ".maturin/convergence-acceptance/attempt-153/artifacts.sha256",
+      "sha256": "d15def57803a9a1577f4cc9c81dda6483f55090112780e06f5592d4bec770d59"
+    }
+  },
+  "attempts_preserved": {
+    "historical-a090": {
+      "elapsed_seconds": 1.06,
+      "exit": 1,
+      "log": {
+        "path": ".maturin/convergence-acceptance/attempt-153/historical-a090.log",
+        "sha256": "4db3138bf9722f2886dc703e77afe1406c9ae0504606aa244893aa1fa77a8bc9"
+      },
+      "peak_rss_kib": 102212,
+      "reason": "Strict package inventory detected one generated native pyc before test entry.",
+      "time_receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-153/historical-a090.time",
+        "sha256": "4f7b5e85a002ff26438641171896e8f07cba3cec8d3bcf8acb49d600cffdb854"
+      }
+    },
+    "native-current": {
+      "elapsed_seconds": 6.72,
+      "exit": 1,
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-current.xml",
+        "sha256": "540355c35a77eab04fc57116e5ec0050075376fd7872c0c393b01e58a6461b79"
+      },
+      "log": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-current.log",
+        "sha256": "9b690da3e0b469c1c507d6b8006cbcc51f7ce38397d7ad671a97ee21f75b0593"
+      },
+      "peak_rss_kib": 205596,
+      "reason": "JIT-disabled dispatcher .py_func and one ULP in V2 SPI turnover.",
+      "time_receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-current.time",
+        "sha256": "1daa7d5b8d3b6dc2bcbbbb0d2e58d6140b9c8fd061fbd951ad5dca1a8930bbd2"
+      }
+    },
+    "native-current-final": {
+      "elapsed_seconds": 57.03,
+      "exit": 124,
+      "log": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-current-final.log",
+        "sha256": "656362fab7149b791b9940333bce3c500437d55bfa584cc1f50b747288c722b0"
+      },
+      "peak_rss_kib": 379832,
+      "reason": "Full JIT rerun exceeded its command ceiling, retained as a timeout.",
+      "time_receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-current-final.time",
+        "sha256": "c7d0b0e982591eee5f4c15494e281a765fb0a9963c787d6cc6b54c15153d3e07"
+      }
+    },
+    "native-jit": {
+      "elapsed_seconds": 22.79,
+      "exit": 1,
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-jit.xml",
+        "sha256": "abe201f468dfb44344309776f99493751a7b3b489f3be62fb67302a569b22c46"
+      },
+      "log": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-jit.log",
+        "sha256": "291d63a7078c6869807de34987e6608fd2ac35381b061edd94488b561a48d142"
+      },
+      "peak_rss_kib": 359880,
+      "reason": "V2 SPI score turnover delta persisted with JIT and original decimal fixture values.",
+      "time_receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-jit.time",
+        "sha256": "4f308e0278b95e617adf20ad630646c77d9fc93e121a758d6a9b4acf631fb8f8"
+      }
+    },
+    "native-nojit-final": {
+      "elapsed_seconds": 5.88,
+      "exit": 1,
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-nojit-final.xml",
+        "sha256": "e2c57db1e021e455b85a8a3188524176d0a65a31e64471b25efe405ad5ba1216"
+      },
+      "log": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-nojit-final.log",
+        "sha256": "b05f15458db7b341c9370d3de0c993a1b28606a5a278e3b2da29e0ae208f0391"
+      },
+      "peak_rss_kib": 203556,
+      "reason": "One dispatcher test requires JIT. Ran it with JIT in the focused receipts.",
+      "time_receipt": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-nojit-final.time",
+        "sha256": "6b956d11388d2571022a9cb778501b3c9bdaa9acd1f370cd0a86f9619f65b43a"
+      }
+    }
+  },
+  "budget": {
+    "admission": {
+      "path": ".maturin/convergence-acceptance/attempt-153/ADMISSION.md",
+      "sha256": "795bc5bdc26e07010f9422eb67be8769db30b07ce093afb2fa52263079ce8683"
+    },
+    "largest_peak_rss_kib": 379832,
+    "limits": {
+      "minimum_free_bytes": 5368709120,
+      "minimum_free_inodes": 10000,
+      "retained_mib": 4,
+      "rss_mib": 1024,
+      "scratch_mib": 128,
+      "seconds": 240,
+      "workers": 1
+    },
+    "timed_process_seconds": 195.64
+  },
+  "cleanup": {
+    "earlier_bytecode_cleanup": {
+      "path": ".maturin/convergence-acceptance/attempt-153/a090-bytecode-cleanup.json",
+      "sha256": "5f8fcfbd3c1423b798dd81c558b1de856624d4f56d9dcece5628de1f0ff72eef"
+    },
+    "fixture_archive": {
+      "path": ".maturin/convergence-acceptance/attempt-153/pytest-scratch-fixtures.zip",
+      "sha256": "396b050ecffa3637bd8d054019731fb33d3c9385927001db9c50f68b98472bac"
+    },
+    "fixture_inventory": {
+      "path": ".maturin/convergence-acceptance/attempt-153/pytest-scratch-fixtures.json",
+      "sha256": "807206b94aa47d5fe3b5e044fdf135c5a0d6dfa79ff8101c943bb7e826e2ce85"
+    },
+    "free_after": [
+      6255312896,
+      5479142
+    ],
+    "free_before": [
+      6250569728,
+      5478833
+    ],
+    "host_processes": 187,
+    "observed_free_bytes": 4743168,
+    "observed_free_inodes": 309,
+    "protected_file_count": 190,
+    "receipt": {
+      "path": ".maturin/convergence-acceptance/attempt-153/cleanup.json",
+      "sha256": "e86ae6f5df7e062cbd5bab7b33e81b4ee7cf26fbaabe7391262dffd98aad4c84"
+    },
+    "removed": "A153/scratch",
+    "retained_bytes": 1393864,
+    "retained_fixture_members": 241,
+    "status": "PASS_CUSTODY"
+  },
+  "historical_custody": {
+    "a090_replayed": {
+      "count": 5,
+      "fixture_scope": "Four Native Event cases and one numeric-row writer on the exact installed historical direct wheel and ELF.",
+      "selectors": {
+        "path": ".maturin/convergence-acceptance/attempt-153/replay-historical.ids",
+        "sha256": "70beac01d95218a36e30c6fc4caeea97ef08b0e292dcfa7f4e201bcd1a9cd52c"
+      }
+    },
+    "mode5": {
+      "detail": {
+        "path": ".maturin/convergence-acceptance/attempt-153/mode5-historical-custody.json",
+        "sha256": "c32b0998010dea4bafe013db9640e6b0690c63eae588a9314d59774ffe9c0aaa"
+      },
+      "fresh_replay": 0,
+      "public_report_refs": [
+        {
+          "path": "docs/mode5/M5_11_CONTINUOUS_EVENT_PROVIDER.md",
+          "sha256": "6ac2e7452c7e8790214d1d2a098fcfcdc34f1fbbd5fc0265339a9d0356d1129c"
+        },
+        {
+          "path": "docs/mode5/M5_11_6_NATIVE_TRANSACTION_CLOSURE.md",
+          "sha256": "b0dfd775ba7e15af4fe35ed44af7821b010c018723ce7ad1ed78590d15fcc0b9"
+        }
+      ],
+      "selectors": {
+        "path": ".maturin/convergence-acceptance/attempt-153/mode5-historical.ids",
+        "sha256": "9398e9cccd7f9863149195cd7f3fc572354d1c6326d4b03e060c753319603798"
+      }
+    },
+    "native": {
+      "a043_passed": 136,
+      "a043_roster_sha256": "759b4b9435cf5fa0b2df42a258550c6d8b297534989ea0da24e19bdda5d6bfe7",
+      "a043_source": "312f15ee1009927ab32f3d80b54c0a996d15bec8",
+      "detail": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-historical.md",
+        "sha256": "141b590bf796917ee59c8973926bc219f7f2480a6132674a4aa948d8535a96aa"
+      },
+      "historical_parent_outcomes_on_both_a090_roles": 62,
+      "selectors": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-historical.ids",
+        "sha256": "8de52b4a7ab888775d30ae173822a2e8dcc7c94f661d5bd04eb8a5e120415038"
+      }
+    },
+    "numeric_writer": {
+      "a090_oracle": {
+        "buy_fill_price": 110,
+        "terminal_nav": 10020
+      },
+      "prior": {
+        "path": "docs/upgrades/q121-16/NUMERIC_VISIBLE_ROW_ARTIFACT_ADMISSION.md",
+        "sha256": "4bb7cc72f7cdb5bee7bd78109c9280c7e096d6d3cdbcc91ca13c6b929f7b8312"
+      }
+    },
+    "reactive_and_wfo": {
+      "fresh_replay": 0,
+      "limitation": "Inventory of historical execution and report-only tests. Replay needs the corresponding original source, native and fixture pins.",
+      "selectors": {
+        "path": ".maturin/convergence-acceptance/attempt-153/root-historical.ids",
+        "sha256": "5e7a0f8dd0a4155ff75822de5be8fa32dc1ccb41d1f20c7d9ddf71a0787844e3"
+      }
+    }
+  },
+  "remaining": {
+    "hosted_ci": "NOT_RUN",
+    "oma_c11": "PUBLIC_PRODUCER_OPEN",
+    "oma_owner_evidence_ids_open": 23,
+    "q121_phase_16_7_and_16_8": "OPEN",
+    "q121_r05": "INCONCLUSIVE",
+    "release": "NOT_RUN",
+    "ri_f_looks": 0,
+    "ri_int02": "PENDING_AUTHORITY",
+    "ri_signoffs_open": 29
+  },
+  "roster": {
+    "collect": {
+      "all": {
+        "elapsed_seconds": 5.53,
+        "exit": 0,
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/collect-all.log",
+          "sha256": "a7de7b29cd6b7d30bcab9dc9d4866a196a870b00344e58f9b2083beb8d276176"
+        },
+        "peak_rss_kib": 196956,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/collect-all.time",
+          "sha256": "e5830e9f172aea2da2cc89b418b83b0ac0905b5727b3cb498cd6abfc5a9c459b"
+        }
+      },
+      "current": {
+        "elapsed_seconds": 5.78,
+        "exit": 0,
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/collect-current.log",
+          "sha256": "47dd7c92090838f8d96f5c6e7ab51afca071804403ccf5b7dbd281efb8f73679"
+        },
+        "peak_rss_kib": 196804,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/collect-current.time",
+          "sha256": "b49f9b7bda9b58252a0f6c835418f846150ff14cb8575208218581c35ed14768"
+        }
+      },
+      "historical": {
+        "elapsed_seconds": 5.7,
+        "exit": 0,
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/collect-historical.log",
+          "sha256": "e882bcef963065917498dce0d250f7508b341f25c70b746cd9d103da5eb1ae4c"
+        },
+        "peak_rss_kib": 198464,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/collect-historical.time",
+          "sha256": "a3f48322789b059305ce6b6bcd7ae010fe58027eb676a0177a73d6911ccb489c"
+        }
+      }
+    },
+    "current": 233,
+    "exact_union_no_overlap": true,
+    "files_with_historical_cases": 26,
+    "groups": {
+      "mode5": 450,
+      "native_event": 136,
+      "numeric_visible_row": 1,
+      "reactive_and_wfo": 102
+    },
+    "historic": 689,
+    "registry": {
+      "path": "tests/v3_history_roster.json",
+      "sha256": "08ac71cd75aad4f026e623445cca063c5c5b34541bfab017af681c08e0f65e39"
+    },
+    "total_collected_in_those_files": 922
+  },
+  "schema": "quantbt.convergence.a153-v3-roster.v1",
+  "source": {
+    "current_runtime": "06aa0eb23d85fda9578c0e6fdb418e108851fb10",
+    "current_runtime_tree": "89d2948481e15eda2f84eb3f663e66e11e8a6198",
+    "final_test_inputs": {
+      "path": ".maturin/convergence-acceptance/attempt-153/phase-final-inputs.sha256",
+      "sha256": "09b60ec35b5611fcf59896a35425cee4b8ba5bd45172fa5d89ce3e5030bcc556"
+    },
+    "integration_base": "c0d0fc7a68acaed9ac7580dae0cda2fd0e1dcdf0",
+    "integration_base_tree": "f6898c95aaf78d20be28dc1bf48d5bddb9c78331",
+    "past_runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+    "past_runtime_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+    "runtime_delta_since_a151": []
+  },
+  "status": "LOCAL_ROSTER_AND_TARGETED_DELTA_PASS_PRE_CI_OPEN",
+  "verified_local": {
+    "ci_controls": {
+      "core_workflow_commands": {
+        "path": ".maturin/convergence-acceptance/attempt-153/ci-current-shards.log",
+        "sha256": "aa7d9d952775b373cf57ab77649533eeb10753b6f9781c1ae119185ed6b1a7fe"
+      },
+      "historical_only_exit": {
+        "elapsed_seconds": 8.07,
+        "exit": 0,
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/fully-historical-shard.log",
+          "sha256": "e5d2ed6602ca9cfe57771ab0e9bf9d7064d0f3d6c62f62391a7ac40d3c4134c8"
+        },
+        "peak_rss_kib": 193352,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/fully-historical-shard.time",
+          "sha256": "7a441e83a48037919000a8d0d01afdf31008b4b917680ef15c484953085d3ed4"
+        }
+      },
+      "native_shard_command_preview": {
+        "path": ".maturin/convergence-acceptance/attempt-153/native-current-shards.log",
+        "sha256": "337ae502ef899b29369b16eb81351426638bcc7b206be95b8775a0aa67467416"
+      },
+      "real_empty_exit": {
+        "elapsed_seconds": 7.4,
+        "exit": 5,
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/genuinely-empty.log",
+          "sha256": "367f03377ffe9920a3b2a575af4783c5bcb9664f727359e7fc03c53da150bc01"
+        },
+        "peak_rss_kib": 192884,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/genuinely-empty.time",
+          "sha256": "32c84e5877b055362cad13bb575d8fe823e062c2b7cc4e5259db838b4c57bf32"
+        }
+      },
+      "wrong_history_family_exit": {
+        "elapsed_seconds": 0.27,
+        "exit": 2,
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/historical-unsupported-pin.log",
+          "sha256": "9cb66b3bb8504b8963bd7d67dbab01811f6f153cc4fa32f2f63751c851ce1c88"
+        },
+        "peak_rss_kib": 32316,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/historical-unsupported-pin.time",
+          "sha256": "466225ece14ccb45e612bed7c355b08f3d14041e3da2b0295588c866672ac1f8"
+        }
+      }
+    },
+    "current_distinct_pass": 807,
+    "current_duplicate_pass_executions": 2,
+    "groups": {
+      "chronology-owner": {
+        "elapsed_seconds": 2.84,
+        "exit": 0,
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-153/chronology-owner.xml",
+          "sha256": "74343b9069e1673fb9db176a67e0983321fd72b12f37a0f2c85cbed37627a148"
+        },
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/chronology-owner.log",
+          "sha256": "e7bd72e25a79acf6d3a4594def1c679d910f509525cd348181775a312ddba589"
+        },
+        "passed": 20,
+        "peak_rss_kib": 183552,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/chronology-owner.time",
+          "sha256": "18bfb1816ca5b61c895d4f3fedf0fb117d091b1ebbdcd7fe15ff9f9409f29b40"
+        }
+      },
+      "chronology-public": {
+        "elapsed_seconds": 3.11,
+        "exit": 0,
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-153/chronology-public.xml",
+          "sha256": "c7d6a754954ecb481e8b1ff36ce6896167f4a15cc407eb2fb66267b455936d20"
+        },
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/chronology-public.log",
+          "sha256": "40584935e6aec57c2f23e0f889d6068ed0e94d77a5de35e737e0278f8e64a103"
+        },
+        "passed": 4,
+        "peak_rss_kib": 184472,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/chronology-public.time",
+          "sha256": "3b25f0f538cbd6b419accf5674cca291096a55f2888c5cd308026facb0282ae5"
+        }
+      },
+      "core-current": {
+        "elapsed_seconds": 18.36,
+        "exit": 0,
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-153/core-current.xml",
+          "sha256": "e92e5ac5a2c242f2cc271fd7212361bc828ef55193d2154dbb139cd62141737c"
+        },
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/core-current.log",
+          "sha256": "fb2bcf146893295a0c406997600140d9447fe4ac5ca8fa4a6232dcdc25f256d9"
+        },
+        "passed": 129,
+        "peak_rss_kib": 352668,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/core-current.time",
+          "sha256": "03e6305be8d088cd655776489630e10925a5629dd2c3857bd97e3cbdd9787248"
+        }
+      },
+      "historical-a090-sealed": {
+        "elapsed_seconds": 5.05,
+        "exit": 0,
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-153/historical-a090-sealed.xml",
+          "sha256": "1fc30d955129766ffe290cee347d6bfd649fed52982174e687f196a6fa44d8cd"
+        },
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/historical-a090-sealed.log",
+          "sha256": "37fb2435430f6679dd795815808ddb48a4c437a05f2926a71679057be753f94f"
+        },
+        "passed": 5,
+        "peak_rss_kib": 269888,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/historical-a090-sealed.time",
+          "sha256": "922ef99ee8e726758c2f31c8e976220eafeee18e6f0130c60552a09e7a4f63d3"
+        }
+      },
+      "native-margin-jit": {
+        "elapsed_seconds": 2.32,
+        "exit": 0,
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-153/native-margin-jit.xml",
+          "sha256": "aa21b4cee84758b042d53d1bfec39ab243da70a099198c1e7b2e6abac60e8b04"
+        },
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/native-margin-jit.log",
+          "sha256": "3be6ffcaecf85b5bd3eef3693ab214b0e7c9eb4e36d117fcf1825652de5eb298"
+        },
+        "passed": 1,
+        "peak_rss_kib": 184016,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/native-margin-jit.time",
+          "sha256": "dc28f06bd230e12aac30a56a89672c448810820d8b01aee1fd551b0a01b13c31"
+        }
+      },
+      "native-ordinary-final": {
+        "elapsed_seconds": 5.66,
+        "exit": 0,
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-153/native-ordinary-final.xml",
+          "sha256": "62cf69ff4739e410e6ddd6b228c8cccf59c4e6be35e61e583f349f2d1fe80695"
+        },
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/native-ordinary-final.log",
+          "sha256": "08057f9242aa269bdc9456b869d985fe82ba11b7439f868a0f25154bb98b2ded"
+        },
+        "passed": 89,
+        "peak_rss_kib": 202844,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/native-ordinary-final.time",
+          "sha256": "b588f67c1966d6ee485dac93639e56b21f405d427d607ffb2156049049a17e83"
+        }
+      },
+      "native-spi-final": {
+        "elapsed_seconds": 4.59,
+        "exit": 0,
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-153/native-spi-final.xml",
+          "sha256": "21ab21529bef983df7dacdfe1a497156685c18d1dca152889899e7799f4e74bd"
+        },
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/native-spi-final.log",
+          "sha256": "884c771516d82afbf1c81181fcd1182306d04fb44615cf063da9336bd0322b22"
+        },
+        "passed": 6,
+        "peak_rss_kib": 250632,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/native-spi-final.time",
+          "sha256": "7ecf7eaaff9f6c0bc634b7b0c3c0e926ce34179cc02a98354b2979096303ccdc"
+        }
+      },
+      "oma-current": {
+        "elapsed_seconds": 5.75,
+        "exit": 0,
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-153/oma-current.xml",
+          "sha256": "45312749bc24a481809260fab385d94b5307d553ba8f5de49fa006c82c25697b"
+        },
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/oma-current.log",
+          "sha256": "96224f282f93edaeba75bea1e73918401f8888ea39f35b85683e5a1beb7240e8"
+        },
+        "passed": 557,
+        "peak_rss_kib": 208752,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/oma-current.time",
+          "sha256": "cf83b6c96379cd88d67a157198e8ce0ab8709335d1671e2ead90a84c213cb860"
+        }
+      },
+      "policy-preflight": {
+        "elapsed_seconds": 6.73,
+        "exit": 0,
+        "junit": {
+          "path": ".maturin/convergence-acceptance/attempt-153/policy-preflight.xml",
+          "sha256": "3cd340b52946b46bb73c897f9837b6f82508a95809c7bad751731b2fb1caf19b"
+        },
+        "log": {
+          "path": ".maturin/convergence-acceptance/attempt-153/policy-preflight.log",
+          "sha256": "58a450169943f001b7a15f9586fa5128714151ba5bc5bb8392975a59752ea39d"
+        },
+        "passed": 3,
+        "peak_rss_kib": 187232,
+        "time_receipt": {
+          "path": ".maturin/convergence-acceptance/attempt-153/policy-preflight.time",
+          "sha256": "379249ca90641fe04501a954ee6265d29e99f9e836624be94e747d54632e60d0"
+        }
+      }
+    },
+    "historic_distinct_pass": 5,
+    "scope": "Source-runtime current tests with A090 native targeted where used, no native imports for chronology capture. Only the five historic checks used the pinned A090 installed pair."
+  }
+}

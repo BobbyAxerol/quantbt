@@ -1,0 +1,57 @@
+{
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "d4dc7a7b7b5848bb690a94b326d288e72a8f5aecaa1c81945bc760dbca706f27",
+  "core_artifact_manifest_sha256": "a68201972f452e8d474e6224a6984d55eb2844dcb62363d883d6ff99f6c6e834",
+  "detached_maintenance_per_owner": [
+    10,
+    30
+  ],
+  "detached_pooled_maintenance": [
+    20,
+    60
+  ],
+  "detached_prior_mark": [
+    100,
+    300
+  ],
+  "detached_short_owner_shortfall": [
+    0,
+    130
+  ],
+  "exact_controls": {
+    "maintenance_per_owner": [
+      12.5,
+      16
+    ],
+    "margin_modes": [
+      "isolated",
+      "pooled cross"
+    ],
+    "native_opening_mark": 125,
+    "physical_suffix_fills": 0,
+    "pooled_maintenance": [
+      25,
+      32
+    ],
+    "subsequent_observed_mark": 160,
+    "unchanged_cash": true
+  },
+  "general_status": "OPEN",
+  "inherited_global_custody_passed": false,
+  "native_wheel_sha256": "9c3aa3dd6cf43137bef2f370ec33310cbe5f34b2d7610300ece8b1dc31d2b250",
+  "original_readback_sha256": "93a60d448d67530a65fe76c4c49fa8cadd10bbeaa7831a52bc6173a7e6120dca",
+  "per_role": {
+    "affected_native": 58
+  },
+  "software_gate_receipts": {
+    "build-core-import-mark-01": "f6db7ae363c840703a7a5cf64a1ecca34e899d54e2e621ebea3d0e85952c2256",
+    "focused-sdist-wheel-01": "c76cacfca0849e8792b790373c1051d3a2807f3257d44260d16383a20b88ad49",
+    "focused-source-01": "8005bdb934c181c89907d8c9c479dcc94593bca36f4824f9f06de704bb505218",
+    "focused-wheel-01": "7f98b7a0d4f675c199c108be8dab56bd22e88906b4f2ce9c57f725b6b8740ca4",
+    "public-mark-source-probe-01": "ac3e46e893cef26bce8f69960be054d52fbe810245bce25b645cb32745aedc3b",
+    "strict-recorded-integrity-source-01": "ebf28f97a83c117248a2940db2e15c561e798339ab85d57619cc8e9246135e0f"
+  },
+  "status": "SCOPED_NATIVE_IMPORTED_V6_MARK_OPENING_CONTINUITY_PASS",
+  "strict_pure_source": 3319,
+  "whole_requested_program_complete": false
+}

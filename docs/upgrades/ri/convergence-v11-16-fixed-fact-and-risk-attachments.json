@@ -1,0 +1,107 @@
+{
+  "schema": "quantbt.convergence.ri-oma-valuation-fallback-attachments.v1",
+  "status": "SCOPED_FIXED_FACT_AND_MODEL_RISK_EVIDENCE_ATTACHED_ORIGINAL_OPEN",
+  "candidate": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "for_requirements": [
+    "RI:V11-16",
+    "OMA:DG-R1"
+  ],
+  "source_fixtures": {
+    "fixed_fact": {
+      "path": "tests/accounting_q12104/test_oma_fixed_valuation.py",
+      "sha256": "74ec3d3186b42e4fd27925aad346e92cc015a9e2526fca4a2b0373cb6c32df9b",
+      "bytes": 11700
+    },
+    "public_resource_readback": {
+      "path": "src/quantbt/core/financial_resource_views.py",
+      "sha256": "b50a0c47fa532591569d9360b86bbcff15e542f1d4d5929afaa56af28c53eeb8",
+      "bytes": 6943
+    }
+  },
+  "observed_margin_five_cutoff": {
+    "path": "docs/upgrades/ri/convergence-v11-16-five-cutoff-current-receipt.json",
+    "sha256": "d4ac5748ee56831761d2e8e7e0b8c5ec536f1d9fe16a4c959209544c2c127007",
+    "bytes": 5946
+  },
+  "installed_fixed_fact": {
+    "A088_junit_by_role": {
+      "direct": {
+        "path": ".maturin/convergence-acceptance/attempt-088/run/direct/inherited/pytest.xml",
+        "sha256": "3c5f1a1312679fdb0dbb61dd8886fe8ed94d756ba41cf6dc5562ea1d15e6876b",
+        "bytes": 381052
+      },
+      "rebuilt": {
+        "path": ".maturin/convergence-acceptance/attempt-088/run/rebuilt/inherited/pytest.xml",
+        "sha256": "a975a7efd77b4e3bc502ff50c2afae178982276513a9d6e039f09d5df0812df3",
+        "bytes": 381052
+      }
+    },
+    "exact_ids_per_role": [
+      "tests.accounting_q12104.test_oma_fixed_valuation::test_fixed_fact_binds_retained_history_for_current_and_legacy_execution",
+      "tests.accounting_q12104.test_oma_fixed_valuation::test_fixed_fact_gaps_retain_the_requested_clock_and_missing_value",
+      "tests.accounting_q12104.test_oma_fixed_valuation::test_fixed_fact_nested_grid_reuses_the_same_executed_owner"
+    ],
+    "tested_claim": "Same executed owner across nested fixed sampling grids, distinct computed drawdown, wrong or missing observation source refused, missing stale values preserved without a fabricated drawdown."
+  },
+  "rust_committed_risk": {
+    "A090_workspace_log": {
+      "bytes": 214812,
+      "path": ".maturin/convergence-acceptance/attempt-090/rust-workspace.log",
+      "sha256": "db2045bdb9b5b3218e311a0743c42d188a224aa9b359b844b230d34fd440a984"
+    },
+    "exact_cases": [
+      "account::carry::orders::risk::observation_tests::committed_risk_default_is_fixed_and_opt_in_uses_actual_new_price",
+      "account::carry::orders::risk::observation_tests::committed_risk_future_or_missing_prices_do_not_fallback",
+      "account::carry::orders::risk::observation_tests::committed_risk_preserves_economic_available_revision_and_both_age_limits"
+    ],
+    "tested_claim": "Fixed default, committed mark opt-in, honor economic and availability clocks, revision and age, future or missing marks unavailable."
+  },
+  "public_resource_contract_scope": {
+    "status": "STATIC_SOURCE_SUPPORT",
+    "rules": [
+      "Default omit risk",
+      "Terminal complete observation required",
+      "Committed mark basis and same physical account required",
+      "Pool and non-Gross rules reported by their respective authorities"
+    ]
+  },
+  "mandatory_Original": {
+    "registry": {
+      "path": "docs/upgrades/oma/dynamic-grid-pilot-registry.json",
+      "sha256": "2b43e4feb6ee9f9f242cbc9114ac0a6bf0adbe5676e889ee362d511200f0d6ef",
+      "bytes": 15826
+    },
+    "registered_arms": {
+      "DG-E0": {
+        "status": "BLOCKED_SOURCE/DATA",
+        "scope": "Original strategy and matched Original controls",
+        "owner": "Alpha/data owner and OMA",
+        "requires": [
+          "approved source/config and exact data snapshot/grant",
+          "declared starting state and costs",
+          "matched Original run and first-divergence authority"
+        ],
+        "success_test": "D0/DG-E0 and DG-R0 reproduce the exact native/public run before making Original or variant parity claims."
+      },
+      "DG-R0": {
+        "status": "BLOCKED_SOURCE/DATA",
+        "scope": "Original strategy and matched Original controls",
+        "owner": "Alpha/data owner and OMA",
+        "requires": [
+          "approved source/config and exact data snapshot/grant",
+          "declared starting state and costs",
+          "matched Original run and first-divergence authority"
+        ],
+        "success_test": "D0/DG-E0 and DG-R0 reproduce the exact native/public run before making Original or variant parity claims."
+      }
+    },
+    "open_scope": "Same Original physical account/campaign/grid-layer/fill/native margin mark and observer, authenticated profiles, dates and signed membership/cash; continuous extrema are unavailable in the retained five-cutoff fixture."
+  },
+  "signoffs_closed": 0,
+  "new_runtime_tests": 0,
+  "new_original_reads": 0,
+  "ri_f_looks": 0,
+  "ci_runs": 0
+}

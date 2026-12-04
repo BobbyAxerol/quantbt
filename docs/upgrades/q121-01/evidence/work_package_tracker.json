@@ -1,0 +1,773 @@
+{
+  "rows": [
+    {
+      "acceptance": "BaselineManifest \u0111\u1ecdc \u0111\u01b0\u1ee3c v\u00e0 rerun trong clean process cho c\u00f9ng identities.",
+      "guide_line": 4843,
+      "id": "Q121-01-W01",
+      "phase": "Q121-01",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY",
+      "work": "Ghi approved base SHA, branch/dirty tree, core/native wheels + hashes, Python/Rust/toolchain/locks, imported paths, runtime capabilities. Preserve hi\u1ec7n tr\u1ea1ng; kh\u00f4ng reset/stash/clean t\u1ef1 \u0111\u1ed9ng."
+    },
+    {
+      "acceptance": "M\u1ed7i issue c\u00f3 first-divergence/status PRESENT, ALREADY_FIXED, DOC_GAP ho\u1eb7c NEEDS_REPRO; kh\u00f4ng gi\u1ea3 m\u1ecdi issue c\u00f2n l\u1ed7i.",
+      "guide_line": 4844,
+      "id": "Q121-01-W02",
+      "phase": "Q121-01",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY",
+      "work": "T\u1ea1o m\u1ed9t minimal failing/passing case cho t\u1eebng #68\u2013#71, actual #72 surface inventory; xem #30/#41 tests \u0111\u1ec3 kh\u00f4ng l\u00f9i capability \u0111\u00e3 \u0111\u00f3ng."
+    },
+    {
+      "acceptance": "C\u00f3 actual symbols cho m\u1ecdi target; verified-existing paths gi\u1eef l\u1ea1i, no duplicate engine.",
+      "guide_line": 4845,
+      "id": "Q121-01-W03",
+      "phase": "Q121-01",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY",
+      "work": "Map public endpoint \u2192 lowering \u2192 runtime \u2192 accounting \u2192 output; inventory Rust workspaces/samplers/Mode4/5/APF-compatible artifacts."
+    },
+    {
+      "acceptance": "Kh\u00f4ng c\u1ea5p blanket supports_arbitrage/options; guarded rows c\u00f3 error code v\u00e0 rationale.",
+      "guide_line": 4846,
+      "id": "Q121-01-W04",
+      "phase": "Q121-01",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY",
+      "work": "Duy\u1ec7t candidate ReleaseCapabilityMatrix, exact product/account/order/profile combinations, semantic changes v\u00e0 rollback modes."
+    },
+    {
+      "acceptance": "C\u00f3 baseline public-path timings ho\u1eb7c tr\u1ea1ng th\u00e1i NOT_MEASURED; kh\u00f4ng hard-code speedup claim.",
+      "guide_line": 4847,
+      "id": "Q121-01-W05",
+      "phase": "Q121-01",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY",
+      "work": "\u0110\u0103ng k\u00fd workloads, sample sizes, retention, CPU/RAM budget, economic contracts, no-regression thresholds v\u00e0 test ladder."
+    },
+    {
+      "acceptance": "Working inputs read-only, kh\u00f4ng credentials/live actions; owners v\u00e0 reviewer responsibilities r\u00f5.",
+      "guide_line": 4848,
+      "id": "Q121-01-W06",
+      "phase": "Q121-01",
+      "status": "REVIEW_READY_BASELINE_SCOPE_ONLY",
+      "work": "T\u1ea1o evidence root ri\u00eang v\u00e0 phase-state registry; seal raw inputs; map historical companion v\u00e0 future DataRequirementsDelta."
+    },
+    {
+      "acceptance": "Tick update kh\u00f4ng nh\u00e2n \u0111\u00f4i holdings; alias collisions v\u00e0 missing bindings fail tr\u01b0\u1edbc run.",
+      "guide_line": 4920,
+      "id": "Q121-02-W01",
+      "phase": "Q121-02",
+      "status": "PLANNED",
+      "work": "T\u00e1ch InstrumentId kh\u1ecfi definition version, physical position kh\u1ecfi alpha attribution; th\u00eam asset/issuer/network v\u00e0 account partitions."
+    },
+    {
+      "acceptance": "No suffix inference; signed spread v\u00e0 zero option mark h\u1ee3p l\u1ec7 khi profile cho ph\u00e9p.",
+      "guide_line": 4921,
+      "id": "Q121-02-W02",
+      "phase": "Q121-02",
+      "status": "PLANNED",
+      "work": "Kh\u00f3a base/quote/contracts/share/debt units, multiplier, inverse/quanto prerequisites v\u00e0 price/rate domains."
+    },
+    {
+      "acceptance": "Expected common step0.30 cho steps0.06/0.10, no one-epsilon-all-units.",
+      "guide_line": 4922,
+      "id": "Q121-02-W03",
+      "phase": "Q121-02",
+      "status": "PLANNED",
+      "work": "Ch\u1ecdn exact lots/ticks/currency quantum, fee/event rounding, overflow/finiteness; common-lot solver v\u00e0 residual tolerance."
+    },
+    {
+      "acceptance": "Definition revisions immutable; latest-only data th\u00e0nh explicit counterfactual profile.",
+      "guide_line": 4923,
+      "id": "Q121-02-W04",
+      "phase": "Q121-02",
+      "status": "PLANNED",
+      "work": "Effective/knowledge time, applicability, fee/risk/carry/settlement policy refs; no ticker branches."
+    },
+    {
+      "acceptance": "M\u1ed9t mini data bundle \u0111\u1ee7 parse/preflight; thi\u1ebfu capacity kh\u00e1c thi\u1ebfu rate v\u00e0 kh\u00f4ng fill zero.",
+      "guide_line": 4924,
+      "id": "Q121-02-W05",
+      "phase": "Q121-02",
+      "status": "PLANNED",
+      "work": "\u0110\u1ed3ng b\u1ed9 consumer schema v\u1edbi historical agent; required fields, sequence/gaps, FX/marks/fixings, max-staleness v\u00e0 observation roles."
+    },
+    {
+      "acceptance": "Existing public inputs ho\u1eb7c migrate r\u00f5 ho\u1eb7c error c\u00f3 actionable fields, kh\u00f4ng silent semantic change.",
+      "guide_line": 4925,
+      "id": "Q121-02-W06",
+      "phase": "Q121-02",
+      "status": "PLANNED",
+      "work": "Version request/result schemas \u0111\u1ed9c l\u1eadp public API/native ABI; canonical errors v\u00e0 legacy normalization boundary."
+    },
+    {
+      "acceptance": "Cause tr\u01b0\u1edbc consequence b\u1ea5t k\u1ec3 t\u00ean venue; no future HTF or settlement-price visibility.",
+      "guide_line": 4996,
+      "id": "Q121-03-W01",
+      "phase": "Q121-03",
+      "status": "PLANNED",
+      "work": "Th\u1ef1c hi\u1ec7n microsteps v\u00e0 per-source sequence; availability callback view; funding/expiry/cancel ordering versioned."
+    },
+    {
+      "acceptance": "No cross-trial state ho\u1eb7c accidental global balance/queue state.",
+      "guide_line": 4997,
+      "id": "Q121-03-W02",
+      "phase": "Q121-03",
+      "status": "PLANNED",
+      "work": "Pin mutable owners cho order/account/risk/package/metrics; immutable tape share, scenario-local liquidity/RNG."
+    },
+    {
+      "acceptance": "Retained view kh\u00f4ng \u0111\u1ed5i sau reset; callback raise kh\u00f4ng submit partial batch; dirty state kh\u00f4ng retry ng\u1ea7m.",
+      "guide_line": 4998,
+      "id": "Q121-03-W03",
+      "phase": "Q121-03",
+      "status": "PLANNED",
+      "work": "Implement lease/snapshot ownership, safe raw views, commands staging v\u00e0 per-command business rejection semantics."
+    },
+    {
+      "acceptance": "Cancellation tr\u1ea3 committed watermark v\u00e0 residual; kh\u00f4ng success report khi incomplete.",
+      "guide_line": 4999,
+      "id": "Q121-03-W04",
+      "phase": "Q121-03",
+      "status": "PLANNED",
+      "work": "Typed errors, panic containment, interrupts, microstep/capacity limits, poisoned-session handling v\u00e0 deterministic teardown."
+    },
+    {
+      "acceptance": "Kh\u00f4ng gi\u1eef GIL/lock ch\u1edd worker c\u1ea7n ch\u00fang; kh\u00f4ng claim CPU Python parallel nh\u1edd Rayon.",
+      "guide_line": 5000,
+      "id": "Q121-03-W05",
+      "phase": "Q121-03",
+      "status": "PLANNED",
+      "work": "Document attach/detach v\u00e0 lock order; Python process/Rust worker coordination, no fork-after-pool; deadlock stress tests."
+    },
+    {
+      "acceptance": "Resume ch\u1ec9 enabled cho certified strategy/state contracts; no new prefix-cache shortcut.",
+      "guide_line": 5001,
+      "id": "Q121-03-W06",
+      "phase": "Q121-03",
+      "status": "PLANNED",
+      "work": "Reuse existing checkpoint protocol n\u1ebfu c\u00f3; serialize all state/cursors v\u00e0 correction knowledge; fresh vs restored differential."
+    },
+    {
+      "acceptance": "M\u1ecdi committed mutation link operation v\u00e0 source event; reject kh\u00f4ng sinh postings.",
+      "guide_line": 5072,
+      "id": "Q121-04-W01",
+      "phase": "Q121-04",
+      "status": "PLANNED",
+      "work": "Hi\u1ec7n th\u1ef1c borrow/repay/spot/derivative/fee/receivable/reserve/correction operations v\u1edbi exact fields v\u00e0 IDs."
+    },
+    {
+      "acceptance": "Borrow principal kh\u00f4ng profit; haircut kh\u00f4ng cash loss; gross derivative notional kh\u00f4ng asset NAV.",
+      "guide_line": 5073,
+      "id": "Q121-04-W02",
+      "phase": "Q121-04",
+      "status": "PLANNED",
+      "work": "T\u00e1ch NAV, wallet, UPL, collateral, spendable/withdrawable/quota; valuation provenance v\u00e0 missing status."
+    },
+    {
+      "acceptance": "Kh\u00f4ng double-spend; partial fills gi\u1eef only required remainder reservation.",
+      "guide_line": 5074,
+      "id": "Q121-04-W03",
+      "phase": "Q121-04",
+      "status": "PLANNED",
+      "work": "Preview/reserve/commit/release c\u00f3 delta journals; per-parent/package/currency scopes; one authoritative fee calculation."
+    },
+    {
+      "acceptance": "No fabricated fills; risk replay b\u00e1o discrepancy kh\u00f4ng x\u00f3a observed facts.",
+      "guide_line": 5075,
+      "id": "Q121-04-W04",
+      "phase": "Q121-04",
+      "status": "PLANNED",
+      "work": "Ch\u1ea1y supplied ordered fills/cashflows qua reference v\u00e0 native; same contracts reconcile per event v\u00e0 currency."
+    },
+    {
+      "acceptance": "Sleeves + unallocated residual reconcile aggregate; no synthetic equity invented khi thi\u1ebfu attribution.",
+      "guide_line": 5076,
+      "id": "Q121-04-W05",
+      "phase": "Q121-04",
+      "status": "PLANNED",
+      "work": "Scope-aware external/internal flows, physical account vs sleeves, cost-basis/reversal v\u00e0 initial opening positions/debt."
+    },
+    {
+      "acceptance": "Mark/FX/interest/profile \u0111\u1ed5i \u0111\u1ec1u invalidate \u0111\u00fang, no stale margin snapshot.",
+      "guide_line": 5077,
+      "id": "Q121-04-W06",
+      "phase": "Q121-04",
+      "status": "PLANNED",
+      "work": "Cache theo invalidation keys; cross-check full recompute; make actual feedback views t\u1eeb authority."
+    },
+    {
+      "acceptance": "#68 repro s\u1eeda \u1edf public routes; missing kh\u00e1c0, actual eligible partial quantity \u0111\u00fang.",
+      "guide_line": 5148,
+      "id": "Q121-05-W01",
+      "phase": "Q121-05",
+      "status": "PLANNED",
+      "work": "D\u00f9ng explicit event IDs/schedules; predicted/final rates t\u00e1ch; strict aliases; daily aggregation ch\u1ec9 khi proof-equivalent."
+    },
+    {
+      "acceptance": "Interest debit \u0111\u00fang currency/time; no infinite credit; no double interest expense.",
+      "guide_line": 5149,
+      "id": "Q121-05-W02",
+      "phase": "Q121-05",
+      "status": "PLANNED",
+      "work": "Authorization, quota/reservation, dynamic rate/accrual, grace/minimum, capitalization, repayment priority v\u00e0 recall."
+    },
+    {
+      "acceptance": "Hai equivalent yield fixtures NAV/exposure \u0111\u00fang; asset rename kh\u00f4ng \u1ea3nh h\u01b0\u1edfng.",
+      "guide_line": 5150,
+      "id": "Q121-05-W03",
+      "phase": "Q121-05",
+      "status": "PLANNED",
+      "work": "Distribution, rebase v\u00e0 share-rate profiles; entitlement, paid, locked claim, reward eligibility v\u00e0 conversion fees."
+    },
+    {
+      "acceptance": "Same asset kh\u00f4ng counted \u1edf c\u1ea3 source/destination/claim; unresolved claims gi\u1eef t\u1edbi cu\u1ed1i run.",
+      "guide_line": 5151,
+      "id": "Q121-05-W04",
+      "phase": "Q121-05",
+      "status": "PLANNED",
+      "work": "State transitions requested/locked/in-transit/partial/settled/fail, fees, delays, available balances; quote/capacity expiry."
+    },
+    {
+      "acceptance": "Solvent nh\u01b0ng cash-shortfall \u0111\u01b0\u1ee3c b\u00e1o; kh\u00f4ng spend projected income.",
+      "guide_line": 5152,
+      "id": "Q121-05-W05",
+      "phase": "Q121-05",
+      "status": "PLANNED",
+      "work": "Rate shock, borrow recall, payout delay, blocked withdrawal/repayment scenarios; forecast/actual ladders ri\u00eang."
+    },
+    {
+      "acceptance": "Same fixed exposure c\u00f3 same carry tr\u00ean1m/1h/1D reporting; sparse bars kh\u00f4ng m\u1ea5t events.",
+      "guide_line": 5153,
+      "id": "Q121-05-W06",
+      "phase": "Q121-05",
+      "status": "PLANNED",
+      "work": "Attach carry bundles v\u00e0o target/portfolio/event/package evaluators; native event cursors v\u00e0 online reducers."
+    },
+    {
+      "acceptance": "Settlement transfers UPL to cash/claim kh\u00f4ng t\u1ea1o PnL l\u1ea7n hai.",
+      "guide_line": 5224,
+      "id": "Q121-06-W01",
+      "phase": "Q121-06",
+      "status": "PLANNED",
+      "work": "Cash variation, unsettled claims, basis resets v\u00e0 annualization/mark roles; preserve quantity/campaign identity."
+    },
+    {
+      "acceptance": "Missing fixing kh\u00f4ng d\u00f9ng last close t\u00f9y \u00fd; continuous futures ch\u01b0a \u0111\u01b0\u1ee3c xem tradable.",
+      "guide_line": 5225,
+      "id": "Q121-06-W02",
+      "phase": "Q121-06",
+      "status": "PLANNED",
+      "work": "Last-trading, fixing window, publication v\u00e0 settlement timestamps; actual dated IDs; terminal policy."
+    },
+    {
+      "acceptance": "Cash/premium/value reconcile; unsupported convention fail tr\u01b0\u1edbc expensive run.",
+      "guide_line": 5226,
+      "id": "Q121-06-W03",
+      "phase": "Q121-06",
+      "status": "PLANNED",
+      "work": "Premium-paid vs futures-style theo profile, call/put payoff units, linear/inverse/coin settlement, exercise/deliverables."
+    },
+    {
+      "acceptance": "Kh\u00f4ng c\u1ed9ng Greeks kh\u00e1c units; no theta cash double-count.",
+      "guide_line": 5227,
+      "id": "Q121-06-W04",
+      "phase": "Q121-06",
+      "status": "PLANNED",
+      "work": "Risk-factor mapping v\u00e0 reporting FX; analytic/finite-difference oracle; debt/currency effects v\u00e0 explicit delta target."
+    },
+    {
+      "acceptance": "State changes kh\u00f4ng x\u00f3a holdings; unknown corporate action blocks claimed exactness.",
+      "guide_line": 5228,
+      "id": "Q121-06-W05",
+      "phase": "Q121-06",
+      "status": "PLANNED",
+      "work": "Halt/delist/early termination, metadata updates, redenomination/dividend/coupon guarded hooks v\u00e0 retained obligations."
+    },
+    {
+      "acceptance": "Position/currency flows \u0111\u00fang across lifecycle; no automatic alpha roll/hedge selection.",
+      "guide_line": 5229,
+      "id": "Q121-06-W06",
+      "phase": "Q121-06",
+      "status": "PLANNED",
+      "work": "Synthetic options\u2013perp/spot carry/calendars, quote/premium/settlement differences v\u00e0 outstanding hedge sau expiry."
+    },
+    {
+      "acceptance": "Preview v\u00e0 post-fill recheck d\u00f9ng c\u00f9ng rules; no collateral duplicate gi\u1eefa books.",
+      "guide_line": 5300,
+      "id": "Q121-07-W01",
+      "phase": "Q121-07",
+      "status": "PLANNED",
+      "work": "Typed holdings/debt/claims/open-orders, physical netting boundaries, reserve/quota and adverse pending fills."
+    },
+    {
+      "acceptance": "Historical profile gaps surfaced; no universal85%/95%-offset default.",
+      "guide_line": 5301,
+      "id": "Q121-07-W02",
+      "phase": "Q121-07",
+      "status": "PLANNED",
+      "work": "Gross baseline, scenario approximation, exact venue profile lanes; eligibility vs haircut vs delta vs risk-unit mapping."
+    },
+    {
+      "acceptance": "Independent-leg wick bound kh\u00f4ng th\u00e0nh realized historical liquidation; downside th\u1eadt v\u1eabn gi\u1eef.",
+      "guide_line": 5302,
+      "id": "Q121-07-W03",
+      "phase": "Q121-07",
+      "status": "PLANNED",
+      "work": "Joint price/vol/basis/FX/collateral stresses, fees/liquidation charges, IM/MM/floors v\u00e0 same-tape hedge tests."
+    },
+    {
+      "acceptance": "M\u1ed9t account d\u01b0 value nh\u01b0ng kh\u00f4ng currency \u0111\u1ec3 pay kh\u00f4ng \u0111\u01b0\u1ee3c auto settled.",
+      "guide_line": 5303,
+      "id": "Q121-07-W04",
+      "phase": "Q121-07",
+      "status": "PLANNED",
+      "work": "Payable timing, borrow recall/FRP/forced conversion; cash shortfall kh\u00e1c portfolio NAV insolvency."
+    },
+    {
+      "acceptance": "Close hedge c\u00f3 th\u1ec3 t\u0103ng risk; reduce-only flag kh\u00f4ng thay risk proof.",
+      "guide_line": 5304,
+      "id": "Q121-07-W05",
+      "phase": "Q121-07",
+      "status": "PLANNED",
+      "work": "Cancel/restrict/partial liquidation/hedge/repayment intents, priority v\u00e0 retry/stall/bankruptcy outcomes."
+    },
+    {
+      "acceptance": "Ch\u1ec9 claim venue profile cho tuples th\u1eadt \u0111\u01b0\u1ee3c ki\u1ec3m; no account calls kh\u00f4ng quy\u1ec1n.",
+      "guide_line": 5305,
+      "id": "Q121-07-W06",
+      "phase": "Q121-07",
+      "status": "PLANNED",
+      "work": "Reference snapshots, official/position-builder evidence \u0111\u01b0\u1ee3c ph\u00e9p v\u00e0 numerical deltas; risk-cache full recompute comparison."
+    },
+    {
+      "acceptance": "Every state/event row c\u00f3 next state, effects, emitted events v\u00e0 invalid-event policy.",
+      "guide_line": 5376,
+      "id": "Q121-08-W01",
+      "phase": "Q121-08",
+      "status": "PLANNED",
+      "work": "Orthogonal order lifecycle/pending commands, revision IDs, accepted vs submitted semantics, late reports."
+    },
+    {
+      "acceptance": "No overfill/overclose/false completion; source accFillSz kh\u00f4ng c\u1ed9ng nhi\u1ec1u l\u1ea7n.",
+      "guide_line": 5377,
+      "id": "Q121-08-W02",
+      "phase": "Q121-08",
+      "status": "PLANNED",
+      "work": "Quote vs base vs contracts, cumulative vs incremental fills, total-size amend, target history v\u00e0 dust."
+    },
+    {
+      "acceptance": "FOK preflight all-or-none commit; post-only kh\u00f4ng silently taker.",
+      "guide_line": 5378,
+      "id": "Q121-08-W03",
+      "phase": "Q121-08",
+      "status": "PLANNED",
+      "work": "IOC/FOK/GTC/GTD, post/reduce-only, price bands, STP, market-to-limit/capabilities n\u1ebfu declared."
+    },
+    {
+      "acceptance": "Pending cancel ch\u01b0a release cash/quantity qu\u00e1 s\u1edbm; late actual fill accounted once.",
+      "guide_line": 5379,
+      "id": "Q121-08-W04",
+      "phase": "Q121-08",
+      "status": "PLANNED",
+      "work": "Latency-effective actions, price/size priority rules, failures gi\u1eef/h\u1ee7y old order theo profile; corrections v\u00e0 retries."
+    },
+    {
+      "acceptance": "Kh\u00f4ng fabricated next-open fills ho\u1eb7c fixed-point convergence ch\u1ec9 b\u1eb1ng bar IDs.",
+      "guide_line": 5380,
+      "id": "Q121-08-W05",
+      "phase": "Q121-08",
+      "status": "PLANNED",
+      "work": "Actual engine accept/fill/reject \u2192 adapter; staged commands v\u00e0 protective follow-ups \u0111\u00fang boundary."
+    },
+    {
+      "acceptance": "Public entrypoint th\u1ef1c \u0111i v\u00e0o runtime certified; unsupported combos fail-fast.",
+      "guide_line": 5381,
+      "id": "Q121-08-W06",
+      "phase": "Q121-08",
+      "status": "PLANNED",
+      "work": "Static orders/reactive/intrabar supported overlap; assert actual backend, fees/risk state v\u00e0 public result trace."
+    },
+    {
+      "acceptance": "Candidate scenarios kh\u00f4ng depletion l\u1eabn nhau, c\u00f9ng session orders c\u00f3 shared budget.",
+      "guide_line": 5452,
+      "id": "Q121-09-W01",
+      "phase": "Q121-09",
+      "status": "PLANNED",
+      "work": "Immutable calibrated spec + scenario-local liquidity/queue state; model seed/event keys v\u00e0 exact reset."
+    },
+    {
+      "acceptance": "No fill v\u01b0\u1ee3t accessible depth ho\u1eb7c limit, no truncated-depth infinite fill.",
+      "guide_line": 5453,
+      "id": "Q121-09-W02",
+      "phase": "Q121-09",
+      "status": "PLANNED",
+      "work": "Snapshot/delta/sequence/reset/gap rules, taker depth walk, aggressive-side evidence, priority approximation."
+    },
+    {
+      "acceptance": "Tiny tapes ki\u1ec3m th\u00eam/r\u00fat quantity, trade/update ordering v\u00e0 same-trade double counting.",
+      "guide_line": 5454,
+      "id": "Q121-09-W03",
+      "phase": "Q121-09",
+      "status": "PLANNED",
+      "work": "Kh\u00f3a c\u00e1ch reconcile consumed overlay v\u1edbi new absolute/delta book update; duplicate snapshot kh\u00f4ng refill gi\u1ea3."
+    },
+    {
+      "acceptance": "No observed queue5 from L1; high/low/volume unavailable kh\u00f4ng l\u1ed9 t\u1edbi strategy.",
+      "guide_line": 5455,
+      "id": "Q121-09-W04",
+      "phase": "Q121-09",
+      "status": "PLANNED",
+      "work": "Participation cap, latent depth/path, common-factor/basis joint scenarios v\u00e0 non-identifiability flags."
+    },
+    {
+      "acceptance": "No slippage double-charge ho\u1eb7c limit-price violation; queue probability kh\u00f4ng qu\u1ea3ng b\u00e1 venue truth.",
+      "guide_line": 5456,
+      "id": "Q121-09-W05",
+      "phase": "Q121-09",
+      "status": "PLANNED",
+      "work": "Spread/depth/delay/additional-impact v\u00e0 commission t\u00e1ch; fit window vs test window, limits v\u00e0 scenario uncertainty."
+    },
+    {
+      "acceptance": "Demo trace x\u00e1c nh\u1eadn lifecycle ri\u00eang, kh\u00f4ng validate live impact; report observed/model assumptions.",
+      "guide_line": 5457,
+      "id": "Q121-09-W06",
+      "phase": "Q121-09",
+      "status": "PLANNED",
+      "work": "Registered sizes/liquidity conditions, partials/completion/deadline and resource measurements, compare fast/detailed bridge."
+    },
+    {
+      "acceptance": "Queue5 ngh\u0129a price level5, kh\u00f4ng queue rank; unavailable depth reject/model consent.",
+      "guide_line": 5528,
+      "id": "Q121-10-W01",
+      "phase": "Q121-10",
+      "status": "PLANNED",
+      "work": "Same/opposite side level-k; client-decision/arrival policy; stale quote v\u00e0 price quantization."
+    },
+    {
+      "acceptance": "Children kh\u00f4ng exceed actual eligible fill; native attached profile kh\u00e1c synthetic generic.",
+      "guide_line": 5529,
+      "id": "Q121-10-W02",
+      "phase": "Q121-10",
+      "status": "PLANNED",
+      "work": "Parent partial/full activation, split TP, OCO trigger-vs-fill cancellation, protective quantity resizing."
+    },
+    {
+      "acceptance": "No lookahead high-update r\u1ed3i low-fill tr\u01b0\u1edbc \u0111\u00f3; trigger kh\u00e1c fill.",
+      "guide_line": 5530,
+      "id": "Q121-10-W03",
+      "phase": "Q121-10",
+      "status": "PLANNED",
+      "work": "Activation/extreme/distance/trigger source v\u00e0 child-order type; microbar path ordering v\u00e0 gap outcomes."
+    },
+    {
+      "acceptance": "Reached deadline kh\u00f4ng t\u1ef1 market ph\u1ea7n d\u01b0 n\u1ebfu policy kh\u00f4ng y\u00eau c\u1ea7u.",
+      "guide_line": 5531,
+      "id": "Q121-10-W04",
+      "phase": "Q121-10",
+      "status": "PLANNED",
+      "work": "Cadence/offset/max-distance/deadline, post-only, queue reset, max attempts v\u00e0 explicit remainder escalation."
+    },
+    {
+      "acceptance": "Parent completion d\u1ef1a actual fills; no reserve/target double use.",
+      "guide_line": 5532,
+      "id": "Q121-10-W05",
+      "phase": "Q121-10",
+      "status": "PLANNED",
+      "work": "Visible children budgets, replenish, random child seed, cancellation/replacement/late-fill accounting."
+    },
+    {
+      "acceptance": "Algorithm c\u00f3 end-to-end trace qua public route, not schema-only.",
+      "guide_line": 5533,
+      "id": "Q121-10-W06",
+      "phase": "Q121-10",
+      "status": "PLANNED",
+      "work": "Payload/profile mapping v\u00e0 native vs simulated decision boundaries; describe unsupported combos v\u00e0 benchmark."
+    },
+    {
+      "acceptance": "N legs kh\u00f4ng t\u1ea1o N wallets; no infinite borrow-convert loop.",
+      "guide_line": 5604,
+      "id": "Q121-11-W01",
+      "phase": "Q121-11",
+      "status": "PLANNED",
+      "work": "Node operations, resources, due/availability, cycles/budgets, private account partitions v\u00e0 admission plan."
+    },
+    {
+      "acceptance": "Two FOK kh\u00f4ng th\u00e0nh package atomic; accounting atomicity kh\u00e1c venue matching/finality.",
+      "guide_line": 5605,
+      "id": "Q121-11-W02",
+      "phase": "Q121-11",
+      "status": "PLANNED",
+      "work": "Sequential, concurrent, best-effort, hedge-after-primary, atomic simulation v\u00e0 native-spread lanes."
+    },
+    {
+      "acceptance": "Primary partial kh\u00f4ng hedge requested size; pending-cancel commitment gi\u1eef t\u1edbi effective.",
+      "guide_line": 5606,
+      "id": "Q121-11-W03",
+      "phase": "Q121-11",
+      "status": "PLANNED",
+      "work": "Exposure units/Jacobian, actual fills + in-flight commitments, constrained rounding/dust and overhedge controls."
+    },
+    {
+      "acceptance": "Committed fills kh\u00f4ng rollback; precommit transaction rollback c\u1ea3 liquidity/fees/reservations.",
+      "guide_line": 5607,
+      "id": "Q121-11-W04",
+      "phase": "Q121-11",
+      "status": "PLANNED",
+      "work": "Timeout/reject/partial risk breach \u2192 retry/hedge/unwind/abandon theo approved policy."
+    },
+    {
+      "acceptance": "Public print kh\u00f4ng l\u00e0 executable quote cho arbitrary size; parent partial matched ratio \u0111\u01b0\u1ee3c gi\u1eef.",
+      "guide_line": 5608,
+      "id": "Q121-11-W05",
+      "phase": "Q121-11",
+      "status": "PLANNED",
+      "work": "Quote request/firmness/size/expiry/revocation/account eligibility v\u00e0 per-leg fill allocation."
+    },
+    {
+      "acceptance": "Package complete ch\u1ec9 khi declared quantity/risk/lifecycle criteria \u0111\u00fang, kh\u00f4ng child-terminal shortcut.",
+      "guide_line": 5609,
+      "id": "Q121-11-W06",
+      "phase": "Q121-11",
+      "status": "PLANNED",
+      "work": "Intermediate account states, liabilities, funding crossings, liquidation actions v\u00e0 mixed lifecycle completion."
+    },
+    {
+      "acceptance": "#68/#69 public repro pass v\u00e0 fee/funding/interest reconcile, no silent zero.",
+      "guide_line": 5680,
+      "id": "Q121-12-W01",
+      "phase": "Q121-12",
+      "status": "PLANNED",
+      "work": "Full lifecycle cash/borrow/hedge/funding/basis/exit/repay; canonical instrument keys v\u00e0 late entitlement."
+    },
+    {
+      "acceptance": "No artificial continuous-contract fills; factor/ratio estimation remains strategy-owned.",
+      "guide_line": 5681,
+      "id": "Q121-12-W02",
+      "phase": "Q121-12",
+      "status": "PLANNED",
+      "work": "Actual dated contracts, roll overlap, hedge ratio policy, many-leg allocation v\u00e0 stale/missing constituents."
+    },
+    {
+      "acceptance": "Issue70 executable kh\u00f4ng ch\u1ec9 three-order schema; fees/capacity c\u00f3 th\u1ec3 l\u00e0m theoretical arb \u00e2m.",
+      "guide_line": 5682,
+      "id": "Q121-12-W03",
+      "phase": "Q121-12",
+      "status": "PLANNED",
+      "work": "3/4-currency cycle, net output quantities, dust/unwind, prefunded partitions v\u00e0 transfers."
+    },
+    {
+      "acceptance": "#71A supported generic model; no price-delta0 criterion ngo\u00e0i exact synthetic assumptions.",
+      "guide_line": 5683,
+      "id": "Q121-12-W04",
+      "phase": "Q121-12",
+      "status": "PLANNED",
+      "work": "Distribution/rebase/share fixtures, hedge drift, collateral/borrow shocks v\u00e0 redemption latency."
+    },
+    {
+      "acceptance": "Actual premiums/fees/settlement match account; unsupported subtype blocks early.",
+      "guide_line": 5684,
+      "id": "Q121-12-W05",
+      "phase": "Q121-12",
+      "status": "PLANNED",
+      "work": "European option package + hedge, expiry residual, selected inverse conventions v\u00e0 joint-risk profiles."
+    },
+    {
+      "acceptance": "Kh\u00f4ng claim full market coverage; every required family c\u00f3 public executable sample v\u00e0 residual report.",
+      "guide_line": 5685,
+      "id": "Q121-12-W06",
+      "phase": "Q121-12",
+      "status": "PLANNED",
+      "work": "Audit AMM/chain/corporate-action/complex settlement boundaries; add explicit unsupported/schema statuses; create practical examples."
+    },
+    {
+      "acceptance": "No duplicate data model n\u1ebfu c\u00f3 t\u01b0\u01a1ng \u0111\u01b0\u01a1ng; legacy sidecars v\u00e0o output root m\u1edbi.",
+      "guide_line": 5756,
+      "id": "Q121-13-W01",
+      "phase": "Q121-13",
+      "status": "PLANNED",
+      "work": "Map existing run/deployment artifacts; stable RunKey, lineage, params schedule, account scopes, data roles and vintage."
+    },
+    {
+      "acceptance": "Kh\u00f4ng import alpha/pickle; path/symlink safe; incomplete files kh\u00f4ng v\u00e0o certified snapshot.",
+      "guide_line": 5757,
+      "id": "Q121-13-W02",
+      "phase": "Q121-13",
+      "status": "PLANNED",
+      "work": "Directory/in-memory/resolver protocol; index/query/as-of, committed watermarks, revision/conflict detection v\u00e0 sandboxed reads."
+    },
+    {
+      "acceptance": "Kh\u00f4ng epsilon-clamp bankruptcy, no deposit-as-alpha, no weighted-log portfolio math.",
+      "guide_line": 5758,
+      "id": "Q121-13-W03",
+      "phase": "Q121-13",
+      "status": "PLANNED",
+      "work": "Flow-aware TWR/unitization, FX, capital basis, simple/log views, invalidity/status ledger."
+    },
+    {
+      "acceptance": "Insufficient data tr\u1ea3 useful remediations; retrospective overlay kh\u00f4ng th\u00e0nh as-of evidence.",
+      "guide_line": 5759,
+      "id": "Q121-13-W04",
+      "phase": "Q121-13",
+      "status": "PLANNED",
+      "work": "Per-purpose stage/overlap/economic/capital/fidelity checks, no-trade vs missing, regular/irregular clocks."
+    },
+    {
+      "acceptance": "Notebook/CLI/portal wrapper numerical result same; no FastAPI/DB requirement trong core.",
+      "guide_line": 5760,
+      "id": "Q121-13-W05",
+      "phase": "Q121-13",
+      "status": "PLANNED",
+      "work": "M\u1ed9t QuantBTDiagnostics canonical layer, APF alias, typed errors, pagination/export schemas; frames v\u00e0 folders \u0111\u1ec1u d\u00f9ng \u0111\u01b0\u1ee3c."
+    },
+    {
+      "acceptance": "Sample universe \u0111\u1ed5i th\u00ec recompute affected matrix; no cache reuse stale flow/FX/roles.",
+      "guide_line": 5761,
+      "id": "Q121-13-W06",
+      "phase": "Q121-13",
+      "status": "PLANNED",
+      "work": "Column pruning, shared panels, incremental updates v\u1edbi exact invalidation, schema migration fixtures."
+    },
+    {
+      "acceptance": "High MI hedge kh\u00f4ng auto lo\u1ea1i; sample counts/uncertainty/staleness hi\u1ec7n r\u00f5.",
+      "guide_line": 5832,
+      "id": "Q121-14-W01",
+      "phase": "Q121-14",
+      "status": "PLANNED",
+      "work": "Pearson log/simple, Spearman, MI gated, signed clone/hedge, leadlag/active-time diagnostics, tail/factor/behavior panels."
+    },
+    {
+      "acceptance": "Same-period paired deltas, no cash-dilution false edge, no after-the-fact best-weight confirmation.",
+      "guide_line": 5833,
+      "id": "Q121-14-W02",
+      "phase": "Q121-14",
+      "status": "PLANNED",
+      "work": "P0/Pcash/Pnew/replacement, common capital/risk, small registered size grid v\u00e0 opportunity-cost accounting."
+    },
+    {
+      "acceptance": "Expanded in-sample optimum kh\u00f4ng ch\u1ee9ng minh edge; no future-trained weights.",
+      "guide_line": 5834,
+      "id": "Q121-14-W03",
+      "phase": "Q121-14",
+      "status": "PLANNED",
+      "work": "Shrinkage covariance/PSD, constrained allocator research reuse, train/evaluation split, attempt ledger, paired-block and support gates."
+    },
+    {
+      "acceptance": "Reactive commands rerun khi state kh\u00e1c; return-screen status kh\u00f4ng n\u00e2ng venue execution claim.",
+      "guide_line": 5835,
+      "id": "Q121-14-W04",
+      "phase": "Q121-14",
+      "status": "PLANNED",
+      "work": "Stress shared collateral/venue/borrow/liquidity, risk contributions, shortlisted portfolio replay via QuantBT."
+    },
+    {
+      "acceptance": "No stage stitching/no invented causal attribution/no deleting actual fills.",
+      "guide_line": 5836,
+      "id": "Q121-14-W05",
+      "phase": "Q121-14",
+      "status": "PLANNED",
+      "work": "Pin same-alpha revision/initial state/capital; policy replay, observed intents, recorded-fill reconciliation v\u00e0 discrepancy ledger."
+    },
+    {
+      "acceptance": "No score mutation/auto capital writes; unknown effect stays inconclusive, not no-edge.",
+      "guide_line": 5837,
+      "id": "Q121-14-W06",
+      "phase": "Q121-14",
+      "status": "PLANNED",
+      "work": "Vector verdicts, primary endpoint + non-inferiority, multiple baseline identities, evidence refs, plots data v\u00e0 remediation checklist."
+    },
+    {
+      "acceptance": "Requested/resolved backend/financial authority \u0111\u00fang; helper benchmark kh\u00f4ng thay public path.",
+      "guide_line": 5908,
+      "id": "Q121-15-W01",
+      "phase": "Q121-15",
+      "status": "PLANNED",
+      "work": "Public target/portfolio/event/arb/options factories v\u00e0 specialized evaluators; required lifecycle feeds v\u00e0 capability plan."
+    },
+    {
+      "acceptance": "Different candidate intents storage th\u1eadt \u0111\u01b0\u1ee3c budget; no unsafe zero-copy promise.",
+      "guide_line": 5909,
+      "id": "Q121-15-W02",
+      "phase": "Q121-15",
+      "status": "PLANNED",
+      "work": "Reuse market/rates/profile plans, worker scratch, numeric score matrices, no O(T) repeated copies per fold/scenario khi avoidable."
+    },
+    {
+      "acceptance": "Same callbacks/wake semantics and actual fills; no compile-arbitrary-Python claim.",
+      "guide_line": 5910,
+      "id": "Q121-15-W03",
+      "phase": "Q121-15",
+      "status": "PLANNED",
+      "work": "Profile context, native getter/writer boundaries, order scans, risk invalidation, reset/export; optimize measured hotspots."
+    },
+    {
+      "acceptance": "No methods/fold/parameter changes v\u00ec backend; score-audit selected replay identical financial contract.",
+      "guide_line": 5911,
+      "id": "Q121-15-W04",
+      "phase": "Q121-15",
+      "status": "PLANNED",
+      "work": "Mode4 causal cutoffs, Mode5 calibration/diagnostics, samplers/pruning/checkpoints, resets vs carried deployment v\u00e0 full trial lineage."
+    },
+    {
+      "acceptance": "No loss of trial/flow/completion evidence to claim speedup; durable result status truthful.",
+      "guide_line": 5912,
+      "id": "Q121-15-W05",
+      "phase": "Q121-15",
+      "status": "PLANNED",
+      "work": "Streaming/export/watermarks, incremental panels, mandatory ledgers, slow consumers/backpressure."
+    },
+    {
+      "acceptance": "Each target workload PASS/REGRESSION/INCONCLUSIVE with data; no one headline speedup.",
+      "guide_line": 5913,
+      "id": "Q121-15-W06",
+      "phase": "Q121-15",
+      "status": "PLANNED",
+      "work": "Paired B0/B1/B2 workloads, cold/warm/end-to-end, memory/CPU budget, ablation v\u00e0 locked thresholds."
+    },
+    {
+      "acceptance": "Kh\u00f4ng n\u1edbi tolerance, kh\u00f4ng g\u1ecdi synthetic-only tests l\u00e0 live venue proof.",
+      "guide_line": 5984,
+      "id": "Q121-16-W01",
+      "phase": "Q121-16",
+      "status": "PLANNED",
+      "work": "Oracle/differential/mutation suites; external fixtures ch\u1ec9 trong common supported contracts; first-divergence analysis."
+    },
+    {
+      "acceptance": "Single canonical source, no reintroduced mirror/path hacks; actual imports/artifacts pinned.",
+      "guide_line": 5985,
+      "id": "Q121-16-W02",
+      "phase": "Q121-16",
+      "status": "PLANNED",
+      "work": "Core/native pair, schema/ABI negotiation, wheel ngo\u00e0i checkout, sdist\u2192wheel, resources/typed package, supported platforms."
+    },
+    {
+      "acceptance": "Executable examples tested on candidate wheel; unsupported capabilities r\u00f5 tr\u01b0\u1edbc expensive run.",
+      "guide_line": 5986,
+      "id": "Q121-16-W03",
+      "phase": "Q121-16",
+      "status": "PLANNED",
+      "work": "API reference, economics/timing defaults, APF notebook and folder examples, limitations, historical companion handoff v\u00e0 migration."
+    },
+    {
+      "acceptance": "#68\u2013#72 \u0111\u1ec1u c\u00f3 evidence ho\u1eb7c explicit owner-approved scope/block; kh\u00f4ng auto-close GitHub.",
+      "guide_line": 5987,
+      "id": "Q121-16-W04",
+      "phase": "Q121-16",
+      "status": "PLANNED",
+      "work": "Update issue register v\u1edbi source/public fixtures/first divergence/resolution, preserve #30/#41 regressions."
+    },
+    {
+      "acceptance": "No declared exactness beyond evidence; no unresolved in-scope defect hidden as limitation.",
+      "guide_line": 5988,
+      "id": "Q121-16-W05",
+      "phase": "Q121-16",
+      "status": "PLANNED",
+      "work": "Actual maturity per contract, known limitations vs defects, change log, rollback flags/artifacts v\u00e0 evidence index."
+    },
+    {
+      "acceptance": "WAITING_OWNER_REVIEW/READY_FOR_RELEASE_REVIEW kh\u00f4ng t\u1ef1 l\u00e0 published; no mainnet action.",
+      "guide_line": 5989,
+      "id": "Q121-16-W06",
+      "phase": "Q121-16",
+      "status": "PLANNED",
+      "work": "Independent reviewer receipt, phase report index, approved/merged hashes khi \u0111\u01b0\u1ee3c ph\u00e9p, final package validation status."
+    }
+  ],
+  "schema": "quantbt.work_package_tracker.v1"
+}

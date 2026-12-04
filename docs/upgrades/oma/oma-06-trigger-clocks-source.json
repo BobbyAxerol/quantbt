@@ -1,0 +1,94 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "14b22092f9ad8636d77ce1ab8ab05f1894b39c91",
+  "literal_oracles": {
+    "accepted_limit": 94,
+    "client": [
+      10,
+      12,
+      13,
+      16
+    ],
+    "lots": 5,
+    "mark": {
+      "available": 5,
+      "economic": 4,
+      "price": 90,
+      "received": 10
+    },
+    "native": [
+      5,
+      5,
+      8,
+      11
+    ],
+    "wallet_after": [
+      19970,
+      0
+    ],
+    "wallet_unselected": [
+      19500,
+      5
+    ]
+  },
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "phase": "OMA-06",
+  "prior": {
+    "cleanup": {
+      "host_pids_checked": 173,
+      "observed_free_bytes_delta": 28532736,
+      "observed_free_inodes_delta": 23,
+      "protected_files": 34,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "failed": 1,
+    "passed": 269,
+    "path": "upgrade/local/oma-06-08-goal/oma-06/attempt-1",
+    "peak_rss_bytes": 234262528,
+    "seals": {
+      "admission.json": "a5095901c5059ced5d091457388de0f7a7cb1ec4f93ba5cdc8abe1068d7d790a",
+      "cleanup.json": "6abf9dfde85d5c3a40ff8196fdf019c2d0eb5fff1e2e2db742aa895966d55d18",
+      "journal.jsonl": "5a5910579b1d96c4abbc35288b98eea5140f695a2f701e2c913011bf9a80a554",
+      "nodes.json": "41467c7eaefdb5e8d1e063837975c7867f0fb3684671b1edee5401574d866db6",
+      "source.log": "98a3a56f8e348e09c44f117f62eb7320e20f068ba4accebcdd9b997f562d499b",
+      "source.xml": "d4e9a2d97611de6258e8a95fda43f99c6dd3bf940a87fc9bf12316c962a64382"
+    },
+    "status": "FAIL_FIXTURE_NATIVE_LOCAL_SUBMISSION",
+    "wall_seconds": 37.19
+  },
+  "schema": "quantbt.oma.source-slice.v1",
+  "siblings": {
+    "Q121": "5a850c09368c3005a6bad65a9d25866de9192b78",
+    "RI": "a86870ff813c4840665eb3636fa78db58928ee91"
+  },
+  "source": {
+    "cleanup": {
+      "host_pids_checked": 169,
+      "observed_free_bytes_delta": 28532736,
+      "observed_free_inodes_delta": 23,
+      "protected_files": 38,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "failed": 0,
+    "passed": 273,
+    "path": "upgrade/local/oma-06-08-goal/oma-06/attempt-2",
+    "peak_rss_bytes": 235610112,
+    "seals": {
+      "admission.json": "5151bf61197d10d5b54ff7c12be80032be836a9b541188fbd07e5283049c796a",
+      "cleanup.json": "8cda92c6c640bd6cff52d8d53ae6fdb5478996ace9c5b53e1f4975491d029162",
+      "journal.jsonl": "cef6dfc91aadc76edf8d1126ea1755af7ae7757f6b587d6e3e7b2c36ccdcbf9b",
+      "nodes.json": "043a76eded3d7c648fab9e33f17d6968462c70052f4aea8461d67a1a93c3e04c",
+      "source.log": "a3027532dd86919fe73034a8f464a6119be55f9d5c20cb1f21b81f38e7ce10bb",
+      "source.xml": "cec383f3d9d210fe354ae6ed80f6253b20cfd7652213be7852f32ceff0530cf4"
+    },
+    "status": "PASS",
+    "wall_seconds": 37.39
+  },
+  "status": "SOURCE_PASS_CONDITIONAL_BINDING"
+}

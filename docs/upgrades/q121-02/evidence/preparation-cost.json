@@ -1,0 +1,40 @@
+{
+  "B0_core_distribution": "1.2.0",
+  "arrays_equal": true,
+  "bundle_manifest_sha256": "68298792c7de771b9f9949676b968747986bf6490bfbfe2a00e746c1d3bb4b67",
+  "cache_limit": "market allocation reused; bounded actual byte verification still happens at ingress",
+  "decoded_json_bytes": 9481,
+  "legacy_B0_default_fingerprint_equal": true,
+  "new_native_FFI_calls": 0,
+  "numpy_threads": 1,
+  "prepared_array_bytes": 258,
+  "raw_receipt_sha256": "2a2308dae9fee1274b4079cc562f6b91a256f59d73ed765c72cf57e5c17a9f65",
+  "repetitions": 20,
+  "schema": "quantbt.q12102.preparation_cost.v1",
+  "scope": "2_INSTRUMENTS_2_BARS_PREPARATION_ONLY_NOT_PUBLIC_WFO_BENCHMARK",
+  "source_commit": "15c6a7e",
+  "source_pin_digest": "e07566760e628e6036db889a9a0692b2072e16c85448767bc03d646cdcc88be8",
+  "speedup_claim": false,
+  "status": "PASS",
+  "timing_ms": {
+    "legacy_frame": {
+      "max": 5.46624,
+      "min": 2.81044,
+      "p50": 3.178647,
+      "p95": 4.3281837
+    },
+    "verified_bundle_cache": {
+      "max": 8.602902,
+      "min": 6.138071,
+      "p50": 6.653308,
+      "p95": 8.534815499999999
+    },
+    "verified_bundle_fresh": {
+      "max": 28.331864,
+      "min": 17.679338,
+      "p50": 20.5738985,
+      "p95": 22.334142550000006
+    }
+  },
+  "warmups": 3
+}

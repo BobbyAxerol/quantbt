@@ -1,0 +1,123 @@
+{
+  "base_commit": "401a5ab590e1ba644bb7f95c12e3463a0c2a362f",
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_disk_bytes": 2383872,
+    "observed_disk_delta": 2383872,
+    "recovered_compiler_tmpfs_bytes": 300154880,
+    "scratch_paths_removed": 12,
+    "verified_hashes_twice": 1924
+  },
+  "cleanup_sha256": "3f7601f91b8b7605b0d88f9d15a8d64e459766eeb1ebf1aba20cf3b0d9910d8c",
+  "closed_action": {
+    "closed_after_correction": [
+      41,
+      26
+    ],
+    "elf_sha256": "2316b2fd2febc29410b93d02d9475d6ea0833f17dda1108b8b57ad66baef682b",
+    "net_pnl": 36.0,
+    "new_local_fills": 1,
+    "prior_closed_count": 2,
+    "status": "PASS",
+    "wheel_sha256": "6d761d13eb96e7c07ea2e9db8f50fa90718b8b246fab4832502d693916ccfb78"
+  },
+  "closed_action_probe_sha256": "a4bbd994998278fc20d27ee1e6eafaf79a8398354441da068a472da3e471c204",
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/detached-completed-correction-124/producer-final/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "720f85688253de2cbab44abda2ad21d2aeb333ea03df2402c657236c85c6c3ae"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/detached-completed-correction-124/producer-final/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "6d761d13eb96e7c07ea2e9db8f50fa90718b8b246fab4832502d693916ccfb78"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/detached-completed-correction-124/producer-final/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "6d761d13eb96e7c07ea2e9db8f50fa90718b8b246fab4832502d693916ccfb78"
+    }
+  },
+  "full_inherited_custody_passed": false,
+  "historical_rust_boundary": "MISSING_EVIDENCE",
+  "installed_join_sha256": "16f0279286bf8353d333d0721f8b8cf2eadd2c3e635484dd66fa9d47fbda2653",
+  "local_installations": {
+    "direct_cases": 161,
+    "sdist": "IDENTICAL_ARCHIVE_WITH_FRESH_INSTALL_AND_LINKED_REGRESSION"
+  },
+  "mixed": {
+    "isolated-receivable": {
+      "adapter": "REFUSED_PREDECESSOR",
+      "direct": "REFUSED_PREDECESSOR"
+    },
+    "pooled-payable": {
+      "adapter": "REFUSED_PREDECESSOR",
+      "direct": "REFUSED_PREDECESSOR"
+    }
+  },
+  "native": {
+    "build_receipt_sha256": "8fe5e8d8daa75eff09117389d1a2c87716167baef3a26a932537a5f4a0ebbc35",
+    "elf_sha256": "2316b2fd2febc29410b93d02d9475d6ea0833f17dda1108b8b57ad66baef682b",
+    "wheel_sha256": "b1d07a80ac5c33f5300b557fa2f7ccec2f41734150e5173bd949ec573d6cafda"
+  },
+  "nautilus": "OPT_IN_OWNED_STOP",
+  "new_native_capability": "financial_imported_completed_correction_v1",
+  "ohlc_olhc": "DECLARED_SIMULATED_PATHS",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_refusal_sha256": "4e9cdee2e8eba3cea64f7afc44b6c0b2952452f8040a941c92ca9b66a779d0e9",
+  "prior_custody_parent_field": "PLAN_DIFF_INSTEAD_OF_COMMIT",
+  "prior_parent_verified_from_git": "c79d52d111c18ad14bc0d61ed01b50132f3f390b",
+  "rebuild_install_seconds": 6.056325800251216,
+  "restored": {
+    "isolated-receivable-midpoint.bin.gz": {
+      "claim": [
+        8,
+        0,
+        1
+      ],
+      "fees": 12.0,
+      "funding": 14.0,
+      "net": -27.0,
+      "scoped_baseline": 2373.0,
+      "scoped_net": -96.0,
+      "win_rate": 0.5
+    },
+    "pooled-payable-midpoint.bin.gz": {
+      "claim": [
+        -8,
+        0,
+        1
+      ],
+      "fees": 12.0,
+      "funding": 14.0,
+      "net": -75.0,
+      "scoped_baseline": 2325.0,
+      "scoped_net": -96.0,
+      "win_rate": 0.5
+    },
+    "predecessor": {
+      "checkpoint": {
+        "archive": "2b11d56e35fd3f7aa9a2b96a614e6e7f5ab0dab73ca5d96c4724f7bf2b655c33",
+        "content": "56151cb2a78388462587216c19657fa2e49febbddf1fea175f5a0b1267a80527"
+      },
+      "inputs": {
+        "archive": "fcfc67b0009796c98c38a377a2f7b0980079369760dcba50b9451fff4197224a",
+        "content": "bcc20b58897a5f841788f036fb3a4008be2241d888c02a83aa0589c76429005b"
+      }
+    }
+  },
+  "rust_ignored": 12,
+  "rust_passed": 1095,
+  "source_freeze_sha256": "c2b7ee6048acd12ba1269746946e790877a4559b13bfc868aba43f1c2b8cb01f",
+  "status": "SCOPED_IMPORTED_COMPLETED_CORRECTION_PASS",
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "5e4f04a018ebdc0e5fb0b8f4def2081cfc912cdd6e5dff2053bfc389db9d712e",
+      "passed": 161
+    },
+    "focused": {
+      "junit_sha256": "921eb99280aa936fde00afc28597da452986efe196f62d7fd495290fe06ab6b8",
+      "passed": 6
+    }
+  },
+  "whole_requested_program_complete": false
+}

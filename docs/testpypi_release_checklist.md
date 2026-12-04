@@ -1,26 +1,42 @@
 # QuantBT Public Core/Native Release Checklist
 
-This is the release-owner handoff for the governed public pair. The version
-values below are the current release candidate pair:
+This is the release-owner checklist for a future governed public release.
+The version values below are the approved local candidate pair, not evidence
+of publication:
 
 ```text
-quantbt-engine==1.2.0
-quantbt-native==0.4.3
+quantbt-engine==1.2.1
+quantbt-native==0.4.4
 ```
 
-For a future release, select new unpublished core/native versions and replace
-every version/tag below with that exact pair. The local qualification artifacts
+For a later release, select new unpublished core/native versions and update
+current-candidate examples to that exact pair; preserve historical reports,
+receipts and their version references. The local qualification artifacts
 cannot be uploaded again under old filenames. Update versions, generated
 contracts and lockfiles on `dev`, then merge the checked commit to `main`
 before creating the final tag.
 
-This pair is prepared only. Do not execute publication until the owner approves.
+Only local Q121-16 qualification is approved for this pair. Do not execute
+publication until the owner separately approves. The
+[Q121-16 registration](upgrades/q121-16/registration.md) governs local scope;
+final candidate qualification requires its fresh evidence matrix, not this
+checklist or inherited receipts.
+
+| Candidate gate | Current scope/status |
+| --- | --- |
+| Local CPython 3.12/Linux x86_64 qualification | Owner-approved local work; final result requires exact candidate receipts |
+| Remote CI/native/platform and six-cell consumer matrix | `NOT_RUN / NOT_AUTHORIZED` |
+| TestPyPI/PyPI publication | `NOT_RUN / NOT_AUTHORIZED` |
+| Public-index consumer proof | `NOT_RUN / NOT_AUTHORIZED` |
+
 The [QMS handoff](meta_selection/RELEASE_HANDOFF.md) distinguishes installed
 artifact qualification from the pending public-index proof. Meta stays opt-in.
 The [M5-12 preparation](mode5/M5_12_PREPARATION.md) preserves the earlier1.1.2
-qualification. The [1.2.0 supplement](mode5/M5_12_RELEASE120_REPORT.md) records
-new source/artifact gates. Historical local/remote proof is not final-byte
-qualification after Mode5/reporting/ACC-01 or release-metadata changes.
+qualification. The historical
+[1.2.0 supplement](mode5/M5_12_RELEASE120_REPORT.md) retains its original
+`1.2.0 / 0.4.3` source/artifact receipts and statuses. Historical local/remote
+proof is not final-byte qualification of `1.2.1 / 0.4.4` after Q121 changes,
+including the APF log-underflow correction and release-metadata updates.
 
 CI and native-release tests require full Git history (`fetch-depth: 0`) because
 the source qualification validates ancestry of its recorded candidate commit.
@@ -70,18 +86,19 @@ binary wheel.
 ## TestPyPI Sequence
 
 This optional channel requires separately prepared and approved RC metadata.
-The current project version1.2.0 is final-shaped; do not attach an RC tag to
+The current project version 1.2.1 is final-shaped; do not attach an RC tag to
 unchanged final metadata. An RC/core-version change also regenerates native
 product metadata and requires a matching artifact certificate. This section
-does not authorize creating an RC or dispatching any workflow.
+does not authorize creating an RC or dispatching any workflow. The RC examples
+below are hypothetical; they are not the approved local final-shaped artifacts.
 
 1. Work from the clean current `dev` commit and create a matching RC tag, for
-   example `v1.2.0rc1`. The RC tag must equal `project.version` and point to
+   example `v1.2.1rc1`. The RC tag must equal `project.version` and point to
    the exact current `dev` tip.
 2. Run **Publish quantbt-native** manually with:
 
    ```text
-   ref:   v1.2.0rc1
+   ref:   v1.2.1rc1
    index: testpypi
    ```
 
@@ -90,13 +107,13 @@ does not authorize creating an RC or dispatching any workflow.
    installed-pair certificate before the OIDC upload job.
 3. Inspect the uploaded certification artifact and confirm all three native
    wheels exist. Do not continue if a wheel is missing or an sdist appears.
-4. Run **Publish quantbt-engine to TestPyPI** manually with `ref: v1.2.0rc1`.
-   Its preflight resolves `quantbt-native==0.4.3` from TestPyPI before it can
+4. Run **Publish quantbt-engine to TestPyPI** manually with `ref: v1.2.1rc1`.
+   Its preflight resolves `quantbt-native==0.4.4` from TestPyPI before it can
    publish the core wheel/sdist.
 5. Run **Public Native Consumer Proof** with:
 
    ```text
-   ref:   v1.2.0rc1
+   ref:   v1.2.1rc1
    index: testpypi
    ```
 
@@ -122,8 +139,8 @@ The workflow is the release gate; this is a short human-readable repeat of the
 same consumer behavior. Use it only after both TestPyPI artifacts are visible:
 
 ```bash
-export EXPECTED_CORE_VERSION=1.2.0rc1
-export EXPECTED_NATIVE_VERSION=0.4.3
+export EXPECTED_CORE_VERSION=1.2.1rc1
+export EXPECTED_NATIVE_VERSION=0.4.4
 smoke_dir="$(mktemp -d)"
 cd "$smoke_dir"
 poetry init --name quantbt-public-smoke --python '>=3.11,<3.14' --no-interaction
@@ -145,20 +162,20 @@ PY
 ```
 
 Set the expected versions to the exact approved uploaded pair, not a final
-version when testing an RC. For normal PyPI, set EXPECTED_CORE_VERSION=1.2.0,
+version when testing an RC. For normal PyPI, set EXPECTED_CORE_VERSION=1.2.1,
 omit the two `poetry source add` commands and run the same
 `poetry add quantbt-engine` command. Do not run this before publication approval.
 
 ## Production Sequence
 
 1. Work from the final clean current `main` commit and create the matching
-   final tag, for example `v1.2.0`. The tag must equal `project.version` and
+   final tag, for example `v1.2.1`. The tag must equal `project.version` and
    point to the exact current `main` tip.
-2. Run **Publish quantbt-native** with `ref: v1.2.0`, `index: pypi`; approve
+2. Run **Publish quantbt-native** with `ref: v1.2.1`, `index: pypi`; approve
    its protected `pypi` environment only after checking the wheel names and
    certificate.
-3. Verify `quantbt-native==0.4.3` is visible on PyPI for CPython 3.11-3.13.
-4. Create and publish the GitHub Release for `v1.2.0`. The existing
+3. Verify `quantbt-native==0.4.4` is visible on PyPI for CPython 3.11-3.13.
+4. Create and publish the GitHub Release for `v1.2.1`. The existing
    **Publish quantbt-engine** workflow preflights the public companion,
    performs core regression/build/install gates, and then waits for the
    protected PyPI approval before upload.

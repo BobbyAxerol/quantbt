@@ -1,0 +1,17 @@
+{
+  "field_versions": [
+    "net_mtm_twr_v1",
+    "canonical_apf.v1"
+  ],
+  "numerical_owner": "metrics.reporting.flow_units + shared drawdown kernel",
+  "renderer": "Q12115_16_NOT_CERTIFIED; CONSUMERS_MUST_NOT_RECOMPUTE_FINANCIAL_FIELDS",
+  "schema": "quantbt.q12113.views.v1",
+  "views": [
+    "canonical_return_panel.rows",
+    "unit_path_with_boundary_extrema",
+    "physical_path",
+    "per_output_metrics_and_reasons",
+    "comparability_eligible_and_descriptive_support",
+    "input_inventory"
+  ]
+}

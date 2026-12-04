@@ -1,0 +1,449 @@
+{
+  "cleanup": {
+    "free_bytes_delta": 281059328,
+    "free_inodes_delta": 12279
+  },
+  "core_artifacts": {
+    ".maturin/convergence-acceptance/attempt-189b-build/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "61c49266baf830b7c5bc4a7714a7e5788afd502d36615922eb87673221e64e4d",
+    ".maturin/convergence-acceptance/attempt-189b-build/artifacts-core/quantbt_engine-1.2.1.tar.gz": "c877b8ae2f26ff34673b64bda970800a7711901e3f120f7cf2dddfd3b90586f0",
+    ".maturin/convergence-acceptance/attempt-189b-build/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "61c49266baf830b7c5bc4a7714a7e5788afd502d36615922eb87673221e64e4d"
+  },
+  "core_members": 846,
+  "detached_test_overlay_sha256": "1958019c20ba29f3fee3b133f97c05d7b547b8a9dd930c29668eeca20232c6f1",
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-189-build/ADMISSION.md": "06d827bdb212cda61445afb8b7873a46b812ed5037c1e073b904a190f6d1dc02",
+    ".maturin/convergence-acceptance/attempt-189-build/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "61c49266baf830b7c5bc4a7714a7e5788afd502d36615922eb87673221e64e4d",
+    ".maturin/convergence-acceptance/attempt-189-build/artifacts-core/quantbt_engine-1.2.1.tar.gz": "d507ea55b0b7163c6d9ad8c4c69b4e532d8321fee4bc13468be78e2c4e081775",
+    ".maturin/convergence-acceptance/attempt-189-build/artifacts-sdist-wheel/.tmp-ja8hdto9/quantbt_engine-1.2.1-py3-none-any.whl": "61c49266baf830b7c5bc4a7714a7e5788afd502d36615922eb87673221e64e4d",
+    ".maturin/convergence-acceptance/attempt-189-build/build.log": "72e7774281f6dccc915289d85dd2b20e71bf3d3853fa6da4a5c424afde98d60a",
+    ".maturin/convergence-acceptance/attempt-189-build/build.time": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-189-build/cleanup.json": "cd5223fcec9aa2b473b08d4cdf0d458d0f58893057e53adad840cf4b46964a2f",
+    ".maturin/convergence-acceptance/attempt-189-build/nonpass.json": "134e06e85885877a99404ade928ac7aac18eba168019bf8651ff163674e619fa",
+    ".maturin/convergence-acceptance/attempt-189-build/package.py": "2186b9a4d15ee09a5d39fc9dd1c474f1bbfc0b829f0b16ae922a431e2ddb189a",
+    ".maturin/convergence-acceptance/attempt-189-build/source.json": "9e02bf303b488114bba81dabb288b43600c401a2d1ee7ca1d645014151ae86ee",
+    ".maturin/convergence-acceptance/attempt-189-build/supervise.py": "0c1f302b5ac9e31ffed78d024e75aed4ab5e4a4e5066ea0711b8a722f83707b5",
+    ".maturin/convergence-acceptance/attempt-189-prep/restore_a183.py": "8156ff9da741aa9361c44c8a0a678939b15916289307bcd01c480eb13f731ca8",
+    ".maturin/convergence-acceptance/attempt-189-prep/run_legacy_roles.py": "051229933eadb7b53ed027b8f99e4a0b9af020bd3934cd3d308396b4db07bc6a",
+    ".maturin/convergence-acceptance/attempt-189/ADMISSION.md": "0a16368c3bb70efba8d3a116848bb5b2e5c90ffac71f002a3d69f9c80c2dca7f",
+    ".maturin/convergence-acceptance/attempt-189/direct-cleanup.json": "46fed45972bd2580b5c2598759c593e1ee77492dd98ffdb131a36585b8eb8db7",
+    ".maturin/convergence-acceptance/attempt-189/direct-install.process.json": "60d1cdc0853df768e8942280c9d37e01549aafaf24fb9511792963633bba8675",
+    ".maturin/convergence-acceptance/attempt-189/direct-install.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-189/direct-install.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-189/direct-install.time": "893cbbbba76c125f0d793a5f7492e5913ed6a69f5c12e821be22b789aa75e493",
+    ".maturin/convergence-acceptance/attempt-189/direct-origins.json": "47a8b6164e149ce4363b70678734e93280711b33c28ebc20f27647554c83e4c0",
+    ".maturin/convergence-acceptance/attempt-189/direct.process.json": "0263c82697073600ca7fe60d3caacef25445e31e1dba733f34b796d226025c9c",
+    ".maturin/convergence-acceptance/attempt-189/direct.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-189/direct.stdout": "7bc25040ee688d5cbfecf47d397807c0ccd9711c2f6150897c9ed2b03bf80a97",
+    ".maturin/convergence-acceptance/attempt-189/direct.time": "b9c092e2c97ee79154e6d9fa7f50d425745abda4780439ac00875a2b24c901a3",
+    ".maturin/convergence-acceptance/attempt-189/direct.xml": "9bcdaac4b3fe1231d5d1796550612fa9feef4a6052be19038d23112a4f45169f",
+    ".maturin/convergence-acceptance/attempt-189/entry.json": "a2445f60feb7e02b0d1ab1e567b71c11a1c1f9b4b777c21de836dfe8aad5a94c",
+    ".maturin/convergence-acceptance/attempt-189/execution.json": "65024c373672dff2c4d825c9f4db859ca52d8bad79c1ad6ec03bda3a0fe987f5",
+    ".maturin/convergence-acceptance/attempt-189/native-artifact.json": "a70321f22d61eb785dfd876faa3f5ecbbb54647c8df103554c920e5a8529a5fb",
+    ".maturin/convergence-acceptance/attempt-189/rebuilt-cleanup.json": "8c84c618f9f6c0a86c59712f5411eb85525d0f28be9124d64926991fa9f117e9",
+    ".maturin/convergence-acceptance/attempt-189/rebuilt-install.process.json": "6e64438eba8e9dce1921d989ed7623d38b9efeda24c1bbc66d9b1094678125c6",
+    ".maturin/convergence-acceptance/attempt-189/rebuilt-install.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-189/rebuilt-install.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-189/rebuilt-install.time": "780c7dfe122c185a68fd78f169f04c957beed330444474b5b30a1de30be8d229",
+    ".maturin/convergence-acceptance/attempt-189/rebuilt-origins.json": "1273d1fb0bacd7e40b70a4fa6a2258b28e34625ec3862dedead16aba0e199c91",
+    ".maturin/convergence-acceptance/attempt-189/rebuilt.process.json": "4fcb13ef0b4bd6752b38e0614eb740e09ca7523216abfa3d995b92841df75a3e",
+    ".maturin/convergence-acceptance/attempt-189/rebuilt.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-189/rebuilt.stdout": "666feb85977229985c4476d8acfe670ef1ba465acf7d910aa59c7a59fb6c14ae",
+    ".maturin/convergence-acceptance/attempt-189/rebuilt.time": "68bf18ccba5b672d1b9d91d744e8ea0c5118524f7fb9175a5b421f16eb3b26a2",
+    ".maturin/convergence-acceptance/attempt-189/rebuilt.xml": "0d1659c51a6292dcdbe964b7e95d603efbdc57b9d39ca2c0ad1fc590cff87fc1",
+    ".maturin/convergence-acceptance/attempt-189/retained-fixtures/direct/pytest-of-root/pytest-0/test_native_cash_reads_complet0/owned-spot.checkpoint": "70025c05d784f104cf2b17a6f81d331f6beea7de54eff18010708ddef715ca97",
+    ".maturin/convergence-acceptance/attempt-189/retained-fixtures/direct/pytest-of-root/pytest-0/test_quick_archive_preserves_c0/native-cash.json": "52b6877f5e5d6b34d76645558ebbcba484baf8c9ff6e46482e75278f413106e7",
+    ".maturin/convergence-acceptance/attempt-189/retained-fixtures/direct/pytest-of-root/pytest-0/test_quick_archive_preserves_c1/native-cash.json": "431e8a75a3332b67db25db89dd8c7830cfb39804f6a56fa8f680197e8d1938dd",
+    ".maturin/convergence-acceptance/attempt-189/retained-fixtures/rebuilt/pytest-of-root/pytest-0/test_native_cash_reads_complet0/owned-spot.checkpoint": "70025c05d784f104cf2b17a6f81d331f6beea7de54eff18010708ddef715ca97",
+    ".maturin/convergence-acceptance/attempt-189/retained-fixtures/rebuilt/pytest-of-root/pytest-0/test_quick_archive_preserves_c0/native-cash.json": "52b6877f5e5d6b34d76645558ebbcba484baf8c9ff6e46482e75278f413106e7",
+    ".maturin/convergence-acceptance/attempt-189/retained-fixtures/rebuilt/pytest-of-root/pytest-0/test_quick_archive_preserves_c1/native-cash.json": "431e8a75a3332b67db25db89dd8c7830cfb39804f6a56fa8f680197e8d1938dd",
+    ".maturin/convergence-acceptance/attempt-189/run.py": "30311088af9bb483ab164b2c8ae34fc390486289e47c3bc8411519968a20e6cd",
+    ".maturin/convergence-acceptance/attempt-189/selectors.json": "6eb9c08417d178c690a5f31edaecc8cdff7b354156e328f92d7f35859eeb25e2",
+    ".maturin/convergence-acceptance/attempt-189/worker.py": "219f64010b3591958e5d63dcb876b669b8c93e79d2edd96ab5496f94a72fc520",
+    ".maturin/convergence-acceptance/attempt-189b-build/ADMISSION.md": "da5f496fe21879957ee0cd732cbc606ffd56e75614e3256376e979663b2c37c4",
+    ".maturin/convergence-acceptance/attempt-189b-build/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "61c49266baf830b7c5bc4a7714a7e5788afd502d36615922eb87673221e64e4d",
+    ".maturin/convergence-acceptance/attempt-189b-build/artifacts-core/quantbt_engine-1.2.1.tar.gz": "c877b8ae2f26ff34673b64bda970800a7711901e3f120f7cf2dddfd3b90586f0",
+    ".maturin/convergence-acceptance/attempt-189b-build/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "61c49266baf830b7c5bc4a7714a7e5788afd502d36615922eb87673221e64e4d",
+    ".maturin/convergence-acceptance/attempt-189b-build/artifacts-sdist-wheel/quantbt_engine-1.2.1.tar.gz": "ad1902aa739995b6d58228a768d8f14a786c6f3a4e9a91084e05cd8942e72039",
+    ".maturin/convergence-acceptance/attempt-189b-build/build.limits.json": "3b4d1e0c08bbfbdd68021b50fc3f92138fc85aa966bcf62438811516fc1104dd",
+    ".maturin/convergence-acceptance/attempt-189b-build/build.log": "402a80449595c2a18c794248e6c2ee8e89038dc3d75f21ea663d2909a89c74d6",
+    ".maturin/convergence-acceptance/attempt-189b-build/build.time": "811c17ecc9495fa547e8cb65948da65f12e324f3c64bb1da60c8f16caf7b7b99",
+    ".maturin/convergence-acceptance/attempt-189b-build/cleanup.json": "6bec6a4adba139695bd9b7e69575c0b02305398c0322a189c9bc25a57e716d56",
+    ".maturin/convergence-acceptance/attempt-189b-build/core-artifacts.json": "3baef40ccf3c4f412fc9d814a029fe4d3a3d8544a19fb7f1e0f735fea8fa13d5",
+    ".maturin/convergence-acceptance/attempt-189b-build/package.py": "2186b9a4d15ee09a5d39fc9dd1c474f1bbfc0b829f0b16ae922a431e2ddb189a",
+    ".maturin/convergence-acceptance/attempt-189b-build/source.json": "9e02bf303b488114bba81dabb288b43600c401a2d1ee7ca1d645014151ae86ee",
+    ".maturin/convergence-acceptance/attempt-189b-build/supervise.py": "c26ca925de686688a230689bc70e29199c7a5238f8d4552b746434e42618cac3",
+    ".maturin/convergence-acceptance/attempt-190/direct-cleanup.json": "9f3090cd280e5a1ba46e94bad63267de8c1a07c9a812ca990cbb453674b8578b",
+    ".maturin/convergence-acceptance/attempt-190/direct-install.json": "e6b244e32d7db94a5e72b29bace07dee9b0805da5141ef5b09f06b9970027290",
+    ".maturin/convergence-acceptance/attempt-190/direct-install.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-190/direct-install.time": "231f475d5f1f59e3b5749d5d1b3563acbd363265c43c3b5c77ecdca3756dceb4",
+    ".maturin/convergence-acceptance/attempt-190/direct-record.json": "406d93ea22cfac54bc1341efd113a1f6b29bb439f5a216ac438e4bd1346baf26",
+    ".maturin/convergence-acceptance/attempt-190/direct.json": "d0bd4cf8c39533d0d6f0c881855e20d0a6e58918f7b240988b86328295147585",
+    ".maturin/convergence-acceptance/attempt-190/direct.log": "883571f9ce5f40c709e7178e316b81e540cab6ff0bad4fd57fec623ac7c604f6",
+    ".maturin/convergence-acceptance/attempt-190/direct.time": "cddf0a56129b1a40d5d216d89bbc8f4d20bb2f9fa0f8cdd72c5770ac236b8c20",
+    ".maturin/convergence-acceptance/attempt-190/entry.json": "911bb8ba6b355c791272a9071bd972f5d81c925914da821447e467b856d8cd8e",
+    ".maturin/convergence-acceptance/attempt-190/execution.json": "a927177ac405f511f58aa7ca0dba960e6d1167759ef2b06a5bc4bea6aa73b693",
+    ".maturin/convergence-acceptance/attempt-190/rebuilt-cleanup.json": "4cbcec78e93fafa449be52fc5aaf502e9d370cfdf6a834ab916b8083c3cf2d20",
+    ".maturin/convergence-acceptance/attempt-190/rebuilt-install.json": "64a37949a29ad21dbc989d341aedad03a9b40f8d793e063a483249b9367953ee",
+    ".maturin/convergence-acceptance/attempt-190/rebuilt-install.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-190/rebuilt-install.time": "ce689fe08efdc18fb7d728a746fbebc2747b02a5905fbe17b493b61d7e1c611f",
+    ".maturin/convergence-acceptance/attempt-190/rebuilt-record.json": "4406d339d0e349016e5c5a0afecc153e186f4930702966c4cc8ba039c94a33d5",
+    ".maturin/convergence-acceptance/attempt-190/rebuilt.json": "5e50881ab92114ffa16146d03e6de193c3782b16a818ae936ee3032f450eb8dd",
+    ".maturin/convergence-acceptance/attempt-190/rebuilt.log": "19336ad818e21ea39e724b506c785d2d3e9849032d57de7225247a68b17e770c",
+    ".maturin/convergence-acceptance/attempt-190/rebuilt.time": "32a014a00976ff21d2d58bd789fcf32f27f0fc67d5b8389667d1a98a7765c4d9"
+  },
+  "identical_core_roles": true,
+  "installed_budget": {
+    "free_bytes": 5368709120,
+    "free_inodes": 10000,
+    "pytest_role_seconds": 100,
+    "retained_bytes": 4194304,
+    "role_seconds": 140,
+    "rss_kib": 2097152,
+    "scratch_bytes": 134217728,
+    "seconds": 300
+  },
+  "installed_roles": {
+    "direct": {
+      "cleanup": {
+        "freed_role_allocated_bytes": 43917312,
+        "internal_links_removed": 3,
+        "named_inventory": [
+          "cache",
+          "mpl",
+          "numba",
+          "site",
+          "tmp",
+          "uv"
+        ],
+        "observed_freed_bytes": 43917312,
+        "observed_freed_inodes": 928,
+        "retained_files_rehashed": 19,
+        "retained_fixture_files": [
+          "retained-fixtures/direct/pytest-of-root/pytest-0/test_quick_archive_preserves_c0/native-cash.json",
+          "retained-fixtures/direct/pytest-of-root/pytest-0/test_native_cash_reads_complet0/owned-spot.checkpoint",
+          "retained-fixtures/direct/pytest-of-root/pytest-0/test_quick_archive_preserves_c1/native-cash.json"
+        ],
+        "reviewed_processes": 175,
+        "status": "PASS_CUSTODY"
+      },
+      "detached_c13": [
+        "test_modeled_path_restores_before_publication_in_a_separate_process[committed-touch-SEALED_BATCH_FEEDBACK]",
+        "test_modeled_path_restores_before_publication_in_a_separate_process[committed-touch-SEQUENTIAL_FEEDBACK]",
+        "test_modeled_path_restores_before_publication_in_a_separate_process[pending-terminal-SEALED_BATCH_FEEDBACK]",
+        "test_modeled_path_restores_before_publication_in_a_separate_process[pending-terminal-SEQUENTIAL_FEEDBACK]"
+      ],
+      "installed": {
+        "core_members": 846,
+        "elf_sha256": "c96fe70d0d74be9a3e0f67973ad6189956e58710ab49b5c0614d3dc597c47f4a",
+        "files": 866,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 855,
+            "sha256": "caa65e027f0457ac97eb3145c6e44f34eb33e977b0e83080ce44c0591158778d"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "5bb604518d0cd4802cbbb1f5b74928f5454960c636e5a152615f8493dc39d7a2"
+          }
+        }
+      },
+      "old_case_cleanup": {
+        "free_bytes_delta": 43806720,
+        "free_inode_delta": 917,
+        "protected_verified": 13,
+        "reviewed_processes": 173
+      },
+      "original_a183_packet_cases": {
+        "SEALED_BATCH_FEEDBACK": {
+          "archived_case_sha256": "2c6d875e89104e851194d1f643d096e93869f8e70e36283d7a78821fc0d83ea4",
+          "archived_plan_compatible": true,
+          "arrival_at": 120000000001,
+          "balances": {
+            "(0, 0)": [
+              19697,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "(0, 1)": [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "caller_sha256": "e15740cb4cae88836134f580ef3502ca983c8f8c541c4da0f6958bedb7bfcab0",
+          "caller_suffix": [
+            [
+              180000000020,
+              null,
+              3
+            ]
+          ],
+          "checkpoint_seal": "6f83c147c9da1c5831dce9b3ccf93dafc45edffb1d95ca43988c808288463259",
+          "execution_minute_source": "5bf67aab32f40ea71483b90ba9797baca16746ed4bf0acec434a58674ec2674a",
+          "fills_economic_available_received_price_lots": [
+            [
+              180000000000,
+              180000000000,
+              180000000020,
+              101,
+              3
+            ]
+          ],
+          "inherited_nonzero_fills": 1,
+          "nav": 19997.0,
+          "old_artifact_source": "4d79c7e7c791f211f34cce0e20b49bd49449492f",
+          "packet_sha256": "fd39b13db2c55780d87d5f2d994670c66e1a6c6b63490704dfd2ebcd9ba616f7",
+          "physical_suffix_nonzero_fills": 0,
+          "plan_fingerprint": "b7d09fc6ff2d8e6eac690d9f280dc613b2b6fabdcbd7a19ac4a9f4eeffaaeaa7",
+          "terminal_archive_equal": true
+        },
+        "SEQUENTIAL_FEEDBACK": {
+          "archived_case_sha256": "7effb4050618b33ef74c2ec26154ec482680445a367bdc5f2e204ac49699ab12",
+          "archived_plan_compatible": true,
+          "arrival_at": 120000000001,
+          "balances": {
+            "(0, 0)": [
+              19697,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "(0, 1)": [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "caller_sha256": "e15740cb4cae88836134f580ef3502ca983c8f8c541c4da0f6958bedb7bfcab0",
+          "caller_suffix": [
+            [
+              180000000020,
+              null,
+              3
+            ]
+          ],
+          "checkpoint_seal": "486be8e90c13ff760db8b6ce44587eddac38295b83986b99250c45c681d596d1",
+          "execution_minute_source": "5bf67aab32f40ea71483b90ba9797baca16746ed4bf0acec434a58674ec2674a",
+          "fills_economic_available_received_price_lots": [
+            [
+              180000000000,
+              180000000000,
+              180000000020,
+              101,
+              3
+            ]
+          ],
+          "inherited_nonzero_fills": 1,
+          "nav": 19997.0,
+          "old_artifact_source": "4d79c7e7c791f211f34cce0e20b49bd49449492f",
+          "packet_sha256": "411610e4fd648846815fdbdb73f0e41356990e9ebef5287a1ffd59e83b1b2d62",
+          "physical_suffix_nonzero_fills": 0,
+          "plan_fingerprint": "7a8b5634c3d7e7036f57e2e7d594b97239d41de1690fcbb4f1ae229e5af6247b",
+          "terminal_archive_equal": true
+        }
+      },
+      "tests": 418
+    },
+    "rebuilt": {
+      "cleanup": {
+        "freed_role_allocated_bytes": 43921408,
+        "internal_links_removed": 3,
+        "named_inventory": [
+          "cache",
+          "mpl",
+          "numba",
+          "site",
+          "tmp",
+          "uv"
+        ],
+        "observed_freed_bytes": 43921408,
+        "observed_freed_inodes": 928,
+        "retained_files_rehashed": 30,
+        "retained_fixture_files": [
+          "retained-fixtures/rebuilt/pytest-of-root/pytest-0/test_quick_archive_preserves_c0/native-cash.json",
+          "retained-fixtures/rebuilt/pytest-of-root/pytest-0/test_native_cash_reads_complet0/owned-spot.checkpoint",
+          "retained-fixtures/rebuilt/pytest-of-root/pytest-0/test_quick_archive_preserves_c1/native-cash.json"
+        ],
+        "reviewed_processes": 173,
+        "status": "PASS_CUSTODY"
+      },
+      "detached_c13": [
+        "test_modeled_path_restores_before_publication_in_a_separate_process[committed-touch-SEALED_BATCH_FEEDBACK]",
+        "test_modeled_path_restores_before_publication_in_a_separate_process[committed-touch-SEQUENTIAL_FEEDBACK]",
+        "test_modeled_path_restores_before_publication_in_a_separate_process[pending-terminal-SEALED_BATCH_FEEDBACK]",
+        "test_modeled_path_restores_before_publication_in_a_separate_process[pending-terminal-SEQUENTIAL_FEEDBACK]"
+      ],
+      "installed": {
+        "core_members": 846,
+        "elf_sha256": "c96fe70d0d74be9a3e0f67973ad6189956e58710ab49b5c0614d3dc597c47f4a",
+        "files": 866,
+        "installer_metadata": [
+          ".lock"
+        ],
+        "record": {
+          "quantbt_engine-1.2.1.dist-info": {
+            "rows": 855,
+            "sha256": "ca052f78e41a73dac2dbc4bc9ab52c6040a3eac12f2ce9e5cefe3bf454531b4f"
+          },
+          "quantbt_native-0.4.4.dist-info": {
+            "rows": 10,
+            "sha256": "5bb604518d0cd4802cbbb1f5b74928f5454960c636e5a152615f8493dc39d7a2"
+          }
+        }
+      },
+      "old_case_cleanup": {
+        "free_bytes_delta": 43810816,
+        "free_inode_delta": 917,
+        "protected_verified": 21,
+        "reviewed_processes": 184
+      },
+      "original_a183_packet_cases": {
+        "SEALED_BATCH_FEEDBACK": {
+          "archived_case_sha256": "5e0aeda3df88b5a4c61708f1bf09ece2ef45c3d6957a8810175fb632fd97a1a3",
+          "archived_plan_compatible": true,
+          "arrival_at": 120000000001,
+          "balances": {
+            "(0, 0)": [
+              19697,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "(0, 1)": [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "caller_sha256": "e15740cb4cae88836134f580ef3502ca983c8f8c541c4da0f6958bedb7bfcab0",
+          "caller_suffix": [
+            [
+              180000000020,
+              null,
+              3
+            ]
+          ],
+          "checkpoint_seal": "6f83c147c9da1c5831dce9b3ccf93dafc45edffb1d95ca43988c808288463259",
+          "execution_minute_source": "5bf67aab32f40ea71483b90ba9797baca16746ed4bf0acec434a58674ec2674a",
+          "fills_economic_available_received_price_lots": [
+            [
+              180000000000,
+              180000000000,
+              180000000020,
+              101,
+              3
+            ]
+          ],
+          "inherited_nonzero_fills": 1,
+          "nav": 19997.0,
+          "old_artifact_source": "4d79c7e7c791f211f34cce0e20b49bd49449492f",
+          "packet_sha256": "fd39b13db2c55780d87d5f2d994670c66e1a6c6b63490704dfd2ebcd9ba616f7",
+          "physical_suffix_nonzero_fills": 0,
+          "plan_fingerprint": "b7d09fc6ff2d8e6eac690d9f280dc613b2b6fabdcbd7a19ac4a9f4eeffaaeaa7",
+          "terminal_archive_equal": true
+        },
+        "SEQUENTIAL_FEEDBACK": {
+          "archived_case_sha256": "6f84325e592ec9168e8239777616f2d38469b9230ead3c0a4186315f39244fe1",
+          "archived_plan_compatible": true,
+          "arrival_at": 120000000001,
+          "balances": {
+            "(0, 0)": [
+              19697,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "(0, 1)": [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "caller_sha256": "e15740cb4cae88836134f580ef3502ca983c8f8c541c4da0f6958bedb7bfcab0",
+          "caller_suffix": [
+            [
+              180000000020,
+              null,
+              3
+            ]
+          ],
+          "checkpoint_seal": "486be8e90c13ff760db8b6ce44587eddac38295b83986b99250c45c681d596d1",
+          "execution_minute_source": "5bf67aab32f40ea71483b90ba9797baca16746ed4bf0acec434a58674ec2674a",
+          "fills_economic_available_received_price_lots": [
+            [
+              180000000000,
+              180000000000,
+              180000000020,
+              101,
+              3
+            ]
+          ],
+          "inherited_nonzero_fills": 1,
+          "nav": 19997.0,
+          "old_artifact_source": "4d79c7e7c791f211f34cce0e20b49bd49449492f",
+          "packet_sha256": "411610e4fd648846815fdbdb73f0e41356990e9ebef5287a1ffd59e83b1b2d62",
+          "physical_suffix_nonzero_fills": 0,
+          "plan_fingerprint": "7a8b5634c3d7e7036f57e2e7d594b97239d41de1690fcbb4f1ae229e5af6247b",
+          "terminal_archive_equal": true
+        }
+      },
+      "tests": 418
+    }
+  },
+  "installed_seconds": 130.175,
+  "native_elf_sha256": "c96fe70d0d74be9a3e0f67973ad6189956e58710ab49b5c0614d3dc597c47f4a",
+  "native_wheel": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-186c/retained/native/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+  "native_wheel_sha256": "0ba73d03d3aecfa608ee2785f0c706e0afd928daee496a8e6f17ef27a14967ef",
+  "prior_nonpass": "A189 build monitor observed a disappearing setuptools temporary member and stopped. A189B built complete exact artifacts.",
+  "remaining": [
+    "Dynamic suffix eligibility, conditional orders and protection, full ambiguity and risk scope.",
+    "Venue/account, Original, representative WFO, signed cash and Nautilus in the remaining authority roster.",
+    "Release signoffs and hosted CI on the final candidate."
+  ],
+  "roster": [
+    "A186C_source_roster",
+    "C1.3_detached",
+    "V6_cold_cross",
+    "affected_RI_APF"
+  ],
+  "runtime": {
+    "checkout": "8f1f4151668bfe94949f3c1cfb0c49fb063ad712",
+    "checkout_tree": "0fc3e4760305e63d5c11d88e65606d0f9ede0e47",
+    "runtime": "447a6d9da379af55e09d1aa4357340d0bc9d3053",
+    "runtime_tree": "6c9d06d23fe6194be5ff8e1d3692183a621cdc4b"
+  },
+  "scope": "Modeled pre-open stable cash-spot GTC limits for explicit OHLC/OLHC, both feedback policies with recorded audit and publication. Old close-only C1.1 A183 readback on new reader.",
+  "status": "PASS_LOCAL_C1_3_INSTALLED_AND_PREDECESSOR_RESTORE"
+}

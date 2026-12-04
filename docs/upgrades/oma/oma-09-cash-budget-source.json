@@ -1,0 +1,127 @@
+{
+  "build": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-11/native-build-result.json",
+    "sha256": "ae1fbc461abd397c30baec67ea777f301c5a0468389ec69d1c834655e2518d8a"
+  },
+  "build_peak_disk_bytes": 301604864,
+  "build_peak_rss_bytes": 1387274240,
+  "candidate_parent": "f65db3d1e7865c3a156c744f70ccf9cf281625ad",
+  "capability": "order_package_cash_budget_v1",
+  "cleanup": {
+    "attempt-11": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-11/cleanup.json",
+      "sha256": "d4393431b3cce74042f0352d660e7c948a9f68bd8c058b4959c2d9660bf6abe9"
+    },
+    "attempt-12": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-12/cleanup.json",
+      "sha256": "b0d264eb0cb4ab278d892436c1aaadf3389027f0fe8f3e69ef59796a2465a223"
+    }
+  },
+  "native": {
+    "elf_sha256": "8aaf14d2fe689d7a983a0004c92bd03ec576dd44767c64eed6a70e48e5df2e60",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-11/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "580d3e94641e439226e9324dd056928d4fc577750cb82f04004ad4196f1a536d"
+  },
+  "parallel_review": {
+    "integration": "Recheck action wire indices, cold checkpoints, both handshake capabilities, direct and rebuilt raw packet admission, owned-action receipt and RI readers on the approved integrated tuple.",
+    "oma_parent": "f65db3d1e7865c3a156c744f70ccf9cf281625ad",
+    "q121": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+    "q121_conflict_paths": [
+      "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+      "src/quantbt/core/financial_transport.py",
+      "src/quantbt/core/order_execution.py"
+    ],
+    "q121_shared_paths": 23,
+    "ri": "91785b7933ec023e39035a24a81c823929666e44",
+    "shared_action_plan": "clean textual three-way application; Q121 remains physical owner"
+  },
+  "pending": [
+    "combined position-close and STP scope",
+    "remaining eligible consumer evidence",
+    "installed phase exit"
+  ],
+  "phase": "OMA-09",
+  "predecessor": {
+    "elf_sha256": "dd4d91ace79c2a09cd96ddba90159b408192f4793bb067b1a3b80b812041fdad",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-7/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "e00c222127aeaa91da37fb5ce0e3e918c36a8640f07190c3ae064c45a930e643"
+  },
+  "previous_controls": {
+    "count": 2,
+    "fixture": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-12/predecessor.py",
+      "sha256": "9cd3067ad40dfa7e3527f7538ab0fd510211d1de05b4fead6efdc8f1a57f4eaa"
+    },
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-12/predecessor.xml",
+      "sha256": "8257a15a0247280de525f3d68a84b82d9d27988c0a50286d1759e66bf1241cde"
+    }
+  },
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "requirements": [
+    "OMA:PAK-02",
+    "OMA:COR-03",
+    "OMA:SDK-11",
+    "OMA:SDK-12"
+  ],
+  "schema": "quantbt.oma.package_cash_budget_source.v1",
+  "scope": "Exact modeled non-atomic package order cash allocation",
+  "source": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-12/admission.json",
+      "sha256": "3653ba2d15b11fe06bf12cb9c8d94195da59a53da7b080a761fcd96d735e3d4e"
+    },
+    "commands": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-12/journal.jsonl",
+      "sha256": "3cc575cb694c8fabfaa5fc7b4f9eee30251fcb80d87505bf1408c73ac8251805"
+    },
+    "count": 1074,
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-12/source.xml",
+      "sha256": "dbfb90c0bf8b2c55b50af9be0aae44f7f2f0f1909c95ae09d99f58f6870afd30"
+    },
+    "roster": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-12/nodes.json",
+      "sha256": "c2c37667371d3b6a313a248d2e7ed141d7faaca715e03f2728d6460c3ef5f8ae"
+    },
+    "witnesses": [
+      "tests/packages_q12111/test_package_cash_budget.py::test_fifty_thousand_internal_limit_with_one_hundred_thousand_physical_cash",
+      "tests/packages_q12111/test_package_cash_budget.py::test_partial_execution_and_pending_cancel_share_the_allocation_until_effective",
+      "tests/packages_q12111/test_package_cash_budget.py::test_overlapping_book_and_portfolio_limits_and_a_physical_wallet_refusal",
+      "tests/packages_q12111/test_package_cash_budget.py::test_budget_binding_rejects_bad_account_legacy_schema_and_duplicate_scope",
+      "tests/q12116/test_financial_owned_spot_packages_native.py::test_capped_shared_account_keeps_rejected_package_in_authoritative_readback"
+    ]
+  },
+  "source_delta": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/admission.rs": "ef945a4caca5f8ac0ee39daa035a8457943bc48cfe1ce7f161d1b4462ff6143b",
+    "rust/crates/quantbt-engine/src/account/carry/orders/close_all/guards.rs": "010fe584ed1d666fe17a710cc253ce70da545d8da2575253cad08a1f97f5599b",
+    "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs": "45edf04606b232bed9b2fa39715732e857a371bfb407960676354e4963284433",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/budgets.rs": "151ced6cae6221668a456c28b22ad7af118152f0bcedaf8f744fd37b6d56b791",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/mod.rs": "719c74a585141e0e186ba9eef2cbf1ff7baaefe594646505211fc06a10979b9e",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/runtime.rs": "ca7e92a88ee52657eaa9d3742f0f472460d4395874e532a6ec3ef3030a9ecf89",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs": "ad35be3a4aa22af7dbd1a1b94eaad12ee2a7d90b4fde37d34d181d9af01bc9df",
+    "rust/crates/quantbt-engine/src/account/carry/orders/stp.rs": "93ce06a3a20072696dea7423d85dfbea0e279d6a93ac0e9f2f2ed27ebb253fae",
+    "rust/crates/quantbt-engine/src/account/carry/orders/ta_bar_controller/mod.rs": "7391de016faef94083cb0179644a5857af46b8385710607514b5a21d8ae7fa8c",
+    "rust/crates/quantbt-engine/src/checkpoint_codec/labels.rs": "bd0c9b2d310af83fd1e8331b17f622c6623d81d5768868f451675f390f04ef39",
+    "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs": "a39fd7b46a632ee2d8dbfd139826d91468c8c5474af66bcc152552ecbc413f31",
+    "rust/crates/quantbt-engine/src/orders/packages_v1/cash_budget.rs": "e24bb5b632000621b53a5ecdf177b541adc31666957b78bb29be68cec57ed1db",
+    "rust/crates/quantbt-engine/src/orders/packages_v1/mod.rs": "dd60b82891b5747699c7a12f2b7f30b749e64e58a6035b64a41e9ee991b62340",
+    "rust/native_event/src/financial_transport.rs": "e40efdd30449f474e19d9b2551c84e7e846e0bea88a0363897400322d77dd872",
+    "rust/native_event/src/order_request/packages.rs": "c52bb8f4ef1e5173f2feada17bd460376a08587c1613299a3971220fc765aaf5",
+    "src/quantbt/backends/financial_order_adapter.py": "587c214405dc13340b9a3268962182f3d5e913b46a561416a468eb409cdf1267",
+    "src/quantbt/core/_package_compatibility.py": "b9e46a3dc69657f56518e08903826ad2064b7408ddcfd848304078c2ff228544",
+    "src/quantbt/core/financial_action_plan.py": "e434b30930a1ccfd96727e437110e952b67c6a2a04b5cdc0c1ee05dd26cd7ad1",
+    "src/quantbt/core/financial_transport.py": "2acf393cc21c950272bc301f65d081073832886941d5c5de4f10270f0ddeab66",
+    "src/quantbt/core/order_business.py": "64e7e9ac3b542c7ce8f7e97f236b9b1c884ed9a1f3f03beec0e3bf958f600aa5",
+    "src/quantbt/core/order_execution.py": "47e9909ab1f7abe79195475c271a28aea8d8394afe781bf63c113e449162c812",
+    "src/quantbt/core/package_execution.py": "35b16eed231e19f2ef386bce8f6aa02edbf17698a79cd92189a505611ee23273",
+    "tests/packages_q12111/test_package_cash_budget.py": "d0307d3d7413cc1cb3fe9e0d00e12d6578e3b5adaf590c5266eb4dabdb51a39a",
+    "tests/q12116/test_financial_owned_spot_packages_native.py": "db04a2ae0ecb463f1d7c10075c1b4ba2c90ec11718dde53439866e5456bf36ad"
+  },
+  "status": "PASS_SOURCE_SCOPED",
+  "work_packages": [
+    "W1",
+    "W2",
+    "W5"
+  ]
+}

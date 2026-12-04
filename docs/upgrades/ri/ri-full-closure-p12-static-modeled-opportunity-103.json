@@ -1,0 +1,97 @@
+{
+  "added": [],
+  "after": {
+    "bytes": 6442450944,
+    "inodes": 1274046
+  },
+  "before": {
+    "bytes": 6431559680,
+    "inodes": 1273176
+  },
+  "candidate": "82084e689269c24befe46249b34f9c1387999a99",
+  "changed": {
+    "src/quantbt/backends/financial_stream_adapter.py": [
+      "a0cb0cbce05347db82a35d57512caf9ef3b816350221a02a2a8075059675d5c4",
+      "190f7f0182a966c47f43697d0a18244f5d44808a33cc57200749c80589ad5034"
+    ],
+    "src/quantbt/core/financial_replay.py": [
+      "f025678850f7471ecd237760dce8d51f49fc1b36c150cbfd26fb9a264b3b6c62",
+      "2934fdc965bbb2bbf097d378ddc4d7ea2ec2a66f807151f65d14d820bfe0c017"
+    ]
+  },
+  "cleanup": {
+    "files_verified_twice": 21,
+    "private_mount_unmounted": true,
+    "remaining_paths": [],
+    "scratch_bytes_reclaimed": 15646720
+  },
+  "durable_after": {
+    "bytes": 5553233920,
+    "inodes": 5639950
+  },
+  "durable_before": {
+    "bytes": 5553233920,
+    "inodes": 5639950
+  },
+  "host_count": 172,
+  "links": {
+    "local_links": 5671,
+    "markdown_anchors": 1866
+  },
+  "native": {
+    "elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/native39/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64"
+  },
+  "overlap": [
+    "upgrade/implement.md"
+  ],
+  "pack_sha256": "5866a8168907f236d63e1373249aa2f1d6bbd7823fc66b31a4001c4de7009aa4",
+  "parents": [
+    "9ebc46e4673b1702073c08ca120d1f286471895d",
+    "73834d57a8eb0d4313821760913bfacbd6751f8a"
+  ],
+  "peak_rss_bytes": 19689472,
+  "pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/admission.json": "c70de34ebbd3d2112cf14df17f09b4c98da8ef4d0ce2bdb5be0c3d5397b98b49",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/admission.md": "0c8080da36a3e773b7d63519796e58922ec194908547af9fc893934e80ae7f7e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/journal.jsonl": "b4feaeb594831afa5383c41804fac751e3b614c70c8a6e880e8f631a417a7587",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/logs/links.log": "4fa32efa0f768751abd0d3e3dc59c3bcfee327fa2df7b07a8b598a22f9524580",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/logs/pack.log": "424c4ea159c0ebcbaedba9d1e156f4825a98e31fda0cda340a326ed4079f6c43",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/logs/sync.log": "81e1705e68b56521e124721e25a448f3376997e480f74a25ad87ee10cc9b869e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/mount.sh": "ab07126fa0ec46cad4c1c2a9573e5ba4b83f1622e7216355d3598f0c420d67f4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/retained-control/candidate-parent-relative.pack": "5866a8168907f236d63e1373249aa2f1d6bbd7823fc66b31a4001c4de7009aa4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/retained-control/candidate_pack.json": "754d1c425bb84929e0c49af1eacdc0add6885926c6cf659237bcad6445fadcef",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/retained-control/composed-links.json": "6b4086ceb1729ca7c755e3b97c0989f82b638f9bbeb4041ab31af187f01d6fc4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/retained-control/mount.log": "064955e6e387e9c926211d3593cc209df6bb90397a2c69cfe8af5d0ee2c05822",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/retained-control/package-source.json": "f7cd9cb4f53729352a7c7cc919b3b44f962f48efa7f9b830976d5607fc081112",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/retained-control/retire-composition.json": "c4dd6bf5a5c8b6349aca8135bc6cb02d606c0178473ad6c4c975c00116c3c6b5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/retained-control/synchronization.json": "f7cd9cb4f53729352a7c7cc919b3b44f962f48efa7f9b830976d5607fc081112",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/retire.py": "461fcd33be76a2137be8f633f738adb052db12574a39cb56f5f06473ddef72d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/stage_sync.py": "98667a2bc772a1600848170e57ee961f72f9640e4818dc3038b638959ff0ac19",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/static-exit.py": "4ce4774a7dc40a5eac460f4de63b8bb96f9d65c76be533467a4a28e612bf3c66",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-051-static-modeled-opportunity-103/static.sh": "c12b39e7690dbc0bc1b37f444687a536449e8ed7bc23333f93b2c713fcb83052"
+  },
+  "q121_at_exit": "9ebc46e4673b1702073c08ca120d1f286471895d",
+  "runtime_checks": "PENDING_SEPARATE_APPROVAL",
+  "rust_changed": [
+    "rust/crates/quantbt-engine/src/account/carry/checkpoint.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/admission.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/depth_fills.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/fills.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/matching.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_helpers.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/quantities.rs",
+    "rust/crates/quantbt-engine/src/orders/execution_v1/state.rs",
+    "rust/native_event/src/financial_transport.rs"
+  ],
+  "scratch_empty": true,
+  "scratch_kind": "private_tmpfs",
+  "source_files": 826,
+  "staged_files": 829,
+  "status": "SCOPED_COMPOSED_STATIC_PASS",
+  "tree": "38784c5d56ea9cd135fa896867744f2ee9e54132"
+}

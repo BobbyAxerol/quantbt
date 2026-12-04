@@ -1,0 +1,463 @@
+use super::{
+    references::quantize,
+    state::{ExitFamily, Observation},
+    validation::*,
+    *,
+};
+use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
+use crate::orders::execution_v1::*;
+
+impl AlgorithmStateV1 {
+    pub(super) fn require_modeled_path_protection(&self) -> FinancialResult<()> {
+        if self.spec.locus != AlgorithmLocusV1::Native
+            || self.spec.template.side != 1
+            || !matches!(&self.spec.policy, AlgorithmPolicyV1::FillBracket { spec }
+                if spec.source == TriggerSourceV1::Last)
+        {
+            return Err(Error::InvalidInput("algorithm modeled path protection"));
+        }
+        Ok(())
+    }
+
+    /// Evaluate one distinct visit supplied in causal cursor order by the
+    /// modeled path owner. A repeated price at the same close can be a new
+    /// visit. It must neither be collapsed nor cached for report reconciliation.
+    pub(crate) fn on_modeled_path_price(&mut self, price: i64, at: i64) -> FinancialResult<()> {
+        self.require_modeled_path_protection()?;
+        let mut staged = self.clone();
+        staged.record_price(TriggerSourceV1::Last, price, at, false)?;
+        staged.refresh_projection()?;
+        *self = staged;
+        Ok(())
+    }
+
+    /// Native suffix thresholds that can still latch for the open protection.
+    /// The path owner selects the first crossing from the eligible cursor.
+    pub(crate) fn modeled_path_trigger_levels(
+        &self,
+        at: i64,
+    ) -> FinancialResult<Vec<(AlgorithmChildRoleV1, i64)>> {
+        self.require_modeled_path_protection()?;
+        if !self.protection.activated || self.stopped.is_some() || at >= self.spec.deadline_at {
+            return Ok(Vec::new());
+        }
+        let (_, entry_lots, _) = self.entry_totals()?;
+        let (exit_lots, _) = self.exit_totals()?;
+        if entry_lots <= exit_lots {
+            return Ok(Vec::new());
+        }
+        let Some(rules) = self.bracket_rules() else {
+            return Ok(Vec::new());
+        };
+        let mut levels = Vec::new();
+        if !self.protection.stop_triggered && self.protection.winner != Some(ExitFamily::Profit) {
+            levels.push((AlgorithmChildRoleV1::Stop, rules.stop_ticks));
+        }
+        if self.protection.winner != Some(ExitFamily::Stop) {
+            let mut allocated = 0_i64;
+            for (target, spec) in rules.take_profits.iter().enumerate() {
+                if entry_lots > allocated
+                    && spec.lots > 0
+                    && !self.protection.profit_triggered[target]
+                {
+                    levels.push((
+                        AlgorithmChildRoleV1::TakeProfit { target },
+                        spec.trigger_ticks,
+                    ));
+                }
+                allocated = allocated.checked_add(spec.lots).ok_or(Error::Overflow)?;
+            }
+        }
+        Ok(levels)
+    }
+
+    pub(super) fn reconcile_protection_activation(&mut self, at: i64) -> FinancialResult<()> {
+        let (filled, lots, _) = self.entry_totals()?;
+        let eligible = match self.spec.policy {
+            AlgorithmPolicyV1::Bracket { activation, .. }
+            | AlgorithmPolicyV1::BracketHandoffV2 { activation, .. } => match activation {
+                ProtectionActivationV1::PartialFill => lots > 0,
+                ProtectionActivationV1::FullFill => filled == count(self.spec.template.demand),
+                ProtectionActivationV1::ParentTerminalWithFill => {
+                    lots > 0
+                        && self
+                            .children
+                            .iter()
+                            .filter(|child| child.role == AlgorithmChildRoleV1::Entry)
+                            .all(|child| child.terminal)
+                }
+            },
+            AlgorithmPolicyV1::FillBracket { .. } => self
+                .fill_bracket
+                .as_ref()
+                .is_some_and(|state| state.resolved().is_some()),
+            _ => false,
+        };
+        if eligible && !self.protection.activated {
+            self.protection.activated = true;
+            self.push_trace(at, None, AlgorithmTraceKindV1::ProtectionActivated);
+        }
+        Ok(())
+    }
+
+    pub(super) fn apply_observation(
+        &mut self,
+        source: TriggerSourceV1,
+        price: i64,
+        at: i64,
+    ) -> FinancialResult<()> {
+        self.record_price(source, price, at, true)
+    }
+
+    fn record_price(
+        &mut self,
+        source: TriggerSourceV1,
+        price: i64,
+        at: i64,
+        cache: bool,
+    ) -> FinancialResult<()> {
+        if price <= 0 {
+            return Err(Error::InvalidInput("algorithm observation price"));
+        }
+        self.advance(at)?;
+        if cache {
+            let observation = Observation { price, at };
+            if self.observations[source.index()] == Some(observation) {
+                return Ok(());
+            }
+            self.observations[source.index()] = Some(observation);
+        }
+        self.push_trace(
+            at,
+            None,
+            AlgorithmTraceKindV1::Observation {
+                source,
+                price_ticks: price,
+            },
+        );
+        self.evaluate_price(source, price, at)
+    }
+
+    pub(super) fn evaluate_known_protection(&mut self, at: i64) -> FinancialResult<()> {
+        let Some(source) = self.bracket_source() else {
+            return Ok(());
+        };
+        if let Some(observation) = self.observations[source.index()] {
+            self.push_trace(
+                at,
+                None,
+                AlgorithmTraceKindV1::ProtectionEvaluation {
+                    source,
+                    price_ticks: observation.price,
+                    observed_at: observation.at,
+                },
+            );
+            self.evaluate_price(source, observation.price, at)?;
+        }
+        Ok(())
+    }
+
+    fn evaluate_price(
+        &mut self,
+        source: TriggerSourceV1,
+        price: i64,
+        at: i64,
+    ) -> FinancialResult<()> {
+        if self.stopped.is_some() || at >= self.spec.deadline_at {
+            return Ok(());
+        }
+        if let Some(rules) = self.bracket_rules() {
+            if source == rules.source && self.protection.activated {
+                let stop_ticks = rules.stop_ticks;
+                let take_profits = rules.take_profits.to_vec();
+                if self.adverse_cross(price, stop_ticks) {
+                    self.trigger_stop(stop_ticks, at);
+                } else if self.protection.winner != Some(ExitFamily::Stop) {
+                    let (_, eligible_lots, _) = self.entry_totals()?;
+                    let mut allocated = 0_i64;
+                    for (target, spec) in take_profits.iter().enumerate() {
+                        let eligible = (eligible_lots - allocated).max(0).min(spec.lots);
+                        allocated = allocated.checked_add(spec.lots).ok_or(Error::Overflow)?;
+                        if eligible > 0
+                            && self.favorable_cross(price, spec.trigger_ticks)
+                            && !self.protection.profit_triggered[target]
+                        {
+                            self.protection.profit_triggered[target] = true;
+                            self.push_trace(
+                                at,
+                                None,
+                                AlgorithmTraceKindV1::Trigger {
+                                    role: AlgorithmChildRoleV1::TakeProfit { target },
+                                    price_ticks: spec.trigger_ticks,
+                                },
+                            );
+                            self.trigger_oco(ExitFamily::Profit, at);
+                        }
+                    }
+                }
+            }
+            return Ok(());
+        }
+        match self.spec.policy.clone() {
+            AlgorithmPolicyV1::Trailing {
+                source: selected,
+                activation_ticks,
+                distance,
+                ..
+            } if source == selected && !self.protection.stop_triggered => {
+                let (_, lots, _) = self.entry_totals()?;
+                if lots == 0 {
+                    return Ok(());
+                }
+                if !self.protection.activated {
+                    if activation_ticks
+                        .is_some_and(|threshold| !self.favorable_cross(price, threshold))
+                    {
+                        return Ok(());
+                    }
+                    self.protection.activated = true;
+                    self.push_trace(at, None, AlgorithmTraceKindV1::ProtectionActivated);
+                }
+                // Test against the previous stop BEFORE updating the extreme.
+                if self
+                    .protection
+                    .trailing_stop
+                    .is_some_and(|stop| self.adverse_cross(price, stop))
+                {
+                    self.trigger_stop(self.protection.trailing_stop.unwrap_or(price), at);
+                } else if self
+                    .protection
+                    .extreme
+                    .is_none_or(|old| old != price && self.favorable_cross(price, old))
+                {
+                    let distance = match distance {
+                        TrailingDistanceV1::Ticks(value) => value,
+                        TrailingDistanceV1::Ppm(value) => i64::try_from(
+                            (i128::from(price) * i128::from(value) + 999_999) / 1_000_000,
+                        )
+                        .map_err(|_| Error::Overflow)?,
+                    };
+                    let stop = i128::from(price)
+                        - i128::from(self.spec.template.side) * i128::from(distance);
+                    let stop = i64::try_from(stop).map_err(|_| Error::Overflow)?;
+                    if stop <= 0 {
+                        return Err(Error::InvalidInput("algorithm trailing nonpositive stop"));
+                    }
+                    self.protection.extreme = Some(price);
+                    self.protection.trailing_stop = Some(stop);
+                    self.push_trace(
+                        at,
+                        None,
+                        AlgorithmTraceKindV1::TrailingExtreme {
+                            price_ticks: price,
+                            stop_ticks: stop,
+                        },
+                    );
+                }
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
+    fn favorable_cross(&self, price: i64, threshold: i64) -> bool {
+        if self.spec.template.side == 1 {
+            price >= threshold
+        } else {
+            price <= threshold
+        }
+    }
+
+    fn adverse_cross(&self, price: i64, threshold: i64) -> bool {
+        if self.spec.template.side == 1 {
+            price <= threshold
+        } else {
+            price >= threshold
+        }
+    }
+
+    fn trigger_stop(&mut self, stop: i64, at: i64) {
+        if self.protection.stop_triggered || self.protection.winner == Some(ExitFamily::Profit) {
+            return;
+        }
+        self.protection.stop_triggered = true;
+        self.push_trace(
+            at,
+            None,
+            AlgorithmTraceKindV1::Trigger {
+                role: AlgorithmChildRoleV1::Stop,
+                price_ticks: stop,
+            },
+        );
+        self.trigger_oco(ExitFamily::Stop, at);
+        // Fill-OCO cannot borrow TP commitments or cancel them on trigger.
+        // Until an actual fill releases/cancels siblings, the stop can wait.
+        for index in 0..self.children.len() {
+            let cause = match self.children[index].role {
+                AlgorithmChildRoleV1::Entry => AlgorithmCancelCauseV1::EntryAfterProtectionTrigger,
+                _ => continue,
+            };
+            self.request_cancel(index, cause, at);
+        }
+    }
+
+    pub(super) fn reconcile_protection_rearm(&mut self, at: i64) -> FinancialResult<()> {
+        if self.protection.winner != Some(ExitFamily::Profit) {
+            return Ok(());
+        }
+        let (_, entry, _) = self.entry_totals()?;
+        let (exited, _) = self.exit_totals()?;
+        let stop_terminal = self
+            .children
+            .iter()
+            .filter(|child| child.role == AlgorithmChildRoleV1::Stop)
+            .all(|child| child.terminal);
+        let profit_filled = self.children.iter().any(|child| {
+            matches!(child.role, AlgorithmChildRoleV1::TakeProfit { .. }) && child.lots > 0
+        });
+        let profit_terminal = self
+            .children
+            .iter()
+            .filter(|child| matches!(child.role, AlgorithmChildRoleV1::TakeProfit { .. }))
+            .all(|child| child.terminal);
+        if entry > exited && stop_terminal && (profit_filled || profit_terminal) {
+            self.protection.winner = None;
+            self.protection.revision = self
+                .protection
+                .revision
+                .checked_add(1)
+                .ok_or(Error::Overflow)?;
+            self.push_trace(
+                at,
+                None,
+                AlgorithmTraceKindV1::ProtectionRearmed {
+                    revision: self.protection.revision,
+                },
+            );
+        }
+        Ok(())
+    }
+
+    fn trigger_oco(&mut self, family: ExitFamily, at: i64) {
+        let trigger_cancel = self.bracket_oco() == Some(OcoCancelV1::Trigger);
+        if !trigger_cancel || self.protection.winner.is_some() {
+            return;
+        }
+        self.protection.winner = Some(family);
+        for index in 0..self.children.len() {
+            let sibling = match self.children[index].role {
+                AlgorithmChildRoleV1::Entry => family == ExitFamily::Stop,
+                AlgorithmChildRoleV1::Stop => family == ExitFamily::Profit,
+                AlgorithmChildRoleV1::TakeProfit { .. } => family == ExitFamily::Stop,
+            };
+            if sibling {
+                self.request_cancel(index, AlgorithmCancelCauseV1::OcoTrigger, at);
+            }
+        }
+    }
+
+    pub(super) fn emit_protection(
+        &mut self,
+        at: i64,
+        multiple: i64,
+        commands: &mut Vec<OrderCommandV1>,
+    ) -> FinancialResult<()> {
+        if !self.protection.activated || self.stopped.is_some() {
+            return Ok(());
+        }
+        let (_, entry, _) = self.entry_totals()?;
+        let (exited, committed) = self.exit_totals()?;
+        let mut free = entry
+            .checked_sub(exited)
+            .and_then(|value| value.checked_sub(committed))
+            .ok_or(Error::InvalidInput("algorithm protection overcommitment"))?;
+        if free == 0 {
+            return Ok(());
+        }
+        if self.protection.stop_triggered && self.protection.winner != Some(ExitFamily::Profit) {
+            let limit =
+                if let Some(rules) = self.bracket_rules() {
+                    rules.stop_limit_ticks
+                } else {
+                    match self.spec.policy {
+                        AlgorithmPolicyV1::Trailing {
+                            stop_limit_offset_ticks,
+                            ..
+                        } => match stop_limit_offset_ticks {
+                            Some(offset) => Some(
+                                i64::try_from(
+                                    i128::from(self.protection.trailing_stop.ok_or(
+                                        Error::InvalidInput("algorithm trailing trigger"),
+                                    )?) - i128::from(self.spec.template.side) * i128::from(offset),
+                                )
+                                .map_err(|_| Error::Overflow)?,
+                            ),
+                            None => None,
+                        },
+                        _ => return Ok(()),
+                    }
+                };
+            let style = match limit {
+                Some(value) => OrderStyleV1::Limit {
+                    price_ticks: quantize(value, -self.spec.template.side, multiple)?,
+                },
+                None => OrderStyleV1::Market,
+            };
+            self.place_child(
+                AlgorithmChildRoleV1::Stop,
+                OrderDemandV1::Lots(free),
+                style,
+                at,
+                commands,
+            )?;
+            return Ok(());
+        }
+        let Some(rules) = self.bracket_rules() else {
+            return Ok(());
+        };
+        let targets = rules.take_profits.to_vec();
+        if self.protection.winner == Some(ExitFamily::Stop) {
+            return Ok(());
+        }
+        let mut prior_allocation = 0_i64;
+        for (target, spec) in targets.iter().enumerate() {
+            let allocation = (entry - prior_allocation).max(0).min(spec.lots);
+            prior_allocation = prior_allocation
+                .checked_add(spec.lots)
+                .ok_or(Error::Overflow)?;
+            if !self.protection.profit_triggered[target] || free == 0 {
+                continue;
+            }
+            let used = self
+                .children
+                .iter()
+                .filter(|child| child.role == AlgorithmChildRoleV1::TakeProfit { target })
+                .try_fold(0_i64, |sum, child| {
+                    sum.checked_add(child.lots)
+                        .and_then(|value| value.checked_add(child.commitment()))
+                        .ok_or(Error::Overflow)
+                })?;
+            let size = (allocation - used).max(0).min(free);
+            if size > 0 {
+                let placed = self.place_child(
+                    AlgorithmChildRoleV1::TakeProfit { target },
+                    OrderDemandV1::Lots(size),
+                    OrderStyleV1::Limit {
+                        price_ticks: quantize(
+                            spec.limit_ticks,
+                            -self.spec.template.side,
+                            multiple,
+                        )?,
+                    },
+                    at,
+                    commands,
+                )?;
+                if !placed {
+                    break;
+                }
+                free -= size;
+            }
+        }
+        Ok(())
+    }
+}

@@ -1,0 +1,67 @@
+{
+  "actual_public_work": {
+    "caller_bytes": 1048576,
+    "cold_read_financial_replays": 0,
+    "fresh_process_restores": 3,
+    "native_books": 9,
+    "physical_original_fills": 48,
+    "retained_inherited_fills": 18
+  },
+  "advances": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R5",
+    "R6",
+    "R8",
+    "R10"
+  ],
+  "artifact_sha256": {
+    "core_sdist": "7d6f03e78ef199474fa8ab1cd1a65180af819b84c589be8c9a14f39c0e155d80",
+    "core_sdist_rebuilt_wheel": "5c0480e79f459b7fa818c0a940665de32a01bc4c5c26bf447fef6d75bd4b8c68",
+    "core_wheel": "5c0480e79f459b7fa818c0a940665de32a01bc4c5c26bf447fef6d75bd4b8c68",
+    "native_elf": "b5bb57a0ab36889e2ce3fce5c88652a02384cad3c175bd43f518655c7811e10d",
+    "native_wheel": "1ff3161f146cc98bfab0cb503a28d36232351aebfa39c08617b575e72b704f86"
+  },
+  "ci_release_push_calls": 0,
+  "default_promotion": false,
+  "expired_quote_at_fill_unavailable": true,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "focused_source_passed": 99,
+  "full_inherited_custody_passed": false,
+  "ledger_fee_clock_corrected_receipt_separate": true,
+  "literal_model_net_reporting": -16.0,
+  "literal_recorded_allocated_fees_reporting": 18.5,
+  "literal_recorded_net_reporting": -16.4,
+  "nautilus_scope": "opt-in owned stop",
+  "observed_free_delta_bytes": 105660416,
+  "ohlc_paths": "declared",
+  "original_refusals_repaired_on_unchanged_ledger": 2,
+  "original_rust_boundaries_missing": true,
+  "prior_package_report_reused": true,
+  "readback_sha256": {
+    "sdist-wheel": "9e2234f6fd1a5b9294af5730575ae5d53bd8d22d24210474d496694e5ed33789",
+    "source": "9e2234f6fd1a5b9294af5730575ae5d53bd8d22d24210474d496694e5ed33789",
+    "wheel": "9e2234f6fd1a5b9294af5730575ae5d53bd8d22d24210474d496694e5ed33789"
+  },
+  "recorded_win_rate": 0.5,
+  "removed_scratch_logical_bytes": 37173088,
+  "retained_failed_commands": [
+    "public-source-recorded-spot-fx-prefix-01"
+  ],
+  "retired_consumer_files": 4560,
+  "retired_consumer_logical_bytes": 50537410,
+  "reused_native_engine_ignored": 12,
+  "reused_native_engine_passed": 1035,
+  "route": "event_driven/orders/rust/audit/modeled-and-recorded-spot/observed-action-fx",
+  "schema_version": 1,
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "stale_original_guard_qualified": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pure_per_target": 3313,
+  "terminal_custody_sha256": "7d446bd94289014ef04d252ac25396d02abe87e0a9270291996041d19f79426f",
+  "whole_requested_program_complete": false
+}

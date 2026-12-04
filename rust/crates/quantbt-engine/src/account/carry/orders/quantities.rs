@@ -1,0 +1,196 @@
+//! Integer quantities and modeled eligibility; no financial posting or margins.
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::{budget_v1::OrderQuoteBudgetV1, execution_v1::*},
+};
+use quantbt_domain::ids::CurrencyId;
+
+pub(super) fn reduction_fits(before: i64, signed_lots: i64) -> bool {
+    before.signum() == -signed_lots.signum() && before.unsigned_abs() >= signed_lots.unsigned_abs()
+}
+
+impl CarrySessionV1 {
+    pub(super) fn quote_residual_affordable(
+        &self,
+        binding: &OrderInstrumentBindingV1,
+        role: OrderLiquidityRoleV1,
+        side: i8,
+        budget: OrderQuoteBudgetV1,
+        prices: impl IntoIterator<Item = i64>,
+    ) -> FinancialResult<bool> {
+        let math = crate::orders::execution_v1::financial::fill_math(
+            binding,
+            role,
+            side,
+            &self.account.plan,
+        )?;
+        for ticks in prices {
+            let price = binding.price_quantum.amount(ticks)?;
+            if math.affordable_lots(budget, binding.maximum_lots, price)? > 0 {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+
+    pub(super) fn order_binding(
+        &self,
+        order: &NativeOrderV1,
+    ) -> FinancialResult<&OrderInstrumentBindingV1> {
+        self.order_execution
+            .as_ref()
+            .and_then(|state| state.bindings.get(&order.place.symbol))
+            .ok_or(FinancialErrorV1::InvalidInput("unbound order symbol"))
+    }
+
+    pub(super) fn demand_lots(
+        &self,
+        order: &NativeOrderV1,
+        ticks: i64,
+        role: OrderLiquidityRoleV1,
+        maximum: i64,
+    ) -> FinancialResult<i64> {
+        let binding = self.effective_order_binding(order)?;
+        let math = crate::orders::execution_v1::financial::fill_math(
+            &binding,
+            role,
+            order.place.side,
+            &self.account.plan,
+        )?;
+        let price = binding.price_quantum.amount(ticks)?;
+        let step = math.exact_lot_multiple(price)?;
+        let bound = maximum.min(binding.maximum_lots);
+        match order.quote_budget {
+            Some(budget) => math.affordable_lots(budget, bound, price),
+            None => {
+                let remaining = i64::try_from(order.lifecycle.quantities().leaves)
+                    .map_err(|_| FinancialErrorV1::Overflow)?;
+                Ok(remaining.min(bound) / step * step)
+            }
+        }
+    }
+
+    pub(super) fn funded_demand_lots(
+        &self,
+        order: &NativeOrderV1,
+        ticks: i64,
+        role: OrderLiquidityRoleV1,
+        maximum: i64,
+    ) -> FinancialResult<i64> {
+        let desired = self.demand_lots(order, ticks, role, maximum)?;
+        let Some((base, capacity)) = self.spot_order_reduction_capacity(order, None)? else {
+            return Ok(desired);
+        };
+        let binding = self.effective_order_binding(order)?;
+        let math = crate::orders::execution_v1::financial::fill_math(
+            &binding,
+            role,
+            order.place.side,
+            &self.account.plan,
+        )?;
+        math.funded_spot_sell_lots(
+            u32::from(base.0),
+            binding.price_quantum.amount(ticks)?,
+            desired,
+            capacity,
+            false,
+        )
+    }
+
+    pub(super) fn spot_order_reduction_capacity(
+        &self,
+        order: &NativeOrderV1,
+        projection: Option<(&FinancialPreviewV1, &FinancialEffectsV1)>,
+    ) -> FinancialResult<Option<(CurrencyId, i128)>> {
+        if !order.place.reduce_only {
+            return Ok(None);
+        }
+        let OrderInstrumentKindV1::Spot { base, .. } = self.order_binding(order)?.kind else {
+            return Ok(None);
+        };
+        if order.place.side != -1 {
+            return Ok(Some((base, 0)));
+        }
+        let key = (order.place.account, base);
+        let mut balance = self
+            .account
+            .state()
+            .balances
+            .get(&key)
+            .copied()
+            .unwrap_or_default();
+        let held = order
+            .reservation_id
+            .and_then(|id| self.account.state().reservations.get(&id));
+        let capacity = if let Some((preview, effects)) = projection {
+            if let Some(effect) = effects.balances.iter().find(|row| row.key == key) {
+                balance = effect.after;
+            }
+            let projected = order
+                .reservation_id
+                .map(|id| preview.projected_reservation(&self.account, id))
+                .transpose()?
+                .flatten();
+            spot_reduction_capacity(balance, key, projected.as_ref())
+        } else {
+            spot_reduction_capacity(balance, key, held)
+        };
+        Ok(Some((base, capacity)))
+    }
+
+    pub(super) fn reducible_order_lots(&self, order: &NativeOrderV1) -> FinancialResult<i64> {
+        let binding = self.order_binding(order)?;
+        match binding.kind {
+            OrderInstrumentKindV1::Position { instrument } => {
+                let lots = self
+                    .account
+                    .state()
+                    .positions
+                    .get(&(order.place.account, instrument))
+                    .map_or(0, |p| p.lots);
+                if lots.signum() == -i64::from(order.place.side) {
+                    lots.checked_abs().ok_or(FinancialErrorV1::Overflow)
+                } else {
+                    Ok(0)
+                }
+            }
+            OrderInstrumentKindV1::Spot { base, .. } => {
+                let (_, count) = self
+                    .spot_order_reduction_capacity(order, None)?
+                    .unwrap_or((base, 0));
+                let per_lot = self.account.plan.currencies[base.0 as usize]
+                    .quantum
+                    .count(
+                        binding.quantity_quantum.step(),
+                        quantbt_domain::quantity_contract::RoundingMode::Exact,
+                    )?;
+                i64::try_from((count / i128::from(per_lot)).min(i128::from(i64::MAX)))
+                    .map_err(|_| FinancialErrorV1::Overflow)
+            }
+        }
+    }
+}
+
+pub(super) fn price_eligible(order: &NativeOrderV1, opportunity: &OrderOpportunityV1) -> bool {
+    opportunity.symbol == order.place.symbol
+        && opportunity.side == order.place.side
+        && match order.place.style {
+            OrderStyleV1::Market => true,
+            OrderStyleV1::Limit { price_ticks } => {
+                if order.place.side == 1 {
+                    opportunity.price_ticks <= price_ticks
+                } else {
+                    opportunity.price_ticks >= price_ticks
+                }
+            }
+        }
+}
+
+pub(super) fn business_error(error: &FinancialErrorV1) -> Option<&'static str> {
+    match error {
+        FinancialErrorV1::InsufficientSpendable => Some("INSUFFICIENT_NATIVE_CURRENCY"),
+        FinancialErrorV1::InvalidReservation => Some("RESERVATION_BOUND_EXCEEDED"),
+        FinancialErrorV1::BorrowCapacity => Some("BORROW_CAPACITY"),
+        _ => None,
+    }
+}

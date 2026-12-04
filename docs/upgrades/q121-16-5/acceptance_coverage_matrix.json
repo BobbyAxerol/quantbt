@@ -1,0 +1,114 @@
+{
+  "schema": "quantbt.q121165.acceptance_coverage_matrix.v1",
+  "status": "PREPARATION_ONLY_NO_NEW_DOMAIN_PASS",
+  "new_native_calls": 0,
+  "rows": [
+    {
+      "id": "LQ01",
+      "subject": "Snapshot/absolute/sequence and shared depletion",
+      "witness": "tests/liquidity_q12109/test_observed_normalization.py::test_gap_invalidates_book_until_new_explicit_epoch",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "requirements": "CAU-05/08/13;LEG-08",
+      "next": "Fresh multi-date admission and affected source-bound execution"
+    },
+    {
+      "id": "LQ02",
+      "subject": "One observed taker slice",
+      "witness": "docs/upgrades/q121-09/observed_mini_slice_qualification.json",
+      "status": "HISTORICAL_ONE_CELL",
+      "requirements": "HDA-12;ACC-02",
+      "next": "Six disjoint windows; raw/trade source not recoverable from hash"
+    },
+    {
+      "id": "PA01",
+      "subject": "BBO general level and resolve clock",
+      "witness": "tests/algorithms_q12110/test_q12110_public.py::test_bbo_resolve_clocks_select_decision_submit_or_actual_arrival_book",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "requirements": "CAU-04;ECO-03",
+      "next": "Observed support by algorithm and clock"
+    },
+    {
+      "id": "PA02",
+      "subject": "Working split TP / stop rejection / failed cancel / late fill",
+      "witness": "tests/algorithms_q12110/test_q12110_public.py::test_partial_entry_protects_only_three_actual_lots_not_ten_requested",
+      "status": "COMBINED_BRANCHES_NOT_RUN",
+      "requirements": "LEG-03/10/11;ATM-10",
+      "next": "Twelve prospective parent race cells; no new OCO semantics"
+    },
+    {
+      "id": "PA03",
+      "subject": "Fill OCO waiting versus trigger OCO",
+      "witness": "rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs::fully_committed_tp_leaves_stop_waiting_not_fabricated_protection",
+      "status": "EXISTING_MODEL_LIMIT_NOT_A_NEW_PASS",
+      "requirements": "LEG-03/10;ATM-10",
+      "next": "Explicit waiting/unprotected status and recovery policy"
+    },
+    {
+      "id": "PA04",
+      "subject": "Spot base-fee protection guard",
+      "witness": "tests/algorithms_q12110/test_q12110_boundaries.py::test_spot_base_fee_protection_is_explicitly_rejected_not_gross_inventory_assumed",
+      "status": "CAPABILITY_GUARDED_NOT_EXECUTION_SUPPORT",
+      "requirements": "LEG-06/11",
+      "next": "Net-acquired/exit fee/rounding contract before lifting guard"
+    },
+    {
+      "id": "PA05",
+      "subject": "Slicing/TWAP/chase/trailing",
+      "witness": "tests/algorithms_q12110/test_q12110_public.py::test_cancel_pending_old_child_late_fill_does_not_restore_its_target_twice",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "requirements": "LEG-03/10;CAU-04",
+      "next": "Per-family >=100 tasks/>=30 fills; no implicit market"
+    },
+    {
+      "id": "PK01",
+      "subject": "Actual partial hedge / cancel-pending / residual",
+      "witness": "tests/packages_q12111/test_public_hedge.py::test_partial_fill_cancel_pending_and_replacement_never_overhedge",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "requirements": "HDA-08/09;LEG-01/02/03",
+      "next": "Compose with parent lifecycle, debt and currencies"
+    },
+    {
+      "id": "PK02",
+      "subject": "Matched partial and incomplete parent",
+      "witness": "tests/packages_q12111/test_public_atomic.py::test_matched_portion_keeps_two_three_ratios_and_parent_remainder",
+      "status": "HISTORICAL_MODELED_PROFILE_ONLY",
+      "requirements": "ATM-04/05/06",
+      "next": "Matched partial cancellation/replacement direct witness; not observed RFQ"
+    },
+    {
+      "id": "PK03",
+      "subject": "Parent/package coexistence and namespaces",
+      "witness": "src/quantbt/core/_package_compatibility.py::validate_package_combinations",
+      "status": "STATIC_GUARD_INSPECTION_NOT_RUNTIME_PASS",
+      "requirements": "ATM-10;LEG-08/11",
+      "next": "Six prospective disjoint composition cells; nested legs not implemented"
+    },
+    {
+      "id": "PK04",
+      "subject": "Atomic fault boundaries / committed-output failure",
+      "witness": "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs::every_precommit_fault_restores_the_full_fingerprint_except_typed_rejection",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "requirements": "ATM-07/08",
+      "next": "Two lanes x stages1..8 source relevance before deciding rerun"
+    },
+    {
+      "id": "CC01",
+      "subject": "Spread/depth/commission arithmetic",
+      "witness": "docs/upgrades/q121-09/observed-cost-components.json",
+      "status": "HISTORICAL_ARITHMETIC_NOT_CALIBRATION",
+      "requirements": "ECO-08",
+      "next": "Independent exact integer/Decimal oracle on newly admitted facts"
+    },
+    {
+      "id": "CC02",
+      "subject": "Queue / impact / execution latency targets",
+      "witness": "docs/upgrades/q121-09/fill_cost_calibration_plan.json",
+      "status": "NOT_IDENTIFIABLE_FROM_INVENTORIED_TARGETS",
+      "requirements": "R-LIQ;ACC-02",
+      "next": "Independent own-order/fill/ack cohort and preregistered fit if later supplied"
+    }
+  ],
+  "coverage_rule": "Named source/test existence is not a fresh passing receipt. Preserve historical source/artifact scope. Source changes invalidate affected tests, not every unrelated study.",
+  "mandatory_gap_waivers": [],
+  "whole_guide_pass": false
+}

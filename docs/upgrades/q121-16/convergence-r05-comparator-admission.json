@@ -1,0 +1,105 @@
+{
+  "schema": "quantbt.convergence.r05-comparator-intake.v1",
+  "status": "INCONCLUSIVE",
+  "execution_admission": "BLOCKED_AUTHENTIC_COMPARATOR_WORK_COUNTERS",
+  "candidate_runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "candidate_tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "artifact_origin": {
+    "loaded_metadata_index": {
+      "path": "docs/upgrades/q121-16/mode1_baseline_native_surface_result.json",
+      "sha256": "74514ceb5f83f8eea8acee950d0c4427081a33a9755f7cfebe9d72542030d295",
+      "bytes": 2887
+    },
+    "raw_surface_readback": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-baseline-native-readback-01/result.json",
+      "sha256": "7c77483d942a69aeef62bd7fb3260a227e770e1ac4774b39fd1566052671e507",
+      "bytes": 2064
+    },
+    "surface_cleanup": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-baseline-native-cleanup-01/receipt.json",
+      "sha256": "8e6327b79b4edf1d8d293a2c98b256f0753f4a5df988e8b640f7bdf60c831462",
+      "bytes": 597
+    },
+    "historical_match": {
+      "path": "docs/upgrades/q121-16/mode1_final_matched_result.json",
+      "sha256": "72ccf35d08f5b4a09b6fd40d2e13698eb3442cb9d991c332dc38584830b6fbb9",
+      "bytes": 89624
+    },
+    "historical_match_cleanup": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/mode1-final-matched-01/final-custody.json",
+      "sha256": "60ba8da451bad3cd68f4f386ed2be7ea88e46f42d244938e435ed35aa6ab4884",
+      "bytes": 653
+    },
+    "existing_owner_condition": {
+      "path": "docs/upgrades/convergence-owner-evidence-join.json",
+      "sha256": "a9500131edc30441862abcf8cc9391fb83c6af5d4f4e4cf4a6a5864a11d87bfb",
+      "bytes": 488656
+    },
+    "existing_current_join": {
+      "path": "docs/upgrades/q121-16/convergence_current_field_join.json",
+      "sha256": "34c4857cd9c1e0c551476d98c82fbbd29ac4bc01c65b8a273c548fc97870642d",
+      "bytes": 213492
+    }
+  },
+  "baseline_arms": {
+    "B0": {
+      "source_surface": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-baseline-methods-01/B0-surface.json",
+        "sha256": "177fe785586f0186898636b66d444d8365c81aa41008e1e42e84a5a44630f25f",
+        "bytes": 44006
+      },
+      "native_wheel_sha256": "475a7679714f6dca84b1fdd58e2fe137e12c8b976ebf382c7ba5b098028e3bee",
+      "elf_sha256": "4e39d88ada3ba56602ba69fc461cf5a5217b6586c1926a4c7f40d556f4f55393",
+      "execute_typed_signature": "($self)",
+      "registered_work_capture_present": false,
+      "work_counters_measured": false,
+      "historical_warm_latency_gate": "PASS",
+      "historical_matched_work_gate": "INCONCLUSIVE",
+      "missing_reasons": [
+        "QUALIFICATION_SUPPORT_MISSING",
+        "WHOLE_WFO_COUNTER_OR_COVERAGE_UNAVAILABLE"
+      ]
+    },
+    "B1": {
+      "source_surface": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-baseline-methods-01/ENTRY-surface.json",
+        "sha256": "854cfe650e39fcf4618d5024946a146a149f392420ae9c697ee49fc554de1ca2",
+        "bytes": 55968
+      },
+      "native_wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa",
+      "elf_sha256": "b0f31794c6429a271e228acc85beb2cdd852cd4f7b0d212cef07d10192e46c65",
+      "execute_typed_signature": "($self)",
+      "registered_work_capture_present": false,
+      "work_counters_measured": false,
+      "historical_warm_latency_gate": "PASS",
+      "historical_matched_work_gate": "INCONCLUSIVE",
+      "missing_reasons": [
+        "QUALIFICATION_SUPPORT_MISSING",
+        "WHOLE_WFO_COUNTER_OR_COVERAGE_UNAVAILABLE"
+      ]
+    }
+  },
+  "historical_supported_claim": {
+    "source_baseline": "e1343c4",
+    "complete_public_calls": 84,
+    "proposal_slots": 1344,
+    "public_financial_parity": true,
+    "trial_lineage_parity": true,
+    "full_work_counters_measured": false,
+    "input_scope": "4,096 synthetic daily rows, four rolling 365-day folds, global Mode 1, 16 attempts/seed 731, full trials and compact finance, prepared/reuse off.",
+    "current_candidate_timing_observations": 0
+  },
+  "handoff": {
+    "owner": "Q121 performance owner and original B0/ENTRY comparator custodian",
+    "same_work_original_intake": [
+      "Producer source, build, core/native wheel and ELF for each original arm plus the complete invocation/request and retention roster.",
+      "Disjoint invocation evidence for actual account starts, completed scoring work, commands/fills, applicable FFI/evaluations and partial or failed work under the original clock.",
+      "Raw hash, custody grants, case and units definitions, independent review and exact tie to the frozen paired schedule."
+    ],
+    "if_counters_unavailable": "Register a capture-capable prospective comparator, scope and budget for owner review, or obtain a guide-permitted signed scope disposition. Preserve the original comparison as INCONCLUSIVE.",
+    "rule": "The existing local conditional exception does not authorize CI or release."
+  },
+  "current_benchmark_calls": 0,
+  "external_data_reads": 0,
+  "hosted_dispatches": 0
+}

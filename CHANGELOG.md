@@ -4,6 +4,99 @@ All notable changes to `quantbt-engine` are documented here.
 
 ## [Unreleased]
 
+- Retired `event_lifecycle_v3_next_open` for new SDK execution and planning.
+  Requests using V3, its aliases or code 3 fail with `EVENT_V3_RETIRED`
+  before starting execution. Use `event_driven_chronological` with
+  `ChronologicalOHLCV1`, verified UTC opening clocks and an explicit modeled path.
+  Archived V3 identities remain readable. New generic prepared plans label
+  the existing V2 next-close default explicitly. [Migration](docs/ohlcv_execution.md).
+
+- Added explicit V5 close ingress and typed causal V2/V3 migration; new commands
+  see only the remaining close point after funding/standing orders. Added Rust
+  FullSession owner lots, dynamic/partial TP/SL, scenario capacity and actual
+  unit/notional/weight portfolio targets+limit. Fixed tiny-quantity FOK/basis/
+  margin, remaining-leaves journal, ingress spans and V5 reporting identity.
+  Native closed outcomes bind quantity/policy scope through V2; score cannot
+  invent omitted outcome facts. Legacy defaults/history remain unchanged.
+  [Source/native proof and artifact status](docs/upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md).
+
+- Corrected `native_portfolio` non-equity `beta_neutral` allocation under explicit
+  metadata version `beta_neutral_two_sided_v2`: one-pole beta demand becomes flat;
+  zero-beta legs are retained when both beta poles exist, matching the existing
+  equity-sizing rule. Two-sided nonzero-beta scaling is unchanged. Quantity and
+  margin constraints still require accepted-exposure checks; see
+  [portfolio migration](docs/portfolio_execution_upgrade.md).
+
+- Added opt-in Python V4 DCA `cancel_pending_on_exit_v1`: base-fill activation,
+  fill-phase symbol/group retirement, future-placement refusal and rejection of
+  closed-group replacements before cancelling their old targets. Require an
+  explicit predeclared reference and quantities; unsupported backends/clocks
+  refuse. Legacy defaults remain explicit. Portfolio capability metadata and
+  [general upgrade contract](docs/portfolio_execution_upgrade.md) distinguish
+  allocation, close targets and conditional execution.
+
+- Candidate portfolio: `native_vectorized` refuses unsupported allocation modes
+  and discloses sequential symbol-order admission before execution and in reports.
+
+### Candidate Core 1.2.1 / Native 0.4.4
+
+- Exposed legacy OHLCV TP/limit sequence risk and explicit V4 migration.
+  Reject ignored conditional inputs/unknown intrabar intent roles, conflicting static order sources and
+  V3/V4 clock requests on legacy V1 OrderIntent execution.
+  Input ownership also covers fill/funding replay, explicit intrabar funding
+  schedules and basket arguments; legacy DCA sizing aliases warn before accounts.
+  Portfolio conditional-column/missing-range and target conditional-column
+  warnings precede execution.
+  Static native DCA safety reopening and legacy ladder assumptions are visible
+  in warnings/reports. Matching numerics/defaults stay explicit; see
+  [conditional execution](docs/conditional_execution.md) and the
+  [current local audit](docs/upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md).
+- Added explicit versioned Q121 native-currency account, valuation,
+  reservations, borrowing/carry, product settlement, order/liquidity and
+  multi-leg contracts. Synthetic conformance, observed-slice integration
+  and empirical calibration remain separate evidence axes; no general
+  venue-exact, isolated/hedge-inventory or hidden-queue claim is implied.
+- Added read-only APF folder/frame/resolver evidence and exact flow-adjusted
+  returns, causal dependence/contribution analysis and explicit replay bridge.
+  Unknown flows/FX/revisions fail closed; physical funds and investment unit NAV
+  remain distinct. APF does not change capital, scores or default allocation.
+- Added opt-in `PackageExecutionBundleV2`, `PackageParentControlPlanV1` and
+  `PackageParentCommandV1` for atomic parent `cancel` / `replace_total` (TOTAL,
+  not additional units), gated by explicit `package_parent_control_v1`, not
+  version alone. Actual matched and actor-known state stay separate; late
+  receipts cannot resurrect a parent or reset committed debits/work budgets.
+  V1 is unchanged and unsupported profiles reject. Exact artifact/public-route
+  qualification is tracked separately; see
+  [migration boundaries](docs/upgrades/q121-16/migration.md#atomic-package-parent-controls).
+- Added full APF research JSON/Markdown `analysis.allocator.capital_risk`:
+  fixed opening capital scales frozen-model variance/components in currency
+  squared and volatility/components in currency per interval, not annualized.
+  Status/reason and signed components are retained; this is not realized PnL,
+  VaR, collateral or guaranteed hedge safety. Original return-risk fields and
+  allocation policy are unchanged; installed proof must match the exact source.
+- Added opt-in canonical result/endpoint plotting via keyword-only `view`,
+  `preset` and `export`, both themes and PNG/SVG/PDF through lazy Matplotlib.
+  Rendering consumes retained facts and never reruns execution.
+- Improved measured generic callback throughput and prepared APF reuse without
+  a blanket speed claim. Q121-15 retains 7 passing and 27 inconclusive warm
+  comparisons; its scoped owner disposition does not relabel statistical gates.
+  A narrow legacy BarTouch partial reduce-only lifecycle repair is included;
+  the candidate is not described as universally financial-source-unchanged.
+- Added explicit financial WFO providers with declared account/window clocks,
+  daily native-NAV/exact-TWR scoring and separate independent diagnostics versus
+  carried deployment. Ordinary financial requests do not activate this route;
+  financial Mode 2 and diagnostics-first financial Mode 5 remain unsupported.
+  Existing WFO methodology/defaults and legacy APIs are preserved; terminal NAV
+  never substitutes for missing history.
+- Added opt-in chronological OHLC execution, fill-anchored multi-TP/runner
+  contracts, recorded/attached venue subsets and quantity-free account Close-All.
+  Generic net/cross and modeled paths are not isolated/hedge inventory, observed
+  orderbook or whole-venue certification. Official closed-outcome reporting keeps
+  position episodes, actions, account periods and unavailable evidence separate.
+  Current-source artifact/installed qualification belongs to Q121-16.8; remote
+  matrices, release and publication require separate approval. Historical
+  benchmarks, failed receipts and inconclusive support are not relabeled PASS.
+
 ## [1.2.0] - 2026-10-23
 
 ### Core 1.2.0 / Native 0.4.3

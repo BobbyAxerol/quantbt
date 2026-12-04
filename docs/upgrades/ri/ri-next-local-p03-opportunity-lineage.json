@@ -1,0 +1,367 @@
+{
+  "schema": "quantbt.ri.next_local_opportunity_receipt.v1",
+  "phase": "ri-next-local-p03-opportunity-lineage",
+  "status": "SCOPED_COMPLETE",
+  "verified_at": "2026-11-28T20:58:33.613024+00:00",
+  "steps": [
+    {
+      "step": 11,
+      "status": "SCOPED_PASS",
+      "description": "immutable root identities, 20 observations and 19 duplicates; distinct eligibility and declared leg units"
+    },
+    {
+      "step": 12,
+      "status": "SCOPED_PASS",
+      "description": "3 original roots, 2 attempts, 1 entry fill, and separate native transition and /39 cancellation and partial controls"
+    },
+    {
+      "step": 13,
+      "status": "SCOPED_PASS",
+      "description": "five pending roots and one known winning fill at cutoff 19; mature, no-trade, missing, pending and censor outcomes retained"
+    },
+    {
+      "step": 14,
+      "status": "SCOPED_PASS",
+      "description": "synthetic common horizon bridge retains capacity, failed leg, unwind, residual and remaining obligations; native joint evidence open"
+    },
+    {
+      "step": 15,
+      "status": "SCOPED_PASS",
+      "description": "eligible environment all-origin −10 USD versus complete-only +10 USD; missing policy aggregate and joint native gate explicit"
+    }
+  ],
+  "approval": {
+    "local": "APPROVED",
+    "additional_local_approval_required": false,
+    "phase_4": "ADVANCE_APPROVED",
+    "separate": [
+      "new financial replay",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "baseline": {
+    "ri": "0e51c93a558f5449dc38539007e0fe4638ec44af",
+    "q121": "14502179d87713a8401256e911f0ae737d1ac58c",
+    "candidate_commit": "7b3eb213bcf43a8e80a480d0c8e04519b63c4672",
+    "candidate_tree": "ff4d457d34a5c3498a5f22ce87a7bfa1e8ae88d5",
+    "source_pack": {
+      "sha256": "dd76c00b12030508c2705caf77ba9709ee7433458f9006cf8a1d99e05c10da61",
+      "bytes": 1419191,
+      "candidate_commit": "7b3eb213bcf43a8e80a480d0c8e04519b63c4672",
+      "candidate_tree": "ff4d457d34a5c3498a5f22ce87a7bfa1e8ae88d5",
+      "exact_parents": [
+        "14502179d87713a8401256e911f0ae737d1ac58c",
+        "0e51c93a558f5449dc38539007e0fe4638ec44af"
+      ]
+    }
+  },
+  "parallel": {
+    "entry_q121": "7303f3e63939ecd816c4d4ea8c38c111195b72d8",
+    "terminal": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-corrected-receipts-60/exit-custody.json",
+      "sha256": "3cf4d82d4532ce69d5a812c7ac701bbea5cdcd5282d4aeb3aa68dd61b527e91d"
+    },
+    "checkpoint": "14502179d87713a8401256e911f0ae737d1ac58c",
+    "shared_path": "upgrade/implement.md",
+    "plan_hunks": "DISJOINT",
+    "overlap": [
+      "physical native receipt identity",
+      "correction readiness",
+      "recognized economics"
+    ],
+    "owner": "Q121 owns the financial producer. RI owns the registered diagnostic reader.",
+    "integration_order": "terminal producer snapshot, then RI diagnostic overlay and readback",
+    "in_flight": {
+      "path": "/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/PHYSICAL_ACTION_DURABLE_ADMISSION.md",
+      "sha256": "35a3db950f4d1b8f9fe3bb1acf8a621ac1d99df33ab5ed5b2682fec0a8f077dc"
+    },
+    "inherited": {
+      "missing": 15988,
+      "changed": 3,
+      "status": "OPEN"
+    }
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/admission.json",
+    "sha256": "7deacde63a999ca910c1771b0288322c5734ed29382141e80d23071188c7e005"
+  },
+  "verification": {
+    "tests_each": 29,
+    "environments": [
+      "source",
+      "wheel",
+      "sdist-wheel"
+    ],
+    "matching_cold_outputs": [
+      {
+        "path": "upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/retained-control/source-opportunity.json",
+        "sha256": "dc2fd83868eb0e398dd5d71af1b823d6c88276c31d46d39bf02f491f4156829d"
+      },
+      {
+        "path": "upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/retained-control/wheel-opportunity.json",
+        "sha256": "dc2fd83868eb0e398dd5d71af1b823d6c88276c31d46d39bf02f491f4156829d"
+      },
+      {
+        "path": "upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/retained-control/sdist-wheel-opportunity.json",
+        "sha256": "dc2fd83868eb0e398dd5d71af1b823d6c88276c31d46d39bf02f491f4156829d"
+      }
+    ],
+    "logs": [
+      {
+        "path": "upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/logs/source-tests.log",
+        "sha256": "2424055ce4a5300c8904a95b651777811c7a38ca1b73664e9a81178d1c25d871"
+      },
+      {
+        "path": "upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/logs/wheel-tests.log",
+        "sha256": "5151190e39cfb582a7681e81357c5f907e4fb59ce588219529b4ac46d1ed2c61"
+      },
+      {
+        "path": "upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/logs/sdist-wheel-tests.log",
+        "sha256": "23c62eae586222df342659f54ef5595c6e1cf5d7981a240190266aeff1c6af79"
+      }
+    ],
+    "failed_initial_cold": {
+      "reason": "incumbent producer hash incorrectly used for successor content",
+      "log": {
+        "path": "upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/logs/source-cold.log",
+        "sha256": "ae052d5ed936fdcb72af65478fcf41fc29bfe53bf4266174a45155b35703d792"
+      },
+      "script": {
+        "path": "upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/cold-predecessor.py",
+        "sha256": "5a051d0aa60044d08a54a6287193d69bccf44584d4f37c643970ebd4715efa19"
+      }
+    },
+    "synthetic_registration": {
+      "path": "upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/retained-control/synthetic-registration.json",
+      "sha256": "a34edf73b1c74afb8828485affc2c06d29b4ab6fa4749b93d7f4fec80f3c825f"
+    },
+    "source_members": 810,
+    "complete_only_net": 10,
+    "all_environment_origin_net": -10,
+    "unwind_net": -20,
+    "policy_population_aggregate": "UNAVAILABLE_ORIGIN_ECONOMICS_MISSING",
+    "original_readbacks": {
+      "attempts": [
+        {
+          "available_ns": 1767312000000000000,
+          "disposition": "ADMITTED",
+          "id": "enter",
+          "opportunity_id": "eligible-filled",
+          "time_ns": 1767240000000000000
+        },
+        {
+          "available_ns": 1767312000000000000,
+          "disposition": "REJECTED",
+          "id": "reject",
+          "opportunity_id": "eligible-rejected",
+          "time_ns": 1767254400000000000
+        }
+      ],
+      "fill_links": [
+        {
+          "attempt_id": "enter",
+          "id": "native-fill-1"
+        }
+      ],
+      "mature_roots": 3,
+      "native_trace_id": "66b566fb4b705aab2ea173e8c75835459e69c3f8ce44db2b16112093032f12cd",
+      "roster": [
+        {
+          "available_ns": 1767240000000000000,
+          "expires_ns": 1767254400000000000,
+          "observed_ns": 1767240000000000000,
+          "opportunity_id": "eligible-filled",
+          "order_ids": [
+            "enter"
+          ]
+        },
+        {
+          "available_ns": 1767254400000000000,
+          "expires_ns": 1767268800000000000,
+          "observed_ns": 1767254400000000000,
+          "opportunity_id": "eligible-rejected",
+          "order_ids": [
+            "reject"
+          ]
+        },
+        {
+          "available_ns": 1767268800000000000,
+          "expires_ns": 1767283200000000000,
+          "observed_ns": 1767268800000000000,
+          "opportunity_id": "eligible-skipped",
+          "order_ids": []
+        }
+      ],
+      "separate_cancel_partial": {
+        "cancel": [
+          "Canceled",
+          "INSUFFICIENT_NATIVE_CURRENCY"
+        ],
+        "fills": [
+          [
+            3,
+            2,
+            "100"
+          ],
+          [
+            7,
+            -1,
+            "99.4"
+          ],
+          [
+            9,
+            -1,
+            "99.4"
+          ]
+        ],
+        "original_producer_sha256": "2ead77d750be8a2b61e3095ed178a55b7964213ff383bc4efbcbe97b9f21afdb"
+      },
+      "separate_funding": {
+        "economics": {
+          "closing_available_count": 101466,
+          "episode_fee_count": {
+            "denominator": 1,
+            "numerator": 14
+          },
+          "gross_count": 1500,
+          "net_count": {
+            "denominator": 1,
+            "numerator": 1466
+          },
+          "opening_available_count": 100000,
+          "paid_funding_count": -20,
+          "residual_count": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "unallocated_void_fee_count": 0
+        },
+        "payments": [
+          {
+            "amount_count": -20,
+            "booking_ns": 31,
+            "booking_state": "B",
+            "cash_operation_id": "4611686018427419920",
+            "entitlement_available_ns": 30,
+            "entitlement_id": "2000",
+            "entitlement_ns": 15,
+            "entitlement_state": "A",
+            "entitlement_state_id": "ed6fc75347750b12f8eb7538b774ef7fbdc7ea8ef90035b26100077a5833f172",
+            "episode_id": "financial:7:0:1",
+            "payment_available_ns": 31,
+            "payment_id": "2001",
+            "payment_ns": 31,
+            "settlement_state": "B",
+            "settlement_state_id": "cbdb46a0f588a2193d1906c74b6cc8d3ced5b4b9f9809e6f80bd4c31bd20b0b8"
+          }
+        ],
+        "status": "UNAVAILABLE_NO_REGISTERED_ORIGINS"
+      },
+      "separate_transition": {
+        "coverage": {
+          "COMPETING_NATIVE_EXIT": 1,
+          "OVERLAP_EXCLUDED": 1,
+          "RECOVERED": 1,
+          "RIGHT_CENSORED": 1,
+          "STATE_NOT_CONFIRMED_AT_BOUNDARY": 1
+        },
+        "fills": [
+          {
+            "fee": 0.098,
+            "order": "enter",
+            "price": 98.0,
+            "quantity": 1.0
+          },
+          {
+            "fee": 0.048,
+            "order": "trim",
+            "price": 96.0,
+            "quantity": 0.5
+          },
+          {
+            "fee": 0.0475,
+            "order": "exit",
+            "price": 95.0,
+            "quantity": 0.5
+          }
+        ],
+        "nav": 997.3065,
+        "original_trace": "7d7ab0e6df54033296ae89ddc3940ab3ce8aea37ee7075c1755e2b17feb137fc"
+      }
+    },
+    "account_replays": 0,
+    "optimizer_runs": 0,
+    "holdout_looks": 0
+  },
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "b9b0d1f9c75a75bb345247b0a22ef93a262e7ac62388c0e957e480184eebd014",
+      "bytes": 2518902
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "4755209b858b13778b93cd32c9a256bb8a35b90f0e78467ca920881b3a153f59",
+      "bytes": 2121215
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "b9b0d1f9c75a75bb345247b0a22ef93a262e7ac62388c0e957e480184eebd014",
+      "bytes": 2518902
+    }
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-05/next-local-opportunity-01/attempt-001/custody.json",
+      "sha256": "0bf680bf50aedd7062b93e9ee97a5c843c4aa0a883a2a61fe21098b5e4f11c24"
+    },
+    "status": "PASS",
+    "after": {
+      "bytes": 5542899712,
+      "inodes": 5557350
+    },
+    "observed_free_bytes": 104386560,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 84,
+    "retained_bytes": 9518434
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-05",
+        "RI-10"
+      ],
+      "status": "OPEN",
+      "item": "Richer amendment and shared campaign allocation need exact producer ownership."
+    },
+    {
+      "owner": [
+        "RI-04",
+        "RI-05"
+      ],
+      "status": "OPEN",
+      "item": "Quote-to-cash decomposition has no registered common benchmark or amount basis."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "Q121",
+        "strategy producer"
+      ],
+      "status": "OPEN",
+      "item": "Original jointly registered funded opportunity/order roster at the same account and horizon."
+    },
+    {
+      "owner": [
+        "Q121"
+      ],
+      "status": "OPEN",
+      "item": "Inherited Q121 custody."
+    }
+  ],
+  "next_phase": "ri-next-local-p04-first-divergence"
+}

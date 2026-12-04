@@ -1,0 +1,580 @@
+{
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "guide_cases": [
+    "OMA:VAL-05",
+    "OMA:VAL-07"
+  ],
+  "lanes": {
+    "durable_seeded": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-20/admission.json",
+        "sha256": "24ca6ded9e65585c4407c62987a50e587088a22b44b2055d87292513059870c2"
+      },
+      "budgets": {
+        "incremental_disk_bytes": 536870912,
+        "reserve_bytes": 5368709120,
+        "retained_bytes": 12582912,
+        "rss_bytes": 2147483648
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-20/cleanup.json",
+        "sha256": "6d353a6573089076f792963160cc91126099fdb63a85654234c099d985d418fa"
+      },
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-20/journal.jsonl",
+        "sha256": "57b67e442f1750d3ba6b39350114804e3c5ca1f6d932b1acdbf7be522e6908cf"
+      },
+      "max_rss_bytes": 210964480,
+      "max_scratch_bytes": 141647872,
+      "observed_free_bytes_delta": 141647872,
+      "observed_free_inodes_delta": 3585,
+      "protected_files": 35,
+      "runs": [
+        {
+          "exit_code": 0,
+          "log_sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc",
+          "name": "source-install",
+          "wall_seconds": 1.5
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "4c428c8ac2b3e291a6b292affecad0cc60794cdf97a17b055f77f41dd3302247",
+          "name": "source-rng",
+          "wall_seconds": 5.93
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+          "name": "direct-install",
+          "wall_seconds": 4.35
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "a7850692be8d2b4c30c354aff522ad113fae5f4107a44c511797e87d47c864a4",
+          "name": "direct-rng",
+          "wall_seconds": 5.19
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818",
+          "name": "rebuilt-install",
+          "wall_seconds": 4.54
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "cba05340e8070abd990db5de3fb76f3825ff94728f01b4deaa2372f70e276796",
+          "name": "rebuilt-rng",
+          "wall_seconds": 5.33
+        }
+      ],
+      "wall_limit_seconds_per_command": 180
+    },
+    "preflight_nonpass": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-19/admission.json",
+        "sha256": "77229c28b6af4d1fcbdca39919a4b4f2b91af4a0817c65581fecc73c575be0bd"
+      },
+      "budgets": {
+        "incremental_disk_bytes": 536870912,
+        "reserve_bytes": 5368709120,
+        "retained_bytes": 12582912,
+        "rss_bytes": 2147483648
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-19/cleanup.json",
+        "sha256": "8abc0e998fb6f93fd87b3d2cab6ef73410b0c22e49d6bc9339f307dc3076b91c"
+      },
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-19/journal.jsonl",
+        "sha256": "a5b6fc48e8828f3fce0027c41ba091a79ec5197651e353803adb8cac2e84a276"
+      },
+      "max_rss_bytes": 203534336,
+      "max_scratch_bytes": 55820288,
+      "observed_free_bytes_delta": 55824384,
+      "observed_free_inodes_delta": 1784,
+      "original_failure": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-19/direct-rng.log",
+        "sha256": "2597e396c2c51fbd6f2d1ca49294721b75d14e142d6855d8bd86e7eac228ff25"
+      },
+      "protected_files": 20,
+      "reason": "Sorted role map started the direct role before source wrote the checkpoint. Installed validation never reached restore.",
+      "runs": [
+        {
+          "exit_code": 0,
+          "log_sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+          "name": "direct-install",
+          "wall_seconds": 4.15
+        },
+        {
+          "exit_code": 1,
+          "log_sha256": "2597e396c2c51fbd6f2d1ca49294721b75d14e142d6855d8bd86e7eac228ff25",
+          "name": "direct-rng",
+          "wall_seconds": 4.62
+        }
+      ],
+      "status": "NONPASS_HARNESS_ORDER",
+      "wall_limit_seconds_per_command": 180
+    },
+    "soak": {
+      "admission": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/admission.json",
+        "sha256": "1bc0bd7b2a4e4488c437c97607d200bcd560a1f1fb15e03e9adedd82e4483c5c"
+      },
+      "budgets": {
+        "incremental_disk_bytes": 536870912,
+        "reserve_bytes": 5368709120,
+        "retained_bytes": 12582912,
+        "rss_bytes": 2147483648
+      },
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/cleanup.json",
+        "sha256": "f1a6f6723ab8cef2fb814532e0acdbaccbb3100583c63b7384133cce5a622b9f"
+      },
+      "journal": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/journal.jsonl",
+        "sha256": "bb7e497a64919ab2785f7b0874364988b2d715ca0f87ecc3300c680c17d57799"
+      },
+      "max_rss_bytes": 210427904,
+      "max_scratch_bytes": 141647872,
+      "observed_free_bytes_delta": 141651968,
+      "observed_free_inodes_delta": 3585,
+      "protected_files": 43,
+      "runs": [
+        {
+          "exit_code": 0,
+          "log_sha256": "60b115f3bd40391fc178cf5fa3dba88bd721ff3565b76255feeeb356b56fcbfc",
+          "name": "source-install",
+          "wall_seconds": 1.85
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "ccdcfb5b390e8fcbb6535ba9c10656d19c71f6eb200f124c2245ace5b80ecbdb",
+          "name": "source-lifecycle",
+          "wall_seconds": 9.03
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "caa40fc9297bc8a53ebddd7f08f23c8f67c8e33bcddce8a4c62b078e601f659e",
+          "name": "direct-install",
+          "wall_seconds": 4.26
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "8a816e8d8c4fc503f98357c2cedac74c8033b13e3ff42a869d00136f59ce11bc",
+          "name": "direct-lifecycle",
+          "wall_seconds": 8.64
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "876e2a099f809fe46ca6abcea39d78cdb45555674bc6bb246805effb30d02818",
+          "name": "rebuilt-install",
+          "wall_seconds": 4.14
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "232b8e7e27dede49a68a1d8729424b04d74e0525e273a024d57911f4f912d8c0",
+          "name": "rebuilt-lifecycle",
+          "wall_seconds": 7.32
+        }
+      ],
+      "wall_limit_seconds_per_command": 180
+    }
+  },
+  "lifecycle_witness": {
+    "STP_scope": "Modeled grouped package FOK fills 2 at 100 and 3 at 102, removes the owned maker and releases its hold.",
+    "failure": {
+      "balances": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            19500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "clock": [
+        [
+          4,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          12,
+          5
+        ]
+      ],
+      "fail_at": 12,
+      "fill_count": 1,
+      "native_postings": 6,
+      "staged_command_published": false
+    },
+    "prepared_control": "Separate inherited 64-bar score case retains a single tape cache and stable native capacities across 100 repeated runs.",
+    "sha256": "55e68e79dde82436b199a58a543dc48b7f3c2a2411863239e88b84f98d27644c",
+    "success_scope": "Five lots fill at economic time 10 and become client-known at receipt 12."
+  },
+  "runtime": {
+    "direct": {
+      "cases": 12,
+      "checked_rng_core_members": 294,
+      "checked_soak_core_members": 304,
+      "cycles": 32,
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/direct.xml",
+        "sha256": "faf016a62bf6b0c089b7ec699359ab2afd651de57c19f3bcc2819826ef5c5067"
+      },
+      "lifecycle_log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/direct-lifecycle.log",
+        "sha256": "8a816e8d8c4fc503f98357c2cedac74c8033b13e3ff42a869d00136f59ce11bc"
+      },
+      "native_elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "rng_log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-20/direct-rng.log",
+        "sha256": "a7850692be8d2b4c30c354aff522ad113fae5f4107a44c511797e87d47c864a4"
+      },
+      "rng_result": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-20/direct-result.json",
+        "sha256": "edbaa8eac89159b66bc0d5e80daf95952c8b9746774ab75cf0d2a973a4bf3933"
+      },
+      "sampled_descriptors": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sampled_rss_bytes": [
+        188895232,
+        189657088,
+        189657088,
+        189657088,
+        189657088
+      ],
+      "soak": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/direct-soak.json",
+        "sha256": "de3c53b03de00049daf5f8d32e52185c7b954b73ede8293c2fdcb2a18a24d0e1"
+      },
+      "soak_origins": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/direct-origins.json",
+        "sha256": "23b09cc8f9a5efd7a95e8aaf82d3ca76332e7489e4d7618d84a546638b17814f"
+      },
+      "soak_timing_ns": {
+        "failure": {
+          "median": 4605800,
+          "p95": 9531843
+        },
+        "package": {
+          "median": 8360134,
+          "p95": 13028743
+        },
+        "success": {
+          "median": 8624800,
+          "p95": 16175359
+        }
+      }
+    },
+    "rebuilt": {
+      "cases": 12,
+      "checked_rng_core_members": 294,
+      "checked_soak_core_members": 304,
+      "cycles": 32,
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/rebuilt.xml",
+        "sha256": "e56598ce10c83a9b1c01c18f7242ff4dd75bd8e12e93bb546419d57dc9d164bb"
+      },
+      "lifecycle_log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/rebuilt-lifecycle.log",
+        "sha256": "232b8e7e27dede49a68a1d8729424b04d74e0525e273a024d57911f4f912d8c0"
+      },
+      "native_elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "rng_log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-20/rebuilt-rng.log",
+        "sha256": "cba05340e8070abd990db5de3fb76f3825ff94728f01b4deaa2372f70e276796"
+      },
+      "rng_result": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-20/rebuilt-result.json",
+        "sha256": "25caae827c824f06b9d6cc5e4fb2dddb5ae37fe9e73e3bb01682a4aaf6c3c3e0"
+      },
+      "sampled_descriptors": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sampled_rss_bytes": [
+        189210624,
+        189210624,
+        189210624,
+        189210624,
+        189603840
+      ],
+      "soak": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/rebuilt-soak.json",
+        "sha256": "b377e2d667e1ddbe10d93d5714386ad04927d9015f7b4baaa1a5eb0c68610622"
+      },
+      "soak_origins": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/rebuilt-origins.json",
+        "sha256": "b631ccdb0292536dfc48507fac37a2f92d70b7d22d39f22b3b227bce8690aea6"
+      },
+      "soak_timing_ns": {
+        "failure": {
+          "median": 3953523,
+          "p95": 4876022
+        },
+        "package": {
+          "median": 7582565,
+          "p95": 11139760
+        },
+        "success": {
+          "median": 7706871,
+          "p95": 11624719
+        }
+      }
+    },
+    "source": {
+      "cases": 12,
+      "checked_rng_core_members": 294,
+      "checked_soak_core_members": 304,
+      "cycles": 32,
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/source.xml",
+        "sha256": "969b4bceda1cc1a15acb743cf81a8929a1ee0f798d79c92ac70c706feb341cb1"
+      },
+      "lifecycle_log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/source-lifecycle.log",
+        "sha256": "ccdcfb5b390e8fcbb6535ba9c10656d19c71f6eb200f124c2245ace5b80ecbdb"
+      },
+      "native_elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "rng_log": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-20/source-rng.log",
+        "sha256": "4c428c8ac2b3e291a6b292affecad0cc60794cdf97a17b055f77f41dd3302247"
+      },
+      "rng_result": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-20/source-result.json",
+        "sha256": "991303cdf3195d528891a216bbc2877ecab7a47190cf1bda590aab53e1e54d7d"
+      },
+      "sampled_descriptors": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sampled_rss_bytes": [
+        195985408,
+        195985408,
+        195985408,
+        195985408,
+        195985408
+      ],
+      "soak": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/source-soak.json",
+        "sha256": "7dc4bf9f361a3429bd041edfea9a3a06cd7d48c0aa6444d9413fa30c06cdbd91"
+      },
+      "soak_origins": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-18/source-origins.json",
+        "sha256": "1fc0a1bfde514836ecded70d7894329256f0aebbbc075ad4b6323284fae2236a"
+      },
+      "soak_timing_ns": {
+        "failure": {
+          "median": 4055648,
+          "p95": 5885237
+        },
+        "package": {
+          "median": 7762933,
+          "p95": 10265748
+        },
+        "success": {
+          "median": 8019661,
+          "p95": 10880677
+        }
+      }
+    }
+  },
+  "schema": "quantbt.oma.phase12.lifecycle-soak-and-rng-checkpoint.v1",
+  "scope_limit": "Exact synthetic lifecycle and bounded-resource evidence. Full BAR1M, representative whole-WFO performance and independent acceptance retain their applicable gates.",
+  "seeded_checkpoint": {
+    "caller_state": "seed=731;caller-prefix=23",
+    "checkpoint_horizon_ns": 23,
+    "ending_nav": 20000.0,
+    "filled_lots": 31,
+    "one_shot_fill_clock": [
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        9,
+        9,
+        2
+      ],
+      [
+        16,
+        16,
+        4
+      ],
+      [
+        23,
+        23,
+        4
+      ],
+      [
+        30,
+        30,
+        5
+      ],
+      [
+        37,
+        37,
+        3
+      ],
+      [
+        44,
+        44,
+        2
+      ],
+      [
+        51,
+        51,
+        3
+      ],
+      [
+        58,
+        58,
+        4
+      ],
+      [
+        65,
+        65,
+        3
+      ]
+    ],
+    "packet": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-20/seeded-at-23.checkpoint",
+      "sha256": "2fb3f5bf72420247f5a5fd75eb2519113d64f37d15a11a0f9dc0cf12651d62d3"
+    },
+    "prefix_callbacks": [
+      2,
+      2,
+      9,
+      9,
+      10,
+      16,
+      16,
+      20,
+      23,
+      23
+    ],
+    "prefix_rng_draws": [
+      [
+        2,
+        1
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        23,
+        4
+      ]
+    ],
+    "restored_suffix_callbacks": [
+      30,
+      30,
+      30,
+      37,
+      37,
+      44,
+      44,
+      50,
+      51,
+      51,
+      58,
+      58,
+      65,
+      65,
+      70,
+      90
+    ],
+    "rng_sequence": [
+      [
+        2,
+        1
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        23,
+        4
+      ],
+      [
+        30,
+        5
+      ],
+      [
+        37,
+        3
+      ],
+      [
+        44,
+        2
+      ],
+      [
+        51,
+        3
+      ],
+      [
+        58,
+        4
+      ],
+      [
+        65,
+        3
+      ]
+    ]
+  },
+  "status": "PASS_BOUNDED_LOCAL_SCOPE",
+  "verified_named_goal_cleanup_receipts_at_audit": 50
+}

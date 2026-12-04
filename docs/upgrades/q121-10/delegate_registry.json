@@ -1,0 +1,20 @@
+{
+  "schema": "quantbt.q12110.delegate_registry.v1",
+  "build_test_owner": "MAIN_ONLY_SHARED_OS_FLOCK",
+  "delegates": [
+    {
+      "id": "01a1b086-10a7-76f0-86a7-8552f0d078ff",
+      "status": "CLOSED",
+      "scope": "Inventory completed; resumed for disjoint Python cold policy records/tests, MAIN executes",
+      "write_scope": ["src/quantbt/core/order_algorithms.py", "tests/algorithms_q12110/test_q12110_contracts.py"],
+      "tests_builds_imports_network_allowed": false
+    },
+    {
+      "id": "01a1b090-5fa7-7fb3-9fe7-8f3352026a9b",
+      "status": "CLOSED",
+      "scope": "Authoring and two read-only integration reviews completed; MAIN reproduced and addressed report identity, Definition wake, report frontier and admission-capacity findings",
+      "write_scope": [],
+      "tests_builds_imports_network_allowed": false
+    }
+  ]
+}

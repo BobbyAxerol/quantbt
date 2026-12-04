@@ -1,0 +1,798 @@
+{
+  "inherited_requirement_records": 310,
+  "new_independent_records": 0,
+  "pytest_cases": {
+    "tests.apf_q12114.test_boundaries": [
+      "test_cache_identity_covers_recipe_mandate_fit_and_source_after_revalidation",
+      "test_typed_options_cannot_bypass_checks_through_a_cache_hit",
+      "test_future_baseline_and_missing_constituent_do_not_gain_causal_rights",
+      "test_zero_variance_and_invalid_estimator_constraints_are_explicit",
+      "test_paired_block_indices_share_shocks_and_do_not_wrap_or_scramble_inside_block",
+      "test_materiality_is_not_a_demand_for_every_period_to_be_profitable",
+      "test_capital_scale_preserves_return_risk_metrics",
+      "test_clone_splits_do_not_create_regularized_covariance_or_budget_benefit"
+    ],
+    "tests.apf_q12114.test_bridge": [
+      "test_three_bridge_questions_are_separate_and_do_not_certify_venue[recorded_fill_accounting]",
+      "test_three_bridge_questions_are_separate_and_do_not_certify_venue[observed_intent_execution]",
+      "test_three_bridge_questions_are_separate_and_do_not_certify_venue[policy_replay]",
+      "test_missing_fields_and_fills_are_retained_not_zeroed_or_deleted",
+      "test_revised_source_dependency_must_reconcile_and_old_vintage_stays_immutable",
+      "test_identity_units_vintage_and_changed_state_are_explicit",
+      "test_empty_or_unknown_financial_evidence_is_not_reconciliation_pass",
+      "test_future_event_mutation_does_not_change_observed_prefix_gaps"
+    ],
+    "tests.apf_q12114.test_dependence": [
+      "test_metric_finite_json_contract",
+      "test_exact_clone_and_signed_negative_hedge_have_same_mi_ln_two",
+      "test_zero_pearson_can_hide_shared_tail_losses",
+      "test_spearman_uses_average_tied_ranks",
+      "test_constants_and_small_samples_are_not_zero_correlation[pearson]",
+      "test_constants_and_small_samples_are_not_zero_correlation[spearman]",
+      "test_constant_discrete_mi_is_zero_not_a_correlation_substitute",
+      "test_exact_discrete_independence_and_inclusive_state_bound",
+      "test_sparse_active_only_panel_is_distinct_from_all_rows",
+      "test_missing_activity_not_inferred_from_nonzero_returns",
+      "test_active_intersection_and_no_active_observations",
+      "test_insufficient_tail_mass_not_rescued_by_ties",
+      "test_fractional_tail_es_delegates_to_canonical_owner",
+      "test_baseline_loss_and_own_tail_are_not_the_same_condition",
+      "test_fixed_bin_boundary_semantics_match_finite_histogram_edges",
+      "test_many_unique_values_require_explicit_bins_without_jitter",
+      "test_explicit_logs_are_separate_and_missing_logs_stay_missing",
+      "test_registered_signed_lags_and_complete_rolling_window_counts",
+      "test_nonfinite_rows_do_not_compress_lag_or_window_clocks",
+      "test_empty_and_short_arrays_have_explicit_counts",
+      "test_shape_and_activity_contracts_and_input_immutability",
+      "test_pearson_stays_finite_at_large_and_small_numeric_scales"
+    ],
+    "tests.apf_q12114.test_native_replay": [
+      "test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves",
+      "test_changed_capital_requires_fresh_reactive_policy_not_static_commands",
+      "test_recorded_fill_accounting_preserves_historical_funding_and_future_prefix",
+      "test_actual_fresh_policy_prefix_is_unchanged_by_unseen_future_vintage",
+      "test_later_native_nav_cannot_be_backdated_with_an_unrelated_request"
+    ],
+    "tests.apf_q12114.test_research": [
+      "test_mixture_uses_simple_returns_and_existing_metric_authority",
+      "test_public_contribution_coherent_paths_attempts_and_train_only_weights",
+      "test_same_pool_new_future_values_cannot_change_prefix_fit_or_weights",
+      "test_hindsight_full_snapshot_cannot_be_row_sliced_into_training",
+      "test_cash_dilution_is_not_candidate_edge",
+      "test_explicit_cost_and_cash_yield_no_double_sleeve_fees",
+      "test_funding_constraints_are_explicit_not_hidden_leverage[cash]",
+      "test_funding_constraints_are_explicit_not_hidden_leverage[specific_sleeve]",
+      "test_funding_constraints_are_explicit_not_hidden_leverage[new_capital]",
+      "test_joint_covariance_is_psd_signed_components_reconcile",
+      "test_gap_blocks_complete_contribution_inference_and_row_number_lags",
+      "test_report_is_immutable_and_export_tables_reconcile",
+      "test_representative_view_artists_use_canonical_paths_without_recomputation"
+    ],
+    "tests.apf_q12114.test_review_regressions": [
+      "test_incompatible_replay_bindings_do_not_certify_financial_reconciliation[opening_state_digest]",
+      "test_incompatible_replay_bindings_do_not_certify_financial_reconciliation[capital_policy_digest]",
+      "test_incompatible_replay_bindings_do_not_certify_financial_reconciliation[market_snapshot_digest]",
+      "test_incompatible_replay_bindings_do_not_certify_financial_reconciliation[execution_fidelity]",
+      "test_bridge_cannot_be_attached_to_wrong_candidate_or_future_dossier[False]",
+      "test_bridge_cannot_be_attached_to_wrong_candidate_or_future_dossier[True]",
+      "test_training_currency_contract_must_match_even_when_both_panels_are_valid",
+      "test_planner_calendar_block_is_enforced_before_research_math",
+      "test_raw_bridge_record_cannot_preserve_positive_claim_after_observed_identity_changes",
+      "test_final_candidate_weight_cap_includes_existing_capital",
+      "test_terminal_bankruptcy_only_blocks_logs_not_solvent_simple_portfolio"
+    ],
+    "tests.apf_q12114.test_source_contract": [
+      "test_financial_and_wfo_authorities_are_unchanged_from_q12113_exit",
+      "test_no_replay_occurs_when_only_return_analysis_is_requested"
+    ]
+  },
+  "rows": [
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_capital_scale_preserves_return_risk_metrics"
+      ],
+      "requirement_id": "I72-01",
+      "scope": "Return/risk invariance only; physical capital is explicit, not a dollar-capacity forecast.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_begin_mid_end_deposit",
+        "test_withdrawal_does_not_create_investment_drawdown"
+      ],
+      "requirement_id": "I72-02",
+      "scope": "Inherited exact flow-aware return authority, with independent boundary controls.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_missing_not_flat_zero",
+        "test_constants_and_small_samples_are_not_zero_correlation"
+      ],
+      "requirement_id": "I72-03",
+      "scope": "Missing/constant observations retain distinct validity and undefined statuses.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_clone_splits_do_not_create_regularized_covariance_or_budget_benefit"
+      ],
+      "requirement_id": "I72-04",
+      "scope": "Exact train-return clone and lineage grouping; no false extra independent budget.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_exact_clone_and_signed_negative_hedge_have_same_mi_ln_two",
+        "test_joint_covariance_is_psd_signed_components_reconcile"
+      ],
+      "requirement_id": "I72-05",
+      "scope": "Signed hedge and unsigned MI are separate.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_exact_clone_and_signed_negative_hedge_have_same_mi_ln_two",
+        "test_joint_covariance_is_psd_signed_components_reconcile"
+      ],
+      "requirement_id": "A121-13",
+      "scope": "Signed hedge and unsigned MI are separate.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_zero_pearson_can_hide_shared_tail_losses"
+      ],
+      "requirement_id": "I72-06",
+      "scope": "Zero linear correlation retains co-tail warning.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_joint_covariance_is_psd_signed_components_reconcile",
+        "test_gap_blocks_complete_contribution_inference_and_row_number_lags",
+        "test_universe_and_common_sample_change_invalidates_sample_plan"
+      ],
+      "requirement_id": "I72-07",
+      "scope": "Joint complete sample/PSD validation, not pairwise-filled optimizer covariance.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_joint_covariance_is_psd_signed_components_reconcile",
+        "test_gap_blocks_complete_contribution_inference_and_row_number_lags",
+        "test_universe_and_common_sample_change_invalidates_sample_plan"
+      ],
+      "requirement_id": "A121-14",
+      "scope": "Joint complete sample/PSD validation, not pairwise-filled optimizer covariance.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_same_pool_new_future_values_cannot_change_prefix_fit_or_weights",
+        "test_hindsight_full_snapshot_cannot_be_row_sliced_into_training"
+      ],
+      "requirement_id": "I72-08",
+      "scope": "Separately available train prefix only.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_same_pool_new_future_values_cannot_change_prefix_fit_or_weights",
+        "test_hindsight_full_snapshot_cannot_be_row_sliced_into_training"
+      ],
+      "requirement_id": "CAU-15",
+      "scope": "Separately available train prefix only.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_future_baseline_and_missing_constituent_do_not_gain_causal_rights",
+        "test_future_revision_mutation_cannot_change_asof_membership_or_result"
+      ],
+      "requirement_id": "I72-09",
+      "scope": "Future registry/valuation rights excluded.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_future_baseline_and_missing_constituent_do_not_gain_causal_rights",
+        "test_future_revision_mutation_cannot_change_asof_membership_or_result"
+      ],
+      "requirement_id": "A121-11",
+      "scope": "Future registry/valuation rights excluded.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_retrospective_role_stage_and_risk_mismatch_are_visible"
+      ],
+      "requirement_id": "I72-10",
+      "scope": "Full-development input remains retrospective rather than relabeled OOS.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_cash_dilution_is_not_candidate_edge",
+        "test_capital_scale_preserves_return_risk_metrics"
+      ],
+      "requirement_id": "I72-11",
+      "scope": "Pcash and equal-total-capital comparisons retained.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_cash_dilution_is_not_candidate_edge",
+        "test_capital_scale_preserves_return_risk_metrics"
+      ],
+      "requirement_id": "API-33",
+      "scope": "Pcash and equal-total-capital comparisons retained.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_public_contribution_coherent_paths_attempts_and_train_only_weights"
+      ],
+      "requirement_id": "I72-12",
+      "scope": "All grid attempts retained; no confirmation-selected best size or in-sample optimizer edge promoted.",
+      "status": "GUARD_VERIFIED_NO_AUTOMATIC_GRID_WINNER"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_public_contribution_coherent_paths_attempts_and_train_only_weights"
+      ],
+      "requirement_id": "I72-13",
+      "scope": "All grid attempts retained; no confirmation-selected best size or in-sample optimizer edge promoted.",
+      "status": "GUARD_VERIFIED_NO_AUTOMATIC_GRID_WINNER"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_public_contribution_coherent_paths_attempts_and_train_only_weights"
+      ],
+      "requirement_id": "A121-16",
+      "scope": "All grid attempts retained; no confirmation-selected best size or in-sample optimizer edge promoted.",
+      "status": "GUARD_VERIFIED_NO_AUTOMATIC_GRID_WINNER"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_joint_covariance_is_psd_signed_components_reconcile"
+      ],
+      "requirement_id": "I72-14",
+      "scope": "Signed Euler components reconcile on common sample.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_zero_variance_and_invalid_estimator_constraints_are_explicit",
+        "test_no_flow_and_canonical_metrics"
+      ],
+      "requirement_id": "I72-15",
+      "scope": "Undefined ratios use canonical metric statuses, not fabricated finite values.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves",
+        "test_borrow_requires_collateral_as_well_as_source_quota"
+      ],
+      "requirement_id": "I72-16",
+      "scope": "Actual generic native shared-resource controls; no venue-wide or complete capacity claim.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves",
+        "test_borrow_requires_collateral_as_well_as_source_quota"
+      ],
+      "requirement_id": "A121-19",
+      "scope": "Actual generic native shared-resource controls; no venue-wide or complete capacity claim.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_changed_capital_requires_fresh_reactive_policy_not_static_commands"
+      ],
+      "requirement_id": "I72-17",
+      "scope": "Fresh policy under changed cash; no replaying unchanged stale commands as policy proof.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_changed_capital_requires_fresh_reactive_policy_not_static_commands"
+      ],
+      "requirement_id": "API-30",
+      "scope": "Fresh policy under changed cash; no replaying unchanged stale commands as policy proof.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_incompatible_replay_bindings_do_not_certify_financial_reconciliation",
+        "test_explicit_cost_and_cash_yield_no_double_sleeve_fees"
+      ],
+      "requirement_id": "I72-18",
+      "scope": "Cost/binding differences remain explicit; no observed multi-venue netting calibration was admitted.",
+      "status": "PARTIAL_GENERIC_BINDINGS_OBSERVED_VENUE_NOT_EVALUATED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_no_fill_still_has_held_asset_mark_to_market",
+        "test_flow_boundary_peak_is_not_hidden_from_drawdown",
+        "test_mixture_uses_simple_returns_and_existing_metric_authority"
+      ],
+      "requirement_id": "I72-19",
+      "scope": "Open MTM and boundary/negative-NAV drawdowns retained, not closed-PnL-only risk.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_financial_and_wfo_authorities_are_unchanged_from_q12113_exit",
+        "test_no_replay_occurs_when_only_return_analysis_is_requested"
+      ],
+      "requirement_id": "I72-20",
+      "scope": "No score/default/capital/live-policy mutation.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_financial_and_wfo_authorities_are_unchanged_from_q12113_exit",
+        "test_no_replay_occurs_when_only_return_analysis_is_requested"
+      ],
+      "requirement_id": "API-34",
+      "scope": "No score/default/capital/live-policy mutation.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_cache_identity_covers_recipe_mandate_fit_and_source_after_revalidation",
+        "test_typed_options_cannot_bypass_checks_through_a_cache_hit"
+      ],
+      "requirement_id": "I72-21",
+      "scope": "Validated source, fit, mandate and recipe identities.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_report_is_immutable_and_export_tables_reconcile",
+        "test_representative_view_artists_use_canonical_paths_without_recomputation"
+      ],
+      "requirement_id": "I72-22",
+      "scope": "Frame/folder/CLI receipt and table/artist parity; installed integration remains16.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_report_is_immutable_and_export_tables_reconcile",
+        "test_representative_view_artists_use_canonical_paths_without_recomputation"
+      ],
+      "requirement_id": "ECO-09",
+      "scope": "Frame/folder/CLI receipt and table/artist parity; installed integration remains16.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_identity_units_vintage_and_changed_state_are_explicit",
+        "test_later_native_nav_cannot_be_backdated_with_an_unrelated_request"
+      ],
+      "requirement_id": "API-28",
+      "scope": "Captured request/result and both evidence identities; no external supplier truth certificate.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_identity_units_vintage_and_changed_state_are_explicit",
+        "test_later_native_nav_cannot_be_backdated_with_an_unrelated_request"
+      ],
+      "requirement_id": "ECO-10",
+      "scope": "Captured request/result and both evidence identities; no external supplier truth certificate.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_mixed_data_roles_not_promoted_by_container_name"
+      ],
+      "requirement_id": "API-29",
+      "scope": "Stages/roles remain separate, no cross-stage NAV stitch.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_three_bridge_questions_are_separate_and_do_not_certify_venue",
+        "test_missing_fields_and_fills_are_retained_not_zeroed_or_deleted",
+        "test_raw_bridge_record_cannot_preserve_positive_claim_after_observed_identity_changes"
+      ],
+      "requirement_id": "API-31",
+      "scope": "Recorded facts, intent execution and policy replay claims separate; incomplete evidence cannot certify venue execution.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_three_bridge_questions_are_separate_and_do_not_certify_venue",
+        "test_missing_fields_and_fills_are_retained_not_zeroed_or_deleted",
+        "test_raw_bridge_record_cannot_preserve_positive_claim_after_observed_identity_changes"
+      ],
+      "requirement_id": "A121-22",
+      "scope": "Recorded facts, intent execution and policy replay claims separate; incomplete evidence cannot certify venue execution.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_three_bridge_questions_are_separate_and_do_not_certify_venue",
+        "test_missing_fields_and_fills_are_retained_not_zeroed_or_deleted",
+        "test_raw_bridge_record_cannot_preserve_positive_claim_after_observed_identity_changes"
+      ],
+      "requirement_id": "CAU-16",
+      "scope": "Recorded facts, intent execution and policy replay claims separate; incomplete evidence cannot certify venue execution.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_insufficient_tail_mass_not_rescued_by_ties",
+        "test_fractional_tail_es_delegates_to_canonical_owner"
+      ],
+      "requirement_id": "API-32",
+      "scope": "Fractional ES/support and small-sample limits explicit.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_insufficient_tail_mass_not_rescued_by_ties",
+        "test_fractional_tail_es_delegates_to_canonical_owner"
+      ],
+      "requirement_id": "A121-10",
+      "scope": "Fractional ES/support and small-sample limits explicit.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_sparse_active_only_panel_is_distinct_from_all_rows",
+        "test_missing_activity_not_inferred_from_nonzero_returns"
+      ],
+      "requirement_id": "A121-09",
+      "scope": "Unconditional returns primary; activity subset labeled.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_retired_alias_and_worker_retry_do_not_inflate_lineages_or_disappear"
+      ],
+      "requirement_id": "A121-12",
+      "scope": "Lineage/windows/block counts not mislabeled independent experiments.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_paired_block_indices_share_shocks_and_do_not_wrap_or_scramble_inside_block"
+      ],
+      "requirement_id": "A121-15",
+      "scope": "Shared paired indices and conditional-on-fit intervals; not refitted-procedure uncertainty.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_materiality_is_not_a_demand_for_every_period_to_be_profitable",
+        "test_cash_dilution_is_not_candidate_edge"
+      ],
+      "requirement_id": "A121-17",
+      "scope": "Frozen materiality and risk thresholds; all inconclusive/null outcomes retained.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_funding_constraints_are_explicit_not_hidden_leverage",
+        "test_final_candidate_weight_cap_includes_existing_capital"
+      ],
+      "requirement_id": "A121-18",
+      "scope": "Funding/cash/replacement/new-capital and reserve constraints explicit.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_cash_dilution_is_not_candidate_edge"
+      ],
+      "requirement_id": "A121-20",
+      "scope": "Four signed controls plus eight registered noise seeds; no universal type-I error or market-edge certificate.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_explicit_cost_and_cash_yield_no_double_sleeve_fees",
+        "test_empty_or_unknown_financial_evidence_is_not_reconciliation_pass"
+      ],
+      "requirement_id": "A121-21",
+      "scope": "Net sleeve fees not charged twice; unknown savings/attribution stay unresolved, not invented.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_gap_blocks_complete_contribution_inference_and_row_number_lags",
+        "test_missing_activity_not_inferred_from_nonzero_returns"
+      ],
+      "requirement_id": "A121-23",
+      "scope": "Missing mandatory inputs block the relevant claim, not all useful descriptive output.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_no_replay_occurs_when_only_return_analysis_is_requested",
+        "test_report_is_immutable_and_export_tables_reconcile"
+      ],
+      "requirement_id": "A121-24",
+      "scope": "Read-only local reports; public renderer/installed closure remains15/16.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_revised_source_dependency_must_reconcile_and_old_vintage_stays_immutable",
+        "test_future_event_mutation_does_not_change_observed_prefix_gaps"
+      ],
+      "requirement_id": "CAU-12",
+      "scope": "Corrections preserve original knowledge vintage and dependency reconciliation.",
+      "status": "LOCAL_CONTRACT_VERIFIED"
+    },
+    {
+      "evidence": [
+        "local_qualification.json",
+        "apf_controls_results.json",
+        "apf_causality_execution_bridge.json"
+      ],
+      "pytest_nodes": [
+        "test_changed_capital_requires_fresh_reactive_policy_not_static_commands",
+        "test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves"
+      ],
+      "requirement_id": "ACC-10",
+      "scope": "Nonzero generic synthetic behavior only; no private real-strategy registry certification authorized.",
+      "status": "GENERIC_BEHAVIOR_VERIFIED_USER_ALPHA_NOT_CERTIFIED"
+    }
+  ],
+  "schema": "quantbt.q12114.coverage.v1"
+}

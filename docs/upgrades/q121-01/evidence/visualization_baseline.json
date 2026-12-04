@@ -1,0 +1,64 @@
+{
+  "limitations": [
+    "legacy first-displayed-point return baseline",
+    "no full domain panels",
+    "legacy tearsheet price attribution is not full ledger PnL",
+    "full layout/privacy/export qualification remains Q121-15/16"
+  ],
+  "plots": [
+    {
+      "artist_return_pct": [
+        0.0,
+        0.0,
+        -0.30000000000000027,
+        -0.6000000000000005
+      ],
+      "figsize": [
+        7,
+        4
+      ],
+      "filename": "existing-quick-plot-light.png",
+      "height_px": 400,
+      "layout_certification": "BASELINE_CAPTURE_ONLY_NOT_ALL_DOMAIN_QA",
+      "numeric_artist_match": true,
+      "pixel_nonblank": true,
+      "sha256": "d684d3a9abcc6a3cb6ab068b866579b4814c992c4571c69bae51b1e38c2f4aa8",
+      "theme": "light",
+      "width_px": 700
+    },
+    {
+      "artist_return_pct": [
+        0.0,
+        0.0,
+        -0.30000000000000027,
+        -0.6000000000000005
+      ],
+      "figsize": [
+        14,
+        6
+      ],
+      "filename": "existing-quick-plot-dark.png",
+      "height_px": 600,
+      "layout_certification": "BASELINE_CAPTURE_ONLY_NOT_ALL_DOMAIN_QA",
+      "numeric_artist_match": true,
+      "pixel_nonblank": true,
+      "sha256": "8924577a2542d20250224e579602f392b7b9a41ec54ec0cd2c42563bde7c4f66",
+      "theme": "dark",
+      "width_px": 1400
+    }
+  ],
+  "renderer_changed": false,
+  "required_future_views": [
+    "carry/debt/claims",
+    "actual/projected hedge",
+    "leg/task completion",
+    "currency liquidity",
+    "options settlement",
+    "WFO R/Q",
+    "APF contribution"
+  ],
+  "schema": "quantbt.q121.visual_baseline.v1",
+  "source": "retained ISS68-DAILY synthetic account; no new execution or fabricated PnL",
+  "source_account_unchanged": true,
+  "status": "EXISTING_PLOTS_CAPTURED"
+}

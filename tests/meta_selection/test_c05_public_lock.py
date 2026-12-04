@@ -67,14 +67,24 @@ def test_c05_t05_existing_eight_routes_match_original_medoid_account_and_rng(mod
     stored = json.loads(baseline.MANIFEST.read_text())
     expected = next(r for r in stored["lanes"] if (r["mode"], r["schedule"]) == (mode, schedule))
     actual, _result, _engine = baseline.trace_run(mode=mode, schedule=schedule)
-    for field in ("pools", "score_tasks", "equity", "positions", "stitched_signal", "account_contract"):
+    for field in ("pools", "score_tasks", "equity", "positions", "stitched_signal"):
         assert actual[field] == expected[field], field
+    assert actual["account_contract"] == {**expected["account_contract"], "liquidation_execution": None}
     report = actual["report"]
-    assert set(report) - set(expected["report"]) == {"metric_population", "period_expected_return_pct", "position_state_count"}
+    assert set(report) - set(expected["report"]) == {
+        "metric_population", "period_expected_return_pct", "position_state_count",
+        "closed_outcomes_v1", "ohlcv_execution_assumptions_v1",
+    }
     assert {key:report[key] for key in expected["report"]} == expected["report"]
     assert report["position_state_count"] == report["num_trades"]
     assert isinstance(report["metric_population"], dict) and report["metric_population"]
     assert np.isfinite(report["period_expected_return_pct"])
+    assert report["closed_outcomes_v1"]["status"] == "unavailable"
+    assert report["closed_outcomes_v1"]["metrics"] == []
+    assumptions = report["ohlcv_execution_assumptions_v1"]
+    assert assumptions["contract_id"] == "close_target_v2"
+    assert assumptions["observed_intrabar_order"] is False
+    assert assumptions["joint_sequence_certified"] is False
     base, off = run_trace(mode, schedule), run_trace(mode, schedule, explicit_off=True)
     assert native_identity(base[0]) == native_identity(off[0])
     assert base[3] == off[3]

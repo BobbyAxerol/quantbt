@@ -8,7 +8,7 @@ import pytest
 import yaml
 
 from tools import qms_installed_execution as gate
-from tools.qms_e08_consumer import EXPECTED, GROUPS
+from tools.qms_e08_consumer import CURRENT_EXPECTED, EXPECTED, GROUPS
 
 
 def valid(group):
@@ -40,6 +40,24 @@ def test_incomplete_receipt_cannot_pass(group, mutation):
     else: changed["publication"] = True
     with pytest.raises(ValueError):
         gate.validate_row(changed, group, manifest)
+
+
+@pytest.mark.parametrize("group", GROUPS)
+def test_current_execution_receipt_excludes_only_registered_v3_history(group):
+    from tools.v3_test_roster import load_history
+
+    names = {f"tests/meta_selection/{name}" for name in GROUPS[group]}
+    history = load_history(gate.ROOT)
+    archived = {node for node in history if node.split("::", 1)[0] in names}
+    assert CURRENT_EXPECTED[group] == EXPECTED[group] - len(archived)
+
+    row, manifest = valid(group)
+    manifest["v3_test_lane"] = "current"
+    with pytest.raises(ValueError, match="wrong test lane"):
+        gate.validate_row(row, group, manifest)
+    row["v3_test_lane"] = "current"
+    row["counts"]["tests"] = CURRENT_EXPECTED[group]
+    gate.validate_row(row, group, manifest)
 
 
 def test_workflow_covers_both_os_three_interpreters_and_all_execution_proofs():
@@ -90,6 +108,7 @@ def test_deep_pytest_uses_output_owned_scratch_without_cache(cold_deep_consumer,
     consumer, args = cold_deep_consumer
     args.group = group
     args.output = args.output.with_name("pair-" + group + ".json")
+    args.manifest.write_text('{"fixture_sha256": {}, "v3_test_lane": "current"}')
     calls = []
     class CapturedInvocation(Exception):
         pass
@@ -102,6 +121,8 @@ def test_deep_pytest_uses_output_owned_scratch_without_cache(cold_deep_consumer,
     assert len(calls) == 1
     arguments = calls[0]
     assert arguments[arguments.index("-p") + 1] == "no:cacheprovider"
+    assert arguments[arguments.index("tools.v3_test_roster") - 1] == "-p"
+    assert "--v3-test-lane=current" in arguments
     assert arguments[arguments.index("--basetemp") + 1] == str(
         args.output.parent / (args.output.stem + "-fixtures"))
     assert f"--junitxml={args.output.with_suffix('.xml')}" in arguments

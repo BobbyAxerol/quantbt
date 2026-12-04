@@ -1,0 +1,21 @@
+{
+  "first_divergence": "NONE_ON_TESTED_PACKETS_NOT_ALL_POSSIBLE_INPUTS",
+  "packets": [
+    {
+      "fixture": "hedge_partial_cancel_pending",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/hedge_partial_cancel_pending.json",
+      "sha256": "e0883a5775f25888595ce29cb4c98ea0ad462a943d79462392955425c04e88ef"
+    },
+    {
+      "fixture": "hedge_partial_cancel_effective",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/hedge_partial_cancel_effective.json",
+      "sha256": "71479aa8beeb324e6837c8848edbdc16026c4206c706221cdb59544e864e537b"
+    },
+    {
+      "fixture": "hedge_100day_sparse",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/hedge_100day_sparse.json",
+      "sha256": "58592fda41eebd31e0cca338ec006f70959ee547b30df55cfaf136c770ac4f45"
+    }
+  ],
+  "schema": "quantbt.q12111.trace_index.v1"
+}

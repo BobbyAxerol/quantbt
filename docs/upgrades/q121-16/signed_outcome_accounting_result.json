@@ -1,0 +1,68 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "9ebc46e4673b1702073c08ca120d1f286471895d",
+  "broad_source": {
+    "disposition": "HISTORICAL_SOURCE_GUARDS_WITH_UNCHANGED_PREDECESSOR_BYTES",
+    "failed": 101,
+    "junit_sha256": "bdb703b0a37ed52b33bc039b013057db8594a3af95da64b79ba3150d136f6cc3",
+    "passed": 1290,
+    "predecessor_map_sha256": "59027983414d348e95cba461c3cdd6300746d83278cdeba1f255e928e9086641"
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "29ec7d61db87525acc6a3d6f39cfaa5b55c4e9a039e4407373e73695d621d2cf",
+  "core_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "624d2e6da29e8d9a4a1058f750148518cf7c9421c0892b8042146ff0dc0bc040"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "78509b5fca237dacf198549695484bdbc2e5e89f7f36e9054d0e41c602be174a"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "78509b5fca237dacf198549695484bdbc2e5e89f7f36e9054d0e41c602be174a"
+    }
+  },
+  "core_manifest_sha256": "09e663f4a5a2a38325e2ea8df1b985a2fcc94c10230c32496ca51e3ebb3bbe49",
+  "native_control": {
+    "closed_episodes": 3,
+    "closing_available_cents": 1601,
+    "corrected_report": 0.01,
+    "opening_available_cents": 1600,
+    "prior_probe_sha256": "a8ebc630b3d765a389c006a23cd40d3c9cc17a5574407b6bb5270b8958304fab",
+    "prior_report": 0.009999990463256836,
+    "scopes": [
+      "full",
+      "carry-in"
+    ],
+    "win_rate": 0.6666666666666666
+  },
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "red": {
+    "failed": 14,
+    "junit_sha256": "b871b9dec6bf1efe6c7206e43762afc6057559eab0c1db7e03e6faed6c86de87",
+    "native_expected_failures": 2
+  },
+  "status": "SCOPED_SIGNED_OUTCOME_ACCOUNTING_PASS",
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "950e38f30f8ac6173ea540d91d9bbd0e9336551e1cafb01082c431946921083f",
+      "passed": 414
+    },
+    "focused-source": {
+      "junit_sha256": "825dc4ecbfe985b9c2ae589dad87676918e8ec0ed7c13184d3804455c49bffde",
+      "passed": 414
+    },
+    "sdist-wheel": {
+      "junit_sha256": "25b1c6a7d27c9f6439822b320f2fc2f97d62f0fda7da4cb4a96f9f5824688c9a",
+      "passed": 414
+    }
+  },
+  "unchanged_native": {
+    "elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+    "wheel_sha256": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64"
+  },
+  "whole_requested_program_complete": false
+}

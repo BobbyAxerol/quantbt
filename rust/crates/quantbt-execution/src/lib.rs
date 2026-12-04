@@ -1,8 +1,9 @@
 //! Versioned typed execution requests for the shared QuantBT Rust runtime.
 //!
 //! This crate deliberately sits above `quantbt-engine`: it owns immutable
-//! request/provenance data and lowers every supported workload to the same
-//! [`CommandTapeV5`] consumed by [`FullSession`].  It owns no mutable account,
+//! request/provenance data and lowers legacy workloads to [`CommandTapeV5`]
+//! consumed by [`FullSession`]. Exact-UTC chronological tapes use an explicit
+//! typed expiry transport through that same owner. It owns no mutable account,
 //! order, lifecycle, or matching state.  A fresh `FullSession` remains the
 //! single authoritative execution owner for every request run.
 
@@ -11,6 +12,7 @@ use std::sync::Arc;
 use quantbt_domain::InstrumentRegistryV2;
 use quantbt_domain::commands::CommandTapeV5;
 use quantbt_domain::enums::{CommandAction, OrderType};
+use quantbt_domain::execution_work::ExecutionWorkProbeV1;
 use quantbt_domain::generated_contracts::{
     CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN,
     CONTRACT_REGISTRY_FINGERPRINT,
@@ -31,14 +33,18 @@ use quantbt_package::{
 use quantbt_portfolio::{PortfolioMarginAllocationPolicy, PortfolioTargetTape};
 use quantbt_strategy_ir::{PARAMETER_WIDTH, StrategyProgram};
 
+pub mod chronological;
+pub mod chronological_request;
 pub mod intrabar;
+pub mod order_ambiguity;
 pub mod package;
 pub mod target;
 
 use package::{PackageMarketAuditV2, PackageMarketWorkloadV2};
 
 /// Stable version for the immutable request layout, independent of the public
-/// PyO3 API version.  Additive fields require a new request version.
+/// PyO3 API version. Optional observers preserve the disabled preimage and
+/// version their active fingerprint domain independently.
 pub const NATIVE_EXECUTION_REQUEST_VERSION_V1: u16 = 1;
 pub const NATIVE_EXECUTION_REQUEST_SCHEMA_V1: &str = "native-execution-request-v1";
 
@@ -959,6 +965,7 @@ pub struct NativeExecutionRunnerV1 {
     generation: u64,
     run_count: u64,
     explicit_reset_count: u64,
+    order_ambiguity_snapshot_available: bool,
 }
 
 impl NativeExecutionRunnerV1 {
@@ -980,6 +987,7 @@ impl NativeExecutionRunnerV1 {
             generation,
             run_count: 0,
             explicit_reset_count: 0,
+            order_ambiguity_snapshot_available: false,
         })
     }
 
@@ -996,6 +1004,7 @@ impl NativeExecutionRunnerV1 {
     }
 
     fn reset_for_execution(&mut self) -> Result<(), String> {
+        self.order_ambiguity_snapshot_available = false;
         self.session.reset();
         self.session
             .set_event_contract(self.template.contract.event_contract_code)?;
@@ -1073,6 +1082,26 @@ impl NativeExecutionRunnerV1 {
     }
 
     #[must_use]
+    pub fn parent_outcome_record_count(&self) -> usize {
+        self.session.parent_outcome_record_count()
+    }
+
+    #[must_use]
+    pub fn parent_outcome_alias_count(&self) -> usize {
+        self.session.parent_outcome_alias_count()
+    }
+
+    #[must_use]
+    pub fn parent_outcome_record_capacity(&self) -> usize {
+        self.session.parent_outcome_record_capacity()
+    }
+
+    #[must_use]
+    pub fn parent_outcome_alias_capacity(&self) -> usize {
+        self.session.parent_outcome_alias_capacity()
+    }
+
+    #[must_use]
     pub fn order_arena_retired_slots(&self) -> usize {
         self.session.order_arena_retired_slots()
     }
@@ -1096,11 +1125,33 @@ impl NativeExecutionRunnerV1 {
         &mut self,
         request: &NativeExecutionRequestV1,
     ) -> Result<NativeExecutionResultV1, String> {
+        self.execute_request_inner(request, None)
+    }
+
+    pub fn execute_request_observed(
+        &mut self,
+        request: &NativeExecutionRequestV1,
+        probe: &mut ExecutionWorkProbeV1,
+    ) -> Result<NativeExecutionResultV1, String> {
+        self.execute_request_inner(request, Some(probe))
+    }
+
+    fn execute_request_inner(
+        &mut self,
+        request: &NativeExecutionRequestV1,
+        probe: Option<&mut ExecutionWorkProbeV1>,
+    ) -> Result<NativeExecutionResultV1, String> {
+        self.order_ambiguity_snapshot_available = false;
         if self.template.fingerprint != request.template.fingerprint {
             return Err("native execution runner/template mismatch".to_owned());
         }
-        let (output, command_count, workload_audit) =
-            self.execute_workload_detailed(request.output_requirements(), &request.workload)?;
+        let (output, command_count, workload_audit) = self.execute_workload_observed(
+            request.output_requirements(),
+            &request.workload,
+            probe,
+            request.fingerprint,
+            request.order_ambiguity_capture_limit,
+        )?;
         let header_v2 = NativeResultHeaderV2::from_authoritative_run(
             self.generation,
             request,
@@ -1145,25 +1196,71 @@ impl NativeExecutionRunnerV1 {
         requirements: OutputRequirementsV1,
         workload: &WorkloadPayloadV1,
     ) -> Result<(NativeExecutionOutputV1, usize, NativeWorkloadAuditV1), String> {
+        self.execute_workload_observed(requirements, workload, None, [0; 32], None)
+    }
+
+    fn execute_workload_observed(
+        &mut self,
+        requirements: OutputRequirementsV1,
+        workload: &WorkloadPayloadV1,
+        mut probe: Option<&mut ExecutionWorkProbeV1>,
+        fingerprint: [u8; 32],
+        order_ambiguity_capture_limit: Option<usize>,
+    ) -> Result<(NativeExecutionOutputV1, usize, NativeWorkloadAuditV1), String> {
+        self.order_ambiguity_snapshot_available = false;
+        order_ambiguity::validate_workload_capture(workload, order_ambiguity_capture_limit)?;
+        if probe.as_deref().is_some_and(|p| !p.is_fresh()) {
+            return Err("execution work requires a fresh invocation probe".to_owned());
+        }
         validate_workload(&self.template, workload)?;
         self.reset_for_execution()?;
-        let result = match workload {
+        match order_ambiguity_capture_limit {
+            Some(limit) => self.session.set_order_ambiguity_capture(limit)?,
+            None => self.session.clear_order_ambiguity_capture()?,
+        }
+        if let Some(probe) = probe.as_deref_mut() {
+            self.session
+                .start_execution_work(std::mem::take(probe), fingerprint)?;
+        }
+        let execute = |runner: &mut Self| match workload {
             WorkloadPayloadV1::PortfolioTargetMarket(workload) => {
-                self.execute_portfolio_target_market(requirements, workload)
+                runner.execute_portfolio_target_market(requirements, workload)
             }
             WorkloadPayloadV1::PackageAtomicMarket(workload) => {
-                self.execute_package_atomic_market(requirements, workload)
+                runner.execute_package_atomic_market(requirements, workload)
             }
             WorkloadPayloadV1::PackageMarketV2(workload) => {
-                self.execute_package_market_v2(requirements, workload)
+                runner.execute_package_market_v2(requirements, workload)
             }
-            _ => self.execute_static_workload(requirements, workload),
+            _ => runner.execute_static_workload(requirements, workload),
+        };
+        let result = if let Some(probe) = probe {
+            // The session owns observations while executing; return the same owner
+            // before propagating errors or unwinding across the FFI boundary.
+            let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| execute(self)));
+            *probe = self
+                .session
+                .take_execution_work()
+                .expect("attached execution work owner");
+            match result {
+                Ok(result) => {
+                    probe.finish(result.is_ok());
+                    result
+                }
+                Err(payload) => {
+                    probe.abandon(true);
+                    std::panic::resume_unwind(payload)
+                }
+            }
+        } else {
+            execute(self)
         };
         if result.is_ok() {
             self.run_count = self
                 .run_count
                 .checked_add(1)
                 .ok_or_else(|| "native execution runner run count overflow".to_owned())?;
+            self.order_ambiguity_snapshot_available = true;
         }
         result
     }
@@ -1467,6 +1564,7 @@ pub struct NativeExecutionRequestV1 {
     template: Arc<NativeExecutionTemplateV1>,
     output: NativeOutputProfileV1,
     audit_detail_row_limit: Option<usize>,
+    order_ambiguity_capture_limit: Option<usize>,
     workload: WorkloadPayloadV1,
     fingerprint: [u8; 32],
 }
@@ -1502,6 +1600,7 @@ impl NativeExecutionRequestV1 {
             template,
             output,
             audit_detail_row_limit,
+            order_ambiguity_capture_limit: None,
             workload,
             fingerprint,
         })
@@ -1516,11 +1615,14 @@ impl NativeExecutionRequestV1 {
             return Err("audit detail limit is only valid for audit output".to_owned());
         }
         self.audit_detail_row_limit = Some(detail_row_limit);
-        self.fingerprint = fingerprint_request(
-            &self.template,
-            self.output,
-            self.audit_detail_row_limit,
-            &self.workload,
+        self.fingerprint = order_ambiguity::fingerprint(
+            fingerprint_request(
+                &self.template,
+                self.output,
+                self.audit_detail_row_limit,
+                &self.workload,
+            ),
+            self.order_ambiguity_capture_limit,
         );
         Ok(self)
     }
@@ -1717,8 +1819,21 @@ impl NativeExecutionRequestV1 {
     }
 
     pub fn execute(&self) -> Result<NativeExecutionResultV1, String> {
+        self.require_retained_capture_owner()?;
         let mut runner = self.new_runner()?;
         runner.execute_request(self)
+    }
+
+    pub fn execute_observed(
+        &self,
+        probe: &mut ExecutionWorkProbeV1,
+    ) -> Result<NativeExecutionResultV1, String> {
+        self.require_retained_capture_owner()?;
+        if !probe.is_fresh() {
+            return Err("execution work requires a fresh invocation probe".to_owned());
+        }
+        let mut runner = self.new_runner()?;
+        runner.execute_request_observed(self, probe)
     }
 }
 
@@ -1937,6 +2052,10 @@ fn fingerprint_metric_contract_v2(hash: &mut FingerprintWriter, contract: Metric
     hash.u8(contract.zero_variance_policy as u8);
     hash.u8(contract.short_run_policy as u8);
     hash.u8(contract.trade_count_definition as u8);
+    if contract.zero_base_return_policy != quantbt_engine::ZeroBaseReturnPolicyV1::Skip {
+        hash.bytes(b"metric-zero-base-return-policy-v1");
+        hash.u8(contract.zero_base_return_policy as u8);
+    }
 }
 
 pub(crate) fn terminal_fingerprint_v2(output: &NativeExecutionOutputV1) -> [u8; 32] {
@@ -2485,8 +2604,13 @@ pub(crate) fn hex_fingerprint(fingerprint: [u8; 32]) -> String {
 }
 
 #[cfg(test)]
+#[path = "metric_identity_tests.rs"]
+mod metric_identity_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
+    mod work_observation;
     use quantbt_domain::enums::{ActivationPolicy, CommandAction, OrderType, Side, TimeInForce};
     use quantbt_domain::ids::{CurrencyId, ExternalOrderId, VenueId};
     use quantbt_domain::{InstrumentRegistryV2, InstrumentSpecV2};

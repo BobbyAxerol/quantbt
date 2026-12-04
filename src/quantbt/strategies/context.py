@@ -24,7 +24,7 @@ class _ContextLease:
 class StrategyContextView:
     """Read-only numeric view over one authoritative engine projection."""
 
-    __slots__ = ("_session", "_bar", "_requirements", "_lease", "_symbols")
+    __slots__ = ("_session", "_bar", "_requirements", "_lease", "_symbols", "_market_snapshots")
 
     def __init__(self, session, bar: int, requirements: StrategyContextRequirements, generation: int):
         self._session = session
@@ -32,6 +32,7 @@ class StrategyContextView:
         self._requirements = requirements
         self._lease = _ContextLease(int(generation))
         self._symbols = tuple(session.symbols)
+        self._market_snapshots = {}
 
     def _check(self) -> None:
         if not self._lease.active or int(getattr(self._session, "generation", -1)) != self._lease.generation:
@@ -64,10 +65,18 @@ class StrategyContextView:
         self._check()
         if name not in self._requirements.market:
             raise AttributeError(f"strategy did not declare market field {name!r}")
+        if name in self._market_snapshots:
+            return self._market_snapshots[name]
         source = self._session.opens_arr if name == "open" else (
             self._session.volumes_arr if name == "volume" else getattr(self._session.market_arrays, f"{name}s")
         )
-        return source[self._bar]
+        visible = source[self._bar]
+        if visible.dtype.hasobject:
+            raise TypeError("callback market arrays require a numeric dtype")
+        # A read-only source view still exposes unseen rows through ndarray.base.
+        snapshot = np.frombuffer(visible.tobytes(), dtype=visible.dtype).reshape(visible.shape)
+        self._market_snapshots[name] = snapshot
+        return snapshot
 
     @property
     def open_values(self) -> np.ndarray:

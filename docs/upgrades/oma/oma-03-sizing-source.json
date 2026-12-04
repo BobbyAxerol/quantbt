@@ -1,0 +1,63 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "ee431a9196ceff73cad4af571ea838989a3c7c40",
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "phase": "OMA-03",
+  "previous": {
+    "cleanup": {
+      "host_pids_checked": 170,
+      "observed_free_bytes_delta": 28856320,
+      "observed_free_inodes_delta": 27,
+      "protected_files": 48,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "elapsed_seconds": 32.97,
+    "failed": 5,
+    "passed": 191,
+    "path": "upgrade/local/oma-02-05-goal/oma-03/attempt-6",
+    "peak_rss_bytes": 336449536,
+    "sha256": {
+      "admission.json": "33afb3dd514fb7a83b6591a08694e05caba3aa69be3971c7c18272f0e1295893",
+      "cleanup.json": "1f7e6c3cdf3e61d51c20324d3d44159de40775b860adcaea78ab14c628d9afdd",
+      "journal.jsonl": "cbffaf627e29b9c43f525189b25489084c85bfe92c3d347e79a2cea418f96b45",
+      "nodes.json": "ebcfa89e0cc1f3c75c036ed40a3f87a1a97dac183a7518533b42b97b4a1012dd",
+      "source.log": "0dcc41c399223e46e6401c9f9edb35b203ce2b796523a0feb7eb87fb6bf2e7a4",
+      "source.xml": "c3a41b498570b8e2b4f89255629a7bae31d3757f8371142d935893664749db34"
+    },
+    "status": "FAIL_FIXTURE_RESULT_COLUMN"
+  },
+  "schema": "quantbt.oma.source-slice.v1",
+  "siblings": {
+    "Q121": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+    "RI": "5aa746c454710530d42e5d769e40c0d77a969585"
+  },
+  "source": {
+    "cleanup": {
+      "host_pids_checked": 173,
+      "observed_free_bytes_delta": 28774400,
+      "observed_free_inodes_delta": 25,
+      "protected_files": 48,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "elapsed_seconds": 16.46,
+    "passed": 11,
+    "path": "upgrade/local/oma-02-05-goal/oma-03/attempt-7",
+    "peak_rss_bytes": 282624000,
+    "sha256": {
+      "admission.json": "d4ba9983be7a8610012f2a3632d592bb0cba6ae29db43d20dea44807f19f70ad",
+      "cleanup.json": "787f487c9feb4f26d1dcc320809acf1a99a62b4abd08ba0e4674e1c840ee3fde",
+      "journal.jsonl": "348dfa0d78d2565b64f9a0555ac53831b8bfe29c6e30c29e1205541ea542c7d7",
+      "nodes.json": "3bf160db98c932f4496fe4c2fdf1ec11a53b6252244da33425d21761afdd8914",
+      "source.log": "bd3ddea1be8197ec65ae74c0403bee23b9f4bc29b4c22dc0d48ef731669b2b90",
+      "source.xml": "12a744cd33523d6bf3c206090766389cf69f05dde1f6f547ad6f7bfa41bb3a7e"
+    },
+    "status": "PASS"
+  },
+  "status": "SIZING_SCOPE_SOURCE_PASS_COMBINED_EXIT_PENDING"
+}

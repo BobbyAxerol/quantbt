@@ -1,0 +1,80 @@
+{
+  "closeout_receipt": {
+    "architecture_log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    "automatic_retry": false,
+    "canonical_runtime_lock_untouched": true,
+    "canonical_seal_sha256": "698aa1e6cee9d92d93f18acb0230999563bba1f17a2f7402ebbf1c82411c58db",
+    "canonical_source_artifact_pins_unchanged": true,
+    "charged_seconds": 81.31297635217197,
+    "error": null,
+    "financial_invocations": 0,
+    "free_bytes": 11160281088,
+    "free_delta_not_attributed_to_cleanup": true,
+    "free_inodes": 6048060,
+    "host_pids_checked": 160,
+    "observed_free_delta_bytes": -2990080,
+    "peak_owned_rss_bytes": 33570816,
+    "prior_charged_seconds": 61.91508415504359,
+    "prior_reused_nodes": 288,
+    "prior_source_pins_verified": 2196,
+    "proof_allocated_bytes": 8192000,
+    "protected_files": 3523,
+    "removed_files": 0,
+    "removed_links": 0,
+    "status": "PASS_COLD_ARCHITECTURE_HOST_AUDIT",
+    "wall_seconds": 19.397892197128385,
+    "worktree_allocated_bytes": 82034688
+  },
+  "current_unique_nodes": 349,
+  "evidence_scope": [
+    "two original result class AST surfaces",
+    "literal public graph roots",
+    "real cold research artifact/chunks",
+    "4096-bar numeric shape within unchanged public cap",
+    "no native/account/scorer/replay"
+  ],
+  "final_index_booking_seconds": 1.0,
+  "financial_invocations": 0,
+  "fresh_nodes": 61,
+  "fresh_receipt": {
+    "cumulative_charged_seconds": 61.91508415504359,
+    "error": null,
+    "financial_invocations": 0,
+    "peak_owned_rss": 139325440,
+    "proof_allocated_bytes": 8175616,
+    "scratch_allocated_bytes": 0,
+    "seconds": 26.915084155043587,
+    "source_pins": 2200,
+    "status": "PASS_SOURCE_COLD_ONLY",
+    "tests_passed": 61,
+    "worktree_allocated_bytes": 82018304
+  },
+  "native_invocations": 0,
+  "new_grant_charged_seconds": 81.31297635217197,
+  "previous_closed_grant_charged_seconds": 219.22215772227028,
+  "receipts": {
+    "mode1-graph-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-graph-01/receipt.json",
+      "sha256": "e6169401e9a530883603abe6bb112b732c37fc257e1d47651da70348044a4d26"
+    },
+    "mode1-graph-closeout-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-graph-closeout-01/receipt.json",
+      "sha256": "abf78cad4233e69428dd34dae5c9a4e36e1fb1add1e6f87234a615aed4bbbc46"
+    }
+  },
+  "remaining": [
+    "actual scalar and native owners",
+    "whole original public Mode1 diagnostic and census",
+    "other legacy producer families",
+    "matched Mode1 regression/benchmarks",
+    "reset/cancel/soak",
+    "final artifacts/consumers/310 requirements/96 work packages"
+  ],
+  "reused_nodes": 288,
+  "schema": "quantbt.q121167.mode1_graph_source_result.v1",
+  "source_integrated": false,
+  "status": "SCOPED_COLD_GRAPH_PASS_ACTUAL_PUBLIC_PENDING",
+  "total_source_charge_including_booking": 301.5351340744422,
+  "whole_actual_public_qualified": false,
+  "worktree": "upgrade/local/q121-16-7-owner-followup"
+}

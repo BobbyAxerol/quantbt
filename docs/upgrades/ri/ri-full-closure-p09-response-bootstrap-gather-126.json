@@ -1,0 +1,208 @@
+{
+  "baseline_source_blob": "7ef20dc5477ca049362833d22df4c6ad94b02844",
+  "benchmark": {
+    "near": {
+      "baseline": {
+        "block_size": 5,
+        "cutoff_ns": 539,
+        "draws": 87381,
+        "elapsed_seconds": 0.26590986317023635,
+        "groups": 24,
+        "index_cells": 2097144,
+        "output_sha256": "370a2adc9e2448761e5aec5c1b6f8df1f38c88cadc00bb3ce09e5561610673ce",
+        "process_max_rss_kib": 250736,
+        "profile": "near",
+        "report_bytes": 20290,
+        "seed": 7311906,
+        "source_bytes": 14533,
+        "source_sha256": {
+          "archive": "cbcf9b2a0b3d194244f00146437d16c66351918532c79b1df26ec4efea797cc4",
+          "plan": "1197cece02bffd1e9535f9677c97d2eb6761ab41ff34a342c616230375fcbdc7"
+        },
+        "traced_peak_bytes": 69479771
+      },
+      "candidate": {
+        "block_size": 5,
+        "cutoff_ns": 539,
+        "draws": 87381,
+        "elapsed_seconds": 0.2209572079591453,
+        "groups": 24,
+        "index_cells": 2097144,
+        "output_sha256": "370a2adc9e2448761e5aec5c1b6f8df1f38c88cadc00bb3ce09e5561610673ce",
+        "process_max_rss_kib": 204540,
+        "profile": "near",
+        "report_bytes": 20290,
+        "seed": 7311906,
+        "source_bytes": 14533,
+        "source_sha256": {
+          "archive": "cbcf9b2a0b3d194244f00146437d16c66351918532c79b1df26ec4efea797cc4",
+          "plan": "1197cece02bffd1e9535f9677c97d2eb6761ab41ff34a342c616230375fcbdc7"
+        },
+        "traced_peak_bytes": 21883254
+      }
+    },
+    "ordinary": {
+      "baseline": {
+        "block_size": 4,
+        "cutoff_ns": 539,
+        "draws": 256,
+        "elapsed_seconds": 0.07950969086959958,
+        "groups": 24,
+        "index_cells": 6144,
+        "output_sha256": "b426dda1625bf58cc76d5195f1bea4c6b25bd147f276321905104f398e78f9a1",
+        "process_max_rss_kib": 184000,
+        "profile": "ordinary",
+        "report_bytes": 11491,
+        "seed": 7311906,
+        "source_bytes": 14471,
+        "source_sha256": {
+          "archive": "2fa18517d7140548e5c40f3882927fb83273ce31bd3789d7a87ef2a0a1bf892f",
+          "plan": "3ff99ea574944f1657a82add823cbfcb73baee9de05bbe8e59814080936ebfb4"
+        },
+        "traced_peak_bytes": 1767578
+      },
+      "candidate": {
+        "block_size": 4,
+        "cutoff_ns": 539,
+        "draws": 256,
+        "elapsed_seconds": 0.06334558874368668,
+        "groups": 24,
+        "index_cells": 6144,
+        "output_sha256": "b426dda1625bf58cc76d5195f1bea4c6b25bd147f276321905104f398e78f9a1",
+        "process_max_rss_kib": 182884,
+        "profile": "ordinary",
+        "report_bytes": 11491,
+        "seed": 7311906,
+        "source_bytes": 14471,
+        "source_sha256": {
+          "archive": "2fa18517d7140548e5c40f3882927fb83273ce31bd3789d7a87ef2a0a1bf892f",
+          "plan": "3ff99ea574944f1657a82add823cbfcb73baee9de05bbe8e59814080936ebfb4"
+        },
+        "traced_peak_bytes": 1803455
+      }
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 13739687936,
+      "free_inodes": 5630248
+    },
+    "allocated_scratch_bytes": 1265664,
+    "before": {
+      "free_bytes": 13738393600,
+      "free_inodes": 5630040
+    },
+    "deleted": [
+      "cache",
+      "fixtures",
+      "mpl",
+      "numba",
+      "pytest-green",
+      "pytest-red",
+      "tmp"
+    ],
+    "host_processes": 195,
+    "observed_free_byte_change": 1294336,
+    "observed_free_inode_change": 208,
+    "protected_digests": {
+      "docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-forward-126.json": "64d46bcd5ec8f3eb7147aad169025dda6be5026b08aad0ac353be29a2c865138",
+      "docs/upgrades/ri/ri-full-closure-p12-review-register-126-cumulative-forward.json": "a6a92b62b6945001f5431818d21789bc3d7c846e8a06fc156bd5f7552a9018c6",
+      "src/quantbt/diagnostics/apf/inference.py": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1",
+      "src/quantbt/diagnostics/decisions/response_similarity.py": "db38b152fca5b059328459eeaae07dde52db0fe4787ea28076a4247b57390fe7",
+      "src/quantbt/diagnostics/decisions/response_study.py": "d788d6c7104a70efce89d17cb8dc4a658f2e6b218447ed1c2ce32dbc3bacb7d5",
+      "tests/apf_q12114/test_boundaries.py": "6f6e2cb4a5f354aab22fb85b551dc2b4ce06d169203d37ef89bb1a41e0f581de",
+      "tests/diagnostics/test_regime_response_study.py": "ff6d662bf00f2b081391dfe7563696bd84ccc2fb6499c6ebf7dde291c226f594",
+      "tests/diagnostics/test_ri_closure_controls.py": "182b02a7303e45a7cbcd4713a66fd5d620d62d8b44ad3f08d3fb97bf2f74d97c",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/admission.md": "ff0a0a95d61ec03dd3c9736e98c49805e31bdc99ab8ab31eea3a337e767c186a",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/base-source-blob.txt": "d20d8fb2f6a5c6f26552527d0bdd90f72de42e5387902fb718e23ac3ce286ce3",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-near-report.json": "370a2adc9e2448761e5aec5c1b6f8df1f38c88cadc00bb3ce09e5561610673ce",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-near.json": "e8b076afcf31748cc7c69df04ad05ac182e76df823fb7d64cc1405278230e18e",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-near.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-ordinary-report.json": "b426dda1625bf58cc76d5195f1bea4c6b25bd147f276321905104f398e78f9a1",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-ordinary.json": "22099158e1ec0c0613c3671af4a25137a610ec0b2c590a48b961e71db7f9845b",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-ordinary.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/bench.py": "29aefc7f1151f810c506186d82f0e783e2d4d0354542bfdab7ee938c35d27a92",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-near-report.json": "370a2adc9e2448761e5aec5c1b6f8df1f38c88cadc00bb3ce09e5561610673ce",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-near.json": "b0d892385bce2dd78e92154dfd59f1372faa279f3dda6fec31222dd935e9c4ae",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-near.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-ordinary-report.json": "b426dda1625bf58cc76d5195f1bea4c6b25bd147f276321905104f398e78f9a1",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-ordinary.json": "c3ebadc19cb4b93f033a2ee2a6bca486b929755b1936e2047a263d778866bbed",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-ordinary.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/cleanup.py": "2d6969582af933a26b7c480ea65003e80c84bd49b13bb508489f88e752a700cb",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/head.txt": "45ebd20e0a7c99b8eda7e84af1ea141c2a0fd59aeab985159f272019cceda0eb",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-green.log": "f728eb919ecea1976e406a958368ba3650022e48ef0645635e1e890fa0202ca3",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-green.xml": "f50772b5d93aef6377caba20080fabf9c055beb37ea1855d5be61182040e5fa5",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-red.log": "c5f2c7ba321254e9b9ae338af78d43986f61315b6803b250a30d60c6bed5e925",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-red.xml": "8927c605c77be2ace2ef3fad32751277b8ce7064eb85e1ce6322ed26b3d4cdd4",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-spy-first.log": "f0afd25b4d45d5a64e97f94e7f8d6a7655c2b9ae8fecc4468b4b443868b24e55",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-spy-first.xml": "042971d2395824ecd22e075bbed950902a4807fd5cfda9f338ccaf16998e89f9",
+      "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-spy-preimage.py": "10d820a69c397bd465a052ee8d7a8b366cd16a78840b0d5644b6b31529204749"
+    },
+    "scratch_entries_remaining": 0,
+    "status": "PASS"
+  },
+  "evidence": {
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/admission.md": "ff0a0a95d61ec03dd3c9736e98c49805e31bdc99ab8ab31eea3a337e767c186a",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/base-source-blob.txt": "d20d8fb2f6a5c6f26552527d0bdd90f72de42e5387902fb718e23ac3ce286ce3",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-near-report.json": "370a2adc9e2448761e5aec5c1b6f8df1f38c88cadc00bb3ce09e5561610673ce",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-near.json": "e8b076afcf31748cc7c69df04ad05ac182e76df823fb7d64cc1405278230e18e",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-near.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-ordinary-report.json": "b426dda1625bf58cc76d5195f1bea4c6b25bd147f276321905104f398e78f9a1",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-ordinary.json": "22099158e1ec0c0613c3671af4a25137a610ec0b2c590a48b961e71db7f9845b",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/baseline-ordinary.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/bench.py": "29aefc7f1151f810c506186d82f0e783e2d4d0354542bfdab7ee938c35d27a92",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-near-report.json": "370a2adc9e2448761e5aec5c1b6f8df1f38c88cadc00bb3ce09e5561610673ce",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-near.json": "b0d892385bce2dd78e92154dfd59f1372faa279f3dda6fec31222dd935e9c4ae",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-near.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-ordinary-report.json": "b426dda1625bf58cc76d5195f1bea4c6b25bd147f276321905104f398e78f9a1",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-ordinary.json": "c3ebadc19cb4b93f033a2ee2a6bca486b929755b1936e2047a263d778866bbed",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/candidate-ordinary.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/cleanup.json": "7f2daf1ca23edb329a63f49419d1ded2434e0b321b580056fec57c566990223f",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/cleanup.py": "2d6969582af933a26b7c480ea65003e80c84bd49b13bb508489f88e752a700cb",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/head.txt": "45ebd20e0a7c99b8eda7e84af1ea141c2a0fd59aeab985159f272019cceda0eb",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-green.log": "f728eb919ecea1976e406a958368ba3650022e48ef0645635e1e890fa0202ca3",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-green.xml": "f50772b5d93aef6377caba20080fabf9c055beb37ea1855d5be61182040e5fa5",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-red.log": "c5f2c7ba321254e9b9ae338af78d43986f61315b6803b250a30d60c6bed5e925",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-red.xml": "8927c605c77be2ace2ef3fad32751277b8ce7064eb85e1ce6322ed26b3d4cdd4",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-spy-first.log": "f0afd25b4d45d5a64e97f94e7f8d6a7655c2b9ae8fecc4468b4b443868b24e55",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-spy-first.xml": "042971d2395824ecd22e075bbed950902a4807fd5cfda9f338ccaf16998e89f9",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/pytest-spy-preimage.py": "10d820a69c397bd465a052ee8d7a8b366cd16a78840b0d5644b6b31529204749",
+    "upgrade/private/ri/RI-12/full-closure-p09/response-bootstrap-gather-126/attempt-1/record.py": "4e82d0beabcd4a5459a9c456b13577f727910fd28ba3dbabb1c6ed583c365cc3"
+  },
+  "financial_executions": 0,
+  "holdout_looks": 0,
+  "phase": 9,
+  "prior_installed_candidate": "a2b2a2265b1d29b6a61c13e5b85679588048f4f9",
+  "prior_installed_receipt_sha256": "64d46bcd5ec8f3eb7147aad169025dda6be5026b08aad0ac353be29a2c865138",
+  "q121_terminal": "753bb61200eb67c7bdbc6668c355184b1eaed652",
+  "regression": {
+    "all_draws_covered": true,
+    "baseline": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 1
+    },
+    "baseline_gather_bytes": 23040000,
+    "candidate": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 45
+    },
+    "max_gather_bytes": 2097152
+  },
+  "requirements": [
+    "V12-59"
+  ],
+  "ri_parent": "7807db96106899eaf1c2406ee3994304a92a0e0a",
+  "source_sha256": {
+    "src/quantbt/diagnostics/decisions/response_study.py": "d788d6c7104a70efce89d17cb8dc4a658f2e6b218447ed1c2ce32dbc3bacb7d5",
+    "tests/diagnostics/test_regime_response_study.py": "ff6d662bf00f2b081391dfe7563696bd84ccc2fb6499c6ebf7dde291c226f594"
+  },
+  "status": "LOCAL_RESPONSE_BOOTSTRAP_GATHER_PASS",
+  "steps": [
+    41,
+    45
+  ]
+}

@@ -1,0 +1,541 @@
+{
+  "administrative_booking_seconds": 60.0,
+  "builds": 0,
+  "cases": {
+    "open-public-history": {
+      "reference": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/inspection/open-public-history-result.json",
+        "sha256": "68d9bc7b89b441075e0b06f220bfb742196d76e36c8133a8ff10bea0a4b4dc43"
+      },
+      "result": {
+        "archive": {
+          "account_intents": 0,
+          "checkpoint_recovery": "NOT_PROVIDED",
+          "financial_execution": "NONE",
+          "head_sha256": "ef94e3b243835044482556773e69f899e4f1e11fe48660e4969895d5971e44cb",
+          "intent_sha256": "83e8855c6f4e5e5c852e482088c4097eea0077c723eedccc92a96677ec026da5",
+          "manifest_sha256": "481588236f1a4487d2dda7aced5688f929d5974166f6b78282baa1d85e0ee7e6",
+          "record_count": 202,
+          "schema": "quantbt.q121167.complete_study_archive.v1",
+          "status": "COMPLETE_EVIDENCE_NOT_WFO_CHECKPOINT",
+          "table_chunks": 200
+        },
+        "case": "open-public-history",
+        "financial_invocations": 0,
+        "footprint": {
+          "allocated_bytes": 19316736,
+          "directories": 188,
+          "files": 737,
+          "logical_bytes": 17192413
+        },
+        "model_fits": 0,
+        "optimizer_proposals": 0,
+        "raw_request_decodes": 0,
+        "readback": {
+          "account_intents": 0,
+          "chunks": 200,
+          "exhausted": true,
+          "largest_object_raw_bytes": 17647146,
+          "native_accounts": 0,
+          "original_archive_census": true,
+          "records": 202,
+          "rows": 7477,
+          "table_rows": {
+            "candidates": 3584,
+            "folds": 28,
+            "meta_decisions": 28,
+            "meta_models": 28,
+            "meta_origins": 28,
+            "meta_runtime_metadata": 1,
+            "meta_snapshots": 28,
+            "public_meta_metadata": 1,
+            "public_meta_models": 28,
+            "public_meta_observed_revisions": 28,
+            "public_meta_records": 28,
+            "public_meta_snapshots": 28,
+            "public_meta_tasks": 28,
+            "public_result_metadata": 2,
+            "public_result_references": 1,
+            "public_wfo_fields": 10,
+            "public_wfo_metadata": 8,
+            "research_manifests": 3,
+            "research_table_roster": 3,
+            "trials": 3584
+          },
+          "tables": 20
+        },
+        "scope": "AUTHORED_STORAGE_ONLY_NOT_WORK_OR_FINANCIAL_AUTHORITY",
+        "seconds": 212.86663719499484,
+        "source_archive": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-field-metadata-02/inspection/open-public-history",
+        "status": "PASS_WHOLE_AUTHORED_METADATA_STORAGE_ONLY"
+      }
+    },
+    "unavailable-work": {
+      "reference": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/inspection/unavailable-work-result.json",
+        "sha256": "33d5d962d1c26bc0822c91d4295c59dda3c8c8c3c38bb8186a6297ae90d9b0e4"
+      },
+      "result": {
+        "archive": {
+          "account_intents": 0,
+          "checkpoint_recovery": "NOT_PROVIDED",
+          "financial_execution": "NONE",
+          "head_sha256": "dcc30cf6dfa42b6af39be0f5d4c350821745be531b88aa152c8c2a83d9348cc7",
+          "intent_sha256": "83e8855c6f4e5e5c852e482088c4097eea0077c723eedccc92a96677ec026da5",
+          "manifest_sha256": "8653f4a7369c282e9e1b40d137f3be561f82939e5463f9470be25b3ebc7cfde8",
+          "record_count": 520,
+          "schema": "quantbt.q121167.complete_study_archive.v1",
+          "status": "COMPLETE_EVIDENCE_NOT_WFO_CHECKPOINT",
+          "table_chunks": 518
+        },
+        "case": "unavailable-work",
+        "financial_invocations": 0,
+        "footprint": {
+          "allocated_bytes": 6340608,
+          "directories": 231,
+          "files": 1280,
+          "logical_bytes": 2981216
+        },
+        "model_fits": 0,
+        "optimizer_proposals": 0,
+        "raw_request_decodes": 0,
+        "readback": {
+          "account_intents": 0,
+          "chunks": 518,
+          "exhausted": true,
+          "largest_object_raw_bytes": 4537769,
+          "native_accounts": 0,
+          "original_archive_census": true,
+          "records": 520,
+          "rows": 64846,
+          "table_rows": {
+            "actual_financial_records": 4121,
+            "actual_lineage_logical_tasks": 7705,
+            "actual_lineage_physical_accounts": 4121,
+            "actual_lineage_source_spans": 8237,
+            "actual_source_records": 8237,
+            "actual_work_financial_records": 4121,
+            "actual_work_logical_tasks": 7705,
+            "actual_work_physical_accounts": 4121,
+            "actual_work_source_spans": 8237,
+            "actual_work_summaries": 4,
+            "actual_work_work_units": 8237
+          },
+          "tables": 11
+        },
+        "scope": "AUTHORED_STORAGE_ONLY_NOT_WORK_OR_FINANCIAL_AUTHORITY",
+        "seconds": 56.96007955214009,
+        "source_archive": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-field-metadata-02/inspection/unavailable-work",
+        "status": "PASS_WHOLE_AUTHORED_METADATA_STORAGE_ONLY"
+      }
+    }
+  },
+  "charged_seconds": 4597.509426194434,
+  "cleanup": {
+    "protected": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/cleanup/protected.json",
+      "sha256": "886f330e94469e75258a27cd3bdd084088ecac7285e03f489428b0ce4c24e64b"
+    },
+    "reference": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/cleanup/receipt.json",
+      "sha256": "bc7b594ba53340fa28cc2f96fd1cf1ffe0ba3e5b5fba0cb34a4aa98634208cea"
+    },
+    "result": {
+      "after": {
+        "combined_retained_bytes": 87871488,
+        "free_bytes": 12183298048,
+        "free_inodes": 6100325,
+        "global_retained_bytes": 1224888320,
+        "incremental_retained_bytes": 54407168,
+        "ram_available_bytes": 8409554944,
+        "retained_bytes": 30035968,
+        "scratch_bytes": 4096
+      },
+      "before": {
+        "combined_retained_bytes": 87867392,
+        "free_bytes": 12183322624,
+        "free_inodes": 6100325,
+        "global_retained_bytes": 1224884224,
+        "incremental_retained_bytes": 54403072,
+        "ram_available_bytes": 8447377408,
+        "retained_bytes": 30031872,
+        "scratch_bytes": 8192
+      },
+      "host_pids_checked": 151,
+      "observed_free_delta_bytes": -24576,
+      "protected_files": 10597,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 0,
+          "files": 0,
+          "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 24.992194710066542
+    }
+  },
+  "commands": {
+    "architecture": {
+      "custody": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/architecture/custody.json",
+        "sha256": "bcd7846ced4c7534c3811f64c6764cfd938fe8e02610988656e11b1d1953fc32"
+      },
+      "peak_rss_bytes": 62353408,
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/architecture/receipt.json",
+        "sha256": "8c0a696d1d3d35999577067ccf6d81d8922c04faa46bebad259fe731e87e5e93"
+      },
+      "status": "PASS",
+      "wall_seconds": 46.724129650043324
+    },
+    "public-export": {
+      "custody": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/public-export/custody.json",
+        "sha256": "a58461e08d25e20bcfb4cc1e93963716b11806e5861d4936d8942cea87014cb2"
+      },
+      "peak_rss_bytes": 493953024,
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/public-export/receipt.json",
+        "sha256": "a83addbae25e18dec6bdbfe5d3eaa926e2ad1f55e154d4d46961ecb2ca6a0898"
+      },
+      "status": "PASS",
+      "wall_seconds": 579.0756723531522
+    },
+    "public-readback": {
+      "custody": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/public-readback/custody.json",
+        "sha256": "f5e9969080e7594beca0f7336146a2028cd096e0bf51948e24b7e2e9f55932bd"
+      },
+      "peak_rss_bytes": 401440768,
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/public-readback/receipt.json",
+        "sha256": "c09a5f2d8bd2393c605a00c093fe22f75c3c7c88cde2a016b7c702bf1b55620e"
+      },
+      "status": "PASS",
+      "wall_seconds": 258.887931862846
+    },
+    "pure": {
+      "custody": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/pure/custody.json",
+        "sha256": "25d493d4be4ae4fb352b496e1712e10f80cc0f23e1ee89ef3753abf44c6548c1"
+      },
+      "peak_rss_bytes": 62504960,
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/pure/receipt.json",
+        "sha256": "7ae08931f9a1f040c95d54476cb8c483a6c96b043dfe3d5a45375372ff34191c"
+      },
+      "status": "PASS",
+      "wall_seconds": 45.132035293849185
+    },
+    "unavailable-export": {
+      "custody": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/unavailable-export/custody.json",
+        "sha256": "dbdb63f75e94e2c61d3d4d5aadfb272db08a4e93322c893895ba32effde1c2e7"
+      },
+      "peak_rss_bytes": 407842816,
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/unavailable-export/receipt.json",
+        "sha256": "f71af1074c0848d67c490a779ca42ee0556fbbc09d0ab758baf5d91eb33b7e54"
+      },
+      "status": "PASS",
+      "wall_seconds": 245.24120002798736
+    },
+    "unavailable-readback": {
+      "custody": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/unavailable-readback/custody.json",
+        "sha256": "37330c023fbc39ebfd06b3474c21bff4920bc60ed19ffcab35f8dee6c1499204"
+      },
+      "peak_rss_bytes": 275222528,
+      "receipt": {
+        "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/commands/unavailable-readback/receipt.json",
+        "sha256": "17793f68848d871c6b9e644d58f535922edeb6a0ef4950fa5e0cd30ed7fc4582"
+      },
+      "status": "PASS",
+      "wall_seconds": 104.62024520803243
+    }
+  },
+  "declaration_source": {
+    "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-01/commands/public-declare/declaration.json",
+    "sha256": "1d1660b15335fc5a51a739c208d08b62197530563d6b3a3c4b4b161258b73d70"
+  },
+  "documentation_source_pair": {
+    "current_sha256": "f6d0dce7ba4ea4a031ba8e47f2dc50cb5df8a71401bb82fecabe05444dbf6d82",
+    "disposition": "COMMITTED_NONEXECUTABLE_CLEANUP_RUNBOOK_PARAGRAPH_ONLY",
+    "historical_sha256": "c85c46c9d5d724264cd22f4489c61ebf1c980319b90c0dfa80fdf7ce3667d343",
+    "path": "docs/BUILD_TEST_CLEANUP.md"
+  },
+  "financial_invocations": 0,
+  "fresh_source_nodes": [
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_all_200_nodes_require_complete_unique_stage_triples",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[missing_node]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[duplicate_node]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[missing_stage]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[duplicate_stage]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[foreign_node]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[foreign_stage]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[failed_stage]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[skipped_stage]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[collection_error]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[boundary_error]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[nonpass]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[exit_code]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[financial_call]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_incomplete_or_invalid_source_receipts_cannot_be_reused[bool_count]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_only_the_exact_documentation_pair_and_registered_new_files_are_allowed",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_reuse_is_not_a_general_source_exemption[changed_code]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_reuse_is_not_a_general_source_exemption[missing_code]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_reuse_is_not_a_general_source_exemption[added_code]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_reuse_is_not_a_general_source_exemption[missing_registration]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_reuse_is_not_a_general_source_exemption[wrong_doc]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_reuse_is_not_a_general_source_exemption[no_doc_change]",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_declaration_mapping_uses_only_authenticated_prior_lane",
+    "tests/q12116/test_carry167_field_metadata_successor.py::test_only_long_cold_publication_changes_timeout_and_deadline_is_not_reset"
+  ],
+  "fresh_source_passes": 24,
+  "full_queue_scenario": {
+    "free_at_cleanup": 12183298048,
+    "required_free_bytes": 12348030976,
+    "shortfall_bytes": 164732928,
+    "status": "NOT_ADMITTED_EMPIRICAL_SCENARIO_NOT_STATIC_BOUND"
+  },
+  "historical_failures_retained": {
+    "path": "docs/upgrades/q121-16/carry_field_metadata_result.json",
+    "sha256": "dc14012d84491430b53de3b7224f54830475379b10a0b66f94e05406e86cc761"
+  },
+  "lane": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02",
+  "model_fits": 0,
+  "optimizer_proposals": 0,
+  "peak_rss_bytes": 493953024,
+  "prior_charged_seconds": 3232.8360170884566,
+  "recorded_seconds": 1304.673409105977,
+  "remaining": [
+    "exact output-only preparation dependency exception and current114 receipt",
+    "full 28x128 Carry source/resource/output admission and execution",
+    "remaining actual-work owners and Mode1 matched/soak",
+    "16.8 final artifacts/coverage/handoff"
+  ],
+  "reused_source_nodes": [
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[2-sizes0-ordinary]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[2-sizes0-public_meta_records]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[2-sizes0-public_meta_tasks]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[2-sizes0-public_meta_models]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[2-sizes0-public_meta_observed_revisions]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[2-sizes0-public_meta_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[2-sizes0-actual_work_work_units]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[2-sizes0-public_wfo_metadata_extra]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[2-sizes0-public_result_metadata_extra]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[2-sizes0-public_meta_snapshots_extra]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[3-sizes1-ordinary]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[3-sizes1-public_meta_records]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[3-sizes1-public_meta_tasks]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[3-sizes1-public_meta_models]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[3-sizes1-public_meta_observed_revisions]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[3-sizes1-public_meta_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[3-sizes1-actual_work_work_units]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[3-sizes1-public_wfo_metadata_extra]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[3-sizes1-public_result_metadata_extra]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[3-sizes1-public_meta_snapshots_extra]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[128-sizes2-ordinary]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[128-sizes2-public_meta_records]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[128-sizes2-public_meta_tasks]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[128-sizes2-public_meta_models]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[128-sizes2-public_meta_observed_revisions]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[128-sizes2-public_meta_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[128-sizes2-actual_work_work_units]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[128-sizes2-public_wfo_metadata_extra]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[128-sizes2-public_result_metadata_extra]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_ordinary_tables_keep_requested_pagination[128-sizes2-public_meta_snapshots_extra]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_default_ordinary_page_size_remains_128",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_metadata_flushes_each_whole_field_before_consuming_the_next[2-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_metadata_flushes_each_whole_field_before_consuming_the_next[2-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_metadata_flushes_each_whole_field_before_consuming_the_next[2-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_metadata_flushes_each_whole_field_before_consuming_the_next[128-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_metadata_flushes_each_whole_field_before_consuming_the_next[128-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_metadata_flushes_each_whole_field_before_consuming_the_next[128-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_metadata_flushes_each_whole_field_before_consuming_the_next[1024-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_metadata_flushes_each_whole_field_before_consuming_the_next[1024-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_metadata_flushes_each_whole_field_before_consuming_the_next[1024-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_empty_input_retains_one_named_zero_row_chunk[public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_empty_input_retains_one_named_zero_row_chunk[public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_empty_input_retains_one_named_zero_row_chunk[public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_empty_input_retains_one_named_zero_row_chunk[ordinary]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_null_empty_and_false_values_are_not_dropped_or_coerced[public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_null_empty_and_false_values_are_not_dropped_or_coerced[public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_null_empty_and_false_values_are_not_dropped_or_coerced[public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_array_fields_keep_dtype_shape_bits_and_detach_from_source[public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_array_fields_keep_dtype_shape_bits_and_detach_from_source[public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_array_fields_keep_dtype_shape_bits_and_detach_from_source[public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_field_source_failure_preserves_only_the_published_prefix[public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_field_source_failure_preserves_only_the_published_prefix[public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_field_source_failure_preserves_only_the_published_prefix[public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[extra_row-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[extra_row-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[extra_row-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[missing_row-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[missing_row-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[missing_row-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[extra_field-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[extra_field-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[extra_field-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[missing_field-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[missing_field-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[missing_field-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[status-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[status-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[status-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[null_to_empty-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[null_to_empty-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[null_to_empty-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[array_dtype-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[array_dtype-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[array_dtype-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[array_shape-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[array_shape-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[array_shape-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[array_bits-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[array_bits-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_changed_field_chunk_cannot_retain_the_original_logical_pin[array_bits-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_finalize_and_exhaustive_readback_match_authored_source",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_retains_all_empty_table_schemas",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_exhaustive_iteration_rejects_extra_member_after_yielding_valid_records",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[missing-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[missing-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[missing-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[extra-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[extra-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[extra-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[rows-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[rows-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[rows-public_meta_snapshots]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[table-public_wfo_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[table-public_result_metadata]",
+    "tests/q12116/test_carry167_metadata_field_chunks.py::test_real_archive_cannot_seal_missing_extra_or_changed_source_census[table-public_meta_snapshots]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_exact_fixture_declaration_is_preserved_without_copy_or_coercion",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_wrong_authority_and_scalar_types[schema-wrong]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_wrong_authority_and_scalar_types[scope-wrong]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_wrong_authority_and_scalar_types[independent_of_writer-1]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_wrong_authority_and_scalar_types[financial_invocations-1]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_wrong_authority_and_scalar_types[optimizer_proposals-1]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_wrong_authority_and_scalar_types[model_fits-1]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_wrong_authority_and_scalar_types[financial_invocations-False]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_wrong_authority_and_scalar_types[optimizer_proposals-0.0]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_wrong_authority_and_scalar_types[model_fits-None]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_wrong_authority_and_scalar_types[population-None]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_wrong_authority_and_scalar_types[tables-value10]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_roster_or_population_changes[missing_key]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_roster_or_population_changes[extra_key]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_roster_or_population_changes[missing_table]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_roster_or_population_changes[extra_table]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_roster_or_population_changes[missing_population]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_roster_or_population_changes[extra_population]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_roster_or_population_changes[changed_population]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_roster_or_population_changes[float_population]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_malformed_chunk_identity[None]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_malformed_chunk_identity[row1]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_malformed_chunk_identity[row2]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_malformed_chunk_identity[row3]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_malformed_chunk_identity[row4]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_malformed_chunk_identity[row5]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_malformed_chunk_identity[row6]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_malformed_chunk_identity[row7]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_malformed_chunk_identity[row8]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_rejects_malformed_chunk_identity[row9]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_requires_finite_nonempty_chunk_roster[None]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_requires_finite_nonempty_chunk_roster[rows1]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_requires_finite_nonempty_chunk_roster[rows2]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_requires_finite_nonempty_chunk_roster[rows3]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[missing-meta_decisions]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[missing-meta_models]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[missing-meta_origins]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[missing-meta_snapshots]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[missing-public_meta_snapshots]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[extra-meta_decisions]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[extra-meta_models]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[extra-meta_origins]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[extra-meta_snapshots]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[extra-public_meta_snapshots]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[merged-meta_decisions]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[merged-meta_models]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[merged-meta_origins]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[merged-meta_snapshots]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_keeps_each_of_28_origin_chunks[merged-public_meta_snapshots]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_requires_field_wise_public_metadata[grouped-public_wfo_metadata]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_requires_field_wise_public_metadata[grouped-public_result_metadata]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_requires_field_wise_public_metadata[too_many-public_wfo_metadata]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_declaration_requires_field_wise_public_metadata[too_many-public_result_metadata]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_authenticates_producer_custody_source_and_input",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[invalid_declaration]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[wrong_declaration_hash]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[wrong_source_hash]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[wrong_input_hash]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[extra_reference_key]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[failed_receipt]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[changed_source]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[financial_call]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[bool_financial_count]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[failed_custody]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[wrong_receipt_hash]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[wrong_reference_pin]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[missing_reference_pin]",
+    "tests/q12116/test_carry167_field_metadata_declaration.py::test_consumer_rejects_unqualified_or_changed_declaration[missing_declaration]",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_forwards_exact_chunk_and_tracks_complete_manifest",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_duplicate_chunk_id_rejected_before_writer",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_paginates_in_order_and_retains_an_empty_table",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_value_retains_projected_payload_and_key",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_failed_append_does_not_claim_unwritten_chunk",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_writer_facade_preserves_delegate_arguments_and_return_identity",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_export_keeps_all_source_chunks_manifests_and_late_metadata",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_cycle_references_preserve_every_wfo_field_and_fold_index",
+    "tests/q12116/test_carry167_study_provenance.py::test_work_export_paginates_disjoint_collections_and_separate_summaries",
+    "tests/q12116/test_carry167_study_provenance.py::test_work_export_rejects_open_missing_incomplete_or_unavailable[open]",
+    "tests/q12116/test_carry167_study_provenance.py::test_work_export_rejects_open_missing_incomplete_or_unavailable[missing]",
+    "tests/q12116/test_carry167_study_provenance.py::test_work_export_rejects_open_missing_incomplete_or_unavailable[incomplete]",
+    "tests/q12116/test_carry167_study_provenance.py::test_work_export_rejects_open_missing_incomplete_or_unavailable[unavailable]",
+    "tests/q12116/test_carry167_study_provenance.py::test_meta_keyword_calls_delegate_once_then_publish_original_fields",
+    "tests/q12116/test_carry167_study_provenance.py::test_injected_runtime_never_imports_real_runtime_or_serializers",
+    "tests/q12116/test_carry167_study_provenance.py::test_unknown_duplicate_missing_and_out_of_order_folds_never_delegate",
+    "tests/q12116/test_carry167_study_provenance.py::test_delegate_failure_keeps_completed_prefix_error_identity_and_restores_hooks",
+    "tests/q12116/test_carry167_study_provenance.py::test_failure_custody_error_cannot_replace_original_delegate_exception",
+    "tests/q12116/test_carry167_study_provenance.py::test_restore_only_owned_hooks_and_preserve_body_exception",
+    "tests/q12116/test_carry167_study_provenance.py::test_foreign_thread_and_nested_capture_leave_owner_usable",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_meta_census_rejects_missing_or_changed_original_collections",
+    "tests/q12116/test_carry167_study_provenance.py::test_missing_model_or_task_binding_rejects_but_empty_models_remain_explicit",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_reconciles_attempts_artifact_meta_work_and_one_deployment",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[terminal_attempt]",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[artifact_attempt]",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[origin]",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[physical_binding]",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[deployment_count]",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[deployment_binding]",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[policy_params]",
+    "tests/q12116/test_carry167_study_provenance.py::test_default_projection_preserves_typed_mapping_keys_and_pandas_schema",
+    "tests/q12116/test_carry167_study_provenance.py::test_actual_meta_entry_refuses_injected_serializer_without_import",
+    "tests/q12116/test_carry167_study_provenance.py::test_partial_closed_work_is_retained_without_a_success_claim",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_and_physical_census_never_accepts_unmatched_identity[native_identity]",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_and_physical_census_never_accepts_unmatched_identity[public_fold]",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_and_physical_census_never_accepts_unmatched_identity[request_contract]",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_and_physical_census_never_accepts_unmatched_identity[extra_account]"
+  ],
+  "reused_source_passes": 200,
+  "schema": "quantbt.q121167.field_metadata_continuation.v1",
+  "seal": {
+    "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-02/seal.json",
+    "sha256": "fcbe5f37f26b7ac5bf8e53daf3152091d379eab2e8222dfb7d7c0477c6cffa55"
+  },
+  "source_pair": {
+    "current_sha256": "1576214166f354c8d005bb33f6542f9cbaa5f1467c56dbf8a345578475053c01",
+    "historical_sha256": "0a12ace44b3fc2b9aafef09518940034d986e580b528ffd223fd8f12cfd7f414",
+    "path": "tools/q121_runtime/carry167_study_provenance.py",
+    "preimage": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-field-metadata-inputs-01/source-preimages.json",
+      "sha256": "e04987c2125b807445fc41c72ca740d66c06fcfa59ad5ff2336d76a38889f6a5"
+    }
+  },
+  "status": "PASS_SCOPED_PUBLIC_AND_UNAVAILABLE_METADATA_STORAGE_NOT_FULL_CARRY",
+  "valid_source_node_total": 224
+}

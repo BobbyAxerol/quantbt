@@ -1,0 +1,2181 @@
+{
+  "schema": "quantbt.ri.phase1.installed_source_bindings95.v1",
+  "status": "CURRENT_SCOPED_BINDINGS_ORIGINAL_AND_FINAL_OWNER_GATES_OPEN",
+  "candidate": {
+    "sha256": "93754577775d3154041841d4d2594634a174646b5ad159f894e9bb71bb54ebf1",
+    "bytes": 1472639,
+    "candidate_commit": "3e0fec2dd27f8e11101790f3f4c3f7679b8b7e7a",
+    "candidate_tree": "3a72aafe9e0ed950a358bb53393653097ad815bf",
+    "exact_parents": [
+      "1f159c5c220e9596ea458bd32a8f74924354dabe",
+      "a029beb22c7cebf60fee9733f77edbc8b80b992e"
+    ]
+  },
+  "checkpoint": {
+    "ri": {
+      "head": "2111b180cb3b5fd5f890acc0a22b28de105ed0fa",
+      "status": " M upgrade/implement.md\n",
+      "diff_sha256": "4bef969ac819d2d24861fcc79e25de53f0c900cbe76785e8378eda8074ff7503"
+    },
+    "q121": {
+      "head": "45817efba6ff64a4519d95c1b29617b57080420b",
+      "status": " M upgrade/implement.md\n?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md\n",
+      "diff_sha256": "96957dd6d1b5938b020b573b16444b8aadfa15d1b175a5f03a489f1727c1924e"
+    }
+  },
+  "owner_successor": "45817efba6ff64a4519d95c1b29617b57080420b",
+  "modules": {
+    "src/quantbt/backends/financial_stream_adapter.py": {
+      "owner": "1f159c5c220e9596ea458bd32a8f74924354dabe",
+      "sha256": "a0cb0cbce05347db82a35d57512caf9ef3b816350221a02a2a8075059675d5c4",
+      "loaded_in_ri_roster": {}
+    },
+    "src/quantbt/core/financial_action_import.py": {
+      "owner": "1f159c5c220e9596ea458bd32a8f74924354dabe",
+      "sha256": "c33cf929725997395ee5ee03efe1f374f6660b5bc0d7b2aea93f9f112d1af35d",
+      "loaded_in_ri_roster": {}
+    },
+    "src/quantbt/core/financial_action_plan.py": {
+      "owner": "1f159c5c220e9596ea458bd32a8f74924354dabe",
+      "sha256": "1c28f1f8d5cde868a53ca225d5530d13b737a0ecad075695b113f3cd7e53b25f",
+      "loaded_in_ri_roster": {}
+    },
+    "src/quantbt/core/financial_action_receipts.py": {
+      "owner": "1f159c5c220e9596ea458bd32a8f74924354dabe",
+      "sha256": "f39f8ca66c23e1dc9cc70968165c702466444ffb10ab75cac2eb95128121955c",
+      "loaded_in_ri_roster": {}
+    },
+    "src/quantbt/core/financial_fx_knowledge.py": {
+      "owner": "1f159c5c220e9596ea458bd32a8f74924354dabe",
+      "sha256": "45f18d628b1f07c7523cc2f8cb88cc23b268f2aa1a985a1d66c7eb37e2ebe3e4",
+      "loaded_in_ri_roster": {}
+    },
+    "src/quantbt/core/financial_replay.py": {
+      "owner": "1f159c5c220e9596ea458bd32a8f74924354dabe",
+      "sha256": "af0accb5a78409d149b45580a07ce274818e7d53490f5fbfb5355487c4bbf0e1",
+      "loaded_in_ri_roster": {}
+    },
+    "src/quantbt/core/order_risk_observations.py": {
+      "owner": "1f159c5c220e9596ea458bd32a8f74924354dabe",
+      "sha256": "fbab4a558e60d50301058fca230407295373f1d080937e7a25d4185a66496a38",
+      "loaded_in_ri_roster": {}
+    },
+    "src/quantbt/diagnostics/apf/inference.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/apf/inference.py",
+          "sha256": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/apf/inference.py",
+          "sha256": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/apf/inference.py",
+          "sha256": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/apf/regime_cohort.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "2b6e6e5d9d88cda65883eef22ca22b9be1cf89413021efcbdc12278293d47ce4",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/apf/regime_cohort.py",
+          "sha256": "2b6e6e5d9d88cda65883eef22ca22b9be1cf89413021efcbdc12278293d47ce4"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/apf/regime_cohort.py",
+          "sha256": "2b6e6e5d9d88cda65883eef22ca22b9be1cf89413021efcbdc12278293d47ce4"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/apf/regime_cohort.py",
+          "sha256": "2b6e6e5d9d88cda65883eef22ca22b9be1cf89413021efcbdc12278293d47ce4"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/apf/research_dossier.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "7c81de436215d7277d630b60b9edd3b65b764ca91ed263c18d7a6ac03031f966",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/apf/research_dossier.py",
+          "sha256": "7c81de436215d7277d630b60b9edd3b65b764ca91ed263c18d7a6ac03031f966"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/apf/research_dossier.py",
+          "sha256": "7c81de436215d7277d630b60b9edd3b65b764ca91ed263c18d7a6ac03031f966"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/apf/research_dossier.py",
+          "sha256": "7c81de436215d7277d630b60b9edd3b65b764ca91ed263c18d7a6ac03031f966"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/apf/service.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/apf/service.py",
+          "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/apf/service.py",
+          "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/apf/service.py",
+          "sha256": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/assessment.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "baf69233e669100d3731642b41e9c6426ede9b34c095570e33898898049b14e0",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/assessment.py",
+          "sha256": "baf69233e669100d3731642b41e9c6426ede9b34c095570e33898898049b14e0"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/assessment.py",
+          "sha256": "baf69233e669100d3731642b41e9c6426ede9b34c095570e33898898049b14e0"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/assessment.py",
+          "sha256": "baf69233e669100d3731642b41e9c6426ede9b34c095570e33898898049b14e0"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/calibration/worksheet.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "6e5510f99ba0aa21458c412f1d78e4f9a05aa091da6e7c1c27f1f0f61885030d",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/calibration/worksheet.py",
+          "sha256": "6e5510f99ba0aa21458c412f1d78e4f9a05aa091da6e7c1c27f1f0f61885030d"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/calibration/worksheet.py",
+          "sha256": "6e5510f99ba0aa21458c412f1d78e4f9a05aa091da6e7c1c27f1f0f61885030d"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/calibration/worksheet.py",
+          "sha256": "6e5510f99ba0aa21458c412f1d78e4f9a05aa091da6e7c1c27f1f0f61885030d"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/decisions/confirmation_results.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "84bf233e63d963fcfd4f30fe4f300905323cd8cf757f54a014ed9701154fc66f",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/decisions/confirmation_results.py",
+          "sha256": "84bf233e63d963fcfd4f30fe4f300905323cd8cf757f54a014ed9701154fc66f"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/decisions/confirmation_results.py",
+          "sha256": "84bf233e63d963fcfd4f30fe4f300905323cd8cf757f54a014ed9701154fc66f"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/decisions/confirmation_results.py",
+          "sha256": "84bf233e63d963fcfd4f30fe4f300905323cd8cf757f54a014ed9701154fc66f"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/decisions/forward_comparison.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "d3cb21a45140d232890837ea765a417826f15117109257e312b12bd2f6868694",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/decisions/forward_comparison.py",
+          "sha256": "d3cb21a45140d232890837ea765a417826f15117109257e312b12bd2f6868694"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/decisions/forward_comparison.py",
+          "sha256": "d3cb21a45140d232890837ea765a417826f15117109257e312b12bd2f6868694"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/decisions/forward_comparison.py",
+          "sha256": "d3cb21a45140d232890837ea765a417826f15117109257e312b12bd2f6868694"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/decisions/report.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/decisions/report.py",
+          "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/decisions/report.py",
+          "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/decisions/report.py",
+          "sha256": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/decisions/response_study.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "5ae807be2a0f547e2b5155b2ed9888cd7d0a92bf66d93df668918fe8a6554137",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/decisions/response_study.py",
+          "sha256": "5ae807be2a0f547e2b5155b2ed9888cd7d0a92bf66d93df668918fe8a6554137"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/decisions/response_study.py",
+          "sha256": "5ae807be2a0f547e2b5155b2ed9888cd7d0a92bf66d93df668918fe8a6554137"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/decisions/response_study.py",
+          "sha256": "5ae807be2a0f547e2b5155b2ed9888cd7d0a92bf66d93df668918fe8a6554137"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/geometry/regime.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "1b1debe52b38bb236ab5d3500a26aa17d209060f09fe6302f9d19de201c4bbab",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/geometry/regime.py",
+          "sha256": "1b1debe52b38bb236ab5d3500a26aa17d209060f09fe6302f9d19de201c4bbab"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/geometry/regime.py",
+          "sha256": "1b1debe52b38bb236ab5d3500a26aa17d209060f09fe6302f9d19de201c4bbab"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/geometry/regime.py",
+          "sha256": "1b1debe52b38bb236ab5d3500a26aa17d209060f09fe6302f9d19de201c4bbab"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/quick_analysis.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "55dcbd41c23ca9bbc217c142b7acc89fa42a03fcb69a976d69d8a203d2c692ce",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/quick_analysis.py",
+          "sha256": "55dcbd41c23ca9bbc217c142b7acc89fa42a03fcb69a976d69d8a203d2c692ce"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/quick_analysis.py",
+          "sha256": "55dcbd41c23ca9bbc217c142b7acc89fa42a03fcb69a976d69d8a203d2c692ce"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/quick_analysis.py",
+          "sha256": "55dcbd41c23ca9bbc217c142b7acc89fa42a03fcb69a976d69d8a203d2c692ce"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/quick_dossier.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "061eb1608d489d3d8f4fb363553911b4f77d78de8f70a396d5abe2c90bea09b0",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/quick_dossier.py",
+          "sha256": "061eb1608d489d3d8f4fb363553911b4f77d78de8f70a396d5abe2c90bea09b0"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/quick_dossier.py",
+          "sha256": "061eb1608d489d3d8f4fb363553911b4f77d78de8f70a396d5abe2c90bea09b0"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/quick_dossier.py",
+          "sha256": "061eb1608d489d3d8f4fb363553911b4f77d78de8f70a396d5abe2c90bea09b0"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/quick_efficiency.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "40eafea54ca63588935032b23f9faf5f2fe0766ad83fbc9ac1a992741e93edd7",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/quick_efficiency.py",
+          "sha256": "40eafea54ca63588935032b23f9faf5f2fe0766ad83fbc9ac1a992741e93edd7"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/quick_efficiency.py",
+          "sha256": "40eafea54ca63588935032b23f9faf5f2fe0766ad83fbc9ac1a992741e93edd7"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/quick_efficiency.py",
+          "sha256": "40eafea54ca63588935032b23f9faf5f2fe0766ad83fbc9ac1a992741e93edd7"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/regime_feature_bins.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "365ed99394ceef572ecdb1c8e192b785d513923cbc123daa9d46f78be1ca8e10",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/regime_feature_bins.py",
+          "sha256": "365ed99394ceef572ecdb1c8e192b785d513923cbc123daa9d46f78be1ca8e10"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/regime_feature_bins.py",
+          "sha256": "365ed99394ceef572ecdb1c8e192b785d513923cbc123daa9d46f78be1ca8e10"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/regime_feature_bins.py",
+          "sha256": "365ed99394ceef572ecdb1c8e192b785d513923cbc123daa9d46f78be1ca8e10"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/regime_trial_evidence.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "a1bf83c3e6de18eb359dfe294100afa62ff4610647b177a3cbb20da5cfe0dc8e",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/regime_trial_evidence.py",
+          "sha256": "a1bf83c3e6de18eb359dfe294100afa62ff4610647b177a3cbb20da5cfe0dc8e"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/regime_trial_evidence.py",
+          "sha256": "a1bf83c3e6de18eb359dfe294100afa62ff4610647b177a3cbb20da5cfe0dc8e"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/regime_trial_evidence.py",
+          "sha256": "a1bf83c3e6de18eb359dfe294100afa62ff4610647b177a3cbb20da5cfe0dc8e"
+        }
+      }
+    },
+    "src/quantbt/diagnostics/regime_vintages.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "eea6eb9f56c7ab0d396e3ef75dcd58d406a0d91ac8e848f4f434878511b04f69",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/diagnostics/regime_vintages.py",
+          "sha256": "eea6eb9f56c7ab0d396e3ef75dcd58d406a0d91ac8e848f4f434878511b04f69"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/diagnostics/regime_vintages.py",
+          "sha256": "eea6eb9f56c7ab0d396e3ef75dcd58d406a0d91ac8e848f4f434878511b04f69"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/diagnostics/regime_vintages.py",
+          "sha256": "eea6eb9f56c7ab0d396e3ef75dcd58d406a0d91ac8e848f4f434878511b04f69"
+        }
+      }
+    },
+    "src/quantbt/endpoint.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/endpoint.py",
+          "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/endpoint.py",
+          "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/endpoint.py",
+          "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe"
+        }
+      }
+    },
+    "src/quantbt/mode5/geometry/schema.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "0888f105144a73f598b0be4aae7a2c0cf47e9a285bab48df8ee2c7178fd3a907",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/mode5/geometry/schema.py",
+          "sha256": "0888f105144a73f598b0be4aae7a2c0cf47e9a285bab48df8ee2c7178fd3a907"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/mode5/geometry/schema.py",
+          "sha256": "0888f105144a73f598b0be4aae7a2c0cf47e9a285bab48df8ee2c7178fd3a907"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/mode5/geometry/schema.py",
+          "sha256": "0888f105144a73f598b0be4aae7a2c0cf47e9a285bab48df8ee2c7178fd3a907"
+        }
+      }
+    },
+    "src/quantbt/mode5/selection/selectors.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "d76471c2ec227c6faaa24149b4b4db2ec31a126fbbd68c500d93ae6eb85662d4",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/mode5/selection/selectors.py",
+          "sha256": "d76471c2ec227c6faaa24149b4b4db2ec31a126fbbd68c500d93ae6eb85662d4"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/mode5/selection/selectors.py",
+          "sha256": "d76471c2ec227c6faaa24149b4b4db2ec31a126fbbd68c500d93ae6eb85662d4"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/mode5/selection/selectors.py",
+          "sha256": "d76471c2ec227c6faaa24149b4b4db2ec31a126fbbd68c500d93ae6eb85662d4"
+        }
+      }
+    },
+    "src/quantbt/preparation/intrabar_profile.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "26206729b591fa336787919cf5e12a240278672d9ad7d2b827b4f2f853154675",
+      "loaded_in_ri_roster": {}
+    },
+    "src/quantbt/walkforward.py": {
+      "owner": "a029beb22c7cebf60fee9733f77edbc8b80b992e",
+      "sha256": "d3122779d5040ab4271ac748f9c14f4dd417f0d593b93fedba18baf072c3711e",
+      "loaded_in_ri_roster": {
+        "source": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/integrated/src/quantbt/walkforward.py",
+          "sha256": "d3122779d5040ab4271ac748f9c14f4dd417f0d593b93fedba18baf072c3711e"
+        },
+        "wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-wheel/quantbt/walkforward.py",
+          "sha256": "d3122779d5040ab4271ac748f9c14f4dd417f0d593b93fedba18baf072c3711e"
+        },
+        "sdist-wheel": {
+          "origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/scratch/site-sdist-wheel/quantbt/walkforward.py",
+          "sha256": "d3122779d5040ab4271ac748f9c14f4dd417f0d593b93fedba18baf072c3711e"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "src/quantbt/backends/financial_stream_adapter.py:NativeFinancialStreamSessionV2.__init__": {
+      "line": 41,
+      "last_line": 88
+    },
+    "src/quantbt/core/financial_action_import.py:_native_imported_owner_boundary": {
+      "line": 123,
+      "last_line": 146
+    },
+    "src/quantbt/core/financial_action_plan.py:FinancialActionPlanV6.validate_request": {
+      "line": 103,
+      "last_line": 171
+    },
+    "src/quantbt/core/financial_action_receipts.py:collect_action_receipts": {
+      "line": 238,
+      "last_line": 312
+    },
+    "src/quantbt/core/financial_fx_knowledge.py:FinancialFxKnowledgeV1.validate_successor_opening": {
+      "line": 111,
+      "last_line": 138
+    },
+    "src/quantbt/core/financial_replay.py:native_financial_module": {
+      "line": 118,
+      "last_line": 316
+    },
+    "src/quantbt/core/financial_replay.py:run_financial_replay": {
+      "line": 319,
+      "last_line": 336
+    },
+    "src/quantbt/core/order_risk_observations.py:validate_recorded_order_risk_continuity": {
+      "line": 106,
+      "last_line": 120
+    },
+    "src/quantbt/diagnostics/apf/inference.py:contrast_intervals": {
+      "line": 38,
+      "last_line": 78
+    },
+    "src/quantbt/diagnostics/apf/inference.py:paired_indices": {
+      "line": 10,
+      "last_line": 25
+    },
+    "src/quantbt/diagnostics/apf/regime_cohort.py:describe_regime_cohort": {
+      "line": 68,
+      "last_line": 102
+    },
+    "src/quantbt/diagnostics/apf/research_dossier.py:ResearchDossier.export": {
+      "line": 192,
+      "last_line": 198
+    },
+    "src/quantbt/diagnostics/apf/research_dossier.py:ResearchDossier.plot_exposure": {
+      "line": 139,
+      "last_line": 148
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick": {
+      "line": 127,
+      "last_line": 135
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism": {
+      "line": 146,
+      "last_line": 191
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_joint_replays": {
+      "line": 207,
+      "last_line": 223
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes": {
+      "line": 225,
+      "last_line": 232
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.plan_regime_allocation": {
+      "line": 234,
+      "last_line": 239
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.qualify_regime_axes": {
+      "line": 137,
+      "last_line": 144
+    },
+    "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.research_dossier": {
+      "line": 241,
+      "last_line": 246
+    },
+    "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.analyze": {
+      "line": 59,
+      "last_line": 188
+    },
+    "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.qualify_regime_panel": {
+      "line": 190,
+      "last_line": 197
+    },
+    "src/quantbt/diagnostics/calibration/worksheet.py:CalibrationRecipe.continuous": {
+      "line": 45,
+      "last_line": 85
+    },
+    "src/quantbt/diagnostics/calibration/worksheet.py:CalibrationWorksheet": {
+      "line": 156,
+      "last_line": 314
+    },
+    "src/quantbt/diagnostics/decisions/confirmation_results.py:analyze_pair": {
+      "line": 205,
+      "last_line": 253
+    },
+    "src/quantbt/diagnostics/decisions/forward_comparison.py:compare_forward_origins": {
+      "line": 167,
+      "last_line": 208
+    },
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.authorize": {
+      "line": 326,
+      "last_line": 333
+    },
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.compare_forward_origins": {
+      "line": 129,
+      "last_line": 137
+    },
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.from_result": {
+      "line": 162,
+      "last_line": 165
+    },
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.qualify_forward_origin": {
+      "line": 118,
+      "last_line": 126
+    },
+    "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.review_migration": {
+      "line": 111,
+      "last_line": 115
+    },
+    "src/quantbt/diagnostics/decisions/response_study.py:_features": {
+      "line": 126,
+      "last_line": 140
+    },
+    "src/quantbt/diagnostics/decisions/response_study.py:compare_regime_representations": {
+      "line": 305,
+      "last_line": 361
+    },
+    "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry": {
+      "line": 57,
+      "last_line": 72
+    },
+    "src/quantbt/diagnostics/quick_analysis.py:_episodes": {
+      "line": 97,
+      "last_line": 143
+    },
+    "src/quantbt/diagnostics/quick_dossier.py:QuickDossier.export": {
+      "line": 228,
+      "last_line": 249
+    },
+    "src/quantbt/diagnostics/quick_dossier.py:QuickDossier.plot": {
+      "line": 159,
+      "last_line": 165
+    },
+    "src/quantbt/diagnostics/quick_efficiency.py:build_quick_efficiency_tape": {
+      "line": 88,
+      "last_line": 167
+    },
+    "src/quantbt/diagnostics/regime_feature_bins.py:RegimeFeatureBinsV1.describe": {
+      "line": 34,
+      "last_line": 92
+    },
+    "src/quantbt/diagnostics/regime_trial_evidence.py:freeze_regime_trial_ledger": {
+      "line": 19,
+      "last_line": 35
+    },
+    "src/quantbt/diagnostics/regime_vintages.py:review_regime_namespaces": {
+      "line": 123,
+      "last_line": 175
+    },
+    "src/quantbt/endpoint.py:EndpointConfig.canonical_one_way_fee_rate": {
+      "line": 418,
+      "last_line": 419
+    },
+    "src/quantbt/endpoint.py:QuantBTEndpoint.walk_forward": {
+      "line": 2173,
+      "last_line": 2493
+    },
+    "src/quantbt/mode5/geometry/schema.py:EffectiveGeometry.resolve": {
+      "line": 90,
+      "last_line": 123
+    },
+    "src/quantbt/mode5/selection/selectors.py:select": {
+      "line": 11,
+      "last_line": 60
+    },
+    "src/quantbt/preparation/intrabar_profile.py:bind_intrabar_profile_v2": {
+      "line": 43,
+      "last_line": 67
+    },
+    "src/quantbt/walkforward.py:WalkForwardConfig": {
+      "line": 373,
+      "last_line": 870
+    }
+  },
+  "guide_operations": {
+    "qualify_context": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 3,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.qualify_regime_axes"
+      ]
+    },
+    "build_regime_tape": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 3,
+      "sources": [
+        "src/quantbt/diagnostics/quick_efficiency.py:build_quick_efficiency_tape"
+      ]
+    },
+    "regime_summary": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 3,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.qualify_regime_axes"
+      ]
+    },
+    "attribute_by_regime": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 4,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick"
+      ]
+    },
+    "explain_alpha_by_regime": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 5,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+      ]
+    },
+    "state_response_curve": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 6,
+      "sources": [
+        "src/quantbt/diagnostics/regime_feature_bins.py:RegimeFeatureBinsV1.describe"
+      ]
+    },
+    "transition_study": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 5,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+      ]
+    },
+    "parameter_regime_panel": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 6,
+      "sources": [
+        "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.qualify_regime_panel"
+      ]
+    },
+    "diagnose_landscape": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 6,
+      "sources": [
+        "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry"
+      ]
+    },
+    "forward_transfer": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 6,
+      "sources": [
+        "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.compare_forward_origins"
+      ]
+    },
+    "advise_calibration": {
+      "disposition_on_69": "ADVISORY_ONLY",
+      "followup_phase": 6,
+      "sources": [
+        "src/quantbt/diagnostics/calibration/worksheet.py:CalibrationWorksheet"
+      ]
+    },
+    "make_environment_channel": {
+      "disposition_on_69": "EXISTING_CHANNEL_REVIEW",
+      "followup_phase": 6,
+      "sources": [
+        "src/quantbt/diagnostics/calibration/worksheet.py:CalibrationRecipe.continuous",
+        "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.qualify_regime_panel"
+      ]
+    },
+    "plan_regime_wfo": {
+      "disposition_on_69": "ACTUAL_MIGRATION_ROUTE_OPEN",
+      "followup_phase": 6,
+      "sources": [
+        "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.review_migration",
+        "src/quantbt/endpoint.py:QuantBTEndpoint.walk_forward"
+      ]
+    },
+    "apf.compare": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 7,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes"
+      ]
+    },
+    "apf.assess_contribution": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 7,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes"
+      ]
+    },
+    "plan_allocation": {
+      "disposition_on_69": "PLAN_ONLY",
+      "followup_phase": 7,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.plan_regime_allocation"
+      ]
+    },
+    "evaluate_allocation": {
+      "disposition_on_69": "PHYSICAL_PROFILE_GATED",
+      "followup_phase": 7,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_joint_replays"
+      ]
+    },
+    "exposure_adjusted_edge": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 5,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+      ]
+    },
+    "regime_mix_stress": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 4,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick"
+      ]
+    },
+    "adaptive_opportunity_gap": {
+      "disposition_on_69": "HINDSIGHT_ONLY",
+      "followup_phase": 6,
+      "sources": [
+        "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry"
+      ]
+    },
+    "parameter_transfer_audit": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 6,
+      "sources": [
+        "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry"
+      ]
+    },
+    "recovery_profile": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 5,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+      ]
+    },
+    "opportunity_funnel": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 5,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+      ]
+    },
+    "inventory_risk_surface": {
+      "disposition_on_69": "ORIGINAL_GRID_OWNER_OPEN",
+      "followup_phase": 5,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism",
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes"
+      ]
+    },
+    "transition_cost_audit": {
+      "disposition_on_69": "ORIGINAL_COMPARATOR_OPEN",
+      "followup_phase": 5,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism",
+        "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.review_migration"
+      ]
+    },
+    "policy_ablation": {
+      "disposition_on_69": "MATCHED_ACTUAL_ARMS_REQUIRED",
+      "followup_phase": 8,
+      "sources": [
+        "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.compare_forward_origins",
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_joint_replays"
+      ]
+    },
+    "regime_risk_decomposition": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 7,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes"
+      ]
+    },
+    "research_decision_report": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 10,
+      "sources": [
+        "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.research_dossier",
+        "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.from_result"
+      ]
+    },
+    "verify_research_integrity": {
+      "disposition_on_69": "COMPONENT_GATE",
+      "followup_phase": 12,
+      "sources": [
+        "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.analyze",
+        "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.authorize"
+      ]
+    },
+    "render_report": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 10,
+      "sources": [
+        "src/quantbt/diagnostics/quick_dossier.py:QuickDossier.plot",
+        "src/quantbt/diagnostics/apf/research_dossier.py:ResearchDossier.plot_exposure"
+      ]
+    },
+    "export": {
+      "disposition_on_69": "BOUNDED",
+      "followup_phase": 10,
+      "sources": [
+        "src/quantbt/diagnostics/quick_dossier.py:QuickDossier.export",
+        "src/quantbt/diagnostics/apf/research_dossier.py:ResearchDossier.export"
+      ]
+    }
+  },
+  "v11_requirements": {
+    "V11-01": {
+      "expected": "Map every V1.1 operation/decision to reused RI/Q121 source API; no duplicate optimizer or score",
+      "operation_bindings": [
+        {
+          "operation": "verify_research_integrity",
+          "symbols": [
+            "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.analyze",
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.authorize"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 1
+    },
+    "V11-02": {
+      "expected": "Freeze pilot registry and roles/coverage/bench budgets before confirm; missing profile separate",
+      "operation_bindings": [
+        {
+          "operation": "research_decision_report",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.research_dossier",
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.from_result"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 1
+    },
+    "V11-03": {
+      "expected": "Candidate same as feasible passive/exposure reference: relative mean0, profitable market not signal proof; reference missing status",
+      "operation_bindings": [
+        {
+          "operation": "exposure_adjusted_edge",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-04": {
+      "expected": "Mid-bar open/close: start-flat but realized exposure; exact actual exposure-time on known tape",
+      "operation_bindings": [
+        {
+          "operation": "explain_alpha_by_regime",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-05": {
+      "expected": "Debt/claim with flat positions, pending hedge not actual risk; currency/time units guarded",
+      "operation_bindings": [
+        {
+          "operation": "explain_alpha_by_regime",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+          ]
+        },
+        {
+          "operation": "apf.compare",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-06": {
+      "expected": "Coarse marks or mixed-state return cannot prorate PnL by activity fraction; unallocated residual",
+      "operation_bindings": [
+        {
+          "operation": "attribute_by_regime",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-07": {
+      "expected": "Net regime positive share B=2/3 vs positive campaign B=1/6; keep cohorts distinct",
+      "operation_bindings": [
+        {
+          "operation": "attribute_by_regime",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick"
+          ]
+        },
+        {
+          "operation": "explain_alpha_by_regime",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-08": {
+      "expected": "Loss-only/empty/unfinished cohorts and zero denominators, no fabricated concentration or closed outcome",
+      "operation_bindings": [
+        {
+          "operation": "attribute_by_regime",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-09": {
+      "expected": "Regime mix weights produce registered means and total variance; invalid mass/overlap reject",
+      "operation_bindings": [
+        {
+          "operation": "regime_mix_stress",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-10": {
+      "expected": "Mix unknown/unseen state support and conditional uncertainty; no dropped bad state or renormalize silently",
+      "operation_bindings": [
+        {
+          "operation": "regime_mix_stress",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-11": {
+      "expected": "Mix/persistence/order distinct; same mean but reordered path DD differs; no path metric from moments",
+      "operation_bindings": [
+        {
+          "operation": "regime_mix_stress",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick"
+          ]
+        },
+        {
+          "operation": "attribute_by_regime",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_quick"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-12": {
+      "expected": "Recovery target net of costs vs price recovery; stopped campaign competing failure, not recovered later",
+      "operation_bindings": [
+        {
+          "operation": "recovery_profile",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-13": {
+      "expected": "Censored recovery bounds vs completed cohort; no survivor-only denominator/time-to-recovery",
+      "operation_bindings": [
+        {
+          "operation": "recovery_profile",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-14": {
+      "expected": "Multiple child orders per opportunity, unique funnel counts, separate quantity fulfillment; expired/unfilled retained",
+      "operation_bindings": [
+        {
+          "operation": "opportunity_funnel",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-15": {
+      "expected": "Missing opportunity tape no inferred opportunities from fills, typed remediation",
+      "operation_bindings": [
+        {
+          "operation": "opportunity_funnel",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-16": {
+      "expected": "Grid inventory actual layers vs netted positions, native margin thresholds, stale extrema and support",
+      "operation_bindings": [
+        {
+          "operation": "inventory_risk_surface",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism",
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 1
+    },
+    "V11-17": {
+      "expected": "Transition delay + actual costs vs modeled shortfall; pre-confirmation cannot be decision",
+      "operation_bindings": [
+        {
+          "operation": "transition_cost_audit",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism",
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.review_migration"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 1
+    },
+    "V11-18": {
+      "expected": "Policy ablation changes one declared component, same controls; reactive rerun not stale intents; no dual cost",
+      "operation_bindings": [
+        {
+          "operation": "policy_ablation",
+          "symbols": [
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.compare_forward_origins",
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_joint_replays"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 1
+    },
+    "V11-19": {
+      "expected": "Common bank static mean6% oracle7% gap1pp; dominance gap0; nonnegative algebra only",
+      "operation_bindings": [
+        {
+          "operation": "adaptive_opportunity_gap",
+          "symbols": [
+            "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-20": {
+      "expected": "Missing/invalid cells or common admissible set empty; no candidate-specific state omission",
+      "operation_bindings": [
+        {
+          "operation": "parameter_regime_panel",
+          "symbols": [
+            "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.qualify_regime_panel"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-21": {
+      "expected": "Sharpe/PF utility gap not PnL or bps; materiality/cost consistent and no auto selection",
+      "operation_bindings": [
+        {
+          "operation": "adaptive_opportunity_gap",
+          "symbols": [
+            "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry"
+          ]
+        },
+        {
+          "operation": "forward_transfer",
+          "symbols": [
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.compare_forward_origins"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-22": {
+      "expected": "Transfer across TF with incompatible bar lookback; typed transform/new identity or incompatible status",
+      "operation_bindings": [
+        {
+          "operation": "parameter_transfer_audit",
+          "symbols": [
+            "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-23": {
+      "expected": "Entry/exit probe and pair interaction computed on feasible common schema; boundary invalid guard",
+      "operation_bindings": [
+        {
+          "operation": "diagnose_landscape",
+          "symbols": [
+            "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-24": {
+      "expected": "Conditional quality common activation/initial state vs full policy same origin/end; no horizon mixing",
+      "operation_bindings": [
+        {
+          "operation": "forward_transfer",
+          "symbols": [
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.compare_forward_origins"
+          ]
+        },
+        {
+          "operation": "policy_ablation",
+          "symbols": [
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.compare_forward_origins",
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_joint_replays"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 1
+    },
+    "V11-25": {
+      "expected": "All candidate rows per origin grouped; overlapping/unmatured groups purged and embargoed",
+      "operation_bindings": [
+        {
+          "operation": "forward_transfer",
+          "symbols": [
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.compare_forward_origins"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-26": {
+      "expected": "Delayed or failed activation included in full horizon with incumbent/wait policy and real costs",
+      "operation_bindings": [
+        {
+          "operation": "plan_regime_wfo",
+          "symbols": [
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.review_migration",
+            "src/quantbt/endpoint.py:QuantBTEndpoint.walk_forward"
+          ]
+        },
+        {
+          "operation": "transition_cost_audit",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism",
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.review_migration"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 2
+    },
+    "V11-27": {
+      "expected": "Main state effect without rank reversal; predictive classifier can have zero adaptive value",
+      "operation_bindings": [
+        {
+          "operation": "diagnose_landscape",
+          "symbols": [
+            "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry"
+          ]
+        },
+        {
+          "operation": "state_response_curve",
+          "symbols": [
+            "src/quantbt/diagnostics/regime_feature_bins.py:RegimeFeatureBinsV1.describe"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-28": {
+      "expected": "Rank reversal in hindsight but origin context uninformative; no validated predictive edge; seeded aggregate control",
+      "operation_bindings": [
+        {
+          "operation": "diagnose_landscape",
+          "symbols": [
+            "src/quantbt/diagnostics/geometry/regime.py:describe_regime_geometry"
+          ]
+        },
+        {
+          "operation": "state_response_curve",
+          "symbols": [
+            "src/quantbt/diagnostics/regime_feature_bins.py:RegimeFeatureBinsV1.describe"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-29": {
+      "expected": "Known relative advantage can lose after switching costs; positive causal control separate, no double costs",
+      "operation_bindings": [
+        {
+          "operation": "forward_transfer",
+          "symbols": [
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.compare_forward_origins"
+          ]
+        },
+        {
+          "operation": "transition_cost_audit",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.analyze_regime_mechanism",
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.review_migration"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 1
+    },
+    "V11-30": {
+      "expected": "Origin context predicts relative outcome without future regime label; response-first workflow; no forced model",
+      "operation_bindings": [
+        {
+          "operation": "state_response_curve",
+          "symbols": [
+            "src/quantbt/diagnostics/regime_feature_bins.py:RegimeFeatureBinsV1.describe"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-31": {
+      "expected": "Existing Mode4/5 objective/roles/defaults when RI disabled; exact optional bridge, no hidden optimization",
+      "operation_bindings": [
+        {
+          "operation": "plan_regime_wfo",
+          "symbols": [
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.review_migration",
+            "src/quantbt/endpoint.py:QuantBTEndpoint.walk_forward"
+          ]
+        },
+        {
+          "operation": "make_environment_channel",
+          "symbols": [
+            "src/quantbt/diagnostics/calibration/worksheet.py:CalibrationRecipe.continuous",
+            "src/quantbt/diagnostics/assessment.py:AlphaDiagnostics.qualify_regime_panel"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 2
+    },
+    "V11-32": {
+      "expected": "Common cohort covariance = within + between, population conventions; soft weights and unknown mass",
+      "operation_bindings": [
+        {
+          "operation": "regime_risk_decomposition",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-33": {
+      "expected": "Fixed weights signed variance/vol contributions reconcile across components; zero total vol guarded",
+      "operation_bindings": [
+        {
+          "operation": "regime_risk_decomposition",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-34": {
+      "expected": "Within-state vs global baseline tail vs own-tail delta have separate thresholds/cohorts/counts",
+      "operation_bindings": [
+        {
+          "operation": "apf.compare",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-35": {
+      "expected": "Pairwise missing/non-PSD or separately shrunk inputs not exact decomposition; shared replay not implied",
+      "operation_bindings": [
+        {
+          "operation": "apf.compare",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_regimes"
+          ]
+        },
+        {
+          "operation": "evaluate_allocation",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.compare_joint_replays"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 0
+    },
+    "V11-36": {
+      "expected": "Quick/research/full audit same qualified fields, no implicit trial/replay; typed partial statuses",
+      "operation_bindings": [
+        {
+          "operation": "research_decision_report",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.research_dossier",
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.from_result"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 1
+    },
+    "V11-37": {
+      "expected": "Multi-label hypothesis/decision with support/roles/competing explanations; invalid data abstain; no score or capital mutation",
+      "operation_bindings": [
+        {
+          "operation": "research_decision_report",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.research_dossier",
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.from_result"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 1
+    },
+    "V11-38": {
+      "expected": "Failure explorer exact event/ledger refs and availability, stale/missing status; descriptive largest loss not confirmation",
+      "operation_bindings": [
+        {
+          "operation": "research_decision_report",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.research_dossier",
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.from_result"
+          ]
+        },
+        {
+          "operation": "render_report",
+          "symbols": [
+            "src/quantbt/diagnostics/quick_dossier.py:QuickDossier.plot",
+            "src/quantbt/diagnostics/apf/research_dossier.py:ResearchDossier.plot_exposure"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 2
+    },
+    "V11-39": {
+      "expected": "New tables/charts/decision refs reproduce from folder and frames; headless no plot-side fitting or distorted extrema",
+      "operation_bindings": [
+        {
+          "operation": "render_report",
+          "symbols": [
+            "src/quantbt/diagnostics/quick_dossier.py:QuickDossier.plot",
+            "src/quantbt/diagnostics/apf/research_dossier.py:ResearchDossier.plot_exposure"
+          ]
+        },
+        {
+          "operation": "export",
+          "symbols": [
+            "src/quantbt/diagnostics/quick_dossier.py:QuickDossier.export",
+            "src/quantbt/diagnostics/apf/research_dossier.py:ResearchDossier.export"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 2
+    },
+    "V11-40": {
+      "expected": "Scientific usability pilot per representative family: next controlled hypothesis or justified abstention; negative empirical result allowed, missing data not conformance pass",
+      "operation_bindings": [
+        {
+          "operation": "research_decision_report",
+          "symbols": [
+            "src/quantbt/diagnostics/apf/service.py:QuantBTDiagnostics.research_dossier",
+            "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.from_result"
+          ]
+        }
+      ],
+      "additional_links_vs_69_projection": 1
+    }
+  },
+  "archived_findings": {
+    "A01": {
+      "owner": "Q121 execution / RI-02",
+      "source": "src/quantbt/endpoint.py:EndpointConfig.canonical_one_way_fee_rate",
+      "public_route": "QuantBTEndpoint.backtest and prepared pct-equity WFO",
+      "original_gap": "Original 2,000 notional, 4 bps fill and alias/account comparison remain phase 2.",
+      "inherited_fixtures": {},
+      "current_regression_controls": [],
+      "neighboring_fixture": {
+        "line": 184,
+        "original_scope_gap": "Portfolio fixture covers fees on a 100 notional unit at 5 bps. The original 2,000 notional 4 bps fill and prepared WFO evidence remain due.",
+        "owner": "Q121 execution / RI-02",
+        "parent": "118ac95c462017f92b73da480c1d8d658510b542",
+        "path": "tests/test_phase11_portfolio_institutional_scenarios.py",
+        "sha256": "57f103bb9c745dc2c35ab9a6b0893a9f74f6121a81db706783ca26e64354262f",
+        "status": "SOURCE_LOCATED_EXECUTION_NOT_ADMITTED",
+        "test": "test_phase41_portfolio_fee_rate_is_canonical_one_way_and_legacy_fee_is_compat_bridge",
+        "current_owner_commit": "a029beb22c7cebf60fee9733f77edbc8b80b992e"
+      }
+    },
+    "A02": {
+      "owner": "QMS / RI-07/08",
+      "source": "src/quantbt/diagnostics/decisions/report.py:ResearchDecisionReport.qualify_forward_origin",
+      "public_route": "ResearchDecisionReport.qualify_forward_origin on a sealed Mode 4 task",
+      "original_gap": "Actual pending, wait-flat and compatible reactive activation are phase 5.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_late_publication_and_future_mutation_cannot_change_earlier_result",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_late_publication_and_future_mutation_cannot_change_earlier_result",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_late_publication_and_future_mutation_cannot_change_earlier_result",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_regime_forward_comparison.py",
+          "node": "test_late_publication_and_future_mutation_cannot_change_earlier_result",
+          "sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "line": 50,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Previously registered scoped control reproduced on /81.",
+          "current_fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "current_line": 50,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A03": {
+      "owner": "Mode 5 / Q121 scoring",
+      "source": "src/quantbt/mode5/selection/selectors.py:select",
+      "public_route": "Mode 5 public run and its retained decision report",
+      "original_gap": "Original nonconvergence and certified fallback economics require the original producer tuple.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "line": 105,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Previously registered scoped control reproduced on /81.",
+          "current_fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "current_line": 105,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A04": {
+      "owner": "Q121 physical action and receipt owners",
+      "source": "src/quantbt/core/financial_action_receipts.py:collect_action_receipts",
+      "public_route": "QuantBT FinancialActionPlanV6 with the native financial replay result",
+      "original_gap": "The old lab's missing corrective-exit trace and broader control/venue tuples remain open.",
+      "inherited_fixtures": {},
+      "current_regression_controls": [],
+      "neighboring_fixture": {
+        "historical_fixture_execution": {
+          "executed_on_latest_tuple": false,
+          "original_reproduced": false,
+          "owner_commit": "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+          "roles": {
+            "sdist-wheel": {
+              "cases": 37,
+              "receipt": ".maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/commands/installed-action-durable-sdist-wheel-01/receipt.json",
+              "sha256": "b29b32c8b71a02f3c317a6880c9be815a5b228eaf7686525eff023738e1ab605"
+            },
+            "source": {
+              "cases": 37,
+              "receipt": ".maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/commands/installed-action-durable-source-smoke-03/receipt.json",
+              "sha256": "9bdacb15aa6438f4a4e7f98e3331c560cea717700064c4b9f22a957177002e05"
+            },
+            "wheel": {
+              "cases": 37,
+              "receipt": ".maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/commands/installed-action-durable-wheel-01/receipt.json",
+              "sha256": "9877fed128d0170f83a95bf14a4fde7d8f36eeffa5618317ef09112eed975327"
+            }
+          },
+          "scope": "Recorded owner correction, client receipts, horizons, isolated and cross margin"
+        },
+        "line": 49,
+        "original_scope_gap": "Current native fixture covers V6 correction and client receipts. The original corrective exit, venue and feedback trace remain due.",
+        "owner": "Q121 physical action and receipt owners",
+        "parent": "675bdba9ce40b8077254e8be65ba1b7ddf8f694a",
+        "path": "tests/q12116/test_physical_action_durable_receipts.py",
+        "sha256": "5eb031705072e5e706d9b922d86672a0237ae313538c14f480c1ed25085b7fd0",
+        "status": "SOURCE_LOCATED_EXECUTION_NOT_ADMITTED",
+        "test": "test_durable_v6_preserves_owner_correction_and_client_receipts",
+        "current_owner_commit": "1f159c5c220e9596ea458bd32a8f74924354dabe"
+      }
+    },
+    "A05": {
+      "owner": "Strategy owner / RI-06",
+      "source": "src/quantbt/mode5/geometry/schema.py:EffectiveGeometry.resolve",
+      "public_route": "AlphaDiagnostics with versioned typed active geometry",
+      "original_gap": "The archived HMA branches and actual comparable execution for each stop mode are missing.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_public_mixed_bank_keeps_independent_probe_and_transfer_when_one_point_is_missing",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_public_mixed_bank_keeps_independent_probe_and_transfer_when_one_point_is_missing",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_public_mixed_bank_keeps_independent_probe_and_transfer_when_one_point_is_missing",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "node": "test_public_mixed_bank_keeps_independent_probe_and_transfer_when_one_point_is_missing",
+          "sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "line": 119,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Previously registered scoped control reproduced on /81.",
+          "current_fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "current_line": 119,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A06": {
+      "owner": "Q121 preparation / RI-02",
+      "source": "src/quantbt/preparation/intrabar_profile.py:bind_intrabar_profile_v2",
+      "public_route": "QuantBTEndpoint.prepare_intrabar and the resolved owner profile",
+      "original_gap": "An exact cross-route funding/sizing and resolved timeframe witness is due in phase 2.",
+      "inherited_fixtures": {},
+      "current_regression_controls": [],
+      "neighboring_fixture": {
+        "line": 82,
+        "original_scope_gap": "Intrabar fixture covers full versus exact sliced funding on one route. The original matched resolution, funding and sizing remain due.",
+        "owner": "Q121 preparation / RI-02",
+        "parent": "118ac95c462017f92b73da480c1d8d658510b542",
+        "path": "tests/meta_selection/test_pre_e06_02_measurement.py",
+        "sha256": "121288842e77f4b9949df060eef8dc0cc245bf39d727987c98928cdd51efd323",
+        "status": "SOURCE_LOCATED_EXECUTION_NOT_ADMITTED",
+        "test": "test_pre02_intrabar_full_funding_series_matches_exact_original_window",
+        "current_owner_commit": "a029beb22c7cebf60fee9733f77edbc8b80b992e"
+      }
+    },
+    "A07": {
+      "owner": "RI-04 / canonical APF path",
+      "source": "src/quantbt/diagnostics/quick_analysis.py:_episodes",
+      "public_route": "QuantBTDiagnostics.analyze_quick and QuickDossier.review_episode",
+      "original_gap": "Unwitnessed opening marks and broader flow profiles retain their own gate.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_optional_reporting_inventory_preserves_independent_outputs_and_warm_identity",
+          "fixture": "tests/diagnostics/test_quick_populations.py",
+          "fixture_sha256": "d3cbc9dcece633e6747736efb8fac76bfa96a0672fad9e51ddf630d3dab51727",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_optional_reporting_inventory_preserves_independent_outputs_and_warm_identity",
+          "fixture": "tests/diagnostics/test_quick_populations.py",
+          "fixture_sha256": "d3cbc9dcece633e6747736efb8fac76bfa96a0672fad9e51ddf630d3dab51727",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_optional_reporting_inventory_preserves_independent_outputs_and_warm_identity",
+          "fixture": "tests/diagnostics/test_quick_populations.py",
+          "fixture_sha256": "d3cbc9dcece633e6747736efb8fac76bfa96a0672fad9e51ddf630d3dab51727",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_quick_analysis.py",
+          "node": "test_quick_episode_anchors_preserve_inherited_drawdown_and_contiguous_runs",
+          "sha256": "9f3ac3004bedbcf78edb344930632abeb0d59b47c8c298166479bef9c415f36c",
+          "line": 47,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "The observed opening and inherited drawdown anchors remain in the contiguous episode result.",
+          "current_fixture_sha256": "9f3ac3004bedbcf78edb344930632abeb0d59b47c8c298166479bef9c415f36c",
+          "current_line": 47,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A08": {
+      "owner": "QMS and public WFO",
+      "source": "src/quantbt/endpoint.py:QuantBTEndpoint.walk_forward",
+      "public_route": "QuantBTEndpoint.walk_forward and ResearchDecisionReport.from_result",
+      "original_gap": "Additional live/rolling variants and activation remain outside the original comparison.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_regime_forward_comparison.py",
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "line": 19,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Previously registered scoped control reproduced on /81.",
+          "current_fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "current_line": 19,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A09": {
+      "owner": "RI-07/08 / evaluator owner",
+      "source": "src/quantbt/diagnostics/decisions/forward_comparison.py:compare_forward_origins",
+      "public_route": "ResearchDecisionReport.compare_forward_origins with separately registered arms",
+      "original_gap": "The original E/D traces and disjoint scheduled executions remain unavailable.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_different_original_sample_support_refuses_comparison",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_different_original_sample_support_refuses_comparison",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_different_original_sample_support_refuses_comparison",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_regime_forward_comparison.py",
+          "node": "test_different_original_sample_support_refuses_comparison",
+          "sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "line": 100,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Previously registered scoped control reproduced on /81.",
+          "current_fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "current_line": 100,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A10": {
+      "owner": "RI-03/07",
+      "source": "src/quantbt/diagnostics/regime_vintages.py:review_regime_namespaces",
+      "public_route": "RegimeNamespaceV1 and reviewed point-in-time state tape",
+      "original_gap": "Original model family deployment remains subject to its own clock and tape witnesses.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_namespace_permutation_and_mapping_revision_do_not_inflate_transitions",
+          "fixture": "tests/diagnostics/test_regime_provider_vintages.py",
+          "fixture_sha256": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_namespace_permutation_and_mapping_revision_do_not_inflate_transitions",
+          "fixture": "tests/diagnostics/test_regime_provider_vintages.py",
+          "fixture_sha256": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_namespace_permutation_and_mapping_revision_do_not_inflate_transitions",
+          "fixture": "tests/diagnostics/test_regime_provider_vintages.py",
+          "fixture_sha256": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_regime_provider_vintages.py",
+          "node": "test_namespace_permutation_and_mapping_revision_do_not_inflate_transitions",
+          "sha256": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+          "line": 68,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Previously registered scoped control reproduced on /81.",
+          "current_fixture_sha256": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+          "current_line": 68,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A11": {
+      "owner": "RI-07 / QMS",
+      "source": "src/quantbt/diagnostics/decisions/response_study.py:_features",
+      "public_route": "ResearchDecisionReport.compare_regime_representations",
+      "original_gap": "Original feature/residual similarity and full forward economic comparison remain open.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_future_targets_features_and_failure_rows_preserve_known_prefix",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_future_targets_features_and_failure_rows_preserve_known_prefix",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_future_targets_features_and_failure_rows_preserve_known_prefix",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_regime_response_study.py",
+          "node": "test_future_targets_features_and_failure_rows_preserve_known_prefix",
+          "sha256": "a9e6c69b7f48ea6379f3e9553d29f7c714acd3d3ae7fd953a382adb0c4115401",
+          "line": 151,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Previously registered scoped control reproduced on /81.",
+          "current_fixture_sha256": "a9e6c69b7f48ea6379f3e9553d29f7c714acd3d3ae7fd953a382adb0c4115401",
+          "current_line": 151,
+          "named_test_source_equal": true
+        },
+        {
+          "path": "tests/diagnostics/test_ri_closure_controls.py",
+          "node": "test_origin_similarity_uses_features_and_separates_injected_response_error",
+          "sha256": "182b02a7303e45a7cbcd4713a66fd5d620d62d8b44ad3f08d3fb97bf2f74d97c",
+          "line": 17,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Selected neighbors use feature values. Altering the later actual target changes the residual.",
+          "current_fixture_sha256": "182b02a7303e45a7cbcd4713a66fd5d620d62d8b44ad3f08d3fb97bf2f74d97c",
+          "current_line": 17,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A12": {
+      "owner": "RI-07/08 / study owner",
+      "source": "src/quantbt/diagnostics/decisions/forward_comparison.py:compare_forward_origins",
+      "public_route": "ResearchDecisionReport.compare_forward_origins with complete planned origin ledger",
+      "original_gap": "Policy switching and complete deployment evidence need current original scope.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_regime_forward_comparison.py",
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "line": 19,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Previously registered scoped control reproduced on /81.",
+          "current_fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "current_line": 19,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A13": {
+      "owner": "Mode 5 / RI-06",
+      "source": "src/quantbt/diagnostics/regime_trial_evidence.py:freeze_regime_trial_ledger",
+      "public_route": "AlphaDiagnostics.qualify_regime_panel from a frozen typed bank",
+      "original_gap": "The original HMA specialist roster and matched forward outcomes are absent.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "line": 105,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Previously registered scoped control reproduced on /81.",
+          "current_fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "current_line": 105,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A14": {
+      "owner": "RI-07 / study owner",
+      "source": "src/quantbt/diagnostics/decisions/response_study.py:compare_regime_representations",
+      "public_route": "ResearchDecisionReport.compare_regime_representations",
+      "original_gap": "Actual adaptive decision value remains with the matched forward deployment owner.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_no_gain_on_block_shift_null_and_presentation_aliases",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_no_gain_on_block_shift_null_and_presentation_aliases",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_no_gain_on_block_shift_null_and_presentation_aliases",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_regime_response_study.py",
+          "node": "test_no_gain_on_block_shift_null_and_presentation_aliases",
+          "sha256": "a9e6c69b7f48ea6379f3e9553d29f7c714acd3d3ae7fd953a382adb0c4115401",
+          "line": 135,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Previously registered scoped control reproduced on /81.",
+          "current_fixture_sha256": "a9e6c69b7f48ea6379f3e9553d29f7c714acd3d3ae7fd953a382adb0c4115401",
+          "current_line": 135,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A15": {
+      "owner": "RI-07 / independent reviewer",
+      "source": "src/quantbt/diagnostics/decisions/confirmation_results.py:analyze_pair",
+      "public_route": "Frozen C0/C1 confirmation plan and completed comparative reader",
+      "original_gap": "An independent original materiality decision needs the fixed holdout and its exact comparable cost evidence.",
+      "inherited_fixtures": {},
+      "current_regression_controls": [
+        {
+          "path": "tests/diagnostics/test_ri_confirmation.py",
+          "node": "test_registered_net_uncertainty_uses_all_origin_groups",
+          "sha256": "cafff9884b78b47b2b05659502237892bdc54f88940f659c4fd1df0754f55e4f",
+          "line": 296,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Synthetic paired net materiality and risk use all 12 registered origin groups.",
+          "current_fixture_sha256": "20cfa5547d415de4d9fe45f1c59bfc13b61a39d45ba642843df178e6ac92c2ca",
+          "current_line": 357,
+          "named_test_source_equal": true
+        }
+      ]
+    },
+    "A16": {
+      "owner": "RI-09/12 / evidence owners",
+      "source": "src/quantbt/diagnostics/apf/regime_cohort.py:describe_regime_cohort",
+      "public_route": "QuantBTDiagnostics.compare_regimes(include_cohort_audit=True)",
+      "original_gap": "Other output families retain their existing financial, causal and evidence gates.",
+      "inherited_fixtures": {
+        "source": {
+          "node": "test_outage_retains_full_stress_and_exposure_denominators",
+          "fixture": "tests/apf_q12114/test_regime_cohort_audit.py",
+          "fixture_sha256": "fa62dce51735529b5b8e0612ffbb708e0114a1fd874987bbb2a85d137072b502",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_outage_retains_full_stress_and_exposure_denominators",
+          "fixture": "tests/apf_q12114/test_regime_cohort_audit.py",
+          "fixture_sha256": "fa62dce51735529b5b8e0612ffbb708e0114a1fd874987bbb2a85d137072b502",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_outage_retains_full_stress_and_exposure_denominators",
+          "fixture": "tests/apf_q12114/test_regime_cohort_audit.py",
+          "fixture_sha256": "fa62dce51735529b5b8e0612ffbb708e0114a1fd874987bbb2a85d137072b502",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "current_regression_controls": [
+        {
+          "path": "tests/apf_q12114/test_regime_cohort_audit.py",
+          "node": "test_outage_retains_full_stress_and_exposure_denominators",
+          "sha256": "5cdc65e872a849a9e59e42d5aac0aa332b43a203a99406ddfdc2ae4125b2f87b",
+          "line": 91,
+          "consumers": [
+            "source",
+            "wheel",
+            "sdist-wheel"
+          ],
+          "scope": "Previously registered scoped control reproduced on /81.",
+          "current_fixture_sha256": "5cdc65e872a849a9e59e42d5aac0aa332b43a203a99406ddfdc2ae4125b2f87b",
+          "current_line": 91,
+          "named_test_source_equal": true
+        }
+      ]
+    }
+  },
+  "current_regressions_per_role": {
+    "source": 230,
+    "wheel": 230,
+    "sdist-wheel": 230
+  },
+  "scoped_regression_controls": 12,
+  "open_originals": [
+    "A01",
+    "A04",
+    "A06"
+  ],
+  "open_final_signoffs": 29,
+  "new_research_executions": 0,
+  "independent_looks": 0,
+  "budget": {
+    "workers": 1,
+    "rss_bytes": 402653184,
+    "timeout_seconds": 120,
+    "retained_bytes": 4194304,
+    "reserve_bytes": 5368709120,
+    "scratch": []
+  },
+  "peak_rss_bytes": 74440704,
+  "cleanup": {
+    "before": {
+      "free_bytes": 5647876096,
+      "free_inodes": 5642231
+    },
+    "after": {
+      "free_bytes": 5647872000,
+      "free_inodes": 5642230
+    },
+    "verified_pins": 42,
+    "scratch_paths": [],
+    "source_state_equal": true
+  },
+  "pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/admission-plan.patch": "4bef969ac819d2d24861fcc79e25de53f0c900cbe76785e8378eda8074ff7503",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verify.py": "614b4c3b9c444d51cf78b7ebaf0802d434c2de6820ea4919a1828d794534f644",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verify-first.py": "e6d63bc0b2273b0e8d2b5c8548b4f3292a8043345e2ccc73ae36bf9299bb235e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/preflight-meta-default.log": "08fec867d5d63eaaba23ddbaa44c3d6f57f5a254e9adb9ee6510c073b4fc2f8d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/preflight-wfo-owner.log": "896e8195e23ff592228504bc1d015d598c45490468dc5c1dff595a778c536a36",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verify-second.py": "36f40785109940ec087895f2fb418c8fa4574339c36390624ba73faed1458253",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verify-third.py": "ae0a6275def8c53a1ab0cb1736d7d475b9aa17f64acdd69cbb74237056c16c3b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/preflight-fixture-vintage.log": "6034ead03043735637192eab9f9acaa7147e0216225ed50a1dc85b9b7992318e",
+    "upgrade/local/ri-v1.2/upgrade/implement.md": "7dc1926be7751688052bb1a8a758a9acee893462d4d1a1f7ea75f289d53e7ebc",
+    "upgrade/implement.md": "07676be7abbd4e8da6846f604f22a7d7c2ae217a469ad29f3e1882e5179ac64e",
+    "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-95.json": "6bae165b5c45660b635289ab87ff37c4189c41b40e9c1fa8b7611f179bebabbd",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-94.json": "cb7c3230707897a47f8337ef0728e1f82e964218baf901ebac24a8f4c6e9c07e",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-87.json": "1c9b6dfea52b0b80e816d5af5a2fb2aff83c900b474c5255bcd1763078022f82",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-bindings-81.json": "0c9c71bf39c9bb4a920b7f9f2b538eb5f701f7967cdc327fa5369666f1c3cb28",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri_coverage_matrix.json": "cbf256fdd479d824d43c5af4be36fb92faa032f7ec5c1997510eebcf818f63aa",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-94.json": "4d2aee539a766669a2c17dbd91340477e4a7a98218209d1aa5abb6d83dafcf6c",
+    "upgrade/local/ri-v1.2/upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/candidate-parent-relative.pack": "93754577775d3154041841d4d2594634a174646b5ad159f894e9bb71bb54ebf1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/package-source.json": "aa637f54f6eced502cb2fa533def36ba45070a927c9c1d82f8ec1f57804f7476",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/producer.json": "2df91957ee8c05fa1fa97a87862cb8ad1340a37491bd7f7c5e6ee68f1159aaea",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "15d11353de967a32ea8f8e58622937f633d4ba0e722efd867f75537a25014519",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/artifacts/direct/quantbt_engine-1.2.1.tar.gz": "fa78978f0193122cdaf25d443cb87b07dd32fd3bf4ab5497d22b6fd8fac6d79c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "15d11353de967a32ea8f8e58622937f633d4ba0e722efd867f75537a25014519",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-033-installed-depth-fok-residual-94/retained-control/source-binding-continuity.json": "a7949a410ca557524eade04d19c40a88f521e74eb4152381c739591cdd27efd8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/imports-source-final.json": "393eba0beac7572dd5209d6f32178b856a44862383a9e48eac9338175ab7f2a9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/imports-wheel.json": "7c6d3014fbfe18e3292249dff96025c711fce3c8555e731e56fca34484a51ce3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/imports-sdist-wheel.json": "a77762f80c936a0f596f020aecc63c07795dd1923c9f389f9b2d2b33dd3178a6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/pytest-source-final.xml": "48660e3b877536a2d02cea7c8c04fbb67c9d91097ee10743364a4edf6d924d60",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/pytest-wheel.xml": "b8cae67ae85a5b58ac52230c058430398834bc90073b153799c44036ccb00124",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-036-installed-depth-definition-95/retained-control/pytest-sdist-wheel.xml": "566c459071f1a9c69c1a63679444ccad055e0f688704323f613a5f865d6a3824",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_forward_comparison.py": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_geometry_robustness.py": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_quick_analysis.py": "9f3ac3004bedbcf78edb344930632abeb0d59b47c8c298166479bef9c415f36c",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_provider_vintages.py": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_response_study.py": "a9e6c69b7f48ea6379f3e9553d29f7c714acd3d3ae7fd953a382adb0c4115401",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_ri_closure_controls.py": "182b02a7303e45a7cbcd4713a66fd5d620d62d8b44ad3f08d3fb97bf2f74d97c",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_ri_confirmation.py": "20cfa5547d415de4d9fe45f1c59bfc13b61a39d45ba642843df178e6ac92c2ca",
+    "upgrade/local/ri-v1.2/tests/apf_q12114/test_regime_cohort_audit.py": "5cdc65e872a849a9e59e42d5aac0aa332b43a203a99406ddfdc2ae4125b2f87b",
+    ".maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/commands/installed-action-durable-sdist-wheel-01/receipt.json": "b29b32c8b71a02f3c317a6880c9be815a5b228eaf7686525eff023738e1ab605",
+    ".maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/commands/installed-action-durable-source-smoke-03/receipt.json": "9bdacb15aa6438f4a4e7f98e3331c560cea717700064c4b9f22a957177002e05",
+    ".maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/commands/installed-action-durable-wheel-01/receipt.json": "9877fed128d0170f83a95bf14a4fde7d8f36eeffa5618317ef09112eed975327"
+  },
+  "verification_run": {
+    "verified.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verified.json",
+      "sha256": "f03c8324a21b7cb94afa149771194595c0c6fa0f84b2ec5325cf139fa49b06f0",
+      "bytes": 105929
+    },
+    "verify.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/binding-requalification-95/verify.log",
+      "sha256": "2450d0c7ab0abc3e416eae43eb47f710a4e75eb8861aff8e90289f1e8233f827",
+      "bytes": 209
+    }
+  },
+  "summary": {
+    "modules": 29,
+    "definitions": 47,
+    "operations": 31,
+    "v11_rows": 40,
+    "archive_findings": 16,
+    "modules_loaded_in_all_ri_test_roles": 21,
+    "findings_with_scoped_current_controls": 13
+  }
+}

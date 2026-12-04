@@ -1,0 +1,340 @@
+{
+  "schema": "quantbt.q121.convergence.r07-resource-dispositions.v1",
+  "status": "SCOPED_ALL_TWELVE_RESOURCE_ROWS_RECONCILED",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "historical_receipt": {
+    "path": "docs/upgrades/q121-16/required_work_certificate_reviewed.json",
+    "sha256": "86a6db08b97bdbb7c1f56b54a908f7fa0a479e3395ff6bc529badf3e6d2748d5",
+    "bytes": 84102
+  },
+  "prior_current_join": {
+    "path": "docs/upgrades/q121-16/convergence_current_field_join.json",
+    "sha256": "34c4857cd9c1e0c551476d98c82fbbd29ac4bc01c65b8a273c548fc97870642d",
+    "bytes": 213492
+  },
+  "attachments": {
+    "A090": {
+      "path": "docs/upgrades/convergence-declared-terminal-finalization-receipt.json",
+      "sha256": "e67023ba1c953f76b9273d5b0efdc36e782faa729d26936890646be0ac9885f1",
+      "bytes": 12225
+    },
+    "A094": {
+      "path": "docs/upgrades/q121-16/convergence_current_resource_receipt.json",
+      "sha256": "ee1b93d9e568bd6da2be603dcf8839ae89648b5c7505dc1b03cf770478ca54b6",
+      "bytes": 3962
+    },
+    "A103": {
+      "path": "docs/upgrades/q121-16/convergence-current-rc10-composition-receipt.json",
+      "sha256": "d7c4e983edd5daca7cba42b649655949661d157a0e2274c079b18725c12dc58f",
+      "bytes": 8891
+    },
+    "A104_A105": {
+      "path": "docs/upgrades/q121-16/convergence-current-r04-report-provenance-receipt.json",
+      "sha256": "b59de6461045a8d7de850c708069f19788799fa01bb84d33e3a8967a6640bd40",
+      "bytes": 4598
+    },
+    "A106": {
+      "path": "docs/upgrades/ri/convergence-exact-installed-partition-receipt.json",
+      "sha256": "ff0f9f92b85b92a46320bcb5833497e3fe6c377e563728cfd6ec7a5eb18b44a4",
+      "bytes": 5253
+    },
+    "A107": {
+      "path": "docs/upgrades/q121-16/convergence-r12107-liquidation-reset-receipt.json",
+      "sha256": "6a161470280178205f1825915f2c0d837ac486997a21a40689d8892bc064ba36",
+      "bytes": 3005
+    },
+    "A112": {
+      "path": "docs/upgrades/q121-16/convergence-carry-and-apf-finite-clauses-receipt.json",
+      "sha256": "70b653e3468556a8a37dfbfc4adf11bc2e1d101b3f8ee9b9708e6d0a056aa81a",
+      "bytes": 10509
+    },
+    "A114": {
+      "path": "docs/upgrades/q121-16/convergence-r12105-compound-callback-receipt.json",
+      "sha256": "fa4948930079fbaf07210dd95620bd895a6c8c320bbb2c60d3bc1f1eb8320f3b",
+      "bytes": 4288
+    }
+  },
+  "raw_current_restore": {
+    "bytes": 24290,
+    "path": ".maturin/convergence-acceptance/attempt-093/summary.json",
+    "sha256": "e9e745fbd2284331b707110cf9afc5153fbdbc9f8a5cba899221e95d16c5bd98"
+  },
+  "raw_current_restore_cleanup": {
+    "bytes": 40496,
+    "path": ".maturin/convergence-acceptance/attempt-093/cleanup-receipt.json",
+    "sha256": "56a027f76f6099ffb93afcc4febb5ce4f0dd05c9652b57674492def79bf02457"
+  },
+  "rows": {
+    "RC01": {
+      "historical_status": "APPLICABLE_SCOPED_SOURCE_REUSE__ORIGINAL_RESOURCE_NUMBERS_ONLY",
+      "remaining_action_ids": [],
+      "source_pointer": "/resource_applicability_rows/1",
+      "historical_scope": "Six direct target methods including static-DCA, within the original four-profile legacy composition.",
+      "historical_uncertainties": [
+        "623 financial invocations and 683 starts are cohort totals, not six target-method totals or optimizer proposals.",
+        "No universal allocator/leak-freedom or final loaded binary plateau assertion."
+      ],
+      "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+      "current_attachments": [],
+      "original_action_resolved_within_current_scope": [],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    },
+    "RC02": {
+      "historical_status": "APPLICABLE_SEGMENTED_SCORE_SCOPE__GC_INCONCLUSIVE_RETAINED",
+      "remaining_action_ids": [],
+      "source_pointer": "/resource_applicability_rows/2",
+      "historical_scope": "Original three persistent prepared owners and segmented 144-main-cycle lifetime; later finite prepared boundary join.",
+      "historical_uncertainties": [
+        "The historical ownership baseline is not promoted by the later weakref observation.",
+        "The score-only bridge does not qualify the changed direct audit-journal layout discussed in RC07."
+      ],
+      "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+      "current_attachments": [],
+      "original_action_resolved_within_current_scope": [],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    },
+    "RC03": {
+      "historical_status": "APPLICABLE_FIXED_PROJECTIONS__NOT_A_NEW_SOAK",
+      "remaining_action_ids": [],
+      "source_pointer": "/resource_applicability_rows/3",
+      "historical_scope": "Both prepared projections across twelve request implementations, exactly the original fixed roster.",
+      "historical_uncertainties": [
+        "Finite calls are not another 144-cycle lifetime.",
+        "Original segmented and historical GC qualifications are inherited from RC02."
+      ],
+      "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+      "current_attachments": [],
+      "original_action_resolved_within_current_scope": [],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    },
+    "RC04": {
+      "historical_status": "APPLICABLE_ROUTE_OWNER_SCOPES__NOT_WHOLE_STUDY_WORK",
+      "remaining_action_ids": [],
+      "source_pointer": "/resource_applicability_rows/4",
+      "historical_scope": "Signal and target public WFO persistent runtimes; original 144 cycles per route and later frontier joins.",
+      "historical_uncertainties": [
+        "Resource route evidence is not R04 population/metric/report integration; main owns those joins.",
+        "No per-bar cancellation or final binary plateau."
+      ],
+      "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+      "current_attachments": [],
+      "original_action_resolved_within_current_scope": [],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    },
+    "RC05": {
+      "historical_status": "APPLICABLE_NAMED_COMPOSITIONS__CONSTRUCTOR_NULL_AND_KILLED_UNKNOWN",
+      "remaining_action_ids": [],
+      "source_pointer": "/resource_applicability_rows/5",
+      "historical_scope": "Existing static/R1/default scalar process plus nine reactive resource compositions; no substitution of metric-process for default-process evidence.",
+      "historical_uncertainties": [
+        "No invented count-only terminal path or successful killed-child work.",
+        "Changes to financial report provenance are not evidence of a reactive worker leak; no exhaustive transitive runtime dependency proof is claimed."
+      ],
+      "current_disposition": "SCOPED_CURRENT_LIFECYCLE_CORROBORATION_HISTORICAL_RESOURCE_LIMITS_RETAINED",
+      "current_attachments": [
+        {
+          "attachment": "A107",
+          "pointer": "/roles",
+          "scope": "Synthetic liquidation/reset work at the public step and step_typed ingress."
+        },
+        {
+          "attachment": "A114",
+          "pointer": "/role_receipts",
+          "scope": "Synthetic FFI mixed reject with later callback error; retained committed prefix."
+        }
+      ],
+      "original_action_resolved_within_current_scope": [],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    },
+    "RC06": {
+      "historical_status": "APPLICABLE_LEGACY_V1_V2_WRAPPERS__NO_PARENT_CONTROL_SCOPE",
+      "remaining_action_ids": [],
+      "source_pointer": "/resource_applicability_rows/6",
+      "historical_scope": "Ten public wrappers in five legacy V1-cache/V2-handle families, two-scenario semantics.",
+      "historical_uncertainties": [
+        "Cohort totals are not package-only counts.",
+        "No renewal of final native allocator or newly added financial parent-control lifetime."
+      ],
+      "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+      "current_attachments": [],
+      "original_action_resolved_within_current_scope": [],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    },
+    "RC07": {
+      "historical_status": "PARTIAL_APPLICABILITY__PREPARED_SCORE_REUSABLE__CURRENT_DIRECT_AUDIT_RESOURCE_BOUNDARY_UNQUALIFIED",
+      "remaining_action_ids": [
+        "FA-RC07-AUDIT"
+      ],
+      "source_pointer": "/resource_applicability_rows/7",
+      "historical_scope": "Original direct intrabar terminal/protection/liquidation audit+score owners and prepared score intrabar.",
+      "historical_uncertainties": [
+        "The added primitive is an allocation/layout change, not proof of an ownership bug. Actual Rust struct padding/allocator RSS increment was not measured.",
+        "No inspected receipt establishes the same original three-case persistent direct audit release/resource boundary on the changed native generation. This is a bounded searched-set gap, not an exhaustive claim no receipt exists.",
+        "Current output/finance correctness, old resource PASS and final audit resource measurement are separate assertions."
+      ],
+      "current_disposition": "PASS_SCOPED_FA_RC07_AUDIT_DIRECT",
+      "current_attachments": [
+        {
+          "attachment": "A094",
+          "pointer": "/disposition",
+          "scope": "Direct installed only. 78 accounts including 72 persistent iterations; exact rebuilt bytes, ELF, ABI and installed members rehashed. No rebuilt replay."
+        }
+      ],
+      "original_action_resolved_within_current_scope": [
+        "FA-RC07-AUDIT"
+      ],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    },
+    "RC08": {
+      "historical_status": "APPLICABLE_COMPILED_AND_ROUTED_SCOPES__NO_NEW_FINANCE",
+      "remaining_action_ids": [],
+      "source_pointer": "/resource_applicability_rows/8",
+      "historical_scope": "Four compiled public portfolio/legacy/signal owner lifetimes plus routed cold result/report consumers.",
+      "historical_uncertainties": [
+        "No new JIT, native import or public-report execution performed here.",
+        "Not a final installed-library/compiler timing certificate or successful schema-only cash-carry finance."
+      ],
+      "current_disposition": "HISTORICAL_SCOPE_RETAINED",
+      "current_attachments": [],
+      "original_action_resolved_within_current_scope": [],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    },
+    "RC09": {
+      "historical_status": "APPLICABLE_ORIGINAL_V1_INDEPENDENT_ACCOUNT_SCOPE__OPTIONAL_CHANGES_FINITE_COVERED",
+      "remaining_action_ids": [],
+      "source_pointer": "/resource_applicability_rows/9",
+      "historical_scope": "Three financial independent-account compositions: static, feedback, package; original 144 main cycles each.",
+      "historical_uncertainties": [
+        "Parent-control, active financial-audit Arc ownership and arbitrary new request types are not covered by these old lifetimes.",
+        "Original per-call/native failures remain distinct from successful terminal census; no current generic full-study PASS."
+      ],
+      "current_disposition": "SCOPED_CURRENT_STATIC_REPORT_AND_FINITE_ACCRUAL_HISTORICAL_RESOURCE_LIMITS_RETAINED",
+      "current_attachments": [
+        {
+          "attachment": "A104_A105",
+          "pointer": "/scope",
+          "scope": "One static single-account financial report and cold metric provenance."
+        },
+        {
+          "attachment": "A112",
+          "pointer": "/clauses",
+          "scope": "Finite accrual, repayment and APF validity and public request axes."
+        }
+      ],
+      "original_action_resolved_within_current_scope": [],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    },
+    "RC10": {
+      "historical_status": "APPLICABLE_ORIGINAL_SIX_CUTS__NO_NEW_STATE_OR_BINARY_RENEWAL",
+      "remaining_action_ids": [],
+      "source_pointer": "/resource_applicability_rows/10",
+      "historical_scope": "Six supported checkpoint cuts and rejection controls; ten named native test executions.",
+      "historical_uncertainties": [
+        "No final claim for checkpointing newly populated parent-control/audit/session feature state.",
+        "Later optional state is outside the original six fixed contexts; no automatic new checkpoint study is requested."
+      ],
+      "current_disposition": "PASS_SCOPED_CURRENT_NATIVE_SIX_CUTS_AND_INSTALLED_PACKETS",
+      "current_attachments": [
+        {
+          "attachment": "A103",
+          "pointer": "/scope",
+          "scope": "Ten exact standalone Rust compositions across six cuts; tests execute source-pinned native libraries."
+        },
+        {
+          "attachment": "A090",
+          "pointer": "/current_q121_restore",
+          "scope": "Sixteen Q121 packet readbacks per installed role; generic public resume stays scoped separately."
+        }
+      ],
+      "original_action_resolved_within_current_scope": [],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    },
+    "RC11": {
+      "historical_status": "APPLICABLE_ORIGINAL_DEFAULT_OFF_CACHE_AND_ARCHIVE_SCOPES",
+      "remaining_action_ids": [],
+      "source_pointer": "/resource_applicability_rows/11",
+      "historical_scope": "Four saved-data owners: APF returns, APF research, ReportingCache and StudySink; no finance.",
+      "historical_uncertainties": [
+        "The new APF registration/attribution/capital-risk active branches are not qualified persistent resource scopes by the old defaults.",
+        "No per-owner cache execution timing retained for the three reused cases; null is not zero."
+      ],
+      "current_disposition": "PASS_SCOPED_CURRENT_CACHE_ATTRIBUTION_COMPATIBILITY",
+      "current_attachments": [
+        {
+          "attachment": "A106",
+          "pointer": "/evidence/qualification",
+          "scope": "One exact cache/default-off and supplied attribution compatibility case per role; zero financial replay."
+        }
+      ],
+      "original_action_resolved_within_current_scope": [],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    },
+    "RC12": {
+      "historical_status": "PARTIAL_FINAL_APPLICABILITY__RC07_AUDIT_QUALIFIER_INHERITED__NO_BLANKET_RERUN",
+      "remaining_action_ids": [
+        "FA-RC07-AUDIT"
+      ],
+      "source_pointer": "/resource_applicability_rows/12",
+      "historical_scope": "Cross-cut of the original named finite resource/ownership scopes, not all possible profiles or one combined experiment.",
+      "historical_uncertainties": [
+        "Mandatory scope is not waived by a finite applicability audit.",
+        "Main owns final acceptance/population joins, exact installed artifact graph, owner handoff and phase closure."
+      ],
+      "current_disposition": "PASS_SCOPED_FA_RC07_AUDIT_DEPENDENT_SCOPE",
+      "current_attachments": [
+        {
+          "attachment": "A094",
+          "pointer": "/disposition",
+          "scope": "Direct installed only. 78 accounts including 72 persistent iterations; exact rebuilt bytes, ELF, ABI and installed members rehashed. No rebuilt replay."
+        }
+      ],
+      "original_action_resolved_within_current_scope": [
+        "FA-RC07-AUDIT"
+      ],
+      "open_broader_scope": "No aggregate final R07 claim; owner and result scope remain those described in the historical row and current attachments."
+    }
+  },
+  "rc11_finite_oracle": {
+    "node": "tests/apf_q12114/test_attribution.py::test_default_result_cache_scientific_statistics_and_source_stay_unchanged",
+    "fixture": {
+      "path": "tests/apf_q12114/test_attribution.py",
+      "sha256": "cefb57094ac37d5ff903e802e7b6da2b08264dbc5359492e5e9f9675a0852fe4",
+      "bytes": 32725
+    },
+    "role_junit": {
+      "direct": {
+        "path": ".maturin/convergence-acceptance/attempt-106/direct-reader.xml",
+        "sha256": "09af713a6b7090126e04e6994d8d90bc66c792db8c7e4821f6ae4922fd8e84d3",
+        "bytes": 32914
+      },
+      "rebuilt": {
+        "path": ".maturin/convergence-acceptance/attempt-106/rebuilt-reader.xml",
+        "sha256": "a7f6e6dd4071c3574f274be1b6ee1e9363bcb6d6556df3b5d38aa502db8375c8",
+        "bytes": 32914
+      }
+    },
+    "literal_counters_from_test": {
+      "normalizations": 5,
+      "cache_hits": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "financial_replays": 0
+    },
+    "scope": "Exact omitted-vs-empty parity and supplied attribution compatibility; historical StudySink/144-cycle resource bounds kept on their original tuple."
+  },
+  "whole_r07_final_resource_plateau": false,
+  "r05": {
+    "compatible_with_ci_approval": false,
+    "condition": "The owner accepted a local exception contingent on other correctness/artifact/coverage gates. No overall performance PASS, speed claim, promotion, CI or release approval follows from that exception.",
+    "scope": "Historical warm samples only. No exact final same-work performance comparator.",
+    "status": "INCONCLUSIVE"
+  },
+  "new_runtime_executions": 0,
+  "new_external_data_reads": 0,
+  "ci_dispatched": 0
+}

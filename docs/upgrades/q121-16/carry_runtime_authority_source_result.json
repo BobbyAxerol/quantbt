@@ -1,0 +1,304 @@
+{
+  "architecture": "PASS",
+  "attempts": [
+    {
+      "cleanup": {
+        "after": {
+          "free_bytes": 12365185024,
+          "free_inodes": 6109862,
+          "global_retained_bytes": 1108504576,
+          "ram_available_bytes": 7121510400,
+          "retained_bytes": 2990080,
+          "scratch_bytes": 4096
+        },
+        "before": {
+          "free_bytes": 12374212608,
+          "free_inodes": 6109746,
+          "global_retained_bytes": 1108500480,
+          "ram_available_bytes": 7158919168,
+          "retained_bytes": 2985984,
+          "scratch_bytes": 835584
+        },
+        "host_pids_checked": 169,
+        "observed_free_delta_bytes": -9027584,
+        "protected_files": 7140,
+        "python_financial_calls": 0,
+        "removed": [
+          {
+            "allocated_file_bytes": 528384,
+            "files": 47,
+            "path": ".maturin/q121-16-7/attempt-001/carry-authority-source-01/scratch/pytest",
+            "symlinks": {}
+          }
+        ],
+        "source_artifact_evidence_preserved": true,
+        "status": "PASS_HOST_VERIFIED_CLEANUP",
+        "stop_reason": null,
+        "wall_seconds": 19.486850548069924
+      },
+      "commands": {
+        "pure": {
+          "status": "FAIL_RETAINED",
+          "stop_reason": "ValueError: COMMAND_NONZERO",
+          "wall_seconds": 39.18091790098697
+        }
+      },
+      "lane": ".maturin/q121-16-7/attempt-001/carry-authority-source-01"
+    },
+    {
+      "cleanup": {
+        "after": {
+          "combined_retained_bytes": 6848512,
+          "free_bytes": 12348952576,
+          "free_inodes": 6109568,
+          "global_retained_bytes": 1112363008,
+          "ram_available_bytes": 7142580224,
+          "retained_bytes": 3743744,
+          "scratch_bytes": 4096
+        },
+        "before": {
+          "combined_retained_bytes": 6844416,
+          "free_bytes": 12344344576,
+          "free_inodes": 6108653,
+          "global_retained_bytes": 1112358912,
+          "ram_available_bytes": 7148793856,
+          "retained_bytes": 3739648,
+          "scratch_bytes": 4091904
+        },
+        "host_pids_checked": 168,
+        "observed_free_delta_bytes": 4608000,
+        "protected_files": 7308,
+        "python_financial_calls": 0,
+        "removed": [
+          {
+            "allocated_file_bytes": 1794048,
+            "files": 356,
+            "path": ".maturin/q121-16-7/attempt-001/carry-authority-source-02/scratch/pytest",
+            "symlinks": {}
+          }
+        ],
+        "source_artifact_evidence_preserved": true,
+        "status": "PASS_HOST_VERIFIED_CLEANUP",
+        "stop_reason": null,
+        "wall_seconds": 20.26556705101393
+      },
+      "commands": {
+        "pure": {
+          "status": "FAIL_RETAINED",
+          "stop_reason": "ValueError: COMMAND_NONZERO",
+          "wall_seconds": 40.721916208043694
+        }
+      },
+      "lane": ".maturin/q121-16-7/attempt-001/carry-authority-source-02"
+    },
+    {
+      "cleanup": {
+        "after": {
+          "combined_retained_bytes": 10694656,
+          "free_bytes": 12375560192,
+          "free_inodes": 6109243,
+          "global_retained_bytes": 1116205056,
+          "ram_available_bytes": 7132266496,
+          "retained_bytes": 3723264,
+          "scratch_bytes": 4096
+        },
+        "before": {
+          "combined_retained_bytes": 10686464,
+          "free_bytes": 12355006464,
+          "free_inodes": 6104443,
+          "global_retained_bytes": 1116200960,
+          "ram_available_bytes": 7150354432,
+          "retained_bytes": 3719168,
+          "scratch_bytes": 20570112
+        },
+        "host_pids_checked": 166,
+        "observed_free_delta_bytes": 20553728,
+        "protected_files": 7330,
+        "python_financial_calls": 0,
+        "removed": [
+          {
+            "allocated_file_bytes": 14245888,
+            "files": 3258,
+            "path": ".maturin/q121-16-7/attempt-001/carry-authority-source-03/scratch/pytest",
+            "symlinks": {}
+          }
+        ],
+        "source_artifact_evidence_preserved": true,
+        "status": "PASS_HOST_VERIFIED_CLEANUP",
+        "stop_reason": null,
+        "wall_seconds": 20.67355450009927
+      },
+      "commands": {
+        "pure": {
+          "status": "FAIL_RETAINED",
+          "stop_reason": "builtins.ValueError: capacity complete-command/exit time guard",
+          "wall_seconds": 151.69776248396374
+        }
+      },
+      "lane": ".maturin/q121-16-7/attempt-001/carry-authority-source-03"
+    },
+    {
+      "cleanup": {
+        "after": {
+          "combined_retained_bytes": 15114240,
+          "free_bytes": 12366766080,
+          "free_inodes": 6108854,
+          "global_retained_bytes": 1120628736,
+          "ram_available_bytes": 7162515456,
+          "retained_bytes": 4374528,
+          "scratch_bytes": 4096
+        },
+        "before": {
+          "combined_retained_bytes": 15110144,
+          "free_bytes": 12331962368,
+          "free_inodes": 6100610,
+          "global_retained_bytes": 1120624640,
+          "ram_available_bytes": 7198965760,
+          "retained_bytes": 4370432,
+          "scratch_bytes": 34897920
+        },
+        "host_pids_checked": 172,
+        "observed_free_delta_bytes": 34803712,
+        "protected_files": 8036,
+        "python_financial_calls": 0,
+        "removed": [
+          {
+            "allocated_file_bytes": 24940544,
+            "files": 5815,
+            "path": ".maturin/q121-16-7/attempt-001/carry-authority-source-04/scratch/pytest",
+            "symlinks": {}
+          }
+        ],
+        "source_artifact_evidence_preserved": true,
+        "status": "PASS_HOST_VERIFIED_CLEANUP",
+        "stop_reason": null,
+        "wall_seconds": 21.250471509061754
+      },
+      "commands": {
+        "pure": {
+          "status": "FAIL_RETAINED",
+          "stop_reason": "builtins.ValueError: capacity complete-command/exit time guard",
+          "wall_seconds": 204.33570586517453
+        }
+      },
+      "lane": ".maturin/q121-16-7/attempt-001/carry-authority-source-04"
+    },
+    {
+      "cleanup": {
+        "after": {
+          "combined_retained_bytes": 20828160,
+          "free_bytes": 12360028160,
+          "free_inodes": 6108253,
+          "global_retained_bytes": 1126342656,
+          "ram_available_bytes": 7140048896,
+          "retained_bytes": 5656576,
+          "scratch_bytes": 4096
+        },
+        "before": {
+          "combined_retained_bytes": 20824064,
+          "free_bytes": 12295237632,
+          "free_inodes": 6092620,
+          "global_retained_bytes": 1126338560,
+          "ram_available_bytes": 7150768128,
+          "retained_bytes": 5652480,
+          "scratch_bytes": 64819200
+        },
+        "host_pids_checked": 172,
+        "observed_free_delta_bytes": 64790528,
+        "protected_files": 8622,
+        "python_financial_calls": 0,
+        "removed": [
+          {
+            "allocated_file_bytes": 47005696,
+            "files": 11288,
+            "path": ".maturin/q121-16-7/attempt-001/carry-authority-source-05/scratch/pytest",
+            "symlinks": {}
+          }
+        ],
+        "source_artifact_evidence_preserved": true,
+        "status": "PASS_HOST_VERIFIED_CLEANUP",
+        "stop_reason": null,
+        "wall_seconds": 24.059367452049628
+      },
+      "commands": {
+        "architecture": {
+          "status": "PASS",
+          "stop_reason": null,
+          "wall_seconds": 44.758049527183175
+        },
+        "pure": {
+          "status": "PASS",
+          "stop_reason": null,
+          "wall_seconds": 389.84724626899697
+        }
+      },
+      "lane": ".maturin/q121-16-7/attempt-001/carry-authority-source-05"
+    }
+  ],
+  "builds": 0,
+  "combined_retained_cap_bytes": 33554432,
+  "command_custody_seconds": 870.5415982543491,
+  "current_distinct_nodes": 218,
+  "deadline_utc": "2026-11-16T01:10:20Z",
+  "evidence_pins": {
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-01/cleanup/receipt.json": "5e33f760d059841551eceb7a0626ad6bfb1b28885721640e85c7882bc555ec00",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-01/commands/pure/custody.json": "5e7ac023fdf4c8ef23ea579a4dcf186b6fdd3dbf7559d8d37764089c8460510f",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-01/commands/pure/receipt.json": "244ed986c940a27be4556b9d8b95663216a4cb0a814420641adc4af16db2fd98",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-01/seal.json": "226156bc8a2819ad8b84d2b6f70394b2427b8e5823b8001b997d37013bdc0f5e",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-02/cleanup/receipt.json": "c45a9f87fcce642c55be18ce2f8106b9a3d1e7de22f161e06888b4682cfa4037",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-02/commands/pure/custody.json": "4686d72d8e04607901c8760b64370ea0e89b285682dbdc21eac8a0c7e0cb8a82",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-02/commands/pure/receipt.json": "c4442b31867e65fae508a837764e320226eb84c06a0095c23f138879e50e0025",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-02/seal.json": "35fe060ea460e7464c0d9dd1663da3ea65f5b825a6df16d8687e70e285a49c7d",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-03/cleanup/receipt.json": "3314204b0f5a4df23c80996c93098a950950351e76a5f234c31c288137a6a2c8",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-03/commands/pure/custody.json": "22cc3afb26fb0922c3c6d7a09807f6ce984a309b4576bec0ee5fc2e8c7075dd2",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-03/commands/pure/receipt.json": "58764f2d9ec29bea87fb2c1c815e7cdf32362929019e331c4a13bbb5e038b2e8",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-03/seal.json": "b926bbdcd9975e92f69793815a95d5981d24167f7e13874c79aec9045105de8a",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-04/cleanup/receipt.json": "889f2a538d30216789033aa7975f332f9b90b57cd04250ef6765b4ef02bce117",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-04/commands/pure/custody.json": "4ee783abedbe033d08f5dfffe62109aa783a8522a0a9e5211d6d4a71ed97a947",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-04/commands/pure/receipt.json": "58043c786fbcf4c64b25acb41f1bdc69e390e26889c0be06177650eeb5f234b6",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-04/seal.json": "a8058805e785b3f9642af7a2831a8b10335247a602f2f7792678ca9526bd797c",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-05/cleanup/receipt.json": "c76797b9acd64b59511f561ab78f59ce22ab80e274f73df69691602144a6cf55",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-05/commands/architecture/custody.json": "c393e3727d4e5c906b6d5df2d18fdec7e1b7b9859bbf73196c98a4ef0bbe961e",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-05/commands/architecture/receipt.json": "0fc9bca09cb1eac6c7279ecc9507a29a91311db9ee664e5a95c6c9d227725b4f",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-05/commands/pure/custody.json": "e01c07cf67abc5a86458b3fffa8781096de8a8708ed5829251bf1cc4a6ddfabe",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-05/commands/pure/receipt.json": "8935043d099b8dcf057aa862cdc21e13d8529545dcc13df24f449dd139de3ac5",
+    ".maturin/q121-16-7/attempt-001/carry-authority-source-05/seal.json": "f43b42d1801283c8d01f700f36fc63676ad08ddcf3a2b27ce31e3e93d7762b84"
+  },
+  "final_resources": {
+    "combined_retained_bytes": 20828160,
+    "free_bytes": 12360028160,
+    "free_inodes": 6108253,
+    "global_retained_bytes": 1126342656,
+    "ram_available_bytes": 7140048896,
+    "retained_bytes": 5656576,
+    "scratch_bytes": 4096
+  },
+  "fresh_current_nodes": 187,
+  "full_runtime_admitted": false,
+  "host_cleanup": "PASS_FIVE_EXACT_LANES",
+  "host_cleanup_seconds": 105.73581106029451,
+  "limitations": [
+    "entry source tests are not a current public financial study",
+    "additional request-store unit regressions do not authenticate the current 114-body production dependency closure",
+    "all historical source/time FAILs and their costs remain",
+    "full work/public metadata capacity and unchanged full Carry study are not admitted"
+  ],
+  "native_calls": 0,
+  "new_financial_accounts": 0,
+  "new_timeout_nodes": 23,
+  "optimizer_proposals": 0,
+  "peak_scratch_bytes": 64819200,
+  "peak_tree_rss_bytes": 237469696,
+  "phase": "Q121-16.7",
+  "preparation_114_current_dependency_requalification": false,
+  "prospective_cumulative_seconds": 1200,
+  "registered_pure_seconds": 540,
+  "retained_failures": 4,
+  "schema": "quantbt.q121167.carry_authority_source_result.v1",
+  "source_pure_opt_in_maximum_seconds": 600,
+  "source_timeout_default_seconds": 180,
+  "status": "PASS_ENTRY_AUTHORITY_AND_SOURCE_TIMEOUT_NOT_RUNTIME_ADMISSION",
+  "total_recorded_seconds": 976.2774093146436,
+  "verified_reused_nodes": 31,
+  "whole_phase_qualified": false
+}

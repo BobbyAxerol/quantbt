@@ -1,0 +1,25 @@
+{
+  "child_high_water_rss_bytes": 310857728,
+  "command": [
+    "/root/bobby/pool_alpha/.venv/bin/python",
+    "-B",
+    "tools/q121_runtime/pytest_runner.py",
+    "-q",
+    "tests/products_q12106",
+    "tests/carry_q12105",
+    "tests/accounting_q12104",
+    "tests/test_q12105_funding_clock.py",
+    "--junitxml=.maturin/q121-06/attempt-001/native-final.xml"
+  ],
+  "exit_code": 0,
+  "log_sha256": "813bbbffeba649a013cfbb36edbbb833693ea3b55af248d7f0b50e6c6f9d44af",
+  "observed_tree_peak_rss_bytes": 303894528,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12106.command.v1",
+  "source_pins_sha256": "0658f7bf7ff25ccdde35fa771fefd2e2ce53f5922fb833113e092335e5597172",
+  "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 8.045775237958878
+}

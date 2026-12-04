@@ -167,7 +167,7 @@ def _request(**updates) -> BacktestRequest:
         "endpoint_mode": "orders",
         "input_mode": "orders",
         "requested_backend": "auto",
-        "execution_contract_id": "event_lifecycle_v3_next_open",
+        "execution_contract_id": "event_lifecycle_v2_next_bar_close",
         "strategy_mode": StrategyMode.STATIC_COMMANDS,
         "workload": WorkloadClass.STATIC_COMMAND_TAPE,
         "profile": RunProfile.AUDIT,

@@ -1,0 +1,167 @@
+{
+  "claim": "V11-16 technical five-cutoff synthetic owner and joined postings, no full V11-16 claim",
+  "cleanup_readout": {
+    "actual_lane_bytes_after_cleanup": 466944,
+    "bytes_reclaimed": 32768,
+    "collective_retained_before_cleanup_receipt": 536604672,
+    "inodes_reclaimed": 8,
+    "protected_hashes": 84,
+    "raw_helper_reported_retained_bytes": 327680,
+    "raw_helper_scope": "A104 directory"
+  },
+  "elapsed_seconds": 14.318456174340099,
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "evidence": {
+    "admission": {
+      "bytes": 13134,
+      "path": ".maturin/convergence-acceptance/attempt-113/entry.json",
+      "sha256": "9656aa76485d92c18d6acb7b92f8acd907b55531dd6ad510bb642bd858131195"
+    },
+    "cleanup": {
+      "bytes": 455,
+      "path": ".maturin/convergence-acceptance/attempt-113/run/cleanup-receipt.json",
+      "sha256": "a713c7ec60f6ec875fd5c355f50a666412e4c0da2aa9f872d3bae244e07fcdee"
+    },
+    "execution": {
+      "bytes": 9014,
+      "path": ".maturin/convergence-acceptance/attempt-113/run/execution-receipt.json",
+      "sha256": "964172e45a4e758a46508a0eb9d017bd47745ea9f6e41254cd4cfa21a274273d"
+    }
+  },
+  "full_v11_16": false,
+  "hosted_ci_dispatched": false,
+  "literal": {
+    "continuous_extrema": "UNAVAILABLE",
+    "cutoffs": [
+      5,
+      8,
+      20,
+      21,
+      25
+    ],
+    "eligible_margin_pairs": [
+      [
+        200,
+        50
+      ],
+      [
+        400,
+        100
+      ],
+      [
+        200,
+        50
+      ]
+    ],
+    "lots": [
+      10,
+      20,
+      10,
+      10,
+      10
+    ],
+    "original_reads": 0,
+    "ri_f_looks": 0,
+    "stale_cutoffs": [
+      21,
+      25
+    ]
+  },
+  "open": "Original venue/layer/account/observer authentication and RI-05 qualification",
+  "roles": {
+    "direct": {
+      "cutoff_pages": {
+        "20": {
+          "bytes": 16917,
+          "path": ".maturin/convergence-acceptance/attempt-113/run/direct/cutoff-20.json",
+          "sha256": "f7a606e852dbd3da10c31ddc01c6b49a7656334d3b86fdb04b3d8ed44c3074d4"
+        },
+        "21": {
+          "bytes": 17094,
+          "path": ".maturin/convergence-acceptance/attempt-113/run/direct/cutoff-21.json",
+          "sha256": "c9338f064ddcd777ed80550745f8bd5b4c8727951cff9c348ff18722c93f8b1f"
+        },
+        "25": {
+          "bytes": 17093,
+          "path": ".maturin/convergence-acceptance/attempt-113/run/direct/cutoff-25.json",
+          "sha256": "1b45ae027899e9904cae369c2bab9cc4e4040cfb6b77907ae62a9055bb23e3a5"
+        },
+        "5": {
+          "bytes": 12672,
+          "path": ".maturin/convergence-acceptance/attempt-113/run/direct/cutoff-5.json",
+          "sha256": "d2a9f3ecea2ff14b471d22db3be426ae7676da5f6db4740c6206ceff0e4e54c0"
+        },
+        "8": {
+          "bytes": 15351,
+          "path": ".maturin/convergence-acceptance/attempt-113/run/direct/cutoff-8.json",
+          "sha256": "693da86c96ccd095876d28967fdaf46c5fc676ef90c078b938e5720e7f4d3a03"
+        }
+      },
+      "observations": 5,
+      "origin": {
+        "bytes": 672,
+        "path": ".maturin/convergence-acceptance/attempt-113/run/direct/origin.json",
+        "sha256": "4dea4946675e02a9e9e53525222b33cff7f040a688a2c5fb2ad251ea1836d30a"
+      },
+      "requests": {
+        "bytes": 66124,
+        "path": ".maturin/convergence-acceptance/attempt-113/run/direct/registered-synthetic-requests.json",
+        "sha256": "9e9f3725fba6793e58513c1190e3b083872800c7ec791a2cc9124e777d5288e5"
+      },
+      "snapshot_receipt": {
+        "bytes": 4686,
+        "path": ".maturin/convergence-acceptance/attempt-113/run/direct/five-cutoff.json",
+        "sha256": "3b0789a895da4bab865d84bb9ca598bc101c00faaf0766ff0e2def99dd757e3f"
+      }
+    },
+    "rebuilt": {
+      "cutoff_pages": {
+        "20": {
+          "bytes": 16917,
+          "path": ".maturin/convergence-acceptance/attempt-113/run/rebuilt/cutoff-20.json",
+          "sha256": "f7a606e852dbd3da10c31ddc01c6b49a7656334d3b86fdb04b3d8ed44c3074d4"
+        },
+        "21": {
+          "bytes": 17094,
+          "path": ".maturin/convergence-acceptance/attempt-113/run/rebuilt/cutoff-21.json",
+          "sha256": "c9338f064ddcd777ed80550745f8bd5b4c8727951cff9c348ff18722c93f8b1f"
+        },
+        "25": {
+          "bytes": 17093,
+          "path": ".maturin/convergence-acceptance/attempt-113/run/rebuilt/cutoff-25.json",
+          "sha256": "1b45ae027899e9904cae369c2bab9cc4e4040cfb6b77907ae62a9055bb23e3a5"
+        },
+        "5": {
+          "bytes": 12672,
+          "path": ".maturin/convergence-acceptance/attempt-113/run/rebuilt/cutoff-5.json",
+          "sha256": "d2a9f3ecea2ff14b471d22db3be426ae7676da5f6db4740c6206ceff0e4e54c0"
+        },
+        "8": {
+          "bytes": 15351,
+          "path": ".maturin/convergence-acceptance/attempt-113/run/rebuilt/cutoff-8.json",
+          "sha256": "693da86c96ccd095876d28967fdaf46c5fc676ef90c078b938e5720e7f4d3a03"
+        }
+      },
+      "observations": 5,
+      "origin": {
+        "bytes": 675,
+        "path": ".maturin/convergence-acceptance/attempt-113/run/rebuilt/origin.json",
+        "sha256": "af3cd513ba01f49cc34a53ca9b41ab79468da079025e68c3b70c8e7f002fa2db"
+      },
+      "requests": {
+        "bytes": 66124,
+        "path": ".maturin/convergence-acceptance/attempt-113/run/rebuilt/registered-synthetic-requests.json",
+        "sha256": "9e9f3725fba6793e58513c1190e3b083872800c7ec791a2cc9124e777d5288e5"
+      },
+      "snapshot_receipt": {
+        "bytes": 4692,
+        "path": ".maturin/convergence-acceptance/attempt-113/run/rebuilt/five-cutoff.json",
+        "sha256": "79e92156b3c9a606c14bf35ad240e00716f5df85498c33de65e16ec5fbfe4139"
+      }
+    }
+  },
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "schema": "quantbt.convergence.ri_v11_16_five_cutoff_current_receipt.v1",
+  "status": "PASS_SCOPED_RI_V11_16_COMMITTED_FIVE_CUTOFF_BOTH_A090_ROLES",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912"
+}

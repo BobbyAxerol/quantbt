@@ -1,0 +1,471 @@
+{
+  "status": "PASS_SCOPED_A090_OMA_INT06_JOIN_AND_RESTORE_BOTH_ROLES",
+  "checkout": "1762d688abbe370c61f4a16be5e954923135f798",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-141/entry.json",
+    "sha256": "6b43acebe97f751bf9254fc0e8c8281fb79e6b4a3e26ef48f3767f978bf0b920",
+    "bytes": 114869
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-141/run/execution-receipt.json",
+    "sha256": "a8b5734e37cfd4ca15c50b336c015381936aaea590bb3b97d71fc216d5e74d1b",
+    "bytes": 19257
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-141/run/cleanup-receipt.json",
+    "sha256": "da8862e18e83335a20f0e5e3ffab31d1fced27aadb09f9afd08d0d19ead4adef",
+    "bytes": 454
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 3162112,
+    "actual_free_inodes_delta": 36,
+    "execution_status": "PASS_SCOPED_A090_OMA_INT06_JOIN_AND_RESTORE_BOTH_ROLES",
+    "global_retained_bytes": 550711296,
+    "processes_reviewed": 177,
+    "protected_hash_count": 655,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/scratch",
+    "retained_bytes": 528384,
+    "status": "PASS_CUSTODY"
+  },
+  "workers": 1,
+  "elapsed_seconds": 53.75455138925463,
+  "peak_observed_tree_rss_bytes": 224604160,
+  "command_terminals": {
+    "cold-direct": {
+      "path": ".maturin/convergence-acceptance/attempt-141/run/commands/cold-direct/receipt.json",
+      "sha256": "80eee2bc7c19372618c720b88127d098055af92161786eee19c5c1d3e21933c7",
+      "bytes": 499
+    },
+    "cold-rebuilt": {
+      "path": ".maturin/convergence-acceptance/attempt-141/run/commands/cold-rebuilt/receipt.json",
+      "sha256": "425638865be548bfc557eff4da7d6bc6751be3265759453e3ce9b21075358ea7",
+      "bytes": 499
+    },
+    "detached-direct": {
+      "path": ".maturin/convergence-acceptance/attempt-141/run/commands/detached-direct/receipt.json",
+      "sha256": "35d428dbc3a4d038d5ab5174437d69f29c19b6ebf0b7cd6ff836a8e7bd6b6d92",
+      "bytes": 499
+    },
+    "detached-rebuilt": {
+      "path": ".maturin/convergence-acceptance/attempt-141/run/commands/detached-rebuilt/receipt.json",
+      "sha256": "301b8a8be187a30b358e74a421449e1ef2657daa6eebfad6de95d0e99bb979ee",
+      "bytes": 500
+    },
+    "join-direct": {
+      "path": ".maturin/convergence-acceptance/attempt-141/run/commands/join-direct/receipt.json",
+      "sha256": "4cc5d4dc649c3ed21d7fa0d40a3da5e5bb8ccfe7abe6210852391186d06a1f9f",
+      "bytes": 499
+    },
+    "join-rebuilt": {
+      "path": ".maturin/convergence-acceptance/attempt-141/run/commands/join-rebuilt/receipt.json",
+      "sha256": "21c0d3ff64a162e27689cfd2453e4c8d0da62f12d9a014d58472574d9ccbffce",
+      "bytes": 500
+    },
+    "oracle": {
+      "path": ".maturin/convergence-acceptance/attempt-141/run/commands/oracle/receipt.json",
+      "sha256": "18640d5f7770dc185feaf9405cf10f0c0bd682a139a0bd24b5b63353c96731c4",
+      "bytes": 498
+    }
+  },
+  "schema": "quantbt.convergence.oma-a141-hedge-funding-and-restore.v1",
+  "roles": {
+    "direct": {
+      "joined_cases": 26,
+      "warm_packet_cases": 4,
+      "fresh_detached_cases": 4,
+      "exact_a060_detached_cases": 4
+    },
+    "rebuilt": {
+      "joined_cases": 26,
+      "warm_packet_cases": 4,
+      "fresh_detached_cases": 4,
+      "exact_a060_detached_cases": 4
+    }
+  },
+  "archives": {
+    "cold-direct-abi.json": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/cold-direct-abi.json.gz",
+        "sha256": "bf2ac9d4f4c7e47b597c66117ac7f9a6c055d2d0cb1fe8cc1633a87652f85230",
+        "bytes": 1329
+      },
+      "raw_bytes": 5535,
+      "raw_sha256": "c814f4154f458c98bcca3162809bf33a8444b12247e4a8297aec9fe78f2cd566"
+    },
+    "cold-direct.json": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/cold-direct.json.gz",
+        "sha256": "8dcaaf9ee09e6e081ed975cbe4553c16eb38b85e8337829fea89ded38dfdcf78",
+        "bytes": 22276
+      },
+      "raw_bytes": 200033,
+      "raw_sha256": "2e05455196d02a18c1a5ad49c09530658be0862d0985d8245eb9701c26c10a82"
+    },
+    "cold-rebuilt-abi.json": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/cold-rebuilt-abi.json.gz",
+        "sha256": "f93e4e576470d2a8eaade90cdcfbc802638adf4377c2447833f47500f0407b6a",
+        "bytes": 1330
+      },
+      "raw_bytes": 5537,
+      "raw_sha256": "4c4038eccf1afacb7cc4bcd95e700ca055a1ddcf4e3e2a0da61c2f8ce95e27f7"
+    },
+    "cold-rebuilt.json": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/cold-rebuilt.json.gz",
+        "sha256": "6da01ce00fa8d52dcae947ef2c78043a1c2a673e05d665d866e75a5f8c02f8ef",
+        "bytes": 22284
+      },
+      "raw_bytes": 200038,
+      "raw_sha256": "6da54782225589cd04bcec2b800a1424b9961c37a57c9a963c5c31996717cff7"
+    },
+    "detached-direct.json": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/detached-direct.json.gz",
+        "sha256": "d94212621bb5bc4104151e19c5d38d331b071cd0ad9e6ff78fca18b943c29b08",
+        "bytes": 13564
+      },
+      "raw_bytes": 340780,
+      "raw_sha256": "97bc96c8414b2aae62d8d6d479c32cc6b9cc2bcbc1056b59f2c7304f9fff67f9"
+    },
+    "detached-rebuilt.json": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/detached-rebuilt.json.gz",
+        "sha256": "b5afcfbf9f831262aaf9799afed5e842cb88e88d00ce68ee20abd80a61f6bbb7",
+        "bytes": 13566
+      },
+      "raw_bytes": 340783,
+      "raw_sha256": "f099d146675bde57d784d078372f2732bec1b28c4ceba8bc3451c8a9276db2d1"
+    },
+    "direct-base_fee-23.bin": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/direct-base_fee-23.bin.gz",
+        "sha256": "21626e93b1d06983eb0eeecb032779939defc0b44141d138cfb21b36a5092c90",
+        "bytes": 4243
+      },
+      "raw_bytes": 28843,
+      "raw_sha256": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9"
+    },
+    "direct-base_fee-24.bin": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/direct-base_fee-24.bin.gz",
+        "sha256": "9a47d5a5149b174c81e310f88ce5b8af14701611286dc437d2095e74492a1f33",
+        "bytes": 4384
+      },
+      "raw_bytes": 29960,
+      "raw_sha256": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8"
+    },
+    "direct-quote_fee-23.bin": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/direct-quote_fee-23.bin.gz",
+        "sha256": "1df157ab6aea17713f9b913a86fc658d87eefee586613ca2e3ada5d7cecdee47",
+        "bytes": 4217
+      },
+      "raw_bytes": 28844,
+      "raw_sha256": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b"
+    },
+    "direct-quote_fee-24.bin": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/direct-quote_fee-24.bin.gz",
+        "sha256": "b443f29ca7f00d10356a7eb06c418fad693c88bff24ea71638d231ff9f90ba99",
+        "bytes": 4362
+      },
+      "raw_bytes": 29961,
+      "raw_sha256": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b"
+    },
+    "join-direct-abi.json": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/join-direct-abi.json.gz",
+        "sha256": "c80e08a1b467bd8dbe6c4805a3fa6fa313ce2b619c444facd1d3ccaa3858f8a5",
+        "bytes": 1329
+      },
+      "raw_bytes": 5535,
+      "raw_sha256": "97b35fd1e1ebded5f16bc9127768a0d13d5c39f582ff435653951a4e98b4e320"
+    },
+    "join-direct.json": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/join-direct.json.gz",
+        "sha256": "809444ae54275100746276f02302bd054148e10cc6a444dfe62eca7180793178",
+        "bytes": 22622
+      },
+      "raw_bytes": 373734,
+      "raw_sha256": "316e549163001d9e4ab556d5a0859f0ba601d2612d144fcd7e7389b5ca0e01fa"
+    },
+    "join-rebuilt-abi.json": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/join-rebuilt-abi.json.gz",
+        "sha256": "2059f553dd5321280d3721ab0cd371cc3d263df38689a32f26cd9ce92e47b103",
+        "bytes": 1329
+      },
+      "raw_bytes": 5537,
+      "raw_sha256": "ac99eabcbfe04f8f717d7280d9807acfa481c9a7b2ea1c230b5ac107c19e1745"
+    },
+    "join-rebuilt.json": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/join-rebuilt.json.gz",
+        "sha256": "af83bcb274c9c2435af44742339ec7164ef659e3880d6f3fd4eb40e8108c65fd",
+        "bytes": 22624
+      },
+      "raw_bytes": 373735,
+      "raw_sha256": "36cd2d7daa2e0a1bfbc8b473300022d1f30aeb3b73b1d62d22e8184009adab3e"
+    },
+    "rebuilt-base_fee-23.bin": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/rebuilt-base_fee-23.bin.gz",
+        "sha256": "21626e93b1d06983eb0eeecb032779939defc0b44141d138cfb21b36a5092c90",
+        "bytes": 4243
+      },
+      "raw_bytes": 28843,
+      "raw_sha256": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9"
+    },
+    "rebuilt-base_fee-24.bin": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/rebuilt-base_fee-24.bin.gz",
+        "sha256": "9a47d5a5149b174c81e310f88ce5b8af14701611286dc437d2095e74492a1f33",
+        "bytes": 4384
+      },
+      "raw_bytes": 29960,
+      "raw_sha256": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8"
+    },
+    "rebuilt-quote_fee-23.bin": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/rebuilt-quote_fee-23.bin.gz",
+        "sha256": "1df157ab6aea17713f9b913a86fc658d87eefee586613ca2e3ada5d7cecdee47",
+        "bytes": 4217
+      },
+      "raw_bytes": 28844,
+      "raw_sha256": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b"
+    },
+    "rebuilt-quote_fee-24.bin": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/rebuilt-quote_fee-24.bin.gz",
+        "sha256": "b443f29ca7f00d10356a7eb06c418fad693c88bff24ea71638d231ff9f90ba99",
+        "bytes": 4362
+      },
+      "raw_bytes": 29961,
+      "raw_sha256": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b"
+    },
+    "verified-join-oracle.json": {
+      "encoded": {
+        "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-141/run/raw/verified-join-oracle.json.gz",
+        "sha256": "94cd61d8747447df4a508028bbc7aa85a823408d92862c13489bdcb70b2eb654",
+        "bytes": 1072
+      },
+      "raw_bytes": 13626,
+      "raw_sha256": "cf87a5d98f8abb4fc80659e81ae2a0e3a139787800fff04a6dd944f8f9e6bb2a"
+    }
+  },
+  "scope": {
+    "requirements": [
+      "OMA:INT-06",
+      "OMA:VAL-01",
+      "OMA:VAL-05"
+    ],
+    "oracle_normalized_sha256": "58e4c5727857a9ed3a00df008ed978c597cca1158efc9d48239494b2edbc9999",
+    "new_external_inputs": 0,
+    "position_fee_and_funding": {
+      "base_fee": {
+        "terminal_hedge_lots": -29700,
+        "debits": [
+          [
+            1,
+            300
+          ]
+        ],
+        "entitlement_at_ns": 21,
+        "entitlement_native_lots": -20000,
+        "funding_economic_count": 20000,
+        "funding_posting_ns": 23
+      },
+      "quote_fee": {
+        "terminal_hedge_lots": -30000,
+        "debits": [
+          [
+            0,
+            3000
+          ]
+        ],
+        "entitlement_at_ns": 21,
+        "entitlement_native_lots": -20000,
+        "funding_economic_count": 20000,
+        "funding_posting_ns": 23
+      }
+    },
+    "late_fill_report_clocks": [
+      22,
+      22,
+      24
+    ],
+    "cancel_report_clocks": [
+      24,
+      24,
+      26
+    ],
+    "replacement_fill_clocks": [
+      28,
+      28,
+      30
+    ],
+    "current_packet_restores_total": 8,
+    "a060_packet_restores_total": 8,
+    "remaining": [
+      "other portfolio profiles and collateral debt/FX authority",
+      "same-account signed RI/APF"
+    ]
+  },
+  "independent_review": {
+    "scope": "A141 retained evidence only",
+    "status": "PASS_SCOPED_REVIEW_CONFIRMED",
+    "reviewer": "RI acceptance subagent",
+    "verified_compressed_and_raw_archives": 19,
+    "verified_protected_files": 47,
+    "same_name_packet_hashes_current_equals_a060": 8,
+    "detached_review_rows": 16,
+    "same_schedule_physical_and_report_parity": true,
+    "nonzero_debt_observed": false,
+    "remaining": [
+      "full owner-backed shared RI/APF readback on this tape",
+      "nonzero debt and FX scopes",
+      "independent final certification candidate review"
+    ]
+  },
+  "historical_ri_readback_join": {
+    "status": "EXACT_HISTORICAL_RI_PACKET_RECEIPT_AND_CURRENT_A141_DETACHED_BINDING",
+    "ri_ref": {
+      "path": "docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.json",
+      "sha256": "d87259ad62675abd55cd86b9feff2267f84e772f8a002e580a18c33b63b03986",
+      "bytes": 34686
+    },
+    "matched_rows": {
+      "direct": {
+        "base_fee-23": {
+          "checkpoint_sha256": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "base_fee-24": {
+          "checkpoint_sha256": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "quote_fee-23": {
+          "checkpoint_sha256": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "quote_fee-24": {
+          "checkpoint_sha256": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        }
+      },
+      "rebuilt": {
+        "base_fee-23": {
+          "checkpoint_sha256": "1a4617b00e7761c61b845e80733d7e306d4ef6504a7af7378037e7af3f834ee9",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "base_fee-24": {
+          "checkpoint_sha256": "8cd3f8340e5ee5d9b31692a97184f0fe0e5a75b8c938ba5bdee1e554be199dc8",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "quote_fee-23": {
+          "checkpoint_sha256": "490ce5bfd7eed192c205d3b0c0dd795d30dba98f9fe8507e9093ba8ef85f748b",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        },
+        "quote_fee-24": {
+          "checkpoint_sha256": "e20b07cdd76c0aa523ac743692848cd88d1cf5387e6c47aa17a13e301b5af22b",
+          "funding_clock": [
+            23,
+            23,
+            26
+          ],
+          "cancel_clock": [
+            24,
+            24,
+            26
+          ],
+          "prefix_fills": 3,
+          "suffix_fills": 1
+        }
+      }
+    },
+    "new_financial_runs": 0,
+    "remaining": "Current typed RI/APF signed owner readback including debt and FX is a separate gate."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "quantbt.q12103.certification_scope.v1",
+  "axes": {
+    "contract_conformance": "RECORDED_BY_FINAL_RUNTIME_SAFETY_REPORT",
+    "observed_data_integration": "NOT_CLAIMED_SYNTHETIC_FOUNDATION",
+    "empirical_model_calibration": "NOT_CLAIMED_NO_ECONOMIC_STUDY"
+  },
+  "execution_scope": ["existing linear bar FullSession", "opt-in typed clock metadata on that owner", "existing generic/numeric/sparse/block/batch FFI"],
+  "resume_scope": "opaque in-process session only plus explicit caller state; not arbitrary full procedure",
+  "not_promoted": ["venue-native latency profile", "debt/currency/claims accounting", "partial package settlement", "full depth/queue realism", "durable full-WFO continuation", "public release pair"],
+  "next_domains": "Q121-04..11 must extend state/operation/clock proofs when adding their own financial semantics"
+}

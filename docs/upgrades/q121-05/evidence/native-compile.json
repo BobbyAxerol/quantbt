@@ -1,0 +1,22 @@
+{
+  "child_high_water_rss_bytes": 384245760,
+  "command": [
+    "cargo",
+    "check",
+    "--manifest-path",
+    "rust/native_event/Cargo.toml",
+    "--offline",
+    "--locked"
+  ],
+  "exit_code": 0,
+  "log_sha256": "9989e4e720b8f66ac1537db7e978a036ca2925cc18dc7c6014eafb91c858bb82",
+  "observed_tree_peak_rss_bytes": 35545088,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12105.command.v1",
+  "source_pins_sha256": "bb0859974d6a47248399fae2636c9cdc1e0ec57ba636c701153b33c6debbb031",
+  "source_scope": "RUST_ONLY",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 48.45401381398551
+}

@@ -1,0 +1,57 @@
+{
+  "clocks": [
+    "decision_ns",
+    "known_at_ns",
+    "scheduled_at_ns",
+    "account_effective_at_ns",
+    "effective_opening_ns"
+  ],
+  "guards": [
+    "POLICY_SCOPE_MISMATCH",
+    "POLICY_DEFINITION_MISMATCH",
+    "POLICY_SERVICE_MISMATCH",
+    "POLICY_CHANGED_BEFORE_OPEN",
+    "POLICY_ACTIVATION_UNKNOWN",
+    "AMBIGUOUS_REVISION",
+    "POLICY_AUTHORITY_REQUIRED",
+    "POLICY_WINDOW_MISMATCH",
+    "POLICY_BALANCE_MISSING",
+    "POLICY_BALANCE_MISMATCH",
+    "POLICY_BALANCE_SCOPE"
+  ],
+  "identity": [
+    "profile_revision",
+    "profile_fingerprint",
+    "source_sha256",
+    "definition_sha256",
+    "account_id",
+    "instrument_id",
+    "venue_symbol",
+    "custody_scope",
+    "margin_scope",
+    "stp_scope",
+    "region",
+    "environment",
+    "legal_entity",
+    "product_family",
+    "service"
+  ],
+  "limits": [
+    "Exact rollout, source conflict applicability and per-account borrowing/collateral inputs need profile/data authority",
+    "No observed fills or exact exchange equivalence inferred from map or profile digest"
+  ],
+  "native_producer": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "ordered_rule_sources": [
+    "explicit account product and service",
+    "existing profile/definition revision window",
+    "Q121 native effective definition and fee owner",
+    "internal constraints and intent"
+  ],
+  "policy_modes": {
+    "current_policy_counterfactual": "Caller consent and independently pinned counterfactual revision/window",
+    "generic_research": "Named mathematical assumptions and synthetic provenance",
+    "historical_as_of": "Account activation and edition known at cutoff; unresolved eligible rollout blocks",
+    "legacy_reproduction": "Preserve earlier contracts and fingerprints"
+  },
+  "schema": "quantbt.oma.rule-provenance.v1"
+}

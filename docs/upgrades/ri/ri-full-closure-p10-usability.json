@@ -1,0 +1,332 @@
+{
+  "schema": "quantbt.ri.full_closure_usability.v1",
+  "status": "LOCAL_QUALIFIED_INDEPENDENT_REVIEW_OPEN",
+  "steps": {
+    "46": "LOCAL_QUALIFIED",
+    "47": "LOCAL_QUALIFIED",
+    "48": "SCOPED_ORIGINALS_WITH_OPEN_STRATA",
+    "49": "SIX_HANDOFFS",
+    "50": "AUTHENTICATED_REVIEW_GATED"
+  },
+  "ri": "3f839ed6d5baf8db17f8e8d5c5ce1c2b26c208e6",
+  "q121": "d0245b4e5ddb4a5ebeb4c195661460cc4588ce69",
+  "source_candidate": {
+    "sha256": "108da08c096fdc5a14892b5baf4af0aa65f7a18f9ae332ddae824e243c9dc284",
+    "bytes": 1428562,
+    "candidate_commit": "36dd63e2c87b6137cb84bf5e7b3a2f02608e8d64",
+    "candidate_tree": "a94704e3e971ed459f5a060d0f04547cec98c138",
+    "exact_parents": [
+      "d0245b4e5ddb4a5ebeb4c195661460cc4588ce69",
+      "3f839ed6d5baf8db17f8e8d5c5ce1c2b26c208e6"
+    ]
+  },
+  "package_members": 819,
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "7ef0cdc85317a4299f4abd8b34f574faf703ee4d957e0bbebbc5ed37caaaabaa",
+      "bytes": 2551305
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "6b8f0cde0c979b58f927d79630830a8fe689e1b0717569324be6b541bd51d725",
+      "bytes": 2147109
+    }
+  },
+  "tests": {
+    "source": {
+      "passed": 63,
+      "elapsed_seconds": 25.122,
+      "sha256": "c25bdabb60e13046b2033a494decd5916d43c0c8a2c84764d58761968e60706d"
+    },
+    "wheel": {
+      "passed": 63,
+      "elapsed_seconds": 24.722,
+      "sha256": "2b133428b96a229da16c2fe928aff1b3c91cb2be2f0b594fb4ef125b259d38a6"
+    }
+  },
+  "supported_surfaces": [
+    "public_python",
+    "cli",
+    "folder",
+    "frames",
+    "local_committed_publication",
+    "headless_png"
+  ],
+  "other_surfaces": {
+    "notebook": "PUBLIC_PYTHON_COMPATIBLE_NO_DISTINCT_RUNTIME_RUN",
+    "portal": "UNQUALIFIED",
+    "per_table_dossier_parquet": "UNQUALIFIED"
+  },
+  "review_handoff": {
+    "schema": "quantbt.ri.pilot_reviewer_handoff.v1",
+    "review_state": "AUTHENTICATED_INDEPENDENT_REVIEWER_REQUIRED",
+    "review_authority": null,
+    "review_receipt": null,
+    "purpose": "Verify source-to-decision usability in the declared roles and scopes",
+    "pilots": [
+      {
+        "id": "RI-PILOT-01",
+        "decision": "ABSTAIN_FROM_STRATEGY_EFFECT",
+        "comparator": "Same opening position, NAV, feed, cost and causal context as the incumbent",
+        "metric": "Paired net USD over the 168-hour registered slice and exposure-adjusted return",
+        "risk": "Different initial exposure and restart inventory confound both retained arms",
+        "role": "Historical development",
+        "workload": "Original two public strategy archives, 169 marks per arm",
+        "required_evidence": "Exact opening exposure and independent regime lineup fixed before the comparison",
+        "owner": "Trend strategy and WFO archive owners",
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-3/attempt-001/public-study-ta-mode4-v2/archive.json",
+          "sha256": "0eb56d4bef7ad1fde37366b86ad6fa3715d030b03c3276301fda5c98afc08bb1"
+        },
+        "original_scope": "SCOPED_QUICK",
+        "historical_review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+        "phase10_new_execution_budget": 0,
+        "decision_rows_sha256": "c22e58492fc4b79907dec47cb07e63458fbbb348e173d22f2d617dad8aa81139"
+      },
+      {
+        "id": "RI-PILOT-02",
+        "decision": "ABSTAIN_NO_ORIGINAL_REVERSION_COHORT",
+        "comparator": "Frozen incumbent recovery or stop rule on the same original campaign roster",
+        "metric": "Observed first recovery by a fixed horizon with failures and right censoring",
+        "risk": "Exclude claims from absent campaigns or claims that assume all censored cases recover",
+        "role": "The adjacent transition calculation is a modeled control only",
+        "workload": "Retained competing-events control; no eligible reversion alpha",
+        "required_evidence": "Authorized revision and full recovered, failed, competed and censored roster",
+        "owner": "Reversion strategy and campaign data owners",
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.json",
+          "sha256": "57e5b4b487351b82bc7e117cd3698bf29171e8829611f9db042c3548409b3454"
+        },
+        "original_scope": "BLOCKED_DATA",
+        "historical_review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+        "phase10_new_execution_budget": 0,
+        "decision_rows_sha256": "c22e58492fc4b79907dec47cb07e63458fbbb348e173d22f2d617dad8aa81139"
+      },
+      {
+        "id": "RI-PILOT-03",
+        "decision": "HYPOTHESIS_REDUCED_SAFETY_SIZE_CAN_LOWER_NET_PNL",
+        "comparator": "Unchanged fixed-size incumbent, same entry, path, fees, costs and 1:1 capital",
+        "metric": "Final realized net PnL on each of the registered OHLC and OLHC paths",
+        "risk": "Retain per-layer inventory, margin, shortfall, fills and residual positions",
+        "falsification": "A nonnegative paired net change on both paths falsifies deterioration in this two-path control",
+        "role": "Static modeled development control",
+        "workload": "Two archived execution-path arms; zero dynamic-policy attempts in Phase 10",
+        "required_evidence": "Exact size intervention ID and fill-linked layer and risk events for the actual dynamic profile",
+        "owner": "Dynamic grid strategy and Q121 owners",
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/cold-source.json",
+          "sha256": "f8d8fccd7cf5c2b757852c3c3752708013006e87258b2a964b572a3c9e41fdbe"
+        },
+        "original_scope": "SCOPED_CONTROL_ONLY",
+        "historical_review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+        "phase10_new_execution_budget": 0,
+        "decision_rows_sha256": "c22e58492fc4b79907dec47cb07e63458fbbb348e173d22f2d617dad8aa81139"
+      },
+      {
+        "id": "RI-PILOT-04",
+        "decision": "ABSTAIN_FAILED_PREFIX_ONLY",
+        "comparator": "Same-capital incumbent with the same opportunity/link roster and operational limits",
+        "metric": "Actual eligible opportunities converting to native fills, with reports for failed and missed origins",
+        "risk": "A committed position can persist through callback failure without a terminal outcome",
+        "role": "Modeled development control",
+        "workload": "One original failed callback prefix",
+        "required_evidence": "Unique opportunity roster, attempted actions, missing and failed cases and terminal feedback",
+        "owner": "Reactive strategy, WFO and native execution owners",
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/reactive_actual_control_result.json",
+          "sha256": "8368ca0e9365dd4baae6e9577ec163133c131df56fb16200e5f76c45b5530652"
+        },
+        "original_scope": "SCOPED_CONTROL_ONLY",
+        "historical_review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+        "phase10_new_execution_budget": 0,
+        "decision_rows_sha256": "c22e58492fc4b79907dec47cb07e63458fbbb348e173d22f2d617dad8aa81139"
+      },
+      {
+        "id": "RI-PILOT-05",
+        "decision": "HYPOTHESIS_FINANCING_EXPLAINS_NET_DIFFERENCE_AT_FIXED_ACTUAL_HEDGE",
+        "comparator": "Same account, actual hedge, clocks, fees and independent non-financing price and execution path",
+        "metric": "Signed net PnL bridge residual after recognized carry and booked fees",
+        "risk": "Separate live delta, outstanding settlement and spendability throughout the account horizon",
+        "falsification": "An actual hedge change invalidates the match; an unexplained matched residual falsifies the financing-only claim",
+        "role": "Historical development inputs with modeled execution",
+        "workload": "Original carry control with 851 daily points and eight native audit fills",
+        "required_evidence": "Actual same-hedge comparator and native recognition, settlement, fee and residual risk clocks",
+        "owner": "Carry strategy, Q121 custody and account owners",
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/result.json",
+          "sha256": "7f791dc3f5c68d012e8931b0768f2de45c41e740a60000f253a84598bb0b2725"
+        },
+        "original_scope": "SCOPED_NATIVE_ORACLE",
+        "historical_review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+        "phase10_new_execution_budget": 0,
+        "decision_rows_sha256": "c22e58492fc4b79907dec47cb07e63458fbbb348e173d22f2d617dad8aa81139"
+      },
+      {
+        "id": "RI-PILOT-06",
+        "decision": "ABSTAIN_FROM_OBSERVED_RESOURCE_DISPLACEMENT",
+        "comparator": "Incumbent P0, Pcash and Pnew on a common capital, resource and eligibility roster",
+        "metric": "Pnew minus Pcash marginal contribution and tail at the original 0.5 bps/day materiality threshold",
+        "risk": "Shared margin and venue or funding capacity can displace incumbent orders even at low return correlation",
+        "role": "Historical modeled shared account",
+        "workload": "Three archived 365-interval contrasts; separate scoped resource disclosure",
+        "required_evidence": "Same real account, context, displaced incumbents, denied or expired origins and capacity clocks",
+        "owner": "APF, portfolio and resource custodians",
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-6/attempt-001/joint-economics-02/public-summary.json",
+          "sha256": "ac1ecde0ae99da571c429e30b39d30554e33158b19d6d2ad78f500ae32a3be96"
+        },
+        "original_scope": "SCOPED_HISTORICAL_APF",
+        "historical_review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+        "phase10_new_execution_budget": 0,
+        "decision_rows_sha256": "c22e58492fc4b79907dec47cb07e63458fbbb348e173d22f2d617dad8aa81139"
+      }
+    ],
+    "critical_interactions": [
+      {
+        "id": "FUNDING_PARTIAL",
+        "status": "ORIGINAL_SCOPED",
+        "remaining": "Same-account causal tape and actual eligibility at cutoff",
+        "owner": "Q121 and carry strategy"
+      },
+      {
+        "id": "RECEIPT_DEBT_MARGIN",
+        "status": "ORIGINAL_SCOPED",
+        "remaining": "Same-account peg/liquidity tape and receipt, debt and spendability joins",
+        "owner": "Q121 receipt/debt"
+      },
+      {
+        "id": "CANCEL_HEDGE_LATE_REPORT",
+        "status": "ORIGINAL_SCOPED",
+        "remaining": "Shared actor timeline and late report availability for the actual switch",
+        "owner": "Q121 native order and hedge"
+      },
+      {
+        "id": "TRIANGLE_FEE_CURRENCY",
+        "status": "RI_PROFILE_GATED",
+        "remaining": "Authorized same-opportunity leg/fill/fee-currency and conversion evidence",
+        "owner": "Q121 arbitrage and archive"
+      },
+      {
+        "id": "RECOGNITION_SETTLEMENT",
+        "status": "RI_PROFILE_GATED",
+        "remaining": "Concurrent economics and cash-settlement clocks on the same registered ledger",
+        "owner": "Q121 financial ledger"
+      },
+      {
+        "id": "PORTFOLIO_RESOURCE_INSERTION",
+        "status": "SCOPED_MODELED_AND_DISCLOSURE",
+        "remaining": "Observed same-capital displaced orders and actual denied/expired capacity roster",
+        "owner": "APF portfolio and Q121 resources"
+      },
+      {
+        "id": "EXECUTION_MISSING_STRESS",
+        "status": "SCOPED_SYNTHETIC",
+        "remaining": "Actual observed-cohort stress marks and execution profile relation",
+        "owner": "APF and production evidence"
+      }
+    ],
+    "installed_examples": {
+      "quick": {
+        "commit": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778",
+        "dossier_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+        "schema": "quantbt.ri.quick_dossier.v1"
+      },
+      "research": {
+        "commit": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+        "dossier_sha256": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+        "schema": "quantbt.ri.research_dossier.v1"
+      },
+      "apf": {
+        "commit": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+        "dossier_sha256": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+        "schema": "quantbt.apf.regime_dossier.v1"
+      }
+    }
+  },
+  "cleanup": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-29T02:47:53.433924+00:00",
+    "admitted_ri": "3f839ed6d5baf8db17f8e8d5c5ce1c2b26c208e6",
+    "workspace_head": "3f839ed6d5baf8db17f8e8d5c5ce1c2b26c208e6",
+    "before": {
+      "bytes": 5394612224,
+      "inodes": 5553483
+    },
+    "after": {
+      "bytes": 5416869888,
+      "inodes": 5556045
+    },
+    "observed_free_bytes": 22257664,
+    "allocated_scratch_bytes": 22253568,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 137,
+    "reviewed_process_entries": 169,
+    "retained_bytes": 7009588
+  },
+  "fresh_financial_runs": 0,
+  "fresh_optimizer_runs": 0,
+  "holdout_looks": 0,
+  "retained_receipt_sha256": {
+    "admission.json": "d090d15c237f9c250d9db9dc82eb21b0deabef1e2488a5e3db4ba8fb13a14d55",
+    "audit_pilot.py": "4b221650900a1e6181dd2e355e7e50388b97e6218764bf2b64353dcfea72a5cf",
+    "build_exact_package.py": "dba4a97be3b885530deb5169bb4e6b915abe4be9c9a0c9e3e61cf50c7e6afc30",
+    "check_test_origins.py": "7a933ab5e1ede7486241aef00503e89d8b3f89f452731de9256b58dc7514f7af",
+    "custody.json": "9d6cf9ca36d121380f6a047f879d67fc96e2c30fc39788b758618ad87d6a6c19",
+    "custody.py": "77a5b49826a6f8218b1e5c3dfd75d47b0966826ff7a7b28dfc2f4b3c091999cc",
+    "journal.jsonl": "80e5aad3ba0259fb4315c0500a219d46c387b20115ac7515206cae791c7d2660",
+    "logs/direct-build-exact.log": "4fd63618ef383dd8ffa831c44e1b7711ed1a5c5d2a9b0909d684cb75049e2034",
+    "logs/direct-build.log": "4905e0ebae5a5bd792cf39334d2d80335c378f466ad14470ed007620b989ad96",
+    "logs/install-wheel.log": "a8d23f8b91689c7acf3e16820f0c306559ebc9402e65b0a9f271381c21126be6",
+    "logs/installed-example-apf.log": "66181a18d4ca0919583577a3e268dd2a1f6d5f62e2e6338a82a9ba9bdb439186",
+    "logs/installed-example-quick.log": "9f51bc7cba87a505b41f626d41266714663b1a6f563e01da30bcf5291f78fea1",
+    "logs/installed-example-research.log": "648ed0039534c2f875eb521b76780e0667d36f8e345587f76251b64401bf4725",
+    "logs/original-pilots-source-current.log": "ceb826a9f1d76bea1b45ebedccd44dee651b18600cc578b866049b16b26535f0",
+    "logs/original-pilots-source.log": "a47acd77bb01948698bd4accc7fd1a1a83bd4949dfe1af57d1704aaf1d306b95",
+    "logs/original-pilots-wheel.log": "7554d3f2eae085d2ff11e5eddedd16783173051822add747500768c00a112059",
+    "logs/pilot-review-handoff.log": "d7da089c123be1840bb8f542e60e26a0702e627c0fc676c0395dcdb2eab27cb2",
+    "logs/retain-candidate.log": "ef269db86a3e03b57b480f5faec15e6932027f325a7cad395b56b116e2ce4c46",
+    "logs/synchronize.log": "4f37a3be932cf59a9c94e6aa8ae2681813707e7a4077af9c546867fe877bfb81",
+    "logs/test-origin-pins.log": "95e46b7b3f5b39b12bf6545c462543186a5c2d55a05a85d53beb64e2123a4ef8",
+    "logs/tests-source.log": "c164294c371172f4392d2e3f39b1797f877c76058f5b0fbb789a15bc7541a91f",
+    "logs/tests-wheel.log": "cd3d58d4fdcbd5372c11e87d39fbc4d781be87a4e71d53e92858fac14aba126d",
+    "pilot_readback.py": "3dbd66a99e0cc1b68de0253b0139421720ad4b26a3621ab7aebb5c9f5773b782",
+    "pilot_review.json": "efc31ffb0d05b8f3365a6a9335b009e6f0c65191be54f9c4f04493f37fe19f62",
+    "prune.py": "db09a9e2c3eb90662914238a2b5f661f11d9684086229e54accb0aa884e97fb0",
+    "qualify_reports.sh": "691392be211b3d7c1d95960498bf0bb16c17420cbd769dbae0a0100f2a21f7ee",
+    "retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "retained-control/candidate-parent-relative.pack": "108da08c096fdc5a14892b5baf4af0aa65f7a18f9ae332ddae824e243c9dc284",
+    "retained-control/candidate_pack.json": "81757648be4768f57b0377eaa28d9746dd7e1f9d7c426f8bf941ee25a3b3b05d",
+    "retained-control/direct-receipt.json": "e1416f2166d62222a18f42ff0de719ac97aacd9d45e472c493afea00d3db9fbd",
+    "retained-control/installed-examples/apf/COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842",
+    "retained-control/installed-examples/apf/dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+    "retained-control/installed-examples/apf/report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+    "retained-control/installed-examples/apf/ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+    "retained-control/installed-examples/quick/COMMITTED": "d9783bd87354b3a2a711ca4250115d02244c3781bb28c29985e5a6b2438bb531",
+    "retained-control/installed-examples/quick/dossier.json": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+    "retained-control/installed-examples/quick/report.md": "8b5448da287ba7f24c916bc62d08439a3eb1150d8bf5ed560a34f71072b22fb1",
+    "retained-control/installed-examples/quick/ri_manifest.json": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778",
+    "retained-control/installed-examples/research/COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+    "retained-control/installed-examples/research/dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+    "retained-control/installed-examples/research/report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+    "retained-control/installed-examples/research/ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a",
+    "retained-control/inventory.json": "679af9c4acbf126567cfeb81c9a3677d83c574afdb40dfac80482f1039208145",
+    "retained-control/package-source.json": "913f171f1463175614a9ebd26e9a550dc2f2f06bd07c03dec16dc3306bb90ce3",
+    "retained-control/pilot-review-handoff.json": "0f7c8ce2a674e0f926c679e5459fe088bb83cdab1e439883d5a16b96435065d3",
+    "retained-control/pilot-usability-source.json": "c22e58492fc4b79907dec47cb07e63458fbbb348e173d22f2d617dad8aa81139",
+    "retained-control/pilot-usability-wheel.json": "c22e58492fc4b79907dec47cb07e63458fbbb348e173d22f2d617dad8aa81139",
+    "retained-control/plan-admission.patch": "e4a3254241be11ac8e02c77152083a93c8549b78ad386e524e52e6f16b78632b",
+    "retained-control/producer.json": "a35676cd9b7fc9581a1bd79fec9bc9f10f4ab440ee69fc62d63b37f1b87533b3",
+    "retained-control/pytest-source.xml": "c25bdabb60e13046b2033a494decd5916d43c0c8a2c84764d58761968e60706d",
+    "retained-control/pytest-wheel.xml": "2b133428b96a229da16c2fe928aff1b3c91cb2be2f0b594fb4ef125b259d38a6",
+    "retained-control/retirement-direct.json": "fb34c1c5851f847dc78aad9ecf48dbda47334f0aa99ac33c9decf30a2ab50f4e",
+    "retained-control/retirement-source-stage.json": "edb4d7616ceca64b963318aefcbbd48362ae0274ac62d367eb86e473afcbf042",
+    "retained-control/retirement-source-tests.json": "e961d6f92269d08f3b05248319ef8a764f12c6251ac4eac2ca8d92bd65fd57d6",
+    "retained-control/synchronization.json": "913f171f1463175614a9ebd26e9a550dc2f2f06bd07c03dec16dc3306bb90ce3",
+    "retained-control/test-origin-pins.json": "9cb55739c73947d639a0abcb48ae197cce6f6ca9779404881049c560e81e1868",
+    "run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "stage_sync.py": "98667a2bc772a1600848170e57ee961f72f9640e4818dc3038b638959ff0ac19",
+    "suite.txt": "05cab7555fe3757ca000217215db9d025dfae1b2ff2df5b97e58895d529e23e5"
+  }
+}

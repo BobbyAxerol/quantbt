@@ -1,0 +1,52 @@
+{
+  "schema": "quantbt.q12105.rate_unit_binding.v1",
+  "classification": "IMPLEMENTED_CONTRACT_NOT_VENUE_CALIBRATION",
+  "carry_schema": 1,
+  "native_owner": "quantbt_engine::account::carry::CarrySessionV1",
+  "financial_owner": "quantbt_engine::account::native_currency::FinancialAccountV1",
+  "timestamp_unit": "signed int64 nanoseconds",
+  "quantity_and_money": "signed int64 counts at each declared native DecimalQuantumV1; nonnegative custody/liability buckets",
+  "rate_encoding": "ExactDecimalV1 decimal fraction strings, scale <=18, not percent",
+  "funding": {
+    "formula": "-actual_lots * quantity_quantum * multiplier * reference_price * settled_rate",
+    "units": "settlement_currency/event",
+    "reference": "explicit decimal settlement_currency per underlying; supplied local linear instrument profile",
+    "requested_lots_are_entitlement": false,
+    "estimate_posts_cash": false,
+    "correction": "retain_observed_entitlement_v1; append revised_minus_previous at new availability",
+    "schedule": "explicit native event schedule; one payment per entitlement",
+    "legacy_binding": "FundingEventRates v1: exact aligned UTC00/08/16 events; off-bar/different schedules refuse, never fill-forward payments",
+    "legacy_observations": "bare Series retain close-proxy interval convention, not event reference-price parity"
+  },
+  "borrow": {
+    "per_period": "eligible_principal * rate * elapsed_ns / period_ns",
+    "nominal_apr": "same rational law with declared annual day-count denominator",
+    "effective_apy": "eligible_principal * ((1 + APY) ** (elapsed_ns / declared_year_ns) - 1); declared f64 analytical boundary then native quantum",
+    "eligible": "max(principal - free_count,0), after grace; bounded static and known exogenous capacity",
+    "rounding": "per registered accrual event; never aggregate then round",
+    "minimum": "optional positive-eligible/nonzero-rate/nonzero-time per-event minimum; not venue monthly/hourly minimum",
+    "interval_owner": "rate/principal changes close old interval atomically; direct accrual on derived-owned interval is unsupported",
+    "capitalization": "recognized interest moves to principal, no second expense",
+    "repayment": "available native currency only; explicit budget/priority/partial policy",
+    "risk_boundary": "bounded exogenous credit, not collateral-sensitive venue borrow"
+  },
+  "yield": {
+    "distribution": "eligible actual units times declared reward per unit; receivable first, payment is not new income",
+    "rebase": "quantity transformation only; pending locked redemption units transformed together",
+    "share_ratio": "fixed receipt units valued at positive underlying-per-share ratio; one-level only, underlying price freshness retained",
+    "late_derived_entitlement": "requires historical vintage; current profile refuses unsupported late capture"
+  },
+  "claims_and_transfers": {
+    "receivable": "owned economic value, not spendable balance; transfer, income and redemption ownership protected jointly",
+    "redemption": "lock -> partial accepted output claim -> actual payment; cancel returns only unaccepted lock",
+    "transfer": "source-owned claim -> actual destination partial credit or return; fees not refunded implicitly",
+    "terminal": "unpaid claims/debt/locked inventory and pending events retained, no force settlement"
+  },
+  "unsupported_without_later_qualification": [
+    "historical venue-specific quotas, tiers, mark/reference calendars or withdrawal rules without source data",
+    "collateral-sensitive credit/risk integration Q121-07/11/12",
+    "arbitrary callback/intrabar/package mixed carry execution Q121-06/07/08/11/12/15",
+    "durable process, Python strategy or full-WFO recovery",
+    "canonical performance-return series and rendered charts Q121-13/15/16"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "quantbt.q12107.independent_review.v1",
+  "reviewer": "01a1aebe-7421-7931-afe9-cbc1c6cf8e48",
+  "scope": "read-only planner/packet/reservation financial boundaries",
+  "test_execution_by_reviewer": false,
+  "findings": [
+    {"id": "R07-01", "finding": "Fee-only signed rebate can rank as hedge with zero principal capacity", "golden": "cash0, due10, fee rebate10 => fake hedge preview cash10 and shortfall0", "status": "REPRODUCTION_AND_FIX_PENDING"},
+    {"id": "R07-02", "finding": "Foreign auxiliary reservation can be released by zero-cash-PnL fill", "golden": "A cash100 opens linear1 at mark; B reserved10 and due10; A fill wrongly releases B reservation", "status": "REPRODUCTION_AND_FIX_PENDING"}
+  ],
+  "old_receipts": "retained by exact source identity, no rewritten PASS"
+}

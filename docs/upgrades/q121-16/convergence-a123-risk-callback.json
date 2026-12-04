@@ -1,0 +1,66 @@
+{
+  "schema": "quantbt.convergence.q121-a123-risk-callback.v1",
+  "status": "PASS_SCOPED_R12109_RISK_AND_R12105_RESET_BOTH_A090_ROLES",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "archive": {
+    "path": ".maturin/convergence-acceptance/attempt-123/raw-evidence.tar.xz",
+    "sha256": "5adeb7f690590882299ea4a0afb50770530b1d55c4394557e57bef0cdf3376a5",
+    "bytes": 8640
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-123/cleanup.json",
+    "sha256": "f680c8b5dc386518f3154099114c84aa9e89f6d4d51788d84573a80ea781e650",
+    "bytes": 462
+  },
+  "terminal": {
+    "elapsed_s": 8.588566016871482,
+    "entry_sha256": "1aad020b525c3a3a267c94f784f3bedb8f899a69d4c80ffaea715b0eaa407303",
+    "error": null,
+    "roles": {
+      "direct": {
+        "R121-05": 1,
+        "R121-09": 10,
+        "junit_sha256": "10de6ae10ab861aabffab3006a7b5514ebb82ca917d421c302e8e8b4bac741e2",
+        "log_sha256": "68236b1d1c1fbcc05deb93f0db2d1555671146f9ca7a163a8a13e94460b8645e"
+      },
+      "rebuilt": {
+        "R121-05": 1,
+        "R121-09": 10,
+        "junit_sha256": "0d0027e005e1736c1bec4a339ce6cae330f0ce1fe04e0154b5b5c556f1e937da",
+        "log_sha256": "e6609bcf08fb77838de6184004f7411250d08cfa0460bde750b85ca28b5c2e97"
+      }
+    },
+    "scope": "Eight risk input mutations, same-ID scenario and finite planner budget; original poisoned callback reset/Fresh comparison",
+    "status": "PASS_SCOPED_R12109_RISK_AND_R12105_RESET_BOTH_A090_ROLES"
+  },
+  "case_ids_both_roles": [
+    "tests.native_event.test_q12103_ffi::test_q12103_callback_raise_discards_only_unsubmitted_rows_and_preserves_fills",
+    "tests.risk_q12107.test_vintages_and_identity::test_changed_planner_budget_does_not_reuse_exhausted_candidate_report",
+    "tests.risk_q12107.test_vintages_and_identity::test_same_scenario_id_with_changed_content_recomputes_loss",
+    "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[commitment]",
+    "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[due]",
+    "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[fx]",
+    "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[interest]",
+    "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[mark]",
+    "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[profile_content]",
+    "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[profile_revision]",
+    "tests.risk_q12107.test_vintages_and_identity::test_single_input_mutation_matches_fresh_full_recomputation[reservation]"
+  ],
+  "peak_rss_bytes": 205172736,
+  "cleanup_observed": {
+    "archive_sha256": "5adeb7f690590882299ea4a0afb50770530b1d55c4394557e57bef0cdf3376a5",
+    "execution_status": "PASS_SCOPED_R12109_RISK_AND_R12105_RESET_BOTH_A090_ROLES",
+    "free_byte_delta": 106496,
+    "free_inode_delta": 21,
+    "host_processes_checked": 176,
+    "raw_files_verified": 13,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-123/scratch",
+    "status": "PASS_CUSTODY"
+  },
+  "scope": "Ten original R121-09 risk-cache/planner tests and one original R121-05 poisoned-owner reset test per role. A114 remains separate.",
+  "remaining": "The registered synthetic tests leave broader cache workload performance, soak and long retention separate.",
+  "new_wheel_builds": 0,
+  "hosted_ci_runs": 0
+}

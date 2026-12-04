@@ -1,0 +1,381 @@
+{
+  "additional_test_selectors": {
+    "ISS68_DAILY_AND_ZERO": [
+      "tests/test_q12105_funding_clock.py::test_public_legacy_daily_repro_preserves_defaults_and_metadata[min]",
+      "tests/test_q12105_funding_clock.py::test_public_legacy_daily_repro_preserves_defaults_and_metadata[h]",
+      "tests/test_q12105_funding_clock.py::test_public_legacy_daily_repro_preserves_defaults_and_metadata[D]",
+      "tests/test_q12105_funding_clock.py::test_public_daily_observation_contract_sums_each_rate_on_carried_three[h]",
+      "tests/test_q12105_funding_clock.py::test_public_daily_observation_contract_sums_each_rate_on_carried_three[D]",
+      "tests/test_q12105_funding_clock.py::test_public_explicit_zero_is_valid_and_inactive_funding_ignores_missing_stream"
+    ],
+    "ISS68_DAILY_ARBITRAGE": [
+      "tests/test_q12105_funding_clock.py::test_public_issue68_daily_package_preserves_all_carried_settlements[native_vectorized]",
+      "tests/test_q12105_funding_clock.py::test_public_issue68_daily_package_preserves_all_carried_settlements[native_event]"
+    ],
+    "ISS70_SIMULATED_ATOMIC_BOUNDARY": [
+      "tests/packages_q12111/test_public_atomic.py::test_sim_account_atomic_rolls_back_first_leg_when_second_leg_is_insufficient[liquidity]",
+      "tests/packages_q12111/test_public_atomic.py::test_sim_account_atomic_rolls_back_first_leg_when_second_leg_is_insufficient[inventory]"
+    ],
+    "ISS71B_V4_JOINT_PATH": [
+      "tests/q12116/test_event_chronology_owner.py::test_joint_symbol_path_does_not_combine_incompatible_worst_extremes[OHLC]",
+      "tests/q12116/test_event_chronology_owner.py::test_joint_symbol_path_does_not_combine_incompatible_worst_extremes[OLHC]"
+    ],
+    "ISS72_COVARIANCE_ANALYSIS": [
+      "tests/apf_q12114/test_research.py::test_joint_covariance_is_psd_signed_components_reconcile",
+      "tests/apf_q12114/test_capital_risk_public_boundaries.py::test_public_zero_model_variance_keeps_volatility_contributions_undefined"
+    ]
+  },
+  "artifact_receipt": {
+    "path": "docs/upgrades/oma/convergence-a201-active-bar-maintenance-installed.json",
+    "sha256": "585a8b4b6b00d217510ff81aa7bedd3690d7782d64b114f6b9abe3ff28ff9e17"
+  },
+  "artifact_runtime": "8e3c039af5938fd9c4e7f256b21d4d0cd78e9b40",
+  "artifact_runtime_tree": "73258011959eca75c19df7b02ea0ccd0293497d7",
+  "dispositions": {
+    "30": "ALREADY_CLOSED_REGRESSION_ONLY",
+    "41": "ALREADY_CLOSED_REGRESSION_ONLY",
+    "68": "PROPOSE_CLOSE_AFTER_EXACT_HOSTED_CI_AND_DEFAULT_BRANCH_MERGE",
+    "69": "PARTIAL_SPOT_PERP_AND_ORDINARY_QUOTA; TRIARB_DUAL_SPOT_MARGIN_OPEN",
+    "70": "EXECUTABLE_SEQUENTIAL_FAMILY; LEGACY_TRIANGULAR_SPEC_AND_THREE_LEG_ATOMIC_OPEN",
+    "71": "MODELED_RECEIPT_AND_JOINT_PATH; ORIGINAL_AND_LEGACY_ROUTE_OPEN",
+    "72": "DIAGNOSTICS_AVAILABLE; OWNER_SCOPE_DECISION_FOR_MPT_OPTIMIZER"
+  },
+  "elf_sha256": "cda6dae6b11eaefe96a4ee23044b5cda06db8aeba23b3293280151ea91cf73ef",
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-chronology/owner-4137272-afc67d5eb1104860801b4cabcd01ad22/001-3f52609b376b460f8c1f5749b84a4f10/attempted.json": "f59cb909783034b699dcac750bfcf8657a026b0c5fa699188f6ff3d709cc3e14",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-chronology/owner-4137272-afc67d5eb1104860801b4cabcd01ad22/001-3f52609b376b460f8c1f5749b84a4f10/complete.json": "75849e31b38891e88246b9bbc34c16c471bbe8e08939cc345f5f65f7a43883e5",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-chronology/owner-4137272-afc67d5eb1104860801b4cabcd01ad22/001-3f52609b376b460f8c1f5749b84a4f10/session.pkl.gz": "179a5ef01aa16d815f1d10560a45748b671d2eb0da3ab930966a0039c8a9280f",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-chronology/owner-4137272-afc67d5eb1104860801b4cabcd01ad22/002-2a4470305980424b953b0ad454489828/attempted.json": "936a708ad3373266918615c695388fe02d7c5c7fa553e2dc1d7bca1f2bf0ec99",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-chronology/owner-4137272-afc67d5eb1104860801b4cabcd01ad22/002-2a4470305980424b953b0ad454489828/complete.json": "299402615220a97dd473d63f23708a2bd752e6c051e7c18651278480e51c4eb5",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-chronology/owner-4137272-afc67d5eb1104860801b4cabcd01ad22/002-2a4470305980424b953b0ad454489828/session.pkl.gz": "e21d25ded7574cf8bd41123fc076233239adaa4c7beb3d647fa8c6c11aab1902",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-chronology/owner-4137272-afc67d5eb1104860801b4cabcd01ad22/census.json": "b784985fcf0420589ebd9006c1e7e9046b6c68657378ded7d2b8ef310d1ec4cc",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-chronology/owner-4137272-afc67d5eb1104860801b4cabcd01ad22/invocation.json": "7a8dc616d67fbdbac0f49afd3d7bcf9a53c3d84b066ce88b198dc9a7bec9b34a",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-cleanup.json": "9cd36ab5aea8b939d43515413b606a3eeef1bceadce2a99ad13568c8b0e10cb2",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-install.process.json": "b10ad04499247e4caa1ffceb07b2b66a82c54fe5ca4326199f1d0cd68af32d39",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-install.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-install.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-install.time": "9ab6a185b8197cc4a15ae3dcf971e592c57bd226f16602e9ef5f04fd9e8b0e63",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct-origins.json": "cc405b02ac32f90d4b98f7151e2d60747959539ee15d42cd9bb058c79fac48ec",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct.process.json": "07aab72c254ca00626a87640015f7498d69f271abcf187a9464c1a4f7e3dca72",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct.stdout": "8fa3cb141442f08e1bf99e8a6e0fda71ab88bcc8f0cc924358df7d8aabf9b1a9",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct.time": "bb352bfff5ca46f12c302d8e6e94bb06e1237b17b7755b9f2e63bd91ce404c7f",
+    ".maturin/convergence-acceptance/attempt-202-installed/direct.xml": "d409597b2785735ab6b35b836012b5d799281641ef13ce5caf2ed203930211c4",
+    ".maturin/convergence-acceptance/attempt-202-installed/entry.json": "0f21728b0a5155ced851f85bf4a4aad63301f6e5820b7998b692f6e17baa9546",
+    ".maturin/convergence-acceptance/attempt-202-installed/execution.json": "e5833d11c8128395582635d6be236122703235ee24f13db8a05027d55ff617f1",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-chronology/owner-4137504-0d5d0d9314164be5aa8281709c0a0612/001-275fa7868f494f7284476c8847f50e7f/attempted.json": "c4871633f8143e4d1ef2829d7b5308648fe7fd0c1234efdd0f5d0d95e4cc6ee6",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-chronology/owner-4137504-0d5d0d9314164be5aa8281709c0a0612/001-275fa7868f494f7284476c8847f50e7f/complete.json": "30101a2912aabd64636c38d046cf9721fc2facbedec91366290602cb9cc67cdb",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-chronology/owner-4137504-0d5d0d9314164be5aa8281709c0a0612/001-275fa7868f494f7284476c8847f50e7f/session.pkl.gz": "75771370e45bebec9fa339559f88a408769924642a4394f20c011d28d70eceec",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-chronology/owner-4137504-0d5d0d9314164be5aa8281709c0a0612/002-1323b91ab8db46d1a7d14e11c461708e/attempted.json": "884386294bb7ea8db06596d4150e61e6d58e609bb38c3f156b2af4c28bf43e0a",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-chronology/owner-4137504-0d5d0d9314164be5aa8281709c0a0612/002-1323b91ab8db46d1a7d14e11c461708e/complete.json": "4cab3c9531a2cd87ab0ef4dd9f292f64ce27ee667ebc3b5dbc885c41754e97c5",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-chronology/owner-4137504-0d5d0d9314164be5aa8281709c0a0612/002-1323b91ab8db46d1a7d14e11c461708e/session.pkl.gz": "5595f72ed9978db0998364d28e901a3e790d353616dbf0afb234c9270abea3e5",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-chronology/owner-4137504-0d5d0d9314164be5aa8281709c0a0612/census.json": "2c5e4c9a9f7cb8774f26a6d8127b8502abd3864dcfc12f66eae4a667ac9bf635",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-chronology/owner-4137504-0d5d0d9314164be5aa8281709c0a0612/invocation.json": "97883a8f1cc818ba857314721692c42c1aa0479af2763515409c777a0b85d93e",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-cleanup.json": "d65df76eb2d10b5251c8d65e82987b9cec8bf502499a9a4f6fc48fd06b45e851",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-install.process.json": "74a37989ae0ae1507eb0b6c0562199f2c712422c363c8f7ee908854aefa6c6bb",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-install.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-install.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-install.time": "e9e667dbcd1be90077658d5039a020fde6e5a86a8c75e9f823adf806cb215455",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt-origins.json": "e3417552157751d06410b3700e168910f27098383912b6f737e73a6e1808abc2",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt.process.json": "088df90037b4e4d7a620f14c528cbeb259c2196bbe5780d0150cd98b36ac9dac",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt.stdout": "976005c9c826b58ddbdc154b70f06ae82642c63916a7e6dd264ccefca91c5bc8",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt.time": "02aecb187aef6ad3f6c46ca8612161e11e0de84a7f7723ba4dfc563ae139bb30",
+    ".maturin/convergence-acceptance/attempt-202-installed/rebuilt.xml": "b48eda78e57b09007121265aaec41413858a15adcdf477916495ddec19b619f5",
+    ".maturin/convergence-acceptance/attempt-202-prep/github-snapshot.json": "687ae61e75c93a54ac29d261c7ec2aac6f71df9b6d28ff0b6832ca2f8368a539",
+    ".maturin/convergence-acceptance/attempt-202d-installed/direct-cleanup.json": "6cfd781ef778cb2b1cd113ffc96d25eee53e7fce5fdca31eb4b1d9d6c491c7ab",
+    ".maturin/convergence-acceptance/attempt-202d-installed/direct-install.process.json": "b96cd52b7b906aa25e176b28fd8ae98a9b10c961fee5dcd430df724c2d0fd8a9",
+    ".maturin/convergence-acceptance/attempt-202d-installed/direct-install.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202d-installed/direct-install.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202d-installed/direct-install.time": "f923c6d8c49e9b0639d51063e9b123004a8d07d44b08ab28a340e43cb209fb0a",
+    ".maturin/convergence-acceptance/attempt-202d-installed/direct-origins.json": "042515bbf9ee9fbee6fcf6df7f836452ee539b91fd7984867179bf59acb7bb35",
+    ".maturin/convergence-acceptance/attempt-202d-installed/direct.process.json": "8b54f67a864c404aae8c88db43a04197b48df647ffa583be2d52485a02545149",
+    ".maturin/convergence-acceptance/attempt-202d-installed/direct.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202d-installed/direct.stdout": "ad1d4ec4ec6062951b43e04ee2d8f834511e6ef9e0d6f9e62f5975d7fe7c11b8",
+    ".maturin/convergence-acceptance/attempt-202d-installed/direct.time": "692e140115721f890a577580f91dcc18295b2423250c034d051e4022a93b571f",
+    ".maturin/convergence-acceptance/attempt-202d-installed/direct.xml": "2dd98e067c6b7932d06430382ffd43cd441db7768c5702413a9e971ec079c932",
+    ".maturin/convergence-acceptance/attempt-202d-installed/entry.json": "c3c7cfe8e2ba70aa4237343387ad00da019cffc967541a4c33f8db5a100f84e0",
+    ".maturin/convergence-acceptance/attempt-202d-installed/execution.json": "24826e42d04411cb9f2df2c5bef06ace51710ca0a0310710672fccf2ab453dfe",
+    ".maturin/convergence-acceptance/attempt-202d-installed/rebuilt-cleanup.json": "4238862e344a8d653f35ef161a1fbd67be9500acdc554632efbabec8d05cba1b",
+    ".maturin/convergence-acceptance/attempt-202d-installed/rebuilt-install.process.json": "bef7e57fb4b1eaf3f32a579d13c3bf55a6b8707d1493ef6c36e7f60194d96f05",
+    ".maturin/convergence-acceptance/attempt-202d-installed/rebuilt-install.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202d-installed/rebuilt-install.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202d-installed/rebuilt-install.time": "b0b0711ebc4cdca0e47733bf799ae1ad9678a36d677d89b163bcce236f1b42f4",
+    ".maturin/convergence-acceptance/attempt-202d-installed/rebuilt-origins.json": "9b453de726a15a90c7eabffcbf2070e674ff294b28ea2315da02e9941998e867",
+    ".maturin/convergence-acceptance/attempt-202d-installed/rebuilt.process.json": "b514b4185290e3ac25b2c832c036abeec6b5dec49b6b81b675b18f7f47ae6bf9",
+    ".maturin/convergence-acceptance/attempt-202d-installed/rebuilt.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/convergence-acceptance/attempt-202d-installed/rebuilt.stdout": "b7efb69469da0d8ce7da82cd01fb8224f2367a5bf6bc8218904e4061c0f9fcdd",
+    ".maturin/convergence-acceptance/attempt-202d-installed/rebuilt.time": "fb0ac908d2c544edb14eda1e6db478400d61e0cc6f7d828cb0b43ee97d8e2898",
+    ".maturin/convergence-acceptance/attempt-202d-installed/rebuilt.xml": "ab2257033adf683ff786bde34764a2fcae940087947a2a9a0824f55494d84c3c"
+  },
+  "groups": {
+    "ISS30": 6,
+    "ISS41": 8,
+    "ISS68": 16,
+    "ISS68_DAILY_AND_ZERO": 6,
+    "ISS68_DAILY_ARBITRAGE": 2,
+    "ISS69": 23,
+    "ISS70": 13,
+    "ISS70_SIMULATED_ATOMIC_BOUNDARY": 2,
+    "ISS71A": 27,
+    "ISS71B": 4,
+    "ISS71B_V4_JOINT_PATH": 2,
+    "ISS72": 8,
+    "ISS72_COVARIANCE_ANALYSIS": 2
+  },
+  "local_assumptions": [
+    "synthetic fixtures",
+    "NUMBA_DISABLE_JIT=1 for selected Python controls",
+    "same native Rust ELF in independent direct and sdist-rebuilt sites"
+  ],
+  "native_sha256": "b8249f37c90d2b477f75c7779716b0f42921d58623f831bb853a64856708c0b2",
+  "remote": {
+    "ci": {
+      "html_url": "https://github.com/BobbyAxerol/quantbt/blob/main/.github/workflows/ci.yml",
+      "id": 306975164,
+      "name": "CI",
+      "path": ".github/workflows/ci.yml",
+      "state": "active"
+    },
+    "dev": {
+      "protected": false,
+      "ref": "dev",
+      "sha": "a4431380ba149809d16e29bfc78ece0707d5a137"
+    },
+    "integration": {
+      "http_status": 404
+    },
+    "issue68_body_delta_from_register": "one terminal LF, remaining content exact",
+    "issue_30": [
+      {
+        "body_matches_register": false,
+        "body_present": true,
+        "body_sha256": "5c08fe89a66fe2e806ee6da6d98726ca994ce03ad4ba6daa8034c63f73d92ca2",
+        "comments": 0,
+        "comments_match_register": true,
+        "labels": [
+          "enhancement"
+        ],
+        "milestone": null,
+        "number": 30,
+        "state": "closed",
+        "title": "feat: Upgrade Native Event Lifecycle Engine",
+        "updated_at": "2026-07-26T04:25:37Z",
+        "url": "https://github.com/BobbyAxerol/quantbt/issues/30"
+      }
+    ],
+    "issue_41": [
+      {
+        "body_matches_register": false,
+        "body_present": true,
+        "body_sha256": "ad13612702242da2fd14f28f22d91d809ef0dfcdaf99bcf59658a67c65e2563c",
+        "comments": 1,
+        "comments_match_register": true,
+        "labels": [
+          "bug"
+        ],
+        "milestone": null,
+        "number": 41,
+        "state": "closed",
+        "title": "bug: Portfolio engine with long short mode and risk parity mode bug",
+        "updated_at": "2026-07-30T11:19:37Z",
+        "url": "https://github.com/BobbyAxerol/quantbt/issues/41"
+      }
+    ],
+    "issues": [
+      {
+        "body_matches_register": true,
+        "body_present": false,
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "comments": 0,
+        "comments_match_register": true,
+        "labels": [
+          "enhancement"
+        ],
+        "milestone": null,
+        "number": 72,
+        "state": "open",
+        "title": "feat: Thêm Correlation, MI, MPT vào diagnostics or Portfolio Management riêng.",
+        "updated_at": "2026-11-03T09:27:40Z",
+        "url": "https://github.com/BobbyAxerol/quantbt/issues/72"
+      },
+      {
+        "body_matches_register": true,
+        "body_present": true,
+        "body_sha256": "37b7a53362dafff7e4f73c17ff5274a4089d345bee695d578336cbfeba661b4f",
+        "comments": 0,
+        "comments_match_register": true,
+        "labels": [
+          "bug"
+        ],
+        "milestone": null,
+        "number": 71,
+        "state": "open",
+        "title": "bug: Unhedge rebase delta leakage and Independent-leg intrabar high low wick Liquidation Trap",
+        "updated_at": "2026-10-30T10:16:27Z",
+        "url": "https://github.com/BobbyAxerol/quantbt/issues/71"
+      },
+      {
+        "body_matches_register": true,
+        "body_present": true,
+        "body_sha256": "538fcd09420a2d13f39fcd779db6d830c5179bda3388c60cf082d8f3070c169a",
+        "comments": 0,
+        "comments_match_register": true,
+        "labels": [
+          "enhancement"
+        ],
+        "milestone": null,
+        "number": 70,
+        "state": "open",
+        "title": "feat: Hoàn thiện TriangularArbSpec to executable",
+        "updated_at": "2026-10-26T09:37:40Z",
+        "url": "https://github.com/BobbyAxerol/quantbt/issues/70"
+      },
+      {
+        "body_matches_register": true,
+        "body_present": true,
+        "body_sha256": "e6aa1d738d119db57199a48ee8156f73f74f796c8aa3045a5cbb823e3ecca806",
+        "comments": 0,
+        "comments_match_register": true,
+        "labels": [
+          "enhancement"
+        ],
+        "milestone": null,
+        "number": 69,
+        "state": "open",
+        "title": "feat: spot margin cho 2 chân Spot trong TriArbPakage, Arb",
+        "updated_at": "2026-10-26T09:37:02Z",
+        "url": "https://github.com/BobbyAxerol/quantbt/issues/69"
+      },
+      {
+        "body_matches_register": false,
+        "body_present": true,
+        "body_sha256": "885413d79516596fd8d66ea7d78d2e11c9c36a5e3d4b1f3d9a5d5629b5bac4bf",
+        "comments": 0,
+        "comments_match_register": true,
+        "labels": [
+          "bug"
+        ],
+        "milestone": null,
+        "number": 68,
+        "state": "open",
+        "title": "bug: Lỗi Triệt  tiêu Funding trên dữ liệu Funding và Nhầm lần chuỗi định danh Symbols",
+        "updated_at": "2026-10-26T08:30:34Z",
+        "url": "https://github.com/BobbyAxerol/quantbt/issues/68"
+      }
+    ],
+    "main": {
+      "protected": false,
+      "ref": "main",
+      "sha": "d0e6bf8b0290993fcdd0ab1ef2e4c7aa003457a8"
+    },
+    "native": {
+      "html_url": "https://github.com/BobbyAxerol/quantbt/blob/main/.github/workflows/native.yml",
+      "id": 326151391,
+      "name": "Native Event API 0.4 Gate",
+      "path": ".github/workflows/native.yml",
+      "state": "active"
+    },
+    "prs": [],
+    "read_utc": "2026-12-03T09:38:02.389021+00:00",
+    "release": {
+      "html_url": "https://github.com/BobbyAxerol/quantbt/releases/tag/v1.2.0",
+      "published_at": "2026-10-22T22:01:17Z",
+      "tag_name": "v1.2.0"
+    },
+    "repo": {
+      "default_branch": "main",
+      "full_name": "BobbyAxerol/quantbt",
+      "html_url": "https://github.com/BobbyAxerol/quantbt",
+      "open_issues_count": 5,
+      "visibility": "public"
+    }
+  },
+  "remote_actions": {
+    "hosted_ci": false,
+    "issues_changed": false,
+    "pr_created": false,
+    "push": false
+  },
+  "roles_by_lane": {
+    "attempt-202-installed": {
+      "direct": {
+        "cases": 117,
+        "cleanup": {
+          "inventory": [
+            "cache",
+            "mpl",
+            "numba",
+            "site",
+            "tmp",
+            "uv"
+          ],
+          "observed_free_bytes": 44367872,
+          "observed_free_inodes": 920,
+          "rehashed_files": 39,
+          "reviewed_processes": 175,
+          "status": "PASS_CUSTODY"
+        }
+      },
+      "rebuilt": {
+        "cases": 117,
+        "cleanup": {
+          "inventory": [
+            "cache",
+            "mpl",
+            "numba",
+            "site",
+            "tmp",
+            "uv"
+          ],
+          "observed_free_bytes": 44355584,
+          "observed_free_inodes": 920,
+          "rehashed_files": 50,
+          "reviewed_processes": 173,
+          "status": "PASS_CUSTODY"
+        }
+      }
+    },
+    "attempt-202d-installed": {
+      "direct": {
+        "cases": 2,
+        "cleanup": {
+          "inventory": [
+            "cache",
+            "mpl",
+            "numba",
+            "site",
+            "tmp",
+            "uv"
+          ],
+          "observed_free_bytes": 44367872,
+          "observed_free_inodes": 920,
+          "rehashed_files": 21,
+          "reviewed_processes": 173,
+          "status": "PASS_CUSTODY"
+        }
+      },
+      "rebuilt": {
+        "cases": 2,
+        "cleanup": {
+          "inventory": [
+            "cache",
+            "mpl",
+            "numba",
+            "site",
+            "tmp",
+            "uv"
+          ],
+          "observed_free_bytes": 44359680,
+          "observed_free_inodes": 918,
+          "rehashed_files": 32,
+          "reviewed_processes": 172,
+          "status": "PASS_CUSTODY"
+        }
+      }
+    }
+  },
+  "schema": "quantbt.convergence.github_issue_pr_readback.v1",
+  "status": "PASS_SCOPED_REVIEW_AND_INSTALLED_ISSUE_CHECKS",
+  "unique_executed_per_role": 119
+}

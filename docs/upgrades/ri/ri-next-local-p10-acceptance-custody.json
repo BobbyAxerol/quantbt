@@ -1,0 +1,1187 @@
+{
+  "schema": "quantbt.ri.next_local_acceptance_receipt.v1",
+  "phase": "ri-next-local-p10-acceptance-custody",
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-28T23:26:25.953299+00:00",
+  "approvals": {
+    "local": "APPROVED",
+    "further_local": false,
+    "separate": [
+      "holdout",
+      "fresh financial replay",
+      "new optimizer",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "steps": [
+    {
+      "step": 46,
+      "status": "SCOPED_PASS",
+      "observed": "216 exact guide rows, 66 historical evidence entries, 104 receipt assertions and 48 differential rows."
+    },
+    {
+      "step": 47,
+      "status": "SCOPED_PASS",
+      "observed": "136 identical test cases each on exact integrated source, installed wheel and sdist-rebuilt wheel; exact old defaults and three dossier identities through rollback."
+    },
+    {
+      "step": 48,
+      "status": "SCOPED_PASS",
+      "observed": "15991 original owner gap members and original/native hashes verified; restoration gates preserved."
+    },
+    {
+      "step": 49,
+      "status": "SCOPED_PASS",
+      "observed": "Identical Quick work and retained bytes on prior and current installed artifacts, with cold, warm and peak RSS measurements."
+    },
+    {
+      "step": 50,
+      "status": "SCOPED_PASS",
+      "observed": "Commit-by-phase ledger, explicit open owners and decisions, fully hashed inputs and zero disposable scratch."
+    }
+  ],
+  "approved_steps": {
+    "total": 50,
+    "qualified_local": 50,
+    "earlier_phases": [
+      {
+        "phase": 1,
+        "commit": "3fd7545",
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "status": "SCOPED_COMPLETE",
+        "receipt": {
+          "path": "docs/upgrades/ri/ri-next-local-p01-current-interfaces.json",
+          "sha256": "9a789d6da2f52fe840620c7b119265f3ab5b3066fbfd14d93466888edc6a3465"
+        },
+        "technical_debt": {
+          "RI01_12": "Additional route/profile reviews remain owner-scoped; the missing source inventory retains an exact identity."
+        },
+        "original_gaps": {
+          "Q121": "Physical accounts and original historical cost/size cases have their own matched evidence gates.",
+          "study_owner": "HMA stop-mode inputs, E/D traces and original economic materiality remain open.",
+          "independent_reviewer": "Confirmation admission has zero looks and still requires its external inputs."
+        }
+      },
+      {
+        "phase": 2,
+        "commit": "0e51c93",
+        "steps": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "status": "SCOPED_COMPLETE",
+        "receipt": {
+          "path": "docs/upgrades/ri/ri-next-local-p02-economics-controls.json",
+          "sha256": "ce26edd3c62ba1f6968e29f95a47ec9198bcd225954145577cd6da42fdcb20af"
+        },
+        "technical_debt": null,
+        "original_gaps": {
+          "Q121": "Exact original 250 fill to match 500; original historical lab comparison and fully matched cross-route economics.",
+          "RI": "Other currencies, market phases and funding/fee combinations require their own typed scope."
+        }
+      },
+      {
+        "phase": 3,
+        "commit": "939ce0a",
+        "steps": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "status": "SCOPED_COMPLETE",
+        "receipt": {
+          "path": "docs/upgrades/ri/ri-next-local-p03-opportunity-lineage.json",
+          "sha256": "1c872fdd3addbb0f4689ed19e549c8136d16ed5166868f268cdc2f24b7b4d3e9"
+        },
+        "technical_debt": [
+          {
+            "owner": [
+              "RI-05",
+              "RI-10"
+            ],
+            "status": "OPEN",
+            "item": "Richer amendment and shared campaign allocation need exact producer ownership."
+          },
+          {
+            "owner": [
+              "RI-04",
+              "RI-05"
+            ],
+            "status": "OPEN",
+            "item": "Quote-to-cash decomposition has no registered common benchmark or amount basis."
+          }
+        ],
+        "original_gaps": [
+          {
+            "owner": [
+              "Q121",
+              "strategy producer"
+            ],
+            "status": "OPEN",
+            "item": "Original jointly registered funded opportunity/order roster at the same account and horizon."
+          },
+          {
+            "owner": [
+              "Q121"
+            ],
+            "status": "OPEN",
+            "item": "Inherited Q121 custody."
+          }
+        ]
+      },
+      {
+        "phase": 4,
+        "commit": "f9c98ed",
+        "steps": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "status": "SCOPED_COMPLETE",
+        "receipt": {
+          "path": "docs/upgrades/ri/ri-next-local-p04-first-divergence.json",
+          "sha256": "a425a6d2c8c9aa7cd177b835b209d3f482a78ab48e5b956ff6dadfe51be1ed31"
+        },
+        "technical_debt": [
+          {
+            "owner": [
+              "RI-09",
+              "RI-11"
+            ],
+            "status": "OPEN",
+            "item": "Extended stages need multiple ordered events and source-clock validation."
+          }
+        ],
+        "original_gaps": [
+          {
+            "owner": [
+              "Q121",
+              "deployment owner"
+            ],
+            "status": "OPEN",
+            "item": "Matched decision, admission, arrival, carry and marks for original account at common cutoff."
+          },
+          {
+            "owner": [
+              "Q121"
+            ],
+            "status": "OPEN",
+            "item": "Inherited custody."
+          }
+        ]
+      },
+      {
+        "phase": 5,
+        "commit": "e7efc25",
+        "steps": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "status": "SCOPED_COMPLETE",
+        "receipt": {
+          "path": "docs/upgrades/ri/ri-next-local-p05-reactive-migration.json",
+          "sha256": "b43361a41bd2f9636bcb0fb95609f4455eeeaed9006f7f8e04c37aacd0e110b2"
+        },
+        "technical_debt": [
+          {
+            "owner": [
+              "RI-07",
+              "RI-08",
+              "WFO"
+            ],
+            "status": "OPEN",
+            "item": "Multi-instrument state and exact source authority for order, loan and replan evidence."
+          }
+        ],
+        "original_gaps": [
+          {
+            "owner": [
+              "Q121",
+              "WFO",
+              "strategy producer"
+            ],
+            "status": "OPEN",
+            "item": "ORIGINAL_FULL_HORIZON_REGIME_SWITCH_WITH_JOINT_DEBT_AND_ORDER_FEEDBACK_REQUIRED"
+          },
+          {
+            "owner": [
+              "Q121"
+            ],
+            "status": "OPEN",
+            "item": "Inherited custody."
+          }
+        ]
+      },
+      {
+        "phase": 6,
+        "commit": "6599004",
+        "steps": [
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "status": "SCOPED_COMPLETE",
+        "receipt": {
+          "path": "docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.json",
+          "sha256": "57e5b4b487351b82bc7e117cd3698bf29171e8829611f9db042c3548409b3454"
+        },
+        "technical_debt": [
+          {
+            "owner": [
+              "RI-03",
+              "RI-05"
+            ],
+            "status": "OPEN",
+            "item": "Richer age estimation and qualified excursion sampling."
+          }
+        ],
+        "original_gaps": [
+          {
+            "owner": [
+              "Q121",
+              "strategy owners"
+            ],
+            "status": "OPEN",
+            "item": "Matched original campaign prices, cost-adjusted cash and continuous excursions for wider use."
+          },
+          {
+            "owner": [
+              "RI-12"
+            ],
+            "status": "OPEN",
+            "item": "Installed regression for the new recovery path during package qualification."
+          },
+          {
+            "owner": [
+              "Q121"
+            ],
+            "status": "OPEN",
+            "item": "Inherited custody."
+          }
+        ]
+      },
+      {
+        "phase": 7,
+        "commit": "f6b4f6a",
+        "steps": [
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "status": "SCOPED_COMPLETE",
+        "receipt": {
+          "path": "docs/upgrades/ri/ri-next-local-p07-risk-and-slots.json",
+          "sha256": "dc5dfe67bde54077192bab518315ce48a63ab69b21b6317865df2e93a4a9eae7"
+        },
+        "technical_debt": [
+          {
+            "owner": [
+              "RI-09",
+              "RI-10",
+              "Q121"
+            ],
+            "status": "OPEN",
+            "item": "Native bounded scenario authority and scoped APF physical sizing bindings."
+          }
+        ],
+        "original_gaps": [
+          {
+            "owner": [
+              "Q121"
+            ],
+            "status": "OPEN",
+            "item": "Original full cutoff-24 cash-shortfall snapshot."
+          },
+          {
+            "owner": [
+              "Q121",
+              "portfolio owner"
+            ],
+            "status": "OPEN",
+            "items": [
+              "SAME_CAPITAL_MATCHED_SLOT_POLICY_ARMS",
+              "EXACT_CAMPAIGN_OPPORTUNITY_AND_ADMISSION_ROSTER",
+              "REJECT_MISS_EXPIRY_ROSTER",
+              "PRIORITY_AND_RESOURCE_DISPLACEMENT",
+              "FULL_SLOT_PROTECTED_REDUCE_RISK"
+            ]
+          },
+          {
+            "owner": [
+              "Q121"
+            ],
+            "status": "OPEN",
+            "item": "Inherited custody."
+          }
+        ]
+      },
+      {
+        "phase": 8,
+        "commit": "4f571eb",
+        "steps": [
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "status": "SCOPED_COMPLETE",
+        "receipt": {
+          "path": "docs/upgrades/ri/ri-next-local-p08-pilot-usability.json",
+          "sha256": "91fcea9986c181b5d3b79bd3c557c3d2205e297157dd170c81ab45bd30fcd5e0"
+        },
+        "technical_debt": [
+          {
+            "owner": [
+              "RI-05",
+              "RI-11"
+            ],
+            "status": "OPEN",
+            "item": "Exact same-account critical interaction and regime outcome binding."
+          }
+        ],
+        "original_gaps": [
+          {
+            "owner": [
+              "strategy producers",
+              "Q121",
+              "portfolio owner"
+            ],
+            "status": "OPEN",
+            "item": "Original family and common actor/context evidence per pilot."
+          },
+          {
+            "owner": [
+              "independent reviewer"
+            ],
+            "status": "OPEN",
+            "item": "Signed independent scientific usability admission and assessment."
+          },
+          {
+            "owner": [
+              "Q121"
+            ],
+            "status": "OPEN",
+            "item": "Inherited custody."
+          }
+        ]
+      },
+      {
+        "phase": 9,
+        "commit": "8f6b6d1",
+        "steps": [
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        "status": "SCOPED_COMPLETE",
+        "receipt": {
+          "path": "docs/upgrades/ri/ri-next-local-p09-crossfit-and-confirmation.json",
+          "sha256": "2953ac2dbceb774e1f81200fb7a7fa441427bf4543ae1cd9ac8a9f7832082f5b"
+        },
+        "technical_debt": [
+          {
+            "owner": [
+              "RI-06",
+              "RI-07"
+            ],
+            "status": "OPEN",
+            "item": "Broader multi-block cross-fitting, refit uncertainty and procedure definition."
+          }
+        ],
+        "original_gaps": [
+          {
+            "owner": [
+              "WFO",
+              "Mode 5"
+            ],
+            "status": "OPEN",
+            "item": "Same-partition chronological label roster with overlapping state support and exact maturity."
+          },
+          {
+            "owner": [
+              "data owner",
+              "access owner",
+              "independent reviewer"
+            ],
+            "status": "OPEN",
+            "items": [
+              "evaluation_manifest_id",
+              "evaluation_source_sha256",
+              "covered_utc_interval",
+              "registered_origins",
+              "cutoff_utc",
+              "untouched_attestation_id",
+              "current_grant_id",
+              "permitted_development_manifests_and_eligible_revisions",
+              "independent_reviewer",
+              "reviewer_admission_id"
+            ]
+          },
+          {
+            "owner": [
+              "Q121"
+            ],
+            "status": "OPEN",
+            "item": "Inherited custody."
+          }
+        ]
+      }
+    ],
+    "final_phase_steps": [
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  },
+  "baseline": {
+    "ri": "8f6b6d1e61f054ae7ded05c9d3dea525f8ae1ecd",
+    "q121": "04333d69a1866bab73e4eaa3765799fa541f2df6",
+    "q121_terminal_step": 62,
+    "source": "52a11fbdbcd69c4dbc41566e41a145afc75ba9f2",
+    "tree": "22505abdbe3af212358fdcba09b5796915bf2b84",
+    "source_pack": {
+      "sha256": "96c9cb1c82b7312796246a915ba882903017b4f7db638f96a25a67193a90d827",
+      "bytes": 1406837,
+      "candidate_commit": "52a11fbdbcd69c4dbc41566e41a145afc75ba9f2",
+      "candidate_tree": "22505abdbe3af212358fdcba09b5796915bf2b84",
+      "exact_parents": [
+        "04333d69a1866bab73e4eaa3765799fa541f2df6",
+        "8f6b6d1e61f054ae7ded05c9d3dea525f8ae1ecd"
+      ]
+    },
+    "q121_uncommitted_head_admitted": false,
+    "integration_order": "Terminal Q121 source first; RI diagnostics second; approved external merge separate."
+  },
+  "coverage": {
+    "guide_rows": 216,
+    "historical_evidence_entries": 66,
+    "historical_pointer_assertions": 104,
+    "changed_rows": 48,
+    "counts": {
+      "SCOPED": 201,
+      "NOT_ESTABLISHED": 15
+    },
+    "audit": {
+      "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/retained-control/coverage-audit.json",
+      "sha256": "91c38efe3706ed98a51e0c2bc19121f692ce2530bae09689ccc57fccd47e4483"
+    },
+    "additional_scope_upgrade": false
+  },
+  "verification": {
+    "tests_each": 136,
+    "targets": {
+      "source": {
+        "tests": 136,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "result": {
+          "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/retained-control/pytest-source.xml",
+          "sha256": "26d9aaf7d9ffc2389f091c2a9cb970fdb9e6e1eae921b3be2a8f2d8945e23e0e"
+        },
+        "log": {
+          "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/logs/pytest-source.log",
+          "sha256": "962ac83205c4e387eccef1b302aed4af91cac79c2e1ada1a44e35306bd94dc2f"
+        }
+      },
+      "wheel": {
+        "tests": 136,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "result": {
+          "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/retained-control/pytest-wheel.xml",
+          "sha256": "7de6110a7db7609be71e869d1dc8659fdf6ec0841e178140c74510f4572d2f80"
+        },
+        "log": {
+          "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/logs/pytest-wheel.log",
+          "sha256": "859ff41b239db8dc2fd705cc999cb191fb115059d6b79dba4d0453a0212aa22f"
+        }
+      },
+      "sdist-wheel": {
+        "tests": 136,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "result": {
+          "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/retained-control/pytest-sdist-wheel.xml",
+          "sha256": "8fd6b07c8cc07c8e85626b2042fd21ab4058854d7e200aa69dfa6d0b2e9533ff"
+        },
+        "log": {
+          "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/logs/pytest-sdist-wheel.log",
+          "sha256": "bf681a45da5c221bf5f2f82b254719dba95f8599f2508a4d78bdea409397c62b"
+        }
+      }
+    },
+    "sources": {
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "48979f6b4fed1d5548230bba246c48c8d0b5b465f47caec15b4a9da197e0c696",
+        "bytes": 2533030
+      },
+      "sdist": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "27d5d80c4d92bdf36ca2e76befd78495bf674016d290b56a218fe4dc263a5faa",
+        "bytes": 2132824
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "48979f6b4fed1d5548230bba246c48c8d0b5b465f47caec15b4a9da197e0c696",
+        "bytes": 2533030
+      }
+    },
+    "byte_identical_wheels": true,
+    "package_source_members": 814,
+    "installed_carry_closed": [
+      "P06 recovery",
+      "P09 cross-fit"
+    ],
+    "differential": {
+      "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/retained-control/local-differential.json",
+      "sha256": "a569c9410d39aa47e964ae7b5a516b9490cffca429c225e7012d3a8b49db547d"
+    },
+    "rollback": {
+      "prior_wheel_sha256": "46d599e597b5f9837052bbf18875beed5fe83479f76d73d4aaed852abc5abac0",
+      "identities": {
+        "defaults": {
+          "meta_selection": null,
+          "optimization_mode": "none"
+        },
+        "financial_replays": 0,
+        "original_dossiers": {
+          "apf": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+          "quick": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "research": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511"
+        }
+      },
+      "exact_install_log": {
+        "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/logs/install-prior.log",
+        "sha256": "76ea2cd8a5422f8f21b1eb9231f0cc0bfd6ba5eaf73aaf8bd76266c581fd2bbc"
+      }
+    },
+    "benchmark": {
+      "output": {
+        "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+        "fixed_work": {
+          "archives": 1,
+          "marks": 4,
+          "intervals": 3,
+          "repetitions": 11,
+          "workers": 1,
+          "outputs": [
+            "STATE_NET_PNL",
+            "STATE_PERIOD_RETURNS",
+            "EPISODES",
+            "CLOSED_ACTION_RECOVERY"
+          ]
+        },
+        "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+        "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+        "retained_output_bytes": 7170,
+        "service_work": {
+          "normalizations": 1,
+          "cache_hits": 11,
+          "cache_evictions": 0,
+          "financial_replays": 0
+        }
+      },
+      "environments": {
+        "source": {
+          "schema": "quantbt.ri.quick_differential_benchmark.v1",
+          "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+          "fixed_work": {
+            "archives": 1,
+            "marks": 4,
+            "intervals": 3,
+            "repetitions": 11,
+            "workers": 1,
+            "outputs": [
+              "STATE_NET_PNL",
+              "STATE_PERIOD_RETURNS",
+              "EPISODES",
+              "CLOSED_ACTION_RECOVERY"
+            ]
+          },
+          "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "retained_output_bytes": 7170,
+          "service_work": {
+            "normalizations": 1,
+            "cache_hits": 11,
+            "cache_evictions": 0,
+            "financial_replays": 0
+          },
+          "cold_compute_ns": 8339020,
+          "warm_samples_ns": [
+            4476798,
+            4669636,
+            4471919,
+            4512510,
+            4760400,
+            4655182,
+            4503274,
+            4373084,
+            4522149,
+            4399563,
+            4524727
+          ],
+          "warm_median_ns": 4512510,
+          "peak_rss_kib": 174156
+        },
+        "wheel": {
+          "schema": "quantbt.ri.quick_differential_benchmark.v1",
+          "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+          "fixed_work": {
+            "archives": 1,
+            "marks": 4,
+            "intervals": 3,
+            "repetitions": 11,
+            "workers": 1,
+            "outputs": [
+              "STATE_NET_PNL",
+              "STATE_PERIOD_RETURNS",
+              "EPISODES",
+              "CLOSED_ACTION_RECOVERY"
+            ]
+          },
+          "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "retained_output_bytes": 7170,
+          "service_work": {
+            "normalizations": 1,
+            "cache_hits": 11,
+            "cache_evictions": 0,
+            "financial_replays": 0
+          },
+          "cold_compute_ns": 7737237,
+          "warm_samples_ns": [
+            5426890,
+            4594828,
+            4344531,
+            4381732,
+            4291591,
+            4404550,
+            4438849,
+            4412067,
+            4406833,
+            4664365,
+            4434327
+          ],
+          "warm_median_ns": 4412067,
+          "peak_rss_kib": 173608
+        },
+        "sdist-wheel": {
+          "schema": "quantbt.ri.quick_differential_benchmark.v1",
+          "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+          "fixed_work": {
+            "archives": 1,
+            "marks": 4,
+            "intervals": 3,
+            "repetitions": 11,
+            "workers": 1,
+            "outputs": [
+              "STATE_NET_PNL",
+              "STATE_PERIOD_RETURNS",
+              "EPISODES",
+              "CLOSED_ACTION_RECOVERY"
+            ]
+          },
+          "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "retained_output_bytes": 7170,
+          "service_work": {
+            "normalizations": 1,
+            "cache_hits": 11,
+            "cache_evictions": 0,
+            "financial_replays": 0
+          },
+          "cold_compute_ns": 8492771,
+          "warm_samples_ns": [
+            4560076,
+            4905808,
+            4555024,
+            4382005,
+            4349802,
+            5175409,
+            4483857,
+            4676809,
+            4594909,
+            7332813,
+            4492127
+          ],
+          "warm_median_ns": 4560076,
+          "peak_rss_kib": 174260
+        },
+        "prior": {
+          "schema": "quantbt.ri.quick_differential_benchmark.v1",
+          "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+          "fixed_work": {
+            "archives": 1,
+            "marks": 4,
+            "intervals": 3,
+            "repetitions": 11,
+            "workers": 1,
+            "outputs": [
+              "STATE_NET_PNL",
+              "STATE_PERIOD_RETURNS",
+              "EPISODES",
+              "CLOSED_ACTION_RECOVERY"
+            ]
+          },
+          "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "retained_output_bytes": 7170,
+          "service_work": {
+            "normalizations": 1,
+            "cache_hits": 11,
+            "cache_evictions": 0,
+            "financial_replays": 0
+          },
+          "cold_compute_ns": 7888194,
+          "warm_samples_ns": [
+            4659008,
+            6948218,
+            11759316,
+            6622529,
+            4719643,
+            4794062,
+            4745561,
+            6980313,
+            7135173,
+            4746844,
+            4648448
+          ],
+          "warm_median_ns": 4794062,
+          "peak_rss_kib": 173740
+        }
+      },
+      "interpretation": "Local observed latencies for a single archived-size Quick control."
+    }
+  },
+  "q121_custody": {
+    "schema": "quantbt.ri.custody_owner_audit.v1",
+    "status": "OWNER_RECEIPTS_VERIFIED_ORIGINALS_OPEN",
+    "original_q121": {
+      "commit": "cb2eb64eb24aeeb86a8ce9bc72e6a116eb30b83e",
+      "receipt": ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/exit-custody.json",
+      "sha256": "0e2b0a57086d31e844d4eb37ac55f81d25daa6f4beeb60e3d8b3fe1fa09db1b1",
+      "layers": 488
+    },
+    "current_q121": {
+      "commit": "04333d69a1866bab73e4eaa3765799fa541f2df6",
+      "receipt": ".maturin/q121-16-8/attempt-002/physical-action-fx-receipts-62/exit-custody.json",
+      "sha256": "5651012d418d6c0edb5097f9db5f46a5957f90d4b4442364bc582f421e30ee87",
+      "layers": 544
+    },
+    "owner_scan_files": [
+      {
+        "path": ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz",
+        "sha256": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6"
+      },
+      {
+        "path": ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz",
+        "sha256": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050"
+      }
+    ],
+    "verified_historical_rows": 15991,
+    "matching_key_hash_and_disposition": true,
+    "scan_fields": [
+      [
+        "expected_sha256",
+        "observed",
+        "observed_sha256",
+        "path"
+      ],
+      [
+        "expected_sha256",
+        "observed",
+        "observed_sha256",
+        "path"
+      ]
+    ],
+    "external_files_opened": 0,
+    "open": {
+      "guide": {
+        "path": "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_VI.md",
+        "expected_sha256": "2f6390fac60b1271888e905d2cc6d00102150b90cdafb9981cd42577b992352e",
+        "missing": 1
+      },
+      "workstation": {
+        "missing": 15987,
+        "changed": 3
+      }
+    },
+    "native_unchanged": {
+      "wheel": ".maturin/q121-16-8/attempt-002/physical-action-receipt-scope-58/native30/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "7bbd3c56c8d57eb393f441c1505bdd6207f86d7063755fd5ea0e48083e9ce531",
+      "elf_sha256": "707dfe1bad5363a8ab8779a0c39fa95654090675d61463302176fb9067fb994d",
+      "members": 6,
+      "executed": false
+    }
+  },
+  "superseded_checks": [
+    {
+      "check": "Owner scan envelope comparison",
+      "log": {
+        "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/logs/custody-owners.log",
+        "sha256": "cdfcea96e336f8738ca2d8dbe382bd572132aaa912659cb37088de5fbe4f994c"
+      },
+      "resolution": "Preserve both raw scans and compare exact row identity, digest and disposition across scan-specific metadata."
+    }
+  ],
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-12",
+        "Q121",
+        "WFO"
+      ],
+      "status": "OPEN",
+      "item": "Broader matched public WFO, reactive, native, sample/runtime and resource qualification across additional profiles."
+    },
+    {
+      "owner": [
+        "RI-01/03/04/05/06/07/09/10/11"
+      ],
+      "status": "OPEN",
+      "item": "Profile, campaign/clock, risk and multi-block scope retained in the individual phase receipts and guide matrix."
+    }
+  ],
+  "gaps": {
+    "status": "OPEN_EXTERNAL_AND_BROADER_SCOPE",
+    "gates": [
+      {
+        "id": "G01",
+        "owners": [
+          "guide custodian",
+          "workstation custodian",
+          "Q121"
+        ],
+        "impact": "Inherited preservation and release qualification remain blocked.",
+        "next_decision": "Restore exact original hashes or obtain a separately authorized custody disposition."
+      },
+      {
+        "id": "G02",
+        "owners": [
+          "Q121",
+          "account producer",
+          "venue and deployment owners"
+        ],
+        "impact": "Native RI-05 position/exposure/cost and full actor cash, capacity, clock, route and joint-slot conclusions remain limited.",
+        "next_decision": "Join original account/observer, funded opportunity, sizing, cutoff-24 risk, displacement, and decision-to-carry records; review terminal product-funding scope."
+      },
+      {
+        "id": "G03",
+        "owners": [
+          "RI-06",
+          "WFO and Mode 5 producer",
+          "capture owner"
+        ],
+        "impact": "The six native reset identities are scoped. Wider capture mapping and original chronological selection effect remain unqualified.",
+        "next_decision": "Supply capture-to-trial bindings for the wider producer and original eligible, recurrent per-origin matured label and observer roster."
+      },
+      {
+        "id": "G04",
+        "owners": [
+          "WFO",
+          "Q121 and strategy producer"
+        ],
+        "impact": "Complete real regime-switch behavior with pending orders and liabilities remains unqualified.",
+        "next_decision": "Supply the approved, matched original joint-debt and account feedback pair and actual activation records; approve any new replay separately."
+      },
+      {
+        "id": "G05",
+        "owners": [
+          "Regime Lab and strategy producers",
+          "portfolio owner",
+          "RI-05/11"
+        ],
+        "impact": "Historical HMA/E-D, pilot-family mechanism and matched strategy-effect claims remain conditional or blocked.",
+        "next_decision": "Supply original stop modes, E/D traces, matched opening exposure, materiality, original reversion/dynamic family evidence and common context."
+      },
+      {
+        "id": "G06",
+        "owners": [
+          "data owner",
+          "access owner",
+          "independent reviewer"
+        ],
+        "impact": "Independent frozen C0/C1 confirmation and scientific usability review remain open with zero looks.",
+        "next_decision": "Obtain all ten external bindings and reviewer admission before requesting first access.",
+        "bindings": [
+          "evaluation_manifest_id",
+          "evaluation_source_sha256",
+          "covered_utc_interval",
+          "registered_origins",
+          "cutoff_utc",
+          "untouched_attestation_id",
+          "current_grant_id",
+          "permitted_development_manifests_and_eligible_revisions",
+          "independent_reviewer",
+          "reviewer_admission_id"
+        ],
+        "outcomes": 0,
+        "looks": 0
+      },
+      {
+        "id": "G07",
+        "owners": [
+          "RI-12",
+          "release owner"
+        ],
+        "impact": "Qualification covers the exact local affected diagnostics and bounded Quick trial.",
+        "next_decision": "Review any new Q121 terminal, obtain broad workload evidence and request separate CI, merge and release approvals."
+      }
+    ],
+    "unestablished_guide_rows": [
+      {
+        "id": "TAG-08",
+        "guide_line": 1708,
+        "owners": [
+          "RI-03"
+        ],
+        "remaining": {
+          "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+        },
+        "prior_open_receipts": []
+      },
+      {
+        "id": "TAG-10",
+        "guide_line": 1710,
+        "owners": [
+          "RI-03",
+          "RI-07"
+        ],
+        "remaining": {
+          "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+          "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+        },
+        "prior_open_receipts": []
+      },
+      {
+        "id": "MET-02",
+        "guide_line": 1712,
+        "owners": [
+          "RI-04"
+        ],
+        "remaining": {
+          "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+        },
+        "prior_open_receipts": [
+          "ri-04-quick-report"
+        ]
+      },
+      {
+        "id": "FWD-04",
+        "guide_line": 1746,
+        "owners": [
+          "RI-07"
+        ],
+        "remaining": {
+          "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+        },
+        "prior_open_receipts": [
+          "ri-07-evidence-report"
+        ],
+        "response_scope": "Matched full-source and label-response contrasts are verified for one fixed interaction; feature and response residual segmentation and similarity with original policy outcomes remain open."
+      },
+      {
+        "id": "APX-08",
+        "guide_line": 1770,
+        "owners": [
+          "RI-09"
+        ],
+        "remaining": {
+          "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+        },
+        "prior_open_receipts": [],
+        "apf_cohort_scope": "Manifest lineage and absence of authorized venue/collateral fields verified. Original shared collateral/venue crowding and its joint outcome stay open."
+      },
+      {
+        "id": "ALC-05",
+        "guide_line": 1779,
+        "owners": [
+          "RI-10"
+        ],
+        "remaining": {
+          "RI-10": "Matched slot replay and original resource feedback remain open."
+        },
+        "prior_open_receipts": []
+      },
+      {
+        "id": "INT-02",
+        "guide_line": 1790,
+        "owners": [
+          "RI-01",
+          "RI-12"
+        ],
+        "remaining": {
+          "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+          "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+        },
+        "prior_open_receipts": [],
+        "scope_completion": "Admitted slice only"
+      },
+      {
+        "id": "INT-09",
+        "guide_line": 1797,
+        "owners": [
+          "RI-10",
+          "RI-12"
+        ],
+        "remaining": {
+          "RI-10": "Matched slot replay and original resource feedback remain open.",
+          "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+        },
+        "prior_open_receipts": []
+      },
+      {
+        "id": "ACC-03",
+        "guide_line": 1801,
+        "owners": [
+          "RI-02",
+          "RI-12"
+        ],
+        "remaining": {
+          "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+          "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+        },
+        "prior_open_receipts": [],
+        "frozen_runtime_scope": "Checkpoint and current rights controls pass for one bounded retained bank. Sparse long-horizon streams and full cache qualification remain open."
+      },
+      {
+        "id": "V11-01",
+        "guide_line": 2182,
+        "owners": [
+          "RI-01",
+          "RI-12"
+        ],
+        "remaining": {
+          "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+          "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+        },
+        "prior_open_receipts": []
+      },
+      {
+        "id": "V11-16",
+        "guide_line": 2197,
+        "owners": [
+          "RI-05",
+          "RI-09"
+        ],
+        "remaining": {
+          "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+          "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+        },
+        "prior_open_receipts": []
+      },
+      {
+        "id": "V11-17",
+        "guide_line": 2198,
+        "owners": [
+          "RI-05",
+          "RI-07"
+        ],
+        "remaining": {
+          "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+          "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+        },
+        "prior_open_receipts": []
+      },
+      {
+        "id": "V11-27",
+        "guide_line": 2208,
+        "owners": [
+          "RI-06",
+          "RI-07"
+        ],
+        "remaining": {
+          "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+          "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+        },
+        "prior_open_receipts": []
+      },
+      {
+        "id": "V11-28",
+        "guide_line": 2209,
+        "owners": [
+          "RI-07",
+          "RI-08"
+        ],
+        "remaining": {
+          "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+          "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+        },
+        "prior_open_receipts": []
+      },
+      {
+        "id": "V11-30",
+        "guide_line": 2211,
+        "owners": [
+          "RI-05",
+          "RI-07"
+        ],
+        "remaining": {
+          "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+          "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+        },
+        "prior_open_receipts": []
+      }
+    ]
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/admission.json",
+    "sha256": "dbb1c836581fe2c67ea0773975bcaf51e2e10471ed25494c0f3a0756d83bd355"
+  },
+  "admission_plan_patch": {
+    "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/retained-control/plan-admission.patch",
+    "sha256": "d0b64c391676249dcefadb3581622654c752572ff4da1d5522c3d6c9793fbf25"
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/custody.json",
+      "sha256": "a73132b2454e56add1e3d1c01ab43dae65c766a5b0ab8393ed7bdd39e097a55b"
+    },
+    "status": "PASS",
+    "protected_paths": 195,
+    "before": {
+      "bytes": 5397868544,
+      "inodes": 5556734
+    },
+    "after": {
+      "bytes": 5427085312,
+      "inodes": 5560310
+    },
+    "observed_free_bytes": 29216768,
+    "remaining_scratch_bytes": 0,
+    "retained_bytes": 9678734
+  },
+  "next_phase": null
+}

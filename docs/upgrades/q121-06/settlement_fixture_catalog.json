@@ -1,0 +1,57 @@
+{
+  "classification": "PUBLIC_SYNTHETIC",
+  "oracle": "tests/products_q12106/reference_oracle.py",
+  "oracle_sha256": "e8e4bc00ae8842726481eff6ed2644561c68bffc7eda332dbe0113d50f10a834",
+  "packs": [
+    {
+      "cases": 14,
+      "pack_id": "Q12106-EUROPEAN-CASH-OPTIONS-PUBLIC-SYNTHETIC",
+      "path": "tests/products_q12106/fixtures/european_cash_options.json",
+      "sha256": "684e534c1dc588ea8825cddb41d3e56b761d8d7377789d787badf846c148d954"
+    },
+    {
+      "cases": 4,
+      "pack_id": "Q12106-FEES-FX-QUANTITY-UNITS-PUBLIC-SYNTHETIC",
+      "path": "tests/products_q12106/fixtures/fees_fx_quantity_units.json",
+      "sha256": "b75405b0422c1440ea6175772286516e616ecef6dfe90fd3a95fa2ab74412663"
+    },
+    {
+      "cases": 6,
+      "pack_id": "Q12106-GREEKS-KINK-POLICIES-PUBLIC-SYNTHETIC",
+      "path": "tests/products_q12106/fixtures/greeks_and_kink_policies.json",
+      "sha256": "8352948785cd2eac1f6eeaf6c967a726b9498dd5342bb4e10db804a7fa0177f0"
+    },
+    {
+      "cases": 1,
+      "pack_id": "Q12106-INVERSE-FULL-VALUE-PUBLIC-SYNTHETIC",
+      "path": "tests/products_q12106/fixtures/inverse_full_value.json",
+      "sha256": "45993b46313e80de274f31904b8e0186388363c6a8b3533dfe0ba48bc2bf3d6b"
+    },
+    {
+      "cases": 4,
+      "pack_id": "Q12106-INVERSE-COIN-OPTION-PAYOFF-PUBLIC-SYNTHETIC",
+      "path": "tests/products_q12106/fixtures/inverse_option_payoff.json",
+      "sha256": "5fd1c2a13e589befd5b9e661990e97a4531dd7dd7b2c3bc9a3e19ac0eb80bc65"
+    },
+    {
+      "cases": 4,
+      "pack_id": "Q12106-LINEAR-SETTLEMENT-PUBLIC-SYNTHETIC",
+      "path": "tests/products_q12106/fixtures/linear_settlement.json",
+      "sha256": "782277672b7db19eea2585372db68754bdb3e5e7707e9a5cfaea283439944b1d"
+    },
+    {
+      "cases": 1,
+      "pack_id": "Q12106-MIXED-EXPIRY-HEDGE-PUBLIC-SYNTHETIC",
+      "path": "tests/products_q12106/fixtures/mixed_expiry_hedge.json",
+      "sha256": "a2ee187694772e667e5bfaf693d2f26b67b58e6523ad443f65a261df9fd38888"
+    },
+    {
+      "cases": 21,
+      "pack_id": "Q12106-UNSUPPORTED-AND-DOMAIN-POLICIES-PUBLIC-SYNTHETIC",
+      "path": "tests/products_q12106/fixtures/unsupported_conventions.json",
+      "sha256": "f7bef9698e8344eeeb89b631325e0c90f70725293da1f06df984e5ce18b0a3fd"
+    }
+  ],
+  "schema": "quantbt.q12106.fixture_catalog.v1",
+  "scope": "Independent hand calculations plus separately executed native/public assertions; not every analytical fixture state is a native representation"
+}

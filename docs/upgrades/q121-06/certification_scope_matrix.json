@@ -1,0 +1,18 @@
+{
+  "schema": "quantbt.q12106.certification_scope.v1",
+  "capability": "EXPLICIT_VERSIONED_OPT_IN_NO_AUTO_PROMOTION",
+  "axes": {
+    "financial": "QUALIFIED_DECLARED_SUPPLIED_PRODUCT_PROFILE",
+    "causality": "QUALIFIED_LOCAL_FIXING_AND_RISK_KNOWN_AT_PREFIX",
+    "public_route": "QUALIFIED_EXISTING_EXPLICIT_FINANCIAL_FILL_REPLAY_ONLY",
+    "pricing_source": "Existing Black76 cold model or supplied fixed-state marks/derivatives, not a new Rust pricing model",
+    "mixed_matching": "NOT_QUALIFIED_DEPENDENCY_07_08_11_12_15",
+    "whole_wfo_new_economics": "NOT_QUALIFIED_DEPENDENCY_15",
+    "observed_venue_fidelity": "NOT_EVALUATED",
+    "installed_release_matrix": "NOT_RUN_DEPENDENCY_16",
+    "historical_source_certificate": "FAIL_RETAINED_AT_ENTRY_GATE16",
+    "publication": "NOT_AUTHORIZED",
+    "legacy_nautilus_validation": "TWO_BASELINE_FAILURES_RETAINED_NOT_PASS_GATE16",
+    "serial_resource_execution": "DEVIATION_RETAINED_OWNER_REVIEW"
+  }
+}

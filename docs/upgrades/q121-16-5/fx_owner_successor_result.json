@@ -1,0 +1,625 @@
+{
+  "approved_predecessor_deltas": {
+    "tests/liquidity_q121165/test_fxnative165_public.py": {
+      "current": "1fbf966c3df4ee31a2f8c9cecf8267d8923482ad57bbf0d94a6546df4cdee61b",
+      "previous": "1b8a06aa6bc032d8b080ffe750593e35777cc88955fccf0670bfa8bfa4908144",
+      "previous_git_commit": "915fc57"
+    },
+    "tests/tools/test_fxnative165_qualification.py": {
+      "current": "893a772bdb2ebd6b9a2cee6ac2d6da31bb0fa85f068463497391867bde0cad40",
+      "previous": "df45940ce41de6f01aecc63960530e260a799a0d370c72d3b272850605541da0",
+      "previous_git_commit": "915fc57"
+    },
+    "tools/q121_runtime/fxnative165/capture.py": {
+      "current": "6400b4216920995f932dc636e92a1097f6802b3c94177b7d51724e6c0bf0c917",
+      "previous": "11a3f7fe247741c7c5318508c5647341e0dfd6d44f4233cacbcdc38be25a6ca5",
+      "previous_git_commit": "915fc57"
+    },
+    "tools/q121_runtime/fxnative165/consumer.py": {
+      "current": "1c7fe470f9221330f03331d2faf08ed2748745d3f31579c62782da40689f6e5d",
+      "previous": "6fdb3b55278e6bf0097b60a9a6d69e8d95916ce76449c1d3d3f470b41774e2f7",
+      "previous_git_commit": "915fc57"
+    },
+    "tools/q121_runtime/fxnative165/context.py": {
+      "current": "7d5529355b7e1c8acc74d965dc628286c1f93556d01a5016aa334483ac833b18",
+      "previous": "446ad6c803a95fce87907310d78ea02d0bafddfafc2965c9ffd175eedda8b19c",
+      "previous_git_commit": "915fc57"
+    },
+    "tools/q121_runtime/fxnative165/register.py": {
+      "current": "62cf6f44d2e0d66f165acc671ce4cdae5d2932dd864fea548bc1d2d05c3698ef",
+      "previous": "42cd20fe2682861c163b4856b5f6f83de88083f3198361718d119ae2adaa0c5a",
+      "previous_git_commit": "915fc57"
+    }
+  },
+  "architecture": "NOT_RUN_PREDECESSOR_FAILED",
+  "attempt_cap": 64,
+  "baseline_unchanged_pins": 1164,
+  "broad_regression_account_invocations": "NOT_INSTRUMENTED_SUITE_NOT_RUN",
+  "call_statuses": {
+    "RAISED": 1,
+    "RETURNED": 20
+  },
+  "calls": [
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-000-intent.json",
+      "intent_sha256": "2e9d7bf1c9be2de5e3c160d159d624ba9bb170963e7f5d3ba68837356395fabc",
+      "label": "N07-N14-financial-owner",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-000-result.json",
+      "result_sha256": "cdd985163ee0deaa94fdf39224f6949fad35f1f4e77d30a7ecacce6ee2825f39",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-001-intent.json",
+      "intent_sha256": "807d8b5f5f723d244b9cfbc575a6013d9e07b9ce9a87254c09818492c060527d",
+      "label": "N09.packages.at-19",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-001-result.json",
+      "result_sha256": "ede271160d10a0dc927939a57278345c3df15a8773bf0884f08da02b6e342f30",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-002-intent.json",
+      "intent_sha256": "7bcb23a416f30eb66495b8016c8970f89602a576e8e0195801813a7e0aedea61",
+      "label": "N09.packages.at-29",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-002-result.json",
+      "result_sha256": "4d92a819d8fc8f58753999f305324e136dc40afc60eae43f36a1d4aae34ecaa5",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-003-intent.json",
+      "intent_sha256": "7085e8b19cfc3ed5ce0608e1f6559c470d2ecd7c8712892cbcafbf7f2399e832",
+      "label": "N09.packages.at-30",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-003-result.json",
+      "result_sha256": "c81fa95005570221f12b0cea8937de989541c2ade9f9a2610d13755c79259c0a",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-004-intent.json",
+      "intent_sha256": "9a94d9bdfba38635711ff6d7e2aaea0a97a3209b702b4e4fcf0ed20271edcc8d",
+      "label": "N09.packages.at-50",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-004-result.json",
+      "result_sha256": "51f4514a1d66fb55fd8a5cc51c7c6f2ec95a1b287a722c70d25021229bf6f663",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-005-intent.json",
+      "intent_sha256": "53967922e16923a75a0af2ac545b2fa86e227ca17372c1eeae14303f84a24deb",
+      "label": "N10.restore.at-29",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-005-result.json",
+      "result_sha256": "eed361f64efa93d549e5cbd4a5a9a2e4c1ae819be2b941f84b38a5bec4bb47dc",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-006-intent.json",
+      "intent_sha256": "1231e657a0eb45495542336361a249aeaebdcb94ed041b6963b55f260bf80219",
+      "label": "N10.restore.at-35",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-006-result.json",
+      "result_sha256": "1f7e6be896ca0e6c5db4894bc9ea8464c703b813c7813d1b0d6631fb86f2da3d",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-007-intent.json",
+      "intent_sha256": "50bb3fd88054b890459203273d3428b0871af4b9f1198837d31b039e8ff37645",
+      "label": "N10.restore.at-50",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-007-result.json",
+      "result_sha256": "89706fc5b91d53e098d4e6d8a84d3c1460350a1b133b1b49a5ea83c2e1e4bbe7",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-008-intent.json",
+      "intent_sha256": "88e813fb79d924d68ac58e37d817936ad1e289a62f89feedb3362fc89f0e1308",
+      "label": "N10.noop-share.at-20",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-008-result.json",
+      "result_sha256": "dfb6fb9b029f8ea651a0d849b36c08687357e62391df9a62d87cd757e224b1d3",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-009-intent.json",
+      "intent_sha256": "046dd12a534731e1ec958b32a29d86d2b510c100fef9079d6949a5db4232bbe6",
+      "label": "N10.noop-share.at-40",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-009-result.json",
+      "result_sha256": "858a24f40f31d4c906cf50168bb637b81b789cf1c380d7a844c7af7e46b4d06a",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-010-intent.json",
+      "intent_sha256": "b1db34098c5df6812ed033fe7cc3cdc5805e22acf0de25fbc4e99785ff2b7529",
+      "label": "N11.full-packet.revoke-30.at-26",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-010-result.json",
+      "result_sha256": "206eac79fbecba9a379eb4bed574d00d02d8bb2aa8c53f6fb0c16a43788753b6",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-011-intent.json",
+      "intent_sha256": "bb61f579a15a2804befd726defba818c23a200e78503eeff5294fb46bdc72099",
+      "label": "N11.full-packet.revoke-30.at-40",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-011-result.json",
+      "result_sha256": "740d94450b7887ef0371a538bbd794cc36a355d422bca5fda01a165bfea3746a",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-012-intent.json",
+      "intent_sha256": "fb4447e93e263e7f783fb46ed7efcba5f0f426b72cf2f838f4c7c395065f07d6",
+      "label": "N11.full-packet.revoke-50.at-30",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-012-result.json",
+      "result_sha256": "aa8be8bff0c30d9d5c797f088429e66480979b494e88c8a5d1b68a0f5775c048",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-013-intent.json",
+      "intent_sha256": "f3168a7f2d1140792155e24a19166e27dffd950d87dbbe70cd41547868530f07",
+      "label": "N11.full-packet.revoke-50.at-51",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-013-result.json",
+      "result_sha256": "9fc1d67b404f62e8455427ff64a6e07c995156787df87755e9478cb882a5b8b2",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-014-intent.json",
+      "intent_sha256": "ce542c656a68d2922191c776a5eed6062a05bfff6e38b76dfc8ed9a3cf94d44e",
+      "label": "N12.cross-numeraire.at-35",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-014-result.json",
+      "result_sha256": "608d117eb25ecb731e2ee65a894b58c3e7c77ae1b07c8289fcb9ea2082133432",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-015-intent.json",
+      "intent_sha256": "7a3fb8bca0dfea0a4d6c1312e984cb966a756ac9bdcd4f16947e7477072411d0",
+      "label": "N12.cross-numeraire.at-45",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-015-result.json",
+      "result_sha256": "b91bc6694856cb62932f1fd7c9eec4ccb4cb120b3352cf884678e2980eaee553",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-016-intent.json",
+      "intent_sha256": "723eb922e68b5223d16b32d7ffa339b2cc5089c43204972a7fce6c0f0fae8d1e",
+      "label": "N12.cross-numeraire.at-50",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-016-result.json",
+      "result_sha256": "f4420a66dd7640a31ee4fb1b9cc328cf797182dfe2015e729234f2b48afec8e7",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-017-intent.json",
+      "intent_sha256": "1b31ba7816d8e1979adba6064376bd419a6da8e86fd36c324ffb89772bc3d2c6",
+      "label": "N07.direct-share.at-35",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-017-result.json",
+      "result_sha256": "3894ac9d1ed0d80960ffb923b13c0581b69b7806df410467c167f597caec693e",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-018-intent.json",
+      "intent_sha256": "9830154443bf8ab40d2daec890bab8738bef134ee91fbe652ca246fb32c5c15d",
+      "label": "N07.direct-share.at-55",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-018-result.json",
+      "result_sha256": "280ecc0fd3514b72f872c627c5acbd61e3334851a4e8aae372079c0c59c44a0c",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-019-intent.json",
+      "intent_sha256": "819427632cf3b4d779e9c4ff1c2443a867a93fef9974edb4168b64fd1ac0d57b",
+      "label": "N13.rollback.committed-prefix",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-019-result.json",
+      "result_sha256": "e1517e3ae67e87f58b6f8e12357a4fe5b684b50e5d02341a6bd21457d5003373",
+      "status": "RETURNED"
+    },
+    {
+      "intent": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-020-intent.json",
+      "intent_sha256": "77946e7ee0188ce3df355db05657b01696e12a59405088570ef597e9e80d4644",
+      "label": "N13.rollback.microstep-exhausted",
+      "result": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-020-result.json",
+      "result_sha256": "19bc2c15b6056bf09edf47138d9b994e0156f70907421ac74d129412eec316e3",
+      "status": "RAISED"
+    }
+  ],
+  "charged_seconds_before_final_static": 485.2397099181544,
+  "cleanup": {
+    "after_free_bytes": 12325482496,
+    "before_free_bytes": 12318666752,
+    "busy_owners": [],
+    "cumulative_command_seconds": 454.8385473190574,
+    "error": null,
+    "host_pids_checked": 147,
+    "observed_free_bytes_delta": 6815744,
+    "preserved_historical_payloads": "STAT_IDENTITY_ONLY_NO_PAYLOAD_OPEN",
+    "protected_files": 1460,
+    "protected_mismatches": [],
+    "removed_paths": [
+      ".maturin/q121-16-5/attempt-001/scratch/fx-owner-import",
+      ".maturin/q121-16-5/attempt-001/scratch/fx-owner-pytest"
+    ],
+    "resources": {
+      "free_bytes": 12325482496,
+      "free_inodes": 6203575,
+      "phase_nonraw_bytes": 40824832,
+      "ram_available_bytes": 7836540928,
+      "retained_bytes": 2899968,
+      "scratch_bytes": 0
+    },
+    "scope": "OPERATIONAL_ONLY_NOT_NATIVE_OR_MARKET_PASS",
+    "scratch_absent": true,
+    "seconds": 0.8667719699442387,
+    "services_stopped": 0,
+    "status": "PASS"
+  },
+  "collect_only": {
+    "account_calls": 0,
+    "cases": 43,
+    "native_import_attempts": 0,
+    "native_loaded": false,
+    "status": "PASS"
+  },
+  "combined_registered_cases": 43,
+  "combined_unique_passes": 42,
+  "commands": {
+    "collect": {
+      "sampled_rss_bytes": 237703168,
+      "seconds": 4.014492252026685,
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "fx": {
+      "cases": 20,
+      "errors": 0,
+      "failures": 1,
+      "sampled_rss_bytes": 249016320,
+      "seconds": 3.747679421096109,
+      "skips": 0,
+      "source_unchanged": true,
+      "status": "FAIL_RETAINED"
+    },
+    "identity": {
+      "sampled_rss_bytes": 239800320,
+      "seconds": 2.95323239301797,
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "pure": {
+      "cases": 50,
+      "errors": 0,
+      "failures": 0,
+      "sampled_rss_bytes": 90443776,
+      "seconds": 2.552816411945969,
+      "skips": 0,
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "stage": {
+      "sampled_rss_bytes": 49352704,
+      "seconds": 1.2813332719961181,
+      "source_unchanged": true,
+      "status": "PASS"
+    }
+  },
+  "context": "fx-owner-v3",
+  "cumulative_attempts": 45,
+  "current_budget_seconds": 1800,
+  "elapsed_seconds": 0.23217101709451526,
+  "evidence_pins": {
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/cleanup/protected-pins.json": "1a8eda9ec057d525a6d6b9881a4695472cf472d8afc72f4613dda001b7ce6013",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/cleanup/receipt.json": "1a20b6aa96813aa36ac749f4044de0ce276afb2cf7ae82a791a9504a196ff5a9",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/cold-result.json": "eb22d1f1b2e065943265da160d52230648b06877f1d6c8431fd24d3cd04095c4",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/collect/command.log": "2c433b60d05692f12b7acfda89f1633683d25fd2fec3be1cf559227df2c7b130",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/collect/entry.json": "a066e9d652783421100148f4a85e1dc513e762663f1af109fadcfd056b49853e",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/collect/environment.json": "e624467cbd777de25a4d79ac2597df5354b8ab506176f13f3ae6d0fcaf860353",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/collect/receipt.json": "767a8c32f37365ea00a6322b28e81491eec5574c6e84cf2507260a600c818c78",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/collect/result.json": "d47aa81163dc6557d569ae8072950bc2ab8dfb3b89d46b12c4d0608559ee88c9",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/collect/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/fx/collected.json": "39cdcdfcde8901acace46ea2322671c228367c4005388b87145a2d3ba5804950",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/fx/command.log": "dc19accbc845f9318f6cc4c5989a24b8b5078c72311755983aeef58daf2a0bdd",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/fx/entry.json": "81a49f08ad7e6f43bb517fc324bfb22030535ab91b4c56d54252c39d77260f4f",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/fx/environment.json": "b594a16360e4a68059fbc53a9282d14a209da52267648e73099d04640c14a94a",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/fx/identity.json": "dcb8cfaefce6b7ed85ab92372fe8f7958bd36d5cf35b7778182d1ee332324c43",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/fx/junit.xml": "28aacfcaddf0cf23e5503b3487dc95356f8fd5e695ad617ba228801cb5cde954",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/fx/receipt.json": "44f89637c636a127d1a069b7effbb15a1af2aff2314691cdf8db9a734bf7456c",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/fx/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/fx/test-results.json": "26f2b770f1569cb960c03356a5521d03a8587b91cd4b6e06b16474fbb59a13b6",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/identity/command.log": "95123741dbf7e3281a98d57153f771bb2df6971c5ec77cf1115aa070a8f52b84",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/identity/entry.json": "df86f05c0c9d9491f81516ba7a8bb0aefb80e120a1332a57b57b90560fbf55c5",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/identity/environment.json": "b594a16360e4a68059fbc53a9282d14a209da52267648e73099d04640c14a94a",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/identity/identity.json": "dcb8cfaefce6b7ed85ab92372fe8f7958bd36d5cf35b7778182d1ee332324c43",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/identity/receipt.json": "a98bc8725ad7b94d3f1f4809e2886821aec4c7c03e8b48bf58f686dd4d9e4213",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/identity/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/pure/command.log": "d23ed42fc93d29cd9e88b9e6ddf86159ff24dfcd3d22faf605137224832a536b",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/pure/entry.json": "58cb40e779a641452f50430477dc837c099722ca9ae6e2f4d5715dc2c15103fd",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/pure/environment.json": "e624467cbd777de25a4d79ac2597df5354b8ab506176f13f3ae6d0fcaf860353",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/pure/junit.xml": "0db1e3fb719c1031254d9e013e69647c2edaadf65d4fa849df1f434a146e0841",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/pure/receipt.json": "0cc691e486237496fb0c198a6c7c58580deb549e83d41c140be330d658f603b7",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/pure/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/stage/command.log": "badc02f609368cce1d59a34c3fbb8ec4f6d17368d73eca265fb044b8ffecc790",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/stage/entry.json": "78522fe745b6151363f3d8dc00993de83748afb9cd9ebbbf2fb4ee56fa9f9c72",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/stage/environment.json": "e624467cbd777de25a4d79ac2597df5354b8ab506176f13f3ae6d0fcaf860353",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/stage/receipt.json": "e253ffee6de9991ced85567e7380ad159e4c3b7299f3b555df2116ddf3c2b16b",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/commands/stage/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/prelaunch-capture-reuse.json": "7e9c94a531bececee1e70b16785430b5ada8e75032b9810dc07237e6fe8d2868",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/seal.json": "f9c361a7965920e079dd0317b3ec06dc798a25446ba3c4c8bd2003b717c5ec0f",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-000-intent.json": "2e9d7bf1c9be2de5e3c160d159d624ba9bb170963e7f5d3ba68837356395fabc",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-000-result.json": "cdd985163ee0deaa94fdf39224f6949fad35f1f4e77d30a7ecacce6ee2825f39",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-001-intent.json": "807d8b5f5f723d244b9cfbc575a6013d9e07b9ce9a87254c09818492c060527d",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-001-result.json": "ede271160d10a0dc927939a57278345c3df15a8773bf0884f08da02b6e342f30",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-002-intent.json": "7bcb23a416f30eb66495b8016c8970f89602a576e8e0195801813a7e0aedea61",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-002-result.json": "4d92a819d8fc8f58753999f305324e136dc40afc60eae43f36a1d4aae34ecaa5",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-003-intent.json": "7085e8b19cfc3ed5ce0608e1f6559c470d2ecd7c8712892cbcafbf7f2399e832",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-003-result.json": "c81fa95005570221f12b0cea8937de989541c2ade9f9a2610d13755c79259c0a",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-004-intent.json": "9a94d9bdfba38635711ff6d7e2aaea0a97a3209b702b4e4fcf0ed20271edcc8d",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-004-result.json": "51f4514a1d66fb55fd8a5cc51c7c6f2ec95a1b287a722c70d25021229bf6f663",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-005-intent.json": "53967922e16923a75a0af2ac545b2fa86e227ca17372c1eeae14303f84a24deb",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-005-result.json": "eed361f64efa93d549e5cbd4a5a9a2e4c1ae819be2b941f84b38a5bec4bb47dc",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-006-intent.json": "1231e657a0eb45495542336361a249aeaebdcb94ed041b6963b55f260bf80219",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-006-result.json": "1f7e6be896ca0e6c5db4894bc9ea8464c703b813c7813d1b0d6631fb86f2da3d",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-007-intent.json": "50bb3fd88054b890459203273d3428b0871af4b9f1198837d31b039e8ff37645",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-007-result.json": "89706fc5b91d53e098d4e6d8a84d3c1460350a1b133b1b49a5ea83c2e1e4bbe7",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-008-intent.json": "88e813fb79d924d68ac58e37d817936ad1e289a62f89feedb3362fc89f0e1308",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-008-result.json": "dfb6fb9b029f8ea651a0d849b36c08687357e62391df9a62d87cd757e224b1d3",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-009-intent.json": "046dd12a534731e1ec958b32a29d86d2b510c100fef9079d6949a5db4232bbe6",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-009-result.json": "858a24f40f31d4c906cf50168bb637b81b789cf1c380d7a844c7af7e46b4d06a",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-010-intent.json": "b1db34098c5df6812ed033fe7cc3cdc5805e22acf0de25fbc4e99785ff2b7529",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-010-result.json": "206eac79fbecba9a379eb4bed574d00d02d8bb2aa8c53f6fb0c16a43788753b6",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-011-intent.json": "bb61f579a15a2804befd726defba818c23a200e78503eeff5294fb46bdc72099",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-011-result.json": "740d94450b7887ef0371a538bbd794cc36a355d422bca5fda01a165bfea3746a",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-012-intent.json": "fb4447e93e263e7f783fb46ed7efcba5f0f426b72cf2f838f4c7c395065f07d6",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-012-result.json": "aa8be8bff0c30d9d5c797f088429e66480979b494e88c8a5d1b68a0f5775c048",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-013-intent.json": "f3168a7f2d1140792155e24a19166e27dffd950d87dbbe70cd41547868530f07",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-013-result.json": "9fc1d67b404f62e8455427ff64a6e07c995156787df87755e9478cb882a5b8b2",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-014-intent.json": "ce542c656a68d2922191c776a5eed6062a05bfff6e38b76dfc8ed9a3cf94d44e",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-014-result.json": "608d117eb25ecb731e2ee65a894b58c3e7c77ae1b07c8289fcb9ea2082133432",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-015-intent.json": "7a3fb8bca0dfea0a4d6c1312e984cb966a756ac9bdcd4f16947e7477072411d0",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-015-result.json": "b91bc6694856cb62932f1fd7c9eec4ccb4cb120b3352cf884678e2980eaee553",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-016-intent.json": "723eb922e68b5223d16b32d7ffa339b2cc5089c43204972a7fce6c0f0fae8d1e",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-016-result.json": "f4420a66dd7640a31ee4fb1b9cc328cf797182dfe2015e729234f2b48afec8e7",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-017-intent.json": "1b31ba7816d8e1979adba6064376bd419a6da8e86fd36c324ffb89772bc3d2c6",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-017-result.json": "3894ac9d1ed0d80960ffb923b13c0581b69b7806df410467c167f597caec693e",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-018-intent.json": "9830154443bf8ab40d2daec890bab8738bef134ee91fbe652ca246fb32c5c15d",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-018-result.json": "280ecc0fd3514b72f872c627c5acbd61e3334851a4e8aae372079c0c59c44a0c",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-019-intent.json": "819427632cf3b4d779e9c4ff1c2443a867a93fef9974edb4168b64fd1ac0d57b",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-019-result.json": "e1517e3ae67e87f58b6f8e12357a4fe5b684b50e5d02341a6bd21457d5003373",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-020-intent.json": "77946e7ee0188ce3df355db05657b01696e12a59405088570ef597e9e80d4644",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-020-result.json": "19bc2c15b6056bf09edf47138d9b994e0156f70907421ac74d129412eec316e3",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/snapshot-000.json": "51f2e696a66c2f7476acf607721efc5dd651df23ba1fc0bf5b57d6ec025393af",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/snapshot-001.json": "d5246eed7ed4d0ea18722a059f33e4fa7d99dc5da4cf3b12780be4a7ac1e4c48",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/snapshot-002.json": "d55b52bf6c5355f68f7f62162561e734c92ea243c153c2dc5de815b5e7ee2d4e",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/snapshot-003.json": "cb3d098acaff7d974d85806a9d7c397cabd388a5adccb3918b5ebe24c5637876",
+    ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/snapshot-004.json": "f2104a1335a8e201d986979441e357cf3e16241dc636cff78d8198c5dac22987"
+  },
+  "external_metadata_charge_seconds": 30,
+  "failed_nodes": [
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n13_actual_package_scheduling_failure_rolls_back_only_current_fx_event"
+  ],
+  "full_output_bounds": "UNKNOWN_HOLD",
+  "identity": {
+    "core_origin": "/root/bobby/pool_alpha/quantbt/src/quantbt/__init__.py",
+    "descriptor": {
+      "core_abi": "0.5",
+      "data_schema": "quantbt.data_capability_manifest.v1",
+      "instrument_schema": "quantbt.instrument_definition.v1",
+      "native_api": "0.4",
+      "numeric_policy": "quantbt.numeric_policy.v1",
+      "request_schema": "quantbt.execution_request.q121.v1",
+      "required_capabilities": [
+        "financial_envelope_v1",
+        "financial_account_v1",
+        "financial_carry_v1",
+        "financial_products_v1",
+        "financial_risk_v1",
+        "order_execution_v1",
+        "order_recorded_reports_v1",
+        "financial_observations_v1",
+        "order_effective_rules_v1",
+        "liquidity_execution_v1",
+        "order_algorithms_v1",
+        "package_execution_v1",
+        "historical_funding_entitlement_v1",
+        "order_risk_observations_v1",
+        "financial_observation_budget_v2",
+        "financial_fx_invalidation_v1"
+      ],
+      "result_schema": "quantbt.execution_result.q121.v1"
+    },
+    "extension": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/scratch/fx-owner-import/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+    "extension_sha256": "b0f31794c6429a271e228acc85beb2cdd852cd4f7b0d212cef07d10192e46c65",
+    "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+  },
+  "inherited_attempts": 24,
+  "market_pilots": 0,
+  "n13": {
+    "accepted_operations": [
+      1,
+      1
+    ],
+    "actual_capital_flow": [
+      500,
+      5,
+      0,
+      -1,
+      0,
+      700
+    ],
+    "actual_cash_counts": 99300,
+    "actual_posting_counts": [
+      100000,
+      99300
+    ],
+    "cold_equality_fields": {
+      "balance_counts": true,
+      "balance_keys": true,
+      "capital_flows": true,
+      "carry_trace": true,
+      "fx_validity_ids": true,
+      "fx_validity_metadata": true,
+      "posting_counts": true,
+      "posting_metadata": true
+    },
+    "contract_arithmetic": 99300,
+    "failed_operation": 10020,
+    "input_capital_payload": [
+      0,
+      -1,
+      0,
+      700
+    ],
+    "interpretation": "FIXTURE_IS_WITHDRAWAL_BUT_ORACLE_EXPECTS_DEPOSIT; NO_CORE_ACCOUNTING_DEFECT_DEMONSTRATED",
+    "last_committed_operation": [
+      500,
+      500
+    ],
+    "new_account_calls": 0,
+    "oracle_expected_cash_counts": 100700,
+    "partial_status": "INCOMPLETE",
+    "prefix_status": "COMPLETE",
+    "raw_or_expected_values_changed": false,
+    "scope": "COLD_SAVED_PACKET_DIAGNOSIS_NOT_TEST_PASS",
+    "test_status": "FAIL_RETAINED"
+  },
+  "network": 0,
+  "new_attempts": 21,
+  "new_passes": 19,
+  "owner": {
+    "decision_clocks": [
+      4,
+      5,
+      31,
+      49
+    ],
+    "nav": 1000.96,
+    "opaque_handle_capture": "NOT_TERMINAL_SUCCESS_BY_ITSELF",
+    "rewind_refusals": {
+      "checkpoint": "legacy FullSession operation is unavailable for financial callbacks",
+      "reset": "legacy bar transaction API is not a committed financial callback"
+    },
+    "terminal_captured": true,
+    "test_status": "PASS"
+  },
+  "passed_nodes": [
+    "tests/liquidity_q121165/test_fxnative165_public.py::test_n07_n14_financial_owner_rejects_legacy_rewind_and_owns_output",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n09_actual_queued_positive_cannot_restore_revoked_client_fx[19-1.0-1.0-2]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n09_actual_queued_positive_cannot_restore_revoked_client_fx[29-None-1.0-2]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n09_actual_queued_positive_cannot_restore_revoked_client_fx[30-None-None-30]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n09_actual_queued_positive_cannot_restore_revoked_client_fx[50-None-None-50]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n10_newer_restore_survives_old_missing_receive[29-None-1.0-2]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n10_newer_restore_survives_old_missing_receive[35-1.0-1.0-35]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n10_newer_restore_survives_old_missing_receive[50-1.0-1.0-50]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n10_noop_quote_emits_direct_and_derived_authority[20]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n10_noop_quote_emits_direct_and_derived_authority[40]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n11_full_risk_packet_respects_native_and_received_authorities[30-26-None-1.0-2]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n11_full_risk_packet_respects_native_and_received_authorities[30-40-None-None-40]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n11_full_risk_packet_respects_native_and_received_authorities[50-30-None-1.0-30]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n11_full_risk_packet_respects_native_and_received_authorities[50-51-None-None-50]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n12_display_usd_risk_eur_requires_complete_denominator_authority[35-None-None]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n12_display_usd_risk_eur_requires_complete_denominator_authority[45-2.0-3.0]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n12_display_usd_risk_eur_requires_complete_denominator_authority[50-2.0-3.0]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n07_direct_share_tombstone_survives_underlying_refresh[35-None]",
+    "tests/liquidity_q121165/test_fxnative165_packages.py::test_n07_direct_share_tombstone_survives_underlying_refresh[55-1.0]"
+  ],
+  "phase": "Q121-16.5_OPEN",
+  "predecessor_charge_seconds": 438.25598880508915,
+  "predecessor_evidence_verified": true,
+  "prelaunch_capture_comparison": {
+    "capture_sha256": "6400b4216920995f932dc636e92a1097f6802b3c94177b7d51724e6c0bf0c917",
+    "elapsed_seconds": 0.16899158200249076,
+    "financial_encode_delta": "UNSUPPORTED_EMPTY_OBJECT_FAILS_VISIBLY_ONLY",
+    "input_result_pins_authenticated": true,
+    "invoke_delta": "SAME_CALL_AND_ERROR_CAPTURE_PLUS_CUMULATIVE_CAP_AND_EXPLICIT_ENCODER",
+    "new_account_calls": 0,
+    "scope": "COLD_SHARED_CAPTURE_DELTA_AND_RETAINED_JSON_NOT_ACCOUNT_RERUN",
+    "source_seal_unchanged": true,
+    "status": "PASS",
+    "unchanged_functions": [
+      "directory",
+      "snapshot"
+    ],
+    "unchanged_retained_packets": 23
+  },
+  "production_unchanged": true,
+  "regression": "NOT_RUN_PREDECESSOR_FAILED",
+  "resources": {
+    "free_bytes": 12324651008,
+    "free_inodes": 6203547,
+    "phase_nonraw_bytes": 40828928,
+    "ram_available_bytes": 7822548992,
+    "retained_bytes": 2904064,
+    "scratch_bytes": 0
+  },
+  "retained_market_decode": 0,
+  "retained_payload_decode": 0,
+  "reused_passes": 23,
+  "reused_public": {
+    "cumulative_planned_attempts": 45,
+    "new_planned_attempts": 21,
+    "old_failed_owner": "tests/liquidity_q121165/test_fxnative165_public.py::test_n07_n14_financial_owner_rejects_legacy_rewind_and_owns_output",
+    "old_owner_output": "MISSING_UNCHANGED",
+    "passed_nodes": [
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[bool_reason]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[float_asset]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[mutable_payload]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[reason_zero]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[reason_six]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[unknown_asset]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[reporting_asset]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[unused_rate]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[unused_reference]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[nonempty_fees]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_direct_compiled_malformed_rejects_before_dispatch[mutable_fees]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n02_public_bare_unused_law_rejects_before_dispatch",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n04_money_golden_retention_and_legacy_no_history[score-bare]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n04_money_golden_retention_and_legacy_no_history[compact-envelope]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n04_money_golden_retention_and_legacy_no_history[audit-mapping]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n03_n06_n14_constructor_activation_history_and_fresh_restore",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n05_zero_buckets_and_offsetting_debt_use_account_masks",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n07_share_tombstone_survives_underlying_refresh",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n08_rejected_provenance_preserves_committed_prefix[old_quote]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n08_rejected_provenance_preserves_committed_prefix[source_changed]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n08_rejected_provenance_preserves_committed_prefix[sequence_reused]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n08_rejected_provenance_preserves_committed_prefix[revision_regressed]",
+      "tests/liquidity_q121165/test_fxnative165_public.py::test_n08_rejected_provenance_preserves_committed_prefix[event_conflict]"
+    ],
+    "prior_attempts": 24,
+    "production_unchanged": true,
+    "status": "COLD_VERIFIED_NOT_RERUN",
+    "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+  },
+  "reused_rust": {
+    "dependents": 82,
+    "engine": 580,
+    "new_fx_included": 16,
+    "rebuild": false,
+    "rerun": false
+  },
+  "reviewer_closed": "01a1ceff-17a0-76a0-a881-7c044e0bd842",
+  "rust_builds": 0,
+  "rust_inputs_sha256": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+  "rust_tests": 0,
+  "schema": "quantbt.q121165.fx_owner_successor_result.v1",
+  "seal_sha256": "f9c361a7965920e079dd0317b3ec06dc798a25446ba3c4c8bd2003b717c5ec0f",
+  "source_cases": "SIX_HELD",
+  "source_pins": 1376,
+  "source_seal_unchanged": true,
+  "status": "FAIL_RETAINED_N13_ORACLE_CAPITAL_DIRECTION",
+  "terminal_static_verification": {
+    "aggregate_charged_seconds": 485.8176910422044,
+    "checked_new_document_links": 13,
+    "doc_pins": {
+      "docs/BUILD_TEST_CLEANUP.md": "48fea8ca40ec486b71b14937e43c8156ea62f0512dcd3b153348c8b60a296014",
+      "docs/maintenance/Q121_16_5_FX_OWNER_SUCCESSOR_CLEANUP.md": "b90408707ee495f841b3bd9288e8324e7710d4dc1f4678a0e4f74247edb49cb5",
+      "docs/upgrades/q121-16-5/FX_N13_COLD_ORACLE_SUCCESSOR_PROPOSAL.md": "fee13bfe23bd752f1a5d3b7c312d4acd3ddd124ce55e9ed99abfb70b9bb70540",
+      "docs/upgrades/q121-16-5/FX_OWNER_SUCCESSOR_REGISTRATION.md": "f648406703c4fdb5fd6a5c1eafaccb43177f5ba92aa32441961b76d5def35d1d",
+      "docs/upgrades/q121-16-5/FX_OWNER_SUCCESSOR_REPORT.md": "a018f9d9be75eb8475964207531442848789d34fdbc2ce19e9d371b96b5e0f1c",
+      "docs/upgrades/q121-16-5/README.md": "3dc73690ac9e05dc374af8cb65b73d06285a7cf4d67dc981c7471e9d8dfb615a",
+      "upgrade/implement.md": "d33a8517a14e3e4ea91083ff788263f53d67a32fd0312aaaa13899cc8fcc631f"
+    },
+    "elapsed_seconds": 0.5779811240499839,
+    "historical_stat_identities_unchanged": true,
+    "new_account_calls": 0,
+    "receipt_path": ".maturin/q121-16-5/attempt-001/fx-owner-successor-01/static-exit.json",
+    "receipt_sha256": "038b3407ef6bc6a4a6b6e49effa5566c78542a3811f6131cde0c2efb14b0896a",
+    "resources": {
+      "free_bytes": 12324651008,
+      "free_inodes": 6203547,
+      "phase_nonraw_bytes": 40828928,
+      "ram_available_bytes": 7822548992,
+      "retained_bytes": 2904064,
+      "scratch_bytes": 0
+    },
+    "scope": "POST_FAILURE_CUSTODY_AND_DOCUMENTATION_NOT_DOMAIN_GATE_RESUMPTION",
+    "scratch_absent": true,
+    "source_seal_unchanged": true,
+    "status": "PASS"
+  },
+  "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+}

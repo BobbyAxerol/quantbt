@@ -1,0 +1,375 @@
+{
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "candidate_tree": "c5cda808afa3ff86b89a1874e0358418fe37b5f0",
+  "evidence": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/admission.json",
+      "sha256": "3f6264d444dc025037d62445ac29ffaa4035728dc0d87261319ac00b1e7ef090"
+    },
+    "cleanup": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/cleanup.json",
+      "sha256": "645c72ef12ab1745961b221b8bbfbff93c1ee4ef34cfae4f7783177e5023e515"
+    },
+    "commands": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/journal.jsonl",
+      "sha256": "c76b370a7fa9be9ce622ce1c0a9d8fc597745d76ae79167a46a96cc72aeb3041"
+    },
+    "observed_free_bytes_delta": 217575424,
+    "peak_RSS_bytes": 216297472,
+    "peak_scratch_bytes": 217571328,
+    "protected_files": 89
+  },
+  "nonpass_attempts": [
+    {
+      "cause": "Legacy test import resolved Q121-only correction batch helper",
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-7/cleanup.json",
+        "sha256": "64d60f11c2c0338ab7a69e0a79b826ab75737562816fa9ccacc3daf7814a87dd"
+      },
+      "original": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-7/oma112-capture.log",
+        "sha256": "03956ab9f18cc276b0dd6779545378fa365a02a96e62480030b732de5a5159a9"
+      }
+    },
+    {
+      "cause": "Capture and origin receipt had the same create-only name",
+      "cleanup": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-9/cleanup.json",
+        "sha256": "1a9a2ce21d9331ad8c87d8c4e7e15abbff4cb8fdc8bd8df7f758e195fa4abb2b"
+      },
+      "original": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-9/oma112-capture.log",
+        "sha256": "dba3659cc4225a663806f7cb2b0fb5ee1a450ffe536db7c18fa3d5935116f0d6"
+      }
+    }
+  ],
+  "oma_action_families": {
+    "capture_fixtures": {
+      "direct": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-direct-capture.json",
+        "sha256": "3856e856b0fb8ca95446c2ae6035609fd3aef454fd682675285911bf33ac9dd8"
+      },
+      "oma112": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-oma112-capture.json",
+        "sha256": "82b245fc59a8114fdc5f10079c946146be46d68dc9b84881fd17a2ec6b656fb7"
+      }
+    },
+    "guarantee": "Actual signed modeled prefix, fills, cash, fees, positions, reservations and receipts match for the scoped families.",
+    "packets": [
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/composed-campaign.checkpoint",
+        "sha256": "b06a0144fffbfd76a5c674181ca2b90a8087f2d1560d5e28c7b5923a259f62d2"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/composed-package-budget.checkpoint",
+        "sha256": "d4e2d3ebbdafb0366a13f89e16edead93bb89430e686b218e721407dc50a0ced"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/composed-stp.checkpoint",
+        "sha256": "d878471a206fb12c7a1597148740369e0ad2da5886cbea6c7ca0e4ac11f74b19"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-campaign.checkpoint",
+        "sha256": "c142c2535a2a73d6576e97d6a42f36547809a6f10d296023f12d447a1bbd59b0"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-package-budget.checkpoint",
+        "sha256": "147b84d4c8c9ecf22140e8498b995f7ef385cd6009b3d65ec51c51f1ffe7e3af"
+      },
+      {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/oma112-stp.checkpoint",
+        "sha256": "101eebe73ac066b306946e6f2ca2a49bc944c67998792d5db2b898ff0c4d5b95"
+      }
+    ],
+    "role_results": {
+      "direct": {
+        "families": {
+          "campaign": {
+            "final_economics_sha256": "1baa849439000bc541efad39499c3fe611b6231ebb9f9d8719124e77d2132163",
+            "native_negative": {
+              "error": "financial stream: InvalidInput(\"financial stream checkpoint identity, state or integrity\")",
+              "foreign_packet_sha256": "c142c2535a2a73d6576e97d6a42f36547809a6f10d296023f12d447a1bbd59b0",
+              "packet_root": "068fbce5890d6745cdbc87719cbe0caa5830f6eaec63c74331d557fdd3115e94",
+              "target_frontier_unchanged": true,
+              "target_root": "b12bbd98d3c35bdeb3c5ae56306777d6c23b2148bf5592a0ac1adc22ef1a9b96"
+            },
+            "same_generation": "PASS_PREFIX_AND_SUFFIX"
+          },
+          "package-budget": {
+            "final_economics_sha256": "1e8eacbfca7fde53bdc8b2c2c20660336622854c74d1111df2731a08c0895bd2",
+            "native_negative": {
+              "error": "financial stream: InvalidInput(\"financial stream checkpoint identity, state or integrity\")",
+              "foreign_packet_sha256": "147b84d4c8c9ecf22140e8498b995f7ef385cd6009b3d65ec51c51f1ffe7e3af",
+              "packet_root": "e6538db532d517ade612020d61b980ca973ecdf2a7cdcc0b561947060e7726f4",
+              "target_frontier_unchanged": true,
+              "target_root": "f3d6c4bbcf6490a772bc807b5bab8e12095192d75b12c3646129a27534853f3f"
+            },
+            "same_generation": "PASS_PREFIX_AND_SUFFIX"
+          },
+          "stp": {
+            "final_economics_sha256": "3f0ab520cc1b35ac516f2d5fad073041e7b6e45a15d7eb572d90f8ba38d1e648",
+            "native_negative": {
+              "error": "financial stream: InvalidInput(\"financial stream checkpoint identity, state or integrity\")",
+              "foreign_packet_sha256": "101eebe73ac066b306946e6f2ca2a49bc944c67998792d5db2b898ff0c4d5b95",
+              "packet_root": "66e500fb1baad154bf82a50a166d5ab36e7143b02b552a36dc947860b4e2af05",
+              "target_frontier_unchanged": true,
+              "target_root": "22acc5ead594de8a37d143e29fe09f256ac91f770565397965465695a5933dbf"
+            },
+            "same_generation": "PASS_PREFIX_AND_SUFFIX"
+          }
+        },
+        "pid": 93,
+        "receipt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-direct-oma-check.json",
+          "sha256": "2afad2c51b44eda25aa5669d164a2642e4ca0d6ef3cded0ac4dd5c8fd7114882"
+        },
+        "verified_origins": 289
+      },
+      "oma112": {
+        "families": {
+          "campaign": {
+            "final_economics_sha256": "1baa849439000bc541efad39499c3fe611b6231ebb9f9d8719124e77d2132163",
+            "native_negative": {
+              "error": "financial stream: InvalidInput(\"financial stream checkpoint identity, state or integrity\")",
+              "foreign_packet_sha256": "b06a0144fffbfd76a5c674181ca2b90a8087f2d1560d5e28c7b5923a259f62d2",
+              "packet_root": "b12bbd98d3c35bdeb3c5ae56306777d6c23b2148bf5592a0ac1adc22ef1a9b96",
+              "target_frontier_unchanged": true,
+              "target_root": "068fbce5890d6745cdbc87719cbe0caa5830f6eaec63c74331d557fdd3115e94"
+            },
+            "same_generation": "PASS_PREFIX_AND_SUFFIX"
+          },
+          "package-budget": {
+            "final_economics_sha256": "1e8eacbfca7fde53bdc8b2c2c20660336622854c74d1111df2731a08c0895bd2",
+            "native_negative": {
+              "error": "financial stream: InvalidInput(\"financial stream checkpoint identity, state or integrity\")",
+              "foreign_packet_sha256": "d4e2d3ebbdafb0366a13f89e16edead93bb89430e686b218e721407dc50a0ced",
+              "packet_root": "f3d6c4bbcf6490a772bc807b5bab8e12095192d75b12c3646129a27534853f3f",
+              "target_frontier_unchanged": true,
+              "target_root": "e6538db532d517ade612020d61b980ca973ecdf2a7cdcc0b561947060e7726f4"
+            },
+            "same_generation": "PASS_PREFIX_AND_SUFFIX"
+          },
+          "stp": {
+            "final_economics_sha256": "3f0ab520cc1b35ac516f2d5fad073041e7b6e45a15d7eb572d90f8ba38d1e648",
+            "native_negative": {
+              "error": "financial stream: InvalidInput(\"financial stream checkpoint identity, state or integrity\")",
+              "foreign_packet_sha256": "d878471a206fb12c7a1597148740369e0ad2da5886cbea6c7ca0e4ac11f74b19",
+              "packet_root": "22acc5ead594de8a37d143e29fe09f256ac91f770565397965465695a5933dbf",
+              "target_frontier_unchanged": true,
+              "target_root": "66e500fb1baad154bf82a50a166d5ab36e7143b02b552a36dc947860b4e2af05"
+            },
+            "same_generation": "PASS_PREFIX_AND_SUFFIX"
+          }
+        },
+        "pid": 90,
+        "receipt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-oma112-oma-check.json",
+          "sha256": "4494d6731d8e0dd65518fbdfbdd1c86a2876182cecb052e2d9d0b286e5fb6074"
+        },
+        "verified_origins": 285
+      },
+      "rebuilt": {
+        "families": {
+          "campaign": {
+            "final_economics_sha256": "1baa849439000bc541efad39499c3fe611b6231ebb9f9d8719124e77d2132163",
+            "native_negative": {
+              "error": "financial stream: InvalidInput(\"financial stream checkpoint identity, state or integrity\")",
+              "foreign_packet_sha256": "c142c2535a2a73d6576e97d6a42f36547809a6f10d296023f12d447a1bbd59b0",
+              "packet_root": "068fbce5890d6745cdbc87719cbe0caa5830f6eaec63c74331d557fdd3115e94",
+              "target_frontier_unchanged": true,
+              "target_root": "b12bbd98d3c35bdeb3c5ae56306777d6c23b2148bf5592a0ac1adc22ef1a9b96"
+            },
+            "same_generation": "PASS_PREFIX_AND_SUFFIX"
+          },
+          "package-budget": {
+            "final_economics_sha256": "1e8eacbfca7fde53bdc8b2c2c20660336622854c74d1111df2731a08c0895bd2",
+            "native_negative": {
+              "error": "financial stream: InvalidInput(\"financial stream checkpoint identity, state or integrity\")",
+              "foreign_packet_sha256": "147b84d4c8c9ecf22140e8498b995f7ef385cd6009b3d65ec51c51f1ffe7e3af",
+              "packet_root": "e6538db532d517ade612020d61b980ca973ecdf2a7cdcc0b561947060e7726f4",
+              "target_frontier_unchanged": true,
+              "target_root": "f3d6c4bbcf6490a772bc807b5bab8e12095192d75b12c3646129a27534853f3f"
+            },
+            "same_generation": "PASS_PREFIX_AND_SUFFIX"
+          },
+          "stp": {
+            "final_economics_sha256": "3f0ab520cc1b35ac516f2d5fad073041e7b6e45a15d7eb572d90f8ba38d1e648",
+            "native_negative": {
+              "error": "financial stream: InvalidInput(\"financial stream checkpoint identity, state or integrity\")",
+              "foreign_packet_sha256": "101eebe73ac066b306946e6f2ca2a49bc944c67998792d5db2b898ff0c4d5b95",
+              "packet_root": "66e500fb1baad154bf82a50a166d5ab36e7143b02b552a36dc947860b4e2af05",
+              "target_frontier_unchanged": true,
+              "target_root": "22acc5ead594de8a37d143e29fe09f256ac91f770565397965465695a5933dbf"
+            },
+            "same_generation": "PASS_PREFIX_AND_SUFFIX"
+          }
+        },
+        "pid": 96,
+        "receipt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-rebuilt-oma-check.json",
+          "sha256": "e64a7840134a31a394c71acd869765011257d44c14a0814eac180f22945b3351"
+        },
+        "verified_origins": 289
+      }
+    },
+    "rule": "Use original OMA checkpoint on its exact predecessor. Cross-root packet reuse fails at the native identity guard before state publication."
+  },
+  "producer_opening_and_partial_packets": {
+    "archive": {
+      "isolated-inputs.bin.gz": {
+        "raw": "0887fa42c70948b0bd2752fa29ecd338bf85caa8c22c7621edb25a851ece06bf",
+        "stored": "1d885424a9850b361279572e22d7daf3bba4c61e3f2a9c536f7253e20fb57ffa"
+      },
+      "isolated-opening.bin.gz": {
+        "raw": "50e1a54dbe2c40b4e27709bd3f375fb05e3d9a6c38ca57756ae1a270c3076f0d",
+        "stored": "c722207f68d244dcb9e32273fc2187d4b3602f06feceda861778919c069929c3"
+      },
+      "isolated-partial.bin.gz": {
+        "raw": "f6eebce68b3ac1de58447e5f77fe9e84e5683fb94388b177e9a04a47d96b8785",
+        "stored": "45eba841c2c2cae7a6335c2850e5a8f32f47d487ed17721cb22e22af595fd1ba"
+      },
+      "pooled-cross-inputs.bin.gz": {
+        "raw": "60c27e5454e66b4d6ab4ddd994d8caebe926f681b544047bbf9371f3996f23ab",
+        "stored": "fc949791213e2f400a869c591af2a9cb551a32b08bfe777a6ba32e8ab9dc7a33"
+      },
+      "pooled-cross-opening.bin.gz": {
+        "raw": "51a8cd8a500b66494e3f64db0f5a970c6ddf378f25fa6a2dc7dc95e69c94b704",
+        "stored": "a6f894f7fcbc35b4dd35bf4db81434766041d33d2687bab5559598d84f1e0748"
+      },
+      "pooled-cross-partial.bin.gz": {
+        "raw": "38597b59f0ff8a7ad738a7823e513cb013876dd943b74f7463cd56f912319eea",
+        "stored": "4e5ba44ac32e3adc35edd25e4fff3fe54907e0edf3e429a1a0fbf48a00667c55"
+      }
+    },
+    "authority": "Q121 /122 sealed working-order fixtures",
+    "candidate_roles": {
+      "direct": {
+        "identical_signed_economic_trace_and_client_clock": true,
+        "pid": 99,
+        "receipt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-direct-q121-check.json",
+          "sha256": "469a25d79b2ec596666353c00b0b0b8034968716444a539dfbfd435158200e01"
+        },
+        "verified_origins": 315
+      },
+      "rebuilt": {
+        "identical_signed_economic_trace_and_client_clock": true,
+        "pid": 102,
+        "receipt": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-rebuilt-q121-check.json",
+          "sha256": "a88c95753b8c7945ec460fc069a9b939240a333e010781df88c9fe21802b3088"
+        },
+        "verified_origins": 315
+      }
+    },
+    "cases": {
+      "isolated-opening.bin.gz": {
+        "callback_clocks": [
+          17,
+          18,
+          23,
+          31,
+          34
+        ],
+        "operations": [
+          220,
+          255
+        ],
+        "outcome": [
+          2.0,
+          6.0,
+          6.0,
+          0.5
+        ],
+        "status": "PASS",
+        "terminal_clocks": [
+          34,
+          31
+        ]
+      },
+      "isolated-partial.bin.gz": {
+        "callback_clocks": [
+          17,
+          18,
+          23,
+          31,
+          34
+        ],
+        "operations": [
+          220,
+          255
+        ],
+        "outcome": [
+          2.0,
+          6.0,
+          6.0,
+          0.5
+        ],
+        "status": "PASS",
+        "terminal_clocks": [
+          34,
+          31
+        ]
+      },
+      "pooled-cross-opening.bin.gz": {
+        "callback_clocks": [
+          17,
+          18,
+          23,
+          31,
+          34
+        ],
+        "operations": [
+          220,
+          255
+        ],
+        "outcome": [
+          2.0,
+          6.0,
+          6.0,
+          0.5
+        ],
+        "status": "PASS",
+        "terminal_clocks": [
+          34,
+          31
+        ]
+      },
+      "pooled-cross-partial.bin.gz": {
+        "callback_clocks": [
+          17,
+          18,
+          23,
+          31,
+          34
+        ],
+        "operations": [
+          220,
+          255
+        ],
+        "outcome": [
+          2.0,
+          6.0,
+          6.0,
+          0.5
+        ],
+        "status": "PASS",
+        "terminal_clocks": [
+          34,
+          31
+        ]
+      }
+    },
+    "original_installed": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-10/verified-q121122-q121-check.json",
+      "sha256": "53d380dc1555a6858b927838a51805945b354bec9ceaa6623bef086a95928fbd"
+    },
+    "original_installed_pid": 81,
+    "owner_receipt": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-7/approved-producer-owner-receipt.json",
+      "sha256": "ce9a19a5bfd9f09222dd074a24461d552399a2fe0d704d206ed4d922384bb68f"
+    }
+  },
+  "schema": "quantbt.oma.phase12.checkpoint-and-rollback.v1",
+  "status": "PASS_SCOPED_CROSS_GENERATION_AND_EXACT_OMA112_ROLLBACK"
+}

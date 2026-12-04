@@ -1,0 +1,13 @@
+{
+  "blocked_exact_profile_inputs": [
+    "historical per-instrument settled rates/reference timestamps and prices",
+    "historical borrow availability/capacity/tier/free-quota/grace/minimum/recall conventions",
+    "issuer ratio/rebase/eligibility/payments/quotes and publication revisions",
+    "venue withdrawal/settlement/finality and corrected entitlement policies"
+  ],
+  "external_acquisition": false,
+  "impact": "Missing exact source blocks only that observed profile, not independent bounded synthetic conformance",
+  "mandatory_missing_is_zero": false,
+  "schema": "quantbt.q12105.data_requirements.v1",
+  "synthetic_admission": "PASS_DECLARED_INPUTS"
+}

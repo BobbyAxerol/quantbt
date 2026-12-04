@@ -1,0 +1,159 @@
+{
+  "schema": "quantbt.convergence.ri-a136-archive-transport.v1",
+  "status": "PASS_SCOPED_A090_RI_QUICK_RESEARCH_ARCHIVE_TRANSPORT_BOTH_ROLES",
+  "checkout": "862d9c5d575711b4f4cb9dc79037a167fa4f3341",
+  "runtime": "74afa05ca5ad7bd96c17b9cc5771244d7180d842",
+  "tree": "aad608a9c5b7c09d0d2942b378a07ab135e0a912",
+  "elf": "911e3f977c806bec8bc223e934325614cb50d6f6a18d0fb4e34725d63c24af9c",
+  "entry": {
+    "path": ".maturin/convergence-acceptance/attempt-136/entry.json",
+    "sha256": "57cf8e47cfa3215a9a6cbef98a5956a32e314ee5477f3a54282b63f7673d82f8",
+    "bytes": 117779
+  },
+  "execution": {
+    "path": ".maturin/convergence-acceptance/attempt-136/run/execution-receipt.json",
+    "sha256": "60f916fa1efcb91132d423acffd4349bf68a6b436cae0e1039bbcea0854144ba",
+    "bytes": 5023
+  },
+  "cleanup": {
+    "path": ".maturin/convergence-acceptance/attempt-136/run/cleanup-receipt.json",
+    "sha256": "6d29cd9410f4a9972f5f03bfd0c157059188de0ab2ce614f9c1163563c758246",
+    "bytes": 464
+  },
+  "cleanup_observed": {
+    "actual_free_bytes_delta": 2166784,
+    "actual_free_inodes_delta": 429,
+    "execution_status": "PASS_SCOPED_A090_RI_QUICK_RESEARCH_ARCHIVE_TRANSPORT_BOTH_ROLES",
+    "global_retained_bytes": 548270080,
+    "processes_reviewed": 173,
+    "protected_hash_count": 626,
+    "removed_scratch": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-136/scratch",
+    "retained_bytes": 212992,
+    "status": "PASS_CUSTODY"
+  },
+  "roles": {
+    "direct": {
+      "case_ids": [
+        "tests.diagnostics.test_quick_dossier::test_dossier_preserves_values_refs_and_partial_coverage_across_sources",
+        "tests.diagnostics.test_quick_dossier::test_export_commit_is_hash_bound_read_only_and_refuses_overwrite",
+        "tests.diagnostics.test_quick_dossier::test_cold_dossier_rejects_budget_tampering_and_links",
+        "tests.diagnostics.test_dossier_publication::test_publication_keeps_export_bound_to_original_generation[quick]",
+        "tests.diagnostics.test_dossier_publication::test_publication_keeps_export_bound_to_original_generation[research]",
+        "tests.apf_q12114.test_research_dossier::test_tamper_and_unknown_request_fields_fail_before_render"
+      ],
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-136/run/direct.xml",
+        "sha256": "d34af289e9f521396daaa5c46aa6fe01f775206a706d6dd549599b325d01c74a",
+        "bytes": 1123
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-136/run/direct-identity.json",
+        "sha256": "47d84fe50661dd56dd2837a49757307b7ca5d651d8b915c527497280844beb3c",
+        "bytes": 2474
+      },
+      "measurement": {
+        "path": ".maturin/convergence-acceptance/attempt-136/run/commands/direct/receipt.json",
+        "sha256": "a0cbad7363447b7055ac4201a20761cfe86072e63ccc09fe35e957f2f85af7d8",
+        "bytes": 499
+      },
+      "core_sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5",
+      "reader_modules": {
+        "quantbt.diagnostics.apf.dossier_publication": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/diagnostics/apf/dossier_publication.py",
+          "sha256": "40a79577b9b9852a6fd66584b3ce860ce1b9dd5096a5dc7f6ab30ad60be6005b"
+        },
+        "quantbt.diagnostics.apf.exports": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/diagnostics/apf/exports.py",
+          "sha256": "f2acab49975b6a626daf1e3efa6882de6e77b656be8d8aa095dab7dcb43923e5"
+        },
+        "quantbt.diagnostics.apf.research_dossier": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/diagnostics/apf/research_dossier.py",
+          "sha256": "31bfab897a6b02b2ca3b12445534a0873da9c5e8cbcbf997909e30b0384f9e5f"
+        },
+        "quantbt.diagnostics.apf.safe_io": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/diagnostics/apf/safe_io.py",
+          "sha256": "1e71e96ec31eb188bcc31aa48c5c87229f0daab94312ad5f554edcafc0149c9d"
+        },
+        "quantbt.diagnostics.quick_dossier": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/diagnostics/quick_dossier.py",
+          "sha256": "27e18eafb2f16410b6cf4888fd784362ca353e1e5467dcfce5077b7360477441"
+        },
+        "quantbt.mode5.dossier.evidence": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-direct/quantbt/mode5/dossier/evidence.py",
+          "sha256": "6a70c2606cb20f117d9b2cf22ddf7e94222cc3730dda6968bcd8bacc94748e5b"
+        }
+      }
+    },
+    "rebuilt": {
+      "case_ids": [
+        "tests.diagnostics.test_quick_dossier::test_dossier_preserves_values_refs_and_partial_coverage_across_sources",
+        "tests.diagnostics.test_quick_dossier::test_export_commit_is_hash_bound_read_only_and_refuses_overwrite",
+        "tests.diagnostics.test_quick_dossier::test_cold_dossier_rejects_budget_tampering_and_links",
+        "tests.diagnostics.test_dossier_publication::test_publication_keeps_export_bound_to_original_generation[quick]",
+        "tests.diagnostics.test_dossier_publication::test_publication_keeps_export_bound_to_original_generation[research]",
+        "tests.apf_q12114.test_research_dossier::test_tamper_and_unknown_request_fields_fail_before_render"
+      ],
+      "junit": {
+        "path": ".maturin/convergence-acceptance/attempt-136/run/rebuilt.xml",
+        "sha256": "8ebc8f27023ca97a8da38765b60d052f663f4e2d0337d5e036b719012e9e7185",
+        "bytes": 1123
+      },
+      "identity": {
+        "path": ".maturin/convergence-acceptance/attempt-136/run/rebuilt-identity.json",
+        "sha256": "5e8dc4eca6c2c21c561ecba03d3e08bf712c96a05abe77a5dea0452191129d47",
+        "bytes": 2482
+      },
+      "measurement": {
+        "path": ".maturin/convergence-acceptance/attempt-136/run/commands/rebuilt/receipt.json",
+        "sha256": "01e8462388974dc7b01f56626d14a35642dd5ec57479f0481ee79971e0cf6f8b",
+        "bytes": 499
+      },
+      "core_sha256": "48bbd0152e33aac2ae14edc88c5adbf21b2dcf58153375d17df69ee72903aac5",
+      "reader_modules": {
+        "quantbt.diagnostics.apf.dossier_publication": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/diagnostics/apf/dossier_publication.py",
+          "sha256": "40a79577b9b9852a6fd66584b3ce860ce1b9dd5096a5dc7f6ab30ad60be6005b"
+        },
+        "quantbt.diagnostics.apf.exports": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/diagnostics/apf/exports.py",
+          "sha256": "f2acab49975b6a626daf1e3efa6882de6e77b656be8d8aa095dab7dcb43923e5"
+        },
+        "quantbt.diagnostics.apf.research_dossier": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/diagnostics/apf/research_dossier.py",
+          "sha256": "31bfab897a6b02b2ca3b12445534a0873da9c5e8cbcbf997909e30b0384f9e5f"
+        },
+        "quantbt.diagnostics.apf.safe_io": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/diagnostics/apf/safe_io.py",
+          "sha256": "1e71e96ec31eb188bcc31aa48c5c87229f0daab94312ad5f554edcafc0149c9d"
+        },
+        "quantbt.diagnostics.quick_dossier": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/diagnostics/quick_dossier.py",
+          "sha256": "27e18eafb2f16410b6cf4888fd784362ca353e1e5467dcfce5077b7360477441"
+        },
+        "quantbt.mode5.dossier.evidence": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-ri-oma-convergence/.maturin/convergence-acceptance/attempt-090/scratch/site-rebuilt/quantbt/mode5/dossier/evidence.py",
+          "sha256": "6a70c2606cb20f117d9b2cf22ddf7e94222cc3730dda6968bcd8bacc94748e5b"
+        }
+      }
+    }
+  },
+  "workers": 1,
+  "elapsed_seconds": 18.09977389778942,
+  "peak_observed_rss_bytes": 188563456,
+  "history": "Phase 10 /72 usability plus exact /108, /112 and /137 registrations",
+  "scope": {
+    "signoff": [
+      20,
+      28
+    ],
+    "witness": "synthetic Quick and Research archive transport/readback",
+    "workflow": "memory, directory, cold validation, original generation to retained canonical record",
+    "remaining": [
+      "qualified Original custody",
+      "actual production grant and workload",
+      "exact CLI subprocess separate",
+      "RI owner signoff",
+      "RI-F zero looks"
+    ]
+  }
+}

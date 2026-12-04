@@ -1,0 +1,137 @@
+{
+  "charged_seconds": 228.4322408551816,
+  "cleanup": {
+    "after": {
+      "combined_retained_bytes": 4263936,
+      "free_bytes": 12280332288,
+      "free_inodes": 6103281,
+      "global_retained_bytes": 1272696832,
+      "ram_available_bytes": 8444317696,
+      "retained_bytes": 2879488,
+      "scratch_bytes": 4096
+    },
+    "before": {
+      "combined_retained_bytes": 4259840,
+      "free_bytes": 12280332288,
+      "free_inodes": 6103281,
+      "global_retained_bytes": 1272692736,
+      "ram_available_bytes": 8469585920,
+      "retained_bytes": 2875392,
+      "scratch_bytes": 8192
+    },
+    "host_pids_checked": 148,
+    "observed_free_delta_bytes": 0,
+    "protected_files": 7111,
+    "python_financial_calls": 0,
+    "removed": [
+      {
+        "allocated_file_bytes": 0,
+        "files": 0,
+        "path": ".maturin/q121-16-7/attempt-001/carry-activity-reuse-02/scratch/pytest",
+        "symlinks": {}
+      }
+    ],
+    "source_artifact_evidence_preserved": true,
+    "status": "PASS_HOST_VERIFIED_CLEANUP",
+    "stop_reason": null,
+    "wall_seconds": 21.182520002126694
+  },
+  "financial_calls": 0,
+  "full128_candidate_pool": false,
+  "matched_730D": true,
+  "maximum_witnesses": {
+    "forward": {
+      "maximum": 26,
+      "representative": {
+        "activity": 26,
+        "evaluation_id": "e47eaa3cbe0ba092c39586257d1215cf495c6805839ee01fa8d03c798fe136cf",
+        "origin": "2022-10-01T00:00:00+00:00",
+        "params": {
+          "entry_bps": 0.4,
+          "funding_lookback": 3
+        },
+        "status": "VALID",
+        "task_id": "0abd02029acb2ff129125a886697d9ea466f9ed36efd140d8e45eb3b74b9001a"
+      },
+      "representative_policy": "LEXICOGRAPHIC_RESOURCE_WITNESS_NOT_FINANCIAL_SELECTION",
+      "tie_count": 1
+    },
+    "is": {
+      "maximum": 254,
+      "representative": {
+        "activity": 254,
+        "evaluation_id": "3cfb4702f1a2385a81c0b07e7f185f8bbe8e48fbd4b1622dc42876f5630bcd5e",
+        "origin": "2023-05-01T00:00:00+00:00",
+        "params": {
+          "entry_bps": 0.5,
+          "funding_lookback": 3
+        },
+        "status": "VALID",
+        "task_id": "092a83ed7bae157c971c9deba9b79416ec374a2ab9c843a7a1feecea274f6948"
+      },
+      "representative_policy": "LEXICOGRAPHIC_RESOURCE_WITNESS_NOT_FINANCIAL_SELECTION",
+      "tie_count": 2
+    }
+  },
+  "model_fits": 0,
+  "native_calls": 0,
+  "optimizer_proposals": 0,
+  "origins": 28,
+  "populations": {
+    "forward": {
+      "active": 335,
+      "appearances": 460,
+      "known": 460,
+      "missing": 0,
+      "sum_appearances": 1180,
+      "zero": 125
+    },
+    "is": {
+      "active": 2068,
+      "appearances": 2068,
+      "known": 2068,
+      "missing": 0,
+      "sum_appearances": 61932,
+      "zero": 0
+    }
+  },
+  "prelaunch_correction": "PURE_TELEMETRY_SCHEMA_IMPORT_ROSTER_UNUSED_FIRST_SEAL_RETAINED",
+  "references": {
+    "activity": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-activity-reuse-02/commands/activity/custody.json",
+      "sha256": "7e994f389664b461d10d75d2668318abe16dc9075966c9094d6b5ba435cf7ab7"
+    },
+    "architecture": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-activity-reuse-02/commands/architecture/custody.json",
+      "sha256": "cb33619a0ca4f85ea214faed4cc9c6e0a23d12d22afccebe92948ba65efaf462"
+    },
+    "cleanup": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-activity-reuse-02/cleanup/receipt.json",
+      "sha256": "8df89ec9fb11128c16e228f100f4ec58c144904deb6457d0840664b723fd333b"
+    },
+    "pure": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-activity-reuse-02/commands/pure/test-results.json",
+      "sha256": "544718878915fa5cc443e7755e07ded8b17bd83c5dff628f6fa15a987e4e8a2f"
+    },
+    "result": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-activity-reuse-02/commands/activity/result.json",
+      "sha256": "34c21a6a33cd1055898878d50f1f63cba9576f703a98a409ff2b2b75c3cf0569"
+    },
+    "seal": {
+      "path": ".maturin/q121-16-7/attempt-001/carry-activity-reuse-02/seal.json",
+      "sha256": "7ba7ec08525a17519b63b030a8e82cc33215b20ca68f289ebc626c27710e3e2f"
+    }
+  },
+  "resources": {
+    "combined_retained_bytes": 4263936,
+    "free_bytes": 12280332288,
+    "free_inodes": 6103281,
+    "global_retained_bytes": 1272696832,
+    "ram_available_bytes": 8444317696,
+    "retained_bytes": 2879488,
+    "scratch_bytes": 4096
+  },
+  "source_manifest_sha256": "7082dabdad9731d1d5f7ef6ad59505a6e02abd027279d9e3b3fb4877b0fd86fc",
+  "source_nodes": 9,
+  "status": "PASS_RETAINED_UNVERIFIED_ACTIVITY_CENSUS_NOT_CURRENT_FINANCE"
+}

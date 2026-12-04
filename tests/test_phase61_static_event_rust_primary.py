@@ -156,8 +156,8 @@ def test_default_static_abi05_is_typed_no_legacy_session_and_matches_oracles(mon
 
 
 def test_explicit_api04_compat_is_a_rollback_comparator_not_a_default():
-    typed = _run(native_backend="rust", contract="event_lifecycle_v3_next_open", abi="0.5")
-    compat = _run(native_backend="rust", contract="event_lifecycle_v3_next_open", abi="0.4_compat")
+    typed = _run(native_backend="rust", contract="event_lifecycle_v2_next_bar_close", abi="0.5")
+    compat = _run(native_backend="rust", contract="event_lifecycle_v2_next_bar_close", abi="0.4_compat")
 
     _assert_accounting_parity(typed, compat)
     assert compat.metadata["native_static_abi_requested"] == "0.4_compat"
@@ -170,7 +170,7 @@ def test_typed_prepared_request_reuses_one_rust_owned_tape_and_live_counters():
     frame = _frame()
     backend = _backend(
         native_backend="rust",
-        contract="event_lifecycle_v3_next_open",
+        contract="event_lifecycle_v2_next_bar_close",
         abi="0.5",
     )
     market = backend.prepare_market_arrays(
@@ -193,7 +193,7 @@ def test_typed_prepared_request_reuses_one_rust_owned_tape_and_live_counters():
         maintenance_ratio=0.005,
         slippage=0.0002,
         use_funding=True,
-        event_contract="event_lifecycle_v3_next_open",
+        event_contract="event_lifecycle_v2_next_bar_close",
         opens_arr=frame[["open"]].to_numpy(dtype=np.float64),
         native_static_abi="0.5",
     )
@@ -290,7 +290,7 @@ def test_event_driven_endpoint_defaults_to_typed_static_abi_and_preserves_public
         input_mode="orders",
         backend="rust",
         profile="audit",
-        execution_contract="event_lifecycle_v3_next_open",
+        execution_contract="event_lifecycle_v2_next_bar_close",
         initial_capital=20_000.0,
         leverage=4.0,
         fee_rate=0.0004,

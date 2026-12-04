@@ -45,8 +45,8 @@ impl ReusableWakeObservationV1 {
         {
             return Err("reactive wake observation symbol shape changed during a run".to_owned());
         }
-        for symbol in 0..session.market.n_symbols {
-            self.closes[symbol] = session.close_price_at(bar, symbol)?;
+        for (symbol, close) in self.closes.iter_mut().enumerate() {
+            *close = session.close_price_at(bar, symbol)?;
         }
         self.positions.copy_from_slice(&session.positions);
         self.equity = step.equity;

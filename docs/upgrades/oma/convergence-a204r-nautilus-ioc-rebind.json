@@ -1,0 +1,131 @@
+{
+  "cleanup": {
+    "observed_free_bytes": 44392448,
+    "observed_free_inodes": 921,
+    "pids": 186,
+    "source_unchanged": true,
+    "status": "PASS_CUSTODY"
+  },
+  "core_wheel_sha256": "a79376f80a77d3029be244819ca751be687b0e8f5633a0e2c382972246a5624f",
+  "evidence_sha256": {
+    ".maturin/convergence-acceptance/attempt-204r/cash-postings.json": "1249593f91098fd53622c06194b21d522d3d6e2fbabaae6c57e1dd3f36f71fab",
+    ".maturin/convergence-acceptance/attempt-204r/cleanup.json": "03b94cea6badad71560b3d8791c5cf4cad71b0efbab0ec710ed29f309d67225d",
+    ".maturin/convergence-acceptance/attempt-204r/direct-result.json": "7ebe76960c666f26d2ae2e36a4decc72d374edd79305b670761a108cf5ef42b8",
+    ".maturin/convergence-acceptance/attempt-204r/entry.json": "eadbaa9d2ef40dbc5c0ab8929eedb44016bf39e75b732e930941971ad080b6fe",
+    ".maturin/convergence-acceptance/attempt-204r/execution.json": "d8af69ec8482ede207908ef6a1ea375f22b795d12ca65ec7cc80ebae9978d0f3",
+    ".maturin/convergence-acceptance/attempt-204r/install.json": "06166572d06195672023614b9b792e53e8151665782533f35f51ac4dec6c55b1",
+    ".maturin/convergence-acceptance/attempt-204r/install.log": "fdcadf0b74d136015a10d7d02de435d3d40be166dfb28c99d5732a3f6645df9a",
+    ".maturin/convergence-acceptance/attempt-204r/install.time": "c67554ecff8364954494ccec4da9fa116ccececf89d1821aa1fec0647609902b",
+    ".maturin/convergence-acceptance/attempt-204r/probe.json": "87be35b073d46554a3d7644b047e0013ef644919b6fe27d96f44296d9697f4f9",
+    ".maturin/convergence-acceptance/attempt-204r/probe.log": "92ba9292927f3a3c7812e5b6bafaa9c2f28966137b5ff8a8f7f79c6802840983",
+    ".maturin/convergence-acceptance/attempt-204r/probe.time": "e73a1cdd49c62255cc36ef3df0a7d3e857eb48e44da5943d7acb332307ef4601",
+    ".maturin/convergence-acceptance/attempt-204r/tape.json": "bf9a28a339d487f01ab98e3b650c8574f953ffd0dddff64f6209a910c0460e4f"
+  },
+  "fees": [
+    [
+      0,
+      1800000
+    ],
+    [
+      0,
+      1800000
+    ]
+  ],
+  "fills": [
+    [
+      1,
+      10,
+      10,
+      1000,
+      1000
+    ],
+    [
+      2,
+      30,
+      30,
+      -1000,
+      1000
+    ]
+  ],
+  "identical_native_cash_audit": true,
+  "inherited_receipts": {
+    "docs/upgrades/oma/convergence-a194-nautilus-ioc-differential.json": "6f8c0f4e1916d46029e58d6ba23eb22619ce2e0f01400a5ea4fad6f29f61a150",
+    "docs/upgrades/oma/convergence-a203r-nautilus-reference-rebind.json": "8f136451ac864caa1c18324dcc9b5f4e5b08520d909af27d7faf1231948fcd25",
+    "docs/upgrades/oma/convergence-a204-bar1m-funding-installed.json": "fdefae39daf7ed6c23017e0ed94e7e07d25147b6c85765557853ad45c94aee46"
+  },
+  "method": "fresh A204 direct-wheel replay against frozen A194C Nautilus and A194E native cash",
+  "native_cash_rows": 10,
+  "native_elf_sha256": "728192bfab0d91dfe67c1a14f52f76ad068706ee549f835744eec1f4b73210e6",
+  "native_wheel_sha256": "ada937fa56ae61e8259c0c7aadd5d201dd0c2149c4c9ab3ce4b6480e86b57f1b",
+  "nautilus": {
+    "file": "nautilus_trader-1.230.0-cp312-cp312-manylinux_2_35_x86_64.whl",
+    "included_source": {
+      "market_fill_scope": "determine_market_fills_with_simulation requires initialized bid and ask",
+      "member": "nautilus_trader/backtest/engine.pyx",
+      "sha256": "3df8ff9af614bd47cc8a2f3c3054f1bc64f6a4cb2b8212d30a21cc6715f1eb71"
+    },
+    "sha256": "8f4ff2e8af10e93ed643496eb62999b00558085f0e0bff17fc76e08809ba91b9",
+    "source_commit": "8160730c7c550480b0a439fb11086a4c4de15f0b",
+    "version": "1.230.0"
+  },
+  "nav": 999.964,
+  "net_cash_deltas_count": [
+    [
+      10,
+      -1800000
+    ],
+    [
+      30,
+      -1800000
+    ]
+  ],
+  "preserved_one_sided_divergence": {
+    "actual": [
+      [
+        1,
+        "OrderAccepted",
+        10,
+        10
+      ],
+      [
+        2,
+        "OrderRejected",
+        30,
+        30
+      ]
+    ],
+    "expected": [
+      [
+        1,
+        "OrderAccepted",
+        10,
+        10
+      ],
+      [
+        1,
+        "OrderFilled",
+        10,
+        10
+      ],
+      [
+        2,
+        "OrderAccepted",
+        30,
+        30
+      ],
+      [
+        2,
+        "OrderFilled",
+        30,
+        30
+      ]
+    ],
+    "field": "lifecycle"
+  },
+  "quantbt_runtime": "4dc60320d253d0814fc6dc45991c8fe08f395243",
+  "quantbt_runtime_tree": "3919a67cd8b7c30a7ff89af6d03483c578516593",
+  "scope": "SRC-07 / VAL-02 common two-sided synthetic linear MARKET IOC",
+  "status": "PASS_SCOPED",
+  "unchanged_two_sided_trace": true,
+  "unit": "USDT 0.00000001"
+}

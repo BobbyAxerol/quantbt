@@ -1,0 +1,58 @@
+{
+  "schema": "quantbt.q12106.legacy_validator_baseline.v1",
+  "status": "FAIL_RETAINED_NOT_PRODUCT_RUNTIME_REGRESSION",
+  "native_import": "/root/bobby/pool_alpha/.venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+  "native_version": "0.4.3",
+  "native_sha256": "4e39d88ada3ba56602ba69fc461cf5a5217b6586c1926a4c7f40d556f4f55393",
+  "unchanged_sources": [
+    {
+      "path": "src/quantbt/adapters/nautilus/options.py",
+      "sha256": "d182d2c601b1911273088cd0c63ec52e93ca20df3644e9ea04cf7540e57cdd9e",
+      "entry_bytes_equal": true
+    },
+    {
+      "path": "src/quantbt/backends/native_option.py",
+      "sha256": "3af3bc8b02601755eea10b39375e77ce86f27f16512cae65aa8576b0003ef406",
+      "entry_bytes_equal": true
+    },
+    {
+      "path": "src/quantbt/backends/option_validation.py",
+      "sha256": "01d16668aa04f245853eeb317f7da14ad67a2b68dcf5c7c2fec47d779684e68e",
+      "entry_bytes_equal": true
+    },
+    {
+      "path": "src/quantbt/options/margin.py",
+      "sha256": "18506b350c22754f94ef8ca67a55c361e795ece035e7ab6303e8aa799322b9e6",
+      "entry_bytes_equal": true
+    },
+    {
+      "path": "tests/options/test_nautilus_options.py",
+      "sha256": "403e1dbda400b45da63ea43fbbe41862c0ee99ca1598adf7d4403761e2131e58",
+      "entry_bytes_equal": true
+    }
+  ],
+  "receipt": {
+    "child_high_water_rss_bytes": 436826112,
+    "command": [
+      "/root/bobby/pool_alpha/.venv/bin/python",
+      "-B",
+      "tools/q121_runtime/pytest_runner.py",
+      "-q",
+      "tests/options/test_nautilus_options.py::test_nautilus_option_two_leg_spread_and_settlement",
+      "tests/options/test_nautilus_options.py::test_nautilus_option_underlying_delta_hedge_is_labelled_future_work",
+      "--junitxml=.maturin/q121-06/attempt-001/legacy-nautilus-baseline-control.xml"
+    ],
+    "exit_code": 1,
+    "log_sha256": "7eac217cf241b7598a7bcbad2c16eaee499a4b94d57f71dbe89c66d7a9171ad4",
+    "observed_tree_peak_rss_bytes": 434556928,
+    "publication": "NOT_AUTHORIZED",
+    "schema": "quantbt.q12106.command.v1",
+    "source_pins_sha256": "b61ad0fdc067cc4abb3e7820880aa68c0799c7bf9a9d428faf8e95a4b6d7492e",
+    "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+    "source_unchanged": true,
+    "status": "FAIL_RETAINED",
+    "stop_reason": null,
+    "wall_seconds": 5.809769590967335
+  },
+  "interpretation": "Two pre-entry optional quote-surrogate validation tests fail with installed native too; not a product-lifecycle PASS or real Nautilus engine certificate. Keep for gate16 reconciliation."
+}

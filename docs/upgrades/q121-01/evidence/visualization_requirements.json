@@ -1,0 +1,66 @@
+{
+  "canonical_fields": [
+    "run_contract_profile_ids",
+    "account_partition_leg_instrument",
+    "units_numeraire",
+    "event_available_receive_times",
+    "requested_accepted_filled_working",
+    "actual_projected_stress",
+    "fees_carry_debt_claims",
+    "scope_validity_retention_reason"
+  ],
+  "domains": [
+    "target_portfolio",
+    "funding_basis_calendar",
+    "receipt_debt",
+    "triangle_nleg_crossvenue",
+    "orders_parent_tasks",
+    "spread_RFQ",
+    "options_expiry_hedge",
+    "WFO",
+    "APF"
+  ],
+  "existing_bindings": [
+    {
+      "path": "src/quantbt/viz/plots.py",
+      "returns": "None/show legacy",
+      "symbols": [
+        "quick_plot",
+        "tearsheet"
+      ]
+    },
+    {
+      "path": "src/quantbt/metrics/reporting/plot.py",
+      "returns": "Figure with explicit reporting request",
+      "symbols": [
+        "plot_reporting_account"
+      ]
+    }
+  ],
+  "existing_static_risks": [
+    "legacy normalization uses first displayed mark",
+    "daily reduction can hide intraday extrema",
+    "tearsheet price-only attribution omits multiplier/cost/carry/FX",
+    "monthly missing support and empty/single-point layouts need explicit handling"
+  ],
+  "field_ownership": "Q121-02/04..14 introduce authoritative domain fields; Q121-15 rendering/integration, Q121-16 installed/export QA",
+  "not_allowed": [
+    "infer zero activity from no retained fills",
+    "fabricated PnL",
+    "implicit execution replay",
+    "audit every score-only trial",
+    "claim all layouts/privacy qualified from two baseline images"
+  ],
+  "renderer_implementation_status": "NOT_CHANGED",
+  "schema": "quantbt.q121.visual_requirements.v1",
+  "style": {
+    "comparators": "separate actual/projected/stress by line style and labels",
+    "font": "compact sans-serif for new views; preserve current API behavior",
+    "identity_colors": "consistent per leg and figure",
+    "legends": "deduplicate; outside dense plots; long-leg keyed table",
+    "themes": [
+      "light",
+      "dark"
+    ]
+  }
+}

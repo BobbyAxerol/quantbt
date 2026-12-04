@@ -1,0 +1,11 @@
+{
+  "schema": "quantbt.q12103.pilot_registry.v1",
+  "policy": "GENERIC_POLICY_PILOT_NOT_USER_ALPHA_OR_PROFITABILITY_VALIDATION",
+  "pilots": [
+    {"id": "STATEFUL_GRID_BOUNDARY", "test": "tests/test_phase62_reactive_numeric_coruntime.py", "contract": "completed-bar decisions, v3 next-open, actual feedback, Python/bridge/co-runtime/static replay comparators"},
+    {"id": "SPARSE_BLOCK_CANDIDATES", "test": "tests/test_phase63_sparse_block_reactive.py", "contract": "declared wakes and invalidation; independent candidate account"},
+    {"id": "TRANSACTIONAL_FEEDBACK", "test": "tests/mode5/test_transactional_feedback.py", "contract": "tentative same-bar feedback, explicit native checkpoint retry, actual engine fills"},
+    {"id": "FIXED_PUBLIC_COST", "tool": "tools/q121_runtime/probe.py", "contract": "100k bars, fixed public policies, no optimizer or alpha-edge claim"}
+  ],
+  "release_family_real_alpha_gate": "Q121-12_AND_Q121-16_NOT_REPLACED_BY_THESE_SYNTHETIC_POLICIES"
+}

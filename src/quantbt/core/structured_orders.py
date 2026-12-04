@@ -102,6 +102,8 @@ class DcaGridSpec:
     reduce_only_exits: bool = True
     tag: Optional[str] = None
     metadata: Dict = field(default_factory=dict)
+    cycle_policy: str = "static_legacy"
+    strategy_id: Optional[str] = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "side", _coerce_enum(OrderSide, self.side))
@@ -122,6 +124,8 @@ class DcaGridSpec:
             raise ValueError("DcaGridSpec safety orders require safety_qty or safety_notional")
         if self.step_pct <= 0.0 or self.step_scale <= 0.0 or self.volume_scale <= 0.0:
             raise ValueError("DCA step_pct, step_scale, and volume_scale must be > 0")
+        from .order_group_policy import validate_dca_cycle_spec
+        validate_dca_cycle_spec(self)
 
 
 def build_bracket_order_plan(spec: BracketOrderSpec) -> StructuredOrderPlan:
@@ -206,7 +210,17 @@ def build_dca_grid_order_plan(spec: DcaGridSpec, close: pd.Series) -> Structured
         "oco_group_id": oco_group_id,
         "oco_policy": "cancel_sibling_on_first_exit_fill",
         "entry_price_reference": entry_price,
+        "reference_price_source": 'explicit_predeclared' if spec.entry_price is not None else 'entry_bar_close',
+        "cycle_policy": spec.cycle_policy,
     }
+    if spec.cycle_policy=='actual_fill_vwap_v1':
+        from .fill_group_policy import ActualFillGroupV1
+        common['actual_fill_group']=ActualFillGroupV1(spec.take_profit_pct,spec.stop_loss_pct).to_metadata()
+    if spec.cycle_policy=='owned_actual_fill_v2':
+        from .owned_protection import OwnedProtectionV2
+        common['owned_protection_v2']=OwnedProtectionV2(spec.take_profit_pct,spec.stop_loss_pct).to_metadata()
+        common['execution_strategy_id_v1']=spec.strategy_id
+        if spec.tag is None:tag_prefix=spec.strategy_id+':'+package_id
 
     orders = [
         OrderIntent(
@@ -261,7 +275,21 @@ def build_dca_grid_order_plan(spec: DcaGridSpec, close: pd.Series) -> Structured
         )
 
     avg_full_ladder = weighted_cost / total_qty
+    if spec.cycle_policy != 'static_legacy':
+        import math
+        if not all(math.isfinite(v) and v>0 for v in (total_qty,weighted_cost,avg_full_ladder)):
+            raise ValueError('DCA cycle compiled ladder must be finite and positive')
+        # Safety entries depend on an actual base fill, including its margin
+        # acceptance. Parent failure cannot start an unprotected ladder.
+        from dataclasses import replace
+        orders=[orders[0]]+[replace(order,metadata={**order.metadata,'parent_tag':orders[0].tag})
+                              for order in orders[1:]]
     ts_exit = _utc_timestamp(spec.exit_timestamp or spec.entry_timestamp)
+    if spec.cycle_policy=='owned_actual_fill_v2':
+        return _structured_plan(package_id,'dca_grid',orders,metadata={**spec.metadata,**common,
+            'exit_quantity_policy':'actual_owner_inventory',
+            'max_planned_ladder_qty':total_qty,'reference_full_ladder_vwap':avg_full_ladder,
+            'protective_orders':'derived_parent_first_then_actual_fill_repriced'})
     exit_side = _opposite_side(spec.side)
     tp_price = spec.take_profit_price
     if tp_price is None and spec.take_profit_pct is not None:
@@ -277,6 +305,8 @@ def build_dca_grid_order_plan(spec: DcaGridSpec, close: pd.Series) -> Structured
         "max_planned_ladder_qty": total_qty,
         "full_ladder_avg_entry": avg_full_ladder,
     }
+    if spec.cycle_policy != 'static_legacy':
+        exit_meta.update(parent_tag=orders[0].tag,close_group_on_flat_fill=True)
     if tp_price is not None:
         orders.append(
             OrderIntent(

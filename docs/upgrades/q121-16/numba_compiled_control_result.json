@@ -1,0 +1,201 @@
+{
+  "actual_public_backend_invocations": 4,
+  "all_12_economic_fields_bitwise_equal": true,
+  "architecture": "PASS",
+  "bound_counters": {
+    "callbacks": {
+      "definition": "user_event_callback_dispatches_v1",
+      "missing_invocations": [],
+      "status": "NOT_APPLICABLE",
+      "value": null
+    },
+    "commands": {
+      "definition": "submitted_execution_commands_including_rejected_v1",
+      "missing_invocations": [],
+      "status": "MEASURED",
+      "value": 2
+    },
+    "fills": {
+      "definition": "committed_nonzero_execution_fill_events_v1",
+      "missing_invocations": [],
+      "status": "MEASURED",
+      "value": 2
+    },
+    "native_boundary_calls": {
+      "definition": "execution_ffi_invocations_v1",
+      "missing_invocations": [],
+      "status": "NOT_APPLICABLE",
+      "value": null
+    },
+    "scored_bars": {
+      "definition": "actually_executed_scoring_bars_v1",
+      "missing_invocations": [],
+      "status": "MEASURED",
+      "value": 2
+    },
+    "strategy_evaluations": {
+      "definition": "strategy_evaluation_dispatches_v1",
+      "missing_invocations": [],
+      "status": "MEASURED",
+      "value": 1
+    }
+  },
+  "canonical_commit": "4b79f3f",
+  "cleanup": {
+    "files_deleted": 24,
+    "final_free_bytes": 8449634304,
+    "final_free_inodes": 5919602,
+    "host_pids_checked": 144,
+    "links_deleted": 0,
+    "new_financial_jit_or_rust_calls": 0,
+    "observed_free_delta_bytes": 15933440,
+    "original_live_pins_unchanged": 7969,
+    "original_pins_total": 7977,
+    "original_source_pins_resolved_from_exact_preimages": 8,
+    "previous_command_seconds": 57.343248105142266,
+    "process_local_peak_rss_bytes": 38567936,
+    "protected_files": 32968,
+    "retained_bytes": 1523712,
+    "retained_limit_bytes": 33554432,
+    "scratch_remaining_bytes": 0,
+    "status": "PASS_NUMBA_HOST_CUSTODY_AND_EXACT_STAGE_JIT_CLEANUP",
+    "wall_seconds": 7.061378685059026
+  },
+  "cold_recovery_checks": 19,
+  "command_seconds_before_cleanup": 57.343248105142266,
+  "compiled_dispatcher_check": "EACH_KERNEL_CALL_REQUIRED_NONEMPTY_NOPYTHON_SIGNATURES; FULL_SIGNATURE_LIST_NOT_CAPTURED",
+  "final_aggregate_negative_cases": 6,
+  "financial_retries": 0,
+  "full_goal_complete": false,
+  "independent_arithmetic_goldens": true,
+  "independent_public_attribution_channels": 4,
+  "installed_or_full_wfo_numba_qualified": false,
+  "linked_synthetic_target_factory_ledger_qualified": true,
+  "matched_performance_qualified": false,
+  "native_wheel_reused_sha256": "796637c2b25773981833f2a0fdb51d05e03e83397c5eea525b94dc0ab128c393",
+  "new_financial_invocations_total": 40,
+  "new_native_builds": 0,
+  "new_optimizer_ml_fit_or_rust_financial_calls": 0,
+  "no_ci_push_release_publish": true,
+  "original_unbound_aggregate_population_qualified": false,
+  "original_wrapper_failure_retained": true,
+  "phase_16_6": "CLOSED_SCOPED",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "production_source_changes_this_lane": false,
+  "public_off_on_pairs": 2,
+  "public_result_fields_compared": 17,
+  "pure_literal_controls": 14,
+  "raw_kernel_attribution_three_channels_explicit": true,
+  "raw_kernel_invocations": 36,
+  "raw_scored_bar_mapping": "UNRATIFIED_NULL_NOT_TARGET_OPENING_INCLUSIVE",
+  "references": {
+    "baseline.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/baseline.json",
+      "sha256": "d296eafcdb7563b313603e94bb8f5978415f8f913e90bd72f616b8a47737e5e3"
+    },
+    "cleanup/entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/cleanup/entry.json",
+      "sha256": "6e71114b5bb0c38349ca5ec9fb0ac5e7972c46e118cdd41779dff07a1896b848"
+    },
+    "cleanup/inventory.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/cleanup/inventory.json",
+      "sha256": "f21f585e45a7252e8a8d0f877ff1f1ecd045e43d0bd1320309d5dce7f29fa4a6"
+    },
+    "cleanup/predelete-operands.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/cleanup/predelete-operands.json",
+      "sha256": "03b41460384cc2259326e9dae6679abbe4ee2f06d14ba7c459887cd58606825b"
+    },
+    "cleanup/protected-delta.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/cleanup/protected-delta.json",
+      "sha256": "99e2cb2b09234bd8c89f4ffe540283087b20755250115eee7603e24761f8da66"
+    },
+    "cleanup/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/cleanup/result.json",
+      "sha256": "a2f83acf9cf9b7dc2815e5870e99fef2aea92c4ff5923afb4ead99d732b50717"
+    },
+    "cold-02-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/cold-02-result.json",
+      "sha256": "7a5222ceb8dd56f2b54021ac644f3072b5339ddbf1cb8e7d5377dcae30def2fb"
+    },
+    "commands/architecture-02/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/commands/architecture-02/receipt.json",
+      "sha256": "58be5f8db4fe98a48b089575dcfc11ccac31c13188e0fef9f34f5046668c3f59"
+    },
+    "commands/cold-02/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/commands/cold-02/receipt.json",
+      "sha256": "c0b612ab8f34ae0f92fee9c64cd529b0c3334b5d8a839eab31be81a56495ad10"
+    },
+    "commands/final-cold/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/commands/final-cold/receipt.json",
+      "sha256": "c970ed9eb2ebb20c484fc03235261f0f6b51971d8d4fd4d5958048068367e944"
+    },
+    "commands/pure/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/commands/pure/receipt.json",
+      "sha256": "230760862cc660e3fc0bfa6ec7ef3161df8f9dfdb379ac2a49eb5427fb5af260"
+    },
+    "commands/runtime-02/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/commands/runtime-02/receipt.json",
+      "sha256": "932b0a8dc451e4629e7fff717c0bc236ec36cb54f858e4b90844293249c82e61"
+    },
+    "commands/runtime/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/commands/runtime/receipt.json",
+      "sha256": "6fed84b9cc0ba16e1a89b82be1881f2406b519d98f4c9003aa39b80a08604a99"
+    },
+    "failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/failure.json",
+      "sha256": "8d46a237da6c88ef8924a94e10470abe3a4310faf61ad29c8058f0f89a2bab14"
+    },
+    "final-cold-entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/final-cold-entry.json",
+      "sha256": "ea65eff9911d246b431f1fb0086882414a86cf4a6d3a262d7bae7fc0c3362e80"
+    },
+    "final-cold-receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/final-cold-receipt.json",
+      "sha256": "aa54ac23887ef5e4faaf3c2dd8db0538d648870f8e8ccd31460be25271ebe8ff"
+    },
+    "final-cold-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/final-cold-result.json",
+      "sha256": "82019b9787f476e3e1a222374ab2b95a195b89d6183a3c0cf0005353e9a59dff"
+    },
+    "financial-manifest.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/financial-manifest.json",
+      "sha256": "4321d9bb10b5c6a2d90545b8c21ee157ede8d492aeeeb33cefc1c657cd35c57c"
+    },
+    "pure-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/pure-result.json",
+      "sha256": "65c119aa851e14a17e2ab6f5792a8430f126d3ee43a769a1720f5469af04712c"
+    },
+    "registration.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/registration.json",
+      "sha256": "56723d5667016f0e548bba1d0b67186e1059da4c51cc3cb72b0aa2d0fdcd1134"
+    },
+    "result-02.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/result-02.json",
+      "sha256": "743eead48b72139c4aa90cd1af291815e0b7d88ca92bf93105f81bc8ff536c34"
+    },
+    "review.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/review.json",
+      "sha256": "8dd8dbec8e305aa3e221017db9c7c915409bb1a6ec4b56b2038afd319581cdad"
+    },
+    "runtime-02-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/runtime-02-result.json",
+      "sha256": "ad97e843c907b164d4e151eec6cb9b2cd270ce0c9f4bbd8cff9231d24e907018"
+    },
+    "runtime-failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/runtime-failure.json",
+      "sha256": "4b6962bb657085b823ad46708c11cd9736e7cfcaf96f35773ddccead600279b3"
+    },
+    "runtime-identity.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/runtime-identity.json",
+      "sha256": "b35f075e1177d053fa2c7daffb5f56eb4bd4948b5abffe8bb1661adf6f3c7700"
+    },
+    "successor-02.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/numba-compiled-controls-01/successor-02.json",
+      "sha256": "7a6da2e0e909cf5695f7ebecd291face88352e105c8884a0afc1b9f0302f9a5c"
+    }
+  },
+  "status": "SCOPED_COMPILED_NUMBA_AND_PUBLIC_BACKEND_QUALIFIED",
+  "synthetic_margin_branch_not_venue_profile": true,
+  "three_arm_cases": 12
+}

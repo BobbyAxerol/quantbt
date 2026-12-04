@@ -9,6 +9,19 @@ from __future__ import annotations
 import numpy as np
 from numba import njit
 from .engine import _allocate_portfolio_liquidation
+from .numba_units_work import (
+    UINT64_MAX,
+    WORK_ENTERED, WORK_STARTED, WORK_OPENING_ENTERED, WORK_OPENING_COMPLETED,
+    WORK_EXECUTABLE_ENTERED, WORK_EXECUTABLE_COMPLETED, WORK_LIQUIDATION_COMPLETED,
+    WORK_TAIL_ENTERED, WORK_TAIL_COMPLETED, WORK_SUBMITTED_COMMANDS,
+    WORK_COMMITTED_FILLS, WORK_UNRESOLVED_TARGET_REJECTS,
+    WORK_LAST_ENTERED_BAR_PLUS_ONE, WORK_LAST_COMPLETED_BAR_PLUS_ONE,
+    WORK_STAGE, WORK_LIQUIDATION_REASON, WORK_RETURNED,
+    WORK_OVERFLOW_MASK, WORK_INTEGRITY_MASK,
+    STAGE_ENTERED, STAGE_STARTED, STAGE_OPENING, STAGE_OPENING_COMPLETED,
+    STAGE_EXECUTABLE, STAGE_LIQUIDATION_TAIL, STAGE_LIQUIDATION_TRANSITION,
+    STAGE_EXECUTABLE_COMPLETED, STAGE_RETURNED,
+)
 
 
 REJECT_NONE = 0
@@ -22,6 +35,31 @@ LIQ_NONE = 0
 LIQ_INTRABAR = 1
 LIQ_AFTER_FUNDING = 2
 LIQ_AFTER_REBALANCE = 3
+
+
+@njit(cache=True, inline="always")
+def _numba_units_work_bump(work, slot):
+    if work[slot] == np.uint64(UINT64_MAX):
+        work[WORK_OVERFLOW_MASK] |= np.uint64(1) << np.uint64(slot)
+    else:
+        work[slot] = work[slot] + np.uint64(1)
+
+
+@njit(cache=True, inline="always")
+def _numba_units_work_command(work, target, position, delta):
+    if np.isfinite(target):
+        if not np.isfinite(position) or not np.isfinite(delta):
+            work[WORK_INTEGRITY_MASK] |= np.uint64(1) << np.uint64(WORK_SUBMITTED_COMMANDS)
+        elif abs(delta) >= 1e-12:
+            _numba_units_work_bump(work, WORK_SUBMITTED_COMMANDS)
+
+
+@njit(cache=True, inline="always")
+def _numba_units_work_fill(work, target, delta):
+    if np.isfinite(target) and np.isfinite(delta) and abs(delta) >= 1e-12:
+        _numba_units_work_bump(work, WORK_COMMITTED_FILLS)
+    else:
+        work[WORK_INTEGRITY_MASK] |= np.uint64(1) << np.uint64(WORK_COMMITTED_FILLS)
 
 
 @njit(cache=True)
@@ -45,7 +83,11 @@ def _engine_units_v2(
     min_notionals=None,
     tradable=None,
     attribution=None,
+    work=None,
 ):
+    if work is not None:
+        _numba_units_work_bump(work, WORK_ENTERED)
+        work[WORK_STAGE] = STAGE_ENTERED
     equity_curve = np.zeros(n_bars, dtype=np.float64)
     pos_out      = np.zeros((n_bars, n_syms), dtype=np.float64)
     fee_arr      = np.zeros(n_bars, dtype=np.float64)
@@ -62,13 +104,36 @@ def _engine_units_v2(
     liq_idx     = -1
     liq_reason  = LIQ_NONE
 
+    if work is not None:
+        _numba_units_work_bump(work, WORK_STARTED)
+        work[WORK_STAGE] = STAGE_STARTED
+    if work is not None:
+        _numba_units_work_bump(work, WORK_OPENING_ENTERED)
+        work[WORK_STAGE] = STAGE_OPENING
     equity_curve[0] = equity
+    if work is not None:
+        _numba_units_work_bump(work, WORK_OPENING_COMPLETED)
+        work[WORK_STAGE] = STAGE_OPENING_COMPLETED
 
+    # Original NumPy allocations must succeed before this loop is reachable:
+    # 1 <= i < n_bars <= np.iinfo(np.intp).max, so uint64(i) + 1 cannot wrap.
     for i in range(1, n_bars):
+        if work is not None:
+            _numba_units_work_bump(work, WORK_EXECUTABLE_ENTERED)
+            work[WORK_LAST_ENTERED_BAR_PLUS_ONE] = np.uint64(i) + np.uint64(1)
+            work[WORK_STAGE] = STAGE_EXECUTABLE
         if liq_flag:
+            if work is not None:
+                _numba_units_work_bump(work, WORK_TAIL_ENTERED)
+                work[WORK_STAGE] = STAGE_LIQUIDATION_TAIL
             equity_curve[i] = 0.0
             for s in range(n_syms):
                 pos_out[i, s] = 0.0
+            if work is not None:
+                _numba_units_work_bump(work, WORK_TAIL_COMPLETED)
+                _numba_units_work_bump(work, WORK_EXECUTABLE_COMPLETED)
+                work[WORK_LAST_COMPLETED_BAR_PLUS_ONE] = np.uint64(i) + np.uint64(1)
+                work[WORK_STAGE] = STAGE_EXECUTABLE_COMPLETED
             continue
 
         # Mark carried positions close-to-close.
@@ -92,6 +157,9 @@ def _engine_units_v2(
             liq_flag = True
             liq_idx = i
             liq_reason = LIQ_INTRABAR
+            if work is not None:
+                work[WORK_LIQUIDATION_REASON] = LIQ_INTRABAR
+                work[WORK_STAGE] = STAGE_LIQUIDATION_TRANSITION
             if attribution is not None:
                 _allocate_portfolio_liquidation(equity, current_pos, closes[i], contract_sizes,
                                                 np.zeros(n_syms), attribution, i)
@@ -100,6 +168,11 @@ def _engine_units_v2(
                 current_pos[s] = 0.0
                 pos_out[i, s] = 0.0
             equity_curve[i] = 0.0
+            if work is not None:
+                _numba_units_work_bump(work, WORK_LIQUIDATION_COMPLETED)
+                _numba_units_work_bump(work, WORK_EXECUTABLE_COMPLETED)
+                work[WORK_LAST_COMPLETED_BAR_PLUS_ONE] = np.uint64(i) + np.uint64(1)
+                work[WORK_STAGE] = STAGE_EXECUTABLE_COMPLETED
             continue
 
         # Funding on carried positions. Positive value is a cost paid.
@@ -123,6 +196,9 @@ def _engine_units_v2(
             liq_flag = True
             liq_idx = i
             liq_reason = LIQ_AFTER_FUNDING
+            if work is not None:
+                work[WORK_LIQUIDATION_REASON] = LIQ_AFTER_FUNDING
+                work[WORK_STAGE] = STAGE_LIQUIDATION_TRANSITION
             if attribution is not None:
                 _allocate_portfolio_liquidation(equity, current_pos, closes[i], contract_sizes,
                                                 np.zeros(n_syms), attribution, i)
@@ -131,6 +207,11 @@ def _engine_units_v2(
                 current_pos[s] = 0.0
                 pos_out[i, s] = 0.0
             equity_curve[i] = 0.0
+            if work is not None:
+                _numba_units_work_bump(work, WORK_LIQUIDATION_COMPLETED)
+                _numba_units_work_bump(work, WORK_EXECUTABLE_COMPLETED)
+                work[WORK_LAST_COMPLETED_BAR_PLUS_ONE] = np.uint64(i) + np.uint64(1)
+                work[WORK_STAGE] = STAGE_EXECUTABLE_COMPLETED
             continue
 
         cur_im = 0.0
@@ -148,10 +229,15 @@ def _engine_units_v2(
             if abs(delta) < 1e-12:
                 continue
 
+            if work is not None:
+                _numba_units_work_command(work, target, current_pos[s], delta)
             c = closes[i, s]
             if not np.isfinite(target) or not np.isfinite(c) or c <= 0.0:
                 rejected[i] += 1
                 reject_code[i] = REJECT_INVALID_TARGET
+                if work is not None:
+                    if not np.isfinite(target):
+                        _numba_units_work_bump(work, WORK_UNRESOLVED_TARGET_REJECTS)
                 continue
             if tradable is not None and not tradable[i, s]:
                 rejected[i] += 1
@@ -189,6 +275,8 @@ def _engine_units_v2(
 
             equity -= fee_cost + slip_cost
             current_pos[s] = target
+            if work is not None:
+                _numba_units_work_fill(work, target, delta)
             fee_arr[i] += fee_cost
             if attribution is not None:
                 attribution[i, s, 0] += fee_cost
@@ -218,6 +306,9 @@ def _engine_units_v2(
             liq_flag = True
             liq_idx = i
             liq_reason = LIQ_AFTER_REBALANCE
+            if work is not None:
+                work[WORK_LIQUIDATION_REASON] = LIQ_AFTER_REBALANCE
+                work[WORK_STAGE] = STAGE_LIQUIDATION_TRANSITION
             if attribution is not None:
                 _allocate_portfolio_liquidation(equity, current_pos, closes[i], contract_sizes,
                                                 np.zeros(n_syms), attribution, i)
@@ -228,6 +319,11 @@ def _engine_units_v2(
             equity_curve[i] = 0.0
             init_margin[i] = 0.0
             maint_margin[i] = 0.0
+            if work is not None:
+                _numba_units_work_bump(work, WORK_LIQUIDATION_COMPLETED)
+                _numba_units_work_bump(work, WORK_EXECUTABLE_COMPLETED)
+                work[WORK_LAST_COMPLETED_BAR_PLUS_ONE] = np.uint64(i) + np.uint64(1)
+                work[WORK_STAGE] = STAGE_EXECUTABLE_COMPLETED
             continue
 
         for s in range(n_syms):
@@ -236,8 +332,12 @@ def _engine_units_v2(
         init_margin[i] = close_im
         maint_margin[i] = close_mm
         equity_curve[i] = equity
+        if work is not None:
+            _numba_units_work_bump(work, WORK_EXECUTABLE_COMPLETED)
+            work[WORK_LAST_COMPLETED_BAR_PLUS_ONE] = np.uint64(i) + np.uint64(1)
+            work[WORK_STAGE] = STAGE_EXECUTABLE_COMPLETED
 
-    return (
+    _economic_result = (
         equity_curve,
         pos_out,
         fee_arr,
@@ -251,3 +351,7 @@ def _engine_units_v2(
         liq_idx,
         liq_reason,
     )
+    if work is not None:
+        _numba_units_work_bump(work, WORK_RETURNED)
+        work[WORK_STAGE] = STAGE_RETURNED
+    return _economic_result

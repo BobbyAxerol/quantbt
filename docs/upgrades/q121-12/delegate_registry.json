@@ -1,0 +1,9 @@
+{
+  "schema": "quantbt.q12112.delegate_registry.v1",
+  "build_test_owner": "MAIN_ONLY_SHARED_OS_FLOCK",
+  "delegates": [
+    {"id": "01a1b20e-2468-7fd2-b36b-cbeb590d5f6b", "status": "CLOSED", "scope": "W01/W02 fixture and pilot sources only", "tests_builds_imports_network_allowed": false},
+    {"id": "01a1b20e-24ea-7c32-9f75-58614a0f39a2", "status": "CLOSED", "scope": "W04/W05 fixture and pilot sources only", "tests_builds_imports_network_allowed": false},
+    {"id": "01a1b20e-2557-70d0-83de-621a2f54e4bd", "status": "CLOSED", "scope": "shared cold family binding/adapter and contract tests only", "tests_builds_imports_network_allowed": false}
+  ]
+}

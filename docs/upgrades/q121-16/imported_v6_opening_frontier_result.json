@@ -1,0 +1,65 @@
+{
+  "baseline": {
+    "committed_invalid_cash": [
+      1210,
+      50,
+      1104,
+      0
+    ],
+    "invalid_dispatch_ns": 35,
+    "margin_modes": [
+      "isolated",
+      "pooled cross"
+    ],
+    "opening_cash": [
+      1260,
+      0,
+      1104,
+      0
+    ],
+    "predecessor_close_ns": 35,
+    "valid_dispatch_ns": 36
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "3676b434c01e08c2d303c0aff1b77e59313f2de9b4d7d08f3e4f29d8bd586dfe",
+  "core_artifact_manifest_sha256": "1089f24627d00eaad99c2597bac81f2f79e6e1fd460b6ec8575154f3b599d69e",
+  "current": {
+    "allocated_fee": 13,
+    "closed_net": -27,
+    "terminal_cash": [
+      1269,
+      0,
+      1104,
+      0
+    ],
+    "win_rate": 0.5
+  },
+  "general_status": "OPEN",
+  "inherited_global_custody_passed": false,
+  "native_wheel_sha256": "97fadf9988e7a864c750e5ef827278481e26d35676e752ce1a594f6188c0de2d",
+  "original_readback_sha256": "136df4e26d0aa455a410159c75aa6f81f5a24fe0d7332f1f8ea7ba9de3c9458d",
+  "per_role": {
+    "affected_native": 64,
+    "original_bad_packets_refused": 4,
+    "original_valid_packets_restored": 4
+  },
+  "rust_ignored": 12,
+  "rust_product": 47,
+  "rust_unit": 1035,
+  "software_gate_receipts": {
+    "build-core-import-opening-frontier-01": "ac6ae1d469cca350448102c1b645019c797feb4a14991c5118be8c8aed35ba9f",
+    "build-native-import-opening-frontier-01": "daf1d0653307a827e6e5d0002b672cf3b0012b7b0e8b0552ef3bb8c65b4b6ba3",
+    "focused-sdist-wheel-01": "6a1ea45c09e38b0b4eb5b3e48f250175b45049aaa860f7b259cde3b4fd018ef8",
+    "focused-source-02": "3f1559fcce838e691ad6ef543c071c2972bd27acc32d7ceb7c57823b1dbb697a",
+    "focused-wheel-01": "ddc552a6dc219c3eed7e3e87f6c7e51768d47991b5c714f1fb832654ccbbe30d",
+    "native-opening-frontier-rust-01": "a9b137a3de72fc6c3704eb83288220c6bb99664d36cf4fcbca63cdd51b007aac",
+    "public-cold-sdist-wheel-01": "787d6f825036afa4d15b203f582d216d8340a938547c642e96a0e249150afe1e",
+    "public-cold-source-01": "9fb295f664ba176b81fa3782fb5e4abb5f2930e0afcb447b27ea7ad205888402",
+    "public-cold-wheel-01": "07db76bfdb0980b04259cca8372927e07acde1a614eac6cbf8e7434eeb2e8c2b",
+    "public-opening-frontier-smoke-02": "a76eeb891b043a53544e07e7b36735c1a9d57ff1a4e175cc744fed67dd498bd4",
+    "strict-recorded-integrity-source-01": "bfbddf9f188f457caa8acf7ec2ab27ade7e165e535536e84ae4e389fec452070"
+  },
+  "status": "SCOPED_NATIVE_IMPORTED_V6_OPENING_FRONTIER_PASS",
+  "strict_pure_source": 3319,
+  "whole_requested_program_complete": false
+}

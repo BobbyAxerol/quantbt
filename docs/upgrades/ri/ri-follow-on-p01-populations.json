@@ -1,0 +1,226 @@
+{
+  "schema": "quantbt.ri.follow_on_population_report.v1",
+  "status": "REVIEW_READY_LOCAL_SCOPE",
+  "phase": 1,
+  "source": {
+    "ri": "01e175f0cb7b67d4016ad5234e5d75f74076ccf4",
+    "q121": "c1992befa7a6e9e3da340574efa4d2f0e80df27b",
+    "candidate_commit": "47e8dbe211f80d3165e34021dcf57f81c980e65a",
+    "candidate_tree": "4f93af1dbe0620c24528235177901ba1166718ee",
+    "source_pack": {
+      "sha256": "c84f316c4388fd184c384dbe57d423dcd2d31c6ff7f7773f5e8bccfae31c08b6",
+      "bytes": 1405981,
+      "candidate_commit": "47e8dbe211f80d3165e34021dcf57f81c980e65a",
+      "candidate_tree": "4f93af1dbe0620c24528235177901ba1166718ee",
+      "exact_parents": [
+        "c1992befa7a6e9e3da340574efa4d2f0e80df27b",
+        "01e175f0cb7b67d4016ad5234e5d75f74076ccf4"
+      ]
+    },
+    "native_original_source": "7ff1fe9e4b623e449875d5bcf7bedec499a45c9f"
+  },
+  "source_owner": {
+    "index": "docs/upgrades/q121-16/intrabar_action_public_result.json",
+    "index_sha256": "953a27b35dda6bcb90820ac27c15d4f22aca016682f59636a28c3b6613eeea32",
+    "original": ".maturin/q121-16-7/attempt-001/intrabar-action-public-01/public/long-partial-stop",
+    "inputs": {
+      "closed-outcomes.json": "1cf2aa63533996c157bb46f3209d59e7522f41c1ee42be437008b88cb7b0408b",
+      "closed-outcomes.txt": "e566fdefbe33240d1876ea3674e1972dc498b1e23c071c8ba40c8c56d8666a0b",
+      "debit.json": "5a840163b5259d16f621f27a7326e62ef26bc463a0c55bbaef5cbfe3d99dd4cd",
+      "input.pkl.gz": "eb5380f0c9fa40cdd9dd1aed7b8f83949b6a8961cf266578f041cc6a83826374",
+      "native.pkl.gz": "1e2949bff832720991d86ec5cfbd35f08d67e9451b303ad2169349c784ac3c41",
+      "public.pkl.gz": "5dcccb405b810118a1ce7475ad918c0a903cfc018f586da336b7e45e1b8364bb",
+      "report.pkl.gz": "36e78d5842b6619e5008cacde2f80c7354d6e32c3c14f8fcdc0304a55295909b"
+    },
+    "result_id": "1181ec8a98f5bb830a2fea508fb313a9d75ddd7d0be055328f2d580181df10f4",
+    "ready_ns": 1795889337476916000,
+    "public_sha256": "5dcccb405b810118a1ce7475ad918c0a903cfc018f586da336b7e45e1b8364bb"
+  },
+  "checked_environments": {
+    "source": {
+      "test_count": 65,
+      "test_log_sha256": "7473a592f9e1e7f7e0cd2a341e7f1409f4c4dd0da9b83b470a85078a15a04a80",
+      "original_sha256": "f59308f638659fcec96803a2264cea7a4b81e1b26f9d59a8aca212c85b9e61f1",
+      "overlap_sha256": {
+        "funded.json": "45dbb02d8e26090ebdba51c04ee5104c181b21cf2f347d7cf37c9071a9bafb20",
+        "independent-controls.json": "d8a9ac5ce99ffe01b1093031902dd715758459a1a0ea9356414ca10967e7c71c",
+        "negative.json": "c7f4769052f5291c5dd10d19c9c46eb62b4e0cc7a8b47d5223ed4fbe16890ae0",
+        "positive.json": "b98b617f9dca0903f237328315f9cbef4e6dd3ce9574df17d73e8ebe9ffc23e1"
+      }
+    },
+    "wheel": {
+      "test_count": 65,
+      "test_log_sha256": "3aea908d67181dbbd1b9255b8d3f7b9368f427a449897708602be7391beaf33f",
+      "original_sha256": "f59308f638659fcec96803a2264cea7a4b81e1b26f9d59a8aca212c85b9e61f1",
+      "overlap_sha256": {
+        "funded.json": "45dbb02d8e26090ebdba51c04ee5104c181b21cf2f347d7cf37c9071a9bafb20",
+        "independent-controls.json": "d8a9ac5ce99ffe01b1093031902dd715758459a1a0ea9356414ca10967e7c71c",
+        "negative.json": "c7f4769052f5291c5dd10d19c9c46eb62b4e0cc7a8b47d5223ed4fbe16890ae0",
+        "positive.json": "b98b617f9dca0903f237328315f9cbef4e6dd3ce9574df17d73e8ebe9ffc23e1"
+      }
+    },
+    "sdist-wheel": {
+      "test_count": 65,
+      "test_log_sha256": "f4346e5f3af36b34cf2304a85d4b5d679ba5ad427da7cf15a8c6f61511d2fa03",
+      "original_sha256": "f59308f638659fcec96803a2264cea7a4b81e1b26f9d59a8aca212c85b9e61f1",
+      "overlap_sha256": {
+        "funded.json": "45dbb02d8e26090ebdba51c04ee5104c181b21cf2f347d7cf37c9071a9bafb20",
+        "independent-controls.json": "d8a9ac5ce99ffe01b1093031902dd715758459a1a0ea9356414ca10967e7c71c",
+        "negative.json": "c7f4769052f5291c5dd10d19c9c46eb62b4e0cc7a8b47d5223ed4fbe16890ae0",
+        "positive.json": "b98b617f9dca0903f237328315f9cbef4e6dd3ce9574df17d73e8ebe9ffc23e1"
+      }
+    }
+  },
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-02/follow-on-population-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "3cfd1408380d20c1cec51425ee38df8b5d83fc82b9d632edf08f58bb3da01dec",
+      "bytes": 2459667
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-02/follow-on-population-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "e8ce5e7f480b893515ddde6adf73aaa19357d1634640d7794d75aded8f46a249",
+      "bytes": 2072491
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-02/follow-on-population-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "3cfd1408380d20c1cec51425ee38df8b5d83fc82b9d632edf08f58bb3da01dec",
+      "bytes": 2459667
+    }
+  },
+  "cleanup": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T18:23:16.402492+00:00",
+    "admitted_ri": "01e175f0cb7b67d4016ad5234e5d75f74076ccf4",
+    "workspace_head": "01e175f0cb7b67d4016ad5234e5d75f74076ccf4",
+    "before": {
+      "bytes": 5466058752,
+      "inodes": 5558737
+    },
+    "after": {
+      "bytes": 5568712704,
+      "inodes": 5565672
+    },
+    "observed_free_bytes": 102653952,
+    "allocated_scratch_bytes": 102649856,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 88,
+    "reviewed_process_entries": 177,
+    "retained_bytes": 9538855,
+    "sha256": "5e82e5288d952581d19ac238f2f3c91680bd490cee2f9a700e3b9cd8c7eaaef0"
+  },
+  "original_metrics": {
+    "opening_nav": 1000.0,
+    "closing_nav": 939.224,
+    "return_fraction": -0.060776,
+    "fill_count": 3,
+    "fee": 0.776,
+    "closed_trade_count": 1,
+    "closed_action_count": 1,
+    "net_pnl": -60.776,
+    "consolidated_across_populations": false
+  },
+  "original_population_contracts": {
+    "REPORT_ACCOUNT_PERIOD": {
+      "contract_identity": "de3199b7f5ec9687f428323c0ab6c58e5e04cde2ac2af917bbe08ac811be797b",
+      "input_identity": "006a73cf627a9bf3e9937f703d8b1e15956d8c87f50325776a4e00824f2d794d",
+      "scope": {
+        "baseline_time_ns": 1640995200000000000,
+        "currency": "USD",
+        "scope_end_ns": 1640998800000000000
+      },
+      "source_identity": "006a73cf627a9bf3e9937f703d8b1e15956d8c87f50325776a4e00824f2d794d"
+    },
+    "REPORT_CLOSED_ACTION": {
+      "contract_identity": "fb01262d2b83e12068c4709df7c2fd85fda42d315cebcf8eaaefd9b8e3c4880c",
+      "input_identity": "24c27b6c3321ec24f2b7ef0b83f11839374599a3e10bcf411001c1e775d6229a",
+      "scope": {
+        "baseline_time_ns": 1640995200000000000,
+        "currency": "USD",
+        "scope_end_ns": 1640998800000000000
+      },
+      "source_identity": "c6cf489e1b31d6ad728b12cf4fe0be8747b66b776e40fee9d9c9a98af7109ba4"
+    },
+    "REPORT_CLOSED_TRADE": {
+      "contract_identity": "14e0801bbe29138f4c0e4ab174bf544b6ea1d0e926a345d3ad0408860647eced",
+      "input_identity": "48e08bf8a95d9a630c46be6e5ee1e60d6492dceb265811d995da31f8060b1e37",
+      "scope": {
+        "baseline_time_ns": 1640995200000000000,
+        "currency": "USD",
+        "scope_end_ns": 1640998800000000000
+      },
+      "source_identity": "1181ec8a98f5bb830a2fea508fb313a9d75ddd7d0be055328f2d580181df10f4"
+    },
+    "REPORT_EXECUTION": {
+      "contract_identity": "de3199b7f5ec9687f428323c0ab6c58e5e04cde2ac2af917bbe08ac811be797b",
+      "input_identity": "f8c49c451a67175a4ca5a78d0b2fa538615d8d0985cbcd6e8d42474a07843eb5",
+      "scope": {
+        "baseline_time_ns": 1640995200000000000,
+        "currency": "USD",
+        "scope_end_ns": 1640998800000000000
+      },
+      "source_identity": "f8c49c451a67175a4ca5a78d0b2fa538615d8d0985cbcd6e8d42474a07843eb5"
+    }
+  },
+  "controls": {
+    "aliased": {
+      "reason": "ORIGINAL_POPULATION_IDENTITY_MISMATCH",
+      "status": "invalid_evidence"
+    },
+    "contradicted": {
+      "reason": "ORIGINAL_POPULATION_IDENTITY_MISMATCH",
+      "status": "invalid_evidence"
+    },
+    "omitted": {
+      "reason": "ORIGINAL_POPULATION_NOT_RETAINED",
+      "status": "missing_evidence"
+    },
+    "revoked": "PermissionError"
+  },
+  "coverage": [
+    {
+      "id": "REPORTING_POPULATIONS",
+      "status": "SCOPED_PASS",
+      "verified": [
+        "account period",
+        "execution",
+        "closed position episode",
+        "closed native campaign action"
+      ]
+    },
+    {
+      "id": "DERIVED_POPULATION_ACCESS",
+      "status": "SCOPED_PASS",
+      "verified": [
+        "missing population",
+        "cross-population alias",
+        "contradictory result",
+        "warm revocation",
+        "cutoff",
+        "wrong account",
+        "ineligible path",
+        "invalid metric"
+      ]
+    }
+  ],
+  "financial_replays": 0,
+  "holdout_looks": 0,
+  "reserved_gate": [
+    "cross-currency and flow contracts for four Reporting V1 populations",
+    "standalone funding/correction identity and recovery eligibility",
+    "presets beyond the opt-in Quick preflight route and all prior external gates"
+  ],
+  "failed_attempts": {
+    "source-original": "09ebf89b1916e279f4d3cd120cb120137ceefaa01f3acbeb0dd5b23b4a1c368b"
+  },
+  "budget": {
+    "peak_bytes": 167772160,
+    "scratch_bytes": 134217728,
+    "retained_bytes": 33554432,
+    "reserve_bytes": 5368709120,
+    "rss_bytes": 1073741824,
+    "timeout_seconds": 240,
+    "workers": 1
+  }
+}

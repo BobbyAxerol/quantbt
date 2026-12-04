@@ -1,0 +1,128 @@
+{
+  "broad_open": [
+    "configured margin",
+    "multiple owners",
+    "combined funding or product correction",
+    "general closed outcomes",
+    "working orders without a hold",
+    "external acknowledgements"
+  ],
+  "capabilities": [
+    "order_recorded_working_linear_reduction_correction_v1"
+  ],
+  "case_expectations": {
+    "bust": {
+      "correction_commit_at": 8,
+      "correction_received_at": 14,
+      "fills": [
+        [
+          23,
+          12,
+          -3,
+          98
+        ],
+        [
+          24,
+          16,
+          -1,
+          105
+        ]
+      ],
+      "received_frontiers": [
+        7,
+        11,
+        14,
+        18,
+        21,
+        22
+      ],
+      "settlement_count_fee": 2,
+      "settlement_count_gross": -1,
+      "settlement_count_net": -3,
+      "terminal_settlement_count": 97
+    },
+    "increase": {
+      "correction_commit_at": 8,
+      "correction_received_at": 14,
+      "fills": [
+        [
+          21,
+          5,
+          -2,
+          96
+        ],
+        [
+          23,
+          12,
+          -1,
+          98
+        ],
+        [
+          24,
+          16,
+          -1,
+          105
+        ]
+      ],
+      "received_frontiers": [
+        7,
+        11,
+        14,
+        18,
+        21,
+        22
+      ],
+      "settlement_count_fee": 3,
+      "settlement_count_gross": -5,
+      "settlement_count_net": -8,
+      "terminal_settlement_count": 92
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cold": {
+    "books": 36,
+    "financial_owners": 0,
+    "fresh_restores": 12,
+    "inherited_fills": 12,
+    "physical_original_fills": 48,
+    "replayed_fills": 0
+  },
+  "compiler_cleanup_sha256": "439bf5d242f0a849a73485bff0d089afd8942ff56a5c7b56ef875145e2f85675",
+  "default_promotion": false,
+  "exact_artifacts": {
+    "native-wheel": "ff281560a7daf2a11d8536bf1b782b84c34eddb7713fdbe28f3ac43239897774",
+    "sdist": "cd2da9ae66eca6a9fb29733e91e4c5c5421c28d855cb3159c6253d898e6717ff",
+    "sdist-wheel": "d70da4b55af4012ac0fe1049ff28deea8f2effd5d96b262766ef926588264479",
+    "wheel": "d70da4b55af4012ac0fe1049ff28deea8f2effd5d96b262766ef926588264479"
+  },
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "full_inherited_custody_passed": false,
+  "general_status": "OPEN",
+  "inherited_documentation_link_gate": "OPEN",
+  "inherited_documentation_link_log_sha256": "ddf0ef30ab601f483dd81bcc95210852a90de62d98774118afcd3d10cf987cc2",
+  "maintained_native_per_target": 9,
+  "observed_free_delta_bytes": 134942720,
+  "original_oracle_register": {
+    "sdist-wheel": "1c41f48fb01cbacef27867aced0a4be6652805750bdd64a6c281cae15080c0e8",
+    "source": "a17c77a53b8e411b55a238a02fcfc60eaa33a5f34d5aaa524416b5fffda35436",
+    "wheel": "a1ef4157bebf2b8683f43df75d71aa1c3b45ce62ff9d074202d7801feb333ff9"
+  },
+  "prior_native_retirement_sha256": "5f1429a6468e5f8f884c5288f143b87192612b1093a4885fa629340b4e2fa843",
+  "removed_scratch_logical_bytes": 109163557,
+  "retained_failed_test_or_harness_commands": 9,
+  "retired_consumer_files": 1522,
+  "retired_consumer_logical_bytes": 16931064,
+  "rust_regression": {
+    "ignored": 12,
+    "passed": 1035
+  },
+  "scope": "ordinary recorded incremental linear reduce-only with an active hold",
+  "scoped_documentation_links": "PASS",
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pytest_per_target": 3319,
+  "terminal_custody_sha256": "678deeeea8ff17efac013ca812b3d7fa2ea1e5524c144a5952a77eed3014dd4f",
+  "whole_requested_program_complete": false
+}

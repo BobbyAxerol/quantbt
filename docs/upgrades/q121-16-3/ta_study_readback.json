@@ -1,0 +1,120 @@
+{
+  "schema": "quantbt.q121163.ta_study_readback.v1",
+  "status": "COMPLETED_TA_READBACK_NOT_PHASE_EXIT",
+  "source_pins_sha256": "794d5766e34f6f0d4ccfe9d7af942f3ddb1cebb65d1fbc5df880f39ffbb85906",
+  "source_members_checked": 1648,
+  "source_members_changed": [],
+  "source_members_missing": [],
+  "native_wheel_sha256": "762c4078471c8280981f5918d3706057199bb5710108b8e48b8576f2d2b4a8f1",
+  "readback_work": {
+    "optimizer_attempts": 0,
+    "financial_executions": 0,
+    "model_fits": 0,
+    "future_mutation_runs": 0,
+    "new_uncertainty_estimates": 0,
+    "scratch_created": false
+  },
+  "studies": {
+    "ta_mode4": {
+      "output": ".maturin/q121-16-3/attempt-001/public-study-ta-mode4-v2",
+      "receipt": ".maturin/q121-16-3/attempt-001/public-study-ta-mode4-02/receipt.json",
+      "status": "PASS",
+      "attempts": 3584,
+      "complete": 1959,
+      "pruned": 1625,
+      "post_search_rows": 0,
+      "wrapper_seconds": 494.4734310450731,
+      "study_seconds": 490.2806891950313,
+      "archive_custody": {
+        "status": "PASS_BYTE_CUSTODY_ONLY",
+        "manifest_sha256": "0eb56d4bef7ad1fde37366b86ad6fa3715d030b03c3276301fda5c98afc08bb1",
+        "result_sha256": "c736b9bfe2f195d1f34ddf496fbcbf4b5e8a3a56a11c8a80c02b689de2105775",
+        "chunks": 82,
+        "rows": 9902,
+        "compressed_bytes": 8207884,
+        "canonical_bytes": 169077950
+      },
+      "retained_clock_readback": {
+        "status": "PASS_RETAINED_CLOCK_AND_ARITHMETIC_READBACK",
+        "origins_checked": 28,
+        "boolean_checks_per_origin": 5,
+        "violations": [],
+        "learned_origins": 15,
+        "first_learned_fold": 13,
+        "minimum_matured_before_fit": 12,
+        "learned_paired_active_span_days": 425.0,
+        "maximum_r_decomposition_residual": 8.881784197001252e-16,
+        "scope": "RECORDED_CLOCK_AND_MATURITY_NOT_NEW_MUTATION_OR_FULL_TRAINING_AUDIT"
+      },
+      "model_ready_applied_vs_native": {
+        "origins": 15,
+        "q_helped": 7,
+        "q_harmed": 8,
+        "q_tied": 0,
+        "r_positive": 8,
+        "r_negative": 7,
+        "mean_r": -0.42406022262640586,
+        "mean_is_contribution": 0.9062216639999555,
+        "mean_q": -1.3302818866263617,
+        "median_r": 0.03844200926641439,
+        "median_q": -0.786718656987162
+      },
+      "same_pool_native_account": {
+        "final_equity": 18986.234578422354,
+        "fill_records": 677,
+        "fees": 541.531370977441,
+        "funding": 0.0,
+        "terminal_contracts": -0.65656864096857
+      },
+      "applied_account": {
+        "final_equity": 19202.49612201657,
+        "fill_records": 631,
+        "fees": 505.04081531002424,
+        "funding": 0.0,
+        "terminal_contracts": -0.65656864096857
+      },
+      "uncertainty": "NOT_ESTIMATED_NO_REGISTERED_CI_PROTOCOL"
+    },
+    "ta_mode5": {
+      "output": ".maturin/q121-16-3/attempt-001/public-study-ta-mode5-v2",
+      "receipt": ".maturin/q121-16-3/attempt-001/public-study-ta-mode5-02/receipt.json",
+      "status": "PASS",
+      "attempts": 256,
+      "complete": 77,
+      "pruned": 179,
+      "post_search_rows": 9,
+      "wrapper_seconds": 39.381472195032984,
+      "study_seconds": 35.24298534495756,
+      "archive_custody": {
+        "status": "PASS_BYTE_CUSTODY_ONLY",
+        "manifest_sha256": "b00205e5a786dc1168d461c28f8f33320f0d3b0731319de008fd7d7b3d694ff8",
+        "result_sha256": "b4d8690ea32a3160968069ea931149dff56bb78319eb1acc7071918fd5c39be2",
+        "chunks": 17,
+        "rows": 654,
+        "compressed_bytes": 2926992,
+        "canonical_bytes": 22988392
+      },
+      "selected_trial_id": 108,
+      "selected_candidate_id": "fab08b1dd7177878beb7d214a19f2f7c51ac96cbb48e77bee0f7551693ee465f",
+      "selected_params": {
+        "channel_bars": 156,
+        "stop_atr_mult": 2.25
+      },
+      "selector": "full_robust_medoid",
+      "account": {
+        "final_equity": 24359.035734269863,
+        "fill_records": 807,
+        "fees": 645.9232861934662,
+        "funding": 0.0,
+        "terminal_contracts": -0.65656864096857
+      },
+      "scope": "RETROSPECTIVE_LEGACY_GLOBAL_NOT_INDEPENDENT_OOS",
+      "uncertainty": "NOT_ESTIMATED_NO_REGISTERED_CI_PROTOCOL"
+    }
+  },
+  "carry_results": "NOT_INCLUDED_STUDIES_STILL_PENDING",
+  "terminal_cleanup": "PENDING_LIVE_QUEUE_OWNER",
+  "phase_exit": "OPEN",
+  "later_phase": "NOT_STARTED",
+  "publication": "NOT_AUTHORIZED"
+}

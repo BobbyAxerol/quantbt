@@ -1,13 +1,13 @@
 {
   "cases": [
     {
-      "core_version": "1.2.0",
+      "core_version": "1.2.1",
       "expected": "compatible",
       "id": "exact_staged_core_native_pair",
-      "native_version": "0.4.3"
+      "native_version": "0.4.4"
     },
     {
-      "core_version": "1.2.0",
+      "core_version": "1.2.1",
       "expected": "incompatible",
       "id": "native_version_mismatch",
       "native_version": "0.0.0"
@@ -19,6 +19,7 @@
       "default_stage": "static_ir",
       "expected": "registry_scoped",
       "explicit_or_python_workloads": [
+        "event_chronological_v4",
         "event_static_tape_v2_v3",
         "event_python_callback_v2_v3",
         "native_wfo_prepared_signal_v2",
@@ -40,6 +41,6 @@
       "promotion_table_version": "native-event-promotion-v4-phase78-ir-score-a4"
     }
   ],
-  "registry_fingerprint": "13611bc1d511d011a3c08d3e9ff97896f8de26dd2324db55fd4c9c7fb52c6f37",
+  "registry_fingerprint": "c1f915bb7e54678ac8990060ca31809b8d09de69d945ae4a577efe27c58c86d0",
   "schema": "quantbt-product-contract-corpus-v1"
 }
