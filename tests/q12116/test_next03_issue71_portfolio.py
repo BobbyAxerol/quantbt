@@ -1,0 +1,100 @@
+"""Public issue #71B controls for the modeled chronological portfolio route."""
+
+import json
+
+import pandas as pd
+import pytest
+
+from quantbt import LiquidationCloseoutV1, QuantBTEndpoint
+from quantbt.core.event_chronology_contract import ChronologicalOHLCV1
+from quantbt.core.owned_protection import OwnedProtectionV2
+from quantbt.core.portfolio_conditional import PortfolioConditionalV1
+from quantbt.core.schema import AccountConfig
+
+
+FLAT_BAR = (100, 100, 100, 100)
+COMMON_BAR = (100, 160, 40, 100)
+
+
+def _market(last_a, last_b):
+    index = pd.date_range("2026-01-01", periods=3, freq="1h", tz="UTC").as_unit("ns")
+    data = {symbol: pd.DataFrame([FLAT_BAR, FLAT_BAR, last], index=index,
+                                columns=["open", "high", "low", "close"]).assign(volume=100.)
+            for symbol, last in (("A", last_a), ("B", last_b))}
+    return index, data
+
+
+def execute_portfolio(path, last_a, last_b, *, flatten=False):
+    index, data = _market(last_a, last_b)
+    chronology = ChronologicalOHLCV1(tuple(int(at) - 3_600_000_000_000 for at in index.asi8), path)
+    spec = PortfolioConditionalV1(
+        chronology, OwnedProtectionV2(.995, .995, adopt_inventory=True, allow_reversal=True), basis="units",
+    )
+    endpoint = QuantBTEndpoint.portfolio(
+        backend="native_event", native_backend="rust", portfolio_execution=spec,
+        account=AccountConfig(1000., leverage=10., maintenance_ratio=.005,
+                              liquidation_execution=LiquidationCloseoutV1(additional_fee_rate=.001)),
+        fee_rate=0., use_funding=False, report_level="audit",
+    )
+    targets = pd.DataFrame({"A": (10., 0. if flatten else 10., 10.),
+                            "B": (-10., 0. if flatten else -10., -10.)}, index=index)
+    result = endpoint.simulate(data=data, positions=targets, symbols=["A", "B"])
+    assert result.metadata["native_event_backend_resolved"] == "rust"
+    assert result.metadata["chronological_profile_v1"]["path"] == path
+    assert result.metadata["portfolio_conditional_v1"]["basis"] == "units"
+    return result
+
+
+def _fills(result):
+    return [(row.symbol, row.signed_qty, row.price, row.metadata["phase"]) for row in result.fills]
+
+
+@pytest.mark.parametrize("path", ("OHLC", "OLHC"))
+def test_common_mode_and_true_open_basis_are_distinct(path):
+    healthy = execute_portfolio(path, COMMON_BAR, COMMON_BAR)
+    assert _fills(healthy) == [("A", 10., 100., "OPEN"), ("B", -10., 100., "OPEN")]
+    assert list(healthy.positions.iloc[-1]) == [10., -10.]
+    assert list(healthy.equity) == [1000., 1000., 1000.]
+    assert not healthy.liquidated
+
+    breached = execute_portfolio(path, COMMON_BAR, (199, 199, 40, 100), flatten=True)
+    assert breached.liquidated and breached.liquidation_bar == 2
+    assert list(breached.positions.iloc[-1]) == [0., 0.]
+    assert _fills(breached)[:2] == _fills(healthy)
+    assert sorted(_fills(breached)[2:]) == [("A", -10., 100., "OPEN"), ("B", 10., 199., "OPEN")]
+    assert not any(row.order_id.startswith("portfolio-target-1-") for row in breached.fills)
+    witness = breached.metadata["chronological_liquidation_v1"]
+    assert (witness["phase"], witness["actual_closeout_fills"], witness["insolvency_writeoff"]) == ("OPEN", 2, 0.)
+    assert witness["pre_liquidation_equity"] == pytest.approx(10.)
+    assert witness["maintenance_margin"] == pytest.approx(14.95)
+    header = json.loads(breached.metadata["native_forced_closeout_facts_v1"].header_json)
+    assert [row[7] for row in header["closeout"]["orders"]] == pytest.approx([1., 1.99])
+    assert float(breached.fees.sum()) == pytest.approx(2.99)
+    assert float(breached.equity.iloc[-1]) == pytest.approx(7.01)
+
+
+@pytest.mark.parametrize("path", ("OHLC", "OLHC"))
+def test_healthy_open_market_reduces_before_later_breaching_wick(path):
+    right = (100, 199, 90, 100)
+    reduced = execute_portfolio(path, FLAT_BAR, right, flatten=True)
+    assert not reduced.liquidated
+    assert sorted(_fills(reduced)[2:]) == [("A", -10., 100., "OPEN"), ("B", 10., 100., "OPEN")]
+    assert all(row.order_id.startswith("portfolio-target-1-") for row in reduced.fills[2:])
+    assert float(reduced.equity.iloc[-1]) == pytest.approx(1000.)
+
+    held = execute_portfolio(path, FLAT_BAR, right)
+    witness = held.metadata["chronological_liquidation_v1"]
+    assert held.liquidated and witness["phase"] == "PATH"
+    assert witness["segment"] == (0 if path == "OHLC" else 1)
+
+
+def test_legacy_portfolio_keeps_independent_wick_stress():
+    index, data = _market(COMMON_BAR, COMMON_BAR)
+    endpoint = QuantBTEndpoint.portfolio(backend="legacy_portfolio", sizing="unit",
+        alloc_per_trade=1000., initial_capital=1000., leverage=10.,
+        maintenance_ratio=.005, fee_rate=0., use_funding=False)
+    result = endpoint.simulate(data=data, symbols=["A", "B"], positions=pd.DataFrame(
+        {"A": [0., 1., 1.], "B": [0., -1., -1.]}, index=index))
+    assert list(result.positions.iloc[1]) == [10., -10.]
+    assert 1000. + 10. * (40. - 100.) - 10. * (160. - 100.) == -200.
+    assert result.liquidated and result.liquidation_bar == 2

@@ -87,7 +87,7 @@ def validate_isolated_point_policy(component):
            "committed risk reporting must use the native request horizon")
 
 
-def _lower_points(inputs, component, manifest, rows):
+def _lower_points(inputs, component, manifest, rows, mark_target):
     interval = inputs.risk_interval
     origin = inputs.clock_origin_ns
     qualified = inputs.source.request.interval
@@ -100,7 +100,7 @@ def _lower_points(inputs, component, manifest, rows):
     points = []
     for binding in inputs.bindings:
         need = binding.requirement
-        valid_mapping = (binding.native_id == 0 if need.kind == "mark" else
+        valid_mapping = (binding.native_id == mark_target if need.kind == "mark" else
                          binding.native_id == settlement != component.reporting_currency and settlement < len(component.currencies))
         _check(valid_mapping, "POINT_RISK_MAPPING", "bindings", "point target does not match the linear instrument or settlement currency")
         _check(need in inputs.source.request.requirements, "POINT_RISK_ROLE", "bindings",
@@ -166,11 +166,11 @@ def _merge_carry(component, points):
     return replace(carry, events=tuple(sorted(carry.events + due, key=lambda event: event.available_at)))
 
 
-def bind_point_observations(inputs, component):
+def bind_point_observations(inputs, component, *, mark_target=0):
     """Return the original qualified input witness and stable native point rows."""
     source = inputs.source
     manifest, rows, _, witness = _verified_content(source.manifest_bytes, source.rows_bytes, source.request)
-    return witness, manifest.rows_sha256, _lower_points(inputs, component, manifest, rows)
+    return witness, manifest.rows_sha256, _lower_points(inputs, component, manifest, rows, mark_target)
 
 
 def prepare_point_risk(request, inputs):

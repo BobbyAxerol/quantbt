@@ -9,14 +9,18 @@ from ..contracts.bar1m import MODELED_BAR_PATH_LIFECYCLE_POLICY
 from ..core.carry import CarryBundle
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_execution_binding import prepare_financial_binding
+from ..core.financial_replay import native_financial_module
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.liquidity_execution import (
-    MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY, MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
+    MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY, MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY,
+    MODELED_BAR_PATH_LIFECYCLE_CAPABILITY, MODELED_BAR_PATH_MAINTENANCE_FIDELITIES,
     MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY,
     MODELED_BAR_PATH_SUFFIX_CAPABILITY, LiquidityExecutionBundle,
-    ModeledBarPathLifecycleProfileV1, ModeledBarPathRiskProfileV1, ModeledBarPathSuffixProfileV1,
+    ModeledBarPathCrossMarketProfileV1, ModeledBarPathLifecycleProfileV1, ModeledBarPathRiskProfileV1,
+    ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES
+from ..core.order_maintenance import BAR1M_CROSS_MINUTE_CAPABILITY
 from ..optimization.work_capture import _safe_note
 from ..planning.bar1m import CONTRACT, PreparedBar1MCloseV1
 from ._financial_callback import dispatch_callback
@@ -120,6 +124,12 @@ def _validate_plan(prepared):
             raise ValueError("BAR1M continuation active maintenance policy mismatch")
         expected_fidelity = MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY
         expected_profile = ModeledBarPathRiskProfileV1
+        if provenance.get("native_cross_market_maintenance") is not None:
+            if (provenance["native_cross_market_maintenance"] != MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY
+                    or MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY not in capabilities):
+                raise ValueError("BAR1M continuation cross-market maintenance policy mismatch")
+            expected_fidelity = MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY
+            expected_profile = ModeledBarPathCrossMarketProfileV1
     contract = CONTRACT if active_maintenance is None else MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY
     if (plan.contract_id != contract or plan != replace(plan, plan_fingerprint="").with_fingerprint()
             or plan.request_fingerprint != binding.request_identity
@@ -139,7 +149,7 @@ def _validate_plan(prepared):
         raise ValueError("BAR1M continuation lifecycle protection policy mismatch")
     if orders.algorithm_bundle is not None or protection is not None:
         if (expected_fidelity not in (MODELED_BAR_PATH_SUFFIX_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
-                                      MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY)
+                                      *MODELED_BAR_PATH_MAINTENANCE_FIDELITIES)
                 or orders.algorithm_bundle is None
                 or protection != MODELED_BAR_PATH_PROTECTION_CAPABILITY
                 or protection not in capabilities):
@@ -165,9 +175,10 @@ def _at(prepared, horizon):
     cut_orders = replace(orders, liquidity_bundle=cut_liquidity,
                          decision_times=tuple(clock for clock in orders.decision_times if clock <= horizon))
     changes = {}
-    if liquidity.profile.fidelity == MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY:
+    if liquidity.profile.fidelity in MODELED_BAR_PATH_MAINTENANCE_FIDELITIES:
         cut_orders = replace(cut_orders, opportunities=tuple(
-            row for row in orders.opportunities if row.available_at <= horizon))
+            row for row in orders.opportunities if row.available_at <= horizon), scheduled_commands=tuple(
+            row for row in orders.scheduled_commands if row.available_at <= horizon))
         carry = component.carry_bundle
         risk = component.risk_request
         changes.update(carry_bundle=replace(carry, events=tuple(
@@ -183,6 +194,8 @@ class Bar1MCloseStreamV1:
         _validate_plan(prepared)
         root = _at(prepared, horizon)
         binding = prepare_financial_binding(root).identity
+        if BAR1M_CROSS_MINUTE_CAPABILITY in prepared.request.handshake.required_capabilities:
+            native_financial_module(prepared.request)
         owner = NativeFinancialStreamSessionV2(root, feedback_policy=prepared.feedback_policy)
         self._adopt(prepared, owner, horizon, binding, False)
 
@@ -278,6 +291,8 @@ class Bar1MCloseStreamV1:
         if (prepare_financial_binding(root).identity != checkpoint.root_binding
                 or prepare_financial_binding(current).identity != checkpoint.current_binding):
             raise ValueError("BAR1M checkpoint projected request mismatch")
+        if BAR1M_CROSS_MINUTE_CAPABILITY in prepared.request.handshake.required_capabilities:
+            native_financial_module(prepared.request)
         owner, caller = NativeFinancialStreamSessionV2.restore(root, checkpoint.packet,
             expected_sha256=checkpoint.packet_sha256, caller_schema=caller_schema,
             feedback_policy=prepared.feedback_policy)

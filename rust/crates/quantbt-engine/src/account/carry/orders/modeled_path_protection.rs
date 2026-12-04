@@ -417,7 +417,10 @@ impl CarrySessionV1 {
                                 (step, &raw.action),
                                 (
                                     ModeledBarPathSuffixStepV1::Maintenance { .. },
-                                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
+                                    CarryActionV1::Order(
+                                        OrderActionV1::MaintenanceCheck(_)
+                                            | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. }
+                                    )
                                 ) | (
                                     ModeledBarPathSuffixStepV1::RiskObservation { .. },
                                     CarryActionV1::MarkObservation { .. }
@@ -466,7 +469,7 @@ impl CarrySessionV1 {
                         return Err(SCOPE);
                     }
                     if stage == 3 {
-                        if !self.modeled_maintenance_has_arrival(*source_event) {
+                        if !self.modeled_maintenance_is_detection(*source_event) {
                             return Err(SCOPE);
                         }
                     } else {
@@ -615,7 +618,7 @@ impl CarrySessionV1 {
                 );
             }
             MaintenanceDetection { source_event, .. } => {
-                if !self.modeled_maintenance_has_arrival(*source_event) {
+                if !self.modeled_maintenance_is_detection(*source_event) {
                     return Err(SCOPE);
                 }
                 return self.advance_modeled_protection(event, symbol, agenda, next, Some(cursor));

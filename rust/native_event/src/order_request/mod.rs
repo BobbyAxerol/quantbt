@@ -241,8 +241,10 @@ pub(crate) fn merge(
         Some(value) => {
             if unsigned(value, "schema_version")? != 1
                 || (!opportunities.is_empty()
-                    && text(&value.getattr("profile")?, "fidelity")?
-                        != crate::financial_transport::MODELED_BAR_ACTIVE_MAINTENANCE)
+                    && !crate::financial_transport::modeled_bar_maintenance_fidelity(&text(
+                        &value.getattr("profile")?,
+                        "fidelity",
+                    )?))
             {
                 return Err(error(
                     "unsupported liquidity schema or mixed opportunity budgets",

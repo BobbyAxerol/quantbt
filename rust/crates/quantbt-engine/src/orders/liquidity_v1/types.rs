@@ -19,6 +19,12 @@ pub enum LiquidityFidelityV1 {
         execution_open_at: i64,
         execution_end_at: i64,
     },
+    ModeledBarPathCrossMarketV1 {
+        execution_open_at: i64,
+        execution_end_at: i64,
+        primary_symbol: u32,
+        hedge_symbol: u32,
+    },
 }
 
 impl LiquidityFidelityV1 {
@@ -33,18 +39,35 @@ impl LiquidityFidelityV1 {
                 | Self::ModeledBarPathSuffixV1 { .. }
                 | Self::ModeledBarPathLifecycleV1 { .. }
                 | Self::ModeledBarPathRiskV1 { .. }
+                | Self::ModeledBarPathCrossMarketV1 { .. }
         )
     }
 
     pub fn has_modeled_order_lifecycle(self) -> bool {
         matches!(
             self,
-            Self::ModeledBarPathLifecycleV1 { .. } | Self::ModeledBarPathRiskV1 { .. }
+            Self::ModeledBarPathLifecycleV1 { .. }
+                | Self::ModeledBarPathRiskV1 { .. }
+                | Self::ModeledBarPathCrossMarketV1 { .. }
         )
     }
 
     pub(crate) fn has_modeled_maintenance(self) -> bool {
-        matches!(self, Self::ModeledBarPathRiskV1 { .. })
+        matches!(
+            self,
+            Self::ModeledBarPathRiskV1 { .. } | Self::ModeledBarPathCrossMarketV1 { .. }
+        )
+    }
+
+    pub(crate) fn modeled_cross_markets(self) -> Option<(u32, u32)> {
+        match self {
+            Self::ModeledBarPathCrossMarketV1 {
+                primary_symbol,
+                hedge_symbol,
+                ..
+            } => Some((primary_symbol, hedge_symbol)),
+            _ => None,
+        }
     }
 
     pub(crate) fn modeled_suffix_bounds(self) -> Option<(i64, i64)> {
@@ -60,6 +83,11 @@ impl LiquidityFidelityV1 {
             | Self::ModeledBarPathRiskV1 {
                 execution_open_at,
                 execution_end_at,
+            }
+            | Self::ModeledBarPathCrossMarketV1 {
+                execution_open_at,
+                execution_end_at,
+                ..
             } => Some((execution_open_at, execution_end_at)),
             _ => None,
         }

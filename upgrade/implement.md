@@ -82759,3 +82759,23 @@ trùng thư mục evidence QMS. `2e4d068` giao việc tạo thư
 mục cho verifier hiện có. Lượt thay thế
 [47376780645](https://github.com/BobbyAxerol/quantbt/actions/runs/47376780645)
 dùng validate-only và giữ scope upload artifact CI.
+
+##### NEXT-03 · Lifecycle và risk mô phỏng
+
+Hai đường migration #71 giữ receipt rehedge từ actual
+fill và public V4 coherent portfolio. Kiểm common shock,
+basis breach, healthy Open trước wick và quyền sở hữu
+fee/cash khi restore. BAR1M có hai capability opt-in
+cho delayed isolated qua seal và cross hai market cùng
+settlement với hedge vào từ seal trước.
+[Profile, clocks và giới hạn](../docs/upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md)
+
+Lượt chẩn đoán ghép 82 ca #71, delayed isolated và
+profile cũ đạt. Sau khi sửa hai guard chỉ nhận một
+instrument, coherent cross đạt **19/19** trên ELF CP312
+gồm hai feedback modes, actual depth, mark stale/missing,
+đảo cohort và detached process. Cleanup thu 32.899.072
+byte và 11 inode. Receipt SHA-256
+`447c61a15c6359934c855ff962f4dfb15f4a00d0abbcac3b3f3670e1c82caba6`.
+Source cuối có thêm sửa label codec cho native error.
+Exit chờ build và hai role installed đúng source cuối.

@@ -42,14 +42,14 @@ CAPABILITY = "modeled_bar_path_active_maintenance_v1"
 RETRY, RETRY_MANDATE = 301, 601
 
 
-def derivative_bundle(name, groups):
-    spot = bundle(name, groups, assets=ASSETS)
+def derivative_bundle(name, groups, *, assets=ASSETS):
+    spot = bundle(name, groups, assets=assets)
     manifest = DataCapabilityManifestV1.from_dict(json.loads(spot.manifest_bytes))
     request = replace(spot.request, requirements=tuple(
-        replace(requirement, settlement_asset_id=ASSETS[1]) for requirement in spot.request.requirements
+        replace(requirement, settlement_asset_id=assets[1]) for requirement in spot.request.requirements
     ))
     manifest = replace(manifest, layers=tuple(
-        replace(layer, settlement_asset_id=ASSETS[1]) for layer in manifest.layers
+        replace(layer, settlement_asset_id=assets[1]) for layer in manifest.layers
     ))
     return QualifiedMiniBundle(json.dumps(manifest.to_dict()).encode(), spot.rows_bytes, request)
 

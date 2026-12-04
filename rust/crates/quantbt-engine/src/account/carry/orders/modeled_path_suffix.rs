@@ -491,7 +491,9 @@ impl CarrySessionV1 {
 
         let source = self.modeled_suffix_source(event, symbol)?;
         let state = self.order_execution.as_ref().expect("order owner");
-        let protection = state.modeled_path_protection_enabled();
+        let joint = self.modeled_cross_markets();
+        let primary = joint.is_none_or(|(active, _)| symbol == active);
+        let protection = primary && state.modeled_path_protection_enabled();
         let lifecycle = self.modeled_path_lifecycle_enabled();
         let has_capacity = state
             .liquidity
@@ -552,6 +554,11 @@ impl CarrySessionV1 {
             if at >= source.close_at {
                 continue;
             }
+            if joint.is_some()
+                && !matches!(&command.kind, OrderCommandKindV1::Place(place) if place.symbol == symbol)
+            {
+                continue;
+            }
             let bound = source.arrival_boundary(at)?;
             steps.push((
                 StepOrder {
@@ -609,7 +616,7 @@ impl CarrySessionV1 {
                 ));
             }
         }
-        if self.modeled_maintenance_enabled() {
+        if primary && self.modeled_maintenance_enabled() {
             for row in self.economic.values().filter(|row| {
                 (source.open_at..source.close_at).contains(&row.available_at)
                     && self.defer_modeled_risk_input(row)
@@ -623,7 +630,10 @@ impl CarrySessionV1 {
                             },
                         )
                     }
-                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_)) => (
+                    CarryActionV1::Order(
+                        OrderActionV1::MaintenanceCheck(_)
+                        | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. },
+                    ) => (
                         3,
                         ModeledBarPathSuffixStepV1::Maintenance {
                             source_event: row.event_id,
