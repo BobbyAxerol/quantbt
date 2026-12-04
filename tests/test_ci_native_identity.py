@@ -107,6 +107,12 @@ def test_release_regression_keeps_fresh_native_and_host_custody_contract(filenam
     if filename == "native-release.yml":
         assert steps[pin]["if"] == test["if"]
         assert "--profile release " in test["run"]
+        rust = steps[names.index("Rust format, lint, and workspace tests")]
+        assert rust["working-directory"] == "rust"
+        assert rust["env"]["PYO3_PYTHON"].endswith("/.venv/bin/python")
+        assert 'PYTHONPATH="$("$PYO3_PYTHON"' in rust["run"]
+        assert 'sysconfig.get_path("purelib")' in rust["run"]
+        assert "cargo test --workspace --locked" in rust["run"]
     else:
         assert "--profile ci-core " in test["run"]
 
