@@ -429,7 +429,11 @@ fn validate_modeled_authority(
             } if (instrument.0 == 0 && source.economic_at >= minute_open
                 || joint && instrument.0 == 1 && source.economic_at >= open)
                 && source.available_at <= at
-                && i128::from(if joint && instrument.0 == 1 { at } else { close }) - i128::from(source.economic_at)
+                && i128::from(if joint && instrument.0 == 1 {
+                    at
+                } else {
+                    close
+                }) - i128::from(source.economic_at)
                     <= i128::from(*maximum_age_ns) =>
             {
                 if !marks.insert(*instrument) {

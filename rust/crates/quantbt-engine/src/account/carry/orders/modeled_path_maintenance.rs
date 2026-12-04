@@ -228,7 +228,11 @@ impl CarrySessionV1 {
         let (mandate, authority) = self.modeled_maintenance_terms(source, source_event)?;
         let authority = authority.clone();
         let joint = self.modeled_cross_markets().is_some();
-        let assessment_at = if joint { mandate.available_at } else { source.close_at };
+        let assessment_at = if joint {
+            mandate.available_at
+        } else {
+            source.close_at
+        };
         if authority.symbol != phase.symbol {
             return Err(RISK);
         }
@@ -273,8 +277,14 @@ impl CarrySessionV1 {
         let Some(place) = self.modeled_maintenance_proposal(&authority, assessment_at)? else {
             return Ok(false);
         };
-        if joint && self.modeled_maintenance_proposal(&authority, source.close_at)?.is_none() {
-            return Err(FinancialErrorV1::InvalidInput("MODELED_BAR_CROSS_MARKET_PRICE_COVERAGE"));
+        if joint
+            && self
+                .modeled_maintenance_proposal(&authority, source.close_at)?
+                .is_none()
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "MODELED_BAR_CROSS_MARKET_PRICE_COVERAGE",
+            ));
         }
         let orders = self.order_execution.as_ref().ok_or(RISK)?;
         let (&policy_id, owner) = orders.algorithms.iter().next().ok_or(RISK)?;
