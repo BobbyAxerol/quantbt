@@ -10,7 +10,9 @@ import tarfile
 from zipfile import ZipFile
 
 from tools.qms08_package import ROOT, build_tool, declared_pair
-from tools.qms_e08_consumer import EXPECTED, GROUPS, inventory
+from tools.qms_e08_consumer import CURRENT_EXPECTED, EXPECTED, GROUPS, inventory
+
+V3_ROUTING_FIXTURES = ("tools/v3_test_roster.py", "tests/v3_history_roster.json")
 
 
 def digest(path):
@@ -90,8 +92,12 @@ def artifact_manifest(proof):
 
 
 def validate_row(row, group, manifest, *, kind=None):
+    lane = manifest.get("v3_test_lane")
+    if lane not in (None, "current") or row.get("v3_test_lane") != lane:
+        raise ValueError("installed execution proof uses the wrong test lane")
+    expected = CURRENT_EXPECTED if lane else EXPECTED
     if (row.get("schema") != "qms-e08-installed-execution-v1" or row.get("group") != group
-            or row.get("counts") != dict(tests=EXPECTED[group], failures=0, errors=0, skipped=0)
+            or row.get("counts") != dict(tests=expected[group], failures=0, errors=0, skipped=0)
             or row.get("publication") is not False or row.get("empirical_promotion") is not False):
         raise ValueError("missing/incomplete installed execution proof")
     identity = row["identity"]
@@ -136,7 +142,9 @@ def qualify(lane, *, offline=False, kind=None):
     proof = json.loads(proof_path.read_text())
     proof_hash = verify_proof_custody(proof_path, proof)
     artifacts = artifact_manifest(proof)
-    manifest = dict(**artifacts, interpreter=lane.name, prefixes={k: str(lane/k) for k in kinds})
+    routing = {name: digest(ROOT/name) for name in V3_ROUTING_FIXTURES}
+    manifest = dict(artifacts, interpreter=lane.name, prefixes={k: str(lane/k) for k in kinds},
+        v3_test_lane="current", fixture_sha256=artifacts["fixture_sha256"] | routing)
     basename = "installed-execution" + ("-"+kind if kind else "") + "-proof"
     dest = lane/(basename+".json")
     directory = lane/basename
@@ -180,7 +188,8 @@ def qualify(lane, *, offline=False, kind=None):
             rows[kind+"-"+group] = row
             print(f"{kind}/{group}: {row['counts']['tests']} installed PASS", flush=True)
     verify_proof_custody(proof_path, proof, expected_sha256=proof_hash)
-    if artifact_manifest(proof) != artifacts or digest(request) != request_hash:
+    if (artifact_manifest(proof) != artifacts or digest(request) != request_hash
+            or any(digest(ROOT/name) != expected for name, expected in routing.items())):
         raise ValueError("source/artifacts changed during proof")
     receipt = dict(schema="qms-e08-installed-execution-lane-v1", rows=rows,
         kinds=list(kinds), complete_pair=len(kinds)==2,

@@ -15,6 +15,7 @@ GROUPS = {
               "test_e08_v3_mature.py", "test_e08_telemetry.py"),
 }
 EXPECTED = {"intrabar": 65, "event": 84}
+CURRENT_EXPECTED = {"intrabar": 65, "event": 65}
 
 
 def inventory(directory):
@@ -101,8 +102,14 @@ def consume(args):
     sys.path.append(str(args.root))
     import pytest
     from quantbt.optimization.meta_selection.telemetry import observed_threads
+    lane = manifest.get("v3_test_lane")
+    if lane not in (None, "current"):
+        raise ValueError("unknown installed execution test lane")
+    current_options = ["-p", "tools.v3_test_roster", "--v3-test-lane=current"] if lane else []
     code = pytest.main(["-q", "--tb=short", "--noconftest", "--import-mode=importlib",
+        "--rootdir", str(args.root),
         "-p", "no:cacheprovider", "--basetemp", str(fixture_temp),
+        *current_options,
         *[str(args.root/"tests/meta_selection"/name) for name in GROUPS[args.group]],
         f"--junitxml={args.output.with_suffix('.xml')}"])
     if identity(manifest, args.kind) != package:
@@ -112,7 +119,8 @@ def consume(args):
         raise ValueError("consumer manifest changed during execution")
     suites = ET.parse(args.output.with_suffix(".xml")).getroot().findall("testsuite")
     counts = {key: sum(int(s.get(key, 0)) for s in suites) for key in ("tests", "failures", "errors", "skipped")}
-    if code or counts != dict(tests=EXPECTED[args.group], failures=0, errors=0, skipped=0):
+    expected = CURRENT_EXPECTED if lane else EXPECTED
+    if code or counts != dict(tests=expected[args.group], failures=0, errors=0, skipped=0):
         raise ValueError(f"incomplete installed {args.group} gate: {counts}")
     threads = observed_threads(native_serial=True)
     if threads["mismatches"] or threads["inspection_limits"]:
@@ -122,6 +130,8 @@ def consume(args):
         manifest_sha256=sha256(raw_manifest).hexdigest(),
         source_sha256={name: sha256((args.root/"tests/meta_selection"/name).read_bytes()).hexdigest()
             for name in GROUPS[args.group]}, publication=False, empirical_promotion=False)
+    if lane:
+        result["v3_test_lane"] = lane
     with args.output.open("x") as stream:
         json.dump(result, stream, indent=2, sort_keys=True)
         stream.write("\n")

@@ -101,7 +101,7 @@ jobs:
         run: |
           lane="$(python -c 'import sys; print("cp" + "".join(map(str, sys.version_info[:2])) )')"
           .venv/bin/python -m tools.qms_g01_installed --lane "$PWD/.maturin/qms08/qualified/$lane"
-      - name: Prove installed intrabar sessions, generic v2/v3, commands and W3 with mature meta
+      - name: Prove current installed intrabar, generic event, commands and W3 with mature meta
         shell: bash
         run: |
           lane="$(python -c 'import sys; print("cp" + "".join(map(str, sys.version_info[:2])) )')"

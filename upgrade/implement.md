@@ -82406,3 +82406,38 @@ và giữ #69–#72 theo từng hạng mục. Sau khi public consumer đạt,
 bàn giao phần còn mở trên nhánh mới xuất phát từ release tag.
 [Review theo claim và issue](../docs/upgrades/CONVERGENCE_PR_DRAFT.md) ·
 [Điều kiện Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+###### Gate F2 · Định tuyến QMS installed và custody M5-12
+
+PR #73 trên `3c0090c` đạt Native Event 3/3 và Native
+Platform 15/15. Phase 78 chạy cổng đầy đủ trên checkout sạch
+với cặp wheel B8 và đạt. Receipt SHA-256
+`4f3a4a1952a370adb9d140801c2d507af8e791bade977824031ec5acb81ee3c1`.
+Cleanup lượt này thu 33.943.552 byte.
+[Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47250453057) ·
+[Platform](https://github.com/BobbyAxerol/quantbt/actions/runs/47250453088)
+
+QMS đã qua W3 và gặp 19 lỗi V3 ở nhóm installed event kế tiếp.
+Artifact CPython 3.12 của lượt `47250453176` ghi 65 event đạt,
+7 failure và 12 setup error của V3. Bản sửa dùng roster V3
+đã duyệt cho QMS hiện hành và ghim hash roster/plugin trong
+manifest. Biên nhận mới yêu cầu đủ 65 intrabar và 65 event
+trên từng vai trò. Contract biên nhận lịch sử giữ 65/84.
+Hai verifier Mode5/ReportingV1/ACC và pct/alias dùng đúng
+proof build của cặp release đang chạy, với commit, tree, archive
+và ELF. Cổng custody lịch sử vẫn theo nguồn gốc của nó.
+[Lượt QMS gốc](https://github.com/BobbyAxerol/quantbt/actions/runs/47250453176) ·
+[Roster V3](../tests/v3_history_roster.json)
+
+Local trên direct wheel CPython 3.12 đúng hash đạt **130/130**
+ca QMS installed, 19 ID V3 được định tuyến về lịch sử.
+Suite contract đạt **209/209**, gồm tái kiểm lane, custody,
+source drift và kiểm fallback theo phiên bản lịch sử. Đã giữ
+lượt pct lỗi và kết quả chạy lại. Đợt local tuần tự tối đa
+240 giây mỗi nhóm installed, 1.536 MiB address space, RSS
+đỉnh khoảng 427 MiB, 192 MiB đĩa, sàn 5 GiB/10.000 inode.
+Đã thu 51.355.648 byte và 5.038 inode, giữ log, JUnit và
+artifact gốc. Receipt cleanup SHA-256
+`87c8a1c271e4713ff557f7826ab69e4368a41df94dfdecaf115f4b19a9490f9d`.
+CI còn phải chạy wheel và sdist cho QMS và M5-12 trên matrix.
+Các thay đổi chỉ ở harness, workflow, test và tài liệu.

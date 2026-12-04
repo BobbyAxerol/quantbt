@@ -360,7 +360,7 @@ def test_failed_child_retains_logs_without_pass_and_has_no_checkout_cwd(tmp_path
     (lane / "proof.json").write_text("{}")
     monkeypatch.setattr(preflight, "ROOT", root)
     monkeypatch.setattr(preflight, "artifact_manifest", lambda proof, lane: {})
-    monkeypatch.setattr(preflight, "source_manifest", lambda: {})
+    monkeypatch.setattr(preflight, "source_manifest", lambda *_: {})
     monkeypatch.setattr(preflight, "fixture_manifest", lambda: {})
     monkeypatch.setattr(preflight, "verifier_manifest", lambda: {})
     monkeypatch.setattr(preflight, "FIXTURES", {})
@@ -405,6 +405,47 @@ def test_current_source_guard_is_called_and_cannot_become_an_old_unchanged_finan
         with pytest.raises(ValueError):
             preflight.source_manifest()
     assert calls == ["current-source"]
+
+
+@pytest.mark.parametrize("defect", [None, "dirty", "stage-drift", "artifact-drift", "head-moved"])
+def test_current_release_pair_source_binds_committed_build_proof(monkeypatch, defect):
+    from tools import m5_12_pct_installed as pct
+
+    core, native = artifacts.declared_pair()
+    proof = dict(schema=pct.RELEASE_PROOF_SCHEMA, core=core, native=native,
+                 artifact_refs=[dict(path="core.whl", sha256="a" * 64)])
+    manifest = dict(core=core, native=native, artifact_refs=proof["artifact_refs"],
+                    core_inventory={"py.typed": "b" * 64}, native_extension_sha256="c" * 64)
+    if defect == "artifact-drift":
+        manifest["artifact_refs"] = []
+    runs = []
+    checkouts = []
+    def git(command, **kwargs):
+        if command[2] == "status":
+            return " M src/quantbt/__init__.py\n" if defect == "dirty" else ""
+        assert command[2:] == ["rev-parse", "HEAD", "HEAD^{tree}"]
+        head = "f" if checkouts and defect == "head-moved" else "d"
+        checkouts.append(head)
+        return head * 40 + "\n" + "e" * 40 + "\n"
+    def verify(actual, *, source_revision):
+        assert actual == proof and source_revision == "d" * 40
+        runs.append(source_revision)
+        if defect == "stage-drift":
+            raise ValueError("non-identity source drift in installed artifact")
+
+    monkeypatch.setattr(artifacts.subprocess, "check_output", git)
+    monkeypatch.setattr(artifacts, "verify_pair", verify)
+    if defect is not None:
+        with pytest.raises(ValueError, match="current release source|non-identity source drift"):
+            preflight.source_manifest(proof, manifest)
+    else:
+        bound = preflight.source_manifest(proof, manifest)
+        assert bound["current_commit"] == "d" * 40 and bound["artifacts_qualified"] is False
+        assert bound["provenance"] == pct.qualified_source(proof, manifest)
+        assert bound["provenance"]["source_tree"] == "e" * 40
+        assert bound["provenance"]["historical_receipts_reused"] is False
+        assert bound["provenance"]["native_extension_sha256"] == "c" * 64
+        assert runs == ["d" * 40, "d" * 40]
 
 
 @pytest.mark.parametrize("defect", [None, "missing-budget", "changed-budget", "ask-overrun",
@@ -591,7 +632,7 @@ def test_kind_scope_requires_only_selected_environments_and_seals_distinct_recei
         (lane / name / "bin/python").write_text("not executable")
     (lane / "proof.json").write_text("{}")
     monkeypatch.setattr(preflight, "ROOT", root)
-    monkeypatch.setattr(preflight, "source_manifest", lambda: {})
+    monkeypatch.setattr(preflight, "source_manifest", lambda *_: {})
     monkeypatch.setattr(preflight, "artifact_manifest", lambda proof, lane: {})
     monkeypatch.setattr(preflight, "fixture_manifest", lambda: {})
     monkeypatch.setattr(preflight, "verifier_manifest", lambda: {})
