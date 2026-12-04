@@ -16,6 +16,7 @@ from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -52,6 +53,15 @@ def declared_versions(root: Path = ROOT) -> tuple[str, str]:
         str(versions["core_package"]["version"]),
         str(versions["native_package"]["version"]),
     )
+
+
+def requires_qms_proof(core_version: str, native_version: str) -> bool:
+    """Require QMS for successor release lines and the earlier qualified pairs."""
+    if (core_version, native_version) in {("1.1.2", "0.4.3"), ("1.2.0", "0.4.3")}:
+        return True
+    # The release version gate accepts final versions and release candidates.
+    match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(?:rc\d+)?", core_version)
+    return match is not None and tuple(map(int, match.groups())) >= (1, 2, 1)
 
 
 def consumer_pyproject() -> str:
@@ -438,8 +448,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         python=args.python.resolve(),
         timeout_seconds=int(args.timeout_seconds),
         index_url=str(args.index_url) if args.index_url else None,
-        require_qms=args.require_qms or (args.core_version, args.native_version) in {
-            ("1.1.2", "0.4.3"), ("1.2.0", "0.4.3"), ("1.2.1", "0.4.4")},
+        require_qms=args.require_qms or requires_qms_proof(args.core_version, args.native_version),
     )
     try:
         logs = None if args.output is None else args.output.parent / (args.output.stem + "-qms-consumers")

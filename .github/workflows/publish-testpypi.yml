@@ -4,8 +4,18 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "Release tag containing the RC version, for example v1.0.9rc1"
+        description: "Release tag, or the dispatched ref for validation only"
         required: true
+        type: string
+      validate_only:
+        description: "Build and verify the candidate without publishing"
+        default: false
+        type: boolean
+      expected_commit:
+        description: Full commit SHA for validation-only runs
+        type: string
+      expected_tree:
+        description: Full tree SHA for validation-only runs
         type: string
   push:
     tags:
@@ -25,6 +35,13 @@ jobs:
         with:
           ref: ${{ inputs.ref || github.ref_name }}
 
+      - name: Verify exact validation-only checkout
+        if: inputs.validate_only
+        uses: ./.github/actions/verify-ci-dispatch-checkout
+        with:
+          expected-commit: ${{ inputs.expected_commit }}
+          expected-tree: ${{ inputs.expected_tree }}
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -39,25 +56,40 @@ jobs:
           enable-cache: true
 
       - name: Install core development environment
-        run: uv sync --locked --extra optimization --extra reports --extra viz --dev
+        run: uv sync --locked --extra optimization --extra reports --extra viz --dev --group apf-parquet-tests
 
       - name: Verify TestPyPI release-channel provenance
+        if: '!inputs.validate_only'
         env:
           RELEASE_REF: ${{ inputs.ref || github.ref_name }}
         run: uv run python tools/check_release_channel.py --channel testpypi --release-ref "$RELEASE_REF"
 
       - name: Check RC version against tag
+        if: '!inputs.validate_only'
         run: GITHUB_REF_NAME="${{ inputs.ref || github.ref_name }}" uv run python tools/check_release_version.py
 
+      - name: Build isolated QMS test fixtures and installed candidate
+        uses: ./.github/actions/qms-fixtures
+
+      - name: Build exact native for RC regression
+        uses: PyO3/maturin-action@v1
+        with:
+          command: build
+          args: --release --locked --manifest-path rust/native_event/Cargo.toml --interpreter python3.12 --out .maturin/testpypi-native
+          manylinux: "2014"
+
+      - name: Install and pin the workflow-built native wheel
+        run: |
+          uv pip install --python .venv/bin/python --reinstall --no-deps .maturin/testpypi-native/quantbt_native-*.whl
+          .venv/bin/python -m tools.ci_native_identity --wheel-dir .maturin/testpypi-native --github-env "$GITHUB_ENV" --output .maturin/testpypi-native/identity.json --export-u09
+          git log -1 --format='%H %T' > .maturin/testpypi-native/checkout.txt
+
       - name: Run regression
-        run: >-
-          .venv/bin/python -m pytest -q
-          --ignore=tests/test_real.py
-          --ignore=tests/test_real_endpoints.py
-          --ignore=tests/native_event
-          --ignore=tests/test_phase47a_grid_adapter.py
-          --ignore=tests/test_phase47c_grid_parity.py
-          --ignore=tests/test_phase47d_grid_optimizer.py
+        env:
+          JE_ARROW_MALLOC_CONF: background_thread:false
+          Q121_CHRONOLOGY_CAPTURE_DIR: ${{ github.workspace }}/.maturin/testpypi-chronology/owner
+          Q121_CHRONOLOGY_PUBLIC_CAPTURE_DIR: ${{ github.workspace }}/.maturin/testpypi-chronology/public
+        run: .venv/bin/python tools/run_test_shards.py --profile ci-core --keep-going --sudo-host-tests --v3-test-lane current --core-archive-current
 
       - name: P3 source, registry, and public API gates
         run: |
@@ -79,6 +111,7 @@ jobs:
         run: uv run twine check --strict dist/*
 
       - name: Verify matching native companion is already on TestPyPI
+        if: '!inputs.validate_only'
         shell: bash
         run: |
           native_version="$(.venv/bin/python -c 'import json; from pathlib import Path; p=json.loads(Path("contracts/native_event_product_registry.json").read_text()); print(p["versions"]["native_package"]["version"])')"
@@ -104,6 +137,7 @@ jobs:
           python "$GITHUB_WORKSPACE/tools/check_release_artifacts.py" --dist "$GITHUB_WORKSPACE/dist"
 
       - name: Clean wheel install smoke
+        if: '!inputs.validate_only'
         shell: bash
         run: |
           native_version="$(.venv/bin/python -c 'import json; from pathlib import Path; p=json.loads(Path("contracts/native_event_product_registry.json").read_text()); print(p["versions"]["native_package"]["version"])')"
@@ -127,6 +161,7 @@ jobs:
           PY
 
       - name: Clean sdist install smoke
+        if: '!inputs.validate_only'
         shell: bash
         run: |
           native_version="$(.venv/bin/python -c 'import json; from pathlib import Path; p=json.loads(Path("contracts/native_event_product_registry.json").read_text()); print(p["versions"]["native_package"]["version"])')"
@@ -149,7 +184,47 @@ jobs:
           print(path)
           PY
 
+      - name: Validate installed core artifacts with the workflow-built native
+        if: inputs.validate_only
+        shell: bash
+        run: |
+          workspace="$GITHUB_WORKSPACE"
+          proof_dir="$workspace/.maturin/testpypi-consumers"
+          mkdir -p "$proof_dir"
+          for artifact in "$workspace"/dist/quantbt_engine-*.whl "$workspace"/dist/quantbt_engine-*.tar.gz; do
+            (
+              consumer="$(mktemp -d)"
+              trap 'rm -rf -- "$consumer"' EXIT
+              uv venv --python "$workspace/.venv/bin/python" "$consumer/.venv"
+              python="$consumer/.venv/bin/python"
+              uv pip install --python "$python" "${artifact}[optimization]" "$workspace"/.maturin/testpypi-native/quantbt_native-*.whl
+              uv pip check --python "$python"
+              cd "$consumer"
+              "$python" -I -c 'import pathlib, quantbt, _quantbt_native; assert all("site-packages" in pathlib.Path(package.__file__).resolve().parts for package in (quantbt, _quantbt_native))'
+              cd "$workspace"
+              artifact_name="${artifact##*/}"
+              .venv/bin/python - "$python" "$consumer" "$proof_dir/$artifact_name" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          from tools.qms_installed_consumers import qualify
+          from tools.verify_public_native_consumer import declared_versions
+
+          python, workspace, proof_dir = map(Path, sys.argv[1:])
+          proof_dir.mkdir()
+          core, native = declared_versions()
+          proof = qualify(
+              [python], root=Path.cwd(), core=core, native=native,
+              workspace=workspace, logs=proof_dir,
+          )
+          (proof_dir / "proof.json").write_text(json.dumps(proof, indent=2) + "\n")
+          PY
+            )
+          done
+
       - name: Create release manifest
+        if: '!inputs.validate_only'
         run: |
           export GITHUB_REF_NAME="${{ inputs.ref || github.ref_name }}"
           uv run python tools/create_supply_chain_report.py --output release-evidence/supply-chain.json
@@ -169,6 +244,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload release manifest
+        if: '!inputs.validate_only'
         uses: actions/upload-artifact@v4
         with:
           name: testpypi-release-manifest
@@ -176,15 +252,29 @@ jobs:
           if-no-files-found: error
 
       - name: Upload supply-chain evidence
+        if: '!inputs.validate_only'
         uses: actions/upload-artifact@v4
         with:
           name: testpypi-supply-chain-evidence
           path: release-evidence/*
           if-no-files-found: error
 
+      - name: Upload validation identity
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testpypi-native-identity
+          path: |
+            .maturin/testpypi-native/identity.json
+            .maturin/testpypi-native/checkout.txt
+            .maturin/testpypi-consumers/
+          include-hidden-files: true
+          if-no-files-found: ignore
+
   publish:
     name: Publish release candidate to TestPyPI
     needs: build
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.validate_only)
     runs-on: ubuntu-latest
     environment:
       name: testpypi

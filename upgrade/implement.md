@@ -82674,3 +82674,31 @@ nhận và release trình riêng trên đúng ứng viên.
 quyền CI/release. Cleanup thu hồi 4.096 byte và một
 inode. Receipt SHA-256
 `25cd5ca27f8d8034745dcba4909e585003bbf544dedddf4bb253512d9fb225b4`.
+
+<a id="next-01-ci-local"></a>
+##### NEXT-01 · Bind dev và xác minh workflow local
+
+Gói NEXT-01–05 đã được người dùng duyệt. Nhánh
+`integration/quantbt-next-01-05` liên kết dev
+`a28900af8befa26289064c0be8ee95cbfd47b34c` tại merge
+`b9f3b981ed4f964c0c078d69afe6df135bd3018e`. Tree sau
+ghép giữ đúng tree của `e21e5a7`. Fix Python nhúng
+`4018dc5` nằm trong ancestry ứng viên.
+
+Native Nightly dùng current roster, pin wheel/ELF
+workflow vừa build. TestPyPI dùng current và core
+archive roster qua 209 shard, regression chạy cùng
+native build và lock. Lượt validate-only ghim checkout,
+kiểm hai role installed và QMS, publish job được chặn
+ở job condition. Public consumer yêu cầu QMS trên
+release lines từ core 1.2.1 và hai cặp lịch sử đã ghim.
+[Gói duyệt](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-01-05-goal-approval)
+
+`PASS_LOCAL_WORKFLOW_CONTRACTS`. 31 ca test đạt, ba
+workflow qua `bash -n`, kiểm 704/268 ID archive,
+144 V3 trong Nightly và 560 V3 trong RC. Nightly có
+8 shard. Kiểm local một worker, 90 giây, 512 MiB
+address space, 32 MiB đĩa mới. Cleanup thu 344.064
+byte và 84 inode. Receipt
+`ec0cb85a1899f9091a3327ea33af00c1423229699ff843abb6530f8f3a781d4d`.
+Chờ run GitHub-hosted đúng pin để đóng NEXT-01.
