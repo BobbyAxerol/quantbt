@@ -82601,3 +82601,45 @@ và hai inode. Receipt SHA-256
 giữ hash guide, logs của cả các lượt kiểm lỗi và source
 trước khi ghi dòng biên nhận này. Đợt lập kế hoạch có
 zero runtime run, build và CI.
+
+<a id="next-00-scope-freeze"></a>
+#### NEXT-00 · Scope freeze đã duyệt
+
+Ngày 04-12-2026 UTC. Người dùng duyệt thực hiện NEXT-00.
+Goal của phase là khóa baseline, issue, profile, oracle
+và thứ tự tích hợp cho bản kế tiếp. Target lập kế hoạch
+là `1.3.0`. Phiên bản native và ABI successor chốt theo
+diff của capability và codec. Ghim source public 1.2.1,
+native 0.4.4, năm SHA-256 artifact, ba guide hash, source
+audit `453bfce` và các handoff Q121/RI/OMA.
+[Binding và phạm vi đã chốt](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-00-frozen-scope)
+
+| Quyết định | Owner và điều kiện đóng |
+| --- | --- |
+| #69 · explicit borrow | Q121 package/carry, OMA policy. Giữ cả pair hai spot và triangle ba chân với hai khoản vay, kiểm quota, fee, lãi, partial, residual và repay/restore theo từng currency. |
+| #70 · triangle native | Q121 SDK/package, OMA. Migration `TriangularArbSpec` sang `FamilyExecutionSpec`, giữ sequential net-output. Ba chân atomic mô phỏng prefunded cần capability per-currency do guard native hiện chỉ nhận một settlement. |
+| #71A/B · migration có scope | Q121 carry/risk, OMA. Chọn explicit receipt rehedge với actual fills và public V4 coherent portfolio, giữ semantics legacy đã khai. Ghim control common-shock, basis breach thật và Open trước râu nến. |
+| #72 · APF Diagnostics | RI/APF. Ghim read-only correlation/MI và covariance/contribution MPT. Giữ issue mở đến khi maintainer chấp nhận phạm vi và có installed proof. Optimizer cần scope riêng nếu đưa vào. |
+| OMA và RI | Q121/OMA ghép BAR1M delayed isolated qua phút rồi coherent cross hai market cùng settlement. RI đọc ledger/cutoff trên đúng facts. Physical hedge, broader funding, authority thực và 29 signoff RI giữ exit riêng. |
+
+Dev public `a28900a` và tag `4794f92` có cùng tree.
+Local tracking `a443138` cũ hơn dev đã đọc qua GitHub.
+NEXT-01 cần fetch rồi kiểm lại dev trước khi chuyển fix
+`4018dc5`. Lane CI đi độc lập. Q121 ghép package, risk,
+codec trước consumer. RI/APF chuẩn bị read-only song
+song. Sau đó rebind target SHA/tree, installed pair và
+chạy các cổng bị ảnh hưởng. [Oracles, dependency và budget](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-00-issue-exits)
+
+Phase này xác nhận source/scope và kế hoạch nghiệm thu.
+Runtime exits giữ `NOT_RUN`. #69–#72 còn mở. Gói tiếp
+trình duyệt là NEXT-01 để sửa CI và kiểm đúng roster,
+embedded Python và QMS consumer. [Phạm vi NEXT-01](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-ci)
+
+Exit `PASS_SCOPE_FREEZE`. Đã kiểm nguồn và anchor, năm
+clause, ba guide, dev/tag, năm hash PyPI và tính độc lập
+các oracle package, V4, BAR1M, APF. Kiểm tài liệu và
+whitespace đạt. Một worker kiểm local trong 2,69 giây,
+48.316 KiB peak RSS. Cleanup thu 8.192 byte và hai
+inode, giữ hash metadata, guide và log. Receipt
+SHA-256 `aa7f2d6d31cd17bd61f8d6738669e96bd59bc5892a6a1583c5b69effacff4fe6`.
+Đợt này có zero runtime runs, builds và CI.
