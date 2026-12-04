@@ -82914,3 +82914,44 @@ cách workflow truyền đúng metadata cặp và thêm đối
 chứng RC. 317 ca preflight đạt. Source Python core,
 Rust và ABI giữ đúng blobs đã nghiệm thu. Candidate
 sau sửa qua lại hai role installed và CI xác minh.
+
+<a id="next-01-05-candidate-after-qms"></a>
+##### NEXT-01–05 · Ứng viên sau khi sửa QMS
+
+Pin mới `dc1315f9d1aeef48e334e8dbe5d4bc80ae23351a`,
+tree `4efa384013228f9e96df9af18577e89e97d1af5d`.
+[PR nháp #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+đã cập nhật fast-forward và vẫn vào `dev`.
+Cây merge dự kiến `bab262f` khớp tree ứng viên.
+
+Hai core role CPython 3.12 chạy lại đủ **455/455**
+ca mỗi vai trò. Cả hai có cùng witness Mode 4
+`2f26529e7efb3b809694f2c1ce13d7ae33be878db70157d95c9d71d31eed52c9`.
+Kiểm thêm năm ca RI trong mỗi tiến trình chưa nạp
+native, ba typed refusal với ELF tiền nhiệm, 1.067 ca
+Rust engine và 268 biên nhận Core archive. Rust có
+12 ca được cấu hình ignore theo roster. Thu hồi
+169.476.096 byte và 7.729 inode. Receipt cleanup
+`844aebffc15f63c8a6feb844f98a768892d21f11b9d31b450bf5faaa953cf3a9`.
+
+| Artifact local sau sửa | SHA-256 |
+| --- | --- |
+| Core wheel direct và sdist-built | `175a67e2daa915e311c9bfad7190edc05eae7eb86382017c0589617850d19b92` |
+| Core sdist | `5459473961ac207c33c4046aebd1c3b4f00828ebc7cf630580681dbc78e06c49` |
+| Native wheel CPython 3.12 | `7e969dc31da7137487dcca5f9457713fb354661050c3a13293890fa2b2f3dc31` |
+| ELF | `4724c8ca427b7c671df0fda6e5a116d36e010c0dbc51437c21a6b1a63bdd4ffd` |
+
+Lượt domain QMS bổ sung ở local dừng ở ngân sách
+120 giây. Sáu job [QMS PR 47390572411](https://github.com/BobbyAxerol/quantbt/actions/runs/47390572411)
+sau đó đều qua domain và các cổng installed. Cả
+15 job platform của PR đạt trên tree trên. [Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47390570667)
+đạt trên ba bản CPython. [Nightly](https://github.com/BobbyAxerol/quantbt/actions/runs/47390576617)
+đạt 1.034 ca trong tám shard và chuyển đúng 144
+node về roster lịch sử. Đã kiểm lại artifact, checkout,
+source parity và ELF. Manifest SHA-256
+`478dd592564d982b908d48d6218d7de71b3a4c5e9c4061f66021a56fb1def44a`.
+
+[Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47390564219)
+và [RC validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47390583278)
+đang chạy hồi quy. Sau khi đạt, đính biên nhận vào
+bảy hàng kỹ thuật RI và trình NEXT-06 trên đúng pin.
