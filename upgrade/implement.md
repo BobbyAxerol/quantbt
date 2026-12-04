@@ -82312,3 +82312,30 @@ log, byte policy và artifact gốc. Bốn receipt cleanup
 ghi tổng thu 136.867.840 byte. Core tiếp tục chạy. RI-12
 chỉ ghi `PASS_SCOPED` cho bảy hàng Step 58 sau khi
 kiểm đủ sáu job cùng pin. Sổ phát hành vẫn mở theo owner.
+
+###### Exit Gate E B8 · CI hội tụ và bảy mục RI đạt
+
+`PASS_SCOPED` trên `5903c7391c3be5821f7f347239f4dfd01e128bc0`,
+tree `1c9c4090f48b209f22b2f3fce9fa9dd9d5755a76`. Core
+`47179648931` và Native `47179656669` đạt đủ **6/6** job.
+Core hoàn thành 209 shard trên mỗi phiên bản Python và đúng
+dấu roster 268 ID. Đã đối chiếu sáu artifact với raw log,
+checkout, checksum, wheel RECORD, ELF và smoke. Cổng local
+đạt **268/268**. Biên nhận E4 có SHA-256
+`4a5b670c9e9428bc9f70a9ad354772100f6c08f88d1a80037593f69bcc9c3984`.
+
+RI xác minh lại **60/60** ca installed và A207 trên artifact
+`15763011990`. Bảy hàng Step 58 **#01, #11, #12, #19, #27,
+#28, #29** đạt `PASS_SCOPED` cho phần CI. Biên nhận máy có
+run, attempt, job, log member cùng hash và ID artifact.
+Raw log và sáu artifact chính thức giữ trong
+`gate-e-5903c73/archives`. Bốn môi trường local đã dọn có
+receipt theo phần trên. Đã giữ các lần lỗi lịch sử.
+[Báo cáo Gate E](../docs/upgrades/convergence-gate-e-5903c73.md) ·
+[Biên nhận Step 58](../docs/upgrades/ri/convergence-gate-e-5903c73-step58.json)
+
+E1–E5 đạt theo B8. 29 signoff phát hành giữ `OPEN`, RI-10
+giữ `PLAN_ONLY`, RI-F giữ 0 lượt xem và 0 outcome được đọc.
+Q121 R05 và 16.7–16.8 giữ phần còn mở theo sổ. OMA giữ BAR1M
+opt-in theo profile, venue/paper/live theo biên nhận riêng.
+Release owner nhận báo cáo và giữ quyết định release riêng.

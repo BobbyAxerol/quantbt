@@ -158,3 +158,18 @@ giữ phạm vi A155. Bốn ca representative vintage/late receipt/
 expiry/correction vẫn theo exit của bản hội tụ cuối. Các
 hàng owner và CI vẫn theo Step 58.
 [Biên nhận A198 V11-01](convergence-a198-v11-01-rebind.json)
+
+### B8 · Phần kỹ thuật Step 58 trên 5903c73
+
+Gate E đạt cả sáu job hosted và 268/268 ID archive đúng SHA/tree.
+Bảy hàng **#01, #11, #12, #19, #27, #28, #29** đạt `PASS_SCOPED`
+cho phần kỹ thuật theo B8. Biên nhận ghi run, attempt, job,
+artifact và hash từng log. Artifact Native CPython 3.12
+`15763011990` có 60/60 ca installed. A207 chặn ba request thiếu
+capability trước session và ca đối chứng giữ hai fill.
+[Báo cáo Gate E](../convergence-gate-e-5903c73.md) ·
+[Biên nhận Step 58](convergence-gate-e-5903c73-step58.json)
+
+Cả 29 signoff phát hành vẫn `OPEN`. Các phần owner của bảy hàng
+giữ theo bảng Step 58. RI-10 production là `PLAN_ONLY`. RI-F giữ
+0 lượt xem và 0 outcome được đọc. [Sổ Step 58](ri-full-closure-p12-review-register-145-native-lifecycle.json)
