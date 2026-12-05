@@ -83874,3 +83874,43 @@ process host. Xác minh lại 40 file giữ lại. SHA-256 `cleanup.json`
 **Trình CI.** Commit ghi exit bổ sung flags direct-wheel cho bước package như
 lượt local và cập nhật plan. Runtime, tests và harness giữ đúng nguồn đã
 nghiệm thu `def47ac`. Hosted CI ở trạng thái **PENDING_APPROVAL**.
+
+<a id="next-07-independent-audit-r3"></a>
+###### NEXT-07 · Audit độc lập R3 · REVIEWED / REMEDIATION PROPOSED
+
+**Goal.** Đối soát 11 finding trên wheel public 1.3.0 và ứng viên NEXT-07,
+sửa sai lệch identity và accounting đã tái hiện, rồi chốt mọi cổng R3
+theo route/profile. [Guide và exit của R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md)
+
+**Intake local.** 47/47 file khớp manifest. Báo cáo độc lập ghi 0 lượt
+engine public 1.3.0, giữ 52 gate và 714 yêu cầu theo namespace.
+Đã kiểm byte và import origin của wheel public từ tag `9604f11a` và
+wheel local từ runtime `def47ac`, với CPython 3.12. Có 48 probe đối chứng
+và 14 lượt tập trung thêm trên mỗi cặp. Cả hai tái hiện mất ID/sequence,
+coercion symbol, legacy V1 MARKET NaN, phí/slippage `pct_equity` legacy
+và readback account compatibility F09. Tám ca static V4/V5 trên mỗi cặp
+khớp execution path và backend. Hedge, COR-12, #68, #70 và #71 giữ các
+receipt theo scope đã nghiệm thu.
+
+| Gói | Exit và owner |
+| --- | --- |
+| **A · Integrity, actual cost, context** | Q121/OMA/RI đóng lỗi tái hiện của F01/F02/F08 và phần compatibility F09. Bảo toàn identity fill/funding, reject vô hiệu trước mutation, reconcile cost/qty và context đầy đủ/thu gọn. |
+| **B · Chronology và ledger** | Q121/OMA/RI chốt #71B stress vs actual, lifecycle V4/V5 static/reactive và commit/cutoff qua fault hoặc restore. |
+| **C · Margin và domain** | Q121/OMA/RI chốt reserve/closeout, owner/capital accounting, funding, option và triangle/V6 theo capability. |
+| **D · RI/WFO và precision** | Q121/RI/OMA chốt tape cutoff, parity score/compact/audit, tolerance, BAR1M opt-in/coverage và các điều kiện của claim mở. |
+
+**Debt và bằng chứng.** Ghi theo finding, G-ID và guide ID, owner,
+route/profile, ảnh hưởng, receipt, first divergence, exit test và điều kiện
+còn thiếu. Giữ route unsupported có guard và bằng chứng historical/inherited
+theo từng phạm vi. Signoff RI, OMA authority, CAU-13, venue, Original và
+Q121 16.7–16.8 tiếp tục theo guide. Cổng hedge hosted vẫn chờ duyệt.
+
+**Budget và cleanup.** Lượt review không build wheel. Một worker offline,
+384 MiB tối đa, sàn 5 GiB và 100.000 inode. Gói local giữ script, logs
+và inputs tại `.maturin/next-07/audit-r3-review-6cafea6`. Cleanup xác minh
+15 file, thu 23.572.480 byte và 950 inode. Hash và ngân sách cho các lượt
+nghiệm thu nằm trong [guide R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md).
+
+**Next act · PROPOSED.** Duyệt một lần trọn gói A, các ca chịu ảnh hưởng và
+cleanup. Sau A trình receipt, debt và các gói B–D theo guide. CI hosted,
+merge và publish có quyết định riêng trên SHA/tree tương ứng.
