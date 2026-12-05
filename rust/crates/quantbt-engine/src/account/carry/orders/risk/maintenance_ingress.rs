@@ -50,14 +50,13 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
     if shared_pool && joint.is_none() && checks.len() != 1 {
         return invalid("modeled BAR shared gross pool requires one maintenance mandate");
     }
-    if (shared_pool || modeled_bounds.is_none())
-        && checks.values().any(|(row, _)| {
-            matches!(
-                row.action,
-                CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. })
-            )
-        })
-    {
+    let cross_minute = checks.values().any(|(row, _)| {
+        matches!(
+            row.action,
+            CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. })
+        )
+    });
+    if cross_minute && (modeled_bounds.is_none() || (shared_pool && joint.is_none())) {
         return invalid("cross-minute BAR maintenance requires isolated modeled gross risk");
     }
     let delayed = modeled_bounds
@@ -66,7 +65,9 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         })
         .transpose()?
         .unwrap_or_default();
-    if shared_pool && !delayed.is_empty() {
+    // A cumulative prefix can carry only the explicit detection until its
+    // declared arrival. An ordinary same-minute link remains isolated-only.
+    if shared_pool && !cross_minute && !delayed.is_empty() {
         return invalid("BAR1M_RISK_DELAY: delayed maintenance requires isolated gross risk");
     }
     let mut config = None;
@@ -395,6 +396,15 @@ fn validate_modeled_authority(
     let close = minute_open
         .checked_add(MINUTE)
         .ok_or(FinancialErrorV1::Overflow)?;
+    let joint_detection = joint
+        && matches!(
+            event.action,
+            CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. })
+        );
+    // A detection only records breach at the decision cursor. A later IOC
+    // checks the quoted leg and FX through close, then checks all positions
+    // again at posting before mutating the shared ledger.
+    let coverage_at = if joint_detection { at } else { close };
     let settled = request
         .plan
         .instruments
@@ -434,7 +444,7 @@ fn validate_modeled_authority(
                 && i128::from(if joint && instrument.0 == 1 {
                     at
                 } else {
-                    close
+                    coverage_at
                 }) - i128::from(source.economic_at)
                     <= i128::from(*maximum_age_ns) =>
             {
@@ -449,7 +459,7 @@ fn validate_modeled_authority(
             } if *asset == settled
                 && source.economic_at >= minute_open
                 && source.available_at <= at
-                && i128::from(close) - i128::from(source.economic_at)
+                && i128::from(coverage_at) - i128::from(source.economic_at)
                     <= i128::from(*maximum_age_ns) =>
             {
                 fx += 1
@@ -498,6 +508,21 @@ fn validate_modeled_authority(
                     "modeled BAR cross-market maintenance requires the latest available marks",
                 );
             }
+        }
+    }
+    if joint && (joint_detection || detection.is_some()) {
+        let latest_fx = bundle
+            .events
+            .iter()
+            .filter(|source| {
+                source.available_at <= at
+                    && matches!(source.action, CarryActionV1::FxObservation { asset, .. } if asset == settled)
+            })
+            .max_by_key(|source| (source.available_at, source.event_id));
+        if latest_fx.is_none_or(|source| !event.causes.contains(&source.event_id)) {
+            return invalid(
+                "modeled BAR cross-market maintenance requires the latest available FX",
+            );
         }
     }
     Ok(liquidity_id)

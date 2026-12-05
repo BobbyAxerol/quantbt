@@ -9,7 +9,7 @@ from ..contracts.data import _check
 from ..contracts.point_risk import MINUTE_NS
 from ..core.carry import CarryBundle, CarryEvent
 from ..core.order_contingent import validate_modeled_bar_path_protection
-from ..core.order_maintenance import bind_bar1m_delayed_checks
+from ..core.order_maintenance import BAR1M_DETECTION_KIND, bind_bar1m_delayed_checks
 from .bar1m_cross_margin import validate_bar1m_cross_margin
 from .point_risk import _BoundPoint, _merge_carry, bind_point_observations, validate_isolated_point_policy
 
@@ -173,8 +173,9 @@ def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, d
            and set(mandate.causes) == expected_causes,
            "BAR1M_RISK_CAUSAL_ORDER", "maintenance.causes",
            "check must bind current points, any due in-minute funding payment and explicit quote")
-    _check(all((at if joint and key == ("mark", 1) else bar.economic_at) - event.economic_at <= event.payload[1]
-               for key, event in latest.items()),
+    joint_detection = joint and mandate.kind == BAR1M_DETECTION_KIND
+    _check(all((at if joint_detection or (joint and key == ("mark", 1)) else bar.economic_at)
+               - event.economic_at <= event.payload[1] for key, event in latest.items()),
            "BAR1M_RISK_PRICE_COVERAGE", "maintenance.causes",
            "mark and FX must cover the required assessment or posting frontier")
 
@@ -222,10 +223,11 @@ def bind_active_maintenance(component, inputs):
            "BAR1M_RISK_IDENTITY", "maintenance", "mandates and executable quotes require distinct event identities")
     delayed = bind_bar1m_delayed_checks(checks, quotes.values(), execution_open_at=profile.execution_open_at,
                                        execution_end_at=profile.execution_end_at, as_of=component.as_of)
-    _check(not delayed or len(component.accounts) == 1, "BAR1M_RISK_DELAY", "maintenance",
-           "delayed maintenance requires isolated gross risk")
-    witness, rows_sha256, points = bind_point_observations(active.point_risk, component)
     cross = getattr(inputs, "cross_market", None)
+    _check(not delayed or len(component.accounts) == 1 or (
+               cross is not None and checks[0].kind == BAR1M_DETECTION_KIND),
+           "BAR1M_RISK_DELAY", "maintenance", "shared gross risk requires one explicit cross-minute two-market link")
+    witness, rows_sha256, points = bind_point_observations(active.point_risk, component)
     if cross is not None:
         hedge_witness, hedge_rows_sha256, hedge_points = bind_point_observations(cross.mark_points, component, mark_target=1)
         _check(not ({point.event.source_id for point in points} & {point.event.source_id for point in hedge_points}),

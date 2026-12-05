@@ -83408,3 +83408,39 @@ chờ kết quả theo năm exit gates của guide. Ghi từng ca lỗi và firs
 divergence cùng owner, giữ debt pooled funding, physical hedge sides,
 multi-pool, venue/paper/live, Original và signoff production RI ở sổ
 tương ứng.
+
+**Binding thực tế khi ghép source.** IOC dùng một quote thực thi được
+cấp riêng cho arrival. Giới hạn lượng và định danh quote đi vào native
+match provenance. Đối chiếu mức 4/10, phần dư và đúng một lần ghi bút toán
+qua restore. Quote của profile này nằm ngoài sổ depth tích lũy. Hai profile
+baseline giữ clock cũ và tiếp tục chạy bộ regression tương ứng. Quick
+native cash yêu cầu một member sở hữu spot package và cùng denomination
+với báo cáo. Cross pool hai actor, linear IOC và FX báo cáo 2 dùng
+stage-cutoff APF readback và kiểm Quick từ chối theo hợp đồng hiện hành.
+[Quick cash guard](../src/quantbt/diagnostics/quick_native_cash.py) ·
+[APF producer readback](../tests/apf_q12114/test_next_release_producer_readback.py)
+
+**Admission cho build và installed.** Lượt build native dùng workflow
+`native.yml` hiện có trên GitHub-hosted, ghim expected commit/tree và
+artifact CPython 3.12 cho hai vai trò cài đặt. Rust lint/tests và native
+wheel build nằm cùng gate. Local giữ một môi trường tooling và cô lập
+từng consumer khỏi `src`. Cài core direct wheel rồi core wheel dựng lại
+từ sdist, mỗi lần với cùng native wheel và đối chiếu ELF SHA-256. Forecast
+local tối đa 160 MiB cho artifact tải về, một consumer tạo lại tuần tự
+và sdist rebuild. Sàn 5 GiB và 10.000 inode. Inventory scratch gồm
+consumer, Numba cache và cây giải nén sdist của lượt này. Retain wheel
+gốc, sdist, wheel dựng lại, artifacts của CI, JUnit, log và receipt.
+So actual bytes/inode và hash trước/sau cleanup. Ghi từng lần chạy trong
+`.maturin/next-07` theo source SHA.
+
+**Kiểm entry.** AST, rustfmt, guide links và git diff check đạt. Lượt
+source preflight cuối đạt 12/12, gồm stale và future quote, link sai,
+account/symbol sai, duplicate, pooled scope và ELF PyPI thật từ chối
+trước khi gọi constructor. ELF predecessor SHA-256
+`99a644fbbcf2683d969ceb3f3de03cf4a59f853bd435fc576a0a09bc8124dc81`.
+Lượt đầu giữ ba lỗi của setup fixture và import origin trong log, đã sửa
+và chạy lại. JUnit cuối SHA-256
+`5a120a8d3340131315caf5fe7f5ca376c2a29864373a9fe269282f262a15ff8c`.
+Cleanup giữ đủ hash và thu hồi 22.675.456 byte cùng 50 inode. Receipt
+SHA-256 `abb835c9babd55ae683ff366fecdc52e0d82dba0235f504c23854c17d2d68d03`.
+Runtime trên native ELF mới và hai vai trò installed vẫn chờ exit.

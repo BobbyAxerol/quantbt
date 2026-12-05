@@ -20,7 +20,9 @@ from ..core.liquidity_execution import (
     ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES
-from ..core.order_maintenance import BAR1M_CROSS_MINUTE_CAPABILITY
+from ..core.order_maintenance import (
+    BAR1M_CROSS_MINUTE_CAPABILITY, BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_DETECTION_KIND,
+)
 from ..optimization.work_capture import _safe_note
 from ..planning.bar1m import CONTRACT, PreparedBar1MCloseV1
 from ._financial_callback import dispatch_callback
@@ -130,6 +132,12 @@ def _validate_plan(prepared):
                 raise ValueError("BAR1M continuation cross-market maintenance policy mismatch")
             expected_fidelity = MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY
             expected_profile = ModeledBarPathCrossMarketProfileV1
+    delayed_cross_pool = (expected_fidelity == MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY
+                          and any(event.kind == BAR1M_DETECTION_KIND for event in component.carry_bundle.events))
+    delayed_capability = BAR1M_CROSS_POOL_DELAYED_CAPABILITY if delayed_cross_pool else None
+    if (provenance.get("native_cross_pool_delayed_maintenance") != delayed_capability
+            or (delayed_capability is not None and delayed_capability not in capabilities)):
+        raise ValueError("BAR1M continuation delayed cross-pool maintenance policy mismatch")
     contract = CONTRACT if active_maintenance is None else MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY
     if (plan.contract_id != contract or plan != replace(plan, plan_fingerprint="").with_fingerprint()
             or plan.request_fingerprint != binding.request_identity
@@ -184,6 +192,7 @@ def _at(prepared, horizon):
         changes.update(carry_bundle=replace(carry, events=tuple(
             row for row in carry.events if row.available_at <= horizon)),
             risk_request=replace(risk, frame=replace(risk.frame, as_of=horizon)))
+    # The full handshake remains the contract even before a detection is available.
     return replace(prepared.request, financial=replace(component, as_of=horizon, order_bundle=cut_orders, **changes))
 
 

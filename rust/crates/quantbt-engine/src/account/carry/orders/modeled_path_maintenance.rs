@@ -255,7 +255,7 @@ impl CarrySessionV1 {
         }
         if self.modeled_maintenance_is_detection(source_event) {
             let breached = self
-                .modeled_maintenance_proposal(&authority, source.close_at)?
+                .modeled_maintenance_proposal(&authority, assessment_at)?
                 .is_some();
             self.schedule_order_actions(
                 ActorV1::Exchange,

@@ -24,7 +24,7 @@ def validate_bar1m_cross_margin(component, active, cross_market):
            and (cross_market is not None or len(active.checks) == 1) and not active.funding_pairs,
            "BAR1M_CROSS_MARGIN_SCOPE", "financial_request",
            "declare a trading account and one collateral-only account with matching gross V2 policies "
-           "and immediate maintenance checks")
+           "and a supported maintenance profile without pooled funding")
 
 
 def bind_bar1m_cross_margin(component, pool_id):

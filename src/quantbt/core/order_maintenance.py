@@ -1,7 +1,7 @@
-"""Explicit immediate maintenance authority on a native linear position."""
+"""Explicit maintenance authority on a native linear position."""
 from dataclasses import replace
 
-from .carry import CarryBundle, CarryEvent
+from .carry import FUNDING_PAIR_KINDS, CarryBundle, CarryEvent
 from .order_business import OrderMaintenanceBusinessResponse
 from .order_execution import OrderExecutionBundle, _integer, _I64_MAX, _I64_MIN, _U32_MAX
 from .order_risk_observations import OrderRiskObservationPlanV2
@@ -13,6 +13,7 @@ LATENCY_CAPABILITY = "order_maintenance_latency_v1"
 BAR1M_REPEATED_CAPABILITY = "bar1m_repeated_maintenance_v1"
 BAR1M_DELAYED_CAPABILITY = "bar1m_delayed_maintenance_v1"
 BAR1M_CROSS_MINUTE_CAPABILITY = "bar1m_cross_minute_maintenance_v1"
+BAR1M_CROSS_POOL_DELAYED_CAPABILITY = "bar1m_cross_pool_delayed_maintenance_v1"
 BAR1M_DETECTION_KIND = "bar1m_maintenance_detection_v1"
 MAX_BAR1M_MAINTENANCE_CHECKS = 8
 _MINUTE_NS = 60_000_000_000
@@ -79,12 +80,14 @@ def _validate_modeled_point_authority(carry, orders, mandate, instrument, settle
 
     profile = orders.liquidity_bundle.profile
     start = profile.execution_open_at
-    minute = 60_000_000_000
-    opening = start + ((mandate.available_at - start) // minute) * minute
-    close = opening + minute
+    opening = start + ((mandate.available_at - start) // _MINUTE_NS) * _MINUTE_NS
+    close = opening + _MINUTE_NS
     frame = orders.initial_risk.frame
-    required = (("mark", instrument, frame.marks, opening, close), ("fx", settlement, frame.fx, opening, close))
-    if type(profile) is ModeledBarPathCrossMarketProfileV1:
+    joint = type(profile) is ModeledBarPathCrossMarketProfileV1
+    frontier = mandate.available_at if joint and mandate.kind == BAR1M_DETECTION_KIND else close
+    required = (("mark", instrument, frame.marks, opening, frontier),
+                ("fx", settlement, frame.fx, opening, frontier))
+    if joint:
         if opening == start or mandate.payload[1] != profile.primary_symbol:
             raise ValueError("BAR1M_CROSS_MARKET_SCOPE: the joint check requires a prior seal and the primary market")
         required += (("mark", 1, frame.marks, start, mandate.available_at),)
@@ -146,7 +149,7 @@ def bind_bar1m_delayed_checks(checks, quotes, *, execution_open_at, execution_en
 
 
 def required_capabilities(request):
-    from .liquidity_execution import MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
+    from .liquidity_execution import MODELED_BAR_PATH_MAINTENANCE_FIDELITIES, ModeledBarPathCrossMarketProfileV1
 
     carry = request.carry_bundle
     events = (tuple(row for row in carry.events if getattr(row, "kind", None) in (KIND, BAR1M_DETECTION_KIND))
@@ -159,9 +162,10 @@ def required_capabilities(request):
         if responses:
             raise ValueError("maintenance business response requires a declared maintenance IOC mandate")
         return ()
-    fidelity = getattr(getattr(getattr(orders, "liquidity_bundle", None), "profile", None), "fidelity", None)
-    active_bar = fidelity in MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
+    bar_profile = getattr(getattr(orders, "liquidity_bundle", None), "profile", None)
+    active_bar = getattr(bar_profile, "fidelity", None) in MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
     cross_minute = any(row.kind == BAR1M_DETECTION_KIND for row in events)
+    joint = type(bar_profile) is ModeledBarPathCrossMarketProfileV1
     if cross_minute and not active_bar:
         raise ValueError("BAR1M_RISK_DELAY: cross-minute detection requires an active modeled BAR plan")
     if (type(orders) is not OrderExecutionBundle or orders.initial_risk is None
@@ -173,7 +177,7 @@ def required_capabilities(request):
         raise ValueError("maintenance IOC requires static modeled incremental orders with live V2 gross risk")
     if active_bar and (orders.algorithm_bundle is None or orders.profile.submit_latency_ns != 0
                        or orders.business_response_plan is not None):
-        raise ValueError("active BAR maintenance requires immediate mandates with native protection")
+        raise ValueError("active BAR maintenance requires zero submit latency and native protection")
     occupied_orders = {row.command.order_id for row in orders.scheduled_commands}
     occupied_tasks = {row.command.task_id for row in orders.scheduled_commands if row.command.action == "place"}
     occupied_commands = {row.command.command_id for row in orders.scheduled_commands}
@@ -197,6 +201,10 @@ def required_capabilities(request):
                 or request.instruments[binding.instrument].product != "linear" or profile is None
                 or event.available_at < orders.started_at):
             raise ValueError("maintenance IOC must bind an owned linear position and gross risk")
+        if cross_minute and joint and (account != request.accounts[0]
+                or not bar_profile.execution_open_at < event.available_at < bar_profile.execution_end_at
+                or (event.available_at - bar_profile.execution_open_at) % _MINUTE_NS == 0):
+            raise ValueError("BAR1M_RISK_DELAY: joint checks require the trading account and an intraminute clock")
         if active_bar:
             _validate_modeled_point_authority(carry, orders, event, binding.instrument,
                                               request.instruments[binding.instrument].settlement)
@@ -225,9 +233,14 @@ def required_capabilities(request):
             as_of=request.as_of,
         )
         if delayed or cross_minute:
-            if any(type(rule) is CrossMarginRiskProfileV1 for rule in rules.values()):
-                raise ValueError("BAR1M_RISK_DELAY: delayed maintenance requires isolated gross risk")
             capabilities = (CAPABILITY, BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY)
+            pooled = any(type(rule) is CrossMarginRiskProfileV1 for rule in rules.values())
+            if pooled or joint:
+                if not (pooled and joint and cross_minute):
+                    raise ValueError("BAR1M_RISK_DELAY: shared gross risk requires one explicit cross-minute two-market link")
+                if any(row.kind in FUNDING_PAIR_KINDS for row in carry.events):
+                    raise ValueError("BAR1M_RISK_DELAY: delayed cross-market maintenance does not admit pooled funding")
+                return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY, BAR1M_CROSS_POOL_DELAYED_CAPABILITY)
             return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY) if cross_minute else capabilities
         return (CAPABILITY, BAR1M_REPEATED_CAPABILITY)
     return (CAPABILITY,)

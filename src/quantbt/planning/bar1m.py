@@ -20,7 +20,9 @@ from ..core.liquidity_execution import (
     ModeledBarPathSuffixProfileV1,
 )
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
-from ..core.order_maintenance import BAR1M_DETECTION_KIND, KIND as MAINTENANCE_KIND
+from ..core.order_maintenance import (
+    BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_DETECTION_KIND, KIND as MAINTENANCE_KIND,
+)
 from ..metrics._financial_wfo_identity import request_identity
 from .bar1m_active_maintenance import (CONTRACT as ACTIVE_MAINTENANCE_CONTRACT, PreparedBar1MActiveRiskV1,
                                        bind_active_maintenance, validate_active_maintenance_scope)
@@ -360,6 +362,9 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
                               native_cross_market_maintenance=MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY,
                               hedge_instrument_id=cross.instrument_id, hedge_symbol=orders.instruments[1].symbol,
                               hedge_execution_minute_source=hedge_identity)
+            if BAR1M_CROSS_POOL_DELAYED_CAPABILITY in required:
+                provenance.update(scope="EXECUTION_LINEAR_TWO_MARKET_SHARED_GROSS_POOL_DELAYED_MAINTENANCE",
+                                  native_cross_pool_delayed_maintenance=BAR1M_CROSS_POOL_DELAYED_CAPABILITY)
     plan = ExecutionPlan(contract, WorkloadClass.PYTHON_CALLBACK, BackendKind.RUST,
         BackendDecisionReason.EXPLICIT_RUST_CERTIFIED, StrategyMode.PYTHON_CALLBACK_COMPAT, RunProfile.AUDIT,
         OutputRequirements(dense_paths=PathMask.NONE, fill_detail=DetailLevel.FULL, event_detail=DetailLevel.FULL,
