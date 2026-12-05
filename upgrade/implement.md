@@ -83003,3 +83003,19 @@ CI trên pin này gồm [Core](https://github.com/BobbyAxerol/quantbt/actions/ru
 [RC validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47403610516)
 và [QMS PR](https://github.com/BobbyAxerol/quantbt/actions/runs/47403599976).
 Exit còn chờ biên nhận hosted trên đúng tuple.
+
+##### NEXT-04 · Đính kết quả Core và Native cho Step 58
+
+Core đã đạt trên CPython 3.11, 3.12 và 3.13 với
+43.144, 43.157 và 43.156 ca tương ứng. Mỗi phiên có
+211 shard và đối chiếu đủ 268 ID Core archive. Native
+đạt cả ba job. Nightly đạt 1.034 ca qua tám shard.
+Đã kiểm exact checkout, wheel, sdist và ELF trong
+cả sáu artifact Core/Native. Manifest đối chiếu
+`8486ced20312b4c062b9537585e98520d23c929b94ea2d09f36ab90e81f08933`.
+
+QMS đạt 6/6 job và PR đạt 15/15 job Native Platform.
+Gói QMS CPython 3.12 có ba artifact và chín receipt
+installed đã đối chiếu. Đã đính phần kỹ thuật của
+bảy hàng RI 01/11/12/19/27/28/29. RC validate-only
+là cổng còn chạy. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-04--biên-nhận-kỹ-thuật-trên-c79f776)
