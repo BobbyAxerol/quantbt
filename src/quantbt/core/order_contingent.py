@@ -118,8 +118,11 @@ def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at, 
             or policy.take_profits[0].quantity.kind != "share"):
         raise ContractError(code, field, "expected last-price first/full-fill protection with fill OCO, "
                             "a stop-limit and one share-based profit target")
+    from .liquidity_execution import ModeledBarPathCrossMarketProfileV1
+    profile = getattr(orders.liquidity_bundle, "profile", None)
+    instrument_count = 2 if type(profile) is ModeledBarPathCrossMarketProfileV1 else 1
     if (type(accounts) is not tuple or len(accounts) != 1 or type(orders.instruments) is not tuple
-            or len(orders.instruments) != 1 or type(orders.instruments[0]) is not OrderExecutionInstrument
+            or len(orders.instruments) != instrument_count or type(orders.instruments[0]) is not OrderExecutionInstrument
             or orders.instruments[0].kind != ("position" if active_maintenance else "spot")):
         raise ContractError(code, field, "protection requires one account and the selected position or cash-spot instrument")
     template = task.template
@@ -136,12 +139,12 @@ def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at, 
 
 
 def validate_modeled_bar_path_protection_feedback(orders, feedback_policy):
-    from .liquidity_execution import (ModeledBarPathLifecycleProfileV1, ModeledBarPathRiskProfileV1,
-                                      ModeledBarPathSuffixProfileV1)
+    from .liquidity_execution import (MODELED_BAR_PATH_LIFECYCLE_CAPABILITY, MODELED_BAR_PATH_MAINTENANCE_FIDELITIES,
+                                      MODELED_BAR_PATH_SUFFIX_CAPABILITY)
 
     if (orders is not None and orders.algorithm_bundle is not None and orders.liquidity_bundle is not None
-            and type(orders.liquidity_bundle.profile) in (ModeledBarPathSuffixProfileV1, ModeledBarPathLifecycleProfileV1,
-                                                         ModeledBarPathRiskProfileV1)
+            and orders.liquidity_bundle.profile.fidelity in (MODELED_BAR_PATH_SUFFIX_CAPABILITY,
+                    MODELED_BAR_PATH_LIFECYCLE_CAPABILITY, *MODELED_BAR_PATH_MAINTENANCE_FIDELITIES)
             and (type(feedback_policy) is not str or feedback_policy not in FEEDBACK_POLICIES)):
         raise ContractError("BAR1M_FEEDBACK_POLICY", "feedback_policy",
                             "native protection requires explicit sequential or sealed feedback")

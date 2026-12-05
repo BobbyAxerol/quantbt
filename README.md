@@ -15,7 +15,7 @@ while a governed Rust/PyO3 companion accelerates certified event workloads.
 Completed research/audit runs use the shared result/report surface. Explicit
 score/compact profiles retain only their documented outputs, not full audit data.
 
-This branch prepares **core 1.2.1 / native 0.4.4**, not a publication receipt.
+This branch prepares **core 1.3.0 / native 0.4.5** for qualification.
 Current source adds explicit V4/V5 causal execution, strategy-owned partial
 TP/SL, adaptive safety/amendments and portfolio targets with limits on the same
 Python or qualified Rust account. Native capability descriptors and exact
@@ -204,11 +204,10 @@ Release pair declared by this source revision:
 
 | Distribution | Version | Purpose |
 |---|---:|---|
-| `quantbt-engine` | `1.2.1` candidate | Public API, Python/Numba engines, APF, reports and compatibility oracle |
-| `quantbt-native` | `0.4.4` candidate | Internal PyO3 extension, Q121 typed native contracts and existing QMS capabilities |
+| `quantbt-engine` | `1.3.0` candidate | Public API, Python/Numba engines, APF, reports and compatibility oracle |
+| `quantbt-native` | `0.4.5` candidate | Internal PyO3 extension, Q121 typed native contracts and existing QMS capabilities |
 
-The preceding published pair is recorded as `1.2.0 / 0.4.3` in retained release
-evidence; this table does not verify a live package index. QMS is opt-in: enabling its
+The rollback pair is `1.2.1 / 0.4.4`. QMS is opt-in. Enabling its
 compiled capability does not enable meta selection or change an existing
 endpoint/account policy. See the
 [QMS release handoff](docs/meta_selection/RELEASE_HANDOFF.md) for exact artifact,

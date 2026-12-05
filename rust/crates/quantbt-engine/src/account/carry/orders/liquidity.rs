@@ -94,7 +94,10 @@ impl CarrySessionV1 {
             Some((
                 self.nominal_model_receipt(event)?,
                 if apply_match && self.modeled_path_suffix_bounds().is_some() {
-                    self.account.plan.accounts.to_vec()
+                    // The receipt stores a set. Plan order assigns account roles.
+                    let mut accounts = self.account.plan.accounts.to_vec();
+                    accounts.sort_unstable();
+                    accounts
                 } else if apply_match {
                     self.bar_exposed_accounts(row.symbol, event.available_at)
                 } else {

@@ -77,6 +77,10 @@ def test_workflow_builds_default_native_before_core_tests_and_pins_its_bytes():
     assert "if" not in test
     assert "GITHUB_EVENT_NAME" not in test["run"]
     assert "--v3-test-lane current --core-archive-current" in test["run"]
+    assert test["shell"] == "bash"
+    evidence = steps[names.index("Retain Core regression evidence")]
+    assert evidence["with"]["path"] in test["run"]
+    assert evidence["if"] == "always()"
 
 
 @pytest.mark.parametrize("filename,job,test_name,build_name", [
@@ -107,8 +111,43 @@ def test_release_regression_keeps_fresh_native_and_host_custody_contract(filenam
     if filename == "native-release.yml":
         assert steps[pin]["if"] == test["if"]
         assert "--profile release " in test["run"]
+        rust = steps[names.index("Rust format, lint, and workspace tests")]
+        assert rust["working-directory"] == "rust"
+        assert rust["env"]["PYO3_PYTHON"].endswith("/.venv/bin/python")
+        assert 'PYTHONPATH="$("$PYO3_PYTHON"' in rust["run"]
+        assert 'sysconfig.get_path("purelib")' in rust["run"]
+        assert "cargo test --workspace --locked" in rust["run"]
     else:
         assert "--profile ci-core " in test["run"]
+
+
+@pytest.mark.parametrize("workflow, job, test_name, profile, core_archive", [
+    ("native-nightly.yml", "native-nightly", "Run deterministic native corpus and RSS smoke", "native", False),
+    ("publish-testpypi.yml", "build", "Run regression", "ci-core", True),
+])
+def test_secondary_lanes_use_exact_current_roster(workflow, job, test_name, profile, core_archive):
+    path = Path(__file__).parents[1] / ".github/workflows" / workflow
+    payload = yaml.safe_load(path.read_text())
+    steps = {step["name"]: step for step in payload["jobs"][job]["steps"]}
+    names = list(steps)
+    pin = "Install and pin the workflow-built native wheel"
+    assert names.index(pin) < names.index(test_name)
+    assert "tools.ci_native_identity" in steps[pin]["run"]
+    run = steps[test_name]["run"]
+    assert f"tools/run_test_shards.py --profile {profile}" in run
+    assert "--v3-test-lane current" in run
+    assert ("--core-archive-current" in run) is core_archive
+    assert steps[test_name]["shell"] == "bash" and "| tee " in run
+    assert "regression.log" in run
+    if core_archive:
+        assert steps["Checkout release candidate"]["with"]["fetch-depth"] == 0
+        validation = "Validate installed core artifacts with the workflow-built native"
+        assert steps[validation]["if"] == "inputs.validate_only"
+        assert "tools.qms_installed_consumers" in steps[validation]["run"]
+        assert steps["Verify TestPyPI release-channel provenance"]["if"] == "!inputs.validate_only"
+        assert payload["jobs"]["publish"]["if"] == (
+            "github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.validate_only)"
+        )
 
 
 def test_identity_cli_exports_only_verified_wheel_hash(wheel, tmp_path, monkeypatch):

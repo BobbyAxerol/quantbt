@@ -10,6 +10,7 @@ use crate::{
     orders::{execution_v1::*, liquidity_v1::BookLevelV1},
     session::causal_clock::ActorV1,
 };
+use quantbt_domain::ids::InstrumentId;
 
 const RISK: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("MODELED_BAR_ACTIVE_MAINTENANCE_SOURCE");
@@ -36,7 +37,9 @@ impl CarrySessionV1 {
                     | CarryActionV1::FundingEntitlement { .. }
                     | CarryActionV1::FundingPayment { .. }
                     | CarryActionV1::Order(
-                        OrderActionV1::MaintenanceCheck(_) | OrderActionV1::Opportunity(_)
+                        OrderActionV1::MaintenanceCheck(_)
+                            | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. }
+                            | OrderActionV1::Opportunity(_)
                     )
             )
     }
@@ -82,30 +85,37 @@ impl CarrySessionV1 {
         source_event: u64,
     ) -> FinancialResult<(&CarryEventV1, &OrderMaintenanceCheckV1)> {
         let event = self.modeled_risk_input(source, source_event)?;
-        let CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority)) = &event.action else {
+        let CarryActionV1::Order(action) = &event.action else {
             return Err(RISK);
         };
-        Ok((event, authority))
+        Ok((event, action.maintenance_authority().ok_or(RISK)?))
     }
 
     pub(super) fn modeled_maintenance_detection_id(&self, arrival: &CarryEventV1) -> Option<u64> {
         arrival.causes.iter().copied().find(|id| {
             self.economic.get(id).is_some_and(|row| {
-                matches!(
-                    row.action,
-                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
-                )
+                matches!(&row.action, CarryActionV1::Order(action) if action.maintenance_authority().is_some())
             })
         })
     }
 
-    pub(super) fn modeled_maintenance_has_arrival(&self, detection: u64) -> bool {
-        self.economic.values().any(|row| {
+    fn declared_cross_minute_detection(&self, detection: u64) -> bool {
+        self.economic.get(&detection).is_some_and(|row| {
             matches!(
                 row.action,
-                CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
-            ) && self.modeled_maintenance_detection_id(row) == Some(detection)
+                CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. })
+            )
         })
+    }
+
+    pub(super) fn modeled_maintenance_is_detection(&self, detection: u64) -> bool {
+        self.declared_cross_minute_detection(detection)
+            || self.economic.values().any(|row| {
+                matches!(
+                    row.action,
+                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
+                ) && self.modeled_maintenance_detection_id(row) == Some(detection)
+            })
     }
 
     pub(super) fn modeled_maintenance_breached(
@@ -113,6 +123,8 @@ impl CarrySessionV1 {
         agenda: u64,
         detection: u64,
     ) -> FinancialResult<bool> {
+        let across_close = self.declared_cross_minute_detection(detection);
+        let arrival_close = self.economic.get(&agenda).ok_or(RISK)?.available_at;
         let mut witnessed = None;
         for row in self.economic.values() {
             if let CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
@@ -125,7 +137,11 @@ impl CarrySessionV1 {
                 failed: false,
                 ..
             }) = &row.action
-                && *owner == agenda
+                && (if across_close {
+                    row.available_at < arrival_close
+                } else {
+                    *owner == agenda
+                })
                 && *source_event == detection
                 && self
                     .clock
@@ -211,15 +227,33 @@ impl CarrySessionV1 {
     ) -> FinancialResult<bool> {
         let (mandate, authority) = self.modeled_maintenance_terms(source, source_event)?;
         let authority = authority.clone();
+        let joint = self.modeled_cross_markets().is_some();
+        let assessment_at = if joint {
+            mandate.available_at
+        } else {
+            source.close_at
+        };
         if authority.symbol != phase.symbol {
             return Err(RISK);
+        }
+        if joint
+            && self
+                .account
+                .state()
+                .positions
+                .get(&(authority.account, InstrumentId(1)))
+                .is_none_or(|position| position.lots >= 0)
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "MODELED_BAR_CROSS_MARKET_HEDGE_NOT_FILLED",
+            ));
         }
         if let Some(detection) = self.modeled_maintenance_detection_id(mandate)
             && !self.modeled_maintenance_breached(phase.agenda, detection)?
         {
             return Ok(false);
         }
-        if self.modeled_maintenance_has_arrival(source_event) {
+        if self.modeled_maintenance_is_detection(source_event) {
             let breached = self
                 .modeled_maintenance_proposal(&authority, source.close_at)?
                 .is_some();
@@ -240,9 +274,18 @@ impl CarrySessionV1 {
         // Earlier modeled touches are already posted on the sealed ledger at
         // close. Only the mark/FX visited by this cursor are installed, and
         // the finite contract requires the cited observations to cover close.
-        let Some(place) = self.modeled_maintenance_proposal(&authority, source.close_at)? else {
+        let Some(place) = self.modeled_maintenance_proposal(&authority, assessment_at)? else {
             return Ok(false);
         };
+        if joint
+            && self
+                .modeled_maintenance_proposal(&authority, source.close_at)?
+                .is_none()
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "MODELED_BAR_CROSS_MARKET_PRICE_COVERAGE",
+            ));
+        }
         let orders = self.order_execution.as_ref().ok_or(RISK)?;
         let (&policy_id, owner) = orders.algorithms.iter().next().ok_or(RISK)?;
         if orders.commands.contains_key(&authority.command_id)

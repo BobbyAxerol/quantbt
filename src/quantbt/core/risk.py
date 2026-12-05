@@ -234,10 +234,10 @@ def uses_cross_margin(request):
 
 
 def uses_bar1m_cross_margin(orders):
-    from .liquidity_execution import ModeledBarPathRiskProfileV1
+    from .liquidity_execution import MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
 
     return (orders is not None
-            and type(getattr(orders.liquidity_bundle, "profile", None)) is ModeledBarPathRiskProfileV1
+            and getattr(getattr(orders.liquidity_bundle, "profile", None), "fidelity", None) in MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
             and uses_cross_margin(orders.initial_risk))
 
 

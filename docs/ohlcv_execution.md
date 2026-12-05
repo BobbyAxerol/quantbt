@@ -492,8 +492,11 @@ and its own current inputs. Bind a quote observed after detection and
 eligible at arrival, or declare zero executable depth. A detection records
 whether the account breached. At arrival the native engine checks the
 current ledger again. Recovered headroom produces no IOC. The request
-requires `bar1m_delayed_maintenance_v1`. Arrival across a minute close
-has a separate acceptance gate.
+requires `bar1m_delayed_maintenance_v1`. The separate cross-minute
+profile uses `bar1m_cross_minute_maintenance_v1` to retain an authorized
+detection across a sealed close. The native account reevaluates risk
+and eligible execution depth at the later arrival.
+[Cross-minute profile and clocks](upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md#bar1m-maintenance-across-a-seal)
 
 For a single authored funding pair, set `active_maintenance.funding`
 to `Bar1MFundingInputsV1`. It binds an entitlement and its payment
@@ -529,7 +532,12 @@ cannot trade on this route. The native risk engine assesses the pool
 before an immediate maintenance IOC and books actual fills, fees and
 positions to the trading account. Audit output preserves both accounts.
 
-The qualified shape is one linear market, one campaign and one immediate
-maintenance check. Multi-market cross, physical hedge sides, and pooled
-funding or delayed maintenance have separate acceptance gates.
+The base shape is one linear market, one campaign and one immediate
+maintenance check. Where the installed native declares
+`modeled_bar_path_cross_market_maintenance_v1`, use
+`Bar1MCrossMarketInputsV1` for the separate two-market, same-settlement
+profile with a prior-seal hedge entry. Use its independent mark inputs
+and executable primary-side quotes. Physical hedge sides, pooled
+funding, and delayed pooled maintenance have separate acceptance gates.
+[Two-market profile](upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md#bar1m-coherent-cross-market-maintenance) ·
 [Unified plan and tests](../upgrade/implement.md#a206r--cross-gross-mô-phỏng-và-thanh-lý-có-arrival-riêng)

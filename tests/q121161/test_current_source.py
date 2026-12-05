@@ -14,8 +14,10 @@ def test_exact_current_source_is_not_a_reissued_financial_or_artifact_certificat
     result = guard.convergence_profile().verify()
     assert result["status"] == "PASS_EXACT_CURRENT_SOURCE_ONLY"
     assert len(historical.members) == 777
-    assert result["source_commit"] == guard.B8_SOURCE_COMMIT
+    assert result["source_commit"] == guard.CURRENT_SOURCE_COMMIT
     assert result["source_commit"] != historical.source_commit
+    assert result["pair"] == {"core": "1.3.0", "native": "0.4.5"}
+    assert historical.pair == ("1.2.1", "0.4.4")
     assert result["members"] == 1462
     assert result["inventory_scans"] == 1
     assert not result["historical_financial_invariance_claim_reissued"]

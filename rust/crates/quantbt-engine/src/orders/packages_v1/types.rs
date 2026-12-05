@@ -16,13 +16,17 @@ pub enum PackagePolicyV1 {
     SimAccountAtomic,
     ModeledNativeSpread,
     ModeledRfq,
+    SimAccountAtomicMultiCurrency,
 }
 
 impl PackagePolicyV1 {
     pub fn uses_atomic_execution(self) -> bool {
         matches!(
             self,
-            Self::SimAccountAtomic | Self::ModeledNativeSpread | Self::ModeledRfq
+            Self::SimAccountAtomic
+                | Self::ModeledNativeSpread
+                | Self::ModeledRfq
+                | Self::SimAccountAtomicMultiCurrency
         )
     }
 }

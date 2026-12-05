@@ -148,12 +148,7 @@ impl OrderExecutionStateV1 {
                 }
                 legs.push(row);
             }
-            if matches!(
-                package.spec.policy,
-                PackagePolicyV1::SimAccountAtomic
-                    | PackagePolicyV1::ModeledNativeSpread
-                    | PackagePolicyV1::ModeledRfq
-            ) {
+            if package.spec.policy.uses_atomic_execution() {
                 quantity = package.matched_units
                     == package
                         .parent_control

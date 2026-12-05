@@ -11,10 +11,26 @@ import json
 from pathlib import Path
 import tomllib
 
+import pytest
 import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.mark.parametrize(("core", "native", "required"), [
+    ("1.1.1", "0.4.2", False),
+    ("1.1.2", "0.4.3", True),
+    ("1.2.0", "0.4.3", True),
+    ("1.2.1", "0.4.4", True),
+    ("1.2.2", "0.4.4", True),
+    ("1.3.0rc1", "0.4.5", True),
+    ("1.3.0", "0.4.5", True),
+])
+def test_public_consumer_requires_qms_for_successor_pairs(core, native, required):
+    from tools.verify_public_native_consumer import requires_qms_proof
+
+    assert requires_qms_proof(core, native) is required
 
 
 def _declared_versions() -> tuple[str, str]:

@@ -79,7 +79,10 @@ fn out_of_order_risk_receipts_do_not_restore_an_older_packet() {
 fn three_leg_golden_uses_real_carry_dispatch_and_preserves_independent_state() {
     for lane in [Lane::Book, Lane::Quote] {
         let mut session = fixture(lane);
+        let live_owner = session.account.owner;
         session.advance_through(10).unwrap();
+        assert_eq!(session.account.owner, live_owner);
+        assert_eq!(orders(&session).owner, live_owner);
         assert_golden(&session, lane);
         let output = orders(&session)
             .output(&session.account, FinancialRetentionV1::Audit, 10)
@@ -261,6 +264,7 @@ fn checkpoints_before_and_after_atomic_commit_preserve_outcomes_without_sharing_
 fn stage_eight_keeps_committed_fills_and_consumption_and_poison_stops_resume() {
     for lane in [Lane::Book, Lane::Quote] {
         let (mut interrupted, at) = boundary(lane, Some(8));
+        let live_owner = interrupted.account.owner;
         let mut successful = interrupted.checkpoint().unwrap();
         successful
             .order_execution
@@ -277,6 +281,8 @@ fn stage_eight_keeps_committed_fills_and_consumption_and_poison_stops_resume() {
             Err(FinancialErrorV1::CommittedOutputIncomplete)
         );
         assert!(interrupted.poisoned);
+        assert_eq!(interrupted.account.owner, live_owner);
+        assert_eq!(orders(&interrupted).owner, live_owner);
         assert_eq!(
             interrupted.actual_work_snapshot().original_nonzero_fills,
             successful.actual_work_snapshot().original_nonzero_fills

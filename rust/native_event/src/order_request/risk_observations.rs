@@ -59,11 +59,12 @@ pub(super) fn source(
                     (RiskMethodV1::CrossGross(a), RiskMethodV1::CrossGross(b)) if a == b))
         && let Some(liquidity) = optional_attr(bundle, "liquidity_bundle")?.filter(|v| !v.is_none())
     {
-        liquidity
-            .getattr("profile")?
-            .getattr("fidelity")?
-            .extract::<String>()?
-            == crate::financial_transport::MODELED_BAR_ACTIVE_MAINTENANCE
+        crate::financial_transport::modeled_bar_maintenance_fidelity(
+            &liquidity
+                .getattr("profile")?
+                .getattr("fidelity")?
+                .extract::<String>()?,
+        )
     } else {
         false
     };

@@ -233,6 +233,14 @@ impl CarrySessionV1 {
         Ok(effects)
     }
 
+    pub(super) fn install_order_transaction(&mut self, mut stage: Self) {
+        // The private fork isolates preview tokens. Publishing it keeps the
+        // live stream owner and the generations advanced by the transaction.
+        stage.account.owner = self.account.owner;
+        stage.order_execution.as_mut().expect("orders").owner = self.account.owner;
+        *self = stage;
+    }
+
     pub(super) fn prepare_order_correction_group(
         &self,
         corrections: &[FinancialOperationV1],

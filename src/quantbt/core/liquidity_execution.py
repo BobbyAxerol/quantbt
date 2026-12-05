@@ -17,9 +17,11 @@ from .order_execution import (
 
 __all__ = [
     "LiquidityExecutionLevel", "LiquidityExecutionProfile", "ModeledBarPathSuffixProfileV1",
-    "ModeledBarPathLifecycleProfileV1", "ModeledBarPathRiskProfileV1", "LiquidityExecutionEvent", "ModeledBarPathEventV1",
+    "ModeledBarPathLifecycleProfileV1", "ModeledBarPathRiskProfileV1", "ModeledBarPathCrossMarketProfileV1",
+    "LiquidityExecutionEvent", "ModeledBarPathEventV1",
     "LiquidityExecutionBundle", "MODELED_BAR_PATH_PROTECTION_CAPABILITY", "MODELED_BAR_PATH_LIFECYCLE_CAPABILITY",
     "MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY", "MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY",
+    "MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY",
 ]
 
 MODELED_BAR_PATH_CAPABILITY = "modeled_bar_path_v1"
@@ -28,9 +30,12 @@ MODELED_BAR_PATH_PROTECTION_CAPABILITY = "modeled_bar_path_protection_v1"
 MODELED_BAR_PATH_LIFECYCLE_CAPABILITY = "modeled_bar_path_lifecycle_v1"
 MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY = "modeled_bar_path_lifecycle_protection_v1"
 MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY = "modeled_bar_path_active_maintenance_v1"
+MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY = "modeled_bar_path_cross_market_maintenance_v1"
+MODELED_BAR_PATH_MAINTENANCE_FIDELITIES = (MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY,
+                                           MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY)
 _MODELED_PATH_FIDELITIES = (
     MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
-    MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY,
+    *MODELED_BAR_PATH_MAINTENANCE_FIDELITIES,
 )
 _MINUTE_NS = 60_000_000_000
 
@@ -68,7 +73,7 @@ class LiquidityExecutionProfile:
     model_id: int
     fidelity: Literal["synthetic", "observed_l1", "observed_l2", "bar_conditional",
                       "modeled_bar_path_v1", "modeled_bar_path_suffix_v1", "modeled_bar_path_lifecycle_v1",
-                      "modeled_bar_path_active_maintenance_v1"]
+                      "modeled_bar_path_active_maintenance_v1", "modeled_bar_path_cross_market_maintenance_v1"]
     maximum_age_ns: int
     maximum_levels: int = 100
     participation_ppm: int | None = None
@@ -126,10 +131,29 @@ class ModeledBarPathRiskProfileV1(ModeledBarPathLifecycleProfileV1):
     )
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ModeledBarPathCrossMarketProfileV1(ModeledBarPathRiskProfileV1):
+    """One native bracket, one prior-seal hedge entry, and joint gross marks."""
+
+    fidelity: Literal["modeled_bar_path_cross_market_maintenance_v1"] = field(
+        default=MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY, init=False,
+    )
+    primary_symbol: int
+    hedge_symbol: int
+
+    def __post_init__(self):
+        ModeledBarPathSuffixProfileV1.__post_init__(self)
+        _integer(self.primary_symbol, "primary_symbol", high=(1 << 32) - 1)
+        _integer(self.hedge_symbol, "hedge_symbol", high=(1 << 32) - 1)
+        if self.primary_symbol == self.hedge_symbol:
+            raise ValueError("modeled cross-market maintenance requires distinct native symbols")
+
+
 _MODELED_PATH_PROFILE_TYPES = {
     MODELED_BAR_PATH_SUFFIX_CAPABILITY: ModeledBarPathSuffixProfileV1,
     MODELED_BAR_PATH_LIFECYCLE_CAPABILITY: ModeledBarPathLifecycleProfileV1,
     MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY: ModeledBarPathRiskProfileV1,
+    MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY: ModeledBarPathCrossMarketProfileV1,
 }
 
 
@@ -258,7 +282,8 @@ class LiquidityExecutionBundle:
     explicitly declared bar profile and participation cap.
     """
 
-    profile: LiquidityExecutionProfile | ModeledBarPathSuffixProfileV1 | ModeledBarPathLifecycleProfileV1 | ModeledBarPathRiskProfileV1
+    profile: (LiquidityExecutionProfile | ModeledBarPathSuffixProfileV1 | ModeledBarPathLifecycleProfileV1
+              | ModeledBarPathRiskProfileV1 | ModeledBarPathCrossMarketProfileV1)
     events: tuple[LiquidityExecutionEvent | ModeledBarPathEventV1, ...]
     schema_version: int = field(default=1, init=False)
 
@@ -297,6 +322,8 @@ def modeled_bar_path_capabilities(bundle) -> tuple[str, ...]:
     if bundle is not None and (bundle.profile.fidelity in _MODELED_PATH_FIDELITIES
                                or any(type(event) is ModeledBarPathEventV1 for event in bundle.events)):
         LiquidityExecutionBundle.__post_init__(bundle)
+        if bundle.profile.fidelity == MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY:
+            return MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
         return (bundle.profile.fidelity,)
     return ()
 

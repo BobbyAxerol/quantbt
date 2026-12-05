@@ -9,12 +9,12 @@
   "versions": {
     "core_package": {
       "distribution": "quantbt-engine",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "python_requires": ">=3.11,<3.14"
     },
     "native_package": {
       "distribution": "quantbt-native",
-      "version": "0.4.4",
+      "version": "0.4.5",
       "published": false,
       "release_policy": "qms_r03_prepared_only_manylinux_x86_64_cpython_311_313"
     },
@@ -892,8 +892,8 @@
   ],
   "compatibility": [
     {
-      "core_version": "1.2.1",
-      "native_version": "0.4.4",
+      "core_version": "1.3.0",
+      "native_version": "0.4.5",
       "native_protocol_min": 1,
       "native_protocol_max": 1,
       "command_abis": ["full-command-v1"],
