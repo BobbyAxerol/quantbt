@@ -83911,12 +83911,12 @@ và inputs tại `.maturin/next-07/audit-r3-review-6cafea6`. Cleanup xác minh
 15 file, thu 23.572.480 byte và 950 inode. Hash và ngân sách cho các lượt
 nghiệm thu nằm trong [guide R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md).
 
-**Next act · PROPOSED.** Duyệt một lần trọn gói A, các ca chịu ảnh hưởng và
-cleanup. Sau A trình receipt, debt và các gói B–D theo guide. CI hosted,
-merge và publish có quyết định riêng trên SHA/tree tương ứng.
+**Tiến độ thực hiện.** Maintainer đã duyệt trọn gói A. Gói B–D, CI hosted,
+merge và publish có quyết định theo từng cổng trong guide.
+[Exit gói A](#next-07-independent-audit-r3-a-exit)
 
 <a id="next-07-independent-audit-r3-a"></a>
-###### NEXT-07 · R3 gói A · APPROVED / IN PROGRESS
+###### NEXT-07 · R3 gói A · LOCAL PASS
 
 **Goal và quyết định.** Maintainer duyệt toàn gói A trên nền `86ecbf0`
 tree `32cb4bcab141ffa665bc26896ced6bcb003f79a0`. Q121 replay giữ exact
@@ -83945,3 +83945,47 @@ tối đa 600 giây. `.maturin/next-07/audit-r3-package-a` giữ preflight,
 artifact, log, hash và JUnit. Chỉ xét scratch `source`, `sdist`,
 `build-deps`, `consumer`, `testcache`, `numba` và `tmp` của lượt này.
 Giữ source, dependency cache, target và exact evidence. [Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+<a id="next-07-independent-audit-r3-a-exit"></a>
+**Exit local trên ứng viên `0fea84dfa421521e91972f9582dce2ca7bd46053`.**
+Tree `706924710610f43fb27279012dc836f8ad68b411`. Đạt **469/469** ca source,
+**469/469** ca direct wheel, **469/469** ca wheel dựng từ sdist. Cả ba có
+cùng roster hiện hành. 16 ca V3 được tách theo manifest lịch sử. Direct
+và rebuilt core wheel trùng SHA-256
+`5b0e118d1d907e01cfca9b82d428371fd18283ca01f310df0ae4bde5130b6b7f`.
+Sdist `6006be136d8550136b57f3c776e99f4e08924d0c1d257c36daa9d4c1a460460a`.
+Native wheel `36c39f915ad44a94f71d03761387f0ee27b1f0f21f4f1b5b1e1524bdde9977e5`.
+ELF CPython 3.12
+`7693ced36629ad57bc9f5e0f8c4a8cd2d25af96f2f840b619bbd900e8c6624f5`.
+Đã kiểm package members, import origin, native hash và JUnit.
+
+| Exit | Quan sát và bằng chứng |
+| --- | --- |
+| G02–G06 · Q121/OMA | Giữ `uint64` event ID và sequence `int64` không âm, kể cả hai ID cạnh `2^53` và `u64::MAX`. Từ chối symbol phân số, float và bool. DataFrame và typed replay khớp khi đảo thứ tự symbol. Duplicate funding khác rate từ chối với cash và position giữ nguyên. Sidecar audit nối ID thật với accept/reject, có identity riêng. ELF tiền nhiệm báo `unavailable_native`. Cùng fixture cho cùng trace/account fingerprint, cash, qty, fees và funding. [Ca kiểm](../tests/test_fill_replay_v2_identity.py) · [Hợp đồng](../docs/contracts/v1_1_linear_accounting_fill_replay_v2.md) |
+| G07, G08, G25 · Q121/OMA | `OrderIntent`, `OrderCommand`, compiler và numeric writer chặn NaN, Inf và lượng/giá không hợp lệ trước execution. Legacy và Rust `pct_equity` nhận 5 đơn vị mỗi chiều, phí 5 và 5,50, NAV cuối 1.039,50. Phép kiểm riêng 100 bps cho NAV cuối 990 khi fee 0. Metadata xác nhận chi phí thực dùng. [Ca kiểm](../tests/test_r3_order_validation_and_pct_equity_cost.py) |
+| R3-F09 compatibility · Q121/RI | Hai backend và hai mức giữ kết quả đều đọc equity 1.000, IM 600, MM 6 và free equity 400. Callback gửi lệnh giảm một đơn vị, terminal qty 5 và NAV 1.050. Numeric guard vẫn yêu cầu khai báo trường. [Ca kiểm](../tests/q12116/test_r3_gp09_context_margin.py) |
+
+**Receipt và cleanup.** Hồ sơ trong `.maturin/next-07/audit-r3-package-a`.
+SHA-256 `qualification.json`
+`6d86b886de6da6d5e098a2bf9f2b849f2e5f86f230e95c0703faef902471a34f`.
+Giữ lần build native có debug bị SIGKILL, lượt source đầu dùng sai tên cột
+fixture và chưa chọn roster V3, và lần compiler dừng khi chuẩn bị Rust unit
+harness. Build lại native với debug symbols tắt đã thành công. Rust fmt,
+source layout, generated native contracts, API inventory, docs links và
+`git diff --check` đạt. Rust unit harness local còn `BLOCKED_COMPILE_SIGKILL`.
+Kiểm native qua public route dùng đúng artifact đã build.
+
+Đã kiểm tiến trình host, xóa đúng bảy scratch trong inventory, thu hồi
+**106.618.880 byte và 5.277 inode**, xác minh lại 50 file giữ lại và nguồn.
+SHA-256 `cleanup.json`
+`f1e67d03430876034d02f3aa72ccb1318b7ff47df7b23fa73420cad95ac32c42`.
+Các artifact, log thất bại, tooling và target offline được giữ.
+
+**Debt và next act.** Q121/OMA trình duyệt trọn **gói B** cho coherent risk
+vs stress, V4/V5 static/reactive, lifecycle và atomic commit/cutoff.
+Q121 ledger kiểm transition funding với đầu vào hữu hạn có thể tràn khi nhân
+tại G47, rồi ghép kiểm envelope/tolerance của G45 trong D. Đây là điểm cần
+tái hiện theo profile từ rà nguồn `apply_funding_once`.
+RI giữ G40/G44 tổng thể trong D. Các profile reserve/margin/cross/product của
+C và điều kiện release RI/OMA tiếp tục theo guide. Hosted CI chờ duyệt trên
+đúng SHA/tree. [Exit gói B](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
