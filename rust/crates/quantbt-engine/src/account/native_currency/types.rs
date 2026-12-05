@@ -529,7 +529,7 @@ pub(crate) fn add(left: i64, right: i64) -> FinancialResult<i64> {
     left.checked_add(right).ok_or(FinancialErrorV1::Overflow)
 }
 pub(super) fn fits_exact_position_lots(lots: i64) -> bool {
-    lots.unsigned_abs() <= (1_u64 << f64::MANTISSA_DIGITS) - 1
+    lots.unsigned_abs() < (1_u64 << f64::MANTISSA_DIGITS)
 }
 pub(super) fn position_lots_after_fill(previous: i64, delta: i64) -> FinancialResult<i64> {
     let lots = add(previous, delta)?;

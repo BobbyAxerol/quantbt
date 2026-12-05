@@ -209,6 +209,14 @@ impl CarrySessionV1 {
                     self.account
                         .position(*account, *instrument, position_side)?
                         .lots
+                } else if position_side == PositionSideV1::Net {
+                    self.account.position_lots_before_with_history(
+                        *account,
+                        *instrument,
+                        event.economic_at,
+                        event.available_at,
+                        self.imported_funding_history(),
+                    )?
                 } else {
                     self.account.position_lots_before_by_side_with_history(
                         *account,

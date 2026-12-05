@@ -321,7 +321,8 @@ impl CarrySessionV1 {
             return Err(invalid("financial stream stale admission generation"));
         }
         let prepared = super::inputs::prepare_carry_inputs_v1(request, bundle)?;
-        if super::stream_checkpoint::hedge_root(&prepared.economic) != self.hedge_checkpoint_root() {
+        if super::stream_checkpoint::hedge_root(&prepared.economic) != self.hedge_checkpoint_root()
+        {
             return Err(invalid("financial stream cannot change hedge mode"));
         }
         let observations = self

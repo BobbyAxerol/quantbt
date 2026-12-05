@@ -159,6 +159,7 @@ impl FinancialAccountV1 {
         })
     }
 
+    #[cfg(test)]
     pub(crate) fn position_lots_before(
         &self,
         account: AccountId,
