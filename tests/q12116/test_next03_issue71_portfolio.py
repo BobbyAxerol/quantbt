@@ -24,7 +24,7 @@ def _market(last_a, last_b):
     return index, data
 
 
-def execute_portfolio(path, last_a, last_b, *, flatten=False):
+def execute_portfolio(path, last_a, last_b, *, flatten=False, starting_cash=1000.):
     index, data = _market(last_a, last_b)
     chronology = ChronologicalOHLCV1(tuple(int(at) - 3_600_000_000_000 for at in index.asi8), path)
     spec = PortfolioConditionalV1(
@@ -32,7 +32,7 @@ def execute_portfolio(path, last_a, last_b, *, flatten=False):
     )
     endpoint = QuantBTEndpoint.portfolio(
         backend="native_event", native_backend="rust", portfolio_execution=spec,
-        account=AccountConfig(1000., leverage=10., maintenance_ratio=.005,
+        account=AccountConfig(starting_cash, leverage=10., maintenance_ratio=.005,
                               liquidation_execution=LiquidationCloseoutV1(additional_fee_rate=.001)),
         fee_rate=0., use_funding=False, report_level="audit",
     )
@@ -86,6 +86,24 @@ def test_healthy_open_market_reduces_before_later_breaching_wick(path):
     witness = held.metadata["chronological_liquidation_v1"]
     assert held.liquidated and witness["phase"] == "PATH"
     assert witness["segment"] == (0 if path == "OHLC" else 1)
+
+
+@pytest.mark.parametrize("path", ("OHLC", "OLHC"))
+def test_open_reduction_is_invariant_to_a_lower_low_after_the_open(path):
+    lower_low = (100, 100, 60, 100)
+    flat = execute_portfolio(path, FLAT_BAR, FLAT_BAR, flatten=True, starting_cash=300.)
+    reduced = execute_portfolio(path, lower_low, FLAT_BAR, flatten=True, starting_cash=300.)
+    assert _fills(flat) == _fills(reduced) == [
+        ("A", 10., 100., "OPEN"), ("B", -10., 100., "OPEN"),
+        ("A", -10., 100., "OPEN"), ("B", 10., 100., "OPEN"),
+    ]
+    assert not flat.liquidated and not reduced.liquidated
+    assert list(flat.equity) == list(reduced.equity) == [300., 300., 300.]
+    assert list(reduced.positions.iloc[-1]) == [0., 0.]
+
+    held = execute_portfolio(path, lower_low, FLAT_BAR, starting_cash=300.)
+    assert held.liquidated
+    assert held.metadata["chronological_liquidation_v1"]["phase"] == "PATH"
 
 
 def test_legacy_portfolio_keeps_independent_wick_stress():

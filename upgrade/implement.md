@@ -83596,3 +83596,53 @@ patch và cache Rust dùng lại. Receipt SHA-256
 Nhánh NEXT-07 giữ ledger/capability hiện có. Bước nghiệp vụ sau hai
 lỗi là funding primary trong pool theo oracle đã ghim, với quyết định
 phase riêng trước khi mở capability.
+
+<a id="next-07-four-business-debts"></a>
+##### NEXT-07 · Scope bốn khoản nợ nghiệp vụ đã duyệt
+
+**Goal.** Chốt một lần bốn khoản nợ theo từng hợp đồng và phép thử.
+Nền `cdbdff0`, tree `54e94617db06b4b5de23818bff36a9e968ecc6e6`.
+Q121 là owner của agenda, ledger, resource commit và codec. OMA gắn
+policy và SDK explicit. RI/APF đọc chứng cứ canonical. Tip bàn giao
+Q121, RI và OMA đã có trong lineage tại điểm kiểm entry. Ghép producer
+trước khi chạy lại consumer có giao contract.
+[Guide delayed pool](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md#6-phạm-vi-tiếp-theo-và-theo-dõi-debt) ·
+[Guide hedge](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#52-bốn-increment-bar1m-còn-thiếu) ·
+[Guide #70 và #71](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-00-issue-exits)
+
+| Mục | Scope và owner | Exit nghiệp vụ |
+| --- | --- | --- |
+| Funding cross pool | Q121 carry/OMA. Một fixing và một payment của primary, trong phút arrival của profile delayed cross hai markets. Fixing dùng signed lots thật. Rate và fixing reference có nguồn, xử lý bằng ledger hiện có. Settlement native và reporting FX giữ quantum/clock riêng. | Debit 9 với +10, fixing 90 và rate 1%. Nếu khớp 4@95 thì cash 165/10, vị thế +6/−10, NAV 15, shortfall 1,4. Kiểm funding đổi quyết định, payment đến muộn, authority, old ELF, warm/detached và một lần posting. |
+| Physical hedge | Q121 account/OMA. Một instrument và một tài khoản có long/short đồng thời, vị thế mang physical side. Side đi xuyên route lệnh, reserve, margin, funding, liquidation và restore. | Mở hai phía, giảm đúng phía với quote/book thật, bảo toàn cash/reserve, funding có dấu theo signed side, closeout một phía và exact restore. Chốt codec/ABI cùng migration one-way trên dữ liệu cũ. |
+| Rebase/wick #71 | Q121/OMA. Chọn migration công khai trên raw price, receipt units và actual-fill rehedge cùng V4 chronology. Authoritative Original giữ theo quyền dữ liệu của nguồn. | Right-sizing sau rebase 10→11, full/partial/reject và cost; hai arms Open reduce trước future wick, common shock và basis breach. Hướng dẫn migration và phiên bản được kiểm. |
+| Atomic triangle #70 | Q121 package/OMA. Ba chân spot trên một native owner. Sizing chân sau dựa vào output khả dụng thực sau phí ở chân trước, trong atomic staging. Capability có version và cùng API family hiện có. | Literal theo currency, lot và fee; lỗi leg 2/3 rollback reserve, depth, fee và fill. Kiểm old ELF, retry/restore, và regression prefunded fixed-lot cùng sequential. |
+
+**Admission.** Dùng fixture tổng hợp cho cả bốn mục. Một worker
+build/test local, dự kiến build native theo batch tối đa 2 GiB tăng
+thêm, giữ 5 GiB và 10.000 inode dự phòng. Ghim source diff, wheel/ELF,
+run/test nodes, logs và cleanup theo từng lần thử. Scratch chỉ gồm
+consumer, export tạm, sdist rebuild và cache build đang dùng. Evidence,
+artifact và hồ sơ trước đây giữ nguyên. Kiểm tĩnh/migration chạy song
+song với triển khai trên các file sở hữu riêng.
+[Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+###### #71 · Exit migration đã kiểm trên bản phát hành
+
+`PASS_SCOPED` cho migration. Chọn raw prices, receipt units, và
+actual-fill rehedge qua family native. Raw +1 receipt đưa 10 lên 11.
+Hedge actual đưa −10 về −11 và chỉ tính phí 0,10 cho fill resize.
+Fixed-lot giữ 11/−10, adjusted valuation giữ 10/−10. Route V4 OHLC
+và OLHC giữ hai MARKET exit tại Open 100 và equity 300 khi chỉ đổi
+Low đến sau 100→60. Giữ vị thế qua Low thì có thanh lý thật trong
+ca đối chứng. Migration giữ hai cơ chế độc lập.
+[Hướng dẫn và oracle #71](../docs/upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md#71-receipt-rebase-hedge)
+
+Cặp public `1.3.0/0.4.5` và cặp NEXT-07 tại proof trước đều đạt
+14/14 ca. JUnit public SHA-256
+`185ad4c089c2c819c7b4902c2ce486cf1f171c659641e5ad64b5b8c1da3b9c21`.
+Cleanup public SHA-256
+`37279c24bed03519c0acad4c807125109dc8d9baef667574184939519b51289e`,
+thu hồi 23.224.320 byte và 917 inode. Giữ wheel và logs tại
+`.maturin/next-07/issue71-migration-b57a36e/attempt-002-public`.
+Fixture mô phỏng dùng public pair. Hồ sơ Original giữ theo nguồn
+đã được cấp quyền.
