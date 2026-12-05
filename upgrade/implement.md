@@ -83685,3 +83685,43 @@ Fixture mô phỏng dùng public pair. Hồ sơ Original giữ theo nguồn
 Artifact runtime local và bằng chứng nằm trong
 `.maturin/next-07/domain-debts-cdbdff0`. Direct wheel và sdist rebuild
 tiếp tục được kiểm trên cùng ELF của source đã ghim.
+
+###### Nghiệm thu installed trên source hợp nhất
+
+`4bb01884e2be4dfc28cc9e0abd1f60f38070a285`, tree
+`efbef0d0a310e998431f49ad6f5c341a1a8fe8a0`. Direct wheel và wheel
+dựng từ sdist đều đạt **54/54** trên cùng ELF CPython 3.12
+`699daa597ea26e8663a9d779d9a2555ffdd228af11e94155801195e494d8fc45`.
+Trong mỗi vai trò có 15 ca pooled funding, 24 ca triangle gồm
+7 ca atomic net-output, 14 ca migration #71 và một ca one-way.
+ELF tiền nhiệm thật từ chối hai capability mới trước khi mở owner.
+
+| Artifact hoặc biên nhận | SHA-256 |
+| --- | --- |
+| Native wheel | `df9b98b6ef79681cdb358f575da34dc8f5693fec9ff2cc3486461e8f8fd17310` |
+| Direct core wheel | `7ad301250f6b7a4b29798f430d0e91e1d1a6db0031fe07a02842f185a75ce313` |
+| Core sdist | `fd6cbc28e15d05bdde00d40e0c3dc9aef322407054f6a88a67f576d8536fbead` |
+| Core wheel dựng lại | `9be909f9225b126f34051e954851434dc4cf18b890e5a10fe2eded7b31e7e5ab` |
+| JUnit direct | `c1198062de6abc824e8d93f03251505cea27ccedcf84291991a1cc09aae07947` |
+| JUnit dựng lại | `49c0ce91de1e5bd3c017ba1309c8e70b8338151c4f61277a01aecb9ed32530b3` |
+| Old ELF negative | `2516e07c2796d0a969a11792b252436c113f0e176b8f5ff46e0a8891d2c7fd6a` |
+
+**Hedge.** H1 giữ one-way parity trên cả hai installed roles. Lượt
+`cargo test -p quantbt-engine --lib` cho lot invariant bị `SIGKILL`
+ở bước dựng test binary. Giữ biên nhận FAILED. Unit hook đã thêm chờ
+lượt Rust có tài nguyên phù hợp. H2–H5 vẫn mở. Chọn recorded-fact fill
+là lát cắt đầu tiên trên cùng native ledger để minh chứng canonical
+Long/Short key, cash, realized PnL, gross valuation, audit và restore.
+Thiết kế packet hedge ưu tiên `QBTFC003`, cùng reader và root identity
+legacy Net V1/V2. Tiếp tục nối matcher, reserve, funding, liquidation
+và receipts sau khi native book/lifecycle đạt oracle. Capability hedge
+chưa được công bố.
+[Gate chi tiết](QUANTBT_HEDGE_MODE_SAME_INSTRUMENT_GUIDE_VI.md#abi-và-khôi-phục)
+
+**Cleanup.** Thu hồi 323.661.824 byte và 12.889 inode từ consumer,
+cache Numba, source export và thư mục tạm. Retain ba attempt native,
+core/sdist/rebuilt, JSON origins/ELF, JUnit, failure logs, patch và cargo
+cache. Hash cleanup
+`1a599bade2516b6d613aba8aa7341a8202f99250a1dcadb18519adcdda4ea768`.
+Bằng chứng ở `.maturin/next-07/domain-debts-cdbdff0`. Chứng cứ local
+gắn đúng source và artifact. CI/release giữ gate riêng.
