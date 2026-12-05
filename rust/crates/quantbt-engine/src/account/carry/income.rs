@@ -69,14 +69,32 @@ pub(super) fn validate_side_funding_ingress(
             _ => {}
         }
     }
+    let mut bill_sources = BTreeMap::new();
     for row in &bundle.events {
         if let A::FundingPayment { entitlement, .. } = row.action
-            && let Some(source) = sided_entitlements.get(&entitlement)
-            && (!row.causes.contains(&entitlement) || row.economic_at < source.economic_at)
+            && hedge
         {
-            return Err(FinancialErrorV1::InvalidInput(
-                "physical-side funding payment must cite its exact fixing",
-            ));
+            let source =
+                sided_entitlements
+                    .get(&entitlement)
+                    .ok_or(FinancialErrorV1::InvalidInput(
+                        "hedge funding payments require a side-aware entitlement",
+                    ))?;
+            if !row.causes.contains(&entitlement) || row.economic_at < source.economic_at {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "physical-side funding payment must cite its exact fixing",
+                ));
+            }
+            // A wallet's same-clock bills share a source stream. The causal
+            // clock enforces unique source sequence and dispatch predecessors.
+            if bill_sources
+                .insert(row.available_at, row.source_id)
+                .is_some_and(|prior| prior != row.source_id)
+            {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "same-clock hedge funding bills require a single source sequence",
+                ));
+            }
         }
     }
     Ok(())

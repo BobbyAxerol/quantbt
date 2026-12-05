@@ -161,6 +161,22 @@ jobs:
           .venv/bin/python -m tools.ci_native_identity --wheel-dir dist/native \
             --github-env "$GITHUB_ENV" --output .maturin/native-gate-identity.json
 
+      - name: NEXT-07 installed hedge, funding and atomic regression
+        if: matrix.python-version == '3.12'
+        run: |
+          uv build --wheel dist/core/quantbt_engine-*.tar.gz --out-dir dist/rebuilt-hedge
+          .venv/bin/python -I -B tools/ci_hedge_installed.py \
+            --core-dir dist/core --native-dir dist/native --rebuilt-dir dist/rebuilt-hedge \
+            --output .maturin/native-gate-hedge-installed
+
+      - name: Retain NEXT-07 installed evidence
+        if: always() && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantbt-native-hedge-installed-cp312-attempt${{ github.run_attempt }}
+          path: .maturin/native-gate-hedge-installed/
+          if-no-files-found: ignore
+
       - name: P0 ledger, numeric, trace, and transaction contracts
         run: |
           .venv/bin/python -m pytest -q \

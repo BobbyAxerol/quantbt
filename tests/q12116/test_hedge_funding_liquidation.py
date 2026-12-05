@@ -65,9 +65,10 @@ def _funded_case(horizon=40):
     fixings = tuple(funding_entitlement_by_side(
         _event(event_id, 12, "funding_entitlement", (0, 0, 97), reference="100"), side)
         for event_id, side in ((501, "long"), (502, "short")))
-    payments = tuple(_event(
-        payment, 15, "funding_payment", (source,), rate="0.01", received=19, causes=(source,))
-        for payment, source in ((503, 501), (504, 502)))
+    payments = tuple(replace(_event(
+        payment, 15, "funding_payment", (source,), rate="0.01", received=19, causes=(source,)),
+        source_id=1_000_503, source_sequence=sequence)
+        for sequence, (payment, source) in enumerate(((503, 501), (504, 502))))
     return hedge_case(
         horizon=horizon, carry_events=fixings + payments, feedback=3,
         commands=(_command(103, 21, 0, -1, 4, 104, tif="ioc", reduce_only=True),

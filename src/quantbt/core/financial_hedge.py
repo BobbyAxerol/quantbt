@@ -7,6 +7,7 @@ from .carry import CarryEvent
 from .financial_replay import FinancialOperation
 
 CAPABILITY = "financial_physical_hedge_v1"
+READBACK_CAPABILITY = "financial_physical_hedge_readback_v1"
 SETUP_EVENT_ID = (1 << 56) + (5 << 48)
 SETUP = "configure_hedge_order_sides_v1"
 FILL = "position_fill_by_side_v1"
@@ -97,9 +98,15 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if any(row.kind not in allowed for row in events):
         raise invalid("carry action is outside the hedge profile")
     entitlements = {row.event_id for row in events if row.kind == ENTITLEMENT}
-    if any(len(row.payload) != 1 or row.payload[0] not in entitlements
-           for row in events if row.kind == "funding_payment"):
-        raise invalid("funding payments require a side-aware entitlement in the root")
+    bill_sources = {}
+    bill_sequences = {}
+    for row in (row for row in events if row.kind == "funding_payment"):
+        if len(row.payload) != 1 or row.payload[0] not in entitlements:
+            raise invalid("funding payments require a side-aware entitlement in the root")
+        source = bill_sources.setdefault(row.available_at, row.source_id)
+        prior = bill_sequences.setdefault((row.source_id, row.source_sequence), row)
+        if source != row.source_id or prior != row:
+            raise invalid("same-clock hedge funding bills require a single source sequence")
     orders = financial.order_bundle
     if orders is None:
         if marker.payload[1:] != (0,) or any(row.kind == MAINTENANCE for row in events):
@@ -114,10 +121,18 @@ def required_capabilities(financial) -> tuple[str, ...]:
           or orders.business_response_plan is not None or orders.profile.report_mode != "incremental"
           or financial.operations or financial.admission != "model_proposal"):
         raise invalid("hedge orders require scheduled incremental execution on one linear order book")
-    for request in (financial.risk_request, None if orders is None else orders.initial_risk):
-        if request is not None and any(type(profile) is not RiskProfile for profile in request.profiles):
+    initial_risk = None if orders is None else orders.initial_risk
+    if orders is not None and initial_risk is None:
+        raise invalid("hedge orders require an initial single-account gross profile")
+    for request in (financial.risk_request, initial_risk):
+        if request is None:
+            continue
+        if (len(request.profiles) != 1 or request.scenarios
+                or type(request.profiles[0]) is not RiskProfile
+                or request.profiles[0].account != financial.accounts[0]
+                or request.profiles[0].method != "gross"):
             raise invalid("hedge risk requires the single-account gross profile")
-    capabilities = [CAPABILITY]
+    capabilities = [CAPABILITY, READBACK_CAPABILITY]
     if any(row.kind == ENTITLEMENT and row.available_at > row.economic_at for row in events):
         capabilities.append("historical_funding_entitlement_v1")
     return tuple(capabilities)

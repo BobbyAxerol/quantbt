@@ -1,6 +1,7 @@
 """Read actual and bounded completion risk from one retained native owner."""
 
 from dataclasses import dataclass
+from typing import Literal
 
 from ..contracts._shared import ContractError, content_digest
 
@@ -31,6 +32,22 @@ class FinancialPortfolioRiskPointV1:
                 or self.eligible_collateral is None or self.maintenance_margin is None):
             return None
         return self.eligible_collateral - self.maintenance_margin
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialPortfolioRiskPositionSideV1:
+    """Signed native lots for one physical position within the selected account."""
+
+    instrument: int
+    position_side: Literal["net", "long", "short"]
+    lots: int
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialPortfolioHedgeRiskPointV1(FinancialPortfolioRiskPointV1):
+    """A risk point with per-side lots and a compatible net projection."""
+
+    position_side_lots: tuple[FinancialPortfolioRiskPositionSideV1, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,15 +97,32 @@ def _point(snapshot, account):
     row = next((unit for unit in snapshot["units"] if unit["account"] == account), None)
     if row is None:
         raise ContractError("PORTFOLIO_RISK_SCOPE_MISSING", "account", "account is absent from the retained risk owner")
-    return FinancialPortfolioRiskPointV1(status=row["status"], available=not row["flags"]["unavailable"],
+    positions = tuple(tuple(pair) for pair in row["position_lots"])
+    sides = row.get("position_sides")
+    point = FinancialPortfolioRiskPointV1
+    extras = {}
+    if sides is not None:
+        net = {}
+        physical = []
+        for (instrument, lots), side in zip(positions, sides, strict=True):
+            side = "net" if side is None else side
+            if side not in ("net", "long", "short"):
+                raise ContractError("PORTFOLIO_RISK_POSITION_SIDE", "position_sides",
+                                    "unexpected side in the native risk report")
+            physical.append(FinancialPortfolioRiskPositionSideV1(instrument, side, lots))
+            net[instrument] = net.get(instrument, 0) + lots
+        positions = tuple(sorted(net.items()))
+        point = FinancialPortfolioHedgeRiskPointV1
+        extras["position_side_lots"] = tuple(physical)
+    return point(status=row["status"], available=not row["flags"]["unavailable"],
         profile_id=row["profile_id"], profile_revision=row["profile_revision"], method=row["method"],
         margin_pool_id=row.get("margin_pool_id"), economic_nav=row["nav"], eligible_collateral=row["eligible_collateral"],
         initial_margin=row["initial_margin"], maintenance_margin=row["maintenance_margin"],
         initial_shortfall=row["initial_shortfall"], maintenance_shortfall=row["maintenance_shortfall"],
-        position_lots=tuple(tuple(pair) for pair in row["position_lots"]),
+        position_lots=positions,
         currency_exposures=tuple(tuple(pair) for pair in row["currency_exposures"]),
         scenario_losses=tuple((scenario["scenario_id"], scenario["loss"]) for scenario in row["scenarios"]),
-        issues=tuple(row["issues"]))
+        issues=tuple(row["issues"]), **extras)
 
 
 def _completion(path, account):

@@ -554,10 +554,11 @@ impl FinancialReplayOutputCore {
             .map(crate::financial_observations::FinancialObservationOutputCore::adapt)
     }
     #[getter]
-    fn order_execution(&self) -> Option<crate::order_output::OrderExecutionOutputCore> {
+    fn order_execution(&self) -> PyResult<Option<crate::order_output::OrderExecutionOutputCore>> {
         self.order_execution
             .as_ref()
             .map(crate::order_output::OrderExecutionOutputCore::adapt)
+            .transpose()
     }
     fn modeled_bar_path_fills_v1<'py>(
         &self,

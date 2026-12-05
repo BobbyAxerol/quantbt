@@ -26,8 +26,11 @@ def capture_financial_execution(endpoint, request, *, strategy=None):
     """
     from quantbt import QuantBTEndpoint
     from quantbt.core.financial_replay import FinancialReplayRequest
+    from quantbt.core.financial_transport import FinancialExecutionRequestV1
     from quantbt.backends.financial_replay_adapter import NativeFinancialReplayResult
-    if not isinstance(endpoint,QuantBTEndpoint) or not isinstance(request,FinancialReplayRequest):
+    if not isinstance(endpoint,QuantBTEndpoint) or not (
+        isinstance(request,FinancialReplayRequest) or type(request) is FinancialExecutionRequestV1
+    ):
         raise TypeError("existing QuantBT endpoint and typed financial request required")
     before = digest(asdict(request))
     options = {} if strategy is None else dict(strategy=strategy)

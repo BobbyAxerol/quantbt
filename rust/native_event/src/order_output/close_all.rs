@@ -211,7 +211,7 @@ mod tests {
             close_all: rows,
             packages: vec![],
         };
-        Py::new(py, OrderExecutionOutputCore::adapt(&native))
+        Py::new(py, OrderExecutionOutputCore::adapt(&native).unwrap())
             .unwrap()
             .into_bound(py)
             .into_any()

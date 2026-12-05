@@ -51,6 +51,13 @@ def _frontier(source):
         result[name] = rows
     for name in ("positions", "known_positions"):
         result[name] = [_row(row, ("account", "instrument", "lots")) for row in getattr(source, name)]
+        side_name = name + "_by_side"
+        sides = [_row(row, ("account", "instrument", "position_side", "lots"))
+                 for row in getattr(source, side_name, ())]
+        if any(row["position_side"] not in ("net", "long", "short") for row in sides):
+            raise RuntimeError("unknown position side in native report frontier")
+        if any(row["position_side"] != "net" for row in sides):
+            result[side_name] = sides
     result["orders"] = [_row(row, _ORDER_FIELDS) for row in source.orders]
     for row in result["orders"]:
         row["quantities"] = _row(row["quantities"], _QUANTITIES)

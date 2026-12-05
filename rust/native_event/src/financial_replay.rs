@@ -7,6 +7,7 @@ use quantbt_engine::account::carry::{
 use quantbt_engine::account::native_currency::{
     FinancialObservationPlan, run_budgeted_financial_replay_v1,
 };
+use quantbt_engine::account::risk::RiskMethodV1;
 use quantbt_engine::orders::execution_v1::{OrderActionV1, WorkingOrderHandoffV1};
 
 pub(crate) struct LoweredFinancialRequestV1 {
@@ -34,6 +35,31 @@ pub(crate) fn lower_request(
     crate::product_request::merge(request, &native.valuation, &mut carry)?;
     let mut risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
     let initial = crate::order_request::initial_risk(request, &native)?;
+    let hedge = carry.as_ref().is_some_and(|bundle| {
+        bundle.events.iter().any(|event| {
+            matches!(
+                event.action,
+                CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
+            )
+        })
+    });
+    if hedge
+        && [risk.as_ref(), initial.as_ref()]
+            .into_iter()
+            .flatten()
+            .any(|request| {
+                let [profile] = request.profiles.as_slice() else {
+                    return true;
+                };
+                native.plan.accounts.as_slice() != [profile.account]
+                    || profile.method != RiskMethodV1::Gross
+                    || !request.scenarios.is_empty()
+            })
+    {
+        return Err(PyValueError::new_err(
+            "UNSUPPORTED_FINANCIAL_HEDGE: hedge risk requires the single-account gross profile",
+        ));
+    }
     let has_orders = crate::order_request::merge(
         request,
         &native,

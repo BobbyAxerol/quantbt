@@ -83814,3 +83814,33 @@ và roster hedge/funding/atomic trên cặp built và installed của runner, gh
 SHA/tree, JUnit và ELF. Chạy Native Event API 0.4 Gate trên runner theo
 [workflow](../.github/workflows/native.yml) sau khi duyệt. Commit ghi receipt
 chỉ thay đổi unified plan. Trạng thái CI là **PENDING_APPROVAL**.
+
+<a id="next-07-hedge-pre-ci"></a>
+###### NEXT-07 · Sửa readback và hợp đồng hedge trước CI · ACTIVE
+
+**Goal.** Đóng trọn bốn phần trong gói đã duyệt trên `aadc47e`, tree
+`f24263cefb1305b2bccf52ff77cc4c6c88cfff45`. Ghim lại result identity và
+nghiệm thu cùng ELF trên wheel trực tiếp và wheel dựng từ sdist.
+[Guide hedge và exit H2–H5](QUANTBT_HEDGE_MODE_SAME_INSTRUMENT_GUIDE_VI.md#owner-contract-và-exit) ·
+[Phạm vi public](../docs/endpoint.md#same-instrument-hedge-accounting)
+
+| Phần và owner | Exit |
+| --- | --- |
+| Q121/OMA · Receipt và typed risk | Instrument thật, Long/Short tại receipt, risk và khôi phục. Net giữ schema, fingerprint và lot đã quan sát. |
+| Q121/RI · Audit | Đọc typed posting/phí/side qua trang chuẩn. Giữ cutoff trước/sau receipt và giữ điều kiện riêng cho attribution episode. |
+| Q121/OMA · Gross/funding | Từ chối method/account/scope ngoài gross trước owner. Nếu hai bill cùng mốc ledger, dùng một nguồn có sequence; nguồn rời thiếu thứ tự bị từ chối. Với cash 98, ghi đúng từng khoản −100/+60 theo thứ tự nguồn, giữ biên nhận thất bại khi debit tới trước. |
+| CI · Installed | CPython 3.12 trên workflow native hiện hành. Hai vai trò có cùng roster mới và hồi quy, ghi origins/ELF, hash artifact, JUnit và SHA/tree. Trình CI riêng sau exit local. |
+
+Tip bàn giao Q121 `95d4679`, RI `3000958` và OMA `26aaa56`
+đều nằm trong lineage NEXT-07. Q121 giữ ledger,
+execution clock và ABI, OMA giữ ingress/SDK và RI giữ typed readback.
+Gói này đóng các lỗi tái hiện ở `.maturin/next-07/domain-review-aadc47e`.
+CAU-13, Original #71, các tổ hợp BAR1M/margin rộng, venue parity và
+16.7–16.8/29 signoff tiếp tục theo authority và exit tương ứng trong guide.
+Biên nhận lỗi và các fixture cũ được bảo toàn.
+
+**Budget.** Một worker offline, tối đa 3 GiB tăng thêm, sàn 5 GiB và
+100.000 inode. Inventory gồm consumer cô lập, source export, Numba và temp;
+dùng lại target và tooling đã ghim. Giữ exact wheel/sdist/ELF, logs, JUnit
+và source manifest. Kiểm chủ tài nguyên, xác minh hash và ghi dung lượng
+thu hồi khi qua exit theo [runbook](../docs/BUILD_TEST_CLEANUP.md#after-a-run).

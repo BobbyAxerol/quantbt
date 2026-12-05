@@ -78,3 +78,22 @@ Venue margin semantics, tier/funding authority và các tổ hợp hedge với
 package, cross pool, nhiều settlement currencies, tối ưu WFO và dữ liệu live
 giữ owner theo scope riêng. Thêm release claim sau khi H2–H5 đã đạt trên đúng
 profile, artifact và CI.
+
+## Chốt readback và funding trước CI
+
+- Receipt trả instrument thực và vị thế đã biết theo side. API vị thế hai
+  khóa trả signed net. Typed risk giữ từng leg và dùng cùng gross ledger.
+  Risk khai ngoài gross, sai account hoặc có nhiều profile bị từ chối ở
+  ingress. Net giữ fingerprint và packet hiện hành.
+- Audit chuẩn kiểm side ở position, posting và fixing theo schema đã khai.
+  APF nối fill, fee và side theo native report ID và dùng clock của receipt.
+  Attribution episode rộng hơn có gate riêng.
+- Bill hedge cùng availability cần cùng source và source sequence đã ghim.
+  Mỗi khoản đi vào wallet theo thứ tự nguồn. Cash 98 gặp debit −100 trước
+  dừng ở debit. Credit +60 đến trước cho phép ghi debit và còn cash 58.
+  Hai nguồn riêng thiếu sequence chung bị từ chối. Giữ fixing, commit và
+  receipt qua restore.
+- Cặp core/native thương lượng thêm `financial_physical_hedge_readback_v1`.
+  Native Gate CPython 3.12 chạy roster trên direct wheel và wheel dựng từ
+  sdist, với cùng ELF và origin, JUnit và SHA/tree trong receipt.
+  [Gate và bằng chứng](implement.md#next-07-hedge-pre-ci)

@@ -2624,17 +2624,27 @@ hedge = hedge_order_sides(
 ```
 
 Each fixing supplied through `funding_entitlement_by_side` refers to one leg.
-A payment consumes that entitlement into the shared cash ledger.
+A payment consumes that entitlement into the shared cash ledger. Payments
+available at the same ledger clock must cite one source and its ordered
+sequence. Each bill posts in that order. A debit that exceeds spendable cash
+fails under the existing account policy.
 `maintenance_by_side` scopes an immediate maintenance IOC to a declared leg
 and uses the existing live gross-risk and executable-quote authority.
 
 Read `position_side` in native position, posting and funding-entitlement audit
 rows. Terminal native position arrays expose `position_sides` (1 for Long,
 2 for Short) alongside the real account and instrument keys. Risk units include
-side labels alongside their quantities. Stream checkpoints use `QBTFC003` for
-a hedge root; existing one-way roots and checkpoints retain their wire format.
-The `financial_physical_hedge_v1` capability requires matching core and native
-support. Use the ordinary profile for one-way reversal. Hedge combinations
+side labels alongside their quantities. Use `position_side_lots` in the
+typed hedge risk point and `known_position_count_by_side` on a received
+order view. The two-key received quantity is the signed net.
+`collect_bound_hedge_audit_pages` validates the retained journal and actual
+dispatch clocks. APF order evidence keeps the committed side and the client
+receipt cutoff. Episode reduction still requires a qualified side-aware
+attribution contract.
+
+Stream checkpoints use `QBTFC003` for hedge roots. One-way roots retain their
+existing wire format. Hedge requests negotiate both
+`financial_physical_hedge_v1` and `financial_physical_hedge_readback_v1`. Use the ordinary profile for one-way reversal. Hedge combinations
 with cross-pool margin, reactive strategies, recorded order reports, legacy
 observation plans, BAR1M, packages and dated product lifecycle remain outside
 this profile. See the [hedge guide and literal oracles](../upgrade/QUANTBT_HEDGE_MODE_SAME_INSTRUMENT_GUIDE_VI.md).

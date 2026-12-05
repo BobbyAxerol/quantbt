@@ -1,0 +1,150 @@
+"""Run the NEXT-07 regression on two isolated installs and one exact ELF."""
+
+from __future__ import annotations
+
+import argparse
+from hashlib import file_digest, sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import sysconfig
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+ROSTER = (
+    "tests/q12116/test_hedge_financial_ledger.py",
+    "tests/q12116/test_hedge_order_lifecycle.py",
+    "tests/q12116/test_hedge_funding_liquidation.py",
+    "tests/q12116/test_hedge_position_observers.py",
+    "tests/q12116/test_hedge_audit_readback.py",
+    "tests/q12116/test_hedge_pre_ci_risk.py",
+    "tests/apf_q12114/test_bridge.py",
+    "tests/q12116/test_oma_bar1m_cross_pool_funding.py",
+    "tests/families_q12112/test_triangle_venues.py",
+    "tests/families_q12112/test_next03_issue71_receipt.py",
+    "tests/q12116/test_next03_issue71_portfolio.py",
+    "tests/q12116/test_oma_ordinary_margin.py::test_opposing_orders_at_one_way_limit_do_not_hold_two_sides_as_actual_positions",
+)
+
+
+def digest(path: Path) -> str:
+    with path.open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
+
+
+def record(path: Path, value: dict) -> None:
+    with path.open("x") as stream:
+        json.dump(value, stream, indent=2)
+        stream.write("\n")
+
+
+def installed_member(module, wheel: Path, member: str) -> dict:
+    path = Path(module.__file__).resolve()
+    if not path.is_relative_to(Path(sys.prefix).resolve()):
+        raise RuntimeError(f"module escaped the isolated consumer: {path}")
+    with ZipFile(wheel) as archive:
+        expected = sha256(archive.read(member)).hexdigest()
+    if digest(path) != expected:
+        raise RuntimeError(f"installed module differs from its wheel: {member}")
+    return {"origin": str(path), "sha256": expected}
+
+
+def worker(core: Path, native: Path, output: Path) -> int:
+    import pytest
+    import quantbt
+    from _quantbt_native import _quantbt_native as elf
+
+    bindings = {
+        "core": installed_member(quantbt, core, "quantbt/__init__.py"),
+        "elf": installed_member(elf, native, "_quantbt_native/" + Path(elf.__file__).name),
+    }
+    record(output.with_suffix(".origins.json"), bindings)
+    # Only add the checkout after both production packages are bound.
+    sys.path.insert(0, str(ROOT))
+
+    class Roster:
+        def pytest_collection_finish(self, session):
+            self.node_ids = [item.nodeid for item in session.items]
+
+    roster = Roster()
+    result = pytest.main(["-q", "--noconftest", "-p", "no:cacheprovider", "--junitxml",
+                          str(output.with_suffix(".xml")), *ROSTER], plugins=[roster])
+    record(output.with_suffix(".result.json"),
+           {"nodes": getattr(roster, "node_ids", []), "exit_code": int(result)})
+    return int(result)
+
+
+def verify(core_dir: Path, native_dir: Path, rebuilt_dir: Path, output: Path) -> int:
+    import xml.etree.ElementTree as ET
+
+    sys.path.insert(0, str(ROOT))
+    from tools.verify_wheels import core_wheel_source_differences, find_artifact
+
+    output.mkdir(parents=True, exist_ok=True)
+    core = find_artifact(core_dir, "quantbt-engine", ".whl")
+    sdist = find_artifact(core_dir, "quantbt-engine", ".tar.gz")
+    rebuilt = find_artifact(rebuilt_dir, "quantbt-engine", ".whl")
+    native = find_artifact(native_dir, "quantbt-native", ".whl")
+    for wheel in (core, rebuilt):
+        differences = core_wheel_source_differences(wheel)
+        if any(differences.values()):
+            raise RuntimeError(f"wheel does not match this checkout: {differences}")
+
+    source = subprocess.check_output(["git", "rev-parse", "HEAD", "HEAD^{tree}"], cwd=ROOT, text=True).splitlines()
+    artifacts = {str(path): digest(path) for path in (core, sdist, rebuilt, native)}
+    record(output / "inputs.json", {"commit": source[0], "tree": source[1], "artifacts": artifacts})
+    env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1",
+               NUMBA_NUM_THREADS="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
+    env.pop("PYTHONPATH", None)
+    successes = []
+    for role, wheel in (("direct", core), ("rebuilt", rebuilt)):
+        with TemporaryDirectory(prefix="hedge-consumer-") as scratch_path:
+            scratch = Path(scratch_path)
+            subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(scratch)], check=True)
+            python = scratch / "bin/python"
+            site = subprocess.check_output([python, "-I", "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"],
+                                           text=True).strip()
+            (Path(site) / "locked-test-dependencies.pth").write_text(sysconfig.get_path("purelib") + "\n")
+            subprocess.run(["uv", "--offline", "--no-cache", "pip", "install", "--no-deps", "--link-mode", "copy",
+                            "--python", python, wheel, native], check=True, cwd=ROOT, env=env)
+            with (output / f"{role}.log").open("x") as log:
+                result = subprocess.run([python, "-I", "-B", __file__, "--worker", wheel, native, output / role],
+                                        cwd=ROOT, env={**env, "NUMBA_CACHE_DIR": str(scratch / "numba")},
+                                        stdout=log, stderr=subprocess.STDOUT, timeout=240, check=False)
+        if result.returncode != 0:
+            print((output / f"{role}.log").read_text(), file=sys.stderr)
+            continue
+        origins = json.loads((output / f"{role}.origins.json").read_text())
+        nodes = json.loads((output / f"{role}.result.json").read_text())["nodes"]
+        suites = ET.parse(output / f"{role}.xml").getroot().findall("testsuite")
+        if not nodes or len(nodes) != sum(int(s.attrib["tests"]) for s in suites) or any(
+                int(s.attrib[key]) for s in suites for key in ("failures", "errors", "skipped")):
+            raise RuntimeError(f"{role} lacks a complete passing JUnit roster")
+        successes.append((origins["elf"]["sha256"], nodes))
+        print(f"{role}: {len(nodes)} installed tests passed")
+    if len(successes) != 2 or successes[0] != successes[1]:
+        return 1
+    if artifacts != {str(path): digest(path) for path in (core, sdist, rebuilt, native)}:
+        raise RuntimeError("artifact identity changed during certification")
+    record(output / "qualification.json", {"status": "PASS", "commit": source[0], "tree": source[1],
+                                            "elf_sha256": successes[0][0], "cases": len(successes[0][1])})
+    return 0
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--worker", nargs=3, type=Path)
+    parser.add_argument("--core-dir", type=Path)
+    parser.add_argument("--native-dir", type=Path)
+    parser.add_argument("--rebuilt-dir", type=Path)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.worker:
+        raise SystemExit(worker(*(path.resolve() for path in args.worker)))
+    if not all((args.core_dir, args.native_dir, args.rebuilt_dir, args.output)):
+        parser.error("--core-dir, --native-dir, --rebuilt-dir and --output are required")
+    raise SystemExit(verify(*(path.resolve() for path in
+                              (args.core_dir, args.native_dir, args.rebuilt_dir, args.output))))

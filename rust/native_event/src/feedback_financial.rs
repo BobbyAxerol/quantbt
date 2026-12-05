@@ -261,7 +261,7 @@ impl FinancialFeedbackOwner {
                 .advance_to_order_decision_with_feedback(self.horizon, self.feedback_delivery),
         });
         match advanced {
-            Ok(Some(view)) => Ok(Some(OrderDecisionCore::adapt(&view))),
+            Ok(Some(view)) => OrderDecisionCore::adapt(&view).map(Some),
             Ok(None) => {
                 self.done = true;
                 Ok(None)

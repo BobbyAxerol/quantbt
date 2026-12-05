@@ -41,6 +41,7 @@ fn has_hedge_rows(request: &Bound<'_, PyAny>) -> PyResult<bool> {
 
 const CAPABILITIES: &[&str] = &[
     "financial_physical_hedge_v1",
+    "financial_physical_hedge_readback_v1",
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_envelope_v1",
