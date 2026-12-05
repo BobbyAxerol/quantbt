@@ -84052,3 +84052,26 @@ profile, Q121/RI attribution tài khoản, cùng funding và sản phẩm tài c
 trên ledger đã khai. Gói D giữ precision G45 và RI/WFO G40/G44. Trình duyệt
 trọn gói C theo guide. Hosted CI chờ duyệt trên SHA/tree tương ứng.
 [Phạm vi gói C](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
+
+<a id="next-07-independent-audit-r3-c"></a>
+###### NEXT-07 · R3 gói C · APPROVED
+
+**Goal và phạm vi.** Maintainer duyệt trọn ENG-R3-06/07/08 sau gói B.
+G20/G21/G26/G28/G29/G51 chốt admission, reserve, giảm vị thế và closeout.
+G30–G35/G43/G52 chốt native units, owner/capital attribution và guard
+profile. G24/G41/G42 chốt funding và atomic/correction theo capability.
+[Guide gói C và quy tắc ghi debt](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
+
+**Nền và owner.** `9f9692d`, runtime gói B `711f2b5`. Cả ba bàn giao
+Q121 `95d4679`, RI `3000958`, OMA `26aaa56` đều là ancestor. Q121
+chịu ledger, reserve và product engine. OMA chịu contract margin, closeout,
+atomic và funding. RI đọc owner, external flow và cutoff từ ledger đã ghi.
+[Handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+
+**Exit và budget.** Ghim roster, literal oracle, core wheel trực tiếp,
+wheel dựng từ sdist và cùng native ELF. Đối chiếu scope từng profile,
+ghi kết quả, first divergence, debt/owner và cleanup theo guide. Một
+worker offline, tối đa 300 giây mỗi lượt test, 384 MiB scratch dự kiến,
+3 GiB tăng thêm nếu cần đóng gói, sàn 5 GiB và 100.000 inode. Inventory
+dự kiến trong `.maturin/next-07/audit-r3-package-c/admission.txt`.
+[Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)

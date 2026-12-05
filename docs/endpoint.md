@@ -2546,7 +2546,10 @@ Package execution policy:
 
 - `PackageExecutionKind.ATOMIC_ALL_OR_NONE`: the package is preflighted as a
   whole. If margin is insufficient, no leg order is generated and
-  `package_rejection_report` records `insufficient_margin_atomic`;
+  `package_rejection_report` records `insufficient_margin_atomic`. Legacy
+  routes submit individual leg orders after this check. The prefunded
+  atomic triangle in the native-currency family specifies its own all-leg
+  commit boundary using executable depth and each prior leg's net output;
 - `PackageExecutionKind.BEST_EFFORT`: legs are preflighted sequentially. Legs
   with enough margin can open, rejected legs are recorded as
   `insufficient_margin_best_effort`, and only actual open legs are later closed.

@@ -226,6 +226,13 @@ when sequence uncertainty matters. Event chronology currently uses last-price
 risk, gross-cross/net inventory and full eligible quantity, not venue mark tiers
 or an available-volume/queue model. Funding remains at its declared boundary.
 
+Chronological linear orders check margin and fees when a fill is feasible.
+For scheduled native-currency orders with ordinary Gross margin, admission
+also checks the projected exposure from working orders. A pending order
+can consume that admission capacity while cash, NAV and held-position
+margin stay on the actual ledger. Fills transfer exposure into the held
+position and an effective cancel frees the unfilled commitment.
+
 The bracket constructor uses post-entry-fee initial-margin admission and checks
 maintenance/protection in path order. It does not force a terminal exit by
 default; request `close_on_last_bar=True` only when that is your experiment.
