@@ -83143,3 +83143,268 @@ retention của repo. TestPyPI dùng `validate_only=true`.
 Ghi SHA/tree, run/job, danh mục artifact và cleanup khi
 nhận kết quả. Protected merge, tag và publish giữ quyết
 định phát hành riêng. [Cổng phát hành](../docs/testpypi_release_checklist.md#production-sequence)
+
+<a id="next-06-verify-33a6fb5"></a>
+##### NEXT-06 · Checkpoint nghiệm thu trước phát hành
+
+Maintainer chọn mốc **chuẩn bị, chứng nhận ứng viên và
+trình kết quả trước phát hành**. PR [#75](https://github.com/BobbyAxerol/quantbt/pull/75)
+ghim head `33a6fb571214f4496b8d419c6ede3eeba5cdcf8b`,
+tree `56c24e07f642545d8e676ff09ebc73bf90ae54ad` và
+base dev `a28900af8befa26289064c0be8ee95cbfd47b34c`.
+Hai hợp đồng giữ biên giới version riêng, với native event
+probe từ chối cặp core `1.3.0` và ELF `0.4.4` từ PyPI
+trước chạy engine. Rollback dùng cả cặp `1.2.1/0.4.4`.
+
+| Cổng | Biên nhận tại checkpoint |
+| --- | --- |
+| [Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47461841764) | Ba interpreter đạt. Đối chiếu checkout, wheel/sdist, staged verification và ELF với SHA256SUMS. Cả ba native wheel là manylinux 2.17 x86_64. Core pin đúng `0.4.5` và qua kiểm tra allowlist artifact. |
+| [Nightly](https://github.com/BobbyAxerol/quantbt/actions/runs/47461845160) | 1.034 ca đạt qua tám shard. Roster archive định tuyến 144 ca. Giữ evidence RSS/parity trong lane Nightly. |
+| [Rollback PyPI](https://github.com/BobbyAxerol/quantbt/actions/runs/47461922739) | 6/6 cài mới bằng Poetry trên hai Ubuntu và ba interpreter. Xác nhận backend, fallback và 24 hash log QMS. Index manifest ghim wheel/sdist core và ba wheel native. |
+| [Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47461837912) · [TestPyPI validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47461848818) | Đang chạy full regression trên exact pin tại checkpoint. Trình duyệt sau khi có biên nhận terminal, bao gồm Publish `skipped` và QMS cài wheel/sdist. |
+| [PR #75](https://github.com/BobbyAxerol/quantbt/pull/75) | Native 3/3 và Platform 15/15 đã đạt. Core và QMS theo matrix PR còn chạy tại checkpoint. |
+
+Đối chiếu core wheel CPython 3.11 với ứng viên
+`c79f776` cho thấy cùng 850 thành viên dưới `quantbt/`.
+Ba file đổi nội dung gồm `__init__.py`, generated product
+registry và file có mô tả `FamilyExecutionSpec` trong matrix.
+Biên nhận wheel/sdist xác nhận dependency và source parity.
+
+| Hồ sơ | SHA-256 |
+| --- | --- |
+| Native và Nightly đã đọc lại | `6966f5e6f065eb97b5001e38186be6af5e64c35eb2b05b29fb5851b4fab80261` |
+| Rollback 6 ca và QMS | `c5b9774455e1f34d50a665e15840113fed49d0501e7c18ddfa2b5ca290832c03` |
+| Manifest PyPI cặp rollback | `66d4787cb8bb572fdbf88a25d14521ea1276bbeca2981f0656951a8210bdac31` |
+| Probe mixed pair | `51e71354265267391a2aed86251c83a3122504f775f57bc6ede5300b8708cfcb` |
+| Core wheel member delta | `44e2738fba169047f799d53a37e8832e9de6a021a249183ea19f308cf92e3225` |
+
+Tải artifact có budget gộp 128 MiB, một worker và sàn
+5 GiB. Lần tải Native đầu timeout ở 120 giây. Giữ
+exit 124, log và hash partial transport, dọn file
+tạm và tải lại ở giới hạn 300 giây. Stage archive,
+raw logs và receipts giữ tại
+`.maturin/next-release/hosted-next-06-33a6fb5`.
+Commit nhật ký đứng sau SHA đang nghiệm thu và chỉ ghi
+bằng chứng đã quan sát. NEXT-06 chờ exit Core, RC và PR.
+
+<a id="next-06-pre-release-exit"></a>
+##### NEXT-06 · Exit chứng nhận ứng viên trước phát hành
+
+**PASS trên `33a6fb571214f4496b8d419c6ede3eeba5cdcf8b`,
+tree `56c24e07f642545d8e676ff09ebc73bf90ae54ad`.**
+Cặp kiểm là `quantbt-engine 1.3.0 / quantbt-native 0.4.5`.
+[PR #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+giữ draft và đạt **27/27** check trên tree đã ghim.
+Merge tree dự kiến khớp tree ứng viên và có đúng hai
+parent dev/ứng viên. [Phạm vi và gate](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
+
+| Bằng chứng cuối | Kết quả |
+| --- | --- |
+| [Core exact](https://github.com/BobbyAxerol/quantbt/actions/runs/47461837912) | CPython 3.11/3.12/3.13 đạt lần lượt **43.144 / 43.157 / 43.156** ca. Mỗi role 211 shard, 560 V3 và 268 Core archive được định tuyến theo roster. Đối chiếu cả ba bộ wheel/sdist, native ELF và checkout. |
+| [Native exact](https://github.com/BobbyAxerol/quantbt/actions/runs/47461841764) · [Nightly](https://github.com/BobbyAxerol/quantbt/actions/runs/47461845160) | 3/3 Native, ba wheel manylinux x86_64 qua kiểm tag, pin, ABI và ELF. Nightly đạt 1.034 ca qua tám shard. |
+| [QMS](https://github.com/BobbyAxerol/quantbt/actions/runs/47461838621) · [Platform](https://github.com/BobbyAxerol/quantbt/pull/75/checks) | QMS 6/6 và Platform 15/15. Đã đọc lại ba artifact và chín biên nhận installed QMS CPython 3.12, cùng log W3 của hai role. |
+| [TestPyPI validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47461848818) | 43.157 ca qua 211 shard. Hai cài đặt độc lập từ wheel và sdist qua đủ bốn consumer QMS mỗi role. Publish `skipped`. |
+| [Rollback PyPI](https://github.com/BobbyAxerol/quantbt/actions/runs/47461922739) | 6/6 cài mới đúng cặp `1.2.1/0.4.4`. Probe trên source ứng viên từ chối cặp trộn `1.3.0/0.4.4` ở route native event. |
+
+Biên nhận tổng hợp `pre-release-certificate.json` có
+SHA-256 `d39d4a31b88a87426bb3bed0f5ae56208cb5bc5a81a9e2736cab2e998fa3a692`.
+Biên nhận hosted `37dfd9c4eedb115cc8825a5712c584ae6eba7957ec4d1f6c2b4d8cb4ab7a2019`
+và QMS `4d6e98421b3c58899305cdf2ac2546385011f599831da89cc8007342c8e52619`.
+Đã kiểm lại 196 file trong manifest tải về
+`134db7e1d1968bfb361d6a3ed92748efe49f90b8d72c561e1850285a120148ec`.
+Không còn scratch của các lượt tải. Còn 5.435.236.352
+byte và 5.517.300 inode trống lúc chốt receipt. Giữ biên
+nhận timeout tải Native và lần đọc QMS đầu chọn sai loại
+receipt. Kết quả QMS cuối đối chiếu build receipt và W3
+installed receipt riêng.
+
+**Trình trước phát hành.** Giữ phạm vi #69–#72 theo
+§9.2–9.3. Bốn issue đang mở và được tham chiếu trong
+PR. #72 có đủ evidence cho nhánh Diagnostics read-only,
+để maintainer chốt disposition cùng phạm vi release.
+29 signoff RI vẫn mở theo từng claim, RI-10 production
+giữ `PLAN_ONLY` và RI-F zero looks. Các profile full
+BAR1M, physical hedge, funding rộng, venue/paper/live
+và các debt Q121 16.7–16.8/R04/R05 tiếp tục theo guide.
+
+Mốc được duyệt kết thúc ở chứng nhận ứng viên draft.
+Quyết định release riêng bao phủ protected merge vào
+`dev` rồi `main`, chứng nhận Native Release trên final
+tag, publish native trước core, cài mới từ PyPI và
+disposition issue sau public consumer proof. Các cổng
+release dùng đúng tree/ancestry và giữ manifest rollback.
+[Trình tự phát hành](../docs/testpypi_release_checklist.md#production-sequence)
+
+<a id="next-06-production-tag"></a>
+##### NEXT-06 · Promotion production và tag `v1.3.0`
+
+Maintainer duyệt rõ hai PR merge, tag, native-first PyPI và
+nghiệm thu từ index cho cặp `1.3.0/0.4.5`. PR #75 merge
+vào `dev` tại `644793a358eaf09e318c6c3023cba3afa2cf526a`,
+giữ parent `a28900a` và `33a6fb5`. PR #76 merge `dev`
+vào `main` tại `9604f11ab6e327fa956bffac5a094eaefb986a54`,
+giữ parent `4794f92` và `644793a`. Cả hai tree đúng
+`56c24e07f642545d8e676ff09ebc73bf90ae54ad`. Tag final
+`v1.3.0` trỏ tới exact tip `main`.
+[PR #75](https://github.com/BobbyAxerol/quantbt/pull/75) ·
+[PR #76](https://github.com/BobbyAxerol/quantbt/pull/76)
+
+Cổng PR #76 đạt 27 check theo event pull request và sáu
+check Core/Native của event push trên cùng `dev` head.
+Đã đối chiếu từng run ID, head, parent và tree trước khi
+merge/tag. GitHub báo không có branch rules bắt buộc tại
+preflight. Quy trình PR này kiểm các gate bằng exact run
+và commit match, giữ cấu hình repo và local hook.
+
+Native Release Certification của final tag là run
+`47488308704`. Gate tag, publish native, publish core và
+sáu consumer từ PyPI là exit riêng còn mở tại checkpoint.
+Bằng chứng production lưu trong
+`.maturin/next-release/production-v1.3.0`, với ngân sách
+local 256 MiB và sàn 5 GiB. Các build/test dùng runner
+GitHub. [Native Release Certification](https://github.com/BobbyAxerol/quantbt/actions/runs/47488308704)
+
+##### NEXT-06 · Native production đã đạt
+
+Final-tag certification đạt 4/4. Đã kiểm SHA checkout và
+hash core wheel/sdist cùng native wheel trong ba certificate
+CPython 3.11–3.13. Publish native `0.4.5` qua trusted
+publishing đạt năm job, nhánh TestPyPI skip. Cả ba wheel
+trên PyPI khớp từng filename và SHA-256 với artifact của
+chính lượt publish. Manifest `native-verified.json` có SHA
+`d337d41620bd7682db41170691ed4f51710f4dbbc5add5abc3ae336b9c296a69`.
+[Native publish](https://github.com/BobbyAxerol/quantbt/actions/runs/47499405943) ·
+[Native trên PyPI](https://pypi.org/project/quantbt-native/0.4.5/)
+
+GitHub Release `v1.3.0` đã kích hoạt core workflow trên
+cùng SHA `9604f11`. Core PyPI và sáu public consumer còn
+chạy tại checkpoint. Bằng chứng QMS trên ứng viên dùng
+receipt PR/RC đã ghim và sẽ được bổ sung bằng installed
+consumer từ index.
+[GitHub Release](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.3.0) ·
+[Core publish](https://github.com/BobbyAxerol/quantbt/actions/runs/47500371688)
+
+<a id="next-06-production-exit"></a>
+##### NEXT-06 · Exit production đã đạt
+
+`v1.3.0` xác nhận cặp `quantbt-engine 1.3.0` và
+`quantbt-native 0.4.5` trên `9604f11ab6e327fa956bffac5a094eaefb986a54`,
+tree `56c24e07f642545d8e676ff09ebc73bf90ae54ad`. Giữ ancestry
+của exact candidate `33a6fb5` qua cả hai merge commit.
+[GitHub Release](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.3.0)
+
+| Gate | Kết quả production |
+| --- | --- |
+| [Final-tag certification](https://github.com/BobbyAxerol/quantbt/actions/runs/47488308704) | 4/4 gồm ba CPython và audit supply chain. Exact checkout cùng hash wheel/sdist khớp ba certificate. |
+| [Native publish](https://github.com/BobbyAxerol/quantbt/actions/runs/47499405943) | 5 job đạt. Ba wheel CPython 3.11–3.13 khớp PyPI theo filename và SHA-256. TestPyPI skip. |
+| [Core publish](https://github.com/BobbyAxerol/quantbt/actions/runs/47500371688) | 5/5. Core wheel SHA-256 `f12e60c325fe7985652a705baa7a87f218e095293457b05ae019087a80f47dfc` và sdist `a9885d03f50813605217ca215673e2ed10a2190d32db6236ad2c020e350fd065` khớp release manifest và index. |
+| [Public Consumer Proof](https://github.com/BobbyAxerol/quantbt/actions/runs/47510840176) | 6/6 cài mới bằng Poetry từ PyPI trên Ubuntu 22.04/24.04 và CPython 3.11–3.13. Kiểm core/native origin, phiên bản, fallback và bốn QMS consumer mỗi môi trường. |
+| [Rollback](https://github.com/BobbyAxerol/quantbt/actions/runs/47461922739) | Giữ 6/6 lượt cài predecessor `1.2.1/0.4.4` và biên nhận đã ghim trước phát hành. |
+
+Biên nhận `production-pass.json` SHA-256
+`8b2044762d3bc6afb2f497e1f02d48480a5f0a21f38b5361d6d320d688bba17b`.
+Cleanup receipt SHA-256
+`5de52a69fe057cfc28798c931d94c14f885abf5ffbdb9036703f166525cf26e7`.
+Đã đối chiếu lại 133 file retained. Không có scratch để xóa
+tại exit. Local giữ 5.656.948.736 byte và 5.517.125 inode trống.
+Files ở `.maturin/next-release/production-v1.3.0`.
+[Core PyPI](https://pypi.org/project/quantbt-engine/1.3.0/) ·
+[Native PyPI](https://pypi.org/project/quantbt-native/0.4.5/)
+
+`v1.3.0` là baseline cho entry NEXT-07 khi triển khai được
+duyệt. Các claim #69–#72 giữ phạm vi release notes, cùng
+nợ pooled delay/funding, hedge mode, authority paper/live
+và signoff production của RI theo sổ gốc.
+
+<a id="next-07-bar1m-cross-pool-delay"></a>
+##### NEXT-07 · Thiết kế thanh lý trễ trong BAR1M cross pool
+
+**Goal.** Kết hợp delayed isolated và immediate coherent cross thành
+một profile opt-in cho cùng gross pool hai linear markets, một tài khoản
+giao dịch và một tài khoản chỉ góp collateral. Tái dùng public endpoint,
+native ledger và checkpoint. Scope thiết kế giữ một detect/arrival ở
+hai phút liền nhau sau seal entry, cùng settlement currency và
+one-way theo instrument.
+[Guide chi tiết và oracle](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md)
+
+**Binding.** Q121 sở hữu agenda, risk, matcher, ledger và codec.
+OMA sở hữu input validation, profile, clock và capability tổ hợp.
+RI/APF kiểm readback đúng cutoff từ canonical cash audit khi fixture
+có manifest. Phần thiết kế nối vào `33a6fb5` và tree đã chứng nhận
+`56c24e07f642545d8e676ff09ebc73bf90ae54ad`; bản triển khai sẽ ghim
+exact release lineage và wheel hashes theo kết quả NEXT-06.
+
+**Oracle và exit.** Entry seal C3, detect C3+22 s, giữ pending qua C4,
+arrival C4+28 s, commit C5 và client nhận C5+20 ns. Ba kết quả kế toán
+chính là pool hồi phục, reduction 4@95 và không có lượng có thể khớp.
+Ca partial có trading cash 174, donor 10, NAV 24, MM 16,4 trong
+settlement currency. Kiểm cả hai feedback modes, guard refs/clock/quote,
+actual fill/fee/depth, duplicate và future-suffix causality, warm/cold
+restore qua hai cut và old ELF từ chối capability tổ hợp. Exit cần
+direct wheel, sdist dựng lại, exact native ELF, consumer readback,
+CI theo dependency và cleanup receipt.
+
+**Kiểm thiết kế đã đạt.** Link và anchor của guide hợp lệ. Decimal
+kiểm bốn hàng oracle, ba kết quả reporting FX và thứ tự clock,
+ngoài runtime. Oracle receipt SHA-256
+`b26356d360db282c819e460ac4cd409ce3ab287b6c22cfc06bf51a1d28b19267`
+trong lane `.maturin/next-release/next-07-design` cùng admission,
+log và cleanup receipt. Không mở build hay môi trường mới.
+
+**Còn mở.** Implementation và exit runtime `NOT_RUN`. Giữ pooled
+funding, physical hedge, multi-pool hoặc nhiều mandate, venue/paper/live,
+Original và signoff RI production theo các scope riêng trong guide.
+Pool funding đi tiếp sau khi oracle và checkpoint delayed pool đạt.
+[Baseline đã chứng nhận](#next-06-pre-release-exit)
+
+<a id="next-07-delayed-cross-pool-entry"></a>
+##### NEXT-07 · Entry triển khai và disposition v1.3.0
+
+**Phạm vi được duyệt.** Nối một liên kết detect/arrival qua hai phút liền
+nhau vào gross pool BAR1M hai linear markets cùng settlement. Native
+agenda phân biệt detection, arrival, commit và client receipt. Giữ định
+dạng checkpoint hiện hành và khóa capability tổ hợp trước khi mở owner.
+Funding cùng pool chờ exit installed của profile này.
+[Guide chi tiết và exit](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md#5-exit-gate-ngân-sách-và-bằng-chứng)
+
+**Nền.** Worktree `upgrade/local/next-07-bar1m-cross-pool-delay` trên
+`feat/next-07-bar1m-cross-pool-delay` tách từ `origin/dev`
+`644793a358eaf09e318c6c3023cba3afa2cf526a`. Đây là tổ tiên của tag
+`v1.3.0` tại `9604f11ab6e327fa956bffac5a094eaefb986a54`. Cả hai
+cùng tree `56c24e07f642545d8e676ff09ebc73bf90ae54ad`. Guide và journal
+được nhận từ `4749820` với guide SHA-256
+`6c516826d41b3a64e7cc85dbc8579eff28dd9cd6ec17ac459305ac6d23655069`.
+Biên nhận production được giữ nguyên byte; release SHA và artifact hash
+có ở exit NEXT-06.
+[Biên nhận production](../docs/upgrades/oma/next07-v1.3.0-production-pass.json) ·
+[Exit NEXT-06](#next-06-production-exit)
+
+| Issue | Disposition trên v1.3.0 | Owner và phần tiếp theo |
+| --- | --- | --- |
+| [#69](https://github.com/BobbyAxerol/quantbt/issues/69#issuecomment-7437642696) | CLOSED. Native financed pair/triangle tuần tự, borrow/interest/repay theo currency. | Q121 package/carry và OMA policy duy trì migration spot typed. |
+| [#70](https://github.com/BobbyAxerol/quantbt/issues/70#issuecomment-7437643403) | OPEN. Đã phát hành atomic ba chân prefunded, fixed-lot qua FamilyExecutionSpec. | Q121 package giữ scope legacy TriangularArbSpec và atomic sizing theo actual output. |
+| [#71](https://github.com/BobbyAxerol/quantbt/issues/71#issuecomment-7437644003) | OPEN. Đã phát hành rehedge theo actual receipts và modeled V4 chronology. | Q121/OMA và owner Original giữ reproducer rebase/legacy wick. NEXT-07 thêm DELAY cho profile cross cùng settlement. |
+| [#72](https://github.com/BobbyAxerol/quantbt/issues/72#issuecomment-7437644431) | CLOSED. Diagnostics đọc correlation, MI, covariance và MPT risk contributions. | RI/APF giữ readback. Portfolio optimization theo scope riêng. |
+
+**Ghép contract và test.** OMA sở hữu Python planner, stream root và SDK
+capability. Q121 sở hữu ABI descriptor, ingress, agenda, IOC postings và
+checkpoint. Ghép native và Python cùng cap
+`bar1m_cross_pool_delayed_maintenance_v1`, rồi chạy oracle public và
+predecessor cases. RI/APF tiếp theo đọc canonical money cùng cutoff và
+receipt visibility. Root worktree Q121 và các worktree RI/OMA giữ quyền
+sở hữu các thay đổi đang làm ở đó. Dòng code triển khai lấy từ exact
+tree release, với đối chiếu tại phạm vi guide trước khi ghép lại.
+
+**Ngân sách entry.** Checkout kết thúc với 5.659.516.928 byte và
+5.506.636 inode trống. Bước review tĩnh dùng một worker test, tối đa
+32 MiB tăng thêm, giữ sàn 5 GiB. Local ghi log và biên nhận, giữ source,
+dependency cache và artifacts lịch sử. Scope cần full native build và
+hai vai trò installed sẽ đánh giá peak riêng. Dùng GitHub-hosted khi
+ngân sách local thiếu. Ghim inventory, exact commit/tree, core wheel,
+sdist, native wheel/ELF, rồi giữ log và biên nhận cleanup mỗi lần chạy.
+
+**Trạng thái entry.** Lineage và disposition đã chốt. Runtime NEXT-07
+chờ kết quả theo năm exit gates của guide. Ghi từng ca lỗi và first
+divergence cùng owner, giữ debt pooled funding, physical hedge sides,
+multi-pool, venue/paper/live, Original và signoff production RI ở sổ
+tương ứng.
