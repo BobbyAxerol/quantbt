@@ -14,12 +14,11 @@ required native numeric capabilities need the exact compatible companion:
 pip install quantbt-engine
 ```
 
-The approved local candidate pair is `quantbt-engine==1.2.1` with
-`quantbt-native==0.4.4`. Local qualification is governed by the
-[Q121-16 registration](../upgrades/q121-16/registration.md); this page is not
-an installed-pair certificate or a live index check. Remote qualification,
-TestPyPI/PyPI publication and public-consumer proof remain
-`NOT_RUN / NOT_AUTHORIZED` for this candidate.
+The candidate pair is `quantbt-engine==1.3.0` with
+`quantbt-native==0.4.5`. Consult
+[NEXT-06](../../upgrade/QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
+for the exact artifact, platform and public-consumer gates. The rollback
+pair uses core `1.2.1` and native `0.4.4`.
 
 Historical `1.2.0 / 0.4.3` source/artifact qualification remains in the
 [release120 report](../mode5/M5_12_RELEASE120_REPORT.md), under its original
@@ -27,7 +26,7 @@ scope and statuses. It is not qualification of the new pair. The earlier
 documented `1.1.1 / 0.4.2` pair remains historical context.
 See the [QMS release handoff](../meta_selection/RELEASE_HANDOFF.md) and
 [M5-12 preparation](../mode5/M5_12_PREPARATION.md) for the earlier1.1.2local
-qualification. The 1.2.1 candidate requires fresh exact source/artifact gates;
+qualification. The 1.3.0 candidate requires fresh exact source/artifact gates;
 a native version alone does not authenticate its generated product metadata.
 The core declares the companion as a direct,
 platform-marked dependency, so a normal supported consumer command remains:
@@ -39,7 +38,7 @@ poetry add quantbt-engine
 ```
 
 These unpinned index commands do not select or prove the local candidate.
-Do not assume they resolve `1.2.1 / 0.4.4` before separately approved
+They select `1.3.0 / 0.4.5` after its
 publication and exact-pair public-consumer proof.
 
 On Linux x86_64 / glibc / CPython 3.11-3.13, the resolver installs a matching
@@ -85,8 +84,8 @@ For an exact local candidate install, or after separately approved publication
 of this pair, supported Linux output must contain:
 
 ```text
-quantbt-engine: 1.2.1
-quantbt-native: 0.4.4
+quantbt-engine: 1.3.0
+quantbt-native: 0.4.5
 ```
 
 The native package being installed does not mean every endpoint executes in

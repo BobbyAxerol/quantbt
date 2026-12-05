@@ -68,7 +68,7 @@ from .order_close_all import (CAPABILITY as _CLOSE_ALL_CAPABILITY, ExecutionAlgo
                              required_capabilities as close_all_capabilities)
 from .order_maintenance import (CAPABILITY as _MAINTENANCE_CAPABILITY,
                                 LATENCY_CAPABILITY as _MAINTENANCE_LATENCY_CAPABILITY,
-                                BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY,
+                                BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY, BAR1M_CROSS_MINUTE_CAPABILITY,
                                 required_capabilities as maintenance_capabilities)
 from .package_parent_control import (CAPABILITY as _PARENT_CONTROL_CAPABILITY,
                                      PackageParentControlPlanV1)
@@ -104,10 +104,12 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY,
+    liquidity_execution.MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY,
     carry.BAR1M_INTRAMINUTE_FUNDING_CAPABILITY,
     carry.BAR1M_MULTI_MINUTE_FUNDING_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
+    package_execution.PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY,
     "financial_stream_committed_risk_report_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
     order_risk_observations.RECORDED_RISK_CAPABILITY,
@@ -152,6 +154,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _MAINTENANCE_CAPABILITY,
     BAR1M_REPEATED_CAPABILITY,
     BAR1M_DELAYED_CAPABILITY,
+    BAR1M_CROSS_MINUTE_CAPABILITY,
     _MAINTENANCE_LATENCY_CAPABILITY,
     _AUDIT_CAPABILITY,
     _PARENT_CONTROL_CAPABILITY,
@@ -525,7 +528,7 @@ def _guard_untyped_modeled_bar_path(value: FinancialReplayRequest) -> None:
     if not isinstance(bundle, liquidity_execution.LiquidityExecutionBundle):
         return
     if bundle.profile.fidelity in (liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
-                                   liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY):
+                                   *liquidity_execution.MODELED_BAR_PATH_MAINTENANCE_FIDELITIES):
         raise ContractError("SCHEMA_HANDSHAKE_REQUIRED", "financial_request",
                             "modeled BAR path lifecycle requires a typed financial envelope")
     if orders.algorithm_bundle is not None and liquidity_execution.modeled_bar_path_capabilities(bundle):

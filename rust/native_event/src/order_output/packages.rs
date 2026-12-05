@@ -180,6 +180,9 @@ impl PackageExecutionCore {
                 PackagePolicyV1::SimAccountAtomic => "sim_account_atomic",
                 PackagePolicyV1::ModeledNativeSpread => "modeled_native_spread",
                 PackagePolicyV1::ModeledRfq => "modeled_rfq",
+                PackagePolicyV1::SimAccountAtomicMultiCurrency => {
+                    "sim_account_atomic_multi_currency"
+                }
             });
             o.loci.push(match spec.locus {
                 AlgorithmLocusV1::Client => "client",

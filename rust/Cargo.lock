@@ -319,7 +319,7 @@ dependencies = [
 
 [[package]]
 name = "quantbt-native"
-version = "0.4.4"
+version = "0.4.5"
 dependencies = [
  "numpy",
  "proptest",

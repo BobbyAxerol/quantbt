@@ -30,11 +30,16 @@ __all__ = [
     "PackageCashBudgetV1", "PackageExecutionBundleV3",
 ]
 
+SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY = "sim_account_atomic_multi_currency"
+PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY = "order_package_atomic_multi_currency_v1"
+
 _POLICIES = (
     "sequential", "concurrent", "hedge_after_primary", "sim_account_atomic",
-    "modeled_native_spread", "modeled_rfq",
+    "modeled_native_spread", "modeled_rfq", SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY,
 )
-_ATOMIC_POLICIES = ("sim_account_atomic", "modeled_native_spread", "modeled_rfq")
+_ATOMIC_POLICIES = (
+    "sim_account_atomic", "modeled_native_spread", "modeled_rfq", SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY,
+)
 _RECOVERY_POLICIES = ("abandon", "retry", "hedge", "unwind")
 _CARRY_PAYLOADS = {
     "borrow": ("account", "currency", "count"),
@@ -401,6 +406,16 @@ class PackagePlan:
                 or node.command.demand_unit != "lots" for node in self.nodes
             ):
                 raise ValueError("atomic policies require fixed lots trades only, no resource/hedge/financial nodes")
+        if self.policy == SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY and (
+                len(self.nodes) != 3
+                or self.net_currency is not None
+                or self.sweep_currency is not None
+                or self.fees_included
+                or self.recovery_policy not in ("abandon", "retry")
+                or any(node.after or node.recovery or node.command.reduce_only or node.command.post_only
+                       for node in self.nodes)
+        ):
+            raise ValueError("multi-currency atomic requires three independent fixed-lot trades and no scalar net or sweep")
         _identities((self,))
 
 
@@ -500,7 +515,8 @@ class PackageExecutionBundleV2(PackageExecutionBundle):
         by_id = {plan.package_id: plan for plan in self.plans}
         for command in commands:
             plan = by_id.get(command.package_id)
-            if plan is None or plan.policy not in _ATOMIC_POLICIES:
+            if (plan is None or plan.policy not in _ATOMIC_POLICIES
+                    or plan.policy == SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY):
                 raise ValueError("parent control must bind a known atomic package plan")
             if command.account != plan.account:
                 raise ValueError("parent control account must match package plan")

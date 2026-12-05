@@ -107,6 +107,11 @@ impl CarrySessionV1 {
     }
 
     pub fn submit_order_commands(&mut self, commands: &[OrderCommandV1]) -> FinancialResult<()> {
+        if self.modeled_cross_markets().is_some() && !commands.is_empty() {
+            return Err(FinancialErrorV1::InvalidInput(
+                "MODELED_BAR_CROSS_MARKET_CALLBACK_ORDER",
+            ));
+        }
         self.observe_submitted_commands(
             super::super::CommandWorkOriginV1::Callback,
             commands.len(),

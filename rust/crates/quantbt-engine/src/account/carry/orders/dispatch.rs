@@ -115,6 +115,11 @@ impl CarrySessionV1 {
             OrderActionV1::MaintenanceCheck(authority) => {
                 self.check_maintenance_ioc(event, authority)?;
             }
+            OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. } => {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "BAR1M maintenance detection must be dispatched by the modeled agenda",
+                ));
+            }
             OrderActionV1::Submit(command) => {
                 let at = event.available_at.max(event.received_at);
                 self.stage_order_commands(event.event_id, std::slice::from_ref(command), at)?;

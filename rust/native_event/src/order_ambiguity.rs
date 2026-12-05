@@ -650,7 +650,7 @@ mod tests {
             );
             assert_eq!(crate::api_version(), "0.4");
             assert_eq!(crate::core_abi_version(), "0.5");
-            assert_eq!(crate::version(), "0.4.4");
+            assert_eq!(crate::version(), env!("CARGO_PKG_VERSION"));
             let owner = Py::new(py, owner()).unwrap();
             for name in [
                 "set_order_ambiguity_capture_v1",

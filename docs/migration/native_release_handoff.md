@@ -7,12 +7,13 @@ generated registry remains the executable source of truth.
 
 ## Current Candidate
 
-The local Q121 candidate is `quantbt-engine==1.2.1` with
-`quantbt-native==0.4.4`, API0.4/core ABI0.5. Its source, exact artifacts and
-installed consumer scopes are recorded in the
-[current acceptance status](../upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
-and [candidate migration](../upgrades/q121-16/migration.md).
-This document does not establish publication or new remote-platform coverage.
+The release candidate is `quantbt-engine==1.3.0` with
+`quantbt-native==0.4.5`, native API 0.4 and core ABI 0.5. Its fresh staged,
+installed and public-index gates are recorded in
+[NEXT-06](../../upgrade/QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet).
+Use the published `1.2.1/0.4.4` pair for rollback. The
+[Q121 acceptance report](../upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+and [migration](../upgrades/q121-16/migration.md) preserve earlier evidence.
 CI, merge, tags, publication and default promotion require separate authority;
 a version label does not grant the new component capabilities.
 

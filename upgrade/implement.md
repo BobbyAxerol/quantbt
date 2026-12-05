@@ -82441,3 +82441,705 @@ artifact gốc. Receipt cleanup SHA-256
 `87c8a1c271e4713ff557f7826ab69e4368a41df94dfdecaf115f4b19a9490f9d`.
 CI còn phải chạy wheel và sdist cho QMS và M5-12 trên matrix.
 Các thay đổi chỉ ở harness, workflow, test và tài liệu.
+
+###### Gate F3 · Tag chính thức và môi trường Python nhúng của Rust test
+
+PR #73 vào `dev` tại `a28900a`, PR #74 vào `main` tại
+`4794f92f9f052ef90bd081f0375400c1f752bf73`. Hai merge
+giữ tree `4fcc68aa86838de0e9801976cdc498c4c33816b7`
+và lịch sử ba handoff. Cả hai ma trận PR đạt Core 3/3,
+Native 3/3, QMS 6/6 và Platform 15/15. Core `push` của
+`dev` cũng đạt 3/3. Log mỗi job kiểm đủ 209 shard, roster
+268 và wheel/sdist. #68 đã đóng trên default branch.
+[PR dev](https://github.com/BobbyAxerol/quantbt/pull/73) ·
+[PR main](https://github.com/BobbyAxerol/quantbt/pull/74) ·
+[CI push dev](https://github.com/BobbyAxerol/quantbt/actions/runs/47265446229)
+
+Tag `v1.2.1` ghim đúng main. Lượt tag `47276201077`
+đạt audit dependency và dừng ở Rust test của ba CPython.
+Python nhúng thiếu NumPy/pandas vì workflow chạy Cargo
+ngoài môi trường đã sync. Raw CPython 3.12 SHA-256
+`845091a4e1f1134b253e8e10751424620091e42417e52996131eb8ebd6b13c7a`.
+Áp cùng `PYO3_PYTHON`, purelib và lệnh Cargo locked
+đã đạt của Native Event Gate. Một worker, 60 giây,
+512 MiB address space, 32 MiB đĩa và sàn 5 GiB/10.000
+inode. **16/16** ca contract và phép đối chiếu lệnh đạt.
+Cleanup thu 348.160 byte, SHA-256
+`670311224eb9c91dfb4c60f2480895ebd07ec90d927d7e5a65d4813bef8e3a6e`.
+[Lượt tag lỗi](https://github.com/BobbyAxerol/quantbt/actions/runs/47276201077)
+
+Integration owner ghim commit workflow riêng, dispatch với
+input `v1.2.1` và đối chiếu checkout cùng tree của tag.
+Release owner kiểm lại ba cặp artifact, audit dependency,
+regression release và roster trước cổng upload. Giữ tag
+immutable. Bản sửa workflow vào sổ bàn giao sau public.
+
+###### Exit Gate F3 · QuantBT v1.2.1 public và đạt consumer proof
+
+`v1.2.1` ghim `4794f92f9f052ef90bd081f0375400c1f752bf73`
+và tree `4fcc68aa86838de0e9801976cdc498c4c33816b7`.
+`pull_request` và `push` Core đạt trên ba CPython ở
+các ref đã ghi. Mỗi job đạt 209 shard và cùng dấu roster
+268 ID, gồm kiểm D1 và ràng buộc symbol của #68. Native
+Release Certification `47277313390` dùng workflow
+`b9909e2cda053617b0f2d1f83280894fb4d991f1` và
+checkout tag đã ghim. Đạt 4/4 job, 217 shard release,
+ba certificate installed, Phase 78, Phase 54B.2/B.3
+và audit dependency. Receipt SHA-256
+`8994f9b2cbe791d7bd394237c2093bb88c6dae59a2de6ec6646da61b64e1f608`.
+[Chứng nhận tag](https://github.com/BobbyAxerol/quantbt/actions/runs/47277313390) ·
+[Core push main](https://github.com/BobbyAxerol/quantbt/actions/runs/47276050654)
+
+PyPI đã có ba wheel manylinux x86-64 của
+`quantbt-native==0.4.4` và wheel/sdist của
+`quantbt-engine==1.2.1`. Đã khớp SHA-256 của cả năm
+file với artifact upload. Receipt native
+`5fca372a8d6e136fd185a8d24ddb77ac60403f001c7dd19aec01be03c4040056`.
+Receipt core
+`bc0dfb747a2c07dee9d646545fddaf88f09d282c45a583d4a2125dc303c50cfc`.
+Public Consumer Proof đạt **6/6** trên Ubuntu 22.04/24.04,
+CPython 3.11–3.13. Sáu ELF thực cài khớp wheel PyPI
+và từng report đạt QMS W3 cùng đối chứng route.
+Receipt consumer SHA-256
+`e789271a3ab031c81b1b48875944b23ee3872e616442189569e07672484fb046`.
+[Release v1.2.1](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.2.1) ·
+[Core trên PyPI](https://pypi.org/project/quantbt-engine/1.2.1/) ·
+[Native trên PyPI](https://pypi.org/project/quantbt-native/0.4.4/) ·
+[Consumer proof](https://github.com/BobbyAxerol/quantbt/actions/runs/47314351901)
+
+Các luồng đã nghiệm thu dùng qua SDK hiện có cho
+matching, phí, cash, debt, funding, checkpoint/restore và
+APF theo hợp đồng công bố. Dùng V4 khi backtest cần
+next-open có thứ tự, dùng BAR1M opt-in cho profile đủ
+dữ liệu phút và cần mô phỏng limit hoặc lệnh điều kiện.
+RI reader và diagnostics có thể dùng opt-in ở phạm vi
+input, cutoff và artifact đã ghi. [Phạm vi release](../docs/upgrades/CONVERGENCE_PR_DRAFT.md) ·
+[Hướng dẫn V4 và BAR1M](../docs/ohlcv_execution.md)
+
+###### Gate F4 · Bàn giao nhánh nâng cấp sau v1.2.1
+
+Nhánh `feat/quantbt-post-v1.2.1-qualification` bắt đầu
+từ tag public. Copy làm việc ở
+`upgrade/local/post-v1.2.1-qualification` trong workspace.
+Commit `4018dc5` mang bản sửa CI Python nhúng đã chạy
+trên tag. Goal kế tiếp là mở rộng từng hợp đồng đã đăng
+ký và đạt exit tương ứng trên cặp artifact mới, giữ
+16 phase Q121, 12 track RI và 12 track OMA. Scope phase
+cụ thể lấy từ guide và các owner dưới đây.
+
+| Hướng | Debt, owner và exit kế tiếp |
+| --- | --- |
+| Q121 | Q121 execution/package/risk tiếp tục 16.7–16.8 và ACC-09/12 theo từng clause. #69 cần ledger cho hai chân spot tài trợ. #70 cần chốt route legacy và oracle atomic ba chân. #71 cần ca rebase gốc cùng đối chứng joint path và breach thật. #72 tiếp tục phần tối ưu MPT sau khi chốt yêu cầu ngoài Diagnostics đã có. R05 giữ `INCONCLUSIVE_BENCHMARK` đến khi WFO/performance owner ghim phép đo cùng công việc. [Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) · [Sổ issue](../docs/upgrades/CONVERGENCE_PR_DRAFT.md#issue-closure-checklist) |
+| RI | RI-01/12, Q121 và custodian tiếp tục 29 signoff theo claim, ghép với bảy kết quả kỹ thuật Step 58 đã đạt. Original, signed cash/FX, membership và archive thực cần đúng source, clock và quyền. RI-10 giữ `PLAN_ONLY`. RI-F giữ zero looks đến gate của guide. [Guide RI](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md) · [Sổ signoff](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+| OMA | OMA/Q121 và owner venue/data tiếp tục độ trễ qua ranh giới phút, coherent cross nhiều market, physical hedge, funded attribution nhiều tiền tệ và đối chiếu venue/paper/live. Sổ 23 ID và các exit nhóm giữ provenance riêng. Exit có ca correctness, warm/cold restore và đối chiếu ledger của chính profile. BAR1M giữ opt-in trên các profile đã công bố. [Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) · [Sổ OMA](../docs/upgrades/oma/oma-12-report.md) |
+| CI tiếp nối | Release maintainer đưa bản sửa Native Release đã kiểm vào tuyến CI kế tiếp thông qua PR. Rà roster V3 của Native Nightly và TestPyPI nếu mở lại các lane đó. Ghim SHA/tree và chạy cổng chịu ảnh hưởng trên đúng ref. [Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md) |
+
+#68 đóng qua PR #74. #69–#72 được xác nhận còn mở
+sau khi publish. Mọi debt ghi ID, route/profile, owner,
+đầu vào, oracle và exit riêng trước khi triển khai. Mỗi
+phase ghim test roster, budget và cleanup, giữ bằng
+chứng gốc của release và giới hạn claim đang áp dụng.
+
+Worktree dự toán 260 MB và giữ sàn 5 GiB. Kiểm liên
+kết tài liệu đạt với một worker, 60 giây, 512 MiB
+address space, 16 MiB scratch và sàn 10.000 inode.
+Cleanup thu 8.192 byte, giữ hash của các biên nhận
+release, SHA-256
+`66aafdf3e9aef2a59e2e53825db03052a530dc6cc3292467117bbb120a4591b3`.
+
+<a id="post-v121-next-release"></a>
+### QuantBT sau v1.2.1 · Nghiệm thu phiên bản kế tiếp
+
+Ngày 04-12-2026 UTC. Trạng thái `PLAN_REVIEW_READY` trên
+`feat/quantbt-post-v1.2.1-qualification`. Goal là mở rộng
+execution, account/risk và readback qua SDK trên phạm vi đã
+được duyệt, rồi nghiệm thu cùng một cặp core/native và phát
+hành đúng capability. Mốc public là `v1.2.1` tại
+`4794f92f9f052ef90bd081f0375400c1f752bf73`. Đề xuất
+`1.3.0` nếu nhận các capability opt-in mới. Bản sửa hẹp
+có thể đi `1.2.2` theo quyết định maintainer.
+[Guide chi tiết và source pins](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#release-envelope)
+
+| Hướng | Scope giữ từ v1.2.1 và debt phải disposition |
+| --- | --- |
+| Q121 · 16 phase | 16.1–16.6 đã có nghiệm thu scoped. Giữ 16.7 P0–P3, 16.8 W01–W06, ACC, R04–R07, 19 follow-up và 12 RC theo guide. #69 hai funded spot legs, #70 public triangle atomic, #71A rebase và #71B joint path, #72 chốt diagnostics/optimizer. #68 là regression của PR #74. [Q121](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-q121) · [Issue exits](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-issues) |
+| RI · 12 track | 29 signoff mở và bảy B8 technical PASS scoped. Chốt từng claim V11-01/31, Original INT-02/V11-16/ALC-05, signed cash/FX/membership/archive và 64 dispositions V1.2. RI-10 production `PLAN_ONLY`, RI-F 0 lượt xem. [RI](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-ri) |
+| OMA · 12 track | C1.1–C1.3, COR-12, A206/A207 giữ phạm vi đã qua. Bốn increment là delay qua phút, coherent cross nhiều market, physical hedge và funding/FX rộng hơn. Duy trì V4 và BAR1M opt-in. Ghi đủ 32 COR/SDK và 23 ID theo 10 nhóm owner. [OMA](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-oma) |
+| CI và SDK | Đưa fix `4018dc5` vào tuyến `dev`, sửa roster Nightly/TestPyPI, exact pair QMS, migration và capability của profile đã nghiệm thu. Tách archived V3 khỏi current tests. [Cổng CI](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-ci) |
+
+| Gói | Owner và exit gate |
+| --- | --- |
+| NEXT-00 · scope freeze | Maintainer và owner ba hướng ghim source/core/native, guides, profile, issue clauses, fixtures/oracles và budgets. Chốt từng claim và dependency có thể thực thi. |
+| NEXT-01 · CI | Release maintainer kiểm workflow/roster/artifact. PR chứa fix, current/archive selectors và consumer xác nhận đúng cặp. |
+| NEXT-02 · packages | Q121/OMA kiểm solved path #69 và #70 qua public installed, cash/debt/fee/reserve và atomic failure/restore theo policy. |
+| NEXT-03 · lifecycle và risk | Q121/OMA và RI consumer kiểm #71, delay qua close, coherent risk, fee/cash và checkpoint. Physical hedge và multi-currency dùng gate của từng profile. |
+| NEXT-04 · RI/APF | RI, portfolio/data và Q121 chốt #72, source authority và readback theo 29 signoff cùng CI áp dụng. Đi song song phần read-only khi producer đã ghim. |
+| NEXT-05 · WFO/resource | Q121/WFO và RI/OMA giữ mode/schedule/outputs/work, exact installed và resource bounds. R05 giữ `INCONCLUSIVE_BENCHMARK` đến khi đủ same-work. |
+| NEXT-06 · hội tụ | Release maintainer và reviewer ghim exact SHA/tree, artifacts, all affected CI, capability matrix, PR/issue closure, rollback và scope quyết định publish riêng. |
+
+Mỗi gói ghi requirement → public route → source/symbol →
+owner → clock/capability → evidence → exit test → gap.
+Lưu disposition của debt theo từng claim và ba trục
+conformance, observed và calibration. Mục deferred có
+owner, điều kiện đóng và đường tiếp nối. Báo cáo mỗi gói
+sau khi chạy, kèm phần đạt, failure, debt, cleanup và
+quyết định kế tiếp. [Thứ tự, budget và cách ghi debt](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-execution) · [Quy tắc nghiệm thu](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-debt-reporting) · [Cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+Đợt này hoàn thành audit nguồn và kế hoạch. Hành động để
+review là gói NEXT-00, gồm phạm vi #69–#72 và thứ tự tích
+hợp cho cặp phát hành mới. Runtime, CI và phát hành theo
+gate riêng của guide.
+
+Kiểm tra tài liệu đạt liên kết và anchor mới, đủ 16/12/12
+phase/track, 19/19 follow-up và 12/12 RC Q121, 29/29 RI
+signoff, 32/32 COR/SDK và 23/23 ID authority OMA. Đã đối
+chiếu census 714 ID và ba hash guide với sổ nguồn. Một
+worker có ngân sách 90 giây, 512 MiB address space và
+32 MiB đĩa tăng thêm. Cleanup thu hồi thực 12.288 byte
+và hai inode. Receipt SHA-256
+`d5b687d162cb89cbef2f437efeeffd1613865fa01f58ab5c2d415a167c29f647`
+giữ hash guide, logs của cả các lượt kiểm lỗi và source
+trước khi ghi dòng biên nhận này. Đợt lập kế hoạch có
+zero runtime run, build và CI.
+
+<a id="next-00-scope-freeze"></a>
+#### NEXT-00 · Scope freeze đã duyệt
+
+Ngày 04-12-2026 UTC. Người dùng duyệt thực hiện NEXT-00.
+Goal của phase là khóa baseline, issue, profile, oracle
+và thứ tự tích hợp cho bản kế tiếp. Target lập kế hoạch
+là `1.3.0`. Phiên bản native và ABI successor chốt theo
+diff của capability và codec. Ghim source public 1.2.1,
+native 0.4.4, năm SHA-256 artifact, ba guide hash, source
+audit `453bfce` và các handoff Q121/RI/OMA.
+[Binding và phạm vi đã chốt](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-00-frozen-scope)
+
+| Quyết định | Owner và điều kiện đóng |
+| --- | --- |
+| #69 · explicit borrow | Q121 package/carry, OMA policy. Giữ cả pair hai spot và triangle ba chân với hai khoản vay, kiểm quota, fee, lãi, partial, residual và repay/restore theo từng currency. |
+| #70 · triangle native | Q121 SDK/package, OMA. Migration `TriangularArbSpec` sang `FamilyExecutionSpec`, giữ sequential net-output. Ba chân atomic mô phỏng prefunded cần capability per-currency do guard native hiện chỉ nhận một settlement. |
+| #71A/B · migration có scope | Q121 carry/risk, OMA. Chọn explicit receipt rehedge với actual fills và public V4 coherent portfolio, giữ semantics legacy đã khai. Ghim control common-shock, basis breach thật và Open trước râu nến. |
+| #72 · APF Diagnostics | RI/APF. Ghim read-only correlation/MI và covariance/contribution MPT. Giữ issue mở đến khi maintainer chấp nhận phạm vi và có installed proof. Optimizer cần scope riêng nếu đưa vào. |
+| OMA và RI | Q121/OMA ghép BAR1M delayed isolated qua phút rồi coherent cross hai market cùng settlement. RI đọc ledger/cutoff trên đúng facts. Physical hedge, broader funding, authority thực và 29 signoff RI giữ exit riêng. |
+
+Dev public `a28900a` và tag `4794f92` có cùng tree.
+Local tracking `a443138` cũ hơn dev đã đọc qua GitHub.
+NEXT-01 cần fetch rồi kiểm lại dev trước khi chuyển fix
+`4018dc5`. Lane CI đi độc lập. Q121 ghép package, risk,
+codec trước consumer. RI/APF chuẩn bị read-only song
+song. Sau đó rebind target SHA/tree, installed pair và
+chạy các cổng bị ảnh hưởng. [Oracles, dependency và budget](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-00-issue-exits)
+
+Phase này xác nhận source/scope và kế hoạch nghiệm thu.
+Runtime exits giữ `NOT_RUN`. #69–#72 còn mở. Gói tiếp
+trình duyệt là NEXT-01 để sửa CI và kiểm đúng roster,
+embedded Python và QMS consumer. [Phạm vi NEXT-01](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-ci)
+
+Exit `PASS_SCOPE_FREEZE`. Đã kiểm nguồn và anchor, năm
+clause, ba guide, dev/tag, năm hash PyPI và tính độc lập
+các oracle package, V4, BAR1M, APF. Kiểm tài liệu và
+whitespace đạt. Một worker kiểm local trong 2,69 giây,
+48.316 KiB peak RSS. Cleanup thu 8.192 byte và hai
+inode, giữ hash metadata, guide và log. Receipt
+SHA-256 `aa7f2d6d31cd17bd61f8d6738669e96bd59bc5892a6a1583c5b69effacff4fe6`.
+Đợt này có zero runtime runs, builds và CI.
+
+<a id="next-01-05-bundle"></a>
+#### NEXT-01–05 · Gói duyệt một lần cho ứng viên 1.3.0
+
+Ngày 04-12-2026 UTC. Trạng thái `APPROVED_IN_PROGRESS`.
+Goal `quantbt-next-01-05-qualification` theo §10 tại
+`e21e5a7`, baseline
+scope freeze `f56e310c2885b4630cc9cedfe6bc8e0ccff3ec48`.
+Một approval bao phủ NEXT-01 CI, NEXT-02 package #69/#70,
+NEXT-03 chronology/risk #71 và BAR1M đã ghim, NEXT-04
+RI/APF #72, NEXT-05 WFO và tài nguyên.
+[Phạm vi, owner và exit từng phase](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-01-05-goal-approval)
+
+Thực thi theo dependency đã khóa. Tự sửa và
+chạy lại gap kỹ thuật trong scope, giữ chứng cứ lỗi gốc,
+cleanup và commit từng phase. Tái dùng ba reviewer khi
+độc lập. Gói đã duyệt bao gồm push fast-forward duy nhất
+`origin/integration/quantbt-next-01-05`, draft PR vào
+`dev` và CI xác minh ứng viên GitHub-hosted trên pin
+đã ghi. Kênh RC chỉ kiểm thử và dry-run build.
+[Quyền tự chạy và ngân sách](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#101-quyền-tự-chạy-sau-khi-duyệt)
+
+Exit là đủ bằng chứng và trạng thái cho cả năm phase,
+exact SHA/tree/core/native, CI, cleanup, issue và
+debt/signoff còn mở theo claim. Gate NEXT-06 cho chứng
+nhận và release trình riêng trên đúng ứng viên.
+[Nội dung đã duyệt để bật Goal](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#103-nội-dung-đã-duyệt-để-bật-goal)
+
+Đã kiểm liên kết, anchor, đủ năm phase và ranh giới
+quyền CI/release. Cleanup thu hồi 4.096 byte và một
+inode. Receipt SHA-256
+`25cd5ca27f8d8034745dcba4909e585003bbf544dedddf4bb253512d9fb225b4`.
+
+<a id="next-01-ci-local"></a>
+##### NEXT-01 · Bind dev và xác minh workflow local
+
+Gói NEXT-01–05 đã được người dùng duyệt. Nhánh
+`integration/quantbt-next-01-05` liên kết dev
+`a28900af8befa26289064c0be8ee95cbfd47b34c` tại merge
+`b9f3b981ed4f964c0c078d69afe6df135bd3018e`. Tree sau
+ghép giữ đúng tree của `e21e5a7`. Fix Python nhúng
+`4018dc5` nằm trong ancestry ứng viên.
+
+Native Nightly dùng current roster, pin wheel/ELF
+workflow vừa build. TestPyPI dùng current và core
+archive roster qua 209 shard, regression chạy cùng
+native build và lock. Lượt validate-only ghim checkout,
+kiểm hai role installed và QMS, publish job được chặn
+ở job condition. Public consumer yêu cầu QMS trên
+release lines từ core 1.2.1 và hai cặp lịch sử đã ghim.
+[Gói duyệt](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-01-05-goal-approval)
+
+`PASS_LOCAL_WORKFLOW_CONTRACTS`. 31 ca test đạt, ba
+workflow qua `bash -n`, kiểm 704/268 ID archive,
+144 V3 trong Nightly và 560 V3 trong RC. Nightly có
+8 shard. Kiểm local một worker, 90 giây, 512 MiB
+address space, 32 MiB đĩa mới. Cleanup thu 344.064
+byte và 84 inode. Receipt
+`ec0cb85a1899f9091a3327ea33af00c1423229699ff843abb6530f8f3a781d4d`.
+Chờ run GitHub-hosted đúng pin để đóng NEXT-01.
+
+##### NEXT-05 · Kiểm bước đầu kết quả Mode 4 thật
+
+Case Mode 4 per-fold causal chạy 366 bar và hai đề xuất
+mỗi fold, hai fold. Giữ bốn dòng trial, 366 dòng tiền,
+ask/tell, equity, vị thế, phí và funding. Render từ
+result thật và đọc lại sau khi xóa bảng materialized
+trong bộ nhớ, với các điểm gọi strategy/search bị chặn.
+Lượt đầu cùng ba mode coarse đạt 4/4 trên source
+snapshot và wheel CPython 3.12 chẩn đoán, 14,76 giây,
+346.500 KiB peak RSS. Cleanup thu 106.496 byte và 12
+inode, giữ witness JSON và JUnit. Receipt
+`ea2793e93b8f75151538486b8e062e05da01199cb26f97bc3a5cb7cf70fe24b5`.
+Exit NEXT-05 vẫn cần đối chiếu hai role installed và
+resource/restore trên ứng viên cuối.
+
+##### NEXT-02 · Package native qua lượt chẩn đoán
+
+#69 chạy cả pair hai spot và triangle ba chân.
+Ledger sau trả nợ giữ Q987,57 và NAV A1.006,81 theo
+hai oracle độc lập. #70 có native policy opt-in
+`sim_account_atomic_multi_currency`. Engine giữ vốn
+cho cả ba chân trước fill đầu, rồi commit hoặc hoàn
+cả ledger và depth qua owner đang có. Đường migration
+và giới hạn được ghi ở [SDK arbitrage](../docs/endpoint.md).
+
+Lượt đầu phát hiện commit từ workspace giao dịch đổi
+owner của stream. Đã dùng quy tắc chuyển giao chung
+của STP để giữ owner đang sống và vẫn tiến generation.
+Lượt sau đạt **83/83** cho hai file mới, các route
+triangle/atomic/financial hiện có và ordinary quota.
+Đã kiểm real ELF v1.2.1 từ chối thiếu capability
+atomic trước khi mở session. Giữ phiếu lỗi đầu và
+JUnit lượt chạy lại. Wheel chẩn đoán CP312 SHA-256
+`765a1bce477b174ad2a6ca5f2ff501cc4651756b54375f81efd0b817dd469ee9`.
+Cleanup receipt
+`a90150b8564d88e47130552ee340ed2e6a4470332dc6fc15686a7d0d0642858f`.
+Exit installed direct/rebuilt tiếp tục trên candidate
+ghép cùng NEXT-03/04.
+
+##### NEXT-01 · Receipt Nightly và nhật ký RC
+
+Native Nightly [47376053760](https://github.com/BobbyAxerol/quantbt/actions/runs/47376053760)
+đạt trên `d2c19ae`, checkout và tree khớp artifact đã
+tải. Cả parity, score latency và RSS smoke đều đạt.
+Manifest SHA-256
+`fc9285b4d847eaab11e379d1d7458d3df620ec0ef946376e9fbe4c0f8d5c6683`.
+HTTPS grant thiếu workflow scope, push SSH fast-forward
+đã đạt. API lấy raw log trả 404 sau khi đã nhận đủ
+artifact và job metadata. Hai lane ghi thêm regression
+log vào artifact để chứng minh số shard trực tiếp.
+
+RC lượt đầu `47376060457` đã dừng sau khi thấy lỗi tạo
+trùng thư mục evidence QMS. `2e4d068` giao việc tạo thư
+mục cho verifier hiện có. Lượt thay thế
+[47376780645](https://github.com/BobbyAxerol/quantbt/actions/runs/47376780645)
+dùng validate-only và giữ scope upload artifact CI.
+
+##### NEXT-03 · Lifecycle và risk mô phỏng
+
+Hai đường migration #71 giữ receipt rehedge từ actual
+fill và public V4 coherent portfolio. Kiểm common shock,
+basis breach, healthy Open trước wick và quyền sở hữu
+fee/cash khi restore. BAR1M có hai capability opt-in
+cho delayed isolated qua seal và cross hai market cùng
+settlement với hedge vào từ seal trước.
+[Profile, clocks và giới hạn](../docs/upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md)
+
+Lượt chẩn đoán ghép 82 ca #71, delayed isolated và
+profile cũ đạt. Sau khi sửa hai guard chỉ nhận một
+instrument, coherent cross đạt **19/19** trên ELF CP312
+gồm hai feedback modes, actual depth, mark stale/missing,
+đảo cohort và detached process. Cleanup thu 32.899.072
+byte và 11 inode. Receipt SHA-256
+`447c61a15c6359934c855ff962f4dfb15f4a00d0abbcac3b3f3670e1c82caba6`.
+Source cuối có thêm sửa label codec cho native error.
+Exit chờ build và hai role installed đúng source cuối.
+
+##### NEXT-04 · APF Diagnostics và RI readback
+
+#72 dùng Diagnostics đọc-only trên exact cohort.
+Oracle cho correlation có dấu, MI theo nats và
+covariance PSD giữ đúng trọng số cùng contributions.
+So parity SDK/memory/archive/CLI với cutoff cố định.
+Đã nối cùng các phép kiểm #69/#70 và BAR1M receipt
+đến muộn vào consumer thật. Cash/FX và membership
+giữ signed facts trong profile có đủ authority, trả
+typed refusal hoặc giá trị thiếu cho scope ngoài claim.
+
+Scope chẩn đoán đạt đủ 25 ca RI/APF, gồm ba #72,
+ba producer-readback, 11 Quick native cash, sáu FX
+và hai stage/cutoff. Lượt chọn rộng có một test
+historical thiếu artifact khi chưa áp roster, giữ fail
+riêng. Cổng current với đúng roster đạt 34 và
+deselected đúng node archive. Giữ 268 ID archive và
+hai preimage của node lịch sử trong file APF-13.
+Source guard ghim đủ 42 file product delta từ B8
+đến `9d80f9c` và giữ baseline archive.
+Receipt cleanup source
+`abd0f3ee209c0f7814021421708e2e6a99cd775b671a589316512669d4f5ad0b`,
+guard
+`7cf6ba33ea9a8001fa06efcd1f161bdb218cb34c6ceb3c26e606b6bfb3bf898e`.
+Hai role installed và cổng CI sẽ ghép vào signoff
+kỹ thuật áp dụng. 29 signoff chính thức, RI-F và
+RI-10 production giữ trạng thái trong sổ tương ứng.
+[#72 và cổng RI](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-00-frozen-scope)
+
+##### NEXT-01–05 · Rà độc lập trước khi ghim ứng viên chung
+
+- NEXT-02 tái hiện ba fill trên ELF trước sửa khi fill
+  đầu đẩy volume qua bậc và ví đầu kỳ thiếu B1 cho
+  phí chân kế. Giới hạn profile prefunded chặn biểu
+  phí thay đổi theo volume đang có hiệu lực trước
+  khi giữ tiền. Đối chứng biểu phí tương lai tiếp tục
+  khớp đủ. Giữ hai lần thử gốc, gồm lần fixture còn
+  bị guard SELL theo dải giá từ chối. Cleanup
+  `0f03e67125c73b42fe7391822d817dc51d6c895ac221c04b8bd7ee45ffda5fa0`.
+- NEXT-03 giữ thứ tự vai trò tài khoản trong plan và
+  sắp xếp tập account IDs trong receipt khi công bố.
+  Fixture warm/detached dùng trader 9 và donor 1 trên
+  hai feedback modes. Native từ chối delayed checks
+  ở shared pool theo cùng cổng SDK. Ca Rust bao phủ
+  cặp liên kết và cặp độc lập đã đạt.
+- NEXT-05 witness giữ release flag, worker, số batch,
+  rows, scored bars, FFI calls, fallback và toàn bộ
+  trial records/ask-tell digests của 2×2 đề xuất.
+  Đã kiểm cold readback một lượt chẩn đoán và giữ
+  witness. Cleanup
+  `e5aef7e4bab61633e12d8fdcf351d2c19e056342fa8adaed17cfb8ccfd785b09`.
+- NEXT-01 giữ lịch sử đầy đủ trong RC checkout để
+  kiểm ancestor và blob của cổng current-source. Lượt
+  dispatch ở `9dc89e4` đã gửi yêu cầu hủy khi
+  preflight phát hiện rustfmt. Sửa định dạng và gộp
+  cửa sổ maintenance thành range nửa mở để đạt Clippy.
+  Cổng current-source cập nhật 44 file delta đã review
+  đến `15b8071`. Hai role installed và CI còn phải
+  trả kết quả trên candidate chung.
+
+[Gói năm NEXT đã duyệt](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-01-05-goal-approval)
+
+<a id="next-01-05-local-qualification"></a>
+##### NEXT-01–05 · Nghiệm thu local trên ứng viên hội tụ
+
+Ứng viên `6d295d499ed414e9689c8b316d092648d5f091f7`,
+tree `25fa52b21498c53ddbd0074d80b7109f9a03f9e2`, đã
+push fast-forward đến nhánh được duyệt. [PR nháp #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+tham chiếu #69–#72 và giữ các issue ở trạng thái mở.
+
+| Artifact CPython 3.12 local | SHA-256 |
+| --- | --- |
+| Core 1.2.1, direct wheel và sdist-built wheel | `319741edb1180a1ca4974ddbd2378016411c532b8533fce028da5b1631e5c5ec` |
+| Core 1.2.1, sdist | `a0d4a664e04efd53bf9a27d9d8498ce46dc0b7eb46c80008ce84930fa0b8b17e` |
+| Native 0.4.4, wheel Linux x86-64 | `df8254fc79cbfd289ff356131788a318c4dd09170540c88422e8dc4b24e40d4c` |
+| ELF nạp ở cả hai bản cài | `4724c8ca427b7c671df0fda6e5a116d36e010c0dbc51437c21a6b1a63bdd4ffd` |
+
+Hai môi trường cài độc lập ghim import origin, member
+digest, cùng descriptor native và cùng roster. Mỗi
+vai trò đạt đủ **455/455** ca. Hai lỗi collection
+ban đầu của direct được giữ riêng. Lượt lại chỉ thêm
+thư mục fixture package vào đường dẫn pytest. Kiểm
+origin tiếp tục áp dụng cho core và ELF.
+
+| Phase | Exit local và giới hạn |
+| --- | --- |
+| NEXT-01 | 24 ca trên workflow, archive và exact source ở lượt cuối, cùng hai cổng Rust formatting/Clippy. Kiểm lại 268 kết quả Core archive theo manifest, JUnit và custody gốc. [Biên nhận Core chạy hiện hành](https://github.com/BobbyAxerol/quantbt/actions/runs/47385643777) |
+| NEXT-02 | 85 ca package mỗi vai trò, gồm borrow/quota/repay #69, fixed-lot prefunded #70, fee/depth/precommit, carry và restore. Lỗi bậc phí được từ chối trước khi tạo hold. Native công khai tiền nhiệm từ chối capability mới. |
+| NEXT-03 | 219 ca mỗi vai trò. Bao phủ receipt rehedge, V4 coherent chronology, COR-12, terminal publication, delayed isolated, coherent cross hai market, partial/funding theo profile và warm/detached restore. Actual predecessor trả typed refusal cho cả hai capability BAR1M mới. |
+| NEXT-04 | 45 ca RI/APF mỗi vai trò và chạy lại năm refusal trong tiến trình chưa nạp native. Ghim 1.462 source members và kiểm #72 read-only, money/FX, membership, provider lifecycle, late receipts và archive/CLI. Đối chiếu 216 requirement và 64 dòng V1.2 theo matrix đã ghim. 29 signoff chính thức giữ `OPEN`. Bảy hàng kỹ thuật 01/11/12/19/27/28/29 chờ đính kết quả CI đúng tuple. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+| NEXT-05 | 106 ca WFO/tài nguyên mỗi vai trò. Hai witness Mode 4 giống từng byte, với hai fold, bốn đề xuất, năm native batch và năm lần qua FFI, 11 rows, 1.264 scored bars, zero fallback và cache đã release. R04 còn thiếu so sánh toàn study. R05 giữ `INCONCLUSIVE_BENCHMARK`. R06/R07 giữ kết luận theo workload đã chạy. |
+
+Cổng Rust engine có 1.067 ca đạt và 12 ca được cấu hình
+ignore. Wheel native public 0.4.4 tiền nhiệm được kiểm
+bằng đúng ELF `9411255010afb2b8327213e8b21851073d7f4a7daeaa8199306daf26603429cd`.
+Receipt archive local SHA-256
+`d4afec5064a778c7594fb1857814d03cc0056bc2519cc5b76d062b603f1d466c`.
+Mode 4 witness SHA-256
+`2f26529e7efb3b809694f2c1ce13d7ae33be878db70157d95c9d71d31eed52c9`.
+
+Local dùng một worker. Native build 91,36 giây và
+1.543.200 KiB peak RSS. Bản sdist-built chạy roster
+trong 161,76 giây và 359.152 KiB peak RSS, dưới
+budget 300 giây/1 GiB mỗi vai trò. Cleanup của ứng viên
+thu hồi 169.480.192 byte và 7.729 inode, kiểm 576 hash
+artifact/log/fixture và giữ Rust target đang dùng.
+Receipt SHA-256
+`5555d577e5be4ab9bab524f8f9ab31a526a3c0df38bbf8340822e4729aff6a63`.
+
+Lịch chạy trên đúng pin gồm [Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47385643777),
+[Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47385650824),
+[Nightly](https://github.com/BobbyAxerol/quantbt/actions/runs/47385656627)
+và [TestPyPI validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47385662898).
+Kết luận qualification chờ đủ CI và kiểm lại custody
+của artifact hosted. Commit tài liệu biên nhận nằm sau
+pin đã thử ở trên. NEXT-06 giữ gate chứng nhận,
+merge và phát hành.
+
+##### NEXT-01 · Sửa cổng QMS của PR hội tụ
+
+[QMS PR run 47386858997](https://github.com/BobbyAxerol/quantbt/actions/runs/47386858997)
+phát hiện tám lỗi assertion ở cổng release trên cả
+sáu job. JUnit CPython 3.12 và lượt local giữ lỗi gốc.
+CLI áp nhầm policy QMS successor lên cặp
+`1.2.1/0.4.3`. Các test workflow còn gọi khối shell
+đã được chuyển sang CLI dùng chung. Bản sửa giới hạn
+policy successor vào cặp core từ 1.2.1 và native từ
+0.4.4, giữ hai cặp lịch sử và quyền yêu cầu QMS tường
+minh. Các phép kiểm chạy đường CLI hiện hành, khóa
+cách workflow truyền đúng metadata cặp và thêm đối
+chứng RC. 317 ca preflight đạt. Source Python core,
+Rust và ABI giữ đúng blobs đã nghiệm thu. Candidate
+sau sửa qua lại hai role installed và CI xác minh.
+
+<a id="next-01-05-candidate-after-qms"></a>
+##### NEXT-01–05 · Ứng viên sau khi sửa QMS
+
+Pin mới `dc1315f9d1aeef48e334e8dbe5d4bc80ae23351a`,
+tree `4efa384013228f9e96df9af18577e89e97d1af5d`.
+[PR nháp #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+đã cập nhật fast-forward và vẫn vào `dev`.
+Cây merge dự kiến `bab262f` khớp tree ứng viên.
+
+Hai core role CPython 3.12 chạy lại đủ **455/455**
+ca mỗi vai trò. Cả hai có cùng witness Mode 4
+`2f26529e7efb3b809694f2c1ce13d7ae33be878db70157d95c9d71d31eed52c9`.
+Kiểm thêm năm ca RI trong mỗi tiến trình chưa nạp
+native, ba typed refusal với ELF tiền nhiệm, 1.067 ca
+Rust engine và 268 biên nhận Core archive. Rust có
+12 ca được cấu hình ignore theo roster. Thu hồi
+169.476.096 byte và 7.729 inode. Receipt cleanup
+`844aebffc15f63c8a6feb844f98a768892d21f11b9d31b450bf5faaa953cf3a9`.
+
+| Artifact local sau sửa | SHA-256 |
+| --- | --- |
+| Core wheel direct và sdist-built | `175a67e2daa915e311c9bfad7190edc05eae7eb86382017c0589617850d19b92` |
+| Core sdist | `5459473961ac207c33c4046aebd1c3b4f00828ebc7cf630580681dbc78e06c49` |
+| Native wheel CPython 3.12 | `7e969dc31da7137487dcca5f9457713fb354661050c3a13293890fa2b2f3dc31` |
+| ELF | `4724c8ca427b7c671df0fda6e5a116d36e010c0dbc51437c21a6b1a63bdd4ffd` |
+
+Lượt domain QMS bổ sung ở local dừng ở ngân sách
+120 giây. Sáu job [QMS PR 47390572411](https://github.com/BobbyAxerol/quantbt/actions/runs/47390572411)
+sau đó đều qua domain và các cổng installed. Cả
+15 job platform của PR đạt trên tree trên. [Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47390570667)
+đạt trên ba bản CPython. [Nightly](https://github.com/BobbyAxerol/quantbt/actions/runs/47390576617)
+đạt 1.034 ca trong tám shard và chuyển đúng 144
+node về roster lịch sử. Đã kiểm lại artifact, checkout,
+source parity và ELF. Manifest SHA-256
+`478dd592564d982b908d48d6218d7de71b3a4c5e9c4061f66021a56fb1def44a`.
+
+[Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47390564219)
+và [RC validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47390583278)
+đang chạy hồi quy. Sau khi đạt, đính biên nhận vào
+bảy hàng kỹ thuật RI và trình NEXT-06 trên đúng pin.
+[Dự thảo gói NEXT-06](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
+
+##### NEXT-03 · Đồng bộ phép kiểm allowlist của Core
+
+Core CPython 3.13 trên `dc1315f` chạy đủ 211 shard.
+Roster Core archive xác minh đủ 268 ID. Shard 188
+trả đúng một lỗi current ở phép kiểm allowlist source
+actions. Bảng kỳ vọng được cập nhật thêm
+`ModeledBarMaintenanceDetectionV1`, kiểu detection
+được khai báo qua profile delayed isolated. Phép kiểm
+giữ so tập chính xác và cả hai guard namespace.
+Reviewer Q121 đối chiếu log và route lowering.
+Hash core, Rust, ABI và roster archive khớp pin trước.
+Lượt local shard 188 đạt 194 ca và 34 subtest.
+[Lượt Core gốc](https://github.com/BobbyAxerol/quantbt/actions/runs/47390564219)
+
+<a id="next-01-05-candidate-after-allowlist"></a>
+##### NEXT-01–05 · Ứng viên sau khi sửa allowlist
+
+Pin `c79f77639fdf23c8d2dc9e0219f25e64b9724ad2`,
+tree `644660a09ec48e6de928f4acc19c581ead33832d`.
+[PR nháp #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+vào `dev` đã cập nhật theo SHA này. Hai role CPython
+3.12 chạy lại đạt **455/455** mỗi role và có cùng
+witness Mode 4 `2f26529e7efb3b809694f2c1ce13d7ae33be878db70157d95c9d71d31eed52c9`.
+Phép thử thêm kiểm năm refusal RI trên mỗi role,
+ba capability guard trên ELF tiền nhiệm, 1.067 ca
+Rust engine, và 268 biên nhận Core archive. Cổng Rust
+giữ 12 ca ignore theo roster. Archive receipt
+`11bb45715d4ae9897f6b7e95fd80d7ac13b052f958b77365da6b3ef3b69cd64c`.
+
+| Artifact local CPython 3.12 | SHA-256 |
+| --- | --- |
+| Core wheel direct và sdist-built | `ac7ae3dc0ede6340b2f8f3be955b6a37201028df878c29ed43d4308cc4927fce` |
+| Core sdist | `5c08da658294157f95dbaf224d8c8b35766314b46d9be7ce20cf14abea2f0265` |
+| Native wheel | `2a7c34b3d68b81cdb5ede6de47e768b590e0970d18ba3d86edfc0e7449d46505` |
+| ELF | `4724c8ca427b7c671df0fda6e5a116d36e010c0dbc51437c21a6b1a63bdd4ffd` |
+
+Cleanup thu hồi 169.476.096 byte và 7.729 inode.
+Đã kiểm lại 567 hash artifact, log và fixture.
+Receipt `347ff99c1b5b29be55172d271b0e04320c53556801cb573362c0d2171ce3db5b`.
+
+CI trên pin này gồm [Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47403592186),
+[Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47403597257),
+[Nightly](https://github.com/BobbyAxerol/quantbt/actions/runs/47403604608),
+[RC validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47403610516)
+và [QMS PR](https://github.com/BobbyAxerol/quantbt/actions/runs/47403599976).
+Exit còn chờ biên nhận hosted trên đúng tuple.
+
+##### NEXT-04 · Đính kết quả Core và Native cho Step 58
+
+Core đã đạt trên CPython 3.11, 3.12 và 3.13 với
+43.144, 43.157 và 43.156 ca tương ứng. Mỗi phiên có
+211 shard và đối chiếu đủ 268 ID Core archive. Native
+đạt cả ba job. Nightly đạt 1.034 ca qua tám shard.
+Đã kiểm exact checkout, wheel, sdist và ELF trong
+cả sáu artifact Core/Native. Manifest đối chiếu
+`8486ced20312b4c062b9537585e98520d23c929b94ea2d09f36ab90e81f08933`.
+
+QMS đạt 6/6 job và PR đạt 15/15 job Native Platform.
+Gói QMS CPython 3.12 có ba artifact và chín receipt
+installed đã đối chiếu. Đã đính phần kỹ thuật của
+bảy hàng RI 01/11/12/19/27/28/29. RC validate-only
+là cổng còn chạy. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-04--biên-nhận-kỹ-thuật-trên-c79f776)
+
+<a id="next-01-05-qualification-exit"></a>
+##### NEXT-01–05 · Exit qualification đã đạt
+
+Ngày 05-12-2026 UTC. Ứng viên
+`c79f77639fdf23c8d2dc9e0219f25e64b9724ad2`,
+tree `644660a09ec48e6de928f4acc19c581ead33832d`.
+Hai role installed đạt 455/455 mỗi role trên cùng ELF.
+Core, Native, Nightly và RC validate-only đều đạt trên
+exact pin. PR nháp #75 có 27/27 check xanh, gồm
+3 Core, 3 Native, 15 Native Platform và 6 QMS.
+Cây merge dự kiến `02e6437` khớp tree ứng viên.
+[Artifact local](#next-01-05-candidate-after-allowlist) ·
+[PR #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+
+RC đạt 43.157 ca qua 211 shard. Roster chuyển đúng
+560 node V3 và 268 node Core archive, có kiểm tra
+manifest của Core archive. Đã xác minh source pin,
+native identity và hai QMS receipt cài độc lập từ
+wheel/sdist với bốn consumer mỗi role. Build đạt.
+GitHub ghi job Publish là `skipped`. [RC validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47403610516)
+
+Ba job Core và lượt RC trên `dc1315f` giữ nguyên log
+211 shard và cùng một lỗi allowlist ở shard 188.
+Run trên `c79f776` giữ kết quả của ca đã sửa và
+toàn bộ roster. Core/Native/Nightly/RC artifacts và
+QMS CPython 3.12 đã được kiểm hash. Cleanup thư mục
+tải giữ 186 file đã băm và thu hồi một inode.
+
+Biên nhận hợp nhất SHA-256
+`96d820b5a5a0c2a65f4eec06461686f81f829693efb16d82d480e48f337ff0a1`.
+Manifest hosted SHA-256
+`1a9cb8aabc071d20c8e853420d38642c058f11916063ebec016961b1e476a81f`.
+Biên nhận cleanup hosted
+`ebb4c535af49583279e7c2544e3fc9557943068e408500e44409112bf063e68a`.
+Nguồn của các biên nhận là pin đã thử. Commit ghi
+nhật ký được tạo riêng sau pin.
+
+**Bàn giao.** #69, #70 và hai clause #71 đã có phép
+thử theo NEXT-00. #72 đạt route Diagnostics read-only
+và chờ maintainer chốt có đóng issue theo phạm vi
+này. R04/R05 và phase Q121 16.7–16.8 giữ nợ theo
+workload đã khai. Full BAR1M, pooled delay/funding
+rộng hơn, cross-venue/hedge và evidence venue/paper/live
+giữ theo scope và owner trong guide. RI ghi phần
+kỹ thuật cho bảy hàng CI, giữ 29 signoff phát hành
+`OPEN`, RI-10 `PLAN_ONLY` và zero RI-F looks.
+Gói NEXT-06 giữ quyết định chứng nhận, đổi version,
+merge, tag, publish và nghiệm thu từ index.
+[Gói trình duyệt NEXT-06](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
+
+<a id="next-06-candidate-preparation"></a>
+##### NEXT-06 · Chuẩn bị ứng viên và đối chiếu phạm vi
+
+**Goal.** Chứng nhận cặp core `1.3.0` / native `0.4.5`
+cho các claim §9.2–9.3 từ PR #75. Giữ fallback `1.2.1/0.4.4`
+và chạy kiểm chứng lại trên SHA/tree của ứng viên mới.
+[Guide và gate release](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
+
+Bằng chứng NEXT-01–05 giữ nguyên trên `c79f776`.
+Reviewer độc lập đã đối chiếu danh sách JUnit hai role và
+nhận 85 ca package, 219 ca risk, 45 ca RI mỗi role, cùng
+digest của installed và hosted manifests. Bảng ghi phạm
+vi đề xuất cho release owner theo hợp đồng đã kiểm.
+
+| Issue | Phạm vi có bằng chứng | Owner và exit |
+| --- | --- | --- |
+| [#69](https://github.com/BobbyAxerol/quantbt/issues/69) | FamilyExecutionSpec mô phỏng spot sequential pair và triangle với draw, carry, repay theo từng currency, qua public native route. | Q121 package/carry, OMA policy. Đọc lại fee, quota, partial và restore trên cặp mới. |
+| [#70](https://github.com/BobbyAxerol/quantbt/issues/70) | Sequential net-output và atomic fixed-lot ba chân prefunded. Migration từ legacy `TriangularArbSpec` dùng explicit native capability. | Q121 SDK/package, OMA. Kiểm rollback precommit, actual postings và depth. |
+| [#71](https://github.com/BobbyAxerol/quantbt/issues/71) | Receipt rehedge theo actual fill, coherent V4 OHLC/OLHC cùng các profile BAR1M opt-in đã định danh. | Q121 risk, OMA clock. Kiểm Open trước wick, maintenance/restore và cash. Original giữ gate riêng. |
+| [#72](https://github.com/BobbyAxerol/quantbt/issues/72) | Diagnostics read-only với correlation, MI, covariance và đóng góp rủi ro MPT. | RI/APF, maintainer. Đọc lại archive/CLI và chốt disposition theo nhánh Diagnostics của issue. Optimizer giữ scope riêng. |
+
+PR dùng issue references. Đóng từng issue sau khi kiểm public
+pair và có disposition của owner. Q121 16.7–16.8,
+R04/R05, full BAR1M, pooled delay/funding rộng, physical
+hedge, venue/paper/live cùng hồ sơ Original và signed
+production facts vẫn ở sổ nợ tương ứng. 29 signoff RI
+giữ `OPEN`, RI-10 giữ `PLAN_ONLY` và RI-F có zero looks.
+[Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+**Source freeze.** Commit packaging `08d2aa943cfbeef4061eb7d3acd60a8d5482f600`,
+tree `36b64b953ccc6b22faa5c9fa8810334e45195279`.
+Cả hai version mới trả 404 trên API PyPI tại preflight,
+cặp rollback trả 200. Native API 0.4 và core ABI 0.5
+giữ nguyên. Lock lấy native từ `rust/native_event`,
+core wheel vẫn có pin index Linux `quantbt-native==0.4.5`.
+Đã kiểm ba handoff và cây hội tụ `b9909e2`; release owner
+ghi metadata trên worktree tích hợp. Source guard nối
+`15b8071` với đúng 13 file nguồn trong delta packaging,
+metadata SDK, generated contracts và test Rust. Giữ
+manifest lịch sử, checkpoint labels và financial owners.
+
+**Kết quả preflight.** 96 ca metadata/contract và 33 ca
+source pin đều đạt. Offline uv lock kiểm 102 package.
+Hai generator, check version tag, link docs và Rust fmt
+đều đạt. Lượt chọn node Q121-14 cũ dừng exit 4 trước khi
+chạy. Log lỗi và JUnit của hai lượt hợp lệ được giữ.
+
+**Budget và cleanup.** Source gates dùng một worker,
+120 giây, 1 GiB RSS và 32 MiB tăng thêm mỗi lượt, với
+5 GiB và 10.000 inode dự phòng. Cleanup lấy lại
+573.091.840 byte và 350 inode từ 353 file biên dịch
+của convergence attempt-043 đã kết thúc. Đã kiểm lại
+955 hash và giữ native target, môi trường và cache
+offline hiện dùng. Lần kiểm lsof đầu dừng do cảnh báo
+hai mount ngoài repo, lần sau đã đối chiếu file mở và
+process maps. Sau source guard dọn thêm 1.007.616 byte
+và 114 inode từ hai scratch pytest. Biên nhận ở lane
+`.maturin/next-release/next-06-preflight`.
+
+| Biên nhận | SHA-256 |
+| --- | --- |
+| JUnit source/metadata | `f2dc5e7210faa2465ab055bdedd197af5f767994cefa0ab393b4b47b83a55afb` |
+| JUnit source guard | `29cb60b6978caf85256968c7c0a009d13065f1e8d3ef90977f50eb656ff3ab4c` |
+| Cleanup compilation scratch | `82dfeb4dccbc29d27e049b8f625c1756a8937614299325b4bf11c06449b0ceb0` |
+| Cleanup source-guard scratch | `710a65867046b27dcd7f3f2481ccfd8ebd4a8fd3d99e64a63584695b50b23efc` |
+
+**Exit NEXT-06 đang mở.** Chạy các cổng xác minh trên
+release pin cùng stage wheel/sdist, ELF và rollback.
+CI hosted theo matrix hiện hành với giới hạn job và
+retention của repo. TestPyPI dùng `validate_only=true`.
+Ghi SHA/tree, run/job, danh mục artifact và cleanup khi
+nhận kết quả. Protected merge, tag và publish giữ quyết
+định phát hành riêng. [Cổng phát hành](../docs/testpypi_release_checklist.md#production-sequence)

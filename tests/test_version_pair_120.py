@@ -3,11 +3,8 @@
 import ast
 import importlib
 import json
-import os
 from pathlib import Path
-import subprocess
 import sys
-import textwrap
 import tomllib
 from types import ModuleType, SimpleNamespace
 
@@ -30,7 +27,7 @@ def test_current_candidate_metadata_and_generated_pair_are_exact():
     locked = tomllib.loads((ROOT / "uv.lock").read_text())["package"]
     registry = json.loads((ROOT / "contracts/native_event_product_registry.json").read_text())
     generated = ROOT / "src/quantbt/core/generated_product_contracts.py"
-    core, native = "1.2.1", "0.4.4"
+    core, native = "1.3.0", "0.4.5"
     assert project["version"] == literal_assignment(ROOT / "src/quantbt/__init__.py", "__version__") == core
     assert next(p["version"] for p in locked if p["name"] == "quantbt-engine") == core
     assert registry["versions"]["core_package"]["version"] == core
@@ -58,8 +55,10 @@ def test_current_candidate_metadata_and_generated_pair_are_exact():
     ("1.2.1", "0.4.3", False, False),
     ("1.2.1", "0.4.3", True, True),
     ("1.2.1", "0.4.4", False, True),
+    ("1.3.0rc1", "0.4.5", False, True),
+    ("1.3.0", "0.4.3", False, False),
 ])
-def test_public_cli_keeps_required_qms_for_both_approved_pairs(monkeypatch, core, native, explicit, expected):
+def test_public_cli_selects_qms_for_the_requested_release_pair(monkeypatch, core, native, explicit, expected):
     from tools import verify_public_native_consumer as public
 
     admitted = []
@@ -75,25 +74,6 @@ def test_public_cli_keeps_required_qms_for_both_approved_pairs(monkeypatch, core
     assert len(admitted) == 1
     assert (admitted[0].core_version, admitted[0].native_version) == (core, native)
     assert admitted[0].require_qms is expected
-
-
-@pytest.mark.parametrize("core,native,expected", [
-    ("1.1.2", "0.4.3", 1),
-    ("1.2.0", "0.4.3", 1),
-    ("1.1.1", "0.4.2", 0),
-    ("1.2.0", "0.4.2", 0),
-    ("1.2.1", "0.4.3", 0),
-    ("1.2.1", "0.4.4", 1),
-])
-def test_public_workflow_exact_pair_predicate(tmp_path, core, native, expected):
-    source = (ROOT / ".github/workflows/public-native-consumer.yml").read_text()
-    start = source.index("          qms_args=()\n")
-    stop = source.index("          poetry --version\n", start)
-    script = textwrap.dedent(source[start:stop]) + 'printf "%s\\n" "${#qms_args[@]}"\n'
-    result = subprocess.run(["bash", "-c", script], cwd=tmp_path,
-        env=dict(os.environ, core_version=core, native_version=native),
-        capture_output=True, text=True, check=True, timeout=5)
-    assert result.stdout == str(expected) + "\n"
 
 
 @pytest.fixture

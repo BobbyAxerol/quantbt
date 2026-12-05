@@ -283,11 +283,23 @@ def test_quick_archive_preserves_cash_capped_member_and_publication_cutoff(monke
     with pytest.raises(ValueError, match="source changed"):
         service.preflight_quick(plan=plan, **arguments)
 
-    witness = bind_regime_evidence_source(changed.identity, role=role, start_ns=0, end_ns=24, ready_ns=25)
-    changed_access = replace(access, manifests=(*access.manifests, witness.manifest_id))
-    changed_catalog = EvidenceCatalog(
-        (Source("native-cash", str(path), changed.identity, path.stat().st_size, witness),), changed_access)
-    invalid = service.preflight_quick(plan=plan, **(arguments | dict(
-        access=changed_access, population_catalog=changed_catalog,
-        population_ref=changed_catalog.ref("native-cash")))).data
-    assert invalid["populations"]["outputs"]["REPORT_CLOSED_ACTION"]["status"] == "invalid_evidence"
+    missing = sealed.data
+    missing["groups"]["closed_action"]["original_native_cash"]["members"].pop()
+    extra = sealed.data
+    members = extra["groups"]["closed_action"]["original_native_cash"]["members"]
+    members.append(dict(members[-1], package_id=93, action_id="93",
+                        completion=dict(members[-1]["completion"], action_id="93")))
+
+    for invalid_inventory in (changed, Record.of(missing), Record.of(extra)):
+        path.write_text(invalid_inventory.payload)
+        witness = bind_regime_evidence_source(
+            invalid_inventory.identity, role=role, start_ns=0, end_ns=24, ready_ns=25)
+        changed_access = replace(access, manifests=(*access.manifests, witness.manifest_id))
+        changed_catalog = EvidenceCatalog(
+            (Source("native-cash", str(path), invalid_inventory.identity, path.stat().st_size, witness),),
+            changed_access)
+        invalid = service.preflight_quick(plan=plan, **(arguments | dict(
+            access=changed_access, population_catalog=changed_catalog,
+            population_ref=changed_catalog.ref("native-cash")))).data
+        assert invalid["populations"]["outputs"]["REPORT_CLOSED_ACTION"]["status"] == "invalid_evidence"
+    assert service.work["financial_replays"] == service.work["normalizations"] == 0

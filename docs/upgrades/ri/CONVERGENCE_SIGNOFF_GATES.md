@@ -173,3 +173,34 @@ capability trước session và ca đối chứng giữ hai fill.
 Cả 29 signoff phát hành vẫn `OPEN`. Các phần owner của bảy hàng
 giữ theo bảng Step 58. RI-10 production là `PLAN_ONLY`. RI-F giữ
 0 lượt xem và 0 outcome được đọc. [Sổ Step 58](ri-full-closure-p12-review-register-145-native-lifecycle.json)
+
+### NEXT-04 · Biên nhận kỹ thuật trên c79f776
+
+Core và Native đạt đủ sáu job trên
+`c79f77639fdf23c8d2dc9e0219f25e64b9724ad2`, tree
+`644660a09ec48e6de928f4acc19c581ead33832d`. Mỗi job Core
+xác minh 268 ID archive. Cả hai role CPython 3.12 chạy
+45 ca RI/APF và lặp lại năm refusal trong tiến trình
+chưa nạp native. [Unified plan](../../../upgrade/implement.md#next-01-05-candidate-after-allowlist)
+
+| Hàng Step 58 | Bằng chứng kỹ thuật đã ghép |
+| --- | --- |
+| 01 | Exact current source, API/registry và parity package ở Core/Native. Roster V11-01 đại diện có cutoff, late receipt và năm refusal trong tiến trình chưa nạp native. |
+| 11 | Wheel và ELF Native trên ba bản CPython, cùng restore warm/detached và ba typed refusal trên ELF công khai tiền nhiệm. |
+| 12 | Ba job Core và ba job Native cùng SHA/tree, current roster và 268 biên nhận archive với hash custody. |
+| 19 | Actual native package #69/#70 và delayed BAR receipt vào APF. Quick kiểm cash, FX, membership và cutoff trên fixture của cùng account. |
+| 27 | Tám phép kiểm provider vintage, budgets, chunk/resume và cold checkpoint. Profile production tiếp tục theo provider tuple và owner của Step 58. |
+| 28 | APF #72 và các ca Quick/Research/Forward qua SDK, archive và CLI. Các gói trên PR đạt trên cả sáu job QMS. |
+| 29 | Bảng 216 requirement và 64 disposition V1.2, cùng biên nhận source, rollback và candidate artifacts của phạm vi đã chạy. RC validate-only đạt cùng pin, gồm hai receipt QMS cài từ wheel và sdist. |
+
+Manifest Core/Native/Nightly SHA-256
+`8486ced20312b4c062b9537585e98520d23c929b94ea2d09f36ab90e81f08933`.
+Bảy hàng trên ghi phần kỹ thuật theo fixture và profile
+đã khai. Cả 29 signoff phát hành giữ `OPEN`. Các claim
+Original, signed cash/FX, membership và archive thực
+giữ điều kiện theo từng owner. RI-10 production là
+`PLAN_ONLY` và RI-F giữ zero looks. [Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47403592186) · [Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47403597257) · [QMS PR](https://github.com/BobbyAxerol/quantbt/actions/runs/47403599976)
+
+Biên nhận hợp nhất sau khi RC đạt có SHA-256
+`96d820b5a5a0c2a65f4eec06461686f81f829693efb16d82d480e48f337ff0a1`.
+[Exit NEXT-01–05](../../../upgrade/implement.md#next-01-05-qualification-exit)

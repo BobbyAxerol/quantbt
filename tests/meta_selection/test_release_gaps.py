@@ -144,7 +144,7 @@ def test_declared_release_pair_and_default_features_are_exact():
     import tomllib
     from tools.qms08_package import ROOT, declared_pair
 
-    expected = ("1.2.1", "0.4.4")
+    expected = ("1.3.0", "0.4.5")
     assert declared_pair() == expected
     cargo = tomllib.loads((ROOT / "rust/native_event/Cargo.toml").read_text())
     assert cargo["features"]["default"] == ["qms-numeric-candidate", "qms-prepared-witness-candidate"]
@@ -197,7 +197,8 @@ def test_remote_and_public_gates_require_actual_qms_proofs():
     assert "tools.qms08_package --release-pair" in candidate
     assert "--features" not in candidate
     public = (ROOT / ".github/workflows/public-native-consumer.yml").read_text()
-    assert "--require-qms" in public and "1.1.2" in public and "1.2.0" in public and "0.4.3" in public
+    assert "consumer-verifier/tools/verify_public_native_consumer.py" in public
+    assert '--core-version "$core_version"' in public and '--native-version "$native_version"' in public
     spec = ConsumerProofSpec("pypi", "1.2.0", "0.4.3", "poetry", Path("/python"), 30, require_qms=True)
     commands = poetry_install_commands(spec)
     assert commands[1][2] == "quantbt-engine"

@@ -124,6 +124,22 @@ pub struct SelectedOrderFeesV1<'a> {
 }
 
 impl EffectiveFeeRulesV1 {
+    fn eligible_schedule(&self, frontier: RuleFrontierV1) -> Option<&EffectiveFeeScheduleV1> {
+        self.schedules
+            .iter()
+            .rev()
+            .find(|schedule| schedule.stamp.eligible(frontier))
+    }
+
+    pub(crate) fn fees_vary_by_volume(&self, frontier: RuleFrontierV1) -> bool {
+        self.eligible_schedule(frontier).is_some_and(|schedule| {
+            schedule.tiers.windows(2).any(|tiers| {
+                tiers[0].maker_override != tiers[1].maker_override
+                    || tiers[0].taker_override != tiers[1].taker_override
+            })
+        })
+    }
+
     pub(crate) fn inherits_binding_only(&self) -> bool {
         self.schedules
             .iter()
@@ -218,10 +234,7 @@ impl EffectiveFeeRulesV1 {
             return invalid("fee volume scope/native quote unit mismatch");
         }
         let schedule = self
-            .schedules
-            .iter()
-            .rev()
-            .find(|s| s.stamp.eligible(frontier))
+            .eligible_schedule(frontier)
             .ok_or(FinancialErrorV1::InvalidInput(
                 "no currently available effective fee schedule",
             ))?;

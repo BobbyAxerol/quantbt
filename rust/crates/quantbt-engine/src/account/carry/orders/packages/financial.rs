@@ -237,7 +237,7 @@ impl CarrySessionV1 {
                 },
             )],
         )?;
-        *self = stage;
+        self.install_order_transaction(stage);
         Ok(())
     }
 

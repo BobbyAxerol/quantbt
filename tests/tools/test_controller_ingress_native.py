@@ -31,7 +31,7 @@ def test_source_action_allowlist_does_not_admit_internal_order_actions():
     body = source.split("fn external_order_source(", 1)[1].split("fn permitted_source_action(", 1)[0]
     assert set(re.findall(r"OrderActionV1::(\w+)", body)) == {
         "ConfigureBarController", "ConfigureBarControllerV2", "BarControllerOpen",
-        "BarControllerRange", "MaintenanceCheck",
+        "BarControllerRange", "MaintenanceCheck", "ModeledBarMaintenanceDetectionV1",
     }
     assert "!matches!(action, CarryActionV1::Order(_)) || external_order_source(action)" in source
     assert "event.source_id == 0 || !permitted_source_action(&event.action)" in source

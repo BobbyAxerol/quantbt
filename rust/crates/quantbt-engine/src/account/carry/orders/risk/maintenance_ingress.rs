@@ -19,7 +19,8 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
 ) -> FinancialResult<()> {
     let mut checks = BTreeMap::new();
     for event in &bundle.events {
-        if let CarryActionV1::Order(OrderActionV1::MaintenanceCheck(check)) = &event.action
+        if let CarryActionV1::Order(action) = &event.action
+            && let Some(check) = action.maintenance_authority()
             && let Some((prior, _)) = checks.insert(event.event_id, (event, check))
             && prior != event
         {
@@ -32,25 +33,42 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
     if request.admission != FinancialAdmissionV1::ModelProposal {
         return invalid("maintenance IOC requires modeled admission");
     }
-    let modeled_bounds = bundle.events.iter().find_map(|row| match &row.action {
+    let fidelity = bundle.events.iter().find_map(|row| match &row.action {
         CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
             if spec.fidelity.has_modeled_maintenance() =>
         {
-            spec.fidelity.modeled_suffix_bounds()
+            Some(spec.fidelity)
         }
         _ => None,
     });
+    let modeled_bounds = fidelity.and_then(|profile| profile.modeled_suffix_bounds());
+    let joint = fidelity.and_then(|profile| profile.modeled_cross_markets());
     if modeled_bounds.is_some() && checks.len() > 8 {
         return invalid("modeled BAR maintenance exceeds the mandate bound");
     }
     let shared_pool = modeled_bounds.is_some() && request.plan.accounts.len() == 2;
-    if shared_pool && checks.len() != 1 {
+    if shared_pool && joint.is_none() && checks.len() != 1 {
         return invalid("modeled BAR shared gross pool requires one maintenance mandate");
     }
+    if (shared_pool || modeled_bounds.is_none())
+        && checks.values().any(|(row, _)| {
+            matches!(
+                row.action,
+                CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. })
+            )
+        })
+    {
+        return invalid("cross-minute BAR maintenance requires isolated modeled gross risk");
+    }
     let delayed = modeled_bounds
-        .map(|(open, _)| validate_delayed_checks(&checks, bundle, open))
+        .map(|(open, end)| {
+            validate_delayed_checks(&checks, bundle, open, end, request.valuation.as_of)
+        })
         .transpose()?
         .unwrap_or_default();
+    if shared_pool && !delayed.is_empty() {
+        return invalid("BAR1M_RISK_DELAY: delayed maintenance requires isolated gross risk");
+    }
     let mut config = None;
     let mut source_v2 = false;
     let mut order_ids = BTreeSet::new();
@@ -187,6 +205,14 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             return invalid("maintenance IOC must have distinct IDs and risk-group frontiers");
         }
         if let Some((open, end)) = modeled_bounds {
+            if let Some((primary, _)) = joint
+                && (primary != check.symbol
+                    || i128::from(event.available_at) - i128::from(open) < i128::from(MINUTE))
+            {
+                return invalid(
+                    "modeled BAR cross-market maintenance requires a prior seal and the primary symbol",
+                );
+            }
             let owner_method_matches = if shared_pool {
                 check.account == request.plan.accounts[0]
                     && matches!(owner.method, RiskMethodV1::CrossGross(_))
@@ -215,10 +241,10 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 event,
                 check,
                 bundle,
-                open,
-                end,
+                open..end,
                 request,
                 delayed.get(&event.event_id).copied(),
+                joint.is_some(),
             )? && !modeled_quotes.insert(quote)
             {
                 return invalid("modeled BAR maintenance quote already binds another mandate");
@@ -268,37 +294,81 @@ fn validate_delayed_checks<'a>(
     checks: &BTreeMap<u64, (&'a CarryEventV1, &'a OrderMaintenanceCheckV1)>,
     bundle: &CarryBundleV1,
     open: i64,
+    end: i64,
+    as_of: i64,
 ) -> FinancialResult<BTreeMap<u64, &'a CarryEventV1>> {
     let mut delayed = BTreeMap::new();
     let mut detections = BTreeSet::new();
     let minute = |at: i64| (i128::from(at) - i128::from(open)).div_euclid(i128::from(MINUTE));
+    let mut explicit_arrival = None;
+    let quote_cause = |detection: &CarryEventV1| {
+        bundle.events.iter().any(|row| {
+            detection.causes.contains(&row.event_id)
+                && matches!(
+                    row.action,
+                    CarryActionV1::Order(OrderActionV1::Opportunity(_))
+                )
+        })
+    };
     for (arrival, arrival_check) in checks.values() {
+        if let CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 {
+            arrival_event_id,
+            arrival_at,
+            ..
+        }) = arrival.action
+            && (explicit_arrival
+                .replace((arrival_event_id, arrival_at))
+                .is_some()
+                || checks.len() > 2
+                || !(1..(1 << 56)).contains(&arrival_event_id)
+                || arrival_event_id == arrival.event_id
+                || arrival_at >= end
+                || minute(arrival_at) != minute(arrival.available_at) + 1
+                || (i128::from(arrival_at) - i128::from(open)) % i128::from(MINUTE) == 0
+                || quote_cause(arrival))
+        {
+            return invalid(
+                "cross-minute BAR maintenance requires one quote-free detection and an interior next-minute arrival",
+            );
+        }
         let mut linked = arrival.causes.iter().filter_map(|id| checks.get(id));
         let Some((detection, detection_check)) = linked.next() else {
             continue;
         };
+        let correct_link = match detection.action {
+            CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 {
+                arrival_event_id,
+                arrival_at,
+                ..
+            }) => (arrival_event_id, arrival_at) == (arrival.event_id, arrival.available_at),
+            _ => minute(detection.available_at) == minute(arrival.available_at),
+        };
         if linked.next().is_some()
+            || !matches!(
+                arrival.action,
+                CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
+            )
             || !detections.insert(detection.event_id)
             || detection.available_at >= arrival.available_at
-            || minute(detection.available_at) != minute(arrival.available_at)
+            || !correct_link
             || (detection_check.account, detection_check.symbol)
                 != (arrival_check.account, arrival_check.symbol)
-            || bundle.events.iter().any(|row| {
-                detection.causes.contains(&row.event_id)
-                    && matches!(
-                        row.action,
-                        CarryActionV1::Order(OrderActionV1::Opportunity(_))
-                    )
-            })
+            || quote_cause(detection)
         {
             return invalid(
-                "delayed BAR maintenance requires one earlier quote-free same-minute detection",
+                "delayed BAR maintenance requires the earlier quote-free detection for this arrival position and clock",
             );
         }
         delayed.insert(arrival.event_id, *detection);
     }
     if detections.iter().any(|id| delayed.contains_key(id)) {
         return invalid("delayed BAR maintenance checks cannot chain");
+    }
+    if let Some((event_id, at)) = explicit_arrival
+        && (at <= as_of || checks.len() == 2)
+        && !delayed.contains_key(&event_id)
+    {
+        return invalid("cross-minute BAR maintenance requires its declared arrival");
     }
     Ok(delayed)
 }
@@ -307,15 +377,16 @@ fn validate_modeled_authority(
     event: &CarryEventV1,
     check: &OrderMaintenanceCheckV1,
     bundle: &CarryBundleV1,
-    open: i64,
-    end: i64,
+    execution_window: std::ops::Range<i64>,
     request: &FinancialReplayRequestV1,
     detection: Option<&CarryEventV1>,
+    joint: bool,
 ) -> FinancialResult<Option<u64>> {
     let at = event.available_at;
-    if !(open..end).contains(&at) {
+    if !execution_window.contains(&at) {
         return invalid("modeled BAR mandate is outside the execution interval");
     }
+    let open = execution_window.start;
     let elapsed = i128::from(at) - i128::from(open);
     let minute_open = at - (elapsed % i128::from(MINUTE)) as i64;
     if at == minute_open {
@@ -332,7 +403,7 @@ fn validate_modeled_authority(
             "modeled BAR maintenance requires a native position",
         ))?
         .settlement;
-    let mut marks = 0;
+    let mut marks = BTreeSet::new();
     let mut fx = 0;
     let mut liquidity_id = None;
     let due_funding = |row: &CarryEventV1| {
@@ -357,13 +428,19 @@ fn validate_modeled_authority(
                 instrument,
                 maximum_age_ns,
                 ..
-            } if instrument.0 == 0
-                && source.economic_at >= minute_open
+            } if (instrument.0 == 0 && source.economic_at >= minute_open
+                || joint && instrument.0 == 1 && source.economic_at >= open)
                 && source.available_at <= at
-                && i128::from(close) - i128::from(source.economic_at)
+                && i128::from(if joint && instrument.0 == 1 {
+                    at
+                } else {
+                    close
+                }) - i128::from(source.economic_at)
                     <= i128::from(*maximum_age_ns) =>
             {
-                marks += 1
+                if !marks.insert(*instrument) {
+                    return invalid("modeled BAR maintenance requires one current mark per market");
+                }
             }
             CarryActionV1::FxObservation {
                 asset,
@@ -397,16 +474,134 @@ fn validate_modeled_authority(
                 | OrderActionV1::ConfigureRiskObservationsV2(_)
                 | OrderActionV1::ConfigureLiquidity(_),
             ) => {}
-            CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
-                if detection.is_some_and(|row| row.event_id == source.event_id) => {}
+            CarryActionV1::Order(
+                OrderActionV1::MaintenanceCheck(_)
+                | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. },
+            ) if detection.is_some_and(|row| row.event_id == source.event_id) => {}
             CarryActionV1::FundingPayment { .. } if due_funding(source) => {}
             _ => return invalid("invalid modeled BAR maintenance cause"),
         }
     }
-    if marks != 1 || fx != 1 {
+    if marks.len() != (if joint { 2 } else { 1 }) || fx != 1 {
         return invalid(
             "modeled BAR maintenance requires distinct qualified mark, FX and optional quote causes",
         );
     }
+    if joint {
+        for instrument in marks {
+            let latest = bundle.events.iter().filter(|source| {
+                source.available_at <= at && matches!(source.action,
+                    CarryActionV1::MarkObservation { instrument: target, .. } if target == instrument)
+            }).max_by_key(|source| (source.available_at, source.event_id));
+            if latest.is_none_or(|source| !event.causes.contains(&source.event_id)) {
+                return invalid(
+                    "modeled BAR cross-market maintenance requires the latest available marks",
+                );
+            }
+        }
+    }
     Ok(liquidity_id)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{
+        super::test_support::{A, fixture},
+        *,
+    };
+    use crate::{
+        account::{carry::CARRY_SCHEMA_V1, native_currency::FinancialRetentionV1},
+        orders::liquidity_v1::{LiquidityFidelityV1, LiquiditySpecV1},
+    };
+    use quantbt_domain::ids::AccountId;
+    use std::sync::Arc;
+
+    #[test]
+    fn coherent_pool_refuses_same_minute_delayed_maintenance_links() {
+        let (session, _) = fixture(100, 0);
+        let mut plan = session.account.plan.clone();
+        let shared = Arc::make_mut(&mut plan);
+        shared.accounts.push(AccountId(1));
+        shared.instruments.push(shared.instruments[0].clone());
+        let mut opening = session.account.state().clone();
+        opening.positions.clear();
+        let mut valuation = session.frame.clone();
+        valuation.as_of = 2 * MINUTE;
+        let request = FinancialReplayRequestV1 {
+            version: 1,
+            plan,
+            opening,
+            operations: vec![],
+            admission: FinancialAdmissionV1::ModelProposal,
+            retention: FinancialRetentionV1::Audit,
+            valuation,
+        };
+        let event = |event_id, at, causes, action| CarryEventV1 {
+            event_id,
+            source_id: event_id,
+            source_sequence: 0,
+            economic_at: at,
+            available_at: at,
+            received_at: at,
+            microstep: 0,
+            revision: 0,
+            causes,
+            fees: vec![],
+            action: CarryActionV1::Order(action),
+        };
+        let check = |id, at, causes| {
+            event(
+                id,
+                at,
+                causes,
+                OrderActionV1::MaintenanceCheck(OrderMaintenanceCheckV1 {
+                    account: A,
+                    symbol: 0,
+                    order_id: id,
+                    task_id: id,
+                    command_id: id,
+                    maximum_lots: 1,
+                    limit_ticks: 100,
+                }),
+            )
+        };
+        let mut bundle = CarryBundleV1 {
+            version: CARRY_SCHEMA_V1,
+            events: vec![
+                event(
+                    1,
+                    0,
+                    vec![],
+                    OrderActionV1::ConfigureLiquidity(LiquiditySpecV1 {
+                        revision: 1,
+                        model_id: 1,
+                        fidelity: LiquidityFidelityV1::ModeledBarPathCrossMarketV1 {
+                            execution_open_at: 0,
+                            execution_end_at: 2 * MINUTE,
+                            primary_symbol: 0,
+                            hedge_symbol: 1,
+                        },
+                        maximum_levels: 1,
+                        maximum_age_ns: MINUTE,
+                        participation_ppm: Some(1_000_000),
+                    }),
+                ),
+                check(2, MINUTE + 20, vec![]),
+                check(3, MINUTE + 30, vec![2]),
+            ],
+            maximum_events: 16,
+            max_events_per_timestamp: 16,
+            max_microstep: 16,
+        };
+        assert_eq!(
+            validate_maintenance_ingress(&request, &bundle),
+            invalid("BAR1M_RISK_DELAY: delayed maintenance requires isolated gross risk")
+        );
+        // Two independent checks can reach the next ingress gate.
+        bundle.events[2].causes.clear();
+        assert_eq!(
+            validate_maintenance_ingress(&request, &bundle),
+            invalid("maintenance IOC requires a declared order risk owner")
+        );
+    }
 }

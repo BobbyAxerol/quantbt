@@ -1,5 +1,7 @@
 //! Native matching for a completed modeled minute using the existing spot ledger.
 
+use std::collections::BTreeMap;
+
 use super::{
     bar_path::{BarPath, BarPathBoundary, BarPathCondition, BarPathCrossing},
     depth_definition::DepthPriceRules,
@@ -129,9 +131,10 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     let lifecycle = fidelity.has_modeled_order_lifecycle();
     let active_maintenance = fidelity.has_modeled_maintenance();
     let shared_pool = active_maintenance && request.plan.accounts.len() == 2;
+    let joint = fidelity.modeled_cross_markets();
     let in_execution = |at| suffix.is_some_and(|(open, end)| open <= at && at < end);
     const MINUTE: i128 = 60_000_000_000;
-    let mut suffix_closes = std::collections::BTreeSet::new();
+    let mut suffix_closes = BTreeMap::new();
     if let Some((open, end)) = suffix {
         let span = i128::from(end) - i128::from(open);
         if span <= 0 || span % MINUTE != 0 {
@@ -139,15 +142,24 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
         }
     }
     let instruments_allowed = if active_maintenance {
-        matches!(request.plan.instruments.as_slice(), [instrument]
-            if instrument.product == FinancialProductV1::Linear && instrument.accepts_price(1.0)
-                && !instrument.accepts_price(0.0))
+        let products = &request.plan.instruments;
+        products.len() == (if joint.is_some() { 2 } else { 1 })
+            && products.iter().all(|instrument| {
+                instrument.product == FinancialProductV1::Linear
+                    && instrument.accepts_price(1.0)
+                    && !instrument.accepts_price(0.0)
+                    && (joint.is_none()
+                        || (instrument.settlement == products[0].settlement
+                            && instrument.multiplier.coefficient() == 1
+                            && instrument.multiplier.scale() == 0))
+            })
     } else {
         request.plan.instruments.is_empty()
     };
     if request.admission != FinancialAdmissionV1::ModelProposal
         || request.retention != FinancialRetentionV1::Audit
         || (!shared_pool && request.plan.accounts.len() != 1)
+        || (joint.is_some() && !shared_pool)
         || request.plan.currencies.len() != 2
         || request
             .plan
@@ -181,20 +193,36 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     {
         super::modeled_path_funding::validate_modeled_funding_ingress(request, bundle, open, end)?;
     }
-    let binding = bundle
+    let bindings = bundle
         .events
         .iter()
         .find_map(|event| match &event.action {
             CarryActionV1::Order(OrderActionV1::Configure { instruments, .. }) => {
-                match instruments.as_slice() {
-                    [binding] => Some(binding),
-                    _ => None,
-                }
+                Some(instruments.as_slice())
             }
             _ => None,
         })
         .ok_or(SCOPE)?;
-    let grid = DepthPriceRules::new(binding, 1);
+    let primary = match (joint, bindings) {
+        (None, [binding]) => binding.symbol,
+        (Some((primary, hedge)), [left, right])
+            if primary != hedge
+                && [left.symbol, right.symbol] == [primary, hedge]
+                && left.kind
+                    == (OrderInstrumentKindV1::Position {
+                        instrument: InstrumentId(0),
+                    })
+                && right.kind
+                    == (OrderInstrumentKindV1::Position {
+                        instrument: InstrumentId(1),
+                    }) =>
+        {
+            primary
+        }
+        _ => return Err(SCOPE),
+    };
+    let mut hedge_entry = None;
+    let mut hedge_open = None;
     for event in &bundle.events {
         if !event.fees.is_empty() {
             return Err(SCOPE);
@@ -220,41 +248,67 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
             }) if active_maintenance
                 && profile.feedback_latency_ns > 0
                 && profile.submit_latency_ns == 0
-                && matches!(
-                    instruments.as_slice(),
-                    [OrderInstrumentBindingV1 {
-                        kind: OrderInstrumentKindV1::Position {
-                            instrument: InstrumentId(0)
-                        },
-                        ..
-                    }]
-                )
+                && (joint.is_some()
+                    || matches!(
+                        instruments.as_slice(),
+                        [OrderInstrumentBindingV1 {
+                            kind: OrderInstrumentKindV1::Position {
+                                instrument: InstrumentId(0)
+                            },
+                            ..
+                        }]
+                    ))
                 && modeled_maintenance_margin(request, risk) => {}
             CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(_))
                 if active_maintenance => {}
-            CarryActionV1::MarkObservation {
-                instrument: InstrumentId(0),
-                ..
-            }
-            | CarryActionV1::FxObservation { .. }
+            CarryActionV1::MarkObservation { instrument, .. }
+                if (instrument.0 == 0 || (joint.is_some() && instrument.0 == 1))
+                    && active_maintenance
+                    && in_execution(event.available_at) => {}
+            CarryActionV1::FxObservation { .. }
                 if active_maintenance && in_execution(event.available_at) => {}
             CarryActionV1::FundingEntitlement { .. } | CarryActionV1::FundingPayment { .. }
                 if active_maintenance && !shared_pool && in_execution(event.available_at) => {}
             CarryActionV1::Order(OrderActionV1::Opportunity(quote))
                 if active_maintenance
                     && in_execution(event.available_at)
-                    && quote.symbol == binding.symbol => {}
-            CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
-                if active_maintenance && in_execution(event.available_at) => {}
+                    && quote.symbol == primary => {}
+            CarryActionV1::Order(
+                OrderActionV1::MaintenanceCheck(_)
+                | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. },
+            ) if active_maintenance && in_execution(event.available_at) => {}
             CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec))
                 if spec.fidelity == fidelity => {}
             CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs))
                 if suffix.is_some_and(|(_, end)| {
                     matches!(specs.as_slice(), [spec] if
                         super::modeled_path_protection::valid_modeled_protection(
-                            spec, binding.symbol, request.plan.accounts[0], end))
+                            spec, primary, request.plan.accounts[0], end))
                 }) => {}
             CarryActionV1::Order(OrderActionV1::Decision { .. }) => {}
+            CarryActionV1::Order(OrderActionV1::Submit(command)) if joint.is_some() => {
+                let (_, hedge) = joint.expect("cross-market profile");
+                let (open, _) = suffix.expect("cross-market bounds");
+                let OrderCommandKindV1::Place(place) = &command.kind else {
+                    return Err(COMMAND);
+                };
+                let (OrderStyleV1::Limit { price_ticks }, OrderDemandV1::Lots(lots)) =
+                    (place.style, place.demand)
+                else {
+                    return Err(COMMAND);
+                };
+                if !stable_limit(command)
+                    || place.account != request.plan.accounts[0]
+                    || place.symbol != hedge
+                    || place.side != -1
+                    || event.economic_at != event.available_at
+                    || event.economic_at != event.received_at
+                    || event.available_at > open
+                    || hedge_entry.replace((price_ticks, lots)).is_some()
+                {
+                    return Err(COMMAND);
+                }
+            }
             CarryActionV1::Order(OrderActionV1::Submit(command)) if shared_pool => {
                 validate_modeled_pool_command(request.plan.accounts[0], command)?;
                 if !modeled_command(command, lifecycle) {
@@ -265,7 +319,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                 if modeled_command(command, lifecycle) => {}
             CarryActionV1::Order(OrderActionV1::Submit(_)) => return Err(COMMAND),
             CarryActionV1::Order(OrderActionV1::Liquidity(row))
-                if row.symbol == binding.symbol && event.received_at > event.available_at =>
+                if event.received_at > event.available_at =>
             {
                 let LiquidityEventKindV1::ModeledBarPathV1 {
                     path,
@@ -286,7 +340,11 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                 {
                     return Err(SCOPE);
                 }
-                grid.validate_source(row)?;
+                let binding = bindings
+                    .iter()
+                    .find(|binding| binding.symbol == row.symbol)
+                    .ok_or(SCOPE)?;
+                DepthPriceRules::new(binding, 1).validate_source(row)?;
                 if let Some((first, end)) = suffix {
                     let close = i128::from(event.economic_at);
                     let start = i128::from(open_at);
@@ -297,7 +355,16 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                     {
                         return Err(SCOPE);
                     }
-                    suffix_closes.insert(event.economic_at);
+                    if joint.is_some_and(|(_, hedge)| row.symbol == hedge) && open_at == first {
+                        hedge_open = Some((open_ticks, volume_lots));
+                    }
+                    if suffix_closes
+                        .insert((event.economic_at, row.symbol), event.received_at)
+                        .is_some()
+                        && joint.is_some()
+                    {
+                        return Err(SCOPE);
+                    }
                 }
             }
             _ => return Err(SCOPE),
@@ -306,10 +373,32 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     if let Some((open, end)) = suffix {
         let through = request.valuation.as_of.min(end);
         let n = (i128::from(through) - i128::from(open)).max(0) / MINUTE;
-        if suffix_closes.range(..=through).count() as i128 != n {
+        let volume = suffix_closes.range(..=(through, u32::MAX)).count() as i128;
+        let market_count = if joint.is_some() { 2 } else { 1 };
+        if volume != n * market_count {
             return Err(FinancialErrorV1::InvalidInput(
                 "MODELED_BAR_PATH_SUFFIX_MISSING_MINUTE",
             ));
+        }
+        if let Some((primary, hedge)) = joint {
+            let participation = bundle
+                .events
+                .iter()
+                .find_map(|row| match &row.action {
+                    CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(spec)) => {
+                        spec.participation_ppm
+                    }
+                    _ => None,
+                })
+                .ok_or(SCOPE)?;
+            if suffix_closes.iter().any(|(&(close, symbol), receipt)| {
+                symbol == primary && suffix_closes.get(&(close, hedge)) != Some(receipt)
+            }) || n > 0
+                && !matches!((hedge_entry, hedge_open), (Some((limit, lots)), Some((price, volume)))
+                if limit <= price && lots > 0 && i128::from(lots) * 1_000_000 <= i128::from(volume) * i128::from(participation))
+            {
+                return Err(SCOPE);
+            }
         }
     }
     Ok(())
@@ -350,6 +439,16 @@ fn validate_modeled_pool_command(
 }
 
 impl CarrySessionV1 {
+    pub(super) fn modeled_cross_markets(&self) -> Option<(u32, u32)> {
+        self.order_execution
+            .as_ref()?
+            .liquidity
+            .as_ref()?
+            .spec()
+            .fidelity
+            .modeled_cross_markets()
+    }
+
     pub(super) fn modeled_bar_path_enabled(&self) -> bool {
         self.order_execution
             .as_ref()

@@ -72,10 +72,15 @@ jobs:
           .venv/bin/python tools/check_docs_links.py
 
       - name: Rust format, lint, and workspace tests
+        working-directory: rust
+        env:
+          PYO3_PYTHON: ${{ github.workspace }}/.venv/bin/python
         run: |
-          cargo fmt --manifest-path rust/Cargo.toml --all --check
-          cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets -- -D warnings
-          cargo test --manifest-path rust/Cargo.toml --workspace
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          # Embedded Python needs the release environment's locked dependencies.
+          PYTHONPATH="$("$PYO3_PYTHON" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')" \
+            cargo test --workspace --locked
 
       - name: Build core wheel and sdist
         run: uv build --out-dir dist/core

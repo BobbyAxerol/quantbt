@@ -360,6 +360,13 @@ pub enum OrderActionV1 {
         action: ModeledBarProtectionActionV1,
         failed: bool,
     },
+    /// Declare a latch and its next-minute arrival without admitting the future quote.
+    /// Append-only so older durable packet discriminants stay unchanged.
+    ModeledBarMaintenanceDetectionV1 {
+        check: OrderMaintenanceCheckV1,
+        arrival_event_id: u64,
+        arrival_at: i64,
+    },
 }
 
 #[derive(
@@ -540,6 +547,14 @@ pub struct RecordedCorrectionMemberV1 {
 }
 
 impl OrderActionV1 {
+    pub fn maintenance_authority(&self) -> Option<&OrderMaintenanceCheckV1> {
+        match self {
+            Self::MaintenanceCheck(check)
+            | Self::ModeledBarMaintenanceDetectionV1 { check, .. } => Some(check),
+            _ => None,
+        }
+    }
+
     pub fn package_atomic_parts(&self) -> Option<(u64, Option<u64>, i64)> {
         match self {
             Self::PackageAtomic {
@@ -600,9 +615,9 @@ impl OrderActionV1 {
             Self::Submit(_) | Self::Decision { .. } | Self::PackageParentRequest(_) => {
                 (Actor::Client, Phase::Decision)
             }
-            Self::CloseAllWake { .. } | Self::MaintenanceCheck(_) => {
-                (Actor::Native, Phase::Decision)
-            }
+            Self::CloseAllWake { .. }
+            | Self::MaintenanceCheck(_)
+            | Self::ModeledBarMaintenanceDetectionV1 { .. } => (Actor::Native, Phase::Decision),
             Self::AlgorithmWake { locus, .. } | Self::PackageWake { locus, .. } => (
                 match locus {
                     crate::orders::algorithms_v1::AlgorithmLocusV1::Client => Actor::Client,

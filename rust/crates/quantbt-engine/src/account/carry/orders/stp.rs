@@ -256,7 +256,7 @@ impl CarrySessionV1 {
                 if reached_boundary {
                     stage.terminate_order(event, reached[0], CANCEL_BOTH)?;
                 }
-                self.install_stp_transaction(stage);
+                self.install_order_transaction(stage);
             }
             SyntheticStpModeV1::CancelMaker => {
                 let mut stage = self.checkpoint()?;
@@ -278,7 +278,7 @@ impl CarrySessionV1 {
                 } else {
                     let (_, next) = stage.order_snapshot(taker)?;
                     stage.rest_liquidity_order(event, &next)?;
-                    self.install_stp_transaction(stage);
+                    self.install_order_transaction(stage);
                 }
             }
         }
@@ -289,13 +289,5 @@ impl CarrySessionV1 {
         let state = self.order_execution()?;
         let id = state.report_ids_by_order.get(&order_id)?.last()?;
         state.order_report(*id)?.reason
-    }
-
-    fn install_stp_transaction(&mut self, mut stage: Self) {
-        // The fork owns every preview token while staging. Its successful
-        // adoption keeps the same stream owner and the advanced generations.
-        stage.account.owner = self.account.owner;
-        stage.order_execution.as_mut().expect("orders").owner = self.account.owner;
-        *self = stage;
     }
 }

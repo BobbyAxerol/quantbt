@@ -127,6 +127,27 @@ class Bar1MActiveMaintenanceInputsV1:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class Bar1MCrossMarketInputsV1:
+    """Independent trade minutes and marks for the second linear market."""
+
+    instrument_id: str
+    base_asset_id: str
+    execution_minutes: QualifiedMiniBundle
+    mark_points: PointRiskMarketInputsV1
+
+    def __post_init__(self):
+        require_identifier(self.instrument_id, "cross_market.instrument_id")
+        require_identifier(self.base_asset_id, "cross_market.base_asset_id")
+        _check(type(self.execution_minutes) is QualifiedMiniBundle
+               and type(self.mark_points) is PointRiskMarketInputsV1,
+               "BAR1M_CROSS_MARKET_SOURCE", "cross_market", "expected exact qualified trade and mark inputs")
+        self.mark_points.__post_init__()
+        _check(len(self.mark_points.bindings) == 1 and self.mark_points.bindings[0].native_id == 1
+               and self.mark_points.bindings[0].requirement.instrument_id == self.instrument_id,
+               "BAR1M_CROSS_MARKET_SOURCE", "cross_market.mark_points", "bind the independent mark to native instrument 1")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Bar1MCloseInputsV1:
     """Keep supplied parent information separate from minute execution data.
 
@@ -160,6 +181,7 @@ class Bar1MCloseInputsV1:
     modeled_lifecycle_policy: Literal["native_limit_lifecycle_v1"] | None = None
     active_maintenance: Bar1MActiveMaintenanceInputsV1 | None = None
     cross_margin_pool_id: int | None = None
+    cross_market: Bar1MCrossMarketInputsV1 | None = None
 
     def __post_init__(self):
         for name in ("parent_source", "parent_minutes", "execution_minutes"):
@@ -197,6 +219,16 @@ class Bar1MCloseInputsV1:
             _integer(pool, "cross_margin_pool_id", maximum=(1 << 64) - 1)
             _check(active is not None, "BAR1M_CROSS_MARGIN_SCOPE", "cross_margin_pool_id",
                    "a shared gross pool requires the active native maintenance profile")
+        cross = getattr(self, "cross_market", None)
+        if cross is not None:
+            _check(type(cross) is Bar1MCrossMarketInputsV1 and pool is not None,
+                   "BAR1M_CROSS_MARGIN_SCOPE", "cross_market", "two-market input requires the declared shared pool")
+            cross.__post_init__()
+            _check(cross.instrument_id != self.instrument_id
+                   and cross.base_asset_id not in (self.base_asset_id, self.quote_asset_id)
+                   and cross.mark_points.clock_origin_ns == self.clock_origin_ns
+                   and not active.funding_pairs,
+                   "BAR1M_CROSS_MARKET_SOURCE", "cross_market", "declare distinct market identities and common clocks without funding")
         for name in ("instrument_id", "base_asset_id", "quote_asset_id"):
             require_identifier(getattr(self, name), name)
         _check(self.base_asset_id != self.quote_asset_id, "MARKET_ASSET_MISMATCH", "quote_asset_id",
@@ -210,4 +242,5 @@ class Bar1MCloseInputsV1:
             _instant(self.parent_receipt_ns, "parent_receipt_ns")
 
 
-__all__ = ["Bar1MCloseInputsV1", "Bar1MActiveMaintenanceInputsV1", "Bar1MExecutableQuoteV1", "Bar1MFundingInputsV1"]
+__all__ = ["Bar1MCloseInputsV1", "Bar1MCrossMarketInputsV1", "Bar1MActiveMaintenanceInputsV1",
+           "Bar1MExecutableQuoteV1", "Bar1MFundingInputsV1"]
