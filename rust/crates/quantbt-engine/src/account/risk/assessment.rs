@@ -42,6 +42,44 @@ pub(super) fn snapshot(
     completed: u16,
 ) -> FinancialResult<RiskSnapshotV1> {
     let base = account.full_valuation(&request.frame)?;
+    snapshot_from_valuation(account, request, ladder, completed, base)
+}
+
+pub(crate) fn assess_risk_on_modeled_bar(
+    account: &FinancialAccountV1,
+    request: &RiskRequestV1,
+    ladder: &[LiquidityPointV1],
+    seal_at: i64,
+) -> FinancialResult<RiskSnapshotV1> {
+    if account.poisoned {
+        return Err(FinancialErrorV1::Poisoned);
+    }
+    if request.profiles.len() != 2
+        || request
+            .profiles
+            .iter()
+            .any(|p| !matches!(p.method, RiskMethodV1::CrossGross(_)))
+        || !request.obligations.is_empty()
+        || !request.horizons.is_empty()
+        || !request.commitments.is_empty()
+    {
+        return Err(FinancialErrorV1::InvalidInput(
+            "modeled cursor requires fixed two-member gross risk",
+        ));
+    }
+    validate_risk_request_through(account, request, seal_at)?;
+    liquidity::validate_ladder(account, ladder)?;
+    let base = account.value_on_modeled_bar(&request.frame, seal_at)?;
+    snapshot_from_valuation(account, request, ladder, 0, base)
+}
+
+fn snapshot_from_valuation(
+    account: &FinancialAccountV1,
+    request: &RiskRequestV1,
+    ladder: &[LiquidityPointV1],
+    completed: u16,
+    base: FinancialValuationV1,
+) -> FinancialResult<RiskSnapshotV1> {
     let scenarios = request
         .scenarios
         .iter()

@@ -11,7 +11,7 @@ use crate::{
         native_currency::{
             FinancialAdmissionV1, FinancialErrorV1, FinancialProductV1, FinancialResult,
         },
-        risk::assess_risk_v1,
+        risk::{assess_risk_on_modeled_bar, assess_risk_v1},
     },
     orders::execution_v1::*,
     session::causal_clock::ActorV1,
@@ -22,7 +22,7 @@ impl CarrySessionV1 {
         &self,
         authority: &OrderMaintenanceCheckV1,
         at: i64,
-        inspect_working: bool,
+        modeled_seal: Option<i64>,
     ) -> FinancialResult<Option<OrderPlaceV1>> {
         if self.mode != FinancialAdmissionV1::ModelProposal || !self.live_order_risk_v2() {
             return invalid("maintenance IOC requires live modeled gross order risk");
@@ -67,7 +67,7 @@ impl CarrySessionV1 {
                 && (order.lifecycle.lifecycle().is_working()
                     || order.lifecycle.pending_action().is_some())
         });
-        if existing && !inspect_working {
+        if existing && modeled_seal.is_none() {
             return Ok(None);
         }
         let risk = orders.risk.as_ref().ok_or(FinancialErrorV1::InvalidInput(
@@ -105,7 +105,14 @@ impl CarrySessionV1 {
             }
         }
         let request = self.current_order_risk_request(risk, at)?;
-        let snapshot = assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)?.actual;
+        let ladder = self.liquidity_ladder()?;
+        let snapshot = if let Some(seal_at) = modeled_seal
+            && self.account.last_available_at.is_some_and(|ts| ts > at)
+        {
+            assess_risk_on_modeled_bar(&self.account, &request, &ladder, seal_at)?
+        } else {
+            assess_risk_v1(&self.account, &request, &ladder)?.actual
+        };
         let physical = snapshot
             .units
             .iter()
@@ -160,7 +167,7 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         authority: &OrderMaintenanceCheckV1,
     ) -> FinancialResult<()> {
-        let Some(place) = self.maintenance_place(authority, event.available_at, false)? else {
+        let Some(place) = self.maintenance_place(authority, event.available_at, None)? else {
             return Ok(());
         };
         let orders = self
@@ -204,7 +211,7 @@ impl CarrySessionV1 {
         let Some(authority) = self.maintenance_source(event, command.command_id) else {
             return Ok(None);
         };
-        let actual = self.maintenance_place(authority, event.available_at, false)?;
+        let actual = self.maintenance_place(authority, event.available_at, None)?;
         Ok((actual.as_ref() != Some(place)).then_some("MAINTENANCE_MANDATE_CHANGED"))
     }
 
@@ -244,7 +251,8 @@ impl CarrySessionV1 {
         &self,
         authority: &OrderMaintenanceCheckV1,
         at: i64,
+        seal_at: i64,
     ) -> FinancialResult<Option<OrderPlaceV1>> {
-        self.maintenance_place(authority, at, true)
+        self.maintenance_place(authority, at, Some(seal_at))
     }
 }

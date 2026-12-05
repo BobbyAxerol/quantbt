@@ -191,7 +191,13 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     if let Some((open, end)) = suffix
         && active_maintenance
     {
-        super::modeled_path_funding::validate_modeled_funding_ingress(request, bundle, open, end)?;
+        super::modeled_path_funding::validate_modeled_funding_ingress(
+            request,
+            bundle,
+            open,
+            end,
+            shared_pool,
+        )?;
     }
     let bindings = bundle
         .events
@@ -268,7 +274,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
             CarryActionV1::FxObservation { .. }
                 if active_maintenance && in_execution(event.available_at) => {}
             CarryActionV1::FundingEntitlement { .. } | CarryActionV1::FundingPayment { .. }
-                if active_maintenance && !shared_pool && in_execution(event.available_at) => {}
+                if active_maintenance && in_execution(event.available_at) => {}
             CarryActionV1::Order(OrderActionV1::Opportunity(quote))
                 if active_maintenance
                     && in_execution(event.available_at)

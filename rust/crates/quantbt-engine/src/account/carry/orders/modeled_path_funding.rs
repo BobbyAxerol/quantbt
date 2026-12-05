@@ -14,6 +14,7 @@ pub(super) fn validate_modeled_funding_ingress(
     bundle: &CarryBundleV1,
     open: i64,
     end: i64,
+    shared_pool: bool,
 ) -> FinancialResult<()> {
     const MINUTE: i128 = 60_000_000_000;
     let minute = |at: i64| {
@@ -63,6 +64,27 @@ pub(super) fn validate_modeled_funding_ingress(
                 }
             }
             _ => unreachable!(),
+        }
+    }
+    if shared_pool && !minutes.is_empty() {
+        let mut arrivals = bundle.events.iter().filter_map(|event| match event.action {
+            CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 {
+                arrival_at,
+                ..
+            }) => Some(arrival_at),
+            _ => None,
+        });
+        let arrival = arrivals.next().ok_or(FUNDING)?;
+        let (offset, (entitlement, payment)) = minutes.first_key_value().ok_or(FUNDING)?;
+        if request.plan.instruments.len() != 2
+            || arrivals.next().is_some()
+            || minutes.len() != 1
+            || minute(arrival) != Some(*offset)
+            || entitlement.is_none_or(|row| row.available_at >= arrival)
+            || payment.is_some_and(|(row, _)| row.available_at >= arrival)
+            || (request.valuation.as_of >= arrival && payment.is_none())
+        {
+            return Err(FUNDING);
         }
     }
     for (offset, (entitlement, payment)) in minutes {

@@ -6,7 +6,7 @@ from types import MappingProxyType
 
 from ..contracts._shared import content_digest, require_digest
 from ..contracts.bar1m import MODELED_BAR_PATH_LIFECYCLE_POLICY
-from ..core.carry import CarryBundle
+from ..core.carry import CarryBundle, FUNDING_PAIR_KINDS
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_execution_binding import prepare_financial_binding
 from ..core.financial_replay import native_financial_module
@@ -21,7 +21,8 @@ from ..core.liquidity_execution import (
 )
 from ..core.order_execution import FEEDBACK_POLICIES
 from ..core.order_maintenance import (
-    BAR1M_CROSS_MINUTE_CAPABILITY, BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_DETECTION_KIND,
+    BAR1M_CROSS_MINUTE_CAPABILITY, BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+    BAR1M_DETECTION_KIND,
 )
 from ..optimization.work_capture import _safe_note
 from ..planning.bar1m import CONTRACT, PreparedBar1MCloseV1
@@ -138,6 +139,12 @@ def _validate_plan(prepared):
     if (provenance.get("native_cross_pool_delayed_maintenance") != delayed_capability
             or (delayed_capability is not None and delayed_capability not in capabilities)):
         raise ValueError("BAR1M continuation delayed cross-pool maintenance policy mismatch")
+    funded_cross_pool = delayed_cross_pool and any(
+        event.kind in FUNDING_PAIR_KINDS for event in component.carry_bundle.events)
+    funding_capability = BAR1M_CROSS_POOL_FUNDING_CAPABILITY if funded_cross_pool else None
+    if (provenance.get("native_cross_pool_funding") != funding_capability
+            or (funding_capability is not None and funding_capability not in capabilities)):
+        raise ValueError("BAR1M continuation cross-pool funding policy mismatch")
     contract = CONTRACT if active_maintenance is None else MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY
     if (plan.contract_id != contract or plan != replace(plan, plan_fingerprint="").with_fingerprint()
             or plan.request_fingerprint != binding.request_identity

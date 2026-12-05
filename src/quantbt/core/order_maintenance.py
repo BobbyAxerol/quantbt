@@ -14,6 +14,7 @@ BAR1M_REPEATED_CAPABILITY = "bar1m_repeated_maintenance_v1"
 BAR1M_DELAYED_CAPABILITY = "bar1m_delayed_maintenance_v1"
 BAR1M_CROSS_MINUTE_CAPABILITY = "bar1m_cross_minute_maintenance_v1"
 BAR1M_CROSS_POOL_DELAYED_CAPABILITY = "bar1m_cross_pool_delayed_maintenance_v1"
+BAR1M_CROSS_POOL_FUNDING_CAPABILITY = "bar1m_cross_pool_funding_v1"
 BAR1M_DETECTION_KIND = "bar1m_maintenance_detection_v1"
 MAX_BAR1M_MAINTENANCE_CHECKS = 8
 _MINUTE_NS = 60_000_000_000
@@ -238,8 +239,6 @@ def required_capabilities(request):
             if pooled or joint:
                 if not (pooled and joint and cross_minute):
                     raise ValueError("BAR1M_RISK_DELAY: shared gross risk requires one explicit cross-minute two-market link")
-                if any(row.kind in FUNDING_PAIR_KINDS for row in carry.events):
-                    raise ValueError("BAR1M_RISK_DELAY: delayed cross-market maintenance does not admit pooled funding")
                 detection, = (event for event in seen_events.values() if event.kind == BAR1M_DETECTION_KIND)
                 arrival_at = detection.payload[8]
                 start = bar_profile.execution_open_at
@@ -247,7 +246,17 @@ def required_capabilities(request):
                 if any(max(rule.effective_at, rule.available_at) > detection.available_at
                        or arrival_close - rule.effective_at > rule.maximum_age_ns for rule in rules.values()):
                     raise ValueError("BAR1M_RISK_POLICY_COVERAGE: pool member policies must cover detection through arrival seal")
-                return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY, BAR1M_CROSS_POOL_DELAYED_CAPABILITY)
+                joint_capabilities = (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY,
+                                      BAR1M_CROSS_POOL_DELAYED_CAPABILITY)
+                funding = tuple(row for row in carry.events if row.kind in FUNDING_PAIR_KINDS)
+                if funding:
+                    arrival_open = arrival_close - _MINUTE_NS
+                    if (len({row.kind for row in funding}) != len(funding)
+                            or any(not arrival_open < row.available_at < arrival_at for row in funding)
+                            or (request.as_of >= arrival_at and len(funding) != 2)):
+                        raise ValueError("BAR1M_POOL_FUNDING_CLOCK: one fixing and payment must precede arrival in its minute")
+                    return (*joint_capabilities, BAR1M_CROSS_POOL_FUNDING_CAPABILITY)
+                return joint_capabilities
             return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY) if cross_minute else capabilities
         return (CAPABILITY, BAR1M_REPEATED_CAPABILITY)
     return (CAPABILITY,)

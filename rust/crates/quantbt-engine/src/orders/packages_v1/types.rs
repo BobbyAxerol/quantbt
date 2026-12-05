@@ -17,6 +17,7 @@ pub enum PackagePolicyV1 {
     ModeledNativeSpread,
     ModeledRfq,
     SimAccountAtomicMultiCurrency,
+    SimAccountAtomicNetOutput,
 }
 
 impl PackagePolicyV1 {
@@ -27,6 +28,16 @@ impl PackagePolicyV1 {
                 | Self::ModeledNativeSpread
                 | Self::ModeledRfq
                 | Self::SimAccountAtomicMultiCurrency
+                | Self::SimAccountAtomicNetOutput
+        )
+    }
+
+    pub fn uses_public_atomic_liquidity(self) -> bool {
+        matches!(
+            self,
+            Self::SimAccountAtomic
+                | Self::SimAccountAtomicMultiCurrency
+                | Self::SimAccountAtomicNetOutput
         )
     }
 }
@@ -265,6 +276,9 @@ impl PackageStateV1 {
             sorted.push(node);
         }
         spec.nodes = sorted;
+        if spec.policy == PackagePolicyV1::SimAccountAtomicNetOutput {
+            Self::validate_atomic_net_output(&spec)?;
+        }
         Ok(Self {
             spec,
             nodes,
@@ -288,6 +302,55 @@ impl PackageStateV1 {
             fault_stage: None,
             parent_control: None,
         })
+    }
+
+    fn validate_atomic_net_output(spec: &PackageSpecV1) -> FinancialResult<()> {
+        let scope = FinancialErrorV1::InvalidInput("ATOMIC_NET_OUTPUT_SCOPE");
+        if spec.nodes.len() != 3
+            || spec.locus != AlgorithmLocusV1::Native
+            || spec.target_units != 1
+            || spec.maximum_attempts != 1
+            || spec.maximum_steps < 3
+            || spec.recovery_policy != PackageRecoveryV1::Abandon
+            || spec.hedge.is_some()
+            || spec.risk_recovery
+            || spec.sweep_currency.is_some()
+            || spec.net_limit_count.is_some()
+            || spec.net_currency.is_some()
+            || spec.fees_included
+        {
+            return Err(scope);
+        }
+        for (index, node) in spec.nodes.iter().enumerate() {
+            let PackageLegActionV1::Trade(OrderCommandV1 {
+                kind: OrderCommandKindV1::Place(place),
+                ..
+            }) = &node.action
+            else {
+                return Err(scope);
+            };
+            if place.account != spec.account
+                || !matches!(place.demand, OrderDemandV1::Lots(lots) if lots > 0)
+                || !matches!(place.style, OrderStyleV1::Limit { .. })
+                || place.reduce_only
+                || place.post_only
+                || node.recovery
+            {
+                return Err(scope);
+            }
+            match (index, &node.resource) {
+                (0, None) if node.after.is_empty() => {}
+                (1..=2, Some(resource))
+                    if node.after.as_slice() == [spec.nodes[index - 1].node_id]
+                        && resource.from_node == spec.nodes[index - 1].node_id
+                        && resource.account == spec.account
+                        && resource.maximum_count > 0
+                        && resource.numerator == 1
+                        && resource.denominator == 1 => {}
+                _ => return Err(scope),
+            }
+        }
+        Ok(())
     }
     #[expect(
         clippy::too_many_arguments,

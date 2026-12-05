@@ -221,6 +221,7 @@ def required_order_capabilities(bundle: OrderExecutionBundle) -> tuple[str, ...]
     from .order_algorithms import AlgorithmBracket, AlgorithmBracketV2
     from .package_execution import (
         PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY, PACKAGE_CASH_BUDGET_CAPABILITY,
+        PACKAGE_ATOMIC_NET_OUTPUT_CAPABILITY, SIM_ACCOUNT_ATOMIC_NET_OUTPUT,
         SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY, PackageExecutionBundleV3, PackageTrade,
     )
 
@@ -231,6 +232,10 @@ def required_order_capabilities(bundle: OrderExecutionBundle) -> tuple[str, ...]
         plan.policy == SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY for plan in bundle.package_bundle.plans
     ):
         required.add(PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY)
+    if bundle.package_bundle is not None and any(
+        plan.policy == SIM_ACCOUNT_ATOMIC_NET_OUTPUT for plan in bundle.package_bundle.plans
+    ):
+        required.add(PACKAGE_ATOMIC_NET_OUTPUT_CAPABILITY)
     plan = bundle.business_response_plan
     liquidity = bundle.liquidity_bundle
     if type(liquidity) is SyntheticDepthStpBundleV1 and bundle.package_bundle is not None:

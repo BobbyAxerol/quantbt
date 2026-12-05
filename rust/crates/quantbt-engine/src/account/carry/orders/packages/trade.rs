@@ -218,7 +218,7 @@ impl CarrySessionV1 {
         }))
     }
 
-    fn package_trade_binding(
+    pub(super) fn package_trade_binding(
         &self,
         place: &OrderPlaceV1,
         at: i64,
@@ -264,7 +264,7 @@ impl CarrySessionV1 {
         Ok(binding)
     }
 
-    fn package_resource_trade_lots(
+    pub(super) fn package_resource_trade_lots(
         &self,
         binding: &OrderInstrumentBindingV1,
         place: &OrderPlaceV1,

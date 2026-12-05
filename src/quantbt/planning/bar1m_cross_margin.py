@@ -3,6 +3,7 @@
 from dataclasses import fields, replace
 
 from ..contracts.data import _check
+from ..core.order_maintenance import BAR1M_DETECTION_KIND
 from ..core.order_risk_observations import OrderRiskObservationPlanV2
 from ..core.risk import CrossMarginRiskProfileV1, RiskProfile
 
@@ -21,10 +22,14 @@ def validate_bar1m_cross_margin(component, active, cross_market):
            and report.frame.as_of == component.as_of
            and not any(value for risk in (initial, report) for value in
                        (risk.scenarios, risk.obligations, risk.horizons, risk.commitments, risk.planner, risk.factor_bands))
-           and (cross_market is not None or len(active.checks) == 1) and not active.funding_pairs,
+           and (cross_market is not None or len(active.checks) == 1),
            "BAR1M_CROSS_MARGIN_SCOPE", "financial_request",
            "declare a trading account and one collateral-only account with matching gross V2 policies "
-           "and a supported maintenance profile without pooled funding")
+           "and a supported maintenance profile")
+    _check(not active.funding_pairs or (cross_market is not None
+           and active.maintenance.kind == BAR1M_DETECTION_KIND and len(active.funding_pairs) == 1),
+           "BAR1M_POOL_FUNDING_SCOPE", "funding",
+           "pooled funding requires one pair on delayed two-market maintenance")
 
 
 def bind_bar1m_cross_margin(component, pool_id):

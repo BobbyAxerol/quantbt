@@ -443,6 +443,16 @@ pub struct PositionPostingV1 {
 pub(crate) fn add(left: i64, right: i64) -> FinancialResult<i64> {
     left.checked_add(right).ok_or(FinancialErrorV1::Overflow)
 }
+pub(super) fn fits_exact_position_lots(lots: i64) -> bool {
+    lots.unsigned_abs() <= (1_u64 << f64::MANTISSA_DIGITS) - 1
+}
+pub(super) fn position_lots_after_fill(previous: i64, delta: i64) -> FinancialResult<i64> {
+    let lots = add(previous, delta)?;
+    if !fits_exact_position_lots(lots) {
+        return Err(FinancialErrorV1::Overflow);
+    }
+    Ok(lots)
+}
 pub(crate) fn negate(value: i64) -> FinancialResult<i64> {
     value.checked_neg().ok_or(FinancialErrorV1::Overflow)
 }
@@ -480,3 +490,33 @@ pub(crate) fn book_float(spec: &NativeCurrencySpecV1, value: f64) -> FinancialRe
     Ok(count as i64)
 }
 pub type SharedFinancialPlanV1 = Arc<FinancialPlanV1>;
+
+#[cfg(test)]
+mod position_lots_tests {
+    use super::*;
+
+    #[test]
+    fn checked_position_lots_keep_one_way_flips_and_exact_bounds() {
+        let maximum = (1_i64 << f64::MANTISSA_DIGITS) - 1;
+        assert!(fits_exact_position_lots(maximum));
+        assert!(fits_exact_position_lots(-maximum));
+        assert!(!fits_exact_position_lots(maximum + 1));
+        assert!(!fits_exact_position_lots(i64::MIN));
+        assert_eq!(position_lots_after_fill(10, -4), Ok(6));
+        assert_eq!(position_lots_after_fill(-6, 6), Ok(0));
+        assert_eq!(position_lots_after_fill(6, -8), Ok(-2));
+        assert_eq!(position_lots_after_fill(maximum - 1, 1), Ok(maximum));
+        assert_eq!(
+            position_lots_after_fill(maximum, 1),
+            Err(FinancialErrorV1::Overflow)
+        );
+        assert_eq!(
+            position_lots_after_fill(-maximum, -1),
+            Err(FinancialErrorV1::Overflow)
+        );
+        assert_eq!(
+            position_lots_after_fill(i64::MAX, 1),
+            Err(FinancialErrorV1::Overflow)
+        );
+    }
+}

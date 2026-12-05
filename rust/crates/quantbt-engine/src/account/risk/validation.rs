@@ -6,6 +6,14 @@ pub fn validate_risk_request_v1(
     account: &FinancialAccountV1,
     request: &RiskRequestV1,
 ) -> FinancialResult<()> {
+    validate_risk_request_through(account, request, request.frame.as_of)
+}
+
+pub(super) fn validate_risk_request_through(
+    account: &FinancialAccountV1,
+    request: &RiskRequestV1,
+    ledger_through: i64,
+) -> FinancialResult<()> {
     if request.version != RISK_SCHEMA_V1 {
         return invalid("risk schema version");
     }
@@ -44,7 +52,7 @@ pub fn validate_risk_request_v1(
     }
     if account
         .last_available_at
-        .is_some_and(|at| at > request.frame.as_of)
+        .is_some_and(|at| at > ledger_through)
     {
         return invalid("risk before financial knowledge frontier");
     }

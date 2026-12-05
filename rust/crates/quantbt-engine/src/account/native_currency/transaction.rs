@@ -160,7 +160,7 @@ impl FinancialAccountV1 {
             account.validate_position(physical, instrument)?;
             if !position.average_entry.is_finite()
                 || (position.lots == 0 && position.average_entry != 0.0)
-                || position.lots.unsigned_abs() > 9_007_199_254_740_991
+                || !fits_exact_position_lots(position.lots)
                 || (position.lots != 0
                     && !account.plan.instruments[instrument.0 as usize]
                         .accepts_price(position.average_entry))

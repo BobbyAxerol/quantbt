@@ -107,8 +107,32 @@ impl FinancialAccountV1 {
         frame: &FinancialValuationFrameV1,
         cache: &mut FinancialValuationCacheV1,
     ) -> FinancialResult<FinancialValuationV1> {
+        self.value_with_ledger_frontier(frame, cache, frame.as_of)
+    }
+
+    pub(crate) fn value_on_modeled_bar(
+        &self,
+        frame: &FinancialValuationFrameV1,
+        seal_at: i64,
+    ) -> FinancialResult<FinancialValuationV1> {
+        if frame.as_of > seal_at {
+            return Err(FinancialErrorV1::InvalidInput(
+                "modeled valuation after seal",
+            ));
+        }
+        // The agenda installs facts in cursor order. Operations it executes can
+        // already carry the close clock while prices still use the cursor clock.
+        self.value_with_ledger_frontier(frame, &mut FinancialValuationCacheV1::default(), seal_at)
+    }
+
+    fn value_with_ledger_frontier(
+        &self,
+        frame: &FinancialValuationFrameV1,
+        cache: &mut FinancialValuationCacheV1,
+        ledger_through: i64,
+    ) -> FinancialResult<FinancialValuationV1> {
         let n = self.plan.currencies.len();
-        if self.last_available_at.is_some_and(|ts| ts > frame.as_of) {
+        if self.last_available_at.is_some_and(|ts| ts > ledger_through) {
             return Err(FinancialErrorV1::InvalidInput(
                 "valuation before committed knowledge frontier",
             ));

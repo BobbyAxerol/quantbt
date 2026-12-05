@@ -300,6 +300,7 @@ fn spec(row: &Bound<'_, PyAny>, native: &FinancialReplayRequestV1) -> PyResult<P
         "modeled_native_spread" => PackagePolicyV1::ModeledNativeSpread,
         "modeled_rfq" => PackagePolicyV1::ModeledRfq,
         "sim_account_atomic_multi_currency" => PackagePolicyV1::SimAccountAtomicMultiCurrency,
+        "sim_account_atomic_net_output" => PackagePolicyV1::SimAccountAtomicNetOutput,
         _ => return Err(error("package policy")),
     };
     let recovery_policy = match text(row, "recovery_policy")?.as_str() {

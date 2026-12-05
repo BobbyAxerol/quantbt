@@ -80,10 +80,7 @@ impl CarrySessionV1 {
             return Ok(());
         }
         let orders = self.atomic_orders()?;
-        let (quote_id, units) = if matches!(
-            state.spec.policy,
-            PackagePolicyV1::SimAccountAtomic | PackagePolicyV1::SimAccountAtomicMultiCurrency
-        ) {
+        let (quote_id, units) = if state.spec.policy.uses_public_atomic_liquidity() {
             (None, remaining)
         } else {
             let mut selected = None;
@@ -304,10 +301,7 @@ impl CarrySessionV1 {
         let currency = self.atomic_contract(state, units, Some(fee_frontier))?;
         let before_risk = self.atomic_risk_snapshot(event.available_at)?;
         let quote = match (state.spec.policy, quote_id) {
-            (
-                PackagePolicyV1::SimAccountAtomic | PackagePolicyV1::SimAccountAtomicMultiCurrency,
-                None,
-            ) => None,
+            (policy, None) if policy.uses_public_atomic_liquidity() => None,
             (PackagePolicyV1::ModeledNativeSpread | PackagePolicyV1::ModeledRfq, Some(id)) => {
                 let source = self
                     .atomic_orders()?
@@ -334,24 +328,18 @@ impl CarrySessionV1 {
             }
             _ => return invalid("ATOMIC_POLICY_QUOTE_MISMATCH"),
         };
-        let commands = self.atomic_commands(state, units)?;
-        self.observe_submitted_commands(CommandWorkOriginV1::AtomicPackage, commands.len());
-        let prepared = self
-            .atomic_orders()?
-            .prepare_submissions(&commands, event.available_at)?;
-        if prepared.commands().len() != commands.len()
-            || prepared
-                .commands()
-                .iter()
-                .any(|row| row.early_rejection.is_some())
-        {
-            return invalid("ATOMIC_CHILD_SUBMISSION_REJECTED");
+        let mut commands = self.atomic_commands(state, units)?;
+        let net_output = state.spec.policy == PackagePolicyV1::SimAccountAtomicNetOutput;
+        if net_output {
+            // Preserve the atomic batch's callback bound even when a child is
+            // sized and submitted after its predecessor fills in the workspace.
+            if commands.len() > self.atomic_orders()?.profile.maximum_commands_per_callback {
+                return Err(FinancialErrorV1::Capacity);
+            }
+        } else {
+            self.atomic_submit(&commands, event.available_at)?;
+            fault(state, 2)?;
         }
-        self.order_execution
-            .as_mut()
-            .expect("orders")
-            .commit_submissions(prepared)?;
-        fault(state, 2)?;
         let first_report = self.atomic_orders()?.next_report;
         self.order_execution
             .as_mut()
@@ -375,7 +363,7 @@ impl CarrySessionV1 {
                 .liquidity
                 .take()
         });
-        let prefunded = currency.is_none();
+        let prefunded = currency.is_none() && !net_output;
         if prefunded {
             // Reserve every child from the starting wallet in this workspace.
             // No child's receipt can finance another child's admission.
@@ -384,7 +372,62 @@ impl CarrySessionV1 {
                 fault(state, 3)?;
             }
         }
-        for (index, command) in commands.iter().enumerate() {
+        let mut previous_net = 0_i128;
+        let mut allocated = [0; 3];
+        for (index, command) in commands.iter_mut().enumerate() {
+            let resource = state.spec.nodes[index].resource.as_ref();
+            let output_currency = state
+                .spec
+                .nodes
+                .get(index + 1)
+                .and_then(|node| node.resource.as_ref())
+                .map(|resource| resource.currency);
+            let output_before = if net_output {
+                output_currency
+                    .map(|currency| {
+                        self.balance(state.spec.account, currency)
+                            .map(|value| value.available)
+                    })
+                    .transpose()?
+            } else {
+                None
+            };
+            let mut input_floor = None;
+            if net_output {
+                if let Some(resource) = resource {
+                    let OrderCommandKindV1::Place(place) = &mut command.kind else {
+                        unreachable!()
+                    };
+                    let OrderDemandV1::Lots(cap) = place.demand else {
+                        unreachable!()
+                    };
+                    let budget =
+                        i64::try_from(previous_net.min(i128::from(resource.maximum_count)))
+                            .map_err(|_| FinancialErrorV1::Overflow)?;
+                    if budget <= 0 {
+                        return invalid("ATOMIC_NET_OUTPUT_RESOURCE");
+                    }
+                    let binding = self.package_trade_binding(place, event.available_at)?;
+                    let lots = self.package_resource_trade_lots(
+                        &binding,
+                        place,
+                        cap,
+                        resource.currency,
+                        budget,
+                    )?;
+                    if lots == 0 {
+                        return invalid("ATOMIC_NET_OUTPUT_RESOURCE");
+                    }
+                    place.demand = OrderDemandV1::Lots(lots);
+                    allocated[index] = budget;
+                    let available = self.balance(resource.account, resource.currency)?.available;
+                    input_floor = Some((resource, i128::from(available) - i128::from(budget)));
+                }
+                self.atomic_submit(std::slice::from_ref(command), event.available_at)?;
+                if index == 0 {
+                    fault(state, 2)?;
+                }
+            }
             let OrderCommandKindV1::Place(place) = &command.kind else {
                 unreachable!()
             };
@@ -422,8 +465,16 @@ impl CarrySessionV1 {
                 fault(state, 3)?;
                 child
             };
+            self.atomic_verify_resource_floor(input_floor)?;
             self.atomic_fill_child(event, handle, order, quote.is_some())?;
             fault(state, 4)?;
+            self.atomic_verify_resource_floor(input_floor)?;
+            if let (Some(currency), Some(before)) = (output_currency, output_before) {
+                // Matches NET_OUTPUT's available-balance delta, including actual
+                // fees. The calculation excludes opening inventory and other fills.
+                let after = self.balance(state.spec.account, currency)?.available;
+                previous_net = i128::from(after) - i128::from(before);
+            }
             let (_, filled) = self.order_snapshot(place.order_id)?;
             let expected = match place.demand {
                 OrderDemandV1::Lots(lots) => lots,
@@ -490,12 +541,15 @@ impl CarrySessionV1 {
             .matched_units
             .checked_add(units)
             .ok_or(FinancialErrorV1::Overflow)?;
-        for (node, command) in state.spec.nodes.iter().zip(&commands) {
+        for (index, (node, command)) in state.spec.nodes.iter().zip(&commands).enumerate() {
             let OrderCommandKindV1::Place(place) = &command.kind else {
                 unreachable!()
             };
             let child = next.nodes.get_mut(&node.node_id).expect("node");
             child.orders.push(place.order_id);
+            if net_output {
+                child.allocated_count = allocated[index];
+            }
             let OrderDemandV1::Lots(lots) = place.demand else {
                 unreachable!()
             };
@@ -505,6 +559,36 @@ impl CarrySessionV1 {
                 .ok_or(FinancialErrorV1::Overflow)?;
         }
         self.finish_package_atomic(event, state.spec.package_id, units, true, None)?;
+        Ok(())
+    }
+
+    fn atomic_submit(&mut self, commands: &[OrderCommandV1], at: i64) -> FinancialResult<()> {
+        self.observe_submitted_commands(CommandWorkOriginV1::AtomicPackage, commands.len());
+        let prepared = self.atomic_orders()?.prepare_submissions(commands, at)?;
+        if prepared.commands().len() != commands.len()
+            || prepared
+                .commands()
+                .iter()
+                .any(|row| row.early_rejection.is_some())
+        {
+            return invalid("ATOMIC_CHILD_SUBMISSION_REJECTED");
+        }
+        self.order_execution
+            .as_mut()
+            .expect("orders")
+            .commit_submissions(prepared)?;
+        Ok(())
+    }
+
+    fn atomic_verify_resource_floor(
+        &self,
+        floor: Option<(&PackageResourceV1, i128)>,
+    ) -> FinancialResult<()> {
+        if let Some((resource, floor)) = floor
+            && i128::from(self.balance(resource.account, resource.currency)?.available) < floor
+        {
+            return invalid("ATOMIC_NET_OUTPUT_RESOURCE");
+        }
         Ok(())
     }
 

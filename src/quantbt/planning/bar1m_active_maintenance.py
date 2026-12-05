@@ -59,10 +59,12 @@ class PreparedBar1MFundedRiskV1(PreparedBar1MRepeatedRiskV1):
 
     def metadata(self, horizon):
         return dict(PreparedBar1MRepeatedRiskV1.metadata(self, horizon),
-                    funding_booking_clock="SEALED_CLOSE",
-                    funded_episode_attribution="UNSUPPORTED",
-                    funding_sources=tuple(asdict(event) for event in self.funding_sources
-                                          if event.received_at <= horizon))
+                    **_funding_metadata(self.funding_sources, horizon))
+
+
+def _funding_metadata(funding_sources, horizon):
+    return dict(funding_booking_clock="SEALED_CLOSE", funded_episode_attribution="UNSUPPORTED",
+                funding_sources=tuple(asdict(event) for event in funding_sources if event.received_at <= horizon))
 
 
 @dataclass(frozen=True, slots=True)
@@ -76,6 +78,15 @@ class PreparedBar1MCrossMarketRiskV1(PreparedBar1MRepeatedRiskV1):
                     hedge_point_source_fingerprint=self.hedge_point_source_fingerprint,
                     hedge_point_source_manifest_sha256=self.hedge_point_source_manifest_sha256,
                     hedge_point_source_rows_sha256=self.hedge_point_source_rows_sha256)
+
+
+@dataclass(frozen=True, slots=True)
+class PreparedBar1MFundedCrossMarketRiskV1(PreparedBar1MCrossMarketRiskV1):
+    funding_sources: tuple[CarryEvent, ...]
+
+    def metadata(self, horizon):
+        return dict(PreparedBar1MCrossMarketRiskV1.metadata(self, horizon),
+                    **_funding_metadata(self.funding_sources, horizon))
 
 
 def validate_active_maintenance_scope(component, inputs):
@@ -253,8 +264,10 @@ def bind_active_maintenance(component, inputs):
                      interval.start_ns, interval.end_ns, checks[0].event_id, active.executable_quotes, points)
     declared = tuple(mandate.event_id for mandate in checks)
     if cross is not None:
-        evidence = PreparedBar1MCrossMarketRiskV1(*evidence_args, declared, content_digest(hedge_witness),
-                                                  hedge_witness.manifest_sha256, hedge_rows_sha256)
+        cross_args = (*evidence_args, declared, content_digest(hedge_witness),
+                      hedge_witness.manifest_sha256, hedge_rows_sha256)
+        evidence = (PreparedBar1MFundedCrossMarketRiskV1(*cross_args, funding_events) if funding_events
+                    else PreparedBar1MCrossMarketRiskV1(*cross_args))
     elif funding_events:
         evidence = PreparedBar1MFundedRiskV1(*evidence_args, declared, funding_events)
     elif len(checks) == 1:

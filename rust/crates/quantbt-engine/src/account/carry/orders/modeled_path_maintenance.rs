@@ -255,7 +255,7 @@ impl CarrySessionV1 {
         }
         if self.modeled_maintenance_is_detection(source_event) {
             let breached = self
-                .modeled_maintenance_proposal(&authority, assessment_at)?
+                .modeled_maintenance_proposal(&authority, assessment_at, source.close_at)?
                 .is_some();
             self.schedule_order_actions(
                 ActorV1::Exchange,
@@ -274,12 +274,14 @@ impl CarrySessionV1 {
         // Earlier modeled touches are already posted on the sealed ledger at
         // close. Only the mark/FX visited by this cursor are installed, and
         // the finite contract requires the cited observations to cover close.
-        let Some(place) = self.modeled_maintenance_proposal(&authority, assessment_at)? else {
+        let Some(place) =
+            self.modeled_maintenance_proposal(&authority, assessment_at, source.close_at)?
+        else {
             return Ok(false);
         };
         if joint
             && self
-                .modeled_maintenance_proposal(&authority, source.close_at)?
+                .modeled_maintenance_proposal(&authority, source.close_at, source.close_at)?
                 .is_none()
         {
             return Err(FinancialErrorV1::InvalidInput(

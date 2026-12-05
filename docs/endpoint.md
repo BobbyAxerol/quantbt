@@ -2462,6 +2462,48 @@ provider must advertise `order_package_atomic_multi_currency_v1` before the acco
 has a local simulation scope. The existing RFQ and modeled spread policies
 retain their single-settlement quote contract.
 
+For a modeled triangle funded by its own fills, select
+`PackagePlan(policy="sim_account_atomic_net_output", ...)`. The legacy
+`TriangularArbSpec` remains schema-only. Use the `FamilyExecutionSpec` route
+above and supply one native attempt with three distinct spot limit trades on
+one account. The first leg requests fixed lots. Each later leg links directly
+to the preceding leg through `after` and a 1/1 `PackageResource` in the currency
+actually received. The resource count, lot cap, price bounds and fee rules
+bound the next fill. Any unspent amount stays in its physical currency.
+
+Given a sequential plan with these currency links and a fixed-lot entry,
+convert its two dependent commands to lot caps before passing it to the same
+family endpoint.
+
+```python
+from dataclasses import replace
+
+def atomic_net_output_plan(sequential_plan, middle_lot_cap, final_lot_cap):
+    entry, middle, final = sequential_plan.nodes
+    dependents = tuple(
+        replace(node, command=replace(node.command, demand_unit="lots", demand_count=cap))
+        for node, cap in zip((middle, final), (middle_lot_cap, final_lot_cap), strict=True)
+    )
+    return replace(
+        sequential_plan, nodes=(entry, *dependents),
+        policy="sim_account_atomic_net_output", locus="native",
+        target_units=1, maximum_attempts=1, recovery_policy="abandon",
+        sweep_currency=None,
+    )
+```
+
+The native provider must advertise `order_package_atomic_net_output_v1`.
+The three fills post at one economic boundary and use actual native fees in
+the base or quote currency of each leg. The profile requires fees fixed
+across volume tiers on participating quote currencies. If a dependent leg
+cannot reserve its size from the preceding leg's net proceeds or cannot fill
+that size, the staged fills, fees, balances and depth roll back. Independent
+orders keep their fills. In audit, inspect `result.summary()["packages"]` for
+`atomic_commits`, `legs` and the account balances. The quantity and fee
+receipts come from `result.native.order_execution`. This local profile uses
+the simulation clock and available book liquidity.
+[Runnable synthetic triangle and rollback cases](../tests/families_q12112/test_triangle_venues.py)
+
 The `1.3.0/0.4.5` release qualified the modeled financed sequential spot
 pair, financed sequential spot triangle, and prefunded fixed-lot atomic
 triangle. The `FamilyExecutionSpec` matrix row uses the historical

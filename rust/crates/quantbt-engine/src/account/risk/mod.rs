@@ -9,6 +9,7 @@ mod tiered;
 mod types;
 mod validation;
 
+pub(crate) use assessment::assess_risk_on_modeled_bar;
 pub use assessment::assess_risk_v1;
 pub use cache::RiskCacheV1;
 pub use types::*;

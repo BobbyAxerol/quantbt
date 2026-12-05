@@ -83635,7 +83635,8 @@ Fixed-lot giữ 11/−10, adjusted valuation giữ 10/−10. Route V4 OHLC
 và OLHC giữ hai MARKET exit tại Open 100 và equity 300 khi chỉ đổi
 Low đến sau 100→60. Giữ vị thế qua Low thì có thanh lý thật trong
 ca đối chứng. Migration giữ hai cơ chế độc lập.
-[Hướng dẫn và oracle #71](../docs/upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md#71-receipt-rebase-hedge)
+[Migration receipt/rebase](../docs/upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md#receipt-units-and-perpetual-hedging) ·
+[Migration V4](../docs/upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md#conditional-portfolio-chronology)
 
 Cặp public `1.3.0/0.4.5` và cặp NEXT-07 tại proof trước đều đạt
 14/14 ca. JUnit public SHA-256
@@ -83646,3 +83647,41 @@ thu hồi 23.224.320 byte và 917 inode. Giữ wheel và logs tại
 `.maturin/next-07/issue71-migration-b57a36e/attempt-002-public`.
 Fixture mô phỏng dùng public pair. Hồ sơ Original giữ theo nguồn
 đã được cấp quyền.
+
+###### Funding cross pool và atomic triangle · Exit runtime local
+
+- **Funding.** Profile delayed hai market chọn một funding pair ở
+  primary trong phút arrival. Funding −9 làm trader cash 165 sau IOC
+  và giữ shortfall 1,4. Funding +18 giữ protection khi pool hồi phục.
+  Lot hint 97 vẫn giữ actual fixing 10. Bút toán C5 và receipt C5+25 ns
+  tách riêng. Hai feedback policies khớp one-shot, warm và detached
+  ở hai cut trước payment và trước publication. Stale hedge tại seal
+  vẫn giữ funding đã book và chặn IOC khi breach cần ghi sổ.
+  [Guide](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md#next07-pooled-funding)
+- **#70.** `sim_account_atomic_net_output` dùng actual available net
+  sau phí từ leg trước. A100 → B198 → C588,06 → A97,0299. Cùng một
+  workspace giữ reserve, fee, depth và 3 fills đến commit. Thiếu depth
+  tại leg 2 hoặc 3 giữ opening và fill độc lập. Kiểm warm/cold cho cả
+  commit và reject. `TriangularArbSpec` legacy dùng migration sang
+  native family. [Hướng dẫn #70](../docs/endpoint.md#native-spot-package-migration)
+- **First divergence.** Attempt đầu đã book funding đúng nhưng
+  maintenance ở arrival bị guard valuation chặn vì mốc ledger C5.
+  Model giữ riêng mốc ledger và cursor độ tươi mark/FX. Attempt sau
+  đã qua economics, phát hiện report reason có thật trên OHLC chưa
+  nằm trong codec labels, làm checkpoint cả profile unfunded lỗi.
+  Bổ sung đúng chuỗi vào tập finite labels. Fixture detached dùng
+  đúng constructor manifest hiện hành. Giữ đủ ba build, lỗi và
+  kết quả. Test cuối focused đạt 22/22 trên native ELF local; lượt
+  regression trước đạt 140 ca, 1 predecessor skip và 4 lỗi checkpoint
+  đã chẩn đoán.
+- **Hedge cùng instrument.** H1 gom invariant bound lots và giữ
+  one-way reversal. H2–H5 còn mở. Chốt giao contract theo canonical
+  `(physical account, instrument, side)`, một cash ledger, Net packet
+  V1/V2 giữ bytes và root identity, packet hedge có version riêng.
+  Gate đầu tiếp theo là recorded-fact Long/Short trên shared ledger,
+  sau đó matching/reserve, funding/margin/liquidation và side-aware
+  restore. [Binding và oracle hedge](QUANTBT_HEDGE_MODE_SAME_INSTRUMENT_GUIDE_VI.md)
+
+Artifact runtime local và bằng chứng nằm trong
+`.maturin/next-07/domain-debts-cdbdff0`. Direct wheel và sdist rebuild
+tiếp tục được kiểm trên cùng ELF của source đã ghim.

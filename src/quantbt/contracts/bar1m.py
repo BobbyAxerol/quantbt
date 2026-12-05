@@ -226,9 +226,8 @@ class Bar1MCloseInputsV1:
             cross.__post_init__()
             _check(cross.instrument_id != self.instrument_id
                    and cross.base_asset_id not in (self.base_asset_id, self.quote_asset_id)
-                   and cross.mark_points.clock_origin_ns == self.clock_origin_ns
-                   and not active.funding_pairs,
-                   "BAR1M_CROSS_MARKET_SOURCE", "cross_market", "declare distinct market identities and common clocks without funding")
+                   and cross.mark_points.clock_origin_ns == self.clock_origin_ns,
+                   "BAR1M_CROSS_MARKET_SOURCE", "cross_market", "declare distinct market identities and common clocks")
         for name in ("instrument_id", "base_asset_id", "quote_asset_id"):
             require_identifier(getattr(self, name), name)
         _check(self.base_asset_id != self.quote_asset_id, "MARKET_ASSET_MISMATCH", "quote_asset_id",

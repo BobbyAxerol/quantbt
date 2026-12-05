@@ -65,7 +65,9 @@ impl CarrySessionV1 {
             return invalid("ATOMIC_UNSUPPORTED_SCOPE_OR_UNITS");
         }
         let orders = self.atomic_orders()?;
-        let multi_currency = state.spec.policy == PackagePolicyV1::SimAccountAtomicMultiCurrency;
+        let net_output = state.spec.policy == PackagePolicyV1::SimAccountAtomicNetOutput;
+        let multi_currency =
+            net_output || state.spec.policy == PackagePolicyV1::SimAccountAtomicMultiCurrency;
         if multi_currency
             && (state.spec.nodes.len() != 3
                 || state.spec.net_limit_count.is_some()
@@ -83,6 +85,7 @@ impl CarrySessionV1 {
         let mut symbols = BTreeSet::new();
         let mut spent_assets = BTreeSet::new();
         let mut received_assets = BTreeSet::new();
+        let mut previous_output = None;
         for node in &state.spec.nodes {
             let PackageLegActionV1::Trade(command) = &node.action else {
                 return invalid("ATOMIC_FINANCIAL_LEG_UNSUPPORTED");
@@ -95,9 +98,8 @@ impl CarrySessionV1 {
             };
             if place.account != state.spec.account
                 || ratio <= 0
-                || node.resource.is_some()
                 || node.recovery
-                || !node.after.is_empty()
+                || !net_output && (node.resource.is_some() || !node.after.is_empty())
                 || place.post_only
                 || !symbols.insert(place.symbol)
             {
@@ -130,6 +132,28 @@ impl CarrySessionV1 {
                     || !received_assets.insert(received)
                 {
                     return invalid("ATOMIC_MULTICURRENCY_SPOT_CYCLE_REQUIRED");
+                }
+                if net_output {
+                    if let Some(resource) = &node.resource
+                        && (resource.currency != spent || previous_output != Some(spent))
+                    {
+                        return invalid("ATOMIC_MULTICURRENCY_SPOT_CYCLE_REQUIRED");
+                    }
+                    if let Some(frontier) = fee_frontier {
+                        let selected = self.package_trade_binding(place, frontier.available_at)?;
+                        if selected
+                            .maker_fees
+                            .iter()
+                            .chain(&selected.taker_fees)
+                            .any(|fee| {
+                                fee.currency != u32::from(spent.0)
+                                    && fee.currency != u32::from(received.0)
+                            })
+                        {
+                            return invalid("ATOMIC_NET_OUTPUT_FEES");
+                        }
+                    }
+                    previous_output = Some(received);
                 }
             } else {
                 let settlement = self.order_quote_currency(binding)?;

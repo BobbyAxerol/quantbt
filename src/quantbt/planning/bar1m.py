@@ -21,7 +21,8 @@ from ..core.liquidity_execution import (
 )
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
 from ..core.order_maintenance import (
-    BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_DETECTION_KIND, KIND as MAINTENANCE_KIND,
+    BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY, BAR1M_DETECTION_KIND,
+    KIND as MAINTENANCE_KIND,
 )
 from ..metrics._financial_wfo_identity import request_identity
 from .bar1m_active_maintenance import (CONTRACT as ACTIVE_MAINTENANCE_CONTRACT, PreparedBar1MActiveRiskV1,
@@ -365,6 +366,11 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
             if BAR1M_CROSS_POOL_DELAYED_CAPABILITY in required:
                 provenance.update(scope="EXECUTION_LINEAR_TWO_MARKET_SHARED_GROSS_POOL_DELAYED_MAINTENANCE",
                                   native_cross_pool_delayed_maintenance=BAR1M_CROSS_POOL_DELAYED_CAPABILITY)
+            if BAR1M_CROSS_POOL_FUNDING_CAPABILITY in required:
+                provenance.update(
+                    scope="EXECUTION_LINEAR_TWO_MARKET_SHARED_GROSS_POOL_FUNDED_DELAYED_MAINTENANCE",
+                    native_cross_pool_funding=BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+                )
     plan = ExecutionPlan(contract, WorkloadClass.PYTHON_CALLBACK, BackendKind.RUST,
         BackendDecisionReason.EXPLICIT_RUST_CERTIFIED, StrategyMode.PYTHON_CALLBACK_COMPAT, RunProfile.AUDIT,
         OutputRequirements(dense_paths=PathMask.NONE, fill_detail=DetailLevel.FULL, event_detail=DetailLevel.FULL,

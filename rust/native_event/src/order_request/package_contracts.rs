@@ -125,6 +125,7 @@ pub(super) fn validate(
                 if atomic(spec.policy)
                     && (!matches!(place.demand, OrderDemandV1::Lots(_))
                         || node.resource.is_some()
+                            && spec.policy != PackagePolicyV1::SimAccountAtomicNetOutput
                         || node.recovery
                         || spec.hedge.is_some())
                 {

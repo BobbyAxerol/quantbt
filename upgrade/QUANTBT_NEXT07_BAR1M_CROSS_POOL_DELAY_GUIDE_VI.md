@@ -156,3 +156,32 @@ negative control khi về sau mới breach, giữ contract hai bước hiện c�
 và oracle sau NEXT-06. Khi được duyệt, mở nhánh triển khai từ đúng release
 lineage. Sửa theo ownership ở §2, hoàn tất exit ở §5 và đưa bằng chứng
 vào unified plan trước khi mở pooled funding.
+
+<a id="next07-pooled-funding"></a>
+## 7. Funding primary trước arrival trong cross pool
+
+Trên profile delayed two-market đã nghiệm thu, khai một
+`Bar1MFundingInputsV1` cho account giao dịch và primary instrument.
+Fixing và payment đều nằm trong phút arrival, với fixing economic
+trước payment economic và payment available trước arrival. Mandate
+arrival phải cite payment cùng quotes, marks và FX đã được nhận theo
+contract hiện có. Carry ledger lấy signed lots thật tại fixing và
+đối chiếu lot hint. Funding rate và fixing reference là facts của
+nguồn funding, tách khỏi reporting FX. Ghi tiền bằng settlement
+currency tại seal, và dùng receipt muộn hơn khi nguồn funding chưa
+đến phía client. Giữ khả năng đọc riêng phí giao dịch, funding, FX và
+cash từ journal chuẩn.
+
+| Ca | Kỳ vọng theo settlement currency |
+| --- | --- |
+| Debit, rate 1%, fixing 90, actual long 10 | Funding −9. Sau IOC 4@95, cash trader 165/donor 10, vị thế +6/−10, NAV 15, MM 16,4, shortfall 1,4. Phí IOC 2 tách riêng. |
+| Credit, rate −2%, fixing 90, actual long 10 | Funding +18. Pool NAV 24 vượt MM 20, giữ protection và hai vị thế, cash trader/donor 214/10. |
+| Cutoff, restore và replay | Cut tại fixing khi chưa payment, và C5+20 ns khi chưa tới receipt +25 ns. Đích cùng tiền và fill với one-shot, một payment duy nhất và thông tin client theo receipt. |
+| Scope guard | Hedge instrument, donor, payment tại/sau arrival hoặc nhiều pair bị từ chối. Released ELF thiếu capability tổ hợp bị từ chối trước tạo owner. |
+
+Capability `bar1m_cross_pool_funding_v1` thuộc cả full plan và prefix.
+Risk, funding, order matching và cash vẫn nằm cùng native account.
+Phạm vi này giữ profile two-market one-way, cùng đồng settlement,
+one primary fixing/payment, và BAR1M opt-in.
+[Unified plan](implement.md#next-07-four-business-debts) ·
+[Funding fixture](../tests/q12116/test_oma_bar1m_cross_pool_funding.py)

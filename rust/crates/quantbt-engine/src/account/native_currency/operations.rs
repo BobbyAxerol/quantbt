@@ -373,7 +373,7 @@ impl FinancialAccountV1 {
                 price,
             } => {
                 self.validate_position(*account, *instrument)?;
-                if *lots == 0 || lots.unsigned_abs() > 9_007_199_254_740_991 {
+                if *lots == 0 || !fits_exact_position_lots(*lots) {
                     return Err(FinancialErrorV1::InvalidInput("position lots"));
                 }
                 let definition = &self.plan.instruments[instrument.0 as usize];
@@ -389,10 +389,7 @@ impl FinancialAccountV1 {
                     .or_else(|| self.state.positions.get(&key))
                     .copied()
                     .unwrap_or_default();
-                let new_lots = add(old.lots, *lots)?;
-                if new_lots.unsigned_abs() > 9_007_199_254_740_991 {
-                    return Err(FinancialErrorV1::Overflow);
-                }
+                let new_lots = position_lots_after_fill(old.lots, *lots)?;
                 let old_qty = decimal_float(definition.quantity_quantum.amount(old.lots)?)?;
                 let qty = decimal_float(definition.quantity_quantum.amount(*lots)?)?;
                 let multiplier = decimal_float(definition.multiplier)?;
