@@ -537,7 +537,27 @@ maintenance check. Where the installed native declares
 `modeled_bar_path_cross_market_maintenance_v1`, use
 `Bar1MCrossMarketInputsV1` for the separate two-market, same-settlement
 profile with a prior-seal hedge entry. Use its independent mark inputs
-and executable primary-side quotes. Physical hedge sides, pooled
-funding, and delayed pooled maintenance have separate acceptance gates.
+and executable primary-side quotes. Physical hedge sides and pooled
+funding have separate acceptance gates.
 [Two-market profile](upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md#bar1m-coherent-cross-market-maintenance) ·
 [Unified plan and tests](../upgrade/implement.md#a206r--cross-gross-mô-phỏng-và-thanh-lý-có-arrival-riêng)
+
+### Delayed maintenance on the two-market pool
+
+An installed native descriptor with
+`bar1m_cross_pool_delayed_maintenance_v1` accepts one
+`bar1m_maintenance_detection` and its linked arrival inside the next
+execution minute. Use the same optional BAR1M route and cross-market
+inputs. The quote-free check records breach using the marks and FX
+available at detection. At arrival, the native ledger reassesses risk
+and uses the eligible primary-side quote. A recovery retains working
+protection. A remaining breach can retire that protection and place
+one reduce-only IOC. Fees, realized PnL and cash follow actual fills at
+the close. Client feedback waits for the declared receipt clock.
+
+Use this profile for one trading account and one collateral-only
+account with two one-way linear instruments in the same settlement
+currency. The public release pair `1.3.0/0.4.5` reports the missing
+combined capability before it opens a session. [Profile, examples and
+limits](../upgrade/QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
+[Installed phase evidence](../upgrade/implement.md#next-07-delayed-cross-pool-exit)

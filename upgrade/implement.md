@@ -83444,3 +83444,79 @@ và chạy lại. JUnit cuối SHA-256
 Cleanup giữ đủ hash và thu hồi 22.675.456 byte cùng 50 inode. Receipt
 SHA-256 `abb835c9babd55ae683ff366fecdc52e0d82dba0235f504c23854c17d2d68d03`.
 Runtime trên native ELF mới và hai vai trò installed vẫn chờ exit.
+
+<a id="next-07-delayed-cross-pool-exit"></a>
+##### NEXT-07 · Nghiệm thu nghiệp vụ delayed cross pool
+
+**Kết quả.** `PASS_SCOPED` cho một detect/arrival qua hai phút liền
+nhau trong gross pool BAR1M hai linear markets, one-way, cùng settlement
+currency, một account giao dịch và một account collateral-only. Detection
+quote-free tại C3+22 s, pending qua C4. Arrival tại C4+28 s định giá lại
+pool trên cùng ledger. Bút toán thực commit ở C5, client nhận tại
+C5+20 ns. C5+19 ns vẫn giữ view đã công bố trước đó. Full BAR1M tiếp tục
+được chọn qua opt-in.
+[Hướng dẫn SDK](../docs/ohlcv_execution.md#delayed-maintenance-on-the-two-market-pool)
+
+| Ca | Actual theo settlement currency |
+| --- | --- |
+| Partial theo bid 4@95 | Cash trader/donor 174/10, vị thế +6/−10, realized −20, phí IOC 2, tổng phí 6. NAV 24, MM 16,4, headroom 7,6. IOC kết thúc 4 filled, 0 working, 6 unfilled. |
+| Pool hồi phục | Cash 196/10, vị thế +10/−10, NAV 106, MM 19, headroom 87. Working protection được giữ. |
+| Thiếu depth hoặc quote sai phía | Cash 196/10, vị thế +10/−10, NAV 6 và MM 20. IOC ghi `NO_TRADABLE_REMAINDER` 0/0/10. Protection thuộc primary được retire theo hợp đồng. |
+| Hedge mark hết tuổi từ arrival đến commit | Terminal tại cửa publication, giữ hai entry fills. Không phát sinh IOC, fee hoặc retire protection sau lỗi. |
+
+**Bằng chứng.** Source `f93f5a7ffb48c32a1d629c44d7c1a6687d75f52f`,
+tree `00a8fd65a691e5423d6801e5036a1becee81c261`. ELF local CPython
+3.12 SHA-256 `35aa2d7bd282bdeb0b15f54cf2610edc4b873fb0751896518534a231c8b4ebf6`
+khớp ELF đóng trong native wheel
+`3e011f5eeddb25960d11c75ae465b3cebe9f6620dbf9dee88f11b309e9e44cf7`
+trên cả hai vai trò. Direct wheel
+`4a2486fe99595f7fc737b498133b0478a7657716906eeed05c39e70206f9c064`.
+Sdist `7933aabb646209e499d952d032de4253c8e0e6f37fabd0357b33b6784af92c0f`
+và wheel dựng lại
+`c00c16de53c29cd938269743963d147f848611ab6bacf38df0f4082b062289bb`.
+Source runtime và ABI giữ nguyên giữa các lần sửa fixture. Fixture cuối
+SHA-256 `0d9b142be7569941d3bbade637cdbea6330f34925c4e7474b777be90e32ac8f8`.
+
+- Direct wheel đạt 97 ca, gồm 47 ca NEXT-07 và 50 ca lifecycle,
+  terminal publication, restore hoặc COR-12. Wheel dựng lại từ sdist
+  đạt 47/47 ca NEXT-07. Cả hai có 89 ca predecessor đã đạt cùng ELF ở
+  lượt đầu. Case chỉ chạy trên ELF predecessor được gọi riêng và đạt
+  1/1 với candidate core wheel. Thông tin exact origin, member hashes,
+  mã thoát và test node IDs nằm trong biên nhận installed.
+- OHLC và OLHC cùng hai feedback policies giữ đúng clocks và economics.
+  Warm và detached restore qua C4 hoặc C5+19 ns khớp kết quả one-shot.
+  Request lặp trả đúng receipt, request khác cùng retry token bị từ
+  chối, và future suffix không đổi dữ kiện đã seal. Chứng minh ledger
+  cùng provenance quote và report. RI/APF đọc fill tại cutoff receipt
+  mà không chạy lại engine. Quick native cash từ chối đúng scope.
+- Lượt đầu ghi 21 lỗi fixture trên mỗi vai trò. First divergence là
+  pagination clock ở hàng 64, suy diễn sai retry idempotent, và chờ mã
+  lỗi nội bộ của terminal. Lượt kế tiếp xác định TP cấu hình chưa tạo
+  working child, sau đó fixture hạ trigger xuống 150, giữ limit 175.
+  Child thực sự working qua seal và bài kiểm xác nhận cancel đúng ID
+  hoặc giữ child khi pool hồi phục. Giữ nguyên biên nhận FAIL và PASS.
+- Native CI trên cùng source SHA đạt 3/3 ở CPython 3.11, 3.12 và 3.13,
+  gồm Rust format, lint, workspace tests, native suite và installed
+  smoke. Bộ artifact CPython 3.12 đã kiểm đủ SHA-256 và exact checkout
+  trong thư mục `hosted`; ELF hosted
+  `6f85c92c262a6ab97f0bdd8aa8f65d6c78ba133805ee7064d14ed8bd5afd2ec8`.
+  Phép kiểm kinh tế installed ở bảng trên dùng ELF local đã ghi.
+  [Native CI](https://github.com/BobbyAxerol/quantbt/actions/runs/47518205343)
+
+**Cleanup.** Giữ artifact exact, log, JUnit, biên nhận và build target
+đang dùng. Thu hồi bản export source tạm, consumer environment, Numba
+cache và thư mục temp. Free bytes tăng 301.592.576, inode trống tăng
+12.890. Receipt SHA-256
+`5978cc8dbb21daa61fdb20467d764fdb91941387a4394e2ea1ba64328c2aa453`.
+Bằng chứng ở `.maturin/next-07/verify-f93f5a7`.
+
+**Nghiệp vụ tiếp theo.** Q121 carry và OMA chốt funding trên một primary
+instrument trong pool đã nghiệm thu. Ưu tiên oracle có entitlement
+trước arrival, payment đã khả dụng trước arrival và cùng settlement.
+Ví dụ position +10, mark 90 và rate 1% cho debit 9. Với cùng IOC 4@95,
+cash trader còn 165, NAV còn 15 và shortfall 1,4 tại C5. Ghim signed
+position, rate/FX vintage, fee riêng, một lần ghi funding qua restore,
+và ledger/receipt clocks. Đây là giá trị kỳ vọng khi thiết kế funding,
+chưa phải kết quả runtime. Physical hedge sides, nhiều pool/mandate,
+funding trên hedge và venue/paper/live theo các gate riêng.
+[Guide và debt](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md#6-phạm-vi-tiếp-theo-và-theo-dõi-debt)

@@ -17,6 +17,7 @@ import pytest
 from quantbt.backends.bar1m_stream_adapter import Bar1MCloseCheckpointV1, Bar1MCloseStreamV1
 from quantbt.contracts._shared import ContractError
 from quantbt.contracts.bar1m import Bar1MExecutableQuoteV1
+from quantbt.contracts.contingent import LevelSpecV1
 from quantbt.contracts.data import DataIntervalV1
 from quantbt.core.liquidity_execution import MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY
 from quantbt.core.order_execution import FEEDBACK_POLICIES
@@ -36,7 +37,7 @@ from .test_oma_bar1m_cross_margin import case as single_market_pool
 from .test_oma_bar1m_cross_minute_maintenance import cross_minute_case
 from .test_oma_bar1m_multi_close import C4
 from .test_oma_bar1m_public_close import ASSETS
-from .test_oma_joint_funding_risk import _clock, _clock_events, _rows
+from .test_oma_joint_funding_risk import _clock, _rows
 from .test_physical_action_partial_cancel import _order_state
 
 
@@ -60,8 +61,11 @@ def delayed_pool_case(*, path="OHLC", left=("100", "90", "90"), right=("100", "1
     component = request.financial
     orders = component.order_bundle
     task, = orders.algorithm_bundle.tasks
+    # The 160 high triggers a 150 take-profit, but the 175 limit remains working.
+    take_profit, = task.policy.take_profits
+    policy = replace(task.policy, take_profits=(replace(take_profit, trigger=LevelSpecV1("distance_ticks", 50)),))
     orders = replace(orders, decision_times=(C3 + 19, C5 + 19), algorithm_bundle=replace(
-        orders.algorithm_bundle, tasks=(replace(task, deadline_at=END + 10),)))
+        orders.algorithm_bundle, tasks=(replace(task, policy=policy, deadline_at=END + 10),)))
     request = replace(request, financial=replace(component, as_of=END, order_bundle=orders,
         risk_request=replace(component.risk_request, frame=replace(component.risk_request.frame, as_of=END))))
 
@@ -113,6 +117,20 @@ def _assert_ledger(result, *, sell_lots, primary_mark, hedge_mark):
         [(1, 2), (1, 2)] + ([(1, 2)] if sell_lots else []))
 
 
+def _clock_events(result):
+    limits = result.financial_audit_metadata()["page_limits"]
+    events = {}
+    start = 0
+    while start is not None:
+        page = result.native.financial_actual_clock_page_v2(
+            "events", start, limits["page_rows"], limits["maximum_page_cells"])
+        for row in page["rows"]:
+            assert row["event_id"] not in events
+            events[row["event_id"]] = row
+        start = page["next_start"]
+    return events
+
+
 @pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
 @pytest.mark.parametrize("path", ("OHLC", "OLHC"))
 @pytest.mark.parametrize("options,terminal,sell_lots", (
@@ -148,18 +166,24 @@ def test_public_delayed_pool_uses_cursor_valuation_and_arrival_depth(feedback, p
     assert _clock(clocks[DETECTION_EVENT]) == (DETECTION_AT,) * 3
     assert _clock(clocks[ARRIVAL_EVENT]) == (ARRIVAL_AT,) * 3
     assert clocks[DETECTION_EVENT]["dispatch_ordinal"] < clocks[ARRIVAL_EVENT]["dispatch_ordinal"]
-    arrival_reports = [row for row in reports(result) if row["order_id"] == ARRIVAL_ORDER]
-    retired = [row for row in reports(result) if row["reason"] == "MODELED_BAR_MAINTENANCE_CANCEL"]
-    assert all(row["order_id"] != DETECTION_ORDER for row in reports(result))
+    journal = reports(result)
+    child, = [row for row in journal if row["report_kind"] == 1 and row["economic_at"] == C4]
+    child_id = child["order_id"]
+    assert child_id not in (ENTRY, HEDGE_ORDER, DETECTION_ORDER, ARRIVAL_ORDER)
+    arrival_reports = [row for row in journal if row["order_id"] == ARRIVAL_ORDER]
+    retired = [row for row in journal if row["reason"] == "MODELED_BAR_MAINTENANCE_CANCEL"]
+    assert all(row["order_id"] != DETECTION_ORDER for row in journal)
     if terminal is None:
         assert not arrival_reports and not retired
+        filled, working, _, _ = _order_state(result, child_id)
+        assert filled == 0 and working > 0
     else:
         end, = [row for row in arrival_reports if row["reason"] == terminal]
         assert (end["filled_count"], end["terminal_unfilled_count"]) == (sell_lots, 10 - sell_lots)
         assert _order_state(result, ARRIVAL_ORDER) == (sell_lots, 0, "Terminal", "None")
-        assert retired
-        assert all(row["order_id"] not in (HEDGE_ORDER, ARRIVAL_ORDER) for row in retired)
-        assert all(row["report_id"] < end["report_id"] for row in retired)
+        cancel, = retired
+        assert cancel["order_id"] == child_id and cancel["report_id"] < end["report_id"]
+        assert _clock(cancel) == (C5, C5, C5 + 20)
     if sell_lots:
         reduction, = [row for row in fills(result) if row["order_id"] == ARRIVAL_ORDER]
         assert (reduction["side"], reduction["fill_price_ticks"], reduction["fill_delta_lots"]) == (-1, 95, 4)
@@ -237,9 +261,12 @@ def test_delayed_pool_warm_and_detached_restore_post_and_publish_once(feedback, 
         assert not any(view[0] >= C5 + 20 for view in actor.views)
         assert _rows(initial, "account.fees") == _rows(expected, "account.fees")[:2 if cutoff == C4 else 3]
         checkpoint = warm.checkpoint(caller_schema=CALLER, caller_state=json.dumps(actor.views).encode())
-        warm.append(END, expected_generation=0)
-        with pytest.raises(ValueError, match="stale stream generation"):
-            warm.append(END, expected_generation=0)
+        admission = warm.append(END, expected_generation=0)
+        assert admission["generation"] == 1
+        assert warm.append(END, expected_generation=0) == admission
+        with pytest.raises(ValueError, match="conflicting admission retry witness"):
+            warm.append(END - 1, expected_generation=0)
+        assert warm.state()["generation"] == 1
         warm.drain(actor)
         assert _terminal_facts(warm.result(finalize=True)) == _terminal_facts(expected)
         assert actor.views == expected_actor.views
@@ -298,8 +325,19 @@ def test_delayed_pool_refuses_posting_when_hedge_mark_expires_after_arrival():
     feedback = FEEDBACK_POLICIES[0]
     request, market = delayed_pool_case(right=("110", "110", "110"), hedge_expires_before_close=True)
     prepare_bar1m_close(request, market, feedback_policy=feedback)
-    with pytest.raises(ValueError, match="MODELED_BAR_CROSS_MARKET_PRICE_COVERAGE"):
+    with pytest.raises(ValueError, match="MODELED_BAR_PATH_EXECUTION_TERMINAL") as fault:
         _execute(request, market, feedback)
+    native = fault.value.quantbt_financial_partial
+    partial = SimpleNamespace(native=native)
+    assert native.order_execution.original_fill_count == 2
+    assert {row["order_id"] for row in fills(partial)} == {ENTRY, HEDGE_ORDER}
+    assert all(row["order_id"] != ARRIVAL_ORDER and row["reason"] != "MODELED_BAR_MAINTENANCE_CANCEL"
+               for row in reports(partial))
+    assert not any("maintenance" in row for row in native.modeled_bar_path_fills_v1()["rows"])
+
+    # The same breach and quote can post when the hedge point covers close.
+    covered, _ = _execute(*delayed_pool_case(right=("110", "110", "110"), detection_hedge_late=True), feedback)
+    _assert_ledger(covered, sell_lots=4, primary_mark="90", hedge_mark="110")
 
 
 @pytest.mark.parametrize("mutation,error", (
