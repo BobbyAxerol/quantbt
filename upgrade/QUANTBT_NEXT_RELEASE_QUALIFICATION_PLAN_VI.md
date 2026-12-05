@@ -454,9 +454,9 @@ Goal hoàn tất khi NEXT-01–05 đạt exit bắt buộc trên artifact tươn
 > Tôi duyệt một lần toàn bộ NEXT-01 đến NEXT-05 theo §10 của guide và unified `upgrade/implement.md`. Goal `quantbt-next-01-05-qualification`. Tự triển khai, xử lý gap trong NEXT-00, nghiệm thu từng phase, gắn bằng chứng CI, cleanup và commit. Được push fast-forward nhánh ứng viên, mở draft PR vào dev và chạy lại CI xác minh đúng scope. Tái dùng ba reviewer khi có việc độc lập. Hoàn tất cả năm phase rồi trình exact SHA/tree, artifact, nợ còn lại và gói duyệt NEXT-06 riêng.
 
 <a id="next-06-review-packet"></a>
-## 11. NEXT-06 · Dự thảo gói duyệt chứng nhận và phát hành
+## 11. NEXT-06 · Gói trình duyệt chứng nhận và phát hành
 
-Gói riêng này được trình sau khi đủ exit của §10. Dùng SHA/tree ứng viên đã ghim trong mục nghiệm thu mới nhất của unified plan, đối chiếu với draft PR #75 vào `dev` và biên nhận CI/artifact cùng tuple. PR tham chiếu #69–#72. [Nhật ký ứng viên](implement.md#next-01-05-candidate-after-allowlist) · [PR #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+§10 đã đạt trên `c79f77639fdf23c8d2dc9e0219f25e64b9724ad2`, tree `644660a09ec48e6de928f4acc19c581ead33832d`. Draft PR #75 vào `dev` có đủ 27 check xanh. Biên nhận CI/artifact cùng tuple và disposition #69–#72 nằm trong unified plan. [Exit NEXT-01–05](implement.md#next-01-05-qualification-exit) · [PR #75](https://github.com/BobbyAxerol/quantbt/pull/75)
 
 | Thứ tự | Phạm vi đề xuất và exit |
 | --- | --- |
@@ -466,3 +466,5 @@ Gói riêng này được trình sau khi đủ exit của §10. Dùng SHA/tree �
 | 4 · Nghiệm thu từ index và bàn giao | Cài mới public pair, kiểm PyPI resolver, import, ELF, capability, QMS và các route đã cam kết. Lưu các report public consumer, release manifest, hash artifact và rollback receipt. Đóng issue theo disposition đã chốt và dẫn PR/biên nhận tương ứng. Cleanup theo runbook. [Public consumer và rollback](../docs/testpypi_release_checklist.md) |
 
 Giữ phạm vi theo bảng §9.2–9.3. Full BAR1M, pooled delay/funding rộng hơn, physical hedge, venue/paper/live và R05 whole-study/same-work giữ trong sổ nợ theo từng claim. RI-10 production giữ `PLAN_ONLY` và RI-F giữ zero looks. Release notes nêu các profile V4 và BAR1M opt-in đã kiểm, cùng typed refusal và hướng dẫn rollback tương ứng.
+
+> Tôi duyệt riêng NEXT-06 theo §11 cho PR #75 từ ứng viên `c79f776`. Chốt disposition #69–#72, chuẩn bị và chứng nhận cặp phát hành đề xuất `1.3.0/0.4.5`, chạy lại các cổng trên pin phát hành và giữ scope §9.2–9.3. Sau khi đủ gate, thực hiện merge được bảo vệ, tag, publish native trước core, nghiệm thu từ PyPI và ghi receipt cùng rollback vào unified plan. Dùng TestPyPI ở chế độ validate-only cho gói này.

@@ -83019,3 +83019,53 @@ Gói QMS CPython 3.12 có ba artifact và chín receipt
 installed đã đối chiếu. Đã đính phần kỹ thuật của
 bảy hàng RI 01/11/12/19/27/28/29. RC validate-only
 là cổng còn chạy. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-04--biên-nhận-kỹ-thuật-trên-c79f776)
+
+<a id="next-01-05-qualification-exit"></a>
+##### NEXT-01–05 · Exit qualification đã đạt
+
+Ngày 05-12-2026 UTC. Ứng viên
+`c79f77639fdf23c8d2dc9e0219f25e64b9724ad2`,
+tree `644660a09ec48e6de928f4acc19c581ead33832d`.
+Hai role installed đạt 455/455 mỗi role trên cùng ELF.
+Core, Native, Nightly và RC validate-only đều đạt trên
+exact pin. PR nháp #75 có 27/27 check xanh, gồm
+3 Core, 3 Native, 15 Native Platform và 6 QMS.
+Cây merge dự kiến `02e6437` khớp tree ứng viên.
+[Artifact local](#next-01-05-candidate-after-allowlist) ·
+[PR #75](https://github.com/BobbyAxerol/quantbt/pull/75)
+
+RC đạt 43.157 ca qua 211 shard. Roster chuyển đúng
+560 node V3 và 268 node Core archive, có kiểm tra
+manifest của Core archive. Đã xác minh source pin,
+native identity và hai QMS receipt cài độc lập từ
+wheel/sdist với bốn consumer mỗi role. Build đạt.
+GitHub ghi job Publish là `skipped`. [RC validate-only](https://github.com/BobbyAxerol/quantbt/actions/runs/47403610516)
+
+Ba job Core và lượt RC trên `dc1315f` giữ nguyên log
+211 shard và cùng một lỗi allowlist ở shard 188.
+Run trên `c79f776` giữ kết quả của ca đã sửa và
+toàn bộ roster. Core/Native/Nightly/RC artifacts và
+QMS CPython 3.12 đã được kiểm hash. Cleanup thư mục
+tải giữ 186 file đã băm và thu hồi một inode.
+
+Biên nhận hợp nhất SHA-256
+`96d820b5a5a0c2a65f4eec06461686f81f829693efb16d82d480e48f337ff0a1`.
+Manifest hosted SHA-256
+`1a9cb8aabc071d20c8e853420d38642c058f11916063ebec016961b1e476a81f`.
+Biên nhận cleanup hosted
+`ebb4c535af49583279e7c2544e3fc9557943068e408500e44409112bf063e68a`.
+Nguồn của các biên nhận là pin đã thử. Commit ghi
+nhật ký được tạo riêng sau pin.
+
+**Bàn giao.** #69, #70 và hai clause #71 đã có phép
+thử theo NEXT-00. #72 đạt route Diagnostics read-only
+và chờ maintainer chốt có đóng issue theo phạm vi
+này. R04/R05 và phase Q121 16.7–16.8 giữ nợ theo
+workload đã khai. Full BAR1M, pooled delay/funding
+rộng hơn, cross-venue/hedge và evidence venue/paper/live
+giữ theo scope và owner trong guide. RI ghi phần
+kỹ thuật cho bảy hàng CI, giữ 29 signoff phát hành
+`OPEN`, RI-10 `PLAN_ONLY` và zero RI-F looks.
+Gói NEXT-06 giữ quyết định chứng nhận, đổi version,
+merge, tag, publish và nghiệm thu từ index.
+[Gói trình duyệt NEXT-06](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)

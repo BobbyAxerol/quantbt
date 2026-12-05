@@ -191,7 +191,7 @@ chưa nạp native. [Unified plan](../../../upgrade/implement.md#next-01-05-cand
 | 19 | Actual native package #69/#70 và delayed BAR receipt vào APF. Quick kiểm cash, FX, membership và cutoff trên fixture của cùng account. |
 | 27 | Tám phép kiểm provider vintage, budgets, chunk/resume và cold checkpoint. Profile production tiếp tục theo provider tuple và owner của Step 58. |
 | 28 | APF #72 và các ca Quick/Research/Forward qua SDK, archive và CLI. Các gói trên PR đạt trên cả sáu job QMS. |
-| 29 | Bảng 216 requirement và 64 disposition V1.2, cùng biên nhận source, rollback và candidate artifacts của phạm vi đã chạy. RC validate-only còn theo dõi ở cổng NEXT-01. |
+| 29 | Bảng 216 requirement và 64 disposition V1.2, cùng biên nhận source, rollback và candidate artifacts của phạm vi đã chạy. RC validate-only đạt cùng pin, gồm hai receipt QMS cài từ wheel và sdist. |
 
 Manifest Core/Native/Nightly SHA-256
 `8486ced20312b4c062b9537585e98520d23c929b94ea2d09f36ab90e81f08933`.
@@ -200,3 +200,7 @@ Bảy hàng trên ghi phần kỹ thuật theo fixture và profile
 Original, signed cash/FX, membership và archive thực
 giữ điều kiện theo từng owner. RI-10 production là
 `PLAN_ONLY` và RI-F giữ zero looks. [Core](https://github.com/BobbyAxerol/quantbt/actions/runs/47403592186) · [Native](https://github.com/BobbyAxerol/quantbt/actions/runs/47403597257) · [QMS PR](https://github.com/BobbyAxerol/quantbt/actions/runs/47403599976)
+
+Biên nhận hợp nhất sau khi RC đạt có SHA-256
+`96d820b5a5a0c2a65f4eec06461686f81f829693efb16d82d480e48f337ff0a1`.
+[Exit NEXT-01–05](../../../upgrade/implement.md#next-01-05-qualification-exit)
