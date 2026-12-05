@@ -2597,6 +2597,49 @@ Routing:
 - `nautilus`: validation adapter for `BasisArbitrageSpec` and
   `StatArbPairSpec` package orders only.
 
+### Same-instrument hedge accounting
+
+The `native_currency_v1` financial owner supports an explicit hedge profile
+for a flat opening account with one positive-price linear instrument and one
+settlement currency. Long and Short can coexist on the same instrument. Both
+legs post to the same cash ledger and contribute their own exposure to gross
+initial and maintenance margin.
+
+Use `quantbt.core.financial_hedge.hedge_order_sides` in a root
+`CarryBundle` and enable complete financial auditing. For recorded fills,
+leave the bindings empty and use `position_fill_by_side`. For scheduled
+native orders, bind each order ID to `"long"` or `"short"`. Trade direction
+and position side are separate. For example, sell reduce-only on Long
+decreases Long and buy reduce-only on Short decreases Short. An amendment
+or cancellation keeps the original order's side. Both sides share the
+instrument book, depth and physical-account buying power.
+
+```python
+from quantbt.core.financial_hedge import hedge_order_sides
+
+hedge = hedge_order_sides(
+    account=0, symbol=0, started_at=0,
+    sides=((10, "long"), (11, "short"), (12, "long")),
+)
+```
+
+Each fixing supplied through `funding_entitlement_by_side` refers to one leg.
+A payment consumes that entitlement into the shared cash ledger.
+`maintenance_by_side` scopes an immediate maintenance IOC to a declared leg
+and uses the existing live gross-risk and executable-quote authority.
+
+Read `position_side` in native position, posting and funding-entitlement audit
+rows. Terminal native position arrays expose `position_sides` (1 for Long,
+2 for Short) alongside the real account and instrument keys. Risk units include
+side labels alongside their quantities. Stream checkpoints use `QBTFC003` for
+a hedge root; existing one-way roots and checkpoints retain their wire format.
+The `financial_physical_hedge_v1` capability requires matching core and native
+support. Use the ordinary profile for one-way reversal. Hedge combinations
+with cross-pool margin, reactive strategies, recorded order reports, legacy
+observation plans, BAR1M, packages and dated product lifecycle remain outside
+this profile. See the [hedge guide and literal oracles](../upgrade/QUANTBT_HEDGE_MODE_SAME_INSTRUMENT_GUIDE_VI.md).
+
+
 ## Multi-Symbol Portfolio
 
 Use this for a position matrix across many symbols.

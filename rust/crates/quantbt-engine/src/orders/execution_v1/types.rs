@@ -1,4 +1,7 @@
-use crate::orders::budget_v1::{OrderFeeRuleV1, OrderQuoteBudgetModeV1};
+use crate::{
+    account::native_currency::PositionSideV1,
+    orders::budget_v1::{OrderFeeRuleV1, OrderQuoteBudgetModeV1},
+};
 use quantbt_domain::{
     ids::{AccountId, CurrencyId, InstrumentId},
     quantity_contract::DecimalQuantumV1,
@@ -134,6 +137,16 @@ pub struct OrderMaintenanceCheckV1 {
     pub command_id: u64,
     pub maximum_lots: i64,
     pub limit_ticks: i64,
+}
+
+pub const HEDGE_ORDER_SIDES_SETUP_EVENT_ID: u64 = (1 << 56) + (5 << 48);
+
+/// Immutable physical position identities, independent of the trade side.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct HedgeOrderSidesV1 {
+    pub account: AccountId,
+    pub symbol: u32,
+    pub position_sides: std::collections::BTreeMap<u64, PositionSideV1>,
 }
 
 /// Events are dispatched by CarrySession's Q121-03 clock. Actor/phase mapping
@@ -367,6 +380,11 @@ pub enum OrderActionV1 {
         arrival_event_id: u64,
         arrival_at: i64,
     },
+    ConfigureHedgeOrderSidesV1(HedgeOrderSidesV1),
+    MaintenanceCheckBySide {
+        authority: OrderMaintenanceCheckV1,
+        position_side: PositionSideV1,
+    },
 }
 
 #[derive(
@@ -550,6 +568,9 @@ impl OrderActionV1 {
     pub fn maintenance_authority(&self) -> Option<&OrderMaintenanceCheckV1> {
         match self {
             Self::MaintenanceCheck(check)
+            | Self::MaintenanceCheckBySide {
+                authority: check, ..
+            }
             | Self::ModeledBarMaintenanceDetectionV1 { check, .. } => Some(check),
             _ => None,
         }
@@ -600,6 +621,7 @@ impl OrderActionV1 {
             | Self::ConfigureLiquidity(_)
             | Self::ConfigureSyntheticDepthStp { .. }
             | Self::ConfigureCampaignEntrySlots(_)
+            | Self::ConfigureHedgeOrderSidesV1(_)
             | Self::ConfigureAlgorithms(_)
             | Self::ConfigureCloseAll(_)
             | Self::ConfigurePackages(_)
@@ -617,6 +639,7 @@ impl OrderActionV1 {
             }
             Self::CloseAllWake { .. }
             | Self::MaintenanceCheck(_)
+            | Self::MaintenanceCheckBySide { .. }
             | Self::ModeledBarMaintenanceDetectionV1 { .. } => (Actor::Native, Phase::Decision),
             Self::AlgorithmWake { locus, .. } | Self::PackageWake { locus, .. } => (
                 match locus {

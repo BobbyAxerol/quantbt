@@ -79,16 +79,26 @@ pub(super) fn maintenance(
     physical: AccountId,
     schedule: &RiskMaintenanceScheduleV1,
 ) -> FinancialResult<Option<f64>> {
-    let mut positions = valuation
+    let mut gross_lots = 0_i64;
+    let mut gross_units = 0.0;
+    for position in valuation
         .positions
         .iter()
-        .filter(|row| row.key.0 == physical);
-    let Some(position) = positions.next() else {
-        return Ok(Some(0.0));
-    };
-    if position.key.1 != schedule.instrument || positions.next().is_some() {
-        return invalid("position outside the tiered maintenance scope");
+        .filter(|row| row.key.0 == physical)
+    {
+        let (_, instrument, _) = split_position_key_v1(position.key)?;
+        if instrument != schedule.instrument {
+            return invalid("position outside the tiered maintenance scope");
+        }
+        gross_lots = gross_lots
+            .checked_add(account.state.positions[&position.key].lots.abs())
+            .ok_or(FinancialErrorV1::Overflow)?;
+        gross_units = finite(gross_units + position.multiplier_units.abs())?;
     }
+    if gross_lots == 0 {
+        return Ok(Some(0.0));
+    }
+    let definition = &account.plan.instruments[schedule.instrument.0 as usize];
     let Some(mark) = current_price(
         frame.instrument_marks[schedule.instrument.0 as usize],
         frame.as_of,
@@ -96,24 +106,22 @@ pub(super) fn maintenance(
         return Ok(None);
     };
     let Some(fx) = current_price(
-        frame.fx_to_reporting[position.settlement.0 as usize],
+        frame.fx_to_reporting[definition.settlement.0 as usize],
         frame.as_of,
     ) else {
         return Ok(None);
     };
-    let notional = finite(position.multiplier_units.abs() * mark)?;
-    let definition = &account.plan.instruments[schedule.instrument.0 as usize];
-    let lots = account.state.positions[&position.key].lots;
+    let notional = finite(gross_units * mark)?;
     for tier in &schedule.tiers {
         let notional = match &schedule.basis {
             RiskMaintenanceBasisV1::Lots { .. } => {
-                if lots.unsigned_abs() > tier.upper_bound as u64 {
+                if gross_lots as u64 > tier.upper_bound as u64 {
                     continue;
                 }
                 notional
             }
             RiskMaintenanceBasisV1::SettlementNotional => {
-                match notional_order(notional, tier.upper_bound, definition, lots, mark) {
+                match notional_order(notional, tier.upper_bound, definition, gross_lots, mark) {
                     Ordering::Greater => continue,
                     Ordering::Equal => tier.upper_bound,
                     Ordering::Less => notional,

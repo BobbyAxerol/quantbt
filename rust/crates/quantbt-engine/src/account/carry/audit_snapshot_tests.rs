@@ -594,6 +594,108 @@ fn funding_correction_keeps_prior_snapshot_and_records_actual_native_revision() 
 }
 
 #[test]
+fn hedge_funding_keeps_both_side_fixings_and_posts_each_to_the_same_cash_balance() {
+    use PositionSideV1::{Long, Short};
+
+    for short_lots in [6, 10] {
+        let baseline = session(FinancialRetentionV1::Audit, vec![]);
+        let mut opening = baseline.account.state().clone();
+        opening.positions.clear();
+        let fill = |id, at, position_side, lots| FinancialOperationV1 {
+            operation_id: id,
+            source_event_id: id,
+            causation_id: None,
+            correlation_id: id,
+            economic_at: at,
+            available_at: at,
+            definition_revision: 0,
+            revision: 0,
+            kind: FinancialOperationKindV1::PositionFillBySide {
+                account: A,
+                instrument: I,
+                position_side,
+                lots,
+                price: decimal("100"),
+            },
+            fees: vec![],
+            reservation: None,
+        };
+        let fixing = |id, position_side| {
+            let mut row = event(
+                id,
+                12,
+                CarryActionV1::FundingEntitlementBySide {
+                    account: A,
+                    instrument: I,
+                    position_side,
+                    requested_lots: 97,
+                    reference: decimal("100"),
+                },
+            );
+            row.economic_at = 10;
+            row.received_at = 15;
+            row
+        };
+        let payment = |id, entitlement| {
+            let mut row = event(
+                id,
+                13,
+                CarryActionV1::FundingPayment {
+                    entitlement,
+                    rate: decimal("0.01"),
+                },
+            );
+            row.causes.push(entitlement);
+            row.received_at = 16;
+            row
+        };
+        let mut owner = CarrySessionV1::new(
+            FinancialReplayRequestV1 {
+                version: 1,
+                plan: baseline.account.plan.clone(),
+                opening,
+                operations: vec![
+                    fill(1, 1, Long, 10),
+                    fill(2, 2, Short, -short_lots),
+                    fill(3, 11, Long, -2),
+                ],
+                admission: FinancialAdmissionV1::RecordedFact,
+                retention: FinancialRetentionV1::Audit,
+                valuation: baseline.frame.clone(),
+            },
+            CarryBundleV1 {
+                version: 1,
+                events: vec![
+                    fixing(11, Long),
+                    fixing(12, Short),
+                    payment(21, 11),
+                    payment(22, 12),
+                ],
+                maximum_events: 64,
+                max_events_per_timestamp: 64,
+                max_microstep: 64,
+            },
+        )
+        .unwrap();
+        owner.advance_through(12).unwrap();
+        assert_eq!(owner.state.entitlements[&11].lots, 10);
+        assert_eq!(owner.state.entitlements[&12].lots, -short_lots);
+        assert_eq!(owner.account.position(A, I, Long).unwrap().lots, 8);
+        assert_eq!(owner.account.state().balances[&(A, C)].available, 1000);
+        let mut restored = owner.checkpoint().unwrap();
+        for session in [&mut owner, &mut restored] {
+            session.advance_through(16).unwrap();
+            assert_eq!(session.state.funding_payments[&21].amount, -10);
+            assert_eq!(session.state.funding_payments[&22].amount, short_lots);
+            assert_eq!(
+                session.account.state().balances[&(A, C)].available,
+                990 + short_lots
+            );
+        }
+    }
+}
+
+#[test]
 fn exact_u64_execution_links_preserve_none_roots_and_detach_from_owner() {
     let mut s = linked_session();
     let snapshot = capture(&s, 20, 3);

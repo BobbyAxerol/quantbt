@@ -9,6 +9,7 @@ use std::collections::BTreeSet;
 use crate::account::native_currency::{
     FinancialAccountV1, FinancialErrorV1, FinancialProductV1, FinancialResult,
     FinancialValuationFrameV1, FinancialValuationIssueV1, FinancialValuationV1,
+    split_position_key_v1,
 };
 
 pub const PRODUCT_FACTOR_UNIT_PRICE_V1: u8 = 0;
@@ -276,7 +277,8 @@ fn evaluate_factor(
         gamma = finite(gamma + finite(exposure.net_actual * d2)?)?;
     }
     for position in &base.positions {
-        let instrument = position.key.1.0 as usize;
+        let (_, instrument, _) = split_position_key_v1(position.key)?;
+        let instrument = instrument.0 as usize;
         let currency = position.settlement.0 as usize;
         let (Some(mark_d1), Some(mark_d2), Some(fx_d1), Some(fx_d2)) = (
             factor.mark_d1[instrument],

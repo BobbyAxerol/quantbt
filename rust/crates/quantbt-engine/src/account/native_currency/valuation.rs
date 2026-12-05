@@ -259,15 +259,16 @@ impl FinancialAccountV1 {
             if position.lots == 0 {
                 continue;
             }
-            let definition = &self.plan.instruments[key.1.0 as usize];
+            let (_, instrument, _) = split_position_key_v1(key)?;
+            let definition = &self.plan.instruments[instrument.0 as usize];
             let quantity = decimal_float(definition.quantity_quantum.amount(position.lots)?)?;
             let multiplier = decimal_float(definition.multiplier)?;
             let mark = eligible(
-                frame.instrument_marks[key.1.0 as usize],
+                frame.instrument_marks[instrument.0 as usize],
                 frame.as_of,
-                FinancialValuationIssueV1::MissingMark(key.1),
-                FinancialValuationIssueV1::StaleMark(key.1),
-                FinancialValuationIssueV1::UnavailableMark(key.1),
+                FinancialValuationIssueV1::MissingMark(instrument),
+                FinancialValuationIssueV1::StaleMark(instrument),
+                FinancialValuationIssueV1::UnavailableMark(instrument),
                 &mut issues,
             );
             let currency = definition.settlement;

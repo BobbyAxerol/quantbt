@@ -220,6 +220,7 @@ fn validate_commitment_owner(
     for operation in &packet.operations {
         let owner = match &operation.kind {
             K::PositionFill { account, .. }
+            | K::PositionFillBySide { account, .. }
             | K::SpotFill { account, .. }
             | K::Fee { account }
             | K::Borrow { account, .. }

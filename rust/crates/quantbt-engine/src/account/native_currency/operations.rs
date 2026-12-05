@@ -366,32 +366,35 @@ impl FinancialAccountV1 {
                 )?;
                 output_credit.insert(received.currency, received.count);
             }
-            K::PositionFill {
-                account,
-                instrument,
-                lots,
-                price,
-            } => {
-                self.validate_position(*account, *instrument)?;
-                if *lots == 0 || !fits_exact_position_lots(*lots) {
+            K::PositionFill { .. } | K::PositionFillBySide { .. } => {
+                let (account, instrument, side, lots, price) = op.kind.position_fill().unwrap();
+                if side == PositionSideV1::Net && matches!(op.kind, K::PositionFillBySide { .. }) {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "hedge fill requires position side",
+                    ));
+                }
+                let key = self.position_key_for_posting(journal, account, instrument, side)?;
+                if lots == 0 || !fits_exact_position_lots(lots) {
                     return Err(FinancialErrorV1::InvalidInput("position lots"));
                 }
                 let definition = &self.plan.instruments[instrument.0 as usize];
-                let fill_price = decimal_float(*price)?;
+                let fill_price = decimal_float(price)?;
                 let price_valid = definition.accepts_price(fill_price);
                 if !price_valid {
                     return Err(FinancialErrorV1::InvalidInput("position price domain"));
                 }
-                let key = (*account, *instrument);
                 let old = journal
                     .positions
                     .get(&key)
                     .or_else(|| self.state.positions.get(&key))
                     .copied()
                     .unwrap_or_default();
-                let new_lots = position_lots_after_fill(old.lots, *lots)?;
+                let new_lots = position_lots_after_fill(old.lots, lots)?;
+                if !side.accepts_lots(new_lots) {
+                    return Err(FinancialErrorV1::InvalidInput("hedge fill crosses zero"));
+                }
                 let old_qty = decimal_float(definition.quantity_quantum.amount(old.lots)?)?;
-                let qty = decimal_float(definition.quantity_quantum.amount(*lots)?)?;
+                let qty = decimal_float(definition.quantity_quantum.amount(lots)?)?;
                 let multiplier = decimal_float(definition.multiplier)?;
                 let delta = super::product_operations::product_position_delta(
                     definition.product,
@@ -410,14 +413,14 @@ impl FinancialAccountV1 {
                 let cash = if definition.product != FinancialProductV1::Premium {
                     realized
                 } else {
-                    let quantity = definition.quantity_quantum.amount(*lots)?;
+                    let quantity = definition.quantity_quantum.amount(lots)?;
                     let signed_cash_quantity =
                         quantbt_domain::quantity_contract::ExactDecimalV1::new(
                             -quantity.coefficient(),
                             quantity.scale(),
                         )?;
                     spec.quantum.product_count(
-                        &[signed_cash_quantity, *price, definition.multiplier],
+                        &[signed_cash_quantity, price, definition.multiplier],
                         spec.rounding,
                     )?
                 };
@@ -425,7 +428,7 @@ impl FinancialAccountV1 {
                     self.spend(
                         journal,
                         op,
-                        *account,
+                        account,
                         ResourceAmountV1 {
                             currency,
                             count: negate(cash)?,
@@ -434,7 +437,7 @@ impl FinancialAccountV1 {
                         false,
                     )?;
                 } else {
-                    journal.change(self, op, (*account, currency), B::Available, cash)?;
+                    journal.change(self, op, (account, currency), B::Available, cash)?;
                     if cash > 0 {
                         output_credit.insert(currency, cash);
                     }
@@ -792,6 +795,7 @@ fn operation_account(op: &FinancialOperationV1) -> FinancialResult<quantbt_domai
         | K::AssetConversion { account, .. }
         | K::SpotFill { account, .. }
         | K::PositionFill { account, .. }
+        | K::PositionFillBySide { account, .. }
         | K::PositionSettlement { account, .. }
         | K::PendingSettlementRevisionV2 { account, .. }
         | K::ModeledSettlementRevisionV3 { account, .. }

@@ -1,5 +1,86 @@
 use super::{CarrySessionV1, math::scaled_count, types::*};
 use crate::account::native_currency::*;
+use crate::orders::execution_v1::OrderActionV1;
+use std::collections::BTreeMap;
+
+pub(super) fn validate_side_funding_ingress(
+    request: &FinancialReplayRequestV1,
+    bundle: &CarryBundleV1,
+) -> FinancialResult<()> {
+    use CarryActionV1 as A;
+    let hedge = request.opening.has_hedge_positions()
+        || request.operations.iter().any(|row| {
+            matches!(
+                row.kind,
+                FinancialOperationKindV1::PositionFillBySide { .. }
+            )
+        })
+        || bundle.events.iter().any(|row| {
+            matches!(
+                row.action,
+                A::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
+            )
+        });
+    let mut fixings = BTreeMap::new();
+    let mut sided_entitlements = BTreeMap::new();
+    for row in &bundle.events {
+        match &row.action {
+            A::FundingEntitlement { .. } if hedge => {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "hedge funding requires a physical-side entitlement",
+                ));
+            }
+            A::FundingEntitlementBySide {
+                account,
+                instrument,
+                position_side,
+                reference,
+                ..
+            } => {
+                if !hedge
+                    || request.plan.accounts.as_slice() != [*account]
+                    || request.plan.instruments.len() != 1
+                    || instrument.0 != 0
+                    || *position_side == PositionSideV1::Net
+                    || request.plan.instruments[0].product != FinancialProductV1::Linear
+                    || request.plan.currencies.len() != 1
+                    || decimal_float(*reference)? <= 0.0
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "physical-side funding requires the declared one-account linear hedge profile",
+                    ));
+                }
+                let key = position_key_v1(*account, *instrument, *position_side)?;
+                if fixings
+                    .insert((key, row.economic_at), row)
+                    .is_some_and(|prior| prior != row)
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "duplicate physical-side funding fixing",
+                    ));
+                }
+                sided_entitlements.insert(row.event_id, row);
+            }
+            A::ImportFundingV1(_) | A::ImportFundingWithHistoryV2(_) if hedge => {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "legacy funding handoff does not accept a physical hedge profile",
+                ));
+            }
+            _ => {}
+        }
+    }
+    for row in &bundle.events {
+        if let A::FundingPayment { entitlement, .. } = row.action
+            && let Some(source) = sided_entitlements.get(&entitlement)
+            && (!row.causes.contains(&entitlement) || row.economic_at < source.economic_at)
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "physical-side funding payment must cite its exact fixing",
+            ));
+        }
+    }
+    Ok(())
+}
 
 impl CarrySessionV1 {
     pub(crate) fn refresh_share_values(&mut self) -> FinancialResult<()> {
@@ -86,7 +167,31 @@ impl CarrySessionV1 {
                 instrument,
                 requested_lots,
                 reference,
+            }
+            | A::FundingEntitlementBySide {
+                account,
+                instrument,
+                requested_lots,
+                reference,
+                ..
             } => {
+                let position_side = match &event.action {
+                    A::FundingEntitlementBySide { position_side, .. }
+                        if *position_side != PositionSideV1::Net =>
+                    {
+                        *position_side
+                    }
+                    A::FundingEntitlement { .. }
+                        if !self.account.has_hedge_position(*account, *instrument)? =>
+                    {
+                        PositionSideV1::Net
+                    }
+                    _ => {
+                        return Err(FinancialErrorV1::InvalidInput(
+                            "funding entitlement must explicitly target the physical position side",
+                        ));
+                    }
+                };
                 let spec = self
                     .account
                     .plan
@@ -99,33 +204,26 @@ impl CarrySessionV1 {
                         "funding needs linear entitlement and valid reference",
                     ));
                 }
+                let key = position_key_v1(*account, *instrument, position_side)?;
                 let lots = if event.available_at == event.economic_at {
                     self.account
-                        .state()
-                        .positions
-                        .get(&(*account, *instrument))
-                        .map_or(0, |p| p.lots)
-                } else if let Some(history) = self.imported_funding_history() {
-                    self.account.position_lots_before_with_history(
-                        *account,
-                        *instrument,
-                        event.economic_at,
-                        event.available_at,
-                        Some(history),
-                    )?
+                        .position(*account, *instrument, position_side)?
+                        .lots
                 } else {
-                    self.account.position_lots_before(
+                    self.account.position_lots_before_by_side_with_history(
                         *account,
                         *instrument,
+                        position_side,
                         event.economic_at,
                         event.available_at,
+                        self.imported_funding_history(),
                     )?
                 };
                 state.entitlements.insert(
                     event.event_id,
                     FundingEntitlementV1 {
                         account: *account,
-                        instrument: *instrument,
+                        instrument: key.1,
                         lots,
                         requested_lots: *requested_lots,
                         reference: *reference,
@@ -144,7 +242,9 @@ impl CarrySessionV1 {
                 if source.paid {
                     return Err(FinancialErrorV1::DuplicateConflict);
                 }
-                let instrument = &self.account.plan.instruments[source.instrument.0 as usize];
+                let (_, instrument, _) =
+                    split_position_key_v1((source.account, source.instrument))?;
+                let instrument = &self.account.plan.instruments[instrument.0 as usize];
                 let spec = self.spec(instrument.settlement)?;
                 let count = spec.quantum.product_ratio_count(
                     &[
@@ -202,7 +302,9 @@ impl CarrySessionV1 {
                     ));
                 }
                 let source = &state.entitlements[&old.entitlement];
-                let instrument = &self.account.plan.instruments[source.instrument.0 as usize];
+                let (_, instrument, _) =
+                    split_position_key_v1((source.account, source.instrument))?;
+                let instrument = &self.account.plan.instruments[instrument.0 as usize];
                 let spec = self.spec(instrument.settlement)?;
                 let corrected = spec.quantum.product_ratio_count(
                     &[

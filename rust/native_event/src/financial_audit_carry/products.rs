@@ -87,19 +87,25 @@ pub(super) fn index_state(
             reference,
             paid,
         } = value;
-        push(
-            sections,
-            "carry.entitlements",
-            vec![
-                ("entitlement_id", U(entitlement_id)),
-                ("account", U(u64::from(account.0))),
-                ("instrument", U(u64::from(instrument.0))),
-                ("lots", S(*lots)),
-                ("requested_lots", S(*requested_lots)),
-                ("reference", D(reference.to_string())),
-                ("paid", B(*paid)),
-            ],
-        );
+        let (_, instrument, side) =
+            quantbt_engine::account::native_currency::split_position_key_v1((
+                *account,
+                *instrument,
+            ))
+            .expect("native funding state contains a validated position key");
+        let mut fields = vec![
+            ("entitlement_id", U(entitlement_id)),
+            ("account", U(u64::from(account.0))),
+            ("instrument", U(u64::from(instrument.0))),
+            ("lots", S(*lots)),
+            ("requested_lots", S(*requested_lots)),
+            ("reference", D(reference.to_string())),
+            ("paid", B(*paid)),
+        ];
+        if let Some(side) = crate::financial_audit_account::hedge_audit_side(side) {
+            fields.push(("position_side", Cell::Tag(side)));
+        }
+        push(sections, "carry.entitlements", fields);
     }
     for (&payment_id, value) in funding_payments {
         let FundingPaymentStateV1 {

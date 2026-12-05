@@ -387,11 +387,18 @@ impl CarrySessionV1 {
                 ));
             }
         }
-        for (&(a, i), p) in &self.account.state().positions {
+        for (&key, p) in &self.account.state().positions {
             if p.lots != 0 {
+                let (account, instrument, side) =
+                    split_position_key_v1(key).expect("validated ledger position key");
+                let leg = match side {
+                    PositionSideV1::Net => "",
+                    PositionSideV1::Long => "/long",
+                    PositionSideV1::Short => "/short",
+                };
                 report.outstanding.push(format!(
-                    "account{}/instrument{}: open lots={}",
-                    a.0, i.0, p.lots
+                    "account{}/instrument{}{}: open lots={}",
+                    account.0, instrument.0, leg, p.lots
                 ));
             }
         }

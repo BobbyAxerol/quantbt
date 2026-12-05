@@ -101,6 +101,7 @@ impl CarrySessionV1 {
                 .ok_or(FinancialErrorV1::Overflow)?,
             event.economic_at,
         )?;
+        self.bind_order_position_fill(&old, &mut fill)?;
         fill.available_at = event.available_at;
         fill.causation_id = Some(event.event_id);
         fill.correlation_id = next.place.order_id;

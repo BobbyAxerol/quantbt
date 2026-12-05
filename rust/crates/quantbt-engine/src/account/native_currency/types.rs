@@ -10,6 +10,60 @@ pub type BalanceKeyV1 = (AccountId, CurrencyId);
 pub type PositionKeyV1 = (AccountId, InstrumentId);
 pub type FinancialResult<T> = Result<T, FinancialErrorV1>;
 
+// Keep the legacy two-cell position-map wire. The upper bits belong to the
+// storage key alone and must never enter a market/instrument lookup.
+const POSITION_SIDE_SHIFT: u32 = 30;
+pub(crate) const POSITION_INSTRUMENT_LIMIT: u32 = 1 << POSITION_SIDE_SHIFT;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
+pub enum PositionSideV1 {
+    Net,
+    Long,
+    Short,
+}
+
+impl PositionSideV1 {
+    pub(crate) const fn accepts_lots(self, lots: i64) -> bool {
+        match self {
+            Self::Net => true,
+            Self::Long => lots >= 0,
+            Self::Short => lots <= 0,
+        }
+    }
+}
+
+pub fn position_key_v1(
+    account: AccountId,
+    instrument: InstrumentId,
+    side: PositionSideV1,
+) -> FinancialResult<PositionKeyV1> {
+    if instrument.0 >= POSITION_INSTRUMENT_LIMIT {
+        return Err(FinancialErrorV1::UnknownInstrument);
+    }
+    let tag = match side {
+        PositionSideV1::Net => 0,
+        PositionSideV1::Long => 1,
+        PositionSideV1::Short => 2,
+    };
+    Ok((
+        account,
+        InstrumentId(instrument.0 | (tag << POSITION_SIDE_SHIFT)),
+    ))
+}
+
+pub fn split_position_key_v1(
+    (account, stored): PositionKeyV1,
+) -> FinancialResult<(AccountId, InstrumentId, PositionSideV1)> {
+    let side = match stored.0 >> POSITION_SIDE_SHIFT {
+        0 => PositionSideV1::Net,
+        1 => PositionSideV1::Long,
+        2 => PositionSideV1::Short,
+        _ => return Err(FinancialErrorV1::InvalidInput("position side key")),
+    };
+    let instrument = InstrumentId(stored.0 & (POSITION_INSTRUMENT_LIMIT - 1));
+    Ok((account, instrument, side))
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum FinancialErrorV1 {
     InvalidInput(&'static str),
@@ -353,6 +407,37 @@ pub enum FinancialOperationKindV1 {
         revised_remaining: i64,
         retained_supplied_total: bool,
     },
+    /// Signed fill of an explicitly selected linear hedge leg.
+    PositionFillBySide {
+        account: AccountId,
+        instrument: InstrumentId,
+        position_side: PositionSideV1,
+        lots: i64,
+        price: ExactDecimalV1,
+    },
+}
+
+impl FinancialOperationKindV1 {
+    pub(crate) fn position_fill(
+        &self,
+    ) -> Option<(AccountId, InstrumentId, PositionSideV1, i64, ExactDecimalV1)> {
+        match *self {
+            Self::PositionFill {
+                account,
+                instrument,
+                lots,
+                price,
+            } => Some((account, instrument, PositionSideV1::Net, lots, price)),
+            Self::PositionFillBySide {
+                account,
+                instrument,
+                position_side,
+                lots,
+                price,
+            } => Some((account, instrument, position_side, lots, price)),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]

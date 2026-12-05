@@ -16,7 +16,31 @@ const VERSIONS: [(&str, &str); 7] = [
 ];
 const COMMITTED_STREAM_RISK: &str = "financial_stream_committed_risk_report_v1";
 
+fn has_hedge_rows(request: &Bound<'_, PyAny>) -> PyResult<bool> {
+    let carry = request.getattr("carry_bundle")?;
+    if !carry.is_none() {
+        for value in carry.getattr("events")?.try_iter()? {
+            let kind = value?.getattr("kind")?.extract::<String>()?;
+            if matches!(
+                kind.as_str(),
+                "configure_hedge_order_sides_v1"
+                    | "funding_entitlement_by_side_v1"
+                    | "order_maintenance_ioc_by_side_v1"
+            ) {
+                return Ok(true);
+            }
+        }
+    }
+    for value in request.getattr("operations")?.try_iter()? {
+        if value?.getattr("kind")?.extract::<String>()? == "position_fill_by_side_v1" {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
+
 const CAPABILITIES: &[&str] = &[
+    "financial_physical_hedge_v1",
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_envelope_v1",
@@ -226,6 +250,11 @@ pub(crate) fn component<'py>(
         {
             return Err(error(
                 "native wheel lacks financial_outcome_audit_v1; no audit fallback",
+            ));
+        }
+        if has_hedge_rows(request)? {
+            return Err(error(
+                "SCHEMA_HANDSHAKE_REQUIRED: physical hedge requires a typed financial envelope",
             ));
         }
         // The explicit legacy component path retains its existing lowering.

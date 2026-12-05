@@ -10,6 +10,7 @@ use crate::{
         carry::{CarryActionV1, CarryEventV1, CarrySessionV1, CommandWorkOriginV1},
         native_currency::{
             FinancialAdmissionV1, FinancialErrorV1, FinancialProductV1, FinancialResult,
+            PositionSideV1,
         },
         risk::{assess_risk_on_modeled_bar, assess_risk_v1},
     },
@@ -21,6 +22,7 @@ impl CarrySessionV1 {
     fn maintenance_place(
         &self,
         authority: &OrderMaintenanceCheckV1,
+        position_side: PositionSideV1,
         at: i64,
         modeled_seal: Option<i64>,
     ) -> FinancialResult<Option<OrderPlaceV1>> {
@@ -46,29 +48,38 @@ impl CarrySessionV1 {
         {
             return invalid("maintenance IOC requires a linear position");
         }
+        if self.hedge_order_side(authority.order_id)? != position_side
+            || (position_side == PositionSideV1::Net
+                && self
+                    .account
+                    .has_hedge_position(authority.account, instrument)?)
+        {
+            return invalid("maintenance authority does not match the physical order side");
+        }
         let lots = self
             .account
-            .state()
-            .positions
-            .get(&(authority.account, instrument))
-            .map_or(0, |position| position.lots);
+            .position(authority.account, instrument, position_side)?
+            .lots;
         if lots == 0 {
             return Ok(None);
         }
-        let existing = orders.orders.iter().any(|(_, order)| {
-            order.place.order_id != authority.order_id
-                && order.place.account == authority.account
-                && orders
-                    .bindings
-                    .get(&order.place.symbol)
-                    .is_some_and(|binding| {
-                        binding.kind == (OrderInstrumentKindV1::Position { instrument })
-                    })
-                && (order.lifecycle.lifecycle().is_working()
-                    || order.lifecycle.pending_action().is_some())
-        });
-        if existing && modeled_seal.is_none() {
-            return Ok(None);
+        if modeled_seal.is_none() {
+            for (_, order) in orders.orders.iter().filter(|(_, order)| {
+                order.place.order_id != authority.order_id
+                    && order.place.account == authority.account
+                    && orders
+                        .bindings
+                        .get(&order.place.symbol)
+                        .is_some_and(|binding| {
+                            binding.kind == (OrderInstrumentKindV1::Position { instrument })
+                        })
+                    && (order.lifecycle.lifecycle().is_working()
+                        || order.lifecycle.pending_action().is_some())
+            }) {
+                if self.hedge_order_side(order.place.order_id)? == position_side {
+                    return Ok(None);
+                }
+            }
         }
         let risk = orders.risk.as_ref().ok_or(FinancialErrorV1::InvalidInput(
             "maintenance IOC requires configured risk",
@@ -167,7 +178,30 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         authority: &OrderMaintenanceCheckV1,
     ) -> FinancialResult<()> {
-        let Some(place) = self.maintenance_place(authority, event.available_at, None)? else {
+        self.check_bound_maintenance_ioc(event, authority, PositionSideV1::Net)
+    }
+
+    pub(in crate::account::carry::orders) fn check_maintenance_ioc_by_side(
+        &mut self,
+        event: &CarryEventV1,
+        authority: &OrderMaintenanceCheckV1,
+        position_side: PositionSideV1,
+    ) -> FinancialResult<()> {
+        if position_side == PositionSideV1::Net {
+            return invalid("physical-side maintenance requires Long or Short authority");
+        }
+        self.check_bound_maintenance_ioc(event, authority, position_side)
+    }
+
+    fn check_bound_maintenance_ioc(
+        &mut self,
+        event: &CarryEventV1,
+        authority: &OrderMaintenanceCheckV1,
+        position_side: PositionSideV1,
+    ) -> FinancialResult<()> {
+        let Some(place) =
+            self.maintenance_place(authority, position_side, event.available_at, None)?
+        else {
             return Ok(());
         };
         let orders = self
@@ -211,7 +245,8 @@ impl CarrySessionV1 {
         let Some(authority) = self.maintenance_source(event, command.command_id) else {
             return Ok(None);
         };
-        let actual = self.maintenance_place(authority, event.available_at, None)?;
+        let side = self.hedge_order_side(authority.order_id)?;
+        let actual = self.maintenance_place(authority, side, event.available_at, None)?;
         Ok((actual.as_ref() != Some(place)).then_some("MAINTENANCE_MANDATE_CHANGED"))
     }
 
@@ -238,11 +273,10 @@ impl CarrySessionV1 {
             .causes
             .iter()
             .find_map(|id| match &self.economic.get(id)?.action {
-                CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority))
-                    if authority.command_id == command_id =>
-                {
-                    Some(authority)
-                }
+                CarryActionV1::Order(
+                    OrderActionV1::MaintenanceCheck(authority)
+                    | OrderActionV1::MaintenanceCheckBySide { authority, .. },
+                ) if authority.command_id == command_id => Some(authority),
                 _ => None,
             })
     }
@@ -253,6 +287,6 @@ impl CarrySessionV1 {
         at: i64,
         seal_at: i64,
     ) -> FinancialResult<Option<OrderPlaceV1>> {
-        self.maintenance_place(authority, at, Some(seal_at))
+        self.maintenance_place(authority, PositionSideV1::Net, at, Some(seal_at))
     }
 }

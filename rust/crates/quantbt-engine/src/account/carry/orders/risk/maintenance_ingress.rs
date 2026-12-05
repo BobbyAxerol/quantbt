@@ -5,7 +5,7 @@ use crate::{
         carry::{CarryActionV1, CarryBundleV1, CarryEventV1},
         native_currency::{
             FinancialAdmissionV1, FinancialErrorV1, FinancialProductV1, FinancialReplayRequestV1,
-            FinancialResult,
+            FinancialResult, PositionSideV1,
         },
         risk::RiskMethodV1,
     },
@@ -78,8 +78,14 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
     let mut bracket = None;
     let mut business_plan = None;
     let mut business_events = BTreeMap::new();
+    let mut hedge_scope = None;
     for event in &bundle.events {
         match &event.action {
+            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(scope)) => {
+                if hedge_scope.replace((event.available_at, scope)).is_some() {
+                    return invalid("maintenance requires one declared physical hedge profile");
+                }
+            }
             CarryActionV1::Order(OrderActionV1::Configure {
                 profile,
                 instruments,
@@ -191,6 +197,30 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         let Some(owner) = risk.profiles.iter().find(|p| p.account == check.account) else {
             return invalid("maintenance IOC requires an owned gross risk profile");
         };
+        if let CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide {
+            position_side, ..
+        }) = &event.action
+        {
+            let Some((scope_at, scope)) = hedge_scope else {
+                return invalid("physical-side maintenance requires the declared hedge profile");
+            };
+            if *position_side == PositionSideV1::Net
+                || scope.account != check.account
+                || scope.symbol != check.symbol
+                || scope.position_sides.get(&check.order_id) != Some(position_side)
+                || scope_at > event.available_at
+                || modeled_bounds.is_some()
+                || business_plan.is_some()
+                || profile.submit_latency_ns != 0
+                || !matches!(owner.method, RiskMethodV1::Gross)
+            {
+                return invalid(
+                    "maintenance authority does not match the immediate gross hedge side",
+                );
+            }
+        } else if hedge_scope.is_some() {
+            return invalid("hedge maintenance requires an explicit physical side");
+        }
         let group = match owner.method {
             RiskMethodV1::Gross | RiskMethodV1::TieredGross(_) => {
                 (false, u64::from(check.account.0))

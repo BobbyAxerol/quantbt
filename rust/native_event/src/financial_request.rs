@@ -32,6 +32,13 @@ pub(crate) fn currency(value: i64) -> PyResult<CurrencyId> {
 pub(crate) fn instrument(value: i64) -> PyResult<InstrumentId> {
     Ok(InstrumentId(u32::try_from(value).map_err(error)?))
 }
+pub(crate) fn hedge_side(value: i64) -> PyResult<PositionSideV1> {
+    match value {
+        1 => Ok(PositionSideV1::Long),
+        2 => Ok(PositionSideV1::Short),
+        _ => Err(error("hedge position side must be Long or Short")),
+    }
+}
 pub(crate) fn exact(value: &Bound<'_, PyAny>, name: &str) -> PyResult<ExactDecimalV1> {
     value
         .getattr(name)?
@@ -161,6 +168,13 @@ pub(crate) fn operation(value: &Bound<'_, PyAny>, depth: u32) -> PyResult<Financ
             lots: *lots,
             price,
         },
+        ("position_fill_by_side_v1", [account, symbol, side, lots]) => K::PositionFillBySide {
+            account: physical(*account)?,
+            instrument: instrument(*symbol)?,
+            position_side: hedge_side(*side)?,
+            lots: *lots,
+            price,
+        },
         ("fee", [account]) => K::Fee {
             account: physical(*account)?,
         },
@@ -194,7 +208,11 @@ pub(crate) fn operation(value: &Bound<'_, PyAny>, depth: u32) -> PyResult<Financ
         },
         _ => return Err(error("unsupported financial operation or payload shape")),
     };
-    if !matches!(kind, K::SpotFill { .. } | K::PositionFill { .. }) && price.coefficient() != 0 {
+    if !matches!(
+        kind,
+        K::SpotFill { .. } | K::PositionFill { .. } | K::PositionFillBySide { .. }
+    ) && price.coefficient() != 0
+    {
         return Err(error("price is not consumed by this operation"));
     }
     if !matches!(kind, K::Correction { .. }) && !replacement.is_none() {

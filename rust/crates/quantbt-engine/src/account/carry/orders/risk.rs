@@ -79,21 +79,18 @@ impl CarrySessionV1 {
             // account. An isolated native-funded close needs no margin formula.
             let mut projected_closes = std::collections::BTreeMap::new();
             for operation in &operations {
-                if let FinancialOperationKindV1::PositionFill {
-                    account,
-                    instrument,
-                    lots,
-                    ..
-                } = operation.kind
+                if let Some((account, instrument, position_side, lots, _)) =
+                    operation.kind.position_fill()
                 {
+                    let key = position_key_v1(account, instrument, position_side)?;
                     let original = self
                         .account
                         .state()
                         .positions
-                        .get(&(account, instrument))
+                        .get(&key)
                         .map_or(0, |position| position.lots);
                     let before = projected_closes
-                        .get(&(account, instrument))
+                        .get(&key)
                         .copied()
                         .unwrap_or(i128::from(original));
                     let after = before
@@ -104,7 +101,7 @@ impl CarrySessionV1 {
                     if !strict_close(before_count, after) {
                         return invalid("position-risk-increasing order requires configured risk");
                     }
-                    projected_closes.insert((account, instrument), after);
+                    projected_closes.insert(key, after);
                     for handle in orders.indexes.active_priority_iter() {
                         let pending = orders
                             .orders
@@ -121,7 +118,9 @@ impl CarrySessionV1 {
                             .bindings
                             .get(&pending.place.symbol)
                             .ok_or(FinancialErrorV1::InvalidInput("missing order risk binding"))?;
-                        if binding.kind == (OrderInstrumentKindV1::Position { instrument }) {
+                        if binding.kind == (OrderInstrumentKindV1::Position { instrument })
+                            && self.hedge_order_side(pending.place.order_id)? == position_side
+                        {
                             return invalid("pending position completion requires configured risk");
                         }
                     }
@@ -204,8 +203,11 @@ impl CarrySessionV1 {
                 if let OrderInstrumentKindV1::Position { instrument } = binding.kind {
                     reductions.push(ReduceOnlyCompletion {
                         bit: 1 << request.commitments.len(),
-                        account: pending.place.account,
-                        instrument,
+                        position: position_key_v1(
+                            pending.place.account,
+                            instrument,
+                            self.hedge_order_side(pending.place.order_id)?,
+                        )?,
                     });
                 }
                 capped
@@ -242,6 +244,7 @@ impl CarrySessionV1 {
                 next_id,
                 at,
             )?;
+            self.bind_order_position_fill(pending, &mut operation)?;
             used_ids.insert(next_id);
             operation.reservation = pending.reservation_id.map(|id| ReservationUseV1 {
                 id,
@@ -265,8 +268,11 @@ impl CarrySessionV1 {
         {
             reductions.push(ReduceOnlyCompletion {
                 bit: candidate_bit,
-                account: physical,
-                instrument,
+                position: position_key_v1(
+                    physical,
+                    instrument,
+                    self.hedge_order_side(candidate.place.order_id)?,
+                )?,
             });
         }
         let candidate_id = (0..=RISK_MAX_COMMITMENTS_V1 as u64)

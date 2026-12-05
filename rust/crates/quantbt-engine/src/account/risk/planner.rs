@@ -266,7 +266,8 @@ fn packet_disposition(action: &RiskActionPacketV1) -> Option<RiskActionDispositi
                 RiskActionKindV1::Reduce
                 | RiskActionKindV1::Hedge
                 | RiskActionKindV1::PartialLiquidation,
-                FinancialOperationKindV1::PositionFill { lots, .. },
+                FinancialOperationKindV1::PositionFill { lots, .. }
+                | FinancialOperationKindV1::PositionFillBySide { lots, .. },
             ) => *lots,
             (
                 RiskActionKindV1::Reduce
@@ -316,26 +317,14 @@ fn valid_reduction(
     ) {
         return Ok(true);
     }
+    if let Some((physical, instrument, side, lots, _)) = operation.kind.position_fill() {
+        let before = i128::from(account.position(physical, instrument, side)?.lots);
+        let after = before + i128::from(lots);
+        return Ok(before != 0
+            && after.abs() <= before.abs()
+            && (after == 0 || after.signum() == before.signum()));
+    }
     Ok(match &operation.kind {
-        FinancialOperationKindV1::PositionFill {
-            account: physical,
-            instrument,
-            lots,
-            ..
-        } => {
-            let before = i128::from(
-                account
-                    .state
-                    .positions
-                    .get(&(*physical, *instrument))
-                    .map(|p| p.lots)
-                    .unwrap_or(0),
-            );
-            let after = before + i128::from(*lots);
-            before != 0
-                && after.abs() <= before.abs()
-                && (after == 0 || after.signum() == before.signum())
-        }
         FinancialOperationKindV1::SpotFill {
             account: physical,
             base,

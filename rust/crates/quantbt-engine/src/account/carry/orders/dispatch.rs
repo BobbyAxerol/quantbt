@@ -10,6 +10,7 @@ impl CarrySessionV1 {
         action: &OrderActionV1,
         delivery: OrderFeedbackDeliveryV1,
     ) -> FinancialResult<()> {
+        self.guard_hedge_order_action(action)?;
         self.preflight_order_frontier(action)?;
         self.guard_bar_controller_action(action)?;
         self.guard_close_all_action(action)?;
@@ -48,6 +49,9 @@ impl CarrySessionV1 {
                     event.available_at,
                 )?;
                 self.order_execution = Some(order);
+            }
+            OrderActionV1::ConfigureHedgeOrderSidesV1(binding) => {
+                self.validate_hedge_order_setup(event, binding)?;
             }
             OrderActionV1::ConfigureRiskObservations(source) => {
                 self.configure_order_risk_observations(*source, event.available_at)?;
@@ -114,6 +118,12 @@ impl CarrySessionV1 {
             }
             OrderActionV1::MaintenanceCheck(authority) => {
                 self.check_maintenance_ioc(event, authority)?;
+            }
+            OrderActionV1::MaintenanceCheckBySide {
+                authority,
+                position_side,
+            } => {
+                self.check_maintenance_ioc_by_side(event, authority, *position_side)?;
             }
             OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. } => {
                 return Err(FinancialErrorV1::InvalidInput(

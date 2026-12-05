@@ -485,7 +485,8 @@ fn gross_exposure(
 ) -> FinancialResult<Option<f64>> {
     let mut gross = 0.0;
     for position in value.positions.iter().filter(|p| p.key.0 == physical) {
-        let index = position.key.1.0 as usize;
+        let (_, instrument, _) = split_position_key_v1(position.key)?;
+        let index = instrument.0 as usize;
         let Some(mark) = current_price(frame.instrument_marks[index], frame.as_of) else {
             return Ok(None);
         };
@@ -521,19 +522,18 @@ fn valuation_issues(
                     .balances
                     .get(&(physical, *currency))
                     .is_some_and(|b| b.fields().iter().any(|&v| v != 0))
-                    || account.state.positions.iter().any(|(&(a, i), p)| {
-                        a == physical
-                            && p.lots != 0
-                            && account.plan.instruments[i.0 as usize].settlement == *currency
+                    || value.positions.iter().any(|position| {
+                        position.key.0 == physical && position.settlement == *currency
                     })
             }
             FinancialValuationIssueV1::MissingMark(instrument)
             | FinancialValuationIssueV1::StaleMark(instrument)
-            | FinancialValuationIssueV1::UnavailableMark(instrument) => account
-                .state
-                .positions
-                .get(&(physical, *instrument))
-                .is_some_and(|p| p.lots != 0),
+            | FinancialValuationIssueV1::UnavailableMark(instrument) => {
+                value.positions.iter().any(|position| {
+                    split_position_key_v1(position.key)
+                        .is_ok_and(|(a, i, _)| a == physical && i == *instrument)
+                })
+            }
         })
         .cloned()
         .map(RiskIssueV1::Valuation)

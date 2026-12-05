@@ -134,7 +134,8 @@ impl CarrySessionV1 {
         }
         let projected_position = match binding.kind {
             OrderInstrumentKindV1::Position { instrument } => {
-                let key = (order.place.account, instrument);
+                let side = self.hedge_order_side(order.place.order_id)?;
+                let key = position_key_v1(order.place.account, instrument, side)?;
                 let position = before
                     .positions
                     .iter()
@@ -233,11 +234,15 @@ impl CarrySessionV1 {
                     .ok_or(FinancialErrorV1::Overflow)?,
                 event.economic_at,
             )?;
+            self.bind_order_position_fill(order, &mut op)?;
             op.available_at = event.available_at;
             // Project linear settlement at the adverse eligible price.
             // Fees retain their independent upper price and split bound.
-            if let (Some(close), FinancialOperationKindV1::PositionFill { price, .. }) =
-                (&linear_close, &mut op.kind)
+            if let (
+                Some(close),
+                FinancialOperationKindV1::PositionFill { price, .. }
+                | FinancialOperationKindV1::PositionFillBySide { price, .. },
+            ) = (&linear_close, &mut op.kind)
             {
                 *price = close.price;
             }

@@ -256,6 +256,7 @@ impl CarrySessionV1 {
                 matches!(
                     op.kind,
                     FinancialOperationKindV1::PositionFill { .. }
+                        | FinancialOperationKindV1::PositionFillBySide { .. }
                         | FinancialOperationKindV1::Correction { .. }
                 )
             })
@@ -297,7 +298,8 @@ impl CarrySessionV1 {
                 "raw_financial"
             } else {
                 match self.economic.get(&event.id.0).map(|e| &e.action) {
-                    Some(CarryActionV1::FundingEntitlement { .. }) => "funding_entitlement",
+                    Some(CarryActionV1::FundingEntitlement { .. }
+                        | CarryActionV1::FundingEntitlementBySide { .. }) => "funding_entitlement",
                     Some(CarryActionV1::Order(OrderActionV1::ImportProductReceiptsV1(_))) => {
                         "imported_product_receipts"
                     }
@@ -401,6 +403,7 @@ impl CarrySessionV1 {
         for op in &self.account.history {
             let kind = match op.kind {
                 FinancialOperationKindV1::PositionFill { .. } => "PositionFill",
+                FinancialOperationKindV1::PositionFillBySide { .. } => "PositionFillBySide",
                 FinancialOperationKindV1::Correction { .. } => "Correction",
                 _ => continue,
             };

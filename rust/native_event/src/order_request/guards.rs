@@ -2,7 +2,9 @@
 use super::{limits::Limits, parse::error};
 use pyo3::prelude::*;
 use quantbt_engine::account::{carry::*, native_currency::*, risk::RiskRequestV1};
-use quantbt_engine::orders::execution_v1::{OrderActionV1, WorkingOrderHandoffV1};
+use quantbt_engine::orders::execution_v1::{
+    HEDGE_ORDER_SIDES_SETUP_EVENT_ID, OrderActionV1, WorkingOrderHandoffV1,
+};
 use std::collections::BTreeMap;
 
 pub(super) const SETUP_ID: u64 = 1 << 56;
@@ -18,7 +20,9 @@ fn external_order_source(action: &CarryActionV1) -> bool {
                 | OrderActionV1::BarControllerOpen(_)
                 | OrderActionV1::BarControllerRange(_)
                 | OrderActionV1::MaintenanceCheck(_)
+                | OrderActionV1::MaintenanceCheckBySide { .. }
                 | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. }
+                | OrderActionV1::ConfigureHedgeOrderSidesV1(_)
         )
     )
 }
@@ -28,6 +32,12 @@ fn permitted_source_action(action: &CarryActionV1) -> bool {
 }
 
 pub(super) fn bind_external_order_setup(events: &mut [CarryEventV1], dependencies: &[u64]) {
+    let has_hedge_setup = events.iter().any(|event| {
+        matches!(
+            event.action,
+            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
+        )
+    });
     for event in events
         .iter_mut()
         .filter(|event| external_order_source(&event.action))
@@ -36,6 +46,15 @@ pub(super) fn bind_external_order_setup(events: &mut [CarryEventV1], dependencie
             if !event.causes.contains(dependency) {
                 event.causes.push(*dependency);
             }
+        }
+        if has_hedge_setup
+            && matches!(
+                event.action,
+                CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide { .. })
+            )
+            && !event.causes.contains(&HEDGE_ORDER_SIDES_SETUP_EVENT_ID)
+        {
+            event.causes.push(HEDGE_ORDER_SIDES_SETUP_EVENT_ID);
         }
     }
 }
@@ -143,7 +162,34 @@ pub(super) fn external_inputs(
     }
     if let Some(carry) = carry {
         for event in &carry.events {
-            external_event(event.event_id)?;
+            if let CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) =
+                &event.action
+            {
+                if event.event_id != HEDGE_ORDER_SIDES_SETUP_EVENT_ID
+                    || event.source_id != HEDGE_ORDER_SIDES_SETUP_EVENT_ID
+                    || event.source_sequence != 0
+                    || event.microstep != 0
+                    || event.revision != 0
+                    || event.economic_at != started_at
+                    || event.available_at != started_at
+                    || event.received_at != started_at
+                    || !event.causes.is_empty()
+                    || !event.fees.is_empty()
+                    || native.admission != FinancialAdmissionV1::ModelProposal
+                    || native.plan.accounts.as_slice() != [binding.account]
+                    || native.plan.currencies.len() != 1
+                    || native.plan.instruments.len() != 1
+                    || native.plan.instruments[0].product != FinancialProductV1::Linear
+                    || binding
+                        .position_sides
+                        .iter()
+                        .any(|(&id, &side)| id > i64::MAX as u64 || side == PositionSideV1::Net)
+                {
+                    return Err(error("invalid modeled hedge order sides setup"));
+                }
+            } else {
+                external_event(event.event_id)?;
+            }
             external_source(event.source_id)?;
             if event.source_id == 0 || !permitted_source_action(&event.action) {
                 return Err(error(

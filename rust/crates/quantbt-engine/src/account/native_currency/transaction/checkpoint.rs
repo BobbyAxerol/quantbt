@@ -31,6 +31,7 @@ impl FinancialAccountV1 {
         }
         // Reuse opening-state validation for the terminal book; this creates
         // only an empty validation owner and never replays account operations.
+        self.validate_position_book(&self.opening)?;
         let _validated = Self::new(Arc::clone(&self.plan), self.state.clone(), self.retention)?;
         let observed = self.last_available_at.unwrap_or(i64::MIN);
         let _audit = self.capture_audit_snapshot(

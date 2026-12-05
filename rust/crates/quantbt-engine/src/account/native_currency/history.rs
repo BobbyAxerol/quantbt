@@ -17,10 +17,10 @@ pub(crate) struct FundingPositionHistoryV1 {
 fn position_fact(operation: &FinancialOperationV1) -> bool {
     use FinancialOperationKindV1 as Kind;
     match &operation.kind {
-        Kind::PositionFill { .. } | Kind::PositionSettlement { close: true, .. } => true,
-        Kind::Correction { replacement, .. } => {
-            matches!(replacement.kind, Kind::PositionFill { .. })
-        }
+        Kind::PositionFill { .. }
+        | Kind::PositionFillBySide { .. }
+        | Kind::PositionSettlement { close: true, .. } => true,
+        Kind::Correction { replacement, .. } => replacement.kind.position_fill().is_some(),
         _ => false,
     }
 }
@@ -75,20 +75,40 @@ impl FundingPositionHistoryV1 {
         let mut roots = BTreeMap::new();
         let mut ids = BTreeSet::new();
         self.opening_at <= self.observed_at
-            && self.operations.windows(2).all(|pair| pair[0].available_at <= pair[1].available_at)
+            && self
+                .operations
+                .windows(2)
+                .all(|pair| pair[0].available_at <= pair[1].available_at)
             && self.operations.iter().all(|row| {
                 use FinancialOperationKindV1 as Kind;
-                if row.available_at > self.observed_at || !ids.insert(row.operation_id) { return false; }
+                if row.available_at > self.observed_at || !ids.insert(row.operation_id) {
+                    return false;
+                }
+                if let Some((account, instrument, side, _, _)) = row.kind.position_fill() {
+                    if matches!(row.kind, Kind::PositionFillBySide { .. })
+                        && side == PositionSideV1::Net
+                    {
+                        return false;
+                    }
+                    roots.insert(
+                        row.operation_id,
+                        (account, instrument, side, row.economic_at),
+                    );
+                    return row.economic_at >= self.opening_at;
+                }
                 match &row.kind {
-                    Kind::PositionFill { account, instrument, .. } => {
-                        roots.insert(row.operation_id, (*account, *instrument, row.economic_at));
+                    Kind::PositionSettlement { close: true, .. } => {
                         row.economic_at >= self.opening_at
                     }
-                    Kind::PositionSettlement { close: true, .. } => row.economic_at >= self.opening_at,
-                    Kind::Correction { target, replacement } => {
-                        matches!(replacement.kind, Kind::PositionFill { account, instrument, .. }
-                            if roots.get(target) == Some(&(account, instrument, replacement.economic_at)))
-                    }
+                    Kind::Correction {
+                        target,
+                        replacement,
+                    } => replacement.kind.position_fill().is_some_and(
+                        |(account, instrument, side, _, _)| {
+                            roots.get(target)
+                                == Some(&(account, instrument, side, replacement.economic_at))
+                        },
+                    ),
                     _ => false,
                 }
             })
@@ -96,8 +116,12 @@ impl FundingPositionHistoryV1 {
 
     pub(crate) fn matches(&self, account: &FinancialAccountV1) -> bool {
         self.terminal == nonzero_lots(&account.opening)
-            && self.opening.keys().all(|&(account_id, instrument)| {
-                account.validate_position(account_id, instrument).is_ok()
+            && self.opening.iter().all(|(&key, &lots)| {
+                split_position_key_v1(key).is_ok_and(|(physical, instrument, side)| {
+                    account.validate_position(physical, instrument).is_ok()
+                        && side.accepts_lots(lots)
+                        && fits_exact_position_lots(lots)
+                })
             })
     }
 }
@@ -168,7 +192,36 @@ impl FinancialAccountV1 {
         known_at: i64,
         prefix: Option<&FundingPositionHistoryV1>,
     ) -> FinancialResult<i64> {
+        self.position_lots_before_by_side_with_history(
+            account,
+            instrument,
+            PositionSideV1::Net,
+            economic_at,
+            known_at,
+            prefix,
+        )
+    }
+
+    pub(crate) fn position_lots_before_by_side_with_history(
+        &self,
+        account: AccountId,
+        instrument: InstrumentId,
+        side: PositionSideV1,
+        economic_at: i64,
+        known_at: i64,
+        prefix: Option<&FundingPositionHistoryV1>,
+    ) -> FinancialResult<i64> {
         self.validate_position(account, instrument)?;
+        let mixed_mode = match side {
+            PositionSideV1::Net => self.has_hedge_position(account, instrument)?,
+            PositionSideV1::Long | PositionSideV1::Short => {
+                self.state.positions.contains_key(&(account, instrument))
+            }
+        };
+        if mixed_mode {
+            return Err(FinancialErrorV1::InvalidInput("mixed position modes"));
+        }
+        let key = position_key_v1(account, instrument, side)?;
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
         }
@@ -182,22 +235,14 @@ impl FinancialAccountV1 {
                 "incomplete canonical position history",
             ));
         }
-        let mut lots = self
-            .opening
-            .positions
-            .get(&(account, instrument))
-            .map_or(0, |p| p.lots);
+        let mut lots = self.opening.positions.get(&key).map_or(0, |p| p.lots);
         let inherited = match prefix {
             Some(row)
                 if row.opening_at < economic_at
                     && row.observed_at <= known_at
                     && row.matches(self) =>
             {
-                lots = row
-                    .opening
-                    .get(&(account, instrument))
-                    .copied()
-                    .unwrap_or(0);
+                lots = row.opening.get(&key).copied().unwrap_or(0);
                 row.operations.as_slice()
             }
             Some(_) => {
@@ -253,20 +298,16 @@ impl FinancialAccountV1 {
                 .copied()
                 .unwrap_or(original);
             use FinancialOperationKindV1 as K;
-            let change = match fact.kind {
-                K::PositionFill {
-                    account: a,
-                    instrument: i,
-                    lots,
-                    ..
-                } if (a, i) == (account, instrument) => Some(Some(lots)),
-                K::PositionSettlement {
-                    account: a,
-                    instrument: i,
-                    close: true,
-                    ..
-                } if (a, i) == (account, instrument) => Some(None),
-                _ => None,
+            let change = if let Some((a, i, s, lots, _)) = fact.kind.position_fill() {
+                ((a, i, s) == (account, instrument, side)).then_some(Some(lots))
+            } else if side == PositionSideV1::Net
+                && matches!(fact.kind, K::PositionSettlement {
+                account: a, instrument: i, close: true, ..
+            } if (a, i) == (account, instrument))
+            {
+                Some(None)
+            } else {
+                None
             };
             if let Some(change) = change {
                 changes.push((original.economic_at, sequence, change));
@@ -280,6 +321,13 @@ impl FinancialAccountV1 {
                 Some(delta) => lots.checked_add(delta).ok_or(FinancialErrorV1::Overflow)?,
                 None => 0,
             };
+            if side != PositionSideV1::Net
+                && (!side.accepts_lots(lots) || !fits_exact_position_lots(lots))
+            {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "unqualified hedge position history",
+                ));
+            }
         }
         Ok(lots)
     }

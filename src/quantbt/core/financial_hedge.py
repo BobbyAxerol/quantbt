@@ -1,0 +1,123 @@
+"""Versioned, explicit Long/Short inputs to the native financial owner."""
+from dataclasses import replace
+from typing import Literal
+
+from ..contracts._shared import ContractError
+from .carry import CarryEvent
+from .financial_replay import FinancialOperation
+
+CAPABILITY = "financial_physical_hedge_v1"
+SETUP_EVENT_ID = (1 << 56) + (5 << 48)
+SETUP = "configure_hedge_order_sides_v1"
+FILL = "position_fill_by_side_v1"
+ENTITLEMENT = "funding_entitlement_by_side_v1"
+MAINTENANCE = "order_maintenance_ioc_by_side_v1"
+HedgeSide = Literal["long", "short"]
+
+
+def _side(side: HedgeSide) -> int:
+    if side == "long":
+        return 1
+    if side == "short":
+        return 2
+    raise ValueError("position_side must be long or short")
+
+
+def hedge_order_sides(*, account: int, symbol: int, started_at: int,
+                      sides: tuple[tuple[int, HedgeSide], ...] = ()) -> CarryEvent:
+    """Opt into hedge accounting and bind native order IDs for this replay."""
+    bindings = tuple(value for order, side in sorted(sides) for value in (order, _side(side)))
+    return CarryEvent(SETUP_EVENT_ID, SETUP, (account, symbol, *bindings), started_at,
+                      started_at, SETUP_EVENT_ID, 0)
+
+
+def position_fill_by_side(*, operation_id: int, source_event_id: int, account: int,
+                          instrument: int, position_side: HedgeSide, lots: int,
+                          economic_at: int, available_at: int, price: str,
+                          fees: tuple[tuple[int, int, int], ...] = ()) -> FinancialOperation:
+    """A recorded fill. Signed lots increase or reduce the designated leg."""
+    return FinancialOperation(operation_id, source_event_id, FILL,
+                              (account, instrument, _side(position_side), lots),
+                              economic_at, available_at, price=price, fees=fees)
+
+
+def funding_entitlement_by_side(event: CarryEvent, position_side: HedgeSide) -> CarryEvent:
+    """Bind an existing fixing event to one side, keeping its clock and reference."""
+    if type(event) is not CarryEvent or event.kind != "funding_entitlement":
+        raise TypeError("expected a funding_entitlement CarryEvent")
+    account, instrument, lots = event.payload
+    return replace(event, kind=ENTITLEMENT, payload=(account, instrument, _side(position_side), lots))
+
+
+def maintenance_by_side(event: CarryEvent, position_side: HedgeSide) -> CarryEvent:
+    """Bind an immediate maintenance IOC to one side."""
+    if type(event) is not CarryEvent or event.kind != "order_maintenance_ioc_v1":
+        raise TypeError("expected an immediate order_maintenance_ioc_v1 CarryEvent")
+    return replace(event, kind=MAINTENANCE, payload=(*event.payload, _side(position_side)))
+
+
+def _ordinary_liquidity(bundle) -> bool:
+    from .liquidity_execution import LiquidityExecutionBundle, modeled_bar_path_capabilities
+    return type(bundle) is LiquidityExecutionBundle and not modeled_bar_path_capabilities(bundle)
+
+
+def required_capabilities(financial) -> tuple[str, ...]:
+    from .financial_audit import FinancialAuditedReplayRequestV2
+    from .order_execution import OrderExecutionBundle
+    from .risk import RiskProfile
+
+    events = () if financial.carry_bundle is None else financial.carry_bundle.events
+    setup = tuple(row for row in events if row.kind == SETUP)
+    if (not setup and not any(row.kind in (ENTITLEMENT, MAINTENANCE) for row in events)
+            and not any(row.kind == FILL for row in financial.operations)):
+        return ()
+
+    def invalid(reason):
+        return ContractError("UNSUPPORTED_FINANCIAL_HEDGE", "financial", reason)
+
+    if len(setup) != 1 or setup[0].event_id != SETUP_EVENT_ID:
+        raise invalid("hedge replay requires one root hedge order sides event")
+    if (type(financial) is not FinancialAuditedReplayRequestV2
+            or len(financial.accounts) != 1 or len(financial.currencies) != 1
+            or len(financial.instruments) != 1 or financial.instruments[0].product != "linear"
+            or financial.instruments[0].price_domain != "positive"
+            or financial.opening_positions or financial.opening_reservations
+            or financial.opening_transfer_claims or financial.product_bundle is not None
+            or financial.observation_plan is not None):
+        raise invalid("hedge replay requires audit and a flat linear root with one account, one currency, and no legacy observation plan")
+    marker = setup[0]
+    if (len(marker.payload) < 2 or len(marker.payload) % 2
+            or marker.payload[0] != financial.accounts[0]
+            or marker.economic_at != marker.available_at
+            or marker.available_at > financial.as_of):
+        raise invalid("invalid hedge root authority")
+    if any(row.kind not in (FILL, "fee", "capital") for row in financial.operations):
+        raise invalid("hedge root permits only side-aware fills and simple cash operations")
+    allowed = {SETUP, ENTITLEMENT, MAINTENANCE, "funding_payment", "mark"}
+    if any(row.kind not in allowed for row in events):
+        raise invalid("carry action is outside the hedge profile")
+    entitlements = {row.event_id for row in events if row.kind == ENTITLEMENT}
+    if any(len(row.payload) != 1 or row.payload[0] not in entitlements
+           for row in events if row.kind == "funding_payment"):
+        raise invalid("funding payments require a side-aware entitlement in the root")
+    orders = financial.order_bundle
+    if orders is None:
+        if marker.payload[1:] != (0,) or any(row.kind == MAINTENANCE for row in events):
+            raise invalid("recorded fills have no order bindings or maintenance authority")
+    elif (type(orders) is not OrderExecutionBundle or len(orders.instruments) != 1
+          or orders.instruments[0].symbol != marker.payload[1]
+          or marker.available_at != orders.started_at
+          or orders.recorded_reports or orders.decision_times
+          or (orders.liquidity_bundle is not None
+              and not _ordinary_liquidity(orders.liquidity_bundle))
+          or orders.algorithm_bundle is not None or orders.package_bundle is not None
+          or orders.business_response_plan is not None or orders.profile.report_mode != "incremental"
+          or financial.operations or financial.admission != "model_proposal"):
+        raise invalid("hedge orders require scheduled incremental execution on one linear order book")
+    for request in (financial.risk_request, None if orders is None else orders.initial_risk):
+        if request is not None and any(type(profile) is not RiskProfile for profile in request.profiles):
+            raise invalid("hedge risk requires the single-account gross profile")
+    capabilities = [CAPABILITY]
+    if any(row.kind == ENTITLEMENT and row.available_at > row.economic_at for row in events):
+        capabilities.append("historical_funding_entitlement_v1")
+    return tuple(capabilities)

@@ -142,12 +142,11 @@ impl CarrySessionV1 {
         let binding = self.order_binding(order)?;
         match binding.kind {
             OrderInstrumentKindV1::Position { instrument } => {
+                let side = self.hedge_order_side(order.place.order_id)?;
                 let lots = self
                     .account
-                    .state()
-                    .positions
-                    .get(&(order.place.account, instrument))
-                    .map_or(0, |p| p.lots);
+                    .position(order.place.account, instrument, side)?
+                    .lots;
                 if lots.signum() == -i64::from(order.place.side) {
                     lots.checked_abs().ok_or(FinancialErrorV1::Overflow)
                 } else {

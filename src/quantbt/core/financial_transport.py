@@ -16,7 +16,7 @@ from ..contracts._shared import ContractError
 from ..contracts.compatibility import BoundaryHandshakeV1
 from ..contracts.contingent import LevelSpecV1, QuantitySpecV1
 from ..contracts.numeric import RoundingMode
-from . import carry, financial_observations, liquidity_execution
+from . import carry, financial_hedge, financial_observations, liquidity_execution
 from . import order_algorithms, order_business, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
 from .financial_replay import (
     FinancialReplayRequest, RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY,
@@ -78,6 +78,7 @@ __all__ = ["FinancialExecutionRequestV1", "financial_component"]
 
 _BASE_CAPABILITIES = frozenset(("financial_envelope_v1", "financial_account_v1"))
 _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
+    financial_hedge.CAPABILITY,
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_carry_trace_rows_v1",
@@ -224,6 +225,7 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
     _financial_root(financial)
     required = set(_BASE_CAPABILITIES)
     required.update(audit_capabilities(financial))
+    required.update(financial_hedge.required_capabilities(financial))
     required.update(product_revision_capabilities(financial))
     required.update(order_revision_capabilities(financial))
     required.update(claim_revision_capabilities(financial))

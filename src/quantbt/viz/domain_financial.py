@@ -70,7 +70,10 @@ def financial_panels(result):
     position_keys = np.asarray(getattr(native, "position_keys", ())).reshape(-1, 2)
     lots = np.asarray(getattr(native, "position_lots", ()))
     definitions = {int(row[0]): row for row in metadata.get("instrument_units", ())}
-    for (account, instrument), count in zip(position_keys, lots, strict=True):
+    side_codes = getattr(native, "position_sides", ())
+    sides = ("",) * len(lots) if not len(side_codes) else tuple({1: "long", 2: "short"}[int(code)]
+                                                               for code in side_codes)
+    for (account, instrument), count, side in zip(position_keys, lots, sides, strict=True):
         account, instrument = int(account), int(instrument)
         definition = definitions.get(instrument)
         quantum = None
@@ -79,8 +82,12 @@ def financial_panels(result):
             if not quantum.is_finite() or quantum <= 0:
                 raise ValueError("invalid declared instrument quantity quantum")
         unit = f"instrument[{instrument}] quantity" if quantum is not None else f"instrument[{instrument}] raw native lots"
-        panels.append(_counts_panel(f"position:{account}:{instrument}", f"Account {account} / instrument {instrument}",
-                                    ("Actual position",), (count,), unit, quantum))
+        key = f"position:{account}:{instrument}"
+        label = f"Account {account} / instrument {instrument}"
+        if side:
+            key += f":{side}"
+            label += f" / {side}"
+        panels.append(_counts_panel(key, label, ("Actual position",), (count,), unit, quantum))
     if not len(position_keys):
         panels.append(unavailable("positions", "Native positions", "No retained position rows"))
     packages = summary.get("packages", {})

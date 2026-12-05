@@ -1,6 +1,6 @@
 //! Cold lowering for the existing financial request, not another runtime bridge.
 use crate::financial_request::{
-    currency, exact, instrument, int_attr, integer, ints, physical, unsigned,
+    currency, exact, hedge_side, instrument, int_attr, integer, ints, physical, unsigned,
 };
 use pyo3::{exceptions::PyValueError, prelude::*};
 use quantbt_engine::account::{carry::*, native_currency::FinancialFeeV1};
@@ -58,8 +58,10 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
     {
         return Err(error("unused carry rate"));
     }
-    if !matches!(kind.as_str(), "funding_entitlement" | "fx" | "mark")
-        && reference.to_string() != "0"
+    if !matches!(
+        kind.as_str(),
+        "funding_entitlement" | "funding_entitlement_by_side_v1" | "fx" | "mark"
+    ) && reference.to_string() != "0"
     {
         return Err(error("unused carry reference"));
     }
@@ -122,6 +124,13 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
         ("funding_entitlement", [a, i, n]) => A::FundingEntitlement {
             account: physical(*a)?,
             instrument: instrument(*i)?,
+            requested_lots: *n,
+            reference,
+        },
+        ("funding_entitlement_by_side_v1", [a, i, side, n]) => A::FundingEntitlementBySide {
+            account: physical(*a)?,
+            instrument: instrument(*i)?,
+            position_side: hedge_side(*side)?,
             requested_lots: *n,
             reference,
         },
@@ -221,7 +230,33 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
             value: reference.to_string().parse::<f64>().map_err(error)?,
             maximum_age_ns: *age,
         },
-        ("order_maintenance_ioc_v1", values @ [_, _, _, _, _, _, _])
+        ("configure_hedge_order_sides_v1", [a, symbol, bindings @ ..]) => {
+            use quantbt_engine::orders::execution_v1::{HedgeOrderSidesV1, OrderActionV1};
+            let mut position_sides = std::collections::BTreeMap::new();
+            let mut pairs = bindings.chunks_exact(2);
+            for pair in &mut pairs {
+                if position_sides
+                    .insert(unsigned(pair[0])?, hedge_side(pair[1])?)
+                    .is_some()
+                {
+                    return Err(error("duplicate hedge order ID"));
+                }
+            }
+            if !pairs.remainder().is_empty() {
+                return Err(error(
+                    "hedge bindings require order ID and position side pairs",
+                ));
+            }
+            A::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(
+                HedgeOrderSidesV1 {
+                    account: physical(*a)?,
+                    symbol: u32::try_from(*symbol).map_err(error)?,
+                    position_sides,
+                },
+            ))
+        }
+        ("order_maintenance_ioc_by_side_v1", values @ [_, _, _, _, _, _, _, _])
+        | ("order_maintenance_ioc_v1", values @ [_, _, _, _, _, _, _])
         | ("bar1m_maintenance_detection_v1", values @ [_, _, _, _, _, _, _, _, _]) => {
             use quantbt_engine::orders::execution_v1::{OrderActionV1, OrderMaintenanceCheckV1};
             let [a, symbol, order, task, command, lots, limit, remaining @ ..] = values else {
@@ -241,6 +276,11 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                     check,
                     arrival_event_id: unsigned(*arrival_id)?,
                     arrival_at: *arrival_at,
+                }
+            } else if let [side] = remaining {
+                OrderActionV1::MaintenanceCheckBySide {
+                    authority: check,
+                    position_side: hedge_side(*side)?,
                 }
             } else {
                 OrderActionV1::MaintenanceCheck(check)

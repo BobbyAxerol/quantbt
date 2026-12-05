@@ -21,6 +21,7 @@ mod emission;
 mod fills;
 mod financial;
 mod frontiers;
+mod hedge_orders;
 mod immediate;
 mod imported_modeled_orders;
 mod imported_order_receipts;

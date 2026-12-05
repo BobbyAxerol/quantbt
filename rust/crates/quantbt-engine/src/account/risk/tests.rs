@@ -3,6 +3,23 @@ use crate::account::native_currency::*;
 use quantbt_domain::ids::InstrumentId;
 
 #[test]
+fn same_symbol_hedge_uses_both_legs_in_gross_margin_and_one_cash_collateral() {
+    let instrument = InstrumentId(0);
+    let long = position_key_v1(A, instrument, PositionSideV1::Long).unwrap();
+    let short = position_key_v1(A, instrument, PositionSideV1::Short).unwrap();
+    let account = account(vec![((A, USD), cash(1000))], vec![(long, 2), (short, -2)]);
+    let request = request();
+    let report = assess_risk_v1(&account, &request, &[]).unwrap();
+    let risk = &report.actual.units[0];
+    assert_eq!(risk.position_lots, [(long.1, 2), (short.1, -2)]);
+    near(risk.nav, 1000.0);
+    near(risk.eligible_collateral, 1000.0);
+    near(risk.gross_exposure, 400.0);
+    near(risk.initial_margin, 40.0);
+    near(risk.maintenance_margin, 20.0);
+}
+
+#[test]
 fn independent_tier_boundaries_and_debt_weight_one() {
     let account = account(
         vec![(

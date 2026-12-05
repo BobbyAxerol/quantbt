@@ -1,0 +1,163 @@
+//! The opt-in order binding stays on the existing causal tape. Market routing
+//! uses the physical symbol and account; only the financial position has a side.
+use crate::{
+    account::{carry::*, native_currency::*, risk::RiskMethodV1},
+    orders::execution_v1::*,
+};
+
+impl CarrySessionV1 {
+    pub(in crate::account::carry::orders) fn hedge_order_sides(
+        &self,
+    ) -> Option<&HedgeOrderSidesV1> {
+        match &self.economic.get(&HEDGE_ORDER_SIDES_SETUP_EVENT_ID)?.action {
+            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) => {
+                Some(binding)
+            }
+            _ => None,
+        }
+    }
+
+    pub(in crate::account::carry::orders) fn hedge_order_side(
+        &self,
+        order_id: u64,
+    ) -> FinancialResult<PositionSideV1> {
+        match self.hedge_order_sides() {
+            None => Ok(PositionSideV1::Net),
+            Some(binding) => binding
+                .position_sides
+                .get(&order_id)
+                .copied()
+                .ok_or(FinancialErrorV1::InvalidInput("HEDGE_ORDER_SIDE_REQUIRED")),
+        }
+    }
+
+    pub(super) fn validate_hedge_order_setup(
+        &self,
+        event: &CarryEventV1,
+        binding: &HedgeOrderSidesV1,
+    ) -> FinancialResult<()> {
+        let invalid = FinancialErrorV1::InvalidInput("HEDGE_ORDER_SCOPE");
+        let [instrument] = self.account.plan.instruments.as_slice() else {
+            return Err(invalid);
+        };
+        if event.event_id != HEDGE_ORDER_SIDES_SETUP_EVENT_ID
+            || self.account.plan.accounts.len() != 1
+            || !self.account.plan.accounts.contains(&binding.account)
+            || self.account.plan.currencies.len() != 1
+            || instrument.product != FinancialProductV1::Linear
+            || binding
+                .position_sides
+                .iter()
+                .any(|(&id, &side)| id > i64::MAX as u64 || side == PositionSideV1::Net)
+        {
+            return Err(invalid);
+        }
+        match &self.order_execution {
+            None if self.mode == FinancialAdmissionV1::RecordedFact
+                && binding.position_sides.is_empty() => Ok(()),
+            Some(order) if self.mode == FinancialAdmissionV1::ModelProposal
+                && order.bindings.len() == 1
+                && order.bindings.get(&binding.symbol).is_some_and(|definition| {
+                    matches!(definition.kind, OrderInstrumentKindV1::Position { instrument } if instrument.0 == 0)
+                })
+                && order.orders.is_empty()
+                && binding.position_sides.len() <= order.profile.maximum_orders
+                && order.risk.as_ref().is_some_and(|risk| {
+                    risk.profiles.len() == 1
+                        && risk.profiles[0].account == binding.account
+                        && risk.profiles[0].method == RiskMethodV1::Gross
+                }) => Ok(()),
+            _ => Err(invalid),
+        }
+    }
+
+    pub(super) fn guard_hedge_order_action(&self, action: &OrderActionV1) -> FinancialResult<()> {
+        if self.hedge_order_sides().is_none() {
+            return Ok(());
+        }
+        match action {
+            OrderActionV1::ConfigureLiquidity(book) if !book.fidelity.is_bar_model() => Ok(()),
+            OrderActionV1::Configure { .. }
+            | OrderActionV1::ConfigureHedgeOrderSidesV1(_)
+            | OrderActionV1::ConfigureRiskObservations(_)
+            | OrderActionV1::ConfigureRiskObservationsV2(_)
+            | OrderActionV1::Submit(_)
+            | OrderActionV1::CommandArrival(_)
+            | OrderActionV1::Opportunity(_)
+            | OrderActionV1::Match { .. }
+            | OrderActionV1::Liquidity(_)
+            | OrderActionV1::LiquidityMatch { .. }
+            | OrderActionV1::LiquidityPrint { .. }
+            | OrderActionV1::LiquidityFeedback { .. }
+            | OrderActionV1::Feedback { .. }
+            | OrderActionV1::AccountFeedback { .. }
+            | OrderActionV1::Decision { .. }
+            | OrderActionV1::Expire { .. }
+            | OrderActionV1::MaintenanceCheckBySide { .. } => Ok(()),
+            _ => Err(FinancialErrorV1::InvalidInput("HEDGE_ORDER_SCOPE")),
+        }
+    }
+
+    pub(super) fn guard_hedge_order_commands(
+        &self,
+        commands: &[OrderCommandV1],
+    ) -> FinancialResult<()> {
+        let Some(binding) = self.hedge_order_sides() else {
+            return Ok(());
+        };
+        for command in commands {
+            match &command.kind {
+                OrderCommandKindV1::Place(place) => {
+                    let side = self.hedge_order_side(place.order_id)?;
+                    let increases = match side {
+                        PositionSideV1::Long => place.side == 1,
+                        PositionSideV1::Short => place.side == -1,
+                        PositionSideV1::Net => false,
+                    };
+                    if place.account != binding.account
+                        || place.symbol != binding.symbol
+                        || !matches!(place.side, -1 | 1)
+                        || !matches!(place.demand, OrderDemandV1::Lots(_))
+                        || side == PositionSideV1::Net
+                        || increases == place.reduce_only
+                    {
+                        return Err(FinancialErrorV1::InvalidInput("HEDGE_ORDER_DIRECTION"));
+                    }
+                }
+                OrderCommandKindV1::Amend { order_id, .. }
+                | OrderCommandKindV1::Cancel { order_id } => {
+                    self.hedge_order_side(*order_id)?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    pub(super) fn bind_order_position_fill(
+        &self,
+        order: &NativeOrderV1,
+        operation: &mut FinancialOperationV1,
+    ) -> FinancialResult<()> {
+        let position_side = self.hedge_order_side(order.place.order_id)?;
+        if position_side == PositionSideV1::Net {
+            return Ok(());
+        }
+        let FinancialOperationKindV1::PositionFill {
+            account,
+            instrument,
+            lots,
+            price,
+        } = operation.kind
+        else {
+            return Err(FinancialErrorV1::InvalidInput("HEDGE_ORDER_SCOPE"));
+        };
+        operation.kind = FinancialOperationKindV1::PositionFillBySide {
+            account,
+            instrument,
+            position_side,
+            lots,
+            price,
+        };
+        Ok(())
+    }
+}

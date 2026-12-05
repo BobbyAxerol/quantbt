@@ -1,12 +1,10 @@
 use super::invalid;
 use super::policy::strict_close;
 use crate::account::{native_currency::*, risk::*};
-use quantbt_domain::ids::{AccountId, InstrumentId};
 
 pub(super) struct ReduceOnlyCompletion {
     pub bit: usize,
-    pub account: AccountId,
-    pub instrument: InstrumentId,
+    pub position: PositionKeyV1,
 }
 
 pub(super) fn check_reduce_only_completions(
@@ -19,19 +17,28 @@ pub(super) fn check_reduce_only_completions(
             .filter(|reduction| mask & reduction.bit != 0)
         {
             let before = completion(report, mask ^ reduction.bit)?;
-            let after = completion(report, mask)?;
+            let after = match completion(report, mask) {
+                // The side-aware ledger rejects overshoot instead of creating
+                // a reversed provisional position for this bound to inspect.
+                Err(FinancialErrorV1::InvalidInput("hedge fill crosses zero")) => {
+                    return invalid(
+                        "pending reduce-only completion requires path-dependent sizing",
+                    );
+                }
+                other => other?,
+            };
             let lots = |snapshot: &RiskSnapshotV1| -> FinancialResult<i64> {
                 let unit = snapshot
                     .units
                     .iter()
-                    .find(|unit| unit.account == reduction.account)
+                    .find(|unit| unit.account == reduction.position.0)
                     .ok_or(FinancialErrorV1::InvalidInput(
                         "missing reduce-only risk unit",
                     ))?;
                 Ok(unit
                     .position_lots
                     .iter()
-                    .find(|&&(instrument, _)| instrument == reduction.instrument)
+                    .find(|&&(instrument, _)| instrument == reduction.position.1)
                     .map_or(0, |&(_, lots)| lots))
             };
             if !strict_close(lots(before)?, i128::from(lots(after)?)) {

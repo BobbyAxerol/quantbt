@@ -83725,3 +83725,51 @@ cache. Hash cleanup
 `1a599bade2516b6d613aba8aa7341a8202f99250a1dcadb18519adcdda4ea768`.
 Bằng chứng ở `.maturin/next-07/domain-debts-cdbdff0`. Chứng cứ local
 gắn đúng source và artifact. CI/release giữ gate riêng.
+
+###### NEXT-07-H2–H5 · Hedge hai phía cùng instrument · ACTIVE
+
+**Goal.** Dùng chung financial account, matching và cash ledger cho Long và
+Short cùng instrument. Đạt các oracle, đóng checkpoint và giao ứng viên
+installed theo [guide Hedge V1 (H2–H5)](QUANTBT_HEDGE_MODE_SAME_INSTRUMENT_GUIDE_VI.md#owner-contract-và-exit).
+Nền `4e2afe0c733f2f3cb387dc8c45853385af25cfb4`, tree
+`62d0dc9fff01dc1750fe2624500dd5f6ce3f2f38`. Phạm vi được duyệt trong
+phiên này trước CI. H1 đã có bằng chứng one-way cục bộ tại mục trên.
+
+| Gate | Route, owner, clock | Tiêu chí và bằng chứng cần giữ |
+| --- | --- | --- |
+| H2 · Ledger | Financial replay, Q121 native account và OMA envelope. Side thuộc khóa vị thế, cash dùng khóa account/currency; post theo mốc ledger. | Long 10 @100, Short 6 @110, phí 1 mỗi fill, mark 105, cash 998, NAV 1078, IM 84, MM 16,8. Audit và cold restore giữ hai phía, Net cũ giữ identity. |
+| H3 · Orders | Native order owner Q121, OMA intent và receipt. Ghim side theo external order ID trước lệnh đầu. Economic match và receive giữ clock hiện hành. | Amend/cancel/reduce-only theo đúng phía, partial depth và reserve release, side thiếu hoặc sai fail trước mutate. |
+| H4 · Carry | Q121 entitlement/payment và maintenance. Fixing chọn vị thế thực, payment book vào cash chung, maintenance IOC gắn phía được phép. | Funding −10/+6, reductions, cash 1016. Thanh lý Long 2 giữ Short 6, cash 27, MM 8,4, shortfall 1,4. Có ca Short mirror và cutoff khôi phục. |
+| H5 · Installed | OMA checkpoint/capabilities và RI/APF readback tại cutoff. | Cặp wheel/sdist cùng ELF, one-way predecessor byte/identity, hedge packet riêng và ELF tiền nhiệm từ chối. Chạy lại funding pool, triangle và legacy migration. Trình SHA/tree trước CI. |
+
+Profile chốt là một tài khoản flat, một linear instrument và một settlement,
+có recorded facts hoặc scheduled order book với risk đã ghim. Phát hiện
+và ghi debt theo owner, public route, phép tái hiện, evidence thiếu và exit
+cần thiết. Hedge cross pool, BAR1M, package, reactive side động, tier/venue
+authority rộng và live giữ scope riêng. Q121 owns posting/matching, OMA
+owns opt-in và receipt, RI dùng kết quả đã commit. Đối chiếu trước khi
+thay đổi audit hoặc packet và chạy lại ca bị ảnh hưởng trên SHA cuối.
+
+**Budget và cleanup.** Một worker build/test, tổng tăng tối đa 3 GiB, dự
+phòng 5 GiB và 100.000 inode, check trước mỗi lượt. Dùng cargo target cache
+đã ghim, giữ wheel/sdist/ELF, source SHA/tree, test logs và failure. Inventory
+scratch gồm source export, consumer venv, pytest/Numba cache của lượt này.
+So hash artifact và source, ghi free bytes/inodes trước và sau khi chỉ thu
+hồi scratch đã tìm chủ theo [runbook](../docs/BUILD_TEST_CLEANUP.md).
+
+**Binding đã kiểm nguồn.** ID lệnh gắn phía ở marker immutable, không gắn
+vào symbol hoặc market book. Khóa vị thế native giữ layout Net và giải mã
+ra account, instrument, side tại audit. Lệnh giảm và maintenance đọc đúng
+leg khi giữ reserve, chọn khối lượng và book fill. Funding giữ hai quyền
+theo signed lots tại fixing và ghi từng posting vào cùng wallet. Profile
+giới hạn risk gross cùng account, maintenance IOC tức thời có quote, báo
+cáo incremental. Packet V3 giữ chính sách root và từ chối đổi mode ở append.
+[Giao diện công khai](../docs/endpoint.md#same-instrument-hedge-accounting).
+
+**First divergence và kiểm soát.** Giữ các log lỗi nạp mark t12 vào opening
+fixture, profile endpoint và marker chưa qua namespace guard. Các lỗi này
+được test lại trên ELF có guard chính xác. Hai lượt build bị SIGKILL;
+artifact kế tiếp dựng offline một worker với incremental và MIR opt 0,
+evidence ghi phiên bản công cụ và source manifest tại
+`.maturin/next-07/hedge-h2-h5`. Kiểm tương thích cả `QBTFC001` và
+`QBTFC002` từ cặp tiền nhiệm, cùng root identity, bytes và readback.

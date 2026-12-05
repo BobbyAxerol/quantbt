@@ -108,27 +108,33 @@ fn candidate_account_inner(
         {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
-        let shape = match operation.kind {
-            FinancialOperationKindV1::PositionFill {
+        let shape = if let Some((account, instrument, position_side, lots, _)) =
+            operation.kind.position_fill()
+        {
+            Some((
                 account,
-                instrument,
-                lots,
-                ..
-            } => Some((account, 1_u8, instrument.0, 0_u32, lots.signum())),
-            FinancialOperationKindV1::SpotFill {
-                account,
-                base,
-                quote,
-                base_count,
-                ..
-            } => Some((
-                account,
-                0_u8,
-                u32::from(base.0),
-                u32::from(quote.0),
-                base_count.signum(),
-            )),
-            _ => None,
+                1_u8,
+                instrument.0,
+                position_side as u32,
+                lots.signum(),
+            ))
+        } else {
+            match operation.kind {
+                FinancialOperationKindV1::SpotFill {
+                    account,
+                    base,
+                    quote,
+                    base_count,
+                    ..
+                } => Some((
+                    account,
+                    0_u8,
+                    u32::from(base.0),
+                    u32::from(quote.0),
+                    base_count.signum(),
+                )),
+                _ => None,
+            }
         };
         if let Some(shape) = shape {
             if principal.is_some() && (!allow_price_levels || principal_shape != Some(shape)) {
@@ -146,6 +152,7 @@ fn candidate_account_inner(
     for operation in operations {
         let owner = match &operation.kind {
             FinancialOperationKindV1::PositionFill { account, .. }
+            | FinancialOperationKindV1::PositionFillBySide { account, .. }
             | FinancialOperationKindV1::SpotFill { account, .. }
             | FinancialOperationKindV1::Fee { account } => *account,
             FinancialOperationKindV1::Reserve(reservation) => reservation.account,

@@ -353,6 +353,13 @@ impl CarrySessionV1 {
         observed_at: i64,
         budget: usize,
     ) -> Option<ImportedFundingBoundaryV2> {
+        if self
+            .economic
+            .values()
+            .any(|row| matches!(row.action, CarryActionV1::FundingEntitlementBySide { .. }))
+        {
+            return None;
+        }
         let mut completed = self
             .economic
             .get(&IMPORTED_FUNDING_SETUP_ID)

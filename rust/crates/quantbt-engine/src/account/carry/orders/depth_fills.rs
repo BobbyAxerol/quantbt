@@ -231,6 +231,7 @@ impl CarrySessionV1 {
                 id,
                 event.economic_at,
             )?;
+            self.bind_order_position_fill(&old, &mut fill)?;
             fill.available_at = event.available_at;
             fill.causation_id = Some(event.event_id);
             fill.correlation_id = old.place.order_id;

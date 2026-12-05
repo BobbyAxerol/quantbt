@@ -3,7 +3,7 @@ use pyo3::{
     prelude::*,
     types::{PyDict, PyList},
 };
-use quantbt_engine::account::risk::*;
+use quantbt_engine::account::{native_currency::split_position_key_v1, risk::*};
 
 pub(crate) fn unit_values(u: &RiskUnitReportV1) -> [Option<f64>; 8] {
     [
@@ -35,13 +35,23 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
     let d = PyDict::new(py);
     d.set_item("account", u.account.0)?;
     let positions = PyList::empty(py);
+    let sides = PyList::empty(py);
+    let mut hedge = false;
     for (i, q) in &u.position_lots {
+        let (_, instrument, side) = split_position_key_v1((u.account, *i))
+            .map_err(|err| pyo3::exceptions::PyValueError::new_err(err.to_string()))?;
+        let side = crate::financial_audit_account::hedge_audit_side(side);
+        hedge |= side.is_some();
+        sides.append(side)?;
         let row = PyList::empty(py);
-        row.append(i.0)?;
+        row.append(instrument.0)?;
         row.append(*q)?;
         positions.append(row)?;
     }
     d.set_item("position_lots", positions)?;
+    if hedge {
+        d.set_item("position_sides", sides)?;
+    }
     let exposures = PyList::empty(py);
     for (c, q) in &u.currency_exposures {
         let row = PyList::empty(py);

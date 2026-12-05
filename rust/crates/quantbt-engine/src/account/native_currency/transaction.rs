@@ -4,6 +4,8 @@ use std::sync::{
     atomic::{AtomicU64, Ordering},
 };
 
+use quantbt_domain::ids::{AccountId, InstrumentId};
+
 use super::types::*;
 
 static NEXT_OWNER: AtomicU64 = AtomicU64::new(1);
@@ -20,6 +22,14 @@ pub struct FinancialStateV1 {
     pub positions: BTreeMap<PositionKeyV1, FinancialPositionV1>,
     pub reservations: BTreeMap<u64, FinancialReservationV1>,
     pub transfer_claims: BTreeMap<u64, FinancialTransferClaimV1>,
+}
+
+impl FinancialStateV1 {
+    pub fn has_hedge_positions(&self) -> bool {
+        self.positions
+            .keys()
+            .any(|(_, stored)| stored.0 >= POSITION_INSTRUMENT_LIMIT)
+    }
 }
 
 #[derive(Debug, serde::Serialize, serde::Deserialize)]
@@ -90,6 +100,7 @@ impl FinancialAccountV1 {
             || plan.currencies.is_empty()
             || plan.maximum_operations == 0
             || plan.currencies.len() > u16::MAX as usize
+            || plan.instruments.len() > POSITION_INSTRUMENT_LIMIT as usize
             || plan.accounts.iter().copied().collect::<BTreeSet<_>>().len() != plan.accounts.len()
             || plan.currencies.iter().any(|c| c.principal_limit < 0)
         {
@@ -156,18 +167,7 @@ impl FinancialAccountV1 {
                     .amount(count)?;
             }
         }
-        for (&(physical, instrument), position) in &account.state.positions {
-            account.validate_position(physical, instrument)?;
-            if !position.average_entry.is_finite()
-                || (position.lots == 0 && position.average_entry != 0.0)
-                || !fits_exact_position_lots(position.lots)
-                || (position.lots != 0
-                    && !account.plan.instruments[instrument.0 as usize]
-                        .accepts_price(position.average_entry))
-            {
-                return Err(FinancialErrorV1::InvalidInput("opening position"));
-            }
-        }
+        account.validate_position_book(&account.state)?;
         account.assert_reservations()?;
         account.assert_claims()?;
         Ok(account)
@@ -557,6 +557,29 @@ impl FinancialAccountV1 {
     pub fn state(&self) -> &FinancialStateV1 {
         &self.state
     }
+    pub fn position(
+        &self,
+        account: AccountId,
+        instrument: InstrumentId,
+        side: PositionSideV1,
+    ) -> FinancialResult<FinancialPositionV1> {
+        self.validate_position_side(account, instrument, side)?;
+        let key = position_key_v1(account, instrument, side)?;
+        Ok(self.state.positions.get(&key).copied().unwrap_or_default())
+    }
+    pub fn has_hedge_positions(&self) -> bool {
+        self.state.has_hedge_positions()
+    }
+    pub fn has_hedge_position(
+        &self,
+        account: AccountId,
+        instrument: InstrumentId,
+    ) -> FinancialResult<bool> {
+        self.validate_position(account, instrument)?;
+        let long = position_key_v1(account, instrument, PositionSideV1::Long)?;
+        let short = position_key_v1(account, instrument, PositionSideV1::Short)?;
+        Ok(self.state.positions.contains_key(&long) || self.state.positions.contains_key(&short))
+    }
     pub(crate) fn complete_external_cause(&mut self, id: u64) {
         self.completed_external_causes.insert(id);
     }
@@ -657,8 +680,8 @@ impl FinancialAccountV1 {
     }
     pub(crate) fn validate_position(
         &self,
-        account: quantbt_domain::ids::AccountId,
-        instrument: quantbt_domain::ids::InstrumentId,
+        account: AccountId,
+        instrument: InstrumentId,
     ) -> FinancialResult<()> {
         if !self.plan.accounts.contains(&account) {
             return Err(FinancialErrorV1::UnknownAccount);
@@ -667,6 +690,66 @@ impl FinancialAccountV1 {
             return Err(FinancialErrorV1::UnknownInstrument);
         }
         Ok(())
+    }
+    fn validate_position_side(
+        &self,
+        account: AccountId,
+        instrument: InstrumentId,
+        side: PositionSideV1,
+    ) -> FinancialResult<()> {
+        self.validate_position(account, instrument)?;
+        if side != PositionSideV1::Net {
+            let definition = &self.plan.instruments[instrument.0 as usize];
+            if definition.product != FinancialProductV1::Linear
+                || definition.price_domain
+                    != quantbt_domain::quantity_contract::PriceDomain::Positive
+            {
+                return Err(FinancialErrorV1::InvalidInput("hedge position instrument"));
+            }
+        }
+        Ok(())
+    }
+    pub(super) fn validate_position_book(&self, state: &FinancialStateV1) -> FinancialResult<()> {
+        for (&key, position) in &state.positions {
+            let (account, instrument, side) = split_position_key_v1(key)?;
+            self.validate_position_side(account, instrument, side)?;
+            let definition = &self.plan.instruments[instrument.0 as usize];
+            if !position.average_entry.is_finite()
+                || !fits_exact_position_lots(position.lots)
+                || !side.accepts_lots(position.lots)
+                || (position.lots == 0 && position.average_entry != 0.0)
+                || (position.lots != 0 && !definition.accepts_price(position.average_entry))
+            {
+                return Err(FinancialErrorV1::InvalidInput("opening position"));
+            }
+            if side != PositionSideV1::Net && state.positions.contains_key(&(account, instrument)) {
+                return Err(FinancialErrorV1::InvalidInput("mixed position modes"));
+            }
+        }
+        Ok(())
+    }
+    pub(super) fn position_key_for_posting(
+        &self,
+        journal: &FinancialJournalV1,
+        account: AccountId,
+        instrument: InstrumentId,
+        side: PositionSideV1,
+    ) -> FinancialResult<PositionKeyV1> {
+        self.validate_position_side(account, instrument, side)?;
+        let present = |side| -> FinancialResult<bool> {
+            let key = position_key_v1(account, instrument, side)?;
+            Ok(journal.positions.contains_key(&key) || self.state.positions.contains_key(&key))
+        };
+        let mixed = match side {
+            PositionSideV1::Net => {
+                present(PositionSideV1::Long)? || present(PositionSideV1::Short)?
+            }
+            PositionSideV1::Long | PositionSideV1::Short => present(PositionSideV1::Net)?,
+        };
+        if mixed {
+            return Err(FinancialErrorV1::InvalidInput("mixed position modes"));
+        }
+        position_key_v1(account, instrument, side)
     }
     pub fn assert_reservations(&self) -> FinancialResult<()> {
         let mut totals: BTreeMap<BalanceKeyV1, i64> = BTreeMap::new();
@@ -741,7 +824,10 @@ fn count_original_nonzero_fills(
             FinancialOperationKindV1::SpotFill { base_count, .. } if *base_count != 0 => {
                 count.checked_add(1)
             }
-            FinancialOperationKindV1::PositionFill { lots, .. } if *lots != 0 => {
+            FinancialOperationKindV1::PositionFill { lots, .. }
+            | FinancialOperationKindV1::PositionFillBySide { lots, .. }
+                if *lots != 0 =>
+            {
                 count.checked_add(1)
             }
             _ => Some(count),

@@ -149,6 +149,16 @@ impl CarrySessionV1 {
                         repeated_position = true;
                     }
                 }
+                FinancialOperationKindV1::PositionFillBySide {
+                    account,
+                    instrument,
+                    position_side,
+                    ..
+                } => {
+                    if !positions.insert(position_key_v1(account, instrument, position_side)?) {
+                        repeated_position = true;
+                    }
+                }
                 _ => {
                     return Err(FinancialErrorV1::InvalidInput(
                         "unsupported order financial operation",

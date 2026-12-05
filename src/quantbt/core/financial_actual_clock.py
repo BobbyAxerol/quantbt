@@ -87,7 +87,7 @@ class FinancialActualClockV2:
             events[event['event_id']]=event
         ids=set();ordinal=0;mapped=True
         for root in self.roots():
-            _row(root,_ROOT);require(root['operation_id']not in ids and root['kind']in ('PositionFill','Correction'),'actual financial root population mismatch');ids.add(root['operation_id'])
+            _row(root,_ROOT);require(root['operation_id']not in ids and root['kind']in ('PositionFill','PositionFillBySide','Correction'),'actual financial root population mismatch');ids.add(root['operation_id'])
             if root['binding']=='UNMAPPED':
                 require(root['event_id']is None and root['dispatch_ordinal']is None,'unmapped root has fabricated dispatch');mapped=False;continue
             require(root['binding']in ('RAW_INPUT','RECORDED_REPORT','GENERATED_CAUSE') and root['event_id']in events,'unqualified financial root clock binding')
@@ -107,7 +107,7 @@ class FinancialActualClockV2:
     def bind_pages(self,pages):
         self.validate_header(pages.metadata())
         if not self.metadata()['root_mapping_complete']:raise OutcomeUnavailable('original financial roots lack complete actual dispatch authority')
-        expected={r['operation_id']:r for r in pages.rows('account.operations') if r['parent_row']is None and r['kind']in ('PositionFill','Correction')}
+        expected={r['operation_id']:r for r in pages.rows('account.operations') if r['parent_row']is None and r['kind']in ('PositionFill','PositionFillBySide','Correction')}
         require(set(expected)=={r['operation_id']for r in self.roots()},'actual clock financial root roster differs from native journal')
         events={r['event_id']:r for r in self.events()}
         for root in self.roots():

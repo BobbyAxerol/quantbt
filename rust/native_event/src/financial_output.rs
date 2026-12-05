@@ -46,6 +46,7 @@ pub struct FinancialReplayOutputCore {
     balance_keys: Vec<u32>,
     balance_counts: Vec<i64>,
     position_keys: Vec<u32>,
+    position_sides: Vec<u8>,
     position_lots: Vec<i64>,
     position_basis: Vec<f64>,
     posting_metadata: Vec<i64>,
@@ -167,6 +168,7 @@ impl FinancialReplayOutputCore {
             balance_keys: Vec::new(),
             balance_counts: Vec::new(),
             position_keys: Vec::new(),
+            position_sides: Vec::new(),
             position_lots: Vec::new(),
             position_basis: Vec::new(),
             posting_metadata: Vec::new(),
@@ -238,8 +240,18 @@ impl FinancialReplayOutputCore {
                 ]);
             }
         }
+        let hedge = account.has_hedge_positions();
         for (key, position) in &account.state().positions {
-            result.position_keys.extend([key.0.0, key.1.0]);
+            let (account_id, instrument, side) = split_position_key_v1(*key)
+                .expect("native account contains validated position keys");
+            result.position_keys.extend([account_id.0, instrument.0]);
+            if hedge {
+                result.position_sides.push(match side {
+                    PositionSideV1::Net => 0,
+                    PositionSideV1::Long => 1,
+                    PositionSideV1::Short => 2,
+                });
+            }
             result.position_lots.push(position.lots);
             result.position_basis.push(position.average_entry);
             result
@@ -714,6 +726,11 @@ impl FinancialReplayOutputCore {
     fn position_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
         readonly(py, self.position_keys.clone())
     }
+    #[getter]
+    fn position_sides<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u8>> {
+        readonly(py, self.position_sides.clone())
+    }
+
     #[getter]
     fn position_lots<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
         readonly(py, self.position_lots.clone())

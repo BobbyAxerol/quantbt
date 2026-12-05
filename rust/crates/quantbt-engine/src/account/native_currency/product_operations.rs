@@ -57,9 +57,9 @@ impl FinancialAccountV1 {
                 "product settlement operation",
             ));
         };
-        self.validate_position(account, instrument)?;
+        let key =
+            self.position_key_for_posting(journal, account, instrument, PositionSideV1::Net)?;
         self.validate_key((account, payout.currency))?;
-        let key = (account, instrument);
         let old = journal
             .positions
             .get(&key)
