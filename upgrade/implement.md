@@ -84054,7 +84054,7 @@ trọn gói C theo guide. Hosted CI chờ duyệt trên SHA/tree tương ứng.
 [Phạm vi gói C](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
 
 <a id="next-07-independent-audit-r3-c"></a>
-###### NEXT-07 · R3 gói C · APPROVED
+###### NEXT-07 · R3 gói C · LOCAL PASS SCOPED
 
 **Goal và phạm vi.** Maintainer duyệt trọn ENG-R3-06/07/08 sau gói B.
 G20/G21/G26/G28/G29/G51 chốt admission, reserve, giảm vị thế và closeout.
@@ -84075,3 +84075,41 @@ worker offline, tối đa 300 giây mỗi lượt test, 384 MiB scratch dự ki�
 3 GiB tăng thêm nếu cần đóng gói, sàn 5 GiB và 100.000 inode. Inventory
 dự kiến trong `.maturin/next-07/audit-r3-package-c/admission.txt`.
 [Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+<a id="next-07-independent-audit-r3-c-exit"></a>
+**Exit local.** Ứng viên `003b1af92e41078be236d4da2498e3fdf85ecce3`, tree `3c9853218a0adebc51b3cf1602c5c08c19f65b72`.
+Source, direct wheel và wheel dựng từ sdist đều đạt **179/179**
+trên CPython 3.12 với cùng roster. Bổ sung 24 ca public theo các ví dụ
+định lượng EX24/25/32–45 của audit. Packaging inputs và toàn bộ Rust
+inventory khớp gói B, nên tái sử dụng core từ `711f2b5` và native ELF
+`bf8923677827d6befe6bfe61cfac8aaea62016c1e80c3a4355a3d1354b74ca09`. Core direct và sdist-rebuilt cùng SHA-256
+`104abd78359dc74668ad5be55ae125c7c55d7207072c3e186670fd911209849d`.
+Import origin, SHA package, JUnit và fixture hash được ghi theo vai trò.
+
+| Cổng · owner | Kết quả theo profile |
+| --- | --- |
+| G20/G21/G26 · Q121/OMA | EX24 cash 100, lệnh 1 @100 không khớp khi phí 1, ca phí 0 khớp. EX25 đóng short @140 khi equity 60 dưới IM 140 và trên MM. EX32 ordinary Gross nhận commitment 600 trên equity 1.000, nhận thêm đúng 400 và từ chối các ca 420 và 600. Cash, NAV và held position giữ nguyên trước fill. Các ca reserve vật lý xác minh hoàn phần dư khi cancel có hiệu lực. [Oracle](../tests/q12116/test_r3_c_margin.py) · [Lifecycle](../tests/q12116/test_oma_ordinary_margin.py) · [Reserve vật lý](../tests/carry_q12105/test_venue_order_quota.py) |
+| G28/G29/G51 · Q121/OMA | Python/Rust khớp tại ngưỡng maintenance `8000/99`. Gap @75 chỉ đóng 4/10 lot theo capacity, NAV −50. Mark 70 còn 6 lot và NAV −80. Sau fill cuối, net PnL −280 và writeoff 80 là bút toán riêng. Native restore giữ số lượng, phí, funding và trạng thái closeout đang chờ. [Oracle](../tests/q12116/test_r3_c_margin.py) · [Restore](../tests/q12116/test_native_window_closeout.py) |
+| G30–G33/G43 · Q121/OMA | EX34 gross maintenance 10,4 với hai chân cân delta cùng mark 130. NAV 300 và collateral 260. Khoản nợ 1,01 coin tại FX 120 là 121,2. Inverse variation là 1/11 coin tại fixing. Option cash premium 60 và payoff 120, net 60, claim chuyển sang cash một lần. Borrow/repay bảo toàn NAV 1.000. Cash option, risk scenario và guard các profile thiếu hỗ trợ đều có ca đối chứng. [Oracle](../tests/q12116/test_r3_c_attribution.py) · [Scenario](../tests/risk_q12107/test_scenarios_and_paths.py) · [Hedge guard](../tests/q12116/test_hedge_pre_ci_risk.py) |
+| G34/G35/G52 · Q121/RI | Hai ví độc lập có cash đầu 250/750. Owner alpha +40, beta −15. Tổng ví và pooled account cùng NAV 1.025 trong fixture này. Shared Net đóng lot của owner gửi lệnh trước, reduce-only bị giới hạn theo owner. APF deposit 500 trên NAV 1.000 rồi gain 150 cho TWR 10% và tăng tổng tài sản 65%. [Oracle](../tests/q12116/test_r3_c_attribution.py) · [APF cutoff](../tests/q12116/test_hedge_audit_readback.py) |
+| G24/G41/G42 · Q121/OMA/RI | #68, EX29/30, exact fixing và coarse settlement theo capability. Delayed cross pool giữ debit 9, cash 165, shortfall 1,4 và late receipt qua restore. Hedge cùng clock giữ thứ tự nguồn đã khai. #70 legs sau nhận actual net output. Thiếu depth ở leg 2 hoặc 3 giữ reserve/depth/cash/fee nguyên và không xuất fill. V6 correction chỉ sửa claim gốc, giữ FX vintage, nhận receipt và thanh toán một lần qua restart. Legacy atomic chỉ được ghi nhận ở cổng preflight đã kiểm. [Funding](../tests/q12116/test_oma_bar1m_cross_pool_funding.py) · [Triangle](../tests/families_q12112/test_triangle_venues.py) · [V6](../tests/q12116/test_imported_completed_correction.py) · [Phạm vi public](../docs/endpoint.md) |
+
+**Evidence và cleanup.** Hai lượt quét thử 1.408 và 365 ca chạm timeout
+290 giây. Giữ log cùng roster gốc. Exit dùng 179 ca phân biệt và ghi
+toàn bộ 17 gate ID trong `gate-matrix.json`. Cảnh báo legacy về
+unordered OHLCV và close fallback thuộc các ca đối chứng, chỉ chứng
+minh preflight và funding theo contract của các ca đó. Biên nhận
+`qualification.json` SHA-256 `85f2b53d6ebe0151f09d3ac0d60b4a0492d3997601b81c47ed595381101d2705`. Matrix SHA-256 `318539ba6022a8fb4c30bc971622ab711fb5c1e6feddf9b70a2ba1cbf52dafaa`.
+Thu hồi 47.915.008 byte và 986 inode sau kiểm tra process host. Giữ
+50 file bằng chứng, core/native artifacts và cache offline. Biên
+nhận `cleanup.json` SHA-256 `6211d9b49b8ddcdc910fd4fb6f3712d352da8b3912b2fd59d667da4ead39b960`. Hồ sơ nằm tại
+`.maturin/next-07/audit-r3-package-c`.
+
+**Debt và next act.** Q121/OMA giữ các profile cross-pool hedge, hedge
+BAR1M, nhiều settlement, venue-tier và portfolio margin rộng ở cổng
+riêng với oracle theo profile. OMA venue/data giữ điều kiện paper/live
+và Original. RI giữ 29 signoff theo từng claim. D gồm producer cutoff
+và RI/WFO, numerical boundary, BAR1M ambiguity và bằng chứng cùng
+khối lượng tính toán theo guide. Trình duyệt trọn gói D. Hosted CI giữ
+cổng riêng trên SHA/tree đã duyệt.
+[Guide và next act](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)

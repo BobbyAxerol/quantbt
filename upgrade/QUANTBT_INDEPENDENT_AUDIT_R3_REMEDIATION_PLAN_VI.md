@@ -62,4 +62,19 @@ A tách thành ba lane nhỏ trên cùng baseline. Q121 chịu trách nhiệm t�
 - **Budget đề xuất.** Mỗi lane source dùng một worker, tối đa 300 giây/384 MiB, fixture tổng hợp nhỏ và seed cố định. Dùng corpus độc lập để chọn các ca phân biệt. Chạy thêm campaign hữu hạn nếu ca đại diện cho thấy divergence. Tích hợp tuần tự, một worker và một lượt đóng gói cho mỗi candidate có thay đổi runtime. Tối đa 3 GiB tăng thêm, một target/cache offline, sàn 5 GiB và 100.000 inode. Roster installed chạy lần lượt direct và sdist-rebuilt trên cùng ELF, 300 giây mỗi vai trò. Khi chạm budget, ghi blocker và định lượng mức bổ sung.
 - **Cleanup mỗi exit.** Trước lượt chạy ghi free bytes/inode và inventory consumer, source export, temp và Numba theo lane. Sau lượt chạy xác minh chủ tài nguyên, nguồn và hash. Giữ exact wheel/sdist/ELF, test logs, JUnit, failure, fixture/manifest, cache offline và môi trường đang dùng. Ghi bytes/inode thực thu hồi. [Runbook](../docs/BUILD_TEST_CLEANUP.md)
 - **Điều kiện claim.** C1.1, COR-12 và composed risk đã qua trong các profile ghi tại sổ OMA. Full BAR1M mặc định tắt. Cross-pool hedge, hedge trên BAR1M và nhóm tổ hợp nhiều currency/tier cần exit riêng. 29 RI signoff theo từng claim, RI-10 production `PLAN_ONLY`, RI-F 0 lần xem holdout, Q121 16.7–16.8/R08 còn mở và R05 `INCONCLUSIVE`. Paper/live parity, Original, signed cash/FX, membership/archive và 23 ID authority OMA giữ cổng riêng. Phép thử deterministic có thể đóng lỗi engine trong scope. Nguồn quan sát venue chỉ cần khi công bố calibration hoặc parity đúng tài khoản. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) · [Sổ Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md) · [Sổ OMA](../docs/upgrades/oma/oma-12-report.md)
-- **Cổng cuối.** A ưu tiên trước release có các route bị ảnh hưởng. B–D chốt mọi G-ID bằng receipt hoặc disposition và scope đã được owner xác nhận. Roster tích hợp giữ guard tương thích, SDK docs, rollback và CI trên đúng SHA/tree. Hosted CI, merge, phát hành và scope mới ngoài profile hiện hữu có quyền duyệt riêng. Trình duyệt **toàn gói C** sau exit local B. Các cổng hosted cần SHA/tree được duyệt.
+- **Cổng cuối.** A ưu tiên trước release có các route bị ảnh hưởng. B–D chốt mọi G-ID bằng receipt hoặc disposition và scope đã được owner xác nhận. Roster tích hợp giữ guard tương thích, SDK docs, rollback và CI trên đúng SHA/tree. Hosted CI, merge, phát hành và scope mới ngoài profile hiện hữu có quyền duyệt riêng. Các cổng hosted cần SHA/tree được duyệt.
+
+## 5. Exit local gói C
+
+ENG-R3-06/07/08 đạt 179 ca trên từng vai trò source, direct wheel và
+wheel dựng từ sdist, với 17 G-ID có ánh xạ tới ca chạy. Hai core wheel
+và native ELF lấy từ gói B sau khi đối chiếu packaging inputs và native
+source inventory. Runtime giữ scope theo profile đã kiểm. Guard từ chối
+physical delivery của option trong typed native replay và tổ hợp margin
+ngoài capability. Bằng chứng gồm native accounting, cash/flow attribution,
+funding, partial closeout, rollback triangle và correction qua restore.
+[Cổng, SHA và cleanup](implement.md#next-07-independent-audit-r3-c-exit)
+
+Trình duyệt **trọn gói D** cho G40/G44/G45/G49/G50. D tiếp tục từ
+cùng ledger đã ghim. Phạm vi gồm cutoff phía sinh lệnh, RI/WFO, kiểm số
+gần ngưỡng và thử các path BAR1M trong capability hiện hành.
