@@ -329,6 +329,13 @@ remains available explicitly.
 
 ## Matching and outcome accounting are separate gates
 
+The V4/V5 bar owner advances its processed-bar frontier only after the bar
+has finished. A matching, funding or projection failure aborts the endpoint
+call. The failed owner retained on the exception is for diagnostics. Recover
+through a fresh run or a supported checkpoint taken at a committed frontier.
+For modeled capacity, terminal cancellation reports include the accepted
+remaining quantity at retirement, including the remainder of an IOC fill.
+
 `closed_outcomes_v1`/net-open lifecycle reporting reduces authoritative recorded
 inventory episodes. It does not select a path or repair a wrong fill. Correct
 PnL arithmetic can summarize an invalid execution sequence. Check eligibility,

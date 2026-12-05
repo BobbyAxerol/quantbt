@@ -580,8 +580,8 @@ impl LinearGrossCrossAccountV1 {
         Ok(self.margin())
     }
 
-    /// Apply one scheduled funding event only once. A duplicate ID is rejected
-    /// without mutating account state.
+    /// Apply one scheduled funding event only once. A rejected event leaves
+    /// both the balances and its deduplication identity untouched.
     pub fn apply_funding_once(
         &mut self,
         event: ScheduledFundingEventV1,
@@ -594,15 +594,37 @@ impl LinearGrossCrossAccountV1 {
         if !mark.is_finite() || mark <= 0.0 {
             return Err(AccountingRejectCodeV1::InvalidMark);
         }
-        let before = self.snapshot();
         let charge =
             self.positions.qty[index] * mark * self.config.contract_sizes[index] * event.rate;
-        self.cash -= charge;
-        self.funding_paid += charge;
+        let cash = self.cash - charge;
+        let funding_paid = self.funding_paid + charge;
+        let unrealized: f64 = self.positions.unrealized.iter().sum();
+        let equity = cash + unrealized;
+        let available_equity = equity - self.initial_margin - self.reserved_margin;
+        if [charge, cash, funding_paid, equity, available_equity]
+            .iter()
+            .any(|value| !value.is_finite())
+        {
+            return Err(AccountingRejectCodeV1::InvariantViolation);
+        }
+        let generation = self
+            .generation
+            .checked_add(1)
+            .ok_or(AccountingRejectCodeV1::InvariantViolation)?;
+        let before = self.snapshot();
+        self.cash = cash;
+        self.funding_paid = funding_paid;
+        self.equity = equity;
+        self.available_equity = available_equity;
+        if let Err(error) = self.maybe_assert_invariants() {
+            self.cash = before.cash;
+            self.funding_paid = before.funding_paid;
+            self.equity = before.equity;
+            self.available_equity = before.available_equity;
+            return Err(error);
+        }
         self.funding_event_ids.insert(event.event_id);
-        self.recompute_margin();
-        self.bump_generation()?;
-        self.maybe_assert_invariants()?;
+        self.generation = generation;
         Ok(FundingDeltaV1 {
             event_id: event.event_id,
             symbol: event.symbol,

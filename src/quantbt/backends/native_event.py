@@ -156,7 +156,7 @@ from ..core.schema import (
     TimeInForce,
     InstrumentSpec,
 )
-from ..errors import AuditMismatchError, EngineErrorContext
+from ..errors import AuditMismatchError, EngineErrorContext, ExecutionInvariantError
 from ..strategies import CommandBatchView, PreparedStrategyAdapter, resolve_strategy_requirements
 from ..preparation.cache import CachePolicy, PreparedObjectCache
 from ..planning import (
@@ -1160,6 +1160,7 @@ class _NativeEventReactiveSession:
         self._capacity_total=np.zeros(len(symbols),dtype=float)
         self.expiry_by_bar: Dict[int, List[_ReactiveOrderState]] = {}
         self.processed_bar = self.window.start - 1
+        self.poisoned = False
         self.generation = 0
         self.last_initial_margin = 0.0
         self.last_maintenance_margin = 0.0
@@ -1215,6 +1216,8 @@ class _NativeEventReactiveSession:
         self._record_bar(self.window.start)
 
     def schedule(self, bar: int, commands: Sequence[OrderCommand]) -> None:
+        if self.poisoned:
+            raise ExecutionInvariantError("Python event session is poisoned after a failed bar")
         if not commands or bar < self.window.start or bar >= self.window.end:
             return
         self.window.local(bar)
@@ -1237,13 +1240,22 @@ class _NativeEventReactiveSession:
             self.events_by_bar.pop(int(bar), None)
 
     def process_bar(self, bar: int) -> None:
+        if self.poisoned:
+            raise ExecutionInvariantError("Python event session is poisoned after a failed bar")
         self.window.local(bar)
         bar = int(bar)
         if bar <= self.processed_bar:
             return
         started_ns = perf_counter_ns()
         for i in range(self.processed_bar + 1, int(bar) + 1):
-            self._process_single_bar(i)
+            try:
+                self._process_single_bar(i)
+            except BaseException as error:
+                # Keep the stopped owner for diagnostics. A failed bar may
+                # already contain staged changes and cannot be retried.
+                self.poisoned = True
+                error.quantbt_partial_owner = self
+                raise
             self.processed_bar = i
             self.execution_counters["bars_processed"] += 1
         self.execution_counters["native_step_ns"] = self.execution_counters.get("native_step_ns", 0) + (
@@ -5958,6 +5970,8 @@ class NativeEventBackend:
         audit_sink: Optional[str],
         audit_sink_path: Optional[str],
     ) -> BacktestResultV2:
+        if getattr(session, "poisoned", False):
+            raise ExecutionInvariantError("event result requires an unpoisoned session")
         if getattr(session, "_bar_input_controller", None) is not None:
             from .native_bar_controller import prepare_result
             prepare_result(session)

@@ -1609,6 +1609,7 @@ impl FullSession {
                 let start = counts(&sink);
                 self.chronological_expire(bar, self.timestamp_ns(bar), &mut sink, &mut totals.3)?;
                 if self.use_funding && self.has_funding_event(bar) {
+                    let mut costs = Vec::with_capacity(self.market.n_symbols);
                     for symbol in 0..self.market.n_symbols {
                         let position = self.positions[symbol];
                         let cost = position
@@ -1616,11 +1617,16 @@ impl FullSession {
                             * self.contract_sizes[symbol]
                             * self.funding(bar, symbol);
                         funding += cost;
-                        self.observe_executed_funding(bar, symbol, position, cost);
-                        self.owned_observe_funding(symbol, cost)?;
+                        costs.push(cost);
                     }
                     if !funding.is_finite() || !(self.equity - funding).is_finite() {
                         return Err("chronological funding arithmetic overflow".to_owned());
+                    }
+                    for (symbol, &cost) in costs.iter().enumerate() {
+                        self.owned_observe_funding(symbol, cost)?;
+                    }
+                    for (symbol, cost) in costs.into_iter().enumerate() {
+                        self.observe_executed_funding(bar, symbol, self.positions[symbol], cost);
                     }
                     self.equity -= funding;
                     let state = self.chronology.as_mut().unwrap();

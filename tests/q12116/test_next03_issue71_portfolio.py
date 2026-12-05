@@ -24,7 +24,8 @@ def _market(last_a, last_b):
     return index, data
 
 
-def execute_portfolio(path, last_a, last_b, *, flatten=False, starting_cash=1000.):
+def execute_portfolio(path, last_a, last_b, *, flatten=False, starting_cash=1000., units=10.,
+                      maintenance_ratio=.005):
     index, data = _market(last_a, last_b)
     chronology = ChronologicalOHLCV1(tuple(int(at) - 3_600_000_000_000 for at in index.asi8), path)
     spec = PortfolioConditionalV1(
@@ -32,12 +33,12 @@ def execute_portfolio(path, last_a, last_b, *, flatten=False, starting_cash=1000
     )
     endpoint = QuantBTEndpoint.portfolio(
         backend="native_event", native_backend="rust", portfolio_execution=spec,
-        account=AccountConfig(starting_cash, leverage=10., maintenance_ratio=.005,
+        account=AccountConfig(starting_cash, leverage=10., maintenance_ratio=maintenance_ratio,
                               liquidation_execution=LiquidationCloseoutV1(additional_fee_rate=.001)),
         fee_rate=0., use_funding=False, report_level="audit",
     )
-    targets = pd.DataFrame({"A": (10., 0. if flatten else 10., 10.),
-                            "B": (-10., 0. if flatten else -10., -10.)}, index=index)
+    targets = pd.DataFrame({"A": (units, 0. if flatten else units, units),
+                            "B": (-units, 0. if flatten else -units, -units)}, index=index)
     result = endpoint.simulate(data=data, positions=targets, symbols=["A", "B"])
     assert result.metadata["native_event_backend_resolved"] == "rust"
     assert result.metadata["chronological_profile_v1"]["path"] == path
@@ -106,9 +107,10 @@ def test_open_reduction_is_invariant_to_a_lower_low_after_the_open(path):
     assert held.metadata["chronological_liquidation_v1"]["phase"] == "PATH"
 
 
-def test_legacy_portfolio_keeps_independent_wick_stress():
+@pytest.mark.parametrize("backend", ("legacy_portfolio", "native_portfolio"))
+def test_legacy_portfolio_keeps_independent_wick_stress(backend):
     index, data = _market(COMMON_BAR, COMMON_BAR)
-    endpoint = QuantBTEndpoint.portfolio(backend="legacy_portfolio", sizing="unit",
+    endpoint = QuantBTEndpoint.portfolio(backend=backend, sizing="unit",
         alloc_per_trade=1000., initial_capital=1000., leverage=10.,
         maintenance_ratio=.005, fee_rate=0., use_funding=False)
     result = endpoint.simulate(data=data, symbols=["A", "B"], positions=pd.DataFrame(
@@ -116,3 +118,44 @@ def test_legacy_portfolio_keeps_independent_wick_stress():
     assert list(result.positions.iloc[1]) == [10., -10.]
     assert 1000. + 10. * (40. - 100.) - 10. * (160. - 100.) == -200.
     assert result.liquidated and result.liquidation_bar == 2
+    assert result.metadata["liquidation_contract"] == "simultaneous_adverse_ohlc_zero_equity_legacy"
+    assert not getattr(result, "fills", ())
+
+
+@pytest.mark.parametrize("path", ("OHLC", "OLHC"))
+def test_sb18_joint_mark_holds_nav_where_independent_stress_would_breach(path):
+    shared = (100, 130, 70, 100)
+    coherent = execute_portfolio(path, shared, shared, starting_cash=200., units=4.,
+                                 maintenance_ratio=.01)
+    assert not coherent.liquidated
+    assert list(coherent.equity) == [200., 200., 200.]
+    assert _fills(coherent) == [("A", 4., 100., "OPEN"), ("B", -4., 100., "OPEN")]
+
+    index, data = _market(shared, shared)
+    stress = QuantBTEndpoint.portfolio(backend="native_portfolio", sizing="unit", alloc_per_trade=400.,
+                                      initial_capital=200., leverage=10., maintenance_ratio=.01,
+                                      use_funding=False, fee_rate=0.)
+    result = stress.simulate(data=data, symbols=["A", "B"], positions=pd.DataFrame(
+        {"A": [0., 1., 1.], "B": [0., -1., -1.]}, index=index))
+    assert result.positions.iloc[1].tolist() == [4., -4.]
+    assert 200. + 4. * (70. - 100.) - 4. * (130. - 100.) == -40.
+    assert result.liquidated and result.liquidation_bar == 2
+
+
+@pytest.mark.parametrize("missing", ("joint_mark", "joint_calendar", "isolated"))
+def test_conditional_portfolio_refuses_unavailable_joint_risk(missing):
+    index, data = _market(COMMON_BAR, COMMON_BAR)
+    if missing == "joint_mark":
+        data["B"] = data["B"].drop(columns="low")
+    elif missing == "joint_calendar":
+        data["B"] = data["B"].iloc[:-1]
+    profile = ChronologicalOHLCV1(tuple(int(at) - 3_600_000_000_000 for at in index.asi8), "OHLC")
+    spec = PortfolioConditionalV1(
+        profile, OwnedProtectionV2(.995, .995, adopt_inventory=True, allow_reversal=True), basis="units",
+    )
+    account = AccountConfig(1000., leverage=10., margin_mode="isolated" if missing == "isolated" else "cross")
+    with pytest.raises((ValueError, NotImplementedError), match="exact OHLCV calendar|margin_mode|CROSS|cross"):
+        endpoint = QuantBTEndpoint.portfolio(backend="native_event", native_backend="rust",
+                                             portfolio_execution=spec, account=account)
+        endpoint.simulate(data=data, positions=pd.DataFrame({"A": (4., 4., 4.), "B": (-4., -4., -4.)},
+                                                           index=index), symbols=["A", "B"])

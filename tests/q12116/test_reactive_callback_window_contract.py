@@ -141,7 +141,7 @@ def test_partial_owner_success_does_not_create_exception_or_return_an_owner():
 
 def test_stub_driver_only_processes_requested_absolute_bars():
     observed = []
-    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), processed_bar=2,
+    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), processed_bar=2, poisoned=False,
         execution_counters={"bars_processed": 0}, _process_single_bar=observed.append)
     native_event._NativeEventReactiveSession.process_bar(owner, 5)
     native_event._NativeEventReactiveSession.process_bar(owner, 5)
@@ -163,7 +163,7 @@ def test_stub_driver_preserves_committed_prefix_and_original_failure():
             raise original
         observed.append(bar)
 
-    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), processed_bar=2,
+    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), processed_bar=2, poisoned=False,
         execution_counters={"bars_processed": 0}, _process_single_bar=step)
     with pytest.raises(RuntimeError) as caught:
         native_event._NativeEventReactiveSession.process_bar(owner, 5)
@@ -171,11 +171,12 @@ def test_stub_driver_preserves_committed_prefix_and_original_failure():
     assert observed == [3]
     assert owner.processed_bar == 3
     assert owner.execution_counters["bars_processed"] == 1
+    assert owner.poisoned
 
 
 def test_stub_schedule_drops_preload_and_suffix_without_touching_commands():
     command = NS(close_group_on_flat_fill=False, actual_fill_group=None, strategy_id=None)
-    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), chronology=None, scheduled={})
+    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), chronology=None, scheduled={}, poisoned=False)
     for bar in (0, 2, 4, 6, 7, 8):
         native_event._NativeEventReactiveSession.schedule(owner, bar, [command])
     assert owner.scheduled == {4: [command]}
@@ -187,7 +188,7 @@ def test_stub_chronology_schedule_uses_full_expiry_clock_after_opening():
     command = NS(close_group_on_flat_fill=False, actual_fill_group=None, strategy_id=None)
     owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), processed_bar=2, idx=idx,
         chronology=NS(validate_expiry=lambda clock, item: validations.append((clock, item))),
-        scheduled={})
+        scheduled={}, poisoned=False)
     with pytest.raises(ValueError, match="after opening observation"):
         native_event._NativeEventReactiveSession.schedule(owner, 3, [command])
     native_event._NativeEventReactiveSession.schedule(owner, 4, [command])

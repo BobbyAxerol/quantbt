@@ -208,16 +208,16 @@ def process_bar(owner, bar):
         owner._chronology_trace.update(phase="CLOSE", segment=2, segment_fraction=1.0)
         _expire(owner, bar, owner.idx[bar].as_unit("ns").value)
         if owner.use_funding and owner.market_arrays.is_funding_bar[bar]:
-            cost = float(np.sum(owner.current_pos * owner._chronology_prices * owner.contract_sizes
-                                * owner.market_arrays.funding[bar]))
-            if not np.isfinite(cost) or not np.isfinite(owner.equity - cost):
+            with np.errstate(over="ignore", invalid="ignore"):
+                costs = owner.current_pos * owner._chronology_prices * owner.contract_sizes * owner.market_arrays.funding[bar]
+                cost = float(np.sum(costs))
+            if not all(np.isfinite(value) for value in (cost, owner.equity - cost, owner.total_funding + cost)):
                 raise ValueError("chronological funding arithmetic overflow")
-            from .bar_outcome_binding import capture_python_funding
-            capture_python_funding(owner, bar, cost)
             if getattr(owner,'strategy_inventory',None) is not None:
-                costs=owner.current_pos*owner._chronology_prices*owner.contract_sizes*owner.market_arrays.funding[bar]
                 for symbol,amount in enumerate(costs):
                     owner.strategy_inventory.funding(symbol=symbol,cost=float(amount))
+            from .bar_outcome_binding import capture_python_funding
+            capture_python_funding(owner, bar, costs, cost)
             owner.equity -= cost
             owner.total_funding += cost
             owner._chronology_account_event(bar, "funding_settlement", dict(amount=cost,

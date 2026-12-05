@@ -74,6 +74,13 @@ either `before_fills_at_close` or `after_fills_at_close`; it is recorded in
 result metadata. Bar timestamps must mean **bar close**. A source whose
 timestamps mean bar open is rejected rather than silently shifting funding.
 
+FillReplay rejects a funding event whose calculated charge or projected
+balances cannot be represented as finite values. Its audit receipt uses
+`INVARIANT_VIOLATION` (13) and records the pre-event state on both sides of the
+rejection. Rejected funding leaves its ID available for a corrected input
+later in the tape. After successful settlement, another use of the same ID
+is rejected as `DUPLICATE_FUNDING_EVENT` (12).
+
 After each mark, funding phase, and supplied-fill phase, the account checks the
 maintenance condition. A breach enters deterministic liquidation state,
 cancels/reserves no hidden exposure, and emits ordinary executable close fills

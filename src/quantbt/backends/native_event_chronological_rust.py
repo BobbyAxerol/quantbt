@@ -160,6 +160,16 @@ class RustChronologyProjection:
         state.waiting_parent = bool(fact[20])
         state.active = fact[6] == 0 and not state.waiting_parent
         state.working_qty, state.working_price, state.working_trigger = fact[11:14]
+        if fact[6] == 2 and self.owner.chronology.fill_capacity is not None:
+            # A native retirement row carries the accepted quantity just
+            # before removal and any fill consumed in that same transition.
+            leaves = max(0.0, state.working_qty - fact[22])
+            step = float(self.owner.constraints.qty_step[state.symbol_col])
+            if step > 0.0:
+                from ..core.quantity_lattice import normalize_lot_quantity
+                leaves = normalize_lot_quantity(leaves, step)
+            state.cancelled_qty += leaves
+            state.working_qty = 0.0
         state.reject_code = fact[23]
         if fact[6] != 0:
             state.terminal_event = NAMES[fact[5]]

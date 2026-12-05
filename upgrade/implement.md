@@ -83989,3 +83989,24 @@ tái hiện theo profile từ rà nguồn `apply_funding_once`.
 RI giữ G40/G44 tổng thể trong D. Các profile reserve/margin/cross/product của
 C và điều kiện release RI/OMA tiếp tục theo guide. Hosted CI chờ duyệt trên
 đúng SHA/tree. [Exit gói B](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
+
+<a id="next-07-independent-audit-r3-b"></a>
+###### NEXT-07 · R3 gói B · APPROVED
+
+**Scope.** Maintainer duyệt ENG-R3-03/04/05, gồm overflow khi tính
+funding. G27 kiểm coherent risk, stress và wick sau lệnh Open. G09–G19,
+G22/G23/G48 kiểm V4/V5 và vòng đời theo route. G36–G39/G47 kiểm cash
+bridge, cutoff, idempotence, failure và checkpoint theo đúng owner.
+[Guide gói B](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
+
+**Nền và owner.** `b882e9b` sau exit A. Các bàn giao Q121 `95d4679`, RI
+`3000958`, OMA `26aaa56` đều là ancestor. Q121 giữ ledger, transition và
+chronology. OMA giữ thứ tự order và mô hình risk. RI giữ cutoff qua
+economic clock và client receipt. Kiểm public V4/V5, replay audit và
+native-currency BAR1M tách theo contract. [Handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+
+**Budget.** Một worker offline, 3 GiB tăng thêm, sàn 5 GiB và 100.000 inode.
+300 giây mỗi lượt test, 600 giây cho native build dùng target hiện có.
+`.maturin/next-07/audit-r3-package-b` lưu baseline và bằng chứng. Inventory
+scratch chỉ gồm source, sdist, build-deps, consumer, testcache, numba, tmp.
+[Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
