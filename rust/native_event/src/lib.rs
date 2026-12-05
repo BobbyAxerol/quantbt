@@ -130,6 +130,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("financial_product_claim_revision_v2", true)?;
     values.set_item("financial_product_model_restatement_v3", true)?;
     values.set_item("financial_actual_clock_v2", true)?;
+    values.set_item("fill_replay_event_receipts_v1", true)?;
     values.set_item("order_raw_correction_authority_v1", true)?;
     values.set_item("financial_bar_controller_actual_work_v1", true)?;
     values.set_item("native_event_chronological_step_v1", true)?;
@@ -462,9 +463,9 @@ fn run_fill_replay_v2_native(
     )
     .map_err(|code| pyo3::exceptions::PyValueError::new_err(code.name()))?
     .with_invariant_checks(invariant_checks);
-    let result = py
+    let (result, receipts) = py
         .detach(move || {
-            full::run_fill_replay_v2(
+            full::fill_replay::run_fill_replay_v2_with_receipts(
                 &timestamps,
                 &marks,
                 marks_shape[1],
@@ -475,7 +476,7 @@ fn run_fill_replay_v2_native(
             )
         })
         .map_err(pyo3::exceptions::PyValueError::new_err)?;
-    fill_replay_v2_output_payload(py, result)
+    fill_replay_v2_output_payload(py, result, receipts)
 }
 
 fn add_fill_replay_v2_score(
@@ -684,6 +685,7 @@ fn add_fill_replay_v2_trace(
 fn fill_replay_v2_output_payload(
     py: Python<'_>,
     result: full::FillReplayResultV2,
+    receipts: Option<Vec<full::fill_replay::FillReplayEventReceiptV1>>,
 ) -> PyResult<Py<PyDict>> {
     let payload = PyDict::new(py);
     payload.set_item("engine", "fill_replay_v2_rust")?;
@@ -702,6 +704,25 @@ fn fill_replay_v2_output_payload(
             add_fill_replay_v2_compact(py, &payload, audit.compact)?;
             add_fill_replay_v2_trace(py, &payload, audit.trace)?;
         }
+    }
+    if let Some(receipts) = receipts {
+        let sidecar = PyDict::new(py);
+        sidecar.set_item("schema", "quantbt.fill-replay.event-receipts.v1")?;
+        let mut trace_sequence = Vec::with_capacity(receipts.len());
+        let mut input_kind = Vec::with_capacity(receipts.len());
+        let mut source_sequence = Vec::with_capacity(receipts.len());
+        let mut event_id = Vec::with_capacity(receipts.len());
+        for receipt in receipts {
+            trace_sequence.push(receipt.trace_sequence);
+            input_kind.push(receipt.input_kind as u8);
+            source_sequence.push(receipt.source_sequence);
+            event_id.push(receipt.event_id);
+        }
+        sidecar.set_item("trace_sequence", PyArray1::from_vec(py, trace_sequence))?;
+        sidecar.set_item("input_kind", PyArray1::from_vec(py, input_kind))?;
+        sidecar.set_item("source_sequence", PyArray1::from_vec(py, source_sequence))?;
+        sidecar.set_item("event_id", PyArray1::from_vec(py, event_id))?;
+        payload.set_item("fill_replay_event_receipts_v1", sidecar)?;
     }
     Ok(payload.unbind())
 }

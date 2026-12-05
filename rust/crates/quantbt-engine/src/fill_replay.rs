@@ -161,6 +161,22 @@ pub struct FillReplayFundingV2 {
     pub rate: f64,
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[repr(u8)]
+pub enum FillReplayInputKindV1 {
+    Fill = 1,
+    Funding = 2,
+}
+
+/// Source identity for one actual accepted or rejected input in the audit trace.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct FillReplayEventReceiptV1 {
+    pub trace_sequence: u64,
+    pub input_kind: FillReplayInputKindV1,
+    pub source_sequence: u64,
+    pub event_id: u64,
+}
+
 /// Scalar terminal result common to all retained profiles.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct FillReplayScoreV2 {
@@ -237,6 +253,54 @@ pub fn run_fill_replay_v2(
     config: FillReplayConfigV2,
     profile: FillReplayOutputProfileV2,
 ) -> Result<FillReplayResultV2, String> {
+    replay(
+        timestamps_ns,
+        marks,
+        n_symbols,
+        fills,
+        funding,
+        config,
+        profile,
+        &mut None,
+    )
+}
+
+/// Replay with an additional input identity sidecar for the audit profile.
+#[allow(clippy::too_many_arguments)]
+pub fn run_fill_replay_v2_with_receipts(
+    timestamps_ns: &[i64],
+    marks: &[f64],
+    n_symbols: usize,
+    fills: &[FillReplayFillV2],
+    funding: &[FillReplayFundingV2],
+    config: FillReplayConfigV2,
+    profile: FillReplayOutputProfileV2,
+) -> Result<(FillReplayResultV2, Option<Vec<FillReplayEventReceiptV1>>), String> {
+    let mut receipts = (profile == FillReplayOutputProfileV2::Audit).then(Vec::new);
+    let result = replay(
+        timestamps_ns,
+        marks,
+        n_symbols,
+        fills,
+        funding,
+        config,
+        profile,
+        &mut receipts,
+    )?;
+    Ok((result, receipts))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn replay(
+    timestamps_ns: &[i64],
+    marks: &[f64],
+    n_symbols: usize,
+    fills: &[FillReplayFillV2],
+    funding: &[FillReplayFundingV2],
+    config: FillReplayConfigV2,
+    profile: FillReplayOutputProfileV2,
+    receipts: &mut Option<Vec<FillReplayEventReceiptV1>>,
+) -> Result<FillReplayResultV2, String> {
     validate_input(timestamps_ns, marks, n_symbols, fills, funding, &config)?;
     let n_bars = timestamps_ns.len();
     let mut account =
@@ -291,6 +355,7 @@ pub fn run_fill_replay_v2(
                 &mut account,
                 &mut trace,
                 &mut trace_sequence,
+                receipts,
                 &mut accepted_funding,
                 &mut rejected_funding,
             );
@@ -312,6 +377,7 @@ pub fn run_fill_replay_v2(
             &mut account,
             &mut trace,
             &mut trace_sequence,
+            receipts,
             &mut accepted_fills,
             &mut rejected_fills,
         );
@@ -324,6 +390,7 @@ pub fn run_fill_replay_v2(
                 &mut account,
                 &mut trace,
                 &mut trace_sequence,
+                receipts,
                 &mut accepted_funding,
                 &mut rejected_funding,
             );
@@ -422,11 +489,13 @@ fn process_fills_at_bar(
     account: &mut LinearGrossCrossAccountV1,
     trace: &mut Vec<CanonicalTraceRowV2>,
     trace_sequence: &mut u64,
+    receipts: &mut Option<Vec<FillReplayEventReceiptV1>>,
     accepted: &mut usize,
     rejected: &mut usize,
 ) {
     while *cursor < fills.len() && fills[*cursor].bar_index == bar {
         let row = fills[*cursor];
+        let ordinal = *trace_sequence;
         let symbol_index = row.symbol.0 as usize;
         let mark_price = marks[symbol_index];
         let candidate = CandidateFillV1 {
@@ -468,6 +537,14 @@ fn process_fills_at_bar(
                 );
             }
         }
+        if let Some(receipts) = receipts {
+            receipts.push(FillReplayEventReceiptV1 {
+                trace_sequence: ordinal,
+                input_kind: FillReplayInputKindV1::Fill,
+                source_sequence: row.sequence,
+                event_id: row.event_id,
+            });
+        }
         *cursor += 1;
     }
 }
@@ -481,11 +558,13 @@ fn process_funding_at_bar(
     account: &mut LinearGrossCrossAccountV1,
     trace: &mut Vec<CanonicalTraceRowV2>,
     trace_sequence: &mut u64,
+    receipts: &mut Option<Vec<FillReplayEventReceiptV1>>,
     accepted: &mut usize,
     rejected: &mut usize,
 ) {
     while *cursor < funding.len() && funding[*cursor].bar_index == bar {
         let row = funding[*cursor];
+        let ordinal = *trace_sequence;
         match account.apply_funding_once(ScheduledFundingEventV1 {
             event_id: row.event_id,
             symbol: row.symbol,
@@ -513,6 +592,14 @@ fn process_funding_at_bar(
                     code as i32,
                 );
             }
+        }
+        if let Some(receipts) = receipts {
+            receipts.push(FillReplayEventReceiptV1 {
+                trace_sequence: ordinal,
+                input_kind: FillReplayInputKindV1::Funding,
+                source_sequence: row.sequence,
+                event_id: row.event_id,
+            });
         }
         *cursor += 1;
     }

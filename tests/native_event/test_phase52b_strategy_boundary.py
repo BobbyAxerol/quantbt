@@ -161,11 +161,9 @@ def test_command_writer_reuses_capacity_and_enforces_limit():
         first.to_order_commands(timestamp=pd.Timestamp("2026-01-01", tz="UTC"), symbols=("BTC",))
 
     malformed = CommandWriter()
-    malformed.market(0, 1, -1.0)
     with pytest.raises(ValueError, match="qty > 0"):
-        malformed.finish().to_order_commands(
-            timestamp=pd.Timestamp("2026-01-01", tz="UTC"), symbols=("BTC",)
-        )
+        malformed.market(0, 1, -1.0)
+    assert len(malformed.finish()) == 0
 
 
 def test_numeric_callback_exception_contains_strategy_location():

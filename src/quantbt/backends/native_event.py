@@ -1254,6 +1254,7 @@ class _NativeEventReactiveSession:
         self.process_bar(bar)
         self.execution_counters["contexts_materialized"] += 1
         self.execution_counters["timestamp_contexts_deferred"] += 1
+        # Compatibility callbacks can read every account scalar on this object.
         init_margin, maint_margin = self._refresh_close_margin(bar)
         if self.emit_context_positions and self.n_symbols == 1:
             positions = {self.symbols[0]: float(self.current_pos[0])}
@@ -1269,9 +1270,6 @@ class _NativeEventReactiveSession:
             events_this_bar = tuple(self.events_by_bar.get(int(bar), self.empty_events))
         else:
             events_this_bar = self.empty_events
-        if not self.emit_context_margin:
-            init_margin = 0.0
-            maint_margin = 0.0
         # Construct the public dataclass directly. The timestamp descriptor
         # defers Pandas boxing, so an extra ``**kwargs`` factory layer would be
         # pure hot-path allocation with no compatibility benefit.

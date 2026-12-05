@@ -735,6 +735,12 @@ Routing:
 - engine: `BacktestEngine`;
 - sizing: `%_equity`.
 
+Use `fee_rate` for a one-way fee or `fee` for the legacy round-trip fee.
+When supplied together they must represent the same cost. For slippage,
+choose `slippage_bps` or the legacy fractional `slippage`. An explicit
+`slippage_bps=0` disables slippage. Omitting both costs keeps the legacy fee
+and slippage defaults.
+
 ## Signal Notional, Vectorized
 
 Use this for fast research when each signal value maps to structural notional
@@ -1091,7 +1097,12 @@ event. `funding_phase` is either `before_fills_at_close` or
 `execution_contract_id="fill_replay_v2"` in result metadata.
 
 For reusable typed tapes rather than DataFrames, import
-`FillReplayTapeV2` and `FundingReplayTapeV2` directly from `quantbt`.
+`FillReplayTapeV2` and `FundingReplayTapeV2` directly from `quantbt`. Use
+integer columns or canonical decimal text for large event IDs and sequences.
+With a matching native companion, audit results include
+`fill_replay_event_receipts_v1`, which joins each supplied fill or funding
+decision to the canonical trace using its exact input identity.
+`fills_report` and `funding_report` expose the normalized input tapes.
 
 This is an A2 accounting certificate, not a matching engine: inverse/quanto,
 multi-currency, venue portfolio margin, queue/depth, order lifecycle, and fill
@@ -1302,8 +1313,8 @@ Input requirement:
 - `symbol`: instrument name;
 - `side`: `OrderSide.BUY` or `OrderSide.SELL`;
 - `order_type`: `MARKET` or `LIMIT` on the current native-event v1 route;
-- `qty`: positive quantity;
-- `price`: required for limit orders;
+- `qty`: finite positive quantity;
+- `price`: finite positive value for limit orders, with `None` for an omitted price;
 - `tif`: `GTC`, `IOC`, `FOK`, or `GTD`.
 
 Lifecycle-v2 contract:
@@ -1635,6 +1646,12 @@ contract adapter for `report_level="minimal"`; `standard` and `audit`
 materialize `OrderCommand` objects only when their public reports require
 them. The declaration changes only callback projection/retention. It does not
 change timing, matching, fees, funding, margin, liquidation, or accounting.
+
+Compatibility callbacks receive the current account scalars on
+`NativeStrategyContext`. Equity, initial margin, maintenance margin and
+available equity retain their account values even with a narrower account
+declaration. Numeric callbacks require a declaration for each account field
+they read. Both paths use the same account owners across report levels.
 
 For `standard` and `audit`, QuantBT deliberately retains one terminal
 active-order artifact even if the strategy declares `active_orders="none"`.

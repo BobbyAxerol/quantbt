@@ -95,7 +95,23 @@ for in-process transaction staleness. That raw fingerprint is intentionally not
 a cross-language equality claim. Trace checkpoints use a separate normalized
 state hash with a `1e-6` financial quantum, avoiding false divergences from a
 last-bit addition-order difference while still making material state changes
-visible.
+visible. Its signed projection can saturate at `i64::MAX`. Use the linked
+native account fingerprint for account identity.
+
+A matching native companion advertises `fill_replay_event_receipts_v1`. In an
+audit result, `result.metadata["fill_replay_event_receipts_v1"].rows` joins
+each supplied fill or funding decision to the canonical trace sequence.
+Each row retains the exact input event ID and sequence, economic timestamp,
+symbol, disposition and reason code. Generated marks and liquidation rows
+have their own canonical trace entries. The receipt bundle binds the account
+fingerprint and outcome identity. Its `to_metadata()` representation retains
+large IDs, sequences and nanosecond timestamps as decimal strings.
+
+`fill_replay_event_receipt_status` reports `retained` for the audit sidecar,
+`unavailable_native` with an older compatible companion, and `not_retained`
+on compact and score. Canonical trace V2 and its fingerprint keep their
+existing meaning. This is a whole-run reconciliation record. Restore and
+venue execution authority belong to other contracts.
 
 Certification compares the Rust trace with the standard-library-only
 `reference/python/fill_replay_v2_oracle.py`, uses FillReplay V1/Numba as a
@@ -129,7 +145,13 @@ result = bt.backtest(
 `signed_qty`, `price`, and `fee`. `funding_df` must have `bar_index`,
 `sequence`, `event_id`, `symbol`, and `rate`. Rows are never sorted by the
 facade: invalid ordering is rejected by the authority. Empty pandas frames are
-valid zero-event tapes.
+valid zero-event tapes. Event IDs use `uint64`. Bar indices and source
+sequences use nonnegative `int64`. DataFrames accept integers, canonical
+unsigned ASCII decimal text, and integral floating values strictly within
+their dtype's consecutive integer precision. Supply large values as integer
+or text when constructing the frame. Symbol codes must be actual integer
+indices in the requested symbol order, or names from the same symbol universe.
+Boolean and floating symbol codes are rejected.
 
 The historical default remains `accounting_backend="numba_v1"` for backward
 compatibility. It is a single-symbol, no-funding, no-margin/liquidation

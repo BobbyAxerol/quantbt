@@ -83914,3 +83914,34 @@ nghiệm thu nằm trong [guide R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLA
 **Next act · PROPOSED.** Duyệt một lần trọn gói A, các ca chịu ảnh hưởng và
 cleanup. Sau A trình receipt, debt và các gói B–D theo guide. CI hosted,
 merge và publish có quyết định riêng trên SHA/tree tương ứng.
+
+<a id="next-07-independent-audit-r3-a"></a>
+###### NEXT-07 · R3 gói A · APPROVED / IN PROGRESS
+
+**Goal và quyết định.** Maintainer duyệt toàn gói A trên nền `86ecbf0`
+tree `32cb4bcab141ffa665bc26896ced6bcb003f79a0`. Q121 replay giữ exact
+FillReplay V2 ID/sequence và audit. Q121/OMA giữ validation, actual quantity
+và cost alias ở public route. Q121/RI giữ số liệu account thật tại callback
+compatibility và guard numeric. [Guide và các gate](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
+
+**Phối hợp.** Tip Q121 `95d4679`, RI `3000958`, OMA `26aaa56` là ancestor
+của base. Không có cập nhật tip từ lượt đối soát. Ba lane sửa riêng replay
+và receipt, orders/cost resolver, callback adapters. Q121 ghép trên cùng
+worktree, kiểm alias LHS/RHS, metadata, trace/FFI, retention và callback
+trước khi chạy test tích hợp. RI/APF và OMA dùng chung nghĩa của posting,
+receipt và actual account amounts theo route. [Handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+
+**Exit.** G02–G08 và G25 theo scope của A. F09 kiểm compatibility
+full/thu gọn, kết quả quyết định của callback và numeric field guard.
+Giữ projection/trace V2 cũ và dùng receipt có version cho exact ID.
+Rerun các ca replay, order/cost và strategy tương ứng trên cặp core wheel
+trực tiếp và wheel từ sdist dùng chung native ELF, có JUnit và import origin.
+G40/G44 tổng thể đi theo gói D. Các cổng B–D và hosted CI chờ duyệt.
+
+**Budget và inventory.** Một worker offline cho build/test, 3 GiB tăng
+thêm, sàn 5 GiB và 100.000 inode. 300 giây mỗi lượt test.
+Build native một lần nếu native receipt thay đổi, dùng lại target đang ghim,
+tối đa 600 giây. `.maturin/next-07/audit-r3-package-a` giữ preflight,
+artifact, log, hash và JUnit. Chỉ xét scratch `source`, `sdist`,
+`build-deps`, `consumer`, `testcache`, `numba` và `tmp` của lượt này.
+Giữ source, dependency cache, target và exact evidence. [Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)

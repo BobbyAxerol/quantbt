@@ -3425,8 +3425,8 @@ class RustReactiveSessionAdapter:
             volume=self.volumes_arr[int(bar)],
             equity=float(self.equity),
             available_equity=float(self.equity - initial_margin),
-            initial_margin=initial_margin if self.emit_context_margin else 0.0,
-            maintenance_margin=maintenance_margin if self.emit_context_margin else 0.0,
+            initial_margin=initial_margin,
+            maintenance_margin=maintenance_margin,
             positions=(
                 {symbol: float(self.current_pos[col]) for col, symbol in enumerate(self.symbols)}
                 if self.emit_context_positions else {}

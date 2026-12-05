@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+from math import isfinite
 from typing import Dict, Optional, Sequence, Tuple
 
 from .schema import LiquiditySide, OrderSide, OrderType, TimeInForce
@@ -33,6 +34,44 @@ class OrderActivationPolicy(str, Enum):
     ON_PARENT_FULL_FILL = "on_parent_full_fill"
 
 
+def _require_positive_order_value(value: Optional[float], message: str) -> None:
+    try:
+        if value is not None and isfinite(value) and float(value) > 0.0:
+            return
+    except (OverflowError, TypeError):
+        pass
+    raise ValueError(f"{message} and finite")
+
+
+def _validate_order_prices(
+    order_type: Optional[OrderType], price: Optional[float], trigger_price: Optional[float], *, record: str,
+) -> None:
+    if order_type in (OrderType.LIMIT, OrderType.STOP_LIMIT):
+        _require_positive_order_value(price, f"limit {record} require price > 0")
+    elif price is not None:
+        _require_positive_order_value(price, "price must be > 0")
+    if order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT):
+        _require_positive_order_value(trigger_price, f"stop {record} require trigger_price > 0")
+    elif trigger_price is not None:
+        _require_positive_order_value(trigger_price, "trigger_price must be > 0")
+
+
+def _validate_command_values(
+    action: OrderAction,
+    order_type: Optional[OrderType],
+    qty: Optional[float],
+    price: Optional[float],
+    trigger_price: Optional[float],
+) -> None:
+    if action in (OrderAction.PLACE, OrderAction.REPLACE):
+        _require_positive_order_value(qty, f"{action.value} command requires qty > 0")
+        _validate_order_prices(order_type, price, trigger_price, record="commands")
+    elif action is OrderAction.AMEND:
+        if qty is not None:
+            _require_positive_order_value(qty, "amend qty must be > 0")
+        _validate_order_prices(None, price, trigger_price, record="commands")
+
+
 @dataclass(frozen=True)
 class OrderIntent:
     timestamp: object
@@ -51,14 +90,11 @@ class OrderIntent:
     def __post_init__(self) -> None:
         if not self.symbol:
             raise ValueError("symbol is required")
-        if self.qty <= 0.0:
-            raise ValueError("qty must be > 0")
-        if self.order_type in (OrderType.LIMIT, OrderType.STOP_LIMIT):
-            if self.price is None or self.price <= 0.0:
-                raise ValueError("limit orders require price > 0")
-        if self.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT):
-            if self.trigger_price is None or self.trigger_price <= 0.0:
-                raise ValueError("stop orders require trigger_price > 0")
+        self._validate_numeric_fields()
+
+    def _validate_numeric_fields(self) -> None:
+        _require_positive_order_value(self.qty, "qty must be > 0")
+        _validate_order_prices(self.order_type, self.price, self.trigger_price, record="orders")
 
     @property
     def signed_qty(self) -> float:
@@ -132,30 +168,17 @@ class OrderCommand:
                 raise ValueError(f"{action.value} command requires side")
             if self.order_type is None:
                 raise ValueError(f"{action.value} command requires order_type")
-            if self.qty is None or self.qty <= 0.0:
-                raise ValueError(f"{action.value} command requires qty > 0")
-            if self.order_type in (OrderType.LIMIT, OrderType.STOP_LIMIT):
-                if self.price is None or self.price <= 0.0:
-                    raise ValueError("limit commands require price > 0")
-            if self.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT):
-                if self.trigger_price is None or self.trigger_price <= 0.0:
-                    raise ValueError("stop commands require trigger_price > 0")
             if action is OrderAction.REPLACE and not self.target_order_id:
                 raise ValueError("replace command requires target_order_id")
         elif action in (OrderAction.CANCEL, OrderAction.AMEND):
             if not self.target_order_id:
                 raise ValueError(f"{action.value} command requires target_order_id")
-            if action is OrderAction.AMEND:
-                if self.qty is not None and self.qty <= 0.0:
-                    raise ValueError("amend qty must be > 0")
-                if self.price is not None and self.price <= 0.0:
-                    raise ValueError("amend price must be > 0")
-                if self.trigger_price is not None and self.trigger_price <= 0.0:
-                    raise ValueError("amend trigger_price must be > 0")
-        elif action is OrderAction.CANCEL_ALL:
-            pass
-        else:
+        elif action is not OrderAction.CANCEL_ALL:
             raise NotImplementedError(f"unsupported order action={action!r}")
+        self._validate_numeric_fields()
+
+    def _validate_numeric_fields(self) -> None:
+        _validate_command_values(self.action, self.order_type, self.qty, self.price, self.trigger_price)
 
     @classmethod
     def from_intent(cls, intent: OrderIntent) -> "OrderCommand":

@@ -13,6 +13,7 @@ from dataclasses import asdict, dataclass, field, is_dataclass, replace
 from enum import Enum
 import hashlib
 import json
+from math import isclose, isfinite
 from pathlib import Path
 from time import perf_counter
 from typing import TYPE_CHECKING, Dict, Mapping, Optional, Sequence, Union
@@ -420,6 +421,37 @@ class EndpointConfig:
     @property
     def canonical_one_way_fee_rate(self) -> float:
         return self.v2_fee_rate
+
+
+def _uses_pct_equity_costs(mode: str, sizing: str, backend: str) -> bool:
+    mode = mode.lower().strip()
+    return backend.lower().strip() in {"auto", "legacy"} and (
+        mode == "pct_equity" or (
+            mode in {"single_signal", "signal_notional", "%_equity", "walk_forward"}
+            and sizing.lower().strip() in {"pct_equity", "%_equity"}
+        )
+    )
+
+
+def _require_pct_equity_fee_agreement(round_trip_fee: float, one_way_fee: float) -> None:
+    if not isclose(float(round_trip_fee) / 2.0, float(one_way_fee), rel_tol=0.0, abs_tol=1e-15):
+        raise ValueError("pct_equity requires fee_rate to equal legacy fee / 2 when both are supplied")
+
+
+def _resolve_pct_equity_execution(config: EndpointConfig) -> ExecutionConfig:
+    fee_rate = float(config.v2_fee_rate)
+    if not isfinite(fee_rate) or fee_rate < 0.0:
+        raise ValueError("pct_equity fee must be finite and >= 0")
+    _require_pct_equity_fee_agreement(config.fee, fee_rate)
+    slippage = float(config.slippage)
+    if not isfinite(slippage) or not 0.0 <= slippage < 1.0:
+        raise ValueError("pct_equity slippage must be finite and in [0, 1)")
+    execution = config.execution
+    if execution.slippage_bps == 0.0:
+        return replace(execution, slippage_bps=slippage * 10_000.0) if slippage else execution
+    if not isclose(execution.slippage_rate, slippage, rel_tol=0.0, abs_tol=1e-15):
+        raise ValueError("pct_equity requires ExecutionConfig.slippage_bps to equal legacy slippage when both are supplied")
+    return execution
 
 
 @dataclass(frozen=True)
@@ -903,6 +935,10 @@ class QuantBTEndpoint:
         >>> result = endpoint.backtest(data=df, signal_col="position")
         """
         self.config = config or _config_from_kwargs(**kwargs)
+        if _uses_pct_equity_costs(self.config.mode, self.config.sizing, self.config.backend):
+            execution = _resolve_pct_equity_execution(self.config)
+            if execution is not self.config.execution:
+                self.config = replace(self.config, execution=execution)
         reject_retired_event_contract(self.config.execution_contract)
         reject_retired_event_contract(self.config.event_engine_version)
         _validate_native_order_ambiguity_config(self.config)
@@ -1280,6 +1316,9 @@ class QuantBTEndpoint:
         order notional should be recomputed from live equity on signal changes.
         `alloc_per_trade` is interpreted as an equity fraction when <= 1.0
         (`0.5` means 50% of current equity), or as a percent when > 1.0.
+        Costs accept round-trip ``fee`` or one-way ``fee_rate``, and legacy
+        fractional ``slippage`` or ``slippage_bps``. Legacy defaults apply
+        when costs are omitted.
 
         Data requirement for `backtest()`:
         a single OHLCV DataFrame with a DatetimeIndex and `close`; `high` and
@@ -3772,35 +3811,7 @@ class QuantBTEndpoint:
         if not bool(self.config.use_pyramiding):
             raw_signal = pd.Series(np.sign(raw_signal.to_numpy(dtype=np.float64)), index=idx, dtype=float)
 
-        legacy_one_way_fee = float(self.config.fee) / 2.0
-        if not np.isclose(
-            float(self.config.v2_fee_rate),
-            legacy_one_way_fee,
-            rtol=0.0,
-            atol=1.0e-15,
-        ):
-            raise ValueError(
-                "rust pct_equity_transition requires fee_rate to equal legacy fee / 2 "
-                "for exact compatibility; remove fee_rate or make the two conventions equivalent"
-            )
-
-        # ``pct_equity`` historically accepts ``slippage`` as a fractional
-        # compatibility input. Native V2 uses explicit bps, so retain an
-        # explicitly supplied V2 rate when present and otherwise translate the
-        # legacy field exactly once at this compatibility boundary.
-        execution = self.config.execution
-        if execution.slippage_rate != 0.0 and not np.isclose(
-            float(execution.slippage_rate),
-            float(self.config.slippage),
-            rtol=0.0,
-            atol=1.0e-15,
-        ):
-            raise ValueError(
-                "rust pct_equity_transition requires ExecutionConfig.slippage_bps to equal legacy slippage "
-                "for exact compatibility; remove slippage_bps or make both conventions equivalent"
-            )
-        if execution.slippage_rate == 0.0 and float(self.config.slippage) != 0.0:
-            execution = replace(execution, slippage_bps=float(self.config.slippage) * 10_000.0)
+        execution = _resolve_pct_equity_execution(self.config)
 
         self.engine = NativeVectorizedBackend(
             NativeVectorizedConfig(
@@ -3874,6 +3885,10 @@ class QuantBTEndpoint:
     ):
         if orders is None and order_commands is None:
             raise ValueError("orders endpoint requires orders=[OrderIntent(...)] or order_commands=[OrderCommand(...)]")
+        for rows in (orders, order_commands):
+            if rows is not None:
+                for row in rows:
+                    row._validate_numeric_fields()
         if prepared_market is not None:
             prepared_market.require_open()
             idx = prepared_market.datetime_index
@@ -5243,6 +5258,7 @@ def _config_from_kwargs(**kwargs) -> EndpointConfig:
         raise ValueError("pass either execution=ExecutionConfig(...) or slippage_bps=..., not both")
     if slippage_bps is not None and legacy_slippage_supplied:
         raise ValueError("pass either slippage_bps or legacy slippage, not both")
+    execution_supplied = execution is not None
     if execution is None:
         if slippage_bps is not None:
             execution = ExecutionConfig(slippage_bps=float(slippage_bps))
@@ -5261,6 +5277,16 @@ def _config_from_kwargs(**kwargs) -> EndpointConfig:
             execution = ExecutionConfig(slippage_bps=float(legacy_slippage_value) * 10_000.0)
         else:
             execution = ExecutionConfig(slippage_bps=0.0)
+
+    if _uses_pct_equity_costs(mode_name or "single_signal", kwargs.get("sizing", "signal_notional"),
+                             kwargs.get("backend", "auto")):
+        fee_rate = kwargs.get("fee_rate")
+        if fee_rate is not None:
+            if "fee" in kwargs:
+                _require_pct_equity_fee_agreement(kwargs["fee"], fee_rate)
+            kwargs["fee"] = float(fee_rate) * 2.0
+        if not legacy_slippage_supplied and (slippage_bps is not None or execution_supplied):
+            kwargs["slippage"] = execution.slippage_rate
 
     dca_kwargs = kwargs.pop("dca_kwargs", {})
     for key in (

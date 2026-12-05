@@ -37,7 +37,8 @@ def test_whole_request_refuses_invalid_partitions_before_account(kind):
     if kind == 'unknown-strategy': commands = (replace(commands[0], strategy_id='foreign'),)
     if kind == 'relationship': commands = (replace(commands[0], parent_order_id='missing'),)
     if kind == 'metadata': commands = (replace(commands[0], metadata={'bad': float('nan')}),)
-    if kind == 'nonfinite': commands = (replace(commands[0], qty=float('inf')),)
+    if kind == 'nonfinite':
+        object.__setattr__(commands[0], 'qty', float('inf'))
     if kind == 'duplicate': commands = commands*2
     with pytest.raises((ValueError, NotImplementedError)):
         validate_request(cfg, plan, commands)

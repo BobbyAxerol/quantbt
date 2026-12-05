@@ -188,6 +188,7 @@ def compile_order_intents(
     idx_ns = idx.view("int64")
     ts_ns = np.zeros(n_orders, dtype=np.int64)
     for k, order in enumerate(orders):
+        order._validate_numeric_fields()
         if order.symbol not in symbol_to_col:
             raise ValueError(f"order symbol {order.symbol!r} is not in symbols")
         ts = pd.Timestamp(order.timestamp)
@@ -275,6 +276,7 @@ def compile_order_commands(
     idx_ns = idx.view("int64")
     ts_ns = np.zeros(n_commands, dtype=np.int64)
     for k, command in enumerate(commands):
+        command._validate_numeric_fields()
         ts_ns[k] = _timestamp_ns(command.timestamp)
         action_unsorted[k] = _action_code(command.action)
         if command.symbol is not None:
