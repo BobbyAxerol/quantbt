@@ -1,13 +1,13 @@
 {
   "cases": [
     {
-      "core_version": "1.2.1",
+      "core_version": "1.3.0",
       "expected": "compatible",
       "id": "exact_staged_core_native_pair",
-      "native_version": "0.4.4"
+      "native_version": "0.4.5"
     },
     {
-      "core_version": "1.2.1",
+      "core_version": "1.3.0",
       "expected": "incompatible",
       "id": "native_version_mismatch",
       "native_version": "0.0.0"
@@ -41,6 +41,6 @@
       "promotion_table_version": "native-event-promotion-v4-phase78-ir-score-a4"
     }
   ],
-  "registry_fingerprint": "c1f915bb7e54678ac8990060ca31809b8d09de69d945ae4a577efe27c58c86d0",
+  "registry_fingerprint": "60d9dbb51f719e165c5ae89fa60533dc2d7ce6cbfb41d6c2d83d243525f70214",
   "schema": "quantbt-product-contract-corpus-v1"
 }

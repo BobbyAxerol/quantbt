@@ -2418,8 +2418,8 @@ validation rejects it with `ARBITRAGE_NATIVE_CURRENCY_REQUIRED`. Real spot
 execution requires a separate, explicit `FamilyExecutionSpec` with
 `accounting_backend="native_currency_v1"` and `backend="rust"` through the
 [existing native-currency family route](upgrades/q121-12/actual_route_examples/README.md#existing-facades-one-financial-owner)
-(local source candidate). There is no automatic legacy-spec translation;
-do not relabel spot as `ContractType.LINEAR` or use a linear PnL proxy.
+with explicit profile capabilities. Migrate legacy spot specs to typed spot
+legs with the correct currency and lot definitions.
 
 Other specs excluded from generic legacy package execution:
 

@@ -1,9 +1,9 @@
 # QuantBT Packaging And Release
 
 This document describes the single-source package and native-first release
-workflow. The current Q121 candidate is `quantbt-engine==1.2.1` with
-`quantbt-native==0.4.4`. See the
-[candidate acceptance status](upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+workflow. The current candidate is `quantbt-engine==1.3.0` with
+`quantbt-native==0.4.5`. See the
+[NEXT-06 release scope](../upgrade/QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
 and [native release handoff](migration/native_release_handoff.md) for its
 artifact, compatibility and release gates.
 
@@ -188,7 +188,7 @@ from quantbt import QuantBTEndpoint
 - Source layout is `src/quantbt`.
 - Root production source is retired; `src/quantbt` is the only importable
   implementation tree.
-- The current candidate package release line is `1.2.1`, continuing the GitHub
+- The current candidate package release line is `1.3.0`, continuing the GitHub
   release series without changing the public Python import contract.
 - Earlier `0.1.x` references belong to the pre-PyPI packaging plan and were not
   published.
@@ -196,8 +196,8 @@ from quantbt import QuantBTEndpoint
   historical `1.0.7rc2` candidate. Phase 55B adds native-first public upload
   and Poetry consumer proof for the `1.1.1` governed-native patch release.
 - Python is the canonical/full-featured implementation for the first release.
-- `quantbt-native==0.4.4` is the exact wheel-only Linux x86_64 companion for
-  candidate core `1.2.1`. Public release status requires native-first OIDC
+- `quantbt-native==0.4.5` is the exact wheel-only Linux x86_64 companion for
+  candidate core `1.3.0`. Public release status requires native-first OIDC
   publication and consumer proof for the approved pair.
 
 NEXT-03 retired the reviewed root source mirror after a clean candidate-wheel,

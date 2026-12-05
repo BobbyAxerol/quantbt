@@ -38,7 +38,24 @@ All notable changes to `quantbt-engine` are documented here.
 - Candidate portfolio: `native_vectorized` refuses unsupported allocation modes
   and discloses sequential symbol-order admission before execution and in reports.
 
-### Candidate Core 1.2.1 / Native 0.4.4
+### Candidate Core 1.3.0 / Native 0.4.5
+
+- Added explicit financed sequential spot pairs and triangles with per-currency
+  borrowing, carry and repayment. In the same native account, three-leg
+  fixed-lot atomic execution stages a prefunded package and commits only when
+  all legs can fill. See the [FamilyExecutionSpec migration](docs/endpoint.md).
+- Added receipt-token rehedging based on actual fills and modeled V4 portfolio
+  liquidation with explicit joint OHLC/OLHC paths. The opt-in Rust BAR1M route
+  covers the documented isolated delay and same-settlement two-market cross
+  profile. See the [modeled accounts and examples](docs/upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md).
+- Added read-only APF diagnostics for correlation, mutual information,
+  model covariance and risk contributions. See the
+  [release scope and limits](upgrade/QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet).
+- The candidate uses native API 0.4 and core ABI 0.5. The published
+  core/native pair 1.2.1/0.4.4 is the rollback target. See the
+  [native-first release and consumer checks](docs/testpypi_release_checklist.md).
+
+### Prior Candidate Core 1.2.1 / Native 0.4.4
 
 - Exposed legacy OHLCV TP/limit sequence risk and explicit V4 migration.
   Reject ignored conditional inputs/unknown intrabar intent roles, conflicting static order sources and

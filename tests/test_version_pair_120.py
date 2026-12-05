@@ -27,7 +27,7 @@ def test_current_candidate_metadata_and_generated_pair_are_exact():
     locked = tomllib.loads((ROOT / "uv.lock").read_text())["package"]
     registry = json.loads((ROOT / "contracts/native_event_product_registry.json").read_text())
     generated = ROOT / "src/quantbt/core/generated_product_contracts.py"
-    core, native = "1.2.1", "0.4.4"
+    core, native = "1.3.0", "0.4.5"
     assert project["version"] == literal_assignment(ROOT / "src/quantbt/__init__.py", "__version__") == core
     assert next(p["version"] for p in locked if p["name"] == "quantbt-engine") == core
     assert registry["versions"]["core_package"]["version"] == core

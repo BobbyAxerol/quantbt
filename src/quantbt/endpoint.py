@@ -1940,7 +1940,11 @@ class QuantBTEndpoint:
                 "backends": "rust; accounting_backend=native_currency_v1",
                 "route": "existing_native_financial_orders",
                 "sizing": "explicit native lots/currency counts; no legacy spec translation",
-                "limits": "declared modeled profiles only; late funding requires historical entitlement v1 capability; no installed/release certificate",
+                "limits": (
+                    "exact native capability per modeled profile; financed sequential spot pair and triangle "
+                    "require explicit borrow/repay; fixed-lot atomic triangle requires prefunding; "
+                    "late funding requires historical entitlement v1"
+                ),
             },
             "StatArbPairSpec": {
                 "status": "supported",
