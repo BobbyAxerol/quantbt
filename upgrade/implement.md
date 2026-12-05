@@ -83991,7 +83991,7 @@ C và điều kiện release RI/OMA tiếp tục theo guide. Hosted CI chờ duy
 đúng SHA/tree. [Exit gói B](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
 
 <a id="next-07-independent-audit-r3-b"></a>
-###### NEXT-07 · R3 gói B · APPROVED
+###### NEXT-07 · R3 gói B · LOCAL PASS
 
 **Scope.** Maintainer duyệt ENG-R3-03/04/05, gồm overflow khi tính
 funding. G27 kiểm coherent risk, stress và wick sau lệnh Open. G09–G19,
@@ -84010,3 +84010,45 @@ native-currency BAR1M tách theo contract. [Handoff](QUANTBT_PARALLEL_OMA_HANDOF
 `.maturin/next-07/audit-r3-package-b` lưu baseline và bằng chứng. Inventory
 scratch chỉ gồm source, sdist, build-deps, consumer, testcache, numba, tmp.
 [Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+<a id="next-07-independent-audit-r3-b-exit"></a>
+**Exit local trên ứng viên `711f2b561b2753b3ab1451ed2a0322c31c679ecc`.**
+Tree `2cece6477ed45f200cce42ab270eb5f34d5914d0`. Ba lượt source, direct
+wheel và wheel dựng từ sdist đều **942/942** với cùng roster và native ELF
+CPython 3.12 `bf8923677827d6befe6bfe61cfac8aaea62016c1e80c3a4355a3d1354b74ca09`.
+Tách 16 ca V3 lưu trữ và một ca chỉ áp dụng cho wheel public tiền nhiệm.
+Hai core wheel trùng SHA-256
+`104abd78359dc74668ad5be55ae125c7c55d7207072c3e186670fd911209849d`.
+Sdist `98807bd403ed373a937a886591749299075c31caf8d6c0de26d9dab63aa44a42`.
+Native wheel `07762c5afbaa65ba5bd45042d7b2380dcf250f85005f6dda62dcb71936d93fe3`.
+Đã đối chiếu package members, import origin, SHA source, JUnit và roster
+trong `.maturin/next-07/audit-r3-package-b`.
+
+| Cổng · owner | Biên nhận |
+| --- | --- |
+| G09–G14 · Q121/OMA | Giá LIMIT có improvement/cap, lệnh không touch giữ active. STOP_LIMIT arm trước fill và giữ latch ở capacity 0. FOK giữ nguyên yêu cầu khi hủy và IOC chỉ fill theo capacity, hủy đúng phần dư. Reduce-only giới hạn theo owner, ca yêu cầu 5 chỉ đóng 2. Rust projection lấy `cancelled_qty` từ lượng trước retirement trừ actual fill trong cùng transition. [Phép thử public](../tests/q12116/test_r3_b_chronology.py) |
+| G15–G19 · Q121/OMA | Parent FULL chỉ kích hoạt child khi actual qty đủ. Ordinary OCO hủy sibling ở fill đầu. COR-12 giữ phần protection còn lại và receipt cut. GTD hết hạn ở boundary đã định. Amend/cancel/replace ghi đúng working leaves, fill cũ và thứ tự retirement. Pending revision và late receipt qua checkpoint. [Lifecycle](../tests/q12116/test_oma_bar1m_lifecycle.py) · [COR-12](../tests/q12116/test_oma_bar1m_suffix_protection.py) |
+| G22/G23 · Q121/OMA | Hai backend static/reactive khớp fill, timestamp, modeled point, journal và NAV. V4 OHLC còn 1 tại NAV 1.010, OLHC thoát tại NAV 1.020. V5 nhận lệnh ở close sau funding và chỉ thấy điểm close còn lại. Ca xuất hiện mới ở close V5 trả funding 0. Cùng vị thế qua close V4 debit 1. [Oracle clock](../tests/q12116/test_r3_b_chronology.py) |
+| G27 · Q121/OMA | SB18 trên cả hai path có +4/−4 và coherent NAV 200. Independent stress lấy Low 70 và High 130 cho −40 theo oracle, hợp đồng legacy trả cờ liquidation theo stress. #71B giữ hai exit Open trước wick. Joint mark hoặc calendar thiếu và isolated ở route gross-cross bị từ chối. [Phép thử portfolio](../tests/q12116/test_next03_issue71_portfolio.py) |
+| G36/G39 · Q121/RI | Actual trace qua scale-in, partial, reversal, flat và funding khớp NAV theo cash bridge, FIFO và incremental MTM với Fraction. Per-event cash và expense khớp. Split fill ở cùng giá bảo toàn accounting trong ca kiểm replay. [Fraction](../tests/q12116/test_r3_b_ledger.py) · [Split fill](../tests/test_phase59_linear_accounting_fill_replay.py) |
+| G37/G38 · Q121/RI/OMA | Fresh và detached checkpoint V4/V5 giữ một fill, một funding và pending cancel. Suffix thực thi thêm 0 fill, NAV 1.007,95. Replay từ chối trùng ID. Mutate suffix giữ đúng prefix. Native-currency checkpoint giữ fee/funding và APF đọc actual fill ở cutoff client. [Durable V4/V5](../tests/q12116/test_r3_b_restore.py) · [APF cutoff](../tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py) |
+| G47 · Q121/RI | Wheel A tái hiện compact NAV `-Infinity` và audit lỗi với rate hữu hạn `1e307`. Ứng viên B từ chối bút toán trước ghi sổ, cùng ID thử lại hợp lệ debit 2 đúng một lần. NAV `999 → 999 → 997 → 997`. Cả V4 và V5 chặn overflow ở account và ở phân bổ funding theo owner. Các lỗi được chèn tại vị thế, inventory, cash/fee, capacity, receipt và native projection. Endpoint abort, frontier vẫn ở bar hoàn tất trước đó. [Replay](../tests/q12116/test_r3_b_ledger.py) · [Fault injection](../tests/q12116/test_r3_b_chronology.py) |
+| G48 · Q121/OMA | Reference, Numba và Rust qua cùng contract bracket cho path, gap, fee, funding, risk và actual fill theo scope được công bố. [Hồi quy ba backend](../tests/test_phase69_rust_intrabar_authority.py) |
+
+**Receipt và cleanup.** `qualification.json` SHA-256
+`e83edb7bd8dbeff65d12b8dadcda7a1d3fbe0b423d1ea3ee79ff5a61b0ebf1f6`.
+`gate-matrix.json` gắn 20 cổng với 102 node trọng tâm thuộc cả ba roster.
+SHA-256 `f2cb094feecfe68a25dff536f8f218ca4b2fccdb25b0e83d198c59d3fccb46f1`.
+Giữ log tái hiện overflow/terminal leaves và các lượt fixture đầu.
+Rust fmt, canonical source layout, native contract generation, public API
+inventory, docs links và diff check đạt. Đã thu hồi bảy thư mục scratch
+sau kiểm process host, **108.933.120 byte và 5.484 inode**, xác minh lại
+66 file giữ và source. SHA-256 `cleanup.json`
+`f7abeb40388bf6c8876be1e0ddf01ccbea28a6fcfe0e1c68d9d78c6e76bbcb4e`.
+
+**Debt và next act.** Original #71 và venue/paper/live vẫn cần bằng chứng theo
+claim. Gói C dành cho Q121/OMA reserve, margin và partial closeout theo
+profile, Q121/RI attribution tài khoản, cùng funding và sản phẩm tài chính
+trên ledger đã khai. Gói D giữ precision G45 và RI/WFO G40/G44. Trình duyệt
+trọn gói C theo guide. Hosted CI chờ duyệt trên SHA/tree tương ứng.
+[Phạm vi gói C](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
