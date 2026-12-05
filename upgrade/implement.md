@@ -83069,3 +83069,77 @@ kỹ thuật cho bảy hàng CI, giữ 29 signoff phát hành
 Gói NEXT-06 giữ quyết định chứng nhận, đổi version,
 merge, tag, publish và nghiệm thu từ index.
 [Gói trình duyệt NEXT-06](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
+
+<a id="next-06-candidate-preparation"></a>
+##### NEXT-06 · Chuẩn bị ứng viên và đối chiếu phạm vi
+
+**Goal.** Chứng nhận cặp core `1.3.0` / native `0.4.5`
+cho các claim §9.2–9.3 từ PR #75. Giữ fallback `1.2.1/0.4.4`
+và chạy kiểm chứng lại trên SHA/tree của ứng viên mới.
+[Guide và gate release](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
+
+Bằng chứng NEXT-01–05 giữ nguyên trên `c79f776`.
+Reviewer độc lập đã đối chiếu danh sách JUnit hai role và
+nhận 85 ca package, 219 ca risk, 45 ca RI mỗi role, cùng
+digest của installed và hosted manifests. Bảng ghi phạm
+vi đề xuất cho release owner theo hợp đồng đã kiểm.
+
+| Issue | Phạm vi có bằng chứng | Owner và exit |
+| --- | --- | --- |
+| [#69](https://github.com/BobbyAxerol/quantbt/issues/69) | FamilyExecutionSpec mô phỏng spot sequential pair và triangle với draw, carry, repay theo từng currency, qua public native route. | Q121 package/carry, OMA policy. Đọc lại fee, quota, partial và restore trên cặp mới. |
+| [#70](https://github.com/BobbyAxerol/quantbt/issues/70) | Sequential net-output và atomic fixed-lot ba chân prefunded. Migration từ legacy `TriangularArbSpec` dùng explicit native capability. | Q121 SDK/package, OMA. Kiểm rollback precommit, actual postings và depth. |
+| [#71](https://github.com/BobbyAxerol/quantbt/issues/71) | Receipt rehedge theo actual fill, coherent V4 OHLC/OLHC cùng các profile BAR1M opt-in đã định danh. | Q121 risk, OMA clock. Kiểm Open trước wick, maintenance/restore và cash. Original giữ gate riêng. |
+| [#72](https://github.com/BobbyAxerol/quantbt/issues/72) | Diagnostics read-only với correlation, MI, covariance và đóng góp rủi ro MPT. | RI/APF, maintainer. Đọc lại archive/CLI và chốt disposition theo nhánh Diagnostics của issue. Optimizer giữ scope riêng. |
+
+PR dùng issue references. Đóng từng issue sau khi kiểm public
+pair và có disposition của owner. Q121 16.7–16.8,
+R04/R05, full BAR1M, pooled delay/funding rộng, physical
+hedge, venue/paper/live cùng hồ sơ Original và signed
+production facts vẫn ở sổ nợ tương ứng. 29 signoff RI
+giữ `OPEN`, RI-10 giữ `PLAN_ONLY` và RI-F có zero looks.
+[Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md)
+
+**Source freeze.** Commit packaging `08d2aa943cfbeef4061eb7d3acd60a8d5482f600`,
+tree `36b64b953ccc6b22faa5c9fa8810334e45195279`.
+Cả hai version mới trả 404 trên API PyPI tại preflight,
+cặp rollback trả 200. Native API 0.4 và core ABI 0.5
+giữ nguyên. Lock lấy native từ `rust/native_event`,
+core wheel vẫn có pin index Linux `quantbt-native==0.4.5`.
+Đã kiểm ba handoff và cây hội tụ `b9909e2`; release owner
+ghi metadata trên worktree tích hợp. Source guard nối
+`15b8071` với đúng 13 file nguồn trong delta packaging,
+metadata SDK, generated contracts và test Rust. Giữ
+manifest lịch sử, checkpoint labels và financial owners.
+
+**Kết quả preflight.** 96 ca metadata/contract và 33 ca
+source pin đều đạt. Offline uv lock kiểm 102 package.
+Hai generator, check version tag, link docs và Rust fmt
+đều đạt. Lượt chọn node Q121-14 cũ dừng exit 4 trước khi
+chạy. Log lỗi và JUnit của hai lượt hợp lệ được giữ.
+
+**Budget và cleanup.** Source gates dùng một worker,
+120 giây, 1 GiB RSS và 32 MiB tăng thêm mỗi lượt, với
+5 GiB và 10.000 inode dự phòng. Cleanup lấy lại
+573.091.840 byte và 350 inode từ 353 file biên dịch
+của convergence attempt-043 đã kết thúc. Đã kiểm lại
+955 hash và giữ native target, môi trường và cache
+offline hiện dùng. Lần kiểm lsof đầu dừng do cảnh báo
+hai mount ngoài repo, lần sau đã đối chiếu file mở và
+process maps. Sau source guard dọn thêm 1.007.616 byte
+và 114 inode từ hai scratch pytest. Biên nhận ở lane
+`.maturin/next-release/next-06-preflight`.
+
+| Biên nhận | SHA-256 |
+| --- | --- |
+| JUnit source/metadata | `f2dc5e7210faa2465ab055bdedd197af5f767994cefa0ab393b4b47b83a55afb` |
+| JUnit source guard | `29cb60b6978caf85256968c7c0a009d13065f1e8d3ef90977f50eb656ff3ab4c` |
+| Cleanup compilation scratch | `82dfeb4dccbc29d27e049b8f625c1756a8937614299325b4bf11c06449b0ceb0` |
+| Cleanup source-guard scratch | `710a65867046b27dcd7f3f2481ccfd8ebd4a8fd3d99e64a63584695b50b23efc` |
+
+**Exit NEXT-06 đang mở.** Chạy các cổng xác minh trên
+release pin cùng stage wheel/sdist, ELF và rollback.
+CI hosted theo matrix hiện hành với giới hạn job và
+retention của repo. TestPyPI dùng `validate_only=true`.
+Ghi SHA/tree, run/job, danh mục artifact và cleanup khi
+nhận kết quả. Protected merge, tag và publish giữ quyết
+định phát hành riêng. [Cổng phát hành](../docs/testpypi_release_checklist.md#production-sequence)

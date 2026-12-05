@@ -26,7 +26,7 @@ B8_SOURCE_CHANGES = frozenset({
 })
 
 
-CURRENT_SOURCE_COMMIT = "15b8071f8eef2bb88a554e971f52e7050491db6f"
+NEXT_02_03_SOURCE_COMMIT = "15b8071f8eef2bb88a554e971f52e7050491db6f"
 NEXT_RELEASE_SOURCE_CHANGES = frozenset({
     "rust/crates/quantbt-engine/src/account/carry/orders/control.rs",
     "rust/crates/quantbt-engine/src/account/carry/orders/dispatch.rs",
@@ -73,6 +73,23 @@ NEXT_RELEASE_SOURCE_CHANGES = frozenset({
     "src/quantbt/planning/bar1m_cross_margin.py",
     "src/quantbt/planning/point_risk.py",
 })
+CURRENT_SOURCE_COMMIT = "08d2aa943cfbeef4061eb7d3acd60a8d5482f600"
+CURRENT_PAIR = ("1.3.0", "0.4.5")
+RELEASE_IDENTITY_CHANGES = frozenset({
+    "contracts/generated_product_manifest.json",
+    "contracts/generated_public_api_inventory.json",
+    "contracts/native_event_product_registry.json",
+    "pyproject.toml",
+    "rust/Cargo.lock",
+    "rust/crates/quantbt-domain/src/generated_product_contracts.rs",
+    "rust/native_event/Cargo.toml",
+    "rust/native_event/pyproject.toml",
+    "rust/native_event/src/order_ambiguity.rs",
+    "src/quantbt/__init__.py",
+    "src/quantbt/core/generated_product_contracts.py",
+    "src/quantbt/endpoint.py",
+    "uv.lock",
+})
 
 
 def sha(data: bytes) -> str:
@@ -102,6 +119,7 @@ class SourceProfile:
     members: MappingProxyType
     historical_inputs: MappingProxyType
     legacy_expectations: MappingProxyType
+    pair: tuple[str, str] = ("1.2.1", "0.4.4")
 
     def assert_member(self, name: str, expected_legacy: str | None = None) -> bytes:
         if name not in self.members:
@@ -126,7 +144,7 @@ class SourceProfile:
                 raise AssertionError(f"historical input changed: {name}")
         return dict(schema="quantbt.q121162.source_qualification.v1",
             status="PASS_EXACT_CURRENT_SOURCE_ONLY", source_commit=self.source_commit,
-            pair={"core": "1.2.1", "native": "0.4.4"}, members=len(names),
+            pair={"core": self.pair[0], "native": self.pair[1]}, members=len(names),
             source_bytes_checked=total, inventory_scans=1, seconds=time.perf_counter()-started,
             historical_inputs_checked=len(self.historical_inputs),
             historical_financial_invariance_claim_reissued=False,
@@ -186,14 +204,15 @@ def profile() -> SourceProfile:
 
 @lru_cache(maxsize=1)
 def convergence_profile() -> SourceProfile:
-    """Bind exact source checks through Gate E and the approved package/risk successor."""
+    """Bind exact source checks through Gate E, NEXT-02/03 and release preparation."""
     from tools.portfolio_repair_source_guard import _committed_source_hashes
 
     historical = profile()
     for ancestor, descendant in (
         (historical.source_commit, B8_APPROVAL_COMMIT),
         (B8_APPROVAL_COMMIT, B8_SOURCE_COMMIT),
-        (B8_SOURCE_COMMIT, CURRENT_SOURCE_COMMIT),
+        (B8_SOURCE_COMMIT, NEXT_02_03_SOURCE_COMMIT),
+        (NEXT_02_03_SOURCE_COMMIT, CURRENT_SOURCE_COMMIT),
         (CURRENT_SOURCE_COMMIT, "HEAD"),
     ):
         subprocess.run(["git", "merge-base", "--is-ancestor", ancestor, descendant], cwd=ROOT, check=True)
@@ -202,11 +221,15 @@ def convergence_profile() -> SourceProfile:
     delta = {name for name in approved.keys() | successor.keys() if approved.get(name) != successor.get(name)}
     if delta != B8_SOURCE_CHANGES:
         raise AssertionError(f"unreviewed/missing Gate E source changes: {sorted(delta ^ B8_SOURCE_CHANGES)}")
-    current = _committed_source_hashes(CURRENT_SOURCE_COMMIT, SCOPES)
-    delta = {name for name in successor.keys() | current.keys() if successor.get(name) != current.get(name)}
+    qualified = _committed_source_hashes(NEXT_02_03_SOURCE_COMMIT, SCOPES)
+    delta = {name for name in successor.keys() | qualified.keys() if successor.get(name) != qualified.get(name)}
     if delta != NEXT_RELEASE_SOURCE_CHANGES:
         raise AssertionError(f"unreviewed/missing NEXT-02/03 source changes: {sorted(delta ^ NEXT_RELEASE_SOURCE_CHANGES)}")
-    return replace(historical, source_commit=CURRENT_SOURCE_COMMIT, members=MappingProxyType(current))
+    current = _committed_source_hashes(CURRENT_SOURCE_COMMIT, SCOPES)
+    delta = {name for name in qualified.keys() | current.keys() if qualified.get(name) != current.get(name)}
+    if delta != RELEASE_IDENTITY_CHANGES:
+        raise AssertionError(f"unreviewed/missing release identity changes: {sorted(delta ^ RELEASE_IDENTITY_CHANGES)}")
+    return replace(historical, source_commit=CURRENT_SOURCE_COMMIT, members=MappingProxyType(current), pair=CURRENT_PAIR)
 
 
 def assert_reviewed_member(name: str, expected_legacy: str | None = None) -> bytes:
