@@ -2462,11 +2462,16 @@ provider must advertise `order_package_atomic_multi_currency_v1` before the acco
 has a local simulation scope. The existing RFQ and modeled spread policies
 retain their single-settlement quote contract.
 
-You can inspect the live matrix from Python:
+The `1.3.0/0.4.5` release qualified the modeled financed sequential spot
+pair, financed sequential spot triangle, and prefunded fixed-lot atomic
+triangle. The `FamilyExecutionSpec` matrix row uses the historical
+`opt_in_local_source_candidate` label for the shared opt-in facade.
+Use the profile limits above and the installed native capability for
+admission. [Production verification](../upgrade/implement.md#next-06-production-exit)
 
 ```python
 matrix = QuantBTEndpoint.arbitrage_support_matrix()
-matrix["StatArbPairSpec"]
+matrix["FamilyExecutionSpec"]
 ```
 
 Input requirement:

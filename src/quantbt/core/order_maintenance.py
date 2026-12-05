@@ -240,6 +240,13 @@ def required_capabilities(request):
                     raise ValueError("BAR1M_RISK_DELAY: shared gross risk requires one explicit cross-minute two-market link")
                 if any(row.kind in FUNDING_PAIR_KINDS for row in carry.events):
                     raise ValueError("BAR1M_RISK_DELAY: delayed cross-market maintenance does not admit pooled funding")
+                detection, = (event for event in seen_events.values() if event.kind == BAR1M_DETECTION_KIND)
+                arrival_at = detection.payload[8]
+                start = bar_profile.execution_open_at
+                arrival_close = start + ((arrival_at - start) // _MINUTE_NS + 1) * _MINUTE_NS
+                if any(max(rule.effective_at, rule.available_at) > detection.available_at
+                       or arrival_close - rule.effective_at > rule.maximum_age_ns for rule in rules.values()):
+                    raise ValueError("BAR1M_RISK_POLICY_COVERAGE: pool member policies must cover detection through arrival seal")
                 return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY, BAR1M_CROSS_POOL_DELAYED_CAPABILITY)
             return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY) if cross_minute else capabilities
         return (CAPABILITY, BAR1M_REPEATED_CAPABILITY)

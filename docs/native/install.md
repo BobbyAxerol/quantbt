@@ -14,11 +14,11 @@ required native numeric capabilities need the exact compatible companion:
 pip install quantbt-engine
 ```
 
-The candidate pair is `quantbt-engine==1.3.0` with
-`quantbt-native==0.4.5`. Consult
-[NEXT-06](../../upgrade/QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
-for the exact artifact, platform and public-consumer gates. The rollback
-pair uses core `1.2.1` and native `0.4.4`.
+The `v1.3.0` release installs `quantbt-engine==1.3.0` with
+`quantbt-native==0.4.5` on the supported Linux profile. Six fresh PyPI
+installs verified the pair on Ubuntu 22.04 and 24.04 with CPython 3.11–3.13.
+The rollback pair uses core `1.2.1` and native `0.4.4`.
+[Production verification](../../upgrade/implement.md#next-06-production-exit)
 
 Historical `1.2.0 / 0.4.3` source/artifact qualification remains in the
 [release120 report](../mode5/M5_12_RELEASE120_REPORT.md), under its original
@@ -26,8 +26,8 @@ scope and statuses. It is not qualification of the new pair. The earlier
 documented `1.1.1 / 0.4.2` pair remains historical context.
 See the [QMS release handoff](../meta_selection/RELEASE_HANDOFF.md) and
 [M5-12 preparation](../mode5/M5_12_PREPARATION.md) for the earlier1.1.2local
-qualification. The 1.3.0 candidate requires fresh exact source/artifact gates;
-a native version alone does not authenticate its generated product metadata.
+qualification. Match the installed distribution and native descriptor
+against the release manifest for exact artifact provenance.
 The core declares the companion as a direct,
 platform-marked dependency, so a normal supported consumer command remains:
 
@@ -37,9 +37,8 @@ pip install quantbt-engine
 poetry add quantbt-engine
 ```
 
-These unpinned index commands do not select or prove the local candidate.
-They select `1.3.0 / 0.4.5` after its
-publication and exact-pair public-consumer proof.
+These unpinned commands select the current compatible index version.
+Use `pip install quantbt-engine==1.3.0` to reproduce the verified pair.
 
 On Linux x86_64 / glibc / CPython 3.11-3.13, the resolver installs a matching
 **pre-built** manylinux wheel. It is not a portable blanket acceleration, and
@@ -80,8 +79,7 @@ except PackageNotFoundError:
 PY
 ```
 
-For an exact local candidate install, or after separately approved publication
-of this pair, supported Linux output must contain:
+A pinned `v1.3.0` install on supported Linux reports these versions:
 
 ```text
 quantbt-engine: 1.3.0
@@ -90,8 +88,8 @@ quantbt-native: 0.4.5
 
 The native package being installed does not mean every endpoint executes in
 Rust. Promotion is decided per workload after version, ABI, capability,
-contract, and scale checks. Local CPython 3.12/Linux x86_64 evidence does not
-qualify the remote CPython 3.11-3.13 / Ubuntu 22.04-24.04 consumer matrix.
+contract, and scale checks. The public consumer receipt records platform, interpreter, artifact and
+workload scope for the six verified installs.
 
 ## Local staged verification
 

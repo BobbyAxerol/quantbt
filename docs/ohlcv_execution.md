@@ -554,10 +554,14 @@ and uses the eligible primary-side quote. A recovery retains working
 protection. A remaining breach can retire that protection and place
 one reduce-only IOC. Fees, realized PnL and cash follow actual fills at
 the close. Client feedback waits for the declared receipt clock.
+Both pool members need a margin policy valid from detection through
+the arrival seal. The planner reports `BAR1M_RISK_POLICY_COVERAGE`
+before it opens a session if that coverage is missing.
 
 Use this profile for one trading account and one collateral-only
 account with two one-way linear instruments in the same settlement
-currency. The public release pair `1.3.0/0.4.5` reports the missing
-combined capability before it opens a session. [Profile, examples and
+currency. The public `1.3.0` core rejects this combination at planning.
+A NEXT-07 core paired with the public `0.4.5` companion rejects it at
+capability negotiation before opening a session. [Profile, examples and
 limits](../upgrade/QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
 [Installed phase evidence](../upgrade/implement.md#next-07-delayed-cross-pool-exit)

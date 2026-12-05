@@ -315,6 +315,9 @@ impl CarrySessionV1 {
                 cancellations.push((order.sequence, order.place.order_id));
             }
         }
+        // A canceled order keeps its retained slot. Check room for the IOC
+        // before retiring working protection.
+        orders.check_submission_capacity(1, 1)?;
         cancellations.sort_unstable();
         for (_, order_id) in cancellations {
             self.terminate_order(event, order_id, "MODELED_BAR_MAINTENANCE_CANCEL")?;

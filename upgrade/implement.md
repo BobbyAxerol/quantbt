@@ -83453,8 +83453,8 @@ nhau trong gross pool BAR1M hai linear markets, one-way, cùng settlement
 currency, một account giao dịch và một account collateral-only. Detection
 quote-free tại C3+22 s, pending qua C4. Arrival tại C4+28 s định giá lại
 pool trên cùng ledger. Bút toán thực commit ở C5, client nhận tại
-C5+20 ns. C5+19 ns vẫn giữ view đã công bố trước đó. Full BAR1M tiếp tục
-được chọn qua opt-in.
+C5+20 ns. C5+19 ns vẫn giữ view đã công bố trước đó. BAR1M giữ opt-in cho
+các profile đã công bố.
 [Hướng dẫn SDK](../docs/ohlcv_execution.md#delayed-maintenance-on-the-two-market-pool)
 
 | Ca | Actual theo settlement currency |
@@ -83520,3 +83520,79 @@ và ledger/receipt clocks. Đây là giá trị kỳ vọng khi thiết kế fun
 chưa phải kết quả runtime. Physical hedge sides, nhiều pool/mandate,
 funding trên hedge và venue/paper/live theo các gate riêng.
 [Guide và debt](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md#6-phạm-vi-tiếp-theo-và-theo-dõi-debt)
+
+<a id="next-07-domain-debt-review"></a>
+##### NEXT-07 · Rà nợ nghiệp vụ và ưu tiên sửa trực tiếp
+
+**Goal.** Ưu tiên lỗi tái hiện được làm đổi protection, fill hoặc
+ledger trên profile đã nhận. Ghi riêng nghiệp vụ mới và điều kiện
+chứng nhận theo từng claim. Nền rà soát `b57a36e`, tree
+`448579ec39f690646ee7ebd61ff047620e9b55b2`. Q121 sở hữu writer và
+resource preflight, OMA sở hữu policy và SDK, RI/APF sở hữu readback.
+Kiểm Q121, RI và OMA tới các tip bàn giao đã hội tụ trước khi sửa.
+[Guide và sổ debt](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md#6-phạm-vi-tiếp-theo-và-theo-dõi-debt) ·
+[Quy tắc đóng debt](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-debt-reporting)
+
+| Ưu tiên | Phạm vi và tác động | Owner, disposition và exit |
+| --- | --- | --- |
+| P0 · Bảo vệ trước IOC | Cả hai feedback policies cho phép vào engine với 6 slot đã dùng. Ở C5, TP 104 bị hủy rồi IOC 301 gặp capacity. Vị thế chưa giảm nhưng mất protection. | Q121/OMA. Kiểm slot IOC trước mọi hủy. Giữ terminal đúng C5+20 ns, hai entry fills, TP working, không IOC hay phí mới. Kiểm finite, prefix và predecessor cùng source. |
+| P0 · Tuổi policy pool | Donor hết hạn trước arrival cho reporting NAV 12 nhưng eligible collateral, MM và shortfall thiếu. Exit cũ không có IOC và hoàn tất kết quả. | OMA/Q121. Từ chối typed plan nếu policy trader hoặc donor có hiệu lực muộn hơn detection hoặc hết hạn trước arrival seal. Kiểm mốc hết hạn trước arrival, trước seal và mốc còn hiệu lực đúng seal. |
+| P1 · Funding trong pool | Pool có thể thiếu hoặc thừa headroom nếu backtest bỏ funding. Profile hiện từ chối funding cùng pool. | Q121 carry/OMA. Bước nghiệp vụ kế tiếp giới hạn primary, cùng settlement, một entitlement/payment. Ghim lots tại fixing, rate/reference/FX vintage, debit/credit, thứ tự với arrival, receipt và restore. Oracle debit 9, cash 165, NAV 15, shortfall 1,4 với IOC 4@95. |
+| P1 · Rebase và wick legacy #71 | Legacy frozen hedge trên adjusted series có thể giữ sai exposure. V4 chronology và rehedge theo actual receipt đã có phạm vi riêng. | Q121/OMA + owner Original. Một ca tái hiện có quyền hoặc quyết định migration có scope. So exposure theo units, cash reward và giá raw. So common shock và basis shock bằng cùng opening và tape có clock, giữ Open reduce trước Low về sau. [Issue #71](https://github.com/BobbyAxerol/quantbt/issues/71) |
+| P1 · Physical hedge cùng instrument | Long/short riêng ảnh hưởng close-only, margin, funding và thanh lý. Key native hiện theo account/instrument. | Q121 account/OMA. Capability riêng cho physical side qua order/risk/ledger/restore. Giữ migration one-way. [Gate hedge](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#52-bốn-increment-bar1m-còn-thiếu) |
+| P2 · Package #70 | Scope atomic đã phát hành là ba chân prefunded fixed-lot. Atomic sizing từ actual net output và API legacy vẫn mở. | Q121 package/OMA. Chốt đích legacy/migration và một oracle lượng/fee trên cả ba chân. Kiểm rollback cả reserve, fee và depth nếu chân sau lỗi. [Issue #70](https://github.com/BobbyAxerol/quantbt/issues/70) |
+| P2 · Margin và thanh lý rộng hơn | Nhiều pool/mandate, retry chains, khác settlement, liquidation trên hedge và portfolio margin chưa có oracle chung. Một profile gross one-way có giới hạn riêng. | Q121 risk/OMA. Chốt từng profile với dated margin tiers, FX/units, reserve/debt và cooldown/arrival, rồi kiểm liquidation theo actual remaining lots và restore. [Sổ OMA](../docs/upgrades/oma/oma-12-report.md) |
+| Theo claim · account thật và RI/APF | Venue/paper/live, Original, signed cash/FX, membership và archive cần dữ kiện hồ sơ phù hợp. 29 signoff RI vẫn mở. | OMA venue/data và RI/Q121. Ưu tiên một account/profile có quyền, một cutoff, signed postings, FX vintage, census độc lập và cold readback. Giữ RI-10 `PLAN_ONLY`, RI-F zero looks. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+| Theo workload · Q121 16.7–16.8 | ACC-12, performance và R08 tổng thể còn mở. R05 `INCONCLUSIVE`. Cặp production scoped đã có 6/6 public consumer. | Q121/WFO. Nối bằng chứng vào đúng clause thay đổi, giữ điều kiện original và same-work khi claim. [Sổ Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md) |
+
+**Đối chứng bổ sung.** 18/18 ca trên cặp artifact NEXT-07 cũ khớp
+one-shot từ C2 hoặc detection, gồm bước cắt trước/sau quote, arrival
+và publication ở cả hai chế độ feedback. Probe kéo entry A ra khỏi seal C3
+bằng cách nâng nến đầu lên 105 cho kết quả chỉ khớp hedge, không IOC.
+Phép này chưa tái hiện được giả thuyết A khớp muộn rồi bị thanh lý
+trong cùng phút. Giữ phạm vi guide hiện tại.
+
+**Công bố.** Làm rõ cặp public 1.3.0/0.4.5 đã phát hành theo scope,
+`FamilyExecutionSpec` có các profile qualified dù row matrix mang
+label lịch sử. Cặp public từ chối delayed cross pool tại planner. Thử
+nghiệm hợp đồng capability dùng core NEXT-07 ghép với ELF public 0.4.5.
+[Install](../docs/native/install.md) · [Migration spot](../docs/endpoint.md#native-spot-package-migration) ·
+[BAR1M](../docs/ohlcv_execution.md#delayed-maintenance-on-the-two-market-pool)
+
+**Ngân sách sửa.** Một worker local. Probe dùng cặp wheel/ELF đã ghim,
+128 MiB và sàn 5 GiB. Build duy nhất cho thay đổi Rust, tối đa 1.536 MiB,
+300 giây trên cache target hiện có, giữ sàn 5 GiB và 10.000 inode.
+Inventory gồm consumer, Numba cache và temp trong lane
+`.maturin/next-07/debt-review-b57a36e`. Retain exact binary, patch,
+command log, JUnit, receipts và build cache để kiểm lại offline.
+
+**Exit sửa P0.** `PASS_SCOPED` local cho hai lỗi đã tái hiện.
+Reproducer capacity trên ELF tiền nhiệm thất bại 2/2 đúng ở lượng
+working của TP. Kiểm capacity trước khi hủy đưa cả hai lên PASS, giữ
+terminal ở receipt, hai entry fills và TP working. Bộ installed gồm
+113 PASS và một ca chỉ dành cho ELF public. ELF mới SHA-256
+`5171f21c6a3c031a6fa609f91d4864d622d3fbc9622d367c4145c1c3af4d3df2`
+trong wheel SHA-256
+`8fd6d5d70f8ed21829ec1543fb40174c0faa5a019855acced8a2c19875c368ff`.
+Core wheel cho lượt này giữ từ proof NEXT-07. Patch native SHA-256
+`cbaf850bb7a175673d0113b6fa2eef3ad5091aa6d394b650973e1a3fc10b`.
+
+Với policy hết hạn, probe trước sửa giữ NAV reporting 12 nhưng MM,
+shortfall và eligible collateral trống, không ghi IOC. Guard typed
+chặn hai member tại các mốc expiry trước arrival và trước seal, nhận
+cả hai khi policy còn hiệu lực đúng seal. Bộ source core trên cùng ELF
+mới đạt 103 PASS và một ca chỉ dành cho ELF public, gồm 4/4 ca policy.
+Biên nhận JUnit installed SHA-256
+`9716854c8dd2bdc0a58cc9bba17cd5e2cfec7b346c0e9693e2f0d3413df6a956`,
+JUnit source SHA-256
+`4ae05866877289a233a93765f86dee1ad1f36cbf90c1466ebd41a97c4b6dcb88`.
+Giữ chỉ dấu bằng chứng theo vai trò. Artifact production và CI trước
+đây tiếp tục gắn đúng commit đã chạy.
+
+**Cleanup.** Thu hồi 44.642.304 byte và 939 inode từ consumer,
+Numba cache và temp. Giữ nguyên hash chứng cứ trước/sau, wheel, logs,
+patch và cache Rust dùng lại. Receipt SHA-256
+`086f8a40bd5541c6099b500b8806d6c0292c7ef7fb00cf2a46b20b6be35deac1`.
+Nhánh NEXT-07 giữ ledger/capability hiện có. Bước nghiệp vụ sau hai
+lỗi là funding primary trong pool theo oracle đã ghim, với quyết định
+phase riêng trước khi mở capability.
