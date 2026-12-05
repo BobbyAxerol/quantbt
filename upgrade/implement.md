@@ -83726,7 +83726,7 @@ cache. Hash cleanup
 Bằng chứng ở `.maturin/next-07/domain-debts-cdbdff0`. Chứng cứ local
 gắn đúng source và artifact. CI/release giữ gate riêng.
 
-###### NEXT-07-H2–H5 · Hedge hai phía cùng instrument · ACTIVE
+###### NEXT-07-H2–H5 · Hedge hai phía cùng instrument · LOCAL PASS
 
 **Goal.** Dùng chung financial account, matching và cash ledger cho Long và
 Short cùng instrument. Đạt các oracle, đóng checkpoint và giao ứng viên
@@ -83773,3 +83773,44 @@ artifact kế tiếp dựng offline một worker với incremental và MIR opt 0
 evidence ghi phiên bản công cụ và source manifest tại
 `.maturin/next-07/hedge-h2-h5`. Kiểm tương thích cả `QBTFC001` và
 `QBTFC002` từ cặp tiền nhiệm, cùng root identity, bytes và readback.
+
+**Exit local H2–H5.** Nguồn runtime
+`00ed4dc107fca66eee20d58dc5cd722548001a9a`, tree
+`138c9c36761e45a88c1907941b40c2030e33a23a`. Core wheel trực tiếp
+và wheel dựng từ sdist đều đạt **76/76 ca**, cùng **22 ca hedge** và 54
+ca kế thừa gồm pooled funding, atomic triangle, migration #71 và one-way.
+Cả hai dùng ELF
+`14a244e138e39cfb08c9eac28ac10e5fc0b54a7917e78ae0c3bc3c4562f6684d`.
+Core artifacts được dùng lại sau khi kiểm thay đổi chỉ thuộc Rust và
+thành viên sdist không chứa các file Rust đã đổi.
+Receipt `installed-qualification-007.json`, SHA-256
+`c34d4d747ec835c715c21f8ac2957bbd81b63e84c12ec3dd903aa91bd71394d1`.
+
+| Gate | Kết quả và bằng chứng |
+| --- | --- |
+| H2 | Hai leg giữ cash 998, NAV 1078, gross 1680, IM 84 và MM 16,8. Checkpoint V3 lạnh trả lại hai phía và audit ghi instrument thật. [Ledger](../tests/q12116/test_hedge_financial_ledger.py) |
+| H3 | Một opportunity và cùng reserve owner cho cả hai leg. Amend sau partial, cancel, cạnh tranh reduce-only, direction sai và khôi phục pending trên cùng side đều qua. [Lifecycle](../tests/q12116/test_hedge_order_lifecycle.py) |
+| H4 | Funding −10/+6 và giảm hai phía cho cash 1016 và NAV 1066. Long IOC 2 @65 giữ Short −6, cash 27 và shortfall 1,4. Short mirror, thiếu tiền, quote sai phía và thời điểm cancel đều qua. Long IOC post t14, checkpoint t16, t17 trả hai report khác ID với một fill duy nhất. Fresh, warm và tiến trình restore độc lập cùng fingerprint. [Funding và thanh lý](../tests/q12116/test_hedge_funding_liquidation.py) |
+| H5 | Hai packet Net cũ và mới trùng từng byte theo fixture V1/V2 và đọc lại từ cặp tiền nhiệm. Candidate ELF tiền nhiệm từ chối capability hedge trước startup. Mode root V3 bất biến qua append. JUnit, origins và SHA lưu tại `.maturin/next-07/hedge-h2-h5`. |
+
+**Cleanup.** Thu hồi **370.749.440 byte và 13.814 inode** sau khi kiểm
+tiến trình host trên năm đường dẫn scratch. Xác minh lại 120 file chứng cứ
+và artifact. Giữ cargo target/dependency cache và môi trường tooling hiện
+tại. SHA-256 `cleanup.json`
+`bb01b06124fa0c7d4a9c627478a7ec41d9f309a4c3299c068de91f82d69526b5`.
+
+**Phạm vi và việc còn lại.** Q121/OMA đã qua profile hedge start-flat, một
+linear instrument, một currency và gross risk cùng account. Cross-pool hedge,
+BAR1M hedge, liquidation trì hoãn, callback động, position correction,
+legacy observation history và venue parity giữ cổng riêng. Exit tiếp theo
+cho các profile này là authority và oracle phù hợp với nguồn, clock và
+capability tương ứng trong guide. RI có thể đọc posting đã commit theo
+cutoff trong phạm vi readback hiện hành.
+
+**Gói trình CI.** Rust format, docs links và Clippy strict cho thư viện qua
+cục bộ. Lượt Clippy toàn targets bị gián đoạn trong test targets, giữ log
+`clippy-006.log`. CI cần chạy Clippy toàn targets, Rust workspace tests
+và roster hedge/funding/atomic trên cặp built và installed của runner, ghi
+SHA/tree, JUnit và ELF. Chạy Native Event API 0.4 Gate trên runner theo
+[workflow](../.github/workflows/native.yml) sau khi duyệt. Commit ghi receipt
+chỉ thay đổi unified plan. Trạng thái CI là **PENDING_APPROVAL**.
