@@ -83816,7 +83816,7 @@ SHA/tree, JUnit và ELF. Chạy Native Event API 0.4 Gate trên runner theo
 chỉ thay đổi unified plan. Trạng thái CI là **PENDING_APPROVAL**.
 
 <a id="next-07-hedge-pre-ci"></a>
-###### NEXT-07 · Sửa readback và hợp đồng hedge trước CI · ACTIVE
+###### NEXT-07 · Sửa readback và hợp đồng hedge trước CI · LOCAL PASS
 
 **Goal.** Đóng trọn bốn phần trong gói đã duyệt trên `aadc47e`, tree
 `f24263cefb1305b2bccf52ff77cc4c6c88cfff45`. Ghim lại result identity và
@@ -83844,3 +83844,33 @@ Biên nhận lỗi và các fixture cũ được bảo toàn.
 dùng lại target và tooling đã ghim. Giữ exact wheel/sdist/ELF, logs, JUnit
 và source manifest. Kiểm chủ tài nguyên, xác minh hash và ghi dung lượng
 thu hồi khi qua exit theo [runbook](../docs/BUILD_TEST_CLEANUP.md#after-a-run).
+
+**Exit local.** Runtime `def47ac26f1cc2f8865723f3e6952ad0472ca817`,
+tree `f9af70e5f2f3b2910cae86f1c45721f81a688767`. Source đạt
+**52/52** ca. Direct và sdist-rebuilt qua **106/106 mỗi vai trò** trên
+cùng ELF CPython 3.12
+`2606c3f9d40b75b48f62d42835738e6d8f937df0e863a155d18c2f74a05fa1eb`.
+Receipt `installed/qualification.json` SHA-256
+`2d9991cd184998f727dcc392cdc03473c43b19ba901971aefeb7833813a2fa07`.
+Giữ danh sách node, nguồn import, hashes và hai JUnit tại
+`.maturin/next-07/hedge-pre-ci-aadc47e`.
+
+| Phạm vi | Bằng chứng chốt |
+| --- | --- |
+| Receipt và risk | Ledger ghi Short tại t10. Client chỉ thấy Short −6 tại t13, cùng Long 10 và signed net 4. Fresh, warm và cold khớp. Typed risk giữ hai side và Net giữ fingerprint. [Ca kiểm](../tests/q12116/test_hedge_position_observers.py) |
+| Audit và cutoff | Collector chuẩn giữ journal Long/Short, phí và funding. APF đọc ledger đã book tại t14 nhưng chỉ đưa fill vào kết quả tại cutoff nhận t17. Episode attribution đi theo exit riêng. [Ca kiểm](../tests/q12116/test_hedge_audit_readback.py) |
+| Margin và funding | Scope gross tại Python và native đều được thử. Với cash 98, credit trước ghi hai bill và còn 58. Debit trước báo lỗi tại bill đầu và giữ cash 98 trong kết quả incomplete. Nguồn rời cùng clock bị từ chối. Restore giữ đúng funding và receipt. [Ca kiểm](../tests/q12116/test_hedge_pre_ci_risk.py) |
+| ABI và workflow | Packet Net V1/V2 tiền nhiệm trùng byte, root và readback. ELF hedge 007 từ chối capability readback mới trước startup. Cùng harness installed chạy trên Native Gate CPython 3.12. Runner build direct wheel từ checkout và dựng lại wheel riêng từ sdist. [Workflow](../.github/workflows/native.yml) |
+
+Lượt source đầu giữ lỗi assertion đọc audit khi owner đã đánh dấu Poisoned.
+Ca sửa xác minh partial ledger và guard audit theo hợp đồng hiện hành.
+Rust format và Clippy workspace lib strict đạt. CI hosted còn cổng Clippy
+toàn targets, Rust workspace và installed workflow theo SHA/tree được duyệt.
+
+**Cleanup.** Thu 349.683.712 byte và 12.006 inode từ năm scratch đã kiểm
+process host. Xác minh lại 40 file giữ lại. SHA-256 `cleanup.json`
+`50588cdc508bd1d4ba8f4e9a692ef43325f07a7a444e1c57cb73e203542b69ed`.
+
+**Trình CI.** Commit ghi exit bổ sung flags direct-wheel cho bước package như
+lượt local và cập nhật plan. Runtime, tests và harness giữ đúng nguồn đã
+nghiệm thu `def47ac`. Hosted CI ở trạng thái **PENDING_APPROVAL**.
