@@ -8,6 +8,7 @@ from ..contracts.bar1m import Bar1MExecutableQuoteV1, MAX_BAR1M_EXTERNAL_ID
 from ..contracts.data import _check
 from ..contracts.point_risk import MINUTE_NS
 from ..core.carry import CarryBundle, CarryEvent
+from ..core.financial_hedge import ENTITLEMENT as HEDGE_ENTITLEMENT, MAINTENANCE as HEDGE_MAINTENANCE, hedge_setup
 from ..core.order_contingent import validate_modeled_bar_path_protection
 from ..core.order_maintenance import BAR1M_DETECTION_KIND, bind_bar1m_delayed_checks
 from .bar1m_cross_margin import validate_bar1m_cross_margin
@@ -93,6 +94,12 @@ def validate_active_maintenance_scope(component, inputs):
     orders = component.order_bundle
     pool = getattr(inputs, "cross_margin_pool_id", None)
     cross = getattr(inputs, "cross_market", None)
+    hedge = hedge_setup(component)
+    carry = () if component.carry_bundle is None else component.carry_bundle.events
+    _check(not hedge or (cross is None and carry == hedge
+                         and all(row.kind == HEDGE_MAINTENANCE for row in inputs.active_maintenance.checks)),
+           "BAR1M_HEDGE_SCOPE", "maintenance",
+           "bind the declared physical side of each immediate mandate on the single traded instrument")
     market_count = 1 if cross is None else 2
     collateral_accounts = component.accounts[:1] if pool is None else component.accounts
     _check(len(component.instruments) == len(orders.instruments) == market_count
@@ -102,7 +109,7 @@ def validate_active_maintenance_scope(component, inputs):
            and component.product_bundle is None and component.observation_plan is None
            and not (component.operations or component.opening_positions or component.opening_reservations
                     or component.opening_transfer_claims or orders.package_bundle or orders.business_response_plan
-                    or (component.carry_bundle is not None and component.carry_bundle.events)),
+                    or (carry and not hedge)),
            "BAR1M_RISK_SCOPE", "financial_request",
            "active maintenance requires the declared modeled linear position owner with native protection and empty opening positions")
     product = component.instruments[0]
@@ -121,7 +128,7 @@ def validate_active_maintenance_scope(component, inputs):
     if pool is None:
         validate_isolated_point_policy(component)
     else:
-        validate_bar1m_cross_margin(component, inputs.active_maintenance, cross)
+        validate_bar1m_cross_margin(component, inputs.active_maintenance, cross, hedge=bool(hedge))
     point_inputs = inputs.active_maintenance.point_risk
     _check(point_inputs.clock_origin_ns == inputs.clock_origin_ns
            and all(binding.requirement.instrument_id == inputs.instrument_id for binding in point_inputs.bindings)
@@ -175,9 +182,8 @@ def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, d
                 latest[key] = event
     expected_causes = {event.event_id for event in latest.values()}
     expected_causes.update(event.event_id for event in quote_events)
-    payment = funding_by_minute.get(bar.bar_open_at)
-    if payment is not None and payment.available_at <= at:
-        expected_causes.add(payment.event_id)
+    expected_causes.update(payment.event_id for payment in funding_by_minute.get(bar.bar_open_at, ())
+                           if payment.available_at <= at)
     if detection is not None:
         expected_causes.add(detection.event_id)
     _check(set(latest) == set(required)
@@ -198,17 +204,22 @@ def _bind_funding(component, pairs):
     first_open = events[0].bar_open_at
     opens = {row.bar_open_at: row.economic_at for row in events}
     by_minute = {}
+    paid_sides = set()
+    hedge = bool(hedge_setup(component))
     sources = []
     for pair in pairs:
         entitlement, payment = pair.entitlement, pair.payment
         open_at = first_open + (entitlement.economic_at - first_open) // MINUTE_NS * MINUTE_NS
         close_at = opens.get(open_at)
-        _check(entitlement.payload[:2] == (component.accounts[0], 0)
+        sided = entitlement.kind == HEDGE_ENTITLEMENT
+        side = entitlement.payload[2] if sided else 0
+        _check(hedge == sided and entitlement.payload[:2] == (component.accounts[0], 0)
                and close_at is not None and open_at < entitlement.economic_at < payment.available_at < close_at
-               and payment.available_at <= component.as_of and open_at not in by_minute,
+               and payment.available_at <= component.as_of and (open_at, side) not in paid_sides,
                "BAR1M_FUNDING_CLOCK", "funding",
-               "bind at most one funding pair on the owned instrument strictly inside each execution minute")
-        by_minute[open_at] = payment
+               "bind at most one pair per declared position inside each execution minute")
+        paid_sides.add((open_at, side))
+        by_minute.setdefault(open_at, []).append(payment)
         sources.extend((entitlement, payment))
     _check(len({(event.source_id, event.source_sequence) for event in sources}) == len(sources),
            "BAR1M_FUNDING_SOURCE", "funding", "funding source rows must have distinct identities")
@@ -225,7 +236,7 @@ def bind_active_maintenance(component, inputs):
     checks = active.checks
     funding_events, funding_by_minute = _bind_funding(component, active.funding_pairs)
     quotes = {quote.event.event_id: quote.event for quote in active.executable_quotes}
-    carry_sources = checks + funding_events
+    carry_sources = hedge_setup(component) + checks + funding_events
     _check(len(quotes) == len(active.executable_quotes)
            and len({quote.liquidity_id for quote in quotes.values()}) == len(quotes)
            and len({quote.source_record_id for quote in active.executable_quotes}) == len(quotes)

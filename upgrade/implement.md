@@ -84201,3 +84201,42 @@ HP3 nối actual/projected/completion từ risk engine hiện có.
 sàn 5 GiB và 100.000 inode. Ghim inventory trong
 `.maturin/next-07/hedge-composition/admission.txt`.
 [Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+<a id="next-07-hp1-exit"></a>
+**HP1 · LOCAL PASS.** Source `b90b61a4e9329adb75f7671ce1dd9ad0d73d067d`,
+tree `fe71009234ce081154a8d51d7a73f39e2696ac03`. Source, direct wheel và
+wheel dựng từ sdist đạt **52/52** trên từng vai trò. Hai core wheel
+cùng SHA-256 `37d9e02df9f95714a3057fd454706fb94c4d864263d705b791b427f8b255d7c9`.
+Native ELF `67e6ce06e63e367fa6bbac7d86a7f2b4a006892de00a7853cc578d50191f8454`.
+Lượt baseline thiếu capability trước session. Ca mới khóa gross IM/MM
+đủ hai side, quyền dùng collateral khi admission, IOC giảm một phía,
+và funding/restore tại đúng owner. Cash của member cấp collateral
+được kiểm bằng literal khi tài khoản giao dịch có hoặc thiếu tiền phí.
+
+Bằng chứng `.maturin/next-07/hedge-composition` gồm JUnit, import
+origin, manifest hash, lần thất bại và biên nhận thu hồi 96.628.736
+byte, 5.083 inode. `cleanup.json` SHA-256
+`3dbca0eb2698b069167b449d2097a3979657e8aefac1001df1a858a383427435`.
+Q121 sở hữu bút toán, OMA sở hữu authority và các profile mới,
+RI giữ điều kiện từng claim. Thành viên giao dịch thứ hai, nhiều
+settlement currency, tier venue và thanh lý trì hoãn đánh giá theo
+profile riêng.
+[Ca public](../tests/q12116/test_hedge_cross_pool.py) ·
+[Guide HP1](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md)
+
+<a id="next-07-hp2-scope"></a>
+**HP2 · phạm vi triển khai.** Root BAR1M linear cùng instrument dùng
+`bar1m_physical_hedge_v1`. Long bracket, Short GTC, amend/cancel và IOC
+giữ physical side. Native agenda dùng mark/FX riêng, depth từ quote và
+funding theo số lot tại fixing. Funding cùng mốc theo sequence của
+nguồn. Kiểm hai đường giá và hai chế độ feedback. Ghim scope
+isolated gross hoặc pool hai account, cùng settlement. Checkpoint
+native `QBTFC003` và provenance giữ track qua warm/cold.
+Biên nhận và inventory lưu ở `.maturin/next-07/hedge-bar1m`.
+[Guide](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md) ·
+[Ca public](../tests/q12116/test_hedge_bar1m.py)
+
+**Debt HP2.** OMA giữ cổng riêng cho bracket trên cả hai leg, mandate
+hedge chờ qua breach, nhiều trader, nhiều settlement và actual venue
+tape. Q121 giữ roster native event và runtime cũ trong cổng CI.
+RI dùng ledger và receipt hiện có, từng signoff giữ claim riêng.

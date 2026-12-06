@@ -162,7 +162,12 @@ impl CarrySessionV1 {
             self.economic
                 .values()
                 .filter_map(|row| match &row.action {
-                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(check)) => Some(check),
+                    CarryActionV1::Order(
+                        OrderActionV1::MaintenanceCheck(check)
+                        | OrderActionV1::MaintenanceCheckBySide {
+                            authority: check, ..
+                        },
+                    ) => Some(check),
                     _ => None,
                 })
                 .collect()
@@ -632,6 +637,7 @@ impl CarrySessionV1 {
                     }
                     CarryActionV1::Order(
                         OrderActionV1::MaintenanceCheck(_)
+                        | OrderActionV1::MaintenanceCheckBySide { .. }
                         | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. },
                     ) => (
                         3,
@@ -640,8 +646,13 @@ impl CarrySessionV1 {
                         },
                     ),
                     CarryActionV1::FundingEntitlement { .. }
+                    | CarryActionV1::FundingEntitlementBySide { .. }
                     | CarryActionV1::FundingPayment { .. } => (
-                        if matches!(row.action, CarryActionV1::FundingEntitlement { .. }) {
+                        if matches!(
+                            row.action,
+                            CarryActionV1::FundingEntitlement { .. }
+                                | CarryActionV1::FundingEntitlementBySide { .. }
+                        ) {
                             1
                         } else {
                             2
@@ -659,7 +670,11 @@ impl CarrySessionV1 {
                         arrival_step: true,
                         priority_at: row.available_at,
                         point_phase,
-                        priority: row.event_id,
+                        priority: if point_phase == 2 && self.hedge_order_sides().is_some() {
+                            row.source_sequence
+                        } else {
+                            row.event_id
+                        },
                     },
                     step,
                 ));

@@ -44,6 +44,15 @@ pub(crate) fn lower_request(
         })
     });
     if let Some(hedge) = hedge_scope {
+        let (_, protection, maintenance, cross_market) =
+            crate::financial_transport::modeled_bar_features(request)?;
+        if native.plan.currencies.len() != 1
+            && !(native.plan.currencies.len() == 2 && protection && maintenance && !cross_market)
+        {
+            return Err(PyValueError::new_err(
+                "UNSUPPORTED_FINANCIAL_HEDGE: reporting FX requires the single-market active BAR1M plan",
+            ));
+        }
         if native.operations.iter().any(|row| {
             matches!(row.kind,
             FinancialOperationKindV1::PositionFillBySide { account, instrument, .. }

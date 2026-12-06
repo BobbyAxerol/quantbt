@@ -261,11 +261,10 @@ impl CarrySessionV1 {
         }) = &event.action
         {
             return match &self.economic.get(source_event)?.action {
-                CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority))
-                    if authority.command_id == command_id =>
-                {
-                    Some(authority)
-                }
+                CarryActionV1::Order(
+                    OrderActionV1::MaintenanceCheck(authority)
+                    | OrderActionV1::MaintenanceCheckBySide { authority, .. },
+                ) if authority.command_id == command_id => Some(authority),
                 _ => None,
             };
         }
@@ -287,6 +286,11 @@ impl CarrySessionV1 {
         at: i64,
         seal_at: i64,
     ) -> FinancialResult<Option<OrderPlaceV1>> {
-        self.maintenance_place(authority, PositionSideV1::Net, at, Some(seal_at))
+        self.maintenance_place(
+            authority,
+            self.hedge_order_side(authority.order_id)?,
+            at,
+            Some(seal_at),
+        )
     }
 }

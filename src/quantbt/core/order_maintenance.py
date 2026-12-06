@@ -2,6 +2,7 @@
 from dataclasses import replace
 
 from .carry import FUNDING_PAIR_KINDS, CarryBundle, CarryEvent
+from .financial_hedge import MAINTENANCE as HEDGE_KIND
 from .order_business import OrderMaintenanceBusinessResponse
 from .order_execution import OrderExecutionBundle, _integer, _I64_MAX, _I64_MIN, _U32_MAX
 from .order_risk_observations import OrderRiskObservationPlanV2
@@ -43,9 +44,12 @@ def bar1m_maintenance_detection(check: CarryEvent, *, arrival_event_id: int, arr
 
 
 def validate_maintenance_check(row):
-    if (type(row) is not CarryEvent or row.kind not in (KIND, BAR1M_DETECTION_KIND)
-            or type(row.payload) is not tuple or len(row.payload) != (7 if row.kind == KIND else 9)):
+    payload_lengths = {KIND: 7, HEDGE_KIND: 8, BAR1M_DETECTION_KIND: 9}
+    if (type(row) is not CarryEvent or type(row.kind) is not str or row.kind not in payload_lengths
+            or type(row.payload) is not tuple or len(row.payload) != payload_lengths[row.kind]):
         raise ValueError("maintenance IOC expects an exact carry event and typed payload")
+    if row.kind == HEDGE_KIND:
+        _integer(row.payload[7], "position_side", 1, 2)
     account, symbol, order, task, command, lots, price = row.payload[:7]
     _integer(account, "account", 0, _U32_MAX)
     _integer(symbol, "symbol", 0, _U32_MAX)
@@ -159,12 +163,19 @@ def required_capabilities(request):
     plan = orders.business_response_plan if type(orders) is OrderExecutionBundle else None
     responses = (() if plan is None else tuple(row for row in plan.responses
                  if type(row) is OrderMaintenanceBusinessResponse))
-    if not events:
+    has_hedge = type(carry) is CarryBundle and any(row.kind == HEDGE_KIND for row in carry.events)
+    if not events and not has_hedge:
         if responses:
             raise ValueError("maintenance business response requires a declared maintenance IOC mandate")
         return ()
     bar_profile = getattr(getattr(orders, "liquidity_bundle", None), "profile", None)
     active_bar = getattr(bar_profile, "fidelity", None) in MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
+    if active_bar:
+        events += tuple(row for row in carry.events if row.kind == HEDGE_KIND)
+    if not events:
+        if responses:
+            raise ValueError("maintenance business response requires an ordinary maintenance mandate")
+        return ()
     cross_minute = any(row.kind == BAR1M_DETECTION_KIND for row in events)
     joint = type(bar_profile) is ModeledBarPathCrossMarketProfileV1
     if cross_minute and not active_bar:

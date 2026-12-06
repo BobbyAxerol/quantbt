@@ -86,7 +86,7 @@ pub(super) fn limit_touch_from(
     Ok(path.first_crossing(boundary, condition))
 }
 
-fn stable_limit(command: &OrderCommandV1) -> bool {
+fn stable_limit(command: &OrderCommandV1, hedge: bool) -> bool {
     matches!(
         &command.kind,
         OrderCommandKindV1::Place(OrderPlaceV1 {
@@ -94,14 +94,14 @@ fn stable_limit(command: &OrderCommandV1) -> bool {
             tif: OrderTimeInForceV1::Gtc,
             demand: OrderDemandV1::Lots(_),
             post_only: false,
-            reduce_only: false,
+            reduce_only,
             ..
-        })
+        }) if hedge || !reduce_only
     )
 }
 
-fn modeled_command(command: &OrderCommandV1, lifecycle: bool) -> bool {
-    stable_limit(command)
+fn modeled_command(command: &OrderCommandV1, lifecycle: bool, hedge: bool) -> bool {
+    stable_limit(command, hedge)
         || lifecycle
             && matches!(
                 command.kind,
@@ -132,6 +132,13 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     let active_maintenance = fidelity.has_modeled_maintenance();
     let shared_pool = active_maintenance && request.plan.accounts.len() == 2;
     let joint = fidelity.modeled_cross_markets();
+    let hedge = bundle.events.iter().find_map(|event| match &event.action {
+        CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) => Some(binding),
+        _ => None,
+    });
+    if hedge.is_some() && (!active_maintenance || joint.is_some()) {
+        return Err(SCOPE);
+    }
     let in_execution = |at| suffix.is_some_and(|(open, end)| open <= at && at < end);
     const MINUTE: i128 = 60_000_000_000;
     let mut suffix_closes = BTreeMap::new();
@@ -197,6 +204,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
             open,
             end,
             shared_pool,
+            hedge.is_some(),
         )?;
     }
     let bindings = bundle
@@ -265,6 +273,11 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                         }]
                     ))
                 && modeled_maintenance_margin(request, risk) => {}
+            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding))
+                if hedge == Some(binding) && binding.account == request.plan.accounts[0]
+                    && binding.symbol == primary => {}
+            CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide { .. })
+                if hedge.is_some() && in_execution(event.available_at) => {}
             CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(_))
                 if active_maintenance => {}
             CarryActionV1::MarkObservation { instrument, .. }
@@ -273,6 +286,8 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                     && in_execution(event.available_at) => {}
             CarryActionV1::FxObservation { .. }
                 if active_maintenance && in_execution(event.available_at) => {}
+            CarryActionV1::FundingEntitlementBySide { .. }
+                if hedge.is_some() && in_execution(event.available_at) => {}
             CarryActionV1::FundingEntitlement { .. } | CarryActionV1::FundingPayment { .. }
                 if active_maintenance && in_execution(event.available_at) => {}
             CarryActionV1::Order(OrderActionV1::Opportunity(quote))
@@ -289,7 +304,12 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                 if suffix.is_some_and(|(_, end)| {
                     matches!(specs.as_slice(), [spec] if
                         super::modeled_path_protection::valid_modeled_protection(
-                            spec, primary, request.plan.accounts[0], end))
+                            spec, primary, request.plan.accounts[0], end)
+                            && hedge.is_none_or(|binding| {
+                                (0..spec.maximum_actions).all(|offset| spec.template.order_id
+                                    .checked_add(offset as u64)
+                                    .and_then(|id| binding.position_sides.get(&id)) == Some(&PositionSideV1::Long))
+                            }))
                 }) => {}
             CarryActionV1::Order(OrderActionV1::Decision { .. }) => {}
             CarryActionV1::Order(OrderActionV1::Submit(command)) if joint.is_some() => {
@@ -303,7 +323,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                 else {
                     return Err(COMMAND);
                 };
-                if !stable_limit(command)
+                if !stable_limit(command, false)
                     || place.account != request.plan.accounts[0]
                     || place.symbol != hedge
                     || place.side != -1
@@ -317,12 +337,12 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
             }
             CarryActionV1::Order(OrderActionV1::Submit(command)) if shared_pool => {
                 validate_modeled_pool_command(request.plan.accounts[0], command)?;
-                if !modeled_command(command, lifecycle) {
+                if !modeled_command(command, lifecycle, hedge.is_some()) {
                     return Err(COMMAND);
                 }
             }
             CarryActionV1::Order(OrderActionV1::Submit(command))
-                if modeled_command(command, lifecycle) => {}
+                if modeled_command(command, lifecycle, hedge.is_some()) => {}
             CarryActionV1::Order(OrderActionV1::Submit(_)) => return Err(COMMAND),
             CarryActionV1::Order(OrderActionV1::Liquidity(row))
                 if event.received_at > event.available_at =>
@@ -467,8 +487,11 @@ impl CarrySessionV1 {
         commands: &[OrderCommandV1],
     ) -> FinancialResult<()> {
         let lifecycle = self.modeled_path_lifecycle_enabled();
+        let hedge = self.hedge_order_sides().is_some();
         if self.modeled_bar_path_enabled()
-            && !commands.iter().all(|row| modeled_command(row, lifecycle))
+            && !commands
+                .iter()
+                .all(|row| modeled_command(row, lifecycle, hedge))
         {
             return Err(COMMAND);
         }
@@ -742,6 +765,11 @@ impl CarrySessionV1 {
                         && matches!(
                             operation.kind,
                             FinancialOperationKindV1::PositionFill { .. }
+                        )
+                    || self.hedge_order_sides().is_some()
+                        && matches!(
+                            operation.kind,
+                            FinancialOperationKindV1::PositionFillBySide { .. }
                         ))
                 || report.symbol != Some(bar.symbol)
                 || report.economic_at != source.available_at

@@ -21,6 +21,10 @@ pub(super) fn validate_side_funding_ingress(
                 A::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
             )
         });
+    let modeled_hedge = hedge && bundle.events.iter().any(|row| {
+        matches!(&row.action, A::Order(OrderActionV1::ConfigureLiquidity(book))
+            if book.fidelity.has_modeled_maintenance() && book.fidelity.modeled_cross_markets().is_none())
+    });
     let mut fixings = BTreeMap::new();
     let mut sided_entitlements = BTreeMap::new();
     let hedge_account = bundle.events.iter().find_map(|row| match &row.action {
@@ -51,7 +55,7 @@ pub(super) fn validate_side_funding_ingress(
                     || instrument.0 != 0
                     || *position_side == PositionSideV1::Net
                     || request.plan.instruments[0].product != FinancialProductV1::Linear
-                    || request.plan.currencies.len() != 1
+                    || request.plan.currencies.len() != if modeled_hedge { 2 } else { 1 }
                     || decimal_float(*reference)? <= 0.0
                 {
                     return Err(FinancialErrorV1::InvalidInput(

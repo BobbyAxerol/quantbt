@@ -136,10 +136,11 @@ class PreparedBar1MCloseV1:
 
     def maintenance_command_validator(self):
         """Reserve the same mandate identities for finite and cumulative admission."""
+        from ..core.financial_hedge import MAINTENANCE as HEDGE_MAINTENANCE
         if self.active_risk_evidence is None:
             return None
         rows = tuple(row.payload for row in self.request.financial.carry_bundle.events
-                     if row.kind in (MAINTENANCE_KIND, BAR1M_DETECTION_KIND))
+                     if row.kind in (MAINTENANCE_KIND, BAR1M_DETECTION_KIND, HEDGE_MAINTENANCE))
         orders, tasks, commands = ({payload[index] for payload in rows} for index in (2, 3, 4))
         provenance = dict(self.provenance)
         trader = provenance.get("native_trading_account")
@@ -346,6 +347,7 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         provenance.update(execution_start_utc_ns=execution.start_ns, execution_minute_count=len(closes),
                           clock_model="TRADE_CLOSE_ONLY")
     account_model = AccountModelRef.NATIVE_CURRENCY_CASH_SPOT
+    from ..core.financial_hedge import BAR1M_CAPABILITY as HEDGE_BAR1M
     if active:
         account_model = AccountModelRef.NATIVE_CURRENCY_LINEAR_ISOLATED_GROSS
         provenance.update(scope="EXECUTION_LINEAR_ISOLATED_GROSS_MODELED_PATH_ACTIVE_MAINTENANCE",
@@ -358,6 +360,9 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
             provenance.update(scope="EXECUTION_LINEAR_SHARED_GROSS_POOL_MODELED_PATH_ACTIVE_MAINTENANCE",
                               native_margin_pool_id=pool, native_trading_account=component.accounts[0],
                               native_collateral_only_account=component.accounts[1])
+        if HEDGE_BAR1M in required:
+            provenance.update(scope="EXECUTION_LINEAR_PHYSICAL_HEDGE_MODELED_PATH",
+                              native_physical_hedge=HEDGE_BAR1M)
         if cross is not None:
             provenance.update(scope="EXECUTION_LINEAR_TWO_MARKET_SHARED_GROSS_POOL_MODELED_PATH",
                               native_cross_market_maintenance=MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY,

@@ -177,7 +177,7 @@ pub(super) fn external_inputs(
                     || !event.fees.is_empty()
                     || native.admission != FinancialAdmissionV1::ModelProposal
                     || !native.plan.accounts.contains(&binding.account)
-                    || native.plan.currencies.len() != 1
+                    || !matches!(native.plan.currencies.len(), 1 | 2)
                     || native.plan.instruments.len() != 1
                     || native.plan.instruments[0].product != FinancialProductV1::Linear
                     || binding

@@ -15,6 +15,7 @@ pub(super) fn validate_modeled_funding_ingress(
     open: i64,
     end: i64,
     shared_pool: bool,
+    hedge: bool,
 ) -> FinancialResult<()> {
     const MINUTE: i128 = 60_000_000_000;
     let minute = |at: i64| {
@@ -22,10 +23,22 @@ pub(super) fn validate_modeled_funding_ingress(
         ((open..end).contains(&at) && offset % MINUTE != 0).then_some(offset / MINUTE)
     };
     let mut minutes = BTreeMap::new();
+    let fixing_sides: BTreeMap<_, _> = bundle
+        .events
+        .iter()
+        .filter_map(|row| match row.action {
+            CarryActionV1::FundingEntitlementBySide { position_side, .. } if hedge => {
+                Some((row.event_id, position_side))
+            }
+            _ => None,
+        })
+        .collect();
     for event in &bundle.events {
         if !matches!(
             event.action,
-            CarryActionV1::FundingEntitlement { .. } | CarryActionV1::FundingPayment { .. }
+            CarryActionV1::FundingEntitlement { .. }
+                | CarryActionV1::FundingEntitlementBySide { .. }
+                | CarryActionV1::FundingPayment { .. }
         ) {
             continue;
         }
@@ -38,9 +51,27 @@ pub(super) fn validate_modeled_funding_ingress(
         {
             return Err(FUNDING);
         }
-        let (entitlement, payment) = minutes.entry(offset).or_insert((None, None));
+        let side = match event.action {
+            CarryActionV1::FundingEntitlementBySide { position_side, .. } if hedge => position_side,
+            CarryActionV1::FundingPayment { entitlement, .. } if hedge => {
+                *fixing_sides.get(&entitlement).ok_or(FUNDING)?
+            }
+            CarryActionV1::FundingPayment { .. } | CarryActionV1::FundingEntitlement { .. }
+                if !hedge =>
+            {
+                PositionSideV1::Net
+            }
+            _ => return Err(FUNDING),
+        };
+        let (entitlement, payment) = minutes.entry((offset, side as u8)).or_insert((None, None));
         match &event.action {
             CarryActionV1::FundingEntitlement {
+                account,
+                instrument,
+                reference,
+                ..
+            }
+            | CarryActionV1::FundingEntitlementBySide {
                 account,
                 instrument,
                 reference,
@@ -66,7 +97,7 @@ pub(super) fn validate_modeled_funding_ingress(
             _ => unreachable!(),
         }
     }
-    if shared_pool && !minutes.is_empty() {
+    if shared_pool && !hedge && !minutes.is_empty() {
         let mut arrivals = bundle.events.iter().filter_map(|event| match event.action {
             CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 {
                 arrival_at,
@@ -75,7 +106,7 @@ pub(super) fn validate_modeled_funding_ingress(
             _ => None,
         });
         let arrival = arrivals.next().ok_or(FUNDING)?;
-        let (offset, (entitlement, payment)) = minutes.first_key_value().ok_or(FUNDING)?;
+        let ((offset, _), (entitlement, payment)) = minutes.first_key_value().ok_or(FUNDING)?;
         if request.plan.instruments.len() != 2
             || arrivals.next().is_some()
             || minutes.len() != 1
@@ -87,7 +118,7 @@ pub(super) fn validate_modeled_funding_ingress(
             return Err(FUNDING);
         }
     }
-    for (offset, (entitlement, payment)) in minutes {
+    for ((offset, _), (entitlement, payment)) in minutes {
         if let Some((paid, id)) = payment {
             if entitlement.is_none_or(|source| {
                 source.event_id != id || source.available_at >= paid.economic_at
@@ -128,7 +159,7 @@ impl CarrySessionV1 {
             if row.available_at < open {
                 prior = prior.max(Some(row.received_at));
             } else {
-                current = Some(row.received_at);
+                current = current.max(Some(row.received_at));
             }
         }
         // Even an unfunded bar can act on the residual lots and cash
@@ -143,7 +174,8 @@ impl CarrySessionV1 {
     ) -> FinancialResult<()> {
         let mut row = self.modeled_risk_input(source, source_event)?.clone();
         match row.action {
-            CarryActionV1::FundingEntitlement { .. } => {
+            CarryActionV1::FundingEntitlement { .. }
+            | CarryActionV1::FundingEntitlementBySide { .. } => {
                 if self.state.entitlements.contains_key(&source_event) {
                     return Err(FinancialErrorV1::DuplicateConflict);
                 }

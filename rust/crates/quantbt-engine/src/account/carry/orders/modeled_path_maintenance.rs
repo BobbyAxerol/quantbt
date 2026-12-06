@@ -35,9 +35,11 @@ impl CarrySessionV1 {
                 CarryActionV1::MarkObservation { .. }
                     | CarryActionV1::FxObservation { .. }
                     | CarryActionV1::FundingEntitlement { .. }
+                    | CarryActionV1::FundingEntitlementBySide { .. }
                     | CarryActionV1::FundingPayment { .. }
                     | CarryActionV1::Order(
                         OrderActionV1::MaintenanceCheck(_)
+                            | OrderActionV1::MaintenanceCheckBySide { .. }
                             | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. }
                             | OrderActionV1::Opportunity(_)
                     )
@@ -299,6 +301,8 @@ impl CarrySessionV1 {
         {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
+        let side = self.hedge_order_side(authority.order_id)?;
+        let owner_side = self.hedge_order_side(owner.spec().template.order_id)?;
         let mut cancellations = Vec::new();
         for (_, order) in orders.orders.iter() {
             if order.place.account == authority.account
@@ -306,7 +310,10 @@ impl CarrySessionV1 {
                 && (order.lifecycle.lifecycle().is_working()
                     || order.lifecycle.pending_action().is_some())
             {
-                if !owner.owns_order(order.place.order_id) {
+                if self.hedge_order_side(order.place.order_id)? != side {
+                    continue;
+                }
+                if side == PositionSideV1::Net && !owner.owns_order(order.place.order_id) {
                     return Err(EXPOSURE);
                 }
                 if !order.lifecycle.lifecycle().is_working()
@@ -325,11 +332,13 @@ impl CarrySessionV1 {
             self.terminate_order(event, order_id, "MODELED_BAR_MAINTENANCE_CANCEL")?;
         }
         self.reconcile_modeled_protection_reports(event)?;
-        self.order_execution
-            .as_mut()
-            .and_then(|orders| orders.algorithms.get_mut(&policy_id))
-            .ok_or(RISK)?
-            .stop_for_modeled_maintenance(event.available_at)?;
+        if side == owner_side {
+            self.order_execution
+                .as_mut()
+                .and_then(|orders| orders.algorithms.get_mut(&policy_id))
+                .ok_or(RISK)?
+                .stop_for_modeled_maintenance(event.available_at)?;
+        }
 
         let command = OrderCommandV1 {
             command_id: authority.command_id,

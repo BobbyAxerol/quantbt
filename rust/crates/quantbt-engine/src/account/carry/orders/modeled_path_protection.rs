@@ -419,6 +419,7 @@ impl CarrySessionV1 {
                                     ModeledBarPathSuffixStepV1::Maintenance { .. },
                                     CarryActionV1::Order(
                                         OrderActionV1::MaintenanceCheck(_)
+                                            | OrderActionV1::MaintenanceCheckBySide { .. }
                                             | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. }
                                     )
                                 ) | (
@@ -428,6 +429,7 @@ impl CarrySessionV1 {
                                 ) | (
                                     ModeledBarPathSuffixStepV1::Funding { .. },
                                     CarryActionV1::FundingEntitlement { .. }
+                                        | CarryActionV1::FundingEntitlementBySide { .. }
                                         | CarryActionV1::FundingPayment { .. }
                                 )
                             )

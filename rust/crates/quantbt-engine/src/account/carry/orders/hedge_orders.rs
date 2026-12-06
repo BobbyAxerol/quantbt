@@ -40,13 +40,17 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         binding: &HedgeOrderSidesV1,
     ) -> FinancialResult<()> {
-        let invalid = FinancialErrorV1::InvalidInput("HEDGE_ORDER_SCOPE");
+        let invalid = FinancialErrorV1::InvalidInput("HEDGE_ORDER_SETUP_SCOPE");
         let [instrument] = self.account.plan.instruments.as_slice() else {
             return Err(invalid);
         };
+        let modeled = self.economic.values().any(|row| {
+            matches!(&row.action, CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(book))
+                if book.fidelity.has_modeled_maintenance() && book.fidelity.modeled_cross_markets().is_none())
+        });
         if event.event_id != HEDGE_ORDER_SIDES_SETUP_EVENT_ID
             || !self.account.plan.accounts.contains(&binding.account)
-            || self.account.plan.currencies.len() != 1
+            || self.account.plan.currencies.len() != if modeled { 2 } else { 1 }
             || instrument.product != FinancialProductV1::Linear
             || binding
                 .position_sides
@@ -84,6 +88,24 @@ impl CarrySessionV1 {
         }
         match action {
             OrderActionV1::ConfigureLiquidity(book) if !book.fidelity.is_bar_model() => Ok(()),
+            OrderActionV1::ConfigureLiquidity(book)
+                if book.fidelity.has_modeled_maintenance()
+                    && book.fidelity.modeled_cross_markets().is_none() =>
+            {
+                Ok(())
+            }
+            OrderActionV1::ConfigureAlgorithms(_)
+            | OrderActionV1::AlgorithmWake { .. }
+            | OrderActionV1::BarLiquidityFeedback { .. }
+            | OrderActionV1::BarLiquidityFeedbackV2 { .. }
+            | OrderActionV1::ModeledBarPathFailedV1 { .. }
+            | OrderActionV1::ModeledBarPathSuffixStepV1 { .. }
+            | OrderActionV1::ModeledBarProtectionAgendaV1 { .. }
+            | OrderActionV1::ModeledBarProtectionVisitV1 { .. }
+                if self.modeled_maintenance_enabled() =>
+            {
+                Ok(())
+            }
             OrderActionV1::Configure { .. }
             | OrderActionV1::ConfigureHedgeOrderSidesV1(_)
             | OrderActionV1::ConfigureRiskObservations(_)

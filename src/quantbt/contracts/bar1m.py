@@ -8,6 +8,7 @@ from .bundle import QualifiedMiniBundle, _instant
 from .data import DataIntervalV1, _check, _decimal, _integer
 from .point_risk import PointRiskMarketInputsV1
 from ..core.carry import CarryEvent
+from ..core.financial_hedge import ENTITLEMENT as HEDGE_ENTITLEMENT
 from ..core.order_execution import OrderExecutionOpportunity
 from ..core.order_maintenance import MAX_BAR1M_MAINTENANCE_CHECKS, validate_maintenance_check
 
@@ -46,9 +47,9 @@ class Bar1MFundingInputsV1:
 
     def __post_init__(self):
         entitlement, payment = self.entitlement, self.payment
-        for name, event, kind in (("entitlement", entitlement, "funding_entitlement"),
-                                  ("payment", payment, "funding_payment")):
-            _check(type(event) is CarryEvent and event.kind == kind
+        for name, event, kinds in (("entitlement", entitlement, ("funding_entitlement", HEDGE_ENTITLEMENT)),
+                                   ("payment", payment, ("funding_payment",))):
+            _check(type(event) is CarryEvent and event.kind in kinds
                    and type(event.payload) is tuple and all(type(value) is int for value in event.payload)
                    and type(event.causes) is tuple and type(event.fees) is tuple and not event.fees
                    and type(event.microstep) is int and event.microstep == 0
@@ -62,7 +63,9 @@ class Bar1MFundingInputsV1:
                        for value in (event.economic_at, event.available_at, event.received_at))
                    and event.economic_at <= event.available_at <= event.received_at,
                    "BAR1M_FUNDING_CLOCK", name, "expected explicit source economic, availability and receipt clocks")
-        _check(len(entitlement.payload) == 3 and entitlement.causes == () and entitlement.rate == "0"
+        payload_ok = (len(entitlement.payload) == 3 if entitlement.kind == "funding_entitlement"
+                      else len(entitlement.payload) == 4 and entitlement.payload[2] in (1, 2))
+        _check(payload_ok and entitlement.causes == () and entitlement.rate == "0"
                and type(entitlement.reference) is str and _decimal(entitlement.reference, "entitlement.reference") > 0
                and payment.payload == payment.causes == (entitlement.event_id,)
                and payment.event_id != entitlement.event_id and payment.reference == "0" and type(payment.rate) is str,
@@ -122,6 +125,11 @@ class Bar1MActiveMaintenanceInputsV1:
                    "expected authored funding pairs")
             pair.__post_init__()
         _check(all(left.payment.available_at < right.entitlement.available_at
+                   or (left.entitlement.kind == right.entitlement.kind == HEDGE_ENTITLEMENT
+                       and left.entitlement.payload[2] != right.entitlement.payload[2]
+                       and left.entitlement.economic_at == right.entitlement.economic_at
+                       and (left.payment.available_at, left.payment.source_sequence)
+                           < (right.payment.available_at, right.payment.source_sequence))
                    for left, right in zip(self.funding_pairs, self.funding_pairs[1:])),
                "BAR1M_FUNDING_CLOCK", "funding", "funding pairs must be in chronological order")
 

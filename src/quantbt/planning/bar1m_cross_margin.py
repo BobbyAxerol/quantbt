@@ -8,7 +8,7 @@ from ..core.order_risk_observations import OrderRiskObservationPlanV2
 from ..core.risk import CrossMarginRiskProfileV1, RiskProfile
 
 
-def validate_bar1m_cross_margin(component, active, cross_market):
+def validate_bar1m_cross_margin(component, active, cross_market, *, hedge=False):
     orders = component.order_bundle
     initial = orders.initial_risk
     report = component.risk_request
@@ -26,7 +26,7 @@ def validate_bar1m_cross_margin(component, active, cross_market):
            "BAR1M_CROSS_MARGIN_SCOPE", "financial_request",
            "declare a trading account and one collateral-only account with matching gross V2 policies "
            "and a supported maintenance profile")
-    _check(not active.funding_pairs or (cross_market is not None
+    _check(not active.funding_pairs or hedge or (cross_market is not None
            and active.maintenance.kind == BAR1M_DETECTION_KIND and len(active.funding_pairs) == 1),
            "BAR1M_POOL_FUNDING_SCOPE", "funding",
            "pooled funding requires one pair on delayed two-market maintenance")

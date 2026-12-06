@@ -7,6 +7,7 @@ from types import MappingProxyType
 from ..contracts._shared import content_digest, require_digest
 from ..contracts.bar1m import MODELED_BAR_PATH_LIFECYCLE_POLICY
 from ..core.carry import CarryBundle, FUNDING_PAIR_KINDS
+from ..core.financial_hedge import BAR1M_CAPABILITY as HEDGE_BAR1M, bar1m_hedge_profile
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_execution_binding import prepare_financial_binding
 from ..core.financial_replay import native_financial_module
@@ -100,6 +101,9 @@ def _validate_plan(prepared):
             or (active_maintenance is None and component.carry_bundle.events)):
         raise ValueError("BAR1M continuation requires an audited component and an explicit empty CarryBundle")
     capabilities = prepared.request.handshake.required_capabilities
+    hedge = HEDGE_BAR1M if bar1m_hedge_profile(component) else None
+    if provenance.get("native_physical_hedge") != hedge or (hedge is not None and hedge not in capabilities):
+        raise ValueError("BAR1M continuation physical hedge policy mismatch")
     binding = prepare_financial_binding(prepared.request)
     orders = component.order_bundle
     path = provenance.get("intraminute_path")
@@ -286,7 +290,9 @@ class Bar1MCloseStreamV1:
                 or checkpoint.plan_fingerprint != prepared.plan.plan_fingerprint
                 or checkpoint.caller_schema != caller_schema):
             raise ValueError("BAR1M checkpoint seal, plan or caller codec mismatch")
-        if (type(checkpoint.packet) is not bytes or not checkpoint.packet.startswith(b"QBTFC002")
+        capability = prepared.request.handshake.required_capabilities
+        magic = b"QBTFC003" if HEDGE_BAR1M in capability else b"QBTFC002"
+        if (type(checkpoint.packet) is not bytes or not checkpoint.packet.startswith(magic)
                 or sha256(checkpoint.packet).hexdigest() != checkpoint.packet_sha256):
             raise ValueError("BAR1M native packet SHA mismatch")
         require_digest(checkpoint.caller_sha256, "BAR1M caller")

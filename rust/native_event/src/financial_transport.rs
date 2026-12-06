@@ -43,6 +43,7 @@ const CAPABILITIES: &[&str] = &[
     "financial_physical_hedge_v1",
     "financial_physical_hedge_readback_v1",
     "financial_cross_pool_hedge_v1",
+    "bar1m_physical_hedge_v1",
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_envelope_v1",
@@ -199,7 +200,9 @@ pub(crate) fn modeled_bar_maintenance_fidelity(fidelity: &str) -> bool {
 
 // Older cores may supply raw components. Inspect their established fields
 // so deciding whether a typed envelope is required needs no new SDK helper.
-fn modeled_bar_features(request: &Bound<'_, PyAny>) -> PyResult<(bool, bool, bool, bool)> {
+pub(crate) fn modeled_bar_features(
+    request: &Bound<'_, PyAny>,
+) -> PyResult<(bool, bool, bool, bool)> {
     if !request.hasattr("order_bundle")? {
         return Ok((false, false, false, false));
     }

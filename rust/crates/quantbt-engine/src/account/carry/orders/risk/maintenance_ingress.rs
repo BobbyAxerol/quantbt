@@ -209,7 +209,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 || scope.symbol != check.symbol
                 || scope.position_sides.get(&check.order_id) != Some(position_side)
                 || scope_at > event.available_at
-                || modeled_bounds.is_some()
+                || joint.is_some()
                 || business_plan.is_some()
                 || profile.submit_latency_ns != 0
                 || !matches!(
@@ -521,6 +521,12 @@ fn validate_modeled_authority(
                 OrderActionV1::MaintenanceCheck(_)
                 | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. },
             ) if detection.is_some_and(|row| row.event_id == source.event_id) => {}
+            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding))
+                if matches!(
+                    event.action,
+                    CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide { .. })
+                ) && binding.account == check.account
+                    && binding.symbol == check.symbol => {}
             CarryActionV1::FundingPayment { .. } if due_funding(source) => {}
             _ => return invalid("invalid modeled BAR maintenance cause"),
         }

@@ -9,6 +9,7 @@ from .financial_replay import FinancialOperation
 CAPABILITY = "financial_physical_hedge_v1"
 READBACK_CAPABILITY = "financial_physical_hedge_readback_v1"
 CROSS_POOL_CAPABILITY = "financial_cross_pool_hedge_v1"
+BAR1M_CAPABILITY = "bar1m_physical_hedge_v1"
 SETUP_EVENT_ID = (1 << 56) + (5 << 48)
 SETUP = "configure_hedge_order_sides_v1"
 FILL = "position_fill_by_side_v1"
@@ -58,6 +59,22 @@ def maintenance_by_side(event: CarryEvent, position_side: HedgeSide) -> CarryEve
     return replace(event, kind=MAINTENANCE, payload=(*event.payload, _side(position_side)))
 
 
+def hedge_setup(financial):
+    carry = financial.carry_bundle
+    return () if carry is None else tuple(row for row in carry.events if row.kind == SETUP)
+
+
+def bar1m_hedge_profile(financial):
+    """The two-currency BAR1M root includes reporting FX, not a second cash wallet."""
+    from .liquidity_execution import ModeledBarPathRiskProfileV1
+
+    orders = financial.order_bundle
+    return (bool(hedge_setup(financial)) and len(financial.currencies) == 2
+            and orders is not None and orders.algorithm_bundle is not None
+            and (orders.liquidity_bundle is None
+                 or type(orders.liquidity_bundle.profile) is ModeledBarPathRiskProfileV1))
+
+
 def _ordinary_liquidity(bundle) -> bool:
     from .liquidity_execution import LiquidityExecutionBundle, modeled_bar_path_capabilities
     return type(bundle) is LiquidityExecutionBundle and not modeled_bar_path_capabilities(bundle)
@@ -85,7 +102,8 @@ def required_capabilities(financial) -> tuple[str, ...]:
     from .risk import RiskProfile
 
     events = () if financial.carry_bundle is None else financial.carry_bundle.events
-    setup = tuple(row for row in events if row.kind == SETUP)
+    setup = hedge_setup(financial)
+    bar1m = bar1m_hedge_profile(financial)
     if (not setup and not any(row.kind in (ENTITLEMENT, MAINTENANCE) for row in events)
             and not any(row.kind == FILL for row in financial.operations)):
         return ()
@@ -96,13 +114,13 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if len(setup) != 1 or setup[0].event_id != SETUP_EVENT_ID:
         raise invalid("hedge replay requires one root hedge order sides event")
     if (type(financial) is not FinancialAuditedReplayRequestV2
-            or not financial.accounts or len(financial.currencies) != 1
+            or not financial.accounts or (len(financial.currencies) != 1 and not bar1m)
             or len(financial.instruments) != 1 or financial.instruments[0].product != "linear"
             or financial.instruments[0].price_domain != "positive"
             or financial.opening_positions or financial.opening_reservations
             or financial.opening_transfer_claims or financial.product_bundle is not None
             or financial.observation_plan is not None):
-        raise invalid("hedge replay requires audit and a flat linear root with one currency and no legacy observation plan")
+        raise invalid("hedge replay requires audit and a flat linear root with one settlement currency and no legacy observation plan")
     marker = setup[0]
     if (len(marker.payload) < 2 or len(marker.payload) % 2
             or marker.payload[0] not in financial.accounts
@@ -115,6 +133,8 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if any(row.kind == FILL and row.payload[:2] != (trader, 0) for row in financial.operations):
         raise invalid("hedge fills must belong to the declared trader and instrument")
     allowed = {SETUP, ENTITLEMENT, MAINTENANCE, "funding_payment", "mark"}
+    if bar1m:
+        allowed.add("fx")
     if any(row.kind not in allowed for row in events):
         raise invalid("carry action is outside the hedge profile")
     if any(row.kind == ENTITLEMENT and row.payload[:2] != (trader, 0) for row in events):
@@ -136,10 +156,10 @@ def required_capabilities(financial) -> tuple[str, ...]:
     elif (type(orders) is not OrderExecutionBundle or len(orders.instruments) != 1
           or orders.instruments[0].symbol != marker.payload[1]
           or marker.available_at != orders.started_at
-          or orders.recorded_reports or orders.decision_times
-          or (orders.liquidity_bundle is not None
-              and not _ordinary_liquidity(orders.liquidity_bundle))
-          or orders.algorithm_bundle is not None or orders.package_bundle is not None
+          or orders.recorded_reports
+          or (not bar1m and (orders.decision_times or orders.algorithm_bundle is not None
+              or (orders.liquidity_bundle is not None and not _ordinary_liquidity(orders.liquidity_bundle))))
+          or orders.package_bundle is not None
           or orders.business_response_plan is not None or orders.profile.report_mode != "incremental"
           or financial.operations or financial.admission != "model_proposal"):
         raise invalid("hedge orders require scheduled incremental execution on one linear order book")
@@ -147,13 +167,24 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if orders is not None and initial_risk is None:
         raise invalid("hedge orders require an initial single-account gross profile")
     capabilities = [CAPABILITY, READBACK_CAPABILITY]
-    if len(financial.accounts) > 1:
+    if bar1m:
+        if marker.payload[0] != financial.accounts[0] or len(financial.accounts) > 2:
+            raise invalid("BAR1M hedge requires the primary trader and at most one collateral-only member")
+        bindings = dict(zip(marker.payload[2::2], marker.payload[3::2], strict=True))
+        tasks = orders.algorithm_bundle.tasks
+        if (len(tasks) != 1 or any(bindings.get(order) != 1
+                for order in range(tasks[0].template.order_id,
+                                   tasks[0].template.order_id + tasks[0].maximum_actions))):
+            raise invalid("BAR1M bracket parent and child order IDs must bind the Long leg")
+        capabilities.append(BAR1M_CAPABILITY)
+    # The BAR1M planner converts the preflight gross profiles to CrossGross.
+    if len(financial.accounts) > 1 and (not bar1m or orders.liquidity_bundle is not None):
         owner_pool = _cross_pool(initial_risk if orders is not None else financial.risk_request,
                                  financial.accounts)
         if financial.risk_request is not None and _cross_pool(financial.risk_request, financial.accounts) != owner_pool:
             raise invalid("terminal hedge risk must retain the settlement pool identity")
         capabilities.append(CROSS_POOL_CAPABILITY)
-    else:
+    elif len(financial.accounts) == 1:
         for request in (financial.risk_request, initial_risk):
             if request is None:
                 continue

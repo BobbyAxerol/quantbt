@@ -2672,9 +2672,22 @@ Both legs contribute gross position requirements. Each fee, funding bill,
 reserve and liquidation fill posts to the trading account. Collateral members
 retain their physical cash. Read pooled requirements and shortfall in
 `margin_pools` and physical amounts by account and side.
-Use the ordinary profile for one-way reversal. Reactive strategies, recorded
-order reports, legacy observation plans, BAR1M, packages and dated product
-lifecycle have separate hedge capabilities and acceptance gates.
+For modeled BAR1M, select an explicit OHLC or OLHC path and the active
+maintenance inputs. Bind the native Long bracket order IDs and every callback
+order to its physical leg with `hedge_order_sides`. An ordinary Short limit
+can work while the Long bracket is active. Bind an immediate maintenance
+check to its position with `maintenance_by_side`. Executable IOC depth must
+come from the qualified quote source. A shared pool can add one collateral-only
+member. Use `funding_entitlement_by_side` for each leg and retain the independent
+trade, mark and FX sources. Each leg can fix once in a minute. Due bills from
+the same funding source follow their native source sequence. The ledger books
+at the sealed close and feedback remains private through its receipt frontier.
+This profile requires `bar1m_physical_hedge_v1` and retains `QBTFC003`
+checkpoints. BAR1M remains opt-in.
+
+Use the ordinary profile for one-way reversal. Recorded order reports, legacy
+observation plans, packages and dated product lifecycle have separate hedge
+capabilities and acceptance gates.
 [Hedge guide and literal oracles](../upgrade/QUANTBT_HEDGE_MODE_SAME_INSTRUMENT_GUIDE_VI.md).
 
 
