@@ -2891,8 +2891,8 @@ evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLI
 
 #### Credit at execution and closeout selection
 
-- Enable `derivative_auto_borrow` with `derivative_mr8` for qualified
-  ordinary fixed-lot linear limit IOCs. Current settlement borrow terms
+- Use `OkxAccountAutoBorrowProfileV1` for qualified ordinary fixed-lot
+  linear limit IOCs. Current settlement borrow terms
   authorize credit. The native fill creates only the principal needed
   by actual postings for loss and fees, up to the available quota.
   The order keeps its owned reserve and passes margin preflight.

@@ -1,6 +1,6 @@
 """Quote-authorized linear cash credit and UPL conversion on the native ledger."""
 
-from dataclasses import replace
+from dataclasses import fields, replace
 from hashlib import sha256
 
 import pytest
@@ -10,7 +10,7 @@ from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.okx_carry import OKX_FORCED_REPAY_UPL_CAPABILITY, okx_forced_repayment
 from quantbt.core.order_execution import OrderExecutionFee
-from quantbt.core.risk import OKX_DERIVATIVE_BORROW_CAPABILITY
+from quantbt.core.risk import OKX_DERIVATIVE_BORROW_CAPABILITY, OkxAccountAutoBorrowProfileV1
 from tests.q12116.test_modeled_immediate_match_frontier import _command, _fills, _quote
 from tests.q12116.test_native_maintenance_price_grid import _simulate
 from tests.q12116.test_oma_joint_funding_risk import _rows
@@ -25,9 +25,13 @@ def account_with_lots(horizon, lots=1, cash=3):
 
 
 def with_credit(data, enabled):
+    if not enabled:
+        return data
     initial = data.order_bundle.initial_risk
     old, = initial.profiles
-    profiles = (replace(old, derivative_auto_borrow=enabled),)
+    profiles = (OkxAccountAutoBorrowProfileV1(**{
+        field.name: getattr(old, field.name) for field in fields(OkxAccountAutoBorrowProfileV1) if field.init
+    }),)
     return replace(data, order_bundle=replace(data.order_bundle, initial_risk=replace(initial, profiles=profiles)),
                    risk_request=replace(data.risk_request, profiles=profiles))
 

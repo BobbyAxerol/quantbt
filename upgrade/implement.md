@@ -84940,3 +84940,11 @@ MAE IV theo strike 0,207 so với 3,373 điểm ở nút gần nhất.
 Theo kỳ hạn 3,048 so với 15,382. Có 22 nút ngoài coverage.
 Cổng strict cùng clock từ chối. Lượt độ nhạy 10 giây còn
 vượt ngưỡng premium/delta đã khai báo. [Comparator](../src/quantbt/options/venue_iv_parity.py)
+
+**HP13 · Tương thích checkpoint.** Ca chéo phiên bản tái hiện
+lỗi ở ứng viên đầu dù roster nội phiên đạt. Thêm trường boolean
+mặc định vào profile V1 đổi JSON provenance trước khi lower,
+khiến checkpoint HP12 bị từ chối. Chuyển opt-in sang
+`OkxAccountAutoBorrowProfileV1` để giữ nguyên shape profile V1.
+Cùng native ELF đọc lại checkpoint HP12 từ source Core đã sửa,
+giữ NAV 180, MM 25 và caller state. Roster source sau sửa 92/92.

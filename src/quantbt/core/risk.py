@@ -241,8 +241,15 @@ class OkxAccountRiskProfileV1(RiskProfile):
     spot_offsets: tuple[OkxSpotOffsetV1, ...] = ()
     loans: tuple[OkxLoanScheduleV1, ...] = ()
     derivative_mr8: bool = False
-    derivative_auto_borrow: bool = False
     method: str = field(default="okx_account_margin", init=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxAccountAutoBorrowProfileV1(OkxAccountRiskProfileV1):
+    """Explicit credit authority with a separate checkpoint input identity."""
+
+    derivative_mr8: bool = field(default=True, init=False)
+    derivative_auto_borrow: bool = field(default=True, init=False)
 
 
 @dataclass(frozen=True, slots=True)
@@ -319,7 +326,7 @@ class RiskFactorBand:
 class RiskRequest:
     frame: RiskFrame
     profiles: tuple[RiskProfile | CrossMarginRiskProfileV1 | TieredMaintenanceRiskProfileV1
-                    | PortfolioMarginRiskProfileV1 | VenueLinearRiskProfileV1 | BinanceAccountRiskProfileV1 | OkxOptionsRiskProfileV1 | OkxAccountRiskProfileV1, ...]
+                    | PortfolioMarginRiskProfileV1 | VenueLinearRiskProfileV1 | BinanceAccountRiskProfileV1 | OkxOptionsRiskProfileV1 | OkxAccountRiskProfileV1 | OkxAccountAutoBorrowProfileV1, ...]
     scenarios: tuple[RiskScenario, ...] = ()
     obligations: tuple[RiskObligation, ...] = ()
     horizons: tuple[int, ...] = ()
@@ -357,10 +364,11 @@ def uses_okx_options_margin(request):
 def uses_okx_account_margin(request):
     if request is None:
         return False
-    if any((type(profile) is OkxAccountRiskProfileV1) != (profile.method == "okx_account_margin")
+    profiles = (OkxAccountRiskProfileV1, OkxAccountAutoBorrowProfileV1)
+    if any((type(profile) in profiles) != (profile.method == "okx_account_margin")
            for profile in request.profiles):
-        raise ValueError("OKX account margin requires an exact OkxAccountRiskProfileV1")
-    return any(type(profile) is OkxAccountRiskProfileV1 for profile in request.profiles)
+        raise ValueError("OKX account margin requires an exact native account risk profile")
+    return any(type(profile) in profiles for profile in request.profiles)
 
 
 def required_okx_options_capabilities(financial):
@@ -428,14 +436,11 @@ def required_okx_options_capabilities(financial):
             if not profile.derivative_mr8:
                 raise ValueError("OKX forced repayment requires derivative MR8 authority")
             derivative_caps += (OKX_FORCED_REPAY_CAPABILITY,)
-        if type(profile.derivative_auto_borrow) is not bool:
-            raise TypeError("OKX derivative auto-borrow requires an explicit boolean")
-        if profile.derivative_auto_borrow:
-            if not profile.derivative_mr8:
-                raise ValueError("OKX derivative auto-borrow requires derivative MR8")
+        auto_borrow = type(profile) is OkxAccountAutoBorrowProfileV1
+        if auto_borrow:
             derivative_caps += (OKX_DERIVATIVE_BORROW_CAPABILITY,)
         if any(row.kind == "okx_forced_repay_upl_v1" for row in carry):
-            if not profile.derivative_mr8 or profile.derivative_auto_borrow:
+            if not profile.derivative_mr8 or auto_borrow:
                 raise ValueError("OKX UPL repayment requires derivative MR8 with auto-borrow off")
             derivative_caps += (OKX_FORCED_REPAY_UPL_CAPABILITY,)
     return (capability, "financial_stream_committed_risk_report_v1", *spot_caps, *loan_caps, *derivative_caps)
