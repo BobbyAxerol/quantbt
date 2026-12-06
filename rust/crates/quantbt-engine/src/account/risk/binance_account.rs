@@ -15,7 +15,7 @@ pub(super) fn validate(
     profile: &RiskProfileV1,
     policy: &RiskBinanceAccountPolicyV1,
 ) -> FinancialResult<()> {
-    if account.plan.accounts.as_slice() != [profile.account]
+    if !account.plan.accounts.contains(&profile.account)
         || profile.collateral.len() != account.plan.currencies.len()
         || profile
             .collateral
@@ -118,7 +118,11 @@ pub(super) fn assess(
     let frame = &request.frame;
     let mut net = vec![0.0; account.plan.currencies.len()];
     let mut debt = vec![0.0; net.len()];
-    for row in &valuation.exposures {
+    for row in valuation
+        .exposures
+        .iter()
+        .filter(|row| row.account == profile.account)
+    {
         if row.locked != 0.0 || row.receivable != 0.0 || row.payable != 0.0 {
             return invalid(
                 "Binance account margin requires settled custody across qualified assets",
@@ -130,7 +134,11 @@ pub(super) fn assess(
     }
     let mut futures_im = 0.0;
     let mut futures_mm = 0.0;
-    for row in &valuation.positions {
+    for row in valuation
+        .positions
+        .iter()
+        .filter(|row| row.key.0 == profile.account)
+    {
         let (_, instrument, side) = split_position_key_v1(row.key)?;
         if side != PositionSideV1::Net {
             return invalid("Binance account margin requires net futures positions");

@@ -173,6 +173,43 @@ impl FinancialAccountV1 {
         Ok(account)
     }
 
+    pub(crate) fn position_cash_shortfall(
+        &self,
+        operations: &[FinancialOperationV1],
+        key: BalanceKeyV1,
+    ) -> FinancialResult<i64> {
+        if self.poisoned {
+            return Err(FinancialErrorV1::Poisoned);
+        }
+        self.validate_key(key)?;
+        if self
+            .state
+            .balances
+            .get(&key)
+            .is_some_and(|balance| balance.available < 0)
+        {
+            return Err(FinancialErrorV1::InsufficientSpendable);
+        }
+        let mut journal =
+            FinancialJournalV1::new(FinancialRetentionV1::Audit, FinancialFaultV1::None);
+        self.extend_journal(
+            &mut journal,
+            operations,
+            FinancialAdmissionV1::RecordedFact,
+            None,
+        )?;
+        let lowest = journal
+            .postings
+            .iter()
+            .filter(|posting| {
+                (posting.account, posting.currency) == key
+                    && posting.bucket == BalanceBucketV1::Available
+            })
+            .map(|posting| posting.after_count)
+            .fold(0, i64::min);
+        negate(lowest)
+    }
+
     pub fn preview_batch(
         &self,
         operations: &[FinancialOperationV1],

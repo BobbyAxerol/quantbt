@@ -383,6 +383,17 @@ impl CarrySessionV1 {
                     0,
                     event.available_at,
                 )?
+            } else if let Some(key) = self.okx_derivative_credit_order(new)? {
+                let available = self.okx_derivative_reservable(old, key)?;
+                required
+                    .into_iter()
+                    .filter_map(|mut amount| {
+                        if amount.currency == key.1 {
+                            amount.count = amount.count.min(available.max(0));
+                        }
+                        (amount.count > 0).then_some(amount)
+                    })
+                    .collect()
             } else {
                 required
             }

@@ -522,6 +522,7 @@ fn invalid<T>(message: &'static str) -> FinancialResult<T> {
     Err(FinancialErrorV1::InvalidInput(message))
 }
 
+mod binance_takeover;
 mod completion;
 mod live_v2;
 mod maintenance;

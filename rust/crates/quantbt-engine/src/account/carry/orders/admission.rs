@@ -119,7 +119,7 @@ impl CarrySessionV1 {
                     let risk = match self.order_quota_base(&next) {
                         Err(error) => Err(error),
                         Ok(quota) => match self.order_completion_proposal(&next, event) {
-                            Ok(operations) => match quota {
+                            Ok(mut operations) => match quota {
                                 Some(base) => {
                                     self.preview_order_quota(operations, &next, base, event)
                                 }
@@ -129,9 +129,15 @@ impl CarrySessionV1 {
                                         &operations,
                                         event.available_at,
                                     ),
-                                None => {
-                                    self.check_order_risk(&next, &operations, event.available_at)
-                                }
+                                None => self
+                                    .attach_okx_derivative_credit(&next, event, &mut operations)
+                                    .and_then(|_| {
+                                        self.check_order_risk(
+                                            &next,
+                                            &operations,
+                                            event.available_at,
+                                        )
+                                    }),
                             },
                             Err(error)
                                 if quota.is_some() || super::risk::risk_price_rejection(&error) =>

@@ -9,11 +9,12 @@ from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessi
 from quantbt.contracts._shared import content_digest
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_execution import OrderExecutionFee
-from quantbt.core.order_maintenance import OKX_LIQUIDATION_PHASE_CAPABILITY
+from quantbt.core.order_maintenance import OKX_LIQUIDATION_PHASE_CAPABILITY, OKX_LIQUIDATION_SEARCH_CAPABILITY
 from quantbt.core.risk import OkxStressFrameV1
 from quantbt.core.venue_liquidation import (
     OkxLiquidationLegV1,
     OkxLiquidationPhaseV1,
+    OkxLiquidationSearchV1,
     bind_okx_liquidation_phases,
 )
 from tests.q12116.test_modeled_immediate_match_frontier import _fills, _quote
@@ -169,3 +170,123 @@ def test_okx_phase_binder_rejects_future_quote_and_unpaired_expiry_authority():
     second = replace(second, expiry_at_ns=2000, quote=replace(second_quote, received_at=11))
     with pytest.raises(ValueError, match="current received taker quote"):
         bind_okx_liquidation_phases(request, source_id=1200, account=0, phases=(replace(step, legs=(first, second)),))
+
+
+def _search_root(phase, *, horizon=30, weaker_future=5., funded=True):
+    basis = phase == "basis"
+    base = _request(phase, cash=45 if basis else 36, authorize=False, horizon=horizon).financial
+    book = base.order_bundle
+    initial = book.initial_risk
+    owner, = initial.profiles
+    grid, = owner.grids
+    option, future = grid.anchor.marks[:2]
+    moves = (-9., 6., 1.) if basis else (weaker_future, 8.)
+    marks = (option, *(future for _ in moves))
+    anchor = replace(grid.anchor, marks=marks)
+    target = {"ddh1": 7, "ddh2": 1, "basis": 4}[phase]
+    shocked = (option if basis else replace(option, value=20.),
+               *(replace(future, value=100. + change) for change in moves))
+    scenarios = tuple(replace(row, frame=replace(anchor, marks=shocked if row.scenario_id == target else marks))
+                      for row in grid.scenarios)
+    stress = replace(grid, anchor=anchor, scenarios=scenarios, deltas=(.5, *(None for _ in moves)))
+    original, = owner.units
+    unit = replace(original, contracts=(original.contracts[0], *(
+        replace(original.contracts[1], instrument=i) for i in range(1, len(marks)))))
+    owner = replace(owner, units=(unit,), grids=(stress,), policy_sha256=content_digest((unit, stress)))
+    initial = replace(initial, profiles=(owner,), frame=anchor)
+    terminal = replace(initial, frame=replace(anchor, as_of=horizon))
+    native = base.instruments[1]
+    instruments = (base.instruments[0], *(replace(native, multiplier="2" if basis and i == 2 else "1")
+                                            for i in range(1, len(marks))))
+    fee = OrderExecutionFee(currency=1, basis="native_per_lot", rate="1", minimum_count=0)
+    bindings = (book.instruments[0], *(
+        replace(book.instruments[1], symbol=i, instrument=i, maximum_lots=256, taker_fees=(
+            (replace(fee, rate="80"),) if i == 2 and not funded else (fee,) if basis else ()
+        ))
+        for i in range(1, len(marks))
+    ))
+    positions = ((0, 1, 4, 100., 0), (0, 2, -2, 100., 0), (0, 3, -2, 100., 0)) if basis else base.opening_positions
+    return FinancialExecutionRequestV1(financial=replace(
+        base, instruments=instruments, marks=marks, opening_positions=positions,
+        order_bundle=replace(book, initial_risk=initial, instruments=bindings),
+        risk_request=terminal,
+    ))
+
+
+def _search(phase, request, *, candidates, step=1, reverse=False):
+    legs = []
+    for symbol, side, depth, cap, expiry in candidates:
+        order_id = 60 + symbol
+        quote = replace(_quote(order_id, 8, side, depth, 100), symbol=symbol, maximum_age_ns=16)
+        legs.append(OkxLiquidationLegV1(quote=quote, order_id=order_id, task_id=order_id,
+                                        command_id=order_id, lots=cap, expiry_at_ns=expiry))
+    search = OkxLiquidationSearchV1(phase=phase, unit_id=1, at_ns=10, check_event_id=970,
+                                   candidates=tuple(reversed(legs)) if reverse else tuple(legs),
+                                   size_step=step)
+    return bind_okx_liquidation_phases(request, source_id=1300, account=0, phases=(search,))
+
+
+_DDH_QUOTED = ((1, 1, 2, 4, 0), (2, 1, 3, 5, 0))
+_BASIS_QUOTED = ((1, -1, 2, 4, 1000), (2, 1, 1, 2, 2000), (3, 1, 2, 2, 3000))
+
+
+@pytest.mark.parametrize("phase,stress", (("ddh1", "MR9"), ("ddh2", "MR1")))
+def test_okx_search_picks_better_instrument_and_smaller_size_on_native_risk(phase, stress):
+    request = _search(phase, _search_root(phase), candidates=_DDH_QUOTED)
+    assert OKX_LIQUIDATION_SEARCH_CAPABILITY in request.handshake.required_capabilities
+    assert OKX_LIQUIDATION_PHASE_CAPABILITY not in request.handshake.required_capabilities
+    result = _simulate(request)
+    # Market 2 can trade three lots, but a third lot increases the minimum
+    # native margin charge. Market 1 has weaker stress reduction at two lots.
+    assert _fills(result) == [(62, 0, 10, 2, "100")]
+    point = okx_point(result)
+    assert point.liquidation_headroom == 8.
+    assert dict(point.venue_components)[f"unit_1_{stress}_usd"] == 4.
+
+
+def test_okx_search_ties_use_stable_quote_identity_and_stale_candidate_cannot_execute():
+    root = _search_root("ddh1", weaker_future=8.)
+    forward = _search("ddh1", root, candidates=_DDH_QUOTED)
+    reverse = _search("ddh1", root, candidates=_DDH_QUOTED, reverse=True)
+    assert _fills(_simulate(forward)) == _fills(_simulate(reverse)) == [(61, 0, 10, 2, "100")]
+    replacement = replace(_quote(99, 9, 1, 10, 100), symbol=1, maximum_age_ns=8)
+    book = replace(root.financial.order_bundle, opportunities=(replacement,))
+    superseded = FinancialExecutionRequestV1(financial=replace(root.financial, order_bundle=book))
+    request = _search("ddh1", superseded, candidates=_DDH_QUOTED)
+    assert _fills(_simulate(request)) == [(62, 0, 10, 2, "100")]
+
+
+@pytest.mark.parametrize("funded", (True, False))
+def test_okx_basis_search_picks_a_funded_expiry_pair_and_exact_native_lot_ratio(funded):
+    request = _search("basis", _search_root("basis", funded=funded), candidates=_BASIS_QUOTED)
+    result = _simulate(request)
+    # One contract of market 2 covers two contracts of market 1. When its
+    # fee is unfunded, market 3 can still improve the joint portfolio.
+    expected = [(61, 0, 10, -2, "100"), (62 if funded else 63, 0, 10, 1 if funded else 2, "100")]
+    assert _fills(result) == expected
+    assert [(row["currency"], row["count"]) for row in _rows(result, "account.fees")] == [
+        (1, 2), (1, 1 if funded else 2),
+    ]
+    point = okx_point(result)
+    assert dict(point.venue_components)["unit_1_MR4_usd"] == (32. if funded else 42.)
+    prefix = _search_root("basis", funded=funded, horizon=6)
+    with NativeFinancialStreamSessionV2(prefix) as session:
+        _advance(session)
+        packet = session.checkpoint(caller_schema="test.okx.search", caller_state=b"prior")
+    cold, state = NativeFinancialStreamSessionV2.restore(prefix, packet, expected_sha256=sha256(packet).hexdigest(),
+                                                         caller_schema="test.okx.search")
+    with cold:
+        assert state == b"prior"
+        cold.append(request, expected_generation=0)
+        _advance(cold)
+        assert _fills(cold.result(finalize=True)) == expected
+
+
+def test_okx_search_requires_an_explicit_step_when_live_lattice_exceeds_budget():
+    root = _search_root("ddh1")
+    candidates = ((2, 1, 129, 129, 0),)
+    broad = _search("ddh1", root, candidates=candidates)
+    with pytest.raises(ValueError, match="OKX liquidation search exceeds the authorized preview budget"):
+        _simulate(broad)
+    bounded = _search("ddh1", root, candidates=candidates, step=2)
+    assert _fills(_simulate(bounded)) == [(62, 0, 10, 2, "100")]

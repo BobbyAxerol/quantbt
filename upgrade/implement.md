@@ -84894,3 +84894,49 @@ dự toán 32 MiB thêm 768.567 byte khi giải nén hai ELF, trong
 ngân sách HP12 và giữ dự phòng đĩa. Biên nhận giữ log lần
 thất bại và các phép đối chứng cùng artifact đã dùng.
 BAR1M vẫn opt-in. [Điều kiện nghiệm thu mở rộng](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp12--giới-hạn-profile-và-đầu-vào-tiếp-theo)
+
+### HP13 · Credit tại fill, UPL và chọn closeout
+
+**Goal.** Hoàn thành các phần được giao tiếp sau HP12, baseline
+`d005489`, runtime `32722a0`. Handoff Q121 `95d4679`, RI
+`3000958` và OMA `26aaa56`. Ledger, order và audit thống nhất
+qua native owner Q121. OMA sở hữu profile, cutoff và quote,
+RI đọc các posting đã tính. [Guide HP13 và các exit](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp13--credit-tại-fill-upl-và-chọn-closeout)
+
+**Budget.** Một worker chạy build/test, 580 giây mỗi native build,
+300 giây mỗi roster, tăng tối đa 3 GiB, giữ 5 GiB và 100.000 inode.
+Lane `.maturin/next-07/hp13` giữ source hash, wheel, sdist, public
+data, lỗi/đối chứng và cleanup. [Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+**Giao điểm.** Giữ native journal làm nguồn cash/fee/principal
+và leverage. Chọn hedge và takeover dùng quote, risk, vị thế
+và audit đã có. Các phần code độc lập được làm song song, ghép
+theo contract chung rồi chạy hồi quy native và hai bản cài.
+BAR1M vẫn opt-in.
+
+**Kết quả source.** 92/92 trên native HP13. IOC hai lots
+khớp một lot tại 90, ghi loss 10 và fee 2. Cash 3 chuyển
+thành cash 0 và principal 9. Ca chỉ có fee vay 2. Ca realized
+gain trả fee từ proceeds với principal 0. Quota thiếu hoặc
+stale từ chối trước posting. FRP từ UPL chuyển cash settlement
+3 thành 8, UPL giữ trên vị thế và principal vẫn 0. Ca stale mark,
+dưới ngưỡng và quote vượt lượng thiếu giữ số dư.
+[Credit và UPL](../tests/risk_q12107/test_okx_settlement_credit.py)
+
+Native DDH chọn công cụ có lợi hơn và 2 lots dù quote cho 3,
+đưa MR mục tiêu từ 20 xuống 4 và headroom từ -4 lên 8. Basis
+chọn cặp đủ funding, giữ hai lượng cơ sở bằng nhau theo
+tỷ lệ lot 2:1 và commit nguyên tử. Binance trên một session
+giữ locked fund 14 sau mandate đầu. Mandate kế tiếp dùng
+ADL với quỹ đã hết. Checkpoint ở receipt IOC giữ mandate
+đang chờ tới clock hiệu lực. Đã kiểm stale mark, sai số liệu
+ranking, IOC trùng và tài khoản đã hồi phục.
+[OKX picker](../tests/risk_q12107/test_okx_liquidation_phases.py) ·
+[Binance native](../tests/risk_q12107/test_binance_live_takeover.py)
+
+IV dùng hai endpoint công khai ở 2026-12-06
+08:02:29.028 và 08:02:35.845 UTC, lệch 6,817 giây.
+MAE IV theo strike 0,207 so với 3,373 điểm ở nút gần nhất.
+Theo kỳ hạn 3,048 so với 15,382. Có 22 nút ngoài coverage.
+Cổng strict cùng clock từ chối. Lượt độ nhạy 10 giây còn
+vượt ngưỡng premium/delta đã khai báo. [Comparator](../src/quantbt/options/venue_iv_parity.py)

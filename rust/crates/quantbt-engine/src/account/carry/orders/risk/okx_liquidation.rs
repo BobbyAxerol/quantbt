@@ -14,7 +14,27 @@ use crate::{
     orders::execution_v1::*,
     session::causal_clock::ActorV1,
 };
-use quantbt_domain::ids::AccountId;
+use quantbt_domain::ids::{AccountId, InstrumentId};
+
+#[path = "okx_liquidation_search.rs"]
+mod search;
+
+type QuotedCommands = Vec<(OrderCommandV1, OrderOpportunityV1)>;
+
+#[derive(Clone, Copy)]
+struct OkxLiquidationGate {
+    account: AccountId,
+    before_headroom: f64,
+    old_mm: f64,
+    target: f64,
+}
+
+struct QuotedLeg {
+    instrument: InstrumentId,
+    quote: OrderOpportunityV1,
+    maximum_lots: i64,
+    minimum_lots: i64,
+}
 
 impl CarrySessionV1 {
     pub(in crate::account::carry::orders) fn schedule_okx_liquidation(
@@ -44,9 +64,12 @@ impl CarrySessionV1 {
             .ok_or(FinancialErrorV1::InvalidInput(
                 "missing OKX liquidation mandate",
             ))?;
-        let CarryActionV1::Order(OrderActionV1::OkxLiquidationCheckV1(mandate)) = &source.action
-        else {
-            return invalid("missing OKX liquidation mandate");
+        let (mandate, size_step) = match &source.action {
+            CarryActionV1::Order(OrderActionV1::OkxLiquidationCheckV1(mandate)) => (mandate, None),
+            CarryActionV1::Order(OrderActionV1::OkxLiquidationSearchV1(search)) => {
+                (&search.mandate, Some(search.size_step))
+            }
+            _ => return invalid("missing OKX liquidation mandate"),
         };
         if self.mode != FinancialAdmissionV1::ModelProposal
             || !self.live_order_risk_v2()
@@ -80,39 +103,67 @@ impl CarrySessionV1 {
             return Ok(());
         }
 
+        let gate = OkxLiquidationGate {
+            account,
+            before_headroom,
+            old_mm,
+            target,
+        };
+        if let Some(step) = size_step {
+            return self.search_okx_liquidation(event, &mandate, step, &before, gate);
+        }
         let Some(commands) = self.okx_liquidation_commands(&mandate, event.available_at)? else {
             return Ok(());
         };
-        // Checkpoint the existing account, order, depth and report owners as one
-        // disposable workspace. No speculative leg can publish its receipts.
+        if let Some((workspace, _, _)) =
+            self.preview_okx_liquidation(event, &commands, &mandate, &before, gate, true)?
+        {
+            self.install_order_transaction(workspace);
+        }
+        Ok(())
+    }
+
+    fn preview_okx_liquidation(
+        &mut self,
+        event: &CarryEventV1,
+        commands: &[(OrderCommandV1, OrderOpportunityV1)],
+        mandate: &OkxLiquidationMandateV1,
+        before: &RiskReportV1,
+        gate: OkxLiquidationGate,
+        count_failed_work: bool,
+    ) -> FinancialResult<Option<(Self, f64, f64)>> {
+        // The existing transaction fork keeps every candidate private until
+        // selection. The fixed path retains its attempted-command accounting.
         let mut workspace = self.checkpoint()?;
         workspace.observe_submitted_commands(CommandWorkOriginV1::Algorithm, commands.len());
-        let result = workspace.apply_okx_liquidation(event, &commands);
-        self.submitted_command_work = workspace.submitted_command_work;
+        let result = workspace.apply_okx_liquidation(event, commands);
+        if count_failed_work {
+            self.submitted_command_work = workspace.submitted_command_work;
+        }
         match result {
             Ok(true) => (),
-            Ok(false) => return Ok(()),
+            Ok(false) => return Ok(None),
             Err(error) if super::super::quantities::business_error(&error).is_some() => {
-                return Ok(());
+                return Ok(None);
             }
             Err(error) => return Err(error),
         }
-        let after = workspace.okx_liquidation_risk(account, event.available_at)?;
+        let after = workspace.okx_liquidation_risk(gate.account, event.available_at)?;
         let (Some((next_headroom, next_mm)), Some((next_target, _))) = (
-            headroom(&after.actual, account),
-            stress(&after.actual, account, &mandate),
+            headroom(&after.actual, gate.account),
+            stress(&after.actual, gate.account, mandate),
         ) else {
-            return Ok(());
+            return Ok(None);
         };
-        if next_target >= target - tolerance(next_target, target)
-            || next_mm > old_mm + tolerance(next_mm, old_mm)
-            || next_headroom <= before_headroom + tolerance(next_headroom, before_headroom)
-            || !okx_completion_paths_preserved(&before, &after, account)
+        if next_target >= gate.target - tolerance(next_target, gate.target)
+            || next_mm > gate.old_mm + tolerance(next_mm, gate.old_mm)
+            || next_headroom
+                <= gate.before_headroom + tolerance(next_headroom, gate.before_headroom)
+            || !okx_completion_paths_preserved(before, &after, gate.account)
         {
-            return Ok(());
+            return Ok(None);
         }
-        self.install_order_transaction(workspace);
-        Ok(())
+        Ok(Some((workspace, next_headroom, next_target)))
     }
 
     fn okx_ddh2_has_open_option(
@@ -156,82 +207,90 @@ impl CarrySessionV1 {
         &self,
         mandate: &OkxLiquidationMandateV1,
         at: i64,
-    ) -> FinancialResult<Option<Vec<(OrderCommandV1, OrderOpportunityV1)>>> {
+    ) -> FinancialResult<Option<QuotedCommands>> {
+        let mut commands = Vec::with_capacity(mandate.legs.len());
+        let basis = mandate.phase == OkxLiquidationPhaseV1::Basis;
+        for leg in &mandate.legs {
+            let Some(executable) = self.quoted_okx_liquidation_leg(leg, at, basis)? else {
+                return Ok(None);
+            };
+            if executable.maximum_lots < leg.authority.maximum_lots {
+                return Ok(None);
+            }
+            commands.push(okx_liquidation_command(
+                leg,
+                &executable.quote,
+                leg.authority.maximum_lots,
+                basis,
+            ));
+        }
+        Ok(Some(commands))
+    }
+
+    fn quoted_okx_liquidation_leg(
+        &self,
+        leg: &OkxLiquidationLegV1,
+        at: i64,
+        basis: bool,
+    ) -> FinancialResult<Option<QuotedLeg>> {
         let orders = self
             .order_execution
             .as_ref()
             .expect("qualified order owner");
-        let mut commands = Vec::with_capacity(mandate.legs.len());
-        let basis = mandate.phase == OkxLiquidationPhaseV1::Basis;
-        for leg in &mandate.legs {
-            let authority = &leg.authority;
-            let Some(source) = self.economic.get(&leg.quote_event_id) else {
-                return invalid("missing OKX liquidation quote source");
-            };
-            let CarryActionV1::Order(OrderActionV1::Opportunity(quote)) = &source.action else {
-                return invalid("missing OKX liquidation quote source");
-            };
-            let key = (authority.symbol, quote.side);
-            let Some(current) = orders.current_liquidity.get(&key).filter(|row| {
+        let authority = &leg.authority;
+        let Some(source) = self.economic.get(&leg.quote_event_id) else {
+            return invalid("missing OKX liquidation quote source");
+        };
+        let CarryActionV1::Order(OrderActionV1::Opportunity(quote)) = &source.action else {
+            return invalid("missing OKX liquidation quote source");
+        };
+        let Some(current) = orders
+            .current_liquidity
+            .get(&(authority.symbol, quote.side))
+            .filter(|row| {
                 row.opportunity == *quote
                     && row.available_at == source.available_at
                     && row.is_fresh_at(at)
-                    && row.remaining_lots >= authority.maximum_lots
-            }) else {
-                return Ok(None);
-            };
-            let binding = &orders.bindings[&authority.symbol];
-            let OrderInstrumentKindV1::Position { instrument } = binding.kind else {
-                return invalid("OKX liquidation requires a position instrument");
-            };
-            if self
-                .account
-                .has_hedge_position(authority.account, instrument)?
-                || orders.indexes.active_priority_iter().any(|handle| {
-                    orders.orders.get(handle).is_some_and(|pending| {
-                        pending.place.account == authority.account
-                            && pending.place.symbol == authority.symbol
-                    })
+            })
+        else {
+            return Ok(None);
+        };
+        let binding = &orders.bindings[&authority.symbol];
+        let OrderInstrumentKindV1::Position { instrument } = binding.kind else {
+            return invalid("OKX liquidation requires a position instrument");
+        };
+        if self
+            .account
+            .has_hedge_position(authority.account, instrument)?
+            || orders.indexes.active_priority_iter().any(|handle| {
+                orders.orders.get(handle).is_some_and(|pending| {
+                    pending.place.account == authority.account
+                        && pending.place.symbol == authority.symbol
                 })
-            {
-                return Ok(None);
-            }
-            let lots = self
-                .account
-                .position(authority.account, instrument, PositionSideV1::Net)?
-                .lots;
-            // Preserve net-side identity. Basis closes two existing exposures;
-            // DDH may open a qualifying future without crossing through flat.
-            let projected =
-                i128::from(lots) + i128::from(quote.side) * i128::from(authority.maximum_lots);
-            if basis && !super::strict_close(lots, projected)
-                || (lots != 0 && projected != 0 && i128::from(lots).signum() != projected.signum())
-            {
-                return Ok(None);
-            }
-            commands.push((
-                OrderCommandV1 {
-                    command_id: authority.command_id,
-                    kind: OrderCommandKindV1::Place(OrderPlaceV1 {
-                        order_id: authority.order_id,
-                        task_id: authority.task_id,
-                        revision_id: 0,
-                        account: authority.account,
-                        symbol: authority.symbol,
-                        side: quote.side,
-                        style: OrderStyleV1::Limit {
-                            price_ticks: authority.limit_ticks,
-                        },
-                        tif: OrderTimeInForceV1::Fok,
-                        demand: OrderDemandV1::Lots(authority.maximum_lots),
-                        reduce_only: basis,
-                        post_only: false,
-                    }),
-                },
-                current.opportunity.clone(),
-            ));
+            })
+        {
+            return Ok(None);
         }
-        Ok(Some(commands))
+        let lots = self
+            .account
+            .position(authority.account, instrument, PositionSideV1::Net)?
+            .lots;
+        let mut maximum = authority.maximum_lots.min(current.remaining_lots);
+        // A DDH may open or add to a future. A reducing quote cannot cross the
+        // native position through flat, and a basis leg must reduce owned lots.
+        let reduces = lots != 0 && lots.signum() != i64::from(quote.side);
+        if basis && !reduces {
+            return Ok(None);
+        }
+        if reduces {
+            maximum = maximum.min(lots.saturating_abs());
+        }
+        Ok(Some(QuotedLeg {
+            instrument,
+            quote: quote.clone(),
+            maximum_lots: maximum,
+            minimum_lots: binding.minimum_lots,
+        }))
     }
 
     fn apply_okx_liquidation(
@@ -291,6 +350,36 @@ impl CarrySessionV1 {
             .package_atomic_preview = false;
         Ok(true)
     }
+}
+
+fn okx_liquidation_command(
+    leg: &OkxLiquidationLegV1,
+    quote: &OrderOpportunityV1,
+    lots: i64,
+    reduce_only: bool,
+) -> (OrderCommandV1, OrderOpportunityV1) {
+    let authority = &leg.authority;
+    (
+        OrderCommandV1 {
+            command_id: authority.command_id,
+            kind: OrderCommandKindV1::Place(OrderPlaceV1 {
+                order_id: authority.order_id,
+                task_id: authority.task_id,
+                revision_id: 0,
+                account: authority.account,
+                symbol: authority.symbol,
+                side: quote.side,
+                style: OrderStyleV1::Limit {
+                    price_ticks: authority.limit_ticks,
+                },
+                tif: OrderTimeInForceV1::Fok,
+                demand: OrderDemandV1::Lots(lots),
+                reduce_only,
+                post_only: false,
+            }),
+        },
+        quote.clone(),
+    )
 }
 
 // A joint phase may improve the current exposure and still invalidate an

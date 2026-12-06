@@ -3,16 +3,35 @@
 from dataclasses import dataclass, replace
 from fractions import Fraction
 from math import isfinite
+from struct import pack, unpack
 from typing import Literal
 
 from ..contracts._shared import content_digest, require_digest
 from ..contracts.numeric import validate_rate
+from .carry import CarryEvent
 from .financial_audit import FinancialAuditedReplayRequestV2
 from .financial_replay import FinancialOperation, FinancialPrice
 from .financial_transport import FinancialExecutionRequestV1
 from .order_execution import _decimal, _integer, _I64_MAX, _I64_MIN, _U16_MAX, _U32_MAX
 
 _MAX_EXACT_POSITION_LOTS = (1 << 53) - 1
+
+
+def binance_takeover_scope(
+    *, event_id: int, source_id: int, at_ns: int, account: int, fund: int, settlement: int,
+    maximum_coverage_count: int, source_sha256: str,
+) -> CarryEvent:
+    """Declare a passive fund wallet before any linked IOC has executed."""
+    _integer(at_ns, "at_ns", _I64_MIN, _I64_MAX)
+    _integer(account, "account", high=_U32_MAX)
+    _integer(fund, "fund", high=_U32_MAX)
+    _integer(settlement, "settlement", high=_U16_MAX)
+    _integer(maximum_coverage_count, "maximum_coverage_count", high=_I64_MAX)
+    if account == fund:
+        raise ValueError("Binance Insurance Fund must be a separate settlement wallet")
+    return CarryEvent(event_id, "order_binance_takeover_scope_v1",
+        (account, fund, settlement, maximum_coverage_count), at_ns, at_ns, source_id, 0,
+        law=require_digest(source_sha256), received_at=at_ns)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -182,6 +201,38 @@ def allocate_binance_post_ioc(
     return BinancePostIocCloseoutV1(position=position, fund=fund,
         candidates=tuple(sorted(candidates, key=lambda row: row.account)), allocations=tuple(allocations),
         unallocated_lots=missing, unused_coverage_count=fund.available_count - used)
+
+
+def binance_takeover_mandate(
+    *, event_id: int, source_id: int, sequence: int,
+    maintenance_event_id: int, plan: BinancePostIocCloseoutV1,
+) -> CarryEvent:
+    """Bind qualified inputs to one terminal native maintenance IOC.
+
+    The session recomputes allocation against remaining fund custody and the
+    live ADL accounts. The authored plan's allocation is reference evidence.
+    """
+    if type(plan) is not BinancePostIocCloseoutV1 or plan != allocate_binance_post_ioc(
+        position=plan.position, fund=plan.fund, candidates=plan.candidates
+    ):
+        raise ValueError("takeover mandate requires its qualified post-IOC input plan")
+    position, fund = plan.position, plan.fund
+    if (position.remaining_lots == 0 or position.ioc_received_at_ns >= position.cutoff_ns
+            or fund.coverage_per_lot_count <= 0 or len(plan.candidates) > 6):
+        raise ValueError("takeover requires terminal residue, positive cost and at most six ADL accounts")
+    mark = position.mark
+    mark_bits, = unpack(">q", pack(">d", mark.value))
+    candidates = tuple(value for row in plan.candidates for value in (
+        row.account, row.signed_lots, row.maximum_reducible_lots, row.unrealized_pnl_count,
+        row.account_equity_count,
+    ))
+    payload = (position.account, position.instrument, fund.account, position.settlement,
+        position.remaining_lots, position.ioc_terminal_at_ns, position.ioc_received_at_ns,
+        mark_bits, mark.economic_at, mark.available_at, mark.revision, mark.maximum_age_ns,
+        fund.maximum_lots, fund.available_count, fund.coverage_per_lot_count, *candidates)
+    return CarryEvent(event_id, "order_binance_takeover_v1", payload, position.cutoff_ns,
+        position.cutoff_ns, source_id, sequence, reference=position.bankruptcy_price,
+        law=plan.fingerprint, received_at=position.cutoff_ns, causes=(maintenance_event_id,))
 
 
 def bind_binance_closeout_receipts(

@@ -13,6 +13,7 @@ CAPABILITY = KIND
 VENUE_LIQUIDATION_SEQUENCE_CAPABILITY = "order_venue_liquidation_quote_sequence_v1"
 VENUE_LIQUIDATION_CANCEL_CAPABILITY = "order_venue_liquidation_cancel_working_v1"
 OKX_LIQUIDATION_PHASE_CAPABILITY = "order_okx_liquidation_phase_v1"
+OKX_LIQUIDATION_SEARCH_CAPABILITY = "order_okx_liquidation_search_v1"
 LATENCY_CAPABILITY = "order_maintenance_latency_v1"
 BAR1M_REPEATED_CAPABILITY = "bar1m_repeated_maintenance_v1"
 BAR1M_DELAYED_CAPABILITY = "bar1m_delayed_maintenance_v1"
@@ -173,9 +174,10 @@ def required_capabilities(request):
     from .liquidity_execution import MODELED_BAR_PATH_MAINTENANCE_FIDELITIES, ModeledBarPathCrossMarketProfileV1
 
     carry = request.carry_bundle
-    has_okx_phases = type(carry) is CarryBundle and any(
-        getattr(row, "kind", None) == OKX_LIQUIDATION_PHASE_CAPABILITY for row in carry.events)
-    okx_caps = (OKX_LIQUIDATION_PHASE_CAPABILITY,) if has_okx_phases else ()
+    carry_kinds = tuple(getattr(row, "kind", None) for row in carry.events) if type(carry) is CarryBundle else ()
+    okx_caps = tuple(capability for capability in (OKX_LIQUIDATION_PHASE_CAPABILITY,
+                                                   OKX_LIQUIDATION_SEARCH_CAPABILITY)
+                     if capability in carry_kinds)
     events = (tuple(row for row in carry.events if getattr(row, "kind", None) in (KIND, BAR1M_DETECTION_KIND))
               if type(carry) is CarryBundle and type(carry.events) is tuple else ())
     orders = request.order_bundle

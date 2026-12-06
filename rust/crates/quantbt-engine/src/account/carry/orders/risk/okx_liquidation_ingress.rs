@@ -18,9 +18,16 @@ pub(super) fn validate_okx_liquidation_ingress(
 ) -> FinancialResult<()> {
     let mut mandates = BTreeMap::new();
     for event in &bundle.events {
-        if let CarryActionV1::Order(OrderActionV1::OkxLiquidationCheckV1(mandate)) = &event.action
-            && let Some((old, _)) = mandates.insert(event.event_id, (event, mandate))
-            && old != event
+        let (mandate, size_step) = match &event.action {
+            CarryActionV1::Order(OrderActionV1::OkxLiquidationCheckV1(mandate)) => (mandate, None),
+            CarryActionV1::Order(OrderActionV1::OkxLiquidationSearchV1(search)) => {
+                (&search.mandate, Some(search.size_step))
+            }
+            _ => continue,
+        };
+        if mandates
+            .insert(event.event_id, (event, mandate, size_step))
+            .is_some_and(|(old, _, _)| old != event)
         {
             return invalid("conflicting OKX liquidation event identity");
         }
@@ -136,10 +143,18 @@ pub(super) fn validate_okx_liquidation_ingress(
         }
     }
     let mut mandates: Vec<_> = mandates.into_values().collect();
-    mandates.sort_unstable_by_key(|(event, _)| event.available_at);
+    mandates.sort_unstable_by_key(|(event, _, _)| event.available_at);
     let mut previous = None;
-    for (event, mandate) in mandates {
+    for (event, mandate, size_step) in mandates {
         let basis = mandate.phase == OkxLiquidationPhaseV1::Basis;
+        let required = if basis { 2 } else { 1 };
+        let valid_shape = match size_step {
+            Some(step) => {
+                step > 0
+                    && (required..=MAX_OKX_LIQUIDATION_CANDIDATES_V1).contains(&mandate.legs.len())
+            }
+            None => mandate.legs.len() == required,
+        };
         if event.economic_at != event.available_at
             || event.available_at != event.received_at
             || event.available_at < started_at
@@ -147,7 +162,7 @@ pub(super) fn validate_okx_liquidation_ingress(
             || previous.is_some_and(|(at, phase)| at >= event.available_at || phase > mandate.phase)
             || event.revision != 0
             || !event.fees.is_empty()
-            || mandate.legs.len() != if basis { 2 } else { 1 }
+            || !valid_shape
         {
             return invalid("OKX liquidation stage order, decision clock or mandate shape");
         }
@@ -221,16 +236,24 @@ pub(super) fn validate_okx_liquidation_ingress(
             {
                 return invalid("OKX liquidation leg identity, quote or decision clock");
             }
-            if (basis && leg.expiry_at <= event.available_at)
-                || pair.is_some_and(|(old_instrument, old_expiry, old_side)| {
-                    old_instrument == instrument
-                        || old_expiry == leg.expiry_at
-                        || old_side == quote.side
-                })
-            {
-                return invalid("OKX basis requires an opposite pair of distinct future expiries");
+            if size_step.is_some() {
+                if (basis || leg.expiry_at != 0) && leg.expiry_at <= event.available_at {
+                    return invalid("OKX liquidation search requires a live authorized contract");
+                }
+            } else {
+                if (basis && leg.expiry_at <= event.available_at)
+                    || pair.is_some_and(|(old_instrument, old_expiry, old_side)| {
+                        old_instrument == instrument
+                            || old_expiry == leg.expiry_at
+                            || old_side == quote.side
+                    })
+                {
+                    return invalid(
+                        "OKX basis requires an opposite pair of distinct future expiries",
+                    );
+                }
+                pair = Some((instrument, leg.expiry_at, quote.side));
             }
-            pair = Some((instrument, leg.expiry_at, quote.side));
         }
     }
     Ok(())

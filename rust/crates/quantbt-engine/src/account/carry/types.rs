@@ -197,6 +197,12 @@ pub enum CarryActionV1 {
         bridge: ResourceAmountV1,
         debt: ResourceAmountV1,
     },
+    OkxForcedRepayUplV1 {
+        account: AccountId,
+        collateral: Option<ResourceAmountV1>,
+        bridge: ResourceAmountV1,
+        debt: ResourceAmountV1,
+    },
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -160,7 +160,11 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
             "okx_derivatives_declared_stress_v1",
             false,
         )),
-        Some(RiskMethodV1::OkxAccount(p) | RiskMethodV1::OkxAccountDerivativeMr8(p)) => Some((
+        Some(
+            RiskMethodV1::OkxAccount(p)
+            | RiskMethodV1::OkxAccountDerivativeMr8(p)
+            | RiskMethodV1::OkxAccountAutoBorrow(p),
+        ) => Some((
             &p.source_sha256,
             &p.policy_sha256,
             "okx_account_stress_timeline_v1",

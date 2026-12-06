@@ -40,6 +40,7 @@ mod modeled_path_suffix;
 pub use modeled_path_execution::ModeledBarPathFillV1;
 pub(in crate::account::carry) use modeled_path_execution::validate_modeled_path_ingress;
 mod observed;
+mod okx_derivative_credit;
 mod packages;
 mod product_expiry;
 mod quantities;

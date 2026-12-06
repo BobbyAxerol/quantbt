@@ -40,6 +40,19 @@ pub(crate) fn lower_request(
         .into_iter()
         .flatten()
         .any(|r| r.profiles.iter().any(|p| p.method.is_binance_account()));
+    let binance_takeover = carry.iter().flat_map(|bundle| &bundle.events).any(|event| {
+        matches!(
+            event.action,
+            CarryActionV1::Order(OrderActionV1::BinanceTakeoverScopeV1(_))
+        )
+    });
+    if (binance_takeover && !binance_account)
+        || (binance_account && !binance_takeover && native.plan.accounts.len() != 1)
+    {
+        return Err(PyValueError::new_err(
+            "Binance passive closeout accounts require their own auditable takeover scope",
+        ));
+    }
     let okx_account = [&initial, &risk]
         .into_iter()
         .flatten()
@@ -81,14 +94,22 @@ pub(crate) fn lower_request(
                     CarryActionV1::BorrowTerms { terms, .. } => {
                         !loan_authority || (terms.law.order_quota().is_some() && !okx_account)
                     }
-                    CarryActionV1::OkxForcedRepayV1 { .. } => !okx_account,
+                    CarryActionV1::OkxForcedRepayV1 { .. }
+                    | CarryActionV1::OkxForcedRepayUplV1 { .. } => !okx_account,
                     CarryActionV1::Borrow { .. }
                     | CarryActionV1::Repay { .. }
                     | CarryActionV1::Accrue { .. } => !loan_authority,
                     CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_)) => {
                         !binance_account && !okx_options
                     }
-                    CarryActionV1::Order(OrderActionV1::OkxLiquidationCheckV1(_)) => !okx_options,
+                    CarryActionV1::Order(
+                        OrderActionV1::BinanceTakeoverScopeV1(_)
+                        | OrderActionV1::BinanceTakeoverV1(_),
+                    ) => !binance_takeover,
+                    CarryActionV1::Order(
+                        OrderActionV1::OkxLiquidationCheckV1(_)
+                        | OrderActionV1::OkxLiquidationSearchV1(_),
+                    ) => !okx_options,
                     _ => true,
                 })
         {

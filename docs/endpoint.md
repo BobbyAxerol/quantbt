@@ -2889,6 +2889,35 @@ evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLI
 
 [HP12 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp12--mr8-forced-repayment-và-các-bước-venue).
 
+#### Credit at execution and closeout selection
+
+- Enable `derivative_auto_borrow` with `derivative_mr8` for qualified
+  ordinary fixed-lot linear limit IOCs. Current settlement borrow terms
+  authorize credit. The native fill creates only the principal needed
+  by actual postings for loss and fees, up to the available quota.
+  The order keeps its owned reserve and passes margin preflight.
+- Set `include_unrealized_loss=True` in `okx_forced_repayment` with
+  auto-borrow off. The conversion uses the native marked linear exposure
+  and the interest-free quota. A conversion covering UPL adds real
+  settlement cash and preserves the mark on the position. Existing
+  interest and principal may be repaid from the converted proceeds.
+- Use `OkxLiquidationSearchV1` with `bind_okx_liquidation_phases` to
+  supply a finite roster of time-qualified quotes and size bounds.
+  Native chooses the executable DDH or basis hedge by maintenance
+  headroom and phase stress. A basis proposal must cover both matched
+  underlying quantities and commit atomically.
+- Use `binance_takeover_scope` and `binance_takeover_mandate` with
+  maintenance IOC authority and an audited order session. Carry inputs
+  supply the post-IOC identity, named settlement fund, bankruptcy price
+  and candidate counterparties. Native applies shared fund coverage
+  before eligible ADL and validates the ranking inputs against the ledger.
+- `quantbt.options.venue_iv_parity` compares disjoint holdouts with
+  separately identified public mark price and Greeks. The strict default
+  requires equal observation clocks. An explicit tolerance admits
+  a sensitivity run and preserves discrepancies in the result.
+
+[HP13 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp13--credit-tại-fill-upl-và-chọn-closeout).
+
 ## Multi-Symbol Portfolio
 
 Use this for a position matrix across many symbols.

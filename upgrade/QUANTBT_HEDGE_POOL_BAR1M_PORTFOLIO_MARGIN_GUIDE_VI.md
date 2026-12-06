@@ -265,3 +265,53 @@ debt ghi từng đường chưa chạy, ảnh hưởng, owner, phép thử và
   quan sát có thẩm quyền ở đúng cutoff.
 
 [OKX Portfolio Margin](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Binance Insurance Fund](https://www.binance.com/en/support/faq/detail/360033525371) · [OKX option-summary](https://www.okx.com/docs-v5/en/#rest-api-public-data-get-option-market-data).
+
+### HP13 · Credit tại fill, UPL và chọn closeout
+
+Goal tiếp tục năm phần còn mở từ HP12 `32722a0`. Dùng
+toàn bộ clock, audit và ledger hiện hành. BAR1M giữ opt-in.
+
+| Cổng · owner | Phạm vi và exit |
+| --- | --- |
+| HP13a · Q121/OMA | Native tuyến IOC linear fixed-lot có authority vay theo settlement tại cutoff. Đo thiếu cash theo chính journal của fee và realized cash. Kiểm không có draw trước fill, đủ/thiếu/stale quota, khoản vay và fill nguyên tử, restore. |
+| HP13b · Q121/OMA | Forced repayment tài khoản không auto-borrow xét equity cùng đồng khi có UPL linear chưa kết chuyển. Conversion tăng số dư thật, giảm nợ đã ghi nếu có. Kiểm mark cutoff, quota và nguồn collateral, giữ UPL trên vị thế và kiểm restore. |
+| HP13c · OMA/Q121 | Native tìm công cụ và size hedge từ tập quote được phép. Chọn theo giảm stress và headroom, qua toàn bộ kiểm tra giao dịch của HP12. Kiểm thứ tự, depth và công cụ/size đã chọn. |
+| HP13d · OMA/Q121 | Takeover Binance trong session dùng trạng thái IOC native, quỹ dùng chung theo settlement và đối tác ADL được cấp tại cutoff. Kiểm hết quỹ qua nhiều mandate, ưu tiên ADL, audit và restore. |
+| HP13e · OMA | Đối chiếu IV với tín hiệu giá và Greeks công khai cùng clock theo đơn vị đã khai báo, giữ kết quả từng mẫu. Kiểm giới hạn coverage và ghi phần parity cần nguồn nội bộ. |
+
+Các giao dịch mô hình chỉ dùng source authority được ghim. Thứ tự
+nội bộ của sàn, quỹ và queue thật cần hồ sơ của chính venue.
+[OKX vay và forced repayment](https://www.okx.com/en-us/help/borrowing-and-repaying-in-multi-currency-and-portfolio-margin-account-modes) · [OKX portfolio margin](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Binance Insurance Fund](https://www.binance.com/en/support/faq/detail/360033525371) · [Binance ADL](https://www.binance.com/en/support/faq/detail/360033525471) · [OKX option market data](https://www.okx.com/docs-v5/en/#rest-api-public-data-get-option-market-data).
+
+#### HP13 · Profile được chạy và nợ còn mở
+
+- **Q121/OMA · Credit.** IOC linear fixed-lot dùng settlement fee,
+  credit terms còn hạn và free count bằng 0 cho nợ từ debit thực.
+  Admission xét completion đủ lệnh và giữ reserve từ cash sở hữu.
+  Actual chỉ draw cho số lot khớp. GTC, depth book, funding
+  phái sinh đến hạn và khoản vay khác đồng phí cần tính riêng
+  working remainder và nguồn thu tại từng clock.
+- **Q121/OMA · FRP từ UPL.** Opt-in khi auto-borrow tắt. Ngưỡng
+  đọc UPL linear ròng, cash và nợ cùng settlement. Conversion
+  mua đồng thiếu bằng quote có thẩm quyền. UPL tiếp tục thuộc
+  vị thế. Tự chọn collateral, tài khoản phụ và hạn mức venue
+  cần thêm dữ liệu về thanh khoản và custody.
+- **OMA/Q121 · Hedge.** Mỗi bước xét tối đa 8 quote và 128 phương
+  án. Engine ưu tiên headroom cao, stress thấp và ít lot hơn
+  theo thứ tự xác định. Phí và funding packet vẫn do native duyệt.
+  Kết quả cần quote, instrument, kỳ hạn và size bound đã khai báo.
+  Venue tự chọn thời điểm và công cụ cần trace đối chứng.
+- **OMA/Q121 · Binance.** Một trader active và một settlement fund,
+  các đối tác ADL passive. Tiếp quản sau terminal IOC receipt
+  cùng mark và trạng thái còn breach. Fund giữ coverage bằng
+  locked custody, dùng tiếp số còn lại qua checkpoint. Scope
+  cần bankruptcy price, fund budget và snapshot đối tác được
+  cấp. Actual queue, Delta Neutral priority, tính sức chịu lỗ
+  động của quỹ và nhiều trader active vẫn cần riêng.
+- **OMA · IV.** Measure công khai dùng đúng contract/forward và
+  ghim capture clock. Strict parity cần giá, volatility và Greeks
+  cùng generation. Thử độ nhạy với clock tolerance và unit discount
+  giữ sai số, coverage và kết quả gate theo từng holdout. Parity
+  surface nội bộ cần oracle đồng thời từ venue.
+
+[OKX Borrowing and repayment](https://www.okx.com/en-us/help/borrowing-and-repaying-in-multi-currency-and-portfolio-margin-account-modes) · [Binance ADL](https://www.binance.com/en/support/faq/detail/360033525471) · [OKX mark price API](https://www.okx.com/docs-v5/en/#rest-api-public-data-get-mark-price).

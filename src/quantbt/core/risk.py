@@ -241,6 +241,7 @@ class OkxAccountRiskProfileV1(RiskProfile):
     spot_offsets: tuple[OkxSpotOffsetV1, ...] = ()
     loans: tuple[OkxLoanScheduleV1, ...] = ()
     derivative_mr8: bool = False
+    derivative_auto_borrow: bool = False
     method: str = field(default="okx_account_margin", init=False)
 
 
@@ -330,6 +331,7 @@ class RiskRequest:
 PORTFOLIO_MARGIN_CAPABILITY = "financial_joint_portfolio_margin_v1"
 VENUE_LINEAR_CAPABILITY = "financial_venue_linear_admission_v1"
 BINANCE_ACCOUNT_MARGIN_CAPABILITY = "financial_binance_account_margin_v1"
+BINANCE_TAKEOVER_CAPABILITY = "order_binance_takeover_v1"
 BINANCE_COIN_MARGIN_CAPABILITY = "financial_binance_coin_m_account_margin_v1"
 BINANCE_COIN_IOC_CAPABILITY = "financial_binance_coin_m_fixed_tick_immediate_v1"
 BINANCE_COIN_BAND_CAPABILITY = "financial_binance_coin_m_banded_orders_v1"
@@ -340,6 +342,7 @@ OKX_ACCOUNT_MARGIN_CAPABILITY = "financial_okx_account_margin_v1"
 OKX_PENDING_SPOT_CAPABILITY = "financial_okx_pending_spot_offset_v1"
 OKX_POTENTIAL_BORROW_CAPABILITY = "financial_okx_potential_borrow_v1"
 OKX_DERIVATIVE_MR8_CAPABILITY = "financial_okx_derivative_mr8_v1"
+OKX_DERIVATIVE_BORROW_CAPABILITY = "financial_okx_derivative_auto_borrow_v1"
 
 
 def uses_okx_options_margin(request):
@@ -364,7 +367,7 @@ def required_okx_options_capabilities(financial):
     from ..contracts._shared import require_digest
     from .carry import order_quota_capabilities
     from .financial_audit import FinancialAuditedReplayRequestV2
-    from .okx_carry import OKX_FORCED_REPAY_CAPABILITY
+    from .okx_carry import OKX_FORCED_REPAY_CAPABILITY, OKX_FORCED_REPAY_UPL_CAPABILITY
     from .order_risk_observations import OrderRiskObservationPlanV2
 
     orders = financial.order_bundle
@@ -376,11 +379,12 @@ def required_okx_options_capabilities(financial):
     report = uses_okx_options_margin(terminal) or dynamic_report
     if not live and not report:
         return ()
-    from .order_maintenance import OKX_LIQUIDATION_PHASE_CAPABILITY
+    from .order_maintenance import OKX_LIQUIDATION_PHASE_CAPABILITY, OKX_LIQUIDATION_SEARCH_CAPABILITY
 
-    actions = ("mark", "fx", "order_maintenance_ioc_v1", OKX_LIQUIDATION_PHASE_CAPABILITY)
+    actions = ("mark", "fx", "order_maintenance_ioc_v1",
+               OKX_LIQUIDATION_PHASE_CAPABILITY, OKX_LIQUIDATION_SEARCH_CAPABILITY)
     if dynamic:
-        actions += ("borrow_terms", "borrow", "repay", "accrue", "okx_forced_repay_v1")
+        actions += ("borrow_terms", "borrow", "repay", "accrue", "okx_forced_repay_v1", "okx_forced_repay_upl_v1")
     carry = () if financial.carry_bundle is None else financial.carry_bundle.events
     if (not live or not report or type(financial) is not FinancialAuditedReplayRequestV2
             or financial.admission != "model_proposal" or len(financial.accounts) != 1
@@ -424,6 +428,16 @@ def required_okx_options_capabilities(financial):
             if not profile.derivative_mr8:
                 raise ValueError("OKX forced repayment requires derivative MR8 authority")
             derivative_caps += (OKX_FORCED_REPAY_CAPABILITY,)
+        if type(profile.derivative_auto_borrow) is not bool:
+            raise TypeError("OKX derivative auto-borrow requires an explicit boolean")
+        if profile.derivative_auto_borrow:
+            if not profile.derivative_mr8:
+                raise ValueError("OKX derivative auto-borrow requires derivative MR8")
+            derivative_caps += (OKX_DERIVATIVE_BORROW_CAPABILITY,)
+        if any(row.kind == "okx_forced_repay_upl_v1" for row in carry):
+            if not profile.derivative_mr8 or profile.derivative_auto_borrow:
+                raise ValueError("OKX UPL repayment requires derivative MR8 with auto-borrow off")
+            derivative_caps += (OKX_FORCED_REPAY_UPL_CAPABILITY,)
     return (capability, "financial_stream_committed_risk_report_v1", *spot_caps, *loan_caps, *derivative_caps)
 
 
@@ -445,10 +459,16 @@ def required_binance_account_capabilities(financial):
     initial = None if orders is None else orders.initial_risk
     terminal = financial.risk_request
     live, report = uses_binance_account_margin(initial), uses_binance_account_margin(terminal)
+    carry = () if financial.carry_bundle is None else financial.carry_bundle.events
+    scopes = {row for row in carry if row.kind == "order_binance_takeover_scope_v1"}
+    mandates = any(row.kind == BINANCE_TAKEOVER_CAPABILITY for row in carry)
+    takeover = bool(scopes)
+    if (takeover or mandates) and (len(scopes) != 1 or not live or not report):
+        raise ValueError("Binance takeover requires one audited Binance margin scope")
     if not live and not report:
         return ()
     if (not live or not report or type(financial) is not FinancialAuditedReplayRequestV2
-            or financial.admission != "model_proposal" or len(financial.accounts) != 1
+            or financial.admission != "model_proposal" or (not takeover and len(financial.accounts) != 1)
             or type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
             or not orders.instruments or orders.recorded_reports or orders.fee_profiles
             or any((orders.liquidity_bundle, orders.algorithm_bundle, orders.package_bundle,
@@ -467,6 +487,14 @@ def required_binance_account_capabilities(financial):
                    or r.commitments or r.planner is not None or r.factor_bands for r in (initial, terminal))):
         raise ValueError("Binance account margin requires the same policy at admission and valuation")
     profile = initial.profiles[0]
+    if takeover:
+        scope, = scopes
+        if (len(scope.payload) != 4 or scope.payload[0] != profile.account
+                or scope.payload[1] == profile.account or scope.payload[1] not in financial.accounts
+                or orders.decision_times
+                or any(row.kind not in ("order_binance_takeover_scope_v1", BINANCE_TAKEOVER_CAPABILITY,
+                                        "order_maintenance_ioc_v1", "mark", "fx") for row in carry)):
+            raise ValueError("Binance takeover requires a passive fund and one active net trader")
     require_digest(profile.source_sha256)
     require_digest(profile.policy_sha256)
     if (type(profile.futures) is not tuple or any(type(row) is not BinanceFuturesMarginV1 for row in profile.futures)
@@ -477,7 +505,7 @@ def required_binance_account_capabilities(financial):
     band_caps = ((BINANCE_COIN_BAND_CAPABILITY,) if any(binding.lower_price_ticks != binding.upper_price_ticks
                                                        for binding in coin_orders) else ())
     return (BINANCE_ACCOUNT_MARGIN_CAPABILITY, "financial_stream_committed_risk_report_v1",
-            *coin_caps, *immediate_caps, *band_caps)
+            *coin_caps, *immediate_caps, *band_caps, *((BINANCE_TAKEOVER_CAPABILITY,) if takeover else ()))
 
 
 def uses_venue_linear(request):

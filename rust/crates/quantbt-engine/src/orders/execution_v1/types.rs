@@ -1,10 +1,10 @@
 use crate::{
-    account::native_currency::PositionSideV1,
+    account::native_currency::{FinancialPriceV1, PositionSideV1},
     orders::budget_v1::{OrderFeeRuleV1, OrderQuoteBudgetModeV1},
 };
 use quantbt_domain::{
     ids::{AccountId, CurrencyId, InstrumentId},
-    quantity_contract::DecimalQuantumV1,
+    quantity_contract::{DecimalQuantumV1, ExactDecimalV1},
 };
 
 pub const ORDER_EXECUTION_SCHEMA_V1: u32 = 1;
@@ -139,6 +139,42 @@ pub struct OrderMaintenanceCheckV1 {
     pub limit_ticks: i64,
 }
 
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct BinanceTakeoverScopeV1 {
+    pub account: AccountId,
+    pub fund: AccountId,
+    pub settlement: CurrencyId,
+    pub capacity: i64,
+    pub authority_sha256: String,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct BinanceAdlCapacityV1 {
+    pub account: AccountId,
+    pub signed_lots: i64,
+    pub maximum_lots: i64,
+    pub pnl_count: i64,
+    pub equity_count: i64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct BinanceTakeoverMandateV1 {
+    pub account: AccountId,
+    pub instrument: InstrumentId,
+    pub fund: AccountId,
+    pub settlement: CurrencyId,
+    pub remaining_lots: i64,
+    pub ioc_terminal_at: i64,
+    pub ioc_received_at: i64,
+    pub mark: FinancialPriceV1,
+    pub bankruptcy_price: ExactDecimalV1,
+    pub maximum_fund_lots: i64,
+    pub available_fund_count: i64,
+    pub coverage_per_lot: i64,
+    pub candidates: Vec<BinanceAdlCapacityV1>,
+    pub authority_sha256: String,
+}
+
 /// Declared OKX portfolio liquidation phases in policy order.
 #[derive(
     Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, serde::Serialize, serde::Deserialize,
@@ -173,6 +209,17 @@ pub struct OkxLiquidationMandateV1 {
     pub unit_id: u64,
     pub legs: Vec<OkxLiquidationLegV1>,
 }
+
+/// One bounded search at the same native frontier as a fixed phase mandate.
+/// Here each leg's maximum authorizes a quote candidate rather than an exact fill.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct OkxLiquidationSearchV1 {
+    pub mandate: OkxLiquidationMandateV1,
+    pub size_step: i64,
+}
+
+pub const MAX_OKX_LIQUIDATION_CANDIDATES_V1: usize = 8;
+pub const MAX_OKX_LIQUIDATION_TRIALS_V1: usize = 128;
 
 pub const HEDGE_ORDER_SIDES_SETUP_EVENT_ID: u64 = (1 << 56) + (5 << 48);
 pub const HEDGE_ORDER_SIDES_SETUP_END: u64 = HEDGE_ORDER_SIDES_SETUP_EVENT_ID + 64;
@@ -430,6 +477,9 @@ pub enum OrderActionV1 {
     OkxLiquidationExecutionV1 {
         source_event: u64,
     },
+    BinanceTakeoverScopeV1(BinanceTakeoverScopeV1),
+    BinanceTakeoverV1(Box<BinanceTakeoverMandateV1>),
+    OkxLiquidationSearchV1(OkxLiquidationSearchV1),
 }
 
 #[derive(
@@ -661,6 +711,7 @@ impl OrderActionV1 {
             | Self::ConfigureBusinessResponses(_)
             | Self::ConfigureRiskObservations(_)
             | Self::ConfigureRiskObservationsV2(_)
+            | Self::BinanceTakeoverScopeV1(_)
             | Self::ConfigureFees { .. }
             | Self::Definition { .. }
             | Self::ConfigureLiquidity(_)
@@ -685,6 +736,7 @@ impl OrderActionV1 {
             Self::CloseAllWake { .. }
             | Self::MaintenanceCheck(_)
             | Self::OkxLiquidationCheckV1(_)
+            | Self::OkxLiquidationSearchV1(_)
             | Self::MaintenanceCheckBySide { .. }
             | Self::ModeledBarMaintenanceDetectionV1 { .. } => (Actor::Native, Phase::Decision),
             Self::AlgorithmWake { locus, .. } | Self::PackageWake { locus, .. } => (
@@ -734,6 +786,7 @@ impl OrderActionV1 {
             | Self::ObservedCorrectionGroup(_)
             | Self::ObservedCorrectionBatch(_)
             | Self::BusinessResponse { .. }
+            | Self::BinanceTakeoverV1(_)
             | Self::OkxLiquidationExecutionV1 { .. } => (Actor::Exchange, Phase::Execution),
             Self::Expire { .. } => (Actor::Exchange, Phase::ExpiryBoundary),
         }

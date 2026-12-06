@@ -39,6 +39,40 @@ impl CarrySessionV1 {
         Ok(interest)
     }
 
+    fn okx_linear_upl_offset(
+        &self,
+        at: i64,
+        account: AccountId,
+        currency: CurrencyId,
+    ) -> FinancialResult<Option<i64>> {
+        use crate::account::finite_sum::FiniteSum;
+        use quantbt_domain::quantity_contract::RoundingMode;
+
+        let mut frame = self.frame.clone();
+        frame.as_of = at;
+        let value = self.account.full_valuation(&frame)?;
+        let mut upl = FiniteSum::default();
+        for row in value
+            .positions
+            .iter()
+            .filter(|row| row.key.0 == account && row.settlement == currency)
+        {
+            let (_, instrument, _) = split_position_key_v1(row.key)?;
+            if self.account.plan.instruments[instrument.0 as usize].product
+                != FinancialProductV1::Linear
+            {
+                continue;
+            }
+            let Some(amount) = row.economic_value_native else {
+                return Ok(None);
+            };
+            upl.add(amount)?;
+        }
+        let mut spec = self.spec(currency)?.clone();
+        spec.rounding = RoundingMode::Ceiling;
+        book_float(&spec, -upl.value()?).map(Some)
+    }
+
     pub(crate) fn borrowing(
         &self,
         event: &CarryEventV1,
@@ -62,7 +96,8 @@ impl CarrySessionV1 {
                 account, currency, ..
             }
             | A::Recall { account, currency } => (*account, *currency),
-            A::OkxForcedRepayV1 { account, debt, .. } => (*account, debt.currency),
+            A::OkxForcedRepayV1 { account, debt, .. }
+            | A::OkxForcedRepayUplV1 { account, debt, .. } => (*account, debt.currency),
             _ => return Ok(false),
         };
         let balance = self.balance(account, currency)?;
@@ -212,7 +247,14 @@ impl CarrySessionV1 {
                 bridge,
                 debt,
                 ..
+            }
+            | A::OkxForcedRepayUplV1 {
+                collateral,
+                bridge,
+                debt,
+                ..
             } => {
+                let use_upl = matches!(event.action, A::OkxForcedRepayUplV1 { .. });
                 let configured = self
                     .order_execution
                     .as_ref()
@@ -221,6 +263,7 @@ impl CarrySessionV1 {
                         risk.profiles.iter().any(|profile| {
                             profile.account == account
                                 && profile.method.uses_okx_derivative_mr8()
+                                && (!use_upl || !profile.method.uses_okx_auto_borrow())
                                 && profile.method.okx_account_policy().is_some_and(|policy| {
                                     policy.loans.iter().any(|terms| terms.currency == currency)
                                 })
@@ -259,15 +302,33 @@ impl CarrySessionV1 {
                 let free = loan.terms.free_count;
                 let accrued = self.accrue_into(event, state, account, currency, operations)?;
                 let interest = add(balance.interest, accrued)?;
-                let excess = add(balance.principal, interest)?
-                    .saturating_sub(free)
-                    .max(0);
+                let booked_due = add(balance.principal, interest)?;
+                let liability = if use_upl {
+                    let Some(mark_offset) =
+                        self.okx_linear_upl_offset(event.available_at, account, currency)?
+                    else {
+                        trace.disposition = CarryDispositionV1::Rejected;
+                        return Ok(true);
+                    };
+                    let cash = add(balance.available, balance.reserved)?;
+                    add(add(booked_due, balance.payable)?, mark_offset)?
+                        .checked_sub(cash)
+                        .ok_or(FinancialErrorV1::Overflow)?
+                        .max(0)
+                } else {
+                    booked_due
+                };
+                let excess = liability.saturating_sub(free).max(0);
                 trace.requested_count = excess;
                 if excess == 0 {
                     trace.disposition = CarryDispositionV1::Observation;
                     return Ok(true);
                 }
-                let own = balance.available.max(0).min(excess);
+                let own = if use_upl {
+                    0
+                } else {
+                    balance.available.max(0).min(excess)
+                };
                 let uncovered = excess - own;
                 if uncovered > 0 {
                     let source = collateral.unwrap_or(*bridge);
@@ -299,7 +360,10 @@ impl CarrySessionV1 {
                         )?);
                     }
                 }
-                let paid = add(own, if uncovered == 0 { 0 } else { debt.count })?;
+                let covered = add(own, if uncovered == 0 { 0 } else { debt.count })?;
+                // A conversion against UPL tops up the native wallet. Only
+                // existing interest and principal can produce repayment rows.
+                let paid = covered.min(booked_due);
                 let paid_interest = interest.min(paid);
                 for (count, is_interest) in [(paid_interest, true), (paid - paid_interest, false)] {
                     if count > 0 {
@@ -315,8 +379,8 @@ impl CarrySessionV1 {
                         )?);
                     }
                 }
-                trace.amount_count = paid;
-                if paid < excess {
+                trace.amount_count = covered;
+                if covered < excess {
                     trace.disposition = CarryDispositionV1::Shortfall;
                 }
             }

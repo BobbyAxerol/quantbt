@@ -136,7 +136,10 @@ impl CarrySessionV1 {
                     let loan = state
                         .borrow
                         .get_mut(&(account, amount.currency))
-                        .filter(|loan| loan.terms.law.order_quota().is_some())
+                        .filter(|loan| {
+                            loan.terms.law.order_quota().is_some()
+                                || self.uses_okx_derivative_credit((account, amount.currency))
+                        })
                         .ok_or(FinancialErrorV1::BorrowCapacity)?;
                     loan.accrued_through = operation.economic_at;
                 }

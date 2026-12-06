@@ -231,8 +231,16 @@ fn profile(v: &Bound<'_, PyAny>, template: &FinancialValuationFrameV1) -> PyResu
         )?)),
         "okx_account_margin" => {
             let policy = std::sync::Arc::new(okx_account(v, template)?);
-            let derivative_mr8 = v.getattr("derivative_mr8")?.extract()?;
-            if derivative_mr8 {
+            let derivative_mr8 =
+                v.hasattr("derivative_mr8")? && v.getattr("derivative_mr8")?.extract::<bool>()?;
+            let auto_borrow = v.hasattr("derivative_auto_borrow")?
+                && v.getattr("derivative_auto_borrow")?.extract::<bool>()?;
+            if auto_borrow {
+                if !derivative_mr8 {
+                    return Err(error("OKX derivative auto-borrow requires derivative MR8"));
+                }
+                RiskMethodV1::OkxAccountAutoBorrow(policy)
+            } else if derivative_mr8 {
                 RiskMethodV1::OkxAccountDerivativeMr8(policy)
             } else {
                 RiskMethodV1::OkxAccount(policy)

@@ -4,11 +4,13 @@ from .carry import CarryEvent
 from .order_execution import _I64_MAX, _I64_MIN, _U16_MAX, _U32_MAX, _integer
 
 OKX_FORCED_REPAY_CAPABILITY = "financial_okx_forced_repay_v1"
+OKX_FORCED_REPAY_UPL_CAPABILITY = "financial_okx_forced_repay_upl_v1"
 
 
 def okx_forced_repayment(
     *, event_id: int, source_id: int, source_sequence: int, at: int, account: int,
     debt: tuple[int, int], bridge: tuple[int, int], collateral_sale: tuple[int, int] | None = None,
+    include_unrealized_loss: bool = False,
 ) -> CarryEvent:
     """Bind exact currency/count conversion authority to a repayment decision.
 
@@ -30,5 +32,8 @@ def okx_forced_repayment(
     if len({amount[0] for amount in assets}) != len(assets):
         raise ValueError("OKX forced repayment requires distinct currencies")
     collateral = (-1, 0) if collateral_sale is None else collateral_sale
-    return CarryEvent(event_id, "okx_forced_repay_v1", (account, *debt, *bridge, *collateral),
+    if type(include_unrealized_loss) is not bool:
+        raise TypeError("OKX unrealized-loss repayment requires an explicit boolean")
+    kind = "okx_forced_repay_upl_v1" if include_unrealized_loss else "okx_forced_repay_v1"
+    return CarryEvent(event_id, kind, (account, *debt, *bridge, *collateral),
                       at, at, source_id, source_sequence, received_at=at)

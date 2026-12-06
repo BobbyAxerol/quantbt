@@ -116,12 +116,18 @@ impl CarrySessionV1 {
             OrderActionV1::ConfigureRiskObservationsV2(opening) => {
                 self.configure_order_risk_observations_v2(opening, event.available_at)?;
             }
-            OrderActionV1::OkxLiquidationCheckV1(_) => self.schedule_okx_liquidation(event)?,
+            OrderActionV1::OkxLiquidationCheckV1(_) | OrderActionV1::OkxLiquidationSearchV1(_) => {
+                self.schedule_okx_liquidation(event)?
+            }
             OrderActionV1::OkxLiquidationExecutionV1 { source_event } => {
                 self.execute_okx_liquidation(event, *source_event)?
             }
             OrderActionV1::MaintenanceCheck(authority) => {
                 self.check_maintenance_ioc(event, authority)?;
+            }
+            OrderActionV1::BinanceTakeoverScopeV1(_) => {}
+            OrderActionV1::BinanceTakeoverV1(mandate) => {
+                self.execute_binance_takeover(event, mandate)?
             }
             OrderActionV1::VenueMaintenanceCancelWorking { source_event } => {
                 self.venue_maintenance_cancel_working(event, *source_event)?;

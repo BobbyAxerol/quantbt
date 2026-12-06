@@ -6,7 +6,9 @@ from typing import Literal
 from .carry import CarryBundle, CarryEvent
 from .financial_transport import FinancialExecutionRequestV1
 from .order_execution import OrderExecutionOpportunity, _integer, _I64_MAX, _I64_MIN, _U32_MAX
-from .order_maintenance import OKX_LIQUIDATION_PHASE_CAPABILITY, maintenance_check
+from .order_maintenance import (
+    OKX_LIQUIDATION_PHASE_CAPABILITY, OKX_LIQUIDATION_SEARCH_CAPABILITY, maintenance_check,
+)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -68,7 +70,7 @@ def bind_venue_liquidation_sequence(
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class OkxLiquidationLegV1:
-    """A fixed slice of a named quote for a linear contract under DDH or basis."""
+    """One authorized quote with exact lots for a phase or a lot cap for a search."""
 
     quote: OrderExecutionOpportunity
     order_id: int
@@ -95,6 +97,29 @@ class OkxLiquidationPhaseV1:
     legs: tuple[OkxLiquidationLegV1, ...]
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxLiquidationSearchV1:
+    """Search at most eight authorized quotes and 128 live quantity vectors.
+
+    DDH sizes are multiples of `size_step` on each native lot lattice.
+    Basis enumerates opposite expiry pairs with the same settlement and
+    equal underlying units per side. The engine derives each pair's minimum
+    lot ratio before applying `size_step`.
+
+    The native owner selects the funded risk-improving action with greatest
+    maintenance headroom, least remaining phase stress, then fewest lots.
+    Exact ties use stable symbol and quote IDs. A wider search fails closed.
+    """
+
+    phase: Literal["ddh1", "ddh2", "basis"]
+    unit_id: int
+    at_ns: int
+    check_event_id: int
+    candidates: tuple[OkxLiquidationLegV1, ...]
+    size_step: int = 1
+
+
+_MAX_OKX_LIQUIDATION_CANDIDATES = 8
 _OKX_PHASE_ORDER = {"ddh1": 1, "ddh2": 2, "basis": 3}
 
 
@@ -103,7 +128,7 @@ def bind_okx_liquidation_phases(
     *,
     source_id: int,
     account: int,
-    phases: tuple[OkxLiquidationPhaseV1, ...],
+    phases: tuple[OkxLiquidationPhaseV1 | OkxLiquidationSearchV1, ...],
 ) -> FinancialExecutionRequestV1:
     """Bind simultaneous phase legs to observed quotes on the native owner.
 
@@ -132,7 +157,7 @@ def bind_okx_liquidation_phases(
     previous_at = orders.started_at - 1
     previous_phase = 0
     for sequence, phase in enumerate(phases):
-        if type(phase) is not OkxLiquidationPhaseV1 or type(phase.phase) is not str:
+        if type(phase) not in (OkxLiquidationPhaseV1, OkxLiquidationSearchV1) or type(phase.phase) is not str:
             raise TypeError("OKX liquidation requires typed phases")
         number = _OKX_PHASE_ORDER.get(phase.phase)
         _integer(phase.at_ns, "at_ns", _I64_MIN, _I64_MAX)
@@ -143,7 +168,14 @@ def bind_okx_liquidation_phases(
             raise ValueError("OKX liquidation requires ordered phases at distinct clocks")
         previous_phase, previous_at = number, phase.at_ns
         basis = phase.phase == "basis"
-        if type(phase.legs) is not tuple or len(phase.legs) != (2 if basis else 1):
+        required = 2 if basis else 1
+        search = type(phase) is OkxLiquidationSearchV1
+        legs = phase.candidates if search else phase.legs
+        if search:
+            _integer(phase.size_step, "size_step", 1, _I64_MAX)
+            if type(legs) is not tuple or not required <= len(legs) <= _MAX_OKX_LIQUIDATION_CANDIDATES:
+                raise ValueError("OKX liquidation search candidate bound")
+        elif type(legs) is not tuple or len(legs) != required:
             raise ValueError("OKX liquidation requires one DDH leg or a simultaneous basis pair")
         unit = units.get(phase.unit_id)
         if unit is None:
@@ -152,10 +184,13 @@ def bind_okx_liquidation_phases(
         if phase.phase == "ddh2" and not any(component.instruments[i].product == "premium"
                                               for i in unit_instruments):
             raise ValueError("OKX DDH2 requires an options risk unit")
+        kind = OKX_LIQUIDATION_SEARCH_CAPABILITY if search else OKX_LIQUIDATION_PHASE_CAPABILITY
         payload = [number, phase.unit_id, account]
+        if search:
+            payload.append(phase.size_step)
         causes = []
         pair = []
-        for leg in phase.legs:
+        for leg in legs:
             if type(leg) is not OkxLiquidationLegV1 or type(leg.quote) is not OrderExecutionOpportunity:
                 raise TypeError("OKX liquidation requires exact typed quote legs")
             quote = leg.quote
@@ -169,17 +204,19 @@ def bind_okx_liquidation_phases(
                                 ("command_id", leg.command_id), ("lots", leg.lots)):
                 _integer(value, name, 1, _I64_MAX)
             _integer(leg.expiry_at_ns, "expiry_at_ns", _I64_MIN, _I64_MAX)
-            if basis and leg.expiry_at_ns <= phase.at_ns:
-                raise ValueError("OKX basis requires future expiries at the decision clock")
-            if pair and any(a == b for a, b in zip(pair[0], (instrument, leg.expiry_at_ns, quote.side), strict=True)):
-                raise ValueError("OKX basis requires an opposite pair of distinct future expiries")
-            pair.append((instrument, leg.expiry_at_ns, quote.side))
+            if (basis or (search and leg.expiry_at_ns != 0)) and leg.expiry_at_ns <= phase.at_ns:
+                raise ValueError("OKX liquidation requires a live contract at the decision clock")
+            if not search:
+                key = instrument, leg.expiry_at_ns, quote.side
+                if pair and any(a == b for a, b in zip(pair[0], key, strict=True)):
+                    raise ValueError("OKX basis requires an opposite pair of distinct future expiries")
+                pair.append(key)
             payload.extend((quote.symbol, leg.order_id, leg.task_id, leg.command_id, leg.lots,
                             quote.price_ticks, quote.event_id, leg.expiry_at_ns))
             causes.append(quote.event_id)
             quotes.append(quote)
         checks.append(CarryEvent(
-            phase.check_event_id, OKX_LIQUIDATION_PHASE_CAPABILITY, tuple(payload),
+            phase.check_event_id, kind, tuple(payload),
             phase.at_ns, phase.at_ns, source_id, sequence, received_at=phase.at_ns, causes=tuple(causes),
         ))
     carry = component.carry_bundle or CarryBundle(())

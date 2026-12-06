@@ -104,16 +104,17 @@ pub(super) fn validate_credit(
         .map(|c| &c.terms)
         .or_else(|| {
             let terms = live?.borrow_terms.as_ref()?;
-            (terms.law.order_quota().is_some()
-                && request.profiles.iter().any(|profile| {
-                    profile.account == *physical
-                        && profile.method.okx_account_policy().is_some_and(|policy| {
-                            policy
-                                .loans
-                                .iter()
-                                .any(|loan| loan.currency == amount.currency)
-                        })
-                }))
+            (request.profiles.iter().any(|profile| {
+                profile.account == *physical
+                    && (terms.law.order_quota().is_some()
+                        || (profile.method.uses_okx_auto_borrow() && terms.free_count == 0))
+                    && profile.method.okx_account_policy().is_some_and(|policy| {
+                        policy
+                            .loans
+                            .iter()
+                            .any(|loan| loan.currency == amount.currency)
+                    })
+            }))
             .then_some(terms)
         })
         .ok_or(FinancialErrorV1::BorrowCapacity)?;

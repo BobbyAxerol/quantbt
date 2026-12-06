@@ -5,7 +5,10 @@ use crate::financial_request::{
 use pyo3::{exceptions::PyValueError, prelude::*};
 use quantbt_engine::account::{
     carry::*,
-    native_currency::{FinancialFeeV1, ResourceAmountV1},
+    native_currency::{FinancialFeeV1, FinancialPriceV1, ResourceAmountV1},
+};
+use quantbt_engine::orders::execution_v1::{
+    BinanceAdlCapacityV1, BinanceTakeoverMandateV1, BinanceTakeoverScopeV1, OrderActionV1,
 };
 
 fn error(value: impl std::fmt::Display) -> PyErr {
@@ -63,12 +66,20 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
     }
     if !matches!(
         kind.as_str(),
-        "funding_entitlement" | "funding_entitlement_by_side_v1" | "fx" | "mark"
+        "funding_entitlement"
+            | "funding_entitlement_by_side_v1"
+            | "fx"
+            | "mark"
+            | "order_binance_takeover_v1"
     ) && reference.to_string() != "0"
     {
         return Err(error("unused carry reference"));
     }
-    if kind != "borrow_terms" && law != "per_period" {
+    if !matches!(
+        kind.as_str(),
+        "borrow_terms" | "order_binance_takeover_scope_v1" | "order_binance_takeover_v1"
+    ) && law != "per_period"
+    {
         return Err(error("unused carry rate law"));
     }
     use CarryActionV1 as A;
@@ -98,6 +109,73 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                 },
             }
         }
+        ("order_binance_takeover_scope_v1", [account, fund, settlement, capacity]) => A::Order(
+            OrderActionV1::BinanceTakeoverScopeV1(BinanceTakeoverScopeV1 {
+                account: physical(*account)?,
+                fund: physical(*fund)?,
+                settlement: currency(*settlement)?,
+                capacity: *capacity,
+                authority_sha256: law,
+            }),
+        ),
+        (
+            "order_binance_takeover_v1",
+            [
+                account,
+                symbol,
+                fund,
+                settlement,
+                remaining_lots,
+                ioc_terminal_at,
+                ioc_received_at,
+                mark_bits,
+                mark_economic_at,
+                mark_available_at,
+                mark_revision,
+                mark_age,
+                maximum_fund_lots,
+                available_fund_count,
+                coverage_per_lot,
+                candidates @ ..,
+            ],
+        ) if candidates.len().is_multiple_of(5) && candidates.len() <= 30 => {
+            let candidates = candidates
+                .chunks_exact(5)
+                .map(|row| {
+                    Ok(BinanceAdlCapacityV1 {
+                        account: physical(row[0])?,
+                        signed_lots: row[1],
+                        maximum_lots: row[2],
+                        pnl_count: row[3],
+                        equity_count: row[4],
+                    })
+                })
+                .collect::<PyResult<Vec<_>>>()?;
+            A::Order(OrderActionV1::BinanceTakeoverV1(Box::new(
+                BinanceTakeoverMandateV1 {
+                    account: physical(*account)?,
+                    instrument: instrument(*symbol)?,
+                    fund: physical(*fund)?,
+                    settlement: currency(*settlement)?,
+                    remaining_lots: *remaining_lots,
+                    ioc_terminal_at: *ioc_terminal_at,
+                    ioc_received_at: *ioc_received_at,
+                    mark: FinancialPriceV1 {
+                        value: f64::from_bits(unsigned(*mark_bits)?),
+                        economic_at: *mark_economic_at,
+                        available_at: *mark_available_at,
+                        revision: unsigned(*mark_revision)?,
+                        maximum_age_ns: *mark_age,
+                    },
+                    bankruptcy_price: reference,
+                    maximum_fund_lots: *maximum_fund_lots,
+                    available_fund_count: *available_fund_count,
+                    coverage_per_lot: *coverage_per_lot,
+                    candidates,
+                    authority_sha256: law,
+                },
+            )))
+        }
         ("borrow", [a, c, n]) => A::Borrow {
             account: physical(*a)?,
             currency: currency(*c)?,
@@ -116,7 +194,7 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
             partial: flag(*partial)?,
         },
         (
-            "okx_forced_repay_v1",
+            "okx_forced_repay_v1" | "okx_forced_repay_upl_v1",
             [
                 a,
                 debt,
@@ -134,17 +212,29 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                     count,
                 }),
             };
-            A::OkxForcedRepayV1 {
-                account: physical(*a)?,
-                collateral,
-                bridge: ResourceAmountV1 {
-                    currency: currency(*bridge)?,
-                    count: *bridge_count,
-                },
-                debt: ResourceAmountV1 {
-                    currency: currency(*debt)?,
-                    count: *output,
-                },
+            let account = physical(*a)?;
+            let bridge = ResourceAmountV1 {
+                currency: currency(*bridge)?,
+                count: *bridge_count,
+            };
+            let debt = ResourceAmountV1 {
+                currency: currency(*debt)?,
+                count: *output,
+            };
+            if kind == "okx_forced_repay_upl_v1" {
+                A::OkxForcedRepayUplV1 {
+                    account,
+                    collateral,
+                    bridge,
+                    debt,
+                }
+            } else {
+                A::OkxForcedRepayV1 {
+                    account,
+                    collateral,
+                    bridge,
+                    debt,
+                }
             }
         }
         ("recall", [a, c]) => A::Recall {
@@ -290,9 +380,11 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                 },
             ))
         }
-        ("order_okx_liquidation_phase_v1", [phase, unit, account, legs @ ..]) => {
+        ("order_okx_liquidation_phase_v1", [phase, unit, account, legs @ ..])
+        | ("order_okx_liquidation_search_v1", [phase, unit, account, legs @ ..]) => {
             use quantbt_engine::orders::execution_v1::{
-                OkxLiquidationLegV1, OkxLiquidationMandateV1, OkxLiquidationPhaseV1, OrderActionV1,
+                MAX_OKX_LIQUIDATION_CANDIDATES_V1, OkxLiquidationLegV1, OkxLiquidationMandateV1,
+                OkxLiquidationPhaseV1, OkxLiquidationSearchV1, OrderActionV1,
                 OrderMaintenanceCheckV1,
             };
             let (phase, length) = match phase {
@@ -301,11 +393,26 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                 3 => (OkxLiquidationPhaseV1::Basis, 16),
                 _ => return Err(error("unsupported OKX liquidation phase")),
             };
-            if legs.len() != length {
-                return Err(error(
-                    "OKX liquidation requires one DDH leg or two basis legs",
-                ));
-            }
+            let (step, legs) = if kind == "order_okx_liquidation_search_v1" {
+                let [step, legs @ ..] = legs else {
+                    return Err(error("missing OKX liquidation search step"));
+                };
+                if *step <= 0
+                    || legs.len() < length
+                    || legs.len() % 8 != 0
+                    || legs.len() / 8 > MAX_OKX_LIQUIDATION_CANDIDATES_V1
+                {
+                    return Err(error("OKX liquidation search candidate or step bound"));
+                }
+                (Some(*step), legs)
+            } else {
+                if legs.len() != length {
+                    return Err(error(
+                        "OKX liquidation requires one DDH leg or two basis legs",
+                    ));
+                }
+                (None, legs)
+            };
             let account = physical(*account)?;
             let legs = legs
                 .chunks_exact(8)
@@ -329,13 +436,18 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                     })
                 })
                 .collect::<PyResult<_>>()?;
-            A::Order(OrderActionV1::OkxLiquidationCheckV1(
-                OkxLiquidationMandateV1 {
-                    phase,
-                    unit_id: unsigned(*unit)?,
-                    legs,
-                },
-            ))
+            let mandate = OkxLiquidationMandateV1 {
+                phase,
+                unit_id: unsigned(*unit)?,
+                legs,
+            };
+            A::Order(match step {
+                Some(size_step) => OrderActionV1::OkxLiquidationSearchV1(OkxLiquidationSearchV1 {
+                    mandate,
+                    size_step,
+                }),
+                None => OrderActionV1::OkxLiquidationCheckV1(mandate),
+            })
         }
         ("order_maintenance_ioc_by_side_v1", values @ [_, _, _, _, _, _, _, _])
         | ("order_maintenance_ioc_v1", values @ [_, _, _, _, _, _, _])

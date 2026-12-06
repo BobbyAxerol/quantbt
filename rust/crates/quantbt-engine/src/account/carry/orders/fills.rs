@@ -142,9 +142,16 @@ impl CarrySessionV1 {
         } else {
             (0, 0)
         };
-        let financial_operation_id = fill.operation_id;
         let actual_fees = fill.fees.clone();
         operations.push(fill);
+        let credit = match self.attach_okx_derivative_credit(&old, event, &mut operations) {
+            Ok(value) => value,
+            Err(error) => match business_error(&error) {
+                Some(reason) => return self.terminate_order(event, old.place.order_id, reason),
+                None => return Err(error),
+            },
+        };
+        let financial_operation_id = operations.last().expect("qualified fill").operation_id;
         let reduce_finished = spot_reduction_finished
             || (next.place.reduce_only && self.reducible_order_lots(&old)? == lots);
         let terminate = (immediate || reduce_finished) && next.lifecycle.lifecycle().is_working();
@@ -231,11 +238,12 @@ impl CarrySessionV1 {
                 },
             };
         }
-        let packet = if let Some(base) = quota {
-            self.prepare_quota_order_financial(&operations, (old.place.account, base))
-        } else {
-            self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)
-        };
+        let packet =
+            if let Some(key) = credit.or_else(|| quota.map(|base| (old.place.account, base))) {
+                self.prepare_quota_order_financial(&operations, key)
+            } else {
+                self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)
+            };
         let prepared = match packet {
             Ok(value) => value,
             Err(error) => match business_error(&error) {
