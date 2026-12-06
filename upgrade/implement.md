@@ -85408,3 +85408,61 @@ hash. Hosted CI trên tuple cuối, parity venue và release vẫn theo cổng r
 | `ioc-old-native.json` | `6db8fe685b759ed2dbf3f0d262bbd0a989b4ff8599136c825cc8e80bbd7e63f1` |
 | `original-okx-probe-final.json` | `1f74e4937e349b23f4bd43dbe9247997ff0306b67a0bee237c9fd200b3084509` |
 | `cleanup.json` | `78fe74ed5c6ccac4ff22f878163a73d9131283b8f43b0a3c6b6a3ac0b34ced69` |
+
+#### HP14 · Rà lại execution, ledger và readback sau 650c01b
+
+**Lượt rà hoàn tất, sáu lỗi tái hiện.** Mục tiêu là tìm sai lệch có thể đổi
+fill, cash, margin hoặc clock của kết quả trên các đường công khai đã khai.
+Ghim HEAD `650c01b`, tree `33419bd`, runtime `de88149`, tree `eff6f03`
+và ELF `3b914d4e2d6127b4b28f8624b7d7b625cd616c5d85c97996ed70968b7b93715f`.
+Đối chiếu Q121 `95d4679`, OMA `26aaa56` và RI `3000958` theo quyền sở hữu
+clock và ledger, agenda và profile, readback và cutoff. Dùng lại core wheel
+và native wheel đã khóa, CPython 3.12 offline và fixture tổng hợp.
+[Guide HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--lãi-trước-draw-phiên-bản-queue-và-bằng-chứng-ioc) ·
+[Hợp đồng BAR1M](../docs/ohlcv_execution.md#when-to-use-bar1m) ·
+[Guide đối soát R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md).
+
+| Ưu tiên và owner | Bằng chứng trên ứng viên | Exit của gói sửa |
+| --- | --- | --- |
+| **P1 · BAR1M giữ lệnh qua phút · Q121/OMA** | Khi agenda có bracket, lệnh reduce-only GTC `2 @75` đã nhận từ phút trước vẫn Working sau nến có Low 60. Đối chứng vào trước touch trong phút kế tiếp khớp 2, phí 2, realized 70, short `−4` và cash 1.064. Ca đứng chờ giữ short `−6`, cash 996. Cancel ngay tick 75 cũng hủy hai lot như cancel trước 1 ns. Cả hai chế độ feedback lặp lại sau cold restore. [Agenda](../rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_suffix.rs#L526) · [Bracket owner](../rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_protection.rs#L172) · [Quy tắc touch](../docs/ohlcv_execution.md#L410) | Đưa GTC thường vào đúng agenda qua seal và giữ quyền riêng của child bracket. Kiểm standing, arrival, cancel trước/tại/sau touch, amend, phí, cash và hai chế độ feedback qua restore. |
+| **P1 · Funding nhận trễ · Q121/OMA, RI đọc posting** | Vị thế 3 cộng fill 2 tại t5. Fixing cũng tại t5 dẫn causal fill đó. Chỉ chuyển khả dụng và nhận fixing từ t5 sang t7 làm entitlement `5 → 3`, bill `−5 → −3`, cash `995 → 997`. Cả hai kết thúc long 9 với fill khác ở t6. [Chọn vị thế](../rust/crates/quantbt-engine/src/account/carry/income.rs#L260) · [Lịch sử](../rust/crates/quantbt-engine/src/account/native_currency/history.rs#L279) · [Hợp đồng](../docs/upgrades/q121-05/carry_contracts.md#L49) | Tái dựng thứ tự causal trong cùng timestamp và giữ quy tắc trước fill khi thiếu quan hệ causal. Từ chối rõ khi thiếu bằng chứng thứ tự. Kiểm đúng một bill, correction, FX, không nhận fill tương lai và đối chiếu cold restore. |
+| **P1 · Dự phóng lãi khi draw OKX · Q121/OMA** | Completion của lệnh chờ tại t14 bỏ lãi 9, báo collateral 339, IM 45,15 và MM 29,1. Accrual cùng cursor và fill thực đều cho `330 / 47,40 / 30,0`. Ca sát ngưỡng báo đủ IM nhưng đối chứng thiếu 6,4. Khi chạm giá, native hủy phần dư thay vì book fill. Sáu ca chạy thẳng và cold restore trùng. [Completion](../rust/crates/quantbt-engine/src/account/carry/orders/risk.rs#L441) · [Draw thực](../rust/crates/quantbt-engine/src/account/carry/orders/okx_derivative_credit.rs#L374) | Dùng chung phép tính accrual cho completion và journal. Kiểm một wallet có nhiều lệnh, mỗi kịch bản chỉ tính lãi cũ một lần, fill đủ vốn và fill thiếu vốn, cùng IM/MM và restore. |
+| **P1 · Clock return APF · Q121/RI/APF** | NAV mở 100 đến t20, NAV đóng 110 đến t10. Reader tại t10 chưa xuất return. Reader tại t20 trả `+10%` và PnL `+10`, nhưng ghi `available_at_ns=10`. [Return panel](../src/quantbt/diagnostics/apf/normalization.py#L285) · [Hợp đồng cutoff](../docs/upgrades/q121-13/apf_contracts.md#L122) | Ghi clock khả dụng theo NAV mở và đóng, FX, flow và prefix unit NAV thực sự dùng. Kiểm as-of t10/t20, clock bằng nhau, đổi segment và đọc lại archive trước khi đổi claim RI. |
+| **P2 · Định giá Black-76 · OMA** | Call với forward 25.000, strike 27.054,75964, còn một ngày và IV 20% sinh premium `−1,8935e−13` USD ở một scenario. Native trả `mark domain`. Chỉ thay scenario đó bằng oracle `+7,8814e−13` thì phiên hoàn tất, MM 10. [Pricing](../src/quantbt/options/pricing.py#L29) · [Margin grid](../src/quantbt/options/margin_grid.py#L96) | Ổn định phép tính đuôi phân phối cho call, put và Greeks. Kiểm oracle, no-arbitrage bounds, monotonicity và grid tới native theo cùng input. |
+| **P2 · Lượng tử lãi APY · Q121** | Với principal 10^16 đơn vị tối thiểu, quantum `1e−8` và APY 5%, các khoảng 50, 200 và 1.000 ns cho `0/2/16` thay vì `1/3/15` theo Decimal 90 chữ số và một lần làm tròn. Sai thêm một đơn vị tại 1 ms. Đối chứng nominal APR và nửa năm đạt. [Công thức](../rust/crates/quantbt-engine/src/account/carry/math.rs#L47) · [Quy tắc ghi lãi](../docs/upgrades/q121-05/carry_contracts.md#rates-and-debt) | Giữ số tăng trưởng nhỏ qua tính lãi trước khi làm tròn theo quantum. Kiểm cả hai phía ngưỡng, law APR, min/accrual, trả nợ và không tính lại lãi đã journal. |
+
+**Debt theo hợp đồng và độ phủ.** Profile borrow hiện từ chối renewal có
+economic clock t11 và available t13 bằng lỗi yêu cầu correction có thẩm
+quyền. Đối chứng biết tại t13 khớp và draw 9 ở t14. BAR1M dùng mô hình
+opt-in. CAU-13 của producer tape tĩnh và độ sát venue của DDH, ADL toàn
+sàn và surface IV nội bộ còn điều kiện nguồn. [Borrow clock](../docs/upgrades/q121-05/carry_contracts.md#L58) ·
+[CAU-13](../docs/ohlcv_execution.md#L250) ·
+[Đối chiếu venue](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--điều-kiện-đối-chiếu-venue).
+
+Q121 giữ 16.7–16.8/R08 mở theo clause, R05 `INCONCLUSIVE` cho same-work
+rộng. RI giữ 29 signoff theo claim, RI-10 `PLAN_ONLY` và RI-F zero looks.
+OMA giữ 23 ID authority cùng ba gate bổ sung trong sổ 10 nhóm. Hosted
+Native Gate installed chọn 34 file đầy đủ và một ca margin, so với 44 file
+local. Phần chênh cần đối chiếu theo từng route khi chốt roster CI. Core
+Gate theo source có biên nhận riêng. [Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md#L5884) ·
+[RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#L199) ·
+[OMA](../docs/upgrades/oma/oma-12-report.md#L1655) ·
+[Roster installed](../tools/ci_hedge_installed.py#L17).
+
+**Nghiệm thu lượt rà.** 171/171 ca hồi quy đã có đạt trên cùng installed
+pair. Các probe mới tách riêng bằng chứng lỗi với các đối chứng. Hai lần
+đầu dựng fixture BAR1M chạm risk guard ở nhánh đối chứng. Giữ log của chúng
+cùng đối chứng đủ điều kiện và ca cancel chốt. Sáu exit sửa chờ duyệt chung
+trước CI. Thứ tự ghép theo owner là agenda BAR1M, journal funding và risk,
+APF cutoff, rồi tính số và grid. Chạy các đường chịu ảnh hưởng trên một tuple
+cuối và trình gate hosted CI riêng.
+
+Lane `.maturin/next-07/hp14/broad-domain-review/` giữ biên nhận cài,
+oracles, log, JUnit và SHA từng probe. Lượt rà dùng một worker, tối đa
+120 giây mỗi probe, 256 MiB tăng thêm, dự phòng 5 GiB và 100.000 inode.
+Cleanup thu hồi 46.936.064 byte và 947 inode, kiểm lại 45 file bảo toàn.
+
+| Biên nhận local | SHA-256 |
+| --- | --- |
+| `review.json` | `9554a5dfd4e5302484314cc85013e384889e5370fe84b6c38afddb140d9ec27c` |
+| `cleanup.json` | `e171f5ff919781ac0917f882f2882770d7e079435b17d507ed2a3194302c514c` |
