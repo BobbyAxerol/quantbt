@@ -75,6 +75,16 @@ ngoài capability. Bằng chứng gồm native accounting, cash/flow attribution
 funding, partial closeout, rollback triangle và correction qua restore.
 [Cổng, SHA và cleanup](implement.md#next-07-independent-audit-r3-c-exit)
 
-Trình duyệt **trọn gói D** cho G40/G44/G45/G49/G50. D tiếp tục từ
-cùng ledger đã ghim. Phạm vi gồm cutoff phía sinh lệnh, RI/WFO, kiểm số
-gần ngưỡng và thử các path BAR1M trong capability hiện hành.
+## 6. Exit local gói D
+
+G40/G44/G45/G49/G50 có bằng chứng trên source, direct wheel và wheel
+dựng từ sdist với cùng native ELF. Cả ba lượt đạt 77 ca. Kiểm G46 thêm
+18 ca mỗi vai trò và G01 gắn origin với artifact đã ghim. G40 giữ giới
+hạn producer bên ngoài theo CAU-13. G49 kiểm dữ liệu tổng hợp ở BAR1M
+opt-in. G50 đo cùng work ở fixture nhỏ, với R05 `INCONCLUSIVE` cho
+throughput đại diện. [Cổng, số đo, SHA và cleanup](implement.md#next-07-independent-audit-r3-d-exit)
+
+Trình duyệt Core CI và Native Event API Gate trên exact SHA/tree của
+ứng viên NEXT-07. Review các lỗi nếu có trong phạm vi A–D và ghim lại
+SHA/tree khi đổi source. Chứng nhận release và các claim paper/live,
+portfolio margin rộng, cross-pool hedge hoặc hedge BAR1M giữ cổng riêng.

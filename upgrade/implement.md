@@ -84115,7 +84115,7 @@ cổng riêng trên SHA/tree đã duyệt.
 [Guide và next act](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
 
 <a id="next-07-independent-audit-r3-d"></a>
-###### NEXT-07 · R3 gói D · APPROVED
+###### NEXT-07 · R3 gói D · LOCAL PASS SCOPED
 
 **Goal.** Maintainer duyệt G40/G44/G45/G49/G50 theo ENG-R3-09 và
 ENG-R3-10. Nền `b164a16` giữ gói C và handoff Q121 `95d4679`, RI
@@ -84135,3 +84135,48 @@ hoặc installed, 600 giây một native build nếu cần. 3 GiB tăng thêm, s
 đã kiểm host trong lane `.maturin/next-07/audit-r3-package-d`. Kết quả
 gắn SHA/tree, JUnit, profile, evidence, debt và owner theo guide.
 [Handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh) · [Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+<a id="next-07-independent-audit-r3-d-exit"></a>
+**Exit local.** Ứng viên `67ff4e95cb41d31ec776549cb007173b3e5da366`, tree
+`c33a7e1a849940ae83eef2d05a35d7e5c1966cd6`. Source, direct wheel và sdist-rebuilt
+đạt **77/77** với cùng roster CPython 3.12. G46 kiểm migration và cách từ chối V3
+mới **18/18** trên mỗi vai trò. G01 kiểm artifact hashes, import origin và ELF.
+Hai core wheel cùng SHA-256 `c8da2c2ed40eb3a57a1d9551980878531e3252f2c116a07e4facf89a6e4e8d98`.
+Native ELF `0b95f9ee0f4e922a9e441dabf6064f6c7dae6ac185f8b1d1e7d940d2df963875`.
+
+| Cổng · owner | Disposition và bằng chứng |
+| --- | --- |
+| G40 · Q121/OMA | `PASS_EXACT` cho V4/V5 và callback compatibility đã kiểm. Calendar UTC đầy đủ và timestamp từng command/expiry gắn với primitive tape immutable. Cùng timestamp thì lệnh đứng trước nhận capacity trước trên Python và Rust. Callback audit ghi source và cutoff. Sửa dữ liệu sau cutoff đổi NAV cuối và giữ nguyên provenance của tape đã sinh. [Ca public](../tests/q12116/test_r3_d_tape.py) |
+| G44 · Q121/RI | `PASS_EXACT` trên 121 bar synthetic, Mode 4 per-fold causal và Mode 5 development global. Score/compact/audit giữ objective, ask/tell, lựa chọn, fill, phí, funding và path tài khoản. Future mutation kiểm riêng trên Mode 4. Mode 5 RI reset đọc phần đã đăng ký. Guard quyền dữ liệu chặn đổi tên stress đã xem thành holdout độc lập. APF đọc theo client receipt. [WFO](../tests/q12116/test_r3_d_wfo.py) · [Mode 5 RI](../tests/mode5/test_ri_mode5_reset_panel.py) · [Cutoff](../tests/q12116/test_hedge_audit_readback.py) |
+| G45 · Q121/OMA | `PASS_EXACT` cho native-currency valuation/risk. Baseline trả `0/0/2` ở ba ca kỳ vọng `0,5/1/1,5`. Cộng bù giữ đúng NAV, collateral và shortfall ở cả sáu hoán vị, với MM đúng `1`. Overflow vẫn trả lỗi. Kiểm lại haircut, debt/FX, pool, funding và checkpoint. [Oracle Fraction](../tests/q12116/test_r3_d_numeric.py) · [Hợp đồng số](../docs/outcome_accounting.md#native-currency-valuation-precision) |
+| G49 · OMA/Q121 | `PASS_EXACT` cho BAR1M opt-in, coverage/gap, cutoff parent và ambiguity trên dữ liệu tổng hợp. OHLC cho NAV `20.020`, OLHC `19.960` với cùng parent prefix. Full BAR1M mặc định tắt. Observed market tape giữ `BLOCKED_EVIDENCE` cho claim hiệu chỉnh venue. [Public route](../tests/q12116/test_oma_bar1m_public_close.py) · [Hai scenario](../tests/q12116/test_oma_bar1m_scenario_pair.py) |
+| G50 · Q121/RI | `PASS_EXACT` cho đối chứng cùng work trên compact. R05 giữ `INCONCLUSIVE`. Ghi prepare/study/score, callback cost, RSS, đề xuất và output retention. [Ca đo](../tests/q12116/test_r3_d_wfo.py) |
+
+**Đo trên direct wheel.** Hai vế đều compact, dùng cùng dữ liệu, seed,
+objective, schedule và số worker. Mỗi số là một lượt trên fixture nhỏ.
+
+| Study | Đề xuất | Score calls / bars | Callback cuối / fills | Prepare prepared / compatibility | Study prepared / compatibility |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mode 4 | 2 + 2 | 16 / 511 | 61 / 4 | 8,2 / 7,2 ms | 135,8 / 198,3 ms |
+| Mode 5 | 2 | 6 / 484 | 121 / 2 | 7,0 / 6,8 ms | 87,1 / 105,6 ms |
+
+**Evidence và cleanup.** Giữ ba lượt gộp vượt mốc RSS 384 MiB và các
+lỗi fixture ban đầu. Exit chạy lại nguyên roster theo ba tiến trình nối
+tiếp, peak 353.484 KiB. Native build dùng target offline hiện có.
+`qualification.json` SHA-256 `a5446e631a9dc7d0d4b02ed238a1e700b36c94b31949e3633bb932a4322e0e38`.
+`gate-matrix.json` SHA-256 `237c4a481adb945fed68a4bd9a7308c89503699c91fb0d02c9d9eaa822b07cdf`.
+`migration.sha256` SHA-256 `733c7e26dd6638058230ceb8ca87380992a19721b6b3be24eaf5a3f445445bb2`.
+Thu hồi 104.898.560 byte và 5.613 inode sau kiểm host.
+Đã kiểm lại 140 file giữ. `cleanup.json` SHA-256
+`9059c10fbd1f538756094773c13a5a6b1792d5ff894a2ce1614e73b8878a9e82`.
+Evidence ở `.maturin/next-07/audit-r3-package-d`.
+
+**Debt và cổng tiếp theo.** Q121 giữ CAU-13 cho producer bên ngoài và
+các lựa chọn cache chưa có custody. OMA giữ cross-pool hedge, hedge
+BAR1M, portfolio margin rộng, actual market tape và parity paper/live.
+RI giữ 29 signoff theo claim, RI-10 `PLAN_ONLY` và RI-F 0 lượt xem holdout.
+Q121 16.7–16.8 và R05 giữ trạng thái trong sổ. Sau khi duyệt exact
+candidate, Core CI và Native Event API Gate chạy trên GitHub-hosted
+runner. Kèm current/archive roster, native Rust lint/test và biên nhận
+installed hai wheel. Review kết quả CI trước quyết định chứng nhận.
+[Guide](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#6-exit-local-gói-d) · [CI](../.github/workflows/ci.yml) · [Native](../.github/workflows/native.yml)
