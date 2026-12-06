@@ -85152,3 +85152,56 @@ lại 44 file và hash các artifact dùng lại. Lane tại
 
 Full Rust engine unit, hosted CI và release đi qua cổng trên SHA/tree
 được duyệt. Các mục ngoài ba lỗi này theo exit ở lượt rà HP14.
+
+#### HP14 · Rà tiếp hạn mức GTC và vốn insurance fund
+
+**Đã hoàn tất lượt rà local.** Mục tiêu là kiểm ba bản sửa HP14 khi
+đổi hạn mức và ghép nhiều lệnh cùng ví. Guide HP14 quy định quyền dùng
+credit tại cursor và reserve thuộc từng lệnh.
+[Guide](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--credit-cho-gtc-và-depth-book)
+
+Ghim checkpoint `2360974ce535e04fb05881a7f820c3a3a0945b12`, tree
+`6a259cd6f8bd1a39aa32462ef3bb2fe2ddc169ad`, runtime `6a9bd312`
+và ELF `26464ccbada1d2acb17f6afe7ab0d94d4f5940e7d8f748bc32297b67659a187c`.
+Core direct wheel giữ SHA-256
+`93a93b486ea85fe650e5c546710be777c9597a0efeffec09da1095697fb841ca`.
+Một consumer CPython 3.12 cài offline từ đúng hai wheel. **65/65 ca**
+đạt trong sáu file credit, takeover, closeout, options IV, hedge audit
+và BAR1M funding. Ba exit đã ghi ở trên tiếp tục đạt trên roster này.
+Đã đối chiếu Q121 `95d4679`, RI `3000958` và OMA `26aaa56`. Điểm giao
+là quyền ghi fill, phí và debt của Q121, profile và lifecycle của OMA,
+cùng cutoff đọc ledger của RI/APF.
+
+| Trạng thái và owner | Bằng chứng trên ELF đang rà | Exit cần đạt |
+| --- | --- | --- |
+| **OPEN · OKX giảm cap khi terms còn hiệu lực · Q121/OMA** | Hai GTC `39/41` cần credit 1 và 4. Cap giảm từ 30 xuống 4 tại t7. Tại t8 mỗi lệnh đủ cận riêng, nhánh completion ghép cả hai thiếu credit. Lệnh thoát `40` tự tài trợ bị hủy `BORROW_CAPACITY` tại t14 dù bán `1 @110` có lời 10 và phí 2. Cold restore cho cùng kết quả. Cap 5 cho đúng fill, `available 8, reserved 3, principal 0`. Một lệnh chờ tại cap 0 cũng chặn lệnh thoát ở cả admission mới và match của lệnh đã nhận. Cấp lại cap 5 tại t13 cho fill, tại t15 giữ kết quả hủy. [Envelope](../rust/crates/quantbt-engine/src/account/carry/orders/risk.rs#L169) · [Cận sau ứng viên](../rust/crates/quantbt-engine/src/account/carry/orders/okx_derivative_credit.rs#L183) | Đánh giá sức chứa trước và sau ứng viên tại cùng cursor. Lệnh đủ tài trợ tiến tiếp khi thiếu hụt đã có sẵn do đổi terms và ứng viên giữ hoặc giảm thiếu hụt. Khoản draw thực, các nhánh đang đủ vốn và margin tiếp tục qua gate. Kiểm cap 0/1 và 4/5, gia hạn trước/sau touch, reserve và phí, one-shot/cold. Giữ đối chứng cap 22/24 để phát hiện ứng viên làm tăng nhu cầu của lệnh khác. |
+| **POLICY OPEN · Partial GTC và phần dư stale · Q121/OMA** | GTC bán 2 và có quote một lot tại 110. Phần fill có thể tự trả phí, đưa cash từ 3 lên 11, còn phần dư cần 12 tại cận reserve. Engine hủy cả lệnh và giữ cash 3, không có fill. Quote 111 vừa đủ để ghi một fill và reserve 12. Hai lot sẵn ở 110 cũng khớp hết khi terms đã hết hạn. Đây là hành vi của gate reserve phần dư trong packet hiện hành. [Fill](../rust/crates/quantbt-engine/src/account/carry/orders/fills.rs#L166) | Owner chốt cách xử lý phần dư khi partial fill đủ tài trợ. Nếu cho phép ghi fill và hủy phần dư, kiểm đúng một fill và phí, cancel receipt cho đúng số lot, không draw, nhất quán depth và restore. |
+| **OPEN · Binance insurance fund · Q121/OMA** | `available 14, payable 14` cho vốn ròng 0 nhưng vẫn khóa 14 và tiếp quản hai lot. Khi quỹ đã cạn, đối tác có tỷ lệ bằng nhau `100/300 = 60/180` nhận theo thứ tự `22:3 → 23:1` tại t24 trong cả one-shot và cold restore. [Vốn quỹ](../rust/crates/quantbt-engine/src/account/carry/orders/risk/binance_takeover.rs#L328) | Dùng vốn chịu lỗ sau các nghĩa vụ của quỹ. Kiểm payable toàn phần và một phần, không cấp vốn hai lần qua mandate, phần chuyển ADL và partial shortfall, clock và restore. Đối chiếu combined COIN-M theo exit đã ghi. |
+
+Các đối chứng trên cùng ELF xác nhận những mục vẫn mở ở
+[lượt rà trước](#hp14--rà-kỹ-thuật-trên-wheel-đã-nghiệm-thu).
+Q121/OMA còn amend giảm lot bị áp lưới taker, FOK 62 mức vướng
+journal capacity sau acceptance, public credit chưa nhận recall
+và chỉ số Binance Open Loss của nhiều lệnh qua tier cần oracle tính
+working book. Envelope completion đã nhìn thấy giảm collateral 50,20 USD
+trong fixture đó. OMA còn clock fit IV bị ảnh hưởng bởi receipt trễ
+và digest parity chưa ràng buộc roster theo node. Các mục parity venue
+theo điều kiện của guide.
+[Bằng chứng venue](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--điều-kiện-đối-chiếu-venue)
+
+Đề xuất chốt lỗi giảm cap và nguồn vốn quỹ trước khi ghim ứng viên CI.
+Partial GTC cần quyết định về receipt cho phần dư. Sau sửa, kiểm lại
+ledger và completion trên hai role installed của HP14 và đọc audit
+RI/APF theo cutoff. Full Rust engine unit, hosted CI và release vẫn mở.
+
+Lane `.maturin/next-07/hp14/ledger-repair-review/` giữ fixture, roster,
+logs và import origins. Budget một worker, 180 giây mỗi lượt, 256 MiB
+tăng thêm, 5 GiB và 100.000 inode dự phòng. Probe chạy 8,46 giây
+và roster 35,06 giây. Cleanup thu hồi 46.825.472 byte và 950 inode,
+kiểm lại 16 file lưu cùng hash wheel/ELF, probe đầu vào và source.
+
+| Biên nhận local | SHA-256 |
+| --- | --- |
+| `review-001.json` | `4e910ceebfa8c92e395160713471176a5b0769d9ddd21f1691997b96f4c3d48a` |
+| `focused-001.xml` | `cc0917a2791848f204bc771d25bb38a9e8efab30514cb579f4a0428a5792d0c4` |
+| `cleanup.json` | `b7b63d3d7c99e3b3badc89d39190030b91eddf62c838f875c6100d8e9320c7b7` |
