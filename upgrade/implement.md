@@ -84654,6 +84654,29 @@ fail closed. IOC tại 100% giảm đúng một lot option, giữ unit còn lạ
 **Inventory.** Lane `.maturin/next-07/venue-account-admission`.
 Kiểm file scratch theo `cleanup-inventory.md` trước khi chạy installed.
 Roster dùng 501 ca HP8 và ca chịu ảnh hưởng của BAR1M, maintenance,
-options và portfolio readback. Ca giả định ELF production cũ
-được kiểm bằng capability evidence riêng. Chứng cứ trên từng
-artifact và cleanup nối vào đây khi đạt exit.
+options và portfolio readback. Roster hiện hành bỏ một ca yêu cầu ELF
+phát hành lịch sử. Phép kiểm từ chối capability mới dùng ELF HP8 riêng.
+
+**Exit HP9 local theo phạm vi đã kiểm.** Runtime `92d86cf3359ca7cdeeafc74389826db5d11e9ac9`,
+tree `09f06bc254bf888085ae8193e10f5e923c6f0830`. Source, wheel trực tiếp và wheel
+dựng từ sdist đạt 697/697 mỗi vai trò trên cùng ELF
+`e909497ee620e4de3352c1affdb0620951d808e0ff387f354be7cb80ee89c182`. Hai core wheel cùng SHA256
+`da6bb4489bc4ee41362da665fb1dfb13a0543a74ccaf301f5e6d4a6709af2c5d`.
+Rust engine 1.071 đạt, 12 ignored. Clippy, format, layout,
+architecture, inventory, benchmark governance và link gate đạt.
+ELF HP8 từ chối hai profile margin mới trước tạo owner. Giữ thí
+nghiệm thất bại trên roster rộng do thông báo cửa sổ, commit sửa
+giữ cảnh báo đúng profile. Hai lượt biên dịch unit harness bị
+SIGKILL. Lượt đạt dùng 1.024 codegen units và LLVM một luồng.
+
+| Biên nhận | SHA256 |
+| --- | --- |
+| Qualification | `43a3aaebe27ac10553372a8acdc8f471baa2ef98c0fb12ac70d5b27169f79950` |
+| Cleanup venue | `fa655d292077896801b5687fb439fa585473bb142f962127f997fc03e6e4f232` |
+| Cleanup partial codegen | `56b457c1fc79074e30dbc8fe31f127ddaed7c58e2ad91ab782aaa7fa8178a052` |
+| Cleanup BAR1M | `a9a76b1867d26278ad41489953d7347827dc61b92ab33661991c79910e1054f5` |
+
+Ba lần đo thu hồi 259,915,776 byte cộng dồn. Đã xác minh lại
+artifact, log và Git sau cleanup. Các giới hạn chính thức được ghi
+trong [sổ debt HP9c](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp9c-policy-và-authority).
+BAR1M là opt-in. Hosted CI và release theo cổng riêng.
