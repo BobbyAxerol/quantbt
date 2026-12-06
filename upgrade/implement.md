@@ -85492,3 +85492,51 @@ installed hoặc Rust, 3 GiB tăng thêm, dự phòng 5 GiB và 100.000 inode.
 Giữ SHA/tree, log lỗi, JUnit, exact artifact và checkpoint trong
 `.maturin/next-07/hp14/broad-domain-repairs/`. Cổng hosted CI và
 claim venue theo điều kiện riêng đã ghi.
+
+##### HP14 · Nghiệm thu sáu bản sửa của lượt rà 19a388c
+
+**LOCAL PASS cho cả sáu exit đã duyệt.** Source `d072ebcf50cd45251622ca4a450e58319dc87997`,
+tree `8bd564445cfe1d3717f1824a0c2b2b3fc31eabc9`, ELF `1afe9fd9df8f9c0ed5a9c8ab35589cff5a2c0ffdb3df8aaa52a693228d6facce`.
+[Guide chi tiết](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--sửa-agenda-qua-phút-và-dự-phóng-lãi).
+
+| Phạm vi | Kết quả |
+| --- | --- |
+| BAR1M · Q121/OMA | Standing và arrival đều khớp `2 @75`, phí 2, realized 70, short `−4`, cash 1.064. Cancel trước tick 1 ns hủy, tại hoặc sau tick thì touch đã chạy. Ca amend và hai lệnh chia 3 lot giữ đúng revision, ưu tiên và dùng đúng 3 lot depth. Hai chế độ feedback và cold restore đạt. |
+| Funding · Q121/OMA/RI | Nhận fixing ở t5 và t7 đều ghi entitlement 5 lot, bill `−5` và cash 995. Ca cùng mốc có correction sau causal anchor giữ entitlement cũ. Ca boundary-first, net kèm FX, hedge, correction funding, warm và cold trước/sau payment đạt. Checkpoint handoff lịch sử giữ 1 lot trước lệnh đóng. |
+| Working credit OKX · Q121/OMA | Completion có collateral 330, IM 47,40, MM 30,0 với lãi 9. Trường hợp sát ngưỡng hiện báo thiếu IM 6,4. Journal ghi lãi thực tại draw. Một hoặc hai lệnh cùng ví tính lãi cũ một lần trên từng nhánh và trùng đối chứng tường minh qua restore. |
+| APF · Q121/RI | Return +10% và PnL +10 có `available_at_ns=20`. Clock valuation đóng vẫn là t10. Kiểm t10/t19/t20, các input FX và flow, reset segment và đọc archive. |
+| Black-76 · OMA | Giá tail trong probe công khai khoảng `7,8814e−13` USD. Phiên margin hoàn tất với MM 10. Put/call parity, intrinsic, ATM vol nhỏ và Greeks qua đối chứng. |
+| APY · Q121 | Khoảng 50/200/1.000 ns ghi 1/3/15 đơn vị nhỏ nhất. Ca 1 ms ghi 15.471. Nominal APR, zero elapsed, rounding và trả lãi cùng mốc khớp oracle. |
+
+Cài offline trên CPython 3.12 đạt **1.435/1.435**
+ca wheel trực tiếp và **1.435/1.435** ca wheel từ sdist.
+Hai core wheel trùng byte. Hai lượt có cùng ELF, danh sách ca và source seal.
+Một ca dành cho ELF phát hành lịch sử được deselect có chủ đích.
+Cặp cũ chạy lại 35 ca, gồm 22 ca tái hiện
+và 13 đối chứng đạt. Lượt ứng viên trước bước Clippy đạt
+190 ca trọng tâm. Giữ lượt tích hợp đầu với lỗi cause trong completion và
+edge custody khi đọc handoff funding, cùng log Clippy chữ ký kiểu trước sửa.
+
+Clippy workspace, **1.073 ca Rust engine**, **76
+ca Rust domain** và **25 ca Rust carry integration** đạt.
+Roster unit giữ 12 ca ignored. Checkpoint cap 4 lịch sử đọc đúng
+fill, reserve và phí trên ELF cuối. Phép diễn giải funding qua một owner
+detach mới cần bằng chứng thứ tự gốc nếu claim dùng causal fill cùng clock.
+Khi dùng lại panel APF đã materialize trước sửa, tái tính từ input archive
+để dùng row clock mới. Hosted CI và claim parity venue giữ gate riêng.
+
+Lane `.maturin/next-07/hp14/broad-domain-repairs/` giữ lệnh chạy,
+JUnit, probe gốc và artifact của các lượt. Cleanup thu hồi
+99.995.648 byte và
+5.201 inode. Đã xác minh lại
+96 file cùng source và SHA artifact.
+
+| Biên nhận local | SHA-256 |
+| --- | --- |
+| `qualification.json` | `5eec5de4920460fac377e948daddf52be3d034ab7a738f76119319dbf19c4945` |
+| `direct-001.xml` | `0dbcd11fe4a9bfdb061d3f68c2d7905462b1e27d84870d3c8037488e834c7385` |
+| `rebuilt-001.xml` | `4b7f3b360afe5779511ca2cb219f34720012e9e3aef19d984208acc421ef1966` |
+| `carry-rust-001.log` | `9d5134a6005f2a31fd077156a2c65f1809d778bcdba6f91c793a5eb4927796e9` |
+| `original-probes/funding_fixing_cause_probe.json` | `15a42d1d60569a670fb0f20c1e381c12e25eda0a1fe89e8b304d1909c4ddb3c0` |
+| `original-probes/okx_pending_interest_probe.json` | `1ffd6c38ec67eedac356686be7b09d07984d1d5c173f6c81e932424917271b7b` |
+| `cleanup.json` | `076d62feda5432c13f9308d1d75ce2b99d3a26903003486ae74a22efbf605fb7` |
