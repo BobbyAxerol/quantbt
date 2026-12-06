@@ -85228,3 +85228,59 @@ trực tiếp và wheel dựng từ sdist cùng ELF mới. Một worker, tối �
 giây mỗi lượt build native, 300 giây mỗi roster, 3 GiB tăng thêm, giữ
 5 GiB và 100.000 inode. Giữ repro, source/artifact seals, kết quả lỗi,
 PASS và receipt cleanup. Điều kiện venue tiếp tục theo guide.
+
+##### HP14 · Nghiệm thu sửa hạn mức, journal và bằng chứng định giá
+
+**LOCAL PASS** cho gói sửa trên source
+`949b6a9ef8f772f814dd94d63a2052de8feebdab`, tree
+`1d92b581b08618e26c1acb63d652125acee7e223` và ELF
+`b67529b8706eb4ba6e046865ba73c13977685449aa4c69c14bd342f8869b2a78`.
+Runtime sửa tại `4870cbf`, sau đó sửa thứ tự bảng diagnostic checkpoint
+tại `949b6a9`. Hai core wheel dựng trực tiếp và từ sdist cùng SHA-256
+`32fd4830a687c98a35216a68bd8995d263a7b492e87deb1369cf667e03816e7b`.
+[Hợp đồng sau sửa](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--giảm-hạn-mức-phần-dư-và-giới-hạn-packet)
+
+| Owner và phần việc | Kết quả đã chứng minh |
+| --- | --- |
+| Q121/OMA · OKX credit và recall | Cap 4 trên hai GTC cần 1 và 4 vẫn cho lệnh tự tài trợ `1 @110`, phí 2, `available 8, reserved 3, principal 0`. Nhánh kết hợp của hai GTC giữ diagnostic thiếu hạn mức. Giữ ca cap 0/1, 4/5 và 22/24, kiểm draw trước/sau đổi terms và recall qua restore. |
+| Q121/OMA · Vòng đời GTC | Quote partial ghi đúng fill và phí, rồi hủy một lot còn lại bằng receipt riêng khi reserve thiếu. Ca maker ghi đúng một lot, bỏ phần dư khỏi chính queue xử lý print và restore được sau đó. Amend `2 → 1` cùng giá qua lưới maker, đối chứng đổi giá bị kiểm trên lưới taker. |
+| Q121/OMA · Depth | Packet có đúng 64 bút toán khớp hết. Ca vượt một bút toán nhận `DEPTH_PACKET_OPERATION_LIMIT`, trả reserve của lệnh và giữ reserve của owner khác. FOK tiếp theo dùng được đúng mức giá tốt còn lại, qua cả cold restore. |
+| Q121/OMA · Binance | Quỹ available 14, payable 14 có sức chứa 0. Ca payable một phần, ADL sau khi quỹ cạn và chuỗi COIN-M gồm partial IOC, fund, ADL và phần dư đều đạt. Open Loss mô phỏng qua các trạng thái là 50,20, 50,10 và 0,00 USD, collateral giữ 950,80 USD trong fixture qua tier. |
+| OMA · IV và RI/APF · readback | Fixture tại hai cutoff nhận giữ IV `0,34641016` và giá oracle tại clock quan sát. Roster bị thêm, bỏ hoặc đổi nội dung bị từ chối khi đọc parity receipt. Roster installed gồm hedge audit, APF và BAR1M funding theo cutoff của ledger. |
+
+Hai lượt installed đạt **979/979 ca mỗi wheel** trên cùng danh sách test.
+Một ca cho ELF lịch sử nằm ngoài roster này. Trên cặp cũ, 22 ca hồi quy
+thất bại như dự kiến và 9 ca đối chứng đạt. Checkpoint cap 4 tạo bằng
+ELF `26464ccb` đọc lại trên ELF cuối với đúng fill, cash và phí. Ca
+COIN-M bị từ chối lưu và khôi phục được diagnostic
+`INVERSE_REQUIRES_VENUE_FIXED_LOT_IMMEDIATE`.
+
+Clippy workspace cho thư viện và binary đạt. **1.071 Rust engine và
+76 Rust domain đạt**, 12 Rust engine ignored theo roster. Lượt Rust
+đầu phát hiện mã COIN-M bị đặt sai thứ tự từ trước. Thay đổi sau đó giữ
+nguyên tập mã và dạng chuỗi trong codec. Lượt build test bị SIGKILL
+trước khi chạy đã được lưu, lần chạy lại trên SHA cuối đạt. Static
+gates, format và kiểm link Markdown đạt.
+
+Phát lại bản ghi công khai đã ghim của HP14 đọc 132 marks, ghép 108
+ca causal và có 107 ca trong ngưỡng nghiên cứu. Một ca lệch BS delta
+0,00117726 tại ngưỡng 0,001. So sánh exact-generation của surface OKX,
+queue ADL toàn sàn và Open Loss venue cho tổ hợp nhiều lệnh theo
+[điều kiện của guide](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--điều-kiện-đối-chiếu-venue).
+Các điều kiện đó, hosted CI trên tuple cuối và release vẫn mở.
+
+Lane `.maturin/next-07/hp14/remaining-repairs/` giữ cả artifact và
+log các lần thử. Hai lần cleanup đo thu hồi tổng cộng 162.099.200
+byte và 6.081 inode. Đã kiểm lại 116 file lưu ở lần cuối, các hash của
+source, fixture và wheel/sdist. Offline tooling và Cargo target giữ
+để lần kiểm sau tái sử dụng.
+
+| Biên nhận local | SHA-256 |
+| --- | --- |
+| `qualification.json` | `2bab731c724359466e99f3e240c86ac141007f18fe2ab3ca7f2337d35934b1fa` |
+| `direct-002.xml` | `d76deac64821d884d2dd800f67e7c395916f416e4d76b71c276ed5103e76225a` |
+| `rebuilt-002.xml` | `e988877578fade04fbe0133d3a080a9faa09b115a531b5296f8916a35a112341` |
+| `native-tests-retry.log` | `063d06d19df7fc4ce836a2b986ac028e0b8a3934fd039a210e935a1e27457e4f` |
+| `causal-sensitivity.json` | `2c385646b74e0bc735fa912395aa79357f19daa0303271b0c86da72dc97b947b` |
+| `cleanup-pre-label.json` | `a822535ca891b11d3b85a2882db469262252829c7786d4eb1ea4191c74ddae12` |
+| `cleanup.json` | `31aee3141f173155706647cc8e0dd434056034d8c6585b089c832cde3e32b5d2` |
