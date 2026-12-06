@@ -85359,3 +85359,52 @@ sdist trên ứng viên cuối. Một worker build/test, tối đa 580 giây
 mỗi build native và 300 giây mỗi roster. Budget 3 GiB tăng thêm,
 giữ ít nhất 5 GiB và 100.000 inode. Giữ log lỗi, test, artifacts,
 SHA/tree và cleanup. Đối chiếu venue và hosted CI theo gate riêng.
+
+##### HP14 · Nghiệm thu gói sửa 611f0b5
+
+**LOCAL PASS cho cả bảy nhóm lỗi.** Source `de88149f710bd0fcb5d10e9292314be77aabeb63`,
+tree `eff6f031cea6ebe04571a26078a3da37620b2f53`, native ELF
+`3b914d4e2d6127b4b28f8624b7d7b625cd616c5d85c97996ed70968b7b93715f`.
+[Hợp đồng HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--lãi-trước-draw-phiên-bản-queue-và-bằng-chứng-ioc)
+và [đường gọi Binance](../docs/endpoint.md#credit-at-execution-and-closeout-selection)
+đã cập nhật theo các kết quả sau.
+
+| Owner và phạm vi | Biên nhận chốt |
+| --- | --- |
+| Q121/OMA · Lãi trước draw | Hai fill với draw 9 rồi 12, principal 21 và interest 9 đúng một lần. Native giữ sequence lãi, draw, fill. FOK 61 mức có lãi vừa packet 64 bút toán. Mức 62 chạm guard và giữ depth. |
+| Q121/OMA · Gia hạn và recall | Gia hạn sau khi terms hết hạn qua khi principal tính lãi bằng 0. Recall đến ở t12 giữ fill đã ghi ở t9, ghi interest 9 tại t12 và chặn draw tiếp. Lệnh tự tài trợ vẫn khớp. Khoảng rate thiếu khi có dư nợ tính lãi vẫn cần dữ kiện. |
+| Q121/OMA · Cận phí maker | Bốn biến thể probe gốc trên wheel dựng từ sdist cùng nhận revision ở t13, fill `1 @90` và ghi phí maker 1. Cash 11 đủ cho lệnh giữ ưu tiên dù taker fee là 2. |
+| Q121/OMA · FIFO và re-entry | Size `2 → 3` xuống cuối queue dù lưới maker còn 2 lot. `2 → 2` giữ ưu tiên, `2 → 4` đổi ưu tiên. Phần dư sau amend và partial taker quay lại queue, giữ giá, phí và receipt qua cold restore. |
+| OMA · IV | Vintage mới nhất đã nhận được ưu tiên. Receipt v3 ghim span của fit và holdout, kiểm strict skew và expiry từng observation. Phát lại 132 marks từ đầu vào công khai đã ghim cho 108 ca causal, 107/108 trong ngưỡng nghiên cứu. Kết quả số giữ nguyên theo lượt trước. |
+| Q121/OMA/RI · IOC Binance và audit | Digest đúng đi qua checkpoint trước và sau khi nhận mandate. Digest sai bị từ chối trước lock, fund và posting. Core mới yêu cầu capability trước khi tạo owner trên ELF cũ. Mandate lịch sử giữ quyền khai digest phía caller. Roster gồm hedge audit, BAR1M funding và APF readback. |
+
+Hai lượt CPython 3.12 cài offline đạt **1.005/1.005**
+trên wheel trực tiếp và **1.005/1.005** trên wheel dựng
+từ sdist. Hai lượt dùng cùng danh sách ca và cùng ELF. Hai core wheel trùng SHA-256. Một ca dành cho native release lịch sử được deselect có chủ đích.
+Trong 23 ca chạy lại trên cặp trước sửa có 15
+thất bại và 8 đối chứng đạt. Riêng probe amend maker
+ghi một thất bại và một đối chứng đạt trên cặp cũ. Roster trọng tâm đạt
+117/117. Checkpoint cap 4
+từ artifact lịch sử đọc lại đúng fill, fee, reserve và principal trên ELF mới.
+
+Clippy workspace, **1.073 ca Rust engine**,
+**76 ca Rust domain** và static gates đạt. Roster Rust
+giữ 12 ca ignored. Lượt build bị SIGKILL và lượt installed đầu
+thiếu capability trong handshake core được lưu cùng lần chạy lại. Lượt
+dựng lại wheel đầu đọc nhầm thư mục sdist đã giải nén cũ, sau đó wheel
+được dựng lại từ đúng sdist cuối và đối chiếu byte với wheel trực tiếp.
+
+Biên nhận trong `.maturin/next-07/hp14/adversarial-repairs/`. Cleanup
+thu hồi 162.406.400 byte và
+9.663 inode, kiểm lại
+86 file giữ cùng source, artifact, log lỗi và
+hash. Hosted CI trên tuple cuối, parity venue và release vẫn theo cổng riêng.
+
+| Biên nhận local | SHA-256 |
+| --- | --- |
+| `qualification.json` | `cc961d5b9ffb20e83cfe2dfb341209f17921dfffbc373a24a2180479cfbbe464` |
+| `direct-001.xml` | `1d930d9594d7f3b07fd2fe7462dc1e0dc224dcc4a1fae8be3f9388a992df0090` |
+| `rebuilt-002.xml` | `9afda166c37d4c6c68d0a510f83535106b36dfcbc8b6835e18c9b1d45d66039a` |
+| `ioc-old-native.json` | `6db8fe685b759ed2dbf3f0d262bbd0a989b4ff8599136c825cc8e80bbd7e63f1` |
+| `original-okx-probe-final.json` | `1f74e4937e349b23f4bd43dbe9247997ff0306b67a0bee237c9fd200b3084509` |
+| `cleanup.json` | `78fe74ed5c6ccac4ff22f878163a73d9131283b8f43b0a3c6b6a3ac0b34ced69` |
