@@ -389,7 +389,7 @@ fn collateral_value(
     {
         return Ok(None);
     }
-    let mut total = 0.0;
+    let mut total = crate::account::finite_sum::FiniteSum::default();
     for exposure in value
         .exposures
         .iter()
@@ -436,7 +436,7 @@ fn collateral_value(
         let Some(fx) = current_price(frame.fx_to_reporting[index], frame.as_of) else {
             return Ok(None);
         };
-        total = finite(total + finite(native * fx)?)?;
+        total.add(native * fx)?;
     }
     for position in value
         .positions
@@ -452,9 +452,9 @@ fn collateral_value(
         ) else {
             return Ok(None);
         };
-        total = finite(total + finite(native * fx)?)?;
+        total.add(native * fx)?;
     }
-    Ok(Some(total))
+    Ok(Some(total.value()?))
 }
 
 pub(super) fn tier_value(amount: f64, schedule: &RiskCollateralScheduleV1) -> FinancialResult<f64> {

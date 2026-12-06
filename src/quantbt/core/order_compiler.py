@@ -341,6 +341,7 @@ def compile_order_commands(
         original_index=original_index,
         id_values=id_values,
     )
+    immutable_buffers = {}
     for name in (
         "command_ptr",
         "command_bar",
@@ -362,7 +363,9 @@ def compile_order_commands(
         "command_expires_bar",
         "original_index",
     ):
-        getattr(compiled, name).flags.writeable = False
+        array = getattr(compiled, name)
+        immutable_buffers[name] = np.frombuffer(array.tobytes(), dtype=array.dtype)
+    compiled = replace(compiled, **immutable_buffers)
     return replace(compiled, tape_fingerprint=command_tape_fingerprint(compiled))
 
 

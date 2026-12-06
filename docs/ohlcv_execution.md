@@ -247,6 +247,15 @@ The event constructor defaults to Python; Rust is an explicit capability-gated
 choice, not a speed promise. Existing legacy constructors/contract IDs retain
 their historical financial conventions.
 
+The V4/V5 compiled timing fingerprint uses the complete UTC open and close
+calendars, the exact source submission and expiry timestamps, and the ordered
+primitive tape. Compatibility callback runs with audit retention also expose
+`chronological_command_provenance_v1`. Each batch names the callback, its
+context cutoff, the effective bar close label and its row range in the
+scheduled tape before quantity preflight. This evidence covers the engine's
+callback boundary. A static tape or an external feature producer needs its
+own source and data-access evidence for a causal claim.
+
 Audit retention now supplies automatic closed-position net reporting on the
 qualified Python event, reference/Numba bracket and Rust routes. For example:
 

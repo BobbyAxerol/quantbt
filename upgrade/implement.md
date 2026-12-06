@@ -84113,3 +84113,25 @@ và RI/WFO, numerical boundary, BAR1M ambiguity và bằng chứng cùng
 khối lượng tính toán theo guide. Trình duyệt trọn gói D. Hosted CI giữ
 cổng riêng trên SHA/tree đã duyệt.
 [Guide và next act](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
+
+<a id="next-07-independent-audit-r3-d"></a>
+###### NEXT-07 · R3 gói D · APPROVED
+
+**Goal.** Maintainer duyệt G40/G44/G45/G49/G50 theo ENG-R3-09 và
+ENG-R3-10. Nền `b164a16` giữ gói C và handoff Q121 `95d4679`, RI
+`3000958`, OMA `26aaa56`. Admission ghi SHA, merge-base, dirty scope
+và budget. [Guide R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#3-gói-thực-hiện-và-exit-gate)
+
+| Giao hợp đồng | Owner và thứ tự | Exit |
+| --- | --- | --- |
+| G40 · V4/V5 order compiler, full UTC calendar, callback emission | Q121 producer, OMA kiểm chronology, RI đọc provenance sau đó | Tape content, full clock và authoring context có identity, same-clock priority và future mutation có đối chứng |
+| G45 · Native currency ledger valuation và risk collateral | Q121 owner; OMA kiểm maintenance và RI đọc actual NAV | Oracle permutation và near-boundary, finite/overflow, checkpoint và đúng hai wheel |
+| G44/G50 · WFO/RI đọc account và số đo work | Q121 execution rồi RI fold/rights | Small Mode4/5, retention, holdout protection và work/cost đã ghim |
+| G49 · BAR1M route opt-in | OMA profile, Q121 runtime | Signal cutoff, coverage/gap, independent OHLC/OLHC và receipt readback |
+
+**Budget và cleanup.** Một worker offline, 300 giây mỗi roster nguồn
+hoặc installed, 600 giây một native build nếu cần. 3 GiB tăng thêm, sàn
+5 GiB và 100.000 inode. Giữ target và cache offline. Chỉ thu hồi scratch
+đã kiểm host trong lane `.maturin/next-07/audit-r3-package-d`. Kết quả
+gắn SHA/tree, JUnit, profile, evidence, debt và owner theo guide.
+[Handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh) · [Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)

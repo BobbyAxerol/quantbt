@@ -4653,10 +4653,16 @@ class NativeEventBackend:
         command_compile_ns = 0
         ignored_commands_after_end = 0
         quantity_preflight_summary = {"changed_count": 0, "dropped_count": 0, "dropped_orders": []}
+        provenance_batches = [] if (
+            self.config.chronology is not None and plan.keep_command_tape and not _return_score
+            and strategy_adapter.requirements.context_mode == "compatibility"
+        ) else None
 
         def record_scheduled(
             commands: Sequence[OrderCommand] = (),
             *,
+            callback: str,
+            effective_bar: int,
             count: Optional[int] = None,
             order_count: Optional[int] = None,
         ) -> None:
@@ -4675,6 +4681,12 @@ class NativeEventBackend:
             emitted_executable_command_count += command_count
             emitted_order_count += new_order_count
             if not _return_score:
+                if provenance_batches is not None and commands:
+                    start = len(emitted)
+                    provenance_batches.append((
+                        callback, int(idx[effective_bar - 1].value), int(idx[effective_bar].value),
+                        start, start + len(commands),
+                    ))
                 emitted.extend(commands)
                 emitted_audit_tape.extend(commands)
 
@@ -4744,6 +4756,8 @@ class NativeEventBackend:
         def schedule_reactive_batch(
             commands,
             effective_bar: int,
+            *,
+            callback: str = "on_bar_close",
         ) -> tuple[tuple[OrderCommand, ...], int]:
             nonlocal command_compile_ns
             compile_started_ns = perf_counter_ns()
@@ -4803,6 +4817,8 @@ class NativeEventBackend:
                 )
                 record_scheduled(
                     materialized,
+                    callback=callback,
+                    effective_bar=effective_bar,
                     count=len(commands),
                     order_count=numeric_order_count,
                 )
@@ -4827,7 +4843,7 @@ class NativeEventBackend:
                 from ..core.order_group_policy import validate_fill_group_commands
                 validate_fill_group_commands(scheduled,self.config.chronology,
                     self.config.native_backend,self.config.reactive_runtime)
-                record_scheduled(scheduled)
+                record_scheduled(scheduled, callback=callback, effective_bar=effective_bar)
                 session.schedule(effective_bar, quantize_reactive_schedule(scheduled))
             command_compile_ns += perf_counter_ns() - compile_started_ns
             return scheduled, ignored
@@ -4856,7 +4872,7 @@ class NativeEventBackend:
                 score_start_bar,
                 context=initial_context,
             )
-            scheduled, ignored = schedule_reactive_batch(initial_commands, score_start_bar + 1)
+            scheduled, ignored = schedule_reactive_batch(initial_commands, score_start_bar + 1, callback="initialize")
             ignored_commands_after_end += ignored
             if ignored:
                 record_outside_tape(
@@ -5126,6 +5142,16 @@ class NativeEventBackend:
                 "strategy_projection_fingerprint": execution_plan.projection_fingerprint,
             }
         )
+        if provenance_batches is not None:
+            from .native_event_chronological_tape import callback_tape_provenance
+            from ..core.wfo_contracts import strategy_fingerprint
+
+            final_result.metadata["chronological_command_provenance_v1"] = callback_tape_provenance(
+                chronology=self.config.chronology, idx=idx, symbols=symbol_list,
+                commands=emitted, batches=provenance_batches,
+                producer={"strategy_id": strategy_adapter.strategy_id,
+                          "strategy_fingerprint": strategy_fingerprint(type(strategy))},
+            )
         observability["oracle_verify_ns"] = int(oracle_verify_ns)
         if replay_result is not None:
             final_result.metadata["single_pass_replay_certified"] = True

@@ -1,5 +1,6 @@
 //! Shared collateral across separately held native position and cash books.
 use super::{types::*, validation::finite};
+use crate::account::finite_sum::FiniteSum;
 use crate::account::native_currency::FinancialResult;
 use std::collections::BTreeMap;
 
@@ -45,14 +46,14 @@ fn add_member_values(
     members: &[&RiskUnitReportV1],
     value: impl Fn(&RiskUnitReportV1) -> Option<f64>,
 ) -> FinancialResult<Option<f64>> {
-    let mut sum = 0.0;
+    let mut sum = FiniteSum::default();
     for member in members {
         let Some(amount) = value(member) else {
             return Ok(None);
         };
-        sum = finite(sum + amount)?;
+        sum.add(amount)?;
     }
-    Ok(Some(sum))
+    Ok(Some(sum.value()?))
 }
 
 #[cfg(test)]
