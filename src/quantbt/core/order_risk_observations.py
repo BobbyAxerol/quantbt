@@ -54,7 +54,7 @@ class OrderRiskObservationPlanV2:
             raise ValueError("order-risk observations V2 cannot reinterpret recorded facts")
         from .risk import (
             uses_bar1m_cross_margin, uses_binance_account_margin, uses_cross_margin, uses_portfolio_margin,
-            uses_okx_options_margin, uses_venue_linear,
+            uses_okx_account_margin, uses_okx_options_margin, uses_venue_linear,
         )
         pooled = uses_cross_margin(risk)
         if pooled and (bundle.package_bundle is not None
@@ -63,7 +63,8 @@ class OrderRiskObservationPlanV2:
         _validate_v2_policy(risk, allow_cross=pooled, allow_tiered=True,
                             allow_portfolio=uses_portfolio_margin(risk), allow_venue=uses_venue_linear(risk),
                             allow_binance_account=uses_binance_account_margin(risk),
-                            allow_okx_options=uses_okx_options_margin(risk))
+                            allow_okx_options=uses_okx_options_margin(risk),
+                            allow_okx_account=uses_okx_account_margin(risk))
         packages = getattr(bundle, 'package_bundle', None)
         for update in (() if packages is None else packages.risk_updates):
             _validate_v2_policy(update.request)
@@ -74,7 +75,7 @@ class OrderRiskObservationPlanV2:
 
 
 def _validate_v2_policy(risk, *, allow_cross=False, allow_tiered=False, allow_portfolio=False, allow_venue=False,
-                        allow_binance_account=False, allow_okx_options=False):
+                        allow_binance_account=False, allow_okx_options=False, allow_okx_account=False):
     methods = ("gross",)
     if allow_cross:
         methods += ("cross_gross",)
@@ -88,6 +89,8 @@ def _validate_v2_policy(risk, *, allow_cross=False, allow_tiered=False, allow_po
         methods = ("binance_account_margin",)
     if allow_okx_options:
         methods = ("okx_options_margin",)
+    if allow_okx_account:
+        methods = ("okx_account_margin",)
     if (not risk.profiles or any(p.method not in methods for p in risk.profiles)
             or bool(risk.scenarios) != (allow_portfolio or allow_okx_options) or risk.commitments or risk.planner is not None
             or risk.factor_bands):

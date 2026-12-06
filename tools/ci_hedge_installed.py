@@ -33,6 +33,7 @@ ROSTER = (
     "tests/risk_q12107/test_venue_linear_admission.py",
     "tests/risk_q12107/test_binance_account_margin.py",
     "tests/risk_q12107/test_okx_options_margin.py",
+    "tests/risk_q12107/test_venue_account_successor.py",
     "tests/apf_q12114/test_bridge.py",
     "tests/q12116/test_oma_bar1m_cross_pool_funding.py",
     "tests/families_q12112/test_triangle_venues.py",

@@ -249,6 +249,7 @@ impl CarrySessionV1 {
         }
         if next.lifecycle.lifecycle().is_working() {
             let mut actions = Vec::new();
+            let bound_quote = self.maintenance_quote(event, command.command_id);
             if !modeled_path
                 && self
                     .order_execution
@@ -281,7 +282,9 @@ impl CarrySessionV1 {
                 .current_liquidity
                 .values()
             {
-                if price_eligible(&next, &row.opportunity) {
+                if bound_quote.is_none_or(|id| row.opportunity.liquidity_id == id)
+                    && price_eligible(&next, &row.opportunity)
+                {
                     actions.push((
                         OrderActionV1::Match {
                             liquidity_id: row.opportunity.liquidity_id,

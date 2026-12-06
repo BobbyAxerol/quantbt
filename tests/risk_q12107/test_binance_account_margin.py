@@ -139,3 +139,43 @@ def test_explicit_liquidation_ioc_uses_binance_105_percent_threshold(cash, lots)
         quotes=(_quote(1, 10, -1, 2, 100),), events=(authority,)))
     assert point(result).position_lots == ((0, lots),)
     assert _fills(result) == ([(51, 0, 10, -2, "100")] if lots == 8 else [])
+
+
+def test_coin_m_holding_uses_coin_notional_tiers_and_index_inside_unified_admission():
+    from quantbt.core.risk import BINANCE_COIN_MARGIN_CAPABILITY, MaintenanceTierV1
+
+    base = portfolio(cash=1000)
+    data = base.financial
+    book = data.order_bundle
+    original = book.initial_risk.profiles[0]
+    first, second = original.futures
+    schedule = replace(second.schedule, basis="inverse_settlement_notional", tiers=(
+        MaintenanceTierV1(.20, .005), MaintenanceTierV1(1., .01, .001),
+    ))
+    profile = replace(original, futures=(first, replace(second, schedule=schedule)),
+                      policy_sha256=content_digest((original.policy_sha256, schedule)))
+    currencies = (*data.currencies[:2], replace(data.currencies[2], quantum="0.00001", principal_limit=0))
+    instruments = (data.instruments[0], replace(data.instruments[1], settlement=2, product="inverse", multiplier="100"))
+    marks = (data.marks[0], replace(data.marks[1], value=40_000.))
+    fx = (*data.fx[:2], replace(data.fx[2], value=41_000.))
+    initial = replace(book.initial_risk, profiles=(profile,), frame=replace(book.initial_risk.frame, marks=marks, fx=fx))
+    terminal = replace(initial, frame=replace(initial.frame, as_of=data.as_of))
+    first_market, _, spot = book.instruments
+    add = _command(42, 1, 0, 1, 1, 100)
+    book = replace(book, initial_risk=initial, instruments=(first_market, spot), scheduled_commands=(add,),
+                   opportunities=(_quote(1, 10, 1, 1, 100),))
+    request = FinancialExecutionRequestV1(financial=replace(data, instruments=instruments, currencies=currencies,
+        opening_positions=((0, 1, 100, 50_000., 0),),
+        opening_balances=((0, 1, (1000, 0, 0, 0, 0, 0, 0)), (0, 2, (10_000, 0, 0, 0, 0, 0, 0))),
+        order_bundle=book, risk_request=terminal, marks=marks, fx=fx))
+    assert BINANCE_COIN_MARGIN_CAPABILITY in request.handshake.required_capabilities
+    result = _simulate(request)
+    assert _fills(result) == [(42, 0, 10, 1, "100")]
+    risk = point(result)
+    # Inverse UPL: 100*100*(1/50000-1/40000) = -.05 BTC.
+    # Coin IM: .25*.1, coin MM: .25*.01-.001 before the distinct index conversion.
+    assert risk.eligible_collateral == pytest.approx(1000 * 1.001 * .99 + .05 * 41_000 * .95)
+    assert risk.initial_margin == pytest.approx(.025 * 41_000 + 10 * 1.001)
+    assert risk.maintenance_margin == pytest.approx(.0015 * 41_000 + .4 * 1.001)
+    assert risk.position_lots == ((0, 1), (1, 100))
+    assert risk.venue_policy == "binance_account_usdm_coinm_spot_margin_v1"

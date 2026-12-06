@@ -129,7 +129,7 @@ impl CarrySessionV1 {
                             },
                         },
                     )?);
-                    if self.binance_borrow_allowed(account, event.available_at, operations)? {
+                    if self.venue_borrow_allowed(account, event.available_at, operations)? {
                         trace.amount_count = *count;
                     } else {
                         operations.pop();

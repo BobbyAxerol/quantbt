@@ -209,6 +209,40 @@ class RiskScenario:
     collateral_factors: tuple[float, ...]
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxStressFrameV1:
+    anchor: RiskFrame
+    scenarios: tuple[RiskScenario, ...]
+    deltas: tuple[float | None, ...]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxSpotOffsetV1:
+    unit_id: int
+    currency: int
+    maximum_spot_in_use: float
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxLoanScheduleV1:
+    currency: int
+    initial_rate: float
+    maintenance: tuple[CollateralTier, ...]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxAccountRiskProfileV1(RiskProfile):
+    """Time-indexed derivatives grids, modeled held spot offset and native MR8 debt."""
+
+    source_sha256: str
+    policy_sha256: str
+    units: tuple[OkxOptionRiskUnitV1, ...]
+    grids: tuple[OkxStressFrameV1, ...]
+    spot_offsets: tuple[OkxSpotOffsetV1, ...] = ()
+    loans: tuple[OkxLoanScheduleV1, ...] = ()
+    method: str = field(default="okx_account_margin", init=False)
+
+
 @dataclass(frozen=True, slots=True)
 class RiskObligation:
     obligation_id: int
@@ -283,7 +317,7 @@ class RiskFactorBand:
 class RiskRequest:
     frame: RiskFrame
     profiles: tuple[RiskProfile | CrossMarginRiskProfileV1 | TieredMaintenanceRiskProfileV1
-                    | PortfolioMarginRiskProfileV1 | VenueLinearRiskProfileV1 | BinanceAccountRiskProfileV1 | OkxOptionsRiskProfileV1, ...]
+                    | PortfolioMarginRiskProfileV1 | VenueLinearRiskProfileV1 | BinanceAccountRiskProfileV1 | OkxOptionsRiskProfileV1 | OkxAccountRiskProfileV1, ...]
     scenarios: tuple[RiskScenario, ...] = ()
     obligations: tuple[RiskObligation, ...] = ()
     horizons: tuple[int, ...] = ()
@@ -295,9 +329,11 @@ class RiskRequest:
 PORTFOLIO_MARGIN_CAPABILITY = "financial_joint_portfolio_margin_v1"
 VENUE_LINEAR_CAPABILITY = "financial_venue_linear_admission_v1"
 BINANCE_ACCOUNT_MARGIN_CAPABILITY = "financial_binance_account_margin_v1"
+BINANCE_COIN_MARGIN_CAPABILITY = "financial_binance_coin_m_account_margin_v1"
 
 
 OKX_OPTIONS_MARGIN_CAPABILITY = "financial_okx_options_margin_v1"
+OKX_ACCOUNT_MARGIN_CAPABILITY = "financial_okx_account_margin_v1"
 
 
 def uses_okx_options_margin(request):
@@ -309,6 +345,15 @@ def uses_okx_options_margin(request):
     return any(type(profile) is OkxOptionsRiskProfileV1 for profile in request.profiles)
 
 
+def uses_okx_account_margin(request):
+    if request is None:
+        return False
+    if any((type(profile) is OkxAccountRiskProfileV1) != (profile.method == "okx_account_margin")
+           for profile in request.profiles):
+        raise ValueError("OKX account margin requires an exact OkxAccountRiskProfileV1")
+    return any(type(profile) is OkxAccountRiskProfileV1 for profile in request.profiles)
+
+
 def required_okx_options_capabilities(financial):
     from ..contracts._shared import require_digest
     from .financial_audit import FinancialAuditedReplayRequestV2
@@ -317,24 +362,31 @@ def required_okx_options_capabilities(financial):
     orders = financial.order_bundle
     initial = None if orders is None else orders.initial_risk
     terminal = financial.risk_request
-    live, report = uses_okx_options_margin(initial), uses_okx_options_margin(terminal)
+    dynamic = uses_okx_account_margin(initial)
+    dynamic_report = uses_okx_account_margin(terminal)
+    live = uses_okx_options_margin(initial) or dynamic
+    report = uses_okx_options_margin(terminal) or dynamic_report
     if not live and not report:
         return ()
+    actions = ("mark", "fx", "order_maintenance_ioc_v1")
+    if dynamic:
+        actions += ("borrow_terms", "borrow", "repay", "accrue")
     carry = () if financial.carry_bundle is None else financial.carry_bundle.events
     if (not live or not report or type(financial) is not FinancialAuditedReplayRequestV2
             or financial.admission != "model_proposal" or len(financial.accounts) != 1
             or type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
             or not orders.instruments or orders.recorded_reports or orders.fee_profiles
-            or any(binding.kind != "position" for binding in orders.instruments)
-            or any(currency.principal_limit for currency in financial.currencies)
+            or (not dynamic and any(binding.kind != "position" for binding in orders.instruments))
+            or (not dynamic and any(currency.principal_limit for currency in financial.currencies))
             or any((orders.liquidity_bundle, orders.algorithm_bundle, orders.package_bundle,
                     orders.business_response_plan, orders.definition_events, financial.operations,
                     financial.product_bundle, financial.observation_plan))
-            or any(row.kind not in ("mark", "fx", "order_maintenance_ioc_v1") for row in carry)
+            or any(row.kind not in actions for row in carry)
             or any(row.product not in ("linear", "premium") for row in financial.instruments)):
         raise ValueError("OKX options margin requires audited V2 net derivatives and a fixed stress grid")
     if (len(initial.profiles) != 1 or initial.profiles != terminal.profiles
-            or terminal.frame.as_of != financial.as_of or not initial.scenarios
+            or dynamic != dynamic_report or terminal.frame.as_of != financial.as_of
+            or bool(initial.scenarios) == dynamic
             or tuple(replace(s, frame=replace(s.frame, as_of=terminal.frame.as_of)) for s in initial.scenarios)
             != terminal.scenarios
             or any(r.frame.risk_currency != financial.reporting_currency or r.obligations
@@ -349,7 +401,8 @@ def required_okx_options_capabilities(financial):
         for unit in profile.units
     ):
         raise ValueError("OKX options margin requires typed risk units and contract charges")
-    return (OKX_OPTIONS_MARGIN_CAPABILITY, "financial_stream_committed_risk_report_v1")
+    capability = OKX_ACCOUNT_MARGIN_CAPABILITY if dynamic else OKX_OPTIONS_MARGIN_CAPABILITY
+    return (capability, "financial_stream_committed_risk_report_v1")
 
 
 def uses_binance_account_margin(request):
@@ -379,9 +432,12 @@ def required_binance_account_capabilities(financial):
             or any((orders.liquidity_bundle, orders.algorithm_bundle, orders.package_bundle,
                     orders.business_response_plan, orders.definition_events,
                     financial.product_bundle, financial.observation_plan))
-            or any(instrument.product != "linear" or instrument.price_domain != "positive"
+            or any(instrument.product not in ("linear", "inverse") or instrument.price_domain != "positive"
                    for instrument in financial.instruments)):
-        raise ValueError("Binance account margin requires ordinary native spot or USD-M orders on one audited net account")
+        raise ValueError("Binance account margin requires one audited net account with qualified futures and spot")
+    coin_positions = {i for i, instrument in enumerate(financial.instruments) if instrument.product == "inverse"}
+    if any(binding.instrument in coin_positions for binding in orders.instruments):
+        raise ValueError("Binance COIN-M account margin currently requires opening inverse positions")
     if (len(initial.profiles) != 1 or initial.profiles != terminal.profiles
             or terminal.frame.as_of != financial.as_of
             or any(r.frame.risk_currency != financial.reporting_currency or r.scenarios or r.obligations
@@ -393,7 +449,8 @@ def required_binance_account_capabilities(financial):
     if (type(profile.futures) is not tuple or any(type(row) is not BinanceFuturesMarginV1 for row in profile.futures)
             or type(profile.loans) is not tuple or any(type(row) is not BinanceLoanMarginV1 for row in profile.loans)):
         raise ValueError("Binance account margin schedules require typed futures and loan rules")
-    return (BINANCE_ACCOUNT_MARGIN_CAPABILITY, "financial_stream_committed_risk_report_v1")
+    coin_caps = (BINANCE_COIN_MARGIN_CAPABILITY,) if coin_positions else ()
+    return (BINANCE_ACCOUNT_MARGIN_CAPABILITY, "financial_stream_committed_risk_report_v1", *coin_caps)
 
 
 def uses_venue_linear(request):

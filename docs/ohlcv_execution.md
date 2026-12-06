@@ -582,6 +582,17 @@ capability negotiation before opening a session. [Profile, examples and
 limits](../upgrade/QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
 [Installed phase evidence](../upgrade/implement.md#next-07-delayed-cross-pool-exit)
 
+### Multiple delayed mandates with separate settlement wallets
+
+Use `bar1m_cross_pool_multi_delay_v1` with the optional two-market
+pool. It accepts up to four distinct detection/arrival pairs across
+seals. Each quote can serve one mandate. A later IOC reassesses the
+same pool after earlier fills and fees. For separate wallets, declare
+the second quote asset and bind the FX source for each settlement at
+each cursor. A qualified funding pair can settle before the first
+arrival. A later arrival reads that same payment from the ledger.
+[Profile and deterministic examples](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--chạy-chung-settlement-mandate-và-mở-rộng-venue-risk).
+
 ### Physical hedge traders and delayed maintenance on one market
 
 Use a qualified native companion with

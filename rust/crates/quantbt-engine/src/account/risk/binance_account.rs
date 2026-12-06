@@ -1,4 +1,4 @@
-//! The USD-M and spot Cross Margin subset of Binance unified account margin.
+//! Unified account margin for USD-M, COIN-M positions and spot Cross Margin.
 
 use super::{
     assessment::tier_value,
@@ -58,14 +58,18 @@ pub(super) fn validate(
         let schedule = &futures.schedule;
         tiered::validate(account, schedule)?;
         if schedule.instrument.0 as usize != ordinal
-            || !matches!(schedule.basis, RiskMaintenanceBasisV1::SettlementNotional)
+            || !matches!(
+                schedule.basis,
+                RiskMaintenanceBasisV1::SettlementNotional
+                    | RiskMaintenanceBasisV1::InverseSettlementNotional
+            )
             || !(0.0 < futures.initial_rate && futures.initial_rate <= 1.0)
             || schedule
                 .tiers
                 .iter()
                 .any(|tier| tier.rate > futures.initial_rate)
         {
-            return invalid("Binance account USD-M initial margin or maintenance tiers");
+            return invalid("Binance account futures initial margin or maintenance tiers");
         }
     }
     let mut loans = std::collections::BTreeSet::new();
@@ -129,7 +133,7 @@ pub(super) fn assess(
     for row in &valuation.positions {
         let (_, instrument, side) = split_position_key_v1(row.key)?;
         if side != PositionSideV1::Net {
-            return invalid("Binance account margin requires net USD-M positions");
+            return invalid("Binance account margin requires net futures positions");
         }
         let Some(upl) = row.economic_value_native else {
             return Ok(None);
@@ -158,8 +162,12 @@ pub(super) fn assess(
         else {
             return Ok(None);
         };
-        futures_im =
-            finite(futures_im + row.multiplier_units.abs() * mark * index * terms.initial_rate)?;
+        let inverse = matches!(
+            terms.schedule.basis,
+            RiskMaintenanceBasisV1::InverseSettlementNotional
+        );
+        let notional = tiered::settlement_notional(row.multiplier_units.abs(), mark, inverse)?;
+        futures_im = finite(futures_im + notional * index * terms.initial_rate)?;
         futures_mm = finite(futures_mm + mm)?;
     }
 

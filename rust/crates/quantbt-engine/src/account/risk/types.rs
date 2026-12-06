@@ -19,6 +19,7 @@ pub enum RiskMethodV1 {
     VenueLinear(std::sync::Arc<RiskVenueLinearPolicyV1>),
     BinanceAccount(std::sync::Arc<RiskBinanceAccountPolicyV1>),
     OkxOptions(std::sync::Arc<RiskOkxOptionsPolicyV1>),
+    OkxAccount(std::sync::Arc<RiskOkxAccountPolicyV1>),
 }
 
 impl RiskMethodV1 {
@@ -46,7 +47,11 @@ impl RiskMethodV1 {
     }
 
     pub const fn is_okx_options(&self) -> bool {
-        matches!(self, Self::OkxOptions(_))
+        matches!(self, Self::OkxOptions(_) | Self::OkxAccount(_))
+    }
+
+    pub const fn is_okx_account(&self) -> bool {
+        matches!(self, Self::OkxAccount(_))
     }
 
     pub const fn is_venue_admission(&self) -> bool {
@@ -68,6 +73,8 @@ pub enum RiskMaintenanceBasisV1 {
         contract_multiplier: quantbt_domain::quantity_contract::ExactDecimalV1,
     },
     SettlementNotional,
+    /// Base settlement amount for inverse contracts, with deduction in the same coin.
+    InverseSettlementNotional,
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -175,12 +182,45 @@ pub struct RiskOkxOptionsPolicyV1 {
     pub units: Vec<RiskOkxOptionUnitV1>,
 }
 
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskOkxStressFrameV1 {
+    pub anchor: FinancialValuationFrameV1,
+    pub scenarios: Vec<RiskScenarioV1>,
+    /// Option delta per native multiplier unit, in underlying units.
+    pub deltas: Vec<Option<f64>>,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskOkxSpotOffsetV1 {
+    pub unit_id: u64,
+    pub currency: CurrencyId,
+    pub maximum_spot_in_use: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskOkxLoanScheduleV1 {
+    pub currency: CurrencyId,
+    pub initial_rate: f64,
+    pub maintenance: Vec<RiskCollateralTierV1>,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskOkxAccountPolicyV1 {
+    pub source_sha256: String,
+    pub policy_sha256: String,
+    pub units: Vec<RiskOkxOptionUnitV1>,
+    pub grids: Vec<RiskOkxStressFrameV1>,
+    pub spot_offsets: Vec<RiskOkxSpotOffsetV1>,
+    pub loans: Vec<RiskOkxLoanScheduleV1>,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct RiskOkxOptionUnitAssessmentV1 {
     pub unit_id: u64,
     pub stresses: [f64; OKX_STRESS_COMPONENTS.len()],
     pub reduction_floor: f64,
     pub maintenance_margin: f64,
+    pub spot_in_use: f64,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -188,6 +228,9 @@ pub struct RiskOkxOptionsAssessmentV1 {
     pub units: Vec<RiskOkxOptionUnitAssessmentV1>,
     pub initial_margin: f64,
     pub maintenance_margin: f64,
+    pub borrow_initial: f64,
+    pub borrow_maintenance: f64,
+    pub grid_as_of: i64,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]

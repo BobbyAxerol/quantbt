@@ -102,11 +102,17 @@ pub(super) fn validate_risk_request_through(
         if let RiskMethodV1::BinanceAccount(policy) = &profile.method {
             super::binance_account::validate(account, request, profile, policy)?;
         }
+        if let RiskMethodV1::OkxAccount(policy) = &profile.method {
+            super::okx_account::validate(account, request, profile, policy)?;
+        }
         if let RiskMethodV1::OkxOptions(policy) = &profile.method {
             super::okx_options::validate(account, request, profile, policy)?;
         }
         if let RiskMethodV1::TieredGross(schedule) = &profile.method {
-            if p.maintenance_rate != 0.0
+            if matches!(
+                &schedule.basis,
+                RiskMaintenanceBasisV1::InverseSettlementNotional
+            ) || p.maintenance_rate != 0.0
                 || p.maintenance_addon != 0.0
                 || !request.scenarios.is_empty()
                 || request.planner.is_some()

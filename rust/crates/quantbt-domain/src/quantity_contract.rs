@@ -401,11 +401,45 @@ impl DecimalQuantumV1 {
         denominator: i64,
         mode: RoundingMode,
     ) -> NumericResult<i64> {
-        if denominator <= 0 || factors.is_empty() || factors.len() > 8 {
+        self.product_count_with_ratio(
+            factors,
+            i128::from(numerator),
+            i128::from(denominator),
+            mode,
+        )
+    }
+
+    /// Compare or post a product divided by a positive decimal price without
+    /// first rounding the reciprocal (for example an inverse contract).
+    pub fn product_divided_count(
+        self,
+        factors: &[ExactDecimalV1],
+        numerator: i64,
+        divisor: ExactDecimalV1,
+        mode: RoundingMode,
+    ) -> NumericResult<i64> {
+        let price = divisor.ratio();
+        if price.numerator <= 0 {
+            return Err(error("INVALID_NUMBER", "product divisor"));
+        }
+        self.product_count_with_ratio(
+            factors,
+            checked(i128::from(numerator).checked_mul(price.denominator))?,
+            price.numerator,
+            mode,
+        )
+    }
+
+    fn product_count_with_ratio(
+        self,
+        factors: &[ExactDecimalV1],
+        mut n: i128,
+        mut d: i128,
+        mode: RoundingMode,
+    ) -> NumericResult<i64> {
+        if d <= 0 || factors.is_empty() || factors.len() > 8 {
             return Err(error("INVALID_NUMBER", "product ratio"));
         }
-        let mut n = i128::from(numerator);
-        let mut d = i128::from(denominator);
         for factor in factors {
             let value = factor.ratio();
             let left = gcd(n.abs(), value.denominator);

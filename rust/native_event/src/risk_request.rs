@@ -60,6 +60,7 @@ fn maintenance_schedule(v: &Bound<'_, PyAny>) -> PyResult<RiskMaintenanceSchedul
             contract_multiplier: exact(v, "contract_multiplier")?,
         },
         "settlement_notional" => RiskMaintenanceBasisV1::SettlementNotional,
+        "inverse_settlement_notional" => RiskMaintenanceBasisV1::InverseSettlementNotional,
         _ => return Err(error("unsupported tiered maintenance basis")),
     };
     let mut tiers = Vec::new();
@@ -101,11 +102,8 @@ fn venue_linear(v: &Bound<'_, PyAny>) -> PyResult<RiskVenueLinearPolicyV1> {
     })
 }
 
-fn okx_options(
-    v: &Bound<'_, PyAny>,
-    template: &FinancialValuationFrameV1,
-) -> PyResult<RiskOkxOptionsPolicyV1> {
-    let units = rows(v, "units", 32)?
+fn okx_units(v: &Bound<'_, PyAny>) -> PyResult<Vec<RiskOkxOptionUnitV1>> {
+    rows(v, "units", 32)?
         .iter()
         .map(|unit| {
             let groups = unit.getattr("stress")?;
@@ -131,12 +129,91 @@ fn okx_options(
                 maximum_raw_charge_usd: unit.getattr("maximum_raw_charge_usd")?.extract()?,
             })
         })
-        .collect::<PyResult<_>>()?;
+        .collect()
+}
+
+fn okx_options(
+    v: &Bound<'_, PyAny>,
+    template: &FinancialValuationFrameV1,
+) -> PyResult<RiskOkxOptionsPolicyV1> {
     Ok(RiskOkxOptionsPolicyV1 {
         anchor: frame(&v.getattr("anchor")?, template)?,
         source_sha256: v.getattr("source_sha256")?.extract()?,
         policy_sha256: v.getattr("policy_sha256")?.extract()?,
-        units,
+        units: okx_units(v)?,
+    })
+}
+
+fn scenario(
+    value: &Bound<'_, PyAny>,
+    template: &FinancialValuationFrameV1,
+) -> PyResult<RiskScenarioV1> {
+    Ok(RiskScenarioV1 {
+        scenario_id: unsigned(int_attr(value, "scenario_id")?)?,
+        frame: frame(&value.getattr("frame")?, template)?,
+        collateral_factors: rows(value, "collateral_factors", template.fx_to_reporting.len())?
+            .iter()
+            .map(|f| f.extract())
+            .collect::<PyResult<_>>()?,
+    })
+}
+
+fn okx_account(
+    value: &Bound<'_, PyAny>,
+    template: &FinancialValuationFrameV1,
+) -> PyResult<RiskOkxAccountPolicyV1> {
+    let currencies = template.fx_to_reporting.len();
+    Ok(RiskOkxAccountPolicyV1 {
+        source_sha256: value.getattr("source_sha256")?.extract()?,
+        policy_sha256: value.getattr("policy_sha256")?.extract()?,
+        units: okx_units(value)?,
+        grids: rows(value, "grids", 32)?
+            .iter()
+            .map(|row| {
+                let anchor = frame(&row.getattr("anchor")?, template)?;
+                let scenarios = rows(row, "scenarios", RISK_MAX_SCENARIOS_V1)?
+                    .iter()
+                    .map(|row| scenario(row, &anchor))
+                    .collect::<PyResult<_>>()?;
+                let deltas = rows(row, "deltas", template.instrument_marks.len())?
+                    .iter()
+                    .map(|delta| delta.extract())
+                    .collect::<PyResult<_>>()?;
+                Ok(RiskOkxStressFrameV1 {
+                    anchor,
+                    scenarios,
+                    deltas,
+                })
+            })
+            .collect::<PyResult<_>>()?,
+        spot_offsets: rows(value, "spot_offsets", currencies)?
+            .iter()
+            .map(|row| {
+                Ok(RiskOkxSpotOffsetV1 {
+                    unit_id: unsigned(int_attr(row, "unit_id")?)?,
+                    currency: currency(int_attr(row, "currency")?)?,
+                    maximum_spot_in_use: row.getattr("maximum_spot_in_use")?.extract()?,
+                })
+            })
+            .collect::<PyResult<_>>()?,
+        loans: rows(value, "loans", currencies)?
+            .iter()
+            .map(|row| {
+                Ok(RiskOkxLoanScheduleV1 {
+                    currency: currency(int_attr(row, "currency")?)?,
+                    initial_rate: row.getattr("initial_rate")?.extract()?,
+                    maintenance: rows(row, "maintenance", 64)?
+                        .iter()
+                        .map(|tier| {
+                            Ok(RiskCollateralTierV1 {
+                                upper_bound: tier.getattr("upper_bound")?.extract()?,
+                                factor: tier.getattr("factor")?.extract()?,
+                            })
+                        })
+                        .collect::<PyResult<_>>()?,
+                })
+            })
+            .collect::<PyResult<_>>()?,
     })
 }
 
@@ -152,6 +229,9 @@ fn profile(v: &Bound<'_, PyAny>, template: &FinancialValuationFrameV1) -> PyResu
         "venue_linear" => RiskMethodV1::VenueLinear(std::sync::Arc::new(venue_linear(
             &v.getattr("venue_policy")?,
         )?)),
+        "okx_account_margin" => {
+            RiskMethodV1::OkxAccount(std::sync::Arc::new(okx_account(v, template)?))
+        }
         "okx_options_margin" => {
             RiskMethodV1::OkxOptions(std::sync::Arc::new(okx_options(v, template)?))
         }
@@ -341,23 +421,15 @@ pub(crate) fn lower_record(
         .collect::<PyResult<_>>()?;
     let mut scenarios = Vec::new();
     for s in rows(v, "scenarios", RISK_MAX_SCENARIOS_V1)? {
-        let factors = rows(&s, "collateral_factors", base.fx_to_reporting.len())?
-            .iter()
-            .map(|f| f.extract::<f64>())
-            .collect::<PyResult<_>>()?;
-        let scenario_frame = frame(&s.getattr("frame")?, &base)?;
+        let scenario = scenario(&s, &base)?;
         if profiles.iter().any(|p| p.method.is_pooled_scenario())
-            && scenario_frame.as_of != base.as_of
+            && scenario.frame.as_of != base.as_of
         {
             return Err(error(
                 "joint portfolio margin scenario frontier differs from base",
             ));
         }
-        scenarios.push(RiskScenarioV1 {
-            scenario_id: unsigned(int_attr(&s, "scenario_id")?)?,
-            frame: scenario_frame,
-            collateral_factors: factors,
-        });
+        scenarios.push(scenario);
     }
     let mut obligations = Vec::new();
     for o in rows(v, "obligations", 4096)? {

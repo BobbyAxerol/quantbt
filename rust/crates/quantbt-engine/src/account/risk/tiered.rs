@@ -28,8 +28,17 @@ pub(super) fn validate(
         .instruments
         .get(schedule.instrument.0 as usize)
         .ok_or(FinancialErrorV1::UnknownInstrument)?;
-    if definition.product != FinancialProductV1::Linear {
-        return invalid("tiered maintenance requires a linear instrument");
+    if !matches!(
+        (&schedule.basis, definition.product),
+        (
+            RiskMaintenanceBasisV1::InverseSettlementNotional,
+            FinancialProductV1::Inverse
+        ) | (
+            RiskMaintenanceBasisV1::Lots { .. } | RiskMaintenanceBasisV1::SettlementNotional,
+            FinancialProductV1::Linear
+        )
+    ) {
+        return invalid("tiered maintenance basis does not match instrument product");
     }
     let lot_basis = matches!(&schedule.basis, RiskMaintenanceBasisV1::Lots { .. });
     if let RiskMaintenanceBasisV1::Lots {
@@ -135,7 +144,11 @@ pub(super) fn maintenance_for_instrument<'a>(
     ) else {
         return Ok(None);
     };
-    let notional = finite(gross_units * mark)?;
+    let inverse = matches!(
+        &schedule.basis,
+        RiskMaintenanceBasisV1::InverseSettlementNotional
+    );
+    let notional = settlement_notional(gross_units, mark, inverse)?;
     for tier in &schedule.tiers {
         let notional = match &schedule.basis {
             RiskMaintenanceBasisV1::Lots { .. } => {
@@ -144,8 +157,16 @@ pub(super) fn maintenance_for_instrument<'a>(
                 }
                 notional
             }
-            RiskMaintenanceBasisV1::SettlementNotional => {
-                match notional_order(notional, tier.upper_bound, definition, gross_lots, mark) {
+            RiskMaintenanceBasisV1::SettlementNotional
+            | RiskMaintenanceBasisV1::InverseSettlementNotional => {
+                match notional_order(
+                    notional,
+                    tier.upper_bound,
+                    definition,
+                    gross_lots,
+                    mark,
+                    inverse,
+                ) {
                     Ordering::Greater => continue,
                     Ordering::Equal => tier.upper_bound,
                     Ordering::Less => notional,
@@ -158,12 +179,17 @@ pub(super) fn maintenance_for_instrument<'a>(
     invalid("position exceeds declared maintenance tiers")
 }
 
+pub(super) fn settlement_notional(units: f64, mark: f64, inverse: bool) -> FinancialResult<f64> {
+    finite(if inverse { units / mark } else { units * mark })
+}
+
 fn notional_order(
     notional: f64,
     boundary: f64,
     definition: &FinancialInstrumentV1,
     lots: i64,
     mark: f64,
+    inverse: bool,
 ) -> Ordering {
     let binary_order = notional.total_cmp(&boundary);
     // At most two binary conversions and two multiplications can obscure an
@@ -172,7 +198,7 @@ fn notional_order(
     if (notional - boundary).abs() > boundary * 4.0 * f64::EPSILON {
         return binary_order;
     }
-    exact_notional_order(boundary, definition, lots, mark).unwrap_or(binary_order)
+    exact_notional_order(boundary, definition, lots, mark, inverse).unwrap_or(binary_order)
 }
 
 fn exact_notional_order(
@@ -180,15 +206,21 @@ fn exact_notional_order(
     definition: &FinancialInstrumentV1,
     lots: i64,
     mark: f64,
+    inverse: bool,
 ) -> NumericResult<Ordering> {
     let quantity = definition.quantity_quantum.amount(lots)?;
     let quantity = ExactDecimalV1::new(quantity.coefficient().abs(), quantity.scale())?;
-    let factors = [quantity, definition.multiplier, mark.to_string().parse()?];
+    let mark = mark.to_string().parse()?;
     let threshold = DecimalQuantumV1::new(boundary.to_string().parse()?)?;
-    let ceiling = threshold.product_ratio_count(&factors, 1, 1, RoundingMode::Ceiling)?;
-    if ceiling > 1 {
+    let count = |mode| {
+        if inverse {
+            threshold.product_divided_count(&[quantity, definition.multiplier], 1, mark, mode)
+        } else {
+            threshold.product_ratio_count(&[quantity, definition.multiplier, mark], 1, 1, mode)
+        }
+    };
+    if count(RoundingMode::Ceiling)? > 1 {
         return Ok(Ordering::Greater);
     }
-    let floor = threshold.product_ratio_count(&factors, 1, 1, RoundingMode::Floor)?;
-    Ok(floor.cmp(&1))
+    Ok(count(RoundingMode::Floor)?.cmp(&1))
 }

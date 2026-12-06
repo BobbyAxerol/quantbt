@@ -40,6 +40,11 @@ pub(crate) fn lower_request(
         .into_iter()
         .flatten()
         .any(|r| r.profiles.iter().any(|p| p.method.is_binance_account()));
+    let okx_account = [&initial, &risk]
+        .into_iter()
+        .flatten()
+        .any(|r| r.profiles.iter().any(|p| p.method.is_okx_account()));
+    let loan_authority = binance_account || okx_account;
     let okx_options = [&initial, &risk]
         .into_iter()
         .flatten()
@@ -74,11 +79,11 @@ pub(crate) fn lower_request(
                         false
                     }
                     CarryActionV1::BorrowTerms { terms, .. } => {
-                        !binance_account || terms.law.order_quota().is_some()
+                        !loan_authority || terms.law.order_quota().is_some()
                     }
                     CarryActionV1::Borrow { .. }
                     | CarryActionV1::Repay { .. }
-                    | CarryActionV1::Accrue { .. } => !binance_account,
+                    | CarryActionV1::Accrue { .. } => !loan_authority,
                     CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_)) => {
                         !binance_account && !okx_options
                     }

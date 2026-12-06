@@ -55,10 +55,18 @@ pub(super) fn validate(
     {
         return invalid("OKX derivatives margin requires a fixed-cutoff, no-borrow risk grid");
     }
-    let scenarios: BTreeSet<_> = request.scenarios.iter().map(|s| s.scenario_id).collect();
+    validate_units(account, &policy.units, &request.scenarios)
+}
+
+pub(super) fn validate_units(
+    account: &FinancialAccountV1,
+    units: &[RiskOkxOptionUnitV1],
+    scenarios: &[RiskScenarioV1],
+) -> FinancialResult<()> {
+    let scenarios: BTreeSet<_> = scenarios.iter().map(|s| s.scenario_id).collect();
     let mut unit_ids = BTreeSet::new();
     let mut instruments = BTreeSet::new();
-    for unit in &policy.units {
+    for unit in units {
         if !unit_ids.insert(unit.unit_id)
             || unit.contracts.is_empty()
             || !nonnegative(unit.maximum_raw_charge_usd)
@@ -92,7 +100,10 @@ pub(super) fn validate(
     Ok(())
 }
 
-fn qualified_grid(anchor: &FinancialValuationFrameV1, current: &FinancialValuationFrameV1) -> bool {
+pub(super) fn qualified_grid(
+    anchor: &FinancialValuationFrameV1,
+    current: &FinancialValuationFrameV1,
+) -> bool {
     anchor
         .instrument_marks
         .iter()
@@ -130,6 +141,26 @@ pub(super) fn assess(
     if !qualified_grid(&policy.anchor, &request.frame) {
         return Ok(None);
     }
+    assess_grid(
+        account,
+        base,
+        &request.frame,
+        &request.scenarios,
+        valuations,
+        policy.units.as_slice(),
+        &BTreeMap::new(),
+    )
+}
+
+pub(super) fn assess_grid(
+    account: &FinancialAccountV1,
+    base: &FinancialValuationV1,
+    frame: &FinancialValuationFrameV1,
+    scenarios: &[RiskScenarioV1],
+    valuations: &[FinancialValuationV1],
+    declared: &[RiskOkxOptionUnitV1],
+    spot_offsets: &BTreeMap<u64, (quantbt_domain::ids::CurrencyId, f64)>,
+) -> FinancialResult<Option<RiskOkxOptionsAssessmentV1>> {
     let positions = base
         .positions
         .iter()
@@ -141,15 +172,15 @@ pub(super) fn assess(
             Ok((instrument, row))
         })
         .collect::<FinancialResult<BTreeMap<_, _>>>()?;
-    let indexes: BTreeMap<_, _> = request
-        .scenarios
+    let indexes: BTreeMap<_, _> = scenarios
         .iter()
         .enumerate()
         .map(|(i, row)| (row.scenario_id, i))
         .collect();
     let mut margin = 0.0;
-    let mut units = Vec::with_capacity(policy.units.len());
-    for unit in &policy.units {
+    let mut units = Vec::with_capacity(declared.len());
+    for unit in declared {
+        let spot = spot_offsets.get(&unit.unit_id);
         let mut floor = 0.0;
         for contract in &unit.contracts {
             let lots = account
@@ -170,8 +201,8 @@ pub(super) fn assess(
             return Ok(None);
         }
         let mut stresses = [0.0_f64; OKX_STRESS_COMPONENTS.len()];
-        for (worst, scenarios) in stresses.iter_mut().zip(&unit.scenarios) {
-            for id in scenarios {
+        for (worst, ids) in stresses.iter_mut().zip(&unit.scenarios) {
+            for id in ids {
                 let i = indexes[id];
                 let mut loss = 0.0;
                 for contract in &unit.contracts {
@@ -185,12 +216,23 @@ pub(super) fn assess(
                     else {
                         return invalid("OKX scenario position identity differs from native book");
                     };
-                    let Some((before, after)) = position_value(base, &request.frame)
-                        .zip(position_value(scenario, &request.scenarios[i].frame))
+                    let Some((before, after)) = position_value(base, frame)
+                        .zip(position_value(scenario, &scenarios[i].frame))
                     else {
                         return Ok(None);
                     };
                     loss = finite(loss + finite(before - after)?)?;
+                }
+                if let Some(&(currency, amount)) = spot {
+                    let index = currency.0 as usize;
+                    let Some((before, after)) =
+                        current_price(frame.fx_to_reporting[index], frame.as_of).zip(
+                            current_price(scenarios[i].frame.fx_to_reporting[index], frame.as_of),
+                        )
+                    else {
+                        return Ok(None);
+                    };
+                    loss = finite(loss + amount * (before - after))?;
                 }
                 *worst = worst.max(loss);
             }
@@ -205,11 +247,15 @@ pub(super) fn assess(
             stresses,
             reduction_floor: floor,
             maintenance_margin: maintenance,
+            spot_in_use: spot.map_or(0.0, |(_, count)| *count),
         });
     }
     Ok(Some(RiskOkxOptionsAssessmentV1 {
         units,
         initial_margin: finite(1.3 * margin)?,
         maintenance_margin: margin,
+        borrow_initial: 0.0,
+        borrow_maintenance: 0.0,
+        grid_as_of: frame.as_of,
     }))
 }

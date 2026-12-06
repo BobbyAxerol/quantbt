@@ -4,6 +4,7 @@ mod binance_account;
 mod cache;
 mod envelope;
 mod liquidity;
+mod okx_account;
 mod okx_options;
 mod planner;
 mod pools;

@@ -124,7 +124,7 @@ impl CarrySessionV1 {
         if risk
             .profiles
             .iter()
-            .any(|profile| profile.method.is_binance_account())
+            .any(|profile| profile.method.is_binance_account() || profile.method.is_okx_account())
         {
             self.pending_order_risk(&mut request, Some(authority.order_id), &[], |account| {
                 account == authority.account
@@ -280,29 +280,59 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         command_id: u64,
     ) -> Option<&OrderMaintenanceCheckV1> {
+        match &self.maintenance_source_event(event, command_id)?.action {
+            CarryActionV1::Order(
+                OrderActionV1::MaintenanceCheck(authority)
+                | OrderActionV1::MaintenanceCheckBySide { authority, .. },
+            ) => Some(authority),
+            _ => None,
+        }
+    }
+
+    pub(in crate::account::carry::orders) fn maintenance_quote(
+        &self,
+        event: &CarryEventV1,
+        command_id: u64,
+    ) -> Option<u64> {
+        let source = self.maintenance_source_event(event, command_id)?;
+        source
+            .causes
+            .iter()
+            .find_map(|cause| match &self.economic.get(cause)?.action {
+                CarryActionV1::Order(OrderActionV1::Opportunity(quote)) => Some(quote.liquidity_id),
+                _ => None,
+            })
+    }
+
+    fn maintenance_source_event(
+        &self,
+        event: &CarryEventV1,
+        command_id: u64,
+    ) -> Option<&CarryEventV1> {
         if let CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
             action: ModeledBarProtectionActionV1::MaintenanceOrder { source_event, .. },
             ..
         }) = &event.action
         {
-            return match &self.economic.get(source_event)?.action {
+            let source = self.economic.get(source_event)?;
+            return match &source.action {
                 CarryActionV1::Order(
                     OrderActionV1::MaintenanceCheck(authority)
                     | OrderActionV1::MaintenanceCheckBySide { authority, .. },
-                ) if authority.command_id == command_id => Some(authority),
+                ) if authority.command_id == command_id => Some(source),
                 _ => None,
             };
         }
-        event
-            .causes
-            .iter()
-            .find_map(|id| match &self.economic.get(id)?.action {
+        event.causes.iter().find_map(|id| {
+            let source = self.economic.get(id)?;
+            match &source.action {
                 CarryActionV1::Order(
                     OrderActionV1::MaintenanceCheck(authority)
                     | OrderActionV1::MaintenanceCheckBySide { authority, .. },
-                ) if authority.command_id == command_id => Some(authority),
+                ) if authority.command_id == command_id => Some(source),
                 _ => None,
-            })
+            }
+        })
     }
 
     pub(in crate::account::carry::orders) fn modeled_maintenance_proposal(

@@ -228,6 +228,9 @@ fn snapshot_from_valuation(
             .transpose()?
             .flatten();
         let okx_options = match usable.map(|p| &p.method) {
+            Some(RiskMethodV1::OkxAccount(policy)) => {
+                super::okx_account::assess(account, &base, request, policy)?
+            }
             Some(RiskMethodV1::OkxOptions(policy)) => {
                 super::okx_options::assess(account, &base, request, &scenarios, policy)?
             }

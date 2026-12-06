@@ -85,6 +85,8 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
                 "VenueLinear".to_owned()
             } else if m.is_binance_account() {
                 "BinanceAccount".to_owned()
+            } else if m.is_okx_account() {
+                "OkxAccount".to_owned()
             } else if m.is_okx_options() {
                 "OkxOptions".to_owned()
             } else {
@@ -119,7 +121,18 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
         }
     }
     if let Some(RiskMethodV1::BinanceAccount(policy)) = &u.method {
-        d.set_item("venue_policy", "binance_account_usdm_spot_margin_v1")?;
+        let has_coin_m = policy.futures.iter().any(|row| {
+            matches!(
+                row.schedule.basis,
+                quantbt_engine::account::risk::RiskMaintenanceBasisV1::InverseSettlementNotional
+            )
+        });
+        let name = if has_coin_m {
+            "binance_account_usdm_coinm_spot_margin_v1"
+        } else {
+            "binance_account_usdm_spot_margin_v1"
+        };
+        d.set_item("venue_policy", name)?;
         d.set_item("venue_source_sha256", &policy.source_sha256)?;
         d.set_item("venue_policy_sha256", &policy.policy_sha256)?;
         if let Some(venue) = &u.binance_account {
@@ -140,14 +153,38 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
             d.set_item("venue_components", components)?;
         }
     }
-    if let Some(RiskMethodV1::OkxOptions(policy)) = &u.method {
+    let okx = match &u.method {
+        Some(RiskMethodV1::OkxOptions(p)) => Some((
+            &p.source_sha256,
+            &p.policy_sha256,
+            "okx_derivatives_declared_stress_v1",
+            false,
+        )),
+        Some(RiskMethodV1::OkxAccount(p)) => Some((
+            &p.source_sha256,
+            &p.policy_sha256,
+            "okx_account_stress_timeline_v1",
+            true,
+        )),
+        _ => None,
+    };
+    if let Some((source, policy, name, expanded)) = okx {
         use quantbt_engine::account::risk::OKX_STRESS_COMPONENTS;
-        d.set_item("venue_policy", "okx_derivatives_declared_stress_v1")?;
-        d.set_item("venue_source_sha256", &policy.source_sha256)?;
-        d.set_item("venue_policy_sha256", &policy.policy_sha256)?;
+        d.set_item("venue_policy", name)?;
+        d.set_item("venue_source_sha256", source)?;
+        d.set_item("venue_policy_sha256", policy)?;
         if let Some(report) = &u.okx_options {
             let components = PyDict::new(py);
+            if expanded {
+                d.set_item("grid_as_of_ns", report.grid_as_of)?;
+                components.set_item("MR8_IM_usd", report.borrow_initial)?;
+                components.set_item("MR8_MM_usd", report.borrow_maintenance)?;
+            }
             for row in &report.units {
+                if expanded {
+                    components
+                        .set_item(format!("unit_{}_spot_in_use", row.unit_id), row.spot_in_use)?;
+                }
                 for (name, amount) in OKX_STRESS_COMPONENTS
                     .into_iter()
                     .zip(row.stresses)

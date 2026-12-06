@@ -10,6 +10,7 @@ from .risk import CrossMarginRiskProfileV1, PortfolioMarginRiskProfileV1
 
 KIND = "order_maintenance_ioc_v1"
 CAPABILITY = KIND
+VENUE_LIQUIDATION_SEQUENCE_CAPABILITY = "order_venue_liquidation_quote_sequence_v1"
 LATENCY_CAPABILITY = "order_maintenance_latency_v1"
 BAR1M_REPEATED_CAPABILITY = "bar1m_repeated_maintenance_v1"
 BAR1M_DELAYED_CAPABILITY = "bar1m_delayed_maintenance_v1"
@@ -213,6 +214,8 @@ def required_capabilities(request):
     rules = {profile.account:profile for profile in orders.initial_risk.profiles}
     seen_events = {}
     occupied_frontiers = set()
+    quote_by_event = {row.event_id: row for row in orders.opportunities}
+    owned_quotes = set()
     for event in events:
         validate_maintenance_check(event)
         prior = seen_events.get(event.event_id)
@@ -229,7 +232,7 @@ def required_capabilities(request):
                 or profile is None or event.available_at < orders.started_at):
             raise ValueError("maintenance IOC must bind an owned position and risk profile")
         product = request.instruments[binding.instrument].product
-        if product != "linear" and (profile.method != "okx_options_margin" or product != "premium"):
+        if product != "linear" and (profile.method not in ("okx_options_margin", "okx_account_margin") or product != "premium"):
             raise ValueError("maintenance IOC must bind an owned qualified derivative position")
         if cross_minute and joint and (account != request.accounts[0]
                 or not bar_profile.execution_open_at < event.available_at < bar_profile.execution_end_at
@@ -241,9 +244,21 @@ def required_capabilities(request):
         portfolio = type(profile) is PortfolioMarginRiskProfileV1
         if portfolio and (active_bar or orders.profile.submit_latency_ns or plan is not None):
             raise ValueError("joint portfolio maintenance requires an immediate ordinary IOC")
-        if (profile.method in ("binance_account_margin", "okx_options_margin")
+        if (profile.method in ("binance_account_margin", "okx_options_margin", "okx_account_margin")
                 and (active_bar or orders.profile.submit_latency_ns or plan is not None)):
             raise ValueError("venue account margin maintenance requires an immediate ordinary IOC")
+        if not active_bar:
+            quotes = [quote_by_event[cause] for cause in event.causes if cause in quote_by_event]
+            if quotes:
+                quote = quotes[0]
+                if (len(quotes) != 1 or quote.liquidity_id in owned_quotes
+                        or profile.method not in ("binance_account_margin", "okx_options_margin", "okx_account_margin")
+                        or quote.symbol != symbol or quote.price_ticks != event.payload[6]
+                        or not quote.available_at < event.available_at
+                        or quote.received_at > event.available_at
+                        or event.available_at - quote.available_at > quote.maximum_age_ns):
+                    raise ValueError("venue liquidation requires one qualified quote per IOC")
+                owned_quotes.add(quote.liquidity_id)
         group = ((True, profile.pool_id) if portfolio or type(profile) is CrossMarginRiskProfileV1
                  else (False, account))
         key = group, event.available_at
@@ -302,4 +317,5 @@ def required_capabilities(request):
                 return joint_capabilities
             return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY) if cross_minute else capabilities
         return (CAPABILITY, BAR1M_REPEATED_CAPABILITY, *settlement_caps)
-    return (CAPABILITY, *settlement_caps)
+    sequence_caps = (VENUE_LIQUIDATION_SEQUENCE_CAPABILITY,) if owned_quotes else ()
+    return (CAPABILITY, *settlement_caps, *sequence_caps)

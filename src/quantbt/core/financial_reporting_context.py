@@ -1,11 +1,11 @@
 """Pure immutable request context shared by execution provenance and reports."""
 import json
 from .order_risk_observations import RecordedOrderRiskObservationPlanV1, RECORDED_RISK_STATUS
-from .risk import uses_binance_account_margin, uses_okx_options_margin
+from .risk import uses_binance_account_margin, uses_okx_account_margin, uses_okx_options_margin
 
 
 def _account_venue_margin(risk):
-    return uses_binance_account_margin(risk) or uses_okx_options_margin(risk)
+    return uses_binance_account_margin(risk) or uses_okx_options_margin(risk) or uses_okx_account_margin(risk)
 
 
 _ACCOUNT_MARGIN_STATUS = "MODELED_NATIVE_VENUE_ACCOUNT_ADMISSION_V1"
@@ -26,7 +26,7 @@ def risk_configuration_json(request):
             "revision": int(profile.revision), "method": str(profile.method),
             **({"pool_id": profile.pool_id} if profile.method == "cross_gross" else {}),
             **({"source_sha256": profile.source_sha256, "policy_sha256": profile.policy_sha256}
-               if profile.method in ("binance_account_margin", "okx_options_margin") else {}),
+               if profile.method in ("binance_account_margin", "okx_options_margin", "okx_account_margin") else {}),
             "effective_at": int(profile.effective_at), "available_at": int(profile.available_at),
             "maximum_age_ns": int(profile.maximum_age_ns),
             "margin": {key: float(getattr(margin, key)) for key in (

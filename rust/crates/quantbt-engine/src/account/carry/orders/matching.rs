@@ -97,12 +97,25 @@ impl CarrySessionV1 {
         let arrival = self.immediate_match_arrival(state, event)?;
         let selected = if let Some(order) = arrival.as_ref() {
             let key = (order.place.symbol, order.place.side);
+            let bound = event
+                .causes
+                .first()
+                .and_then(|id| self.economic.get(id))
+                .and_then(|source| match &source.action {
+                    CarryActionV1::Order(OrderActionV1::CommandArrival(command)) => {
+                        self.maintenance_quote(source, command.command_id)
+                    }
+                    _ => None,
+                });
             // An opportunity may be replaced between arrival and this
             // execution microstep. Its old price and capacity cease to exist.
             state
                 .current_liquidity
                 .get(&key)
-                .filter(|row| price_eligible(order, &row.opportunity))
+                .filter(|row| {
+                    bound.is_none_or(|id| row.opportunity.liquidity_id == id)
+                        && price_eligible(order, &row.opportunity)
+                })
                 .map(|row| (key, row))
         } else {
             state

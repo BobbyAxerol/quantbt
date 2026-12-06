@@ -84710,3 +84710,14 @@ feedback và warm/cold. Hai IOC bán 4 và 3 lots, cash cuối 129 ở
 wallet chính và 23 ở wallet hedge, NAV −13 và MM 38,4. Với cash
 ban đầu cao hơn, chỉ IOC đầu khớp và pool phục hồi. Khi ghép
 funding, debit 9 ghi một lần trước cả hai IOC. [Oracle HP10a](../tests/q12116/test_bar1m_pooled_composition.py)
+
+**HP10b–e source focal.** 32 ca đạt cùng ELF, bao gồm compositional
+BAR1M mới. OKX held offset dùng 0,75 spot theo cap và delta, MM 17,5.
+Vay một đơn vị tạo MR8 IM 25 và MM 10, vay vượt hạn mức bị từ chối
+và trả nợ đưa MR8 về 0. Grid Black-76 được tạo từ input đủ cutoff,
+chuyển 0 → 12 tại mark commit và qua cold restore. Binance tính
+inverse UPL −0,05 coin, IM/MM theo base notional với index độc lập,
+gộp với admission USD-M. Closeout theo một quote mỗi IOC đã kiểm
+tiếp tục, dừng khi phục hồi và bỏ quote đã bị thay.
+[Ca Binance](../tests/risk_q12107/test_binance_account_margin.py) ·
+[Ca OKX và closeout](../tests/risk_q12107/test_venue_account_successor.py)

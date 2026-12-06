@@ -2820,6 +2820,31 @@ These capabilities qualify modeled orders and declared IOC execution.
 Venue parity requires matching account policy, valuation and execution
 evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp9--composition-bar1m-và-portfolio-margin-cấp-tài-khoản).
 
+#### Dated stress, COIN-M holdings and staged closeout
+
+- `OkxAccountRiskProfileV1` consumes a timeline of qualified stress
+  frames. `okx_black76_stress_frame` prepares observed forward,
+  volatility and rate inputs using the existing linear Black-76
+  calculator. Native valuation selects the dated frame only when its
+  marks and asset indices match committed observations. The report
+  includes the grid clock, held spot actually used and the initial
+  and maintenance components of MR8 from native principal and
+  interest. Pending-order checks use the derivatives-only bound.
+- `financial_binance_coin_m_account_margin_v1` includes existing net
+  inverse positions in the same Binance account assessment. Use the
+  `inverse_settlement_notional` schedule with cap and deduction in
+  settlement coin. Native UPL, IM and MM use reciprocal mark
+  arithmetic and the asset index. Ordinary spot and USD-M orders
+  share the resulting admission budget. Inverse positions enter as
+  opening custody on this route.
+- `bind_venue_liquidation_sequence` turns an ordered list of permitted
+  quotes into modeled account closeout steps. The native owner
+  applies its venue threshold, uses only the quote bound to that
+  step, and rechecks account risk at each step. Quote replacement,
+  unavailable observations, and recovery can leave a step unfilled.
+
+[HP10 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--chạy-chung-settlement-mandate-và-mở-rộng-venue-risk).
+
 ## Multi-Symbol Portfolio
 
 Use this for a position matrix across many symbols.

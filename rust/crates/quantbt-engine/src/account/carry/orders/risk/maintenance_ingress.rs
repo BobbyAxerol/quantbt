@@ -278,7 +278,9 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             RiskMethodV1::Gross | RiskMethodV1::TieredGross(_) => {
                 (false, u64::from(check.account.0))
             }
-            RiskMethodV1::BinanceAccount(_) | RiskMethodV1::OkxOptions(_)
+            RiskMethodV1::BinanceAccount(_)
+            | RiskMethodV1::OkxOptions(_)
+            | RiskMethodV1::OkxAccount(_)
                 if modeled_bounds.is_none()
                     && business_plan.is_none()
                     && profile.submit_latency_ns == 0 =>
@@ -352,6 +354,32 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             )? && !modeled_quotes.insert(quote)
             {
                 return invalid("modeled BAR maintenance quote already binds another mandate");
+            }
+        }
+        if modeled_bounds.is_none() {
+            let mut quotes = bundle.events.iter().filter_map(|source| {
+                if !event.causes.contains(&source.event_id) {
+                    return None;
+                }
+                match &source.action {
+                    CarryActionV1::Order(OrderActionV1::Opportunity(quote)) => {
+                        Some((source, quote))
+                    }
+                    _ => None,
+                }
+            });
+            if let Some((source, quote)) = quotes.next()
+                && (!owner.method.is_binance_account() && !owner.method.is_okx_options()
+                    || quotes.next().is_some()
+                    || !modeled_quotes.insert(quote.liquidity_id)
+                    || source.received_at > event.available_at
+                    || source.available_at >= event.available_at
+                    || quote.symbol != check.symbol
+                    || check.limit_ticks != quote.price_ticks
+                    || i128::from(event.available_at) - i128::from(source.available_at)
+                        > i128::from(quote.maximum_age_ns))
+            {
+                return invalid("venue liquidation requires one qualified quote per IOC");
             }
         }
         checks_by_command.insert(check.command_id, (*event, *check));

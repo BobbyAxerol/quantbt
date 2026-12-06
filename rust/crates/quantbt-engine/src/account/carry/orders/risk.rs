@@ -393,7 +393,7 @@ impl CarrySessionV1 {
         Ok((reductions, repriced_pending))
     }
 
-    pub(in crate::account::carry) fn binance_borrow_allowed(
+    pub(in crate::account::carry) fn venue_borrow_allowed(
         &self,
         account: quantbt_domain::ids::AccountId,
         at: i64,
@@ -404,9 +404,9 @@ impl CarrySessionV1 {
             .as_ref()
             .and_then(|state| state.risk.as_deref())
             .filter(|risk| {
-                risk.profiles
-                    .iter()
-                    .any(|profile| profile.method.is_binance_account())
+                risk.profiles.iter().any(|profile| {
+                    profile.method.is_binance_account() || profile.method.is_okx_account()
+                })
             })
         else {
             return Ok(true);
