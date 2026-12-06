@@ -199,7 +199,14 @@ impl CarrySessionV1 {
         } else {
             binding.maximum_lots
         };
-        for role in [OrderLiquidityRoleV1::Maker, OrderLiquidityRoleV1::Taker] {
+        let roles: &[_] = if matches!(projection, ReservationProjectionV1::Ordinary)
+            && self.reserves_as_working_maker(order)?
+        {
+            &[OrderLiquidityRoleV1::Maker]
+        } else {
+            &[OrderLiquidityRoleV1::Maker, OrderLiquidityRoleV1::Taker]
+        };
+        for &role in roles {
             let math = crate::orders::execution_v1::financial::fill_math(
                 &binding,
                 role,
@@ -368,6 +375,39 @@ impl CarrySessionV1 {
             .into_iter()
             .map(|(currency, count)| ResourceAmountV1 { currency, count })
             .collect())
+    }
+
+    fn reserves_as_working_maker(&self, order: &NativeOrderV1) -> FinancialResult<bool> {
+        let Some(state) = self
+            .order_execution
+            .as_ref()
+            .filter(|state| state.liquidity.is_some())
+        else {
+            return Ok(false);
+        };
+        if order.place.tif != OrderTimeInForceV1::Gtc
+            || self.okx_derivative_credit_order(order)?.is_none()
+        {
+            return Ok(false);
+        }
+        if order.place.post_only {
+            return Ok(true);
+        }
+        if state.liquidity_arrivals.contains(&order.place.order_id) {
+            return Ok(false);
+        }
+        // A retaining amendment has the same priority as the installed
+        // revision. A new arrival or a replacement can still take at entry.
+        let id = i64::try_from(order.place.order_id)
+            .map_err(|_| FinancialErrorV1::InvalidInput("order ID"))?;
+        let installed = state
+            .aliases
+            .resolve(id)
+            .and_then(|handle| state.orders.get(handle))
+            .and_then(|old| old.lifecycle.current_revision());
+        Ok(installed
+            .zip(order.lifecycle.current_revision())
+            .is_some_and(|(old, next)| old.priority == next.priority))
     }
 
     /// Release/re-reserve is one financial journal. Failed amendment therefore

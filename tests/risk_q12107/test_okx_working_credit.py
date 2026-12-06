@@ -209,9 +209,9 @@ def test_ambiguous_ordinary_credit_fees_are_rejected_before_locking_cash():
     assert "pending order risk completion has ambiguous fee role" in result.native.order_execution.report_reasons
 
 
-def resume_credit(prefix, final):
+def resume_credit(prefix, final, *, advance=_advance):
     with NativeFinancialStreamSessionV2(prefix) as owner:
-        _advance(owner)
+        advance(owner)
         before = owner.result()
         packet = owner.checkpoint(caller_schema="hp14.okx.credit-resume", caller_state=b"accepted")
     cold, caller = NativeFinancialStreamSessionV2.restore(prefix, packet,
@@ -219,7 +219,7 @@ def resume_credit(prefix, final):
     with cold:
         assert caller == b"accepted"
         cold.append(final, expected_generation=0)
-        _advance(cold)
+        advance(cold)
         return before, cold.result(finalize=True)
 
 
@@ -302,6 +302,107 @@ def with_loan_updates(base, *updates):
     active = tuple(row for row in updates if row.available_at <= financial.as_of)
     return FinancialExecutionRequestV1(financial=replace(financial,
         carry_bundle=CarryBundle((*financial.carry_bundle.events, *active))))
+
+
+def interest_terms(base, *, period):
+    body = base.financial
+    terms, = body.carry_bundle.events
+    account, currency, _, *limits = terms.payload
+    terms = replace(terms, payload=(account, currency, period, *limits), rate="1")
+    return FinancialExecutionRequestV1(financial=replace(body,
+        carry_bundle=CarryBundle((terms,))))
+
+
+@pytest.mark.parametrize("explicit_accrual", (False, True))
+def test_second_draw_posts_native_interest_once_before_fill(explicit_accrual):
+    def at(horizon):
+        base = request(horizon, (place(40, 4),), quotes=(opportunity(65, 9), opportunity(66, 14)))
+        base = interest_terms(base, period=5)
+        if explicit_accrual:
+            return with_loan_updates(base, loan_event(91, 14, "accrue", (0, 1, 0)))
+        return base
+
+    before, restored = resume_credit(at(11), at(22))
+    assert settlement(before) == (0, 0, 9) and wallet(before, 1)["interest"] == 0
+    for result in (_simulate(at(22)), restored):
+        assert _fills(result) == [(40, 0, 9, -1, "90"), (40, 0, 14, -1, "90")]
+        assert draws(result) == [(9, 40, 9), (14, 40, 12)]
+        assert settlement(result) == (0, 0, 21) and wallet(result, 1)["interest"] == 9
+        assert [row["count"] for row in _rows(result, "account.fees")] == [2, 2]
+        postings = [(row["kind"], row.get("count")) for row in _rows(result, "account.operations")
+                    if row["economic_at"] == 14 and row["kind"] in ("AccrueInterest", "Borrow", "PositionFill")]
+        assert [kind for kind, _ in postings] == ["AccrueInterest", "Borrow", "PositionFill"]
+        assert [count for _, count in postings[:2]] == [9, 12]
+
+
+@pytest.mark.parametrize("refresh_at", (7, 8, 13))
+def test_unused_expired_rate_can_be_replaced_at_the_new_cutoff(refresh_at):
+    update = loan_event(91, refresh_at, "borrow_terms", (0, 1, 10, 0, 30, 0, 50))
+
+    def at(horizon):
+        return with_loan_updates(request(horizon, (place(40, 4, 1),), maximum_age=6,
+                                         quotes=(opportunity(66, 14),)), update)
+
+    before, restored = resume_credit(at(6), at(20))
+    assert settlement(before) == (0, 3, 0)
+    for result in (_simulate(at(20)), restored):
+        assert _fills(result) == [(40, 0, 14, -1, "90")]
+        assert draws(result) == [(14, 40, 9)]
+        assert settlement(result) == (0, 0, 9)
+        assert wallet(result, 1)["interest"] == 0
+
+
+@pytest.mark.parametrize("price", (90, 110))
+def test_recall_with_unused_expired_terms_keeps_funded_matching(price):
+    order = place(40, 4, 1)
+    order = replace(order, command=replace(order.command, price_ticks=price))
+    quote = replace(opportunity(66, 14), price_ticks=price)
+    recall = loan_event(91, 13, "recall", (0, 1))
+
+    def at(horizon):
+        return with_loan_updates(request(horizon, (order,), maximum_age=6, quotes=(quote,)), recall)
+
+    _, restored = resume_credit(at(8), at(20))
+    for result in (_simulate(at(20)), restored):
+        assert not draws(result) and wallet(result, 1)["interest"] == 0
+        if price == 110:
+            assert _fills(result) == [(40, 0, 14, -1, "110")]
+            assert settlement(result) == (11, 0, 0)
+        else:
+            assert _fills(result) == []
+            assert settlement(result) == (3, 0, 0)
+            assert reports(result)[-1]["reason"] == "BORROW_CAPACITY"
+
+
+@pytest.mark.parametrize("economic_at", (8, 9, 12))
+def test_late_working_credit_recall_effect_is_at_available_cursor(economic_at):
+    recall = replace(loan_event(91, 12, "recall", (0, 1)), economic_at=economic_at)
+
+    def at(horizon):
+        base = request(horizon, (place(40, 4),), quotes=(opportunity(65, 9), opportunity(66, 14)))
+        return with_loan_updates(interest_terms(base, period=3), recall)
+
+    before, restored = resume_credit(at(11), at(22))
+    assert draws(before) == [(9, 40, 9)]
+    for result in (_simulate(at(22)), restored):
+        assert _fills(result) == [(40, 0, 9, -1, "90")]
+        assert draws(result) == [(9, 40, 9)]
+        assert settlement(result) == (0, 0, 9) and wallet(result, 1)["interest"] == 9
+        interest, = [row for row in _rows(result, "account.operations") if row["kind"] == "AccrueInterest"]
+        assert (interest["economic_at"], interest["available_at"], interest["count"]) == (12, 12, 9)
+        assert reports(result)[-1]["reason"] == "BORROW_CAPACITY"
+
+
+def test_rate_expiry_cannot_authorize_new_draw_or_guess_unpriced_interest():
+    unused = request(20, (), maximum_age=6)
+    borrow = loan_event(91, 13, "borrow", (0, 1, 1))
+    with pytest.raises(ValueError, match="stale borrow rate"):
+        _simulate(with_loan_updates(unused, borrow))
+
+    used = request(20, (place(40, 4, 1),), maximum_age=10, quotes=(opportunity(65, 9),))
+    renewal = loan_event(91, 13, "borrow_terms", (0, 1, 10, 0, 30, 0, 50))
+    with pytest.raises(ValueError, match="stale borrow rate"):
+        _simulate(with_loan_updates(interest_terms(used, period=5), renewal))
 
 
 @pytest.mark.parametrize("borrowers,capacity,exit_at", ((1, 0, 6), (1, 1, 6),
@@ -401,7 +502,8 @@ def test_funded_partial_and_unfundable_leaves_have_separate_receipts(
             assert not canceled
 
 
-def test_maker_partial_removes_unfunded_leaves_from_the_actual_queue():
+@pytest.mark.parametrize("retaining_amend", (False, True))
+def test_maker_partial_removes_unfunded_leaves_from_the_actual_queue(retaining_amend):
     book = depth(2, 89)
     initial = replace(book.events[0], levels=(*book.events[0].levels,
         LiquidityExecutionLevel(side=-1, price_ticks=90, lots=1)))
@@ -409,9 +511,12 @@ def test_maker_partial_removes_unfunded_leaves_from_the_actual_queue():
         economic_at=14, available_at=14, received_at=14, kind="trade", levels=(),
         trade_id=200, aggressor_side=1, price_ticks=90, lots=2)
     book = replace(book, events=(initial, trade))
+    commands = (place(40, 4),)
+    if retaining_amend:
+        commands += (revision(50, 10, "amend", revision_id=2, demand_unit="lots", demand_count=1),)
 
     def at(horizon):
-        body = request(horizon, (place(40, 4),), maximum_age=6, maker_rate="1", book=book).financial
+        body = request(horizon, commands, maximum_age=6, maker_rate="1", book=book).financial
         balances = tuple((account, currency, (11, *counts[1:]) if currency == 1 else counts)
                          for account, currency, counts in body.opening_balances)
         return FinancialExecutionRequestV1(financial=replace(body, opening_balances=balances))
@@ -425,9 +530,16 @@ def test_maker_partial_removes_unfunded_leaves_from_the_actual_queue():
         assert not draws(result)
         assert [row["count"] for row in _rows(result, "account.fees")] == [1]
         assert result.native.order_execution.liquidity.queue_keys.tolist() == []
-        cancel, = [row for row in reports(result) if row["report_kind"] == 7]
-        assert (cancel["filled_count"], cancel["working_count"], cancel["terminal_unfilled_count"]) == (1, 0, 1)
-        assert cancel["reason"] == "BORROW_CAPACITY_REMAINDER_CANCELED"
+        rows = reports(result)
+        if retaining_amend:
+            amended, = [row for row in rows if row["command_id"] == 50 and row["report_kind"] != 3]
+            assert (amended["report_kind"], amended["revision_id"], amended["working_count"]) == (9, 2, 1)
+            assert (amended["economic_at"], amended["received_at"], amended["reason"]) == (10, 13, None)
+            assert all(row["report_kind"] != 7 for row in rows)
+        else:
+            cancel, = [row for row in rows if row["report_kind"] == 7]
+            assert (cancel["filled_count"], cancel["working_count"], cancel["terminal_unfilled_count"]) == (1, 0, 1)
+            assert cancel["reason"] == "BORROW_CAPACITY_REMAINDER_CANCELED"
 
 
 @pytest.mark.parametrize("reprice", (False, True))

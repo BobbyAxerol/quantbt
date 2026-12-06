@@ -15,6 +15,23 @@ struct WorkingCreditExposure {
 }
 
 impl CarrySessionV1 {
+    pub(in crate::account::carry) fn uses_okx_working_credit(&self, key: BalanceKeyV1) -> bool {
+        self.mode == FinancialAdmissionV1::ModelProposal
+            && self
+                .order_execution
+                .as_ref()
+                .and_then(|orders| orders.risk.as_deref())
+                .is_some_and(|risk| {
+                    risk.profiles.iter().any(|profile| {
+                        profile.account == key.0
+                            && profile.method.uses_okx_working_credit()
+                            && profile.method.okx_account_policy().is_some_and(|policy| {
+                                policy.loans.iter().any(|loan| loan.currency == key.1)
+                            })
+                    })
+                })
+    }
+
     pub(super) fn uses_okx_derivative_credit(&self, key: BalanceKeyV1) -> bool {
         self.order_execution
             .as_ref()

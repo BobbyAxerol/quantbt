@@ -36,7 +36,12 @@ def binance_takeover_scope(
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class BinancePostIocPositionV1:
-    """A terminal IOC's residual one-way position and its decision frontier."""
+    """A terminal IOC's residual one-way position and its decision frontier.
+
+    ``ioc_receipt_sha256`` identifies caller-supplied evidence in the legacy
+    mandate. For a native-verified mandate, use the digest returned by the
+    financial stream's ``binance_ioc_receipt_sha256`` reader.
+    """
 
     account: int
     instrument: int
@@ -206,12 +211,20 @@ def allocate_binance_post_ioc(
 def binance_takeover_mandate(
     *, event_id: int, source_id: int, sequence: int,
     maintenance_event_id: int, plan: BinancePostIocCloseoutV1,
+    verify_native_ioc_receipt: bool = False,
 ) -> CarryEvent:
     """Bind qualified inputs to one terminal native maintenance IOC.
 
     The session recomputes allocation against remaining fund custody and the
     live ADL accounts. The authored plan's allocation is reference evidence.
+    Set ``verify_native_ioc_receipt`` to require a digest match against the
+    delivered native report before any takeover posting. The default event
+    preserves the legacy caller-declared digest and native economic checks.
     """
+    from .risk import BINANCE_NATIVE_IOC_CAPABILITY, BINANCE_TAKEOVER_CAPABILITY
+
+    if type(verify_native_ioc_receipt) is not bool:
+        raise TypeError("verify_native_ioc_receipt must be bool")
     if type(plan) is not BinancePostIocCloseoutV1 or plan != allocate_binance_post_ioc(
         position=plan.position, fund=plan.fund, candidates=plan.candidates
     ):
@@ -230,9 +243,13 @@ def binance_takeover_mandate(
         position.remaining_lots, position.ioc_terminal_at_ns, position.ioc_received_at_ns,
         mark_bits, mark.economic_at, mark.available_at, mark.revision, mark.maximum_age_ns,
         fund.maximum_lots, fund.available_count, fund.coverage_per_lot_count, *candidates)
-    return CarryEvent(event_id, "order_binance_takeover_v1", payload, position.cutoff_ns,
+    kind, law = BINANCE_TAKEOVER_CAPABILITY, plan.fingerprint
+    if verify_native_ioc_receipt:
+        kind = BINANCE_NATIVE_IOC_CAPABILITY
+        law = f"{law}:{position.ioc_receipt_sha256}"
+    return CarryEvent(event_id, kind, payload, position.cutoff_ns,
         position.cutoff_ns, source_id, sequence, reference=position.bankruptcy_price,
-        law=plan.fingerprint, received_at=position.cutoff_ns, causes=(maintenance_event_id,))
+        law=law, received_at=position.cutoff_ns, causes=(maintenance_event_id,))
 
 
 def bind_binance_closeout_receipts(

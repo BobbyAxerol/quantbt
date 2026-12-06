@@ -91,9 +91,10 @@ def fit_okx_option_summary_iv(
 ) -> OkxIVSurfaceV1:
     """Fit from available markVol or synchronous bidVol and askVol.
 
-    Use only observed nodes in this family. Absent or delayed observations
-    cannot move an earlier surface. The source digest identifies the snapshot
-    or archived feed supplied by the caller.
+    Use only observed nodes in this family. Availability gates each quote.
+    Among available quotes, prefer the latest IV observation and revision.
+    The source digest identifies the snapshot or archived feed supplied by
+    the caller.
     """
     return _fit_okx_iv_surface(quotes, family=family, market_at_ns=as_of_ns,
                                knowledge_cutoff_ns=as_of_ns, source_sha256=source_sha256)
@@ -129,28 +130,32 @@ def _fit_okx_iv_surface(
         else:
             continue
         observations = (row.forward, *evidence)
+        if any(obs.economic_at >= row.expiry_ns for obs in observations):
+            continue
         key = (row.expiry_ns, row.strike)
-        identity = (max(obs.available_at for obs in observations),
-                    max(obs.economic_at for obs in observations),
-                    max(obs.revision for obs in observations))
+        revisions = tuple(obs.revision for obs in evidence)
+        vintage = (evidence[0].economic_at, max(revisions), min(revisions),
+                   row.forward.economic_at, row.forward.revision)
         node = _IVNode(log(row.strike / row.forward.value),
                        vol * vol * (row.expiry_ns - market_at_ns) / _YEAR_NS,
                        min(obs.economic_at + obs.maximum_age_ns for obs in observations))
         if not isfinite(node.variance):
             raise ValueError("invalid OKX total variance")
         previous = selected.get(key)
-        if previous is not None and previous[0] == identity and previous[1] != node:
-            raise ValueError("conflicting OKX IV revision")
-        if previous is None or identity > previous[0]:
-            selected[key] = (identity, node)
+        if previous is None or vintage > previous[0]:
+            selected[key] = (vintage, node)
+        elif vintage == previous[0] and previous[1] != node:
+            selected[key] = (vintage, None)
     slices = {}
     for (expiry, _), (_, node) in selected.items():
+        if node is None:
+            raise ValueError("conflicting OKX IV revision")
         slices.setdefault(expiry, []).append(node)
     framed = tuple((expiry, tuple(sorted(nodes, key=lambda node: node.x)))
                    for expiry, nodes in sorted(slices.items()))
     if not framed or any(a.x == b.x for _, nodes in framed for a, b in zip(nodes, nodes[1:])):
         raise ValueError("OKX IV surface requires distinct qualified nodes")
-    policy = content_digest(("okx_summary_total_variance_v1", family, market_at_ns, source_sha256, framed))
+    policy = content_digest(("okx_summary_total_variance_v2", family, market_at_ns, source_sha256, framed))
     return OkxIVSurfaceV1(family, market_at_ns, source_sha256, policy, framed)
 
 
@@ -178,14 +183,20 @@ class OkxIVComparisonV1:
     market_at_ns: int | None = None
     fit_partition_sha256: str | None = None
     reference_partition_sha256: str | None = None
+    observation_clock_span_ns: tuple[int, int] | None = None
 
     def verify_provenance(self, *, expected_sha256: str | None = None) -> int:
         """Verify the complete receipt and return its bound market clock."""
         market_at_ns = getattr(self, "market_at_ns", None)
+        clock_span = getattr(self, "observation_clock_span_ns", None)
         if (type(market_at_ns) is not int or getattr(self, "fit_partition_sha256", None) is None
-                or getattr(self, "reference_partition_sha256", None) is None):
+                or getattr(self, "reference_partition_sha256", None) is None or clock_span is None):
             raise ValueError("OKX IV comparison receipt is missing provenance; replay the comparison")
-        if (type(self.as_of_ns) is not int or market_at_ns > self.as_of_ns
+        if (type(self.as_of_ns) is not int or type(clock_span) is not tuple or len(clock_span) != 2
+                or any(type(clock) is not int for clock in clock_span)
+                or not clock_span[0] <= market_at_ns <= clock_span[1] <= self.as_of_ns
+                or type(self.maximum_clock_skew_ns) is not int
+                or clock_span[1] - clock_span[0] > self.maximum_clock_skew_ns
                 or type(self.residuals) is not tuple or not self.residuals):
             raise ValueError("OKX IV comparison receipt has invalid provenance")
         expected = self.comparison_sha256 if expected_sha256 is None else require_digest(expected_sha256)
@@ -196,10 +207,10 @@ class OkxIVComparisonV1:
 
 def _iv_comparison_digest(receipt: OkxIVComparisonV1) -> str:
     return content_digest((
-        "okx_held_out_mark_vol_v2", receipt.family, receipt.market_at_ns, receipt.as_of_ns,
+        "okx_held_out_mark_vol_v3", receipt.family, receipt.market_at_ns, receipt.as_of_ns,
         receipt.fit_source_sha256, receipt.reference_source_sha256, receipt.fit_policy_sha256,
         receipt.fit_partition_sha256, receipt.reference_partition_sha256,
-        receipt.maximum_clock_skew_ns, receipt.residuals,
+        receipt.observation_clock_span_ns, receipt.maximum_clock_skew_ns, receipt.residuals,
         receipt.mean_absolute_error, receipt.maximum_absolute_error,
     ))
 
@@ -219,8 +230,9 @@ def compare_okx_option_summary_iv(
     Call and put marks at the same strike and expiry represent one surface
     node. Keep that node entirely in one partition. The two partitions may
     come from the same raw snapshot. The latest training observation sets
-    the market clock for the surface. The separate as-of cutoff controls
-    which observations have arrived and remain current.
+    the market clock for the surface. The receipt binds the observed span
+    of both partitions. The separate as-of cutoff controls which
+    pre-expiry observations have arrived and remain current.
     """
     fit_source_sha256 = require_digest(fit_source_sha256, "fit_source_sha256")
     reference_source_sha256 = require_digest(reference_source_sha256, "reference_source_sha256")
@@ -238,6 +250,8 @@ def compare_okx_option_summary_iv(
                     or type(row.expiry_ns) is not int or not isfinite(row.strike) or row.strike <= 0
                     or not _eligible(row.forward, as_of_ns) or not _eligible(row.mark_vol, as_of_ns)):
                 raise ValueError("OKX IV comparison requires same-family fresh forwards and markVol at cutoff")
+            if max(row.forward.economic_at, row.mark_vol.economic_at) >= row.expiry_ns:
+                raise ValueError("OKX IV comparison observations must predate contract expiry")
             key = (row.expiry_ns, row.strike)
             if key in keys:
                 raise ValueError("duplicate OKX IV comparison node")
@@ -272,5 +286,6 @@ def compare_okx_option_summary_iv(
         mean_absolute_error=fsum(errors) / len(errors), maximum_absolute_error=max(errors),
         market_at_ns=market_at_ns, fit_partition_sha256=content_digest(fit_partition),
         reference_partition_sha256=content_digest(reference_partition),
+        observation_clock_span_ns=(earliest, latest),
     )
     return replace(receipt, comparison_sha256=_iv_comparison_digest(receipt))

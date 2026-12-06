@@ -127,7 +127,13 @@ impl CarrySessionV1 {
             }
             OrderActionV1::BinanceTakeoverScopeV1(_) => {}
             OrderActionV1::BinanceTakeoverV1(mandate) => {
-                self.execute_binance_takeover(event, mandate)?
+                self.execute_binance_takeover(event, mandate, None)?
+            }
+            OrderActionV1::BinanceTakeoverNativeIocV1 {
+                mandate,
+                receipt_sha256,
+            } => {
+                self.execute_binance_takeover(event, mandate, Some(receipt_sha256))?;
             }
             OrderActionV1::VenueMaintenanceCancelWorking { source_event } => {
                 self.venue_maintenance_cancel_working(event, *source_event)?;

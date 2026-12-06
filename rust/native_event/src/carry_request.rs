@@ -43,6 +43,25 @@ fn parse_order_quota_law(law: &str) -> PyResult<RateLawV1> {
     })
 }
 
+const BINANCE_NATIVE_IOC_KIND: &str = "order_binance_takeover_native_ioc_v1";
+
+fn parse_binance_ioc_proof(law: &str) -> PyResult<(String, [u8; 32])> {
+    let (authority, receipt) = law
+        .split_once(':')
+        .filter(|(_, receipt)| {
+            receipt.len() == 64
+                && receipt
+                    .bytes()
+                    .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        })
+        .ok_or_else(|| error("Binance native IOC proof requires an exact lowercase SHA256"))?;
+    let mut bytes = [0; 32];
+    for (index, byte) in bytes.iter_mut().enumerate() {
+        *byte = u8::from_str_radix(&receipt[index * 2..index * 2 + 2], 16).map_err(error)?;
+    }
+    Ok((authority.to_owned(), bytes))
+}
+
 pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
     let payload = ints(&row.getattr("payload")?)?;
     let kind = row.getattr("kind")?.extract::<String>()?;
@@ -71,13 +90,17 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
             | "fx"
             | "mark"
             | "order_binance_takeover_v1"
+            | BINANCE_NATIVE_IOC_KIND
     ) && reference.to_string() != "0"
     {
         return Err(error("unused carry reference"));
     }
     if !matches!(
         kind.as_str(),
-        "borrow_terms" | "order_binance_takeover_scope_v1" | "order_binance_takeover_v1"
+        "borrow_terms"
+            | "order_binance_takeover_scope_v1"
+            | "order_binance_takeover_v1"
+            | BINANCE_NATIVE_IOC_KIND
     ) && law != "per_period"
     {
         return Err(error("unused carry rate law"));
@@ -119,7 +142,7 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
             }),
         ),
         (
-            "order_binance_takeover_v1",
+            "order_binance_takeover_v1" | BINANCE_NATIVE_IOC_KIND,
             [
                 account,
                 symbol,
@@ -151,30 +174,41 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                     })
                 })
                 .collect::<PyResult<Vec<_>>>()?;
-            A::Order(OrderActionV1::BinanceTakeoverV1(Box::new(
-                BinanceTakeoverMandateV1 {
-                    account: physical(*account)?,
-                    instrument: instrument(*symbol)?,
-                    fund: physical(*fund)?,
-                    settlement: currency(*settlement)?,
-                    remaining_lots: *remaining_lots,
-                    ioc_terminal_at: *ioc_terminal_at,
-                    ioc_received_at: *ioc_received_at,
-                    mark: FinancialPriceV1 {
-                        value: f64::from_bits(unsigned(*mark_bits)?),
-                        economic_at: *mark_economic_at,
-                        available_at: *mark_available_at,
-                        revision: unsigned(*mark_revision)?,
-                        maximum_age_ns: *mark_age,
-                    },
-                    bankruptcy_price: reference,
-                    maximum_fund_lots: *maximum_fund_lots,
-                    available_fund_count: *available_fund_count,
-                    coverage_per_lot: *coverage_per_lot,
-                    candidates,
-                    authority_sha256: law,
+            let (authority_sha256, native_ioc_receipt) = if kind == BINANCE_NATIVE_IOC_KIND {
+                let (authority, receipt) = parse_binance_ioc_proof(&law)?;
+                (authority, Some(receipt))
+            } else {
+                (law, None)
+            };
+            let mandate = Box::new(BinanceTakeoverMandateV1 {
+                account: physical(*account)?,
+                instrument: instrument(*symbol)?,
+                fund: physical(*fund)?,
+                settlement: currency(*settlement)?,
+                remaining_lots: *remaining_lots,
+                ioc_terminal_at: *ioc_terminal_at,
+                ioc_received_at: *ioc_received_at,
+                mark: FinancialPriceV1 {
+                    value: f64::from_bits(unsigned(*mark_bits)?),
+                    economic_at: *mark_economic_at,
+                    available_at: *mark_available_at,
+                    revision: unsigned(*mark_revision)?,
+                    maximum_age_ns: *mark_age,
                 },
-            )))
+                bankruptcy_price: reference,
+                maximum_fund_lots: *maximum_fund_lots,
+                available_fund_count: *available_fund_count,
+                coverage_per_lot: *coverage_per_lot,
+                candidates,
+                authority_sha256,
+            });
+            A::Order(match native_ioc_receipt {
+                Some(receipt_sha256) => OrderActionV1::BinanceTakeoverNativeIocV1 {
+                    mandate,
+                    receipt_sha256,
+                },
+                None => OrderActionV1::BinanceTakeoverV1(mandate),
+            })
         }
         ("borrow", [a, c, n]) => A::Borrow {
             account: physical(*a)?,

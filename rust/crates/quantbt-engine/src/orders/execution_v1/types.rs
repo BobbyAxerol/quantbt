@@ -480,6 +480,11 @@ pub enum OrderActionV1 {
     BinanceTakeoverScopeV1(BinanceTakeoverScopeV1),
     BinanceTakeoverV1(Box<BinanceTakeoverMandateV1>),
     OkxLiquidationSearchV1(OkxLiquidationSearchV1),
+    /// Appended to keep legacy durable checkpoint discriminants stable.
+    BinanceTakeoverNativeIocV1 {
+        mandate: Box<BinanceTakeoverMandateV1>,
+        receipt_sha256: [u8; 32],
+    },
 }
 
 #[derive(
@@ -787,6 +792,7 @@ impl OrderActionV1 {
             | Self::ObservedCorrectionBatch(_)
             | Self::BusinessResponse { .. }
             | Self::BinanceTakeoverV1(_)
+            | Self::BinanceTakeoverNativeIocV1 { .. }
             | Self::OkxLiquidationExecutionV1 { .. } => (Actor::Exchange, Phase::Execution),
             Self::Expire { .. } => (Actor::Exchange, Phase::ExpiryBoundary),
         }

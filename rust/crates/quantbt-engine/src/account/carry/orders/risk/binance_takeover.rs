@@ -9,6 +9,7 @@ use crate::{
         native_currency::*,
         risk::{RiskMethodV1, assess_risk_v1},
     },
+    checkpoint_codec,
     orders::execution_v1::*,
 };
 use std::collections::{BTreeMap, BTreeSet};
@@ -28,6 +29,43 @@ fn digest(value: &str) -> bool {
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
+fn terminal_ioc_reports(
+    orders: &OrderExecutionStateV1,
+    order_id: u64,
+) -> impl Iterator<Item = &PendingOrderReportV1> {
+    orders
+        .report_ids_by_order
+        .get(&order_id)
+        .into_iter()
+        .flatten()
+        .rev()
+        .filter_map(|id| orders.reports.get(id))
+        .filter(|row| {
+            row.delivered
+                && row.report.working_count == 0
+                && row.report.terminal_unfilled_count > 0
+                && matches!(
+                    row.report.kind,
+                    OrderReportKindV1::Canceled | OrderReportKindV1::Filled
+                )
+        })
+}
+
+fn ioc_receipt_digest(
+    maintenance_event_id: u64,
+    row: &PendingOrderReportV1,
+) -> FinancialResult<[u8; 32]> {
+    let material = checkpoint_codec::encode(&(
+        "quantbt.binance-native-ioc-receipt.v1",
+        maintenance_event_id,
+        row.cause,
+        row.feedback_event_id,
+        &row.report,
+    ))
+    .map_err(|_| FinancialErrorV1::InvalidInput("Binance native IOC receipt encoding"))?;
+    Ok(checkpoint_codec::digest(&material))
+}
+
 pub(super) fn validate_binance_takeover_ingress(
     request: &FinancialReplayRequestV1,
     bundle: &CarryBundleV1,
@@ -45,7 +83,10 @@ pub(super) fn validate_binance_takeover_ingress(
                     return invalid("conflicting Binance takeover scope");
                 }
             }
-            CarryActionV1::Order(OrderActionV1::BinanceTakeoverV1(mandate)) => {
+            CarryActionV1::Order(
+                OrderActionV1::BinanceTakeoverV1(mandate)
+                | OrderActionV1::BinanceTakeoverNativeIocV1 { mandate, .. },
+            ) => {
                 if mandates
                     .insert(event.event_id, (event, mandate))
                     .is_some_and(|(old, _)| old != event)
@@ -205,12 +246,72 @@ pub(super) fn validate_binance_takeover_ingress(
 }
 
 impl CarrySessionV1 {
+    fn report_from_binance_maintenance(
+        &self,
+        maintenance_event_id: u64,
+        check: &OrderMaintenanceCheckV1,
+        row: &PendingOrderReportV1,
+    ) -> bool {
+        let report = &row.report;
+        if report.order_id != check.order_id
+            || report.command_id != check.command_id
+            || report.task_id != Some(check.task_id)
+            || report.account != Some(check.account)
+            || report.symbol != Some(check.symbol)
+        {
+            return false;
+        }
+        let mut cause = row.cause;
+        while cause != maintenance_event_id {
+            let Some(event) = self.economic.get(&cause) else {
+                return false;
+            };
+            let [parent] = event.causes.as_slice() else {
+                return false;
+            };
+            if event.source_id != ((1 << 63) | cause) || *parent >= cause {
+                return false;
+            }
+            cause = *parent;
+        }
+        true
+    }
+
+    /// Hash the exact delivered terminal remainder from this owner's maintenance IOC.
+    pub fn binance_ioc_receipt_sha256_v1(
+        &self,
+        maintenance_event_id: u64,
+    ) -> FinancialResult<Option<[u8; 32]>> {
+        let Some(orders) = self.order_execution.as_ref() else {
+            return Ok(None);
+        };
+        let Some(source) = self.economic.get(&maintenance_event_id) else {
+            return Ok(None);
+        };
+        let CarryActionV1::Order(OrderActionV1::MaintenanceCheck(check)) = &source.action else {
+            return Ok(None);
+        };
+        if !self.economic.values().any(|event| {
+            matches!(&event.action,
+                CarryActionV1::Order(OrderActionV1::BinanceTakeoverScopeV1(scope))
+                    if scope.account == check.account && event.available_at < source.available_at)
+        }) {
+            return Ok(None);
+        }
+        terminal_ioc_reports(orders, check.order_id)
+            .find(|row| self.report_from_binance_maintenance(maintenance_event_id, check, row))
+            .map(|row| ioc_receipt_digest(maintenance_event_id, row))
+            .transpose()
+    }
+
     pub(in crate::account::carry::orders) fn execute_binance_takeover(
         &mut self,
         event: &CarryEventV1,
         mandate: &BinanceTakeoverMandateV1,
+        expected_ioc_receipt: Option<&[u8; 32]>,
     ) -> FinancialResult<()> {
-        let (assigned, funded) = self.apply_binance_takeover(event, mandate)?;
+        let (assigned, funded) =
+            self.apply_binance_takeover(event, mandate, expected_ioc_receipt)?;
         let requested_count = mandate.remaining_lots.abs();
         let disposition = if assigned == 0 {
             CarryDispositionV1::Rejected
@@ -241,6 +342,7 @@ impl CarrySessionV1 {
         &mut self,
         event: &CarryEventV1,
         mandate: &BinanceTakeoverMandateV1,
+        expected_ioc_receipt: Option<&[u8; 32]>,
     ) -> FinancialResult<(i64, i64)> {
         let Some(orders) = self.order_execution.as_ref() else {
             return invalid("Binance takeover requires an active order owner");
@@ -259,41 +361,38 @@ impl CarrySessionV1 {
         else {
             return invalid("Binance takeover scope has not opened");
         };
-        let Some(check) = authored_causes(event)
+        let Some((maintenance_event_id, check)) = authored_causes(event)
             .next()
             .and_then(|id| self.economic.get(&id))
             .and_then(|source| match &source.action {
-                CarryActionV1::Order(OrderActionV1::MaintenanceCheck(check)) => Some(check),
+                CarryActionV1::Order(OrderActionV1::MaintenanceCheck(check)) => {
+                    Some((source.event_id, check))
+                }
                 _ => None,
             })
         else {
             return invalid("Binance takeover lost its maintenance receipt authority");
         };
-        let Some(reports) = orders.report_ids_by_order.get(&check.order_id) else {
-            return Ok((0, 0));
-        };
         let requested = mandate.remaining_lots.abs();
         let close_side = -mandate.remaining_lots.signum() as i8;
-        let valid_ioc = reports
-            .iter()
-            .rev()
-            .filter_map(|id| orders.reports.get(id))
-            .any(|row| {
-                row.delivered
-                    && row.report.working_count == 0
-                    && row.report.terminal_unfilled_count >= requested
-                    && matches!(
-                        row.report.kind,
-                        OrderReportKindV1::Canceled | OrderReportKindV1::Filled
-                    )
-                    && row.report.economic_at == mandate.ioc_terminal_at
-                    && row.report.received_at == mandate.ioc_received_at
-                    && row.report.side == Some(close_side)
-            });
+        let Some(ioc) = terminal_ioc_reports(orders, check.order_id).find(|row| {
+            row.report.terminal_unfilled_count >= requested
+                && row.report.economic_at == mandate.ioc_terminal_at
+                && row.report.received_at == mandate.ioc_received_at
+                && row.report.side == Some(close_side)
+                && (expected_ioc_receipt.is_none()
+                    || self.report_from_binance_maintenance(maintenance_event_id, check, row))
+        }) else {
+            return Ok((0, 0));
+        };
+        if let Some(expected) = expected_ioc_receipt
+            && ioc_receipt_digest(maintenance_event_id, ioc)? != *expected
+        {
+            return Ok((0, 0));
+        }
         let mark = self.frame.instrument_marks[mandate.instrument.0 as usize];
         let cutoff = event.available_at;
-        if !valid_ioc
-            || mark != Some(mandate.mark)
+        if mark != Some(mandate.mark)
             || i128::from(cutoff) - i128::from(mandate.mark.economic_at)
                 > i128::from(mandate.mark.maximum_age_ns)
             || self

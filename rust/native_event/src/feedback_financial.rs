@@ -55,6 +55,21 @@ pub(super) struct FinancialFeedbackOwner {
 }
 
 impl FinancialFeedbackOwner {
+    pub(super) fn binance_ioc_receipt_sha256(
+        &self,
+        maintenance_event_id: u64,
+    ) -> PyResult<Option<String>> {
+        if self.stream.is_none() {
+            return Err(PyRuntimeError::new_err(
+                "Binance IOC receipt requires a financial input stream",
+            ));
+        }
+        self.session
+            .binance_ioc_receipt_sha256_v1(maintenance_event_id)
+            .map(|receipt| receipt.map(|bytes| crate::financial_stream::hex(&bytes)))
+            .map_err(|error| PyValueError::new_err(error.to_string()))
+    }
+
     pub fn new(
         request: &Bound<'_, PyAny>,
         feedback_delivery: OrderFeedbackDeliveryV1,

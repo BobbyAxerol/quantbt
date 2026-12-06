@@ -11,7 +11,7 @@ from quantbt.core.binance_closeout import (
 from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_maintenance import maintenance_check
-from quantbt.core.risk import BINANCE_TAKEOVER_CAPABILITY
+from quantbt.core.risk import BINANCE_NATIVE_IOC_CAPABILITY, BINANCE_TAKEOVER_CAPABILITY
 from tests.q12116.test_modeled_immediate_match_frontier import _quote
 from tests.q12116.test_native_maintenance_price_grid import _simulate
 from tests.q12116.test_oma_joint_funding_risk import _rows
@@ -21,7 +21,7 @@ from .test_binance_account_margin import coin_market, loan_event, portfolio
 
 
 def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False, competing=False,
-         cash=0, candidate_claims=None, competing_entry=120., coverage_per_lot=7):
+         cash=0, candidate_claims=None, competing_entry=120., coverage_per_lot=7, native_ioc_receipts=None):
     root = portfolio(cash=cash, positions=((0, 5), (1, 5)), horizon=horizon).financial
     scope = binance_takeover_scope(event_id=500, source_id=1500, at_ns=1, account=0, fund=10,
         settlement=1, maximum_coverage_count=14, source_sha256="1" * 64)
@@ -42,9 +42,10 @@ def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False,
         if horizon < clock + 4:
             continue
         mark = root.marks[instrument]
+        native_receipt = None if native_ioc_receipts is None else native_ioc_receipts.get(instrument)
         position = BinancePostIocPositionV1(account=0, instrument=instrument, settlement=1, remaining_lots=4,
             cutoff_ns=clock + 4, ioc_terminal_at_ns=clock, ioc_received_at_ns=clock + 3, mark=mark,
-            bankruptcy_price="100", ioc_receipt_sha256="1" * 64, policy_sha256="2" * 64)
+            bankruptcy_price="100", ioc_receipt_sha256=native_receipt or "1" * 64, policy_sha256="2" * 64)
         if stale_mark and instrument == 1:
             events.append(replace(loan_event(701, clock + 1, "mark", (instrument, mark.maximum_age_ns)),
                                   reference="100", revision=2))
@@ -63,7 +64,8 @@ def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False,
             candidates = tuple(replace(row, **candidate_claims.get(row.account, {})) for row in candidates)
         plan = allocate_binance_post_ioc(position=position, fund=fund, candidates=candidates)
         mandate = binance_takeover_mandate(event_id=2000 + instrument, source_id=1600,
-            sequence=instrument, maintenance_event_id=check.event_id, plan=plan)
+            sequence=instrument, maintenance_event_id=check.event_id, plan=plan,
+            verify_native_ioc_receipt=native_receipt is not None)
         events.append(mandate)
         if replay_mandate and instrument == 0:
             events.append(replace(mandate, event_id=2100, source_id=1700))
@@ -326,6 +328,65 @@ def test_checkpoint_preserves_queued_takeover_after_ioc_receipt_before_effective
     assert _fund(result) == (0, 14)
     assert _positions(result)[(0, 0)] == 1
     assert len(_lock_ids(result)) == 1
+
+
+@pytest.mark.parametrize("binding", ("native-exact", "native-mismatch", "legacy-caller"))
+def test_binance_takeover_binds_delivered_ioc_digest_before_posting(binding):
+    if binding == "native-exact":
+        with NativeFinancialStreamSessionV2(live(12)) as undelivered:
+            _advance(undelivered)
+            assert _positions(undelivered.result())[(0, 0)] == 4
+            assert undelivered.binance_ioc_receipt_sha256(951) is None
+    prefix = live(13)
+    schema = "test.binance.native-ioc-proof"
+    before_admission = b"delivered IOC"
+    with NativeFinancialStreamSessionV2(prefix) as owner:
+        assert owner.binance_ioc_receipt_sha256(951) is None
+        _advance(owner)
+        expected = owner.binance_ioc_receipt_sha256(951)
+        assert type(expected) is str and len(bytes.fromhex(expected)) == 32
+        assert owner.binance_ioc_receipt_sha256(952) is None
+        before = owner.result()
+        assert _fund(before) == (14, 0)
+        assert _positions(before) == {(0, 0): 4, (0, 1): 5, (21, 0): -4, (22, 1): -5}
+        packet = owner.checkpoint(caller_schema=schema, caller_state=before_admission)
+
+    other = ("0" if expected[0] != "0" else "1") + expected[1:]
+    strict = binding != "legacy-caller"
+    supplied = other if binding == "native-mismatch" else expected
+    final = live(15, native_ioc_receipts={0: supplied} if strict else None)
+    mandate = next(event for event in final.financial.carry_bundle.events if event.event_id == 2000)
+    assert mandate.kind == (BINANCE_NATIVE_IOC_CAPABILITY if strict else BINANCE_TAKEOVER_CAPABILITY)
+    assert (BINANCE_NATIVE_IOC_CAPABILITY in final.handshake.required_capabilities) == strict
+    assert len(mandate.law) == (129 if strict else 64)
+    cold, state = NativeFinancialStreamSessionV2.restore(prefix, packet,
+        expected_sha256=sha256(packet).hexdigest(), caller_schema=schema)
+    after_admission = b"queued takeover"
+    with cold:
+        assert state == before_admission
+        assert cold.binance_ioc_receipt_sha256(951) == expected
+        cold.append(final, expected_generation=0)
+        queued = cold.checkpoint(caller_schema=schema, caller_state=after_admission)
+    resumed, state = NativeFinancialStreamSessionV2.restore(prefix, queued,
+        expected_sha256=sha256(queued).hexdigest(), caller_schema=schema)
+    with resumed:
+        assert state == after_admission
+        assert resumed.binance_ioc_receipt_sha256(951) == expected
+        _advance(resumed)
+        restored = resumed.result(finalize=True)
+    for result in (_simulate(final), restored):
+        if binding == "native-mismatch":
+            assert _positions(result) == _positions(before)
+            assert _fund(result) == (14, 0) and _lock_ids(result) == ()
+            assert all(row["correlation_id"] != 2000 for row in _rows(result, "account.operations"))
+        else:
+            assert _positions(result) == {(0, 0): 1, (0, 1): 5, (10, 0): 2, (21, 0): -3, (22, 1): -5}
+            assert _fund(result) == (0, 14) and _lock_mandates(result) == (2000,)
+            assert [(row["account"], row["lots"], row["economic_at"], row["available_at"])
+                    for row in _rows(result, "account.operations")
+                    if row["kind"] == "PositionFill" and row["correlation_id"] == 2000] == [
+                        (0, -2, 14, 14), (10, 2, 14, 14), (0, -1, 14, 14), (21, 1, 14, 14),
+                    ]
 
 
 @pytest.mark.parametrize("defect", ("stale_mark", "wrong_equity"))

@@ -6,13 +6,14 @@ pub fn validate_risk_request_v1(
     account: &FinancialAccountV1,
     request: &RiskRequestV1,
 ) -> FinancialResult<()> {
-    validate_risk_request_through(account, request, request.frame.as_of)
+    validate_risk_request_through(account, request, request.frame.as_of, None)
 }
 
 pub(super) fn validate_risk_request_through(
     account: &FinancialAccountV1,
     request: &RiskRequestV1,
     ledger_through: i64,
+    native_order_commitment: Option<u64>,
 ) -> FinancialResult<()> {
     if request.version != RISK_SCHEMA_V1 {
         return invalid("risk schema version");
@@ -201,7 +202,11 @@ pub(super) fn validate_risk_request_through(
             return invalid("risk commitment identity/charges");
         }
         validate_packet(&commitment.operations)?;
-        validate_commitment_owner(account, commitment)?;
+        validate_commitment_owner(
+            account,
+            commitment,
+            native_order_commitment == Some(commitment.commitment_id),
+        )?;
         for operation in &commitment.operations {
             if !operation_ids.insert(operation.operation_id) {
                 return invalid("risk commitment operation identity");
@@ -253,9 +258,10 @@ pub(super) fn validate_risk_request_through(
 fn validate_commitment_owner(
     account: &FinancialAccountV1,
     packet: &RiskCommitmentV1,
+    native_order: bool,
 ) -> FinancialResult<()> {
     use FinancialOperationKindV1 as K;
-    for operation in &packet.operations {
+    for (index, operation) in packet.operations.iter().enumerate() {
         let owner = match &operation.kind {
             K::PositionFill { account, .. }
             | K::PositionFillBySide { account, .. }
@@ -264,6 +270,24 @@ fn validate_commitment_owner(
             | K::Borrow { account, .. }
             | K::Repay { account, .. }
             | K::PayInterest { account, .. } => *account,
+            // Only the carry owner projects accrued interest immediately
+            // before its matching draw. Declared risk commitments cannot
+            // supply their own accruals.
+            K::AccrueInterest { account, amount }
+                if native_order
+                    && amount.count > 0
+                    && operation.causation_id.is_some()
+                    && packet.operations.get(index + 1).is_some_and(|next| {
+                        matches!(next.kind, K::Borrow { account: borrower, amount: draw }
+                            if borrower == *account && draw.currency == amount.currency && draw.count > 0)
+                            && next.causation_id == operation.causation_id
+                            && next.correlation_id == operation.correlation_id
+                            && next.economic_at == operation.economic_at
+                            && next.available_at == operation.available_at
+                    }) =>
+            {
+                *account
+            }
             K::Reserve(reservation) => reservation.account,
             K::Release { id } => account
                 .state

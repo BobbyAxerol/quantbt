@@ -346,6 +346,7 @@ PORTFOLIO_MARGIN_CAPABILITY = "financial_joint_portfolio_margin_v1"
 VENUE_LINEAR_CAPABILITY = "financial_venue_linear_admission_v1"
 BINANCE_ACCOUNT_MARGIN_CAPABILITY = "financial_binance_account_margin_v1"
 BINANCE_TAKEOVER_CAPABILITY = "order_binance_takeover_v1"
+BINANCE_NATIVE_IOC_CAPABILITY = "order_binance_takeover_native_ioc_v1"
 BINANCE_COIN_MARGIN_CAPABILITY = "financial_binance_coin_m_account_margin_v1"
 BINANCE_COIN_IOC_CAPABILITY = "financial_binance_coin_m_fixed_tick_immediate_v1"
 BINANCE_COIN_BAND_CAPABILITY = "financial_binance_coin_m_banded_orders_v1"
@@ -485,7 +486,8 @@ def required_binance_account_capabilities(financial):
     live, report = uses_binance_account_margin(initial), uses_binance_account_margin(terminal)
     carry = () if financial.carry_bundle is None else financial.carry_bundle.events
     scopes = {row for row in carry if row.kind == "order_binance_takeover_scope_v1"}
-    mandates = any(row.kind == BINANCE_TAKEOVER_CAPABILITY for row in carry)
+    native_ioc = any(row.kind == BINANCE_NATIVE_IOC_CAPABILITY for row in carry)
+    mandates = native_ioc or any(row.kind == BINANCE_TAKEOVER_CAPABILITY for row in carry)
     takeover = bool(scopes)
     if (takeover or mandates) and (len(scopes) != 1 or not live or not report):
         raise ValueError("Binance takeover requires one audited Binance margin scope")
@@ -517,6 +519,7 @@ def required_binance_account_capabilities(financial):
                 or scope.payload[1] == profile.account or scope.payload[1] not in financial.accounts
                 or orders.decision_times
                 or any(row.kind not in ("order_binance_takeover_scope_v1", BINANCE_TAKEOVER_CAPABILITY,
+                                        BINANCE_NATIVE_IOC_CAPABILITY,
                                         "order_maintenance_ioc_v1", "mark", "fx") for row in carry)):
             raise ValueError("Binance takeover requires a passive fund and one active net trader")
     require_digest(profile.source_sha256)
@@ -528,8 +531,11 @@ def required_binance_account_capabilities(financial):
     immediate_caps = (BINANCE_COIN_IOC_CAPABILITY,) if coin_orders else ()
     band_caps = ((BINANCE_COIN_BAND_CAPABILITY,) if any(binding.lower_price_ticks != binding.upper_price_ticks
                                                        for binding in coin_orders) else ())
+    takeover_caps = (BINANCE_TAKEOVER_CAPABILITY,) if takeover else ()
+    if native_ioc:
+        takeover_caps += (BINANCE_NATIVE_IOC_CAPABILITY,)
     return (BINANCE_ACCOUNT_MARGIN_CAPABILITY, "financial_stream_committed_risk_report_v1",
-            *coin_caps, *immediate_caps, *band_caps, *((BINANCE_TAKEOVER_CAPABILITY,) if takeover else ()))
+            *coin_caps, *immediate_caps, *band_caps, *takeover_caps)
 
 
 def uses_venue_linear(request):

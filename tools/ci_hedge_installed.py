@@ -42,6 +42,7 @@ ROSTER = (
     "tests/risk_q12107/test_okx_settlement_credit.py",
     "tests/risk_q12107/test_okx_working_credit.py",
     "tests/risk_q12107/test_hp14_depth_packet_budget.py",
+    "tests/risk_q12107/test_hp14_queue_revisions.py",
     "tests/carry_q12105/test_venue_order_quota.py",
     "tests/apf_q12114/test_bridge.py",
     "tests/q12116/test_oma_bar1m_cross_pool_funding.py",

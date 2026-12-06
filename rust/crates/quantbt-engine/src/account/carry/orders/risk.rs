@@ -226,8 +226,13 @@ impl CarrySessionV1 {
             initial_charge: 0.0,
             maintenance_charge: 0.0,
         });
-        let report =
-            assess_risk_with_working_quota(&self.account, &request, &ladder, working_quota)?;
+        let report = assess_risk_with_working_quota(
+            &self.account,
+            &request,
+            &ladder,
+            working_quota,
+            Some(candidate_id),
+        )?;
         let unavailable_baseline = |mask: usize| {
             let baseline = mask & (candidate_bit - 1);
             unavailable_credit.contains(&baseline)

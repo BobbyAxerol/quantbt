@@ -8,6 +8,7 @@ pub(crate) fn interest_count(
     terms: &BorrowTermsV1,
     start: i64,
     end: i64,
+    allow_unused_expired: bool,
 ) -> FinancialResult<i64> {
     let dt = end
         .checked_sub(start.max(terms.grace_until))
@@ -23,15 +24,14 @@ pub(crate) fn interest_count(
     {
         return Err(FinancialErrorV1::InvalidInput("borrow terms/rate/time"));
     }
-    if end
-        > terms
-            .available_at
-            .checked_add(terms.maximum_age_ns)
-            .ok_or(FinancialErrorV1::Overflow)?
-    {
+    let rate_horizon = terms
+        .available_at
+        .checked_add(terms.maximum_age_ns)
+        .ok_or(FinancialErrorV1::Overflow)?;
+    let eligible = principal.saturating_sub(terms.free_count).max(0);
+    if end > rate_horizon && !(allow_unused_expired && eligible == 0) {
         return Err(FinancialErrorV1::InvalidInput("stale borrow rate"));
     }
-    let eligible = principal.saturating_sub(terms.free_count).max(0);
     if eligible == 0 || dt == 0 || decimal_float(terms.rate)? == 0.0 {
         return Ok(0);
     }

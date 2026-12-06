@@ -85336,3 +85336,26 @@ accrue và số lượt drain feedback. Log lỗi và lần đối chứng giữ
 | `review-receipt.json` | `e80ba5719098ad555ff7feb86694ff3c05a4066b661786734c0fe68865b7e7b1` |
 | `focused-001.xml` | `9f509748b06093b378676089b7f059c9ebb3bf04c8ccfb329e2062085ccb5701` |
 | `cleanup.json` | `bc909dbb20ef8fb5be298c0e87582114500a80166a3ef267e677391be537d344` |
+
+#### HP14 · Gói sửa các lỗi của lượt rà 611f0b5
+
+Bobby duyệt toàn bộ các lỗi đã tái hiện. Mục tiêu là bảo toàn
+journal lãi, fill, reserve và provenance tại cùng cutoff. Nền
+đối chứng gồm source `949b6a9`, review `611f0b5`, các fixture đã
+ghim và [guide HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--giảm-hạn-mức-phần-dư-và-giới-hạn-packet).
+Q121 `95d4679` giữ journal, OMA `26aaa56` giữ profile và
+lifecycle, RI `3000958` đọc audit và receipt theo cutoff.
+
+| Scope và owner | Điều kiện đóng |
+| --- | --- |
+| Q121/OMA · OKX lãi và terms | Risk nhận bút toán lãi thuộc packet draw có thẩm quyền của native. Kiểm hai fill, principal 21 và interest 9. Chốt packet FOK 61/62 mức với release, lãi và draw. Gia hạn hoặc recall qua terms cũ hết hạn khi dư nợ tính lãi bằng 0. Recall đến muộn của profile working có hiệu lực lúc khả dụng và giữ posting đã chốt. Khoảng thời gian có nợ mà thiếu rate cần bằng chứng riêng. |
+| Q121/OMA · Maker và queue | Tính cận reserve và draw theo role còn quyền khớp. Cash 11 đủ giữ amend maker cùng giá dù taker fee là 2. Kiểm priority `2 → 2/3/4`, re-entry sau partial taker, print nhiều lệnh, cash, phí và checkpoint. |
+| OMA · IV | Chọn đúng phiên bản quan sát tại cutoff. Ghim span kinh tế của fit và holdout để kiểm strict parity. Kiểm từng quan sát trước expiry và bảo toàn đường nhận muộn của quan sát hợp lệ. |
+| Q121/OMA/RI · IOC Binance | Ghim digest của receipt terminal native đã giao trên đường xác minh. Digest sai bị từ chối trước lock và posting. Kiểm đúng digest qua cold restore và ghi rõ thẩm quyền digest của gói lịch sử do caller khai. |
+
+Tích hợp logic native và kiểm đồng thời các probe đã ghim. Chạy
+negative trên cặp cũ và Rust, core wheel trực tiếp, core wheel từ
+sdist trên ứng viên cuối. Một worker build/test, tối đa 580 giây
+mỗi build native và 300 giây mỗi roster. Budget 3 GiB tăng thêm,
+giữ ít nhất 5 GiB và 100.000 inode. Giữ log lỗi, test, artifacts,
+SHA/tree và cleanup. Đối chiếu venue và hosted CI theo gate riêng.

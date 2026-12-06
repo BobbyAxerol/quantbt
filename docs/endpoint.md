@@ -2912,6 +2912,11 @@ evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLI
   and candidate counterparties. Native checks positive-cap counterparties
   against the ledger before screening and ranking them. Inconsistent facts
   reject the whole takeover. Allocation uses shared fund coverage first.
+  For a native-verified IOC digest, read
+  `session.binance_ioc_receipt_sha256(maintenance_event_id)` after delivery
+  from `NativeFinancialStreamSessionV2`, then build the mandate with
+  `verify_native_ioc_receipt=True`. The native stream checks that digest
+  before posting. The default mandate carries the caller's evidence digest.
 - `quantbt.options.venue_iv_parity` compares disjoint holdouts with
   separately identified public mark price and Greeks. The strict default
   requires equal observation clocks. An explicit tolerance admits

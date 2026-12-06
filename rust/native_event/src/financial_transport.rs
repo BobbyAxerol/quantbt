@@ -69,6 +69,7 @@ const CAPABILITIES: &[&str] = &[
     "financial_venue_linear_admission_v1",
     "financial_binance_account_margin_v1",
     "order_binance_takeover_v1",
+    "order_binance_takeover_native_ioc_v1",
     "financial_binance_coin_m_account_margin_v1",
     "financial_binance_coin_m_fixed_tick_immediate_v1",
     "financial_binance_coin_m_banded_orders_v1",

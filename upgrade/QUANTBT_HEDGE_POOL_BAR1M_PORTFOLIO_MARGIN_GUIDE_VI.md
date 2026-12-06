@@ -402,3 +402,34 @@ nội bộ của sàn, quỹ và queue thật cần hồ sơ của chính venue.
   tham chiếu giá. Dùng SHA đã lưu độc lập với
   `expected_iv_comparison_sha256` khi kiểm archive. Receipt cũ thiếu
   provenance cần phát lại từ nguồn đã ghim để kiểm theo định dạng mới.
+
+#### HP14 · Lãi trước draw, phiên bản queue và bằng chứng IOC
+
+- **Lãi và terms OKX.** Trong packet order do native lập, risk nhận
+  bút toán lãi đi ngay trước draw cùng wallet và cùng cutoff. Journal
+  giữ thứ tự release, accrual, draw và fill khi các bút toán này cần
+  thiết. Gia hạn hoặc recall có thể thay terms hết hạn khi khoản vay
+  chưa có principal tính lãi. Nếu có principal tính lãi và thiếu rate
+  cho khoảng cũ thì cần bằng chứng rate để tiếp tục hạch toán.
+  Recall working-credit mô phỏng bắt đầu tại clock khả dụng. Receipt
+  giữ clock kinh tế của nguồn, accrual được ghi tới cutoff hiệu lực.
+- **Maker và queue.** Cận reserve của GTC đã rest và giữ ưu tiên dùng
+  phí maker. Lệnh mới hoặc revision mất ưu tiên vẫn qua kiểm cho lượt
+  thanh khoản mới. Queue cấp vị trí mới khi lifecycle xác nhận mất
+  ưu tiên dù số lot theo lưới maker giữ nguyên. Phần dư đang working
+  sau partial taker được vào lại queue tại giá còn hợp lệ. Receipt
+  giữ cùng order ID và revision đã được nhận.
+- **IV.** Sau khi kiểm thời điểm nhận, chọn version theo clock quan
+  sát và revision. Xung đột ở version được chọn cần xử lý rõ ràng.
+  Receipt v3 ghim span clock kinh tế của toàn bộ fit và holdout.
+  Parity dùng span này cùng clock của mark và Greeks. Kiểm expiry
+  theo clock quan sát của từng dữ kiện. Receipt v2 cần phát lại từ
+  partition đã ghim để chứng nhận theo gate v3.
+- **IOC Binance.** Trong financial stream, lấy digest của terminal
+  report đã giao bằng `binance_ioc_receipt_sha256(maintenance_event_id)`.
+  Truyền digest vào `BinancePostIocPositionV1` và bật
+  `verify_native_ioc_receipt=True` khi dựng mandate. Capability
+  `order_binance_takeover_native_ioc_v1` yêu cầu native đối chiếu đúng
+  receipt trước lock và posting. Digest trong mandate lịch sử là
+  bằng chứng do caller khai. Các kiểm tra native về clock IOC và vị
+  thế vẫn áp dụng cho mandate lịch sử.

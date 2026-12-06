@@ -488,3 +488,40 @@ fn all_eight_commitments_are_enumerated_and_the_ninth_is_rejected() {
         Err(FinancialErrorV1::Capacity)
     );
 }
+
+#[test]
+fn only_native_order_accrual_with_a_matching_draw_is_a_risk_commitment() {
+    let account = account(vec![((A, USD), cash(1000))], vec![]);
+    let mut request = request();
+    let amount = ResourceAmountV1 {
+        currency: USD,
+        count: 3,
+    };
+    let mut accrual = operation(
+        1,
+        FinancialOperationKindV1::AccrueInterest { account: A, amount },
+    );
+    let mut draw = operation(2, FinancialOperationKindV1::Borrow { account: A, amount });
+    accrual.causation_id = Some(90);
+    draw.causation_id = Some(90);
+    request.commitments.push(RiskCommitmentV1 {
+        commitment_id: 7,
+        account: A,
+        operations: vec![accrual, draw],
+        initial_charge: 0.0,
+        maintenance_charge: 0.0,
+    });
+    let error = Err(FinancialErrorV1::InvalidInput(
+        "unsupported risk commitment operation; lifecycle authority required",
+    ));
+    assert_eq!(validate_risk_request_v1(&account, &request), error);
+    assert_eq!(
+        super::validation::validate_risk_request_through(&account, &request, 100, Some(7)),
+        Ok(())
+    );
+    request.commitments[0].operations[1].causation_id = Some(91);
+    assert_eq!(
+        super::validation::validate_risk_request_through(&account, &request, 100, Some(7)),
+        error
+    );
+}

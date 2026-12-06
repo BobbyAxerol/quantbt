@@ -266,6 +266,13 @@ impl NativeFeedbackSessionCore {
     fn financial_stream_state_v2<'py>(&mut self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
         self.financial_mut()?.stream_state_v2(py)
     }
+    fn binance_ioc_receipt_sha256(
+        &mut self,
+        maintenance_event_id: u64,
+    ) -> PyResult<Option<String>> {
+        self.financial_mut()?
+            .binance_ioc_receipt_sha256(maintenance_event_id)
+    }
     fn financial_stream_admission_v2<'py>(
         &mut self,
         py: Python<'py>,

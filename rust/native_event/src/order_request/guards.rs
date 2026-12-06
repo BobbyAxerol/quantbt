@@ -23,6 +23,7 @@ fn external_order_source(action: &CarryActionV1) -> bool {
                 | OrderActionV1::MaintenanceCheck(_)
                 | OrderActionV1::BinanceTakeoverScopeV1(_)
                 | OrderActionV1::BinanceTakeoverV1(_)
+                | OrderActionV1::BinanceTakeoverNativeIocV1 { .. }
                 | OrderActionV1::OkxLiquidationCheckV1(_)
                 | OrderActionV1::OkxLiquidationSearchV1(_)
                 | OrderActionV1::MaintenanceCheckBySide { .. }

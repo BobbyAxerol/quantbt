@@ -72,8 +72,9 @@ def compare_okx_coin_option_marks(
 
     Compare mark price in BTC per underlying and BS/PA delta in venue units.
     The PA delta identity is BS delta less the premium in BTC. The market
-    clock and reference clocks must agree within the declared skew. Pass
-    an independently recorded IV comparison digest when verifying an archive.
+    clocks from both IV partitions and the reference clocks must agree
+    within the declared skew. Pass an independently recorded IV
+    comparison digest when verifying an archive.
     """
     mark_source_sha256 = require_digest(mark_source_sha256, "mark_source_sha256")
     greeks_source_sha256 = require_digest(greeks_source_sha256, "greeks_source_sha256")
@@ -85,6 +86,8 @@ def compare_okx_coin_option_marks(
             or not all(isfinite(x) and x >= 0 for x in (price_tolerance_base, delta_tolerance))):
         raise ValueError("BTC-USD option comparison requires qualified references and explicit tolerances")
     market_at_ns = iv.verify_provenance(expected_sha256=expected_iv_comparison_sha256)
+    clock_span = iv.observation_clock_span_ns
+    assert clock_span is not None
     held_out = {(row.expiry_ns, row.strike): row for row in iv.residuals}
     covered = set()
     instrument_ids = set()
@@ -112,11 +115,13 @@ def compare_okx_coin_option_marks(
                     or not price.economic_at <= price.available_at <= knowledge_cutoff_ns
                     or knowledge_cutoff_ns - price.economic_at > price.maximum_age_ns):
                 raise ValueError("BTC-USD valuation observations must be available and fresh at cutoff")
+            if price.economic_at >= row.expiry_ns:
+                raise ValueError("BTC-USD valuation observations must predate contract expiry")
         if reference.mark_price_base.value < 0:
             raise ValueError("BTC-USD premium cannot be negative")
         if reference.forward.value != row.forward.value:
             raise ValueError("BTC-USD option reference forward differs from the held-out IV node")
-        clocks = (market_at_ns, *(price.economic_at for price in observations))
+        clocks = (*clock_span, *(price.economic_at for price in observations))
         clock_skew = max(clocks) - min(clocks)
         if clock_skew > maximum_clock_skew_ns:
             raise ValueError("BTC-USD mark and delta observations exceed maximum clock skew")
@@ -145,7 +150,7 @@ def compare_okx_coin_option_marks(
               maximum_clock_skew_ns, discount, price_tolerance_base, delta_tolerance)
     ordered = tuple(sorted(references, key=lambda row: row.instrument_id))
     digest = content_digest((
-        "okx_coin_option_marks_v2", policy, expected_nodes, covered_nodes, ordered, residuals, within,
+        "okx_coin_option_marks_v3", policy, expected_nodes, covered_nodes, ordered, residuals, within,
     ))
     return OkxCoinOptionComparisonV1(*policy, expected_nodes, covered_nodes, residuals, within, digest)
 

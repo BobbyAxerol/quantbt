@@ -65,6 +65,14 @@ def depth_operation_kinds(result):
     return [row["kind"] for row in audit_rows(result, "account.operations") if row["economic_at"] == 8]
 
 
+def advance_depth(owner):
+    for _ in range(128):
+        if owner.advance_orders() is None:
+            return
+        owner.submit_orders(())
+    pytest.fail("depth feedback exceeded the declared report bound")
+
+
 @pytest.mark.parametrize("levels,fee,fractional", (
     (62, 0, False),
     (64, 0, False),  # 64 fills without a reserve.
@@ -128,3 +136,37 @@ def test_fok_over_budget_releases_only_owned_reserve_and_restores_the_unspent_bo
         assert settlement(result) == (3 + realized - fee, 7, 0)
         assert not any(row["kind"] == "Borrow" for row in audit_rows(result, "account.operations"))
         assert [(row["currency"], row["count"]) for row in audit_rows(result, "account.fees")] == [(1, fee)]
+
+
+@pytest.mark.parametrize("levels", (61, 62))
+def test_fok_counts_an_accrual_before_the_draw_in_its_packet_budget(levels):
+    def at(horizon):
+        body = packet_request(horizon, levels, 2, fractional=True).financial
+        balances = tuple((account, currency, (*counts[:3], 10, *counts[4:]) if currency == 1 else counts)
+                         for account, currency, counts in body.opening_balances)
+        terms, = body.carry_bundle.events
+        return FinancialExecutionRequestV1(financial=replace(body, opening_balances=balances,
+            carry_bundle=replace(body.carry_bundle, events=(replace(terms, rate="0.5"),))))
+
+    before, restored = resume_credit(at(7), at(14), advance=advance_depth)
+    assert settlement(before) == (3, 0, 10)
+    for result in (_simulate(at(14)), restored):
+        wallet, = [row for row in audit_rows(result, "account.terminal_balances") if row["currency"] == 1]
+        packet = [(row["kind"], row.get("count")) for row in audit_rows(result, "account.operations")
+                  if row["economic_at"] == 8]
+        assert packet[:2] == [("Reserve", None), ("Release", None)]
+        if levels == 61:
+            # 61 fills + release + accrual + draw. The preceding acceptance
+            # reserve is in its own packet. Half-even rounds 10*.5*7/10 to 4.
+            assert packet[2:4] == [("AccrueInterest", 4), ("Borrow", 119)]
+            assert [kind for kind, _ in packet[4:]] == ["PositionFill"] * 61
+            assert lots_consumed(result) == len(sell_fills(result)) == 61
+            assert [row["count"] for row in audit_rows(result, "account.fees")] == [2] * 61
+            assert settlement(result) == (0, 0, 129) and wallet["interest"] == 4
+        else:
+            assert packet[2:] == []
+            assert settlement(result) == (3, 0, 10) and wallet["interest"] == 0
+            assert sell_fills(result) == [] and lots_consumed(result) == 0
+            assert audit_rows(result, "account.fees") == []
+            cancel, = [row for row in reports(result) if row["report_kind"] == 7]
+            assert cancel["reason"] == "DEPTH_PACKET_OPERATION_LIMIT"

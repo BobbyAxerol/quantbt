@@ -11,6 +11,18 @@ impl CarrySessionV1 {
         currency: CurrencyId,
         operations: &mut Vec<FinancialOperationV1>,
     ) -> FinancialResult<i64> {
+        self.accrue_for_event(event, state, account, currency, operations, false)
+    }
+
+    fn accrue_for_event(
+        &self,
+        event: &CarryEventV1,
+        state: &mut CarryStateV1,
+        account: AccountId,
+        currency: CurrencyId,
+        operations: &mut Vec<FinancialOperationV1>,
+        allow_unused_expired: bool,
+    ) -> FinancialResult<i64> {
         let loan = state
             .borrow
             .get_mut(&(account, currency))
@@ -21,6 +33,7 @@ impl CarrySessionV1 {
             &loan.terms,
             loan.accrued_through,
             event.economic_at,
+            allow_unused_expired,
         )?;
         loan.accrued_through = event.economic_at;
         if interest > 0 {
@@ -119,10 +132,13 @@ impl CarrySessionV1 {
                     terms,
                     event.economic_at,
                     event.economic_at,
+                    false,
                 )?;
                 if state.borrow.contains_key(&(account, currency)) {
+                    // Renewal can replace an expired rate when the previous
+                    // terms have no accrued exposure to price.
                     trace.amount_count =
-                        self.accrue_into(event, state, account, currency, operations)?;
+                        self.accrue_for_event(event, state, account, currency, operations, true)?;
                 }
                 let recalled = state
                     .borrow
@@ -385,8 +401,23 @@ impl CarrySessionV1 {
                 }
             }
             A::Recall { .. } => {
+                // The source keeps its economic clock in the trace. A modeled
+                // working-credit recall affects the ledger when it is known,
+                // so it cannot rewind a draw whose accrual cursor is newer.
+                let at_cursor;
+                let effect = if event.economic_at < event.available_at
+                    && self.uses_okx_working_credit((account, currency))
+                {
+                    at_cursor = CarryEventV1 {
+                        economic_at: event.available_at,
+                        ..event.clone()
+                    };
+                    &at_cursor
+                } else {
+                    event
+                };
                 trace.amount_count =
-                    self.accrue_into(event, state, account, currency, operations)?;
+                    self.accrue_for_event(effect, state, account, currency, operations, true)?;
                 state.borrow.get_mut(&(account, currency)).unwrap().recalled = true;
                 trace.requested_count = add(
                     balance.principal,

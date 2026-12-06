@@ -7,7 +7,7 @@ pub fn assess_risk_v1(
     request: &RiskRequestV1,
     carry_ladder: &[LiquidityPointV1],
 ) -> FinancialResult<RiskReportV1> {
-    assess_risk_with_working_quota(account, request, carry_ladder, None)
+    assess_risk_with_working_quota(account, request, carry_ladder, None, None)
 }
 
 pub(crate) fn assess_risk_with_working_quota(
@@ -15,11 +15,17 @@ pub(crate) fn assess_risk_with_working_quota(
     request: &RiskRequestV1,
     carry_ladder: &[LiquidityPointV1],
     working_quota: Option<(BalanceKeyV1, i64)>,
+    native_order_commitment: Option<u64>,
 ) -> FinancialResult<RiskReportV1> {
     if account.poisoned {
         return Err(FinancialErrorV1::Poisoned);
     }
-    validate_risk_request_v1(account, request)?;
+    validate_risk_request_through(
+        account,
+        request,
+        request.frame.as_of,
+        native_order_commitment,
+    )?;
     liquidity::validate_ladder(account, carry_ladder)?;
     let actual = snapshot(account, request, carry_ladder, 0, working_quota)?;
     let mut completion_paths =
@@ -83,7 +89,7 @@ pub(crate) fn assess_risk_on_modeled_bar(
             "modeled cursor requires fixed two-member gross risk",
         ));
     }
-    validate_risk_request_through(account, request, seal_at)?;
+    validate_risk_request_through(account, request, seal_at, None)?;
     liquidity::validate_ladder(account, ladder)?;
     let base = account.value_on_modeled_bar(&request.frame, seal_at)?;
     snapshot_from_valuation(account, request, ladder, 0, base, None)

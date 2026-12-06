@@ -115,7 +115,8 @@ pub(crate) fn lower_request(
                     }
                     CarryActionV1::Order(
                         OrderActionV1::BinanceTakeoverScopeV1(_)
-                        | OrderActionV1::BinanceTakeoverV1(_),
+                        | OrderActionV1::BinanceTakeoverV1(_)
+                        | OrderActionV1::BinanceTakeoverNativeIocV1 { .. },
                     ) => !binance_takeover,
                     CarryActionV1::Order(
                         OrderActionV1::OkxLiquidationCheckV1(_)
