@@ -84948,3 +84948,32 @@ khiến checkpoint HP12 bị từ chối. Chuyển opt-in sang
 `OkxAccountAutoBorrowProfileV1` để giữ nguyên shape profile V1.
 Cùng native ELF đọc lại checkpoint HP12 từ source Core đã sửa,
 giữ NAV 180, MM 25 và caller state. Roster source sau sửa 92/92.
+
+**HP13 · Nghiệm thu local.** Runtime
+`f97cc87b5ab2aa642165d2ab182399edde593096`, tree
+`f1cf9826eeb9b39e6dab25ad1644eb90e33c26d5`. Source đạt 92/92,
+wheel trực tiếp và wheel từ sdist cùng đạt 790/790 với native
+ELF `913d40395cf05efe71d1663de849467f5b55c468d5240408d05a2d7dbab3de26`.
+Một ca lịch sử được loại khỏi roster hiện hành. Dùng lại
+Clippy, engine `cargo check --tests` và 76 Rust domain tests
+sau khi xác minh toàn bộ Rust source và ELF giữ nguyên hash.
+Format, docs và các static gates đạt.
+
+Probe installed đọc checkpoint do cả Core và ELF HP12 tạo.
+Khôi phục trên cặp HP13 giữ caller state, NAV 180 và MM 25.
+ELF HP12 từ chối đúng bốn capability HP13 trước khi tạo
+session. Full Rust engine unit execution, hosted CI và release
+còn mở. BAR1M tiếp tục opt-in.
+
+| Biên nhận local | SHA256 |
+| --- | --- |
+| `hp13/final/qualification.json` | `6f3cc9bc0ed44d2dd3117fbf380af38e6ed277a11d4839c14caf1bf38ded0d2c` |
+| `hp13/final/cleanup.json` | `479e9af2cb4ce9795a533192523ab597561798139e7c21b9ae22a830c6ae5370` |
+| `hp13/venue/cleanup.json` | `e6db391d8d242a758cc83d6e7fdece8a42c559241369215ad139d4dba8b4d62a` |
+| `hp13/iv/public-mark-parity.json` | `0f78ec8115b1ac0cc5dffe615cd9d342f4d6644d4057a9023b214c8211be513c` |
+| `hp13/iv/cleanup.json` | `955ee585b239afaf83a1d932561ff7426ada9f20528e201a7ef603bd3f7710e3` |
+
+Hai lần cleanup thu hồi 197.599.232 byte và kiểm lại hash
+112 file. IV giữ 21 file bằng chứng và không sinh scratch.
+Cả hai ứng viên giữ log lỗi, package và checkpoint quan sát.
+[Profile, nợ và điều kiện mở rộng](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp13--profile-được-chạy-và-nợ-còn-mở)
