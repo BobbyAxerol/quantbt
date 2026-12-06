@@ -4,6 +4,8 @@ use super::{transaction::FinancialAccountV1, types::*};
 use quantbt_domain::ids::{AccountId, InstrumentId};
 use std::collections::{BTreeMap, BTreeSet};
 
+type FundingPositionPrefix<'a> = &'a dyn Fn(&FinancialOperationV1) -> FinancialResult<bool>;
+
 /// An audited lot journal through a detached owner's inclusive close.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct FundingPositionHistoryV1 {
@@ -226,7 +228,7 @@ impl FinancialAccountV1 {
         (account, instrument, side): (AccountId, InstrumentId, PositionSideV1),
         (economic_at, known_at): (i64, i64),
         prefix: Option<&FundingPositionHistoryV1>,
-        in_causal_prefix: Option<&dyn Fn(&FinancialOperationV1) -> FinancialResult<bool>>,
+        in_causal_prefix: Option<FundingPositionPrefix<'_>>,
     ) -> FinancialResult<i64> {
         self.validate_position(account, instrument)?;
         let mixed_mode = match side {
