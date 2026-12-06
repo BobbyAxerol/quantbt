@@ -63,3 +63,27 @@ tham số theo account đi qua policy hash và cùng điều kiện cutoff.
 Đợt này tái tính công thức trên component đã khai báo. Tái tạo chính
 xác thành phần nội bộ của venue khi giả lập lệnh mới cần nguồn component
 ở từng mốc, quyền đọc account phù hợp và biên nhận venue độc lập.
+
+### HP7 · Mô phỏng theo dữ liệu đã có
+
+Goal là kiểm các component theo vòng đời lệnh trên cùng cutoff,
+cùng sổ lệnh native và cùng số dư. Q121 sở hữu lệnh, posting và
+checkpoint. OMA sở hữu profile và oracle. RI đọc bằng chứng có
+định danh state và clock.
+
+- HP7a dùng fixture lệnh native đang có, snapshot policy public đã
+  lưu và ví dụ venue công khai. Kiểm giữ vị thế, có lệnh working,
+  và replay giả định lệnh khớp. Đối chứng cash, fee, lots, reserve,
+  binding sai state, late quote và cold restore. Binance Open Loss
+  gắn đúng loại lệnh spot Cross Margin. OKX dùng component từ ví dụ
+  Position Builder và stress khai báo cho nhánh giả định.
+- HP7b dùng minute, mark, FX, bracket và quote đã có để kiểm khả
+  năng ghép hai trader hedge thanh toán cùng currency với một
+  mandate side-specific trì hoãn. Kiểm capacity chung, cách ly
+  account/side, recovery, receipt và restore. Ghi chính xác phần
+  tổ hợp đã chạy và cổng nào vẫn chặn.
+
+Ghi từng debt với owner, phạm vi, phép thử còn thiếu và giới hạn
+claim. Công thức portfolio margin dùng cho valuation và đối chiếu
+trên component theo state. Quyền admission/liquidation theo venue
+cần producer causal của chính profile đó. [Biên giới hiện hành](../docs/architecture/execution-plan.md)

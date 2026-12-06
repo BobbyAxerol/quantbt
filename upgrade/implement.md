@@ -84429,3 +84429,35 @@ Các lần lỗi build, fixture, thử hồi quy và artifact đã qua kiểm ha
 Gate trên HEAD bàn giao local. Xác minh roster và SHA CI trước khi
 xét chứng nhận phạm vi. [Core CI](../.github/workflows/ci.yml) ·
 [Native Gate](../.github/workflows/native.yml)
+
+### HP7 · Mô phỏng venue và ghép BAR1M từ fixture có sẵn
+
+**Goal.** Kiểm sổ lệnh và portfolio margin ở các trạng thái actual,
+working và giả định fill; dùng dữ liệu tổng hợp đã có để thử shared
+pool có nhiều trader trên BAR1M. Nền `265f84e51e4f8fa41f59b48af8b294e4fb80e684`.
+[Guide HP7](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp7--mô-phỏng-theo-dữ-liệu-đã-có)
+
+**Exit gates.** HP7a chạy cùng cutoff theo các vai trò source, core
+wheel và sdist-rebuilt với native ELF ghim. Oracle tách exposure
+thực, potential exposure và trường hợp fill giả định. Dùng policy
+public có provenance, giữ trạng thái lệnh, reserve và phí trong
+bằng chứng, kiểm cửa sổ causal và cold restore. HP7b dùng đúng
+lifecycle và agenda đang có. Exit gồm proof quote có quyền, số dư
+và vị thế từng trader, receipt và restore; nếu guard chưa cho tổ
+hợp chạy, ghi ca tái hiện, owner và điều kiện đóng.
+
+**Scope và tài nguyên.** Modeled profiles, fixture local, dữ liệu
+public đã ghim và ví dụ trong tài liệu. Một worker mỗi lượt, tối đa
+300 giây mỗi test role, tăng tối đa 3 GiB, dự phòng 5 GiB và
+100.000 inode. Tái kiểm artifact trước khi tái dùng. Cleanup chỉ
+xét `venue-margin-lifecycle/scratch` của lane, kiểm hoạt động trước
+khi thu hồi và kiểm hash sau. Giữ exact artifacts, logs và case
+thất bại. [Runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Trạng thái HP7a.** Source đạt 13 ca. Probe ghi nhận cold restore
+đổi mã owner và generation của cursor trong cùng economic state.
+Binding mới giữ toàn bộ journal, account frontier và điều khoản
+lệnh đã xác thực. Packet được đọc lại tại cùng cutoff sau restore,
+và bị chặn khi dùng cho lệnh khác hoặc sau cutoff.
+[Ca venue và restore](../tests/risk_q12107/test_venue_portfolio_margin_lifecycle.py)
+Installed và HP7b đang chờ biên nhận riêng.

@@ -116,7 +116,7 @@ def _records(rows, cls, key):
 
 
 def venue_portfolio_ledger_sha256(result, *, account):
-    """Bind exact audit and final order state from the native frontier."""
+    """Bind validated account facts and working orders across checkpoint restore."""
     _integer(account, "account", 0, 2**32 - 1)
     header = result.financial_audit_metadata()
     if not header or header["capture_status"] != "COMPLETE" or header["financial_status"] != "COMPLETE":
@@ -136,8 +136,25 @@ def venue_portfolio_ledger_sha256(result, *, account):
                    "order_quantities_valid", "order_terms", "order_terms_valid",
                    "order_times", "order_times_valid", "order_codes", "order_codes_valid", "order_sides", "order_flags")
         book = tuple((name, getattr(orders, name).tolist()) for name in columns)
-    return content_digest((account, pages.identity, result.metadata.get("reporting_numeraire"),
-                           result.metadata.get("execution_plan"), book))
+    # Native audit collection has already checked the process-local owner IDs.
+    # Restore assigns new IDs and invalidates execution cursors. The evidence
+    # binds the unchanged journal, account frontier and working order terms.
+    metadata = pages.metadata()
+    metadata.pop("account_owner")
+    metadata.pop("carry_account_owner", None)
+    process_fields = {"carry.frontier": ("account_owner",),
+                      "carry.execution": ("owner", "generation")}
+    sections = []
+    for section, _ in pages.section_rows:
+        rows = pages.rows(section)
+        for field in process_fields.get(section, ()):
+            for row in rows:
+                row.pop(field)
+        sections.append((section, rows))
+    return content_digest((
+        "quantbt.venue-portfolio-ledger.v1", account, metadata, sections,
+        result.metadata.get("reporting_numeraire"), result.metadata.get("execution_plan"), book,
+    ))
 
 
 def _okx(evidence):
