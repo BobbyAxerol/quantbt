@@ -1,4 +1,4 @@
-"""Bind a declared two-account pool to one native BAR1M trading campaign."""
+"""Bind a declared two-account pool to a native BAR1M trading campaign."""
 
 from dataclasses import fields, replace
 
@@ -22,9 +22,10 @@ def validate_bar1m_cross_margin(component, active, cross_market, *, hedge=False)
            and report.frame.as_of == component.as_of
            and not any(value for risk in (initial, report) for value in
                        (risk.scenarios, risk.obligations, risk.horizons, risk.commitments, risk.planner, risk.factor_bands))
-           and (cross_market is not None or len(active.checks) == 1),
+           and (cross_market is not None or len(active.checks) == 1
+                or hedge and len(active.checks) == 2 and active.maintenance.kind == BAR1M_DETECTION_KIND),
            "BAR1M_CROSS_MARGIN_SCOPE", "financial_request",
-           "declare a trading account and one collateral-only account with matching gross V2 policies "
+           "declare two pool accounts with matching gross V2 policies "
            "and a supported maintenance profile")
     _check(not active.funding_pairs or hedge or (cross_market is not None
            and active.maintenance.kind == BAR1M_DETECTION_KIND and len(active.funding_pairs) == 1),

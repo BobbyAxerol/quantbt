@@ -375,7 +375,16 @@ impl CarrySessionV1 {
                 operations.push(reserve);
             }
         }
-        if let Err(error) = self.check_depth_order_risk(&old, &operations, event.available_at) {
+        let risk = if matches!(&event.action, CarryActionV1::Order(
+            OrderActionV1::ModeledBarProtectionVisitV1 {
+                action: ModeledBarProtectionActionV1::MaintenanceMatch { order_id, .. }, ..
+            }) if *order_id == old.place.order_id)
+        {
+            self.check_modeled_maintenance_risk(&old, &operations, event.available_at)
+        } else {
+            self.check_depth_order_risk(&old, &operations, event.available_at)
+        };
+        if let Err(error) = risk {
             return match error {
                 FinancialErrorV1::InvalidInput(reason) => {
                     self.terminate_order(event, old.place.order_id, reason)?;

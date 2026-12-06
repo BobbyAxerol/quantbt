@@ -7,7 +7,10 @@ from types import MappingProxyType
 from ..contracts._shared import content_digest, require_digest
 from ..contracts.bar1m import MODELED_BAR_PATH_LIFECYCLE_POLICY
 from ..core.carry import CarryBundle, FUNDING_PAIR_KINDS
-from ..core.financial_hedge import BAR1M_CAPABILITY as HEDGE_BAR1M, bar1m_hedge_profile
+from ..core.financial_hedge import (
+    BAR1M_CAPABILITY as HEDGE_BAR1M, BAR1M_POOL_DELAY_CAPABILITY, BAR1M_POOL_ROSTER_CAPABILITY,
+    bar1m_hedge_profile, hedge_setup,
+)
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_execution_binding import prepare_financial_binding
 from ..core.financial_replay import native_financial_module
@@ -104,6 +107,16 @@ def _validate_plan(prepared):
     hedge = HEDGE_BAR1M if bar1m_hedge_profile(component) else None
     if provenance.get("native_physical_hedge") != hedge or (hedge is not None and hedge not in capabilities):
         raise ValueError("BAR1M continuation physical hedge policy mismatch")
+    hedge_roster = BAR1M_POOL_ROSTER_CAPABILITY if hedge is not None and len(hedge_setup(component)) == 2 else None
+    hedge_delay = BAR1M_POOL_DELAY_CAPABILITY if (
+        hedge is not None and len(component.accounts) == 2
+        and any(event.kind == BAR1M_DETECTION_KIND for event in component.carry_bundle.events)
+    ) else None
+    if (provenance.get("native_physical_hedge_pool_roster") != hedge_roster
+            or provenance.get("native_physical_hedge_pool_delay") != hedge_delay
+            or any(cap not in capabilities for cap in (hedge_roster, hedge_delay) if cap is not None)
+            or provenance.get("native_hedge_trading_accounts") != (component.accounts if hedge_roster else None)):
+        raise ValueError("BAR1M continuation physical hedge pool policy mismatch")
     binding = prepare_financial_binding(prepared.request)
     orders = component.order_bundle
     path = provenance.get("intraminute_path")

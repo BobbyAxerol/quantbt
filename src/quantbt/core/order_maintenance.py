@@ -256,8 +256,8 @@ def required_capabilities(request):
             capabilities = (CAPABILITY, BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY)
             pooled = any(type(rule) is CrossMarginRiskProfileV1 for rule in rules.values())
             if pooled or joint:
-                if not (pooled and joint and cross_minute):
-                    raise ValueError("BAR1M_RISK_DELAY: shared gross risk requires one explicit cross-minute two-market link")
+                if not (pooled and cross_minute and (joint or hedge_setup(request))):
+                    raise ValueError("BAR1M_RISK_DELAY: shared gross risk requires an explicit cross-minute link")
                 detection, = (event for event in seen_events.values() if event.kind == BAR1M_DETECTION_KIND)
                 arrival_at = detection.payload[8]
                 start = bar_profile.execution_open_at
@@ -265,6 +265,8 @@ def required_capabilities(request):
                 if any(max(rule.effective_at, rule.available_at) > detection.available_at
                        or arrival_close - rule.effective_at > rule.maximum_age_ns for rule in rules.values()):
                     raise ValueError("BAR1M_RISK_POLICY_COVERAGE: pool member policies must cover detection through arrival seal")
+                if not joint:
+                    return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY)
                 joint_capabilities = (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY,
                                       BAR1M_CROSS_POOL_DELAYED_CAPABILITY)
                 funding = tuple(row for row in carry.events if row.kind in FUNDING_PAIR_KINDS)

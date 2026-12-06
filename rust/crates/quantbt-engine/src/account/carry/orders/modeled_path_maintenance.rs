@@ -294,7 +294,10 @@ impl CarrySessionV1 {
         let side = self.hedge_order_side(authority.order_id)?;
         let mut policy_id = None;
         for (&id, owner) in &orders.algorithms {
-            if self.hedge_order_side(owner.spec().template.order_id)? == side
+            let template = &owner.spec().template;
+            if template.account == authority.account
+                && template.symbol == authority.symbol
+                && self.hedge_order_side(template.order_id)? == side
                 && policy_id.replace(id).is_some()
             {
                 return Err(RISK);

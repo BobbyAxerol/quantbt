@@ -19,7 +19,7 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         at: i64,
     ) -> FinancialResult<()> {
-        self.check_order_risk_inner(candidate, operations, at, false)
+        self.check_order_risk_inner(candidate, operations, at, false, false)
     }
 
     pub(super) fn check_depth_order_risk(
@@ -28,7 +28,16 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         at: i64,
     ) -> FinancialResult<()> {
-        self.check_order_risk_inner(candidate, operations, at, true)
+        self.check_order_risk_inner(candidate, operations, at, true, false)
+    }
+
+    pub(super) fn check_modeled_maintenance_risk(
+        &self,
+        candidate: &NativeOrderV1,
+        operations: &[FinancialOperationV1],
+        at: i64,
+    ) -> FinancialResult<()> {
+        self.check_order_risk_inner(candidate, operations, at, true, true)
     }
 
     fn check_order_risk_inner(
@@ -37,6 +46,7 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         at: i64,
         allow_price_levels: bool,
+        modeled_maintenance: bool,
     ) -> FinancialResult<()> {
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
@@ -155,9 +165,21 @@ impl CarrySessionV1 {
         let mut next_id = orders.next_operation;
         let mut reductions = Vec::new();
         let mut repriced_pending = false;
+        // A native maintenance visit checks an immediate reduce-only execution
+        // against committed pool state. Other traders keep their reserves and
+        // their working orders are risk-checked at their own execution visit.
+        let committed_only = modeled_maintenance
+            && pool.is_some()
+            && self.hedge_scopes().count() == 2
+            && candidate.place.reduce_only
+            && candidate.place.tif == OrderTimeInForceV1::Ioc;
         // Logical no-ops still consume slots, although they have no mask bit.
         let mut logical_commitments = 1_usize;
-        for handle in orders.indexes.active_priority_iter() {
+        for handle in orders
+            .indexes
+            .active_priority_iter()
+            .take_while(|_| !committed_only)
+        {
             let pending = orders
                 .orders
                 .get(handle)

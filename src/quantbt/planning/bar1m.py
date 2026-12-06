@@ -136,7 +136,7 @@ class PreparedBar1MCloseV1:
 
     def maintenance_command_validator(self):
         """Reserve the same mandate identities for finite and cumulative admission."""
-        from ..core.financial_hedge import MAINTENANCE as HEDGE_MAINTENANCE
+        from ..core.financial_hedge import MAINTENANCE as HEDGE_MAINTENANCE, hedge_setup
         if self.active_risk_evidence is None:
             return None
         rows = tuple(row.payload for row in self.request.financial.carry_bundle.events
@@ -144,6 +144,8 @@ class PreparedBar1MCloseV1:
         orders, tasks, commands = ({payload[index] for payload in rows} for index in (2, 3, 4))
         provenance = dict(self.provenance)
         trader = provenance.get("native_trading_account")
+        hedge_traders = {row.payload[0] for row in hedge_setup(self.request.financial)}
+        traders = hedge_traders or {trader}
         cross_market = provenance.get("native_cross_market_maintenance")
 
         def validate(batch):
@@ -152,7 +154,7 @@ class PreparedBar1MCloseV1:
             if any(command.order_id in orders or command.task_id in tasks or command.command_id in commands
                    for command in batch):
                 raise ValueError("BAR1M_RISK_IDENTITY: callback cannot use reserved maintenance identities")
-            if trader is not None and any(command.action == "place" and command.account != trader for command in batch):
+            if trader is not None and any(command.action == "place" and command.account not in traders for command in batch):
                 raise ValueError("BAR1M_CROSS_MARGIN_SCOPE: the collateral-only member cannot trade")
 
         return validate
@@ -347,7 +349,9 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         provenance.update(execution_start_utc_ns=execution.start_ns, execution_minute_count=len(closes),
                           clock_model="TRADE_CLOSE_ONLY")
     account_model = AccountModelRef.NATIVE_CURRENCY_CASH_SPOT
-    from ..core.financial_hedge import BAR1M_CAPABILITY as HEDGE_BAR1M
+    from ..core.financial_hedge import (
+        BAR1M_CAPABILITY as HEDGE_BAR1M, BAR1M_POOL_DELAY_CAPABILITY, BAR1M_POOL_ROSTER_CAPABILITY,
+    )
     if active:
         account_model = AccountModelRef.NATIVE_CURRENCY_LINEAR_ISOLATED_GROSS
         provenance.update(scope="EXECUTION_LINEAR_ISOLATED_GROSS_MODELED_PATH_ACTIVE_MAINTENANCE",
@@ -363,6 +367,12 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         if HEDGE_BAR1M in required:
             provenance.update(scope="EXECUTION_LINEAR_PHYSICAL_HEDGE_MODELED_PATH",
                               native_physical_hedge=HEDGE_BAR1M)
+            if BAR1M_POOL_ROSTER_CAPABILITY in required:
+                provenance.pop("native_collateral_only_account")
+                provenance.update(native_hedge_trading_accounts=component.accounts,
+                                  native_physical_hedge_pool_roster=BAR1M_POOL_ROSTER_CAPABILITY)
+            if BAR1M_POOL_DELAY_CAPABILITY in required:
+                provenance["native_physical_hedge_pool_delay"] = BAR1M_POOL_DELAY_CAPABILITY
         if cross is not None:
             provenance.update(scope="EXECUTION_LINEAR_TWO_MARKET_SHARED_GROSS_POOL_MODELED_PATH",
                               native_cross_market_maintenance=MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY,

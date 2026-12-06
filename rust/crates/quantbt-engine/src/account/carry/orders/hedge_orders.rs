@@ -21,7 +21,7 @@ impl CarrySessionV1 {
         }
     }
 
-    fn hedge_scopes(&self) -> impl Iterator<Item = (u64, &HedgeOrderSidesV1)> {
+    pub(super) fn hedge_scopes(&self) -> impl Iterator<Item = (u64, &HedgeOrderSidesV1)> {
         self.economic
             .range(HEDGE_ORDER_SIDES_SETUP_EVENT_ID..HEDGE_ORDER_SIDES_SETUP_END)
             .filter_map(|(&id, event)| match &event.action {
@@ -67,9 +67,14 @@ impl CarrySessionV1 {
                 if book.fidelity.has_modeled_maintenance() && book.fidelity.modeled_cross_markets().is_none())
         });
         let marker_count = self.hedge_scopes().count();
-        let expanded = marker_count > 1
-            || self.account.plan.instruments.len() != 1
-            || self.account.plan.currencies.len() != if modeled { 2 } else { 1 };
+        let single_market = self.account.plan.instruments.len() == 1
+            && self.account.plan.currencies.len() == if modeled { 2 } else { 1 };
+        let expanded = marker_count > 1 || !single_market;
+        let invalid_scope = if modeled {
+            !single_market || marker_count > self.account.plan.accounts.len()
+        } else {
+            expanded && self.account.plan.accounts.len() < 2
+        };
         let order_instrument = self
             .order_execution
             .as_ref()
@@ -88,7 +93,7 @@ impl CarrySessionV1 {
             || event.event_id - HEDGE_ORDER_SIDES_SETUP_EVENT_ID >= marker_count as u64
             || self.hedge_order_sides().is_none()
             || !self.account.plan.accounts.contains(&binding.account)
-            || expanded && (modeled || self.account.plan.accounts.len() < 2)
+            || invalid_scope
             || instrument
                 .and_then(|id| self.account.plan.instruments.get(id as usize))
                 .is_none_or(|item| {
@@ -119,7 +124,7 @@ impl CarrySessionV1 {
             }
             Some(order)
                 if self.mode == FinancialAdmissionV1::ModelProposal
-                    && (expanded || order.bindings.len() == 1)
+                    && (expanded && !modeled || order.bindings.len() == 1)
                     && order.orders.is_empty()
                     && self
                         .hedge_scopes()

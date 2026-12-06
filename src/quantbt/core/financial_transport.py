@@ -85,6 +85,8 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     financial_hedge.BAR1M_CAPABILITY,
     financial_hedge.BAR1M_DELAY_CAPABILITY,
     financial_hedge.BAR1M_DUAL_BRACKET_CAPABILITY,
+    financial_hedge.BAR1M_POOL_ROSTER_CAPABILITY,
+    financial_hedge.BAR1M_POOL_DELAY_CAPABILITY,
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_carry_trace_rows_v1",

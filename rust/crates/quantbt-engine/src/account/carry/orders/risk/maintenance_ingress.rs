@@ -47,16 +47,24 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         return invalid("modeled BAR maintenance exceeds the mandate bound");
     }
     let shared_pool = modeled_bounds.is_some() && request.plan.accounts.len() == 2;
-    if shared_pool && joint.is_none() && checks.len() != 1 {
-        return invalid("modeled BAR shared gross pool requires one maintenance mandate");
-    }
+    let physical_hedge = bundle.events.iter().any(|row| {
+        matches!(
+            row.action,
+            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
+        )
+    });
     let cross_minute = checks.values().any(|(row, _)| {
         matches!(
             row.action,
             CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. })
         )
     });
-    if cross_minute && (modeled_bounds.is_none() || (shared_pool && joint.is_none())) {
+    if shared_pool && joint.is_none() && !(cross_minute && physical_hedge) && checks.len() != 1 {
+        return invalid("modeled BAR shared gross pool requires one maintenance mandate");
+    }
+    if cross_minute
+        && (modeled_bounds.is_none() || (shared_pool && joint.is_none() && !physical_hedge))
+    {
         return invalid("cross-minute BAR maintenance requires isolated modeled gross risk");
     }
     let delayed = modeled_bounds
@@ -226,7 +234,6 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 .get(&(check.account, check.symbol))
                 .and_then(|(_, scope)| scope.position_sides.get(&check.order_id));
             if !cross_minute
-                || shared_pool
                 || !matches!(
                     event.action,
                     CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. })
@@ -287,7 +294,8 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 );
             }
             let owner_method_matches = if shared_pool {
-                check.account == request.plan.accounts[0]
+                (check.account == request.plan.accounts[0]
+                    || hedge_scopes.contains_key(&(check.account, check.symbol)))
                     && matches!(owner.method, RiskMethodV1::CrossGross(_))
             } else {
                 matches!(owner.method, RiskMethodV1::Gross)

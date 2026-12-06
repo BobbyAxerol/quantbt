@@ -123,6 +123,12 @@ impl CarrySessionV1 {
                                 Some(base) => {
                                     self.preview_order_quota(operations, &next, base, event)
                                 }
+                                None if maintenance_quote_ioc && modeled_maintenance_order => self
+                                    .check_modeled_maintenance_risk(
+                                        &next,
+                                        &operations,
+                                        event.available_at,
+                                    ),
                                 None => {
                                     self.check_order_risk(&next, &operations, event.available_at)
                                 }

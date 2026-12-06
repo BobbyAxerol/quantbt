@@ -25,6 +25,7 @@ ROSTER = (
     "tests/q12116/test_hedge_pool_roster.py",
     "tests/q12116/test_hedge_bar1m.py",
     "tests/q12116/test_hedge_bar1m_extension.py",
+    "tests/q12116/test_hedge_bar1m_pool_roster.py",
     "tests/risk_q12107/test_joint_portfolio_margin.py",
     "tests/risk_q12107/test_venue_portfolio_margin.py",
     "tests/risk_q12107/test_venue_portfolio_margin_lifecycle.py",

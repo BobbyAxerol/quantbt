@@ -14,6 +14,8 @@ MAX_HEDGE_SCOPES = 64
 BAR1M_CAPABILITY = "bar1m_physical_hedge_v1"
 BAR1M_DUAL_BRACKET_CAPABILITY = "bar1m_physical_hedge_dual_bracket_v1"
 BAR1M_DELAY_CAPABILITY = "bar1m_physical_hedge_delayed_maintenance_v1"
+BAR1M_POOL_ROSTER_CAPABILITY = "bar1m_physical_hedge_pool_roster_v1"
+BAR1M_POOL_DELAY_CAPABILITY = "bar1m_physical_hedge_pool_delayed_maintenance_v1"
 SETUP_EVENT_ID = (1 << 56) + (5 << 48)
 SETUP = "configure_hedge_order_sides_v1"
 FILL = "position_fill_by_side_v1"
@@ -124,7 +126,7 @@ def required_capabilities(financial) -> tuple[str, ...]:
         raise invalid("hedge replay requires a contiguous root hedge order sides roster")
     roster = not bar1m and (len(setup) > 1 or len(financial.currencies) != 1
                             or len(financial.instruments) != 1)
-    if (roster and len(financial.accounts) < 2) or (bar1m and len(setup) != 1):
+    if roster and len(financial.accounts) < 2:
         raise invalid("the expanded hedge roster requires a shared gross pool outside BAR1M")
     if (type(financial) is not FinancialAuditedReplayRequestV2
             or not financial.accounts or not financial.instruments
@@ -133,7 +135,7 @@ def required_capabilities(financial) -> tuple[str, ...]:
             or financial.opening_transfer_claims or financial.product_bundle is not None
             or financial.observation_plan is not None):
         raise invalid("hedge replay requires audit and a flat linear root without legacy observations")
-    marker = setup[0]
+    marker = min(setup, key=lambda row: row.event_id)
     if any(len(row.payload) < 2 or len(row.payload) % 2
            or row.payload[0] not in financial.accounts
            or row.economic_at != row.available_at or row.available_at != marker.available_at
@@ -201,8 +203,11 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if roster:
         capabilities.append(POOL_ROSTER_CAPABILITY)
     if bar1m:
-        if marker.payload[0] != financial.accounts[0] or len(financial.accounts) > 2:
-            raise invalid("BAR1M hedge requires the primary trader and at most one collateral-only member")
+        if (marker.payload[0] != financial.accounts[0] or len(financial.accounts) > 2
+                or len(setup) > len(financial.accounts)):
+            raise invalid("BAR1M hedge requires the primary trader and at most one declared pool member")
+        if len(setup) == 2:
+            capabilities.append(BAR1M_POOL_ROSTER_CAPABILITY)
         bindings = dict(zip(marker.payload[2::2], marker.payload[3::2], strict=True))
         tasks = orders.algorithm_bundle.tasks
         if (tuple(sorted(task.template.side for task in tasks)) not in ((1,), (-1, 1))
@@ -214,9 +219,9 @@ def required_capabilities(financial) -> tuple[str, ...]:
             capabilities.append(BAR1M_DUAL_BRACKET_CAPABILITY)
         capabilities.append(BAR1M_CAPABILITY)
         if any(row.kind == BAR1M_DETECTION_KIND for row in events):
-            if len(financial.accounts) != 1:
-                raise invalid("cross-minute hedge maintenance requires the isolated modeled profile")
             capabilities.append(BAR1M_DELAY_CAPABILITY)
+            if len(financial.accounts) == 2:
+                capabilities.append(BAR1M_POOL_DELAY_CAPABILITY)
     # The BAR1M planner converts the preflight gross profiles to CrossGross.
     if len(financial.accounts) > 1 and (not bar1m or orders.liquidity_bundle is not None):
         owner_pool = _cross_pool(initial_risk if orders is not None else financial.risk_request,

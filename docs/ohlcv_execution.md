@@ -542,9 +542,9 @@ funded episode attribution remains unavailable.
 
 Set `Bar1MCloseInputsV1.cross_margin_pool_id` on the active maintenance
 route to bind two declared gross accounts to one modeled collateral
-pool. The first account in the roster holds the linear trading campaign
-and its orders. The second contributes eligible settlement cash and
-cannot trade on this route. The native risk engine assesses the pool
+pool. In the collateral-only profile, the first account holds the linear
+trading campaign and its orders. The second contributes eligible settlement
+cash. The native risk engine assesses the pool
 before an immediate maintenance IOC and books actual fills, fees and
 positions to the trading account. Audit output preserves both accounts.
 
@@ -581,3 +581,22 @@ A NEXT-07 core paired with the public `0.4.5` companion rejects it at
 capability negotiation before opening a session. [Profile, examples and
 limits](../upgrade/QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
 [Installed phase evidence](../upgrade/implement.md#next-07-delayed-cross-pool-exit)
+
+### Physical hedge traders and delayed maintenance on one market
+
+Use a qualified native companion with
+`bar1m_physical_hedge_pool_roster_v1` for two declared traders in a
+shared gross pool, one linear instrument and one settlement currency.
+Bind Long and Short order IDs to their physical accounts with
+`hedge_order_sides`. The primary account owns native protection.
+GTC orders from both traders compete for the same modeled minute
+volume. Fees and realized cash post to the account that trades.
+
+`bar1m_physical_hedge_pool_delayed_maintenance_v1` supports one linked
+detection and reduce-only IOC targeting a bound side. The quote must
+belong to the arrival minute. The engine checks the pool again at
+arrival and applies actual depth and native cash limits. A recovery
+retains protection and a continuing breach can reduce the named
+side. The other trader's reserves and bracket stay under their own
+order owner. Modeled fills post at the close and are delivered at the
+configured receipt clock. [Qualification scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp7--mô-phỏng-theo-dữ-liệu-đã-có)

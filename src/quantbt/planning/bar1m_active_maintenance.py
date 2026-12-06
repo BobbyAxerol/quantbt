@@ -150,7 +150,9 @@ def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, d
     _check(not joint or bar.bar_open_at > start, "BAR1M_CROSS_MARKET_SCOPE", "maintenance",
            "joint maintenance requires both position entries to precede the assessment minute")
     account, symbol, *_ = mandate.payload
-    _check(account == component.accounts[0] and symbol == instrument.symbol
+    scopes = hedge_setup(component)
+    trader_accounts = {row.payload[0] for row in scopes} if scopes else {component.accounts[0]}
+    _check(account in trader_accounts and symbol == instrument.symbol
            and 0 < mandate.event_id <= MAX_BAR1M_EXTERNAL_ID and 0 < mandate.source_id <= MAX_BAR1M_EXTERNAL_ID
            and all(mandate.event_id != row.event_id and mandate.source_id != row.source_id
                    for row in orders.liquidity_bundle.events)
@@ -250,17 +252,17 @@ def bind_active_maintenance(component, inputs):
                                        execution_end_at=profile.execution_end_at, as_of=component.as_of,
                                        allow_later_minute=bool(setups))
     if setups:
-        scope, = setups
-        sides = dict(zip(scope.payload[2::2], scope.payload[3::2], strict=True))
-        _check(all(row.payload[2] in sides for row in checks)
-               and all(sides[detection.payload[2]] == sides[arrival.payload[2]] == arrival.payload[7]
+        sides = {(scope.payload[0], scope.payload[1], order): side for scope in setups
+                 for order, side in zip(scope.payload[2::2], scope.payload[3::2], strict=True)}
+        _check(all(row.payload[:3] in sides for row in checks)
+               and all(sides[detection.payload[:3]] == sides[arrival.payload[:3]] == arrival.payload[7]
                        for arrival in checks if arrival.event_id in delayed
                        for detection in (delayed[arrival.event_id],)),
                "BAR1M_HEDGE_SCOPE", "maintenance", "detection and IOC must target the same bound side")
     cross = getattr(inputs, "cross_market", None)
     _check(not delayed or len(component.accounts) == 1 or (
-               cross is not None and checks[0].kind == BAR1M_DETECTION_KIND),
-           "BAR1M_RISK_DELAY", "maintenance", "shared gross risk requires one explicit cross-minute two-market link")
+               (cross is not None or setups) and checks[0].kind == BAR1M_DETECTION_KIND),
+           "BAR1M_RISK_DELAY", "maintenance", "shared gross risk requires one explicit cross-minute link")
     witness, rows_sha256, points = bind_point_observations(active.point_risk, component)
     if cross is not None:
         hedge_witness, hedge_rows_sha256, hedge_points = bind_point_observations(cross.mark_points, component, mark_target=1)

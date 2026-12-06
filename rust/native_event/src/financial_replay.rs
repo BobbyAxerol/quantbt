@@ -50,10 +50,15 @@ pub(crate) fn lower_request(
         let (_, protection, maintenance, cross_market) =
             crate::financial_transport::modeled_bar_features(request)?;
         let modeled = protection && maintenance && !cross_market;
-        let expanded = hedge_scope.len() > 1
-            || native.plan.instruments.len() != 1
-            || native.plan.currencies.len() != if modeled { 2 } else { 1 };
-        if (expanded && (maintenance || native.plan.accounts.len() < 2))
+        let single_market = native.plan.instruments.len() == 1
+            && native.plan.currencies.len() == if modeled { 2 } else { 1 };
+        let invalid_scope = if modeled {
+            !single_market || hedge_scope.len() > native.plan.accounts.len()
+        } else {
+            (!single_market || hedge_scope.len() > 1)
+                && (maintenance || native.plan.accounts.len() < 2)
+        };
+        if invalid_scope
             || hedge_scope
                 .iter()
                 .any(|binding| !native.plan.accounts.contains(&binding.account))

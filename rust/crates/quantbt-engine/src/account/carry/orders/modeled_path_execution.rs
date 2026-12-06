@@ -132,11 +132,33 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     let active_maintenance = fidelity.has_modeled_maintenance();
     let shared_pool = active_maintenance && request.plan.accounts.len() == 2;
     let joint = fidelity.modeled_cross_markets();
-    let hedge = bundle.events.iter().find_map(|event| match &event.action {
-        CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) => Some(binding),
-        _ => None,
-    });
-    if hedge.is_some() && (!active_maintenance || joint.is_some()) {
+    let hedge_bindings: Vec<_> = bundle
+        .events
+        .iter()
+        .filter_map(|event| match &event.action {
+            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) => {
+                Some(binding)
+            }
+            _ => None,
+        })
+        .collect();
+    let hedge = hedge_bindings
+        .iter()
+        .copied()
+        .find(|binding| request.plan.accounts.first() == Some(&binding.account));
+    let hedge_accounts: BTreeSet<_> = hedge_bindings
+        .iter()
+        .map(|binding| binding.account)
+        .collect();
+    if !hedge_bindings.is_empty()
+        && (!active_maintenance
+            || joint.is_some()
+            || hedge.is_none()
+            || hedge_accounts.len() != hedge_bindings.len()
+            || !hedge_accounts
+                .iter()
+                .all(|account| request.plan.accounts.contains(account)))
+    {
         return Err(SCOPE);
     }
     let in_execution = |at| suffix.is_some_and(|(open, end)| open <= at && at < end);
@@ -274,9 +296,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                     ))
                 && modeled_maintenance_margin(request, risk) => {}
             CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding))
-                if hedge == Some(binding)
-                    && binding.account == request.plan.accounts[0]
-                    && binding.symbol == primary => {}
+                if binding.symbol == primary => {}
             CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide { .. })
                 if hedge.is_some() && in_execution(event.available_at) => {}
             CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(_))
@@ -357,7 +377,10 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                 }
             }
             CarryActionV1::Order(OrderActionV1::Submit(command)) if shared_pool => {
-                validate_modeled_pool_command(request.plan.accounts[0], command)?;
+                validate_modeled_pool_command(command, |place| {
+                    place.account == request.plan.accounts[0]
+                        || (place.symbol == primary && hedge_accounts.contains(&place.account))
+                })?;
                 if !modeled_command(command, lifecycle, hedge.is_some()) {
                     return Err(COMMAND);
                 }
@@ -476,10 +499,10 @@ fn modeled_maintenance_margin(
 }
 
 fn validate_modeled_pool_command(
-    trader: quantbt_domain::ids::AccountId,
     command: &OrderCommandV1,
+    can_trade: impl FnOnce(&OrderPlaceV1) -> bool,
 ) -> FinancialResult<()> {
-    if matches!(&command.kind, OrderCommandKindV1::Place(place) if place.account != trader) {
+    if matches!(&command.kind, OrderCommandKindV1::Place(place) if !can_trade(place)) {
         return Err(COLLATERAL_ONLY);
     }
     Ok(())
@@ -520,7 +543,12 @@ impl CarrySessionV1 {
             && let [trader, _] = self.account.plan.accounts.as_slice()
         {
             for command in commands {
-                validate_modeled_pool_command(*trader, command)?;
+                validate_modeled_pool_command(command, |place| {
+                    place.account == *trader
+                        || self.hedge_scopes().any(|(_, binding)| {
+                            binding.account == place.account && binding.symbol == place.symbol
+                        })
+                })?;
             }
         }
         Ok(())

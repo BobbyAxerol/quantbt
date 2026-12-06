@@ -84461,3 +84461,44 @@ lệnh đã xác thực. Packet được đọc lại tại cùng cutoff sau res
 và bị chặn khi dùng cho lệnh khác hoặc sau cutoff.
 [Ca venue và restore](../tests/risk_q12107/test_venue_portfolio_margin_lifecycle.py)
 Installed và HP7b đang chờ biên nhận riêng.
+
+**Exit HP7a.** Source, direct wheel và wheel dựng từ sdist đều
+đạt 13/13 tại `ae07c931fb5199eb23837759e4b60f1589f803db`, tree
+`722720d4975f2b3761325f0f426ee45224b6f4fa`, cùng native ELF
+`33f2ee7c66b9363bc31763b69578665c854c1f5abc0f50433cd161fcff04f240`.
+Lệnh chờ giữ 6 cho phí, fill phí thực 2. OKX fixture đạt IM/MM
+33,8/26 khi giữ vị thế và 84,5/65 khi tính nhánh khớp. Ví dụ
+Position Builder LTC đạt MM 191,6629744572. Binance spot fixture
+giữ 300, Open Loss 12,297 khi chờ và ghi nhận asset sau fill với
+cùng adjusted equity 978,693. Tier USD-M là override mô phỏng
+có SHA public; Open Loss chỉ áp dụng lệnh spot trong ca này.
+Kết quả và lỗi được niêm phong trong
+`.maturin/next-07/venue-margin-lifecycle`. Cleanup tăng
+97.169.408 byte, 5.088 inode và đối chiếu 45 file giữ;
+receipt SHA256 `e5d8f8b265195d9b6d578ab6ef001d272341f287c9454e8a7dc965cf5dc96093`.
+
+**HP7b triển khai.** Hai trader hedge cùng một linear instrument,
+một shared gross pool và một settlement. Bracket gốc giữ quyền
+của trader chính. Trader thứ hai gửi lệnh GTC theo side đã bind.
+Một cặp detection/IOC trì hoãn có thể thuộc một trong hai trader,
+quote phải có quyền đúng phút arrival. Cổng gồm trần volume chung,
+breach/recovery, isolation account và side, cold restore, hai
+feedback policy. Scratch riêng `bar1m-hedge-pool-roster/scratch`
+với cùng mức dự phòng, native build giới hạn 580 giây một worker.
+
+**HP7b source.** 11/11 ca focal. Trader chính giảm Long 2 @83,
+giữ Short -6 và cash trader thứ hai 22. Nếu mandate chỉ vào
+trader thứ hai, Long 1 @100 được đóng tại 83, cash của trader này
+còn 3, bracket Long đang working của trader chính vẫn giữ 4 lots.
+Pool còn thiếu maintenance 12,8 sau IOC này. Recovery giữ đủ
+vị thế; quote 64 làm tăng thiếu hụt bị từ chối với cash và phí
+không đổi. Ca phút volume 16 dùng đúng 16 lots tổng. Hai chế độ
+feedback kiểm delay một phút và qua một phút trung gian, warm/cold
+trước receipt. [Ca HP7b](../tests/q12116/test_hedge_bar1m_pool_roster.py)
+
+Tình huống trader thứ hai điều tra ở `secondary-probe.log`.
+Giá dự phóng của lệnh SELL đang chờ của trader thứ nhất từng
+chặn IOC của trader thứ hai tại pool đang breach. Cổng native
+riêng cho maintenance IOC có thẩm quyền ở pool hai trader đánh
+giá pool đã ghi sổ và quote thực thi; lệnh đang chờ giữ reserve
+và qua kiểm risk tại lượt khớp của chính nó.
