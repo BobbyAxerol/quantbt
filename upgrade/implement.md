@@ -85607,3 +85607,72 @@ archive/checkpoint rồi cleanup trước khi trình CI. Budget đề xuất m�
 worker build offline, 580 giây mỗi build native, 300 giây mỗi lượt
 installed hoặc Rust, 3 GiB đĩa tăng thêm với 5 GiB và 100.000 inode
 dự phòng. Gói này chờ Bobby duyệt trước khi sửa runtime.
+
+##### HP14 · Nghiệm thu gói sửa của lượt đối soát b3a5ba5
+
+**LOCAL PASS cho sáu exit Bobby duyệt.** Source `9f063c63bbcfa5d14ee507d9bf861c39dac9ead3`,
+tree `5817390a0fa6d1350bb4f9094186f98fe4012aaa`, ELF `535f0dd3f30841533579525811d5ac01ca58fdfa5f3f25eefc4b00ed14b567ec`.
+Gói sửa phát triển từ `b3a5ba5`. Đã kiểm overlap với Q121 `95d4679`,
+OMA `26aaa56` và RI `3000958`. Q121 giữ journal, cutoff và codec.
+OMA giữ agenda, risk và options. RI giữ xác nhận clock APF và kết quả
+đọc lại. Sửa risk cùng hai cổng funding trước khi ghép các cổng installed.
+[Guide HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--sửa-agenda-qua-phút-và-dự-phóng-lãi) ·
+[BAR1M](../docs/ohlcv_execution.md#modeled-bar1m-active-maintenance) ·
+[Carry](../docs/upgrades/q121-05/carry_contracts.md) ·
+[APF](../docs/upgrades/q121-13/apf_contracts.md).
+
+| Exit | Kết quả cục bộ |
+| --- | --- |
+| BAR1M · Q121/OMA | Risk của lệnh thường và bracket dùng cursor, với mark/FX đã khả dụng tại đó. Lệnh thường khớp 2 @112 và TP 1 @112, cash 1.028, realized 36, phí 8, long 7 và short −6. Mark hoặc FX thực sự stale chặn đúng lệnh. Touch chạy trước maintenance cùng cursor. Posting ở seal 240 s, receipt ở seal +20 ns. Cả hai feedback, warm và cold đạt. Delayed pool với ba slot giữ TP, slot thứ tư cho IOC khớp 4 @95. |
+| Funding payment · Q121/OMA/RI | Net và hedge từ chối bill economic t4 trước fixing t5 mà giữ đầu vào đã commit. Bill t5/t6/t8 nhận muộn ghi đúng −5 và cash 995. V6 giữ lifetime của owner đã seal. Bill mang economic trước đầu đời owner nhập bị từ chối ở admission. Bill đúng lúc vào đời owner hoặc sau đó giữ clock và cash qua cold restore. |
+| Funding custody · Q121/RI | Proof đã seal ghim cause của lệnh đóng cùng tick. Isolated và cross, một hoặc hai lần chuyển owner, warm và cold cùng đạt 0 lot, bill 0 qua correction và cash 108. Boundary-first hợp lệ tiếp tục giữ 1 lot và cash 106. Handoff lịch sử thiếu proof của cause bị từ chối trước entitlement. |
+| APF · Q121/RI | Recovery `100 → 10⁻¹⁸ → 100` trả 0%, real zero trả −100%, ca tăng thường trả +21%. Bucket giữ mốc t30 của đầu vào đến muộn và archive đã seal đọc lại được. Panel lịch sử thiếu clock đủ chuẩn có giá trị mô tả và availability để trống. |
+| APY · Q121 | Đủ một kỳ cho floor 17, ceiling 7 và exact 20 nguyên tử. Half-even, exact ngoài lưới và các khoảng tăng trưởng 50/200/1.000 ns đạt. |
+| Bracket IV · OMA | Linear và inverse từ chối bracket 40% với trần 20%. Bracket hợp lệ 10%–20% thiếu nghiệm trả `NOT_BRACKETED`. Nghiệm trong bracket, tại trần và intrinsic trong phạm vi cận đạt. |
+
+CPython 3.12 cài offline đạt **1.562**
+ca từ wheel trực tiếp và **1.562** ca từ
+wheel dựng lại từ sdist. Hai core wheel trùng byte, dùng cùng ELF và
+cùng roster chia ba lượt (425 + 313 + 824). Ca dành riêng cho ELF phát hành
+lịch sử được deselect theo roster. Cả hai vai trò mở hai checkpoint
+tạo bằng cặp `d072ebc`. Checkpoint trước payment đọc 5 lot và bill
+sau correction −10. Checkpoint funding V2 đã detach đọc 1 lot,
+bill −2 và cash 106. Rust đạt 1.150 ca unit và
+17 ca integration, có 12
+ca unit ignored. Integration liên kết với rlib đã dùng để build ELF 004.
+Fixture Rust cũ tự chèn entitlement thiếu clock được thay bằng fixing
+đăng ký thật. Dep-info xác nhận file fixture chỉ được biên dịch dưới
+`cfg(test)`, nên ELF và cả hai bộ installed giữ nguyên. Clippy và static gate đạt.
+
+Budget duyệt dùng một worker offline, 580 giây mỗi build native,
+300 giây mỗi lượt installed hoặc Rust, 3 GiB tăng thêm và 5 GiB
+cùng 100.000 inode dự phòng. Lane `.maturin/next-07/hp14/cross-check-repairs/`
+giữ hai build bị SIGKILL, lượt installed đầu có 168 ca đạt và sáu ca
+lỗi, bản sửa fixture stale và kiểm V6 lifetime trước posting. Lượt BAR1M
+rộng giữ hai lần fail do fixture tính slot từ các TP reject theo clock cũ.
+Đã ghim hai oracle ở đúng biên ba và bốn slot. Đã thu
+hồi scratch của lane và xác minh lại 142 file
+cùng wheel, sdist, checkpoint và source. Thay đổi đĩa đo tại cleanup là
+159.391.744 byte và
+5.211 inode.
+
+Biên giới nghiệp vụ còn theo guide. Điểm BAR1M chỉ đại diện path đã
+khai và nguồn đủ coverage. Bill thuộc đời trước tiếp tục cần owner
+tài chính trước đó hoặc legacy continuation đủ thẩm quyền. Archive
+APF cũ cần tính lại từ đầu vào ghim để có cutoff đủ. Cổng CAU-13,
+16.7–16.8, signoff RI và authority venue OMA giữ tình trạng theo sổ
+tương ứng. Hosted CI và release tiếp tục sang cổng duyệt SHA/tree riêng.
+
+| Biên nhận local | SHA-256 |
+| --- | --- |
+| `qualification.json` | `eba85f97b74b44d46806513eebcc0b4571238967852be42df5cd27fce0c7d675` |
+| `cleanup.json` | `bbdceba0387aaf8ab5c1ce2cb7dea77074806237ac585905ad726ee5e6d7231f` |
+| `direct-ledger-004.xml` | `1a6f6a26abfbc409ea39215fa89ebcee44c5b86a086e651cc79a42636f5dbb43` |
+| `direct-bar-004.xml` | `b76884af02a78d506ae3eee203b6cb33dbc2ea75601cc60bfba0590cbccd694c` |
+| `direct-risk-004.xml` | `1b5e2b0cfe0536fda91487086ebc57fd5172175591cce2baccedd7dea3daa9b0` |
+| `rebuilt-ledger-004.xml` | `e6485a31b014eaa9233b0c2ac33c6e3bf772284626dcef99b73423c59adcda36` |
+| `rebuilt-bar-004.xml` | `1a5f969eb647adc8ebde33ad7d34aab2e5eecadf995a85534651626dc7766c84` |
+| `rebuilt-risk-004.xml` | `e82a4b4ff4a420f2b16531c31afe2cc541b56f6b0ee8a1777528a05d21b27922` |
+| `ledger/previous-write-001.json` | `29d8d3b64300f1bb97fe9093bfffaee5d0ab344417ceb1ce1badcf6308e58f79` |
+| `ledger/prior-direct-004.json` | `0459e083281f525cde45a8208781d64b6ad88d7111c2dfa0ab4cada6034bac5c` |
+| `ledger/prior-rebuilt-004.json` | `0459e083281f525cde45a8208781d64b6ad88d7111c2dfa0ab4cada6034bac5c` |
