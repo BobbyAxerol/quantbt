@@ -6,6 +6,8 @@ use super::{
 use crate::account::native_currency::*;
 use std::collections::{BTreeMap, BTreeSet};
 
+pub(super) type SpotRiskOffsets = BTreeMap<u64, (quantbt_domain::ids::CurrencyId, f64)>;
+
 pub(super) fn validate(
     account: &FinancialAccountV1,
     request: &RiskRequestV1,
@@ -159,7 +161,7 @@ pub(super) fn assess_grid(
     scenarios: &[RiskScenarioV1],
     valuations: &[FinancialValuationV1],
     declared: &[RiskOkxOptionUnitV1],
-    spot_offsets: &BTreeMap<u64, (quantbt_domain::ids::CurrencyId, f64)>,
+    spot_offsets: &SpotRiskOffsets,
 ) -> FinancialResult<Option<RiskOkxOptionsAssessmentV1>> {
     let positions = base
         .positions

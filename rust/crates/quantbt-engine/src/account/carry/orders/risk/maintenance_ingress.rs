@@ -182,6 +182,16 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
     if !source_v2 || profile.report_mode != ReportModeV1::Incremental {
         return invalid("maintenance IOC requires incremental orders and live V2 risk");
     }
+    let quotes_by_event: BTreeMap<_, _> = bundle
+        .events
+        .iter()
+        .filter_map(|event| match &event.action {
+            CarryActionV1::Order(OrderActionV1::Opportunity(quote)) => {
+                Some((event.event_id, (event, quote)))
+            }
+            _ => None,
+        })
+        .collect();
     let mut frontiers = BTreeSet::new();
     let mut checks_by_command = BTreeMap::new();
     let mut modeled_quotes = BTreeSet::new();
@@ -216,7 +226,8 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             return invalid("maintenance IOC requires an owned risk profile");
         };
         if !(product == Some(FinancialProductV1::Linear)
-            || (owner.method.is_okx_options() && product == Some(FinancialProductV1::Premium)))
+            || (owner.method.is_okx_options() && product == Some(FinancialProductV1::Premium))
+            || (owner.method.is_binance_account() && product == Some(FinancialProductV1::Inverse)))
         {
             return invalid("maintenance IOC requires a qualified derivative instrument");
         }
@@ -356,20 +367,15 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 return invalid("modeled BAR maintenance quote already binds another mandate");
             }
         }
-        if modeled_bounds.is_none() {
-            let mut quotes = bundle.events.iter().filter_map(|source| {
-                if !event.causes.contains(&source.event_id) {
-                    return None;
-                }
-                match &source.action {
-                    CarryActionV1::Order(OrderActionV1::Opportunity(quote)) => {
-                        Some((source, quote))
-                    }
-                    _ => None,
-                }
-            });
+        if modeled_bounds.is_none()
+            && (owner.method.is_binance_account() || owner.method.is_okx_options())
+        {
+            let mut quotes = event
+                .causes
+                .iter()
+                .filter_map(|cause| quotes_by_event.get(cause).copied());
             if let Some((source, quote)) = quotes.next()
-                && (!owner.method.is_binance_account() && !owner.method.is_okx_options()
+                && (quote.role != OrderLiquidityRoleV1::Taker
                     || quotes.next().is_some()
                     || !modeled_quotes.insert(quote.liquidity_id)
                     || source.received_at > event.available_at

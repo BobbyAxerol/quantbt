@@ -141,8 +141,8 @@ def test_explicit_liquidation_ioc_uses_binance_105_percent_threshold(cash, lots)
     assert _fills(result) == ([(51, 0, 10, -2, "100")] if lots == 8 else [])
 
 
-def test_coin_m_holding_uses_coin_notional_tiers_and_index_inside_unified_admission():
-    from quantbt.core.risk import BINANCE_COIN_MARGIN_CAPABILITY, MaintenanceTierV1
+def coin_m_portfolio():
+    from quantbt.core.risk import MaintenanceTierV1
 
     base = portfolio(cash=1000)
     data = base.financial
@@ -164,10 +164,16 @@ def test_coin_m_holding_uses_coin_notional_tiers_and_index_inside_unified_admiss
     add = _command(42, 1, 0, 1, 1, 100)
     book = replace(book, initial_risk=initial, instruments=(first_market, spot), scheduled_commands=(add,),
                    opportunities=(_quote(1, 10, 1, 1, 100),))
-    request = FinancialExecutionRequestV1(financial=replace(data, instruments=instruments, currencies=currencies,
+    return FinancialExecutionRequestV1(financial=replace(data, instruments=instruments, currencies=currencies,
         opening_positions=((0, 1, 100, 50_000., 0),),
         opening_balances=((0, 1, (1000, 0, 0, 0, 0, 0, 0)), (0, 2, (10_000, 0, 0, 0, 0, 0, 0))),
         order_bundle=book, risk_request=terminal, marks=marks, fx=fx))
+
+
+def test_coin_m_holding_uses_coin_notional_tiers_and_index_inside_unified_admission():
+    from quantbt.core.risk import BINANCE_COIN_MARGIN_CAPABILITY
+
+    request = coin_m_portfolio()
     assert BINANCE_COIN_MARGIN_CAPABILITY in request.handshake.required_capabilities
     result = _simulate(request)
     assert _fills(result) == [(42, 0, 10, 1, "100")]
@@ -179,3 +185,60 @@ def test_coin_m_holding_uses_coin_notional_tiers_and_index_inside_unified_admiss
     assert risk.maintenance_margin == pytest.approx(.0015 * 41_000 + .4 * 1.001)
     assert risk.position_lots == ((0, 1), (1, 100))
     assert risk.venue_policy == "binance_account_usdm_coinm_spot_margin_v1"
+
+
+def coin_market(*, tif=None, horizon=30, cash=1000, coin_cash=10_000, closeout=False, quote=True):
+    from quantbt.core.order_execution import OrderExecutionFee
+
+    data = coin_m_portfolio().financial
+    book = data.order_bundle
+    fee = OrderExecutionFee(currency=2, basis="quote_notional", rate=".004", minimum_count=0)
+    binding = replace(book.instruments[0], symbol=1, instrument=1, lower_price_ticks=40_000,
+                      upper_price_ticks=40_000, maker_fees=(fee,), taker_fees=(fee,))
+    orders = ()
+    if tif is not None:
+        reduce = _command(41, 10, 0, -1, 2, 40_000, tif=tif, reduce_only=True)
+        orders = (replace(reduce, command=replace(reduce.command, symbol=1)),)
+    events = ()
+    if closeout:
+        events = (maintenance_check(event_id=52, source_id=9052, source_sequence=0,
+            at=10, account=0, symbol=1, order_id=52, task_id=52, command_id=52,
+            maximum_lots=2, limit_ticks=40_000),)
+    quotes = (replace(_quote(1, 10, -1, 2, 40_000), symbol=1),) if quote else ()
+    book = replace(book, instruments=(binding,), scheduled_commands=orders, opportunities=quotes)
+    balances = ((0, 1, (cash, 0, 0, 0, 0, 0, 0)), (0, 2, (coin_cash, 0, 0, 0, 0, 0, 0)))
+    return FinancialExecutionRequestV1(financial=replace(data, as_of=horizon, order_bundle=book,
+        opening_balances=balances, risk_request=replace(data.risk_request, frame=replace(
+            data.risk_request.frame, as_of=horizon)), carry_bundle=CarryBundle(events)))
+
+
+@pytest.mark.parametrize("closeout,order,cash,coin_cash", ((False, 41, 1000, 10_000), (True, 52, 0, 5140)))
+def test_coin_m_fixed_tick_ioc_books_inverse_realized_cash_and_rate_fee(closeout, order, cash, coin_cash):
+    from quantbt.core.risk import BINANCE_COIN_IOC_CAPABILITY
+
+    kwargs = dict(tif=None if closeout else "ioc", cash=cash, coin_cash=coin_cash, closeout=closeout)
+    prefix = coin_market(horizon=5, quote=False, **kwargs)
+    final = coin_market(**kwargs)
+    assert BINANCE_COIN_IOC_CAPABILITY in final.handshake.required_capabilities
+    with NativeFinancialStreamSessionV2(prefix) as owner:
+        _advance(owner)
+        packet = owner.checkpoint(caller_schema="test.binance.coin-m", caller_state=b"before-ioc")
+    cold, state = NativeFinancialStreamSessionV2.restore(prefix, packet,
+        expected_sha256=sha256(packet).hexdigest(), caller_schema="test.binance.coin-m")
+    with cold:
+        assert state == b"before-ioc"
+        cold.append(final, expected_generation=0)
+        _advance(cold)
+        result = cold.result(finalize=True)
+    assert _fills(result) == [(order, 0, 10, -2, "40000")]
+    assert point(result).position_lots == ((1, 98),)
+    # Native realized PnL is -.001 BTC, fees are .00002 BTC.
+    coin, = [row for row in _rows(result, "account.terminal_balances") if row["currency"] == 2]
+    assert (coin["available"], coin["reserved"]) == (coin_cash - 102, 0)
+    assert [(fee["currency"], fee["count"]) for fee in _rows(result, "account.fees")] == [(2, 2)]
+
+
+def test_coin_m_model_rejects_resting_order_until_inverse_price_bounds_are_qualified():
+    result = _simulate(coin_market(tif="gtc"))
+    assert _fills(result) == []
+    assert "INVERSE_REQUIRES_VENUE_FIXED_LOT_IMMEDIATE" in result.native.order_execution.report_reasons

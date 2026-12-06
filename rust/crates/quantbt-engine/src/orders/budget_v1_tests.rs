@@ -57,6 +57,7 @@ fn currency(step: &str) -> NativeCurrencySpecV1 {
 }
 fn math(fee_currency: u32, basis: OrderFeeBasisV1, rate: &str) -> OrderFillMathV1 {
     OrderFillMathV1 {
+        inverse_notional: false,
         quantity_quantum: DecimalQuantumV1::new(decimal("0.01")).unwrap(),
         multiplier: decimal("1"),
         quote_currency: 0,

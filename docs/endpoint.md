@@ -2824,8 +2824,8 @@ evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLI
 
 - `OkxAccountRiskProfileV1` consumes a timeline of qualified stress
   frames. `okx_black76_stress_frame` prepares observed forward,
-  volatility and rate inputs using the existing linear Black-76
-  calculator. Native valuation selects the dated frame only when its
+  volatility and rate inputs using the existing Black-76 calculators
+  for quote and base premiums. Native valuation selects the dated frame only when its
   marks and asset indices match committed observations. The report
   includes the grid clock, held spot actually used and the initial
   and maintenance components of MR8 from native principal and
@@ -2835,8 +2835,9 @@ evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLI
   `inverse_settlement_notional` schedule with cap and deduction in
   settlement coin. Native UPL, IM and MM use reciprocal mark
   arithmetic and the asset index. Ordinary spot and USD-M orders
-  share the resulting admission budget. Inverse positions enter as
-  opening custody on this route.
+  share the resulting admission budget. A COIN-M binding can execute
+  fixed-lot IOC/FOK at one declared tick with native coin settlement
+  and reciprocal notional fees.
 - `bind_venue_liquidation_sequence` turns an ordered list of permitted
   quotes into modeled account closeout steps. The native owner
   applies its venue threshold, uses only the quote bound to that

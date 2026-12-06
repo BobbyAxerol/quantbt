@@ -143,3 +143,76 @@ def test_closeout_sequence_rechecks_pool_and_uses_only_the_declared_quote(cash, 
     result = _simulate(request)
     assert tuple(row[0] for row in _fills(result)) == orders
     assert binance_point(result).position_lots == ((0, lots),)
+
+
+def test_due_grid_without_its_mark_fails_closed():
+    result = _simulate(account_policy(horizon=13, modeled_grids=dynamic_frames))
+    risk = okx_point(result)
+    assert not risk.available
+    assert risk.grid_as_of_ns is None
+
+
+def test_second_venue_liquidation_step_reads_debit_from_first_ioc():
+    from quantbt.core.order_execution import OrderExecutionFee
+
+    root = liquidation(cash=5)
+    data = root.financial
+    orders = data.order_bundle
+    primary, *other = orders.instruments
+    fee = OrderExecutionFee(currency=1, basis="native_per_lot", rate="0", minimum_count=1)
+    book = replace(orders, instruments=(replace(primary, taker_fees=(fee,)), *other))
+    request = replace(root, financial=replace(data, order_bundle=book))
+    result = _simulate(request)
+    assert tuple(row[0] for row in _fills(result)) == (51, 52)
+    assert binance_point(result).position_lots == ((0, 6),)
+    assert [(fee["currency"], fee["count"]) for fee in _rows(result, "account.fees")] == [(1, 1), (1, 1)]
+
+
+def test_ordinary_gross_maintenance_quote_cause_keeps_its_existing_contract():
+    from quantbt.core.order_maintenance import maintenance_check
+    from tests.q12116.test_oma_ordinary_margin import gross
+
+    quote = replace(_quote(7, 9, -1, 2, 100), maximum_age_ns=5)
+    root = gross((), (quote,), opening_lots=10).financial
+    check = maintenance_check(event_id=501, source_id=701, source_sequence=0, at=10,
+        account=0, symbol=0, order_id=51, task_id=51, command_id=51, maximum_lots=2,
+        limit_ticks=100, causes=(quote.event_id,))
+    book = replace(root.order_bundle, profile=replace(root.order_bundle.profile, submit_latency_ns=0))
+    request = FinancialExecutionRequestV1(financial=replace(root, order_bundle=book,
+        opening_balances=((0, 1, (10, 0, 0, 0, 0, 0, 0)),), carry_bundle=CarryBundle((check,))))
+    assert VENUE_LIQUIDATION_SEQUENCE_CAPABILITY not in request.handshake.required_capabilities
+    assert _fills(_simulate(request)) == [(51, 0, 10, -2, "100")]
+
+
+def test_okx_reports_held_spot_offset_and_bounds_working_orders_by_derivatives():
+    from tests.q12116.test_modeled_immediate_match_frontier import _command
+
+    offset = OkxSpotOffsetV1(unit_id=1, currency=2, maximum_spot_in_use=.75)
+    root = account_policy(coin=1, offsets=(offset,))
+    data = root.financial
+    command = _command(40, 1, 0, -1, 1, 10)
+    open_book = replace(data.order_bundle, scheduled_commands=(command,))
+    working = _simulate(FinancialExecutionRequestV1(financial=replace(data, order_bundle=open_book)))
+    projected = working.portfolio_risk_snapshot(account=0, required_profile="okx_account_margin")
+    assert projected.actual.maintenance_margin == 25.
+    assert dict(projected.actual.venue_components)["unit_1_spot_in_use"] == 0.
+    assert projected.declared_all_completed.values.maintenance_margin == 34.5
+
+
+def test_okx_black76_builder_reprices_volatility_with_observed_inputs():
+    request = option_portfolio().financial
+    risk = request.order_bundle.initial_risk
+    atm = FinancialPrice(100., 0, 0, maximum_age_ns=1000)
+    option = OkxBlack76OptionV1(instrument=0, strike=100., expiry_ns=31_536_000_000_000_000, right="call",
+        forward=atm, volatility=replace(atm, value=.2), annual_rate=replace(atm, value=0.), mark_revision=1)
+    scenarios = risk.scenarios[:1]
+    grid = okx_black76_stress_frame(risk.frame, scenarios, (option,),
+        (OkxBlack76ShockV1(scenario_id=scenarios[0].scenario_id, instrument=0, volatility_shift=.2),))
+    assert grid.anchor.marks[0].value == pytest.approx(7.965567455405804)
+    assert grid.scenarios[0].frame.marks[0].value == pytest.approx(15.851941887820605)
+    assert grid.deltas[0] == pytest.approx(.539827837277029)
+    base_grid = okx_black76_stress_frame(risk.frame, scenarios, (replace(option, premium_unit="base"),),
+        (OkxBlack76ShockV1(scenario_id=scenarios[0].scenario_id, instrument=0, volatility_shift=.2),))
+    assert base_grid.anchor.marks[0].value == pytest.approx(.07965567455405804)
+    assert base_grid.scenarios[0].frame.marks[0].value == pytest.approx(.15851941887820605)
+    assert base_grid.deltas[0] is None

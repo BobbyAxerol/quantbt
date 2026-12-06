@@ -338,6 +338,26 @@ impl CarrySessionV1 {
         {
             return Ok(Some("ORDER_MARKET_HALTED"));
         }
+        if let OrderInstrumentKindV1::Position { instrument } = binding.kind
+            && self.account.plan.instruments[instrument.0 as usize].product
+                == FinancialProductV1::Inverse
+            && (!(matches!(
+                order.place.tif,
+                OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+            ) && matches!(order.place.demand, OrderDemandV1::Lots(_)))
+                || !self.live_order_risk_v2()
+                || !self
+                    .order_execution
+                    .as_ref()
+                    .and_then(|owner| owner.risk.as_ref())
+                    .is_some_and(|risk| {
+                        risk.profiles.iter().any(|p| {
+                            p.account == order.place.account && p.method.is_binance_account()
+                        })
+                    }))
+        {
+            return Ok(Some("INVERSE_REQUIRES_VENUE_FIXED_LOT_IMMEDIATE"));
+        }
         if matches!(order.place.tif, OrderTimeInForceV1::Gtd {expires_at} if expires_at <= event.economic_at)
         {
             return Ok(Some("EXPIRED_ON_ARRIVAL"));

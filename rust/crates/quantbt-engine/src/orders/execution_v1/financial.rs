@@ -6,7 +6,7 @@ use crate::account::native_currency::{
     FinancialErrorV1, FinancialFeeV1, FinancialOperationKindV1, FinancialOperationV1,
     FinancialPlanV1, FinancialProductV1, FinancialResult, NativeCurrencySpecV1,
 };
-use crate::orders::budget_v1::OrderFillMathV1;
+use crate::orders::budget_v1::{OrderFeeBasisV1, OrderFillMathV1};
 use quantbt_domain::{
     ids::{AccountId, CurrencyId},
     quantity_contract::{ExactDecimalV1, PriceDomain, RoundingMode},
@@ -63,10 +63,11 @@ pub fn fill_math(
         ));
     }
     validate_binding(binding, plan)?;
-    let (quote, multiplier, signed_cash) = money_terms(binding, plan)?;
+    let (quote, multiplier, signed_cash, inverse) = money_terms(binding, plan)?;
     let math = OrderFillMathV1 {
         quantity_quantum: binding.quantity_quantum,
         multiplier,
+        inverse_notional: inverse,
         quote_currency: u32::from(quote.0),
         quote: currency(plan, quote)?.clone(),
         quote_principal_sign: if signed_cash { -side } else { 0 },
@@ -180,8 +181,8 @@ fn fee_currency(plan: &FinancialPlanV1, value: u32) -> FinancialResult<CurrencyI
 fn money_terms(
     binding: &OrderInstrumentBindingV1,
     plan: &FinancialPlanV1,
-) -> FinancialResult<(CurrencyId, ExactDecimalV1, bool)> {
-    let (quote, multiplier, signed_cash) = match binding.kind {
+) -> FinancialResult<(CurrencyId, ExactDecimalV1, bool, bool)> {
+    let (quote, multiplier, signed_cash, inverse) = match binding.kind {
         OrderInstrumentKindV1::Spot { base, quote } => {
             if base == quote {
                 return Err(FinancialErrorV1::InvalidInput("identical spot currencies"));
@@ -189,14 +190,29 @@ fn money_terms(
             currency(plan, base)?
                 .quantum
                 .count(binding.quantity_quantum.step(), RoundingMode::Exact)?;
-            (quote, ExactDecimalV1::new(1, 0)?, true)
+            (quote, ExactDecimalV1::new(1, 0)?, true, false)
         }
         OrderInstrumentKindV1::Position { instrument } => {
             let definition = plan
                 .instruments
                 .get(instrument.0 as usize)
                 .ok_or(FinancialErrorV1::UnknownInstrument)?;
-            if definition.product == FinancialProductV1::Inverse {
+            let inverse = definition.product == FinancialProductV1::Inverse;
+            if inverse
+                && (definition.price_domain != PriceDomain::Positive
+                    || binding.lower_price_ticks.is_none()
+                    || binding.lower_price_ticks != binding.upper_price_ticks
+                    || currency(plan, definition.settlement)?.rounding == RoundingMode::Exact
+                    || binding
+                        .maker_fees
+                        .iter()
+                        .chain(&binding.taker_fees)
+                        .any(|fee| {
+                            fee.basis == OrderFeeBasisV1::BaseQuantity
+                                || (fee.basis == OrderFeeBasisV1::QuoteNotional
+                                    && fee.currency != u32::from(definition.settlement.0))
+                        }))
+            {
                 return Err(FinancialErrorV1::InvalidInput(
                     "inverse order arithmetic unsupported in modeled profile",
                 ));
@@ -219,11 +235,12 @@ fn money_terms(
                 definition.settlement,
                 definition.multiplier,
                 definition.product == FinancialProductV1::Premium,
+                inverse,
             )
         }
     };
     currency(plan, quote)?;
-    Ok((quote, multiplier, signed_cash))
+    Ok((quote, multiplier, signed_cash, inverse))
 }
 
 #[cfg(test)]

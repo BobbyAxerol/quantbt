@@ -1706,6 +1706,7 @@ const LABELS: &[&str] = &[
     "zero quote after rounding",
     "zero rounded notional",
     "zero_equity_legacy",
+    "INVERSE_REQUIRES_VENUE_FIXED_LOT_IMMEDIATE",
 ];
 fn known(value: &str) -> Option<&'static str> {
     LABELS.binary_search(&value).ok().map(|i| LABELS[i])

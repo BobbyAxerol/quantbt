@@ -1,11 +1,10 @@
 //! Qualified OKX stress frames over one native net account.
 use super::{
-    okx_options::{assess_grid, qualified_grid, validate_units},
+    okx_options::{SpotRiskOffsets, assess_grid, qualified_grid, validate_units},
     types::*,
     validation::{current_price, finite, invalid, nonnegative, validate_frame},
 };
 use crate::account::native_currency::*;
-use quantbt_domain::ids::CurrencyId;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub(super) fn validate(
@@ -231,7 +230,7 @@ fn spot_offsets(
     base: &FinancialValuationV1,
     policy: &RiskOkxAccountPolicyV1,
     grid: &RiskOkxStressFrameV1,
-) -> FinancialResult<Option<BTreeMap<u64, (CurrencyId, f64)>>> {
+) -> FinancialResult<Option<SpotRiskOffsets>> {
     let mut output = BTreeMap::new();
     for offset in &policy.spot_offsets {
         let equity = base

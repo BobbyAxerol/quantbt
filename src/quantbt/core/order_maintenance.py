@@ -232,7 +232,9 @@ def required_capabilities(request):
                 or profile is None or event.available_at < orders.started_at):
             raise ValueError("maintenance IOC must bind an owned position and risk profile")
         product = request.instruments[binding.instrument].product
-        if product != "linear" and (profile.method not in ("okx_options_margin", "okx_account_margin") or product != "premium"):
+        if (product != "linear"
+                and not (profile.method in ("okx_options_margin", "okx_account_margin") and product == "premium")
+                and not (profile.method == "binance_account_margin" and product == "inverse")):
             raise ValueError("maintenance IOC must bind an owned qualified derivative position")
         if cross_minute and joint and (account != request.accounts[0]
                 or not bar_profile.execution_open_at < event.available_at < bar_profile.execution_end_at
@@ -247,13 +249,12 @@ def required_capabilities(request):
         if (profile.method in ("binance_account_margin", "okx_options_margin", "okx_account_margin")
                 and (active_bar or orders.profile.submit_latency_ns or plan is not None)):
             raise ValueError("venue account margin maintenance requires an immediate ordinary IOC")
-        if not active_bar:
+        if not active_bar and profile.method in ("binance_account_margin", "okx_options_margin", "okx_account_margin"):
             quotes = [quote_by_event[cause] for cause in event.causes if cause in quote_by_event]
             if quotes:
                 quote = quotes[0]
                 if (len(quotes) != 1 or quote.liquidity_id in owned_quotes
-                        or profile.method not in ("binance_account_margin", "okx_options_margin", "okx_account_margin")
-                        or quote.symbol != symbol or quote.price_ticks != event.payload[6]
+                        or quote.role != "taker" or quote.symbol != symbol or quote.price_ticks != event.payload[6]
                         or not quote.available_at < event.available_at
                         or quote.received_at > event.available_at
                         or event.available_at - quote.available_at > quote.maximum_age_ns):

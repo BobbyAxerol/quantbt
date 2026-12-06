@@ -46,13 +46,16 @@ impl CarrySessionV1 {
         let risk = orders.risk.as_ref().ok_or(FinancialErrorV1::InvalidInput(
             "maintenance IOC requires configured risk",
         ))?;
-        let okx = risk
+        let owner = risk
             .profiles
             .iter()
-            .any(|p| p.account == authority.account && p.method.is_okx_options());
+            .find(|p| p.account == authority.account);
+        let okx = owner.is_some_and(|p| p.method.is_okx_options());
+        let binance = owner.is_some_and(|p| p.method.is_binance_account());
         let product = self.account.plan.instruments[instrument.0 as usize].product;
         if !(product == FinancialProductV1::Linear
-            || (okx && product == FinancialProductV1::Premium && modeled_seal.is_none()))
+            || (okx && product == FinancialProductV1::Premium && modeled_seal.is_none())
+            || (binance && product == FinancialProductV1::Inverse && modeled_seal.is_none()))
         {
             return invalid("maintenance IOC requires a qualified derivative position");
         }
@@ -294,6 +297,16 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         command_id: u64,
     ) -> Option<u64> {
+        if self.modeled_bar_path_enabled() {
+            return None;
+        }
+        let account = self.maintenance_source(event, command_id)?.account;
+        let risk = self.order_execution.as_ref()?.risk.as_ref()?;
+        if !risk.profiles.iter().any(|p| {
+            p.account == account && (p.method.is_binance_account() || p.method.is_okx_options())
+        }) {
+            return None;
+        }
         let source = self.maintenance_source_event(event, command_id)?;
         source
             .causes

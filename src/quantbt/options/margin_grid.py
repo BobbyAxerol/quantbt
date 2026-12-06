@@ -2,11 +2,12 @@
 
 from dataclasses import dataclass, replace
 from math import exp, isfinite
+from typing import Literal
 
 from ..core.financial_replay import FinancialPrice
 from ..core.risk import OkxStressFrameV1, RiskFrame, RiskScenario
 from .greeks import linear_black76_greeks
-from .pricing import black76_price
+from .pricing import black76_price, inverse_black76_price_base
 
 _YEAR_NS = 365 * 86_400 * 1_000_000_000
 
@@ -21,6 +22,7 @@ class OkxBlack76OptionV1:
     volatility: FinancialPrice
     annual_rate: FinancialPrice
     mark_revision: int
+    premium_unit: Literal["quote", "base"] = "quote"
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -56,7 +58,8 @@ def okx_black76_stress_frame(
 
     Each scenario retains the caller's other derivative marks and FX. The
     returned anchor prices must correspond to native committed observations
-    before the margin model will use this grid.
+    before the margin model will use this grid. Base-settled premiums
+    leave spot-offset delta unavailable until the caller qualifies it.
     """
     marks = list(anchor.marks)
     deltas = [None] * len(marks)
@@ -77,10 +80,19 @@ def okx_black76_stress_frame(
         remaining, template = _model_inputs(option, anchor.as_of)
         forward, volatility, rate = (option.forward.value, option.volatility.value, option.annual_rate.value)
         discount = exp(-rate * remaining)
-        model = linear_black76_greeks(forward, option.strike, remaining, volatility, option.right,
-                                     discount=discount)
-        marks[i] = replace(template, value=model.price)
-        deltas[i] = model.delta
+        if option.premium_unit == "quote":
+            price_option = black76_price
+            model = linear_black76_greeks(forward, option.strike, remaining, volatility, option.right,
+                                         discount=discount)
+            marks[i] = replace(template, value=model.price)
+            deltas[i] = model.delta
+        elif option.premium_unit == "base":
+            price_option = inverse_black76_price_base
+            premium = price_option(forward, option.strike, remaining, volatility, option.right,
+                                   discount=discount)
+            marks[i] = replace(template, value=premium)
+        else:
+            raise ValueError("option premiums require a declared quote or base unit")
         for scenario_id, prices in scenario_marks.items():
             try:
                 shock = shocks_by_key.pop((scenario_id, i))
@@ -89,7 +101,7 @@ def okx_black76_stress_frame(
             if shock.theta_step_ns < 0 or shock.forward_multiplier <= 0.:
                 raise ValueError("invalid option shock")
             stressed_tau = max(0., remaining - shock.theta_step_ns / _YEAR_NS)
-            shocked_price = black76_price(forward * shock.forward_multiplier, option.strike, stressed_tau,
+            shocked_price = price_option(forward * shock.forward_multiplier, option.strike, stressed_tau,
                 volatility + shock.volatility_shift, option.right,
                 discount=exp(-(rate + shock.annual_rate_shift) * stressed_tau))
             prices[i] = replace(template, value=shocked_price)

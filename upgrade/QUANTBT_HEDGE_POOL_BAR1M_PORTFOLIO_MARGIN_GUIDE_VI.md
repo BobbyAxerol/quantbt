@@ -165,3 +165,13 @@ riêng khi thuật toán hoặc dữ liệu production vượt hồ sơ công kh
 | HP10e · OMA/Q121 | Định giá options động từ underlier, thời gian và vol/rate đã cam kết. Dùng pricing kernel hiện có, stress theo model đã khai báo và quan sát hợp lệ. Kiểm cold restore, input đến muộn, giá premium, trạng thái working và actual. |
 
 Tài liệu nguồn xem ngày 2026-12-06. [OKX risk unit merge](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Binance uniMMR](https://www.binance.com/en/support/faq/detail/4868b2f1aa6c4d08af973328462bb0bd) · [Binance COIN-M contract size](https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Exchange-Information).
+
+#### HP10 · Phạm vi mô phỏng và nợ theo owner
+
+| Nghiệp vụ | Phạm vi và điều kiện mở rộng |
+| --- | --- |
+| BAR1M · OMA/Q121 | Hai instrument, hai wallet settlement và tối đa bốn cặp mandate trên cùng gross pool. Thứ tự theo timestamp đã khai báo, cơ hội thanh khoản chỉ gán một mandate. Funding pair của phút arrival đầu ghi một lần. Cần oracle riêng nếu nhiều quyền dùng chung một depth source, đồng thời chính xác hoặc nhiều wallet ngoài hai settlement. |
+| OKX · Q121/OMA | Held spot dùng min của equity tuyệt đối, delta đối ứng và cap. Chọn nhánh MM thấp hơn ở holdings. Admission vẫn lấy upper bound derivatives-only trên pending completion. MR8 dùng principal và interest thực cùng tiers, và dùng fork để duyệt yêu cầu vay. Exact pending signed-orders, potential borrow tự động, frozen equity, interest-free và forced repay cần producer theo scope và oracle venue. |
+| Binance · Q121 | Sổ custody net gộp USD-M, COIN-M và spot. COIN-M chọn tier theo base notional nghịch đảo với index độc lập. Fixed-lot IOC/FOK tại một tick có reciprocal fee và realized cash; GTC và dải execution rộng cần reserve bounds theo price, partial partitions và checkpoint test. [CM bracket receipt schema](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#cm-notional-and-leverage-brackets) |
+| Closeout · Q121/OMA | Native tự quyết định từng bước khi threshold còn breach, quote mất thì bỏ. Trình tự ràng buộc với roster quote đã khai báo. Exact venue cần authority cho lựa chọn hedge, ưu tiên instrument, vòng hủy lệnh và risk ladder thực. |
+| Option grid · OMA/Q121 | Pricing Black-76 deterministic ở từng observation cutoff, grid chỉ hoạt động với mark/FX đã committed. Premium quote/base dùng công thức riêng. Delta của premium base cần quantity và conversion chain đủ thẩm quyền để tham gia spot-in-use. Hiệu chỉnh curve và IV surface của venue, expiry/exercise và replay direct cần oracle bổ sung. |

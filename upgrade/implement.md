@@ -84721,3 +84721,15 @@ gộp với admission USD-M. Closeout theo một quote mỗi IOC đã kiểm
 tiếp tục, dừng khi phục hồi và bỏ quote đã bị thay.
 [Ca Binance](../tests/risk_q12107/test_binance_account_margin.py) ·
 [Ca OKX và closeout](../tests/risk_q12107/test_venue_account_successor.py)
+
+**HP10c fixed tick.** Một binding COIN-M có một tick thực thi và
+fixed-lot IOC/FOK. Native dùng tỷ lệ phí trên notional coin, ghi
+realized PnL bằng coin, recheck margin tại fill và từ chối lệnh
+resting. Hai oracle cùng đóng 2 contracts tại 40.000, cash debit
+0,001 BTC và fee 0,00002 BTC. Cả lệnh thường và liquidation qua
+cold restore ngay trước IOC. Điều kiện quote độc quyền chỉ áp dụng
+profile venue đang dùng và có ca gross đối chứng. Black-76 có oracle
+volatility cả premium quote/base, liên kết source clock và trường hợp
+grid tới hạn chưa nhận mark. Roster focal mới 40 ca đạt.
+[Tests COIN-M](../tests/risk_q12107/test_binance_account_margin.py) ·
+[Tests venue HP10](../tests/risk_q12107/test_venue_account_successor.py)
