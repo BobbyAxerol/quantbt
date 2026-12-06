@@ -84806,3 +84806,27 @@ và sau packet mang phần quota của working remainder. Kiểm ca
 300 USD. ELF trước ghi Borrow và SpotFill trong ca này.
 ELF sửa từ chối tại risk gate, không ghi hai posting. Roster
 source đạt 38/38. [Regression](../tests/risk_q12107/test_venue_account_successor.py)
+
+**HP11 · Nghiệm thu local.** Runtime
+`6b0a2535c61185562ab10d841ea9879e51fb0457`, tree
+`86d8f2c228322007eb768beb0d56cc9b8c628ca7`. Source 38/38,
+wheel trực tiếp 736/736 và wheel dựng từ sdist 736/736.
+Cả hai nhận cùng ELF
+`dc47e538151bf3b6c2050adad2b6f290a0d6a3923ce5355275fb2315283b688e`
+và cùng roster hiện hành. Một ca riêng dành cho artifact lịch
+sử được loại khỏi roster này. ELF HP10 trả
+`MISSING_NATIVE_CAPABILITY` cho bốn capability HP11 trước khi
+tạo session. Clippy workspace all-targets, `cargo check --tests`
+của engine, 76 Rust domain tests, format, docs và kiểm tra
+contract đạt. Full engine unit execution vẫn mở từ HP10.
+Hosted CI và release chưa chạy trên SHA này.
+
+| Biên nhận local | SHA256 |
+| --- | --- |
+| `hp11/venue/qualification.json` | `1fe8dda398898f331c653bbddd3110a3afc366041ee04d61d462e06d20f422b6` |
+| `hp11/venue/cleanup.json` | `0f97fbf9093035d4aa4142ae23ae617f14e9eaab2f41e093e45b8fbf667f9328` |
+| `hp11/coin/cleanup.json` | `e57afd67fe89805f79bb0d70d2a060d6660f47171ab741add323ebfae4bbaa29` |
+
+Hai lần cleanup thu hồi 132.505.600 byte, kiểm lại hash của
+95 file bằng chứng. BAR1M tiếp tục opt-in. Phạm vi debt còn mở
+và điều kiện đóng theo owner nằm trong guide HP11. [Phạm vi còn mở](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp11--giới-hạn-profile-và-điều-kiện-mở-rộng)
