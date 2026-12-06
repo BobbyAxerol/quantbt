@@ -1,7 +1,11 @@
 //! The opt-in order binding stays on the existing causal tape. Market routing
 //! uses the physical symbol and account; only the financial position has a side.
 use crate::{
-    account::{carry::*, native_currency::*, risk::RiskMethodV1},
+    account::{
+        carry::*,
+        native_currency::*,
+        risk::{RiskMethodV1, declared_hedge_pool},
+    },
     orders::execution_v1::*,
 };
 
@@ -41,7 +45,6 @@ impl CarrySessionV1 {
             return Err(invalid);
         };
         if event.event_id != HEDGE_ORDER_SIDES_SETUP_EVENT_ID
-            || self.account.plan.accounts.len() != 1
             || !self.account.plan.accounts.contains(&binding.account)
             || self.account.plan.currencies.len() != 1
             || instrument.product != FinancialProductV1::Linear
@@ -63,9 +66,13 @@ impl CarrySessionV1 {
                 && order.orders.is_empty()
                 && binding.position_sides.len() <= order.profile.maximum_orders
                 && order.risk.as_ref().is_some_and(|risk| {
-                    risk.profiles.len() == 1
-                        && risk.profiles[0].account == binding.account
-                        && risk.profiles[0].method == RiskMethodV1::Gross
+                    if self.account.plan.accounts.len() > 1 {
+                        declared_hedge_pool(risk, &self.account.plan.accounts).is_some()
+                    } else {
+                        risk.profiles.len() == 1
+                            && risk.profiles[0].account == binding.account
+                            && risk.profiles[0].method == RiskMethodV1::Gross
+                    }
                 }) => Ok(()),
             _ => Err(invalid),
         }

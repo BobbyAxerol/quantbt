@@ -212,7 +212,10 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 || modeled_bounds.is_some()
                 || business_plan.is_some()
                 || profile.submit_latency_ns != 0
-                || !matches!(owner.method, RiskMethodV1::Gross)
+                || !matches!(
+                    owner.method,
+                    RiskMethodV1::Gross | RiskMethodV1::CrossGross(_)
+                )
             {
                 return invalid(
                     "maintenance authority does not match the immediate gross hedge side",

@@ -2664,10 +2664,18 @@ attribution contract.
 
 Stream checkpoints use `QBTFC003` for hedge roots. One-way roots retain their
 existing wire format. Hedge requests negotiate both
-`financial_physical_hedge_v1` and `financial_physical_hedge_readback_v1`. Use the ordinary profile for one-way reversal. Hedge combinations
-with cross-pool margin, reactive strategies, recorded order reports, legacy
-observation plans, BAR1M, packages and dated product lifecycle remain outside
-this profile. See the [hedge guide and literal oracles](../upgrade/QUANTBT_HEDGE_MODE_SAME_INSTRUMENT_GUIDE_VI.md).
+`financial_physical_hedge_v1` and `financial_physical_hedge_readback_v1`.
+For a shared settlement pool, bind a `CrossMarginRiskProfileV1` to every
+declared account with the same pool ID and select one hedge trader in the
+order-side setup. This composition requires `financial_cross_pool_hedge_v1`.
+Both legs contribute gross position requirements. Each fee, funding bill,
+reserve and liquidation fill posts to the trading account. Collateral members
+retain their physical cash. Read pooled requirements and shortfall in
+`margin_pools` and physical amounts by account and side.
+Use the ordinary profile for one-way reversal. Reactive strategies, recorded
+order reports, legacy observation plans, BAR1M, packages and dated product
+lifecycle have separate hedge capabilities and acceptance gates.
+[Hedge guide and literal oracles](../upgrade/QUANTBT_HEDGE_MODE_SAME_INSTRUMENT_GUIDE_VI.md).
 
 
 ## Multi-Symbol Portfolio

@@ -5,6 +5,7 @@ mod envelope;
 mod liquidity;
 mod planner;
 mod pools;
+pub use pools::declared_hedge_pool;
 mod tiered;
 mod types;
 mod validation;

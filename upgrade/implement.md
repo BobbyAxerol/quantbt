@@ -84180,3 +84180,24 @@ candidate, Core CI và Native Event API Gate chạy trên GitHub-hosted
 runner. Kèm current/archive roster, native Rust lint/test và biên nhận
 installed hai wheel. Review kết quả CI trước quyết định chứng nhận.
 [Guide](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#6-exit-local-gói-d) · [CI](../.github/workflows/ci.yml) · [Native](../.github/workflows/native.yml)
+
+<a id="next-07-hedge-pool-bar1m-portfolio"></a>
+###### NEXT-07 · Hedge cross pool, hedge BAR1M và portfolio margin · ACTIVE
+
+**Goal và phạm vi.** Maintainer yêu cầu hoàn thiện ba tổ hợp với cùng
+native financial ledger. HP1 khóa hedge cross pool, HP2 nối agenda
+BAR1M theo physical side, HP3 nối portfolio margin theo policy.
+[Guide, owner và exit](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md)
+
+**Nền và phần giao.** `0e3e8cd`. Q121 `95d4679`, RI `3000958` và OMA
+`26aaa56` là ancestor. Q121 ghi bút toán và risk, OMA sở hữu admission,
+clock và venue profile, RI đọc receipt theo cutoff. HP1 dùng
+`HedgeOrderSidesV1`, `RiskMethodV1::CrossGross`, side-aware fixing và
+maintenance IOC. HP2 chịu ảnh hưởng của BAR1M seal và quote authority.
+HP3 nối actual/projected/completion từ risk engine hiện có.
+
+**Budget và cleanup.** Một worker offline, 300 giây mỗi roster, tối đa
+600 giây cho một native build trên target hiện có. 3 GiB tăng thêm,
+sàn 5 GiB và 100.000 inode. Ghim inventory trong
+`.maturin/next-07/hedge-composition/admission.txt`.
+[Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)

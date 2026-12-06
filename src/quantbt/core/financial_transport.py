@@ -80,6 +80,7 @@ _BASE_CAPABILITIES = frozenset(("financial_envelope_v1", "financial_account_v1")
 _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     financial_hedge.CAPABILITY,
     financial_hedge.READBACK_CAPABILITY,
+    financial_hedge.CROSS_POOL_CAPABILITY,
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_carry_trace_rows_v1",

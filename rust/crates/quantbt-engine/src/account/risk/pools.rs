@@ -2,7 +2,31 @@
 use super::{types::*, validation::finite};
 use crate::account::finite_sum::FiniteSum;
 use crate::account::native_currency::FinancialResult;
+use quantbt_domain::ids::AccountId;
 use std::collections::BTreeMap;
+
+/// Identify the explicit same-pool roster used by a composed hedge request.
+pub fn declared_hedge_pool(request: &RiskRequestV1, accounts: &[AccountId]) -> Option<u64> {
+    let RiskMethodV1::CrossGross(pool) = request.profiles.first()?.method else {
+        return None;
+    };
+    (accounts.len() > 1
+        && request.profiles.len() == accounts.len()
+        && request.scenarios.is_empty()
+        && request.factor_bands.is_empty()
+        && request.planner.is_none()
+        && request
+            .profiles
+            .iter()
+            .all(|profile| profile.method == RiskMethodV1::CrossGross(pool))
+        && accounts.iter().all(|account| {
+            request
+                .profiles
+                .iter()
+                .any(|profile| profile.account == *account)
+        }))
+    .then_some(pool)
+}
 
 pub(super) fn gross_margin_pools(
     units: &[RiskUnitReportV1],

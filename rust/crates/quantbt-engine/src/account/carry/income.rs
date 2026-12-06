@@ -23,6 +23,10 @@ pub(super) fn validate_side_funding_ingress(
         });
     let mut fixings = BTreeMap::new();
     let mut sided_entitlements = BTreeMap::new();
+    let hedge_account = bundle.events.iter().find_map(|row| match &row.action {
+        A::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) => Some(binding.account),
+        _ => None,
+    });
     for row in &bundle.events {
         match &row.action {
             A::FundingEntitlement { .. } if hedge => {
@@ -38,7 +42,11 @@ pub(super) fn validate_side_funding_ingress(
                 ..
             } => {
                 if !hedge
-                    || request.plan.accounts.as_slice() != [*account]
+                    || hedge_account
+                        .map_or(request.plan.accounts.as_slice() != [*account], |owner| {
+                            owner != *account
+                        })
+                    || !request.plan.accounts.contains(account)
                     || request.plan.instruments.len() != 1
                     || instrument.0 != 0
                     || *position_side == PositionSideV1::Net
@@ -47,7 +55,7 @@ pub(super) fn validate_side_funding_ingress(
                     || decimal_float(*reference)? <= 0.0
                 {
                     return Err(FinancialErrorV1::InvalidInput(
-                        "physical-side funding requires the declared one-account linear hedge profile",
+                        "physical-side funding requires the declared linear hedge trader",
                     ));
                 }
                 let key = position_key_v1(*account, *instrument, *position_side)?;

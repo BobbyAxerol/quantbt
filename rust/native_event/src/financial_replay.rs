@@ -5,9 +5,9 @@ use quantbt_engine::account::carry::{
     run_financial_carry_with_final_observer_v1,
 };
 use quantbt_engine::account::native_currency::{
-    FinancialObservationPlan, run_budgeted_financial_replay_v1,
+    FinancialObservationPlan, FinancialOperationKindV1, run_budgeted_financial_replay_v1,
 };
-use quantbt_engine::account::risk::RiskMethodV1;
+use quantbt_engine::account::risk::{RiskMethodV1, declared_hedge_pool};
 use quantbt_engine::orders::execution_v1::{OrderActionV1, WorkingOrderHandoffV1};
 
 pub(crate) struct LoweredFinancialRequestV1 {
@@ -35,16 +35,43 @@ pub(crate) fn lower_request(
     crate::product_request::merge(request, &native.valuation, &mut carry)?;
     let mut risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
     let initial = crate::order_request::initial_risk(request, &native)?;
-    let hedge = carry.as_ref().is_some_and(|bundle| {
-        bundle.events.iter().any(|event| {
-            matches!(
-                event.action,
-                CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
-            )
+    let hedge_scope = carry.as_ref().and_then(|bundle| {
+        bundle.events.iter().find_map(|event| match &event.action {
+            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) => {
+                Some(binding)
+            }
+            _ => None,
         })
     });
-    if hedge
-        && [risk.as_ref(), initial.as_ref()]
+    if let Some(hedge) = hedge_scope {
+        if native.operations.iter().any(|row| {
+            matches!(row.kind,
+            FinancialOperationKindV1::PositionFillBySide { account, instrument, .. }
+            if account != hedge.account || instrument.0 != 0)
+        }) {
+            return Err(PyValueError::new_err(
+                "UNSUPPORTED_FINANCIAL_HEDGE: fill is outside the trader scope",
+            ));
+        }
+        let accounts = &native.plan.accounts;
+        if accounts.len() > 1 {
+            let owner_risk = if request.getattr("order_bundle")?.is_none() {
+                risk.as_ref()
+            } else {
+                initial.as_ref()
+            };
+            let pool = owner_risk.and_then(|request| declared_hedge_pool(request, accounts));
+            if !accounts.contains(&hedge.account)
+                || pool.is_none()
+                || risk
+                    .as_ref()
+                    .is_some_and(|request| declared_hedge_pool(request, accounts) != pool)
+            {
+                return Err(PyValueError::new_err(
+                    "UNSUPPORTED_FINANCIAL_HEDGE: cross-pool hedge requires matching shared gross profiles",
+                ));
+            }
+        } else if [risk.as_ref(), initial.as_ref()]
             .into_iter()
             .flatten()
             .any(|request| {
@@ -55,10 +82,11 @@ pub(crate) fn lower_request(
                     || profile.method != RiskMethodV1::Gross
                     || !request.scenarios.is_empty()
             })
-    {
-        return Err(PyValueError::new_err(
-            "UNSUPPORTED_FINANCIAL_HEDGE: hedge risk requires the single-account gross profile",
-        ));
+        {
+            return Err(PyValueError::new_err(
+                "UNSUPPORTED_FINANCIAL_HEDGE: hedge risk requires the single-account gross profile",
+            ));
+        }
     }
     let has_orders = crate::order_request::merge(
         request,
