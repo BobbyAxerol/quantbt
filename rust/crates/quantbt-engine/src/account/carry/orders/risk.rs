@@ -319,6 +319,19 @@ impl CarrySessionV1 {
         for mask in 0..candidate_bit {
             let before = completion(&report, mask)?;
             let after = completion(&report, mask | candidate_bit)?;
+            if !candidate.place.reduce_only
+                && before.units.iter().any(|unit| {
+                    unit.account == physical
+                        && matches!(&unit.method, Some(RiskMethodV1::VenueLinear(policy))
+                        if matches!(policy.rules, RiskVenueLinearRulesV1::Binance(_)))
+                        && unit.venue_linear.as_ref().is_some_and(|row| {
+                            row.maintenance_margin_usd > 0.0
+                                && row.adjusted_equity_usd <= row.maintenance_margin_usd * 1.2
+                        })
+                })
+            {
+                return invalid("venue Binance uniMMR requires reduce-only");
+            }
             if repriced_pending {
                 let standalone = pool.is_none();
                 let mut deficit = before

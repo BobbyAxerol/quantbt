@@ -21,6 +21,13 @@ impl CarrySessionV1 {
             ))?;
         let extended = source != OrderRiskObservationSourceV1::CommittedCarryPricesV1;
         let recorded = source == OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1;
+        let venue = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2
+            && risk
+                .profiles
+                .as_slice()
+                .first()
+                .is_some_and(|p| p.method.is_venue_linear())
+            && risk.profiles.len() == 1;
         let joint = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2
             && risk
                 .profiles
@@ -36,7 +43,10 @@ impl CarrySessionV1 {
             || risk.frame.instrument_marks.len() != self.frame.instrument_marks.len()
             || risk.profiles.is_empty()
             || risk.profiles.iter().any(|p| {
-                (p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross()) && !joint)
+                (p.method != RiskMethodV1::Gross
+                    && !(extended && p.method.is_gross())
+                    && !joint
+                    && !venue)
                     || (recorded && matches!(p.method, RiskMethodV1::TieredGross(_)))
             })
             || (!joint && !risk.scenarios.is_empty())

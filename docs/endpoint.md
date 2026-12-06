@@ -2761,6 +2761,35 @@ for a venue-parity claim.
 [Policy definitions and source dates](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#policy-venue-ghi-nhận-ngày-2026-12-06)
 [Guide and literal oracles](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md)
 
+### Modeled venue portfolio margin admission for one linear perpetual
+
+Use `VenueLinearRiskProfileV1` on the ordinary Rust financial order
+endpoint with `OrderRiskObservationPlanV2`. Set the same profile on
+`order_bundle.initial_risk` and the terminal `risk_request`. Declare
+one net account, one linear instrument, settlement cash, and a separate
+USD risk numeraire. Supply authoritative modeled mark/settlement index
+prices and their clocks through the existing committed price inputs.
+
+- `BinanceLinearVenuePolicyV1` applies declared USD-M notional brackets
+  and the configured initial rate. Marginal collateral tier bounds are
+  in USD and apply to signed net cash plus UPL. Above the new-order
+  threshold, the usual margin and spendable rules still apply. At or
+  below uniMMR 1.2, new orders require reduce-only.
+- `OkxLinearVenuePolicyV1` projects one risk unit using declared linear
+  shocks and basis, depeg and minimum charges. The minimum charge is
+  limited to the configured band. The profile reports MR1, MR4, MR6,
+  MR7 and MR9, alongside initial and maintenance margin.
+
+Both policies negotiate `financial_venue_linear_admission_v1` and
+use the native working-order completion checks. Call
+`portfolio_risk_snapshot(account=..., required_profile="venue_linear")`
+for the typed retained risk point. The retained risk
+unit reports committed mark and index, position notional, component
+values, source hash and resolved policy hash. The account owner still
+posts actual fills and fees. The qualification covers simulated
+linear perpetual orders with explicit policy provenance.
+[Profile scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp8--admission-native-theo-profile-venue-tuyến-tính)
+
 ## Multi-Symbol Portfolio
 
 Use this for a position matrix across many symbols.

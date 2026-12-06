@@ -65,6 +65,7 @@ const CAPABILITIES: &[&str] = &[
     "bar1m_physical_hedge_dual_bracket_v1",
     "bar1m_physical_hedge_pool_roster_v1",
     "bar1m_physical_hedge_pool_delayed_maintenance_v1",
+    "financial_venue_linear_admission_v1",
     "financial_joint_portfolio_margin_v1",
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",

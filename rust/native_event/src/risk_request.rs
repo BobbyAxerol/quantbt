@@ -78,6 +78,29 @@ fn maintenance_schedule(v: &Bound<'_, PyAny>) -> PyResult<RiskMaintenanceSchedul
         resolved_sha256: v.getattr("resolved_sha256")?.extract()?,
     })
 }
+
+fn venue_linear(v: &Bound<'_, PyAny>) -> PyResult<RiskVenueLinearPolicyV1> {
+    let rules = match v.getattr("venue")?.extract::<String>()?.as_str() {
+        "binance" => RiskVenueLinearRulesV1::Binance(maintenance_schedule(
+            &v.getattr("maintenance_schedule")?,
+        )?),
+        "okx" => RiskVenueLinearRulesV1::Okx {
+            spot_shock: v.getattr("spot_shock")?.extract()?,
+            extreme_shock: v.getattr("extreme_shock")?.extract()?,
+            basis_rate: v.getattr("basis_rate")?.extract()?,
+            minimum_charge_rate: v.getattr("minimum_charge_rate")?.extract()?,
+            maximum_raw_charge_usd: v.getattr("maximum_raw_charge_usd")?.extract()?,
+            depeg_rate: v.getattr("depeg_rate")?.extract()?,
+        },
+        _ => return Err(error("unsupported venue linear margin policy")),
+    };
+    Ok(RiskVenueLinearPolicyV1 {
+        rules,
+        source_sha256: v.getattr("source_sha256")?.extract()?,
+        policy_sha256: v.getattr("policy_sha256")?.extract()?,
+    })
+}
+
 fn profile(v: &Bound<'_, PyAny>, currencies: usize) -> PyResult<RiskProfileV1> {
     let method = match v.getattr("method")?.extract::<String>()?.as_str() {
         "gross" => RiskMethodV1::Gross,
@@ -85,6 +108,9 @@ fn profile(v: &Bound<'_, PyAny>, currencies: usize) -> PyResult<RiskProfileV1> {
         "venue_exact" => RiskMethodV1::VenueExact,
         "tiered_gross" => RiskMethodV1::TieredGross(std::sync::Arc::new(maintenance_schedule(
             &v.getattr("maintenance_schedule")?,
+        )?)),
+        "venue_linear" => RiskMethodV1::VenueLinear(std::sync::Arc::new(venue_linear(
+            &v.getattr("venue_policy")?,
         )?)),
         method @ ("cross_gross" | "cross_scenario") => {
             let id = v.getattr("pool_id")?;

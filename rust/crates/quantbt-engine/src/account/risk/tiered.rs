@@ -79,6 +79,16 @@ pub(super) fn maintenance(
     physical: AccountId,
     schedule: &RiskMaintenanceScheduleV1,
 ) -> FinancialResult<Option<f64>> {
+    Ok(maintenance_terms(account, valuation, frame, physical, schedule)?.map(|(amount, _)| amount))
+}
+
+pub(super) fn maintenance_terms<'a>(
+    account: &FinancialAccountV1,
+    valuation: &FinancialValuationV1,
+    frame: &FinancialValuationFrameV1,
+    physical: AccountId,
+    schedule: &'a RiskMaintenanceScheduleV1,
+) -> FinancialResult<Option<(f64, Option<&'a RiskMaintenanceTierV1>)>> {
     let mut gross_lots = 0_i64;
     let mut gross_units = 0.0;
     for position in valuation
@@ -96,7 +106,7 @@ pub(super) fn maintenance(
         gross_units = finite(gross_units + position.multiplier_units.abs())?;
     }
     if gross_lots == 0 {
-        return Ok(Some(0.0));
+        return Ok(Some((0.0, None)));
     }
     let definition = &account.plan.instruments[schedule.instrument.0 as usize];
     let Some(mark) = current_price(
@@ -128,9 +138,8 @@ pub(super) fn maintenance(
                 }
             }
         };
-        return Ok(Some(finite(
-            finite(notional * tier.rate - tier.deduction)?.max(0.0) * fx,
-        )?));
+        let maintenance = finite(finite(notional * tier.rate - tier.deduction)?.max(0.0) * fx)?;
+        return Ok(Some((maintenance, Some(tier))));
     }
     invalid("position exceeds declared maintenance tiers")
 }

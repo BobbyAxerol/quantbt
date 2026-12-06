@@ -36,6 +36,34 @@ pub(crate) fn lower_request(
     crate::product_request::merge(request, &native.valuation, &mut carry)?;
     let mut risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
     let initial = crate::order_request::initial_risk(request, &native)?;
+    let venue = [&initial, &risk]
+        .into_iter()
+        .flatten()
+        .any(|r| r.profiles.iter().any(|p| p.method.is_venue_linear()));
+    if venue {
+        let matching = initial.as_ref().zip(risk.as_ref()).is_some_and(|(a, b)| {
+            a.profiles.len() == 1
+                && a.profiles == b.profiles
+                && b.frame.as_of == native.valuation.as_of
+                && a.profiles[0].method.is_venue_linear()
+        });
+        if !matching
+            || !committed_stream_risk
+            || audit.is_none()
+            || !native.operations.is_empty()
+            || working.is_some()
+            || carry.iter().flat_map(|bundle| &bundle.events).any(|event| {
+                !matches!(
+                    event.action,
+                    CarryActionV1::MarkObservation { .. } | CarryActionV1::FxObservation { .. }
+                )
+            })
+        {
+            return Err(PyValueError::new_err(
+                "venue linear margin requires one immutable audited V2 policy with mark and FX inputs",
+            ));
+        }
+    }
     let hedge_scope: Vec<_> = carry
         .iter()
         .flat_map(|bundle| &bundle.events)

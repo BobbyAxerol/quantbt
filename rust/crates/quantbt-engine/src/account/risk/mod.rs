@@ -9,6 +9,7 @@ pub use pools::declared_hedge_pool;
 mod tiered;
 mod types;
 mod validation;
+mod venue_linear;
 
 pub(crate) use assessment::assess_risk_on_modeled_bar;
 pub use assessment::assess_risk_v1;

@@ -84536,3 +84536,44 @@ ghim, biên nhận lỗi, log và cache offline.
 
 Cổng tiếp theo là hosted CI trên SHA/tree được duyệt. Phạm vi
 phát hành xét riêng theo capabilities và biên nhận các track.
+
+### HP8 · Nối portfolio margin vào admission native
+
+**Goal.** Dùng producer native cho một linear perpetual net-mode
+với một tài khoản và một settlement. Đánh giá state actual, working
+và projected fill bằng profile quy định theo ngày.
+Nền `237a51e58f820bee49310e2abb1b1da281397fdd`.
+[Guide HP8 và scope](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp8--admission-native-theo-profile-venue-tuyến-tính)
+
+**Exit.** Native committed-price V2 giữ mark và index đúng clock,
+dùng cùng ledger và candidate projection. Binance kiểm tier,
+maintenance deduction, USD collateral và uniMMR. OKX kiểm risk
+unit tuyến tính với các tham số có nguồn. Xác nhận policy thiếu,
+stale hoặc vượt band. Recheck pending, actual fill, fees và cold
+restore. Roster affected chạy source, direct wheel và sdist-rebuilt
+trên cùng ELF. Giữ riêng claim account venue và BAR1M mở rộng.
+
+**Budget và cleanup.** Một worker mỗi lượt, max 580 giây native
+build, 300 giây mỗi test role, max tăng 3 GiB, dự phòng 5 GiB
+và 100.000 inode. Scratch lane `venue-linear-admission/scratch`.
+Giữ cache và target dùng chung, source, artifact, logs và receipts.
+Sau khi kiểm file đang mở, dọn scratch của lane và kiểm hash.
+[Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+**Cổng BAR1M riêng.** Multi-settlement cần route mark/FX theo từng
+settlement, hiệu lực tại từng cursor, và oracle fee/cash theo
+wallet. Planner hiện buộc mọi leg cùng settlement.
+[Kiểm scope nguồn](../src/quantbt/planning/bar1m_active_maintenance.py)
+Nhiều mandate đồng thời cần định nghĩa thứ tự cùng pool, nguồn
+quote/depth, recheck sau từng posting và restore từng latch. Cả
+Python và Rust hiện yêu cầu đúng một cặp delay trong profile.
+[Kiểm link mandate](../src/quantbt/core/order_maintenance.py) ·
+[Kiểm native ingress](../rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs)
+
+**Source.** 501/501. Profile qua working Long/Short, fill với phí
+thực, uniMMR reduce-only, FX/mark commit trước receipt, warm/cold,
+policy stale và thiếu index. Binance dùng hai bậc đầu của fixture
+public BTCUSDT cho leverage đã chọn. Notional settlement 300.000
+chọn MMR 0,004. 300.100 chọn 0,005 với deduction 300 trước đổi
+USD. OKX ghi từng MR và từ chối projected fill vượt band MR7.
+[Ca HP8](../tests/risk_q12107/test_venue_linear_admission.py)

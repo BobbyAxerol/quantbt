@@ -8,9 +8,10 @@ pub(super) fn source(
 ) -> PyResult<Option<OrderRiskObservationSourceV1>> {
     use quantbt_engine::account::risk::RiskMethodV1;
     let pooled = risk.is_some_and(|r| r.profiles.iter().any(|p| p.method.pool_id().is_some()));
+    let venue = risk.is_some_and(|r| r.profiles.iter().any(|p| p.method.is_venue_linear()));
     let Some(value) = optional_attr(bundle, "risk_observation_plan")?.filter(|v| !v.is_none())
     else {
-        return if pooled {
+        return if pooled || venue {
             Err(error(
                 "cross gross orders require live V2 risk observations",
             ))
@@ -40,8 +41,14 @@ pub(super) fn source(
             .all(|profile| profile.method.is_pooled_scenario());
     if risk.frame.reporting_currency != native.valuation.reporting_currency
         || risk.profiles.is_empty()
+        || (venue
+            && (source != OrderRiskObservationSourceV1::CommittedCarryPricesV2
+                || risk.profiles.len() != 1))
         || risk.profiles.iter().any(|p| {
-            p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross()) && !joint
+            p.method != RiskMethodV1::Gross
+                && !(extended && p.method.is_gross())
+                && !joint
+                && !venue
         })
         || (!joint && !risk.scenarios.is_empty())
         || !risk.commitments.is_empty()
@@ -73,7 +80,7 @@ pub(super) fn source(
     for field in ["liquidity_bundle", "algorithm_bundle", "package_bundle"] {
         let pooled_refusal =
             pooled && field != "liquidity_bundle" && !(pooled_bar && field == "algorithm_bundle");
-        if (!extended || recorded || pooled_refusal)
+        if (!extended || recorded || pooled_refusal || venue)
             && optional_attr(bundle, field)?.is_some_and(|v| !v.is_none())
         {
             if pooled {

@@ -114,10 +114,24 @@ fn snapshot_from_valuation(
             Some(p) => Some(p),
         };
         let nav = base.accounts.get(&physical).copied().flatten();
-        let collateral = usable
-            .map(|p| collateral_value(&base, &request.frame, p, None, &mut issues))
-            .transpose()?
-            .flatten();
+        let venue_profile = usable.filter(|p| p.method.is_venue_linear());
+        let venue = match venue_profile {
+            Some(profile) => {
+                let RiskMethodV1::VenueLinear(policy) = &profile.method else {
+                    unreachable!()
+                };
+                super::venue_linear::assess(account, &base, &request.frame, profile, policy)?
+            }
+            None => None,
+        };
+        let collateral = if venue_profile.is_some() {
+            venue.as_ref().map(|row| row.adjusted_equity_usd)
+        } else {
+            usable
+                .map(|p| collateral_value(&base, &request.frame, p, None, &mut issues))
+                .transpose()?
+                .flatten()
+        };
         let gross = gross_exposure(account, &base, &request.frame, physical)?;
         let mut scenario_results = Vec::with_capacity(scenarios.len());
         for (scenario, valuation) in request.scenarios.iter().zip(&scenarios) {
@@ -200,6 +214,13 @@ fn snapshot_from_valuation(
             })
             .transpose()?
             .flatten();
+        let margin = if venue_profile.is_some() {
+            venue
+                .as_ref()
+                .map(|row| (row.initial_margin_usd, row.maintenance_margin_usd))
+        } else {
+            margin
+        };
         let initial_margin = margin.map(|m| m.0);
         let maintenance_margin = margin.map(|m| m.1);
         let initial_shortfall = initial_margin
@@ -303,6 +324,7 @@ fn snapshot_from_valuation(
             profile_id: profile.map(|p| p.profile_id),
             profile_revision: profile.map(|p| p.revision),
             method: profile.map(|p| p.method.clone()),
+            venue_linear: venue,
             nav,
             eligible_collateral: collateral,
             gross_exposure: gross,
@@ -373,7 +395,7 @@ pub(super) fn merge_flags(target: &mut RiskFlagsV1, source: &RiskFlagsV1) {
     target.settlement_pending |= source.settlement_pending;
 }
 
-fn collateral_value(
+pub(super) fn collateral_value(
     value: &FinancialValuationV1,
     frame: &FinancialValuationFrameV1,
     profile: &RiskProfileV1,

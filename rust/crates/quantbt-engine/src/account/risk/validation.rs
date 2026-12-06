@@ -96,6 +96,9 @@ pub(super) fn validate_risk_request_through(
             return invalid("risk profile identity/timestamps");
         }
         let p = &profile.margin;
+        if let RiskMethodV1::VenueLinear(policy) = &profile.method {
+            super::venue_linear::validate(account, request, profile, policy)?;
+        }
         if let RiskMethodV1::TieredGross(schedule) = &profile.method {
             if p.maintenance_rate != 0.0
                 || p.maintenance_addon != 0.0

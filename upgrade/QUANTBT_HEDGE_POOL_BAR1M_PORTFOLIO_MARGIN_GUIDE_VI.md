@@ -87,3 +87,29 @@ Ghi từng debt với owner, phạm vi, phép thử còn thiếu và giới hạ
 claim. Công thức portfolio margin dùng cho valuation và đối chiếu
 trên component theo state. Quyền admission/liquidation theo venue
 cần producer causal của chính profile đó. [Biên giới hiện hành](../docs/architecture/execution-plan.md)
+
+### HP8 · Admission native theo profile venue tuyến tính
+
+Q121 và OMA mở profile opt-in cho một tài khoản net, một linear
+perpetual và một settlement. Risk numeraire là USD khai báo riêng.
+Cho lệnh đi qua native order owner và tập trạng thái actual, các
+tổ hợp working remainder, và projected fill đã có. Sinh component
+cho từng snapshot từ số dư, UPL, lot, mark và asset index đã commit.
+Fixture và policy public ở HP7 là nguồn đối chứng.
+
+| Profile | Mô hình và exit |
+| --- | --- |
+| Binance USD-M | Tính tier haircut trên net asset USD gồm UPL. Tính IM theo leverage khai báo và MM theo bậc notional cùng deduction. Áp dụng gate uniMMR 1,2 cho lệnh thường và giữ margin/cash guard cho reduce-only. Oracle gồm tier edge, working order, phí, UPL, mark và asset index. |
+| OKX một risk unit linear | Tính MR1, MR4, MR6, MR7 và MR9 từ tham số có provenance và exposure tại cutoff. Giới hạn MR7 ở band được khai báo. Sau mỗi projected fill tính lại MM và IM bằng 1,3 lần MM. Oracle gồm working long/short, MR7 chi phối, cap, phí và margin. |
+
+Mỗi profile khóa policy revision, source hash và giới hạn thời gian.
+Điều kiện thiếu dữ liệu, profile hết hạn hoặc vượt band phải có lỗi
+hoặc trạng thái unavailable rõ ràng. Exit chạy cold restore trước
+fill, late mark/FX, thiếu nguồn và kiểm hai bản cài cùng ELF. Ghi
+component thực và tiền tệ của threshold. Sổ tiền, reservation và
+settlement vẫn thuộc native owner.
+
+Profile mô phỏng này dùng các công thức công khai trong scope
+linear hẹp. Exact parity ở cấp tài khoản venue cần oracle cho cả
+spot-in-use, multi-asset, borrow, options và Open Loss ở admission.
+BAR1M nhiều settlement và nhiều mandate giữ cổng và fixture riêng.

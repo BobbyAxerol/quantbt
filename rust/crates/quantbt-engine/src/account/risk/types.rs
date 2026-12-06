@@ -16,6 +16,7 @@ pub enum RiskMethodV1 {
     CrossGross(u64),
     TieredGross(std::sync::Arc<RiskMaintenanceScheduleV1>),
     CrossScenario(u64),
+    VenueLinear(std::sync::Arc<RiskVenueLinearPolicyV1>),
 }
 
 impl RiskMethodV1 {
@@ -32,6 +33,10 @@ impl RiskMethodV1 {
 
     pub const fn is_pooled_scenario(&self) -> bool {
         matches!(self, Self::CrossScenario(_))
+    }
+
+    pub const fn is_venue_linear(&self) -> bool {
+        matches!(self, Self::VenueLinear(_))
     }
 
     pub const fn is_gross(&self) -> bool {
@@ -66,6 +71,37 @@ pub struct RiskMaintenanceScheduleV1 {
     pub tiers: Vec<RiskMaintenanceTierV1>,
     pub manifest_sha256: String,
     pub resolved_sha256: String,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskVenueLinearPolicyV1 {
+    pub source_sha256: String,
+    pub policy_sha256: String,
+    pub rules: RiskVenueLinearRulesV1,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub enum RiskVenueLinearRulesV1 {
+    Binance(RiskMaintenanceScheduleV1),
+    Okx {
+        spot_shock: f64,
+        extreme_shock: f64,
+        basis_rate: f64,
+        minimum_charge_rate: f64,
+        maximum_raw_charge_usd: f64,
+        depeg_rate: f64,
+    },
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RiskVenueLinearAssessmentV1 {
+    pub mark: f64,
+    pub asset_index: f64,
+    pub notional_usd: f64,
+    pub adjusted_equity_usd: f64,
+    pub initial_margin_usd: f64,
+    pub maintenance_margin_usd: f64,
+    pub components: Vec<(&'static str, f64)>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -302,6 +338,7 @@ pub struct RiskUnitReportV1 {
     pub profile_id: Option<u64>,
     pub profile_revision: Option<u64>,
     pub method: Option<RiskMethodV1>,
+    pub venue_linear: Option<RiskVenueLinearAssessmentV1>,
     pub nav: Option<f64>,
     pub eligible_collateral: Option<f64>,
     pub gross_exposure: Option<f64>,

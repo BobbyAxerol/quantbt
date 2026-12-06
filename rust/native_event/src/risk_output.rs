@@ -81,6 +81,8 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
         u.method.as_ref().map(|m| {
             if matches!(m, RiskMethodV1::TieredGross(_)) {
                 "TieredGross".to_owned()
+            } else if m.is_venue_linear() {
+                "VenueLinear".to_owned()
             } else {
                 format!("{m:?}")
             }
@@ -89,6 +91,28 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
     if let Some(RiskMethodV1::TieredGross(schedule)) = &u.method {
         d.set_item("margin_manifest_sha256", &schedule.manifest_sha256)?;
         d.set_item("margin_resolved_sha256", &schedule.resolved_sha256)?;
+    }
+    if let Some(RiskMethodV1::VenueLinear(policy)) = &u.method {
+        use quantbt_engine::account::risk::RiskVenueLinearRulesV1;
+        d.set_item(
+            "venue_policy",
+            match &policy.rules {
+                RiskVenueLinearRulesV1::Binance(_) => "binance_linear_usdm_v1",
+                RiskVenueLinearRulesV1::Okx { .. } => "okx_linear_risk_unit_v1",
+            },
+        )?;
+        d.set_item("venue_source_sha256", &policy.source_sha256)?;
+        d.set_item("venue_policy_sha256", &policy.policy_sha256)?;
+        if let Some(venue) = &u.venue_linear {
+            let components = PyDict::new(py);
+            for &(name, value) in &venue.components {
+                components.set_item(name, value)?;
+            }
+            components.set_item("mark", venue.mark)?;
+            components.set_item("asset_index", venue.asset_index)?;
+            components.set_item("notional_usd", venue.notional_usd)?;
+            d.set_item("venue_components", components)?;
+        }
     }
     if let Some(id) = u.method.as_ref().and_then(RiskMethodV1::pool_id) {
         d.set_item("margin_pool_id", id)?;

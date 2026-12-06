@@ -109,6 +109,38 @@ class TieredMaintenanceRiskProfileV1(RiskProfile):
     method: str = field(default="tiered_gross", init=False)
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class BinanceLinearVenuePolicyV1:
+    source_sha256: str
+    policy_sha256: str
+    maintenance_schedule: MaintenanceScheduleV1
+    venue: str = field(default="binance", init=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxLinearVenuePolicyV1:
+    source_sha256: str
+    policy_sha256: str
+    spot_shock: float
+    extreme_shock: float
+    basis_rate: float
+    minimum_charge_rate: float
+    maximum_raw_charge_usd: float
+    depeg_rate: float
+    venue: str = field(default="okx", init=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class VenueLinearRiskProfileV1(RiskProfile):
+    """Modeled venue portfolio margin for one net linear risk unit valued in USD.
+
+    Collateral tier thresholds are expressed in the USD risk numeraire.
+    """
+
+    venue_policy: BinanceLinearVenuePolicyV1 | OkxLinearVenuePolicyV1
+    method: str = field(default="venue_linear", init=False)
+
+
 @dataclass(frozen=True, slots=True)
 class RiskScenario:
     scenario_id: int
@@ -190,7 +222,7 @@ class RiskFactorBand:
 class RiskRequest:
     frame: RiskFrame
     profiles: tuple[RiskProfile | CrossMarginRiskProfileV1 | TieredMaintenanceRiskProfileV1
-                    | PortfolioMarginRiskProfileV1, ...]
+                    | PortfolioMarginRiskProfileV1 | VenueLinearRiskProfileV1, ...]
     scenarios: tuple[RiskScenario, ...] = ()
     obligations: tuple[RiskObligation, ...] = ()
     horizons: tuple[int, ...] = ()
@@ -200,6 +232,56 @@ class RiskRequest:
     schema_version: int = field(default=1, init=False)
 
 PORTFOLIO_MARGIN_CAPABILITY = "financial_joint_portfolio_margin_v1"
+VENUE_LINEAR_CAPABILITY = "financial_venue_linear_admission_v1"
+
+
+def uses_venue_linear(request):
+    if request is None:
+        return False
+    if any((type(profile) is VenueLinearRiskProfileV1) != (profile.method == "venue_linear")
+           for profile in request.profiles):
+        raise ValueError("venue linear margin requires an exact VenueLinearRiskProfileV1")
+    return any(type(profile) is VenueLinearRiskProfileV1 for profile in request.profiles)
+
+
+def required_venue_linear_capabilities(financial):
+    from ..contracts._shared import require_digest
+    from .financial_audit import FinancialAuditedReplayRequestV2
+    from .order_risk_observations import OrderRiskObservationPlanV2
+
+    orders = financial.order_bundle
+    initial = None if orders is None else orders.initial_risk
+    terminal = financial.risk_request
+    live, report = uses_venue_linear(initial), uses_venue_linear(terminal)
+    if not live and not report:
+        return ()
+    carry = () if financial.carry_bundle is None else financial.carry_bundle.events
+    if (not live or not report or type(financial) is not FinancialAuditedReplayRequestV2
+            or financial.admission != "model_proposal" or len(financial.accounts) != 1
+            or len(financial.instruments) != 1 or len(financial.currencies) != 2
+            or financial.instruments[0].product != "linear" or financial.instruments[0].price_domain != "positive"
+            or financial.instruments[0].settlement == financial.reporting_currency
+            or any(currency.principal_limit for currency in financial.currencies)
+            or type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
+            or len(orders.instruments) != 1 or orders.instruments[0].kind != "position"
+            or orders.instruments[0].instrument != 0 or orders.recorded_reports
+            or any((orders.liquidity_bundle, orders.algorithm_bundle, orders.package_bundle,
+                    orders.business_response_plan, orders.fee_profiles, orders.definition_events,
+                    financial.operations, financial.opening_reservations, financial.opening_transfer_claims,
+                    financial.product_bundle, financial.observation_plan))
+            or any(row.kind not in ("mark", "fx") for row in carry)):
+        raise ValueError("venue linear margin requires one audited net account with ordinary V2 orders and one settlement")
+    if (len(initial.profiles) != 1 or initial.profiles != terminal.profiles
+            or terminal.frame.as_of != financial.as_of
+            or any(r.frame.risk_currency != financial.reporting_currency or r.scenarios or r.obligations
+                   or r.commitments or r.planner is not None or r.factor_bands for r in (initial, terminal))):
+        raise ValueError("venue linear margin must preserve the same policy through terminal valuation")
+    policy = initial.profiles[0].venue_policy
+    if type(policy) not in (BinanceLinearVenuePolicyV1, OkxLinearVenuePolicyV1):
+        raise ValueError("venue linear margin requires a qualified typed policy")
+    require_digest(policy.source_sha256)
+    require_digest(policy.policy_sha256)
+    return (VENUE_LINEAR_CAPABILITY, "financial_stream_committed_risk_report_v1")
 
 
 def uses_portfolio_margin(request):
