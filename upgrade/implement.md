@@ -85540,3 +85540,70 @@ JUnit, probe gốc và artifact của các lượt. Cleanup thu hồi
 | `original-probes/funding_fixing_cause_probe.json` | `15a42d1d60569a670fb0f20c1e381c12e25eda0a1fe89e8b304d1909c4ddb3c0` |
 | `original-probes/okx_pending_interest_probe.json` | `1ffd6c38ec67eedac356686be7b09d07984d1d5c173f6c81e932424917271b7b` |
 | `cleanup.json` | `076d62feda5432c13f9308d1d75ce2b99d3a26903003486ae74a22efbf605fb7` |
+
+<a id="hp14-doi-soat-sau-d072ebc"></a>
+
+#### HP14 · Đối soát sau sáu bản sửa trên d072ebc
+
+**AUDIT COMPLETE · RECORDED GAPS OPEN.** Mục tiêu là kiểm tra các tổ hợp
+của agenda, carry và đọc kết quả sau nghiệm thu trên cùng nguồn tổng hợp.
+Worktree `71e41f27c38c924076c94242f6d63e14a9c0ed75`, tree
+`fd0185f4aedd261170a32314c0c8a5481d702cfa`. Ứng viên runtime
+`d072ebcf50cd45251622ca4a450e58319dc87997`, tree
+`8bd564445cfe1d3717f1824a0c2b2b3fc31eabc9`. Core trực tiếp và core
+dựng từ sdist có cùng SHA-256
+`ea6929673cd6ff8daba6c5475ff7f9461c9fb8305b9272dcd85987f54a1b85fa`.
+Lượt này cài wheel trực tiếp cùng ELF
+`1afe9fd9df8f9c0ed5a9c8ab35589cff5a2c0ffdb3df8aaa52a693228d6facce`
+trên CPython 3.12. Kế thừa kết quả 1.435 ca trên mỗi vai trò core và
+1.174 ca Rust của nghiệm thu trên. [Guide HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--sửa-agenda-qua-phút-và-dự-phóng-lãi) ·
+[Clock BAR1M](../docs/ohlcv_execution.md#modeled-bar1m-active-maintenance) ·
+[Carry](../docs/upgrades/q121-05/carry_contracts.md) ·
+[APF](../docs/upgrades/q121-13/apf_contracts.md).
+
+Đối chiếu handoff Q121 `95d4679`, OMA `26aaa56` và RI `3000958`.
+Q121 giữ thứ tự native, funding, codec và debt. OMA giữ plan BAR1M,
+risk và options. RI kiểm clock và kết quả đã đọc. Phần giao gồm risk tại
+touch so với seal, clock kinh tế của funding, causal history khi bàn giao,
+và availability của APF. Thay đổi lượt này chỉ ghi vào unified plan.
+[Quy tắc phối hợp](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh).
+
+| Ưu tiên và owner | Phát hiện đã đối chứng | Exit của bản sửa |
+| --- | --- | --- |
+| P1 · Q121/OMA · BAR1M | Touch sell 112 tại 196 s, khi mark 100 và FX 2 còn hạn đến 199.999999999 s. Kiểm risk tại seal 240 s hủy #32 còn 2 lot. Bracket khớp 3 @114, realized 42, phí tổng 6, cash 1.036. Dời lịch point sớm 10 s với cùng giá, OHLC và volume cho #32 khớp 2 @112 rồi bracket 1 @112, realized 36, phí tổng 8, cash 1.028. Cả hai giữ long 7 và short −6. [Depth fill](../rust/crates/quantbt-engine/src/account/carry/orders/depth_fills.rs#L418) | Tách cutoff đánh giá của agenda khỏi clock posting. Chỉ dùng mark/FX đã biết và còn hạn tại touch. Kiểm điểm đến sau touch, dữ liệu thật sự stale, tranh 3 lot với bracket và maintenance cùng cursor. Posting 240 s, receipt 240 s + 20 ns. Chạy cả sequential, sealed batch, warm và cold. |
+| P1 · Q121/OMA, RI đọc lại · Net funding | Fixing có economic t5, khả dụng t7. Bill khai economic t4 và có receipt t9 vẫn ghi −5 tại t4, cash 995, cả chạy thẳng và cold. Hedge từ chối t4. Cả Net và hedge ghi đúng một bill −5 tại t5/t6/t8 trong 12 ca đối chứng. [Funding payment](../rust/crates/quantbt-engine/src/account/carry/income.rs#L363) | Từ chối payment có mốc kinh tế trước fixing trước khi posting hay đánh dấu đã trả. Kiểm appends sai giữ trạng thái, ngang clock với cause hợp lệ, đến muộn, sau restore và trên custody đủ bằng chứng. |
+| P1 · Q121/RI · Funding custody | Fixing t8 khả dụng t25 có cause là report đóng vị thế 310 ở t8. Owner liên tục giữ 0 lot, bill 0, cash 108. Owner kế tiếp giữ sai 1 lot, bill sau correction −2 và cash 106. Tái hiện ở isolated và cross, cả warm và cold. Đối chứng boundary-first không có cause giữ đúng 1 lot qua cả ba đường. [Rebind cause](../rust/crates/quantbt-engine/src/account/carry/imported_funding.rs#L226) | Truyền bằng chứng thứ tự của cause nếu đủ, hoặc trả lỗi rõ trước khi sinh entitlement khi thiếu bằng chứng. Kiểm payment, correction, cash, V6 outcome và archive ở cutoff, cùng checkpoint lịch sử còn đủ dữ kiện. |
+| P1 · Q121/RI · APF gộp kỳ | NAV tiếp tục dương `100 → 10⁻¹⁸ → 100` cho simple return −100% trong khi log và tỷ lệ đầu–cuối là 0%. Khi input chỉ khả dụng ở t30, canonical panel chặn đúng t20 nhưng view gộp kỳ bỏ clock t30. NAV thật về 0 cho −100%, còn `100 → 110 → 121` cho +21%. [API resample](../src/quantbt/diagnostics/apf/clock_views.py#L37) | Tính lợi suất từ dữ kiện canonical ổn định. Giữ hợp đồng NAV bằng 0, khoảng trống, segment, data role và khoá toàn bộ dữ kiện đến muộn. Kiểm clock của bucket, archive readback và đối chứng return thường. |
+| P2 · Q121 · APY đủ một kỳ | Với principal 100 nguyên tử và quantum 0,01, `floor` ghi 16 thay vì 17, `ceiling` ghi 8 thay vì 7 và `exact` báo off-grid dù oracle là 20. Nominal APR, half-even và các ca APY khoảng ngắn trước đó đạt. Công thức APY khai dùng số nhị phân cho số mũ. Một kỳ nguyên rút gọn chính xác thành rate ban đầu. [APY](../rust/crates/quantbt-engine/src/account/carry/math.rs#L48) | Book APY đúng lưới ở một kỳ nguyên bằng rate đã khai. Kiểm floor, ceiling, exact, half-even, exact ngoài lưới, bước 50/200/1.000 ns và đọc bút toán đã lưu. |
+| P2 · OMA · Bracket của IV | Cả linear và inverse trả `OK` IV 30% với `vol_upper=40%`, `max_vol_upper=20%`. Bracket hợp lệ 10%–20% với cùng premium trả `NOT_BRACKETED`. Ca intrinsic mặc định vẫn ra 0. [Solver](../src/quantbt/options/iv.py#L138) | Từ chối cấu hình bracket mâu thuẫn ngay khi nhận. Kiểm nghiệm trong bracket, tới trần, ngoài trần, intrinsic với cận dương và hành vi tương thích theo công bố của API. |
+
+Đạt **31/31** ca hồi quy trọng tâm trên consumer cài offline. Ma trận
+BAR1M ghi 14 dòng đối chứng và tái hiện qua hai chế độ feedback. Tám
+case bracket có cùng kết quả giữa chạy thẳng, warm và cold. Thứ tự
+FIFO qua amend cùng giá, giảm quantity giữ hàng và tăng quantity vào
+lại hàng, đạt trên cả hai feedback. Hai ma trận funding có 16 và 12
+case. Đối chứng APY đạt 11/14, ba sai lệch được ghi riêng. Các lỗi nêu
+trên giữ trạng thái OPEN. Cổng CAU-13, 16.7–16.8, signoff RI,
+authority OMA và hosted CI tiếp tục theo từng scope đã ghi.
+
+Budget đo đã dùng một worker offline, 120 giây mỗi probe, 256 MiB đĩa
+tăng thêm, dự phòng 5 GiB và 100.000 inode. Lane
+`.maturin/next-07/hp14/cross-check/` giữ input, output, JUnit, cả
+lượt probe APY đầu đọc sai field wrapper và lượt chạy lại. Đã thu hồi
+consumer và cache tạm của lane, trả 46.985.216 byte và 947 inode. Đã
+xác minh lại 33 file bằng chứng, artifact và các seal kế thừa.
+
+| Biên nhận local | SHA-256 |
+| --- | --- |
+| `review.json` | `2f36618912611fb73f9913d1022a4e9c0d37e100e510a785f620b2f026420936` |
+| `cleanup.json` | `19e050c34a8c1a461a79388fc2461475e3e692261f302cebf51f3afd971c7991` |
+
+**Gói sửa tiếp trình duyệt một lần.** Ưu tiên agenda BAR1M và hai
+hợp đồng funding. APF và options có thể sửa song song với native.
+Các ca APY cùng vào lượt native. Exit chung ghim SHA/tree, kiểm từng
+đối chứng nêu trên, chạy hồi quy đúng các route chịu ảnh hưởng trên
+wheel trực tiếp và wheel từ sdist với cùng ELF, Rust, kiểm tương thích
+archive/checkpoint rồi cleanup trước khi trình CI. Budget đề xuất một
+worker build offline, 580 giây mỗi build native, 300 giây mỗi lượt
+installed hoặc Rust, 3 GiB đĩa tăng thêm với 5 GiB và 100.000 inode
+dự phòng. Gói này chờ Bobby duyệt trước khi sửa runtime.
