@@ -2708,6 +2708,16 @@ The engine latches the breach, then rechecks the latest mark, FX and
 executable depth at arrival. The pair requires
 `bar1m_physical_hedge_delayed_maintenance_v1`.
 
+For two traders on one modeled BAR1M instrument, set
+`Bar1MCloseInputsV1.cross_margin_pool_id` and give the second account its own
+`hedge_order_sides` binding with `binding_index=1`. The primary account owns
+the native bracket. Both traders share modeled minute volume, while the
+ledger posts each fill and fee to its physical account. This profile needs
+`bar1m_physical_hedge_pool_roster_v1`. Add a quote-free detection and linked
+IOC on the same account and side for delayed pooled maintenance, which
+requires `bar1m_physical_hedge_pool_delayed_maintenance_v1`.
+[BAR1M profile](ohlcv_execution.md#physical-hedge-traders-and-delayed-maintenance-on-one-market)
+
 Use the ordinary profile for one-way reversal. Recorded order reports, legacy
 observation plans, packages and dated product lifecycle have separate hedge
 capabilities and acceptance gates.
@@ -2740,8 +2750,10 @@ orders have separate profile requirements.
 For readback using venue formulas, call
 `portfolio_risk_snapshot(account=..., required_profile="venue_pm",
 venue_evidence=...)` with a dated `OkxPortfolioMarginEvidenceV1` or
-`BinancePortfolioMarginEvidenceV1`. Bind the capture to the exact net-mode
-ledger and working order snapshot using `venue_portfolio_ledger_sha256`.
+`BinancePortfolioMarginEvidenceV1`. Use `venue_portfolio_ledger_sha256` to
+bind the capture to the executed net-mode valuation inputs, ledger and
+working order snapshot at its cutoff. A cold restore of the same state
+retains the binding.
 The result reports adjusted equity, IM, MM, the ratio when MM is positive,
 and the components used. Native trade admission still uses the configured
 execution policy. The supplied venue components need their own provenance

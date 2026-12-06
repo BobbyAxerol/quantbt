@@ -8,6 +8,7 @@ from decimal import Decimal, localcontext
 
 from ..contracts._shared import ContractError, content_digest, require_digest
 from ..contracts.data import _decimal, _integer
+from .financial_execution_binding import is_executed_financial_binding
 from .financial_hedge import CAPABILITY as HEDGE_CAPABILITY
 from .financial_outcome_pages import collect_financial_audit_pages
 
@@ -121,6 +122,11 @@ def venue_portfolio_ledger_sha256(result, *, account):
     header = result.financial_audit_metadata()
     if not header or header["capture_status"] != "COMPLETE" or header["financial_status"] != "COMPLETE":
         raise _invalid("complete, priceable native audit required")
+    executed = result.metadata.get("financial_execution_binding_v2",
+                                   result.metadata.get("financial_execution_binding_v1"))
+    if not is_executed_financial_binding(executed):
+        raise _invalid("native audit must bind the executed valuation inputs")
+    executed.validate_native(result.native)
     if HEDGE_CAPABILITY in result.metadata.get("financial_transport_capabilities", ()):
         raise _invalid("this venue formula receipt requires the fixed net-mode route")
     pages = collect_financial_audit_pages(
@@ -152,7 +158,8 @@ def venue_portfolio_ledger_sha256(result, *, account):
                 row.pop(field)
         sections.append((section, rows))
     return content_digest((
-        "quantbt.venue-portfolio-ledger.v1", account, metadata, sections,
+        "quantbt.venue-portfolio-ledger.v1", account, executed.request.request_identity,
+        executed.request.transport_identity, metadata, sections,
         result.metadata.get("reporting_numeraire"), result.metadata.get("execution_plan"), book,
     ))
 

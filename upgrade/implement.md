@@ -84502,3 +84502,11 @@ chặn IOC của trader thứ hai tại pool đang breach. Cổng native
 riêng cho maintenance IOC có thẩm quyền ở pool hai trader đánh
 giá pool đã ghi sổ và quote thực thi; lệnh đang chờ giữ reserve
 và qua kiểm risk tại lượt khớp của chính nó.
+
+**Bổ sung binding valuation.** Probe đổi mark 100 → 110 cùng
+cutoff, lots và cash. NAV đổi 20.000 → 20.020. Hash ledger
+trước đó giống nhau vì audit journal chỉ chứa vị thế, posting
+và điều khoản lệnh. Binding hiện dùng request identity đã được
+owner xác thực, bao gồm từng đầu vào valuation. Cả hai packet
+OKX/Binance bị từ chối ở trạng thái đã đổi mark. Cold restore
+cùng trạng thái vẫn đọc được. Roster venue đạt 14/14 trên source.

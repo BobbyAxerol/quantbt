@@ -164,6 +164,16 @@ def test_working_cutoff_survives_cold_restore_before_a_later_fill():
             assess(after, packet)
 
 
+def test_valuation_inputs_change_the_binding_at_the_same_ledger_cutoff():
+    held = _simulate(stage("held"))
+    revalued = _simulate(gross((), opening_lots=2, horizon=CUTOFF, mark=110, fees=(FEE,)))
+    assert position_and_cash(held) == position_and_cash(revalued)
+    assert (held.nav, revalued.nav) == (20000, 20020)
+    for packet in (okx_packet(held, 20000, 2, 0), binance_packet(held, 20000, 2)):
+        with pytest.raises(ContractError, match="do not bind the retained"):
+            assess(revalued, packet)
+
+
 def test_okx_position_builder_public_ltc_virtual_risk_unit():
     # Position Builder documentation response, LTC-USDT-SWAP virtual risk
     # unit at the example mark. This comparison is per unit; account totals
