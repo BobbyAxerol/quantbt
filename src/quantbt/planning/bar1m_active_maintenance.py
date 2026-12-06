@@ -97,9 +97,10 @@ def validate_active_maintenance_scope(component, inputs):
     hedge = hedge_setup(component)
     carry = () if component.carry_bundle is None else component.carry_bundle.events
     _check(not hedge or (cross is None and carry == hedge
-                         and all(row.kind == HEDGE_MAINTENANCE for row in inputs.active_maintenance.checks)),
+                         and all(row.kind in (HEDGE_MAINTENANCE, BAR1M_DETECTION_KIND)
+                                 for row in inputs.active_maintenance.checks)),
            "BAR1M_HEDGE_SCOPE", "maintenance",
-           "bind the declared physical side of each immediate mandate on the single traded instrument")
+           "bind the declared physical side of each mandate on the single traded instrument")
     market_count = 1 if cross is None else 2
     collateral_accounts = component.accounts[:1] if pool is None else component.accounts
     _check(len(component.instruments) == len(orders.instruments) == market_count
@@ -149,14 +150,14 @@ def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, d
     _check(not joint or bar.bar_open_at > start, "BAR1M_CROSS_MARKET_SCOPE", "maintenance",
            "joint maintenance requires both position entries to precede the assessment minute")
     account, symbol, *_ = mandate.payload
-    task, = orders.algorithm_bundle.tasks
     _check(account == component.accounts[0] and symbol == instrument.symbol
            and 0 < mandate.event_id <= MAX_BAR1M_EXTERNAL_ID and 0 < mandate.source_id <= MAX_BAR1M_EXTERNAL_ID
            and all(mandate.event_id != row.event_id and mandate.source_id != row.source_id
                    for row in orders.liquidity_bundle.events)
-           and mandate.payload[2] not in range(task.template.order_id, task.template.order_id + task.maximum_actions + 1)
-           and mandate.payload[3] != task.template.task_id
-           and mandate.payload[4] not in range(task.command_id_base, task.command_id_base + task.maximum_actions + 1),
+           and all(mandate.payload[2] not in range(task.template.order_id, task.template.order_id + task.maximum_actions + 1)
+                   and mandate.payload[3] != task.template.task_id
+                   and mandate.payload[4] not in range(task.command_id_base, task.command_id_base + task.maximum_actions + 1)
+                   for task in orders.algorithm_bundle.tasks),
            "BAR1M_RISK_IDENTITY", "maintenance", "maintenance event and order identities must be owned and disjoint")
     for quote in quote_events:
         _check(quote.symbol == symbol
@@ -232,7 +233,8 @@ def bind_active_maintenance(component, inputs):
     orders = component.order_bundle
     profile = orders.liquidity_bundle.profile
     validate_modeled_bar_path_protection(orders, component.accounts[:1],
-                                        execution_end_at=profile.execution_end_at, active_maintenance=True)
+                                        execution_end_at=profile.execution_end_at, active_maintenance=True,
+                                        physical_hedge=bool(hedge_setup(component)))
     checks = active.checks
     funding_events, funding_by_minute = _bind_funding(component, active.funding_pairs)
     quotes = {quote.event.event_id: quote.event for quote in active.executable_quotes}
@@ -243,8 +245,20 @@ def bind_active_maintenance(component, inputs):
            and len({row.event_id for row in carry_sources}) == len(carry_sources)
            and not quotes.keys() & {row.event_id for row in carry_sources},
            "BAR1M_RISK_IDENTITY", "maintenance", "mandates and executable quotes require distinct event identities")
+    setups = hedge_setup(component)
     delayed = bind_bar1m_delayed_checks(checks, quotes.values(), execution_open_at=profile.execution_open_at,
-                                       execution_end_at=profile.execution_end_at, as_of=component.as_of)
+                                       execution_end_at=profile.execution_end_at, as_of=component.as_of,
+                                       allow_later_minute=bool(setups))
+    if setups:
+        scope, = setups
+        sides = dict(zip(scope.payload[2::2], scope.payload[3::2], strict=True))
+        _check(all(row.payload[2] in sides
+                   and (row.kind == BAR1M_DETECTION_KIND or sides[row.payload[2]] == row.payload[7])
+                   for row in checks)
+               and all(sides[detection.payload[2]] == arrival.payload[7]
+                       for arrival in checks if arrival.event_id in delayed
+                       for detection in (delayed[arrival.event_id],)),
+               "BAR1M_HEDGE_SCOPE", "maintenance", "detection and IOC must target the same bound side")
     cross = getattr(inputs, "cross_market", None)
     _check(not delayed or len(component.accounts) == 1 or (
                cross is not None and checks[0].kind == BAR1M_DETECTION_KIND),

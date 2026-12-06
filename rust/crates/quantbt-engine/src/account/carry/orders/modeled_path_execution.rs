@@ -1,6 +1,6 @@
 //! Native matching for a completed modeled minute using the existing spot ledger.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use super::{
     bar_path::{BarPath, BarPathBoundary, BarPathCondition, BarPathCrossing},
@@ -274,7 +274,8 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                     ))
                 && modeled_maintenance_margin(request, risk) => {}
             CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding))
-                if hedge == Some(binding) && binding.account == request.plan.accounts[0]
+                if hedge == Some(binding)
+                    && binding.account == request.plan.accounts[0]
                     && binding.symbol == primary => {}
             CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide { .. })
                 if hedge.is_some() && in_execution(event.available_at) => {}
@@ -302,14 +303,34 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                 if spec.fidelity == fidelity => {}
             CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs))
                 if suffix.is_some_and(|(_, end)| {
-                    matches!(specs.as_slice(), [spec] if
-                        super::modeled_path_protection::valid_modeled_protection(
-                            spec, primary, request.plan.accounts[0], end)
-                            && hedge.is_none_or(|binding| {
-                                (0..spec.maximum_actions).all(|offset| spec.template.order_id
-                                    .checked_add(offset as u64)
-                                    .and_then(|id| binding.position_sides.get(&id)) == Some(&PositionSideV1::Long))
-                            }))
+                    let directions: BTreeSet<_> =
+                        specs.iter().map(|spec| spec.template.side).collect();
+                    !specs.is_empty()
+                        && specs.len() == directions.len()
+                        && directions.contains(&1)
+                        && (specs.len() == 1 || hedge.is_some() && specs.len() == 2)
+                        && specs.iter().all(|spec| {
+                            super::modeled_path_protection::valid_modeled_protection(
+                                spec,
+                                primary,
+                                request.plan.accounts[0],
+                                end,
+                                hedge.is_some(),
+                            ) && hedge.is_none_or(|binding| {
+                                let side = if spec.template.side == 1 {
+                                    PositionSideV1::Long
+                                } else {
+                                    PositionSideV1::Short
+                                };
+                                (0..spec.maximum_actions).all(|offset| {
+                                    spec.template
+                                        .order_id
+                                        .checked_add(offset as u64)
+                                        .and_then(|id| binding.position_sides.get(&id))
+                                        == Some(&side)
+                                })
+                            })
+                        })
                 }) => {}
             CarryActionV1::Order(OrderActionV1::Decision { .. }) => {}
             CarryActionV1::Order(OrderActionV1::Submit(command)) if joint.is_some() => {

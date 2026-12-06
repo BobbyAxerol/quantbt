@@ -291,7 +291,15 @@ impl CarrySessionV1 {
             ));
         }
         let orders = self.order_execution.as_ref().ok_or(RISK)?;
-        let (&policy_id, owner) = orders.algorithms.iter().next().ok_or(RISK)?;
+        let side = self.hedge_order_side(authority.order_id)?;
+        let mut policy_id = None;
+        for (&id, owner) in &orders.algorithms {
+            if self.hedge_order_side(owner.spec().template.order_id)? == side
+                && policy_id.replace(id).is_some()
+            {
+                return Err(RISK);
+            }
+        }
         if orders.commands.contains_key(&authority.command_id)
             || orders.aliases.resolve(authority.order_id as i64).is_some()
             || orders
@@ -301,8 +309,6 @@ impl CarrySessionV1 {
         {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
-        let side = self.hedge_order_side(authority.order_id)?;
-        let owner_side = self.hedge_order_side(owner.spec().template.order_id)?;
         let mut cancellations = Vec::new();
         for (_, order) in orders.orders.iter() {
             if order.place.account == authority.account
@@ -313,7 +319,11 @@ impl CarrySessionV1 {
                 if self.hedge_order_side(order.place.order_id)? != side {
                     continue;
                 }
-                if side == PositionSideV1::Net && !owner.owns_order(order.place.order_id) {
+                if side == PositionSideV1::Net
+                    && !policy_id
+                        .and_then(|id| orders.algorithms.get(&id))
+                        .is_some_and(|owner| owner.owns_order(order.place.order_id))
+                {
                     return Err(EXPOSURE);
                 }
                 if !order.lifecycle.lifecycle().is_working()
@@ -332,7 +342,7 @@ impl CarrySessionV1 {
             self.terminate_order(event, order_id, "MODELED_BAR_MAINTENANCE_CANCEL")?;
         }
         self.reconcile_modeled_protection_reports(event)?;
-        if side == owner_side {
+        if let Some(policy_id) = policy_id {
             self.order_execution
                 .as_mut()
                 .and_then(|orders| orders.algorithms.get_mut(&policy_id))

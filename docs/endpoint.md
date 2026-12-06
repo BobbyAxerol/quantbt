@@ -2696,6 +2696,18 @@ at the sealed close and feedback remains private through its receipt frontier.
 This profile requires `bar1m_physical_hedge_v1` and retains `QBTFC003`
 checkpoints. BAR1M remains opt-in.
 
+For two brackets, bind a native Long task and a native Short task, including
+their disjoint parent, child and command namespaces. The two tasks share the
+same modeled path and depth budget. Each protection fill retains its own
+parent activation receipt. This requires `bar1m_physical_hedge_dual_bracket_v1`.
+
+For an isolated hedge delayed across closes, declare a quote-free
+`bar1m_maintenance_detection` followed by a `maintenance_by_side` IOC in a
+later covered minute. Bind both order IDs to the same physical side.
+The engine latches the breach, then rechecks the latest mark, FX and
+executable depth at arrival. The pair requires
+`bar1m_physical_hedge_delayed_maintenance_v1`.
+
 Use the ordinary profile for one-way reversal. Recorded order reports, legacy
 observation plans, packages and dated product lifecycle have separate hedge
 capabilities and acceptance gates.

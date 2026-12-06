@@ -83,6 +83,8 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     financial_hedge.CROSS_POOL_CAPABILITY,
     financial_hedge.POOL_ROSTER_CAPABILITY,
     financial_hedge.BAR1M_CAPABILITY,
+    financial_hedge.BAR1M_DELAY_CAPABILITY,
+    financial_hedge.BAR1M_DUAL_BRACKET_CAPABILITY,
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_carry_trace_rows_v1",
@@ -348,9 +350,11 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
                 raise ContractError("UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", prefix + "algorithm_bundle",
                                     "native protection requires the explicit modeled path suffix")
             accounts = financial.accounts[:1] if risk.uses_bar1m_cross_margin(orders) else financial.accounts
-            validate_modeled_bar_path_protection(orders, accounts,
-                                                execution_end_at=orders.liquidity_bundle.profile.execution_end_at,
-                                                active_maintenance=active_maintenance)
+            validate_modeled_bar_path_protection(
+                orders, accounts, physical_hedge=financial_hedge.bar1m_hedge_profile(financial),
+                execution_end_at=orders.liquidity_bundle.profile.execution_end_at,
+                active_maintenance=active_maintenance,
+            )
             required.add(liquidity_execution.MODELED_BAR_PATH_PROTECTION_CAPABILITY)
             if lifecycle:
                 required.add(liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY)

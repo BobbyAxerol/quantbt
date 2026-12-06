@@ -12,6 +12,8 @@ CROSS_POOL_CAPABILITY = "financial_cross_pool_hedge_v1"
 POOL_ROSTER_CAPABILITY = "financial_cross_pool_hedge_roster_v1"
 MAX_HEDGE_SCOPES = 64
 BAR1M_CAPABILITY = "bar1m_physical_hedge_v1"
+BAR1M_DUAL_BRACKET_CAPABILITY = "bar1m_physical_hedge_dual_bracket_v1"
+BAR1M_DELAY_CAPABILITY = "bar1m_physical_hedge_delayed_maintenance_v1"
 SETUP_EVENT_ID = (1 << 56) + (5 << 48)
 SETUP = "configure_hedge_order_sides_v1"
 FILL = "position_fill_by_side_v1"
@@ -159,6 +161,10 @@ def required_capabilities(financial) -> tuple[str, ...]:
     allowed = {SETUP, ENTITLEMENT, MAINTENANCE, "funding_payment", "mark"}
     if bar1m or roster:
         allowed.add("fx")
+    if bar1m:
+        from .order_maintenance import BAR1M_DETECTION_KIND
+
+        allowed.add(BAR1M_DETECTION_KIND)
     if any(row.kind not in allowed for row in events):
         raise invalid("carry action is outside the hedge profile")
     if any(row.kind == ENTITLEMENT and row.payload[:2] not in instruments for row in events):
@@ -199,11 +205,18 @@ def required_capabilities(financial) -> tuple[str, ...]:
             raise invalid("BAR1M hedge requires the primary trader and at most one collateral-only member")
         bindings = dict(zip(marker.payload[2::2], marker.payload[3::2], strict=True))
         tasks = orders.algorithm_bundle.tasks
-        if (len(tasks) != 1 or any(bindings.get(order) != 1
-                for order in range(tasks[0].template.order_id,
-                                   tasks[0].template.order_id + tasks[0].maximum_actions))):
-            raise invalid("BAR1M bracket parent and child order IDs must bind the Long leg")
+        if (tuple(sorted(task.template.side for task in tasks)) not in ((1,), (-1, 1))
+                or any(bindings.get(order) != (1 if task.template.side == 1 else 2)
+                       for task in tasks for order in range(task.template.order_id,
+                                                          task.template.order_id + task.maximum_actions))):
+            raise invalid("BAR1M bracket parent and child order IDs must bind their physical leg")
+        if len(tasks) == 2:
+            capabilities.append(BAR1M_DUAL_BRACKET_CAPABILITY)
         capabilities.append(BAR1M_CAPABILITY)
+        if any(row.kind == BAR1M_DETECTION_KIND for row in events):
+            if len(financial.accounts) != 1:
+                raise invalid("cross-minute hedge maintenance requires the isolated modeled profile")
+            capabilities.append(BAR1M_DELAY_CAPABILITY)
     # The BAR1M planner converts the preflight gross profiles to CrossGross.
     if len(financial.accounts) > 1 and (not bar1m or orders.liquidity_bundle is not None):
         owner_pool = _cross_pool(initial_risk if orders is not None else financial.risk_request,

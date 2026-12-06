@@ -131,11 +131,8 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs))
                 if modeled_bounds.is_some() =>
             {
-                let [spec] = specs.as_slice() else {
-                    return invalid("modeled BAR maintenance requires one bracket");
-                };
-                if bracket.replace(spec).is_some() {
-                    return invalid("modeled BAR maintenance requires one bracket");
+                if specs.is_empty() || specs.len() > 2 || bracket.replace(specs).is_some() {
+                    return invalid("modeled BAR maintenance requires declared bracket owners");
                 }
             }
             CarryActionV1::Order(OrderActionV1::Decision { .. }) if modeled_bounds.is_some() => {}
@@ -225,7 +222,35 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 );
             }
         } else if !hedge_scopes.is_empty() {
-            return invalid("hedge maintenance requires an explicit physical side");
+            let bound = hedge_scopes
+                .get(&(check.account, check.symbol))
+                .and_then(|(_, scope)| scope.position_sides.get(&check.order_id));
+            if !cross_minute
+                || shared_pool
+                || !matches!(
+                    event.action,
+                    CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. })
+                )
+                || !matches!(bound, Some(PositionSideV1::Long | PositionSideV1::Short))
+            {
+                return invalid("hedge maintenance requires an explicit physical side");
+            }
+        }
+        if let Some(detection) = delayed.get(&event.event_id)
+            && let CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide {
+                position_side, ..
+            }) = event.action
+            && let CarryActionV1::Order(action) = &detection.action
+            && hedge_scopes
+                .get(&(check.account, check.symbol))
+                .and_then(|(_, scope)| {
+                    scope
+                        .position_sides
+                        .get(&action.maintenance_authority()?.order_id)
+                })
+                != Some(&position_side)
+        {
+            return invalid("hedge maintenance detection and arrival side mismatch");
         }
         let group = match owner.method {
             RiskMethodV1::Gross | RiskMethodV1::TieredGross(_) => {
@@ -272,17 +297,18 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                     "modeled BAR maintenance requires the declared immediate gross policy",
                 );
             }
-            let spec = bracket.ok_or(FinancialErrorV1::InvalidInput(
+            let brackets = bracket.ok_or(FinancialErrorV1::InvalidInput(
                 "modeled BAR maintenance requires one bracket",
             ))?;
-            let overlaps = |base: u64, id: u64| {
-                id.checked_sub(base)
-                    .is_some_and(|step| step <= spec.maximum_actions as u64)
-            };
-            if overlaps(spec.template.order_id, check.order_id)
-                || overlaps(spec.command_id_base, check.command_id)
-                || spec.template.task_id == check.task_id
-            {
+            if brackets.iter().any(|spec| {
+                let overlaps = |base: u64, id: u64| {
+                    id.checked_sub(base)
+                        .is_some_and(|step| step <= spec.maximum_actions as u64)
+                };
+                overlaps(spec.template.order_id, check.order_id)
+                    || overlaps(spec.command_id_base, check.command_id)
+                    || spec.template.task_id == check.task_id
+            }) {
                 return invalid("modeled BAR maintenance overlaps bracket identity");
             }
             if let Some(quote) = validate_modeled_authority(
@@ -349,6 +375,12 @@ fn validate_delayed_checks<'a>(
     let mut detections = BTreeSet::new();
     let minute = |at: i64| (i128::from(at) - i128::from(open)).div_euclid(i128::from(MINUTE));
     let mut explicit_arrival = None;
+    let hedge = bundle.events.iter().any(|row| {
+        matches!(
+            row.action,
+            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
+        )
+    });
     let quote_cause = |detection: &CarryEventV1| {
         bundle.events.iter().any(|row| {
             detection.causes.contains(&row.event_id)
@@ -371,7 +403,11 @@ fn validate_delayed_checks<'a>(
                 || !(1..(1 << 56)).contains(&arrival_event_id)
                 || arrival_event_id == arrival.event_id
                 || arrival_at >= end
-                || minute(arrival_at) != minute(arrival.available_at) + 1
+                || if hedge {
+                    minute(arrival_at) <= minute(arrival.available_at)
+                } else {
+                    minute(arrival_at) != minute(arrival.available_at) + 1
+                }
                 || (i128::from(arrival_at) - i128::from(open)) % i128::from(MINUTE) == 0
                 || quote_cause(arrival))
         {
@@ -395,7 +431,13 @@ fn validate_delayed_checks<'a>(
             || !matches!(
                 arrival.action,
                 CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_))
-            )
+            ) && !(matches!(
+                arrival.action,
+                CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide { .. })
+            ) && matches!(
+                detection.action,
+                CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. })
+            ))
             || !detections.insert(detection.event_id)
             || detection.available_at >= arrival.available_at
             || !correct_link

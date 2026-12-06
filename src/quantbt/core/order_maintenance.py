@@ -2,7 +2,7 @@
 from dataclasses import replace
 
 from .carry import FUNDING_PAIR_KINDS, CarryBundle, CarryEvent
-from .financial_hedge import MAINTENANCE as HEDGE_KIND
+from .financial_hedge import MAINTENANCE as HEDGE_KIND, hedge_setup
 from .order_business import OrderMaintenanceBusinessResponse
 from .order_execution import OrderExecutionBundle, _integer, _I64_MAX, _I64_MIN, _U32_MAX
 from .order_risk_observations import OrderRiskObservationPlanV2
@@ -108,7 +108,8 @@ def _validate_modeled_point_authority(carry, orders, mandate, instrument, settle
             raise ValueError("BAR1M_RISK_PRICE_COVERAGE: source and native risk age must cover the required frontier")
 
 
-def bind_bar1m_delayed_checks(checks, quotes, *, execution_open_at, execution_end_at, as_of):
+def bind_bar1m_delayed_checks(checks, quotes, *, execution_open_at, execution_end_at, as_of,
+                             allow_later_minute=False):
     """Bind same-minute links and a declared detection across the next sealed close."""
     by_id = {row.event_id: row for row in checks}
     quote_by_id = {row.event_id: row for row in quotes}
@@ -122,9 +123,10 @@ def bind_bar1m_delayed_checks(checks, quotes, *, execution_open_at, execution_en
         (expected_id, expected_at) = detection.payload[7:]
         minute = (detection.available_at - execution_open_at) // _MINUTE_NS
         arrival_minute, offset = divmod(expected_at - execution_open_at, _MINUTE_NS)
-        if (arrival_minute != minute + 1 or offset == 0 or expected_at >= execution_end_at
+        valid_minute = arrival_minute > minute if allow_later_minute else arrival_minute == minute + 1
+        if (not valid_minute or offset == 0 or expected_at >= execution_end_at
                 or any(cause in quote_by_id for cause in detection.causes)):
-            raise ValueError("BAR1M_RISK_DELAY: require quote-free detection and arrival inside the next minute")
+            raise ValueError("BAR1M_RISK_DELAY: require quote-free detection and arrival inside an admitted later minute")
     for arrival in checks:
         linked = tuple(by_id[cause] for cause in arrival.causes if cause in by_id)
         if not linked:
@@ -136,7 +138,9 @@ def bind_bar1m_delayed_checks(checks, quotes, *, execution_open_at, execution_en
                        == (arrival.available_at - execution_open_at) // _MINUTE_NS)
         correct_link = (detection.payload[7:] == (arrival.event_id, arrival.available_at)
                         if detection.kind == BAR1M_DETECTION_KIND else same_minute)
-        if (arrival.kind != KIND or detection.event_id in detections or detection.payload[:2] != arrival.payload[:2]
+        valid_arrival = arrival.kind == KIND or (
+            arrival.kind == HEDGE_KIND and detection.kind == BAR1M_DETECTION_KIND)
+        if (not valid_arrival or detection.event_id in detections or detection.payload[:2] != arrival.payload[:2]
                 or detection.available_at >= arrival.available_at or not correct_link
                 or any(cause in quote_by_id for cause in detection.causes)):
             raise ValueError("BAR1M_RISK_DELAY: require the earlier quote-free detection for this arrival position and clock")
@@ -246,7 +250,7 @@ def required_capabilities(request):
             tuple(seen_events.values()), orders.opportunities,
             execution_open_at=orders.liquidity_bundle.profile.execution_open_at,
             execution_end_at=orders.liquidity_bundle.profile.execution_end_at,
-            as_of=request.as_of,
+            as_of=request.as_of, allow_later_minute=bool(hedge_setup(request)),
         )
         if delayed or cross_minute:
             capabilities = (CAPABILITY, BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY)

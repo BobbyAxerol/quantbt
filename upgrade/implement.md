@@ -84342,3 +84342,27 @@ native, 300 giây mỗi roster. 3 GiB tăng thêm, sàn 5 GiB và 100.000
 inode. Ghim manifest và giữ artifact, log, nguồn, target và cache
 offline. Thu hồi đúng scratch đã kiểm host rồi khóa biên nhận.
 [Cleanup](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+<a id="next-07-hp4-exit"></a>
+**HP4 · LOCAL PASS.** `2237cdfa4a1d0bc22e29f3d2ec066d4a60b5ee60`,
+tree `471d6efa6695811a6581e1718dd211ae7176a115`. **80/80** trên source,
+direct và sdist-rebuilt. Cổng bao gồm hai trader cùng symbol hoặc
+hai settlement, cash/fee theo currency, cùng mốc funding trên hai
+wallet, IOC theo account và side, và warm/cold. ELF
+`769fdad37cefbbe97cad3a6f18254b283c4c63b12201df8fbe197d052a03750b`.
+Thu hồi 96.993.280 byte, kiểm lại 35 file giữ.
+`cleanup.json` SHA-256
+`1c883c1e4a155e739d2ca67ee1e2fe8857dff16f76c6a76344bcf24fc78f8b40`.
+Evidence trong `.maturin/next-07/hedge-pool-roster`.
+[Ca public](../tests/q12116/test_hedge_pool_roster.py)
+
+<a id="next-07-hp5-scope"></a>
+**HP5 · phạm vi triển khai.** Hai bracket dùng chung agenda, depth
+và ledger. Các ca kiểm gồm cả hai paths, hai loại feedback, lineage
+parent-child qua mỗi side và restore trước receipt. Firm quote chỉ
+được dùng ở phút arrival. Detection trước đó latch breach, IOC
+đánh giá lại theo mark/FX và vị thế khi đến. Kiểm một phút trung gian,
+phục hồi headroom và mismatch side. Cổng kết hợp nhiều trader trên
+BAR1M, execution nhiều leg khi thanh lý và nhiều latch đồng thời
+tiếp tục cần dữ liệu và oracle theo từng profile. OMA giữ agenda,
+Q121 giữ risk/postings. [Ca public](../tests/q12116/test_hedge_bar1m_extension.py)
