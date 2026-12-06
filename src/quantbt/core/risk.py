@@ -252,6 +252,13 @@ class OkxAccountAutoBorrowProfileV1(OkxAccountRiskProfileV1):
     derivative_auto_borrow: bool = field(default=True, init=False)
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxAccountWorkingCreditProfileV1(OkxAccountAutoBorrowProfileV1):
+    """Settlement credit for fixed-lot working and depth-book orders."""
+
+    derivative_working_credit: bool = field(default=True, init=False)
+
+
 @dataclass(frozen=True, slots=True)
 class RiskObligation:
     obligation_id: int
@@ -326,7 +333,7 @@ class RiskFactorBand:
 class RiskRequest:
     frame: RiskFrame
     profiles: tuple[RiskProfile | CrossMarginRiskProfileV1 | TieredMaintenanceRiskProfileV1
-                    | PortfolioMarginRiskProfileV1 | VenueLinearRiskProfileV1 | BinanceAccountRiskProfileV1 | OkxOptionsRiskProfileV1 | OkxAccountRiskProfileV1 | OkxAccountAutoBorrowProfileV1, ...]
+                    | PortfolioMarginRiskProfileV1 | VenueLinearRiskProfileV1 | BinanceAccountRiskProfileV1 | OkxOptionsRiskProfileV1 | OkxAccountRiskProfileV1 | OkxAccountAutoBorrowProfileV1 | OkxAccountWorkingCreditProfileV1, ...]
     scenarios: tuple[RiskScenario, ...] = ()
     obligations: tuple[RiskObligation, ...] = ()
     horizons: tuple[int, ...] = ()
@@ -350,6 +357,7 @@ OKX_PENDING_SPOT_CAPABILITY = "financial_okx_pending_spot_offset_v1"
 OKX_POTENTIAL_BORROW_CAPABILITY = "financial_okx_potential_borrow_v1"
 OKX_DERIVATIVE_MR8_CAPABILITY = "financial_okx_derivative_mr8_v1"
 OKX_DERIVATIVE_BORROW_CAPABILITY = "financial_okx_derivative_auto_borrow_v1"
+OKX_WORKING_CREDIT_CAPABILITY = "financial_okx_working_credit_v1"
 
 
 def uses_okx_options_margin(request):
@@ -364,7 +372,7 @@ def uses_okx_options_margin(request):
 def uses_okx_account_margin(request):
     if request is None:
         return False
-    profiles = (OkxAccountRiskProfileV1, OkxAccountAutoBorrowProfileV1)
+    profiles = (OkxAccountRiskProfileV1, OkxAccountAutoBorrowProfileV1, OkxAccountWorkingCreditProfileV1)
     if any((type(profile) in profiles) != (profile.method == "okx_account_margin")
            for profile in request.profiles):
         raise ValueError("OKX account margin requires an exact native account risk profile")
@@ -394,13 +402,20 @@ def required_okx_options_capabilities(financial):
     if dynamic:
         actions += ("borrow_terms", "borrow", "repay", "accrue", "okx_forced_repay_v1", "okx_forced_repay_upl_v1")
     carry = () if financial.carry_bundle is None else financial.carry_bundle.events
+    working_credit = dynamic and any(type(profile) is OkxAccountWorkingCreditProfileV1
+                                     for profile in initial.profiles)
+    book = orders.liquidity_bundle if orders is not None else None
+    unsupported_book = book is not None and (
+        not working_credit or book.profile.fidelity not in ("synthetic", "observed_l1", "observed_l2")
+    )
     if (not live or not report or type(financial) is not FinancialAuditedReplayRequestV2
             or financial.admission != "model_proposal" or len(financial.accounts) != 1
             or type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
             or not orders.instruments or orders.recorded_reports or orders.fee_profiles
             or (not dynamic and any(binding.kind != "position" for binding in orders.instruments))
             or (not dynamic and any(currency.principal_limit for currency in financial.currencies))
-            or any((orders.liquidity_bundle, orders.algorithm_bundle, orders.package_bundle,
+            or unsupported_book
+            or any((orders.algorithm_bundle, orders.package_bundle,
                     orders.business_response_plan, orders.definition_events, financial.operations,
                     financial.product_bundle, financial.observation_plan))
             or any(row.kind not in actions for row in carry)
@@ -436,9 +451,11 @@ def required_okx_options_capabilities(financial):
             if not profile.derivative_mr8:
                 raise ValueError("OKX forced repayment requires derivative MR8 authority")
             derivative_caps += (OKX_FORCED_REPAY_CAPABILITY,)
-        auto_borrow = type(profile) is OkxAccountAutoBorrowProfileV1
+        auto_borrow = isinstance(profile, OkxAccountAutoBorrowProfileV1)
         if auto_borrow:
             derivative_caps += (OKX_DERIVATIVE_BORROW_CAPABILITY,)
+        if working_credit:
+            derivative_caps += (OKX_WORKING_CREDIT_CAPABILITY,)
         if any(row.kind == "okx_forced_repay_upl_v1" for row in carry):
             if not profile.derivative_mr8 or auto_borrow:
                 raise ValueError("OKX UPL repayment requires derivative MR8 with auto-borrow off")

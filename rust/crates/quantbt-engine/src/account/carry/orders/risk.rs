@@ -171,6 +171,24 @@ impl CarrySessionV1 {
         } else {
             self.pending_order_risk(&mut request, excluded_order_id, &operations, in_scope)?
         };
+        if let Some((key, remaining)) = working_quota
+            && self.okx_derivative_credit_order(candidate)? == Some(key)
+        {
+            let total = request
+                .commitments
+                .iter()
+                .flat_map(|packet| &packet.operations)
+                .chain(&operations)
+                .try_fold(remaining, |total, operation| match operation.kind {
+                    FinancialOperationKindV1::Borrow { account, amount }
+                        if (account, amount.currency) == key =>
+                    {
+                        add(total, amount.count)
+                    }
+                    _ => Ok(total),
+                })?;
+            self.check_derivative_credit_capacity(key, total, at)?;
+        }
         let candidate_bit = 1_usize << request.commitments.len();
         if candidate.place.reduce_only
             && let OrderInstrumentKindV1::Position { instrument } =
@@ -390,46 +408,63 @@ impl CarrySessionV1 {
             });
             self.validate_financial_dependency(&operation)?;
             let mut packet = Vec::new();
-            if let Some(base) = self.order_quota_base(pending)?
+            let borrow = if let Some(base) = self.order_quota_base(pending)?
                 && self.uses_okx_order_quota((pending.place.account, base))
             {
                 let owned = self.order_quota_owned(pending, base)?;
                 let draw = lots.saturating_sub(owned);
-                if draw > 0 {
-                    let mut identity = || -> FinancialResult<u64> {
-                        loop {
-                            next_id = next_id.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
-                            if next_id >= (1_u64 << 62) {
-                                return Err(FinancialErrorV1::Capacity);
-                            }
-                            if !self.account.applied.contains_key(&next_id)
-                                && self
-                                    .account
-                                    .source_applied
-                                    .range((next_id, 0)..=(next_id, u32::MAX))
-                                    .next()
-                                    .is_none()
-                                && used_ids.insert(next_id)
-                            {
-                                return Ok(next_id);
-                            }
+                (draw > 0).then_some((base, draw))
+            } else if pending.place.tif == OrderTimeInForceV1::Gtc
+                && let Some(key) = self.okx_derivative_credit_order(pending)?
+            {
+                // Each pending completion owns only its reservation. Count the
+                // uncovered upper bound in the account-wide credit envelope.
+                let required = self.order_required_resources_at(pending, at)?;
+                let draw = Self::derivative_credit_hold(
+                    &required,
+                    key,
+                    self.order_quota_owned(pending, key.1)?,
+                );
+                Some((key.1, draw))
+            } else {
+                None
+            };
+            if let Some((base, draw)) = borrow {
+                let mut identity = || -> FinancialResult<u64> {
+                    loop {
+                        next_id = next_id.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+                        if next_id >= (1_u64 << 62) {
+                            return Err(FinancialErrorV1::Capacity);
                         }
-                    };
-                    let mut stage = |kind| -> FinancialResult<()> {
-                        let id = identity()?;
-                        packet.push(FinancialOperationV1 {
-                            operation_id: id,
-                            source_event_id: id,
-                            kind,
-                            reservation: None,
-                            fees: Vec::new(),
-                            ..operation.clone()
-                        });
-                        Ok(())
-                    };
-                    if let Some(id) = pending.reservation_id {
-                        stage(FinancialOperationKindV1::Release { id })?;
+                        if !self.account.applied.contains_key(&next_id)
+                            && self
+                                .account
+                                .source_applied
+                                .range((next_id, 0)..=(next_id, u32::MAX))
+                                .next()
+                                .is_none()
+                            && used_ids.insert(next_id)
+                        {
+                            return Ok(next_id);
+                        }
                     }
+                };
+                let mut stage = |kind| -> FinancialResult<()> {
+                    let id = identity()?;
+                    packet.push(FinancialOperationV1 {
+                        operation_id: id,
+                        source_event_id: id,
+                        kind,
+                        reservation: None,
+                        fees: Vec::new(),
+                        ..operation.clone()
+                    });
+                    Ok(())
+                };
+                if let Some(id) = pending.reservation_id {
+                    stage(FinancialOperationKindV1::Release { id })?;
+                }
+                if draw > 0 {
                     stage(FinancialOperationKindV1::Borrow {
                         account: pending.place.account,
                         amount: ResourceAmountV1 {
@@ -437,12 +472,12 @@ impl CarrySessionV1 {
                             count: draw,
                         },
                     })?;
-                    operation.reservation = None;
-                    // The projected fill must follow its released reserve and loan.
-                    let id = identity()?;
-                    operation.operation_id = id;
-                    operation.source_event_id = id;
                 }
+                operation.reservation = None;
+                // The projected fill must follow its released reserve and loan.
+                let id = identity()?;
+                operation.operation_id = id;
+                operation.source_event_id = id;
             }
             packet.push(operation);
             request.commitments.push(RiskCommitmentV1 {

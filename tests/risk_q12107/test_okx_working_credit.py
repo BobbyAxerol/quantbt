@@ -1,0 +1,198 @@
+"""Installed oracles for working and book-based settlement auto-borrow."""
+
+from dataclasses import fields, replace
+from hashlib import sha256
+
+import pytest
+
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
+from quantbt.core.carry import CarryBundle
+from quantbt.core.financial_transport import FinancialExecutionRequestV1
+from quantbt.core.liquidity_execution import (
+    LiquidityExecutionBundle, LiquidityExecutionEvent, LiquidityExecutionLevel,
+    LiquidityExecutionProfile,
+)
+from quantbt.core.order_execution import OrderExecutionCommand, OrderExecutionFee
+from quantbt.core.risk import OKX_WORKING_CREDIT_CAPABILITY, OkxAccountWorkingCreditProfileV1
+from tests.q12116.test_modeled_immediate_match_frontier import _command, _fills, _quote
+from tests.q12116.test_native_maintenance_price_grid import _simulate
+from tests.q12116.test_oma_joint_funding_risk import _rows
+from tests.q12116.test_physical_action_durable_receipts import _advance
+from tests.q12116.test_physical_action_partial_cancel import _order_state
+
+from .test_okx_derivative_mr8 import okx_point, wallet
+from .test_okx_settlement_credit import account_with_lots, loan_event
+
+
+def place(identity, at, lots=2, *, tif="gtc"):
+    row = _command(identity, at, 0, -1, lots, 90, tif=tif, reduce_only=True)
+    return replace(row, command=replace(row.command, symbol=1))
+
+
+def revision(identity, at, action, **updates):
+    row = place(identity, at)
+    return replace(row, command=OrderExecutionCommand(command_id=identity, order_id=40,
+        action=action, **updates))
+
+
+def opportunity(identity, at):
+    return replace(_quote(identity, at, -1, 1, 90), symbol=1)
+
+
+def depth(at, *prices):
+    snapshot = LiquidityExecutionEvent(event_id=800, source_id=800, source_sequence=1,
+        economic_at=at, available_at=at, received_at=at, symbol=1, epoch=1, sequence=1,
+        kind="snapshot", levels=tuple(
+            LiquidityExecutionLevel(side=1, price_ticks=price, lots=1) for price in prices))
+    return LiquidityExecutionBundle(profile=LiquidityExecutionProfile(
+        revision=1, model_id=1, fidelity="observed_l2", maximum_age_ns=100), events=(snapshot,))
+
+
+def request(horizon, commands, *, capacity=30, quotes=(), book=None, maximum_age=50, lots=4):
+    data = account_with_lots(horizon, lots=lots, cash=3)
+    orders = data.order_bundle
+    initial = orders.initial_risk
+    old, = initial.profiles
+    profile = OkxAccountWorkingCreditProfileV1(**{
+        field.name: getattr(old, field.name) for field in fields(OkxAccountWorkingCreditProfileV1)
+        if field.init
+    })
+    primary, linear = orders.instruments
+    fee = OrderExecutionFee(currency=1, basis="native_per_lot", rate="2", minimum_count=0)
+    orders = replace(orders, initial_risk=replace(initial, profiles=(profile,)),
+        instruments=(primary, replace(linear, maker_fees=(fee,), taker_fees=(fee,))),
+        scheduled_commands=tuple(row for row in commands if row.available_at <= horizon),
+        opportunities=tuple(row for row in quotes if row.available_at <= horizon),
+        liquidity_bundle=None if book is None else replace(book,
+            events=tuple(row for row in book.events if row.available_at <= horizon)))
+    terms = loan_event(90, 1, "borrow_terms", (0, 1, 10, 0, capacity, 0, maximum_age))
+    return FinancialExecutionRequestV1(financial=replace(data, order_bundle=orders,
+        risk_request=replace(data.risk_request, profiles=(profile,)), carry_bundle=CarryBundle((terms,))))
+
+
+def settlement(result):
+    balance = wallet(result, 1)
+    return balance["available"], balance["reserved"], balance["principal"]
+
+
+def draws(result):
+    return [(row["economic_at"], row["correlation_id"], row["count"])
+            for row in _rows(result, "account.operations") if row["kind"] == "Borrow"]
+
+
+def test_gtc_credit_is_held_and_drawn_only_at_partial_and_final_fill_after_cold_restore():
+    commands = (place(40, 4),)
+    quotes = (opportunity(65, 9), opportunity(66, 14))
+    pending = request(7, commands, quotes=quotes)
+    partial = request(12, commands, quotes=quotes)
+    full = request(20, commands, quotes=quotes)
+    assert OKX_WORKING_CREDIT_CAPABILITY in pending.handshake.required_capabilities
+    schema = "hp14.okx.working-credit"
+    with NativeFinancialStreamSessionV2(pending) as owner:
+        _advance(owner)
+        accepted = owner.result()
+        assert settlement(accepted) == (0, 3, 0)
+        assert dict(okx_point(accepted).venue_components)["MR8_potential_usd"] >= 21
+        assert not draws(accepted)
+        owner.append(partial, expected_generation=0)
+        _advance(owner)
+        first = owner.result()
+        assert settlement(first) == (0, 0, 9)
+        assert draws(first) == [(9, 40, 9)]
+        state = owner.checkpoint(caller_schema=schema, caller_state=b"after first fill")
+
+    restored, caller = NativeFinancialStreamSessionV2.restore(pending, state,
+        expected_sha256=sha256(state).hexdigest(), caller_schema=schema)
+    with restored:
+        assert caller == b"after first fill"
+        restored.append(full, expected_generation=1)
+        _advance(restored)
+        final = restored.result(finalize=True)
+    assert _fills(final) == [(40, 0, 9, -1, "90"), (40, 0, 14, -1, "90")]
+    assert draws(final) == [(9, 40, 9), (14, 40, 12)]
+    assert settlement(final) == (0, 0, 21)
+    assert [(row["currency"], row["count"]) for row in _rows(final, "account.fees")] == [(1, 2), (1, 2)]
+    assert draws(_simulate(full)) == draws(final)
+
+
+def test_gtc_capacity_rejects_amend_and_competing_order_until_cancel():
+    commands = (place(40, 4, 1), revision(50, 5, "amend", revision_id=2,
+                demand_unit="lots", demand_count=2), place(41, 6, 1),
+                revision(51, 9, "cancel"), place(42, 12, 1))
+    before = _simulate(request(8, commands, capacity=15))
+    assert _order_state(before, 40)[:2] == (0, 1)
+    assert _order_state(before, 41)[:2] == (0, 0)
+    assert settlement(before) == (0, 3, 0)
+    result = _simulate(request(20, commands, capacity=15, quotes=(opportunity(65, 14),)))
+    assert _fills(result) == [(42, 0, 14, -1, "90")]
+    assert draws(result) == [(14, 42, 9)]
+    assert settlement(result) == (0, 0, 9)
+
+
+def test_gtc_stale_credit_releases_the_native_reserve_without_fill():
+    result = _simulate(request(20, (place(40, 4),), quotes=(opportunity(65, 9),), maximum_age=4))
+    assert not _fills(result)
+    assert not draws(result)
+    assert settlement(result) == (3, 0, 0)
+
+
+@pytest.mark.parametrize("tif", ("ioc", "fok", "gtc"))
+def test_observed_depth_posting_borrows_once_and_retains_each_price(tif):
+    result = _simulate(request(14, (place(40, 8, tif=tif),), book=depth(6, 96, 91)))
+    assert _fills(result) == [(40, 0, 8, -1, "96"), (40, 0, 8, -1, "91")]
+    assert draws(result) == [(8, 40, 14)]
+    assert settlement(result) == (0, 0, 14)
+    assert [(row["currency"], row["count"]) for row in _rows(result, "account.fees")] == [(1, 2), (1, 2)]
+    book = result.native.order_execution.liquidity
+    assert dict(zip(book.counter_names, book.counters, strict=True))["lots_consumed"] == 2
+
+
+@pytest.mark.parametrize("capacity, prices", ((13, (96, 91)), (30, (96,))))
+def test_fok_depth_rejection_consumes_no_depth_or_cash(capacity, prices):
+    result = _simulate(request(14, (place(40, 8, tif="fok"),),
+                               capacity=capacity, book=depth(6, *prices)))
+    assert not _fills(result)
+    assert not draws(result)
+    assert not _rows(result, "account.fees")
+    assert settlement(result) == (3, 0, 0)
+    book = result.native.order_execution.liquidity
+    assert dict(zip(book.counter_names, book.counters, strict=True))["lots_consumed"] == 0
+
+
+@pytest.mark.parametrize("maximum_age, expected", ((50, [(8, 40, 3), (14, 40, 12)]),
+                                                 (9, [(8, 40, 3)])))
+def test_depth_gtc_resting_fill_rechecks_live_credit_after_cold_restore(maximum_age, expected):
+    book = depth(6, 96)
+    turn = replace(book.events[0], event_id=801, source_sequence=2, sequence=2,
+        previous_sequence=1, economic_at=11, available_at=11, received_at=11,
+        levels=(LiquidityExecutionLevel(side=-1, price_ticks=90, lots=1),))
+    trade = replace(turn, event_id=802, source_sequence=3, sequence=3, previous_sequence=2,
+        economic_at=14, available_at=14, received_at=14, kind="trade", levels=(),
+        trade_id=200, aggressor_side=1, price_ticks=90, lots=2)
+    book = replace(book, events=(*book.events, turn, trade))
+    commands = (place(40, 8),)
+    root = request(10, commands, book=book, maximum_age=maximum_age)
+    full = request(20, commands, book=book, maximum_age=maximum_age)
+    schema = "hp14.okx.depth-credit"
+    with NativeFinancialStreamSessionV2(root) as owner:
+        _advance(owner)
+        before = owner.result()
+        assert settlement(before) == (0, 0, 3)
+        assert _order_state(before, 40)[:2] == (1, 1)
+        packet = owner.checkpoint(caller_schema=schema, caller_state=b"resting")
+    cold, caller = NativeFinancialStreamSessionV2.restore(root, packet,
+        expected_sha256=sha256(packet).hexdigest(), caller_schema=schema)
+    with cold:
+        assert caller == b"resting"
+        cold.append(full, expected_generation=0)
+        _advance(cold)
+        after = cold.result(finalize=True)
+    assert draws(after) == expected
+    fills = [(40, 0, 8, -1, "96")]
+    if maximum_age == 50:
+        fills.append((40, 0, 14, -1, "90"))
+    else:
+        assert "BORROW_CAPACITY" in after.native.order_execution.report_reasons
+    assert _fills(after) == fills
+    assert settlement(after) == (0, 0, sum(amount for _, _, amount in expected))
+    assert _order_state(after, 40)[:2] == (len(fills), 0)

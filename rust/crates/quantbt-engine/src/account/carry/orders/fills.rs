@@ -144,7 +144,7 @@ impl CarrySessionV1 {
         };
         let actual_fees = fill.fees.clone();
         operations.push(fill);
-        let credit = match self.attach_okx_derivative_credit(&old, event, &mut operations) {
+        let credit = match self.attach_okx_derivative_credit(&old, event, &mut operations, 0) {
             Ok(value) => value,
             Err(error) => match business_error(&error) {
                 Some(reason) => return self.terminate_order(event, old.place.order_id, reason),
@@ -163,8 +163,9 @@ impl CarrySessionV1 {
                 )
                 .map_err(order_error)?;
         }
+        let mut working_credit = None;
         let resources = if next.lifecycle.lifecycle().is_working() {
-            let required = self.order_required_resources_after(&next, event, &operations)?;
+            let mut required = self.order_required_resources_after(&next, event, &operations)?;
             if let Some(base) = quota {
                 match self.order_quota_reservation(
                     &next,
@@ -183,6 +184,16 @@ impl CarrySessionV1 {
                     },
                 }
             } else {
+                working_credit =
+                    match self.derivative_credit_remainder(&next, &operations, &mut required) {
+                        Ok(value) => value,
+                        Err(error) => match business_error(&error) {
+                            Some(reason) => {
+                                return self.terminate_order(event, old.place.order_id, reason);
+                            }
+                            None => return Err(error),
+                        },
+                    };
                 required
             }
         } else {
@@ -225,7 +236,14 @@ impl CarrySessionV1 {
                 )
             }
             Some(_) => Ok(()),
-            None => self.check_order_risk(&old, &operations, event.available_at),
+            None => self.check_order_risk_inner(
+                &old,
+                &operations,
+                event.available_at,
+                false,
+                false,
+                working_credit,
+            ),
         };
         if let Err(error) = risk {
             return match error {

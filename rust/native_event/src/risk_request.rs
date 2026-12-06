@@ -235,7 +235,16 @@ fn profile(v: &Bound<'_, PyAny>, template: &FinancialValuationFrameV1) -> PyResu
                 v.hasattr("derivative_mr8")? && v.getattr("derivative_mr8")?.extract::<bool>()?;
             let auto_borrow = v.hasattr("derivative_auto_borrow")?
                 && v.getattr("derivative_auto_borrow")?.extract::<bool>()?;
-            if auto_borrow {
+            let working_credit = v.hasattr("derivative_working_credit")?
+                && v.getattr("derivative_working_credit")?.extract::<bool>()?;
+            if working_credit {
+                if !auto_borrow || !derivative_mr8 {
+                    return Err(error(
+                        "OKX working credit requires derivative auto-borrow and MR8",
+                    ));
+                }
+                RiskMethodV1::OkxAccountWorkingCredit(policy)
+            } else if auto_borrow {
                 if !derivative_mr8 {
                     return Err(error("OKX derivative auto-borrow requires derivative MR8"));
                 }

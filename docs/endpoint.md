@@ -2918,6 +2918,24 @@ evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLI
 
 [HP13 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp13--credit-tại-fill-upl-và-chọn-closeout).
 
+#### Working and depth-book credit
+
+Use `OkxAccountWorkingCreditProfileV1` from `quantbt.core.risk`
+for audited fixed-lot linear limit orders with same-settlement fees.
+GTC reserves owned cash and uses the remaining completion bound against the
+account's shared settlement credit. The completion envelope checks each
+subset of working orders, using the same wallet and live borrowing terms.
+Admission uses the conservative completion bound before matching. Actual
+level prices and realized postings determine the credit drawn.
+Acceptance, amendment and cancellation release or replace the reservation.
+The native journal draws principal at execution and leaves capacity for
+any remaining working quantity. Book execution can use synthetic or observed
+L1/L2 inputs. An eligible multi-level match retains each fill's price and
+fee, and commits the posting and consumption together.
+
+[HP14 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--credit-cho-gtc-và-depth-book).
+
+
 ## Multi-Symbol Portfolio
 
 Use this for a position matrix across many symbols.

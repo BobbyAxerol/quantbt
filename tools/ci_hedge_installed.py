@@ -40,6 +40,7 @@ ROSTER = (
     "tests/risk_q12107/test_binance_closeout.py",
     "tests/risk_q12107/test_binance_live_takeover.py",
     "tests/risk_q12107/test_okx_settlement_credit.py",
+    "tests/risk_q12107/test_okx_working_credit.py",
     "tests/carry_q12105/test_venue_order_quota.py",
     "tests/apf_q12114/test_bridge.py",
     "tests/q12116/test_oma_bar1m_cross_pool_funding.py",

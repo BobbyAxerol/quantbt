@@ -84977,3 +84977,21 @@ Hai lần cleanup thu hồi 197.599.232 byte và kiểm lại hash
 112 file. IV giữ 21 file bằng chứng và không sinh scratch.
 Cả hai ứng viên giữ log lỗi, package và checkpoint quan sát.
 [Profile, nợ và điều kiện mở rộng](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp13--profile-được-chạy-và-nợ-còn-mở)
+
+### HP14 · Credit cho lệnh chờ và depth book
+
+**Goal.** Kiểm quyền auto-borrow settlement của OKX qua GTC và native depth,
+bao gồm admission, amend/cancel, partial fill, receipt và cold restore.
+Nền HP13 là `f97cc87` và evidence `feda9c4`. Giữ contract HP13 có sẵn.
+[Guide, scope và exit gates](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--credit-cho-gtc-và-depth-book)
+
+| Owner | Route và thứ tự | Exit |
+| --- | --- | --- |
+| Q121/OMA | Risk profile → native order reserve → completion envelope → journal | GTC dành sức chứa theo cận phí/lỗ bằng đồng settlement. Hai lệnh cùng ví phải dùng chung sức chứa. Fill và khoản vay cùng packet, amend/cancel và restore giữ revision, cash và principal. |
+| Q121/OMA | Book snapshot có cutoff → native match → cash/fee và depth transaction | IOC/FOK qua nhiều mức có fee/price identity riêng. Packet bị từ chối không dùng depth hoặc ghi principal. |
+| OMA | OKX DDH, Binance ADL, IV public capture | Kiểm phần quan sát được theo từng nguồn. Ghi bằng chứng, clock, đầu vào thiếu và owner cho từng claim. |
+
+Một worker, mỗi build tối đa 580 giây, mỗi lượt test tối đa 300 giây.
+Tăng tối đa 3 GiB, giữ 5 GiB và 100.000 inode. Cleanup phải giữ exact
+artifacts, log lỗi, checkpoint và digest evidence. Journal HP14 ghi debt
+theo từng claim, phạm vi ảnh hưởng, owner, đầu vào và phép thử để đóng.

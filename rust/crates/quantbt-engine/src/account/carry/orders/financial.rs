@@ -62,8 +62,9 @@ impl CarrySessionV1 {
         &self,
         operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
+        credit: Option<BalanceKeyV1>,
     ) -> FinancialResult<PreparedOrderFinancialV1> {
-        self.prepare_order_financial_inner(operations, mode, true, None)
+        self.prepare_order_financial_inner(operations, mode, true, credit)
     }
 
     pub(super) fn prepare_quota_order_financial(

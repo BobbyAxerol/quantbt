@@ -104,6 +104,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     risk.OKX_DERIVATIVE_MR8_CAPABILITY,
     "financial_okx_forced_repay_v1",
     risk.OKX_DERIVATIVE_BORROW_CAPABILITY,
+    risk.OKX_WORKING_CREDIT_CAPABILITY,
     "financial_okx_forced_repay_upl_v1",
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",

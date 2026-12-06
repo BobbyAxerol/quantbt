@@ -1,4 +1,4 @@
-//! Qualified credit at an ordinary modeled derivative IOC fill.
+//! Qualified settlement credit for modeled linear orders.
 use crate::{
     account::{carry::*, native_currency::*},
     orders::execution_v1::*,
@@ -25,27 +25,31 @@ impl CarrySessionV1 {
         order: &NativeOrderV1,
     ) -> FinancialResult<Option<BalanceKeyV1>> {
         if self.mode != FinancialAdmissionV1::ModelProposal
-            || order.place.tif != OrderTimeInForceV1::Ioc
             || !matches!(order.place.demand, OrderDemandV1::Lots(_))
             || !matches!(order.place.style, OrderStyleV1::Limit { .. })
         {
             return Ok(None);
         }
         let state = self.order_execution.as_ref().expect("order owner");
-        if state.liquidity.is_some()
-            || state.package_atomic_preview
-            || state.business_plan.is_some()
-        {
+        if state.package_atomic_preview || state.business_plan.is_some() {
             return Ok(None);
         }
         let Some(risk) = &state.risk else {
             return Ok(None);
         };
-        if !risk
-            .profiles
-            .iter()
-            .any(|profile| profile.method.uses_okx_auto_borrow())
-        {
+        let Some(profile) = risk.profiles.iter().find(|profile| {
+            profile.account == order.place.account && profile.method.uses_okx_auto_borrow()
+        }) else {
+            return Ok(None);
+        };
+        let working = profile.method.uses_okx_working_credit();
+        let qualified = match order.place.tif {
+            OrderTimeInForceV1::Ioc => state.liquidity.is_none() || working,
+            OrderTimeInForceV1::Fok => state.liquidity.is_some() && working,
+            OrderTimeInForceV1::Gtc => working,
+            _ => false,
+        };
+        if !qualified {
             return Ok(None);
         }
         let binding = self.effective_order_binding(order)?;
@@ -73,56 +77,130 @@ impl CarrySessionV1 {
         key: BalanceKeyV1,
     ) -> FinancialResult<i64> {
         let balance = self.balance(key.0, key.1)?;
-        let released = order
-            .reservation_id
-            .and_then(|id| self.account.state().reservations.get(&id))
-            .filter(|reservation| reservation.account == key.0)
-            .and_then(|reservation| {
-                reservation
-                    .remaining
-                    .iter()
-                    .find(|line| line.currency == key.1)
-            })
-            .map_or(0, |line| line.count);
-        add(balance.available, released)
+        add(balance.available, self.order_quota_owned(order, key.1)?)
     }
 
-    /// Journal the projection with existing cash/fee rules, then insert only
-    /// the chargeable settlement shortfall. The caller still previews risk and
-    /// commits all records together, or drops the packet on rejection.
-    pub(super) fn attach_okx_derivative_credit(
+    pub(super) fn derivative_credit_hold(
+        required: &[ResourceAmountV1],
+        key: BalanceKeyV1,
+        owned: i64,
+    ) -> i64 {
+        required
+            .iter()
+            .find(|amount| amount.currency == key.1)
+            .map_or(0, |amount| amount.count.saturating_sub(owned.max(0)))
+    }
+
+    pub(super) fn derivative_credit_remainder(
         &self,
         order: &NativeOrderV1,
-        event: &CarryEventV1,
-        operations: &mut Vec<FinancialOperationV1>,
-    ) -> FinancialResult<Option<BalanceKeyV1>> {
+        operations: &[FinancialOperationV1],
+        required: &mut Vec<ResourceAmountV1>,
+    ) -> FinancialResult<Option<(BalanceKeyV1, i64)>> {
         let Some(key) = self.okx_derivative_credit_order(order)? else {
             return Ok(None);
         };
-        let shortage = self.account.position_cash_shortfall(operations, key)?;
-        if shortage == 0 {
-            return Ok(None);
+        let preview = self.account.preview_batch(
+            operations,
+            FinancialAdmissionV1::ModelProposal,
+            FinancialFaultV1::None,
+        )?;
+        let available = preview
+            .effects(&self.account)?
+            .balances
+            .iter()
+            .find(|effect| effect.key == key)
+            .map(|effect| effect.after.available)
+            .unwrap_or(self.balance(key.0, key.1)?.available)
+            .max(0);
+        let hold = Self::derivative_credit_hold(required, key, available);
+        if let Some(line) = required.iter_mut().find(|line| line.currency == key.1) {
+            line.count = line.count.min(available);
+        }
+        required.retain(|line| line.count > 0);
+        Ok((hold > 0).then_some((key, hold)))
+    }
+
+    pub(super) fn check_derivative_credit_capacity(
+        &self,
+        key: BalanceKeyV1,
+        count: i64,
+        at: i64,
+    ) -> FinancialResult<()> {
+        if count == 0 {
+            return Ok(());
         }
         let loan = self
             .state
             .borrow
             .get(&key)
             .ok_or(FinancialErrorV1::BorrowCapacity)?;
-        let at = event.available_at;
         if loan.recalled
             || loan.terms.law.order_quota().is_some()
             || loan.terms.free_count != 0
-            || event.economic_at != at
             || at < loan.terms.available_at
             || i128::from(at) - i128::from(loan.terms.available_at)
                 > i128::from(loan.terms.maximum_age_ns)
-            || add(self.balance(key.0, key.1)?.principal, shortage)?
+            || add(self.balance(key.0, key.1)?.principal, count)?
                 > loan.terms.capacity.min(self.spec(key.1)?.principal_limit)
         {
             return Err(FinancialErrorV1::BorrowCapacity);
         }
+        Ok(())
+    }
 
-        let mut fill = operations.pop().expect("derivative credit requires a fill");
+    pub(super) fn preview_derivative_order_credit(
+        &self,
+        old: &NativeOrderV1,
+        next: &NativeOrderV1,
+        event: &CarryEventV1,
+        operations: &mut Vec<FinancialOperationV1>,
+    ) -> FinancialResult<()> {
+        let minimum_draw = if next.place.tif == OrderTimeInForceV1::Gtc
+            && let Some(key) = self.okx_derivative_credit_order(next)?
+        {
+            let required = self.order_required_resources(next, event)?;
+            Self::derivative_credit_hold(&required, key, self.okx_derivative_reservable(old, key)?)
+        } else {
+            0
+        };
+        self.attach_okx_derivative_credit(next, event, operations, minimum_draw)?;
+        Ok(())
+    }
+
+    /// Stage the settlement shortage revealed by the native cash journal.
+    /// Admission may ask for a conservative working bound in its disposable
+    /// completion packet. The actual fill calls this with a zero lower bound.
+    pub(super) fn attach_okx_derivative_credit(
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+        operations: &mut Vec<FinancialOperationV1>,
+        minimum_draw: i64,
+    ) -> FinancialResult<Option<BalanceKeyV1>> {
+        let Some(key) = self.okx_derivative_credit_order(order)? else {
+            return Ok(None);
+        };
+        let shortage = self
+            .account
+            .position_cash_shortfall(operations, key)?
+            .max(minimum_draw);
+        if shortage == 0 {
+            return Ok(None);
+        }
+        let at = event.available_at;
+        if event.economic_at != at {
+            return Err(FinancialErrorV1::BorrowCapacity);
+        }
+        self.check_derivative_credit_capacity(key, shortage, at)?;
+
+        let start = operations
+            .iter()
+            .position(|op| op.kind.position_fill().is_some())
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "derivative credit requires a fill",
+            ))?;
+        let fills = operations.split_off(start);
         let mut accrual = Vec::new();
         self.accrue_into(event, &mut self.state.clone(), key.0, key.1, &mut accrual)?;
         for kind in accrual.into_iter().map(|operation| operation.kind).chain([
@@ -138,8 +216,10 @@ impl CarrySessionV1 {
             operation.correlation_id = order.place.order_id;
             operations.push(operation);
         }
-        self.reindex_quota_fill(&mut fill, operations.len(), event)?;
-        operations.push(fill);
+        for mut fill in fills {
+            self.reindex_quota_fill(&mut fill, operations.len(), event)?;
+            operations.push(fill);
+        }
         Ok(Some(key))
     }
 }

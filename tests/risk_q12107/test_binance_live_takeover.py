@@ -20,7 +20,7 @@ from tests.q12116.test_physical_action_durable_receipts import _advance
 from .test_binance_account_margin import loan_event, portfolio
 
 
-def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False, cash=0):
+def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False, competing=False, cash=0):
     root = portfolio(cash=cash, positions=((0, 5), (1, 5)), horizon=horizon).financial
     scope = binance_takeover_scope(event_id=500, source_id=1500, at_ns=1, account=0, fund=10,
         settlement=1, maximum_coverage_count=14, source_sha256="1" * 64)
@@ -54,7 +54,11 @@ def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False,
             signed_lots=-4 if instrument == 0 else -5, maximum_reducible_lots=max_adl,
             unrealized_pnl_count=uplift, account_equity_count=equity + int(wrong_equity and instrument == 1),
             mark_revision=mark.revision, available_at_ns=clock + 1, source_sha256="4" * 64)
-        plan = allocate_binance_post_ioc(position=position, fund=fund, candidates=(candidate,))
+        candidates = (candidate,)
+        if competing and instrument == 1:
+            candidates += (replace(candidate, account=23, signed_lots=-3, maximum_reducible_lots=2,
+                unrealized_pnl_count=60, account_equity_count=100, source_sha256="5" * 64),)
+        plan = allocate_binance_post_ioc(position=position, fund=fund, candidates=candidates)
         mandate = binance_takeover_mandate(event_id=2000 + instrument, source_id=1600,
             sequence=instrument, maintenance_event_id=check.event_id, plan=plan)
         events.append(mandate)
@@ -64,7 +68,12 @@ def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False,
     balances = (*root.opening_balances, (10, 1, (14, 0, 0, 0, 0, 0, 0)),
         (21, 1, (60, 0, 0, 0, 0, 0, 0)), (22, 1, (200, 0, 0, 0, 0, 0, 0)))
     positions = (*root.opening_positions, (21, 0, -4, 110., 0), (22, 1, -5, 120., 0))
-    return FinancialExecutionRequestV1(financial=replace(root, accounts=(0, 10, 21, 22),
+    accounts = (0, 10, 21, 22)
+    if competing:
+        accounts += (23,)
+        balances += ((23, 1, (40, 0, 0, 0, 0, 0, 0)),)
+        positions += ((23, 1, -3, 120., 0),)
+    return FinancialExecutionRequestV1(financial=replace(root, accounts=accounts,
         order_bundle=book, carry_bundle=CarryBundle(tuple(events)), opening_balances=balances,
         opening_positions=positions))
 
@@ -111,6 +120,20 @@ def test_shared_fund_depletion_and_adl_resume_from_one_native_ledger():
     postings = [(row["account"], row["causation_id"]) for row in _rows(restored, "account.operations")
                 if row["kind"] == "PositionFill" and row["correlation_id"] in (2000, 2001)]
     assert postings == [(0, 2000), (10, 2000), (0, 2000), (21, 2000), (0, 2001), (22, 2001)]
+
+
+def test_native_adl_ranks_two_counterparties_after_fund_capacity_is_exhausted():
+    result = _simulate(live(25, competing=True))
+    # Account 23 ranks ahead of 22 by 60/100 versus 100/300, despite input order.
+    fills = [(row["account"], row["lots"], row["economic_at"], row["available_at"])
+             for row in _rows(result, "account.operations")
+             if row["kind"] == "PositionFill" and row["correlation_id"] == 2001]
+    assert fills == [(0, -2, 24, 24), (23, 2, 24, 24), (0, -2, 24, 24), (22, 2, 24, 24)]
+    assert _positions(result) == {(0, 0): 1, (10, 0): 2, (21, 0): -3, (22, 1): -3, (23, 1): -1}
+    assert _fund(result) == (0, 14) and len(_lock_ids(result)) == 1
+    cash = {row["account"]: row["available"] for row in _rows(result, "account.terminal_balances")
+            if row["account"] in (22, 23)}
+    assert cash == {22: 240, 23: 80}
 
 
 def test_checkpoint_preserves_queued_takeover_after_ioc_receipt_before_effective_clock():

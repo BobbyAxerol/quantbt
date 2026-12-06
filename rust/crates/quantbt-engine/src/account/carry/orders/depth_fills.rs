@@ -351,9 +351,28 @@ impl CarrySessionV1 {
                 "IMMEDIATE_REMAINDER_CANCELED"
             }));
         }
+        let before_credit = operations.len();
+        let credit = match self.attach_okx_derivative_credit(&old, event, &mut operations, 0) {
+            Ok(value) => value,
+            Err(error) => return self.depth_business_rejection(event, &old, error),
+        };
+        let offset = operations.len() - before_credit;
+        if operations.len() > 62 {
+            return Err(FinancialErrorV1::Capacity);
+        }
+        for stage in &mut stages {
+            stage.operation_end += offset;
+            stage.operation_id = operations[stage.operation_end - 1].operation_id;
+        }
         next.reservation_id = None;
+        let mut working_credit = None;
         if next.lifecycle.lifecycle().is_working() {
-            let resources = self.order_required_resources_after(&next, event, &operations)?;
+            let mut resources = self.order_required_resources_after(&next, event, &operations)?;
+            working_credit =
+                match self.derivative_credit_remainder(&next, &operations, &mut resources) {
+                    Ok(value) => value,
+                    Err(error) => return self.depth_business_rejection(event, &old, error),
+                };
             if !resources.is_empty() {
                 let reserve = self.order_operation(
                     operations.len() as u64,
@@ -381,6 +400,15 @@ impl CarrySessionV1 {
             }) if *order_id == old.place.order_id)
         {
             self.check_modeled_maintenance_risk(&old, &operations, event.available_at)
+        } else if working_credit.is_some() {
+            self.check_order_risk_inner(
+                &old,
+                &operations,
+                event.available_at,
+                true,
+                false,
+                working_credit,
+            )
         } else {
             self.check_depth_order_risk(&old, &operations, event.available_at)
         };
@@ -393,9 +421,11 @@ impl CarrySessionV1 {
                 error => self.depth_business_rejection(event, &old, error),
             };
         }
-        let prepared = match self
-            .prepare_order_financial_observed(&operations, FinancialAdmissionV1::ModelProposal)
-        {
+        let prepared = match self.prepare_order_financial_observed(
+            &operations,
+            FinancialAdmissionV1::ModelProposal,
+            credit,
+        ) {
             Ok(value) => value,
             Err(error) => return self.depth_business_rejection(event, &old, error),
         };

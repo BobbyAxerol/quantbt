@@ -26,6 +26,22 @@ impl CarrySessionV1 {
                 "liquidity configuration lifetime",
             ));
         }
+        if state.risk.as_ref().is_some_and(|request| {
+            request.profiles.iter().any(|profile| {
+                profile.method.is_okx_options()
+                    && (!profile.method.uses_okx_working_credit()
+                        || !matches!(
+                            spec.fidelity,
+                            LiquidityFidelityV1::Synthetic
+                                | LiquidityFidelityV1::ObservedL1
+                                | LiquidityFidelityV1::ObservedL2
+                        ))
+            })
+        }) {
+            return Err(FinancialErrorV1::InvalidInput(
+                "OKX account requires qualified working credit depth",
+            ));
+        }
         let book = LiquidityStateV1::new(spec.clone())?;
         state.received_liquidity = Some(LiquidityStateV1::new(spec.clone())?);
         state.liquidity = Some(book);

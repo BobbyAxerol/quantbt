@@ -34,7 +34,7 @@ impl CarrySessionV1 {
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
         self.order_required_resources_at_prefix(
             order,
-            event,
+            (event.economic_at, event.available_at),
             prefix,
             ReservationProjectionV1::Ordinary,
         )
@@ -49,7 +49,7 @@ impl CarrySessionV1 {
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
         self.order_required_resources_at_prefix(
             order,
-            event,
+            (event.economic_at, event.available_at),
             corrections,
             ReservationProjectionV1::CorrectionGroup(batch_adjustments),
         )
@@ -63,16 +63,29 @@ impl CarrySessionV1 {
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
         self.order_required_resources_at_prefix(
             order,
-            event,
+            (event.economic_at, event.available_at),
             std::slice::from_ref(correction),
             ReservationProjectionV1::SpotReductionCorrection,
+        )
+    }
+
+    pub(super) fn order_required_resources_at(
+        &self,
+        order: &NativeOrderV1,
+        at: i64,
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_at_prefix(
+            order,
+            (at, at),
+            &[],
+            ReservationProjectionV1::Ordinary,
         )
     }
 
     fn order_required_resources_at_prefix(
         &self,
         order: &NativeOrderV1,
-        event: &CarryEventV1,
+        (economic_at, available_at): (i64, i64),
         prefix: &[FinancialOperationV1],
         projection: ReservationProjectionV1<'_>,
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
@@ -241,10 +254,10 @@ impl CarrySessionV1 {
                     .next_operation
                     .checked_add((prefix.len() + prior.len()) as u64)
                     .ok_or(FinancialErrorV1::Overflow)?,
-                event.economic_at,
+                economic_at,
             )?;
             self.bind_order_position_fill(order, &mut op)?;
-            op.available_at = event.available_at;
+            op.available_at = available_at;
             // Project futures settlement at its adverse eligible price.
             // Fees retain their independent upper price and split bound.
             if let (

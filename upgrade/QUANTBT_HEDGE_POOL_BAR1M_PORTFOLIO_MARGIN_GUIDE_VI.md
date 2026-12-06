@@ -315,3 +315,35 @@ nội bộ của sàn, quỹ và queue thật cần hồ sơ của chính venue.
   surface nội bộ cần oracle đồng thời từ venue.
 
 [OKX Borrowing and repayment](https://www.okx.com/en-us/help/borrowing-and-repaying-in-multi-currency-and-portfolio-margin-account-modes) · [Binance ADL](https://www.binance.com/en/support/faq/detail/360033525471) · [OKX mark price API](https://www.okx.com/docs-v5/en/#rest-api-public-data-get-mark-price).
+
+### HP14 · Credit cho GTC và depth book
+
+- **Scope.** Profile OKX opt-in trên audited V2, giữ settlement/fees cùng
+  currency, lệnh linear limit theo fixed lots và book synthetic hoặc observed
+  L1/L2. Khóa nguồn stress, mark, FX và điều khoản vay theo cutoff đã khai báo.
+  BAR1M giữ opt-in.
+- **Working.** Native reserve giữ phần tiền có thể chi của chính lệnh.
+  Completion envelope kiểm hạn mức chung bằng cận cash và phí qua các
+  partition. Acceptance, amend và cancel chỉ đổi reserve và working terms.
+  Fill sử dụng journal để tính khoản thực cần vay, rồi xác nhận sức chứa
+  cho leaves và các lệnh đang chờ khác. Stale hoặc recalled credit phải
+  chặn khoản vay tại cursor.
+- **Depth.** Native book xác định thứ tự và giá. Một khoản vay cho deficit
+  của packet được đặt trước fill đầu. Debit book, các fill theo mức, phí
+  và cash commit nguyên tử. Receipt giữ đúng identity của từng fill.
+- **Exit.** Oracle cho GTC trước fill, partial, cạnh tranh hạn mức,
+  cancel và cold restore, cùng IOC/FOK đủ hoặc thiếu capacity trên nhiều
+  mức. Chạy regression cũ trên wheel trực tiếp và wheel từ sdist dùng
+  cùng ELF. Ghi cleanup và giới hạn nghiệp vụ theo từng claim.
+
+#### HP14 · Điều kiện đối chiếu venue
+
+| Claim và owner | Nguồn đã đối chiếu | Điều kiện đóng |
+| --- | --- | --- |
+| OKX chọn hedge nội bộ · OMA/OKX | Tài liệu Risk Unit Merge ngày 5/8/2026 mô tả DDH1, DDH2 và basis. Bản EN ghi MR1 cho DDH2, bản ZH ghi MR1 hoặc MR6 chi phối khi có options. Profile mô phỏng đang theo bản EN. Position Builder tính margin của vị thế đã truyền. | Ghép `category=ddh` với fill theo `ordId`, risk unit trước quyết định, phase, eligible instrument/depth theo cutoff và giới hạn lot. Đối chiếu công cụ, phía, khối lượng và thứ tự chọn. |
+| ADL toàn sàn · OMA/Binance | API Portfolio Margin trả quantile 0–4 theo vị thế tài khoản đã xác thực. Dữ liệu công khai COIN-M bỏ trade ADL và insurance. Công thức ưu tiên chỉ có thể áp dụng với snapshot đủ số liệu của từng đối tác. | Cần snapshot queue và equity theo cùng cursor, trạng thái Delta Neutral và fund capacity cùng biên nhận allocation. Đối chiếu thứ tự trên cùng contract khi quỹ hết coverage. |
+| Surface IV nội bộ · OMA/OKX | Audit WebSocket trên 12 hợp đồng ghép chính xác 0/132 bản ghi giá theo clock. Đối chiếu độ nhạy causal được 108 ca với summary sớm hơn 522–533 ms, 107 ca đạt ngưỡng nghiên cứu và một ca lệch BS delta 0,0011773. | Cần mark price, mark IV, forward, Greeks và version của cùng generation. Chạy lại từng holdout với clock trùng và giữ các sai số. |
+
+[OKX Risk Unit Merge EN](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [OKX Risk Unit Merge ZH](https://www.okx.com/zh-hans/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Lịch sử lệnh DDH](https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-order-history-last-3-months) · [Position Builder](https://www.okx.com/docs-v5/en/#trading-account-rest-api-position-builder-new).
+
+[Binance PM quantile](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade) · [Dữ liệu COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data) · [Insurance fund](https://www.binance.com/en/support/faq/detail/360033525371) · [OKX Option Summary](https://www.okx.com/docs-v5/en/#rest-api-public-data-websocket-option-summary-channel).

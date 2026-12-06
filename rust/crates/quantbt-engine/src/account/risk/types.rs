@@ -23,6 +23,7 @@ pub enum RiskMethodV1 {
     /// Appended so existing account checkpoints keep their variant identity.
     OkxAccountDerivativeMr8(std::sync::Arc<RiskOkxAccountPolicyV1>),
     OkxAccountAutoBorrow(std::sync::Arc<RiskOkxAccountPolicyV1>),
+    OkxAccountWorkingCredit(std::sync::Arc<RiskOkxAccountPolicyV1>),
 }
 
 impl RiskMethodV1 {
@@ -56,7 +57,10 @@ impl RiskMethodV1 {
     pub const fn is_okx_account(&self) -> bool {
         matches!(
             self,
-            Self::OkxAccount(_) | Self::OkxAccountDerivativeMr8(_) | Self::OkxAccountAutoBorrow(_)
+            Self::OkxAccount(_)
+                | Self::OkxAccountDerivativeMr8(_)
+                | Self::OkxAccountAutoBorrow(_)
+                | Self::OkxAccountWorkingCredit(_)
         )
     }
 
@@ -64,7 +68,8 @@ impl RiskMethodV1 {
         match self {
             Self::OkxAccount(policy)
             | Self::OkxAccountDerivativeMr8(policy)
-            | Self::OkxAccountAutoBorrow(policy) => Some(policy),
+            | Self::OkxAccountAutoBorrow(policy)
+            | Self::OkxAccountWorkingCredit(policy) => Some(policy),
             _ => None,
         }
     }
@@ -72,12 +77,21 @@ impl RiskMethodV1 {
     pub const fn uses_okx_derivative_mr8(&self) -> bool {
         matches!(
             self,
-            Self::OkxAccountDerivativeMr8(_) | Self::OkxAccountAutoBorrow(_)
+            Self::OkxAccountDerivativeMr8(_)
+                | Self::OkxAccountAutoBorrow(_)
+                | Self::OkxAccountWorkingCredit(_)
         )
     }
 
     pub const fn uses_okx_auto_borrow(&self) -> bool {
-        matches!(self, Self::OkxAccountAutoBorrow(_))
+        matches!(
+            self,
+            Self::OkxAccountAutoBorrow(_) | Self::OkxAccountWorkingCredit(_)
+        )
+    }
+
+    pub const fn uses_okx_working_credit(&self) -> bool {
+        matches!(self, Self::OkxAccountWorkingCredit(_))
     }
 
     pub const fn is_venue_admission(&self) -> bool {

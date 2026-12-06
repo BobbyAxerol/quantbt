@@ -130,7 +130,12 @@ impl CarrySessionV1 {
                                         event.available_at,
                                     ),
                                 None => self
-                                    .attach_okx_derivative_credit(&next, event, &mut operations)
+                                    .preview_derivative_order_credit(
+                                        &old,
+                                        &next,
+                                        event,
+                                        &mut operations,
+                                    )
                                     .and_then(|_| {
                                         self.check_order_risk(
                                             &next,

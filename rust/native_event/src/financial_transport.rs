@@ -79,6 +79,7 @@ const CAPABILITIES: &[&str] = &[
     "financial_okx_derivative_mr8_v1",
     "financial_okx_forced_repay_v1",
     "financial_okx_derivative_auto_borrow_v1",
+    "financial_okx_working_credit_v1",
     "financial_okx_forced_repay_upl_v1",
     "financial_joint_portfolio_margin_v1",
     "financial_actual_work_v1",

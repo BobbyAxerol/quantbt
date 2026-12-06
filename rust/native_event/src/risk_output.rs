@@ -163,7 +163,8 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
         Some(
             RiskMethodV1::OkxAccount(p)
             | RiskMethodV1::OkxAccountDerivativeMr8(p)
-            | RiskMethodV1::OkxAccountAutoBorrow(p),
+            | RiskMethodV1::OkxAccountAutoBorrow(p)
+            | RiskMethodV1::OkxAccountWorkingCredit(p),
         ) => Some((
             &p.source_sha256,
             &p.policy_sha256,

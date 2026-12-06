@@ -81,8 +81,26 @@ pub(super) fn source(
     for field in ["liquidity_bundle", "algorithm_bundle", "package_bundle"] {
         let pooled_refusal =
             pooled && field != "liquidity_bundle" && !(pooled_bar && field == "algorithm_bundle");
-        if (!extended || recorded || pooled_refusal || venue)
-            && optional_attr(bundle, field)?.is_some_and(|v| !v.is_none())
+        let configured = optional_attr(bundle, field)?.filter(|value| !value.is_none());
+        let working_credit_book = if field == "liquidity_bundle"
+            && risk
+                .profiles
+                .iter()
+                .any(|p| p.method.uses_okx_working_credit())
+            && let Some(liquidity) = &configured
+        {
+            matches!(
+                liquidity
+                    .getattr("profile")?
+                    .getattr("fidelity")?
+                    .extract::<&str>()?,
+                "synthetic" | "observed_l1" | "observed_l2"
+            )
+        } else {
+            false
+        };
+        if (!extended || recorded || pooled_refusal || (venue && !working_credit_book))
+            && configured.is_some()
         {
             if pooled {
                 return Err(error(
