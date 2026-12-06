@@ -127,3 +127,45 @@ def test_held_out_comparison_rejects_overlap_stale_future_or_outside_coverage():
     with pytest.raises(ValueError, match="maximum clock skew"):
         compare(training, (prior,))
     assert compare(training, (prior,), maximum_clock_skew_ns=1).residuals[0].published_mark_vol.economic_at == -1
+
+
+def test_held_out_coin_mark_and_delta_comparison_binds_identity_cutoff_and_tolerance():
+    from quantbt.options.venue_iv_parity import OkxCoinOptionReferenceV1, compare_okx_coin_option_marks
+
+    training = (quote(YEAR, -.1, .2), quote(YEAR, .1, .2))
+    node = quote(YEAR, 0., .2)
+    iv = compare(training, (node,))
+    mark = .07965567455405804
+    delta = .539827837277029
+    row = OkxCoinOptionReferenceV1(
+        instrument_id="BTC-USD-710101-100-C", expiry_ns=YEAR, strike=100., right="call",
+        forward=node.forward,
+        mark_price_base=replace(node.mark_vol, value=mark),
+        bs_delta=replace(node.mark_vol, value=delta),
+        pa_delta=replace(node.mark_vol, value=delta - mark),
+    )
+    args = dict(mark_source_sha256="c" * 64, greeks_source_sha256="d" * 64,
+                knowledge_cutoff_ns=0, discount=1., price_tolerance_base=1e-12, delta_tolerance=1e-12)
+    receipt = compare_okx_coin_option_marks(iv, (row,), **args)
+    assert receipt.within_tolerances and receipt.covered_nodes == receipt.expected_nodes == 1
+    assert receipt.residuals[0].fitted_price_base == pytest.approx(mark)
+    assert receipt.residuals[0].fitted_pa_delta == pytest.approx(delta - mark)
+    with pytest.raises(ValueError, match="held-out contract"):
+        compare_okx_coin_option_marks(iv, (replace(row, instrument_id="BTC-USD-710101-101-C"),), **args)
+    with pytest.raises(ValueError, match="reference forward differs"):
+        different_forward = replace(row, forward=replace(row.forward, value=101.))
+        compare_okx_coin_option_marks(iv, (different_forward,), **args)
+    delayed = replace(row, mark_price_base=replace(row.mark_price_base, available_at=1))
+    with pytest.raises(ValueError, match="at cutoff"):
+        compare_okx_coin_option_marks(iv, (delayed,), **args)
+    skewed = replace(row, mark_price_base=replace(row.mark_price_base, economic_at=-1))
+    with pytest.raises(ValueError, match="maximum clock skew"):
+        compare_okx_coin_option_marks(iv, (skewed,), **args)
+    assert compare_okx_coin_option_marks(iv, (skewed,), maximum_clock_skew_ns=1, **args).within_tolerances
+    changed = replace(row, mark_price_base=replace(row.mark_price_base, value=mark + .001))
+    failed = compare_okx_coin_option_marks(iv, (changed,), **args)
+    assert not failed.within_tolerances and failed.comparison_sha256 != receipt.comparison_sha256
+
+    partial_iv = compare(training, (node, quote(YEAR, .05, .2)))
+    partial = compare_okx_coin_option_marks(partial_iv, (row,), **args)
+    assert partial.covered_nodes == 1 and partial.expected_nodes == 2 and not partial.within_tolerances
