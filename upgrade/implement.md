@@ -84324,3 +84324,21 @@ Rust workspace và installed hai wheel trên host CI. Đọc kết quả trướ
 chứng nhận. [Core CI](../.github/workflows/ci.yml) ·
 [Native Gate](../.github/workflows/native.yml) ·
 [Guide và phạm vi](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md)
+
+<a id="next-07-hedge-venue-extension"></a>
+###### NEXT-07 · HP4–HP6 · Hedge mở rộng và policy portfolio margin theo venue
+
+**Goal.** Mở pool nhiều trader hoặc settlement, hedge BAR1M hai
+bracket và qua nhiều phút, portfolio margin theo công thức venue.
+Baseline `40b2b0e`. Q121 `95d4679`, RI `3000958` và OMA
+`26aaa56` đã được đối chiếu và là ancestor. Q121 giữ ledger, order
+risk và native ABI. OMA giữ agenda và hợp đồng policy. RI đọc
+provenance và receipt. Kiểm overlap ở order side, FX, admission,
+maintenance, funding và checkpoint.
+[Guide, exit và debt](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#mở-rộng-sau-hp1hp3)
+
+**Budget.** Một worker offline cho build/test có tải lớn. 600 giây
+native, 300 giây mỗi roster. 3 GiB tăng thêm, sàn 5 GiB và 100.000
+inode. Ghim manifest và giữ artifact, log, nguồn, target và cache
+offline. Thu hồi đúng scratch đã kiểm host rồi khóa biên nhận.
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md#before-a-run)

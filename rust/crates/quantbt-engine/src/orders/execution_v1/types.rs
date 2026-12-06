@@ -140,6 +140,7 @@ pub struct OrderMaintenanceCheckV1 {
 }
 
 pub const HEDGE_ORDER_SIDES_SETUP_EVENT_ID: u64 = (1 << 56) + (5 << 48);
+pub const HEDGE_ORDER_SIDES_SETUP_END: u64 = HEDGE_ORDER_SIDES_SETUP_EVENT_ID + 64;
 
 /// Immutable physical position identities, independent of the trade side.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]

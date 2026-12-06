@@ -9,6 +9,8 @@ from .financial_replay import FinancialOperation
 CAPABILITY = "financial_physical_hedge_v1"
 READBACK_CAPABILITY = "financial_physical_hedge_readback_v1"
 CROSS_POOL_CAPABILITY = "financial_cross_pool_hedge_v1"
+POOL_ROSTER_CAPABILITY = "financial_cross_pool_hedge_roster_v1"
+MAX_HEDGE_SCOPES = 64
 BAR1M_CAPABILITY = "bar1m_physical_hedge_v1"
 SETUP_EVENT_ID = (1 << 56) + (5 << 48)
 SETUP = "configure_hedge_order_sides_v1"
@@ -27,11 +29,15 @@ def _side(side: HedgeSide) -> int:
 
 
 def hedge_order_sides(*, account: int, symbol: int, started_at: int,
-                      sides: tuple[tuple[int, HedgeSide], ...] = ()) -> CarryEvent:
+                      sides: tuple[tuple[int, HedgeSide], ...] = (),
+                      binding_index: int = 0) -> CarryEvent:
     """Opt into hedge accounting and bind native order IDs for this replay."""
+    if type(binding_index) is not int or not 0 <= binding_index < MAX_HEDGE_SCOPES:
+        raise ValueError("binding_index must be within the native hedge roster")
     bindings = tuple(value for order, side in sorted(sides) for value in (order, _side(side)))
-    return CarryEvent(SETUP_EVENT_ID, SETUP, (account, symbol, *bindings), started_at,
-                      started_at, SETUP_EVENT_ID, 0)
+    event_id = SETUP_EVENT_ID + binding_index
+    return CarryEvent(event_id, SETUP, (account, symbol, *bindings), started_at,
+                      started_at, event_id, 0)
 
 
 def position_fill_by_side(*, operation_id: int, source_event_id: int, account: int,
@@ -111,50 +117,69 @@ def required_capabilities(financial) -> tuple[str, ...]:
     def invalid(reason):
         return ContractError("UNSUPPORTED_FINANCIAL_HEDGE", "financial", reason)
 
-    if len(setup) != 1 or setup[0].event_id != SETUP_EVENT_ID:
-        raise invalid("hedge replay requires one root hedge order sides event")
+    if (not 1 <= len(setup) <= MAX_HEDGE_SCOPES
+            or sorted(row.event_id for row in setup) != list(range(SETUP_EVENT_ID, SETUP_EVENT_ID + len(setup)))):
+        raise invalid("hedge replay requires a contiguous root hedge order sides roster")
+    roster = not bar1m and (len(setup) > 1 or len(financial.currencies) != 1
+                            or len(financial.instruments) != 1)
+    if (roster and len(financial.accounts) < 2) or (bar1m and len(setup) != 1):
+        raise invalid("the expanded hedge roster requires a shared gross pool outside BAR1M")
     if (type(financial) is not FinancialAuditedReplayRequestV2
-            or not financial.accounts or (len(financial.currencies) != 1 and not bar1m)
-            or len(financial.instruments) != 1 or financial.instruments[0].product != "linear"
-            or financial.instruments[0].price_domain != "positive"
+            or not financial.accounts or not financial.instruments
+            or any(item.product != "linear" or item.price_domain != "positive" for item in financial.instruments)
             or financial.opening_positions or financial.opening_reservations
             or financial.opening_transfer_claims or financial.product_bundle is not None
             or financial.observation_plan is not None):
-        raise invalid("hedge replay requires audit and a flat linear root with one settlement currency and no legacy observation plan")
+        raise invalid("hedge replay requires audit and a flat linear root without legacy observations")
     marker = setup[0]
-    if (len(marker.payload) < 2 or len(marker.payload) % 2
-            or marker.payload[0] not in financial.accounts
-            or marker.economic_at != marker.available_at
-            or marker.available_at > financial.as_of):
+    if any(len(row.payload) < 2 or len(row.payload) % 2
+           or row.payload[0] not in financial.accounts
+           or row.economic_at != row.available_at or row.available_at != marker.available_at
+           or row.available_at > financial.as_of for row in setup):
         raise invalid("invalid hedge root authority")
+    order_ids = tuple(order for row in setup for order in row.payload[2::2])
+    scope = {row.payload[:2] for row in setup}
+    if len(set(order_ids)) != len(order_ids) or len(scope) != len(setup):
+        raise invalid("duplicate hedge order ID or account/symbol binding")
     if any(row.kind not in (FILL, "fee", "capital") for row in financial.operations):
         raise invalid("hedge root permits only side-aware fills and simple cash operations")
     trader = marker.payload[0]
-    if any(row.kind == FILL and row.payload[:2] != (trader, 0) for row in financial.operations):
+    orders = financial.order_bundle
+    symbols = ({index: index for index in range(len(financial.instruments))} if orders is None else {
+        item.symbol: item.instrument for item in orders.instruments if item.kind == "position"
+    })
+    if any(symbol not in symbols or not 0 <= symbols[symbol] < len(financial.instruments)
+           for _, symbol in scope):
+        raise invalid("hedge scope requires a declared linear order instrument")
+    instruments = {(account, symbols[symbol]) for account, symbol in scope}
+    if len(instruments) != len(scope):
+        raise invalid("a physical instrument can only have one hedge binding per trader")
+    if any(row.kind == FILL and row.payload[:2] not in instruments for row in financial.operations):
         raise invalid("hedge fills must belong to the declared trader and instrument")
     allowed = {SETUP, ENTITLEMENT, MAINTENANCE, "funding_payment", "mark"}
-    if bar1m:
+    if bar1m or roster:
         allowed.add("fx")
     if any(row.kind not in allowed for row in events):
         raise invalid("carry action is outside the hedge profile")
-    if any(row.kind == ENTITLEMENT and row.payload[:2] != (trader, 0) for row in events):
+    if any(row.kind == ENTITLEMENT and row.payload[:2] not in instruments for row in events):
         raise invalid("hedge funding must belong to the declared trader and instrument")
-    entitlements = {row.event_id for row in events if row.kind == ENTITLEMENT}
+    entitlements = {row.event_id: row.payload[:2] for row in events if row.kind == ENTITLEMENT}
     bill_sources = {}
     bill_sequences = {}
     for row in (row for row in events if row.kind == "funding_payment"):
         if len(row.payload) != 1 or row.payload[0] not in entitlements:
             raise invalid("funding payments require a side-aware entitlement in the root")
-        source = bill_sources.setdefault(row.available_at, row.source_id)
+        account, instrument = entitlements[row.payload[0]]
+        wallet = (account, financial.instruments[instrument].settlement)
+        source = bill_sources.setdefault((row.available_at, wallet), row.source_id)
         prior = bill_sequences.setdefault((row.source_id, row.source_sequence), row)
         if source != row.source_id or prior != row:
             raise invalid("same-clock hedge funding bills require a single source sequence")
-    orders = financial.order_bundle
     if orders is None:
-        if marker.payload[1:] != (0,) or any(row.kind == MAINTENANCE for row in events):
+        if order_ids or any(row.kind == MAINTENANCE for row in events):
             raise invalid("recorded fills have no order bindings or maintenance authority")
-    elif (type(orders) is not OrderExecutionBundle or len(orders.instruments) != 1
-          or orders.instruments[0].symbol != marker.payload[1]
+    elif (type(orders) is not OrderExecutionBundle or (not roster and len(orders.instruments) != 1)
+          or len(symbols) != len(orders.instruments)
           or marker.available_at != orders.started_at
           or orders.recorded_reports
           or (not bar1m and (orders.decision_times or orders.algorithm_bundle is not None
@@ -162,11 +187,13 @@ def required_capabilities(financial) -> tuple[str, ...]:
           or orders.package_bundle is not None
           or orders.business_response_plan is not None or orders.profile.report_mode != "incremental"
           or financial.operations or financial.admission != "model_proposal"):
-        raise invalid("hedge orders require scheduled incremental execution on one linear order book")
+        raise invalid("hedge orders require scheduled incremental execution on declared linear order books")
     initial_risk = None if orders is None else orders.initial_risk
     if orders is not None and initial_risk is None:
         raise invalid("hedge orders require an initial single-account gross profile")
     capabilities = [CAPABILITY, READBACK_CAPABILITY]
+    if roster:
+        capabilities.append(POOL_ROSTER_CAPABILITY)
     if bar1m:
         if marker.payload[0] != financial.accounts[0] or len(financial.accounts) > 2:
             raise invalid("BAR1M hedge requires the primary trader and at most one collateral-only member")

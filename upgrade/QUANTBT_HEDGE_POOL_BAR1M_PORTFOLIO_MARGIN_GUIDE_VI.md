@@ -22,3 +22,22 @@ Giữ capability riêng cho từng tổ hợp đã qua exit. Roster gắn exact 
 core wheel, sdist-rebuilt và native ELF. Ghi từng gap với owner, ảnh hưởng,
 oracle và hành động tiếp theo. User duyệt cả ba hạng mục triển khai.
 Hosted CI, release, dữ liệu tài khoản thực và parity theo gate hiện hành.
+
+## Mở rộng sau HP1–HP3
+
+Nền `40b2b0e` đã qua 320 ca trên mỗi vai trò và 411 ca Rust account.
+Các hạng mục tiếp theo được duyệt cùng yêu cầu mở rộng hedge và policy
+venue. Cổng hosted CI và phát hành tiếp tục theo unified plan.
+
+| Phase · owner | Goal và scope | Exit |
+| --- | --- | --- |
+| HP4 · Q121/OMA | Khai báo nhiều cặp trader/symbol trên một root CrossGross. Các trader có thể có linear instrument thanh toán bằng currency khác nhau. Hedge order ID, funding và maintenance trỏ về đúng account, symbol và side. | Ca hai trader cùng symbol và hai settlement, xét IM/MM theo FX, đủ tiền phí tại đúng wallet, từ chối trùng identity và donor trade, kiểm funding/liquidation và cold restore. |
+| HP5 · OMA/Q121 | Đưa hai bracket theo side và mandate hedge qua nhiều phút vào agenda BAR1M. Dùng cùng thanh khoản phút, mark/FX và quote IOC có quyền. | Kiểm TP/SL cùng nến trên OHLC/OLHC, vị thế side kia, quote đến sau breach, phục hồi ở mốc chờ, thiếu depth, recovery trước arrival, warm/cold và receipt. |
+| HP6 · OMA/Q121/RI | Chốt các công thức portfolio margin venue có authority đủ. OKX Risk Unit Merge, Binance Portfolio Margin theo profile riêng. | Bản ghi policy as-of, bản tính từng component và oracle venue. Kiểm bound account, dữ liệu trước cutoff, order inclusion, stale, ledger và round trip. Ghi rõ phần nào tính được từ input chính thức và phần nào cần thành phần do venue xuất. |
+
+**Phụ thuộc.** HP4 dùng prior gross pool và journal side, HP5 tái dùng
+setup BAR1M và agenda cùng ledger, HP6 dùng cùng account valuation.
+Metadata venue phải chỉ rõ loại account, thời điểm ghi nhận, thẩm quyền
+tham số và override. Worktree không dùng account credentials hay gửi
+lệnh giao dịch. Script local kiểm resource trước build, log cả lỗi và
+chỉ dọn scratch của phase. [Cleanup](../docs/BUILD_TEST_CLEANUP.md#before-a-run)

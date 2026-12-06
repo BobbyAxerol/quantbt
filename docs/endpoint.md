@@ -2672,6 +2672,17 @@ Both legs contribute gross position requirements. Each fee, funding bill,
 reserve and liquidation fill posts to the trading account. Collateral members
 retain their physical cash. Read pooled requirements and shortfall in
 `margin_pools` and physical amounts by account and side.
+
+For an ordinary modeled or recorded pool with multiple traders or linear
+settlements, supply one `hedge_order_sides` binding for every trading
+account and symbol. Set `binding_index` to contiguous values starting at
+zero, and keep order IDs unique across the root. Recorded trades use the
+native instrument ordinal as the binding symbol. The roster negotiates
+`financial_cross_pool_hedge_roster_v1`. Declare collateral schedules and
+reporting FX for each currency. The pool adds eligible collateral and
+margin in its reporting currency. Funding source sequence applies within
+each physical settlement wallet. Fees and realized cash still post in
+the currency and wallet of the order owner.
 For modeled BAR1M, select an explicit OHLC or OLHC path and the active
 maintenance inputs. Bind the native Long bracket order IDs and every callback
 order to its physical leg with `hedge_order_sides`. An ordinary Short limit

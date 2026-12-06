@@ -1,6 +1,6 @@
 use super::{CarrySessionV1, math::scaled_count, types::*};
 use crate::account::native_currency::*;
-use crate::orders::execution_v1::OrderActionV1;
+use crate::orders::execution_v1::{OrderActionV1, OrderInstrumentKindV1};
 use std::collections::BTreeMap;
 
 pub(super) fn validate_side_funding_ingress(
@@ -21,16 +21,32 @@ pub(super) fn validate_side_funding_ingress(
                 A::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
             )
         });
-    let modeled_hedge = hedge && bundle.events.iter().any(|row| {
-        matches!(&row.action, A::Order(OrderActionV1::ConfigureLiquidity(book))
-            if book.fidelity.has_modeled_maintenance() && book.fidelity.modeled_cross_markets().is_none())
-    });
+
     let mut fixings = BTreeMap::new();
     let mut sided_entitlements = BTreeMap::new();
-    let hedge_account = bundle.events.iter().find_map(|row| match &row.action {
-        A::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) => Some(binding.account),
+    let symbols = bundle.events.iter().find_map(|row| match &row.action {
+        A::Order(OrderActionV1::Configure { instruments, .. }) => Some(instruments),
         _ => None,
     });
+    let hedge_scopes: std::collections::BTreeSet<_> = bundle
+        .events
+        .iter()
+        .filter_map(|row| {
+            let A::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) = &row.action else {
+                return None;
+            };
+            let instrument = if let Some(symbols) = symbols {
+                let definition = symbols.iter().find(|row| row.symbol == binding.symbol)?;
+                let OrderInstrumentKindV1::Position { instrument } = definition.kind else {
+                    return None;
+                };
+                instrument
+            } else {
+                quantbt_domain::ids::InstrumentId(binding.symbol)
+            };
+            Some((binding.account, instrument))
+        })
+        .collect();
     for row in &bundle.events {
         match &row.action {
             A::FundingEntitlement { .. } if hedge => {
@@ -46,16 +62,21 @@ pub(super) fn validate_side_funding_ingress(
                 ..
             } => {
                 if !hedge
-                    || hedge_account
-                        .map_or(request.plan.accounts.as_slice() != [*account], |owner| {
-                            owner != *account
-                        })
+                    || (if hedge_scopes.is_empty() {
+                        request.plan.accounts.as_slice() != [*account]
+                            || instrument.0 != 0
+                            || request.plan.instruments.len() != 1
+                            || request.plan.currencies.len() != 1
+                    } else {
+                        !hedge_scopes.contains(&(*account, *instrument))
+                    })
                     || !request.plan.accounts.contains(account)
-                    || request.plan.instruments.len() != 1
-                    || instrument.0 != 0
                     || *position_side == PositionSideV1::Net
-                    || request.plan.instruments[0].product != FinancialProductV1::Linear
-                    || request.plan.currencies.len() != if modeled_hedge { 2 } else { 1 }
+                    || request
+                        .plan
+                        .instruments
+                        .get(instrument.0 as usize)
+                        .is_none_or(|item| item.product != FinancialProductV1::Linear)
                     || decimal_float(*reference)? <= 0.0
                 {
                     return Err(FinancialErrorV1::InvalidInput(
@@ -71,7 +92,8 @@ pub(super) fn validate_side_funding_ingress(
                         "duplicate physical-side funding fixing",
                     ));
                 }
-                sided_entitlements.insert(row.event_id, row);
+                let settlement = request.plan.instruments[instrument.0 as usize].settlement;
+                sided_entitlements.insert(row.event_id, (row, *account, settlement));
             }
             A::ImportFundingV1(_) | A::ImportFundingWithHistoryV2(_) if hedge => {
                 return Err(FinancialErrorV1::InvalidInput(
@@ -86,7 +108,7 @@ pub(super) fn validate_side_funding_ingress(
         if let A::FundingPayment { entitlement, .. } = row.action
             && hedge
         {
-            let source =
+            let (source, account, settlement) =
                 sided_entitlements
                     .get(&entitlement)
                     .ok_or(FinancialErrorV1::InvalidInput(
@@ -100,7 +122,7 @@ pub(super) fn validate_side_funding_ingress(
             // A wallet's same-clock bills share a source stream. The causal
             // clock enforces unique source sequence and dispatch predecessors.
             if bill_sources
-                .insert(row.available_at, row.source_id)
+                .insert((row.available_at, account, settlement), row.source_id)
                 .is_some_and(|prior| prior != row.source_id)
             {
                 return Err(FinancialErrorV1::InvalidInput(

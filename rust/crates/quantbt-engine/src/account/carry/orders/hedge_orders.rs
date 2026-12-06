@@ -21,17 +21,38 @@ impl CarrySessionV1 {
         }
     }
 
+    fn hedge_scopes(&self) -> impl Iterator<Item = (u64, &HedgeOrderSidesV1)> {
+        self.economic
+            .range(HEDGE_ORDER_SIDES_SETUP_EVENT_ID..HEDGE_ORDER_SIDES_SETUP_END)
+            .filter_map(|(&id, event)| match &event.action {
+                CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) => {
+                    Some((id, binding))
+                }
+                _ => None,
+            })
+    }
+
+    fn hedge_scope_for_order(
+        &self,
+        order_id: u64,
+    ) -> FinancialResult<(&HedgeOrderSidesV1, PositionSideV1)> {
+        self.hedge_scopes()
+            .find_map(|(_, binding)| {
+                binding
+                    .position_sides
+                    .get(&order_id)
+                    .map(|side| (binding, *side))
+            })
+            .ok_or(FinancialErrorV1::InvalidInput("HEDGE_ORDER_SIDE_REQUIRED"))
+    }
+
     pub(in crate::account::carry::orders) fn hedge_order_side(
         &self,
         order_id: u64,
     ) -> FinancialResult<PositionSideV1> {
         match self.hedge_order_sides() {
             None => Ok(PositionSideV1::Net),
-            Some(binding) => binding
-                .position_sides
-                .get(&order_id)
-                .copied()
-                .ok_or(FinancialErrorV1::InvalidInput("HEDGE_ORDER_SIDE_REQUIRED")),
+            Some(_) => self.hedge_scope_for_order(order_id).map(|(_, side)| side),
         }
     }
 
@@ -41,17 +62,48 @@ impl CarrySessionV1 {
         binding: &HedgeOrderSidesV1,
     ) -> FinancialResult<()> {
         let invalid = FinancialErrorV1::InvalidInput("HEDGE_ORDER_SETUP_SCOPE");
-        let [instrument] = self.account.plan.instruments.as_slice() else {
-            return Err(invalid);
-        };
         let modeled = self.economic.values().any(|row| {
             matches!(&row.action, CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(book))
                 if book.fidelity.has_modeled_maintenance() && book.fidelity.modeled_cross_markets().is_none())
         });
-        if event.event_id != HEDGE_ORDER_SIDES_SETUP_EVENT_ID
+        let marker_count = self.hedge_scopes().count();
+        let expanded = marker_count > 1
+            || self.account.plan.instruments.len() != 1
+            || self.account.plan.currencies.len() != if modeled { 2 } else { 1 };
+        let order_instrument = self
+            .order_execution
+            .as_ref()
+            .and_then(|orders| orders.bindings.get(&binding.symbol))
+            .and_then(|definition| match definition.kind {
+                OrderInstrumentKindV1::Position { instrument } => Some(instrument.0),
+                _ => None,
+            });
+        let instrument = if self.order_execution.is_some() {
+            order_instrument
+        } else {
+            Some(binding.symbol)
+        };
+        if !(HEDGE_ORDER_SIDES_SETUP_EVENT_ID..HEDGE_ORDER_SIDES_SETUP_END)
+            .contains(&event.event_id)
+            || event.event_id - HEDGE_ORDER_SIDES_SETUP_EVENT_ID >= marker_count as u64
+            || self.hedge_order_sides().is_none()
             || !self.account.plan.accounts.contains(&binding.account)
-            || self.account.plan.currencies.len() != if modeled { 2 } else { 1 }
-            || instrument.product != FinancialProductV1::Linear
+            || expanded && (modeled || self.account.plan.accounts.len() < 2)
+            || instrument
+                .and_then(|id| self.account.plan.instruments.get(id as usize))
+                .is_none_or(|item| {
+                    item.product != FinancialProductV1::Linear
+                        || !item.accepts_price(1.0)
+                        || item.accepts_price(0.0)
+                })
+            || self.hedge_scopes().any(|(id, other)| {
+                id != event.event_id
+                    && ((binding.account, binding.symbol) == (other.account, other.symbol)
+                        || binding
+                            .position_sides
+                            .keys()
+                            .any(|id| other.position_sides.contains_key(id)))
+            })
             || binding
                 .position_sides
                 .iter()
@@ -61,23 +113,31 @@ impl CarrySessionV1 {
         }
         match &self.order_execution {
             None if self.mode == FinancialAdmissionV1::RecordedFact
-                && binding.position_sides.is_empty() => Ok(()),
-            Some(order) if self.mode == FinancialAdmissionV1::ModelProposal
-                && order.bindings.len() == 1
-                && order.bindings.get(&binding.symbol).is_some_and(|definition| {
-                    matches!(definition.kind, OrderInstrumentKindV1::Position { instrument } if instrument.0 == 0)
-                })
-                && order.orders.is_empty()
-                && binding.position_sides.len() <= order.profile.maximum_orders
-                && order.risk.as_ref().is_some_and(|risk| {
-                    if self.account.plan.accounts.len() > 1 {
-                        declared_hedge_pool(risk, &self.account.plan.accounts).is_some()
-                    } else {
-                        risk.profiles.len() == 1
-                            && risk.profiles[0].account == binding.account
-                            && risk.profiles[0].method == RiskMethodV1::Gross
-                    }
-                }) => Ok(()),
+                && binding.position_sides.is_empty() =>
+            {
+                Ok(())
+            }
+            Some(order)
+                if self.mode == FinancialAdmissionV1::ModelProposal
+                    && (expanded || order.bindings.len() == 1)
+                    && order.orders.is_empty()
+                    && self
+                        .hedge_scopes()
+                        .map(|(_, scope)| scope.position_sides.len())
+                        .sum::<usize>()
+                        <= order.profile.maximum_orders
+                    && order.risk.as_ref().is_some_and(|risk| {
+                        if self.account.plan.accounts.len() > 1 {
+                            declared_hedge_pool(risk, &self.account.plan.accounts).is_some()
+                        } else {
+                            risk.profiles.len() == 1
+                                && risk.profiles[0].account == binding.account
+                                && risk.profiles[0].method == RiskMethodV1::Gross
+                        }
+                    }) =>
+            {
+                Ok(())
+            }
             _ => Err(invalid),
         }
     }
@@ -131,13 +191,13 @@ impl CarrySessionV1 {
         &self,
         commands: &[OrderCommandV1],
     ) -> FinancialResult<()> {
-        let Some(binding) = self.hedge_order_sides() else {
+        if self.hedge_order_sides().is_none() {
             return Ok(());
-        };
+        }
         for command in commands {
             match &command.kind {
                 OrderCommandKindV1::Place(place) => {
-                    let side = self.hedge_order_side(place.order_id)?;
+                    let (binding, side) = self.hedge_scope_for_order(place.order_id)?;
                     let increases = match side {
                         PositionSideV1::Long => place.side == 1,
                         PositionSideV1::Short => place.side == -1,

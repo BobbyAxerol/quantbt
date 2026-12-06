@@ -36,19 +36,27 @@ pub(crate) fn lower_request(
     crate::product_request::merge(request, &native.valuation, &mut carry)?;
     let mut risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
     let initial = crate::order_request::initial_risk(request, &native)?;
-    let hedge_scope = carry.as_ref().and_then(|bundle| {
-        bundle.events.iter().find_map(|event| match &event.action {
+    let hedge_scope: Vec<_> = carry
+        .iter()
+        .flat_map(|bundle| &bundle.events)
+        .filter_map(|event| match &event.action {
             CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) => {
                 Some(binding)
             }
             _ => None,
         })
-    });
-    if let Some(hedge) = hedge_scope {
+        .collect();
+    if !hedge_scope.is_empty() {
         let (_, protection, maintenance, cross_market) =
             crate::financial_transport::modeled_bar_features(request)?;
-        if native.plan.currencies.len() != 1
-            && !(native.plan.currencies.len() == 2 && protection && maintenance && !cross_market)
+        let modeled = protection && maintenance && !cross_market;
+        let expanded = hedge_scope.len() > 1
+            || native.plan.instruments.len() != 1
+            || native.plan.currencies.len() != if modeled { 2 } else { 1 };
+        if (expanded && (maintenance || native.plan.accounts.len() < 2))
+            || hedge_scope
+                .iter()
+                .any(|binding| !native.plan.accounts.contains(&binding.account))
         {
             return Err(PyValueError::new_err(
                 "UNSUPPORTED_FINANCIAL_HEDGE: reporting FX requires the single-market active BAR1M plan",
@@ -57,7 +65,7 @@ pub(crate) fn lower_request(
         if native.operations.iter().any(|row| {
             matches!(row.kind,
             FinancialOperationKindV1::PositionFillBySide { account, instrument, .. }
-            if account != hedge.account || instrument.0 != 0)
+            if !hedge_scope.iter().any(|binding| (binding.account, binding.symbol) == (account, instrument.0)))
         }) {
             return Err(PyValueError::new_err(
                 "UNSUPPORTED_FINANCIAL_HEDGE: fill is outside the trader scope",
@@ -71,8 +79,7 @@ pub(crate) fn lower_request(
                 initial.as_ref()
             };
             let pool = owner_risk.and_then(|request| declared_hedge_pool(request, accounts));
-            if !accounts.contains(&hedge.account)
-                || pool.is_none()
+            if pool.is_none()
                 || risk
                     .as_ref()
                     .is_some_and(|request| declared_hedge_pool(request, accounts) != pool)

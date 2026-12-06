@@ -3,7 +3,8 @@ use super::{limits::Limits, parse::error};
 use pyo3::prelude::*;
 use quantbt_engine::account::{carry::*, native_currency::*, risk::RiskRequestV1};
 use quantbt_engine::orders::execution_v1::{
-    HEDGE_ORDER_SIDES_SETUP_EVENT_ID, OrderActionV1, WorkingOrderHandoffV1,
+    HEDGE_ORDER_SIDES_SETUP_END, HEDGE_ORDER_SIDES_SETUP_EVENT_ID, OrderActionV1,
+    WorkingOrderHandoffV1,
 };
 use std::collections::BTreeMap;
 
@@ -32,12 +33,15 @@ fn permitted_source_action(action: &CarryActionV1) -> bool {
 }
 
 pub(super) fn bind_external_order_setup(events: &mut [CarryEventV1], dependencies: &[u64]) {
-    let has_hedge_setup = events.iter().any(|event| {
-        matches!(
-            event.action,
-            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
-        )
-    });
+    let hedge_scopes: std::collections::BTreeMap<_, _> = events
+        .iter()
+        .filter_map(|event| match &event.action {
+            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) => {
+                Some(((binding.account, binding.symbol), event.event_id))
+            }
+            _ => None,
+        })
+        .collect();
     for event in events
         .iter_mut()
         .filter(|event| external_order_source(&event.action))
@@ -47,14 +51,12 @@ pub(super) fn bind_external_order_setup(events: &mut [CarryEventV1], dependencie
                 event.causes.push(*dependency);
             }
         }
-        if has_hedge_setup
-            && matches!(
-                event.action,
-                CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide { .. })
-            )
-            && !event.causes.contains(&HEDGE_ORDER_SIDES_SETUP_EVENT_ID)
+        if let CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide { authority, .. }) =
+            &event.action
+            && let Some(&setup) = hedge_scopes.get(&(authority.account, authority.symbol))
+            && !event.causes.contains(&setup)
         {
-            event.causes.push(HEDGE_ORDER_SIDES_SETUP_EVENT_ID);
+            event.causes.push(setup);
         }
     }
 }
@@ -165,8 +167,9 @@ pub(super) fn external_inputs(
             if let CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) =
                 &event.action
             {
-                if event.event_id != HEDGE_ORDER_SIDES_SETUP_EVENT_ID
-                    || event.source_id != HEDGE_ORDER_SIDES_SETUP_EVENT_ID
+                if !(HEDGE_ORDER_SIDES_SETUP_EVENT_ID..HEDGE_ORDER_SIDES_SETUP_END)
+                    .contains(&event.event_id)
+                    || event.source_id != event.event_id
                     || event.source_sequence != 0
                     || event.microstep != 0
                     || event.revision != 0
@@ -177,9 +180,12 @@ pub(super) fn external_inputs(
                     || !event.fees.is_empty()
                     || native.admission != FinancialAdmissionV1::ModelProposal
                     || !native.plan.accounts.contains(&binding.account)
-                    || !matches!(native.plan.currencies.len(), 1 | 2)
-                    || native.plan.instruments.len() != 1
-                    || native.plan.instruments[0].product != FinancialProductV1::Linear
+                    || native.plan.instruments.is_empty()
+                    || native
+                        .plan
+                        .instruments
+                        .iter()
+                        .any(|item| item.product != FinancialProductV1::Linear)
                     || binding
                         .position_sides
                         .iter()

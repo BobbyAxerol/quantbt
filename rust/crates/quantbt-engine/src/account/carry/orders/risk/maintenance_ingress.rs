@@ -78,12 +78,15 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
     let mut bracket = None;
     let mut business_plan = None;
     let mut business_events = BTreeMap::new();
-    let mut hedge_scope = None;
+    let mut hedge_scopes = BTreeMap::new();
     for event in &bundle.events {
         match &event.action {
             CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(scope)) => {
-                if hedge_scope.replace((event.available_at, scope)).is_some() {
-                    return invalid("maintenance requires one declared physical hedge profile");
+                if hedge_scopes
+                    .insert((scope.account, scope.symbol), (event.available_at, scope))
+                    .is_some()
+                {
+                    return invalid("maintenance requires distinct physical hedge bindings");
                 }
             }
             CarryActionV1::Order(OrderActionV1::Configure {
@@ -201,7 +204,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             position_side, ..
         }) = &event.action
         {
-            let Some((scope_at, scope)) = hedge_scope else {
+            let Some(&(scope_at, scope)) = hedge_scopes.get(&(check.account, check.symbol)) else {
                 return invalid("physical-side maintenance requires the declared hedge profile");
             };
             if *position_side == PositionSideV1::Net
@@ -221,7 +224,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                     "maintenance authority does not match the immediate gross hedge side",
                 );
             }
-        } else if hedge_scope.is_some() {
+        } else if !hedge_scopes.is_empty() {
             return invalid("hedge maintenance requires an explicit physical side");
         }
         let group = match owner.method {
