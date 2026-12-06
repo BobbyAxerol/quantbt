@@ -140,13 +140,19 @@ def _adverse(report, account):
         row["maximum_currency_shortfall_risk_value"])
 
 
-def financial_portfolio_risk_snapshot(result, *, account, required_profile=None):
+def financial_portfolio_risk_snapshot(result, *, account, required_profile=None, venue_evidence=None):
     """Project the stored native report with exact account and risk frontier."""
     if type(account) is not int or not 0 <= account < 2**32:
         raise ValueError("account requires an exact native uint32 identifier")
     if required_profile is not None and (type(required_profile) is not str or
             required_profile not in ("gross", "scenario", "venue_pm")):
         raise ValueError("required_profile must be gross, scenario, or venue_pm")
+    if venue_evidence is not None:
+        if required_profile != "venue_pm":
+            raise ValueError("venue evidence requires the explicit venue_pm profile")
+        from .venue_portfolio_margin import read_venue_portfolio_margin
+
+        return read_venue_portfolio_margin(result, account=account, evidence=venue_evidence)
     if required_profile == "venue_pm":
         raise ContractError("PORTFOLIO_VENUE_PROFILE_REQUIRED", "required_profile",
                             "exact venue portfolio margin requires a qualified dated account and risk profile")

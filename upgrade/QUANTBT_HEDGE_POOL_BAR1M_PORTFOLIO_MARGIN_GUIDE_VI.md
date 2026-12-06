@@ -41,3 +41,25 @@ Metadata venue phải chỉ rõ loại account, thời điểm ghi nhận, thẩ
 tham số và override. Worktree không dùng account credentials hay gửi
 lệnh giao dịch. Script local kiểm resource trước build, log cả lỗi và
 chỉ dọn scratch của phase. [Cleanup](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+### Policy venue ghi nhận ngày 2026-12-06
+
+- `okx-portfolio-risk-unit-merge-2026-12-06` áp dụng bản tài liệu Risk
+  Unit Merge, với một account native net mode. Từng nhánh giữ vị thế,
+  positive-delta và negative-delta được tổng hợp theo risk unit. Công
+  thức giữ MR9, floor MR7, lựa chọn giữa hai nhánh có và không kèm spot
+  orders, sau đó cộng phần vay. Position Builder là nguồn đối chứng
+  cho các thành phần MR, spot-in-use và account. [Công thức OKX](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Position Builder](https://www.okx.com/docs-v5/en/#trading-account-rest-api-position-builder-new)
+- `binance-portfolio-margin-2026-12-06` áp dụng Portfolio Margin với
+  Open Loss. Equity cộng theo net asset đã quy đổi bằng index và tier
+  theo từng phần, dùng giá trị đầy đủ khi asset âm. IM/MM theo từng
+  futures hoặc loan, với maintenance deduction của bracket. Open Loss
+  nhận các giá trị đã chiết khấu của từng order theo policy cùng ngày.
+  [Công thức và ví dụ Binance](https://www.binance.com/en/support/faq/detail/4868b2f1aa6c4d08af973328462bb0bd) · [Tier collateral](https://www.binance.com/en/support/faq/detail/937b8e81d03f475c8d7a0d42ec381510)
+
+Mỗi gói component giữ hash nguồn, hash policy/tier, formula revision,
+account, clock quan sát/nhận, thời hạn và hash sổ lệnh/ledger. Thay đổi
+tham số theo account đi qua policy hash và cùng điều kiện cutoff.
+Đợt này tái tính công thức trên component đã khai báo. Tái tạo chính
+xác thành phần nội bộ của venue khi giả lập lệnh mới cần nguồn component
+ở từng mốc, quyền đọc account phù hợp và biên nhận venue độc lập.

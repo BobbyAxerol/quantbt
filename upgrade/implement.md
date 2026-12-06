@@ -84366,3 +84366,17 @@ phục hồi headroom và mismatch side. Cổng kết hợp nhiều trader trên
 BAR1M, execution nhiều leg khi thanh lý và nhiều latch đồng thời
 tiếp tục cần dữ liệu và oracle theo từng profile. OMA giữ agenda,
 Q121 giữ risk/postings. [Ca public](../tests/q12116/test_hedge_bar1m_extension.py)
+
+<a id="next-07-hp6-scope"></a>
+**HP6 · đối chiếu công thức venue trên component đã ghim.** Route
+`portfolio_risk_snapshot(required_profile="venue_pm", venue_evidence=...)`
+đọc một native account net-mode đầy đủ. Hash khóa audit, working orders
+và cutoff. Packet khóa formula revision, policy as-of, receipt, thời hạn
+và nguồn component. OKX ứng dụng Risk Unit Merge với MR1–MR9 theo
+nhánh giữ vị thế, nhánh order hai chiều và phần vay. Binance áp dụng
+asset collateral tiers, open loss, IM/MM và deduction. Chín ca nguồn
+kiểm giá trị literal, stale/late, đổi order và sai ledger. Model quyết
+định admission/liquidation theo công thức venue tại từng bước tiếp tục
+cần nguồn component được cấp quyền cho trạng thái hiện tại và projected.
+[Policy ghi nhận và authority](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#policy-venue-ghi-nhận-ngày-2026-12-06) ·
+[Ca public](../tests/risk_q12107/test_venue_portfolio_margin.py)

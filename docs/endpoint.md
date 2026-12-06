@@ -2736,6 +2736,17 @@ against pooled margin. An unwind that worsens the deficit is refused.
 For dated venue formulas and policy, exact venue PM requires the
 corresponding qualified authority. BAR1M, hedge PM and managed product
 orders have separate profile requirements.
+
+For readback using venue formulas, call
+`portfolio_risk_snapshot(account=..., required_profile="venue_pm",
+venue_evidence=...)` with a dated `OkxPortfolioMarginEvidenceV1` or
+`BinancePortfolioMarginEvidenceV1`. Bind the capture to the exact net-mode
+ledger and working order snapshot using `venue_portfolio_ledger_sha256`.
+The result reports adjusted equity, IM, MM, the ratio when MM is positive,
+and the components used. Native trade admission still uses the configured
+execution policy. The supplied venue components need their own provenance
+for a venue-parity claim.
+[Policy definitions and source dates](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#policy-venue-ghi-nhận-ngày-2026-12-06)
 [Guide and literal oracles](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md)
 
 ## Multi-Symbol Portfolio

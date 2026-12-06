@@ -70,10 +70,11 @@ class NativeFinancialReplayResult(_FixedFactObservationProvenance):
         from ..metrics.financial_fixed_valuation import fixed_fact_valuation
         return fixed_fact_valuation(self, original_request, sample_times_ns=sample_times_ns, reporting=reporting)
 
-    def portfolio_risk_snapshot(self, *, account, required_profile=None):
+    def portfolio_risk_snapshot(self, *, account, required_profile=None, venue_evidence=None):
         """Read actual and declared-completion risk from the retained native report."""
         from ..core.financial_portfolio_risk import financial_portfolio_risk_snapshot
-        return financial_portfolio_risk_snapshot(self, account=account, required_profile=required_profile)
+        return financial_portfolio_risk_snapshot(self, account=account, required_profile=required_profile,
+                                                 venue_evidence=venue_evidence)
 
     def financial_audit_metadata(self):
         """Read detached audit metadata from this retained owner, or None."""
