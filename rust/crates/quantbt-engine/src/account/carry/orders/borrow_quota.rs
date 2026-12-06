@@ -13,6 +13,15 @@ impl CarrySessionV1 {
             .any(|loan| loan.terms.law.order_quota().is_some())
     }
 
+    pub(super) fn uses_okx_order_quota(&self, key: BalanceKeyV1) -> bool {
+        self.order_execution.as_ref().and_then(|orders| orders.risk.as_deref())
+            .is_some_and(|risk| risk.profiles.iter().any(|profile| {
+                profile.account == key.0
+                    && matches!(&profile.method, crate::account::risk::RiskMethodV1::OkxAccount(policy)
+                        if policy.loans.iter().any(|loan| loan.currency == key.1))
+            }))
+    }
+
     pub(in crate::account::carry) fn guard_order_quota_activation(
         &self,
         key: BalanceKeyV1,
@@ -36,7 +45,7 @@ impl CarrySessionV1 {
         if existing && law.order_quota().is_none()
             || self.mode != FinancialAdmissionV1::ModelProposal
             || self.order_execution.as_ref().is_some_and(|state| {
-                state.risk.is_some()
+                (state.risk.is_some() && !self.uses_okx_order_quota(key))
                     || state.liquidity.is_some()
                     || !state.algorithms.is_empty()
                     || !state.packages.is_empty()
@@ -56,10 +65,22 @@ impl CarrySessionV1 {
     }
 
     pub(super) fn guard_order_quota_action(&self, action: &OrderActionV1) -> FinancialResult<()> {
+        let qualified_setup = match action {
+            OrderActionV1::Configure { risk: Some(risk), .. } => self.state.borrow.iter()
+                .filter(|(_, loan)| loan.terms.law.order_quota().is_some())
+                .all(|(key, _)| risk.profiles.iter().any(|profile| {
+                    profile.account == key.0
+                        && matches!(&profile.method, crate::account::risk::RiskMethodV1::OkxAccount(policy)
+                            if policy.loans.iter().any(|loan| loan.currency == key.1))
+                })),
+            _ => false,
+        };
         if self.order_quota_active()
+            && !qualified_setup
             && !matches!(
                 action,
                 OrderActionV1::Configure { risk: None, .. }
+                    | OrderActionV1::ConfigureRiskObservationsV2(_)
                     | OrderActionV1::Submit(_)
                     | OrderActionV1::CommandArrival(_)
                     | OrderActionV1::Opportunity(_)
@@ -260,7 +281,11 @@ impl CarrySessionV1 {
         )?;
         self.reindex_quota_fill(&mut fill, operations.len(), event)?;
         operations.push(fill);
-        self.prepare_quota_order_financial(&operations, (order.place.account, base))?;
+        let key = (order.place.account, base);
+        if self.uses_okx_order_quota(key) {
+            self.check_order_risk(order, &operations, event.available_at)?;
+        }
+        self.prepare_quota_order_financial(&operations, key)?;
         Ok(())
     }
 

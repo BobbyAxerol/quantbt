@@ -119,6 +119,9 @@ impl CarrySessionV1 {
             OrderActionV1::MaintenanceCheck(authority) => {
                 self.check_maintenance_ioc(event, authority)?;
             }
+            OrderActionV1::VenueMaintenanceCancelWorking { source_event } => {
+                self.venue_maintenance_cancel_working(event, *source_event)?;
+            }
             OrderActionV1::MaintenanceCheckBySide {
                 authority,
                 position_side,

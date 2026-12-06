@@ -200,7 +200,13 @@ impl CarrySessionV1 {
             && operations
                 .iter()
                 .any(|op| matches!(op.kind, FinancialOperationKindV1::SpotFill { .. }));
-        let before_candidate = if spot_candidate {
+        let new_potential_debit = self
+            .order_quota_base(candidate)?
+            .is_some_and(|base| self.uses_okx_order_quota((physical, base)))
+            && operations
+                .iter()
+                .any(|op| matches!(op.kind, FinancialOperationKindV1::Borrow { .. }));
+        let before_candidate = if spot_candidate || new_potential_debit {
             Some(assess_risk_v1(&self.account, &request, &ladder)?)
         } else {
             None
@@ -228,7 +234,7 @@ impl CarrySessionV1 {
             {
                 return invalid("venue Binance uniMMR requires reduce-only");
             }
-            if spot_candidate {
+            if spot_candidate || new_potential_debit {
                 check_transition(before, working, account_scope)?;
             }
             if repriced_pending {
@@ -380,10 +386,66 @@ impl CarrySessionV1 {
                 required_remainder: Vec::new(),
             });
             self.validate_financial_dependency(&operation)?;
+            let mut packet = Vec::new();
+            if let Some(base) = self.order_quota_base(pending)?
+                && self.uses_okx_order_quota((pending.place.account, base))
+            {
+                let owned = self.order_quota_owned(pending, base)?;
+                let draw = lots.saturating_sub(owned);
+                if draw > 0 {
+                    let mut identity = || -> FinancialResult<u64> {
+                        loop {
+                            next_id = next_id.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+                            if next_id >= (1_u64 << 62) {
+                                return Err(FinancialErrorV1::Capacity);
+                            }
+                            if !self.account.applied.contains_key(&next_id)
+                                && self
+                                    .account
+                                    .source_applied
+                                    .range((next_id, 0)..=(next_id, u32::MAX))
+                                    .next()
+                                    .is_none()
+                                && used_ids.insert(next_id)
+                            {
+                                return Ok(next_id);
+                            }
+                        }
+                    };
+                    let mut stage = |kind| -> FinancialResult<()> {
+                        let id = identity()?;
+                        packet.push(FinancialOperationV1 {
+                            operation_id: id,
+                            source_event_id: id,
+                            kind,
+                            reservation: None,
+                            fees: Vec::new(),
+                            ..operation.clone()
+                        });
+                        Ok(())
+                    };
+                    if let Some(id) = pending.reservation_id {
+                        stage(FinancialOperationKindV1::Release { id })?;
+                    }
+                    stage(FinancialOperationKindV1::Borrow {
+                        account: pending.place.account,
+                        amount: ResourceAmountV1 {
+                            currency: base,
+                            count: draw,
+                        },
+                    })?;
+                    operation.reservation = None;
+                    // The projected fill must follow its released reserve and loan.
+                    let id = identity()?;
+                    operation.operation_id = id;
+                    operation.source_event_id = id;
+                }
+            }
+            packet.push(operation);
             request.commitments.push(RiskCommitmentV1 {
                 commitment_id: pending.place.order_id,
                 account: pending.place.account,
-                operations: vec![operation],
+                operations: packet,
                 // The exact fill is valued in every subset. Do not also invent
                 // an order margin charge from notional or a reservation amount.
                 initial_charge: 0.0,

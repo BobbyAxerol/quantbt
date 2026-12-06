@@ -79,7 +79,7 @@ pub(crate) fn lower_request(
                         false
                     }
                     CarryActionV1::BorrowTerms { terms, .. } => {
-                        !loan_authority || terms.law.order_quota().is_some()
+                        !loan_authority || (terms.law.order_quota().is_some() && !okx_account)
                     }
                     CarryActionV1::Borrow { .. }
                     | CarryActionV1::Repay { .. }

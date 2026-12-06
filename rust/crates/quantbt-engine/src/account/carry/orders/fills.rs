@@ -203,7 +203,7 @@ impl CarrySessionV1 {
             )?);
             next.reservation_id = Some(reservation_id);
         }
-        if quota.is_none()
+        if quota.is_none_or(|base| self.uses_okx_order_quota((old.place.account, base)))
             && let Err(error) = self.check_order_risk(&old, &operations, event.available_at)
         {
             return match error {

@@ -336,6 +336,8 @@ BINANCE_COIN_BAND_CAPABILITY = "financial_binance_coin_m_banded_orders_v1"
 
 OKX_OPTIONS_MARGIN_CAPABILITY = "financial_okx_options_margin_v1"
 OKX_ACCOUNT_MARGIN_CAPABILITY = "financial_okx_account_margin_v1"
+OKX_PENDING_SPOT_CAPABILITY = "financial_okx_pending_spot_offset_v1"
+OKX_POTENTIAL_BORROW_CAPABILITY = "financial_okx_potential_borrow_v1"
 
 
 def uses_okx_options_margin(request):
@@ -358,6 +360,7 @@ def uses_okx_account_margin(request):
 
 def required_okx_options_capabilities(financial):
     from ..contracts._shared import require_digest
+    from .carry import order_quota_capabilities
     from .financial_audit import FinancialAuditedReplayRequestV2
     from .order_risk_observations import OrderRiskObservationPlanV2
 
@@ -404,7 +407,9 @@ def required_okx_options_capabilities(financial):
     ):
         raise ValueError("OKX options margin requires typed risk units and contract charges")
     capability = OKX_ACCOUNT_MARGIN_CAPABILITY if dynamic else OKX_OPTIONS_MARGIN_CAPABILITY
-    return (capability, "financial_stream_committed_risk_report_v1")
+    spot_caps = (OKX_PENDING_SPOT_CAPABILITY,) if dynamic and profile.spot_offsets else ()
+    loan_caps = (OKX_POTENTIAL_BORROW_CAPABILITY,) if dynamic and order_quota_capabilities(financial.carry_bundle) else ()
+    return (capability, "financial_stream_committed_risk_report_v1", *spot_caps, *loan_caps)
 
 
 def uses_binance_account_margin(request):

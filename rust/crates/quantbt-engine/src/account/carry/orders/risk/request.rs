@@ -154,7 +154,9 @@ fn candidate_account_inner(
             FinancialOperationKindV1::PositionFill { account, .. }
             | FinancialOperationKindV1::PositionFillBySide { account, .. }
             | FinancialOperationKindV1::SpotFill { account, .. }
-            | FinancialOperationKindV1::Fee { account } => *account,
+            | FinancialOperationKindV1::Fee { account }
+            | FinancialOperationKindV1::Borrow { account, .. }
+            | FinancialOperationKindV1::AccrueInterest { account, .. } => *account,
             FinancialOperationKindV1::Reserve(reservation) => reservation.account,
             FinancialOperationKindV1::Release { id } => account
                 .state()

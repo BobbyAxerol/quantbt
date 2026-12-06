@@ -55,3 +55,25 @@ def test_missing_mark_can_use_synchronous_bid_ask_and_crossed_quote_is_rejected(
     assert fit((without_mark,)).option(option(100., YEAR), family=FAMILY).volatility.value == pytest.approx(.3)
     with pytest.raises(ValueError, match="crossed"):
         fit((replace(without_mark, bid_vol=ask, ask_vol=bid),))
+
+
+def test_calibrated_option_drives_black76_grid_consumed_by_native_account():
+    from quantbt.options.margin_grid import OkxBlack76ShockV1, okx_black76_stress_frame
+    from tests.q12116.test_native_maintenance_price_grid import _simulate
+
+    from .test_venue_account_successor import account_policy, okx_point
+
+    surface = fit((quote(YEAR, 0., .2),))
+    calibrated = surface.option(option(100., YEAR), family=FAMILY)
+
+    def builder(anchor, scenarios):
+        shocks = tuple(OkxBlack76ShockV1(scenario_id=row.scenario_id, instrument=0,
+                                      volatility_shift=.2 if row.scenario_id == 1 else 0.)
+                       for row in scenarios)
+        return (okx_black76_stress_frame(anchor, scenarios, (calibrated,), shocks),)
+
+    request = account_policy(modeled_grids=builder)
+    point = okx_point(_simulate(request))
+    assert point.available and point.grid_as_of_ns == 0
+    assert point.economic_nav == pytest.approx(84.0688650891884)
+    assert point.maintenance_margin > 0.

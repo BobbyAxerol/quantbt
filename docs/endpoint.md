@@ -2828,21 +2828,36 @@ evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLI
   for quote and base premiums. Native valuation selects the dated frame only when its
   marks and asset indices match committed observations. The report
   includes the grid clock, held spot actually used and the initial
-  and maintenance components of MR8 from native principal and
-  interest. Pending-order checks use the derivatives-only bound.
+  and maintenance components of MR8. The account checks stress with
+  and without spot offsets across reachable working-order completion
+  states. A scoped native borrow quota can support fixed-lot resting
+  spot sells with quote-currency fees. Their uncovered amount appears
+  as `MR8_potential_usd`. Fill posts only the amount actually drawn,
+  and effective cancel releases the unused quota.
+- `quantbt.options.venue_iv.fit_okx_option_summary_iv` fits a dated
+  surface from one OKX option family using mark volatility or
+  synchronous bid and ask volatility. Pass the fitted input into
+  `okx_black76_stress_frame`. Interpolation uses total variance within
+  the supplied strike and expiry coverage.
+  [OKX option market data](https://www.okx.com/docs-v5/en/#rest-api-market-data-get-option-market-data).
 - `financial_binance_coin_m_account_margin_v1` includes existing net
   inverse positions in the same Binance account assessment. Use the
   `inverse_settlement_notional` schedule with cap and deduction in
   settlement coin. Native UPL, IM and MM use reciprocal mark
   arithmetic and the asset index. Ordinary spot and USD-M orders
   share the resulting admission budget. A COIN-M binding can execute
-  fixed-lot IOC/FOK at one declared tick with native coin settlement
-  and reciprocal notional fees.
+  fixed-lot IOC/FOK at one declared tick or on a declared band.
+  A band with distinct positive bounds also supports fixed-lot GTC,
+  partial fills, amend and cancel. Fees and realized PnL settle in coin.
+  Reserve accounts for the price floor and partial-fill rounding.
 - `bind_venue_liquidation_sequence` turns an ordered list of permitted
   quotes into modeled account closeout steps. The native owner
   applies its venue threshold, uses only the quote bound to that
-  step, and rechecks account risk at each step. Quote replacement,
-  unavailable observations, and recovery can leave a step unfilled.
+  step, and rechecks account risk at each step. The Binance
+  quote-bound route cancels working Cross Margin spot orders at the
+  threshold, releases their reserves, and checks recovery before
+  attempting the futures IOC. Quote replacement, unavailable
+  observations, and recovery can leave a step unfilled.
 
 [HP10 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--chạy-chung-settlement-mandate-và-mở-rộng-venue-risk).
 

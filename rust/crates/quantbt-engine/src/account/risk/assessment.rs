@@ -13,7 +13,12 @@ pub fn assess_risk_v1(
     validate_risk_request_v1(account, request)?;
     liquidity::validate_ladder(account, carry_ladder)?;
     let actual = snapshot(account, request, carry_ladder, 0)?;
-    let completion_paths = envelope::completion_paths(account, request, carry_ladder, &actual)?;
+    let mut completion_paths = envelope::completion_paths(account, request, carry_ladder, &actual)?;
+    super::okx_account::select_completion_branch(&mut completion_paths)?;
+    let actual = completion_paths
+        .first()
+        .and_then(|path| path.snapshot.clone())
+        .unwrap_or(actual);
     let projected = completion_paths
         .last()
         .cloned()
@@ -227,14 +232,18 @@ fn snapshot_from_valuation(
             })
             .transpose()?
             .flatten();
-        let okx_options = match usable.map(|p| &p.method) {
+        let (okx_options, okx_spot_alternative) = match usable.map(|p| &p.method) {
             Some(RiskMethodV1::OkxAccount(policy)) => {
-                super::okx_account::assess(account, &base, request, policy)?
+                let report = super::okx_account::assess(
+                    account, &base, request, physical, policy, completed,
+                )?;
+                report.map_or((None, None), |row| (Some(row.derivatives), row.with_spot))
             }
-            Some(RiskMethodV1::OkxOptions(policy)) => {
-                super::okx_options::assess(account, &base, request, &scenarios, policy)?
-            }
-            _ => None,
+            Some(RiskMethodV1::OkxOptions(policy)) => (
+                super::okx_options::assess(account, &base, request, &scenarios, policy)?,
+                None,
+            ),
+            _ => (None, None),
         };
         let margin = if usable.is_some_and(|p| p.method.is_okx_options()) {
             okx_options
@@ -363,6 +372,7 @@ fn snapshot_from_valuation(
             venue_linear: venue,
             binance_account: binance,
             okx_options,
+            okx_spot_alternative,
             nav,
             eligible_collateral: collateral,
             gross_exposure: gross,

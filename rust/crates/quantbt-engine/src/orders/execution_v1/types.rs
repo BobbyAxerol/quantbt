@@ -386,6 +386,10 @@ pub enum OrderActionV1 {
         authority: OrderMaintenanceCheckV1,
         position_side: PositionSideV1,
     },
+    /// Exchange effective cancellation following a native breach decision.
+    VenueMaintenanceCancelWorking {
+        source_event: u64,
+    },
 }
 
 #[derive(
@@ -673,7 +677,10 @@ impl OrderActionV1 {
             Self::CommandArrival(OrderCommandV1 {
                 kind: OrderCommandKindV1::Cancel { .. },
                 ..
-            }) => (Actor::Exchange, Phase::CancelEffective),
+            })
+            | Self::VenueMaintenanceCancelWorking { .. } => {
+                (Actor::Exchange, Phase::CancelEffective)
+            }
             Self::CommandArrival(_) => (Actor::Exchange, Phase::CommandArrival),
             Self::Match { .. }
             | Self::LiquidityMatch { .. }

@@ -190,3 +190,29 @@ risk envelope và ledger. Giữ profile mô phỏng chủ động opt-in.
 | HP11d · OMA | Dùng quan sát IV có bid, ask hoặc mark, cutoff, expiry và instrument scope. Ghim quy tắc hiệu chỉnh, kiểm giá và độ nhạy, từ chối stale, future, ngoài coverage hoặc invalid curve. |
 
 [OKX risk unit và MR8](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Binance PM liquidation](https://www.binance.com/en/support/faq/detail/d0c3558829fa41eabeeaf3c32dbe1dad) · [OKX option market-data fields](https://www.okx.com/docs-v5/en/#rest-api-market-data-get-option-market-data).
+
+#### HP11 · Giới hạn profile và điều kiện mở rộng
+
+- **OKX · Q121/OMA.** Spot-in-use chọn một nhánh định giá cho
+  toàn bộ tổ hợp completion đã nhận. Potential MR8 lấy phần thiếu
+  native theo reserve của lệnh spot sell fixed-lot trong profile
+  có quota. Fill ghi Borrow, debit, phí và proceeds cùng packet.
+  Nợ mở gồm frozen equity của derivative fee/PnL, vốn vay
+  theo tài khoản thực, miễn lãi và forced repayment. Mỗi claim
+  cần oracle theo currency, cutoff và posting.
+- **Binance · Q121.** COIN-M GTC cần band dương cùng lattice.
+  Khớp nhiều giá qua các quote đủ điều kiện, luôn ghi reciprocal
+  PnL và phí bằng coin. Theo dõi các tổ hợp có nhiều settlement,
+  position side hoặc funding COIN-M trên chính profile đó.
+- **Closeout · OMA/Q121.** Binance dùng cancel effective của
+  Cross Margin trước IOC và đánh giá lại uniMMR. Các IOC venue
+  tiêu thụ đúng quote của bước. OKX general reduction đi theo
+  ladder khai báo. DDH1, DDH2 và paired basis hedge cần mandate,
+  quote và oracle theo từng phase. Binance insurance fund, ADL
+  và margin liquidation sau derivatives cần hồ sơ theo owner.
+- **IV · OMA.** Tổng variance nội suy từ dữ liệu option-summary
+  công khai và đi vào Black-76 tại cutoff đã ghim. Cần quan sát
+  cùng thời điểm để nghiệm thu parity surface nội bộ của venue.
+  Trace paper/live tiếp tục theo đúng profile được công bố.
+
+[OKX portfolio margin](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Binance liquidation](https://www.binance.com/en-IN/support/faq/detail/d0c3558829fa41eabeeaf3c32dbe1dad).

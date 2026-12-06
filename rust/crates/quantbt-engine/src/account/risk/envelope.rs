@@ -89,6 +89,9 @@ pub(super) fn validate_credit(
     else {
         return Ok(());
     };
+    let live = ladder
+        .iter()
+        .find(|p| p.account == *physical && p.currency == amount.currency);
     let terms = request
         .planner
         .as_ref()
@@ -98,10 +101,18 @@ pub(super) fn validate_credit(
                 .find(|c| c.account == *physical && c.currency == amount.currency)
         })
         .map(|c| &c.terms)
+        .or_else(|| {
+            let terms = live?.borrow_terms.as_ref()?;
+            (terms.law.order_quota().is_some()
+                && request.profiles.iter().any(|profile| {
+                    profile.account == *physical
+                        && matches!(&profile.method, RiskMethodV1::OkxAccount(policy)
+                        if policy.loans.iter().any(|loan| loan.currency == amount.currency))
+                }))
+            .then_some(terms)
+        })
         .ok_or(FinancialErrorV1::BorrowCapacity)?;
-    if ladder
-        .iter()
-        .find(|p| p.account == *physical && p.currency == amount.currency)
+    if live
         .and_then(|p| p.borrow_terms.as_ref())
         .is_some_and(|actual| actual != terms)
     {

@@ -11,6 +11,7 @@ from .risk import CrossMarginRiskProfileV1, PortfolioMarginRiskProfileV1
 KIND = "order_maintenance_ioc_v1"
 CAPABILITY = KIND
 VENUE_LIQUIDATION_SEQUENCE_CAPABILITY = "order_venue_liquidation_quote_sequence_v1"
+VENUE_LIQUIDATION_CANCEL_CAPABILITY = "order_venue_liquidation_cancel_working_v1"
 LATENCY_CAPABILITY = "order_maintenance_latency_v1"
 BAR1M_REPEATED_CAPABILITY = "bar1m_repeated_maintenance_v1"
 BAR1M_DELAYED_CAPABILITY = "bar1m_delayed_maintenance_v1"
@@ -216,6 +217,7 @@ def required_capabilities(request):
     occupied_frontiers = set()
     quote_by_event = {row.event_id: row for row in orders.opportunities}
     owned_quotes = set()
+    binance_cancel = False
     for event in events:
         validate_maintenance_check(event)
         prior = seen_events.get(event.event_id)
@@ -260,6 +262,7 @@ def required_capabilities(request):
                         or event.available_at - quote.available_at > quote.maximum_age_ns):
                     raise ValueError("venue liquidation requires one qualified quote per IOC")
                 owned_quotes.add(quote.liquidity_id)
+                binance_cancel |= profile.method == "binance_account_margin"
         group = ((True, profile.pool_id) if portfolio or type(profile) is CrossMarginRiskProfileV1
                  else (False, account))
         key = group, event.available_at
@@ -319,4 +322,6 @@ def required_capabilities(request):
             return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY) if cross_minute else capabilities
         return (CAPABILITY, BAR1M_REPEATED_CAPABILITY, *settlement_caps)
     sequence_caps = (VENUE_LIQUIDATION_SEQUENCE_CAPABILITY,) if owned_quotes else ()
+    if binance_cancel:
+        sequence_caps += (VENUE_LIQUIDATION_CANCEL_CAPABILITY,)
     return (CAPABILITY, *settlement_caps, *sequence_caps)

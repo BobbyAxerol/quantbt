@@ -184,7 +184,7 @@ def test_ordinary_gross_maintenance_quote_cause_keeps_its_existing_contract():
     assert _fills(_simulate(request)) == [(51, 0, 10, -2, "100")]
 
 
-def test_okx_reports_held_spot_offset_and_bounds_working_orders_by_derivatives():
+def test_okx_selects_one_spot_branch_for_held_and_working_order_states():
     from tests.q12116.test_modeled_immediate_match_frontier import _command
 
     offset = OkxSpotOffsetV1(unit_id=1, currency=2, maximum_spot_in_use=.75)
@@ -194,9 +194,9 @@ def test_okx_reports_held_spot_offset_and_bounds_working_orders_by_derivatives()
     open_book = replace(data.order_bundle, scheduled_commands=(command,))
     working = _simulate(FinancialExecutionRequestV1(financial=replace(data, order_bundle=open_book)))
     projected = working.portfolio_risk_snapshot(account=0, required_profile="okx_account_margin")
-    assert projected.actual.maintenance_margin == 25.
-    assert dict(projected.actual.venue_components)["unit_1_spot_in_use"] == 0.
-    assert projected.declared_all_completed.values.maintenance_margin == 34.5
+    assert projected.actual.maintenance_margin == 17.5
+    assert dict(projected.actual.venue_components)["unit_1_spot_in_use"] == .75
+    assert projected.declared_all_completed.values.maintenance_margin == 27.
 
 
 def test_okx_black76_builder_reprices_volatility_with_observed_inputs():
@@ -216,3 +216,116 @@ def test_okx_black76_builder_reprices_volatility_with_observed_inputs():
     assert base_grid.anchor.marks[0].value == pytest.approx(.07965567455405804)
     assert base_grid.scenarios[0].frame.marks[0].value == pytest.approx(.15851941887820605)
     assert base_grid.deltas[0] is None
+
+
+def test_okx_working_loan_reserves_mr8_without_posting_and_draws_only_at_fill():
+    from quantbt.core.order_execution import OrderExecutionCommand, OrderExecutionFee
+    from quantbt.core.risk import OKX_POTENTIAL_BORROW_CAPABILITY
+    from tests.q12116.test_modeled_immediate_match_frontier import _command
+
+    terms = replace(loan_event(80, 1, "borrow_terms", (0, 2, 10, 0, 10, 0, 1000)),
+                    law=f"order_quota_per_period:{'a' * 64}:1")
+    order = _command(40, 3, 0, -1, 3, 100)
+    order = replace(order, command=replace(order.command, symbol=2))
+    quote = replace(_quote(65, 12, -1, 2, 100), symbol=2)
+    cancel = replace(order, event_id=10041, source_id=20041, economic_at=16, available_at=16,
+                     received_at=16, command=OrderExecutionCommand(command_id=41, order_id=40, action="cancel"))
+    def request(horizon, *, cash=100):
+        data = account_policy(coin=1, cash=cash, horizon=horizon, events=(terms,)).financial
+        base = data.order_bundle.instruments[0]
+        fee = OrderExecutionFee(currency=1, basis="native_per_lot", rate="1", minimum_count=0)
+        spot = replace(base, symbol=2, kind="spot", instrument=None, base=2, quote=1,
+                       maker_fees=(fee,), taker_fees=(fee,))
+        book = replace(data.order_bundle, instruments=(*data.order_bundle.instruments, spot),
+                       scheduled_commands=(order, cancel) if horizon >= 16 else (order,),
+                       opportunities=(quote,) if horizon >= 12 else ())
+        return FinancialExecutionRequestV1(financial=replace(data, order_bundle=book))
+
+    initial = request(10)
+    assert OKX_POTENTIAL_BORROW_CAPABILITY in initial.handshake.required_capabilities
+    with NativeFinancialStreamSessionV2(initial) as session:
+        _advance(session)
+        held = session.result()
+        packet = session.checkpoint(caller_schema="test.okx.quota", caller_state=b"held")
+    assert dict(okx_point(held).venue_components)["MR8_potential_usd"] == 200.
+    assert dict(okx_point(held).venue_components)["MR8_IM_usd"] == 50.
+    assert dict(okx_point(held).venue_components)["MR8_MM_usd"] == 40.
+    assert next(x for x in _rows(held, "account.terminal_balances") if x["currency"] == 2)["principal"] == 0
+    partial, caller = NativeFinancialStreamSessionV2.restore(initial, packet,
+        expected_sha256=sha256(packet).hexdigest(), caller_schema="test.okx.quota")
+    with partial:
+        assert caller == b"held"
+        partial.append(request(15), expected_generation=0)
+        _advance(partial)
+        filled = partial.result()
+        partial.append(request(30), expected_generation=1)
+        _advance(partial)
+        canceled = partial.result(finalize=True)
+    fills = [(row["correlation_id"], row["economic_at"], row["base_count"], row["price"])
+             for row in _rows(filled, "account.operations") if row["kind"] == "SpotFill"]
+    assert fills == [(40, 12, -2, "100")]
+    assert [(fee["currency"], fee["count"]) for fee in _rows(filled, "account.fees")] == [(1, 2)]
+    assert dict(okx_point(filled).venue_components)["MR8_potential_usd"] == 100.
+    assert dict(okx_point(filled).venue_components)["MR8_IM_usd"] == 50.
+    assert dict(okx_point(canceled).venue_components)["MR8_potential_usd"] == 0.
+    assert dict(okx_point(canceled).venue_components)["MR8_IM_usd"] == 25.
+    assert next(x for x in _rows(canceled, "account.terminal_balances") if x["currency"] == 2)["principal"] == 1
+    rejected = _simulate(request(30, cash=1))
+    assert not any(row["kind"] in ("SpotFill", "Borrow") for row in _rows(rejected, "account.operations"))
+    assert any(rejected.native.order_execution.report_reasons)
+
+
+@pytest.mark.parametrize("mark,stages", ((100., ()), (79., ("cancel",)), (77.3, ("cancel", "ioc"))))
+def test_binance_cancels_cross_margin_open_loss_before_futures_ioc(mark, stages):
+    from quantbt.core.order_maintenance import VENUE_LIQUIDATION_CANCEL_CAPABILITY
+    from tests.q12116.test_modeled_immediate_match_frontier import _command
+
+    order = _command(40, 1, 0, 1, 1, 150)
+    order = replace(order, command=replace(order.command, symbol=2))
+    observation = replace(loan_event(88, 6, "mark", (0, 1000)), reference=str(mark), revision=2)
+    other = _command(41, 2, 0, 1, 1, 75)
+    other = replace(other, command=replace(other.command, symbol=2))
+    base = portfolio(cash=230, positions=((0, 10),), quote_haircut=.82,
+                     commands=(order, other), events=(observation,))
+    step = VenueLiquidationStepV1(quote=replace(_quote(51, 8, -1, 2, 100), maximum_age_ns=5),
+        at_ns=10, check_event_id=951, order_id=51, task_id=51, command_id=51, maximum_lots=2)
+    request = bind_venue_liquidation_sequence(base, source_id=1200, account=0, steps=(step,))
+    assert VENUE_LIQUIDATION_CANCEL_CAPABILITY in request.handshake.required_capabilities
+    with NativeFinancialStreamSessionV2(request) as owner:
+        _advance(owner)
+        result = owner.result()
+        packet = owner.checkpoint(caller_schema="test.venue.closeout", caller_state=b"staged")
+    restored, caller = NativeFinancialStreamSessionV2.restore(request, packet,
+        expected_sha256=sha256(packet).hexdigest(), caller_schema="test.venue.closeout")
+    with restored:
+        assert caller == b"staged"
+        cold = restored.result(finalize=True)
+    terminal_count = result.native.order_execution.report_reasons.count("VENUE_MAINTENANCE_CANCEL_WORKING")
+    canceled = "cancel" in stages
+    assert terminal_count == 2 * canceled
+    point = binance_point(result)
+    open_loss = dict(point.venue_components)["open_loss_usd"]
+    assert open_loss == (0. if canceled else pytest.approx(28.123))
+    assert tuple(row[0] for row in _fills(result)) == ((51,) if "ioc" in stages else ())
+    assert _fills(cold) == _fills(result)
+    assert binance_point(cold) == point
+
+
+def test_okx_rejects_spot_relief_when_the_whole_completion_branch_is_worse():
+    from tests.q12116.test_modeled_immediate_match_frontier import _command
+
+    def dislocated(anchor, scenarios):
+        def stress(row):
+            fx = row.frame.fx[:2] + (replace(row.frame.fx[2], value=80.),)
+            return replace(row, frame=replace(row.frame, fx=fx))
+        return (OkxStressFrameV1(anchor=anchor, scenarios=tuple(map(stress, scenarios)),
+                                 deltas=(.5, None)),)
+
+    offset = OkxSpotOffsetV1(unit_id=1, currency=2, maximum_spot_in_use=.75)
+    data = account_policy(coin=1, offsets=(offset,), modeled_grids=dislocated).financial
+    book = replace(data.order_bundle, scheduled_commands=(_command(40, 1, 0, -1, 1, 10),))
+    result = _simulate(FinancialExecutionRequestV1(financial=replace(data, order_bundle=book)))
+    report = result.portfolio_risk_snapshot(account=0, required_profile="okx_account_margin")
+    assert dict(report.actual.venue_components)["unit_1_spot_in_use"] == 0.
+    assert report.actual.maintenance_margin == 25.
+    assert report.declared_all_completed.values.maintenance_margin == 34.5

@@ -127,12 +127,19 @@ pub(super) fn validate(
     Ok(())
 }
 
+pub(super) struct AccountRiskBranches {
+    pub(super) derivatives: RiskOkxOptionsAssessmentV1,
+    pub(super) with_spot: Option<RiskOkxOptionsAssessmentV1>,
+}
+
 pub(super) fn assess(
     account: &FinancialAccountV1,
     base: &FinancialValuationV1,
     request: &RiskRequestV1,
+    physical: quantbt_domain::ids::AccountId,
     policy: &RiskOkxAccountPolicyV1,
-) -> FinancialResult<Option<RiskOkxOptionsAssessmentV1>> {
+    completed: u16,
+) -> FinancialResult<Option<AccountRiskBranches>> {
     let frame = &request.frame;
     let Some(grid) = policy
         .grids
@@ -166,15 +173,13 @@ pub(super) fn assess(
     else {
         return Ok(None);
     };
-    // Holds can take the smaller branch. During admission use the
-    // derivatives-only bound across every pending completion state; taking
-    // a separate min per state could understate the venue's min-of-maxima.
-    if request.commitments.is_empty() && !policy.spot_offsets.is_empty() {
-        let Some(offsets) = spot_offsets(account, base, policy, grid)? else {
-            return Ok(None);
-        };
-        if !offsets.is_empty() {
-            let Some(with_spot) = assess_grid(
+    let mut with_spot = if policy.spot_offsets.is_empty() {
+        None
+    } else if let Some(offsets) = spot_offsets(account, base, policy, grid)? {
+        if offsets.is_empty() {
+            Some(result.clone())
+        } else {
+            assess_grid(
                 account,
                 base,
                 frame,
@@ -183,27 +188,46 @@ pub(super) fn assess(
                 &policy.units,
                 &offsets,
             )?
-            else {
-                return Ok(None);
-            };
-            if with_spot.maintenance_margin < result.maintenance_margin {
-                result = with_spot;
+        }
+    } else {
+        // A missing delta cannot justify spot relief in the envelope.
+        None
+    };
+    let mut potential = BTreeMap::new();
+    for (index, packet) in request.commitments.iter().enumerate() {
+        if packet.account != physical || completed & (1 << index) != 0 {
+            continue;
+        }
+        for operation in &packet.operations {
+            if let FinancialOperationKindV1::Borrow { account, amount } = &operation.kind
+                && *account == physical
+            {
+                let count = potential.entry(amount.currency).or_insert(0_i64);
+                *count = add(*count, amount.count)?;
             }
         }
     }
-    for asset in &base.exposures {
-        let liability = finite(asset.principal + asset.interest)?;
+    for (i, currency) in account.plan.currencies.iter().enumerate() {
+        let currency_id = quantbt_domain::ids::CurrencyId(i as u16);
+        let actual = base
+            .exposures
+            .iter()
+            .find(|asset| asset.currency == currency_id)
+            .map_or(0., |asset| asset.principal + asset.interest);
+        let units = decimal_float(
+            currency
+                .quantum
+                .amount(potential.get(&currency_id).copied().unwrap_or(0))?,
+        )?;
+        let liability = finite(actual + units)?;
         if liability == 0. {
             continue;
         }
         let terms = policy
             .loans
             .iter()
-            .find(|terms| terms.currency == asset.currency);
-        let index = current_price(
-            frame.fx_to_reporting[asset.currency.0 as usize],
-            frame.as_of,
-        );
+            .find(|terms| terms.currency == currency_id);
+        let index = current_price(frame.fx_to_reporting[i], frame.as_of);
         let Some((terms, index)) = terms.zip(index) else {
             return Ok(None);
         };
@@ -214,15 +238,27 @@ pub(super) fn assess(
         else {
             return Ok(None);
         };
+        result.borrow_potential = finite(result.borrow_potential + units * index)?;
         result.borrow_initial =
             finite(result.borrow_initial + liability * terms.initial_rate * index)?;
         result.borrow_maintenance =
             finite(result.borrow_maintenance + liability * tier.factor * index)?;
     }
-    result.grid_as_of = grid.anchor.as_of;
-    result.initial_margin = finite(result.initial_margin + result.borrow_initial)?;
-    result.maintenance_margin = finite(result.maintenance_margin + result.borrow_maintenance)?;
-    Ok(Some(result))
+    if let Some(spot) = &mut with_spot {
+        spot.borrow_potential = result.borrow_potential;
+        spot.borrow_initial = result.borrow_initial;
+        spot.borrow_maintenance = result.borrow_maintenance;
+    }
+    for assessment in std::iter::once(&mut result).chain(with_spot.iter_mut()) {
+        assessment.grid_as_of = grid.anchor.as_of;
+        assessment.initial_margin = finite(assessment.initial_margin + assessment.borrow_initial)?;
+        assessment.maintenance_margin =
+            finite(assessment.maintenance_margin + assessment.borrow_maintenance)?;
+    }
+    Ok(Some(AccountRiskBranches {
+        derivatives: result,
+        with_spot,
+    }))
 }
 
 fn spot_offsets(
@@ -275,4 +311,51 @@ fn spot_offsets(
         }
     }
     Ok(Some(output))
+}
+
+/// Choose one portfolio branch before inspecting individual masks. Taking a
+/// separate minimum per mask understates the venue's minimum of maxima.
+/// Enumerating the existing completion family additionally covers mixed fills.
+pub(super) fn select_completion_branch(paths: &mut [RiskCompletionPathV1]) -> FinancialResult<()> {
+    use super::assessment::{merge_flags, status};
+
+    let mut worst_derivatives = 0.0_f64;
+    let mut worst_spot = 0.0_f64;
+    // OKX account scope is one native account. Other risk methods have no alternate.
+    for snapshot in paths.iter().filter_map(|path| path.snapshot.as_ref()) {
+        let [unit] = snapshot.units.as_slice() else {
+            return Ok(());
+        };
+        let (Some(a), Some(b)) = (&unit.okx_options, &unit.okx_spot_alternative) else {
+            return Ok(());
+        };
+        if unit.flags.unavailable {
+            return Ok(());
+        }
+        worst_derivatives = worst_derivatives.max(a.maintenance_margin - a.borrow_maintenance);
+        worst_spot = worst_spot.max(b.maintenance_margin - b.borrow_maintenance);
+    }
+    if worst_spot >= worst_derivatives {
+        return Ok(());
+    }
+    for snapshot in paths.iter_mut().filter_map(|path| path.snapshot.as_mut()) {
+        let unit = &mut snapshot.units[0];
+        let spot = unit
+            .okx_spot_alternative
+            .take()
+            .expect("qualified completion branch");
+        let collateral = unit.eligible_collateral.expect("available risk");
+        unit.initial_margin = Some(spot.initial_margin);
+        unit.maintenance_margin = Some(spot.maintenance_margin);
+        unit.initial_shortfall = Some(finite(spot.initial_margin - collateral)?.max(0.0));
+        unit.maintenance_shortfall = Some(finite(spot.maintenance_margin - collateral)?.max(0.0));
+        unit.flags.margin_breach = unit.initial_shortfall.is_some_and(|v| v > 0.)
+            || unit.maintenance_shortfall.is_some_and(|v| v > 0.);
+        unit.status = status(&unit.flags);
+        unit.okx_options = Some(spot);
+        snapshot.flags = RiskFlagsV1::default();
+        merge_flags(&mut snapshot.flags, &unit.flags);
+        snapshot.status = status(&snapshot.flags);
+    }
+    Ok(())
 }

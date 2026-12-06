@@ -84788,3 +84788,14 @@ IV dùng markVol OKX hoặc bid/ask đồng bộ, nội suy total variance
 theo log-forward moneyness và tenor. Giữ cutoff, nguồn, expiry
 và guard ngoài coverage. [COIN-M](../tests/risk_q12107/test_binance_account_margin.py) ·
 [OKX IV](../tests/risk_q12107/test_okx_venue_iv.py)
+
+**HP11a/c source.** 37 ca tập trung đạt trên ELF mới. Với spot
+sell ba lots và một lot có sẵn, potential MR8 là 200 USD khi lệnh
+đang chờ, principal vẫn bằng 0. Partial bán hai lots sau cold
+restore ghi một lot nợ và hai native counts phí. Hủy trả quota
+còn lại. Spot offset hoạt động trên cả held và pending, có đối
+chứng mất tương quan. Binance tách quyết định breach, hủy tại
+clock exchange và xét IOC lại. Hai ca breach kiểm cả recovery
+sau hủy và trường hợp vẫn cần IOC. Docs endpoint và roster
+installed đã cập nhật. [Ca nghiệm thu](../tests/risk_q12107/test_venue_account_successor.py) ·
+[IV vào native grid](../tests/risk_q12107/test_okx_venue_iv.py)

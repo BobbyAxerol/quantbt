@@ -177,6 +177,7 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
             let components = PyDict::new(py);
             if expanded {
                 d.set_item("grid_as_of_ns", report.grid_as_of)?;
+                components.set_item("MR8_potential_usd", report.borrow_potential)?;
                 components.set_item("MR8_IM_usd", report.borrow_initial)?;
                 components.set_item("MR8_MM_usd", report.borrow_maintenance)?;
             }
