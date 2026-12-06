@@ -84799,3 +84799,10 @@ clock exchange và xét IOC lại. Hai ca breach kiểm cả recovery
 sau hủy và trường hợp vẫn cần IOC. Docs endpoint và roster
 installed đã cập nhật. [Ca nghiệm thu](../tests/risk_q12107/test_venue_account_successor.py) ·
 [IV vào native grid](../tests/risk_q12107/test_okx_venue_iv.py)
+
+**HP11a · Quota trong partial fill.** Cả hai trạng thái trước
+và sau packet mang phần quota của working remainder. Kiểm ca
+đổi mark sau admission với NAV 108, IM 107,5 và potential
+300 USD. ELF trước ghi Borrow và SpotFill trong ca này.
+ELF sửa từ chối tại risk gate, không ghi hai posting. Roster
+source đạt 38/38. [Regression](../tests/risk_q12107/test_venue_account_successor.py)

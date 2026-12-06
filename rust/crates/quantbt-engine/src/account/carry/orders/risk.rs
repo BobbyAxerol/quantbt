@@ -19,7 +19,7 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         at: i64,
     ) -> FinancialResult<()> {
-        self.check_order_risk_inner(candidate, operations, at, false, false)
+        self.check_order_risk_inner(candidate, operations, at, false, false, None)
     }
 
     pub(super) fn check_depth_order_risk(
@@ -28,7 +28,7 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         at: i64,
     ) -> FinancialResult<()> {
-        self.check_order_risk_inner(candidate, operations, at, true, false)
+        self.check_order_risk_inner(candidate, operations, at, true, false, None)
     }
 
     pub(super) fn check_modeled_maintenance_risk(
@@ -37,16 +37,17 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         at: i64,
     ) -> FinancialResult<()> {
-        self.check_order_risk_inner(candidate, operations, at, true, true)
+        self.check_order_risk_inner(candidate, operations, at, true, true, None)
     }
 
-    fn check_order_risk_inner(
+    pub(super) fn check_order_risk_inner(
         &self,
         candidate: &NativeOrderV1,
         operations: &[FinancialOperationV1],
         at: i64,
         allow_price_levels: bool,
         modeled_maintenance: bool,
+        working_quota: Option<(BalanceKeyV1, i64)>,
     ) -> FinancialResult<()> {
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
@@ -200,9 +201,10 @@ impl CarrySessionV1 {
             && operations
                 .iter()
                 .any(|op| matches!(op.kind, FinancialOperationKindV1::SpotFill { .. }));
-        let new_potential_debit = self
-            .order_quota_base(candidate)?
-            .is_some_and(|base| self.uses_okx_order_quota((physical, base)))
+        let new_potential_debit = working_quota.is_none()
+            && self
+                .order_quota_base(candidate)?
+                .is_some_and(|base| self.uses_okx_order_quota((physical, base)))
             && operations
                 .iter()
                 .any(|op| matches!(op.kind, FinancialOperationKindV1::Borrow { .. }));
@@ -218,7 +220,8 @@ impl CarrySessionV1 {
             initial_charge: 0.0,
             maintenance_charge: 0.0,
         });
-        let report = assess_risk_v1(&self.account, &request, &ladder)?;
+        let report =
+            assess_risk_with_working_quota(&self.account, &request, &ladder, working_quota)?;
         check_reduce_only_completions(&report, &reductions)?;
         // Q121-07 enumerates masks in ascending order, with the candidate last
         // in each packet sequence. No extra account-fork loop is needed here.

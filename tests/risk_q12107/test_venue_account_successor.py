@@ -218,9 +218,8 @@ def test_okx_black76_builder_reprices_volatility_with_observed_inputs():
     assert base_grid.deltas[0] is None
 
 
-def test_okx_working_loan_reserves_mr8_without_posting_and_draws_only_at_fill():
+def quota_request(horizon, *, cash=100, coin=1, extra_events=(), grids=None):
     from quantbt.core.order_execution import OrderExecutionCommand, OrderExecutionFee
-    from quantbt.core.risk import OKX_POTENTIAL_BORROW_CAPABILITY
     from tests.q12116.test_modeled_immediate_match_frontier import _command
 
     terms = replace(loan_event(80, 1, "borrow_terms", (0, 2, 10, 0, 10, 0, 1000)),
@@ -230,18 +229,22 @@ def test_okx_working_loan_reserves_mr8_without_posting_and_draws_only_at_fill():
     quote = replace(_quote(65, 12, -1, 2, 100), symbol=2)
     cancel = replace(order, event_id=10041, source_id=20041, economic_at=16, available_at=16,
                      received_at=16, command=OrderExecutionCommand(command_id=41, order_id=40, action="cancel"))
-    def request(horizon, *, cash=100):
-        data = account_policy(coin=1, cash=cash, horizon=horizon, events=(terms,)).financial
-        base = data.order_bundle.instruments[0]
-        fee = OrderExecutionFee(currency=1, basis="native_per_lot", rate="1", minimum_count=0)
-        spot = replace(base, symbol=2, kind="spot", instrument=None, base=2, quote=1,
-                       maker_fees=(fee,), taker_fees=(fee,))
-        book = replace(data.order_bundle, instruments=(*data.order_bundle.instruments, spot),
-                       scheduled_commands=(order, cancel) if horizon >= 16 else (order,),
-                       opportunities=(quote,) if horizon >= 12 else ())
-        return FinancialExecutionRequestV1(financial=replace(data, order_bundle=book))
+    events = (terms, *(event for event in extra_events if event.available_at <= horizon))
+    data = account_policy(coin=coin, cash=cash, horizon=horizon, events=events, modeled_grids=grids).financial
+    base = data.order_bundle.instruments[0]
+    fee = OrderExecutionFee(currency=1, basis="native_per_lot", rate="1", minimum_count=0)
+    spot = replace(base, symbol=2, kind="spot", instrument=None, base=2, quote=1,
+                   maker_fees=(fee,), taker_fees=(fee,))
+    book = replace(data.order_bundle, instruments=(*data.order_bundle.instruments, spot),
+                   scheduled_commands=(order, cancel) if horizon >= 16 else (order,),
+                   opportunities=(quote,) if horizon >= 12 else ())
+    return FinancialExecutionRequestV1(financial=replace(data, order_bundle=book))
 
-    initial = request(10)
+
+def test_okx_working_loan_reserves_mr8_without_posting_and_draws_only_at_fill():
+    from quantbt.core.risk import OKX_POTENTIAL_BORROW_CAPABILITY
+
+    initial = quota_request(10)
     assert OKX_POTENTIAL_BORROW_CAPABILITY in initial.handshake.required_capabilities
     with NativeFinancialStreamSessionV2(initial) as session:
         _advance(session)
@@ -255,10 +258,10 @@ def test_okx_working_loan_reserves_mr8_without_posting_and_draws_only_at_fill():
         expected_sha256=sha256(packet).hexdigest(), caller_schema="test.okx.quota")
     with partial:
         assert caller == b"held"
-        partial.append(request(15), expected_generation=0)
+        partial.append(quota_request(15), expected_generation=0)
         _advance(partial)
         filled = partial.result()
-        partial.append(request(30), expected_generation=1)
+        partial.append(quota_request(30), expected_generation=1)
         _advance(partial)
         canceled = partial.result(finalize=True)
     fills = [(row["correlation_id"], row["economic_at"], row["base_count"], row["price"])
@@ -270,9 +273,31 @@ def test_okx_working_loan_reserves_mr8_without_posting_and_draws_only_at_fill():
     assert dict(okx_point(canceled).venue_components)["MR8_potential_usd"] == 0.
     assert dict(okx_point(canceled).venue_components)["MR8_IM_usd"] == 25.
     assert next(x for x in _rows(canceled, "account.terminal_balances") if x["currency"] == 2)["principal"] == 1
-    rejected = _simulate(request(30, cash=1))
+    rejected = _simulate(quota_request(30, cash=1))
     assert not any(row["kind"] in ("SpotFill", "Borrow") for row in _rows(rejected, "account.operations"))
     assert any(rejected.native.order_execution.report_reasons)
+
+
+def test_okx_partial_fill_risk_keeps_mr8_for_the_unfilled_leaf():
+    def grids(anchor, scenarios):
+        def shifted(frame):
+            option, linear = frame.marks
+            option = replace(option, value=option.value + 5., economic_at=8, available_at=8, revision=2)
+            return replace(frame, as_of=8, marks=(option, linear))
+        return (OkxStressFrameV1(anchor=anchor, scenarios=scenarios, deltas=(.5, None)),
+                OkxStressFrameV1(anchor=shifted(anchor), deltas=(.5, None),
+                    scenarios=tuple(replace(row, frame=shifted(row.frame)) for row in scenarios)))
+
+    new_mark = replace(loan_event(88, 8, "mark", (0, 1000)), reference="15", revision=2)
+    inputs = dict(cash=138, coin=0, extra_events=(new_mark,), grids=grids)
+    pending = _simulate(quota_request(11, **inputs))
+    point = okx_point(pending)
+    assert point.economic_nav == 108.
+    assert point.initial_margin == 107.5
+    assert dict(point.venue_components)["MR8_potential_usd"] == 300.
+    rejected = _simulate(quota_request(15, **inputs))
+    assert not any(row["kind"] in ("SpotFill", "Borrow") for row in _rows(rejected, "account.operations"))
+    assert "order risk worsens maintenance deficit" in rejected.native.order_execution.report_reasons
 
 
 @pytest.mark.parametrize("mark,stages", ((100., ()), (79., ("cancel",)), (77.3, ("cancel", "ioc"))))

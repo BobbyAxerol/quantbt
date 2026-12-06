@@ -7,13 +7,23 @@ pub fn assess_risk_v1(
     request: &RiskRequestV1,
     carry_ladder: &[LiquidityPointV1],
 ) -> FinancialResult<RiskReportV1> {
+    assess_risk_with_working_quota(account, request, carry_ladder, None)
+}
+
+pub(crate) fn assess_risk_with_working_quota(
+    account: &FinancialAccountV1,
+    request: &RiskRequestV1,
+    carry_ladder: &[LiquidityPointV1],
+    working_quota: Option<(BalanceKeyV1, i64)>,
+) -> FinancialResult<RiskReportV1> {
     if account.poisoned {
         return Err(FinancialErrorV1::Poisoned);
     }
     validate_risk_request_v1(account, request)?;
     liquidity::validate_ladder(account, carry_ladder)?;
-    let actual = snapshot(account, request, carry_ladder, 0)?;
-    let mut completion_paths = envelope::completion_paths(account, request, carry_ladder, &actual)?;
+    let actual = snapshot(account, request, carry_ladder, 0, working_quota)?;
+    let mut completion_paths =
+        envelope::completion_paths(account, request, carry_ladder, &actual, working_quota)?;
     super::okx_account::select_completion_branch(&mut completion_paths)?;
     let actual = completion_paths
         .first()
@@ -45,9 +55,10 @@ pub(super) fn snapshot(
     request: &RiskRequestV1,
     ladder: &[LiquidityPointV1],
     completed: u16,
+    working_quota: Option<(BalanceKeyV1, i64)>,
 ) -> FinancialResult<RiskSnapshotV1> {
     let base = account.full_valuation(&request.frame)?;
-    snapshot_from_valuation(account, request, ladder, completed, base)
+    snapshot_from_valuation(account, request, ladder, completed, base, working_quota)
 }
 
 pub(crate) fn assess_risk_on_modeled_bar(
@@ -75,7 +86,7 @@ pub(crate) fn assess_risk_on_modeled_bar(
     validate_risk_request_through(account, request, seal_at)?;
     liquidity::validate_ladder(account, ladder)?;
     let base = account.value_on_modeled_bar(&request.frame, seal_at)?;
-    snapshot_from_valuation(account, request, ladder, 0, base)
+    snapshot_from_valuation(account, request, ladder, 0, base, None)
 }
 
 fn snapshot_from_valuation(
@@ -84,6 +95,7 @@ fn snapshot_from_valuation(
     ladder: &[LiquidityPointV1],
     completed: u16,
     base: FinancialValuationV1,
+    working_quota: Option<(BalanceKeyV1, i64)>,
 ) -> FinancialResult<RiskSnapshotV1> {
     let scenarios = request
         .scenarios
@@ -235,7 +247,13 @@ fn snapshot_from_valuation(
         let (okx_options, okx_spot_alternative) = match usable.map(|p| &p.method) {
             Some(RiskMethodV1::OkxAccount(policy)) => {
                 let report = super::okx_account::assess(
-                    account, &base, request, physical, policy, completed,
+                    account,
+                    &base,
+                    request,
+                    physical,
+                    policy,
+                    completed,
+                    working_quota,
                 )?;
                 report.map_or((None, None), |row| (Some(row.derivatives), row.with_spot))
             }

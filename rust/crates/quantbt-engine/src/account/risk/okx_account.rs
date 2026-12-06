@@ -139,6 +139,7 @@ pub(super) fn assess(
     physical: quantbt_domain::ids::AccountId,
     policy: &RiskOkxAccountPolicyV1,
     completed: u16,
+    working_quota: Option<(BalanceKeyV1, i64)>,
 ) -> FinancialResult<Option<AccountRiskBranches>> {
     let frame = &request.frame;
     let Some(grid) = policy
@@ -194,6 +195,11 @@ pub(super) fn assess(
         None
     };
     let mut potential = BTreeMap::new();
+    if let Some(((account, currency), count)) = working_quota
+        && account == physical
+    {
+        potential.insert(currency, count);
+    }
     for (index, packet) in request.commitments.iter().enumerate() {
         if packet.account != physical || completed & (1 << index) != 0 {
             continue;

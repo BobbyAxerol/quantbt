@@ -203,9 +203,24 @@ impl CarrySessionV1 {
             )?);
             next.reservation_id = Some(reservation_id);
         }
-        if quota.is_none_or(|base| self.uses_okx_order_quota((old.place.account, base)))
-            && let Err(error) = self.check_order_risk(&old, &operations, event.available_at)
-        {
+        let risk = match quota {
+            Some(base) if self.uses_okx_order_quota((old.place.account, base)) => {
+                let working = i64::try_from(next.lifecycle.quantities().working)
+                    .map_err(|_| FinancialErrorV1::Overflow)?;
+                let remaining = working.saturating_sub(quota_owned_left).max(0);
+                self.check_order_risk_inner(
+                    &old,
+                    &operations,
+                    event.available_at,
+                    false,
+                    false,
+                    Some(((old.place.account, base), remaining)),
+                )
+            }
+            Some(_) => Ok(()),
+            None => self.check_order_risk(&old, &operations, event.available_at),
+        };
+        if let Err(error) = risk {
             return match error {
                 FinancialErrorV1::InvalidInput(reason) => {
                     self.terminate_order(event, old.place.order_id, reason)

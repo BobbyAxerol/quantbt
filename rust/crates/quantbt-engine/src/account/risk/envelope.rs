@@ -10,6 +10,7 @@ pub(super) fn completion_paths(
     request: &RiskRequestV1,
     ladder: &[LiquidityPointV1],
     actual: &RiskSnapshotV1,
+    working_quota: Option<(BalanceKeyV1, i64)>,
 ) -> FinancialResult<Vec<RiskCompletionPathV1>> {
     let count = 1_usize << request.commitments.len();
     let mut paths = Vec::with_capacity(count);
@@ -35,7 +36,7 @@ pub(super) fn completion_paths(
         let result = if let Some(error) = error {
             Err(error)
         } else {
-            snapshot(&fork, request, ladder, mask as u16)
+            snapshot(&fork, request, ladder, mask as u16, working_quota)
         };
         let (snapshot, rejection) = match result {
             Ok(value) => (Some(value), None),
