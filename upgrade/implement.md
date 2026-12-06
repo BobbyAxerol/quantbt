@@ -85041,3 +85041,54 @@ Lượt Clippy all-targets bị SIGKILL khi kiểm engine test target, log đư�
 Cleanup thu hồi 98.836.480 byte và 5.121 inode, kiểm lại hash
 79 file evidence và giữ artifact của các lượt thử. BAR1M giữ opt-in.
 Hosted CI và phát hành theo gate riêng.
+
+#### HP14 · Rà kỹ thuật trên wheel đã nghiệm thu
+
+Rà ngày 2026-12-06 trên HEAD `2a3b675` và runtime `a3852f4`,
+tree `70e8decea4fe14f6a2b58a4b98c9ae887569b4a4`. Fresh offline
+consumer nạp đúng ELF `e7610d4eece66e4682355716e1f11ab27124aa6152106a3892f38cd605d162c2`.
+Hai core wheel cùng SHA-256
+`93a93b486ea85fe650e5c546710be777c9597a0efeffec09da1095697fb841ca`.
+53 ca hồi quy trọng tâm đạt, gồm credit, ADL, IV, BAR1M funding và hedge
+audit/APF. Ba ca đối chứng mới tái hiện qua cold restore. Biên nhận
+802/802 giữ hiệu lực cho roster đã chạy. Các phát hiện dưới đây mở
+lại điều kiện chứng nhận các route tương ứng.
+
+| Phần việc và owner | Kết quả tái hiện | Exit cần đạt |
+| --- | --- | --- |
+| **Ưu tiên trước CI · OKX credit cùng ví · Q121/OMA** | Khi terms của lệnh mở chờ đã hết hạn, completion lỗi của lệnh đó làm hủy lệnh khác bán giảm vị thế `1 @110` dù fill có lời và không vay. Hai đối chứng bỏ lệnh kia hoặc giữ terms còn hạn đều khớp. Sau cold restore kết quả lỗi giữ nguyên. [Completion](../rust/crates/quantbt-engine/src/account/carry/orders/risk/completion.rs#L52) | Hạn mức hết hạn chặn đúng khoản draw. Lệnh đủ tài trợ vẫn khớp ở cutoff hợp lệ. Kiểm các pending mask, idempotency của reserve và cold restore. |
+| **Ưu tiên trước CI · OKX giá vốn và hạn mức còn mở · Q121/OMA** | Long `2 @100`, lệnh giảm chờ `1 @105` cần vay 2. Lệnh mua `2 @104` khớp trước và ghi khoản vay 20, làm giá vốn thành 102. Draw cho lệnh chờ tăng lên 4 và nó bị hủy vì cap 22. Với cap 24, cả hai fill đạt. Kết quả cap 22 lặp lại sau cold restore. [Envelope](../rust/crates/quantbt-engine/src/account/carry/orders/risk.rs#L169) | Kiểm nhu cầu vốn của toàn bộ GTC đang chờ trên position/cash sau ứng viên, gồm khả năng khớp ứng viên trước. Chốt xử lý phần còn chờ khi cap thiếu và giữ receipt theo đúng clock. |
+| **Ưu tiên trước CI · Binance ADL · Q121/OMA** | Cùng hai đối tác, khai PnL của 23 là 60 cho phân bổ `23:2 → 22:2`. Khai 59 từ chối cả packet. Khai 0 vẫn qua builder và đổi thành `22:3`, để trader còn 1 lot dù ledger của 23 không đổi. Lặp lại được qua cold restore. [Takeover](../rust/crates/quantbt-engine/src/account/carry/orders/risk/binance_takeover.rs#L355) | Đối chiếu side, PnL và equity native của các hàng có cap dương trước khi lọc và xếp hạng. Nếu sai dữ kiện, giữ nguyên quỹ, hai phía vị thế và toàn bộ posting. |
+| **GTC amend giữ ưu tiên · Q121/OMA** | Giảm `2 → 1` tại cùng giá bị `QUANTITY_MINIMUM` khi taker fee 0,5 áp lưới hai lot. Cùng lệnh đứng maker vẫn khớp 1 và ghi phí 1. Đối chứng cùng lịch phí nhận amend và kết thúc sau fill. [Admission](../rust/crates/quantbt-engine/src/account/carry/orders/admission.rs#L451) | Dùng đúng vai trò thực thi trong quantity, fee và risk preflight. Kiểm giảm giữ ưu tiên, amend đổi giá mất ưu tiên, journal và restore. |
+| **Binance insurance custody · Q121/OMA** | Quỹ có cash available 14, payable 14 và net bằng 0 vẫn lock 14 cho 2 lot. [Fund scope](../rust/crates/quantbt-engine/src/account/carry/orders/risk/binance_takeover.rs#L68) | Chốt cách tính vốn chịu lỗ sau principal, interest và payable. Xác minh dư quỹ qua nhiều mandate, thiếu coverage, ADL, COIN-M inverse và cold restore. |
+| **Depth packet và recall · Q121/OMA** | FOK 62 mức không fee đi qua. Cùng depth với một reserve phát sinh báo `Capacity` sau acceptance, reserve 3 còn trên partial. Prefix giữ depth tiêu thụ 0, fill và borrow 0. Profile từ chối event `recall` trước khi mở session, trong khi stale terms đã có ca đối chứng. [Depth journal](../rust/crates/quantbt-engine/src/account/carry/orders/depth_fills.rs#L261) · [Ingress](../src/quantbt/core/risk.py#L400) | Công bố và áp dụng giới hạn gồm các bút toán, gửi trạng thái rõ ràng và giải phóng reserve khi thiếu sức chứa. Kiểm recall ở route công khai nếu claim có thu hồi hạn mức. |
+| **Binance Open Loss nhiều lệnh và tier · Q121/OMA** | Hai spot buys chờ qua cùng tier báo Open Loss 0,20 USD. All-fill mask và fill thực cho 950,80 USD collateral từ 1.001 USD equity trước Open Loss. Envelope đã thấy phần giảm 50,20 USD. [Open Loss](../rust/crates/quantbt-engine/src/account/risk/binance_account.rs#L225) | Ghim expected-value oracle cho tổng tài sản chịu haircut trên working book, completion và restore trước khi chứng nhận chỉ số Open Loss của venue cho tổ hợp này. |
+| **IV và provenance · OMA** | Cùng snapshot kinh tế, ví dụ 1/2 năm, đổi receipt cutoff cho nội suy 1,5 năm từ 34,641% lên 36,056%. Clock định giá premium tiếp tục là clock quan sát. Khi sửa roster input mà giữ SHA upstream, `expected_nodes` 2 → 3 vẫn cho cùng SHA parity, hoặc bỏ nút thiếu làm kết quả trong ngưỡng. [Clock fit](../src/quantbt/options/venue_iv.py#L126) · [Parity digest](../src/quantbt/options/venue_iv_parity.py#L135) | Tách clock định giá khỏi clock đủ dữ liệu. Verify roster và digest upstream khi đọc và ràng buộc danh sách/coverage vào SHA parity. Kiểm trễ có kiểm soát và mutation roster. |
+
+Exit đã công bố của admission dùng cận worst price. Ca depth `96/91`
+thực draw 14 chỉ được nhận từ cap 21 với limit 90. Đây là cận bảo thủ
+ảnh hưởng tỷ lệ khớp và cần exit mới nếu muốn duyệt IOC/FOK theo depth
+thực đang biết. Ca print kinh tế t14, khả dụng t16, nhận t19 hạch toán
+fill và khoản vay ở t16 theo frontier đã công bố.
+
+Native Gate đã có full-workspace Rust và hai role installed trên CPython
+3.12. Roster CI installed khác roster 802 local, gồm các ca cross-minute
+chạy Core Gate theo source. Full Rust engine unit và hosted CI trên
+candidate vẫn mở. BAR1M credit theo venue, producer tĩnh CAU-13, signoff
+RI và các claim venue ở guide giữ exit riêng. [Workflow](../.github/workflows/native.yml#L81) · [Roster](../tools/ci_hedge_installed.py#L17) · [RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#L199) · [CAU-13](../docs/ohlcv_execution.md#L250) · [Điều kiện venue](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--điều-kiện-đối-chiếu-venue).
+
+Lượt rà dùng một worker, giới hạn 256 MiB và 180 giây mỗi lần chạy.
+Kết quả lưu ở `.maturin/next-07/hp14/technical-review-2a3b675/`.
+Giữ các log đối chứng và các lần harness cần chỉnh. Cleanup thu hồi
+46.809.088 byte, 946 inode và kiểm lại 24 file. Commit này chỉ ghi
+kết quả rà soát và exit tests. Sửa runtime, chứng nhận ứng viên mới
+và chạy hosted CI cần chốt trên SHA/tree mới.
+
+| Biên nhận local | SHA256 |
+| --- | --- |
+| `credit-001.json` | `59400ede2550e81e71adc1d2f7377c71847cb3699da803b66738829d16a096a4` |
+| `adverse-002.json` | `6563cad13df70318806aab9eb5db5a1a3935205cc93570237c40370a9f4d6f16` |
+| `cold-001.json` | `1fe31859f8b22f9492b129a1c88600600ce97948558fe1776e65c6edaef73977` |
+| `bounds-002.json` | `d1a8d63503e8947f01d8811282cdde0ce93d90a68a618520497d2a5057a13bc6` |
+| `cold-001.xml` | `500c3489ff41e3fc59a3d04486a5003aeaa9b607fd2c758747ffd7f413410e4e` |
+| `cleanup.json` | `a1f8544e00d6987903d8458b2b88cafdaae9db0c4d9461a5640966e5608bc70b` |
