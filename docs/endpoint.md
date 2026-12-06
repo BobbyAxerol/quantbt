@@ -2909,8 +2909,9 @@ evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLI
 - Use `binance_takeover_scope` and `binance_takeover_mandate` with
   maintenance IOC authority and an audited order session. Carry inputs
   supply the post-IOC identity, named settlement fund, bankruptcy price
-  and candidate counterparties. Native applies shared fund coverage
-  before eligible ADL and validates the ranking inputs against the ledger.
+  and candidate counterparties. Native checks positive-cap counterparties
+  against the ledger before screening and ranking them. Inconsistent facts
+  reject the whole takeover. Allocation uses shared fund coverage first.
 - `quantbt.options.venue_iv_parity` compares disjoint holdouts with
   separately identified public mark price and Greeks. The strict default
   requires equal observation clocks. An explicit tolerance admits
@@ -2928,8 +2929,11 @@ subset of working orders, using the same wallet and live borrowing terms.
 Admission uses the conservative completion bound before matching. Actual
 level prices and realized postings determine the credit drawn.
 Acceptance, amendment and cancellation release or replace the reservation.
-The native journal draws principal at execution and leaves capacity for
-any remaining working quantity. Book execution can use synthetic or observed
+The native journal draws principal at execution. Admission also checks
+the working credit needed at the projected position basis after the
+candidate fill. Loss of credit authority blocks projections that need that
+loan, and the risk report retains the rejected completion. Each actual fill
+checks its own funding at execution. Book execution can use synthetic or observed
 L1/L2 inputs. An eligible multi-level match retains each fill's price and
 fee, and commits the posting and consumption together. Future fills for a
 standing book order use the maker schedule. Ordinary non-post-only GTC

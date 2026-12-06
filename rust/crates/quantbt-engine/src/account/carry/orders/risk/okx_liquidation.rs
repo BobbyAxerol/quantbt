@@ -199,7 +199,7 @@ impl CarrySessionV1 {
                 "missing OKX liquidation profile",
             ))?;
         let mut request = self.current_order_risk_request(template, at)?;
-        self.pending_order_risk(&mut request, None, &[], |owner| owner == account)?;
+        self.pending_order_risk(&mut request, None, &[], false, |owner| owner == account)?;
         assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)
     }
 

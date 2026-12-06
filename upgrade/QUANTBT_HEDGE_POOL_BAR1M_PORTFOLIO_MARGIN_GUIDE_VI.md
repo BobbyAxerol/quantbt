@@ -349,3 +349,20 @@ nội bộ của sàn, quỹ và queue thật cần hồ sơ của chính venue.
 [OKX Risk Unit Merge EN](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [OKX Risk Unit Merge ZH](https://www.okx.com/zh-hans/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Lịch sử lệnh DDH](https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-order-history-last-3-months) · [Position Builder](https://www.okx.com/docs-v5/en/#trading-account-rest-api-position-builder-new).
 
 [Binance PM quantile](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade) · [Dữ liệu COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data) · [Insurance fund](https://www.binance.com/en/support/faq/detail/360033525371) · [OKX Option Summary](https://www.okx.com/docs-v5/en/#rest-api-public-data-websocket-option-summary-channel).
+
+#### HP14 · Sửa ba lỗi tái hiện
+
+- **ADL.** Khi một mandate khai đối tác có cap dương, native đối chiếu
+  signed position, PnL và equity theo cùng cutoff trước khi áp dụng
+  điều kiện eligibility. Mismatch dừng toàn bộ packet trước cả lock
+  của insurance fund.
+- **Terms mất hiệu lực.** Completion cần credit mất hiệu lực rời
+  envelope admission tại cursor. Reserve hiện hữu giữ đúng owner và
+  diagnostic vẫn cho thấy nhánh thiếu credit. Fill của chính lệnh đó
+  kiểm cash và khoản vay thực theo agenda. Lệnh được tài trợ tiếp tục
+  theo hợp đồng matching và margin.
+- **Cận sau ứng viên.** Dùng ledger preview của packet để tính lại
+  cận phí và realized cash cho các GTC còn mở. Mỗi lệnh dựa trên
+  reserve của mình. Cộng phần thiếu theo wallet cùng principal dự
+  kiến. Khước từ ứng viên nếu nó làm mức cần vay vượt capacity.
+  Ca chốt phải quan sát cả order state, fee, posting, cash và restore.

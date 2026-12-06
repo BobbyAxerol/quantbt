@@ -206,3 +206,91 @@ def test_ambiguous_ordinary_credit_fees_are_rejected_before_locking_cash():
     assert not draws(result)
     assert settlement(result) == (3, 0, 0)
     assert "pending order risk completion has ambiguous fee role" in result.native.order_execution.report_reasons
+
+
+def resume_credit(prefix, final):
+    with NativeFinancialStreamSessionV2(prefix) as owner:
+        _advance(owner)
+        before = owner.result()
+        packet = owner.checkpoint(caller_schema="hp14.okx.credit-resume", caller_state=b"accepted")
+    cold, caller = NativeFinancialStreamSessionV2.restore(prefix, packet,
+        expected_sha256=sha256(packet).hexdigest(), caller_schema="hp14.okx.credit-resume")
+    with cold:
+        assert caller == b"accepted"
+        cold.append(final, expected_generation=0)
+        _advance(cold)
+        return before, cold.result(finalize=True)
+
+
+def test_expired_pending_credit_does_not_cancel_a_cash_funded_exit():
+    buy = _command(39, 4, 0, 1, 2, 100)
+    exit_order = place(40, 5, 1)
+    commands = (replace(buy, command=replace(buy.command, symbol=1)),
+                replace(exit_order, command=replace(exit_order.command, price_ticks=110)))
+    quote = replace(opportunity(66, 14), price_ticks=110)
+    prefix = request(7, commands, quotes=(quote,), maximum_age=6)
+    final = request(20, commands, quotes=(quote,), maximum_age=6)
+    before, restored = resume_credit(prefix, final)
+    assert _order_state(before, 39)[:2] == (0, 2)
+    assert settlement(before) == (0, 3, 0)
+    for result in (_simulate(final), restored):
+        assert _fills(result) == [(40, 0, 14, -1, "110")]
+        assert _order_state(result, 39)[:2] == (0, 2)
+        assert settlement(result) == (8, 3, 0)
+        assert draws(result) == []
+        assert [row["count"] for row in _rows(result, "account.fees")] == [2]
+        risk = result.portfolio_risk_snapshot(account=0, required_profile="okx_account_margin")
+        assert any(path.commitment_ids == (39,) and path.rejection == "BorrowCapacity"
+                   for path in risk.declared_completion_paths)
+
+
+def basis_credit_request(horizon, *, capacity, already_working):
+    reduction = place(40, 4, 1)
+    reduction = replace(reduction, command=replace(reduction.command, price_ticks=105))
+    buy = _command(41, 5 if already_working else 8, 0, 1, 2, 104,
+                   tif="gtc" if already_working else "ioc")
+    buy = replace(buy, command=replace(buy.command, symbol=1))
+    buy_quote = replace(_quote(65, 9 if already_working else 7, 1, 2, 104),
+        symbol=1, maximum_age_ns=4)
+    sell_quote = replace(opportunity(66, 14), price_ticks=105)
+    initial_capacity = 24 if already_working else capacity
+    base = request(horizon, (reduction, buy), capacity=initial_capacity,
+        lots=2, quotes=(buy_quote, sell_quote)).financial
+    first, linear = base.order_bundle.instruments
+    fee = replace(linear.taker_fees[0], rate="10")
+    orders = replace(base.order_bundle,
+        instruments=(first, replace(linear, maker_fees=(fee,), taker_fees=(fee,))))
+    carry = base.carry_bundle
+    if already_working and horizon >= 7:
+        # At acceptance both GTCs fit. Lower capacity after admission to test
+        # the check at matching, with both orders and their holds still live.
+        refreshed = loan_event(91, 7, "borrow_terms", (0, 1, 10, 0, capacity, 0, 50))
+        carry = CarryBundle((*carry.events, refreshed))
+    return FinancialExecutionRequestV1(financial=replace(base, order_bundle=orders, carry_bundle=carry))
+
+
+@pytest.mark.parametrize("already_working", (False, True), ids=("admission", "match"))
+@pytest.mark.parametrize("capacity", (22, 24))
+def test_fill_that_changes_basis_preserves_existing_credit_commitments(capacity, already_working):
+    prefix = basis_credit_request(7, capacity=capacity, already_working=already_working)
+    final = basis_credit_request(20, capacity=capacity, already_working=already_working)
+    before, restored = resume_credit(prefix, final)
+    assert _order_state(before, 40)[:2] == (0, 1)
+    assert settlement(before) == (0, 3, 0)
+    if already_working:
+        assert _order_state(before, 41)[:2] == (0, 2)
+    clock = 9 if already_working else 8
+    for result in (_simulate(final), restored):
+        assert _order_state(result, 40)[:2] == (1, 0)
+        if capacity == 22:
+            assert _order_state(result, 41)[:2] == (0, 0)
+            assert _fills(result) == [(40, 0, 14, -1, "105")]
+            assert draws(result) == [(14, 40, 2)]
+            assert settlement(result) == (0, 0, 2)
+            assert "BORROW_CAPACITY" in result.native.order_execution.report_reasons
+            assert [row["count"] for row in _rows(result, "account.fees")] == [10]
+        else:
+            assert _fills(result) == [(41, 0, clock, 2, "104"), (40, 0, 14, -1, "105")]
+            assert draws(result) == [(clock, 41, 20), (14, 40, 4)]
+            assert settlement(result) == (0, 0, 24)
+            assert [row["count"] for row in _rows(result, "account.fees")] == [20, 10]

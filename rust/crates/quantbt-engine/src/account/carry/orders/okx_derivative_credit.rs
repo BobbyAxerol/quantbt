@@ -1,8 +1,9 @@
 //! Qualified settlement credit for modeled linear orders.
 use crate::{
-    account::{carry::*, native_currency::*},
+    account::{carry::*, native_currency::*, risk::RiskRequestV1},
     orders::execution_v1::*,
 };
+use std::collections::BTreeMap;
 
 impl CarrySessionV1 {
     pub(super) fn uses_okx_derivative_credit(&self, key: BalanceKeyV1) -> bool {
@@ -121,7 +122,29 @@ impl CarrySessionV1 {
         Ok((hold > 0).then_some((key, hold)))
     }
 
-    pub(super) fn check_derivative_credit_capacity(
+    pub(super) fn derivative_credit_limit(
+        &self,
+        key: BalanceKeyV1,
+        at: i64,
+    ) -> FinancialResult<Option<i64>> {
+        let Some(loan) = self.state.borrow.get(&key) else {
+            return Ok(None);
+        };
+        if loan.recalled
+            || loan.terms.law.order_quota().is_some()
+            || loan.terms.free_count != 0
+            || at < loan.terms.available_at
+            || i128::from(at) - i128::from(loan.terms.available_at)
+                > i128::from(loan.terms.maximum_age_ns)
+        {
+            return Ok(None);
+        }
+        Ok(Some(
+            loan.terms.capacity.min(self.spec(key.1)?.principal_limit),
+        ))
+    }
+
+    fn check_derivative_credit_capacity(
         &self,
         key: BalanceKeyV1,
         count: i64,
@@ -130,21 +153,76 @@ impl CarrySessionV1 {
         if count == 0 {
             return Ok(());
         }
-        let loan = self
-            .state
-            .borrow
-            .get(&key)
+        let limit = self
+            .derivative_credit_limit(key, at)?
             .ok_or(FinancialErrorV1::BorrowCapacity)?;
-        if loan.recalled
-            || loan.terms.law.order_quota().is_some()
-            || loan.terms.free_count != 0
-            || at < loan.terms.available_at
-            || i128::from(at) - i128::from(loan.terms.available_at)
-                > i128::from(loan.terms.maximum_age_ns)
-            || add(self.balance(key.0, key.1)?.principal, count)?
-                > loan.terms.capacity.min(self.spec(key.1)?.principal_limit)
-        {
+        if add(self.balance(key.0, key.1)?.principal, count)? > limit {
             return Err(FinancialErrorV1::BorrowCapacity);
+        }
+        Ok(())
+    }
+
+    pub(super) fn working_derivative_credit(
+        &self,
+        order: &NativeOrderV1,
+        key: BalanceKeyV1,
+        at: i64,
+        prefix: &[FinancialOperationV1],
+    ) -> FinancialResult<i64> {
+        let required = self.order_required_resources_at(order, at, prefix)?;
+        Ok(Self::derivative_credit_hold(
+            &required,
+            key,
+            self.order_quota_owned(order, key.1)?,
+        ))
+    }
+
+    /// The completion envelope checks the candidate after each pending subset.
+    /// Also preserve outstanding credit if the candidate executes first and
+    /// changes the position basis before the other orders can fill.
+    pub(super) fn check_working_derivative_credit_after(
+        &self,
+        candidate: &NativeOrderV1,
+        operations: &[FinancialOperationV1],
+        request: &RiskRequestV1,
+        remainder: Option<(BalanceKeyV1, i64)>,
+    ) -> FinancialResult<()> {
+        if !request.profiles.iter().any(|profile| {
+            profile.account == candidate.place.account && profile.method.uses_okx_working_credit()
+        }) {
+            return Ok(());
+        }
+
+        let at = request.frame.as_of;
+        let mut holds = BTreeMap::new();
+        if let Some((key, count)) = remainder
+            && self.okx_derivative_credit_order(candidate)? == Some(key)
+        {
+            holds.insert(key, count);
+        }
+        for commitment in &request.commitments {
+            let (_, pending) = self.order_snapshot(commitment.commitment_id)?;
+            if pending.place.tif == OrderTimeInForceV1::Gtc
+                && let Some(key) = self.okx_derivative_credit_order(&pending)?
+            {
+                let draw = self.working_derivative_credit(&pending, key, at, operations)?;
+                if draw > 0 {
+                    let count = holds.entry(key).or_insert(0);
+                    *count = add(*count, draw)?;
+                }
+            }
+        }
+        // The candidate packet can increase principal but contains no
+        // repayments. Include its draws without releasing another order's cash.
+        for operation in operations {
+            if let FinancialOperationKindV1::Borrow { account, amount } = operation.kind
+                && let Some(count) = holds.get_mut(&(account, amount.currency))
+            {
+                *count = add(*count, amount.count)?;
+            }
+        }
+        for (key, count) in holds {
+            self.check_derivative_credit_capacity(key, count, at)?;
         }
         Ok(())
     }

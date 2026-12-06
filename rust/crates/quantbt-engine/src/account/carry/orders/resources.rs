@@ -73,11 +73,12 @@ impl CarrySessionV1 {
         &self,
         order: &NativeOrderV1,
         at: i64,
+        prefix: &[FinancialOperationV1],
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
         self.order_required_resources_at_prefix(
             order,
             (at, at),
-            &[],
+            prefix,
             ReservationProjectionV1::Ordinary,
         )
     }

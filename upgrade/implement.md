@@ -85092,3 +85092,21 @@ và chạy hosted CI cần chốt trên SHA/tree mới.
 | `bounds-002.json` | `d1a8d63503e8947f01d8811282cdde0ce93d90a68a618520497d2a5057a13bc6` |
 | `cold-001.xml` | `500c3489ff41e3fc59a3d04486a5003aeaa9b607fd2c758747ffd7f413410e4e` |
 | `cleanup.json` | `a1f8544e00d6987903d8458b2b88cafdaae9db0c4d9461a5640966e5608bc70b` |
+
+#### HP14 · Sửa ADL và hai lỗi kiểm hạn mức GTC
+
+Bobby duyệt ba mục ưu tiên trong lượt rà trên `dd13ba1`. Q121/OMA
+dùng cùng owner ledger và receipt. Nền hội tụ giữ Q121 `95d4679`,
+RI `3000958` và OMA `26aaa56`.
+[Scope và ca chốt](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--sửa-ba-lỗi-tái-hiện)
+
+| Phần việc | Thứ tự và exit |
+| --- | --- |
+| Binance ADL | Kiểm dữ kiện native của từng đối tác có cap trước khi lọc. Khai PnL 59 hoặc 0 trên ledger 60 phải dừng packet. Giữ case 60 và ca đối tác thực sự không có lãi. Kiểm cả khi còn fund, sau khi quỹ cạn và cold restore. |
+| OKX terms hết hạn | Khi dựng envelope admission, bỏ completion cần draw theo terms hiện đã mất hiệu lực. Giữ cash reserve của lệnh đó và báo cáo diagnostic của completion. Lệnh tự tài trợ vẫn khớp. Lệnh cần vay phải qua kiểm tra khoản thực tại cutoff. |
+| OKX cận vay sau ứng viên | Dựng cận cho các GTC còn mở sau packet ứng viên, cộng principal mới và phần còn chờ của ứng viên theo wallet. Nếu vượt sức chứa của terms đang hiệu lực, từ chối ứng viên và giữ reserve cùng trạng thái lệnh đang chờ. Kiểm cap 22/24, ledger và warm/cold. |
+
+Một worker. Tối đa 580 giây mỗi lần build native, 300 giây mỗi
+roster, tăng tối đa 3 GiB, giữ 5 GiB và 100.000 inode. Có thể dùng lại
+hai core wheel HP14 nếu seal Python và packaging trùng. Ghim ELF mới,
+roster, logs và cleanup theo runbook trước khi đóng local.

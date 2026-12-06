@@ -130,9 +130,13 @@ impl CarrySessionV1 {
             .iter()
             .any(|profile| profile.method.is_binance_account() || profile.method.is_okx_account())
         {
-            self.pending_order_risk(&mut request, Some(authority.order_id), &[], |account| {
-                account == authority.account
-            })?;
+            self.pending_order_risk(
+                &mut request,
+                Some(authority.order_id),
+                &[],
+                false,
+                |account| account == authority.account,
+            )?;
         }
         let ladder = self.liquidity_ladder()?;
         let snapshot = if let Some(seal_at) = modeled_seal

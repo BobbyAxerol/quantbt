@@ -36,7 +36,7 @@ impl CarrySessionV1 {
             .iter()
             .any(|row| row.method.is_binance_account() || row.method.is_okx_options())
         {
-            self.pending_order_risk(&mut request, None, &[], |_| true)?;
+            self.pending_order_risk(&mut request, None, &[], false, |_| true)?;
         }
         assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)
     }

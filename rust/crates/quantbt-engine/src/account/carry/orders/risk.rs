@@ -169,26 +169,14 @@ impl CarrySessionV1 {
         let (mut reductions, repriced_pending) = if committed_only {
             (Vec::new(), false)
         } else {
-            self.pending_order_risk(&mut request, excluded_order_id, &operations, in_scope)?
+            self.pending_order_risk(&mut request, excluded_order_id, &operations, true, in_scope)?
         };
-        if let Some((key, remaining)) = working_quota
-            && self.okx_derivative_credit_order(candidate)? == Some(key)
-        {
-            let total = request
-                .commitments
-                .iter()
-                .flat_map(|packet| &packet.operations)
-                .chain(&operations)
-                .try_fold(remaining, |total, operation| match operation.kind {
-                    FinancialOperationKindV1::Borrow { account, amount }
-                        if (account, amount.currency) == key =>
-                    {
-                        add(total, amount.count)
-                    }
-                    _ => Ok(total),
-                })?;
-            self.check_derivative_credit_capacity(key, total, at)?;
-        }
+        self.check_working_derivative_credit_after(
+            candidate,
+            &operations,
+            &request,
+            working_quota,
+        )?;
         let candidate_bit = 1_usize << request.commitments.len();
         if candidate.place.reduce_only
             && let OrderInstrumentKindV1::Position { instrument } =
@@ -294,6 +282,7 @@ impl CarrySessionV1 {
         request: &mut RiskRequestV1,
         excluded_order_id: Option<u64>,
         operations: &[FinancialOperationV1],
+        live_derivative_credit_only: bool,
         in_scope: impl Fn(quantbt_domain::ids::AccountId) -> bool,
     ) -> FinancialResult<(Vec<ReduceOnlyCompletion>, bool)> {
         let orders = self
@@ -333,6 +322,22 @@ impl CarrySessionV1 {
             let binding = self.effective_order_binding(pending)?;
             let derivative_credit = if pending.place.tif == OrderTimeInForceV1::Gtc {
                 self.okx_derivative_credit_order(pending)?
+            } else {
+                None
+            };
+            let derivative_borrow = if let Some(key) = derivative_credit {
+                // A working order owns its reservation. An admission envelope
+                // only admits its credit-backed completion with live terms.
+                // Readback still exposes the unavailable completion and its
+                // reserve. The actual fill separately checks its own draw.
+                let draw = self.working_derivative_credit(pending, key, at, &[])?;
+                if live_derivative_credit_only
+                    && draw > 0
+                    && self.derivative_credit_limit(key, at)?.is_none()
+                {
+                    continue;
+                }
+                Some((key.1, draw))
             } else {
                 None
             };
@@ -422,18 +427,8 @@ impl CarrySessionV1 {
                 let owned = self.order_quota_owned(pending, base)?;
                 let draw = lots.saturating_sub(owned);
                 (draw > 0).then_some((base, draw))
-            } else if let Some(key) = derivative_credit {
-                // Each pending completion owns only its reservation. Count the
-                // uncovered upper bound in the account-wide credit envelope.
-                let required = self.order_required_resources_at(pending, at)?;
-                let draw = Self::derivative_credit_hold(
-                    &required,
-                    key,
-                    self.order_quota_owned(pending, key.1)?,
-                );
-                Some((key.1, draw))
             } else {
-                None
+                derivative_borrow
             };
             if let Some((base, draw)) = borrow {
                 let mut identity = || -> FinancialResult<u64> {
@@ -519,7 +514,9 @@ impl CarrySessionV1 {
         };
         let mut request = self.current_order_risk_request(template, at)?;
         let (reductions, _) =
-            self.pending_order_risk(&mut request, None, operations, |owner| owner == account)?;
+            self.pending_order_risk(&mut request, None, operations, false, |owner| {
+                owner == account
+            })?;
         let mut fork = self.account.fork_checkpoint()?;
         fork.apply(
             operations,

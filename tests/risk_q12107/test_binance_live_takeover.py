@@ -20,7 +20,8 @@ from tests.q12116.test_physical_action_durable_receipts import _advance
 from .test_binance_account_margin import loan_event, portfolio
 
 
-def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False, competing=False, cash=0):
+def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False, competing=False,
+         cash=0, candidate_claims=None, competing_entry=120., coverage_per_lot=7):
     root = portfolio(cash=cash, positions=((0, 5), (1, 5)), horizon=horizon).financial
     scope = binance_takeover_scope(event_id=500, source_id=1500, at_ns=1, account=0, fund=10,
         settlement=1, maximum_coverage_count=14, source_sha256="1" * 64)
@@ -48,7 +49,7 @@ def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False,
             events.append(replace(loan_event(701, clock + 1, "mark", (instrument, mark.maximum_age_ns)),
                                   reference="100", revision=2))
         fund = BinanceInsuranceCapacityV1(account=10, instrument=instrument, settlement=1, maximum_lots=4,
-            available_count=14, coverage_per_lot_count=7, mark_revision=mark.revision,
+            available_count=14, coverage_per_lot_count=coverage_per_lot, mark_revision=mark.revision,
             available_at_ns=clock + 1, source_sha256="3" * 64)
         candidate = BinanceAdlPositionV1(account=counterparty, instrument=instrument, settlement=1,
             signed_lots=-4 if instrument == 0 else -5, maximum_reducible_lots=max_adl,
@@ -58,6 +59,8 @@ def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False,
         if competing and instrument == 1:
             candidates += (replace(candidate, account=23, signed_lots=-3, maximum_reducible_lots=2,
                 unrealized_pnl_count=60, account_equity_count=100, source_sha256="5" * 64),)
+        if candidate_claims:
+            candidates = tuple(replace(row, **candidate_claims.get(row.account, {})) for row in candidates)
         plan = allocate_binance_post_ioc(position=position, fund=fund, candidates=candidates)
         mandate = binance_takeover_mandate(event_id=2000 + instrument, source_id=1600,
             sequence=instrument, maintenance_event_id=check.event_id, plan=plan)
@@ -72,7 +75,7 @@ def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False,
     if competing:
         accounts += (23,)
         balances += ((23, 1, (40, 0, 0, 0, 0, 0, 0)),)
-        positions += ((23, 1, -3, 120., 0),)
+        positions += ((23, 1, -3, competing_entry, 0),)
     return FinancialExecutionRequestV1(financial=replace(root, accounts=accounts,
         order_bundle=book, carry_bundle=CarryBundle(tuple(events)), opening_balances=balances,
         opening_positions=positions))
@@ -134,6 +137,56 @@ def test_native_adl_ranks_two_counterparties_after_fund_capacity_is_exhausted():
     cash = {row["account"]: row["available"] for row in _rows(result, "account.terminal_balances")
             if row["account"] in (22, 23)}
     assert cash == {22: 240, 23: 80}
+
+
+@pytest.mark.parametrize("claim", (
+    pytest.param({"unrealized_pnl_count": 59}, id="incorrect-positive-pnl"),
+    pytest.param({"unrealized_pnl_count": 0}, id="incorrect-zero-pnl"),
+    pytest.param({"signed_lots": 3}, id="incorrect-side"),
+    pytest.param({"account_equity_count": 0}, id="incorrect-zero-equity"),
+))
+def test_native_adl_rejects_inconsistent_claims_before_filtering(claim):
+    prefix = live(23, competing=True)
+    suffix = live(25, competing=True, candidate_claims={23: claim})
+    schema = "test.binance.adl-claims"
+    with NativeFinancialStreamSessionV2(prefix) as session:
+        _advance(session)
+        before = session.result()
+        packet = session.checkpoint(caller_schema=schema, caller_state=b"received IOC")
+    cold, state = NativeFinancialStreamSessionV2.restore(prefix, packet,
+        expected_sha256=sha256(packet).hexdigest(), caller_schema=schema)
+    with cold:
+        assert state == b"received IOC"
+        cold.append(suffix, expected_generation=0)
+        _advance(cold)
+        resumed = cold.result(finalize=True)
+    for result in (_simulate(suffix), resumed):
+        assert _positions(result) == _positions(before) == {
+            (0, 0): 1, (0, 1): 4, (10, 0): 2, (21, 0): -3, (22, 1): -5, (23, 1): -3,
+        }
+        assert _fund(result) == _fund(before) == (0, 14)
+        assert _lock_ids(result) == _lock_ids(before)
+        assert all(row["correlation_id"] != 2001 for row in _rows(result, "account.operations"))
+
+
+def test_native_adl_excludes_consistent_zero_pnl_after_ledger_validation():
+    claim = {23: {"unrealized_pnl_count": 0, "account_equity_count": 40}}
+    result = _simulate(live(25, competing=True, candidate_claims=claim, competing_entry=100.))
+    assert _positions(result) == {
+        (0, 0): 1, (0, 1): 1, (10, 0): 2, (21, 0): -3, (22, 1): -2, (23, 1): -3,
+    }
+    fills = [(row["account"], row["lots"]) for row in _rows(result, "account.operations")
+             if row["kind"] == "PositionFill" and row["correlation_id"] == 2001]
+    assert fills == [(0, -3), (22, 3)]
+
+
+@pytest.mark.parametrize("coverage_per_lot", (7, 3), ids=("partial-fund", "full-fund"))
+def test_invalid_adl_claim_rejects_the_whole_takeover_including_insurance(coverage_per_lot):
+    result = _simulate(live(15, candidate_claims={21: {"unrealized_pnl_count": 0}},
+                            coverage_per_lot=coverage_per_lot))
+    assert _fund(result) == (14, 0) and _lock_ids(result) == ()
+    assert _positions(result) == {(0, 0): 4, (0, 1): 5, (21, 0): -4, (22, 1): -5}
+    assert all(row["correlation_id"] != 2000 for row in _rows(result, "account.operations"))
 
 
 def test_checkpoint_preserves_queued_takeover_after_ioc_receipt_before_effective_clock():

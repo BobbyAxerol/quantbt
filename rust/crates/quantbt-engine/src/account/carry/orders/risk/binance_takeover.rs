@@ -308,7 +308,7 @@ impl CarrySessionV1 {
             return invalid("Binance takeover requires committed account risk");
         };
         let mut current = self.current_order_risk_request(template, cutoff)?;
-        self.pending_order_risk(&mut current, None, &[], |a| a == mandate.account)?;
+        self.pending_order_risk(&mut current, None, &[], false, |a| a == mandate.account)?;
         let risk = assess_risk_v1(&self.account, &current, &self.liquidity_ladder()?)?;
         let still_breached = risk.actual.units.iter().any(|row| {
             row.account == mandate.account
@@ -348,18 +348,11 @@ impl CarrySessionV1 {
             allotments.push((mandate.fund, funded));
         }
         let mut left = requested - funded;
-        if left > 0 {
+        if mandate.candidates.iter().any(|row| row.maximum_lots > 0) {
             let valuation = self.account.full_valuation(&current.frame)?;
             let spec = self.spec(mandate.settlement)?;
             let mut eligible = Vec::new();
-            for candidate in &mandate.candidates {
-                if candidate.maximum_lots == 0
-                    || candidate.signed_lots.signum() != i64::from(close_side)
-                    || candidate.pnl_count <= 0
-                    || candidate.equity_count <= 0
-                {
-                    continue;
-                }
+            for candidate in mandate.candidates.iter().filter(|row| row.maximum_lots > 0) {
                 let actual = self.account.position(
                     candidate.account,
                     mandate.instrument,
@@ -402,12 +395,18 @@ impl CarrySessionV1 {
                     return Ok((0, 0));
                 };
                 let pnl = book_float(spec, native_pnl)?;
-                if pnl != candidate.pnl_count
-                    || add(custody.available, pnl)? != candidate.equity_count
-                {
+                let equity = add(custody.available, pnl)?;
+                if pnl != candidate.pnl_count || equity != candidate.equity_count {
                     return Ok((0, 0));
                 }
-                eligible.push(candidate);
+                // A supplied fact cannot exclude a candidate before native validation.
+                if left > 0
+                    && actual.lots.signum() == i64::from(close_side)
+                    && pnl > 0
+                    && equity > 0
+                {
+                    eligible.push(candidate);
+                }
             }
             eligible.sort_unstable_by(|a, b| {
                 (i128::from(b.pnl_count) * i128::from(a.equity_count))
