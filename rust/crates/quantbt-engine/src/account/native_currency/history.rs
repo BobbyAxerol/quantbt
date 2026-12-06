@@ -212,6 +212,22 @@ impl FinancialAccountV1 {
         known_at: i64,
         prefix: Option<&FundingPositionHistoryV1>,
     ) -> FinancialResult<i64> {
+        self.position_lots_at_funding_fixing(
+            (account, instrument, side),
+            (economic_at, known_at),
+            prefix,
+            None,
+        )
+    }
+
+    /// The carry clock can qualify an inclusive causal prefix at the fixing.
+    pub(crate) fn position_lots_at_funding_fixing(
+        &self,
+        (account, instrument, side): (AccountId, InstrumentId, PositionSideV1),
+        (economic_at, known_at): (i64, i64),
+        prefix: Option<&FundingPositionHistoryV1>,
+        in_causal_prefix: Option<&dyn Fn(&FinancialOperationV1) -> FinancialResult<bool>>,
+    ) -> FinancialResult<i64> {
         self.validate_position(account, instrument)?;
         let mixed_mode = match side {
             PositionSideV1::Net => self.has_hedge_position(account, instrument)?,
@@ -264,14 +280,26 @@ impl FinancialAccountV1 {
             ));
         }
         let operations = inherited.iter().chain(&self.history);
-        // Corrections known before sealing revise the original fill, not the
-        // publication-time position. Later corrections cannot reach this query.
+        // A causal fixing uses only revisions that reached its original
+        // frontier. Other fixings keep the knowledge vintage at sealing.
+        let included = |operation: &FinancialOperationV1| {
+            in_causal_prefix.map_or(Ok(true), |in_prefix| in_prefix(operation))
+        };
         let mut revisions = BTreeMap::new();
         for op in operations.clone() {
             if let FinancialOperationKindV1::Correction {
                 target,
                 replacement,
             } = &op.kind
+                && (in_causal_prefix.is_none()
+                    || (replacement.economic_at <= economic_at
+                        && replacement
+                            .kind
+                            .position_fill()
+                            .is_some_and(|(a, i, s, _, _)| {
+                                (a, i, s) == (account, instrument, side)
+                            })
+                        && included(op)?))
             {
                 revisions.insert(*target, replacement.as_ref());
             }
@@ -291,7 +319,9 @@ impl FinancialAccountV1 {
                     "unqualified settlement phase in funding history",
                 ));
             }
-            if original.economic_at >= economic_at {
+            if original.economic_at > economic_at
+                || (original.economic_at == economic_at && in_causal_prefix.is_none())
+            {
                 continue;
             }
             let fact = revisions
@@ -310,12 +340,13 @@ impl FinancialAccountV1 {
             } else {
                 None
             };
-            if let Some(change) = change {
+            if let Some(change) = change
+                && included(original)?
+            {
                 changes.push((original.economic_at, sequence, change));
             }
         }
-        // Equal-time changes keep their committed ordering. Strict boundary
-        // exclusion implements the existing funding-before-fill convention.
+        // Equal-time changes keep their committed ordering.
         changes.sort_by_key(|(at, sequence, _)| (*at, *sequence));
         for (_, _, change) in changes {
             lots = match change {

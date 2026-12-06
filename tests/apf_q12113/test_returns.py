@@ -6,6 +6,7 @@ import random
 
 import pytest
 
+from quantbt.diagnostics.apf import DirectoryEvidenceSource, InMemoryEvidenceSource, QuantBTDiagnostics
 from quantbt.diagnostics.apf.contracts import EvidenceBundle, EvidenceManifest
 from quantbt.diagnostics.apf.normalization import normalize
 from quantbt.metrics.reporting.flow_units import exact_interval
@@ -124,6 +125,73 @@ def test_no_fill_still_has_held_asset_mark_to_market():
     p = normalize(bundle((1000.,1010.)),plan()).data
     assert p["rows"][-1]["simple_net_return"] == pytest.approx(.01)
     assert p["rows"][-1]["net_pnl"] == 10
+
+
+def test_late_opening_mark_gates_archived_return_and_pnl(tmp_path):
+    from .test_sources import _directory
+
+    data = bundle((100., 110.), times=(0, 10)).record.data
+    data["tables"]["economic_path"][0]["available_at_ns"] = 20
+    evidence = reseal(data)
+    archive = tmp_path / "archive"
+    _directory(archive, evidence)
+    memory = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,)))
+
+    def read(service, cutoff):
+        return service.prepare_returns(
+            runs=(evidence.manifest.key,), plan=plan(asof_ns=cutoff),
+        ).to_dict()["series"][0]["panel"]
+
+    for cutoff in (10, 19, 20):
+        panel = read(QuantBTDiagnostics(DirectoryEvidenceSource(archive)), cutoff)
+        assert panel == read(memory, cutoff)
+        row = panel["rows"][-1]
+        assert (row["available_at_ns"], row["valuation_available_at_ns"]) == (20, 10)
+        assert row["native_equity"] == row["physical_equity"] == 110.
+        assert panel["physical_path"][-1]["available_at_ns"] == 10
+        if cutoff < 20:
+            assert "UNIT_PATH_CONTINUITY_UNAVAILABLE" in row["reasons"]
+            assert row["simple_net_return"] is row["net_pnl"] is row["unit_nav"] is None
+        else:
+            assert row["simple_net_return"] == pytest.approx(.1)
+            assert row["net_pnl"] == 10.
+            assert panel["unit_path"][-1]["available_at_ns"] == 20
+
+    original = normalize(bundle((100., 110.), times=(0, 10)), plan(asof_ns=10)).data
+    assert (original["rows"][1]["available_at_ns"], original["rows"][1]["valuation_available_at_ns"]) == (10, 10)
+    assert original["rows"][1]["net_pnl"] == 10.
+
+
+def test_fx_and_flow_keep_source_clocks_through_the_unit_prefix_and_recap():
+    m = flow_manifest(end=13)
+    m["economics"]["native_currency"] = "EUR"
+    m["source_revisions"].append(dict(source_id="fx", revision="1", kind="fx", depends_on=[], independent=True))
+    deposit = dict(flow(5, 50., 100., 150.), currency="EUR", available_at_ns=12)
+    rates = [dict(time_ns=t, available_at_ns=ready, native_currency="EUR", reporting_currency="USD",
+                  rate=1.25, max_age_ns=0, source_id="fx", revision="1")
+             for t, ready in ((0, 18), (5, 11), (10, 12), (11, 14), (12, 16), (13, 17))]
+    data = bundle((100., 165., 150., 200., 230.), times=(0, 10, 11, 12, 13),
+                  meta=m, cashflows=[deposit], fx=rates).record.data
+    for row, ready in zip(data["tables"]["economic_path"], (20, 13, 15, 16, 17), strict=True):
+        row["available_at_ns"] = ready
+        if row["time_ns"] >= 12:
+            row["segment_id"] = "recap"
+    panel = normalize(reseal(data), plan(asof_ns=20)).data
+    _, paid, drawdown, recap, post_recap = panel["rows"]
+    assert paid["external_flow"] == 62.5 and paid["net_pnl"] == 18.75
+    assert paid["simple_net_return"] == pytest.approx(.1)
+    assert drawdown["investment_drawdown"] == pytest.approx(1. - 150. / 165.)
+    assert [r["available_at_ns"] for r in panel["rows"]] == [20, 20, 20, 16, 17]
+    assert [r["valuation_available_at_ns"] for r in panel["rows"]] == [20, 13, 15, 16, 17]
+    assert recap["unit_nav"] == 1. and post_recap["simple_net_return"] == pytest.approx(.15)
+    flow_physical = [r for r in panel["physical_path"] if r["time_ns"] == 5]
+    assert [(r["physical_equity"], r["available_at_ns"]) for r in flow_physical] == [(125., 12), (187.5, 12)]
+    assert [r["available_at_ns"] for r in panel["unit_path"] if r["time_ns"] == 5] == [20, 20]
+
+    data["tables"]["fx"][1]["available_at_ns"] = 13
+    blocked = normalize(reseal(data), plan(asof_ns=20)).data["rows"][1]
+    assert "FX_MISSING_OR_STALE" in blocked["reasons"]
+    assert blocked["simple_net_return"] is None and blocked["physical_equity"] == 206.25
 
 
 def test_revision_graph_mismatch_and_independent_carry():

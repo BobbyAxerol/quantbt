@@ -14,12 +14,13 @@ pub(crate) fn interest_count(
         .checked_sub(start.max(terms.grace_until))
         .ok_or(FinancialErrorV1::Overflow)?
         .max(0);
+    let rate = decimal_float(terms.rate)?;
     if terms.period_ns <= 0
         || terms.free_count < 0
         || terms.capacity < 0
         || terms.maximum_age_ns < 0
         || terms.minimum_accrual_count < 0
-        || decimal_float(terms.rate)? < 0.0
+        || rate < 0.0
         || end < start
     {
         return Err(FinancialErrorV1::InvalidInput("borrow terms/rate/time"));
@@ -32,7 +33,7 @@ pub(crate) fn interest_count(
     if end > rate_horizon && !(allow_unused_expired && eligible == 0) {
         return Err(FinancialErrorV1::InvalidInput("stale borrow rate"));
     }
-    if eligible == 0 || dt == 0 || decimal_float(terms.rate)? == 0.0 {
+    if eligible == 0 || dt == 0 || rate == 0.0 {
         return Ok(0);
     }
     let count = match terms.law {
@@ -46,7 +47,8 @@ pub(crate) fn interest_count(
         }
         RateLawV1::EffectiveApy => {
             let fraction = dt as f64 / terms.period_ns as f64;
-            let growth = (1.0 + decimal_float(terms.rate)?).powf(fraction) - 1.0;
+            // Preserve the growth below one floating-point step at 1.0.
+            let growth = (rate.ln_1p() * fraction).exp_m1();
             book_float(spec, native_float(spec, eligible)? * growth)
         }
     }?;

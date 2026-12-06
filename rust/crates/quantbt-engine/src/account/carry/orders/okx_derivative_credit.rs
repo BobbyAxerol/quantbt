@@ -188,6 +188,38 @@ impl CarrySessionV1 {
         Ok(())
     }
 
+    pub(super) fn projected_derivative_credit_interest(
+        &self,
+        key: BalanceKeyV1,
+        at: i64,
+        applied_borrow: Option<&FinancialOperationV1>,
+    ) -> FinancialResult<i64> {
+        let loan = self
+            .state
+            .borrow
+            .get(&key)
+            .ok_or(FinancialErrorV1::BorrowCapacity)?;
+        let mut principal = self.balance(key.0, key.1)?.principal;
+        let mut accrued_through = loan.accrued_through;
+        // A carry Borrow preview already closed the old interval in its
+        // ledger fork. Only forecast from that draw to this cutoff.
+        if let Some(operation) = applied_borrow
+            && let FinancialOperationKindV1::Borrow { account, amount } = operation.kind
+            && (account, amount.currency) == key
+        {
+            principal = add(principal, amount.count)?;
+            accrued_through = operation.economic_at;
+        }
+        crate::account::carry::math::interest_count(
+            self.spec(key.1)?,
+            principal,
+            &loan.terms,
+            accrued_through,
+            at,
+            false,
+        )
+    }
+
     pub(super) fn working_derivative_credit(
         &self,
         order: &NativeOrderV1,

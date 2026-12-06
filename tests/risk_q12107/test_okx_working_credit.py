@@ -6,6 +6,7 @@ from hashlib import sha256
 import pytest
 
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
+from quantbt.contracts._shared import content_digest
 from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.liquidity_execution import (
@@ -13,7 +14,9 @@ from quantbt.core.liquidity_execution import (
     LiquidityExecutionProfile,
 )
 from quantbt.core.order_execution import OrderExecutionCommand, OrderExecutionFee
-from quantbt.core.risk import OKX_WORKING_CREDIT_CAPABILITY, OkxAccountWorkingCreditProfileV1
+from quantbt.core.risk import (
+    OKX_WORKING_CREDIT_CAPABILITY, CollateralSchedule, CollateralTier, OkxAccountWorkingCreditProfileV1,
+)
 from tests.algorithms_q12110.test_q12110_public import reports
 from tests.q12116.test_modeled_immediate_match_frontier import _command, _fills, _quote
 from tests.q12116.test_native_maintenance_price_grid import _simulate
@@ -333,6 +336,77 @@ def test_second_draw_posts_native_interest_once_before_fill(explicit_accrual):
                     if row["economic_at"] == 14 and row["kind"] in ("AccrueInterest", "Borrow", "PositionFill")]
         assert [kind for kind, _ in postings] == ["AccrueInterest", "Borrow", "PositionFill"]
         assert [count for _, count in postings[:2]] == [9, 12]
+
+
+def pending_interest_request(horizon, *, accrue=False, touch=False, sibling=False, factor=1.0):
+    commands = (place(40, 4), place(41, 12, 1)) if sibling else (place(40, 4),)
+    quotes = (opportunity(65, 9), opportunity(66, 14)) if touch else (opportunity(65, 9),)
+    data = interest_terms(request(horizon, commands, capacity=60, quotes=quotes), period=5)
+    if factor != 1.0:
+        body = data.financial
+        orders = body.order_bundle
+        policy, = orders.initial_risk.profiles
+        collateral = (*policy.collateral[:2], CollateralSchedule(2, (CollateralTier(None, factor),)))
+        policy = replace(policy, collateral=collateral,
+                         policy_sha256=content_digest((policy.policy_sha256, collateral)))
+        data = FinancialExecutionRequestV1(financial=replace(body,
+            order_bundle=replace(orders, initial_risk=replace(orders.initial_risk, profiles=(policy,))),
+            risk_request=replace(body.risk_request, profiles=(policy,))))
+    if accrue:
+        return with_loan_updates(data, loan_event(91, 14, "accrue", (0, 1, 0)))
+    return data
+
+
+def projected_interest_risk(result):
+    snapshot = result.portfolio_risk_snapshot(account=0, required_profile="okx_account_margin")
+    return {
+        path.mask: (path.values.eligible_collateral, path.values.initial_margin,
+                    path.values.maintenance_margin, path.values.initial_shortfall)
+        for path in snapshot.declared_completion_paths
+    }
+
+
+@pytest.mark.parametrize("factor, expected", (
+    (1.0, (330.0, 47.4, 30.0, 0.0)), (0.2775, (41.0, 47.4, 30.0, 6.4)),
+))
+def test_pending_completion_projects_interest_before_draw_without_posting(factor, expected):
+    prefix = pending_interest_request(12, factor=factor)
+    working = pending_interest_request(14, factor=factor)
+    explicit = _simulate(pending_interest_request(14, accrue=True, factor=factor))
+    assert projected_interest_risk(explicit)[1] == pytest.approx(expected)
+    _, restored = resume_credit(prefix, working)
+    for result in (_simulate(working), restored):
+        assert projected_interest_risk(result)[1] == pytest.approx(expected)
+        assert draws(result) == [(9, 40, 9)]
+        assert wallet(result, 1)["interest"] == 0
+    touched = pending_interest_request(14, touch=True, factor=factor)
+    _, restored = resume_credit(prefix, touched)
+    for result in (_simulate(touched), restored):
+        if factor == 1.0:
+            assert projected_interest_risk(result)[0] == pytest.approx(expected)
+            assert draws(result) == [(9, 40, 9), (14, 40, 12)]
+            assert wallet(result, 1)["interest"] == 9
+        else:
+            assert draws(result) == [(9, 40, 9)] and wallet(result, 1)["interest"] == 0
+            assert any("initial deficit requires a nonreversing risk reduction" in reason
+                       for reason in result.native.order_execution.report_reasons if reason)
+
+
+@pytest.mark.parametrize("touch", (False, True))
+def test_same_wallet_completions_share_old_interest_only_once(touch):
+    prefix = pending_interest_request(12, sibling=True)
+    request = pending_interest_request(14, sibling=True, touch=touch)
+    explicit = _simulate(pending_interest_request(14, sibling=True, touch=touch, accrue=True))
+    expected = projected_interest_risk(explicit)
+    assert set(expected) == ({0, 1} if touch else {0, 1, 2, 3})
+    _, cold = resume_credit(prefix, request)
+    for result in (_simulate(request), cold):
+        paths = projected_interest_risk(result)
+        assert paths.keys() == expected.keys()
+        for mask in paths.keys() - {0}:
+            assert paths[mask] == pytest.approx(expected[mask])
+        assert draws(result) == ([(9, 40, 9), (14, 40, 12)] if touch else [(9, 40, 9)])
+        assert wallet(result, 1)["interest"] == (9 if touch else 0)
 
 
 @pytest.mark.parametrize("refresh_at", (7, 8, 13))

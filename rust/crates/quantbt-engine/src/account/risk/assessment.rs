@@ -15,17 +15,12 @@ pub(crate) fn assess_risk_with_working_quota(
     request: &RiskRequestV1,
     carry_ladder: &[LiquidityPointV1],
     working_quota: Option<(BalanceKeyV1, i64)>,
-    native_order_commitment: Option<u64>,
+    native_order_start: Option<usize>,
 ) -> FinancialResult<RiskReportV1> {
     if account.poisoned {
         return Err(FinancialErrorV1::Poisoned);
     }
-    validate_risk_request_through(
-        account,
-        request,
-        request.frame.as_of,
-        native_order_commitment,
-    )?;
+    validate_risk_request_through(account, request, request.frame.as_of, native_order_start)?;
     liquidity::validate_ladder(account, carry_ladder)?;
     let actual = snapshot(account, request, carry_ladder, 0, working_quota)?;
     let mut completion_paths =

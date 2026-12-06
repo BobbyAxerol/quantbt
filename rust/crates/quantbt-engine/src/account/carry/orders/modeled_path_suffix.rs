@@ -523,8 +523,13 @@ impl CarrySessionV1 {
             let Some(order) = state.orders.get(handle) else {
                 continue;
             };
+            // The protection agenda discovers its own exit orders dynamically.
             if order.place.symbol == symbol
-                && !(protection && order.place.reduce_only)
+                && !(protection
+                    && order.place.reduce_only
+                    && self
+                        .protection_owner_for_order(order.place.order_id)
+                        .is_ok())
                 && order
                     .lifecycle
                     .current_revision()

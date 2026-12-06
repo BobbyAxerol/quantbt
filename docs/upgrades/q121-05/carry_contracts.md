@@ -54,6 +54,13 @@ not assigned current/future quantities. Funding entitlement is captured on actua
 inventory at its declared boundary. Boundary-first and explicit causal/source
 ordering come from Q121-03; an after-fill snapshot uses a later logical microstep
 or a declared cause. Raw list insertion order is not an entitlement policy.
+When a fixing is published late and names a cause at its economic timestamp
+in the stream's dispatch history, its position history uses the proved
+prefix through that cause. Stream restore retains the dispatch history and
+the booked entitlement. A missing causal frontier rejects the fixing.
+Uncaused historical fixings keep the boundary-first rule. A detached owner's
+funding custody records retain the prior position history. Certification of a
+named same-clock cause across that handoff requires its original dispatch order.
 
 Terms become effective when known in this initial borrow profile. Late revised
 terms and forward-announcement activation are not silently backfilled. They
@@ -78,7 +85,9 @@ Rate strings are decimal fractions, not percentages. Supported laws:
 - `nominal_apr`: the same exact rational law with an explicit annual day-count
   denominator; it is not a universal APR/8760 convention.
 - `effective_apy`: `(1 + APY) ** (elapsed_ns / declared_year_ns) - 1`, under the
-  declared binary exponentiation/quantum booking boundary, not simple APR.
+  binary exponentiation and quantum booking policy. The kernel evaluates the
+  equivalent `expm1(log1p(APY) * elapsed_ns / declared_year_ns)` to preserve
+  small growth until booking. Checkpointed interest keeps its posted value.
 
 Rates, free quota, capacity, grace, freshness and an optional per-accrual-event
 minimum are explicit. Positive eligible accrual may be raised to that minimum;

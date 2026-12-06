@@ -125,6 +125,25 @@ def test_okx_model_clock_switches_stress_grid_only_on_committed_mark_and_cold_re
         account_policy(modeled_grids=lambda a, s: dynamic_frames(a, s, late=True))
 
 
+def test_okx_deep_otm_scenario_keeps_native_margin_available():
+    def grids(anchor, scenarios):
+        forward = FinancialPrice(27_100., 0, 0, revision=1, maximum_age_ns=1000)
+        option = OkxBlack76OptionV1(instrument=0, strike=27_054.759639595504, expiry_ns=86_400_000_000_000,
+            right="call", forward=forward, volatility=replace(forward, value=.2),
+            annual_rate=replace(forward, value=0.), mark_revision=1)
+        shocks = tuple(OkxBlack76ShockV1(scenario_id=row.scenario_id, instrument=0,
+            forward_multiplier=25_000. / forward.value if row.scenario_id == 1 else 1.)
+            for row in scenarios)
+        frame = okx_black76_stress_frame(anchor, scenarios, (option,), shocks)
+        assert frame.scenarios[0].frame.marks[0].value == pytest.approx(7.881361156978181e-13, rel=1e-10, abs=0.)
+        return (frame,)
+
+    point = okx_point(_simulate(account_policy(cash=10_000, modeled_grids=grids)))
+    assert point.available and point.issues == ()
+    assert point.economic_nav == pytest.approx(9725.718749467156)
+    assert point.maintenance_margin == 10.
+
+
 def liquidation(*, cash, replacement=False):
     quotes = (_quote(90, 9, -1, 2, 100),) if replacement else ()
     root = portfolio(cash=cash, positions=((0, 10),), quote_haircut=.82, quotes=quotes)

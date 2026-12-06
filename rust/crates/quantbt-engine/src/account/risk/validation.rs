@@ -13,7 +13,7 @@ pub(super) fn validate_risk_request_through(
     account: &FinancialAccountV1,
     request: &RiskRequestV1,
     ledger_through: i64,
-    native_order_commitment: Option<u64>,
+    native_order_start: Option<usize>,
 ) -> FinancialResult<()> {
     if request.version != RISK_SCHEMA_V1 {
         return invalid("risk schema version");
@@ -190,7 +190,7 @@ pub(super) fn validate_risk_request_through(
     validate_source_amounts(account, request)?;
     ids.clear();
     let mut operation_ids = BTreeSet::new();
-    for commitment in &request.commitments {
+    for (index, commitment) in request.commitments.iter().enumerate() {
         if !account.plan.accounts.contains(&commitment.account) {
             return Err(FinancialErrorV1::UnknownAccount);
         }
@@ -205,7 +205,7 @@ pub(super) fn validate_risk_request_through(
         validate_commitment_owner(
             account,
             commitment,
-            native_order_commitment == Some(commitment.commitment_id),
+            native_order_start.is_some_and(|start| index >= start),
         )?;
         for operation in &commitment.operations {
             if !operation_ids.insert(operation.operation_id) {
@@ -271,12 +271,11 @@ fn validate_commitment_owner(
             | K::Repay { account, .. }
             | K::PayInterest { account, .. } => *account,
             // Only the carry owner projects accrued interest immediately
-            // before its matching draw. Declared risk commitments cannot
-            // supply their own accruals.
+            // before its matching draw. A pending projection has no booked
+            // cause. An actual candidate carries the same cause on both rows.
             K::AccrueInterest { account, amount }
                 if native_order
                     && amount.count > 0
-                    && operation.causation_id.is_some()
                     && packet.operations.get(index + 1).is_some_and(|next| {
                         matches!(next.kind, K::Borrow { account: borrower, amount: draw }
                             if borrower == *account && draw.currency == amount.currency && draw.count > 0)

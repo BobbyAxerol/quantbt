@@ -85466,3 +85466,29 @@ Cleanup thu hồi 46.936.064 byte và 947 inode, kiểm lại 45 file bảo toà
 | --- | --- |
 | `review.json` | `9554a5dfd4e5302484314cc85013e384889e5370fe84b6c38afddb140d9ec27c` |
 | `cleanup.json` | `e171f5ff919781ac0917f882f2882770d7e079435b17d507ed2a3194302c514c` |
+
+##### HP14 · Gói sửa sáu lỗi của lượt rà 19a388c
+
+Bobby duyệt sửa đủ sáu lỗi và nghiệm thu theo từng exit ở trên.
+Ứng viên bắt đầu từ `19a388c`. Q121 `95d4679` giữ clock,
+funding và sổ vay, OMA `26aaa56` giữ agenda, margin và grid options,
+RI `3000958` giữ việc đọc báo cáo theo cutoff. Ba lượt rà lại theo
+owner ghép vào cùng một ứng viên. Dùng lại cặp wheel `de88149` làm
+đối chứng tái hiện và kiểm checkpoint lịch sử. [Guide HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md) ·
+[Carry](../docs/upgrades/q121-05/carry_contracts.md) ·
+[BAR1M](../docs/ohlcv_execution.md#L410) · [APF](../docs/upgrades/q121-13/apf_contracts.md).
+
+Giữ hai chế độ BAR1M và quy tắc touch trước cancel tại tick đủ điều
+kiện. Funding đi theo causal prefix đã chứng minh tại fixing. Dự phóng
+lãi chỉ tác động lên từng completion branch. Journal thực giữ quyền
+ghi sổ khi draw. APF ghi clock valuation riêng và clock khả dụng của
+return theo các dữ kiện đã dùng. Sửa phép tính đuôi Black-76 và APY
+trong các hàm hiện hành, giữ đơn vị và quy tắc làm tròn đã khai.
+
+Exit gồm hồi quy từng lỗi, đối chứng về thứ tự và số học, cài từ
+wheel trực tiếp và sdist trên cùng ELF, Rust, static gates và cleanup.
+Một worker offline, 580 giây mỗi build native, 300 giây mỗi lượt
+installed hoặc Rust, 3 GiB tăng thêm, dự phòng 5 GiB và 100.000 inode.
+Giữ SHA/tree, log lỗi, JUnit, exact artifact và checkpoint trong
+`.maturin/next-07/hp14/broad-domain-repairs/`. Cổng hosted CI và
+claim venue theo điều kiện riêng đã ghi.

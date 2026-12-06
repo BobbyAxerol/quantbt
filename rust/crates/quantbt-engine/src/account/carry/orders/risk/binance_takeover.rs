@@ -407,7 +407,9 @@ impl CarrySessionV1 {
             return invalid("Binance takeover requires committed account risk");
         };
         let mut current = self.current_order_risk_request(template, cutoff)?;
-        self.pending_order_risk(&mut current, None, &[], false, |a| a == mandate.account)?;
+        self.pending_order_risk(&mut current, None, &[], false, None, |a| {
+            a == mandate.account
+        })?;
         let risk = assess_risk_v1(&self.account, &current, &self.liquidity_ladder()?)?;
         let still_breached = risk.actual.units.iter().any(|row| {
             row.account == mandate.account

@@ -31,14 +31,21 @@ impl CarrySessionV1 {
         if !self.state.products.managed.is_empty() {
             request.frame = self.product_frame(&self.state, &request.frame, self.frame.as_of);
         }
+        let order_start = request.commitments.len();
         if request
             .profiles
             .iter()
             .any(|row| row.method.is_binance_account() || row.method.is_okx_options())
         {
-            self.pending_order_risk(&mut request, None, &[], false, |_| true)?;
+            self.pending_order_risk(&mut request, None, &[], false, None, |_| true)?;
         }
-        assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)
+        assess_risk_with_working_quota(
+            &self.account,
+            &request,
+            &self.liquidity_ladder()?,
+            None,
+            Some(order_start),
+        )
     }
 
     pub(in crate::account::carry::orders) fn live_order_risk_v2(&self) -> bool {

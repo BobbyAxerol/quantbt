@@ -433,3 +433,20 @@ nội bộ của sàn, quỹ và queue thật cần hồ sơ của chính venue.
   receipt trước lock và posting. Digest trong mandate lịch sử là
   bằng chứng do caller khai. Các kiểm tra native về clock IOC và vị
   thế vẫn áp dụng cho mandate lịch sử.
+
+#### HP14 · Sửa agenda qua phút và dự phóng lãi
+
+- Agenda BAR1M xét touch của GTC reduce-only thường đã làm việc từ
+  phút trước. Child thuộc bracket giữ agenda protection. Touch đã đủ
+  điều kiện tại tick hiệu lực chạy trước cancel cùng tick.
+- Completion của GTC OKX có draw áp dụng lãi trên dư nợ cũ trước
+  khoản draw. Các packet cùng ví và cùng cutoff dùng một bút toán lãi
+  trong mỗi nhánh giả định. Journal của draw thực ghi lãi một lần tại
+  cutoff của khoản draw. Margin và cash phải đối chiếu với ca accrual
+  tường minh cùng cursor.
+- Fixing có causal fill cùng timestamp giữ đúng vị thế đã được
+  chứng minh ở thứ tự đó dù receipt đến muộn. APF dùng clock khả dụng
+  của đủ thành phần return, cùng clock riêng của valuation.
+- Black-76 giữ premium ở đuôi phân phối trước khi dựng stress grid.
+  APY giữ phần tăng trưởng nhỏ cho đến bước làm tròn theo quantum.
+  Các receipt và bút toán đã lưu giữ kết quả theo runtime đã ghim.

@@ -12,7 +12,7 @@ use crate::{
             FinancialAdmissionV1, FinancialErrorV1, FinancialProductV1, FinancialResult,
             PositionSideV1,
         },
-        risk::{RiskMethodV1, assess_risk_on_modeled_bar, assess_risk_v1},
+        risk::{RiskMethodV1, assess_risk_on_modeled_bar, assess_risk_with_working_quota},
     },
     orders::execution_v1::*,
     session::causal_clock::ActorV1,
@@ -135,6 +135,7 @@ impl CarrySessionV1 {
                 Some(authority.order_id),
                 &[],
                 false,
+                None,
                 |account| account == authority.account,
             )?;
         }
@@ -144,7 +145,7 @@ impl CarrySessionV1 {
         {
             assess_risk_on_modeled_bar(&self.account, &request, &ladder, seal_at)?
         } else {
-            assess_risk_v1(&self.account, &request, &ladder)?.actual
+            assess_risk_with_working_quota(&self.account, &request, &ladder, None, Some(0))?.actual
         };
         let physical = snapshot
             .units

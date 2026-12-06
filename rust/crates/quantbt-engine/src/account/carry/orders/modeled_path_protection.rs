@@ -69,7 +69,10 @@ fn after(cursor: BarPathCursor) -> BarPathBoundary {
 }
 
 impl CarrySessionV1 {
-    fn protection_owner_for_order(&self, order_id: u64) -> FinancialResult<&AlgorithmStateV1> {
+    pub(super) fn protection_owner_for_order(
+        &self,
+        order_id: u64,
+    ) -> FinancialResult<&AlgorithmStateV1> {
         let order = self.order_execution.as_ref().ok_or(SCOPE)?;
         if !order.modeled_path_protection_enabled() {
             return Err(SCOPE);

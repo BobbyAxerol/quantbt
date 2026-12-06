@@ -1,6 +1,6 @@
 """Actual native economic events, independent expected amounts and prefix views."""
 from dataclasses import replace
-from decimal import Decimal, ROUND_HALF_EVEN
+from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 from pathlib import Path
 
 import numpy as np
@@ -69,6 +69,38 @@ def test_round_each_event_not_aggregate_interest_and_no_hidden_terminal_payment(
     result = run_financial_replay(request(events, as_of=10*DAY, opening_balances=((0, 0, (5400, 0, 0, 400, 0, 0, 0)),)))
     assert result.balance_counts.tolist() == [5400, 0, 0, 400, 0, 0, 0]
     assert result.nav == 50
+
+
+@pytest.mark.parametrize("law,elapsed,expected", (
+    ("effective_apy", 0, 0),
+    ("effective_apy", 50, 1),
+    ("effective_apy", 100, 2),
+    ("effective_apy", 200, 3),
+    ("effective_apy", 1_000, 15),
+    ("effective_apy", 1_000_000, 15_471),
+    ("nominal_apr", 50, 1),
+    ("nominal_apr", 1_000, 16),
+))
+def test_small_growth_is_preserved_until_interest_quantum_booking(law, elapsed, expected):
+    year = 365 * DAY
+    principal = 10**16
+    rate = "0.05"
+    with localcontext() as context:
+        context.prec = 90
+        span = Decimal(elapsed) / year
+        growth = ((1 + Decimal(rate)) ** span - 1 if law == "effective_apy" else Decimal(rate) * span)
+        assert int((principal * growth).to_integral_value(rounding=ROUND_HALF_EVEN)) == expected
+    profile = event(0, "borrow_terms", (0, 0, year, 0, principal, 0, year), 0, rate=rate, law=law)
+    accrue = event(1, "accrue", (0, 0, 0), elapsed)
+    body = request([profile, accrue], as_of=elapsed,
+        currencies=(FinancialCurrency("0.00000001", principal_limit=principal),),
+        opening_balances=((0, 0, (2 * principal, 0, 0, principal, 0, 0, 0)),))
+    result = run_financial_replay(body)
+    assert result.balance_counts.tolist() == [2 * principal, 0, 0, principal, expected, 0, 0]
+    if expected:
+        repay = event(2, "repay", (0, 0, expected, 1, 0), elapsed)
+        paid = run_financial_replay(replace(body, carry_bundle=CarryBundle((profile, accrue, repay))))
+        assert paid.balance_counts.tolist() == [2 * principal - expected, 0, 0, principal, 0, 0, 0]
 
 
 def test_rate_change_and_partial_payments_preserve_expense_once():

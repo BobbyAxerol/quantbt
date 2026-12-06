@@ -94,8 +94,9 @@ class FXView:
         self.times = [r["time_ns"] for r in self.rows]
 
     def at(self, time_ns, available_ns):
+        """Return the qualified rate and its knowledge clock."""
         if self.native == self.report:
-            return 1.
+            return 1., available_ns
         # Typical monotone histories resolve in O(log n), without scanning the
         # complete FX tape again for every account mark.
         eligible, latest = [], None
@@ -113,7 +114,7 @@ class FXView:
             raise EvidenceError("FX_REVISION_CONFLICT")
         if any(time_ns-r["time_ns"] > r["max_age_ns"] for r in eligible):
             raise EvidenceError("FX_MISSING_OR_STALE")
-        return rates.pop()
+        return rates.pop(), latest[1]
 
 
 def external_amount(flow, manifest):

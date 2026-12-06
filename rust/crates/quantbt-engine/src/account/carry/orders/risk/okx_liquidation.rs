@@ -9,7 +9,7 @@ use crate::{
             FinancialAdmissionV1, FinancialErrorV1, FinancialProductV1, FinancialResult,
             PositionSideV1,
         },
-        risk::{RiskReportV1, RiskSnapshotV1, assess_risk_v1},
+        risk::{RiskReportV1, RiskSnapshotV1, assess_risk_with_working_quota},
     },
     orders::execution_v1::*,
     session::causal_clock::ActorV1,
@@ -199,8 +199,16 @@ impl CarrySessionV1 {
                 "missing OKX liquidation profile",
             ))?;
         let mut request = self.current_order_risk_request(template, at)?;
-        self.pending_order_risk(&mut request, None, &[], false, |owner| owner == account)?;
-        assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)
+        self.pending_order_risk(&mut request, None, &[], false, None, |owner| {
+            owner == account
+        })?;
+        assess_risk_with_working_quota(
+            &self.account,
+            &request,
+            &self.liquidity_ladder()?,
+            None,
+            Some(0),
+        )
     }
 
     fn okx_liquidation_commands(

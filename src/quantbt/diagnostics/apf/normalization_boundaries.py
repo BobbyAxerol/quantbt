@@ -32,13 +32,15 @@ def collect_boundaries(flows, cursor, previous, point, fx, manifest, plan):
         try:
             amount = external_amount(flow, manifest)
             if amount or flow["pre_equity"] is not None and flow["post_equity"] is not None:
-                rate = fx.at(flow["time_ns"], flow["available_at_ns"])
+                rate, fx_available_at = fx.at(flow["time_ns"], flow["available_at_ns"])
+                available_at = max(flow["available_at_ns"], fx_available_at)
                 pre, post = number(flow["pre_equity"]), number(flow["post_equity"])
                 investment = flow["kind"] in {"FUNDING", "FEE", "INTEREST", "REWARD", "PNL", "BORROW_PRINCIPAL"}
                 before, after, amount_report = number(pre*rate), number(post*rate), number(amount*rate)
                 boundaries.append(ExactBoundary(before, after, amount_report, investment))
                 accepted.append(flow)
-                physical.extend(((flow["time_ns"], before), (flow["time_ns"], after)))
+                physical.extend(((flow["time_ns"], before, available_at),
+                                 (flow["time_ns"], after, available_at)))
                 external = number(external + amount_report)
         except (EvidenceError, OverflowError) as error:
             reasons.append(str(error))

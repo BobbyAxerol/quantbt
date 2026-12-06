@@ -169,7 +169,14 @@ impl CarrySessionV1 {
         let (mut reductions, repriced_pending) = if committed_only {
             (Vec::new(), false)
         } else {
-            self.pending_order_risk(&mut request, excluded_order_id, &operations, true, in_scope)?
+            self.pending_order_risk(
+                &mut request,
+                excluded_order_id,
+                &operations,
+                true,
+                None,
+                in_scope,
+            )?
         };
         let unavailable_credit = self.check_working_derivative_credit_after(
             candidate,
@@ -215,7 +222,13 @@ impl CarrySessionV1 {
                 .iter()
                 .any(|op| matches!(op.kind, FinancialOperationKindV1::Borrow { .. }));
         let before_candidate = if spot_candidate || new_potential_debit {
-            Some(assess_risk_v1(&self.account, &request, &ladder)?)
+            Some(assess_risk_with_working_quota(
+                &self.account,
+                &request,
+                &ladder,
+                None,
+                Some(0),
+            )?)
         } else {
             None
         };
@@ -231,7 +244,7 @@ impl CarrySessionV1 {
             &request,
             &ladder,
             working_quota,
-            Some(candidate_id),
+            Some(0),
         )?;
         let unavailable_baseline = |mask: usize| {
             let baseline = mask & (candidate_bit - 1);
@@ -300,6 +313,7 @@ impl CarrySessionV1 {
         excluded_order_id: Option<u64>,
         operations: &[FinancialOperationV1],
         live_derivative_credit_only: bool,
+        applied_borrow: Option<&FinancialOperationV1>,
         in_scope: impl Fn(quantbt_domain::ids::AccountId) -> bool,
     ) -> FinancialResult<(Vec<ReduceOnlyCompletion>, bool)> {
         let orders = self
@@ -348,13 +362,16 @@ impl CarrySessionV1 {
                 // Readback still exposes the unavailable completion and its
                 // reserve. The actual fill separately checks its own draw.
                 let draw = self.working_derivative_credit(pending, key, at, &[])?;
-                if live_derivative_credit_only
-                    && draw > 0
-                    && self.derivative_credit_limit(key, at)?.is_none()
-                {
+                let interest = if draw == 0 {
+                    0
+                } else if self.derivative_credit_limit(key, at)?.is_some() {
+                    self.projected_derivative_credit_interest(key, at, applied_borrow)?
+                } else if live_derivative_credit_only {
                     continue;
-                }
-                Some((key.1, draw))
+                } else {
+                    0
+                };
+                Some((key.1, draw, interest))
             } else {
                 None
             };
@@ -443,11 +460,11 @@ impl CarrySessionV1 {
             {
                 let owned = self.order_quota_owned(pending, base)?;
                 let draw = lots.saturating_sub(owned);
-                (draw > 0).then_some((base, draw))
+                (draw > 0).then_some((base, draw, 0))
             } else {
                 derivative_borrow
             };
-            if let Some((base, draw)) = borrow {
+            if let Some((base, draw, interest)) = borrow {
                 let mut identity = || -> FinancialResult<u64> {
                     loop {
                         next_id = next_id.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
@@ -481,6 +498,15 @@ impl CarrySessionV1 {
                 };
                 if let Some(id) = pending.reservation_id {
                     stage(FinancialOperationKindV1::Release { id })?;
+                }
+                if interest > 0 {
+                    stage(FinancialOperationKindV1::AccrueInterest {
+                        account: pending.place.account,
+                        amount: ResourceAmountV1 {
+                            currency: base,
+                            count: interest,
+                        },
+                    })?;
                 }
                 if draw > 0 {
                     stage(FinancialOperationKindV1::Borrow {
@@ -530,17 +556,27 @@ impl CarrySessionV1 {
             return Ok(true);
         };
         let mut request = self.current_order_risk_request(template, at)?;
-        let (reductions, _) =
-            self.pending_order_risk(&mut request, None, operations, false, |owner| {
-                owner == account
-            })?;
+        let (reductions, _) = self.pending_order_risk(
+            &mut request,
+            None,
+            operations,
+            false,
+            operations.last(),
+            |owner| owner == account,
+        )?;
         let mut fork = self.account.fork_checkpoint()?;
         fork.apply(
             operations,
             FinancialAdmissionV1::ModelProposal,
             FinancialFaultV1::None,
         )?;
-        let report = assess_risk_v1(&fork, &request, &self.liquidity_ladder_for(&fork)?)?;
+        let report = assess_risk_with_working_quota(
+            &fork,
+            &request,
+            &self.liquidity_ladder_for(&fork)?,
+            None,
+            Some(0),
+        )?;
         if check_reduce_only_completions(&report, &reductions, |_| false).is_err() {
             return Ok(false);
         }

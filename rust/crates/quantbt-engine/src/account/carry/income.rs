@@ -1,7 +1,12 @@
-use super::{CarrySessionV1, math::scaled_count, types::*};
+use super::{CarrySessionV1, IMPORTED_FUNDING_SETUP_ID, math::scaled_count, types::*};
 use crate::account::native_currency::*;
 use crate::orders::execution_v1::{OrderActionV1, OrderInstrumentKindV1};
+use crate::session::causal_clock::ActorV1;
+use quantbt_domain::ids::{AccountId, InstrumentId};
 use std::collections::BTreeMap;
+
+const FUNDING_CAUSAL_HISTORY: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("late funding fixing requires proved same-clock causal history");
 
 pub(super) fn validate_side_funding_ingress(
     request: &FinancialReplayRequestV1,
@@ -135,6 +140,81 @@ pub(super) fn validate_side_funding_ingress(
 }
 
 impl CarrySessionV1 {
+    fn late_funding_position_lots(
+        &self,
+        event: &CarryEventV1,
+        position: (AccountId, InstrumentId, PositionSideV1),
+    ) -> FinancialResult<i64> {
+        let mut through = None;
+        for &id in &event.causes {
+            // The detached import edge orders custody transfer only.
+            if id == IMPORTED_FUNDING_SETUP_ID {
+                continue;
+            }
+            let (source, ordinal) = self
+                .clock
+                .registered_dispatch_v1(id)
+                .ok_or(FUNDING_CAUSAL_HISTORY)?;
+            if source.times.economic.0 != event.economic_at {
+                continue;
+            }
+            let ordinal = ordinal
+                .filter(|_| source.at.ts.0 == event.economic_at)
+                .ok_or(FUNDING_CAUSAL_HISTORY)?;
+            through = through.max(Some(ordinal));
+        }
+        let history = self.imported_funding_history();
+        let (account, instrument, side) = position;
+        let Some(through) = through else {
+            return if side == PositionSideV1::Net {
+                self.account.position_lots_before_with_history(
+                    account,
+                    instrument,
+                    event.economic_at,
+                    event.available_at,
+                    history,
+                )
+            } else {
+                self.account.position_lots_before_by_side_with_history(
+                    account,
+                    instrument,
+                    side,
+                    event.economic_at,
+                    event.available_at,
+                    history,
+                )
+            };
+        };
+
+        let recorded = self.recorded_root_events(|row| row.available_at == event.economic_at);
+        self.account.position_lots_at_funding_fixing(
+            position,
+            (event.economic_at, event.available_at),
+            history,
+            Some(&|operation| {
+                if operation.available_at != event.economic_at {
+                    return Ok(operation.available_at < event.economic_at);
+                }
+                let (id, _) = self
+                    .financial_root_source(operation, &recorded)
+                    .ok_or(FUNDING_CAUSAL_HISTORY)?;
+                let (source, Some(ordinal)) = self
+                    .clock
+                    .registered_dispatch_v1(id)
+                    .ok_or(FUNDING_CAUSAL_HISTORY)?
+                else {
+                    return Err(FUNDING_CAUSAL_HISTORY);
+                };
+                if source.actor != ActorV1::Exchange
+                    || source.times.available.0 != operation.available_at
+                {
+                    return Err(FUNDING_CAUSAL_HISTORY);
+                }
+                Ok(ordinal <= through)
+            }),
+        )
+    }
+
     pub(crate) fn refresh_share_values(&mut self) -> FinancialResult<()> {
         Self::update_shares(&self.state, &mut self.frame, &self.fx_validity)
     }
@@ -261,23 +341,8 @@ impl CarrySessionV1 {
                     self.account
                         .position(*account, *instrument, position_side)?
                         .lots
-                } else if position_side == PositionSideV1::Net {
-                    self.account.position_lots_before_with_history(
-                        *account,
-                        *instrument,
-                        event.economic_at,
-                        event.available_at,
-                        self.imported_funding_history(),
-                    )?
                 } else {
-                    self.account.position_lots_before_by_side_with_history(
-                        *account,
-                        *instrument,
-                        position_side,
-                        event.economic_at,
-                        event.available_at,
-                        self.imported_funding_history(),
-                    )?
+                    self.late_funding_position_lots(event, (*account, *instrument, position_side))?
                 };
                 state.entitlements.insert(
                     event.event_id,

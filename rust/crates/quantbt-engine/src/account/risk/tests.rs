@@ -516,12 +516,24 @@ fn only_native_order_accrual_with_a_matching_draw_is_a_risk_commitment() {
     ));
     assert_eq!(validate_risk_request_v1(&account, &request), error);
     assert_eq!(
-        super::validation::validate_risk_request_through(&account, &request, 100, Some(7)),
+        super::validation::validate_risk_request_through(&account, &request, 100, Some(0)),
         Ok(())
+    );
+    assert_eq!(
+        super::validation::validate_risk_request_through(&account, &request, 100, Some(1)),
+        error
     );
     request.commitments[0].operations[1].causation_id = Some(91);
     assert_eq!(
-        super::validation::validate_risk_request_through(&account, &request, 100, Some(7)),
+        super::validation::validate_risk_request_through(&account, &request, 100, Some(0)),
         error
+    );
+    for operation in &mut request.commitments[0].operations {
+        operation.causation_id = None;
+    }
+    assert_eq!(validate_risk_request_v1(&account, &request), error);
+    assert_eq!(
+        super::validation::validate_risk_request_through(&account, &request, 100, Some(0)),
+        Ok(())
     );
 }

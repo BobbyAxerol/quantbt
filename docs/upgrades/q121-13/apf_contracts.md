@@ -119,10 +119,13 @@ Public disclosure omits private account/run detail. Chart consumers read fields;
 they do not recalculate financial paths. Shared rendering certification remains
 Q121-15/16.
 
-Unit/physical boundary paths inherit their parent manifest's knowledge vintage
-and snapshot identity. They are chart/DD observations, not permission to backdate
-an allocator to each economic timestamp. Fine-grained return rows retain their
-own availability too; causal consumers must satisfy both parent and row rights.
+Unit and physical boundary paths carry `available_at_ns` and inherit their
+parent manifest's knowledge vintage and snapshot identity. Causal consumers
+require permission from the parent and the published row clock. A return row's
+`available_at_ns` includes the valuation and flow inputs and the unit NAV
+state in its segment. Read `valuation_available_at_ns` for the closing mark's
+receipt clock. Recompute a previously materialized panel from the archived
+inputs before relying on its derived row clocks under this contract.
 Exposure table presence alone never certifies Level E. Exact/full redemption
 requires an explicit scope-end/segment treatment; the service preserves its
 pre-redemption unit path and does not invent a100% investment loss.
