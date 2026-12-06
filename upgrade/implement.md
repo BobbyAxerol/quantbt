@@ -85284,3 +85284,55 @@ source, fixture và wheel/sdist. Offline tooling và Cargo target giữ
 | `causal-sensitivity.json` | `2c385646b74e0bc735fa912395aa79357f19daa0303271b0c86da72dc97b947b` |
 | `cleanup-pre-label.json` | `a822535ca891b11d3b85a2882db469262252829c7786d4eb1ea4191c74ddae12` |
 | `cleanup.json` | `31aee3141f173155706647cc8e0dd434056034d8c6585b089c832cde3e32b5d2` |
+
+#### HP14 · Rà thêm lãi vay, queue và clock IV
+
+**Hoàn tất lượt rà local.** Dùng cặp wheel đã nghiệm thu ở sổ trên,
+source `949b6a9ef8f772f814dd94d63a2052de8feebdab`, tree
+`1d92b581b08618e26c1acb63d652125acee7e223`, ELF
+`b67529b8706eb4ba6e046865ba73c13977685449aa4c69c14bd342f8869b2a78`.
+Ghim checkpoint tài liệu `aec84f9` và đối chiếu Q121 `95d4679`,
+OMA `26aaa56`, RI `3000958`. Q121 giữ journal và reserve, OMA
+giữ profile cùng lifecycle, RI/APF đọc posting và receipt theo cutoff.
+[Guide HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--giảm-hạn-mức-phần-dư-và-giới-hạn-packet)
+
+**79/79 ca hồi quy** đạt trên native và core cài offline. Các probe
+tổng hợp mở thêm các điều kiện sau trước khi chứng nhận các route
+kinh tế tương ứng.
+
+| Phần việc và owner | Phát hiện đã tái hiện | Exit cần đạt |
+| --- | --- | --- |
+| **OPEN · Lãi trước khoản draw · Q121/OMA** | GTC vay 9 tại t9. Fill tiếp tại t14 cần vay 12 và ghi lãi 9. Packet tự sinh bị chặn bởi `unsupported risk commitment operation; lifecycle authority required` và chỉ còn fill đầu. Cùng dữ liệu nếu ghi accrual rõ ràng ở t14 thì hai fill đạt, principal 21, interest 9. FOK 61 mức có lãi cũng bị từ chối ngay ở admission. Đối chứng lãi 0 khớp 62 mức. One-shot và cold restore trùng. [Nguồn draw](../rust/crates/quantbt-engine/src/account/carry/orders/okx_derivative_credit.rs#L347) · [Gate commitment](../rust/crates/quantbt-engine/src/account/risk/validation.rs#L253) | Xác minh `AccrueInterest` đi từ khoản vay hợp lệ của native và cùng wallet, ghim thứ tự lãi, draw, fill, phí. Kiểm đúng một bút toán lãi qua restore và ca FOK 61/62 khi lãi làm thay đổi số bút toán cần dùng. |
+| **OPEN · Gia hạn và recall sau cutoff · Q121/OMA** | Terms tại t1 hết hiệu lực sau t7. Gia hạn tại t7 cho draw đúng 9 ở t14. Gia hạn tại t8 hoặc t13 dừng phiên với `stale borrow rate` dù principal bằng 0. Recall t13 cũng làm mất lệnh thoát tự tài trợ `1 @110`. Khi borrow 9 đã được ghi ở t9, recall kinh tế t8 tới t12 dừng ở `borrow terms/rate/time`. Đối chứng recall kinh tế t9 nhận t12 giữ fill cũ và chặn draw tiếp. [Gia hạn](../rust/crates/quantbt-engine/src/account/carry/borrowing.rs#L123) · [Recall](../rust/crates/quantbt-engine/src/account/carry/borrowing.rs#L387) · [Tuổi rate](../rust/crates/quantbt-engine/src/account/carry/math.rs#L26) | Gia hạn và recall hoạt động ở cutoff hợp lệ khi phần principal tính lãi bằng 0. Với nợ còn mở, ghim phần lãi được xác thực và cách xử lý khoảng rate thiếu. Recall tới muộn phải giữ posting đã chốt, có hiệu lực theo clock của profile và giữ kết quả qua restore. |
+| **OPEN · Cận phí của amend giữ ưu tiên · Q121/OMA** | Giảm GTC sell từ 2 xuống 1 cùng giá sau khi terms hết hạn. Có 11 tiền, đủ cho lỗ 10 và phí maker 1. Taker fee 2 làm gate dự phóng thiếu 1 và từ chối amend. Chỉ đổi taker fee về 1 thì amend qua. Fill maker sau đó trả đúng phí 1 trong cả hai ca. [Cận reserve](../rust/crates/quantbt-engine/src/account/carry/orders/okx_derivative_credit.rs#L335) | Dùng vai trò thanh khoản mà revision thực sự có quyền khớp khi định cận vay và reserve. Kiểm cash 11/12, terms sống/hết hạn, revision nhận và việc đổi giá hay tăng size mất ưu tiên. |
+| **OPEN · FIFO khi tăng size · Q121/OMA** | Lệnh buy 40 tăng `2 → 3` ở cùng giá và revision được nhận. Lưới maker chỉ biểu diễn 2 lot, queue vẫn `40 → 41`. Print tại t14 cấp `2 @110` cho 40 dù 41 phải đứng trước. Đối chứng `2 → 2` giữ ưu tiên và `2 → 4` đổi ưu tiên đúng. Khôi phục trước và sau amend lặp lại lỗi. [Cập nhật queue](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity_queue.rs#L61) | Dùng quyết định ưu tiên của lifecycle kể cả khi số lot chiếu xuống queue giữ nguyên. So owner nhận fill, phần còn chờ, reserve, phí và restore từng checkpoint. |
+| **OPEN · GTC quay lại queue sau partial taker · Q121/OMA** | GTC đã rest, amend giá xuống 89 và khớp taker một lot ở t10. Khi ask 89 xuất hiện ở t12, phần dư gặp `DuplicateConflict` và phiên dừng. Đối chứng có cùng bid và giá khớp nhưng lệnh chưa có slot cũ qua đủ hai fill `1 @89`, fee 2 rồi 1 và cash 15. Restore trước amend hoặc sau taker đều tái hiện. [Xếp lại queue](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity_queue.rs#L119) | Cho phép revision đang working vào queue tại giá mới với ưu tiên mới. Kiểm queue đã từng có slot, sự kiện snapshot, taker/maker fee, phần dư, receipt và cold restore. |
+| **OPEN · Vintage, skew và expiry của IV · OMA** | Revision 1 với IV 0,75 tới muộn ghi đè revision 2 với IV 0,25. Fit từ t0 và t7 qua downstream strict 0 ns dù upstream cần cho phép lệch 7 ns. Holdout IV hoặc mark có clock kinh tế sau expiry 1 ns vẫn qua parity trong ca tolerance 11 ns. Quan sát trước expiry nhưng nhận sau vẫn đọc được trong đối chứng. [Chọn revision](../src/quantbt/options/venue_iv.py#L131) · [Skew parity](../src/quantbt/options/venue_iv_parity.py#L119) · [Hợp đồng strict](../docs/endpoint.md#credit-at-execution-and-closeout-selection) | Dùng clock nhận làm gate đủ dữ liệu và version quan sát để chọn node. Ghim span kinh tế của cả tập fit và holdout trong receipt. Kiểm expiry của từng quan sát, giữ ca pre-expiry đến trễ và ca cùng generation. |
+| **OPEN · Provenance IOC Binance · Q121/OMA/RI** | Đổi riêng `ioc_receipt_sha256` từ 64 ký tự `1` sang `f` thay fingerprint mandate. Cả hai qua và cho cùng phân bổ `23:2 → 22:2` tại t24, cùng phí, cash và vị thế. Native kiểm IOC theo clock, side và phần vị thế dư. Digest riêng hiện là dữ kiện caller cung cấp. [SDK](../src/quantbt/core/binance_closeout.py#L162) · [Native](../rust/crates/quantbt-engine/src/account/carry/orders/risk/binance_takeover.rs#L272) | Nếu dùng digest làm bằng chứng, đối chiếu với receipt native của IOC tương ứng và kiểm ca sai digest. Ghi rõ nguồn caller khi xuất artifact chỉ có digest do caller khai. |
+
+Ca một print với hai maker, một phần dư bị hủy, đã đạt qua restore
+trước và sau fill. Ca dùng quỹ qua hai mandate với payable cho cùng lock và ADL
+qua restore. Trong working book Binance có hai buy và một sell,
+collateral working 1.100,80 USD và completion thấp nhất 1.048,798 USD
+được đọc đúng theo từng trường hợp. Khi hai buy thực khớp, collateral
+khớp completion tương ứng và ghi hai phí. Fixture thử nhiều IOC cùng
+symbol bị chặn tại ingress vì quote thiếu điều kiện cho IOC đó.
+Điều kiện parity venue vẫn theo guide HP14.
+
+Gói sửa đề xuất ghép lãi và terms vào journal Q121 trước, kế tiếp
+reserve và queue OMA, sau đó IV cùng provenance IOC. Kiểm lại ledger,
+receipt và readback RI/APF ở các cutoff chịu ảnh hưởng rồi khóa tuple
+CI mới. Lượt này ghi biên nhận rà soát. Exit sửa và hosted CI vẫn mở.
+
+Lane `.maturin/next-07/hp14/final-adversarial-review/` dùng một worker
+offline, 180 giây mỗi lượt chạy, tối đa 256 MiB, dự phòng 5 GiB và
+100.000 inode. Ghi lại fixture từng lượt, log và output. Cleanup đã thu
+hồi 50.810.880 byte và 950 inode, kiểm lại 53 file cùng hash của artifact,
+source và các đầu vào đã ghim. Hai probe ban đầu cần chỉnh payload
+accrue và số lượt drain feedback. Log lỗi và lần đối chứng giữ cùng lane.
+
+| Biên nhận local | SHA-256 |
+| --- | --- |
+| `review-receipt.json` | `e80ba5719098ad555ff7feb86694ff3c05a4066b661786734c0fe68865b7e7b1` |
+| `focused-001.xml` | `9f509748b06093b378676089b7f059c9ebb3bf04c8ccfb329e2062085ccb5701` |
+| `cleanup.json` | `bc909dbb20ef8fb5be298c0e87582114500a80166a3ef267e677391be537d344` |
