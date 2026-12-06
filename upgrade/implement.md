@@ -84577,3 +84577,27 @@ public BTCUSDT cho leverage đã chọn. Notional settlement 300.000
 chọn MMR 0,004. 300.100 chọn 0,005 với deduction 300 trước đổi
 USD. OKX ghi từng MR và từ chối projected fill vượt band MR7.
 [Ca HP8](../tests/risk_q12107/test_venue_linear_admission.py)
+
+**Nghiệm thu local HP8.** Runtime `a29b3b91d5168514c944e294302c272fda56583b`,
+tree `77b3780bb8244010d7415ffe7cbf2b6b95aa7ed6`. Source, direct
+wheel và sdist-rebuilt đều đạt 501/501 với native ELF
+`5b23066b0c6a1ad1480a8840eb9c1130a27c96185b0e2087199ac38a7fb3a322`.
+Rust engine 1.071 passed, 12 ignored. Clippy, format, contract
+generation, module ownership và link guide đạt. ELF HP7 từ chối
+`financial_venue_linear_admission_v1` trước khi mở session.
+
+**Evidence và cleanup.** Lane `.maturin/next-07/venue-linear-admission`.
+Qualification SHA256 `75ce2ca2e4a93fcd8018ab5cfaf430a6fbda1a3ed0c74e37157fe94eef57e9e9`.
+Cleanup SHA256 `d1672195b6cfae62ddc168c8c73b6527300940d7568e3321628da29d1e69f839`.
+Thu hồi 97.255.424 byte và 5.091 inode. Kiểm hash 62 file giữ.
+Native build bị SIGKILL ở lượt đầu. Lượt sau dùng cấu hình
+không incremental và 512 codegen units, giữ lại cả log lỗi.
+Bằng chứng lệnh, IO, wheel, sdist và cache offline được giữ.
+
+| Debt · owner | Điều kiện nghiệm thu tiếp |
+| --- | --- |
+| Venue PM rộng · OMA/Q121 | Producer HP8 chỉ áp dụng một linear perpetual net-mode, một settlement. Đối chứng account-level theo từng profile cho spot/in-use, Open Loss admission, tier theo account, multi-asset, borrow và options. Dùng cùng cutoff, partial fill, mark/index và phí của sổ native. Exact venue liquidation giữ phép thử riêng. |
+| BAR1M nhiều settlement · OMA/Q121 | Ghim FX độc lập cho từng wallet tại cursor, coverage và freshness theo settlement. Kiểm collateral hợp nhất, phí/cash native riêng, recheck thiếu FX và cold restore. |
+| BAR1M nhiều mandate · OMA/Q121 | Ghim thứ tự hai detection/arrival cùng pool, nguồn depth, triệt tiêu sau recovery, recheck sau mỗi IOC, và oracle warm/cold ở giữa các latch. |
+
+Hosted CI và phát hành tiếp tục theo cổng của ứng viên exact SHA/tree.
