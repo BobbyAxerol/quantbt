@@ -7,11 +7,16 @@ import pytest
 
 from quantbt.core.financial_replay import FinancialPrice
 from quantbt.options.margin_grid import OkxBlack76OptionV1
-from quantbt.options.venue_iv import OkxOptionSummaryQuoteV1, fit_okx_option_summary_iv
+from quantbt.options.venue_iv import (
+    OkxOptionSummaryQuoteV1,
+    compare_okx_option_summary_iv,
+    fit_okx_option_summary_iv,
+)
 
 YEAR = 31_536_000_000_000_000
 FAMILY = "BTC-USD"
 SOURCE = "a" * 64
+REFERENCE = "b" * 64
 
 
 def quote(expiry, moneyness, vol):
@@ -77,3 +82,48 @@ def test_calibrated_option_drives_black76_grid_consumed_by_native_account():
     assert point.available and point.grid_as_of_ns == 0
     assert point.economic_nav == pytest.approx(84.0688650891884)
     assert point.maintenance_margin > 0.
+
+
+def compare(training, held_out, **kwargs):
+    return compare_okx_option_summary_iv(
+        training, held_out, family=FAMILY, as_of_ns=0,
+        fit_source_sha256=SOURCE, reference_source_sha256=REFERENCE, **kwargs,
+    )
+
+
+def test_held_out_comparison_scores_interpolation_at_unseen_strike_and_expiry():
+    training = tuple(quote(tenor * YEAR, x, vol) for tenor, vols in ((1, (.2, .4)), (2, (.3, .5)))
+                     for x, vol in zip((-.1, .1), vols))
+    held_out = (quote(YEAR, 0., .32), quote(3 * YEAR // 2, 0., .4))
+    receipt = compare(training, held_out)
+    expected = (sqrt(.10), sqrt(.22 / 1.5))
+    assert [row.fitted_vol for row in receipt.residuals] == pytest.approx(expected)
+    assert receipt.mean_absolute_error == pytest.approx(sum(
+        abs(value - row.mark_vol.value) for value, row in zip(expected, held_out)
+    ) / 2)
+    assert receipt.maximum_absolute_error == pytest.approx(.4 - expected[1])
+    assert receipt.fit_source_sha256 == SOURCE and receipt.reference_source_sha256 == REFERENCE
+    assert compare(tuple(reversed(training)), tuple(reversed(held_out))) == receipt
+    revised = replace(held_out[1], mark_vol=replace(held_out[1].mark_vol, value=.42))
+    changed = compare(training, (held_out[0], revised))
+    assert changed.fit_policy_sha256 == receipt.fit_policy_sha256
+    assert changed.comparison_sha256 != receipt.comparison_sha256
+
+
+def test_held_out_comparison_rejects_overlap_stale_future_or_outside_coverage():
+    training = (quote(YEAR, -.1, .2), quote(YEAR, .1, .4))
+    node = quote(YEAR, 0., .32)
+    with pytest.raises(ValueError, match="also appears in training"):
+        compare(training, (training[0],))
+    with pytest.raises(ValueError, match="duplicate"):
+        compare(training, (node, node))
+    with pytest.raises(ValueError, match="coverage"):
+        compare(training, (quote(YEAR, .2, .4),))
+    with pytest.raises(ValueError, match="at cutoff"):
+        compare(training, (replace(node, mark_vol=replace(node.mark_vol, available_at=1)),))
+    with pytest.raises(ValueError, match="at cutoff"):
+        compare(training, (replace(node, mark_vol=replace(node.mark_vol, economic_at=-101)),))
+    prior = replace(node, mark_vol=replace(node.mark_vol, economic_at=-1))
+    with pytest.raises(ValueError, match="maximum clock skew"):
+        compare(training, (prior,))
+    assert compare(training, (prior,), maximum_clock_skew_ns=1).residuals[0].published_mark_vol.economic_at == -1

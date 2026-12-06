@@ -2,7 +2,7 @@
 
 from bisect import bisect_left
 from dataclasses import dataclass, replace
-from math import isfinite, log, sqrt
+from math import fsum, isfinite, log, sqrt
 
 from ..contracts._shared import content_digest, require_digest
 from ..core.financial_replay import FinancialPrice
@@ -61,9 +61,16 @@ class OkxIVSurfaceV1:
         if (family != self.family or not _eligible(option.forward, self.as_of_ns)
                 or not isfinite(option.strike) or option.strike <= 0):
             raise ValueError("OKX IV sampling requires a qualified forward and strike")
-        x = log(option.strike / option.forward.value)
+        value, expires = self._sample(option.expiry_ns, option.strike, option.forward.value)
+        return replace(option, volatility=FinancialPrice(
+            value, self.as_of_ns, self.as_of_ns,
+            revision=option.mark_revision, maximum_age_ns=expires - self.as_of_ns,
+        ))
+
+    def _sample(self, expiry_ns: int, strike: float, forward: float) -> tuple[float, int]:
+        x = log(strike / forward)
         expiries = tuple(expiry for expiry, _ in self.slices)
-        lo, hi, weight = _interpolate(expiries, option.expiry_ns)
+        lo, hi, weight = _interpolate(expiries, expiry_ns)
         ends = []
         for index in (lo, hi):
             _, nodes = self.slices[index]
@@ -74,12 +81,9 @@ class OkxIVSurfaceV1:
         if last[0] < first[0]:
             raise ValueError("OKX IV slices cross in total variance")
         total_variance = first[0] + weight * (last[0] - first[0])
-        tenor = (option.expiry_ns - self.as_of_ns) / _YEAR_NS
+        tenor = (expiry_ns - self.as_of_ns) / _YEAR_NS
         expires = min(first[1], last[1])
-        return replace(option, volatility=FinancialPrice(
-            sqrt(total_variance / tenor), self.as_of_ns, self.as_of_ns,
-            revision=option.mark_revision, maximum_age_ns=expires - self.as_of_ns,
-        ))
+        return sqrt(total_variance / tenor), expires
 
 
 def fit_okx_option_summary_iv(
@@ -138,3 +142,84 @@ def fit_okx_option_summary_iv(
         raise ValueError("OKX IV surface requires distinct qualified nodes")
     policy = content_digest(("okx_summary_total_variance_v1", family, as_of_ns, source_sha256, framed))
     return OkxIVSurfaceV1(family, as_of_ns, source_sha256, policy, framed)
+
+
+@dataclass(frozen=True, slots=True)
+class OkxIVResidualV1:
+    expiry_ns: int
+    strike: float
+    forward: FinancialPrice
+    published_mark_vol: FinancialPrice
+    fitted_vol: float
+
+
+@dataclass(frozen=True, slots=True)
+class OkxIVComparisonV1:
+    family: str
+    as_of_ns: int
+    fit_source_sha256: str
+    reference_source_sha256: str
+    fit_policy_sha256: str
+    maximum_clock_skew_ns: int
+    comparison_sha256: str
+    residuals: tuple[OkxIVResidualV1, ...]
+    mean_absolute_error: float
+    maximum_absolute_error: float
+
+
+def compare_okx_option_summary_iv(
+    training: tuple[OkxOptionSummaryQuoteV1, ...],
+    held_out: tuple[OkxOptionSummaryQuoteV1, ...],
+    *,
+    family: str,
+    as_of_ns: int,
+    fit_source_sha256: str,
+    reference_source_sha256: str,
+    maximum_clock_skew_ns: int = 0,
+) -> OkxIVComparisonV1:
+    """Measure fitted IV against contemporaneous published OKX markVol.
+
+    Call and put marks at the same strike and expiry represent one surface
+    node. Keep that node entirely in one partition. The two partitions may
+    come from the same raw snapshot.
+    """
+    fit_source_sha256 = require_digest(fit_source_sha256, "fit_source_sha256")
+    reference_source_sha256 = require_digest(reference_source_sha256, "reference_source_sha256")
+    if (type(training) is not tuple or not training or type(held_out) is not tuple or not held_out
+            or type(as_of_ns) is not int
+            or type(maximum_clock_skew_ns) is not int or maximum_clock_skew_ns < 0):
+        raise ValueError("OKX IV comparison requires nonempty immutable partitions and an explicit cutoff")
+    clocks = []
+    partition_keys = []
+    for partition in (training, held_out):
+        keys = set()
+        for row in partition:
+            if (type(row) is not OkxOptionSummaryQuoteV1 or row.family != family
+                    or row.expiry_ns <= as_of_ns or not isfinite(row.strike) or row.strike <= 0
+                    or not _eligible(row.forward, as_of_ns) or not _eligible(row.mark_vol, as_of_ns)):
+                raise ValueError("OKX IV comparison requires same-family fresh forwards and markVol at cutoff")
+            key = (row.expiry_ns, row.strike)
+            if key in keys:
+                raise ValueError("duplicate OKX IV comparison node")
+            keys.add(key)
+            clocks.extend((row.forward.economic_at, row.mark_vol.economic_at))
+        partition_keys.append(keys)
+    if partition_keys[0] & partition_keys[1]:
+        raise ValueError("held-out OKX IV node also appears in training")
+    if max(clocks) - min(clocks) > maximum_clock_skew_ns:
+        raise ValueError("OKX IV comparison observations exceed maximum clock skew")
+
+    surface = fit_okx_option_summary_iv(training, family=family, as_of_ns=as_of_ns,
+                                        source_sha256=fit_source_sha256)
+    residuals = []
+    for row in sorted(held_out, key=lambda row: (row.expiry_ns, row.strike)):
+        value, _ = surface._sample(row.expiry_ns, row.strike, row.forward.value)
+        residuals.append(OkxIVResidualV1(row.expiry_ns, row.strike, row.forward, row.mark_vol, value))
+    residuals = tuple(residuals)
+    errors = tuple(abs(row.fitted_vol - row.published_mark_vol.value) for row in residuals)
+    fit_partition = tuple(sorted(training, key=lambda row: (row.expiry_ns, row.strike)))
+    receipt = content_digest(("okx_held_out_mark_vol_v1", surface.policy_sha256, reference_source_sha256,
+                              maximum_clock_skew_ns, fit_partition, residuals))
+    return OkxIVComparisonV1(family, as_of_ns, fit_source_sha256, reference_source_sha256,
+                              surface.policy_sha256, maximum_clock_skew_ns, receipt, residuals,
+                              fsum(errors) / len(errors), max(errors))
