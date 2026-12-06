@@ -175,3 +175,18 @@ Tài liệu nguồn xem ngày 2026-12-06. [OKX risk unit merge](https://www.okx.
 | Binance · Q121 | Sổ custody net gộp USD-M, COIN-M và spot. COIN-M chọn tier theo base notional nghịch đảo với index độc lập. Fixed-lot IOC/FOK tại một tick có reciprocal fee và realized cash; GTC và dải execution rộng cần reserve bounds theo price, partial partitions và checkpoint test. [CM bracket receipt schema](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#cm-notional-and-leverage-brackets) |
 | Closeout · Q121/OMA | Native tự quyết định từng bước khi threshold còn breach, quote mất thì bỏ. Trình tự ràng buộc với roster quote đã khai báo. Exact venue cần authority cho lựa chọn hedge, ưu tiên instrument, vòng hủy lệnh và risk ladder thực. |
 | Option grid · OMA/Q121 | Pricing Black-76 deterministic ở từng observation cutoff, grid chỉ hoạt động với mark/FX đã committed. Premium quote/base dùng công thức riêng. Delta của premium base cần quantity và conversion chain đủ thẩm quyền để tham gia spot-in-use. Hiệu chỉnh curve và IV surface của venue, expiry/exercise và replay direct cần oracle bổ sung. |
+
+### HP11 · Pending risk, COIN-M resting orders và dữ liệu venue
+
+Goal đóng các phần nghiệp vụ đã giao trên runtime HP10
+`fbed28f` và checkpoint `bd1da9b`. Dùng cùng native order,
+risk envelope và ledger. Giữ profile mô phỏng chủ động opt-in.
+
+| Cổng · owner | Exit |
+| --- | --- |
+| HP11a · OMA/Q121 | OKX tính hai nhánh có và không spot trên cùng họ completion. Chọn theo rủi ro xấu nhất của từng nhánh trước khi dùng cho admission. Cấp potential borrow có scope và quota, actual debt chỉ ghi đúng một lần khi khớp. Kiểm working, partial, cancel, fees, MR8 và restore. |
+| HP11b · Q121 | COIN-M GTC và immediate trong band giá dương đã khai báo. Phí reciprocal và realized cash có giá bất lợi riêng, giữ đủ reserve qua partition. Kiểm amend, partial, cancel, cold restore và cùng profile USD-M. |
+| HP11c · OMA/Q121 | Thứ tự closeout theo phase được mô hình hóa và có authority từ quote. Kiểm cancel/hedge/reduction theo phase được hỗ trợ, đo lại sau posting và dừng khi recovery. |
+| HP11d · OMA | Dùng quan sát IV có bid, ask hoặc mark, cutoff, expiry và instrument scope. Ghim quy tắc hiệu chỉnh, kiểm giá và độ nhạy, từ chối stale, future, ngoài coverage hoặc invalid curve. |
+
+[OKX risk unit và MR8](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Binance PM liquidation](https://www.binance.com/en/support/faq/detail/d0c3558829fa41eabeeaf3c32dbe1dad) · [OKX option market-data fields](https://www.okx.com/docs-v5/en/#rest-api-market-data-get-option-market-data).

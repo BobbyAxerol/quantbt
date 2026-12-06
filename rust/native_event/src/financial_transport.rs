@@ -70,6 +70,7 @@ const CAPABILITIES: &[&str] = &[
     "financial_binance_account_margin_v1",
     "financial_binance_coin_m_account_margin_v1",
     "financial_binance_coin_m_fixed_tick_immediate_v1",
+    "financial_binance_coin_m_banded_orders_v1",
     "financial_okx_options_margin_v1",
     "financial_okx_account_margin_v1",
     "financial_joint_portfolio_margin_v1",

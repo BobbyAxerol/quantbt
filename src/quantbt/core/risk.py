@@ -331,6 +331,7 @@ VENUE_LINEAR_CAPABILITY = "financial_venue_linear_admission_v1"
 BINANCE_ACCOUNT_MARGIN_CAPABILITY = "financial_binance_account_margin_v1"
 BINANCE_COIN_MARGIN_CAPABILITY = "financial_binance_coin_m_account_margin_v1"
 BINANCE_COIN_IOC_CAPABILITY = "financial_binance_coin_m_fixed_tick_immediate_v1"
+BINANCE_COIN_BAND_CAPABILITY = "financial_binance_coin_m_banded_orders_v1"
 
 
 OKX_OPTIONS_MARGIN_CAPABILITY = "financial_okx_options_margin_v1"
@@ -438,9 +439,8 @@ def required_binance_account_capabilities(financial):
         raise ValueError("Binance account margin requires one audited net account with qualified futures and spot")
     coin_positions = {i for i, instrument in enumerate(financial.instruments) if instrument.product == "inverse"}
     coin_orders = tuple(binding for binding in orders.instruments if binding.instrument in coin_positions)
-    if any(binding.lower_price_ticks is None or binding.lower_price_ticks != binding.upper_price_ticks
-           for binding in coin_orders):
-        raise ValueError("Binance COIN-M modeled orders require one declared execution tick")
+    if any(binding.lower_price_ticks is None or binding.upper_price_ticks is None for binding in coin_orders):
+        raise ValueError("Binance COIN-M modeled orders require a bounded execution price grid")
     if (len(initial.profiles) != 1 or initial.profiles != terminal.profiles
             or terminal.frame.as_of != financial.as_of
             or any(r.frame.risk_currency != financial.reporting_currency or r.scenarios or r.obligations
@@ -454,7 +454,10 @@ def required_binance_account_capabilities(financial):
         raise ValueError("Binance account margin schedules require typed futures and loan rules")
     coin_caps = (BINANCE_COIN_MARGIN_CAPABILITY,) if coin_positions else ()
     immediate_caps = (BINANCE_COIN_IOC_CAPABILITY,) if coin_orders else ()
-    return (BINANCE_ACCOUNT_MARGIN_CAPABILITY, "financial_stream_committed_risk_report_v1", *coin_caps, *immediate_caps)
+    band_caps = ((BINANCE_COIN_BAND_CAPABILITY,) if any(binding.lower_price_ticks != binding.upper_price_ticks
+                                                       for binding in coin_orders) else ())
+    return (BINANCE_ACCOUNT_MARGIN_CAPABILITY, "financial_stream_committed_risk_report_v1",
+            *coin_caps, *immediate_caps, *band_caps)
 
 
 def uses_venue_linear(request):

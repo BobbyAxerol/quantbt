@@ -147,12 +147,14 @@ impl CarrySessionV1 {
             }
             OrderInstrumentKindV1::Spot { .. } => None,
         };
-        let linear_close = match projected_position {
+        let futures_close = match projected_position {
             Some((instrument, position))
                 if self.mode == FinancialAdmissionV1::ModelProposal
                     && position.lots.signum() == -i64::from(order.place.side)
-                    && self.account.plan.instruments[instrument.0 as usize].product
-                        == FinancialProductV1::Linear =>
+                    && matches!(
+                        self.account.plan.instruments[instrument.0 as usize].product,
+                        FinancialProductV1::Linear | FinancialProductV1::Inverse
+                    ) =>
             {
                 let cash_ticks = if order.place.side == -1 {
                     self.lowest_sell_ticks(order, &binding)?
@@ -160,7 +162,7 @@ impl CarrySessionV1 {
                     ticks
                 };
                 let definition = &self.account.plan.instruments[instrument.0 as usize];
-                Some(linear::LinearCloseCashBound {
+                Some(linear::FuturesCloseCashBound {
                     definition,
                     position,
                     price: binding.price_quantum.amount(cash_ticks)?,
@@ -218,7 +220,14 @@ impl CarrySessionV1 {
             if lots == 0 {
                 continue;
             }
-            let fee_bounds = math.split_fee_debit_bounds(lots, price)?;
+            let fee_price = if math.inverse_notional {
+                binding
+                    .price_quantum
+                    .amount(self.inverse_fee_ticks(order, &binding)?)?
+            } else {
+                price
+            };
+            let fee_bounds = math.split_fee_debit_bounds(lots, fee_price)?;
             let mut op = crate::orders::execution_v1::financial::fill_operation(
                 &binding,
                 role,
@@ -236,13 +245,13 @@ impl CarrySessionV1 {
             )?;
             self.bind_order_position_fill(order, &mut op)?;
             op.available_at = event.available_at;
-            // Project linear settlement at the adverse eligible price.
+            // Project futures settlement at its adverse eligible price.
             // Fees retain their independent upper price and split bound.
             if let (
                 Some(close),
                 FinancialOperationKindV1::PositionFill { price, .. }
                 | FinancialOperationKindV1::PositionFillBySide { price, .. },
-            ) = (&linear_close, &mut op.kind)
+            ) = (&futures_close, &mut op.kind)
             {
                 *price = close.price;
             }
@@ -279,7 +288,7 @@ impl CarrySessionV1 {
                 }
             }
             let mut spending = required_spending(&effects)?;
-            if let Some(close) = &linear_close {
+            if let Some(close) = &futures_close {
                 let correction = close.extra_for_partitions(lots)?;
                 if correction > 0 {
                     let currency = close.definition.settlement;

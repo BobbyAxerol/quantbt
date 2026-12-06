@@ -84760,3 +84760,31 @@ Hosted CI và release chưa chạy.
 
 Hai lần cleanup thu hồi 132.194.304 byte cộng dồn, xác minh lại
 78 file bằng chứng. BAR1M vẫn opt-in. [Debt theo owner và điều kiện đóng](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--phạm-vi-mô-phỏng-và-nợ-theo-owner)
+
+### HP11 · Pending risk, GTC COIN-M và authority theo venue
+
+**Goal.** Tiếp tục bốn phần nghiệp vụ HP10 đã giao. Baseline
+`bd1da9b`, ứng viên runtime trước `fbed28f`. Q121 `95d4679`,
+RI `3000958` và OMA `26aaa56` giữ handoff đã tích hợp.
+Q121 sở hữu order, admission và ledger. OMA sở hữu profile,
+lưới stress và lifecycle. RI tiếp tục đọc kết quả audit canonical.
+[Guide và exit theo cổng](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp11--pending-risk-coin-m-resting-orders-và-dữ-liệu-venue)
+
+**Budget.** Một worker, native build 580 giây, 300 giây mỗi
+lượt test, tối đa tăng 3 GiB, dự phòng 5 GiB và 100.000 inode.
+Lane `.maturin/next-07/hp11` giữ SHA, ELF, wheel, logs kể cả
+failure. Chỉ dọn scratch đã xác minh và ghi receipt.
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+**Phạm vi exit.** Oracle literal đối chiếu fill, fee, native cash,
+MR8 và clock. Chạy installed cho cặp artifact ghim. Ghi debt theo
+ảnh hưởng, owner và ca cần thiết. Hosted CI và release cần cổng riêng.
+
+**HP11b/d source.** 24 ca đạt. COIN-M band 35.000–44.000
+giữ reserve phí BUY tại đầu giá thấp. GTC đóng 2 lots ở 39.000,
+amend limit, khớp thêm 1 lot ở 42.000 rồi hủy phần còn lại.
+Cold restore giữ vị thế 97 lots và cash 9.846 native counts.
+IV dùng markVol OKX hoặc bid/ask đồng bộ, nội suy total variance
+theo log-forward moneyness và tenor. Giữ cutoff, nguồn, expiry
+và guard ngoài coverage. [COIN-M](../tests/risk_q12107/test_binance_account_margin.py) ·
+[OKX IV](../tests/risk_q12107/test_okx_venue_iv.py)

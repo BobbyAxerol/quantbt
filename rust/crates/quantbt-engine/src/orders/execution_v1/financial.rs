@@ -201,7 +201,7 @@ fn money_terms(
             if inverse
                 && (definition.price_domain != PriceDomain::Positive
                     || binding.lower_price_ticks.is_none()
-                    || binding.lower_price_ticks != binding.upper_price_ticks
+                    || binding.upper_price_ticks.is_none()
                     || currency(plan, definition.settlement)?.rounding == RoundingMode::Exact
                     || binding
                         .maker_fees

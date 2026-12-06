@@ -62,6 +62,37 @@ impl CarrySessionV1 {
         Ok(ticks)
     }
 
+    pub(in crate::account::carry::orders) fn inverse_fee_ticks(
+        &self,
+        order: &NativeOrderV1,
+        binding: &OrderInstrumentBindingV1,
+    ) -> FinancialResult<i64> {
+        if order.place.side < 0 {
+            return self.lowest_sell_ticks(order, binding);
+        }
+        let lower = binding
+            .lower_price_ticks
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "empty order risk execution price domain",
+            ))?;
+        let multiple = self
+            .order_execution
+            .as_ref()
+            .and_then(|orders| orders.price_tick_multiples.get(&binding.symbol))
+            .copied()
+            .filter(|multiple| *multiple > 0)
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "missing order risk price grid",
+            ))?;
+        let low_tick = lower
+            .checked_add((multiple - lower % multiple) % multiple)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        if low_tick > order.reserve_price_ticks {
+            return invalid("empty order risk execution price domain");
+        }
+        Ok(low_tick)
+    }
+
     pub(in crate::account::carry::orders) fn order_risk_completion_witness(
         &self,
         order: &NativeOrderV1,
@@ -69,6 +100,17 @@ impl CarrySessionV1 {
         role: OrderLiquidityRoleV1,
         lots: i64,
     ) -> FinancialResult<OrderRiskCompletionWitness> {
+        let inverse = matches!(binding.kind, OrderInstrumentKindV1::Position { instrument }
+            if self.account.plan.instruments[instrument.0 as usize].product == FinancialProductV1::Inverse);
+        if inverse {
+            let low = self.inverse_fee_ticks(order, binding)?;
+            let risk_price = if order.place.side < 0 {
+                low
+            } else {
+                order.reserve_price_ticks
+            };
+            return Ok(OrderRiskCompletionWitness::fee_bound(risk_price, low));
+        }
         // Preserve the existing BUY/frozen quote-budget completion contract,
         // including pending dust. Actual fills still recheck their actual price.
         if order.place.side == 1 {
@@ -129,7 +171,7 @@ impl CarrySessionV1 {
         }
         if linear_fee_bound {
             self.check_linear_fee_witness(order, binding)?;
-            return Ok(OrderRiskCompletionWitness::linear_fee_bound(
+            return Ok(OrderRiskCompletionWitness::fee_bound(
                 ticks,
                 order.reserve_price_ticks,
             ));

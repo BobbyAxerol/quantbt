@@ -16,7 +16,7 @@ impl OrderRiskCompletionWitness {
         }
     }
 
-    pub(super) fn linear_fee_bound(price_ticks: i64, fee_price_ticks: i64) -> Self {
+    pub(super) fn fee_bound(price_ticks: i64, fee_price_ticks: i64) -> Self {
         Self {
             price_ticks,
             fee_price_ticks: Some(fee_price_ticks),

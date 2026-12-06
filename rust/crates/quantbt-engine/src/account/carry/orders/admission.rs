@@ -341,10 +341,12 @@ impl CarrySessionV1 {
         if let OrderInstrumentKindV1::Position { instrument } = binding.kind
             && self.account.plan.instruments[instrument.0 as usize].product
                 == FinancialProductV1::Inverse
-            && (!(matches!(
-                order.place.tif,
-                OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
-            ) && matches!(order.place.demand, OrderDemandV1::Lots(_)))
+            && (!(matches!(order.place.demand, OrderDemandV1::Lots(_))
+                && (matches!(
+                    order.place.tif,
+                    OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+                ) || (binding.lower_price_ticks != binding.upper_price_ticks
+                    && order.place.tif == OrderTimeInForceV1::Gtc)))
                 || !self.live_order_risk_v2()
                 || !self
                     .order_execution

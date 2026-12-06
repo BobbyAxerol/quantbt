@@ -10,6 +10,7 @@ from quantbt.contracts._shared import content_digest
 from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_maintenance import maintenance_check
+from quantbt.core.order_execution import OrderExecutionCommand
 from quantbt.core.risk import (
     BINANCE_ACCOUNT_MARGIN_CAPABILITY,
     BinanceAccountRiskProfileV1,
@@ -242,3 +243,58 @@ def test_coin_m_model_rejects_resting_order_until_inverse_price_bounds_are_quali
     result = _simulate(coin_market(tif="gtc"))
     assert _fills(result) == []
     assert "INVERSE_REQUIRES_VENUE_FIXED_LOT_IMMEDIATE" in result.native.order_execution.report_reasons
+
+
+def banded_coin(*, horizon=30, second_fill=True, buy=False):
+    data = coin_market(horizon=horizon, quote=False).financial
+    book = data.order_bundle
+    binding = replace(book.instruments[0], lower_price_ticks=35_000, upper_price_ticks=44_000)
+    place = _command(41, 1, 0, 1 if buy else -1, 2 if buy else 4, 44_000 if buy else 39_000)
+    place = replace(place, command=replace(place.command, symbol=1))
+    orders, quotes = (place,), ()
+    if not buy:
+        quotes = (replace(_quote(11, 5, -1, 2, 39_000), symbol=1),)
+        if second_fill:
+            amend = _command(42, 8, 0, -1, 4, 41_000)
+            amend = replace(amend, command=OrderExecutionCommand(command_id=42, action="amend", order_id=41,
+                price_ticks=41_000, demand_count=4, demand_unit="lots", revision_id=2))
+            cancel = _command(43, 18, 0, -1, 1, 41_000)
+            cancel = replace(cancel, command=OrderExecutionCommand(command_id=43, action="cancel", order_id=41))
+            orders += (amend, cancel)
+            quotes += (replace(_quote(12, 9, -1, 1, 40_000), symbol=1),
+                       replace(_quote(13, 10, -1, 1, 42_000), symbol=1))
+    return FinancialExecutionRequestV1(financial=replace(data, order_bundle=replace(
+        book, instruments=(binding,), scheduled_commands=orders, opportunities=quotes)))
+
+
+def test_banded_coin_gtc_uses_reciprocal_fee_bound_at_buy_floor():
+    from quantbt.core.risk import BINANCE_COIN_BAND_CAPABILITY
+
+    request = banded_coin(buy=True)
+    assert BINANCE_COIN_BAND_CAPABILITY in request.handshake.required_capabilities
+    result = _simulate(request)
+    assert _order_state(result, 41)[:3] == (0, 2, "Working")
+    coin, = [row for row in _rows(result, "account.terminal_balances") if row["currency"] == 2]
+    # Fee per lot at 35,000 rounds up to two coin counts for the split bound.
+    assert (coin["available"], coin["reserved"]) == (9996, 4)
+
+
+def test_banded_coin_gtc_partial_amend_cancel_and_cold_restore():
+    prefix = banded_coin(horizon=7, second_fill=False)
+    final = banded_coin()
+    with NativeFinancialStreamSessionV2(prefix) as owner:
+        _advance(owner)
+        assert _fills(owner.result()) == [(41, 0, 5, -2, "39000")]
+        checkpoint = owner.checkpoint(caller_schema="test.coin.band", caller_state=b"partial")
+    cold, caller = NativeFinancialStreamSessionV2.restore(prefix, checkpoint,
+        expected_sha256=sha256(checkpoint).hexdigest(), caller_schema="test.coin.band")
+    with cold:
+        assert caller == b"partial"
+        cold.append(final, expected_generation=0)
+        _advance(cold)
+        completed = cold.result(finalize=True)
+    assert _fills(completed) == [(41, 0, 5, -2, "39000"), (41, 0, 10, -1, "42000")]
+    assert _order_state(completed, 41)[:3] == (3, 0, "Terminal")
+    coin, = [row for row in _rows(completed, "account.terminal_balances") if row["currency"] == 2]
+    assert (coin["available"], coin["reserved"]) == (9846, 0)
+    assert point(completed).position_lots == ((1, 97),)
