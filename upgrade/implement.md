@@ -84182,7 +84182,7 @@ installed hai wheel. Review kết quả CI trước quyết định chứng nh�
 [Guide](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#6-exit-local-gói-d) · [CI](../.github/workflows/ci.yml) · [Native](../.github/workflows/native.yml)
 
 <a id="next-07-hedge-pool-bar1m-portfolio"></a>
-###### NEXT-07 · Hedge cross pool, hedge BAR1M và portfolio margin · ACTIVE
+###### NEXT-07 · Hedge cross pool, hedge BAR1M và portfolio margin · LOCAL PASS
 
 **Goal và phạm vi.** Maintainer yêu cầu hoàn thiện ba tổ hợp với cùng
 native financial ledger. HP1 khóa hedge cross pool, HP2 nối agenda
@@ -84276,3 +84276,51 @@ khi post. Hợp đồng source và clock lưu ở
 `.maturin/next-07/portfolio-joint`.
 [Guide](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md) ·
 [Ca công khai](../tests/risk_q12107/test_joint_portfolio_margin.py)
+
+<a id="next-07-hp3-exit"></a>
+**HP3 và nghiệm thu chung · LOCAL PASS.** Ứng viên runtime
+`1e5aa392eb896a03c2b21fc305df8698e79f695c`, tree
+`301f2416afc6d17734c14a19d51b29deb597e2e6`. Roster **320/320** trên từng
+vai trò CPython 3.12 source, direct wheel và wheel dựng từ sdist.
+Cổng account Rust **411/411**, Clippy lib engine/native, rustfmt,
+public API inventory và link docs đạt. Ca wheel phát hành lịch sử
+giữ ngoài roster ứng viên. Roster installed của Native Event API Gate
+đã thêm HP1, HP2, HP3. Hai core wheel cùng SHA-256
+`03ff9e5a0cbf25b62c36846bac3af18283406e645eb639b1d52704a3de8b2375`.
+ELF `6415dff832be8d41ef3024c9d26b4402230fe67b057b8dd5988340746efdfb43`.
+
+Oracle fixed facts khóa joint loss 12, IM/MM 29/17 với commitments,
+projected 175/115 khi đóng bớt hedge. Với collateral có tier, FX, debt
+và fee, IM/MM 20,8/12,2. Oracle live khóa khi hai working remainders
+vượt budget chung, chặn IOC làm thiếu hụt tăng và cho giảm 4 lot
+khi khôi phục sức khỏe pool. Mark do ledger commit đổi NAV và margin,
+kịch bản giữ giá và clock đã khai báo. Append và cold restore trả
+risk report cùng hash dữ liệu có ý nghĩa. Native guards chặn thiếu FX,
+scenario stale, policy khác nhau và scope không có typed handshake.
+[Ca public](../tests/risk_q12107/test_joint_portfolio_margin.py) ·
+[Roster CI](../tools/ci_hedge_installed.py) ·
+[Hợp đồng endpoint](../docs/endpoint.md#declared-joint-portfolio-margin)
+
+**Evidence và cleanup.** Lane `.maturin/next-07/portfolio-joint` lưu
+artifact, JUnit, origin, native run và lần lỗi. Lượt test Rust đầu bị
+kill. Lượt retry bỏ incremental compile và đặt 512 codegen units đã đạt.
+Lượt installed chạy đồng thời trước đó hết thời gian. Hai vai trò
+installed chạy lại nối tiếp và đạt. `qualification.json` SHA-256
+`b42a7bb6caa447fb6c79b5cceccb7df1d987b3dd011eed6374739ba9b599622e`.
+Thu hồi 98.488.320 byte và 5.117 inode. Đã kiểm lại 64 file giữ.
+`cleanup.json` SHA-256
+`868ba592b0ec5845874ae736e86719935e7be32873bef562289b014f13033113`.
+
+| Debt · owner | Exit khi mở rộng |
+| --- | --- |
+| HP1 · Q121/OMA | Pool nhiều trader hoặc nhiều settlement cần kiểm sở hữu, tiền phí, FX, funding và restore trên từng member. |
+| HP2 · OMA/Q121 | Hai bracket độc lập, mandate theo side qua nhiều phút và hedge theo portfolio margin cần oracle cho order agenda, queue quyền sâu và receipt qua cutoff. |
+| HP3 · Q121/OMA | Lịch stress thay đổi theo thời gian, managed product lifecycle và liquidation nhiều chân cần policy, executable rights và oracle cho từng profile. Venue PM chính xác cần component, tier, spot-in-use và evidence account đúng ngày. |
+| RI · RI/Q121 | Claim mới về pool và BAR1M cần receipt, cutoff và signoff đã định trong sổ RI. |
+
+**Cổng tiếp theo.** Duyệt Core CI và Native Event API Gate cho HEAD
+bàn giao local có runtime ở SHA trên. Chạy roster current/archive,
+Rust workspace và installed hai wheel trên host CI. Đọc kết quả trước
+chứng nhận. [Core CI](../.github/workflows/ci.yml) ·
+[Native Gate](../.github/workflows/native.yml) ·
+[Guide và phạm vi](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md)
