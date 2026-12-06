@@ -415,7 +415,7 @@ impl CarrySessionV1 {
                 working_credit,
             )
         } else {
-            self.check_depth_order_risk(&old, &operations, event.available_at)
+            self.check_depth_order_risk(&old, &operations, self.modeled_order_risk_clocks(event)?)
         };
         let mut remainder = None;
         if working_credit.is_some() && matches!(risk, Err(FinancialErrorV1::BorrowCapacity)) {

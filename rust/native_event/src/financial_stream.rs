@@ -8,7 +8,7 @@ use quantbt_engine::account::{
     carry::{
         CarryActionV1, CarryBundleV1, CarryEventV1, FinancialInputReceiptV2,
         FinancialInputStreamV2, IMPORTED_CORRECTION_SETUP_ID, ImportedCorrectionHandoffV1,
-        ImportedFundingBoundaryV2, ImportedFxBoundaryV1, ImportedProductBoundaryV1,
+        ImportedFundingBoundaryV3, ImportedFxBoundaryV1, ImportedProductBoundaryV1,
         ImportedProductLifecycleV1, validate_imported_opening_frontier,
     },
     native_currency::{
@@ -146,7 +146,7 @@ pub(crate) struct ImportedFinancialBoundaryV1 {
     pub working_orders: Option<WorkingOrderHandoffV1>,
     pub modeled_working_orders: Option<ModeledWorkingOrderHandoffV1>,
     pub correction: Option<ImportedCorrectionHandoffV1>,
-    pub funding: Option<ImportedFundingBoundaryV2>,
+    pub funding: Option<ImportedFundingBoundaryV3>,
     pub product_lifecycle: Option<ImportedProductLifecycleV1>,
 }
 
@@ -322,7 +322,7 @@ impl ImportedFinancialBoundaryV1 {
         let history_start = self
             .funding
             .as_ref()
-            .and_then(ImportedFundingBoundaryV2::history_start);
+            .and_then(ImportedFundingBoundaryV3::history_start);
         validate_imported_opening_frontier(
             self.opening_at,
             history_start,

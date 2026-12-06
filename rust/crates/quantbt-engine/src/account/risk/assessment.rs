@@ -17,14 +17,45 @@ pub(crate) fn assess_risk_with_working_quota(
     working_quota: Option<(BalanceKeyV1, i64)>,
     native_order_start: Option<usize>,
 ) -> FinancialResult<RiskReportV1> {
+    assess_risk_at_ledger_frontier(
+        account,
+        request,
+        carry_ladder,
+        working_quota,
+        native_order_start,
+        request.frame.as_of,
+    )
+}
+
+pub(crate) fn assess_risk_at_ledger_frontier(
+    account: &FinancialAccountV1,
+    request: &RiskRequestV1,
+    carry_ladder: &[LiquidityPointV1],
+    working_quota: Option<(BalanceKeyV1, i64)>,
+    native_order_start: Option<usize>,
+    ledger_through: i64,
+) -> FinancialResult<RiskReportV1> {
     if account.poisoned {
         return Err(FinancialErrorV1::Poisoned);
     }
-    validate_risk_request_through(account, request, request.frame.as_of, native_order_start)?;
+    validate_risk_request_through(account, request, ledger_through, native_order_start)?;
     liquidity::validate_ladder(account, carry_ladder)?;
-    let actual = snapshot(account, request, carry_ladder, 0, working_quota)?;
-    let mut completion_paths =
-        envelope::completion_paths(account, request, carry_ladder, &actual, working_quota)?;
+    let actual = snapshot(
+        account,
+        request,
+        carry_ladder,
+        0,
+        working_quota,
+        ledger_through,
+    )?;
+    let mut completion_paths = envelope::completion_paths(
+        account,
+        request,
+        carry_ladder,
+        &actual,
+        working_quota,
+        ledger_through,
+    )?;
     super::okx_account::select_completion_branch(&mut completion_paths)?;
     let actual = completion_paths
         .first()
@@ -51,17 +82,6 @@ pub(crate) fn assess_risk_with_working_quota(
     })
 }
 
-pub(super) fn snapshot(
-    account: &FinancialAccountV1,
-    request: &RiskRequestV1,
-    ladder: &[LiquidityPointV1],
-    completed: u16,
-    working_quota: Option<(BalanceKeyV1, i64)>,
-) -> FinancialResult<RiskSnapshotV1> {
-    let base = account.full_valuation(&request.frame)?;
-    snapshot_from_valuation(account, request, ladder, completed, base, working_quota)
-}
-
 pub(crate) fn assess_risk_on_modeled_bar(
     account: &FinancialAccountV1,
     request: &RiskRequestV1,
@@ -86,22 +106,22 @@ pub(crate) fn assess_risk_on_modeled_bar(
     }
     validate_risk_request_through(account, request, seal_at, None)?;
     liquidity::validate_ladder(account, ladder)?;
-    let base = account.value_on_modeled_bar(&request.frame, seal_at)?;
-    snapshot_from_valuation(account, request, ladder, 0, base, None)
+    snapshot(account, request, ladder, 0, None, seal_at)
 }
 
-fn snapshot_from_valuation(
+pub(super) fn snapshot(
     account: &FinancialAccountV1,
     request: &RiskRequestV1,
     ladder: &[LiquidityPointV1],
     completed: u16,
-    base: FinancialValuationV1,
     working_quota: Option<(BalanceKeyV1, i64)>,
+    ledger_through: i64,
 ) -> FinancialResult<RiskSnapshotV1> {
+    let base = account.value_on_modeled_bar(&request.frame, ledger_through)?;
     let scenarios = request
         .scenarios
         .iter()
-        .map(|s| account.full_valuation(&s.frame))
+        .map(|s| account.value_on_modeled_bar(&s.frame, ledger_through))
         .collect::<FinancialResult<Vec<_>>>()?;
     let mut units = Vec::with_capacity(account.plan.accounts.len());
     for &physical in &account.plan.accounts {

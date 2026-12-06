@@ -8,6 +8,54 @@ pub const IMPORTED_FUNDING_SETUP_ID: u64 = IMPORTED_CORRECTION_SETUP_ID + 1;
 const MAX_BYTES: usize = 2 * 1024 * 1024;
 const MAX_ROWS: usize = 4096;
 const HISTORY_MAGIC: &[u8; 16] = b"QUANTBTFUNDING02";
+const PROOF_MAGIC: &[u8; 16] = b"QUANTBTFUNDING03";
+
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub(super) enum FundingFixingClock {
+    Exact(i64),
+    AtOrBefore(i64),
+}
+
+impl FundingFixingClock {
+    fn bound(self) -> i64 {
+        match self {
+            Self::Exact(at) | Self::AtOrBefore(at) => at,
+        }
+    }
+
+    pub(super) fn validate_payment(self, economic_at: i64) -> FinancialResult<()> {
+        if economic_at >= self.bound() {
+            return Ok(());
+        }
+        let detail = match self {
+            Self::Exact(_) => "funding payment economic clock precedes its fixing",
+            Self::AtOrBefore(_) => "imported funding payment requires the proved fixing clock",
+        };
+        Err(FinancialErrorV1::InvalidInput(detail))
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+enum PendingFixingProof {
+    EarlierCauses,
+    CausalLots {
+        anchor: u64,
+        dispatch_ordinal: usize,
+        lots: i64,
+    },
+}
+
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+struct FundingHandoffProof {
+    fixing_clocks: BTreeMap<u64, FundingFixingClock>,
+    pending_fixings: BTreeMap<u64, PendingFixingProof>,
+}
+
+impl FundingHandoffProof {
+    fn rows(&self) -> usize {
+        self.fixing_clocks.len() + self.pending_fixings.len()
+    }
+}
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ImportedFundingHandoffV1 {
@@ -25,8 +73,25 @@ pub struct ImportedFundingBoundaryV2 {
     history: Option<FundingPositionHistoryV1>,
 }
 
+/// Native fixing proofs travel with a sealed predecessor. V1/V2 payloads and
+/// their durable action layouts retain their original decoding.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct ImportedFundingBoundaryV3 {
+    boundary: ImportedFundingBoundaryV2,
+    proof: FundingHandoffProof,
+}
+
 fn invalid() -> FinancialErrorV1 {
     FinancialErrorV1::InvalidInput("funding handoff differs from the sealed predecessor")
+}
+
+fn validate_payment_owner_lifetime(economic_at: i64, opening_at: i64) -> FinancialResult<()> {
+    if economic_at < opening_at {
+        return Err(FinancialErrorV1::InvalidInput(
+            "imported funding payment predates its physical owner",
+        ));
+    }
+    Ok(())
 }
 
 fn funding(action: &CarryActionV1) -> bool {
@@ -108,7 +173,8 @@ impl ImportedFundingBoundaryV2 {
         } else {
             CarryActionV1::ImportFundingV1(Box::new(self.funding.clone()))
         };
-        self.funding.attach(carry, opening_at, action)
+        self.funding
+            .attach(carry, opening_at, action, &FundingHandoffProof::default())
     }
 
     pub(super) fn install(
@@ -125,6 +191,109 @@ impl ImportedFundingBoundaryV2 {
             return Err(invalid());
         }
         self.funding.install(session, state, event)
+    }
+}
+
+impl ImportedFundingBoundaryV3 {
+    pub fn encode(&self) -> Option<Vec<u8>> {
+        if self.proof.rows() == 0 {
+            return self.boundary.encode();
+        }
+        let mut bytes = PROOF_MAGIC.to_vec();
+        bytes.extend(checkpoint_codec::encode(self).ok()?);
+        (bytes.len() <= MAX_BYTES).then_some(bytes)
+    }
+
+    pub fn decode(bytes: &[u8]) -> FinancialResult<Self> {
+        if bytes.len() > MAX_BYTES {
+            return Err(FinancialErrorV1::Capacity);
+        }
+        let value = if let Some(body) = bytes.strip_prefix(PROOF_MAGIC) {
+            checkpoint_codec::decode(body).map_err(|_| invalid())?
+        } else {
+            Self {
+                boundary: ImportedFundingBoundaryV2::decode(bytes)?,
+                proof: FundingHandoffProof::default(),
+            }
+        };
+        value.validate()?;
+        Ok(value)
+    }
+
+    fn validate(&self) -> FinancialResult<()> {
+        self.boundary.validate()?;
+        let funding = &self.boundary.funding;
+        let pending: BTreeMap<_, _> = funding
+            .pending
+            .iter()
+            .map(|row| (row.event_id, row))
+            .collect();
+        if funding.rows()
+            + self
+                .boundary
+                .history
+                .as_ref()
+                .map_or(0, FundingPositionHistoryV1::rows)
+            + self.proof.rows()
+            > MAX_ROWS
+            || self.proof.fixing_clocks.iter().any(|(id, clock)| {
+                clock.bound() > funding.observed_at
+                    || funding.entitlements.get(id).is_none_or(|entry| entry.paid)
+            })
+            || self.proof.pending_fixings.iter().any(|(id, proof)| {
+                pending.get(id).is_none_or(|row| {
+                    row.economic_at > funding.observed_at
+                        || row.economic_at == row.available_at
+                        || !matches!(row.action, CarryActionV1::FundingEntitlement { .. })
+                        || match proof {
+                            PendingFixingProof::EarlierCauses => !funding.drops_fixing_cause(row),
+                            PendingFixingProof::CausalLots {
+                                anchor,
+                                dispatch_ordinal,
+                                ..
+                            } => {
+                                *dispatch_ordinal == 0
+                                    || !row.causes.contains(anchor)
+                                    || !funding.completed.contains_key(anchor)
+                            }
+                        }
+                })
+            })
+        {
+            return Err(invalid());
+        }
+        Ok(())
+    }
+
+    pub fn history_start(&self) -> Option<i64> {
+        self.boundary.history_start()
+    }
+
+    pub fn scheduled_owners(&self) -> Option<Vec<(u64, u32)>> {
+        self.boundary.scheduled_owners()
+    }
+
+    pub fn attach(&self, carry: &mut CarryBundleV1, opening_at: i64) -> FinancialResult<()> {
+        if self.proof.rows() == 0 {
+            return self.boundary.attach(carry, opening_at);
+        }
+        let action = CarryActionV1::ImportFundingWithProofV3(Box::new(self.clone()));
+        self.boundary
+            .funding
+            .attach(carry, opening_at, action, &self.proof)
+    }
+
+    pub(super) fn install(
+        &self,
+        session: &CarrySessionV1,
+        state: &mut CarryStateV1,
+        event: &CarryEventV1,
+    ) -> FinancialResult<()> {
+        if self.boundary.history.is_some() {
+            self.boundary.install(session, state, event)
+        } else {
+            self.boundary.funding.install(session, state, event)
+        }
     }
 }
 
@@ -223,6 +392,38 @@ impl ImportedFundingHandoffV1 {
         Ok(())
     }
 
+    fn drops_fixing_cause(&self, row: &CarryEventV1) -> bool {
+        row.economic_at <= self.observed_at
+            && row.causes.iter().any(|id| self.completed.contains_key(id))
+    }
+
+    fn validate_bound_event(
+        &self,
+        row: &CarryEventV1,
+        proof: &FundingHandoffProof,
+    ) -> FinancialResult<()> {
+        match row.action {
+            CarryActionV1::FundingEntitlement { .. }
+                if self.drops_fixing_cause(row)
+                    && !proof.pending_fixings.contains_key(&row.event_id) =>
+            {
+                Err(super::income::FUNDING_CAUSAL_HISTORY)
+            }
+            CarryActionV1::FundingPayment { entitlement, .. } => {
+                if self.entitlements.contains_key(&entitlement) {
+                    proof
+                        .fixing_clocks
+                        .get(&entitlement)
+                        .copied()
+                        .unwrap_or(FundingFixingClock::AtOrBefore(self.observed_at))
+                        .validate_payment(row.economic_at)?;
+                }
+                validate_payment_owner_lifetime(row.economic_at, self.observed_at)
+            }
+            _ => Ok(()),
+        }
+    }
+
     fn rebind_causes(&self, row: &mut CarryEventV1) {
         row.causes
             .retain(|cause| !self.completed.contains_key(cause));
@@ -236,6 +437,7 @@ impl ImportedFundingHandoffV1 {
         carry: &mut CarryBundleV1,
         opening_at: i64,
         action: CarryActionV1,
+        proof: &FundingHandoffProof,
     ) -> FinancialResult<()> {
         if opening_at != self.observed_at {
             return Err(invalid());
@@ -282,6 +484,14 @@ impl ImportedFundingHandoffV1 {
                         || self.payments.get(&payment).is_some_and(|prior| row.revision <= prior.revision))))
         {
             return Err(FinancialErrorV1::InvalidInput("funding input is already owned by the predecessor"));
+        }
+        for row in carry
+            .events
+            .iter()
+            .filter(|row| funding(&row.action))
+            .chain(&self.pending)
+        {
+            self.validate_bound_event(row, proof)?;
         }
         for row in carry.events.iter_mut().filter(|row| funding(&row.action)) {
             self.rebind_causes(row);
@@ -340,11 +550,114 @@ impl ImportedFundingHandoffV1 {
 }
 
 impl CarrySessionV1 {
+    fn imported_funding(&self) -> Option<&ImportedFundingHandoffV1> {
+        match &self.economic.get(&IMPORTED_FUNDING_SETUP_ID)?.action {
+            CarryActionV1::ImportFundingV1(prior) => Some(prior),
+            CarryActionV1::ImportFundingWithHistoryV2(prior) => Some(&prior.funding),
+            CarryActionV1::ImportFundingWithProofV3(prior) => Some(&prior.boundary.funding),
+            _ => None,
+        }
+    }
+
+    fn imported_funding_proof(&self) -> Option<&FundingHandoffProof> {
+        match &self.economic.get(&IMPORTED_FUNDING_SETUP_ID)?.action {
+            CarryActionV1::ImportFundingWithProofV3(prior) => Some(&prior.proof),
+            _ => None,
+        }
+    }
+
     pub(super) fn imported_funding_history(&self) -> Option<&FundingPositionHistoryV1> {
         match &self.economic.get(&IMPORTED_FUNDING_SETUP_ID)?.action {
             CarryActionV1::ImportFundingWithHistoryV2(boundary) => boundary.history.as_ref(),
+            CarryActionV1::ImportFundingWithProofV3(prior) => prior.boundary.history.as_ref(),
             _ => None,
         }
+    }
+
+    pub(super) fn funding_fixing_clock(&self, id: u64) -> Option<FundingFixingClock> {
+        if let Some(row) = self.economic.get(&id)
+            && matches!(
+                row.action,
+                CarryActionV1::FundingEntitlement { .. }
+                    | CarryActionV1::FundingEntitlementBySide { .. }
+            )
+        {
+            return Some(FundingFixingClock::Exact(row.economic_at));
+        }
+        let prior = self.imported_funding()?;
+        prior.entitlements.contains_key(&id).then(|| {
+            self.imported_funding_proof()
+                .and_then(|proof| proof.fixing_clocks.get(&id))
+                .copied()
+                .unwrap_or(FundingFixingClock::AtOrBefore(prior.observed_at))
+        })
+    }
+
+    pub(super) fn validate_imported_payment_owner(&self, economic_at: i64) -> FinancialResult<()> {
+        if let Some(prior) = self.imported_funding() {
+            validate_payment_owner_lifetime(economic_at, prior.observed_at)?;
+        }
+        Ok(())
+    }
+
+    fn imported_pending_fixing(&self, id: u64) -> FinancialResult<Option<PendingFixingProof>> {
+        if let Some(proof) = self
+            .imported_funding_proof()
+            .and_then(|proof| proof.pending_fixings.get(&id))
+            .copied()
+        {
+            return Ok(Some(proof));
+        }
+        // A restored historical session can already contain rebound events.
+        // Recover the original cause roster from the sealed import action.
+        if let Some(prior) = self.imported_funding()
+            && prior
+                .pending
+                .iter()
+                .any(|row| row.event_id == id && prior.drops_fixing_cause(row))
+        {
+            return Err(super::income::FUNDING_CAUSAL_HISTORY);
+        }
+        Ok(None)
+    }
+
+    pub(super) fn imported_funding_lots(&self, id: u64) -> FinancialResult<Option<i64>> {
+        match self.imported_pending_fixing(id)? {
+            Some(PendingFixingProof::CausalLots { lots, .. }) => Ok(Some(lots)),
+            _ => Ok(None),
+        }
+    }
+
+    fn prove_pending_fixing(&self, row: &CarryEventV1) -> Option<PendingFixingProof> {
+        let CarryActionV1::FundingEntitlement {
+            account,
+            instrument,
+            ..
+        } = row.action
+        else {
+            return None;
+        };
+        if let Some(proof @ PendingFixingProof::CausalLots { .. }) =
+            self.imported_pending_fixing(row.event_id).ok()?
+        {
+            return Some(proof);
+        }
+        let local = self.economic.get(&row.event_id)?;
+        let Some((dispatch_ordinal, anchor)) = self.funding_causal_prefix(local).ok()? else {
+            return Some(PendingFixingProof::EarlierCauses);
+        };
+        let lots = self
+            .funding_position_lots(
+                local,
+                (account, instrument, PositionSideV1::Net),
+                Some(dispatch_ordinal),
+            )
+            .ok()?;
+        Some(PendingFixingProof::CausalLots {
+            anchor,
+            dispatch_ordinal,
+            lots,
+        })
     }
 
     pub(super) fn capture_funding_handoff(
@@ -352,7 +665,7 @@ impl CarrySessionV1 {
         opening_at: i64,
         observed_at: i64,
         budget: usize,
-    ) -> Option<ImportedFundingBoundaryV2> {
+    ) -> Option<ImportedFundingBoundaryV3> {
         if self
             .economic
             .values()
@@ -360,24 +673,23 @@ impl CarrySessionV1 {
         {
             return None;
         }
-        let mut completed = self
-            .economic
-            .get(&IMPORTED_FUNDING_SETUP_ID)
-            .and_then(|row| match &row.action {
-                CarryActionV1::ImportFundingV1(prior) => Some(prior.completed.clone()),
-                CarryActionV1::ImportFundingWithHistoryV2(prior) => {
-                    Some(prior.funding.completed.clone())
-                }
-                _ => None,
-            })
+        let prior = self.imported_funding();
+        let mut completed = prior
+            .map(|prior| prior.completed.clone())
             .unwrap_or_default();
+        let inherited: BTreeMap<_, _> = prior
+            .into_iter()
+            .flat_map(|prior| &prior.pending)
+            .map(|row| (row.event_id, row))
+            .collect();
         let mut pending = Vec::new();
         for row in self.economic.values().filter(|row| funding(&row.action)) {
             let (_, dispatch) = self.clock.registered_dispatch_v1(row.event_id)?;
             if dispatch.is_some() {
                 completed.insert(row.event_id, (row.source_id, row.source_sequence));
             } else {
-                pending.push(row.clone());
+                // Preserve the actual source causes across multiple owners.
+                pending.push(inherited.get(&row.event_id).copied().unwrap_or(row).clone());
             }
         }
         for id in pending
@@ -398,6 +710,27 @@ impl CarrySessionV1 {
             pending,
         };
         let remaining = budget.min(MAX_ROWS).checked_sub(funding.rows())?;
+        let pending_fixings: BTreeMap<_, _> = funding
+            .pending
+            .iter()
+            .filter(|row| funding.drops_fixing_cause(row))
+            .filter_map(|row| {
+                self.prove_pending_fixing(row)
+                    .map(|proof| (row.event_id, proof))
+            })
+            .take(remaining)
+            .collect();
+        let fixing_clocks = funding
+            .entitlements
+            .iter()
+            .filter(|(_, row)| !row.paid)
+            .filter_map(|(&id, _)| self.funding_fixing_clock(id).map(|clock| (id, clock)))
+            .take(remaining - pending_fixings.len())
+            .collect();
+        let proof = FundingHandoffProof {
+            fixing_clocks,
+            pending_fixings,
+        };
         let history = self
             .account
             .plan
@@ -410,13 +743,16 @@ impl CarrySessionV1 {
                     self.imported_funding_history(),
                     opening_at,
                     observed_at,
-                    remaining,
+                    remaining - proof.rows(),
                 )
             })
             .flatten();
-        let mut value = ImportedFundingBoundaryV2 { funding, history };
-        if value.history.is_some() && value.encode().is_none() {
-            value.history = None;
+        let mut value = ImportedFundingBoundaryV3 {
+            boundary: ImportedFundingBoundaryV2 { funding, history },
+            proof,
+        };
+        if value.boundary.history.is_some() && value.encode().is_none() {
+            value.boundary.history = None;
         }
         value.validate().ok()?;
         Some(value)

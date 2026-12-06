@@ -126,6 +126,15 @@ require permission from the parent and the published row clock. A return row's
 state in its segment. Read `valuation_available_at_ns` for the closing mark's
 receipt clock. Recompute a previously materialized panel from the archived
 inputs before relying on its derived row clocks under this contract.
+
+`resample_returns` reads the opening and closing unit NAV of each exact
+bucket within a single segment and data role. It preserves a terminal zero
+or negative NAV and returns a log return only when all component intervals
+support it. The bucket's `available_at_ns` is the latest readiness clock of
+its opening mark and component intervals. A historical panel without
+the corrected source clocks can supply descriptive values with a null
+bucket clock. Recompute it from the source archive for causal use.
+
 Exposure table presence alone never certifies Level E. Exact/full redemption
 requires an explicit scope-end/segment treatment; the service preserves its
 pre-redemption unit path and does not invent a100% investment loss.

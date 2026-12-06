@@ -12,6 +12,7 @@ pub(super) fn completion_paths(
     ladder: &[LiquidityPointV1],
     actual: &RiskSnapshotV1,
     working_quota: Option<(BalanceKeyV1, i64)>,
+    ledger_through: i64,
 ) -> FinancialResult<Vec<RiskCompletionPathV1>> {
     let count = 1_usize << request.commitments.len();
     let mut paths = Vec::with_capacity(count);
@@ -38,6 +39,7 @@ pub(super) fn completion_paths(
                     request,
                     ladder,
                     &mut accrued,
+                    ledger_through,
                 )
                 .err();
             }
@@ -45,7 +47,14 @@ pub(super) fn completion_paths(
         let result = if let Some(error) = error {
             Err(error)
         } else {
-            snapshot(&fork, request, ladder, mask as u16, working_quota)
+            snapshot(
+                &fork,
+                request,
+                ladder,
+                mask as u16,
+                working_quota,
+                ledger_through,
+            )
         };
         let (snapshot, rejection) = match result {
             Ok(value) => (Some(value), None),
@@ -67,6 +76,7 @@ fn apply_completion_packet(
     request: &RiskRequestV1,
     ladder: &[LiquidityPointV1],
     accrued: &mut BTreeMap<(BalanceKeyV1, i64, i64), i64>,
+    ledger_through: i64,
 ) -> FinancialResult<()> {
     for operation in operations {
         // Validation admitted only native order accruals. Every draw at
@@ -85,7 +95,7 @@ fn apply_completion_packet(
                 }
             }
         }
-        apply_operation(fork, operation, request, ladder)?;
+        apply_operation(fork, operation, request, ladder, ledger_through)?;
     }
     Ok(())
 }
@@ -97,7 +107,7 @@ pub(super) fn apply_packet(
     ladder: &[LiquidityPointV1],
 ) -> FinancialResult<()> {
     for operation in operations {
-        apply_operation(fork, operation, request, ladder)?;
+        apply_operation(fork, operation, request, ladder, request.frame.as_of)?;
     }
     Ok(())
 }
@@ -107,8 +117,9 @@ fn apply_operation(
     operation: &FinancialOperationV1,
     request: &RiskRequestV1,
     ladder: &[LiquidityPointV1],
+    ledger_through: i64,
 ) -> FinancialResult<()> {
-    if operation.available_at > request.frame.as_of || operation.economic_at > request.frame.as_of {
+    if operation.available_at > ledger_through || operation.economic_at > ledger_through {
         return invalid("risk packet uses future financial facts");
     }
     if fork.applied.contains_key(&operation.operation_id) {

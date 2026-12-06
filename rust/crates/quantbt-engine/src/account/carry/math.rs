@@ -36,22 +36,20 @@ pub(crate) fn interest_count(
     if eligible == 0 || dt == 0 || rate == 0.0 {
         return Ok(0);
     }
-    let count = match terms.law {
-        RateLawV1::PerPeriod | RateLawV1::NominalApr | RateLawV1::OrderQuotaPerPeriod { .. } => {
-            Ok(spec.quantum.product_ratio_count(
-                &[spec.quantum.amount(eligible)?, terms.rate],
-                dt,
-                terms.period_ns,
-                spec.rounding,
-            )?)
-        }
-        RateLawV1::EffectiveApy => {
-            let fraction = dt as f64 / terms.period_ns as f64;
-            // Preserve the growth below one floating-point step at 1.0.
-            let growth = (rate.ln_1p() * fraction).exp_m1();
-            book_float(spec, native_float(spec, eligible)? * growth)
-        }
-    }?;
+    let count = if terms.law == RateLawV1::EffectiveApy && dt != terms.period_ns {
+        let fraction = dt as f64 / terms.period_ns as f64;
+        // Preserve the growth below one floating-point step at 1.0.
+        let growth = (rate.ln_1p() * fraction).exp_m1();
+        book_float(spec, native_float(spec, eligible)? * growth)?
+    } else {
+        // A full effective period simplifies to the exact declared rate.
+        spec.quantum.product_ratio_count(
+            &[spec.quantum.amount(eligible)?, terms.rate],
+            dt,
+            terms.period_ns,
+            spec.rounding,
+        )?
+    };
     Ok(count.max(terms.minimum_accrual_count))
 }
 

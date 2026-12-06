@@ -95,6 +95,93 @@ def test_registered_late_funding_keeps_original_history_through_two_detachments(
     assert entitlement['lots'] == 1
 
 
+@pytest.mark.parametrize("cross", (False, True), ids=("isolated", "pooled-cross"))
+def test_named_close_funding_fixing_keeps_its_cutoff_through_detach_and_restore(cross):
+    first_cut, second_cut = 8, 23
+    _, whole, plan = historical_tape(first_cut, cross, economic_at=first_cut, predeclared=True)
+    data = whole.financial
+    close, = [row for row in data.order_bundle.recorded_reports if row.event_id == 310]
+    assert close.economic_at == first_cut and close.operation.payload[-1] == -1
+    fixing, payment, revision = data.carry_bundle.events
+    events = (replace(fixing, causes=(close.event_id,)), payment, revision)
+    whole = with_financial(whole, replace(data, carry_bundle=replace(data.carry_bundle, events=events)))
+    source = at_horizon(whole, first_cut)
+    prior = _first_owner(source, plan).with_action_fx_basis((source,))
+    root = funding_suffix(prior, source, first_cut)
+    middle_request = funding_suffix(prior, at_horizon(whole, second_cut), first_cut)
+    tail = funding_suffix(prior, whole, first_cut)
+    options = config(prior, plan)
+    with NativeFinancialStreamSessionV2(root, **options) as owner:
+        assert _client_views(owner) == {}
+        packet = owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES)
+        owner.append(tail, expected_generation=0)
+        _client_views(owner)
+        warm = owner.result(finalize=True).with_action_fx_basis((root, tail))
+    with _restore(root, packet, options) as owner:
+        owner.append(tail, expected_generation=0)
+        _client_views(owner)
+        cold = owner.result(finalize=True).with_action_fx_basis((root, tail))
+    with NativeFinancialStreamSessionV2(middle_request, **options) as owner:
+        _client_views(owner)
+        middle = owner.result(finalize=True).with_action_fx_basis((middle_request,))
+    last_request = funding_suffix(middle, whole, second_cut)
+    with NativeFinancialStreamSessionV2(last_request, **config(middle, plan)) as owner:
+        _client_views(owner)
+        twice = owner.result(finalize=True).with_action_fx_basis((last_request,))
+
+    _, direct = reference(whole, plan, first_cut)
+    for result in (direct, warm, cold, twice):
+        entitlement, = _rows(result, "carry.entitlements")
+        assert (entitlement["lots"], entitlement["paid"]) == (0, True)
+        assert _rows(result, "carry.funding_payments") == [
+            dict(payment_id=1002, entitlement=1001, amount=0, revision=1),
+        ]
+        assert not any(row.get("channel") == "Funding" for row in _rows(result, "account.operations"))
+        assert _balances(result) == {(0, 0): (108, 0, 0, 0), (1, 0): (92, 0, 0, 0)}
+        assert _metrics(result)["net_pnl"] == 0
+
+
+@pytest.mark.parametrize("cross", (False, True), ids=("isolated", "pooled-cross"))
+def test_unpaid_import_keeps_the_original_fixing_clock(cross):
+    cut = 6
+    source, whole, plan = funding_tape(cut, cross, predeclared=False)
+    prior = _first_owner(source, plan).with_action_fx_basis((source,))
+    root = funding_suffix(prior, source, cut)
+
+    def tail(economic_at):
+        data = whole.financial
+        fixing, payment, revision = data.carry_bundle.events
+        modified = with_financial(whole, replace(data, carry_bundle=replace(data.carry_bundle,
+            events=(fixing, replace(payment, economic_at=economic_at), revision))))
+        return funding_suffix(prior, modified, cut, new_funding=True)
+
+    options = config(prior, plan)
+    with NativeFinancialStreamSessionV2(root, **options) as owner:
+        _client_views(owner)
+        snapshot = owner.state()
+        with pytest.raises(ValueError, match="payment economic clock precedes its fixing"):
+            owner.append(tail(2), expected_generation=0)
+        assert owner.state() == snapshot
+        with pytest.raises(ValueError, match="imported funding payment predates its physical owner"):
+            owner.append(tail(5), expected_generation=0)
+        assert owner.state() == snapshot
+        packet = owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES)
+    # V6 keeps economic operations within their physical owner lifetime.
+    # Availability and the client receipt can come later.
+    for economic_at in (6, 24):
+        valid = tail(economic_at)
+        with _restore(root, packet, options) as owner:
+            owner.append(valid, expected_generation=0)
+            _client_views(owner)
+            result = owner.result(finalize=True).with_action_fx_basis((root, valid))
+        assert _balances(result) == {(0, 0): (106, 0, 0, 0), (1, 0): (92, 0, 0, 0)}
+        payment, = _rows(result, "carry.funding_payments")
+        assert (payment["amount"], payment["revision"]) == (-2, 1)
+        bill, = [row for row in _rows(result, "account.operations")
+                 if row.get("channel") == "Funding" and row["correlation_id"] == 1002]
+        assert (bill["economic_at"], bill["available_at"], bill["count"]) == (economic_at, 24, -1)
+
+
 def _causal_tape(horizon, *, availability, caused, hedge, unproved=False):
     settlement = 0 if hedge else 1
     operations = tuple(
@@ -202,3 +289,41 @@ def test_late_funding_refuses_a_same_economic_cause_without_fixing_clock_proof()
     endpoint = QuantBTEndpoint.fill_replay(accounting_backend='native_currency_v1', report_level='audit')
     with pytest.raises(ValueError, match='proved same-clock causal history'):
         endpoint.simulate(financial_request=request)
+
+
+@pytest.mark.parametrize("hedge", (False, True), ids=("net", "hedge"))
+def test_payment_economic_clock_cannot_precede_a_late_fixing(hedge):
+    def request(horizon, pay_at):
+        typed = _causal_tape(horizon, availability=7, caused=True, hedge=hedge)
+        carry = typed.financial.carry_bundle
+        rows = tuple(replace(row, economic_at=pay_at) if row.event_id == 202 else row
+                     for row in carry.events if row.event_id != 203)
+        return with_financial(typed, replace(typed.financial, carry_bundle=replace(carry, events=rows)))
+
+    bad = request(8, 4)
+    endpoint = QuantBTEndpoint.fill_replay(accounting_backend="native_currency_v1", report_level="audit")
+    invalid = "payment must cite its exact fixing" if hedge else "payment economic clock precedes its fixing"
+    with pytest.raises(ValueError, match=invalid):
+        endpoint.simulate(financial_request=bad)
+
+    prefix = request(7, 4)
+    with NativeFinancialStreamSessionV2(prefix) as owner:
+        assert owner.advance_orders() is None
+        packet = owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES)
+    for pay_at in (5, 6, 8):
+        cold, state = NativeFinancialStreamSessionV2.restore(prefix, packet,
+            expected_sha256=sha256(packet).hexdigest(), caller_schema=CALLER_SCHEMA)
+        with cold:
+            assert state == CALLER_BYTES
+            before = cold.state()
+            with pytest.raises(ValueError, match=invalid):
+                cold.append(bad, expected_generation=0)
+            assert cold.state() == before
+            assert _rows(cold.result(), "carry.funding_payments") == []
+            cold.append(request(8, pay_at), expected_generation=0)
+            assert cold.advance_orders() is None
+            result = cold.result(finalize=True)
+        wallet, = _rows(result, "account.terminal_balances")
+        assert wallet["available"] == 995
+        bill, = [row for row in _rows(result, "account.operations") if row.get("channel") == "Funding"]
+        assert (bill["economic_at"], bill["available_at"], bill["count"]) == (pay_at, 8, -5)

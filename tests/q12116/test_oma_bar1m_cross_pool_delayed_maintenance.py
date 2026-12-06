@@ -345,9 +345,8 @@ def test_delayed_pool_keeps_working_protection_when_ioc_capacity_is_exhausted(fe
     request, market = delayed_pool_case()
     component = request.financial
     orders = component.order_bundle
-    # Two entries, three rejected child attempts and one working TP consume
-    # the six retained order slots before the next-minute IOC.
-    orders = replace(orders, profile=replace(orders.profile, maximum_orders=6))
+    # Two filled entries and one working take-profit occupy all retained slots.
+    orders = replace(orders, profile=replace(orders.profile, maximum_orders=3))
     request = replace(request, financial=replace(component, order_bundle=orders))
     prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
 
@@ -362,11 +361,33 @@ def test_delayed_pool_keeps_working_protection_when_ioc_capacity_is_exhausted(fe
     partial = SimpleNamespace(native=fault.value.quantbt_financial_partial)
     journal = reports(partial)
     child, = [row for row in journal if row["report_kind"] == 1 and row["economic_at"] == C4]
+    assert {row["order_id"] for row in journal} == {ENTRY, HEDGE_ORDER, child["order_id"]}
     filled, working, _, pending = _order_state(partial, child["order_id"])
-    assert filled == 0 and working > 0 and pending == "None"
+    assert (filled, working, pending) == (0, 4, "None")
     assert {row["order_id"] for row in fills(partial)} == {ENTRY, HEDGE_ORDER}
     assert all(row["order_id"] != ARRIVAL_ORDER and row["reason"] != "MODELED_BAR_MAINTENANCE_CANCEL"
                for row in journal)
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_delayed_pool_uses_one_spare_slot_for_the_ioc(feedback):
+    request, market = delayed_pool_case()
+    component = request.financial
+    orders = component.order_bundle
+    orders = replace(orders, profile=replace(orders.profile, maximum_orders=4))
+    request = replace(request, financial=replace(component, order_bundle=orders))
+    result, _ = _execute(request, market, feedback)
+    _assert_ledger(result, sell_lots=4, primary_mark="90", hedge_mark="110")
+
+    journal = reports(result)
+    child, = [row for row in journal if row["report_kind"] == 1 and row["economic_at"] == C4]
+    retired, = [row for row in journal if row["reason"] == "MODELED_BAR_MAINTENANCE_CANCEL"]
+    accepted, filled = [row for row in journal if row["order_id"] == ARRIVAL_ORDER]
+    assert retired["order_id"] == child["order_id"]
+    assert (retired["report_kind"], accepted["report_kind"], filled["report_kind"]) == (7, 1, 3)
+    assert retired["report_id"] < accepted["report_id"] < filled["report_id"]
+    assert [_clock(row) for row in (retired, accepted, filled)] == [(C5, C5, C5 + 20)] * 3
+    assert (filled["fill_price_ticks"], filled["fill_delta_lots"]) == (95, 4)
 
 
 @pytest.mark.parametrize("account", (0, 1), ids=("trader", "donor"))

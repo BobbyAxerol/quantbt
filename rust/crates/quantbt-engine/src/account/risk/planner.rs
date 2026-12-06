@@ -146,7 +146,7 @@ fn evaluate(
             return Ok(rejected(action, disposition, Some(error)));
         }
     }
-    let preview = match snapshot(&fork, request, ladder, 0, None) {
+    let preview = match snapshot(&fork, request, ladder, 0, None, request.frame.as_of) {
         Ok(preview) => preview,
         Err(error) => {
             return Ok(rejected(

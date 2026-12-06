@@ -103,6 +103,28 @@ def test_small_growth_is_preserved_until_interest_quantum_booking(law, elapsed, 
         assert paid.balance_counts.tolist() == [2 * principal - expected, 0, 0, principal, 0, 0, 0]
 
 
+@pytest.mark.parametrize("rounding,rate,expected", (
+    ("floor", "0.17", 17), ("ceiling", "0.07", 7), ("exact", "0.20", 20),
+    ("half_even", "0.065", 6), ("half_even", "0.075", 8),
+    ("exact", "0.065", None),
+))
+def test_full_effective_period_books_the_declared_exact_rate(rounding, rate, expected):
+    year = 365 * DAY
+    profile = event(0, "borrow_terms", (0, 0, year, 0, 100, 0, year), 0,
+                    rate=rate, law="effective_apy")
+    accrue = event(1, "accrue", (0, 0, 0), year)
+    body = request((profile, accrue), as_of=year,
+                   currencies=(FinancialCurrency("0.01", rounding=rounding, principal_limit=100),),
+                   opening_balances=((0, 0, (200, 0, 0, 100, 0, 0, 0)),))
+    endpoint = QuantBTEndpoint.fill_replay(accounting_backend="native_currency_v1", report_level="audit")
+    if expected is None:
+        with pytest.raises(ValueError, match="OFF_GRID"):
+            endpoint.simulate(financial_request=body)
+        return
+    result = endpoint.simulate(financial_request=body)
+    assert result.native.balance_counts.tolist() == [200, 0, 0, 100, expected, 0, 0]
+
+
 def test_rate_change_and_partial_payments_preserve_expense_once():
     events = [terms(), event(1, "accrue", (0, 0, 0), 30*DAY),
         event(2, "repay", (0, 0, 200, 1, 0), 30*DAY), event(3, "repay", (0, 0, 2100, 1, 0), 30*DAY),

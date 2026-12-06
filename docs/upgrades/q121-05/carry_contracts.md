@@ -59,8 +59,10 @@ in the stream's dispatch history, its position history uses the proved
 prefix through that cause. Stream restore retains the dispatch history and
 the booked entitlement. A missing causal frontier rejects the fixing.
 Uncaused historical fixings keep the boundary-first rule. A detached owner's
-funding custody records retain the prior position history. Certification of a
-named same-clock cause across that handoff requires its original dispatch order.
+funding custody records retain the prior position history. A pending fixing
+with a verified same-clock cause carries the lots and the original dispatch
+anchor in its sealed handoff. A historical handoff missing the causal proof
+refuses that fixing before it creates an entitlement.
 
 Terms become effective when known in this initial borrow profile. Late revised
 terms and forward-announcement activation are not silently backfilled. They
@@ -87,7 +89,9 @@ Rate strings are decimal fractions, not percentages. Supported laws:
 - `effective_apy`: `(1 + APY) ** (elapsed_ns / declared_year_ns) - 1`, under the
   binary exponentiation and quantum booking policy. The kernel evaluates the
   equivalent `expm1(log1p(APY) * elapsed_ns / declared_year_ns)` to preserve
-  small growth until booking. Checkpointed interest keeps its posted value.
+  small growth until booking. A single full period reduces to the declared
+  decimal rate and uses exact quantum rounding. Checkpointed interest keeps
+  its posted value.
 
 Rates, free quota, capacity, grace, freshness and an optional per-accrual-event
 minimum are explicit. Positive eligible accrual may be raised to that minimum;
@@ -119,7 +123,11 @@ reference_price * final_decimal_rate`, rounded in the settlement currency. The
 entitlement stores actual lots and requested lots separately. A later fill,
 predicted rate or final target cannot rewrite that snapshot.
 
-`FundingEstimate` does not pay. `FundingPayment` consumes its entitlement once.
+`FundingEstimate` records an observation. `FundingPayment` consumes its entitlement
+once, with an economic clock at or after the fixing. A sealed handoff carries
+the original fixing clock for unpaid entitlements. A detached V6 owner
+requires the bill's economic clock to fall within its physical lifetime.
+Availability and client receipt clocks can follow the bill's economic clock.
 `FundingCorrection` identifies the original payment and advances its revision;
 it appends only corrected-minus-old cash at the new frontier. Original trace and
 source references remain. The policy ID is

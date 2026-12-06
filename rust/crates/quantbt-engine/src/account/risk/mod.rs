@@ -15,7 +15,9 @@ mod validation;
 mod venue_linear;
 
 pub use assessment::assess_risk_v1;
-pub(crate) use assessment::{assess_risk_on_modeled_bar, assess_risk_with_working_quota};
+pub(crate) use assessment::{
+    assess_risk_at_ledger_frontier, assess_risk_on_modeled_bar, assess_risk_with_working_quota,
+};
 pub use cache::RiskCacheV1;
 pub use types::*;
 pub use validation::validate_risk_request_v1;

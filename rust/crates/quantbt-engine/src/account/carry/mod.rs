@@ -29,7 +29,8 @@ mod imported_fx_boundary;
 pub use imported_fx_boundary::ImportedFxBoundaryV1;
 mod imported_funding;
 pub use imported_funding::{
-    IMPORTED_FUNDING_SETUP_ID, ImportedFundingBoundaryV2, ImportedFundingHandoffV1,
+    IMPORTED_FUNDING_SETUP_ID, ImportedFundingBoundaryV2, ImportedFundingBoundaryV3,
+    ImportedFundingHandoffV1,
 };
 mod imported_opening_frontier;
 pub use imported_opening_frontier::validate_imported_opening_frontier;

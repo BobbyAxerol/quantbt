@@ -470,7 +470,9 @@ the mandate without additional order latency.
 
 The native agenda applies already eligible touches before point updates
 at the same modeled cursor, then evaluates the declared maintenance
-mandate. On breach it cancels accepted protection before the IOC.
+mandate. For ordinary and bracket orders, it assesses margin using
+the mark and FX information already committed and still valid at the
+admission or touch cursor. On breach it cancels accepted protection before the IOC.
 Outstanding unrelated or pending exposure fails closed at the feedback
 frontier. The IOC can use only the declared quote depth. Any unfilled
 position and liabilities stay in the native account. The modeled

@@ -7,17 +7,31 @@ use crate::{
 pub(super) use pool_admission::pool_id;
 use std::collections::BTreeSet;
 
+pub(super) struct OrderRiskClocks {
+    pub(super) assessment_at: i64,
+    pub(super) posting_at: i64,
+}
+
+impl From<i64> for OrderRiskClocks {
+    fn from(at: i64) -> Self {
+        Self {
+            assessment_at: at,
+            posting_at: at,
+        }
+    }
+}
+
 impl CarrySessionV1 {
     /// Check one exact prospective fill packet, without posting or allocating IDs.
     /// Include any reservation replacement/release in `operations`; replacing a
     /// candidate removes only its completion, never its actual reserved resources.
-    /// All packet operations must be available at `at`. The caller still owns
-    /// eligibility, reduce-only, price bounds, FOK atomicity and final preview.
+    /// Packet operations must be available at the posting frontier. The caller
+    /// owns eligibility, reduce-only, price bounds, FOK atomicity and final preview.
     pub(super) fn check_order_risk(
         &self,
         candidate: &NativeOrderV1,
         operations: &[FinancialOperationV1],
-        at: i64,
+        at: impl Into<OrderRiskClocks>,
     ) -> FinancialResult<()> {
         self.check_order_risk_inner(candidate, operations, at, false, false, None)
     }
@@ -26,7 +40,7 @@ impl CarrySessionV1 {
         &self,
         candidate: &NativeOrderV1,
         operations: &[FinancialOperationV1],
-        at: i64,
+        at: impl Into<OrderRiskClocks>,
     ) -> FinancialResult<()> {
         self.check_order_risk_inner(candidate, operations, at, true, false, None)
     }
@@ -44,11 +58,15 @@ impl CarrySessionV1 {
         &self,
         candidate: &NativeOrderV1,
         operations: &[FinancialOperationV1],
-        at: i64,
+        clocks: impl Into<OrderRiskClocks>,
         allow_price_levels: bool,
         modeled_maintenance: bool,
         working_quota: Option<(BalanceKeyV1, i64)>,
     ) -> FinancialResult<()> {
+        let OrderRiskClocks {
+            assessment_at,
+            posting_at,
+        } = clocks.into();
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
         }
@@ -64,9 +82,9 @@ impl CarrySessionV1 {
         let excluded_order_id = Some(candidate.place.order_id);
         let operations = candidate_operations(&self.account, candidate, operations)?;
         let physical = if allow_price_levels {
-            candidate_depth_account(&self.account, &operations, at)?
+            candidate_depth_account(&self.account, &operations, posting_at)?
         } else {
-            candidate_account(&self.account, &operations, at)?
+            candidate_account(&self.account, &operations, posting_at)?
         };
         if physical != candidate.place.account {
             return invalid("order risk candidate physical account mismatch");
@@ -145,7 +163,7 @@ impl CarrySessionV1 {
             return Ok(());
         };
 
-        let mut request = self.current_order_risk_request(template, at)?;
+        let mut request = self.current_order_risk_request(template, assessment_at)?;
         let live = self.uses_committed_gross_order_risk();
         let pool = pool_admission::pool_id(template, physical);
         if pool.is_some() && !live {
@@ -222,12 +240,13 @@ impl CarrySessionV1 {
                 .iter()
                 .any(|op| matches!(op.kind, FinancialOperationKindV1::Borrow { .. }));
         let before_candidate = if spot_candidate || new_potential_debit {
-            Some(assess_risk_with_working_quota(
+            Some(assess_risk_at_ledger_frontier(
                 &self.account,
                 &request,
                 &ladder,
                 None,
                 Some(0),
+                posting_at,
             )?)
         } else {
             None
@@ -239,12 +258,13 @@ impl CarrySessionV1 {
             initial_charge: 0.0,
             maintenance_charge: 0.0,
         });
-        let report = assess_risk_with_working_quota(
+        let report = assess_risk_at_ledger_frontier(
             &self.account,
             &request,
             &ladder,
             working_quota,
             Some(0),
+            posting_at,
         )?;
         let unavailable_baseline = |mask: usize| {
             let baseline = mask & (candidate_bit - 1);
@@ -323,6 +343,11 @@ impl CarrySessionV1 {
                 "order risk requires configured orders",
             ))?;
         let at = request.frame.as_of;
+        // Actual candidate operations have already been checked at their
+        // posting frontier. Stage the sibling completions at that same clock.
+        let packet_at = excluded_order_id
+            .and(operations.first())
+            .map_or(at, |op| op.available_at);
         let mut used_ids = BTreeSet::new();
         for operation in operations {
             used_ids.insert(operation.operation_id);
@@ -445,7 +470,7 @@ impl CarrySessionV1 {
                 lots.checked_mul(i64::from(pending.place.side))
                     .ok_or(FinancialErrorV1::Overflow)?,
                 next_id,
-                at,
+                packet_at,
             )?;
             self.bind_order_position_fill(pending, &mut operation)?;
             used_ids.insert(next_id);

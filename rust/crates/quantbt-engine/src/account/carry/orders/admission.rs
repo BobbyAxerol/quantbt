@@ -152,7 +152,7 @@ impl CarrySessionV1 {
                                         self.check_order_risk(
                                             &next,
                                             &operations,
-                                            event.available_at,
+                                            self.modeled_order_risk_clocks(event)?,
                                         )
                                     }),
                             },

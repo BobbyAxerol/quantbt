@@ -68,7 +68,7 @@ pub struct FinancialExecutionClockV2 {
     pub modeled_working_order_handoff: Option<ModeledWorkingOrderHandoffV1>,
     pub terminal_correction_orders: Option<WorkingOrderHandoffV1>,
     pub correction_handoff: Option<ImportedCorrectionHandoffV1>,
-    pub funding_handoff: Option<ImportedFundingBoundaryV2>,
+    pub funding_handoff: Option<ImportedFundingBoundaryV3>,
     pub product_lifecycle: Option<ImportedProductLifecycleV1>,
 }
 
@@ -409,7 +409,8 @@ impl CarrySessionV1 {
                     )) => "recorded_report",
                     Some(
                         CarryActionV1::ImportFundingV1(_)
-                        | CarryActionV1::ImportFundingWithHistoryV2(_),
+                        | CarryActionV1::ImportFundingWithHistoryV2(_)
+                        | CarryActionV1::ImportFundingWithProofV3(_),
                     ) => "imported_funding",
                     Some(CarryActionV1::ImportProductLifecycleV1(_)) => {
                         "imported_product_lifecycle"

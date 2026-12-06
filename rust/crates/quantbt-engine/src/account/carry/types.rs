@@ -203,6 +203,7 @@ pub enum CarryActionV1 {
         bridge: ResourceAmountV1,
         debt: ResourceAmountV1,
     },
+    ImportFundingWithProofV3(Box<super::ImportedFundingBoundaryV3>),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

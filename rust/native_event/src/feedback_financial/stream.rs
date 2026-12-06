@@ -731,7 +731,7 @@ fn imported_boundary(
             .call1((before, prefix))?
             .extract::<Option<Bound<'_, PyBytes>>>()?;
         body.map(|value| {
-            quantbt_engine::account::carry::ImportedFundingBoundaryV2::decode(value.as_bytes())
+            quantbt_engine::account::carry::ImportedFundingBoundaryV3::decode(value.as_bytes())
                 .map_err(error)
         })
         .transpose()?

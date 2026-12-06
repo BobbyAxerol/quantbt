@@ -1,3 +1,4 @@
+use super::imported_funding::FundingFixingClock;
 use super::{CarrySessionV1, IMPORTED_FUNDING_SETUP_ID, math::scaled_count, types::*};
 use crate::account::native_currency::*;
 use crate::orders::execution_v1::{OrderActionV1, OrderInstrumentKindV1};
@@ -5,7 +6,7 @@ use crate::session::causal_clock::ActorV1;
 use quantbt_domain::ids::{AccountId, InstrumentId};
 use std::collections::BTreeMap;
 
-const FUNDING_CAUSAL_HISTORY: FinancialErrorV1 =
+pub(super) const FUNDING_CAUSAL_HISTORY: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("late funding fixing requires proved same-clock causal history");
 
 pub(super) fn validate_side_funding_ingress(
@@ -29,6 +30,7 @@ pub(super) fn validate_side_funding_ingress(
 
     let mut fixings = BTreeMap::new();
     let mut sided_entitlements = BTreeMap::new();
+    let mut net_entitlements = BTreeMap::new();
     let symbols = bundle.events.iter().find_map(|row| match &row.action {
         A::Order(OrderActionV1::Configure { instruments, .. }) => Some(instruments),
         _ => None,
@@ -58,6 +60,9 @@ pub(super) fn validate_side_funding_ingress(
                 return Err(FinancialErrorV1::InvalidInput(
                     "hedge funding requires a physical-side entitlement",
                 ));
+            }
+            A::FundingEntitlement { .. } => {
+                net_entitlements.insert(row.event_id, row.economic_at);
             }
             A::FundingEntitlementBySide {
                 account,
@@ -100,7 +105,11 @@ pub(super) fn validate_side_funding_ingress(
                 let settlement = request.plan.instruments[instrument.0 as usize].settlement;
                 sided_entitlements.insert(row.event_id, (row, *account, settlement));
             }
-            A::ImportFundingV1(_) | A::ImportFundingWithHistoryV2(_) if hedge => {
+            A::ImportFundingV1(_)
+            | A::ImportFundingWithHistoryV2(_)
+            | A::ImportFundingWithProofV3(_)
+                if hedge =>
+            {
                 return Err(FinancialErrorV1::InvalidInput(
                     "legacy funding handoff does not accept a physical hedge profile",
                 ));
@@ -110,9 +119,13 @@ pub(super) fn validate_side_funding_ingress(
     }
     let mut bill_sources = BTreeMap::new();
     for row in &bundle.events {
-        if let A::FundingPayment { entitlement, .. } = row.action
-            && hedge
-        {
+        if let A::FundingPayment { entitlement, .. } = row.action {
+            if !hedge {
+                if let Some(at) = net_entitlements.get(&entitlement) {
+                    FundingFixingClock::Exact(*at).validate_payment(row.economic_at)?;
+                }
+                continue;
+            }
             let (source, account, settlement) =
                 sided_entitlements
                     .get(&entitlement)
@@ -140,11 +153,10 @@ pub(super) fn validate_side_funding_ingress(
 }
 
 impl CarrySessionV1 {
-    fn late_funding_position_lots(
+    pub(super) fn funding_causal_prefix(
         &self,
         event: &CarryEventV1,
-        position: (AccountId, InstrumentId, PositionSideV1),
-    ) -> FinancialResult<i64> {
+    ) -> FinancialResult<Option<(usize, u64)>> {
         let mut through = None;
         for &id in &event.causes {
             // The detached import edge orders custody transfer only.
@@ -161,8 +173,17 @@ impl CarrySessionV1 {
             let ordinal = ordinal
                 .filter(|_| source.at.ts.0 == event.economic_at)
                 .ok_or(FUNDING_CAUSAL_HISTORY)?;
-            through = through.max(Some(ordinal));
+            through = through.max(Some((ordinal, id)));
         }
+        Ok(through)
+    }
+
+    pub(super) fn funding_position_lots(
+        &self,
+        event: &CarryEventV1,
+        position: (AccountId, InstrumentId, PositionSideV1),
+        through: Option<usize>,
+    ) -> FinancialResult<i64> {
         let history = self.imported_funding_history();
         let (account, instrument, side) = position;
         let Some(through) = through else {
@@ -277,6 +298,10 @@ impl CarrySessionV1 {
                 handoff.install(self, state, event)?;
                 trace.disposition = CarryDispositionV1::Observation;
             }
+            A::ImportFundingWithProofV3(handoff) => {
+                handoff.install(self, state, event)?;
+                trace.disposition = CarryDispositionV1::Observation;
+            }
             A::FundingEstimate {
                 account,
                 instrument,
@@ -341,8 +366,17 @@ impl CarrySessionV1 {
                     self.account
                         .position(*account, *instrument, position_side)?
                         .lots
+                } else if let Some(lots) = self.imported_funding_lots(event.event_id)? {
+                    lots
                 } else {
-                    self.late_funding_position_lots(event, (*account, *instrument, position_side))?
+                    let through = self
+                        .funding_causal_prefix(event)?
+                        .map(|(ordinal, _)| ordinal);
+                    self.funding_position_lots(
+                        event,
+                        (*account, *instrument, position_side),
+                        through,
+                    )?
                 };
                 state.entitlements.insert(
                     event.event_id,
@@ -367,6 +401,17 @@ impl CarrySessionV1 {
                 if source.paid {
                     return Err(FinancialErrorV1::DuplicateConflict);
                 }
+                // Modeled BAR posting uses the seal; funding orders against the original fixing.
+                let economic_at = self
+                    .economic
+                    .get(&event.event_id)
+                    .map_or(event.economic_at, |row| row.economic_at);
+                self.funding_fixing_clock(*entitlement)
+                    .ok_or(FinancialErrorV1::InvalidInput(
+                        "funding payment requires the proved fixing clock",
+                    ))?
+                    .validate_payment(economic_at)?;
+                self.validate_imported_payment_owner(economic_at)?;
                 let (_, instrument, _) =
                     split_position_key_v1((source.account, source.instrument))?;
                 let instrument = &self.account.plan.instruments[instrument.0 as usize];
