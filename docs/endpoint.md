@@ -2931,7 +2931,9 @@ Acceptance, amendment and cancellation release or replace the reservation.
 The native journal draws principal at execution and leaves capacity for
 any remaining working quantity. Book execution can use synthetic or observed
 L1/L2 inputs. An eligible multi-level match retains each fill's price and
-fee, and commits the posting and consumption together.
+fee, and commits the posting and consumption together. Future fills for a
+standing book order use the maker schedule. Ordinary non-post-only GTC
+opportunities require identical maker and taker schedules for preflight.
 
 [HP14 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--credit-cho-gtc-và-depth-book).
 

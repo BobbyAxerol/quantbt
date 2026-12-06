@@ -331,6 +331,8 @@ nội bộ của sàn, quỹ và queue thật cần hồ sơ của chính venue.
 - **Depth.** Native book xác định thứ tự và giá. Một khoản vay cho deficit
   của packet được đặt trước fill đầu. Debit book, các fill theo mức, phí
   và cash commit nguyên tử. Receipt giữ đúng identity của từng fill.
+  Lệnh đang đến dùng taker, lệnh đã rest dùng maker theo hàng đợi.
+  Quote rời cho GTC thường cần cùng lịch phí hai vai trò, trừ post-only.
 - **Exit.** Oracle cho GTC trước fill, partial, cạnh tranh hạn mức,
   cancel và cold restore, cùng IOC/FOK đủ hoặc thiếu capacity trên nhiều
   mức. Chạy regression cũ trên wheel trực tiếp và wheel từ sdist dùng

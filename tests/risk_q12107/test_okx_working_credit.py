@@ -48,7 +48,7 @@ def depth(at, *prices):
         revision=1, model_id=1, fidelity="observed_l2", maximum_age_ns=100), events=(snapshot,))
 
 
-def request(horizon, commands, *, capacity=30, quotes=(), book=None, maximum_age=50, lots=4):
+def request(horizon, commands, *, capacity=30, quotes=(), book=None, maximum_age=50, lots=4, maker_rate="2"):
     data = account_with_lots(horizon, lots=lots, cash=3)
     orders = data.order_bundle
     initial = orders.initial_risk
@@ -60,7 +60,7 @@ def request(horizon, commands, *, capacity=30, quotes=(), book=None, maximum_age
     primary, linear = orders.instruments
     fee = OrderExecutionFee(currency=1, basis="native_per_lot", rate="2", minimum_count=0)
     orders = replace(orders, initial_risk=replace(initial, profiles=(profile,)),
-        instruments=(primary, replace(linear, maker_fees=(fee,), taker_fees=(fee,))),
+        instruments=(primary, replace(linear, maker_fees=(replace(fee, rate=maker_rate),), taker_fees=(fee,))),
         scheduled_commands=tuple(row for row in commands if row.available_at <= horizon),
         opportunities=tuple(row for row in quotes if row.available_at <= horizon),
         liquidity_bundle=None if book is None else replace(book,
@@ -159,7 +159,7 @@ def test_fok_depth_rejection_consumes_no_depth_or_cash(capacity, prices):
     assert dict(zip(book.counter_names, book.counters, strict=True))["lots_consumed"] == 0
 
 
-@pytest.mark.parametrize("maximum_age, expected", ((50, [(8, 40, 3), (14, 40, 12)]),
+@pytest.mark.parametrize("maximum_age, expected", ((50, [(8, 40, 3), (14, 40, 11)]),
                                                  (9, [(8, 40, 3)])))
 def test_depth_gtc_resting_fill_rechecks_live_credit_after_cold_restore(maximum_age, expected):
     book = depth(6, 96)
@@ -171,8 +171,8 @@ def test_depth_gtc_resting_fill_rechecks_live_credit_after_cold_restore(maximum_
         trade_id=200, aggressor_side=1, price_ticks=90, lots=2)
     book = replace(book, events=(*book.events, turn, trade))
     commands = (place(40, 8),)
-    root = request(10, commands, book=book, maximum_age=maximum_age)
-    full = request(20, commands, book=book, maximum_age=maximum_age)
+    root = request(10, commands, book=book, maximum_age=maximum_age, maker_rate="1")
+    full = request(20, commands, book=book, maximum_age=maximum_age, maker_rate="1")
     schema = "hp14.okx.depth-credit"
     with NativeFinancialStreamSessionV2(root) as owner:
         _advance(owner)
@@ -194,5 +194,15 @@ def test_depth_gtc_resting_fill_rechecks_live_credit_after_cold_restore(maximum_
     else:
         assert "BORROW_CAPACITY" in after.native.order_execution.report_reasons
     assert _fills(after) == fills
+    fees = [row["count"] for row in _rows(after, "account.fees")]
+    assert fees == ([2, 1] if maximum_age == 50 else [2])
     assert settlement(after) == (0, 0, sum(amount for _, _, amount in expected))
     assert _order_state(after, 40)[:2] == (len(fills), 0)
+
+
+def test_ambiguous_ordinary_credit_fees_are_rejected_before_locking_cash():
+    result = _simulate(request(12, (place(40, 4),), maker_rate="1"))
+    assert not _fills(result)
+    assert not draws(result)
+    assert settlement(result) == (3, 0, 0)
+    assert "pending order risk completion has ambiguous fee role" in result.native.order_execution.report_reasons

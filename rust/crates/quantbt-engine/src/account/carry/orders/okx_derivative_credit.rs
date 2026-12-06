@@ -159,6 +159,20 @@ impl CarrySessionV1 {
         let minimum_draw = if next.place.tif == OrderTimeInForceV1::Gtc
             && let Some(key) = self.okx_derivative_credit_order(next)?
         {
+            let binding = self.effective_order_binding(next)?;
+            if !next.place.post_only
+                && binding.maker_fees != binding.taker_fees
+                && self
+                    .order_execution
+                    .as_ref()
+                    .is_some_and(|orders| orders.liquidity.is_none())
+            {
+                // An ordinary quote can name either fee role. A standing book
+                // order instead has a native passive execution route.
+                return Err(FinancialErrorV1::InvalidInput(
+                    "pending order risk completion has ambiguous fee role",
+                ));
+            }
             let required = self.order_required_resources(next, event)?;
             Self::derivative_credit_hold(&required, key, self.okx_derivative_reservable(old, key)?)
         } else {

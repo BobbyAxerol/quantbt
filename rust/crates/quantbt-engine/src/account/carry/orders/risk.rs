@@ -331,9 +331,17 @@ impl CarrySessionV1 {
             }
             logical_commitments += 1;
             let binding = self.effective_order_binding(pending)?;
-            let role = if pending.place.post_only {
+            let derivative_credit = if pending.place.tif == OrderTimeInForceV1::Gtc {
+                self.okx_derivative_credit_order(pending)?
+            } else {
+                None
+            };
+            let credit_book = orders.liquidity.is_some() && derivative_credit.is_some();
+            let resting_book =
+                credit_book && !orders.liquidity_arrivals.contains(&pending.place.order_id);
+            let role = if pending.place.post_only || resting_book {
                 OrderLiquidityRoleV1::Maker
-            } else if binding.maker_fees == binding.taker_fees {
+            } else if credit_book || binding.maker_fees == binding.taker_fees {
                 OrderLiquidityRoleV1::Taker
             } else {
                 return invalid("pending order risk completion has ambiguous fee role");
@@ -414,9 +422,7 @@ impl CarrySessionV1 {
                 let owned = self.order_quota_owned(pending, base)?;
                 let draw = lots.saturating_sub(owned);
                 (draw > 0).then_some((base, draw))
-            } else if pending.place.tif == OrderTimeInForceV1::Gtc
-                && let Some(key) = self.okx_derivative_credit_order(pending)?
-            {
+            } else if let Some(key) = derivative_credit {
                 // Each pending completion owns only its reservation. Count the
                 // uncovered upper bound in the account-wide credit envelope.
                 let required = self.order_required_resources_at(pending, at)?;
