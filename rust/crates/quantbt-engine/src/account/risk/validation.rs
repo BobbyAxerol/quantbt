@@ -102,7 +102,7 @@ pub(super) fn validate_risk_request_through(
         if let RiskMethodV1::BinanceAccount(policy) = &profile.method {
             super::binance_account::validate(account, request, profile, policy)?;
         }
-        if let RiskMethodV1::OkxAccount(policy) = &profile.method {
+        if let Some(policy) = profile.method.okx_account_policy() {
             super::okx_account::validate(account, request, profile, policy)?;
         }
         if let RiskMethodV1::OkxOptions(policy) = &profile.method {

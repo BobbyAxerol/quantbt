@@ -62,6 +62,7 @@ impl CarrySessionV1 {
                 account, currency, ..
             }
             | A::Recall { account, currency } => (*account, *currency),
+            A::OkxForcedRepayV1 { account, debt, .. } => (*account, debt.currency),
             _ => return Ok(false),
         };
         let balance = self.balance(account, currency)?;
@@ -204,6 +205,119 @@ impl CarrySessionV1 {
                     if paid < requested {
                         trace.disposition = CarryDispositionV1::Shortfall;
                     }
+                }
+            }
+            A::OkxForcedRepayV1 {
+                collateral,
+                bridge,
+                debt,
+                ..
+            } => {
+                let configured = self
+                    .order_execution
+                    .as_ref()
+                    .and_then(|orders| orders.risk.as_deref())
+                    .is_some_and(|risk| {
+                        risk.profiles.iter().any(|profile| {
+                            profile.account == account
+                                && profile.method.uses_okx_derivative_mr8()
+                                && profile.method.okx_account_policy().is_some_and(|policy| {
+                                    policy.loans.iter().any(|terms| terms.currency == currency)
+                                })
+                        })
+                    });
+                if self.mode != FinancialAdmissionV1::ModelProposal
+                    || !configured
+                    || event.economic_at != event.available_at
+                    || event.received_at != event.available_at
+                    || !event.fees.is_empty()
+                    || bridge.currency == currency
+                    || bridge.count <= 0
+                    || debt.count <= 0
+                    || collateral.is_some_and(|asset| {
+                        asset.count <= 0
+                            || asset.currency == currency
+                            || asset.currency == bridge.currency
+                    })
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "OKX forced repayment requires qualified native conversion",
+                    ));
+                }
+                let loan = self
+                    .state
+                    .borrow
+                    .get(&(account, currency))
+                    .ok_or(FinancialErrorV1::InvalidInput("missing borrow terms"))?;
+                if event.available_at < loan.terms.available_at
+                    || i128::from(event.available_at) - i128::from(loan.terms.available_at)
+                        > i128::from(loan.terms.maximum_age_ns)
+                {
+                    trace.disposition = CarryDispositionV1::Rejected;
+                    return Ok(true);
+                }
+                let free = loan.terms.free_count;
+                let accrued = self.accrue_into(event, state, account, currency, operations)?;
+                let interest = add(balance.interest, accrued)?;
+                let excess = add(balance.principal, interest)?
+                    .saturating_sub(free)
+                    .max(0);
+                trace.requested_count = excess;
+                if excess == 0 {
+                    trace.disposition = CarryDispositionV1::Observation;
+                    return Ok(true);
+                }
+                let own = balance.available.max(0).min(excess);
+                let uncovered = excess - own;
+                if uncovered > 0 {
+                    let source = collateral.unwrap_or(*bridge);
+                    let source_balance = self.balance(account, source.currency)?;
+                    let source_equity = source_balance.settled_liquid_inventory()
+                        - i128::from(source_balance.reserved);
+                    if debt.count > uncovered
+                        || source_balance.available < source.count
+                        || source_equity < i128::from(source.count)
+                    {
+                        trace.disposition = CarryDispositionV1::Shortfall;
+                        return Ok(true);
+                    }
+                    for (input, output) in collateral
+                        .iter()
+                        .map(|asset| (*asset, *bridge))
+                        .chain([(*bridge, *debt)])
+                    {
+                        operations.push(Self::operation(
+                            event,
+                            operations.len() as u64,
+                            K::AssetConversion {
+                                account,
+                                input,
+                                output,
+                                from_locked: false,
+                                to_receivable: false,
+                            },
+                        )?);
+                    }
+                }
+                let paid = add(own, if uncovered == 0 { 0 } else { debt.count })?;
+                let paid_interest = interest.min(paid);
+                for (count, is_interest) in [(paid_interest, true), (paid - paid_interest, false)] {
+                    if count > 0 {
+                        let amount = ResourceAmountV1 { currency, count };
+                        operations.push(Self::operation(
+                            event,
+                            operations.len() as u64,
+                            if is_interest {
+                                K::PayInterest { account, amount }
+                            } else {
+                                K::Repay { account, amount }
+                            },
+                        )?);
+                    }
+                }
+                trace.amount_count = paid;
+                if paid < excess {
+                    trace.disposition = CarryDispositionV1::Shortfall;
                 }
             }
             A::Recall { .. } => {

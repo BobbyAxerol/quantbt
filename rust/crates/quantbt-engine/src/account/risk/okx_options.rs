@@ -257,6 +257,7 @@ pub(super) fn assess_grid(
         initial_margin: finite(1.3 * margin)?,
         maintenance_margin: margin,
         borrow_potential: 0.0,
+        derivative_borrow_deficit: 0.0,
         borrow_initial: 0.0,
         borrow_maintenance: 0.0,
         grid_as_of: frame.as_of,

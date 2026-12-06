@@ -137,10 +137,13 @@ pub(super) fn assess(
     base: &FinancialValuationV1,
     request: &RiskRequestV1,
     physical: quantbt_domain::ids::AccountId,
-    policy: &RiskOkxAccountPolicyV1,
+    method: &RiskMethodV1,
     completed: u16,
     working_quota: Option<(BalanceKeyV1, i64)>,
 ) -> FinancialResult<Option<AccountRiskBranches>> {
+    let policy = method
+        .okx_account_policy()
+        .expect("qualified OKX account method");
     let frame = &request.frame;
     let Some(grid) = policy
         .grids
@@ -195,6 +198,7 @@ pub(super) fn assess(
         None
     };
     let mut potential = BTreeMap::new();
+    let mut frozen = BTreeMap::new();
     if let Some(((account, currency), count)) = working_quota
         && account == physical
     {
@@ -211,21 +215,67 @@ pub(super) fn assess(
                 let count = potential.entry(amount.currency).or_insert(0_i64);
                 *count = add(*count, amount.count)?;
             }
+            if method.uses_okx_derivative_mr8() {
+                if let FinancialOperationKindV1::SpotFill {
+                    account: owner,
+                    base,
+                    quote,
+                    base_count,
+                    price,
+                } = operation.kind
+                {
+                    let (spent, _) =
+                        account.spot_fill_resources(owner, base, quote, base_count, price)?;
+                    let count = frozen.entry(spent.currency).or_insert(0_i64);
+                    *count = add(*count, spent.count)?;
+                }
+                if operation.kind.position_fill().is_some()
+                    || matches!(operation.kind, FinancialOperationKindV1::SpotFill { .. })
+                {
+                    for fee in operation.fees.iter().filter(|fee| fee.count > 0) {
+                        let count = frozen.entry(fee.currency).or_insert(0_i64);
+                        *count = add(*count, fee.count)?;
+                    }
+                }
+            }
         }
     }
     for (i, currency) in account.plan.currencies.iter().enumerate() {
         let currency_id = quantbt_domain::ids::CurrencyId(i as u16);
-        let actual = base
+        let asset = base
             .exposures
             .iter()
-            .find(|asset| asset.currency == currency_id)
-            .map_or(0., |asset| asset.principal + asset.interest);
+            .find(|asset| asset.account == physical && asset.currency == currency_id);
+        let actual = asset.map_or(0., |asset| asset.principal + asset.interest);
         let units = decimal_float(
             currency
                 .quantum
                 .amount(potential.get(&currency_id).copied().unwrap_or(0))?,
         )?;
-        let liability = finite(actual + units)?;
+        let derivative_deficit = if method.uses_okx_derivative_mr8() {
+            let mut equity =
+                asset.map_or(0., |asset| asset.available + asset.reserved - asset.payable);
+            for position in base
+                .positions
+                .iter()
+                .filter(|p| p.key.0 == physical && p.settlement == currency_id)
+            {
+                let Some(value) = position.economic_value_native else {
+                    return Ok(None);
+                };
+                equity = finite(equity + value)?;
+            }
+            let outflow = decimal_float(
+                currency
+                    .quantum
+                    .amount(frozen.get(&currency_id).copied().unwrap_or(0))?,
+            )?;
+            // Existing order quota already covers the spot-only deficit.
+            finite(outflow - equity - units)?.max(0.)
+        } else {
+            0.
+        };
+        let liability = finite(actual + units + derivative_deficit)?;
         if liability == 0. {
             continue;
         }
@@ -244,7 +294,10 @@ pub(super) fn assess(
         else {
             return Ok(None);
         };
-        result.borrow_potential = finite(result.borrow_potential + units * index)?;
+        result.borrow_potential =
+            finite(result.borrow_potential + (units + derivative_deficit) * index)?;
+        result.derivative_borrow_deficit =
+            finite(result.derivative_borrow_deficit + derivative_deficit * index)?;
         result.borrow_initial =
             finite(result.borrow_initial + liability * terms.initial_rate * index)?;
         result.borrow_maintenance =
@@ -252,6 +305,7 @@ pub(super) fn assess(
     }
     if let Some(spot) = &mut with_spot {
         spot.borrow_potential = result.borrow_potential;
+        spot.derivative_borrow_deficit = result.derivative_borrow_deficit;
         spot.borrow_initial = result.borrow_initial;
         spot.borrow_maintenance = result.borrow_maintenance;
     }

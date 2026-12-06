@@ -81,12 +81,14 @@ pub(crate) fn lower_request(
                     CarryActionV1::BorrowTerms { terms, .. } => {
                         !loan_authority || (terms.law.order_quota().is_some() && !okx_account)
                     }
+                    CarryActionV1::OkxForcedRepayV1 { .. } => !okx_account,
                     CarryActionV1::Borrow { .. }
                     | CarryActionV1::Repay { .. }
                     | CarryActionV1::Accrue { .. } => !loan_authority,
                     CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_)) => {
                         !binance_account && !okx_options
                     }
+                    CarryActionV1::Order(OrderActionV1::OkxLiquidationCheckV1(_)) => !okx_options,
                     _ => true,
                 })
         {

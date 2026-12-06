@@ -84830,3 +84830,41 @@ Hosted CI và release chưa chạy trên SHA này.
 Hai lần cleanup thu hồi 132.505.600 byte, kiểm lại hash của
 95 file bằng chứng. BAR1M tiếp tục opt-in. Phạm vi debt còn mở
 và điều kiện đóng theo owner nằm trong guide HP11. [Phạm vi còn mở](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp11--giới-hạn-profile-và-điều-kiện-mở-rộng)
+
+### HP12 · MR8, forced repayment và các bước venue
+
+**Goal.** Thực hiện năm cổng HP12 đã giao. Baseline `339436c`,
+runtime `6b0a253`, handoff Q121 `95d4679`, RI `3000958` và
+OMA `26aaa56`. Q121 sở hữu postings và cash, OMA sở hữu venue
+profile, lifecycle và options, RI đọc các posting theo schema audit.
+Giữ BAR1M opt-in. [Guide HP12 và các exit](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp12--mr8-forced-repayment-và-các-bước-venue)
+
+**Budget.** Một worker thực thi test/build, 580 giây native build,
+300 giây mỗi lượt test, tăng tối đa 3 GiB, giữ 5 GiB và 100.000
+inode. Lane `.maturin/next-07/hp12` lưu source digest, artifacts,
+data public, JUnit, failure và cleanup. [Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+**Giao điểm và thứ tự.** Giữ ledger Q121 là nguồn cash, phí,
+position và debt duy nhất. Dùng profile, stress và quote authority
+OMA để duyệt bước. Cổng RI đọc chứng cứ qua audit canonical. Chạy
+source, wheel, sdist-rebuilt và hồi quy cùng native của phần chịu
+ảnh hưởng. Ghim runtime trước CI hoặc release.
+
+**Kết quả source.** 68/68 ca trên ELF ứng viên. MR8 tính phí
+dự kiến 2 trước fill và giữ đúng deficit 2 khi sổ đã ghi tăng
+chi phí và realized loss. FRP trả lãi rồi principal, qua restore
+và dừng ở quota 100. Đối chứng ELF trước đã bán một lot collateral
+đứng sau khoản vay. Ứng viên từ chối trước conversion. DDH1/DDH2
+và basis đạt ca theo stress, quote, phí và restore. Basis rollback
+cả hai chân khi chân hai thiếu sức mua. ELF trước mở DDH2 khi
+chỉ có định nghĩa option trong unit. Ứng viên yêu cầu vị thế option
+đang mở. [MR8/FRP](../tests/risk_q12107/test_okx_derivative_mr8.py) ·
+[OKX phases](../tests/risk_q12107/test_okx_liquidation_phases.py)
+
+Binance post-IOC phân bổ 2 lots vào quỹ rồi phân bổ 4 lots qua
+hai đối tác ADL, giữ 1 lot chưa xử lý. 12 ca kiểm lô, giá phá sản,
+vị thế và cash native. IV BTC-USD đối chiếu bản chụp công khai
+2026-12-06 07:38:27.162 UTC. MAE 0,205 điểm IV cho 95 strike
+ngoại mẫu và 2,957 điểm IV cho 111 điểm thuộc các kỳ hạn giữ
+ngoài fit. Có 23 điểm ngoài coverage của phép nội suy theo kỳ hạn.
+[Binance](../tests/risk_q12107/test_binance_closeout.py) · [IV](../src/quantbt/options/venue_iv.py)

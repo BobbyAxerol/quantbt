@@ -160,7 +160,7 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
             "okx_derivatives_declared_stress_v1",
             false,
         )),
-        Some(RiskMethodV1::OkxAccount(p)) => Some((
+        Some(RiskMethodV1::OkxAccount(p) | RiskMethodV1::OkxAccountDerivativeMr8(p)) => Some((
             &p.source_sha256,
             &p.policy_sha256,
             "okx_account_stress_timeline_v1",
@@ -178,6 +178,15 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
             if expanded {
                 d.set_item("grid_as_of_ns", report.grid_as_of)?;
                 components.set_item("MR8_potential_usd", report.borrow_potential)?;
+                if u.method
+                    .as_ref()
+                    .is_some_and(RiskMethodV1::uses_okx_derivative_mr8)
+                {
+                    components.set_item(
+                        "MR8_derivative_deficit_usd",
+                        report.derivative_borrow_deficit,
+                    )?;
+                }
                 components.set_item("MR8_IM_usd", report.borrow_initial)?;
                 components.set_item("MR8_MM_usd", report.borrow_maintenance)?;
             }

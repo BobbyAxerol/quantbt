@@ -12,6 +12,7 @@ KIND = "order_maintenance_ioc_v1"
 CAPABILITY = KIND
 VENUE_LIQUIDATION_SEQUENCE_CAPABILITY = "order_venue_liquidation_quote_sequence_v1"
 VENUE_LIQUIDATION_CANCEL_CAPABILITY = "order_venue_liquidation_cancel_working_v1"
+OKX_LIQUIDATION_PHASE_CAPABILITY = "order_okx_liquidation_phase_v1"
 LATENCY_CAPABILITY = "order_maintenance_latency_v1"
 BAR1M_REPEATED_CAPABILITY = "bar1m_repeated_maintenance_v1"
 BAR1M_DELAYED_CAPABILITY = "bar1m_delayed_maintenance_v1"
@@ -172,6 +173,9 @@ def required_capabilities(request):
     from .liquidity_execution import MODELED_BAR_PATH_MAINTENANCE_FIDELITIES, ModeledBarPathCrossMarketProfileV1
 
     carry = request.carry_bundle
+    has_okx_phases = type(carry) is CarryBundle and any(
+        getattr(row, "kind", None) == OKX_LIQUIDATION_PHASE_CAPABILITY for row in carry.events)
+    okx_caps = (OKX_LIQUIDATION_PHASE_CAPABILITY,) if has_okx_phases else ()
     events = (tuple(row for row in carry.events if getattr(row, "kind", None) in (KIND, BAR1M_DETECTION_KIND))
               if type(carry) is CarryBundle and type(carry.events) is tuple else ())
     orders = request.order_bundle
@@ -182,7 +186,7 @@ def required_capabilities(request):
     if not events and not has_hedge:
         if responses:
             raise ValueError("maintenance business response requires a declared maintenance IOC mandate")
-        return ()
+        return okx_caps
     bar_profile = getattr(getattr(orders, "liquidity_bundle", None), "profile", None)
     active_bar = getattr(bar_profile, "fidelity", None) in MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
     if active_bar:
@@ -324,4 +328,4 @@ def required_capabilities(request):
     sequence_caps = (VENUE_LIQUIDATION_SEQUENCE_CAPABILITY,) if owned_quotes else ()
     if binance_cancel:
         sequence_caps += (VENUE_LIQUIDATION_CANCEL_CAPABILITY,)
-    return (CAPABILITY, *settlement_caps, *sequence_caps)
+    return (CAPABILITY, *settlement_caps, *sequence_caps, *okx_caps)

@@ -139,6 +139,41 @@ pub struct OrderMaintenanceCheckV1 {
     pub limit_ticks: i64,
 }
 
+/// Declared OKX portfolio liquidation phases in policy order.
+#[derive(
+    Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, serde::Serialize, serde::Deserialize,
+)]
+pub enum OkxLiquidationPhaseV1 {
+    Ddh1,
+    Ddh2,
+    Basis,
+}
+
+impl OkxLiquidationPhaseV1 {
+    pub fn stress_index(self) -> usize {
+        match self {
+            Self::Ddh1 => 6,  // MR9
+            Self::Ddh2 => 0,  // MR1
+            Self::Basis => 3, // MR4
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct OkxLiquidationLegV1 {
+    pub authority: OrderMaintenanceCheckV1,
+    pub quote_event_id: u64,
+    /// Source-declared future expiry for a basis leg. DDH may use a perpetual.
+    pub expiry_at: i64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct OkxLiquidationMandateV1 {
+    pub phase: OkxLiquidationPhaseV1,
+    pub unit_id: u64,
+    pub legs: Vec<OkxLiquidationLegV1>,
+}
+
 pub const HEDGE_ORDER_SIDES_SETUP_EVENT_ID: u64 = (1 << 56) + (5 << 48);
 pub const HEDGE_ORDER_SIDES_SETUP_END: u64 = HEDGE_ORDER_SIDES_SETUP_EVENT_ID + 64;
 
@@ -388,6 +423,11 @@ pub enum OrderActionV1 {
     },
     /// Exchange effective cancellation following a native breach decision.
     VenueMaintenanceCancelWorking {
+        source_event: u64,
+    },
+    /// Authored, quote-bound decision and its generated exchange visit.
+    OkxLiquidationCheckV1(OkxLiquidationMandateV1),
+    OkxLiquidationExecutionV1 {
         source_event: u64,
     },
 }
@@ -644,6 +684,7 @@ impl OrderActionV1 {
             }
             Self::CloseAllWake { .. }
             | Self::MaintenanceCheck(_)
+            | Self::OkxLiquidationCheckV1(_)
             | Self::MaintenanceCheckBySide { .. }
             | Self::ModeledBarMaintenanceDetectionV1 { .. } => (Actor::Native, Phase::Decision),
             Self::AlgorithmWake { locus, .. } | Self::PackageWake { locus, .. } => (
@@ -692,7 +733,8 @@ impl OrderActionV1 {
             | Self::ObservedReport { .. }
             | Self::ObservedCorrectionGroup(_)
             | Self::ObservedCorrectionBatch(_)
-            | Self::BusinessResponse { .. } => (Actor::Exchange, Phase::Execution),
+            | Self::BusinessResponse { .. }
+            | Self::OkxLiquidationExecutionV1 { .. } => (Actor::Exchange, Phase::Execution),
             Self::Expire { .. } => (Actor::Exchange, Phase::ExpiryBoundary),
         }
     }

@@ -191,6 +191,12 @@ pub enum CarryActionV1 {
         requested_lots: i64,
         reference: ExactDecimalV1,
     },
+    OkxForcedRepayV1 {
+        account: AccountId,
+        collateral: Option<ResourceAmountV1>,
+        bridge: ResourceAmountV1,
+        debt: ResourceAmountV1,
+    },
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

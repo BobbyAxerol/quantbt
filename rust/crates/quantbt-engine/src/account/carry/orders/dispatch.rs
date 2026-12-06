@@ -116,6 +116,10 @@ impl CarrySessionV1 {
             OrderActionV1::ConfigureRiskObservationsV2(opening) => {
                 self.configure_order_risk_observations_v2(opening, event.available_at)?;
             }
+            OrderActionV1::OkxLiquidationCheckV1(_) => self.schedule_okx_liquidation(event)?,
+            OrderActionV1::OkxLiquidationExecutionV1 { source_event } => {
+                self.execute_okx_liquidation(event, *source_event)?
+            }
             OrderActionV1::MaintenanceCheck(authority) => {
                 self.check_maintenance_ioc(event, authority)?;
             }

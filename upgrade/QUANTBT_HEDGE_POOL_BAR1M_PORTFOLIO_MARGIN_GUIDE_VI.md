@@ -216,3 +216,52 @@ risk envelope và ledger. Giữ profile mô phỏng chủ động opt-in.
   Trace paper/live tiếp tục theo đúng profile được công bố.
 
 [OKX portfolio margin](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Binance liquidation](https://www.binance.com/en-IN/support/faq/detail/d0c3558829fa41eabeeaf3c32dbe1dad).
+
+### HP12 · MR8, forced repayment và các bước venue
+
+Goal hoàn thiện mô phỏng nghiệp vụ còn mở trên HP11 `339436c`.
+OLHC, OHLC và BAR1M giữ lựa chọn đã công bố. Chỉ nhận giá, quote
+và dữ liệu viện dẫn đủ điều kiện tại cutoff.
+
+| Cổng · owner | Exit |
+| --- | --- |
+| HP12a · Q121/OMA | Native tính MR8 từ equity settlement, cash đã ghi, giá trị vị thế và phí dự kiến của lệnh phái sinh còn chờ. Không thu phí hay cộng principal khi chỉ đánh giá. Kiểm completed mask, cash và phiếu phí thực, giữ profile cũ và checkpoint. |
+| HP12b · Q121/OMA | Forced repayment có hạn mức miễn lãi, đồng settlement, lượng bán và lượng nhận đã khai báo. Native ghi conversion và trả interest/principal cùng packet. Kiểm dưới ngưỡng, đủ/thiếu sức mua, partial và restore. |
+| HP12c · OMA/Q121 | Gắn DDH1, DDH2, basis vào thứ tự OKX, đối chiếu thành phần stress và quyền dùng quote. Chỉ báo execution khi owner đã ghi fill. |
+| HP12d · OMA/Q121 | Tính insurance fund trước ADL, dùng settlement, giá phá sản, sức chịu lỗ và đối tác đủ điều kiện tại cutoff. Kiểm số lot, nguồn, phí và readback scope. |
+| HP12e · OMA | So markVol public của OKX ở strike giữ ngoài fit, cùng family, tenor và cutoff. Lưu source digest, sai số và coverage. |
+
+Giữ scope tự động của venue theo dữ liệu được công khai. Sổ
+debt ghi từng đường chưa chạy, ảnh hưởng, owner, phép thử và
+đầu vào cần có. [OKX MR8 và liquidation](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [OKX liability và forced repayment](https://www.okx.com/en-us/help/borrowing-and-repaying-in-multi-currency-and-portfolio-margin-account-modes) · [Binance liquidation](https://www.binance.com/en-IN/support/faq/detail/d0c3558829fa41eabeeaf3c32dbe1dad) · [Binance ADL](https://www.binance.com/en/support/faq/detail/360033525471) · [OKX option-summary](https://www.okx.com/docs-v5/en/#rest-api-market-data-get-option-market-data).
+
+#### HP12 · Giới hạn profile và đầu vào tiếp theo
+
+- **Q121/OMA · MR8.** Candidate risk tính phí và equity theo
+  settlement trên từng mask. Mark và phí dự kiến chỉ thay đổi
+  margin. Fill dùng cash và reserve native. Tự cấp khoản vay
+  mới khi phí hoặc PnL đã đến hạn vượt cash cần authority
+  về hạn mức đúng tài khoản, các quy tắc miễn lãi và oracle
+  posting cho từng loại debit.
+- **Q121/OMA · Forced repayment.** Native dùng phần debt
+  đã ghi trên mức miễn lãi trong terms. Một hoặc hai chân
+  conversion dùng số lượng được cấp tại cutoff và chỉ lấy
+  phần collateral thanh khoản có equity riêng. Mở rộng
+  sang UPL chưa kết chuyển và tự chọn collateral cần quyền
+  conversion, độ sâu, bảng quota và thứ tự tài khoản có nguồn.
+- **OMA/Q121 · Các bước OKX.** Mandate cấp quote, size và
+  expiry đã quan sát. DDH1/2 được kiểm theo MR9/MR1. Basis
+  dùng hai FOK reduce-only cùng transaction, tính lại margin
+  trên các completion đang có. Việc venue tự chọn instrument,
+  khối lượng và lịch tái cân bằng cần trace phù hợp.
+- **Q121/OMA · Binance.** Scope là one-way từ trạng thái
+  sau IOC, fund có named settlement và ADL có đối tác được
+  cấp. Pair facts dùng đúng bankruptcy price và audit native.
+  Tự tiếp quản trong session, cạn fund qua nhiều mandate,
+  queue toàn sàn và Delta Neutral cần input venue có thẩm quyền.
+- **OMA · IV.** Đối chiếu strike và kỳ hạn với markVol công
+  khai cùng generation. Sai số theo tenor cần tiếp tục định
+  lượng qua nhiều snapshot. Parity surface nội bộ cần bộ
+  quan sát có thẩm quyền ở đúng cutoff.
+
+[OKX Portfolio Margin](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Binance Insurance Fund](https://www.binance.com/en/support/faq/detail/360033525371) · [OKX option-summary](https://www.okx.com/docs-v5/en/#rest-api-public-data-get-option-market-data).

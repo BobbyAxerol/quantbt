@@ -247,7 +247,12 @@ impl CarrySessionV1 {
                 state.liquidity_arrived_at.insert(id, event.available_at);
             }
         }
-        if next.lifecycle.lifecycle().is_working() {
+        if next.lifecycle.lifecycle().is_working()
+            && !matches!(
+                &event.action,
+                CarryActionV1::Order(OrderActionV1::OkxLiquidationExecutionV1 { .. })
+            )
+        {
             let mut actions = Vec::new();
             let bound_quote = self.maintenance_quote(event, command.command_id);
             if !modeled_path

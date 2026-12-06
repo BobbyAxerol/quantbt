@@ -20,6 +20,8 @@ pub enum RiskMethodV1 {
     BinanceAccount(std::sync::Arc<RiskBinanceAccountPolicyV1>),
     OkxOptions(std::sync::Arc<RiskOkxOptionsPolicyV1>),
     OkxAccount(std::sync::Arc<RiskOkxAccountPolicyV1>),
+    /// Appended so existing account checkpoints keep their variant identity.
+    OkxAccountDerivativeMr8(std::sync::Arc<RiskOkxAccountPolicyV1>),
 }
 
 impl RiskMethodV1 {
@@ -47,11 +49,22 @@ impl RiskMethodV1 {
     }
 
     pub const fn is_okx_options(&self) -> bool {
-        matches!(self, Self::OkxOptions(_) | Self::OkxAccount(_))
+        matches!(self, Self::OkxOptions(_)) || self.is_okx_account()
     }
 
     pub const fn is_okx_account(&self) -> bool {
-        matches!(self, Self::OkxAccount(_))
+        matches!(self, Self::OkxAccount(_) | Self::OkxAccountDerivativeMr8(_))
+    }
+
+    pub fn okx_account_policy(&self) -> Option<&RiskOkxAccountPolicyV1> {
+        match self {
+            Self::OkxAccount(policy) | Self::OkxAccountDerivativeMr8(policy) => Some(policy),
+            _ => None,
+        }
+    }
+
+    pub const fn uses_okx_derivative_mr8(&self) -> bool {
+        matches!(self, Self::OkxAccountDerivativeMr8(_))
     }
 
     pub const fn is_venue_admission(&self) -> bool {
@@ -229,6 +242,7 @@ pub struct RiskOkxOptionsAssessmentV1 {
     pub initial_margin: f64,
     pub maintenance_margin: f64,
     pub borrow_potential: f64,
+    pub derivative_borrow_deficit: f64,
     pub borrow_initial: f64,
     pub borrow_maintenance: f64,
     pub grid_as_of: i64,

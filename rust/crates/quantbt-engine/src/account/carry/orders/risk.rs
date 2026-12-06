@@ -527,6 +527,8 @@ mod live_v2;
 mod maintenance;
 mod maintenance_ingress;
 mod observations;
+mod okx_liquidation;
+mod okx_liquidation_ingress;
 mod pending;
 mod policy;
 mod pool_admission;

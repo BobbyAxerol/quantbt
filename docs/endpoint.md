@@ -2861,6 +2861,34 @@ evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLI
 
 [HP11 acceptance and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp11--pending-risk-coin-m-resting-orders-và-dữ-liệu-venue).
 
+#### Qualified borrowing and venue closeout
+
+- `OkxAccountRiskProfileV1(derivative_mr8=True)` includes native
+  settlement equity, marked derivative positions and estimated fees
+  of uncompleted orders in the MR8 envelope. It exposes
+  `MR8_derivative_deficit_usd`. Liquid cash and reserve checks
+  continue using the native ledger at execution.
+- `quantbt.core.okx_carry.okx_forced_repayment` binds authorized
+  native conversion amounts and a loan clock. Above the declared
+  interest-free limit, native repayment pays interest before
+  principal. It commits the conversion and repayment together.
+- `bind_okx_liquidation_phases` accepts declared DDH1, DDH2 and
+  basis opportunities in venue stage order. DDH requires the
+  corresponding risk component to dominate. DDH2 also needs an open
+  option in the selected risk unit. Basis requires
+  both expiry legs to qualify and complete in the same native
+  transaction.
+- `quantbt.core.binance_closeout.allocate_binance_post_ioc` uses
+  named fund capacity before ADL. `bind_binance_closeout_receipts`
+  joins the plan to independently supplied paired facts for
+  canonical native replay. The caller supplies bankruptcy price,
+  fund budget and the qualified counterparty snapshot.
+- `quantbt.options.venue_iv` compares an existing calibration with
+  disjoint, same-generation public OKX marks within the fitted
+  coverage. The receipt carries per-node residuals and input hashes.
+
+[HP12 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp12--mr8-forced-repayment-và-các-bước-venue).
+
 ## Multi-Symbol Portfolio
 
 Use this for a position matrix across many symbols.

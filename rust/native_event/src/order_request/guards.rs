@@ -21,6 +21,7 @@ fn external_order_source(action: &CarryActionV1) -> bool {
                 | OrderActionV1::BarControllerOpen(_)
                 | OrderActionV1::BarControllerRange(_)
                 | OrderActionV1::MaintenanceCheck(_)
+                | OrderActionV1::OkxLiquidationCheckV1(_)
                 | OrderActionV1::MaintenanceCheckBySide { .. }
                 | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. }
                 | OrderActionV1::ConfigureHedgeOrderSidesV1(_)

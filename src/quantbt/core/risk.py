@@ -240,6 +240,7 @@ class OkxAccountRiskProfileV1(RiskProfile):
     grids: tuple[OkxStressFrameV1, ...]
     spot_offsets: tuple[OkxSpotOffsetV1, ...] = ()
     loans: tuple[OkxLoanScheduleV1, ...] = ()
+    derivative_mr8: bool = False
     method: str = field(default="okx_account_margin", init=False)
 
 
@@ -338,6 +339,7 @@ OKX_OPTIONS_MARGIN_CAPABILITY = "financial_okx_options_margin_v1"
 OKX_ACCOUNT_MARGIN_CAPABILITY = "financial_okx_account_margin_v1"
 OKX_PENDING_SPOT_CAPABILITY = "financial_okx_pending_spot_offset_v1"
 OKX_POTENTIAL_BORROW_CAPABILITY = "financial_okx_potential_borrow_v1"
+OKX_DERIVATIVE_MR8_CAPABILITY = "financial_okx_derivative_mr8_v1"
 
 
 def uses_okx_options_margin(request):
@@ -362,6 +364,7 @@ def required_okx_options_capabilities(financial):
     from ..contracts._shared import require_digest
     from .carry import order_quota_capabilities
     from .financial_audit import FinancialAuditedReplayRequestV2
+    from .okx_carry import OKX_FORCED_REPAY_CAPABILITY
     from .order_risk_observations import OrderRiskObservationPlanV2
 
     orders = financial.order_bundle
@@ -373,9 +376,11 @@ def required_okx_options_capabilities(financial):
     report = uses_okx_options_margin(terminal) or dynamic_report
     if not live and not report:
         return ()
-    actions = ("mark", "fx", "order_maintenance_ioc_v1")
+    from .order_maintenance import OKX_LIQUIDATION_PHASE_CAPABILITY
+
+    actions = ("mark", "fx", "order_maintenance_ioc_v1", OKX_LIQUIDATION_PHASE_CAPABILITY)
     if dynamic:
-        actions += ("borrow_terms", "borrow", "repay", "accrue")
+        actions += ("borrow_terms", "borrow", "repay", "accrue", "okx_forced_repay_v1")
     carry = () if financial.carry_bundle is None else financial.carry_bundle.events
     if (not live or not report or type(financial) is not FinancialAuditedReplayRequestV2
             or financial.admission != "model_proposal" or len(financial.accounts) != 1
@@ -409,7 +414,17 @@ def required_okx_options_capabilities(financial):
     capability = OKX_ACCOUNT_MARGIN_CAPABILITY if dynamic else OKX_OPTIONS_MARGIN_CAPABILITY
     spot_caps = (OKX_PENDING_SPOT_CAPABILITY,) if dynamic and profile.spot_offsets else ()
     loan_caps = (OKX_POTENTIAL_BORROW_CAPABILITY,) if dynamic and order_quota_capabilities(financial.carry_bundle) else ()
-    return (capability, "financial_stream_committed_risk_report_v1", *spot_caps, *loan_caps)
+    derivative_caps = ()
+    if dynamic:
+        if type(profile.derivative_mr8) is not bool:
+            raise TypeError("OKX derivative MR8 requires an explicit boolean")
+        if profile.derivative_mr8:
+            derivative_caps = (OKX_DERIVATIVE_MR8_CAPABILITY,)
+        if any(row.kind == "okx_forced_repay_v1" for row in carry):
+            if not profile.derivative_mr8:
+                raise ValueError("OKX forced repayment requires derivative MR8 authority")
+            derivative_caps += (OKX_FORCED_REPAY_CAPABILITY,)
+    return (capability, "financial_stream_committed_risk_report_v1", *spot_caps, *loan_caps, *derivative_caps)
 
 
 def uses_binance_account_margin(request):

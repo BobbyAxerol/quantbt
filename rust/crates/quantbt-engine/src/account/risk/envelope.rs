@@ -107,8 +107,12 @@ pub(super) fn validate_credit(
             (terms.law.order_quota().is_some()
                 && request.profiles.iter().any(|profile| {
                     profile.account == *physical
-                        && matches!(&profile.method, RiskMethodV1::OkxAccount(policy)
-                        if policy.loans.iter().any(|loan| loan.currency == amount.currency))
+                        && profile.method.okx_account_policy().is_some_and(|policy| {
+                            policy
+                                .loans
+                                .iter()
+                                .any(|loan| loan.currency == amount.currency)
+                        })
                 }))
             .then_some(terms)
         })

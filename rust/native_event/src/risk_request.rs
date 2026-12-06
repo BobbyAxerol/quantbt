@@ -230,7 +230,13 @@ fn profile(v: &Bound<'_, PyAny>, template: &FinancialValuationFrameV1) -> PyResu
             &v.getattr("venue_policy")?,
         )?)),
         "okx_account_margin" => {
-            RiskMethodV1::OkxAccount(std::sync::Arc::new(okx_account(v, template)?))
+            let policy = std::sync::Arc::new(okx_account(v, template)?);
+            let derivative_mr8 = v.getattr("derivative_mr8")?.extract()?;
+            if derivative_mr8 {
+                RiskMethodV1::OkxAccountDerivativeMr8(policy)
+            } else {
+                RiskMethodV1::OkxAccount(policy)
+            }
         }
         "okx_options_margin" => {
             RiskMethodV1::OkxOptions(std::sync::Arc::new(okx_options(v, template)?))

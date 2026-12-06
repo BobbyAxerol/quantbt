@@ -14,12 +14,17 @@ impl CarrySessionV1 {
     }
 
     pub(super) fn uses_okx_order_quota(&self, key: BalanceKeyV1) -> bool {
-        self.order_execution.as_ref().and_then(|orders| orders.risk.as_deref())
-            .is_some_and(|risk| risk.profiles.iter().any(|profile| {
-                profile.account == key.0
-                    && matches!(&profile.method, crate::account::risk::RiskMethodV1::OkxAccount(policy)
-                        if policy.loans.iter().any(|loan| loan.currency == key.1))
-            }))
+        self.order_execution
+            .as_ref()
+            .and_then(|orders| orders.risk.as_deref())
+            .is_some_and(|risk| {
+                risk.profiles.iter().any(|profile| {
+                    profile.account == key.0
+                        && profile.method.okx_account_policy().is_some_and(|policy| {
+                            policy.loans.iter().any(|loan| loan.currency == key.1)
+                        })
+                })
+            })
     }
 
     pub(in crate::account::carry) fn guard_order_quota_activation(
@@ -66,13 +71,21 @@ impl CarrySessionV1 {
 
     pub(super) fn guard_order_quota_action(&self, action: &OrderActionV1) -> FinancialResult<()> {
         let qualified_setup = match action {
-            OrderActionV1::Configure { risk: Some(risk), .. } => self.state.borrow.iter()
+            OrderActionV1::Configure {
+                risk: Some(risk), ..
+            } => self
+                .state
+                .borrow
+                .iter()
                 .filter(|(_, loan)| loan.terms.law.order_quota().is_some())
-                .all(|(key, _)| risk.profiles.iter().any(|profile| {
-                    profile.account == key.0
-                        && matches!(&profile.method, crate::account::risk::RiskMethodV1::OkxAccount(policy)
-                            if policy.loans.iter().any(|loan| loan.currency == key.1))
-                })),
+                .all(|(key, _)| {
+                    risk.profiles.iter().any(|profile| {
+                        profile.account == key.0
+                            && profile.method.okx_account_policy().is_some_and(|policy| {
+                                policy.loans.iter().any(|loan| loan.currency == key.1)
+                            })
+                    })
+                }),
             _ => false,
         };
         if self.order_quota_active()

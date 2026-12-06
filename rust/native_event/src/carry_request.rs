@@ -3,7 +3,10 @@ use crate::financial_request::{
     currency, exact, hedge_side, instrument, int_attr, integer, ints, physical, unsigned,
 };
 use pyo3::{exceptions::PyValueError, prelude::*};
-use quantbt_engine::account::{carry::*, native_currency::FinancialFeeV1};
+use quantbt_engine::account::{
+    carry::*,
+    native_currency::{FinancialFeeV1, ResourceAmountV1},
+};
 
 fn error(value: impl std::fmt::Display) -> PyErr {
     PyValueError::new_err(value.to_string())
@@ -112,6 +115,38 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
             interest_first: flag(*first)?,
             partial: flag(*partial)?,
         },
+        (
+            "okx_forced_repay_v1",
+            [
+                a,
+                debt,
+                output,
+                bridge,
+                bridge_count,
+                collateral,
+                collateral_count,
+            ],
+        ) => {
+            let collateral = match (*collateral, *collateral_count) {
+                (-1, 0) => None,
+                (asset, count) => Some(ResourceAmountV1 {
+                    currency: currency(asset)?,
+                    count,
+                }),
+            };
+            A::OkxForcedRepayV1 {
+                account: physical(*a)?,
+                collateral,
+                bridge: ResourceAmountV1 {
+                    currency: currency(*bridge)?,
+                    count: *bridge_count,
+                },
+                debt: ResourceAmountV1 {
+                    currency: currency(*debt)?,
+                    count: *output,
+                },
+            }
+        }
         ("recall", [a, c]) => A::Recall {
             account: physical(*a)?,
             currency: currency(*c)?,
@@ -252,6 +287,53 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                     account: physical(*a)?,
                     symbol: u32::try_from(*symbol).map_err(error)?,
                     position_sides,
+                },
+            ))
+        }
+        ("order_okx_liquidation_phase_v1", [phase, unit, account, legs @ ..]) => {
+            use quantbt_engine::orders::execution_v1::{
+                OkxLiquidationLegV1, OkxLiquidationMandateV1, OkxLiquidationPhaseV1, OrderActionV1,
+                OrderMaintenanceCheckV1,
+            };
+            let (phase, length) = match phase {
+                1 => (OkxLiquidationPhaseV1::Ddh1, 8),
+                2 => (OkxLiquidationPhaseV1::Ddh2, 8),
+                3 => (OkxLiquidationPhaseV1::Basis, 16),
+                _ => return Err(error("unsupported OKX liquidation phase")),
+            };
+            if legs.len() != length {
+                return Err(error(
+                    "OKX liquidation requires one DDH leg or two basis legs",
+                ));
+            }
+            let account = physical(*account)?;
+            let legs = legs
+                .chunks_exact(8)
+                .map(|values| {
+                    let [symbol, order, task, command, lots, limit, quote, expiry_at] = values
+                    else {
+                        unreachable!("recognized exact leg length")
+                    };
+                    Ok(OkxLiquidationLegV1 {
+                        authority: OrderMaintenanceCheckV1 {
+                            account,
+                            symbol: u32::try_from(*symbol).map_err(error)?,
+                            order_id: unsigned(*order)?,
+                            task_id: unsigned(*task)?,
+                            command_id: unsigned(*command)?,
+                            maximum_lots: *lots,
+                            limit_ticks: *limit,
+                        },
+                        quote_event_id: unsigned(*quote)?,
+                        expiry_at: *expiry_at,
+                    })
+                })
+                .collect::<PyResult<_>>()?;
+            A::Order(OrderActionV1::OkxLiquidationCheckV1(
+                OkxLiquidationMandateV1 {
+                    phase,
+                    unit_id: unsigned(*unit)?,
+                    legs,
                 },
             ))
         }

@@ -17,6 +17,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
     request: &FinancialReplayRequestV1,
     bundle: &CarryBundleV1,
 ) -> FinancialResult<()> {
+    super::okx_liquidation_ingress::validate_okx_liquidation_ingress(request, bundle)?;
     let mut checks = BTreeMap::new();
     for event in &bundle.events {
         if let CarryActionV1::Order(action) = &event.action

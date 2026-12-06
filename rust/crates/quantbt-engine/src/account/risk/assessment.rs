@@ -245,13 +245,13 @@ fn snapshot_from_valuation(
             .transpose()?
             .flatten();
         let (okx_options, okx_spot_alternative) = match usable.map(|p| &p.method) {
-            Some(RiskMethodV1::OkxAccount(policy)) => {
+            Some(method) if method.is_okx_account() => {
                 let report = super::okx_account::assess(
                     account,
                     &base,
                     request,
                     physical,
-                    policy,
+                    method,
                     completed,
                     working_quota,
                 )?;
