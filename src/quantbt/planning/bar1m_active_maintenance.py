@@ -252,10 +252,8 @@ def bind_active_maintenance(component, inputs):
     if setups:
         scope, = setups
         sides = dict(zip(scope.payload[2::2], scope.payload[3::2], strict=True))
-        _check(all(row.payload[2] in sides
-                   and (row.kind == BAR1M_DETECTION_KIND or sides[row.payload[2]] == row.payload[7])
-                   for row in checks)
-               and all(sides[detection.payload[2]] == arrival.payload[7]
+        _check(all(row.payload[2] in sides for row in checks)
+               and all(sides[detection.payload[2]] == sides[arrival.payload[2]] == arrival.payload[7]
                        for arrival in checks if arrival.event_id in delayed
                        for detection in (delayed[arrival.event_id],)),
                "BAR1M_HEDGE_SCOPE", "maintenance", "detection and IOC must target the same bound side")
