@@ -84733,3 +84733,30 @@ volatility cả premium quote/base, liên kết source clock và trường hợp
 grid tới hạn chưa nhận mark. Roster focal mới 40 ca đạt.
 [Tests COIN-M](../tests/risk_q12107/test_binance_account_margin.py) ·
 [Tests venue HP10](../tests/risk_q12107/test_venue_account_successor.py)
+
+**Biên nhận HP10 trên ứng viên local.** Runtime
+`fbed28f30c2d96d67c3422ae976485876d5c1edd`, tree
+`df3711785f300ede5a68bf32ff0cd8ef34433188`. 40 ca source
+trọng tâm và 718 ca mỗi wheel direct/sdist-rebuilt cùng native ELF
+`eb5d0c08d7a126e2bacafcd1b323e7b446d82cd92099462ff0344676220583fc`.
+Roster hiện hành bỏ một ca chỉ dành cho bản phát hành lịch sử.
+Hai core wheel trùng hash
+`14c99b94efd2200498497429eb731b95049e8d4583ec531ed61dc2a979c38778`.
+FOK installed đủ depth thì khớp, thiếu depth không ghi fill hay fee.
+ELF HP9 từ chối bốn capability mới trước tạo owner.
+
+**Trạng thái exit.** Source, cả hai bản cài, FOK, fallback cũ,
+Clippy, format và static gates đạt. Rust domain đạt 76 ca và
+`cargo check --tests` của engine đạt. Full engine unit execution
+còn mở vì hai lần biên dịch harness bị SIGKILL trên host. Giữ hai
+log lỗi, chạy full engine unit trên host đủ bộ nhớ hoặc CI được duyệt.
+Hosted CI và release chưa chạy.
+
+| Biên nhận local | SHA256 |
+| --- | --- |
+| `hp10/venue/qualification.json` | `0901f651b6561d397b3650779393d20451f3c4cf1e156f6fc015fdc8ba8dbd4d` |
+| `hp10/venue/cleanup.json` | `ad9efeb2e671713127323376ae16d6b183dc10f07c312fbd1556bf574e4f4238` |
+| `hp10/bar/cleanup.json` | `14a3b39dd6e7006d079404ccc193a24c055df1a4b5f1c2f72322106a27985a4a` |
+
+Hai lần cleanup thu hồi 132.194.304 byte cộng dồn, xác minh lại
+78 file bằng chứng. BAR1M vẫn opt-in. [Debt theo owner và điều kiện đóng](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--phạm-vi-mô-phỏng-và-nợ-theo-owner)
