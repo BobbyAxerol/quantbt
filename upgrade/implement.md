@@ -84868,3 +84868,29 @@ vị thế và cash native. IV BTC-USD đối chiếu bản chụp công khai
 ngoại mẫu và 2,957 điểm IV cho 111 điểm thuộc các kỳ hạn giữ
 ngoài fit. Có 23 điểm ngoài coverage của phép nội suy theo kỳ hạn.
 [Binance](../tests/risk_q12107/test_binance_closeout.py) · [IV](../src/quantbt/options/venue_iv.py)
+
+**HP12 · Nghiệm thu local.** Runtime
+`32722a0e0fa657a26c476a87084828c05d77ef5a`, tree
+`940b0fd462137cfb8e918c22e1713ffd714c15da`. Source đạt 68/68.
+Wheel trực tiếp và wheel dựng từ sdist cùng đạt 766/766
+với cùng ELF
+`64100929fb1ef940e6031bb09f09709b65b43a1dd5cc3b2a4b95dc5df166fdf1`.
+Một ca thuộc lane lịch sử được bỏ khỏi roster hiện hành.
+ELF HP11 chặn cả ba capability native HP12 trước khi tạo
+session. Clippy, format, static gates, engine `cargo check --tests`
+và 76 Rust domain tests đạt. Full engine unit execution
+vẫn mở. Hosted CI và release chưa chạy trên SHA HP12.
+
+| Biên nhận local | SHA256 |
+| --- | --- |
+| `hp12/venue/qualification.json` | `f0595e9185df0f3e7ce53b78a3fe4678b0b1771ee46157ca378a0ab16eb3e6a8` |
+| `hp12/venue/cleanup.json` | `673c5b926983ca48965a565cd6bbc844c888ef82ed85b58bf179377db7453900` |
+| `hp12/binance/cleanup.json` | `12d862f802c1d5161aa91ec48e361840e95db7d043fcdfb57bb2493d03e35074` |
+| `hp12/iv/held-out-receipt.json` | `1000d5552ba9c35132f42f6c10fa72919f1f753872f5ff7dc13f6da91dd0767f` |
+| `hp12/iv/cleanup.json` | `9c2309f002c42f842c2640b96042f33c3e70d40c0b62aaff524baf9f1b941213` |
+
+Cleanup thu hồi 132.763.648 byte. Lượt Binance riêng vượt
+dự toán 32 MiB thêm 768.567 byte khi giải nén hai ELF, trong
+ngân sách HP12 và giữ dự phòng đĩa. Biên nhận giữ log lần
+thất bại và các phép đối chứng cùng artifact đã dùng.
+BAR1M vẫn opt-in. [Điều kiện nghiệm thu mở rộng](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp12--giới-hạn-profile-và-đầu-vào-tiếp-theo)
