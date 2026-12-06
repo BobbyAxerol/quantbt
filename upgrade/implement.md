@@ -84995,3 +84995,49 @@ Một worker, mỗi build tối đa 580 giây, mỗi lượt test tối đa 300 
 Tăng tối đa 3 GiB, giữ 5 GiB và 100.000 inode. Cleanup phải giữ exact
 artifacts, log lỗi, checkpoint và digest evidence. Journal HP14 ghi debt
 theo từng claim, phạm vi ảnh hưởng, owner, đầu vào và phép thử để đóng.
+
+#### HP14 · Biên nhận nghiệm thu local
+
+**LOCAL PASS** cho GTC và depth trong profile `OkxAccountWorkingCreditProfileV1`.
+Runtime `a3852f43a12807678e68a84b125e76886d72ae3d`, tree
+`70e8decea4fe14f6a2b58a4b98c9ae887569b4a4` và native ELF
+`e7610d4eece66e4682355716e1f11ab27124aa6152106a3892f38cd605d162c2`.
+104 ca source, 802 ca trên wheel trực tiếp và 802 ca trên wheel từ sdist.
+Hai roster cài đặt trùng và bỏ qua một ca dành cho ELF lịch sử.
+Clippy workspace cho thư viện và binary, 76 ca Rust domain, format,
+docs và static gates đều đạt. Full Rust engine unit không chạy trong HP14.
+Lượt Clippy all-targets bị SIGKILL khi kiểm engine test target, log được giữ.
+
+- **Q121/OMA · GTC.** Dành 3 settlement counts, principal 0 khi
+  lệnh chờ. Hai fill qua cold restore giải ngân 9 rồi 12.
+  Cùng ví từ chối cả amend vượt hạn mức và lệnh thứ hai vượt
+  hạn mức. Cancel trả lại quyền dùng sức chứa cho lệnh sau.
+- **Q121/OMA · Depth.** Hai mức `96/91` giữ nguyên fill và phí,
+  vay 14 trong cùng packet, tiêu thụ 2 lot. FOK thiếu nguồn hoặc
+  thiếu lot giữ nguyên cash, principal, phí và depth. Ca GTC sau
+  cold restore dùng phí taker 2 rồi maker 1. Credit quá hạn tại print
+  không tạo thêm bút toán. Ordinary GTC qua quote rời giữ yêu cầu
+  role có thể xác định từ cùng lịch phí hoặc post-only.
+- **Q121 · Tương thích.** Cặp artifact HP13 đã chứng nhận tạo
+  checkpoint, HP14 đọc và tiếp tục IOC với settlement principal 9
+  và phí 2. ELF HP13 từ chối capability HP14 trước khi tạo owner.
+  Lượt đầu ghim nhầm core HP13 trung gian và bị chặn ở import.
+- **OMA · Venue.** Fixture Binance dùng hết coverage 14 rồi phân
+  bổ ADL 2 lot cho đối tác 23 trước 2 lot cho 22, với input đảo thứ tự.
+  Queue toàn sàn, quy tắc lựa chọn hedge nội bộ OKX và parity IV còn
+  mở theo [nguồn và điều kiện đóng](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--điều-kiện-đối-chiếu-venue).
+  Giá và summary IV công khai có 0/132 cặp đúng timestamp. Độ nhạy
+  causal đạt ngưỡng nghiên cứu 107/108, còn một BS delta ngoài ngưỡng.
+
+| Biên nhận local | SHA256 |
+| --- | --- |
+| `hp14/venue/qualification.json` | `7d10754b33df3ed63f7e1a45de3e9f180409a7aa890a4decf599d85d6f256bab` |
+| `hp14/venue/cleanup.json` | `bf93e9ed6017fe00958d45129dbc1df82ed134e77bcd18d4243e49bf39f0a5c1` |
+| `hp14/binance/authority-receipt.json` | `4398ab094336e3c395e7142af91a076e6d2fe3e2d598089e393c7f5cb4cc17f0` |
+| `hp14/iv/clock-audit.json` | `b99707ed75697679b3c6cc92447f065e2e05a34acbd1201f6acf5f9654f041d8` |
+| `hp14/iv/causal-sensitivity.json` | `2117a1202f67f59c9fd816fd8603171ab067a5ae58b8e7bb8921d9c55b7105a2` |
+| `hp14/iv/cleanup.json` | `a00fcc09a572c5dae17e2f63bb4cfd3c130ea3a904a592b763c429b5e38108fb` |
+
+Cleanup thu hồi 98.836.480 byte và 5.121 inode, kiểm lại hash
+79 file evidence và giữ artifact của các lượt thử. BAR1M giữ opt-in.
+Hosted CI và phát hành theo gate riêng.
