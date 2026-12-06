@@ -11,7 +11,7 @@ from quantbt.contracts.point_risk import PointRiskSourceBindingV1
 from quantbt.core.financial_hedge import BAR1M_POOL_MULTI_DELAY_CAPABILITY, hedge_order_sides
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_execution import FEEDBACK_POLICIES
-from quantbt.core.order_maintenance import BAR1M_MULTI_SETTLEMENT_CAPABILITY
+from quantbt.core.order_maintenance import BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY, BAR1M_MULTI_SETTLEMENT_CAPABILITY
 from quantbt.planning.bar1m import prepare_bar1m_close
 from tests.contracts.test_oma_minute_resolution import START, bundle, row
 
@@ -179,3 +179,86 @@ def test_late_second_settlement_fx_cannot_authorize_arrival():
     request, market = two_settlements(late=True)
     with pytest.raises(ValueError, match="BAR1M_RISK_CAUSAL_ORDER"):
         prepare_bar1m_close(request, market, feedback_policy=FEEDBACK_POLICIES[0])
+
+
+def two_settlements_two_latches(*, recovered=False, share_quote=False):
+    request, market = two_settlements()
+    if recovered:
+        data = request.financial
+        primary, *rest = data.opening_balances
+        primary = (*primary[:2], (220, *primary[2][1:]))
+        request = replace(request, financial=replace(data, opening_balances=(primary, *rest)))
+    active = market.active_maintenance
+    detection, arrival = active.checks
+    quoted, = active.executable_quotes
+    second_quote = replace(
+        quoted, source_record_id="independent-second-cross-pool-quote",
+        event=replace(_quote(101, quoted.event.economic_at, -1, 3, 95),
+                      available_at=quoted.event.available_at, received_at=quoted.event.received_at,
+                      maximum_age_ns=quoted.event.maximum_age_ns),
+    )
+    second_detection = replace(detection, event_id=910, source_id=10910,
+        economic_at=detection.economic_at + 2, available_at=detection.available_at + 2,
+        received_at=detection.received_at + 2,
+        payload=(*detection.payload[:2], 602, 602, 602, 3, 95, 911, arrival.available_at + 2))
+    second_arrival = replace(arrival, event_id=911, source_id=10911,
+        economic_at=arrival.economic_at + 2, available_at=arrival.available_at + 2,
+        received_at=arrival.received_at + 2, payload=(*arrival.payload[:2], 302, 302, 302, 3, 95),
+        causes=tuple(910 if cause == detection.event_id else
+                     second_quote.event.event_id if cause == quoted.event.event_id and not share_quote else cause
+                     for cause in arrival.causes))
+    active = replace(active, additional_checks=(second_detection, arrival, second_arrival),
+                     executable_quotes=(quoted,) if share_quote else (quoted, second_quote))
+    return request, replace(market, active_maintenance=active)
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("recovered", (False, True))
+def test_two_settlement_pool_rechecks_each_ioc_with_independent_quote_and_wallet_fx(feedback, recovered):
+    request, market = two_settlements_two_latches(recovered=recovered)
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+    assert {BAR1M_MULTI_SETTLEMENT_CAPABILITY, BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY} <= set(
+        prepared.request.handshake.required_capabilities)
+    result = endpoint().simulate(financial_request=request, market_inputs=market, strategy=CrossActor(),
+                                 feedback_policy=feedback)
+    sells = [row for row in fills(result) if row["order_id"] in (ARRIVAL_ORDER, 302)]
+    assert [(row["order_id"], row["fill_delta_lots"]) for row in sells] == (
+        [(ARRIVAL_ORDER, 4)] if recovered else [(ARRIVAL_ORDER, 4), (302, 3)])
+    assert all(_clock(row) == (C5, C5, C5 + 20) for row in sells)
+    cash = {(row["account"], row["currency"]): row["available"]
+            for row in _rows(result, "account.terminal_balances")}
+    assert cash == {(0, 1): 196 if recovered else 129, (0, 2): 23, (1, 1): 10}
+    fees = [(row["currency"], row["count"]) for row in _rows(result, "account.fees")]
+    assert fees == [(2, 2), (1, 2), (1, 2)] + ([] if recovered else [(1, 2)])
+    pool, = result.native.risk_summary()["actual"]["margin_pools"]
+    assert (pool["nav"], pool["maintenance_margin"], pool["maintenance_shortfall"]) == pytest.approx(
+        (61, 43.8, 0.) if recovered else (-13, 38.4, 51.4))
+    assert facts(cold_result(prepared, CrossActor, C4 + 20, CROSS_END)) == facts(result)
+
+
+def test_two_settlement_pool_refuses_one_quote_for_two_arrivals():
+    request, market = two_settlements_two_latches(share_quote=True)
+    with pytest.raises(ValueError, match="a quote can fund at most one maintenance mandate"):
+        prepare_bar1m_close(request, market, feedback_policy=FEEDBACK_POLICIES[0])
+
+
+def test_one_funding_payment_precedes_both_iocs_in_the_two_settlement_pool():
+    from .test_oma_bar1m_cross_pool_funding import ENTITLEMENT, PAYMENT, funded_case
+
+    request, market = two_settlements_two_latches()
+    _, funded = funded_case()
+    active = market.active_maintenance
+    second_detection, first_arrival, second_arrival = active.additional_checks
+    market = replace(market, active_maintenance=replace(
+        active, funding=funded.active_maintenance.funding, additional_checks=(
+            second_detection, replace(first_arrival, causes=(*first_arrival.causes, PAYMENT)),
+            replace(second_arrival, causes=(*second_arrival.causes, PAYMENT)),
+        )))
+    result = endpoint().simulate(financial_request=request, market_inputs=market, strategy=CrossActor(),
+                                 feedback_policy=FEEDBACK_POLICIES[0])
+    assert _rows(result, "carry.funding_payments") == [
+        dict(payment_id=PAYMENT, entitlement=ENTITLEMENT, amount=-9, revision=0),
+    ]
+    assert [row["available"] for row in _rows(result, "account.terminal_balances")
+            if row["account"] == 0] == [120, 23]
+    assert [row["fill_delta_lots"] for row in fills(result) if row["order_id"] in (ARRIVAL_ORDER, 302)] == [4, 3]

@@ -163,6 +163,7 @@ const CAPABILITIES: &[&str] = &[
     "bar1m_cross_minute_maintenance_v1",
     "bar1m_cross_pool_delayed_maintenance_v1",
     "bar1m_cross_pool_multi_settlement_v1",
+    "bar1m_cross_pool_multi_delay_v1",
     "bar1m_cross_pool_funding_v1",
     "bar1m_intraminute_funding_v1",
     "bar1m_multi_minute_funding_v1",

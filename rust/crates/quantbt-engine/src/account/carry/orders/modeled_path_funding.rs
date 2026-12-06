@@ -98,17 +98,16 @@ pub(super) fn validate_modeled_funding_ingress(
         }
     }
     if shared_pool && !hedge && !minutes.is_empty() {
-        let mut arrivals = bundle.events.iter().filter_map(|event| match event.action {
+        let arrivals = bundle.events.iter().filter_map(|event| match event.action {
             CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 {
                 arrival_at,
                 ..
             }) => Some(arrival_at),
             _ => None,
         });
-        let arrival = arrivals.next().ok_or(FUNDING)?;
+        let arrival = arrivals.min().ok_or(FUNDING)?;
         let ((offset, _), (entitlement, payment)) = minutes.first_key_value().ok_or(FUNDING)?;
         if request.plan.instruments.len() != 2
-            || arrivals.next().is_some()
             || minutes.len() != 1
             || minute(arrival) != Some(*offset)
             || entitlement.is_none_or(|row| row.available_at >= arrival)

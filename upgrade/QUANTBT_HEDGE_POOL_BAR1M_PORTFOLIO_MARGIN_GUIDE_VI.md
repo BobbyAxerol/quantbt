@@ -146,3 +146,22 @@ sổ. Các phạm vi dưới đây cần bằng chứng và exit riêng.
 | Venue options grid và closeout · OMA/Q121 | Chứng minh producer cập nhật giá option/theta/vol/rate và MR7 scaling cùng cutoff. Kiểm exercise/expiry và ưu tiên hedge, giảm hợp đồng, quote và phí theo từng bước venue. |
 | Binance COIN-M và lending tiers rộng · OMA/Q121 | Kiểm notional nghịch đảo, giá index, margin của hợp đồng khác settlement và trình tự xử lý nợ. Đối chiếu tier nhiều bậc và auto-fund/liquidation có authority cùng account. |
 | Composition nâng cao BAR1M · OMA/Q121 | Kiểm nhiều mandate trên cùng fixture nhiều settlement, quyền dùng chung một depth feed và thứ tự khi nhiều mandate đến cùng cursor. Hai capability HP9 có oracle riêng theo profile. |
+
+### HP10 · Chạy chung settlement, mandate và mở rộng venue risk
+
+Goal dùng cùng ledger, committed-price frontier và ownership của HP9.
+Baseline thuần tài liệu `73d438d`, runtime HP9 `92d86cf`. Tất cả
+profile là opt-in và dùng fixture đã ghim hoặc tổng hợp. BAR1M vẫn
+opt-in trên public route. Đối chứng theo công thức, sản phẩm, đơn vị
+và chính sách tại cutoff của nguồn. Giữ claim parity theo venue
+riêng khi thuật toán hoặc dữ liệu production vượt hồ sơ công khai.
+
+| Cổng · owner | Nghiệp vụ và exit |
+| --- | --- |
+| HP10a · OMA/Q121 | Hai linear market và hai settlement trong cùng gross pool. Nhiều detection và arrival độc lập, quote có một owner, arrival thứ hai nhìn ledger của IOC đầu. Giữ thời hạn tiếp theo của từng detection và một lịch funding khi đủ authority. Kiểm warm/cold, vị thế, fee từng wallet, FX và quote thiếu hoặc đến muộn. |
+| HP10b · OMA/Q121 | OKX spot-in-use theo equity, delta đối ứng và giới hạn theo risk unit. Đối chiếu nhánh có và không spot, chưa khớp và sau khớp. MR8 nối nợ thực hoặc potential borrowing theo luật profile, tier, FX và thời điểm. Test tài sản có nhiều nghĩa vụ và việc trả nợ. |
+| HP10c · Q121/OMA | Binance COIN-M dùng inverse exposure và notional từ số contract cùng multiplier. Áp tier/deduction, mark coin và asset index tại đúng frontier. Kiểm native settlement, collateral, admission, giảm vị thế, phí và restore cùng USD-M. |
+| HP10d · Q121/OMA | Trình tự thanh lý mô phỏng có policy và quote/depth đã khai báo. Hạ rủi ro theo từng bước, post một lần rồi recheck. Dừng khi khỏe hoặc hết authority. Không gán thứ tự proprietary nếu không có oracle. |
+| HP10e · OMA/Q121 | Định giá options động từ underlier, thời gian và vol/rate đã cam kết. Dùng pricing kernel hiện có, stress theo model đã khai báo và quan sát hợp lệ. Kiểm cold restore, input đến muộn, giá premium, trạng thái working và actual. |
+
+Tài liệu nguồn xem ngày 2026-12-06. [OKX risk unit merge](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Binance uniMMR](https://www.binance.com/en/support/faq/detail/4868b2f1aa6c4d08af973328462bb0bd) · [Binance COIN-M contract size](https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Exchange-Information).

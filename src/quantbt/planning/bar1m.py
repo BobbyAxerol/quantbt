@@ -21,7 +21,8 @@ from ..core.liquidity_execution import (
 )
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
 from ..core.order_maintenance import (
-    BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY, BAR1M_DETECTION_KIND,
+    BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+    BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY, BAR1M_DETECTION_KIND,
     KIND as MAINTENANCE_KIND,
 )
 from ..metrics._financial_wfo_identity import request_identity
@@ -382,6 +383,8 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
             if BAR1M_CROSS_POOL_DELAYED_CAPABILITY in required:
                 provenance.update(scope="EXECUTION_LINEAR_TWO_MARKET_SHARED_GROSS_POOL_DELAYED_MAINTENANCE",
                                   native_cross_pool_delayed_maintenance=BAR1M_CROSS_POOL_DELAYED_CAPABILITY)
+            if BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY in required:
+                provenance["native_cross_pool_multi_delay"] = BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY
             if BAR1M_CROSS_POOL_FUNDING_CAPABILITY in required:
                 provenance.update(
                     scope="EXECUTION_LINEAR_TWO_MARKET_SHARED_GROSS_POOL_FUNDED_DELAYED_MAINTENANCE",

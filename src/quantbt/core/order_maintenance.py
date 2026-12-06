@@ -17,6 +17,7 @@ BAR1M_CROSS_MINUTE_CAPABILITY = "bar1m_cross_minute_maintenance_v1"
 BAR1M_CROSS_POOL_DELAYED_CAPABILITY = "bar1m_cross_pool_delayed_maintenance_v1"
 BAR1M_CROSS_POOL_FUNDING_CAPABILITY = "bar1m_cross_pool_funding_v1"
 BAR1M_MULTI_SETTLEMENT_CAPABILITY = "bar1m_cross_pool_multi_settlement_v1"
+BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY = "bar1m_cross_pool_multi_delay_v1"
 BAR1M_DETECTION_KIND = "bar1m_maintenance_detection_v1"
 MAX_BAR1M_MAINTENANCE_CHECKS = 8
 _MINUTE_NS = 60_000_000_000
@@ -269,7 +270,7 @@ def required_capabilities(request):
             execution_open_at=orders.liquidity_bundle.profile.execution_open_at,
             execution_end_at=orders.liquidity_bundle.profile.execution_end_at,
             as_of=request.as_of, allow_later_minute=bool(hedge),
-            allow_multiple=pooled and not joint and len(hedge) == 2,
+            allow_multiple=pooled and (joint or len(hedge) == 2),
         )
         if delayed or cross_minute:
             capabilities = (CAPABILITY, BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY)
@@ -277,7 +278,8 @@ def required_capabilities(request):
                 if not (pooled and cross_minute and (joint or hedge)):
                     raise ValueError("BAR1M_RISK_DELAY: shared gross risk requires an explicit cross-minute link")
                 start = bar_profile.execution_open_at
-                for detection in (row for row in seen_events.values() if row.kind == BAR1M_DETECTION_KIND):
+                detections = tuple(row for row in seen_events.values() if row.kind == BAR1M_DETECTION_KIND)
+                for detection in detections:
                     arrival_at = detection.payload[8]
                     arrival_close = start + ((arrival_at - start) // _MINUTE_NS + 1) * _MINUTE_NS
                     if any(max(rule.effective_at, rule.available_at) > detection.available_at
@@ -285,11 +287,13 @@ def required_capabilities(request):
                         raise ValueError("BAR1M_RISK_POLICY_COVERAGE: pool member policies must cover detection through arrival seal")
                 if not joint:
                     return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY)
+                multi_delay_caps = (BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY,) if len(detections) > 1 else ()
                 joint_capabilities = (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY,
-                                      BAR1M_CROSS_POOL_DELAYED_CAPABILITY, *settlement_caps)
+                                      BAR1M_CROSS_POOL_DELAYED_CAPABILITY, *settlement_caps, *multi_delay_caps)
                 funding = tuple(row for row in carry.events if row.kind in FUNDING_PAIR_KINDS)
                 if funding:
-                    arrival_open = arrival_close - _MINUTE_NS
+                    arrival_at = min(detection.payload[8] for detection in detections)
+                    arrival_open = start + ((arrival_at - start) // _MINUTE_NS) * _MINUTE_NS
                     if (len({row.kind for row in funding}) != len(funding)
                             or any(not arrival_open < row.available_at < arrival_at for row in funding)
                             or (request.as_of >= arrival_at and len(funding) != 2)):

@@ -84680,3 +84680,33 @@ Ba lần đo thu hồi 259,915,776 byte cộng dồn. Đã xác minh lại
 artifact, log và Git sau cleanup. Các giới hạn chính thức được ghi
 trong [sổ debt HP9c](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp9c-policy-và-authority).
 BAR1M là opt-in. Hosted CI và release theo cổng riêng.
+
+### HP10 · Ghép BAR1M và mở rộng venue risk trong engine
+
+**Goal.** Thực hiện các cổng HP10a–e đã giao theo thứ tự nghiệp vụ.
+Gốc HP9 `73d438d`; Q121 `95d4679`, RI `3000958` và OMA
+`26aaa56` đã là tổ tiên của worktree này. Checkpoint hội tụ
+`b9909e2` được theo dõi riêng. Intake của phase này dùng owner sẵn có
+cho order/risk/ledger, không đổi hợp đồng RI reader ngoài dữ liệu
+audit được giữ. [Guide, scope và exit từng cổng](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--chạy-chung-settlement-mandate-và-mở-rộng-venue-risk)
+
+**Budget và cleanup.** Mỗi lượt một worker, native build tối đa 580
+giây, test role 300 giây, tối đa 3 GiB tăng thêm, 5 GiB và
+100.000 inode dự phòng. Lane `.maturin/next-07/hp10` riêng cho
+evidence, giữ Cargo target và tooling offline hiện hành.
+Kiểm inode, byte, ignored paths và lsof trước dọn scratch. Ghi
+receipt sau mỗi tranche và giữ exact artifact/log kể cả failure.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+**Nghiệm thu.** Roster thay đổi theo owner, gồm oracle literal,
+ngưỡng/currency, clocks, guards và cold restore. Trình evidence
+source/installed trên runtime ghim và sổ nợ với impact, owner,
+exit cho mỗi claim còn mở. Hosted CI và release giữ approval riêng.
+
+**HP10a source.** Roster 81 ca đạt, bỏ một ca dành cho ELF
+phát hành lịch sử. Ca bổ sung funding đạt riêng. Hai cặp mandate
+cùng pool dùng độc lập quote, mark và FX theo cutoff, kiểm cả hai
+feedback và warm/cold. Hai IOC bán 4 và 3 lots, cash cuối 129 ở
+wallet chính và 23 ở wallet hedge, NAV −13 và MM 38,4. Với cash
+ban đầu cao hơn, chỉ IOC đầu khớp và pool phục hồi. Khi ghép
+funding, debit 9 ghi một lần trước cả hai IOC. [Oracle HP10a](../tests/q12116/test_bar1m_pooled_composition.py)

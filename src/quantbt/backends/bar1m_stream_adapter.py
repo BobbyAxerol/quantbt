@@ -26,6 +26,7 @@ from ..core.liquidity_execution import (
 from ..core.order_execution import FEEDBACK_POLICIES
 from ..core.order_maintenance import (
     BAR1M_CROSS_MINUTE_CAPABILITY, BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+    BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY,
     BAR1M_DETECTION_KIND,
 )
 from ..optimization.work_capture import _safe_note
@@ -156,6 +157,12 @@ def _validate_plan(prepared):
     if (provenance.get("native_cross_pool_delayed_maintenance") != delayed_capability
             or (delayed_capability is not None and delayed_capability not in capabilities)):
         raise ValueError("BAR1M continuation delayed cross-pool maintenance policy mismatch")
+    multi_delay = delayed_cross_pool and sum(
+        event.kind == BAR1M_DETECTION_KIND for event in component.carry_bundle.events) > 1
+    multi_delay_capability = BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY if multi_delay else None
+    if (provenance.get("native_cross_pool_multi_delay") != multi_delay_capability
+            or (multi_delay_capability is not None and multi_delay_capability not in capabilities)):
+        raise ValueError("BAR1M continuation multiple cross-pool maintenance policy mismatch")
     funded_cross_pool = delayed_cross_pool and any(
         event.kind in FUNDING_PAIR_KINDS for event in component.carry_bundle.events)
     funding_capability = BAR1M_CROSS_POOL_FUNDING_CAPABILITY if funded_cross_pool else None

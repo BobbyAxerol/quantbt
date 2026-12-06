@@ -58,7 +58,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         })
         .count();
     let physical_hedge = hedge_roster != 0;
-    let multiple = shared_pool && joint.is_none() && hedge_roster == 2;
+    let multiple = shared_pool && (joint.is_some() || hedge_roster == 2);
     let cross_minute = checks.values().any(|(row, _)| {
         matches!(
             row.action,

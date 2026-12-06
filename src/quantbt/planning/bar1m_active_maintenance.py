@@ -254,9 +254,10 @@ def bind_active_maintenance(component, inputs):
            and not quotes.keys() & {row.event_id for row in carry_sources},
            "BAR1M_RISK_IDENTITY", "maintenance", "mandates and executable quotes require distinct event identities")
     setups = hedge_setup(component)
+    cross = inputs.cross_market
     delayed = bind_bar1m_delayed_checks(checks, quotes.values(), execution_open_at=profile.execution_open_at,
                                        execution_end_at=profile.execution_end_at, as_of=component.as_of,
-                                       allow_later_minute=bool(setups), allow_multiple=len(setups) == 2)
+                                       allow_later_minute=bool(setups), allow_multiple=cross is not None or len(setups) == 2)
     if setups:
         sides = {(scope.payload[0], scope.payload[1], order): side for scope in setups
                  for order, side in zip(scope.payload[2::2], scope.payload[3::2], strict=True)}
@@ -265,10 +266,9 @@ def bind_active_maintenance(component, inputs):
                        for arrival in checks if arrival.event_id in delayed
                        for detection in (delayed[arrival.event_id],)),
                "BAR1M_HEDGE_SCOPE", "maintenance", "detection and IOC must target the same bound side")
-    cross = getattr(inputs, "cross_market", None)
     _check(not delayed or len(component.accounts) == 1 or (
                (cross is not None or setups) and checks[0].kind == BAR1M_DETECTION_KIND),
-           "BAR1M_RISK_DELAY", "maintenance", "shared gross risk requires one explicit cross-minute link")
+           "BAR1M_RISK_DELAY", "maintenance", "shared gross risk requires explicit cross-minute links")
     witness, rows_sha256, points = bind_point_observations(active.point_risk, component)
     if cross is not None:
         hedge_witness, hedge_rows_sha256, hedge_points = bind_point_observations(cross.mark_points, component, mark_target=1)
