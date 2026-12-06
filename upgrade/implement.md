@@ -85676,3 +85676,118 @@ tương ứng. Hosted CI và release tiếp tục sang cổng duyệt SHA/tree r
 | `ledger/previous-write-001.json` | `29d8d3b64300f1bb97fe9093bfffaee5d0ab344417ceb1ce1badcf6308e58f79` |
 | `ledger/prior-direct-004.json` | `0459e083281f525cde45a8208781d64b6ad88d7111c2dfa0ab4cada6034bac5c` |
 | `ledger/prior-rebuilt-004.json` | `0459e083281f525cde45a8208781d64b6ad88d7111c2dfa0ab4cada6034bac5c` |
+
+<a id="hp14-chot-sau-doi-soat-rong"></a>
+
+#### HP14 · Đối soát rộng trước bước nâng cấp kế tiếp
+
+**Lượt rà đã hoàn tất. Gói sửa chờ Bobby duyệt một lần.** Mục tiêu là
+đóng các sai lệch trên route đã công bố, từ nhận lệnh đến portfolio risk,
+sổ tiền, đọc archive và quyền dữ liệu của kết quả. Ghim HEAD
+`d36a54df25194629aa401f402678e396b9a59cad`, tree
+`9c6f11d3a4e1f94aac635558ac936c4fce2d0c16`, runtime `9f063c6`, ELF
+`535f0dd3f30841533579525811d5ac01ca58fdfa5f3f25eefc4b00ed14b567ec`.
+Dùng consumer CPython 3.12 cài offline, wheel direct đã ghim và fixture
+tổng hợp. Cặp rebuilt cùng bytes và ELF trong biên nhận 004. Đối chiếu
+47/47 hash của gói độc lập R3 và gắn lại guide với route hiện tại.
+[R3 A–D](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md) ·
+[Guide HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--sửa-agenda-qua-phút-và-dự-phóng-lãi) ·
+[ExecutionPlan](../docs/architecture/execution-plan.md).
+
+| Ưu tiên và owner | Lỗi trên ứng viên và đối chứng | Exit đề xuất |
+| --- | --- | --- |
+| P1 · Migration V3→V4 · Q121/OMA | `observed_close` ở C1+1 ns vẫn có disposition `MIGRATED`, thực hiện MARKET `1 @110` ở Open C1 trên Python và Rust. C1 chính xác khớp đúng tại C1. V2→V5 vẫn khớp sau quan sát. [Migration](../src/quantbt/core/close_ingress.py#L46) · [Vai trò timestamp](../docs/conditional_execution.md#L117) | Ràng buộc `observed_close` với close trên calendar và open đủ điều kiện nhân quả của V4. Giữ disposition không thực thi cho dòng lệch calendar, ngoài tape và initial snapshot. Kiểm `effective_bar_label` đúng lịch, đúng close, lệch ±1 ns, calendar có gap, cả hai backend. V3 tiếp tục retired và V5 giữ next-close. |
+| P1 · Chân hedge BAR1M · Q121/OMA | Touch Open `120 s`. Mark chân hedge còn hạn đến `150 s`. Kiểm ở seal `180 s` hủy #80 và để long `10`, cash `198`. Tăng riêng hạn mark đến seal cho long `10`, short `−10` và cash `196`. Tái hiện immediate/delayed pool, hai feedback và checkpoint trước nhận report 1 ns. [Clock risk](../rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_protection.rs#L129) · [Agenda](../rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_suffix.rs#L768) | Dùng cutoff Open của bước hedge đã được xác thực. Giữ điều kiện coverage riêng tại seal và quyền dùng mark/FX/depth của từng bước. Kiểm mark hết trước Open, điều chỉnh nguồn sau Open, receipt +20 ns, cạnh tranh depth, protection và maintenance qua restore. |
+| P1 · Funding correction · Q121, OMA và RI đọc kết quả | Fixing `t6`, bill `−5` ở `t8`. Correction nhận `t10` khai economic `t4` vẫn ghi thêm `−5` mang mốc `t4`; public `closed_outcomes()` trả `available`. Đối chứng tại `t8` hoặc `t9` nhận `t10` vẫn đúng cash `1.040`. [Journal](../rust/crates/quantbt-engine/src/account/carry/income.rs#L459) · [Carry](../docs/upgrades/q121-05/carry_contracts.md#funding-entitlement-and-corrections) | Kiểm economic của delta với clock bill gốc trước mutation. Giữ nguyên payment, revision, fee, cash và checkpoint khi từ chối. Kiểm equal-clock hoặc adjustment muộn hợp lệ, qua append, warm/cold và detach. Giữ clock kiến thức của correction trong archive. |
+| P1 · Funding đọc lại · Q121/RI/APF | Hai fill `3 + 2` và fixing cùng tick dẫn fill thứ hai. On-time và late đều native bill `−5`, NAV `1.045`; `closed_outcomes()` invalid vì reader cắt cứng trước tick. Boundary-first 3 lot và fixing sau tick 5 lot đều đọc được. [Attribution](../src/quantbt/core/financial_funding_attribution.py#L552) · [Actual dispatch](../docs/adr/ADR-Q121-019-actual-financial-clock-authority.md) | Cho outcome reader dùng chứng cứ fixing của native trên đúng prefix, kể cả cùng timestamp, cùng nguồn correction và handoff đủ proof. Kiểm closed trade net 45, không ghi lại funding khi đọc, số lot qua correction sau anchor, cutoff trước/sau receipt và archive kể cả legacy input thiếu proof. |
+| P1 · Lịch sử WFO/QMS · Q121/RI | Parent order 20 và correction order 10 ở cùng timestamp. Snapshot order 15 đã đưa Sharpe 9 vào `training_rows`. Đối chứng 20→30 đọc rỗng tại 15/20, gốc 0,3 tại 21/30, sửa 9 tại 31. [History](../src/quantbt/optimization/meta_selection/history.py#L325) · [Lịch optimizer](../docs/adr/ADR-RP-005-wfo-optimizer-schedules.md) | Kiểm thứ tự parent/revision lúc append hoặc restore. Snapshot có thứ tự chỉ dùng chuỗi tổ tiên đã khả dụng và label phù hợp. Thử thiếu order, hơn một correction và archive round-trip. Giữ lọc theo timestamp của WFO mặc định, work counters và RNG. |
+| P2 · RI/APF exposure · RI/APF | Late opening NAV làm mất cả 5 mẫu exposure closing đã nhận. Oracle `3 active / 2 flat`, 0 matched return. Một closing mark tới muộn làm báo 3 thiếu thay vì 1. [Exposure](../src/quantbt/diagnostics/apf/regime_cohort.py#L14) · [Dossier RI/APF](../docs/diagnostics/RI_APF_DOSSIER.md#typed-python-entry-points) | Dùng `valuation_available_at_ns` cho raw closing exposure và clock đầu vào đầy đủ cho return. Giữ sample denominator, role/stage, membership và các mốc trước/sau nhận khi dựng từ archive. |
+| P2 · APF tình trạng valuation · Q121/RI/APF | Giữ cutoff `t20`, mark nhận `t21`. Chỉ đổi tương lai `VALID → MISSING` thì `valuation_status` và `invalidity` ở t20 đã đổi. Equity và return ở t20 đều chưa công bố. [Normalization](../src/quantbt/diagnostics/apf/normalization.py#L197) · [Hợp đồng APF](../docs/upgrades/q121-13/apf_contracts.md#fx-revisions-and-rights) | Trước nhận, hai tình huống tương lai phải giữ cùng kết quả và lý do chưa sẵn sàng. Tại receipt, hai trạng thái phân kỳ hợp lệ. Kiểm readback, invalidity và cohort qua bản export có provenance. |
+| P2 · APY sát quantum · Q121 | 100 đơn vị nhỏ nhất, 21% APY trong nửa kỳ. Oracle `(1,1²=1,21)` cho 10 đơn vị. Engine `floor=9` và `exact` từ chối. Ca đủ một kỳ và hai kỳ với 20% đạt. [Tính lãi](../rust/crates/quantbt-engine/src/account/carry/math.rs#L35) · [Quantum](../docs/upgrades/q121-05/carry_contracts.md#rates-and-debt) | Booking dùng kết quả xác định ở trường hợp quy về số hữu tỉ và xử lý biên lượng tử có căn cứ. Đối chứng exact/floor/ceiling/half-even, off-grid thật, các khoảng nhỏ và repayment. Giữ giá trị đã post trong checkpoint cũ. |
+
+**Funding nhận trùng và phạm vi sửa.** Cùng account, instrument, fixing và
+source stream. Lặp đúng message ID là idempotent. Dùng hai ID/sequence
+khác với cùng thông tin kinh tế tạo hai entitlement và hai debit `−5`.
+Sổ net hiện tra bằng ID. Profile hedge có thêm ràng buộc một fixing theo
+từng side. Q121 đề xuất dùng khóa fixing ổn định nếu profile xác định
+kỳ funding duy nhất, và yêu cầu proof riêng cho hai nghĩa vụ độc lập
+cùng timestamp. Exit gồm retry, replay/append sau seal, source revision
+và các side/instrument độc lập. Giữ scope Net nominal và nhận diện
+khoản correction trong **cùng gói funding**. [Ingress](../rust/crates/quantbt-engine/src/account/carry/income.rs#L15).
+
+**Độ phủ CI.** Native Gate CPython 3.12 đã dựng hai vai trò wheel và
+kiểm ELF. Roster hiện có 39 mục, giao với 437/1.562 node của roster local
+004. Bốn đối chứng bắt buộc của 004 còn thiếu gồm BAR1M touch, APF archive,
+APY đủ kỳ và IV bounds. Funding handoff đã trong roster. Exit đề xuất là
+test hồi quy của mọi lỗi trên, các ca 004 còn thiếu, archive kiểm origin
+theo vai trò, JUnit và hash cùng ELF. Cổng source-only tiếp tục chạy trên
+source. Kiểm trạng thái đầu guide R3 và NEXT-07 theo exit đã có, cập nhật
+publication V4/BAR1M và bảng capability nếu contract thay đổi.
+[Workflow](../.github/workflows/native.yml#L164) ·
+[Roster](../tools/ci_hedge_installed.py#L17).
+
+##### Gói duyệt chốt HP14
+
+1. Khóa scope ô trên và ghim source tại commit báo cáo. Q121 xử lý
+   clock/ledger trước. OMA rà agenda, protection, risk và clock của
+   profile. RI/APF làm consumer cutoff và WFO song song. Ghép theo
+   file, symbol và hợp đồng chung, sau đó chạy lại trên cùng ứng viên.
+2. Đóng từng exit bằng ca tái hiện và đối chứng độc lập. Chạy local
+   wheel trực tiếp và wheel dựng từ sdist trên cùng ELF. Ghim identity,
+   số fill, phí, cash, margin, thứ tự, provenance và trạng thái restore.
+   Kiểm checkpoint đời trước, cả hai chế độ BAR1M, archive APF/RI và
+   default WFO theo cấu hình hỗ trợ. Giữ Clippy/Rust ở phần native đổi,
+   lint/schema/docs/capability và test hồi quy route liên quan.
+3. Thêm ca bắt buộc vào roster installed hiện có và tái sử dụng biên
+   nhận đúng tuple. Dùng một worker build/test, tối đa 580 giây mỗi
+   build native và 300 giây mỗi shard. Dự trù 3 GiB tăng thêm, giữ
+   5 GiB và 100.000 inode. Ghi nguồn, artifact, test thất bại và cleanup
+   trước khi trình CI trên SHA/tree mới. Cổng hosted CI và release
+   nhận quyết định riêng sau exit local.
+
+**Sổ nợ theo claim.** Q121 16.7–16.8/R08 vẫn mở. R05 giữ `INCONCLUSIVE`
+cho same-work rộng. CAU-13 giữ yêu cầu chứng cứ của bên sinh tape tĩnh.
+CAU-10 có maturity theo chronological cutoff và một strict XFAIL đã
+đăng ký cho protected interval phi tuần tự. RI giữ 29 signoff và các
+điều kiện Original, signed cash/FX, membership, archive theo claim.
+Bảy bằng chứng kỹ thuật hosted gắn với ứng viên trước. RI-10 production
+`PLAN_ONLY`, RI-F 0 lượt xem holdout thật. OMA giữ opt-in BAR1M theo
+profile và 23 ID authority trong sổ 10 nhóm. Trình tự hedge nội bộ OKX,
+queue ADL toàn sàn, surface IV nội bộ và parity venue/account dựa trên
+evidence tương ứng. Các phép mô phỏng scoped và kiểm chéo Nautilus
+tiếp tục có giá trị trong phạm vi ghim.
+[Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md#L5884) ·
+[CAU-10/13](../docs/upgrades/q121-16/CAUSAL_PUBLIC_TAPES_REPORT.md) ·
+[RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#L177) ·
+[OMA](../docs/upgrades/oma/oma-12-report.md#L1655) ·
+[Venue HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--điều-kiện-đối-chiếu-venue).
+
+
+**Bằng chứng và cleanup lượt rà.** Đối chiếu Q121 `95d4679`, OMA
+`26aaa56` và RI `3000958`. Cả ba là tổ tiên và các ref giữ nguyên
+trong lượt rà. Điểm giao gồm clock tại touch và posting, khóa funding
+và causal prefix của reader, role/cutoff của APF và revision WFO.
+Các thay đổi đề xuất dùng ledger, agenda và archive owner đang có.
+[Handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh).
+
+Sau 188 ca đối chứng đạt, gồm 53 execution, 36 money/risk, 97 APF/RI/WFO
+và hai ca riêng cho source archive và expiry, còn một strict XFAIL CAU-10
+đúng sổ. Ca archive trên installed đọc được đúng identity. Hai lượt rộng
+và một lượt money đã chạm giới hạn 120 giây. Log đầu có cả lỗi đường
+import của runner, fixture thiếu biến và ca archive yêu cầu origin source.
+Đã sửa runner/probe tạm, chạy lại theo vai trò và giữ các lần lỗi trong
+`.maturin/next-07/hp14/final-sweep/`. Số ca trên tính từ JUnit hoàn tất.
+Cặp 004 đã được tái kiểm hash. Gói sửa chưa được thực hiện trong lượt rà.
+
+Dùng tối đa một worker offline với budget 120 giây mỗi lượt test hoặc
+probe, 256 MiB đĩa tăng thêm và dự phòng 5 GiB cùng 100.000 inode.
+Cleanup thu hồi 52.637.696 byte và
+1.333 inode. Đã xác minh
+91 file bảo toàn và các manifest kế thừa.
+
+| Biên nhận local | SHA-256 |
+| --- | --- |
+| `review.json` | `76b7bb8a91224cc267be54ea1cbd39c1a6741cac6bab73e6dca93a6341f89257` |
+| `ci-roster-crosswalk.json` | `cd9b512e3ee98ada28621280450b3da97d17c22db31a514a8ac0449651cd41b1` |
+| `r3-manifest.log` | `f5e786a21cccda155783ad922e9e28d825b909ad8068085a5a527904eb1e46fe` |
+| `cleanup.json` | `281bb18421295acf5314141860a18b10e2785a2145759cdabda7bb5136e0792a` |
