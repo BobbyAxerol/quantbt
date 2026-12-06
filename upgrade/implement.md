@@ -85110,3 +85110,45 @@ Một worker. Tối đa 580 giây mỗi lần build native, 300 giây mỗi
 roster, tăng tối đa 3 GiB, giữ 5 GiB và 100.000 inode. Có thể dùng lại
 hai core wheel HP14 nếu seal Python và packaging trùng. Ghim ELF mới,
 roster, logs và cleanup theo runbook trước khi đóng local.
+
+##### HP14 · Nghiệm thu sửa ADL và credit
+
+**LOCAL PASS** trên runtime `6a9bd312bcd0e496511576ba3e55fe41761fc92e`,
+tree `98a211e442737460984e04a8bac88dea78df701c`, ELF
+`26464ccbada1d2acb17f6afe7ab0d94d4f5940e7d8f748bc32297b67659a187c`.
+116 ca trọng tâm, 814 ca trên từng core wheel trực tiếp và dựng từ
+sdist. Hai roster trùng, giữ một ca ELF lịch sử ngoài roster hiện hành.
+Dùng lại hai core wheel và sdist HP14 sau khi soát các đầu vào đóng gói
+và kiểm hash. ELF cũ có 8 ca thất bại như dự kiến và 3 ca đối chứng
+đạt trên roster 11 ca hồi quy mới chọn. Static gates, Clippy thư viện/binary và 76
+ca Rust domain đều đạt.
+
+- **ADL.** PnL 60 thực có thứ tự `23:2 → 22:2`. Mismatch 59, 0,
+  side hoặc equity làm takeover dừng trước lock/fill. Ca zero PnL thật
+  vẫn qua validation rồi rời tập ưu tiên. Trạng thái giữ đúng khi quỹ cạn,
+  quỹ còn một phần hoặc quỹ đủ phủ. [Ca kiểm](../tests/risk_q12107/test_binance_live_takeover.py#L148)
+- **Terms hết hạn.** Lệnh có vốn khớp `1 @110` ở t14, phí 2,
+  số dư `available 8, reserved 3, principal 0`. Lệnh còn chờ vẫn
+  giữ reserve và đường diagnostic `BorrowCapacity`. Ca khớp thực
+  cần vay vẫn bị từ chối khi terms quá hạn.
+  [Ca kiểm](../tests/risk_q12107/test_okx_working_credit.py#L225)
+- **Cận vay sau ứng viên.** Cap 22 chặn ứng viên tại admission và ở
+  match khi cap được cập nhật sau acceptance. GTC cũ vẫn khớp `1 @105`,
+  vay 2. Với cap 24, ledger ghi 20 rồi 4 và cả hai fill đạt. Kết quả
+  giống nhau qua one-shot và cold restore.
+  [Ca kiểm](../tests/risk_q12107/test_okx_working_credit.py#L274)
+
+ELF HP14 trước sửa tạo checkpoint khi cả hai GTC đã working. ELF mới
+đọc cùng hash checkpoint, tiếp tục cap 22 với đúng một fill `1 @105`
+và principal 2. Cleanup thu hồi 46.825.472 byte và 950 inode, kiểm
+lại 44 file và hash các artifact dùng lại. Lane tại
+`.maturin/next-07/hp14/ledger-repair/`.
+
+| Biên nhận local | SHA256 |
+| --- | --- |
+| `qualification.json` | `80b2dcafa22eefb6f61a0e0cb0f8fa51c471218df890f9f65f7d8849025083da` |
+| `cleanup.json` | `ab7542923301ce748e426d8c11cd65ce6b4307e065d5a41dff30466af7c6b8d8` |
+| `hp14.ckpt` | `87711e58d80f0f2d3d3297831c0bbb8f3ed99cad76362617a3f561557fda5de0` |
+
+Full Rust engine unit, hosted CI và release đi qua cổng trên SHA/tree
+được duyệt. Các mục ngoài ba lỗi này theo exit ở lượt rà HP14.
