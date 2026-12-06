@@ -84380,3 +84380,52 @@ kiểm giá trị literal, stale/late, đổi order và sai ledger. Model quyế
 cần nguồn component được cấp quyền cho trạng thái hiện tại và projected.
 [Policy ghi nhận và authority](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#policy-venue-ghi-nhận-ngày-2026-12-06) ·
 [Ca public](../tests/risk_q12107/test_venue_portfolio_margin.py)
+
+<a id="next-07-hp5-hp6-exit"></a>
+**HP5 và HP6 readback · LOCAL PASS.** Runtime
+`ac27a3c29a3137e80949ad6ed1299b67ddf63327`, tree
+`438a178028404e69d39f8b39420033c6fe591552`. Source, direct wheel
+và sdist-rebuilt đều đạt **347/347**. Roster dành riêng một ca
+đối chứng cho ELF phát hành lịch sử. Rust engine lib đạt **1.071**,
+12 ignored theo khai báo. Clippy engine/native lib, rustfmt, public
+API inventory và link docs đạt. Installed CI roster đã bao gồm
+các ca HP4–HP6. Hai core wheel cùng SHA-256
+`61acdf2d967fecc26de252a34eadec7db61295f0ae3f1d5bdc47b505b5984533`;
+ELF `33f2ee7c66b9363bc31763b69578665c854c1f5abc0f50433cd161fcff04f240`.
+`qualification.json` SHA-256
+`6847213d48ede4b920ebc7eee3e3e1aeee46f2632d68e93c6cf1ecbbcbdb77ee`.
+
+- **HP5 · OMA/Q121.** OHLC khớp TP Long 4 rồi stop phần còn 6,
+  OLHC khớp stop Long 10, Short có lineage riêng trong cả hai ca.
+  Warm/cold khôi phục hai bracket trước receipt. Ca thanh lý qua một
+  phút trung gian chỉ dùng quote của phút arrival, giảm Long 2 tại
+  83 và giữ Short. Headroom phục hồi trước arrival cho kết quả
+  không cần IOC. Khi kiểm roster rộng, lỗi native của IOC tức thời
+  được giữ đúng contract. Phần preflight mới kiểm cặp detection và
+  arrival cùng side. [Ca HP5](../tests/q12116/test_hedge_bar1m_extension.py)
+- **HP6 · OMA/Q121/RI.** Oracle từng component OKX cho IM
+  243,7, MM 186, ratio 2 trên fixture literal. Ví dụ Binance cho
+  adjusted equity 20.120,80414 USD, MM 3.378,4184 USD. Tier collateral
+  có nợ âm, deduction, stale và trạng thái lệnh thay đổi đã được kiểm.
+  [Ca HP6](../tests/risk_q12107/test_venue_portfolio_margin.py) ·
+  [Policy](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#policy-venue-ghi-nhận-ngày-2026-12-06)
+
+**Evidence và cleanup.** Lane `.maturin/next-07/hedge-bar1m-extension`
+thu hồi 33.853.440 byte, hash biên nhận
+`f9543db33a5c82235075129942dd093fc7a5a5d134d00a4887b68eb7bc84685a`.
+Lane `.maturin/next-07/venue-margin-authority` thu hồi 98.877.440
+byte và 5.128 inode. Đã kiểm lại 61 file giữ. Hash biên nhận
+`7dd415ea819f3d92870ddc168469d2af7486427671392f0d385828607b203ccb`.
+Các lần lỗi build, fixture, thử hồi quy và artifact đã qua kiểm hash
+được giữ để đối chiếu.
+
+| Debt · owner | Điều kiện nghiệm thu tiếp |
+| --- | --- |
+| HP4/HP5 · Q121/OMA | Mở nhiều trader trên cùng BAR1M, delayed IOC trong shared pool và nhiều latch đồng thời sau khi có fixture cho working risk, capacity chung, tie tại cùng cursor và restore. |
+| HP6 exact execution · OMA/Q121 | Cần nguồn thành phần do venue tính cho actual, working và projected tại từng cutoff. OKX cần risk-unit/spot-in-use, MR và order branches từ Position Builder. Binance cần tier, collateral, asset index, normalized order impacts và oracle ratio của đúng account mode. Dùng ca virtual đã xuất để so trước và sau admission, fill và restore. |
+| HP6 venue parity · OMA/RI | Đối chiếu packet thật/virtual được cấp quyền, policy as-of và ledger. Bằng chứng hiện tại chứng nhận phép tính trên component đã ghim. |
+
+**Cổng tiếp theo.** Trình một lần duyệt Core CI và Native Event API
+Gate trên HEAD bàn giao local. Xác minh roster và SHA CI trước khi
+xét chứng nhận phạm vi. [Core CI](../.github/workflows/ci.yml) ·
+[Native Gate](../.github/workflows/native.yml)
