@@ -2790,6 +2790,36 @@ posts actual fills and fees. The qualification covers simulated
 linear perpetual orders with explicit policy provenance.
 [Profile scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp8--admission-native-theo-profile-venue-tuyến-tính)
 
+### Account-level modeled portfolio margin
+
+Use audited financial execution with committed V2 price observations.
+Supply immutable source and resolved-policy hashes and declare margin
+currency, collateral schedules, mark age and asset index age. The
+normal matching and account ledger own fills, premium, fees and cash.
+
+- `BinanceAccountRiskProfileV1` covers a net account with USD-M linear
+  derivatives, multiple collateral assets and Cross Margin spot orders.
+  The risk point reports Open Loss on working spot orders and initial
+  and maintenance margin for both derivatives and actual principal plus
+  interest. Borrow must have native carry terms and pass account risk.
+  At uniMMR ≤ 1.05, an explicit ordinary reduce-only maintenance IOC
+  can use its own execution opportunity. Use
+  `portfolio_risk_snapshot(account=..., required_profile="binance_account_margin")`.
+- `OkxOptionsRiskProfileV1` covers a net derivatives account with
+  linear and premium-settled contracts. Declare risk unit membership,
+  a grid of scenario marks at the anchor cutoff and each first-band
+  reduction cost. The engine computes MR1–MR7 and MR9 per unit on
+  native positions and sums unit margin across the account. It rejects
+  admission when a committed mark or index no longer matches the
+  qualified grid, or the modeled reduction cost exceeds its band.
+  An explicit ordinary reduce-only IOC can reduce a position at the
+  100% maintenance threshold. Use
+  `portfolio_risk_snapshot(account=..., required_profile="okx_options_margin")`.
+
+These capabilities qualify modeled orders and declared IOC execution.
+Venue parity requires matching account policy, valuation and execution
+evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp9--composition-bar1m-và-portfolio-margin-cấp-tài-khoản).
+
 ## Multi-Symbol Portfolio
 
 Use this for a position matrix across many symbols.

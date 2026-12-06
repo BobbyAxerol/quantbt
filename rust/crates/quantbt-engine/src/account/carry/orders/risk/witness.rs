@@ -92,7 +92,7 @@ impl CarrySessionV1 {
             .ok_or(FinancialErrorV1::InvalidInput(
                 "linear fee witness requires configured gross risk",
             ))?;
-        if profile.method.is_venue_linear() {
+        if profile.method.is_venue_admission() {
             // Venue linear collateral is monotonic in net equity. The same
             // maximum quote fee bounds a projected debit at the adverse price.
             return Ok(());

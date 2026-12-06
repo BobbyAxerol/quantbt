@@ -101,7 +101,47 @@ fn venue_linear(v: &Bound<'_, PyAny>) -> PyResult<RiskVenueLinearPolicyV1> {
     })
 }
 
-fn profile(v: &Bound<'_, PyAny>, currencies: usize) -> PyResult<RiskProfileV1> {
+fn okx_options(
+    v: &Bound<'_, PyAny>,
+    template: &FinancialValuationFrameV1,
+) -> PyResult<RiskOkxOptionsPolicyV1> {
+    let units = rows(v, "units", 32)?
+        .iter()
+        .map(|unit| {
+            let groups = unit.getattr("stress")?;
+            let scenarios = OKX_STRESS_COMPONENTS.map(|name| {
+                groups
+                    .getattr(name.to_ascii_lowercase().as_str())?
+                    .extract::<Vec<u64>>()
+            });
+            let [mr1, mr2, mr3, mr4, mr5, mr6, mr9] = scenarios;
+            Ok(RiskOkxOptionUnitV1 {
+                unit_id: unsigned(int_attr(unit, "unit_id")?)?,
+                contracts: rows(unit, "contracts", 256)?
+                    .iter()
+                    .map(|row| {
+                        Ok(RiskOkxOptionChargeV1 {
+                            instrument: instrument(int_attr(row, "instrument")?)?,
+                            long_per_lot_usd: row.getattr("long_per_lot_usd")?.extract()?,
+                            short_per_lot_usd: row.getattr("short_per_lot_usd")?.extract()?,
+                        })
+                    })
+                    .collect::<PyResult<_>>()?,
+                scenarios: [mr1?, mr2?, mr3?, mr4?, mr5?, mr6?, mr9?],
+                maximum_raw_charge_usd: unit.getattr("maximum_raw_charge_usd")?.extract()?,
+            })
+        })
+        .collect::<PyResult<_>>()?;
+    Ok(RiskOkxOptionsPolicyV1 {
+        anchor: frame(&v.getattr("anchor")?, template)?,
+        source_sha256: v.getattr("source_sha256")?.extract()?,
+        policy_sha256: v.getattr("policy_sha256")?.extract()?,
+        units,
+    })
+}
+
+fn profile(v: &Bound<'_, PyAny>, template: &FinancialValuationFrameV1) -> PyResult<RiskProfileV1> {
+    let currencies = template.fx_to_reporting.len();
     let method = match v.getattr("method")?.extract::<String>()?.as_str() {
         "gross" => RiskMethodV1::Gross,
         "scenario" => RiskMethodV1::Scenario,
@@ -112,6 +152,34 @@ fn profile(v: &Bound<'_, PyAny>, currencies: usize) -> PyResult<RiskProfileV1> {
         "venue_linear" => RiskMethodV1::VenueLinear(std::sync::Arc::new(venue_linear(
             &v.getattr("venue_policy")?,
         )?)),
+        "okx_options_margin" => {
+            RiskMethodV1::OkxOptions(std::sync::Arc::new(okx_options(v, template)?))
+        }
+        "binance_account_margin" => {
+            RiskMethodV1::BinanceAccount(std::sync::Arc::new(RiskBinanceAccountPolicyV1 {
+                source_sha256: v.getattr("source_sha256")?.extract()?,
+                policy_sha256: v.getattr("policy_sha256")?.extract()?,
+                futures: rows(v, "futures", 256)?
+                    .iter()
+                    .map(|item| {
+                        Ok(RiskBinanceFuturesMarginV1 {
+                            schedule: maintenance_schedule(&item.getattr("schedule")?)?,
+                            initial_rate: item.getattr("initial_rate")?.extract()?,
+                        })
+                    })
+                    .collect::<PyResult<_>>()?,
+                loans: rows(v, "loans", currencies)?
+                    .iter()
+                    .map(|item| {
+                        Ok(RiskBinanceLoanMarginV1 {
+                            currency: currency(int_attr(item, "currency")?)?,
+                            initial_rate: item.getattr("initial_rate")?.extract()?,
+                            maintenance_rate: item.getattr("maintenance_rate")?.extract()?,
+                        })
+                    })
+                    .collect::<PyResult<_>>()?,
+            }))
+        }
         method @ ("cross_gross" | "cross_scenario") => {
             let id = v.getattr("pool_id")?;
             if !id.is_exact_instance_of::<PyInt>() {
@@ -269,7 +337,7 @@ pub(crate) fn lower_record(
     }
     let profiles: Vec<RiskProfileV1> = rows(v, "profiles", plan.accounts.len())?
         .iter()
-        .map(|p| profile(p, base.fx_to_reporting.len()))
+        .map(|p| profile(p, &base))
         .collect::<PyResult<_>>()?;
     let mut scenarios = Vec::new();
     for s in rows(v, "scenarios", RISK_MAX_SCENARIOS_V1)? {

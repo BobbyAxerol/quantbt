@@ -84633,3 +84633,27 @@ MM 43,8 và deficit 82,8 theo FX 2/3. FX đến sau arrival bị
 phát hiện ở preflight. Giữ ca fixture ban đầu thiếu tiền phí
 của riêng settlement 2 để đối chiếu.
 [Các ca HP9a/b](../tests/q12116/test_bar1m_pooled_composition.py)
+
+**HP9c implementation.** Admission V2, completion và IOC dùng một
+native account owner. Binance dùng USD-M, spot/Open Loss, nợ đã
+ghi và giá index theo asset. OKX dùng risk unit có option premium
+và lưới stress tại anchor. Stream cold restore giữ frame và
+scenario identity trong policy hash. Các ngưỡng IOC là Binance
+105% và OKX 100%. Hồ sơ giữ source và policy hash cùng margin
+status trên route public. [Policy và debt theo owner](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp9c-policy-và-authority)
+
+**Nguồn và test trọng tâm.** Test Binance kiểm equity trước Open Loss
+`1115,7197`, IM `131,031`, MM `21,24124`. Open Loss `12,297` qua
+cold restore và về 0 sau fill. Loan 1 được ghi, đề nghị vay thêm 2
+bị từ chối. OKX kiểm hai risk unit, MM `19 + 6`, IM `32,5`,
+cash/premium qua cold restore, grid đổi mark và vượt band đều
+fail closed. IOC tại 100% giảm đúng một lot option, giữ unit còn lại.
+[Binance](../tests/risk_q12107/test_binance_account_margin.py) ·
+[OKX](../tests/risk_q12107/test_okx_options_margin.py)
+
+**Inventory.** Lane `.maturin/next-07/venue-account-admission`.
+Kiểm file scratch theo `cleanup-inventory.md` trước khi chạy installed.
+Roster dùng 501 ca HP8 và ca chịu ảnh hưởng của BAR1M, maintenance,
+options và portfolio readback. Ca giả định ELF production cũ
+được kiểm bằng capability evidence riêng. Chứng cứ trên từng
+artifact và cleanup nối vào đây khi đạt exit.

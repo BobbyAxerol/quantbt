@@ -8,7 +8,7 @@ pub(super) fn source(
 ) -> PyResult<Option<OrderRiskObservationSourceV1>> {
     use quantbt_engine::account::risk::RiskMethodV1;
     let pooled = risk.is_some_and(|r| r.profiles.iter().any(|p| p.method.pool_id().is_some()));
-    let venue = risk.is_some_and(|r| r.profiles.iter().any(|p| p.method.is_venue_linear()));
+    let venue = risk.is_some_and(|r| r.profiles.iter().any(|p| p.method.is_venue_admission()));
     let Some(value) = optional_attr(bundle, "risk_observation_plan")?.filter(|v| !v.is_none())
     else {
         return if pooled || venue {
@@ -39,6 +39,7 @@ pub(super) fn source(
             .profiles
             .iter()
             .all(|profile| profile.method.is_pooled_scenario());
+    let options = venue && risk.profiles.iter().any(|p| p.method.is_okx_options());
     if risk.frame.reporting_currency != native.valuation.reporting_currency
         || risk.profiles.is_empty()
         || (venue
@@ -50,7 +51,7 @@ pub(super) fn source(
                 && !joint
                 && !venue
         })
-        || (!joint && !risk.scenarios.is_empty())
+        || ((!joint && !options) && !risk.scenarios.is_empty())
         || !risk.commitments.is_empty()
         || (!extended && (!risk.obligations.is_empty() || !risk.horizons.is_empty()))
         || risk.planner.is_some()

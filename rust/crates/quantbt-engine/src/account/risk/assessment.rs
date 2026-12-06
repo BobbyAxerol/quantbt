@@ -124,7 +124,20 @@ fn snapshot_from_valuation(
             }
             None => None,
         };
-        let collateral = if venue_profile.is_some() {
+        let binance_profile = usable.filter(|p| p.method.is_binance_account());
+        let binance = if let Some(profile) = binance_profile
+            && let RiskMethodV1::BinanceAccount(policy) = &profile.method
+        {
+            super::binance_account::assess(account, &base, request, profile, policy, completed)?
+        } else {
+            None
+        };
+        let collateral = if binance_profile.is_some() {
+            binance
+                .as_ref()
+                .map(|row| finite(row.equity_before_open_loss - row.open_loss))
+                .transpose()?
+        } else if venue_profile.is_some() {
             venue.as_ref().map(|row| row.adjusted_equity_usd)
         } else {
             usable
@@ -214,7 +227,27 @@ fn snapshot_from_valuation(
             })
             .transpose()?
             .flatten();
-        let margin = if venue_profile.is_some() {
+        let okx_options = match usable.map(|p| &p.method) {
+            Some(RiskMethodV1::OkxOptions(policy)) => {
+                super::okx_options::assess(account, &base, request, &scenarios, policy)?
+            }
+            _ => None,
+        };
+        let margin = if usable.is_some_and(|p| p.method.is_okx_options()) {
+            okx_options
+                .as_ref()
+                .map(|row| (row.initial_margin, row.maintenance_margin))
+        } else if binance_profile.is_some() {
+            binance
+                .as_ref()
+                .map(|row| -> FinancialResult<_> {
+                    Ok((
+                        finite(row.futures_initial_margin + row.loan_initial_margin)?,
+                        finite(row.futures_maintenance_margin + row.loan_maintenance_margin)?,
+                    ))
+                })
+                .transpose()?
+        } else if venue_profile.is_some() {
             venue
                 .as_ref()
                 .map(|row| (row.initial_margin_usd, row.maintenance_margin_usd))
@@ -325,6 +358,8 @@ fn snapshot_from_valuation(
             profile_revision: profile.map(|p| p.revision),
             method: profile.map(|p| p.method.clone()),
             venue_linear: venue,
+            binance_account: binance,
+            okx_options,
             nav,
             eligible_collateral: collateral,
             gross_exposure: gross,

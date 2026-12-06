@@ -99,6 +99,12 @@ pub(super) fn validate_risk_request_through(
         if let RiskMethodV1::VenueLinear(policy) = &profile.method {
             super::venue_linear::validate(account, request, profile, policy)?;
         }
+        if let RiskMethodV1::BinanceAccount(policy) = &profile.method {
+            super::binance_account::validate(account, request, profile, policy)?;
+        }
+        if let RiskMethodV1::OkxOptions(policy) = &profile.method {
+            super::okx_options::validate(account, request, profile, policy)?;
+        }
         if let RiskMethodV1::TieredGross(schedule) = &profile.method {
             if p.maintenance_rate != 0.0
                 || p.maintenance_addon != 0.0

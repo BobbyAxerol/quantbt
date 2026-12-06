@@ -275,7 +275,14 @@ impl CarrySessionV1 {
         &self.state
     }
     pub fn liquidity_ladder(&self) -> FinancialResult<Vec<LiquidityPointV1>> {
-        self.account
+        self.liquidity_ladder_for(&self.account)
+    }
+
+    pub(super) fn liquidity_ladder_for(
+        &self,
+        account: &FinancialAccountV1,
+    ) -> FinancialResult<Vec<LiquidityPointV1>> {
+        account
             .state()
             .balances
             .iter()

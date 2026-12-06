@@ -30,6 +30,59 @@ impl FinancialOperationV1 {
 }
 
 impl FinancialAccountV1 {
+    pub(crate) fn spot_fill_resources(
+        &self,
+        account: quantbt_domain::ids::AccountId,
+        base: quantbt_domain::ids::CurrencyId,
+        quote: quantbt_domain::ids::CurrencyId,
+        base_count: i64,
+        price: quantbt_domain::quantity_contract::ExactDecimalV1,
+    ) -> FinancialResult<(ResourceAmountV1, ResourceAmountV1)> {
+        self.validate_key((account, base))?;
+        self.validate_key((account, quote))?;
+        if base == quote || base_count == 0 || decimal_float(price)? <= 0.0 {
+            return Err(FinancialErrorV1::InvalidInput("spot fill"));
+        }
+        let base_amount = self.plan.currencies[base.0 as usize]
+            .quantum
+            .amount(base_count)?;
+        let quote_spec = &self.plan.currencies[quote.0 as usize];
+        let quote_count = quote_spec.quantum.product_count(
+            &[
+                base_amount,
+                price,
+                quantbt_domain::quantity_contract::ExactDecimalV1::new(-1, 0)?,
+            ],
+            quote_spec.rounding,
+        )?;
+        if quote_count == 0 {
+            return Err(FinancialErrorV1::InvalidInput("zero rounded notional"));
+        }
+        Ok(if base_count > 0 {
+            (
+                ResourceAmountV1 {
+                    currency: quote,
+                    count: negate(quote_count)?,
+                },
+                ResourceAmountV1 {
+                    currency: base,
+                    count: base_count,
+                },
+            )
+        } else {
+            (
+                ResourceAmountV1 {
+                    currency: base,
+                    count: negate(base_count)?,
+                },
+                ResourceAmountV1 {
+                    currency: quote,
+                    count: quote_count,
+                },
+            )
+        })
+    }
+
     pub(crate) fn stage_operation(
         &self,
         journal: &mut FinancialJournalV1,
@@ -313,49 +366,8 @@ impl FinancialAccountV1 {
                 base_count,
                 price,
             } => {
-                self.validate_key((*account, *base))?;
-                self.validate_key((*account, *quote))?;
-                if base == quote || *base_count == 0 || decimal_float(*price)? <= 0.0 {
-                    return Err(FinancialErrorV1::InvalidInput("spot fill"));
-                }
-                let base_amount = self.plan.currencies[base.0 as usize]
-                    .quantum
-                    .amount(*base_count)?;
-                let quote_spec = &self.plan.currencies[quote.0 as usize];
-                let quote_count = quote_spec.quantum.product_count(
-                    &[
-                        base_amount,
-                        *price,
-                        quantbt_domain::quantity_contract::ExactDecimalV1::new(-1, 0)?,
-                    ],
-                    quote_spec.rounding,
-                )?;
-                if quote_count == 0 {
-                    return Err(FinancialErrorV1::InvalidInput("zero rounded notional"));
-                }
-                let (spent, received) = if *base_count > 0 {
-                    (
-                        ResourceAmountV1 {
-                            currency: *quote,
-                            count: negate(quote_count)?,
-                        },
-                        ResourceAmountV1 {
-                            currency: *base,
-                            count: *base_count,
-                        },
-                    )
-                } else {
-                    (
-                        ResourceAmountV1 {
-                            currency: *base,
-                            count: negate(*base_count)?,
-                        },
-                        ResourceAmountV1 {
-                            currency: *quote,
-                            count: quote_count,
-                        },
-                    )
-                };
+                let (spent, received) =
+                    self.spot_fill_resources(*account, *base, *quote, *base_count, *price)?;
                 self.spend(journal, op, *account, spent, mode, false)?;
                 journal.change(
                     self,

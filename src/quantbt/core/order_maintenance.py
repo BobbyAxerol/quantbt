@@ -1,4 +1,4 @@
-"""Explicit maintenance authority on a native linear position."""
+"""Explicit maintenance authority on a native derivative position."""
 from dataclasses import replace
 
 from .carry import FUNDING_PAIR_KINDS, CarryBundle, CarryEvent
@@ -224,9 +224,11 @@ def required_capabilities(request):
         profile = rules.get(account)
         if (account not in request.accounts or binding is None or binding.kind != "position"
                 or binding.instrument >= len(request.instruments)
-                or request.instruments[binding.instrument].product != "linear" or profile is None
-                or event.available_at < orders.started_at):
-            raise ValueError("maintenance IOC must bind an owned linear position and gross risk")
+                or profile is None or event.available_at < orders.started_at):
+            raise ValueError("maintenance IOC must bind an owned position and risk profile")
+        product = request.instruments[binding.instrument].product
+        if product != "linear" and (profile.method != "okx_options_margin" or product != "premium"):
+            raise ValueError("maintenance IOC must bind an owned qualified derivative position")
         if cross_minute and joint and (account != request.accounts[0]
                 or not bar_profile.execution_open_at < event.available_at < bar_profile.execution_end_at
                 or (event.available_at - bar_profile.execution_open_at) % _MINUTE_NS == 0):
@@ -237,6 +239,9 @@ def required_capabilities(request):
         portfolio = type(profile) is PortfolioMarginRiskProfileV1
         if portfolio and (active_bar or orders.profile.submit_latency_ns or plan is not None):
             raise ValueError("joint portfolio maintenance requires an immediate ordinary IOC")
+        if (profile.method in ("binance_account_margin", "okx_options_margin")
+                and (active_bar or orders.profile.submit_latency_ns or plan is not None)):
+            raise ValueError("venue account margin maintenance requires an immediate ordinary IOC")
         group = ((True, profile.pool_id) if portfolio or type(profile) is CrossMarginRiskProfileV1
                  else (False, account))
         key = group, event.available_at

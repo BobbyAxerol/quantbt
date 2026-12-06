@@ -6,7 +6,7 @@ This module performs no valuation, matching, borrowing or liquidation.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, replace, replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -141,6 +141,67 @@ class VenueLinearRiskProfileV1(RiskProfile):
     method: str = field(default="venue_linear", init=False)
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class BinanceFuturesMarginV1:
+    schedule: MaintenanceScheduleV1
+    initial_rate: float
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class BinanceLoanMarginV1:
+    currency: int
+    initial_rate: float
+    maintenance_rate: float
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class BinanceAccountRiskProfileV1(RiskProfile):
+    """Unified portfolio margin with individually qualified asset and product schedules."""
+
+    source_sha256: str
+    policy_sha256: str
+    futures: tuple[BinanceFuturesMarginV1, ...]
+    loans: tuple[BinanceLoanMarginV1, ...] = ()
+    method: str = field(default="binance_account_margin", init=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxOptionChargeV1:
+    instrument: int
+    long_per_lot_usd: float
+    short_per_lot_usd: float
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxStressGroupsV1:
+    mr1: tuple[int, ...]
+    mr2: tuple[int, ...]
+    mr3: tuple[int, ...]
+    mr4: tuple[int, ...]
+    mr5: tuple[int, ...]
+    mr6: tuple[int, ...]
+    mr9: tuple[int, ...]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxOptionRiskUnitV1:
+    unit_id: int
+    contracts: tuple[OkxOptionChargeV1, ...]
+    stress: OkxStressGroupsV1
+    maximum_raw_charge_usd: float
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OkxOptionsRiskProfileV1(RiskProfile):
+    """Account risk from qualified fixed-cutoff option premiums and stress marks."""
+
+    source_sha256: str
+    policy_sha256: str
+    anchor: RiskFrame
+    units: tuple[OkxOptionRiskUnitV1, ...]
+    method: str = field(default="okx_options_margin", init=False)
+
+
 @dataclass(frozen=True, slots=True)
 class RiskScenario:
     scenario_id: int
@@ -222,7 +283,7 @@ class RiskFactorBand:
 class RiskRequest:
     frame: RiskFrame
     profiles: tuple[RiskProfile | CrossMarginRiskProfileV1 | TieredMaintenanceRiskProfileV1
-                    | PortfolioMarginRiskProfileV1 | VenueLinearRiskProfileV1, ...]
+                    | PortfolioMarginRiskProfileV1 | VenueLinearRiskProfileV1 | BinanceAccountRiskProfileV1 | OkxOptionsRiskProfileV1, ...]
     scenarios: tuple[RiskScenario, ...] = ()
     obligations: tuple[RiskObligation, ...] = ()
     horizons: tuple[int, ...] = ()
@@ -233,6 +294,106 @@ class RiskRequest:
 
 PORTFOLIO_MARGIN_CAPABILITY = "financial_joint_portfolio_margin_v1"
 VENUE_LINEAR_CAPABILITY = "financial_venue_linear_admission_v1"
+BINANCE_ACCOUNT_MARGIN_CAPABILITY = "financial_binance_account_margin_v1"
+
+
+OKX_OPTIONS_MARGIN_CAPABILITY = "financial_okx_options_margin_v1"
+
+
+def uses_okx_options_margin(request):
+    if request is None:
+        return False
+    if any((type(profile) is OkxOptionsRiskProfileV1) != (profile.method == "okx_options_margin")
+           for profile in request.profiles):
+        raise ValueError("OKX options margin requires an exact OkxOptionsRiskProfileV1")
+    return any(type(profile) is OkxOptionsRiskProfileV1 for profile in request.profiles)
+
+
+def required_okx_options_capabilities(financial):
+    from ..contracts._shared import require_digest
+    from .financial_audit import FinancialAuditedReplayRequestV2
+    from .order_risk_observations import OrderRiskObservationPlanV2
+
+    orders = financial.order_bundle
+    initial = None if orders is None else orders.initial_risk
+    terminal = financial.risk_request
+    live, report = uses_okx_options_margin(initial), uses_okx_options_margin(terminal)
+    if not live and not report:
+        return ()
+    carry = () if financial.carry_bundle is None else financial.carry_bundle.events
+    if (not live or not report or type(financial) is not FinancialAuditedReplayRequestV2
+            or financial.admission != "model_proposal" or len(financial.accounts) != 1
+            or type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
+            or not orders.instruments or orders.recorded_reports or orders.fee_profiles
+            or any(binding.kind != "position" for binding in orders.instruments)
+            or any(currency.principal_limit for currency in financial.currencies)
+            or any((orders.liquidity_bundle, orders.algorithm_bundle, orders.package_bundle,
+                    orders.business_response_plan, orders.definition_events, financial.operations,
+                    financial.product_bundle, financial.observation_plan))
+            or any(row.kind not in ("mark", "fx", "order_maintenance_ioc_v1") for row in carry)
+            or any(row.product not in ("linear", "premium") for row in financial.instruments)):
+        raise ValueError("OKX options margin requires audited V2 net derivatives and a fixed stress grid")
+    if (len(initial.profiles) != 1 or initial.profiles != terminal.profiles
+            or terminal.frame.as_of != financial.as_of or not initial.scenarios
+            or tuple(replace(s, frame=replace(s.frame, as_of=terminal.frame.as_of)) for s in initial.scenarios)
+            != terminal.scenarios
+            or any(r.frame.risk_currency != financial.reporting_currency or r.obligations
+                   or r.commitments or r.planner is not None or r.factor_bands for r in (initial, terminal))):
+        raise ValueError("OKX options margin requires the same policy and stress grid for admission and valuation")
+    profile = initial.profiles[0]
+    require_digest(profile.source_sha256)
+    require_digest(profile.policy_sha256)
+    if type(profile.units) is not tuple or any(
+        type(unit) is not OkxOptionRiskUnitV1 or type(unit.stress) is not OkxStressGroupsV1
+        or type(unit.contracts) is not tuple or any(type(row) is not OkxOptionChargeV1 for row in unit.contracts)
+        for unit in profile.units
+    ):
+        raise ValueError("OKX options margin requires typed risk units and contract charges")
+    return (OKX_OPTIONS_MARGIN_CAPABILITY, "financial_stream_committed_risk_report_v1")
+
+
+def uses_binance_account_margin(request):
+    if request is None:
+        return False
+    if any((type(profile) is BinanceAccountRiskProfileV1) != (profile.method == "binance_account_margin")
+           for profile in request.profiles):
+        raise ValueError("Binance account margin requires an exact BinanceAccountRiskProfileV1")
+    return any(type(profile) is BinanceAccountRiskProfileV1 for profile in request.profiles)
+
+
+def required_binance_account_capabilities(financial):
+    from ..contracts._shared import require_digest
+    from .financial_audit import FinancialAuditedReplayRequestV2
+    from .order_risk_observations import OrderRiskObservationPlanV2
+
+    orders = financial.order_bundle
+    initial = None if orders is None else orders.initial_risk
+    terminal = financial.risk_request
+    live, report = uses_binance_account_margin(initial), uses_binance_account_margin(terminal)
+    if not live and not report:
+        return ()
+    if (not live or not report or type(financial) is not FinancialAuditedReplayRequestV2
+            or financial.admission != "model_proposal" or len(financial.accounts) != 1
+            or type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
+            or not orders.instruments or orders.recorded_reports or orders.fee_profiles
+            or any((orders.liquidity_bundle, orders.algorithm_bundle, orders.package_bundle,
+                    orders.business_response_plan, orders.definition_events,
+                    financial.product_bundle, financial.observation_plan))
+            or any(instrument.product != "linear" or instrument.price_domain != "positive"
+                   for instrument in financial.instruments)):
+        raise ValueError("Binance account margin requires ordinary native spot or USD-M orders on one audited net account")
+    if (len(initial.profiles) != 1 or initial.profiles != terminal.profiles
+            or terminal.frame.as_of != financial.as_of
+            or any(r.frame.risk_currency != financial.reporting_currency or r.scenarios or r.obligations
+                   or r.commitments or r.planner is not None or r.factor_bands for r in (initial, terminal))):
+        raise ValueError("Binance account margin requires the same policy at admission and valuation")
+    profile = initial.profiles[0]
+    require_digest(profile.source_sha256)
+    require_digest(profile.policy_sha256)
+    if (type(profile.futures) is not tuple or any(type(row) is not BinanceFuturesMarginV1 for row in profile.futures)
+            or type(profile.loans) is not tuple or any(type(row) is not BinanceLoanMarginV1 for row in profile.loans)):
+        raise ValueError("Binance account margin schedules require typed futures and loan rules")
+    return (BINANCE_ACCOUNT_MARGIN_CAPABILITY, "financial_stream_committed_risk_report_v1")
 
 
 def uses_venue_linear(request):

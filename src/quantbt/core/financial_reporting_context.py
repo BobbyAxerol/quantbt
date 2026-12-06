@@ -1,6 +1,14 @@
 """Pure immutable request context shared by execution provenance and reports."""
 import json
 from .order_risk_observations import RecordedOrderRiskObservationPlanV1, RECORDED_RISK_STATUS
+from .risk import uses_binance_account_margin, uses_okx_options_margin
+
+
+def _account_venue_margin(risk):
+    return uses_binance_account_margin(risk) or uses_okx_options_margin(risk)
+
+
+_ACCOUNT_MARGIN_STATUS = "MODELED_NATIVE_VENUE_ACCOUNT_ADMISSION_V1"
 
 
 def risk_configuration_json(request):
@@ -9,6 +17,7 @@ def risk_configuration_json(request):
     risk = orders.initial_risk if recorded else request.risk_request
     if risk is None:
         return None
+    venue = _account_venue_margin(risk)
     profiles = []
     for profile in risk.profiles:
         margin = profile.margin
@@ -16,6 +25,8 @@ def risk_configuration_json(request):
             "account": int(profile.account), "profile_id": int(profile.profile_id),
             "revision": int(profile.revision), "method": str(profile.method),
             **({"pool_id": profile.pool_id} if profile.method == "cross_gross" else {}),
+            **({"source_sha256": profile.source_sha256, "policy_sha256": profile.policy_sha256}
+               if profile.method in ("binance_account_margin", "okx_options_margin") else {}),
             "effective_at": int(profile.effective_at), "available_at": int(profile.available_at),
             "maximum_age_ns": int(profile.maximum_age_ns),
             "margin": {key: float(getattr(margin, key)) for key in (
@@ -32,6 +43,9 @@ def risk_configuration_json(request):
         "operation_ids": [int(op.operation_id) for op in row.operations],
         "capacities": [{"operation_id": int(c.operation_id), "maximum_abs_count": int(c.maximum_abs_count)} for c in row.capacities],
     } for row in planner.actions]
+    execution_status = RECORDED_RISK_STATUS if recorded else "INTEGRATION_PENDING_Q121_08_11_12"
+    if venue:
+        execution_status = _ACCOUNT_MARGIN_STATUS
     return json.dumps({
         "schema_version": 1, "source_role": "SUPPLIED_MODEL_NOT_VENUE_CERTIFICATE",
         "risk_currency": int(risk.frame.risk_currency), "as_of": int(request.as_of if recorded else risk.frame.as_of),
@@ -39,7 +53,7 @@ def risk_configuration_json(request):
         "profiles": profiles, "scenario_ids": [int(s.scenario_id) for s in risk.scenarios],
         "action_definitions": actions, "retry_budget": None if planner is None else int(planner.retry_budget),
         "ranking": ["priority ascending", "maintenance deficit reduction descending", "currency shortfall reduction descending", "actual fee cost ascending", "action ID ascending"],
-        "actual_execution": RECORDED_RISK_STATUS if recorded else "INTEGRATION_PENDING_Q121_08_11_12",
+        "actual_execution": execution_status,
     }, sort_keys=True, allow_nan=False)
 
 

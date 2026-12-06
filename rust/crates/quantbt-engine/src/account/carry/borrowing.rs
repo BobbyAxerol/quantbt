@@ -129,7 +129,12 @@ impl CarrySessionV1 {
                             },
                         },
                     )?);
-                    trace.amount_count = *count;
+                    if self.binance_borrow_allowed(account, event.available_at, operations)? {
+                        trace.amount_count = *count;
+                    } else {
+                        operations.pop();
+                        trace.disposition = CarryDispositionV1::Rejected;
+                    }
                 }
             }
             A::Accrue { capitalize, .. } => {

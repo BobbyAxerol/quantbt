@@ -47,7 +47,8 @@ pub(super) fn check_source(carry: Option<&CarryBundleV1>, source: &str) -> PyRes
 }
 fn set_risk_report_horizon(risk: &mut RiskRequestV1, at: i64) {
     risk.frame.as_of = at;
-    if risk.uses_joint_portfolio_margin() {
+    if risk.uses_joint_portfolio_margin() || risk.profiles.iter().any(|p| p.method.is_okx_options())
+    {
         for scenario in &mut risk.scenarios {
             scenario.frame.as_of = at;
         }

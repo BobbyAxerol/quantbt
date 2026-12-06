@@ -31,6 +31,13 @@ impl CarrySessionV1 {
         if !self.state.products.managed.is_empty() {
             request.frame = self.product_frame(&self.state, &request.frame, self.frame.as_of);
         }
+        if request
+            .profiles
+            .iter()
+            .any(|row| row.method.is_binance_account() || row.method.is_okx_options())
+        {
+            self.pending_order_risk(&mut request, None, &[], |_| true)?;
+        }
         assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)
     }
 

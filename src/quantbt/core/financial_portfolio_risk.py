@@ -64,6 +64,24 @@ class FinancialPortfolioVenueLinearRiskPointV1(FinancialPortfolioRiskPointV1):
 
 
 @dataclass(frozen=True, slots=True)
+class FinancialPortfolioBinanceAccountRiskPointV1(FinancialPortfolioVenueLinearRiskPointV1):
+    @property
+    def liquidation_headroom(self) -> float | None:
+        if not self.available or self.eligible_collateral is None or self.maintenance_margin is None:
+            return None
+        return self.eligible_collateral - 1.05 * self.maintenance_margin
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialPortfolioOkxOptionsRiskPointV1(FinancialPortfolioVenueLinearRiskPointV1):
+    @property
+    def liquidation_headroom(self) -> float | None:
+        if not self.available or self.eligible_collateral is None or self.maintenance_margin is None:
+            return None
+        return self.eligible_collateral - self.maintenance_margin
+
+
+@dataclass(frozen=True, slots=True)
 class FinancialPortfolioCompletionV1:
     mask: int
     commitment_ids: tuple[int, ...]
@@ -127,8 +145,10 @@ def _point(snapshot, account):
         positions = tuple(sorted(net.items()))
         point = FinancialPortfolioHedgeRiskPointV1
         extras["position_side_lots"] = tuple(physical)
-    if row["method"] == "VenueLinear":
-        point = FinancialPortfolioVenueLinearRiskPointV1
+    if row["method"] in ("VenueLinear", "BinanceAccount", "OkxOptions"):
+        point = {"BinanceAccount": FinancialPortfolioBinanceAccountRiskPointV1,
+                 "OkxOptions": FinancialPortfolioOkxOptionsRiskPointV1,
+                 "VenueLinear": FinancialPortfolioVenueLinearRiskPointV1}[row["method"]]
         extras.update(
             venue_policy=row["venue_policy"], venue_source_sha256=row["venue_source_sha256"],
             venue_policy_sha256=row["venue_policy_sha256"],
@@ -165,7 +185,8 @@ def financial_portfolio_risk_snapshot(result, *, account, required_profile=None,
     if type(account) is not int or not 0 <= account < 2**32:
         raise ValueError("account requires an exact native uint32 identifier")
     if required_profile is not None and (type(required_profile) is not str or
-            required_profile not in ("gross", "scenario", "venue_pm", "venue_linear")):
+            required_profile not in ("gross", "scenario", "venue_pm", "venue_linear", "binance_account_margin",
+                                     "okx_options_margin")):
         raise ValueError("unsupported required portfolio risk profile")
     if venue_evidence is not None:
         if required_profile != "venue_pm":
@@ -185,6 +206,8 @@ def financial_portfolio_risk_snapshot(result, *, account, required_profile=None,
     else:
         method = "gross" if actual.margin_pool_id is not None else {
             "Gross": "gross", "Scenario": "scenario", "VenueLinear": "venue_linear",
+            "BinanceAccount": "binance_account_margin",
+            "OkxOptions": "okx_options_margin",
         }.get(actual.method)
     if required_profile is not None and required_profile != method:
         raise ContractError("PORTFOLIO_RISK_PROFILE_MISMATCH", "required_profile",

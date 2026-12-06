@@ -12,7 +12,7 @@ use crate::{
             FinancialAdmissionV1, FinancialErrorV1, FinancialProductV1, FinancialResult,
             PositionSideV1,
         },
-        risk::{assess_risk_on_modeled_bar, assess_risk_v1},
+        risk::{RiskMethodV1, assess_risk_on_modeled_bar, assess_risk_v1},
     },
     orders::execution_v1::*,
     session::causal_clock::ActorV1,
@@ -43,10 +43,18 @@ impl CarrySessionV1 {
         let OrderInstrumentKindV1::Position { instrument } = binding.kind else {
             return invalid("maintenance IOC requires a native position");
         };
-        if self.account.plan.instruments[instrument.0 as usize].product
-            != FinancialProductV1::Linear
+        let risk = orders.risk.as_ref().ok_or(FinancialErrorV1::InvalidInput(
+            "maintenance IOC requires configured risk",
+        ))?;
+        let okx = risk
+            .profiles
+            .iter()
+            .any(|p| p.account == authority.account && p.method.is_okx_options());
+        let product = self.account.plan.instruments[instrument.0 as usize].product;
+        if !(product == FinancialProductV1::Linear
+            || (okx && product == FinancialProductV1::Premium && modeled_seal.is_none()))
         {
-            return invalid("maintenance IOC requires a linear position");
+            return invalid("maintenance IOC requires a qualified derivative position");
         }
         if self.hedge_order_side(authority.order_id)? != position_side
             || (position_side == PositionSideV1::Net
@@ -81,9 +89,6 @@ impl CarrySessionV1 {
                 }
             }
         }
-        let risk = orders.risk.as_ref().ok_or(FinancialErrorV1::InvalidInput(
-            "maintenance IOC requires configured risk",
-        ))?;
         let margin_pool = pool_id(risk, authority.account);
         let delayed = orders.profile.submit_latency_ns > 0
             || orders
@@ -115,7 +120,16 @@ impl CarrySessionV1 {
                 return Ok(None);
             }
         }
-        let request = self.current_order_risk_request(risk, at)?;
+        let mut request = self.current_order_risk_request(risk, at)?;
+        if risk
+            .profiles
+            .iter()
+            .any(|profile| profile.method.is_binance_account())
+        {
+            self.pending_order_risk(&mut request, Some(authority.order_id), &[], |account| {
+                account == authority.account
+            })?;
+        }
         let ladder = self.liquidity_ladder()?;
         let snapshot = if let Some(seal_at) = modeled_seal
             && self.account.last_available_at.is_some_and(|ts| ts > at)
@@ -148,7 +162,18 @@ impl CarrySessionV1 {
         else {
             return Ok(None);
         };
-        if physical.flags.unavailable || deficit <= tolerance(eligible, maintenance) {
+        let breached = if physical
+            .method
+            .as_ref()
+            .is_some_and(RiskMethodV1::is_binance_account)
+        {
+            maintenance > 0.0 && eligible <= 1.05 * maintenance
+        } else if okx {
+            maintenance > 0.0 && eligible <= maintenance
+        } else {
+            deficit > tolerance(eligible, maintenance)
+        };
+        if physical.flags.unavailable || !breached {
             return Ok(None);
         }
         let size = lots

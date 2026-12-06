@@ -36,31 +36,57 @@ pub(crate) fn lower_request(
     crate::product_request::merge(request, &native.valuation, &mut carry)?;
     let mut risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
     let initial = crate::order_request::initial_risk(request, &native)?;
+    let binance_account = [&initial, &risk]
+        .into_iter()
+        .flatten()
+        .any(|r| r.profiles.iter().any(|p| p.method.is_binance_account()));
+    let okx_options = [&initial, &risk]
+        .into_iter()
+        .flatten()
+        .any(|r| r.profiles.iter().any(|p| p.method.is_okx_options()));
     let venue = [&initial, &risk]
         .into_iter()
         .flatten()
-        .any(|r| r.profiles.iter().any(|p| p.method.is_venue_linear()));
+        .any(|r| r.profiles.iter().any(|p| p.method.is_venue_admission()));
     if venue {
         let matching = initial.as_ref().zip(risk.as_ref()).is_some_and(|(a, b)| {
             a.profiles.len() == 1
                 && a.profiles == b.profiles
                 && b.frame.as_of == native.valuation.as_of
-                && a.profiles[0].method.is_venue_linear()
+                && a.profiles[0].method.is_venue_admission()
+                && a.scenarios.len() == b.scenarios.len()
+                && a.scenarios.iter().zip(&b.scenarios).all(|(a, b)| {
+                    let mut a = a.clone();
+                    a.frame.as_of = b.frame.as_of;
+                    a == *b
+                })
         });
         if !matching
             || !committed_stream_risk
             || audit.is_none()
             || !native.operations.is_empty()
             || working.is_some()
-            || carry.iter().flat_map(|bundle| &bundle.events).any(|event| {
-                !matches!(
-                    event.action,
-                    CarryActionV1::MarkObservation { .. } | CarryActionV1::FxObservation { .. }
-                )
-            })
+            || carry
+                .iter()
+                .flat_map(|bundle| &bundle.events)
+                .any(|event| match &event.action {
+                    CarryActionV1::MarkObservation { .. } | CarryActionV1::FxObservation { .. } => {
+                        false
+                    }
+                    CarryActionV1::BorrowTerms { terms, .. } => {
+                        !binance_account || terms.law.order_quota().is_some()
+                    }
+                    CarryActionV1::Borrow { .. }
+                    | CarryActionV1::Repay { .. }
+                    | CarryActionV1::Accrue { .. } => !binance_account,
+                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_)) => {
+                        !binance_account && !okx_options
+                    }
+                    _ => true,
+                })
         {
             return Err(PyValueError::new_err(
-                "venue linear margin requires one immutable audited V2 policy with mark and FX inputs",
+                "venue margin requires one immutable audited V2 policy with qualified actions and prices",
             ));
         }
     }

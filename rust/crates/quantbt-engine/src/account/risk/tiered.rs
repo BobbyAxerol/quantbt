@@ -89,6 +89,17 @@ pub(super) fn maintenance_terms<'a>(
     physical: AccountId,
     schedule: &'a RiskMaintenanceScheduleV1,
 ) -> FinancialResult<Option<(f64, Option<&'a RiskMaintenanceTierV1>)>> {
+    maintenance_for_instrument(account, valuation, frame, physical, schedule, true)
+}
+
+pub(super) fn maintenance_for_instrument<'a>(
+    account: &FinancialAccountV1,
+    valuation: &FinancialValuationV1,
+    frame: &FinancialValuationFrameV1,
+    physical: AccountId,
+    schedule: &'a RiskMaintenanceScheduleV1,
+    strict_scope: bool,
+) -> FinancialResult<Option<(f64, Option<&'a RiskMaintenanceTierV1>)>> {
     let mut gross_lots = 0_i64;
     let mut gross_units = 0.0;
     for position in valuation
@@ -98,7 +109,10 @@ pub(super) fn maintenance_terms<'a>(
     {
         let (_, instrument, _) = split_position_key_v1(position.key)?;
         if instrument != schedule.instrument {
-            return invalid("position outside the tiered maintenance scope");
+            if strict_scope {
+                return invalid("position outside the tiered maintenance scope");
+            }
+            continue;
         }
         gross_lots = gross_lots
             .checked_add(account.state.positions[&position.key].lots.abs())

@@ -212,12 +212,14 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                     .map(|d| d.product),
                 OrderInstrumentKindV1::Spot { .. } => None,
             });
-        if product != Some(FinancialProductV1::Linear) {
-            return invalid("maintenance IOC requires a declared linear instrument");
-        }
         let Some(owner) = risk.profiles.iter().find(|p| p.account == check.account) else {
-            return invalid("maintenance IOC requires an owned gross risk profile");
+            return invalid("maintenance IOC requires an owned risk profile");
         };
+        if !(product == Some(FinancialProductV1::Linear)
+            || (owner.method.is_okx_options() && product == Some(FinancialProductV1::Premium)))
+        {
+            return invalid("maintenance IOC requires a qualified derivative instrument");
+        }
         if let CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide {
             position_side, ..
         }) = &event.action
@@ -274,6 +276,13 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         }
         let group = match owner.method {
             RiskMethodV1::Gross | RiskMethodV1::TieredGross(_) => {
+                (false, u64::from(check.account.0))
+            }
+            RiskMethodV1::BinanceAccount(_) | RiskMethodV1::OkxOptions(_)
+                if modeled_bounds.is_none()
+                    && business_plan.is_none()
+                    && profile.submit_latency_ns == 0 =>
+            {
                 (false, u64::from(check.account.0))
             }
             RiskMethodV1::CrossGross(id) => (true, id),

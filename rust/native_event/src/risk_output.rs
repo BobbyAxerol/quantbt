@@ -83,6 +83,10 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
                 "TieredGross".to_owned()
             } else if m.is_venue_linear() {
                 "VenueLinear".to_owned()
+            } else if m.is_binance_account() {
+                "BinanceAccount".to_owned()
+            } else if m.is_okx_options() {
+                "OkxOptions".to_owned()
             } else {
                 format!("{m:?}")
             }
@@ -111,6 +115,47 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
             components.set_item("mark", venue.mark)?;
             components.set_item("asset_index", venue.asset_index)?;
             components.set_item("notional_usd", venue.notional_usd)?;
+            d.set_item("venue_components", components)?;
+        }
+    }
+    if let Some(RiskMethodV1::BinanceAccount(policy)) = &u.method {
+        d.set_item("venue_policy", "binance_account_usdm_spot_margin_v1")?;
+        d.set_item("venue_source_sha256", &policy.source_sha256)?;
+        d.set_item("venue_policy_sha256", &policy.policy_sha256)?;
+        if let Some(venue) = &u.binance_account {
+            let components = PyDict::new(py);
+            for (name, value) in [
+                ("equity_before_open_loss_usd", venue.equity_before_open_loss),
+                ("open_loss_usd", venue.open_loss),
+                ("futures_initial_margin_usd", venue.futures_initial_margin),
+                (
+                    "futures_maintenance_margin_usd",
+                    venue.futures_maintenance_margin,
+                ),
+                ("loan_initial_margin_usd", venue.loan_initial_margin),
+                ("loan_maintenance_margin_usd", venue.loan_maintenance_margin),
+            ] {
+                components.set_item(name, value)?;
+            }
+            d.set_item("venue_components", components)?;
+        }
+    }
+    if let Some(RiskMethodV1::OkxOptions(policy)) = &u.method {
+        use quantbt_engine::account::risk::OKX_STRESS_COMPONENTS;
+        d.set_item("venue_policy", "okx_derivatives_declared_stress_v1")?;
+        d.set_item("venue_source_sha256", &policy.source_sha256)?;
+        d.set_item("venue_policy_sha256", &policy.policy_sha256)?;
+        if let Some(report) = &u.okx_options {
+            let components = PyDict::new(py);
+            for row in &report.units {
+                for (name, amount) in OKX_STRESS_COMPONENTS
+                    .into_iter()
+                    .zip(row.stresses)
+                    .chain([("MR7", row.reduction_floor), ("MM", row.maintenance_margin)])
+                {
+                    components.set_item(format!("unit_{}_{}_usd", row.unit_id, name), amount)?;
+                }
+            }
             d.set_item("venue_components", components)?;
         }
     }

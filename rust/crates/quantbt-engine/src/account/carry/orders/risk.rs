@@ -157,14 +157,6 @@ impl CarrySessionV1 {
             Some(id) => pool_admission::pool_id(template, account) == Some(id),
             None => account_scope.is_none_or(|selected| selected == account),
         };
-        let mut used_ids = BTreeSet::new();
-        for operation in &operations {
-            used_ids.insert(operation.operation_id);
-            used_ids.insert(operation.source_event_id);
-        }
-        let mut next_id = orders.next_operation;
-        let mut reductions = Vec::new();
-        let mut repriced_pending = false;
         // A native maintenance visit checks an immediate reduce-only execution
         // against committed pool state. Other traders keep their reserves and
         // their working orders are risk-checked at their own execution visit.
@@ -173,13 +165,128 @@ impl CarrySessionV1 {
             && self.hedge_scopes().count() == 2
             && candidate.place.reduce_only
             && candidate.place.tif == OrderTimeInForceV1::Ioc;
-        // Logical no-ops still consume slots, although they have no mask bit.
-        let mut logical_commitments = 1_usize;
-        for handle in orders
-            .indexes
-            .active_priority_iter()
-            .take_while(|_| !committed_only)
+        let (mut reductions, repriced_pending) = if committed_only {
+            (Vec::new(), false)
+        } else {
+            self.pending_order_risk(&mut request, excluded_order_id, &operations, in_scope)?
+        };
+        let candidate_bit = 1_usize << request.commitments.len();
+        if candidate.place.reduce_only
+            && let OrderInstrumentKindV1::Position { instrument } =
+                self.order_binding(candidate)?.kind
         {
+            reductions.push(ReduceOnlyCompletion {
+                bit: candidate_bit,
+                position: position_key_v1(
+                    physical,
+                    instrument,
+                    self.hedge_order_side(candidate.place.order_id)?,
+                )?,
+            });
+        }
+        let candidate_id = (0..=RISK_MAX_COMMITMENTS_V1 as u64)
+            .find(|id| {
+                request
+                    .commitments
+                    .iter()
+                    .all(|packet| packet.commitment_id != *id)
+            })
+            .ok_or(FinancialErrorV1::Capacity)?;
+        let ladder = self.liquidity_ladder()?;
+        let spot_candidate = request
+            .profiles
+            .iter()
+            .any(|p| p.method.is_binance_account())
+            && operations
+                .iter()
+                .any(|op| matches!(op.kind, FinancialOperationKindV1::SpotFill { .. }));
+        let before_candidate = if spot_candidate {
+            Some(assess_risk_v1(&self.account, &request, &ladder)?)
+        } else {
+            None
+        };
+        request.commitments.push(RiskCommitmentV1 {
+            commitment_id: candidate_id,
+            account: physical,
+            operations,
+            initial_charge: 0.0,
+            maintenance_charge: 0.0,
+        });
+        let report = assess_risk_v1(&self.account, &request, &ladder)?;
+        check_reduce_only_completions(&report, &reductions)?;
+        // Q121-07 enumerates masks in ascending order, with the candidate last
+        // in each packet sequence. No extra account-fork loop is needed here.
+        for mask in 0..candidate_bit {
+            let before = completion(before_candidate.as_ref().unwrap_or(&report), mask)?;
+            let working = completion(&report, mask)?;
+            let after = completion(&report, mask | candidate_bit)?;
+            if !candidate.place.reduce_only
+                && before
+                    .units
+                    .iter()
+                    .any(|unit| unit.account == physical && binance_reduce_only(unit))
+            {
+                return invalid("venue Binance uniMMR requires reduce-only");
+            }
+            if spot_candidate {
+                check_transition(before, working, account_scope)?;
+            }
+            if repriced_pending {
+                let standalone = pool.is_none();
+                let mut deficit = before
+                    .units
+                    .iter()
+                    .filter(|unit| in_scope(unit.account))
+                    .any(|unit| {
+                        (standalone
+                            && (unit.initial_shortfall != Some(0.0)
+                                || unit.maintenance_shortfall != Some(0.0)))
+                            || unit.liquidity.iter().any(|row| row.shortfall_count != 0)
+                    });
+                if let Some(id) = pool {
+                    let pooled = pool_admission::find_pool(before, id)?;
+                    deficit |= pooled.initial_shortfall != Some(0.0)
+                        || pooled.maintenance_shortfall != Some(0.0);
+                }
+                // A better pending price can remove a pre-existing deficit,
+                // changing whether the transition predicate admits a candidate.
+                if deficit {
+                    return invalid("pending SELL risk repricing requires deficit-free baselines");
+                }
+            }
+            if let Some(id) = pool {
+                pool_admission::check_pool_transition(before, after, id)?;
+            } else {
+                check_transition(before, after, account_scope)?;
+            }
+        }
+        Ok(())
+    }
+    fn pending_order_risk(
+        &self,
+        request: &mut RiskRequestV1,
+        excluded_order_id: Option<u64>,
+        operations: &[FinancialOperationV1],
+        in_scope: impl Fn(quantbt_domain::ids::AccountId) -> bool,
+    ) -> FinancialResult<(Vec<ReduceOnlyCompletion>, bool)> {
+        let orders = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "order risk requires configured orders",
+            ))?;
+        let at = request.frame.as_of;
+        let mut used_ids = BTreeSet::new();
+        for operation in operations {
+            used_ids.insert(operation.operation_id);
+            used_ids.insert(operation.source_event_id);
+        }
+        let mut next_id = orders.next_operation;
+        let mut reductions = Vec::new();
+        let mut repriced_pending = false;
+        // Logical no-ops still consume slots, although they have no mask bit.
+        let mut logical_commitments = usize::from(excluded_order_id.is_some());
+        for handle in orders.indexes.active_priority_iter() {
             let pending = orders
                 .orders
                 .get(handle)
@@ -283,86 +390,67 @@ impl CarrySessionV1 {
                 maintenance_charge: 0.0,
             });
         }
-        let candidate_bit = 1_usize << request.commitments.len();
-        if candidate.place.reduce_only
-            && let OrderInstrumentKindV1::Position { instrument } =
-                self.order_binding(candidate)?.kind
-        {
-            reductions.push(ReduceOnlyCompletion {
-                bit: candidate_bit,
-                position: position_key_v1(
-                    physical,
-                    instrument,
-                    self.hedge_order_side(candidate.place.order_id)?,
-                )?,
-            });
-        }
-        let candidate_id = (0..=RISK_MAX_COMMITMENTS_V1 as u64)
-            .find(|id| {
-                request
-                    .commitments
+        Ok((reductions, repriced_pending))
+    }
+
+    pub(in crate::account::carry) fn binance_borrow_allowed(
+        &self,
+        account: quantbt_domain::ids::AccountId,
+        at: i64,
+        operations: &[FinancialOperationV1],
+    ) -> FinancialResult<bool> {
+        let Some(template) = self
+            .order_execution
+            .as_ref()
+            .and_then(|state| state.risk.as_deref())
+            .filter(|risk| {
+                risk.profiles
                     .iter()
-                    .all(|packet| packet.commitment_id != *id)
+                    .any(|profile| profile.method.is_binance_account())
             })
-            .ok_or(FinancialErrorV1::Capacity)?;
-        request.commitments.push(RiskCommitmentV1 {
-            commitment_id: candidate_id,
-            account: physical,
+        else {
+            return Ok(true);
+        };
+        let mut request = self.current_order_risk_request(template, at)?;
+        let (reductions, _) =
+            self.pending_order_risk(&mut request, None, operations, |owner| owner == account)?;
+        let mut fork = self.account.fork_checkpoint()?;
+        fork.apply(
             operations,
-            initial_charge: 0.0,
-            maintenance_charge: 0.0,
-        });
-        let report = assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)?;
-        check_reduce_only_completions(&report, &reductions)?;
-        // Q121-07 enumerates masks in ascending order, with the candidate last
-        // in each packet sequence. No extra account-fork loop is needed here.
-        for mask in 0..candidate_bit {
-            let before = completion(&report, mask)?;
-            let after = completion(&report, mask | candidate_bit)?;
-            if !candidate.place.reduce_only
-                && before.units.iter().any(|unit| {
-                    unit.account == physical
-                        && matches!(&unit.method, Some(RiskMethodV1::VenueLinear(policy))
-                        if matches!(policy.rules, RiskVenueLinearRulesV1::Binance(_)))
-                        && unit.venue_linear.as_ref().is_some_and(|row| {
-                            row.maintenance_margin_usd > 0.0
-                                && row.adjusted_equity_usd <= row.maintenance_margin_usd * 1.2
-                        })
-                })
-            {
-                return invalid("venue Binance uniMMR requires reduce-only");
-            }
-            if repriced_pending {
-                let standalone = pool.is_none();
-                let mut deficit = before
+            FinancialAdmissionV1::ModelProposal,
+            FinancialFaultV1::None,
+        )?;
+        let report = assess_risk_v1(&fork, &request, &self.liquidity_ladder_for(&fork)?)?;
+        if check_reduce_only_completions(&report, &reductions).is_err() {
+            return Ok(false);
+        }
+        Ok(report.completion_paths.iter().all(|path| {
+            path.snapshot.as_ref().is_some_and(|value| {
+                value
                     .units
                     .iter()
-                    .filter(|unit| in_scope(unit.account))
-                    .any(|unit| {
-                        (standalone
-                            && (unit.initial_shortfall != Some(0.0)
-                                || unit.maintenance_shortfall != Some(0.0)))
-                            || unit.liquidity.iter().any(|row| row.shortfall_count != 0)
-                    });
-                if let Some(id) = pool {
-                    let pooled = pool_admission::find_pool(before, id)?;
-                    deficit |= pooled.initial_shortfall != Some(0.0)
-                        || pooled.maintenance_shortfall != Some(0.0);
-                }
-                // A better pending price can remove a pre-existing deficit,
-                // changing whether the transition predicate admits a candidate.
-                if deficit {
-                    return invalid("pending SELL risk repricing requires deficit-free baselines");
-                }
-            }
-            if let Some(id) = pool {
-                pool_admission::check_pool_transition(before, after, id)?;
-            } else {
-                check_transition(before, after, account_scope)?;
-            }
-        }
-        Ok(())
+                    .filter(|unit| unit.account == account)
+                    .all(|unit| {
+                        !unit.flags.unavailable
+                            && !unit.flags.currency_shortfall
+                            && unit.initial_shortfall == Some(0.0)
+                            && unit.maintenance_shortfall == Some(0.0)
+                            && !binance_reduce_only(unit)
+                    })
+            })
+        }))
     }
+}
+
+fn binance_reduce_only(unit: &RiskUnitReportV1) -> bool {
+    let binance = matches!(&unit.method, Some(RiskMethodV1::BinanceAccount(_)))
+        || matches!(&unit.method, Some(RiskMethodV1::VenueLinear(policy))
+            if matches!(policy.rules, RiskVenueLinearRulesV1::Binance(_)));
+    binance
+        && unit
+            .maintenance_margin
+            .zip(unit.eligible_collateral)
+            .is_some_and(|(margin, equity)| margin > 0.0 && equity <= 1.2 * margin)
 }
 
 fn invalid<T>(message: &'static str) -> FinancialResult<T> {

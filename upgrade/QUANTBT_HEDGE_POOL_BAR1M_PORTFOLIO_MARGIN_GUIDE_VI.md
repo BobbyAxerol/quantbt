@@ -125,3 +125,24 @@ BAR1M nhiều settlement và nhiều mandate giữ cổng và fixture riêng.
 Phân biệt số liệu từ sàn với stress đã khai báo và depth mô phỏng.
 Kiểm roll-forward theo từng tranche và ghi nợ với owner, scope
 và ca cần chạy. [Guide BAR1M](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md)
+
+#### HP9c policy và authority
+
+| Route | Công thức và phạm vi |
+| --- | --- |
+| `BinanceAccountRiskProfileV1` | Tổng hợp vị thế linear USD-M, custody spot và nợ thực trên một account net. Haircut marginal theo net equity USD từng asset, sau UPL và nợ. Open Loss theo phần payment/receipt của working spot và tier tại completion mask. Borrow dùng terms, capacity và account margin trước posting. Ngưỡng 1,2 chặn tăng risk. IOC giảm vị thế được cấp quyền tại 1,05. |
+| `OkxOptionsRiskProfileV1` | Một account net, các risk unit được khai báo. Revalue vị thế native với scenario mark/FX tại anchor. MM mỗi unit là max của MR7 và max(MR1, MR2, MR6) cộng MR3/4/5/9. MR6 lấy nửa extreme loss đã khai báo. IM bằng 1,3 lần tổng MM. MR7 là phí/slippage đã khai báo theo side trong band đầu. Dùng IOC reduce-only có authority tại 100% MM. |
+
+Binance policy từ [uniMMR và Open Loss công khai](https://www.binance.com/en/support/faq/detail/4868b2f1aa6c4d08af973328462bb0bd).
+OKX policy từ [risk unit merge công khai](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge).
+R3/HP7 snapshot giữ tham số nền. Oracle HP9 dùng index, haircut và
+premium shock cố định để kiểm phép tính và cutoff. Nguồn shock và
+giá giảm vị thế do caller ghim. Risk và fill chạy lại trên mỗi trạng thái
+sổ. Các phạm vi dưới đây cần bằng chứng và exit riêng.
+
+| Debt · owner | Exit |
+| --- | --- |
+| OKX spot-in-use và MR8 · OMA/Q121 | Tính equity và delta offset cho các nhánh có/không spot theo holds, positive orders và negative orders. Ghim lending tier, potential loan, lãi, settlement debit và forced repay. Đối chiếu với Position Builder hoặc oracle cùng profile. |
+| Venue options grid và closeout · OMA/Q121 | Chứng minh producer cập nhật giá option/theta/vol/rate và MR7 scaling cùng cutoff. Kiểm exercise/expiry và ưu tiên hedge, giảm hợp đồng, quote và phí theo từng bước venue. |
+| Binance COIN-M và lending tiers rộng · OMA/Q121 | Kiểm notional nghịch đảo, giá index, margin của hợp đồng khác settlement và trình tự xử lý nợ. Đối chiếu tier nhiều bậc và auto-fund/liquidation có authority cùng account. |
+| Composition nâng cao BAR1M · OMA/Q121 | Kiểm nhiều mandate trên cùng fixture nhiều settlement, quyền dùng chung một depth feed và thứ tự khi nhiều mandate đến cùng cursor. Hai capability HP9 có oracle riêng theo profile. |

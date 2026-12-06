@@ -26,7 +26,7 @@ impl CarrySessionV1 {
                 .profiles
                 .as_slice()
                 .first()
-                .is_some_and(|p| p.method.is_venue_linear())
+                .is_some_and(|p| p.method.is_venue_admission())
             && risk.profiles.len() == 1;
         let joint = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2
             && risk
@@ -34,6 +34,7 @@ impl CarrySessionV1 {
                 .iter()
                 .all(|profile| profile.method.is_pooled_scenario())
             && !risk.scenarios.is_empty();
+        let options = venue && risk.profiles[0].method.is_okx_options();
         if orders.risk_observations.is_some()
             || risk.frame.as_of != at
             || (!recorded && !self.state.products.managed.is_empty())
@@ -49,7 +50,7 @@ impl CarrySessionV1 {
                     && !venue)
                     || (recorded && matches!(p.method, RiskMethodV1::TieredGross(_)))
             })
-            || (!joint && !risk.scenarios.is_empty())
+            || ((!joint && !options) && !risk.scenarios.is_empty())
             || !risk.commitments.is_empty()
             || (!extended && (!risk.obligations.is_empty() || !risk.horizons.is_empty()))
             || risk.planner.is_some()

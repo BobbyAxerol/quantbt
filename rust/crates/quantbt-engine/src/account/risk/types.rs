@@ -17,6 +17,8 @@ pub enum RiskMethodV1 {
     TieredGross(std::sync::Arc<RiskMaintenanceScheduleV1>),
     CrossScenario(u64),
     VenueLinear(std::sync::Arc<RiskVenueLinearPolicyV1>),
+    BinanceAccount(std::sync::Arc<RiskBinanceAccountPolicyV1>),
+    OkxOptions(std::sync::Arc<RiskOkxOptionsPolicyV1>),
 }
 
 impl RiskMethodV1 {
@@ -37,6 +39,18 @@ impl RiskMethodV1 {
 
     pub const fn is_venue_linear(&self) -> bool {
         matches!(self, Self::VenueLinear(_))
+    }
+
+    pub const fn is_binance_account(&self) -> bool {
+        matches!(self, Self::BinanceAccount(_))
+    }
+
+    pub const fn is_okx_options(&self) -> bool {
+        matches!(self, Self::OkxOptions(_))
+    }
+
+    pub const fn is_venue_admission(&self) -> bool {
+        self.is_venue_linear() || self.is_binance_account() || self.is_okx_options()
     }
 
     pub const fn is_gross(&self) -> bool {
@@ -102,6 +116,78 @@ pub struct RiskVenueLinearAssessmentV1 {
     pub initial_margin_usd: f64,
     pub maintenance_margin_usd: f64,
     pub components: Vec<(&'static str, f64)>,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskBinanceFuturesMarginV1 {
+    pub schedule: RiskMaintenanceScheduleV1,
+    pub initial_rate: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskBinanceLoanMarginV1 {
+    pub currency: CurrencyId,
+    pub initial_rate: f64,
+    pub maintenance_rate: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskBinanceAccountPolicyV1 {
+    pub source_sha256: String,
+    pub policy_sha256: String,
+    pub futures: Vec<RiskBinanceFuturesMarginV1>,
+    pub loans: Vec<RiskBinanceLoanMarginV1>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RiskBinanceAccountAssessmentV1 {
+    pub equity_before_open_loss: f64,
+    pub open_loss: f64,
+    pub futures_initial_margin: f64,
+    pub futures_maintenance_margin: f64,
+    pub loan_initial_margin: f64,
+    pub loan_maintenance_margin: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskOkxOptionChargeV1 {
+    pub instrument: InstrumentId,
+    pub long_per_lot_usd: f64,
+    pub short_per_lot_usd: f64,
+}
+
+pub const OKX_STRESS_COMPONENTS: [&str; 7] = ["MR1", "MR2", "MR3", "MR4", "MR5", "MR6", "MR9"];
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskOkxOptionUnitV1 {
+    pub unit_id: u64,
+    pub contracts: Vec<RiskOkxOptionChargeV1>,
+    pub scenarios: [Vec<u64>; OKX_STRESS_COMPONENTS.len()],
+    /// Scope band for the declared first-tier reduction costs.
+    pub maximum_raw_charge_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RiskOkxOptionsPolicyV1 {
+    pub source_sha256: String,
+    pub policy_sha256: String,
+    pub anchor: FinancialValuationFrameV1,
+    pub units: Vec<RiskOkxOptionUnitV1>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RiskOkxOptionUnitAssessmentV1 {
+    pub unit_id: u64,
+    pub stresses: [f64; OKX_STRESS_COMPONENTS.len()],
+    pub reduction_floor: f64,
+    pub maintenance_margin: f64,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RiskOkxOptionsAssessmentV1 {
+    pub units: Vec<RiskOkxOptionUnitAssessmentV1>,
+    pub initial_margin: f64,
+    pub maintenance_margin: f64,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -339,6 +425,8 @@ pub struct RiskUnitReportV1 {
     pub profile_revision: Option<u64>,
     pub method: Option<RiskMethodV1>,
     pub venue_linear: Option<RiskVenueLinearAssessmentV1>,
+    pub binance_account: Option<RiskBinanceAccountAssessmentV1>,
+    pub okx_options: Option<RiskOkxOptionsAssessmentV1>,
     pub nav: Option<f64>,
     pub eligible_collateral: Option<f64>,
     pub gross_exposure: Option<f64>,

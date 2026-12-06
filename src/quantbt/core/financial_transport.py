@@ -90,6 +90,8 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     financial_hedge.BAR1M_POOL_DELAY_CAPABILITY,
     financial_hedge.BAR1M_POOL_MULTI_DELAY_CAPABILITY,
     risk.VENUE_LINEAR_CAPABILITY,
+    risk.BINANCE_ACCOUNT_MARGIN_CAPABILITY,
+    risk.OKX_OPTIONS_MARGIN_CAPABILITY,
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_carry_trace_rows_v1",
@@ -253,6 +255,8 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
     required.update(risk.required_portfolio_margin_capabilities(financial))
     required.update(risk.required_tiered_maintenance_capabilities(financial))
     required.update(risk.required_venue_linear_capabilities(financial))
+    required.update(risk.required_binance_account_capabilities(financial))
+    required.update(risk.required_okx_options_capabilities(financial))
     required.update(carry.order_quota_capabilities(financial.carry_bundle))
     required.update(order_risk_observations.recorded_linear_product_risk_capabilities(financial))
     required.update(order_algorithms.protective_handoff_capabilities(financial))
