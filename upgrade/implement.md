@@ -84421,7 +84421,7 @@ Các lần lỗi build, fixture, thử hồi quy và artifact đã qua kiểm ha
 
 | Debt · owner | Điều kiện nghiệm thu tiếp |
 | --- | --- |
-| HP4/HP5 · Q121/OMA | Mở nhiều trader trên cùng BAR1M, delayed IOC trong shared pool và nhiều latch đồng thời sau khi có fixture cho working risk, capacity chung, tie tại cùng cursor và restore. |
+| HP4/HP5 · Q121/OMA | HP7 đã kiểm roster hai trader, một instrument, một settlement và một delayed IOC trong pool. Nhiều latch đồng thời và nhiều settlement trên BAR1M giữ cổng riêng. |
 | HP6 exact execution · OMA/Q121 | Cần nguồn thành phần do venue tính cho actual, working và projected tại từng cutoff. OKX cần risk-unit/spot-in-use, MR và order branches từ Position Builder. Binance cần tier, collateral, asset index, normalized order impacts và oracle ratio của đúng account mode. Dùng ca virtual đã xuất để so trước và sau admission, fill và restore. |
 | HP6 venue parity · OMA/RI | Đối chiếu packet thật/virtual được cấp quyền, policy as-of và ledger. Bằng chứng hiện tại chứng nhận phép tính trên component đã ghim. |
 
@@ -84433,7 +84433,7 @@ xét chứng nhận phạm vi. [Core CI](../.github/workflows/ci.yml) ·
 ### HP7 · Mô phỏng venue và ghép BAR1M từ fixture có sẵn
 
 **Goal.** Kiểm sổ lệnh và portfolio margin ở các trạng thái actual,
-working và giả định fill; dùng dữ liệu tổng hợp đã có để thử shared
+working và giả định fill. Dùng dữ liệu tổng hợp đã có để thử shared
 pool có nhiều trader trên BAR1M. Nền `265f84e51e4f8fa41f59b48af8b294e4fb80e684`.
 [Guide HP7](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp7--mô-phỏng-theo-dữ-liệu-đã-có)
 
@@ -84442,9 +84442,9 @@ wheel và sdist-rebuilt với native ELF ghim. Oracle tách exposure
 thực, potential exposure và trường hợp fill giả định. Dùng policy
 public có provenance, giữ trạng thái lệnh, reserve và phí trong
 bằng chứng, kiểm cửa sổ causal và cold restore. HP7b dùng đúng
-lifecycle và agenda đang có. Exit gồm proof quote có quyền, số dư
-và vị thế từng trader, receipt và restore; nếu guard chưa cho tổ
-hợp chạy, ghi ca tái hiện, owner và điều kiện đóng.
+lifecycle và agenda đang có. Exit gồm bằng chứng quote có quyền,
+số dư và vị thế từng trader, receipt và restore. Khi guard chặn
+tổ hợp, ghi ca tái hiện, owner và điều kiện đóng.
 
 **Scope và tài nguyên.** Modeled profiles, fixture local, dữ liệu
 public đã ghim và ví dụ trong tài liệu. Một worker mỗi lượt, tối đa
@@ -84471,10 +84471,10 @@ Lệnh chờ giữ 6 cho phí, fill phí thực 2. OKX fixture đạt IM/MM
 Position Builder LTC đạt MM 191,6629744572. Binance spot fixture
 giữ 300, Open Loss 12,297 khi chờ và ghi nhận asset sau fill với
 cùng adjusted equity 978,693. Tier USD-M là override mô phỏng
-có SHA public; Open Loss chỉ áp dụng lệnh spot trong ca này.
+có SHA public. Open Loss chỉ áp dụng lệnh spot trong ca này.
 Kết quả và lỗi được niêm phong trong
 `.maturin/next-07/venue-margin-lifecycle`. Cleanup tăng
-97.169.408 byte, 5.088 inode và đối chiếu 45 file giữ;
+97.169.408 byte, 5.088 inode và đối chiếu 45 file giữ.
 receipt SHA256 `e5d8f8b265195d9b6d578ab6ef001d272341f287c9454e8a7dc965cf5dc96093`.
 
 **HP7b triển khai.** Hai trader hedge cùng một linear instrument,
@@ -84491,7 +84491,7 @@ giữ Short -6 và cash trader thứ hai 22. Nếu mandate chỉ vào
 trader thứ hai, Long 1 @100 được đóng tại 83, cash của trader này
 còn 3, bracket Long đang working của trader chính vẫn giữ 4 lots.
 Pool còn thiếu maintenance 12,8 sau IOC này. Recovery giữ đủ
-vị thế; quote 64 làm tăng thiếu hụt bị từ chối với cash và phí
+vị thế. Quote 64 làm tăng thiếu hụt bị từ chối với cash và phí
 không đổi. Ca phút volume 16 dùng đúng 16 lots tổng. Hai chế độ
 feedback kiểm delay một phút và qua một phút trung gian, warm/cold
 trước receipt. [Ca HP7b](../tests/q12116/test_hedge_bar1m_pool_roster.py)
@@ -84500,7 +84500,7 @@ Tình huống trader thứ hai điều tra ở `secondary-probe.log`.
 Giá dự phóng của lệnh SELL đang chờ của trader thứ nhất từng
 chặn IOC của trader thứ hai tại pool đang breach. Cổng native
 riêng cho maintenance IOC có thẩm quyền ở pool hai trader đánh
-giá pool đã ghi sổ và quote thực thi; lệnh đang chờ giữ reserve
+giá pool đã ghi sổ và quote thực thi. Lệnh đang chờ giữ reserve
 và qua kiểm risk tại lượt khớp của chính nó.
 
 **Bổ sung binding valuation.** Probe đổi mark 100 → 110 cùng
@@ -84510,3 +84510,29 @@ và điều khoản lệnh. Binding hiện dùng request identity đã được
 owner xác thực, bao gồm từng đầu vào valuation. Cả hai packet
 OKX/Binance bị từ chối ở trạng thái đã đổi mark. Cold restore
 cùng trạng thái vẫn đọc được. Roster venue đạt 14/14 trên source.
+
+**Nghiệm thu local HP7.** Runtime `92c5b43d52aff0c86763696fb5feec34ffbba1f7`,
+tree `c8c561f59a236cc8487938e27f57a0d796a880ba`. Mỗi bản cài
+direct wheel và sdist-rebuilt đạt 363/363 trên cùng native ELF
+`1721e448e5211f6d99ee698900c84e2a786fbb9f7ee87f440c76c87fc637ef16`.
+Roster có 11 ca pool mới, 14 ca venue và hồi quy shared pool
+funding, APF, atomic, side readback và chronology. Ca từ chối riêng
+cho native PyPI lịch sử nằm ngoài roster ứng viên. Rust engine
+1.071 passed, 12 ignored, Clippy và format đạt. Kiểm link tài liệu,
+native contract generator và module ownership đạt.
+
+**Evidence và cleanup.** Lane `.maturin/next-07/bar1m-hedge-pool-roster`.
+Qualification SHA256 `d84b50bae4f37cc4e13062a2791243b812edb4fe300405d0fcfeb8d5e54d55aa`.
+Cleanup SHA256 `c58a12c8200b5b270930c001b28245451471a315c8bbe9fb6a94cbd6740fb31d`.
+Thu hồi 98.799.616 byte và 5.122 inode. Đã kiểm hash 70 file giữ.
+Hai lượt HP7 thu hồi 195.969.024 byte. Giữ sources, artifact đã
+ghim, biên nhận lỗi, log và cache offline.
+
+| Debt · owner | Điều kiện nghiệm thu tiếp |
+| --- | --- |
+| HP7 venue admission · Q121/OMA | Đầu vào public đã chứng minh phép tính theo cutoff và oracle một risk unit Position Builder. Admission theo venue cần model sinh component actual/working/projected có cùng clock, policy và scope sản phẩm. Cần đối chiếu oracle account-level cho spot-in-use, multi-asset, order branches và tier áp dụng của profile Binance. |
+| HP7 pooled BAR1M · Q121/OMA | Roster BAR1M đã kiểm tối đa hai trader cùng một linear instrument và settlement với một mandate delay. Pool nhiều settlement trên BAR1M, nhiều latch đồng thời và funding cho roster traders mở rộng cần oracle riêng. |
+| HP7 provenance · RI | Digest giữ executed valuation inputs và audit đọc lại qua restore. Claim parity paper/live chỉ dùng evidence cho đúng account mode, nguồn, fee và reconnect. |
+
+Cổng tiếp theo là hosted CI trên SHA/tree được duyệt. Phạm vi
+phát hành xét riêng theo capabilities và biên nhận các track.
