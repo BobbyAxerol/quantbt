@@ -84601,3 +84601,35 @@ Bằng chứng lệnh, IO, wheel, sdist và cache offline được giữ.
 | BAR1M nhiều mandate · OMA/Q121 | Ghim thứ tự hai detection/arrival cùng pool, nguồn depth, triệt tiêu sau recovery, recheck sau mỗi IOC, và oracle warm/cold ở giữa các latch. |
 
 Hosted CI và phát hành tiếp tục theo cổng của ứng viên exact SHA/tree.
+
+### HP9 · BAR1M nhiều latch, nhiều settlement và venue PM cấp tài khoản
+
+**Goal.** Xử lý các cổng còn mở từ nền `98a0268436193d5a5c189b7ba6a29947d9c5013c`.
+HP9a dùng hedge roster có sẵn để kiểm hai mandate đang chờ.
+HP9b ghép settlement FX thứ hai vào agenda hiện hữu. HP9c
+tái dùng chính order owner và ledger để tính portfolio margin
+multi-asset, spot/Open Loss, vay, options và liquidation.
+[Guide HP9 và exit](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp9--composition-bar1m-và-portfolio-margin-cấp-tài-khoản)
+
+**Exit.** Có fixture literal và oracle state trước/sau, cutoff,
+cash và fee, restore, contract từ chối sai scope, và regression
+source/direct/sdist cùng ELF. Tôn trọng scope, owner và exact
+authority theo venue. Giữ hosted CI và phát hành theo cổng riêng.
+
+**Budget và cleanup.** Mỗi lane tối đa một worker, build native
+580 giây, mỗi test role 300 giây, tăng tối đa 3 GiB, dự phòng
+5 GiB và 100.000 inode. Scratch của tranche BAR1M
+`bar1m-portfolio-composition/scratch`. Dọn đúng scratch sau khi
+kiểm tiến trình đang dùng, ghi biến động thực và kiểm lại hash
+artifact/log. [Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+**HP9a/b source.** 8/8 ca focal. Hai detection cùng nến, arrival
+cách 2 ns. Quote 2 lots @83 ở IOC đầu phục hồi pool, quote sau
+chưa dùng. Quote 1 lot để lại deficit, IOC sau giảm đúng 1 lot
+ở trader kia. Hai route feedback giữ thứ tự và cold restore.
+Ca hai settlement ghi fee 2 ở currency 2 và hai fee 2 ở currency
+1. Terminal cash 146/23 ở trader, donor giữ 10. NAV pool -39,
+MM 43,8 và deficit 82,8 theo FX 2/3. FX đến sau arrival bị
+phát hiện ở preflight. Giữ ca fixture ban đầu thiếu tiền phí
+của riêng settlement 2 để đối chiếu.
+[Các ca HP9a/b](../tests/q12116/test_bar1m_pooled_composition.py)

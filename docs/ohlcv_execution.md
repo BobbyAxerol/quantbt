@@ -600,3 +600,18 @@ retains protection and a continuing breach can reduce the named
 side. The other trader's reserves and bracket stay under their own
 order owner. Modeled fills post at the close and are delivered at the
 configured receipt clock. [Qualification scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp7--mô-phỏng-theo-dữ-liệu-đã-có)
+
+For overlapping delayed mandates on the two-trader hedge pool, use
+`bar1m_physical_hedge_pool_multi_delay_v1`. Each detection cites one
+distinct arrival and each arrival has its own executable quote. Mandate
+clocks must increase strictly. The agenda checks the pool at each
+arrival after all earlier postings. A recovered pool skips the later
+IOC. Checkpoints retain each detection by its original event identity.
+
+For two linear markets in different settlement currencies, set
+`cross_market.quote_asset_id` and bind both a mark and settlement FX
+to `cross_market.mark_points`. The cross-market plan requires the two
+settlement FX sources at each maintenance assessment. Fees and realized
+cash use their instrument's native wallet, while pool requirements use
+the reporting currency. The capability is `bar1m_cross_pool_multi_settlement_v1`.
+[Composition scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp9--composition-bar1m-và-portfolio-margin-cấp-tài-khoản)

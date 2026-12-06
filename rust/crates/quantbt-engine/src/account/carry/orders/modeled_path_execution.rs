@@ -178,18 +178,29 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                     && instrument.accepts_price(1.0)
                     && !instrument.accepts_price(0.0)
                     && (joint.is_none()
-                        || (instrument.settlement == products[0].settlement
-                            && instrument.multiplier.coefficient() == 1
+                        || (instrument.multiplier.coefficient() == 1
                             && instrument.multiplier.scale() == 0))
             })
     } else {
         request.plan.instruments.is_empty()
     };
+    let settlements: BTreeSet<_> = request
+        .plan
+        .instruments
+        .iter()
+        .map(|row| row.settlement)
+        .collect();
+    let currencies = if joint.is_some() {
+        settlements.len() + 1
+    } else {
+        2
+    };
     if request.admission != FinancialAdmissionV1::ModelProposal
         || request.retention != FinancialRetentionV1::Audit
         || (!shared_pool && request.plan.accounts.len() != 1)
         || (joint.is_some() && !shared_pool)
-        || request.plan.currencies.len() != 2
+        || request.plan.currencies.len() != currencies
+        || joint.is_some() && settlements.contains(&request.valuation.reporting_currency)
         || request
             .plan
             .currencies
@@ -205,7 +216,7 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                 .opening
                 .balances
                 .keys()
-                .any(|(_, currency)| *currency != request.plan.instruments[0].settlement)
+                .any(|(_, currency)| !settlements.contains(currency))
         || request.opening.balances.values().any(|balance| {
             balance.available < 0
                 || *balance

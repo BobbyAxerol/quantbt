@@ -16,6 +16,7 @@ BAR1M_DUAL_BRACKET_CAPABILITY = "bar1m_physical_hedge_dual_bracket_v1"
 BAR1M_DELAY_CAPABILITY = "bar1m_physical_hedge_delayed_maintenance_v1"
 BAR1M_POOL_ROSTER_CAPABILITY = "bar1m_physical_hedge_pool_roster_v1"
 BAR1M_POOL_DELAY_CAPABILITY = "bar1m_physical_hedge_pool_delayed_maintenance_v1"
+BAR1M_POOL_MULTI_DELAY_CAPABILITY = "bar1m_physical_hedge_pool_multi_delay_v1"
 SETUP_EVENT_ID = (1 << 56) + (5 << 48)
 SETUP = "configure_hedge_order_sides_v1"
 FILL = "position_fill_by_side_v1"
@@ -218,10 +219,15 @@ def required_capabilities(financial) -> tuple[str, ...]:
         if len(tasks) == 2:
             capabilities.append(BAR1M_DUAL_BRACKET_CAPABILITY)
         capabilities.append(BAR1M_CAPABILITY)
-        if any(row.kind == BAR1M_DETECTION_KIND for row in events):
+        detections = sum(row.kind == BAR1M_DETECTION_KIND for row in events)
+        if detections:
             capabilities.append(BAR1M_DELAY_CAPABILITY)
             if len(financial.accounts) == 2:
                 capabilities.append(BAR1M_POOL_DELAY_CAPABILITY)
+            if detections > 1:
+                if len(setup) != 2:
+                    raise invalid("multiple delayed mandates require two declared BAR1M hedge traders")
+                capabilities.append(BAR1M_POOL_MULTI_DELAY_CAPABILITY)
     # The BAR1M planner converts the preflight gross profiles to CrossGross.
     if len(financial.accounts) > 1 and (not bar1m or orders.liquidity_bundle is not None):
         owner_pool = _cross_pool(initial_risk if orders is not None else financial.risk_request,

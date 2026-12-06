@@ -3,6 +3,7 @@
 from dataclasses import fields, replace
 
 from ..contracts.data import _check
+from ..core.financial_hedge import hedge_setup
 from ..core.order_maintenance import BAR1M_DETECTION_KIND
 from ..core.order_risk_observations import OrderRiskObservationPlanV2
 from ..core.risk import CrossMarginRiskProfileV1, RiskProfile
@@ -23,7 +24,8 @@ def validate_bar1m_cross_margin(component, active, cross_market, *, hedge=False)
            and not any(value for risk in (initial, report) for value in
                        (risk.scenarios, risk.obligations, risk.horizons, risk.commitments, risk.planner, risk.factor_bands))
            and (cross_market is not None or len(active.checks) == 1
-                or hedge and len(active.checks) == 2 and active.maintenance.kind == BAR1M_DETECTION_KIND),
+                or hedge and active.maintenance.kind == BAR1M_DETECTION_KIND
+                and (len(active.checks) == 2 or len(hedge_setup(component)) == 2)),
            "BAR1M_CROSS_MARGIN_SCOPE", "financial_request",
            "declare two pool accounts with matching gross V2 policies "
            "and a supported maintenance profile")

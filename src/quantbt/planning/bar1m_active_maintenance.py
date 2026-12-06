@@ -114,14 +114,19 @@ def validate_active_maintenance_scope(component, inputs):
            "BAR1M_RISK_SCOPE", "financial_request",
            "active maintenance requires the declared modeled linear position owner with native protection and empty opening positions")
     product = component.instruments[0]
+    settlements = {item.settlement for item in component.instruments}
+    _check((len(settlements) == 2) == (cross is not None and cross.quote_asset_id is not None)
+           and (cross is None or cross.quote_asset_id != inputs.quote_asset_id)
+           and len(component.currencies) == len(settlements) + 1,
+           "BAR1M_SETTLEMENT_SCOPE", "cross_market", "declare each settlement asset and its native FX binding")
     _check(all(item.product == "linear" and item.price_domain == "positive"
-               and item.settlement == product.settlement and Decimal(item.multiplier) == 1
+               and Decimal(item.multiplier) == 1
                and Decimal(item.quantity_quantum) == Decimal(binding.quantity_quantum)
                for item, binding in zip(component.instruments, orders.instruments, strict=True))
-           and 0 <= product.settlement < len(component.currencies)
+           and all(0 <= currency < len(component.currencies) and currency != component.reporting_currency
+                   for currency in settlements)
            and 0 <= component.reporting_currency < len(component.currencies)
-           and product.settlement != component.reporting_currency
-           and all(account in collateral_accounts and currency == product.settlement
+           and all(account in collateral_accounts and currency in settlements
                    and len(amounts) == 7 and amounts[0] >= 0 and not any(amounts[1:])
                    for account, currency, amounts in component.opening_balances),
            "BAR1M_RISK_SCOPE", "financial_request",
@@ -175,6 +180,7 @@ def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, d
     required = {("mark", 0): bar.bar_open_at, ("fx", component.instruments[0].settlement): bar.bar_open_at}
     if joint:
         required[("mark", 1)] = start
+        required[("fx", component.instruments[1].settlement)] = bar.bar_open_at
     latest = {}
     for point in points:
         event = point.event
@@ -250,7 +256,7 @@ def bind_active_maintenance(component, inputs):
     setups = hedge_setup(component)
     delayed = bind_bar1m_delayed_checks(checks, quotes.values(), execution_open_at=profile.execution_open_at,
                                        execution_end_at=profile.execution_end_at, as_of=component.as_of,
-                                       allow_later_minute=bool(setups))
+                                       allow_later_minute=bool(setups), allow_multiple=len(setups) == 2)
     if setups:
         sides = {(scope.payload[0], scope.payload[1], order): side for scope in setups
                  for order, side in zip(scope.payload[2::2], scope.payload[3::2], strict=True)}

@@ -16,6 +16,7 @@ BAR1M_DELAYED_CAPABILITY = "bar1m_delayed_maintenance_v1"
 BAR1M_CROSS_MINUTE_CAPABILITY = "bar1m_cross_minute_maintenance_v1"
 BAR1M_CROSS_POOL_DELAYED_CAPABILITY = "bar1m_cross_pool_delayed_maintenance_v1"
 BAR1M_CROSS_POOL_FUNDING_CAPABILITY = "bar1m_cross_pool_funding_v1"
+BAR1M_MULTI_SETTLEMENT_CAPABILITY = "bar1m_cross_pool_multi_settlement_v1"
 BAR1M_DETECTION_KIND = "bar1m_maintenance_detection_v1"
 MAX_BAR1M_MAINTENANCE_CHECKS = 8
 _MINUTE_NS = 60_000_000_000
@@ -80,7 +81,7 @@ def validate_maintenance_check(row):
             raise ValueError("BAR1M_RISK_DELAY: detection must declare a distinct, later arrival")
 
 
-def _validate_modeled_point_authority(carry, orders, mandate, instrument, settlement):
+def _validate_modeled_point_authority(carry, orders, mandate, instrument, settlement, hedge_settlement):
     from .liquidity_execution import ModeledBarPathCrossMarketProfileV1
 
     profile = orders.liquidity_bundle.profile
@@ -96,6 +97,8 @@ def _validate_modeled_point_authority(carry, orders, mandate, instrument, settle
         if opening == start or mandate.payload[1] != profile.primary_symbol:
             raise ValueError("BAR1M_CROSS_MARKET_SCOPE: the joint check requires a prior seal and the primary market")
         required += (("mark", 1, frame.marks, start, mandate.available_at),)
+        if hedge_settlement != settlement:
+            required += (("fx", hedge_settlement, frame.fx, opening, frontier),)
     for kind, target, ages, earliest, required_at in required:
         point = max((row for row in carry.events if row.kind == kind
                      and len(row.payload) == 2 and row.payload[0] == target
@@ -109,18 +112,21 @@ def _validate_modeled_point_authority(carry, orders, mandate, instrument, settle
 
 
 def bind_bar1m_delayed_checks(checks, quotes, *, execution_open_at, execution_end_at, as_of,
-                             allow_later_minute=False):
+                             allow_later_minute=False, allow_multiple=False):
     """Bind same-minute links and a declared detection across the next sealed close."""
     by_id = {row.event_id: row for row in checks}
     quote_by_id = {row.event_id: row for row in quotes}
     by_arrival = {}
     detections = set()
     explicit = tuple(row for row in checks if row.kind == BAR1M_DETECTION_KIND)
-    if explicit:
-        if len(explicit) != 1 or len(checks) > 2:
-            raise ValueError("BAR1M_RISK_DELAY: cross-minute maintenance requires one detection and one arrival")
-        (detection,) = explicit
+    expected = {}
+    if explicit and not allow_multiple and (len(explicit) != 1 or len(checks) > 2):
+        raise ValueError("BAR1M_RISK_DELAY: cross-minute maintenance requires one detection and one arrival")
+    for detection in explicit:
         (expected_id, expected_at) = detection.payload[7:]
+        if expected_id in expected:
+            raise ValueError("BAR1M_RISK_DELAY: each detection requires a distinct arrival identity")
+        expected[expected_id] = expected_at
         minute = (detection.available_at - execution_open_at) // _MINUTE_NS
         arrival_minute, offset = divmod(expected_at - execution_open_at, _MINUTE_NS)
         valid_minute = arrival_minute > minute if allow_later_minute else arrival_minute == minute + 1
@@ -151,9 +157,10 @@ def bind_bar1m_delayed_checks(checks, quotes, *, execution_open_at, execution_en
         detections.add(detection.event_id)
     if detections & by_arrival.keys():
         raise ValueError("BAR1M_RISK_DELAY: delayed maintenance checks cannot chain")
-    if explicit and ((expected_at <= as_of and expected_id not in by_arrival)
-                     or (len(checks) == 2 and expected_id not in by_arrival)):
-        raise ValueError("BAR1M_RISK_DELAY: detection requires its declared arrival")
+    if explicit:
+        if ({row.event_id for row in checks if row.kind != BAR1M_DETECTION_KIND} != by_arrival.keys()
+                or any(at <= as_of and event_id not in by_arrival for event_id, at in expected.items())):
+            raise ValueError("BAR1M_RISK_DELAY: detection requires its declared arrival")
     return by_arrival
 
 
@@ -182,6 +189,9 @@ def required_capabilities(request):
         return ()
     cross_minute = any(row.kind == BAR1M_DETECTION_KIND for row in events)
     joint = type(bar_profile) is ModeledBarPathCrossMarketProfileV1
+    hedge_settlement = request.instruments[1].settlement if joint and len(request.instruments) == 2 else None
+    multi_settlement = hedge_settlement is not None and hedge_settlement != request.instruments[0].settlement
+    settlement_caps = (BAR1M_MULTI_SETTLEMENT_CAPABILITY,) if multi_settlement else ()
     if cross_minute and not active_bar:
         raise ValueError("BAR1M_RISK_DELAY: cross-minute detection requires an active modeled BAR plan")
     if (type(orders) is not OrderExecutionBundle or orders.initial_risk is None
@@ -223,7 +233,7 @@ def required_capabilities(request):
             raise ValueError("BAR1M_RISK_DELAY: joint checks require the trading account and an intraminute clock")
         if active_bar:
             _validate_modeled_point_authority(carry, orders, event, binding.instrument,
-                                              request.instruments[binding.instrument].settlement)
+                                              request.instruments[binding.instrument].settlement, hedge_settlement)
         portfolio = type(profile) is PortfolioMarginRiskProfileV1
         if portfolio and (active_bar or orders.profile.submit_latency_ns or plan is not None):
             raise ValueError("joint portfolio maintenance requires an immediate ordinary IOC")
@@ -246,29 +256,31 @@ def required_capabilities(request):
     if active_bar and (len(seen_events) > 1 or cross_minute):
         if len(seen_events) > MAX_BAR1M_MAINTENANCE_CHECKS:
             raise ValueError("modeled BAR maintenance exceeds the mandate bound")
+        hedge = hedge_setup(request)
+        pooled = any(type(rule) is CrossMarginRiskProfileV1 for rule in rules.values())
         delayed = bind_bar1m_delayed_checks(
             tuple(seen_events.values()), orders.opportunities,
             execution_open_at=orders.liquidity_bundle.profile.execution_open_at,
             execution_end_at=orders.liquidity_bundle.profile.execution_end_at,
-            as_of=request.as_of, allow_later_minute=bool(hedge_setup(request)),
+            as_of=request.as_of, allow_later_minute=bool(hedge),
+            allow_multiple=pooled and not joint and len(hedge) == 2,
         )
         if delayed or cross_minute:
             capabilities = (CAPABILITY, BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY)
-            pooled = any(type(rule) is CrossMarginRiskProfileV1 for rule in rules.values())
             if pooled or joint:
-                if not (pooled and cross_minute and (joint or hedge_setup(request))):
+                if not (pooled and cross_minute and (joint or hedge)):
                     raise ValueError("BAR1M_RISK_DELAY: shared gross risk requires an explicit cross-minute link")
-                detection, = (event for event in seen_events.values() if event.kind == BAR1M_DETECTION_KIND)
-                arrival_at = detection.payload[8]
                 start = bar_profile.execution_open_at
-                arrival_close = start + ((arrival_at - start) // _MINUTE_NS + 1) * _MINUTE_NS
-                if any(max(rule.effective_at, rule.available_at) > detection.available_at
-                       or arrival_close - rule.effective_at > rule.maximum_age_ns for rule in rules.values()):
-                    raise ValueError("BAR1M_RISK_POLICY_COVERAGE: pool member policies must cover detection through arrival seal")
+                for detection in (row for row in seen_events.values() if row.kind == BAR1M_DETECTION_KIND):
+                    arrival_at = detection.payload[8]
+                    arrival_close = start + ((arrival_at - start) // _MINUTE_NS + 1) * _MINUTE_NS
+                    if any(max(rule.effective_at, rule.available_at) > detection.available_at
+                           or arrival_close - rule.effective_at > rule.maximum_age_ns for rule in rules.values()):
+                        raise ValueError("BAR1M_RISK_POLICY_COVERAGE: pool member policies must cover detection through arrival seal")
                 if not joint:
                     return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY)
                 joint_capabilities = (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY,
-                                      BAR1M_CROSS_POOL_DELAYED_CAPABILITY)
+                                      BAR1M_CROSS_POOL_DELAYED_CAPABILITY, *settlement_caps)
                 funding = tuple(row for row in carry.events if row.kind in FUNDING_PAIR_KINDS)
                 if funding:
                     arrival_open = arrival_close - _MINUTE_NS
@@ -279,5 +291,5 @@ def required_capabilities(request):
                     return (*joint_capabilities, BAR1M_CROSS_POOL_FUNDING_CAPABILITY)
                 return joint_capabilities
             return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY) if cross_minute else capabilities
-        return (CAPABILITY, BAR1M_REPEATED_CAPABILITY)
-    return (CAPABILITY,)
+        return (CAPABILITY, BAR1M_REPEATED_CAPABILITY, *settlement_caps)
+    return (CAPABILITY, *settlement_caps)

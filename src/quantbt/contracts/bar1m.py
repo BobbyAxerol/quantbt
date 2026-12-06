@@ -142,17 +142,25 @@ class Bar1MCrossMarketInputsV1:
     base_asset_id: str
     execution_minutes: QualifiedMiniBundle
     mark_points: PointRiskMarketInputsV1
+    quote_asset_id: str | None = None
 
     def __post_init__(self):
         require_identifier(self.instrument_id, "cross_market.instrument_id")
         require_identifier(self.base_asset_id, "cross_market.base_asset_id")
+        if self.quote_asset_id is not None:
+            require_identifier(self.quote_asset_id, "cross_market.quote_asset_id")
+            _check(self.quote_asset_id != self.base_asset_id, "BAR1M_CROSS_MARKET_SOURCE",
+                   "cross_market.quote_asset_id", "declare distinct base and quote assets")
         _check(type(self.execution_minutes) is QualifiedMiniBundle
                and type(self.mark_points) is PointRiskMarketInputsV1,
                "BAR1M_CROSS_MARKET_SOURCE", "cross_market", "expected exact qualified trade and mark inputs")
         self.mark_points.__post_init__()
-        _check(len(self.mark_points.bindings) == 1 and self.mark_points.bindings[0].native_id == 1
-               and self.mark_points.bindings[0].requirement.instrument_id == self.instrument_id,
-               "BAR1M_CROSS_MARKET_SOURCE", "cross_market.mark_points", "bind the independent mark to native instrument 1")
+        marks = tuple(row for row in self.mark_points.bindings if row.requirement.kind == "mark")
+        _check(len(marks) == 1 and marks[0].native_id == 1
+               and len(self.mark_points.bindings) == (2 if self.quote_asset_id is not None else 1)
+               and all(row.requirement.instrument_id == self.instrument_id for row in self.mark_points.bindings),
+               "BAR1M_CROSS_MARKET_SOURCE", "cross_market.mark_points",
+               "bind the second instrument mark and its FX when a separate settlement is declared")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

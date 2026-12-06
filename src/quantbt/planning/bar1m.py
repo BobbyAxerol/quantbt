@@ -100,7 +100,8 @@ def _hedge_trade_events(inputs, execution, orders, path):
     closes = _confirmed_minute_bars(rows, cross.execution_minutes.request, instrument_id=cross.instrument_id,
         role="trade_price", parent=execution, known_at_ns=execution.end_ns)
     basis = _layer(manifest, closes[0], replace(inputs, cross_market=None, instrument_id=cross.instrument_id,
-                   base_asset_id=cross.base_asset_id), allow_legacy_assets=False)
+                   base_asset_id=cross.base_asset_id, quote_asset_id=cross.quote_asset_id or inputs.quote_asset_id),
+                   allow_legacy_assets=False)
     binding = orders.instruments[1]
     events = tuple(_event(row, basis, binding, inputs, sequence, path=path, hedge=True)
                    for sequence, row in enumerate(closes, start=1))

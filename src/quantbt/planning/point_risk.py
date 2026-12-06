@@ -96,7 +96,7 @@ def _lower_points(inputs, component, manifest, rows, mark_target):
     opening = max(component.audit_plan.opening_at, component.order_bundle.started_at)
     _check(opening <= component.as_of and interval.start_ns - origin >= opening,
            "POINT_RISK_HORIZON", "risk_interval", "point source must begin at or after the native opening")
-    settlement = component.instruments[0].settlement
+    settlement = component.instruments[mark_target].settlement
     points = []
     for binding in inputs.bindings:
         need = binding.requirement

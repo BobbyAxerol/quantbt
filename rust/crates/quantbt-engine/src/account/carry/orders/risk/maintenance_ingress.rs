@@ -47,12 +47,18 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         return invalid("modeled BAR maintenance exceeds the mandate bound");
     }
     let shared_pool = modeled_bounds.is_some() && request.plan.accounts.len() == 2;
-    let physical_hedge = bundle.events.iter().any(|row| {
-        matches!(
-            row.action,
-            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
-        )
-    });
+    let hedge_roster = bundle
+        .events
+        .iter()
+        .filter(|row| {
+            matches!(
+                row.action,
+                CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
+            )
+        })
+        .count();
+    let physical_hedge = hedge_roster != 0;
+    let multiple = shared_pool && joint.is_none() && hedge_roster == 2;
     let cross_minute = checks.values().any(|(row, _)| {
         matches!(
             row.action,
@@ -69,7 +75,14 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
     }
     let delayed = modeled_bounds
         .map(|(open, end)| {
-            validate_delayed_checks(&checks, bundle, open, end, request.valuation.as_of)
+            validate_delayed_checks(
+                &checks,
+                bundle,
+                open,
+                end,
+                request.valuation.as_of,
+                multiple,
+            )
         })
         .transpose()?
         .unwrap_or_default();
@@ -378,11 +391,12 @@ fn validate_delayed_checks<'a>(
     open: i64,
     end: i64,
     as_of: i64,
+    multiple: bool,
 ) -> FinancialResult<BTreeMap<u64, &'a CarryEventV1>> {
     let mut delayed = BTreeMap::new();
     let mut detections = BTreeSet::new();
     let minute = |at: i64| (i128::from(at) - i128::from(open)).div_euclid(i128::from(MINUTE));
-    let mut explicit_arrival = None;
+    let mut explicit_arrivals = BTreeMap::new();
     let hedge = bundle.events.iter().any(|row| {
         matches!(
             row.action,
@@ -404,10 +418,10 @@ fn validate_delayed_checks<'a>(
             arrival_at,
             ..
         }) = arrival.action
-            && (explicit_arrival
-                .replace((arrival_event_id, arrival_at))
+            && (explicit_arrivals
+                .insert(arrival_event_id, arrival_at)
                 .is_some()
-                || checks.len() > 2
+                || (!multiple && (explicit_arrivals.len() > 1 || checks.len() > 2))
                 || !(1..(1 << 56)).contains(&arrival_event_id)
                 || arrival_event_id == arrival.event_id
                 || arrival_at >= end
@@ -420,7 +434,7 @@ fn validate_delayed_checks<'a>(
                 || quote_cause(arrival))
         {
             return invalid(
-                "cross-minute BAR maintenance requires one quote-free detection and an interior next-minute arrival",
+                "cross-minute BAR maintenance requires a quote-free detection and a distinct interior arrival",
             );
         }
         let mut linked = arrival.causes.iter().filter_map(|id| checks.get(id));
@@ -462,9 +476,11 @@ fn validate_delayed_checks<'a>(
     if detections.iter().any(|id| delayed.contains_key(id)) {
         return invalid("delayed BAR maintenance checks cannot chain");
     }
-    if let Some((event_id, at)) = explicit_arrival
-        && (at <= as_of || checks.len() == 2)
-        && !delayed.contains_key(&event_id)
+    if !explicit_arrivals.is_empty()
+        && (checks.len() != explicit_arrivals.len() + delayed.len()
+            || explicit_arrivals
+                .iter()
+                .any(|(id, at)| *at <= as_of && !delayed.contains_key(id)))
     {
         return invalid("cross-minute BAR maintenance requires its declared arrival");
     }
@@ -502,16 +518,14 @@ fn validate_modeled_authority(
     // checks the quoted leg and FX through close, then checks all positions
     // again at posting before mutating the shared ledger.
     let coverage_at = if joint_detection { at } else { close };
-    let settled = request
+    let settlements: BTreeSet<_> = request
         .plan
         .instruments
-        .first()
-        .ok_or(FinancialErrorV1::InvalidInput(
-            "modeled BAR maintenance requires a native position",
-        ))?
-        .settlement;
+        .iter()
+        .map(|row| row.settlement)
+        .collect();
     let mut marks = BTreeSet::new();
-    let mut fx = 0;
+    let mut fx = BTreeSet::new();
     let mut liquidity_id = None;
     let due_funding = |row: &CarryEventV1| {
         matches!(row.action, CarryActionV1::FundingPayment { .. })
@@ -553,13 +567,17 @@ fn validate_modeled_authority(
                 asset,
                 maximum_age_ns,
                 ..
-            } if *asset == settled
+            } if settlements.contains(asset)
                 && source.economic_at >= minute_open
                 && source.available_at <= at
                 && i128::from(coverage_at) - i128::from(source.economic_at)
                     <= i128::from(*maximum_age_ns) =>
             {
-                fx += 1
+                if !fx.insert(*asset) {
+                    return invalid(
+                        "modeled BAR maintenance requires one FX observation per settlement",
+                    );
+                }
             }
             CarryActionV1::Order(OrderActionV1::Opportunity(quote))
                 if quote.symbol == check.symbol
@@ -595,7 +613,7 @@ fn validate_modeled_authority(
             _ => return invalid("invalid modeled BAR maintenance cause"),
         }
     }
-    if marks.len() != (if joint { 2 } else { 1 }) || fx != 1 {
+    if marks.len() != (if joint { 2 } else { 1 }) || fx != settlements {
         return invalid(
             "modeled BAR maintenance requires distinct qualified mark, FX and optional quote causes",
         );
@@ -612,20 +630,21 @@ fn validate_modeled_authority(
                 );
             }
         }
-    }
-    if joint && (joint_detection || detection.is_some()) {
-        let latest_fx = bundle
-            .events
-            .iter()
-            .filter(|source| {
-                source.available_at <= at
-                    && matches!(source.action, CarryActionV1::FxObservation { asset, .. } if asset == settled)
-            })
-            .max_by_key(|source| (source.available_at, source.event_id));
-        if latest_fx.is_none_or(|source| !event.causes.contains(&source.event_id)) {
-            return invalid(
-                "modeled BAR cross-market maintenance requires the latest available FX",
-            );
+        for currency in fx {
+            let latest = bundle
+                .events
+                .iter()
+                .filter(|source| {
+                    source.available_at <= at
+                        && matches!(source.action,
+                    CarryActionV1::FxObservation { asset, .. } if asset == currency)
+                })
+                .max_by_key(|source| (source.available_at, source.event_id));
+            if latest.is_none_or(|source| !event.causes.contains(&source.event_id)) {
+                return invalid(
+                    "modeled BAR cross-market maintenance requires the latest available FX",
+                );
+            }
         }
     }
     Ok(liquidity_id)

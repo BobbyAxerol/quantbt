@@ -113,3 +113,15 @@ Profile mô phỏng này dùng các công thức công khai trong scope
 linear hẹp. Exact parity ở cấp tài khoản venue cần oracle cho cả
 spot-in-use, multi-asset, borrow, options và Open Loss ở admission.
 BAR1M nhiều settlement và nhiều mandate giữ cổng và fixture riêng.
+
+### HP9 · Composition BAR1M và portfolio margin cấp tài khoản
+
+| Cổng · owner | Scope | Exit |
+| --- | --- | --- |
+| HP9a · Q121/OMA | Nhiều cặp detection/arrival trong hedge pool hai trader. Agenda sắp theo clock đã khai báo. Mỗi quote có một mandate duy nhất. | Hai latch trước close, IOC thứ nhất phục hồi hoặc còn breach, IOC kế đánh giá trạng thái đã ghi sổ. Kiểm cash, fees, depth, warm/cold và từ chối clock trùng. |
+| HP9b · Q121/OMA | Hai linear market dùng hai đồng settlement, FX riêng theo từng nguồn và cutoff. Sổ tiền và fee tách wallet. | Bằng chứng mark/FX của cả hai leg tại detection và arrival, kiểm valuation, thiếu hoặc late FX, cash và cold restore. |
+| HP9c · OMA/Q121/RI | Mở venue margin ở cấp tài khoản qua ledger, typed policy và completion envelope hiện có. Phạm vi user giao gồm multi-asset, spot/Open Loss, vay, options và liquidation. | Từng component có oracle độc lập, policy as-of, state trước và sau order hoặc IOC, nợ và phí thực, guard khi thiếu authority. Capability chỉ công bố profile đã qua từng exit. |
+
+Phân biệt số liệu từ sàn với stress đã khai báo và depth mô phỏng.
+Kiểm roll-forward theo từng tranche và ghi nợ với owner, scope
+và ca cần chạy. [Guide BAR1M](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md)

@@ -70,6 +70,7 @@ from .order_maintenance import (CAPABILITY as _MAINTENANCE_CAPABILITY,
                                 LATENCY_CAPABILITY as _MAINTENANCE_LATENCY_CAPABILITY,
                                 BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY, BAR1M_CROSS_MINUTE_CAPABILITY,
                                 BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+                                BAR1M_MULTI_SETTLEMENT_CAPABILITY,
                                 required_capabilities as maintenance_capabilities)
 from .package_parent_control import (CAPABILITY as _PARENT_CONTROL_CAPABILITY,
                                      PackageParentControlPlanV1)
@@ -87,6 +88,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     financial_hedge.BAR1M_DUAL_BRACKET_CAPABILITY,
     financial_hedge.BAR1M_POOL_ROSTER_CAPABILITY,
     financial_hedge.BAR1M_POOL_DELAY_CAPABILITY,
+    financial_hedge.BAR1M_POOL_MULTI_DELAY_CAPABILITY,
     risk.VENUE_LINEAR_CAPABILITY,
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
@@ -169,6 +171,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     BAR1M_DELAYED_CAPABILITY,
     BAR1M_CROSS_MINUTE_CAPABILITY,
     BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+    BAR1M_MULTI_SETTLEMENT_CAPABILITY,
     _MAINTENANCE_LATENCY_CAPABILITY,
     _AUDIT_CAPABILITY,
     _PARENT_CONTROL_CAPABILITY,
