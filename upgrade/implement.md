@@ -84240,3 +84240,39 @@ Biên nhận và inventory lưu ở `.maturin/next-07/hedge-bar1m`.
 hedge chờ qua breach, nhiều trader, nhiều settlement và actual venue
 tape. Q121 giữ roster native event và runtime cũ trong cổng CI.
 RI dùng ledger và receipt hiện có, từng signoff giữ claim riêng.
+
+<a id="next-07-hp2-exit"></a>
+**HP2 · LOCAL PASS.** Source `c3711d49a4c832789800a15afbd5b17e13bac8a1`,
+tree `165f5400a2fc4d0abb80c7b746b466bcfae0b6cb`. Roster **199/199**
+trên source, direct và sdist-rebuilt. Ca đối chứng wheel phát hành cũ
+giữ ngoài roster ứng viên. Baseline ELF HP1 từ chối capability HP2.
+Hai core wheel cùng SHA-256
+`f0f1239f881ff6665a22017dca207a51dc6c975c8e588f17d93a9387d80ea3e6`.
+ELF `b55059a7591a9dcfc57234d9b0d55816f74acda593ead601bdbe20332605985a`.
+
+Biên nhận khóa Long `10 @100` và Short `6 @110`, fixing thực
+`−10/+6`, IOC Long `2 @83`, phí từng fill và hai chế độ feedback.
+Ca isolated còn Long 8, Short −6, cash 41. Ca pool có 20 cash collateral
+giữ nguyên hai leg. Hai modeled path kiểm amend. Lần đầu thiếu cạnh
+setup, thiếu hành động BAR feedback và từ chối checkpoint hedge đã
+được giữ lại trong journal, sửa và chạy lại. Lượt build debug đầy đủ
+bị kill theo giới hạn bộ nhớ, dùng dev profile không debug symbols
+cho artifact đạt. Thu hồi 97.185.792 byte và 5.101 inode, kiểm lại 65
+file giữ. `cleanup.json` SHA-256
+`4b95c034e1d345469ef5dfa691aa11617c9d27da61cf7f0a2da2d1908e2dafd8`.
+[Guide](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md) ·
+[Ca công khai](../tests/q12116/test_hedge_bar1m.py)
+
+<a id="next-07-hp3-scope"></a>
+**HP3 · phạm vi triển khai.** `financial_joint_portfolio_margin_v1`
+dùng `PortfolioMarginRiskProfileV1` và joint stress grid cho mỗi
+pool. Cộng NAV và collateral theo cùng scenario, sau đó lấy loss
+xấu nhất. Haircut/tier và FX theo policy; IM/MM floor và addon dùng
+một lần cho pool. Chi phí từng tài khoản giữ nguyên posting owner.
+Profile live V2 đưa working remainders và candidate vào completion
+envelope chịu kiểm shortfall chung. Maintenance IOC có quyền tường
+minh, quote hợp lệ và kiểm chuyển tiếp pooled maintenance trước
+khi post. Hợp đồng source và clock lưu ở
+`.maturin/next-07/portfolio-joint`.
+[Guide](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md) ·
+[Ca công khai](../tests/risk_q12107/test_joint_portfolio_margin.py)

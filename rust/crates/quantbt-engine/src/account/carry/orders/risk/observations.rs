@@ -21,6 +21,12 @@ impl CarrySessionV1 {
             ))?;
         let extended = source != OrderRiskObservationSourceV1::CommittedCarryPricesV1;
         let recorded = source == OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1;
+        let joint = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2
+            && risk
+                .profiles
+                .iter()
+                .all(|profile| profile.method.is_pooled_scenario())
+            && !risk.scenarios.is_empty();
         if orders.risk_observations.is_some()
             || risk.frame.as_of != at
             || (!recorded && !self.state.products.managed.is_empty())
@@ -30,10 +36,10 @@ impl CarrySessionV1 {
             || risk.frame.instrument_marks.len() != self.frame.instrument_marks.len()
             || risk.profiles.is_empty()
             || risk.profiles.iter().any(|p| {
-                (p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross()))
+                (p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross()) && !joint)
                     || (recorded && matches!(p.method, RiskMethodV1::TieredGross(_)))
             })
-            || !risk.scenarios.is_empty()
+            || (!joint && !risk.scenarios.is_empty())
             || !risk.commitments.is_empty()
             || (!extended && (!risk.obligations.is_empty() || !risk.horizons.is_empty()))
             || risk.planner.is_some()

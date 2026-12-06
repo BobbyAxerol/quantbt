@@ -45,6 +45,15 @@ pub(super) fn check_source(carry: Option<&CarryBundleV1>, source: &str) -> PyRes
     }
     Ok(())
 }
+fn set_risk_report_horizon(risk: &mut RiskRequestV1, at: i64) {
+    risk.frame.as_of = at;
+    if risk.uses_joint_portfolio_margin() {
+        for scenario in &mut risk.scenarios {
+            scenario.frame.as_of = at;
+        }
+    }
+}
+
 pub(super) fn policy_identity(
     risk: &Option<RiskRequestV1>,
     audit: &Option<crate::financial_audit_request::FinancialAuditPlanV1>,
@@ -57,7 +66,7 @@ pub(super) fn policy_identity(
     let (orders, algorithms) = order_features;
     let mut risk = risk.clone();
     if let Some(risk) = &mut risk {
-        risk.frame.as_of = 0;
+        set_risk_report_horizon(risk, 0);
     }
     let modeled_receipts = audit.is_some_and(|plan| plan.modeled_action_receipts);
     let modeled_handoff = audit.is_some_and(|plan| plan.modeled_terminal_handoff);
@@ -886,6 +895,7 @@ impl FinancialFeedbackOwner {
             risk,
             committed_stream_risk,
             recorded_order_risk,
+            joint_order_risk,
             has_orders,
             observations,
             audit,
@@ -915,6 +925,7 @@ impl FinancialFeedbackOwner {
                 })
             });
         if recorded_order_risk != self.recorded_order_risk
+            || joint_order_risk != self.joint_order_risk
             || policy_identity(
                 &risk,
                 &audit,
@@ -1160,7 +1171,7 @@ impl FinancialFeedbackOwner {
         let horizon = checkpoint.stream().horizon();
         let mut risk = self.final_risk.clone();
         if let Some(risk) = &mut risk {
-            risk.frame.as_of = horizon;
+            set_risk_report_horizon(risk, horizon);
         }
         let mut audit = self.audit;
         if let Some(audit) = &mut audit {

@@ -154,7 +154,12 @@ def financial_portfolio_risk_snapshot(result, *, account, required_profile=None)
     if report is None or report.get("schema_version") != 1:
         raise ContractError("PORTFOLIO_RISK_REPORT_REQUIRED", "account", "request a supported native risk report")
     actual = _point(report["actual"], account)
-    method = "gross" if actual.margin_pool_id is not None else {"Gross": "gross", "Scenario": "scenario"}.get(actual.method)
+    if actual.method is not None and actual.method.startswith("CrossScenario("):
+        method = "scenario"
+    else:
+        method = "gross" if actual.margin_pool_id is not None else {
+            "Gross": "gross", "Scenario": "scenario",
+        }.get(actual.method)
     if required_profile is not None and required_profile != method:
         raise ContractError("PORTFOLIO_RISK_PROFILE_MISMATCH", "required_profile",
                             "retained account uses a different risk method")

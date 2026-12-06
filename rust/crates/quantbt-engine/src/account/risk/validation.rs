@@ -1,6 +1,6 @@
 use super::types::*;
 use crate::account::native_currency::*;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub fn validate_risk_request_v1(
     account: &FinancialAccountV1,
@@ -36,6 +36,29 @@ pub(super) fn validate_risk_request_through(
             || !request.factor_bands.is_empty())
     {
         return invalid("cross gross margin has no scenario, factor or recovery planner authority");
+    }
+    let mut pools = BTreeMap::<u64, (&RiskProfileV1, usize)>::new();
+    for profile in &request.profiles {
+        if let Some(pool_id) = profile.method.pool_id() {
+            let (first, members) = pools.entry(pool_id).or_insert((profile, 0));
+            if first.method != profile.method
+                || (profile.method.is_pooled_scenario() && first.margin != profile.margin)
+            {
+                return invalid("inconsistent margin policy within one shared collateral pool");
+            }
+            *members += 1;
+        }
+    }
+    if pools.values().any(|(profile, size)| {
+        profile.method.is_pooled_scenario()
+            && (*size < 2
+                || request.scenarios.is_empty()
+                || request.planner.is_some()
+                || !request.factor_bands.is_empty())
+    }) {
+        return invalid(
+            "joint portfolio margin requires multiple members and a declared scenario grid",
+        );
     }
     let mut factor_ids = BTreeSet::new();
     for band in &request.factor_bands {

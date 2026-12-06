@@ -16,6 +16,7 @@ pub(crate) struct LoweredFinancialRequestV1 {
     pub risk: Option<quantbt_engine::account::risk::RiskRequestV1>,
     pub committed_stream_risk: bool,
     pub recorded_order_risk: bool,
+    pub joint_order_risk: bool,
     pub has_orders: bool,
     pub observations: Option<FinancialObservationPlan>,
     pub audit: Option<crate::financial_audit_request::FinancialAuditPlanV1>,
@@ -106,6 +107,9 @@ pub(crate) fn lower_request(
         streaming,
     )?;
     let recorded_order_risk = crate::order_request::has_recorded_risk(carry.as_ref());
+    let joint_order_risk = initial
+        .as_ref()
+        .is_some_and(|risk| risk.uses_joint_portfolio_margin());
     if modeled_receipts {
         let Some(plan) = audit
             .as_mut()
@@ -137,6 +141,7 @@ pub(crate) fn lower_request(
         risk,
         committed_stream_risk,
         recorded_order_risk,
+        joint_order_risk,
         has_orders,
         observations,
         audit,
@@ -163,6 +168,7 @@ pub(crate) fn run_financial_account_v1(
         risk: risk_request,
         committed_stream_risk,
         recorded_order_risk,
+        joint_order_risk,
         observations,
         audit,
         ..
@@ -177,16 +183,17 @@ pub(crate) fn run_financial_account_v1(
             "modeled BAR path lifecycle requires explicit causal feedback delivery",
         ));
     }
+    let live_risk_report = recorded_order_risk || joint_order_risk;
     let (output, captured) = py.detach(|| {
         let (executed, captured, observed_risk) = if let Some(bundle) = carry {
-            let (executed, observed) = if audit.is_some() || recorded_order_risk {
+            let (executed, observed) = if audit.is_some() || live_risk_report {
                 run_financial_carry_with_final_observer_v1(
                     request,
                     bundle,
                     observations,
                     |session| {
                         let captured = audit.map(|plan| plan.observe_session(session, false));
-                        let risk = if recorded_order_risk {
+                        let risk = if live_risk_report {
                             risk_request
                                 .as_ref()
                                 .map(|risk| session.assess_committed_order_risk_v2(risk))
@@ -232,7 +239,7 @@ pub(crate) fn run_financial_account_v1(
                 let ladder = carry
                     .as_ref()
                     .map_or(&[][..], |(_, ladder)| ladder.as_slice());
-                let risk = if recorded_order_risk {
+                let risk = if live_risk_report {
                     observed_risk
                 } else {
                     risk_request.as_ref().map(|request| {
@@ -275,7 +282,7 @@ pub(crate) fn run_financial_account_v1(
             match risk {
                 Some(Ok(risk)) => {
                     result.financial_risk = Some(risk);
-                    result.financial_risk_uses_committed_prices = recorded_order_risk;
+                    result.financial_risk_uses_committed_prices = live_risk_report;
                 }
                 Some(Err(error)) => {
                     let error = PyValueError::new_err(format!(

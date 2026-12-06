@@ -6,7 +6,7 @@ This module performs no valuation, matching, borrowing or liquidation.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -69,6 +69,18 @@ class CrossMarginRiskProfileV1(RiskProfile):
     def __post_init__(self):
         if type(self.pool_id) is not int or not 0 <= self.pool_id < 1 << 64:
             raise ValueError("cross margin pool_id must be an unsigned 64-bit integer")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PortfolioMarginRiskProfileV1(RiskProfile):
+    """One physical member valued against a common explicit scenario grid."""
+
+    pool_id: int
+    method: str = field(default="cross_scenario", init=False)
+
+    def __post_init__(self):
+        if type(self.pool_id) is not int or not 0 <= self.pool_id < 1 << 64:
+            raise ValueError("portfolio margin pool_id must be an unsigned 64-bit integer")
 
 
 @dataclass(frozen=True, slots=True)
@@ -177,7 +189,8 @@ class RiskFactorBand:
 @dataclass(frozen=True, slots=True)
 class RiskRequest:
     frame: RiskFrame
-    profiles: tuple[RiskProfile | CrossMarginRiskProfileV1 | TieredMaintenanceRiskProfileV1, ...]
+    profiles: tuple[RiskProfile | CrossMarginRiskProfileV1 | TieredMaintenanceRiskProfileV1
+                    | PortfolioMarginRiskProfileV1, ...]
     scenarios: tuple[RiskScenario, ...] = ()
     obligations: tuple[RiskObligation, ...] = ()
     horizons: tuple[int, ...] = ()
@@ -185,6 +198,42 @@ class RiskRequest:
     planner: RiskPlanner | None = None
     factor_bands: tuple[RiskFactorBand, ...] = ()
     schema_version: int = field(default=1, init=False)
+
+PORTFOLIO_MARGIN_CAPABILITY = "financial_joint_portfolio_margin_v1"
+
+
+def uses_portfolio_margin(request):
+    if request is None:
+        return False
+    if any((profile.method == "cross_scenario") != (type(profile) is PortfolioMarginRiskProfileV1)
+           for profile in request.profiles):
+        raise ValueError("joint margin requires an exact PortfolioMarginRiskProfileV1")
+    return any(type(profile) is PortfolioMarginRiskProfileV1 for profile in request.profiles)
+
+
+def required_portfolio_margin_capabilities(financial):
+    orders = financial.order_bundle
+    initial = None if orders is None else orders.initial_risk
+    terminal = financial.risk_request
+    live = uses_portfolio_margin(initial)
+    report = uses_portfolio_margin(terminal)
+    for policy, selected in ((initial, live), (terminal, report)):
+        if selected and any(
+                scenario.frame.as_of != policy.frame.as_of for scenario in policy.scenarios):
+            raise ValueError("joint portfolio margin scenario frontier differs from base")
+    if live:
+        from .order_risk_observations import OrderRiskObservationPlanV2
+
+        if (type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
+                or orders.recorded_reports or orders.package_bundle is not None
+                or orders.algorithm_bundle is not None or financial.product_bundle is not None
+                or any(type(p) is not PortfolioMarginRiskProfileV1 for p in initial.profiles)):
+            raise ValueError("live joint portfolio margin requires ordinary modeled orders and native V2 prices")
+        if terminal is not None and (not report or initial.profiles != terminal.profiles
+                or initial.scenarios != tuple(replace(scenario, frame=replace(scenario.frame, as_of=initial.frame.as_of))
+                                              for scenario in terminal.scenarios)):
+            raise ValueError("terminal joint margin must preserve pool policies and scenario grid")
+    return (PORTFOLIO_MARGIN_CAPABILITY,) if live or report else ()
 
 
 CROSS_MARGIN_CAPABILITY = "financial_cross_margin_gross_v1"

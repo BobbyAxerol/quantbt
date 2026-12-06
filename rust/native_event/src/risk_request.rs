@@ -86,14 +86,19 @@ fn profile(v: &Bound<'_, PyAny>, currencies: usize) -> PyResult<RiskProfileV1> {
         "tiered_gross" => RiskMethodV1::TieredGross(std::sync::Arc::new(maintenance_schedule(
             &v.getattr("maintenance_schedule")?,
         )?)),
-        "cross_gross" => {
+        method @ ("cross_gross" | "cross_scenario") => {
             let id = v.getattr("pool_id")?;
             if !id.is_exact_instance_of::<PyInt>() {
                 return Err(error(
                     "cross margin pool_id must be an exact unsigned integer",
                 ));
             }
-            RiskMethodV1::CrossGross(id.extract()?)
+            let id = id.extract()?;
+            if method == "cross_gross" {
+                RiskMethodV1::CrossGross(id)
+            } else {
+                RiskMethodV1::CrossScenario(id)
+            }
         }
         _ => return Err(error("unsupported risk method")),
     };
@@ -236,7 +241,7 @@ pub(crate) fn lower_record(
     if base.as_of != template.as_of {
         return Err(error("risk/financial frontier mismatch"));
     }
-    let profiles = rows(v, "profiles", plan.accounts.len())?
+    let profiles: Vec<RiskProfileV1> = rows(v, "profiles", plan.accounts.len())?
         .iter()
         .map(|p| profile(p, base.fx_to_reporting.len()))
         .collect::<PyResult<_>>()?;
@@ -246,9 +251,17 @@ pub(crate) fn lower_record(
             .iter()
             .map(|f| f.extract::<f64>())
             .collect::<PyResult<_>>()?;
+        let scenario_frame = frame(&s.getattr("frame")?, &base)?;
+        if profiles.iter().any(|p| p.method.is_pooled_scenario())
+            && scenario_frame.as_of != base.as_of
+        {
+            return Err(error(
+                "joint portfolio margin scenario frontier differs from base",
+            ));
+        }
         scenarios.push(RiskScenarioV1 {
             scenario_id: unsigned(int_attr(&s, "scenario_id")?)?,
-            frame: frame(&s.getattr("frame")?, &base)?,
+            frame: scenario_frame,
             collateral_factors: factors,
         });
     }

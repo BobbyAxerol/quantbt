@@ -12,10 +12,7 @@ pub(in crate::account::carry::orders) fn pool_id(
         if profile.account != account {
             return None;
         }
-        match profile.method {
-            RiskMethodV1::CrossGross(id) => Some(id),
-            _ => None,
-        }
+        profile.method.pool_id()
     })
 }
 

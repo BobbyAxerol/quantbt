@@ -7,11 +7,7 @@ pub(super) fn source(
     native: &FinancialReplayRequestV1,
 ) -> PyResult<Option<OrderRiskObservationSourceV1>> {
     use quantbt_engine::account::risk::RiskMethodV1;
-    let pooled = risk.is_some_and(|r| {
-        r.profiles
-            .iter()
-            .any(|p| matches!(p.method, RiskMethodV1::CrossGross(_)))
-    });
+    let pooled = risk.is_some_and(|r| r.profiles.iter().any(|p| p.method.pool_id().is_some()));
     let Some(value) = optional_attr(bundle, "risk_observation_plan")?.filter(|v| !v.is_none())
     else {
         return if pooled {
@@ -35,13 +31,19 @@ pub(super) fn source(
     let extended = source != OrderRiskObservationSourceV1::CommittedCarryPricesV1;
     let recorded = source == OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1;
     let risk = risk.ok_or_else(|| error("order-risk observations require initial_risk"))?;
-    if risk.frame.reporting_currency != native.valuation.reporting_currency
-        || risk.profiles.is_empty()
-        || risk
+    let joint = !recorded
+        && extended
+        && !risk.scenarios.is_empty()
+        && risk
             .profiles
             .iter()
-            .any(|p| p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross()))
-        || !risk.scenarios.is_empty()
+            .all(|profile| profile.method.is_pooled_scenario());
+    if risk.frame.reporting_currency != native.valuation.reporting_currency
+        || risk.profiles.is_empty()
+        || risk.profiles.iter().any(|p| {
+            p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross()) && !joint
+        })
+        || (!joint && !risk.scenarios.is_empty())
         || !risk.commitments.is_empty()
         || (!extended && (!risk.obligations.is_empty() || !risk.horizons.is_empty()))
         || risk.planner.is_some()

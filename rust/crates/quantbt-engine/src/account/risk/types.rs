@@ -15,9 +15,25 @@ pub enum RiskMethodV1 {
     VenueExact,
     CrossGross(u64),
     TieredGross(std::sync::Arc<RiskMaintenanceScheduleV1>),
+    CrossScenario(u64),
 }
 
 impl RiskMethodV1 {
+    pub const fn pool_id(&self) -> Option<u64> {
+        match self {
+            Self::CrossGross(id) | Self::CrossScenario(id) => Some(*id),
+            _ => None,
+        }
+    }
+
+    pub const fn is_scenario(&self) -> bool {
+        matches!(self, Self::Scenario | Self::CrossScenario(_))
+    }
+
+    pub const fn is_pooled_scenario(&self) -> bool {
+        matches!(self, Self::CrossScenario(_))
+    }
+
     pub const fn is_gross(&self) -> bool {
         matches!(
             self,
@@ -209,6 +225,12 @@ pub struct RiskRequestV1 {
     pub factor_bands: Vec<RiskFactorBandV1>,
 }
 
+impl RiskRequestV1 {
+    pub fn uses_joint_portfolio_margin(&self) -> bool {
+        self.profiles.iter().any(|p| p.method.is_pooled_scenario())
+    }
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum RiskStatusV1 {
     Unavailable,
@@ -314,6 +336,7 @@ pub struct RiskMarginPoolV1 {
     pub maintenance_margin: Option<f64>,
     pub initial_shortfall: Option<f64>,
     pub maintenance_shortfall: Option<f64>,
+    pub scenarios: Vec<RiskScenarioResultV1>,
 }
 
 #[derive(Clone, Debug, PartialEq)]

@@ -39,11 +39,28 @@ fn has_hedge_rows(request: &Bound<'_, PyAny>) -> PyResult<bool> {
     Ok(false)
 }
 
+fn has_joint_margin_profile(request: &Bound<'_, PyAny>) -> PyResult<bool> {
+    let orders = request.getattr("order_bundle")?;
+    let mut risks = vec![request.getattr("risk_request")?];
+    if !orders.is_none() {
+        risks.push(orders.getattr("initial_risk")?);
+    }
+    for risk in risks.into_iter().filter(|risk| !risk.is_none()) {
+        for profile in risk.getattr("profiles")?.try_iter()? {
+            if profile?.getattr("method")?.extract::<&str>()? == "cross_scenario" {
+                return Ok(true);
+            }
+        }
+    }
+    Ok(false)
+}
+
 const CAPABILITIES: &[&str] = &[
     "financial_physical_hedge_v1",
     "financial_physical_hedge_readback_v1",
     "financial_cross_pool_hedge_v1",
     "bar1m_physical_hedge_v1",
+    "financial_joint_portfolio_margin_v1",
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_envelope_v1",
@@ -260,6 +277,11 @@ pub(crate) fn component<'py>(
         if has_hedge_rows(request)? {
             return Err(error(
                 "SCHEMA_HANDSHAKE_REQUIRED: physical hedge requires a typed financial envelope",
+            ));
+        }
+        if has_joint_margin_profile(request)? {
+            return Err(error(
+                "SCHEMA_HANDSHAKE_REQUIRED: joint portfolio margin requires a typed financial envelope",
             ));
         }
         // The explicit legacy component path retains its existing lowering.

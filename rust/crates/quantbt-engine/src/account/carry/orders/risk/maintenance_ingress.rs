@@ -229,7 +229,18 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 (false, u64::from(check.account.0))
             }
             RiskMethodV1::CrossGross(id) => (true, id),
-            _ => return invalid("maintenance IOC requires gross risk"),
+            RiskMethodV1::CrossScenario(id)
+                if modeled_bounds.is_none()
+                    && business_plan.is_none()
+                    && profile.submit_latency_ns == 0 =>
+            {
+                (true, id)
+            }
+            _ => {
+                return invalid(
+                    "maintenance IOC requires gross or immediate joint-scenario authority",
+                );
+            }
         };
         if !frontiers.insert((group, event.available_at))
             || !order_ids.insert(check.order_id)

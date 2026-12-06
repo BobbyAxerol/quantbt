@@ -90,7 +90,7 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
         d.set_item("margin_manifest_sha256", &schedule.manifest_sha256)?;
         d.set_item("margin_resolved_sha256", &schedule.resolved_sha256)?;
     }
-    if let Some(RiskMethodV1::CrossGross(id)) = &u.method {
+    if let Some(id) = u.method.as_ref().and_then(RiskMethodV1::pool_id) {
         d.set_item("margin_pool_id", id)?;
         d.set_item("margin_numbers_scope", "PHYSICAL_MEMBER_BEFORE_POOLING")?;
     }
@@ -189,6 +189,20 @@ fn snapshot<'py>(py: Python<'py>, s: &RiskSnapshotV1) -> PyResult<Bound<'py, PyD
                 ("maintenance_shortfall", pool.maintenance_shortfall),
             ] {
                 row.set_item(name, value)?;
+            }
+            if !pool.scenarios.is_empty() {
+                let scenarios = PyList::empty(py);
+                for scenario in &pool.scenarios {
+                    let point = PyDict::new(py);
+                    point.set_item("scenario_id", scenario.scenario_id)?;
+                    point.set_item("nav", scenario.nav)?;
+                    point.set_item("eligible_collateral", scenario.eligible_collateral)?;
+                    point.set_item("nav_loss", scenario.nav_loss)?;
+                    point.set_item("collateral_loss", scenario.collateral_loss)?;
+                    point.set_item("loss", scenario.loss)?;
+                    scenarios.append(point)?;
+                }
+                row.set_item("scenarios", scenarios)?;
             }
             pools.append(row)?;
         }

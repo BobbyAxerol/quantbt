@@ -6,7 +6,7 @@ from .financial_hedge import MAINTENANCE as HEDGE_KIND
 from .order_business import OrderMaintenanceBusinessResponse
 from .order_execution import OrderExecutionBundle, _integer, _I64_MAX, _I64_MIN, _U32_MAX
 from .order_risk_observations import OrderRiskObservationPlanV2
-from .risk import CrossMarginRiskProfileV1
+from .risk import CrossMarginRiskProfileV1, PortfolioMarginRiskProfileV1
 
 KIND = "order_maintenance_ioc_v1"
 CAPABILITY = KIND
@@ -220,7 +220,11 @@ def required_capabilities(request):
         if active_bar:
             _validate_modeled_point_authority(carry, orders, event, binding.instrument,
                                               request.instruments[binding.instrument].settlement)
-        group = (True,profile.pool_id) if type(profile) is CrossMarginRiskProfileV1 else (False,account)
+        portfolio = type(profile) is PortfolioMarginRiskProfileV1
+        if portfolio and (active_bar or orders.profile.submit_latency_ns or plan is not None):
+            raise ValueError("joint portfolio maintenance requires an immediate ordinary IOC")
+        group = ((True, profile.pool_id) if portfolio or type(profile) is CrossMarginRiskProfileV1
+                 else (False, account))
         key = group, event.available_at
         if key in occupied_frontiers or order in occupied_orders or task in occupied_tasks or command in occupied_commands:
             raise ValueError("maintenance IOC identities and risk-group frontiers must be distinct")

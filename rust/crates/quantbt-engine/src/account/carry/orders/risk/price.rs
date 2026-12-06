@@ -202,7 +202,7 @@ impl CarrySessionV1 {
                     "SELL risk repricing with discontinuous collateral tiers unsupported",
                 );
             }
-            if profile.method != RiskMethodV1::Scenario {
+            if !profile.method.is_scenario() {
                 continue;
             }
             // A change in execution proceeds must shift base and scenario NAV
@@ -214,8 +214,12 @@ impl CarrySessionV1 {
                 return invalid("SELL scenario risk repricing requires linear unit collateral");
             }
             let index = quote.0 as usize;
-            let fx = risk
-                .frame
+            let base = if profile.method.is_pooled_scenario() {
+                &self.frame
+            } else {
+                &risk.frame
+            };
+            let fx = base
                 .fx_to_reporting
                 .get(index)
                 .and_then(|p| *p)

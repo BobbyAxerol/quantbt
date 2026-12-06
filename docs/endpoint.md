@@ -2691,6 +2691,30 @@ capabilities and acceptance gates.
 [Hedge guide and literal oracles](../upgrade/QUANTBT_HEDGE_MODE_SAME_INSTRUMENT_GUIDE_VI.md).
 
 
+### Declared joint portfolio margin
+
+Use a typed financial envelope and a `PortfolioMarginRiskProfileV1` for
+each member of a declared pool. Provide the member's collateral tier
+schedule and the same pool-level IM/MM parameters on every member. Supply
+joint `RiskScenario` frames with explicit stressed marks and FX, timestamps,
+age limits and collateral factors. The native owner aggregates members'
+NAV and eligible collateral per scenario before selecting the worst loss.
+Floors and add-ons apply once per pool. Cash, debt, fees and positions stay
+with their physical account.
+
+Read `risk.actual.margin_pools` from the result summary for pooled
+requirements, shortfalls and scenario losses. Declared completion paths
+carry the same pool view. For ordinary modeled orders, select
+`OrderRiskObservationPlanV2`. Admission checks the working orders'
+remaining exposure and each candidate on that same ledger. Actual risk
+uses committed mark and FX. Stressed prices retain their declared source
+times and age limits. An explicit immediate maintenance IOC is assessed
+against pooled margin. An unwind that worsens the deficit is refused.
+For dated venue formulas and policy, exact venue PM requires the
+corresponding qualified authority. BAR1M, hedge PM and managed product
+orders have separate profile requirements.
+[Guide and literal oracles](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md)
+
 ## Multi-Symbol Portfolio
 
 Use this for a position matrix across many symbols.

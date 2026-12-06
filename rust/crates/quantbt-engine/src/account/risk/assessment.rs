@@ -143,7 +143,7 @@ fn snapshot_from_valuation(
                 .map(|(a, b)| finite((a - b).max(0.0)))
                 .transpose()?;
             let loss = nav_loss.zip(collateral_loss).map(|(a, b)| a.max(b));
-            if usable.is_some_and(|p| p.method == RiskMethodV1::Scenario) {
+            if usable.is_some_and(|p| p.method.is_scenario()) {
                 issues.extend(valuation_issues(account, valuation, physical));
             }
             scenario_results.push(RiskScenarioResultV1 {
@@ -159,11 +159,11 @@ fn snapshot_from_valuation(
             Some(
                 RiskMethodV1::Gross | RiskMethodV1::CrossGross(_) | RiskMethodV1::TieredGross(_),
             ) => gross,
-            Some(RiskMethodV1::Scenario) if scenario_results.is_empty() => {
+            Some(method) if method.is_scenario() && scenario_results.is_empty() => {
                 issues.push(RiskIssueV1::MissingScenarios(physical));
                 None
             }
-            Some(RiskMethodV1::Scenario) => scenario_results
+            Some(method) if method.is_scenario() => scenario_results
                 .iter()
                 .try_fold(0.0_f64, |worst, row| row.loss.map(|v| worst.max(v))),
             _ => None,
@@ -318,10 +318,10 @@ fn snapshot_from_valuation(
             issues,
         });
     }
-    let margin_pools = pools::gross_margin_pools(&units)?;
+    let margin_pools = pools::margin_pools(&units, request, completed)?;
     let mut flags = RiskFlagsV1::default();
     for unit in &mut units {
-        if let Some(RiskMethodV1::CrossGross(id)) = unit.method {
+        if let Some(id) = unit.method.as_ref().and_then(RiskMethodV1::pool_id) {
             let pool = margin_pools
                 .iter()
                 .find(|pool| pool.pool_id == id)

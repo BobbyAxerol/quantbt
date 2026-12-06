@@ -47,6 +47,7 @@ pub(super) struct FinancialFeedbackOwner {
     final_risk: Option<RiskRequestV1>,
     committed_stream_risk: bool,
     recorded_order_risk: bool,
+    joint_order_risk: bool,
     done: bool,
     failed: bool,
     recorded_reports: bool,
@@ -75,6 +76,7 @@ impl FinancialFeedbackOwner {
             risk: final_risk,
             committed_stream_risk,
             recorded_order_risk,
+            joint_order_risk,
             has_orders: orders,
             observations,
             audit,
@@ -235,6 +237,7 @@ impl FinancialFeedbackOwner {
             final_risk,
             committed_stream_risk,
             recorded_order_risk,
+            joint_order_risk,
             done: false,
             failed: false,
             recorded_reports,
@@ -417,7 +420,8 @@ impl FinancialFeedbackOwner {
         if self.done
             && let Some(request) = &self.final_risk
         {
-            let committed = self.committed_stream_risk || self.recorded_order_risk;
+            let committed =
+                self.committed_stream_risk || self.recorded_order_risk || self.joint_order_risk;
             let risk = if committed {
                 self.session.assess_committed_order_risk_v2(request)
             } else {
