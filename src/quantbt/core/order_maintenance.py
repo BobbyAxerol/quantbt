@@ -132,7 +132,8 @@ def bind_bar1m_delayed_checks(checks, quotes, *, execution_open_at, execution_en
         valid_minute = arrival_minute > minute if allow_later_minute else arrival_minute == minute + 1
         if (not valid_minute or offset == 0 or expected_at >= execution_end_at
                 or any(cause in quote_by_id for cause in detection.causes)):
-            raise ValueError("BAR1M_RISK_DELAY: require quote-free detection and arrival inside an admitted later minute")
+            window = "an admitted later minute" if allow_later_minute else "the next minute"
+            raise ValueError(f"BAR1M_RISK_DELAY: require quote-free detection and arrival inside {window}")
     for arrival in checks:
         linked = tuple(by_id[cause] for cause in arrival.causes if cause in by_id)
         if not linked:
