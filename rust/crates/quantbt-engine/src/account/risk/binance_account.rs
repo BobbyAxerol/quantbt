@@ -222,9 +222,10 @@ pub(super) fn assess(
         }
     }
 
-    let mut open_loss = 0.0;
+    let mut individual_loss = 0.0;
+    let mut working_spot_deltas = std::collections::BTreeMap::new();
     for (i, commitment) in request.commitments.iter().enumerate() {
-        if completed & (1 << i) != 0 {
+        if completed & (1 << i) != 0 || commitment.account != profile.account {
             continue;
         }
         for op in &commitment.operations {
@@ -254,17 +255,34 @@ pub(super) fn assess(
                     )? * index,
                 )
             };
+            let paid = usd(pay, pay_asset.index)?;
+            let received = usd(receive, receive_asset.index)?;
             let pay_change = pay_asset.adjusted(pay_asset.net_usd)?
-                - pay_asset.adjusted(finite(pay_asset.net_usd - usd(pay, pay_asset.index)?)?)?;
-            let receive_change = receive_asset.adjusted(finite(
-                receive_asset.net_usd + usd(receive, receive_asset.index)?,
-            )?)? - receive_asset.adjusted(receive_asset.net_usd)?;
-            open_loss = finite(open_loss + (pay_change - receive_change).max(0.0))?;
+                - pay_asset.adjusted(finite(pay_asset.net_usd - paid)?)?;
+            let receive_change = receive_asset
+                .adjusted(finite(receive_asset.net_usd + received)?)?
+                - receive_asset.adjusted(receive_asset.net_usd)?;
+            individual_loss = finite(individual_loss + (pay_change - receive_change).max(0.0))?;
+            let pay_delta = working_spot_deltas.entry(pay.currency).or_insert(0.0);
+            *pay_delta = finite(*pay_delta - paid)?;
+            let receive_delta = working_spot_deltas.entry(receive.currency).or_insert(0.0);
+            *receive_delta = finite(*receive_delta + received)?;
         }
+    }
+    // Reprice the combined working exposure through each asset's tiers. Keep
+    // the per-order floor so a separate profitable order cannot erase its loss.
+    let mut working_loss = 0.0;
+    for (currency, delta) in working_spot_deltas {
+        let Some(asset) = asset(currency)? else {
+            return Ok(None);
+        };
+        let change =
+            asset.adjusted(asset.net_usd)? - asset.adjusted(finite(asset.net_usd + delta)?)?;
+        working_loss = finite(working_loss + change)?;
     }
     Ok(Some(RiskBinanceAccountAssessmentV1 {
         equity_before_open_loss: equity,
-        open_loss,
+        open_loss: individual_loss.max(working_loss),
         futures_initial_margin: futures_im,
         futures_maintenance_margin: futures_mm,
         loan_initial_margin: loan_im,

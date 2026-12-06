@@ -1,9 +1,18 @@
 //! Qualified settlement credit for modeled linear orders.
+use super::metadata::{event_times, order_error};
 use crate::{
     account::{carry::*, native_currency::*, risk::RiskRequestV1},
-    orders::execution_v1::*,
+    orders::{execution_v1::*, lifecycle_v1::EconomicOrdinalV1},
 };
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
+
+pub(super) const CREDIT_REMAINDER_CANCELED: &str = "BORROW_CAPACITY_REMAINDER_CANCELED";
+
+#[derive(Default)]
+struct WorkingCreditExposure {
+    pending: Vec<(usize, i64, i64)>,
+    candidate: i128,
+}
 
 impl CarrySessionV1 {
     pub(super) fn uses_okx_derivative_credit(&self, key: BalanceKeyV1) -> bool {
@@ -178,37 +187,52 @@ impl CarrySessionV1 {
     }
 
     /// The completion envelope checks the candidate after each pending subset.
-    /// Also preserve outstanding credit if the candidate executes first and
-    /// changes the position basis before the other orders can fill.
+    /// Also check the same subsets after the candidate executes first. Terms
+    /// updates may already have left some subsets short before this visit.
     pub(super) fn check_working_derivative_credit_after(
         &self,
         candidate: &NativeOrderV1,
         operations: &[FinancialOperationV1],
         request: &RiskRequestV1,
         remainder: Option<(BalanceKeyV1, i64)>,
-    ) -> FinancialResult<()> {
+    ) -> FinancialResult<BTreeSet<usize>> {
         if !request.profiles.iter().any(|profile| {
             profile.account == candidate.place.account && profile.method.uses_okx_working_credit()
         }) {
-            return Ok(());
+            return Ok(BTreeSet::new());
         }
 
         let at = request.frame.as_of;
-        let mut holds = BTreeMap::new();
+        let mut wallets = BTreeMap::<BalanceKeyV1, WorkingCreditExposure>::new();
         if let Some((key, count)) = remainder
             && self.okx_derivative_credit_order(candidate)? == Some(key)
         {
-            holds.insert(key, count);
+            wallets.entry(key).or_default().candidate = i128::from(count);
         }
-        for commitment in &request.commitments {
+        for (index, commitment) in request.commitments.iter().enumerate() {
             let (_, pending) = self.order_snapshot(commitment.commitment_id)?;
             if pending.place.tif == OrderTimeInForceV1::Gtc
                 && let Some(key) = self.okx_derivative_credit_order(&pending)?
             {
-                let draw = self.working_derivative_credit(&pending, key, at, operations)?;
-                if draw > 0 {
-                    let count = holds.entry(key).or_insert(0);
-                    *count = add(*count, draw)?;
+                let before = commitment
+                    .operations
+                    .iter()
+                    .find_map(|operation| match operation.kind {
+                        FinancialOperationKindV1::Borrow { account, amount }
+                            if (account, amount.currency) == key =>
+                        {
+                            Some(amount.count)
+                        }
+                        _ => None,
+                    })
+                    .unwrap_or(0);
+                let after = self.working_derivative_credit(&pending, key, at, operations)?;
+                if before != 0 || after != 0 {
+                    wallets
+                        .entry(key)
+                        .or_default()
+                        .pending
+                        .push((1 << index, before, after));
                 }
             }
         }
@@ -216,14 +240,71 @@ impl CarrySessionV1 {
         // repayments. Include its draws without releasing another order's cash.
         for operation in operations {
             if let FinancialOperationKindV1::Borrow { account, amount } = operation.kind
-                && let Some(count) = holds.get_mut(&(account, amount.currency))
+                && let Some(wallet) = wallets.get_mut(&(account, amount.currency))
             {
-                *count = add(*count, amount.count)?;
+                wallet.candidate += i128::from(amount.count);
             }
         }
-        for (key, count) in holds {
-            self.check_derivative_credit_capacity(key, count, at)?;
+        let mut unavailable = BTreeSet::new();
+        for (key, wallet) in wallets {
+            let limit = self.derivative_credit_limit(key, at)?.unwrap_or(0);
+            let headroom = i128::from((limit - self.balance(key.0, key.1)?.principal).max(0));
+            let full_before: i128 = wallet.pending.iter().map(|(_, n, _)| i128::from(*n)).sum();
+            let full_after: i128 = wallet.pending.iter().map(|(_, _, n)| i128::from(*n)).sum();
+            if full_before.max(full_after + wallet.candidate) <= headroom {
+                continue;
+            }
+            for mask in 0..(1 << request.commitments.len()) {
+                let (mut before, mut after) = (0, wallet.candidate);
+                for &(bit, original, projected) in &wallet.pending {
+                    if mask & bit != 0 {
+                        before += i128::from(original);
+                        after += i128::from(projected);
+                    }
+                }
+                if after > headroom.max(before) {
+                    return Err(FinancialErrorV1::BorrowCapacity);
+                }
+                if before > headroom {
+                    unavailable.insert(mask);
+                }
+            }
         }
+        Ok(unavailable)
+    }
+
+    /// Keep an executable partial when only its new working reserve fails.
+    /// Recheck the same fill and any actual draw with the remainder removed.
+    pub(super) fn cancel_unfunded_credit_leaves(
+        &self,
+        old: &NativeOrderV1,
+        next: &mut NativeOrderV1,
+        event: &CarryEventV1,
+        operations: &mut Vec<FinancialOperationV1>,
+        ordinal: EconomicOrdinalV1,
+        allow_price_levels: bool,
+    ) -> FinancialResult<()> {
+        if let Some(id) = next.reservation_id.take() {
+            let popped = operations.pop();
+            if !matches!(popped.map(|op| op.kind),
+                Some(FinancialOperationKindV1::Reserve(reservation)) if reservation.id == id)
+            {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "missing partial order reserve",
+                ));
+            }
+        }
+        self.check_order_risk_inner(
+            old,
+            operations,
+            event.available_at,
+            allow_price_levels,
+            false,
+            None,
+        )?;
+        next.lifecycle
+            .cancel_effective_with_ordinal(event_times(event), ordinal)
+            .map_err(order_error)?;
         Ok(())
     }
 

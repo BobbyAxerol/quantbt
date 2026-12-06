@@ -99,6 +99,17 @@ pub(crate) fn lower_request(
                     CarryActionV1::Borrow { .. }
                     | CarryActionV1::Repay { .. }
                     | CarryActionV1::Accrue { .. } => !loan_authority,
+                    CarryActionV1::Recall { account, currency } => {
+                        !initial.as_ref().is_some_and(|request| {
+                            request.profiles.iter().any(|owner| {
+                                owner.account == *account
+                                    && owner.method.uses_okx_working_credit()
+                                    && owner.method.okx_account_policy().is_some_and(|policy| {
+                                        policy.loans.iter().any(|loan| loan.currency == *currency)
+                                    })
+                            })
+                        })
+                    }
                     CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_)) => {
                         !binance_account && !okx_options
                     }

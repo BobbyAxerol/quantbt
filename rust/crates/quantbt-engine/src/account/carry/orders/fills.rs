@@ -1,4 +1,7 @@
-use super::{metadata::*, quantities::business_error};
+use super::{
+    emission::empty_effects, metadata::*, okx_derivative_credit::CREDIT_REMAINDER_CANCELED,
+    quantities::business_error,
+};
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{execution_v1::*, lifecycle_v1::*},
@@ -221,7 +224,7 @@ impl CarrySessionV1 {
             )?);
             next.reservation_id = Some(reservation_id);
         }
-        let risk = match quota {
+        let mut risk = match quota {
             Some(base) if self.uses_okx_order_quota((old.place.account, base)) => {
                 let working = i64::try_from(next.lifecycle.quantities().working)
                     .map_err(|_| FinancialErrorV1::Overflow)?;
@@ -245,6 +248,24 @@ impl CarrySessionV1 {
                 working_credit,
             ),
         };
+        let mut partial_fill = None;
+        if working_credit.is_some() && matches!(risk, Err(FinancialErrorV1::BorrowCapacity)) {
+            let filled = self.fill_report(event, &next, opportunity, &actual_fees, None)?;
+            let cancel_ordinal = self
+                .order_ordinal()?
+                .0
+                .checked_add(1)
+                .ok_or(FinancialErrorV1::Overflow)?;
+            risk = self.cancel_unfunded_credit_leaves(
+                &old,
+                &mut next,
+                event,
+                &mut operations,
+                EconomicOrdinalV1(cancel_ordinal),
+                false,
+            );
+            partial_fill = Some(filled);
+        }
         if let Err(error) = risk {
             return match error {
                 FinancialErrorV1::InvalidInput(reason) => {
@@ -274,9 +295,16 @@ impl CarrySessionV1 {
         } else {
             "IMMEDIATE_REMAINDER_CANCELED"
         });
-        let report = self.fill_report(event, &next, opportunity, &actual_fees, terminal_reason)?;
-        self.preflight_order_install(1, operations.len())?;
-        self.preflight_order_report(event.event_id, &report)?;
+        let reports = if let Some(filled) = partial_fill {
+            vec![
+                filled,
+                self.terminal_report(event, &next, false, CREDIT_REMAINDER_CANCELED)?,
+            ]
+        } else {
+            vec![self.fill_report(event, &next, opportunity, &actual_fees, terminal_reason)?]
+        };
+        self.preflight_order_install(reports.len(), operations.len())?;
+        self.preflight_order_reports(event.event_id, &reports)?;
         let next_volume = self.prepare_fee_volume(&old, amounts.notional_count)?;
         if old.place.tif == OrderTimeInForceV1::Fok
             && let Some(budget) = next.quote_budget
@@ -324,15 +352,12 @@ impl CarrySessionV1 {
             .checked_sub(lots)
             .filter(|v| *v >= 0)
             .ok_or(FinancialErrorV1::Overflow)?;
-        self.emit_order_fill(
-            event,
-            &next,
-            opportunity,
-            lots,
-            actual_fees,
-            effects,
-            terminal_reason,
-        )
+        let mut reports = reports.into_iter();
+        self.publish_order_report(event.event_id, reports.next().expect("one fill"), effects)?;
+        if let Some(canceled) = reports.next() {
+            self.publish_order_report(event.event_id, canceled, empty_effects())?;
+        }
+        Ok(())
     }
 
     pub(super) fn terminate_order(

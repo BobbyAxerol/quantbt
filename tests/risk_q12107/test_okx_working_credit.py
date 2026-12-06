@@ -14,6 +14,7 @@ from quantbt.core.liquidity_execution import (
 )
 from quantbt.core.order_execution import OrderExecutionCommand, OrderExecutionFee
 from quantbt.core.risk import OKX_WORKING_CREDIT_CAPABILITY, OkxAccountWorkingCreditProfileV1
+from tests.algorithms_q12110.test_q12110_public import reports
 from tests.q12116.test_modeled_immediate_match_frontier import _command, _fills, _quote
 from tests.q12116.test_native_maintenance_price_grid import _simulate
 from tests.q12116.test_oma_joint_funding_risk import _rows
@@ -294,3 +295,168 @@ def test_fill_that_changes_basis_preserves_existing_credit_commitments(capacity,
             assert draws(result) == [(clock, 41, 20), (14, 40, 4)]
             assert settlement(result) == (0, 0, 24)
             assert [row["count"] for row in _rows(result, "account.fees")] == [20, 10]
+
+
+def with_loan_updates(base, *updates):
+    financial = base.financial
+    active = tuple(row for row in updates if row.available_at <= financial.as_of)
+    return FinancialExecutionRequestV1(financial=replace(financial,
+        carry_bundle=CarryBundle((*financial.carry_bundle.events, *active))))
+
+
+@pytest.mark.parametrize("borrowers,capacity,exit_at", ((1, 0, 6), (1, 1, 6),
+    (2, 4, 6), (2, 5, 6), (1, 0, 9), (2, None, 6)))
+def test_pending_credit_loss_does_not_block_a_funded_order(borrowers, capacity, exit_at):
+    commands = []
+    for identity, at in ((39, 4), (41, 5))[:borrowers]:
+        row = _command(identity, at, 0, 1, 2, 100)
+        commands.append(replace(row, command=replace(row.command, symbol=1)))
+    exit_order = place(40, exit_at, 1)
+    commands += [replace(exit_order, command=replace(exit_order.command, price_ticks=110))]
+    quote = replace(opportunity(66, 14), price_ticks=110)
+    update = (loan_event(91, 7, "recall", (0, 1)) if capacity is None
+              else loan_event(91, 7, "borrow_terms", (0, 1, 10, 0, capacity, 0, 50)))
+
+    def at(horizon):
+        return with_loan_updates(request(horizon, commands, quotes=(quote,)), update)
+
+    before, restored = resume_credit(at(8), at(20))
+    paths = {path.commitment_ids: path.rejection for path in okx_point_paths(before)}
+    if capacity == 4:
+        assert paths[(39,)] is None and paths[(41,)] is None
+        assert paths[(39, 41)] == "BorrowCapacity"
+    if capacity is None:
+        assert paths[(39,)] == paths[(41,)] == "BorrowCapacity"
+    for result in (restored, _simulate(at(20))):
+        assert _fills(result) == [(40, 0, 14, -1, "110")]
+        assert settlement(result) == (8, 3, 0)
+        assert draws(result) == []
+        assert [row["count"] for row in _rows(result, "account.fees")] == [2]
+        assert all(_order_state(result, row.command.order_id)[:2] == (0, 2)
+                   for row in commands[:-1])
+
+
+def okx_point_paths(result):
+    return result.portfolio_risk_snapshot(
+        account=0, required_profile="okx_account_margin").declared_completion_paths
+
+
+@pytest.mark.parametrize("new_terms_at", (13, 15, None))
+def test_actual_draw_needs_capacity_at_match_and_recall_survives_new_terms(new_terms_at):
+    if new_terms_at is None:
+        updates = (loan_event(91, 7, "recall", (0, 1)),
+                   loan_event(92, 13, "borrow_terms", (0, 1, 10, 0, 30, 0, 50)))
+    else:
+        updates = (loan_event(91, 7, "borrow_terms", (0, 1, 10, 0, 0, 0, 50)),
+                   loan_event(92, new_terms_at, "borrow_terms", (0, 1, 10, 0, 30, 0, 50)))
+
+    def at(horizon):
+        only_order = request(horizon, (place(40, 4, 1),), quotes=(opportunity(66, 14),))
+        return with_loan_updates(only_order, *updates)
+
+    before, restored = resume_credit(at(8), at(20))
+    assert settlement(before) == (0, 3, 0)
+    for result in (restored, _simulate(at(20))):
+        if new_terms_at == 13:
+            assert _fills(result) == [(40, 0, 14, -1, "90")]
+            assert draws(result) == [(14, 40, 9)]
+            assert settlement(result) == (0, 0, 9)
+        else:
+            assert _fills(result) == draws(result) == []
+            assert settlement(result) == (3, 0, 0)
+            cancel, = [row for row in reports(result) if row["report_kind"] == 7]
+            assert (cancel["economic_at"], cancel["reason"]) == (14, "BORROW_CAPACITY")
+
+
+@pytest.mark.parametrize("price,lots,age,expected,working,cancels", (
+    (110, 1, 6, (11, 0, 0), 0, True),
+    (111, 1, 6, (0, 12, 0), 1, False),
+    (110, 2, 6, (19, 0, 0), 0, False),
+    (110, 1, 50, (0, 11, 0), 1, False),
+))
+def test_funded_partial_and_unfundable_leaves_have_separate_receipts(
+    price, lots, age, expected, working, cancels,
+):
+    quote = replace(opportunity(66, 14), price_ticks=price, lots=lots)
+
+    def at(horizon):
+        return request(horizon, (place(40, 4),), quotes=(quote,), maximum_age=age)
+
+    _, restored = resume_credit(at(8), at(20))
+    for result in (restored, _simulate(at(20))):
+        assert _fills(result) == [(40, 0, 14, -lots, str(price))]
+        assert settlement(result) == expected and not draws(result)
+        assert _order_state(result, 40)[:2] == (lots, working)
+        assert [row["count"] for row in _rows(result, "account.fees")] == [lots * 2]
+        fill, = [row for row in reports(result) if row["report_kind"] == 3]
+        canceled = [row for row in reports(result) if row["report_kind"] == 7]
+        if cancels:
+            cancel, = canceled
+            assert (fill["working_count"], fill["terminal_unfilled_count"]) == (1, 0)
+            assert cancel["report_id"] > fill["report_id"]
+            assert (cancel["economic_at"], cancel["available_at"], cancel["received_at"]) == (14, 14, 17)
+            assert (cancel["filled_count"], cancel["working_count"], cancel["terminal_unfilled_count"]) == (1, 0, 1)
+            assert cancel["reason"] == "BORROW_CAPACITY_REMAINDER_CANCELED"
+        else:
+            assert not canceled
+
+
+def test_maker_partial_removes_unfunded_leaves_from_the_actual_queue():
+    book = depth(2, 89)
+    initial = replace(book.events[0], levels=(*book.events[0].levels,
+        LiquidityExecutionLevel(side=-1, price_ticks=90, lots=1)))
+    trade = replace(initial, event_id=801, source_sequence=2, sequence=2, previous_sequence=1,
+        economic_at=14, available_at=14, received_at=14, kind="trade", levels=(),
+        trade_id=200, aggressor_side=1, price_ticks=90, lots=2)
+    book = replace(book, events=(initial, trade))
+
+    def at(horizon):
+        body = request(horizon, (place(40, 4),), maximum_age=6, maker_rate="1", book=book).financial
+        balances = tuple((account, currency, (11, *counts[1:]) if currency == 1 else counts)
+                         for account, currency, counts in body.opening_balances)
+        return FinancialExecutionRequestV1(financial=replace(body, opening_balances=balances))
+
+    working, restored_before = resume_credit(at(8), at(20))
+    assert working.native.order_execution.liquidity.queue_keys.reshape(-1, 4)[:, 0].tolist() == [40]
+    terminal, restored_after = resume_credit(at(18), at(20))
+    for result in (terminal, restored_before, restored_after, _simulate(at(20))):
+        assert _fills(result) == [(40, 0, 14, -1, "90")]
+        assert settlement(result) == (0, 0, 0)
+        assert not draws(result)
+        assert [row["count"] for row in _rows(result, "account.fees")] == [1]
+        assert result.native.order_execution.liquidity.queue_keys.tolist() == []
+        cancel, = [row for row in reports(result) if row["report_kind"] == 7]
+        assert (cancel["filled_count"], cancel["working_count"], cancel["terminal_unfilled_count"]) == (1, 0, 1)
+        assert cancel["reason"] == "BORROW_CAPACITY_REMAINDER_CANCELED"
+
+
+@pytest.mark.parametrize("reprice", (False, True))
+def test_amend_keeping_book_priority_validates_on_the_maker_fee_grid(reprice):
+    book = depth(6, 80)
+    turn = replace(book.events[0], event_id=801, source_sequence=2, sequence=2,
+        previous_sequence=1, economic_at=11, available_at=11, received_at=11,
+        levels=(LiquidityExecutionLevel(side=-1, price_ticks=90, lots=1),))
+    trade = replace(turn, event_id=802, source_sequence=3, sequence=3, previous_sequence=2,
+        economic_at=14, available_at=14, received_at=14, kind="trade", levels=(),
+        trade_id=200, aggressor_side=1, price_ticks=90, lots=2)
+    book = replace(book, events=(*book.events, turn, trade))
+    amend = revision(50, 10, "amend", revision_id=2, demand_unit="lots", demand_count=1,
+                     price_ticks=91 if reprice else None)
+
+    def at(horizon):
+        body = request(horizon, (place(40, 8), amend), capacity=50, maker_rate="1", book=book).financial
+        primary, linear = body.order_bundle.instruments
+        fee = replace(linear.taker_fees[0], rate="0.5")
+        orders = replace(body.order_bundle, instruments=(primary, replace(linear, taker_fees=(fee,))))
+        currencies = tuple(replace(row, rounding="exact") if index == 1 else row
+                           for index, row in enumerate(body.currencies))
+        return FinancialExecutionRequestV1(financial=replace(body, order_bundle=orders, currencies=currencies))
+
+    _, restored = resume_credit(at(9), at(20))
+    for result in (restored, _simulate(at(20))):
+        assert _fills(result) == [(40, 0, 14, -1, "90")]
+        assert [row["count"] for row in _rows(result, "account.fees")] == [1]
+        assert _order_state(result, 40)[:2] == (1, 1 if reprice else 0)
+        response, = [row for row in reports(result) if row["command_id"] == 50
+                     and row["report_kind"] != 3]
+        assert response["reason"] == ("QUANTITY_MINIMUM" if reprice else None)

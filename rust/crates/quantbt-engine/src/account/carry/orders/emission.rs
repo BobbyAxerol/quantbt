@@ -124,21 +124,6 @@ impl CarrySessionV1 {
         Ok(report)
     }
 
-    #[allow(clippy::too_many_arguments)]
-    pub(super) fn emit_order_fill(
-        &mut self,
-        event: &CarryEventV1,
-        order: &NativeOrderV1,
-        opportunity: &OrderOpportunityV1,
-        _lots: i64,
-        fees: Vec<FinancialFeeV1>,
-        effects: FinancialEffectsV1,
-        reason: Option<&'static str>,
-    ) -> FinancialResult<()> {
-        let report = self.fill_report(event, order, opportunity, &fees, reason)?;
-        self.publish_order_report(event.event_id, report, effects)
-    }
-
     pub(super) fn terminal_report(
         &self,
         event: &CarryEventV1,

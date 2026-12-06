@@ -404,6 +404,8 @@ def required_okx_options_capabilities(financial):
     carry = () if financial.carry_bundle is None else financial.carry_bundle.events
     working_credit = dynamic and any(type(profile) is OkxAccountWorkingCreditProfileV1
                                      for profile in initial.profiles)
+    if working_credit:
+        actions += ("recall",)
     book = orders.liquidity_bundle if orders is not None else None
     unsupported_book = book is not None and (
         not working_credit or book.profile.fidelity not in ("synthetic", "observed_l1", "observed_l2")

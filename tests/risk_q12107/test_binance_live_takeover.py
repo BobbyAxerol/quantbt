@@ -17,7 +17,7 @@ from tests.q12116.test_native_maintenance_price_grid import _simulate
 from tests.q12116.test_oma_joint_funding_risk import _rows
 from tests.q12116.test_physical_action_durable_receipts import _advance
 
-from .test_binance_account_margin import loan_event, portfolio
+from .test_binance_account_margin import coin_market, loan_event, portfolio
 
 
 def live(horizon, *, stale_mark=False, wrong_equity=False, replay_mandate=False, competing=False,
@@ -95,6 +95,10 @@ def _lock_ids(result):
     return tuple(row["source_event_id"] for row in _rows(result, "account.operations") if row["kind"] == "Lock")
 
 
+def _lock_mandates(result):
+    return tuple(row["causation_id"] for row in _rows(result, "account.operations") if row["kind"] == "Lock")
+
+
 def test_shared_fund_depletion_and_adl_resume_from_one_native_ledger():
     first, final = live(15), live(25)
     assert BINANCE_TAKEOVER_CAPABILITY in first.handshake.required_capabilities
@@ -123,6 +127,116 @@ def test_shared_fund_depletion_and_adl_resume_from_one_native_ledger():
     postings = [(row["account"], row["causation_id"]) for row in _rows(restored, "account.operations")
                 if row["kind"] == "PositionFill" and row["correlation_id"] in (2000, 2001)]
     assert postings == [(0, 2000), (10, 2000), (0, 2000), (21, 2000), (0, 2001), (22, 2001)]
+
+
+@pytest.mark.parametrize("payable,receivable,funded", (
+    pytest.param(7, 0, 1, id="partial-payable"),
+    pytest.param(14, 0, 0, id="full-payable"),
+    pytest.param(14, 14, 0, id="unsettled-receivable"),
+))
+def test_shared_fund_excludes_encumbered_cash_at_each_takeover(payable, receivable, funded):
+    def with_fund_liabilities(horizon):
+        data = live(horizon).financial
+        balances = tuple(
+            (account, currency, (*counts[:5], receivable, payable) if account == 10 else counts)
+            for account, currency, counts in data.opening_balances
+        )
+        return FinancialExecutionRequestV1(financial=replace(data, opening_balances=balances))
+
+    prefix, final = with_fund_liabilities(15), with_fund_liabilities(25)
+    schema = "test.binance.fund-custody"
+    with NativeFinancialStreamSessionV2(prefix) as owner:
+        _advance(owner)
+        before = owner.result()
+        assert _fund(before) == (14 - 7 * funded, 7 * funded)
+        assert _positions(before)[(0, 0)] == 3 - funded
+        packet = owner.checkpoint(caller_schema=schema, caller_state=b"first takeover")
+    cold, state = NativeFinancialStreamSessionV2.restore(prefix, packet,
+        expected_sha256=sha256(packet).hexdigest(), caller_schema=schema)
+    with cold:
+        assert state == b"first takeover"
+        cold.append(final, expected_generation=0)
+        _advance(cold)
+        restored = cold.result(finalize=True)
+
+    expected_positions = {(0, 0): 3 - funded, (0, 1): 1, (21, 0): -3, (22, 1): -2}
+    expected_postings = []
+    if funded:
+        expected_positions[(10, 0)] = funded
+        expected_postings.extend(((0, -funded, 14, 14, 2000), (10, funded, 14, 14, 2000)))
+    expected_postings.extend(((0, -1, 14, 14, 2000), (21, 1, 14, 14, 2000),
+                              (0, -3, 24, 24, 2001), (22, 3, 24, 24, 2001)))
+    for result in (_simulate(final), restored):
+        assert _positions(result) == expected_positions
+        fund, = [row for row in _rows(result, "account.terminal_balances") if row["account"] == 10]
+        assert (fund["available"], fund["locked"], fund["receivable"], fund["payable"]) == (
+            14 - 7 * funded, 7 * funded, receivable, payable,
+        )
+        assert _lock_ids(result) == _lock_ids(before)
+        assert _lock_mandates(result) == ((2000,) if funded else ())
+        assert [(row["account"], row["lots"], row["economic_at"], row["available_at"], row["causation_id"])
+                for row in _rows(result, "account.operations")
+                if row["kind"] == "PositionFill" and row["correlation_id"] in (2000, 2001)] == expected_postings
+
+
+def test_coin_m_ioc_fund_and_adl_share_inverse_settlement_after_cold_restore():
+    def request(horizon):
+        data = coin_market(horizon=horizon, cash=0, coin_cash=5140, quote=False).financial
+        quote = replace(_quote(1, 8, -1, 1, 40_000), symbol=1, maximum_age_ns=5)
+        check = maintenance_check(event_id=952, source_id=1200, source_sequence=0,
+            at=10, account=0, symbol=1, order_id=52, task_id=52, command_id=52,
+            maximum_lots=100, limit_ticks=40_000, causes=(quote.event_id,))
+        scope = binance_takeover_scope(event_id=500, source_id=1500, at_ns=1, account=0, fund=10,
+            settlement=2, maximum_coverage_count=14, source_sha256="1" * 64)
+        events = (scope, check)
+        if horizon >= 14:
+            mark = data.marks[1]
+            position = BinancePostIocPositionV1(account=0, instrument=1, settlement=2, remaining_lots=99,
+                cutoff_ns=14, ioc_terminal_at_ns=10, ioc_received_at_ns=13, mark=mark,
+                bankruptcy_price="40000", ioc_receipt_sha256="1" * 64, policy_sha256="2" * 64)
+            fund = BinanceInsuranceCapacityV1(account=10, instrument=1, settlement=2, maximum_lots=5,
+                available_count=14, coverage_per_lot_count=7, mark_revision=mark.revision,
+                available_at_ns=11, source_sha256="3" * 64)
+            candidate = BinanceAdlPositionV1(account=21, instrument=1, settlement=2, signed_lots=-3,
+                maximum_reducible_lots=2, unrealized_pnl_count=150, account_equity_count=350,
+                mark_revision=mark.revision, available_at_ns=11, source_sha256="4" * 64)
+            plan = allocate_binance_post_ioc(position=position, fund=fund, candidates=(candidate,))
+            events += (binance_takeover_mandate(event_id=2000, source_id=1600, sequence=0,
+                maintenance_event_id=check.event_id, plan=plan),)
+        return FinancialExecutionRequestV1(financial=replace(data, accounts=(0, 10, 21),
+            opening_balances=(*data.opening_balances, (10, 2, (14, 0, 0, 0, 0, 0, 7)),
+                              (21, 2, (200, 0, 0, 0, 0, 0, 0))),
+            opening_positions=(*data.opening_positions, (21, 1, -3, 50_000., 0)),
+            order_bundle=replace(data.order_bundle, opportunities=(quote,)), carry_bundle=CarryBundle(events)))
+
+    prefix, final = request(13), request(17)
+    schema = "test.binance.coin-m-takeover"
+    with NativeFinancialStreamSessionV2(prefix) as owner:
+        _advance(owner)
+        before = owner.result()
+        assert _positions(before) == {(0, 1): 99, (21, 1): -3}
+        assert _fund(before) == (14, 0)
+        packet = owner.checkpoint(caller_schema=schema, caller_state=b"inverse IOC received")
+    cold, state = NativeFinancialStreamSessionV2.restore(prefix, packet,
+        expected_sha256=sha256(packet).hexdigest(), caller_schema=schema)
+    with cold:
+        assert state == b"inverse IOC received"
+        cold.append(final, expected_generation=0)
+        _advance(cold)
+        restored = cold.result(finalize=True)
+
+    for result in (_simulate(final), restored):
+        assert _positions(result) == {(0, 1): 96, (10, 1): 1, (21, 1): -1}
+        assert _fund(result) == (7, 7) and _lock_mandates(result) == (2000,)
+        # Each closed lot realizes 50 coin counts. Only the native IOC pays a one-count fee.
+        assert {row["account"]: row["available"] for row in _rows(result, "account.terminal_balances")
+                if row["currency"] == 2} == {0: 4939, 10: 7, 21: 300}
+        assert [(row["currency"], row["count"]) for row in _rows(result, "account.fees")] == [(2, 1)]
+        assert [(row["account"], row["lots"], row["economic_at"], row["available_at"])
+                for row in _rows(result, "account.operations")
+                if row["kind"] == "PositionFill" and row["correlation_id"] == 2000] == [
+                    (0, -1, 14, 14), (10, 1, 14, 14), (0, -2, 14, 14), (21, 2, 14, 14),
+                ]
 
 
 def test_native_adl_ranks_two_counterparties_after_fund_capacity_is_exhausted():

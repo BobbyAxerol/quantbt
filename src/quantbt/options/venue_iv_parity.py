@@ -66,22 +66,25 @@ def compare_okx_coin_option_marks(
     price_tolerance_base: float,
     delta_tolerance: float,
     maximum_clock_skew_ns: int = 0,
+    expected_iv_comparison_sha256: str | None = None,
 ) -> OkxCoinOptionComparisonV1:
-    """Reprice only held-out coin options at their IV observation time.
+    """Reprice only held-out coin options at the surface's market clock.
 
     Compare mark price in BTC per underlying and BS/PA delta in venue units.
-    The PA delta identity is BS delta less the premium in BTC. Reference
-    clocks default to exact agreement. Any allowed skew and tolerance belongs
-    to this comparison receipt.
+    The PA delta identity is BS delta less the premium in BTC. The market
+    clock and reference clocks must agree within the declared skew. Pass
+    an independently recorded IV comparison digest when verifying an archive.
     """
     mark_source_sha256 = require_digest(mark_source_sha256, "mark_source_sha256")
     greeks_source_sha256 = require_digest(greeks_source_sha256, "greeks_source_sha256")
     if (type(iv) is not OkxIVComparisonV1 or iv.family != "BTC-USD"
             or type(references) is not tuple or not references or type(knowledge_cutoff_ns) is not int
-            or knowledge_cutoff_ns < iv.as_of_ns or type(maximum_clock_skew_ns) is not int
+            or type(iv.as_of_ns) is not int or knowledge_cutoff_ns < iv.as_of_ns
+            or type(maximum_clock_skew_ns) is not int
             or maximum_clock_skew_ns < 0 or not isfinite(discount) or discount <= 0
             or not all(isfinite(x) and x >= 0 for x in (price_tolerance_base, delta_tolerance))):
         raise ValueError("BTC-USD option comparison requires qualified references and explicit tolerances")
+    market_at_ns = iv.verify_provenance(expected_sha256=expected_iv_comparison_sha256)
     held_out = {(row.expiry_ns, row.strike): row for row in iv.residuals}
     covered = set()
     instrument_ids = set()
@@ -113,12 +116,11 @@ def compare_okx_coin_option_marks(
             raise ValueError("BTC-USD premium cannot be negative")
         if reference.forward.value != row.forward.value:
             raise ValueError("BTC-USD option reference forward differs from the held-out IV node")
-        observed_ns = row.published_mark_vol.economic_at
-        clocks = tuple(price.economic_at for price in observations)
+        clocks = (market_at_ns, *(price.economic_at for price in observations))
         clock_skew = max(clocks) - min(clocks)
         if clock_skew > maximum_clock_skew_ns:
             raise ValueError("BTC-USD mark and delta observations exceed maximum clock skew")
-        tau = (row.expiry_ns - observed_ns) / _YEAR_NS
+        tau = (row.expiry_ns - market_at_ns) / _YEAR_NS
         forward = row.forward.value
         valuation = linear_black76_greeks(forward, row.strike, tau, row.fitted_vol,
                                           reference.right, discount=discount)
@@ -132,7 +134,8 @@ def compare_okx_coin_option_marks(
             reference.bs_delta.value - reference.mark_price_base.value - reference.pa_delta.value,
         ))
     residuals = tuple(sorted(errors, key=lambda row: row.instrument_id))
-    within = len(covered) == len(held_out) and all(
+    expected_nodes, covered_nodes = len(held_out), len(covered)
+    within = covered_nodes == expected_nodes and all(
         abs(row.price_error_base) <= price_tolerance_base
         and max(abs(row.bs_delta_error), abs(row.pa_delta_error)) <= delta_tolerance
         and abs(row.published_pa_identity_error) <= price_tolerance_base
@@ -141,8 +144,10 @@ def compare_okx_coin_option_marks(
     policy = (iv.comparison_sha256, mark_source_sha256, greeks_source_sha256, knowledge_cutoff_ns,
               maximum_clock_skew_ns, discount, price_tolerance_base, delta_tolerance)
     ordered = tuple(sorted(references, key=lambda row: row.instrument_id))
-    digest = content_digest(("okx_coin_option_marks_v1", policy, ordered, residuals, within))
-    return OkxCoinOptionComparisonV1(*policy, len(held_out), len(covered), residuals, within, digest)
+    digest = content_digest((
+        "okx_coin_option_marks_v2", policy, expected_nodes, covered_nodes, ordered, residuals, within,
+    ))
+    return OkxCoinOptionComparisonV1(*policy, expected_nodes, covered_nodes, residuals, within, digest)
 
 
 def _matches_okx_id(reference: OkxCoinOptionReferenceV1, family: str) -> bool:

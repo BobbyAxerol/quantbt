@@ -330,11 +330,16 @@ impl CarrySessionV1 {
             .account
             .position(mandate.fund, mandate.instrument, PositionSideV1::Net)?
             .lots;
-        let available = balance
+        let authorized = balance
             .available
             .min(scope.capacity.saturating_sub(balance.locked))
-            .min(mandate.available_fund_count)
-            .max(0);
+            .min(mandate.available_fund_count);
+        let available = i64::try_from(
+            i128::from(authorized)
+                .min(balance.settled_liquid_inventory())
+                .max(0),
+        )
+        .map_err(|_| FinancialErrorV1::Overflow)?;
         let funded =
             if fund_position == 0 || fund_position.signum() == mandate.remaining_lots.signum() {
                 requested

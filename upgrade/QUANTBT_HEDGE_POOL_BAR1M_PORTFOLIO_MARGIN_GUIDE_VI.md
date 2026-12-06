@@ -366,3 +366,39 @@ nội bộ của sàn, quỹ và queue thật cần hồ sơ của chính venue.
   reserve của mình. Cộng phần thiếu theo wallet cùng principal dự
   kiến. Khước từ ứng viên nếu nó làm mức cần vay vượt capacity.
   Ca chốt phải quan sát cả order state, fee, posting, cash và restore.
+
+#### HP14 · Giảm hạn mức, phần dư và giới hạn packet
+
+- **Hạn mức OKX.** Với `financial_okx_working_credit_v1`, khi terms còn
+  hiệu lực nhưng cap giảm, native giữ diagnostic của các pending mask
+  đã thiếu hạn mức. So cận trước và sau ứng viên tại cùng cursor.
+  Lệnh tự tài trợ có thể khớp nếu nó giữ hoặc giảm thiếu hụt ở các
+  mask đó. Các mask đủ vốn vẫn phải đủ vốn sau ứng viên. Khoản vay
+  thực kiểm hiệu lực, principal và cap tại lúc match. Event `recall`
+  khóa draw mới theo trạng thái native và được giữ qua checkpoint.
+- **Phần dư GTC.** Khi reserve phần dư làm credit gate thất bại, native
+  kiểm lại đúng fill hiện tại cùng khoản vay thực nếu có. Nếu đạt,
+  journal ghi fill, phí và giải phóng reserve của lệnh. Client nhận
+  `Filled` rồi `Canceled` với `BORROW_CAPACITY_REMAINDER_CANCELED`
+  cho số lot còn lại. Maker queue chỉ dùng khối lượng đã khớp và bỏ
+  phần bị hủy. Amend giữ ưu tiên trên book dùng lưới maker trong
+  kiểm quantity, fee và completion. Amend vào lượt mới dùng lưới
+  taker, trừ post-only.
+- **Depth.** Mỗi packet có tối đa 64 bút toán tài chính, bao gồm
+  release, lãi phát sinh, draw, fill từng mức và reserve mới.
+  `DEPTH_PACKET_OPERATION_LIMIT` kết thúc lệnh vượt cận, giải phóng
+  reserve của lệnh và giữ depth, phí cùng nợ của packet. Giới hạn
+  report và audit là các điều kiện cấu hình riêng.
+- **Binance.** Vốn cấp cho takeover còn chịu khả năng chi sau
+  principal, interest và payable. Phần thiếu được chuyển qua ADL
+  theo phạm vi đã cấp. Open Loss mô phỏng trong working book lấy
+  giá trị lớn hơn giữa tổng lỗ không âm từng lệnh và mức giảm
+  collateral khi cộng các delta spot còn chờ rồi áp tier. Completion
+  dùng posting và fee thực của từng mask. Quy tắc phân bổ Open Loss
+  nội bộ của venue vẫn cần bằng chứng cho claim parity.
+- **IV lưu trữ.** So sánh IV dùng clock quan sát của partition fit cho
+  tenor và giá hợp đồng. Cutoff nhận quyết định tập điểm đủ điều kiện.
+  Digest mới ghim cả hai partition, toàn bộ residual, coverage và
+  tham chiếu giá. Dùng SHA đã lưu độc lập với
+  `expected_iv_comparison_sha256` khi kiểm archive. Receipt cũ thiếu
+  provenance cần phát lại từ nguồn đã ghim để kiểm theo định dạng mới.

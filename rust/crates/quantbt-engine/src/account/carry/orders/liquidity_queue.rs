@@ -180,6 +180,7 @@ impl CarrySessionV1 {
                     &cursor,
                 )?;
                 let after = plan.cursor().clone();
+                let mut terminal_grant = None;
                 if let Some(grant) = plan.grant().copied() {
                     let (handle, order) = self.order_snapshot(grant.order_id)?;
                     if !order.lifecycle.lifecycle().is_working() {
@@ -235,6 +236,15 @@ impl CarrySessionV1 {
                         queue.cancel(grant.order_id, event.available_at)?;
                         continue;
                     }
+                    if !self
+                        .order_snapshot(grant.order_id)?
+                        .1
+                        .lifecycle
+                        .lifecycle()
+                        .is_working()
+                    {
+                        terminal_grant = Some(grant.order_id);
+                    }
                 }
                 queue.commit_step(
                     self.order_execution
@@ -246,6 +256,11 @@ impl CarrySessionV1 {
                     plan,
                     || Ok(()),
                 )?;
+                // This visit owns the queue locally. Release any canceled
+                // leaves only after consuming the volume that actually filled.
+                if let Some(id) = terminal_grant {
+                    queue.cancel(id, event.available_at)?;
+                }
                 cursor = after;
             }
             Ok(())

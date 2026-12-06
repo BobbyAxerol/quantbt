@@ -85205,3 +85205,26 @@ kiểm lại 16 file lưu cùng hash wheel/ELF, probe đầu vào và source.
 | `review-001.json` | `4e910ceebfa8c92e395160713471176a5b0769d9ddd21f1691997b96f4c3d48a` |
 | `focused-001.xml` | `cc0917a2791848f204bc771d25bb38a9e8efab30514cb579f4a0428a5792d0c4` |
 | `cleanup.json` | `b7b63d3d7c99e3b3badc89d39190030b91eddf62c838f875c6100d8e9320c7b7` |
+
+#### HP14 · Sửa hạn mức, journal và bằng chứng định giá
+
+Bobby duyệt xử lý các mục mở của lượt rà `40ae957`. Mục tiêu là giữ
+fill, phí, reserve, khoản vay và từng receipt nhất quán qua admission,
+matching và restore. Dùng source/runtime trước sửa, fixture tổng hợp và
+cổng của [guide HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--credit-cho-gtc-và-depth-book).
+Q121 `95d4679` giữ ledger và journal, OMA `26aaa56` giữ profile và
+lifecycle, RI `3000958` đọc posting theo cutoff. Tích hợp các sửa
+credit/lifecycle với depth trước khi ghép kết quả Binance và IV.
+
+| Owner | Exit |
+| --- | --- |
+| Q121/OMA · OKX | Kiểm thiếu hụt credit của pending mask trước và sau ứng viên tại cùng cursor. Giữ gate draw thực và cận side/cash. Ca đóng gồm cap 0/1, 4/5, 22/24, terms hết hạn/recall, khôi phục và thay đổi cap trước/sau touch. Với partial đủ tài trợ, ghi fill và phí, hủy phần dư thiếu hạn mức bằng receipt riêng. Kiểm amend cùng giá giữ ưu tiên và amend mất ưu tiên theo vai trò thanh khoản. |
+| Q121/OMA · Depth | Tính đủ operation budget cho release, draw, accrual, các fill và reserve mới. Kiểm sát ngưỡng FOK, reject nguyên tử, tài sản và book dùng lại được sau restore. |
+| Q121/OMA · Binance | Giới hạn takeover theo vốn khả dụng sau nghĩa vụ, đối chiếu quỹ, fallback ADL, phần dư và restore. Kiểm Open Loss của working book qua tier với oracle số và các completion mask. |
+| OMA · IV | Quan sát quyết định tenor, receipt quyết định dữ liệu nào đã tới. Kiểm lag có kiểm soát và buộc roster, coverage cùng evidence hash vào parity receipt. |
+
+Chạy negative trên artifact trước sửa, Rust gate chịu ảnh hưởng, wheel
+trực tiếp và wheel dựng từ sdist cùng ELF mới. Một worker, tối đa 580
+giây mỗi lượt build native, 300 giây mỗi roster, 3 GiB tăng thêm, giữ
+5 GiB và 100.000 inode. Giữ repro, source/artifact seals, kết quả lỗi,
+PASS và receipt cleanup. Điều kiện venue tiếp tục theo guide.

@@ -116,6 +116,63 @@ def test_working_open_loss_is_removed_at_spot_fill_and_survives_cold_restore():
                 for row in _rows(filled, "account.terminal_balances")] == [(1, 700, 0), (2, 3, 0)]
 
 
+def test_working_spot_open_loss_uses_combined_tiers_at_each_completion_and_restore():
+    first = spot_order(1)
+    second = replace(first, event_id=10020, source_id=20020,
+                     command=replace(first.command, command_id=20, order_id=20, task_id=20))
+
+    def tiered_book(horizon):
+        quotes = tuple(replace(_quote(i, at, 1, 1, 100), symbol=2)
+                       for i, at in enumerate((10, 20), start=1) if at <= horizon)
+        data = portfolio(commands=(first, second), quotes=quotes, horizon=horizon, quote_haircut=1.).financial
+        book = data.order_bundle
+        profile, = book.initial_risk.profiles
+        collateral = (*profile.collateral[:2], CollateralSchedule(2, (
+            CollateralTier(100., 1.), CollateralTier(None, .5),
+        )))
+        profile = replace(profile, collateral=collateral,
+                          policy_sha256=content_digest((profile.policy_sha256, collateral)))
+        return FinancialExecutionRequestV1(financial=replace(data,
+            order_bundle=replace(book, initial_risk=replace(book.initial_risk, profiles=(profile,))),
+            risk_request=replace(data.risk_request, profiles=(profile,))))
+
+    def check_risk(result, *, equity, open_loss, masks):
+        snapshot = result.portfolio_risk_snapshot(account=0, required_profile="binance_account_margin")
+        components = dict(snapshot.actual.venue_components)
+        assert components["equity_before_open_loss_usd"] == pytest.approx(equity)
+        assert components["open_loss_usd"] == pytest.approx(open_loss)
+        assert snapshot.actual.eligible_collateral == pytest.approx(950.8)
+        assert {row.mask: row.values.eligible_collateral
+                for row in snapshot.declared_completion_paths} == pytest.approx(dict.fromkeys(masks, 950.8))
+
+    prefix, partial, final = (tiered_book(horizon) for horizon in (5, 15, 25))
+    schema = "test.binance.spot-tiers"
+    with NativeFinancialStreamSessionV2(prefix) as owner:
+        _advance(owner)
+        working = owner.result()
+        assert [_order_state(working, order)[:3] for order in (10, 20)] == [(0, 1, "Working")] * 2
+        # Both buys pay 200.20 USD. The two BTC lots are worth 100 + 50 USD across the tiers.
+        check_risk(working, equity=1001., open_loss=50.2, masks=(0, 1, 2, 3))
+        packet = owner.checkpoint(caller_schema=schema, caller_state=b"two pending spot buys")
+    cold, state = NativeFinancialStreamSessionV2.restore(prefix, packet,
+        expected_sha256=sha256(packet).hexdigest(), caller_schema=schema)
+    with cold:
+        assert state == b"two pending spot buys"
+        check_risk(cold.result(), equity=1001., open_loss=50.2, masks=(0, 1, 2, 3))
+        cold.append(partial, expected_generation=0)
+        _advance(cold)
+        # One completed buy occupies the first tier while the second is still working.
+        check_risk(cold.result(), equity=1000.9, open_loss=50.1, masks=(0, 1))
+        cold.append(final, expected_generation=1)
+        _advance(cold)
+        resumed = cold.result(finalize=True)
+    for result in (_simulate(final), resumed):
+        check_risk(result, equity=950.8, open_loss=0., masks=(0,))
+        assert [_order_state(result, order)[:3] for order in (10, 20)] == [(1, 0, "Terminal")] * 2
+        assert [(row["currency"], row["available"], row["reserved"])
+                for row in _rows(result, "account.terminal_balances")] == [(1, 800, 0), (2, 2, 0)]
+
+
 def loan_event(i, at, kind, payload):
     return CarryEvent(event_id=i, source_id=9000 + i, source_sequence=0, kind=kind, payload=payload,
                       economic_at=at, available_at=at, received_at=at)

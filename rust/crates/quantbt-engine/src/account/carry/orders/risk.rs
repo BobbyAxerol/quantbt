@@ -171,7 +171,7 @@ impl CarrySessionV1 {
         } else {
             self.pending_order_risk(&mut request, excluded_order_id, &operations, true, in_scope)?
         };
-        self.check_working_derivative_credit_after(
+        let unavailable_credit = self.check_working_derivative_credit_after(
             candidate,
             &operations,
             &request,
@@ -228,10 +228,22 @@ impl CarrySessionV1 {
         });
         let report =
             assess_risk_with_working_quota(&self.account, &request, &ladder, working_quota)?;
-        check_reduce_only_completions(&report, &reductions)?;
+        let unavailable_baseline = |mask: usize| {
+            let baseline = mask & (candidate_bit - 1);
+            unavailable_credit.contains(&baseline)
+                && report.completion_paths.get(mask).is_some_and(|path| {
+                    matches!(path.rejection, Some(FinancialErrorV1::BorrowCapacity))
+                })
+        };
+        check_reduce_only_completions(&report, &reductions, unavailable_baseline)?;
         // Q121-07 enumerates masks in ascending order, with the candidate last
         // in each packet sequence. No extra account-fork loop is needed here.
         for mask in 0..candidate_bit {
+            // A prior terms update can make a pending subset unexecutable.
+            // The candidate still passes the empty and every executable mask.
+            if unavailable_baseline(mask) {
+                continue;
+            }
             let before = completion(before_candidate.as_ref().unwrap_or(&report), mask)?;
             let working = completion(&report, mask)?;
             let after = completion(&report, mask | candidate_bit)?;
@@ -524,7 +536,7 @@ impl CarrySessionV1 {
             FinancialFaultV1::None,
         )?;
         let report = assess_risk_v1(&fork, &request, &self.liquidity_ladder_for(&fork)?)?;
-        if check_reduce_only_completions(&report, &reductions).is_err() {
+        if check_reduce_only_completions(&report, &reductions, |_| false).is_err() {
             return Ok(false);
         }
         Ok(report.completion_paths.iter().all(|path| {

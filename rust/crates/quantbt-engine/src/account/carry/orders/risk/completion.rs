@@ -10,8 +10,12 @@ pub(super) struct ReduceOnlyCompletion {
 pub(super) fn check_reduce_only_completions(
     report: &RiskReportV1,
     reductions: &[ReduceOnlyCompletion],
+    unavailable_baseline: impl Fn(usize) -> bool,
 ) -> FinancialResult<()> {
     for mask in 1..report.completion_paths.len() {
+        if unavailable_baseline(mask) {
+            continue;
+        }
         for reduction in reductions
             .iter()
             .filter(|reduction| mask & reduction.bit != 0)

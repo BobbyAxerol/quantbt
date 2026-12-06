@@ -1,7 +1,7 @@
 """Calibration oracles for a causal snapshot of OKX option-summary fields."""
 
 from dataclasses import replace
-from math import exp, sqrt
+from math import erf, exp, sqrt
 
 import pytest
 
@@ -84,9 +84,9 @@ def test_calibrated_option_drives_black76_grid_consumed_by_native_account():
     assert point.maintenance_margin > 0.
 
 
-def compare(training, held_out, **kwargs):
+def compare(training, held_out, *, as_of_ns=0, **kwargs):
     return compare_okx_option_summary_iv(
-        training, held_out, family=FAMILY, as_of_ns=0,
+        training, held_out, family=FAMILY, as_of_ns=as_of_ns,
         fit_source_sha256=SOURCE, reference_source_sha256=REFERENCE, **kwargs,
     )
 
@@ -129,6 +129,47 @@ def test_held_out_comparison_rejects_overlap_stale_future_or_outside_coverage():
     assert compare(training, (prior,), maximum_clock_skew_ns=1).residuals[0].published_mark_vol.economic_at == -1
 
 
+def test_cross_expiry_iv_and_premium_use_market_clock_despite_late_delivery():
+    from quantbt.options.venue_iv_parity import OkxCoinOptionReferenceV1, compare_okx_coin_option_marks
+
+    def observed(expiry, volatility, delivered_at):
+        node = quote(expiry, 0., volatility)
+        return replace(
+            node, forward=replace(node.forward, available_at=delivered_at, maximum_age_ns=YEAR),
+            mark_vol=replace(node.mark_vol, available_at=delivered_at, maximum_age_ns=YEAR),
+        )
+
+    expected_iv = sqrt(.12)
+    expected_premium = erf(.15)
+    expected_delta = (1. + expected_premium) / 2.
+    receipts = []
+    for delivered_at in (0, YEAR // 2):
+        training = (observed(YEAR, .2, delivered_at), observed(2 * YEAR, .4, delivered_at))
+        node = observed(3 * YEAR // 2, expected_iv, delivered_at)
+        if delivered_at:
+            with pytest.raises(ValueError, match="at cutoff"):
+                compare(training, (node,), as_of_ns=delivered_at - 1)
+        iv = compare(training, (node,), as_of_ns=delivered_at)
+        assert iv.market_at_ns == 0 and iv.as_of_ns == delivered_at
+        assert iv.residuals[0].fitted_vol == pytest.approx(expected_iv)
+        reference = OkxCoinOptionReferenceV1(
+            instrument_id="BTC-USD-710702-100-C", expiry_ns=node.expiry_ns, strike=100., right="call",
+            forward=node.forward, mark_price_base=replace(node.mark_vol, value=expected_premium),
+            bs_delta=replace(node.mark_vol, value=expected_delta),
+            pa_delta=replace(node.mark_vol, value=expected_delta - expected_premium),
+        )
+        result = compare_okx_coin_option_marks(
+            iv, (reference,), mark_source_sha256="c" * 64, greeks_source_sha256="d" * 64,
+            knowledge_cutoff_ns=delivered_at, discount=1., price_tolerance_base=1e-12, delta_tolerance=1e-12,
+        )
+        assert result.within_tolerances
+        assert result.residuals[0].fitted_price_base == pytest.approx(expected_premium)
+        receipts.append(iv)
+    immediate, delayed = receipts
+    assert delayed.fit_policy_sha256 == immediate.fit_policy_sha256
+    assert delayed.comparison_sha256 != immediate.comparison_sha256
+
+
 def test_held_out_coin_mark_and_delta_comparison_binds_identity_cutoff_and_tolerance():
     from quantbt.options.venue_iv_parity import OkxCoinOptionReferenceV1, compare_okx_coin_option_marks
 
@@ -167,5 +208,21 @@ def test_held_out_coin_mark_and_delta_comparison_binds_identity_cutoff_and_toler
     assert not failed.within_tolerances and failed.comparison_sha256 != receipt.comparison_sha256
 
     partial_iv = compare(training, (node, quote(YEAR, .05, .2)))
-    partial = compare_okx_coin_option_marks(partial_iv, (row,), **args)
+    partial = compare_okx_coin_option_marks(
+        partial_iv, (row,), expected_iv_comparison_sha256=partial_iv.comparison_sha256, **args,
+    )
     assert partial.covered_nodes == 1 and partial.expected_nodes == 2 and not partial.within_tolerances
+    assert partial.comparison_sha256 != receipt.comparison_sha256
+    retained, missing = partial_iv.residuals
+    for mutated in (
+        replace(partial_iv, residuals=(retained,)),
+        replace(partial_iv, residuals=(retained, missing, replace(missing, strike=110.))),
+        replace(partial_iv, residuals=(retained, replace(missing, fitted_vol=.4))),
+        replace(partial_iv, fit_partition_sha256=None),
+    ):
+        with pytest.raises(ValueError, match="receipt .*provenance"):
+            compare_okx_coin_option_marks(mutated, (row,), **args)
+    with pytest.raises(ValueError, match="receipt provenance mismatch"):
+        compare_okx_coin_option_marks(
+            iv, (row,), expected_iv_comparison_sha256=partial_iv.comparison_sha256, **args,
+        )
