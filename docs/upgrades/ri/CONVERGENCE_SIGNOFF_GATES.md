@@ -321,3 +321,22 @@ scratch sau khi kiểm file đang mở. Đo trên ổ đĩa ghi nhận thêm
 55.095.296 byte trống và 3.112 inode. Giữ log của lượt refusal đầu
 cùng kết quả lần chạy lại ghi JUnit riêng. Cleanup nằm trong
 `step58-technical-rebind.json` đã ghim ở trên.
+
+### NEXT-07 · Nghiệm thu RI trên ứng viên 74713d6
+
+Checkout `74713d6a4c0e315a2a2faef1261f441ab4211c84`, tree
+`5a9ae2478407924c4655f5ea1962eca2a3482308`. Lượt installed
+CPython 3.12 đạt 829 ID trên mỗi core role. Trong đó có 21
+`ri-readback` và 5 `ri-preflight` mỗi role. Guard preflight
+xác nhận zero import native. Readback kiểm late receipt, committed
+cash, provider vintage, cold checkpoint, membership và archive
+qua API/CLI trong fixture đã ghim. Cả hai vai trò dùng ELF
+`f92fc00561d9d181fa8a3647a4b23ae072524aae920fb67e57a55f8fb5c84a47`.
+Receipt `qualification.json` có SHA-256
+`87d7d3cab090e4165bdd70f82acbd9eac76f589f9b78d5c1e59525622657b328`.
+[Artifact và cleanup](../../../upgrade/implement.md#next-07-debt-goal-local-exit).
+
+Bảy mục #01, #11, #12, #19, #27, #28 và #29 có binding local và
+tiếp tục chờ hosted joins khi áp dụng. Cả 29 release signoff vẫn
+`OPEN`. Cặp production cùng vốn, quyền Original, signed cash/FX,
+membership và archive thực giữ theo từng claim. RI-F có zero look.

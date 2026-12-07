@@ -86509,6 +86509,54 @@ Exit tiếp theo dùng hai core role cài sạch và một ELF release.
 [Cleanup trước dựng](../.maturin/next-07/debt-goal/cleanup-003-prebuild/result.txt) ·
 [Cleanup source gate](../.maturin/next-07/debt-goal/cleanup-004-source-gate/result.txt).
 
+<a id="next-07-debt-goal-local-exit"></a>
+
+**Nghiệm thu local ứng viên.** Checkout
+`74713d6a4c0e315a2a2faef1261f441ab4211c84`, tree
+`5a9ae2478407924c4655f5ea1962eca2a3482308`. Hai core wheel khớp từng
+byte, SHA-256 `46f854cdf402c7cc85172f5882923bb00bcdb1cf1dc86ddfc8aec40534f1ca3f`.
+Sdist `3d6b85b4f5aa0b31fcd735c83361be87557ef70e39835a3533cd803599db033d`.
+Native release wheel CPython 3.12 Linux x86-64
+`2cb034e0c6f33dc04168223e3ff15c98e932be35e4694033af1e7ed7b5d497b7`,
+ELF `f92fc00561d9d181fa8a3647a4b23ae072524aae920fb67e57a55f8fb5c84a47`.
+Dùng cùng ELF và 829 ID trên mỗi role, gồm 240 execution, 235 risk,
+219 carry/readback, 109 follow-up, 21 RI readback và 5 RI preflight.
+Lượt installed đạt đủ hai role, có JUnit, import origin và digest theo
+từng shard. P3, Rust fmt và Clippy workspace `--all-targets -D warnings`
+đạt. Ca cài core hiện hành với native wheel PyPI cũ xác nhận capability
+bị từ chối trước tạo owner.
+[Biên nhận installed](../.maturin/next-07/debt-goal/installed-release-001/results/qualification.json) ·
+[Clippy](../.maturin/next-07/debt-goal/native-lint-001/clippy.log) ·
+[Public predecessor](../.maturin/next-07/debt-goal/public-predecessor-001/run.log).
+
+| Phần · owner | Kết quả và điều kiện còn mở |
+| --- | --- |
+| OMA BAR1M · OMA/Q121 | `PASS_SCOPED` opt-in cho hedge vật lý trong pool đã khai đến ba market và hai trader, IOC market phụ dùng quote của chính market, standing GTC đúng side được hủy có receipt kể cả ca zero-depth. Bốn revision funding qua warm/cold giữ fixing gốc, delta `−2/−2/0/+5/−4`, cash 119. Episode giữ native position/currency/posting/receive. Phạm vi theo capability và profile đã đăng ký. [Hợp đồng BAR1M](../docs/ohlcv_execution.md#physical-hedge-and-auxiliary-market-maintenance) |
+| OMA authority · venue/data, OMA/Q121/RI | Đối chiếu điều kiện Original theo bảng authority, giữ phạm vi Nautilus đã kiểm và 12/12 phép thử kế toán fill OKX Demo trên mỗi role tiền nhiệm CP312. Claim whole-venue hoặc account-observed cần chính sách theo ngày và nguồn thực đúng tuple. Giữ 23 ID và ba exit cấp nhóm theo sổ. [Crosswalk owner](../docs/upgrades/oma/NEXT07_AUTHORITY_CROSSWALK.md#các-id-và-điều-kiện-còn-lại) |
+| Q121 WFO · WFO/metrics | Sửa custody native cho external metrics, 32/32 active QMS tasks có lineage, profiler giữ full trial archive. RC05 V2 trên artifact tiền nhiệm chạy 144 success, một callback failure còn 4 commit/1 fill, active cancel giữ `UNKNOWN` khi thiếu receipt, refusal trước tạo worker. Hai manager đóng về 6 FD và 0 child. Counter lịch sử đã mất giữ `UNKNOWN`. R05 `INCONCLUSIVE` theo 56 lượt đã ghim. Claim rộng cần đúng workload đại diện và owner. [Biên nhận WFO](../docs/upgrades/q121-16/NEXT07_WFO_METRIC_CUSTODY_AND_MODE5_LIFETIME.md) |
+| RI · RI/APF/Q121, data | 21 readback và 5 preflight mỗi role trên ứng viên. Biên nhận RI-10 tổng hợp hai arm cùng vốn 2.000 được kế thừa theo đúng tuple; production `PLAN_ONLY` chờ cặp có quyền. Giữ 29 signoff, bảy attachment kỹ thuật hosted theo phạm vi áp dụng. Original, signed cash/FX, membership và archive thực giữ cửa theo từng claim; RI-F vẫn 0 look. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--nghiệm-thu-ri-trên-ứng-viên-74713d6) |
+
+**Cleanup sau lượt installed.** Giữ 356 tệp fixture mỗi role, gồm
+WFO retained result, study sidecars và hồ sơ đọc lại APF/RI, cùng
+JUnit, import origins, source check và artifact digest. Đã thu hồi thêm
+69.595.136 byte từ bảy đường scratch sau khi kiểm host inactivity.
+Kiểm lại native/core source, hai bộ raw files và artifact sau dọn.
+[Inventory và hash](../.maturin/next-07/debt-goal/cleanup-release-001/retained.sha256) ·
+[Delta đĩa](../.maturin/next-07/debt-goal/cleanup-release-001/result.txt).
+
+**Gói CI trình duyệt.** Ghim SHA/tree của commit biên nhận và xác minh
+delta từ `74713d6` chỉ là tài liệu. Xin duyệt một lần đẩy đúng nhánh
+NEXT-07 và chạy `CI`, `Native Event API 0.4 Gate`,
+`Native Nightly Regression Evidence` cùng
+`QMS Installed Candidate Qualification` theo các hàng Step 58 cần bằng
+chứng tương ứng. Core/Native/Nightly nhận exact commit và tree. QMS
+dùng ref đã ghim, đối soát head SHA và artifact custody của từng job.
+Theo dõi đến terminal, ghi failures và sửa trong scope nếu cần, kiểm lại
+cổng bị ảnh hưởng trên SHA kế tiếp. Gắn cổng kỹ thuật RI vào bảy hàng
+tương ứng. Owner release review, RC tag và publish có quyết định riêng.
+[Core](../.github/workflows/ci.yml) · [Native](../.github/workflows/native.yml) ·
+[Nightly](../.github/workflows/native-nightly.yml) · [QMS](../.github/workflows/qms-candidate.yml).
+
 <a id="mac-v05"></a>
 
 ## Portfolio & Multi-Alpha Capital V0.5 · QBT-MAC-V0.5
