@@ -122,7 +122,7 @@ dựng từ sdist cùng SHA-256 `0d5452a2…`. Native wheel 007 có hash
 refusal riêng, rồi chạy lại 57 ID mỗi role trên 007. Phép kiểm bổ sung
 dưới đây chạy thêm trên role direct của tuple này. Mỗi ứng viên có
 thay đổi source phải đối chiếu delta và ghim lại artifact liên quan.
-[Biên nhận runtime](../../../.maturin/next-07/debt-closure/qualification/final-runtime-007.json) ·
+Biên nhận runtime[^b6-evidence-1] ·
 [Unified plan](../../../upgrade/implement.md#next-07-pre-ci-scope-review)
 
 **ACC-01 · W03/W04.** Đọc lại đủ 15 hash của năm manifest cùng các
@@ -135,7 +135,7 @@ cứ theo scope riêng, ACC-01 có chứng cứ metadata, ACC-09 có các ca
 đã ghim để đối chiếu đúng route/issue chịu ảnh hưởng ở ứng viên cuối.
 [Frozen manifests](five_manifest_reconciliation.json) ·
 [Issue matrix](convergence-w04-w03-p3-final-applicability.json) ·
-[Register 005](../../../.maturin/next-07/debt-closure/qualification/candidate-register-005.json)
+Register 005[^b6-evidence-2]
 
 | Profile · gate | Public route, oracle và ca đối chứng | Phạm vi rollback hoặc điều kiện còn mở |
 | --- | --- | --- |
@@ -145,10 +145,10 @@ cứ theo scope riêng, ACC-01 có chứng cứ metadata, ACC-09 có các ca
 | HTF V4/OLHC và fixed-fact · W03 | Ví dụ direct có 24 bar UTC, một buy 1 ở open 108,5, phí 0,0434, NAV 20.015,4566 và zero replay. Fixed-fact dùng cùng execution identity, NAV 100/120/108/90/110, coarse DD 0 và fine DD 0,25. | Đây là chứng cứ ví dụ trên direct 007. Đối chiếu role rebuilt và phần ảnh hưởng của artifact kế tiếp trước khi công bố exact current role. Fixed-fact dùng lưới quan sát đã khai, BAR1M vẫn opt-in. |
 | APF archive V1 và RI Quick CLI · W03/W05, ACC-12 | Đọc tám file nguồn public-synthetic theo hash gốc. Giữ archive/manifest ID, deposit 50, TWR 0,10 và physical funds growth 0,65. Zero I/O table trước cutoff, zero execution/minute calls. Quick API và CLI cùng dossier ID, JSON và byte của export. | Lượt so report-ID tuyệt đối ban đầu giữ FAIL. Recompute mới thêm 12 field về availability, gồm hai nhãn clock và các timestamp path/valuation. Tất cả field cũ giữ nguyên. Report đã lưu tiếp tục dùng identity riêng của nó. 006 có Quick native cash append/restore và expiry qua hai detached boundaries. |
 
-[JUnit bảy ca direct](../../../.maturin/next-07/pre-ci-work/evidence/q121-public-delta-002.xml) ·
-[Ví dụ và archive](../../../.maturin/next-07/pre-ci-work/evidence/public-examples-002.json) ·
-[Diff archive](../../../.maturin/next-07/pre-ci-work/evidence/public-examples-002-archive-delta.json) ·
-[Rollback 006](../../../.maturin/next-07/debt-closure/qualification/rollback-public-006.xml)
+JUnit bảy ca direct[^b6-evidence-3] ·
+Ví dụ và archive[^b6-evidence-4] ·
+Diff archive[^b6-evidence-5] ·
+Rollback 006[^b6-evidence-6]
 
 **ACC-12 và exit R08.** Conformance còn giới hạn ở route, input và
 oracle trong receipt. Observed integration cần trace và quyền theo
@@ -167,4 +167,12 @@ Một worker offline, không build. Bảy ca direct dùng 28,69 giây và
 Sau kiểm tra file đang mở, dọn đúng thư mục scratch trống, giữ
 consumer đang hoạt động và kiểm lại 10 hash. Dung lượng trống quan
 sát giảm 16.384 byte và bốn inode trong lúc ghi receipt. [Runbook](../../BUILD_TEST_CLEANUP.md) ·
-[Receipt tổng hợp](../../../.maturin/next-07/pre-ci-work/evidence/pre-ci-profile-readback.json)
+Receipt tổng hợp[^b6-evidence-7]
+
+[^b6-evidence-1]: `.maturin/next-07/debt-closure/qualification/final-runtime-007.json` · SHA-256 `e03f56d42d5313634ec6360e1545780c7cc94955496fe19d000a0a959985ceae`
+[^b6-evidence-2]: `.maturin/next-07/debt-closure/qualification/candidate-register-005.json` · SHA-256 `fe347a13fbcc5b13140ebfc14709de10d8f2f6031bf4a5373f6c6ce24db36d78`
+[^b6-evidence-3]: `.maturin/next-07/pre-ci-work/evidence/q121-public-delta-002.xml` · SHA-256 `bb30a06439bc380ca5bbf3f9d6f364b88d41139b984500e2bcc9c1e1187790a9`
+[^b6-evidence-4]: `.maturin/next-07/pre-ci-work/evidence/public-examples-002.json` · SHA-256 `fcbb63eb6b605d9d97b74c183b3dccb5f96947d0ad9c007bde93d0b6cf7e29b1`
+[^b6-evidence-5]: `.maturin/next-07/pre-ci-work/evidence/public-examples-002-archive-delta.json` · SHA-256 `f5fe00b64d07e5d217644a5712b780ff2aa04d3ac28a7d968abc5ffae7054ed5`
+[^b6-evidence-6]: `.maturin/next-07/debt-closure/qualification/rollback-public-006.xml` · SHA-256 `cc42dc8935225615093bf1438175258bdd232412182542d071c2961cc1e88cfd`
+[^b6-evidence-7]: `.maturin/next-07/pre-ci-work/evidence/pre-ci-profile-readback.json` · SHA-256 `072e0118bf2f43a2e5928324f67b30069787234b5423fd84be846220335be320`

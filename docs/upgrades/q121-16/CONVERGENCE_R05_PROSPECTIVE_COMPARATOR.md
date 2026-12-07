@@ -69,8 +69,8 @@ Biên nhận `mode1-work-qualification.json` lưu dưới
 release đã ghim. Giữ lại worker Mode 1 và protocol 56 lượt. Runner
 kiểm source/tree của ứng viên và dùng wheel release mới của ứng viên
 cùng core đã ghim. Hai lượt eligibility tiếp tục là điều kiện trước
-khi chạy đo. Claim timing cần receipt trên cặp release. [Runner local](../../../.maturin/next-07/pre-ci-work/wfo/run_r05_after_cleanup.sh) ·
-[Biên nhận đối chứng](../../../.maturin/next-07/pre-ci-work/wfo/r05-baseline-verified-003.json).
+khi chạy đo. Claim timing cần receipt trên cặp release. Runner local[^r05-evidence-1] ·
+Biên nhận đối chứng[^r05-evidence-2].
 
 Lượt `native-build-release-003` dựng ứng viên bằng release profile đã
 ghim cho đối chứng. Hệ thống gửi `SIGKILL` khi đang biên dịch
@@ -98,7 +98,7 @@ chọn một CPU và giảm số arena của allocator. Hai arm tiếp tục dù
 cùng protocol. R05 giữ `INCONCLUSIVE` với 0 mẫu timing của ứng viên
 này. Điều kiện đóng là release wheel đúng nguồn, cặp eligibility đạt
 và đủ 56 lượt theo protocol đã đăng ký.
-[Biên nhận R05](../../../.maturin/next-07/pre-ci-work/qualification/r05-local-exit-qualification.json) ·
+Biên nhận R05[^r05-evidence-3] ·
 [Thứ tự nghiệm thu](../../../upgrade/implement.md#next-07-local-first-exit).
 
 ### Nghiệm thu local · Kết quả cặp release trên c579f71
@@ -108,7 +108,7 @@ tài chính, lineage, 16 đề xuất và actual work. Mỗi arm ghi 61 account
 starts, 64 strategy evaluations, 23.076 bar chấm, 1.543 lệnh và
 1.543 fill. Số byte kết quả giữ lại là 2.845.807 ở ứng viên và
 2.843.826 ở đối chứng. Cả hai arm dùng origin đã xác minh.
-[Biên nhận eligibility](../../../.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/eligibility-pair.json).
+Biên nhận eligibility[^r05-evidence-4].
 
 Đã chạy 3 warm-up, 20 warm và 5 cold ở mỗi arm theo thứ tự cặp
 đã ghim. Driver đợi worker giải phóng mẫu trước khi gửi lượt kế.
@@ -124,8 +124,8 @@ qua kiểm actual work cùng kết quả đã ghim.
 Kết luận latency và R05 là `INCONCLUSIVE` do cận trên p50 vượt
 ngưỡng đã đăng ký. Đây là kết quả của đủ 56 lượt trên cặp release
 đã qua eligibility. B0/ENTRY lịch sử giữ `INCONCLUSIVE`.
-[Mẫu gốc](../../../.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/timing-matched-samples.jsonl) ·
-[Thống kê](../../../.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/timing-matched-summary.json) ·
+Mẫu gốc[^r05-evidence-5] ·
+Thống kê[^r05-evidence-6] ·
 [Unified plan](../../../upgrade/implement.md#next-07-local-release-qualification).
 
 ### Chẩn đoán profiler trên cùng cặp release
@@ -135,9 +135,9 @@ Bật `perf_01_profile` cùng full trial retention trên mỗi arm thực thi
 như payload metrics. Sửa builder để giữ cờ ở lớp cấu hình và để bước
 finalize hiện có ghi snapshot đo vào bảng `performance`. Kiểm lại bằng
 public endpoint và đọc lạnh bảng, 11 ca source đạt trên ELF ứng viên đã
-ghim. [Lỗi đối chứng](../../../.maturin/next-07/r05-phase-profile-001/comparator.log)
-· [Lỗi ứng viên](../../../.maturin/next-07/r05-phase-profile-001/candidate.log)
-· [JUnit](../../../.maturin/next-07/r05-phase-profile-001/source-test.xml)
+ghim. Lỗi đối chứng[^r05-evidence-7]
+· Lỗi ứng viên[^r05-evidence-8]
+· JUnit[^r05-evidence-9]
 
 Mỗi arm release chạy một lượt chẩn đoán hợp lệ với cùng bản sửa archive
 áp dụng trong tiến trình. Hai wheel giữ nguyên hash. Giữ đủ retention,
@@ -158,6 +158,19 @@ Chấm cửa sổ chiếm nhiều thời gian nhất ở cả hai lượt. Phầ
 hai lượt tập trung chủ yếu ở khoảng ngoài snapshot. Khoảng này đi qua
 finalization và account deployment của public endpoint. Một mẫu mỗi arm
 chưa xác định được bước nào tạo ra chênh lệch. Trạng thái R05 giữ
-`INCONCLUSIVE` theo phép thử 56 lượt đã đăng ký. [Đối chứng](../../../.maturin/next-07/r05-phase-profile-001/comparator-repaired.profile.json)
-· [Ứng viên](../../../.maturin/next-07/r05-phase-profile-001/candidate-repaired.profile.json)
-· [Cleanup](../../../.maturin/next-07/r05-phase-profile-001/cleanup.json)
+`INCONCLUSIVE` theo phép thử 56 lượt đã đăng ký. Đối chứng[^r05-evidence-10]
+· Ứng viên[^r05-evidence-11]
+· Cleanup[^r05-evidence-12]
+
+[^r05-evidence-1]: `.maturin/next-07/pre-ci-work/wfo/run_r05_after_cleanup.sh` · SHA-256 `03b73c4db4fe759a202989df58e9cad787997169aae7cebb1dc9088171c41e78`
+[^r05-evidence-2]: `.maturin/next-07/pre-ci-work/wfo/r05-baseline-verified-003.json` · SHA-256 `d90d4a8fa549a34d410c45182ad3338ff460bc81d9033a07df72169e21ca39a2`
+[^r05-evidence-3]: `.maturin/next-07/pre-ci-work/qualification/r05-local-exit-qualification.json` · SHA-256 `7298159f53c58528e5e61df078950875d729e03328b32f8ded7fd1b83441f477`
+[^r05-evidence-4]: `.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/eligibility-pair.json` · SHA-256 `80c35162b0b918ba7aeb08ba2de7175dd0f2b4b0e709f26dfd9298ff850193dd`
+[^r05-evidence-5]: `.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/timing-matched-samples.jsonl` · SHA-256 `2a2171aa067ced7c4d90c5dc1ad652ffeff73e6b6ff1c95c6c9b4200bb490e20`
+[^r05-evidence-6]: `.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/timing-matched-summary.json` · SHA-256 `68b620c8b1fa5af035c9f4c3884bff9d99dcb82057856c73bcdc028271e39e36`
+[^r05-evidence-7]: `.maturin/next-07/r05-phase-profile-001/comparator.log` · SHA-256 `4193631a670212d909ab2322c34d52f22e4c585d4e32618eff3e9d3d197d1d6d`
+[^r05-evidence-8]: `.maturin/next-07/r05-phase-profile-001/candidate.log` · SHA-256 `3f40c69aadd9be9138d8acd785938eb2ad952f44ac8b10af41529a91dcc5c3f2`
+[^r05-evidence-9]: `.maturin/next-07/r05-phase-profile-001/source-test.xml` · SHA-256 `2cbe5b4eb1aaeba380b35c8191767dcb10e8c27324ec74178390c7274118a1c0`
+[^r05-evidence-10]: `.maturin/next-07/r05-phase-profile-001/comparator-repaired.profile.json` · SHA-256 `aec76011887fab719bcb03fd1a550b9451fc55bdcb581ded3ee22cffe792d6af`
+[^r05-evidence-11]: `.maturin/next-07/r05-phase-profile-001/candidate-repaired.profile.json` · SHA-256 `6e2ca2dccb34a1c609506e14307e51a04e4e99096e14c71b6306f0b00bc705cf`
+[^r05-evidence-12]: `.maturin/next-07/r05-phase-profile-001/cleanup.json` · SHA-256 `9abddf351f4adaa238c0d4584f17ebd7583d57306cffa1a0ea72304a5e1ca24d`
