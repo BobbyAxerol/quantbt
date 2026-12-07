@@ -34,14 +34,14 @@ chứng đã có với đúng claim. Giữ nguyên 23 ID authority và các owne
 | 6 · `OMA:LIQ-06` | Mô phỏng native giữ dư nợ/shortfall và forced repayment trên scope khai báo. Đã tính lại ví dụ Binance công bố, USDC và ETH đóng góp lần lượt 9.899,01 USD và 18.500 USD, còn 12.429,38125 token XYZ. | Q121, venue/data và OMA cần đăng ký product/profile, custody và chuỗi actual conversion, FX, bills/revisions và dư nợ. Binance có nhánh Risk-Based Liquidation Adjustment tra qua capital flow, tách khỏi margin force-order readback. [Scope native](convergence-policy-rfq-settlement-current-scope.json) · [Binance ví dụ](https://www.binance.com/en-NG/support/faq/detail/662268636eb44b71af55c6c6a597d481) · [Binance API Trade](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade). |
 | 6 · `OMA:LIQ-07` | Mô hình tìm DDH/basis trong tập quote được cấp, account stress/recovery và Binance fund/ADL trong roster hữu hạn. | Cần venue decision cùng risk-unit eligibility và alternatives, hoặc fund debit + roster/priorities cùng cutoff, rồi ghép fills, fees và actual resulting margin. [Hợp đồng mô phỏng](../../../docs/endpoint.md#credit-at-execution-and-closeout-selection) · [OKX Risk Unit Merge](https://www.okx.com/help/portfolio-margin-mode-cross-margin-trading-risk-unit-merge) · [Binance ADL](https://www.binance.com/en-AU/support/faq/detail/360033525471). |
 | 9 · `OMA:SRC-07` | **Xác minh identity trong scope.** PyPI 1.230.0 cung cấp SHA `8f4ff2e8…`, source commit `8160730c…`, metadata LGPL-3.0-or-later và provenance của wheel CPython 3.12 x86-64. Bảy wheel lưu trữ đúng digest, có license member và `engine.pyx` đúng hash trong wheel. | Comparator custodian, Q121 và reviewer giữ scope comparator đã báo. Việc dùng hoặc phát hành ngoài scope này cần review tương ứng. [A194](convergence-a194-nautilus-ioc-differential.json) · [PyPI 1.230.0](https://pypi.org/project/nautilus-trader/1.230.0/#files). |
-| 9 · `OMA:VAL-02` | **PASS_SCOPED kế thừa.** 43 tệp raw/receipt của A194/A194E đúng hash. Tape linear MARKET IOC hai phía khớp hai fill, phí 0,018 USDT mỗi fill, 10 dòng cash audit và NAV 999,964 USDT. A205 giữ sai khác một phía ở lifecycle. | Nếu đưa vào claim của tuple mới, cần nối exact comparator/tape/QuantBT artifact và reviewer theo scope. Phạm vi differential chỉ gồm common simulated contract. [A194](convergence-a194-nautilus-ioc-differential.json) · [Cash A194E](convergence-a194e-native-cash.json) · [A205](convergence-a205-nautilus-gate-e-readback.json). |
+| 9 · `OMA:VAL-02` | **Local PASS_SCOPED trên ứng viên.** Cả hai core wheel chạy lại fixture linear MARKET IOC với Nautilus 1.230.0 đã ghim. Hai fill, phí 0,018 USDT mỗi fill và NAV 999,964 USDT khớp. Native tái lập đủ 10 dòng cash audit A194E, có cash delta khớp mốc kinh tế của Nautilus. Control một phía giữ sai khác ở lifecycle. | Reviewer ký theo scope synthetic IOC. Claim venue và phạm vi khớp lệnh rộng tiếp tục theo hồ sơ tương ứng. [A194](convergence-a194-nautilus-ioc-differential.json) · [Cash A194E](convergence-a194e-native-cash.json) · [Xác minh hai role](../../../upgrade/implement.md#next-07-debt-goal-exact-follow-up). |
 
 ## Exit cấp nhóm
 
 | Nhóm | Evidence và điều kiện chốt |
 | --- | --- |
-| 7 · Full BAR1M | **Local PASS_SCOPED.** Cặp release hiện hành đạt roster 829 ID trên mỗi role, gồm hedge vật lý nhiều market, quote-backed IOC market phụ, retirement GTC và sửa funding theo episode. Hai feedback và warm/cold có biên nhận. Q121, OMA, RI và data tiếp tục điều kiện theo profile ngoài oracle. [Release local](../../../upgrade/implement.md#next-07-debt-goal-local-exit) · [Profile public](../../../docs/ohlcv_execution.md#physical-hedge-and-auxiliary-market-maintenance). |
-| 8 · WFO đại diện | **Local PASS_SCOPED.** A188B ghim Mode 1/4/5 trên fixture 180 bar. Có Mode 4/5 live/cold, RC05 V2 process và 56 lượt matched R05 Mode 1 4.096 D1. R05 giữ `INCONCLUSIVE` theo ngưỡng p50 đã đăng ký. Endpoint/WFO, RI và OMA cần corpus có quyền, modes/schedules, retention, seed, metrics, work và resource cho phạm vi công bố. [WFO custody và RC05](../q121-16/NEXT07_WFO_METRIC_CUSTODY_AND_MODE5_LIFETIME.md) · [R05](../q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md). |
+| 7 · Full BAR1M | **Local PASS_SCOPED.** Cặp release đạt roster 829 ID trên mỗi role, gồm hedge vật lý nhiều market, quote-backed IOC market phụ, retirement GTC và sửa funding theo episode. Hai feedback có thêm đối chứng IOC từ quote trên market thứ ba, với ví riêng và cold restore. Q121, OMA, RI và data tiếp tục điều kiện theo profile ngoài oracle. [Release local](../../../upgrade/implement.md#next-07-debt-goal-local-exit) · [Ca IOC market thứ ba](../../../tests/q12116/test_bar1m_pooled_trading.py). |
+| 8 · WFO đại diện | **Local PASS_SCOPED.** A188B ghim Mode 1/4/5 trên fixture 180 bar. Có Mode 4/5 live/cold, RC05 V2 process, hai APF cache owner RC11 và 56 lượt matched R05 Mode 1 4.096 D1. R05 giữ `INCONCLUSIVE` theo ngưỡng p50 đã đăng ký. Endpoint/WFO, RI và OMA cần corpus có quyền, modes/schedules, retention, seed, metrics, work và resource cho phạm vi công bố. [WFO custody và RC11](../q121-16/NEXT07_WFO_METRIC_CUSTODY_AND_MODE5_LIFETIME.md#rc11--active-apf-cache-and-exact-candidate-readback) · [R05](../q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md). |
 | 10 · Cross-owner | **Local PASS_SCOPED.** Q121 guard đã được nhận. RI/APF đặt modeled cash/cutoff/membership controls và archive/Quick CLI lên hai role mới. Signed authority cho claim nguồn thực cùng review/CI theo SHA/tree còn mở. [RI](../ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--nghiệm-thu-ri-trên-ứng-viên-74713d6). |
 
 ## Ranh giới đối chiếu venue
@@ -136,3 +136,17 @@ Giữ log preflight lỗi khởi chạy lượt 001 và biên nhận đạt củ
 Cleanup xác minh lại bảy pin artifact và ghi nhận tăng
 48.087.040 byte trống cùng 1.887 inode. Hồ sơ custody nằm trong
 `qualifying-receipt.json` đã ghim ở trên.
+
+### Xác minh lại trên ứng viên NEXT-07
+
+Giữ nguyên fixture A194C/D/E, control A194B/A205 và hồ sơ OKX Demo đã
+ghim. Hai core role dùng ELF release `f92fc005…`. Cả hai giữ nguyên
+trace IOC hai phía và 10 dòng cash A194E theo từng byte. Cash delta
+theo hai mốc kinh tế khớp oracle Nautilus. Control một phía giữ sai
+khác lifecycle đã đăng ký. OKX Demo đạt 12/12 ca mỗi role và khớp
+kết quả kế toán tiền nhiệm. Receipt `receipt.json` nằm trong
+`.maturin/next-07/oma-evidence-rebind-001/`, SHA-256
+`1ad11feec16575444c977c32a54a4e3df2758d806af0f588bdd253513f178f80`.
+Lượt này dùng một worker offline, cao nhất 203.040 KiB RSS và
+48.283.648 byte scratch. Cleanup kiểm lại artifact cùng evidence
+hash và thu hồi 48.275.456 byte. [Ghim ứng viên](../../../upgrade/implement.md#next-07-debt-goal-exact-follow-up).

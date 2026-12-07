@@ -340,3 +340,17 @@ Bảy mục #01, #11, #12, #19, #27, #28 và #29 có binding local và
 tiếp tục chờ hosted joins khi áp dụng. Cả 29 release signoff vẫn
 `OPEN`. Cặp production cùng vốn, quyền Original, signed cash/FX,
 membership và archive thực giữ theo từng claim. RI-F có zero look.
+
+### Kiểm lại khả năng ghép Original cho RI-10
+
+Đối chiếu metadata đã cấp của tám sổ Original cho 28 cách ghép.
+Bốn cặp cùng horizon gồm một cặp ở 24 và ba cặp ở 31. Hai cặp
+static/stream giữ cùng kết quả kinh tế. Hai cặp còn lại thay đổi
+quyền mua bằng vốn vay. Các sổ có tám source hash riêng. Cặp dùng
+cho #09, #17 và #26 cần incumbent và challenger trên cùng
+opportunity census, profile, vốn, chi phí và clocks, với slot policy
+là biến can thiệp. `RI8-SLOT-PAIR` hiện là đề xuất chờ producer và
+custodian cấp phạm vi chạy. Quyền readback của sổ đã niêm phong vẫn
+áp dụng cho lifecycle và audit đã đăng ký.
+[Biên nhận tám sổ](ri-goal-p08-native-slot-readback.md) ·
+[Đăng ký cặp và quyền](ri-full-closure-p08-admission.md).

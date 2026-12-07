@@ -86544,8 +86544,23 @@ Kiểm lại native/core source, hai bộ raw files và artifact sau dọn.
 [Inventory và hash](../.maturin/next-07/debt-goal/cleanup-release-001/retained.sha256) ·
 [Delta đĩa](../.maturin/next-07/debt-goal/cleanup-release-001/result.txt).
 
-**Gói CI trình duyệt.** Ghim SHA/tree của commit biên nhận và xác minh
-delta từ `74713d6` chỉ là tài liệu. Xin duyệt một lần đẩy đúng nhánh
+<a id="next-07-debt-goal-exact-follow-up"></a>
+
+**Đối chứng bổ sung trên cùng runtime.** Core direct và rebuilt
+`46f854cd…`, ELF `f92fc005…`. Roster 829 ID trên mỗi role vẫn gắn
+với `74713d6`. Delta có một test file trong roster execution và
+biên nhận tài liệu. Các lượt dưới dùng lại artifact đã ghim.
+
+| Phần · owner | Lượt kiểm và disposition |
+| --- | --- |
+| BAR1M · Q121/OMA | `420a635` thêm 2 ca trên mỗi role cho IOC ở market thứ ba. Cùng nến có trade volume bằng 0, fill lấy `3 @ 95` từ executable quote. Cursor `(1,24)`, fee 2 và cash 15 ở ví thứ ba. Funding vẫn gắn fixing 6 lot. Cả hai feedback và cold restore đạt. [Hồi quy](../tests/q12116/test_bar1m_pooled_trading.py) · [Cleanup](../.maturin/next-07/debt-goal/third-market-ioc-001/cleanup.receipt.txt) |
+| Điểm giao comparator · OMA | Cả hai role khớp trace A194D và 10 dòng tiền A194E. Control một phía giữ sai khác đã đăng ký. Demo 12/12 ca mỗi role khớp kết quả kế toán tiền nhiệm. Source venue nội bộ và claim account thực tiếp tục theo crosswalk. Một worker offline, giữ fixture, raw IOC, Demo aggregates và hash, trả lại 48.275.456 byte. [Receipt](../.maturin/next-07/oma-evidence-rebind-001/receipt.json) · [Crosswalk](../docs/upgrades/oma/NEXT07_AUTHORITY_CROSSWALK.md#xác-minh-lại-trên-ứng-viên-next-07) |
+| WFO · Q121/RI/APF | `d69fa28` chạy RC11 trên hai role cho attribution năm tài khoản và declared capital/risk hai tài khoản. Mỗi owner có 16 warm calls, refusal/recovery, clear rồi cold export. Hai role đọc 147 RC05 dispositions từ producer tiền nhiệm với zero financial replay. RC11 giữ scope supplied fixtures, counter mất giữ `UNKNOWN` và R05 `INCONCLUSIVE`. [Biên nhận RC11](../docs/upgrades/q121-16/NEXT07_WFO_METRIC_CUSTODY_AND_MODE5_LIFETIME.md#rc11--active-apf-cache-and-exact-candidate-readback) |
+| Original · RI/Q121/portfolio/data | 4/28 cặp sổ Original cùng horizon. Hai cặp là static/stream của cùng control, hai cặp đổi quyền mua bằng vốn vay. #09/#17/#26 còn cần matched registration và nguồn đúng quyền. [Quyền và phép đối chiếu](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#kiểm-lại-khả-năng-ghép-original-cho-ri-10) |
+
+**Gói CI trình duyệt.** Ghim SHA/tree của commit biên nhận, xác minh
+delta từ `74713d6` và dùng test mới trong roster hiện hành. Xin duyệt
+một lần đẩy đúng nhánh
 NEXT-07 và chạy `CI`, `Native Event API 0.4 Gate`,
 `Native Nightly Regression Evidence` cùng
 `QMS Installed Candidate Qualification` theo các hàng Step 58 cần bằng
