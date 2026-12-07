@@ -86364,9 +86364,8 @@ chứng nhận phát hành.
 
 ###### NEXT-07 · Nghiệm thu local trước CI
 
-**Trạng thái.** BAR1M đạt exit local. R05 còn mở vì cần release
-wheel của ứng viên để chạy cặp đối chứng đã đăng ký. Chốt các phép
-kiểm local trong gói đã duyệt trước khi trình SHA/tree cho CI.
+**Trạng thái tại mốc `c579f71`.** BAR1M đạt exit local trên wheel dev.
+R05 còn chờ release wheel ở mốc này. [Kết quả chạy trên release](#next-07-local-release-qualification).
 
 **Phát hiện và sửa lỗi · Q121/OMA.** Wheel native `014` đã chạy
 được và tái hiện IOC của trader B ở priority đầu bị từ chối bằng
@@ -86406,3 +86405,46 @@ Lượt R05 thu hồi 91.312.128 byte và 290 inode. Hai lượt dùng một
 worker, giữ dự phòng 5 GiB. Đã kiểm hash của archive, JUnit, log lỗi,
 hai bộ wheel và các biên nhận tiền nhiệm. [Cleanup BAR1M](../.maturin/next-07/pre-ci-work/qualification/native-015-cleanup.json) ·
 [Cleanup R05](../.maturin/next-07/pre-ci-work/qualification/r05-local-exit-cleanup.json).
+
+<a id="next-07-local-release-qualification"></a>
+
+###### NEXT-07 · Hoàn tất lượt nghiệm thu local trên wheel release
+
+**Nguồn và artifact.** Dựng từ `c579f718e43c49b97fa9bd4604847496a8c392c8`,
+tree `802e9ed43677c3e8d32df069c63722bb4fd99576`, với compiler và
+release profile đã ghim. Tiến trình compiler dùng vùng nhớ có backing
+file giới hạn 1 GiB trong worktree. Phép đối chứng 640 hàm cho
+`rlib` trùng byte. Build ứng viên kết thúc sau 524,75 giây với RSS
+đỉnh 2.036.728 KiB. Native wheel có SHA-256
+`5a27eaa422df985eb6e8d49c3d044c0a01512a0f463047b503e221edd61886c8`
+và ELF `6b09a6811d3a5af9a08be13ab36fb8bffc45681ec2ee20de1fbe7a965c7ec73e`.
+Đã xác minh origin và dependency ELF trong môi trường đo thông thường.
+[API extent hooks của jemalloc](https://jemalloc.net/jemalloc.3.html) ·
+[Log build](../.maturin/next-07/pre-ci-work/wfo/local-spill-001/native-release-build.log) ·
+[Runtime linkage](../.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/runtime-linkage.json).
+
+**Nghiệm thu installed.** Core direct và core dựng từ sdist đều đạt
+**214 ca** với cùng ELF release. Roster bao gồm tám tổ hợp BAR1M
+về hai thứ tự IOC, hai roster settlement, hai feedback policy và
+các phép đối chiếu funding, receipt, warm/cold restore. Cả hai
+vai trò khớp danh sách ca và trạng thái JUnit.
+[Biên nhận local](../.maturin/next-07/pre-ci-work/wfo/compiler-spill/local-release-qualification.json).
+
+**R05 · Q121/WFO.** Eligibility khớp kết quả tài chính, lineage,
+61 account starts, 23.076 bar chấm, 1.543 lệnh và 1.543 fill. Hoàn
+tất 56 lượt cho workload Mode 1 đã đăng ký. Worker báo đã dọn mẫu
+trước khi driver bắt đầu lượt kế tiếp. Mẫu gốc và phép tính lại
+thống kê cho cùng kết quả. Tỷ số p50 **1,039**, p95 **0,858** và RSS
+**1,015**. R05 nhận `INCONCLUSIVE` do cận trên 95% của p50 đạt
+**1,076** so với ngưỡng **1,05**. B0/ENTRY lịch sử tiếp tục theo
+phạm vi bằng chứng trong sổ R05.
+[Eligibility](../.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/eligibility-pair.json) ·
+[56 mẫu và kết luận](../.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/timing-matched-summary.json) ·
+[Hồ sơ R05](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md).
+
+**Cleanup và cổng sau local.** Thu hồi **340.299.776 byte** và
+**3.508 inode**, xác minh 728 file giữ lại, gồm 100 output test
+được lưu. Các lượt local trong gói đã chạy đủ. Hồ sơ công bố giữ
+kết luận R05 theo ngưỡng đã đăng ký. CI vẫn ở cổng duyệt riêng
+trên SHA/tree được trình.
+[Biên nhận cleanup](../.maturin/next-07/pre-ci-work/wfo/compiler-spill/release-cleanup.json).

@@ -1,9 +1,10 @@
 # Q121 R05 · Đối chứng Mode 1 có đo actual work
 
-**Status `PLAN_BOUND / INCONCLUSIVE_BENCHMARK`.** Giữ B0/ENTRY theo kết
-quả lịch sử vì hai arm thiếu bộ đếm thực đo. So sánh mới có identity và
-phạm vi riêng. Criteria theo [guide V1.4 §31.7](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-31)
-và [admission đã khóa](MODE1_FINAL_MATCHED_ADMISSION.md).
+**Status `INCONCLUSIVE_BENCHMARK`.** Cặp release đã chạy đủ 56 lượt
+trên workload Mode 1. B0/ENTRY lịch sử vẫn thiếu bộ đếm thực đo.
+[Kết quả local](#nghiệm-thu-local--kết-quả-cặp-release-trên-c579f71) ·
+[Guide V1.4 §31.7](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-31) ·
+[Admission đã khóa](MODE1_FINAL_MATCHED_ADMISSION.md).
 
 | Input | Pin và phạm vi |
 | --- | --- |
@@ -99,3 +100,30 @@ này. Điều kiện đóng là release wheel đúng nguồn, cặp eligibility 
 và đủ 56 lượt theo protocol đã đăng ký.
 [Biên nhận R05](../../../.maturin/next-07/pre-ci-work/qualification/r05-local-exit-qualification.json) ·
 [Thứ tự nghiệm thu](../../../upgrade/implement.md#next-07-local-first-exit).
+
+### Nghiệm thu local · Kết quả cặp release trên c579f71
+
+Đã dựng wheel release ứng viên. Eligibility khớp workload, kết quả
+tài chính, lineage, 16 đề xuất và actual work. Mỗi arm ghi 61 account
+starts, 64 strategy evaluations, 23.076 bar chấm, 1.543 lệnh và
+1.543 fill. Số byte kết quả giữ lại là 2.845.807 ở ứng viên và
+2.843.826 ở đối chứng. Cả hai arm dùng origin đã xác minh.
+[Biên nhận eligibility](../../../.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/eligibility-pair.json).
+
+Đã chạy 3 warm-up, 20 warm và 5 cold ở mỗi arm theo thứ tự cặp
+đã ghim. Driver đợi worker giải phóng mẫu trước khi gửi lượt kế.
+Latency và RSS dùng cùng điểm ghi trước cleanup mẫu. Tất cả mẫu
+qua kiểm actual work cùng kết quả đã ghim.
+
+| Phép đo | Tỷ số ứng viên/đối chứng | Khoảng tin cậy 95% | Ngưỡng |
+| --- | ---: | ---: | ---: |
+| p50 | 1,0388 | 1,0168–1,0764 | 1,05 |
+| p95 | 0,8584 | 0,8473–1,0529 | 1,10 |
+| RSS cực đại | 1,0147 | Mô tả | 1,10 |
+
+Kết luận latency và R05 là `INCONCLUSIVE` do cận trên p50 vượt
+ngưỡng đã đăng ký. Đây là kết quả của đủ 56 lượt trên cặp release
+đã qua eligibility. B0/ENTRY lịch sử giữ `INCONCLUSIVE`.
+[Mẫu gốc](../../../.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/timing-matched-samples.jsonl) ·
+[Thống kê](../../../.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/timing-matched-summary.json) ·
+[Unified plan](../../../upgrade/implement.md#next-07-local-release-qualification).
