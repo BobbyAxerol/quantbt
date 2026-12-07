@@ -62,6 +62,15 @@ Biên nhận `mode1-work-qualification.json` lưu dưới
 `.maturin/next-07/debt-closure/wfo/`, SHA-256
 `cc6f8d5826eb1e83b1f410d5f7be22b925f992dd53565672a6309974c2f8f821`.
 
+### Pre-CI · Khôi phục đúng đối chứng release
+
+Đã xác minh 520 member core đối chứng, 334 đầu vào Rust và wheel
+release đã ghim. Giữ lại worker Mode 1 và protocol 56 lượt. Runner
+kiểm source/tree của ứng viên và dùng wheel release mới của ứng viên
+cùng core đã ghim. Hai lượt eligibility tiếp tục là điều kiện trước
+khi chạy đo. Claim timing cần receipt trên cặp release. [Runner local](../../../.maturin/next-07/pre-ci-work/wfo/run_r05_after_cleanup.sh) ·
+[Biên nhận đối chứng](../../../.maturin/next-07/pre-ci-work/wfo/r05-baseline-verified-003.json).
+
 Lượt `native-build-release-003` dựng ứng viên bằng release profile đã
 ghim cho đối chứng. Hệ thống gửi `SIGKILL` khi đang biên dịch
 `quantbt-engine`. Lượt dừng sau 127,48 giây, đỉnh RSS 1.617.220 KiB.

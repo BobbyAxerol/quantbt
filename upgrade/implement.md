@@ -86266,3 +86266,94 @@ chạy hai vai trò installed cho các delta và ghim budget, cleanup khi
 buộc trước CI hội tụ. Phần còn chờ dữ liệu và phần chờ CI giữ ID, owner
 và điều kiện đóng. Đính kết quả hosted sau khi có đúng ứng viên. Sau đó
 chốt chứng nhận và release theo từng claim.
+
+###### NEXT-07 · Thực thi gói pre-CI đã duyệt
+
+**Goal.** Hoàn thành phạm vi kỹ thuật ở mục 2–6 đã duyệt, khóa
+ứng viên hội tụ cùng evidence và trình duyệt một lần cho CI.
+Nền thực thi `e720aea9fab0c387c255a492f4317ad324f9d448`, tree
+`f503e4dbf510b6e89ad47264d989349fdcc43d2c`. Q121, RI và OMA dùng
+cùng producer hiện tại. Các lượt kiểm song song theo owner và một
+worker cho build/test nặng. Ghim exact source, core, native và ELF cho
+mỗi kết quả installed trước khi kế thừa.
+
+**Guide và contract.** Dùng ma trận [Q121](../docs/upgrades/q121-16/CONVERGENCE_B6_APPLICABILITY.md),
+[WFO R05](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md),
+[BAR1M opt-in](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md),
+[sổ OMA](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries)
+và [sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--exact-candidate-and-claim-scope).
+Với BAR1M, mở profile hai tài khoản trực tiếp giao dịch, hai market và
+market giao dịch thứ ba cùng nguồn FX có clock riêng. Bracket thuộc
+primary. Các chân mở thêm dùng quyền đặt và lượng tại Open đã ghim.
+IOC dùng lại agenda và quyền depth. Funding có entitlement và posting
+của đúng account, instrument và settlement. Các route và checkpoint của
+profile cũ vẫn cần hồi quy trên cùng ELF mới.
+
+**Budget và cleanup.** Một worker dùng chung, dự phòng 5 GiB, tối đa
+2 GiB tăng thêm, kiểm cả byte và inode. Inventory local ở
+`.maturin/next-07/pre-ci-work/inventory.json`. Dùng đúng các thư mục
+scratch đã đăng ký, giữ wheel/sdist, ELF digest, log và receipt của cả
+ca đạt lẫn ca lỗi. Kiểm lại SHA và byte thực tế sau cleanup.
+[Runbook](../docs/BUILD_TEST_CLEANUP.md).
+
+**Exit và technical debt.** Gắn từng delta với public route, oracle
+độc lập, ca từ chối, provenance, warm/cold restore và biên nhận installed
+trên core wheel trực tiếp và từ sdist dùng cùng ELF. WFO có thêm
+actual work, retained output và vòng đời study. R05 chỉ có kết luận đo
+khi profile dựng và eligibility khớp. Điều kiện claim theo từng profile
+ghi ID, owner, bằng chứng thiếu, hệ quả công bố và phép thử đóng. Cổng
+CI và trình chứng nhận gắn SHA/tree cuối theo phạm vi đã duyệt.
+
+<a id="next-07-pre-ci-qualification-exit"></a>
+
+###### NEXT-07 · Biên nhận pre-CI và cổng native còn mở
+
+**Trạng thái `PASS_SCOPED` cho core và hồi quy tiền nhiệm.**
+Producer source `d986d58939a1513899aa7598b908d0e6bd9a4398`, tree
+`d8c310fa6126d04cff35a19a4301776ea5f54a74`. Clippy workspace,
+schema, API inventory, ownership và liên kết tài liệu đạt. Core wheel
+trực tiếp và wheel từ sdist trùng SHA-256
+`118b0fcc9e5cda7aa55f624f186f1500f95e92cd736f6d0a1816e1ed830e757e`.
+SDist `990562f2bed3b6704634a1450875a0e186b6fdf94afa3b9a824bf6536176e957`.
+
+Hai vai trò core mới đều đạt **206 ca** trên cùng ELF tiền nhiệm
+`8aa1faa3…`. Roster gồm hồi quy BAR1M, hedge, funding, signed
+readback, APF/WFO và các ca từ chối ở lớp chuẩn bị. ELF của native
+wheel `007` từ chối ba capability mới trước khi mở native session.
+Hai vai trò tiền nhiệm cũng đạt 20 ca Q121/WFO riêng để ghi phạm
+vi kế thừa. [Biên nhận artifact, roster và rollback](../.maturin/next-07/pre-ci-work/qualification/pre-ci-core-and-predecessor.json).
+
+**Producer mới `OPEN`.** Sáu lượt dựng local 008–013 nhận
+`SIGKILL` ở `quantbt-engine` trước khi có wheel. Lượt 008 đi
+trước guard bracket cuối. Các lượt 009–013 ghim cùng native source.
+Lượt cuối có RSS đỉnh 1.564.312 KiB. Bốn ca mới khớp lệnh, funding,
+depth theo priority, receipt và warm/cold restore chờ chạy trên ELF
+ứng viên. Chạy chúng qua hai role installed cùng core từ đúng tree.
+[Log 013](../.maturin/next-07/pre-ci-work/qualification/native-build-013.log) ·
+[Oracle](../tests/q12116/test_bar1m_pooled_trading.py) ·
+[Guide](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--bar1m-hai-trader-và-ba-settlement-giao-dịch).
+
+| Phần việc · owner | Kết quả và điều kiện đóng |
+| --- | --- |
+| 2 · Q121 execution/APF | Đối chiếu 310 yêu cầu và 734 field, nối oracle, ca từ chối, artifact và rollback theo route. Giữ nguyên giá trị kinh tế trong readback APF V1. Recompute thêm 12 field availability và có report ID mới. 16.7–16.8, R08 và ACC-12 toàn phạm vi giữ điều kiện evidence theo các profile observed, calibration và rollback. [Ma trận Q121](../docs/upgrades/q121-16/CONVERGENCE_B6_APPLICABILITY.md) |
+| 3 · Q121/WFO | Mode 5 global đã kiểm 366 bar, hai đề xuất, 1.830 bar chấm, 170 lệnh, 170 fill và archive gồm 397 dòng. Kiểm canceled, lost return và lỗi sau khi account đóng. Đối chứng R05 đã xác minh 520 member core, 334 đầu vào Rust và release wheel. R05 `INCONCLUSIVE` đến khi eligibility của cặp release và đủ 56 lượt; bộ đếm lịch sử mất giữ `UNKNOWN`. [Mode 5](../docs/upgrades/q121-16/NEXT07_R06_R07_MODE4_EVIDENCE.md) · [R05](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md) |
+| 4 · OMA/Q121 | Profile BAR1M opt-in có hai trader, hai hoặc ba market và tối đa bốn cặp funding. Mỗi market phụ có mark, FX và depth đã khai. Hai trader dùng priority của quote IOC ở market chính. Funding quy theo vị thế và ví ở native ledger. Exit tích hợp ở trên cần wheel mới. Nợ mở rộng gồm nhiều hơn hai trader, IOC market phụ, working GTC thường đi cùng maintenance và attribution theo episode. |
+| 5 · OMA/venue/data | Đã nối oracle và điều kiện theo 23 ID, ba exit cấp nhóm và 10 nhóm owner. DDH nội bộ OKX, ADL toàn sàn Binance, IV cùng generation và parity paper/live cần evidence tương ứng khi công bố claim. [Sổ OMA](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries) |
+| 6 · RI/Q121/OMA/data | Đã đối chiếu 29 hàng. Bảy phần kỹ thuật cần gắn kết quả hosted đúng ứng viên. Original, signed cash/FX, membership, archive và RI-10 production có điều kiện theo claim. RI-F có 0 lượt xem holdout. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--exact-candidate-and-claim-scope) |
+
+**Cleanup.** Thu hồi thực tế **294.584.320 byte** và **9.224 inode**.
+Đã kiểm lại 944 file giữ lại, gồm 100 output test lưu từ hai role.
+Giữ artifact wheel/sdist, stdout/JUnit của các lượt lỗi, đầu vào R05
+và cache build đang dùng. Q121 `95d4679`, RI `3000958` và OMA
+`26aaa56` vẫn là tổ tiên của ứng viên trên nhánh NEXT-07.
+[Biên nhận cleanup](../.maturin/next-07/pre-ci-work/cleanup.json).
+
+**Gói CI trình duyệt.** Dùng SHA/tree của commit ghi mục này để đẩy
+nhánh feature và dispatch [Native Event API 0.4 Gate](../.github/workflows/native.yml)
+cùng [Core CI](../.github/workflows/ci.yml) với `expected_commit` và
+`expected_tree`. Thu release ELF và JUnit của hai role CPython 3.12.
+Sau đó ghi bảy phần kỹ thuật RI áp dụng. Nếu có lỗi trong roster,
+giữ log, sửa trong scope và ghim lại SHA/tree trước khi dùng biên
+nhận mới. R05 dùng đối chứng đã ghim trên một runner phù hợp, qua
+eligibility trước khi đo. Trình lại kết quả và phạm vi cho quyết định
+chứng nhận phát hành.
