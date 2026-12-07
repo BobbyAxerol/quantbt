@@ -150,6 +150,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     carry.BAR1M_INTRAMINUTE_FUNDING_CAPABILITY,
     carry.BAR1M_MULTI_MINUTE_FUNDING_CAPABILITY,
     carry.BAR1M_FUNDING_EPISODE_CUSTODY_CAPABILITY,
+    carry.BAR1M_FUNDING_FIXING_RECEIPT_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     package_execution.PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY,
@@ -273,6 +274,28 @@ def _tuple(value: object, path: str) -> tuple:
     return value
 
 
+def _bar1m_fixing_extends_publication(events, orders) -> bool:
+    """Require the fixing receipt gate when it advances the previous clock."""
+    latency = orders.profile.feedback_latency_ns
+    fixings = tuple(event for event in events
+                    if event.kind in ("funding_entitlement", financial_hedge.ENTITLEMENT)
+                    and type(event.received_at) is int and event.received_at > event.available_at + latency)
+    if not fixings:
+        return False
+    bills = tuple(event for event in events if event.kind in ("funding_payment", "funding_correction")
+                  and type(event.received_at) is int)
+    for bar in orders.liquidity_bundle.events:
+        if type(bar) is not liquidity_execution.ModeledBarPathEventV1:
+            continue
+        previous_receipt = max(bar.received_at, bar.available_at + latency)
+        fixing_receipt = max((row.received_at for row in fixings if row.available_at < bar.available_at),
+                             default=previous_receipt)
+        if fixing_receipt > previous_receipt and not any(
+                bill.available_at < bar.available_at and bill.received_at >= fixing_receipt for bill in bills):
+            return True
+    return False
+
+
 def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]:
     _financial_root(financial)
     required = set(_BASE_CAPABILITIES)
@@ -386,6 +409,8 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
                 required.add(BAR1M_FUNDING_CORRECTION_CAPABILITY)
             required.update((_MAINTENANCE_CAPABILITY, "financial_stream_committed_risk_report_v1"))
             carry_events = () if financial.carry_bundle is None else financial.carry_bundle.events
+            if _bar1m_fixing_extends_publication(carry_events, orders):
+                required.add(carry.BAR1M_FUNDING_FIXING_RECEIPT_CAPABILITY)
             funding_events = tuple(event for event in carry_events if event.kind in carry.FUNDING_PAIR_KINDS)
             if funding_events:
                 required.add(carry.BAR1M_INTRAMINUTE_FUNDING_CAPABILITY)

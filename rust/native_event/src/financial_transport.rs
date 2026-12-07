@@ -186,6 +186,7 @@ const CAPABILITIES: &[&str] = &[
     "bar1m_physical_hedge_cross_market_v1",
     "bar1m_funding_correction_v1",
     "bar1m_funding_episode_custody_v1",
+    "bar1m_funding_fixing_receipt_v1",
     "bar1m_cross_pool_multi_settlement_v1",
     "bar1m_cross_pool_collateral_fx_v1",
     "bar1m_cross_pool_multi_delay_v1",

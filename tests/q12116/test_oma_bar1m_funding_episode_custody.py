@@ -1,21 +1,25 @@
 """Actual modeled fixing visits own BAR1M accrual and its revisions."""
 
-from dataclasses import replace
+from dataclasses import asdict, replace
 import json
+import sys
+from types import SimpleNamespace
 
 import pytest
 
 from quantbt.backends.bar1m_stream_adapter import Bar1MCloseCheckpointV1, Bar1MCloseStreamV1
+from quantbt.contracts._shared import ContractError
 from quantbt.contracts.data import DataIntervalV1
+from quantbt.core.carry import BAR1M_FUNDING_FIXING_RECEIPT_CAPABILITY
 from quantbt.core.order_execution import FEEDBACK_POLICIES
-from quantbt.planning.bar1m import prepare_bar1m_close
+from quantbt.planning.bar1m import ACTIVE_MAINTENANCE_CONTRACT, prepare_bar1m_close
 from tests.algorithms_q12110.test_q12110_public import fills
 from tests.contracts.test_oma_minute_resolution import MINUTE, START, bundle, row
 
 from .test_bar1m_pooled_composition import cold_result
 from .test_bar1m_pooled_trading import PoolReader, _side_bound_pool, pool_case
 from .test_hedge_bar1m import SHORT, scenario, simulate
-from .test_oma_bar1m_active_maintenance import C3, END, ENTRY, derivative_bundle
+from .test_oma_bar1m_active_maintenance import C2, C3, END, ENTRY, RECEIPT, REDUCTION, derivative_bundle
 from .test_oma_bar1m_cross_pool_delayed_maintenance import END as POOL_END
 from .test_oma_bar1m_cross_pool_funding import FIXING_AT as POOL_FIXING_AT
 from .test_oma_bar1m_intraminute_funding import (
@@ -23,7 +27,7 @@ from .test_oma_bar1m_intraminute_funding import (
     Actor, corrected_funding_inputs, endpoint, execute, market, request,
 )
 from .test_oma_bar1m_multi_close import C4
-from .test_oma_joint_funding_risk import _rows
+from .test_oma_joint_funding_risk import _clock, _rows
 
 
 def episodes(result):
@@ -62,6 +66,79 @@ def assert_cash_custody(result, rows):
         assert (posting["account"], posting["currency"]) == (row["account"], row["settlement_currency"])
         assert posting["after_count"] - posting["before_count"] == row["amount_count"]
         assert row["account_report_id"] is not None
+
+
+def with_later_fixing(inputs, received_at):
+    active = inputs.active_maintenance
+    funding = active.funding
+    return replace(inputs, active_maintenance=replace(active, funding=replace(
+        funding, entitlement=replace(funding.entitlement, received_at=received_at),
+    )))
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_late_fixing_holds_both_fill_and_funding_reports_until_received(feedback):
+    fixing_at = RECEIPT + 6
+    cutoff = RECEIPT + 1
+    inputs = with_later_fixing(market(), fixing_at)
+    prepared = prepare_bar1m_close(request(), inputs, feedback_policy=feedback)
+    assert BAR1M_FUNDING_FIXING_RECEIPT_CAPABILITY in prepared.request.handshake.required_capabilities
+    result, views = execute(inputs, feedback)
+    assert [row for row in views if row[0] == cutoff] == [[cutoff, 0, 200]]
+    assert views[-1] == [fixing_at, 6, 126]
+    assert [(row["order_id"], _clock(row)) for row in fills(result)] == [
+        (ENTRY, (C3, C3, fixing_at)), (REDUCTION, (C3, C3, fixing_at)),
+    ]
+    funded, = episodes(result)
+    assert (funded["eligible_lots"], funded["amount_count"]) == (10, -2)
+    assert funded["fixing"]["source_received_at"] == fixing_at
+    bill_clock = funded["settlement"]
+    assert bill_clock["source_received_at"] < fixing_at
+    assert (bill_clock["booked_at"], bill_clock["received_at"]) == (C3, fixing_at)
+    assert_cash_custody(result, [funded])
+    assert result.metadata[ACTIVE_MAINTENANCE_CONTRACT]["funded_episode_attribution"] == "NATIVE_POSITION_EPISODE"
+
+    with Bar1MCloseStreamV1(prepared, horizon=cutoff) as warm:
+        actor = Actor()
+        warm.drain(actor)
+        partial = warm.result()
+        assert episodes(partial) == []
+        assert partial.metadata[ACTIVE_MAINTENANCE_CONTRACT]["funded_episode_attribution"] == "NATIVE_POSITION_EPISODE"
+        checkpoint = warm.checkpoint(caller_schema=SCHEMA, caller_state=actor.state())
+        warm.append(END, expected_generation=0)
+        warm.drain(actor)
+        assert actor.views == views
+        assert episodes(warm.result(finalize=True)) == [funded]
+
+    packet = Bar1MCloseCheckpointV1.from_manifest(checkpoint.manifest(), checkpoint.packet)
+    cold, caller = Bar1MCloseStreamV1.restore(prepared, packet, expected_sha256=packet.fingerprint, caller_schema=SCHEMA)
+    with cold:
+        assert episodes(cold.result()) == []
+        actor = Actor(json.loads(caller))
+        cold.append(END, expected_generation=0)
+        cold.drain(actor)
+        assert actor.views == views
+        assert episodes(cold.result(finalize=True)) == [funded]
+
+
+def test_extended_fixing_frontier_requires_native_support_before_owner_open(monkeypatch):
+    feedback = FEEDBACK_POLICIES[0]
+    fixing_at = RECEIPT + 6
+    control = prepare_bar1m_close(request(), with_later_fixing(market(payment_received=fixing_at), fixing_at),
+                                  feedback_policy=feedback)
+    assert BAR1M_FUNDING_FIXING_RECEIPT_CAPABILITY not in control.request.handshake.required_capabilities
+    assert control.metadata()[ACTIVE_MAINTENANCE_CONTRACT]["funded_episode_attribution"] == "UNSUPPORTED"
+    prepared = prepare_bar1m_close(request(), with_later_fixing(market(), fixing_at), feedback_policy=feedback)
+    handshake = prepared.request.handshake
+    predecessor = replace(handshake, required_capabilities=tuple(
+        capability for capability in handshake.required_capabilities
+        if capability != BAR1M_FUNDING_FIXING_RECEIPT_CAPABILITY
+    ))
+    monkeypatch.setitem(sys.modules, "_quantbt_native", SimpleNamespace(
+        q121_boundary_descriptor=lambda: asdict(predecessor),
+    ))
+    with pytest.raises(ContractError, match=f"MISSING_NATIVE_CAPABILITY.*{BAR1M_FUNDING_FIXING_RECEIPT_CAPABILITY}"):
+        Bar1MCloseStreamV1(prepared, horizon=C2)
 
 
 @pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
@@ -240,8 +317,15 @@ def test_four_corrections_anchor_signed_deltas_to_the_original_episode(feedback)
 
 
 @pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
-def test_physical_long_and_short_on_one_instrument_keep_separate_episodes(feedback):
-    result, _ = simulate(*scenario(), feedback)
+@pytest.mark.parametrize("late_fixing", (False, True), ids=("ordered", "late-one-side"))
+def test_physical_long_and_short_on_one_instrument_keep_separate_episodes(feedback, late_fixing):
+    target, inputs = scenario()
+    fixing_at = C3 + 30
+    if late_fixing:
+        inputs = with_later_fixing(inputs, fixing_at)
+        prepared = prepare_bar1m_close(target, inputs, feedback_policy=feedback)
+        assert BAR1M_FUNDING_FIXING_RECEIPT_CAPABILITY in prepared.request.handshake.required_capabilities
+    result, _ = simulate(target, inputs, feedback)
     rows = episodes(result)
     assert {(r["position_side"], r["eligible_lots"], r["amount_count"], r["opening_operation_id"])
             for r in rows} == {
@@ -249,6 +333,11 @@ def test_physical_long_and_short_on_one_instrument_keep_separate_episodes(feedba
         ("short", -6, 6, opening_operation(result, SHORT)),
     }
     assert {(r["account"], r["instrument"], r["settlement_currency"]) for r in rows} == {(0, 0, 1)}
+    if late_fixing:
+        assert {r["settlement"]["received_at"] for r in rows} == {fixing_at}
+        assert {r["fixing"]["source_received_at"] for r in rows} == {
+            fixing_at, inputs.active_maintenance.additional_funding[0].entitlement.received_at,
+        }
     assert_cash_custody(result, rows)
 
 

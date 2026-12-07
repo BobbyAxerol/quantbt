@@ -2786,7 +2786,8 @@ class QuantBTEndpoint:
             self.result = bind_financial_action(self.result, action_before)
             if resolution is not None:
                 from types import MappingProxyType
-                self.result = replace(self.result, metadata=MappingProxyType({**self.result.metadata, **resolution.metadata()}))
+                metadata = resolution.metadata() if point_risk_inputs else resolution.metadata(native=self.result.native)
+                self.result = replace(self.result, metadata=MappingProxyType({**self.result.metadata, **metadata}))
             return self.result
         if financial_request is not None or financial_backend:
             if mode != "fill_replay" or not financial_backend:

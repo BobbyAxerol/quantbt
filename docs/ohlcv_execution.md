@@ -788,5 +788,15 @@ opening position operation, native fixing visit and signed cash
 posting. A zero-lot fixing emits a row with no cash operation. The
 rows keep amounts in their original currencies. The getter raises a
 custody error when the retained data cannot prove a required link.
-Use it for BAR1M funding attribution alongside the existing financial
-outcome APIs.
+The result declares `funded_episode_attribution=NATIVE_POSITION_EPISODE`
+when the native reader is available. This reports the reader's
+capability. The returned rows keep their own release clocks.
+
+If a fixing source arrives after the previous publication frontier,
+the affected bar and later dependent feedback wait for that fixing.
+Economic booking remains at seal, with funds and fills delivered at
+the latest required receipt. This input needs
+`bar1m_funding_fixing_receipt_v1`. A checkpoint using the older
+publication contract for those inputs requires a fresh run from its
+original source. Other funded plans retain their existing contract.
+Use episode rows alongside the existing financial outcome APIs.

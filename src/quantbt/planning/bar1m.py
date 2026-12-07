@@ -193,11 +193,15 @@ class PreparedBar1MCloseV1:
 
         return validate
 
-    def metadata(self, *, horizon=None):
+    def metadata(self, *, horizon=None, native=None):
         metadata = {"execution_plan": self.plan.to_dict(), "bar1m_close_v1": dict(self.provenance)}
         if self.active_risk_evidence is not None:
             cutoff = self.request.financial.as_of if horizon is None else horizon
-            metadata[ACTIVE_MAINTENANCE_CONTRACT] = self.active_risk_evidence.metadata(cutoff)
+            risk_metadata = self.active_risk_evidence.metadata(cutoff)
+            if "funded_episode_attribution" in risk_metadata and callable(
+                    getattr(native, "modeled_bar_funding_episodes_v1", None)):
+                risk_metadata["funded_episode_attribution"] = "NATIVE_POSITION_EPISODE"
+            metadata[ACTIVE_MAINTENANCE_CONTRACT] = risk_metadata
         return metadata
 
 

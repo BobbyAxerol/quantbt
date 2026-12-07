@@ -329,7 +329,7 @@ class Bar1MCloseStreamV1:
         horizon = None if self._prepared.active_risk_evidence is None else self.state()["horizon"]
         return replace(result, metadata=MappingProxyType({
             **result.metadata,
-            **self._prepared.metadata(horizon=horizon),
+            **self._prepared.metadata(horizon=horizon, native=result.native),
             "information_snapshot_fingerprint": self._prepared.information.fingerprint,
         }))
 

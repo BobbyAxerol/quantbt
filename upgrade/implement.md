@@ -86560,6 +86560,39 @@ biên nhận tài liệu. Các lượt dưới dùng lại artifact đã ghim.
 | Original · RI/Q121/portfolio/data | 4/28 cặp sổ Original cùng horizon. Hai cặp là static/stream của cùng control, hai cặp đổi quyền mua bằng vốn vay. #09/#17/#26 còn cần matched registration và nguồn đúng quyền. [Quyền và phép đối chiếu](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#kiểm-lại-khả-năng-ghép-original-cho-ri-10) |
 | Dữ liệu IV · OMA/venue | Dùng lại tape HP14 và tính độc lập `fillVol` cùng `px` trong bốn push trade đã bỏ bản đầu có thể cache. Cả bốn có sai số dưới một tick, lớn nhất 0,1861 tick theo Black-76 đã khai. Số cặp trade/summary cùng instrument và timestamp là 0, nên strict mark IV/Greeks vẫn chờ nguồn. Hai input hash giữ nguyên, zero scratch. [Biên nhận](../.maturin/next-07/hp14-trade-clock-rebind-001/receipt.json) |
 
+<a id="next-07-bar1m-fixing-receipt"></a>
+
+**BAR1M fixing receipt · Q121/OMA, RI/APF reader.** Trên `341e4ea`,
+cùng ELF `f92fc005…`, chỉ dời receipt fixing đến seal +26 ns. Hai
+feedback mode vẫn báo cash 126 và 6 lot ở seal +20 ns, trước fixing.
+Ở cutoff +21 ns, trang episode báo `CommittedOutputIncomplete`. SDK
+cũng ghi `UNSUPPORTED` trong metadata dù trang native có mặt. Sửa
+publication frontier ở owner hiện có, giữ booking tại seal và chỉ công
+bố fill, cash và episode sau cả fixing và bill. Ghim capability khi
+fixing làm thay đổi frontier, kiểm predecessor và restore. Đồng bộ
+metadata result với khả năng đọc của native ở cả finite và stream.
+[Probe baseline](../.maturin/next-07/debt-goal/funding-publication-custody-001/probe-elf.json) ·
+[Guide HP10](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--bar1m-hai-trader-và-ba-settlement-giao-dịch).
+
+Q121 `95d4679`, RI `3000958` và OMA `26aaa56` đã được rà lại. Patch
+đi trên NEXT-07 sau `5ac280a`. Q121 giữ native clock và checkpoint,
+OMA giữ BAR1M/SDK, RI/APF dùng receipt đã công bố. Exit là hai chế độ
+feedback, warm/cold qua fixing đến muộn, predecessor theo scope,
+roster installed direct/rebuilt và cleanup. Budget một worker,
+native 580 giây, 2,5 GiB RSS, 2 GiB đĩa tăng thêm và 5 GiB dự phòng.
+Core và consumer dùng lại tooling offline, chạy tuần tự theo inventory.
+
+Lượt tập trung đạt **101/101** trên mỗi core wheel direct và rebuilt,
+cùng ELF release `3719d91d…`. Ở seal +21 ns, client vẫn thấy cash 200
+và 0 lot. Đến +26 ns nhận 6 lot, cash 126 và bill −2 tính trên 10 lot.
+Warm/cold cho cùng row episode. Cả hai role đọc được hai checkpoint
+ordered của predecessor và từ chối hai checkpoint đã dùng frontier cũ
+cho fixing đến muộn. Giữ artifact và consumer đã kiểm để chạy delta
+point-risk, hedge, pooled funding, RI và WFO trên commit này.
+[JUnit direct](../.maturin/next-07/debt-goal/funding-publication-custody-001/installed-focus/direct.xml) ·
+[JUnit rebuilt](../.maturin/next-07/debt-goal/funding-publication-custody-001/installed-focus/rebuilt.xml) ·
+[Checkpoint predecessor](../.maturin/next-07/debt-goal/funding-publication-custody-001/installed-focus/direct-restore.json).
+
 **Gói CI trình duyệt.** Ghim SHA/tree của commit biên nhận, xác minh
 delta từ `74713d6` và dùng test mới trong roster hiện hành. Xin duyệt
 một lần đẩy đúng nhánh

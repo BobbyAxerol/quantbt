@@ -244,27 +244,26 @@ pub(super) fn modeled_liquidity_open(source: &CarryEventV1) -> Option<i64> {
 
 impl CarrySessionV1 {
     pub(super) fn funding_publication_at(&self, bar: &CarryEventV1) -> Option<i64> {
-        let open = modeled_liquidity_open(bar)?;
+        modeled_liquidity_open(bar)?;
         if !self.modeled_maintenance_enabled() {
             return None;
         }
-        let mut current = None;
-        let mut prior = None;
-        for row in self.economic.values().filter(|row| {
-            matches!(
-                row.action,
-                CarryActionV1::FundingPayment { .. } | CarryActionV1::FundingCorrection { .. }
-            ) && row.available_at < bar.available_at
-        }) {
-            if row.available_at < open {
-                prior = prior.max(Some(row.received_at));
-            } else {
-                current = current.max(Some(row.received_at));
-            }
-        }
-        // Even an unfunded bar can act on the residual lots and cash
-        // of a prior close whose funding-dependent results remain private.
-        current.max(prior)
+        // A bill depends on its fixing as well as its own source receipt.
+        // Later bars can act on residual lots and cash from either source.
+        self.economic
+            .values()
+            .filter(|row| {
+                row.available_at < bar.available_at
+                    && matches!(
+                        row.action,
+                        CarryActionV1::FundingEntitlement { .. }
+                            | CarryActionV1::FundingEntitlementBySide { .. }
+                            | CarryActionV1::FundingPayment { .. }
+                            | CarryActionV1::FundingCorrection { .. }
+                    )
+            })
+            .map(|row| row.received_at)
+            .max()
     }
 
     pub(super) fn execute_modeled_funding(
