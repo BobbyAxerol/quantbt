@@ -181,7 +181,10 @@ impl CarrySessionV1 {
         // their working orders are risk-checked at their own execution visit.
         let committed_only = modeled_maintenance
             && pool.is_some()
-            && self.hedge_scopes().count() == 2
+            && (self.hedge_scopes().count() == 2
+                || self
+                    .modeled_cross_markets()
+                    .is_some_and(|markets| markets.trading_accounts.is_some()))
             && candidate.place.reduce_only
             && candidate.place.tif == OrderTimeInForceV1::Ioc;
         let (mut reductions, repriced_pending) = if committed_only {

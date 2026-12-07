@@ -19,6 +19,7 @@ from quantbt.core.liquidity_execution import (
 from quantbt.core.order_execution import FEEDBACK_POLICIES
 from quantbt.core.order_maintenance import BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY
 from quantbt.planning.bar1m import ACTIVE_MAINTENANCE_CONTRACT, prepare_bar1m_close
+from tests.algorithms_q12110.test_q12110_public import reports
 from tests.contracts.test_oma_minute_resolution import bundle
 
 from .test_bar1m_pooled_composition import (
@@ -138,8 +139,9 @@ class PoolReader(CrossActor):
 
 @pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
 @pytest.mark.parametrize("third_traded", (False, True))
-def test_two_traders_share_primary_ioc_depth_and_own_settlement_funding(feedback, third_traded):
-    request, market = pool_case(third_traded=third_traded, funding=True, reverse=third_traded)
+@pytest.mark.parametrize("reverse", (False, True))
+def test_two_traders_share_primary_ioc_depth_and_own_settlement_funding(feedback, third_traded, reverse):
+    request, market = pool_case(third_traded=third_traded, funding=True, reverse=reverse)
     prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
     capabilities = set(prepared.request.handshake.required_capabilities)
     assert {MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY, BAR1M_TWO_TRADER_CROSS_POOL_CAPABILITY,
@@ -149,11 +151,17 @@ def test_two_traders_share_primary_ioc_depth_and_own_settlement_funding(feedback
     result = endpoint().simulate(financial_request=request, market_inputs=market, strategy=actor, feedback_policy=feedback)
     receipt = RECEIPT_AT + int(third_traded) + 1
     sales = [item for item in fills(result) if item["order_id"] in (ARRIVAL_ORDER, 302)]
-    reductions = ((302, 3), (ARRIVAL_ORDER, 1)) if third_traded else ((ARRIVAL_ORDER, 2), (302, 2))
+    reductions = ((302, 3), (ARRIVAL_ORDER, 1)) if reverse else ((ARRIVAL_ORDER, 2), (302, 2))
     assert [(item["order_id"], item["fill_delta_lots"], item["fill_price_ticks"], _clock(item))
             for item in sales] == [(order, lots, 95, (C5, C5, receipt)) for order, lots in reductions]
-    expected_cash = ({(0, 1): 152, (1, 1): 21, (1, 2): 34, (1, 3): 32} if third_traded
-                     else {(0, 1): 147, (1, 1): 26, (1, 2): 34})
+    cancellation, = [item for item in reports(result) if item["reason"] == "MODELED_BAR_MAINTENANCE_CANCEL"]
+    if reverse:
+        assert sales[0]["report_id"] < cancellation["report_id"] < sales[1]["report_id"]
+    else:
+        assert cancellation["report_id"] < sales[0]["report_id"] < sales[1]["report_id"]
+    expected_cash = {(0, 1): 152, (1, 1): 21, (1, 2): 34} if reverse else {(0, 1): 147, (1, 1): 26, (1, 2): 34}
+    if third_traded:
+        expected_cash[1, 3] = 32
     assert {(item["account"], item["currency"]): item["available"]
             for item in _rows(result, "account.terminal_balances")} == expected_cash
     entitlements = [(0, 0, 10), (1, 1, -10)] + ([(1, 2, 6)] if third_traded else [])
@@ -161,7 +169,8 @@ def test_two_traders_share_primary_ioc_depth_and_own_settlement_funding(feedback
             for item in _rows(result, "carry.entitlements")] == [(*row, 97, True) for row in entitlements]
     assert [item["amount"] for item in _rows(result, "carry.funding_payments")] == [-9, 11] + ([-6] if third_traded else [])
     assert [view[1:] for view in actor.views if view[0] == C5 + 19] == [[10, 4, -10, 6 if third_traded else 0]]
-    assert actor.views[-1][1:] == ([9, 1, -10, 6] if third_traded else [8, 2, -10, 0])
+    primary = [9, 1] if reverse else [8, 2]
+    assert actor.views[-1][1:] == [*primary, -10, 6 if third_traded else 0]
     pool, = result.native.risk_summary()["actual"]["margin_pools"]
     assert (pool["nav"], pool["gross_exposure"], pool["maintenance_margin"]) == pytest.approx(
         (-284, 7140, 71.4) if third_traded else (-52, 5100, 51))
