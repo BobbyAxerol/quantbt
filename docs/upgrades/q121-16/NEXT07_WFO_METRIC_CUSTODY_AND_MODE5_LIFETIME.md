@@ -43,8 +43,40 @@ After three warm-ups, the process held one thread, six file descriptors and
 
 The measurement applies to this global signal-notional configuration. The
 existing cold disk archive retains the run and trial records and marks
-feature data as unrequested. Active QMS features, arbitrary reactive
-lifetimes and APF cache owners retain their own qualification gates.
+feature data as unrequested. Other feature sets, reactive lifetimes and APF
+cache owners retain their own qualification gates.
+
+## Active QMS · Observer work and retained readback
+
+The installed predecessor ran the registered 850-bar Mode 4 per-fold fixture
+with active scalar QMS. Its 32 post-seal observer executions produced native
+rows and strategy generations without a matching `observer_forward` task.
+The scalar adapter now binds each observed generation to the original task
+before delegating its existing financial call.
+[Baseline work](../../../.maturin/next-07/wfo-active-qms-001/direct-001/work.json)
+· [Regression](../../../tests/meta_selection/test_qms06_prepared.py)
+
+One successor study on current core source and the same release ELF resolves
+all 32 task/row pairs and all 32 generation links. Both runs retain six folds,
+four real fits, the selected `window=5`, 38 prepared batches and 134 prepared
+rows. The repaired ledger measures 70 strategy dispatches, 71 native crossings
+and 167 native rows. The native score units total 15,519 metric-calendar
+visits, with 604 commands and fills. The separate Python capture measures 97
+dispatches and 2,633 return input samples across the original reductions.
+[Successor work](../../../.maturin/next-07/wfo-active-qms-001/source-002/work.json)
+
+The account, canonical audit chunks, model coefficients and rendered report
+agree before and after the repair. Each run keeps its own QMS publication
+clock and handoff identity. Sixteen cold reads of each run reproduce the
+archived result and restore the mature model under its own reviewed
+revisions and output witnesses. A foreign corpus is refused. Cold guards
+cover strategy, score, fit, search and financial replay. The source successor
+released its only live runtime. After three cold warm-ups it held one thread,
+six file descriptors and 306,954,240 bytes current RSS. This is the scoped
+cold archive/handoff owner.
+[Baseline retained receipt](../../../.maturin/next-07/wfo-active-qms-001/direct-001/result.json)
+· [Successor retained receipt](../../../.maturin/next-07/wfo-active-qms-001/source-002/result.json)
+· [Cleanup](../../../.maturin/next-07/wfo-active-qms-001/cleanup.json)
 
 ## R05 and resource disposition
 

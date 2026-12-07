@@ -743,6 +743,33 @@ def test_q6_t05_native_meta_independent_from_prepared_financial(
     )
 
 
+def test_active_scalar_observers_bind_original_strategy_and_native_work():
+    import _quantbt_native as native_module
+    from quantbt.optimization.work_capture import capture_actual_work
+
+    with capture_actual_work(run_id="qms06-observer-lineage", producer_revision="a" * 64,
+                             lineage=True, legacy=True) as capture:
+        result, _ = execute(endpoint("active", prepared="require"), module=native_module)
+    _assert_active_scalar_observer_work(result, capture.legacy_work_ledger_snapshot().metadata())
+
+
+def _assert_active_scalar_observer_work(result, ledger):
+    meta = sidecar(result)
+    assert any(record["proposal"].model_id for record in meta["records"])
+    assert meta["observer_failures"] == 0
+
+    assert ledger["coverage_complete"], ledger["reasons"]
+    expected = sum(record["observer_evaluations"] for record in meta["records"])
+    tasks = {task["id"]: task for task in ledger["logical_tasks"] if task["role"] == "observer_forward"}
+    rows = [unit for unit in ledger["work_units"]
+            if unit["kind"] == "native_row" and unit["role"] == "observer_forward"]
+    generation_ids = {task["generation_ids"][0] for task in tasks.values()}
+    assert expected == len(tasks) == len(rows) == len(generation_ids) == 32
+    assert set(tasks) == {row["task_ids"][0] for row in rows}
+    assert all(task["outcome"] == "COMPLETE" for task in tasks.values())
+    assert all(row["capture_complete"] for row in rows)
+
+
 def restore(bundle, **changes):
     observations = [
         o
