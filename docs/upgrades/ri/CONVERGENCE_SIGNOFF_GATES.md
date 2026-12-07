@@ -354,3 +354,14 @@ custodian cấp phạm vi chạy. Quyền readback của sổ đã niêm phong v
 áp dụng cho lifecycle và audit đã đăng ký.
 [Biên nhận tám sổ](ri-goal-p08-native-slot-readback.md) ·
 [Đăng ký cặp và quyền](ri-full-closure-p08-admission.md).
+
+### NEXT-07 · Readback sau khi sửa clock fixing BAR1M
+
+Trên runtime `cabb6ae`, mỗi core role đạt 21 ca RI readback và
+5 preflight. Lượt preflight giữ zero native import. Kiểm thêm APF
+đọc fill ở đúng receipt và funding episode qua cutoff và restore.
+ELF `3719d91d…` giữ cash booking tại seal và delivery sau source
+fixing đến muộn. Các kết quả này bổ sung bằng chứng local cho
+ứng viên. Bảy hàng hosted và 29 signoff giữ cổng tương ứng,
+cùng quyền Original và RI-F.
+[Roster và SHA/tree](../../../upgrade/implement.md#next-07-bar1m-fixing-receipt).

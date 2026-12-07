@@ -148,3 +148,23 @@ The same [roster](../../../tests/q12115/test_next05_retained_mode4.py) can
 run under each installed role. `QBT_NEXT07_MODE5_WITNESS` emits the canonical
 finance, trial, sampler and render coordinates for the new workload. The
 existing `QBT_NEXT05_WITNESS` emits the Mode 4 witness.
+
+## NEXT-07 installed follow-up on cabb6ae
+
+The exact Linux CPython 3.12 pair ran the same Mode 4 and Mode 5 public
+retention fixtures in a 50-case WFO and metric-custody shard on each
+core wheel. The ELF was `3719d91d…`. Mode 4 used two proposals per fold,
+scored 1,630 bars and retained 141 fills. Mode 5 used two global proposals,
+scored 1,830 bars and retained 170 fills. Each saved 366 money-path rows
+with the original sampler, trial and work records. Sixteen files for
+each mode matched byte for byte across the roles, including the
+closed work ledger, archive, rendered report and result witness.
+Registered fault, interrupted and cancel cases checked release and
+preserved the original terminal work statuses.
+
+This receipt covers the two configured synthetic workloads and their
+installed owners. Feature evidence is unrequested. The whole-study
+authority flag stays false and broader external-work and resource claims
+retain their existing obligations. Historical counters remain
+`UNKNOWN`. R05 retains `INCONCLUSIVE`.
+[Installed receipt and cleanup](../../../upgrade/implement.md#next-07-bar1m-fixing-receipt).

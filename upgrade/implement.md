@@ -86593,8 +86593,23 @@ point-risk, hedge, pooled funding, RI và WFO trên commit này.
 [JUnit rebuilt](../.maturin/next-07/debt-goal/funding-publication-custody-001/installed-focus/rebuilt.xml) ·
 [Checkpoint predecessor](../.maturin/next-07/debt-goal/funding-publication-custody-001/installed-focus/direct-restore.json).
 
-**Gói CI trình duyệt.** Ghim SHA/tree của commit biên nhận, xác minh
-delta từ `74713d6` và dùng test mới trong roster hiện hành. Xin duyệt
+**Exit local.** Runtime `cabb6ae84f8472b593d832c54271c8e7826a8ecc`, tree
+`cf40170fab9988ba3020c1ab6ad499e4aae7b5d9`. Trên mỗi vai trò installed,
+cùng ELF `3719d91dd5233b5959808646a06093bc2f27db4eac7d14e8ab19667e543b9866`,
+đạt 246 ID riêng biệt. Roster gồm 101 ca trọng tâm, 70 ca hồi quy giao
+nhau, 21 RI readback, 5 preflight và 50 WFO/metrics. Một ca APF chạy
+trong hai shard. Lượt 829 ID trước đó tiếp tục gắn với runtime
+`74713d6`. Cặp core mới và native predecessor giữ đúng hai ca
+ordered và chặn hai ca late trước mở owner. Với Mode 4/5, mỗi mode
+có 16 tệp archive và work/report khớp từng byte giữa hai role. Đã
+kiểm lại 3.676 tệp giữ lại sau khi dọn sáu đường scratch, thu hồi
+81.162.240 byte và 4.043 inode. [Biên nhận installed](../.maturin/next-07/debt-goal/funding-publication-custody-001/installed/qualification.json) ·
+[Cặp predecessor](../.maturin/next-07/debt-goal/funding-publication-custody-001/installed/mixed.json) ·
+[Cleanup](../.maturin/next-07/debt-goal/funding-publication-custody-001/cleanup.json).
+
+**Gói CI trình duyệt.** Dùng SHA/tree của HEAD sau biên nhận local.
+Runtime được xác minh tại `cabb6ae`. Roster hosted đã bao gồm các
+ca fixing, hedge và IOC market thứ ba. Xin duyệt
 một lần đẩy đúng nhánh
 NEXT-07 và chạy `CI`, `Native Event API 0.4 Gate`,
 `Native Nightly Regression Evidence` cùng
@@ -86758,7 +86773,7 @@ lớn cần scope và budget trước khi chạy.
 | PF02 · P07 · Q121 legacy portfolio | `SOURCE_WITNESS` ở `portfolio.py::_apply_mode`. Với chỉ leg +100, legacy market-neutral scale còn +50. Đối xứng cho short. Native đã yêu cầu đủ hai phía. [Legacy mode](../src/quantbt/portfolio.py) · [Native controls](../tests/test_phase11_portfolio_institutional_scenarios.py) | Chốt versioned legacy/strict policy trước sửa. Kiểm one-sided, stale side, min lot, margin reject và actual net residual có lý do. |
 | PF03/#71 · P05/P07/P08 · Q121/OMA | NEXT-03/NEXT-07 có rebase theo synthetic receipt và V4 causal ở Open. Independent adverse wick đã có nhãn stress/terminal và ca xác nhận không sinh fill. Joint native path có actual closeout khi adverse. [Migration](../tests/families_q12112/test_next03_issue71_receipt.py) · [Path tests](../tests/q12116/test_next03_issue71_portfolio.py) | Giữ legacy stress label. Rebind safe NAV `200` và adverse NAV `−40`, MM `8`, cộng fee/cash/fill/residual ở đúng thời điểm. Original adjusted-rebase giữ quyền nguồn. BAR1M delayed pool có scope riêng. |
 | PF04/PF05 · P05/P07/P08 · Q121 target và OMA risk | `SOURCE_WITNESS` ở hai target kernel. Guard `MM > 0` để ca cash 200, long 8 @100, mark 60, MMR 0 cho NAV `−120` mà chưa đánh dấu terminal. Admission dùng `< MM` rồi kiểm closeout `<= MM`. Native recorded collateral, reduction và bốn admission policy có receipt riêng. [Target kernels](../src/quantbt/core/engine.py) · [Shared Rust tests](../tests/test_phase67_rust_shared_portfolio.py) | Tái hiện các ca `MM=0`, gap/recovery và cash 100, 10 lot @100, IM=MM=100. Khóa policy insolvency và equality theo route. Kiểm ngưỡng quanh quantum, phí/slip, reduce-only và mixed AON/reduce-first, risk/fill/closeout và debt. |
-| PF06 · P05/P07/P08 · Q121/OMA funding | Native đã dùng entitlement theo actual held lot, source clocks, funding correction/readback và restore theo profile. Coarse target aggregate dùng close mark proxy và có guard cho settlement lệch bar. [Coarse preprocessing](../src/quantbt/core/preprocessor.py) · [Installed funding tests](../tests/q12116/test_oma_bar1m_cross_pool_funding.py) | So oracle 2 lot, marks 100/120/80 và rates .01/.02/−.01 cho debit `5,2` theo event và `4` theo close proxy. Biên nhận ghi mode, qty, mark, currency, fixing/posting/receive. Chứng minh reversal, missing/duplicate, native funding và restore trong scope. |
+| PF06 · P05/P07/P08 · Q121/OMA funding | Native đã dùng entitlement theo actual held lot, source clocks, funding correction/readback và restore theo profile. BAR1M giữ booking ở seal và publication theo cả fixing lẫn bill. Coarse target aggregate dùng close mark proxy và có guard cho settlement lệch bar. [Coarse preprocessing](../src/quantbt/core/preprocessor.py) · [Installed funding và clock](#next-07-bar1m-fixing-receipt) | So oracle 2 lot, marks 100/120/80 và rates .01/.02/−.01 cho debit `5,2` theo event và `4` theo close proxy. Biên nhận ghi mode, qty, mark, currency, fixing/posting/receive. Chứng minh reversal, missing/duplicate, native funding và restore trong scope. |
 | PF07 · P07 · Q121 portfolio contract | `net_exposure` chia theo signed sum. Net 100 và raw `[-2,1]` lập `[200,−100]`. Raw `[1,−.9999]` lập gross 1.999.900 trước admission. [Net/gross kernel](../src/quantbt/core/engine.py) | Chốt signed net/preserve-sign và gross cap theo mode được duyệt. Kiểm near-zero, risk parity/beta, lot và margin, phân biệt requested/accepted/actual và residual. |
 | PF08 · P01/P03/P07/P09 · Q121 data/prepared & MAC | `SOURCE_WITNESS` cho native `unit` dùng denominator ở hàng đầu, public `_normalize_symbol_data` có thể điền close trước tradability, và guard `market_data_signature` của direct prepared dùng length, endpoints, symbols và shape. [Unit/prepared caller](../src/quantbt/backends/native_portfolio.py) · [Public ingress](../src/quantbt/endpoint.py) · [Prepared signature](../src/quantbt/core/preprocessor.py) | Kiểm leading missing, sparse timestamp so với NaN, allow-stale valuation/deny trade, hold/zero, lịch trùng hai đầu khác interior, đổi tape, reset và source prefix. Xác định path công khai tái dùng handle và lifetime trước khi quy lỗi cho WFO. |
 | PF09 · P01/P02/P07/P08 · Q121 costs/report | Có canonical fee binding ở portfolio và oracle legacy từng leg. Phần scalar R4 đã có receipt riêng. [Portfolio fee/fill report](../docs/upgrades/q121-16/PORTFOLIO_FILL_READBACK_ADDENDUM.md) · [Portfolio tests](../tests/test_portfolio_legacy_review_fixes.py) | Truy đúng actual accepted delta, turnover, multiplier, fee/slip và equity across retained modes. Run aliases dương/zero, reversal và reject trên hai backend portfolio. |
