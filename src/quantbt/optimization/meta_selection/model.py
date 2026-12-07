@@ -10,7 +10,7 @@ import pandas as pd
 
 from .common import MetaRecordError, digest, freeze, utc, wire
 from .descriptors import DescriptorSchema, OriginBalancedStandardizer
-from .history import HistorySnapshot
+from .history import HistorySnapshot, protected_intervals, training_snapshot_digest
 from .memo import ImmutableMemo, derived_property
 from .numerics import NumericLimits, NumericRuntime, reference_fit, solution_diagnostics
 
@@ -222,25 +222,16 @@ class MetaModelArtifact(ImmutableMemo):
         ):
             raise MetaRecordError("META_MODEL_REVISION_REFERENCES_INVALID")
         permissions = self.history_permissions
-        if set(permissions) != {
-            "corpora",
-            "cohorts",
-            "exposures",
-            "snapshot_order",
-        } or any(not permissions[k] for k in ("corpora", "cohorts", "exposures")):
+        required = {"corpora", "cohorts", "exposures", "snapshot_order"}
+        if (set(permissions) not in (required, required | {"protected_target_intervals"})
+                or any(not permissions[k] for k in ("corpora", "cohorts", "exposures"))):
             raise MetaRecordError("META_MODEL_PERMISSIONS_INVALID")
-        expected_snapshot = digest(
-            {
-                "schema": "qms-training-snapshot-v1",
-                "family": self.family_id,
-                "corpora": permissions["corpora"],
-                "cohorts": permissions["cohorts"],
-                "exposures": permissions["exposures"],
-                "as_of": self.information_as_of,
-                "order": permissions["snapshot_order"],
-                "references": sorted(refs),
-            }
-        )
+        if "protected_target_intervals" in permissions:
+            scope = permissions["protected_target_intervals"]
+            exact = protected_intervals(scope)
+            if not exact or tuple((start.isoformat(), end.isoformat()) for start, end in exact) != scope:
+                raise MetaRecordError("META_MODEL_PROTECTED_SCOPE_INVALID")
+        expected_snapshot = training_snapshot_digest(self.family_id, self.information_as_of, permissions, refs)
         if expected_snapshot != self.training_snapshot_id:
             raise MetaRecordError("META_MODEL_SNAPSHOT_INVALID")
         ids = [(row[0], row[2]) for row in self.fit_row_references]
@@ -413,12 +404,7 @@ class RidgeLearner:
             completed,
             pd.Timestamp.now(tz="UTC"),
             clock_mode,
-            {
-                "corpora": snapshot.authorized_corpora,
-                "cohorts": snapshot.outcome_origins,
-                "exposures": snapshot.research_exposures,
-                "snapshot_order": snapshot.snapshot_order,
-            },
+            snapshot.history_permissions,
             tuple(
                 sorted(
                     (r.task.task_id, r.revision_id, r.content_digest)

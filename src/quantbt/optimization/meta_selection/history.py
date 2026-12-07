@@ -252,21 +252,15 @@ class HistorySnapshot(ImmutableMemo):
 
     @derived_property
     def snapshot_id(self):
-        return digest(
-            {
-                "schema": "qms-training-snapshot-v1",
-                "family": self.family_id,
-                "corpora": self.authorized_corpora,
-                "cohorts": self.outcome_origins,
-                "exposures": self.research_exposures,
-                "as_of": self.information_as_of,
-                "order": self.snapshot_order,
-                "references": sorted(
-                    (r.task.task_id, r.revision_id, r.content_digest)
-                    for r in self.revisions
-                ),
-            }
+        return training_snapshot_digest(
+            self.family_id, self.information_as_of, self.history_permissions,
+            ((r.task.task_id, r.revision_id, r.content_digest) for r in self.revisions),
         )
+
+    @property
+    def history_permissions(self):
+        return dict(corpora=self.authorized_corpora, cohorts=self.outcome_origins,
+                    exposures=self.research_exposures, snapshot_order=self.snapshot_order)
 
     @derived_property
     def origin_count(self):
@@ -277,6 +271,52 @@ class HistorySnapshot(ImmutableMemo):
         return tuple(
             row for revision in self.revisions for row in revision.training_rows
         )
+
+
+def protected_intervals(intervals):
+    if type(intervals) is not tuple or len(intervals) > 64 or any(
+            type(interval) is not tuple or len(interval) != 2 for interval in intervals):
+        raise MetaRecordError("at most 64 immutable protected target intervals required")
+    normalized = tuple((utc(start), utc(end)) for start, end in intervals)
+    if any(start >= end for start, end in normalized) or any(
+            previous[1] > current[0] for previous, current in zip(normalized, normalized[1:])):
+        raise MetaRecordError("protected target intervals must be positive, ordered and disjoint")
+    return normalized
+
+
+def _overlaps_protected_target(task, intervals):
+    start, end = task.forward_start, task.forward_end
+    return start < end and any(start < stop and begin < end for begin, stop in intervals)
+
+
+def training_snapshot_digest(family, as_of, permissions, references):
+    payload = dict(schema="qms-training-snapshot-v1", family=family, as_of=as_of,
+                   corpora=permissions["corpora"], cohorts=permissions["cohorts"],
+                   exposures=permissions["exposures"], order=permissions["snapshot_order"],
+                   references=sorted(references))
+    if "protected_target_intervals" in permissions:
+        payload["schema"] = "qms-training-snapshot-v2"
+        payload["protected_target_intervals"] = permissions["protected_target_intervals"]
+    return digest(payload)
+
+
+@dataclass(frozen=True, slots=True)
+class ProtectedHistorySnapshot(HistorySnapshot):
+    protected_target_intervals: tuple = ()
+
+    def __post_init__(self):
+        HistorySnapshot.__post_init__(self)
+        intervals = protected_intervals(self.protected_target_intervals)
+        if not intervals or any(_overlaps_protected_target(revision.task, intervals)
+                                for revision in self.revisions):
+            raise MetaRecordError("protected snapshot requires a scope with no overlapping target labels")
+        object.__setattr__(self, "protected_target_intervals", intervals)
+
+    @property
+    def history_permissions(self):
+        return HistorySnapshot.history_permissions.fget(self) | dict(
+            protected_target_intervals=tuple((start.isoformat(), end.isoformat())
+                                             for start, end in self.protected_target_intervals))
 
 
 def _available(available, publication_order, cutoff, snapshot_order):
@@ -381,8 +421,10 @@ class MetaHistory:
         research_exposures,
         information_as_of,
         snapshot_order=None,
+        protected_target_intervals=(),
     ):
         cutoff = utc(information_as_of)
+        intervals = protected_intervals(protected_target_intervals)
         cutoff_ns = cutoff.value
         latest = {}
         visible_at_cutoff = set()
@@ -410,7 +452,7 @@ class MetaHistory:
                             visible_at_cutoff.add(rid)
                         latest[revision.task.task_id] = (sequence, revision)
         revisions = tuple(pair[1] for _, pair in sorted(latest.items()))
-        return HistorySnapshot(
+        args = (
             family_id,
             tuple(authorized_corpora),
             tuple(outcome_origins),
@@ -419,3 +461,8 @@ class MetaHistory:
             revisions,
             snapshot_order,
         )
+        if not intervals:
+            return HistorySnapshot(*args)
+        selected = tuple(revision for revision in revisions
+                         if not _overlaps_protected_target(revision.task, intervals))
+        return ProtectedHistorySnapshot(*args[:5], selected, snapshot_order, intervals)

@@ -1,0 +1,93 @@
+# NEXT-07 · Mode 4 R06 and R07 evidence
+
+[Qualification guide §3.4](../../../upgrade/QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#34-debt-wfo-và-tài-nguyên) ·
+[Unified NEXT-07 plan](../../../upgrade/implement.md#next-07-debt-closure)
+
+## Historical readback
+
+All 43 references in the A143/A174 evidence roster matched their saved SHA-256.
+A143 retains two failed attempts and the scoped cold-render PASS. Its direct
+role omitted two full-audit aliases, so the archived fold/sampler/native-work
+and three-page artist agreement supports those dimensions. A174 adds the
+four-proposal-per-role live coarse producer from A164 and retains the exact
+older cold archive; the complete live output graphs still require their own
+receipt. The historical 28-origin, 3,584-attempt study and four accounts keep
+their original PASS, FAIL or UNKNOWN scope. [A143](convergence-a143-mode4-producer.json) ·
+[A174](convergence-a174-r06-component-join.json) ·
+[Historical pair](convergence-historical-mode4-pair-receipt.json)
+
+All 12 files linked by the R07 reconciliation matched their saved SHA-256.
+RC01–RC04, RC06 and RC08 retain historical scope. RC05 and RC09 add finite
+corroboration. RC07/A094 covers direct audit and the dependent RC12 slice,
+RC10 covers the six native cuts with installed packets, and RC11 covers
+cache-attribution compatibility. A132 contributes finite APF/sink and native
+score ownership, including its Python allocation limits. Each RC owner keeps
+the resource envelope and uncertainty of the corresponding evidence.
+[RC01–RC12](convergence-r07-resource-dispositions.json) ·
+[A132](convergence-a132-resource-lifetime.json)
+
+## NEXT-07 direct source result
+
+The existing public `signal_notional` Mode 4 `per_fold_causal` fixture used
+366 bars, two proposals per fold and one native worker. It observed four
+sampler rows, five native batches and boundary calls, 11 native rows, 1,264
+scored bars, zero fallback, 366 selected-final money rows and four full trial
+rows. Its run, search and instrument manifests, finance, fold selection and
+boundary tables, full trial and candidate aliases, work and metrics report
+reopened through the pinned read-only StudyEvidenceArchive. Every admitted
+audit chunk matched its exact codec bytes. The archived metrics output rendered
+to the same text with simulation, strategy rerun and search guarded. This run
+requested compact final finance and full trial retention. Meta/feature witnesses
+were unrequested, and the comparison carries no feature-use certification.
+[Source selector](../../../tests/q12115/test_next05_retained_mode4.py)
+
+The warm scorer closed its native runtime through the normal endpoint exit.
+Two further closes each on the released scorer and a fresh scorer left their
+metadata unchanged. Both the original audit materialization and the sealed
+archive remained readable. This is finite lifecycle evidence for the tested
+Mode 4 scorer. A retained-output RSS/FD/workers plateau still needs a matched
+persistent-owner measurement if requested for a broader workload.
+
+The public endpoint also closes the prepared scorer on a failed exit. The
+fault fixtures hold the original exception and native runtime, then check
+release after a completed native score throws, a `KeyboardInterrupt`, and
+an archive failure after the final account has returned. The archive fixture
+also throws from cleanup after native release. The public exception remains
+the archive error and keeps a note for the cleanup error. The three failure
+cases and the success control passed with source core and ELF
+`9f5dfeb7391fc1f20f0b37e4a8645d83df9457d169a91ee2d3c29b70b36d2975`.
+
+The source selector passed once in 8.53 seconds against predecessor ELF
+`ed24ab30430241c00d4c46ec3a1c9256089cb5e72cd7713e50a185c810cf699b`.
+The archive has 13 chunks, 400 rows and 102,400 allocated bytes. The shared
+lane `.maturin/next-07/debt-closure/wfo/r06-r07/` retains the log, JUnit,
+deterministic `source-witness-001.json` and a separate archive copy. The
+archive index SHA-256 is
+`86debc943ccb25cab78a7a3a326693aec8e56287142b6518e42b0fa0424edfa1`.
+
+## Mode 4 R04 work publication
+
+The prepared batch now completes the existing planned task rows when the
+endpoint receives their scores. The native bridge still owns every physical
+counter. One public run linked five strategy dispatches and six bridge calls
+to 12 disjoint native rows, comprising nine candidate IS rows, two selected
+replays and one deployment. It measured 1,630 scored bars and 141 commands and
+fills. Callbacks stayed `NOT_APPLICABLE` with a null value. The standalone
+native scorer counters above cover 11 prepared rows and exclude the deployment
+bridge. A returned native cancel receipt records `CANCELLED` and measured zero
+account starts and scored bars. A failed metric return after native execution
+keeps those measured native rows and records the logical tasks as `PARTIAL`.
+An unreceived native row still has unknown native work. The historical first
+shadow rows remain `UNKNOWN`.
+
+The six source cases passed in 7.50 seconds against the same current ELF.
+`r04-r07-source-003` retains the exact roster, log, JUnit and import origins.
+The detached success ledger is under the shared qualification lane as
+`r04-r07-source-003.test_live_mode4_retains_money_0.r3-d-wfo-work.json`.
+The earlier wait-only attempt took no study slots.
+
+Run the same selector on the exact direct and sdist-built core wheels with
+the current native ELF for the installed candidate. The existing
+`QBT_NEXT05_WITNESS` switch writes a deterministic economics, sampler and
+render witness for comparing the two roles. The historical Mode 4 attempts
+and R05 Mode 1 retain separate result and timing provenance.

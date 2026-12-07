@@ -187,6 +187,15 @@ With $M$ valid distinct non-anchor labels, each has weight $1/M$; the entire
 origin contribution is replaced on correction. Anchors are not informative
 zero rows and revisions do not add matured origins.
 
+For a registered non-chronological research design, pass
+`protected_target_intervals=((start, end), ...)` to `MetaHistory.snapshot()`.
+Use positive, ordered, disjoint half-open intervals on an explicit UTC
+clock. A qualified origin is excluded if any protected interval overlaps
+its sealed forward-label window. Adjacent endpoints do not overlap.
+Availability, review, roles and revision ancestry still apply. The
+protected scope binds the snapshot, model and portable handoff identities.
+Omitting it preserves chronological WFO and historical snapshot identities.
+
 ## Safe Retention And Reproduction
 
 `MetaHistory(max_revisions=...)` provides bounded in-memory storage and exact

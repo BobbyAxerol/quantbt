@@ -117,12 +117,12 @@ def _fixture(root, name):
     return fixture, revisions, history
 
 
-def _snapshot(history, revisions, spec):
+def _snapshot(history, revisions, spec, **scope):
     task = revisions["mature_before_cutoff"].task
     return history.snapshot(
         family_id=task.family.family_id, authorized_corpora=(task.corpus_id,),
         outcome_origins=(task.outcome_origin,), research_exposures=(task.research_exposure,),
-        information_as_of=spec["as_of"], snapshot_order=spec["order"],
+        information_as_of=spec["as_of"], snapshot_order=spec["order"], **scope,
     )
 
 
@@ -413,28 +413,53 @@ def test_cau10_ordered_snapshot_requires_available_ancestry_through_multiple_cor
         assert [row.raw_forward for row in restored.training_rows] == ([] if expected is None else [expected])
 
 
-class _MissingTargetIntervalPurge(AssertionError):
-    pass
-
-
-@pytest.mark.xfail(strict=True, raises=_MissingTargetIntervalPurge,
-                   reason="CAU-10 GAP: MetaHistory.snapshot has no target-interval purge contract")
 def test_cau10_target_interval_purge_gap(evidence_dir):
     fixture, revisions, history = _fixture(evidence_dir, "purge_gap")
     gap, spec = fixture["purge_gap"], fixture["snapshots"][5]
     view = _snapshot(history, revisions, spec)
+    interval = tuple(gap["protected_target_interval"])
+    protected = _snapshot(history, revisions, spec, protected_target_intervals=(interval,))
     expected = _expected(revisions, gap["expected_purged_included"])
     _save(evidence_dir, "purge_gap", {
-        "status": gap["status"], "gap": gap,
+        "status": "PROTECTED_TARGET_INTERVAL_VERIFIED", "historical_gap": gap,
         "snapshot_signature": str(inspect.signature(MetaHistory.snapshot)),
         "revisions": {key: _revision_evidence(value) for key, value in revisions.items()},
         "actual": _view_evidence(view, revisions, spec["included"]),
+        "protected": _view_evidence(protected, revisions, gap["expected_purged_included"]),
         "required_purged_rows": expected,
         "required_excluded_rows": _expected(revisions, gap["overlapping_cases_expected_excluded"]),
     })
     _check(view, revisions, spec["included"])
-    if _rows(view) != expected:
-        raise _MissingTargetIntervalPurge(
-            "Published labels overlap the registered protected target interval; "
-            "current maturity/publication filtering cannot express its purge law"
-        )
+    _check(protected, revisions, gap["expected_purged_included"])
+    assert _rows(protected) == expected and protected.snapshot_id != view.snapshot_id
+    assert protected.history_permissions["protected_target_intervals"] == (
+        tuple(pd.Timestamp(value).isoformat() for value in interval),
+    )
+    cold = MetaHistory()
+    for revision in history._revisions.values():
+        cold.append(_cold_revision(revision))
+    assert _snapshot(cold, revisions, spec, protected_target_intervals=(interval,)) == protected
+
+
+def test_cau10_protected_interval_endpoint_ties_and_publication(evidence_dir):
+    fixture, revisions, history = _fixture(evidence_dir, "protected-boundary-ties")
+    task = revisions["overlap_mature"].task
+    tick = pd.Timedelta(1, unit="ns")
+    spec = fixture["snapshots"][5]
+    # Half-open intervals that merely meet a label boundary do not overlap.
+    touching = ((task.forward_start - tick, task.forward_start), (task.forward_end, task.forward_end + tick))
+    view = _snapshot(history, revisions, spec, protected_target_intervals=touching)
+    assert task.task_id in {revision.task.task_id for revision in view.revisions}
+    overlap = ((task.forward_end - tick, task.forward_end),)
+    purged = _snapshot(history, revisions, spec, protected_target_intervals=overlap)
+    assert task.task_id not in {revision.task.task_id for revision in purged.revisions}
+    # The explicit filter only removes labels already qualified by the publication clock.
+    early = fixture["snapshots"][0]
+    early_default = _snapshot(history, revisions, early)
+    early_protected = _snapshot(history, revisions, early, protected_target_intervals=touching)
+    assert set(_rows(early_protected)).issubset(_rows(early_default))
+    assert early_protected.snapshot_id != early_default.snapshot_id
+    with pytest.raises(MetaRecordError, match="positive, ordered and disjoint"):
+        _snapshot(history, revisions, spec, protected_target_intervals=(*touching[::-1],))
+    with pytest.raises(MetaRecordError, match="aware timestamps"):
+        _snapshot(history, revisions, spec, protected_target_intervals=(("2021-01-01", "2021-01-02"),))

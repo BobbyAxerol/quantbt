@@ -3885,6 +3885,18 @@ class QuantBTEndpoint:
     ):
         if orders is None and order_commands is None:
             raise ValueError("orders endpoint requires orders=[OrderIntent(...)] or order_commands=[OrderCommand(...)]")
+        from .core.causal_order_tape import CausalOrderTapeV1
+        from .core.event_chronology_contract import ChronologicalOHLCV1
+
+        chronology = self.config.execution_contract
+        provenance = None
+        if type(order_commands) is CausalOrderTapeV1:
+            if orders is not None or datetime_index is not None or prepared_market is not None:
+                raise ValueError("causal producer tape owns its explicit V4 market and command inputs")
+            symbols = tuple(symbols or self.config.symbols or (tuple(data) if isinstance(data, dict) else ("asset",)))
+            data, order_commands, provenance = order_commands.bind(data, chronology, symbols)
+        elif type(chronology) is ChronologicalOHLCV1 and order_commands is not None:
+            provenance = dict(schema="quantbt.v4-static-producer-tape.v1", source="caller_supplied")
         for rows in (orders, order_commands):
             if rows is not None:
                 for row in rows:
@@ -3960,6 +3972,8 @@ class QuantBTEndpoint:
             calendar_contract=calendar_contract,
         )
         self._store_result(self.engine.result)
+        if provenance is not None:
+            self.result.metadata["chronological_static_tape_provenance_v1"] = provenance
         return self.result
 
     def _run_native_event_strategy(self, data, strategy, datetime_index, symbols):
@@ -4297,7 +4311,7 @@ class QuantBTEndpoint:
     ):
         if self.config.strategy_class is None:
             raise ValueError("walk_forward endpoint requires strategy_class")
-        from .walkforward import WalkForwardConfig, WalkForwardEngine
+        from .walkforward import WalkForwardConfig
 
         wf_config = self.config.walkforward_config or WalkForwardConfig(target_mode=self.config.walkforward_target_mode)
         target_mode = self.config.walkforward_target_mode.lower().strip()
@@ -4333,25 +4347,43 @@ class QuantBTEndpoint:
             if wf_config.scoring_backend == "endpoint" or native_proxy_scorer_required
             else None
         )
+        try:
+            return self._run_walk_forward_with_scorer(
+                data, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges,
+                wf_config=wf_config, target_mode=target_mode, scorer=scorer,
+                native_proxy_scorer_required=native_proxy_scorer_required,
+                meta_history=meta_history if meta_enabled else None,
+            )
+        except BaseException as error:
+            if hasattr(scorer, "release_prepared_state"):
+                try:
+                    scorer.release_prepared_state()
+                except BaseException as cleanup_error:
+                    from .optimization.work_capture import _safe_note
+
+                    _safe_note(error, f"WFO prepared state cleanup failed: {type(cleanup_error).__name__}")
+            raise
+
+    def _run_walk_forward_with_scorer(
+        self, data, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges,
+        *, wf_config, target_mode, scorer, native_proxy_scorer_required, meta_history,
+    ):
+        from .walkforward import WalkForwardEngine
+
         engine = WalkForwardEngine(
             strategy=self.config.strategy_class,
             config=wf_config,
             scorer=scorer if wf_config.scoring_backend == "endpoint" else None,
             native_scorer=scorer if native_proxy_scorer_required else None,
         )
-        wf_run_kwargs = {"meta_history": meta_history} if meta_enabled else {}
-        try:
-            wf_result = engine.run(
-                data=data if data is not None else closes,
-                params=params,
-                param_ranges=param_ranges,
-                datetime_index=datetime_index,
-                **wf_run_kwargs,
-            )
-        except BaseException:
-            if wf_config.mode5_calibration is not None and hasattr(scorer, "release_prepared_state"):
-                scorer.release_prepared_state()
-            raise
+        wf_run_kwargs = {"meta_history": meta_history} if meta_history is not None else {}
+        wf_result = engine.run(
+            data=data if data is not None else closes,
+            params=params,
+            param_ranges=param_ranges,
+            datetime_index=datetime_index,
+            **wf_run_kwargs,
+        )
         stitched = wf_result.oos_output
         if stitched is None:
             raise ValueError("walk-forward strategy produced no OOS output")
@@ -5797,7 +5829,9 @@ class _WalkForwardEndpointScorer:
         if not entries:
             return []
         if self._native_prepared_wfo is not None and self.mode5_metric_policy is None:
-            metrics = self._native_prepared_wfo.score_batch(entries)
+            from .optimization.work_lineage import observe_prepared_score_batch
+
+            metrics = observe_prepared_score_batch(self._native_prepared_wfo.score_batch, entries)
             if metrics is not None:
                 return metrics
         from .optimization.work_lineage import physical_task

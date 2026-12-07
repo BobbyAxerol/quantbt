@@ -1,5 +1,12 @@
 # Public Causal Tapes, Label Intervals And Prepared Identity
 
+The NEXT-07 successor adds explicit protected target intervals to history
+queries, and producer-window custody for ordinary V4 static command tapes.
+The original receipts below retain their historical scope and verdicts.
+[QMS protected intervals](../../meta_selection/HISTORY.md) ·
+[Static V4 producer tape](../../ohlcv_execution.md) ·
+[NEXT-07 ledger](../../../upgrade/implement.md#next-07-debt-closure)
+
 24 November2026UTC. Under [16.7/16.8](../../../upgrade/implement.md#q121-16-7)
 and the [admission](CAUSAL_PUBLIC_TAPES_ADMISSION.md). No new research phase,
 production/accounting change, build, optimizer, fit, CI or release.

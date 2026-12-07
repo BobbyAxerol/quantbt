@@ -115,6 +115,14 @@ class ChronologicalOHLCV1:
         if expiry not in boundaries:
             raise ValueError("chronology expiry must name an explicit opening or closing boundary")
 
+    def prepare_order_tape(self, data, *, symbols, schedule, lookback_bars, producer, producer_sha256):
+        """Seal V4 static commands from a producer called with declared market windows."""
+        from .causal_order_tape import prepare_causal_order_tape
+
+        return prepare_causal_order_tape(data, chronology=self, symbols=symbols, schedule=schedule,
+                                        lookback_bars=lookback_bars, producer=producer,
+                                        producer_sha256=producer_sha256)
+
 
 def expiry_ns(value):
     timestamp = pd.Timestamp(value)

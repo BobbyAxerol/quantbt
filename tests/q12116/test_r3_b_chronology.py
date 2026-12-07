@@ -1,6 +1,8 @@
 """Independent public clock, lifecycle and failure witnesses for R3 package B."""
 
 from dataclasses import replace
+from hashlib import sha256
+import json
 
 import pandas as pd
 import pytest
@@ -73,6 +75,118 @@ def _fills(result):
 
 def _commands(result):
     return result.metadata["chronological_command_outcomes_v1"].set_index("order_id")
+
+
+def _prepare_registered_tape(frame):
+    endpoint = _endpoint(frame, 4, "python")
+    chronology = endpoint.config.execution_contract
+
+    def close_threshold(window):
+        assert max(window.close_ns) <= window.cutoff_ns
+        assert window.close_ns[-1] < window.effective_close_ns
+        if window.market[0][-1][window.columns.index("close")] < 100.:
+            return ()
+        return (OrderCommand(window.effective_close_ns, symbol="X", side=OrderSide.BUY,
+                             order_type=OrderType.MARKET, order_id=str(window.effective_close_ns), qty=1.),)
+
+    source = sha256(b"synthetic-close-threshold-policy-v1").hexdigest()
+    schedule = ((frame.index[2], frame.index[1]), (frame.index[3], frame.index[2]))
+    tape = chronology.prepare_order_tape(frame, symbols=("X",), schedule=schedule,
+                                        lookback_bars=2, producer=close_threshold, producer_sha256=source)
+    return tape, close_threshold, schedule, source
+
+
+@pytest.mark.parametrize("backend", ("python", "rust"))
+def test_cau13_registered_static_tape_matches_raw_v4_and_cold_custody(backend):
+    frame = _market(FLAT, FLAT, (90., 95., 88., 94.), FLAT)
+    tape, _, _, source = _prepare_registered_tape(frame)
+    restored = type(tape).from_json(tape.payload, expected_sha256=tape.identity)
+    endpoint = _endpoint(frame, 4, backend)
+    qualified = endpoint.simulate(data=frame, symbols=("X",), order_commands=restored)
+    raw = _run(frame, (_command(frame, 2, str(frame.index[2].value)),), 4, backend)
+    assert _fills(qualified) == _fills(raw) == [(str(frame.index[2].value), 1., 90., "OPEN")]
+    assert qualified.equity.equals(raw.equity)
+    key = "chronological_static_tape_provenance_v1"
+    assert raw.metadata[key]["source"] == "caller_supplied"
+    receipt = qualified.metadata[key]
+    assert receipt["source"] == "registered_producer_prefix_delivery"
+    assert receipt["producer_sha256"] == source and receipt["tape_sha256"] == tape.identity
+    assert [entry[-2:] for entry in receipt["batches"]] == [[0, 1], [1, 1]]
+
+
+def test_cau13_future_market_mutation_keeps_prefix_and_rebinds_whole_tape():
+    base = _market(FLAT, FLAT, (90., 95., 88., 94.), FLAT)
+    mutated = _market(FLAT, FLAT, (90., 110., 88., 104.), FLAT)
+    tape, _, _, _ = _prepare_registered_tape(base)
+    changed, _, _, _ = _prepare_registered_tape(mutated)
+    old, new = (json.loads(value.payload) for value in (tape, changed))
+    assert old["batches"][0] == new["batches"][0] and old["commands"][0] == new["commands"][0]
+    assert old["batches"][1][2] != new["batches"][1][2]
+    assert len(old["commands"]) == 1 and len(new["commands"]) == 2
+    assert tape.identity != changed.identity
+    with pytest.raises(ValueError, match="custody digest"):
+        type(tape).from_json(changed.payload, expected_sha256=tape.identity)
+    with pytest.raises(ValueError, match="market, symbol or V4 chronology"):
+        _endpoint(mutated, 4, "python").simulate(data=mutated, symbols=("X",), order_commands=tape)
+
+
+@pytest.mark.parametrize("as_mapping", (False, True), ids=("direct", "symbol-map"))
+def test_cau13_rejects_alternate_market_inputs_before_account(as_mapping, monkeypatch):
+    frame = _market(FLAT, FLAT, (90., 95., 88., 94.), FLAT)
+    tape, _, _, _ = _prepare_registered_tape(frame)
+    endpoint = _endpoint(frame, 4, "python")
+
+    def market(value):
+        return {"X": value} if as_mapping else value
+
+    result = endpoint.simulate(data=market(frame), symbols=("X",), order_commands=tape)
+    assert _fills(result) == [(str(frame.index[2].value), 1., 90., "OPEN")]
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("alternate market columns reached account construction")
+
+    monkeypatch.setattr("quantbt.endpoint.BacktestEngineV2", unexpected)
+    permuted = frame.index.take([0, 1, 3, 2])
+    for extra in ({"timestamp": permuted}, {"Date": permuted}, {"Volume": frame.volume / 2}):
+        with pytest.raises(ValueError, match="exact lowercase OHLC"):
+            endpoint.simulate(data=market(frame.assign(**extra)), symbols=("X",), order_commands=tape)
+
+
+def test_cau13_rejects_future_cutoff_tape_rewrite_and_wrong_profile_before_account(monkeypatch):
+    frame = _market(FLAT, FLAT, (90., 95., 88., 94.), FLAT)
+    tape, producer, schedule, source = _prepare_registered_tape(frame)
+    endpoint = _endpoint(frame, 4, "python")
+    chronology = endpoint.config.execution_contract
+    prepared = dict(symbols=("X",), lookback_bars=2, producer=producer, producer_sha256=source)
+    close, valid_cutoff = schedule[0]
+    with pytest.raises(ValueError, match="effective V4 Open"):
+        chronology.prepare_order_tape(frame, schedule=((close, valid_cutoff + pd.Timedelta(1, unit="ns")),),
+                                      **prepared)
+    later_close, later_cutoff = schedule[1]
+
+    def no_side_effect(window):
+        pytest.fail("invalid later schedule row invoked the producer")
+
+    invalid_schedule = (schedule[0], (later_close, later_cutoff + pd.Timedelta(1, unit="ns")))
+    with pytest.raises(ValueError, match="effective V4 Open"):
+        chronology.prepare_order_tape(frame, schedule=invalid_schedule,
+                                      **dict(prepared, producer=no_side_effect))
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("mismatched causal tape reached account construction")
+
+    monkeypatch.setattr("quantbt.endpoint.BacktestEngineV2", unexpected)
+    decoded = json.loads(tape.payload)
+    decoded["commands"][0]["timestamp"] = frame.index[3].value
+    text = json.dumps(decoded, sort_keys=True, separators=(",", ":"))
+    forged = type(tape).from_json(text, expected_sha256=sha256(text.encode()).hexdigest())
+    with pytest.raises(ValueError, match="prefix, schedule or command membership"):
+        endpoint.simulate(data=frame, symbols=("X",), order_commands=forged)
+    with pytest.raises(ValueError, match="requires V4"):
+        _endpoint(frame, 5, "python").simulate(data=frame, symbols=("X",), order_commands=tape)
+    with pytest.raises(ValueError, match="market, symbol or V4 chronology"):
+        endpoint.simulate(data=frame, symbols=("Y",), order_commands=tape)
+
 
 
 @pytest.mark.parametrize("backend", ("python", "rust"))

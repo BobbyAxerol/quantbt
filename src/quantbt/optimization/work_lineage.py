@@ -401,6 +401,60 @@ def current_task_handle():
     return current
 
 
+def observe_prepared_score_batch(delegate, entries):
+    """Seal this planned batch once, using the existing ordered native bridge."""
+    collector, batch = owner(), _BATCH.get()
+    if collector is None or batch is None or batch.collector is not collector:
+        return delegate(entries)
+    task_ids = active_task_ids()
+    if task_ids != tuple(batch.ids[p] for p in batch.positions) or len(entries) != len(task_ids):
+        return delegate(entries)
+    legacy = collector._check()._legacy_work
+    first_record = 0 if legacy is None else len(legacy.records)
+    try:
+        metrics = delegate(entries)
+        if metrics is not None and len(metrics) != len(task_ids):
+            raise RuntimeError("walk-forward scorer returned a metric row count different from its task batch")
+    except BaseException as error:
+        _finalize(lambda: _publish_prepared_score_batch(collector, task_ids, legacy, first_record, error), error)
+        raise
+    if metrics is not None:
+        _publish_prepared_score_batch(collector, task_ids, legacy, first_record, None)
+    return metrics
+
+
+def _publish_prepared_score_batch(collector, task_ids, legacy, first_record, error):
+    observed = () if legacy is None else tuple(legacy.records[first_record:])
+    if observed and (len(observed) != 1 or observed[0].task_ids != task_ids
+                     or observed[0].request.route != "rust_prepared_batch" or not observed[0].closed):
+        raise ValueError("prepared score batch must match one closed native bridge invocation")
+    tasks = tuple(collector._tasks[task_id - 1] for task_id in task_ids)
+    if any(task.outcome != "NOT_STARTED" for task in tasks):
+        raise RuntimeError("prepared score batch cannot republish task outcomes")
+    bridge = observed[0] if observed else None
+    if error is None:
+        for task in tasks:
+            collector._put(task, outcome="COMPLETE")
+    elif bridge is not None:
+        interruption = _exception_type(error)
+        if bridge.execution_crossings == 0:
+            for task in tasks:
+                collector._put(task, outcome=_outcome(error), exception_type=interruption)
+            return
+        native_rows = bridge.native_work.rows if bridge.native_work is not None else (None,) * len(tasks)
+        for task, row in zip(tasks, native_rows, strict=True):
+            # A dispatched row can have observable native work without having
+            # returned a score to WFO. Leave its numerical work to the bridge.
+            outcome = "PARTIAL"
+            if row is not None and row.received and row.capture_status != "INVALID":
+                if row.outcome == "QUEUED_CANCELED":
+                    outcome = "CANCELLED"
+                elif row.native_status == "FAILED":
+                    outcome = "FAILED"
+            collector._put(task, outcome=outcome, interruption_type=interruption,
+                           exception_type=interruption if outcome != "PARTIAL" else None)
+
+
 @contextmanager
 def _finishing(finish, reset=lambda: None):
     original = None

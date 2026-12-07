@@ -5,18 +5,20 @@ from dataclasses import replace
 import pandas as pd
 import pytest
 
-from quantbt import ChronologicalOHLCV1, OrderAction, OrderType, QuantBTEndpoint
+from quantbt import ChronologicalOHLCV1, CloseIngressOHLCV1, OrderAction, OrderType, QuantBTEndpoint
 from quantbt.backends.native_event_chronological_tape import bind_commands
 from quantbt.core.order_compiler import compile_order_commands
 from .test_r3_b_chronology import FLAT, _command, _market, _run
 
 
-def test_clock_identity_cannot_alias_an_interior_close_or_command_timestamp():
+@pytest.mark.parametrize("version", (4, 5))
+def test_clock_identity_cannot_alias_an_interior_close_or_command_timestamp(version):
     frame = _market(FLAT, FLAT, FLAT, FLAT)
     # Non-overlapping opens that leave a gap after each interior close.
     opens = (int(frame.index[0].value) - 30, int(frame.index[0].value) + 30, int(frame.index[1].value) + 30,
              int(frame.index[2].value) + 30)
-    chronology = ChronologicalOHLCV1(opens, "OHLC")
+    profile = ChronologicalOHLCV1 if version == 4 else CloseIngressOHLCV1
+    chronology = profile(opens, "OHLC")
     command = _command(frame, 1, "entry")
     close_mutated = pd.DatetimeIndex((frame.index[0], frame.index[1] + pd.Timedelta(nanoseconds=1),
                                       frame.index[2], frame.index[3]))
@@ -27,11 +29,20 @@ def test_clock_identity_cannot_alias_an_interior_close_or_command_timestamp():
         return compiled, identity
 
     compiled, before = bind(frame.index, command)
-    altered, after = bind(close_mutated, command)
-    moved, command_time_changed = bind(frame.index, replace(
+    aligned = replace(command, timestamp=close_mutated[1]) if version == 4 else command
+    altered, after = bind(close_mutated, aligned)
+    assert compiled.command_bar.tolist() == altered.command_bar.tolist() == [1]
+    assert before != after
+    moved = replace(
         command, timestamp=command.timestamp - pd.Timedelta(nanoseconds=1),
-    ))
-    assert compiled.command_bar.tolist() == altered.command_bar.tolist() == moved.command_bar.tolist() == [1]
+    )
+    if version == 4:
+        for index, wrong_clock in ((close_mutated, command), (frame.index, moved)):
+            with pytest.raises(ValueError, match="exact effective close label"):
+                bind(index, wrong_clock)
+        return
+    compiled_moved, command_time_changed = bind(frame.index, moved)
+    assert compiled_moved.command_bar.tolist() == [1]
     assert len({before, after, command_time_changed}) == 3
 
 
