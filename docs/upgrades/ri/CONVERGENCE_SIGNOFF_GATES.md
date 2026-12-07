@@ -262,3 +262,56 @@ còn lại dùng đúng receipt kỹ thuật và điều kiện owner tương �
 Tất cả 29 signoff phát hành giữ `OPEN`. RI-10 production giữ
 `PLAN_ONLY`, RI-F giữ zero protected looks và zero outcomes.
 [Quyền Original và Step 58](#next-07--exact-candidate-and-claim-scope)
+
+### NEXT-07 · Nghiệm thu lại RI trên release wheel
+
+Checkout `e9a87f2`, tree `60319306047bbeb5ae04241e0fb37b17eb866c23`,
+dùng runtime release `c579f71`. Hai core wheel cùng SHA-256 `118b0fcc9…`,
+native wheel `5a27eaa4…`, ELF `6b09a681…`. Mỗi vai trò đạt 28 ca
+RI, provider, archive và native slot. Trong đó có bốn ID native V11-01.
+Năm ca V11-01 còn lại chạy trong tiến trình riêng và chứng minh không
+nạp native. Bản thử local của chính CI runner đạt 21 ca `ri-readback`
+và năm ca `ri-preflight` trên mỗi vai trò. Hai lượt có JUnit, node ID
+và import origin riêng. [Receipt và ánh xạ 29 hàng](../../../.maturin/next-07/ri-rebind-e9a87f2/step58-technical-rebind.json) ·
+[Native CPython 3.12](../../../.github/workflows/native.yml#L164)
+
+| Step 58 | Bằng chứng cục bộ và phần cần gắn sau khi hosted chạy đúng SHA/tree |
+| --- | --- |
+| 01 | Gắn Core source/package parity, Native ABI và roster V11-01 của hai role. Scope adoption hiện có là readback. Active migration vẫn theo V11-31. |
+| 11 | Gắn wheel/ELF native của ba bản CPython, exact installed roles 3.12 và các ca restore thực chạy. Giữ rollback và performance theo profile của receipt tương ứng. |
+| 12 | Gắn sáu job Core/Native và xác minh 268 ID archive mỗi job Core. Review duyệt chạy và quyết định release theo cổng riêng. |
+| 19 | Gắn Quick cash, canonical package và BAR đến muộn từ `ri-readback`. Các ca synthetic kiểm native postings và cutoff. Actual cash/FX và census membership vẫn cần chứng từ owner. |
+| 27 | Gắn đúng job/selector cho provider vintage, budget, chunk và cold checkpoint. Tuple production và concurrency theo phạm vi đã rà. |
+| 28 | Gắn Quick/Research/Forward/API và APF CLI từ JUnit đã tuyển. Production transport và pilot giữ claim riêng. Bằng chứng installed QMS nếu áp dụng lấy từ workflow QMS riêng. |
+| 29 | Gắn tổng hợp Core/Native, exact artifact, rollback, 216 yêu cầu và 64 disposition. Registry ghim và biên nhận kỹ thuật cần quyết định owner trước release. |
+
+**RI-10 · #09, #17, #26.** Chạy lại đúng cặp tổng hợp
+`RI12-DEV-SLOT-122` thông qua native owner trên cả hai role.
+Bốn tệp đầu ra mỗi role khớp từng byte với lần OMA /122. Cùng vốn
+2.000, fee 0, horizon 25 và bảy origin. Chỉ cap đổi 2 → 1.
+Origin 20 hết hạn tại 21, báo tại 24 khi cap 2, và bị từ chối
+tại 2, báo tại 5 khi cap 1. Hai nhánh giữ fill giảm vị thế 10 lot
+nhận tại 14, kết thúc cash/NAV 2.000, vị thế 0. [Bằng chứng đã đăng ký](../oma/oma-12-ri-slot-and-q121-145-readback.json)
+
+Tám book Original đã có quyền đọc theo phạm vi lưu trữ, cùng
+opening 2.000 counts. Các book khác roster, horizon hoặc profile
+nên chưa có cặp production đủ điều kiện. `RI8-SLOT-PAIR` cần
+portfolio producer và Q121 account owner cung cấp hai arm dưới
+cùng source, opening account, horizon, fee, risk và protection,
+cùng opportunity census, revision chính sách, quyền và budget.
+Đối chứng theo origin giữ denied/missed/expired/partial, release,
+displacement và protective fill tại clock thực. RI-10 production
+giữ `PLAN_ONLY`; ALC-05 vẫn mở. [Tám book đã kiểm](ri-full-closure-p07-resources.md) ·
+[Đề xuất cặp và quyền cần xác nhận](ri-full-closure-p08-admission.md)
+
+**Authority.** INT-02 còn 0/4 manifest có grant hoặc disposition
+theo nguồn đã được chấp nhận. RI-F giữ 10 trường chưa được cấp,
+0 outcome đã đọc và 0 look đã ghi. Tiếp tục cổng first-look riêng
+sau khi xác nhận manifest, quyền, cutoff và reviewer theo protocol.
+Cả 29 quyết định phát hành giữ `OPEN`. [Intake](convergence-int02-source-intake.json) ·
+[Protocol](ri-confirmation-protocol.json) · [Step 58](ri-full-closure-p12-review-register-145-native-lifecycle.json)
+
+**Cleanup.** Một worker offline, dùng lại wheel đã ghim. Dọn đúng
+scratch sau khi kiểm file đang mở. Đo trên ổ đĩa ghi nhận thêm
+55.095.296 byte trống và 3.112 inode. Giữ log của lượt refusal đầu
+cùng kết quả lần chạy lại ghi JUnit riêng. [Biên nhận cleanup](../../../.maturin/next-07/ri-rebind-e9a87f2/step58-technical-rebind.json)

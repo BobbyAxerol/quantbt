@@ -104,11 +104,32 @@ FOLLOWUP_ROSTER = (
     "tests/q12116/test_r3_d_tape.py::test_clock_identity_cannot_alias_an_interior_close_or_command_timestamp",
     "tests/q12115/test_next05_retained_mode4.py",
 )
+RI_READBACK_ROSTER = (
+    "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_complete_appended_and_restored_stream_chain",
+    "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_opt_in_one_shot_stream",
+    "tests/liquidity_q12109/test_public_depth.py::test_contiguous_close_bars_accept_delayed_receipt_without_reusing_closed_capacity",
+    "tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py::test_apf_reads_the_committed_fill_at_the_client_cutoff",
+    "tests/diagnostics/test_regime_provider_vintages.py",
+    "tests/diagnostics/test_regime_joint_context.py::test_confirmation_one_shot_chunk_and_cold_checkpoint_are_identical",
+    "tests/diagnostics/test_regime_joint_context.py::test_confirmation_checkpoint_caps_serialization_without_changing_state",
+    "tests/diagnostics/test_regime_joint_context.py::test_stale_and_corrected_inputs_cannot_advance_original_checkpoint",
+    "tests/diagnostics/test_quick_preflight.py::test_quick_rights_rechecked_after_apf_numeric_cache_fill",
+    "tests/diagnostics/test_quick_preflight.py::test_quick_authorizes_before_duplicate_archive_loads",
+    "tests/diagnostics/test_dossier_publication.py",
+    "tests/diagnostics/test_regime_forward_comparison.py::test_literal_paired_summary_retains_every_registered_origin",
+    "tests/apf_q12114/test_regime_cohort_audit.py::test_cli_keeps_audit_and_legacy_result_scope",
+)
+RI_PREFLIGHT_ROSTER = (
+    "tests/diagnostics/test_quick_populations.py::test_static_reporting_inventory_refuses_original_stream_requests",
+    "tests/liquidity_q12109/test_public_depth.py::test_delayed_native_bar_availability_refuses_before_import",
+)
 ROSTER_SHARDS = {
     "execution": EXECUTION_ROSTER,
     "risk": RISK_ROSTER,
     "carry-readback": CARRY_AND_READBACK_ROSTER,
     "follow-up": FOLLOWUP_ROSTER,
+    "ri-readback": RI_READBACK_ROSTER,
+    "ri-preflight": RI_PREFLIGHT_ROSTER,
 }
 ROSTER = EXECUTION_ROSTER + RISK_ROSTER + CARRY_AND_READBACK_ROSTER + FOLLOWUP_ROSTER
 
@@ -135,15 +156,32 @@ def installed_member(module, wheel: Path, member: str) -> dict:
     return {"origin": str(path), "sha256": expected}
 
 
-def worker(core: Path, native: Path, output: Path, selectors: tuple[str, ...] = ROSTER) -> int:
+def worker(core: Path, native: Path, output: Path, selectors: tuple[str, ...] = ROSTER, *,
+           without_native: bool = False) -> int:
+    from importlib.abc import MetaPathFinder
+
+    native_import_attempts = []
+
+    class RejectNativeImport(MetaPathFinder):
+        def find_spec(self, fullname, path=None, target=None):
+            if fullname.partition(".")[0] == "_quantbt_native":
+                native_import_attempts.append(fullname)
+                raise AssertionError(f"RI preflight attempted to import {fullname}")
+            return None
+
+    if without_native:
+        if "_quantbt_native" in sys.modules:
+            raise RuntimeError("RI preflight requires a fresh process without native")
+        sys.meta_path.insert(0, RejectNativeImport())
+
     import pytest
     import quantbt
-    from _quantbt_native import _quantbt_native as elf
 
-    bindings = {
-        "core": installed_member(quantbt, core, "quantbt/__init__.py"),
-        "elf": installed_member(elf, native, "_quantbt_native/" + Path(elf.__file__).name),
-    }
+    bindings = {"core": installed_member(quantbt, core, "quantbt/__init__.py")}
+    if not without_native:
+        from _quantbt_native import _quantbt_native as elf
+
+        bindings["elf"] = installed_member(elf, native, "_quantbt_native/" + Path(elf.__file__).name)
     record(output.with_suffix(".origins.json"), bindings)
     # Only add the checkout after both production packages are bound.
     sys.path.insert(0, str(ROOT))
@@ -155,8 +193,13 @@ def worker(core: Path, native: Path, output: Path, selectors: tuple[str, ...] = 
     roster = Roster()
     result = pytest.main(["-q", "--noconftest", "-p", "no:cacheprovider", "--junitxml",
                           str(output.with_suffix(".xml")), *selectors], plugins=[roster])
-    record(output.with_suffix(".result.json"),
-           {"nodes": getattr(roster, "node_ids", []), "exit_code": int(result)})
+    native_imported = any(name.partition(".")[0] == "_quantbt_native" for name in sys.modules)
+    if without_native and (native_imported or native_import_attempts):
+        raise RuntimeError("RI preflight attempted to load native")
+    record(output.with_suffix(".result.json"), {
+        "nodes": getattr(roster, "node_ids", []), "exit_code": int(result),
+        "native_imported": native_imported,
+    })
     return int(result)
 
 
@@ -178,13 +221,17 @@ def verify_shard(python, wheel, native, destination, shard, env):
         print(log_path.read_text(), file=sys.stderr, flush=True)
         return None
     origins = json.loads(destination.with_suffix(".origins.json").read_text())
-    nodes = json.loads(destination.with_suffix(".result.json").read_text())["nodes"]
+    receipt = json.loads(destination.with_suffix(".result.json").read_text())
+    nodes = receipt["nodes"]
+    native_expected = shard != "ri-preflight"
+    if receipt["native_imported"] is not native_expected or ("elf" in origins) is not native_expected:
+        raise RuntimeError(f"{destination.name} used the wrong native import scope")
     suites = ET.parse(destination.with_suffix(".xml")).getroot().findall("testsuite")
     if not nodes or len(nodes) != sum(int(s.attrib["tests"]) for s in suites) or any(
             int(s.attrib[key]) for s in suites for key in ("failures", "errors", "skipped")):
         raise RuntimeError(f"{destination.name} lacks a complete passing JUnit roster")
     print(f"{destination.name}: {len(nodes)} installed tests passed", flush=True)
-    return origins["elf"]["sha256"], nodes
+    return origins["elf"]["sha256"] if native_expected else None, nodes
 
 
 def verify(core_dir: Path, native_dir: Path, rebuilt_dir: Path, output: Path) -> int:
@@ -226,7 +273,7 @@ def verify(core_dir: Path, native_dir: Path, rebuilt_dir: Path, output: Path) ->
                     qualified[shard] = evidence
         if qualified.keys() != ROSTER_SHARDS.keys():
             continue
-        elf_hashes = {elf for elf, _ in qualified.values()}
+        elf_hashes = {elf for elf, _ in qualified.values() if elf is not None}
         nodes = [node for _, group in qualified.values() for node in group]
         if len(elf_hashes) != 1 or len(nodes) != len(set(nodes)):
             raise RuntimeError(f"{role} shard identity or roster is inconsistent")
@@ -236,7 +283,7 @@ def verify(core_dir: Path, native_dir: Path, rebuilt_dir: Path, output: Path) ->
     if artifacts != {str(path): digest(path) for path in (core, sdist, rebuilt, native)}:
         raise RuntimeError("artifact identity changed during certification")
     shards = {name: len(nodes) for name, (_, nodes) in successes[0].items()}
-    elf = next(iter(successes[0].values()))[0]
+    elf = next(elf for elf, _ in successes[0].values() if elf is not None)
     record(output / "qualification.json", {"status": "PASS", "commit": source[0], "tree": source[1],
                                             "elf_sha256": elf, "cases": sum(shards.values()), "shards": shards})
     return 0
@@ -253,7 +300,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.worker:
         raise SystemExit(worker(*(path.resolve() for path in args.worker),
-                                selectors=ROSTER_SHARDS.get(args.shard, ROSTER)))
+                                selectors=ROSTER_SHARDS.get(args.shard, ROSTER),
+                                without_native=args.shard == "ri-preflight"))
     if not all((args.core_dir, args.native_dir, args.rebuilt_dir, args.output)):
         parser.error("--core-dir, --native-dir, --rebuilt-dir and --output are required")
     raise SystemExit(verify(*(path.resolve() for path in
