@@ -19,14 +19,19 @@ from quantbt.contracts._shared import ContractError
 from quantbt.contracts.bar1m import Bar1MExecutableQuoteV1
 from quantbt.contracts.contingent import LevelSpecV1
 from quantbt.contracts.data import DataIntervalV1
+from quantbt.core.carry import CarryBundle
+from quantbt.core.financial_hedge import BAR1M_CROSS_MARKET_CAPABILITY, hedge_order_sides, maintenance_by_side
+from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.liquidity_execution import MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY
 from quantbt.core.order_execution import FEEDBACK_POLICIES
-from quantbt.core.order_maintenance import BAR1M_CROSS_MINUTE_CAPABILITY, bar1m_maintenance_detection
+from quantbt.core.order_maintenance import (
+    BAR1M_CROSS_MINUTE_CAPABILITY, BAR1M_CROSS_POOL_SECONDARY_IOC_CAPABILITY, bar1m_maintenance_detection,
+)
 from quantbt.planning.bar1m import ACTIVE_MAINTENANCE_CONTRACT, prepare_bar1m_close
 from tests.algorithms_q12110.test_q12110_public import fills, reports
 from tests.contracts.test_oma_minute_resolution import MINUTE, START
 
-from .test_modeled_immediate_match_frontier import _quote
+from .test_modeled_immediate_match_frontier import _command, _quote
 from .test_oma_bar1m_active_maintenance import C2, C3, ENTRY, FX_ID, MARK_ID, RECEIPT, SECOND
 from .test_oma_bar1m_close_stream import facts
 from .test_oma_bar1m_coherent_cross_market import (
@@ -95,6 +100,125 @@ def delayed_pool_case(*, path="OHLC", left=("100", "90", "90"), right=("100", "1
         execution_minutes=_trade_tape("joint-primary", market.instrument_id, ASSETS[0], 3),
         active_maintenance=active, cross_market=replace(market.cross_market, mark_points=hedge,
             execution_minutes=_trade_tape("joint-hedge", HEDGE_ID, HEDGE_BASE, 3)))
+
+
+def secondary_ioc_case():
+    request, market = delayed_pool_case(path="OLHC", quote_side=1)
+    active = market.active_maintenance
+    detection, arrival = active.checks
+    detection = replace(detection, payload=(0, 1, *detection.payload[2:6], 105, *detection.payload[7:]))
+    arrival = replace(arrival, payload=(0, 1, *arrival.payload[2:6], 105))
+    quote, = active.executable_quotes
+    quote = replace(quote, event=replace(quote.event, symbol=1, price_ticks=105), source_record_id="secondary-ask")
+    return request, replace(market, active_maintenance=replace(
+        active, maintenance=detection, additional_checks=(arrival,), executable_quotes=(quote,)))
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_delayed_pool_secondary_ioc_binds_its_quote_and_bar(feedback):
+    request, market = secondary_ioc_case()
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+    assert BAR1M_CROSS_POOL_SECONDARY_IOC_CAPABILITY in prepared.request.handshake.required_capabilities
+    expected, expected_actor = _execute(request, market, feedback)
+    reduction, = [row for row in fills(expected) if row["order_id"] == ARRIVAL_ORDER]
+    assert (reduction["side"], reduction["fill_price_ticks"], reduction["fill_delta_lots"]) == (1, 105, 4)
+    assert _clock(reduction) == (C5, C5, C5 + 20)
+    assert {(row["instrument"], row["lots"], row["realized_native_count"])
+            for row in _rows(expected, "account.terminal_positions")} == {(0, 10, 0), (1, -6, -20)}
+    assert [(row["account"], row["available"], row["reserved"])
+            for row in _rows(expected, "account.terminal_balances")] == [(0, 174, 0), (1, 10, 0)]
+    assert [row["count"] for row in _rows(expected, "account.fees")] == [2, 2, 2]
+    assert expected.nav == pytest.approx(48)
+    assert not any(row["reason"] == "MODELED_BAR_MAINTENANCE_CANCEL" for row in reports(expected))
+    assert [view[1:] for view in expected_actor.views if view[0] == C5 + 19] == [[10, -10, 196, 10]]
+    secondary_bar, = [row for row in prepared.request.financial.order_bundle.liquidity_bundle.events
+                      if row.symbol == 1 and row.economic_at == C5]
+    trace, = [row for row in expected.native.modeled_bar_path_fills_v1()["rows"] if "maintenance" in row]
+    assert trace["source_event_id"] == secondary_bar.event_id
+    assert trace["report_id"] == reduction["report_id"]
+    assert trace["maintenance"]["quote_event_id"] == market.active_maintenance.executable_quotes[0].event.event_id
+
+    with Bar1MCloseStreamV1(prepared, horizon=C4) as prefix:
+        actor = CrossActor()
+        prefix.drain(actor)
+        packet = prefix.checkpoint(caller_schema=CALLER, caller_state=json.dumps(actor.views).encode())
+        prefix.append(END, expected_generation=0)
+        prefix.drain(actor)
+        assert _terminal_facts(prefix.result(finalize=True)) == _terminal_facts(expected)
+    owner, state = Bar1MCloseStreamV1.restore(prepared, packet, expected_sha256=packet.fingerprint, caller_schema=CALLER)
+    with owner:
+        actor = CrossActor(json.loads(state))
+        owner.append(END, expected_generation=0)
+        owner.drain(actor)
+        assert actor.views == expected_actor.views
+        assert _terminal_facts(owner.result(finalize=True)) == _terminal_facts(expected)
+
+
+def test_delayed_pool_secondary_ioc_rejects_primary_quote():
+    request, market = secondary_ioc_case()
+    active = market.active_maintenance
+    quote, = active.executable_quotes
+    wrong_quote = replace(quote, event=replace(quote.event, symbol=0))
+    with pytest.raises(ContractError, match="BAR1M_RISK_QUOTE"):
+        prepare_bar1m_close(request, replace(market, active_maintenance=replace(active, executable_quotes=(wrong_quote,))),
+                            feedback_policy=FEEDBACK_POLICIES[0])
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_cross_market_physical_hedge_reduces_only_quoted_side(feedback):
+    request, market = secondary_ioc_case()
+    component = request.financial
+    orders = component.order_bundle
+    short, = orders.scheduled_commands
+    long_order = HEDGE_ORDER + 1
+    long = _command(long_order, short.available_at, 0, 1, 1, 100)
+    long = replace(long, command=replace(long.command, symbol=1))
+    task, = orders.algorithm_bundle.tasks
+    primary = hedge_order_sides(account=0, symbol=0, started_at=orders.started_at,
+                                sides=tuple((order_id, "long") for order_id in range(ENTRY, ENTRY + task.maximum_actions)))
+    secondary = hedge_order_sides(account=0, symbol=1, started_at=orders.started_at, binding_index=1,
+        sides=((HEDGE_ORDER, "short"), (long_order, "long"), (DETECTION_ORDER, "short"), (ARRIVAL_ORDER, "short")))
+    request = FinancialExecutionRequestV1(financial=replace(component, carry_bundle=CarryBundle((primary, secondary)),
+        order_bundle=replace(orders, scheduled_commands=(short, long))))
+    active = market.active_maintenance
+    market = replace(market, active_maintenance=replace(active, additional_checks=(
+        maintenance_by_side(active.additional_checks[0], "short"),)))
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+    assert BAR1M_CROSS_MARKET_CAPABILITY in prepared.request.handshake.required_capabilities
+
+    class SideReader(CrossActor):
+        def on_order_event(self, context):
+            self.views.append([context.received_at, *(
+                context.known_position_count_by_side(0, symbol, side)
+                for symbol, side in ((0, "long"), (1, "long"), (1, "short")))])
+
+    from .test_oma_bar1m_public_close import endpoint
+
+    actor = SideReader()
+    result = endpoint().simulate(financial_request=request, market_inputs=market, strategy=actor, feedback_policy=feedback)
+    assert {(row["instrument"], row["position_side"], row["lots"], row["realized_native_count"])
+            for row in _rows(result, "account.terminal_positions")} == {
+        (0, "long", 10, 0), (1, "short", -6, -20), (1, "long", 1, 0),
+    }
+    assert [(row["account"], row["available"], row["reserved"])
+            for row in _rows(result, "account.terminal_balances")] == [(0, 172, 0), (1, 10, 0)]
+    assert [row["count"] for row in _rows(result, "account.fees")] == [2, 2, 2, 2]
+    assert result.nav == pytest.approx(64)
+    assert [row[1:] for row in actor.views if row[0] == C5 + 19] == [[10, 1, -10]]
+    assert actor.views[-1] == [C5 + 20, 10, 1, -6]
+    assert not any(row["reason"] == "MODELED_BAR_MAINTENANCE_CANCEL" for row in reports(result))
+
+    with Bar1MCloseStreamV1(prepared, horizon=C4) as prefix:
+        reader = SideReader()
+        prefix.drain(reader)
+        packet = prefix.checkpoint(caller_schema=CALLER, caller_state=json.dumps(reader.views).encode())
+    cold, state = Bar1MCloseStreamV1.restore(prepared, packet, expected_sha256=packet.fingerprint, caller_schema=CALLER)
+    with cold:
+        reader = SideReader(json.loads(state))
+        cold.append(END, expected_generation=0)
+        cold.drain(reader)
+        assert reader.views == actor.views
+        assert _terminal_facts(cold.result(finalize=True)) == _terminal_facts(result)
 
 
 def _assert_ledger(result, *, sell_lots, primary_mark, hedge_mark):

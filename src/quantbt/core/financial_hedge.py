@@ -18,6 +18,7 @@ BAR1M_DELAY_CAPABILITY = "bar1m_physical_hedge_delayed_maintenance_v1"
 BAR1M_POOL_ROSTER_CAPABILITY = "bar1m_physical_hedge_pool_roster_v1"
 BAR1M_POOL_DELAY_CAPABILITY = "bar1m_physical_hedge_pool_delayed_maintenance_v1"
 BAR1M_POOL_MULTI_DELAY_CAPABILITY = "bar1m_physical_hedge_pool_multi_delay_v1"
+BAR1M_CROSS_MARKET_CAPABILITY = "bar1m_physical_hedge_cross_market_v1"
 SETUP_EVENT_ID = (1 << 56) + (5 << 48)
 SETUP = "configure_hedge_order_sides_v1"
 FILL = "position_fill_by_side_v1"
@@ -77,14 +78,16 @@ def hedge_setup(financial):
 
 
 def bar1m_hedge_profile(financial):
-    """The two-currency BAR1M root includes reporting FX, not a second cash wallet."""
+    """Recognize active BAR1M and its pre-lowering reporting FX root."""
     from .liquidity_execution import ModeledBarPathRiskProfileV1
 
     orders = financial.order_bundle
-    return (bool(hedge_setup(financial)) and len(financial.currencies) == 2
-            and orders is not None and orders.algorithm_bundle is not None
-            and (orders.liquidity_bundle is None
-                 or type(orders.liquidity_bundle.profile) is ModeledBarPathRiskProfileV1))
+    if not hedge_setup(financial) or orders is None or orders.algorithm_bundle is None:
+        return False
+    if orders.liquidity_bundle is not None:
+        return isinstance(orders.liquidity_bundle.profile, ModeledBarPathRiskProfileV1)
+    settlements = {instrument.settlement for instrument in financial.instruments}
+    return financial.reporting_currency not in settlements and len(financial.currencies) >= len(settlements) + 1
 
 
 def _ordinary_liquidity(bundle) -> bool:
@@ -176,6 +179,7 @@ def required_capabilities(financial) -> tuple[str, ...]:
         from .order_maintenance import BAR1M_DETECTION_KIND
 
         allowed.add(BAR1M_DETECTION_KIND)
+        allowed.add("funding_correction")
     if any(row.kind not in allowed for row in events):
         raise invalid("carry action is outside the hedge profile")
     if any(row.kind == ENTITLEMENT and row.payload[:2] not in instruments for row in events):
@@ -195,7 +199,7 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if orders is None:
         if order_ids or any(row.kind == MAINTENANCE for row in events):
             raise invalid("recorded fills have no order bindings or maintenance authority")
-    elif (type(orders) is not OrderExecutionBundle or (not roster and len(orders.instruments) != 1)
+    elif (type(orders) is not OrderExecutionBundle or (not (bar1m or roster) and len(orders.instruments) != 1)
           or len(symbols) != len(orders.instruments)
           or marker.available_at != orders.started_at
           or orders.recorded_reports
@@ -216,11 +220,22 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if roster:
         capabilities.append(POOL_ROSTER_CAPABILITY)
     if bar1m:
-        if (marker.payload[0] != financial.accounts[0] or len(financial.accounts) > 2
-                or len(setup) > len(financial.accounts)):
-            raise invalid("BAR1M hedge requires the primary trader and at most one declared pool member")
-        if len(setup) == 2:
+        from .liquidity_execution import ModeledBarPathCrossMarketProfileV1
+
+        profile = None if orders.liquidity_bundle is None else orders.liquidity_bundle.profile
+        joint = len(orders.instruments) > 1
+        if (marker.payload[:2] != (financial.accounts[0], orders.instruments[0].symbol)
+                or len(financial.accounts) > (4 if joint else 2)
+                or (joint and len(financial.accounts) < 2)
+                or (joint and profile is not None and not isinstance(profile, ModeledBarPathCrossMarketProfileV1))):
+            raise invalid("BAR1M hedge requires the primary trader and a declared gross pool for multiple markets")
+        traders = getattr(profile, "trading_accounts", None)
+        if joint and profile is not None and any(account not in (traders or financial.accounts[:1]) for account, _ in scope):
+            raise invalid("BAR1M hedge bindings must belong to the declared trading accounts")
+        if len({account for account, _ in scope}) == 2:
             capabilities.append(BAR1M_POOL_ROSTER_CAPABILITY)
+        if joint:
+            capabilities.append(BAR1M_CROSS_MARKET_CAPABILITY)
         bindings = dict(zip(marker.payload[2::2], marker.payload[3::2], strict=True))
         tasks = orders.algorithm_bundle.tasks
         if (tuple(sorted(task.template.side for task in tasks)) not in ((1,), (-1, 1))
@@ -234,10 +249,10 @@ def required_capabilities(financial) -> tuple[str, ...]:
         detections = sum(row.kind == BAR1M_DETECTION_KIND for row in events)
         if detections:
             capabilities.append(BAR1M_DELAY_CAPABILITY)
-            if len(financial.accounts) == 2:
+            if len(financial.accounts) > 1:
                 capabilities.append(BAR1M_POOL_DELAY_CAPABILITY)
             if detections > 1:
-                if len(setup) != 2:
+                if not joint and len(setup) != 2:
                     raise invalid("multiple delayed mandates require two declared BAR1M hedge traders")
                 capabilities.append(BAR1M_POOL_MULTI_DELAY_CAPABILITY)
     # The BAR1M planner converts the preflight gross profiles to CrossGross.

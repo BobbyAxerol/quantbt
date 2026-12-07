@@ -10,14 +10,17 @@ from quantbt.backends.bar1m_stream_adapter import Bar1MCloseStreamV1
 from quantbt.contracts._shared import ContractError
 from quantbt.contracts.bar1m import Bar1MFundingInputsV1
 from quantbt.contracts.point_risk import PointRiskSourceBindingV1
-from quantbt.core.carry import CarryEvent
+from quantbt.core.carry import CarryBundle, CarryEvent
+from quantbt.core.financial_hedge import (
+    BAR1M_CROSS_MARKET_CAPABILITY, funding_entitlement_by_side, hedge_order_sides, maintenance_by_side,
+)
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.liquidity_execution import (
     BAR1M_THREE_TRADED_SETTLEMENT_CAPABILITY, BAR1M_TWO_TRADER_CROSS_POOL_CAPABILITY,
     MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY,
 )
 from quantbt.core.order_execution import FEEDBACK_POLICIES
-from quantbt.core.order_maintenance import BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY
+from quantbt.core.order_maintenance import BAR1M_DETECTION_KIND, BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY
 from quantbt.planning.bar1m import ACTIVE_MAINTENANCE_CONTRACT, prepare_bar1m_close
 from tests.algorithms_q12110.test_q12110_public import reports
 from tests.contracts.test_oma_minute_resolution import bundle
@@ -137,16 +140,44 @@ class PoolReader(CrossActor):
         self.views.append([context.received_at, *positions])
 
 
+def _side_bound_pool(request, market):
+    component = request.financial
+    orders = component.order_bundle
+    task, = orders.algorithm_bundle.tasks
+    bindings = {(0, 0): [(order_id, "long") for order_id in range(
+        task.template.order_id, task.template.order_id + task.maximum_actions)]}
+    for row in orders.scheduled_commands:
+        command = row.command
+        bindings[(command.account, command.symbol)] = [(command.order_id, "long" if command.side == 1 else "short")]
+    active = market.active_maintenance
+    checks = []
+    for check in active.checks:
+        bindings[check.payload[:2]].append((check.payload[2], "long"))
+        checks.append(check if check.kind == BAR1M_DETECTION_KIND else maintenance_by_side(check, "long"))
+    setup = tuple(hedge_order_sides(account=owner, symbol=symbol, started_at=orders.started_at,
+        binding_index=index, sides=tuple(items)) for index, ((owner, symbol), items) in enumerate(bindings.items()))
+    pairs = tuple(replace(pair, entitlement=funding_entitlement_by_side(
+        pair.entitlement, bindings[pair.entitlement.payload[:2]][0][1])) for pair in active.funding_pairs)
+    active = replace(active, maintenance=checks[0], additional_checks=tuple(checks[1:]),
+                     funding=pairs[0], additional_funding=pairs[1:])
+    return FinancialExecutionRequestV1(financial=replace(component, carry_bundle=CarryBundle(setup))), replace(
+        market, active_maintenance=active)
+
+
 @pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
 @pytest.mark.parametrize("third_traded", (False, True))
 @pytest.mark.parametrize("reverse", (False, True))
-def test_two_traders_share_primary_ioc_depth_and_own_settlement_funding(feedback, third_traded, reverse):
+@pytest.mark.parametrize("physical", (False, True), ids=("net", "physical"))
+def test_two_traders_share_primary_ioc_depth_and_own_settlement_funding(feedback, third_traded, reverse, physical):
     request, market = pool_case(third_traded=third_traded, funding=True, reverse=reverse)
+    if physical:
+        request, market = _side_bound_pool(request, market)
     prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
     capabilities = set(prepared.request.handshake.required_capabilities)
     assert {MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY, BAR1M_TWO_TRADER_CROSS_POOL_CAPABILITY,
             BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY} <= capabilities
     assert (BAR1M_THREE_TRADED_SETTLEMENT_CAPABILITY in capabilities) is third_traded
+    assert (BAR1M_CROSS_MARKET_CAPABILITY in capabilities) is physical
     actor = PoolReader()
     result = endpoint().simulate(financial_request=request, market_inputs=market, strategy=actor, feedback_policy=feedback)
     receipt = RECEIPT_AT + int(third_traded) + 1
@@ -168,6 +199,12 @@ def test_two_traders_share_primary_ioc_depth_and_own_settlement_funding(feedback
     assert [(item["account"], item["instrument"], item["lots"], item["requested_lots"], item["paid"])
             for item in _rows(result, "carry.entitlements")] == [(*row, 97, True) for row in entitlements]
     assert [item["amount"] for item in _rows(result, "carry.funding_payments")] == [-9, 11] + ([-6] if third_traded else [])
+    if physical:
+        sides = {(0, 0, "long"), (1, 0, "long"), (1, 1, "short")}
+        if third_traded:
+            sides.add((1, 2, "long"))
+        assert {(item["account"], item["instrument"], item["position_side"])
+                for item in _rows(result, "account.terminal_positions")} == sides
     assert [view[1:] for view in actor.views if view[0] == C5 + 19] == [[10, 4, -10, 6 if third_traded else 0]]
     primary = [9, 1] if reverse else [8, 2]
     assert actor.views[-1][1:] == [*primary, -10, 6 if third_traded else 0]

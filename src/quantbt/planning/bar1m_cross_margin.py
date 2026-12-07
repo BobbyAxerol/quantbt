@@ -16,7 +16,7 @@ def validate_bar1m_cross_margin(component, active, cross_market, *, hedge=False,
     _check(len(component.accounts) == 2 + len(additional_collateral)
            and component.accounts[2:] == additional_collateral
            and len(set(component.accounts)) == len(component.accounts)
-           and (not additional_collateral or cross_market is not None and not hedge)
+           and (not additional_collateral or cross_market is not None)
            and type(orders.risk_observation_plan) is OrderRiskObservationPlanV2
            and initial is not None and report is not None
            and tuple(profile.account for profile in initial.profiles) == component.accounts

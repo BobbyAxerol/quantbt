@@ -182,10 +182,14 @@ pub(crate) fn lower_request(
     if !hedge_scope.is_empty() {
         let (_, protection, maintenance, cross_market) =
             crate::financial_transport::modeled_bar_features(request)?;
-        let modeled = protection && maintenance && !cross_market;
+        let modeled = protection && maintenance;
         let single_market = native.plan.instruments.len() == 1
             && native.plan.currencies.len() == if modeled || coin_hedge { 2 } else { 1 };
-        let invalid_scope = if modeled {
+        let invalid_scope = if modeled && cross_market {
+            !(2..=3).contains(&native.plan.instruments.len())
+                || native.plan.accounts.len() < 2
+                || hedge_scope.len() > native.plan.accounts.len() * native.plan.instruments.len()
+        } else if modeled {
             !single_market || hedge_scope.len() > native.plan.accounts.len()
         } else {
             (!single_market || hedge_scope.len() > 1)
@@ -197,7 +201,7 @@ pub(crate) fn lower_request(
                 .any(|binding| !native.plan.accounts.contains(&binding.account))
         {
             return Err(PyValueError::new_err(
-                "UNSUPPORTED_FINANCIAL_HEDGE: reporting FX requires the single-market active BAR1M plan",
+                "UNSUPPORTED_FINANCIAL_HEDGE: reporting FX requires a qualified active BAR1M plan",
             ));
         }
         if native.operations.iter().any(|row| {

@@ -70,6 +70,8 @@ from .order_maintenance import (CAPABILITY as _MAINTENANCE_CAPABILITY,
                                 LATENCY_CAPABILITY as _MAINTENANCE_LATENCY_CAPABILITY,
                                 BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY, BAR1M_CROSS_MINUTE_CAPABILITY,
                                 BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+                                BAR1M_CROSS_POOL_SECONDARY_IOC_CAPABILITY,
+                                BAR1M_FUNDING_CORRECTION_CAPABILITY,
                                 BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY,
                                 BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY, BAR1M_MULTI_SETTLEMENT_CAPABILITY,
                                 BAR1M_COLLATERAL_FX_CAPABILITY, BAR1M_POOLED_PRIORITY_CAPABILITY,
@@ -90,6 +92,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     financial_hedge.CROSS_POOL_CAPABILITY,
     financial_hedge.POOL_ROSTER_CAPABILITY,
     financial_hedge.BAR1M_CAPABILITY,
+    financial_hedge.BAR1M_CROSS_MARKET_CAPABILITY,
     financial_hedge.BAR1M_DELAY_CAPABILITY,
     financial_hedge.BAR1M_DUAL_BRACKET_CAPABILITY,
     financial_hedge.BAR1M_POOL_ROSTER_CAPABILITY,
@@ -146,6 +149,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.BAR1M_THREE_TRADED_SETTLEMENT_CAPABILITY,
     carry.BAR1M_INTRAMINUTE_FUNDING_CAPABILITY,
     carry.BAR1M_MULTI_MINUTE_FUNDING_CAPABILITY,
+    carry.BAR1M_FUNDING_EPISODE_CUSTODY_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     package_execution.PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY,
@@ -198,6 +202,8 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     BAR1M_DELAYED_CAPABILITY,
     BAR1M_CROSS_MINUTE_CAPABILITY,
     BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+    BAR1M_CROSS_POOL_SECONDARY_IOC_CAPABILITY,
+    BAR1M_FUNDING_CORRECTION_CAPABILITY,
     BAR1M_MULTI_SETTLEMENT_CAPABILITY, BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY,
     BAR1M_COLLATERAL_FX_CAPABILITY,
     BAR1M_POOLED_PRIORITY_CAPABILITY,
@@ -375,6 +381,9 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         required.update(modeled_path_caps)
         active_maintenance = liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY in modeled_path_caps
         if active_maintenance:
+            if financial.carry_bundle is not None and any(
+                    event.kind == "funding_correction" for event in financial.carry_bundle.events):
+                required.add(BAR1M_FUNDING_CORRECTION_CAPABILITY)
             required.update((_MAINTENANCE_CAPABILITY, "financial_stream_committed_risk_report_v1"))
             carry_events = () if financial.carry_bundle is None else financial.carry_bundle.events
             funding_events = tuple(event for event in carry_events if event.kind in carry.FUNDING_PAIR_KINDS)

@@ -424,6 +424,8 @@ impl FinancialFeedbackOwner {
             .session
             .modeled_bar_path_fills_v1()
             .map_err(|error| self.error_with_partial(py, error))?;
+        output.modeled_bar_funding_episodes =
+            self.session.modeled_bar_funding_episodes_v1(self.horizon);
         output.attach_carry(
             self.session
                 .finish_report_checked()
@@ -497,6 +499,8 @@ impl FinancialFeedbackOwner {
         );
         partial.observations = self.session.observation_history().cloned();
         partial.modeled_bar_path_fills = self.session.modeled_bar_path_fills_v1().ok().flatten();
+        partial.modeled_bar_funding_episodes =
+            self.session.modeled_bar_funding_episodes_v1(self.horizon);
         partial.actual_work = self.actual_work_snapshot();
         partial.stream_observation = self.stream_observation_v2();
         // Error artifacts keep actual committed financial facts. Reporting

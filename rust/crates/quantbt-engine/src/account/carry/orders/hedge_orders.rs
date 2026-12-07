@@ -62,10 +62,16 @@ impl CarrySessionV1 {
         binding: &HedgeOrderSidesV1,
     ) -> FinancialResult<()> {
         let invalid = FinancialErrorV1::InvalidInput("HEDGE_ORDER_SETUP_SCOPE");
-        let modeled = self.economic.values().any(|row| {
-            matches!(&row.action, CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(book))
-                if book.fidelity.has_modeled_maintenance() && book.fidelity.modeled_cross_markets().is_none())
+        let modeled_profile = self.economic.values().find_map(|row| match &row.action {
+            CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(book))
+                if book.fidelity.has_modeled_maintenance() =>
+            {
+                Some(book.fidelity)
+            }
+            _ => None,
         });
+        let modeled = modeled_profile.is_some();
+        let joint = modeled_profile.and_then(|fidelity| fidelity.modeled_cross_markets());
         let coin = !modeled
             && self
                 .order_execution
@@ -76,7 +82,11 @@ impl CarrySessionV1 {
         let single_market = self.account.plan.instruments.len() == 1
             && self.account.plan.currencies.len() == if modeled || coin { 2 } else { 1 };
         let expanded = marker_count > 1 || !single_market;
-        let invalid_scope = if modeled {
+        let invalid_scope = if let Some(markets) = joint {
+            self.account.plan.accounts.len() < 2
+                || !markets.trades(binding.account, self.account.plan.accounts[0])
+                || !markets.symbols().any(|symbol| symbol == binding.symbol)
+        } else if modeled {
             !single_market || marker_count > self.account.plan.accounts.len()
         } else {
             expanded && self.account.plan.accounts.len() < 2
@@ -135,7 +145,7 @@ impl CarrySessionV1 {
             }
             Some(order)
                 if self.mode == FinancialAdmissionV1::ModelProposal
-                    && (expanded && !modeled || order.bindings.len() == 1)
+                    && (joint.is_some() || expanded && !modeled || order.bindings.len() == 1)
                     && order.orders.is_empty()
                     && self
                         .hedge_scopes()
@@ -164,10 +174,7 @@ impl CarrySessionV1 {
         }
         match action {
             OrderActionV1::ConfigureLiquidity(book) if !book.fidelity.is_bar_model() => Ok(()),
-            OrderActionV1::ConfigureLiquidity(book)
-                if book.fidelity.has_modeled_maintenance()
-                    && book.fidelity.modeled_cross_markets().is_none() =>
-            {
+            OrderActionV1::ConfigureLiquidity(book) if book.fidelity.has_modeled_maintenance() => {
                 Ok(())
             }
             OrderActionV1::ConfigureAlgorithms(_)

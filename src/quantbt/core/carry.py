@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 
 BAR1M_INTRAMINUTE_FUNDING_CAPABILITY = "bar1m_intraminute_funding_v1"
 BAR1M_MULTI_MINUTE_FUNDING_CAPABILITY = "bar1m_multi_minute_funding_v1"
+BAR1M_FUNDING_EPISODE_CUSTODY_CAPABILITY = "bar1m_funding_episode_custody_v1"
 FUNDING_PAIR_KINDS = frozenset(("funding_entitlement", "funding_payment"))
 
 

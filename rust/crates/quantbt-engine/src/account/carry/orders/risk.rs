@@ -176,15 +176,12 @@ impl CarrySessionV1 {
             Some(id) => pool_admission::pool_id(template, account) == Some(id),
             None => account_scope.is_none_or(|selected| selected == account),
         };
-        // A native maintenance visit checks an immediate reduce-only execution
-        // against committed pool state. Other traders keep their reserves and
-        // their working orders are risk-checked at their own execution visit.
+        // A native maintenance visit checks an immediate reduction against
+        // committed pool state. Other positions keep their working orders and
+        // reserves. Those orders are risk-checked at their own visits.
         let committed_only = modeled_maintenance
             && pool.is_some()
-            && (self.hedge_scopes().count() == 2
-                || self
-                    .modeled_cross_markets()
-                    .is_some_and(|markets| markets.trading_accounts.is_some()))
+            && (self.hedge_scopes().count() == 2 || self.modeled_cross_markets().is_some())
             && candidate.place.reduce_only
             && candidate.place.tif == OrderTimeInForceV1::Ioc;
         let (mut reductions, repriced_pending) = if committed_only {

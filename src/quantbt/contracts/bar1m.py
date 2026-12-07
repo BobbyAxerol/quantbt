@@ -16,6 +16,7 @@ from ..core.order_maintenance import MAX_BAR1M_MAINTENANCE_CHECKS, validate_main
 MODELED_BAR_PATH_LIFECYCLE_POLICY = "native_limit_lifecycle_v1"
 MAX_BAR1M_EXTERNAL_ID = (1 << 56) - 1
 MAX_BAR1M_POOL_ACCOUNTS = 4
+MAX_BAR1M_FUNDING_CORRECTIONS = 4
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -41,21 +42,30 @@ class Bar1MExecutableQuoteV1:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Bar1MFundingInputsV1:
-    """One authored funding entitlement and payment on the native carry tape."""
+    """One authored funding entitlement, payment and optional bill revisions."""
 
     entitlement: CarryEvent
     payment: CarryEvent
+    corrections: tuple[CarryEvent, ...] = ()
 
     def __post_init__(self):
         entitlement, payment = self.entitlement, self.payment
-        for name, event, kinds in (("entitlement", entitlement, ("funding_entitlement", HEDGE_ENTITLEMENT)),
-                                   ("payment", payment, ("funding_payment",))):
+        corrections = getattr(self, "corrections", ())
+        _check(type(corrections) is tuple and len(corrections) <= MAX_BAR1M_FUNDING_CORRECTIONS,
+               "BAR1M_FUNDING_SOURCE", "corrections", "expected at most four payment revisions")
+        rows = (
+            ("entitlement", entitlement, ("funding_entitlement", HEDGE_ENTITLEMENT), 0),
+            ("payment", payment, ("funding_payment",), 0),
+        )
+        rows += tuple(("corrections", row, ("funding_correction",), revision)
+                      for revision, row in enumerate(corrections, 1))
+        for name, event, kinds, revision in rows:
             _check(type(event) is CarryEvent and event.kind in kinds
                    and type(event.payload) is tuple and all(type(value) is int for value in event.payload)
                    and type(event.causes) is tuple and type(event.fees) is tuple and not event.fees
                    and type(event.microstep) is int and event.microstep == 0
-                   and type(event.revision) is int and event.revision == 0 and event.law == "per_period",
-                   "BAR1M_FUNDING_SOURCE", name, "expected an exact uncorrected native funding event")
+                   and type(event.revision) is int and event.revision == revision and event.law == "per_period",
+                   "BAR1M_FUNDING_SOURCE", name, "expected a native bill event with its exact revision")
             _check(all(type(value) is int and 0 < value <= MAX_BAR1M_EXTERNAL_ID
                        for value in (event.event_id, event.source_id))
                    and type(event.source_sequence) is int and 0 <= event.source_sequence < (1 << 63),
@@ -74,6 +84,17 @@ class Bar1MFundingInputsV1:
         _decimal(payment.rate, "payment.rate")
         _check(entitlement.economic_at == entitlement.available_at < payment.economic_at,
                "BAR1M_FUNDING_CLOCK", "funding", "funding entitlement must precede the payment")
+        previous = payment
+        for correction in corrections:
+            causes = (payment.event_id,) if previous is payment else (payment.event_id, previous.event_id)
+            _check(correction.payload == (payment.event_id,) and correction.causes == causes
+                   and correction.reference == "0" and type(correction.rate) is str,
+                   "BAR1M_FUNDING_SOURCE", "corrections", "revision must cite the payment and previous revision")
+            _decimal(correction.rate, "corrections.rate")
+            _check(previous.economic_at <= correction.economic_at
+                   and previous.available_at < correction.available_at,
+                   "BAR1M_FUNDING_CLOCK", "corrections", "revision must follow the prior bill")
+            previous = correction
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -148,18 +169,23 @@ class Bar1MActiveMaintenanceInputsV1:
             _check(type(pair) is Bar1MFundingInputsV1, "BAR1M_FUNDING_SOURCE", "funding",
                    "expected authored funding pairs")
             pair.__post_init__()
-        _check(all(left.payment.available_at < right.entitlement.available_at
-                   or (left.entitlement.kind == right.entitlement.kind == HEDGE_ENTITLEMENT
-                       and left.entitlement.payload[2] != right.entitlement.payload[2]
-                       and left.entitlement.economic_at == right.entitlement.economic_at
-                       and (left.payment.available_at, left.payment.source_sequence)
-                           < (right.payment.available_at, right.payment.source_sequence))
-                   or (left.entitlement.kind == right.entitlement.kind == "funding_entitlement"
-                       and left.entitlement.payload[:2] != right.entitlement.payload[:2]
-                       and (left.entitlement.available_at, left.entitlement.source_id, left.entitlement.source_sequence)
-                           < (right.entitlement.available_at, right.entitlement.source_id, right.entitlement.source_sequence))
-                   for left, right in zip(self.funding_pairs, self.funding_pairs[1:])),
+        _check(all(_funding_pair_precedes(left, right) for left, right in zip(self.funding_pairs, self.funding_pairs[1:])),
                "BAR1M_FUNDING_CLOCK", "funding", "funding pairs must be in chronological order")
+
+
+def _funding_pair_precedes(left, right):
+    first, following = left.entitlement, right.entitlement
+    if left.payment.available_at < following.available_at:
+        return True
+    if first.kind != following.kind:
+        return False
+    if first.payload[:2] != following.payload[:2]:
+        return (first.available_at, first.source_id, first.source_sequence) < (
+            following.available_at, following.source_id, following.source_sequence)
+    return (first.kind == HEDGE_ENTITLEMENT and first.payload[2] != following.payload[2]
+            and first.economic_at == following.economic_at
+            and (left.payment.available_at, left.payment.source_sequence)
+                < (right.payment.available_at, right.payment.source_sequence))
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

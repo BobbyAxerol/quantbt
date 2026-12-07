@@ -12,6 +12,7 @@ use quantbt_domain::ids::{AccountId, InstrumentId};
 use std::collections::{BTreeMap, BTreeSet};
 
 const FUNDING: FinancialErrorV1 = FinancialErrorV1::InvalidInput("MODELED_BAR_FUNDING_SOURCE");
+const MAX_FUNDING_CORRECTIONS: u32 = 4;
 
 pub(super) fn validate_modeled_funding_ingress(
     request: &FinancialReplayRequestV1,
@@ -28,6 +29,8 @@ pub(super) fn validate_modeled_funding_ingress(
         ((open..end).contains(&at) && offset % MINUTE != 0).then_some(offset / MINUTE)
     };
     let mut minutes = BTreeMap::new();
+    let mut payments = BTreeMap::new();
+    let mut corrections = BTreeMap::new();
     let fixing_owners: BTreeMap<_, _> = bundle
         .events
         .iter()
@@ -52,6 +55,7 @@ pub(super) fn validate_modeled_funding_ingress(
             CarryActionV1::FundingEntitlement { .. }
                 | CarryActionV1::FundingEntitlementBySide { .. }
                 | CarryActionV1::FundingPayment { .. }
+                | CarryActionV1::FundingCorrection { .. }
         ) {
             continue;
         }
@@ -59,9 +63,21 @@ pub(super) fn validate_modeled_funding_ingress(
         if event.economic_at > event.available_at
             || event.received_at < event.available_at
             || event.microstep != 0
-            || event.revision != 0
             || !event.fees.is_empty()
         {
+            return Err(FUNDING);
+        }
+        if let CarryActionV1::FundingCorrection { payment, .. } = event.action {
+            if !(1..=MAX_FUNDING_CORRECTIONS).contains(&event.revision)
+                || corrections
+                    .insert((payment, event.revision), event)
+                    .is_some()
+            {
+                return Err(FUNDING);
+            }
+            continue;
+        }
+        if event.revision != 0 {
             return Err(FUNDING);
         }
         let fixing = match event.action {
@@ -88,7 +104,15 @@ pub(super) fn validate_modeled_funding_ingress(
                 if entitlement.replace(event).is_some()
                     || owned.map_or(
                         *account != request.plan.accounts[0] || instrument.0 != 0,
-                        |markets| !is_funding_owner(bundle, markets, *account, *instrument),
+                        |markets| {
+                            !is_funding_owner(
+                                bundle,
+                                markets,
+                                request.plan.accounts[0],
+                                *account,
+                                *instrument,
+                            )
+                        },
                     )
                     || decimal_float(*reference)? <= 0.0
                     || !event.causes.is_empty()
@@ -100,11 +124,35 @@ pub(super) fn validate_modeled_funding_ingress(
             CarryActionV1::FundingPayment { entitlement, .. } => {
                 if payment.replace((event, *entitlement)).is_some()
                     || event.causes.as_slice() != [*entitlement]
+                    || payments.insert(event.event_id, event).is_some()
                 {
                     return Err(FUNDING);
                 }
             }
             _ => unreachable!(),
+        }
+    }
+    for (&(payment, revision), &correction) in &corrections {
+        let original = payments.get(&payment).copied().ok_or(FUNDING)?;
+        let previous = if revision == 1 {
+            if correction.causes.as_slice() != [payment] {
+                return Err(FUNDING);
+            }
+            original
+        } else {
+            let previous = corrections
+                .get(&(payment, revision - 1))
+                .copied()
+                .ok_or(FUNDING)?;
+            if correction.causes.as_slice() != [payment, previous.event_id] {
+                return Err(FUNDING);
+            }
+            previous
+        };
+        if previous.economic_at > correction.economic_at
+            || minute(previous.available_at) >= minute(correction.available_at)
+        {
+            return Err(FUNDING);
         }
     }
     if shared_pool && !hedge && owned.is_none() && !minutes.is_empty() {
@@ -137,7 +185,7 @@ pub(super) fn validate_modeled_funding_ingress(
     if owned.is_some() && minutes.len() > 4 {
         return Err(FUNDING);
     }
-    for ((offset, account, instrument, _), (entitlement, payment)) in minutes {
+    for ((offset, account, instrument, side), (entitlement, payment)) in minutes {
         if owned.is_some() {
             let asset = request
                 .plan
@@ -145,7 +193,8 @@ pub(super) fn validate_modeled_funding_ingress(
                 .get(instrument.0 as usize)
                 .ok_or(FUNDING)?
                 .settlement;
-            if !funded_wallets.insert((offset, account, asset)) {
+            let leg = hedge.then_some((instrument, side));
+            if !funded_wallets.insert((offset, account, asset, leg)) {
                 return Err(FUNDING);
             }
         }
@@ -167,16 +216,14 @@ pub(super) fn validate_modeled_funding_ingress(
 fn is_funding_owner(
     bundle: &CarryBundleV1,
     markets: ModeledCrossMarketRosterV1,
+    primary: AccountId,
     account: AccountId,
     instrument: InstrumentId,
 ) -> bool {
-    let Some(traders) = markets.trading_accounts else {
-        return false;
-    };
     let Some(symbol) = markets.symbols().nth(instrument.0 as usize) else {
         return false;
     };
-    traders.contains(&account) && bundle.events.iter().any(|row| match &row.action {
+    markets.trades(account, primary) && bundle.events.iter().any(|row| match &row.action {
         CarryActionV1::Order(OrderActionV1::Submit(command)) =>
             matches!(&command.kind, OrderCommandKindV1::Place(place) if place.account == account && place.symbol == symbol),
         CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs)) =>
@@ -204,8 +251,10 @@ impl CarrySessionV1 {
         let mut current = None;
         let mut prior = None;
         for row in self.economic.values().filter(|row| {
-            matches!(row.action, CarryActionV1::FundingPayment { .. })
-                && row.available_at < bar.available_at
+            matches!(
+                row.action,
+                CarryActionV1::FundingPayment { .. } | CarryActionV1::FundingCorrection { .. }
+            ) && row.available_at < bar.available_at
         }) {
             if row.available_at < open {
                 prior = prior.max(Some(row.received_at));
@@ -231,7 +280,7 @@ impl CarrySessionV1 {
                     return Err(FinancialErrorV1::DuplicateConflict);
                 }
             }
-            CarryActionV1::FundingPayment { .. } => {}
+            CarryActionV1::FundingPayment { .. } | CarryActionV1::FundingCorrection { .. } => {}
             _ => return Err(FUNDING),
         }
         let bar = self.economic.get(&source.event_id).ok_or(FUNDING)?;

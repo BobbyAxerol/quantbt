@@ -220,9 +220,34 @@ Tài liệu nguồn xem ngày 2026-12-06. [OKX risk unit merge](https://www.okx.
 - Exit gồm đối chiếu literal lot, fee, signed cash, risk, quote rank
   và cutoff trên hai vai trò installed cùng ELF. Từ chối clock tại
   hoặc sau Open, thiếu FX tại cursor, dư depth và nhiều cặp cùng ví.
-- Debt theo OMA/Q121 gồm nhiều hơn hai trader hoạt động, market phụ
-  có IOC trong phút, maintenance đi cùng dư GTC thường và attribution
-  theo episode. Đối chiếu với nguồn venue là gate riêng của mỗi claim.
+- Giới hạn của biên nhận HP10 ban đầu gồm market phụ có IOC nội phút,
+  maintenance đi cùng GTC thường và funding theo episode. Nhánh NEXT-07
+  bổ sung các tổ hợp dưới đây.
+
+#### NEXT-07 · Hedge vật lý, IOC market phụ và episode
+
+- Giữ tối đa hai trading account và ba market đã khai báo. Binding
+  native giữ account, instrument và Long/Short. Market phụ lấy đúng thứ
+  tự Open và trần khối lượng của mình. IOC sử dụng quote riêng, giữ
+  bằng chứng mark/FX và bar đích trong agenda chung. Liquidity của đường
+  nến và depth của quote có bằng chứng riêng.
+- Khi pool còn breach và có IOC capacity, native check slot trước khi
+  hủy standing GTC và protection thuộc vị thế đích. Kiểm receipt hủy,
+  release, fill và mark/report clocks. Kiểm đối chứng healthy, depth đã
+  cạn, lệnh ở side khác và restore. Lifecycle revision đang chờ còn
+  qua guard hiện hành.
+- Funding revision post delta của bill gốc một lần ở seal mới và giữ
+  source clock tới lúc nhận. Episode custody đọc native fixing theo
+  thứ tự dispatch của agenda và đối chiếu từng delta với operation mở,
+  cash posting và account report. Kiểm fixing dẫn và theo sau fill
+  trong cùng seal, debit/correction được nhìn ở hai cutoff, hai side,
+  hai feedback, cold restore và ba ví không trộn đơn vị.
+- Exit installed dùng direct và rebuilt core cùng ELF. Quyền chạy
+  BAR1M vẫn opt-in. Giữ gate riêng cho hơn hai trader hoạt động,
+  liquidity ngoài tape, lệnh market phụ sau opening ngoài IOC đã khai,
+  và đối chiếu venue theo từng claim.
+  [Hợp đồng public](../docs/ohlcv_execution.md#physical-hedge-and-auxiliary-market-maintenance) ·
+  [Biên nhận và budget](implement.md#next-07-oma-wfo-ri-debt-goal).
 
 ### HP11 · Pending risk, COIN-M resting orders và dữ liệu venue
 

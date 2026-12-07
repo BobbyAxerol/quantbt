@@ -571,8 +571,9 @@ actual lots at its own cursor, including any earlier partial reductions.
 A pending funding receipt also holds dependent feedback from a later
 modeled close, including a minute with no funding pair. The extended
 schedule or cross-close receipt requires `bar1m_multi_minute_funding_v1`.
-The native cash and carry audit cover these payments. Multi-currency
-funded episode attribution remains unavailable.
+The native cash and carry audit cover these payments.
+[Funding corrections and episode custody](#bar1m-funding-corrections-and-episode-custody)
+describe the funded output for the opt-in active maintenance profiles.
 
 [Installed A201 active maintenance](upgrades/oma/convergence-a201-active-bar-maintenance-installed.json) ·
 [Installed A203 repeated checks](upgrades/oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
@@ -686,15 +687,13 @@ settlement FX. All three markets then use distinct traded settlement
 currencies. The FX rates price the pool at each required cursor while
 fills, fees and funding post to the instrument's own currency.
 Additional pool members can contribute collateral in the traded
-currencies. An ordinary working entry on a trader's primary market can
-block that trader's maintenance IOC under the working-exposure guard.
+currencies.
 
 Provide up to four predeclared funding pairs in `funding` and
 `additional_funding`. Distinct wallets may fund at the same minute.
 The native ledger uses actual position size at fixing and posts each
 payment once at seal. The audit retains account, instrument, lot,
-entitlement, signed posting and source clocks. Episode-level funding
-attribution has a separate contract.
+entitlement, signed posting and source clocks.
 
 This is an optional BAR1M profile for a modeled execution path. It uses
 `modeled_bar_path_pooled_market_v1` and
@@ -702,8 +701,8 @@ This is an optional BAR1M profile for a modeled execution path. It uses
 require `bar1m_three_traded_settlement_v1` and
 `bar1m_owned_funding_schedule_v1`, respectively. Additional markets
 take their declared entries at the first Open and contribute to pool
-risk thereafter. Intraminute IOCs use the primary market. The path
-models price touches under declared assumptions. [Guide and oracles](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--bar1m-hai-trader-và-ba-settlement-giao-dịch).
+risk thereafter. The path models price touches under declared
+assumptions. [Guide and oracles](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--bar1m-hai-trader-và-ba-settlement-giao-dịch).
 
 ### Physical hedge traders and delayed maintenance on one market
 
@@ -739,3 +738,53 @@ settlement FX sources at each maintenance assessment. Fees and realized
 cash use their instrument's native wallet, while pool requirements use
 the reporting currency. The capability is `bar1m_cross_pool_multi_settlement_v1`.
 [Composition scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp9--composition-bar1m-và-portfolio-margin-cấp-tài-khoản)
+
+### Physical hedge and auxiliary-market maintenance
+
+On the two- or three-market shared gross pool, use
+`bar1m_physical_hedge_cross_market_v1` with scoped `hedge_order_sides`
+for each order-owning account and instrument. Each side can own one
+scheduled fixed-lot entry per auxiliary market, strictly before the
+first Open. The entries share that market's opening participation
+budget. The primary market retains its configured bracket. A pool
+advance exposes the original instrument and physical side in the
+position view, including after restore.
+
+A linked detection and reduce-only IOC may target an auxiliary market
+under `bar1m_cross_pool_secondary_ioc_v1`. Cite a timely executable
+quote on that market, its minute and the declared mark/FX frontier.
+The common agenda reevaluates the pool and uses the quoted market's
+depth. The native fill proof identifies that market's bar, quote and
+modeled cursor. Join its operation ID to the financial audit for
+position and currency. Cash and fees post at seal and the client
+receives the native report at the declared clock.
+
+When a mandate reaches a breach with available IOC capacity, the
+engine retires standing ordinary GTC limits and protection on the
+target account, instrument and side before submitting the reduction.
+Cancellation and reserve release use the existing native lifecycle
+with an explicit receipt. Other sides and instruments keep their
+orders. A pending lifecycle revision on the target position still
+exits through the working-exposure guard.
+
+### BAR1M funding corrections and episode custody
+
+In a funded active maintenance plan, use
+`Bar1MFundingInputsV1.corrections` to declare up to four successive
+revisions in later covered minutes. Each revision cites the original payment
+and, from revision two onward, its predecessor. The native owner
+reprices the original entitlement, posts the signed difference once
+in the original settlement wallet at the revision's minute seal and
+preserves the source and report clocks. The request requires
+`bar1m_funding_correction_v1`.
+
+With the companion capability `bar1m_funding_episode_custody_v1`,
+`result.native.modeled_bar_funding_episodes_v1()` exposes the native
+audit rows delivered at the result horizon. Each original payment and
+revision identifies the account, instrument, side, settlement wallet,
+opening position operation, native fixing visit and signed cash
+posting. A zero-lot fixing emits a row with no cash operation. The
+rows keep amounts in their original currencies. The getter raises a
+custody error when the retained data cannot prove a required link.
+Use it for BAR1M funding attribution alongside the existing financial
+outcome APIs.

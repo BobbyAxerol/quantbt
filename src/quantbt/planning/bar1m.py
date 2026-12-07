@@ -127,27 +127,31 @@ def _validate_hedge_entry(component, rows, participation_ppm):
            "BAR1M_CROSS_MARKET_ENTRY", "scheduled_commands", "hedge entry must fit the qualified first opening price and depth")
 
 
-def _validate_pooled_entries(component, traders, first_bars, participation_ppm):
-    _check(traders == component.accounts[:2], "BAR1M_CROSS_MARKET_ENTRY",
+def _validate_pooled_entries(component, traders, first_bars, participation_ppm, scopes):
+    _check(traders == component.accounts[:len(traders)], "BAR1M_CROSS_MARKET_ENTRY",
            "trading_accounts", "use the first two accounts in the exact pool roster")
+    sides = {(row.payload[0], row.payload[1], order): side for row in scopes
+             for order, side in zip(row.payload[2::2], row.payload[3::2], strict=True)}
     entries = set()
     lots = {bar.symbol: 0 for bar in first_bars}
     bars = {bar.symbol: bar for bar in first_bars}
     for scheduled in component.order_bundle.scheduled_commands:
         command = scheduled.command
-        owner = command.account, command.symbol
+        side = sides.get((command.account, command.symbol, command.order_id))
+        owner = command.account, command.symbol, side
         first_bar = bars.get(command.symbol)
         _check(first_bar is not None and command.account in traders and owner not in entries
                and command.action == "place" and command.style == "limit"
                and command.tif == "gtc" and command.demand_unit == "lots" and command.demand_count > 0
                and not command.reduce_only and not command.post_only
+               and (not scopes or (side, command.side) in ((1, 1), (2, -1)))
                and command.side * (command.price_ticks - first_bar.open_ticks) >= 0
                and scheduled.economic_at == scheduled.available_at == scheduled.received_at < first_bar.bar_open_at,
                "BAR1M_CROSS_MARKET_ENTRY", "scheduled_commands",
-               "declare one eligible GTC per trading account and market strictly before the first Open")
+               "declare one eligible GTC per trading account, market and position side strictly before the first Open")
         entries.add(owner)
         lots[command.symbol] += command.demand_count
-    _check(any(account == traders[1] for account, _ in entries)
+    _check(all(any(account == trader for account, _, _ in entries) for trader in traders[1:])
            and all(0 < lots[bar.symbol] <= bar.volume_lots * participation_ppm // 1_000_000
                    for bar in first_bars[1:]),
            "BAR1M_CROSS_MARKET_ENTRY", "scheduled_commands",
@@ -207,6 +211,9 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     request.validate_components()
     component = request.financial
     orders = component.order_bundle
+    from ..core.financial_hedge import hedge_setup
+
+    scopes = hedge_setup(component)
     path = getattr(inputs, "modeled_path", None)
     arrival_policy = getattr(inputs, "modeled_arrival_policy", None)
     suffix = arrival_policy is not None
@@ -298,10 +305,11 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         if third is not None:
             third_events, third_identity = _additional_trade_events(inputs, execution, orders, path, third, 2)
             cohorts += (third_events,)
-        if traders is None:
+        if traders is None and not scopes:
             _validate_hedge_entry(component, hedge_events, inputs.participation_ppm)
         else:
-            _validate_pooled_entries(component, traders, tuple(cohort[0] for cohort in cohorts), inputs.participation_ppm)
+            _validate_pooled_entries(component, traders or component.accounts[:1],
+                                     tuple(cohort[0] for cohort in cohorts), inputs.participation_ppm, scopes)
         events = tuple(event for cohort in zip(*cohorts, strict=True) for event in cohort)
 
     received = parent.received_ns if inputs.parent_receipt_ns is None else inputs.parent_receipt_ns
@@ -394,6 +402,7 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
     account_model = AccountModelRef.NATIVE_CURRENCY_CASH_SPOT
     from ..core.financial_hedge import (
         BAR1M_CAPABILITY as HEDGE_BAR1M, BAR1M_POOL_DELAY_CAPABILITY, BAR1M_POOL_ROSTER_CAPABILITY,
+        BAR1M_CROSS_MARKET_CAPABILITY as HEDGE_CROSS_MARKET,
     )
     if active:
         account_model = AccountModelRef.NATIVE_CURRENCY_LINEAR_ISOLATED_GROSS
@@ -405,10 +414,12 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         if pool is not None:
             account_model = AccountModelRef.NATIVE_CURRENCY_LINEAR_SHARED_GROSS_POOL
             provenance.update(scope="EXECUTION_LINEAR_SHARED_GROSS_POOL_MODELED_PATH_ACTIVE_MAINTENANCE",
-                              native_margin_pool_id=pool, native_trading_account=component.accounts[0],
-                              native_collateral_only_account=component.accounts[1])
+                              native_margin_pool_id=pool, native_trading_account=component.accounts[0])
+            if traders is None and BAR1M_POOL_ROSTER_CAPABILITY not in required:
+                provenance["native_collateral_only_account"] = component.accounts[1]
             if getattr(inputs, "additional_collateral_accounts", ()):
-                provenance["native_collateral_only_accounts"] = component.accounts[1:]
+                donor_start = 1 if traders is None else 2
+                provenance["native_collateral_only_accounts"] = component.accounts[donor_start:]
         priority = getattr(inputs.active_maintenance, "pooled_priority", None)
         if priority is not None:
             provenance["native_pooled_maintenance_priority"] = priority.arrival_event_ids
@@ -416,8 +427,9 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
             provenance.update(scope="EXECUTION_LINEAR_PHYSICAL_HEDGE_MODELED_PATH",
                               native_physical_hedge=HEDGE_BAR1M)
             if BAR1M_POOL_ROSTER_CAPABILITY in required:
-                provenance.pop("native_collateral_only_account")
-                provenance.update(native_hedge_trading_accounts=component.accounts,
+                hedge_accounts = {row.payload[0] for row in scopes}
+                provenance.update(native_hedge_trading_accounts=tuple(
+                                      account for account in component.accounts if account in hedge_accounts),
                                   native_physical_hedge_pool_roster=BAR1M_POOL_ROSTER_CAPABILITY)
             if BAR1M_POOL_DELAY_CAPABILITY in required:
                 provenance["native_physical_hedge_pool_delay"] = BAR1M_POOL_DELAY_CAPABILITY
@@ -439,17 +451,15 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
             if BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY in required:
                 provenance["native_cross_pool_funding_schedule"] = BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY
             if traders is not None:
-                provenance.pop("native_collateral_only_account")
-                provenance.pop("native_collateral_only_accounts", None)
-                if component.accounts[2:]:
-                    provenance["native_collateral_only_accounts"] = component.accounts[2:]
                 provenance.update(scope="EXECUTION_LINEAR_TWO_TRADER_SHARED_GROSS_POOL_MODELED_PATH",
                                   native_pooled_trading_accounts=traders)
                 if third is not None:
                     provenance.update(third_instrument_id=third.instrument_id, third_symbol=orders.instruments[2].symbol,
                                       third_execution_minute_source=third_identity)
-                if BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY in required:
-                    provenance["native_owned_funding_schedule"] = BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY
+            if BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY in required:
+                provenance["native_owned_funding_schedule"] = BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY
+            if HEDGE_CROSS_MARKET in required:
+                provenance["native_physical_hedge_cross_market"] = HEDGE_CROSS_MARKET
             collateral_fx = getattr(inputs, "collateral_fx", None)
             if collateral_fx is not None:
                 provenance["native_collateral_fx"] = (

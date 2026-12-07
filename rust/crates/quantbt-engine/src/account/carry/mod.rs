@@ -15,7 +15,7 @@ mod math;
 mod modeled_authority;
 mod observations;
 mod orders;
-pub use orders::ModeledBarPathFillV1;
+pub use orders::{ModeledBarFundingEpisodeV1, ModeledBarFundingVisitV1, ModeledBarPathFillV1};
 mod runtime;
 mod stream;
 mod transfers;

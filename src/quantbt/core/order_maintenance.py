@@ -2,7 +2,7 @@
 from dataclasses import replace
 
 from .carry import FUNDING_PAIR_KINDS, CarryBundle, CarryEvent
-from .financial_hedge import MAINTENANCE as HEDGE_KIND, hedge_setup
+from .financial_hedge import ENTITLEMENT as HEDGE_ENTITLEMENT, MAINTENANCE as HEDGE_KIND, hedge_setup
 from .order_business import OrderMaintenanceBusinessResponse
 from .order_execution import OrderExecutionBundle, _integer, _I64_MAX, _I64_MIN, _U32_MAX
 from .order_risk_observations import OrderRiskObservationPlanV2
@@ -19,6 +19,8 @@ BAR1M_REPEATED_CAPABILITY = "bar1m_repeated_maintenance_v1"
 BAR1M_DELAYED_CAPABILITY = "bar1m_delayed_maintenance_v1"
 BAR1M_CROSS_MINUTE_CAPABILITY = "bar1m_cross_minute_maintenance_v1"
 BAR1M_CROSS_POOL_DELAYED_CAPABILITY = "bar1m_cross_pool_delayed_maintenance_v1"
+BAR1M_CROSS_POOL_SECONDARY_IOC_CAPABILITY = "bar1m_cross_pool_secondary_ioc_v1"
+BAR1M_FUNDING_CORRECTION_CAPABILITY = "bar1m_funding_correction_v1"
 BAR1M_CROSS_POOL_FUNDING_CAPABILITY = "bar1m_cross_pool_funding_v1"
 BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY = "bar1m_cross_pool_funding_schedule_v1"
 BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY = "bar1m_owned_funding_schedule_v1"
@@ -111,11 +113,12 @@ def _validate_modeled_point_authority(carry, orders, mandate, instrument, settle
     required = (("mark", instrument, frame.marks, opening, frontier),
                 ("fx", settlement, frame.fx, opening, frontier))
     if joint:
-        if opening == start or mandate.payload[1] != profile.primary_symbol:
-            raise ValueError("BAR1M_CROSS_MARKET_SCOPE: the joint check requires a prior seal and the primary market")
-        required += tuple(("mark", index, frame.marks, start, mandate.available_at)
-                          for index in range(1, len(settlements)))
-        extra_currencies = dict.fromkeys((*settlements[1:], *(currency for _, currency in collateral)))
+        if opening == start or mandate.payload[1] not in profile.market_symbols:
+            raise ValueError("BAR1M_CROSS_MARKET_SCOPE: the joint check requires a prior seal and a traded market")
+        required += tuple(("mark", index, frame.marks, opening if index == 0 else start,
+                           frontier if index == 0 else mandate.available_at)
+                          for index in range(len(settlements)) if index != instrument)
+        extra_currencies = dict.fromkeys((*settlements, *(currency for _, currency in collateral)))
         required += tuple(("fx", currency, frame.fx, opening, frontier)
                           for currency in extra_currencies if currency != settlement)
     for kind, target, ages, earliest, required_at in required:
@@ -232,7 +235,8 @@ def validate_owned_bar1m_funding(request, funding, positions):
     """Bind authored entitlement/payment IDs to actual position owners and minute wallets."""
     profile = request.order_bundle.liquidity_bundle.profile
     start, end = profile.execution_open_at, profile.execution_end_at
-    fixings = {row.event_id: row for row in funding if row.kind == "funding_entitlement"}
+    fixings = {row.event_id: row for row in funding if row.kind in ("funding_entitlement", HEDGE_ENTITLEMENT)}
+    traders = getattr(profile, "trading_accounts", None) or request.accounts[:1]
     payments = {}
     for row in funding:
         if row.kind == "funding_payment":
@@ -244,12 +248,13 @@ def validate_owned_bar1m_funding(request, funding, positions):
     wallets = set()
     for event_id, fixing in fixings.items():
         account, instrument, *_ = fixing.payload
-        if ((account, instrument) not in positions or account not in profile.trading_accounts
+        if ((account, instrument) not in positions or account not in traders
                 or not 0 <= instrument < len(request.instruments)):
             raise ValueError("BAR1M_POOL_FUNDING_SCOPE: fixing requires a declared trading account and position")
         offset, instant = divmod(fixing.available_at - start, _MINUTE_NS)
         seal = start + (offset + 1) * _MINUTE_NS
-        wallet = (offset, account, request.instruments[instrument].settlement)
+        wallet = (offset, account, request.instruments[instrument].settlement,
+                  (instrument, fixing.payload[2]) if fixing.kind == HEDGE_ENTITLEMENT else None)
         payment = payments.get(event_id)
         if (not start < fixing.available_at < end or not instant or wallet in wallets
                 or fixing.economic_at != fixing.available_at
@@ -276,17 +281,20 @@ def required_capabilities(request):
     bar_profile = getattr(getattr(orders, "liquidity_bundle", None), "profile", None)
     active_bar = getattr(bar_profile, "fidelity", None) in MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
     joint = isinstance(bar_profile, ModeledBarPathCrossMarketProfileV1)
-    owned = type(bar_profile) is ModeledBarPathPooledMarketProfileV1
-    traders = bar_profile.trading_accounts if owned else request.accounts[:1]
+    pooled_market = type(bar_profile) is ModeledBarPathPooledMarketProfileV1
+    owned = pooled_market or joint and bool(hedge_setup(request))
+    traders = bar_profile.trading_accounts if pooled_market else request.accounts[:1]
     settlements = tuple(row.settlement for row in request.instruments)
-    funding = tuple(row for row in carry.events if row.kind in FUNDING_PAIR_KINDS) if joint and carry else ()
-    if owned:
+    funding = (tuple(row for row in carry.events if row.kind in FUNDING_PAIR_KINDS or row.kind == HEDGE_ENTITLEMENT)
+               if joint and carry else ())
+    if pooled_market:
         if (orders.algorithm_bundle is None or traders != request.accounts[:2]
                 or bar_profile.market_symbols != tuple(row.symbol for row in orders.instruments)
                 or any(row.kind != "position" or row.instrument != index for index, row in enumerate(orders.instruments))
                 or len(settlements) != len(bar_profile.market_symbols)
                 or bar_profile.third_symbol is not None and len(set(settlements)) != 3):
             raise ValueError("BAR1M_CROSS_MARGIN_SCOPE: bind the exact trading accounts, traded settlements and primary bracket")
+    if owned:
         validate_owned_bar1m_funding(request, funding, owned_bar1m_positions(request))
     funding_caps = (BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY,) if owned and funding else ()
     responses = (() if plan is None else tuple(row for row in plan.responses
@@ -306,6 +314,8 @@ def required_capabilities(request):
     collateral = modeled_extra_collateral_wallets(request) if joint else ()
     multi_settlement = joint and len(set(settlements)) > 1
     settlement_caps = (BAR1M_MULTI_SETTLEMENT_CAPABILITY,) if multi_settlement else ()
+    if joint and any(event.payload[1] != bar_profile.primary_symbol for event in events):
+        settlement_caps += (BAR1M_CROSS_POOL_SECONDARY_IOC_CAPABILITY,)
     if cross_minute and not active_bar:
         raise ValueError("BAR1M_RISK_DELAY: cross-minute detection requires an active modeled BAR plan")
     if (type(orders) is not OrderExecutionBundle or orders.initial_risk is None

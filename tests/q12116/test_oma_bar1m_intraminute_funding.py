@@ -1,7 +1,9 @@
 """Literal BAR1M funding before maintenance on the existing native ledger."""
 
-from dataclasses import replace
+from dataclasses import asdict, replace
 import json
+import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -15,6 +17,7 @@ from quantbt.core.carry import (
     CarryEvent,
 )
 from quantbt.core.order_execution import FEEDBACK_POLICIES
+from quantbt.core.order_maintenance import BAR1M_FUNDING_CORRECTION_CAPABILITY
 from quantbt.planning.bar1m import prepare_bar1m_close
 from tests.algorithms_q12110.test_q12110_public import fills, reports
 from tests.liquidity_q12109.test_public_depth import place
@@ -31,6 +34,7 @@ from .test_oma_risk_actions import actual_health
 
 ENTITLEMENT, PAYMENT = 800, 801
 NEXT_ENTITLEMENT, NEXT_PAYMENT = 802, 803
+CORRECTION = 804
 ENTITLEMENT_AT = C2 + 23 * SECOND
 PAYMENT_AT = MANDATE_AT
 SCHEMA = "test.bar1m.funding.v1"
@@ -331,6 +335,118 @@ def test_funding_tracks_actual_surviving_exposure_and_restores_second_minute(fee
             cold.drain(actor)
             assert facts(cold.result(finalize=True)) == facts(expected)
             assert actor.views == expected_views
+
+
+def corrected_funding_inputs(*, correct_at=PAYMENT_AT + MINUTE + 1):
+    inputs = two_funded_minutes()
+    active = inputs.active_maintenance
+    payment = active.funding.payment
+    correction = CarryEvent(
+        CORRECTION, "funding_correction", (PAYMENT,), correct_at, correct_at,
+        payment.source_id, 4, received_at=C4 + 40, rate="0.004", revision=1,
+        causes=(PAYMENT,),
+    )
+    return replace(inputs, active_maintenance=replace(active, funding=replace(
+        active.funding, corrections=(correction,),
+    )))
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_funding_correction_keeps_original_fixing_and_posts_once_on_later_seal(feedback):
+    inputs = corrected_funding_inputs()
+    correction, = inputs.active_maintenance.funding.corrections
+    probe_at = C4 + 26
+    base = request()
+    target = replace(base, financial=replace(base.financial, order_bundle=replace(
+        base.financial.order_bundle, decision_times=base.financial.order_bundle.decision_times + (probe_at,),
+    )))
+    prepared = prepare_bar1m_close(target, inputs, feedback_policy=feedback)
+    assert BAR1M_FUNDING_CORRECTION_CAPABILITY in prepared.request.handshake.required_capabilities
+    actor = Actor()
+    result = endpoint().simulate(financial_request=target, market_inputs=inputs, strategy=actor,
+                                 feedback_policy=feedback)
+
+    payments = [
+        dict(payment_id=PAYMENT, entitlement=ENTITLEMENT, amount=-4, revision=1),
+        dict(payment_id=NEXT_PAYMENT, entitlement=NEXT_ENTITLEMENT, amount=-6, revision=0),
+    ]
+    assert _rows(result, "carry.funding_payments") == payments
+    assert [(row["entitlement_id"], row["lots"]) for row in _rows(result, "carry.entitlements")] == [
+        (ENTITLEMENT, 10), (NEXT_ENTITLEMENT, 6),
+    ]
+    assert [(row["order_id"], row["fill_delta_lots"], row["fill_price_ticks"]) for row in fills(result)] == [
+        (ENTRY, 10, 100), (REDUCTION, 4, 82),
+    ]
+    assert _clock(_clock_events(result)[CORRECTION]) == (
+        correction.economic_at, correction.available_at, correction.received_at,
+    )
+    operations = [row for row in _rows(result, "account.operations") if row.get("channel") == "Funding"]
+    assert [(row["correlation_id"], row["economic_at"], row["available_at"], row["count"])
+            for row in operations] == [(PAYMENT, C3, C3, -2), (NEXT_PAYMENT, C4, C4, -6), (CORRECTION, C4, C4, -2)]
+    operation = operations[-1]
+    posting, = [row for row in _rows(result, "account.cash_postings")
+                if row["operation_id"] == operation["operation_id"]]
+    assert (posting["account"], posting["currency"], posting["before_count"], posting["after_count"]) == (
+        0, 1, 120, 118,
+    )
+    assert [row for row in actor.views if row[0] == probe_at] == [[probe_at, 6, 126]]
+    assert actor.views[-1] == [correction.received_at, 6, 118]
+
+    for cutoff in (correction.available_at - 1, probe_at):
+        with Bar1MCloseStreamV1(prepared, horizon=cutoff) as warm:
+            prefix_actor = Actor()
+            warm.drain(prefix_actor)
+            assert all(cash != 118 for _, _, cash in prefix_actor.views)
+            checkpoint = warm.checkpoint(caller_schema=SCHEMA, caller_state=prefix_actor.state())
+            warm.append(END, expected_generation=0)
+            warm.drain(prefix_actor)
+            assert facts(warm.result(finalize=True)) == facts(result)
+            assert prefix_actor.views == actor.views
+        packet = Bar1MCloseCheckpointV1.from_manifest(checkpoint.manifest(), checkpoint.packet)
+        cold, caller = Bar1MCloseStreamV1.restore(prepared, packet, expected_sha256=packet.fingerprint, caller_schema=SCHEMA)
+        with cold:
+            restored_actor = Actor(json.loads(caller))
+            cold.append(END, expected_generation=0)
+            cold.drain(restored_actor)
+            restored = cold.result(finalize=True)
+            assert facts(restored) == facts(result)
+            assert _rows(restored, "carry.funding_payments") == payments
+            assert restored_actor.views == actor.views
+
+
+@pytest.mark.parametrize("correct_at,reason", (
+    (PAYMENT_AT + 1, "BAR1M_FUNDING_CLOCK"),
+    (PAYMENT_AT + MINUTE - 1, "BAR1M_RISK_CAUSAL_ORDER"),
+))
+def test_funding_correction_refuses_same_minute_or_missing_mandate_dependency(correct_at, reason):
+    with pytest.raises(ContractError, match=reason):
+        prepare_bar1m_close(request(), corrected_funding_inputs(correct_at=correct_at),
+                            feedback_policy="SEQUENTIAL_FEEDBACK")
+
+
+@pytest.mark.parametrize("changes", ({"revision": 2}, {"payload": (NEXT_PAYMENT,), "causes": (NEXT_PAYMENT,)}))
+def test_funding_correction_refuses_wrong_vintage_before_opening_native(changes):
+    prepared = prepare_bar1m_close(request(), corrected_funding_inputs(), feedback_policy="SEQUENTIAL_FEEDBACK")
+    component = prepared.request.financial
+    bundle = component.carry_bundle
+    events = tuple(replace(row, **changes) if row.event_id == CORRECTION else row for row in bundle.events)
+    malformed = replace(prepared.request, financial=replace(component, carry_bundle=replace(bundle, events=events)))
+    with pytest.raises(ValueError, match="MODELED_BAR_FUNDING_SOURCE"):
+        with NativeFinancialStreamSessionV2(malformed, feedback_policy="SEQUENTIAL_FEEDBACK") as stream:
+            stream.state()
+
+
+def test_funding_correction_negotiates_capability_before_opening_native(monkeypatch):
+    prepared = prepare_bar1m_close(request(), corrected_funding_inputs(), feedback_policy="SEQUENTIAL_FEEDBACK")
+    handshake = prepared.request.handshake
+    old_descriptor = replace(handshake, required_capabilities=tuple(
+        capability for capability in handshake.required_capabilities if capability != BAR1M_FUNDING_CORRECTION_CAPABILITY
+    ))
+    monkeypatch.setitem(sys.modules, "_quantbt_native", SimpleNamespace(
+        q121_boundary_descriptor=lambda: asdict(old_descriptor),
+    ))
+    with pytest.raises(ContractError, match=f"MISSING_NATIVE_CAPABILITY.*{BAR1M_FUNDING_CORRECTION_CAPABILITY}"):
+        Bar1MCloseStreamV1(prepared, horizon=C2)
 
 
 @pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)

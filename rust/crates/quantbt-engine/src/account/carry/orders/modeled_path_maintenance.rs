@@ -10,7 +10,6 @@ use crate::{
     orders::{execution_v1::*, liquidity_v1::BookLevelV1},
     session::causal_clock::ActorV1,
 };
-use quantbt_domain::ids::InstrumentId;
 
 const RISK: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("MODELED_BAR_ACTIVE_MAINTENANCE_SOURCE");
@@ -37,6 +36,7 @@ impl CarrySessionV1 {
                     | CarryActionV1::FundingEntitlement { .. }
                     | CarryActionV1::FundingEntitlementBySide { .. }
                     | CarryActionV1::FundingPayment { .. }
+                    | CarryActionV1::FundingCorrection { .. }
                     | CarryActionV1::Order(
                         OrderActionV1::MaintenanceCheck(_)
                             | OrderActionV1::MaintenanceCheckBySide { .. }
@@ -264,8 +264,8 @@ impl CarrySessionV1 {
         }
     }
 
-    /// Cancel only the admitted orders of this campaign, at an actual breach.
-    /// An unrelated or pending order retains the existing maintenance refusal.
+    /// At a breach, retire the campaign protection and the standing GTCs on
+    /// this physical position before submitting its reduction.
     pub(super) fn stage_modeled_maintenance_point(
         &mut self,
         event: &CarryEventV1,
@@ -282,27 +282,20 @@ impl CarrySessionV1 {
         } else {
             source.close_at
         };
-        if authority.symbol != phase.symbol {
+        if markets.map_or(authority.symbol != phase.symbol, |markets| {
+            !markets.symbols().any(|symbol| symbol == authority.symbol)
+        }) {
             return Err(RISK);
         }
+        let orders = self.order_execution.as_ref().ok_or(RISK)?;
         if let Some(markets) = markets
-            && !markets.symbols().enumerate().skip(1).all(|(index, _)| {
-                let instrument = InstrumentId(index as u32);
-                if let Some(accounts) = markets.trading_accounts {
-                    accounts.iter().any(|&account| {
-                        self.account
-                            .state()
-                            .positions
-                            .get(&(account, instrument))
-                            .is_some_and(|position| position.lots != 0)
-                    })
-                } else {
-                    self.account
-                        .state()
-                        .positions
-                        .get(&(authority.account, instrument))
-                        .is_some_and(|position| position.lots < 0)
-                }
+            && !markets.symbols().skip(1).all(|symbol| {
+                orders.orders.iter().any(|(_, order)| {
+                    order.place.symbol == symbol
+                        && !order.place.reduce_only
+                        && markets.trades(order.place.account, self.account.plan.accounts[0])
+                        && order.lifecycle.quantities().filled > 0
+                })
             })
         {
             return Err(FinancialErrorV1::InvalidInput(
@@ -386,15 +379,14 @@ impl CarrySessionV1 {
                 if self.hedge_order_side(order.place.order_id)? != side {
                     continue;
                 }
-                if side == PositionSideV1::Net
-                    && !policy_id
-                        .and_then(|id| orders.algorithms.get(&id))
-                        .is_some_and(|owner| owner.owns_order(order.place.order_id))
-                {
-                    return Err(EXPOSURE);
-                }
+                let owned = policy_id
+                    .and_then(|id| orders.algorithms.get(&id))
+                    .is_some_and(|owner| owner.owns_order(order.place.order_id));
+                let standing_limit = order.place.tif == OrderTimeInForceV1::Gtc
+                    && matches!(order.place.style, OrderStyleV1::Limit { .. });
                 if !order.lifecycle.lifecycle().is_working()
                     || order.lifecycle.pending_action().is_some()
+                    || (!owned && !standing_limit)
                 {
                     return Err(EXPOSURE);
                 }

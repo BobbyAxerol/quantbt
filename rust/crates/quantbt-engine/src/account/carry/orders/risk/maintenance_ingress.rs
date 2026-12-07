@@ -247,7 +247,6 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 || scope.symbol != check.symbol
                 || scope.position_sides.get(&check.order_id) != Some(position_side)
                 || scope_at > event.available_at
-                || joint.is_some()
                 || business_plan.is_some()
                 || profile.submit_latency_ns != 0
                 || !matches!(
@@ -342,14 +341,19 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         }
         priorities.insert(rank);
         if let Some((open, end)) = modeled_bounds {
-            if let Some(markets) = joint
-                && (markets.primary_symbol != check.symbol
-                    || i128::from(event.available_at) - i128::from(open) < i128::from(MINUTE))
-            {
-                return invalid(
-                    "modeled BAR cross-market maintenance requires a prior seal and the primary symbol",
-                );
-            }
+            let joint_instrument = if let Some(markets) = joint {
+                let index = markets.symbols().position(|symbol| symbol == check.symbol);
+                if index.is_none()
+                    || i128::from(event.available_at) - i128::from(open) < i128::from(MINUTE)
+                {
+                    return invalid(
+                        "modeled BAR cross-market maintenance requires a prior seal and a traded symbol",
+                    );
+                }
+                index.map(|value| value as u32)
+            } else {
+                None
+            };
             let owner_method_matches = if shared_pool {
                 (joint.map_or(check.account == request.plan.accounts[0], |markets| {
                     markets.trades(check.account, request.plan.accounts[0])
@@ -384,7 +388,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 open..end,
                 request,
                 delayed.get(&event.event_id).copied(),
-                joint.is_some(),
+                joint_instrument,
             )? && let Some((prior_quote, at, prior_rank)) =
                 modeled_quotes.insert(liquidity_id, (quote_id, event.available_at, rank))
                 && (prior_quote != quote_id
@@ -565,7 +569,7 @@ fn validate_modeled_authority(
     execution_window: std::ops::Range<i64>,
     request: &FinancialReplayRequestV1,
     detection: Option<&CarryEventV1>,
-    joint: bool,
+    joint_instrument: Option<u32>,
 ) -> FinancialResult<Option<(u64, u64)>> {
     let at = event.available_at;
     if !execution_window.contains(&at) {
@@ -580,6 +584,7 @@ fn validate_modeled_authority(
     let close = minute_open
         .checked_add(MINUTE)
         .ok_or(FinancialErrorV1::Overflow)?;
+    let joint = joint_instrument.is_some();
     let joint_detection = joint
         && matches!(
             event.action,
@@ -605,8 +610,10 @@ fn validate_modeled_authority(
     let mut fx = BTreeSet::new();
     let mut quote_identity = None;
     let due_funding = |row: &CarryEventV1| {
-        matches!(row.action, CarryActionV1::FundingPayment { .. })
-            && minute_open < row.available_at
+        matches!(
+            row.action,
+            CarryActionV1::FundingPayment { .. } | CarryActionV1::FundingCorrection { .. }
+        ) && minute_open < row.available_at
             && row.available_at <= at
     };
     if bundle
@@ -626,19 +633,22 @@ fn validate_modeled_authority(
                 instrument,
                 maximum_age_ns,
                 ..
-            } if (instrument.0 == 0 && source.economic_at >= minute_open
-                || joint
-                    && instrument.0 != 0
-                    && (instrument.0 as usize) < request.plan.instruments.len()
-                    && source.economic_at >= open)
-                && source.available_at <= at
-                && i128::from(if joint && instrument.0 != 0 {
-                    at
+            } => {
+                let target = instrument.0 == 0 || joint_instrument == Some(instrument.0);
+                let (earliest, through) = if target {
+                    (minute_open, coverage_at)
                 } else {
-                    coverage_at
-                }) - i128::from(source.economic_at)
-                    <= i128::from(*maximum_age_ns) =>
-            {
+                    (open, at)
+                };
+                if (!joint && !target)
+                    || instrument.0 as usize >= request.plan.instruments.len()
+                    || source.economic_at < earliest
+                    || source.available_at > at
+                    || i128::from(through) - i128::from(source.economic_at)
+                        > i128::from(*maximum_age_ns)
+                {
+                    return invalid("invalid modeled BAR maintenance mark authority");
+                }
                 if !marks.insert(*instrument) {
                     return invalid("modeled BAR maintenance requires one current mark per market");
                 }
@@ -692,7 +702,8 @@ fn validate_modeled_authority(
                     CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide { .. })
                 ) && binding.account == check.account
                     && binding.symbol == check.symbol => {}
-            CarryActionV1::FundingPayment { .. } if due_funding(source) => {}
+            CarryActionV1::FundingPayment { .. } | CarryActionV1::FundingCorrection { .. }
+                if due_funding(source) => {}
             _ => return invalid("invalid modeled BAR maintenance cause"),
         }
     }

@@ -9,6 +9,7 @@ from ..contracts.bar1m import MODELED_BAR_PATH_LIFECYCLE_POLICY
 from ..core.carry import CarryBundle, FUNDING_PAIR_KINDS
 from ..core.financial_hedge import (
     BAR1M_CAPABILITY as HEDGE_BAR1M, BAR1M_POOL_DELAY_CAPABILITY, BAR1M_POOL_ROSTER_CAPABILITY,
+    BAR1M_CROSS_MARKET_CAPABILITY as HEDGE_CROSS_MARKET,
     MAINTENANCE as HEDGE_MAINTENANCE, bar1m_hedge_profile, hedge_setup,
 )
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
@@ -114,15 +115,19 @@ def _validate_plan(prepared):
     hedge = HEDGE_BAR1M if bar1m_hedge_profile(component) else None
     if provenance.get("native_physical_hedge") != hedge or (hedge is not None and hedge not in capabilities):
         raise ValueError("BAR1M continuation physical hedge policy mismatch")
-    hedge_roster = BAR1M_POOL_ROSTER_CAPABILITY if hedge is not None and len(hedge_setup(component)) == 2 else None
+    hedge_accounts = {row.payload[0] for row in hedge_setup(component)}
+    hedge_roster = BAR1M_POOL_ROSTER_CAPABILITY if hedge is not None and len(hedge_accounts) == 2 else None
     hedge_delay = BAR1M_POOL_DELAY_CAPABILITY if (
-        hedge is not None and len(component.accounts) == 2
+        hedge is not None and len(component.accounts) > 1
         and any(event.kind == BAR1M_DETECTION_KIND for event in component.carry_bundle.events)
     ) else None
+    hedge_joint = HEDGE_CROSS_MARKET if hedge is not None and len(component.instruments) > 1 else None
+    hedge_traders = tuple(account for account in component.accounts if account in hedge_accounts) if hedge_roster else None
     if (provenance.get("native_physical_hedge_pool_roster") != hedge_roster
             or provenance.get("native_physical_hedge_pool_delay") != hedge_delay
-            or any(cap not in capabilities for cap in (hedge_roster, hedge_delay) if cap is not None)
-            or provenance.get("native_hedge_trading_accounts") != (component.accounts if hedge_roster else None)):
+            or provenance.get("native_physical_hedge_cross_market") != hedge_joint
+            or any(cap not in capabilities for cap in (hedge_roster, hedge_delay, hedge_joint) if cap is not None)
+            or provenance.get("native_hedge_trading_accounts") != hedge_traders):
         raise ValueError("BAR1M continuation physical hedge pool policy mismatch")
     binding = prepare_financial_binding(prepared.request)
     orders = component.order_bundle
@@ -194,7 +199,7 @@ def _validate_plan(prepared):
         raise ValueError("BAR1M continuation collateral FX authority mismatch")
     funding = any(event.kind in FUNDING_PAIR_KINDS for event in component.carry_bundle.events)
     funding_capability = (BAR1M_CROSS_POOL_FUNDING_CAPABILITY
-                          if delayed_cross_pool and pooled_traders is None and funding else None)
+                          if delayed_cross_pool and pooled_traders is None and hedge_joint is None and funding else None)
     if (provenance.get("native_cross_pool_funding") != funding_capability
             or (funding_capability is not None and funding_capability not in capabilities)):
         raise ValueError("BAR1M continuation cross-pool funding policy mismatch")
@@ -202,7 +207,8 @@ def _validate_plan(prepared):
                         if BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY in capabilities else None)
     if provenance.get("native_cross_pool_funding_schedule") != funding_schedule:
         raise ValueError("BAR1M continuation cross-pool funding schedule mismatch")
-    owned_funding = BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY if pooled_traders is not None and funding else None
+    owned_funding = (BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY
+                     if (pooled_traders is not None or hedge_joint is not None) and funding else None)
     if (provenance.get("native_owned_funding_schedule") != owned_funding
             or owned_funding is not None and owned_funding not in capabilities):
         raise ValueError("BAR1M continuation owned funding schedule mismatch")

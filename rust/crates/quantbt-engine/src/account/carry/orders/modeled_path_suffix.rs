@@ -655,7 +655,8 @@ impl CarrySessionV1 {
                     ),
                     CarryActionV1::FundingEntitlement { .. }
                     | CarryActionV1::FundingEntitlementBySide { .. }
-                    | CarryActionV1::FundingPayment { .. } => (
+                    | CarryActionV1::FundingPayment { .. }
+                    | CarryActionV1::FundingCorrection { .. } => (
                         if matches!(
                             row.action,
                             CarryActionV1::FundingEntitlement { .. }

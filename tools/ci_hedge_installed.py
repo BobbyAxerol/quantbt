@@ -28,6 +28,10 @@ EXECUTION_ROSTER = (
     "tests/q12116/test_hedge_bar1m_pool_roster.py",
     "tests/q12116/test_hedge_bar1m_risk_touch.py",
     "tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py::test_cross_pool_opening_hedge_uses_opening_risk_clock",
+    "tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py::test_delayed_pool_secondary_ioc_binds_its_quote_and_bar",
+    "tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py::test_delayed_pool_secondary_ioc_rejects_primary_quote",
+    "tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py::test_cross_market_physical_hedge_reduces_only_quoted_side",
+    "tests/q12116/test_oma_bar1m_active_maintenance.py::test_maintenance_retires_standing_gtc_before_ioc",
     "tests/q12116/test_bar1m_pooled_composition.py",
     "tests/q12116/test_bar1m_pooled_trading.py",
     "tests/q12116/test_close_ingress_contract.py::test_migration_only_executes_exact_calendar_labels",
@@ -72,6 +76,8 @@ CARRY_AND_READBACK_ROSTER = (
     "tests/q12116/test_historical_funding_handoff.py",
     "tests/q12116/test_funding_clock_and_identity.py",
     "tests/q12116/test_oma_bar1m_cross_pool_funding.py",
+    "tests/q12116/test_oma_bar1m_intraminute_funding.py",
+    "tests/q12116/test_oma_bar1m_funding_episode_custody.py",
     "tests/families_q12112/test_triangle_venues.py",
 )
 FOLLOWUP_ROSTER = (
@@ -103,6 +109,9 @@ FOLLOWUP_ROSTER = (
     "tests/meta_selection/test_qms04_ridge.py::test_cau10_protected_history_binds_model_and_portable_handoff",
     "tests/q12116/test_r3_d_tape.py::test_clock_identity_cannot_alias_an_interior_close_or_command_timestamp",
     "tests/q12115/test_next05_retained_mode4.py",
+    "tests/q12116/test_financial_metric_join.py::test_metric_join_preserves_dispatch_but_cannot_certify_incomplete_native_custody",
+    "tests/meta_selection/test_qms06_prepared.py::test_active_scalar_observers_bind_original_strategy_and_native_work",
+    "tests/test_perf_01_traceability_and_computation.py::test_public_endpoint_forwards_opt_in_perf01_profile",
 )
 RI_READBACK_ROSTER = (
     "tests/diagnostics/test_quick_native_cash.py::test_native_cash_reads_complete_appended_and_restored_stream_chain",
