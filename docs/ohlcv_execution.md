@@ -759,13 +759,15 @@ modeled cursor. Join its operation ID to the financial audit for
 position and currency. Cash and fees post at seal and the client
 receives the native report at the declared clock.
 
-When a mandate reaches a breach with available IOC capacity, the
-engine retires standing ordinary GTC limits and protection on the
-target account, instrument and side before submitting the reduction.
-Cancellation and reserve release use the existing native lifecycle
-with an explicit receipt. Other sides and instruments keep their
-orders. A pending lifecycle revision on the target position still
-exits through the working-exposure guard.
+When a breached mandate has room to submit the IOC, the engine
+retires standing ordinary GTC limits and protection on the target
+account, instrument and side before the attempt. Cancellation and
+reserve release use the existing native lifecycle with explicit
+receipts. A zero-depth attempt can retire those orders and leave
+positions and fees unchanged. Ranked arrivals skip when earlier
+IOCs have exhausted their shared quote. Other sides and instruments
+keep their orders. A pending lifecycle revision on the target
+position still exits through the working-exposure guard.
 
 ### BAR1M funding corrections and episode custody
 
