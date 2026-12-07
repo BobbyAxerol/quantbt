@@ -1,6 +1,7 @@
 # QuantBT Upgrade Implementation Plan
 
-[Regime Intelligence V1.2 companion](#ri-v12-companion)
+[Regime Intelligence V1.2 companion](#ri-v12-companion) ·
+[Portfolio & Multi-Alpha Capital V0.5](#mac-v05)
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
@@ -86448,3 +86449,541 @@ phạm vi bằng chứng trong sổ R05.
 kết luận R05 theo ngưỡng đã đăng ký. CI vẫn ở cổng duyệt riêng
 trên SHA/tree được trình.
 [Biên nhận cleanup](../.maturin/next-07/pre-ci-work/wfo/compiler-spill/release-cleanup.json).
+
+<a id="mac-v05"></a>
+
+## Portfolio & Multi-Alpha Capital V0.5 · QBT-MAC-V0.5
+
+**Goal.** Kiểm tính đúng của sizing, khớp lệnh và sổ tài chính standalone,
+sau đó kiểm portfolio close-target và event trên cùng nguồn dữ liệu hợp lệ.
+Trên nền đã đạt Gate P, cho nhiều alpha tương thích dùng chung một account
+linear quote-settled và nhận phản hồi tài chính từ một session có thẩm quyền.
+Policy vốn phát intent có kiểu. Chủ sở hữu session quyết định feasibility,
+commit và trả receipt. SDK có hai cách khai báo đi vào một spec, một lần chạy
+joint và các view root/alpha/account đọc từ kết quả đó.
+
+**Trạng thái 07/12/2026 UTC · `PLAN_REVIEW_READY`.** Kế hoạch này bao gồm
+source review sơ bộ, đối chiếu hồ sơ và pin SHA. P00 chờ duyệt phạm vi và
+exit installed. P01–P14 ở `PLAN_ONLY` trong MAC. Các kết quả kế thừa giữ
+trạng thái, route và artifact đã chạy. Cần duyệt phase có tên trước khi
+thực hiện, rồi review exit trước khi mở phase phụ thuộc.
+
+**Guide và thứ tự áp dụng.** [Guide đầy đủ QBT-MAC-V0.5](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md)
+SHA-256 `0d63fa59509168379cd0f411e2a36edd1e01b71efbde416b3b541da2be73ce33`.
+Guide V0.5 điều chỉnh SDK, cấu hình và phạm vi phát hành đầu. Phụ lục
+V0.3 giữ thứ tự và WP. V0.4 giữ oracle và ma trận venue. V0.4.1–.3 giữ
+biên nhận runtime đúng mốc. Chính sách có hiệu lực cho venue/product/account
+và hợp đồng tài chính đã duyệt chi phối binding. Dùng các ví dụ API làm
+thiết kế chờ source binding. P11 dùng universe tách biệt, nên yêu cầu
+same-symbol trong oracle V0.4 là ca từ chối ở P11 và là cell kiểm kinh tế
+riêng ở P12 nếu được chọn.
+[SDK addendum](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/V05_SDK_ADDENDUM_VI.md) ·
+[Rules](../AGENTS.md) · [ExecutionPlan](../docs/architecture/execution-plan.md) ·
+[Strategy boundary](../docs/adr/ADR-RP-002-strategy-engine-boundary.md) ·
+[WFO schedules](../docs/adr/ADR-RP-005-wfo-optimizer-schedules.md).
+
+**Đăng ký yêu cầu.** Giữ **15 phase, 82 WP** trong `phase_plan.json` và
+`registers/phase_work_packages.csv` của ZIP V0.3 nằm trong
+`prior/` của ZIP V0.4. Cùng nguồn có 52 R3 gates, 40 MAC V0.2 gates,
+301 Portfolio coverage rows, 26 endpoint families và 714 yêu cầu guide
+gồm Q121 310, RI 216, OMA 188. V0.4 có 192 venue case obligations.
+V0.5 có 60 SDK acceptance amendments. P00 ánh xạ từng yêu cầu theo
+namespace, tuple và phase owner. Một yêu cầu hỗn hợp có thể có nhiều
+case con hoặc lần rerun. Dùng triage gốc để bắt đầu review. Số hàng bản đồ,
+số test và số claim đạt được ghi riêng.
+[Bundle và thứ tự đọc](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/README.md) ·
+[Archives V0.3/V0.4](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_4.zip) ·
+[SDK01–SDK60](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/registers/sdk_acceptance.csv) ·
+[SDK theo phase](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/registers/sdk_phase_amendments.csv).
+
+### Mốc kế thừa, scope và phối hợp
+
+| Mốc | Vai trò và phép kiểm |
+| --- | --- |
+| Release 1.3.0 | Baseline audit `9604f11ab6e327fa956bffac5a094eaefb986a54`, tree `56c24e07f642545d8e676ff09ebc73bf90ae54ad`, trùng tree của `origin/dev` local `644793a358eaf09e318c6c3023cba3afa2cf526a`. Core wheel `f12e60c325fe7985652a705baa7a87f218e095293457b05ae019087a80f47dfc`, native CP313 Linux x86-64 `9005cef99b784cce641de4c6ec610e9ea337502f2a2ba79eb521c438fdaab7e9`. Đã khớp hash hai file giữ trong `post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0`. P00 còn kiểm installation/import và dependency lock, hoặc dùng biên nhận đúng tuple đã xác minh theo runner. [Production exit](#next-06-production-exit) |
+| Nền làm việc đề xuất | `feat/next-07-bar1m-cross-pool-delay`, `cf38828640a59e104b5a7b70a4a054270def4011`, tree `643610d3d193d4a71cc22dc007590f934cd71063`. Đây là lineage `dev` có ba handoff và các sửa NEXT-07. Biên nhận release local dựng từ `c579f71`, cùng code với `cf38828`, ELF `6b09a6811d3a5af9a08be13ab36fb8bffc45681ec2ee20de1fbe7a965c7ec73e`, 214 ca mỗi role. Ghim MAC candidate mới khi P00 duyệt và ghi diff có ảnh hưởng. [Release local](#next-07-local-release-qualification) |
+| R3 A–D và NEXT-07 | A/B/C/D có lần chạy installed theo từng workspace/roster. FFI/SDK, hedge, native account và BAR1M mới có receipt theo từng profile. 214 release cases bổ sung pooled BAR1M và các ca chịu ảnh hưởng. Dùng cùng provenance hoặc rebind theo diff và mức bằng chứng được yêu cầu. Giữ Core CI/Native Gate của NEXT-07 và bảy attachment RI theo đúng commit của chúng. [R3 remediation](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md) · [NEXT-07 debt exit](#next-07-debt-final-ci) |
+| Gói V0.5 | 21 hash manifest đã khớp. SDK reference có 66/66 bản ghi, gồm ba nhóm property với 900 cấu hình, và 0 lần gọi QuantBT. Gói evidence giữ ở `upgrade/local/`, sử dụng liên kết local từ worktree. Inventory, expected vectors, old failures và dữ liệu nguồn giữ digest riêng. [Manifest](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/SHA256SUMS.txt) · [SDK reference receipt](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/evidence/sdk_reference_results.json) |
+
+**Checkpoint phối hợp.** Đã kiểm Q121 `95d467914721b0887dee7b7c2bc7e8ccb8298007`,
+RI `30009583637c4f3cf89c252e0e8a3cbc9f5808f4` và
+OMA `26aaa56b7b255959d66ad6f214b5994dd6e8f61e` đều là ancestor của nền đề xuất.
+Worktree gốc Q121 có hunk journal riêng trong `implement.md` và dữ liệu
+untracked của người dùng. Entry MAC đặt trên plan đầy đủ của NEXT-07.
+Khi phase bước vào file/symbol/hợp đồng chung, cập nhật lại các tip và diff
+trước khi sửa, đồng bộ hoặc commit. Ghi owner, thứ tự ghép và roster ảnh
+hưởng, kiểm lại trên base đã ghép. Quyết định về legacy, profile, clocks và
+receipt schema được review ở phase owner trước khi đổi hành vi.
+[Handoff Q121/RI/OMA](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh).
+
+| Hợp đồng giao nhau | Owner chốt trước | Việc MAC dùng và phép thử khi ghép |
+| --- | --- | --- |
+| ExecutionPlan, order/command IDs, sizing, active account, native order/lot/cash/receipt và checkpoint | Q121 execution và native ledger. MAC consumer giữ binding. | Đi qua owner đang có từ plan đến commit. Rerun exact lot, fees, reserve/release, rejected mutation, callback clock, audit và cold restore khi đổi transport hoặc schema. |
+| Availability của quote/mark/FX, FOK/IOC, funding, portfolio margin, closeout và BAR1M | OMA profile/clock, Q121 native commit. | Ghim đúng policy, product/mode và dữ liệu. Rerun stress vs coherent path, actual closeout/debt và receipt cutoff. BAR1M opt-in theo capability đã kiểm. Claim venue giữ điều kiện theo sổ OMA. [OMA authority](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries) |
+| Official outcomes, signed cash/FX, cohort membership và return/cutoff | Q121 metrics/APF và RI reader. | MAC xuất posting/owner lineage vào shared result. Rerun archive readback, external vs internal flow, late receipt/correction và membership theo đúng fixture. Riêng Original, account records, production RI và holdout theo quyền và scope sổ RI. [RI register](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--exact-candidate-and-claim-scope) |
+| Chuẩn bị market, candidate/fold data roles và WFO | Q121 WFO/schedule, RI/APF consumer. | Reuse preparation, planner, evaluator và retained results. Kiểm reset/continuous, cutoff, objective, seeds, ownership và release tài nguyên. R05 vẫn `INCONCLUSIVE` theo cận p50, historical R04 giữ `UNKNOWN`. [R05](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md) |
+| Claims vốn, policy scheduling và owner views | MAC, sau Gate P. | MAC sở hữu journal claim, mandate và intent/receipt mapping. Có đúng một owner cho financial postings của mỗi account. Bằng chứng Packet B Carry/TA và các profile static/segregated làm witness cho hành vi đã đăng ký. [Q121 joint replay](../docs/upgrades/q121-16/JOINT_FIVE_LONG_ACCOUNT_REPORT.md) |
+
+**Nhịp thực hiện.** [P00](#mac-v05-p00) → [P01](#mac-v05-p01) →
+[P02](#mac-v05-p02) → [P03](#mac-v05-p03) → [P04](#mac-v05-p04) →
+[P05](#mac-v05-p05) → [P06 · Gate S](#mac-v05-p06) →
+[P07](#mac-v05-p07) → [P08 · Gate P](#mac-v05-p08) → [P09](#mac-v05-p09) →
+[P10](#mac-v05-p10) → [P11 · Gate MAC](#mac-v05-p11) → [P12](#mac-v05-p12) →
+[P13](#mac-v05-p13) → [P14 · installed/release review](#mac-v05-p14).
+Các lane source/oracle độc lập có thể rà song song theo file/owner. Tích hợp
+và công nhận exit theo chuỗi hard dependency. P00 pin phạm vi bắt buộc.
+P12 ghi `REVIEWED_EXCLUSION` cho phần tùy chọn được duyệt loại và chạy ca
+từ chối tương ứng. Ba mốc Gate S, Gate P, Gate MAC và P14 giữ độc lập.
+
+**Hồ sơ mỗi phase.** Dùng layout §22 của V0.3 và §12.1 của V0.5 làm một
+index chung, kèm `source_binding.json`, `resolved_capabilities.json`,
+`phase_sdk_receipts.jsonl`, `public_api_diff.md`, các example áp dụng và
+`phase_review.md`. Khi cùng một receipt đáp ứng hai index, dẫn đến file
+gốc và hash. Mỗi dòng phải nối `guide/WP → public route → source/symbol →
+owner → clock/capability → evidence → exit case → gap`. Ghim source SHA/tree,
+import origin, core wheel/sdist/rebuilt, native wheel/ELF/ABI, environment,
+data/tape/profile, cutoff, capabilities và schema. Ghi request, acceptance,
+actual fill/posting, reservation, risk, receipt, terminal state và lần
+sai đầu tiên ở trường áp dụng. Xác định test/rerun theo dependency, vai trò
+cài và claim. Dùng `gate_check.py` từ archive cho cấu trúc, reviewer đọc
+thực tế oracle, traces và scope. [Guide và mẫu](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md) ·
+[Source binding template](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/examples/source_binding_template.json) ·
+[SDK receipt template](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/examples/sdk_receipt_template.json).
+
+**Ghi debt và review.** Giữ nguyên ID gốc có namespace, ví dụ `PF:PF01`,
+`R3:G02`, `R4:FillReplay`, `MAC:SDK01` và `RI:INT-02`. Với mỗi gap ghi
+phase, route/profile, severity, tác động, owner, trạng thái, bằng chứng
+before/after, first divergence, nguyên nhân hoặc đầu vào cần, exit test,
+điều kiện rollback và quyết định tiếp. Dùng `SOURCE_WITNESS`,
+`HISTORICAL_RUNTIME`, `REFERENCE_ONLY`, `UPSTREAM_REGRESSION`,
+`ENGINE_MATCH`, `EXPECTED_REFUSAL`, `ENGINE_MISMATCH`, `ADAPTER_UNBOUND`,
+`BLOCKED_ARTIFACT`, `BLOCKED_DATA`, `REVIEWED_EXCLUSION` theo guide. Với
+venue ghi thêm cấp bằng chứng nguồn và quyền. Khi nhận kết quả mới, nối
+receipt đã ghim rồi đổi disposition qua review. Giữ log lỗi, inconclusive,
+unknown và raw trace làm provenance. Review kết phase ghi PASS/BLOCKED
+theo exit đã duyệt, debt/gap còn mở, owner và hành động/phase cần duyệt tiếp.
+
+**Budget và cleanup.** Trước mỗi lượt, ghi worker, thời gian wall, RSS,
+đĩa tăng thêm và inode, tên lane, artifact có thể dùng lại và inventory
+scratch chính xác. Mốc dự trù cho một lượt metadata là một worker, 120 giây,
+RSS 512 MiB, 64 MiB đĩa. Một shard installed offline dự trù một worker,
+300 giây, RSS 1 GiB, 512 MiB tăng thêm khi có dependency cache. Build native
+khi source/ABI thay đổi hoặc gate yêu cầu dự trù một worker, 600 giây,
+RSS 2,5 GiB, 2 GiB tăng thêm, chỉnh theo forecast thực tế trước khi chạy.
+Tách lượt dài và workload P13 thành budget được duyệt theo số case/owner.
+Giữ sàn 5 GiB ngoài forecast và kiểm inode theo runbook. Reuse artifact đã
+qua kiểm input inventory, hash và runtime. Lane dự kiến
+`.maturin/mac-v05/pXX/<run>` giữ logs/receipts/fixture manifest và artifact.
+Inventory chỉ đề xuất scratch build, consumer hoặc cache test cụ thể của
+lượt, sau khi kiểm ignore, host inactivity và offline reuse. Giữ nguồn,
+Git, dữ liệu người dùng, journal, evidence, wheel/sdist/ELF và môi trường
+đang dùng. Exit ghi bytes/inode trước và sau, đường đã dọn, hash giữ lại,
+case fail/skip và origin. Gói plan này chỉ ghi Markdown và liên kết ignored,
+chạy kiểm cấu trúc đọc file. Inventory xóa rỗng.
+[Runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run).
+
+**Quyền theo gate.** Status này trình P00 cho base, artifact, loại dữ liệu
+và profile bắt buộc. CI hosted, đổi package version, merge và publish có
+capability manifest và quyết định riêng. Phạm vi này dùng mô phỏng.
+Venue/paper/live claim, quyền đọc nguồn account/Original và nghiên cứu
+holdout cần authority tương ứng. Các ngoại tác dữ liệu, optimizer và replay
+lớn cần scope và budget trước khi chạy.
+
+### Đối chiếu audit với code và journal hiện hành
+
+| Finding · phase · owner | Bằng chứng hiện có | Exit hoặc gap giữ lại |
+| --- | --- | --- |
+| R3-F01/F02, R4 FillReplay V2 · P01/P05 · Q121 ledger | `FillReplayTapeV2` và DataFrame adapter giữ `uint64` event IDs, sequence nguyên và symbol mapping. R3 A đã kiểm adjacent IDs quanh `2^53`, `u64::MAX`, accept/reject audit, duplicate/conflict và typed/frame parity. Một lỗi mất funding row có cùng gốc identity. [Receipt A](#next-07-independent-audit-r3-a-exit) · [Tests](../tests/test_fill_replay_v2_identity.py) | Kế thừa bản sửa đúng route. Rebind R4 trên baseline và successor, hai funding bill `3 + 6` debit, NAV `990,25`, source fill IDs và actual ledger. Xác minh no mutation của duplicate/conflict, stale/overflow, callers và checkpoint chịu ảnh hưởng. |
+| R3-F08/R4 scalar cost · P01/P02 · Q121 sizing/cost | Resolver đã nối canonical fee/slippage xuống legacy Numba và Rust `pct_equity`. Canonical 1% hoặc alias phù hợp cho actual fee `10,50`, NAV `1.039,50`. Hai alias tường minh mâu thuẫn bị từ chối trước account. 100 bps có oracle riêng. [Fee regression](../tests/test_r3_order_validation_and_pct_equity_cost.py) | Dẫn lại receipt A và chạy cell đổi route/artifact. Kiểm fee-only, slip-only, cả hai, zero và effective metadata. Portfolio cost riêng ở PF09. |
+| PF01 · P02/P07 · Q121 portfolio sizing | `SOURCE_WITNESS` trên `QuantBTEndpoint.portfolio()` mặc định. `_scale_target_units` của `native_portfolio` gọi `scale_signal_notional_matrix` thiếu `contract_sizes`. Helper mặc định multiplier 1. Scalar, vectorized, legacy và scorer đã có ca sửa tương ứng trên route riêng. [Native caller](../src/quantbt/backends/native_portfolio.py) · [Sizing helper](../src/quantbt/sizing/fast.py) · [Older tests](../tests/test_portfolio_legacy_review_fixes.py) | Tái hiện public với alloc 100, giá 100 và multiplier 10. Oracle là 0,1 contract, source cho 1 trước admission. Khi đủ điều kiện fill, giá 120 cho NAV 1.020 theo oracle và 1.200 theo phép tính của source. Kiểm `signal` alias, hai dấu, mixed multiplier, lot/fee/funding, repeated signal anchor, direct/prepared và retention. Sửa owner P07 sau parity P02. |
+| PF02 · P07 · Q121 legacy portfolio | `SOURCE_WITNESS` ở `portfolio.py::_apply_mode`. Với chỉ leg +100, legacy market-neutral scale còn +50. Đối xứng cho short. Native đã yêu cầu đủ hai phía. [Legacy mode](../src/quantbt/portfolio.py) · [Native controls](../tests/test_phase11_portfolio_institutional_scenarios.py) | Chốt versioned legacy/strict policy trước sửa. Kiểm one-sided, stale side, min lot, margin reject và actual net residual có lý do. |
+| PF03/#71 · P05/P07/P08 · Q121/OMA | NEXT-03/NEXT-07 có rebase theo synthetic receipt và V4 causal ở Open. Independent adverse wick đã có nhãn stress/terminal và ca xác nhận không sinh fill. Joint native path có actual closeout khi adverse. [Migration](../tests/families_q12112/test_next03_issue71_receipt.py) · [Path tests](../tests/q12116/test_next03_issue71_portfolio.py) | Giữ legacy stress label. Rebind safe NAV `200` và adverse NAV `−40`, MM `8`, cộng fee/cash/fill/residual ở đúng thời điểm. Original adjusted-rebase giữ quyền nguồn. BAR1M delayed pool có scope riêng. |
+| PF04/PF05 · P05/P07/P08 · Q121 target và OMA risk | `SOURCE_WITNESS` ở hai target kernel. Guard `MM > 0` để ca cash 200, long 8 @100, mark 60, MMR 0 cho NAV `−120` mà chưa đánh dấu terminal. Admission dùng `< MM` rồi kiểm closeout `<= MM`. Native recorded collateral, reduction và bốn admission policy có receipt riêng. [Target kernels](../src/quantbt/core/engine.py) · [Shared Rust tests](../tests/test_phase67_rust_shared_portfolio.py) | Tái hiện các ca `MM=0`, gap/recovery và cash 100, 10 lot @100, IM=MM=100. Khóa policy insolvency và equality theo route. Kiểm ngưỡng quanh quantum, phí/slip, reduce-only và mixed AON/reduce-first, risk/fill/closeout và debt. |
+| PF06 · P05/P07/P08 · Q121/OMA funding | Native đã dùng entitlement theo actual held lot, source clocks, funding correction/readback và restore theo profile. Coarse target aggregate dùng close mark proxy và có guard cho settlement lệch bar. [Coarse preprocessing](../src/quantbt/core/preprocessor.py) · [Installed funding tests](../tests/q12116/test_oma_bar1m_cross_pool_funding.py) | So oracle 2 lot, marks 100/120/80 và rates .01/.02/−.01 cho debit `5,2` theo event và `4` theo close proxy. Biên nhận ghi mode, qty, mark, currency, fixing/posting/receive. Chứng minh reversal, missing/duplicate, native funding và restore trong scope. |
+| PF07 · P07 · Q121 portfolio contract | `net_exposure` chia theo signed sum. Net 100 và raw `[-2,1]` lập `[200,−100]`. Raw `[1,−.9999]` lập gross 1.999.900 trước admission. [Net/gross kernel](../src/quantbt/core/engine.py) | Chốt signed net/preserve-sign và gross cap theo mode được duyệt. Kiểm near-zero, risk parity/beta, lot và margin, phân biệt requested/accepted/actual và residual. |
+| PF08 · P01/P03/P07/P09 · Q121 data/prepared & MAC | `SOURCE_WITNESS` cho native `unit` dùng denominator ở hàng đầu, public `_normalize_symbol_data` có thể điền close trước tradability, và guard `market_data_signature` của direct prepared dùng length, endpoints, symbols và shape. [Unit/prepared caller](../src/quantbt/backends/native_portfolio.py) · [Public ingress](../src/quantbt/endpoint.py) · [Prepared signature](../src/quantbt/core/preprocessor.py) | Kiểm leading missing, sparse timestamp so với NaN, allow-stale valuation/deny trade, hold/zero, lịch trùng hai đầu khác interior, đổi tape, reset và source prefix. Xác định path công khai tái dùng handle và lifetime trước khi quy lỗi cho WFO. |
+| PF09 · P01/P02/P07/P08 · Q121 costs/report | Có canonical fee binding ở portfolio và oracle legacy từng leg. Phần scalar R4 đã có receipt riêng. [Portfolio fee/fill report](../docs/upgrades/q121-16/PORTFOLIO_FILL_READBACK_ADDENDUM.md) · [Portfolio tests](../tests/test_portfolio_legacy_review_fixes.py) | Truy đúng actual accepted delta, turnover, multiplier, fee/slip và equity across retained modes. Run aliases dương/zero, reversal và reject trên hai backend portfolio. |
+| PF10 · P04/P08/P09/P11 · Q121 event và MAC identity | `PortfolioConditionalV1` lower target sang MARKET/LIMIT trên event owner có sẵn. Shared target helper có scope từng resolver/policy. Q121 có audit retained fills và lifecycle theo route. [Conditional adapter](../src/quantbt/api/portfolio_conditional.py) · [Q121 audit](../docs/upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) | Gate P kiểm owner/intent/receipt, depth, reserve/release và supersession theo profile thực thi. P09/P11 thêm scoping per alpha. Các type/TIF ngoài scope đi qua preflight refusal có receipt. |
+| #70 triangle · P06/P12 · Q121 packages | R4 sequential có actual buy/sell theo proceeds, 99 B, 1.000,98 USDT cuối khi đủ ba chân, hoặc 900 USDT + 99 B khi thiếu depth chân 3. Modeled atomic native `sim_account_atomic_net_output` có oracle net-output và rollback riêng. [Triangle contract](../docs/endpoint.md) · [Installed tests](../tests/families_q12112/test_triangle_venues.py) | Giữ hai bộ oracle. Sequential giữ committed legs/residual, atomic FOK thất bại giữ cash/reserve/depth/fees nguyên tử trong declared profile. Rebind warm/cold và rejection. |
+| V0.4.3 Demo bridge · P00/P01/P02/P05 · release QA, Q121/OMA | 30 fill facts trích báo cáo, 6 variants, 162 reference rows được lưu. 12 SUT cases chuẩn bị và runtime lần đó có 0 lượt. File wheel đúng hash đã tìm thấy local. [Runtime bridge](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_V0_4_3_RUNTIME_BRIDGE.md) | Xác minh quyền nguồn và chạy route typed/DataFrame theo budget duyệt. Kiểm exact trade identity, native cash/fees và synthetic valuation trace. Đại diện account hoặc market execution cần snapshot/bill/mark/quote/depth/clock tương ứng. |
+| #72 và MAC orchestration · P09–P13 · MAC, Q121/APF/RI | APF có read-only joint account evidence và flow-aware reducers. Packet B có năm shared Carry/TA account runs cùng owner trên scope cố định. Bằng chứng của Packet B, strategy margin và NEXT-07 pool áp dụng theo declared profiles. [Joint replay](../docs/upgrades/q121-16/JOINT_FIVE_LONG_ACCOUNT_REPORT.md) · [Static comparison API](../src/quantbt/api/strategy_margin.py) | MAC cần manifest chung, per-alpha actual receipt, tài nguyên tại frontier, claim journal, controller và result views. Giữ một financial session mỗi account. Reuse archived runs để readback, dùng pilot nhỏ để kiểm capability mới. |
+
+<a id="mac-v05-p00"></a>
+
+### P00 · Exact intake, source binding và scope freeze
+
+**Goal và scope.** Release/QA cùng ba owner chốt P00-01..05 và SDK01–02.
+Đăng ký approved base, baseline/candidate tách biệt, core/sdist/native,
+capability và workflow. Inventory từ public factory qua config, preparation,
+plan, backend, owner, metrics đến result. Bao gồm legacy/target, prepared,
+explicit/conditional/event, FillReplay/financial V6, BAR1M và product
+specialized. Mỗi cell có contract, backend, product, venue/account/position
+mode, TIF, clock, data role, fixture, retention, expected outcome và owner.
+Map 714/301/52/40/26 rows và 192 venue nghĩa vụ vào WP và cross-route cases.
+
+**Deliverable và exit.** Ghim bằng SHA các fixture đã có, bản rule có hiệu
+lực, comparator version/license/deps, output budget và cleanup inventory.
+Chạy đúng baseline probes R3/R4 đã duyệt hoặc xác minh receipt tương đương
+về artifact, fixture, contract và import. Giữ các `BLOCKED_*` nếu thiếu
+interpreter/lock, adapter hoặc quyền. Baseline failure được ghi đúng finding.
+Xuất `intake.json`, route/source map, `scope.json`, expected/diff register,
+artifact manifest và independent scope review. Exit do maintainer chấp
+thuận source/import đã xác minh, scope mandatory/optional/refusal theo từng
+profile, các gap gắn owner/phase, budget và biên nhận cleanup. Source review
+lần này chưa là P00 exit. [Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
+[Capability matrix](../docs/contracts/generated_product_compatibility.md).
+
+<a id="mac-v05-p01"></a>
+
+### P01 · Canonical inputs, identity và chi phí
+
+**Entry và goal.** Sau P00. Q121 core/schema/ledger giữ P01-01..05.
+Bind `FillReplay V2`, typed tape/DataFrame, `OrderIntent`/`OrderCommand`,
+instrument/time normalization và `pct_equity` fee/slippage. Kiểm exact
+integer/range, bool/fraction/unknown, duplicate/sequence, malformed data,
+copied tape, cache identity và canonical fee đi tới ledger. Đối chiếu
+R3 G02–G07/G40/G45/G46 theo cell, R4 và PF08/PF09 phần ingress. Dùng literal
+arithmetic và Exchange Core chỉ trong phần tick/lot/order schema giao nhau.
+
+**Exit.** Hai ID cạnh `2^53` giữ reference trong accept/reject và funding,
+các lệnh sai bị từ chối trước mutation. Fee 1% đúng oracle, alias conflict
+refusal và separate slippage controls. Ghim source→candidate replay,
+posting/clock path, migration note, cả hai vai trò installed hoặc phép
+reuse hợp lệ. V0.4.3 cell được quyết định theo quyền/data ở P00, luôn ghi
+đúng loại replay. V03-04..06 là oracle reference cho phase này.
+[Guide P01](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#7-p01--canonical-inputs-event-identity-and-cost-normalization) ·
+[R3 A](#next-07-independent-audit-r3-a-exit).
+
+<a id="mac-v05-p02"></a>
+
+### P02 · Single-instrument sizing và accounting
+
+**Entry và goal.** Sau P01. Q121 sizing/PnL giữ P02-01..05. Chốt
+`pct_equity`, `signal_notional`/`signal`, `unit`, `notional` và vectorized
+trong supported cells. Dùng exact multiplier, lot/minimum, sign, anchor,
+pre-trade eligible NAV và declared clock. Bind biên sizing riêng cho
+leverage và khả năng cấp margin. Dùng oracle Fraction/Decimal, VectorBT
+hoặc LEAN trong giao contract. Test direct/prepared/reset, same-clock/no
+update, long/short/reversal và cash bridge. V03-01..03/10 và R3
+G08/G25/G36/G39 theo route. P07 dùng oracle này cho one-symbol parity.
+
+**Exit.** Giá 100, NAV 1.000, fraction .5 cho 5 units ở multiplier 1.
+Case +3 @100 rồi −5 @110, fee .85, realized 30, còn −2 và NAV 1.029,15.
+So requested, accepted, modeled transition hoặc actual fills theo declared
+capability, fee/slip từng leg và report. Kiểm multiplier .01/.1/1/2/10/100
+và negative/lot controls. Ghi đúng output nào unavailable.
+[Guide P02](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#8-p02--single-instrument-target-sizing-and-accounting) ·
+[Shared sizing helper](../src/quantbt/sizing/fast.py).
+
+<a id="mac-v05-p03"></a>
+
+### P03 · Execution chronology và intrabar
+
+**Entry và goal.** Sau P02. Q121 native event/intrabar và OMA clock giữ
+P03-01..05. Route V2 next-close, V3 archive/migration refusal, V4 next-open
+với opening calendar, V5 close ingress, intrabar và static/reactive theo
+tuple. Check stop/TP/SL activation, gap, Open action trước later wick,
+cancel/amend touch ties, mark/trade và prefix mutation. Dùng Nautilus cho
+sequencing tương thích và HftBacktest chỉ với L2/latency model đủ dữ liệu.
+V03-13/14, R3 G22/G23/G38/G48 và các chronology cells trong 96 order vectors.
+
+**Exit.** O100/H112/L88/C100 cho TP110 theo OHLC, SL90 theo OLHC và OCO
+khép đúng sibling. V5 close ingress từ chối dùng wick trước activation.
+Off-calendar ±1 ns, alternate columns và late receipts kiểm theo
+corresponding contract. Rebind CAU-13 registered tape, giữ raw tape
+`caller_supplied`, kiểm actual backend và equality theo từng event.
+[Guide P03](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#9-p03--single-instrument-execution-chronology-and-intrabar) ·
+[V4/V5](../docs/ohlcv_execution.md) · [CAU](../docs/upgrades/q121-16/CAUSAL_PUBLIC_TAPES_REPORT.md).
+
+<a id="mac-v05-p04"></a>
+
+### P04 · Single-order lifecycle và reservation
+
+**Entry và goal.** Sau P03. Q121 matcher và OMA profile giữ P04-01..06.
+Inventory MARKET/LIMIT/STOP, supported TIF, reduce-only, GTC/GTD carry,
+IOC/FOK, amend/replace/cancel/expiry, STP và post-only, OCO/bracket và
+venue-specific conditional/order services per capability. Bind source
+thẩm quyền `OrderExecutionBundle` và native lifecycle. So độc lập book
+Exchange Core/Nautilus trong common limit/IOC/FOK cells, quan sát depth và
+reserve, flags cho modeled/observed. V03-07..09, R3 G09–20/G26/G47, PF G5 và
+order/input vectors đã đăng ký.
+
+**Exit.** Ask `2@100 + 3@101 + 4@102`, buy4 cho hai fills và fee .402
+ở .1%. FOK6 limit101 zero commit, IOC6 limit101 fill5 và cancel1. Cả hai
+side, partial→change→terminal, post-only, reserve/commit/release, late
+receipt, owner protection, conflict và cold restore. Advanced ngoài tuple
+có refusal trước mutation. Chạy exact roster có clocks, qty/fee/leave,
+depth/hold và result cả khi lỗi. [Guide P04](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#10-p04--single-order-matching-and-complete-lifecycle) ·
+[Typed execution](../src/quantbt/core/order_execution.py) · [Installed roster](../tools/ci_hedge_installed.py).
+
+<a id="mac-v05-p05"></a>
+
+### P05 · Single-account risk, funding và native ledger
+
+**Entry và goal.** Sau P04. Q121 financial owner và OMA venue/risk giữ
+P05-01..06. Ghim policy date/kind, account eligibility, tiers, fee reserve,
+mark/FX, order/profile, maintenance equality, insolvency và partial
+closeout. Ghi actual held qty tại fixing, native wallet/currency, cash/debt,
+correction clock, interest và liabilities. Match closeout theo quote/depth
+thực thi, stress giữ diagnostic. Đối chiếu OKX trước, Binance profile riêng,
+và exact ledger/Fraction oracle. BAR1M, funding/hedge/cross, PM và V6 debt
+theo scope từng artifact. V03-11/12, R3 gói C, PF03–06 và #71 phần risk/carry.
+
+**Exit.** Reconcile từng event sau fees/funding và actual closeout, signed
+native cash, IM/MM, reserves, residual lots/debt và liabilities sau restore.
+Kiểm adverse/safe, zero/equality, insufficient quote, FX expiry trước/sau
+receipt, paid debt và failure/no mutation. Phép tính mô phỏng, observed
+account và calibration có receipts theo cell. [Guide P05](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#11-p05--funding-single-account-margin-native-accounting-and-closeout) ·
+[OMA risk guide](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md).
+
+<a id="mac-v05-p06"></a>
+
+### P06 · Standalone specialized routes · Gate S
+
+**Entry và goal.** Sau P05. Q121 product/package với OMA giữ P06-01..05.
+Chốt Grid/DCA và protection, inverse/delivery, options payoff/expiry/settle
+và multi-leg arbitrage/package. Chạy R3 G31/G32/G41/G43 và đối chứng #70
+sequential/atomic đã ghim. Dùng QuantLib với declared options
+model, Nautilus trong overlap và exact oracle cho net proceeds, fees,
+depth/residual. Freeze input basis, right to data, native authority và exit
+theo route. Package, leg ordering và payout giữ từng contract.
+
+**Exit Gate S.** Các cell standalone bắt buộc P00–P06 qua oracle, ca phủ
+định, source/artifact/ABI và review. Biên nhận ghi rõ legacy/native, phạm vi
+mô phỏng venue, closed/partial, P0/P1 chưa đóng và quyền nguồn còn thiếu.
+Phải xử lý P0/P1 bắt buộc trước P07. Advanced ngoài scope có disposition
+được duyệt và kiểm explicit refusal. [Guide P06 và Gate S](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#12-p06--standalone-specialized-routes-gate-s) ·
+[R3 C và D](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#5-exit-local-gói-c).
+
+<a id="mac-v05-p07"></a>
+
+### P07 · Portfolio close-target, legacy và default native portfolio
+
+**Entry và goal.** Sau Gate S. Q121 portfolio/Numba giữ P07-01..05.
+Bind `QuantBTEndpoint.portfolio()` và planner/kernel từng mode. Tái hiện
+PF01 trước rồi PF02–PF09 theo owner/dependency. Một symbol đối chiếu P02.
+Đủ multi-symbol/lot/multiplier, actual eligibility/signed net, no update
+vs flatten, shared quantity/reserve/cost/funding, target clock/stale inputs,
+prepared/retention, Numba stress-terminal vs event closeout. Dùng 195
+fixtures, 66 mode/sizing cells, 40 multiplier retests và 800 property
+checks của corpus theo applicability. Ghi rõ scope đọc lạnh và scope
+engine thực chạy, dùng VectorBT/LEAN chỉ cho target overlap.
+
+**Exit.** Các PF01–PF09 đã gắn first divergence hoặc biên nhận exact đã
+đạt theo route. Per-symbol accepted qty, fee/funding, exposure/residual,
+stress/debt và equity khớp public outputs. Rule legacy/strict có migration
+được review. Kiểm handling phí/slip/margin ở ngưỡng và trường hợp có hai
+symbol cạnh tranh vốn. `CORE_MATCH_REPORT_GAP` còn mở khi field bắt buộc
+thiếu. [Guide P07](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#13-p07--portfolio-close-target-correctness-existing-default-and-legacy-routes) ·
+[Portfolio audit trước](../docs/upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md).
+
+<a id="mac-v05-p08"></a>
+
+### P08 · Conditional portfolio và shared financial account · Gate P
+
+**Entry và goal.** Sau P07. Q121 event/shared Rust và OMA risk giữ
+P08-01..06. `PortfolioConditionalV1` dùng typed targets và existing event
+owner. Shared Rust target helper giữ next-close matrix và resolver/policy
+đã qualified. Kiểm target units với sequential/reduce-first/pro-rata/AON,
+rồi từng resolver khác theo contract thực. Kiểm exact single-account
+conservation, lệnh cạnh tranh cash/depth, pending holds, OCO ownership,
+supersession, atomic failure, coherent risk cùng mark/FX/funding và
+one-symbol reduction. V03-15..17, R3 G27/G34/G52, PF G5–G6, 96 order fixtures và
+96 input guards theo tuple, Nautilus và exact admission/ledger oracle.
+
+**Exit Gate P.** Chốt PF01–PF10 mandatory trên same candidate, có controls
+safe NAV200 và adverse NAV−40/MM8, actual closeout/residual ledger và
+tail clock. FOK/AON failure giữ depth/cash theo contract, reduce-risk và
+supersession giữ owner/cutoff. Scope static/conditional và scope shared
+target helper được ghi rõ. Phần mở rộng multi-alpha chờ Gate P review.
+[Guide P08](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#14-p08--conditional-portfolio-shared-account-and-multi-instrument-risk-gate-p) ·
+[Shared target owner](../src/quantbt/backends/native_portfolio_package.py) ·
+[Joint-path regression](../tests/q12116/test_next03_issue71_portfolio.py).
+
+<a id="mac-v05-p09"></a>
+
+### P09 · Session seam, spec/registry và single-alpha parity
+
+**Entry và goal.** Sau Gate P. Runtime/SDK cùng Q121 giữ P09-01..05,
+SDK03–25. Bind `ExecutionPlan`, các descriptor và strategy/receipt contracts.
+Ứng viên cho một common linear profile là `QuantBTEndpoint.event_driven`
+strategy mode với explicit Rust `native_currency_v1`. Hiện có callback
+`on_order_event`, `FinancialFeedbackOwner.advance/submit` và internal
+`NativeFinancialStreamSessionV2` với checkpoint. `PreparedEngineSession`
+và shared target helper là run/batch lifecycles phù hợp precomputed inputs.
+Giữ exact tuple của từng owner khi hạ intent, nhất là target→event,
+feedback, open/close, actual standalone parity và checkpoint.
+
+**Delta cần thiết kế.** One physical account có một session. Design
+preflight đọc metadata, schema, IDs, registry/digest, data role, authority
+và resolved capability trước instantiate/session/funding. `AlphaPortfolioSpec`
+và normalized account/capital configuration dùng typed canonical codec,
+khóa spec/economic/run/report/prepared identities độc lập. Resolve class/ref
+đã đăng ký, JSON deterministic và migration có receipt. Ghim component/hash
+và tạo instance mới khi run/trial. Manager cần resource projection có
+thẩm quyền ở frontier hợp lệ. Alpha view theo đúng delivered receipts.
+Stream generation và cuối phiên `portfolio_risk_snapshot` phục vụ các
+lifecycle tương ứng. Commit intents cần version check và lineage thực của
+account/owner/command, kể cả khi restore pending action.
+
+**Exit.** Single-alpha adapter khớp standalone per event trên một tuple
+đã chọn, gồm fee/funding/margin, cancel/partial, checkpoint và terminal.
+Preflight negative cho V4+V5 không có common tuple, overlap, sai registry,
+manifest, retention, thiếu mark/native và explicit Rust. Kiểm before/after
+account state/version, no instance construction on failed preflight và
+future suffix/cutoff. Bảng source seam và SDK field/error/export decisions
+qua review. [Guide P09](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#15-p09--one-financial-session-per-physical-account-adapter-seam-and-single-alpha-parity) ·
+[Callback owner adapter](../src/quantbt/backends/financial_order_adapter.py) ·
+[Checkpoint stream](../src/quantbt/backends/financial_stream_adapter.py) ·
+[Prepared session](../src/quantbt/engine_spi/protocol.py).
+
+<a id="mac-v05-p10"></a>
+
+### P10 · Capital controller và actual receipt coupling
+
+**Entry và goal.** Sau P09. MAC controller và Q121 account giữ P10-01..06,
+SDK26–36. Flat claims/mandates, actual buying power và reservations là
+các trường độc lập. `StaticAllocation` lập grant một lần tại frontier đầu,
+floor currency quantum và residual treasury. Custom capital/risk/admission
+policy nhận immutable as-of views, phát typed intent. Chỉ Q121 owner commit
+reserve, execution, fill, cash, funding và mandatory risk. Match
+`run/alpha/book/intent` đến command, revision, order, fill, account posting
+và actual receipts. Recall chờ reduce/cancel và revaluation hợp lệ rồi mới
+release claim. State version/action key, priority, idempotency, lock và
+checkpoint kiểm tất cả đường retry, partial, reject, stale và bounded loops.
+
+**Exit.** V03-19..21/23..25 và capital reference/TigerBeetle semantics cho
+reserve/post/void, cộng actual integrated receipt chain. 1.000.000 với
+.4/.3/.2 cho claim 400k/300k/200k và treasury 100k nếu accepted. `1,01`
+với .4/.3 và quantum .01 cho `.40/.30/.31`. Recall 50 chỉ reclaimable 20
+kiểm AON/refusal và explicit partial. Grants cạnh tranh, duplicate payload,
+late receipt, risk rejects, lock/reduce, authority + version conflict và
+pending restore có receipts. Root NAV invariant sau internal claim moves.
+External flows đi owner và TWR boundary. [Guide P10](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#16-p10--capital-control-layer-and-receipt-coupling) ·
+[Native account operations](../rust/crates/quantbt-engine/src/account/native_currency/operations.rs).
+
+<a id="mac-v05-p11"></a>
+
+### P11 · Multi-alpha vốn chung · Gate MAC
+
+**Entry và goal.** Sau P10. MAC SDK/strategy adapters giữ P11-01..06,
+SDK37–44. Một account quote-settled linear, một common event authority,
+ít nhất hai alpha cùng hợp đồng với disjoint instruments. `Simple` và
+`Advanced` normalize vào một `AlphaPortfolioSpec`. Dự kiến expose
+`QuantBTEndpoint.alpha_portfolio()` sau khi tên và signature được P09
+review. `validate` resolve nhu cầu thực ở trạng thái read-only, `backtest`
+revalidate và tạo state mới. Mỗi frontier nhận actual receipt, update
+claim/reserve, quyết định capital và tiếp theo alpha intent hợp lệ. Chỉ
+eligible grant mới làm vốn sizing. Different clocks giữ legal visibility
+và command ingress. Root/alpha/account result views của một run, uses
+retained evidence, role-specific flow-adjusted returns và signed residual.
+
+**Exit Gate MAC.** E2E trên installed candidate với cùng native authority.
+Dùng V03-18/22/26..29 và lại các capital invariants P10. Kiểm static claim pilot, dynamic recall/grant ngay sau actual
+release, multi-clock as-of, partial/no liquidity/refuse, no-update vs
+explicit zero, pending restore, duplicate, lock/reduce và no cross-owner
+order consumption. Hai forms có fingerprint và economic trace tương đương.
+Mở result/report giữ run lineage, scope, actual attribution, availability
+và retention. Test two-alpha examples, unsupported same-symbol/mode/backend,
+failure before mutation và digest parity. [Guide P11](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#17-p11--multi-alpha-capital-mvp-gate-mac) ·
+[Canonical results](../src/quantbt/core/results.py).
+
+<a id="mac-v05-p12"></a>
+
+### P12 · Topology nâng cao và phạm vi opt-in
+
+**Entry và goal.** Sau Gate MAC. MAC/product/ledger giữ P12-01..06,
+SDK45–48. Maintainer chọn hierarchy, segregated/hybrid, account partition,
+multi-currency, overlapping owners, package hoặc PM từng tuple. Dùng
+native `TransferPending`/`SettleTransfer`/`ReturnTransfer` cho profile đã
+bind, đánh dấu debit, transit, credit/refund, fee/FX và nhận report.
+Transfer và same-symbol cần quyền nguồn, valuation/cutoff, inventory theo
+lot, owner reduce và actual funding. Preflight kiểm parent duy nhất, node
+không tạo cycle, economic account identity và owner identity riêng. Product
+offset chỉ khi physical authority đủ capability và evidence.
+
+**Exit.** V03-30/31 transit NAV 699 sau phí 1, check pending debit/credit,
+stale FX/reject/refund, cash chưa usable trước credit, không double-count
+root. Kiểm owner cùng và ngược side qua fills/fee/funding/restore, không
+phát sinh gross funding từ virtual offset. Đính exact selected profiles
+hoặc reviewed exclusions kèm test refusal. Giữ giới hạn hiện hữu của
+pool/hedge/settlement và venue. [Guide P12](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#18-p12--segregated-hybrid-and-advanced-profiles-controlled-extension) ·
+[Native operations](../rust/crates/quantbt-engine/src/account/native_currency/operations.rs).
+
+<a id="mac-v05-p13"></a>
+
+### P13 · WFO, APF, RI và performance
+
+**Entry và goal.** Sau disposition P12. Q121 WFO/APF, RI và MAC giữ
+P13-01..06, SDK49–55. Dùng existing prepared evaluator/`walk_forward`,
+data roles/tagged parameters, đóng băng candidate/seed/schedule/cost và
+split. `PreparedPortfolioEvaluator` hiện nhận positions. Financial WFO
+scorer hiện từ chối diagnostics-first Mode 5. Bind Mode 1, Mode 4
+`per_fold_causal` và Mode 5 theo mode thực sự được chọn và đã qualified,
+để phần unsupported có refusal/obligation theo scope P00. APF fixed-common-
+capital comparator hiện từ chối external deposit/withdrawal, dùng existing
+flow-aware reducer cho modeled flows. RI đọc as-of inputs với quyền nguồn.
+Giữ observer clocks, cutoff, membership, signed cash và archived evidence.
+
+**Exit.** Actual candidate pipeline chạy portfolio joint theo signed
+manifest, fresh state cho alpha/policy/account/claims/order/RNG mỗi trial,
+continuous carry chỉ với checkpoint thật. Suffix data/label mutation giữ
+causal prefix. Score/compact/audit khớp kinh tế chung và selected audit
+rerun explicit. Cold APF/RI readback, V03-32 TWR 21%, counter/retained
+artifacts và lifecycle checked. Sau parity, đo workload đại diện với
+đúng số alpha/owner, data, CPU, retention và same work, đo p50/p95/RSS,
+prep/execution/render, kèm cold/warm và failure cleanup. Giữ R05 và RI
+signoff theo biên nhận. [Guide P13](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#19-p13--wfo-apf-ri-and-performance-reuse-not-duplicate) ·
+[Evaluator](../src/quantbt/optimization/evaluators/portfolio.py) ·
+[Financial WFO](../src/quantbt/backends/financial_wfo_scorer.py) ·
+[APF joint evidence](../src/quantbt/diagnostics/apf/joint_replay.py).
+
+<a id="mac-v05-p14"></a>
+
+### P14 · Installed qualification, docs, rollback và release review
+
+**Entry và goal.** Sau P13. Maintainer và independent QA giữ P14-01..05,
+SDK56–60. Giữ `quantbt-engine` → `quantbt`, companion `quantbt-native`,
+setuptools/maturin và public packaging conventions hiện có. Chốt release
+SHA/tree, exact native descriptor/provenance, import/ABI và dependencies,
+core direct/sdist/rebuilt/exact ELF đối với certified tuples. Test cài
+offline ngoài checkout và `pip check`, imports có/thiếu optional, curated
+public exports, `py.typed`, manifest/registry, build inventory và legacy
+compatibility. Gói distribution chỉ lấy source/metadata và tài sản public
+được duyệt. Oracle/evidence/private inputs thuộc lane nghiệm thu.
+
+**Exit.** Rerun mandatory P01–P13 trên final candidate theo guide và
+reuse proof được duyệt cho cùng artifact/inputs. Bao phủ oracle độc lập,
+ca refusal, failure/cold restore, exact SHA/tree hosted và atomic rollback
+hoặc migration theo packet. Ship examples chạy được bằng wheel clean, gồm
+two-alpha quickstart, standalone parity, policy đợi release receipt,
+manifest/registry, capability table, multi-clock, WFO/retention/error và
+rollback route. Mọi P0/P1 bắt buộc đã đóng, optional exclusions và
+limitations thấy được trong scope/release notes. Từng issue gắn claim và
+receipt đã review. Trình kết quả, SHA/tree và quyết định release. Merge,
+tag, publish và post-publish proof theo phê duyệt riêng.
+[Guide P14](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#20-p14--installed-release-acceptance-final-evidence-and-rollback) ·
+[Core packaging](../pyproject.toml) · [Native packaging](../rust/native_event/pyproject.toml) ·
+[Artifact checks](../tools/verify_wheels.py) · [Core CI](../.github/workflows/ci.yml) ·
+[Native Gate](../.github/workflows/native.yml).
+
+### Phạm vi trình duyệt kế tiếp
+
+**P00 trọn phase.** Dùng baseline release và các wheel local đúng hash ở
+bảng trên. Lấy `cf38828` làm source review base đề xuất, chốt exact
+worktree/candidate từ lineage `dev` trước khi mở patch. Review ma trận
+mandatory, role dữ liệu, comparator và từng dòng kế thừa. Chốt phạm vi
+đầu là flat shared-account disjoint linear theo guide. Xác minh các probe
+R3/R4 baseline, rồi ghim case rebind cho từng phase sửa. Sau exit P00,
+trình P01 cùng các ca rebind cần thực hiện và những deferred quyết định
+legacy/risk thuộc P05/P07. Phase này dùng static binding và baseline
+probes nhỏ, budget theo lượt ở trên, chỉ dùng lane đã khai. Evidence
+review phải nêu cụ thể blockers, phase owner và kiểm lại hồ sơ nguồn.
+
+**Biên nhận lập kế hoạch.** Kiểm cấu trúc 15 phase/82 WP/60 SDK amendments,
+714 yêu cầu kế thừa, 192 venue cases và 108 Markdown links/anchors trong
+section MAC. `git diff --check` đạt. Đối chiếu lại 21 hash nguồn sau khi
+ghi plan. Hai wheel baseline và provenance khớp hash lưu ở production lane.
+Lượt tài liệu có 0 lượt runtime, build, optimizer hay CI. Cleanup xóa
+0 file nguồn/evidence và 0 scratch. Liên kết evidence ở `upgrade/local/`
+được Git ignore, giữ khả năng đọc guide tại worktree và giữ bundle gốc.
