@@ -588,12 +588,18 @@ fn validate_modeled_authority(
     // checks the quoted leg and FX through close, then checks all positions
     // again at posting before mutating the shared ledger.
     let coverage_at = if joint_detection { at } else { close };
-    let settlements: BTreeSet<_> = request
+    let mut settlements: BTreeSet<_> = request
         .plan
         .instruments
         .iter()
         .map(|row| row.settlement)
         .collect();
+    if joint
+        && let Some((_, collateral)) =
+            super::super::modeled_path_execution::modeled_extra_collateral_wallet(request)?
+    {
+        settlements.insert(collateral);
+    }
     let mut marks = BTreeSet::new();
     let mut fx = BTreeSet::new();
     let mut quote_identity = None;

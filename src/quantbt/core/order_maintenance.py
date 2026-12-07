@@ -22,6 +22,7 @@ BAR1M_CROSS_POOL_DELAYED_CAPABILITY = "bar1m_cross_pool_delayed_maintenance_v1"
 BAR1M_CROSS_POOL_FUNDING_CAPABILITY = "bar1m_cross_pool_funding_v1"
 BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY = "bar1m_cross_pool_funding_schedule_v1"
 BAR1M_MULTI_SETTLEMENT_CAPABILITY = "bar1m_cross_pool_multi_settlement_v1"
+BAR1M_COLLATERAL_FX_CAPABILITY = "bar1m_cross_pool_collateral_fx_v1"
 BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY = "bar1m_cross_pool_multi_delay_v1"
 BAR1M_POOLED_PRIORITY_CAPABILITY = "bar1m_pooled_maintenance_priority_v1"
 BAR1M_DETECTION_KIND = "bar1m_maintenance_detection_v1"
@@ -88,7 +89,14 @@ def validate_maintenance_check(row):
             raise ValueError("BAR1M_RISK_DELAY: detection must declare a distinct, later arrival")
 
 
-def _validate_modeled_point_authority(carry, orders, mandate, instrument, settlement, hedge_settlement):
+def modeled_extra_collateral_wallets(request):
+    """Opening wallets outside traded settlement currencies."""
+    settlements = {instrument.settlement for instrument in request.instruments}
+    return tuple((account, currency) for account, currency, _ in request.opening_balances
+                 if currency not in settlements)
+
+
+def _validate_modeled_point_authority(carry, orders, mandate, instrument, settlement, hedge_settlement, collateral):
     from .liquidity_execution import ModeledBarPathCrossMarketProfileV1
 
     profile = orders.liquidity_bundle.profile
@@ -106,6 +114,7 @@ def _validate_modeled_point_authority(carry, orders, mandate, instrument, settle
         required += (("mark", 1, frame.marks, start, mandate.available_at),)
         if hedge_settlement != settlement:
             required += (("fx", hedge_settlement, frame.fx, opening, frontier),)
+        required += tuple(("fx", currency, frame.fx, opening, frontier) for _, currency in collateral)
     for kind, target, ages, earliest, required_at in required:
         point = max((row for row in carry.events if row.kind == kind
                      and len(row.payload) == 2 and row.payload[0] == target
@@ -237,6 +246,7 @@ def required_capabilities(request):
         return ()
     cross_minute = any(row.kind == BAR1M_DETECTION_KIND for row in events)
     joint = type(bar_profile) is ModeledBarPathCrossMarketProfileV1
+    collateral = modeled_extra_collateral_wallets(request) if joint else ()
     hedge_settlement = request.instruments[1].settlement if joint and len(request.instruments) == 2 else None
     multi_settlement = hedge_settlement is not None and hedge_settlement != request.instruments[0].settlement
     settlement_caps = (BAR1M_MULTI_SETTLEMENT_CAPABILITY,) if multi_settlement else ()
@@ -289,7 +299,8 @@ def required_capabilities(request):
             raise ValueError("BAR1M_RISK_DELAY: joint checks require the trading account and an intraminute clock")
         if active_bar:
             _validate_modeled_point_authority(carry, orders, event, binding.instrument,
-                                              request.instruments[binding.instrument].settlement, hedge_settlement)
+                                              request.instruments[binding.instrument].settlement, hedge_settlement,
+                                              collateral)
         portfolio = type(profile) is PortfolioMarginRiskProfileV1
         if portfolio and (active_bar or orders.profile.submit_latency_ns or plan is not None):
             raise ValueError("joint portfolio maintenance requires an immediate ordinary IOC")

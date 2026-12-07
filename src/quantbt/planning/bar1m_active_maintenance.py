@@ -9,10 +9,13 @@ from ..contracts.data import _check
 from ..contracts.point_risk import MINUTE_NS
 from ..core.carry import CarryBundle, CarryEvent
 from ..core.financial_hedge import ENTITLEMENT as HEDGE_ENTITLEMENT, MAINTENANCE as HEDGE_MAINTENANCE, hedge_setup
+from ..core.financial_replay import FinancialPrice
 from ..core.order_contingent import validate_modeled_bar_path_protection
-from ..core.order_maintenance import BAR1M_DETECTION_KIND, bind_bar1m_delayed_checks
+from ..core.order_maintenance import BAR1M_DETECTION_KIND, bind_bar1m_delayed_checks, modeled_extra_collateral_wallets
 from .bar1m_cross_margin import validate_bar1m_cross_margin
-from .point_risk import _BoundPoint, _merge_carry, bind_point_observations, validate_isolated_point_policy
+from .point_risk import (
+    _BoundPoint, _merge_carry, bind_collateral_fx_observations, bind_point_observations, validate_isolated_point_policy,
+)
 
 
 CONTRACT = "bar1m_active_maintenance_v1"
@@ -115,10 +118,24 @@ def validate_active_maintenance_scope(component, inputs):
            "active maintenance requires the declared modeled linear position owner with native protection and empty opening positions")
     product = component.instruments[0]
     settlements = {item.settlement for item in component.instruments}
+    collateral_fx = getattr(inputs, "collateral_fx", None)
+    extras = modeled_extra_collateral_wallets(component)
+    declared = () if collateral_fx is None else ((collateral_fx.donor_account, collateral_fx.binding.native_id),)
     _check((len(settlements) == 2) == (cross is not None and cross.quote_asset_id is not None)
            and (cross is None or cross.quote_asset_id != inputs.quote_asset_id)
-           and len(component.currencies) == len(settlements) + 1,
+           and len(component.currencies) == len(settlements) + 1 + len(declared) and extras == declared,
            "BAR1M_SETTLEMENT_SCOPE", "cross_market", "declare each settlement asset and its native FX binding")
+    if collateral_fx is not None:
+        donor, currency = declared[0]
+        profiles = () if orders.initial_risk is None else orders.initial_risk.profiles
+        _check(donor in component.accounts[1:] and currency != component.reporting_currency
+               and currency < len(component.currencies)
+               and any(account == donor and asset == currency and amounts[0] > 0
+                       for account, asset, amounts in component.opening_balances)
+               and any(profile.account == donor and any(schedule.currency == currency for schedule in profile.collateral)
+                       for profile in profiles),
+               "BAR1M_COLLATERAL_FX", "collateral_fx",
+               "require funded donor custody and an explicit collateral schedule for that currency")
     _check(all(item.product == "linear" and item.price_domain == "positive"
                and Decimal(item.multiplier) == 1
                and Decimal(item.quantity_quantum) == Decimal(binding.quantity_quantum)
@@ -126,7 +143,7 @@ def validate_active_maintenance_scope(component, inputs):
            and all(0 <= currency < len(component.currencies) and currency != component.reporting_currency
                    for currency in settlements)
            and 0 <= component.reporting_currency < len(component.currencies)
-           and all(account in collateral_accounts and currency in settlements
+           and all(account in collateral_accounts and (currency in settlements or (account, currency) in declared)
                    and len(amounts) == 7 and amounts[0] >= 0 and not any(amounts[1:])
                    for account, currency, amounts in component.opening_balances),
            "BAR1M_RISK_SCOPE", "financial_request",
@@ -143,7 +160,7 @@ def validate_active_maintenance_scope(component, inputs):
            "BAR1M_RISK_SCOPE", "point_risk", "point and trade instruments, origins and reporting FX must agree")
 
 
-def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, detection):
+def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, detection, collateral):
     orders = component.order_bundle
     at = mandate.available_at
     instrument = orders.instruments[0]
@@ -182,6 +199,7 @@ def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, d
     if joint:
         required[("mark", 1)] = start
         required[("fx", component.instruments[1].settlement)] = bar.bar_open_at
+        required.update((("fx", currency), bar.bar_open_at) for _, currency in collateral)
     latest = {}
     for point in points:
         event = point.event
@@ -234,6 +252,33 @@ def _bind_funding(component, pairs):
     _check(len({(event.source_id, event.source_sequence) for event in sources}) == len(sources),
            "BAR1M_FUNDING_SOURCE", "funding", "funding source rows must have distinct identities")
     return tuple(sources), by_minute
+
+
+def _bind_collateral_opening_fx(component, inputs, points):
+    currency = inputs.binding.native_id
+    event = points[0].event
+    orders = component.order_bundle
+    opened = orders.liquidity_bundle.profile.execution_open_at
+    entry, = orders.scheduled_commands
+    _check(event.economic_at <= event.available_at < entry.available_at <= opened
+           and opened + MINUTE_NS - event.economic_at <= event.payload[1]
+           and all(point.event.economic_at >= opened for point in points[1:]),
+           "BAR1M_COLLATERAL_FX_CLOCK", "collateral_fx",
+           "one bootstrap must be available before hedge admission and valid through the first seal")
+    seed = FinancialPrice(float(event.reference), event.economic_at, event.available_at, 0, event.payload[1])
+
+    def bind(fx):
+        _check(len(fx) == len(component.currencies)
+               and (fx[currency] is None or fx[currency] == seed),
+               "BAR1M_COLLATERAL_FX_AUTHORITY", "collateral_fx",
+               "opening FX must be empty or agree exactly with the qualified bootstrap")
+        return (*fx[:currency], seed, *fx[currency + 1:])
+
+    initial = orders.initial_risk
+    terminal = component.risk_request
+    return replace(component, fx=bind(component.fx),
+        order_bundle=replace(orders, initial_risk=replace(initial, frame=replace(initial.frame, fx=bind(initial.frame.fx)))),
+        risk_request=replace(terminal, frame=replace(terminal.frame, fx=bind(terminal.frame.fx))))
 
 
 def bind_active_maintenance(component, inputs):
@@ -289,6 +334,16 @@ def bind_active_maintenance(component, inputs):
         _check(not ({point.event.source_id for point in points} & {point.event.source_id for point in hedge_points}),
                "BAR1M_RISK_IDENTITY", "cross_market.mark_points", "bind independent source identities per market")
         points += hedge_points
+    collateral = ()
+    collateral_fx = getattr(inputs, "collateral_fx", None)
+    if collateral_fx is not None:
+        collateral_points = bind_collateral_fx_observations(collateral_fx, component)
+        _check(collateral_fx.binding.source_id not in {point.event.source_id for point in points},
+               "BAR1M_RISK_IDENTITY", "collateral_fx", "collateral FX must have its own source identity")
+        component = _bind_collateral_opening_fx(component, collateral_fx, collateral_points)
+        orders = component.order_bundle
+        points += collateral_points
+        collateral = modeled_extra_collateral_wallets(component)
     _check(all(point.event.event_id <= MAX_BAR1M_EXTERNAL_ID and point.event.source_id <= MAX_BAR1M_EXTERNAL_ID
                for point in points), "BAR1M_RISK_IDENTITY", "point_risk", "point identity exceeds the native order namespace")
     bound_quotes = {}
@@ -301,7 +356,7 @@ def bind_active_maintenance(component, inputs):
             for quote_id in quote_ids),
                "BAR1M_RISK_QUOTE", "executable_quotes", "a quote can fund at most one maintenance mandate")
         _bind_mandate(component, mandate, points, tuple(quotes[quote_id] for quote_id in quote_ids),
-                      funding_by_minute, delayed.get(mandate.event_id))
+                      funding_by_minute, delayed.get(mandate.event_id), collateral)
         bound_quotes.update((quote_id, mandate) for quote_id in quote_ids)
     _check(bound_quotes.keys() == quotes.keys(), "BAR1M_RISK_CAUSAL_ORDER", "maintenance.causes",
            "each explicit quote must bind one maintenance mandate")

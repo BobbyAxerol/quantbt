@@ -170,7 +170,7 @@ Tài liệu nguồn xem ngày 2026-12-06. [OKX risk unit merge](https://www.okx.
 
 | Nghiệp vụ | Phạm vi và điều kiện mở rộng |
 | --- | --- |
-| BAR1M · OMA/Q121 | Hai instrument, tối đa hai wallet settlement và bốn cặp mandate trên cùng gross pool. Priority opt-in cho phép các arrival có cùng timestamp dùng chung quote. Funding theo cặp có thể trải qua bốn phút. Debt giữ chung depth ở các timestamp khác nhau, nhiều hơn hai settlement và funding trên leg hedge. |
+| BAR1M · OMA/Q121 | Hai instrument, tối đa hai settlement của leg giao dịch và bốn cặp mandate trên cùng gross pool. Có thể cấp collateral thứ ba theo đơn vị tiền tệ riêng với FX được ghim. Priority opt-in cho phép các arrival có cùng timestamp dùng chung quote. Funding theo cặp có thể trải qua bốn phút. Debt giữ chung depth ở các timestamp khác nhau, settlement giao dịch thứ ba và funding trên leg hedge. |
 | OKX · Q121/OMA | Held spot dùng min của equity tuyệt đối, delta đối ứng và cap. Chọn nhánh MM thấp hơn ở holdings. Admission vẫn lấy upper bound derivatives-only trên pending completion. MR8 dùng principal và interest thực cùng tiers, và dùng fork để duyệt yêu cầu vay. Exact pending signed-orders, potential borrow tự động, frozen equity, interest-free và forced repay cần producer theo scope và oracle venue. |
 | Binance · Q121 | Sổ custody net gộp USD-M, COIN-M và spot. COIN-M chọn tier theo base notional nghịch đảo với index độc lập. Fixed-lot IOC/FOK tại một tick có reciprocal fee và realized cash; GTC và dải execution rộng cần reserve bounds theo price, partial partitions và checkpoint test. [CM bracket receipt schema](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#cm-notional-and-leverage-brackets) |
 | Closeout · Q121/OMA | Native tự quyết định từng bước khi threshold còn breach, quote mất thì bỏ. Trình tự ràng buộc với roster quote đã khai báo. Exact venue cần authority cho lựa chọn hedge, ưu tiên instrument, vòng hủy lệnh và risk ladder thực. |
@@ -187,6 +187,13 @@ Tài liệu nguồn xem ngày 2026-12-06. [OKX risk unit merge](https://www.okx.
   collateral-only donor qua `additional_collateral_accounts`, dùng các
   settlement wallet đã được định danh. Phép kiểm giữ tổng vốn góp cố định
   và đối chiếu từng wallet, fee, NAV, thâm hụt maintenance và warm/cold.
+- Với hai settlement giao dịch, `Bar1MCollateralFXInputsV1` gắn thêm
+  một ví collateral có số dư và lịch haircut của donor. Nguồn FX ghi
+  cặp tài sản theo thứ tự collateral/reporting. Điểm mở đầu phải có trước
+  admission của lệnh hedge và còn hiệu lực đến seal đầu.
+  các mandate trích điểm được biết tại cursor và còn hiệu lực đến mốc
+  đánh giá. So sánh FX 4 và 5 cho cùng 30 đơn vị collateral để đối chiếu
+  nhánh IOC và nhánh recovery. Đối soát ví của donor sau cold restore.
 - Lịch funding của pool hai market nhận tối đa bốn cặp trong các phút
   khác nhau. Cặp đầu có fixing sau detection đầu và ghi payment trước
   arrival đầu. Native ghi signed cash vào wallet trader tại từng seal,

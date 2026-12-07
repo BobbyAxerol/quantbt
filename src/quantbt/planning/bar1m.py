@@ -101,7 +101,7 @@ def _hedge_trade_events(inputs, execution, orders, path):
     manifest, rows, identity = _verified(cross.execution_minutes)
     closes = _confirmed_minute_bars(rows, cross.execution_minutes.request, instrument_id=cross.instrument_id,
         role="trade_price", parent=execution, known_at_ns=execution.end_ns)
-    basis = _layer(manifest, closes[0], replace(inputs, cross_market=None, instrument_id=cross.instrument_id,
+    basis = _layer(manifest, closes[0], replace(inputs, cross_market=None, collateral_fx=None, instrument_id=cross.instrument_id,
                    base_asset_id=cross.base_asset_id, quote_asset_id=cross.quote_asset_id or inputs.quote_asset_id),
                    allow_legacy_assets=False)
     binding = orders.instruments[1]
@@ -399,6 +399,12 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
                 )
             if BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY in required:
                 provenance["native_cross_pool_funding_schedule"] = BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY
+            collateral_fx = getattr(inputs, "collateral_fx", None)
+            if collateral_fx is not None:
+                provenance["native_collateral_fx"] = (
+                    collateral_fx.donor_account, collateral_fx.binding.native_id,
+                    collateral_fx.binding.requirement.instrument_id, collateral_fx.source.fingerprint,
+                )
     plan = ExecutionPlan(contract, WorkloadClass.PYTHON_CALLBACK, BackendKind.RUST,
         BackendDecisionReason.EXPLICIT_RUST_CERTIFIED, StrategyMode.PYTHON_CALLBACK_COMPAT, RunProfile.AUDIT,
         OutputRequirements(dense_paths=PathMask.NONE, fill_detail=DetailLevel.FULL, event_detail=DetailLevel.FULL,

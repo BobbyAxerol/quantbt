@@ -12,7 +12,7 @@ use crate::{
     account::{carry::*, native_currency::*},
     orders::{execution_v1::*, liquidity_v1::*},
 };
-use quantbt_domain::ids::InstrumentId;
+use quantbt_domain::ids::{AccountId, CurrencyId, InstrumentId};
 
 const SCOPE: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("UNSUPPORTED_MODELED_BAR_PATH_SCOPE");
@@ -20,6 +20,8 @@ const COMMAND: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("UNSUPPORTED_MODELED_BAR_PATH_COMMAND");
 const COLLATERAL_ONLY: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("MODELED_BAR_COLLATERAL_ONLY_MEMBER_CANNOT_TRADE");
+const COLLATERAL_FX: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("MODELED_BAR_COLLATERAL_FX_AUTHORITY");
 
 /// Audit evidence joined to an existing report and committed native operation.
 /// Segment and distance describe the assumed path and carry no wall-clock unit.
@@ -114,6 +116,101 @@ fn modeled_command(command: &OrderCommandV1, lifecycle: bool, hedge: bool) -> bo
             )
 }
 
+pub(super) fn modeled_extra_collateral_wallet(
+    request: &FinancialReplayRequestV1,
+) -> FinancialResult<Option<(AccountId, CurrencyId)>> {
+    let mut extra = None;
+    for (&(donor, currency), balance) in &request.opening.balances {
+        if request
+            .plan
+            .instruments
+            .iter()
+            .any(|row| row.settlement == currency)
+        {
+            continue;
+        }
+        if !request
+            .plan
+            .accounts
+            .get(1..)
+            .is_some_and(|members| members.contains(&donor))
+            || currency == request.valuation.reporting_currency
+            || balance.available <= 0
+            || extra.replace((donor, currency)).is_some()
+        {
+            return Err(COLLATERAL_FX);
+        }
+    }
+    Ok(extra)
+}
+
+fn validate_collateral_fx_tape(
+    request: &FinancialReplayRequestV1,
+    bundle: &CarryBundleV1,
+    currency: CurrencyId,
+    open: i64,
+) -> FinancialResult<Option<u64>> {
+    let seed = request
+        .valuation
+        .fx_to_reporting
+        .get(currency.0 as usize)
+        .copied()
+        .flatten()
+        .ok_or(COLLATERAL_FX)?;
+    let before_first_entry = bundle.events.iter().all(|event| {
+        !matches!(event.action, CarryActionV1::Order(OrderActionV1::Submit(_)))
+            || seed.available_at < event.available_at
+    });
+    if seed.economic_at > seed.available_at
+        || seed.available_at >= open
+        || seed.revision != 0
+        || !before_first_entry
+        || i128::from(open) + 60_000_000_000 - i128::from(seed.economic_at)
+            > i128::from(seed.maximum_age_ns)
+    {
+        return Err(COLLATERAL_FX);
+    }
+    let mut source = None;
+    let mut bootstrap = None;
+    for event in &bundle.events {
+        if let CarryActionV1::FxObservation {
+            asset,
+            value,
+            maximum_age_ns,
+        } = event.action
+            && asset == currency
+        {
+            if source
+                .replace(event.source_id)
+                .is_some_and(|prior| prior != event.source_id)
+                || event.revision == 0
+            {
+                return Err(COLLATERAL_FX);
+            }
+            if event.economic_at < open {
+                if event.economic_at != seed.economic_at
+                    || event.available_at != seed.available_at
+                    || value != seed.value
+                    || maximum_age_ns != seed.maximum_age_ns
+                    || bootstrap.replace(event.event_id).is_some()
+                {
+                    return Err(COLLATERAL_FX);
+                }
+            }
+        }
+    }
+    if request.valuation.as_of >= seed.available_at && bootstrap.is_none() {
+        return Err(COLLATERAL_FX);
+    }
+    if let Some(source) = source
+        && bundle.events.iter().any(|event| event.source_id == source
+            && !matches!(event.action, CarryActionV1::FxObservation { asset, .. } if asset == currency))
+    {
+        return Err(COLLATERAL_FX);
+    }
+    Ok(bootstrap)
+}
+
 pub(in crate::account::carry) fn validate_modeled_path_ingress(
     request: &FinancialReplayRequestV1,
     bundle: &CarryBundleV1,
@@ -193,8 +290,22 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
         .iter()
         .map(|row| row.settlement)
         .collect();
+    let collateral = if joint.is_some() {
+        modeled_extra_collateral_wallet(request)?
+    } else {
+        None
+    };
+    let collateral_bootstrap = if let Some((_, currency)) = collateral {
+        let (open, _) = suffix.ok_or(COLLATERAL_FX)?;
+        if settlements.len() != 2 {
+            return Err(COLLATERAL_FX);
+        }
+        validate_collateral_fx_tape(request, bundle, currency, open)?
+    } else {
+        None
+    };
     let currencies = if joint.is_some() {
-        settlements.len() + 1
+        settlements.len() + 1 + usize::from(collateral.is_some())
     } else {
         2
     };
@@ -215,11 +326,9 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
         || !request.opening.reservations.is_empty()
         || !request.opening.transfer_claims.is_empty()
         || shared_pool
-            && request
-                .opening
-                .balances
-                .keys()
-                .any(|(_, currency)| !settlements.contains(currency))
+            && request.opening.balances.keys().any(|&(account, currency)| {
+                !settlements.contains(&currency) && collateral != Some((account, currency))
+            })
         || request.opening.balances.values().any(|balance| {
             balance.available < 0
                 || *balance
@@ -308,7 +417,17 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                             ..
                         }]
                     ))
-                && modeled_maintenance_margin(request, risk) => {}
+                && modeled_maintenance_margin(request, risk)
+                && collateral.is_none_or(|(donor, asset)| {
+                    risk.profiles.iter().any(|profile| {
+                        profile.account == donor
+                            && profile
+                                .collateral
+                                .iter()
+                                .any(|schedule| schedule.currency == asset)
+                    }) && risk.frame.fx_to_reporting.get(asset.0 as usize)
+                        == request.valuation.fx_to_reporting.get(asset.0 as usize)
+                }) => {}
             CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding))
                 if binding.symbol == primary => {}
             CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide { .. })
@@ -320,7 +439,9 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
                     && active_maintenance
                     && in_execution(event.available_at) => {}
             CarryActionV1::FxObservation { .. }
-                if active_maintenance && in_execution(event.available_at) => {}
+                if active_maintenance
+                    && (in_execution(event.available_at)
+                        || collateral_bootstrap == Some(event.event_id)) => {}
             CarryActionV1::FundingEntitlementBySide { .. }
                 if hedge.is_some() && in_execution(event.available_at) => {}
             CarryActionV1::FundingEntitlement { .. } | CarryActionV1::FundingPayment { .. }

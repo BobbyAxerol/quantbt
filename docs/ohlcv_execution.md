@@ -264,6 +264,37 @@ scheduled tape before quantity preflight. This evidence covers the engine's
 callback boundary. A static tape or an external feature producer needs its
 own source and data-access evidence for a causal claim.
 
+A V4 static producer can record its actual delivered input window using
+`chronology.prepare_order_tape`. Pass the exact OHLCV frame or aligned
+symbol-to-frame mapping with aware close times in the index and only lowercase
+`open`, `high`, `low`, `close` and optional `volume` columns. Declare the ordered
+symbol roster, lookback bars, producer manifest SHA-256, and
+`(effective_close, cutoff)` schedule. The entire schedule is validated before
+the first producer call.
+For each decision, the producer receives a detached immutable window of
+completed bars, with the cutoff at or before the Open that can execute the
+command. The producer returns an immutable tuple of ordinary
+`OrderCommand` rows at that decision's close label. The row ordering,
+window contents, calendar and market are bound before account creation.
+
+```python
+tape = chronology.prepare_order_tape(
+    frame, symbols=("BTCUSDT",), schedule=((closes[2], closes[1]),),
+    lookback_bars=2, producer=produce_orders, producer_sha256=producer_manifest_sha256,
+)
+result = event.simulate(data=frame, symbols=("BTCUSDT",), order_commands=tape)
+```
+
+Save `tape.payload` and retain `tape.identity` in an independent custody
+manifest. Read the sealed JSON with
+`CausalOrderTapeV1.from_json(payload, expected_sha256=...)` from
+`quantbt.core.causal_order_tape`. Result metadata
+`chronological_static_tape_provenance_v1` records the bound tape and
+decision windows. Raw V4 command sequences identify their source as
+`caller_supplied`. The evidence describes data delivered through this
+route. A producer's closure, external reads, fit inputs and data ownership
+still require its own review.
+
 Audit retention now supplies automatic closed-position net reporting on the
 qualified Python event, reference/Numba bracket and Rust routes. For example:
 
@@ -599,12 +630,46 @@ limits](../upgrade/QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
 
 Use `bar1m_cross_pool_multi_delay_v1` with the optional two-market
 pool. It accepts up to four distinct detection/arrival pairs across
-seals. Each quote can serve one mandate. A later IOC reassesses the
+seals. With default admission, each quote serves one mandate. A later IOC reassesses the
 same pool after earlier fills and fees. For separate wallets, declare
 the second quote asset and bind the FX source for each settlement at
 each cursor. A qualified funding pair can settle before the first
 arrival. A later arrival reads that same payment from the ledger.
 [Profile and deterministic examples](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--chạy-chung-settlement-mandate-và-mở-rộng-venue-risk).
+
+Use `Bar1MPooledMaintenancePriorityV1(arrival_event_ids=(...))` in
+`active_maintenance.pooled_priority` on a qualified two-market or two-trader
+hedge pool to rank two to four explicitly linked delayed arrivals. Arrivals
+at the same clock run in that order. They may cite the same executable quote.
+Each reassesses the pool after earlier postings and may spend only the quote
+lots still available after earlier actual fills. A zero-depth remainder skips
+the arrival. The native fill proof records the quote and priority. This
+profile requires `bar1m_pooled_maintenance_priority_v1`.
+
+On the two-market profile, `additional_collateral_accounts` can declare
+one or two additional collateral-only members in request account order.
+Use matching gross risk policies and existing settlement wallets. Only
+the primary account places orders. This profile requires
+`bar1m_expanded_collateral_pool_v1`.
+
+With two traded settlement currencies, `Bar1MCollateralFXInputsV1` can
+bind a third funded denomination to one collateral-only donor. Supply the
+donor's haircut schedule and a qualified `asset_id/reporting_asset_id`
+FX point source. The bootstrap point must be available before the
+scheduled hedge entry and remain valid through the first seal.
+Later maintenance mandates cite the latest eligible
+point and carry its valuation through the required decision or seal.
+The donor keeps the native balance. Matching, fees and funding use the
+original instruments' settlement wallets. This profile requires
+`bar1m_cross_pool_collateral_fx_v1`.
+
+The two-market funding schedule accepts up to four authored pairs in
+distinct execution minutes through `funding` and `additional_funding`.
+The first pair follows the first detection and pays before the first
+arrival. The native ledger posts each signed payment at its own minute
+seal to the primary instrument's trading wallet. Its client receipt
+retains the source availability barrier. Extended schedules require
+`bar1m_cross_pool_funding_schedule_v1`.
 
 ### Physical hedge traders and delayed maintenance on one market
 
@@ -627,8 +692,9 @@ configured receipt clock. [Qualification scope and tests](../upgrade/QUANTBT_HED
 
 For overlapping delayed mandates on the two-trader hedge pool, use
 `bar1m_physical_hedge_pool_multi_delay_v1`. Each detection cites one
-distinct arrival and each arrival has its own executable quote. Mandate
-clocks must increase strictly. The agenda checks the pool at each
+distinct arrival. Default admission requires distinct arrival clocks and
+quotes. Use pooled maintenance priority to authorize a shared clock and quote.
+The agenda checks the pool at each
 arrival after all earlier postings. A recovered pool skips the later
 IOC. Checkpoints retain each detection by its original event identity.
 

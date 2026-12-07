@@ -6,7 +6,7 @@ from typing import Literal
 from ._shared import require_identifier
 from .bundle import QualifiedMiniBundle, _instant
 from .data import DataIntervalV1, _check, _decimal, _integer
-from .point_risk import PointRiskMarketInputsV1
+from .point_risk import PointRiskMarketInputsV1, PointRiskSourceBindingV1
 from ..core.carry import CarryEvent
 from ..core.financial_hedge import ENTITLEMENT as HEDGE_ENTITLEMENT
 from ..core.order_execution import OrderExecutionOpportunity
@@ -188,6 +188,41 @@ class Bar1MCrossMarketInputsV1:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class Bar1MCollateralFXInputsV1:
+    """A qualified conversion tape for a funded collateral-only asset."""
+
+    donor_account: int
+    asset_id: str
+    reporting_asset_id: str
+    source: QualifiedMiniBundle
+    clock_origin_ns: int
+    risk_interval: DataIntervalV1
+    binding: PointRiskSourceBindingV1
+
+    @property
+    def bindings(self):
+        return (self.binding,)
+
+    def __post_init__(self):
+        _integer(self.donor_account, "collateral_fx.donor_account", maximum=(1 << 32) - 1)
+        require_identifier(self.asset_id, "collateral_fx.asset_id")
+        require_identifier(self.reporting_asset_id, "collateral_fx.reporting_asset_id")
+        _instant(self.clock_origin_ns, "collateral_fx.clock_origin_ns")
+        _check(self.asset_id != self.reporting_asset_id and "/" not in self.asset_id
+               and "/" not in self.reporting_asset_id
+               and type(self.source) is QualifiedMiniBundle and type(self.risk_interval) is DataIntervalV1
+               and self.risk_interval.start_ns >= self.clock_origin_ns
+               and type(self.binding) is PointRiskSourceBindingV1,
+               "BAR1M_COLLATERAL_FX", "collateral_fx", "declare the pair, exact source and FX interval")
+        self.binding.__post_init__()
+        requirement = self.binding.requirement
+        _check(requirement.kind == "fx"
+               and requirement.instrument_id == f"{self.asset_id}/{self.reporting_asset_id}",
+               "BAR1M_COLLATERAL_FX", "collateral_fx.binding",
+               "qualified point identity must name this collateral/reporting pair")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Bar1MCloseInputsV1:
     """Keep supplied parent information separate from minute execution data.
 
@@ -223,6 +258,7 @@ class Bar1MCloseInputsV1:
     cross_margin_pool_id: int | None = None
     cross_market: Bar1MCrossMarketInputsV1 | None = None
     additional_collateral_accounts: tuple[int, ...] = ()
+    collateral_fx: Bar1MCollateralFXInputsV1 | None = None
 
     def __post_init__(self):
         for name in ("parent_source", "parent_minutes", "execution_minutes"):
@@ -277,6 +313,17 @@ class Bar1MCloseInputsV1:
                    and cross.base_asset_id not in (self.base_asset_id, self.quote_asset_id)
                    and cross.mark_points.clock_origin_ns == self.clock_origin_ns,
                    "BAR1M_CROSS_MARKET_SOURCE", "cross_market", "declare distinct market identities and common clocks")
+        collateral_fx = getattr(self, "collateral_fx", None)
+        if collateral_fx is not None:
+            _check(type(collateral_fx) is Bar1MCollateralFXInputsV1 and cross is not None
+                   and cross.quote_asset_id is not None and collateral_fx.clock_origin_ns == self.clock_origin_ns
+                   and collateral_fx.risk_interval.start_ns <= self.execution_interval.start_ns
+                   and collateral_fx.risk_interval.end_ns == self.execution_interval.end_ns
+                   and not {collateral_fx.asset_id, collateral_fx.reporting_asset_id} & {
+                       self.base_asset_id, self.quote_asset_id, cross.base_asset_id, cross.quote_asset_id},
+                   "BAR1M_COLLATERAL_FX", "collateral_fx",
+                   "declare one distinct collateral pair on the two-settlement execution interval")
+            collateral_fx.__post_init__()
         for name in ("instrument_id", "base_asset_id", "quote_asset_id"):
             require_identifier(getattr(self, name), name)
         _check(self.base_asset_id != self.quote_asset_id, "MARKET_ASSET_MISMATCH", "quote_asset_id",
@@ -291,4 +338,5 @@ class Bar1MCloseInputsV1:
 
 
 __all__ = ["Bar1MCloseInputsV1", "Bar1MCrossMarketInputsV1", "Bar1MActiveMaintenanceInputsV1",
-           "Bar1MExecutableQuoteV1", "Bar1MFundingInputsV1", "Bar1MPooledMaintenancePriorityV1"]
+           "Bar1MExecutableQuoteV1", "Bar1MFundingInputsV1", "Bar1MPooledMaintenancePriorityV1",
+           "Bar1MCollateralFXInputsV1"]

@@ -6,13 +6,15 @@ import json
 import pytest
 
 from quantbt.backends.bar1m_stream_adapter import Bar1MCloseStreamV1
-from quantbt.contracts.bar1m import Bar1MExecutableQuoteV1, Bar1MPooledMaintenancePriorityV1
+from quantbt.contracts.bar1m import Bar1MCollateralFXInputsV1, Bar1MExecutableQuoteV1, Bar1MPooledMaintenancePriorityV1
+from quantbt.contracts.data import DataIntervalV1
 from quantbt.contracts.point_risk import PointRiskSourceBindingV1
 from quantbt.core.financial_hedge import BAR1M_POOL_MULTI_DELAY_CAPABILITY, hedge_order_sides
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_execution import FEEDBACK_POLICIES
 from quantbt.core.order_maintenance import (
-    BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY, BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY, BAR1M_MULTI_SETTLEMENT_CAPABILITY,
+    BAR1M_COLLATERAL_FX_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY,
+    BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY, BAR1M_MULTI_SETTLEMENT_CAPABILITY,
     BAR1M_POOLED_PRIORITY_CAPABILITY,
 )
 from quantbt.core.risk import BAR1M_EXPANDED_POOL_CAPABILITY
@@ -433,4 +435,117 @@ def test_funded_pool_schedule_posts_signed_payments_once_to_the_trading_wallet(f
     balances = {(row["account"], row["currency"]): row["available"]
                 for row in _rows(result, "account.terminal_balances")}
     assert balances == {(0, 1): 155, (0, 2): 23, (1, 1): 10}
+    assert facts(cold_result(prepared, CrossActor, C4 + 20, CROSS_END)) == facts(result)
+
+
+def third_collateral_wallet(*, arrival_rate="5", stale=False, missing=False, corrupt=False,
+                            late_bootstrap=False, stale_after_seal=False):
+    request, market = two_settlements()
+    data = request.financial
+    orders = data.order_bundle
+    trader, donor = orders.initial_risk.profiles
+    template = next(item for item in donor.collateral if item.currency == 1)
+    profiles = (trader, replace(donor, collateral=(*donor.collateral, replace(template, currency=3))))
+    initial, terminal = orders.initial_risk, data.risk_request
+    seed = replace(data.fx[1], value=99.) if corrupt else None
+    data = replace(data, currencies=(*data.currencies, data.currencies[1]), fx=(*data.fx, seed),
+        opening_balances=(*data.opening_balances, (1, 3, (30, 0, 0, 0, 0, 0, 0))),
+        order_bundle=replace(orders, initial_risk=replace(initial, profiles=profiles,
+            frame=replace(initial.frame, fx=(*initial.frame.fx, None)))),
+        risk_request=replace(terminal, profiles=profiles, frame=replace(terminal.frame, fx=(*terminal.frame.fx, None))))
+    interval = market.execution_interval
+    first = interval.start_ns if late_bootstrap else START + orders.scheduled_commands[0].available_at - 1
+    conversion = "asset-collateral/asset-report"
+    # The bootstrap supplies the policy's maximum age as well as the first
+    # price. Keep it valid long enough to admit the terminal source history.
+    next_fixing = interval.start_ns + MINUTE + 2 * (CROSS_END - C5)
+    terminal_valid_to = interval.end_ns + 1 if stale_after_seal else START + CROSS_END + 1
+    prices = [("4", first, next_fixing),
+              ("4", next_fixing, interval.start_ns + 2 * MINUTE + 1),
+              (arrival_rate, interval.start_ns + 2 * MINUTE + 1, terminal_valid_to)]
+    if stale:
+        split = interval.end_ns - 20 * SECOND
+        prices[-1] = (arrival_rate, prices[-1][1], split)
+        prices.append((arrival_rate, split, terminal_valid_to))
+    rows = []
+    for index, (rate, start, end) in enumerate(prices):
+        point = row("third-collateral-fx", 0, start, end, index=index, price=rate,
+                    kind="fx", role="conversion", unit="report_per_quote", clock_role="financial_assessment")
+        point.update(instrument_id=conversion, available_ns=start, received_ns=start + 3)
+        rows.append(point)
+    source = bundle("third-collateral-source", (rows,))
+    binding = PointRiskSourceBindingV1(requirement=source.request.requirements[0], native_id=3, source_id=10_830,
+                                       first_event_id=830, first_revision=2)
+    fx = Bar1MCollateralFXInputsV1(donor_account=1, asset_id="asset-collateral", reporting_asset_id="asset-report",
+        source=source, clock_origin_ns=market.clock_origin_ns,
+        risk_interval=DataIntervalV1(first, interval.end_ns), binding=binding)
+    active = market.active_maintenance
+    detection, arrival = active.checks
+    arrival = arrival if missing else replace(arrival, causes=(*arrival.causes, 832))
+    active = replace(active, maintenance=replace(detection, causes=(*detection.causes, 831)),
+                     additional_checks=(arrival,))
+    return replace(request, financial=data), replace(market, active_maintenance=active, collateral_fx=fx)
+
+
+@pytest.mark.parametrize("case,error", (
+    ("missing", "BAR1M_RISK_CAUSAL_ORDER"),
+    ("stale", "BAR1M_RISK_PRICE_COVERAGE"),
+    ("corrupt", "BAR1M_COLLATERAL_FX_AUTHORITY"),
+    ("late_bootstrap", "BAR1M_COLLATERAL_FX_CLOCK"),
+))
+def test_third_collateral_wallet_refuses_unqualified_fx(case, error):
+    request, market = third_collateral_wallet(**{case: True})
+    with pytest.raises(ValueError, match=error):
+        prepare_bar1m_close(request, market, feedback_policy=FEEDBACK_POLICIES[0])
+
+
+def test_third_collateral_wallet_binds_its_independent_opening_fx():
+    request, market = third_collateral_wallet()
+    prepared = prepare_bar1m_close(request, market, feedback_policy=FEEDBACK_POLICIES[0])
+    assert BAR1M_COLLATERAL_FX_CAPABILITY in prepared.request.handshake.required_capabilities
+    assert prepared.metadata()["bar1m_close_v1"]["native_collateral_fx"] == (
+        1, 3, "asset-collateral/asset-report", market.collateral_fx.source.fingerprint,
+    )
+    seed = prepared.request.financial.fx[3]
+    admission = request.financial.order_bundle.scheduled_commands[0].available_at
+    assert (seed.value, seed.economic_at, seed.available_at) == (4., admission - 1, admission - 1)
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("rate,cash,nav,margin,lots", (
+    ("5", 168, 75., 51., 10),
+    ("4", 146, 81., 43.8, 6),
+))
+def test_third_collateral_fx_controls_pool_recovery_without_spending_donor_cash(feedback, rate, cash, nav, margin, lots):
+    request, market = third_collateral_wallet(arrival_rate=rate)
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+    result = endpoint().simulate(financial_request=request, market_inputs=market, strategy=CrossActor(),
+                                 feedback_policy=feedback)
+    exits = [row for row in fills(result) if row["order_id"] == ARRIVAL_ORDER]
+    assert [(row["fill_delta_lots"], row["fill_price_ticks"], _clock(row)) for row in exits] == (
+        [] if lots == 10 else [(4, 95, (C5, C5, C5 + 20))])
+    positions = {(row["account"], row["instrument"]): row["lots"]
+                 for row in _rows(result, "account.terminal_positions")}
+    assert positions == {(0, 0): lots, (0, 1): -10}
+    balances = {(row["account"], row["currency"]): row["available"]
+                for row in _rows(result, "account.terminal_balances")}
+    assert balances == {(0, 1): cash, (0, 2): 23, (1, 1): 10, (1, 3): 30}
+    pool, = result.native.risk_summary()["actual"]["margin_pools"]
+    assert (pool["nav"], pool["maintenance_margin"], pool["maintenance_shortfall"]) == pytest.approx((nav, margin, 0.))
+    assert facts(cold_result(prepared, CrossActor, C4 + 20, CROSS_END)) == facts(result)
+
+
+def test_third_collateral_fx_expiry_after_seal_preserves_ioc_without_valuing_terminal_pool():
+    request, market = third_collateral_wallet(arrival_rate="4", stale_after_seal=True)
+    feedback = FEEDBACK_POLICIES[0]
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+    result = endpoint().simulate(financial_request=request, market_inputs=market, strategy=CrossActor(),
+                                 feedback_policy=feedback)
+    liquidation, = [row for row in fills(result) if row["order_id"] == ARRIVAL_ORDER]
+    assert (liquidation["fill_delta_lots"], _clock(liquidation)) == (4, (C5, C5, C5 + 20))
+    donor, = [row for row in _rows(result, "account.terminal_balances") if row["currency"] == 3]
+    assert donor["available"] == 30
+    pool, = result.native.risk_summary()["actual"]["margin_pools"]
+    assert pool["maintenance_margin"] == pytest.approx(43.8)
+    assert pool["nav"] is None and pool["maintenance_shortfall"] is None
     assert facts(cold_result(prepared, CrossActor, C4 + 20, CROSS_END)) == facts(result)

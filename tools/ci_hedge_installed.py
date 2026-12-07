@@ -38,6 +38,7 @@ RISK_ROSTER = (
     "tests/risk_q12107/test_joint_portfolio_margin.py",
     "tests/risk_q12107/test_venue_portfolio_margin.py",
     "tests/risk_q12107/test_venue_portfolio_margin_lifecycle.py",
+    "tests/risk_q12107/test_oma_portfolio_risk.py",
     "tests/risk_q12107/test_venue_linear_admission.py",
     "tests/risk_q12107/test_binance_account_margin.py",
     "tests/risk_q12107/test_okx_options_margin.py",

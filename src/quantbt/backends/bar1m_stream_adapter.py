@@ -25,12 +25,14 @@ from ..core.liquidity_execution import (
 )
 from ..core.order_execution import FEEDBACK_POLICIES
 from ..core.order_maintenance import (
+    BAR1M_COLLATERAL_FX_CAPABILITY,
     BAR1M_CROSS_MINUTE_CAPABILITY, BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
     BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY,
     BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY,
     BAR1M_DETECTION_KIND,
     BAR1M_POOLED_PRIORITY_CAPABILITY,
     KIND as MAINTENANCE,
+    modeled_extra_collateral_wallets,
 )
 from ..core.risk import BAR1M_EXPANDED_POOL_CAPABILITY
 from ..optimization.work_capture import _safe_note
@@ -174,6 +176,10 @@ def _validate_plan(prepared):
             or provenance.get("native_collateral_only_accounts") != (
                 component.accounts[1:] if BAR1M_EXPANDED_POOL_CAPABILITY in capabilities else None)):
         raise ValueError("BAR1M continuation pooled maintenance priority or collateral roster mismatch")
+    collateral_fx = provenance.get("native_collateral_fx")
+    if (bool(collateral_fx) != (BAR1M_COLLATERAL_FX_CAPABILITY in capabilities)
+            or collateral_fx and (collateral_fx[:2],) != modeled_extra_collateral_wallets(component)):
+        raise ValueError("BAR1M continuation collateral FX authority mismatch")
     funded_cross_pool = delayed_cross_pool and any(
         event.kind in FUNDING_PAIR_KINDS for event in component.carry_bundle.events)
     funding_capability = BAR1M_CROSS_POOL_FUNDING_CAPABILITY if funded_cross_pool else None

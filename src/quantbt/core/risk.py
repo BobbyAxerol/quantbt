@@ -721,6 +721,9 @@ def required_cross_margin_capabilities(financial):
                 or orders.recorded_reports and not recorded):
             raise ValueError("cross gross order margin requires live V2 ordinary or depth orders")
     if active_bar:
+        from .liquidity_execution import ModeledBarPathCrossMarketProfileV1
+        from .order_maintenance import BAR1M_COLLATERAL_FX_CAPABILITY, modeled_extra_collateral_wallets
+
         profiles = orders.initial_risk.profiles
         if (type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
                 or not 2 <= len(financial.accounts) <= 4
@@ -730,12 +733,14 @@ def required_cross_margin_capabilities(financial):
                 or financial.risk_request is None or financial.risk_request.profiles != profiles):
             raise ValueError("BAR1M_CROSS_MARGIN_SCOPE: expected a shared gross pool with distinct named accounts")
         base = (CROSS_MARGIN_CAPABILITY, BAR1M_CROSS_MARGIN_CAPABILITY)
-        if len(financial.accounts) > 2:
-            from .liquidity_execution import ModeledBarPathCrossMarketProfileV1
-
+        collateral = modeled_extra_collateral_wallets(financial)
+        if len(financial.accounts) > 2 or collateral:
             if type(orders.liquidity_bundle.profile) is not ModeledBarPathCrossMarketProfileV1:
                 raise ValueError("BAR1M_CROSS_MARGIN_SCOPE: more collateral requires the two-market profile")
-            return (*base, BAR1M_EXPANDED_POOL_CAPABILITY)
+            if len(financial.accounts) > 2:
+                base += (BAR1M_EXPANDED_POOL_CAPABILITY,)
+            if collateral:
+                base += (BAR1M_COLLATERAL_FX_CAPABILITY,)
         return base
     if orders is not None and orders.package_bundle is not None:
         if any(uses_cross_margin(row.request) for row in orders.package_bundle.risk_updates):

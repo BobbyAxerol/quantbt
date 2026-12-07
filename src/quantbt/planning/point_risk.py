@@ -87,7 +87,7 @@ def validate_isolated_point_policy(component):
            "committed risk reporting must use the native request horizon")
 
 
-def _lower_points(inputs, component, manifest, rows, mark_target):
+def _lower_points(inputs, component, manifest, rows, mark_target, fx_target):
     interval = inputs.risk_interval
     origin = inputs.clock_origin_ns
     qualified = inputs.source.request.interval
@@ -96,13 +96,12 @@ def _lower_points(inputs, component, manifest, rows, mark_target):
     opening = max(component.audit_plan.opening_at, component.order_bundle.started_at)
     _check(opening <= component.as_of and interval.start_ns - origin >= opening,
            "POINT_RISK_HORIZON", "risk_interval", "point source must begin at or after the native opening")
-    settlement = component.instruments[mark_target].settlement
     points = []
     for binding in inputs.bindings:
         need = binding.requirement
         valid_mapping = (binding.native_id == mark_target if need.kind == "mark" else
-                         binding.native_id == settlement != component.reporting_currency and settlement < len(component.currencies))
-        _check(valid_mapping, "POINT_RISK_MAPPING", "bindings", "point target does not match the linear instrument or settlement currency")
+                         binding.native_id == fx_target != component.reporting_currency and fx_target < len(component.currencies))
+        _check(valid_mapping, "POINT_RISK_MAPPING", "bindings", "point target does not match the declared instrument or currency")
         _check(need in inputs.source.request.requirements, "POINT_RISK_ROLE", "bindings",
                "point role must be qualified by the exact source request")
         key = (need.instrument_id, need.kind, need.role)
@@ -170,7 +169,15 @@ def bind_point_observations(inputs, component, *, mark_target=0):
     """Return the original qualified input witness and stable native point rows."""
     source = inputs.source
     manifest, rows, _, witness = _verified_content(source.manifest_bytes, source.rows_bytes, source.request)
-    return witness, manifest.rows_sha256, _lower_points(inputs, component, manifest, rows, mark_target)
+    settlement = component.instruments[mark_target].settlement
+    return witness, manifest.rows_sha256, _lower_points(inputs, component, manifest, rows, mark_target, settlement)
+
+
+def bind_collateral_fx_observations(inputs, component):
+    """Lower the independently qualified FX-only layer through the point owner."""
+    source = inputs.source
+    manifest, rows, _, _ = _verified_content(source.manifest_bytes, source.rows_bytes, source.request)
+    return _lower_points(inputs, component, manifest, rows, None, inputs.binding.native_id)
 
 
 def prepare_point_risk(request, inputs):

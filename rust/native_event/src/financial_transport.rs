@@ -179,6 +179,7 @@ const CAPABILITIES: &[&str] = &[
     "bar1m_cross_minute_maintenance_v1",
     "bar1m_cross_pool_delayed_maintenance_v1",
     "bar1m_cross_pool_multi_settlement_v1",
+    "bar1m_cross_pool_collateral_fx_v1",
     "bar1m_cross_pool_multi_delay_v1",
     "bar1m_pooled_maintenance_priority_v1",
     "order_venue_liquidation_quote_sequence_v1",
