@@ -48,7 +48,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
     if modeled_bounds.is_some() && checks.len() > 8 {
         return invalid("modeled BAR maintenance exceeds the mandate bound");
     }
-    let shared_pool = modeled_bounds.is_some() && request.plan.accounts.len() == 2;
+    let shared_pool = modeled_bounds.is_some() && request.plan.accounts.len() > 1;
     let hedge_roster = bundle
         .events
         .iter()
@@ -194,9 +194,11 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             _ => None,
         })
         .collect();
-    let mut frontiers = BTreeSet::new();
+    let mut frontiers: BTreeMap<_, BTreeSet<_>> = BTreeMap::new();
+    let mut ranked_arrivals = BTreeSet::new();
     let mut checks_by_command = BTreeMap::new();
-    let mut modeled_quotes = BTreeSet::new();
+    let mut modeled_quotes = BTreeMap::new();
+    let mut venue_quotes = BTreeSet::new();
     for (event, check) in checks.values() {
         if event.economic_at != event.available_at
             || event.available_at != event.received_at
@@ -314,13 +316,31 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 );
             }
         };
-        if !frontiers.insert((group, event.available_at))
+        let rank = if modeled_bounds.is_some() {
+            event.microstep
+        } else {
+            0
+        };
+        if rank != 0
+            && (rank > 4
+                || !multiple
+                || !cross_minute
+                || !group.0
+                || !delayed.contains_key(&event.event_id)
+                || !ranked_arrivals.insert(rank))
+        {
+            return invalid("invalid modeled BAR pooled maintenance priority");
+        }
+        let priorities = frontiers.entry((group, event.available_at)).or_default();
+        if (!priorities.is_empty()
+            && (rank == 0 || priorities.contains(&0) || priorities.contains(&rank)))
             || !order_ids.insert(check.order_id)
             || !task_ids.insert(check.task_id)
             || !command_ids.insert(check.command_id)
         {
             return invalid("maintenance IOC must have distinct IDs and risk-group frontiers");
         }
+        priorities.insert(rank);
         if let Some((open, end)) = modeled_bounds {
             if let Some((primary, _)) = joint
                 && (primary != check.symbol
@@ -356,7 +376,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             }) {
                 return invalid("modeled BAR maintenance overlaps bracket identity");
             }
-            if let Some(quote) = validate_modeled_authority(
+            if let Some((quote_id, liquidity_id)) = validate_modeled_authority(
                 event,
                 check,
                 bundle,
@@ -364,7 +384,12 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 request,
                 delayed.get(&event.event_id).copied(),
                 joint.is_some(),
-            )? && !modeled_quotes.insert(quote)
+            )? && let Some((prior_quote, at, prior_rank)) =
+                modeled_quotes.insert(liquidity_id, (quote_id, event.available_at, rank))
+                && (prior_quote != quote_id
+                    || at != event.available_at
+                    || prior_rank == 0
+                    || rank == 0)
             {
                 return invalid("modeled BAR maintenance quote already binds another mandate");
             }
@@ -379,7 +404,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             if let Some((source, quote)) = quotes.next()
                 && (quote.role != OrderLiquidityRoleV1::Taker
                     || quotes.next().is_some()
-                    || !modeled_quotes.insert(quote.liquidity_id)
+                    || !venue_quotes.insert(quote.liquidity_id)
                     || source.received_at > event.available_at
                     || source.available_at >= event.available_at
                     || quote.symbol != check.symbol
@@ -540,7 +565,7 @@ fn validate_modeled_authority(
     request: &FinancialReplayRequestV1,
     detection: Option<&CarryEventV1>,
     joint: bool,
-) -> FinancialResult<Option<u64>> {
+) -> FinancialResult<Option<(u64, u64)>> {
     let at = event.available_at;
     if !execution_window.contains(&at) {
         return invalid("modeled BAR mandate is outside the execution interval");
@@ -571,7 +596,7 @@ fn validate_modeled_authority(
         .collect();
     let mut marks = BTreeSet::new();
     let mut fx = BTreeSet::new();
-    let mut liquidity_id = None;
+    let mut quote_identity = None;
     let due_funding = |row: &CarryEventV1| {
         matches!(row.action, CarryActionV1::FundingPayment { .. })
             && minute_open < row.available_at
@@ -633,7 +658,10 @@ fn validate_modeled_authority(
                     && i128::from(at) - i128::from(source.economic_at)
                         <= i128::from(quote.maximum_age_ns) =>
             {
-                if liquidity_id.replace(quote.liquidity_id).is_some() {
+                if quote_identity
+                    .replace((source.event_id, quote.liquidity_id))
+                    .is_some()
+                {
                     return invalid(
                         "modeled BAR maintenance requires at most one quote per mandate",
                     );
@@ -692,7 +720,7 @@ fn validate_modeled_authority(
             }
         }
     }
-    Ok(liquidity_id)
+    Ok(quote_identity)
 }
 
 #[cfg(test)]

@@ -49,6 +49,7 @@ pub struct ModeledMaintenanceFillV1 {
     pub quote_source_sequence: u64,
     pub quote_available_at: i64,
     pub quote_received_at: i64,
+    pub priority: u32,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -130,8 +131,10 @@ pub(in crate::account::carry) fn validate_modeled_path_ingress(
     let suffix = fidelity.modeled_suffix_bounds();
     let lifecycle = fidelity.has_modeled_order_lifecycle();
     let active_maintenance = fidelity.has_modeled_maintenance();
-    let shared_pool = active_maintenance && request.plan.accounts.len() == 2;
     let joint = fidelity.modeled_cross_markets();
+    let shared_pool = active_maintenance
+        && (request.plan.accounts.len() == 2
+            || joint.is_some() && (3..=4).contains(&request.plan.accounts.len()));
     let hedge_bindings: Vec<_> = bundle
         .events
         .iter()
@@ -493,11 +496,11 @@ fn modeled_maintenance_margin(
 
     match (request.plan.accounts.as_slice(), risk.profiles.as_slice()) {
         ([trader], [profile]) => profile.account == *trader && profile.method == Gross,
-        ([trader, collateral], [active, member]) => {
-            *trader != *collateral
-                && active.account == *trader
-                && member.account == *collateral
-                && matches!((&active.method, &member.method), (CrossGross(a), CrossGross(b)) if a == b)
+        (accounts, [active, ..]) if (2..=4).contains(&accounts.len()) => {
+            matches!(active.method, CrossGross(pool)
+                if risk.profiles.len() == accounts.len()
+                    && risk.profiles.iter().zip(accounts).all(|(profile, account)|
+                        profile.account == *account && profile.method == CrossGross(pool)))
                 && risk.scenarios.is_empty()
                 && risk.obligations.is_empty()
                 && risk.horizons.is_empty()
@@ -755,9 +758,15 @@ impl CarrySessionV1 {
                     let (quote_event, quote) = self
                         .modeled_maintenance_quote(&bar_source, *source_event)?
                         .ok_or_else(invalid)?;
+                    let mandate = self.economic.get(source_event).ok_or_else(invalid)?;
+                    let available = self.modeled_maintenance_quote_remaining(
+                        mandate,
+                        quote_event.event_id,
+                        quote,
+                    )?;
                     if *order_id != report.order_id
                         || quote.side != order.place.side
-                        || report.fill_delta_lots > quote.lots
+                        || report.fill_delta_lots > available
                         || report.revision_id != 0
                     {
                         return Err(invalid());
@@ -769,6 +778,7 @@ impl CarrySessionV1 {
                         quote_source_sequence: quote_event.source_sequence,
                         quote_available_at: quote_event.available_at,
                         quote_received_at: quote_event.received_at,
+                        priority: mandate.microstep,
                     });
                     (
                         cursor.segment,

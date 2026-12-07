@@ -1,7 +1,11 @@
 //! Opt-in namespace checks do not tighten any legacy request by themselves.
 use super::{limits::Limits, parse::error};
 use pyo3::prelude::*;
-use quantbt_engine::account::{carry::*, native_currency::*, risk::RiskRequestV1};
+use quantbt_engine::account::{
+    carry::*,
+    native_currency::*,
+    risk::{RiskRequestV1, declared_binance_inverse_hedge},
+};
 use quantbt_engine::orders::execution_v1::{
     HEDGE_ORDER_SIDES_SETUP_END, HEDGE_ORDER_SIDES_SETUP_EVENT_ID, OrderActionV1,
     WorkingOrderHandoffV1,
@@ -168,6 +172,8 @@ pub(super) fn external_inputs(
         }
     }
     if let Some(carry) = carry {
+        let coin_hedge =
+            risk.is_some_and(|request| declared_binance_inverse_hedge(request, &native.plan));
         for event in &carry.events {
             if let CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) =
                 &event.action
@@ -186,11 +192,12 @@ pub(super) fn external_inputs(
                     || native.admission != FinancialAdmissionV1::ModelProposal
                     || !native.plan.accounts.contains(&binding.account)
                     || native.plan.instruments.is_empty()
-                    || native
-                        .plan
-                        .instruments
-                        .iter()
-                        .any(|item| item.product != FinancialProductV1::Linear)
+                    || (!coin_hedge
+                        && native
+                            .plan
+                            .instruments
+                            .iter()
+                            .any(|item| item.product != FinancialProductV1::Linear))
                     || binding
                         .position_sides
                         .iter()

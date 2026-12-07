@@ -350,9 +350,11 @@ BINANCE_NATIVE_IOC_CAPABILITY = "order_binance_takeover_native_ioc_v1"
 BINANCE_COIN_MARGIN_CAPABILITY = "financial_binance_coin_m_account_margin_v1"
 BINANCE_COIN_IOC_CAPABILITY = "financial_binance_coin_m_fixed_tick_immediate_v1"
 BINANCE_COIN_BAND_CAPABILITY = "financial_binance_coin_m_banded_orders_v1"
+BINANCE_COIN_FUNDING_CAPABILITY = "financial_binance_coin_m_funding_v1"
 
 
 OKX_OPTIONS_MARGIN_CAPABILITY = "financial_okx_options_margin_v1"
+OKX_OPTION_EXPIRY_CAPABILITY = "financial_venue_okx_option_cash_expiry_v1"
 OKX_ACCOUNT_MARGIN_CAPABILITY = "financial_okx_account_margin_v1"
 OKX_PENDING_SPOT_CAPABILITY = "financial_okx_pending_spot_offset_v1"
 OKX_POTENTIAL_BORROW_CAPABILITY = "financial_okx_potential_borrow_v1"
@@ -408,6 +410,25 @@ def required_okx_options_capabilities(financial):
     if working_credit:
         actions += ("recall",)
     book = orders.liquidity_bundle if orders is not None else None
+    products = financial.product_bundle
+    if products is not None and (orders is None or book is not None or orders.decision_times
+            or any(row.kind not in ("mark", "fx") for row in carry)
+            or any(
+                row.kind not in ("definition", "fixing", "expiry_retire_orders_v1", "payment")
+                or (row.kind != "payment" and row.fees)
+                or (row.kind == "definition" and (
+                    row.profile is None or row.profile.kind not in (
+                        "premium_call", "premium_put", "inverse_call", "inverse_put",
+                    ) or row.profile.allow_early_termination
+                    or not 0 <= row.profile.instrument < len(financial.instruments)
+                    or financial.instruments[row.profile.instrument].settlement != row.profile.settlement_currency
+                ))
+                or (row.kind in ("fixing", "expiry_retire_orders_v1") and (
+                    len(row.payload) != 4 or row.payload[3] != 1
+                ))
+                for row in products.events
+            )):
+        raise ValueError("OKX cash expiry requires explicit premium options, final fixing, pending settlement and payment")
     unsupported_book = book is not None and (
         not working_credit or book.profile.fidelity not in ("synthetic", "observed_l1", "observed_l2")
     )
@@ -420,7 +441,7 @@ def required_okx_options_capabilities(financial):
             or unsupported_book
             or any((orders.algorithm_bundle, orders.package_bundle,
                     orders.business_response_plan, orders.definition_events, financial.operations,
-                    financial.product_bundle, financial.observation_plan))
+                    financial.observation_plan))
             or any(row.kind not in actions for row in carry)
             or any(row.product not in ("linear", "premium") for row in financial.instruments)):
         raise ValueError("OKX options margin requires audited V2 net derivatives and a fixed stress grid")
@@ -463,7 +484,9 @@ def required_okx_options_capabilities(financial):
             if not profile.derivative_mr8 or auto_borrow:
                 raise ValueError("OKX UPL repayment requires derivative MR8 with auto-borrow off")
             derivative_caps += (OKX_FORCED_REPAY_UPL_CAPABILITY,)
-    return (capability, "financial_stream_committed_risk_report_v1", *spot_caps, *loan_caps, *derivative_caps)
+    expiry_caps = (OKX_OPTION_EXPIRY_CAPABILITY,) if products is not None else ()
+    return (capability, "financial_stream_committed_risk_report_v1", *spot_caps, *loan_caps,
+            *derivative_caps, *expiry_caps)
 
 
 def uses_binance_account_margin(request):
@@ -504,6 +527,14 @@ def required_binance_account_capabilities(financial):
                    for instrument in financial.instruments)):
         raise ValueError("Binance account margin requires one audited net account with qualified futures and spot")
     coin_positions = {i for i, instrument in enumerate(financial.instruments) if instrument.product == "inverse"}
+    funding = tuple(row for row in carry if row.kind in (
+        "funding_entitlement", "funding_entitlement_by_side_v1", "funding_payment", "funding_correction",
+    ))
+    if funding and (not coin_positions or takeover or any(
+        len(row.payload) != 3 or row.payload[1] not in coin_positions
+        for row in funding if row.kind == "funding_entitlement"
+    )):
+        raise ValueError("Binance COIN-M funding requires the inverse contract and its fixing reference")
     coin_orders = tuple(binding for binding in orders.instruments if binding.instrument in coin_positions)
     if any(binding.lower_price_ticks is None or binding.upper_price_ticks is None for binding in coin_orders):
         raise ValueError("Binance COIN-M modeled orders require a bounded execution price grid")
@@ -531,11 +562,12 @@ def required_binance_account_capabilities(financial):
     immediate_caps = (BINANCE_COIN_IOC_CAPABILITY,) if coin_orders else ()
     band_caps = ((BINANCE_COIN_BAND_CAPABILITY,) if any(binding.lower_price_ticks != binding.upper_price_ticks
                                                        for binding in coin_orders) else ())
+    funding_caps = (BINANCE_COIN_FUNDING_CAPABILITY,) if funding else ()
     takeover_caps = (BINANCE_TAKEOVER_CAPABILITY,) if takeover else ()
     if native_ioc:
         takeover_caps += (BINANCE_NATIVE_IOC_CAPABILITY,)
     return (BINANCE_ACCOUNT_MARGIN_CAPABILITY, "financial_stream_committed_risk_report_v1",
-            *coin_caps, *immediate_caps, *band_caps, *takeover_caps)
+            *coin_caps, *immediate_caps, *band_caps, *takeover_caps, *funding_caps)
 
 
 def uses_venue_linear(request):
@@ -623,6 +655,7 @@ def required_portfolio_margin_capabilities(financial):
 
 CROSS_MARGIN_CAPABILITY = "financial_cross_margin_gross_v1"
 BAR1M_CROSS_MARGIN_CAPABILITY = "bar1m_cross_margin_gross_v1"
+BAR1M_EXPANDED_POOL_CAPABILITY = "bar1m_expanded_collateral_pool_v1"
 TIERED_MAINTENANCE_CAPABILITY = "financial_tiered_maintenance_v1"
 
 
@@ -690,12 +723,20 @@ def required_cross_margin_capabilities(financial):
     if active_bar:
         profiles = orders.initial_risk.profiles
         if (type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
-                or len(financial.accounts) != 2 or tuple(profile.account for profile in profiles) != financial.accounts
+                or not 2 <= len(financial.accounts) <= 4
+                or tuple(profile.account for profile in profiles) != financial.accounts
                 or any(type(profile) is not CrossMarginRiskProfileV1 for profile in profiles)
-                or profiles[0].pool_id != profiles[1].pool_id or orders.algorithm_bundle is None
+                or len({profile.pool_id for profile in profiles}) != 1 or orders.algorithm_bundle is None
                 or financial.risk_request is None or financial.risk_request.profiles != profiles):
-            raise ValueError("BAR1M_CROSS_MARGIN_SCOPE: expected one shared gross pool with two named accounts")
-        return (CROSS_MARGIN_CAPABILITY, BAR1M_CROSS_MARGIN_CAPABILITY)
+            raise ValueError("BAR1M_CROSS_MARGIN_SCOPE: expected a shared gross pool with distinct named accounts")
+        base = (CROSS_MARGIN_CAPABILITY, BAR1M_CROSS_MARGIN_CAPABILITY)
+        if len(financial.accounts) > 2:
+            from .liquidity_execution import ModeledBarPathCrossMarketProfileV1
+
+            if type(orders.liquidity_bundle.profile) is not ModeledBarPathCrossMarketProfileV1:
+                raise ValueError("BAR1M_CROSS_MARGIN_SCOPE: more collateral requires the two-market profile")
+            return (*base, BAR1M_EXPANDED_POOL_CAPABILITY)
+        return base
     if orders is not None and orders.package_bundle is not None:
         if any(uses_cross_margin(row.request) for row in orders.package_bundle.risk_updates):
             raise ValueError("cross gross package risk needs an explicit pooled package authority")

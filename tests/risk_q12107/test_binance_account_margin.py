@@ -8,11 +8,13 @@ import pytest
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.contracts._shared import content_digest
 from quantbt.core.carry import CarryBundle, CarryEvent
+from quantbt.core.financial_hedge import COIN_M_HEDGE_CAPABILITY, funding_entitlement_by_side, hedge_order_sides
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_maintenance import maintenance_check
 from quantbt.core.order_execution import OrderExecutionCommand
 from quantbt.core.risk import (
     BINANCE_ACCOUNT_MARGIN_CAPABILITY,
+    BINANCE_COIN_FUNDING_CAPABILITY,
     BinanceAccountRiskProfileV1,
     BinanceFuturesMarginV1,
     BinanceLoanMarginV1,
@@ -300,6 +302,136 @@ def test_coin_m_model_rejects_resting_order_until_inverse_price_bounds_are_quali
     result = _simulate(coin_market(tif="gtc"))
     assert _fills(result) == []
     assert "INVERSE_REQUIRES_VENUE_FIXED_LOT_IMMEDIATE" in result.native.order_execution.report_reasons
+
+
+@pytest.mark.parametrize("known_at", (6, 11), ids=("at-fixing", "late-fixing"))
+def test_coin_m_funding_uses_fixed_inverse_face_value_and_books_correction_once(known_at):
+    fixing = CarryEvent(201, "funding_entitlement", (0, 1, 100), 6, known_at, 1501, 0,
+                        reference="40000")
+    bill_at = max(8, known_at + 1)
+    bill = CarryEvent(202, "funding_payment", (201,), 8, bill_at, 1501, 1, rate=".004", causes=(201,))
+    correction = CarryEvent(203, "funding_correction", (202,), 14, 15, 1501, 2,
+                            rate=".008", revision=1, causes=(202,))
+
+    def at(horizon):
+        body = coin_market(tif="ioc", horizon=horizon, quote=horizon >= 10).financial
+        if horizon < 10:
+            body = replace(body, order_bundle=replace(body.order_bundle, scheduled_commands=()))
+        events = tuple(row for row in (fixing, bill, correction) if row.available_at <= horizon)
+        return FinancialExecutionRequestV1(financial=replace(body, carry_bundle=CarryBundle(events)))
+
+    prefix, final = at(7), at(18)
+    assert BINANCE_COIN_FUNDING_CAPABILITY in final.handshake.required_capabilities
+    with NativeFinancialStreamSessionV2(prefix) as owner:
+        _advance(owner)
+        checkpoint = owner.checkpoint(caller_schema="test.binance.coin-funding", caller_state=b"before payment")
+    cold, caller = NativeFinancialStreamSessionV2.restore(prefix, checkpoint,
+        expected_sha256=sha256(checkpoint).hexdigest(), caller_schema="test.binance.coin-funding")
+    with cold:
+        assert caller == b"before payment"
+        cold.append(final, expected_generation=0)
+        _advance(cold)
+        completed = cold.result(finalize=True)
+    for result in (completed, _simulate(final)):
+        assert _fills(result) == [(41, 0, 10, -2, "40000")]
+        assert point(result).position_lots == ((1, 98),)
+        entitlement, = _rows(result, "carry.entitlements")
+        assert (entitlement["entitlement_id"], entitlement["instrument"], entitlement["lots"]) == (201, 1, 100)
+        payment, = _rows(result, "carry.funding_payments")
+        assert (payment["payment_id"], payment["amount"], payment["revision"]) == (202, -200, 1)
+        # 100 lots × $100 ÷ $40,000 = .25 coin at fixing. The .004 bill is
+        # −100 atoms and the .008 revision adds −100. Later fill costs 102.
+        postings = [row for row in _rows(result, "account.operations") if row.get("channel") == "Funding"]
+        assert [(row["currency"], row["count"], row["economic_at"], row["available_at"]) for row in postings] == [
+            (2, -100, 8, bill_at), (2, -100, 14, 15),
+        ]
+        cash = {row["currency"]: row["available"] for row in _rows(result, "account.terminal_balances")}
+        assert cash == {1: 1000, 2: 9698}
+
+
+@pytest.mark.parametrize("known_at", (9, 16), ids=("at-fixing", "late-fixing"))
+def test_coin_m_explicit_sides_share_gross_margin_and_fund_at_fixed_side_lots(known_at):
+    from quantbt.core.order_execution import OrderExecutionFee
+
+    data = coin_market(quote=False).financial
+    old_book = data.order_bundle
+    previous = old_book.initial_risk.profiles[0]
+    futures = (replace(previous.futures[1], schedule=replace(previous.futures[1].schedule, instrument=0)),)
+    collateral = (previous.collateral[0], replace(previous.collateral[2], currency=1))
+    profile = replace(previous, futures=futures, loans=(), collateral=collateral,
+                      policy_sha256=content_digest((futures, collateral, "shared-gross-coin-hedge")))
+    marks, fx = (data.marks[1],), (data.fx[0], data.fx[2])
+    initial = replace(old_book.initial_risk, frame=replace(old_book.initial_risk.frame, marks=marks, fx=fx),
+                      profiles=(profile,))
+    fee = OrderExecutionFee(currency=1, basis="quote_notional", rate=".004", minimum_count=0)
+    binding = replace(old_book.instruments[0], symbol=0, instrument=0, maker_fees=(fee,), taker_fees=(fee,))
+    orders = (_command(40, 3, 0, 1, 3, 40000, tif="ioc"), _command(41, 6, 0, -1, 2, 40000, tif="ioc"),
+              _command(42, 14, 0, -1, 1, 40000, tif="ioc", reduce_only=True))
+    quotes = (_quote(4, 3, 1, 3, 40000), _quote(5, 6, -1, 2, 40000), _quote(6, 14, -1, 1, 40000))
+    setup = hedge_order_sides(account=0, symbol=0, started_at=old_book.started_at,
+                              sides=((40, "long"), (41, "short"), (42, "long")))
+    fixings = tuple(funding_entitlement_by_side(
+        CarryEvent(event, "funding_entitlement", (0, 0, lots), 9, known_at, 1600, seq, reference="40000"), side,
+    ) for seq, (event, side, lots) in enumerate(((201, "long", 3), (202, "short", -2))))
+    bill_at = max(10, known_at + 1)
+    payments = tuple(CarryEvent(203 + seq, "funding_payment", (entitlement,), 10, bill_at, 1600, seq + 2,
+                               causes=(entitlement,), rate=".004") for seq, entitlement in enumerate((202, 201)))
+
+    def at(horizon):
+        book = replace(old_book, instruments=(binding,), initial_risk=initial,
+                       scheduled_commands=tuple(row for row in orders if row.available_at <= horizon),
+                       opportunities=tuple(row for row in quotes if row.available_at <= horizon))
+        rows = tuple(row for row in (setup, *fixings, *payments) if row.available_at <= horizon)
+        return FinancialExecutionRequestV1(financial=replace(data, as_of=horizon,
+            instruments=(replace(data.instruments[1], settlement=1),), currencies=(data.currencies[0], data.currencies[2]),
+            marks=marks, fx=fx, risk_request=replace(initial, frame=replace(initial.frame, as_of=horizon)),
+            opening_positions=(), opening_balances=((0, 1, (10000, 0, 0, 0, 0, 0, 0)),),
+            order_bundle=book, carry_bundle=CarryBundle(rows)))
+
+    prefix, final = at(12), at(23)
+    assert COIN_M_HEDGE_CAPABILITY in final.handshake.required_capabilities
+    assert BINANCE_COIN_FUNDING_CAPABILITY in final.handshake.required_capabilities
+    with NativeFinancialStreamSessionV2(prefix) as owner:
+        _advance(owner)
+        initial_risk = point(owner.result())
+        assert initial_risk.initial_margin == pytest.approx(51.25)
+        assert initial_risk.maintenance_margin == pytest.approx(2.5625)
+        assert initial_risk.position_lots == ((0, 1),)
+        assert [(row.instrument, row.position_side, row.lots) for row in initial_risk.position_side_lots] == [
+            (0, "long", 3), (0, "short", -2),
+        ]
+        packet = owner.checkpoint(caller_schema="test.coin.side", caller_state=b"two open sides")
+    cold, caller = NativeFinancialStreamSessionV2.restore(prefix, packet,
+        expected_sha256=sha256(packet).hexdigest(), caller_schema="test.coin.side")
+    with cold:
+        assert caller == b"two open sides"
+        cold.append(final, expected_generation=0)
+        _advance(cold)
+        restored = cold.result(finalize=True)
+    for result in (restored, _simulate(final)):
+        fills = [row for row in _rows(result, "account.operations")
+                 if row["kind"] == "PositionFillBySide" and row["parent_row"] is None]
+        assert [(row["correlation_id"], row["account"], row["economic_at"], row["position_side"],
+                 row["lots"], row["price"]) for row in fills] == [
+            (40, 0, 3, "long", 3, "40000"),
+            (41, 0, 6, "short", -2, "40000"),
+            (42, 0, 14, "long", -1, "40000"),
+        ]
+        assert [(row["position_side"], row["lots"]) for row in _rows(result, "account.terminal_positions")] == [
+            ("long", 2), ("short", -2),
+        ]
+        assert {row["position_side"]: row["lots"] for row in _rows(result, "carry.entitlements")} == {"long": 3, "short": -2}
+        assert {row["entitlement"]: row["amount"] for row in _rows(result, "carry.funding_payments")} == {201: -3, 202: 2}
+        risk = point(result)
+        assert risk.initial_margin == pytest.approx(41.)
+        assert risk.maintenance_margin == pytest.approx(2.05)
+        assert risk.position_lots == ((0, 0),)
+        assert [(row.instrument, row.position_side, row.lots) for row in risk.position_side_lots] == [
+            (0, "long", 2), (0, "short", -2),
+        ]
+        wallet, = _rows(result, "account.terminal_balances")
+        assert wallet["available"] == 9993
+        assert [row["count"] for row in _rows(result, "account.fees")] == [3, 2, 1]
 
 
 def banded_coin(*, horizon=30, second_fill=True, buy=False):

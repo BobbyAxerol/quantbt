@@ -440,6 +440,9 @@ impl DecimalQuantumV1 {
         if d <= 0 || factors.is_empty() || factors.len() > 8 {
             return Err(error("INVALID_NUMBER", "product ratio"));
         }
+        let common = gcd(n.abs(), d);
+        n /= common;
+        d /= common;
         for factor in factors {
             let value = factor.ratio();
             let left = gcd(n.abs(), value.denominator);

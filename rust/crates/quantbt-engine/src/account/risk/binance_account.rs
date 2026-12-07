@@ -9,6 +9,18 @@ use super::{
 use crate::account::native_currency::*;
 use quantbt_domain::ids::CurrencyId;
 
+pub fn declared_binance_inverse_hedge(request: &RiskRequestV1, plan: &FinancialPlanV1) -> bool {
+    let ([profile], [instrument]) = (request.profiles.as_slice(), plan.instruments.as_slice())
+    else {
+        return false;
+    };
+    plan.accounts.as_slice() == [profile.account]
+        && plan.currencies.len() == 2
+        && instrument.settlement != request.frame.reporting_currency
+        && instrument.product == FinancialProductV1::Inverse
+        && profile.method.is_binance_account()
+}
+
 pub(super) fn validate(
     account: &FinancialAccountV1,
     request: &RiskRequestV1,
@@ -118,6 +130,7 @@ pub(super) fn assess(
     let frame = &request.frame;
     let mut net = vec![0.0; account.plan.currencies.len()];
     let mut debt = vec![0.0; net.len()];
+    let mut gross_units = vec![0.0; policy.futures.len()];
     for row in valuation
         .exposures
         .iter()
@@ -140,7 +153,7 @@ pub(super) fn assess(
         .filter(|row| row.key.0 == profile.account)
     {
         let (_, instrument, side) = split_position_key_v1(row.key)?;
-        if side != PositionSideV1::Net {
+        if side != PositionSideV1::Net && !declared_binance_inverse_hedge(request, &account.plan) {
             return invalid("Binance account margin requires net futures positions");
         }
         let Some(upl) = row.economic_value_native else {
@@ -149,16 +162,19 @@ pub(super) fn assess(
         let i = instrument.0 as usize;
         let settlement = row.settlement.0 as usize;
         net[settlement] = finite(net[settlement] + upl)?;
-        if row.multiplier_units == 0.0 {
+        gross_units[i] = finite(gross_units[i] + row.multiplier_units.abs())?;
+    }
+    for (i, (&units, terms)) in gross_units.iter().zip(&policy.futures).enumerate() {
+        if units == 0.0 {
             continue;
         }
+        let settlement = account.plan.instruments[i].settlement.0 as usize;
         let (Some(mark), Some(index)) = (
             current_price(frame.instrument_marks[i], frame.as_of),
             current_price(frame.fx_to_reporting[settlement], frame.as_of),
         ) else {
             return Ok(None);
         };
-        let terms = &policy.futures[i];
         let Some((mm, _)) = tiered::maintenance_for_instrument(
             account,
             valuation,
@@ -174,7 +190,7 @@ pub(super) fn assess(
             terms.schedule.basis,
             RiskMaintenanceBasisV1::InverseSettlementNotional
         );
-        let notional = tiered::settlement_notional(row.multiplier_units.abs(), mark, inverse)?;
+        let notional = tiered::settlement_notional(units, mark, inverse)?;
         futures_im = finite(futures_im + notional * index * terms.initial_rate)?;
         futures_mm = finite(futures_mm + mm)?;
     }

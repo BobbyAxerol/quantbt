@@ -73,6 +73,11 @@ class FinancialPortfolioBinanceAccountRiskPointV1(FinancialPortfolioVenueLinearR
 
 
 @dataclass(frozen=True, slots=True)
+class FinancialPortfolioBinanceHedgeRiskPointV1(FinancialPortfolioBinanceAccountRiskPointV1):
+    position_side_lots: tuple[FinancialPortfolioRiskPositionSideV1, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class FinancialPortfolioOkxOptionsRiskPointV1(FinancialPortfolioVenueLinearRiskPointV1):
     @property
     def liquidation_headroom(self) -> float | None:
@@ -151,7 +156,8 @@ def _point(snapshot, account):
         point = FinancialPortfolioHedgeRiskPointV1
         extras["position_side_lots"] = tuple(physical)
     if row["method"] in ("VenueLinear", "BinanceAccount", "OkxOptions", "OkxAccount"):
-        point = {"BinanceAccount": FinancialPortfolioBinanceAccountRiskPointV1,
+        point = {"BinanceAccount": (FinancialPortfolioBinanceAccountRiskPointV1 if sides is None
+                                    else FinancialPortfolioBinanceHedgeRiskPointV1),
                  "OkxOptions": FinancialPortfolioOkxOptionsRiskPointV1,
                  "OkxAccount": FinancialPortfolioOkxAccountRiskPointV1,
                  "VenueLinear": FinancialPortfolioVenueLinearRiskPointV1}[row["method"]]

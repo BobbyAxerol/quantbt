@@ -186,6 +186,52 @@ impl CarrySessionV1 {
         Ok(quote)
     }
 
+    pub(super) fn modeled_maintenance_quote_remaining(
+        &self,
+        mandate: &CarryEventV1,
+        quote_event: u64,
+        quote: &OrderOpportunityV1,
+    ) -> FinancialResult<i64> {
+        if mandate.microstep == 0 {
+            return Ok(quote.lots);
+        }
+        let mut remaining = quote.lots;
+        for visit in self.economic.values() {
+            let CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                action:
+                    ModeledBarProtectionActionV1::MaintenanceMatch {
+                        source_event,
+                        order_id,
+                    },
+                failed: false,
+                ..
+            }) = &visit.action
+            else {
+                continue;
+            };
+            let earlier = self.economic.get(source_event).ok_or(RISK)?;
+            if earlier.available_at != mandate.available_at
+                || !(1..mandate.microstep).contains(&earlier.microstep)
+                || !earlier.causes.contains(&quote_event)
+                || !self
+                    .clock
+                    .registered_dispatch_v1(visit.event_id)
+                    .is_some_and(|(_, serial)| serial.is_some())
+            {
+                continue;
+            }
+            // A skipped mandate's numeric order ID can never claim depth.
+            // Only fills from its own dispatched maintenance match debit it.
+            let (_, order) = self.order_snapshot(*order_id)?;
+            let consumed = i64::try_from(order.lifecycle.quantities().filled).map_err(|_| RISK)?;
+            remaining = remaining
+                .checked_sub(consumed)
+                .filter(|lots| *lots >= 0)
+                .ok_or(RISK)?;
+        }
+        Ok(remaining)
+    }
+
     pub(super) fn validate_modeled_maintenance_action(
         &self,
         source: &Source,
@@ -272,7 +318,12 @@ impl CarrySessionV1 {
             )?;
             return Ok(true);
         }
-        self.modeled_maintenance_quote(source, source_event)?;
+        if let Some((quote_event, quote)) = self.modeled_maintenance_quote(source, source_event)?
+            && mandate.microstep != 0
+            && self.modeled_maintenance_quote_remaining(mandate, quote_event.event_id, quote)? == 0
+        {
+            return Ok(false);
+        }
         // Earlier modeled touches are already posted on the sealed ledger at
         // close. Only the mark/FX visited by this cursor are installed, and
         // the finite contract requires the cited observations to cover close.
@@ -398,7 +449,7 @@ impl CarrySessionV1 {
         source_event: u64,
         order_id: u64,
     ) -> FinancialResult<()> {
-        let (_, authority) = self.modeled_maintenance_terms(source, source_event)?;
+        let (mandate, authority) = self.modeled_maintenance_terms(source, source_event)?;
         if authority.order_id != order_id {
             return Err(RISK);
         }
@@ -407,18 +458,22 @@ impl CarrySessionV1 {
             return Ok(());
         }
         let quote = self.modeled_maintenance_quote(source, source_event)?;
-        let level = quote.and_then(|(_, quote)| {
+        let level = if let Some((quote_event, quote)) = quote {
             let price_eligible = if order.place.side == 1 {
                 quote.price_ticks <= authority.limit_ticks
             } else {
                 quote.price_ticks >= authority.limit_ticks
             };
-            (quote.side == order.place.side && price_eligible).then_some(BookLevelV1 {
+            let lots =
+                self.modeled_maintenance_quote_remaining(mandate, quote_event.event_id, quote)?;
+            (quote.side == order.place.side && price_eligible && lots > 0).then_some(BookLevelV1 {
                 side: -quote.side,
                 price_ticks: quote.price_ticks,
-                lots: quote.lots,
+                lots,
             })
-        });
+        } else {
+            None
+        };
         self.fill_depth_order_with_remainder(
             event,
             handle,

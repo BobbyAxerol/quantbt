@@ -169,9 +169,37 @@ pub(crate) fn merge(
     let limits = Limits::read(&bundle, carry.as_ref())?;
     let business_plan = business::plan(&bundle)?;
     let risk_observations = risk_observations::source(&bundle, risk, native)?;
+    let product_lifecycle = optional_attr(request, "product_bundle")?.is_some_and(|v| !v.is_none());
+    let modeled_option_expiry = product_lifecycle
+        && risk_observations == Some(OrderRiskObservationSourceV1::CommittedCarryPricesV2)
+        && risk.is_some_and(|request| {
+            request.profiles.len() == 1 && request.profiles[0].method.is_okx_options()
+        })
+        && carry.as_ref().is_some_and(|bundle| {
+            bundle.events.iter().all(|row| match &row.action {
+                CarryActionV1::Product(action) => {
+                    action.supports_modeled_okx_expiry()
+                        && match action {
+                            quantbt_engine::account::products::ProductActionV1::Define(profile) => {
+                                native
+                                    .plan
+                                    .instruments
+                                    .get(profile.instrument.0 as usize)
+                                    .is_some_and(|definition| {
+                                        definition.settlement == profile.settlement
+                                    })
+                            }
+                            _ => true,
+                        }
+                }
+                CarryActionV1::MarkObservation { .. } | CarryActionV1::FxObservation { .. } => true,
+                _ => false,
+            })
+        });
     if risk_observations.is_some()
-        && optional_attr(request, "product_bundle")?.is_some_and(|v| !v.is_none())
+        && product_lifecycle
         && risk_observations != Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)
+        && !modeled_option_expiry
     {
         return Err(error(
             "committed order-risk observations do not support product-managed marks",
@@ -203,6 +231,17 @@ pub(crate) fn merge(
         optional_attr(&bundle, "algorithm_bundle")?.filter(|value| !value.is_none());
     let package_bundle = optional_attr(&bundle, "package_bundle")?.filter(|value| !value.is_none());
     let recorded = reports.as_ref().is_some_and(|rows| !rows.is_empty());
+    if modeled_option_expiry
+        && (!decisions.is_empty()
+            || liquidity_bundle.is_some()
+            || algorithm_bundle.is_some()
+            || package_bundle.is_some()
+            || business_plan.is_some())
+    {
+        return Err(error(
+            "OKX cash expiry requires ordinary scheduled option orders",
+        ));
+    }
     if risk_observations == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)
         && (order_schema != 1
             || !opportunities.is_empty()

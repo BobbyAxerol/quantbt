@@ -4,7 +4,7 @@ use crate::{
     account::{
         carry::*,
         native_currency::*,
-        risk::{RiskMethodV1, declared_hedge_pool},
+        risk::{RiskMethodV1, declared_binance_inverse_hedge, declared_hedge_pool},
     },
     orders::execution_v1::*,
 };
@@ -66,9 +66,15 @@ impl CarrySessionV1 {
             matches!(&row.action, CarryActionV1::Order(OrderActionV1::ConfigureLiquidity(book))
                 if book.fidelity.has_modeled_maintenance() && book.fidelity.modeled_cross_markets().is_none())
         });
+        let coin = !modeled
+            && self
+                .order_execution
+                .as_ref()
+                .and_then(|owner| owner.risk.as_deref())
+                .is_some_and(|risk| declared_binance_inverse_hedge(risk, &self.account.plan));
         let marker_count = self.hedge_scopes().count();
         let single_market = self.account.plan.instruments.len() == 1
-            && self.account.plan.currencies.len() == if modeled { 2 } else { 1 };
+            && self.account.plan.currencies.len() == if modeled || coin { 2 } else { 1 };
         let expanded = marker_count > 1 || !single_market;
         let invalid_scope = if modeled {
             !single_market || marker_count > self.account.plan.accounts.len()
@@ -97,7 +103,12 @@ impl CarrySessionV1 {
             || instrument
                 .and_then(|id| self.account.plan.instruments.get(id as usize))
                 .is_none_or(|item| {
-                    item.product != FinancialProductV1::Linear
+                    item.product
+                        != if coin {
+                            FinancialProductV1::Inverse
+                        } else {
+                            FinancialProductV1::Linear
+                        }
                         || !item.accepts_price(1.0)
                         || item.accepts_price(0.0)
                 })
@@ -137,7 +148,7 @@ impl CarrySessionV1 {
                         } else {
                             risk.profiles.len() == 1
                                 && risk.profiles[0].account == binding.account
-                                && risk.profiles[0].method == RiskMethodV1::Gross
+                                && (coin || risk.profiles[0].method == RiskMethodV1::Gross)
                         }
                     }) =>
             {

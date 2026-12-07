@@ -91,17 +91,18 @@ pub(crate) fn assess_risk_on_modeled_bar(
     if account.poisoned {
         return Err(FinancialErrorV1::Poisoned);
     }
-    if request.profiles.len() != 2
-        || request
-            .profiles
-            .iter()
-            .any(|p| !matches!(p.method, RiskMethodV1::CrossGross(_)))
+    let accounts = &account.plan.accounts;
+    if !(2..=4).contains(&accounts.len())
+        || !matches!(request.profiles.first().map(|profile| &profile.method),
+            Some(RiskMethodV1::CrossGross(pool)) if request.profiles.len() == accounts.len()
+                && request.profiles.iter().zip(accounts).all(|(profile, account)|
+                    profile.account == *account && profile.method == RiskMethodV1::CrossGross(*pool)))
         || !request.obligations.is_empty()
         || !request.horizons.is_empty()
         || !request.commitments.is_empty()
     {
         return Err(FinancialErrorV1::InvalidInput(
-            "modeled cursor requires fixed two-member gross risk",
+            "modeled cursor requires the fixed shared gross risk roster",
         ));
     }
     validate_risk_request_through(account, request, seal_at, None)?;

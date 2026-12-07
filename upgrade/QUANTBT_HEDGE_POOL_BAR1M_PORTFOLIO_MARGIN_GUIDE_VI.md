@@ -170,11 +170,28 @@ Tài liệu nguồn xem ngày 2026-12-06. [OKX risk unit merge](https://www.okx.
 
 | Nghiệp vụ | Phạm vi và điều kiện mở rộng |
 | --- | --- |
-| BAR1M · OMA/Q121 | Hai instrument, hai wallet settlement và tối đa bốn cặp mandate trên cùng gross pool. Thứ tự theo timestamp đã khai báo, cơ hội thanh khoản chỉ gán một mandate. Funding pair của phút arrival đầu ghi một lần. Cần oracle riêng nếu nhiều quyền dùng chung một depth source, đồng thời chính xác hoặc nhiều wallet ngoài hai settlement. |
+| BAR1M · OMA/Q121 | Hai instrument, tối đa hai wallet settlement và bốn cặp mandate trên cùng gross pool. Priority opt-in cho phép các arrival có cùng timestamp dùng chung quote. Funding theo cặp có thể trải qua bốn phút. Debt giữ chung depth ở các timestamp khác nhau, nhiều hơn hai settlement và funding trên leg hedge. |
 | OKX · Q121/OMA | Held spot dùng min của equity tuyệt đối, delta đối ứng và cap. Chọn nhánh MM thấp hơn ở holdings. Admission vẫn lấy upper bound derivatives-only trên pending completion. MR8 dùng principal và interest thực cùng tiers, và dùng fork để duyệt yêu cầu vay. Exact pending signed-orders, potential borrow tự động, frozen equity, interest-free và forced repay cần producer theo scope và oracle venue. |
 | Binance · Q121 | Sổ custody net gộp USD-M, COIN-M và spot. COIN-M chọn tier theo base notional nghịch đảo với index độc lập. Fixed-lot IOC/FOK tại một tick có reciprocal fee và realized cash; GTC và dải execution rộng cần reserve bounds theo price, partial partitions và checkpoint test. [CM bracket receipt schema](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#cm-notional-and-leverage-brackets) |
 | Closeout · Q121/OMA | Native tự quyết định từng bước khi threshold còn breach, quote mất thì bỏ. Trình tự ràng buộc với roster quote đã khai báo. Exact venue cần authority cho lựa chọn hedge, ưu tiên instrument, vòng hủy lệnh và risk ladder thực. |
 | Option grid · OMA/Q121 | Pricing Black-76 deterministic ở từng observation cutoff, grid chỉ hoạt động với mark/FX đã committed. Premium quote/base dùng công thức riêng. Delta của premium base cần quantity và conversion chain đủ thẩm quyền để tham gia spot-in-use. Hiệu chỉnh curve và IV surface của venue, expiry/exercise và replay direct cần oracle bổ sung. |
+
+#### HP10 · Priority, collateral và funding schedule
+
+- `Bar1MPooledMaintenancePriorityV1` xếp hạng từ hai đến bốn arrival có
+  detection được liên kết. Các arrival cùng timestamp dùng thứ tự khai báo.
+  Nếu cùng quote, chỉ fill đã ghi sổ làm giảm depth. Native đánh giá lại
+  pool sau mỗi posting. Fill giữ quote ID và priority. Đổi thứ tự với 5
+  lots depth kiểm allocation 4+1 hoặc 3+2, còn 4 lots kiểm bucket cạn.
+- Pool hai market nhận tối đa bốn account gồm một trader và tối đa ba
+  collateral-only donor qua `additional_collateral_accounts`, dùng các
+  settlement wallet đã được định danh. Phép kiểm giữ tổng vốn góp cố định
+  và đối chiếu từng wallet, fee, NAV, thâm hụt maintenance và warm/cold.
+- Lịch funding của pool hai market nhận tối đa bốn cặp trong các phút
+  khác nhau. Cặp đầu có fixing sau detection đầu và ghi payment trước
+  arrival đầu. Native ghi signed cash vào wallet trader tại từng seal,
+  giữ capture, availability và receipt theo event gốc. Đối chiếu debit
+  và credit độc lập, entitlement, khóa receipt và cold restore.
 
 ### HP11 · Pending risk, COIN-M resting orders và dữ liệu venue
 

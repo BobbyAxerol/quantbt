@@ -134,7 +134,8 @@ def validate_active_maintenance_scope(component, inputs):
     if pool is None:
         validate_isolated_point_policy(component)
     else:
-        validate_bar1m_cross_margin(component, inputs.active_maintenance, cross, hedge=bool(hedge))
+        validate_bar1m_cross_margin(component, inputs.active_maintenance, cross, hedge=bool(hedge),
+                                    additional_collateral=getattr(inputs, "additional_collateral_accounts", ()))
     point_inputs = inputs.active_maintenance.point_risk
     _check(point_inputs.clock_origin_ns == inputs.clock_origin_ns
            and all(binding.requirement.instrument_id == inputs.instrument_id for binding in point_inputs.bindings)
@@ -258,6 +259,19 @@ def bind_active_maintenance(component, inputs):
     delayed = bind_bar1m_delayed_checks(checks, quotes.values(), execution_open_at=profile.execution_open_at,
                                        execution_end_at=profile.execution_end_at, as_of=component.as_of,
                                        allow_later_minute=bool(setups), allow_multiple=cross is not None or len(setups) == 2)
+    priority = getattr(active, "pooled_priority", None)
+    rank = {} if priority is None else {
+        event_id: index for index, event_id in enumerate(priority.arrival_event_ids, 1)
+    }
+    _check(not rank or (inputs.cross_margin_pool_id is not None
+           and (cross is not None or len(setups) == 2)
+           and rank.keys() == delayed.keys()
+           and all(row.kind == BAR1M_DETECTION_KIND for row in delayed.values())),
+           "BAR1M_RISK_PRIORITY", "pooled_priority", "rank the explicitly linked arrivals of a supported pool")
+    _check(all(left.available_at != right.available_at
+               or left.event_id in rank and right.event_id in rank
+               for left, right in zip(checks, checks[1:])),
+           "BAR1M_RISK_PRIORITY", "maintenance", "only ranked arrivals may share a decision clock")
     if setups:
         sides = {(scope.payload[0], scope.payload[1], order): side for scope in setups
                  for order, side in zip(scope.payload[2::2], scope.payload[3::2], strict=True)}
@@ -277,16 +291,24 @@ def bind_active_maintenance(component, inputs):
         points += hedge_points
     _check(all(point.event.event_id <= MAX_BAR1M_EXTERNAL_ID and point.event.source_id <= MAX_BAR1M_EXTERNAL_ID
                for point in points), "BAR1M_RISK_IDENTITY", "point_risk", "point identity exceeds the native order namespace")
-    bound_quotes = set()
+    bound_quotes = {}
     for mandate in checks:
         quote_ids = quotes.keys() & set(mandate.causes)
-        _check(len(quote_ids) <= 1 and not quote_ids & bound_quotes,
+        _check(len(quote_ids) <= 1 and all(
+            quote_id not in bound_quotes
+            or (mandate.event_id in rank and bound_quotes[quote_id].event_id in rank
+                and mandate.available_at == bound_quotes[quote_id].available_at)
+            for quote_id in quote_ids),
                "BAR1M_RISK_QUOTE", "executable_quotes", "a quote can fund at most one maintenance mandate")
         _bind_mandate(component, mandate, points, tuple(quotes[quote_id] for quote_id in quote_ids),
                       funding_by_minute, delayed.get(mandate.event_id))
-        bound_quotes.update(quote_ids)
-    _check(bound_quotes == quotes.keys(), "BAR1M_RISK_CAUSAL_ORDER", "maintenance.causes",
+        bound_quotes.update((quote_id, mandate) for quote_id in quote_ids)
+    _check(bound_quotes.keys() == quotes.keys(), "BAR1M_RISK_CAUSAL_ORDER", "maintenance.causes",
            "each explicit quote must bind one maintenance mandate")
+    if rank:
+        # Preserve the authored priority in the existing causal tape.
+        carry_sources = tuple(replace(row, microstep=rank[row.event_id])
+                              if row.event_id in rank else row for row in carry_sources)
     carry = component.carry_bundle if component.carry_bundle is not None else CarryBundle(())
     component = replace(component, order_bundle=replace(orders, opportunities=tuple(quotes.values())),
                         carry_bundle=replace(carry, events=carry_sources))

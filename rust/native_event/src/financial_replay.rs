@@ -5,9 +5,12 @@ use quantbt_engine::account::carry::{
     run_financial_carry_with_final_observer_v1,
 };
 use quantbt_engine::account::native_currency::{
-    FinancialObservationPlan, FinancialOperationKindV1, run_budgeted_financial_replay_v1,
+    FinancialObservationPlan, FinancialOperationKindV1, FinancialProductV1,
+    run_budgeted_financial_replay_v1,
 };
-use quantbt_engine::account::risk::{RiskMethodV1, declared_hedge_pool};
+use quantbt_engine::account::risk::{
+    RiskMethodV1, declared_binance_inverse_hedge, declared_hedge_pool,
+};
 use quantbt_engine::orders::execution_v1::{OrderActionV1, WorkingOrderHandoffV1};
 
 pub(crate) struct LoweredFinancialRequestV1 {
@@ -40,6 +43,15 @@ pub(crate) fn lower_request(
         .into_iter()
         .flatten()
         .any(|r| r.profiles.iter().any(|p| p.method.is_binance_account()));
+    let coin_hedge = initial
+        .as_ref()
+        .is_some_and(|request| declared_binance_inverse_hedge(request, &native.plan))
+        && carry.iter().flat_map(|bundle| &bundle.events).any(|row| {
+            matches!(
+                row.action,
+                CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
+            )
+        });
     let binance_takeover = carry.iter().flat_map(|bundle| &bundle.events).any(|event| {
         matches!(
             event.action,
@@ -99,6 +111,25 @@ pub(crate) fn lower_request(
                     CarryActionV1::Borrow { .. }
                     | CarryActionV1::Repay { .. }
                     | CarryActionV1::Accrue { .. } => !loan_authority,
+                    CarryActionV1::FundingEntitlement { instrument, .. } => {
+                        !binance_account
+                            || binance_takeover
+                            || native
+                                .plan
+                                .instruments
+                                .get(instrument.0 as usize)
+                                .is_none_or(|definition| {
+                                    definition.product != FinancialProductV1::Inverse
+                                })
+                    }
+                    CarryActionV1::FundingEntitlementBySide { .. }
+                    | CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_)) => {
+                        !coin_hedge
+                    }
+                    CarryActionV1::FundingPayment { .. }
+                    | CarryActionV1::FundingCorrection { .. } => {
+                        !binance_account || binance_takeover
+                    }
                     CarryActionV1::Recall { account, currency } => {
                         !initial.as_ref().is_some_and(|request| {
                             request.profiles.iter().any(|owner| {
@@ -122,6 +153,14 @@ pub(crate) fn lower_request(
                         OrderActionV1::OkxLiquidationCheckV1(_)
                         | OrderActionV1::OkxLiquidationSearchV1(_),
                     ) => !okx_options,
+                    CarryActionV1::Product(action) => {
+                        !okx_options
+                            || !action.supports_modeled_okx_expiry()
+                            || (!matches!(
+                                action,
+                                quantbt_engine::account::products::ProductActionV1::Payment { .. }
+                            ) && !event.fees.is_empty())
+                    }
                     _ => true,
                 })
         {
@@ -145,7 +184,7 @@ pub(crate) fn lower_request(
             crate::financial_transport::modeled_bar_features(request)?;
         let modeled = protection && maintenance && !cross_market;
         let single_market = native.plan.instruments.len() == 1
-            && native.plan.currencies.len() == if modeled { 2 } else { 1 };
+            && native.plan.currencies.len() == if modeled || coin_hedge { 2 } else { 1 };
         let invalid_scope = if modeled {
             !single_market || hedge_scope.len() > native.plan.accounts.len()
         } else {
@@ -195,7 +234,11 @@ pub(crate) fn lower_request(
                     return true;
                 };
                 native.plan.accounts.as_slice() != [profile.account]
-                    || profile.method != RiskMethodV1::Gross
+                    || if coin_hedge {
+                        !declared_binance_inverse_hedge(request, &native.plan)
+                    } else {
+                        profile.method != RiskMethodV1::Gross
+                    }
                     || !request.scenarios.is_empty()
             })
         {

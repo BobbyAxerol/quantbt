@@ -10,6 +10,7 @@ CAPABILITY = "financial_physical_hedge_v1"
 READBACK_CAPABILITY = "financial_physical_hedge_readback_v1"
 CROSS_POOL_CAPABILITY = "financial_cross_pool_hedge_v1"
 POOL_ROSTER_CAPABILITY = "financial_cross_pool_hedge_roster_v1"
+COIN_M_HEDGE_CAPABILITY = "financial_binance_coin_m_hedge_v1"
 MAX_HEDGE_SCOPES = 64
 BAR1M_CAPABILITY = "bar1m_physical_hedge_v1"
 BAR1M_DUAL_BRACKET_CAPABILITY = "bar1m_physical_hedge_dual_bracket_v1"
@@ -110,7 +111,7 @@ def _cross_pool(request, accounts):
 def required_capabilities(financial) -> tuple[str, ...]:
     from .financial_audit import FinancialAuditedReplayRequestV2
     from .order_execution import OrderExecutionBundle
-    from .risk import RiskProfile
+    from .risk import RiskProfile, uses_binance_account_margin
 
     events = () if financial.carry_bundle is None else financial.carry_bundle.events
     setup = hedge_setup(financial)
@@ -125,13 +126,19 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if (not 1 <= len(setup) <= MAX_HEDGE_SCOPES
             or sorted(row.event_id for row in setup) != list(range(SETUP_EVENT_ID, SETUP_EVENT_ID + len(setup)))):
         raise invalid("hedge replay requires a contiguous root hedge order sides roster")
-    roster = not bar1m and (len(setup) > 1 or len(financial.currencies) != 1
+    orders = financial.order_bundle
+    coin = (not bar1m and len(setup) == len(financial.accounts) == len(financial.instruments) == 1
+            and len(financial.currencies) == 2 and financial.instruments[0].product == "inverse"
+            and financial.instruments[0].settlement != financial.reporting_currency
+            and orders is not None and uses_binance_account_margin(orders.initial_risk))
+    roster = not (bar1m or coin) and (len(setup) > 1 or len(financial.currencies) != 1
                             or len(financial.instruments) != 1)
     if roster and len(financial.accounts) < 2:
         raise invalid("the expanded hedge roster requires a shared gross pool outside BAR1M")
     if (type(financial) is not FinancialAuditedReplayRequestV2
             or not financial.accounts or not financial.instruments
-            or any(item.product != "linear" or item.price_domain != "positive" for item in financial.instruments)
+            or any(item.product != ("inverse" if coin else "linear") or item.price_domain != "positive"
+                   for item in financial.instruments)
             or financial.opening_positions or financial.opening_reservations
             or financial.opening_transfer_claims or financial.product_bundle is not None
             or financial.observation_plan is not None):
@@ -149,7 +156,6 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if any(row.kind not in (FILL, "fee", "capital") for row in financial.operations):
         raise invalid("hedge root permits only side-aware fills and simple cash operations")
     trader = marker.payload[0]
-    orders = financial.order_bundle
     symbols = ({index: index for index in range(len(financial.instruments))} if orders is None else {
         item.symbol: item.instrument for item in orders.instruments if item.kind == "position"
     })
@@ -162,8 +168,10 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if any(row.kind == FILL and row.payload[:2] not in instruments for row in financial.operations):
         raise invalid("hedge fills must belong to the declared trader and instrument")
     allowed = {SETUP, ENTITLEMENT, MAINTENANCE, "funding_payment", "mark"}
-    if bar1m or roster:
+    if bar1m or roster or coin:
         allowed.add("fx")
+    if coin:
+        allowed.remove(MAINTENANCE)
     if bar1m:
         from .order_maintenance import BAR1M_DETECTION_KIND
 
@@ -201,6 +209,10 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if orders is not None and initial_risk is None:
         raise invalid("hedge orders require an initial single-account gross profile")
     capabilities = [CAPABILITY, READBACK_CAPABILITY]
+    if coin:
+        if orders.liquidity_bundle is not None:
+            raise invalid("COIN-M hedge requires ordinary scheduled execution")
+        capabilities.append(COIN_M_HEDGE_CAPABILITY)
     if roster:
         capabilities.append(POOL_ROSTER_CAPABILITY)
     if bar1m:
@@ -240,9 +252,10 @@ def required_capabilities(financial) -> tuple[str, ...]:
             if request is None:
                 continue
             if (len(request.profiles) != 1 or request.scenarios
-                    or type(request.profiles[0]) is not RiskProfile
                     or request.profiles[0].account != trader
-                    or request.profiles[0].method != "gross"):
+                    or (not uses_binance_account_margin(request) if coin else (
+                        type(request.profiles[0]) is not RiskProfile or request.profiles[0].method != "gross"
+                    ))):
                 raise invalid("hedge risk requires the single-account gross profile")
     if any(row.kind == ENTITLEMENT and row.available_at > row.economic_at for row in events):
         capabilities.append("historical_funding_entitlement_v1")

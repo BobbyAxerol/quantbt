@@ -737,9 +737,11 @@ impl FinancialAccountV1 {
         self.validate_position(account, instrument)?;
         if side != PositionSideV1::Net {
             let definition = &self.plan.instruments[instrument.0 as usize];
-            if definition.product != FinancialProductV1::Linear
-                || definition.price_domain
-                    != quantbt_domain::quantity_contract::PriceDomain::Positive
+            if !matches!(
+                definition.product,
+                FinancialProductV1::Linear | FinancialProductV1::Inverse
+            ) || definition.price_domain
+                != quantbt_domain::quantity_contract::PriceDomain::Positive
             {
                 return Err(FinancialErrorV1::InvalidInput("hedge position instrument"));
             }

@@ -680,6 +680,8 @@ impl CarrySessionV1 {
                         point_phase,
                         priority: if point_phase == 2 && self.hedge_order_sides().is_some() {
                             row.source_sequence
+                        } else if point_phase == 3 && row.microstep != 0 {
+                            u64::from(row.microstep)
                         } else {
                             row.event_id
                         },

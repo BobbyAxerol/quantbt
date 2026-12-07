@@ -126,6 +126,22 @@ def test_full_effective_period_books_the_declared_exact_rate(rounding, rate, exp
     assert result.native.balance_counts.tolist() == [200, 0, 0, 100, expected, 0, 0]
 
 
+@pytest.mark.parametrize("period", (1_000, 365 * DAY))
+def test_large_full_apy_period_cancels_time_ratio_before_multiplying(period):
+    principal = 1_000_000_000_000_000_003
+    rate = "0.210000000000000001"
+    expected = round(principal * Fraction(rate))
+    assert expected == 210_000_000_000_000_002
+    profile = event(0, "borrow_terms", (0, 0, period, 0, principal, 0, period), 0,
+                    rate=rate, law="effective_apy")
+    accrue = event(1, "accrue", (0, 0, 0), period)
+    body = request((profile, accrue), as_of=period,
+                   currencies=(FinancialCurrency("1e-8", rounding="half_even", principal_limit=principal),),
+                   opening_balances=((0, 0, (2 * principal, 0, 0, principal, 0, 0, 0)),))
+    result = run_financial_replay(body)
+    assert result.balance_counts.tolist() == [2 * principal, 0, 0, principal, expected, 0, 0]
+
+
 @pytest.mark.parametrize("rounding", ("exact", "floor", "ceiling", "half_even"))
 @pytest.mark.parametrize("rate,elapsed,bookings", (
     ("0.20", 2000, (44, 44, 44, 44)),

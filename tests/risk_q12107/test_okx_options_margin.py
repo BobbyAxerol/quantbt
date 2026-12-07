@@ -11,7 +11,9 @@ from quantbt.contracts._shared import content_digest
 from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_maintenance import maintenance_check
+from quantbt.core.product_lifecycle import ProductBundle, ProductEvent, ProductProfile
 from quantbt.core.risk import (
+    OKX_OPTION_EXPIRY_CAPABILITY,
     OKX_OPTIONS_MARGIN_CAPABILITY,
     CollateralSchedule,
     CollateralTier,
@@ -23,6 +25,7 @@ from quantbt.core.risk import (
     RiskProfile,
     RiskScenario,
 )
+from tests.algorithms_q12110.test_q12110_public import reports
 from tests.q12116.test_modeled_immediate_match_frontier import _command, _event, _fills, _quote
 from tests.q12116.test_native_maintenance_price_grid import _simulate
 from tests.q12116.test_oma_joint_funding_risk import _rows
@@ -124,6 +127,57 @@ def test_option_working_margin_cap_rejects_excess_and_premium_posts_once_across_
     assert risk.maintenance_margin == 34.5
     balance, = _rows(filled, "account.terminal_balances")
     assert (balance["available"], balance["reserved"]) == (80, 0)
+
+
+def test_okx_cash_expiry_retires_order_and_pays_fixed_claim_after_restore():
+    option = ProductProfile(0, "premium_call", 1, 1, 10, 8, 10, 10, 14, strike="100")
+    definition = ProductEvent(301, "definition", (), 1, 1, 2501, 0, profile=option)
+    fixing = ProductEvent(302, "fixing", (0, 8, 10, 1), 10, 12, 2501, 1, value="120")
+    expiry = ProductEvent(303, "expiry_retire_orders_v1", (0, 0, 302, 1), 10, 12, 2501, 2,
+                          causes=(302,), received_at=15)
+    payment = ProductEvent(304, "payment", (303, 40), 16, 16, 2501, 3,
+                            causes=(303,), fees=((1, 2, 123),))
+    orders = (_command(40, 4, 0, 1, 1, 9, reduce_only=True),
+              _command(41, 11, 0, 1, 1, 9, reduce_only=True))
+
+    def at(horizon):
+        body = option_portfolio(horizon=horizon, orders=tuple(row for row in orders if row.available_at <= horizon)).financial
+        events = tuple(row for row in (definition, fixing, expiry, payment) if row.available_at <= horizon)
+        return FinancialExecutionRequestV1(financial=replace(body, product_bundle=ProductBundle(events)))
+
+    prefix, final = at(9), at(20)
+    assert OKX_OPTION_EXPIRY_CAPABILITY in final.handshake.required_capabilities
+    with NativeFinancialStreamSessionV2(prefix) as owner:
+        _advance(owner)
+        before = owner.result()
+        assert _order_state(before, 40)[:2] == (0, 1)
+        balance, = _rows(before, "account.terminal_balances")
+        assert (balance["available"], balance["reserved"]) == (91, 9)
+        checkpoint = owner.checkpoint(caller_schema="test.okx.option-expiry", caller_state=b"working")
+    cold, caller = NativeFinancialStreamSessionV2.restore(prefix, checkpoint,
+        expected_sha256=sha256(checkpoint).hexdigest(), caller_schema="test.okx.option-expiry")
+    with cold:
+        assert caller == b"working"
+        cold.append(final, expected_generation=0)
+        _advance(cold)
+        completed = cold.result(finalize=True)
+
+    pending = _simulate(at(14))
+    balance, = _rows(pending, "account.terminal_balances")
+    assert (balance["available"], balance["reserved"], balance["payable"]) == (100, 0, 40)
+    assert point(pending).position_lots == ((0, 0), (1, 1))
+
+    for result in (completed, _simulate(final)):
+        assert not _fills(result)
+        assert point(result).position_lots == ((0, 0), (1, 1))
+        assert point(result).maintenance_margin == 6
+        balance, = _rows(result, "account.terminal_balances")
+        assert (balance["available"], balance["reserved"], balance["payable"]) == (58, 0, 0)
+        assert [row["count"] for row in _rows(result, "account.fees")] == [2]
+        retired, = [row for row in reports(result) if row["reason"] == "PRODUCT_EXPIRY_RETIREMENT"]
+        assert (retired["order_id"], retired["economic_at"], retired["received_at"]) == (40, 10, 15)
+        rejected, = [row for row in reports(result) if row["order_id"] == 41]
+        assert rejected["reason"] == "product is not tradable at this frontier"
 
 
 @pytest.mark.parametrize("changed_mark,floor", ((True, 10000), (False, 3)))

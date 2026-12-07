@@ -61,20 +61,29 @@ pub(super) fn source(
             "order-risk observations require bounded gross risk in declared NAV numeraire",
         ));
     }
+    let accounts = &native.plan.accounts;
     let pooled_bar = if source == OrderRiskObservationSourceV1::CommittedCarryPricesV2
-        && matches!((native.plan.accounts.as_slice(), risk.profiles.as_slice()),
-            ([trader, collateral], [active, member]) if *trader != *collateral
-                && active.account == *trader && member.account == *collateral
-                && matches!((&active.method, &member.method),
-                    (RiskMethodV1::CrossGross(a), RiskMethodV1::CrossGross(b)) if a == b))
+        && (2..=4).contains(&accounts.len())
+        && accounts
+            .iter()
+            .collect::<std::collections::BTreeSet<_>>()
+            .len()
+            == accounts.len()
+        && matches!(risk.profiles.first().map(|profile| &profile.method),
+            Some(RiskMethodV1::CrossGross(pool)) if risk.profiles.len() == accounts.len()
+                && risk.profiles.iter().zip(accounts).all(|(profile, account)|
+                    profile.account == *account && profile.method == RiskMethodV1::CrossGross(*pool)))
         && let Some(liquidity) = optional_attr(bundle, "liquidity_bundle")?.filter(|v| !v.is_none())
     {
-        crate::financial_transport::modeled_bar_maintenance_fidelity(
-            &liquidity
-                .getattr("profile")?
-                .getattr("fidelity")?
-                .extract::<String>()?,
-        )
+        let fidelity = liquidity
+            .getattr("profile")?
+            .getattr("fidelity")?
+            .extract::<String>()?;
+        if accounts.len() == 2 {
+            crate::financial_transport::modeled_bar_maintenance_fidelity(&fidelity)
+        } else {
+            fidelity == crate::financial_transport::MODELED_BAR_CROSS_MARKET
+        }
     } else {
         false
     };

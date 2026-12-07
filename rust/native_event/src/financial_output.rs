@@ -621,6 +621,9 @@ impl FinancialReplayOutputCore {
                 proof.set_item("quote_source_sequence", maintenance.quote_source_sequence)?;
                 proof.set_item("quote_available_at", maintenance.quote_available_at)?;
                 proof.set_item("quote_received_at", maintenance.quote_received_at)?;
+                if maintenance.priority != 0 {
+                    proof.set_item("priority", maintenance.priority)?;
+                }
                 row.set_item("maintenance", proof)?;
             }
             rows.append(row)?;

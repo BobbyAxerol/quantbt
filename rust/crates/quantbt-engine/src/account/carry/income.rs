@@ -4,6 +4,7 @@ use crate::account::native_currency::*;
 use crate::orders::execution_v1::{OrderActionV1, OrderInstrumentKindV1};
 use crate::session::causal_clock::ActorV1;
 use quantbt_domain::ids::{AccountId, InstrumentId};
+use quantbt_domain::quantity_contract::ExactDecimalV1;
 use std::collections::BTreeMap;
 
 pub(super) const FUNDING_CAUSAL_HISTORY: FinancialErrorV1 =
@@ -22,6 +23,34 @@ pub(super) fn validate_funding_correction_clock(
 }
 
 type FixingScope = (AccountId, InstrumentId, i64);
+
+fn funding_payment_count(
+    instrument: &FinancialInstrumentV1,
+    spec: &NativeCurrencySpecV1,
+    source: &FundingEntitlementV1,
+    rate: ExactDecimalV1,
+) -> FinancialResult<i64> {
+    let lots = negate(source.lots)?;
+    let quantity = instrument.quantity_quantum.step();
+    let multiplier = instrument.multiplier;
+    match instrument.product {
+        FinancialProductV1::Linear => Ok(spec.quantum.product_ratio_count(
+            &[quantity, multiplier, source.reference, rate],
+            lots,
+            1,
+            spec.rounding,
+        )?),
+        FinancialProductV1::Inverse => Ok(spec.quantum.product_divided_count(
+            &[quantity, multiplier, rate],
+            lots,
+            source.reference,
+            spec.rounding,
+        )?),
+        FinancialProductV1::Premium => Err(FinancialErrorV1::InvalidInput(
+            "option positions cannot claim futures funding",
+        )),
+    }
+}
 
 fn net_fixing_anchors(
     request: &FinancialReplayRequestV1,
@@ -76,6 +105,10 @@ pub(super) fn validate_side_funding_ingress(
     let symbols = bundle.events.iter().find_map(|row| match &row.action {
         A::Order(OrderActionV1::Configure { instruments, .. }) => Some(instruments),
         _ => None,
+    });
+    let coin_hedge = bundle.events.iter().any(|row| {
+        matches!(&row.action, A::Order(OrderActionV1::Configure { risk: Some(risk), .. })
+            if crate::account::risk::declared_binance_inverse_hedge(risk, &request.plan))
     });
     let hedge_scopes: std::collections::BTreeSet<_> = bundle
         .events
@@ -139,11 +172,14 @@ pub(super) fn validate_side_funding_ingress(
                         .plan
                         .instruments
                         .get(instrument.0 as usize)
-                        .is_none_or(|item| item.product != FinancialProductV1::Linear)
+                        .is_none_or(|item| {
+                            item.product != FinancialProductV1::Linear
+                                && !(coin_hedge && item.product == FinancialProductV1::Inverse)
+                        })
                     || decimal_float(*reference)? <= 0.0
                 {
                     return Err(FinancialErrorV1::InvalidInput(
-                        "physical-side funding requires the declared linear hedge trader",
+                        "physical-side funding requires a declared futures hedge trader",
                     ));
                 }
                 let key = position_key_v1(*account, *instrument, *position_side)?;
@@ -440,9 +476,21 @@ impl CarrySessionV1 {
                     .get(instrument.0 as usize)
                     .ok_or(FinancialErrorV1::UnknownInstrument)?;
                 self.balance(*account, spec.settlement)?;
-                if spec.product != FinancialProductV1::Linear || decimal_float(*reference)? <= 0.0 {
+                let inverse_binance = spec.product == FinancialProductV1::Inverse
+                    && self
+                        .order_execution
+                        .as_ref()
+                        .and_then(|owner| owner.risk.as_ref())
+                        .is_some_and(|risk| {
+                            risk.profiles.iter().any(|profile| {
+                                profile.account == *account && profile.method.is_binance_account()
+                            })
+                        });
+                if (spec.product != FinancialProductV1::Linear && !inverse_binance)
+                    || decimal_float(*reference)? <= 0.0
+                {
                     return Err(FinancialErrorV1::InvalidInput(
-                        "funding needs linear entitlement and valid reference",
+                        "funding needs a qualified futures entitlement and positive reference",
                     ));
                 }
                 let key = position_key_v1(*account, *instrument, position_side)?;
@@ -500,17 +548,7 @@ impl CarrySessionV1 {
                     split_position_key_v1((source.account, source.instrument))?;
                 let instrument = &self.account.plan.instruments[instrument.0 as usize];
                 let spec = self.spec(instrument.settlement)?;
-                let count = spec.quantum.product_ratio_count(
-                    &[
-                        instrument.quantity_quantum.step(),
-                        instrument.multiplier,
-                        source.reference,
-                        *rate,
-                    ],
-                    negate(source.lots)?,
-                    1,
-                    spec.rounding,
-                )?;
+                let count = funding_payment_count(instrument, spec, source, *rate)?;
                 if count != 0 {
                     operations.push(Self::operation(
                         event,
@@ -565,17 +603,7 @@ impl CarrySessionV1 {
                     split_position_key_v1((source.account, source.instrument))?;
                 let instrument = &self.account.plan.instruments[instrument.0 as usize];
                 let spec = self.spec(instrument.settlement)?;
-                let corrected = spec.quantum.product_ratio_count(
-                    &[
-                        instrument.quantity_quantum.step(),
-                        instrument.multiplier,
-                        source.reference,
-                        *rate,
-                    ],
-                    negate(source.lots)?,
-                    1,
-                    spec.rounding,
-                )?;
+                let corrected = funding_payment_count(instrument, spec, source, *rate)?;
                 let delta = corrected
                     .checked_sub(old.amount)
                     .ok_or(FinancialErrorV1::Overflow)?;

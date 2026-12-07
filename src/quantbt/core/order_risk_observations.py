@@ -172,6 +172,13 @@ def recorded_linear_product_risk_capabilities(request):
     retires_orders = any(event.kind == 'expiry_retire_orders_v1' for event in products.events)
     if orders is None or type(orders.risk_observation_plan) is not RecordedOrderRiskObservationPlanV1:
         if retires_orders:
+            from .risk import uses_okx_account_margin, uses_okx_options_margin
+
+            if (orders is not None and type(orders.risk_observation_plan) is OrderRiskObservationPlanV2
+                    and (uses_okx_options_margin(orders.initial_risk)
+                         or uses_okx_account_margin(orders.initial_risk))):
+                # The venue capability gate validates this separate lifecycle.
+                return ()
             raise ValueError('product expiry retirement requires recorded gross order risk authority')
         return ()
     if any(event.kind not in ('definition', 'fixing', 'expiry', 'payment', 'authorize_fill_restatement_v3',

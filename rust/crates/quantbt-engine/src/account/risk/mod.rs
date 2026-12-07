@@ -1,6 +1,7 @@
 //! Q121-07 fixed-snapshot risk; execution integration remains Q121-08/11/12.
 mod assessment;
 mod binance_account;
+pub use binance_account::declared_binance_inverse_hedge;
 mod cache;
 mod envelope;
 mod liquidity;

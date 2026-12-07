@@ -9,7 +9,7 @@ from ..contracts.bar1m import MODELED_BAR_PATH_LIFECYCLE_POLICY
 from ..core.carry import CarryBundle, FUNDING_PAIR_KINDS
 from ..core.financial_hedge import (
     BAR1M_CAPABILITY as HEDGE_BAR1M, BAR1M_POOL_DELAY_CAPABILITY, BAR1M_POOL_ROSTER_CAPABILITY,
-    bar1m_hedge_profile, hedge_setup,
+    MAINTENANCE as HEDGE_MAINTENANCE, bar1m_hedge_profile, hedge_setup,
 )
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_execution_binding import prepare_financial_binding
@@ -26,9 +26,13 @@ from ..core.liquidity_execution import (
 from ..core.order_execution import FEEDBACK_POLICIES
 from ..core.order_maintenance import (
     BAR1M_CROSS_MINUTE_CAPABILITY, BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+    BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY,
     BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY,
     BAR1M_DETECTION_KIND,
+    BAR1M_POOLED_PRIORITY_CAPABILITY,
+    KIND as MAINTENANCE,
 )
+from ..core.risk import BAR1M_EXPANDED_POOL_CAPABILITY
 from ..optimization.work_capture import _safe_note
 from ..planning.bar1m import CONTRACT, PreparedBar1MCloseV1
 from ._financial_callback import dispatch_callback
@@ -163,12 +167,23 @@ def _validate_plan(prepared):
     if (provenance.get("native_cross_pool_multi_delay") != multi_delay_capability
             or (multi_delay_capability is not None and multi_delay_capability not in capabilities)):
         raise ValueError("BAR1M continuation multiple cross-pool maintenance policy mismatch")
+    priority = tuple(row.event_id for row in sorted(component.carry_bundle.events, key=lambda row: row.microstep)
+                     if row.microstep > 0 and row.kind in (MAINTENANCE, HEDGE_MAINTENANCE))
+    if (provenance.get("native_pooled_maintenance_priority") != (priority or None)
+            or bool(priority) != (BAR1M_POOLED_PRIORITY_CAPABILITY in capabilities)
+            or provenance.get("native_collateral_only_accounts") != (
+                component.accounts[1:] if BAR1M_EXPANDED_POOL_CAPABILITY in capabilities else None)):
+        raise ValueError("BAR1M continuation pooled maintenance priority or collateral roster mismatch")
     funded_cross_pool = delayed_cross_pool and any(
         event.kind in FUNDING_PAIR_KINDS for event in component.carry_bundle.events)
     funding_capability = BAR1M_CROSS_POOL_FUNDING_CAPABILITY if funded_cross_pool else None
     if (provenance.get("native_cross_pool_funding") != funding_capability
             or (funding_capability is not None and funding_capability not in capabilities)):
         raise ValueError("BAR1M continuation cross-pool funding policy mismatch")
+    funding_schedule = (BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY
+                        if BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY in capabilities else None)
+    if provenance.get("native_cross_pool_funding_schedule") != funding_schedule:
+        raise ValueError("BAR1M continuation cross-pool funding schedule mismatch")
     contract = CONTRACT if active_maintenance is None else MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY
     if (plan.contract_id != contract or plan != replace(plan, plan_fingerprint="").with_fingerprint()
             or plan.request_fingerprint != binding.request_identity

@@ -20,8 +20,10 @@ BAR1M_DELAYED_CAPABILITY = "bar1m_delayed_maintenance_v1"
 BAR1M_CROSS_MINUTE_CAPABILITY = "bar1m_cross_minute_maintenance_v1"
 BAR1M_CROSS_POOL_DELAYED_CAPABILITY = "bar1m_cross_pool_delayed_maintenance_v1"
 BAR1M_CROSS_POOL_FUNDING_CAPABILITY = "bar1m_cross_pool_funding_v1"
+BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY = "bar1m_cross_pool_funding_schedule_v1"
 BAR1M_MULTI_SETTLEMENT_CAPABILITY = "bar1m_cross_pool_multi_settlement_v1"
 BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY = "bar1m_cross_pool_multi_delay_v1"
+BAR1M_POOLED_PRIORITY_CAPABILITY = "bar1m_pooled_maintenance_priority_v1"
 BAR1M_DETECTION_KIND = "bar1m_maintenance_detection_v1"
 MAX_BAR1M_MAINTENANCE_CHECKS = 8
 _MINUTE_NS = 60_000_000_000
@@ -170,6 +172,42 @@ def bind_bar1m_delayed_checks(checks, quotes, *, execution_open_at, execution_en
     return by_arrival
 
 
+def pooled_funding_capabilities(funding, detections, *, start, as_of):
+    """Bind the first paid pair before its arrival and any later minute pairs."""
+    minutes = {}
+    for row in funding:
+        offset, intraminute = divmod(row.available_at - start, _MINUTE_NS)
+        window = minutes.setdefault(offset, {})
+        if not intraminute or row.kind in window:
+            raise ValueError("BAR1M_POOL_FUNDING_CLOCK: one fixing and payment are allowed in each funding minute")
+        window[row.kind] = row
+    if not minutes:
+        return ()
+    first = min(minutes)
+    first_rows = minutes[first]
+    fixing = first_rows.get("funding_entitlement")
+    payment = first_rows.get("funding_payment")
+    arrival = min(detection.payload[8] for detection in detections)
+    detection_at = min(detection.available_at for detection in detections)
+    if (len(minutes) > MAX_BAR1M_MAINTENANCE_CHECKS // 2 or fixing is None
+            or not detection_at < fixing.available_at < arrival
+            or payment is not None and payment.available_at >= arrival
+            or as_of >= arrival and payment is None):
+        raise ValueError("BAR1M_POOL_FUNDING_CLOCK: the first fixing and payment must follow detection and precede arrival")
+    for offset, rows in minutes.items():
+        fixing = rows.get("funding_entitlement")
+        payment = rows.get("funding_payment")
+        if (fixing is None
+                or payment is not None and (payment.payload != (fixing.event_id,)
+                                            or payment.economic_at <= fixing.available_at)
+                or payment is None and as_of >= start + (offset + 1) * _MINUTE_NS):
+            raise ValueError("BAR1M_POOL_FUNDING_CLOCK: bind complete funding pairs in each sealed minute")
+    base = (BAR1M_CROSS_POOL_FUNDING_CAPABILITY,)
+    if len(minutes) > 1 or first != (arrival - start) // _MINUTE_NS:
+        return (*base, BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY)
+    return base
+
+
 def required_capabilities(request):
     from .liquidity_execution import MODELED_BAR_PATH_MAINTENANCE_FIDELITIES, ModeledBarPathCrossMarketProfileV1
 
@@ -220,7 +258,8 @@ def required_capabilities(request):
     symbols = {binding.symbol:binding for binding in orders.instruments}
     rules = {profile.account:profile for profile in orders.initial_risk.profiles}
     seen_events = {}
-    occupied_frontiers = set()
+    occupied_frontiers = {}
+    ranked_arrivals = {}
     quote_by_event = {row.event_id: row for row in orders.opportunities}
     owned_quotes = set()
     binance_cancel = False
@@ -272,9 +311,17 @@ def required_capabilities(request):
         group = ((True, profile.pool_id) if portfolio or type(profile) is CrossMarginRiskProfileV1
                  else (False, account))
         key = group, event.available_at
-        if key in occupied_frontiers or order in occupied_orders or task in occupied_tasks or command in occupied_commands:
+        rank = event.microstep if active_bar else 0
+        if rank:
+            if (type(rank) is not int or not 1 <= rank <= MAX_BAR1M_MAINTENANCE_CHECKS // 2
+                    or rank in ranked_arrivals or not group[0] or event.kind == BAR1M_DETECTION_KIND):
+                raise ValueError("BAR1M_RISK_PRIORITY: invalid ranked maintenance arrival")
+            ranked_arrivals[rank] = event.event_id
+        priorities = occupied_frontiers.setdefault(key, set())
+        if ((priorities and (not rank or 0 in priorities or rank in priorities))
+                or order in occupied_orders or task in occupied_tasks or command in occupied_commands):
             raise ValueError("maintenance IOC identities and risk-group frontiers must be distinct")
-        occupied_frontiers.add(key)
+        priorities.add(rank)
         occupied_orders.add(order)
         occupied_tasks.add(task)
         occupied_commands.add(command)
@@ -297,8 +344,13 @@ def required_capabilities(request):
             as_of=request.as_of, allow_later_minute=bool(hedge),
             allow_multiple=pooled and (joint or len(hedge) == 2),
         )
+        if ranked_arrivals and (not cross_minute or not pooled or not (joint or len(hedge) == 2)
+                                or not set(ranked_arrivals.values()) <= delayed.keys()):
+            raise ValueError("BAR1M_RISK_PRIORITY: ranking requires explicitly linked pooled arrivals")
         if delayed or cross_minute:
             capabilities = (CAPABILITY, BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY)
+            if ranked_arrivals:
+                capabilities += (BAR1M_POOLED_PRIORITY_CAPABILITY,)
             if pooled or joint:
                 if not (pooled and cross_minute and (joint or hedge)):
                     raise ValueError("BAR1M_RISK_DELAY: shared gross risk requires an explicit cross-minute link")
@@ -316,15 +368,8 @@ def required_capabilities(request):
                 joint_capabilities = (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY,
                                       BAR1M_CROSS_POOL_DELAYED_CAPABILITY, *settlement_caps, *multi_delay_caps)
                 funding = tuple(row for row in carry.events if row.kind in FUNDING_PAIR_KINDS)
-                if funding:
-                    arrival_at = min(detection.payload[8] for detection in detections)
-                    arrival_open = start + ((arrival_at - start) // _MINUTE_NS) * _MINUTE_NS
-                    if (len({row.kind for row in funding}) != len(funding)
-                            or any(not arrival_open < row.available_at < arrival_at for row in funding)
-                            or (request.as_of >= arrival_at and len(funding) != 2)):
-                        raise ValueError("BAR1M_POOL_FUNDING_CLOCK: one fixing and payment must precede arrival in its minute")
-                    return (*joint_capabilities, BAR1M_CROSS_POOL_FUNDING_CAPABILITY)
-                return joint_capabilities
+                return (*joint_capabilities, *pooled_funding_capabilities(
+                    funding, detections, start=start, as_of=request.as_of))
             return (*capabilities, BAR1M_CROSS_MINUTE_CAPABILITY) if cross_minute else capabilities
         return (CAPABILITY, BAR1M_REPEATED_CAPABILITY, *settlement_caps)
     sequence_caps = (VENUE_LIQUIDATION_SEQUENCE_CAPABILITY,) if owned_quotes else ()

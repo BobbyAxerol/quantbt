@@ -22,6 +22,7 @@ from ..core.liquidity_execution import (
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionBundle
 from ..core.order_maintenance import (
     BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+    BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY,
     BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY, BAR1M_DETECTION_KIND,
     KIND as MAINTENANCE_KIND,
 )
@@ -198,7 +199,8 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         inputs.__post_init__()
     _check(type(component) is FinancialAuditedReplayRequestV2
            and type(orders) is OrderExecutionBundle and len(orders.instruments) == (1 if cross is None else 2)
-           and len(component.accounts) == (1 if pool is None else 2)
+           and len(component.accounts) == (1 if pool is None else
+                                           2 + len(getattr(inputs, "additional_collateral_accounts", ())))
            and orders.instruments[0].kind == ("position" if active else "spot")
            and component.admission == "model_proposal" and component.retention == "audit",
            "UNSUPPORTED_BAR1M_SCOPE", "financial_request", "expected the account roster for the explicitly declared profile")
@@ -366,6 +368,11 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
             provenance.update(scope="EXECUTION_LINEAR_SHARED_GROSS_POOL_MODELED_PATH_ACTIVE_MAINTENANCE",
                               native_margin_pool_id=pool, native_trading_account=component.accounts[0],
                               native_collateral_only_account=component.accounts[1])
+            if getattr(inputs, "additional_collateral_accounts", ()):
+                provenance["native_collateral_only_accounts"] = component.accounts[1:]
+        priority = getattr(inputs.active_maintenance, "pooled_priority", None)
+        if priority is not None:
+            provenance["native_pooled_maintenance_priority"] = priority.arrival_event_ids
         if HEDGE_BAR1M in required:
             provenance.update(scope="EXECUTION_LINEAR_PHYSICAL_HEDGE_MODELED_PATH",
                               native_physical_hedge=HEDGE_BAR1M)
@@ -390,6 +397,8 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
                     scope="EXECUTION_LINEAR_TWO_MARKET_SHARED_GROSS_POOL_FUNDED_DELAYED_MAINTENANCE",
                     native_cross_pool_funding=BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
                 )
+            if BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY in required:
+                provenance["native_cross_pool_funding_schedule"] = BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY
     plan = ExecutionPlan(contract, WorkloadClass.PYTHON_CALLBACK, BackendKind.RUST,
         BackendDecisionReason.EXPLICIT_RUST_CERTIFIED, StrategyMode.PYTHON_CALLBACK_COMPAT, RunProfile.AUDIT,
         OutputRequirements(dense_paths=PathMask.NONE, fill_detail=DetailLevel.FULL, event_detail=DetailLevel.FULL,

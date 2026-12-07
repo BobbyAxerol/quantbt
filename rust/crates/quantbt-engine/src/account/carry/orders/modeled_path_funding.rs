@@ -98,19 +98,25 @@ pub(super) fn validate_modeled_funding_ingress(
         }
     }
     if shared_pool && !hedge && !minutes.is_empty() {
-        let arrivals = bundle.events.iter().filter_map(|event| match event.action {
-            CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 {
-                arrival_at,
-                ..
-            }) => Some(arrival_at),
-            _ => None,
-        });
-        let arrival = arrivals.min().ok_or(FUNDING)?;
-        let ((offset, _), (entitlement, payment)) = minutes.first_key_value().ok_or(FUNDING)?;
+        let links = || {
+            bundle.events.iter().filter_map(|event| match event.action {
+                CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 {
+                    arrival_at,
+                    ..
+                }) => Some((event.available_at, arrival_at)),
+                _ => None,
+            })
+        };
+        let arrival = links().map(|(_, arrival)| arrival).min().ok_or(FUNDING)?;
+        let detection = links()
+            .map(|(detection, _)| detection)
+            .min()
+            .ok_or(FUNDING)?;
+        let (_, (entitlement, payment)) = minutes.first_key_value().ok_or(FUNDING)?;
         if request.plan.instruments.len() != 2
-            || minutes.len() != 1
-            || minute(arrival) != Some(*offset)
-            || entitlement.is_none_or(|row| row.available_at >= arrival)
+            || minutes.len() > 4
+            || entitlement
+                .is_none_or(|row| !(detection < row.available_at && row.available_at < arrival))
             || payment.is_some_and(|(row, _)| row.available_at >= arrival)
             || (request.valuation.as_of >= arrival && payment.is_none())
         {

@@ -226,6 +226,41 @@ def resume_credit(prefix, final, *, advance=_advance):
         return before, cold.result(finalize=True)
 
 
+@pytest.mark.parametrize("maximum_age", (6, 50), ids=("expired", "current"))
+def test_cash_reserved_above_maker_bound_remains_in_reduce_only_envelope(maximum_age):
+    book = depth(2, 89)
+    snapshot = replace(book.events[0], levels=(*book.events[0].levels,
+        LiquidityExecutionLevel(side=-1, price_ticks=90, lots=1)))
+    trade = replace(snapshot, event_id=801, source_sequence=2, sequence=2, previous_sequence=1,
+        economic_at=14, available_at=14, received_at=14, kind="trade", levels=(),
+        trade_id=200, aggressor_side=1, price_ticks=90, lots=3)
+    book = replace(book, events=(snapshot, trade))
+    commands = (place(40, 4, 1), place(41, 10, 1))
+
+    def at(horizon):
+        body = request(horizon, commands, maximum_age=maximum_age, maker_rate="1", book=book, lots=1).financial
+        balances = tuple((account, currency, (30, *counts[1:]) if currency == 1 else counts)
+                         for account, currency, counts in body.opening_balances)
+        return FinancialExecutionRequestV1(financial=replace(body, opening_balances=balances))
+
+    initial, cold = resume_credit(at(8), at(13))
+    assert settlement(initial) == (18, 12, 0)
+    for pending in (cold, _simulate(at(13))):
+        assert settlement(pending) == (18, 12, 0)
+        assert _order_state(pending, 40)[:2] == (0, 1)
+        assert _order_state(pending, 41)[:2] == (0, 0)
+        rejection, = [row for row in reports(pending) if row["order_id"] == 41]
+        assert rejection["reason"] == "pending reduce-only completion requires path-dependent sizing"
+        assert not draws(pending)
+
+    _, cold = resume_credit(at(8), at(20))
+    for filled in (cold, _simulate(at(20))):
+        assert settlement(filled) == (19, 0, 0)
+        assert _fills(filled) == [(40, 0, 14, -1, "90")]
+        assert [row["count"] for row in _rows(filled, "account.fees")] == [1]
+        assert not draws(filled)
+
+
 def test_expired_pending_credit_does_not_cancel_a_cash_funded_exit():
     buy = _command(39, 4, 0, 1, 2, 100)
     exit_order = place(40, 5, 1)

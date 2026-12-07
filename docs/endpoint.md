@@ -2946,6 +2946,37 @@ opportunities require identical maker and taker schedules for preflight.
 
 [HP14 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--credit-cho-gtc-và-depth-book).
 
+#### COIN-M funding and OKX option expiry
+
+- A `BinanceAccountRiskProfileV1` replay can post COIN-M funding using
+  an explicit entitlement and fixing mark. The native ledger uses the
+  signed position at the fixing, multiplies its contracts by their
+  face value, and divides by the fixing mark before applying the
+  rate and rounding in settlement coin. A later correction posts
+  the difference once against the same entitlement. Discovery of a
+  fixing after a trade retains the position at the fixing cutoff.
+  [Binance funding rules](https://www.binance.com/en-AE/support/faq/detail/360033525031).
+- For one inverse contract, one trader and distinct reporting and
+  settlement currencies, use `hedge_order_sides` with scheduled
+  ordinary orders and `funding_entitlement_by_side` for each open
+  side. Initial and maintenance margin use the sum of absolute side
+  sizes. Funding uses each side's signed size and shares the coin
+  wallet. Supply bill order and source clocks in the carry tape.
+  This profile covers ordinary fills, scoped reduce-only and
+  checkpoint replay. Maintenance takeover and detached attribution
+  keep their existing profile limits.
+- With `OkxOptionsRiskProfileV1` and scheduled ordinary orders,
+  use a `ProductBundle` to declare a cash-settled call or put, its
+  final fixing, an expiry retirement with pending settlement, and
+  the subsequent payment. The trade cutoff closes the option to
+  new orders. Retirement releases working-order reserves and
+  creates the payable or receivable, with its own report clock.
+  Payment settles the claim and any explicit fee in the option's
+  settlement currency. The original stress observation remains
+  subject to its freshness policy. The expired option contributes
+  zero position exposure after retirement.
+  [OKX option exercise rules](https://www.okx.com/en-us/help/iv-introduction-to-delivery-exercise-rules-6-20-2022).
+
 
 ## Multi-Symbol Portfolio
 

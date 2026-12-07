@@ -29,7 +29,7 @@ impl CarrySessionV1 {
         request.frame =
             Self::project_live_risk_frame_v2(&request.frame, &self.frame, self.frame.as_of)?;
         if !self.state.products.managed.is_empty() {
-            request.frame = self.product_frame(&self.state, &request.frame, self.frame.as_of);
+            request.frame = self.product_order_risk_frame(&request, self.frame.as_of);
         }
         let order_start = request.commitments.len();
         if request

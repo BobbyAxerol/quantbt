@@ -6,12 +6,16 @@ import json
 import pytest
 
 from quantbt.backends.bar1m_stream_adapter import Bar1MCloseStreamV1
-from quantbt.contracts.bar1m import Bar1MExecutableQuoteV1
+from quantbt.contracts.bar1m import Bar1MExecutableQuoteV1, Bar1MPooledMaintenancePriorityV1
 from quantbt.contracts.point_risk import PointRiskSourceBindingV1
 from quantbt.core.financial_hedge import BAR1M_POOL_MULTI_DELAY_CAPABILITY, hedge_order_sides
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_execution import FEEDBACK_POLICIES
-from quantbt.core.order_maintenance import BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY, BAR1M_MULTI_SETTLEMENT_CAPABILITY
+from quantbt.core.order_maintenance import (
+    BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY, BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY, BAR1M_MULTI_SETTLEMENT_CAPABILITY,
+    BAR1M_POOLED_PRIORITY_CAPABILITY,
+)
+from quantbt.core.risk import BAR1M_EXPANDED_POOL_CAPABILITY
 from quantbt.planning.bar1m import prepare_bar1m_close
 from tests.contracts.test_oma_minute_resolution import START, bundle, row
 
@@ -262,3 +266,171 @@ def test_one_funding_payment_precedes_both_iocs_in_the_two_settlement_pool():
     assert [row["available"] for row in _rows(result, "account.terminal_balances")
             if row["account"] == 0] == [120, 23]
     assert [row["fill_delta_lots"] for row in fills(result) if row["order_id"] in (ARRIVAL_ORDER, 302)] == [4, 3]
+
+
+def ranked_shared_depth(*, depth, reverse=False, simultaneous=True, first_limit=95, first_maximum_lots=4):
+    request, market = two_settlements_two_latches(share_quote=True)
+    active = market.active_maintenance
+    second_detection, first, second = active.additional_checks
+    first = replace(first, payload=(*first.payload[:5], first_maximum_lots, first_limit))
+    detection = active.maintenance
+    detection = replace(detection, payload=(
+        *detection.payload[:5], first_maximum_lots, first_limit, *detection.payload[7:],
+    ))
+    if simultaneous:
+        second = replace(second, economic_at=first.economic_at, available_at=first.available_at,
+                         received_at=first.received_at)
+        second_detection = replace(second_detection, payload=(*second_detection.payload[:-1], second.available_at))
+    ranked = (second.event_id, first.event_id) if reverse else (first.event_id, second.event_id)
+    (quote,) = active.executable_quotes
+    active = replace(active, maintenance=detection, additional_checks=(second_detection, first, second),
+        executable_quotes=(replace(quote, event=replace(quote.event, lots=depth)),),
+        pooled_priority=Bar1MPooledMaintenancePriorityV1(arrival_event_ids=ranked))
+    return request, replace(market, active_maintenance=active)
+
+
+def test_ranked_same_clock_prepare_preserves_priority_on_native_sources():
+    request, market = ranked_shared_depth(depth=5, reverse=True)
+    prepared = prepare_bar1m_close(request, market, feedback_policy=FEEDBACK_POLICIES[0])
+    assert BAR1M_POOLED_PRIORITY_CAPABILITY in prepared.request.handshake.required_capabilities
+    ids = market.active_maintenance.pooled_priority.arrival_event_ids
+    rows = {row.event_id: row for row in prepared.request.financial.carry_bundle.events}
+    assert [(rows[event_id].microstep, rows[event_id].available_at) for event_id in ids] == [
+        (1, rows[ids[0]].available_at), (2, rows[ids[0]].available_at),
+    ]
+    assert prepared.metadata()["bar1m_close_v1"]["native_pooled_maintenance_priority"] == ids
+
+
+def test_ranked_quote_is_not_reusable_at_a_later_clock():
+    request, market = ranked_shared_depth(depth=5, simultaneous=False)
+    with pytest.raises(ValueError, match="a quote can fund at most one maintenance mandate"):
+        prepare_bar1m_close(request, market, feedback_policy=FEEDBACK_POLICIES[0])
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("depth,reverse,first_limit,first_maximum_lots,expected,cash", (
+    (4, False, 95, 4, ((ARRIVAL_ORDER, 4),), 146),
+    (5, False, 95, 4, ((ARRIVAL_ORDER, 4), (302, 1)), 139),
+    (5, True, 95, 4, ((302, 3), (ARRIVAL_ORDER, 2)), 139),
+    (5, False, 95, 10, ((ARRIVAL_ORDER, 5),), 141),
+    (3, False, 96, 4, ((302, 3),), 151),
+))
+def test_ranked_same_clock_iocs_share_only_actual_remaining_depth(
+    feedback, depth, reverse, first_limit, first_maximum_lots, expected, cash,
+):
+    request, market = ranked_shared_depth(
+        depth=depth, reverse=reverse, first_limit=first_limit, first_maximum_lots=first_maximum_lots,
+    )
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+    result = endpoint().simulate(financial_request=request, market_inputs=market, strategy=CrossActor(),
+                                 feedback_policy=feedback)
+    exits = [row for row in fills(result) if row["order_id"] in (ARRIVAL_ORDER, 302)]
+    assert tuple((row["order_id"], row["fill_delta_lots"]) for row in exits) == expected
+    assert all((row["fill_price_ticks"], _clock(row)) == (95, (C5, C5, C5 + 20)) for row in exits)
+    balances = {(row["account"], row["currency"]): row["available"]
+                for row in _rows(result, "account.terminal_balances")}
+    assert balances == {(0, 1): cash, (0, 2): 23, (1, 1): 10}
+    assert [(row["currency"], row["count"]) for row in _rows(result, "account.fees")] == [
+        (2, 2), (1, 2), *([(1, 2)] * len(expected)),
+    ]
+    proofs = [row["maintenance"] for row in result.native.modeled_bar_path_fills_v1()["rows"]
+              if "maintenance" in row]
+    (quote,) = market.active_maintenance.executable_quotes
+    rank_by_order = {302: 1, ARRIVAL_ORDER: 2} if reverse else {ARRIVAL_ORDER: 1, 302: 2}
+    assert [(row["quote_event_id"], row["priority"]) for row in proofs] == [
+        (quote.event.event_id, rank_by_order[order]) for order, _ in expected
+    ]
+    assert facts(cold_result(prepared, CrossActor, C4 + 20, CROSS_END)) == facts(result)
+
+
+def expanded_collateral(*, declared=(2, 3)):
+    request, market = two_settlements()
+    data = request.financial
+    orders = data.order_bundle
+    first, donor = orders.initial_risk.profiles
+    profiles = (first, donor, replace(donor, account=2), replace(donor, account=3))
+    opening = ((0, 1, (170, 0, 0, 0, 0, 0, 0)), (0, 2, (25, 0, 0, 0, 0, 0, 0)),
+               (1, 1, (4, 0, 0, 0, 0, 0, 0)), (2, 1, (3, 0, 0, 0, 0, 0, 0)),
+               (3, 1, (3, 0, 0, 0, 0, 0, 0)))
+    data = replace(data, accounts=(0, 1, 2, 3), opening_balances=opening,
+        risk_request=replace(data.risk_request, profiles=profiles),
+        order_bundle=replace(orders, initial_risk=replace(orders.initial_risk, profiles=profiles)))
+    return replace(request, financial=data), replace(market, additional_collateral_accounts=declared)
+
+
+def test_expanded_collateral_projection_binds_exact_donor_roster():
+    request, market = expanded_collateral()
+    prepared = prepare_bar1m_close(request, market, feedback_policy=FEEDBACK_POLICIES[0])
+    assert BAR1M_EXPANDED_POOL_CAPABILITY in prepared.request.handshake.required_capabilities
+    assert prepared.metadata()["bar1m_close_v1"]["native_collateral_only_accounts"] == (1, 2, 3)
+    swapped, wrong = expanded_collateral(declared=(3, 2))
+    with pytest.raises(ValueError, match="BAR1M_CROSS_MARGIN_SCOPE"):
+        prepare_bar1m_close(swapped, wrong, feedback_policy=FEEDBACK_POLICIES[0])
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_expanded_pool_prices_all_four_accounts_and_preserves_donor_cash(feedback):
+    request, market = expanded_collateral()
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+    result = endpoint().simulate(financial_request=request, market_inputs=market, strategy=CrossActor(),
+                                 feedback_policy=feedback)
+    liquidation, = [row for row in fills(result) if row["order_id"] == ARRIVAL_ORDER]
+    assert (liquidation["fill_delta_lots"], _clock(liquidation)) == (4, (C5, C5, C5 + 20))
+    cash = {(row["account"], row["currency"]): row["available"]
+            for row in _rows(result, "account.terminal_balances")}
+    assert cash == {(0, 1): 146, (0, 2): 23, (1, 1): 4, (2, 1): 3, (3, 1): 3}
+    pool, = result.native.risk_summary()["actual"]["margin_pools"]
+    assert (pool["nav"], pool["maintenance_margin"], pool["maintenance_shortfall"]) == pytest.approx((-39, 43.8, 82.8))
+    assert facts(cold_result(prepared, CrossActor, C4 + 20, CROSS_END)) == facts(result)
+
+
+def multi_minute_pool_funding(*, first_after_detection=True):
+    from .test_oma_bar1m_cross_pool_funding import PAYMENT, funded_case
+
+    request, market = two_settlements()
+    _, funded = funded_case(rate="-0.02")
+    current = funded.active_maintenance.funding
+    active = market.active_maintenance
+    detection, arrival = active.checks
+    offset = -MINUTE if first_after_detection else -MINUTE - 2 * SECOND
+    old = replace(current.entitlement, event_id=930, source_id=18_010,
+        economic_at=current.entitlement.economic_at + offset, available_at=current.entitlement.available_at + offset,
+        received_at=current.entitlement.received_at + offset)
+    paid = replace(current.payment, event_id=931, source_id=18_010, payload=(old.event_id,),
+        economic_at=current.payment.economic_at - MINUTE, available_at=current.payment.available_at - MINUTE,
+        received_at=C4 + 25, causes=(old.event_id,), rate="0.01")
+    active = replace(active, funding=replace(current, entitlement=old, payment=paid),
+        additional_funding=(current,), additional_checks=(replace(arrival, causes=(*arrival.causes, PAYMENT)),))
+    return request, replace(market, active_maintenance=active)
+
+
+def test_funded_pool_schedule_prepare_requires_first_fixing_after_detection():
+    request, market = multi_minute_pool_funding()
+    prepared = prepare_bar1m_close(request, market, feedback_policy=FEEDBACK_POLICIES[0])
+    assert BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY in prepared.request.handshake.required_capabilities
+    wrong_request, wrong_market = multi_minute_pool_funding(first_after_detection=False)
+    with pytest.raises(ValueError, match="BAR1M_POOL_FUNDING_CLOCK"):
+        prepare_bar1m_close(wrong_request, wrong_market, feedback_policy=FEEDBACK_POLICIES[0])
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_funded_pool_schedule_posts_signed_payments_once_to_the_trading_wallet(feedback):
+    from .test_oma_bar1m_cross_pool_funding import ENTITLEMENT, PAYMENT, RECEIPT_AT
+
+    request, market = multi_minute_pool_funding()
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+    result = endpoint().simulate(financial_request=request, market_inputs=market, strategy=CrossActor(),
+                                 feedback_policy=feedback)
+    funding = {row["payment_id"]: (row["entitlement"], row["amount"], row["revision"])
+               for row in _rows(result, "carry.funding_payments")}
+    assert funding == {931: (930, -9, 0), PAYMENT: (ENTITLEMENT, 18, 0)}
+    cashflows = {row["correlation_id"]: (row["account"], row["currency"], row["count"],
+                                       row["economic_at"], row["available_at"])
+                 for row in _rows(result, "account.operations") if row.get("channel") == "Funding"}
+    assert cashflows == {931: (0, 1, -9, C4, C4), PAYMENT: (0, 1, 18, C5, C5)}
+    liquidation, = [row for row in fills(result) if row["order_id"] == ARRIVAL_ORDER]
+    assert (liquidation["fill_delta_lots"], _clock(liquidation)) == (4, (C5, C5, RECEIPT_AT))
+    balances = {(row["account"], row["currency"]): row["available"]
+                for row in _rows(result, "account.terminal_balances")}
+    assert balances == {(0, 1): 155, (0, 2): 23, (1, 1): 10}
+    assert facts(cold_result(prepared, CrossActor, C4 + 20, CROSS_END)) == facts(result)

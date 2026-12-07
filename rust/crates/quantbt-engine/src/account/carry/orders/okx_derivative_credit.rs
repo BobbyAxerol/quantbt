@@ -115,7 +115,7 @@ impl CarrySessionV1 {
         required
             .iter()
             .find(|amount| amount.currency == key.1)
-            .map_or(0, |amount| amount.count.saturating_sub(owned.max(0)))
+            .map_or(0, |amount| amount.count.saturating_sub(owned.max(0)).max(0))
     }
 
     pub(super) fn derivative_credit_remainder(

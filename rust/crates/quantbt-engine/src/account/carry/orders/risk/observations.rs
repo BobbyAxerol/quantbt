@@ -35,9 +35,16 @@ impl CarrySessionV1 {
                 .all(|profile| profile.method.is_pooled_scenario())
             && !risk.scenarios.is_empty();
         let options = venue && risk.profiles[0].method.is_okx_options();
+        let option_expiry = options
+            && self.economic.values().all(|event| match &event.action {
+                crate::account::carry::CarryActionV1::Product(action) => {
+                    action.supports_modeled_okx_expiry()
+                }
+                _ => true,
+            });
         if orders.risk_observations.is_some()
             || risk.frame.as_of != at
-            || (!recorded && !self.state.products.managed.is_empty())
+            || (!recorded && !option_expiry && !self.state.products.managed.is_empty())
             || self.account.operation_count() != 0
             || risk.frame.reporting_currency != self.frame.reporting_currency
             || risk.frame.fx_to_reporting.len() != self.frame.fx_to_reporting.len()
@@ -99,10 +106,31 @@ impl CarrySessionV1 {
                 &self.frame.instrument_marks,
             )?;
             if !self.state.products.managed.is_empty() {
-                request.frame = self.product_frame(&self.state, &request.frame, at);
+                request.frame = self.product_order_risk_frame(&request, at);
             }
         }
         Ok(request)
+    }
+
+    pub(super) fn product_order_risk_frame(
+        &self,
+        request: &RiskRequestV1,
+        at: i64,
+    ) -> FinancialValuationFrameV1 {
+        let mut frame = self.product_frame(&self.state, &request.frame, at);
+        if let [profile] = request.profiles.as_slice()
+            && profile.method.is_okx_options()
+        {
+            // Settled options have no remaining execution or exposure. Keep
+            // the original observation solely to qualify the immutable grid.
+            for &(account, instrument) in &self.state.products.closed {
+                if account == profile.account {
+                    let index = instrument.0 as usize;
+                    frame.instrument_marks[index] = request.frame.instrument_marks[index];
+                }
+            }
+        }
+        frame
     }
 }
 

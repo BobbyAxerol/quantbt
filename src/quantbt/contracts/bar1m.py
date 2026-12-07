@@ -15,6 +15,7 @@ from ..core.order_maintenance import MAX_BAR1M_MAINTENANCE_CHECKS, validate_main
 
 MODELED_BAR_PATH_LIFECYCLE_POLICY = "native_limit_lifecycle_v1"
 MAX_BAR1M_EXTERNAL_ID = (1 << 56) - 1
+MAX_BAR1M_POOL_ACCOUNTS = 4
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -76,6 +77,20 @@ class Bar1MFundingInputsV1:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class Bar1MPooledMaintenancePriorityV1:
+    """Order explicitly linked arrivals and permit sharing one quote at a cursor."""
+
+    arrival_event_ids: tuple[int, ...]
+
+    def __post_init__(self):
+        ids = self.arrival_event_ids
+        _check(type(ids) is tuple and 1 < len(ids) <= MAX_BAR1M_MAINTENANCE_CHECKS // 2
+               and all(type(value) is int and 0 < value <= MAX_BAR1M_EXTERNAL_ID for value in ids)
+               and len(set(ids)) == len(ids), "BAR1M_RISK_PRIORITY", "arrival_event_ids",
+               "declare two to four distinct arrival event IDs in priority order")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Bar1MActiveMaintenanceInputsV1:
     """Bind maintenance mandates to independent qualified mark, FX and depth.
 
@@ -90,6 +105,7 @@ class Bar1MActiveMaintenanceInputsV1:
     additional_checks: tuple[CarryEvent, ...] = ()
     funding: Bar1MFundingInputsV1 | None = None
     additional_funding: tuple[Bar1MFundingInputsV1, ...] = ()
+    pooled_priority: Bar1MPooledMaintenancePriorityV1 | None = None
 
     @property
     def checks(self) -> tuple[CarryEvent, ...]:
@@ -110,8 +126,16 @@ class Bar1MActiveMaintenanceInputsV1:
         checks = self.checks
         for check in checks:
             validate_maintenance_check(check)
-        _check(all(left.available_at < right.available_at for left, right in zip(checks, checks[1:])),
-               "BAR1M_RISK_MANDATE", "additional_checks", "mandate clocks must be strictly increasing")
+        priority = getattr(self, "pooled_priority", None)
+        if priority is None:
+            _check(all(left.available_at < right.available_at for left, right in zip(checks, checks[1:])),
+                   "BAR1M_RISK_MANDATE", "additional_checks", "mandate clocks must be strictly increasing")
+        else:
+            _check(type(priority) is Bar1MPooledMaintenancePriorityV1, "BAR1M_RISK_PRIORITY", "pooled_priority",
+                   "expected a typed pooled maintenance priority")
+            priority.__post_init__()
+            _check(all(left.available_at <= right.available_at for left, right in zip(checks, checks[1:])),
+                   "BAR1M_RISK_MANDATE", "additional_checks", "mandate clocks must be chronological")
         _check(type(self.executable_quotes) is tuple and len(self.executable_quotes) <= len(checks)
                and all(type(quote) is Bar1MExecutableQuoteV1 for quote in self.executable_quotes),
                "BAR1M_RISK_QUOTE", "executable_quotes", "declare at most one modeled quote per mandate")
@@ -198,6 +222,7 @@ class Bar1MCloseInputsV1:
     active_maintenance: Bar1MActiveMaintenanceInputsV1 | None = None
     cross_margin_pool_id: int | None = None
     cross_market: Bar1MCrossMarketInputsV1 | None = None
+    additional_collateral_accounts: tuple[int, ...] = ()
 
     def __post_init__(self):
         for name in ("parent_source", "parent_minutes", "execution_minutes"):
@@ -235,6 +260,14 @@ class Bar1MCloseInputsV1:
             _integer(pool, "cross_margin_pool_id", maximum=(1 << 64) - 1)
             _check(active is not None, "BAR1M_CROSS_MARGIN_SCOPE", "cross_margin_pool_id",
                    "a shared gross pool requires the active native maintenance profile")
+        additional = getattr(self, "additional_collateral_accounts", ())
+        _check(type(additional) is tuple and len(additional) <= MAX_BAR1M_POOL_ACCOUNTS - 2
+               and all(type(account) is int and 0 <= account < 1 << 32 for account in additional)
+               and len(set(additional)) == len(additional) and (not additional or pool is not None),
+               "BAR1M_CROSS_MARGIN_SCOPE", "additional_collateral_accounts",
+               "declare at most two additional collateral-only accounts in a shared pool")
+        _check(active is None or getattr(active, "pooled_priority", None) is None or pool is not None,
+               "BAR1M_RISK_PRIORITY", "pooled_priority", "arrival priority requires one declared shared pool")
         cross = getattr(self, "cross_market", None)
         if cross is not None:
             _check(type(cross) is Bar1MCrossMarketInputsV1 and pool is not None,
@@ -258,4 +291,4 @@ class Bar1MCloseInputsV1:
 
 
 __all__ = ["Bar1MCloseInputsV1", "Bar1MCrossMarketInputsV1", "Bar1MActiveMaintenanceInputsV1",
-           "Bar1MExecutableQuoteV1", "Bar1MFundingInputsV1"]
+           "Bar1MExecutableQuoteV1", "Bar1MFundingInputsV1", "Bar1MPooledMaintenancePriorityV1"]
