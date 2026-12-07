@@ -129,12 +129,61 @@ gain of 24,207,360 free bytes and 947 inodes. Cleanup[^rc05-5]
   · [Reactive batch](REACTIVE_REMAINING_JOIN_PUBLIC_REPORT.md)
 - **R07.** This RC05 result covers one V2 sequential scalar process with the
   original-metric executor. Historical V3 scalar receipts apply to their
-  original contract. Process candidate batch is refused. Other callback,
-  sparse-wake, block-intent and in-process candidate-batch owners need their
-  own lifecycle evidence when claimed. Active attribution and capital-risk
-  APF cache results are recorded under RC11 below.
+  original contract. Process candidate batch is refused. The sparse-wake,
+  block-intent, in-process candidate-batch and compatibility callback
+  compositions have the separate installed scope below. Active attribution
+  and capital-risk APF cache results are recorded under RC11.
   [Scalar owner](PROCESS_PUBLIC_LIFETIME_REPORT.md)
   · [R07 roster](R07_REMAINING_OWNER_RECONCILIATION.md)
+
+## RC05 · Additional installed Rust owners
+
+The candidate core roles share SHA-256 `46f854cd…` and both load release
+ELF `f92fc005…`. The synthetic 12-hour Phase 63 tape was enrolled for the
+active V2 close clock with sparse wake, block intent and scalar candidate
+batch. The compatibility callback uses a V4 OHLC path and explicit opening
+clocks, with low values widened to include each open. The older V3
+economic scopes retain their archived qualification.
+[Phase 63 fixtures](../../../tests/test_phase63_sparse_block_reactive.py)
+· [Prepared route](../../../src/quantbt/endpoint.py)
+· Enrollment[^rc05-owner-1]
+
+| Composition | Retained outcome on both roles | Observed ownership and adverse exits |
+| --- | --- | --- |
+| Sparse wake V2 | Two fills, four callbacks, NAV `20,003.9176`. | Reused native numeric state over account resets. The failure and active cancel each retained two committed bars and one fill. |
+| Block intent V2 | Two fills, two callbacks, NAV `20,000.9188`. | Same numeric owner family with the independent block invalidation schedule. The first fill invalidates the deferred exit and the replacement enters at the next boundary. The two adverse exits each retained two committed bars and one fill. |
+| R3B batch V2 | Two shared callbacks. Candidate codes `0/1/0`, fills `1/0/1` and NAV `20,009.9596/20,000/20,029.8788`. | Separate candidate core, covering a local refusal and continued peer execution. Failure and active cancel retain peer prefixes and the refused candidate's zero fills. Shared work stays on its batch owner. |
+| V4 compatibility callback | Public prepared runs fill at opens `100` and `104`, then end at NAV `20,003.9184`. | Reuses one immutable prepared market, with a fresh native callback account on each run. Both errors stop after bar 1 and one fill. The adapter closes and refuses further processing. |
+
+Each role's journal holds 144 successful results and two adverse rows per
+composition. The outcomes and captured native prefix records agree across
+all 584 row pairs after excluding the process ID. Cold validation restored
+the typed work receipts under their original bindings and matched retained
+finance without another strategy run. The four routes used zero optimizer
+proposals. [Candidate qualification](../../../upgrade/implement.md#next-07-debt-goal-local-exit)
+· Cold comparison[^rc05-owner-2]
+
+Two direct-role harness faults are preserved. The first incorrectly counted
+the nonzero hour-06 rate as a settlement. This V2 tape settles at hour 08,
+with a zero rate. The second shadowed the callback calendar in the test.
+The continuations reuse all completed native windows and keep the initial
+batch result. Warm resource probes passed during the direct sparse/block
+run, and their detailed samples are retained for the rebuilt role. Across
+rebuilt warm windows the largest RSS range was 65,536 bytes, while each
+composition held one thread and six descriptors. The largest command RSS
+across the four attempts was 192,096 KiB. Cleanup rehashed 52 protected
+paths and observed 48,267,264 bytes and 1,892 inodes reclaimed.
+Funding clock fault[^rc05-owner-3] · Calendar fixture fault[^rc05-owner-4]
+· Cleanup[^rc05-owner-5]
+
+The sparse, block and candidate scalar routes stop at the active V2
+prepared boundary. Chronological V4 has its compatibility callback
+scope above. A V4 numeric co-runtime and a public candidate batch using
+process transport remain unsupported. The evidence covers the configured
+owner lifetimes and retained score/finance outputs. Other prepared modes,
+full-study leaf attribution and broader plateau claims remain on their
+registered qualification paths. [Numeric capability](../../../src/quantbt/backends/native_event.py)
+· [Process transport rule](../../../src/quantbt/backends/reactive_wfo_batch_selection.py)
 
 ## RC11 · Active APF cache and exact candidate readback
 
@@ -214,3 +263,8 @@ Inventory[^wfo-evidence-10]
 [^rc11-3]: `.maturin/next-07/wfo-rc11-candidate-001/rebuilt/live.json` · SHA-256 `8503efe3d068803a9efd745a8dfc6f1e33df59ad5839e8a469eefb64c72bb505`
 [^rc11-4]: `.maturin/next-07/wfo-rc11-candidate-001/parity.json` · SHA-256 `386f65b02702efec5be24bcb3a533f41cfc2281d4ebca3b23b2c72bc92b82f71`
 [^rc11-5]: `.maturin/next-07/wfo-rc11-candidate-001/cleanup.json` · SHA-256 `03f6eb16c57a858cfc156445f5124e0bfb35835cacce36d5c7101a32e1de8101`
+[^rc05-owner-1]: `.maturin/next-07/wfo-rc05-owners-001/inventory.txt` · SHA-256 `b57a3d7e97a051f748449312d919ebe6de606ea72655c067e0242072f476e5c1`
+[^rc05-owner-2]: `.maturin/next-07/wfo-rc05-owners-001/parity.json` · SHA-256 `adb3bcb1ac50ad7bfc4e7ea6065217a3d6539a55cf7054b841e1672503cb95d2`
+[^rc05-owner-3]: `.maturin/next-07/wfo-rc05-owners-001/direct-001.log` · SHA-256 `2bf3d34652df7beeb0c77c88ea89c085b4a52cd05b14b43f60bc092136257eeb`
+[^rc05-owner-4]: `.maturin/next-07/wfo-rc05-owners-001/direct-002.log` · SHA-256 `939ee650f12c9d3033762fe6ba49244b0e8e63893cddf531be0d0b2642e9eb7e`
+[^rc05-owner-5]: `.maturin/next-07/wfo-rc05-owners-001/cleanup.json` · SHA-256 `323c314f6cdf826b3dd3174ee201a7282c88b51d78dc14e919dcccd1bb1105b7`
