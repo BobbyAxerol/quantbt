@@ -187,18 +187,18 @@ fn validate_collateral_fx_tape(
             {
                 return Err(COLLATERAL_FX);
             }
-            if event.economic_at < open {
-                if event.economic_at != seed.economic_at
+            if event.economic_at < open
+                && (event.economic_at != seed.economic_at
                     || event.available_at != seed.available_at
                     || value != seed.value
                     || maximum_age_ns != seed.maximum_age_ns
-                    || bootstrap.replace(event.event_id).is_some()
-                {
-                    return Err(COLLATERAL_FX);
-                }
+                    || bootstrap.replace(event.event_id).is_some())
+            {
+                return Err(COLLATERAL_FX);
             }
         }
     }
+
     if request.valuation.as_of >= seed.available_at && bootstrap.is_none() {
         return Err(COLLATERAL_FX);
     }
