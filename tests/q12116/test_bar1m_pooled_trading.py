@@ -20,7 +20,10 @@ from quantbt.core.liquidity_execution import (
     MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY,
 )
 from quantbt.core.order_execution import FEEDBACK_POLICIES
-from quantbt.core.order_maintenance import BAR1M_DETECTION_KIND, BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY
+from quantbt.core.order_maintenance import (
+    BAR1M_CROSS_POOL_SECONDARY_IOC_CAPABILITY, BAR1M_DETECTION_KIND,
+    BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY,
+)
 from quantbt.planning.bar1m import ACTIVE_MAINTENANCE_CONTRACT, prepare_bar1m_close
 from tests.algorithms_q12110.test_q12110_public import reports
 from tests.contracts.test_oma_minute_resolution import bundle
@@ -217,6 +220,71 @@ def test_two_traders_share_primary_ioc_depth_and_own_settlement_funding(feedback
     restored = cold_result(prepared, PoolReader, prefix, END)
     assert facts(restored) == facts(result)
     assert _rows(restored, "carry.funding_payments") == _rows(result, "carry.funding_payments")
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_third_market_ioc_uses_own_quote_cursor_and_funded_wallet_through_restore(feedback):
+    request, market = pool_case(third_traded=True, funding=True)
+    active = market.active_maintenance
+    _, detection, _, arrival = active.checks
+    detection = replace(detection, payload=(1, 2, *detection.payload[2:]))
+    arrival = replace(arrival, payload=(1, 2, *arrival.payload[2:]))
+    quote, = active.executable_quotes
+    quote = replace(quote, event=replace(quote.event, symbol=2), source_record_id="sol-executable-bid")
+    active = replace(active, maintenance=detection, additional_checks=(arrival,),
+                     executable_quotes=(quote,), pooled_priority=None)
+    third = market.third_market
+    bars = [bar.to_dict() for bar in third.execution_minutes.rows]
+    # This market's final wick has no modeled capacity. Only the authored
+    # quote, on a path different from the primary tape, can execute the IOC.
+    bars[-1]["payload"].update(high="140", low="80", volume="0")
+    tape = derivative_bundle("third-market-ioc-tape", (bars,), assets=(third.base_asset_id, third.quote_asset_id))
+    market = replace(market, third_market=replace(third, execution_minutes=tape), active_maintenance=active)
+    request, market = _side_bound_pool(request, market)
+
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+    assert BAR1M_CROSS_POOL_SECONDARY_IOC_CAPABILITY in prepared.request.handshake.required_capabilities
+    actor = PoolReader()
+    result = endpoint().simulate(financial_request=request, market_inputs=market, strategy=actor,
+                                 feedback_policy=feedback)
+    reduction, = [row for row in fills(result) if row["order_id"] == 302]
+    assert (reduction["side"], reduction["fill_delta_lots"], reduction["fill_price_ticks"]) == (-1, 3, 95)
+    assert _clock(reduction) == (C5, C5, RECEIPT_AT + 2)
+    assert [view[1:] for view in actor.views if view[0] == C5 + 19] == [[10, 4, -10, 6]]
+    assert actor.views[-1] == [RECEIPT_AT + 2, 10, 4, -10, 3]
+    assert {(row["account"], row["instrument"], row["position_side"], row["lots"], row["realized_native_count"])
+            for row in _rows(result, "account.terminal_positions")} == {
+        (0, 0, "long", 10, 0), (1, 0, "long", 4, 0), (1, 1, "short", -10, 0), (1, 2, "long", 3, -15),
+    }
+    assert {(row["account"], row["currency"]): row["available"]
+            for row in _rows(result, "account.terminal_balances")} == {
+        (0, 1): 159, (1, 1): 38, (1, 2): 34, (1, 3): 15,
+    }
+    assert not any(row["reason"] == "MODELED_BAR_MAINTENANCE_CANCEL" for row in reports(result))
+
+    sourced, = [row for row in prepared.request.financial.order_bundle.liquidity_bundle.events
+                if row.symbol == 2 and row.economic_at == C5]
+    proof, = [row for row in result.native.modeled_bar_path_fills_v1()["rows"] if "maintenance" in row]
+    assert (proof["report_id"], proof["source_event_id"], proof["segment"], proof["distance_ticks"],
+            proof["maintenance"]["quote_event_id"]) == (
+        reduction["report_id"], sourced.event_id, 1, 24, quote.event.event_id,
+    )
+    operations = _rows(result, "account.operations")
+    closing, = [row for row in operations if row["operation_id"] == proof["operation_id"]]
+    fee, = [row for row in _rows(result, "account.fees") if row["operation_row"] == closing["row"]]
+    assert (closing["account"], fee["currency"], fee["count"]) == (1, 3, 2)
+    funding = result.native.modeled_bar_funding_episodes_v1()
+    funded, = [row for row in funding["rows"] if row["instrument"] == 2]
+    opening, = [row for row in operations if row["correlation_id"] == THIRD_ORDER
+                and row["kind"] == "PositionFillBySide"]
+    assert (funded["account"], funded["position_side"], funded["settlement_currency"],
+            funded["opening_operation_id"], funded["eligible_lots"], funded["amount_count"]) == (
+        1, "long", 3, opening["operation_id"], 6, -6,
+    )
+    restored = cold_result(prepared, PoolReader, C5 + 19, END)
+    assert facts(restored) == facts(result)
+    assert restored.native.modeled_bar_path_fills_v1() == result.native.modeled_bar_path_fills_v1()
+    assert restored.native.modeled_bar_funding_episodes_v1() == funding
 
 
 def test_pool_refuses_unauthorized_openings_and_duplicate_wallet_funding():
