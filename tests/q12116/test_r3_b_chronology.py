@@ -76,6 +76,69 @@ def _commands(result):
 
 
 @pytest.mark.parametrize("backend", ("python", "rust"))
+@pytest.mark.parametrize("action", ("market", "amend", "cancel"))
+@pytest.mark.parametrize("gap", (False, True), ids=("adjacent", "gap"))
+def test_v4_refuses_off_calendar_execution_clocks_before_the_account(backend, action, gap, monkeypatch):
+    from quantbt.backends.native_event import NativeEventBackend
+
+    frame = _market(FLAT, FLAT, (90., 95., 88., 94.), (130., 130., 130., 130.))
+    if gap:
+        frame.index = frame.index + pd.to_timedelta([0, 0, 1, 1], unit="h")
+    if action == "market":
+        prefix = ()
+        command = _command(frame, 2, "market")
+        expected = [("market", 1., 90., "OPEN")]
+    else:
+        prefix = (_command(frame, 1, "resting", kind=OrderType.LIMIT,
+                           price=85. if action == "amend" else 95.),)
+        command = OrderCommand(timestamp=frame.index[3], target_order_id="resting", order_id=action,
+            action=OrderAction.AMEND if action == "amend" else OrderAction.CANCEL,
+            price=100. if action == "amend" else None)
+        expected = [] if action == "amend" else [("resting", 1., 90., "OPEN")]
+    result = _run(frame, (*prefix, command), 4, backend)
+    assert _fills(result) == expected
+    assert result.equity.iloc[-1] == (1040. if expected else 1000.)
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("off-calendar V4 request reached account construction")
+
+    monkeypatch.setattr(NativeEventBackend, "_create_reactive_session", unexpected)
+    opening = frame.index[2] - pd.Timedelta(hours=4)
+    for invalid in (opening + pd.Timedelta(1, unit="ns"), frame.index[2] - pd.Timedelta(1, unit="ns"),
+                    frame.index[2] + pd.Timedelta(1, unit="ns")):
+        with pytest.raises(ValueError, match="exact effective close label"):
+            _run(frame, (*prefix, replace(command, timestamp=invalid)), 4, backend)
+
+
+def test_v4_checks_clock_of_order_below_the_lot_floor():
+    frame = _market(FLAT, FLAT, FLAT)
+    invalid = replace(_command(frame, 2, "below-floor", qty=.25),
+                      timestamp=frame.index[1] + pd.Timedelta(1, unit="ns"))
+    with pytest.raises(ValueError, match="exact effective close label"):
+        _run(frame, [invalid], 4, "python")
+
+
+@pytest.mark.parametrize("backend", ("python", "rust"))
+def test_v5_retains_close_execution_for_off_calendar_direct_input(backend):
+    frame = _market(FLAT, FLAT, (90., 95., 88., 94.))
+    command = replace(_command(frame, 2, "market"), timestamp=frame.index[1] + pd.Timedelta(1, unit="ns"))
+    result = _run(frame, [command], 5, backend)
+    assert _fills(result) == [("market", 1., 94., "CLOSE")]
+
+
+@pytest.mark.parametrize("backend", ("python", "rust"))
+def test_v2_retains_close_execution_for_off_calendar_direct_input(backend):
+    frame = _market(FLAT, FLAT, (90., 95., 88., 94.))
+    command = replace(_command(frame, 2, "market"), timestamp=frame.index[1] + pd.Timedelta(1, unit="ns"))
+    endpoint = QuantBTEndpoint.event_driven(input_mode="orders", profile="audit", backend=backend,
+        execution_contract="event_lifecycle_v2_next_bar_close", initial_capital=1000., leverage=10.,
+        fee_rate=0., slippage_bps=0., use_funding=False, qty_step=1.)
+    result = endpoint.simulate(data=frame, symbols=["X"], order_commands=(command,))
+    fill, = result.fills
+    assert (fill.order_id, fill.qty, fill.price, fill.timestamp) == ("market", 1., 94., frame.index[2])
+
+
+@pytest.mark.parametrize("backend", ("python", "rust"))
 @pytest.mark.parametrize("side,opening,limit,expected", (
     (OrderSide.BUY, 100., None, 101.),
     (OrderSide.BUY, 90., 100., 90.9),
@@ -279,6 +342,54 @@ def test_replace_reports_old_retirement_and_keeps_the_new_partial_leaves(backend
     old_retired = journal.index[(journal.order_id == "old") & (journal.lifecycle_order_status == "CANCELED")][0]
     new_filled = journal.index[(journal.order_id == "new") & (journal.event_name == "fill")][0]
     assert old_retired < new_filled
+
+
+@pytest.mark.parametrize("backend", ("python", "rust"))
+@pytest.mark.parametrize("scope", ("absent", "local", "foreign"))
+def test_v4_replace_preserves_strategy_oco_ownership(backend, scope):
+    frame = _market(FLAT, FLAT, (90., 95., 89., 94.), (80., 82., 75., 80.))
+    alpha = _command(frame, 1, "alpha-old", strategy_id="alpha", kind=OrderType.LIMIT, price=95.)
+    beta = _command(frame, 1, "beta-old", strategy_id="beta", kind=OrderType.LIMIT, price=80.,
+                    oco_group_id="beta-group")
+    commands = (alpha, beta)
+    if scope != "absent":
+        commands += (_command(frame, 2, "alpha-new", strategy_id="alpha", kind=OrderType.LIMIT,
+            price=95., action=OrderAction.REPLACE, target_order_id="alpha-old",
+            oco_group_id="alpha-group" if scope == "local" else "beta-group"),)
+    result = _run(frame, commands, 4, backend)
+    rejected = backend == "python" and scope == "foreign"
+    filled_alpha = "alpha-old" if rejected or scope == "absent" else "alpha-new"
+    assert _fills(result) == [(filled_alpha, 1., 90., "OPEN"), ("beta-old", 1., 80., "OPEN")]
+    assert result.equity.iloc[-1] == 990.
+    journal = result.metadata["chronology_lifecycle_v1"]
+    assert journal.query("order_id == 'beta-old'").event_name.tolist() == ["place", "fill"]
+    if rejected:
+        assert journal.query("order_id == 'alpha-old'").event_name.tolist() == ["place", "fill"]
+        assert journal.query("order_id == 'alpha-new'").reject_code.tolist() == [11]
+
+
+def test_v4_rejected_replace_preserves_working_alias_and_priority():
+    frame = _market(FLAT, FLAT, FLAT, (90., 95., 89., 94.), FLAT)
+    alpha = _command(frame, 1, "alpha-old", strategy_id="alpha", kind=OrderType.LIMIT, price=95., qty=2.)
+    beta = _command(frame, 1, "beta-old", strategy_id="beta", kind=OrderType.LIMIT, price=80.,
+                    oco_group_id="beta-group")
+    first = _command(frame, 2, "alpha-working", strategy_id="alpha", kind=OrderType.LIMIT, price=95., qty=2.,
+                     action=OrderAction.REPLACE, target_order_id="alpha-old")
+    later = _command(frame, 2, "alpha-later", strategy_id="alpha", kind=OrderType.LIMIT, price=95.)
+    denied = replace(first, timestamp=frame.index[3], order_id="alpha-denied", oco_group_id="beta-group")
+    cancel = OrderCommand(timestamp=frame.index[4], target_order_id="alpha-old",
+                          order_id="cancel-alias", strategy_id="alpha", action=OrderAction.CANCEL)
+    result = _run(frame, (alpha, beta, first, later, denied, cancel), 4, "python", capacity=(0, 1, 1, 1, 1))
+    assert _fills(result) == [("alpha-working", 1., 90., "OPEN")]
+    states = _commands(result)
+    assert states.loc["alpha-denied", "command_outcome"] == "REJECTED"
+    assert states.loc["alpha-working", ["lifecycle_order_status", "fill_qty", "cancelled_qty"]].tolist() == [
+        "CANCELED", 1., 1.]
+    assert states.loc["alpha-later", ["lifecycle_order_status", "working_qty"]].tolist() == ["ACTIVE", 1.]
+    assert states.loc["beta-old", ["lifecycle_order_status", "working_qty"]].tolist() == ["ACTIVE", 1.]
+    journal = result.metadata["chronology_lifecycle_v1"]
+    assert journal.query("order_id == 'alpha-working'").event_name.tolist() == ["replace", "fill", "cancel"]
+    assert journal.query("order_id == 'alpha-denied'").reject_code.tolist() == [11]
 
 
 @pytest.mark.parametrize("version", (4, 5))

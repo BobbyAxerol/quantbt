@@ -9,6 +9,7 @@ import numpy as np
 from ..core.event_chronology_contract import expiry_ns
 from ..core.order_compiler import (
     CompiledOrderCommandArrays, _timestamp_ns, command_tape_fingerprint, compile_order_commands,
+    validate_v4_effective_labels,
 )
 from ..core.orders import OrderAction, OrderCommand
 from ..core.schema import OrderSide
@@ -77,16 +78,17 @@ def bind_commands(*, chronology, compiled, idx, commands=None):
         source = commands
     if len(source) != count or any(source[original] is not command for original, command in rows):
         raise ValueError("chronological compiled preparation must own the exact command objects")
-    # This is admission work, once per call, never another financial execution.
-    # Recompilation also catches manually replaced/read-write primitive buffers.
-    expected = compile_order_commands(idx, source, {s: j for j, s in enumerate(compiled.symbols)})
-    if not compiled.tape_fingerprint or not (
-        command_tape_fingerprint(compiled) == compiled.tape_fingerprint == expected.tape_fingerprint
-    ):
+    validate_v4_effective_labels(chronology, idx, source)
+    if not compiled.tape_fingerprint or command_tape_fingerprint(compiled) != compiled.tape_fingerprint:
         raise ValueError("chronological compiled primitives do not match source commands/calendar")
     for name in ("command_qty", "command_price", "command_trigger_price"):
         if not np.isfinite(getattr(compiled, name)).all():
             raise ValueError("chronological compiled prices/quantities must be finite")
+    # This is admission work, once per call, never another financial execution.
+    # Recompilation also catches manually replaced/read-write primitive buffers.
+    expected = compile_order_commands(idx, source, {s: j for j, s in enumerate(compiled.symbols)})
+    if compiled.tape_fingerprint != expected.tape_fingerprint:
+        raise ValueError("chronological compiled primitives do not match source commands/calendar")
     seen, timing = set(), []
     for row, (_, command) in enumerate(rows):
         chronology.validate_expiry(idx, command)

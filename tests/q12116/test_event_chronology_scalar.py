@@ -121,6 +121,21 @@ def test_scalar_and_public_share_binding_and_static_driver():
     assert scalar.validate_native_scopes is public.validate_native_scopes is validate_native_scopes
 
 
+@pytest.mark.parametrize("action", (OrderAction.PLACE, OrderAction.AMEND, OrderAction.CANCEL))
+def test_scalar_v4_compiled_tape_rejects_non_label_source_clock(prepared, action):
+    for offset in (-1, 1):
+        at = prepared.idx[2] + pd.Timedelta(offset, unit="ns")
+        if action is OrderAction.PLACE:
+            command = OrderCommand(timestamp=at, symbol="A", order_id="market",
+                                   side=OrderSide.BUY, order_type=OrderType.MARKET, qty=1.)
+        else:
+            command = OrderCommand(timestamp=at, order_id=action.value, action=action,
+                                   target_order_id="working", price=110. if action is OrderAction.AMEND else None)
+        compiled = compile_order_commands(prepared.idx, (command,), {"A": 0})
+        with pytest.raises(ValueError, match="exact effective close label"):
+            score(backend(prepared), prepared, compiled_commands=compiled)
+
+
 def test_declared_lot_rules_reach_the_scalar_owner_before_account_construction(prepared,monkeypatch):
     engine=backend(prepared)
     class Captured(Exception):pass
@@ -326,8 +341,16 @@ def test_binding_rejects_changed_source_even_when_primitive_digest_is_intact(pre
 
 @pytest.mark.parametrize("field", ("qty", "price", "trigger_price"))
 def test_binding_rejects_nan_even_when_source_and_primitive_hashes_agree(prepared, field):
-    command = replace(prepared.commands[1], **{field: np.nan})
+    command = replace(prepared.commands[1])
     compiled = compile_order_commands(prepared.idx, (command,), {"A": 0})
+    # A restored source and primitive tape can predate typed numeric validation.
+    object.__setattr__(command, field, np.nan)
+    name = f"command_{field}"
+    values = getattr(compiled, name).copy()
+    values[0] = np.nan
+    values.setflags(write=False)
+    compiled = replace(compiled, **{name: values})
+    compiled = replace(compiled, tape_fingerprint=command_tape_fingerprint(compiled))
     assert command_tape_fingerprint(compiled) == compiled.tape_fingerprint
     with pytest.raises(ValueError, match="prices/quantities must be finite"):
         bind_commands(chronology=prepared.profile, compiled=compiled, idx=prepared.idx)

@@ -163,9 +163,12 @@ fn prove_apy_booking(
         let reference = principal * units;
         let target = reference + threshold;
         let divisor = gcd(target, reference);
-        let left = numerator.checked_mul(checked_power(reference / divisor, degree)?)?;
-        let right = denominator.checked_mul(checked_power(target / divisor, degree)?)?;
-        Some(left.cmp(&right))
+        let threshold_numerator = checked_power(target / divisor, degree)?;
+        let threshold_denominator = checked_power(reference / divisor, degree)?;
+        Some(compare_positive_ratios(
+            (numerator, denominator),
+            (threshold_numerator, threshold_denominator),
+        ))
     };
     let candidate = u128::try_from(booked).ok()?;
     let floor = if compare(candidate, 1)? == Ordering::Less {
@@ -189,6 +192,26 @@ fn prove_apy_booking(
         _ => false,
     };
     i64::try_from(if increment { floor + 1 } else { floor }).ok()
+}
+
+fn compare_positive_ratios(mut left: (u128, u128), mut right: (u128, u128)) -> Ordering {
+    if let (Some(a), Some(b)) = (left.0.checked_mul(right.1), right.0.checked_mul(left.1)) {
+        return a.cmp(&b);
+    }
+    loop {
+        let whole = (left.0 / left.1).cmp(&(right.0 / right.1));
+        if whole != Ordering::Equal {
+            return whole;
+        }
+        let left_remainder = left.0 % left.1;
+        let right_remainder = right.0 % right.1;
+        if left_remainder == 0 || right_remainder == 0 {
+            return left_remainder.cmp(&right_remainder);
+        }
+        // After equal integer parts, compare reciprocal remainders with the
+        // operands swapped. Both denominators strictly decrease each step.
+        (left, right) = ((right.1, right_remainder), (left.1, left_remainder));
+    }
 }
 
 pub(crate) fn scaled_count(

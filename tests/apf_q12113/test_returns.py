@@ -6,7 +6,9 @@ import random
 
 import pytest
 
-from quantbt.diagnostics.apf import APFResult, DirectoryEvidenceSource, InMemoryEvidenceSource, QuantBTDiagnostics
+from quantbt.diagnostics.apf import (
+    APFResult, DirectoryEvidenceSource, InMemoryEvidenceSource, QuantBTDiagnostics, export_evidence,
+)
 from quantbt.diagnostics.apf.contracts import EvidenceBundle, EvidenceManifest
 from quantbt.diagnostics.apf.normalization import normalize
 from quantbt.metrics.reporting.flow_units import exact_interval
@@ -47,6 +49,52 @@ def test_withdrawal_does_not_create_investment_drawdown():
     assert p["metrics"]["total_return"]["value"] == 0
     assert p["metrics"]["investment_max_drawdown"]["value"] == 0
     assert p["metrics"]["physical_funds_max_drawdown"]["value"] == .5
+
+
+@pytest.mark.parametrize(("flow_receipt", "close_receipt", "cutoff", "depth"), (
+    (12, 10, 10, None),
+    (12, 10, 12, None),
+    (5, 10, 10, .5),
+    (12, 12, 12, .5),
+), ids=("pending-boundary", "after-mark-vintage", "timely", "qualified-late-close"))
+def test_physical_drawdown_requires_boundary_coverage_through_archive(
+        tmp_path, flow_receipt, close_receipt, cutoff, depth):
+    deposit = dict(flow(5, 10., 50., 60.), available_at_ns=flow_receipt)
+    data = bundle((100., 100.), times=(0, 10), meta=flow_manifest(end=10), cashflows=[deposit]).record.data
+    data["tables"]["economic_path"][-1]["available_at_ns"] = close_receipt
+    evidence = reseal(data)
+    archive = export_evidence(evidence, tmp_path / "inputs")
+    request = dict(runs=(evidence.manifest.key,), plan=plan(asof_ns=cutoff))
+    memory = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,))).prepare_returns(**request)
+    restored = QuantBTDiagnostics(DirectoryEvidenceSource(archive)).prepare_returns(**request)
+    assert restored.identity == memory.identity
+
+    panel = restored.to_dict()["series"][0]["panel"]
+    metrics = panel["metrics"]
+    if depth is None:
+        assert "FLOW_NOT_AVAILABLE_AT_VALUATION" in panel["reasons"]
+        assert [row["physical_equity"] for row in panel["physical_path"]] == [100., 100.]
+        expected = dict(value=None, status="UNAVAILABLE", reason="FULL_VALUED_PHYSICAL_PATH_REQUIRED", unit="ratio")
+    else:
+        assert [row["physical_equity"] for row in panel["physical_path"]] == [100., 50., 60., 100.]
+        expected = dict(value=depth, status="VALID", reason=None, unit="ratio")
+    assert metrics["physical_funds_max_drawdown"] == expected
+    assert metrics["physical_funds_growth"] == dict(value=0., status="VALID", reason=None, unit="ratio")
+    assert restored.to_dict(public=True)["panels"][0]["metrics"] == metrics
+    report = restored.export(tmp_path / "report")
+    assert APFResult(Record((report / "report.json").read_text(encoding="utf-8"))).identity == restored.identity
+
+
+def test_physical_growth_uses_endpoints_when_an_intermediate_mark_is_missing():
+    data = bundle((100., 90., 120.), times=(0, 10, 20)).record.data
+    data["tables"]["economic_path"][1].update(status="MISSING", equity=None)
+    evidence = reseal(data)
+    result = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,))).prepare_returns(
+        runs=(evidence.manifest.key,), plan=plan(asof_ns=20))
+    metrics = result.to_dict(public=True)["panels"][0]["metrics"]
+    assert metrics["physical_funds_growth"]["status"] == "VALID"
+    assert metrics["physical_funds_growth"]["value"] == pytest.approx(.2)
+    assert metrics["physical_funds_max_drawdown"]["status"] == "UNAVAILABLE"
 
 
 @pytest.mark.parametrize("value,expected", [(0.,1.),(-50.,1.5)])

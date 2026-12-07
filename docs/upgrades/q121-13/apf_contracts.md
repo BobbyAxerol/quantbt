@@ -129,6 +129,13 @@ and `VALUATION_NOT_AVAILABLE`. The source's eventual status appears when the
 valuation is available. Recompute a previously materialized panel from the
 archived inputs before relying on its derived row clocks under this contract.
 
+Physical funds growth uses the qualified opening and closing NAV. Physical
+funds drawdown also requires the full observed mark grid and admitted flow
+boundary valuations. A pending or unvalued boundary makes full-period
+drawdown unavailable even when both endpoint valuations support growth.
+Recompute retained reports from their source archives to recheck boundary
+coverage.
+
 `resample_returns` reads the opening and closing unit NAV of each exact
 bucket within a single segment and data role. It preserves a terminal zero
 or negative NAV and returns a log return only when all component intervals

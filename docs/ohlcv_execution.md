@@ -254,7 +254,10 @@ their historical financial conventions.
 
 The V4/V5 compiled timing fingerprint uses the complete UTC open and close
 calendars, the exact source submission and expiry timestamps, and the ordered
-primitive tape. Compatibility callback runs with audit retention also expose
+primitive tape. A direct V4 static command must use an exact close label from
+that calendar, including for amendments and cancellations. V4 rejects an
+off-calendar command before opening the account. Compatibility callback runs
+with audit retention also expose
 `chronological_command_provenance_v1`. Each batch names the callback, its
 context cutoff, the effective bar close label and its row range in the
 scheduled tape before quantity preflight. This evidence covers the engine's

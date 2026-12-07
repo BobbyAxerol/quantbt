@@ -178,9 +178,9 @@ dispositions. Late corrections append a parent-linked immutable revision with
 reason, availability and digest. They cannot rewrite sealed IS inputs/panel or
 branch the revision chain. An explicit correction order at the same timestamp
 must follow its parent's explicit order. An ordered snapshot at that timestamp
-requires all same-timestamp ancestors and their labels to be visible. Missing
-orders defer that part of the chain until a later timestamp. As-of lookup
-takes at most one eligible revision per task. Old snapshots keep their original
+requires all same-timestamp ancestors and their labels to be visible under
+the review policy. Missing orders defer that part of the chain until a later
+timestamp. As-of lookup takes at most one eligible revision per task. Old snapshots keep their original
 objects and references. Replay the retained revision chain to requalify an
 earlier materialized ordered snapshot.
 With $M$ valid distinct non-anchor labels, each has weight $1/M$; the entire
@@ -204,7 +204,10 @@ No database, worker, filesystem scan or new persistence service is introduced.
 Import checksums establish content identity, not truth. Verified import requires
 both owner-reviewed complete revision IDs and an independently retained map
 `output_ref -> digest(original MetricObservation)`. Missing witnesses keep
-the imported revision unverified and excluded; conflicting witnesses raise.
+the imported revision unverified and excluded from training. Audit imports
+retain the source revision ID, parent link and sealed JSON. A later import
+with both review witnesses can qualify the same content in the history for
+subsequent snapshots. Conflicting witnesses raise.
 Never generate the review registry from the untrusted JSON being imported.
 
 Run the public-SMA synthetic-market integration example from the repository:

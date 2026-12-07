@@ -27,15 +27,23 @@ joint = diagnostics.qualify_regime_axes(
 state observations from one fixed source recipe. The rule emits the label
 at the registered number of consecutive, adjacent, fresh observations.
 Warmup, gaps, expired delivery and unavailable raw states have explicit
-reasons. An exact replay is idempotent. A conflicting revision of a
+reasons. The latest eligible delivery advances the window. Expiry outside
+that window leaves the current support intact. Expiry inside the window
+breaks the sequence at the last expired observation and keeps the fresh
+suffix. An exact replay is idempotent. A conflicting revision of a
 consumed source observation requires a new vintage.
 
 Use `session.checkpoint()` and restore with
 `RegimeConfirmationSession.resume(checkpoint, expected_id=..., ...)` under
 the original rule, budget, grant and cutoff. The checkpoint owns the
 confirmation frontier, retained emissions and seen identities. The
-existing immutable raw Quick efficiency calculation and the financial
-runtime have their own lifetimes. A sealed tape round-trips through
+reader resumes a legacy V1 confirmation checkpoint if it used one
+confirmation, or if every consumed observation produced an emission and
+the reason roster contains no stale reset. Rebuild other V1 sessions from
+the original authorized raw observations to recover the fresh suffix.
+Retained V1 axis tapes still reproduce their recorded emissions.
+The immutable raw Quick efficiency calculation and the financial runtime
+have their own lifetimes. A sealed tape round-trips through
 `RegimeAxisTapeV1.from_record(tape.seal(), expected_id=tape.identity)`.
 A report rechecks current grants for every used publication and its
 dependencies, including tapes reconstructed from a sealed record.

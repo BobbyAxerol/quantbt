@@ -442,6 +442,20 @@ def _id_code(value: str | None, id_map: Dict[str, int]) -> int:
     return id_map[value]
 
 
+def validate_v4_effective_labels(chronology, idx, commands):
+    """Require raw V4 command clocks to be actual labels on the close calendar."""
+    from .close_ingress import CloseIngressOHLCV1
+
+    if chronology is None or isinstance(chronology, CloseIngressOHLCV1) or len(commands) == 0:
+        return
+    closes = idx.as_unit("ns").asi8
+    submitted = np.fromiter((_timestamp_ns(command.timestamp) for command in commands),
+                            dtype=np.int64, count=len(commands))
+    bars = np.searchsorted(closes, submitted)
+    if np.any(bars >= len(closes)) or not np.array_equal(closes[bars], submitted):
+        raise ValueError("V4 command timestamp must be an exact effective close label")
+
+
 def _timestamp_ns(value: object) -> int:
     ts = pd.Timestamp(value)
     if ts.tz is None:

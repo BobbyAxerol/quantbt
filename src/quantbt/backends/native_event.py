@@ -1452,6 +1452,9 @@ class _NativeEventReactiveSession:
                 )
             else:
                 aliases = tuple(alias for alias in dict.fromkeys((*target.aliases, command.order_id)) if alias)
+                if self.chronology is not None and not isinstance(self.chronology, CloseIngressOHLCV1):
+                    self._place_order(bar, command, "replace", aliases=aliases, replacing=target)
+                    return
                 if self._parent_attachment_rejected(command, aliases):
                     self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
                                 reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
@@ -1546,6 +1549,7 @@ class _NativeEventReactiveSession:
 
     def _place_order(
         self, bar: int, command: OrderCommand, event_name: str, *, aliases: tuple[str, ...] = (),
+        replacing: Optional[_ReactiveOrderState] = None,
     ) -> Optional[_ReactiveOrderState]:
         if command.symbol is None or command.symbol not in self.symbol_to_col:
             self._event(bar, command, "reject", ORDER_STATUS_REJECTED)
@@ -1555,7 +1559,7 @@ class _NativeEventReactiveSession:
             self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_CLOSED_ORDER_GROUP)
             return None
         from .actual_fill_group import admits_place,REJECT_ADAPTIVE_GROUP_CONFLICT
-        if not admits_place(self,command):
+        if not admits_place(self,command,retiring=replacing):
             self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_ADAPTIVE_GROUP_CONFLICT)
             return None
         from .owned_protection import admits as admits_owned
@@ -1564,7 +1568,7 @@ class _NativeEventReactiveSession:
             return None
         aliases = tuple(alias for alias in dict.fromkeys((*aliases, command.order_id)) if alias)
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
-            if command.oco_group_id and any(self._is_pending(s) and
+            if command.oco_group_id and any(s is not replacing and self._is_pending(s) and
                     s.command.oco_group_id==command.oco_group_id and
                     s.command.strategy_id!=command.strategy_id for s in self.pending):
                 self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=11)
@@ -1575,6 +1579,8 @@ class _NativeEventReactiveSession:
             self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
                         reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
             return None
+        if replacing is not None:
+            self._cancel_state(bar, replacing, "replace", ORDER_STATUS_CANCELED, command)
         admits_place(self,command,commit=True)
         admits_owned(self,command,commit=True)
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
@@ -3715,6 +3721,9 @@ class NativeEventBackend:
             defer_notional=chronology is not None,
         )
         if quantity_preflight["changed_count"] or quantity_preflight["dropped_count"]:
+            if chronology is not None:
+                from ..core.order_compiler import validate_v4_effective_labels
+                validate_v4_effective_labels(chronology, idx, command_rows)
             compiled_commands = None
             commands = tuple(effective_commands)
         else:

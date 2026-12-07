@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 from bisect import bisect_left, insort
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import islice
 import math
 
 import pandas as pd
 
-from .common import MetaRecordError, digest, token, utc
+from .common import MetaRecordError, digest, token, utc, wire
 from .panel import FrozenLabelPanel
 from .memo import ImmutableMemo, derived_property
 from .records import CandidateForwardRecord, MetaTask, OutcomeStatus
@@ -31,8 +31,12 @@ class TrainingRow:
     origin_weight: float
 
 
+class _RevisionSource(ImmutableMemo):
+    __slots__ = ("_source_verification",)
+
+
 @dataclass(frozen=True, slots=True)
-class SealedTaskRevision(ImmutableMemo):
+class SealedTaskRevision(_RevisionSource):
     task: MetaTask
     panel: FrozenLabelPanel
     outcomes: tuple[CandidateForwardRecord, ...]
@@ -127,9 +131,22 @@ class SealedTaskRevision(ImmutableMemo):
                 "same-task diagnostics must use the same market input witness"
             )
 
+    def _without_archive_review(self):
+        if self.verification == "unverified":
+            return self
+        imported = replace(self, verification="unverified")
+        object.__setattr__(imported, "_source_verification", self.verification)
+        return imported
+
+    def _archive_payload(self):
+        payload = wire(self)
+        payload["verification"] = getattr(self, "_source_verification", self.verification)
+        return payload
+
     @derived_property
     def content_digest(self):
-        return digest({"schema": "qms-revision-v1", "record": self})
+        record = self._archive_payload() if hasattr(self, "_source_verification") else self
+        return digest({"schema": "qms-revision-v1", "record": record})
 
     @property
     def revision_id(self):
@@ -307,7 +324,12 @@ class MetaHistory:
 
     def append(self, revision: SealedTaskRevision):
         rid, tid = revision.revision_id, revision.task.task_id
-        if rid in self._revisions:
+        existing = self._revisions.get(rid)
+        if existing is not None:
+            # A later review can bind the same sealed content. Past snapshots
+            # retain their immutable revisions and the bucket keeps its order.
+            if existing.verification == "unverified" and revision.verification != "unverified":
+                self._revisions[rid] = revision
             return rid
         retiring = sum(
             (tid, o.evaluation_id) in self._pending for o in revision.outcomes
@@ -374,18 +396,19 @@ class MetaHistory:
                     stop = bisect_left(bucket, (cutoff_ns + 1, -1, ""))
                     for at_ns, sequence, rid in islice(bucket, stop):
                         revision = self._revisions[rid]
+                        if revision.verification == "unverified":
+                            continue
                         if at_ns == cutoff_ns:
                             if not _revision_available(revision, cutoff, snapshot_order):
                                 continue
                             parent = self._revisions.get(revision.parent_revision_id)
-                            # Bucket order visits each parent first. Older
-                            # timestamps already satisfy every label clock.
+                            # Bucket order visits each parent first. A parent
+                            # at this timestamp needs eligible labels and review.
                             if (parent is not None and parent.revision_available_at == cutoff
                                     and parent.revision_id not in visible_at_cutoff):
                                 continue
                             visible_at_cutoff.add(rid)
-                        if revision.verification != "unverified":
-                            latest[revision.task.task_id] = (sequence, revision)
+                        latest[revision.task.task_id] = (sequence, revision)
         revisions = tuple(pair[1] for _, pair in sorted(latest.items()))
         return HistorySnapshot(
             family_id,

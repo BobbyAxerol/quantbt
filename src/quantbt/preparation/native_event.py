@@ -20,7 +20,9 @@ from ..core.event_chronology_contract import (
 from ..core.instrument_contracts import compile_instrument_table
 from ..core.instrument_registry_v2 import InstrumentRegistryV2
 from ..core.market_calendar_v2 import PreparedMarketHandleV2
-from ..core.order_compiler import CompiledOrderCommandArrays, compile_order_commands
+from ..core.order_compiler import (
+    CompiledOrderCommandArrays, compile_order_commands, validate_v4_effective_labels,
+)
 from ..core.orders import OrderAction, OrderCommand
 from ..core.preprocessor import (
     PreparedMarketArrays,
@@ -369,6 +371,7 @@ def prepare_native_event_lifecycle(
         if np.asarray(chronology.opening_ns).shape != (len(index),):
             raise ValueError("chronology opening_ns must match the market calendar shape")
         chronology.validate_market(index, market_arrays, opens_array)
+        validate_v4_effective_labels(chronology, index, commands)
         for command in commands:
             chronology.validate_expiry(index, command)
     timestamps_ns = np.ascontiguousarray(index.view("int64"), dtype=np.int64)

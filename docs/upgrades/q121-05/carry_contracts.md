@@ -91,9 +91,11 @@ Rate strings are decimal fractions, not percentages. Supported laws:
   equivalent `expm1(log1p(APY) * elapsed_ns / declared_year_ns)` to preserve
   small growth until booking. The exact ratio path reduces a full period
   to the declared rate and handles other rational powers within checked
-  integer bounds. It checks the exact side of a quantum boundary where
-  the comparison fits. Irrational growth is off-grid in `exact` mode.
-  Rounded cases outside the checked range use the binary booking policy.
+  integer bounds. When the powers on each side of a quantum boundary fit
+  in unsigned 128-bit integers, the kernel can compare their ratios using
+  integer quotients and remainders even if cross multiplication overflows.
+  Irrational growth is off-grid in `exact` mode. Rounded cases outside
+  the checked proof range use the binary booking policy.
   Checkpointed interest keeps its posted value.
 
 Rates, free quota, capacity, grace, freshness and an optional per-accrual-event

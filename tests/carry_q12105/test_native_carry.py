@@ -1,6 +1,7 @@
 """Actual native economic events, independent expected amounts and prefix views."""
 from dataclasses import replace
 from decimal import Decimal, ROUND_HALF_EVEN, localcontext
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -159,6 +160,50 @@ def test_effective_apy_rounding_uses_the_exact_reduced_power_when_available(roun
         repay = event(2, "repay", (0, 0, expected, 1, 0), elapsed)
         paid = endpoint.simulate(financial_request=replace(body, carry_bundle=CarryBundle((profile, accrue, repay))))
         assert paid.native.balance_counts.tolist() == [190, 0, 0, principal, 0, 0, 0]
+
+
+@pytest.mark.parametrize("rounding", ("floor", "ceiling", "half_even", "exact"))
+@pytest.mark.parametrize("principal,quantum,rate,lower", (
+    pytest.param(100, "0.01", "0.209999999999999999", 9, id="small-below"),
+    pytest.param(100, "0.01", "0.210000000000000001", 10, id="small-above"),
+    pytest.param(10**16, "1e-8", "0.209999999999999999", 10**15 - 1, id="large-below"),
+    pytest.param(10**16, "1e-8", "0.210000000000000001", 10**15, id="large-above"),
+    pytest.param(10**16, "1e-8", "0.21", 10**15, id="large-exact"),
+    pytest.param(10**16 + 100, "1e-8", "0.221025", 1_050_000_000_000_010, id="large-half-tie"),
+    pytest.param(10**16 + 100, "1e-8", "0.221025000000000001", 1_050_000_000_000_010, id="large-half-above"),
+    pytest.param(2**63 - 16, "1e-8", "1e-18", 4, id="near-i64-principal"),
+))
+def test_effective_apy_half_period_boundary_survives_cross_product_overflow(principal, quantum, rate, lower, rounding):
+    base = 1 + Fraction(rate)
+    lower_base = (1 + Fraction(lower, principal)) ** 2
+    midpoint_base = (1 + Fraction(2 * lower + 1, 2 * principal)) ** 2
+    assert lower_base <= base < (1 + Fraction(lower + 1, principal)) ** 2
+    if rounding == "floor":
+        expected = lower
+    elif rounding == "ceiling":
+        expected = lower + int(base != lower_base)
+    elif rounding == "half_even":
+        expected = lower + int(base > midpoint_base or (base == midpoint_base and lower % 2 == 1))
+    else:
+        expected = lower if base == lower_base else None
+
+    cash = max(100, 2 * lower + 2)
+    profile = event(0, "borrow_terms", (0, 0, 1000, 0, principal, 0, 5000), 0,
+                    rate=rate, law="effective_apy")
+    accrue = event(1, "accrue", (0, 0, 0), 500)
+    body = request((profile, accrue), as_of=500,
+                   currencies=(FinancialCurrency(quantum, rounding=rounding, principal_limit=principal),),
+                   opening_balances=((0, 0, (cash, 0, 0, principal, 0, 0, 0)),))
+    endpoint = QuantBTEndpoint.fill_replay(accounting_backend="native_currency_v1", report_level="audit")
+    if expected is None:
+        with pytest.raises(ValueError, match="OFF_GRID"):
+            endpoint.simulate(financial_request=body)
+        return
+    result = endpoint.simulate(financial_request=body)
+    assert result.native.balance_counts.tolist() == [cash, 0, 0, principal, expected, 0, 0]
+    repay = event(2, "repay", (0, 0, expected, 1, 0), 500)
+    paid = endpoint.simulate(financial_request=replace(body, carry_bundle=CarryBundle((profile, accrue, repay))))
+    assert paid.native.balance_counts.tolist() == [cash - expected, 0, 0, principal, 0, 0, 0]
 
 
 def test_rate_change_and_partial_payments_preserve_expense_once():

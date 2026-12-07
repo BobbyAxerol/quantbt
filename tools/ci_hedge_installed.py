@@ -72,12 +72,31 @@ CARRY_AND_READBACK_ROSTER = (
     "tests/q12116/test_oma_bar1m_cross_pool_funding.py",
     "tests/families_q12112/test_triangle_venues.py",
 )
+FOLLOWUP_ROSTER = (
+    "tests/q12116/test_r3_b_chronology.py::test_v4_refuses_off_calendar_execution_clocks_before_the_account",
+    "tests/q12116/test_r3_b_chronology.py::test_v4_checks_clock_of_order_below_the_lot_floor",
+    "tests/q12116/test_r3_b_chronology.py::test_v5_retains_close_execution_for_off_calendar_direct_input",
+    "tests/q12116/test_r3_b_chronology.py::test_v2_retains_close_execution_for_off_calendar_direct_input",
+    "tests/q12116/test_r3_b_chronology.py::test_v4_replace_preserves_strategy_oco_ownership",
+    "tests/q12116/test_r3_b_chronology.py::test_v4_rejected_replace_preserves_working_alias_and_priority",
+    "tests/q12116/test_event_chronology_scalar.py::test_scalar_v4_compiled_tape_rejects_non_label_source_clock",
+    "tests/apf_q12113/test_returns.py::test_physical_drawdown_requires_boundary_coverage_through_archive",
+    "tests/apf_q12113/test_returns.py::test_physical_growth_uses_endpoints_when_an_intermediate_mark_is_missing",
+    "tests/diagnostics/test_regime_joint_context.py::test_confirmation_uses_fresh_suffix_at_expiry",
+    "tests/diagnostics/test_regime_joint_context.py::test_confirmation_retains_newer_support_but_resets_at_gap_and_label_change",
+    "tests/diagnostics/test_regime_joint_context.py::test_legacy_confirmation_restores_when_the_complete_prefix_is_proved",
+    "tests/diagnostics/test_regime_joint_context.py::test_legacy_confirmation_with_possible_lost_support_requires_raw_replay",
+    "tests/meta_selection/test_literal_label_intervals.py::test_unreviewed_archive_preserves_correction_lineage_without_training",
+    "tests/meta_selection/test_qms03_history.py::test_q3_t08_chunk_requires_source_and_restored_revision_ids_to_agree",
+    "tests/carry_q12105/test_native_carry.py::test_effective_apy_half_period_boundary_survives_cross_product_overflow",
+)
 ROSTER_SHARDS = {
     "execution": EXECUTION_ROSTER,
     "risk": RISK_ROSTER,
     "carry-readback": CARRY_AND_READBACK_ROSTER,
+    "follow-up": FOLLOWUP_ROSTER,
 }
-ROSTER = EXECUTION_ROSTER + RISK_ROSTER + CARRY_AND_READBACK_ROSTER
+ROSTER = EXECUTION_ROSTER + RISK_ROSTER + CARRY_AND_READBACK_ROSTER + FOLLOWUP_ROSTER
 
 
 def digest(path: Path) -> str:

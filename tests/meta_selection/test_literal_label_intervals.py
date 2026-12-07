@@ -12,7 +12,9 @@ import pytest
 from quantbt.optimization.meta_selection.common import MetaRecordError, digest, wire
 from quantbt.optimization.meta_selection.history import MetaHistory, SealedTaskRevision, _available
 from quantbt.optimization.meta_selection.panel import FrozenLabelPanel
-from quantbt.optimization.meta_selection.persistence import retention_chunk, restore_chunk
+from quantbt.optimization.meta_selection.persistence import (
+    dumps_revision, loads_revision, retention_chunk, restore_chunk,
+)
 from quantbt.optimization.meta_selection.records import (
     CandidateForwardRecord,
     CandidateISRecord,
@@ -313,6 +315,48 @@ def _cold_revision(revision):
     )
     assert rebound.revision_id == revision.revision_id
     return rebound
+
+
+@pytest.mark.parametrize("archive", ("json", "columnar"))
+def test_unreviewed_archive_preserves_correction_lineage_without_training(evidence_dir, archive):
+    _, originals, _ = _fixture(evidence_dir, "unreviewed_archive")
+    parent = _ordered_history_revision(originals["boundary_ordered"], order=20, label_order=18)
+    correction = _ordered_history_revision(parent, order=30, label_order=28, candidate_value=9.)
+    latest = _ordered_history_revision(correction, order=40, label_order=38, candidate_value=12.)
+    chain = (parent, correction, latest)
+    history = MetaHistory(max_revisions=len(chain))
+    audit_records = []
+    for revision in chain:
+        payload = dumps_revision(revision)
+        if archive == "json":
+            imported = loads_revision(payload)
+        else:
+            chunk = retention_chunk(revision, chunk_id="literal-unreviewed-history")
+            imported, = restore_chunk(chunk, expected_logical_digest=chunk.logical_digest)
+            assert retention_chunk(imported, chunk_id=chunk.chunk_id).logical_digest == chunk.logical_digest
+        assert imported.revision_id == revision.revision_id
+        assert imported.parent_revision_id == revision.parent_revision_id
+        assert imported.verification == "unverified" and imported.training_rows == ()
+        assert dumps_revision(imported) == payload
+        assert loads_revision(dumps_revision(imported)).verification == "unverified"
+        assert history.append(imported) == history.append(imported) == revision.revision_id
+        audit_records.append(imported)
+
+    lookup = {"mature_before_cutoff": parent}
+    cutoff = {"as_of": parent.revision_available_at, "order": 41}
+    audit_snapshot = _snapshot(history, lookup, cutoff)
+    assert audit_snapshot.revisions == () and audit_snapshot.training_rows == ()
+    # Reviewing the tip alone cannot establish its equal-clock ancestry.
+    assert history.append(_cold_revision(latest)) == latest.revision_id
+    assert _snapshot(history, lookup, cutoff).training_rows == ()
+    for revision, imported in zip(chain, audit_records, strict=True):
+        assert history.append(_cold_revision(revision)) == revision.revision_id
+        # A later unreviewed copy of the same record leaves the review intact.
+        assert history.append(imported) == revision.revision_id
+    for order, value in ((21, .3), (31, 9.), (41, 12.)):
+        reviewed = _snapshot(history, lookup, cutoff | {"order": order})
+        assert [row.raw_forward for row in reviewed.training_rows] == [value]
+    assert audit_snapshot.revisions == () and audit_snapshot.training_rows == ()
 
 
 @pytest.mark.parametrize("after", [10, 20], ids=["inverted", "equal"])
