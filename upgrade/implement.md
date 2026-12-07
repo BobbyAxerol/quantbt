@@ -85946,3 +85946,62 @@ bị ảnh hưởng trên hai vai trò wheel dùng cùng ELF, kiểm restore, ar
 publication và cleanup. Trình SHA/tree mới cho CI sau exit local. Full
 Rust workspace và các signoff theo claim tiếp tục theo cổng tương ứng.
 [Sổ nợ HP14](#hp14-chot-sau-doi-soat-rong) · [Native Gate](../.github/workflows/native.yml#L164).
+
+<a id="hp14-fix-sau-ra-b8d259c"></a>
+
+##### HP14 · Gói sửa sau lượt rà đối chứng
+
+**Trạng thái `IMPLEMENTED`, còn cổng ELF mới.** Bobby đã duyệt một lần
+cả sáu mục. Runtime được chốt bằng commit
+`3e6dd5a83b9ad21fd92197b752345e4cb2beb3e2`, tree
+`9ede44acbc2b8281b18b1bbeb251859334972e4b`, trên nền audit `a239660`.
+Đối chiếu owner Q121 `95d4679`, OMA `26aaa56`, RI `3000958`. Q121 giữ
+admission và math ledger. OMA kiểm clock và side effect của lifecycle.
+RI giữ coverage và confirmation, cùng Q121/WFO xác nhận quyền QMS.
+[Audit và sáu exit](#hp14-ra-sau-exit-b8d259c) ·
+[Guide HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--sửa-agenda-qua-phút-và-dự-phóng-lãi) ·
+[Guide R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md) ·
+[Phối hợp ba nhánh](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh).
+
+| Mục | Thay đổi và bằng chứng cục bộ |
+| --- | --- |
+| Clock V4 | Bắt buộc exact effective close label trước lượng hóa lệnh ở public preparation và trước nhận compiled tape. MARKET/AMEND/CANCEL lệch 1 ns bị từ chối trên Python và Rust. Cùng guard áp dụng cho lệnh dưới bước lot. Kiểm tape raw/compiled, lịch có gap, exact label, migration và hợp đồng next-close của V2/V5. [V4 hồi quy](../tests/q12116/test_r3_b_chronology.py#L81). |
+| REPLACE V4 | Python kiểm admission và nhóm OCO trước retire. Từ chối giữ lệnh cũ, alias và ưu tiên. Trên ca foreign OCO, lệnh gốc Python vẫn khớp `1 @90`. Rust giữ namespace OCO theo owner và lệnh β vẫn khớp ở bar sau. Cover hợp lệ, khác owner và same-tick touch. [REPLACE hồi quy](../tests/q12116/test_r3_b_chronology.py#L349). |
+| APF | Khi thiếu mốc định giá theo quyền tại `t10`, drawdown đủ kỳ trả `UNAVAILABLE`, còn tăng trưởng đầu/cuối là `0%`. Có đầy đủ mốc thì drawdown đạt `50%`. Public summary và directory readback khớp. [APF hồi quy](../tests/apf_q12113/test_returns.py#L60). |
+| RI | Xác nhận dựa vào suffix liên tiếp còn hạn. Ở `16h` giữ `EFFICIENT` khi mẫu cũ rời cửa sổ. Khôi phục checkpoint V1 có đủ bằng chứng. V1 đã có thể mất suffix cần phát lại raw source. Đã đọc checkpoint V1 ghi bằng core tiền nhiệm, xác nhận batch, cold resume và replay trên hai wheel. [RI hồi quy](../tests/diagnostics/test_regime_joint_context.py#L145). |
+| QMS | JSON và columnar giữ ID nguồn cùng parent của chuỗi. Audit import thiếu witness có 0 training row. Retry có đủ review cho cùng ID duy trì eligibility và snapshot trước đó giữ đúng dữ liệu. Kiểm quyền của tổ tiên cùng clock và ID row khớp object đã đọc. Đã đọc lại hai revision ghi bằng core tiền nhiệm. [Hồi quy lineage](../tests/meta_selection/test_literal_label_intervals.py). |
+| APY | Nếu tích chéo tràn, engine so sánh chính xác các tỷ số biểu diễn được qua thương và số dư. Module Rust qua 32 ca `interest_count`, bốn ca proof riêng và oracle số nguyên ở floor, ceiling, half-even, exact/off-grid. ELF tiền nhiệm tái hiện ba lệch gồm hai ca đã báo và một ca half-even sát điểm giữa. Native replay có bút toán repayment nằm trong roster cần chạy trên ELF mới. [APY hồi quy](../tests/carry_q12105/test_native_carry.py#L176). |
+
+**Kiểm nguồn và gói core.** Đạt 209 ca V4, 58 ca APF/RI và 66 ca QMS.
+CAU-10 vẫn có một strict XFAIL đã đăng ký. Hai core wheel mới trùng byte
+và mỗi vai trò qua 73 ca core/restore với cùng ELF tiền nhiệm `8fe34d5b`.
+Fmt, schema, inventory, architecture và docs link đạt. Lượt V4 đầu lộ
+đường loại lệnh dưới bước lot trước guard. Ba fixture NaN cũ cũng dừng
+ở constructor. Đặt guard trước bước loại lệnh, kiểm lại source/primitive
+trong compiled tape và chạy lại đạt. Giữ log và fixture của cả hai lượt.
+Native Gate có shard `follow-up` gom các selector mới.
+[Roster](../tools/ci_hedge_installed.py) · [Cổng Native](../.github/workflows/native.yml#L164).
+
+**Cổng còn mở của gói.** Dựng ELF từ `3e6dd5a` và nghiệm thu installed
+kết hợp trên direct và rebuilt. Hai lần kiểm preflight có 42 mẫu RAM.
+Mức cao nhất 646.260 KiB, thấp hơn đỉnh 1.632.132 KiB RSS của build native
+trước. Lượt dựng local dừng ở preflight. Gói đề nghị duyệt tiếp dùng
+`workflow_dispatch` của `native.yml` trên ref `ci/hp14-3e6dd5a` với
+`expected_commit` và `expected_tree` ở trên. Đính kèm biên nhận build,
+hash ELF, JUnit hai vai trò, SHA/tree và kết quả Rust khi chạy. Gate
+phát hành và các signoff theo claim giữ quyền duyệt riêng.
+
+**Budget và cleanup.** Một worker offline, tối đa 580 giây cho native
+build và 300 giây cho mỗi shard. Dự trù 2 GiB tăng thêm, giữ 5 GiB và
+100.000 inode. Dừng worker, kiểm file đang mở trên host rồi thu hồi đúng
+`follow-up-fix/scratch`. Thu hồi **121.708.544 byte** và **5.585 inode**.
+Tái kiểm **90 file** cùng manifest nguồn, test, wheel/sdist, ELF tiền
+nhiệm, checkpoint và log lỗi. Giữ cache build đang dùng và bản đóng dấu
+của các rlib tiền nhiệm. [Runbook](../docs/BUILD_TEST_CLEANUP.md).
+
+| Biên nhận dưới `.maturin/next-07/hp14/follow-up-fix/` | SHA-256 |
+| --- | --- |
+| `local-verification.json` | `a2275df1d7548afa7098ef518a4125256e270b4828ee3c036cb64a7b3f27fad0` |
+| `native-pending.json` | `aa7128297330088270b1f03aaade5c330629700cf06b6d3d1d2646d342d708b7` |
+| `cleanup.json` | `3d49d28ad9be2755cbe70714fc1aab984663b7deb2b7f2b444a8a7ae90121810` |
+| `retained-evidence.sha256` | `c0d28e504d7e84367db48a788bc2c68a86b06eb6e3438f7d686b97241b4d5850` |
