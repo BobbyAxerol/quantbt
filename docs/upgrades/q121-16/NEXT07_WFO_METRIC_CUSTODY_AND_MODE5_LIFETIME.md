@@ -78,6 +78,43 @@ Baseline retained receipt[^wfo-evidence-7]
 · Successor retained receipt[^wfo-evidence-8]
 · Cleanup[^wfo-evidence-9]
 
+## Active QMS · Installed live study and cold handoff
+
+The direct and sdist-built CPython 3.12 core wheel roles each ran the
+registered 850-bar Mode 4 `per_fold_causal` fixture with active scalar QMS
+and release ELF `3719d91d…` from runtime `cabb6ae`. Each study kept compact
+financial output and the full trial ledger. Both produced six folds, 36
+trial rows, four model fits, the same selected `window=5`, and 32 joined
+observer tasks, native rows and strategy generations. The recorded work
+includes 38 prepared batches, 134 prepared rows, 70 strategy evaluations,
+71 native crossings, 167 native input rows, 604 commands and 604 fills.
+The 15,519 score steps count actual calendar visits. The 97 original Python
+metric records consumed 2,633 canonical return inputs across reductions.
+[Fixture and lineage assertions](../../../tests/meta_selection/test_qms06_prepared.py)
+· [Runtime and artifact identity](../../../upgrade/implement.md#next-07-bar1m-fixing-receipt).
+
+Compact account paths, all 13 canonical audit chunks, fold/trial/candidate
+tables and the archived report matched across wheel roles. The account
+path, audit chunks and report also matched the repaired source predecessor.
+The model's coefficients and scaler for `window:numeric`, `raw_is_sharpe`
+and `log1p_is_activity` matched. Each fit kept its own model and handoff
+identity. Per role, the native owner was released after the live run and
+a separate process completed 16 archive and handoff reads with execution,
+fit, score and optimizer entry points guarded. Each cold reader refused
+both a foreign corpus and a cutoff one nanosecond before the decision was
+available. No holdout reads were recorded.
+
+The four measured processes used 62.32 seconds total and at most
+304,808 KiB peak RSS. The final cold samples each held one thread and six
+file descriptors. Cleanup rechecked 64 retained files and observed
+48,246,784 bytes and 1,885 inodes reclaimed. R04 coverage applies to the
+observed workload and R06/R07 cover the archive and owner lifecycle in this
+fixture. Full-study attribution stays unqualified, the R05 finding stays
+`INCONCLUSIVE`, and MAC joint execution has its own P13 exit.
+[Qualification](../../../.maturin/next-07/wfo-active-qms-installed-001/qualification.json)
+· [Cleanup](../../../.maturin/next-07/wfo-active-qms-installed-001/cleanup.json)
+· [MAC P13](../../../upgrade/implement.md#mac-v05-p13).
+
 ## RC05 · Native original-metric process worker
 
 The W3 check used the current C02 V2 next-bar-close fixture, one reset-flat

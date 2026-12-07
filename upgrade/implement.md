@@ -86624,6 +86624,22 @@ Giữ các điều kiện workload rộng, venue/Original, R05 và Step 58.
 [Sổ WFO](../docs/upgrades/q121-16/NEXT07_WFO_METRIC_CUSTODY_AND_MODE5_LIFETIME.md#rc05--current-python-and-process-lifetimes) ·
 [Biên nhận](../.maturin/next-07/wfo-reactive-owner-001/qualification.json).
 
+<a id="next-07-wfo-active-qms-installed"></a>
+
+**Q121 R04/R06/R07 · Active QMS trên hai wheel.** Cùng ứng viên
+`deb93aa` và ELF `3719d91d…`, mỗi core role chạy đúng một study Mode 4
+per-fold trên fixture 850 bar tổng hợp. Sáu fold, 36 trial rows, bốn model
+fits và 32 lần nối observer → native row → generation đều đạt. Account,
+13 audit chunks, fold/trial/candidate tables, scaler/hệ số model và report
+khớp giữa hai role. Mỗi role giải phóng native owner rồi đọc lạnh 16 lần
+trong tiến trình riêng, từ chối corpus ngoài scope và cutoff sớm 1 ns.
+Đếm 97 metric records và 2.633 return inputs theo mỗi role. Cleanup thu
+hồi 48.246.784 byte, kiểm lại 64 tệp. Kế thừa cho [MAC P13](#mac-v05-p13)
+theo scope active scalar. R04 toàn study và R05 tiếp tục theo sổ.
+[Sổ WFO](../docs/upgrades/q121-16/NEXT07_WFO_METRIC_CUSTODY_AND_MODE5_LIFETIME.md#active-qms--installed-live-study-and-cold-handoff) ·
+[Biên nhận](../.maturin/next-07/wfo-active-qms-installed-001/qualification.json) ·
+[Cleanup](../.maturin/next-07/wfo-active-qms-installed-001/cleanup.json).
+
 **Gói CI trình duyệt.** Ứng viên `deb93aab27215b4d2a6d2cd6474f551f794a47e2`,
 tree `2d3ee12c24a797870b0182a5dbd678eb062be6bf`.
 Runtime được xác minh tại `cabb6ae`. Roster hosted đã bao gồm các
@@ -87131,7 +87147,11 @@ scorer hiện từ chối diagnostics-first Mode 5. Bind Mode 1, Mode 4
 `per_fold_causal` và Mode 5 theo mode thực sự được chọn và đã qualified,
 để phần unsupported có refusal/obligation theo scope P00. Kế thừa native
 metric custody `2472311`, active QMS joins `b21e232` và profiler archive
-`e2753e8` theo workload đã chạy. APF `compare_joint_replays` nhận
+`e2753e8` theo workload đã chạy. Kế thừa biên nhận active QMS hai wheel
+cho original metric/work, trial/model archive và owner release ở scope
+scalar Mode 4. P13 kiểm lại các field và lifetime đó trên joint replay
+của MAC. [Biên nhận active QMS](#next-07-wfo-active-qms-installed).
+APF `compare_joint_replays` nhận
 `APFJointReplayCase` từ native owner, yêu cầu cùng vốn, dữ liệu, profile
 và clocks. Kết quả `SUPPLIED_JOINT_PATH_COMPARISON` có
 `execution_verified=false`. Dùng reducer flow-aware cho external flows.
