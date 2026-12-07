@@ -86348,8 +86348,10 @@ và cache build đang dùng. Q121 `95d4679`, RI `3000958` và OMA
 `26aaa56` vẫn là tổ tiên của ứng viên trên nhánh NEXT-07.
 [Biên nhận cleanup](../.maturin/next-07/pre-ci-work/cleanup.json).
 
-**Gói CI trình duyệt.** Dùng SHA/tree của commit ghi mục này để đẩy
-nhánh feature và dispatch [Native Event API 0.4 Gate](../.github/workflows/native.yml)
+**Đề xuất CI tại mốc `7dd300e`.** Khi dựng local bị dừng, đề xuất
+dùng hosted runner để dựng ELF và chạy roster. Thứ tự hiện hành theo
+[cổng local bên dưới](#next-07-local-first-exit). CI dùng SHA/tree được
+duyệt để đẩy nhánh feature và dispatch [Native Event API 0.4 Gate](../.github/workflows/native.yml)
 cùng [Core CI](../.github/workflows/ci.yml) với `expected_commit` và
 `expected_tree`. Thu release ELF và JUnit của hai role CPython 3.12.
 Sau đó ghi bảy phần kỹ thuật RI áp dụng. Nếu có lỗi trong roster,
@@ -86357,3 +86359,50 @@ giữ log, sửa trong scope và ghim lại SHA/tree trước khi dùng biên
 nhận mới. R05 dùng đối chứng đã ghim trên một runner phù hợp, qua
 eligibility trước khi đo. Trình lại kết quả và phạm vi cho quyết định
 chứng nhận phát hành.
+
+<a id="next-07-local-first-exit"></a>
+
+###### NEXT-07 · Nghiệm thu local trước CI
+
+**Trạng thái.** BAR1M đạt exit local. R05 còn mở vì cần release
+wheel của ứng viên để chạy cặp đối chứng đã đăng ký. Chốt các phép
+kiểm local trong gói đã duyệt trước khi trình SHA/tree cho CI.
+
+**Phát hiện và sửa lỗi · Q121/OMA.** Wheel native `014` đã chạy
+được và tái hiện IOC của trader B ở priority đầu bị từ chối bằng
+`pending SELL risk repricing requires deficit-free baselines`. Probe
+cô lập lỗi ở cả hai và ba settlement. Thứ tự B trước vẫn tái hiện
+khi bỏ funding hoặc tăng cash của B. Risk đang đưa protective order
+của A vào phép kiểm lệnh giảm ngay của B. Sửa tại đường native
+reduce-only IOC đã được mandate trên pool hai trader. Đánh giá
+ledger đã ghi nhận cùng reserve đang giữ. Mỗi trader xử lý
+protective order của mình tại lượt thực thi của mình.
+[Report lỗi 014](../.maturin/next-07/pre-ci-work/qualification/native-014-rank-reports.jsonl) ·
+[Risk và phạm vi sửa](../rust/crates/quantbt-engine/src/account/carry/orders/risk.rs#L179).
+
+**Exit BAR1M.** Commit source `11b4168b4e967aa9510f23f577938dd4591e38de`,
+tree `d660823c953fc8419d0146b8292f9f8fccb5b620`. Wheel dev native
+`015` mang SHA-256 `ade3f07c5b31c4b0e2b9dab455fccc85efeb63c27246b32574bd3517aba1531b`.
+Hai role cài đặt core direct và rebuilt cùng nạp ELF
+`8ccd9fd8eeb9b7f5e7d446e6d0ebff0d1b645aa2986c17778bb0fad222ba8ff3`.
+Mỗi role đạt **11 ca tập trung** và **214 ca hồi quy**. Tám tổ hợp
+chạy đủ hai thứ tự IOC, hai roster settlement và hai feedback policy,
+kiểm funding, receipt và warm/cold restore. Khi B đứng đầu với 4 lot
+depth, chứng cứ ghi B khớp 3 lot, tiếp đến A hủy protection của mình
+và khớp 1 lot. Clippy của `quantbt-engine` đạt với `-D warnings`.
+[Nghiệm thu installed](../.maturin/next-07/pre-ci-work/qualification/native-015-local-qualification.json) ·
+[Oracle](../tests/q12116/test_bar1m_pooled_trading.py).
+
+**R05 · Q121/WFO.** Hai lượt local của đúng source trên dùng release
+profile đã ghim. Cả hai nhận `SIGKILL` tại `quantbt-engine` trước khi
+tạo wheel, với RSS đỉnh lần lượt 2.169.092 và 2.180.204 KiB. Lượt hai
+giới hạn một CPU và tái dùng dependency cache. Timing có 0 mẫu và
+giữ `INCONCLUSIVE`. Cổng còn mở là dựng được release ELF ứng viên,
+kiểm eligibility trên đúng hai arm và chạy 56 lượt đủ điều kiện.
+[Biên nhận R05](../.maturin/next-07/pre-ci-work/qualification/r05-local-exit-qualification.json).
+
+**Cleanup.** Lượt BAR1M thu hồi 145.072.128 byte và 2.996 inode.
+Lượt R05 thu hồi 91.312.128 byte và 290 inode. Hai lượt dùng một
+worker, giữ dự phòng 5 GiB. Đã kiểm hash của archive, JUnit, log lỗi,
+hai bộ wheel và các biên nhận tiền nhiệm. [Cleanup BAR1M](../.maturin/next-07/pre-ci-work/qualification/native-015-cleanup.json) ·
+[Cleanup R05](../.maturin/next-07/pre-ci-work/qualification/r05-local-exit-cleanup.json).

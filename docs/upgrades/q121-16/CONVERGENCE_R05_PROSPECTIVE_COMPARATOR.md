@@ -86,3 +86,16 @@ lineage và đủ 16 lần ask/tell với arm lịch sử. Số byte logic đư�
 2.845.807 ở ứng viên và 2.843.826 ở đối chứng. Biên nhận giữ hai số đo cùng
 định nghĩa về output bytes. Trạng thái latency và RSS của phép so release
 vẫn `INCONCLUSIVE`. [Ứng viên](../../../upgrade/implement.md#next-07-debt-runtime)
+
+### Nghiệm thu local · Hai lượt dựng release trên ứng viên 11b4168
+
+Cả hai lượt xác minh SHA/tree, core wheel và wheel đối chứng trước
+khi dựng. Release profile đã ghim dừng bằng `SIGKILL` tại
+`quantbt-engine`, lần lượt sau 155,20 giây và 56,22 giây. Đỉnh RSS
+là 2.169.092 và 2.180.204 KiB. Lượt thứ hai tái dùng dependency cache,
+chọn một CPU và giảm số arena của allocator. Hai arm tiếp tục dùng
+cùng protocol. R05 giữ `INCONCLUSIVE` với 0 mẫu timing của ứng viên
+này. Điều kiện đóng là release wheel đúng nguồn, cặp eligibility đạt
+và đủ 56 lượt theo protocol đã đăng ký.
+[Biên nhận R05](../../../.maturin/next-07/pre-ci-work/qualification/r05-local-exit-qualification.json) ·
+[Thứ tự nghiệm thu](../../../upgrade/implement.md#next-07-local-first-exit).
