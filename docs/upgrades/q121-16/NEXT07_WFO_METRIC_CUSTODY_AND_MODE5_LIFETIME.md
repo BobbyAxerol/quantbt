@@ -229,6 +229,28 @@ rosters. Cleanup verified 46 hashes and observed 48,267,264 free bytes and
 · [Capital and gross-risk fixture](../../../tests/apf_q12114/test_risk_sizing_qualification.py)
 · Cleanup[^rc11-5]
 
+## RC11 · Installed ReportingCache lifetime
+
+The direct and sdist-built core wheels exercised the account reducer over
+the two registered synthetic inputs. Each role ran 128 cycles in one owner
+and 16 in an independent successor. The 288 scheduled reductions per role
+kept returns of −1% and −4%. Alternating episode retention exercised
+partition and eviction at two cache entries. Captured reduction errors
+preserved their identity, and the original cache recovered, cleared and
+closed. The escaped report remained valid after the owner was released.
+Its serialized bytes matched across the two roles.
+
+Sampled warm RSS stayed flat in the observed windows, with one thread and
+six file descriptors on release. Report artifacts retain the exact installed
+cache and account-reducer origins. The process guard checked zero native
+loads, optimizer work or financial replay. The first two harness attempts
+retained references through the test's traceback and frame inspection.
+The passing attempt checks owner release after leaving the frame while
+the typed report stays alive. The failed logs, successful reports and
+artifact hashes remain. Cleanup reclaimed 23,928,832 bytes from the three
+reviewed scratch paths. [Reporting fixtures](../../../tests/metrics/test_consumer_lifetime.py) ·
+Direct[^rc11-reporting-1] · Rebuilt[^rc11-reporting-2].
+
 ## R05 and resource disposition
 
 The registered 56-call matched release comparison stays `INCONCLUSIVE`.
@@ -268,3 +290,5 @@ Inventory[^wfo-evidence-10]
 [^rc05-owner-3]: `.maturin/next-07/wfo-rc05-owners-001/direct-001.log` · SHA-256 `2bf3d34652df7beeb0c77c88ea89c085b4a52cd05b14b43f60bc092136257eeb`
 [^rc05-owner-4]: `.maturin/next-07/wfo-rc05-owners-001/direct-002.log` · SHA-256 `939ee650f12c9d3033762fe6ba49244b0e8e63893cddf531be0d0b2642e9eb7e`
 [^rc05-owner-5]: `.maturin/next-07/wfo-rc05-owners-001/cleanup.json` · SHA-256 `323c314f6cdf826b3dd3174ee201a7282c88b51d78dc14e919dcccd1bb1105b7`
+[^rc11-reporting-1]: `.maturin/next-07/wfo-rc11-reporting-003/direct/receipt.json` · SHA-256 `57376506594af351c88e651b455ce3fdc332c11381ebf6dd115a87f145608c86`
+[^rc11-reporting-2]: `.maturin/next-07/wfo-rc11-reporting-003/rebuilt/receipt.json` · SHA-256 `53d26833ad2b9513b64a029e277417fae9983bb576144a6452fe768dfa2a108f`
