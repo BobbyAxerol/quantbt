@@ -86234,3 +86234,35 @@ kỹ thuật RI khi scope tương ứng đạt. Tối ưu rerun theo diff và gi
 log mọi lần thực hiện. Chốt R05 timing theo cổng cùng build profile,
 phạm vi signoff và quyết định chứng nhận phát hành bằng biên nhận
 riêng. [Core CI](../.github/workflows/ci.yml) · [Native Gate](../.github/workflows/native.yml).
+
+<a id="next-07-pre-ci-scope-review"></a>
+
+###### NEXT-07 · Rà thứ tự chốt trước CI hội tụ
+
+**Trạng thái `PLAN_REVIEW_READY`.** Mốc `6e2525a`, tree
+`82635a0087d1726b218167e55b361024cbdb20a8`, giữ biên nhận cục bộ
+theo phạm vi đã kiểm. Cổng CI chứng nhận của bản mở rộng đi sau phần
+kỹ thuật được chọn và khóa lại scope cùng SHA/tree. Lần rà này là bản
+đề xuất thứ tự, exit và cách xử lý điều kiện còn mở. [Exit local](#next-07-debt-final-ci).
+
+| Mục · owner | Việc chốt trước CI và exit tương ứng |
+| --- | --- |
+| 2 · Q121 execution/APF và reviewer | Rà theo từng field bắt đầu từ hai nhóm witness chưa đủ trong register, gồm ACC-01/09 và ACC-12. Nối public route, oracle độc lập, ca đối chứng lỗi, chứng cứ installed và rollback cho các profile định công bố. Giữ bốn ca ACC-09 đã chạy đúng scope. Cập nhật các manifest, ví dụ, migration và issue theo phần có tác động. Observed integration và calibration giữ điều kiện dữ liệu của từng claim. [Ma trận áp dụng](../docs/upgrades/q121-16/CONVERGENCE_B6_APPLICABILITY.md) |
+| 3 · Q121/WFO, RI/APF | Chốt actual work, retained result và lifecycle của workload đại diện sẽ công bố. R05 chạy khi đánh giá claim hiệu năng, dùng hai native artifact cùng release profile, eligibility khớp về work/outputs rồi mới đo latency và RSS theo protocol đã ghim. Nếu cần hạ tầng dựng ngoài local, chuẩn bị lượt dựng và đo có phê duyệt trước khi chốt CI chứng nhận. Số đếm lịch sử mất giữ `UNKNOWN`, claim tốc độ giữ `INCONCLUSIVE` đến khi đủ phép đo. [R05](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md) · [R06/R07](../docs/upgrades/q121-16/NEXT07_R06_R07_MODE4_EVIDENCE.md) |
+| 4 · OMA/Q121 | Với các profile đưa vào bản mở rộng, chốt nhiều trader đặt lệnh trên hai market trước, rồi settlement giao dịch thứ ba và funding/attribution theo phần giao. Kiểm quyền đặt và giảm lệnh theo từng trader, reserve, depth và thứ tự IOC, FX từng ví tại cursor, posting phí/funding và warm/cold restore. Ghim giới hạn profile và công bố trong route BAR1M opt-in. [Guide BAR1M](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md) · [Hợp đồng endpoint](../docs/ohlcv_execution.md#modeled-bar1m-cross-gross-pool) |
+| 5 · OMA/venue/data | Song song đối chiếu evidence sẵn có cho 23 ID và ba exit cấp nhóm. Gắn oracle mô phỏng theo hành vi đã chạy. Đóng claim venue theo dữ liệu đủ quyền và đúng cutoff, gồm DDH, ADL, IV và parity paper/live. Các claim còn thiếu nguồn giữ trạng thái mở trong ma trận công bố. [Sổ OMA](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries) |
+| 6 · RI/Q121/OMA/data | Nối receipt local theo 29 hàng và chuẩn bị danh sách bảy hàng áp dụng trên ứng viên mới. Original, signed cash/FX, membership, archive và RI-10 native replay theo nguồn và quyền đã khai. RI-F giữ protocol first look riêng. Đính phần kỹ thuật hosted cho bảy hàng sau CI đúng SHA/tree. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--exact-candidate-and-claim-scope) |
+
+**Phần giao và cách nghiệm thu.** Đã đối chiếu Q121 `95d4679`, RI
+`3000958` và OMA `26aaa56` cùng handoff ba nhánh. Q121 giữ admission,
+khớp lệnh và ledger. OMA giữ quyền profile và oracle BAR1M. RI/APF
+kiểm signed readback, membership và cutoff. WFO giữ execution/work
+census và retained output. Nếu sửa producer chung, nghiệm thu producer
+trước reader chịu ảnh hưởng. Dùng lại các receipt còn đúng dependency,
+chạy hai vai trò installed cho các delta và ghim budget, cleanup khi
+đăng ký lượt chạy thực. [Phối hợp ba nhánh](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh) · [Runbook](../docs/BUILD_TEST_CLEANUP.md).
+
+**Cổng chứng nhận.** Chốt scope công bố và trạng thái các yêu cầu bắt
+buộc trước CI hội tụ. Phần còn chờ dữ liệu và phần chờ CI giữ ID, owner
+và điều kiện đóng. Đính kết quả hosted sau khi có đúng ứng viên. Sau đó
+chốt chứng nhận và release theo từng claim.
