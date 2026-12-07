@@ -185,6 +185,42 @@ full-study leaf attribution and broader plateau claims remain on their
 registered qualification paths. [Numeric capability](../../../src/quantbt/backends/native_event.py)
 · [Process transport rule](../../../src/quantbt/backends/reactive_wfo_batch_selection.py)
 
+## RC05 · Current Python and process lifetimes
+
+The NEXT-07 direct and sdist-built wheels used CPython 3.12 and ELF
+`3719d91d…` on the declared [CI candidate](../../../upgrade/implement.md#next-07-wfo-reactive-owners).
+The existing Phase 76 fixture supplied the fixed prepared window `[60, 91)`.
+The Python compatibility owner completed 144 windows per role on each
+of the V2 close and V4 OHLC clocks. Every window had a fresh account
+on the same prepared market, two fills and 12 canceled standing limits.
+An independent equity, position, fee and funding path matched each run.
+A callback fault and a cancellation each retained two committed bars and
+one fill. The callback error preserved the original `LookupError` in the
+public wrapper. Retained outputs and rendered reports survived release of
+the accounts, prepared runner and backend. The two roles' Python journals
+matched byte for byte.
+
+The scoped C02 Linux process owner completed 144 windows per role and
+kept the actual failed prefix, the active cancellation and the pre-dispatch
+refusal. Each complete window produced 31 committed steps, two fills and
+30 canonical return inputs. Cold readback validated 432 original metric
+records per role with zero execution dispatches. The discarded child's
+unreceived counters stay `UNKNOWN`. Both roles released the worker,
+returned to six file descriptors and had zero remaining children.
+The widest warm parent-plus-child RSS span was 520,192 bytes.
+
+The Python warm RSS span was at most 12,288 bytes over the sampled windows.
+A separate cold read validated six report snapshots per role, including the
+invalid-scope failures and the successful read after release. The first
+Python harness expected the bare callback error. It retained 128 completed
+V2 windows per role before the wrapper assertion was corrected. Cleanup
+retained those logs and outputs, rechecked 73 files and reclaimed
+48,250,880 bytes and 1,886 inodes. The fixed-window runs used zero
+optimizer proposals. Broader R04 workload attribution and R05 performance
+remain at their recorded gates.
+[Installed receipt](../../../.maturin/next-07/wfo-reactive-owner-001/qualification.json) ·
+[Cleanup](../../../.maturin/next-07/wfo-reactive-owner-001/cleanup.json).
+
 ## RC11 · Active APF cache and exact candidate readback
 
 Both isolated core roles used CPython 3.12 and the release candidate ELF

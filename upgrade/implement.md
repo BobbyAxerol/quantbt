@@ -86607,7 +86607,25 @@ kiểm lại 3.676 tệp giữ lại sau khi dọn sáu đường scratch, thu h
 [Cặp predecessor](../.maturin/next-07/debt-goal/funding-publication-custody-001/installed/mixed.json) ·
 [Cleanup](../.maturin/next-07/debt-goal/funding-publication-custody-001/cleanup.json).
 
-**Gói CI trình duyệt.** Dùng SHA/tree của HEAD sau biên nhận local.
+<a id="next-07-wfo-reactive-owners"></a>
+
+**Q121 R04/R06/R07 · Phiên Python và worker metrics.** Trên candidate
+`deb93aa`, cùng ELF `3719d91d…`, hai role đã qua Python reactive V2
+và V4 OHLC trên cửa sổ Phase 76 `[60,91)`. Mỗi profile mỗi role có
+144 lượt hoàn tất, một lỗi callback và một cancel. Mỗi lượt hoàn tất
+giữ hai fill và 12 lệnh limit đã hủy. Lỗi và cancel giữ hai bar đã
+commit và một fill. Bản lưu kết quả và report còn đọc được sau khi giải
+phóng account và prepared owner. Journal Python khớp từng byte.
+Worker C02 có 144 lượt hoàn tất và ba ca lỗi, cancel, refusal mỗi
+role. Cold read xác minh 432 metric records mỗi role, với 30 return
+inputs mỗi lượt hoàn tất và zero replay. Counter chưa nhận từ child
+bị hủy giữ `UNKNOWN`. Cleanup thu hồi 48.250.880 byte và kiểm lại 73 tệp.
+Giữ các điều kiện workload rộng, venue/Original, R05 và Step 58.
+[Sổ WFO](../docs/upgrades/q121-16/NEXT07_WFO_METRIC_CUSTODY_AND_MODE5_LIFETIME.md#rc05--current-python-and-process-lifetimes) ·
+[Biên nhận](../.maturin/next-07/wfo-reactive-owner-001/qualification.json).
+
+**Gói CI trình duyệt.** Ứng viên `deb93aab27215b4d2a6d2cd6474f551f794a47e2`,
+tree `2d3ee12c24a797870b0182a5dbd678eb062be6bf`.
 Runtime được xác minh tại `cabb6ae`. Roster hosted đã bao gồm các
 ca fixing, hedge và IOC market thứ ba. Xin duyệt
 một lần đẩy đúng nhánh
