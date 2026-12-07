@@ -42,6 +42,17 @@ def clock(row):
     return integer(row["time_ns"]), integer(row["sequence"], "sequence", minimum=0)
 
 
+def reporting_amount(value, rate):
+    """Convert a native amount without turning a nonzero value into zero."""
+    try:
+        converted = number(value * rate)
+    except (EvidenceError, OverflowError) as error:
+        raise EvidenceError("FX_CONVERSION_NONFINITE") from error
+    if converted == 0 and value != 0:
+        raise EvidenceError("FX_CONVERSION_UNDERFLOW")
+    return converted
+
+
 def validate_points(rows, manifest):
     required = {"time_ns", "sequence", "available_at_ns", "equity", "status", "segment_id",
                 "active_exposure", "event_refs"}

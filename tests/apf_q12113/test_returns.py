@@ -97,6 +97,60 @@ def test_physical_growth_uses_endpoints_when_an_intermediate_mark_is_missing():
     assert metrics["physical_funds_max_drawdown"]["status"] == "UNAVAILABLE"
 
 
+@pytest.mark.parametrize(("field", "basis", "issue"), (
+    ("valuation_basis", "CASH_ONLY", "FULL_ECONOMIC_NAV_REQUIRED"),
+    ("capital_basis", "GROSS_NOTIONAL", "INCOMPATIBLE_CAPITAL_BASIS"),
+))
+def test_physical_metrics_require_economic_nav_authority_after_archive(tmp_path, field, basis, issue):
+    inputs = (100., 50., 90.)
+    control = normalize(bundle(inputs, times=(0, 10, 20)), plan(asof_ns=20)).data["metrics"]
+    assert control["physical_funds_growth"]["value"] == pytest.approx(-.1)
+    assert control["physical_funds_max_drawdown"]["value"] == .5
+    meta = manifest(end=20)
+    meta["economics"][field] = basis
+    evidence = bundle(inputs, times=(0, 10, 20), meta=meta)
+    archive = export_evidence(evidence, tmp_path / "inputs")
+    request = dict(runs=(evidence.manifest.key,), plan=plan(asof_ns=20))
+    memory = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,))).prepare_returns(**request)
+    restored = QuantBTDiagnostics(DirectoryEvidenceSource(archive)).prepare_returns(**request)
+    assert restored.identity == memory.identity
+    panel = restored.to_dict(public=True)["panels"][0]
+    assert panel["status"] == "BLOCKED" and issue in panel["reasons"]
+    for metric in ("physical_funds_growth", "physical_funds_max_drawdown"):
+        assert panel["metrics"][metric] == dict(value=None, status="UNAVAILABLE", reason=issue, unit="ratio")
+
+
+@pytest.mark.parametrize(("native_middle", "rate", "expected", "reason"), (
+    (0., math.ldexp(1., -50), 0., None),
+    (math.ldexp(1., -1040), math.ldexp(1., -20), math.ldexp(1., -1060), None),
+    (math.ldexp(1., -1040), math.ldexp(1., -50), None, "FX_CONVERSION_UNDERFLOW"),
+))
+def test_positive_conversions_cannot_fabricate_a_zero_nav(native_middle, rate, expected, reason):
+    meta = manifest(end=20, currency="EUR")
+    meta["source_revisions"].append(dict(
+        source_id="fx", revision="1", kind="fx", depends_on=[], independent=True,
+    ))
+    times = (0, 10, 20)
+    fx = [dict(time_ns=time, available_at_ns=time, native_currency="EUR",
+               reporting_currency="USD", rate=value, max_age_ns=0, source_id="fx", revision="1")
+          for time, value in zip(times, (1., rate, 1.), strict=True)]
+    nav = math.ldexp(1., -1040)
+    panel = normalize(bundle((nav, native_middle, nav), times=times, meta=meta, fx=fx),
+                      plan(asof_ns=20)).data
+    middle = panel["rows"][1]
+    assert middle["physical_equity"] == expected
+    if reason is not None:
+        assert reason in middle["reasons"]
+        assert middle["simple_net_return"] is None
+        assert panel["metrics"]["physical_funds_max_drawdown"]["status"] == "UNAVAILABLE"
+    elif expected == 0.:
+        assert middle["simple_net_return"] == -1
+        assert panel["metrics"]["physical_funds_max_drawdown"]["value"] == 1.
+    else:
+        assert middle["log_net_return"] == pytest.approx(math.log(rate))
+        assert panel["rows"][2]["simple_net_return"] == math.ldexp(1., 20) - 1
+
+
 @pytest.mark.parametrize("value,expected", [(0.,1.),(-50.,1.5)])
 def test_bankruptcy_retains_crossing_loss(value, expected):
     p = normalize(bundle((100.,value)), plan()).data

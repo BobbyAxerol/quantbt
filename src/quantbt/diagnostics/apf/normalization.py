@@ -9,9 +9,9 @@ from quantbt.metrics.reporting.flow_units import (
 from quantbt.metrics.reporting.drawdown import scan_ordered_mark_depth
 from quantbt.mode5.dossier.records import Record
 
-from .contracts import APFPlan, EvidenceBundle, number
+from .contracts import APFPlan, EvidenceBundle
 from .errors import EvidenceError
-from .normalization_inputs import FXView, clock, revision_reasons, validate_points
+from .normalization_inputs import FXView, clock, reporting_amount, revision_reasons, validate_points
 from .normalization_boundaries import collect_boundaries
 
 DAY_NS = 86_400_000_000_000
@@ -90,7 +90,7 @@ def _drawdown_reporting(rows, plan, reasons, unit_path):
         segments=reports), complete_reduced
 
 
-def _summary(rows, unit_path, physical_path, coverage_reasons, physical_boundaries_complete,
+def _summary(rows, unit_path, physical_path, coverage_reasons, physical_boundaries_complete, valuation_issue,
              drawdown_reporting, reduced, worst_periods):
     unavailable = _metric(None, "COMPLETE_CONTIGUOUS_UNIT_PATH_REQUIRED")
     metrics = dict(total_return=unavailable, cagr=unavailable, investment_max_drawdown=unavailable)
@@ -122,7 +122,7 @@ def _summary(rows, unit_path, physical_path, coverage_reasons, physical_boundari
             metrics["investment_max_drawdown"] = dict(value=max(depths), status="OBSERVED_PREFIX_ONLY",
                 reason="COMPLETE_INVESTMENT_HORIZON_NOT_QUALIFIED", unit="ratio")
     physical = [r["physical_equity"] for r in rows]
-    has_endpoints = bool(physical and physical[0] is not None and physical[0] > 0
+    has_endpoints = bool(valuation_issue is None and physical and physical[0] is not None and physical[0] > 0
                          and physical[-1] is not None)
     if (has_endpoints and not coverage_reasons and physical_boundaries_complete
             and all(equity is not None for equity in physical)):
@@ -131,13 +131,13 @@ def _summary(rows, unit_path, physical_path, coverage_reasons, physical_boundari
             maximum = scan_ordered_mark_depth([r[0] for r in physical_path], [r[1] for r in physical_path])
         metrics["physical_funds_max_drawdown"] = _metric(maximum)
     else:
-        metrics["physical_funds_max_drawdown"] = _metric(None, "FULL_VALUED_PHYSICAL_PATH_REQUIRED")
+        metrics["physical_funds_max_drawdown"] = _metric(None, valuation_issue or "FULL_VALUED_PHYSICAL_PATH_REQUIRED")
     if has_endpoints and not any(reason in coverage_reasons for reason in (
         "DECLARED_HORIZON_NOT_FULLY_OBSERVED", "FLOW_AFTER_TERMINAL_VALUATION",
     )):
         metrics["physical_funds_growth"] = _metric(physical[-1]/physical[0]-1)
     else:
-        metrics["physical_funds_growth"] = _metric(None, "POSITIVE_OPENING_PHYSICAL_NAV_REQUIRED")
+        metrics["physical_funds_growth"] = _metric(None, valuation_issue or "POSITIVE_OPENING_PHYSICAL_NAV_REQUIRED")
     metrics["closed_trade_profit_factor"] = _metric(None, "AUTHORITATIVE_CLOSED_TRADE_LEDGER_REQUIRED")
     metrics["closed_action_win_rate"] = _metric(None, "AUTHORITATIVE_ACTION_ATTRIBUTION_REQUIRED")
     return metrics
@@ -185,6 +185,13 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
     if flows != sorted(flows, key=clock):
         raise EvidenceError("ordered flow tape required")
     global_reasons = revision_reasons(m)
+    if m["economics"]["valuation_basis"] != "FULL_ECONOMIC_NAV":
+        global_reasons.append("FULL_ECONOMIC_NAV_REQUIRED")
+    if m["economics"]["capital_basis"] not in {"FULL_ACCOUNT", "FULL_FUNDED_SCOPE"}:
+        global_reasons.append("INCOMPATIBLE_CAPITAL_BASIS")
+    if m["scope"]["kind"] == "SLEEVE" and m["scope"]["attribution"] != "RECONCILED_SLEEVE":
+        global_reasons.append("ATTRIBUTION_UNAVAILABLE")
+    valuation_issue = next(iter(global_reasons), None)
     flow_contract = m["economics"]["flow_contract"]
     physical_boundaries_complete = False
     if flow_contract == "UNKNOWN":
@@ -195,12 +202,6 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
         global_reasons.append("FLOW_TABLE_MISSING")
     else:
         physical_boundaries_complete = True
-    if m["economics"]["valuation_basis"] != "FULL_ECONOMIC_NAV":
-        global_reasons.append("FULL_ECONOMIC_NAV_REQUIRED")
-    if m["economics"]["capital_basis"] not in {"FULL_ACCOUNT", "FULL_FUNDED_SCOPE"}:
-        global_reasons.append("INCOMPATIBLE_CAPITAL_BASIS")
-    if m["scope"]["kind"] == "SLEEVE" and m["scope"]["attribution"] != "RECONCILED_SLEEVE":
-        global_reasons.append("ATTRIBUTION_UNAVAILABLE")
     fx = FXView(tables.get("fx", []), m, plan)
     rows, invalidity, unit_path, physical_path = [], [], [], []
     units, previous_nav, peak = None, None, None
@@ -221,14 +222,10 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
         else:
             try:
                 rate, fx_available_at = fx.at(point["time_ns"], valuation_available_at)
+                mark_available_at = max(valuation_available_at, fx_available_at)
+                physical = reporting_amount(point["equity"], rate)
             except EvidenceError as error:
                 reasons.append(str(error))
-            else:
-                try:
-                    physical = number(point["equity"] * rate)
-                    mark_available_at = max(valuation_available_at, fx_available_at)
-                except (EvidenceError, OverflowError):
-                    reasons.append("FX_CONVERSION_NONFINITE")
         batch = collect_boundaries(flows, cursor, previous, point, fx, m, plan)
         cursor, boundaries, boundary_flows, external = batch.next_cursor, batch.boundaries, batch.flows, batch.external_flow
         reasons.extend(batch.reasons)
@@ -347,7 +344,7 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
         evidence_id=bundle.identity, plan_id=plan.identity, rows=rows, invalidity=invalidity,
         status="SUPPORTED_RETURN" if not reasons and valid else "PARTIAL" if valid else "BLOCKED",
         reasons=reasons, qualified_intervals=valid, observed_intervals=max(0, len(rows)-1),
-        metrics=_summary(rows, unit_path, physical_path, coverage_reasons, physical_boundaries_complete,
+        metrics=_summary(rows, unit_path, physical_path, coverage_reasons, physical_boundaries_complete, valuation_issue,
                          drawdown_reporting, reduced, worst_periods),
         worst_periods=worst_periods, drawdown_reporting=drawdown_reporting,
         unit_path=unit_path,

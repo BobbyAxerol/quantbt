@@ -133,6 +133,10 @@ Physical funds growth uses the qualified opening and closing NAV. Physical
 funds drawdown also requires the full observed mark grid and admitted flow
 boundary valuations. A pending or unvalued boundary makes full-period
 drawdown unavailable even when both endpoint valuations support growth.
+The physical metrics require reconciled full economic NAV and a compatible
+capital basis. The panel can still display the source observations for review.
+An FX conversion that rounds a nonzero amount to zero makes the converted
+mark or flow boundary unavailable with `FX_CONVERSION_UNDERFLOW`.
 Recompute retained reports from their source archives to recheck boundary
 coverage.
 

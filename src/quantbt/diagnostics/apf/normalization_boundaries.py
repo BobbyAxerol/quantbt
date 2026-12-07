@@ -5,7 +5,7 @@ from quantbt.metrics.reporting.flow_units import ExactBoundary
 
 from .contracts import number
 from .errors import EvidenceError
-from .normalization_inputs import clock, external_amount
+from .normalization_inputs import clock, external_amount, reporting_amount
 
 
 @dataclass(frozen=True)
@@ -43,7 +43,8 @@ def collect_boundaries(flows, cursor, previous, point, fx, manifest, plan):
                 available_at = max(flow["available_at_ns"], fx_available_at)
                 pre, post = number(flow["pre_equity"]), number(flow["post_equity"])
                 investment = flow["kind"] in {"FUNDING", "FEE", "INTEREST", "REWARD", "PNL", "BORROW_PRINCIPAL"}
-                before, after, amount_report = number(pre*rate), number(post*rate), number(amount*rate)
+                before, after, amount_report = (reporting_amount(value, rate)
+                                                for value in (pre, post, amount))
                 boundaries.append(ExactBoundary(before, after, amount_report, investment))
                 accepted.append(flow)
                 physical.extend(((flow["time_ns"], before, available_at),
