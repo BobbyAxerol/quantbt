@@ -236,3 +236,29 @@ as `EFFICIENT` when it carried complete support. Typed refusal and raw
 replay covered its predecessor with incomplete support. The seven current
 hosted attachments and 29 release decisions follow the existing register.
 [Exact local candidate](../../../upgrade/implement.md#next-07-debt-runtime)
+
+### NEXT-07 · Biên nhận pre-CI theo hàng Step 58
+
+Đối chiếu 29 hàng theo line của guide, owner và node đã chạy trên
+hai role 005 cùng ELF 007. Bổ sung direct 007 cho #10, #20 và #28
+theo đúng phạm vi thực chạy. Ví dụ Quick tổng hợp tạo cùng dossier
+từ SDK và CLI, export khớp từng byte. Reader APF V1 giữ archive và
+manifest ID, cutoff và số tiền cũ. Report mới thêm 12 field về clock
+availability. Report đã lưu có identity riêng. [Chi tiết migration](../q121-16/CONVERGENCE_B6_APPLICABILITY.md#next-07--đối-chiếu-trước-ci-trên-runtime-007) ·
+[Roster, nguồn và obligation mỗi hàng](../../../.maturin/next-07/pre-ci-work/evidence/pre-ci-profile-readback.json)
+
+| Hàng chờ đính kỹ thuật | Phần kiểm trên ứng viên hosted |
+| --- | --- |
+| 01 | Checkout SHA/tree, parity source/package và clean native/core ABI. Đính V11-01 theo roster thực tế. |
+| 11 | Native trên ba phiên bản CPython, ELF/wheel đã ghim, restore và refusal đã chạy trên predecessor. |
+| 12 | Core và Native đủ matrix trên cùng pin, gồm kiểm 268 ID archive mỗi job Core. |
+| 19 | Canonical native package và delayed BAR receipt vào APF/Quick. Ghim native cash, FX, membership và cutoff đúng fixture. |
+| 27 | Provider-vintage, budget, chunk/resume, cache và cold checkpoint theo job/selector lưu trong hosted. |
+| 28 | Quick/Research/Forward/APF qua route và transport có trong roster, cùng exact installed wheel/sdist. |
+| 29 | Đối chiếu 216 requirements và 64 dispositions, artifact/rollback và RC cho scope được phê duyệt. |
+
+Bảy biên nhận hosted lịch sử vẫn gắn SHA/tree `c79f776`. Các hàng
+còn lại dùng đúng receipt kỹ thuật và điều kiện owner tương ứng.
+Tất cả 29 signoff phát hành giữ `OPEN`. RI-10 production giữ
+`PLAN_ONLY`, RI-F giữ zero protected looks và zero outcomes.
+[Quyền Original và Step 58](#next-07--exact-candidate-and-claim-scope)

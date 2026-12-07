@@ -2068,3 +2068,24 @@ its own admitted FX before the first scheduled hedge entry, at maintenance
 decisions and through valuation when current. The receipt after FX expiry
 retains the fill and donor balance and reports NAV unavailable. [Installed
 and rollback receipts](../../../upgrade/implement.md#next-07-debt-runtime)
+
+### NEXT-07 · Đối chiếu phạm vi owner trước CI
+
+Receipt trước CI giữ ánh xạ 23 ID đến từng owner, điều kiện nguồn
+và phép thử chốt của 10 nhóm. Các exit nhóm 7, 8 và 10 có scope
+riêng. Nhóm 2 và 6 gắn fixture native OKX/Binance theo product đã
+kiểm. Nhóm 7 gắn mô phỏng BAR1M đã công bố và refusal khi chỉ thiếu
+capability collateral FX của ví thứ ba. Nhóm 8 gắn Mode 4 live/cold
+theo workload cố định. Nhóm 9 giữ tuỳ thuộc của so sánh Nautilus
+đúng tape và wheel. Nhóm 10 gắn native cash/cutoff đã mô phỏng và
+biên nhận archive V1/Quick CLI trên role direct 007. Archive gốc,
+manifest gốc và các số tiền khớp. Report recompute thêm clock
+availability và vì thế có identity mới.
+
+23 ID vẫn theo điều kiện authority của chính chúng. Actual DDH,
+venue-wide ADL, IV surface, demo/live, Original và signed cash/FX
+giữ điều kiện custody đã ghi phía trên. Phần local chỉ được dùng lại
+cho scope và artifact đã ghim. Ứng viên có thay đổi producer phải
+nối lại test chịu ảnh hưởng trước khi gắn kết quả hosted.
+[Ánh xạ 23 ID và ba exit nhóm](../../../.maturin/next-07/pre-ci-work/evidence/pre-ci-profile-readback.json) ·
+[Ví dụ, migration và rollback](../q121-16/CONVERGENCE_B6_APPLICABILITY.md#next-07--đối-chiếu-trước-ci-trên-runtime-007)

@@ -112,3 +112,59 @@ ghép riêng trong A118–A124, với C02/C04/C07, snapshot lifetime C02
 và các giới hạn về native causation ID/venue. Các chỉ số từ mẫu tổng hợp
 giữ class conformance. Không cộng số role vào số requirement và không
 suy một oracle đơn lẻ thành PASS tất cả 19 follow-up.
+
+## NEXT-07 · Đối chiếu trước CI trên runtime 007
+
+Runtime local đã ghim là `9e80592a739797734bcb600ec15adcee05fa9d5d`,
+tree `cd2ce5dbcfe330e510e8735bfbc2cd13f949f983`. Core direct và core
+dựng từ sdist cùng SHA-256 `0d5452a2…`. Native wheel 007 có hash
+`98270771…`, ELF `8aa1faa3…`. Hai role kế thừa 1.286 ID và năm
+refusal riêng, rồi chạy lại 57 ID mỗi role trên 007. Phép kiểm bổ sung
+dưới đây chạy thêm trên role direct của tuple này. Mỗi ứng viên có
+thay đổi source phải đối chiếu delta và ghim lại artifact liên quan.
+[Biên nhận runtime](../../../.maturin/next-07/debt-closure/qualification/final-runtime-007.json) ·
+[Unified plan](../../../upgrade/implement.md#next-07-pre-ci-scope-review)
+
+**ACC-01 · W03/W04.** Đọc lại đủ 15 hash của năm manifest cùng các
+snapshot và scoped successor. Sổ giữ 310 ID, 734 field, 96 WP và
+179 nhóm join lịch sử. Bốn field kỳ vọng của ATM-10 và ACC-01/09/12
+mang nhãn lịch sử `MISSING_SPECIFIC_WITNESS`. ATM-10 đã gắn chứng
+cứ theo scope riêng, ACC-01 có chứng cứ metadata, ACC-09 có các ca
+được nêu dưới đây, ACC-12 có review ba trục. Mỗi scope vẫn giữ
+`whole_requirement_pass=false`. W04 dùng sổ #68–#72 và #30/#41
+đã ghim để đối chiếu đúng route/issue chịu ảnh hưởng ở ứng viên cuối.
+[Frozen manifests](five_manifest_reconciliation.json) ·
+[Issue matrix](convergence-w04-w03-p3-final-applicability.json) ·
+[Register 005](../../../.maturin/next-07/debt-closure/qualification/candidate-register-005.json)
+
+| Profile · gate | Public route, oracle và ca đối chứng | Phạm vi rollback hoặc điều kiện còn mở |
+| --- | --- | --- |
+| Q121 lattice, multiplier, TWAP và callback · P0/W01, ACC-09 | Giữ bốn ca installed C01Q/C01E/C02 và C03/C04 mỗi role. C02 target 5, fill 1 và `DEADLINE_INCOMPLETE`. C03/C04 đổi giá fill sau cutoff và giữ prefix callback, fill ở 10, receipt ở 12. Ba ca bổ sung direct chạy callback BAR, báo giá hai symbol và mutation size nguồn. Ở clock 5 chưa thấy volume close, clock 11 thấy volume đã niêm phong. Callback 39 thấy symbol 0, callback 41 thấy 0 và 1. Đổi depth tương lai giữ prefix trước 40 và giữ size source 5 sau receipt 20. | Rollback 006 chạy lại bốn public ca trên wheel tiền nhiệm đã ghim. Scope hiện hành dùng đúng book/BAR nguồn và callback frontier. Queue priority với trace observed, latency và full coverage của toàn bộ mandatory field vẫn theo từng profile. |
+| Recorded V6 foreign debt · P2/W01–W02 | Bốn ca direct từ sổ A144B trên native stream. Detached isolated/cross giữ report net 111 và −99, gốc 20 và lãi 4 đã trả, FX accrued count 8 và paid count 4. Stale fixing từ chối repricing theo tương lai. Ca rounding giữ scope opening 436, debt 24, equity 412. | A145 giữ các tuple detached tiền nhiệm riêng. 006 không bao phủ inverse rollback của toàn bộ recorded V6 foreign-debt profile. Chốt khả năng downgrade trên đúng packet nếu profile được đưa vào claim. FX và tier effective của tài khoản thực vẫn qua quyền nguồn. |
+| Pooled BAR1M và linear admission · P0/P2/W05 | 208 execution và 235 risk trên mỗi role 005, gồm IOC theo depth và FX của ví collateral thứ ba theo seal. 007 chạy lại các ca bị ảnh hưởng. | Precollateral native có delayed pooling, thiếu riêng `bar1m_cross_pool_collateral_fx_v1` và từ chối trước khi mở owner. 006 kiểm refusal delayed pooling trên native công khai cũ. Data, schedule và product/profile ngoài scope đã kiểm giữ cổng riêng. |
+| HTF V4/OLHC và fixed-fact · W03 | Ví dụ direct có 24 bar UTC, một buy 1 ở open 108,5, phí 0,0434, NAV 20.015,4566 và zero replay. Fixed-fact dùng cùng execution identity, NAV 100/120/108/90/110, coarse DD 0 và fine DD 0,25. | Đây là chứng cứ ví dụ trên direct 007. Đối chiếu role rebuilt và phần ảnh hưởng của artifact kế tiếp trước khi công bố exact current role. Fixed-fact dùng lưới quan sát đã khai, BAR1M vẫn opt-in. |
+| APF archive V1 và RI Quick CLI · W03/W05, ACC-12 | Đọc tám file nguồn public-synthetic theo hash gốc. Giữ archive/manifest ID, deposit 50, TWR 0,10 và physical funds growth 0,65. Zero I/O table trước cutoff, zero execution/minute calls. Quick API và CLI cùng dossier ID, JSON và byte của export. | Lượt so report-ID tuyệt đối ban đầu giữ FAIL. Recompute mới thêm 12 field về availability, gồm hai nhãn clock và các timestamp path/valuation. Tất cả field cũ giữ nguyên. Report đã lưu tiếp tục dùng identity riêng của nó. 006 có Quick native cash append/restore và expiry qua hai detached boundaries. |
+
+[JUnit bảy ca direct](../../../.maturin/next-07/pre-ci-work/evidence/q121-public-delta-002.xml) ·
+[Ví dụ và archive](../../../.maturin/next-07/pre-ci-work/evidence/public-examples-002.json) ·
+[Diff archive](../../../.maturin/next-07/pre-ci-work/evidence/public-examples-002-archive-delta.json) ·
+[Rollback 006](../../../.maturin/next-07/debt-closure/qualification/rollback-public-006.xml)
+
+**ACC-12 và exit R08.** Conformance còn giới hạn ở route, input và
+oracle trong receipt. Observed integration cần trace và quyền theo
+từng profile. Calibration cần mẫu đo hợp lệ trước khi claim queue,
+latency, impact hoặc fill. A158 giữ review đã ký của tuple A151.
+Giữ R04 lần shadow đầu ở `UNKNOWN`, R05 timing ở
+`INCONCLUSIVE` khi profile build khác, và phần retention/plateau
+R06/R07 theo workload riêng. Còn chốt các profile và field bắt buộc
+chưa có witness/authority, các phép rollback tương ứng với claim,
+CI trên đúng SHA/tree và quyết định release. [R05](CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md) ·
+[R06/R07](NEXT07_R06_R07_MODE4_EVIDENCE.md)
+
+Một worker offline, không build. Bảy ca direct dùng 28,69 giây và
+đỉnh RSS 258.040 KiB. Ví dụ direct đạt trong 7,54 giây, đỉnh RSS
+259.600 KiB. Giữ prelaunch exit 126 và lần so report-ID thất bại.
+Sau kiểm tra file đang mở, dọn đúng thư mục scratch trống, giữ
+consumer đang hoạt động và kiểm lại 10 hash. Dung lượng trống quan
+sát giảm 16.384 byte và bốn inode trong lúc ghi receipt. [Runbook](../../BUILD_TEST_CLEANUP.md) ·
+[Receipt tổng hợp](../../../.maturin/next-07/pre-ci-work/evidence/pre-ci-profile-readback.json)
