@@ -85886,3 +85886,63 @@ duyệt gửi HEAD của biên nhận này lên Core CI và Native Gate, gồm R
 workspace và hai vai trò installed cùng ELF. Gắn kết quả từng cổng với
 đúng SHA/tree và rà các điều kiện chứng nhận theo claim sau CI. Quyết định
 phát hành theo cổng riêng. [Sổ nợ HP14](#hp14-chot-sau-doi-soat-rong).
+
+<a id="hp14-ra-sau-exit-b8d259c"></a>
+
+##### HP14 · Rà đối chứng sau nghiệm thu local
+
+**Mục tiêu và trạng thái.** Đối chiếu lại thứ tự khớp lệnh, tính nguyên tử
+của lifecycle, posting, quyền định giá, archive và restore trên đúng ứng
+viên đã nghiệm thu. Lượt rà `REVIEW_COMPLETE`, ghim commit
+`b8d259cbf286f2cb62f8f7449b7e52920a6ec074`, tree
+`bb53dd02aa570b660dff76be45d9f6d662ac4497`, runtime `348a7e1` và ELF
+`8fe34d5b17e21a8d456d8f8c0ca80db9aa11b2fb578a2197ba9080fec4812ca5`.
+Cài mới wheel direct CPython 3.12 offline. Vai trò rebuilt trùng byte đã
+được nghiệm thu ở biên nhận trước. Dùng các fixture tổng hợp và cùng
+nguồn test đã ghim. [Exit trước](#hp14-doi-soat-rong-exit) ·
+[Guide HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--sửa-agenda-qua-phút-và-dự-phóng-lãi) ·
+[Guide R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md) ·
+[Hợp đồng ExecutionPlan](../docs/architecture/execution-plan.md).
+
+| Mức và owner | Phát hiện đã tái hiện | Exit khi sửa |
+| --- | --- | --- |
+| P1 · V4 direct tape · Q121/OMA | API static nhận timestamp `Open+1 ns` rồi gán vào bar có Open đã qua. Trên Python và Rust, MARKET và AMEND khớp `1 @90` ở Open. CANCEL lệch đúng 1 ns triệt fill đang chờ tại Open, NAV `1.040 → 1.000`. Label hợp lệ và guard migration cho kết quả đúng. Đây là validation của engine. CAU-13 giữ cổng riêng cho quyền dữ liệu của bên sinh tape. [Compiler](../src/quantbt/core/order_compiler.py#L305) · [Ingress V4](../src/quantbt/backends/native_event_chronological_tape.py#L91). | Kiểm membership của effective close label ở ingress chung trước khi account nhận lệnh. Thử raw/compiled, exact label, off-grid ±1 ns, lịch có gap, MARKET/AMEND/CANCEL và hai backend. Kiểm V2/V5 theo từng hợp đồng clock. |
+| P1 · V4 REPLACE · Q121/OMA | Với exact label trên shared netting, Python hủy `alpha-old` rồi từ chối `alpha-new` mã `11` vì nhóm OCO có owner khác. Mất `1 @90`, NAV `1.010 → 1.000`. Rust nhận ID nhóm trùng. Ca bổ sung cho `beta-old` chạm giá ở bar sau xác nhận Rust vẫn khớp cả `alpha-new` và `beta-old` qua lọc OCO theo owner. Python chỉ khớp `beta-old` trong ca đó. [REPLACE Python](../src/quantbt/backends/native_event.py#L1459) · [OCO Rust](../rust/crates/quantbt-engine/src/session/owned_execution/lifecycle.rs#L411) · [Inventory](../docs/strategy_inventory.md#netting-and-costs). | Chốt quy tắc namespace OCO trên hai backend với owner. Kiểm admission đầy đủ trước khi retire lệnh cũ. Khi từ chối, journal, lệnh cũ, priority, reserve và pending sibling phải khớp đối chứng. Cover hợp lệ, khác owner và cùng tick touch. |
+| P2 · APF physical drawdown · Q121/RI-04/09 | Cutoff `t10`, NAV đầu/cuối đều `100`, flow ở `t5` chỉ đến tại `t12`. Panel báo `BLOCKED` và `FLOW_NOT_AVAILABLE_AT_VALUATION`, nhưng public `physical_funds_max_drawdown` vẫn `VALID=0`. Khi boundary `50→60` có quyền, drawdown là `50%`. Hai nguồn in-memory và archive xuất bằng API công khai khớp. Tăng trưởng đầu/cuối đều `0%`. [Summary](../src/quantbt/diagnostics/apf/normalization.py#L123) · [Boundary](../src/quantbt/diagnostics/apf/normalization_boundaries.py#L23). | Phân biệt coverage của drawdown trong kỳ với tăng trưởng đầu/cuối. Trước receipt, công bố đúng trạng thái observed-only hoặc unavailable cho drawdown đủ kỳ. Tại mốc đủ quyền, giữ oracle `50%`, gồm qua export và directory readback. |
+| P2 · RI confirmation · RI-03/11 | Với hai xác nhận liên tiếp, ba mẫu cùng nhãn nhận ở `8/12/16h` và hết hạn tại `16/24/28h`. Lúc `16h`, cửa sổ mới có hai mẫu hợp lệ. Session trả `UNKNOWN/STALE_PENDING_RESET`. Batch và cold resume giống nhau. Đối chứng khi một trong hai mẫu cần thiết hết hạn thật trả `UNKNOWN`. [Session](../src/quantbt/diagnostics/regime_axis.py#L181) · [Hợp đồng RI](../docs/diagnostics/RI_REGIME_AXES.md). | Xét đúng suffix liên tiếp còn hiệu lực của cửa sổ mới. Oracle tại `16h` trả `EFFICIENT` khi chỉ mẫu đã rời cửa sổ hết hạn. Kiểm thiếu support thật, gap, đổi nhãn, replay, sealed tape và chunk/cold parity. |
+| Nợ QMS custody · Q121/WFO/RI-06 | Restore mặc định xếp cả hai revision vào `unverified`. ID của parent đổi, correction vẫn tham chiếu ID nguồn và không nạp được vào `MetaHistory`. Có witness đầy đủ thì nạp được, lần lượt đọc Sharpe `0,3` và `9` tại order `21` và `31`. Ca mặc định có `0` training row. [Loader](../src/quantbt/optimization/meta_selection/persistence.py#L110) · [History](../src/quantbt/optimization/meta_selection/history.py#L308). | Giữ liên kết content ID của cả chuỗi khi tiếp nhận archive để audit. Review quyền huấn luyện độc lập với identity và giữ `0` training row nếu thiếu witness. Kiểm JSON, chunk và chuỗi nhiều correction, gồm cả reviewed import hợp lệ. |
+| Nợ APY tại quantum lớn · Q121 | Native dùng binary fallback đã công bố. Với principal `10^16` atom, quantum `10⁻⁸`, hai rate `0.209999999999999999` và `0.210000000000000001` trong nửa kỳ, ca floor thấp lệch `+1` atom và ca ceiling cao lệch `−1` atom so với oracle phân số. Cùng rate ở principal `100` cho đủ bốn giá trị floor/ceiling đúng. [So sánh biên](../rust/crates/quantbt-engine/src/account/carry/math.rs#L151) · [Hợp đồng carry](../docs/upgrades/q121-05/carry_contracts.md#rates-and-debt). | Dùng so sánh phân số có giới hạn khi các thành phần còn biểu diễn được và cross-product hiện tại tràn. Kiểm hai phía quantum, half-even, exact/off-grid và repayment, giữ kết quả đã post trong checkpoint. Ghi rõ phần còn cần binary fallback. |
+
+**Đối chứng và phần giao.** Có 89 ca đạt trên cặp installed, gồm 45
+execution, 32 funding/queue/margin/ADL và 12 APF/RI/QMS. Chạy lại hedge
+BAR1M tại Open, thay dữ liệu hậu tố, touch/maintenance, funding/cold,
+credit và cutoff readback. Phát hiện mới nằm ở các đường bổ sung ghi
+trong bảng. Đối chiếu Q121 `95d4679`, OMA `26aaa56` và RI `3000958` theo
+handoff. Q121 giữ ingress, matcher và rounding ledger. OMA kiểm profile
+chronology và order lifecycle chịu ảnh hưởng. RI giữ coverage, confirmation
+và quyền sử dụng archive cùng Q121/WFO. Delta của lượt này là sổ rà soát.
+[Phối hợp](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh).
+
+**Biên nhận và cleanup.** Dùng một worker offline, tối đa 180 giây mỗi
+shard, 256 MiB dự trù tăng thêm, giữ 5 GiB và 100.000 inode. Lượt đầu của
+probe V4 có lỗi import harness. Probe APF lượt đầu dùng helper chỉ xuất
+mark và lượt thứ hai đọc sai cấu trúc public summary. Lượt chốt dùng
+`export_evidence` và so khớp cả panel lẫn public metrics. Giữ các log
+đầu, bảy log đối chứng cuối, 89 node trong JUnit và fixture đã ghim. Sau
+kiểm file mở trên host, thu hồi đúng scratch, được **48.091.136 byte** và
+**1.065 inode**. Đối chiếu **73 file** bảo toàn và các hash kế thừa.
+[Runbook](../docs/BUILD_TEST_CLEANUP.md).
+
+| Biên nhận dưới `.maturin/next-07/hp14/post-closure-audit/` | SHA-256 |
+| --- | --- |
+| `review.json` | `10b2116618c5c355167b866768beeb8ed6fd396bad99ffd058cb3d168b60f0f1` |
+| `cleanup.json` | `a5c72f2ccf998690ae34891acb81b57ba94d3f78ce5555f29de873864764f141` |
+| `retained-evidence.sha256` | `93b5cd4a37c1a422db97233054508b0036b1ed1e373bc234dd399985246569a4` |
+
+**Quyết định tiếp theo.** Trình duyệt một gói cho sáu hàng trên, chốt
+hai lỗi P1 của V4 trước. APF, RI/QMS và phần số học có thể xử lý song song
+ở các source owner tương ứng. Exit của gói là chạy lại đối chứng và test
+bị ảnh hưởng trên hai vai trò wheel dùng cùng ELF, kiểm restore, archive,
+publication và cleanup. Trình SHA/tree mới cho CI sau exit local. Full
+Rust workspace và các signoff theo claim tiếp tục theo cổng tương ứng.
+[Sổ nợ HP14](#hp14-chot-sau-doi-soat-rong) · [Native Gate](../.github/workflows/native.yml#L164).
