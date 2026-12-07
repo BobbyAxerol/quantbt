@@ -1,4 +1,4 @@
-"""Cold metrics and result retention from one bounded public Mode 4 study."""
+"""Cold metrics, native work, and retention for bounded public WFO studies."""
 
 import json
 import os
@@ -27,6 +27,22 @@ def _mode4():
                       schedule="per_fold_causal", native_policy="require")
 
 
+def _mode5():
+    return _run_study(_bars(periods=PERIODS), mode="mode_5_full_robust", schedule="global",
+                      native_policy="require")
+
+
+@pytest.mark.parametrize("schedule", ("per_fold_causal", "per_fold_decay"))
+def test_live_mode5_refuses_unsupported_fold_schedule_before_search(monkeypatch, schedule):
+    def unexpected(*args, **kwargs):
+        pytest.fail("unsupported full-development schedule reached the study")
+
+    monkeypatch.setattr(optuna, "create_study", unexpected)
+    with pytest.raises(NotImplementedError, match=f"optimization_schedule='{schedule}' currently requires"):
+        _run_study(_bars(periods=PERIODS), mode="mode_5_full_robust", schedule=schedule,
+                   native_policy="require")
+
+
 def _work_witness(metadata):
     cache = metadata["prepared_scoring_cache"]
     native = cache["native_prepared_wfo"]
@@ -52,6 +68,14 @@ def _work_witness(metadata):
     ("score", RuntimeError), ("score", KeyboardInterrupt), ("archive", RuntimeError),
 ), ids=("score-failure", "score-interrupted", "post-run-archive-failure"))
 def test_live_mode4_releases_prepared_state_on_failure(monkeypatch, stage, error_type):
+    _assert_release_after_failure(monkeypatch, _mode4, stage, error_type, completed_batches=5)
+
+
+def test_live_mode5_releases_prepared_state_after_final_account_failure(monkeypatch):
+    _assert_release_after_failure(monkeypatch, _mode5, "archive", RuntimeError, completed_batches=None)
+
+
+def _assert_release_after_failure(monkeypatch, study, stage, error_type, completed_batches):
     failure = error_type("registered study fault")
     calls = []
     score_batch = NativePreparedPublicWfoScorerV1.score_batch
@@ -80,9 +104,14 @@ def test_live_mode4_releases_prepared_state_on_failure(monkeypatch, stage, error
         monkeypatch.setattr(ResearchAuditArtifactV1, "finalize_financial", fail_archive)
 
     with pytest.raises(error_type) as caught:
-        _mode4()
+        study()
     assert caught.value is failure
-    assert len(calls) == (1 if stage == "score" else 5)
+    if stage == "score":
+        assert len(calls) == 1
+    elif completed_batches is None:
+        assert len(calls) > 1
+    else:
+        assert len(calls) == completed_batches
     assert all(scorer._state is None and runtime.closed for scorer, runtime in calls)
     if stage == "archive":
         assert caught.value.__notes__ == ["WFO prepared state cleanup failed: OSError"]
@@ -90,6 +119,15 @@ def test_live_mode4_releases_prepared_state_on_failure(monkeypatch, stage, error
 
 @pytest.mark.parametrize("failure", ("cancel", "unreturned", "short"))
 def test_live_mode4_keeps_native_work_when_no_score_returns(monkeypatch, failure):
+    _assert_no_metric_return(monkeypatch, _mode4, f"mode4-{failure}", failure)
+
+
+@pytest.mark.parametrize("failure", ("cancel", "unreturned"))
+def test_live_mode5_keeps_native_work_when_no_score_returns(monkeypatch, failure):
+    _assert_no_metric_return(monkeypatch, _mode5, f"mode5-{failure}", failure)
+
+
+def _assert_no_metric_return(monkeypatch, study, run_id, failure):
     error = LookupError("registered lost metric return")
     score_batch = NativePreparedPublicWfoScorerV1.score_batch
 
@@ -109,10 +147,10 @@ def test_live_mode4_keeps_native_work_when_no_score_returns(monkeypatch, failure
         monkeypatch.setattr("quantbt.backends.native_prepared_evaluation._adapt_native_score_columns", lose_return)
     else:
         monkeypatch.setattr(NativePreparedPublicWfoScorerV1, "score_batch", short_batch)
-    with capture_actual_work(run_id=f"mode4-{failure}", producer_revision="a" * 64,
+    with capture_actual_work(run_id=run_id, producer_revision="a" * 64,
                              lineage=True, legacy=True) as capture:
         with pytest.raises(LookupError if failure == "unreturned" else RuntimeError) as caught:
-            _mode4()
+            study()
     bridge, = capture.legacy_snapshot().records
     assert bridge.closed and bridge.execution_crossings == 1
     assert bridge.request.route == "rust_prepared_batch"
@@ -138,6 +176,14 @@ def test_live_mode4_keeps_native_work_when_no_score_returns(monkeypatch, failure
 
 
 def test_live_mode4_retains_money_trials_and_renders_cold(monkeypatch, tmp_path):
+    _assert_retained_study(monkeypatch, tmp_path, _mode4, "mode4-retained", (2, 2))
+
+
+def test_live_mode5_retains_money_trials_and_renders_cold(monkeypatch, tmp_path):
+    _assert_retained_study(monkeypatch, tmp_path, _mode5, "mode5-retained", (2,))
+
+
+def _assert_retained_study(monkeypatch, tmp_path, study, run_id, expected_attempts):
     closures = []
     close = NativePreparedPublicWfoScorerV1.close
 
@@ -152,9 +198,9 @@ def test_live_mode4_retains_money_trials_and_renders_cold(monkeypatch, tmp_path)
             closures.append(scorer)
 
     monkeypatch.setattr(NativePreparedPublicWfoScorerV1, "close", observed_close)
-    with capture_actual_work(run_id="mode4-retained", producer_revision="a" * 64,
+    with capture_actual_work(run_id=run_id, producer_revision="a" * 64,
                              lineage=True, legacy=True) as capture:
-        output = _mode4()
+        output = study()
     source_plan = capture.source_plan_snapshot()
     ledger = capture.legacy_work_ledger_snapshot().metadata()
     assert source_plan.capture_closed
@@ -166,14 +212,14 @@ def test_live_mode4_retains_money_trials_and_renders_cold(monkeypatch, tmp_path)
     result = output.result
     metadata = result.metadata["walk_forward"]
     audit = metadata["research_audit"]
-    assert [study["attempts"] for study in metadata["sampler_studies"]] == [2, 2]
+    assert tuple(study["attempts"] for study in metadata["sampler_studies"]) == expected_attempts
     work_witness = _work_witness(metadata)
     prepared = work_witness["prepared_work"]
     assert prepared["released_after_run"] is True
     assert prepared["workers"] == 1
     assert prepared["native_boundary_calls"] == prepared["native_batches"] > 0
     assert prepared["fallback_batches"] == prepared["fallback_rows"] == 0
-    assert [len(study["rows"]) for study in work_witness["sampler_studies"]] == [2, 2]
+    assert tuple(len(study["rows"]) for study in work_witness["sampler_studies"]) == expected_attempts
     retained_paths = {
         field: getattr(result, field).copy(deep=True)
         for field in ("equity", "positions", "fees", "funding")
@@ -200,7 +246,8 @@ def test_live_mode4_retains_money_trials_and_renders_cold(monkeypatch, tmp_path)
 
     for owner, method in (
         (QuantBTEndpoint, "simulate"), (QuantBTEndpoint, "backtest"),
-        (WalkForwardEngine, "run"), (optuna, "create_study"),
+        (WalkForwardEngine, "run"), (NativePreparedPublicWfoScorerV1, "score_batch"),
+        (optuna, "create_study"), (optuna.study.Study, "ask"),
     ):
         monkeypatch.setattr(owner, method, unexpected)
 
@@ -232,7 +279,18 @@ def test_live_mode4_retains_money_trials_and_renders_cold(monkeypatch, tmp_path)
         feature_status="NOT_REQUESTED" if "meta_selection" not in metadata else "RETAINED",
     )
     assert saved["feature_status"] == "NOT_REQUESTED"
-    assert len(saved["fold_selection"]) == len(workflow.folds) == 2
+    if metadata["optimization_schedule"] == "global":
+        full_sample, = workflow.folds
+        assert full_sample.train_index.equals(result.equity.index)
+        assert full_sample.test_index.equals(result.equity.index)
+        assert metadata["full_sample_used_for_selection"] is True
+        assert metadata["validation_claim"] == "none_full_sample_calibration"
+        assert metadata["chronological_validation_claim"] == "not_causal_multi_fold_global_calibration"
+        assert metadata["params_semantics"] == "single_global_parameter_set"
+        assert workflow.best_trial["selection_metadata"]["stage"] == "full_sample_candidate_selection"
+        saved.update(selection=workflow.best_trial, selected_params=workflow.params)
+    else:
+        assert len(saved["fold_selection"]) == len(workflow.folds) == 2
     retain(archive, "completed-result", saved)
     manifest = tmp_path / "study-manifest.json"
     manifest.write_text(json.dumps(archive.manifest(), sort_keys=True, allow_nan=False))
@@ -268,6 +326,6 @@ def test_live_mode4_retains_money_trials_and_renders_cold(monkeypatch, tmp_path)
     readback = json.loads(retained.read_text())
     assert readback["report"] == rendered
     assert {field: readback[field] for field in work_witness} == work_witness
-    witness = os.environ.get("QBT_NEXT05_WITNESS")
+    witness = os.environ.get("QBT_NEXT05_WITNESS" if study is _mode4 else "QBT_NEXT07_MODE5_WITNESS")
     if witness:
         Path(witness).write_text(serialized + "\n")

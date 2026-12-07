@@ -106,3 +106,45 @@ file descriptors. RSS stayed at 332.296.192 bytes in the direct process
 and 335.900.672 bytes in the rebuilt process during the observed window.
 The installed study shard also checked QMS handoff rights and APF/sink
 lifetime on their own fixtures. [Candidate receipt](../../../upgrade/implement.md#next-07-debt-runtime)
+
+## Pre-CI Mode 5 representative control
+
+The public `signal_notional` Mode 5 global workload uses the same 366-bar
+synthetic market and seed 71, with two completed proposals in a single
+full-development fold. Both per-fold schedule options fail before the
+optimizer under this Mode 5 objective. This workload has a full-development
+calibration claim. Mode 4's per-fold fixture exercises the causal schedule.
+
+The complete Mode 5 WorkCapture joined three strategy dispatches and three
+native crossings to four candidate IS rows and one deployment row. The five
+rows measured 1,830 scored bars, 170 commands and 170 fills. Callbacks were
+`NOT_APPLICABLE`. The prepared scorer's two batches account for four rows
+and 1,464 of those bars. It used one native worker and zero fallbacks. The
+real queued-cancel fixture retained measured zero account work and the logical
+`CANCELLED` status. A failed metric return after a real batch kept the native
+rows and left logical work `PARTIAL`. A post-account archive fault closed the
+native runtime and preserved the primary exception and secondary cleanup note.
+
+The pinned archive reopened 13 chunks and 397 rows, including 366 financial
+path rows, full trial/candidate aliases, decision parameters, fold state and
+the rendered report. Cold verification disabled new scoring and search. The
+public fixture retained compact financial output and full trial rows. Meta and
+feature data were unrequested. The dedicated RI Mode 5 evidence has its own
+source and access scope.
+
+The source shard passed 13/13 on CPython 3.12 with native ELF `8aa1faa3…`,
+including six Mode 5 cases and seven Mode 4 controls. The first run retained
+its failed fixture assertion because it expected two Mode 4 folds for the
+Mode 5 control. `mode5-source-002` passed after binding the expected single
+fold to the exact full calendar. The total process peak RSS was 338,732 KiB.
+This run checks finite successful and adverse release. Sustained resource
+receipts retain the scope of the workload and consumer actually observed.
+
+The retained copy under `.maturin/next-07/pre-ci-work/wfo/` holds both attempts,
+the original financial output, JUnit, and the complete cold readback. The
+Mode 5 archive manifest SHA-256 is
+`fa061ffda2cd53884df4041cd3aece5cdee122a84631b125a2dbce6deeac0886`.
+The same [roster](../../../tests/q12115/test_next05_retained_mode4.py) can
+run under each installed role. `QBT_NEXT07_MODE5_WITNESS` emits the canonical
+finance, trial, sampler and render coordinates for the new workload. The
+existing `QBT_NEXT05_WITNESS` emits the Mode 4 witness.
