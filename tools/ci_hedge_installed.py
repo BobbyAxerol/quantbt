@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-ROSTER = (
+EXECUTION_ROSTER = (
     "tests/q12116/test_hedge_financial_ledger.py",
     "tests/q12116/test_hedge_order_lifecycle.py",
     "tests/q12116/test_hedge_funding_liquidation.py",
@@ -26,7 +26,15 @@ ROSTER = (
     "tests/q12116/test_hedge_bar1m.py",
     "tests/q12116/test_hedge_bar1m_extension.py",
     "tests/q12116/test_hedge_bar1m_pool_roster.py",
+    "tests/q12116/test_hedge_bar1m_risk_touch.py",
+    "tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py::test_cross_pool_opening_hedge_uses_opening_risk_clock",
     "tests/q12116/test_bar1m_pooled_composition.py",
+    "tests/q12116/test_close_ingress_contract.py::test_migration_only_executes_exact_calendar_labels",
+    "tests/q12116/test_close_ingress_contract.py::test_migration_refuses_open_before_previous_close",
+    "tests/families_q12112/test_next03_issue71_receipt.py",
+    "tests/q12116/test_next03_issue71_portfolio.py",
+)
+RISK_ROSTER = (
     "tests/risk_q12107/test_joint_portfolio_margin.py",
     "tests/risk_q12107/test_venue_portfolio_margin.py",
     "tests/risk_q12107/test_venue_portfolio_margin_lifecycle.py",
@@ -43,18 +51,33 @@ ROSTER = (
     "tests/risk_q12107/test_okx_working_credit.py",
     "tests/risk_q12107/test_hp14_depth_packet_budget.py",
     "tests/risk_q12107/test_hp14_queue_revisions.py",
+    "tests/q12116/test_oma_ordinary_margin.py::test_opposing_orders_at_one_way_limit_do_not_hold_two_sides_as_actual_positions",
+)
+CARRY_AND_READBACK_ROSTER = (
     "tests/carry_q12105/test_venue_order_quota.py",
     "tests/carry_q12105/test_native_carry.py::test_small_growth_is_preserved_until_interest_quantum_booking",
+    "tests/carry_q12105/test_native_carry.py::test_full_effective_period_books_the_declared_exact_rate",
+    "tests/carry_q12105/test_native_carry.py::test_effective_apy_rounding_uses_the_exact_reduced_power_when_available",
+    "tests/options/test_phase2_iv.py",
     "tests/apf_q12114/test_bridge.py",
     "tests/apf_q12113/test_returns.py::test_late_opening_mark_gates_archived_return_and_pnl",
     "tests/apf_q12113/test_returns.py::test_fx_and_flow_keep_source_clocks_through_the_unit_prefix_and_recap",
+    "tests/apf_q12113/test_returns.py::test_pending_valuation_status_is_masked_through_cold_archive_and_export",
+    "tests/apf_q12113/test_service.py::test_resample_archive_preserves_late_source_and_opening_clocks",
+    "tests/apf_q12114/test_regime_cohort_audit.py::test_closing_exposure_uses_its_own_clock_on_archive_readback",
+    "tests/meta_selection/test_literal_label_intervals.py::test_cau10_rejects_backdated_same_clock_correction_including_archive_restore",
+    "tests/meta_selection/test_literal_label_intervals.py::test_cau10_ordered_snapshot_requires_available_ancestry_through_multiple_corrections",
     "tests/q12116/test_historical_funding_handoff.py",
+    "tests/q12116/test_funding_clock_and_identity.py",
     "tests/q12116/test_oma_bar1m_cross_pool_funding.py",
     "tests/families_q12112/test_triangle_venues.py",
-    "tests/families_q12112/test_next03_issue71_receipt.py",
-    "tests/q12116/test_next03_issue71_portfolio.py",
-    "tests/q12116/test_oma_ordinary_margin.py::test_opposing_orders_at_one_way_limit_do_not_hold_two_sides_as_actual_positions",
 )
+ROSTER_SHARDS = {
+    "execution": EXECUTION_ROSTER,
+    "risk": RISK_ROSTER,
+    "carry-readback": CARRY_AND_READBACK_ROSTER,
+}
+ROSTER = EXECUTION_ROSTER + RISK_ROSTER + CARRY_AND_READBACK_ROSTER
 
 
 def digest(path: Path) -> str:
@@ -79,7 +102,7 @@ def installed_member(module, wheel: Path, member: str) -> dict:
     return {"origin": str(path), "sha256": expected}
 
 
-def worker(core: Path, native: Path, output: Path) -> int:
+def worker(core: Path, native: Path, output: Path, selectors: tuple[str, ...] = ROSTER) -> int:
     import pytest
     import quantbt
     from _quantbt_native import _quantbt_native as elf
@@ -98,15 +121,40 @@ def worker(core: Path, native: Path, output: Path) -> int:
 
     roster = Roster()
     result = pytest.main(["-q", "--noconftest", "-p", "no:cacheprovider", "--junitxml",
-                          str(output.with_suffix(".xml")), *ROSTER], plugins=[roster])
+                          str(output.with_suffix(".xml")), *selectors], plugins=[roster])
     record(output.with_suffix(".result.json"),
            {"nodes": getattr(roster, "node_ids", []), "exit_code": int(result)})
     return int(result)
 
 
-def verify(core_dir: Path, native_dir: Path, rebuilt_dir: Path, output: Path) -> int:
+def verify_shard(python, wheel, native, destination, shard, env):
     import xml.etree.ElementTree as ET
 
+    log_path = destination.with_suffix(".log")
+    with log_path.open("x") as log:
+        try:
+            result = subprocess.run(
+                [python, "-I", "-B", __file__, "--worker", wheel, native, destination, "--shard", shard],
+                cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=240, check=False,
+            )
+        except subprocess.TimeoutExpired:
+            log.write(f"\n{destination.name} exceeded 240 seconds\n")
+            print(f"{destination.name} exceeded 240 seconds", file=sys.stderr, flush=True)
+            return None
+    if result.returncode != 0:
+        print(log_path.read_text(), file=sys.stderr, flush=True)
+        return None
+    origins = json.loads(destination.with_suffix(".origins.json").read_text())
+    nodes = json.loads(destination.with_suffix(".result.json").read_text())["nodes"]
+    suites = ET.parse(destination.with_suffix(".xml")).getroot().findall("testsuite")
+    if not nodes or len(nodes) != sum(int(s.attrib["tests"]) for s in suites) or any(
+            int(s.attrib[key]) for s in suites for key in ("failures", "errors", "skipped")):
+        raise RuntimeError(f"{destination.name} lacks a complete passing JUnit roster")
+    print(f"{destination.name}: {len(nodes)} installed tests passed", flush=True)
+    return origins["elf"]["sha256"], nodes
+
+
+def verify(core_dir: Path, native_dir: Path, rebuilt_dir: Path, output: Path) -> int:
     sys.path.insert(0, str(ROOT))
     from tools.verify_wheels import core_wheel_source_differences, find_artifact
 
@@ -128,6 +176,7 @@ def verify(core_dir: Path, native_dir: Path, rebuilt_dir: Path, output: Path) ->
     env.pop("PYTHONPATH", None)
     successes = []
     for role, wheel in (("direct", core), ("rebuilt", rebuilt)):
+        qualified = {}
         with TemporaryDirectory(prefix="hedge-consumer-") as scratch_path:
             scratch = Path(scratch_path)
             subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(scratch)], check=True)
@@ -137,40 +186,41 @@ def verify(core_dir: Path, native_dir: Path, rebuilt_dir: Path, output: Path) ->
             (Path(site) / "locked-test-dependencies.pth").write_text(sysconfig.get_path("purelib") + "\n")
             subprocess.run(["uv", "--offline", "--no-cache", "pip", "install", "--no-deps", "--link-mode", "copy",
                             "--python", python, wheel, native], check=True, cwd=ROOT, env=env)
-            with (output / f"{role}.log").open("x") as log:
-                result = subprocess.run([python, "-I", "-B", __file__, "--worker", wheel, native, output / role],
-                                        cwd=ROOT, env={**env, "NUMBA_CACHE_DIR": str(scratch / "numba")},
-                                        stdout=log, stderr=subprocess.STDOUT, timeout=240, check=False)
-        if result.returncode != 0:
-            print((output / f"{role}.log").read_text(), file=sys.stderr)
+            for shard in ROSTER_SHARDS:
+                evidence = verify_shard(python, wheel, native, output / f"{role}-{shard}", shard,
+                                        {**env, "NUMBA_CACHE_DIR": str(scratch / "numba")})
+                if evidence is not None:
+                    qualified[shard] = evidence
+        if qualified.keys() != ROSTER_SHARDS.keys():
             continue
-        origins = json.loads((output / f"{role}.origins.json").read_text())
-        nodes = json.loads((output / f"{role}.result.json").read_text())["nodes"]
-        suites = ET.parse(output / f"{role}.xml").getroot().findall("testsuite")
-        if not nodes or len(nodes) != sum(int(s.attrib["tests"]) for s in suites) or any(
-                int(s.attrib[key]) for s in suites for key in ("failures", "errors", "skipped")):
-            raise RuntimeError(f"{role} lacks a complete passing JUnit roster")
-        successes.append((origins["elf"]["sha256"], nodes))
-        print(f"{role}: {len(nodes)} installed tests passed")
+        elf_hashes = {elf for elf, _ in qualified.values()}
+        nodes = [node for _, group in qualified.values() for node in group]
+        if len(elf_hashes) != 1 or len(nodes) != len(set(nodes)):
+            raise RuntimeError(f"{role} shard identity or roster is inconsistent")
+        successes.append(qualified)
     if len(successes) != 2 or successes[0] != successes[1]:
         return 1
     if artifacts != {str(path): digest(path) for path in (core, sdist, rebuilt, native)}:
         raise RuntimeError("artifact identity changed during certification")
+    shards = {name: len(nodes) for name, (_, nodes) in successes[0].items()}
+    elf = next(iter(successes[0].values()))[0]
     record(output / "qualification.json", {"status": "PASS", "commit": source[0], "tree": source[1],
-                                            "elf_sha256": successes[0][0], "cases": len(successes[0][1])})
+                                            "elf_sha256": elf, "cases": sum(shards.values()), "shards": shards})
     return 0
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--worker", nargs=3, type=Path)
+    parser.add_argument("--shard", choices=ROSTER_SHARDS)
     parser.add_argument("--core-dir", type=Path)
     parser.add_argument("--native-dir", type=Path)
     parser.add_argument("--rebuilt-dir", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.worker:
-        raise SystemExit(worker(*(path.resolve() for path in args.worker)))
+        raise SystemExit(worker(*(path.resolve() for path in args.worker),
+                                selectors=ROSTER_SHARDS.get(args.shard, ROSTER)))
     if not all((args.core_dir, args.native_dir, args.rebuilt_dir, args.output)):
         parser.error("--core-dir, --native-dir, --rebuilt-dir and --output are required")
     raise SystemExit(verify(*(path.resolve() for path in

@@ -130,9 +130,49 @@ impl CarrySessionV1 {
         &self,
         event: &CarryEventV1,
     ) -> FinancialResult<OrderRiskClocks> {
-        use ModeledBarPathSuffixStepV1::{Admit, Funding, Maintenance, RiskObservation};
+        use ModeledBarPathSuffixStepV1::{
+            Admit, Funding, Maintenance, RevisionTouch, RiskObservation, Touch,
+        };
         use ModeledBarProtectionActionV1::{Command, Plain};
         let posting_at = event.available_at;
+        // The scheduled hedge entry in the two-market profile has a plain
+        // touch on its own market. Ingress binds it to the first opening.
+        if let CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 {
+            symbol,
+            step:
+                Touch {
+                    segment,
+                    distance_ticks,
+                    ..
+                }
+                | RevisionTouch {
+                    segment,
+                    distance_ticks,
+                    ..
+                },
+            failed: false,
+        }) = &event.action
+            && self
+                .modeled_cross_markets()
+                .is_some_and(|(_, hedge)| hedge == *symbol)
+        {
+            let source = self.modeled_suffix_source(event, *symbol)?;
+            let assessment_at = source
+                .geometry
+                .cursor_at(
+                    source.open_at,
+                    source.close_at,
+                    BarPathCursor {
+                        segment: *segment,
+                        distance_ticks: *distance_ticks,
+                    },
+                )
+                .ok_or(SCOPE)?;
+            return Ok(OrderRiskClocks {
+                assessment_at,
+                posting_at,
+            });
+        }
         let CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
             symbol,
             agenda,

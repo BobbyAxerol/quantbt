@@ -89,9 +89,12 @@ Rate strings are decimal fractions, not percentages. Supported laws:
 - `effective_apy`: `(1 + APY) ** (elapsed_ns / declared_year_ns) - 1`, under the
   binary exponentiation and quantum booking policy. The kernel evaluates the
   equivalent `expm1(log1p(APY) * elapsed_ns / declared_year_ns)` to preserve
-  small growth until booking. A single full period reduces to the declared
-  decimal rate and uses exact quantum rounding. Checkpointed interest keeps
-  its posted value.
+  small growth until booking. The exact ratio path reduces a full period
+  to the declared rate and handles other rational powers within checked
+  integer bounds. It checks the exact side of a quantum boundary where
+  the comparison fits. Irrational growth is off-grid in `exact` mode.
+  Rounded cases outside the checked range use the binary booking policy.
+  Checkpointed interest keeps its posted value.
 
 Rates, free quota, capacity, grace, freshness and an optional per-accrual-event
 minimum are explicit. Positive eligible accrual may be raised to that minimum;
@@ -124,13 +127,23 @@ entitlement stores actual lots and requested lots separately. A later fill,
 predicted rate or final target cannot rewrite that snapshot.
 
 `FundingEstimate` records an observation. `FundingPayment` consumes its entitlement
-once, with an economic clock at or after the fixing. A sealed handoff carries
-the original fixing clock for unpaid entitlements. A detached V6 owner
+once, with an economic clock at or after the fixing. A regular fixing is tied
+to the native account, instrument, physical side and timestamp. A distinct Net
+snapshot at the same tick must cite a same-instrument position change to prove
+its own cutoff. Exact retransmissions keep their existing identity. A second ID
+for the same fixing is rejected. A sealed handoff retains original fixing clocks for
+unpaid entitlements first and for paid entitlements within the audit budget.
+Adding a fixing at or before the predecessor seal requires proof of prior
+fixing clocks for the same account and instrument. A detached V6 owner
 requires the bill's economic clock to fall within its physical lifetime.
 Availability and client receipt clocks can follow the bill's economic clock.
-`FundingCorrection` identifies the original payment and advances its revision;
-it appends only corrected-minus-old cash at the new frontier. Original trace and
-source references remain. The policy ID is
+`FundingCorrection` identifies the original payment and advances its revision.
+Its economic clock must be at or after the original payment and within the
+physical owner lifetime for a detached V6 owner. It appends only corrected-minus-old
+cash at the new frontier. Original trace and source references remain. Outcome
+readback uses the original native dispatch and the optional
+`financial_funding_fixing_anchors_v1` evidence for late same-tick fixings.
+Archives lacking the required order evidence report unavailable. The policy ID is
 `retain_observed_entitlement_v1`: historical fill corrections do not silently
 recompute the already-observed entitlement. Recomputing entitlements from restated
 holdings requires a different approved policy. No strategy/RNG/matcher replay is

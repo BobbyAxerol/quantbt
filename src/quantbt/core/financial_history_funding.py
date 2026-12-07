@@ -1,38 +1,42 @@
 """Observed funding attribution across verified complete imported lifetimes."""
 from types import SimpleNamespace
+from .financial_funding_dispatch import FundingDispatch
 from .financial_history_segment import source_parts
 from .financial_funded_revision import _funding,_lot_owner,require
 from .outcome_source import OutcomeUnavailable
 
+def _touches_fixing_tick(op, boundary, account, instrument):
+    return op['parent_row'] is None and (
+        op['kind'] == 'PositionFill' and op['economic_at'] == boundary['economic_at']
+        and (op['account'], op['instrument']) == (account, instrument)
+        or op['kind'] == 'Correction' and op['available_at'] == boundary['economic_at']
+    )
+
 def _owner_selector(segments,current):
     """Prior owners are already known; current roots use actual dispatch."""
+    prefix = segments[:current+1]
+    operations_by_segment = tuple(source_parts(segment.source)[0].pages.rows('account.operations')
+                                  for segment in prefix)
+    segment = prefix[-1]
+    binding = segment.clock_binding or getattr(segment.source, 'clock_binding', None)
+    dispatch = FundingDispatch(binding.clock) if binding is not None else None
+
     def select(_operations,boundary,account,instrument):
+        same_tick = any(_touches_fixing_tick(op, boundary, account, instrument)
+                        for operations in operations_by_segment for op in operations)
+        fixing = dispatch.fixing(boundary, same_tick=same_tick) if dispatch is not None else None
         effective={};sequence={};ordinal=0
-        for index,segment in enumerate(segments[:current+1]):
-            base,_,_=source_parts(segment.source)
-            operations=base.pages.rows('account.operations')
-            events=roots={}
-            node=None
-            if index==current and segment.clock_binding:
-                clock=segment.clock_binding.clock
-                events={r['event_id']:r for r in clock.events()}
-                roots={r['operation_id']:r for r in clock.roots()}
-                node=events.get(boundary['event_id'])
-                require(node is not None and node['role']=='funding_entitlement'
-                    and node['actor']=='Exchange' and node['phase']=='FundingBoundary'
-                    and node['economic_at']==boundary['economic_at']
-                    and node['available_at']==boundary['available_at'],
-                    'history funding boundary lacks actual original dispatch')
+        for index, operations in enumerate(operations_by_segment):
             for op in operations:
                 if op['parent_row'] is not None:continue
                 sequence[op['operation_id']]=ordinal;ordinal+=1
                 if op['kind'] not in ('PositionFill','Correction'):continue
                 if index==current:
-                    if node is not None:
-                        fact=roots.get(op['operation_id'])
-                        require(fact is not None and fact['dispatch_ordinal'] is not None,
+                    if fixing is not None:
+                        actual_ordinal = dispatch.ordinals.get(op['operation_id'])
+                        require(actual_ordinal is not None,
                             'history financial root lacks actual dispatch')
-                        known=fact['dispatch_ordinal']<node['dispatch_ordinal']
+                        known = fixing.observed(op['available_at'], actual_ordinal)
                     else:
                         if op['available_at']==boundary['available_at']:
                             raise OutcomeUnavailable('same-availability history funding requires original actual dispatch')
@@ -42,7 +46,10 @@ def _owner_selector(segments,current):
                 else:
                     require(op['target'] in effective,'history funding correction lacks known opening root')
                     effective[op['target']]=operations[op['replacement_row']]
-        return _lot_owner(effective,sequence,boundary,account,instrument)
+        if fixing is None and same_tick and boundary['available_at'] > boundary['economic_at']:
+            raise OutcomeUnavailable('late history funding needs its native same-clock fixing proof')
+        return _lot_owner(effective, sequence, boundary, account, instrument,
+                          include_tick=fixing is not None and fixing.includes_economic_tick)
     return select
 
 def project_history_funding(segments,projection,facts):

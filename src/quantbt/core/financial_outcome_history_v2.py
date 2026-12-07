@@ -3,10 +3,13 @@ from dataclasses import dataclass,field
 from fractions import Fraction
 import hashlib
 
+from .financial_actual_clock import actual_clock_population
 from .financial_history_segment import FinancialHistorySegmentV2,source_parts,segment_facts,capture_segment
 from .financial_outcome_pages import _encode
 from .financial_revision_source import require,_terminal_matches_revision
 from .outcome_source import OutcomeUnavailable
+
+_MAXIMUM_HISTORY_BYTES = 16 * 1024**2
 
 @dataclass(frozen=True,slots=True,kw_only=True)
 class FinancialOutcomeHistoryV2:
@@ -32,15 +35,17 @@ class FinancialOutcomeHistoryV2:
             if funded:
                 size+=len(_encode(funded.chronology._payload()))
                 cells+=len(base.pages.rows('account.operations'))*len(base.pages.rows('carry.entitlements'))
-            if segment.clock_binding:
-                clock=segment.clock_binding.clock
-                size+=len(clock.header_json)+sum(map(len,clock.event_rows+clock.root_rows))
+            bindings = (segment.clock_binding, getattr(segment.source, 'clock_binding', None))
+            distinct_clocks = {binding.clock.identity: binding.clock for binding in bindings if binding is not None}
+            for clock in distinct_clocks.values():
+                _, _, clock_bytes = actual_clock_population(clock, base.pages.metadata()['page_limits'])
+                size += clock_bytes
         require(len({s.source.result_identity for s in self.segments})==len(self.segments),
             'duplicate native outcome history source')
         # Funding ownership may inspect the complete prefix for each boundary.
         total_roots=sum(len(s.source.pages.rows('account.operations')) for s in self.segments)
         boundaries=sum(s.source.pages.metadata()['sections'].get('carry.entitlements',0) for s in self.segments)
-        if size>16*1024**2 or max(cells,total_roots*boundaries)>2_000_000:
+        if size>_MAXIMUM_HISTORY_BYTES or max(cells,total_roots*boundaries)>2_000_000:
             raise OutcomeUnavailable('complete outcome history exceeds16MiB or two million membership work cells')
 
     def _identity(self):

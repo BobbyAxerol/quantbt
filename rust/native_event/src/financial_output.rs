@@ -489,6 +489,11 @@ impl FinancialReplayOutputCore {
     ) -> Option<FundingHandoffTuple<'py>> {
         self.audit_facts.as_ref()?.funding_handoff_v1(py)
     }
+    fn financial_funding_fixing_anchors_v1(
+        &self,
+    ) -> Option<crate::financial_audit::FundingFixingAnchorsV1> {
+        self.audit_facts.as_ref()?.funding_fixing_anchors_v1()
+    }
     fn financial_imported_product_lifecycle_v1<'py>(
         &self,
         py: Python<'py>,

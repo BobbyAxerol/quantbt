@@ -132,6 +132,83 @@ def _clock_events(result):
 
 
 @pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("factory", (coherent_cross_case, delayed_pool_case), ids=("immediate", "delayed"))
+@pytest.mark.parametrize("valid_through,next_mark,expected_hedge", (
+    pytest.param(C3, "100", True, id="covers-seal"),
+    pytest.param(C2 + 30 * SECOND, "100", True, id="valid-at-open"),
+    pytest.param(C2 + 30 * SECOND, "145", True, id="adverse-point-after-open"),
+    pytest.param(C2 - 1, "100", False, id="stale-at-open"),
+))
+def test_cross_pool_opening_hedge_uses_opening_risk_clock(
+    feedback, factory, valid_through, next_mark, expected_hedge,
+):
+    request, market = factory()
+    component = request.financial
+    orders = component.order_bundle
+    risk = orders.initial_risk
+    opening_mark = component.marks[1]
+    opening_mark = replace(opening_mark, maximum_age_ns=valid_through - opening_mark.economic_at)
+    marks = (component.marks[0], opening_mark)
+    orders = replace(orders, initial_risk=replace(risk, frame=replace(risk.frame, marks=marks)))
+    report = component.risk_request
+    request = replace(request, financial=replace(component, marks=marks, order_bundle=orders,
+        risk_request=replace(report, frame=replace(report.frame, marks=marks))))
+    future_marks = [row.payload["value"] for row in market.cross_market.mark_points.source.rows]
+    future_marks[0] = next_mark
+    points = _points(HEDGE_ID, future_marks)
+    market = replace(market, cross_market=replace(market.cross_market, mark_points=points))
+    first_point = points.source.rows[0]
+    assert first_point.available_ns - points.clock_origin_ns == C2 + 20 * SECOND + 1
+
+    prepared = prepare_bar1m_close(request, market, feedback_policy=feedback)
+    actor = CrossActor()
+    with Bar1MCloseStreamV1(prepared, horizon=C3 + 19) as warm:
+        warm.drain(actor)
+        assert actor.views[-1] == [C3 + 19, 0, 0, 200, 10]
+        caller = json.dumps(actor.views).encode()
+        checkpoint = warm.checkpoint(caller_schema=CALLER, caller_state=caller)
+        warm.append(C3 + 20, expected_generation=0)
+        warm.drain(actor)
+        result = warm.result()
+    packet = Bar1MCloseCheckpointV1.from_manifest(checkpoint.manifest(), checkpoint.packet)
+    cold, restored = Bar1MCloseStreamV1.restore(prepared, packet, expected_sha256=checkpoint.fingerprint,
+                                               caller_schema=CALLER)
+    with cold:
+        assert restored == caller
+        cold_actor = CrossActor(json.loads(restored))
+        cold.append(C3 + 20, expected_generation=0)
+        cold.drain(cold_actor)
+        resumed = cold.result()
+        assert facts(resumed) == facts(result)
+        assert resumed.native.modeled_bar_path_fills_v1() == result.native.modeled_bar_path_fills_v1()
+        assert cold_actor.views == actor.views
+
+    accepted, outcome = [row for row in reports(result) if row["order_id"] == HEDGE_ORDER]
+    assert (accepted["report_kind"], accepted["working_count"]) == (1, 10)
+    assert accepted["available_at"] <= valid_through
+    assert _clock(outcome) == (C3, C3, C3 + 20)
+    expected = {(ENTRY, 100, 10)}
+    positions = {(0, 10)}
+    cash = 198
+    if expected_hedge:
+        assert (outcome["report_kind"], outcome["reason"]) == (3, None)
+        expected.add((HEDGE_ORDER, 100, 10))
+        positions.add((1, -10))
+        cash = 196
+        binding, = [row for row in result.native.modeled_bar_path_fills_v1()["rows"]
+                    if row["report_id"] == outcome["report_id"]]
+        assert (binding["bar_open_at"], binding["segment"], binding["distance_ticks"]) == (C2, 0, 0)
+    else:
+        assert (outcome["report_kind"], outcome["reason"], outcome["terminal_unfilled_count"]) == (
+            7, "shared collateral pool valuation unavailable", 10)
+    assert {(row["order_id"], row["fill_price_ticks"], row["fill_delta_lots"]) for row in fills(result)} == expected
+    assert {(row["instrument"], row["lots"]) for row in _rows(result, "account.terminal_positions")} == positions
+    assert [(row["account"], row["available"]) for row in _rows(result, "account.terminal_balances")
+            if row["currency"] == 1] == [(0, cash), (1, 10)]
+    assert [row["count"] for row in _rows(result, "account.fees")] == [2] * len(expected)
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
 @pytest.mark.parametrize("path", ("OHLC", "OLHC"))
 @pytest.mark.parametrize("options,terminal,sell_lots", (
     pytest.param({}, "IMMEDIATE_REMAINDER_CANCELED", 4, id="partial"),

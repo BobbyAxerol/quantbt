@@ -176,8 +176,13 @@ The example uses declared logical replay clocks, not live-equivalence claims.
 `SealedTaskRevision` requires all frozen panel members to have unique terminal
 dispositions. Late corrections append a parent-linked immutable revision with
 reason, availability and digest. They cannot rewrite sealed IS inputs/panel or
-branch the revision chain. As-of lookup takes at most one eligible revision per
-task; old snapshots keep their original objects/references.
+branch the revision chain. An explicit correction order at the same timestamp
+must follow its parent's explicit order. An ordered snapshot at that timestamp
+requires all same-timestamp ancestors and their labels to be visible. Missing
+orders defer that part of the chain until a later timestamp. As-of lookup
+takes at most one eligible revision per task. Old snapshots keep their original
+objects and references. Replay the retained revision chain to requalify an
+earlier materialized ordered snapshot.
 With $M$ valid distinct non-anchor labels, each has weight $1/M$; the entire
 origin contribution is replaced on correction. Anchors are not informative
 zero rows and revisions do not add matured origins.

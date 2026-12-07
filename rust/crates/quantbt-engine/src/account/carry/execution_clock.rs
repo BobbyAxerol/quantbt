@@ -62,6 +62,7 @@ pub struct FinancialExecutionClockV2 {
     pub root_mapping_complete: bool,
     pub events: Vec<FinancialClockEventV2>,
     pub roots: Vec<FinancialRootClockV2>,
+    pub funding_fixing_anchors: Option<Vec<(u64, u64)>>,
     pub action_receipts: Option<Vec<FinancialActionReceiptV1>>,
     pub terminal_order_feedback: Option<TerminalOrderFeedbackV1>,
     pub working_order_handoff: Option<WorkingOrderHandoffV1>,
@@ -82,6 +83,31 @@ enum ReceiptCapture {
 }
 
 impl CarrySessionV1 {
+    fn capture_funding_fixing_anchors(&self, budget: usize) -> Option<Vec<(u64, u64)>> {
+        let mut anchors = Vec::new();
+        let mut late = false;
+        for &id in self.state.entitlements.keys() {
+            let Some(fixing) = self.economic.get(&id) else {
+                continue;
+            };
+            if fixing.economic_at == fixing.available_at {
+                continue;
+            }
+            late = true;
+            if self.imported_funding_lots(id).ok()?.is_some() {
+                // The predecessor's ordinal is outside this physical clock.
+                return None;
+            }
+            if let Some((_, anchor)) = self.funding_causal_prefix(fixing).ok()? {
+                if anchors.len() == budget.min(4096) {
+                    return None;
+                }
+                anchors.push((id, anchor));
+            }
+        }
+        late.then_some(anchors)
+    }
+
     pub(super) fn recorded_root_events<'a>(
         &'a self,
         in_scope: impl Fn(&CarryEventV1) -> bool,
@@ -526,6 +552,9 @@ impl CarrySessionV1 {
             .as_ref()
             .filter(|_| recorded_stream)
             .and_then(|rows| self.capture_product_lifecycle(observed_at, remaining - rows.len()));
+        let funding_fixing_anchors = self.capture_funding_fixing_anchors(
+            remaining - action_receipts.as_ref().map_or(0, Vec::len),
+        );
         Ok(Some(FinancialExecutionClockV2 {
             account_owner: self.account.owner,
             account_generation: self.account.generation,
@@ -538,6 +567,7 @@ impl CarrySessionV1 {
             root_mapping_complete,
             events,
             roots,
+            funding_fixing_anchors,
             action_receipts,
             terminal_order_feedback,
             working_order_handoff,

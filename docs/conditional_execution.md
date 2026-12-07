@@ -115,8 +115,11 @@ endpoint = QuantBTEndpoint.event_driven_chronological(
 ```
 
 Use `migrate_legacy_order_commands` with an explicit source clock and timestamp
-role. Already effective labels are preserved; close observations schedule the
-next label. Owned DCA and `PortfolioConditionalV1` can explicitly select this
+role. The source timestamp must match a close on the supplied UTC calendar.
+Already effective labels are preserved. Close observations schedule the next
+label after validating the opening clock. A source timestamp between labels is
+retained as audit-only with `SOURCE_CLOCK_NOT_ON_CALENDAR`.
+Owned DCA and `PortfolioConditionalV1` can explicitly select this
 close profile. Portfolio metadata declares `next_bar_close_after_funding`;
 its V4 option retains `next_bar_open`. No automatic old-result equivalence.
 

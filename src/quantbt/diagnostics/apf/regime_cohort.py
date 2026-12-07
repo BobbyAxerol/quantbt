@@ -16,7 +16,7 @@ def _closing_exposure(row, plan):
         return "EXACT_INTERVAL_ROW_MISSING"
     if row["stage"] not in plan.allowed_stages or row["data_role"] not in plan.allowed_roles:
         return "ROLE_OR_STAGE_EXCLUDED"
-    if row["available_at_ns"] > plan.asof_ns:
+    if row["valuation_available_at_ns"] > plan.asof_ns:
         return "CLOSING_EXPOSURE_NOT_AVAILABLE_AT_CUTOFF"
     if row["valuation_status"] != "VALID":
         return "CLOSING_VALUATION_" + row["valuation_status"]

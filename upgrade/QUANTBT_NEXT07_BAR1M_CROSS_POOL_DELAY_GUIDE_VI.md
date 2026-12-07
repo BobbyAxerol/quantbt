@@ -1,13 +1,12 @@
 # NEXT-07 · Thanh lý trễ qua ranh giới phút trong BAR1M cross pool
 
-**Trạng thái.** Thiết kế và oracle chờ triển khai. Ứng viên phát hành
-`1.3.0/0.4.5` đã nghiệm thu tại `33a6fb571214f4496b8d419c6ede3eeba5cdcf8b`,
-tree `56c24e07f642545d8e676ff09ebc73bf90ae54ad`. Ghi exact `main`/tag,
-tree và hash public wheel vào entry triển khai khi NEXT-06 đạt public
-consumer proof. Các kết quả của isolated và immediate cross là baseline
-của thành phần, còn tổ hợp trong guide có trạng thái `NOT_RUN`.
+**Trạng thái.** Profile delayed cross pool trong guide có triển khai và
+biên nhận nghiệm thu local theo scope ở unified plan. Các mở rộng tiếp theo
+có profile và exit riêng trong guide HP14. Baseline phát hành `1.3.0/0.4.5`
+và biên nhận cài mới nằm ở exit sản xuất của NEXT-06.
 [Unified plan](implement.md#next-07-bar1m-cross-pool-delay) ·
-[Exit trước phát hành](implement.md#next-06-pre-release-exit)
+[Guide HP14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md) ·
+[Exit sản xuất](implement.md#next-06-production-exit)
 
 ## 1. Mục tiêu và đầu vào được nhận
 

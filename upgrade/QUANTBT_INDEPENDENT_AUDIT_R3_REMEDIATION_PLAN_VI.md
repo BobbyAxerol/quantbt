@@ -1,6 +1,6 @@
 # QuantBT 1.3.0 · Đối soát và kế hoạch xử lý audit độc lập R3
 
-**Trạng thái.** Đối soát local và gói A, B đã đạt ngày 2026-12-05. Gói C và D ở trạng thái **PROPOSED**. [Unified plan](implement.md#next-07-independent-audit-r3) · [Exit gói A](implement.md#next-07-independent-audit-r3-a-exit) · [Exit gói B](implement.md#next-07-independent-audit-r3-b-exit)
+**Trạng thái.** Các gói A–D đã nghiệm thu local theo route và profile trong các biên nhận. [Unified plan](implement.md#next-07-independent-audit-r3) · [Exit gói A](implement.md#next-07-independent-audit-r3-a-exit) · [Exit gói B](implement.md#next-07-independent-audit-r3-b-exit) · [Exit gói C](implement.md#next-07-independent-audit-r3-c-exit) · [Exit gói D](implement.md#next-07-independent-audit-r3-d-exit)
 
 **Goal.** Đóng các lỗi làm sai identity, vị thế và chi phí đã tái hiện trên public API. Sau đó phân loại và nghiệm thu 52 cổng R3 theo từng route, profile và artifact. Mỗi claim cần đến được từ public API tới posting, receipt, APF hoặc RI tương ứng, hoặc có guard giải thích phạm vi hỗ trợ. Giữ lineage NEXT-07, 16 phase Q121, 12 track RI và 12 track OMA. [Q121 V1.4](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) · [RI V1.2](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md) · [OMA V1.2](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md)
 

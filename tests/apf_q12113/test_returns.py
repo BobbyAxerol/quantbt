@@ -6,10 +6,11 @@ import random
 
 import pytest
 
-from quantbt.diagnostics.apf import DirectoryEvidenceSource, InMemoryEvidenceSource, QuantBTDiagnostics
+from quantbt.diagnostics.apf import APFResult, DirectoryEvidenceSource, InMemoryEvidenceSource, QuantBTDiagnostics
 from quantbt.diagnostics.apf.contracts import EvidenceBundle, EvidenceManifest
 from quantbt.diagnostics.apf.normalization import normalize
 from quantbt.metrics.reporting.flow_units import exact_interval
+from quantbt.mode5.dossier.records import Record
 
 from .fixtures import DAY, YEAR, bundle, flow, flow_manifest, manifest, mark, plan, reseal
 
@@ -160,6 +161,44 @@ def test_late_opening_mark_gates_archived_return_and_pnl(tmp_path):
     original = normalize(bundle((100., 110.), times=(0, 10)), plan(asof_ns=10)).data
     assert (original["rows"][1]["available_at_ns"], original["rows"][1]["valuation_available_at_ns"]) == (10, 10)
     assert original["rows"][1]["net_pnl"] == 10.
+
+
+def test_pending_valuation_status_is_masked_through_cold_archive_and_export(tmp_path):
+    from .test_sources import _directory
+
+    early = []
+    for disposition in ("VALID", "MISSING"):
+        data = bundle((100., 110.), times=(0, 20)).record.data
+        mark = data["tables"]["economic_path"][-1]
+        mark.update(available_at_ns=21, status=disposition, active_exposure=1.,
+                    event_refs=[disposition])
+        evidence = reseal(data)
+        archive = tmp_path / ("inputs-" + disposition)
+        _directory(archive, evidence)
+        for cutoff in (20, 21):
+            reader = QuantBTDiagnostics(DirectoryEvidenceSource(archive))
+            result = reader.prepare_returns(runs=(evidence.manifest.key,), plan=plan(asof_ns=cutoff))
+            exported = result.export(tmp_path / f"report-{disposition}-{cutoff}")
+            restored = APFResult(Record((exported / "report.json").read_text(encoding="utf-8")))
+            assert result.identity == restored.identity
+            panel = restored.to_dict()["series"][0]["panel"]
+            row = panel["rows"][-1]
+            if cutoff == 20:
+                assert row["valuation_status"] == "NOT_AVAILABLE"
+                assert row["reasons"] == ["VALUATION_NOT_AVAILABLE"]
+                assert row["native_equity"] is row["simple_net_return"] is row["active_exposure"] is None
+                assert row["event_refs"] == []
+                early.append((row, panel["invalidity"]))
+            else:
+                assert row["valuation_status"] == disposition
+                assert row["event_refs"] == [disposition]
+                if disposition == "VALID":
+                    assert row["simple_net_return"] == pytest.approx(.1)
+                    assert panel["invalidity"] == []
+                else:
+                    assert row["simple_net_return"] is None
+                    assert panel["invalidity"][0]["reasons"] == ["VALUATION_MISSING"]
+    assert early[0] == early[1]
 
 
 def test_fx_and_flow_keep_source_clocks_through_the_unit_prefix_and_recap():

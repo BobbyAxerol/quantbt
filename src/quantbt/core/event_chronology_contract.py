@@ -81,9 +81,7 @@ class ChronologicalOHLCV1:
     def validate_open_source(self, idx, symbols, opens):
         _validate_observations(idx, symbols, opens, "opens")
 
-    def validate_market(self, idx, market, opens):
-        if not market.idx.equals(idx):
-            raise ValueError("chronology prepared market must use the full exact reporting calendar")
+    def validate_calendar(self, idx):
         closes = idx.as_unit("ns").asi8
         if idx.tz is None or len(closes) != len(self.opening_ns):
             raise ValueError("chronology requires aligned explicit UTC opening/closing clocks")
@@ -92,6 +90,11 @@ class ChronologicalOHLCV1:
             if opening <= np.iinfo(np.int64).min or opening >= closing or (previous is not None and opening < previous):
                 raise ValueError("chronology opening/closing intervals overlap or are invalid")
             previous = closing
+
+    def validate_market(self, idx, market, opens):
+        if not market.idx.equals(idx):
+            raise ValueError("chronology prepared market must use the full exact reporting calendar")
+        self.validate_calendar(idx)
         arrays = [np.asarray(value) for value in (opens, market.highs, market.lows, market.closes)]
         shape = (len(idx), len(market.symbols))
         if self.fill_capacity is not None:self.fill_capacity.validate_shape(*shape)

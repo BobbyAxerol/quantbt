@@ -70,6 +70,8 @@ each state's matched and excluded periods, the counts of authorized
 valid closing exposure samples and their missing reasons, and the
 manifest lineage with each sleeve's funded baseline weight. This
 produces a distinct comparison identity for the allocation request.
+Closing exposure uses the closing valuation's receipt clock. Matched
+returns use the availability clock of their full set of inputs.
 The Markdown includes the state counts and whether crisis inference
 is available. The full audit is available under `cohort_audit`.
 

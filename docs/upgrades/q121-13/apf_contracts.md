@@ -124,8 +124,10 @@ parent manifest's knowledge vintage and snapshot identity. Causal consumers
 require permission from the parent and the published row clock. A return row's
 `available_at_ns` includes the valuation and flow inputs and the unit NAV
 state in its segment. Read `valuation_available_at_ns` for the closing mark's
-receipt clock. Recompute a previously materialized panel from the archived
-inputs before relying on its derived row clocks under this contract.
+receipt clock. Before receipt, the row reports `valuation_status=NOT_AVAILABLE`
+and `VALUATION_NOT_AVAILABLE`. The source's eventual status appears when the
+valuation is available. Recompute a previously materialized panel from the
+archived inputs before relying on its derived row clocks under this contract.
 
 `resample_returns` reads the opening and closing unit NAV of each exact
 bucket within a single segment and data role. It preserves a terminal zero

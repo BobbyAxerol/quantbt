@@ -1,6 +1,6 @@
 """Bind complete native paid-funding facts to the common financial outcome source."""
 
-from dataclasses import dataclass, field
+from dataclasses import InitVar, dataclass, field
 import hashlib
 
 from .financial_funding_attribution import FinancialCarryChronologyV1
@@ -13,6 +13,7 @@ from .financial_outcome_source import (
     validate_financial_units,
 )
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
+from .financial_actual_clock import FinancialClockBindingV2, METADATA_KEY, actual_clock_population
 
 
 SCHEMA = "quantbt.native_currency.funded_outcomes.v1"
@@ -25,24 +26,39 @@ def _population(pages):
     ) + sum(len(row) for _, rows in pages.section_rows for row in rows)
 
 
-def _combined_bounds(base, chronology):
+def _combined_bounds(base, chronology, clock=None):
     rows, size = _population(base.pages)
     trace_size = len(_encode(chronology._payload()))
+    if clock is not None:
+        from .financial_revision_source import _reads
+
+        header = base.pages.metadata()
+        reads, clock_rows, clock_size = actual_clock_population(clock, header['page_limits'])
+        rows += clock_rows
+        size += clock_size
+        if 2 * (_reads(header) + reads) > base.limits[0]:
+            raise OutcomeUnavailable('combined funding and clock exceeds two-pass page budget')
     if rows + chronology.visited > base.limits[1] or size + trace_size > base.limits[2]:
         raise OutcomeUnavailable(
             "combined financial pages and funding chronology exceed declared source limits"
         )
 
 
+class _FundingClockProvenance:
+    __slots__ = ('_clock_binding',)
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
-class FinancialFundedOutcomeSourceV1:
+class FinancialFundedOutcomeSourceV1(_FundingClockProvenance):
     base: FinancialOutcomeSourceV1
     chronology: FinancialCarryChronologyV1
+    fixing_clock: InitVar[FinancialClockBindingV2 | None] = None
     producer: str = field(default=PRODUCER, init=False)
     schema: str = field(default=SCHEMA, init=False)
     result_identity: str = field(init=False)
 
-    def __post_init__(self):
+    def __post_init__(self, fixing_clock):
+        object.__setattr__(self, '_clock_binding', fixing_clock)
         self._fields()
         object.__setattr__(self, "result_identity", self._identity())
 
@@ -76,7 +92,20 @@ class FinancialFundedOutcomeSourceV1:
             raise OutcomeInvalid(
                 "funded source chronology differs from executed horizon"
             )
-        _combined_bounds(self.base, self.chronology)
+        if self.clock_binding is not None:
+            if type(self.clock_binding) is not FinancialClockBindingV2 or self.clock_binding.executed != self.binding:
+                raise OutcomeInvalid('same-clock funding must bind its original execution owner')
+            self.clock_binding.validate()
+            self.clock_binding.clock.bind_pages(self.pages)
+        _combined_bounds(self.base, self.chronology, self.clock)
+
+    @property
+    def clock_binding(self):
+        return self._clock_binding
+
+    @property
+    def clock(self):
+        return None if self.clock_binding is None else self.clock_binding.clock
 
     @property
     def binding(self):
@@ -107,7 +136,7 @@ class FinancialFundedOutcomeSourceV1:
         return "funded_" + self.base.profile
 
     def _payload(self):
-        return dict(
+        payload = dict(
             schema=self.schema,
             producer=self.producer,
             base_identity=self.base.result_identity,
@@ -115,6 +144,9 @@ class FinancialFundedOutcomeSourceV1:
             validation_passes=2,
             chronology_buffer_reads=2,
         )
+        if self.clock_binding is not None:
+            payload['fixing_clock_identity'] = self.clock_binding.identity
+        return payload
 
     def _identity(self):
         return hashlib.sha256(_encode(self._payload())).hexdigest()
@@ -157,11 +189,11 @@ class FinancialFundedOutcomeSourceV1:
 
     def __reduce__(self):
         self.validate()
-        return _restore, (self.base, self.chronology, self.result_identity)
+        return _restore, (self.base, self.chronology, self.result_identity, self.clock_binding)
 
 
-def _restore(base, chronology, identity):
-    value = FinancialFundedOutcomeSourceV1(base=base, chronology=chronology)
+def _restore(base, chronology, identity, clock_binding=None):
+    value = FinancialFundedOutcomeSourceV1(base=base, chronology=chronology, fixing_clock=clock_binding)
     if type(identity) is not str or value.result_identity != identity:
         raise OutcomeInvalid("transported funded source identity mismatch")
     return value
@@ -225,6 +257,14 @@ def _profile(metadata, source):
             )
 
 
+def _same_clock_fill(source):
+    trace = {row['event_id']: row['economic_at'] for row in source.chronology.rows()}
+    clocks = {(row['account'], row['instrument'], trace.get(row['entitlement_id']))
+              for row in source.pages.rows('carry.entitlements')}
+    return any(row['kind'] == 'PositionFill' and (row['account'], row['instrument'], row['economic_at']) in clocks
+               for row in source.pages.rows('account.operations'))
+
+
 def build_funded_financial_outcome_source(result, binding, *, limits):
     _limits(limits)
     if limits[0] < 2:
@@ -262,7 +302,6 @@ def build_funded_financial_outcome_source(result, binding, *, limits):
         revision=build_revision_source(result,base)
         if type(revision) is not FinancialRevisionSourceV1:
             raise OutcomeUnavailable('funded correction requires committed revised native capture')
-        from .financial_actual_clock import METADATA_KEY, FinancialClockBindingV2
         clock=metadata.get(METADATA_KEY)
         if clock is not None:
             if type(clock) is not FinancialClockBindingV2:
@@ -274,6 +313,14 @@ def build_funded_financial_outcome_source(result, binding, *, limits):
         if type(status) is dict and status.get('status')=='INVALID':
             raise OutcomeInvalid('original financial clock capture is invalid: '+str(status.get('reason')))
         return FinancialFundedRevisionSourceV1(funded=source,revision=revision)
+    if _same_clock_fill(source):
+        clock = metadata.get(METADATA_KEY)
+        if clock is not None:
+            return FinancialFundedOutcomeSourceV1(base=base, chronology=source.chronology, fixing_clock=clock)
+        status = metadata.get('financial_actual_clock_status_v2')
+        if type(status) is dict:
+            error = OutcomeInvalid if status.get('status') == 'INVALID' else OutcomeUnavailable
+            raise error('same-clock funding needs its original native dispatch: ' + str(status.get('reason')))
     return source
 
 
@@ -302,5 +349,9 @@ def validate_funded_native_facts(result, source):
         raise OutcomeInvalid(
             "native funding pages or chronology differ from bound source content"
         )
-    _combined_bounds(source.base, chronology)
+    if source.clock_binding is not None:
+        if metadata.get(METADATA_KEY) != source.clock_binding:
+            raise OutcomeInvalid('funding outcome clock differs from the captured result')
+        source.clock_binding.validate_native(result.native)
+    _combined_bounds(source.base, chronology, source.clock)
     return metadata

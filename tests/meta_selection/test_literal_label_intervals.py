@@ -9,9 +9,10 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from quantbt.optimization.meta_selection.common import wire
+from quantbt.optimization.meta_selection.common import MetaRecordError, digest, wire
 from quantbt.optimization.meta_selection.history import MetaHistory, SealedTaskRevision, _available
 from quantbt.optimization.meta_selection.panel import FrozenLabelPanel
+from quantbt.optimization.meta_selection.persistence import retention_chunk, restore_chunk
 from quantbt.optimization.meta_selection.records import (
     CandidateForwardRecord,
     CandidateISRecord,
@@ -288,6 +289,84 @@ def test_cau10_future_corrections_preserve_immutable_snapshot(evidence_dir):
         assert value.revision_id != revisions[key].revision_id
         assert value.training_rows != revisions[key].training_rows
     assert later.snapshot_id != frozen.snapshot_id
+
+
+def _ordered_history_revision(revision, *, order, label_order, candidate_value=None):
+    outcomes = tuple(replace(outcome, publication_order=label_order) for outcome in revision.outcomes)
+    if candidate_value is not None:
+        anchor, candidate = outcomes
+        candidate = replace(candidate, observation=replace(candidate.observation,
+            raw_sharpe=candidate_value, output_ref=f"correction-{candidate_value}"))
+        outcomes = (anchor, candidate)
+        return replace(revision, outcomes=outcomes, publication_order=order,
+                       parent_revision_id=revision.revision_id, correction_reason="literal revision")
+    return replace(revision, outcomes=outcomes, publication_order=order)
+
+
+def _cold_revision(revision):
+    chunk = retention_chunk(revision, chunk_id="literal-ordered-history")
+    observations = [candidate.observation for candidate in revision.task.candidates]
+    observations.extend(outcome.observation for outcome in revision.outcomes)
+    rebound, = restore_chunk(
+        chunk, expected_logical_digest=chunk.logical_digest, reviewed_revision_ids=(revision.revision_id,),
+        verified_output_witnesses={item.output_ref: digest(item) for item in observations},
+    )
+    assert rebound.revision_id == revision.revision_id
+    return rebound
+
+
+@pytest.mark.parametrize("after", [10, 20], ids=["inverted", "equal"])
+def test_cau10_rejects_backdated_same_clock_correction_including_archive_restore(evidence_dir, after):
+    _, originals, _ = _fixture(evidence_dir, "inverted_same_tick")
+    parent = _ordered_history_revision(originals["boundary_ordered"], order=20, label_order=18)
+    correction = _ordered_history_revision(parent, order=after, label_order=after - 2, candidate_value=9.)
+    for handle in (lambda revision: revision, _cold_revision):
+        history = MetaHistory()
+        history.append(handle(parent))
+        with pytest.raises(MetaRecordError, match="publication order must follow its parent"):
+            history.append(handle(correction))
+        lookup = {"mature_before_cutoff": parent}
+        snapshot = _snapshot(history, lookup, {"as_of": parent.revision_available_at, "order": 15})
+        assert not snapshot.training_rows
+        snapshot = _snapshot(history, lookup, {"as_of": parent.revision_available_at, "order": 21})
+        assert [row.raw_forward for row in snapshot.training_rows] == [.3]
+
+
+@pytest.mark.parametrize(
+    "missing, expected_orders",
+    [(None, (None, .3, 9., 12.)), ("parent-label", (None, None, None, None)),
+     ("parent-order", (None, None, None, None)), ("intermediate-order", (None, .3, .3, .3))],
+    ids=["fully-ordered", "missing-parent-label", "missing-parent-order", "missing-intermediate-order"],
+)
+def test_cau10_ordered_snapshot_requires_available_ancestry_through_multiple_corrections(
+    evidence_dir, missing, expected_orders,
+):
+    _, originals, _ = _fixture(evidence_dir, "ordered_ancestry")
+    parent = _ordered_history_revision(
+        originals["boundary_ordered"],
+        order=None if missing == "parent-order" else 20,
+        label_order=None if missing == "parent-label" else 18,
+    )
+    correction = _ordered_history_revision(
+        parent, order=None if missing == "intermediate-order" else 30,
+        label_order=28, candidate_value=9.,
+    )
+    final = _ordered_history_revision(correction, order=40, label_order=38, candidate_value=12.)
+    hot, cold = MetaHistory(), MetaHistory()
+    for revision in (parent, correction, final):
+        hot.append(revision)
+        cold.append(_cold_revision(revision))
+
+    clock = parent.revision_available_at
+    lookup = {"mature_before_cutoff": parent}
+    cutoffs = tuple((clock, order, expected)
+                    for order, expected in zip((15, 21, 31, 41), expected_orders, strict=True))
+    for as_of, order, expected in (*cutoffs, (clock, None, None),
+                                  (clock + pd.Timedelta(1, unit="ns"), None, 12.)):
+        query = {"as_of": as_of, "order": order}
+        original, restored = (_snapshot(history, lookup, query) for history in (hot, cold))
+        assert original.snapshot_id == restored.snapshot_id
+        assert [row.raw_forward for row in restored.training_rows] == ([] if expected is None else [expected])
 
 
 class _MissingTargetIntervalPurge(AssertionError):

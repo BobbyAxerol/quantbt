@@ -201,11 +201,12 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
         valuation_available_at = point["available_at_ns"]
         mark_available_at = valuation_available_at
         valuation_known = valuation_available_at <= plan.asof_ns
+        valuation_status = point["status"] if valuation_known else "NOT_AVAILABLE"
         if not valuation_known:
             reasons.append("VALUATION_NOT_AVAILABLE")
-        if point["status"] != "VALID":
-            reasons.append("VALUATION_" + point["status"])
-        elif valuation_known:
+        elif valuation_status != "VALID":
+            reasons.append("VALUATION_" + valuation_status)
+        else:
             try:
                 rate, fx_available_at = fx.at(point["time_ns"], valuation_available_at)
             except EvidenceError as error:
@@ -308,7 +309,7 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
             simple_net_return=simple, log_net_return=log, log_reason=log_reason,
             investment_drawdown=dd, external_flow=external if not reasons else None, net_pnl=pnl,
             active_exposure=point["active_exposure"] if valuation_known else None,
-            valuation_status=point["status"],
+            valuation_status=valuation_status,
             stage=m["stage"], data_role=role, source_revision=m["key"]["revision"],
             observation_status=m["observation_status"],
             event_refs=point["event_refs"] if valuation_known else [],

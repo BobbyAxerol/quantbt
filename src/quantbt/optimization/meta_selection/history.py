@@ -221,20 +221,8 @@ class HistorySnapshot(ImmutableMemo):
                 or task.outcome_origin not in self.outcome_origins
                 or task.research_exposure not in self.research_exposures
                 or revision.verification == "unverified"
-                or not _available(
-                    revision.revision_available_at,
-                    revision.publication_order,
-                    self.information_as_of,
-                    self.snapshot_order,
-                )
-                or any(
-                    not _available(
-                        o.label_available_at,
-                        o.publication_order,
-                        self.information_as_of,
-                        self.snapshot_order,
-                    )
-                    for o in revision.outcomes
+                or not _revision_available(
+                    revision, self.information_as_of, self.snapshot_order,
                 )
             ):
                 raise MetaRecordError(
@@ -280,6 +268,15 @@ def _available(available, publication_order, cutoff, snapshot_order):
         and publication_order is not None
         and snapshot_order is not None
         and publication_order < snapshot_order
+    )
+
+
+def _revision_available(revision, cutoff, snapshot_order):
+    return _available(
+        revision.revision_available_at, revision.publication_order, cutoff, snapshot_order,
+    ) and all(
+        _available(outcome.label_available_at, outcome.publication_order, cutoff, snapshot_order)
+        for outcome in revision.outcomes
     )
 
 
@@ -332,6 +329,12 @@ class MetaHistory:
                 raise MetaRecordError(
                     "correction cannot change sealed IS/panel or move availability backwards"
                 )
+            if (
+                revision.revision_available_at == parent.revision_available_at
+                and revision.publication_order is not None and parent.publication_order is not None
+                and revision.publication_order <= parent.publication_order
+            ):
+                raise MetaRecordError("same-clock correction publication order must follow its parent")
         key = (
             revision.task.family.family_id,
             revision.task.corpus_id,
@@ -358,7 +361,9 @@ class MetaHistory:
         snapshot_order=None,
     ):
         cutoff = utc(information_as_of)
+        cutoff_ns = cutoff.value
         latest = {}
+        visible_at_cutoff = set()
         # Exact bucket lookup plus binary availability bound; no all-archive scan.
         for corpus in sorted(set(authorized_corpora)):
             for cohort in sorted(set(outcome_origins)):
@@ -366,27 +371,20 @@ class MetaHistory:
                     bucket = self._buckets.get(
                         (family_id, corpus, cohort, exposure), ()
                     )
-                    stop = bisect_left(bucket, (cutoff.value + 1, -1, ""))
-                    for _, sequence, rid in islice(bucket, stop):
+                    stop = bisect_left(bucket, (cutoff_ns + 1, -1, ""))
+                    for at_ns, sequence, rid in islice(bucket, stop):
                         revision = self._revisions[rid]
-                        if (
-                            revision.verification != "unverified"
-                            and _available(
-                                revision.revision_available_at,
-                                revision.publication_order,
-                                cutoff,
-                                snapshot_order,
-                            )
-                            and all(
-                                _available(
-                                    o.label_available_at,
-                                    o.publication_order,
-                                    cutoff,
-                                    snapshot_order,
-                                )
-                                for o in revision.outcomes
-                            )
-                        ):
+                        if at_ns == cutoff_ns:
+                            if not _revision_available(revision, cutoff, snapshot_order):
+                                continue
+                            parent = self._revisions.get(revision.parent_revision_id)
+                            # Bucket order visits each parent first. Older
+                            # timestamps already satisfy every label clock.
+                            if (parent is not None and parent.revision_available_at == cutoff
+                                    and parent.revision_id not in visible_at_cutoff):
+                                continue
+                            visible_at_cutoff.add(rid)
+                        if revision.verification != "unverified":
                             latest[revision.task.task_id] = (sequence, revision)
         revisions = tuple(pair[1] for _, pair in sorted(latest.items()))
         return HistorySnapshot(

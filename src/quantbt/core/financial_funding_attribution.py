@@ -403,7 +403,7 @@ def _joined_fills(pages, header, fills, known, account, currency):
             raise OutcomeInvalid("funding fill fee membership mismatch")
 
 
-def _position_prefixes(fills):
+def _position_prefixes(fills, dispatch):
     positions, active, groups = {}, {}, {}
     for fill in fills:
         key = fill.account, fill.instrument
@@ -417,13 +417,33 @@ def _position_prefixes(fills):
                 f"financial:{fill.account}:{fill.instrument}:{fill.operation_id}"
             )
         groups.setdefault(key, []).append(
-            (fill.economic_at, fill.available_at, after, active[key])
+            (fill.economic_at, fill.available_at, after, active[key],
+             dispatch.ordinals[fill.operation_id] if dispatch is not None else None)
         )
         positions[key] = after
     return {
-        key: (tuple(row[0] for row in rows), tuple(row[1] for row in rows), rows)
+        key: (tuple(row[0] for row in rows), tuple(row[1] for row in rows), rows,
+              tuple(row[4] for row in rows) if dispatch is not None else ())
         for key, rows in groups.items()
     }
+
+
+def _fixing_offset(group, row, dispatch):
+    if group is None:
+        return -1
+    economic, available, _, ordinals = group
+    before = bisect_left(economic, row['economic_at'])
+    visible = bisect_right(available, row['available_at'])
+    if dispatch is None:
+        return min(before, visible) - 1
+    through = bisect_right(economic, row['economic_at'])
+    fixing = dispatch.fixing(row, same_tick=before != through)
+    visible = min(visible, bisect_left(ordinals, fixing.ordinal))
+    if fixing.anchor_ordinal is not None:
+        known_at_anchor = max(bisect_left(available, fixing.economic_at),
+                              bisect_right(ordinals, fixing.anchor_ordinal))
+        visible = min(visible, known_at_anchor)
+    return min(through if fixing.includes_economic_tick else before, visible) - 1
 
 
 def _trace(rows, event, account, currency, eligible, requested):
@@ -541,13 +561,18 @@ def _cash(pages, known, trace, payments, account, currency):
         )
 
 
-def attribute_financial_funding(pages, fills, projection, chronology):
+def attribute_financial_funding(pages, fills, projection, chronology, *, clock=None):
     """Join native final payment vintages to entitled episodes in O((F+E) log F)."""
     header, account, currency, known = _facts(pages, fills, projection, chronology)
     trace = {row["event_id"]: row for row in chronology.rows()}
     episodes = {row.trade_id: row for row in projection.episodes}
     amounts = dict.fromkeys(episodes, 0)
-    prefixes = _position_prefixes(fills)
+    if clock is not None:
+        from .financial_funding_dispatch import FundingDispatch
+        dispatch = FundingDispatch(clock)
+    else:
+        dispatch = None
+    prefixes = _position_prefixes(fills, dispatch)
     entitlements, owners = pages.rows("carry.entitlements"), {}
     for entitlement in entitlements:
         event = entitlement["entitlement_id"]
@@ -571,16 +596,8 @@ def attribute_financial_funding(pages, fills, projection, chronology):
         ):
             raise OutcomeInvalid("funding entitlement amount/opening boundary mismatch")
         group = prefixes.get((account, entitlement["instrument"]))
-        offset = (
-            -1
-            if group is None
-            else min(
-                bisect_left(group[0], row["economic_at"]),
-                bisect_right(group[1], row["available_at"]),
-            )
-            - 1
-        )
-        lots, owner = (0, None) if offset < 0 else group[2][offset][2:]
+        offset = _fixing_offset(group, row, dispatch)
+        lots, owner = (0, None) if offset < 0 else group[2][offset][2:4]
         if lots != entitlement["lots"]:
             raise OutcomeInvalid(
                 "funding eligible lots differ from actual pre-boundary inventory"

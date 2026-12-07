@@ -94,6 +94,15 @@ fn validate_payment_owner_lifetime(economic_at: i64, opening_at: i64) -> Financi
     Ok(())
 }
 
+fn validate_correction_owner_lifetime(economic_at: i64, opening_at: i64) -> FinancialResult<()> {
+    if economic_at < opening_at {
+        return Err(FinancialErrorV1::InvalidInput(
+            "imported funding correction predates its physical owner",
+        ));
+    }
+    Ok(())
+}
+
 fn funding(action: &CarryActionV1) -> bool {
     matches!(
         action,
@@ -237,8 +246,7 @@ impl ImportedFundingBoundaryV3 {
             + self.proof.rows()
             > MAX_ROWS
             || self.proof.fixing_clocks.iter().any(|(id, clock)| {
-                clock.bound() > funding.observed_at
-                    || funding.entitlements.get(id).is_none_or(|entry| entry.paid)
+                clock.bound() > funding.observed_at || !funding.entitlements.contains_key(id)
             })
             || self.proof.pending_fixings.iter().any(|(id, proof)| {
                 pending.get(id).is_none_or(|row| {
@@ -420,8 +428,53 @@ impl ImportedFundingHandoffV1 {
                 }
                 validate_payment_owner_lifetime(row.economic_at, self.observed_at)
             }
+            CarryActionV1::FundingCorrection { .. } => {
+                validate_correction_owner_lifetime(row.economic_at, self.observed_at)
+            }
             _ => Ok(()),
         }
+    }
+
+    fn validate_new_fixings(
+        &self,
+        carry: &CarryBundleV1,
+        proof: &FundingHandoffProof,
+    ) -> FinancialResult<()> {
+        let mut exact = BTreeSet::new();
+        let mut unproved = BTreeSet::new();
+        for (&id, entry) in &self.entitlements {
+            let key = (entry.account, entry.instrument);
+            match proof.fixing_clocks.get(&id) {
+                Some(FundingFixingClock::Exact(at)) => {
+                    exact.insert((key, *at));
+                }
+                _ => {
+                    unproved.insert(key);
+                }
+            }
+        }
+        for row in &carry.events {
+            if let CarryActionV1::FundingEntitlement {
+                account,
+                instrument,
+                ..
+            } = row.action
+                && row.economic_at <= self.observed_at
+            {
+                let key = (account, instrument);
+                if exact.contains(&(key, row.economic_at)) {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "duplicate net funding fixing",
+                    ));
+                }
+                if unproved.contains(&key) {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "historical funding requires the predecessor's proved fixing clocks",
+                    ));
+                }
+            }
+        }
+        Ok(())
     }
 
     fn rebind_causes(&self, row: &mut CarryEventV1) {
@@ -485,6 +538,7 @@ impl ImportedFundingHandoffV1 {
         {
             return Err(FinancialErrorV1::InvalidInput("funding input is already owned by the predecessor"));
         }
+        self.validate_new_fixings(carry, proof)?;
         for row in carry
             .events
             .iter()
@@ -596,6 +650,26 @@ impl CarrySessionV1 {
     pub(super) fn validate_imported_payment_owner(&self, economic_at: i64) -> FinancialResult<()> {
         if let Some(prior) = self.imported_funding() {
             validate_payment_owner_lifetime(economic_at, prior.observed_at)?;
+        }
+        Ok(())
+    }
+
+    pub(super) fn validate_funding_correction_authority(
+        &self,
+        payment: u64,
+        economic_at: i64,
+    ) -> FinancialResult<()> {
+        let prior = self.imported_funding();
+        if let Some(row) = self.economic.get(&payment)
+            && matches!(row.action, CarryActionV1::FundingPayment { .. })
+        {
+            super::income::validate_funding_correction_clock(economic_at, row.economic_at)?;
+        } else if !prior.is_some_and(|owner| owner.payments.contains_key(&payment)) {
+            return Err(FinancialErrorV1::InvalidInput("unknown funding payment"));
+        }
+        if let Some(owner) = prior {
+            // An inherited bill was already posted by the previous owner's seal.
+            validate_correction_owner_lifetime(economic_at, owner.observed_at)?;
         }
         Ok(())
     }
@@ -720,11 +794,16 @@ impl CarrySessionV1 {
             })
             .take(remaining)
             .collect();
-        let fixing_clocks = funding
-            .entitlements
-            .iter()
-            .filter(|(_, row)| !row.paid)
-            .filter_map(|(&id, _)| self.funding_fixing_clock(id).map(|clock| (id, clock)))
+        // Preserve unpaid clocks first. The original clock of a paid fixing
+        // still identifies its economic obligation when a source reissues it.
+        let entitlements = &funding.entitlements;
+        let fixing_clocks = [false, true]
+            .into_iter()
+            .flat_map(|paid| entitlements.iter().filter(move |(_, row)| row.paid == paid))
+            .filter_map(|(&id, _)| match self.funding_fixing_clock(id)? {
+                clock @ FundingFixingClock::Exact(_) => Some((id, clock)),
+                FundingFixingClock::AtOrBefore(_) => None,
+            })
             .take(remaining - pending_fixings.len())
             .collect();
         let proof = FundingHandoffProof {

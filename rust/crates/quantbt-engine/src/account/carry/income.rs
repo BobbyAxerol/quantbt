@@ -9,6 +9,46 @@ use std::collections::BTreeMap;
 pub(super) const FUNDING_CAUSAL_HISTORY: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("late funding fixing requires proved same-clock causal history");
 
+pub(super) fn validate_funding_correction_clock(
+    economic_at: i64,
+    bill_at: i64,
+) -> FinancialResult<()> {
+    if economic_at < bill_at {
+        return Err(FinancialErrorV1::InvalidInput(
+            "funding correction economic clock precedes its payment",
+        ));
+    }
+    Ok(())
+}
+
+type FixingScope = (AccountId, InstrumentId, i64);
+
+fn net_fixing_anchors(
+    request: &FinancialReplayRequestV1,
+    bundle: &CarryBundleV1,
+) -> BTreeMap<u64, FixingScope> {
+    let recorded = bundle.events.iter().filter_map(|row| match &row.action {
+        CarryActionV1::Order(OrderActionV1::ObservedReport {
+            operation: Some(op),
+            ..
+        }) if row.economic_at == op.economic_at && row.available_at == row.economic_at => {
+            Some((row.event_id, op))
+        }
+        _ => None,
+    });
+    request
+        .operations
+        .iter()
+        .map(|op| (op.operation_id, op))
+        .chain(recorded)
+        .filter_map(|(id, op)| {
+            let (account, instrument, side, lots, _) = op.kind.position_fill()?;
+            (side == PositionSideV1::Net && lots != 0 && op.available_at == op.economic_at)
+                .then_some((id, (account, instrument, op.economic_at)))
+        })
+        .collect()
+}
+
 pub(super) fn validate_side_funding_ingress(
     request: &FinancialReplayRequestV1,
     bundle: &CarryBundleV1,
@@ -31,6 +71,8 @@ pub(super) fn validate_side_funding_ingress(
     let mut fixings = BTreeMap::new();
     let mut sided_entitlements = BTreeMap::new();
     let mut net_entitlements = BTreeMap::new();
+    let mut net_fixings = BTreeMap::<FixingScope, Vec<&CarryEventV1>>::new();
+    let mut payments = BTreeMap::new();
     let symbols = bundle.events.iter().find_map(|row| match &row.action {
         A::Order(OrderActionV1::Configure { instruments, .. }) => Some(instruments),
         _ => None,
@@ -61,8 +103,19 @@ pub(super) fn validate_side_funding_ingress(
                     "hedge funding requires a physical-side entitlement",
                 ));
             }
-            A::FundingEntitlement { .. } => {
+            A::FundingEntitlement {
+                account,
+                instrument,
+                ..
+            } => {
+                net_fixings
+                    .entry((*account, *instrument, row.economic_at))
+                    .or_default()
+                    .push(row);
                 net_entitlements.insert(row.event_id, row.economic_at);
+            }
+            A::FundingPayment { .. } => {
+                payments.insert(row.event_id, row.economic_at);
             }
             A::FundingEntitlementBySide {
                 account,
@@ -117,8 +170,39 @@ pub(super) fn validate_side_funding_ingress(
             _ => {}
         }
     }
+    let mut anchors = None;
+    for (scope, rows) in net_fixings.into_iter().filter(|(_, rows)| rows.len() > 1) {
+        if rows[1..].iter().all(|row| *row == rows[0]) {
+            continue;
+        }
+        let anchors = anchors.get_or_insert_with(|| net_fixing_anchors(request, bundle));
+        let mut identities = BTreeMap::new();
+        for row in rows {
+            let mut named = row
+                .causes
+                .iter()
+                .filter(|id| anchors.get(*id) == Some(&scope));
+            let anchor = named.next();
+            // A distinct snapshot at the same tick needs a specific position
+            // change to distinguish it from the ordinary boundary-first fixing.
+            if named.next().is_some()
+                || identities
+                    .insert(anchor, row)
+                    .is_some_and(|prior| prior != row)
+            {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "duplicate net funding fixing",
+                ));
+            }
+        }
+    }
     let mut bill_sources = BTreeMap::new();
     for row in &bundle.events {
+        if let A::FundingCorrection { payment, .. } = row.action
+            && let Some(&bill_at) = payments.get(&payment)
+        {
+            validate_funding_correction_clock(row.economic_at, bill_at)?;
+        }
         if let A::FundingPayment { entitlement, .. } = row.action {
             if !hedge {
                 if let Some(at) = net_entitlements.get(&entitlement) {
@@ -457,6 +541,11 @@ impl CarrySessionV1 {
                 trace.amount_count = count;
             }
             A::FundingCorrection { payment, rate } => {
+                let economic_at = self
+                    .economic
+                    .get(&event.event_id)
+                    .map_or(event.economic_at, |row| row.economic_at);
+                self.validate_funding_correction_authority(*payment, economic_at)?;
                 let old = state
                     .funding_payments
                     .get_mut(payment)

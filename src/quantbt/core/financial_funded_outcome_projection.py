@@ -121,7 +121,7 @@ def _restore_funded_recorded_projection(values):
 
 
 def project_funded_financial_pages(
-    pages, chronology, *, reporting_currency
+    pages, chronology, *, reporting_currency, clock=None
 ) -> FinancialFundedRecordedProjectionV1:
     """Join every original fill, funding root and native journal on unchanged pages."""
     if type(pages) is not FinancialAuditPagesV1:
@@ -222,7 +222,7 @@ def project_funded_financial_pages(
         )
     ):
         raise OutcomeInvalid("actual terminal inventory/realized count mismatch")
-    funding = attribute_financial_funding(pages, fills, projection, chronology)
+    funding = attribute_financial_funding(pages, fills, projection, chronology, clock=clock)
     cash_delta = _cash(
         pages,
         operations,

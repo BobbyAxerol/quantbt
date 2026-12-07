@@ -125,6 +125,42 @@ def test_full_effective_period_books_the_declared_exact_rate(rounding, rate, exp
     assert result.native.balance_counts.tolist() == [200, 0, 0, 100, expected, 0, 0]
 
 
+@pytest.mark.parametrize("rounding", ("exact", "floor", "ceiling", "half_even"))
+@pytest.mark.parametrize("rate,elapsed,bookings", (
+    ("0.20", 2000, (44, 44, 44, 44)),
+    ("0.01", 2000, (None, 2, 3, 2)),
+    ("0.17", 1000, (17, 17, 17, 17)),
+    ("0.21", 500, (10, 10, 10, 10)),
+    ("0.05", 3000, (None, 15, 16, 16)),
+    ("0.20", 1000, (20, 20, 20, 20)),
+    ("0.21", 1500, (None, 33, 34, 33)),
+    ("0.209999999999999999", 500, (None, 9, 10, 10)),
+    ("0.210000000000000001", 500, (None, 10, 11, 10)),
+    ("0.221025", 500, (None, 10, 11, 10)),
+    ("0.221025000000000001", 500, (None, 10, 11, 11)),
+))
+def test_effective_apy_rounding_uses_the_exact_reduced_power_when_available(rounding, rate, elapsed, bookings):
+    principal = 100
+    expected = dict(zip(("exact", "floor", "ceiling", "half_even"), bookings, strict=True))[rounding]
+    profile = event(0, "borrow_terms", (0, 0, 1000, 0, principal, 0, 5000), 0,
+                    rate=rate, law="effective_apy")
+    accrue = event(1, "accrue", (0, 0, 0), elapsed)
+    body = request((profile, accrue), as_of=elapsed,
+                   currencies=(FinancialCurrency("0.01", rounding=rounding, principal_limit=principal),),
+                   opening_balances=((0, 0, (200, 0, 0, principal, 0, 0, 0)),))
+    endpoint = QuantBTEndpoint.fill_replay(accounting_backend="native_currency_v1", report_level="audit")
+    if expected is None:
+        with pytest.raises(ValueError, match="OFF_GRID"):
+            endpoint.simulate(financial_request=body)
+        return
+    result = endpoint.simulate(financial_request=body)
+    assert result.native.balance_counts.tolist() == [200, 0, 0, principal, expected, 0, 0]
+    if rate == "0.21" and elapsed == 500:
+        repay = event(2, "repay", (0, 0, expected, 1, 0), elapsed)
+        paid = endpoint.simulate(financial_request=replace(body, carry_bundle=CarryBundle((profile, accrue, repay))))
+        assert paid.native.balance_counts.tolist() == [190, 0, 0, principal, 0, 0, 0]
+
+
 def test_rate_change_and_partial_payments_preserve_expense_once():
     events = [terms(), event(1, "accrue", (0, 0, 0), 30*DAY),
         event(2, "repay", (0, 0, 200, 1, 0), 30*DAY), event(3, "repay", (0, 0, 2100, 1, 0), 30*DAY),

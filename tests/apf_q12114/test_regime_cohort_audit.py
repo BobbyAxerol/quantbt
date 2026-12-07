@@ -12,7 +12,8 @@ from examples.regime_intelligence_apf import run_example
 from quantbt.diagnostics import bind_regime_evidence_source
 from quantbt.diagnostics.apf import (
     APFMandate, APFPlan, APFRecipe, APFRegimeComparisonV1, APFRegimeRunAccessV1,
-    EvidenceBundle, EvidenceError, InMemoryEvidenceSource, PortfolioBaseline, QuantBTDiagnostics,
+    DirectoryEvidenceSource, EvidenceBundle, EvidenceError, InMemoryEvidenceSource,
+    PortfolioBaseline, QuantBTDiagnostics,
 )
 from quantbt.diagnostics.apf.models import risk_components
 from quantbt.diagnostics.apf.regime_dossier import APFRegimeDossier
@@ -21,7 +22,8 @@ from quantbt.diagnostics.quick_context import QuickContextV1, QuickSourceAccessV
 from quantbt.mode5.diagnostics.access import AccessPolicy, AccessWitness
 from quantbt.mode5.dossier.evidence import EvidenceCatalog, Source
 from quantbt.mode5.dossier.records import Record
-from tests.apf_q12113.fixtures import DAY, manifest, mark
+from tests.apf_q12113.fixtures import DAY, manifest, mark, reseal
+from tests.apf_q12113.test_sources import _directory
 from tests.apf_q12114.test_regime_comparison import setup
 
 
@@ -119,6 +121,44 @@ def test_outage_retains_full_stress_and_exposure_denominators():
         e["manifest"] for e in result["evidence"][:2]
     ]
     assert coverage["crowding"]["venue"]["status"] == coverage["crowding"]["collateral"]["status"] == "UNAVAILABLE"
+
+
+@pytest.mark.parametrize("delay_index, counts", [(0, (3, 2, 0, 0)), (3, (2, 2, 1, 2))],
+                         ids=["opening-mark", "single-closing-mark"])
+def test_closing_exposure_uses_its_own_clock_on_archive_readback(tmp_path, delay_index, counts):
+    bundles, plan, request, access = outage_inputs(periods=5, stress_start=6, stale_closings=())
+    data = bundles[-1].record.data
+    data["tables"]["economic_path"][delay_index]["available_at_ns"] = plan.asof_ns + 1
+    candidate = reseal(data)
+    grant = QuickSourceAccessV1.bind(
+        candidate.manifest.identity, "nav", "1", role="development",
+        start_ns=0, end_ns=plan.asof_ns, ready_ns=plan.asof_ns,
+    )
+    request = replace(request, grants=(*request.grants[:-1],
+        APFRegimeRunAccessV1(candidate.manifest.key, (grant,))))
+    access = replace(access, manifests=(*access.manifests, candidate.manifest.identity, grant.witness.manifest_id))
+    bundles[-1] = candidate
+    for item in bundles:
+        _directory(tmp_path / item.manifest.key.run_id, item)
+
+    for offset in (0, 1):
+        cutoff = plan.asof_ns + offset
+        reader = QuantBTDiagnostics(DirectoryEvidenceSource(tmp_path))
+        result = reader.compare_regimes(
+            plan=replace(plan, asof_ns=cutoff), comparison=request,
+            access=replace(access, cutoff_ns=cutoff), include_cohort_audit=True,
+        ).data
+        audit = result["cohort_audit"]
+        sleeve = audit["by_state"]["CALM"]["exposure_by_sleeve"][2]
+        expected = counts if offset == 0 else (3, 2, 0, 5)
+        assert tuple(sleeve[key] for key in (
+            "active_samples", "flat_samples", "missing_samples", "matched_return_samples",
+        )) == expected
+        assert audit["calendar"]["scheduled"] == 5
+        assert audit["calendar"]["matched_returns"] == expected[-1]
+        assert sleeve["missing_reasons"] == (
+            {"CLOSING_EXPOSURE_NOT_AVAILABLE_AT_CUTOFF": 1} if expected[2] else {}
+        )
 
 
 def test_opt_in_preserves_existing_result_and_matches_signed_covariance_tail_scopes():

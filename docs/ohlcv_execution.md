@@ -139,6 +139,11 @@ Compare both paths when both legs are touched and the actual order is unknown.
 A maintenance failure already present at the V4 open still takes precedence over
 a scheduled market exit.
 
+For a legacy order tape, provide the observation or effective-label role to
+`migrate_legacy_order_commands`. Migration validates the UTC close calendar and
+opening clocks. Rows between calendar closes keep their original timestamps
+with `SOURCE_CLOCK_NOT_ON_CALENDAR`.
+
 Active legacy V2 event configurations emit `UnorderedOHLCVWarning` before
 execution. To refuse this model in a research process:
 
@@ -555,7 +560,10 @@ maintenance check. Where the installed native declares
 `modeled_bar_path_cross_market_maintenance_v1`, use
 `Bar1MCrossMarketInputsV1` for the separate two-market, same-settlement
 profile with a prior-seal hedge entry. Use its independent mark inputs
-and executable primary-side quotes. Physical hedge sides and pooled
+and executable primary-side quotes. Risk for the hedge entry uses the mark
+and FX at its first Open touch. Journal posting stays at that minute's
+seal and client feedback follows the receipt clock. Physical hedge sides and
+pooled
 funding have separate acceptance gates.
 [Two-market profile](upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md#bar1m-coherent-cross-market-maintenance) ·
 [Unified plan and tests](../upgrade/implement.md#a206r--cross-gross-mô-phỏng-và-thanh-lý-có-arrival-riêng)
