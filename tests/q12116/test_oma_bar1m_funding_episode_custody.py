@@ -1,18 +1,21 @@
 """Actual modeled fixing visits own BAR1M accrual and its revisions."""
 
+from dataclasses import replace
 import json
 
 import pytest
 
 from quantbt.backends.bar1m_stream_adapter import Bar1MCloseCheckpointV1, Bar1MCloseStreamV1
+from quantbt.contracts.data import DataIntervalV1
 from quantbt.core.order_execution import FEEDBACK_POLICIES
 from quantbt.planning.bar1m import prepare_bar1m_close
 from tests.algorithms_q12110.test_q12110_public import fills
+from tests.contracts.test_oma_minute_resolution import MINUTE, START, bundle, row
 
 from .test_bar1m_pooled_composition import cold_result
 from .test_bar1m_pooled_trading import PoolReader, _side_bound_pool, pool_case
 from .test_hedge_bar1m import SHORT, scenario, simulate
-from .test_oma_bar1m_active_maintenance import C3, END, ENTRY
+from .test_oma_bar1m_active_maintenance import C3, END, ENTRY, derivative_bundle
 from .test_oma_bar1m_cross_pool_delayed_maintenance import END as POOL_END
 from .test_oma_bar1m_cross_pool_funding import FIXING_AT as POOL_FIXING_AT
 from .test_oma_bar1m_intraminute_funding import (
@@ -122,6 +125,117 @@ def test_original_episode_holds_signed_correction_until_receipt_through_restore(
         assert episodes(cold.result()) == [original]
         cold.append(END, expected_generation=0)
         cold.drain(actor)
+        assert episodes(cold.result(finalize=True)) == rows
+
+
+def four_revision_market():
+    inputs = corrected_funding_inputs()
+    active = inputs.active_maintenance
+    original = active.funding.payment
+    corrections = list(active.funding.corrections)
+    # Revision 2 is a zero delta, revision 3 changes the bill into a
+    # credit, and revision 4 returns it to a debit.
+    for rate in ("0.004", "-0.001", "0.003"):
+        previous = corrections[-1]
+        corrections.append(replace(
+            previous, event_id=previous.event_id + 1, source_sequence=previous.source_sequence + 1,
+            revision=previous.revision + 1, rate=rate, causes=(original.event_id, previous.event_id),
+            economic_at=previous.economic_at + MINUTE, available_at=previous.available_at + MINUTE,
+            received_at=previous.received_at + MINUTE,
+        ))
+
+    final_seal = C4 + 3 * MINUTE
+    bars = [bar.to_dict() for bar in inputs.execution_minutes.rows]
+    bars[-1]["effective_to_ns"] = START + C4 + MINUTE
+    for seal in range(C4 + MINUTE, final_seal + 1, MINUTE):
+        bars.append(row("trade", START + seal - MINUTE, START + seal, START + seal + MINUTE,
+                        index=len(bars), price="100", volume="0"))
+
+    # Carry the existing declared prices forward through each additional
+    # minute using independent mark/FX source observations.
+    points = active.point_risk
+    groups = [[point.to_dict() for point in points.source.rows if point.kind == kind]
+              for kind in ("mark", "fx")]
+    for group in groups:
+        for _ in range(3):
+            previous = group[-1]
+            following = {**previous, "record_id": f"{group[0]['record_id']}-revision-{len(group)}"}
+            for clock in ("event_ns", "effective_from_ns", "effective_to_ns",
+                          "known_ns", "available_ns", "received_ns"):
+                following[clock] += MINUTE
+            group.append(following)
+    point_source = bundle("funding-episode-four-vintages-points", tuple(groups))
+    point_risk = replace(points, source=point_source,
+                         risk_interval=DataIntervalV1(points.risk_interval.start_ns,
+                                                      points.risk_interval.end_ns + 3 * MINUTE))
+    market = replace(inputs,
+                     execution_minutes=derivative_bundle("funding-episode-four-vintages-bars", (bars,)),
+                     execution_interval=DataIntervalV1(inputs.execution_interval.start_ns, START + final_seal),
+                     active_maintenance=replace(active, point_risk=point_risk,
+                                                funding=replace(active.funding, corrections=tuple(corrections))))
+    target = request()
+    end = final_seal + 100
+    component = target.financial
+    terminal = component.risk_request
+    orders = component.order_bundle
+    algorithms = orders.algorithm_bundle
+    campaign, = algorithms.tasks
+    orders = replace(orders, algorithm_bundle=replace(
+        algorithms, tasks=(replace(campaign, deadline_at=end + 10),),
+    ))
+    target = replace(target, financial=replace(
+        component, as_of=end, order_bundle=orders,
+        risk_request=replace(terminal, frame=replace(terminal.frame, as_of=end)),
+    ))
+    return target, market, end
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_four_corrections_anchor_signed_deltas_to_the_original_episode(feedback):
+    target, inputs, end = four_revision_market()
+    prepared = prepare_bar1m_close(target, inputs, feedback_policy=feedback)
+    result = endpoint().simulate(financial_request=target, market_inputs=inputs, strategy=Actor(),
+                                 feedback_policy=feedback)
+    rows = episodes(result)
+    original, = [row for row in rows if row["payment_event_id"] == PAYMENT and row["revision"] == 0]
+    bill = [row for row in rows if row["payment_event_id"] == PAYMENT]
+    assert [(row["settlement"]["source_event_id"], row["revision"], row["amount_count"])
+            for row in bill] == [(PAYMENT, 0, -2), (CORRECTION, 1, -2), (CORRECTION + 1, 2, 0),
+                                (CORRECTION + 2, 3, 5), (CORRECTION + 3, 4, -4)]
+    opening = opening_operation(result, ENTRY)
+    for revision, row in enumerate(bill[1:], 1):
+        seal = C4 + (revision - 1) * MINUTE
+        assert row["fixing"] == original["fixing"]
+        assert (row["opening_operation_id"], row["eligible_lots"]) == (opening, 10)
+        assert (row["settlement"]["booked_at"], row["settlement"]["received_at"]) == (seal, seal + 40)
+    assert_cash_custody(result, rows)
+    payments = _rows(result, "carry.funding_payments")
+    assert [(payment["payment_id"], payment["revision"], payment["amount"]) for payment in payments] == [
+        (PAYMENT, 4, -3), (NEXT_PAYMENT, 0, -6),
+    ]
+    balance, = _rows(result, "account.terminal_balances")
+    assert (balance["account"], balance["currency"], balance["available"]) == (0, 1, 119)
+
+    cutoff = C4 + 2 * MINUTE + 26
+    expected_prefix = [row for row in rows if row["settlement"]["received_at"] <= cutoff]
+    assert [row["revision"] for row in expected_prefix if row["payment_event_id"] == PAYMENT] == [0, 1, 2]
+    with Bar1MCloseStreamV1(prepared, horizon=cutoff) as warm:
+        actor = Actor()
+        warm.drain(actor)
+        assert episodes(warm.result()) == expected_prefix
+        checkpoint = warm.checkpoint(caller_schema=SCHEMA, caller_state=actor.state())
+        warm.append(end, expected_generation=0)
+        warm.drain(actor)
+        assert episodes(warm.result(finalize=True)) == rows
+
+    packet = Bar1MCloseCheckpointV1.from_manifest(checkpoint.manifest(), checkpoint.packet)
+    cold, caller = Bar1MCloseStreamV1.restore(
+        prepared, packet, expected_sha256=packet.fingerprint, caller_schema=SCHEMA,
+    )
+    with cold:
+        assert episodes(cold.result()) == expected_prefix
+        cold.append(end, expected_generation=0)
+        cold.drain(Actor(json.loads(caller)))
         assert episodes(cold.result(finalize=True)) == rows
 
 
