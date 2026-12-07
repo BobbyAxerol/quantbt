@@ -127,3 +127,37 @@ ngưỡng đã đăng ký. Đây là kết quả của đủ 56 lượt trên c�
 [Mẫu gốc](../../../.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/timing-matched-samples.jsonl) ·
 [Thống kê](../../../.maturin/next-07/pre-ci-work/wfo/local-spill-001-measurement/timing-matched-summary.json) ·
 [Unified plan](../../../upgrade/implement.md#next-07-local-release-qualification).
+
+### Chẩn đoán profiler trên cùng cặp release
+
+Bật `perf_01_profile` cùng full trial retention trên mỗi arm thực thi
+đủ 16 đề xuất rồi lỗi khi tạo archive. Builder dùng cờ cấu hình Boolean
+như payload metrics. Sửa builder để giữ cờ ở lớp cấu hình và để bước
+finalize hiện có ghi snapshot đo vào bảng `performance`. Kiểm lại bằng
+public endpoint và đọc lạnh bảng, 11 ca source đạt trên ELF ứng viên đã
+ghim. [Lỗi đối chứng](../../../.maturin/next-07/r05-phase-profile-001/comparator.log)
+· [Lỗi ứng viên](../../../.maturin/next-07/r05-phase-profile-001/candidate.log)
+· [JUnit](../../../.maturin/next-07/r05-phase-profile-001/source-test.xml)
+
+Mỗi arm release chạy một lượt chẩn đoán hợp lệ với cùng bản sửa archive
+áp dụng trong tiến trình. Hai wheel giữ nguyên hash. Giữ đủ retention,
+15 hash finance, lineage, sampler và census đã ghim. Kết quả giữ thêm
+269 byte logic ở mỗi arm cho snapshot profiler.
+
+| Phạm vi đo | Đối chứng (ms) | Ứng viên (ms) |
+| --- | ---: | ---: |
+| Chuẩn bị và bind | 280,9 | 265,6 |
+| Chấm các cửa sổ | 1.401,9 | 1.409,2 |
+| Sinh output chiến lược | 77,3 | 82,9 |
+| Adapt và tạo research audit trong engine | 55,6 | 63,4 |
+| Trong engine chưa gắn phase | 53,6 | 54,5 |
+| Public call ngoài snapshot profiler | 392,3 | 729,0 |
+| Toàn bộ public call | 2.261,7 | 2.604,5 |
+
+Chấm cửa sổ chiếm nhiều thời gian nhất ở cả hai lượt. Phần chênh giữa
+hai lượt tập trung chủ yếu ở khoảng ngoài snapshot. Khoảng này đi qua
+finalization và account deployment của public endpoint. Một mẫu mỗi arm
+chưa xác định được bước nào tạo ra chênh lệch. Trạng thái R05 giữ
+`INCONCLUSIVE` theo phép thử 56 lượt đã đăng ký. [Đối chứng](../../../.maturin/next-07/r05-phase-profile-001/comparator-repaired.profile.json)
+· [Ứng viên](../../../.maturin/next-07/r05-phase-profile-001/candidate-repaired.profile.json)
+· [Cleanup](../../../.maturin/next-07/r05-phase-profile-001/cleanup.json)
