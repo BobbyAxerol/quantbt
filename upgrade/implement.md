@@ -85951,8 +85951,8 @@ Rust workspace và các signoff theo claim tiếp tục theo cổng tương ứn
 
 ##### HP14 · Gói sửa sau lượt rà đối chứng
 
-**Trạng thái `IMPLEMENTED`, còn cổng ELF mới.** Bobby đã duyệt một lần
-cả sáu mục. Runtime được chốt bằng commit
+**Biên nhận nguồn `IMPLEMENTED`.** Bobby đã duyệt một lần cả sáu
+mục. [Exit installed trên ELF mới](#hp14-exit-elf-moi-3e6dd5a). Runtime được chốt bằng commit
 `3e6dd5a83b9ad21fd92197b752345e4cb2beb3e2`, tree
 `9ede44acbc2b8281b18b1bbeb251859334972e4b`, trên nền audit `a239660`.
 Đối chiếu owner Q121 `95d4679`, OMA `26aaa56`, RI `3000958`. Q121 giữ
@@ -86005,3 +86005,56 @@ của các rlib tiền nhiệm. [Runbook](../docs/BUILD_TEST_CLEANUP.md).
 | `native-pending.json` | `aa7128297330088270b1f03aaade5c330629700cf06b6d3d1d2646d342d708b7` |
 | `cleanup.json` | `3d49d28ad9be2755cbe70714fc1aab984663b7deb2b7f2b444a8a7ae90121810` |
 | `retained-evidence.sha256` | `c0d28e504d7e84367db48a788bc2c68a86b06eb6e3438f7d686b97241b4d5850` |
+
+<a id="hp14-exit-elf-moi-3e6dd5a"></a>
+
+##### HP14 · Exit installed trên ELF mới
+
+**Trạng thái `LOCAL_PASS` cho sáu mục đã duyệt.** Khi RAM trống tăng,
+đã dựng native wheel offline từ runtime
+`3e6dd5a83b9ad21fd92197b752345e4cb2beb3e2`, tree
+`9ede44acbc2b8281b18b1bbeb251859334972e4b`. Lượt dựng mất 119,63 giây,
+đỉnh 1.619.000 KiB RSS. Biên nhận preflight trước đó được giữ cùng kết
+quả mới. Dùng hai core wheel trùng byte từ [gói sửa](#hp14-fix-sau-ra-b8d259c),
+cài riêng và đối chiếu source, test manifest, import origin và ELF từ
+wheel. [Audit](#hp14-ra-sau-exit-b8d259c) · [Native Gate](../.github/workflows/native.yml#L164).
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Core wheel direct và rebuilt | `c87841e0e425035e88b344832a25f4b50e3c4de783e42c502814a2effb47e728` |
+| Core sdist | `496d243980fb3f5912f493049e476c0c85ba0d5991273a31751fd23c0db09333` |
+| Native wheel | `ad962eb77af120f52ae295355825e9b9117b82cf291cddf5e937e45be2835020` |
+| ELF nạp trên cả hai vai trò | `ed24ab30430241c00d4c46ec3a1c9256089cb5e72cd7713e50a185c810cf699b` |
+
+**Nghiệm thu exact.** Mỗi vai trò cài đặt đạt **208 ca riêng biệt** cùng
+node ID. Gồm 73 ca `follow-up` và 135 ca kiểm hồi quy financial, risk,
+chronology và reader. Cả 32 ca APY chạy qua native replay trên mỗi wheel.
+Đối chiếu tiền lãi, repayment và hai phía của biên lượng tử bằng oracle
+phân số. Nhóm regression giữ funding, BAR1M, credit, review cutoff và
+checkpoint. Mỗi wheel đọc hai packet native đời trước với `5 lot / bill
+−10 / cash 990` và `1 lot / bill −2 / cash 106`. Checkpoint RI V1 đủ bằng
+chứng restore ra `EFFICIENT`. V1 mất support đi qua raw replay và cũng
+ra `EFFICIENT`. Hai revision QMS đời trước giữ nguyên ID nguồn và `0`
+training row khi thiếu witness. [Roster](../tools/ci_hedge_installed.py) ·
+[Hợp đồng RI](../docs/diagnostics/RI_REGIME_AXES.md) ·
+[Hợp đồng carry](../docs/upgrades/q121-05/carry_contracts.md#rates-and-debt).
+
+**Rust.** 17 ca integration carry/funding link trực tiếp rlib production
+của native wheel mới. Clippy workspace library/binary và 76 unit domain
+đạt. Full Rust workspace theo cổng hosted hiện có. [Native Gate](../.github/workflows/native.yml).
+
+**Cleanup và cổng kế tiếp.** Một worker offline với budget 580 giây
+cho native build, tối đa 300 giây mỗi lượt kiểm và 2 GiB disk tăng thêm.
+Dự phòng 5 GiB và 100.000 inode. Thu hồi đúng `follow-up-native/scratch`
+sau khi kiểm file đang mở trên host. Thu hồi thêm **109.875.200 byte**
+và **1.207 inode**, kiểm lại hash **58 file** cùng manifest kế thừa,
+bao gồm JUnit, checkpoint, rlib và artifact. Trình duyệt Core CI và Native
+Gate trên runtime SHA/tree đã ghim. Chứng nhận release, phạm vi venue và
+signoff theo claim thuộc cổng riêng. [Runbook](../docs/BUILD_TEST_CLEANUP.md).
+
+| Biên nhận dưới `.maturin/next-07/hp14/follow-up-native/` | SHA-256 |
+| --- | --- |
+| `qualification.json` | `c3046c2cafaa5f0c38397b3c5b8633a37d25acd0cacea2cf8fa0eecb69d874bd` |
+| `qualified-artifacts.sha256` | `08495a5535097122646f69fa8c47ae9e48acbe547f7c40249ff406ed9c076b4b` |
+| `cleanup.json` | `1ed1430b43dd987b8671b1b43204ed5f0f6abd7ac61d3f588ee89221f644aa39` |
+| `retained-evidence.sha256` | `6363a10123802e0cf8b80704e89629303b39c2c547ea3e0827c1f6f8eeda5878` |
