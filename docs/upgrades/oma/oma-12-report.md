@@ -2087,5 +2087,8 @@ venue-wide ADL, IV surface, demo/live, Original và signed cash/FX
 giữ điều kiện custody đã ghi phía trên. Phần local chỉ được dùng lại
 cho scope và artifact đã ghim. Ứng viên có thay đổi producer phải
 nối lại test chịu ảnh hưởng trước khi gắn kết quả hosted.
-[Ánh xạ 23 ID và ba exit nhóm](../../../.maturin/next-07/pre-ci-work/evidence/pre-ci-profile-readback.json) ·
+Ánh xạ 23 ID và ba exit nhóm được lưu ở
+`.maturin/next-07/pre-ci-work/evidence/pre-ci-profile-readback.json`,
+SHA-256 `072e0118bf2f43a2e5928324f67b30069787234b5423fd84be846220335be320`.
+[Sổ đối chiếu OMA](NEXT07_AUTHORITY_CROSSWALK.md) ·
 [Ví dụ, migration và rollback](../q121-16/CONVERGENCE_B6_APPLICABILITY.md#next-07--đối-chiếu-trước-ci-trên-runtime-007)

@@ -102,8 +102,12 @@ Nguồn là 30 fill quan sát được ghi lại trong báo cáo Demo, gồm hai
 cohort. Sáu biến thể đã đăng ký giữ nguyên giá, lượng và phí.
 Các ca dùng lần lượt DataFrame và typed tape, với mark và clock tổng hợp
 cùng vốn mô phỏng 1.000. Hai role cùng cho **12/12 đạt** và 324 hàng
-đối soát mỗi role. [V0.4.3 bridge](../../../../QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_V0_4_3_RUNTIME_BRIDGE.md) ·
-[Receipt đã ẩn danh](../../../.maturin/next-07/oma-demo-fill-v043/qualifying-receipt.json)
+đối soát mỗi role. Guide V0.4.3 nằm ở `prior/QUANTBT_V0_4_3_RUNTIME_BRIDGE.md`
+trong bundle MAC V0.5 và có SHA-256
+`50863b9c3447b99087c8535fb75ab7cb29fce84667cfe35cbbaf30b02015b981`.
+Receipt đã ẩn danh ở `.maturin/next-07/oma-demo-fill-v043/qualifying-receipt.json`,
+SHA-256 `82c42947da532b4787022d2385370bf044ddfde509bc22fe36ef044d171fe299`.
+[Phạm vi MAC và nguồn kế thừa](../../../upgrade/implement.md#mac-v05-p00)
 
 | Cohort | Fill nguồn | Phí ghi nhận | Cash và NAV cuối trên mô hình |
 | --- | ---: | ---: | ---: |
@@ -116,8 +120,11 @@ và realized PnL trong trace. Sai số tuyệt đối lớn nhất
 `1,14 × 10⁻¹³` dưới ngưỡng `10⁻⁸`. Tất cả ca kết thúc flat.
 Fixture không chứa funding event. ID lệnh dùng ở một biến thể để kiểm
 precision. Biên nhận lưu kết quả tổng hợp và hash, giữ các ID gốc
-trong archive được bàn giao. [Direct](../../../.maturin/next-07/oma-demo-fill-v043/direct-002.json) ·
-[Rebuilt](../../../.maturin/next-07/oma-demo-fill-v043/rebuilt-002.json)
+trong archive được bàn giao. Dưới `.maturin/next-07/oma-demo-fill-v043/`,
+`direct-002.json` có SHA-256
+`0845c73d05bfb948c32cd34245d56a2edb968878030265a60a8374fa02026260`
+và `rebuilt-002.json` có SHA-256
+`1dc7f68a7cb76f2d5662b71e79771e9c828db660a14e1096e6207702cc89004c`.
 
 Cặp wheel official CPython 3.13 có đủ hai hash gốc đối chiếu.
 Lượt baseline vẫn chờ interpreter 3.13 tại máy chạy. Phạm vi đạt là
@@ -127,4 +134,5 @@ paper/live còn cần export được cấp quyền cùng các clock tương ứ
 Không phát sinh thao tác với venue hoặc quyền đọc account mới.
 Giữ log preflight lỗi khởi chạy lượt 001 và biên nhận đạt của 002.
 Cleanup xác minh lại bảy pin artifact và ghi nhận tăng
-48.087.040 byte trống cùng 1.887 inode. [Hồ sơ custody](../../../.maturin/next-07/oma-demo-fill-v043/qualifying-receipt.json)
+48.087.040 byte trống cùng 1.887 inode. Hồ sơ custody nằm trong
+`qualifying-receipt.json` đã ghim ở trên.

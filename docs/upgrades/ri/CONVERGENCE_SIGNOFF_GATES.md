@@ -245,7 +245,9 @@ theo đúng phạm vi thực chạy. Ví dụ Quick tổng hợp tạo cùng dos
 từ SDK và CLI, export khớp từng byte. Reader APF V1 giữ archive và
 manifest ID, cutoff và số tiền cũ. Report mới thêm 12 field về clock
 availability. Report đã lưu có identity riêng. [Chi tiết migration](../q121-16/CONVERGENCE_B6_APPLICABILITY.md#next-07--đối-chiếu-trước-ci-trên-runtime-007) ·
-[Roster, nguồn và obligation mỗi hàng](../../../.maturin/next-07/pre-ci-work/evidence/pre-ci-profile-readback.json)
+Roster, nguồn và obligation mỗi hàng được lưu ở
+`.maturin/next-07/pre-ci-work/evidence/pre-ci-profile-readback.json`,
+SHA-256 `072e0118bf2f43a2e5928324f67b30069787234b5423fd84be846220335be320`.
 
 | Hàng chờ đính kỹ thuật | Phần kiểm trên ứng viên hosted |
 | --- | --- |
@@ -272,7 +274,10 @@ RI, provider, archive và native slot. Trong đó có bốn ID native V11-01.
 Năm ca V11-01 còn lại chạy trong tiến trình riêng và chứng minh không
 nạp native. Bản thử local của chính CI runner đạt 21 ca `ri-readback`
 và năm ca `ri-preflight` trên mỗi vai trò. Hai lượt có JUnit, node ID
-và import origin riêng. [Receipt và ánh xạ 29 hàng](../../../.maturin/next-07/ri-rebind-e9a87f2/step58-technical-rebind.json) ·
+và import origin riêng. Receipt và ánh xạ 29 hàng nằm ở
+`.maturin/next-07/ri-rebind-e9a87f2/step58-technical-rebind.json`,
+SHA-256 `25a294963758a78b2ecdb8ffd746b89e9b5929b13fdb48c0b10cd07588428cbd`.
+[Register Step 58](ri-full-closure-p12-review-register-145-native-lifecycle.json) ·
 [Native CPython 3.12](../../../.github/workflows/native.yml#L164)
 
 | Step 58 | Bằng chứng cục bộ và phần cần gắn sau khi hosted chạy đúng SHA/tree |
@@ -314,4 +319,5 @@ Cả 29 quyết định phát hành giữ `OPEN`. [Intake](convergence-int02-sou
 **Cleanup.** Một worker offline, dùng lại wheel đã ghim. Dọn đúng
 scratch sau khi kiểm file đang mở. Đo trên ổ đĩa ghi nhận thêm
 55.095.296 byte trống và 3.112 inode. Giữ log của lượt refusal đầu
-cùng kết quả lần chạy lại ghi JUnit riêng. [Biên nhận cleanup](../../../.maturin/next-07/ri-rebind-e9a87f2/step58-technical-rebind.json)
+cùng kết quả lần chạy lại ghi JUnit riêng. Cleanup nằm trong
+`step58-technical-rebind.json` đã ghim ở trên.
