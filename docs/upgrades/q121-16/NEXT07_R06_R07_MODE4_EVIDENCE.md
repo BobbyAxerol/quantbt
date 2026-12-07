@@ -93,3 +93,16 @@ the current native ELF for the installed candidate. The existing
 `QBT_NEXT05_WITNESS` switch writes a deterministic economics, sampler and
 render witness for comparing the two roles. The historical Mode 4 attempts
 and R05 Mode 1 retain separate result and timing provenance.
+
+## Installed roles on the integrated native ELF
+
+Runtime `d84ee04` completed the Mode 4 live/cold suite on both
+installed core roles with ELF `8aa1faa3…`. The retained study index,
+result, archive chunks and captured whole-study work file match byte for byte
+across all 16 retained files. Each role ran 16 repetitions with the same
+retained output from the public prepared scorer. Both released 16 native
+scorers. After three warm-ups, workers stabilized at one thread and five
+file descriptors. RSS stayed at 332.296.192 bytes in the direct process
+and 335.900.672 bytes in the rebuilt process during the observed window.
+The installed study shard also checked QMS handoff rights and APF/sink
+lifetime on their own fixtures. [Candidate receipt](../../../upgrade/implement.md#next-07-debt-runtime)

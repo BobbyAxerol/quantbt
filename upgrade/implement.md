@@ -86058,3 +86058,179 @@ signoff theo claim thuộc cổng riêng. [Runbook](../docs/BUILD_TEST_CLEANUP.m
 | `qualified-artifacts.sha256` | `08495a5535097122646f69fa8c47ae9e48acbe547f7c40249ff406ed9c076b4b` |
 | `cleanup.json` | `1ed1430b43dd987b8671b1b43204ed5f0f6abd7ac61d3f588ee89221f644aa39` |
 | `retained-evidence.sha256` | `6363a10123802e0cf8b80704e89629303b39c2c547ea3e0827c1f6f8eeda5878` |
+
+<a id="next-07-debt-closure"></a>
+
+##### NEXT-07 · Đóng tồn Q121, OMA và RI theo sổ
+
+**Goal và trạng thái `LOCAL_PASS_SCOPED`.** Bobby duyệt làm trọn năm phần
+trong bảng đã rà. Ghim HEAD `e1b042000841bbb5bb927895a038b2e0e1539270`
+và tree `359414daf8f4aa7cfe56bc726e13f3d50878d4c5`. Runtime đầu
+`3e6dd5a` có 208 ca installed trên mỗi vai trò. Cặp PyPI
+`1.3.0/0.4.5` giữ vai trò predecessor cho rollback.
+[Exit HP14](#hp14-exit-elf-moi-3e6dd5a) · [Exit production](#next-06-production-exit) ·
+[Guide và quy tắc đóng debt](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-release-debt-reporting).
+
+| Sổ · owner | Phạm vi đang làm | Exit và giới hạn |
+| --- | --- | --- |
+| Q121 16.7–16.8, R08, ACC-12 · Q121 execution/APF và reviewer | Lập join từng yêu cầu bắt buộc với public route, oracle, lỗi/negative, quyền, artifact và rollback. Chốt CAU-10 protected interval theo lịch đã khai và CAU-13 producer cutoff cho tape tĩnh qua contract hiện có. | Qua cutoff/interval/mutation, nguồn đúng và sai, installed direct/rebuilt cùng ELF, rollback và exact CI theo claim. Sổ ghi conformance, observed và calibration theo bằng chứng. [Sổ Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md#decision-register) · [CAU](../docs/upgrades/q121-16/CAUSAL_PUBLIC_TAPES_REPORT.md#selected-requirement-disposition) |
+| Q121 R04–R07 · Q121/WFO và RI/APF | Đo actual work toàn study, gồm failed/cancelled/unreturned. Chạy eligibility của comparator R05 theo fixture và envelope đã ghim. Nối full live/archive result và reset/close của owner chịu tác động. | So từng counter và leaf/schedule, economics, finance/feature/trial rows, cold render và resource. Giữ `UNKNOWN` lịch sử ở các slot mất nguồn. Chỉ đánh giá timing sau khi eligibility đạt. [Guide WFO](QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#34-debt-wfo-và-tài-nguyên) · [Comparator](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md) |
+| OMA BAR1M và margin · OMA/Q121 | Mở rộng profile hiện hữu cho mandate dùng chung depth/cùng clock, pool nhiều account hoặc ví, funding và attribution. Kiểm OKX pending/credit, COIN-M theo side và funding, và options lifecycle chịu ảnh hưởng. | Cùng sổ native, clocks và owner, bảo toàn cash/fee/FX, đánh giá lại pool sau IOC, quota và exposure sau mỗi fill, warm/cold và checkpoint đời trước. Scope BAR1M vẫn opt-in. [Guide HP](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md) · [Guide R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md) |
+| OMA venue · OMA/venue/data | Đối chiếu đủ 23 ID và ba exit cấp nhóm theo scope. Dùng snapshot public đã ghim và oracle độc lập cho mô phỏng. | Ghim phase/quote và quyết định DDH, trạng thái queue/fund cùng cutoff, IV/mark/Greeks cùng generation, hoặc trace paper/live đúng account và quyền. Receipt mô phỏng gắn đúng claim. [Sổ OMA](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries) |
+| RI release · RI/Q121/OMA/data | Đối chiếu 29 hàng và bảy evidence kỹ thuật hosted theo dependency. Kiểm reader, archive, clocks và membership cho producer mới. | Gắn kết quả thực hành từng hàng, nguồn Original hoặc disposition hợp lệ, signed cash/FX/membership theo claim. RI-10 production và RI-F first look đi qua quyền tương ứng. [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+
+**Nguồn và phần giao.** Tip Q121 `95d4679`, RI `3000958`, OMA
+`26aaa56` là tổ tiên của HEAD. Q121 root có thay đổi cũ trong
+`upgrade/implement.md` và hai path untracked. RI/OMA sạch ở điểm
+kiểm. Q121 sở hữu clock, fill, risk và posting. OMA sở hữu typed BAR1M,
+policy và oracle. RI/APF sở hữu producer cutoff/readback và WFO sở hữu
+scheduling, capture, objective và retention. Tích hợp producer trước
+reader khi đụng chung financial stream, symbol, ABI hoặc checkpoint.
+Đo WFO trên cùng route và công việc đã khai. Tái dùng công cụ và agent
+theo owner. [Handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh) ·
+[ExecutionPlan](../docs/architecture/execution-plan.md) ·
+[WFO schedules](../docs/adr/ADR-RP-005-wfo-optimizer-schedules.md).
+
+**Budget, evidence và cleanup.** Tập đầu source/eligibility dùng một
+worker test, tối đa 300 giây mỗi shard, 384 MiB disk tăng thêm và giữ
+5 GiB cùng 100.000 inode. R05 chạy một lượt mỗi arm trước khi đánh giá
+budget timing. Dùng root ignored `.maturin/next-07/debt-closure/` và
+`inventory.json` để ghim scratch theo lane. Giữ source, log, fixture,
+JUnit, orphan/failed work, archive, exact wheel/sdist/caches, cùng
+hash và cleanup từng exit. Trước native build hoặc roster rộng,
+đo lại RAM và đĩa trên cùng target offline. Cổng tích hợp ghim SHA/tree,
+hai vai trò core và cùng ELF, rồi trình Core CI và Native Gate theo
+scope đã nghiệm thu. [Runbook](../docs/BUILD_TEST_CLEANUP.md).
+
+<a id="next-07-debt-runtime"></a>
+
+###### Ứng viên và oracle theo từng sổ
+
+Runtime `d84ee0427e590cebfb38981d27111db99a382cac`, tree
+`2a7a15cc8353106e3d3be17b9bd4e9a5f56d7e9d`. Phạm vi gồm các commit
+`c4cceea`, `8b5d226`, `3c93c63`, `74eeb55` và `d84ee04` trên mốc mở
+`e1b0420`. Tác giả và committer là BobbyAxerol. Các trang guide công bố
+capability và các điều kiện giới hạn của route. [BAR1M và V4](../docs/ohlcv_execution.md) ·
+[Venue cấp tài khoản](../docs/endpoint.md) · [Guide HP](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md).
+
+| Artifact CPython 3.12 và core | SHA-256 |
+| --- | --- |
+| Core direct và core dựng từ sdist, giống byte | `0d5452a286358e2d1fe411534e5c2317a494d891e6c64f3f8da76ab3abda85e0` |
+| Core sdist | `2ce1117a8db22324c314f928c867be4c8d20229407d520d3fd03f9bedb6725aa` |
+| Native dev wheel offline | `7ccf91ee5491e7816a0b505aa49b7501c325b59131f7e2e59457b25f17256b84` |
+| ELF nạp từ wheel | `8aa1faa3ef839ee26fd712e157b4fcde4ae14459c096aa48e2c1b1d5c7212612` |
+
+| Hợp đồng · owner | Route và đối chứng đã gắn |
+| --- | --- |
+| CAU-10 · Q121/WFO/RI | `MetaHistory.snapshot` loại đúng label giao protected interval nửa mở. Kiểm tie hai đầu, revision publication, snapshot và model handoff. Strict XFAIL của ca phi tuần tự được thay bằng assertion chạy được. [History và test](../docs/meta_selection/HISTORY.md) |
+| CAU-13 · Q121/OMA | `ChronologicalOHLCV1.prepare_order_tape` và orders endpoint V4 ghim calendar, symbol, data, prefix, giờ cutoff và digest khi lưu/đọc lại. Sửa dữ liệu hậu tố giữ quyết định prefix. Guard từ chối label lệch và tape sai binding trên Python/Rust. Tape do caller cung cấp giữ provenance tương ứng. [CAU](../docs/upgrades/q121-16/CAUSAL_PUBLIC_TAPES_REPORT.md) |
+| APF, API-04 và carry · Q121/RI | Public physical NAV kiểm quyền, boundary, nguồn vốn và FX. Biên conversion dương bị underflow có trạng thái lỗi rõ ràng. Reader từ chối bảng archive ngoài JSON trước khi chạm table. Whole-period APY rút gọn tỷ số thời gian trước khi tính, giữ đúng oracle ở 1.000 ns và 365 ngày. [APF oracle](../tests/apf_q12113/test_returns.py) · [APY oracle](../tests/carry_q12105/test_native_carry.py) |
+| R04 · Q121/WFO | Mode 1 trên 4.096 D1, bốn fold và TPE 16 đề xuất khớp 15 trường tài chính, lineage và work đã khai. Đo 64 lượt strategy, 61 account native, 23.076 bước chấm, 1.543 lệnh và fill. Mode 4 public ghi disposition theo `legacy` bridge. Hủy hàng đợi giữ số 0 được đo. Lỗi mất hoặc thiếu score giữ `PARTIAL` với work native đã nhận và giữ lỗi gốc của planner. [Mode 1](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md) · [Mode 4](../docs/upgrades/q121-16/NEXT07_R06_R07_MODE4_EVIDENCE.md) |
+| R06/R07 · Q121/WFO/APF | Cùng endpoint và dữ liệu tổng hợp 366 bar, Mode 4 giữ bốn đề xuất và full trial. Cold archive khớp finance, metrics render, fold, sampler, aliases và quyền đã khai, không gọi tính lại. Scorer được đóng khi có lỗi chấm, ngắt hoặc lỗi archive. Ca lặp cùng retained output đo RSS, FD và threads sau warm-up. [Biên nhận](../docs/upgrades/q121-16/NEXT07_R06_R07_MODE4_EVIDENCE.md) |
+| BAR1M · Q121/OMA | Hai thị trường và hai settlement giao dịch. CrossGross tối đa bốn tài khoản với donor chỉ thế chấp. Mandate cùng tick dùng chung depth theo rank đã khai, ví dụ fill `4+1` hoặc `3+2` từ depth `5`, rồi đánh giá lại pool. Giữ funding theo lịch nhiều phút trong phạm vi khai báo. Ví collateral thứ ba dùng FX độc lập đã khả dụng trước admission. FX `5` tại arrival cho NAV/MM `75/51`, bỏ IOC. FX `4` cho `4 @95`, NAV/MM `81/43,8`. Khi FX hết hạn sau seal, fill và ví donor còn nguyên, NAV và shortfall cuối kỳ là `None`. Hai chế độ feedback và warm/cold khớp. [Oracle](../tests/q12116/test_bar1m_pooled_composition.py) |
+| Venue · Q121/OMA | OKX giữ reduce-only đủ reserve khi credit điều khoản hết hạn. COIN-M tính funding nghịch đảo ở fixing theo lot thực và quy về đúng coin, gồm bên Long/Short độc lập. Options OKX cash-settled retire order, trả reserve, ghi claim và settle qua restore. [Hợp đồng venue](../docs/endpoint.md) · [Ranh giới sổ](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries) |
+| RI/APF · RI/Q121/OMA | V11-01, archive membership, signed-cash mô phỏng, funding vintage, receipt đến muộn và hai detach có expiry/correction của cùng route. Giữ reader/account owner và các hồ sơ gốc chờ từng claim. [Sổ Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) |
+
+**Roll back và lịch sử vận hành.** Core mới ghép thử đúng native PyPI
+`0.4.5` và từ chối profile mới trước khi tạo owner. Cặp PyPI
+`1.3.0/0.4.5` cài lại đạt sáu ca public, gồm lattice/TWAP/cutoff,
+expiry qua hai detach và native cash/restore. Log lần đầu giữ một
+selector skip do thiếu cờ released-native và lỗi harness kiểm module
+chỉ có ở successor. Lượt `006` xác minh cả hash, một phép từ chối thật
+và sáu pass. [Biên nhận PyPI](#next-06-production-exit).
+
+**Installed và phần kiểm độc lập.** Cả hai cài đặt cô lập CPython
+3.12 trên ELF ở trên đạt cùng **1.286 node riêng**. Số chạy theo
+nhóm lần lượt là `208 execution`, `235 risk`, `172 carry/readback`,
+`97 follow-up`, `110 chronology`, `297 study`, `94 lifecycle` và
+`120 RI/APF`. Tổng số theo nhóm có các node trùng. V11-01 đạt
+**9/9 mỗi vai trò**, gồm bốn node native trong roster và năm node
+refusal kiểm riêng trong tiến trình chưa nạp native. Hai vai trò đọc
+lại checkpoint funding tiền nhiệm, RI V1 và hai revision QMS. So được
+16 file Mode 4 theo hash trên cả hai vai trò. Lặp 16 study mỗi vai trò
+và đóng đủ 16 scorer. Sau ba warm-up, FD và thread lần lượt là 5 và 1.
+RSS quan sát giữ 332.296.192 byte ở direct và 335.900.672 ở rebuilt.
+Kiểm độc lập đối chiếu 13/13 preimage Git, các wheel/ELF và ranh giới
+provenance của ví thứ ba. Lượt độc lập ghi rõ giới hạn của phép rollback.
+[R06/R07](../docs/upgrades/q121-16/NEXT07_R06_R07_MODE4_EVIDENCE.md) ·
+[RI Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md).
+
+**Capability rollback bổ sung.** Ghép core ứng viên với ELF tiền
+nhiệm `9f5dfeb7…`, đã có các capability mô hình pool trước đó. Thiếu
+riêng `bar1m_cross_pool_collateral_fx_v1` và ném `MISSING_NATIVE_CAPABILITY`
+trước owner. Giữ riêng phép rollback PyPI đã ghim ở trên.
+
+| Biên nhận trong `.maturin/next-07/debt-closure/qualification/` | SHA-256 |
+| --- | --- |
+| `local-exit-005.json` | `e07e27a908971bd3b4db97bb6fa846e02d152a08829e1c031f47e49634643ff8` |
+| `candidate-register-005.json` | `fe347a13fbcc5b13140ebfc14709de10d8f2f6031bf4a5373f6c6ce24db36d78` |
+| `register-intake.json` | `0238b5de8ada9bb7c78adf55c77570ca292393a9818275b881c0326bd17e3a02` |
+| `historical-reference-preimages.json` | `37eba141ae1583de6a948c8b14f3b3881b889588b910bf793a88b35715cc6511` |
+
+**Nợ chốt theo claim.** 16.7–16.8/R08 và ACC-12 toàn phạm vi tiếp tục
+mở theo field. Conformance của các profile đã khai có oracle, ca adverse,
+installed và rollback. Observed integration và empirical calibration
+cần nguồn và claim tương ứng. R04 giữ `UNKNOWN` cho counter lịch sử đã
+mất. R05 giữ `INCONCLUSIVE` cho latency/RSS và same-work rộng. Dựng
+release profile của ứng viên bị `SIGKILL` ở `quantbt-engine`. Runtime
+local dùng dev profile. Độ phủ R06/R07 theo đúng retained output và
+owner đã đo. [Sổ ba trục Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md#next-07-readiness-and-remaining-claims) ·
+[R05](../docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md).
+
+BAR1M giữ opt-in. Tổ hợp nhiều active trader trên hai thị trường, thêm
+settlement để giao dịch, venue parity và các profile ngoài oracle giữ
+điều kiện riêng. Mười nhóm OMA giữ 23 ID và ba exit cấp nhóm theo claim.
+Nautilus đối chiếu đúng fixture IOC tuyến tính hai phía. Policy DDH nội
+bộ, queue ADL toàn sàn, surface IV cùng generation và paper/live cần
+quan sát tương ứng. RI giữ 29 signoff phát hành, bảy attachment kỹ thuật
+hosted cần rebind theo ứng viên khi áp dụng. Original A01/A04/A06,
+Regime Lab, signed cash/FX, membership và archive thực giữ quyền theo
+claim. RI-10 production giữ `PLAN_ONLY`. RI-F giữ zero looks.
+[Sổ OMA](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries) ·
+[Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md).
+
+<a id="next-07-debt-final-ci"></a>
+
+###### Exit local và gói trình duyệt CI
+
+**Runtime cuối** `9e80592a739797734bcb600ec15adcee05fa9d5d`, tree
+`cd2ce5dbcfe330e510e8735bfbc2cd13f949f983`. Diff cuối gộp hai `if`
+trong guard bootstrap FX và giữ thứ tự short-circuit cùng side effect.
+Đã review độc lập. Clippy workspace library/binary `-D warnings` và
+các kiểm schema, inventory, kiến trúc, tài liệu đạt. Rust domain đạt
+76 unit và ba integration. Lượt build `006` sau sửa lint nhận `SIGKILL`.
+Lượt `007` thành công sau 114,39 giây, đỉnh RSS 1.543.448 KiB.
+Native wheel `007` có SHA-256
+`9827077124d3f4839aa4ac3cfbe5355726ba6f1b6bf4902026986dc48296ff92`.
+ELF và các member runtime trùng byte với `005`. `RECORD` và SBOM có
+thay đổi, dependency và component trong SBOM khớp. Cài lại wheel
+`007` đạt **57 ca chịu ảnh hưởng trên mỗi vai trò** cùng core đã ghim.
+Kế thừa 1.286 node mỗi vai trò theo ELF và core cùng byte và năm
+refusal theo core. Giữ các lượt lỗi, gồm lỗi fixture và các lượt dựng bị dừng. Full Rust workspace theo Native Gate.
+
+**Cleanup.** Một worker offline, 580 giây mỗi lượt native build,
+300 giây mỗi shard. Dự trù tới 2 GiB disk tăng thêm và giữ ít nhất
+5 GiB cùng 100.000 inode. Kiểm host `lsof` rồi dọn năm đường dẫn đã
+kiểm kê. Thu hồi thực tế **476.233.728 byte** và **19.439 inode**.
+Kiểm lại **453 file** giữ lại, source state và manifest artifact HP14.
+Giữ mọi wheel/sdist, JUnit, archive, log lỗi và cache debug đang dùng.
+Cài mới consumer khi chạy lại. [Runbook](../docs/BUILD_TEST_CLEANUP.md).
+
+| Biên nhận cuối dưới `.maturin/next-07/debt-closure/` | SHA-256 |
+| --- | --- |
+| `qualification/final-runtime-007.json` | `e03f56d42d5313634ec6360e1545780c7cc94955496fe19d000a0a959985ceae` |
+| `qualification/prepost-lint-elf-007.json` | `5be2e82034d2752e7370de9c9ce93ab9a254b80a6ead97d5cc1cedc8239caeb0` |
+| `qualification/precollateral-refusal-005.json` | `315e7f2c04d4605c7688f03c498dd2f55f44ec7e0fe8b0a74ceb5d67c0513d7e` |
+| `cleanup.json` | `c16fb42aa873b48d4fcdb4b358703cf4e30a97dc569a32bcb198cb49cccd9f13` |
+| `retained-evidence.sha256` | `4a2a4aa66c3aaaaa60a2557230d1fad2115ea062a33d83fffc9f3698f64ce2c5` |
+
+**Duyệt CI một lần.** Dùng commit chứa biên nhận này làm SHA/tree
+ứng viên. Git diff từ runtime cuối đến candidate chỉ gồm tài liệu.
+Đề xuất push ref `ci/next-07-debt-closure` và dispatch Core CI cùng
+Native Gate với `expected_commit` và `expected_tree`, nghiệm thu đủ
+matrix hiện có, release-profile native, installed CPython 3.12 trên
+hai role, JUnit, source/ABI và 268 ID archive của Core. Đính bảy phần
+kỹ thuật RI khi scope tương ứng đạt. Tối ưu rerun theo diff và giữ
+log mọi lần thực hiện. Chốt R05 timing theo cổng cùng build profile,
+phạm vi signoff và quyết định chứng nhận phát hành bằng biên nhận
+riêng. [Core CI](../.github/workflows/ci.yml) · [Native Gate](../.github/workflows/native.yml).

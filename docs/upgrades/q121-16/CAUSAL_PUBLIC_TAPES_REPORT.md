@@ -1,11 +1,20 @@
 # Public Causal Tapes, Label Intervals And Prepared Identity
 
-The NEXT-07 successor adds explicit protected target intervals to history
-queries, and producer-window custody for ordinary V4 static command tapes.
-The original receipts below retain their historical scope and verdicts.
+NEXT-07 verifies explicit half-open protected target intervals in
+`MetaHistory.snapshot`, including endpoint ties, publication order,
+correction ancestry and portable handoff. For ordinary V4 static commands,
+`ChronologicalOHLCV1.prepare_order_tape` binds the declared lookback,
+symbol roster, calendar and data to the exact prefix delivered at each
+decision. V4 checks that cutoff precedes or equals the effective Open.
+Suffix price mutation keeps the earlier producer decisions stable and
+changes the whole-tape binding. Restored tapes require the independent
+expected digest. Raw tapes carry `caller_supplied` provenance, and claims
+about a callback's ambient inputs require separate producer custody.
 [QMS protected intervals](../../meta_selection/HISTORY.md) ·
 [Static V4 producer tape](../../ohlcv_execution.md) ·
 [NEXT-07 ledger](../../../upgrade/implement.md#next-07-debt-closure)
+
+## Historical run and dispositions
 
 24 November2026UTC. Under [16.7/16.8](../../../upgrade/implement.md#q121-16-7)
 and the [admission](CAUSAL_PUBLIC_TAPES_ADMISSION.md). No new research phase,

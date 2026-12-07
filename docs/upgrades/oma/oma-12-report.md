@@ -2031,3 +2031,40 @@ Both feedback modes were tested. This extends one-way quote binding
 while physical hedge mode retains its separate position-side gate.
 [Maintenance contract](../../ohlcv_execution.md#modeled-bar1m-active-maintenance) ·
 [Installed A207 and rollback](../convergence-a207-pre-ci-correctness-review.json)
+
+### NEXT-07 · Qualification of pooled execution and venue components
+
+The local candidate models same-clock ranked IOC mandates against shared
+remaining depth. It reassesses the pool after each actual fill and traces
+cash, fees and the client receipt at their declared clocks through restore.
+The bounded FX, funding, collateral and product capabilities are negotiated
+through the existing native account. BAR1M remains opt-in.
+[Execution profiles](../../ohlcv_execution.md#modeled-bar1m-cross-gross-pool) ·
+[Unified plan](../../../upgrade/implement.md#next-07-debt-closure)
+
+The 23 authority IDs and three group exits in the register above retain
+individual dispositions. Group 2 and 6 have scoped account/risk cases for
+OKX pending-order credit and European cash expiry, and Binance COIN-M inverse
+funding and explicit Long/Short gross risk. Group 7 attaches the BAR1M
+fixtures. Group 8 attaches the bounded live and cold Mode 4 result. Group 9
+retains the pinned Nautilus two-sided linear IOC comparison and the one-sided
+lifecycle divergence. Group 10 attaches modeled RI/APF cutoff and archive
+readback. A venue- or account-specific claim uses the facts, rights and clocks
+of that profile. [Mode 4 evidence](../q121-16/NEXT07_R06_R07_MODE4_EVIDENCE.md) ·
+[Nautilus and modeled scope](#a205--pinned-nautilus-oracle-and-modeled-ci-scope)
+
+| Open venue claim | Minimal evidence that can resolve it |
+| --- | --- |
+| OKX internal DDH/basis selection | A phase decision with at least two executable alternatives, the exact risk unit and eligible instruments, the quote/depth and fee cutoff, and the chosen order, fill and resulting risk. Position Builder supplies scoped component totals for the documented virtual portfolio. |
+| Binance venue-wide ADL | A depleted fund event with the eligible opposing roster and ranking inputs at the same cursor, preceding fund debit and the forced close and cash receipts. The modeled finite roster and the public per-account quantile have narrower coverage. |
+| Venue IV surface | One observation generation with premium, mark IV, forward, Greeks and units, discount convention, surface identity and both observation and receipt clocks. Broader calibration needs independent strikes and expiries. |
+| Paper/live parity, Original and signed cash | The existing custody route for authorized read-only opening/reconnect, fills, fees, funding, cash/FX, membership and cutoff. The capture handoff describes the format. No qualifying replay export was located in the reviewed repository. [Capture handoff](OKX_DEMO_TS_CAPTURE_HANDOFF_VI.md) |
+
+The installed candidate qualified 208 execution and 235 risk cases on
+each role, including third-collateral valuation, same-clock depth ranking,
+funding and cold restoration. The third denomination belongs to the donor
+wallet. Orders still settle in the two traded currencies. The model uses
+its own admitted FX before the first scheduled hedge entry, at maintenance
+decisions and through valuation when current. The receipt after FX expiry
+retains the fill and donor balance and reports NAV unavailable. [Installed
+and rollback receipts](../../../upgrade/implement.md#next-07-debt-runtime)

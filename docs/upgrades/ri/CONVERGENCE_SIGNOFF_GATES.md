@@ -204,3 +204,35 @@ giữ điều kiện theo từng owner. RI-10 production là
 Biên nhận hợp nhất sau khi RC đạt có SHA-256
 `96d820b5a5a0c2a65f4eec06461686f81f829693efb16d82d480e48f337ff0a1`.
 [Exit NEXT-01–05](../../../upgrade/implement.md#next-01-05-qualification-exit)
+
+### NEXT-07 · Exact candidate and claim scope
+
+The successor intake matches all 29 Step 58 rows to the existing guide
+lines and owners. The hosted technical attachments for #01, #11, #12,
+#19, #27, #28 and #29 remain available on their pinned candidate.
+The current candidate needs those attachments on its own hosted run when
+the row applies. Scoped local rows cover receipt cutoff, native cash,
+archive membership, funding vintage, and detached expiry/correction through
+the RI/APF readers. The V11-01 readback scope adopted in B4 remains the
+reference for the four native cases and five no-native preflight refusals.
+[Exact V11-01 IDs](convergence-a198-v11-01-rebind.json) ·
+[Unified plan](../../../upgrade/implement.md#next-07-debt-closure)
+
+Original A01/A04/A06 and Regime Lab keep the B7 modeled disposition with
+separate Original authority. The signed cash/FX, membership and archive
+claims retain the requirements of their own source. RI-10 production remains
+`PLAN_ONLY` pending the same-capital native pair and qualification by its
+portfolio owner. RI-F retains zero reads of protected outcomes and zero
+looks. Each release decision continues on its exact owner, profile and
+candidate. [Intake](convergence-int02-source-intake.json) ·
+[RI-F protocol](ri-confirmation-protocol.json)
+
+On the integrated runtime `d84ee04`, both installed core roles passed
+120 RI/APF selectors. Rebound V11-01 included all four exact native cases
+and five separate refusal cases that ran without importing native. Both
+restores read the older QMS revision chain and kept zero training rows
+after insufficient custody. Both read the older confirmation checkpoint
+as `EFFICIENT` when it carried complete support. Typed refusal and raw
+replay covered its predecessor with incomplete support. The seven current
+hosted attachments and 29 release decisions follow the existing register.
+[Exact local candidate](../../../upgrade/implement.md#next-07-debt-runtime)
