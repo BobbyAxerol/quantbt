@@ -79,6 +79,17 @@ chứng đã có với đúng claim. Giữ nguyên 23 ID authority và các owne
   [Public option summary](https://www.okx.com/docs-v5/en/#public-data-websocket-option-summary-channel) ·
   [Fill fields](https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-transaction-details-last-3-days).
 
+  Kiểm thêm bốn contract trong các push `option-trades` còn lại sau
+  khi bỏ push đầu có thể đến từ cache. Mỗi push cho `px`, `fillVol`,
+  `fwdPx` và `markPx` của lúc trade. Phép tính độc lập ACT/365 và
+  Black-76 quy về BTC bằng forward với discount 1 tái lập `px` trong
+  một tick ở 4/4 ca, sai số lớn nhất 0,1861 tick. Cả bốn ca đều
+  thiếu row `opt-summary` cùng `instId, ts` và chính push cũng
+  thiếu `markVol` cùng Greeks. Phép kiểm áp dụng cho `fillVol`
+  của trade. Receipt trong `.maturin/next-07/hp14-trade-clock-rebind-001/`
+  có SHA-256 `b1aed927047ff3e17deca7e6b76a892d83b7d1aef975c16b3228ca751ad7bb67`.
+  [OKX option trades](https://www.okx.com/docs-v5/en/#public-data-websocket-option-trades-channel).
+
 - **Paper và live.** Handoff mô tả packet OKX Demo đã ẩn danh.
   Trong phạm vi hồ sơ NEXT-07, OMA và hội tụ đã rà, chưa thấy runtime
   export venue đã đủ opening/reconnect, rights, order/fill clocks,
