@@ -132,9 +132,53 @@ gain of 24,207,360 free bytes and 947 inodes. Cleanup[^rc05-5]
   original contract. Process candidate batch is refused. Other callback,
   sparse-wake, block-intent and in-process candidate-batch owners need their
   own lifecycle evidence when claimed. Active attribution and capital-risk
-  APF cache remain RC11 scope.
+  APF cache results are recorded under RC11 below.
   [Scalar owner](PROCESS_PUBLIC_LIFETIME_REPORT.md)
   · [R07 roster](R07_REMAINING_OWNER_RECONCILIATION.md)
+
+## RC11 · Active APF cache and exact candidate readback
+
+Both isolated core roles used CPython 3.12 and the release candidate ELF
+`f92fc005…`. The direct and sdist-built core wheel share SHA-256
+`46f854cdf402c7cc85172f5882923bb00bcdb1cf1dc86ddfc8aec40534f1ca3f`.
+Q121 owns retained results and resource evidence. RI/APF owns the diagnostics
+consumer and source permissions. This adds the active cache scope using
+supplied synthetic account and risk records. [Candidate qualification](../../../upgrade/implement.md#next-07-debt-goal-local-exit)
+· Enrollment[^rc11-1]
+
+| Composition | Literal result and warm owner behavior on each role |
+| --- | --- |
+| Five-account joint attribution | PnL `80/100/−50/0/25` USDT, assigned `75/100/−50/0/25`, signed residual `5/0/0/0/0`. The cache retained 157,579 bytes. A foreign manifest was rejected and the original comparison recovered. Warm calls reused all five panels. |
+| Two-account capital and gross-exposure comparison | One matched declared basis with two supported intervals, each with gross-to-capital ratio 1. The cache retained 24,804 bytes. A dict policy was refused at the typed boundary. Warm calls reused both panels. |
+
+Each composition completed 16 requests under one owner, recovered from one
+refusal, and repeated the exact result after clearing the cache. Both owner
+references were released per role. Retained results survived teardown.
+Warm samples held one thread and six open descriptors. RSS varied by at
+most 319,488 bytes after warm-up, with a highest sampled RSS of
+193,609,728 bytes. The entire two-role command took 23.83 seconds with
+a maximum command RSS of 197,304 KiB. Direct[^rc11-2] · Rebuilt[^rc11-3]
+
+Separate cold processes verified every export member against its commit
+marker, reconstructed both originals, and reproduced the report and public
+redaction. The private reports, readback identities and public output match
+byte for byte across roles. Execution guards covered the public finance and
+WFO entry points, worker creation, and original metric execution. Cold readback
+also verified the predecessor RC05 journals on the candidate readers, including
+144 complete metric witnesses, one retained failed prefix, one active
+cancellation with unknown child counters and one refused request. The
+recorded execution producer remains the predecessor. Zero financial replays
+ran in this lane. Parity[^rc11-4]
+
+RC11 is qualified for the two supplied-data cache owners above. The outcomes
+on these fixtures keep their declared-evidence authority and venue or
+production account claims retain their separate exit. Other persistent
+owners and externally supplied workloads remain subject to their own registered
+rosters. Cleanup verified 46 hashes and observed 48,267,264 free bytes and
+1,892 inodes reclaimed from the two inactive test installations.
+[Attribution fixture](../../../tests/apf_q12114/test_attribution.py)
+· [Capital and gross-risk fixture](../../../tests/apf_q12114/test_risk_sizing_qualification.py)
+· Cleanup[^rc11-5]
 
 ## R05 and resource disposition
 
@@ -165,3 +209,8 @@ Inventory[^wfo-evidence-10]
 [^rc05-3]: `.maturin/next-07/wfo-rc05-001/followup-execution.json` · SHA-256 `31a05f6e80497ccf4f54313acf33de622ec2f38501a0ab35c2386d6adc7d567b`
 [^rc05-4]: `.maturin/next-07/wfo-rc05-001/cold.json` · SHA-256 `919f7e4921dacdaca7fe4a0a3d712b1dfcf11b849f8c660e0d0aef0e0327093e`
 [^rc05-5]: `.maturin/next-07/wfo-rc05-001/cleanup.json` · SHA-256 `af5a0675294c9821204e6463845bc32a5c886337fc6c8a3cbb844e13aeb3a33e`
+[^rc11-1]: `.maturin/next-07/wfo-rc11-candidate-001/inventory.txt` · SHA-256 `74e90e53562eb82bb831c4e321c694dbecf6ed63a0f345b62f8ad5a285b74a0a`
+[^rc11-2]: `.maturin/next-07/wfo-rc11-candidate-001/direct/live.json` · SHA-256 `3925f38c3948b3b891ceea7323e9152b1ce5270bde94d1e0c3e13293fe03fcb1`
+[^rc11-3]: `.maturin/next-07/wfo-rc11-candidate-001/rebuilt/live.json` · SHA-256 `8503efe3d068803a9efd745a8dfc6f1e33df59ad5839e8a469eefb64c72bb505`
+[^rc11-4]: `.maturin/next-07/wfo-rc11-candidate-001/parity.json` · SHA-256 `386f65b02702efec5be24bcb3a533f41cfc2281d4ebca3b23b2c72bc92b82f71`
+[^rc11-5]: `.maturin/next-07/wfo-rc11-candidate-001/cleanup.json` · SHA-256 `03f6eb16c57a858cfc156445f5124e0bfb35835cacce36d5c7101a32e1de8101`
