@@ -3,9 +3,13 @@
 use super::modeled_path_suffix::Source;
 use crate::{
     account::{carry::*, native_currency::*},
-    orders::{execution_v1::OrderActionV1, liquidity_v1::LiquidityEventKindV1},
+    orders::{
+        execution_v1::{OrderActionV1, OrderCommandKindV1},
+        liquidity_v1::{LiquidityEventKindV1, ModeledCrossMarketRosterV1},
+    },
 };
-use std::collections::BTreeMap;
+use quantbt_domain::ids::{AccountId, InstrumentId};
+use std::collections::{BTreeMap, BTreeSet};
 
 const FUNDING: FinancialErrorV1 = FinancialErrorV1::InvalidInput("MODELED_BAR_FUNDING_SOURCE");
 
@@ -16,6 +20,7 @@ pub(super) fn validate_modeled_funding_ingress(
     end: i64,
     shared_pool: bool,
     hedge: bool,
+    owned: Option<ModeledCrossMarketRosterV1>,
 ) -> FinancialResult<()> {
     const MINUTE: i128 = 60_000_000_000;
     let minute = |at: i64| {
@@ -23,13 +28,21 @@ pub(super) fn validate_modeled_funding_ingress(
         ((open..end).contains(&at) && offset % MINUTE != 0).then_some(offset / MINUTE)
     };
     let mut minutes = BTreeMap::new();
-    let fixing_sides: BTreeMap<_, _> = bundle
+    let fixing_owners: BTreeMap<_, _> = bundle
         .events
         .iter()
         .filter_map(|row| match row.action {
-            CarryActionV1::FundingEntitlementBySide { position_side, .. } if hedge => {
-                Some((row.event_id, position_side))
-            }
+            CarryActionV1::FundingEntitlement {
+                account,
+                instrument,
+                ..
+            } if !hedge => Some((row.event_id, (account, instrument, PositionSideV1::Net))),
+            CarryActionV1::FundingEntitlementBySide {
+                account,
+                instrument,
+                position_side,
+                ..
+            } if hedge => Some((row.event_id, (account, instrument, position_side))),
             _ => None,
         })
         .collect();
@@ -51,19 +64,14 @@ pub(super) fn validate_modeled_funding_ingress(
         {
             return Err(FUNDING);
         }
-        let side = match event.action {
-            CarryActionV1::FundingEntitlementBySide { position_side, .. } if hedge => position_side,
-            CarryActionV1::FundingPayment { entitlement, .. } if hedge => {
-                *fixing_sides.get(&entitlement).ok_or(FUNDING)?
-            }
-            CarryActionV1::FundingPayment { .. } | CarryActionV1::FundingEntitlement { .. }
-                if !hedge =>
-            {
-                PositionSideV1::Net
-            }
-            _ => return Err(FUNDING),
+        let fixing = match event.action {
+            CarryActionV1::FundingPayment { entitlement, .. } => entitlement,
+            _ => event.event_id,
         };
-        let (entitlement, payment) = minutes.entry((offset, side as u8)).or_insert((None, None));
+        let &(owner, market, side) = fixing_owners.get(&fixing).ok_or(FUNDING)?;
+        let (entitlement, payment) = minutes
+            .entry((offset, owner, market, side as u8))
+            .or_insert((None, None));
         match &event.action {
             CarryActionV1::FundingEntitlement {
                 account,
@@ -78,8 +86,10 @@ pub(super) fn validate_modeled_funding_ingress(
                 ..
             } => {
                 if entitlement.replace(event).is_some()
-                    || *account != request.plan.accounts[0]
-                    || instrument.0 != 0
+                    || owned.map_or(
+                        *account != request.plan.accounts[0] || instrument.0 != 0,
+                        |markets| !is_funding_owner(bundle, markets, *account, *instrument),
+                    )
                     || decimal_float(*reference)? <= 0.0
                     || !event.causes.is_empty()
                     || event.economic_at != event.available_at
@@ -97,7 +107,7 @@ pub(super) fn validate_modeled_funding_ingress(
             _ => unreachable!(),
         }
     }
-    if shared_pool && !hedge && !minutes.is_empty() {
+    if shared_pool && !hedge && owned.is_none() && !minutes.is_empty() {
         let links = || {
             bundle.events.iter().filter_map(|event| match event.action {
                 CarryActionV1::Order(OrderActionV1::ModeledBarMaintenanceDetectionV1 {
@@ -123,7 +133,22 @@ pub(super) fn validate_modeled_funding_ingress(
             return Err(FUNDING);
         }
     }
-    for ((offset, _), (entitlement, payment)) in minutes {
+    let mut funded_wallets = BTreeSet::new();
+    if owned.is_some() && minutes.len() > 4 {
+        return Err(FUNDING);
+    }
+    for ((offset, account, instrument, _), (entitlement, payment)) in minutes {
+        if owned.is_some() {
+            let asset = request
+                .plan
+                .instruments
+                .get(instrument.0 as usize)
+                .ok_or(FUNDING)?
+                .settlement;
+            if !funded_wallets.insert((offset, account, asset)) {
+                return Err(FUNDING);
+            }
+        }
         if let Some((paid, id)) = payment {
             if entitlement.is_none_or(|source| {
                 source.event_id != id || source.available_at >= paid.economic_at
@@ -137,6 +162,27 @@ pub(super) fn validate_modeled_funding_ingress(
         }
     }
     Ok(())
+}
+
+fn is_funding_owner(
+    bundle: &CarryBundleV1,
+    markets: ModeledCrossMarketRosterV1,
+    account: AccountId,
+    instrument: InstrumentId,
+) -> bool {
+    let Some(traders) = markets.trading_accounts else {
+        return false;
+    };
+    let Some(symbol) = markets.symbols().nth(instrument.0 as usize) else {
+        return false;
+    };
+    traders.contains(&account) && bundle.events.iter().any(|row| match &row.action {
+        CarryActionV1::Order(OrderActionV1::Submit(command)) =>
+            matches!(&command.kind, OrderCommandKindV1::Place(place) if place.account == account && place.symbol == symbol),
+        CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs)) =>
+            specs.iter().any(|spec| spec.template.account == account && spec.template.symbol == symbol),
+        _ => false,
+    })
 }
 
 pub(super) fn modeled_liquidity_open(source: &CarryEventV1) -> Option<i64> {

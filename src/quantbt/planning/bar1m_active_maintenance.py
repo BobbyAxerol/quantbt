@@ -10,8 +10,12 @@ from ..contracts.point_risk import MINUTE_NS
 from ..core.carry import CarryBundle, CarryEvent
 from ..core.financial_hedge import ENTITLEMENT as HEDGE_ENTITLEMENT, MAINTENANCE as HEDGE_MAINTENANCE, hedge_setup
 from ..core.financial_replay import FinancialPrice
+from ..core.liquidity_execution import ModeledBarPathPooledMarketProfileV1
 from ..core.order_contingent import validate_modeled_bar_path_protection
-from ..core.order_maintenance import BAR1M_DETECTION_KIND, bind_bar1m_delayed_checks, modeled_extra_collateral_wallets
+from ..core.order_maintenance import (
+    BAR1M_DETECTION_KIND, bind_bar1m_delayed_checks, modeled_extra_collateral_wallets, owned_bar1m_positions,
+    validate_owned_bar1m_funding,
+)
 from .bar1m_cross_margin import validate_bar1m_cross_margin
 from .point_risk import (
     _BoundPoint, _merge_carry, bind_collateral_fx_observations, bind_point_observations, validate_isolated_point_policy,
@@ -93,10 +97,29 @@ class PreparedBar1MFundedCrossMarketRiskV1(PreparedBar1MCrossMarketRiskV1):
                     **_funding_metadata(self.funding_sources, horizon))
 
 
+@dataclass(frozen=True, slots=True)
+class PreparedBar1MPooledMarketRiskV1(PreparedBar1MCrossMarketRiskV1):
+    third_point_source: tuple[str, str, str] | None
+    funding_sources: tuple[CarryEvent, ...]
+
+    def metadata(self, horizon):
+        metadata = PreparedBar1MCrossMarketRiskV1.metadata(self, horizon)
+        if self.third_point_source is not None:
+            fingerprint, manifest, rows = self.third_point_source
+            metadata.update(third_point_source_fingerprint=fingerprint,
+                            third_point_source_manifest_sha256=manifest, third_point_source_rows_sha256=rows)
+        if self.funding_sources:
+            metadata.update(_funding_metadata(self.funding_sources, horizon),
+                            funding_ledger_attribution="NATIVE_ACCOUNT_INSTRUMENT_SETTLEMENT")
+        return metadata
+
+
 def validate_active_maintenance_scope(component, inputs):
     orders = component.order_bundle
     pool = getattr(inputs, "cross_margin_pool_id", None)
     cross = getattr(inputs, "cross_market", None)
+    third = getattr(inputs, "third_market", None)
+    traders = getattr(inputs, "trading_accounts", None)
     hedge = hedge_setup(component)
     carry = () if component.carry_bundle is None else component.carry_bundle.events
     _check(not hedge or (cross is None and carry == hedge
@@ -104,7 +127,7 @@ def validate_active_maintenance_scope(component, inputs):
                                  for row in inputs.active_maintenance.checks)),
            "BAR1M_HEDGE_SCOPE", "maintenance",
            "bind the declared physical side of each mandate on the single traded instrument")
-    market_count = 1 if cross is None else 2
+    market_count = 1 + (cross is not None) + (third is not None)
     collateral_accounts = component.accounts[:1] if pool is None else component.accounts
     _check(len(component.instruments) == len(orders.instruments) == market_count
            and all(binding.kind == "position" and binding.instrument == index
@@ -121,7 +144,7 @@ def validate_active_maintenance_scope(component, inputs):
     collateral_fx = getattr(inputs, "collateral_fx", None)
     extras = modeled_extra_collateral_wallets(component)
     declared = () if collateral_fx is None else ((collateral_fx.donor_account, collateral_fx.binding.native_id),)
-    _check((len(settlements) == 2) == (cross is not None and cross.quote_asset_id is not None)
+    _check(len(settlements) == 1 + (cross is not None and cross.quote_asset_id is not None) + (third is not None)
            and (cross is None or cross.quote_asset_id != inputs.quote_asset_id)
            and len(component.currencies) == len(settlements) + 1 + len(declared) and extras == declared,
            "BAR1M_SETTLEMENT_SCOPE", "cross_market", "declare each settlement asset and its native FX binding")
@@ -152,7 +175,8 @@ def validate_active_maintenance_scope(component, inputs):
         validate_isolated_point_policy(component)
     else:
         validate_bar1m_cross_margin(component, inputs.active_maintenance, cross, hedge=bool(hedge),
-                                    additional_collateral=getattr(inputs, "additional_collateral_accounts", ()))
+                                    additional_collateral=getattr(inputs, "additional_collateral_accounts", ()),
+                                    owned_funding=traders is not None)
     point_inputs = inputs.active_maintenance.point_risk
     _check(point_inputs.clock_origin_ns == inputs.clock_origin_ns
            and all(binding.requirement.instrument_id == inputs.instrument_id for binding in point_inputs.bindings)
@@ -165,7 +189,7 @@ def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, d
     at = mandate.available_at
     instrument = orders.instruments[0]
     bars = orders.liquidity_bundle.events
-    joint = len(orders.instruments) == 2
+    joint = len(orders.instruments) > 1
     start = bars[0].bar_open_at
     bar = next((row for row in bars if row.symbol == instrument.symbol and row.bar_open_at < at < row.economic_at), None)
     _check(bar is not None and at <= component.as_of and mandate.microstep == 0,
@@ -174,7 +198,9 @@ def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, d
            "joint maintenance requires both position entries to precede the assessment minute")
     account, symbol, *_ = mandate.payload
     scopes = hedge_setup(component)
-    trader_accounts = {row.payload[0] for row in scopes} if scopes else {component.accounts[0]}
+    profile = orders.liquidity_bundle.profile
+    trader_accounts = ({row.payload[0] for row in scopes} if scopes else
+                       set(getattr(profile, "trading_accounts", component.accounts[:1])))
     _check(account in trader_accounts and symbol == instrument.symbol
            and 0 < mandate.event_id <= MAX_BAR1M_EXTERNAL_ID and 0 < mandate.source_id <= MAX_BAR1M_EXTERNAL_ID
            and all(mandate.event_id != row.event_id and mandate.source_id != row.source_id
@@ -197,8 +223,8 @@ def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, d
                "BAR1M_RISK_QUOTE_CLOCK", "executable_quotes", "quote must be received and current at the check in its minute")
     required = {("mark", 0): bar.bar_open_at, ("fx", component.instruments[0].settlement): bar.bar_open_at}
     if joint:
-        required[("mark", 1)] = start
-        required[("fx", component.instruments[1].settlement)] = bar.bar_open_at
+        required.update((("mark", index), start) for index in range(1, len(orders.instruments)))
+        required.update((("fx", item.settlement), bar.bar_open_at) for item in component.instruments[1:])
         required.update((("fx", currency), bar.bar_open_at) for _, currency in collateral)
     latest = {}
     for point in points:
@@ -219,7 +245,7 @@ def _bind_mandate(component, mandate, points, quote_events, funding_by_minute, d
            "BAR1M_RISK_CAUSAL_ORDER", "maintenance.causes",
            "check must bind current points, any due in-minute funding payment and explicit quote")
     joint_detection = joint and mandate.kind == BAR1M_DETECTION_KIND
-    _check(all((at if joint_detection or (joint and key == ("mark", 1)) else bar.economic_at)
+    _check(all((at if joint_detection or (joint and key[0] == "mark" and key[1] != 0) else bar.economic_at)
                - event.economic_at <= event.payload[1] for key, event in latest.items()),
            "BAR1M_RISK_PRICE_COVERAGE", "maintenance.causes",
            "mark and FX must cover the required assessment or posting frontier")
@@ -229,11 +255,13 @@ def _bind_funding(component, pairs):
     if not pairs:
         return (), {}
     events = component.order_bundle.liquidity_bundle.events
+    profile = component.order_bundle.liquidity_bundle.profile
     first_open = events[0].bar_open_at
     opens = {row.bar_open_at: row.economic_at for row in events}
     by_minute = {}
     paid_sides = set()
     hedge = bool(hedge_setup(component))
+    owned = type(profile) is ModeledBarPathPooledMarketProfileV1
     sources = []
     for pair in pairs:
         entitlement, payment = pair.entitlement, pair.payment
@@ -241,9 +269,9 @@ def _bind_funding(component, pairs):
         close_at = opens.get(open_at)
         sided = entitlement.kind == HEDGE_ENTITLEMENT
         side = entitlement.payload[2] if sided else 0
-        _check(hedge == sided and entitlement.payload[:2] == (component.accounts[0], 0)
+        _check(hedge == sided and (owned or entitlement.payload[:2] == (component.accounts[0], 0))
                and close_at is not None and open_at < entitlement.economic_at < payment.available_at < close_at
-               and payment.available_at <= component.as_of and (open_at, side) not in paid_sides,
+               and payment.available_at <= component.as_of and (owned or (open_at, side) not in paid_sides),
                "BAR1M_FUNDING_CLOCK", "funding",
                "bind at most one pair per declared position inside each execution minute")
         paid_sides.add((open_at, side))
@@ -251,6 +279,8 @@ def _bind_funding(component, pairs):
         sources.extend((entitlement, payment))
     _check(len({(event.source_id, event.source_sequence) for event in sources}) == len(sources),
            "BAR1M_FUNDING_SOURCE", "funding", "funding source rows must have distinct identities")
+    if owned:
+        validate_owned_bar1m_funding(component, tuple(sources), owned_bar1m_positions(component))
     return tuple(sources), by_minute
 
 
@@ -301,6 +331,7 @@ def bind_active_maintenance(component, inputs):
            "BAR1M_RISK_IDENTITY", "maintenance", "mandates and executable quotes require distinct event identities")
     setups = hedge_setup(component)
     cross = inputs.cross_market
+    third = getattr(inputs, "third_market", None)
     delayed = bind_bar1m_delayed_checks(checks, quotes.values(), execution_open_at=profile.execution_open_at,
                                        execution_end_at=profile.execution_end_at, as_of=component.as_of,
                                        allow_later_minute=bool(setups), allow_multiple=cross is not None or len(setups) == 2)
@@ -334,6 +365,13 @@ def bind_active_maintenance(component, inputs):
         _check(not ({point.event.source_id for point in points} & {point.event.source_id for point in hedge_points}),
                "BAR1M_RISK_IDENTITY", "cross_market.mark_points", "bind independent source identities per market")
         points += hedge_points
+    third_source = None
+    if third is not None:
+        third_witness, third_rows, third_points = bind_point_observations(third.mark_points, component, mark_target=2)
+        _check(not ({point.event.source_id for point in points} & {point.event.source_id for point in third_points}),
+               "BAR1M_RISK_IDENTITY", "third_market.mark_points", "bind independent source identities per market")
+        points += third_points
+        third_source = content_digest(third_witness), third_witness.manifest_sha256, third_rows
     collateral = ()
     collateral_fx = getattr(inputs, "collateral_fx", None)
     if collateral_fx is not None:
@@ -374,8 +412,11 @@ def bind_active_maintenance(component, inputs):
     if cross is not None:
         cross_args = (*evidence_args, declared, content_digest(hedge_witness),
                       hedge_witness.manifest_sha256, hedge_rows_sha256)
-        evidence = (PreparedBar1MFundedCrossMarketRiskV1(*cross_args, funding_events) if funding_events
-                    else PreparedBar1MCrossMarketRiskV1(*cross_args))
+        if type(profile) is ModeledBarPathPooledMarketProfileV1:
+            evidence = PreparedBar1MPooledMarketRiskV1(*cross_args, third_source, funding_events)
+        else:
+            evidence = (PreparedBar1MFundedCrossMarketRiskV1(*cross_args, funding_events) if funding_events
+                        else PreparedBar1MCrossMarketRiskV1(*cross_args))
     elif funding_events:
         evidence = PreparedBar1MFundedRiskV1(*evidence_args, declared, funding_events)
     elif len(checks) == 1:

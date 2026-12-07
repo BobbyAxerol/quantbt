@@ -500,7 +500,7 @@ impl CarrySessionV1 {
         let source = self.modeled_suffix_source(event, symbol)?;
         let state = self.order_execution.as_ref().expect("order owner");
         let joint = self.modeled_cross_markets();
-        let primary = joint.is_none_or(|(active, _)| symbol == active);
+        let primary = joint.is_none_or(|markets| symbol == markets.primary_symbol);
         let protection = primary && state.modeled_path_protection_enabled();
         let lifecycle = self.modeled_path_lifecycle_enabled();
         let has_capacity = state

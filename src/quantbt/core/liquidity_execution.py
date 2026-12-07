@@ -18,6 +18,7 @@ from .order_execution import (
 __all__ = [
     "LiquidityExecutionLevel", "LiquidityExecutionProfile", "ModeledBarPathSuffixProfileV1",
     "ModeledBarPathLifecycleProfileV1", "ModeledBarPathRiskProfileV1", "ModeledBarPathCrossMarketProfileV1",
+    "ModeledBarPathPooledMarketProfileV1",
     "LiquidityExecutionEvent", "ModeledBarPathEventV1",
     "LiquidityExecutionBundle", "MODELED_BAR_PATH_PROTECTION_CAPABILITY", "MODELED_BAR_PATH_LIFECYCLE_CAPABILITY",
     "MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY", "MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY",
@@ -31,8 +32,12 @@ MODELED_BAR_PATH_LIFECYCLE_CAPABILITY = "modeled_bar_path_lifecycle_v1"
 MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY = "modeled_bar_path_lifecycle_protection_v1"
 MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY = "modeled_bar_path_active_maintenance_v1"
 MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY = "modeled_bar_path_cross_market_maintenance_v1"
+MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY = "modeled_bar_path_pooled_market_v1"
+BAR1M_TWO_TRADER_CROSS_POOL_CAPABILITY = "bar1m_two_trader_cross_pool_v1"
+BAR1M_THREE_TRADED_SETTLEMENT_CAPABILITY = "bar1m_three_traded_settlement_v1"
 MODELED_BAR_PATH_MAINTENANCE_FIDELITIES = (MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY,
-                                           MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY)
+                                           MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY,
+                                           MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY)
 _MODELED_PATH_FIDELITIES = (
     MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY, MODELED_BAR_PATH_LIFECYCLE_CAPABILITY,
     *MODELED_BAR_PATH_MAINTENANCE_FIDELITIES,
@@ -73,7 +78,8 @@ class LiquidityExecutionProfile:
     model_id: int
     fidelity: Literal["synthetic", "observed_l1", "observed_l2", "bar_conditional",
                       "modeled_bar_path_v1", "modeled_bar_path_suffix_v1", "modeled_bar_path_lifecycle_v1",
-                      "modeled_bar_path_active_maintenance_v1", "modeled_bar_path_cross_market_maintenance_v1"]
+                      "modeled_bar_path_active_maintenance_v1", "modeled_bar_path_cross_market_maintenance_v1",
+                      "modeled_bar_path_pooled_market_v1"]
     maximum_age_ns: int
     maximum_levels: int = 100
     participation_ppm: int | None = None
@@ -148,12 +154,46 @@ class ModeledBarPathCrossMarketProfileV1(ModeledBarPathRiskProfileV1):
         if self.primary_symbol == self.hedge_symbol:
             raise ValueError("modeled cross-market maintenance requires distinct native symbols")
 
+    @property
+    def market_symbols(self):
+        return (self.primary_symbol, self.hedge_symbol)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ModeledBarPathPooledMarketProfileV1(ModeledBarPathCrossMarketProfileV1):
+    """Two trading accounts with a shared gross pool on two or three markets."""
+
+    fidelity: Literal["modeled_bar_path_pooled_market_v1"] = field(
+        default=MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY, init=False,
+    )
+    trading_accounts: tuple[int, int]
+    third_symbol: int | None = None
+
+    @property
+    def market_symbols(self):
+        symbols = (self.primary_symbol, self.hedge_symbol)
+        return symbols if self.third_symbol is None else (*symbols, self.third_symbol)
+
+    def __post_init__(self):
+        ModeledBarPathCrossMarketProfileV1.__post_init__(self)
+        if type(self.trading_accounts) is not tuple or len(self.trading_accounts) != 2:
+            raise ValueError("modeled pooled market requires an ordered pair of trading accounts")
+        for account in self.trading_accounts:
+            _integer(account, "trading_account", high=(1 << 32) - 1)
+        if self.trading_accounts[0] == self.trading_accounts[1]:
+            raise ValueError("modeled pooled market requires distinct trading accounts")
+        if self.third_symbol is not None:
+            _integer(self.third_symbol, "third_symbol", high=(1 << 32) - 1)
+            if len(set(self.market_symbols)) != 3:
+                raise ValueError("modeled pooled market requires distinct native symbols")
+
 
 _MODELED_PATH_PROFILE_TYPES = {
     MODELED_BAR_PATH_SUFFIX_CAPABILITY: ModeledBarPathSuffixProfileV1,
     MODELED_BAR_PATH_LIFECYCLE_CAPABILITY: ModeledBarPathLifecycleProfileV1,
     MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY: ModeledBarPathRiskProfileV1,
     MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY: ModeledBarPathCrossMarketProfileV1,
+    MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY: ModeledBarPathPooledMarketProfileV1,
 }
 
 
@@ -283,7 +323,7 @@ class LiquidityExecutionBundle:
     """
 
     profile: (LiquidityExecutionProfile | ModeledBarPathSuffixProfileV1 | ModeledBarPathLifecycleProfileV1
-              | ModeledBarPathRiskProfileV1 | ModeledBarPathCrossMarketProfileV1)
+              | ModeledBarPathRiskProfileV1 | ModeledBarPathCrossMarketProfileV1 | ModeledBarPathPooledMarketProfileV1)
     events: tuple[LiquidityExecutionEvent | ModeledBarPathEventV1, ...]
     schema_version: int = field(default=1, init=False)
 
@@ -323,7 +363,11 @@ def modeled_bar_path_capabilities(bundle) -> tuple[str, ...]:
                                or any(type(event) is ModeledBarPathEventV1 for event in bundle.events)):
         LiquidityExecutionBundle.__post_init__(bundle)
         if bundle.profile.fidelity == MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY:
-            return MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
+            return (MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY, MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY)
+        if type(bundle.profile) is ModeledBarPathPooledMarketProfileV1:
+            required = (MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY, MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY,
+                        BAR1M_TWO_TRADER_CROSS_POOL_CAPABILITY)
+            return required if bundle.profile.third_symbol is None else (*required, BAR1M_THREE_TRADED_SETTLEMENT_CAPABILITY)
         return (bundle.profile.fidelity,)
     return ()
 

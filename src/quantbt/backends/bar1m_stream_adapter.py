@@ -19,9 +19,9 @@ from ..core.liquidity_execution import (
     MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY, MODELED_BAR_PATH_CAPABILITY, MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY,
     MODELED_BAR_PATH_LIFECYCLE_CAPABILITY, MODELED_BAR_PATH_MAINTENANCE_FIDELITIES,
     MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY, MODELED_BAR_PATH_PROTECTION_CAPABILITY,
-    MODELED_BAR_PATH_SUFFIX_CAPABILITY, LiquidityExecutionBundle,
+    MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY, MODELED_BAR_PATH_SUFFIX_CAPABILITY, LiquidityExecutionBundle,
     ModeledBarPathCrossMarketProfileV1, ModeledBarPathLifecycleProfileV1, ModeledBarPathRiskProfileV1,
-    ModeledBarPathSuffixProfileV1,
+    ModeledBarPathPooledMarketProfileV1, ModeledBarPathSuffixProfileV1, modeled_bar_path_capabilities,
 )
 from ..core.order_execution import FEEDBACK_POLICIES
 from ..core.order_maintenance import (
@@ -30,7 +30,7 @@ from ..core.order_maintenance import (
     BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY,
     BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY,
     BAR1M_DETECTION_KIND,
-    BAR1M_POOLED_PRIORITY_CAPABILITY,
+    BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY, BAR1M_POOLED_PRIORITY_CAPABILITY,
     KIND as MAINTENANCE,
     modeled_extra_collateral_wallets,
 )
@@ -131,6 +131,7 @@ def _validate_plan(prepared):
     lifecycle_policy = provenance.get("modeled_lifecycle_policy")
     expected_fidelity = "bar_conditional"
     expected_profile = ModeledBarPathSuffixProfileV1
+    pooled_traders = provenance.get("native_pooled_trading_accounts")
     if path in ("OHLC", "OLHC"):
         expected_fidelity = (MODELED_BAR_PATH_SUFFIX_CAPABILITY if arrival_policy == "equal_thirds_v1"
                              else MODELED_BAR_PATH_CAPABILITY)
@@ -152,12 +153,22 @@ def _validate_plan(prepared):
         expected_fidelity = MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY
         expected_profile = ModeledBarPathRiskProfileV1
         if provenance.get("native_cross_market_maintenance") is not None:
-            if (provenance["native_cross_market_maintenance"] != MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY
-                    or MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY not in capabilities):
+            expected_fidelity = (MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY if pooled_traders is None
+                                 else MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY)
+            expected_profile = (ModeledBarPathCrossMarketProfileV1 if pooled_traders is None
+                                else ModeledBarPathPooledMarketProfileV1)
+            if (provenance["native_cross_market_maintenance"] != expected_fidelity
+                    or expected_fidelity not in capabilities):
                 raise ValueError("BAR1M continuation cross-market maintenance policy mismatch")
-            expected_fidelity = MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY
-            expected_profile = ModeledBarPathCrossMarketProfileV1
-    delayed_cross_pool = (expected_fidelity == MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY
+        if pooled_traders is not None:
+            profile = getattr(orders.liquidity_bundle, "profile", None)
+            if (type(profile) is not ModeledBarPathPooledMarketProfileV1
+                    or profile.trading_accounts != pooled_traders or pooled_traders != component.accounts[:2]
+                    or profile.third_symbol != provenance.get("third_symbol")
+                    or not set(modeled_bar_path_capabilities(orders.liquidity_bundle)) <= set(capabilities)):
+                raise ValueError("BAR1M continuation pooled trading roster mismatch")
+    delayed_cross_pool = (expected_fidelity in (MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY,
+                                                MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY)
                           and any(event.kind == BAR1M_DETECTION_KIND for event in component.carry_bundle.events))
     delayed_capability = BAR1M_CROSS_POOL_DELAYED_CAPABILITY if delayed_cross_pool else None
     if (provenance.get("native_cross_pool_delayed_maintenance") != delayed_capability
@@ -171,18 +182,19 @@ def _validate_plan(prepared):
         raise ValueError("BAR1M continuation multiple cross-pool maintenance policy mismatch")
     priority = tuple(row.event_id for row in sorted(component.carry_bundle.events, key=lambda row: row.microstep)
                      if row.microstep > 0 and row.kind in (MAINTENANCE, HEDGE_MAINTENANCE))
+    donor_start = 1 if pooled_traders is None else 2
     if (provenance.get("native_pooled_maintenance_priority") != (priority or None)
             or bool(priority) != (BAR1M_POOLED_PRIORITY_CAPABILITY in capabilities)
             or provenance.get("native_collateral_only_accounts") != (
-                component.accounts[1:] if BAR1M_EXPANDED_POOL_CAPABILITY in capabilities else None)):
+                component.accounts[donor_start:] if BAR1M_EXPANDED_POOL_CAPABILITY in capabilities else None)):
         raise ValueError("BAR1M continuation pooled maintenance priority or collateral roster mismatch")
     collateral_fx = provenance.get("native_collateral_fx")
     if (bool(collateral_fx) != (BAR1M_COLLATERAL_FX_CAPABILITY in capabilities)
             or collateral_fx and (collateral_fx[:2],) != modeled_extra_collateral_wallets(component)):
         raise ValueError("BAR1M continuation collateral FX authority mismatch")
-    funded_cross_pool = delayed_cross_pool and any(
-        event.kind in FUNDING_PAIR_KINDS for event in component.carry_bundle.events)
-    funding_capability = BAR1M_CROSS_POOL_FUNDING_CAPABILITY if funded_cross_pool else None
+    funding = any(event.kind in FUNDING_PAIR_KINDS for event in component.carry_bundle.events)
+    funding_capability = (BAR1M_CROSS_POOL_FUNDING_CAPABILITY
+                          if delayed_cross_pool and pooled_traders is None and funding else None)
     if (provenance.get("native_cross_pool_funding") != funding_capability
             or (funding_capability is not None and funding_capability not in capabilities)):
         raise ValueError("BAR1M continuation cross-pool funding policy mismatch")
@@ -190,6 +202,10 @@ def _validate_plan(prepared):
                         if BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY in capabilities else None)
     if provenance.get("native_cross_pool_funding_schedule") != funding_schedule:
         raise ValueError("BAR1M continuation cross-pool funding schedule mismatch")
+    owned_funding = BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY if pooled_traders is not None and funding else None
+    if (provenance.get("native_owned_funding_schedule") != owned_funding
+            or owned_funding is not None and owned_funding not in capabilities):
+        raise ValueError("BAR1M continuation owned funding schedule mismatch")
     contract = CONTRACT if active_maintenance is None else MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY
     if (plan.contract_id != contract or plan != replace(plan, plan_fingerprint="").with_fingerprint()
             or plan.request_fingerprint != binding.request_identity

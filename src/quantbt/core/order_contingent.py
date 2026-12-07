@@ -121,7 +121,7 @@ def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at, 
                                 "a stop-limit and one share-based profit target")
         from .liquidity_execution import ModeledBarPathCrossMarketProfileV1
         profile = getattr(orders.liquidity_bundle, "profile", None)
-        instrument_count = 2 if type(profile) is ModeledBarPathCrossMarketProfileV1 else 1
+        instrument_count = len(profile.market_symbols) if isinstance(profile, ModeledBarPathCrossMarketProfileV1) else 1
         if (type(accounts) is not tuple or len(accounts) != 1 or type(orders.instruments) is not tuple
                 or len(orders.instruments) != instrument_count or type(orders.instruments[0]) is not OrderExecutionInstrument
                 or orders.instruments[0].kind != ("position" if active_maintenance else "spot")):

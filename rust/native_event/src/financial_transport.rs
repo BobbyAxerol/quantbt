@@ -174,6 +174,10 @@ const CAPABILITIES: &[&str] = &[
     MODELED_BAR_LIFECYCLE_PROTECTION,
     MODELED_BAR_ACTIVE_MAINTENANCE,
     MODELED_BAR_CROSS_MARKET,
+    MODELED_BAR_POOLED_MARKET,
+    "bar1m_two_trader_cross_pool_v1",
+    "bar1m_three_traded_settlement_v1",
+    "bar1m_owned_funding_schedule_v1",
     "bar1m_repeated_maintenance_v1",
     "bar1m_delayed_maintenance_v1",
     "bar1m_cross_minute_maintenance_v1",
@@ -242,11 +246,19 @@ const MODELED_BAR_LIFECYCLE: &str = "modeled_bar_path_lifecycle_v1";
 const MODELED_BAR_LIFECYCLE_PROTECTION: &str = "modeled_bar_path_lifecycle_protection_v1";
 pub(crate) const MODELED_BAR_ACTIVE_MAINTENANCE: &str = "modeled_bar_path_active_maintenance_v1";
 pub(crate) const MODELED_BAR_CROSS_MARKET: &str = "modeled_bar_path_cross_market_maintenance_v1";
+pub(crate) const MODELED_BAR_POOLED_MARKET: &str = "modeled_bar_path_pooled_market_v1";
 
 pub(crate) fn modeled_bar_maintenance_fidelity(fidelity: &str) -> bool {
     matches!(
         fidelity,
-        MODELED_BAR_ACTIVE_MAINTENANCE | MODELED_BAR_CROSS_MARKET
+        MODELED_BAR_ACTIVE_MAINTENANCE | MODELED_BAR_CROSS_MARKET | MODELED_BAR_POOLED_MARKET
+    )
+}
+
+pub(crate) fn modeled_cross_market_fidelity(fidelity: &str) -> bool {
+    matches!(
+        fidelity,
+        MODELED_BAR_CROSS_MARKET | MODELED_BAR_POOLED_MARKET
     )
 }
 
@@ -283,7 +295,7 @@ pub(crate) fn modeled_bar_features(
         lifecycle,
         protection,
         maintenance,
-        fidelity == MODELED_BAR_CROSS_MARKET,
+        modeled_cross_market_fidelity(&fidelity),
     ))
 }
 
@@ -394,7 +406,7 @@ pub(crate) fn component<'py>(
         modeled_lifecycle |= cap == MODELED_BAR_LIFECYCLE;
         modeled_lifecycle_protection |= cap == MODELED_BAR_LIFECYCLE_PROTECTION;
         modeled_maintenance |= cap == MODELED_BAR_ACTIVE_MAINTENANCE;
-        modeled_cross_market |= cap == MODELED_BAR_CROSS_MARKET;
+        modeled_cross_market |= modeled_cross_market_fidelity(&cap);
     }
     if modeled_handoff && !modeled_receipts {
         return Err(error(

@@ -154,13 +154,17 @@ class Bar1MActiveMaintenanceInputsV1:
                        and left.entitlement.economic_at == right.entitlement.economic_at
                        and (left.payment.available_at, left.payment.source_sequence)
                            < (right.payment.available_at, right.payment.source_sequence))
+                   or (left.entitlement.kind == right.entitlement.kind == "funding_entitlement"
+                       and left.entitlement.payload[:2] != right.entitlement.payload[:2]
+                       and (left.entitlement.available_at, left.entitlement.source_id, left.entitlement.source_sequence)
+                           < (right.entitlement.available_at, right.entitlement.source_id, right.entitlement.source_sequence))
                    for left, right in zip(self.funding_pairs, self.funding_pairs[1:])),
                "BAR1M_FUNDING_CLOCK", "funding", "funding pairs must be in chronological order")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Bar1MCrossMarketInputsV1:
-    """Independent trade minutes and marks for the second linear market."""
+    """Independent trade minutes and marks for an additional linear market."""
 
     instrument_id: str
     base_asset_id: str
@@ -180,11 +184,11 @@ class Bar1MCrossMarketInputsV1:
                "BAR1M_CROSS_MARKET_SOURCE", "cross_market", "expected exact qualified trade and mark inputs")
         self.mark_points.__post_init__()
         marks = tuple(row for row in self.mark_points.bindings if row.requirement.kind == "mark")
-        _check(len(marks) == 1 and marks[0].native_id == 1
+        _check(len(marks) == 1 and marks[0].native_id in (1, 2)
                and len(self.mark_points.bindings) == (2 if self.quote_asset_id is not None else 1)
                and all(row.requirement.instrument_id == self.instrument_id for row in self.mark_points.bindings),
                "BAR1M_CROSS_MARKET_SOURCE", "cross_market.mark_points",
-               "bind the second instrument mark and its FX when a separate settlement is declared")
+               "bind the additional instrument mark and its FX when a separate settlement is declared")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -259,6 +263,8 @@ class Bar1MCloseInputsV1:
     cross_market: Bar1MCrossMarketInputsV1 | None = None
     additional_collateral_accounts: tuple[int, ...] = ()
     collateral_fx: Bar1MCollateralFXInputsV1 | None = None
+    trading_accounts: tuple[int, int] | None = None
+    third_market: Bar1MCrossMarketInputsV1 | None = None
 
     def __post_init__(self):
         for name in ("parent_source", "parent_minutes", "execution_minutes"):
@@ -311,11 +317,33 @@ class Bar1MCloseInputsV1:
             cross.__post_init__()
             _check(cross.instrument_id != self.instrument_id
                    and cross.base_asset_id not in (self.base_asset_id, self.quote_asset_id)
+                   and any(row.requirement.kind == "mark" and row.native_id == 1
+                           for row in cross.mark_points.bindings)
                    and cross.mark_points.clock_origin_ns == self.clock_origin_ns,
                    "BAR1M_CROSS_MARKET_SOURCE", "cross_market", "declare distinct market identities and common clocks")
+        traders = getattr(self, "trading_accounts", None)
+        if traders is not None:
+            _check(cross is not None and type(traders) is tuple and len(traders) == 2
+                   and all(type(account) is int and 0 <= account < 1 << 32 for account in traders)
+                   and traders[0] != traders[1] and not set(traders).intersection(additional),
+                   "BAR1M_CROSS_MARGIN_SCOPE", "trading_accounts",
+                   "declare the two distinct trading accounts of the cross-market pool")
+        third = getattr(self, "third_market", None)
+        if third is not None:
+            _check(type(third) is Bar1MCrossMarketInputsV1 and traders is not None,
+                   "BAR1M_CROSS_MARKET_SOURCE", "third_market", "the third market requires two trading accounts")
+            third.__post_init__()
+            quotes = {self.quote_asset_id, cross.quote_asset_id, third.quote_asset_id}
+            _check(None not in quotes and len(quotes) == 3
+                   and third.instrument_id not in (self.instrument_id, cross.instrument_id)
+                   and third.mark_points.clock_origin_ns == self.clock_origin_ns
+                   and any(row.requirement.kind == "mark" and row.native_id == 2
+                           for row in third.mark_points.bindings),
+                   "BAR1M_CROSS_MARKET_SOURCE", "third_market",
+                   "bind a distinct third market, settlement and mark on the common clock")
         collateral_fx = getattr(self, "collateral_fx", None)
         if collateral_fx is not None:
-            _check(type(collateral_fx) is Bar1MCollateralFXInputsV1 and cross is not None
+            _check(type(collateral_fx) is Bar1MCollateralFXInputsV1 and cross is not None and traders is None
                    and cross.quote_asset_id is not None and collateral_fx.clock_origin_ns == self.clock_origin_ns
                    and collateral_fx.risk_interval.start_ns <= self.execution_interval.start_ns
                    and collateral_fx.risk_interval.end_ns == self.execution_interval.end_ns

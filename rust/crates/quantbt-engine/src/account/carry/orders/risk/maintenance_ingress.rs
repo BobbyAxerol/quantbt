@@ -342,8 +342,8 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         }
         priorities.insert(rank);
         if let Some((open, end)) = modeled_bounds {
-            if let Some((primary, _)) = joint
-                && (primary != check.symbol
+            if let Some(markets) = joint
+                && (markets.primary_symbol != check.symbol
                     || i128::from(event.available_at) - i128::from(open) < i128::from(MINUTE))
             {
                 return invalid(
@@ -351,8 +351,9 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 );
             }
             let owner_method_matches = if shared_pool {
-                (check.account == request.plan.accounts[0]
-                    || hedge_scopes.contains_key(&(check.account, check.symbol)))
+                (joint.map_or(check.account == request.plan.accounts[0], |markets| {
+                    markets.trades(check.account, request.plan.accounts[0])
+                }) || hedge_scopes.contains_key(&(check.account, check.symbol)))
                     && matches!(owner.method, RiskMethodV1::CrossGross(_))
             } else {
                 matches!(owner.method, RiskMethodV1::Gross)
@@ -626,9 +627,12 @@ fn validate_modeled_authority(
                 maximum_age_ns,
                 ..
             } if (instrument.0 == 0 && source.economic_at >= minute_open
-                || joint && instrument.0 == 1 && source.economic_at >= open)
+                || joint
+                    && instrument.0 != 0
+                    && (instrument.0 as usize) < request.plan.instruments.len()
+                    && source.economic_at >= open)
                 && source.available_at <= at
-                && i128::from(if joint && instrument.0 == 1 {
+                && i128::from(if joint && instrument.0 != 0 {
                     at
                 } else {
                     coverage_at
@@ -692,7 +696,14 @@ fn validate_modeled_authority(
             _ => return invalid("invalid modeled BAR maintenance cause"),
         }
     }
-    if marks.len() != (if joint { 2 } else { 1 }) || fx != settlements {
+    if marks.len()
+        != (if joint {
+            request.plan.instruments.len()
+        } else {
+            1
+        })
+        || fx != settlements
+    {
         return invalid(
             "modeled BAR maintenance requires distinct qualified mark, FX and optional quote causes",
         );

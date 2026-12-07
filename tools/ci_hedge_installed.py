@@ -29,6 +29,7 @@ EXECUTION_ROSTER = (
     "tests/q12116/test_hedge_bar1m_risk_touch.py",
     "tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py::test_cross_pool_opening_hedge_uses_opening_risk_clock",
     "tests/q12116/test_bar1m_pooled_composition.py",
+    "tests/q12116/test_bar1m_pooled_trading.py",
     "tests/q12116/test_close_ingress_contract.py::test_migration_only_executes_exact_calendar_labels",
     "tests/q12116/test_close_ingress_contract.py::test_migration_refuses_open_before_previous_close",
     "tests/families_q12112/test_next03_issue71_receipt.py",

@@ -275,7 +275,8 @@ impl CarrySessionV1 {
     ) -> FinancialResult<bool> {
         let (mandate, authority) = self.modeled_maintenance_terms(source, source_event)?;
         let authority = authority.clone();
-        let joint = self.modeled_cross_markets().is_some();
+        let markets = self.modeled_cross_markets();
+        let joint = markets.is_some();
         let assessment_at = if joint {
             mandate.available_at
         } else {
@@ -284,13 +285,25 @@ impl CarrySessionV1 {
         if authority.symbol != phase.symbol {
             return Err(RISK);
         }
-        if joint
-            && self
-                .account
-                .state()
-                .positions
-                .get(&(authority.account, InstrumentId(1)))
-                .is_none_or(|position| position.lots >= 0)
+        if let Some(markets) = markets
+            && !markets.symbols().enumerate().skip(1).all(|(index, _)| {
+                let instrument = InstrumentId(index as u32);
+                if let Some(accounts) = markets.trading_accounts {
+                    accounts.iter().any(|&account| {
+                        self.account
+                            .state()
+                            .positions
+                            .get(&(account, instrument))
+                            .is_some_and(|position| position.lots != 0)
+                    })
+                } else {
+                    self.account
+                        .state()
+                        .positions
+                        .get(&(authority.account, instrument))
+                        .is_some_and(|position| position.lots < 0)
+                }
+            })
         {
             return Err(FinancialErrorV1::InvalidInput(
                 "MODELED_BAR_CROSS_MARKET_HEDGE_NOT_FILLED",

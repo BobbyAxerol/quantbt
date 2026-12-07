@@ -135,8 +135,8 @@ impl CarrySessionV1 {
         };
         use ModeledBarProtectionActionV1::{Command, Plain};
         let posting_at = event.available_at;
-        // The scheduled hedge entry in the two-market profile has a plain
-        // touch on its own market. Ingress binds it to the first opening.
+        // An auxiliary market's scheduled entries have plain touches on its
+        // own path. Ingress binds them to its first opening.
         if let CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 {
             symbol,
             step:
@@ -152,9 +152,10 @@ impl CarrySessionV1 {
                 },
             failed: false,
         }) = &event.action
-            && self
-                .modeled_cross_markets()
-                .is_some_and(|(_, hedge)| hedge == *symbol)
+            && self.modeled_cross_markets().is_some_and(|markets| {
+                *symbol != markets.primary_symbol
+                    && markets.symbols().any(|market| market == *symbol)
+            })
         {
             let source = self.modeled_suffix_source(event, *symbol)?;
             let assessment_at = source

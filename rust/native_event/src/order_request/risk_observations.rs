@@ -82,7 +82,7 @@ pub(super) fn source(
         if accounts.len() == 2 {
             crate::financial_transport::modeled_bar_maintenance_fidelity(&fidelity)
         } else {
-            fidelity == crate::financial_transport::MODELED_BAR_CROSS_MARKET
+            crate::financial_transport::modeled_cross_market_fidelity(&fidelity)
         }
     } else {
         false

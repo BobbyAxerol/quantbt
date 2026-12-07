@@ -200,6 +200,30 @@ Tài liệu nguồn xem ngày 2026-12-06. [OKX risk unit merge](https://www.okx.
   giữ capture, availability và receipt theo event gốc. Đối chiếu debit
   và credit độc lập, entitlement, khóa receipt và cold restore.
 
+#### HP10 · BAR1M hai trader và ba settlement giao dịch
+
+- Scope `trading_accounts` gắn hai trader đầu theo thứ tự request.
+  Mỗi cặp trader/market có tối đa một GTC fixed-lot đã đến trước Open
+  đầu. Lệnh trên market phụ đủ điều kiện tại Open và chia depth của
+  chính market đó. Market chính giữ bracket của trader đầu. IOC ở
+  market chính có thể giảm vị thế của một trong hai trader theo
+  mandate, quote và priority đã khai báo.
+- `third_market` gắn instrument thứ ba với settlement giao dịch riêng.
+  Tại mỗi cursor, kiểm mark và FX của các market. Ghi fee và funding
+  vào đúng ví của trader. Giữ nhánh collateral-only cũ và chạy hồi quy
+  profile một và hai market.
+- Funding có tối đa bốn cặp theo vị thế thuộc trader được khai báo.
+  Mỗi ví nhận tối đa một cặp trong một phút. Các ví khác nhau có thể
+  fixing và payment cùng giờ. Tính theo lot thực tại fixing, post tại
+  seal và giữ receipt đã khai báo. Kiểm đủ hai feedback policy và cold
+  restore giữa fixing và payment.
+- Exit gồm đối chiếu literal lot, fee, signed cash, risk, quote rank
+  và cutoff trên hai vai trò installed cùng ELF. Từ chối clock tại
+  hoặc sau Open, thiếu FX tại cursor, dư depth và nhiều cặp cùng ví.
+- Debt theo OMA/Q121 gồm nhiều hơn hai trader hoạt động, market phụ
+  có IOC trong phút, maintenance đi cùng dư GTC thường và attribution
+  theo episode. Đối chiếu với nguồn venue là gate riêng của mỗi claim.
+
 ### HP11 · Pending risk, COIN-M resting orders và dữ liệu venue
 
 Goal đóng các phần nghiệp vụ đã giao trên runtime HP10

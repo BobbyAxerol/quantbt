@@ -646,7 +646,7 @@ lots still available after earlier actual fills. A zero-depth remainder skips
 the arrival. The native fill proof records the quote and priority. This
 profile requires `bar1m_pooled_maintenance_priority_v1`.
 
-On the two-market profile, `additional_collateral_accounts` can declare
+On the original one-trader, two-market profile, `additional_collateral_accounts` can declare
 one or two additional collateral-only members in request account order.
 Use matching gross risk policies and existing settlement wallets. Only
 the primary account places orders. This profile requires
@@ -670,6 +670,40 @@ arrival. The native ledger posts each signed payment at its own minute
 seal to the primary instrument's trading wallet. Its client receipt
 retains the source availability barrier. Extended schedules require
 `bar1m_cross_pool_funding_schedule_v1`.
+
+### Two trading accounts and a third traded settlement
+
+Set `Bar1MCloseInputsV1.trading_accounts` to the first two accounts in
+request order on the modeled cross-market route. Both accounts can
+submit a fixed-lot GTC limit on each market before the first Open.
+Each additional market has a qualified opening price and shared
+participation budget. The primary retains its native bracket on the
+first account and can process explicitly ranked maintenance IOCs for
+either trader using the remaining eligible quote depth.
+
+Declare `third_market` with an independent trade tape, mark binding and
+settlement FX. All three markets then use distinct traded settlement
+currencies. The FX rates price the pool at each required cursor while
+fills, fees and funding post to the instrument's own currency.
+Additional pool members can contribute collateral in the traded
+currencies. An ordinary working entry on a trader's primary market can
+block that trader's maintenance IOC under the working-exposure guard.
+
+Provide up to four predeclared funding pairs in `funding` and
+`additional_funding`. Distinct wallets may fund at the same minute.
+The native ledger uses actual position size at fixing and posts each
+payment once at seal. The audit retains account, instrument, lot,
+entitlement, signed posting and source clocks. Episode-level funding
+attribution has a separate contract.
+
+This is an optional BAR1M profile for a modeled execution path. It uses
+`modeled_bar_path_pooled_market_v1` and
+`bar1m_two_trader_cross_pool_v1`. The third market and owned funding
+require `bar1m_three_traded_settlement_v1` and
+`bar1m_owned_funding_schedule_v1`, respectively. Additional markets
+take their declared entries at the first Open and contribute to pool
+risk thereafter. Intraminute IOCs use the primary market. The path
+models price touches under declared assumptions. [Guide and oracles](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--bar1m-hai-trader-và-ba-settlement-giao-dịch).
 
 ### Physical hedge traders and delayed maintenance on one market
 
