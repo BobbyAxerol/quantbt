@@ -413,13 +413,13 @@ def observe_prepared_score_batch(delegate, entries):
     first_record = 0 if legacy is None else len(legacy.records)
     try:
         metrics = delegate(entries)
-        if metrics is not None and len(metrics) != len(task_ids):
-            raise RuntimeError("walk-forward scorer returned a metric row count different from its task batch")
     except BaseException as error:
         _finalize(lambda: _publish_prepared_score_batch(collector, task_ids, legacy, first_record, error), error)
         raise
     if metrics is not None:
-        _publish_prepared_score_batch(collector, task_ids, legacy, first_record, None)
+        # The planner remains responsible for rejecting a short metric result.
+        error = None if len(metrics) == len(task_ids) else RuntimeError("incomplete prepared score return")
+        _finalize(lambda: _publish_prepared_score_batch(collector, task_ids, legacy, first_record, error), error)
     return metrics
 
 

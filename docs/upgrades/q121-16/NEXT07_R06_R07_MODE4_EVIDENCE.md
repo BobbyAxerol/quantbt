@@ -75,15 +75,17 @@ replays and one deployment. It measured 1,630 scored bars and 141 commands and
 fills. Callbacks stayed `NOT_APPLICABLE` with a null value. The standalone
 native scorer counters above cover 11 prepared rows and exclude the deployment
 bridge. A returned native cancel receipt records `CANCELLED` and measured zero
-account starts and scored bars. A failed metric return after native execution
-keeps those measured native rows and records the logical tasks as `PARTIAL`.
+account starts and scored bars. A failed or shortened metric return after
+native execution keeps the measured native rows and records the logical tasks
+as `PARTIAL`. The planner still raises the original error for a short return.
 An unreceived native row still has unknown native work. The historical first
 shadow rows remain `UNKNOWN`.
 
-The six source cases passed in 7.50 seconds against the same current ELF.
-`r04-r07-source-003` retains the exact roster, log, JUnit and import origins.
+Seven source cases passed in 8.24 seconds against the same current ELF.
+`r04-r07-source-004` retains the exact roster, log, JUnit and import origins.
 The detached success ledger is under the shared qualification lane as
-`r04-r07-source-003.test_live_mode4_retains_money_0.r3-d-wfo-work.json`.
+`r04-r07-source-004.test_live_mode4_retains_money_0.r3-d-wfo-work.json`
+with SHA-256 `c86e1d75499be4cd6cdbb071f2ff7367a81a8a1e9d69b99cb654aefe6d67a2ab`.
 The earlier wait-only attempt took no study slots.
 
 Run the same selector on the exact direct and sdist-built core wheels with

@@ -88,7 +88,7 @@ def test_live_mode4_releases_prepared_state_on_failure(monkeypatch, stage, error
         assert caught.value.__notes__ == ["WFO prepared state cleanup failed: OSError"]
 
 
-@pytest.mark.parametrize("failure", ("cancel", "unreturned"))
+@pytest.mark.parametrize("failure", ("cancel", "unreturned", "short"))
 def test_live_mode4_keeps_native_work_when_no_score_returns(monkeypatch, failure):
     error = LookupError("registered lost metric return")
     score_batch = NativePreparedPublicWfoScorerV1.score_batch
@@ -100,13 +100,18 @@ def test_live_mode4_keeps_native_work_when_no_score_returns(monkeypatch, failure
     def lose_return(*args, **kwargs):
         raise error
 
+    def short_batch(scorer, tasks):
+        return score_batch(scorer, tasks)[:-1]
+
     if failure == "cancel":
         monkeypatch.setattr(NativePreparedPublicWfoScorerV1, "score_batch", canceled_batch)
-    else:
+    elif failure == "unreturned":
         monkeypatch.setattr("quantbt.backends.native_prepared_evaluation._adapt_native_score_columns", lose_return)
+    else:
+        monkeypatch.setattr(NativePreparedPublicWfoScorerV1, "score_batch", short_batch)
     with capture_actual_work(run_id=f"mode4-{failure}", producer_revision="a" * 64,
                              lineage=True, legacy=True) as capture:
-        with pytest.raises(RuntimeError if failure == "cancel" else LookupError) as caught:
+        with pytest.raises(LookupError if failure == "unreturned" else RuntimeError) as caught:
             _mode4()
     bridge, = capture.legacy_snapshot().records
     assert bridge.closed and bridge.execution_crossings == 1
@@ -122,7 +127,10 @@ def test_live_mode4_keeps_native_work_when_no_score_returns(monkeypatch, failure
         assert {unit.outcome for unit in rows} == {"CANCELLED"}
         assert all(row.account_starts == 0 and row.scored_bars == 0 for row in bridge.native_work.rows)
     else:
-        assert caught.value is error
+        if failure == "unreturned":
+            assert caught.value is error
+        else:
+            assert str(caught.value) == "walk-forward scorer returned a metric row count different from its task batch"
         assert {tasks[task_id].outcome for task_id in bridge.task_ids} == {"PARTIAL"}
         assert {unit.outcome for unit in rows} == {"COMPLETE"}
         assert all(row.account_starts == 1 and row.scored_bars > 0 for row in bridge.native_work.rows)
