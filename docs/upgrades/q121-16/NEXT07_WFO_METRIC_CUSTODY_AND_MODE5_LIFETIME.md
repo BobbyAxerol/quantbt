@@ -78,6 +78,64 @@ Baseline retained receipt[^wfo-evidence-7]
 · Successor retained receipt[^wfo-evidence-8]
 · Cleanup[^wfo-evidence-9]
 
+## RC05 · Native original-metric process worker
+
+The W3 check used the current C02 V2 next-bar-close fixture, one reset-flat
+linear account, the first OOS window `[60, 91)` of 180 synthetic daily bars
+and a single Linux fork worker. CPython 3.12 loaded the pinned direct core
+wheel `118b0fcc…` and ELF `6b09a681…` from the isolated installation. The
+prepared public endpoint supplied the market, factory and window. The fixed
+windows used its original metric executor with zero optimizer proposals.
+[C02 fixture](../../../tests/meta_selection/test_c02_transport.py)
+· Enrollment[^rc05-1]
+
+| Outcome | Observable custody |
+| --- | --- |
+| 128 complete, followed by 16 after recovery | All 144 sealed observations agree exactly. Each gives 31 committed steps, two fills, one observation, one report request and 30 canonical return inputs. Cold readback validated 432 Python metric records and 144 distinct worker request identities. The repeated windows contribute 4,320 reducer inputs. |
+| One callback failure | The original `LookupError` reached the parent with terminal native custody. At bar 63 the V2 clock had four committed steps, one opening fill and zero pending fills. The typed metric capture closed before any observation. |
+| One active cancellation | The child signalled it had reached the callback after the opening window prefix. The parent discarded the child before its response arrived. Native work and metric counts for that request remain `UNKNOWN`. The same parent worker manager recovered onto a new child for 16 matching results. |
+| One refused capture | A zero metric-record bound was rejected before worker creation or request ID advance. |
+
+The first manager completed the 128 requests on one child. A fresh manager
+ran the cancellation and 16 recovery requests. The first execution harness
+expected three commits at the failing callback. V2 commits the close mark
+before that callback. The original supervisor failure and 128 returns
+remain intact. Cold validation rejoined both journals in a separate process
+with worker start and native witness execution guarded. It validated the
+request, PID, generation and seal for each received payload.
+Original execution[^rc05-2] · Recovery[^rc05-3] · Cold read[^rc05-4]
+
+Combined RSS across warm requests 64, 96 and 128 ranged from 322,654,208
+to 323,186,688 bytes. It ranged from 328,626,176 to 328,650,752 bytes on the
+recovery child at requests 136 and 144. The parent and child each held one
+thread and used 10 and 12 open descriptors, respectively. Both managers
+closed the prepared adapter and released the runtime. The parent returned
+to six descriptors and zero children each time. Separate PSS samples record
+copy-on-write sharing. Cleanup rehashed 38 protected paths and observed a
+gain of 24,207,360 free bytes and 947 inodes. Cleanup[^rc05-5]
+
+- **R04.** Current V2 evidence covers complete, failed, active cancellation
+  and refused captures on this transport. The historical external metric
+  receipt covers 40 dispatches over 45 slots, local and process metric
+  records, two error prefixes and cold audit with zero accounts. The first
+  shadow's public and RNG custody, unreceived child counters, and outer
+  reporting account bindings retain their original unknown or open status.
+  [IPC receipt](EXTERNAL_METRIC_ACTUAL_REPORT.md)
+- **R06.** The separate Mode 4 and Mode 5 receipts cover their configured
+  live full results, archive, and requested retention. Six earlier reactive
+  batch controls preserve 12 candidate failures and 24 cold OOS accounts.
+  The RC05 detached witness covers original metrics and physical work for
+  one window. [Mode 4/5](NEXT07_R06_R07_MODE4_EVIDENCE.md)
+  · [Reactive batch](REACTIVE_REMAINING_JOIN_PUBLIC_REPORT.md)
+- **R07.** This RC05 result covers one V2 sequential scalar process with the
+  original-metric executor. Historical V3 scalar receipts apply to their
+  original contract. Process candidate batch is refused. Other callback,
+  sparse-wake, block-intent and in-process candidate-batch owners need their
+  own lifecycle evidence when claimed. Active attribution and capital-risk
+  APF cache remain RC11 scope.
+  [Scalar owner](PROCESS_PUBLIC_LIFETIME_REPORT.md)
+  · [R07 roster](R07_REMAINING_OWNER_RECONCILIATION.md)
+
 ## R05 and resource disposition
 
 The registered 56-call matched release comparison stays `INCONCLUSIVE`.
@@ -102,3 +160,8 @@ Inventory[^wfo-evidence-10]
 [^wfo-evidence-9]: `.maturin/next-07/wfo-active-qms-001/cleanup.json` · SHA-256 `f71ce69ecd49542cc486c74ad483c57a2d008a6ff2698568320c0e35c215a344`
 [^wfo-evidence-10]: `.maturin/next-07/wfo-claim-e9a87f2/inventory.json` · SHA-256 `ccb57a8bc92bb25137055bc80faf0c80b249be431df5142e64eba667f348193e`
 [^wfo-evidence-11]: `.maturin/next-07/wfo-claim-e9a87f2/cleanup.json` · SHA-256 `ad6264f50ab0c5486f99ae6ff5d1822f5d367a4052a81b7f53d13cd7bae92ec6`
+[^rc05-1]: `.maturin/next-07/wfo-rc05-001/inventory.txt` · SHA-256 `3590204668d795297823f60ec7f9c39a671a476f504f9db145edef937c5be56e`
+[^rc05-2]: `.maturin/next-07/wfo-rc05-001/execution.json` · SHA-256 `2ecd34d7a494baf57c6c6df53204d53932c518426b6b03bcc3b38d0b22d91e21`
+[^rc05-3]: `.maturin/next-07/wfo-rc05-001/followup-execution.json` · SHA-256 `31a05f6e80497ccf4f54313acf33de622ec2f38501a0ab35c2386d6adc7d567b`
+[^rc05-4]: `.maturin/next-07/wfo-rc05-001/cold.json` · SHA-256 `919f7e4921dacdaca7fe4a0a3d712b1dfcf11b849f8c660e0d0aef0e0327093e`
+[^rc05-5]: `.maturin/next-07/wfo-rc05-001/cleanup.json` · SHA-256 `af5a0675294c9821204e6463845bc32a5c886337fc6c8a3cbb844e13aeb3a33e`
