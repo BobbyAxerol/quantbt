@@ -86996,6 +86996,28 @@ trạng thái mở theo biên nhận `08d2aa9` đã ghi ở trên.
 [Ứng viên](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/p00-domain-closures-001/candidate/qualification.json) ·
 [Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/p00-domain-closures-001/candidate/cleanup.json).
 
+<a id="mac-v05-p00-next07-preflight"></a>
+
+#### P00 · Ứng viên NEXT-07 sau khi đóng năm nhóm lỗi
+
+**Nguồn và scope kế thừa.** Source `e522bd5`, tree
+`5115967cb56a3dee65ff4394217611bc6b7b1a85`, đóng năm nhóm lỗi
+PF01/PF02/PF08 trong phạm vi close-target. Q121 giữ ledger, sizing và
+prepared identity. Causal valuation, quyền khớp, giá stress và lịch
+validation đã được kiểm với bar vắng và đối chứng có giá. P00 nhận kết
+quả tương ứng cho P01/P02/P07/P09, gồm cả biên nhận Nautilus về lịch
+đã khai.
+[NEXT-07 và exit](../../next-07-bar1m-cross-pool-delay/upgrade/implement.md#next-07-pre-mac-baseline-fixes) ·
+[Wheel, sdist và ELF](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/pre-mac-portfolio-calendar-001/candidate/qualification.json).
+
+**Trạng thái.** Roster local cuối đạt 72 ca direct, 77 ca rebuilt,
+tám cổng tĩnh và source guard successor. Khi mở P00, dùng receipt này
+cho exact intake. Cổng P00 tiếp tục cần review base, ma trận
+mandatory/optional/refusal và source binding theo năm WP. Hosted CI
+giữ gói duyệt riêng theo SHA/tree.
+[Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
+[Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/pre-mac-portfolio-calendar-001/candidate/cleanup.json).
+
 <a id="mac-v05-p01"></a>
 
 ### P01 · Canonical inputs, identity và chi phí
