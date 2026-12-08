@@ -88118,3 +88118,66 @@ sdist và evidence cũ theo [runbook cleanup](../docs/BUILD_TEST_CLEANUP.md).
 Các giới hạn phát hiện thêm ghi theo route, owner, oracle và điều kiện
 đóng tại mục kết quả. Hosted CI chờ phê duyệt trên SHA/tree mới.
 [Inventory](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/inventory.json).
+
+#### Kết quả nghiệm thu local của gói EP-01–07
+
+**LOCAL PASS** cho cả bảy lỗi và ba fixture đã duyệt. Đã ghim runtime
+`829fc2aa5b5eadad63978b339ca99161028c20d7` và source guard **1.489 tệp**.
+Ứng viên dùng để dựng Core là `bfbf25751acabf329656eb8c39b454e990cdc5a3`.
+Ứng viên nghiệm thu `f9c3070abecedbf5b34f0085e320272062cb7c25`, tree
+`d970c0a05a5b434d1cfd779f97e7578a0a835d8c`, thêm đúng hai file test
+được kiểm lại trên cùng artifact. Ba nhà cung cấp Q121, RI, OMA và phía
+tiếp nhận MAC giữ các tip đã ghim ở trên. Worktree Q121 có thay đổi
+riêng trong `implement.md` tại checkpoint trước commit.
+
+| Mục | Oracle đạt trên ứng viên |
+|---|---|
+| EP-01 | V1/V2 Python và V2 Rust bỏ bound hỏng trên direct/prepared. IOC hết quyền khớp, GTC khớp đúng wick thật sau đó. V4/V5 chặn cả OHLC gốc sai và prepared đánh dấu thiếu bằng chứng. |
+| EP-02 | DCA mở base ở Close 100 và giữ NAV 200 dù wick trước entry đổi. Equity sau phí đúng MM làm lệnh bị từ chối, NAV giữ 101. Safety xét cap đã đứng và admission theo giá trigger của chân đó. Kiểm thêm TP cho standing safety khi bật tùy chọn. |
+| EP-03 | Basis, calendar, funding và index native đợi giá quan sát của đủ chân. Hàng vắng và NaN cho cùng lots, phí và NAV. Basis và stat-arb Nautilus cũng đợi đúng mốc. Giá carry phục vụ định giá. |
+| EP-04 | Native event và vectorized Numba/Rust ghi debit funding 300, từ chối đảo chiều trong deficit rồi về flat. NAV cuối −70 khi miễn phí và −74 khi có phí. Đối soát package PnL và native metrics khớp. Return sample dừng ở quan sát đầu tiên có NAV không dương. |
+| EP-05 | Hai owner dùng cùng tên OCO. Alpha REPLACE và khớp 2 lot, hủy sibling của Alpha. Beta còn lịch khớp 1 lot. Python/Rust cùng 3 lot và NAV 980. REPLACE bị từ chối vì parent khác owner vẫn giữ alias và priority cũ. |
+| EP-06–07 | Nautilus giữ volume nguồn và khớp ±11 như adapter trực tiếp. Lượt partial ±0,001 về flat với phí hai lượt. Profile close-bar yêu cầu multiplier 1. Tín hiệu toàn 0 trả NAV 5.000, phí và funding bằng 0. |
+| Fixture | Hai fake Nautilus nhận binding giá valuation và target. COIN-M bundle rỗng giữ NAV 100 và short 1. IOC ngoài profile bị reject, cùng ca dương IOC/GTC COIN-M đạt. |
+
+- Source cùng ELF cuối đạt **345 ca**. Tám cổng tĩnh đạt. Bản build
+  native đầu giữ làm bằng chứng tái hiện reducer Rust chặn NAV âm.
+  Bản cuối dùng lại reducer signed-deficit có sẵn của engine.
+  [Source JUnit](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/source/final.xml) ·
+  [ELF cuối](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/rust/wheel-identity.json).
+- Direct wheel đạt **2.118 ca** sau khi kiểm lại hai file fixture.
+  Có một skip dành cho wheel public 0.4.5 và 37 ca thuộc roster archive.
+  Wheel dựng từ sdist đạt **968 ca**. Mỗi vai trò chạy lại đủ 170 ca
+  trong hai file fixture. Lượt direct đầu giữ cả hai lỗi của kỳ vọng cũ.
+  Fixture multiplier DCA cấp cap ở close liền trước. Kiểm tra AST giữ
+  baseline lịch sử và ghim đúng một delta guard margin được duyệt.
+  Đối chiếu **1.722 đầu vào** cho thấy thay đổi đúng hai file test.
+  [Biên nhận nghiệm thu](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/candidate/qualification.json) ·
+  [Hash đầu vào kiểm lại](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/candidate/fixture-recheck-inputs.json).
+- Hai Core wheel trùng SHA-256, hai consumer CPython 3.12 nạp cùng ELF
+  `3b98003b69c997dc682d698478727a2c0fccca5f2af001fbb8c0c08cc464864f`.
+  Đối chứng quay lui dùng Core trước với ELF mới, giữ NAV 20.100 và
+  vị thế cuối bằng 0. Một worker qua `primus-build` và một luồng số.
+  Native build đỉnh 2.798.872 KiB RSS. Direct roster đỉnh 1.019.184 KiB RSS.
+  Cleanup thu hồi **446.255.104 byte** và **8.715 inode**. Hash wheel,
+  sdist, JUnit và log giữ lại đã đối chiếu.
+  [Rollback](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/candidate/rollback.json) ·
+  [Cleanup source](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/source/cleanup.json) ·
+  [Cleanup Rust](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/rust/cleanup.json) ·
+  [Cleanup installed](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/candidate/cleanup.json).
+
+DCA legacy giữ giả định range cho ladder đang đứng và stress đồng thời
+giữa các symbol. Q121/OMA tiếp tục dùng route chronology công khai khi
+cần định thứ tự. Package linear giữ margin preflight và khớp từng chân
+ở owner hiện hành. Phép kiểm typed atomic nhiều chân thuộc route
+native-currency. OMA giới hạn Nautilus close-bar ở hợp đồng multiplier 1.
+Parity venue/paper/live và signoff phát hành RI tiếp tục theo sổ của mỗi
+nhánh. [Quy tắc khớp](../docs/order_fill_policies.md) ·
+[Phạm vi Nautilus và package](../docs/endpoint.md#arbitrage) ·
+[Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md).
+
+Exit local đã đạt. Trình duyệt một lượt CI trên SHA/tree cuối gồm Core,
+Native Event API, Native Nightly và QMS Installed Candidate. Cổng CI cần
+biên nhận checkout đúng SHA/tree, kết luận các job và artifact của roster
+chịu ảnh hưởng. Quyết định phát hành có cổng riêng.
+[Gói CI](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/ci-submission.json).
