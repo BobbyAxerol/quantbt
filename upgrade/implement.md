@@ -87948,6 +87948,13 @@ inode, xác minh 14 tệp được giữ lại cùng hash cặp artifact.
 
 #### NEXT-07 · Sửa bảy điểm sau review cache và stat-arb
 
+**Goal.** Đưa khớp lệnh, funding và margin về đúng lịch và trạng thái tài khoản
+trên các route được kiểm. Các oracle theo bảng review liền trước và được chạy
+lại từ public ingress. Áp dụng quy tắc bằng chứng tại
+[guide NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) và hợp đồng tại
+[quy tắc khớp lệnh](../docs/order_fill_policies.md) và
+[tài liệu endpoint](../docs/endpoint.md#arbitrage).
+
 **Phạm vi đã duyệt.** Theo bảng lỗi ngay trên, sửa trên worktree NEXT-07
 từ `5bd74fb`. Q121 giữ cache, planner, matching, account và metrics.
 OMA giữ hợp đồng observation và chronology. RI/APF đối chiếu readback
@@ -87963,3 +87970,46 @@ giá trị deficit. MAC nhận bằng chứng theo route đã nghiệm thu.
 native tests chịu ảnh hưởng, sau đó kiểm hai Core wheel trên cùng ELF mới,
 ca restore và rollback có phạm vi rõ. Ghim SHA/tree và artifacts trước khi
 trình duyệt CI. [Inventory](../.maturin/next-07/pre-ci-event-tape-and-stat-arb-001/inventory.json).
+
+**Kết quả local.** `LOCAL_PASS_SCOPED`. Lịch lệch mốc giữa bị từ chối khi
+dùng cache V1/V2. V2 đợi close thật cho GTC và hủy IOC/FOK tại nến thiếu.
+V4/V5 từ chối tape prepared chưa có đủ OHLC. Stat-arb đợi đủ hai chân,
+dùng gross 2.200 cho lượng +2/−2 ở multiplier 10/1, kiểm lại admission sau
+funding 100 và đóng theo fill thực. Vốn 101 với post-fee equity bằng MM 100
+giữ NAV 101, phí 0 và vị thế 0. V1/V2 cho reduce-only đóng 8 lot còn lại
+khi MMR bằng 0 và giữ NAV −120 trong ledger và readback.
+[Oracle](../tests/q12116/test_next07_event_integrity.py).
+
+**Bằng chứng.** Kiểm 200 ca Python/Numba, 26
+ca source guard với 1.489 source
+member và 1.888 ca Rust đạt. Rust workspace có
+12 ca ignored theo cấu hình và Clippy strict qua. Fixture audit
+funding dùng khóa Short hợp lệ. Ba parser đọc nhóm trường Binance ADL,
+hedge và OKX liquidation theo đúng độ rộng đang công bố để qua Rust 1.100.
+Ca chronology cũ giữ kiểm tra calendar đầy đủ và cập nhật kỳ vọng chữ ký.
+Bằng chứng lỗi và lượt đối chiếu ban đầu được giữ trong thư mục nghiệm thu.
+
+| Vai trò Core 1.3.0 | Kết quả CPython 3.12 với cùng native ELF |
+|---|---|
+| Wheel trực tiếp | 725 ca đạt. Đạt đủ 49 ca mới. |
+| Wheel dựng từ sdist | 725 ca đạt. Đạt cùng roster và hash wheel. |
+
+Native 0.4.5 được build release offline cho Linux x86_64 của máy kiểm.
+Rollback dùng Core trước với ELF mới qua smoke portfolio. Core mới từ
+chối tape thưa khi cài cùng ELF trước. JUnit và import origin bao phủ
+matching, margin, checkpoint, receipt và readback theo roster.
+[Biên nhận nghiệm thu](../.maturin/next-07/pre-ci-event-tape-and-stat-arb-001/candidate/qualification.json) ·
+[Hash artifact](../.maturin/next-07/pre-ci-event-tape-and-stat-arb-001/candidate/artifacts.sha256).
+
+**Cleanup và gate kế tiếp.** Bốn lượt cleanup thu hồi theo quan sát
+1.393.385.472 byte và 11.225 inode. Hash log
+và artifact được đối chiếu lại. Bản dựng ghim `7ddbe064a563581135cf1885487c3b50a48a03f5` và tree
+`625b7d2610d3b26f34aff510193b2e9f9b6ceaf7`. Source runtime ghim ở `99642d56a22691b2a19ccf00b4298fd529aae431`. Roster installed ghim `8eb57cdca1949b0fcfaafc18321541b746a1f4cb` với duy nhất bản cập nhật ca chronology.
+Gói CI dùng SHA ghi biên nhận này với delta tài liệu so với roster đã kiểm.
+
+- Q121 giữ giới hạn của stat-arb legacy ở package preflight. Package
+  atomic có reserve và rollback thuộc route native typed.
+- Các claim parity venue, nghiệm thu phát hành và RI tiếp tục theo sổ Q121,
+  OMA và RI của NEXT-07. Nghiệm thu này dùng fixture tổng hợp.
+- Trình SHA/tree chính xác cho CI trước bước push hoặc chạy workflow.
+  [Gói duyệt CI](../.maturin/next-07/pre-ci-event-tape-and-stat-arb-001/ci-submission.json).
