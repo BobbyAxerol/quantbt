@@ -87462,3 +87462,49 @@ successor và review phạm vi các source guard trước khi đề nghị hoste
 CI. Các gate kinh tế MAC tiếp tục theo thứ tự trong unified plan.
 [Cleanup](../.maturin/next-07/domain-hmd-fixes-001/candidate/cleanup.json) ·
 [Đối chiếu cổng source](../.maturin/next-07/domain-hmd-fixes-001/candidate/hosted-source-guard.json).
+
+<a id="next-07-p00-domain-closures"></a>
+
+## NEXT-07 · Đóng bảy phát hiện khi rà MAC P00
+
+**Goal và phạm vi.** Đóng các phát hiện PF02, PF04, PF05, PF06,
+hai phần PF08 và thiếu trọn giờ HMD trên nền `2df20f1`. Q121 sở hữu
+admission, kết quả legacy và universe của close-target. Data/options
+sở hữu giá hedge theo giờ đóng nến. RI/APF nhận chuỗi funding chuẩn.
+MAC nhận evidence cho các phase tương ứng. So nguồn và owner với
+Q121 `95d4679`, RI `3000958`, OMA `26aaa56` và plan MAC `b522af2`.
+[P00 và guide](#mac-v05-p00) ·
+[Baseline tái hiện](../.maturin/mac-v05/p00-followup-001/observations.json) ·
+[Scope, overlap và budget](../.maturin/next-07/p00-domain-closures-001/inventory.json).
+
+| Guide, owner và nguồn | Public route, clock và exit |
+| --- | --- |
+| **PF05 · P05/P07/P08 · Q121 risk · `3616709`** | `portfolio()` kiểm equity sau phí và slippage trước khi tăng vị thế ở close. Vốn 101 cho equity sau phí bằng MM 100 nên giữ NAV 101, phí và turnover bằng 0. Vốn 100,99 từ chối. Vốn 101,01 nhận 10 hợp đồng. Ca equity-weight cũng từ chối tại đúng ngưỡng. [Target kernels](../src/quantbt/core/engine.py) |
+| **PF04 · P05/P07 · Q121 accounting · `3616709`** | MMR 0 và NAV âm kích hoạt reduce-only đến cuối phiên. Khi giá về 60, giảm đủ 8 hợp đồng, turnover đóng 480, NAV giữ −120. Kết quả lưu bar mất khả năng thanh toán và deficit. Kiểm legacy, native signal và native weight, cùng đối chứng mark hồi phục. [Oracle portfolio](../tests/test_portfolio_legacy_review_fixes.py) |
+| **PF02/PF06 · P07/P13 · Q121 và RI/APF · `3616709`** | `legacy_portfolio` giữ target và vị thế bằng 0 nếu tín hiệu market-neutral chỉ có một phía. Funding long/short tại fixing 08:00 xuất đúng +2/−2 ở `result.funding`. NAV là 998/1.002, khớp chuỗi đã ghi sổ. [Oracle legacy](../tests/test_portfolio_legacy_review_fixes.py) |
+| **PF08 · P01/P07/P09 · Q121 routing · `ec87106`** | Direct, prepared và WFO dùng cùng thứ tự universe. `symbols` trên lời gọi có ưu tiên, rồi đến cấu hình. Mặc định sắp theo mã. Hòa điểm, `[A, B]` chọn A và NAV 1.010, `[B, A]` chọn B và NAV 990. Từ chối tập vị thế thừa, thiếu hoặc trùng trước khi pack. Kiểm DataFrame, mapping, market superset và WFO prepared/scalar. [Oracle routing](../tests/test_phase16_prepared_service_context.py) |
+| **Thiếu giờ HMD · P00/P01 · data/options · `f99691d`** | Gamma spot/perpetual dùng close hoàn chỉnh khả dụng tại mỗi snapshot. Ca đủ dữ liệu dùng 120.000 ở 02:00, NAV cuối 100.080. Thiếu toàn bộ giờ đó báo lỗi trước hedge. Khi thiếu close khởi đầu, dùng option snapshot index cho cả lượt với nhãn provenance. [Oracle gamma](../tests/test_hmd_ohlcv_consumer.py) |
+
+**Exit local `PASS_SCOPED`.** Source
+`f99691dfcf81a8e38ef9ab88ae8c6dae15a452e4`, tree
+`39ef182b23d37268ad432476d73d16322db7f5c6`. Hai core wheel trùng byte
+với SHA-256 `ffcdc4c5845c782fe75783a2ba07eba55bb5e295120e9dc85e195c365a958821`,
+sdist `424c2286500416c585ebb6bc6e7e11538e924db953d2d452c5e1140e55d28ef9`.
+Cả hai cài offline cùng native 0.4.5 CP312, ELF
+`3719d91dd5233b5959808646a06093bc2f27db4eac7d14e8ab19667e543b9866`.
+Source lần lượt đạt 203, 56 và 58 ca. Installed đạt 309 ca trên
+direct và 57 ca trên rebuilt, gồm các oracle mới, kiểm sizing/phí
+trước đó và hồi quy BAR1M, restore, RI/APF, WFO và triangle trong scope.
+Tám cổng tĩnh đạt. Lượt khởi chạy installed đầu trỏ sai thư mục
+harness. Đã sửa và giữ log.
+[Ứng viên và JUnit](../.maturin/next-07/p00-domain-closures-001/candidate/qualification.json) ·
+[Log lần đầu](../.maturin/next-07/p00-domain-closures-001/candidate/installed-attempt-1/installed/direct-portfolio.log).
+
+**Cleanup và debt.** Một slot `primus-build`, installed 143,78 giây,
+peak 481.072 KiB. Qua bốn lượt cleanup, quan sát thêm 162.045.952 byte
+trống và 8.369 inode. Các artifact, JUnit và baseline giữ đúng hash.
+P00 tiếp tục khóa ma trận profile. P07/P09 còn đối chiếu lot/admission
+làm mất một phía market-neutral, tradability, data alignment và cache
+identity rộng hơn. QMS/Core còn cổng C02/E04 ghim source `08d2aa9`.
+[Cleanup ứng viên](../.maturin/next-07/p00-domain-closures-001/candidate/cleanup.json) ·
+[Cổng source đã tái hiện](../.maturin/mac-v05/p00-followup-001/source-guard.xml).
