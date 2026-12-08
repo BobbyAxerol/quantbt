@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.q121162.convergence_source_delta.v1",
   "base_commit": "08d2aa943cfbeef4061eb7d3acd60a8d5482f600",
-  "source_commit": "e522bd50c39933b78700274bee8e03945b622f7f",
+  "source_commit": "e016fce11e68639d157ff3647caf1d4074f44c8d",
   "scopes": [
     "src",
     "rust",
@@ -555,6 +555,10 @@
       "249c6aefe87c79b5be47e445017cf1a1c2789e1f2b83333abe0fcd58cf9f07ad",
       "cf69f29008851cf0deb3c049cb3a7cfca251a40b533b98b278b29306202366ca"
     ],
+    "src/quantbt/adapters/nautilus/backend.py": [
+      "bc29fac4b6925e4a4ea649331d180ba4d5993292992b22a639e449054a4a2fbc",
+      "c0ca97a2d1fd86543bef399bae85a5398f3107ec5618b0526634f479506f2171"
+    ],
     "src/quantbt/backends/_native_event_rust.py": [
       "855c9336ceace91968a7a2d1d9aa07bba35f7a8a04aae574e5d441441edfa033",
       "ed5c7a29c81a150dbc8504c8c1473d10e849068855456005994a1f39b5dffa7f"
@@ -605,11 +609,15 @@
     ],
     "src/quantbt/backends/native_portfolio.py": [
       "82f925d37a5c3d30de480c5a3bd2b66c80d8113e939da39eb954e9b7a08779a3",
-      "61ee219c0744fa394df9de69bde95142298d8dae833c6b8168d72f27b2a9202b"
+      "bf5bc6394fa8b00ce94aa00daa38617fb2b7d1797f7268603d0db19fb6ab149b"
+    ],
+    "src/quantbt/backends/native_vectorized.py": [
+      "2a5c454cc9dc6c8589cf7a1d093589af4918bb4fb997b3858705346d7c3cda94",
+      "018c93f4a95dd13c724c793d4a31cbe6d4331409e17966fdcf0b49774d919f75"
     ],
     "src/quantbt/backends/portfolio_reports.py": [
       "df7ef7c31d818129d7c560caabdb14455c107ab8ca52f8ea04ca9be626e65940",
-      "70666ada4d3a5644a399fa44aa9143ed369fa81ecced41cf1d78d17931d3daca"
+      "41826c7e862189141d8c343267b556ea432e2e526d2674d0b2f9af55f7a59793"
     ],
     "src/quantbt/benchmarks/README.md": [
       "86b7b3cdff9397b0042dd2d1ea5a4a81620c75fa9218aa2b34217776efd34c7b",
@@ -630,6 +638,10 @@
     "src/quantbt/core/binance_closeout.py": [
       null,
       "6ad168152c9af64858e2570ed63171f1621b4a9ab178df0c82db48c76510a306"
+    ],
+    "src/quantbt/core/capital_returns.py": [
+      null,
+      "a1e47c7f827e996a98c36ae9edf2c8f58ae07f0f5a2ba6e505f9e1cc6d827cf4"
     ],
     "src/quantbt/core/carry.py": [
       "a042319146d9250e5bb94d3e8d70096087e501104e310b63d82045d550dc954a",
@@ -771,6 +783,10 @@
       "4cc291a1cb4a1ef3dae7947b53df88e912162ecb107b45854dfd4ac9a0ec05b6",
       "4f473a99a6f6ff21a41ba42c82b5aa142bbb69ea8027e1ebcd77790d9253577f"
     ],
+    "src/quantbt/core/results.py": [
+      "0b031febfe9a8b42a07ae14c4db028b2d7af54f35cc1c6766efd55610af8694b",
+      "c31dca2516809ed94019544f3a61009541768190ac13c040165cca4c3954b037"
+    ],
     "src/quantbt/core/risk.py": [
       "ff85b0567816c0a1073023dd1d124981963b73c76b667b3dc2581bc091323d71",
       "dae13bb08f339512a8dad62c1dc699a351b1d430f55519e6d9132d5d413e02d9"
@@ -778,6 +794,10 @@
     "src/quantbt/core/strategy_inventory.py": [
       "9bf1abfec92acaebcfa26831182e707d191be28d41ef99b9e2275995d79b42f3",
       "22b9a60a3dfbcc72acb2c6cd6dd772d0db2fa8486c8ce0e3891cac136a6d1b6b"
+    ],
+    "src/quantbt/core/types.py": [
+      "53062b561afb285673d7460219423fee73c4374114be3b275dd0aa796b3db88c",
+      "20b49e0eea38e7d21ea74f78d40da60e17a7fc700342289af9ec9e0481c4a9da"
     ],
     "src/quantbt/core/venue_liquidation.py": [
       null,
@@ -829,11 +849,15 @@
     ],
     "src/quantbt/endpoint.py": [
       "18d4e583f9a49276270a0e1060299458bc9708081d658d0d18b5c56c0c546aa0",
-      "0f5c7f6301217f52da434d6e5e8acc0b7a035de3eb0b92ea991de189abd61997"
+      "3e3b4884affb14f49ebf4a30382418f235aeaab2bcdf5d709cf65ad4be220593"
     ],
     "src/quantbt/engines.py": [
       "4d132fa7c6c2fc101479efe80688b2b368e35b2c1903412bd7314e33ba8aa5db",
-      "c4755d4ec31a3fa5f8b3dddb4044fbbcfcd44082d3da38531a766d1bad9f6c57"
+      "1ab1407d092aeb750b80d98a6fd079f5a8d4fcdd2665a458b53ddd5b7d988314"
+    ],
+    "src/quantbt/metrics/performance.py": [
+      "1d340aeec1db97daa9524ce2219ab022309d4a82c3360af346d9b99a381a45aa",
+      "71c189c2b60d74d91e8aee76faba13d815cc2c61389c22bb757aa88b7cd3c9f2"
     ],
     "src/quantbt/optimization/financial_metric_work.py": [
       "46a671f3207f68816f637336ac58a2de3baa448c0f42bfd9a2c1bcddefb1b00b",
@@ -854,6 +878,10 @@
     "src/quantbt/optimization/meta_selection/model.py": [
       "8593c66442541779edd597ded08532ad7982bb1091f6e067f1f50ae85d063fa5",
       "aae80a5731a3f508080a6a89a2948116984127d2c9603022e88287c5444567a6"
+    ],
+    "src/quantbt/optimization/meta_selection/observer.py": [
+      "2e65e3d3d807e487653413fb3cee67c2ef9f080fb1a34e6b7e904c33f4e1b19c",
+      "a08fbce526f68da2c64cc5005f89cc6727413a0638e341dca4e7fc8639136055"
     ],
     "src/quantbt/optimization/meta_selection/persistence.py": [
       "01b65133756761b454873f4aeb724f19b251c4109a794e1df3f3c55c41f0a6b8",
@@ -905,11 +933,19 @@
     ],
     "src/quantbt/portfolio.py": [
       "af7714e391e437e4c18ba897414bb7e442115b8258d2cc616fffc36f63b7494c",
-      "51af302b08862d26407af94de48ec065bf0c6491334fac6951b0286ccd7e4d38"
+      "87b8c2043ce68d9f1f29bec47f2e756810e2a84676f01c412a5abe517d732547"
     ],
     "src/quantbt/preparation/native_event.py": [
       "8e09fd3959c68a034b7679bec3dc618f0e558ed2dff9b436ede1da06cce72848",
       "2ec68b1be5a3b8335432ae517cefa1eefe867be9bd46b5bfbae16f0ab022ace0"
+    ],
+    "src/quantbt/sizing/fast.py": [
+      "2c8aead7bf2f68537179e0220e7d9d90c31fc0f74c788bba37bdd62f5bea3e80",
+      "850223ecd1a5fe190f8dac685ce7d637d4b160036fe82daa89b87317a21bba3e"
+    ],
+    "src/quantbt/sizing/modes.py": [
+      "cf1f78a758d1900a869ca7974142abcd5951fb6a9be7c18c4d49af46595f2391",
+      "b86489a9d1b9920d2fc355c86683f8771c2acc6fcc1f4803f22248d401cd2f64"
     ],
     "src/quantbt/strategies/commands.py": [
       "93c4c38b8cb179c6173ac2d843239466fc6a3ac5f0f7f37aaae3a579c988abe4",
