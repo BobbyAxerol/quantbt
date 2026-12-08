@@ -86641,6 +86641,8 @@ theo scope active scalar. R04 toàn study và R05 tiếp tục theo sổ.
 [Biên nhận](../.maturin/next-07/wfo-active-qms-installed-001/qualification.json) ·
 [Cleanup](../.maturin/next-07/wfo-active-qms-installed-001/cleanup.json).
 
+<a id="next-07-ci-packet-deb93aa"></a>
+
 **Gói CI trình duyệt.** Ứng viên `deb93aab27215b4d2a6d2cd6474f551f794a47e2`,
 tree `2d3ee12c24a797870b0182a5dbd678eb062be6bf`.
 Runtime được xác minh tại `cabb6ae`. Roster hosted đã bao gồm các
@@ -87291,3 +87293,11 @@ Hồ sơ release SDK giữ PyArrow 24, test group APF dùng PyArrow 25
 theo hợp đồng riêng. Cổng tiếp theo của các nhánh nâng cấp theo
 các mục tương ứng trong sổ.
 [Cleanup receipt](../.maturin/hmd-migration-001/cleanup.json).
+
+**Hướng dẫn đi kèm gói cài.** README được khai báo trong sdist dùng
+cùng route HMD với benchmark đã nghiệm thu local. Bản release chứa
+HMD-01 cần core wheel và wheel dựng từ sdist trên SHA cuối, với
+installed smoke của reader và CLI chịu ảnh hưởng. Gói CI đã
+trình ở mốc `deb93aa` lưu bằng chứng của ứng viên tại mốc đó.
+[Benchmark README trong gói](../src/quantbt/benchmarks/README.md) ·
+[Gói CI NEXT-07](#next-07-ci-packet-deb93aa).
