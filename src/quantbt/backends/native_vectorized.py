@@ -27,6 +27,9 @@ from ..core.preprocessor import (
     validate_datetime,
 )
 from ..core.constraints import build_quantity_constraints, quantize_target_units_matrix
+from ..core.capital_returns import (
+    POSITIVE_CAPITAL_PREFIX, capital_prefix_returns, retain_capital_prefix_on_deficit,
+)
 from .linear_package_preflight import apply_package_margin_policy
 from ..core.results import BacktestResultV2, BacktestScalarScoreResult
 from ..core.schema import (
@@ -796,14 +799,19 @@ class NativeVectorizedBackend:
         if _scalar_score_trading_days is not None:
             from ..metrics.performance import compute_performance_metrics
 
-            returns_arr = np.zeros_like(equity_arr, dtype=np.float64)
-            if len(equity_arr) > 1:
-                returns_arr[1:] = np.divide(
-                    equity_arr[1:] - equity_arr[:-1],
-                    equity_arr[:-1],
-                    out=np.zeros(len(equity_arr) - 1, dtype=np.float64),
-                    where=equity_arr[:-1] != 0.0,
-                )
+            return_contract = None
+            if target_kind == "units" and self.config.account.maintenance_ratio == 0.0 and np.any(equity_arr <= 0.0):
+                return_contract = POSITIVE_CAPITAL_PREFIX
+                returns_arr = capital_prefix_returns(equity_arr)
+            else:
+                returns_arr = np.zeros_like(equity_arr, dtype=np.float64)
+                if len(equity_arr) > 1:
+                    returns_arr[1:] = np.divide(
+                        equity_arr[1:] - equity_arr[:-1],
+                        equity_arr[:-1],
+                        out=np.zeros(len(equity_arr) - 1, dtype=np.float64),
+                        where=equity_arr[:-1] != 0.0,
+                    )
             metrics = compute_performance_metrics(
                 timestamps=idx,
                 equity=equity_arr,
@@ -813,6 +821,7 @@ class NativeVectorizedBackend:
                 initial_capital=float(self.config.account.initial_capital),
                 liquidated=bool(liq_flag),
                 trading_days=int(_scalar_score_trading_days),
+                return_contract=return_contract,
             )
             final_positions = (
                 np.asarray(pos_arr[-1], dtype=np.float64).copy()
@@ -833,6 +842,7 @@ class NativeVectorizedBackend:
                     "target_runtime": "rust_direct_target_v1" if rust_payload is not None else "numba_units_v2",
                     "target_intent_kind": target_kind,
                     "native_target_execution": rust_execution_metadata,
+                    **({"return_contract": return_contract} if return_contract else {}),
                 },
             )
 
@@ -892,7 +902,7 @@ class NativeVectorizedBackend:
             metadata["_executed_account_attribution"] = attribution
             metadata["leg_pnl_authority"] = "executed_account_buffers_v1"
 
-        return BacktestResultV2(
+        result = BacktestResultV2(
             equity=equity,
             returns=returns,
             positions=positions,
@@ -908,6 +918,9 @@ class NativeVectorizedBackend:
             diagnostics=diagnostics,
             metadata=metadata,
         )
+        if target_kind == "units":
+            return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
+        return result
 
     def run_signals(
         self,
@@ -1104,24 +1117,28 @@ class NativeVectorizedBackend:
             raise TypeError("run_basis_arbitrage requires a BasisArbitrageSpec")
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
-        close_dict = align_series(closes, symbols, idx)
+        close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
             spec=spec,
             signal=signal,
-            closes=close_dict,
+            closes=observed,
             hedge_ratios=hedge_ratios,
+            defer_missing_closes=True,
+            first_executable_bar=1,
         )
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
-        plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
+        plan = self._apply_atomic_package_margin_policy(
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage, observed_closes=observed,
+        )
         basis_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         target_units = {symbol: plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
             datetime_index=idx,
             target_units=target_units,
-            closes=close_dict,
+            closes=closes,
             highs=highs,
             lows=lows,
             funding_rate=basis_funding,
@@ -1289,24 +1306,28 @@ class NativeVectorizedBackend:
 
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
-        close_dict = align_series(closes, symbols, idx)
+        close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
             spec=spec,
             signal=signal,
-            closes=close_dict,
+            closes=observed,
             hedge_ratios=hedge_ratios,
+            defer_missing_closes=True,
+            first_executable_bar=1,
         )
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
-        plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
+        plan = self._apply_atomic_package_margin_policy(
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage, observed_closes=observed,
+        )
         package_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         target_units = {symbol: plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
             datetime_index=idx,
             target_units=target_units,
-            closes=close_dict,
+            closes=closes,
             highs=highs,
             lows=lows,
             funding_rate=package_funding,
@@ -1376,6 +1397,7 @@ class NativeVectorizedBackend:
             self._leverage_mapping(leverage, [leg.symbol for leg in plan.spec.legs]),
             float(self.config.account.initial_capital), self.config.execution.slippage_rate,
             funding_rates=funding_rates, observed_closes=observed_closes,
+            maintenance_ratio=self.config.account.maintenance_ratio,
         )
 
     def _leverage_mapping(self, leverage, symbols: List[str]) -> Dict[str, float]:

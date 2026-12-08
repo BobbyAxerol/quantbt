@@ -43,8 +43,9 @@ Rules:
 
 - market orders use the observed close. A carried close can mark positions;
   an unobserved bar provides no executable price or wick;
-- if a bar has a close and a missing high or low, the close provides the
-  fallback for that bound. Previous wicks expire with their bar;
+- if a bar has an observed close, V1/V2 use it for a missing, nonpositive or
+  nonfinite high/low bound. Previous wicks expire with their bar. V4/V5
+  require valid observed OHLC on direct and prepared inputs;
 - buy market price includes positive slippage, sell market price includes
   negative slippage;
 - buy limits fill when `Low <= limit_price`;
@@ -87,6 +88,10 @@ exposure. With a zero maintenance ratio, V1 and V2 can execute a reduce-only
 order against an account already in deficit. The result preserves signed NAV
 through the close and computes returns through the first nonpositive valuation.
 
+V4/V5 with strategy inventory scope OCO by strategy owner and group ID.
+Two owners can reuse a group name. A fill cancels only the siblings of the
+same owner, including after a valid replacement.
+
 ## DCA Ladder
 
 Use `hedge_type="dca_ladder"` when `Position` is a structural level, not a
@@ -100,8 +105,15 @@ Example level semantics:
 - `6`: base + five safety orders allowed;
 - negative values represent short ladders.
 
-Safety orders are detected from `High`/`Low` and filled at their grid trigger
-price. Multiple levels can fill in the same bar.
+The DCA close-ingress contract fills new bases and signal exits at Close.
+Only a ladder and safety cap already in force can use the current range.
+Standing take-profit orders retain priority. Safety limits fill at their
+grid trigger and multiple enabled levels can fill in one bar.
+
+`dca_allow_same_bar_exit` allows a take-profit touch after a standing safety
+fill under the unordered range policy. A new base first exposes its TP and
+position to subsequent observations. Increases require positive
+maintenance headroom after costs.
 
 ## Typed Financial Parent Policies (Q121-10 Candidate)
 

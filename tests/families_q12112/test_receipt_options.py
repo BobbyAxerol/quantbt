@@ -8,9 +8,9 @@ from quantbt.core.order_execution import OrderExecutionBundle, OrderExecutionPro
 
 from .receipt_options import (
     PILOT_CONTRACT, PILOT_REGISTRY, inverse_request, joint_request,
-    option_request, receipt_request,
+    option_request, receipt_request, scheduled,
 )
-from .support import balances, position, run
+from .support import balances, command, opportunity, position, run
 
 
 def positions(result):
@@ -211,14 +211,24 @@ def test_inverse_wallet_and_upl_whole_value_before_and_after_settlement(spot_val
     assert not result.metadata["matching_certified"]
 
 
-def test_inverse_modeled_orders_fail_early_without_product_as_spot_fallback():
+@pytest.mark.parametrize("submit", (False, True))
+def test_inverse_modeled_order_reject_cannot_post_spot_economics(submit):
     value = inverse_request()
+    prior = replay(value)
     bundle = OrderExecutionBundle(profile=OrderExecutionProfile(
         revision=12112, maximum_orders=8, maximum_reports_per_order=8,
         maximum_commands_per_callback=8, submit_latency_ns=0, cancel_latency_ns=0,
         amend_latency_ns=0, feedback_latency_ns=0), instruments=(position(0, 0),))
-    with pytest.raises(ValueError, match="inverse order arithmetic unsupported"):
-        run(replace(value, order_bundle=bundle))
+    if submit:
+        close = command(0, 0, 1, 1, price=100, tif="ioc", reduce_only=True)
+        bundle = replace(bundle, scheduled_commands=(scheduled(close, 4, 99001),),
+                         opportunities=(opportunity(0, 0, 1, 5, 100, 1),))
+    result = run(replace(value, order_bundle=bundle))
+    assert result.native.order_execution.original_fill_count == 0
+    assert result.native.order_execution.rejected_count == int(submit)
+    assert positions(result) == positions(prior) == {(0, 0): -1}
+    assert balances(result) == balances(prior)
+    assert result.nav == prior.nav == pytest.approx(100.)
 
 
 def test_registry_keeps_generic_scope_and_inverse_execution_gap_visible():

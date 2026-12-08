@@ -407,7 +407,8 @@ def _engine_dca_ladder(
 
     Base orders and signal-zero exits execute as market-at-close with
     market_slippage. Safety orders and take-profit exits are limit fills at
-    their trigger prices when High/Low touches them.
+    their trigger prices when High/Low touches them after they are enabled.
+    A close instruction cannot activate an order against the range already seen.
     """
     equity_curve = np.zeros(n_bars, dtype=np.float64)
     pos_out      = np.zeros((n_bars, n_syms), dtype=np.float64)
@@ -482,7 +483,7 @@ def _engine_dca_ladder(
             equity_curve[i] = 0.0
             continue
 
-        # 4. Execute structural DCA state.
+        # 4. Work the ladder and cap already in force during the range.
         for s in range(n_syms):
             c  = closes[i, s]
             hi = highs[i, s]
@@ -491,18 +492,6 @@ def _engine_dca_ladder(
 
             if c <= 0.0 or cs <= 0.0:
                 continue
-
-            raw_sig = signals[i, s]
-            desired_side = 0
-            if raw_sig > 0.0:
-                desired_side = 1
-            elif raw_sig < 0.0:
-                desired_side = -1
-
-            desired_level = int(abs(raw_sig))
-            max_level = max_safety_orders + 1
-            if desired_level > max_level:
-                desired_level = max_level
 
             # Existing ladder TP has priority over a later close/flip signal.
             if current_lvl[s] > 0 and take_profit_pct[s] > 0.0:
@@ -526,57 +515,14 @@ def _engine_dca_ladder(
                     anchor_price[s] = 0.0
                     avg_entry[s] = 0.0
 
-            # Signal-side change or signal flat closes the existing ladder.
-            if current_lvl[s] > 0 and desired_side != current_side[s]:
-                delta = -current_pos[s]
-                exec_p = c
-                if delta > 0.0:
-                    exec_p = c * (1.0 + market_slippage)
-                elif delta < 0.0:
-                    exec_p = c * (1.0 - market_slippage)
-                fee_cost = abs(delta) * exec_p * cs * fee_rate
-                equity += delta * (c - exec_p) * cs - fee_cost
-                current_pos[s] = 0.0
-                current_side[s] = 0
-                current_lvl[s] = 0
-                anchor_price[s] = 0.0
-                avg_entry[s] = 0.0
-
-            if desired_side == 0 or desired_level == 0:
+            prior_signal = signals[i - 1, s]
+            if current_lvl[s] == 0 or prior_signal * current_side[s] <= 0.0:
                 continue
-
+            standing_level = int(min(abs(prior_signal), max_safety_orders + 1))
             filled_this_bar = False
-            started_this_bar = False
-
-            # Base order: market-at-close when a cycle starts.
-            if current_lvl[s] == 0:
-                delta = desired_side * base_notional[s] / (c * cs)
-                exec_p = c * (1.0 + market_slippage if delta > 0.0 else 1.0 - market_slippage)
-                delta = _quantize_signed_qty(delta, exec_p, cs, qty_steps[s], min_qtys[s], min_notionals[s])
-                if delta == 0.0:
-                    continue
-
-                cur_im = 0.0
-                for k in range(n_syms):
-                    cur_im += abs(current_pos[k]) * closes[i, k] * contract_sizes[k] / leverage
-                avail = equity - cur_im
-                im_needed = abs(delta) * exec_p * cs / leverage
-
-                fee_cost = abs(delta) * exec_p * cs * fee_rate
-                slip_cost = abs(delta) * abs(exec_p - c) * cs
-
-                if im_needed + fee_cost + slip_cost <= avail:
-                    equity += delta * (c - exec_p) * cs - fee_cost
-                    current_pos[s] = delta
-                    current_side[s] = desired_side
-                    current_lvl[s] = 1
-                    anchor_price[s] = exec_p
-                    avg_entry[s] = exec_p
-                    filled_this_bar = True
-                    started_this_bar = True
 
             # Safety orders: limit fills at the structural grid prices.
-            while current_lvl[s] > 0 and current_lvl[s] < desired_level and not started_this_bar:
+            while current_lvl[s] > 0 and current_lvl[s] < standing_level:
                 next_level = current_lvl[s] + 1
                 ao_idx = next_level - 2
 
@@ -610,14 +556,18 @@ def _engine_dca_ladder(
                 if delta == 0.0:
                     break
 
-                cur_im = 0.0
+                current_gross = 0.0
                 for k in range(n_syms):
-                    cur_im += abs(current_pos[k]) * closes[i, k] * contract_sizes[k] / leverage
-                avail = equity - cur_im
+                    current_gross += abs(current_pos[k]) * closes[i, k] * contract_sizes[k]
+                trigger_gross = current_gross + abs(current_pos[s]) * (trigger - c) * cs
+                trigger_equity = equity + current_pos[s] * (trigger - c) * cs
+                avail = trigger_equity - trigger_gross / leverage
                 im_needed = abs(delta) * trigger * cs / leverage
                 fee_cost = abs(delta) * trigger * cs * fee_rate
+                projected_equity = trigger_equity - fee_cost
+                projected_mm = (trigger_gross + abs(delta) * trigger * cs) * maint_ratio
 
-                if im_needed + fee_cost > avail:
+                if im_needed + fee_cost > avail or projected_equity <= projected_mm:
                     break
 
                 old_abs = abs(current_pos[s])
@@ -628,11 +578,11 @@ def _engine_dca_ladder(
                 current_lvl[s] = next_level
                 filled_this_bar = True
 
-            # Take-profit: limit exit from weighted average entry.
+            # Opt-in policy for TP after a standing safety fill in this range.
             if (
                 current_lvl[s] > 0
                 and take_profit_pct[s] > 0.0
-                and (allow_same_bar_exit or not filled_this_bar)
+                and allow_same_bar_exit and filled_this_bar
             ):
                 tp = avg_entry[s] * (
                     1.0 + take_profit_pct[s] if current_side[s] > 0
@@ -654,11 +604,96 @@ def _engine_dca_ladder(
                     anchor_price[s] = 0.0
                     avg_entry[s] = 0.0
 
-        # 5. Conservative post-fill liquidation on same-bar extremes.
+        # Stress standing fills before admitting instructions at the close.
         if _dca_check_liquidation(
             n_syms, i, equity, current_pos, highs, lows, closes,
             contract_sizes, maint_ratio
         ):
+            liq_flag = True
+            liq_idx  = i
+            equity   = 0.0
+            for s in range(n_syms):
+                current_pos[s] = 0.0
+                current_side[s] = 0
+                current_lvl[s] = 0
+                pos_out[i, s] = 0.0
+                level_out[i, s] = 0.0
+            equity_curve[i] = 0.0
+            continue
+
+        # 5. Apply the current close instruction after the intrabar range.
+        for s in range(n_syms):
+            c = closes[i, s]
+            cs = contract_sizes[s]
+            if c <= 0.0 or cs <= 0.0:
+                continue
+
+            raw_sig = signals[i, s]
+            desired_side = 0
+            if raw_sig > 0.0:
+                desired_side = 1
+            elif raw_sig < 0.0:
+                desired_side = -1
+
+            desired_level = int(abs(raw_sig))
+            max_level = max_safety_orders + 1
+            if desired_level > max_level:
+                desired_level = max_level
+
+            # Signal-side change or signal flat closes the existing ladder.
+            if current_lvl[s] > 0 and desired_side != current_side[s]:
+                delta = -current_pos[s]
+                exec_p = c
+                if delta > 0.0:
+                    exec_p = c * (1.0 + market_slippage)
+                elif delta < 0.0:
+                    exec_p = c * (1.0 - market_slippage)
+                fee_cost = abs(delta) * exec_p * cs * fee_rate
+                equity += delta * (c - exec_p) * cs - fee_cost
+                current_pos[s] = 0.0
+                current_side[s] = 0
+                current_lvl[s] = 0
+                anchor_price[s] = 0.0
+                avg_entry[s] = 0.0
+
+            if desired_side == 0 or desired_level == 0:
+                continue
+
+            # Base order: market-at-close when a cycle starts.
+            if current_lvl[s] == 0:
+                delta = desired_side * base_notional[s] / (c * cs)
+                exec_p = c * (1.0 + market_slippage if delta > 0.0 else 1.0 - market_slippage)
+                delta = _quantize_signed_qty(delta, exec_p, cs, qty_steps[s], min_qtys[s], min_notionals[s])
+                if delta == 0.0:
+                    continue
+
+                current_gross = 0.0
+                for k in range(n_syms):
+                    current_gross += abs(current_pos[k]) * closes[i, k] * contract_sizes[k]
+                avail = equity - current_gross / leverage
+                im_needed = abs(delta) * exec_p * cs / leverage
+
+                fee_cost = abs(delta) * exec_p * cs * fee_rate
+                slip_cost = abs(delta) * abs(exec_p - c) * cs
+
+                projected_equity = equity - fee_cost - slip_cost
+                projected_mm = (current_gross + abs(delta) * c * cs) * maint_ratio
+                if im_needed + fee_cost + slip_cost <= avail and projected_equity > projected_mm:
+                    equity = projected_equity
+                    current_pos[s] = delta
+                    current_side[s] = desired_side
+                    current_lvl[s] = 1
+                    anchor_price[s] = exec_p
+                    avg_entry[s] = exec_p
+
+        # Revalue the remaining book at close after posting close fills.
+        close_maint_req = 0.0
+        for s in range(n_syms):
+            p = current_pos[s]
+            if p != 0.0:
+                close_maint_req += abs(p) * closes[i, s] * contract_sizes[s] * maint_ratio
+
+        if close_maint_req > 0.0 and equity <= close_maint_req:
             liq_flag = True
             liq_idx  = i
             equity   = 0.0

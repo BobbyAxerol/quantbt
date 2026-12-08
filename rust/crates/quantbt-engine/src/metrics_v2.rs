@@ -268,7 +268,7 @@ impl OnlineMetricReducerV2 {
     /// Used by the legacy zero-maintenance account, which reports a signed
     /// deficit even after exposure is reduced to zero.
     #[must_use]
-    pub(crate) fn with_signed_deficit(mut self, enabled: bool) -> Self {
+    pub fn with_signed_deficit(mut self, enabled: bool) -> Self {
         self.signed_deficit = enabled;
         self
     }

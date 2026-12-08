@@ -88085,3 +88085,36 @@ Review đã hoàn tất. Kết quả yêu cầu sửa trước khi trình duyệ
 `ef2cc2d`. Gói sửa kế tiếp gồm các mục trên và ba fixture đỏ. Exit gồm
 các oracle hồi quy theo route, cash/phí/NAV và giới hạn scope, JUnit trên
 artifact ứng viên, rollback, cleanup và SHA/tree để duyệt CI.
+
+### NEXT-07 · Gói sửa endpoint trước CI
+
+Gói đã duyệt gồm NEXT07-EP-01 đến EP-07 và ba fixture ở mục rà soát
+ngay trên. Nền `76baf0b72c6e2d4fb9699853fd65b3bdd20c3d65`, tree
+`c796528182234519eb54c37f1eced79325a88204`. Dùng fixture tổng hợp và
+kế thừa native ELF khi đối chiếu Rust và build recipe trùng. Q121 giữ
+matching và ledger, OMA giữ clock và adapter, RI/APF kiểm lại readback
+và MAC tiếp nhận các route đã đạt. Tip đối chiếu Q121 `95d4679`, OMA
+`26aaa56`, RI `3000958`, MAC `f83590b`.
+[Guide NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
+[Hợp đồng endpoint](../docs/endpoint.md) ·
+[Quy tắc khớp](../docs/order_fill_policies.md) ·
+[Biên nhận tái hiện](../.maturin/next-07/pre-ci-endpoint-execution-audit-001/candidate/confirmed/targeted.json).
+
+| Mục | Quy tắc và exit |
+|---|---|
+| EP-01 | Wick thiếu hoặc ngoài miền dùng Close quan sát được trong V1/V2. Owner V4/V5 vẫn kiểm OHLC thực. Kiểm cả raw/prepared, wick không phát sinh fill và GTC còn quyền khớp ở wick hợp lệ. |
+| EP-02 | DCA chỉ xét wick cho ladder đã có trước Close. Safety dùng cap đã có hiệu lực và base mới qua admission sau phí. Kiểm cả ngưỡng maintenance, tín hiệu hạ cap, TP và wick trước entry. |
+| EP-03 | Package chỉ chuyển target khi mọi chân có giá thực ở cùng mốc. Giá carry dùng định giá. Kiểm dòng vắng và NaN, chân lệnh, giá, phí và NAV. |
+| EP-04 | Mô hình stat-arb MMR bằng 0 cho phép giảm vị thế thực từ NAV âm và ghi đủ phí, funding và NAV âm. Kiểm cả phí 0, phí dương và control mở thêm bị chặn. |
+| EP-05 | V4 dùng định danh OCO theo owner khi bật strategy inventory. Kiểm REPLACE tăng lượng và lệnh owner khác, thứ tự, tiền và ca REPLACE bị từ chối giữ alias cũ. |
+| EP-06–07 | Nautilus nhận OHLCV và runtime volume thật, từ chối multiplier ngoài profile và trả kết quả tài khoản phẳng có NAV cho tín hiệu toàn 0. Kiểm basis/stat-arb, đối chứng adapter và hai fixture adapter cũ. |
+| COIN-M | Bundle rỗng giữ state. Lệnh thực ngoài profile bị reject. Kiểm cùng một ledger và giữ ca IOC/GTC hợp lệ. |
+
+Exit gồm oracle theo từng route và chế độ chuẩn bị, bộ test chịu ảnh
+hưởng, readback và rollback trên artifact đã ghim, receipt cleanup
+và SHA/tree ứng viên local. Một worker qua `primus-build`, một luồng số,
+budget 2 GiB, chừa 5 GiB và 100.000 inode. Giữ hash, JUnit, wheel,
+sdist và evidence cũ theo [runbook cleanup](../docs/BUILD_TEST_CLEANUP.md).
+Các giới hạn phát hiện thêm ghi theo route, owner, oracle và điều kiện
+đóng tại mục kết quả. Hosted CI chờ phê duyệt trên SHA/tree mới.
+[Inventory](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/inventory.json).

@@ -421,6 +421,9 @@ class BacktestEngine:
                 ),
             },
         )
+        if self._is_dca_ladder:
+            from .core.ohlcv_sequence_notice import DCA_CLOSE_INGRESS
+            self._result.metadata["execution_contract_id"] = DCA_CLOSE_INGRESS
         return self._result
 
     @property

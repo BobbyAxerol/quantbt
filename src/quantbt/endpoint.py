@@ -398,8 +398,8 @@ class EndpointConfig:
             from .core.order_group_policy import require_chronological_owner
             require_chronological_owner(self.portfolio_execution.chronology,self.native_backend,self.reactive_runtime)
         if self.mode.lower().strip() == "dca_ladder" or str(self.sizing).lower().strip() in {"dca_ladder","dca"}:
-            from .core.ohlcv_sequence_notice import warn_legacy_sequence
-            warn_legacy_sequence("dca_ladder_legacy_v1")
+            from .core.ohlcv_sequence_notice import DCA_CLOSE_INGRESS, warn_legacy_sequence
+            warn_legacy_sequence(DCA_CLOSE_INGRESS)
         if self.mode.lower().strip() in {"native_event_dca_grid","nautilus_dca_grid"}:
             if getattr(self.structured_order_spec,'cycle_policy','static_legacy')!='static_legacy':
                 if native_candle:
@@ -1975,7 +1975,7 @@ class QuantBTEndpoint:
                 "route": "run_basis_arbitrage",
                 "sizing": "target_notional_to_base_qty or target_base_qty; linear contracts only",
                 "account_profile": "legacy_linear_gross_cross",
-                "limits": "linear legs; zero borrow/yield; Nautilus package validation only",
+                "limits": "linear legs; zero borrow/yield; Nautilus close-bar validation requires unit multipliers",
             },
             "FamilyExecutionSpec": {
                 "status": "opt_in_local_source_candidate",
@@ -1994,7 +1994,7 @@ class QuantBTEndpoint:
                 "route": "run_stat_arb_pair_arbitrage",
                 "sizing": "target_gross_notional; optional dynamic hedge_ratios",
                 "account_profile": "legacy_linear_gross_cross",
-                "limits": "linear legs; zero borrow/yield; Nautilus package validation only",
+                "limits": "linear legs; zero borrow/yield; Nautilus close-bar validation requires unit multipliers",
             },
             "CalendarSpreadSpec": {
                 "status": "supported",
@@ -4230,7 +4230,7 @@ class QuantBTEndpoint:
             lows=lows,
             datetime_index=datetime_index,
             symbols=symbols or spec_symbols,
-            preserve_observations=isinstance(spec, StatArbPairSpec) and backend != "nautilus",
+            preserve_observations=True,
         )
         if backend == "nautilus":
             if not isinstance(spec, (BasisArbitrageSpec, StatArbPairSpec)):
@@ -4238,6 +4238,7 @@ class QuantBTEndpoint:
             result = self._run_nautilus_arbitrage(
                 spec=spec,
                 signal=sig,
+                data=data if closes is None else None,
                 close_map=close_map,
                 high_map=high_map,
                 low_map=low_map,
@@ -4663,22 +4664,34 @@ class QuantBTEndpoint:
         self.result = result
         return result
 
-    def _run_nautilus_arbitrage(self, spec, signal, close_map, high_map, low_map, idx, hedge_ratios):
-        from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
-
+    def _run_nautilus_arbitrage(self, spec, signal, data, close_map, high_map, low_map, idx, hedge_ratios):
         symbols = [leg.symbol for leg in spec.legs]
+        contract_sizes = self.config.contract_size
+        if isinstance(contract_sizes, dict):
+            configured_sizes = (contract_sizes.get(symbol, 1.0) for symbol in symbols)
+        else:
+            configured_sizes = () if contract_sizes is None else (contract_sizes,)
+        if any(float(leg.contract_size) != 1.0 for leg in spec.legs) or any(
+            float(size) != 1.0 for size in configured_sizes
+        ):
+            raise NotImplementedError("Nautilus close-bar arbitrage requires unit contract multipliers")
+        bars, marks, volume_sources = _prepare_nautilus_close_bars(
+            data, close_map, high_map, low_map, symbols, idx,
+        )
+        observed = {symbol: bars[symbol]["close"] for symbol in symbols}
         if isinstance(spec, BasisArbitrageSpec):
             plan = build_arbitrage_order_plan(
                 datetime_index=idx,
                 spec=spec,
                 signal=signal,
-                closes=close_map,
+                closes=observed,
                 hedge_ratios=hedge_ratios,
+                defer_missing_closes=True,
             )
             extra_metadata = {
                 "spread_report": NativeVectorizedBackend(
                     NativeVectorizedConfig(account=self.config.account, execution=self.config.execution)
-                )._basis_spread_report(idx, spec, close_map, plan.target_units),
+                )._basis_spread_report(idx, spec, marks, plan.target_units),
                 "package_rejection_report": plan.rejection_report,
             }
         elif isinstance(spec, StatArbPairSpec):
@@ -4696,7 +4709,7 @@ class QuantBTEndpoint:
                 datetime_index=idx,
                 basket=basket,
                 signal=signal,
-                closes=close_map,
+                closes=observed,
                 hedge_ratios=hedge_ratios,
                 order_type=OrderType.MARKET,
                 tif=TimeInForce.IOC,
@@ -4711,32 +4724,21 @@ class QuantBTEndpoint:
         else:
             raise NotImplementedError(f"Nautilus arbitrage does not support {type(spec).__name__}")
 
-        data = _frames_from_symbol_maps(close_map, high_map, low_map, symbols)
-        config = self.config.nautilus_config
-        if config is None:
-            config = NautilusBackendConfig(
-                timeframe=str(self.config.metadata.get("timeframe", "1h")),
-                starting_balance=self.config.account.initial_capital,
-                trade_notional=0.0,
-                sizing_mode="notional",
-            )
-        else:
-            config = replace(
-                config,
-                starting_balance=self.config.account.initial_capital,
-                trade_notional=0.0,
-                sizing_mode="notional",
-            )
-        self.engine = NautilusBacktestEngine(config)
-        result = self.engine.run_order_packages(
-            data=data,
+        result = self._run_nautilus_package_orders(
+            data=bars,
             orders=plan.orders,
             symbols=symbols,
+            valuation_closes=marks,
+            resolve_market_targets=all(
+                order.order_type is OrderType.MARKET and order.tif is TimeInForce.IOC
+                for order in plan.orders
+            ),
             params={
                 "arb_id": spec.arb_id,
                 "arb_type": spec.arb_type.value,
                 "arbitrage_plan": plan,
                 "package_target_units": plan.target_units,
+                "nautilus_bar_volume_source": volume_sources,
                 **extra_metadata,
             },
         )
@@ -6730,6 +6732,8 @@ def _empty_nautilus_preflight_result(
         returns=returns,
         positions=positions,
         closes=pd.DataFrame(closes, index=idx),
+        fees=pd.Series(0.0, index=idx, name="fees"),
+        funding=pd.Series(0.0, index=idx, name="funding"),
         symbols=symbol_list,
         initial_capital=float(account.initial_capital),
         leverage=float(account.leverage),

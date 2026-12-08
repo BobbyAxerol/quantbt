@@ -514,6 +514,9 @@ def build_arbitrage_order_plan(
     closes: Dict[str, pd.Series],
     hedge_ratios: Optional[Dict[str, pd.Series]] = None,
     min_abs_delta: float = 1e-12,
+    *,
+    defer_missing_closes: bool = False,
+    first_executable_bar: int = 0,
 ) -> ArbitragePlan:
     """
     Convert a scalar arbitrage signal into package leg orders.
@@ -525,6 +528,7 @@ def build_arbitrage_order_plan(
     * package precision/min-notional rejects are explicit;
     * atomic policy rejects the whole package;
     * best-effort policy keeps valid legs and records rejected legs.
+    * execution routes may defer transitions until all legs have an observation.
     """
     if min_abs_delta < 0.0:
         raise ValueError("min_abs_delta must be >= 0")
@@ -535,8 +539,13 @@ def build_arbitrage_order_plan(
         missing = sorted(set(symbols) - set(closes.keys()))
         raise ValueError(f"missing closes for arbitrage legs: {missing}")
 
-    close_dict = align_series(closes, symbols, idx)
-    _validate_plan_market_data(close_dict, symbols, idx)
+    close_dict = align_series(closes, symbols, idx, forward_fill=False)
+    if defer_missing_closes:
+        close_frame = pd.DataFrame(close_dict, index=idx)
+        tradable = (np.isfinite(close_frame) & (close_frame > 0.)).to_numpy()
+    else:
+        _validate_plan_market_data(close_dict, symbols, idx)
+        tradable = np.ones((len(idx), len(symbols)), dtype=bool)
     _reject_unsupported_contract_sizing(spec)
     sig = _align_signal(signal, idx)
     ratio_dict = _build_ratio_series(spec, hedge_ratios, symbols, idx)
@@ -548,12 +557,20 @@ def build_arbitrage_order_plan(
     target_rows = []
     ratio_rows = []
 
-    for ts in idx:
+    for bar, ts in enumerate(idx):
         raw_signal = float(sig.loc[ts])
         if abs(raw_signal) < min_abs_delta:
             raw_signal = 0.0
 
-        changed = abs(raw_signal - current_signal) > min_abs_delta
+        changed = bar >= first_executable_bar and abs(raw_signal - current_signal) > min_abs_delta
+        if changed and not tradable[bar].all():
+            rejections.append(PackageRejection(
+                timestamp=ts,
+                arb_id=spec.arb_id,
+                reason="missing_execution_close",
+                failed_legs=tuple(symbol for symbol, seen in zip(symbols, tradable[bar]) if not seen),
+            ))
+            changed = False
         if changed:
             target_units = _compute_target_units(spec, raw_signal, symbols, ts, close_dict, ratio_dict)
             failed = _validate_target_units(spec, target_units, ts, close_dict)

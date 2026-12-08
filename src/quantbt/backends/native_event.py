@@ -1149,7 +1149,7 @@ class _NativeEventReactiveSession:
         self.total_turnover = 0.0
         self._bar_outcome_journal = None
         self.children_by_parent_id: Dict[str, List[_ReactiveOrderState]] = {}
-        self.members_by_oco_group: Dict[str, List[_ReactiveOrderState]] = {}
+        self.members_by_oco_group: Dict[tuple[Optional[str], str], List[_ReactiveOrderState]] = {}
         self.closed_order_groups: set[tuple[str,str]] = set()
         self.actual_fill_groups = {}
         from ..core.strategy_inventory import StrategyInventoryBook
@@ -1570,11 +1570,6 @@ class _NativeEventReactiveSession:
             return None
         aliases = tuple(alias for alias in dict.fromkeys((*aliases, command.order_id)) if alias)
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
-            if command.oco_group_id and any(s is not replacing and self._is_pending(s) and
-                    s.command.oco_group_id==command.oco_group_id and
-                    s.command.strategy_id!=command.strategy_id for s in self.pending):
-                self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=11)
-                return None
             if len(self.inventory_order_owners)+len(aliases)>self.strategy_inventory.limit:
                 raise ValueError('strategy inventory order owner capacity exceeded before placement')
         if self._parent_attachment_rejected(command, aliases):
@@ -1615,8 +1610,9 @@ class _NativeEventReactiveSession:
             self.id_to_order[alias] = state
         if command.parent_order_id and state.waiting_parent:
             self.children_by_parent_id.setdefault(command.parent_order_id, []).append(state)
-        if command.oco_group_id:
-            self.members_by_oco_group.setdefault(command.oco_group_id, []).append(state)
+        group = self._oco_key(command)
+        if group is not None:
+            self.members_by_oco_group.setdefault(group, []).append(state)
         if command.expires_at is not None and self.chronology is None:
             expiry_bar = max(self._expiry_bar(command.expires_at), int(bar) + 1)
             if self.window.start <= expiry_bar < self.window.end:
@@ -1818,18 +1814,24 @@ class _NativeEventReactiveSession:
         if (filled.command.owned_protection is not None and filled.command.reduce_only
                 and self.strategy_inventory.quantity(filled.command.strategy_id,filled.symbol_col)!=0):
             return
-        group = filled.command.oco_group_id
-        if not group:
+        group = self._oco_key(filled.command)
+        if group is None:
             return
         siblings = self.members_by_oco_group.get(group, ())
         for sibling in tuple(siblings):
             if sibling is filled:
                 continue
-            if self._is_pending(sibling) and sibling.command.oco_group_id == group:
+            if self._is_pending(sibling):
                 self._cancel_state(bar, sibling, "cancel", ORDER_STATUS_CANCELED, filled.command)
         self.members_by_oco_group[group] = [sibling for sibling in siblings if self._is_pending(sibling)]
         if not self.members_by_oco_group[group]:
             self.members_by_oco_group.pop(group, None)
+
+    def _oco_key(self, command: OrderCommand) -> Optional[tuple[Optional[str], str]]:
+        if not command.oco_group_id:
+            return None
+        owner = command.strategy_id if self.strategy_inventory is not None and self.strategy_inventory.enabled else None
+        return owner, command.oco_group_id
 
     def _expire_orders(self, bar: int) -> None:
         for state in tuple(self.expiry_by_bar.pop(int(bar), ())):
@@ -1986,8 +1988,8 @@ class _NativeEventReactiveSession:
                 self.children_by_parent_id[parent_id] = children
             else:
                 self.children_by_parent_id.pop(parent_id, None)
-        group = state.command.oco_group_id
-        if group and group in self.members_by_oco_group:
+        group = self._oco_key(state.command)
+        if group is not None and group in self.members_by_oco_group:
             members = [member for member in self.members_by_oco_group[group] if member is not state and self._is_pending(member)]
             if members:
                 self.members_by_oco_group[group] = members
@@ -7761,10 +7763,15 @@ class NativeEventBackend:
         )
 
         targets = tuple(order.metadata["target_units"] for order in arb_plan.orders)
+        reductions = tuple(
+            target * order.metadata["previous_units"] >= 0.
+            and abs(target) < abs(order.metadata["previous_units"])
+            for order, target in zip(arb_plan.orders, targets)
+        )
         result = self.run_orders(
             datetime_index=idx,
-            orders=tuple(replace(order, reduce_only=target == 0.)
-                         for order, target in zip(arb_plan.orders, targets)),
+            orders=tuple(replace(order, reduce_only=reduction)
+                         for order, reduction in zip(arb_plan.orders, reductions)),
             closes=closes,
             highs=highs,
             lows=lows,
@@ -7847,7 +7854,7 @@ class NativeEventBackend:
 
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
-        close_dict = align_series(closes, symbols, idx)
+        close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         basis_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
@@ -7856,14 +7863,18 @@ class NativeEventBackend:
             datetime_index=idx,
             spec=spec,
             signal=signal,
-            closes=close_dict,
+            closes=observed,
             hedge_ratios=hedge_ratios,
+            defer_missing_closes=True,
+            first_executable_bar=1,
         )
-        plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
+        plan = self._apply_atomic_package_margin_policy(
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage, observed_closes=observed,
+        )
         result = self.run_orders(
             datetime_index=idx,
             orders=plan.orders,
-            closes=close_dict,
+            closes=closes,
             highs=highs,
             lows=lows,
             funding_rate=basis_funding,
@@ -7952,7 +7963,7 @@ class NativeEventBackend:
 
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
-        close_dict = align_series(closes, symbols, idx)
+        close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         package_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
@@ -7960,14 +7971,18 @@ class NativeEventBackend:
             datetime_index=idx,
             spec=spec,
             signal=signal,
-            closes=close_dict,
+            closes=observed,
             hedge_ratios=hedge_ratios,
+            defer_missing_closes=True,
+            first_executable_bar=1,
         )
-        plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
+        plan = self._apply_atomic_package_margin_policy(
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage, observed_closes=observed,
+        )
         result = self.run_orders(
             datetime_index=idx,
             orders=plan.orders,
-            closes=close_dict,
+            closes=closes,
             highs=highs,
             lows=lows,
             funding_rate=package_funding,
@@ -8041,6 +8056,7 @@ class NativeEventBackend:
             self._leverage_mapping(leverage, [leg.symbol for leg in plan.spec.legs]),
             float(self.config.account.initial_capital), self.config.execution.slippage_rate,
             funding_rates=funding_rates, observed_closes=observed_closes,
+            maintenance_ratio=self.config.account.maintenance_ratio,
         )
 
     def _leverage_mapping(self, leverage, symbols: List[str]) -> Dict[str, float]:

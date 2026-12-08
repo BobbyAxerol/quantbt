@@ -7,9 +7,11 @@ import pandas as pd
 import pytest
 
 from quantbt import (
-    AccountConfig, ArbitrageLeg, ChronologicalOHLCV1, CloseIngressOHLCV1, ExecutionConfig,
-    HedgePolicy, HedgePolicyKind, NativeEventBackend, NativeEventConfig, OrderCommand, OrderSide,
-    OrderType, QuantBTEndpoint, SizingPolicy, SizingPolicyKind, StatArbPairSpec, TimeInForce,
+    AccountConfig, ArbitrageLeg, BasisArbitrageSpec, CalendarSpreadSpec, ChronologicalOHLCV1,
+    CloseIngressOHLCV1, ExecutionConfig, FundingArbitrageSpec, HedgePolicy, HedgePolicyKind,
+    IndexBasketArbSpec, NativeEventBackend, NativeEventConfig, NativeVectorizedBackend,
+    NativeVectorizedConfig, OrderCommand, OrderSide, OrderType, QuantBTEndpoint, SizingPolicy,
+    SizingPolicyKind, StatArbPairSpec, TimeInForce, UnorderedOHLCVWarning,
 )
 from quantbt.core.orders import OrderIntent
 
@@ -220,3 +222,179 @@ def test_stat_arb_event_flatten_uses_fills_when_a_leg_rejects_after_preflight():
     ]
     assert result.positions.iloc[-1].tolist() == [0., 0.]
     assert result.equity.iloc[-1] == 220.
+
+
+@pytest.mark.parametrize(("version", "runtime"), ROUTES)
+@pytest.mark.parametrize("prepared", (False, True))
+@pytest.mark.parametrize(("side", "invalid_wick"), (
+    (OrderSide.BUY, 0.), (OrderSide.BUY, -1.), (OrderSide.SELL, np.inf),
+))
+def test_unusable_wick_cannot_fill_but_legacy_gtc_can_wait(version, runtime, prepared, side, invalid_wick):
+    closes, highs, lows = market(), market(), market()
+    if side is OrderSide.BUY:
+        lows["A"].iloc[2:4] = [invalid_wick, 80.]
+        limit = 90.
+    else:
+        highs["A"].iloc[2:4] = [invalid_wick, 120.]
+        limit = 110.
+    rows = tuple(order(version, 2, order_id=tif.value, tif=tif, side=side,
+                       order_type=OrderType.LIMIT, price=limit)
+                 for tif in (TimeInForce.GTC, TimeInForce.IOC))
+    owner = backend(runtime)
+    arrays = owner.prepare_market_arrays(INDEX, closes, highs, lows) if prepared else None
+    if version in ("v4", "v5"):
+        if prepared:
+            with pytest.raises(ValueError, match="prepared market requires an observed OHLC"):
+                execute(owner, version, rows, closes, market_arrays=arrays)
+        else:
+            with pytest.raises(ValueError, match="finite positive numeric"):
+                execute(owner, version, rows, closes, highs=highs, lows=lows)
+        return
+    result = execute(owner, version, rows, closes, highs=highs, lows=lows, market_arrays=arrays)
+    assert [(fill.order_id, fill.timestamp, fill.price) for fill in result.fills] == [("gtc", INDEX[3], limit)]
+    assert result.equity.tolist() == [1000., 1000., 1000., 1010., 1010.]
+    assert result.fees.sum() == 0.
+
+
+def dca_run(data, levels, *, capital=200., base=1000., fee=0., tp=0., same_bar=False):
+    with pytest.warns(UnorderedOHLCVWarning, match="Legacy DCA"):
+        endpoint = QuantBTEndpoint.dca_ladder(
+            initial_capital=capital, leverage=10., maintenance_ratio=.1, fee=2. * fee, slippage=0.,
+            use_funding=False, dca_base_notional=base, dca_safety_notional=base,
+            dca_step_pct=.1, dca_max_safety_orders=1, dca_take_profit_pct=tp,
+            dca_allow_same_bar_exit=same_bar,
+        )
+    return endpoint.simulate(data=data, signal=pd.Series(levels, index=INDEX))
+
+
+@pytest.mark.parametrize("side", (-1., 1.))
+def test_dca_close_entry_does_not_inherit_earlier_liquidation_range(side):
+    data = frame(100.)
+    data.loc[INDEX[1], ["low", "high"]] = (40., 160.)
+    result = dca_run(data, [0., side, 0., 0., 0.])
+    assert result.positions.iloc[:, 0].tolist() == [0., 10. * side, 0., 0., 0.]
+    assert result.equity.tolist() == [200.] * 5
+    assert not result.liquidated
+    assert result.metadata["execution_contract_id"] == "dca_ladder_close_ingress_v2"
+    assert not result.metadata["ohlcv_execution_assumptions_v1"]["joint_sequence_certified"]
+
+
+@pytest.mark.parametrize("capital", (100.99, 101., 101.01))
+def test_dca_increase_requires_equity_strictly_above_maintenance_after_costs(capital):
+    result = dca_run(frame(100.), [0., 1., 1., 1., 1.], capital=capital, fee=.001)
+    admitted = capital > 101.
+    assert result.positions.iloc[-1, 0] == 10. * admitted
+    assert result.equity.iloc[-1] == pytest.approx(capital - int(admitted))
+    assert not result.liquidated
+
+
+@pytest.mark.parametrize("same_bar", (False, True))
+def test_dca_tp_only_uses_range_of_an_existing_ladder(same_bar):
+    data = frame(100.)
+    data.loc[INDEX[1:3], "high"] = 115.
+    result = dca_run(data, [0., 1., 0., 0., 0.], capital=1000., base=100., tp=.1, same_bar=same_bar)
+    assert result.positions.iloc[:, 0].tolist() == [0., 1., 0., 0., 0.]
+    assert result.equity.tolist() == pytest.approx([1000., 1000., 1010., 1010., 1010.])
+
+
+def test_dca_cap_at_close_neither_reuses_nor_cancels_an_earlier_safety_touch():
+    data = frame(100.)
+    data.loc[INDEX[2:4], "low"] = 85.
+    result = dca_run(data, [0., 1., 2., 0., 0.], capital=1000.)
+    assert result.positions.iloc[:, 0].tolist() == [0., 10., 10., 0., 0.]
+    assert result.equity.tolist() == pytest.approx([1000., 1000., 1000., 1000. + 1000. / 9., 1000. + 1000. / 9.])
+
+
+def test_dca_standing_safety_admission_uses_trigger_equity_before_close_recovery():
+    data = frame(100.)
+    data.loc[INDEX[2], "low"] = 90.
+    result = dca_run(data, [0., 2., 2., 0., 0.], capital=21., base=100.)
+    assert result.positions.iloc[:, 0].tolist() == [0., 1., 1., 0., 0.]
+    assert result.equity.tolist() == [21.] * 5
+    assert not result.liquidated
+
+
+@pytest.mark.parametrize("same_bar", (False, True))
+def test_dca_opt_in_tp_can_follow_a_standing_safety_fill(same_bar):
+    data = frame(100.)
+    data.loc[INDEX[2], ["low", "high"]] = [85., 106.]
+    result = dca_run(data, [0., 2., 0., 0., 0.], capital=1000., base=100., tp=.1, same_bar=same_bar)
+    assert result.positions.iloc[:, 0].tolist() == [0., 1., 0., 0., 0.]
+    assert result.equity.iloc[-1] == pytest.approx(1020. if same_bar else 1000. + 100. / 9.)
+
+
+@pytest.mark.parametrize("runtime", ("native_event", "native_vectorized", "rust_targets"))
+@pytest.mark.parametrize("fee", (0., .01))
+def test_stat_arb_funding_deficit_allows_costed_exit_but_refuses_reversal(runtime, fee):
+    spec = pair(200., funding=True)
+    data = {"A": frame(100.), "B": frame([100., 100., 100., 100., 130.])}
+    values = [0., 1., -1., 0., 0.]
+    rates = {"A": 3., "B": 0.}
+    if runtime == "rust_targets":
+        runner = NativeVectorizedBackend(NativeVectorizedConfig(
+            account=AccountConfig(initial_capital=230., leverage=1., maintenance_ratio=0.),
+            target_runtime="rust", use_funding=True, fee_rate=fee,
+        ))
+        result = runner.run_stat_arb_pair_arbitrage(
+            INDEX, spec, pd.Series(values, index=INDEX), {key: bar["close"] for key, bar in data.items()},
+            funding_rate=rates,
+        )
+        assert result.metadata["target_runtime"] == "rust_direct_target_v1"
+    else:
+        result = pair_run(runtime, spec, data, values, initial_capital=230., leverage=1.,
+                          maintenance_ratio=0., use_funding=True, funding_rate=rates, fee_rate=fee)
+    assert result.positions.to_numpy().tolist() == [[0., 0.], [1., -1.], [1., -1.], [0., 0.], [0., 0.]]
+    assert result.funding.tolist() == [0., 0., 300., 0., 0.]
+    assert result.fees.tolist() == pytest.approx([0., 200. * fee, 0., 200. * fee, 0.])
+    assert result.equity.iloc[-1] == -70. - 400. * fee
+    assert result.full_report()["final_equity"] == result.equity.iloc[-1]
+    if runtime == "rust_targets":
+        metrics = result.metadata["native_target_execution"]
+        assert metrics["native_metric_final_equity"] == result.equity.iloc[-1]
+        assert metrics["native_metric_total_fee"] == pytest.approx(400. * fee)
+        assert metrics["native_metric_total_funding"] == 300.
+    assert result.returns.iloc[-2:].isna().all()
+    assert result.metadata["package_rejection_report"]["timestamp"].tolist() == [INDEX[2]]
+    np.testing.assert_allclose(result.metadata["package_pnl_report"]["pnl_residual"], 0., atol=1e-12)
+
+
+@pytest.mark.parametrize("runtime", ("native_event", "native_vectorized"))
+@pytest.mark.parametrize("family", ("basis", "calendar", "funding", "index"))
+def test_linear_package_defers_entire_rebalance_with_a_missing_leg(runtime, family):
+    legs = (ArbitrageLeg("A", -1., role="perp", funding_enabled=True),
+            ArbitrageLeg("B", 1., role="quarterly"))
+    common = {
+        "arb_id": "sparse-package",
+        "hedge_policy": HedgePolicy(HedgePolicyKind.BASE_QTY_EQUAL),
+        "sizing_policy": SizingPolicy(SizingPolicyKind.TARGET_BASE_QTY, base_qty=2.),
+    }
+    if family == "basis":
+        spec = BasisArbitrageSpec(legs=legs, **common)
+    elif family == "calendar":
+        legs = (replace(legs[0], role="near", expiry="2026-03-27", funding_enabled=False),
+                replace(legs[1], role="far", expiry="2026-06-26"))
+        spec = CalendarSpreadSpec(legs=legs, **common)
+    elif family == "funding":
+        spec = FundingArbitrageSpec(legs=legs, **common)
+    else:
+        legs += (ArbitrageLeg("C", 1.),)
+        common["hedge_policy"] = HedgePolicy(HedgePolicyKind.NOTIONAL_NEUTRAL)
+        common["sizing_policy"] = SizingPolicy(SizingPolicyKind.TARGET_GROSS_NOTIONAL, notional=640.)
+        spec = IndexBasketArbSpec(legs=legs, **common)
+    sparse = frame([100., 120., 120., 120.], INDEX[[0, 2, 3, 4]])
+    for b in (sparse, sparse.reindex(INDEX)):
+        data = {leg.symbol: b if leg.symbol == "B" else frame(100.) for leg in legs}
+        endpoint = QuantBTEndpoint.arbitrage(spec.arb_type.value, spec, backend=runtime,
+                                            initial_capital=5000., fee_rate=.001, slippage_bps=0.,
+                                            use_funding=False)
+        result = endpoint.simulate(data=data, datetime_index=INDEX,
+                                   signal=pd.Series([0., 1., 1., 0., 0.], index=INDEX))
+        assert not result.positions.iloc[1].any()
+        assert result.positions.iloc[2].tolist() == [-2., *([2.] * (len(legs) - 1))]
+        assert not result.positions.iloc[-1].any()
+        assert result.closes["Close_B"].iloc[1] == 100.
+        fee = .64 if len(legs) == 3 else .44
+        assert result.fees.tolist() == pytest.approx([0., 0., fee, fee, 0.])
+        assert result.equity.iloc[-1] == pytest.approx(5000. - 2. * fee)
+        assert result.metadata["package_rejection_report"]["failed_legs"].tolist() == ["B"]
+        np.testing.assert_allclose(result.metadata["package_pnl_report"]["pnl_residual"], 0., atol=1e-10)

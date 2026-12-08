@@ -349,18 +349,21 @@ def build_market_arrays(
         c_ser = raw_close.where(np.isfinite(raw_close) & (raw_close > 0.0)).ffill().fillna(0.0)
         c     = c_ser.values
         closes[:, k]  = c
-        # fillna with close series (same index), then extract values
-        highs[:, k]   = highs_dict[sym].fillna(c_ser).values
-        lows[:, k]    = lows_dict[sym].fillna(c_ser).values
         funding[:, k] = funding_dict[sym].fillna(0).values
-        if observed_closes is not None:
+        if observed_closes is None:
+            highs[:, k] = highs_dict[sym].fillna(c_ser).values
+            lows[:, k] = lows_dict[sym].fillna(c_ser).values
+        else:
             close = observed_closes[sym].to_numpy()
             high = highs_dict[sym].to_numpy()
             low = lows_dict[sym].to_numpy()
             seen = np.isfinite(close) & (close > 0.)
+            valid_high = np.isfinite(high) & (high > 0.)
+            valid_low = np.isfinite(low) & (low > 0.)
             observed_close[:, k] = seen
-            observed_hlc[:, k] = seen & np.isfinite(high) & (high > 0.) & np.isfinite(low) & (low > 0.)
-            highs[~seen, k] = lows[~seen, k] = c[~seen]
+            observed_hlc[:, k] = seen & valid_high & valid_low
+            highs[:, k] = np.where(seen & valid_high, high, c)
+            lows[:, k] = np.where(seen & valid_low, low, c)
 
     is_funding_bar = make_funding_mask(idx)
     closes = np.ascontiguousarray(closes, dtype=np.float64)

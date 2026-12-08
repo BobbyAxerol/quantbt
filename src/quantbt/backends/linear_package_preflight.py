@@ -24,6 +24,8 @@ def apply_package_margin_policy(
     slippage: float,
     funding_rates: Optional[Dict[str, pd.Series]] = None,
     observed_closes: Optional[Dict[str, pd.Series]] = None,
+    *,
+    maintenance_ratio: float,
 ) -> ArbitragePlan:
     spec = plan.spec
     if spec.execution_policy.kind not in (PackageExecutionKind.ATOMIC_ALL_OR_NONE, PackageExecutionKind.BEST_EFFORT):
@@ -75,6 +77,7 @@ def apply_package_margin_policy(
                     leverages=leverages,
                     equity=equity,
                     slippage=slippage,
+                    maintenance_ratio=maintenance_ratio,
                 )
                 if not allowed:
                     rejections.append(
@@ -107,6 +110,7 @@ def apply_package_margin_policy(
                         leverages=leverages,
                         equity=equity,
                         slippage=slippage,
+                        maintenance_ratio=maintenance_ratio,
                     )
                     if not allowed:
                         rejections.append(
@@ -180,10 +184,12 @@ def _atomic_package_has_margin(
     leverages: Dict[str, float],
     equity: float,
     slippage: float,
+    maintenance_ratio: float,
 ) -> tuple[bool, Dict[str, float]]:
     cur_im = 0.0
     margin_delta_sum = 0.0
     cost_sum = 0.0
+    only_reductions = True
     for symbol in symbols:
         close_price = float(closes[symbol].loc[ts])
         cs = float(contract_sizes[symbol])
@@ -194,6 +200,7 @@ def _atomic_package_has_margin(
         delta = target - current
         if abs(delta) <= 1e-12:
             continue
+        only_reductions &= current * target >= 0.0 and abs(target) <= abs(current)
         exec_price = close_price * (1.0 + slippage if delta > 0.0 else 1.0 - slippage)
         old_im = abs(current) * close_price * cs / lev
         new_im = abs(target) * exec_price * cs / lev
@@ -201,9 +208,11 @@ def _atomic_package_has_margin(
         cost_sum += abs(delta) * exec_price * cs * float(fee_rates[symbol])
         cost_sum += abs(delta) * abs(exec_price - close_price) * cs
 
-    available = max(0.0, float(equity) - cur_im)
-    required = cost_sum + max(0.0, margin_delta_sum)
-    return required <= available + 1e-12, {
+    available = float(equity) if only_reductions else max(0.0, float(equity) - cur_im)
+    required = cost_sum if only_reductions else cost_sum + max(0.0, margin_delta_sum)
+    deficit_close = maintenance_ratio == 0.0 and equity < 0.0 and only_reductions
+    allowed = deficit_close or (equity >= 0.0 and required <= available + 1e-12)
+    return allowed, {
         "available": available,
         "required": required,
         "current_initial_margin": cur_im,

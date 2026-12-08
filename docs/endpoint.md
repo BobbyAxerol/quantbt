@@ -1208,10 +1208,14 @@ Input requirement:
 
 Execution logic:
 
-- base order fills when signal transitions from flat to level one;
-- safety orders are activated by level transitions;
+- base order and signal exit execute at Close, after the preceding range;
+- safety orders use the level in force before the bar. A new cap takes effect
+  after the Close that receives it;
 - each safety order fills at its trigger/grid price if `high/low` touches it;
-- fills do not use close price unless the grid trigger is the close price.
+- standing TP and safety orders retain the unordered range policy. Enable
+  `dca_allow_same_bar_exit` to permit TP after a standing safety fill;
+- admission of a new base includes fees and requires post-cost equity above
+  maintenance. Historical reports retain the original DCA contract ID.
 
 Routing:
 
@@ -2540,7 +2544,15 @@ Input requirement:
 - `signal`: scalar entry/exit series where `0` means flat and sign controls
   package direction;
 - `hedge_ratios`: optional per-leg ratio series for dynamic beta/hedge models;
-- each price series must be finite and strictly positive after UTC alignment.
+- a package transition requires a finite, positive observed close for every
+  leg at the same UTC timestamp. Carry-forward marks can value existing
+  positions. Missing rows and NaN closes defer new transitions until all legs
+  have an observed close and the signal still calls for the change;
+- Nautilus close-bar validation uses unit contract multipliers and preserves
+  observed bar volume from OHLCV inputs. Explicit price maps use the
+  zero-volume fallback. Market IOC package targets reconcile with actual
+  filled inventory. Zero-signal runs produce a flat account on the reporting
+  calendar.
 
 Package execution policy:
 
@@ -2561,6 +2573,10 @@ Stat-arb reporting:
   A signal transition waits for a current close in each leg.
 - Package margin preflight includes carry posted before order matching on that
   bar. The event route resolves closing quantities against filled positions.
+  With zero maintenance, an already negative NAV can still fund a reduction
+  of existing positions through a signed debit for execution costs. Opening
+  and reversing in deficit remain blocked. Return sampling ends at the first
+  nonpositive valuation while the ledger retains the terminal signed NAV.
 - `leg_pnl_report`: row-level per-symbol PnL with `role`, `price_pnl`,
   `fill_pnl`, `fee`, `funding_pnl`, `total_pnl`, and `cumulative_pnl`;
 - `package_pnl_report`: timestamp-level reconciliation with `leg_pnl`,

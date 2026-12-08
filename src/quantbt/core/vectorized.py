@@ -268,7 +268,10 @@ def _engine_units_v2(
             if margin_delta > 0.0:
                 required += margin_delta
 
-            if (not reduction and required > avail) or fee_cost + slip_cost > equity + 1e-12:
+            deficit_close = maint_ratio == 0.0 and equity < 0.0 and reduction
+            increase_unfunded = not reduction and (equity < 0.0 or required > avail)
+            costs_unfunded = fee_cost + slip_cost > equity + 1e-12
+            if increase_unfunded or (costs_unfunded and not deficit_close):
                 rejected[i] += 1
                 reject_code[i] = REJECT_INSUFFICIENT_MARGIN
                 continue
