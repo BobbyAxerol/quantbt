@@ -86856,6 +86856,62 @@ profile, các gap gắn owner/phase, budget và biên nhận cleanup. Source rev
 lần này chưa là P00 exit. [Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
 [Capability matrix](../docs/contracts/generated_product_compatibility.md).
 
+<a id="mac-v05-p00-review-next07"></a>
+
+#### P00 · Rà NEXT-07 và chuẩn bị khóa phạm vi
+
+**Trạng thái 08/12/2026 UTC · `PLAN_REVIEW_READY`.** Worktree kế hoạch
+`feat/mac-v0.5` lấy mốc NEXT-07 `d2918f69f2aff7c3d6189b691485361863177bcd`,
+tree `8519a0db6280105e173eaf40f410ae7ea05a8f51`. Q121 `95d4679`, RI
+`3000958`, OMA `26aaa56` và `origin/dev` local đều là tổ tiên. Mốc
+phát hành `9604f11` là baseline kinh tế riêng. Đã cài offline bằng
+wheel PyPI CP312 đúng hash và đối chiếu với cặp NEXT-07 CP312 từ
+`2b3879a`. Ghim lại successor có HMD lúc khóa P00. Đây là tiền kiểm
+source, artifact và ca tái hiện cho review phạm vi.
+[Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
+[Biên nhận nền và ngân sách](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/inventory.json) ·
+[Biên nhận NEXT-07](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/hmd-candidate-001/qualification.json).
+
+| Phát hiện và bằng chứng | Owner và exit cần giữ |
+| --- | --- |
+| **PF01 · Sai sizing trên portfolio mặc định.** Cả hai cặp cài, allocation 100, giá mở 100 và multiplier 10 nhận 1 hợp đồng ở `signal_notional`. Oracle là 0,1. Giá lên 101 làm NAV cuối 2.010, oracle là 2.001. Alias `signal` với phí một chiều 1% ghi phí 20,10, oracle là 2,01. Đối chứng multiplier 1 và `notional` trên backend mặc định đúng. [Baseline](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/release-observations.json) · [NEXT-07](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/candidate-observations.json) | **Q121 · P02 đối chứng scalar, P07-02 sửa portfolio.** Truy `contract_sizes` qua sizing helper hiện có. Đối chiếu target, accepted, notional, phí và NAV theo leg trên direct/prepared, hai alias, chiều long/short, multiplier 1/10 và ngưỡng lot. [Điểm gọi sizing](../src/quantbt/backends/native_portfolio.py#L429) |
+| **PF09 · Phí legacy sai ở trường đọc chuẩn.** Legacy nhận 0,1 hợp đồng, ghi 2,01 trong metadata và NAV 1.998,99. Chuỗi `result.fees` trống qua adapter. [Biên nhận](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/legacy-readback.json) | **Q121 result/APF · P07-03.** Chốt trường phí theo retention và profile. So chuỗi phí đã ghi với public result và report. Giữ đúng đích NAV và quyền đọc ở P08/P13. [Adapter](../src/quantbt/core/results.py#L126) |
+| **HMD · Nến Binance thiếu phút.** Fixture qua SDK thật cho 1 nến 1h từ 59 hàng phút ở cả spot lẫn perpetual. Gamma dùng close 158 tại 01:00 UTC. Ca đủ 60 phút dùng 159. [Đối chứng HMD](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/candidate-observations.json) | **Data/benchmark · NEXT-07.** Ghim completeness theo phút trước khi dùng bar làm giá thực thi hoặc giá hedge. Test đủ 60, thiếu phút cuối, thiếu giữa giờ và phút trùng. Ghi rõ chính sách thiếu dữ liệu của route; nếu dùng fallback thì receipt phải chỉ ra nguồn và clock. [Reader](../src/quantbt/benchmarks/_hmd_ohlcv.py#L65) |
+| **HMD · Sai product identity.** Fixture `BTCUSDT_240329` được reader nhận và trả provenance `perpetual` vì SDK dùng chung storage cho USD-M futures. [Biên nhận](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/candidate-observations.json) | **Data/Q121 · NEXT-07.** Refusal khi mã quarterly được khai là perpetual, đồng thời kiểm spot/perpetual chuẩn và provenance. Nếu sau này nhận quarterly, dùng profile riêng với maturity và clock tương ứng. |
+
+Rà HMD dùng fixture tổng hợp, qua SDK và manifest
+`6e6d6c61e472294bcfd42940570c5daacc012852cb585cb7e32c2d18396489e8`.
+Biên nhận lát NFS thật của ứng viên trước vẫn gắn với publication khi
+chạy. Dùng hai phát hiện HMD để chốt điều kiện đầu vào cho claim HMD
+và re-pin ứng viên CI sau khi sửa. PF01/PF09 vào sổ debt P00 với
+first divergence, impact, owner, ca đối chứng và phase exit đã định.
+
+| WP | Cách thực hiện sau duyệt |
+| --- | --- |
+| **P00-01 · Ghim nền** | Tái dùng binary và provenance của release CP312, candidate CP312 và hai core role của NEXT-07 theo biên nhận. Ghi các điều kiện cho phép kế thừa ở cấp route, artifact, fixture và clocks. Hồ sơ CP313 giữ tuple gốc. |
+| **P00-02 · Rà đường public** | Dùng bản trích 50 phương thức public của `QuantBTEndpoint` trên mỗi mốc làm index. Đi tiếp qua config, dispatcher, plan/prepared, execution/account và result. Đối chiếu actual route của legacy, portfolio close-target, conditional/event, replay, BAR1M và specialized family. `alpha_portfolio()` là tên đề xuất của guide. |
+| **P00-03 · Chốt ma trận** | Từ 26 họ endpoint, nối 714 yêu cầu guide, 301 hàng Portfolio, 52 R3, 40 MAC V0.2, 192 venue cases và 60 SDK amendments theo namespace. Ghim từng tuple thực thi, bằng chứng, oracle, owner và trạng thái bắt buộc/tùy chọn/từ chối. Tách role signal, execution, valuation, funding, FX và receipt. Khi dùng HMD gắn SDK, manifest, instrument/product, interval và provenance completeness. |
+| **P00-04 · Đối chiếu baseline** | Đọc lại R3 G01, R4, PF G0 và MAC MC-G01. Kế thừa chứng cứ đúng tuple và chạy thêm đúng probe thiếu coverage. Ghi lỗi runtime vào register và phân biệt với thiếu dữ liệu, thiếu adapter hoặc sai artifact. PF01/PF09 đã có baseline trên cặp phát hành và ứng viên. |
+| **P00-05 · Khóa phạm vi** | Đề xuất profile đầu flat shared-account, linear quote-settled, universe từng alpha tách biệt, một owner tài chính mỗi tài khoản. Duyệt manifest, comparator/version/license, clock/margin contract được chọn, cổng từ chối và reviewer. Ghép `intake.json`, source map, `scope.json`, raw findings, SDK01–02 và artifact manifest vào hồ sơ review P00. |
+
+**Exit trình duyệt.** Gói kế tiếp gồm sửa hai điều kiện đầu vào HMD
+trên NEXT-07 và thực hiện đủ P00. Source/WP binding có thể làm song
+song với việc sửa HMD. Khóa scope sau khi ghim candidate và đối chiếu
+lại đúng ca chịu ảnh hưởng. Giữ thứ tự Gate S ở P06, Gate P ở P08,
+rồi mới nối SDK và joint execution ở P09–P11. Phần advanced đi theo
+profile P12. Hồ sơ P00 chỉ nhận exit khi maintainer review ma trận
+và quyền kế thừa từng claim.
+[Index source](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/source-factory-preview.csv) ·
+[Register đã xác minh](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/intake-review.json) ·
+[Quy tắc SDK theo phase](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/V05_SDK_ADDENDUM_VI.md#12-phase-implementation-amendments--order-mandatory).
+
+**Budget và cleanup.** Lượt hai cặp cài mất 24,58 giây, peak
+323.144 KiB. Lượt readback legacy thêm 3,99 giây. Một slot
+`primus-build`, dự phòng 5 GiB và 100.000 inode theo inventory.
+Cleanup thu hồi 48.508.928 byte và 1.904 inode, kiểm lại 26 đường
+bằng chứng và artifact. Các kết quả tài chính tại những ca sai oracle
+được ghi là finding. [Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/cleanup.json).
+
 <a id="mac-v05-p01"></a>
 
 ### P01 · Canonical inputs, identity và chi phí
@@ -87206,18 +87262,14 @@ tag, publish và post-publish proof theo phê duyệt riêng.
 
 ### Phạm vi trình duyệt kế tiếp
 
-**P00 trọn phase.** Dùng baseline release và các wheel local đúng hash ở
-bảng trên. Giữ `cf38828` làm mốc review ban đầu. Sau goal NEXT-07,
-ghim successor đã nghiệm thu cùng exact worktree/candidate từ lineage
-`dev`. Review ma trận mandatory, role dữ liệu, comparator và từng dòng
-kế thừa. Chốt phạm vi đầu là flat shared-account disjoint linear theo
-guide. Xác minh các probe R3/R4 baseline, ưu tiên đọc lại receipt đúng
-artifact và roster. Ghim ca rebind cho phần thay đổi, ca PF01 trên default
-portfolio và ca đối chứng scalar vào P02/P07. Sau exit P00,
-trình P01 cùng các ca rebind cần thực hiện và những deferred quyết định
-legacy/risk thuộc P05/P07. Phase này dùng static binding và baseline
-probes nhỏ, budget theo lượt ở trên, chỉ dùng lane đã khai. Evidence
-review phải nêu cụ thể blockers, phase owner và kiểm lại hồ sơ nguồn.
+**P00 trọn phase.** Duyệt theo bảng năm WP và ca tái hiện mới. Bắt đầu
+source/WP binding từ lineage `dev` và đối chiếu release CP312 đã cài.
+Ghim successor đúng SHA/tree và bộ artifact sau khi xử lý hai điều kiện
+HMD của NEXT-07. Kế thừa biên nhận đúng tuple, giữ các finding PF01/PF09
+cùng ca rebind ở phase sở hữu và ghi thời hạn, đĩa, inode, cleanup theo
+từng lượt. Sau exit P00, trình P01 theo scope đã khóa. Cổng CI, các
+phase nghiệp vụ và review release có quyết định theo cổng tương ứng.
+[Kết quả rà NEXT-07 và gói P00](#mac-v05-p00-review-next07).
 
 **Biên nhận lập kế hoạch.** Kiểm cấu trúc 15 phase/82 WP/60 SDK amendments,
 714 yêu cầu kế thừa và 192 venue cases theo register. Kiểm đường dẫn và
