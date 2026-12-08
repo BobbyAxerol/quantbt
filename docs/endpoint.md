@@ -3104,7 +3104,14 @@ turnover_notional = abs(delta_qty) * execution_price * contract_size
 - fees, slippage, turnover, symbol PnL, and rebalance reports are all derived
   from the same accepted `delta_qty`;
 - buying-power checks use post-fee/post-slippage equity, including gross-neutral
-  reversals.
+  reversals. A risk increase requires equity strictly above positive
+  maintenance margin before any trade or fee posts.
+- with zero maintenance margin, negative equity after marking and funding
+  puts the portfolio in reduce-only mode for the rest of the run. Eligible
+  reductions book at the declared close and the deficit remains in NAV.
+  Result metadata records the first insolvency bar and ending deficit.
+- the public portfolio result exposes posted `fees` and signed `funding`.
+  Positive funding is a debit and negative funding is a credit.
 
 Tradability and missing-data policy:
 

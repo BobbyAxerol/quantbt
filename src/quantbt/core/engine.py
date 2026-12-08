@@ -694,6 +694,23 @@ def _allocate_portfolio_liquidation(equity, current_pos, closes, contract_sizes,
 
 
 @njit(cache=True)
+def _portfolio_admits_rebalance(
+    post_trade_equity, target_im, target_mm, invalid_target, pure_reduction, insolvent,
+):
+    if invalid_target or not np.isfinite(post_trade_equity):
+        return False
+    if insolvent:
+        # Preserve any deficit and permit eligible closes of existing exposure.
+        return pure_reduction
+    if post_trade_equity < 0.0 or post_trade_equity < target_mm:
+        return False
+    if pure_reduction:
+        return True
+    # An increase must survive the maintenance check immediately after posting.
+    return post_trade_equity >= target_im and (target_mm == 0.0 or post_trade_equity > target_mm)
+
+
+@njit(cache=True)
 def _engine_portfolio(
     n_bars:          int,
     n_syms:          int,
@@ -738,6 +755,7 @@ def _engine_portfolio(
     equity       = init_capital
     liq_flag     = False
     liq_idx      = -1
+    insolvent    = False
 
     _portfolio_work.started(work)
     equity_curve[0] = equity
@@ -823,6 +841,8 @@ def _engine_portfolio(
             _portfolio_work.complete(work, i)
             continue
 
+        insolvent = insolvent or (maint_ratio == 0.0 and equity < 0.0)
+
         # 4. Cross-margin buying-power gate for target portfolio.
         if work is not None:
             _portfolio_work.bump(work, _portfolio_work.REBALANCES)
@@ -859,10 +879,9 @@ def _engine_portfolio(
                 fee_est += trade_notional * fee_rate
                 slip_est += abs(delta) * c * cs * slippage_rate
 
-        can_rebalance = True
-        post_trade_equity = equity - fee_est - slip_est
-        if invalid_target or (not pure_reduction and post_trade_equity < target_im) or post_trade_equity < target_mm or post_trade_equity < 0.0:
-            can_rebalance = False
+        can_rebalance = _portfolio_admits_rebalance(
+            equity - fee_est - slip_est, target_im, target_mm, invalid_target, pure_reduction, insolvent,
+        )
 
         # 5. Execute accepted target at close.
         if can_rebalance:
@@ -983,6 +1002,7 @@ def _engine_portfolio_equity_sizing(
     equity = init_capital
     liq_flag = False
     liq_idx = -1
+    insolvent = False
     _portfolio_work.started(work)
     equity_curve[0] = equity
     _portfolio_work.opening(work)
@@ -1064,6 +1084,7 @@ def _engine_portfolio_equity_sizing(
             _portfolio_work.complete(work, i)
             continue
 
+        insolvent = insolvent or (maint_ratio == 0.0 and equity < 0.0)
         sum_abs_sig = 0.0
         sum_sig = 0.0
         for s in range(n_syms):
@@ -1142,10 +1163,9 @@ def _engine_portfolio_equity_sizing(
                 fee_est += trade_notional * fee_rate
                 slip_est += abs(delta) * c * cs * slippage_rate
 
-        can_rebalance = True
-        post_trade_equity = equity - fee_est - slip_est
-        if invalid_target or (not pure_reduction and post_trade_equity < target_im) or post_trade_equity < target_mm or post_trade_equity < 0.0:
-            can_rebalance = False
+        can_rebalance = _portfolio_admits_rebalance(
+            equity - fee_est - slip_est, target_im, target_mm, invalid_target, pure_reduction, insolvent,
+        )
 
         if can_rebalance:
             for s in range(n_syms):

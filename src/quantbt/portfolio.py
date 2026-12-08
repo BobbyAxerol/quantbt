@@ -44,6 +44,7 @@ from .core.types import BacktestResult
 from .core.engine import _engine_portfolio
 from .sizing.modes import compute_target_units
 from .backends.numba_portfolio_observation import observe_numba_portfolio_backend, activate_numba_portfolio
+from .backends.portfolio_reports import _insolvency_metadata
 
 
 class MultiSymbolPortfolio:
@@ -266,14 +267,14 @@ class MultiSymbolPortfolio:
             long_sum   = (notional_df * long_mask).sum(axis=1)          # positive
             short_sum  = (notional_df * short_mask).abs().sum(axis=1)   # positive
 
-            target = (long_sum + short_sum) / 2.0   # equal notional on each side
+            has_both_sides = (long_sum > 0.0) & (short_sum > 0.0)
+            target = ((long_sum + short_sum) / 2.0).where(has_both_sides, 0.0)
+            long_scale = (target / long_sum.where(has_both_sides)).fillna(0.0)
+            short_scale = (target / short_sum.where(has_both_sides)).fillna(0.0)
 
             for s in self.symbols:
                 col = notional_df[s]
                 original_units = pos_df[s]
-                # scale independently per side; avoids the sequential mutation bug
-                long_scale  = (target / long_sum.replace(0, np.nan)).fillna(1.0)
-                short_scale = (target / short_sum.replace(0, np.nan)).fillna(1.0)
                 pos_df[s]   = np.where(col > 0, original_units * long_scale,
                               np.where(col < 0, original_units * short_scale, 0.0))
 
@@ -440,6 +441,7 @@ class MultiSymbolPortfolio:
                 "funding_calendar":     "utc_8h_events_close_proxy_interval_settlement_v2",
                 "account_contract":     "linear_gross_cross_netting_close_v2",
                 "liquidation_contract": "simultaneous_adverse_ohlc_zero_equity_legacy",
+                **_insolvency_metadata(eq_arr, self.maintenance_ratio),
                 "target_units_report":  target_units_report,
                 "accepted_units_report": accepted_units_report,
                 "target_notional_report": target_units_report.mul(close_report, axis=0).mul(pd.Series(self.cs), axis=1),

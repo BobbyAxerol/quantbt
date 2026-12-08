@@ -44,6 +44,16 @@ def _portfolio(close, signal, **overrides):
     return MultiSymbolPortfolio(**kwargs)
 
 
+def _public_close_portfolio(index, closes, signals, **overrides):
+    data = {"A": pd.DataFrame({field: closes for field in ("close", "high", "low")}, index=index)}
+    config = dict(initial_capital=1000., leverage=1., hedge_type="signal_notional",
+                  alloc_per_trade=100., fee_rate=0., use_funding=False)
+    config.update(overrides)
+    return QuantBTEndpoint.portfolio(**config).backtest(
+        data=data, positions=pd.DataFrame({"A": signals}, index=index),
+    )
+
+
 def _backtester(close, signal, **overrides):
     kwargs = dict(
         Datetime=signal.index,
@@ -365,6 +375,90 @@ def test_legacy_funding_uses_shared_event_aggregation_once():
     ).result
     np.testing.assert_allclose(result.equity, [1000, 1000, 997])
     assert result.metadata["funding_cost_total"] == pytest.approx(3.0)
+
+
+@pytest.mark.parametrize("side", (1, -1))
+def test_public_legacy_funding_matches_posted_cost_and_nav(side):
+    index = pd.date_range("2024-01-01T06:00Z", periods=3, freq="h")
+    result = _public_close_portfolio(
+        index, [100.] * 3, [0., side, 0.], backend="legacy_portfolio",
+        use_funding=True, funding_rate=.02,
+    )
+    pd.testing.assert_series_equal(result.funding, result.metadata["funding_cost_series"].rename("funding"))
+    np.testing.assert_allclose(result.funding, [0., 0., side * 2])
+    np.testing.assert_allclose(result.equity, [1000., 1000., 1000. - side * 2])
+
+
+@pytest.mark.parametrize("side", (1, -1))
+def test_legacy_market_neutral_requires_both_sides(side):
+    index = _index()
+    closes = pd.Series([100., 100., 110., 110.], index=index)
+    result = MultiSymbolPortfolio(
+        positions={"A": pd.Series([0., side, 0., 0.], index=index), "B": pd.Series(0., index=index)},
+        closes={"A": closes, "B": closes}, datetime_index=index, mode="market_neutral",
+        initial_capital=1000., alloc_per_trade=100., fee_rate=0., use_funding=False,
+    ).result
+    np.testing.assert_allclose(result.metadata["target_units_report"], 0.)
+    np.testing.assert_allclose(result.positions, 0.)
+    np.testing.assert_allclose(result.equity, 1000.)
+
+
+@pytest.mark.parametrize("capital,accepted", ((100.99, 0.), (101., 0.), (101.01, 10.)))
+def test_fixed_portfolio_survives_post_fee_maintenance_before_admission(capital, accepted):
+    result = _public_close_portfolio(
+        _index(), [100.] * 4, [0., 1., 0., 0.], initial_capital=capital,
+        alloc_per_trade=1000., leverage=10., fee_rate=.001, maintenance_ratio=.1,
+    )
+    assert result.positions["Position_A"].iloc[1] == accepted
+    assert result.fees.iloc[1] == .1 * accepted
+    assert result.metadata["turnover_series"].iloc[1] == 100. * accepted
+    assert not result.liquidated
+    assert result.equity.iloc[1] == pytest.approx(capital - .1 * accepted)
+
+
+def test_equity_sized_portfolio_refuses_positive_maintenance_equality():
+    result = _public_close_portfolio(
+        _index(), [64.] * 4, [0., 4., 0., 0.], initial_capital=256.,
+        hedge_type="target_weight", leverage=8., fee_rate=.125, maintenance_ratio=.125,
+    )
+    assert result.metadata["target_units_report"]["A"].iloc[1] == 16.
+    np.testing.assert_allclose(result.equity, 256.)
+    np.testing.assert_allclose(result.positions, 0.)
+    np.testing.assert_allclose(result.fees, 0.)
+    np.testing.assert_allclose(result.metadata["turnover_series"], 0.)
+    assert not result.liquidated
+
+
+@pytest.mark.parametrize("backend,sizing,entry", (
+    ("native_portfolio", "signal_notional", 1.),
+    ("native_portfolio", "target_weight", 4.),
+    ("legacy_portfolio", "signal_notional", 1.),
+))
+def test_zero_maintenance_account_closes_exposure_and_retains_deficit(backend, sizing, entry):
+    result = _public_close_portfolio(
+        _index(), [100., 100., 60., 60.], [0., entry, 0., 0.],
+        backend=backend, hedge_type=sizing, initial_capital=200., alloc_per_trade=800.,
+        leverage=10., maintenance_ratio=0.,
+    )
+    np.testing.assert_allclose(result.equity, [200., 200., -120., -120.])
+    np.testing.assert_allclose(result.positions["Position_A"], [0., 8., 0., 0.])
+    np.testing.assert_allclose(result.metadata["turnover_series"], [0., 800., 480., 0.])
+    assert not result.liquidated
+    assert result.metadata["insolvency"] == {"first_bar": 2, "policy": "reduce_only", "ending_deficit": 120.}
+
+
+def test_zero_maintenance_insolvency_remains_reduce_only_if_marks_recover():
+    index = _index(5)
+    config = dict(initial_capital=200., alloc_per_trade=800., leverage=10.,
+                  maintenance_ratio=0., use_pyramiding=True)
+    signals = [0., 1., 1., 4., 0.]
+    result = _public_close_portfolio(index, [100., 100., 60., 120., 120.], signals, **config)
+    control = _public_close_portfolio(index, [100., 100., 90., 120., 120.], signals, **config)
+    assert result.equity.iloc[3] == control.equity.iloc[3] == 360.
+    np.testing.assert_allclose(result.positions["Position_A"], [0., 8., 8., 8., 0.])
+    assert control.positions["Position_A"].iloc[3] > 8.
+    assert result.metadata["insolvency"]["first_bar"] == 2
+    assert result.metadata["insolvency"]["ending_deficit"] == 0.
 
 
 def test_legacy_liquidation_has_no_phantom_funding_or_exit_costs():

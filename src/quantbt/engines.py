@@ -819,6 +819,7 @@ class PortfolioBacktestEngine:
             )
             self.result = BacktestResultV2.from_legacy(self.portfolio.result)
             self.result.fees = self.result.metadata["fee_series"].rename("fees")
+            self.result.funding = self.result.metadata["funding_cost_series"].rename("funding")
             self.result.metadata["backend"] = "legacy_portfolio"
             return self.result
 

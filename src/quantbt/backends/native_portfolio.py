@@ -636,6 +636,7 @@ class NativePortfolioBackend:
             "funding_calendar": "utc_8h_events_close_proxy_interval_settlement_v2",
             "account_contract": "linear_gross_cross_netting_close_v2",
             "liquidation_contract": "simultaneous_adverse_ohlc_zero_equity_legacy",
+            **_portfolio_reports._insolvency_metadata(equity_arr, maintenance_ratio),
             "position_mode": "netting",
             "margin_mode": "cross",
             "leverage_by_symbol": dict(zip(symbol_list, leverages.tolist())),

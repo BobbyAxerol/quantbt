@@ -8,6 +8,19 @@ import numpy as np
 import pandas as pd
 
 
+def _insolvency_metadata(equity: np.ndarray, maintenance_ratio: float) -> dict:
+    if maintenance_ratio != 0.0:
+        return {}
+    negative = equity < 0.0
+    if not negative.any():
+        return {}
+    return {"insolvency": {
+        "first_bar": int(negative.argmax()),
+        "policy": "reduce_only",
+        "ending_deficit": max(0.0, -float(equity[-1])),
+    }}
+
+
 def _build_symbol_pnl_report(
     *,
     idx: pd.DatetimeIndex,
