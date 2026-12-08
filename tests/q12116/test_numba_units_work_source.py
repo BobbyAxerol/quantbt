@@ -15,7 +15,7 @@ import importlib.util
 from pathlib import Path
 import pickle
 import sys
-from textwrap import dedent
+from textwrap import dedent, indent
 import weakref
 
 import numpy as np
@@ -471,7 +471,19 @@ class RemoveProbes(ast.NodeTransformer):
 
 def test_single_kernel_original_arguments_and_all_twelve_economic_returns_unchanged():
     engine = kernel_node()
-    original = ast.parse(dedent(ORIGINAL_KERNEL)).body[0]
+    historical = dedent(ORIGINAL_KERNEL)
+    previous_guard = "            if (not reduction and required > avail) or fee_cost + slip_cost > equity + 1e-12:"
+    # NEXT07-EP-04 admits paid reductions of actual inventory in a zero-MMR
+    # deficit and rejects new exposure. Keep the historical body and allow
+    # precisely this admission delta in the instrumented kernel.
+    approved_guard = indent(dedent("""\
+        deficit_close = maint_ratio == 0.0 and equity < 0.0 and reduction
+        increase_unfunded = not reduction and (equity < 0.0 or required > avail)
+        costs_unfunded = fee_cost + slip_cost > equity + 1e-12
+        if increase_unfunded or (costs_unfunded and not deficit_close):
+    """).rstrip(), " " * 12)
+    assert historical.count(previous_guard) == 1
+    expected = ast.parse(historical.replace(previous_guard, approved_guard, 1)).body[0]
     assert engine.args.args[-1].arg == "work" and engine.args.defaults[-1].value is None
     stripped = RemoveProbes().visit(deepcopy(engine))
     stripped.args.args.pop()
@@ -480,12 +492,12 @@ def test_single_kernel_original_arguments_and_all_twelve_economic_returns_unchan
     assert isinstance(binding, ast.Assign) and len(binding.targets) == 1
     assert dump(binding.targets[0]) == dump(ast.Name(id="_economic_result", ctx=ast.Store()))
     assert dump(terminal) == dump(statement("return _economic_result"))
-    assert dump(binding.value) == dump(original.body[-1].value)
+    assert dump(binding.value) == dump(expected.body[-1].value)
     assert sum(isinstance(node, ast.Name) and node.id == "_economic_result"
                for node in ast.walk(stripped)) == 2
     # Undo only this exact tuple-ready binding; no other return rewrite is allowed.
     stripped.body[-2:] = [ast.Return(value=binding.value)]
-    assert dump(stripped) == dump(original)
+    assert dump(stripped) == dump(expected)
     assert len(binding.value.elts) == 12
     assert tuple(node.id for node in binding.value.elts) == (
         "equity_curve", "pos_out", "fee_arr", "turnover_arr", "funding_arr",
