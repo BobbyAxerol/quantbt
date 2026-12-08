@@ -1,7 +1,8 @@
 # QuantBT Upgrade Implementation Plan
 
 [Regime Intelligence V1.2 companion](#ri-v12-companion) ·
-[Portfolio & Multi-Alpha Capital V0.5](#mac-v05)
+[Portfolio & Multi-Alpha Capital V0.5](#mac-v05) ·
+[HMD reader migration](#hmd-01)
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
@@ -87224,3 +87225,69 @@ CP312 dùng cho rebind.
 Lượt tài liệu có 0 lượt runtime, build, optimizer hay CI. Cleanup xóa
 0 file nguồn/evidence và 0 scratch. Liên kết evidence ở `upgrade/local/`
 được Git ignore, giữ khả năng đọc guide tại worktree và giữ bundle gốc.
+
+<a id="hmd-01"></a>
+
+## HMD-01 · Chuyển các consumer dữ liệu lịch sử
+
+**Goal và phạm vi đã duyệt 08/12/2026 UTC.** Khôi phục đăng ký worktree
+NEXT-07 trên máy mới và đưa bốn consumer lịch sử vào HMD SDK
+`0.1.0rc13`. Nền `d77c7cf29d2a68f48ee6dc773f98ad298f2164c6`, tree
+`446d5661e1722ee12148e7ab70bbf2930ef81713`. Cặp source QMS E04/real
+review, sample gamma (gồm file trong gói) và bộ demo real/endpoint
+dùng cùng reader. QMS và benchmark Binance khóa đúng venue/product
+đã khai. Ca OKX tách riêng bằng ID instrument gốc. Cấu hình, dữ liệu
+và biên nhận nghiên cứu đã lưu giữ identity gốc.
+
+**Authority và clock.** HMD xác minh manifest và dữ liệu. Consumer
+truyền venue, instrument, interval UTC và columns. Ghi release, SDK
+và snapshot khi có. QMS giữ lịch 1h, seed, funding, fee và cổng dữ
+liệu gốc. Gamma nhận close từ thời điểm nến hoàn tất. Dùng lại phép
+định giá index tại option snapshot khi lát dữ liệu hợp lệ thiếu giá
+trước snapshot đầu. Native engine, CK/ABI, PyArrow group và workflow
+release tiếp tục theo scope của owner. [QMS review](../docs/meta_selection/REAL_ALPHA_REVIEW.md) ·
+[Gamma benchmark](../benchmarks/README.md).
+
+**Exit và budget.** Kiểm hai liên kết Git, manifest before/after,
+verify HMD chính thức, lát OKX 1m hữu hạn, đối chứng đọc clock/cột,
+refusal sai manifest và data provenance. Kiểm các entry point và
+chạy các test QMS/options chịu ảnh hưởng bằng
+`pool_alpha/.venv` Python 3.12 và `primus-build`. Một worker,
+budget đĩa 1 GiB gồm tối đa 128 MiB trong lane, sàn 5 GiB và
+100.000 inode. Giữ thời gian, peak RSS, log và hash. Chỉ xét xóa
+`.maturin/hmd-migration-001/scratch` sau host inactivity check.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run).
+
+**Exit local HMD-01 · `PASS_SCOPED`.** Git sửa đúng hai liên kết
+metadata của NEXT-07 và xác minh cùng SHA trước khi triển khai. SDK
+`0.1.0rc13` đạt **19/19 dataset** trên manifest
+`4f6da608d5e008f05ab104b138d3d86d3da3e49402749406d78ede43b4fff75c`
+có thời điểm `2026-12-08T04:16:37Z`. Manifest trước và sau verify
+khớp. Mount trả EROFS khi verifier kiểm quyền ghi. Phép đối chứng
+`[2024-01-01T00:00Z, 01:00Z)` có 60 nến `ETH-USDT-SWAP` khớp
+trang Arrow gốc và một nến OHLCV 1h khớp phép gộp độc lập. Cùng
+giờ đó đọc được Binance perpetual ETHUSDT/BTCUSDT và spot BTCUSDT
+qua route dùng bởi consumer.
+[Verify log](../.maturin/hmd-migration-001/verify.log) ·
+[Oracle](../.maturin/hmd-migration-001/smoke-final.json).
+
+**Owner và bằng chứng.** Benchmark/data owner giữ
+`quantbt.benchmarks._hmd_ohlcv` cho schema, bounds và source identity.
+QMS giữ đăng ký ETH/BTC cũ và dùng round-trip CSV cho dữ liệu HMD đã
+đăng ký. Ca phân số chứng minh restore giữ nguyên hash giá trị. Options
+giữ clock nhận close ở cuối nến. Bản gamma đóng gói trùng source
+benchmark. Hai demo real chuyển sang entry point có ngày UTC rõ
+ràng, cùng shared reader. 48 test đạt và sáu entry point CLI đã
+được kiểm. QMS E04 giữ cổng engine và hồ sơ gốc đã đóng băng. Bằng
+chứng của lượt này gồm ca tổng hợp và lát dữ liệu lịch sử một giờ.
+[JUnit](../.maturin/hmd-migration-001/pytest-final.xml) ·
+[Receipt](../.maturin/hmd-migration-001/qualification.json).
+
+**Cleanup.** Cả hai lượt dùng `primus-build`. Verify chạy 23,21 giây,
+peak 824.976 KiB. Lượt cuối 29,87 giây, peak 308.416 KiB. Đã dọn
+scratch theo inventory, xác minh lại 28 tệp giữ và 12 đường source
+đã sửa. Dung lượng trống tăng quan sát 356.352 byte và 81 inode.
+Hồ sơ release SDK giữ PyArrow 24, test group APF dùng PyArrow 25
+theo hợp đồng riêng. Cổng tiếp theo của các nhánh nâng cấp theo
+các mục tương ứng trong sổ.
+[Cleanup receipt](../.maturin/hmd-migration-001/cleanup.json).

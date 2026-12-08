@@ -339,12 +339,18 @@ the existing alpha/account baseline instead of silently changing its economics.
 
 ## Reproduce Privately
 
-Use the existing pool-alpha environment for the approved hot loader, then the
-QMS-08 installed private pair. Full alpha/data/params/witnesses stay under the
-existing ignored `data/local/qms-real-review/` directory.
+With approved source access, use the HMD SDK in the pool-alpha environment to
+register Binance ETHUSDT in a new ignored directory. Specify the same root
+to its QMS-08 worker and retain the manifest and market signature. The
+historical pair below reads the original registration.
 
 ```bash
-/root/bobby/pool_alpha/.venv/bin/python tools/qms_real_review.py prepare
+HMD_PYTHON="${HMD_PYTHON:-$HOME/pool_alpha/.venv/bin/python}"
+PYTHONPATH=src primus-build -- "$HMD_PYTHON" -m tools.qms_real_review prepare \
+  --root data/local/qms-real-review/hmd-rc13
+```
+
+```bash
 .maturin/qms08/qualified/cp312/pair/bin/python tools/qms_real_review.py worker --kind meta --arm off
 .maturin/qms08/qualified/cp312/pair/bin/python tools/qms_real_review.py worker --kind meta --arm active_rust
 .maturin/qms08/qualified/cp312/pair/bin/python tools/qms_real_run_remaining.py

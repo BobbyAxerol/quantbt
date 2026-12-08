@@ -255,8 +255,9 @@ Options Phase 10:
 ```bash
 python3 benchmarks/run_options_engine.py --snapshots 96 --contracts 48 --packages 96 --repeats 3
 python3 benchmarks/gamma_scalping_backtestsample.py --snapshots 90 --seed 42
-python3 benchmarks/gamma_scalping_backtestsample.py \
-  --real-options-csv /root/bobby/pool_alpha/alphas_storage/option_based/options_full_history.csv.gz \
+HMD_PYTHON="${HMD_PYTHON:-$HOME/pool_alpha/.venv/bin/python}"
+PYTHONPATH=src primus-build -- "$HMD_PYTHON" benchmarks/gamma_scalping_backtestsample.py \
+  --real-options-csv "$OPTIONS_CSV" \
   --underlying-source spot \
   --hedge-timeframe 1h
 ```
@@ -272,10 +273,25 @@ python3 benchmarks/gamma_scalping_backtestsample.py \
   prepared-cache parity.
 - The real-data mode converts legacy Binance options CSV history into QuantBT's
   canonical option-chain schema, selects an ATM call/put pair with entry/exit
-  quotes, and loads BTCUSDT spot or USD-M perpetual candles from `_get_data` for
-  first-class delta-hedged combined-equity accounting.
+  quotes, and loads BTCUSDT spot or USD-M perpetual candles through the HMD
+  SDK. Set `OPTIONS_CSV` to the authorized options export and
+  `HISTORICAL_MARKET_DATA_ROOT` to the read-only HMD mount. The hedge uses
+  prices at completed bar closes and reports the manifest and source. If an
+  accepted HMD read has no eligible opening price for the run, the report
+  identifies the option snapshot index as its source.
 - Cython/C++ should only be considered after a larger profile shows pure
   kernels, not pandas/tape/report facade work, dominating runtime.
+
+The opt-in real-data demo accepts explicit UTC bounds and uses OKX
+`ETH-USDT-SWAP` by default. The companion endpoint matrix uses its existing
+Binance `ETHUSDT` fixture through HMD.
+
+```bash
+PYTHONPATH=src primus-build -- "$HMD_PYTHON" -m tests.test_real \
+  --start 2024-01-01 --end 2024-01-08
+PYTHONPATH=src primus-build -- "$HMD_PYTHON" -m tests.test_real_endpoints \
+  --start 2024-01-01 --end 2024-01-08
+```
 
 Phase 47C Grid 2,000-bar parity and RSS:
 

@@ -1,6 +1,6 @@
 """Frozen private portfolio diagnostic, not owner-approved economic promotion.
 
-Prepare via the existing loader environment; worker via exact installed E05
+Prepare via the HMD reader environment; worker via exact installed E05
 consumer. Never execute notebook cells or change the original alpha/account.
 """
 
@@ -14,7 +14,7 @@ import subprocess
 from time import perf_counter, process_time
 
 from tools.qms_real_review import (PRIVATE_ROOT, dump, load_inputs, memory,
-                                   private_path, trial_trace, validate_market)
+                                   private_path, read_market_file, trial_trace, validate_market)
 
 SYMBOLS = ("ETHUSDT", "BTCUSDT")
 ACCOUNT = dict(initial_capital=20000., leverage=1., maintenance_ratio=.005,
@@ -23,8 +23,7 @@ ACCOUNT = dict(initial_capital=20000., leverage=1., maintenance_ratio=.005,
 
 
 def register(output):
-    import pandas as pd
-    import sys
+    from quantbt.benchmarks._hmd_ohlcv import load_hmd_ohlcv
     from tools.qms_e05_source_guard import verify
 
     output = private_path(output)
@@ -32,29 +31,26 @@ def register(output):
         raise ValueError("never overwrite a registered study or failed input lane")
     source = verify()
     original, _, eth, ranges = load_inputs(PRIVATE_ROOT)
-    output.mkdir(parents=True)
-    sys.path.insert(0, "/root/bobby/pool_alpha/alphas_storage/_get_data")
-    from data_loader import CryptoBinance1m
 
     started = perf_counter()
-    btc = CryptoBinance1m().load_resampled("BTCUSDT", timeframe="1h",
-        start_date="2020-01-01", end_date="2024-04-30 23:59:59", check_val=True)
-    btc = btc.sort_values("time").rename(columns={"time": "datetime"}).set_index("datetime")
-    btc.index = pd.DatetimeIndex(btc.index)
-    btc.index = (btc.index.tz_localize("UTC") if btc.index.tz is None
-                 else btc.index.tz_convert("UTC"))
-    btc = btc.loc["2020-01-01":"2024-04-30 23:59:59"]
+    btc = load_hmd_ohlcv(
+        "binance", "perpetual", "BTCUSDT", timeframe="1h", start="2020-01-01", end="2024-05-01",
+    )
     if not btc.index.equals(eth.index):
         raise ValueError("exact ETH/BTC calendar required; no synthetic repair")
     btc_market = validate_market(btc)
+    original_sha = sha256((PRIVATE_ROOT / "registration.json").read_bytes()).hexdigest()
+    output.mkdir(parents=True)
     btc.to_csv(output / "btc.csv.gz", compression="gzip", index_label="datetime")
     receipt = dict(schema="qms-e04-private-diagnostic-v1", source=source,
         source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         authorization="owner requested real portfolio run; new formal universe/protocol approval pending",
         empirical_promotion=False, locked_holdout=False, research_exposed=True,
-        input_registration_sha256=sha256((PRIVATE_ROOT / "registration.json").read_bytes()).hexdigest(),
+        input_registration_sha256=original_sha,
         alpha_sha256=original["alpha_sha256"], symbols=list(SYMBOLS),
         market={"ETHUSDT": original["market"], "BTCUSDT": btc_market},
+        market_source={"ETHUSDT": original.get("market_source", {"registration_sha256": original_sha}),
+                       "BTCUSDT": btc.attrs["hmd"]},
         btc_file_sha256=sha256((output / "btc.csv.gz").read_bytes()).hexdigest(),
         load_seconds=perf_counter()-started, ranges=ranges, account=ACCOUNT,
         strategy="unchanged Gradient/Delta RSI independently per symbol; shared params",
@@ -129,7 +125,7 @@ def worker(output, arm):
     assert sha256((PRIVATE_ROOT / "registration.json").read_bytes()).hexdigest() == record["input_registration_sha256"]
     assert sha256((output / "btc.csv.gz").read_bytes()).hexdigest() == record["btc_file_sha256"]
     _, alpha, eth, ranges = load_inputs(PRIVATE_ROOT)
-    btc = pd.read_csv(output / "btc.csv.gz", index_col="datetime", parse_dates=["datetime"])
+    btc = read_market_file(output / "btc.csv.gz", record.get("market_source", {}).get("BTCUSDT"))
     assert validate_market(btc) == record["market"]["BTCUSDT"]
     assert btc.index.equals(eth.index)
     assert {k: list(v) for k, v in ranges.items()} == record["ranges"]

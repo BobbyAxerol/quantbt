@@ -7,7 +7,7 @@ from pathlib import Path
 from time import perf_counter
 
 from tools.qms_e04_study import SYMBOLS, make_endpoint, read_registration
-from tools.qms_real_review import PRIVATE_ROOT, dump, load_inputs, private_path, validate_market
+from tools.qms_real_review import PRIVATE_ROOT, dump, load_inputs, private_path, read_market_file, validate_market
 
 
 def regenerate_positions(data, params, folds, alpha):
@@ -44,7 +44,7 @@ def verify(output):
         assert sha256(installed.read_bytes()).hexdigest() == expected
     _, alpha, eth, _ = load_inputs(PRIVATE_ROOT)
     assert sha256((output/"btc.csv.gz").read_bytes()).hexdigest() == record["btc_file_sha256"]
-    btc = pd.read_csv(output/"btc.csv.gz", index_col="datetime", parse_dates=["datetime"])
+    btc = read_market_file(output/"btc.csv.gz", record.get("market_source", {}).get("BTCUSDT"))
     assert btc.index.equals(eth.index) and validate_market(btc) == record["market"]["BTCUSDT"]
     data = dict(zip(SYMBOLS, (eth, btc), strict=True))
     def unused(*args, **kwargs):
