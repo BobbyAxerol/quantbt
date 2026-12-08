@@ -87904,3 +87904,44 @@ một lượt duyệt push nhánh NEXT-07 và chạy CI, Native Gate, Native Nig
 QMS Installed Candidate. Exit là trạng thái terminal, origin và artifact
 đúng ứng viên, xử lý lỗi trong scope, và gắn kết quả kỹ thuật RI khi áp dụng.
 Chứng nhận venue và phát hành theo sổ đã dẫn.
+
+### NEXT-07 · Rà cache lệnh, stat-arb và ngưỡng margin
+
+**Trạng thái · `REVIEW_COMPLETE_REPAIRS_OPEN`.** Kiểm ứng viên
+`704f014bfad1c3325706ad46638efa99afc720d2`, tree
+`7c7026ad8dbee8fad0470d5c360bed4fe8219bc3`. Cài lại Core wheel trực tiếp,
+hash `36e1a093e5e4ac930dffebd86047b048fe4d52835cca6eb3d2bd1a88c72b38a4`
+và ELF `3719d91dd5233b5959808646a06093bc2f27db4eac7d14e8ab19667e543b9866`.
+Đối chiếu wheel dựng từ sdist bằng so sánh byte. Chạy 23 nhóm đối chứng
+tổng hợp trên CPython 3.12.13 và 20 ca hồi quy đã có. Các ca wick, FOK/IOC/GTC,
+unwind của `basket()`, rollback atomic và BAR1M restore tiếp tục đạt.
+[Biên nhận](../.maturin/next-07/pre-ci-execution-domain-review-002/candidate/review.json) ·
+[Fill, vị thế, NAV và traceback](../.maturin/next-07/pre-ci-execution-domain-review-002/candidate/probes.json) ·
+[JUnit](../.maturin/next-07/pre-ci-execution-domain-review-002/candidate/controls.xml).
+
+| Mức và phạm vi | Sai lệch đã xác nhận | Owner và exit cần nghiệm thu |
+|---|---|---|
+| P1 · Lịch cache V1/V2 | Hai lịch trùng đầu, cuối, số bar và symbol. V1 Numba và V2 Python/Rust dùng tape compiled cũ để khớp lệnh 08:00 tại 07:00, giá 90 và NAV 1.020. Direct khớp 08:00 giá 100 và NAV 1.010. V4/V5 đã từ chối tape cũ qua binding riêng. | Q121 execution. Ghim toàn bộ lịch và source tape cho cache cũ trước khi tạo owner. Kiểm hoán vị mốc giữa, tape khớp lịch và parity score/audit. [Chữ ký lịch](../src/quantbt/core/preprocessor.py#L435) · [Binding V2](../src/quantbt/backends/native_event.py#L3743) |
+| P1 · Quyền khớp khi thiếu close | V2 trực tiếp và prepared dùng close carry để khớp trên Python/Rust. V4/V5 direct từ chối close NaN. Cùng nguồn qua `prepare_market_arrays` lại khớp 1 @100 trên Python/Rust. V1 direct và prepared đều không fill trong ca này. | Q121 và OMA. Gắn quyền quan sát vào prepared input. V4/V5 phải từ chối trước owner nếu thiếu bar theo contract exact. Chốt mask cho V2 và kiểm GTC/IOC/FOK trên bar thiếu, bar trở lại, và dữ liệu đủ. [Chuẩn bị giá](../src/quantbt/backends/native_event.py#L3219) · [Kiểm clock V4](../src/quantbt/core/event_chronology_contract.py#L94) |
+| P1 · Stat-arb thiếu bar | `arbitrage(stat_arb_pair)` với B thiếu dòng tại 07:00 tạo short 1,1 @100 trên event, và exposure tương đương trên vectorized. NAV 978. Cùng nến dưới dạng NaN hoặc hoãn signal đến 08:00 cho B short 1 @120, NAV 1.000. | Q121 planner. Giữ mask từng leg qua ingress và chỉ sinh transition với giá quan sát. Đối chiếu vắng dòng, NaN, entry và exit sau khi bar trở lại. [Ingress](../src/quantbt/endpoint.py#L4194) |
+| P1 · Stat-arb gross | Gross 2.200 với multiplier 10/1 và giá 100/100. Cả event và vectorized cho `+11/−11`, gross 12.100 và NAV 21.100. Oracle `+2/−2`, gross 2.200 và NAV 20.200 với phí bằng 0. | Q121 sizing. Dùng cùng multiplier cho planner, fill, phí, IM và PnL. Kiểm explicit per-leg và default đến accounting report. [Event](../src/quantbt/backends/native_event.py#L7688) · [Vectorized](../src/quantbt/backends/native_vectorized.py#L1166) |
+| P1 · Stat-arb funding và unwind | Funding 100 giảm NAV từ 450 xuống 350 trước bước tăng vị thế. Preflight ghi `+2/−2` nhưng ledger thực chỉ có `+2/−1` trên cả hai backend. Khi target về flat, event mua 2 B và để dư long 1, gây thêm 30 NAV. Vectorized đóng được về flat. | Q121 account/package. Đọc capacity sau funding và inventory đã fill. Đối chiếu full/partial/reject và flatten. Nếu cần atomic thực thi, dùng owner native có quyền commit nhóm và rollback. [Preflight](../src/quantbt/backends/native_event.py#L8020) · [Hợp đồng package](../docs/order_fill_policies.md#candidate-native-package-coordination) |
+| P1 · Admission đúng maintenance | Vốn 101, phí 1 và IM = MM = 100. Event V1/V2/V4/V5 nhận 10 @100 rồi thanh lý về NAV 0. Vốn 100,99 bị từ chối, vốn 101,01 qua. Đối chứng portfolio đã sửa từ chối ở điểm bằng nhau, giữ vốn 101 và phí 0. | Q121 risk và OMA. Chốt admission so với maintenance tại chính điểm matching sau phí. Kiểm hai phía quanh ngưỡng, fill/fee/turnover tại điểm bằng nhau và parity Python/Rust. [Ngưỡng V4](../src/quantbt/backends/native_event_chronological.py#L31) · [Ngưỡng Rust](../rust/crates/quantbt-engine/src/session/chronology.rs#L992) |
+| P1 · Event MMR bằng 0 | Vốn 200 mở 8 @100. Khi giá 60, deficit 120. V1/V2 Python từ chối reduce-only và giữ 8 lot. V2 Rust dừng ở metric observation âm. V4/V5 kết thúc exposure theo mô hình thanh lý về NAV 0 được công bố. | Q121 account/metrics với RI/APF. Chốt cách xử lý deficit cho từng hợp đồng. Legacy cần oracle đóng giảm rủi ro và readback âm hợp lệ, hoặc disposition terminal rõ ràng. Đối chiếu cash, fees, positions và score/audit. [Metric Rust](../rust/crates/quantbt-engine/src/metrics_v2.rs#L275) · [Oracle portfolio](../tests/test_portfolio_legacy_review_fixes.py#L437) |
+
+**Phối hợp và exit.** Đối chiếu tip Q121 `95d4679`, OMA `26aaa56`,
+RI `3000958` và MAC `f83590b`. Thứ tự đề xuất là clock và observed
+ingress, sau đó stat-arb, rồi admission và readback deficit. Q121 giữ producer,
+matcher và ledger. OMA đối chiếu profile quan sát và giờ khớp. RI/APF kiểm
+readback sau khi có producer đã sửa. MAC dùng kết quả để chọn nền P00.
+Mỗi phần cần oracle ở trên và các route chịu ảnh hưởng trên wheel trực tiếp
+và wheel dựng từ sdist. Trình lại SHA/tree trước duyệt CI. Gói trước tại
+`704f014` giữ làm bằng chứng của phạm vi cũ. Các claim venue, paper/live
+và signoff RI giữ cổng theo sổ đã ghim.
+
+**Budget và cleanup.** Một worker trong `primus-build`, một luồng số,
+budget 240 giây và 256 MiB tăng thêm, dự phòng 5 GiB. Lượt thực dùng
+90,48 giây và RSS cực đại 413.856 KiB. Thu hồi 28.815.360 byte và 1.022
+inode, xác minh 14 tệp được giữ lại cùng hash cặp artifact.
+[Inventory](../.maturin/next-07/pre-ci-execution-domain-review-002/inventory.json) ·
+[Cleanup](../.maturin/next-07/pre-ci-execution-domain-review-002/candidate/cleanup.json).
