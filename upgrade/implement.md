@@ -87568,3 +87568,60 @@ cho pytest. Lượt source guard chạy lại dùng bộ chọn đúng. Cleanup
 thu hồi quan sát 25.804.800 byte và 1.069 inode, kiểm 119 tệp giữ lại.
 [Inventory](../.maturin/next-07/pre-mac-baseline-review-001/inventory.json) ·
 [Cleanup](../.maturin/next-07/pre-mac-baseline-review-001/probe/cleanup.json).
+
+<a id="next-07-pre-mac-baseline-fixes"></a>
+
+## NEXT-07 · Nghiệm thu local gói trước MAC P00
+
+**Goal và scope đã duyệt.** Đóng năm nhóm lỗi trước P00 trên nền
+`2399cce` và ghép source guard vào ứng viên cuối. Q121 giữ close-target,
+admission, sizing và prepared/WFO. OMA và RI/APF kiểm lại các consumer
+matching, funding, restore và cutoff trong roster. MAC dùng các biên
+nhận đúng profile khi khóa nền. Đối chiếu handoff Q121 `95d4679`, RI
+`3000958`, OMA `26aaa56` và plan MAC `2e4f19a`.
+[Guide NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
+[Baseline và phép thử đóng](#next-07-pre-mac-baseline-review) ·
+[Budget](../.maturin/next-07/pre-mac-baseline-fixes-001/inventory.json).
+
+| Điều khoản và owner | Kết quả nghiệm thu |
+| --- | --- |
+| **PF08 · P01/P07 · Q121 market/risk · `44b9fee`** | Giữ calendar quan sát qua ingress. Bar B vắng tại 02:00 chặn cả mua và bán. Giá hợp lệ gần nhất phục vụ valuation. Long 8 mở tại close giữ NAV 200 khi bar sau vắng. Low 70 thuộc bar sau thật vẫn kích hoạt stress closeout. Kiểm cả dạng vắng timestamp, mark `NaN` và giá quan sát ngoài lưới. |
+| **PF01/PF08 · P02/P07 · Q121 sizing · `15e2047`** | `unit` dùng giá đủ điều kiện đầu tiên của từng mã. Quote 80 trước cửa sổ dùng được cho valuation. Giá thực thi đầu tiên 100 với multiplier 2 và allocation 100 cho 0,5 hợp đồng, NAV cuối 1.010. |
+| **PF02 · P07 · Q121 admission · `15e2047`** | Khi lot step loại short, từ chối rebalance tăng risk trước fees và turnover. Đối chứng hai phía đủ lot mở +1/−1. Giảm thuần vị thế được ghi đúng residual và turnover. |
+| **PF08 · P07/P09 · Q121 prepared/WFO · `15e2047`, `8008bb2`** | Target `NaN` là flat trên cả DataFrame và mapping. Hai route đóng A @110, NAV 1.010. Target vô hạn bị từ chối. Prepared kiểm đủ calendar, giá, range, funding và quyền giao dịch. Fixture lịch ở giữa dùng đúng giá 105 tại 02:00, NAV 1.005. Khi gắn snapshot mới cùng lịch ở WFO, giá 102 cho NAV 1.008 và tạo cache miss. |
+| **Calendar validation · Q121 và Nautilus · `e522bd5`** | Đối chứng wheel đầu cho thấy khâu giữ quan sát raw đưa cả bốn bar sang adapter khi chỉ yêu cầu hai. Ghim chuẩn hóa theo lịch gọi cho adapter. Ca flat chỉ còn 01:00–02:00. Ca Nautilus có lệnh cũng đạt trên cả hai bản cài cuối. |
+
+**Exact source guard · PASS local.** Ghim release `08d2aa9` và
+successor `e522bd5` bằng 227 delta kèm hash trước và sau. Cổng kiểm
+1.487 path và từ chối manifest sửa hoặc delta thiếu. Gói rộng đạt
+131 ca. Ca kiểm archive wheel 0.4.3 trong lượt chưa lọc thiếu artifact
+lịch sử. Roster Core hiện hành chọn nó vào archive đã đăng ký và đạt
+7 ca, gồm cả năm ca từng bị chặn. Chạy lại cả năm trên wheel cuối đạt.
+[Source delta](../docs/upgrades/q121-16-2/next07_source_delta.json) ·
+[Current Core JUnit](../.maturin/next-07/pre-mac-baseline-fixes-001/source-guard/result.xml) ·
+[Biên nhận trên SHA cuối](../.maturin/next-07/pre-mac-portfolio-calendar-001/candidate/source-rebind.json).
+
+**Exit local · `PASS_SCOPED`.** Source
+`e522bd50c39933b78700274bee8e03945b622f7f`, tree
+`5115967cb56a3dee65ff4394217611bc6b7b1a85`. Core wheel direct và
+sdist-built trùng hash `3087d38faa9869a0716b99699155b9604eda3a872473824059ed2e6c673eeaa9`.
+Sdist `514f67d1446a2ab5d9a943bfa2d32f4a66cbf35991e1ad46a603738efcae5f98`.
+Cả hai dùng native 0.4.5 CP312, cùng ELF `3719d91d…`. Roster rộng trên
+wheel đầu đạt 507 ca direct và 96 ca rebuilt. Sau khi thu hẹp phần
+calendar ở adapter, package delta chỉ có `endpoint.py` và `RECORD`.
+Ứng viên cuối đạt 72 ca direct, 77 ca rebuilt và tám cổng tĩnh. Giữ
+JUnit lượt prepared đầu gọi sai tham số và lượt oracle dùng phí mặc định.
+Hai lượt đã được sửa và kiểm lại.
+[Wheel đầu](../.maturin/next-07/pre-mac-baseline-fixes-001/candidate/qualification.json) ·
+[Wheel cuối và import origin](../.maturin/next-07/pre-mac-portfolio-calendar-001/candidate/qualification.json) ·
+[Đối chứng adapter](../.maturin/next-07/pre-mac-portfolio-calendar-001/adapter/initial-window.json).
+
+**Cleanup và cổng kế tiếp.** Dùng một slot `primus-build` mỗi lượt.
+Installed cuối 105,40 giây và peak 649.120 KiB. Thu hồi quan sát
+228.081.664 byte và 12.874 inode qua bảy lượt, có hash các wheel,
+sdist, log và fixture. Gói hosted CI trình duyệt riêng trên SHA/tree
+của nhánh sau khi niêm phong biên nhận. MAC nhận ứng viên local này để
+review base và khóa ma trận năm WP ở P00. Phạm vi công bố Q121, OMA
+và RI xét theo từng claim.
+[Cleanup cuối](../.maturin/next-07/pre-mac-portfolio-calendar-001/candidate/cleanup.json) ·
+[Guide P00](#mac-v05-p00).
