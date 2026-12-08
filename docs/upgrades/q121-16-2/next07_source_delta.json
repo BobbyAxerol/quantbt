@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.q121162.convergence_source_delta.v1",
   "base_commit": "08d2aa943cfbeef4061eb7d3acd60a8d5482f600",
-  "source_commit": "fd73903d634ae92993f796f128a8825479dedb8f",
+  "source_commit": "99642d56a22691b2a19ccf00b4298fd529aae431",
   "scopes": [
     "src",
     "rust",
@@ -449,7 +449,7 @@
     ],
     "rust/native_event/src/carry_request.rs": [
       "6b77b3ec2ee4ab96e6ac58998bed21886a7e6592b5b042d085bda9b37fdd1526",
-      "ebf7e776e35b3dff1e7fe1b26d1a8761de5f0f1362f6d6439c33014aee9fe6f9"
+      "31077d1e6fb2b277ea69a9a3dcb9551e8daf4fa258658e94e44e03ad5d905667"
     ],
     "rust/native_event/src/feedback_financial.rs": [
       "6f661b3b4048c50a50593f8f9481f8b595ee5e559e7e304cad0a27ef1afa9a86",
