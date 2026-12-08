@@ -87856,3 +87856,12 @@ Debt mới cần ID, route/profile, owner, tái hiện, ảnh hưởng kinh tế
 thể kiểm chứng. Phạm vi này dùng fixture tổng hợp cho xác nhận kỹ thuật.
 Queue/latency theo venue và nghiệm thu paper/live giữ điều kiện tại sổ OMA.
 Phạm vi phát hành 16.7–16.8/R08/ACC-12 và signoff RI vẫn theo từng claim.
+
+**Đối chứng wick prepared.** Ở Core `1a45c04`, nến có close 100 nhưng thiếu
+High đã lấy nhầm High 110 của nến trước. Đường prepared khớp SELL LIMIT
+108, làm NAV tăng từ 1.000 lên 1.008. Direct hủy lệnh. Lượt installed cũ
+dừng tại đây. Cổng bổ sung yêu cầu raw và prepared chỉ dùng wick của bar
+hiện tại. Nếu thiếu wick, dùng close quan sát của chính bar đó. IOC/FOK
+hủy, còn GTC chỉ khớp tại wick thật của bar sau. Kiểm cả buy và sell.
+[Tái hiện](../.maturin/next-07/pre-ci-execution-domain-fixes-001/candidate/prepared-wick-probe.json) ·
+[Inventory mới](../.maturin/next-07/pre-ci-execution-domain-fixes-002/inventory.json).

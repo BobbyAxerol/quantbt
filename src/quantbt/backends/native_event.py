@@ -3236,8 +3236,10 @@ class NativeEventBackend:
         idx = validate_datetime(datetime_index)
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
         close_dict = align_series(closes, symbol_list, idx)
-        high_dict = align_series(highs, symbol_list, idx, fallback=close_dict)
-        low_dict = align_series(lows, symbol_list, idx, fallback=close_dict)
+        # Range observations belong to one bar. Missing ranges fall back
+        # to that bar's close in build_market_arrays.
+        high_dict = align_series(highs, symbol_list, idx, fallback=close_dict, forward_fill=False)
+        low_dict = align_series(lows, symbol_list, idx, fallback=close_dict, forward_fill=False)
         funding_dict = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbol_list, idx)
         prepared = build_market_arrays(
             symbols=symbol_list,

@@ -43,6 +43,8 @@ Rules:
 
 - market orders use the observed close. A carried close can mark positions;
   an unobserved bar provides no executable price or wick;
+- if a bar has a close and a missing high or low, the close provides the
+  fallback for that bound. Previous wicks expire with their bar;
 - buy market price includes positive slippage, sell market price includes
   negative slippage;
 - buy limits fill when `Low <= limit_price`;

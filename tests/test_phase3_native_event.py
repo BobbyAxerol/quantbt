@@ -182,6 +182,32 @@ def test_legacy_missing_close_wick_cannot_liquidate_carried_positions():
     assert result.equity.tolist() == [100., 100., 100., 140.]
 
 
+@pytest.mark.parametrize(("side", "limit", "range_price"), (
+    (OrderSide.SELL, 108., 110.),
+    (OrderSide.BUY, 92., 90.),
+))
+def test_prepared_market_does_not_repeat_an_earlier_wick(side, limit, range_price):
+    idx, close, _, _ = _bars()
+    close = pd.Series(100., index=idx)
+    sparse_range = pd.Series([100., range_price, range_price], index=idx[[0, 1, 3]])
+    closes = {"BTC": close}
+    highs = {"BTC": sparse_range} if side is OrderSide.SELL else closes
+    lows = {"BTC": sparse_range} if side is OrderSide.BUY else closes
+    backend = _backend(initial_capital=1000.)
+    orders = [
+        OrderIntent(idx[2], "BTC", side, OrderType.LIMIT, 1., price=limit, tif=tif, order_id=tif.value)
+        for tif in (TimeInForce.IOC, TimeInForce.FOK, TimeInForce.GTC)
+    ]
+    market = backend.prepare_market_arrays(idx, closes, highs, lows)
+    for prepared in (None, market):
+        result = backend.run_orders(idx, orders, closes, highs, lows, market_arrays=prepared)
+        assert [(fill.order_id, fill.timestamp, fill.price) for fill in result.fills] == [
+            (TimeInForce.GTC.value, idx[3], limit),
+        ]
+        assert result.diagnostics["canceled_orders"].tolist() == [0, 0, 2, 0]
+        assert result.equity.tolist() == [1000., 1000., 1000., 1008.]
+
+
 def test_native_event_ioc_limit_cancels_when_not_touched():
     idx, close, high, low = _bars()
     orders = [
