@@ -73,8 +73,11 @@ NEXT_RELEASE_SOURCE_CHANGES = frozenset({
     "src/quantbt/planning/bar1m_cross_margin.py",
     "src/quantbt/planning/point_risk.py",
 })
-CURRENT_SOURCE_COMMIT = "08d2aa943cfbeef4061eb7d3acd60a8d5482f600"
+RELEASE_SOURCE_COMMIT = "08d2aa943cfbeef4061eb7d3acd60a8d5482f600"
+CURRENT_SOURCE_COMMIT = "8008bb2a77b05136b6e24fe9ccf1c1f8f32d5252"
 CURRENT_PAIR = ("1.3.0", "0.4.5")
+NEXT07_SOURCE_DELTA = "docs/upgrades/q121-16-2/next07_source_delta.json"
+NEXT07_SOURCE_DELTA_SHA256 = "00f55b5b804ea569be5315758550af005b055c09d9ca67c2e748375b492de2d7"
 RELEASE_IDENTITY_CHANGES = frozenset({
     "contracts/generated_product_manifest.json",
     "contracts/generated_public_api_inventory.json",
@@ -202,9 +205,28 @@ def profile() -> SourceProfile:
     return _decode_profile(ROOT, raw)
 
 
+def _verify_next07_delta(release_members, current_members) -> None:
+    raw = safe_file(ROOT, NEXT07_SOURCE_DELTA).read_bytes()
+    if sha(raw) != NEXT07_SOURCE_DELTA_SHA256:
+        raise AssertionError("NEXT-07 source delta digest differs")
+    expected = {
+        "schema": "quantbt.q121162.convergence_source_delta.v1",
+        "base_commit": RELEASE_SOURCE_COMMIT,
+        "source_commit": CURRENT_SOURCE_COMMIT,
+        "scopes": list(SCOPES),
+        "approved_delta": {
+            name: [release_members.get(name), current_members.get(name)]
+            for name in release_members.keys() | current_members.keys()
+            if release_members.get(name) != current_members.get(name)
+        },
+    }
+    if json.loads(raw) != expected:
+        raise AssertionError("unreviewed or missing NEXT-07 source delta")
+
+
 @lru_cache(maxsize=1)
 def convergence_profile() -> SourceProfile:
-    """Bind exact source checks through Gate E, NEXT-02/03 and release preparation."""
+    """Bind current source checks through the release and NEXT-07 successor."""
     from tools.portfolio_repair_source_guard import _committed_source_hashes
 
     historical = profile()
@@ -212,7 +234,8 @@ def convergence_profile() -> SourceProfile:
         (historical.source_commit, B8_APPROVAL_COMMIT),
         (B8_APPROVAL_COMMIT, B8_SOURCE_COMMIT),
         (B8_SOURCE_COMMIT, NEXT_02_03_SOURCE_COMMIT),
-        (NEXT_02_03_SOURCE_COMMIT, CURRENT_SOURCE_COMMIT),
+        (NEXT_02_03_SOURCE_COMMIT, RELEASE_SOURCE_COMMIT),
+        (RELEASE_SOURCE_COMMIT, CURRENT_SOURCE_COMMIT),
         (CURRENT_SOURCE_COMMIT, "HEAD"),
     ):
         subprocess.run(["git", "merge-base", "--is-ancestor", ancestor, descendant], cwd=ROOT, check=True)
@@ -225,10 +248,12 @@ def convergence_profile() -> SourceProfile:
     delta = {name for name in successor.keys() | qualified.keys() if successor.get(name) != qualified.get(name)}
     if delta != NEXT_RELEASE_SOURCE_CHANGES:
         raise AssertionError(f"unreviewed/missing NEXT-02/03 source changes: {sorted(delta ^ NEXT_RELEASE_SOURCE_CHANGES)}")
-    current = _committed_source_hashes(CURRENT_SOURCE_COMMIT, SCOPES)
-    delta = {name for name in qualified.keys() | current.keys() if qualified.get(name) != current.get(name)}
+    release = _committed_source_hashes(RELEASE_SOURCE_COMMIT, SCOPES)
+    delta = {name for name in qualified.keys() | release.keys() if qualified.get(name) != release.get(name)}
     if delta != RELEASE_IDENTITY_CHANGES:
         raise AssertionError(f"unreviewed/missing release identity changes: {sorted(delta ^ RELEASE_IDENTITY_CHANGES)}")
+    current = _committed_source_hashes(CURRENT_SOURCE_COMMIT, SCOPES)
+    _verify_next07_delta(release, current)
     return replace(historical, source_commit=CURRENT_SOURCE_COMMIT, members=MappingProxyType(current), pair=CURRENT_PAIR)
 
 
