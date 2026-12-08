@@ -102,13 +102,19 @@ def result_from_nautilus_reports(
 def _close_frame(closes: Dict[str, pd.Series], symbols: List[str]) -> pd.DataFrame:
     if not symbols:
         raise ValueError("symbols are required")
-    idx = pd.DatetimeIndex(pd.to_datetime(closes[symbols[0]].index, utc=True))
-    frame = pd.DataFrame(index=idx)
+    observed = {}
+    idx = pd.DatetimeIndex([], tz="UTC")
     for sym in symbols:
         close = closes[sym].copy()
-        close.index = pd.DatetimeIndex(pd.to_datetime(close.index, utc=True))
-        frame[f"Close_{sym}"] = pd.to_numeric(close.reindex(idx, method="ffill"), errors="coerce").ffill()
-    return frame
+        close.index = pd.DatetimeIndex(pd.to_datetime(close.index, utc=True)).as_unit("ns")
+        if not close.index.is_unique or close.index.hasnans:
+            raise ValueError("Nautilus valuation requires unique close timestamps")
+        observed[sym] = close.sort_index()
+        idx = idx.union(close.index)
+    return pd.DataFrame({
+        f"Close_{sym}": pd.to_numeric(close.reindex(idx), errors="coerce").ffill()
+        for sym, close in observed.items()
+    }, index=idx.as_unit("ns"))
 
 
 def _reconstruct_equity_from_fills(

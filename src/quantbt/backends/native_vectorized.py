@@ -935,6 +935,7 @@ class NativeVectorizedBackend:
         raw_signal_matrix: Optional[np.ndarray] = None,
         _scalar_score_trading_days: Optional[int] = None,
         _validated_prepared_market: bool = False,
+        _first_signal_execution_bar: int = 0,
     ) -> Union[BacktestResultV2, BacktestScalarScoreResult]:
         """
         Scale raw position signals into target units, then run the V2 kernel.
@@ -1007,6 +1008,7 @@ class NativeVectorizedBackend:
                 use_pyramiding=use_pyramiding,
                 contract_sizes=self._per_symbol_array(contract_size, symbol_list, default=1.0),
                 tradable=tradable,
+                first_executable_bar=_first_signal_execution_bar,
             )
             return self._run_target_arrays(
                 idx=idx,

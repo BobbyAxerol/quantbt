@@ -45,7 +45,7 @@ from .core.arbitrage import (
     TriangularArbSpec,
     build_arbitrage_order_plan,
 )
-from .core.basket import build_frozen_basket_orders
+from .core.basket import build_frozen_basket_orders, require_best_effort_basket_execution
 from .core.execution_depth import (
     NautilusExecutionDepthConfig,
     simulate_nautilus_order_package_depth,
@@ -71,7 +71,7 @@ from .core.fill_replay_v2 import (
 )
 from .core.market_tape import PreparedMarketTape, prepare_market_tape
 from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
-from .core.preprocessor import PreparedMarketArrays, align_portfolio_prices, slice_prepared_market_arrays
+from .core.preprocessor import PreparedMarketArrays, align_portfolio_prices, slice_prepared_market_arrays, validate_datetime
 from .core.market_calendar_v2 import (
     CalendarPolicyV2,
     MissingObservationPolicyV1,
@@ -4111,6 +4111,7 @@ class QuantBTEndpoint:
         spec = basket or self.config.basket
         if spec is None:
             raise ValueError("basket endpoint requires a BasketSpec")
+        require_best_effort_basket_execution(spec)
         sig = signal if signal is not None else _signal_from_data(data, signal_col)
         if sig is None:
             raise ValueError("basket endpoint requires signal or signal_col")
@@ -4121,19 +4122,27 @@ class QuantBTEndpoint:
             lows=lows,
             datetime_index=datetime_index,
             symbols=symbols,
+            preserve_observations=True,
         )
+        idx = validate_datetime(idx)
         backend = _resolve_backend(self.config)
         if backend == "nautilus":
+            frames, marks, volume_sources = _prepare_nautilus_close_bars(
+                data if closes is None else None, close_map, high_map, low_map, symbol_list, idx,
+            )
             plan = build_frozen_basket_orders(
                 datetime_index=idx,
                 basket=spec,
                 signal=sig,
-                closes=close_map,
+                closes={symbol: frame["close"] for symbol, frame in frames.items()},
                 order_type=OrderType.MARKET,
                 tif=TimeInForce.IOC,
+                contract_size=self.config.contract_size,
             )
+            if any(value != 1.0 for value in plan.metadata["contract_sizes"].values()):
+                raise ValueError("Nautilus basket requires the native instruments' unit contract multipliers")
             result = self._run_nautilus_package_orders(
-                data=_frames_from_symbol_maps(close_map, high_map, low_map, symbol_list),
+                data=frames,
                 orders=plan.orders,
                 symbols=symbol_list,
                 params={
@@ -4144,7 +4153,10 @@ class QuantBTEndpoint:
                     "basket_execution_policy": spec.execution_policy.value,
                     "package_target_units": plan.target_units,
                     "order_count_input": len(plan.orders),
+                    "nautilus_bar_volume_source": volume_sources,
                 },
+                valuation_closes=marks,
+                resolve_market_targets=True,
             )
             result.metadata["engine"] = "nautilus_basket_package"
             self._store_result(result)
@@ -4169,6 +4181,12 @@ class QuantBTEndpoint:
             use_funding=self.config.use_funding,
             funding_rate=self.config.funding_rate,
             contract_size=self.config.contract_size,
+            instruments=self.config.instruments,
+            qty_step=self.config.qty_step,
+            lot_size=self.config.lot_size,
+            slot_size=self.config.slot_size,
+            min_qty=self.config.min_qty,
+            min_notional=self.config.min_notional,
         )
         self._store_result(self.engine.result)
         return self.result
@@ -4774,6 +4792,9 @@ class QuantBTEndpoint:
             preserve_observations=True,
         )
         if backend == "nautilus":
+            from .core.nautilus_liquidity import is_native_candle_profile
+
+            idx = validate_datetime(idx)
             native_reference = PortfolioBacktestEngine(
                 positions=pos_map,
                 closes=close_map,
@@ -4798,15 +4819,12 @@ class QuantBTEndpoint:
                 risk_lookback=self.config.risk_lookback,
                 report_level=self.config.report_level,
             ).result
+            if any(value != 1.0 for value in native_reference.metadata["contract_size"].values()):
+                raise ValueError("Nautilus portfolio requires the native instruments' unit contract multipliers")
             target_units = native_reference.metadata["target_units_report"].reindex(columns=symbol_list)
-            marks, bar_highs, bar_lows, observed = align_portfolio_prices(close_map, high_map, low_map, symbol_list, idx)
-            frames = _frames_from_symbol_maps(observed, bar_highs, bar_lows, symbol_list)
-            for symbol, frame in frames.items():
-                has_bar = np.isfinite(frame["close"]) & (frame["close"] > 0.0)
-                bars = frame.loc[has_bar].copy()
-                for column in ("high", "low"):
-                    bars[column] = bars[column].fillna(bars["close"])
-                frames[symbol] = bars
+            frames, marks, volume_sources = _prepare_nautilus_close_bars(
+                data if closes is None else None, close_map, high_map, low_map, symbol_list, idx,
+            )
             orders = _build_portfolio_orders_from_target_units_for_nautilus(
                 target_units=target_units,
                 market_frames=frames,
@@ -4824,7 +4842,9 @@ class QuantBTEndpoint:
                     "portfolio_target_units": target_units,
                     "package_target_units": target_units,
                     "order_count_input": len(orders),
+                    "nautilus_bar_volume_source": volume_sources,
                 },
+                resolve_market_targets=not is_native_candle_profile(self.config.execution_contract),
             )
             result.returns = pd.Series(capital_prefix_returns(result.equity.to_numpy(dtype=np.float64)),
                                        index=result.equity.index, name=result.returns.name)
@@ -4875,10 +4895,14 @@ class QuantBTEndpoint:
         self._store_result(self.engine.result)
         return self.result
 
-    def _run_nautilus_package_orders(self, data, orders, symbols, params, *, valuation_closes=None):
+    def _run_nautilus_package_orders(
+        self, data, orders, symbols, params, *, valuation_closes=None, resolve_market_targets=False,
+    ):
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
         from .core.nautilus_liquidity import is_native_candle_profile
         if is_native_candle_profile(self.config.execution_contract):
+            if resolve_market_targets:
+                raise NotImplementedError("native candle packages require explicit order quantities")
             if valuation_closes is not None and any(
                 not data[symbol].index.equals(valuation_closes[symbol].index) for symbol in symbols
             ):
@@ -4955,12 +4979,17 @@ class QuantBTEndpoint:
                     **run_params,
                 },
             )
+        bindings = {}
+        if valuation_closes is not None:
+            bindings["_valuation_closes"] = valuation_closes
+        if resolve_market_targets:
+            bindings["_resolve_market_targets"] = True
         return self.engine.run_order_packages(
             data=data,
             orders=run_orders,
             symbols=symbols,
             params=run_params,
-            _valuation_closes=valuation_closes,
+            **bindings,
         )
 
     def _store_result(self, result):
@@ -6631,6 +6660,29 @@ def _frames_from_symbol_maps(close_map, high_map, low_map, symbols) -> FrameMap:
     return frames
 
 
+def _prepare_nautilus_close_bars(data, closes, highs, lows, symbols, idx):
+    """Bind executable bars to observations and keep carried marks for reports."""
+    marks, highs, lows, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
+    frames = _frames_from_symbol_maps(observed, highs, lows, symbols)
+    volume_sources = {}
+    for symbol, frame in frames.items():
+        has_bar = np.isfinite(frame["close"]) & (frame["close"] > 0.0)
+        bars = frame.loc[has_bar].copy()
+        for column in ("high", "low"):
+            bars[column] = bars[column].fillna(bars["close"])
+        volume_sources[symbol] = "zero_fallback"
+        if isinstance(data, dict) and symbol in data:
+            source = _standardize_frame(data[symbol]).reindex(bars.index)
+            bars["open"] = source["open"].fillna(bars["close"])
+            bars["volume"] = source["volume"]
+            if not np.isfinite(bars["volume"]).all() or (bars["volume"] < 0.0).any():
+                raise ValueError(f"Nautilus bar volume must be finite and nonnegative for {symbol!r}")
+            if {"volume", "Volume"}.intersection(data[symbol].columns):
+                volume_sources[symbol] = "observed"
+        frames[symbol] = bars
+    return frames, marks, volume_sources
+
+
 def _prepared_native_event_open_volume_arrays(data, idx: pd.DatetimeIndex, symbols, close_map) -> tuple[np.ndarray, np.ndarray]:
     open_cols = []
     volume_cols = []
@@ -6930,7 +6982,8 @@ def _build_portfolio_orders_from_target_units_for_nautilus(
         if symbol not in target:
             raise ValueError(f"target_units missing symbol {symbol!r}")
         prev = 0.0
-        for ts, value in target[symbol].reindex(market_frames[symbol].index).fillna(0.0).items():
+        execution_index = market_frames[symbol].index.intersection(idx[1:])
+        for ts, value in target[symbol].reindex(execution_index).fillna(0.0).items():
             current = float(value)
             delta = current - prev
             if abs(delta) > 1e-12:
@@ -6942,6 +6995,7 @@ def _build_portfolio_orders_from_target_units_for_nautilus(
                         order_type=OrderType.MARKET,
                         qty=abs(delta),
                         tif=TimeInForce.IOC,
+                        reduce_only=current == 0.0,
                         tag=tag,
                         metadata={
                             "portfolio_mode": "matrix",

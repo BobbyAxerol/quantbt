@@ -39,7 +39,7 @@ def _install_fake_nautilus(monkeypatch):
         def __init__(self, config):
             captured["config"] = config
 
-        def run_order_packages(self, data, orders, symbols, params=None):
+        def run_order_packages(self, data, orders, symbols, params=None, **bindings):
             captured["runs"] += 1
             captured["data"] = data
             captured["orders"] = tuple(orders)
@@ -137,10 +137,9 @@ def test_phase5_4_endpoint_depth_filters_bracket_oco_before_nautilus(monkeypatch
 def test_phase5_4_endpoint_depth_annotates_basket_package_reports(monkeypatch):
     captured = _install_fake_nautilus(monkeypatch)
     df = _df()
-    data = {
-        "BTCUSDT-PERP.BINANCE": df,
-        "ETHUSDT-PERP.BINANCE": df.assign(close=df["close"] * 0.5),
-    }
+    hedge = df.copy()
+    hedge[["open", "high", "low", "close"]] *= .5
+    data = {"BTCUSDT-PERP.BINANCE": df, "ETHUSDT-PERP.BINANCE": hedge}
     signal = pd.Series([0.0, 1.0, 1.0, 0.0, 0.0, 0.0], index=df.index)
     basket = BasketSpec(
         basket_id="DEPTH-BASKET",
@@ -149,7 +148,7 @@ def test_phase5_4_endpoint_depth_annotates_basket_package_reports(monkeypatch):
             BasketLegSpec("ETHUSDT-PERP.BINANCE", -1.0),
         ),
         gross_notional=10_000.0,
-        execution_policy=BasketExecutionPolicy.ALL_OR_NONE,
+        execution_policy=BasketExecutionPolicy.BEST_EFFORT,
     )
 
     endpoint = QuantBTEndpoint.basket(

@@ -578,3 +578,60 @@ def test_nautilus_portfolio_orders_wait_for_own_observed_close(missing, reverse)
     assert entry.price == (125. if missing else 120.)
     assert exit_fill.timestamp == index[-1] and exit_fill.price == 125.
     assert result.closes[f"Close_{eth}"].iloc[2] == (100. if missing else 120.)
+
+
+@pytest.mark.parametrize("route", ("direct", "prepared", "legacy", "vectorized"))
+@pytest.mark.parametrize("leading_gap", (False, True))
+def test_portfolio_signal_notional_skips_the_initialization_bar(route, leading_gap):
+    index = pd.date_range("2026-02-01", periods=5, freq="h", tz="UTC")
+    prices = _close_market(index, [80., 100., 110., 120., 120.])
+    if leading_gap:
+        prices.loc[index[1]] = np.nan
+    data = {"X": prices}
+    positions = pd.DataFrame({"X": [1., 1., 1., 0., 0.]}, index=index)
+    result = _close_portfolio(data, positions, route)
+    expected = [0., 0., 100. / 110., 0., 0.] if leading_gap else [0., 1., 1., 0., 0.]
+    expected_nav = 1000. + 100. / 11. if leading_gap else 1020.
+    np.testing.assert_allclose(result.positions.iloc[:, 0], expected)
+    assert result.equity.iloc[-1] == pytest.approx(expected_nav)
+    if route == "prepared":
+        endpoint = QuantBTEndpoint.portfolio(initial_capital=1000., alloc_per_trade=100., fee_rate=0.,
+                                             use_funding=False, hedge_type="signal_notional")
+        assert _portfolio_scalar_score(endpoint, data, positions).final_equity == pytest.approx(expected_nav)
+
+
+def test_nautilus_portfolio_normalizes_calendar_and_preserves_own_bar_volume():
+    pytest.importorskip("nautilus_trader")
+    from quantbt.adapters.nautilus import NautilusBackendConfig
+
+    index = pd.date_range("2026-02-01T06:00Z", periods=5, freq="h")
+    btc, eth = "BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"
+    data = {btc: _close_market(index, 100.).assign(volume=1000.),
+            eth: _close_market(index, [100., 100., 120., 125., 130.]).assign(volume=1000.)}
+    positions = pd.DataFrame({btc: 0., eth: [0., 0., 1., 1., 0.]}, index=index)
+    endpoint = QuantBTEndpoint.portfolio(
+        backend="nautilus", use_funding=False, hedge_type="target_units", initial_capital=20_000.,
+        nautilus_config=NautilusBackendConfig(bypass_risk=True),
+    )
+    shuffled = index[[0, 1, 3, 2, 2, 4]]
+    result = endpoint.backtest(data=data, positions=positions, symbols=[btc, eth], datetime_index=shuffled)
+    assert result.equity.index.equals(index)
+    assert [(fill.timestamp, fill.signed_qty, fill.price) for fill in result.fills] == [
+        (index[2], 1., 120.), (index[4], -1., 130.),
+    ]
+    np.testing.assert_allclose(result.fees, [0., 0., .048, 0., .052])
+    assert result.equity.iloc[-1] == pytest.approx(20009.90, abs=1e-9)
+    assert result.metadata["nautilus_bar_volume_source"] == {btc: "observed", eth: "observed"}
+
+
+def test_nautilus_portfolio_rejects_multiplier_different_from_the_matching_instrument():
+    pytest.importorskip("nautilus_trader")
+    index = pd.date_range("2026-02-01T06:00Z", periods=4, freq="h")
+    symbol = "BTCUSDT-PERP.BINANCE"
+    data = {symbol: _close_market(index, [100., 100., 101., 101.]).assign(volume=1000.)}
+    positions = pd.DataFrame({symbol: [0., 1., 0., 0.]}, index=index)
+    endpoint = QuantBTEndpoint.portfolio(
+        backend="nautilus", use_funding=False, hedge_type="target_units", contract_size={symbol: 10.},
+    )
+    with pytest.raises(ValueError, match="Nautilus portfolio requires.*unit contract multipliers"):
+        endpoint.backtest(data=data, positions=positions)

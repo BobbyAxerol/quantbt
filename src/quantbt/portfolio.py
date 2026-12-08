@@ -236,6 +236,7 @@ class MultiSymbolPortfolio:
                 use_pyramiding=use_pyramiding,
                 contract_size=self.cs[s],
                 tradable=self._tradable[:, column],
+                first_executable_bar=1,
             )
 
         # ── apply portfolio mode ──────────────────────────────────────────

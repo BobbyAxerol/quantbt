@@ -158,6 +158,11 @@ def _engine_event_v1(
     use_funding:     bool,
     attribution=None,
     order_reduce_only=None,
+    market_target_units=None,
+    resolved_order_delta=None,
+    target_min_qty=None,
+    target_min_notional=None,
+    tradable=None,
 ):
     equity_curve = np.zeros(n_bars, dtype=np.float64)
     pos_out      = np.zeros((n_bars, n_syms), dtype=np.float64)
@@ -259,11 +264,24 @@ def _engine_event_v1(
             side = order_side[oid]
             otype = order_type[oid]
             tif = order_tif[oid]
+            qty = order_qty[oid]
+
+            if market_target_units is not None:
+                delta = market_target_units[oid] - current_pos[sym]
+                resolved_order_delta[oid] = delta
+                if abs(delta) <= 1e-12:
+                    order_status[oid] = ORDER_STATUS_CANCELED
+                    canceled_bar[i] += 1
+                    continue
+                side = SIDE_BUY if delta > 0.0 else SIDE_SELL
+                qty = abs(delta)
 
             touched = False
             exec_price = closes[i, sym]
 
-            if otype == ORDER_TYPE_MARKET:
+            if tradable is not None and not tradable[i, sym]:
+                pass  # The carried mark can value holdings but cannot fill an order.
+            elif otype == ORDER_TYPE_MARKET:
                 touched = True
                 exec_price = closes[i, sym] * (1.0 + slippage if side > 0 else 1.0 - slippage)
             elif otype == ORDER_TYPE_LIMIT:
@@ -289,12 +307,15 @@ def _engine_event_v1(
                     canceled_bar[i] += 1
                 continue
 
-            qty = order_qty[oid]
             if order_reduce_only is not None and order_reduce_only[oid]:
                 if current_pos[sym] * side >= 0.0:
                     order_status[oid] = ORDER_STATUS_REJECTED
                     reject_code[oid] = REJECT_REDUCE_ONLY_NO_POSITION
                     rejected_bar[i] += 1
+                    continue
+                if tif == TIF_FOK and abs(current_pos[sym]) + 1e-12 < qty:
+                    order_status[oid] = ORDER_STATUS_CANCELED
+                    canceled_bar[i] += 1
                     continue
                 qty = min(qty, abs(current_pos[sym]))
             delta = qty * side
@@ -315,6 +336,13 @@ def _engine_event_v1(
 
             target = current_pos[sym] + delta
             reduction = target * current_pos[sym] >= 0.0 and abs(target) <= abs(current_pos[sym])
+            if market_target_units is not None and not reduction and (
+                qty + 1e-12 < target_min_qty[sym] or trade_notional + 1e-12 < target_min_notional[sym]
+            ):
+                order_status[oid] = ORDER_STATUS_REJECTED
+                reject_code[oid] = REJECT_MIN_NOTIONAL_AT_FILL
+                rejected_bar[i] += 1
+                continue
             net_fill_cost = fee_cost - delta * (c - exec_price) * cs
             if (not reduction and required > equity - cur_im) or net_fill_cost > equity + 1e-12:
                 order_status[oid] = ORDER_STATUS_REJECTED

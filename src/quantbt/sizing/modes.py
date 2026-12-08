@@ -98,6 +98,7 @@ def scale_signal_notional(
     contract_size: float = 1.0,
     *,
     tradable: np.ndarray | None = None,
+    first_executable_bar: int = 0,
 ) -> pd.Series:
     """
     Anchor-on-change scaling.
@@ -119,7 +120,7 @@ def scale_signal_notional(
         if scale == 0.0:
             if sig_vals[i] != 0 and np.isfinite(pr_vals[i]) and pr_vals[i] > 0.0:
                 scale = alloc / pr_vals[i]
-                if tradable is None or tradable[i]:
+                if i >= first_executable_bar and (tradable is None or tradable[i]):
                     current_scale = scale
         target[i] = sig_vals[i] * scale
 
@@ -156,6 +157,7 @@ def compute_target_units(
     contract_size: float = 1.0,
     *,
     tradable: np.ndarray | None = None,
+    first_executable_bar: int = 0,
 ) -> pd.Series:
     """
     Central dispatcher.  Returns target-unit series for any supported mode.
@@ -178,7 +180,10 @@ def compute_target_units(
         return scale_unit(signal, close, alloc, use_pyramiding, contract_size)
 
     if ht in ("signal_notional", "signal"):
-        return scale_signal_notional(signal, close, alloc, use_pyramiding, contract_size, tradable=tradable)
+        return scale_signal_notional(
+            signal, close, alloc, use_pyramiding, contract_size,
+            tradable=tradable, first_executable_bar=first_executable_bar,
+        )
 
     if ht in ("%_equity", "pct_equity"):
         return scale_pct_equity(signal, use_pyramiding)

@@ -473,6 +473,7 @@ class NativePortfolioBackend:
             return scale_signal_notional_matrix(
                 raw_signals, closes, alloc_arr,
                 use_pyramiding=use_pyramiding, contract_sizes=contract_sizes, tradable=tradable,
+                first_executable_bar=1,
             )
 
         sig = raw_signals if use_pyramiding else np.sign(raw_signals)

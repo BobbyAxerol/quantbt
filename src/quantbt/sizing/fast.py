@@ -19,6 +19,7 @@ def _signal_notional_matrix_numba(
     use_pyramiding: bool,
     contract_sizes: np.ndarray,
     tradable: np.ndarray | None,
+    first_executable_bar: int,
 ) -> np.ndarray:
     n_bars, n_syms = signals.shape
     out = np.zeros((n_bars, n_syms), dtype=np.float64)
@@ -41,7 +42,7 @@ def _signal_notional_matrix_numba(
                 denom = closes[i, j] * contract_sizes[j]
                 if sig != 0.0 and np.isfinite(denom) and denom > 0.0:
                     scale = allocs[j] / denom
-                    if tradable is None or tradable[i, j]:
+                    if i >= first_executable_bar and (tradable is None or tradable[i, j]):
                         current_scale = scale
             out[i, j] = sig * scale
             prev_sig = sig
@@ -56,6 +57,7 @@ def scale_signal_notional_matrix(
     contract_sizes: np.ndarray | None = None,
     *,
     tradable: np.ndarray | None = None,
+    first_executable_bar: int = 0,
 ) -> np.ndarray:
     """
     Return target-unit matrix for signal_notional sizing.
@@ -82,4 +84,4 @@ def scale_signal_notional_matrix(
     permitted = None if tradable is None else np.ascontiguousarray(tradable, dtype=np.bool_)
     if permitted is not None and permitted.shape != sig.shape:
         raise ValueError("tradable must have the same shape as signals")
-    return _signal_notional_matrix_numba(sig, cls, alc, bool(use_pyramiding), cs, permitted)
+    return _signal_notional_matrix_numba(sig, cls, alc, bool(use_pyramiding), cs, permitted, first_executable_bar)

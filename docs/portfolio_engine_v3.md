@@ -30,10 +30,14 @@ The portfolio calendar can include bars without a quote for a symbol.
 Carried prices remain available to value positions. With the default
 zero-staleness policy, an order needs an observed close for its symbol.
 `signal_notional` fixes the units for each signal at its first eligible
-execution price. An earlier valuation mark can represent the pending target.
+execution price after the portfolio's initialization bar. An earlier
+valuation mark can represent the pending target.
 `target_units` preserves the submitted units where supported. Nautilus
-package orders use the matching instrument's observed bar, and the portfolio
-report uses the declared calendar for valuation.
+package orders use the matching instrument's observed OHLCV. The portfolio
+report uses the declared calendar in chronological UTC order for valuation.
+Price-series-only input uses zero bar volume, recorded in
+`nautilus_bar_volume_source`. The Nautilus portfolio adapter supports unit
+contract multipliers, as defined by its validation instruments.
 
 `return_contract="positive_capital_prefix_v1"` includes the return into
 zero or negative equity. Subsequent bar returns are unavailable (`NaN`),

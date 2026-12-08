@@ -41,14 +41,19 @@ Use `NativeEventBackend.run_order_commands(...)` or
 
 Rules:
 
-- market orders fill at current close;
+- market orders use the observed close. A carried close can mark positions;
+  an unobserved bar provides no executable price or wick;
 - buy market price includes positive slippage, sell market price includes
   negative slippage;
 - buy limits fill when `Low <= limit_price`;
 - sell limits fill when `High >= limit_price`;
 - fill price is the limit price, not close;
-- IOC orders cancel if not filled on the order bar;
-- GTC orders stay active until touched;
+- IOC orders cancel if the order bar cannot fill them. A reduce-only IOC
+  can reduce up to the current position;
+- FOK orders require the full admissible quantity. If a reduce-only request
+  exceeds the current position, the FOK cancels without reducing any of it;
+- GTC orders stay active until touched on an observed bar;
+- GTD requires an `OrderCommand` with an explicit expiry clock;
 - orders above buying power are rejected.
 
 Current limitation:

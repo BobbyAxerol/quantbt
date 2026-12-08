@@ -107,7 +107,7 @@ from ..core.arbitrage import (
     TriangularArbSpec,
     build_arbitrage_order_plan,
 )
-from ..core.basket import build_frozen_basket_orders
+from ..core.basket import build_frozen_basket_orders, require_best_effort_basket_execution
 from ..core.order_compiler import (
     CompiledOrderArrays,
     CompiledOrderCommandArrays,
@@ -117,8 +117,10 @@ from ..core.order_compiler import (
 from ..core.orders import Fill, OrderAction, OrderActivationPolicy, OrderCommand, OrderIntent
 from ..core.preprocessor import (
     PreparedMarketArrays,
+    align_portfolio_prices,
     align_series,
     build_market_arrays,
+    build_tradable_matrix,
     prepare_funding,
     validate_datetime,
 )
@@ -5517,6 +5519,7 @@ class NativeEventBackend:
         min_qty: Optional[Union[float, Dict[str, float]]] = None,
         min_notional: Optional[Union[float, Dict[str, float]]] = None,
         _retain_account_attribution: bool = False,
+        _market_target_units: Optional[Sequence[float]] = None,
     ) -> BacktestResultV2:
         self._reject_ambiguity_route("legacy OrderIntent execution")
         if require_active_event_clock_contract(self.config.execution_contract).contract_id != EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE:
@@ -5524,18 +5527,30 @@ class NativeEventBackend:
                 "use the event_driven lifecycle facade with OrderCommand inputs for V3/V4")
         idx = validate_datetime(datetime_index)
         symbol_list = symbols or list(closes.keys())
+        if any(order.tif is TimeInForce.GTD for order in orders):
+            raise NotImplementedError("GTD requires an OrderCommand with an explicit expiry clock")
 
         if market_arrays is None:
+            marks, observed_highs, observed_lows, _ = align_portfolio_prices(
+                closes, highs, lows, symbol_list, idx,
+            )
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
-                closes=closes,
-                highs=highs,
-                lows=lows,
+                closes=marks,
+                highs=observed_highs,
+                lows=observed_lows,
                 funding_rate=funding_rate,
                 symbols=symbol_list,
             )
-        elif market_arrays.signature != self._market_signature(idx, symbol_list):
+        elif market_arrays.signature != self._market_signature(idx, symbol_list) or not market_arrays.idx.equals(idx):
             raise ValueError("prepared market arrays do not match datetime_index/symbols")
+        tradable = build_tradable_matrix(closes, idx, symbol_list, market_arrays.closes)
+        if tradable.all():
+            tradable = None
+            high_values, low_values = market_arrays.highs, market_arrays.lows
+        else:
+            high_values = np.where(tradable, market_arrays.highs, market_arrays.closes)
+            low_values = np.where(tradable, market_arrays.lows, market_arrays.closes)
 
         contract_sizes = self._per_symbol_array(contract_size, symbol_list, default=1.0, positive=True)
         constraints = self._quantity_constraints(
@@ -5547,19 +5562,27 @@ class NativeEventBackend:
             min_qty=min_qty,
             min_notional=min_notional,
         )
-        effective_orders, quantity_preflight = self._apply_order_quantity_constraints(
-            idx=idx,
-            orders=orders,
-            closes=market_arrays.closes,
-            symbol_list=symbol_list,
-            contract_sizes=contract_sizes,
-            constraints=constraints,
-        )
-        if quantity_preflight["changed_count"] or quantity_preflight["dropped_count"]:
-            compiled_orders = None
-            orders = tuple(effective_orders)
+        if _market_target_units is None:
+            effective_orders, quantity_preflight = self._apply_order_quantity_constraints(
+                idx=idx,
+                orders=orders,
+                closes=market_arrays.closes,
+                symbol_list=symbol_list,
+                contract_sizes=contract_sizes,
+                constraints=constraints,
+            )
+            if quantity_preflight["changed_count"] or quantity_preflight["dropped_count"]:
+                compiled_orders = None
+                orders = tuple(effective_orders)
         else:
             effective_orders = tuple(orders)
+            if compiled_orders is not None or len(_market_target_units) != len(orders) or any(
+                order.order_type is not OrderType.MARKET or order.tif is not TimeInForce.IOC
+                for order in orders
+            ):
+                raise ValueError("market targets require one target per uncompiled market IOC intent")
+            quantity_preflight = {"authority": "actual_market_delta", "changed_count": 0,
+                                  "dropped_count": 0, "dropped_orders": []}
 
         if compiled_orders is None:
             compiled_orders = self.compile_orders(datetime_index=idx, orders=effective_orders, symbols=symbol_list)
@@ -5569,6 +5592,17 @@ class NativeEventBackend:
         ):
             raise ValueError("compiled orders do not match prepared market arrays")
         n_orders = compiled_orders.n_orders
+        resolved_delta = None
+        market_targets = None
+        if _market_target_units is not None:
+            requested = np.asarray(_market_target_units, dtype=np.float64)[compiled_orders.original_index]
+            if not np.isfinite(requested).all():
+                raise ValueError("market target units must be finite")
+            market_targets = np.asarray([
+                quantize_signed_quantity(target, 1.0, qty_step=constraints.qty_step[col])
+                for target, col in zip(requested, compiled_orders.order_symbol)
+            ], dtype=np.float64)
+            resolved_delta = np.zeros(n_orders, dtype=np.float64)
         attribution = (np.zeros((len(idx), len(symbol_list), 4), dtype=np.float64)
                        if _retain_account_attribution else None)
         leverages = self._per_symbol_array(
@@ -5613,8 +5647,8 @@ class NativeEventBackend:
             order_qty=compiled_orders.order_qty,
             order_price=compiled_orders.order_price,
             order_tif=compiled_orders.order_tif,
-            highs=market_arrays.highs,
-            lows=market_arrays.lows,
+            highs=high_values,
+            lows=low_values,
             closes=market_arrays.closes,
             funding_rates=market_arrays.funding,
             is_funding_bar=market_arrays.is_funding_bar,
@@ -5627,9 +5661,15 @@ class NativeEventBackend:
             use_funding=bool(self.config.use_funding),
             attribution=attribution,
             order_reduce_only=np.asarray([item[1].reduce_only for item in compiled_orders.sorted_orders], dtype=np.bool_),
+            market_target_units=market_targets,
+            resolved_order_delta=resolved_delta,
+            target_min_qty=constraints.min_qty,
+            target_min_notional=constraints.min_notional,
+            tradable=tradable,
         )
 
-        fills = self._build_fills(compiled_orders.sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee)
+        fills = self._build_fills(compiled_orders.sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee,
+                                  resolved_delta=resolved_delta)
         equity = pd.Series(equity_arr, index=idx, name="equity")
         positions = pd.DataFrame(
             {f"Position_{s}": pos_arr[:, j] for j, s in enumerate(symbol_list)},
@@ -5658,7 +5698,10 @@ class NativeEventBackend:
                 "fill_price": fill_price,
                 "fill_fee": fill_fee,
             }
-        ).sort_values("original_index", kind="stable")
+        )
+        if resolved_delta is not None:
+            order_report["resolved_signed_qty"] = resolved_delta
+        order_report = order_report.sort_values("original_index", kind="stable")
 
         return BacktestResultV2(
             equity=equity,
@@ -7584,42 +7627,60 @@ class NativeEventBackend:
         """
         Build frozen basket orders from a scalar signal and execute them.
 
-        Basket legs are sized once on signal transitions and held constant until
-        the next transition. Phase 4 carries all-or-none policy in metadata; the
-        current matching kernel executes generated leg orders best-effort.
+        Sizing uses each leg's observed close. The event-v1 owner resolves
+        the requested market targets from its actual positions.
         """
+        require_best_effort_basket_execution(basket)
+        idx = validate_datetime(datetime_index)
+        symbol_list = list(symbols or closes)
+        marks, observed_highs, observed_lows, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
         plan = build_frozen_basket_orders(
-            datetime_index=datetime_index,
+            datetime_index=idx,
             basket=basket,
             signal=signal,
-            closes=closes,
+            closes=observed,
             hedge_ratios=hedge_ratios,
             order_type=OrderType.MARKET,
             tif=TimeInForce.IOC,
             rebalance_threshold=rebalance_threshold,
-        )
-        result = self.run_orders(
-            datetime_index=datetime_index,
-            orders=plan.orders,
-            closes=closes,
-            highs=highs,
-            lows=lows,
-            funding_rate=funding_rate,
             contract_size=contract_size,
+            first_executable_bar=1,
+        )
+        market = self.prepare_market_arrays(idx, marks, observed_highs, observed_lows, funding_rate, symbol_list)
+        if market_arrays is not None:
+            fields = ("closes", "highs", "lows", "funding", "is_funding_bar")
+            if market_arrays.symbols != market.symbols or not market_arrays.idx.equals(idx) or any(
+                not np.array_equal(getattr(market_arrays, field), getattr(market, field), equal_nan=True)
+                for field in fields
+            ):
+                raise ValueError("prepared basket market does not match observed prices, ranges or calendar")
+            market = market_arrays
+        result = self.run_orders(
+            datetime_index=idx,
+            orders=plan.orders,
+            closes=observed,
+            funding_rate=funding_rate,
+            contract_size=plan.metadata["contract_sizes"],
             leverage=leverage,
             fee_rate=fee_rate,
-            symbols=symbols,
-            market_arrays=market_arrays,
+            symbols=symbol_list,
+            market_arrays=market,
             instruments=instruments,
             qty_step=qty_step,
             lot_size=lot_size,
             slot_size=slot_size,
             min_qty=min_qty,
             min_notional=min_notional,
+            _market_target_units=tuple(order.metadata["target_units"] for order in plan.orders),
         )
-        result.metadata["basket_plan"] = plan
-        result.metadata["basket_target_units"] = plan.target_units
-        result.metadata["basket_execution_policy"] = basket.execution_policy.value
+        result.metadata.update(
+            basket_plan=plan,
+            basket_target_units=plan.target_units,
+            basket_execution_policy=basket.execution_policy.value,
+            basket_execution_authority="numba_event_v1",
+            native_event_backend_requested=self._backend_selection.requested,
+            native_event_backend_resolved="numba",
+        )
         return result
 
     def run_stat_arb_pair_arbitrage(
@@ -8484,7 +8545,9 @@ class NativeEventBackend:
         return pd.DataFrame(rows)
 
     @staticmethod
-    def _build_fills(sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee, *, fill_order=None) -> List[Fill]:
+    def _build_fills(
+        sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee, *, fill_order=None, resolved_delta=None,
+    ) -> List[Fill]:
         fills: List[Fill] = []
         filled_indices = np.flatnonzero(fill_bar >= 0)
         if fill_order is None:
@@ -8501,11 +8564,14 @@ class NativeEventBackend:
                 metadata.setdefault("parent_order_id", order.parent_order_id)
             if getattr(order, "oco_group_id", None) is not None:
                 metadata.setdefault("oco_group_id", order.oco_group_id)
+            side = order.side
+            if resolved_delta is not None:
+                side = OrderSide.BUY if resolved_delta[sorted_idx] > 0.0 else OrderSide.SELL
             fills.append(
                 Fill(
                     timestamp=idx[bar],
                     symbol=order.symbol,
-                    side=order.side,
+                    side=side,
                     qty=float(fill_qty[sorted_idx]),
                     price=float(fill_price[sorted_idx]),
                     fee=float(fill_fee[sorted_idx]),

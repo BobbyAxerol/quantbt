@@ -5,14 +5,15 @@ NautilusTrader backend adapter.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from decimal import Decimal
+from decimal import Decimal, ROUND_DOWN
+from math import isfinite
 from typing import Dict, List, Optional, Sequence
 
 import pandas as pd
 
 from ...core.orders import OrderIntent
 from ...core.results import BacktestResultV2
-from ...core.schema import OrderSide
+from ...core.schema import OrderSide, OrderType, TimeInForce
 from ._dependency import require_nautilus
 from .instruments import ensure_utc_ohlcv, make_binance_perpetual, timeframe_to_nautilus
 from .reports import result_from_nautilus_reports
@@ -191,6 +192,7 @@ class NautilusBacktestEngine:
         params: Optional[Dict] = None,
         *,
         _valuation_closes: Optional[Dict[str, pd.Series]] = None,
+        _resolve_market_targets: bool = False,
     ) -> BacktestResultV2:
         """
         Run explicit component package orders through NautilusTrader.
@@ -206,6 +208,8 @@ class NautilusBacktestEngine:
             return self.result
         if not orders:
             raise ValueError("run_order_packages requires at least one OrderIntent")
+        if any(order.tif is TimeInForce.GTD for order in orders):
+            raise NotImplementedError("GTD requires an explicit expiry clock on the native candle route")
         nt = require_nautilus()
         symbol_list = list(symbols or data.keys())
         if not symbol_list:
@@ -219,6 +223,12 @@ class NautilusBacktestEngine:
         instrument_ids = {symbol: str(instrument.id) for symbol, instrument in instruments.items()}
         bars_by_instrument = {instrument_ids[symbol]: frame.index for symbol, frame in frames.items()}
         package_orders = _orders_payload(orders, instrument_ids=instrument_ids)
+        if _resolve_market_targets:
+            for order in orders:
+                target = order.metadata.get("target_units")
+                if (order.order_type is not OrderType.MARKET or order.tif is not TimeInForce.IOC
+                        or target is None or not isfinite(float(target))):
+                    raise ValueError("close targets require finite units and market IOC intents")
         for ts_event, payload in package_orders.items():
             timestamp = pd.Timestamp(ts_event, unit="ns", tz="UTC")
             for item in payload:
@@ -267,6 +277,7 @@ class NautilusBacktestEngine:
                 bar_types=bar_types,
                 package_orders=package_orders,
                 close_positions_on_stop=self.config.close_positions_on_stop,
+                resolve_market_targets=_resolve_market_targets,
             )
         )
         primary_error=None;completed_result=None
@@ -312,6 +323,8 @@ class NautilusBacktestEngine:
                     "oco_cancel_errors":list(strategy.cancel_errors),
                     "oco_cancel_acknowledgments":list(strategy.cancel_acknowledgments),
                     "close_positions_on_stop": self.config.close_positions_on_stop,
+                    **({"resolved_market_targets": tuple(strategy.resolved_market_targets)}
+                       if _resolve_market_targets else {}),
                     **self.config.metadata,
                     **(params or {}),
                 },
@@ -480,6 +493,7 @@ class NautilusBacktestEngine:
             bar_types: Dict[str, str]
             package_orders: Dict[int, List[Dict]]
             close_positions_on_stop: bool = False
+            resolve_market_targets: bool = False
 
         class QuantBTPackageStrategy(nt.Strategy):
             def __init__(self, config: QuantBTPackageConfig):
@@ -500,6 +514,7 @@ class NautilusBacktestEngine:
                 self.order_sources={}
                 self.cancel_errors=[]
                 self.cancel_acknowledgments=[]
+                self.resolved_market_targets = []
 
             def on_start(self):
                 for instrument_id in self.instrument_ids:
@@ -516,10 +531,42 @@ class NautilusBacktestEngine:
                 key = (int(bar.ts_event), str(instrument_id))
                 for item in self.package_orders.pop(key, ()):
                     instrument = self.instruments[key[1]]
+                    if self.config.resolve_market_targets:
+                        item = self._resolve_market_target(key[0], item, instrument)
+                        if item is None:
+                            continue
                     side = nt.OrderSide.BUY if item["side"] == "buy" else nt.OrderSide.SELL
                     order = self._make_order(item, instrument_id, instrument, side)
                     self._register_group_order(item, order)
                     self.submit_order(order)
+
+            def _resolve_market_target(self, timestamp, item, instrument):
+                increment = instrument.size_increment.as_decimal()
+                desired = Decimal(str(item["target_units"]))
+                desired = (desired / increment).to_integral_value(rounding=ROUND_DOWN) * increment
+                current = sum(
+                    (pos.quantity.as_decimal() if pos.side == nt.PositionSide.LONG else -pos.quantity.as_decimal()
+                     for pos in self.cache.positions_open(instrument_id=instrument.id)),
+                    Decimal(0),
+                )
+                delta = desired - current
+                if item["depth_bounded"] and delta:
+                    if (delta > 0) != (item["side"] == "buy"):
+                        delta = Decimal(0)
+                    else:
+                        delta = min(abs(delta), Decimal(str(item["qty"]))).copy_sign(delta)
+                qty = (abs(delta) / increment).to_integral_value(rounding=ROUND_DOWN) * increment
+                self.resolved_market_targets.append({
+                    "timestamp_ns": timestamp, "instrument_id": str(instrument.id),
+                    "target_units": float(desired), "actual_units": float(current),
+                    "submitted_signed_qty": float(qty.copy_sign(delta)),
+                })
+                if not qty:
+                    return None
+                return {
+                    **item, "side": "buy" if delta > 0 else "sell", "qty": str(qty),
+                    "reduce_only": delta * current < 0 and qty <= abs(current),
+                }
 
             def _register_group_order(self, item, order):
                 self.order_sources[str(order.client_order_id)]=item
@@ -692,6 +739,8 @@ def _orders_payload(
             "leg_role": order.metadata.get("leg_role"),
             "oco_group_id": order.metadata.get("oco_group_id"),
             "parent_tag": order.metadata.get("parent_tag"),
+            "target_units": order.metadata.get("target_units"),
+            "depth_bounded": "depth_original_qty" in order.metadata,
         }
         payload.setdefault(int(timestamp.value), []).append(item)
     return payload

@@ -87823,3 +87823,36 @@ OCO/limit/TIF, basket/atomic, reconcile và checkpoint chịu ảnh hưởng.
 Trình lại SHA/tree khi exit local đạt. Các phạm vi queue và latency venue,
 liquidation theo profile, 16.7–16.8/R08/ACC-12 và RI signoff tiếp tục
 theo các sổ đã ghim.
+
+### NEXT-07 · Sửa giả định khớp lệnh trước CI
+
+**Goal.** Chốt các lỗi khớp và vòng đời lệnh đã duyệt trên NEXT-07.
+Ghim baseline rà soát `ca6b03a0d9378ed92b44fab75c22279ec23a7afe`,
+runtime `e016fce11e68639d157ff3647caf1d4074f44c8d` và companion
+ELF `3719d91dd5233b5959808646a06093bc2f27db4eac7d14e8ab19667e543b9866`.
+Đối chiếu theo [guide basket](../docs/pair_basket_guide.md),
+[vòng đời lệnh](../docs/order_fill_policies.md),
+[portfolio](../docs/portfolio_engine_v3.md) và
+[guide NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md).
+
+| Work item | Route và owner | Oracle và cổng đóng |
+|---|---|---|
+| Basket thiếu quan sát và sai hệ số hợp đồng | `basket()`, `build_frozen_basket_orders` và account event-v1 Q121 | Timestamp vắng hoặc close NaN đều trì hoãn transition khi thiếu một chân. Dùng close và multiplier thật. Gross 2.200 phải khớp với phí, IM và NAV trong cùng ledger. |
+| Unwind và đảo lệnh khi IOC chỉ khớp một phần hoặc bị reject | Basket Numba và adapter Nautilus OMA | Đổi target từ vị thế đã khớp. Target 0 chỉ reduce. So fee, cash, vị thế và fill side khi phần thực thi lệch plan. Hai cấu hình Python/Rust ở audit basket trước dùng cùng Numba event-v1. |
+| Dữ liệu bar và báo cáo Nautilus | Adapter Nautilus, basket và `portfolio()` OMA | Bảo toàn OHLCV thực và lịch UTC đã chuẩn hóa. Đối chứng volume dương/0 và ca lịch đảo thứ tự. Mark có thể carry cho báo cáo. Từ chối multiplier ngoài instrument native. |
+| Neo sizing ở bar khởi tạo | Portfolio Q121 direct, prepared, WFO và compatibility | `signal_notional` đợi close đầu tiên thực thi được. So actual exposure, fee và NAV qua các route, cùng đối chứng target units. |
+| Quyền khớp GTC/IOC/FOK/GTD và basket atomic | Event-v1 Q121 và matcher typed hiện có | Khi thiếu bar, GTC vẫn chờ, IOC/FOK hủy. Reduce-only FOK giữ nguyên toàn bộ vị thế nếu thiếu khối lượng. GTD cần clock expiry typed. Basket signal từ chối `ALL_OR_NONE`, chạy lại package account-atomic có reserve/depth/fee rollback. |
+
+**Exit gate.** Khóa source và chạy offline trên wheel trực tiếp và wheel dựng
+từ sdist với cùng ELF. Đối chiếu OCO/wick theo clock, LIMIT/GTC/IOC/FOK,
+post-only, algorithm/chase, package, reserve/margin, receipt và cold restore
+chịu ảnh hưởng. Lưu JUnit, origin và hash của hai vai trò, rollback Core trên
+cùng ELF, và receipt cleanup. Trình SHA/tree và phạm vi trước hosted CI.
+
+**Budget và sổ nợ.** Một worker, một luồng số, wrapper `primus-build`.
+Kiểm disk và inode trước chạy. Budget tăng thêm 1 GiB, dự phòng 5 GiB,
+100.000 inode. [Inventory](../.maturin/next-07/pre-ci-execution-domain-fixes-001/inventory.json).
+Debt mới cần ID, route/profile, owner, tái hiện, ảnh hưởng kinh tế và exit có
+thể kiểm chứng. Phạm vi này dùng fixture tổng hợp cho xác nhận kỹ thuật.
+Queue/latency theo venue và nghiệm thu paper/live giữ điều kiện tại sổ OMA.
+Phạm vi phát hành 16.7–16.8/R08/ACC-12 và signoff RI vẫn theo từng claim.

@@ -116,6 +116,7 @@ class BacktestEngineV2:
         calendar_contract: str = "legacy_v1",
         auto_run: bool = True,
         native_order_ambiguity_capture_limit: Optional[int] = None,
+        _first_signal_execution_bar: int = 0,
     ):
         from .core.order_ambiguity import validate_native_order_ambiguity_limit
 
@@ -156,6 +157,7 @@ class BacktestEngineV2:
         self.use_funding = bool(use_funding)
         self.alloc_per_trade = alloc_per_trade
         self.hedge_type = hedge_type
+        self._first_signal_execution_bar = _first_signal_execution_bar
         self.use_pyramiding = use_pyramiding
         self.positions = positions
         self.target_units = target_units
@@ -273,6 +275,7 @@ class BacktestEngineV2:
             alloc_per_trade=self.alloc_per_trade,
             hedge_type=self.hedge_type,
             use_pyramiding=self.use_pyramiding,
+            _first_signal_execution_bar=self._first_signal_execution_bar,
             symbols=symbols,
             instruments=self.instruments,
             qty_step=self.qty_step,
@@ -847,6 +850,7 @@ class PortfolioBacktestEngine:
                 hedge_type=self.hedge_type,
                 use_pyramiding=bool(self.kwargs.get("use_pyramiding", True)),
                 contract_size=self.contract_size or 1.0,
+                _first_signal_execution_bar=1,
                 leverage=self.leverage,
                 instruments=self.instruments,
                 qty_step=self.qty_step,
