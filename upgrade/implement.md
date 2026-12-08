@@ -87865,3 +87865,42 @@ hiện tại. Nếu thiếu wick, dùng close quan sát của chính bar đó. I
 hủy, còn GTC chỉ khớp tại wick thật của bar sau. Kiểm cả buy và sell.
 [Tái hiện](../.maturin/next-07/pre-ci-execution-domain-fixes-001/candidate/prepared-wick-probe.json) ·
 [Inventory mới](../.maturin/next-07/pre-ci-execution-domain-fixes-002/inventory.json).
+
+**Nghiệm thu local · `LOCAL_PASS_SCOPED`.** Runtime
+`2d1d904bde38140956983345df8706c26a32c3a4`. Checkout đã đóng gói
+và kiểm `0bfea874823e3bad3d494e924b4e020dd83e5c34`, tree
+`df08f6844d136309375c2f4799e801be3e0ec0b5`. Source đạt 455 ca,
+guard đạt 26 ca và xác minh 1.488 tệp. Hai Core wheel trùng byte
+`36e1a093e5e4ac930dffebd86047b048fe4d52835cca6eb3d2bd1a88c72b38a4`.
+Cả hai chạy trên CPython 3.12.13 với ELF đã ghim ở đầu gói.
+[Biên nhận](../.maturin/next-07/pre-ci-execution-domain-fixes-002/candidate/qualification.json).
+
+| Roster | Ca đạt trên mỗi wheel | Đối chứng đã khóa |
+|---|---:|---|
+| Close-target, prepared, portfolio và WFO | 383 | Close có quyền khớp, wick thiếu, gross theo multiplier, lịch UTC và direct/prepared parity. |
+| Wick, OCO và lifecycle V4/V5/BAR1M | 415 | 319 ca với native và 96 ca Python có capture độc lập. |
+| LIMIT, TIF, post-only và depth | 341 | FOK thiếu lượng giữ depth, IOC kế tiếp nhận lượng còn, GTC maker nhận print. |
+| Bracket, thuật toán và chase | 621 | Lệnh chỉ dùng BBO sau receipt. Kiểm dấu thời gian, phí maker và protective fill. |
+| Basket, package và atomic triangle | 843 | Đóng đúng vị thế sau reject/partial, giữ reserve và depth ở rollback atomic. |
+| Margin, funding, ledger và reconcile | 360 | Shared pool, hedge side, OKX, Binance, cutoff và cold restore. |
+| **Tổng** | **2.963** | Hai vai trò có cùng node ID, 0 lỗi, 0 skip trong roster đã chạy. |
+
+Roster hiện hành lưu danh sách 18 ca archive đã loại khỏi mỗi lượt.
+Ca guard cho native PyPI tiền nhiệm chạy riêng và đạt. Rollback về
+Core trước dùng cùng ELF, giữ các snapshot NAV `20.000 → 20.100`
+và vị thế cuối bằng 0. Tám kiểm cấu trúc và tài liệu đạt. Lượt source
+khởi động dùng nhầm ELF PyPI đã giữ log, các biên nhận PASS dùng đúng
+ELF ứng viên. Lượt dừng sau khi phát hiện wick lỗi giữ biên nhận tái hiện.
+[Kết quả installed](../.maturin/next-07/pre-ci-execution-domain-fixes-002/candidate/installed.log) ·
+[Rollback](../.maturin/next-07/pre-ci-execution-domain-fixes-002/candidate/installed/rollback.json).
+
+**Cleanup.** Lượt installed chạy 13 phút 43 giây, RSS cực đại 605.852 KiB.
+Thu hồi quan sát 164.487.168 byte và 8.197 inode từ scratch của ứng viên
+cuối. Xác minh 971 tệp giữ lại, gồm artifacts, JUnit và captures.
+[Biên nhận cleanup](../.maturin/next-07/pre-ci-execution-domain-fixes-002/candidate/cleanup.json).
+
+**Cổng duyệt tiếp.** Trình commit chứa biên nhận cùng exact SHA/tree cho
+một lượt duyệt push nhánh NEXT-07 và chạy CI, Native Gate, Native Nightly,
+QMS Installed Candidate. Exit là trạng thái terminal, origin và artifact
+đúng ứng viên, xử lý lỗi trong scope, và gắn kết quả kỹ thuật RI khi áp dụng.
+Chứng nhận venue và phát hành theo sổ đã dẫn.
