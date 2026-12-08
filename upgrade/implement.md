@@ -87018,6 +87018,30 @@ giữ gói duyệt riêng theo SHA/tree.
 [Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
 [Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/pre-mac-portfolio-calendar-001/candidate/cleanup.json).
 
+<a id="mac-v05-p00-next07-portfolio-boundary-repair"></a>
+
+#### P00 · Bằng chứng portfolio cho review nền
+
+Ứng viên NEXT-07 source
+`e016fce11e68639d157ff3647caf1d4074f44c8d`, tree
+`55f26fb6ba31dea557da06a99ac3201bdff76ecb` đạt
+`PASS_SCOPED_LOCAL`. Hai vai trò core wheel đạt 444/444 ca mỗi vai trò,
+cùng native ELF. Kiểm được quay lui, tám cổng tĩnh và 25 ca source
+guard trên 1.488 path. Dùng các biên nhận sau khi review exact base.
+[Exit NEXT-07](../../next-07-bar1m-cross-pool-delay/upgrade/implement.md#next-07-portfolio-boundary-repair) ·
+[Biên nhận installed và cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/pre-mac-portfolio-execution-001/candidate/qualification.json).
+
+| Owner và phase nhận | Bằng chứng từ NEXT-07 |
+| --- | --- |
+| Q121 · P01/P02/P07/P09 | Direct, prepared và WFO cùng multiplier và funding mặc định. `signal_notional` khóa ở quote đủ quyền thực thi. Kiểm song song literal `target_units`. |
+| Q121/OMA · P03/P04/P07 | Giữ mark để định giá trong khoảng vắng bar. Vectorized và Nautilus kiểm quote của chính instrument. Đối chiếu hai thứ tự market và lịch valuation khi cả hai market vắng. |
+| Q121 metrics và RI/APF · P05/P09/P13 | NAV, lot và notional truy đọc qua mốc vốn về 0 hoặc âm. Return và CAGR dùng prefix hợp lệ. QMS ghi censored cùng số mẫu. |
+
+P00 ở trạng thái chờ review source đầu vào, ma trận
+mandatory/optional/refusal và phê duyệt trọn phase. Kết quả ở đây
+được dùng để chọn phép thử theo route và profile đã có biên nhận.
+[Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze).
+
 <a id="mac-v05-p01"></a>
 
 ### P01 · Canonical inputs, identity và chi phí
