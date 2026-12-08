@@ -3018,6 +3018,12 @@ Input requirement:
   Pass `symbols` when preparing only a subset of the supplied market data.
   Directional ties use the first eligible symbol in this order.
 
+A prepared close-target portfolio owns its full calendar, prices, funding
+and tradability for the declared policy. Reuse validates every timestamp.
+When a backend caller supplies market inputs alongside prepared arrays,
+those inputs must match the state being reused. Prepare again for a new
+calendar or market inputs.
+
 Supported portfolio modes:
 
 - `longshort`: use positive and negative signals;

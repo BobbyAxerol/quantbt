@@ -5639,16 +5639,13 @@ class QuantBTPreparedContext:
         raw = _positions_to_raw_matrix(positions, self.idx, self.symbols)
         return self.backend.run_signals(
             positions=None,
-            closes=self.close_map,
-            highs=self.high_map,
-            lows=self.low_map,
+            closes=None,
             datetime_index=self.idx,
             symbols=self.symbols,
             mode=config.portfolio_mode,
             alloc_per_trade=config.alloc_per_trade,
             contract_size=config.contract_size,
             hedge_type=config.sizing if config.sizing else "notional",
-            funding_rate=config.funding_rate,
             leverage=config.account.leverage,
             maintenance_ratio=config.account.maintenance_ratio,
             asset_type=config.asset_type,
@@ -5801,6 +5798,8 @@ class _WalkForwardEndpointScorer:
         """Bind one run-local prepared WFO snapshot to this scorer instance."""
         self.market_data = context.data
         self.market_datetime_index = context.datetime_index
+        self._portfolio_market_maps.clear()
+        self._portfolio_market_cache.clear()
         self._stats["walkforward_context_signature"] = context.signature
         if self.meta_metric_support and self.wf_config.metadata.get("use_prepared_meta_witness", True):
             self._meta_witness = context.metric_witness(self.score_config)
@@ -6184,12 +6183,12 @@ class _WalkForwardEndpointScorer:
         signal_started = perf_counter()
         raw_signals = _positions_to_raw_matrix(output, idx, symbol_list)
         self._stats["signal_pack_seconds"] += perf_counter() - signal_started
-        close_map, high_map, low_map = self._portfolio_maps(symbol_list)
         backend = self._portfolio_backend_instance()
-        cache_key = self._market_cache_key(idx, symbol_list)
+        cache_key = (tuple(symbol_list), hashlib.sha256(idx.asi8.tobytes()).digest())
         market = self._portfolio_market_cache.get(cache_key)
         if market is None:
             prepare_started = perf_counter()
+            close_map, high_map, low_map = self._portfolio_maps(symbol_list)
             market = backend.prepare_market_arrays(
                 datetime_index=idx,
                 closes=close_map,
@@ -6209,16 +6208,13 @@ class _WalkForwardEndpointScorer:
         runner = backend.score_signals if self.use_scalar_trial_scoring else backend.run_signals
         kwargs = dict(
             positions=None,
-            closes=close_map,
-            highs=high_map,
-            lows=low_map,
+            closes=None,
             datetime_index=idx,
             symbols=symbol_list,
             mode=self.score_config.portfolio_mode,
             alloc_per_trade=self.score_config.alloc_per_trade,
             contract_size=self.score_config.contract_size,
             hedge_type=self.score_config.sizing if self.score_config.sizing else "notional",
-            funding_rate=self.score_config.funding_rate,
             leverage=self.score_config.account.leverage,
             maintenance_ratio=self.score_config.account.maintenance_ratio,
             asset_type=self.score_config.asset_type,

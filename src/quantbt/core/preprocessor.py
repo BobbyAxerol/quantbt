@@ -41,6 +41,8 @@ class PreparedMarketArrays:
     funding: np.ndarray
     is_funding_bar: np.ndarray
     signature: MarketDataSignature
+    portfolio_tradable: Optional[np.ndarray] = None
+    portfolio_policy: Optional[tuple[bool, int]] = None
 
 
 def validate_datetime(dt_input) -> pd.DatetimeIndex:

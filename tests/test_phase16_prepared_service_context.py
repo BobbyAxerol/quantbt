@@ -316,3 +316,85 @@ def test_market_neutral_allows_pure_reductions_with_residual_lot_exposure():
                               qty_step={"A": 1., "B": 2.})
     assert result.positions.iloc[2].to_dict() == {"Position_A": 1., "Position_B": 0.}
     assert result.metadata["turnover_series"].iloc[2] == 300.
+
+
+def test_portfolio_prepared_backend_rejects_same_length_and_endpoints_with_wrong_interior():
+    from quantbt.backends.native_portfolio import NativePortfolioBackend, NativePortfolioConfig
+    from quantbt.core.schema import AccountConfig
+
+    index = pd.date_range("2026-01-01", periods=5, freq="h", tz="UTC")
+    first, second = index.delete(2), index.delete(1)
+    closes = {"A": pd.Series([100., 130., 105., 110., 110.], index=index)}
+    backend = NativePortfolioBackend(NativePortfolioConfig(AccountConfig(initial_capital=1000.), use_funding=False))
+    prepared = backend.prepare_market_arrays(first, closes)
+    positions = {"A": pd.Series([0., 1., 0., 0.], index=second)}
+    with pytest.raises(ValueError, match="do not match datetime_index"):
+        backend.run_signals(positions, closes, second, market_arrays=prepared, hedge_type="target_units")
+    correct = backend.prepare_market_arrays(second, closes)
+    result = backend.run_signals(positions, None, second, market_arrays=correct, hedge_type="target_units")
+    assert result.metadata["turnover_series"].iloc[1] == 105.
+    assert result.equity.iloc[-1] == 1005.
+
+
+@pytest.mark.parametrize("changed,expected_error", (
+    ("closes", "closes"),
+    ("observation", "portfolio_tradable"),
+    ("highs", "highs"),
+    ("lows", "lows"),
+    ("funding_rate", "funding"),
+))
+def test_portfolio_prepared_backend_rejects_different_supplied_inputs_on_same_calendar(changed, expected_error):
+    from quantbt.backends.native_portfolio import NativePortfolioBackend, NativePortfolioConfig
+    from quantbt.core.schema import AccountConfig
+
+    index = pd.date_range("2026-01-01T06:00Z", periods=4, freq="h")
+    backend = NativePortfolioBackend(NativePortfolioConfig(AccountConfig(initial_capital=1000.)))
+    signal = {"A": pd.Series([0., 1., 0., 0.], index=index)}
+    close = {"A": pd.Series(100., index=index)}
+    args = dict(closes=close, highs=close, lows=close, funding_rate=.02)
+    state = backend.prepare_market_arrays(index, **args)
+    normal = backend.run_signals(signal, datetime_index=index, hedge_type="target_units", market_arrays=state, **args)
+    snapshot = backend.run_signals(signal, None, index, hedge_type="target_units", market_arrays=state)
+    pd.testing.assert_series_equal(snapshot.equity, normal.equity)
+    assert snapshot.equity.iloc[-1] == 998.
+    if changed == "funding_rate":
+        args[changed] = .01
+    elif changed == "observation":
+        args["closes"] = {"A": close["A"].drop(index[2])}
+    else:
+        quote = close["A"].copy()
+        quote.iloc[1] = 95. if changed == "lows" else 105.
+        args[changed] = {"A": quote}
+    with pytest.raises(ValueError, match=f"do not match supplied {expected_error}"):
+        backend.run_signals(signal, datetime_index=index, hedge_type="target_units", market_arrays=state, **args)
+
+
+def test_portfolio_wfo_cache_keys_use_full_window_calendar():
+    from types import SimpleNamespace
+
+    from quantbt.endpoint import _WalkForwardEndpointScorer
+
+    index = pd.date_range("2026-01-01", periods=5, freq="h", tz="UTC")
+    first, second = index.delete(2), index.delete(1)
+    market = {"A": _close_market(index, [100., 130., 105., 110., 110.])}
+    endpoint = QuantBTEndpoint.portfolio(
+        initial_capital=1000., hedge_type="target_units", use_funding=False, fee_rate=0.,
+    )
+    scorer = _WalkForwardEndpointScorer(endpoint.config, "portfolio", market_data=market)
+    try:
+        nav = []
+        for calendar in (first, second, first):
+            signals = pd.DataFrame({"A": [0., 1., 0., 0.]}, index=calendar)
+            result = scorer._score_portfolio_prepared(signals, calendar, trading_days=365)
+            nav.append(result.final_equity)
+        assert nav == [980., 1005., 980.]
+        assert scorer.prepared_cache_metadata()["market_cache_misses"] == 2
+        assert scorer.prepared_cache_metadata()["market_cache_hits"] == 1
+        corrected = {"A": _close_market(index, [100., 130., 102., 110., 110.])}
+        scorer.bind_walkforward_context(SimpleNamespace(data=corrected, datetime_index=index, signature="rebound"))
+        signals = pd.DataFrame({"A": [0., 1., 0., 0.]}, index=second)
+        result = scorer._score_portfolio_prepared(signals, second, trading_days=365)
+        assert result.final_equity == 1008.
+        assert scorer.prepared_cache_metadata()["market_cache_misses"] == 3
+    finally:
+        scorer.release_prepared_state()

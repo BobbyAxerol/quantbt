@@ -12,7 +12,7 @@ endpoint defaults.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import MISSING, dataclass, field, replace
 from typing import Dict, List, Optional, Sequence, Union
 
 import numpy as np
@@ -77,14 +77,14 @@ class NativePortfolioBackend:
     def run_signals(
         self,
         positions: Optional[Dict[str, pd.Series]],
-        closes: Dict[str, pd.Series],
+        closes: Optional[Dict[str, pd.Series]],
         datetime_index: Union[pd.DatetimeIndex, pd.Series],
         *,
         mode: str = "longshort",
         alloc_per_trade: Union[float, Dict[str, float]] = 100_000.0,
         contract_size: Union[float, Dict[str, float], None] = 1.0,
         hedge_type: str = "signal_notional",
-        funding_rate: Union[float, Dict[str, float], pd.Series, None] = 0.0,
+        funding_rate: Union[float, Dict[str, float], pd.Series, None] = MISSING,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         maintenance_ratio: Optional[float] = None,
         highs: Optional[Dict[str, pd.Series]] = None,
@@ -109,11 +109,14 @@ class NativePortfolioBackend:
         idx = validate_datetime(datetime_index)
         if positions is None and raw_signal_matrix is None:
             raise ValueError("positions or raw_signal_matrix is required")
-        position_keys = set(positions.keys()) if positions is not None else set()
-        symbol_list = list(symbols) if symbols is not None else list(positions.keys() if positions is not None else closes.keys())
-        if positions is not None and set(symbol_list) != position_keys:
+        if closes is None and market_arrays is None:
+            raise ValueError("closes or prepared portfolio market arrays are required")
+        if symbols is None:
+            symbols = positions if positions is not None else closes if closes is not None else market_arrays.symbols
+        symbol_list = list(symbols)
+        if positions is not None and set(symbol_list) != set(positions):
             raise ValueError("symbols and positions must contain the same keys")
-        if market_arrays is None and set(symbol_list) != set(closes.keys()):
+        if closes is not None and set(symbol_list) != set(closes):
             raise ValueError("symbols and closes must contain the same keys")
 
         portfolio_mode = normalize_portfolio_mode(mode)
@@ -129,13 +132,11 @@ class NativePortfolioBackend:
                 closes=closes,
                 highs=highs,
                 lows=lows,
-                funding_rate=funding_rate,
+                funding_rate=0.0 if funding_rate is MISSING else funding_rate,
                 symbols=symbol_list,
             )
-        elif market_arrays.signature != market_data_signature(idx, symbol_list):
-            raise ValueError("prepared market arrays do not match datetime_index/symbols")
         else:
-            market = market_arrays
+            market = self._bound_market_arrays(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
 
         if raw_signal_matrix is None:
             pos_dict = align_series(positions, symbol_list, idx, fill_val=0.0)
@@ -176,13 +177,7 @@ class NativePortfolioBackend:
             raise ValueError("maintenance_ratio must be finite and nonnegative")
 
         beta_arr = self._per_symbol_array(betas, symbol_list, default=1.0)
-        tradable_mask = self._tradable_matrix(
-            closes=closes,
-            idx=idx,
-            symbols=symbol_list,
-            market=market,
-            max_stale_bars=int(self.config.account.metadata.get("portfolio_max_stale_bars", 0)),
-        )
+        tradable_mask = market.portfolio_tradable
         risk_vol = self._risk_volatility_matrix(market.closes, lookback=int(risk_lookback))
         inv_vol = np.divide(1.0, risk_vol, out=np.zeros_like(risk_vol), where=risk_vol > 0.0)
         equity_aware = sizing_mode in {"%_equity", "target_weight", "gross_exposure", "net_exposure"}
@@ -404,15 +399,49 @@ class NativePortfolioBackend:
         """
         Normalize portfolio market data once for WFO/service loops.
 
-        The returned object is immutable ndarray-backed market state with a
-        datetime/symbol signature. `run_signals` rejects stale reuse against a
-        different index or symbol order, avoiding identity-cache bugs.
+        The snapshot owns prices, funding and permissions to trade. It can be
+        reused on its exact calendar with `closes=None` in `run_signals`.
         """
-        idx = validate_datetime(datetime_index)
+        idx = validate_datetime(datetime_index).copy(deep=True)
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
-        close_dict, high_dict, low_dict, _ = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
-        funding_dict = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbol_list, idx)
-        return build_market_arrays(symbol_list, idx, close_dict, high_dict, low_dict, funding_dict)
+        close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
+        policy = self._market_policy()
+        funding_dict = prepare_funding(funding_rate if policy[0] else 0.0, symbol_list, idx)
+        market = build_market_arrays(symbol_list, idx, close_dict, high_dict, low_dict, funding_dict)
+        tradable = self._tradable_matrix(
+            closes=observed, idx=idx, symbols=symbol_list, market=market, max_stale_bars=policy[1],
+        )
+        tradable.setflags(write=False)
+        return replace(market, portfolio_tradable=tradable, portfolio_policy=policy)
+
+    def _market_policy(self) -> tuple[bool, int]:
+        max_stale_bars = int(self.config.account.metadata.get("portfolio_max_stale_bars", 0))
+        return bool(self.config.use_funding), max(0, max_stale_bars)
+
+    def _bound_market_arrays(self, market, idx, symbols, closes, highs, lows, funding_rate):
+        if market.signature != market_data_signature(idx, symbols) or not market.idx.equals(idx):
+            raise ValueError("prepared market arrays do not match datetime_index/symbols")
+        if market.portfolio_tradable is None or market.portfolio_policy != self._market_policy():
+            raise ValueError("prepared portfolio market arrays do not match the funding/tradability policy")
+        if closes is None:
+            if highs is not None or lows is not None or funding_rate is not MISSING:
+                raise ValueError("raw market inputs require closes alongside the prepared portfolio snapshot")
+            return market
+
+        current = self.prepare_market_arrays(
+            idx, closes, highs, lows, 0.0 if funding_rate is MISSING else funding_rate, symbols,
+        )
+        comparisons = ["closes", "portfolio_tradable"]
+        if highs is not None:
+            comparisons.append("highs")
+        if lows is not None:
+            comparisons.append("lows")
+        if funding_rate is not MISSING:
+            comparisons.append("funding")
+        for name in comparisons:
+            if not np.array_equal(getattr(market, name), getattr(current, name), equal_nan=True):
+                raise ValueError(f"prepared market arrays do not match supplied {name}")
+        return market
 
     @staticmethod
     def prepare_signal_matrix(
