@@ -436,7 +436,10 @@ class NativePortfolioBackend:
         use_pyramiding: bool,
     ) -> np.ndarray:
         if sizing_mode in ("signal_notional", "signal"):
-            return scale_signal_notional_matrix(raw_signals, closes, alloc_arr, use_pyramiding=use_pyramiding)
+            return scale_signal_notional_matrix(
+                raw_signals, closes, alloc_arr,
+                use_pyramiding=use_pyramiding, contract_sizes=contract_sizes,
+            )
 
         sig = raw_signals if use_pyramiding else np.sign(raw_signals)
         denom = closes * contract_sizes.reshape(1, -1)

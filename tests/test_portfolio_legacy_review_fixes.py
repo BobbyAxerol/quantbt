@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quantbt import BacktestEngine, MultiSymbolPortfolio, PortfolioBacktestEngine
+from quantbt import BacktestEngine, MultiSymbolPortfolio, PortfolioBacktestEngine, QuantBTEndpoint
 from quantbt.backends.native_vectorized import NativeVectorizedBackend, NativeVectorizedConfig
 from quantbt.backends.native_wfo_public import NativePreparedPublicWfoScorerV1
 from quantbt.core.schema import (
@@ -151,6 +151,30 @@ def test_native_vectorized_shared_sizing_callers_pass_multiplier(mode):
     np.testing.assert_allclose(result.equity, [1000, 1000, 1001, 1001], atol=1e-10)
 
 
+@pytest.mark.parametrize("mode", ["signal_notional", "signal"])
+def test_portfolio_signal_sizing_preserves_per_symbol_notional_through_prepared_context(mode):
+    idx = _index()
+    data = {
+        symbol: pd.DataFrame({field: prices for field in ("close", "high", "low")}, index=idx)
+        for symbol, prices in (("A", [100., 100., 101., 101.]), ("B", [100., 100., 99., 99.]))
+    }
+    positions = pd.DataFrame({"A": [0., 1., 0., 0.], "B": [0., -1., 0., 0.]}, index=idx)
+    endpoint = QuantBTEndpoint.portfolio(
+        hedge_type=mode, initial_capital=2000., alloc_per_trade=100.,
+        contract_size={"A": 10., "B": 2.}, qty_step={"A": .1, "B": .5},
+        fee_rate=.01, use_funding=False,
+    )
+    prepared = endpoint.prepare_service_context(data=data)
+    for result in (endpoint.backtest(data=data, positions=positions),
+                   prepared.backtest(positions=positions)):
+        assert result.metadata["backend"] == "native_portfolio"
+        np.testing.assert_allclose(result.metadata["target_units_report"].iloc[1], [.1, -.5])
+        np.testing.assert_allclose(result.metadata["accepted_units_report"].iloc[1], [.1, -.5])
+        np.testing.assert_allclose(result.metadata["accepted_notional_report"].iloc[1], [100., -100.])
+        np.testing.assert_allclose(result.fees, [0., 2., 2., 0.])
+        np.testing.assert_allclose(result.equity, [2000., 1998., 1998., 1998.])
+
+
 @pytest.mark.parametrize("mode", ["signal_notional", "notional", "unit"])
 def test_event_adapter_and_prepared_scorer_pass_multiplier(mode):
     idx = _index()
@@ -248,6 +272,9 @@ def test_legacy_facade_slippage_and_per_leg_fee_attribution_are_exact():
         alloc_per_trade=100.0, contract_size={"A": 10.0, "B": 2.0},
     ).result
     np.testing.assert_allclose(result.equity, [1000, 996, 996, 992], atol=1e-10)
+    pd.testing.assert_series_equal(result.fees, result.metadata["fee_series"].rename("fees"))
+    np.testing.assert_allclose(result.fees, [0., 2., 0., 2.])
+    assert result.fees.sum() == pytest.approx(result.metadata["fee_total"])
     report = result.metadata["symbol_pnl_report"].set_index(["timestamp", "symbol"])
     assert report.loc[(idx[1], "A"), "fee"] == pytest.approx(1.01)
     assert report.loc[(idx[1], "B"), "fee"] == pytest.approx(0.99)
