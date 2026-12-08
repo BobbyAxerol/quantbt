@@ -4762,6 +4762,7 @@ class QuantBTEndpoint:
             lows=lows,
             datetime_index=datetime_index,
             symbols=symbol_list,
+            preserve_observations=True,
         )
         if (
             self.config.mode.lower().strip() == "walk_forward"
@@ -5538,6 +5539,7 @@ class QuantBTPreparedContext:
                 lows=lows,
                 datetime_index=datetime_index,
                 symbols=symbol_list,
+                preserve_observations=True,
             )
             fee_oneway = config.canonical_one_way_fee_rate
             backend = NativePortfolioBackend(
@@ -6299,6 +6301,7 @@ class _WalkForwardEndpointScorer:
                 lows=self.market_lows,
                 datetime_index=self.market_datetime_index,
                 symbols=symbol_list,
+                preserve_observations=True,
             )
             self._portfolio_market_maps[key] = (close_map, high_map, low_map)
         return self._portfolio_market_maps[key]
@@ -6573,23 +6576,25 @@ def _intrabar_marker_columns(frame: pd.DataFrame) -> list[str]:
     return found
 
 
-def _normalize_symbol_data(data, closes, highs, lows, datetime_index, symbols):
-    if closes is not None:
-        symbol_list = list(symbols or closes.keys())
-        idx = pd.DatetimeIndex(datetime_index if datetime_index is not None else closes[symbol_list[0]].index)
-        idx = _ensure_utc_index(idx)
-        close_map = {s: _align_series(closes[s], idx) for s in symbol_list}
-        high_map = {s: _align_series((highs or closes)[s], idx) for s in symbol_list}
-        low_map = {s: _align_series((lows or closes)[s], idx) for s in symbol_list}
-        return close_map, high_map, low_map, idx, symbol_list
-    if not isinstance(data, dict):
-        raise ValueError("multi-symbol endpoint requires data dict or explicit closes")
-    symbol_list = list(symbols or data.keys())
-    frames = {s: _standardize_frame(data[s], datetime_index=None) for s in symbol_list}
-    idx = _ensure_utc_index(datetime_index if datetime_index is not None else frames[symbol_list[0]].index)
-    close_map = {s: _align_series(frames[s]["close"], idx) for s in symbol_list}
-    high_map = {s: _align_series(frames[s].get("high", frames[s]["close"]), idx) for s in symbol_list}
-    low_map = {s: _align_series(frames[s].get("low", frames[s]["close"]), idx) for s in symbol_list}
+def _normalize_symbol_data(data, closes, highs, lows, datetime_index, symbols, *, preserve_observations=False):
+    if closes is None:
+        if not isinstance(data, dict):
+            raise ValueError("multi-symbol endpoint requires data dict or explicit closes")
+        frames = {s: _standardize_frame(data[s], datetime_index=None) for s in (symbols or data)}
+        closes = {s: frame["close"] for s, frame in frames.items()}
+        highs = {s: frame.get("high", frame["close"]) for s, frame in frames.items()}
+        lows = {s: frame.get("low", frame["close"]) for s, frame in frames.items()}
+    symbol_list = list(symbols or closes)
+    idx = _ensure_utc_index(datetime_index if datetime_index is not None else closes[symbol_list[0]].index)
+
+    def market_map(source):
+        if preserve_observations:
+            return {s: source[s].copy() for s in symbol_list}
+        return {s: _align_series(source[s], idx) for s in symbol_list}
+
+    close_map = market_map(closes)
+    high_map = market_map(highs or closes)
+    low_map = market_map(lows or closes)
     return close_map, high_map, low_map, idx, symbol_list
 
 

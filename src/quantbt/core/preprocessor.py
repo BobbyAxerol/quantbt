@@ -63,9 +63,11 @@ def align_series(
     idx: pd.DatetimeIndex,
     fill_val: float = np.nan,
     fallback: Optional[Dict[str, pd.Series]] = None,
+    *,
+    forward_fill: bool = True,
 ) -> Dict[str, pd.Series]:
     """
-    Reindex each symbol's series to idx using forward-fill.
+    Reindex each symbol's series to idx with optional forward-fill.
     If data is a bare Series (single-symbol case), map it to symbols[0].
     """
     is_single = (len(symbols) == 1 and symbols[0] == "DEFAULT")
@@ -97,11 +99,30 @@ def align_series(
                 else:
                     s.index = s.index.tz_convert("UTC")
             s = s[~s.index.duplicated(keep="first")]
-            s = s.reindex(idx, method="ffill")
+            s = s.reindex(idx, method="ffill" if forward_fill else None)
 
         out[sym] = s
 
     return out
+
+
+def align_portfolio_prices(closes, highs, lows, symbols, idx):
+    """Carry eligible marks while retaining exact close and range observations."""
+    observed = align_series(closes, symbols, idx, forward_fill=False)
+    high = align_series(highs, symbols, idx, fallback=observed, forward_fill=False)
+    low = align_series(lows, symbols, idx, fallback=observed, forward_fill=False)
+    valid_closes = {}
+    for symbol in symbols:
+        source = closes[symbol]
+        if not isinstance(source, pd.Series):
+            source = pd.Series(source, index=idx)
+        source = source[~source.index.duplicated(keep="first")]
+        valid_closes[symbol] = source.where(np.isfinite(source) & (source > 0.)).dropna().sort_index()
+        observed_close = observed[symbol]
+        has_bar = np.isfinite(observed_close) & (observed_close > 0.)
+        high[symbol] = high[symbol].where(has_bar)
+        low[symbol] = low[symbol].where(has_bar)
+    return align_series(valid_closes, symbols, idx), high, low, observed
 
 
 def prepare_funding(

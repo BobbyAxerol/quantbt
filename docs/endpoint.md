@@ -3123,6 +3123,9 @@ Tradability and missing-data policy:
 - leading missing prices are not tradable;
 - non-tradable/stale symbols cannot be rebalanced on that bar;
 - existing positions may still mark to the last valid close when available;
+- the close-target portfolio routes retain the actual observation time of
+  each quote and range. A missing bar can use a carried close for valuation.
+  Its stress evaluation uses that mark for the missing range;
 - `market_neutral` requires both long and short sides. If one side is missing,
   the target is zeroed instead of becoming accidental directional exposure;
 - `risk_parity` is causal: rolling volatility uses only past/current close

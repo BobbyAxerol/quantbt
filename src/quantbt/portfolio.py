@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 
 from .core.preprocessor import (
+    align_portfolio_prices,
     validate_datetime,
     make_funding_mask,
     prepare_funding,
@@ -206,11 +207,9 @@ class MultiSymbolPortfolio:
         }
         if any(not np.isfinite(series.to_numpy(dtype=float)).all() for series in self._pos.values()):
             raise ValueError("positions must be finite")
-        raw_close = align_series(closes, self.symbols, self._idx)
-        raw_high = align_series(highs, self.symbols, self._idx, fallback=raw_close)
-        raw_low = align_series(lows, self.symbols, self._idx, fallback=raw_close)
+        marks, high, low, observed = align_portfolio_prices(closes, highs, lows, self.symbols, self._idx)
         market = build_market_arrays(
-            self.symbols, self._idx, raw_close, raw_high, raw_low,
+            self.symbols, self._idx, marks, high, low,
             {s: pd.Series(0.0, index=self._idx) for s in self.symbols},
         )
         self._close = {s: pd.Series(market.closes[:, j], index=self._idx) for j, s in enumerate(self.symbols)}
@@ -219,7 +218,7 @@ class MultiSymbolPortfolio:
         from .backends.native_portfolio import NativePortfolioBackend
 
         self._tradable = NativePortfolioBackend._tradable_matrix(
-            closes=closes, idx=self._idx, symbols=self.symbols, market=market,
+            closes=observed, idx=self._idx, symbols=self.symbols, market=market,
         )
 
         # ── scale positions → notional units ─────────────────────────────

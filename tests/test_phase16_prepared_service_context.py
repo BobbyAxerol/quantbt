@@ -7,6 +7,22 @@ import pytest
 from quantbt import QuantBTEndpoint, QuantBTPreparedContext
 
 
+def _close_market(index, values):
+    return pd.DataFrame({field: values for field in ("open", "high", "low", "close")}, index=index)
+
+
+def _close_portfolio(data, positions, route, **overrides):
+    config = dict(initial_capital=1000., alloc_per_trade=100., fee_rate=0., use_funding=False,
+                  hedge_type="signal_notional")
+    config.update(overrides)
+    endpoint = QuantBTEndpoint.portfolio(
+        backend="legacy_portfolio" if route == "legacy" else "native_portfolio", **config,
+    )
+    if route == "prepared":
+        return endpoint.prepare_service_context(data=data).backtest(positions=positions)
+    return endpoint.backtest(data=data, positions=positions)
+
+
 def test_phase16_prepared_single_signal_context_matches_normal_endpoint_and_updates_latest_result():
     idx = pd.date_range("2024-01-01", periods=80, freq="1h", tz="UTC")
     close = pd.Series(100.0 + np.sin(np.linspace(0.0, 12.0, len(idx))).cumsum() * 0.05, index=idx)
@@ -179,3 +195,57 @@ def test_phase16_prepared_context_rejects_unsupported_legacy_pct_equity():
 
     with pytest.raises(NotImplementedError, match="prepared service context"):
         endpoint.prepare_service_context(data=data)
+
+
+@pytest.mark.parametrize("route", ("direct", "prepared", "legacy"))
+@pytest.mark.parametrize("explicit_nan", (False, True))
+@pytest.mark.parametrize("signal,at_gap,ending_nav", (
+    ([0., 0., 1., 0.], 0., 1000.),
+    ([0., 1., 0., 0.], 1., 1020.),
+))
+def test_portfolio_market_gap_blocks_entry_and_exit(route, explicit_nan, signal, at_gap, ending_nav):
+    index = pd.date_range("2026-01-01", periods=4, freq="h", tz="UTC")
+    prices = _close_market(index, [100., 100., 120., 120.])
+    if explicit_nan:
+        prices.loc[index[2]] = np.nan
+    else:
+        prices = prices.drop(index[2])
+    positions = pd.DataFrame({"A": 0., "B": signal}, index=index)
+    result = _close_portfolio({"A": _close_market(index, 100.), "B": prices}, positions, route)
+    assert result.positions["Position_B"].iloc[2] == at_gap
+    assert result.metadata["turnover_series"].iloc[2] == 0.
+    assert result.equity.iloc[-1] == ending_nav
+
+
+@pytest.mark.parametrize("route,sizing,signal", (
+    ("direct", "signal_notional", 1.),
+    ("prepared", "target_weight", 4.),
+    ("legacy", "signal_notional", 1.),
+))
+@pytest.mark.parametrize("observed_breach", (False, True))
+def test_portfolio_market_gap_cannot_replay_an_old_liquidation_range(route, sizing, signal, observed_breach):
+    index = pd.date_range("2026-01-01", periods=4, freq="h", tz="UTC")
+    b = _close_market(index, 100.)
+    b.loc[index[1], "low"] = 70.
+    if observed_breach:
+        b.loc[index[2], "low"] = 70.
+    else:
+        b = b.drop(index[2])
+    positions = pd.DataFrame({"A": 0., "B": [0., signal, signal, 0.]}, index=index)
+    result = _close_portfolio(
+        {"A": _close_market(index, 100.), "B": b}, positions, route,
+        hedge_type=sizing, initial_capital=200., alloc_per_trade=800., leverage=10., maintenance_ratio=.1,
+    )
+    assert result.positions["Position_B"].iloc[1] == 8.
+    assert bool(result.liquidated) is observed_breach
+    assert result.equity.iloc[-1] == (0. if observed_breach else 200.)
+
+
+def test_portfolio_can_value_off_grid_observation_without_executing_at_it():
+    index = pd.date_range("2026-01-01", periods=4, freq="h", tz="UTC")
+    observed = index[:2].append(pd.DatetimeIndex([index[2] - pd.Timedelta(minutes=30), index[3]]))
+    data = {"A": _close_market(index, 100.), "B": _close_market(observed, [100., 100., 104., 110.])}
+    positions = pd.DataFrame({"A": 0., "B": [0., 1., 0., 0.]}, index=index)
+    result = _close_portfolio(data, positions, "prepared")
+    np.testing.assert_allclose(result.positions["Position_B"], [0., 1., 1., 0.])
+    np.testing.assert_allclose(result.equity, [1000., 1000., 1004., 1010.])
