@@ -66,6 +66,10 @@ Current limitation:
 
 Lifecycle-v2 rules:
 
+- a carried close can value the account. Matching requires an observed close
+  for that symbol, including on prepared tapes. Immediate orders cancel on a
+  missing bar and resting orders keep their declared lifetime;
+- compiled tapes bind to every UTC timestamp in the execution calendar;
 - place activates an order immediately unless a parent activation policy is set;
 - cancel cancels a pending active or waiting order by `target_order_id`;
 - replace cancels the target slot and creates a new executable slot;
@@ -77,6 +81,11 @@ Lifecycle-v2 rules:
 - stop-market orders trigger from high/low and fill at trigger price plus
   slippage;
 - stop-limit orders require both trigger touch and limit touch in the bar.
+
+Event admission tests post-fee maintenance headroom before increasing
+exposure. With a zero maintenance ratio, V1 and V2 can execute a reduce-only
+order against an account already in deficit. The result preserves signed NAV
+through the close and computes returns through the first nonpositive valuation.
 
 ## DCA Ladder
 

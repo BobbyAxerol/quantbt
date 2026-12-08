@@ -27,7 +27,7 @@ from ..core.orders import OrderAction, OrderCommand
 from ..core.preprocessor import (
     PreparedMarketArrays,
     align_series,
-    build_market_arrays,
+    build_event_market_arrays,
     market_data_signature,
     prepare_funding,
     validate_datetime,
@@ -339,17 +339,9 @@ def prepare_native_event_lifecycle(
             if opens is None:
                 raise ValueError("event_lifecycle_v4_chronological requires explicit open prices")
             chronology.validate_source(index, symbol_values, closes, highs, lows, opens)
-        close_map = align_series(closes, list(symbol_values), index)
-        high_map = align_series(highs, list(symbol_values), index, fallback=close_map)
-        low_map = align_series(lows, list(symbol_values), index, fallback=close_map)
         funding_map = prepare_funding(funding_rate if use_funding else 0.0, list(symbol_values), index)
-        market_arrays = build_market_arrays(
-            symbols=list(symbol_values),
-            idx=index,
-            closes_dict=close_map,
-            highs_dict=high_map,
-            lows_dict=low_map,
-            funding_dict=funding_map,
+        market_arrays = build_event_market_arrays(
+            list(symbol_values), index, closes, highs, lows, funding_map,
         )
         if opens is None:
             opens_array = np.ascontiguousarray(market_arrays.closes, dtype=np.float64)
@@ -386,6 +378,7 @@ def prepare_native_event_lifecycle(
         volumes_array,
         market_arrays.funding,
         market_arrays.is_funding_bar,
+        *((market_arrays.observed_close,) if market_arrays.observed_close is not None else ()),
     )
     market = PreparedMarket(
         timestamps_ns=timestamps_ns,
@@ -398,6 +391,7 @@ def prepare_native_event_lifecycle(
         funding_rates=market_arrays.funding,
         funding_event_mask=market_arrays.is_funding_bar,
         fingerprint=market_fingerprint,
+        observed_close=market_arrays.observed_close,
     )
 
     if instrument_registry is not None:

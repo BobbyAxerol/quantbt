@@ -12,6 +12,7 @@ from ..core.event import (
     _engine_event_v2,
 )
 from ..core.event_contracts import require_active_event_clock_contract
+from ..core.native_event_capabilities import native_observed_close_argument
 from ..planning import BackendKind, DetailLevel, ExecutionPlan, PathMask
 from ..preparation import PreparedRun
 from ..results import (
@@ -157,6 +158,7 @@ class _PythonNativeEventSession:
             slippage=account.slippage_rate,
             use_funding=account.use_funding,
             event_contract_code=clock.contract_code,
+            tradable=market.observed_close,
         )
         (
             equity, positions, fees, turnover, funding, initial_margin, maintenance_margin,
@@ -338,6 +340,7 @@ class _RustNativeEventSession:
             market.volumes,
             market.funding_rates,
             market.funding_event_mask,
+            **native_observed_close_argument(self._module.FullPreparedMarketCore, market.observed_close),
         )
         self._command_arrays = self._compile_commands()
         instruments = self.prepared.instruments

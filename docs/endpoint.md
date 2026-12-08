@@ -2556,6 +2556,11 @@ Package execution policy:
 
 Stat-arb reporting:
 
+- The legacy event and vectorized pair routes size gross notional from the
+  specified leg multipliers, with explicit `contract_size` overrides.
+  A signal transition waits for a current close in each leg.
+- Package margin preflight includes carry posted before order matching on that
+  bar. The event route resolves closing quantities against filled positions.
 - `leg_pnl_report`: row-level per-symbol PnL with `role`, `price_pnl`,
   `fill_pnl`, `fee`, `funding_pnl`, `total_pnl`, and `cumulative_pnl`;
 - `package_pnl_report`: timestamp-level reconciliation with `leg_pnl`,

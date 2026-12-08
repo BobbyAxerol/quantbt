@@ -27,6 +27,7 @@ from ..core.orders import OrderAction, OrderActivationPolicy, OrderCommand
 from ..core.reactive import NativeActiveOrderSnapshot, NativeFillEvent, NativeOrderEvent, NativeStrategyContext
 from ..core.schema import OrderSide, OrderType, TimeInForce
 from ..core.native_event_capabilities import (
+    native_observed_close_argument,
     normalize_native_event_capabilities,
     semantic_descriptor_fingerprint,
     validate_native_event_semantic_descriptor,
@@ -1567,6 +1568,7 @@ class RustFullRunner:
                 volumes,
                 np.ascontiguousarray(market_arrays.funding, dtype=np.float64),
                 np.ascontiguousarray(market_arrays.is_funding_bar, dtype=np.bool_),
+                **native_observed_close_argument(self._module.FullPreparedMarketCore, market_arrays.observed_close),
             )
         self._command_buffer = RustFullCommandBuffer()
         self._cached_tape_fingerprint: Optional[str] = None
@@ -1626,6 +1628,8 @@ class RustFullRunner:
         return self._session
 
     def _tape_arrays(self, compiled_commands: CompiledOrderCommandArrays):
+        if compiled_commands.index_signature != self.market_arrays.signature:
+            raise ValueError("compiled commands do not match the Rust runner calendar/symbols")
         if np.any(compiled_commands.command_activation != 0) and not self._parent_outcomes_capable:
             raise NativeEventRustBackendError('parent-dependent requests require native_event_parent_outcomes_v1')
         fingerprint = getattr(compiled_commands, "tape_fingerprint", "") or _command_tape_fingerprint(
@@ -1951,6 +1955,8 @@ class RustBatchedRunner:
     ) -> None:
         if len(symbols) != 1:
             raise NativeEventRustBackendError("Rust batched runner supports exactly one symbol")
+        if market_arrays.observed_close is not None:
+            raise NativeEventRustBackendError("legacy Rust batched runner requires observed closes")
         if use_funding:
             raise NativeEventRustBackendError("Rust batched runner does not support funding")
         if float(maintenance_ratio) != 0.0:
@@ -1963,6 +1969,7 @@ class RustBatchedRunner:
             raise ValueError("max_tape_cache_bytes must be >= 0")
         self.idx = pd.DatetimeIndex(idx)
         self.symbols = tuple(symbols)
+        self._market_signature = market_arrays.signature
         self.contract_size = float(contract_size)
         self.leverage = float(leverage)
         self.fee_rate = float(fee_rate)
@@ -2029,6 +2036,8 @@ class RustBatchedRunner:
         )
 
     def _tape_arrays(self, compiled_commands: CompiledOrderCommandArrays):
+        if compiled_commands.index_signature != self._market_signature:
+            raise ValueError("compiled commands do not match the batched runner calendar/symbols")
         fingerprint = getattr(compiled_commands, "tape_fingerprint", "") or _command_tape_fingerprint(
             compiled_commands
         )
@@ -2465,6 +2474,7 @@ class RustReactiveSessionAdapter:
                     np.ascontiguousarray(volumes_arr, dtype=np.float64),
                     np.ascontiguousarray(market_arrays.funding, dtype=np.float64),
                     np.ascontiguousarray(market_arrays.is_funding_bar, dtype=np.bool_),
+                    **native_observed_close_argument(self._module.FullPreparedMarketCore, market_arrays.observed_close),
                 )
             factory = self._module.FullReactiveSessionCore.from_prepared
             market_args = (self.prepared_market_core,)
@@ -3570,6 +3580,7 @@ class RustReactiveNumericCoRuntime:
                 self.volumes_arr,
                 np.ascontiguousarray(market_arrays.funding, dtype=np.float64),
                 np.ascontiguousarray(market_arrays.is_funding_bar, dtype=np.bool_),
+                **native_observed_close_argument(self._module.FullPreparedMarketCore, market_arrays.observed_close),
             )
         market_mask = sum(self._MARKET_MASK[name] for name in requirements.market)
         account_mask = sum(self._ACCOUNT_MASK[name] for name in requirements.account)
@@ -4506,6 +4517,7 @@ class RustReactiveCandidateBatchCoRuntime:
                 self.volumes_arr,
                 np.ascontiguousarray(market_arrays.funding, dtype=np.float64),
                 np.ascontiguousarray(market_arrays.is_funding_bar, dtype=np.bool_),
+                **native_observed_close_argument(self._module.FullPreparedMarketCore, market_arrays.observed_close),
             )
         market_mask = sum(self._MARKET_MASK[name] for name in requirements.market)
         account_mask = sum(self._ACCOUNT_MASK[name] for name in requirements.account)

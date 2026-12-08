@@ -682,6 +682,10 @@ pub struct FullMarketData {
     pub funding_mask: Box<[bool]>,
     pub n_bars: usize,
     pub n_symbols: usize,
+    // Sparse V2 tapes can be retained by the in-memory checkpoint Arc.
+    // Durable bar-stream checkpoints require an all-observed chronology.
+    #[serde(skip)]
+    observed_close: Option<Box<[bool]>>,
 }
 
 impl FullMarketData {
@@ -725,7 +729,34 @@ impl FullMarketData {
             funding_mask: funding_mask.into_boxed_slice(),
             n_bars,
             n_symbols,
+            observed_close: None,
         })
+    }
+
+    pub fn with_observed_close(mut self, observed: Vec<bool>) -> Result<Self, String> {
+        if observed.len() != self.closes.len() {
+            return Err("observed close mask must match the full market tape".into());
+        }
+        if observed.iter().any(|value| !value) {
+            for (index, seen) in observed.iter().copied().enumerate() {
+                if !seen {
+                    self.highs[index] = self.closes[index];
+                    self.lows[index] = self.closes[index];
+                }
+            }
+            self.observed_close = Some(observed.into_boxed_slice());
+        }
+        Ok(self)
+    }
+
+    #[must_use]
+    pub fn observed_close_bytes(&self) -> usize {
+        self.observed_close.as_ref().map_or(0, |mask| mask.len())
+    }
+
+    #[must_use]
+    pub fn observed_close_mask(&self) -> Option<&[bool]> {
+        self.observed_close.as_deref()
     }
 
     /// Materialize a contiguous execution window for compatibility callers or
@@ -738,7 +769,7 @@ impl FullMarketData {
         }
         let width_start = start * self.n_symbols;
         let width_end = end * self.n_symbols;
-        Self::new(
+        let window = Self::new(
             self.timestamps_ns[start..end].to_vec(),
             self.opens[width_start..width_end].to_vec(),
             self.highs[width_start..width_end].to_vec(),
@@ -748,7 +779,11 @@ impl FullMarketData {
             self.funding[width_start..width_end].to_vec(),
             self.funding_mask[start..end].to_vec(),
             self.n_symbols,
-        )
+        )?;
+        match &self.observed_close {
+            Some(observed) => window.with_observed_close(observed[width_start..width_end].to_vec()),
+            None => Ok(window),
+        }
     }
 
     #[inline]
@@ -2248,6 +2283,17 @@ impl FullSession {
     fn fill_decision(&self, order: &OrderState, bar: usize) -> FillDecisionV1 {
         if self.chronology.is_some() {
             return self.chronological_fill_decision(order);
+        }
+        if self.market.observed_close.as_ref().is_some_and(|mask| {
+            !mask[(self.market_start + bar) * self.market.n_symbols + order.symbol as usize]
+        }) {
+            return FillDecisionV1 {
+                raw_price: None,
+                triggered: order.trigger_armed,
+                reason: 0,
+                ambiguity: 0,
+                apply_price_cost: false,
+            };
         }
         let clock = ExecutionClockStateV1::new(self.event_contract_code)
             .expect("FullSession validates the event contract before execution");
@@ -3875,9 +3921,16 @@ impl FullSession {
             let exec_price = fill.price;
             let notional = fill.turnover;
             let fee = fill.fee;
-            let (cur_initial, _) = self.close_margin(bar);
+            let (cur_initial, cur_maintenance) = self.close_margin(bar);
             let reject_code = if self.chronology.is_some() {
-                self.chronological_fill_reject(&order, delta, exec_price, fee, cur_initial)?
+                self.chronological_fill_reject(
+                    &order,
+                    delta,
+                    exec_price,
+                    fee,
+                    cur_initial,
+                    cur_maintenance,
+                )?
             } else {
                 let old_initial = current.abs() * close * cs / self.leverages[symbol];
                 let new_initial =
@@ -3885,12 +3938,20 @@ impl FullSession {
                 let required = fee + (new_initial - old_initial).max(0.0);
                 // A pure reduce-only fill releases collateral. Its fee must be
                 // affordable from fill-price equity, not pre-close free margin.
-                let pure_reduction =
-                    order.reduce_only() && current * delta < 0.0 && delta.abs() <= current.abs();
-                let margin_allowed = if pure_reduction {
-                    fee <= self.equity + delta * (close - exec_price) * cs
+                let reduction = current * delta < 0.0 && delta.abs() <= current.abs();
+                let projected_equity = self.equity + delta * (close - exec_price) * cs - fee;
+                let projected_maintenance = cur_maintenance
+                    + ((current + delta).abs() - current.abs())
+                        * close
+                        * cs
+                        * self.maintenance_ratio;
+                let margin_allowed = if order.reduce_only() && reduction {
+                    projected_equity >= 0.0 || (self.maintenance_ratio == 0.0 && self.equity < 0.0)
                 } else {
                     required <= self.equity - cur_initial
+                        && (reduction
+                            || projected_maintenance <= 0.0
+                            || projected_equity > projected_maintenance)
                 };
                 if margin_allowed {
                     REJECT_NONE
@@ -4385,7 +4446,11 @@ impl FullSession {
         let n_bars = self.n_bars();
         let n_symbols = self.market.n_symbols;
         let mut score = NativeScoreOutputV1::new(self.equity);
-        let mut metric_reducer = OnlineMetricReducerV2::new(self.metric_contract, self.equity)?;
+        let mut metric_reducer = OnlineMetricReducerV2::new(self.metric_contract, self.equity)?
+            .with_signed_deficit(
+                self.event_contract_code == CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
+                    && self.maintenance_ratio == 0.0,
+            );
         let mut paths = requirements
             .retain_paths
             .then(|| NativePathOutputV1::with_capacity(n_bars, n_symbols));
@@ -4602,7 +4667,11 @@ impl FullSession {
         let n_bars = self.n_bars();
         let n_symbols = self.market.n_symbols;
         let mut score = NativeScoreOutputV1::new(self.equity);
-        let mut metric_reducer = OnlineMetricReducerV2::new(self.metric_contract, self.equity)?;
+        let mut metric_reducer = OnlineMetricReducerV2::new(self.metric_contract, self.equity)?
+            .with_signed_deficit(
+                self.event_contract_code == CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
+                    && self.maintenance_ratio == 0.0,
+            );
         let mut paths = requirements
             .retain_paths
             .then(|| NativePathOutputV1::with_capacity(n_bars, n_symbols));

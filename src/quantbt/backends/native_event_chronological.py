@@ -29,20 +29,25 @@ def point_fill(order_type, side, price, trigger, armed, current, slippage):
 
 
 def margin_allows_fill(owner, bar, symbol, delta, execution, fee, reduce_only):
-    """Admit against post-fill equity and IM at the current valuation point."""
+    """Admit against post-fill equity and margin at the current valuation point."""
     current = owner.current_pos[symbol]
     point = owner._chronology_prices[symbol]
     multiplier = owner.contract_sizes[symbol]
     projected_equity = owner.equity + delta * (point - execution) * multiplier - fee
     if not np.isfinite(projected_equity):
         raise ValueError("chronological post-fill equity arithmetic overflow")
-    if reduce_only and current!=0. and delta!=0. and (current>0.)!=(delta>0.) and abs(delta) <= abs(current):
+    reduction = current * delta < 0.0 and abs(delta) <= abs(current)
+    if reduce_only and reduction:
         return bool(projected_equity >= 0.0)
-    initial, _ = owner._refresh_close_margin(bar)
-    projected_initial = initial + (abs(current + delta) - abs(current)) * point * multiplier / owner.leverages[symbol]
-    if not np.isfinite(projected_initial):
+    initial, maintenance = owner._refresh_close_margin(bar)
+    notional_change = (abs(current + delta) - abs(current)) * point * multiplier
+    projected_initial = initial + notional_change / owner.leverages[symbol]
+    projected_maintenance = maintenance + notional_change * owner.maintenance_ratio
+    if not np.isfinite(projected_initial) or not np.isfinite(projected_maintenance):
         raise ValueError("chronological post-fill margin arithmetic overflow")
-    return bool(projected_equity >= projected_initial)
+    return bool(projected_equity >= projected_initial
+                and (reduction or projected_maintenance <= 0.0
+                     or projected_equity > projected_maintenance))
 
 
 def _order_crossings(owner, end):

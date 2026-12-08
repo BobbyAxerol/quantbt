@@ -1943,6 +1943,8 @@ class QuantBTEndpoint:
                 arb_type=arb_type, backend=backend, default_backend="native_event", kwargs=kwargs)))
         metadata = dict(kwargs.pop("metadata", {}))
         metadata["arb_type"] = arb_type
+        if isinstance(spec, StatArbPairSpec):
+            kwargs.setdefault("contract_size", None)
         return cls(
             _config_from_kwargs(
                 mode="arbitrage",
@@ -4228,6 +4230,7 @@ class QuantBTEndpoint:
             lows=lows,
             datetime_index=datetime_index,
             symbols=symbols or spec_symbols,
+            preserve_observations=isinstance(spec, StatArbPairSpec) and backend != "nautilus",
         )
         if backend == "nautilus":
             if not isinstance(spec, (BasisArbitrageSpec, StatArbPairSpec)):

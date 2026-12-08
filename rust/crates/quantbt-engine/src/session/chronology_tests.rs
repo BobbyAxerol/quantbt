@@ -659,21 +659,73 @@ fn funding_liquidation_preserves_pre_zero_money_and_inventory_witness() {
 
 #[test]
 fn every_fill_checks_maintenance_before_the_next_candidate_can_rescue_it() {
-    let mut owner = engine(market(&[[100.0; 4], [100.0; 4]]), ModeledPathV1::OHLC, 0.0);
-    owner.maintenance_ratio = 0.9;
-    run(&mut owner, 0, &[], OUTPUT_ALL);
-    let result = run(
-        &mut owner,
-        1,
-        &[place(1, SIDE_BUY, 19.0), reduce(place(2, SIDE_SELL, 19.0))],
-        OUTPUT_ALL,
-    );
+    let (owner, result) = liquidation_after_confirmed_reduction(false);
     assert!(result.liquidated);
     assert_eq!(result.fill_count, 1);
     assert_eq!(result.liquidation_reason, LIQ_AFTER_ORDER);
     let point = owner.chronological_liquidation().unwrap();
-    close(point.equity, 1000.0);
-    close(point.maintenance_margin, 1710.0);
+    close(point.equity, 300.0);
+    close(point.maintenance_margin, 315.0);
+    assert_eq!(point.positions, vec![3.0, 0.5]);
+}
+
+fn liquidation_after_confirmed_reduction(journal: bool) -> (FullSession, FullStepResult) {
+    let data = FullMarketData::new(
+        vec![10, 20, 30],
+        vec![100.0; 6],
+        vec![100.0; 6],
+        vec![100.0; 6],
+        vec![100.0; 6],
+        vec![0.0; 6],
+        vec![0.0; 6],
+        vec![false; 3],
+        2,
+    )
+    .unwrap();
+    let mut owner = FullSession::new(
+        Arc::new(data),
+        vec![1.0; 2],
+        vec![2.0; 2],
+        vec![1.0, 0.0],
+        1000.0,
+        0.9,
+        0.0,
+        false,
+    )
+    .unwrap();
+    owner
+        .set_chronological_ohlc(
+            ChronologicalOHLCV1::new(vec![0, 10, 20], ModeledPathV1::OHLC),
+            vec![0.0; 2],
+        )
+        .unwrap();
+    if journal {
+        owner.set_chronological_order_journal(true).unwrap();
+    }
+    run(&mut owner, 0, &[], OUTPUT_ALL);
+    let mut second = place(2, SIDE_BUY, 0.5);
+    second.0[1] = 1;
+    let entry = run(
+        &mut owner,
+        1,
+        &[place(1, SIDE_BUY, 5.0), second],
+        OUTPUT_ALL,
+    );
+    assert_eq!(entry.positions, vec![5.0, 0.5]);
+    close(entry.equity, 500.0);
+    close(entry.maintenance_margin, 495.0);
+
+    // Reducing A costs 200 and releases 180 of maintenance. The queued
+    // fee-free reduction of B would have released another 45.
+    let mut rescue = reduce(place(4, SIDE_SELL, 0.5));
+    rescue.0[1] = 1;
+    let result = run(
+        &mut owner,
+        2,
+        &[reduce(place(3, SIDE_SELL, 2.0)), rescue],
+        OUTPUT_ALL,
+    );
+    (owner, result)
 }
 
 #[test]
@@ -946,15 +998,7 @@ fn trigger_and_funding_offsets_locate_extra_events_without_timestamp_sorting() {
 
 #[test]
 fn liquidation_offset_is_after_actual_fill_and_before_pending_cancel() {
-    let mut owner = engine(market(&[[100.0; 4], [100.0; 4]]), ModeledPathV1::OHLC, 0.0);
-    owner.maintenance_ratio = 0.9;
-    run(&mut owner, 0, &[], OUTPUT_ALL);
-    let result = run(
-        &mut owner,
-        1,
-        &[place(1, SIDE_BUY, 19.0), reduce(place(2, SIDE_SELL, 19.0))],
-        OUTPUT_ALL,
-    );
+    let (owner, result) = liquidation_after_confirmed_reduction(false);
     let point = owner.chronological_liquidation().unwrap();
     assert_eq!((point.event_offset, point.fill_offset), (3, 1));
     assert_eq!(result.events[2][0], EVENT_FILL);
@@ -1285,15 +1329,7 @@ fn chronology_journal_reject_and_liquidation_cancel_are_actual_native_releases()
     assert_eq!(rejected.reject_code, REJECT_INSUFFICIENT_MARGIN);
     assert_eq!((result.fill_count, result.rejected_count), (0, 1));
 
-    owner.reset();
-    owner.maintenance_ratio = 0.9;
-    run(&mut owner, 0, &[], 0);
-    let result = run(
-        &mut owner,
-        1,
-        &[place(2, SIDE_BUY, 19.0), reduce(place(3, SIDE_SELL, 19.0))],
-        OUTPUT_ALL,
-    );
+    let (owner, result) = liquidation_after_confirmed_reduction(true);
     let rows = owner.chronological_order_journal().unwrap();
     assert_eq!(rows.len(), 4);
     assert_eq!(
@@ -1306,7 +1342,7 @@ fn chronology_journal_reject_and_liquidation_cancel_are_actual_native_releases()
     );
     assert_eq!(
         (rows[3].event_kind, rows[3].order_id, rows[3].status),
-        (EVENT_CANCEL, 3, STATUS_CANCELED)
+        (EVENT_CANCEL, 4, STATUS_CANCELED)
     );
     assert_eq!((rows[3].event_offset, rows[3].fill_offset), (3, 1));
     assert!(result.liquidated);

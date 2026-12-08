@@ -2322,6 +2322,15 @@ fn fingerprint_market_window(
     {
         hash.bool(value);
     }
+    if let Some(observed) = market.observed_close_mask() {
+        let window = &observed[width_start..width_end];
+        if window.iter().any(|seen| !seen) {
+            hash.bytes(b"observed-close-mask-v1");
+            for &seen in window {
+                hash.bool(seen);
+            }
+        }
+    }
 }
 
 fn fingerprint_instruments(hash: &mut FingerprintWriter, instruments: &InstrumentTableV1) {

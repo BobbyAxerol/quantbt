@@ -87945,3 +87945,21 @@ budget 240 giây và 256 MiB tăng thêm, dự phòng 5 GiB. Lượt thực dùn
 inode, xác minh 14 tệp được giữ lại cùng hash cặp artifact.
 [Inventory](../.maturin/next-07/pre-ci-execution-domain-review-002/inventory.json) ·
 [Cleanup](../.maturin/next-07/pre-ci-execution-domain-review-002/candidate/cleanup.json).
+
+#### NEXT-07 · Sửa bảy điểm sau review cache và stat-arb
+
+**Phạm vi đã duyệt.** Theo bảng lỗi ngay trên, sửa trên worktree NEXT-07
+từ `5bd74fb`. Q121 giữ cache, planner, matching, account và metrics.
+OMA giữ hợp đồng observation và chronology. RI/APF đối chiếu readback
+giá trị deficit. MAC nhận bằng chứng theo route đã nghiệm thu.
+
+| Nhóm | Binding triển khai và oracle |
+|---|---|
+| Lịch và giá quan sát | So toàn bộ lịch UTC. Prepared giữ mask close, high và low, và hạ giá carry vào valuation. V2 dùng mask ở matcher Python/Rust. V4/V5 từ chối input prepared thiếu quan sát trước tạo owner. |
+| Stat-arb | Planner lấy close thực từng chân và multiplier của spec hoặc override. Preflight close-clock dùng funding của vị thế carry. Event tính delta market từ inventory đã khớp. Giữ mô hình preflight của route legacy và dùng họ package native cho atomic commit. |
+| Margin và deficit | Khóa admission tăng exposure bằng post-fee maintenance ở V1/V2/V4/V5. V1/V2 với MMR 0 cho phép lệnh reduce-only hợp lệ trên tài khoản deficit. Giữ NAV âm và kỳ return qua lần vốn đầu tiên không dương. V4/V5 tiếp tục dùng liquidation model khai báo theo profile. |
+
+**Exit.** Chạy oracle raw/prepared, Python/Rust và hai route stat-arb. Chạy
+native tests chịu ảnh hưởng, sau đó kiểm hai Core wheel trên cùng ELF mới,
+ca restore và rollback có phạm vi rõ. Ghim SHA/tree và artifacts trước khi
+trình duyệt CI. [Inventory](../.maturin/next-07/pre-ci-event-tape-and-stat-arb-001/inventory.json).

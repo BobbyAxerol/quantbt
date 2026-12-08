@@ -160,6 +160,9 @@ pub fn validate_chronological_preparation_v1(
         .n_bars
         .checked_mul(market.n_symbols)
         .ok_or_else(|| "market dimensions overflow".to_owned())?;
+    if market.observed_close.is_some() {
+        return Err("chronology requires an all-observed market tape".into());
+    }
     if market.timestamps_ns.len() != market.n_bars
         || market.opens.len() != width
         || market.highs.len() != width
@@ -996,6 +999,7 @@ impl FullSession {
         execution: f64,
         fee: f64,
         initial: f64,
+        maintenance: f64,
     ) -> Result<i64, String> {
         let state = self.chronology.as_ref().expect("chronological owner");
         let symbol = order.symbol as usize;
@@ -1008,24 +1012,24 @@ impl FullSession {
         let current = self.positions[symbol];
         let point = state.prices[symbol];
         let equity = self.equity + delta * (point - execution) * multiplier - fee;
-        let projected_im = initial
-            + ((current + delta).abs() - current.abs()) * point * multiplier
-                / self.leverages[symbol];
-        if !equity.is_finite() || !projected_im.is_finite() {
+        let notional_change = ((current + delta).abs() - current.abs()) * point * multiplier;
+        let projected_im = initial + notional_change / self.leverages[symbol];
+        let projected_maintenance = maintenance + notional_change * self.maintenance_ratio;
+        if !equity.is_finite() || !projected_im.is_finite() || !projected_maintenance.is_finite() {
             return Err("chronological post-fill equity/margin arithmetic overflow".to_owned());
         }
-        let pure_reduction = order.reduce_only()
-            && current != 0.0
-            && delta != 0.0
-            && current.signum() != delta.signum()
-            && delta.abs() <= current.abs();
-        Ok(
-            if equity >= if pure_reduction { 0.0 } else { projected_im } {
-                0
-            } else {
-                REJECT_INSUFFICIENT_MARGIN
-            },
-        )
+        let reduction = current * delta < 0.0 && delta.abs() <= current.abs();
+        let allowed = if order.reduce_only() && reduction {
+            equity >= 0.0
+        } else {
+            equity >= projected_im
+                && (reduction || projected_maintenance <= 0.0 || equity > projected_maintenance)
+        };
+        Ok(if allowed {
+            0
+        } else {
+            REJECT_INSUFFICIENT_MARGIN
+        })
     }
 
     pub(super) fn record_chronological_trigger(&mut self, order_id: i64, offsets: (i64, i64)) {

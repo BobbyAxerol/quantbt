@@ -44,6 +44,14 @@ NATIVE_EVENT_CAPABILITY_MATRIX: Mapping[str, bool] = MappingProxyType(
 )
 
 
+def native_observed_close_argument(native_market, observed):
+    if observed is None:
+        return {}
+    if not hasattr(native_market, "supports_observed_close"):
+        raise ValueError("installed native event market lacks observed-close support for sparse candles")
+    return {"observed_close": observed}
+
+
 def native_event_capability_matrix() -> dict[str, bool]:
     """Return a mutable copy of the canonical capability matrix."""
 

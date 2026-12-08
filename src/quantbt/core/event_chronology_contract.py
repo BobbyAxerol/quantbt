@@ -97,6 +97,9 @@ class ChronologicalOHLCV1:
         self.validate_calendar(idx)
         arrays = [np.asarray(value) for value in (opens, market.highs, market.lows, market.closes)]
         shape = (len(idx), len(market.symbols))
+        for observed in (market.observed_close, market.observed_hlc):
+            if observed is not None and (observed.shape != shape or not observed.all()):
+                raise ValueError("chronology prepared market requires an observed OHLC bar at every timestamp")
         if self.fill_capacity is not None:self.fill_capacity.validate_shape(*shape)
         if any(value.shape != shape or not np.isfinite(value).all() or np.any(value <= 0) for value in arrays):
             raise ValueError("chronology requires aligned finite positive OHLC arrays")

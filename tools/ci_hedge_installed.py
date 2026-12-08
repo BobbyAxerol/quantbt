@@ -81,6 +81,7 @@ CARRY_AND_READBACK_ROSTER = (
     "tests/families_q12112/test_triangle_venues.py",
 )
 FOLLOWUP_ROSTER = (
+    "tests/q12116/test_next07_event_integrity.py",
     "tests/q12116/test_r3_b_chronology.py::test_v4_refuses_off_calendar_execution_clocks_before_the_account",
     "tests/q12116/test_r3_b_chronology.py::test_v4_checks_clock_of_order_below_the_lot_floor",
     "tests/q12116/test_r3_b_chronology.py::test_v5_retains_close_execution_for_off_calendar_direct_input",

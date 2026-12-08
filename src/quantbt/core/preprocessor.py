@@ -7,7 +7,8 @@ Keeps BacktestEngine clean; all pandas wrangling lives here.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from hashlib import sha256
 from typing import Dict, Optional, Union
 
 import numpy as np
@@ -29,6 +30,9 @@ class MarketDataSignature:
     last_timestamp_ns: Optional[int]
     symbols: tuple
     shape: tuple
+    # Keep the historical primitive tape representation while comparing the
+    # full calendar at cache binding.
+    calendar_sha256: Optional[str] = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)
@@ -43,6 +47,8 @@ class PreparedMarketArrays:
     signature: MarketDataSignature
     portfolio_tradable: Optional[np.ndarray] = None
     portfolio_policy: Optional[tuple[bool, int]] = None
+    observed_close: Optional[np.ndarray] = None
+    observed_hlc: Optional[np.ndarray] = None
 
 
 def validate_datetime(dt_input) -> pd.DatetimeIndex:
@@ -125,6 +131,16 @@ def align_portfolio_prices(closes, highs, lows, symbols, idx):
         high[symbol] = high[symbol].where(has_bar)
         low[symbol] = low[symbol].where(has_bar)
     return align_series(valid_closes, symbols, idx), high, low, observed
+
+
+def build_event_market_arrays(symbols, idx, closes, highs, lows, funding):
+    """Retain observations separately from the valuation close carried forward."""
+    return build_market_arrays(
+        symbols, idx, align_series(closes, symbols, idx),
+        align_series(highs, symbols, idx, forward_fill=False),
+        align_series(lows, symbols, idx, forward_fill=False), funding,
+        observed_closes=align_series(closes, symbols, idx, forward_fill=False),
+    )
 
 
 def prepare_funding(
@@ -309,6 +325,8 @@ def build_market_arrays(
     highs_dict:    Dict[str, pd.Series],
     lows_dict:     Dict[str, pd.Series],
     funding_dict:  Dict[str, pd.Series],
+    *,
+    observed_closes: Optional[Dict[str, pd.Series]] = None,
 ) -> PreparedMarketArrays:
     """
     Pack immutable market arrays without allocating a dummy signal matrix.
@@ -323,6 +341,8 @@ def build_market_arrays(
     highs = np.zeros((n, s), dtype=np.float64)
     lows = np.zeros((n, s), dtype=np.float64)
     funding = np.zeros((n, s), dtype=np.float64)
+    observed_close = np.ones((n, s), dtype=np.bool_) if observed_closes is not None else None
+    observed_hlc = np.ones((n, s), dtype=np.bool_) if observed_closes is not None else None
 
     for k, sym in enumerate(symbols):
         raw_close = closes_dict[sym]
@@ -333,6 +353,14 @@ def build_market_arrays(
         highs[:, k]   = highs_dict[sym].fillna(c_ser).values
         lows[:, k]    = lows_dict[sym].fillna(c_ser).values
         funding[:, k] = funding_dict[sym].fillna(0).values
+        if observed_closes is not None:
+            close = observed_closes[sym].to_numpy()
+            high = highs_dict[sym].to_numpy()
+            low = lows_dict[sym].to_numpy()
+            seen = np.isfinite(close) & (close > 0.)
+            observed_close[:, k] = seen
+            observed_hlc[:, k] = seen & np.isfinite(high) & (high > 0.) & np.isfinite(low) & (low > 0.)
+            highs[~seen, k] = lows[~seen, k] = c[~seen]
 
     is_funding_bar = make_funding_mask(idx)
     closes = np.ascontiguousarray(closes, dtype=np.float64)
@@ -342,6 +370,9 @@ def build_market_arrays(
     is_funding_bar = np.ascontiguousarray(is_funding_bar, dtype=np.bool_)
     for arr in (closes, highs, lows, funding, is_funding_bar):
         arr.setflags(write=False)
+    if observed_close is not None:
+        observed_close.setflags(write=False)
+        observed_hlc.setflags(write=False)
     return PreparedMarketArrays(
         idx=idx,
         symbols=tuple(symbols),
@@ -351,6 +382,8 @@ def build_market_arrays(
         funding=funding,
         is_funding_bar=is_funding_bar,
         signature=market_data_signature(idx, symbols),
+        observed_close=None if observed_close is None or observed_close.all() else observed_close,
+        observed_hlc=None if observed_hlc is None or observed_hlc.all() else observed_hlc,
     )
 
 
@@ -409,6 +442,8 @@ def slice_prepared_market_arrays(
         funding=arrays[3],
         is_funding_bar=arrays[4],
         signature=market_data_signature(idx, list(market.symbols)),
+        observed_close=None if market.observed_close is None else market.observed_close[begin:end],
+        observed_hlc=None if market.observed_hlc is None else market.observed_hlc[begin:end],
     )
 
 
@@ -433,11 +468,11 @@ def build_signal_matrix(
 
 
 def market_data_signature(idx: pd.DatetimeIndex, symbols: list) -> MarketDataSignature:
+    values = np.asarray(idx.as_unit("ns").asi8, dtype="<i8", order="C")
     if len(idx) == 0:
         first = None
         last = None
     else:
-        values = idx.view("int64")
         first = int(values[0])
         last = int(values[-1])
     return MarketDataSignature(
@@ -446,4 +481,5 @@ def market_data_signature(idx: pd.DatetimeIndex, symbols: list) -> MarketDataSig
         last_timestamp_ns=last,
         symbols=tuple(symbols),
         shape=(int(len(idx)), int(len(symbols))),
+        calendar_sha256=sha256(values).hexdigest(),
     )

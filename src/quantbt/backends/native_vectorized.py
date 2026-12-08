@@ -27,6 +27,7 @@ from ..core.preprocessor import (
     validate_datetime,
 )
 from ..core.constraints import build_quantity_constraints, quantize_target_units_matrix
+from .linear_package_preflight import apply_package_margin_policy
 from ..core.results import BacktestResultV2, BacktestScalarScoreResult
 from ..core.schema import (
     AccountConfig,
@@ -48,8 +49,6 @@ from ..core.arbitrage import (
     FundingArbitrageSpec,
     IndexBasketArbSpec,
     OptionsVolArbSpec,
-    PackageExecutionKind,
-    PackageRejection,
     SizingPolicyKind,
     SpotPerpCashCarrySpec,
     StatArbPairSpec,
@@ -57,7 +56,6 @@ from ..core.arbitrage import (
     build_arbitrage_order_plan,
 )
 from ..core.basket import build_frozen_basket_orders
-from ..core.orders import OrderIntent
 from ..core.schema import OrderSide
 from ..core.target_intents import StaticDcaTargetStepV1, StaticTargetTapeV1, compile_static_dca_target_tape
 from ..preparation.native_execution import NativeExecutionPreparationCache
@@ -1180,8 +1178,9 @@ class NativeVectorizedBackend:
             raise TypeError("run_stat_arb_pair_arbitrage requires a StatArbPairSpec")
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
-        close_dict = align_series(closes, symbols, idx)
+        close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         basket = self._stat_arb_basket_from_spec(spec)
+        contract_sizes = self._contract_size_for_spec(spec, contract_size)
         rebalance_threshold = spec.hedge_policy.rebalance_threshold
         if not spec.hedge_policy.freeze_on_entry and rebalance_threshold is None:
             rebalance_threshold = 0.0
@@ -1189,13 +1188,15 @@ class NativeVectorizedBackend:
             datetime_index=idx,
             basket=basket,
             signal=signal,
-            closes=close_dict,
+            closes=observed,
             hedge_ratios=hedge_ratios,
             rebalance_threshold=rebalance_threshold,
+            contract_size=contract_sizes,
+            first_executable_bar=1,
         )
-        contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         stat_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
+        funding_dict = prepare_funding(stat_funding, symbols, idx)
         arb_plan = self._apply_atomic_package_margin_policy(
             idx=idx,
             plan=ArbitragePlan(
@@ -1211,13 +1212,15 @@ class NativeVectorizedBackend:
             contract_sizes=contract_sizes,
             fee_rates=fee_rates,
             leverage=leverage,
+            funding_rates=funding_dict,
+            observed_closes=observed,
         )
         target_units = {symbol: arb_plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
             datetime_index=idx,
             target_units=target_units,
-            closes=close_dict,
+            closes=closes,
             highs=highs,
             lows=lows,
             funding_rate=stat_funding,
@@ -1227,7 +1230,6 @@ class NativeVectorizedBackend:
             symbols=symbols,
             _retain_account_attribution=True,
         )
-        funding_dict = prepare_funding(stat_funding if self.config.use_funding else 0.0, symbols, idx)
         leg_pnl_report = self._leg_pnl_report(
             idx=idx,
             symbols=symbols,
@@ -1366,192 +1368,15 @@ class NativeVectorizedBackend:
         return out
 
     def _apply_atomic_package_margin_policy(
-        self,
-        idx: pd.DatetimeIndex,
-        plan: ArbitragePlan,
-        closes: Dict[str, pd.Series],
-        contract_sizes: Dict[str, float],
-        fee_rates: Dict[str, float],
-        leverage: Optional[Union[float, Dict[str, float]]],
+        self, idx, plan, closes, contract_sizes, fee_rates, leverage,
+        *, funding_rates=None, observed_closes=None,
     ) -> ArbitragePlan:
-        spec = plan.spec
-        if spec.execution_policy.kind not in (PackageExecutionKind.ATOMIC_ALL_OR_NONE, PackageExecutionKind.BEST_EFFORT):
-            return plan
-
-        symbols = [leg.symbol for leg in spec.legs]
-        current_units = {symbol: 0.0 for symbol in symbols}
-        equity = float(self.config.account.initial_capital)
-        target_rows = []
-        orders = []
-        rejections = list(plan.rejections)
-        leverages = self._leverage_mapping(leverage, symbols)
-        slippage = self.config.execution.slippage_rate
-
-        for i, ts in enumerate(idx):
-            if i > 0:
-                prev_ts = idx[i - 1]
-                for symbol in symbols:
-                    units = current_units[symbol]
-                    if units != 0.0:
-                        equity += units * (
-                            float(closes[symbol].loc[ts]) - float(closes[symbol].loc[prev_ts])
-                        ) * float(contract_sizes[symbol])
-
-            original_desired = {symbol: float(plan.target_units.loc[ts, symbol]) for symbol in symbols}
-            changed_symbols = [
-                symbol for symbol in symbols
-                if abs(original_desired[symbol] - current_units[symbol]) > 1e-12
-            ]
-            if changed_symbols:
-                if spec.execution_policy.kind is PackageExecutionKind.ATOMIC_ALL_OR_NONE:
-                    allowed, details = self._atomic_package_has_margin(
-                        ts=ts,
-                        symbols=symbols,
-                        current_units=current_units,
-                        desired_units=original_desired,
-                        closes=closes,
-                        contract_sizes=contract_sizes,
-                        fee_rates=fee_rates,
-                        leverages=leverages,
-                        equity=equity,
-                        slippage=slippage,
-                    )
-                    if not allowed:
-                        rejections.append(
-                            PackageRejection(
-                                timestamp=ts,
-                                arb_id=spec.arb_id,
-                                reason="insufficient_margin_atomic",
-                                failed_legs=tuple(changed_symbols),
-                                metadata={"details": details, "policy": spec.execution_policy.kind.value},
-                            )
-                        )
-                    else:
-                        self._append_package_orders(orders, ts, spec, symbols, current_units, original_desired)
-                        equity -= float(details.get("cost", 0.0))
-                        current_units = original_desired
-                else:
-                    for symbol in symbols:
-                        if abs(original_desired[symbol] - current_units[symbol]) <= 1e-12:
-                            continue
-                        candidate_units = dict(current_units)
-                        candidate_units[symbol] = original_desired[symbol]
-                        allowed, details = self._atomic_package_has_margin(
-                            ts=ts,
-                            symbols=symbols,
-                            current_units=current_units,
-                            desired_units=candidate_units,
-                            closes=closes,
-                            contract_sizes=contract_sizes,
-                            fee_rates=fee_rates,
-                            leverages=leverages,
-                            equity=equity,
-                            slippage=slippage,
-                        )
-                        if not allowed:
-                            rejections.append(
-                                PackageRejection(
-                                    timestamp=ts,
-                                    arb_id=spec.arb_id,
-                                    reason="insufficient_margin_best_effort",
-                                    failed_legs=(symbol,),
-                                    metadata={"details": details, "policy": spec.execution_policy.kind.value},
-                                )
-                            )
-                            continue
-                        self._append_package_orders(orders, ts, spec, [symbol], current_units, candidate_units)
-                        equity -= float(details.get("cost", 0.0))
-                        current_units = candidate_units
-
-            target_rows.append({symbol: current_units[symbol] for symbol in symbols})
-
-        return ArbitragePlan(
-            spec=spec,
-            orders=tuple(orders),
-            target_units=pd.DataFrame(target_rows, index=idx),
-            signals=plan.signals,
-            entry_ratios=plan.entry_ratios,
-            rejections=tuple(rejections),
-            metadata={**plan.metadata, "execution_margin_policy": "package_preflight"},
+        return apply_package_margin_policy(
+            idx, plan, closes, contract_sizes, fee_rates,
+            self._leverage_mapping(leverage, [leg.symbol for leg in plan.spec.legs]),
+            float(self.config.account.initial_capital), self.config.execution.slippage_rate,
+            funding_rates=funding_rates, observed_closes=observed_closes,
         )
-
-    @staticmethod
-    def _append_package_orders(
-        orders: List[OrderIntent],
-        ts,
-        spec: ArbitrageSpec,
-        symbols: List[str],
-        current_units: Dict[str, float],
-        desired_units: Dict[str, float],
-    ) -> None:
-        for symbol in symbols:
-            delta = desired_units[symbol] - current_units[symbol]
-            if abs(delta) <= 1e-12:
-                continue
-            side = OrderSide.BUY if delta > 0.0 else OrderSide.SELL
-            orders.append(
-                OrderIntent(
-                    timestamp=ts,
-                    symbol=symbol,
-                    side=side,
-                    order_type=spec.execution_policy.order_type,
-                    qty=abs(delta),
-                    tif=spec.execution_policy.tif,
-                    tag=spec.arb_id,
-                    metadata={
-                        "arb_id": spec.arb_id,
-                        "arb_type": spec.arb_type.value,
-                        "package_policy": spec.execution_policy.kind.value,
-                        "hedge_policy": spec.hedge_policy.kind.value,
-                        "sizing_policy": spec.sizing_policy.kind.value,
-                        "target_units": desired_units[symbol],
-                        "previous_units": current_units[symbol],
-                    },
-                )
-            )
-
-    def _atomic_package_has_margin(
-        self,
-        ts,
-        symbols: List[str],
-        current_units: Dict[str, float],
-        desired_units: Dict[str, float],
-        closes: Dict[str, pd.Series],
-        contract_sizes: Dict[str, float],
-        fee_rates: Dict[str, float],
-        leverages: Dict[str, float],
-        equity: float,
-        slippage: float,
-    ) -> tuple[bool, Dict[str, float]]:
-        cur_im = 0.0
-        margin_delta_sum = 0.0
-        cost_sum = 0.0
-        for symbol in symbols:
-            close_price = float(closes[symbol].loc[ts])
-            cs = float(contract_sizes[symbol])
-            lev = float(leverages[symbol])
-            current = float(current_units[symbol])
-            target = float(desired_units[symbol])
-            cur_im += abs(current) * close_price * cs / lev
-            delta = target - current
-            if abs(delta) <= 1e-12:
-                continue
-            exec_price = close_price * (1.0 + slippage if delta > 0.0 else 1.0 - slippage)
-            old_im = abs(current) * close_price * cs / lev
-            new_im = abs(target) * exec_price * cs / lev
-            margin_delta_sum += new_im - old_im
-            cost_sum += abs(delta) * exec_price * cs * float(fee_rates[symbol])
-            cost_sum += abs(delta) * abs(exec_price - close_price) * cs
-
-        available = max(0.0, float(equity) - cur_im)
-        required = cost_sum + max(0.0, margin_delta_sum)
-        return required <= available + 1e-12, {
-            "available": available,
-            "required": required,
-            "current_initial_margin": cur_im,
-            "margin_delta": margin_delta_sum,
-            "cost": cost_sum,
-        }
 
     def _leverage_mapping(self, leverage, symbols: List[str]) -> Dict[str, float]:
         default = float(self.config.account.leverage)
