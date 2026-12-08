@@ -3009,9 +3009,14 @@ result = bt.backtest(
 Input requirement:
 
 - `positions`: DataFrame with DatetimeIndex and symbol columns, or
-  `{symbol: Series}`;
+  `{symbol: Series}` with unique symbol IDs;
 - `data`: `{symbol: OHLCV DataFrame}`;
-- all symbols in `positions` should exist in `data`.
+- The call's `symbols` or the endpoint's configured `symbols` sets the universe
+  and its order. Positions must cover that exact universe. Without a declared
+  universe, direct runs order the submitted position IDs lexically, while a
+  prepared context fixes the universe from its market inputs in lexical order.
+  Pass `symbols` when preparing only a subset of the supplied market data.
+  Directional ties use the first eligible symbol in this order.
 
 Supported portfolio modes:
 

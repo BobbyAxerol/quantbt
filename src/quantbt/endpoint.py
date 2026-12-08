@@ -4727,6 +4727,8 @@ class QuantBTEndpoint:
                 raise ValueError('conditional portfolio requires complete per-symbol OHLCV data')
             from .api.portfolio_conditional import run_conditional_portfolio
             return run_conditional_portfolio(self,data,positions,datetime_index,symbols)
+        declared_symbols = symbols or self.config.symbols
+        symbol_list = _portfolio_target_symbols(positions, declared_symbols)
         from .core.ohlcv_sequence_notice import UnorderedOHLCVWarning
         if isinstance(data,dict):
             markers={str(symbol):_intrabar_marker_columns(frame) for symbol,frame in data.items()
@@ -4737,7 +4739,7 @@ class QuantBTEndpoint:
                     UnorderedOHLCVWarning,stacklevel=3)
         if closes is not None:
             missing_ranges=highs is None or lows is None or any(
-                symbol not in highs or symbol not in lows for symbol in (symbols or closes))
+                symbol not in highs or symbol not in lows for symbol in symbol_list)
         elif isinstance(data,dict):
             missing_ranges=any(isinstance(frame,pd.DataFrame) and not {'high','low'}.issubset(
                 {str(col).lower() for col in frame.columns}) for frame in data.values())
@@ -4750,17 +4752,16 @@ class QuantBTEndpoint:
                 and self.config.walkforward_target_mode == "portfolio"):
             from .optimization.meta_selection.domains.portfolio_contract import validate_portfolio_payload
             from .walkforward import _infer_datetime_index
-            validate_portfolio_payload(positions, _infer_datetime_index(positions, None), symbols or self.config.symbols or ())
+            validate_portfolio_payload(positions, _infer_datetime_index(positions, None), declared_symbols or ())
         pos_map = _positions_to_map(positions)
-        if not pos_map:
-            raise ValueError("portfolio endpoint requires positions DataFrame or mapping")
+        pos_map = {symbol: pos_map[symbol] for symbol in symbol_list}
         close_map, high_map, low_map, idx, _ = _normalize_symbol_data(
             data=data,
             closes=closes,
             highs=highs,
             lows=lows,
             datetime_index=datetime_index,
-            symbols=symbols or list(pos_map.keys()),
+            symbols=symbol_list,
         )
         if (
             self.config.mode.lower().strip() == "walk_forward"
@@ -4771,7 +4772,6 @@ class QuantBTEndpoint:
         else:
             backend = _resolve_backend(self.config)
         if backend == "nautilus":
-            symbol_list = list(symbols or pos_map.keys())
             native_reference = PortfolioBacktestEngine(
                 positions=pos_map,
                 closes=close_map,
@@ -5524,13 +5524,20 @@ class QuantBTPreparedContext:
             )
 
         if mode == "portfolio" and backend_name == "native_portfolio":
+            market = closes if closes is not None else data
+            symbol_list = symbols or config.symbols
+            if not symbol_list:
+                if not isinstance(market, Mapping) or not market:
+                    raise ValueError("prepared portfolio context requires market data for at least one symbol")
+                symbol_list = sorted(market, key=str)
+            symbol_list = _unique_portfolio_symbols(symbol_list, "symbols")
             close_map, high_map, low_map, idx, symbol_list = _normalize_symbol_data(
                 data=data,
                 closes=closes,
                 highs=highs,
                 lows=lows,
                 datetime_index=datetime_index,
-                symbols=symbols or config.symbols,
+                symbols=symbol_list,
             )
             fee_oneway = config.canonical_one_way_fee_rate
             backend = NativePortfolioBackend(
@@ -5634,6 +5641,7 @@ class QuantBTPreparedContext:
             highs=self.high_map,
             lows=self.low_map,
             datetime_index=self.idx,
+            symbols=self.symbols,
             mode=config.portfolio_mode,
             alloc_per_trade=config.alloc_per_trade,
             contract_size=config.contract_size,
@@ -6171,6 +6179,9 @@ class _WalkForwardEndpointScorer:
     def _score_portfolio_prepared(self, output, index, trading_days: int):
         idx = _ensure_utc_index(index)
         symbol_list = self._symbol_list(output)
+        signal_started = perf_counter()
+        raw_signals = _positions_to_raw_matrix(output, idx, symbol_list)
+        self._stats["signal_pack_seconds"] += perf_counter() - signal_started
         close_map, high_map, low_map = self._portfolio_maps(symbol_list)
         backend = self._portfolio_backend_instance()
         cache_key = self._market_cache_key(idx, symbol_list)
@@ -6191,9 +6202,6 @@ class _WalkForwardEndpointScorer:
         else:
             self._stats["market_cache_hits"] += 1
 
-        signal_started = perf_counter()
-        raw_signals = _positions_to_raw_matrix(output, idx, symbol_list)
-        self._stats["signal_pack_seconds"] += perf_counter() - signal_started
         self._stats["prepared_runs"] += 1
         run_started = perf_counter()
         runner = backend.score_signals if self.use_scalar_trial_scoring else backend.run_signals
@@ -6203,6 +6211,7 @@ class _WalkForwardEndpointScorer:
             highs=high_map,
             lows=low_map,
             datetime_index=idx,
+            symbols=symbol_list,
             mode=self.score_config.portfolio_mode,
             alloc_per_trade=self.score_config.alloc_per_trade,
             contract_size=self.score_config.contract_size,
@@ -6297,6 +6306,8 @@ class _WalkForwardEndpointScorer:
     def _symbol_list(self, output) -> list:
         if self.symbols:
             return list(self.symbols)
+        if self.score_config.mode == "portfolio":
+            return _portfolio_target_symbols(output, None)
         if isinstance(output, pd.DataFrame):
             return list(output.columns)
         if isinstance(output, dict):
@@ -6729,6 +6740,30 @@ def _positions_to_map(positions) -> Dict[str, pd.Series]:
     return dict(positions)
 
 
+def _unique_portfolio_symbols(symbols, label: str) -> list:
+    result = list(symbols)
+    if len({str(symbol) for symbol in result}) != len(result):
+        raise ValueError(f"portfolio {label} must contain unique symbol IDs")
+    return result
+
+
+def _portfolio_target_symbols(positions, declared) -> list:
+    if isinstance(positions, pd.DataFrame):
+        symbols = _unique_portfolio_symbols(map(str, positions.columns), "positions")
+    elif isinstance(positions, Mapping):
+        symbols = _unique_portfolio_symbols(positions, "positions")
+    else:
+        symbols = []
+    if not symbols:
+        raise ValueError("portfolio endpoint requires positions DataFrame or mapping with at least one symbol")
+    if not declared:
+        return sorted(symbols, key=str)
+    declared = _unique_portfolio_symbols(declared, "symbols")
+    if set(symbols) != set(declared):
+        raise ValueError("portfolio symbols and positions must contain the same keys")
+    return declared
+
+
 def _series_to_raw_matrix(signal, idx: pd.DatetimeIndex) -> np.ndarray:
     if isinstance(signal, pd.Series):
         ser = signal
@@ -6763,7 +6798,7 @@ def _series_to_raw_matrix_prepared(signal, idx: pd.DatetimeIndex) -> tuple[np.nd
 
 
 def _positions_to_raw_matrix(positions, idx: pd.DatetimeIndex, symbols: Sequence[str]) -> np.ndarray:
-    symbol_list = list(symbols)
+    symbol_list = _portfolio_target_symbols(positions, symbols)
     if isinstance(positions, pd.DataFrame) and all(symbol in positions.columns for symbol in symbol_list):
         frame = positions.loc[:, symbol_list]
         if _frame_index_matches(frame, idx):

@@ -99,6 +99,79 @@ def test_phase16_prepared_portfolio_context_matches_normal_endpoint_core_account
     np.testing.assert_allclose(prepared.margin.to_numpy(), normal.margin.to_numpy(), rtol=0.0, atol=1e-10)
 
 
+def _directional_portfolio_market():
+    index = pd.date_range("2024-01-01", periods=4, freq="h", tz="UTC")
+    data = {
+        symbol: pd.DataFrame({field: [100., 100., price, price] for field in ("close", "high", "low")}, index=index)
+        for symbol, price in (("B", 90.), ("A", 110.))
+    }
+    positions = pd.DataFrame({"B": [0., 1., 0., 0.], "A": [0., 1., 0., 0.]}, index=index)
+    return data, positions
+
+
+@pytest.mark.parametrize("representation", ("frame", "mapping"))
+@pytest.mark.parametrize("configured,requested,order,expected_nav", (
+    (None, None, ["A", "B"], 1010.),
+    (["B", "A"], None, ["B", "A"], 990.),
+    (["B", "A"], ["A", "B"], ["A", "B"], 1010.),
+))
+def test_portfolio_directional_tie_obeys_same_universe_direct_and_prepared(
+    representation, configured, requested, order, expected_nav,
+):
+    data, positions = _directional_portfolio_market()
+    if representation == "mapping":
+        positions = {symbol: positions[symbol] for symbol in reversed(positions.columns)}
+    endpoint = QuantBTEndpoint.portfolio(
+        portfolio_mode="directional", initial_capital=1000., alloc_per_trade=100.,
+        fee_rate=0., use_funding=False, symbols=configured,
+    )
+    direct = endpoint.backtest(data=data, positions=positions, symbols=requested)
+    prepared = endpoint.prepare_service_context(data=data, symbols=requested).backtest(positions=positions)
+    for result in (direct, prepared):
+        assert list(result.symbols) == order
+        assert result.positions.iloc[1].to_dict() == {f"Position_{order[0]}": 1., f"Position_{order[1]}": 0.}
+        assert result.equity.iloc[-1] == expected_nav
+    pd.testing.assert_frame_equal(direct.metadata["accepted_units_report"], prepared.metadata["accepted_units_report"])
+    pd.testing.assert_series_equal(direct.equity, prepared.equity)
+
+
+@pytest.mark.parametrize("representation,columns,message", (
+    ("frame", ["A", "B", "UNDECLARED"], "same keys"),
+    ("mapping", ["A", "B", "UNDECLARED"], "same keys"),
+    ("frame", ["A"], "same keys"),
+    ("mapping", ["A"], "same keys"),
+    ("frame", ["A", "B", "A"], "unique symbol IDs"),
+    ("frame", [1, "1"], "unique symbol IDs"),
+    ("mapping", [1, "1"], "unique symbol IDs"),
+))
+def test_portfolio_universe_rejects_extra_missing_and_duplicate_target_symbols(representation, columns, message):
+    data, original = _directional_portfolio_market()
+    data["UNDECLARED"] = data["A"]
+    positions = pd.DataFrame(0., columns=columns, index=original.index)
+    if representation == "mapping":
+        positions = {symbol: positions[symbol] for symbol in columns}
+    endpoint = QuantBTEndpoint.portfolio(use_funding=False, symbols=["A", "B"])
+    with pytest.raises(ValueError, match=message):
+        endpoint.backtest(data=data, positions=positions)
+    context = endpoint.prepare_service_context(data=data)
+    with pytest.raises(ValueError, match=message):
+        context.backtest(positions=positions)
+    valid = context.backtest(positions=original)
+    assert list(valid.symbols) == ["A", "B"]
+
+
+def test_direct_portfolio_can_infer_position_universe_from_superset_of_markets():
+    data, positions = _directional_portfolio_market()
+    endpoint = QuantBTEndpoint.portfolio(use_funding=False)
+    assert list(endpoint.backtest(data=data, positions=positions[["A"]]).symbols) == ["A"]
+    prepared = endpoint.prepare_service_context(data=data, symbols=["A"])
+    assert list(prepared.backtest(positions=positions[["A"]]).symbols) == ["A"]
+    with pytest.raises(ValueError, match="unique symbol IDs"):
+        endpoint.prepare_service_context(data=data, symbols=["A", "A"])
+    with pytest.raises(ValueError, match="unique symbol IDs"):
+        endpoint.backtest(data=data, positions=positions[["A"]], symbols=["A", "A"])
+
+
 def test_phase16_prepared_context_rejects_unsupported_legacy_pct_equity():
     idx = pd.date_range("2024-01-01", periods=5, freq="1h", tz="UTC")
     data = pd.DataFrame({"close": 100.0}, index=idx)
