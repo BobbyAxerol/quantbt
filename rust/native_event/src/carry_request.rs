@@ -162,17 +162,20 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                 candidates @ ..,
             ],
         ) if candidates.len().is_multiple_of(5) && candidates.len() <= 30 => {
+            let (candidates, _) = candidates.as_chunks::<5>();
             let candidates = candidates
-                .chunks_exact(5)
-                .map(|row| {
-                    Ok(BinanceAdlCapacityV1 {
-                        account: physical(row[0])?,
-                        signed_lots: row[1],
-                        maximum_lots: row[2],
-                        pnl_count: row[3],
-                        equity_count: row[4],
-                    })
-                })
+                .iter()
+                .map(
+                    |[account, signed_lots, maximum_lots, pnl_count, equity_count]| {
+                        Ok(BinanceAdlCapacityV1 {
+                            account: physical(*account)?,
+                            signed_lots: *signed_lots,
+                            maximum_lots: *maximum_lots,
+                            pnl_count: *pnl_count,
+                            equity_count: *equity_count,
+                        })
+                    },
+                )
                 .collect::<PyResult<Vec<_>>>()?;
             let (authority_sha256, native_ioc_receipt) = if kind == BINANCE_NATIVE_IOC_KIND {
                 let (authority, receipt) = parse_binance_ioc_proof(&law)?;
@@ -392,16 +395,16 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
         ("configure_hedge_order_sides_v1", [a, symbol, bindings @ ..]) => {
             use quantbt_engine::orders::execution_v1::{HedgeOrderSidesV1, OrderActionV1};
             let mut position_sides = std::collections::BTreeMap::new();
-            let mut pairs = bindings.chunks_exact(2);
-            for pair in &mut pairs {
+            let (pairs, remainder) = bindings.as_chunks::<2>();
+            for [order_id, side] in pairs {
                 if position_sides
-                    .insert(unsigned(pair[0])?, hedge_side(pair[1])?)
+                    .insert(unsigned(*order_id)?, hedge_side(*side)?)
                     .is_some()
                 {
                     return Err(error("duplicate hedge order ID"));
                 }
             }
-            if !pairs.remainder().is_empty() {
+            if !remainder.is_empty() {
                 return Err(error(
                     "hedge bindings require order ID and position side pairs",
                 ));
@@ -448,27 +451,26 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
                 (None, legs)
             };
             let account = physical(*account)?;
+            let (legs, _) = legs.as_chunks::<8>();
             let legs = legs
-                .chunks_exact(8)
-                .map(|values| {
-                    let [symbol, order, task, command, lots, limit, quote, expiry_at] = values
-                    else {
-                        unreachable!("recognized exact leg length")
-                    };
-                    Ok(OkxLiquidationLegV1 {
-                        authority: OrderMaintenanceCheckV1 {
-                            account,
-                            symbol: u32::try_from(*symbol).map_err(error)?,
-                            order_id: unsigned(*order)?,
-                            task_id: unsigned(*task)?,
-                            command_id: unsigned(*command)?,
-                            maximum_lots: *lots,
-                            limit_ticks: *limit,
-                        },
-                        quote_event_id: unsigned(*quote)?,
-                        expiry_at: *expiry_at,
-                    })
-                })
+                .iter()
+                .map(
+                    |[symbol, order, task, command, lots, limit, quote, expiry_at]| {
+                        Ok(OkxLiquidationLegV1 {
+                            authority: OrderMaintenanceCheckV1 {
+                                account,
+                                symbol: u32::try_from(*symbol).map_err(error)?,
+                                order_id: unsigned(*order)?,
+                                task_id: unsigned(*task)?,
+                                command_id: unsigned(*command)?,
+                                maximum_lots: *lots,
+                                limit_ticks: *limit,
+                            },
+                            quote_event_id: unsigned(*quote)?,
+                            expiry_at: *expiry_at,
+                        })
+                    },
+                )
                 .collect::<PyResult<_>>()?;
             let mandate = OkxLiquidationMandateV1 {
                 phase,
