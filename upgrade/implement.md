@@ -87300,4 +87300,112 @@ HMD-01 cần core wheel và wheel dựng từ sdist trên SHA cuối, với
 installed smoke của reader và CLI chịu ảnh hưởng. Gói CI đã
 trình ở mốc `deb93aa` lưu bằng chứng của ứng viên tại mốc đó.
 [Benchmark README trong gói](../src/quantbt/benchmarks/README.md) ·
-[Gói CI NEXT-07](#next-07-ci-packet-deb93aa).
+[Gói CI NEXT-07 trước HMD](#next-07-ci-packet-deb93aa) ·
+[Ứng viên có HMD](#next-07-hmd-candidate).
+
+<a id="next-07-hmd-candidate"></a>
+
+## NEXT-07 · Ứng viên có HMD
+
+**Goal và phạm vi đã duyệt 08/12/2026 UTC.** Chốt ứng viên local trên
+`feat/next-07-bar1m-cross-pool-delay` từ lineage `dev` đã hội tụ Q121,
+RI và OMA. Data và benchmark owner giữ ràng buộc SDK/manifest. Q121 giữ
+execution, account, checkpoint và WFO. OMA giữ policy/clock và RI giữ
+điều kiện đọc kết quả. Maintainer review SHA/tree, sự tương đương của
+artifact và phạm vi trước CI.
+[HMD-01](#hmd-01) · [Guide NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
+[Hedge và venue](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md) ·
+[Sổ nghiệm thu ba hướng](#next-07-oma-wfo-ri-debt-goal) · [MAC P00](#mac-v05-p00).
+
+**Exit local · `PASS_SCOPED`.** Nguồn đóng gói
+`2b3879ae90f671e7444bd9277933b6b9c8f050f4`, tree
+`305a2432b916a4ac8f1405af098cfea0e3a3485f`. Ghim CPython 3.12.13,
+Linux x86-64, core 1.3.0, native 0.4.5, protocol 1 và
+`full-command-v1` → `native-event-result-v1`. Direct wheel và wheel dựng
+từ sdist trùng byte. Ba cặp cài offline khớp từng thành phần core/native
+ngoài RECORD cài đặt. Hai cặp có HMD đạt kiểm import, dependency và CLI.
+Cặp dựng từ sdist trong môi trường thiếu HMD import được core/native và
+trả lỗi SDK rõ ràng khi gọi reader.
+[Artifact verification](../.maturin/next-07/hmd-candidate-001/staged-verification.json) ·
+[Biên nhận tổng](../.maturin/next-07/hmd-candidate-001/qualification.json).
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Core direct và sdist-built wheel | `734f8eeda476d36151bd258db06c4a1af858f1d3da9e5318cc5ea176a867d909` |
+| Core sdist | `da369a507844e831075ce20ddd0a324f5f2f95dee6b9bb23a744387bc23f00e5` |
+| Native wheel CP312 | `071f32dca8581d9e020e224cd987697c5d6b3cc53d158b040543376b6b249dbe` |
+| ELF CP312 | `3719d91dd5233b5959808646a06093bc2f27db4eac7d14e8ab19667e543b9866` |
+
+**HMD installed.** Cả hai vai trò đọc cùng SDK `0.1.0rc13`, snapshot
+và manifest `5cce684b1967d46cb5330b125a807a4aad7c717df0876100bd59add054ffee1a`
+phát hành lúc `2026-12-08T05:41:57Z`. Hash của SDK cài khớp wheel công
+bố. Trong giờ UTC đầu ngày 01/01/2024, OKX `ETH-USDT-SWAP` khớp 60 nến
+với trang Arrow và OHLCV 1h khớp phép gộp độc lập. Ba route Binance
+perpetual ETHUSDT/BTCUSDT và spot BTCUSDT cùng giờ cho hash giá trị
+giống nhau giữa hai vai trò. Lệnh kiểm đồng bộ HMD báo biên nhận xác
+minh toàn kho hiện có thuộc một manifest trước. Biên nhận 19 dataset
+của HMD-01 gắn với publication tại thời điểm chạy.
+[Direct](../.maturin/next-07/hmd-candidate-001/installed/direct-data.json) ·
+[Rebuilt](../.maturin/next-07/hmd-candidate-001/installed/rebuilt-data.json) ·
+[Manifest sau đọc](../.maturin/next-07/hmd-candidate-001/manifest-after.json).
+
+**Rerun và kế thừa.** Direct đạt 48 ca consumer, QMS và options, 26 ca
+domain, 5 ca RI preflight chặn import native. Rebuilt đạt 18 ca chọn
+từ roster direct. Ca domain ghim các biên Open/Low, funding nhận muộn
+và correction, IOC market thứ ba, maintenance trước IOC, hedge margin,
+triangle rollback, cash/receipt cutoff, checkpoint và archive Mode 4/5.
+Tổng 97 lượt pytest mới và tám cổng tĩnh Core đều đạt. Đã giữ 40 tệp
+fixture/receipt tổng hợp.
+[HMD JUnit](../.maturin/next-07/hmd-candidate-001/installed/direct-hmd.xml) ·
+[Domain JUnit](../.maturin/next-07/hmd-candidate-001/installed/direct-domain.xml) ·
+[Rebuilt JUnit](../.maturin/next-07/hmd-candidate-001/installed/rebuilt-sample.xml) ·
+[Cổng tĩnh](../.maturin/next-07/hmd-candidate-001/static/status.tsv).
+
+Từ `cabb6ae` đến ứng viên, 863 phần tử core trùng byte. Ba phần tử
+đổi là benchmark README, HMD reader và gamma sample. Rust, native
+wheel, ELF, ABI, lock và 21 tệp test của roster gốc đã được đối chiếu.
+Kế thừa **246 ID mỗi vai trò** cho matching, ledger, OMA, RI/APF và
+WFO theo phạm vi đã chạy. Kiểm lại 64 tệp active scalar QMS và 73 tệp
+reactive/worker trên biên nhận đã niêm phong. Mỗi biên nhận giữ SHA,
+fixture, clocks và phạm vi gốc. Hai lần thử đầu dùng sai interpreter
+cho build hoặc artifact verifier. Đã giữ lỗi và chạy lại cả hai bằng
+CPython 3.12 với tooling đã ghim.
+[Bản đối chiếu](../.maturin/next-07/hmd-candidate-001/predecessor-join.json) ·
+[WFO active](#next-07-wfo-active-qms-installed) · [WFO worker](#next-07-wfo-reactive-owners) ·
+[Log lượt đầu](../.maturin/next-07/hmd-candidate-001/attempt-1/build.log).
+
+**Budget và cleanup.** Một slot `primus-build`, dự trữ 5 GiB và
+100.000 inode, tối đa 512 MiB scratch. Build core 9,08 giây, peak
+52.620 KiB. Lượt installed 76,89 giây, peak 338.720 KiB. Scratch đo
+125.747.200 byte trước dọn. Dung lượng trống tăng quan sát 101.810.176
+byte giữa lần đo sau test và xác minh sau dọn. Bước kiểm danh sách ở
+lượt đầu dừng sau khi xóa scratch. Lượt xác minh tiếp đã kiểm lại
+125 tệp, source inventory và import môi trường chính. Cài mới từ
+artifact đã giữ khi chạy lại consumer.
+[Inventory](../.maturin/next-07/hmd-candidate-001/inventory.json) ·
+[Cleanup receipt](../.maturin/next-07/hmd-candidate-001/cleanup.json) ·
+[Runbook](../docs/BUILD_TEST_CLEANUP.md#after-a-run).
+
+**Sổ nợ theo claim.** Q121 giữ 16.7–16.8, R08/ACC-12 và workload WFO
+rộng theo cổng tương ứng. R05 `INCONCLUSIVE`. BAR1M opt-in trong
+profile đã nghiệm thu. OMA còn 23 ID và ba exit nhóm theo 10 nhóm
+authority, gồm scope cần dữ liệu venue và parity paper/live. RI còn
+29 signoff, trong đó bảy hàng cần biên nhận kỹ thuật CI đúng ứng viên.
+Original, signed cash/FX, membership và archive theo từng claim.
+RI-10 production `PLAN_ONLY`, RI-F có 0 lượt xem holdout.
+[Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md) ·
+[OMA](../docs/upgrades/oma/NEXT07_AUTHORITY_CROSSWALK.md) ·
+[RI Step 58](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--exact-candidate-and-claim-scope).
+
+**Gói trình CI.** Commit ghi biên nhận chỉ có delta `upgrade/implement.md`.
+`ci-submission.json` ghim commit/tree của nhánh trình duyệt và source
+artifact đã kiểm. Gói xin duyệt một lần gồm đẩy exact ref, chạy Core,
+Native, Nightly và QMS trên GitHub-hosted runners, theo dõi tới terminal,
+sửa lỗi trong scope và gắn bảy cổng kỹ thuật RI theo kết quả. Core,
+Native, Nightly nhận exact commit/tree. QMS xác minh head SHA và
+artifact của từng job. Core roster đã chứa các ca HMD fixture. Lát
+NFS dùng biên nhận installed local. Hồ sơ release có gate quyết định
+riêng sau CI.
+[Core](../.github/workflows/ci.yml) · [Native](../.github/workflows/native.yml) ·
+[Nightly](../.github/workflows/native-nightly.yml) · [QMS](../.github/workflows/qms-candidate.yml) ·
+[Gói CI](../.maturin/next-07/hmd-candidate-001/ci-submission.json).
