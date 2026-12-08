@@ -102,8 +102,10 @@ primus-build -- "$HMD_PYTHON" -m quantbt.benchmarks.gamma_scalping_backtestsampl
   On the Primus reader host, set `HMD_PYTHON` to an environment with this
   QuantBT build and the Primus HMD SDK, `OPTIONS_CSV` to the authorized
   export, and `HISTORICAL_MARKET_DATA_ROOT` to the read-only mount. Hedge
-  prices become usable at the bar close. The report records the manifest
-  and price source, including any fallback to the option snapshot index.
+  prices become usable at the bar close. Each aggregated Binance bar requires
+  complete one-minute input. Concrete quarterly symbols are rejected on the
+  spot and perpetual paths. The report records the manifest and price source,
+  including any fallback to the option snapshot index.
 - Cython/C++ should only be considered after a larger profile shows pure
   kernels, not pandas/tape/report facade work, dominating runtime.
 

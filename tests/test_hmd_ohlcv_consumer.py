@@ -22,6 +22,10 @@ def bars(times, symbol):
     })
 
 
+def minute_bars(start, count, symbol):
+    return bars(pd.date_range(start, periods=count, freq="min"), symbol)
+
+
 @pytest.fixture
 def sdk(monkeypatch, tmp_path):
     manifest = tmp_path / "release_manifest.json"
@@ -45,7 +49,11 @@ def sdk(monkeypatch, tmp_path):
             fixture.calls.append((self.name, kwargs))
             if fixture.replace_manifest:
                 manifest.write_text(json.dumps({"status": "pass", "created_at": "2024-01-02"}))
-            return fixture.frames[self.name].copy()
+            frame = fixture.frames[self.name].copy()
+            if self.name.startswith("CryptoBinance") and not frame.empty:
+                start, end = map(pd.Timestamp, (kwargs["start_date"], kwargs["end_date"]))
+                frame = frame.loc[frame["time"].between(start, end)]
+            return frame
 
         load_resampled = load
 
@@ -111,9 +119,52 @@ def test_refuse_invalid_authority_or_bars(sdk, state, message):
         assert sdk.calls == []
 
 
+@pytest.mark.parametrize("market,reader", (("spot", "CryptoBinanceSpot1m"), ("perpetual", "CryptoBinance1m")))
+@pytest.mark.parametrize("missing_minute", (17, 59))
+def test_binance_rejects_an_incomplete_hour(sdk, market, reader, missing_minute):
+    sdk.frames[reader] = minute_bars("2024-01-01", 60, "BTCUSDT").drop(missing_minute)
+    with pytest.raises(ValueError, match="incomplete Binance bar.*59 of 60 minutes"):
+        hmd.load_hmd_ohlcv("binance", market, "BTCUSDT", start=START, end="2024-01-01T01:00Z", timeframe="1h")
+
+
+def test_binance_duplicate_minute_cannot_satisfy_coverage(sdk):
+    frame = minute_bars("2024-01-01", 60, "BTCUSDT")
+    frame.loc[59, "time"] = frame.loc[17, "time"]
+    sdk.frames["CryptoBinance1m"] = frame
+    with pytest.raises(ValueError, match="mismatched symbol or UTC bar calendar"):
+        hmd.load_hmd_ohlcv("binance", "perpetual", "BTCUSDT", start=START, end="2024-01-01T01:00Z", timeframe="1h")
+
+
+def test_complete_binance_bar_can_span_monthly_reads(sdk):
+    boundary = pd.Timestamp("2024-04-01")
+    width = pd.Timedelta(minutes=7)
+    start = boundary.floor(width)
+    assert start < boundary < start + width
+    minutes = minute_bars(start, 14, "BTCUSDT")
+    for field in ("open", "high", "low", "close"):
+        minutes[field] = range(100, 114)
+    sdk.frames["CryptoBinance1m"] = minutes.iloc[::-1]
+    result = hmd.load_hmd_ohlcv("binance", "perpetual", "BTCUSDT", start=start, end=start + 2 * width, timeframe="7min")
+    expected_clock = pd.date_range(start, periods=2, freq=width, tz="UTC", name="datetime")
+    assert result.index.equals(expected_clock)
+    assert result.loc[:, list(hmd.OHLCV)].values.tolist() == [
+        [100., 106., 100., 106., 14.], [107., 113., 107., 113., 14.]
+    ]
+    assert sdk.calls[0][1]["end_date"] == "2024-03-31 23:59:59.999000"
+    assert sdk.calls[1][1]["start_date"] == "2024-04-01 00:00:00"
+
+
+@pytest.mark.parametrize("market", ("perpetual", "spot"))
+def test_binance_refuses_a_quarterly_symbol_before_reader_access(sdk, market):
+    with pytest.raises(ValueError, match=f"quarterly symbol.*{market} HMD route"):
+        hmd.load_hmd_ohlcv("binance", market, "BTCUSDT_240329", start=START, end="2024-01-01T01:00Z")
+    assert sdk.calls == []
+
+
 def test_gamma_uses_the_last_completed_hedge_bar(sdk):
-    frame = bars(["2023-12-31 23:00", "2024-01-01 00:00"], "BTCUSDT")
-    frame["close"] = [100., 105.]
+    frame = minute_bars("2023-12-31 23:00", 120, "BTCUSDT")
+    frame.loc[:59, "close"] = 100.
+    frame.loc[60:, "close"] = 105.
     sdk.frames["CryptoBinanceSpot1m"] = frame
     ticks = pd.to_datetime(["2024-01-01T00:15Z", "2024-01-01T01:00Z"]).as_unit("ns").asi8
     chain = pd.DataFrame({"timestamp_ns": ticks, "index_price": [99., 103.]})
@@ -121,8 +172,11 @@ def test_gamma_uses_the_last_completed_hedge_bar(sdk):
     assert source == "binance_spot_1m"
     assert prices.reindex(ticks, method="ffill").tolist() == [100., 105.]
     assert prices.attrs["hmd"]["price_available_at"] == "bar_close_utc"
-    assert sdk.calls[0][1]["engine"] == "pandas"
-    sdk.frames["CryptoBinanceSpot1m"] = frame.iloc[1:]
+    assert sdk.calls[0][1]["columns"] == ("time", "symbol", *hmd.OHLCV)
+    sdk.frames["CryptoBinanceSpot1m"] = frame.iloc[:-1]
+    with pytest.raises(ValueError, match="incomplete Binance bar"):
+        load_underlying_prices_for_chain(chain, source="spot", timeframe="1h")
+    sdk.frames["CryptoBinanceSpot1m"] = frame.iloc[60:]
     prices, source = load_underlying_prices_for_chain(chain, source="spot", timeframe="1h")
     assert source == "option_chain_index_price_fallback:no_initial_hmd_price"
     assert prices.tolist() == [99., 103.]
@@ -134,8 +188,8 @@ def test_gamma_uses_the_last_completed_hedge_bar(sdk):
 def test_qms_registrations_bind_both_historical_symbols(sdk, monkeypatch, tmp_path):
     from tools import qms_e04_study, qms_e05_source_guard, qms_real_review
 
-    times = ["2020-01-01 00:00", "2020-01-01 01:00"]
-    sdk.frames["CryptoBinance1m"] = bars(times, "ETHUSDT")
+    sdk.frames["CryptoBinance1m"] = minute_bars("2020-01-01", 120, "ETHUSDT")
+    sdk.frames["CryptoBinance1m"]["volume"] = 0.
     sdk.frames["CryptoBinance1m"].loc[0, "volume"] = 100.00000000000001
     original = tmp_path / "eth-registration"
     notebook = tmp_path / "fixture.ipynb"
@@ -149,7 +203,8 @@ def test_qms_registrations_bind_both_historical_symbols(sdk, monkeypatch, tmp_pa
     assert json.loads(original_registration)["market_source"]["symbol"] == "ETHUSDT"
     with pytest.raises(FileExistsError):
         qms_real_review.prepare(original, notebook=notebook)
-    sdk.frames["CryptoBinance1m"] = bars(times, "BTCUSDT")
+    sdk.frames["CryptoBinance1m"] = minute_bars("2020-01-01", 120, "BTCUSDT")
+    sdk.frames["CryptoBinance1m"]["volume"] = 0.
     sdk.frames["CryptoBinance1m"].loc[0, "volume"] = 100.00000000000001
     paired = qms_e04_study.register(tmp_path / "btc-registration")
     assert (original / "registration.json").read_bytes() == original_registration
@@ -162,7 +217,7 @@ def test_qms_registrations_bind_both_historical_symbols(sdk, monkeypatch, tmp_pa
     assert qms_real_review.validate_market(restored) == paired["market"]["BTCUSDT"]
     historical = qms_real_review.read_market_file(btc_path, None)
     assert historical["volume"].iloc[0] == 100.
-    assert [request["symbols"] for _, request in sdk.calls] == ["ETHUSDT", "BTCUSDT"]
+    assert {request["symbols"] for _, request in sdk.calls} == {"ETHUSDT", "BTCUSDT"}
 
 
 def test_real_demo_routes_okx_and_the_registered_binance_control(monkeypatch):

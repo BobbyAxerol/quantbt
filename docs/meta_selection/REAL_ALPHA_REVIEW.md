@@ -341,8 +341,9 @@ the existing alpha/account baseline instead of silently changing its economics.
 
 With approved source access, use the HMD SDK in the pool-alpha environment to
 register Binance ETHUSDT in a new ignored directory. Specify the same root
-to its QMS-08 worker and retain the manifest and market signature. The
-historical pair below reads the original registration.
+to its QMS-08 worker and retain the manifest and market signature. The HMD
+reader checks every minute of each returned hour before registration.
+The historical pair below reads the original registration.
 
 ```bash
 HMD_PYTHON="${HMD_PYTHON:-$HOME/pool_alpha/.venv/bin/python}"
