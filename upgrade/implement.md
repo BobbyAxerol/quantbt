@@ -86894,10 +86894,9 @@ first divergence, impact, owner, ca đối chứng và phase exit đã định.
 | **P00-04 · Đối chiếu baseline** | Đọc lại R3 G01, R4, PF G0 và MAC MC-G01. Kế thừa chứng cứ đúng tuple và chạy thêm đúng probe thiếu coverage. Ghi lỗi runtime vào register và phân biệt với thiếu dữ liệu, thiếu adapter hoặc sai artifact. PF01/PF09 đã có baseline trên cặp phát hành và ứng viên. |
 | **P00-05 · Khóa phạm vi** | Đề xuất profile đầu flat shared-account, linear quote-settled, universe từng alpha tách biệt, một owner tài chính mỗi tài khoản. Duyệt manifest, comparator/version/license, clock/margin contract được chọn, cổng từ chối và reviewer. Ghép `intake.json`, source map, `scope.json`, raw findings, SDK01–02 và artifact manifest vào hồ sơ review P00. |
 
-**Exit trình duyệt.** Gói kế tiếp gồm sửa hai điều kiện đầu vào HMD
-trên NEXT-07 và thực hiện đủ P00. Source/WP binding có thể làm song
-song với việc sửa HMD. Khóa scope sau khi ghim candidate và đối chiếu
-lại đúng ca chịu ảnh hưởng. Giữ thứ tự Gate S ở P06, Gate P ở P08,
+**Exit trình duyệt.** Gói P00 đủ năm WP, dùng ứng viên NEXT-07 đã kiểm
+lại hai điều kiện HMD. Khóa scope sau khi ghim candidate, inventory và
+đối chiếu biên nhận đúng route. Giữ thứ tự Gate S ở P06, Gate P ở P08,
 rồi mới nối SDK và joint execution ở P09–P11. Phần advanced đi theo
 profile P12. Hồ sơ P00 chỉ nhận exit khi maintainer review ma trận
 và quyền kế thừa từng claim.
@@ -86911,6 +86910,22 @@ và quyền kế thừa từng claim.
 Cleanup thu hồi 48.508.928 byte và 1.904 inode, kiểm lại 26 đường
 bằng chứng và artifact. Các kết quả tài chính tại những ca sai oracle
 được ghi là finding. [Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/cleanup.json).
+
+<a id="mac-v05-p00-domain-fixes"></a>
+
+**Cập nhật tiền kiểm 08/12/2026 UTC · `PASS_SCOPED`.** NEXT-07 đã sửa
+PF01/PF09 ở `9170371` và hai lỗi HMD ở `eb598bc`. Ứng viên đề xuất
+cho source binding là `eb598bc2c5e8ab9f913dd0f5ae0815656969b3dc`,
+tree `d2067bbb7fa6145b0521d8eb26d4c1ef8351ddd0`. Cả hai core role
+nhận 0,1 hợp đồng và NAV 2.001 ở ca PF01. Ca phí legacy nối chính
+chuỗi 2,01 đã ghi vào `result.fees` và khớp NAV 1.998,99. HMD kiểm
+nến Binance đủ phút, từ chối mã quarterly trên hai route và đạt năm
+lát dữ liệu qua hai bộ cài. Kế thừa ca này cho P02/P07 theo tuple đã
+chạy, rồi mở rộng ma trận của từng phase. Hồ sơ P00 vẫn ở bước xem
+xét scope. Cổng source C02/E04 trên hosted tiếp tục theo quyết định
+review successor riêng.
+[Nghiệm thu NEXT-07](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/domain-hmd-fixes-001/candidate/qualification.json) ·
+[Cổng source](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/domain-hmd-fixes-001/candidate/hosted-source-guard.json).
 
 <a id="mac-v05-p01"></a>
 
@@ -87264,12 +87279,13 @@ tag, publish và post-publish proof theo phê duyệt riêng.
 
 **P00 trọn phase.** Duyệt theo bảng năm WP và ca tái hiện mới. Bắt đầu
 source/WP binding từ lineage `dev` và đối chiếu release CP312 đã cài.
-Ghim successor đúng SHA/tree và bộ artifact sau khi xử lý hai điều kiện
-HMD của NEXT-07. Kế thừa biên nhận đúng tuple, giữ các finding PF01/PF09
-cùng ca rebind ở phase sở hữu và ghi thời hạn, đĩa, inode, cleanup theo
-từng lượt. Sau exit P00, trình P01 theo scope đã khóa. Cổng CI, các
-phase nghiệp vụ và review release có quyết định theo cổng tương ứng.
-[Kết quả rà NEXT-07 và gói P00](#mac-v05-p00-review-next07).
+Ghim source, tree và bộ artifact NEXT-07 đã kiểm lại HMD. Kế thừa biên
+nhận đúng tuple, giữ ca tái hiện PF01/PF09 và biên nhận sửa ở phase
+sở hữu. Ghi thời hạn, đĩa, inode, cleanup theo từng lượt. Sau exit P00,
+trình P01 theo scope đã khóa. Cổng CI, các phase nghiệp vụ và review
+release có quyết định theo cổng tương ứng.
+[Gói P00](#mac-v05-p00-review-next07) ·
+[Ứng viên đã kiểm](#mac-v05-p00-domain-fixes).
 
 **Biên nhận lập kế hoạch.** Kiểm cấu trúc 15 phase/82 WP/60 SDK amendments,
 714 yêu cầu kế thừa và 192 venue cases theo register. Kiểm đường dẫn và
