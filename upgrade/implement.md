@@ -87625,3 +87625,52 @@ review base và khóa ma trận năm WP ở P00. Phạm vi công bố Q121, OMA
 và RI xét theo từng claim.
 [Cleanup cuối](../.maturin/next-07/pre-mac-portfolio-calendar-001/candidate/cleanup.json) ·
 [Guide P00](#mac-v05-p00).
+
+<a id="next-07-pre-ci-portfolio-boundary-review"></a>
+
+## NEXT-07 · Rà các route portfolio trước CI và MAC P00
+
+**Goal và trạng thái · `OPEN_CONFIRMED_BOUNDARY_FINDINGS`.** Rà trên
+HEAD `d52d822` với source runtime `e522bd5`, core wheel đã niêm phong
+và cùng ELF `3719d91d…`. Đối chiếu guide, nguồn, sổ Q121/OMA/RI và
+biên nhận P00 tại `84e8da1`. Dùng dữ liệu giá và target tổng hợp.
+Source guard kiểm lại đủ 1.487 path. Các ca nghiệm thu trước giữ đúng
+roster đã kiểm. Lượt này bổ sung các đầu vào và route còn thiếu.
+[Biên nhận review](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/review.json) ·
+[Source guard](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/source-guard.json) ·
+[Guide P00](#mac-v05-p00).
+
+| Guide và owner | Kết quả đối chứng đã tái hiện | Exit cần chốt |
+| --- | --- | --- |
+| **P1 · PF08/PF06 · P01/P07/P09 · Q121 SDK và WFO** | `asset_type="stock", contract_size=None` dùng multiplier 100 ở direct và 1 ở prepared/scorer WFO. Cùng 1 lot và vốn 20.000, NAV lần lượt 20.100 và 20.001. `use_funding=True, funding_rate=None` ghi debit 0,01 ở direct tại 08:00. Prepared và WFO dừng khi thiếu rate. Khi khai rate hoặc multiplier cụ thể, cả ba khớp. [Nguồn defaults](../src/quantbt/engines.py#L863) · [Đối chứng](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/config_defaults.json) | Dùng chung bộ phân giải config có hiệu lực qua direct, service context và scorer. Kiểm omitted, `None`, zero, scalar/mapping và funding tắt. Ghi giá trị thực dùng trong receipt. |
+| **P1 · PF04/PF09 · P05/P07/P13 · Q121 metrics và RI/APF** | NAV −120 xuống −200 cho return +66,67%. Gross notional 400 cho gross leverage −2. Báo cáo full và scorer WFO đều ghi một mẫu thắng trên lịch giờ và ngày. Khi NAV 0 lên 40, native trả 0% và legacy trả `inf`. [Reducer](../src/quantbt/metrics/performance.py#L443) · [Ledger](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/nonpositive_nav.json) · [Readback](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/followup.json) | Giữ NAV có dấu, PnL tuyệt đối và exposure thực. Tỷ lệ dựa trên vốn không dương cần trạng thái unavailable theo quy tắc vốn của APF. Loại mẫu hậu insolvency ở bar, daily reducer và score path trước khi ghi hit rate hoặc dùng objective. |
+| **P1 · PF08 stale bar · P01/P03/P07 · Q121 routing và OMA** | Khi ETH thiếu bar 08:00, `portfolio(backend="native_vectorized")` vẫn mở 1 lot từ giá cũ và báo lãi 20. Adapter Nautilus ghi mua 0,001 @100 lúc 08:00. `native_portfolio` giữ vị thế 0. [Ingress](../src/quantbt/endpoint.py#L4773) · [Fill và NAV](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/alternative_backend_gaps.json) | Giữ provenance dữ liệu ở hai route, chặn sử dụng mark carry làm giá khớp. Kiểm ca vắng market cùng một clock và giữ đúng cửa sổ lịch của adapter. |
+| **P1 · PF08 clock Nautilus · P03/P04 · OMA và Q121** | Cả hai market có bar 08:00 và OHLC của ETH đều là 120. Danh sách `[BTC, ETH]` cho ETH mua @100. Đảo danh sách thành `[ETH, BTC]` cho mua @120, với cùng target và clock. Callback phát payload khi bar đầu tiên của mốc đó tới. [Callback](../src/quantbt/adapters/nautilus/backend.py#L497) · [Đối chứng](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/followup.json) | Ghim quyền thực thi theo quote khả dụng của chính instrument. Kiểm đảo thứ tự, thiếu bar và giá cùng clock, rồi chạy lại các package và bracket dùng chung callback. |
+
+**Điều khoản sizing cần chốt · PF08/P07, Q121.** `signal_notional`
+với allocation 100 nhận tín hiệu ở bar vắng, neo theo mark carry 100
+và mở 1 lot khi bar sau có giá 120. Ca tín hiệu xuất hiện đúng bar
+được giao dịch mở 0,833333 lot. Kiến nghị với target theo notional
+là neo ở lần đầu đủ quyền thực thi và giữ units tới lần đổi tín hiệu
+sau đó. Các yêu cầu đã khóa units có thể khai riêng bằng route
+`target_units`. Ghim clock theo profile trước khi chốt phần này.
+[Bộ sizing](../src/quantbt/sizing/fast.py) ·
+[Giá và turnover](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/signal_anchor.json).
+
+**Gói xử lý tiếp và exit.** Sửa bốn lỗi theo owner, chốt quy tắc
+neo notional trong cùng review. Kiểm lại các ca hiện tại cùng đối
+chứng trên hai core role dùng đúng ELF. Ghim lại source guard trên
+ứng viên mới trước khi trình hosted CI. P00 tiếp tục chờ quyết định
+base và ma trận scope. Q121 16.7–16.8/R08/ACC-12, R05
+`INCONCLUSIVE`, các claim venue OMA và 29 signoff RI vẫn theo sổ
+bằng chứng của từng phạm vi.
+[Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md#next-07-readiness-and-remaining-claims) ·
+[OMA](../docs/upgrades/oma/NEXT07_AUTHORITY_CROSSWALK.md) ·
+[RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--exact-candidate-and-claim-scope).
+
+**Budget và cleanup.** Tái dùng wheel đã niêm phong và cài offline một
+lượt. Một slot `primus-build`, tổng 27,12 giây và peak 554.140 KiB.
+Thu hồi quan sát 25.452.544 byte và 968 inode. Kiểm 19 tệp giữ lại
+cùng các hash artifact của ứng viên.
+[Inventory](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/inventory.json) ·
+[Cleanup](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/cleanup.json).
