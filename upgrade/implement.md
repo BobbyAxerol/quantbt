@@ -86927,6 +86927,46 @@ review successor riêng.
 [Nghiệm thu NEXT-07](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/domain-hmd-fixes-001/candidate/qualification.json) ·
 [Cổng source](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/domain-hmd-fixes-001/candidate/hosted-source-guard.json).
 
+<a id="mac-v05-p00-followup"></a>
+
+#### P00 · Rà đối chứng sau bốn bản sửa
+
+**Biên nhận 08/12/2026 UTC.** Rà trên wheel đóng từ `eb598bc`, tree
+`d2067bbb7fa6145b0521d8eb26d4c1ef8351ddd0`, cùng ELF CP312
+`3719d91d…`. Checkout `2df20f1` thêm biên nhận tài liệu. Các ca portfolio
+đi qua endpoint thật. Ca gamma dùng dữ liệu phút tổng hợp qua
+route HMD và mô phỏng hedge của options endpoint. Đã kiểm manifest,
+origin và hash artifact. Đây là phát hiện runtime để khóa ma trận P00.
+[Quan sát](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/observations.json) ·
+[Phán quyết và đối chứng](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/review.json).
+
+| Phạm vi và owner | Tái hiện | Phép thử đóng |
+| --- | --- | --- |
+| **PF05 · Q121 risk · P05/P07/P08** | Vốn 101, IM/MM 100, lệnh 10 @100 và phí 1. Sau phí, equity đúng 100. Engine ghi turnover 1.000, thu phí rồi thanh lý ở cùng bar, NAV 0. Vốn 100,99 từ chối trước phí. Vốn 101,01 nhận 10 hợp đồng. | Ghim chính sách admission tại đúng ngưỡng. Đối chứng dưới/bằng/trên, phí và slippage, tăng risk và giảm risk. Ca bị từ chối phải giữ vị thế, cash, phí và turnover. |
+| **PF04 · Q121 accounting · P05/P07** | MMR 0, long 8 @100, giá giảm về 60. NAV −120, target 0 bị từ chối và vẫn giữ 8 hợp đồng tới cuối. Đối chứng NAV dương cho phép giảm, MMR dương kích hoạt stress termination. | Ghi trạng thái mất khả năng thanh toán và số dư âm theo profile. Kiểm giảm risk, terminal state, liabilities và giá quanh ngưỡng. |
+| **PF08 · Q121 routing · P07/P09** | Cùng dữ liệu và tín hiệu `directional` hòa điểm, direct chọn B và NAV 990, prepared chọn A và NAV 1.010. Thứ tự `symbols=["A","B"]` được dùng ở prepared, direct vẫn chọn theo thứ tự cột positions. | Chuẩn hóa cùng thứ tự symbol và quy tắc hòa điểm. Đảo thứ tự data/cột/cấu hình trong ca đối chứng, so target, accepted, NAV và WFO prepared. |
+| **PF08 · Q121 ingress · P01/P07/P09** | Thêm vị thế `UNDECLARED` trong universe A/B. Direct từ chối. Prepared chạy sau khi bỏ vị thế lạ, với cả DataFrame và mapping trên fast path. | So chính xác tập symbol và phát hiện trùng trước khi chuyển NumPy. Direct/prepared từ chối trước chạy khi có thừa, thiếu hoặc trùng, rồi kiểm hai dạng input hợp lệ. |
+| **PF02 · Q121/MAC · P07** | `market_neutral` chỉ có phía long. Legacy nhận 0,5 hợp đồng, NAV 1.005. Native giữ zero target và NAV 1.000. | Ghim profile legacy nếu cần tái lập lịch sử. Scope strict kiểm cả hai phía, cả trường hợp side mất do lot hoặc admission, và ghi residual đã nhận. |
+| **PF06 · Q121 result / RI/APF · P07/P13** | Với fixing 08:00, NAV long 998 và short 1.002. Legacy giữ funding cost +2/−2 trong metadata, `result.funding` trống. Đường native trả đúng chuỗi chuẩn. | Nối chuỗi đã ghi vào result, so dấu, clock, NAV và readback. |
+| **HMD · data/options · NEXT-07/P00** | Thiếu cả giờ đóng ở 02:00. Gamma vẫn ghi hedge mô phỏng −0,1 ở mức 100.000 từ 01:00. Ca đầy đủ dùng 120.000 ở 02:00, NAV kết thúc lần lượt 98.080 và 100.080. Cả hai cùng nhãn Binance spot. | Khóa khả dụng của đúng bar cho giá hedge. Kiểm thiếu giờ đầu và giữa, close đúng timestamp, path sau restore/readback khi áp dụng và nguồn fallback đã đăng ký. Từ chối rebalance thiếu giá đủ điều kiện. |
+
+**Cổng source trước CI.** Chạy năm ca đúng cấu hình roster Core hiện
+hành, có một ca đạt, ba fail và một lỗi setup. Bốn ca dừng tại inventory
+ghim `08d2aa9`. Bộ lọc Core archive chọn cả năm node vào roster hiện
+hành. QMS gọi cả các ca ở pre-M5.12 và E04. Cần review một lần trên exact
+successor, rồi kiểm các ca từ chối source lạ lẫn chứng cứ lịch sử trên
+tuple gốc trước khi trình hosted CI.
+[JUnit cổng source](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/source-guard.xml) ·
+[Core](../.github/workflows/ci.yml) · [QMS](../.github/workflows/qms-candidate.yml).
+
+**Budget và quyết định tiếp.** Một slot `primus-build`, 16,93 giây,
+peak 322.716 KiB. Cleanup tăng 24.854.528 byte trống và 963 inode,
+xác minh 20 đường dẫn giữ lại. Ưu tiên PF05/PF04, sau đó chuẩn hóa
+direct/prepared và giá hedge. PF02/PF06 ghép vào phép thử P07 theo
+profile. Ghim owner và tiêu chí xử lý từng gap khi khóa P00.
+[Inventory](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/inventory.json) ·
+[Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/cleanup.json).
+
 <a id="mac-v05-p01"></a>
 
 ### P01 · Canonical inputs, identity và chi phí
@@ -87285,7 +87325,8 @@ sở hữu. Ghi thời hạn, đĩa, inode, cleanup theo từng lượt. Sau exi
 trình P01 theo scope đã khóa. Cổng CI, các phase nghiệp vụ và review
 release có quyết định theo cổng tương ứng.
 [Gói P00](#mac-v05-p00-review-next07) ·
-[Ứng viên đã kiểm](#mac-v05-p00-domain-fixes).
+[Ứng viên đã kiểm](#mac-v05-p00-domain-fixes) ·
+[Rà đối chứng](#mac-v05-p00-followup).
 
 **Biên nhận lập kế hoạch.** Kiểm cấu trúc 15 phase/82 WP/60 SDK amendments,
 714 yêu cầu kế thừa và 192 venue cases theo register. Kiểm đường dẫn và
