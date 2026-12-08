@@ -87630,7 +87630,7 @@ và RI xét theo từng claim.
 
 ## NEXT-07 · Rà các route portfolio trước CI và MAC P00
 
-**Goal và trạng thái · `OPEN_CONFIRMED_BOUNDARY_FINDINGS`.** Rà trên
+**Biên nhận phát hiện · `CONFIRMED_BOUNDARY_FINDINGS`.** Rà trên
 HEAD `d52d822` với source runtime `e522bd5`, core wheel đã niêm phong
 và cùng ELF `3719d91d…`. Đối chiếu guide, nguồn, sổ Q121/OMA/RI và
 biên nhận P00 tại `84e8da1`. Dùng dữ liệu giá và target tổng hợp.
@@ -87638,7 +87638,7 @@ Source guard kiểm lại đủ 1.487 path. Các ca nghiệm thu trước giữ 
 roster đã kiểm. Lượt này bổ sung các đầu vào và route còn thiếu.
 [Biên nhận review](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/review.json) ·
 [Source guard](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/source-guard.json) ·
-[Guide P00](#mac-v05-p00).
+[Guide P00](#mac-v05-p00) · [Exit trên successor](#next-07-portfolio-boundary-repair).
 
 | Guide và owner | Kết quả đối chứng đã tái hiện | Exit cần chốt |
 | --- | --- | --- |
@@ -87679,7 +87679,7 @@ cùng các hash artifact của ứng viên.
 
 ## NEXT-07 · Sửa hợp đồng portfolio trước MAC P00
 
-**Goal · `APPROVED`.** Đóng bốn lỗi đã tái hiện và quy tắc neo
+**Goal · `PASS_SCOPED_LOCAL`.** Đóng bốn lỗi đã tái hiện và quy tắc neo
 `signal_notional` tại [review gốc](#next-07-pre-ci-portfolio-boundary-review).
 Giữ một owner cho sizing, quyền khớp và báo cáo theo mốc. Dùng dữ
 liệu tổng hợp với kết quả literal. Áp dụng các tiêu chí PF04/PF06/PF08/PF09
@@ -87721,3 +87721,47 @@ là ghim source, đóng gói Core và nghiệm thu offline.
 [JUnit của lượt đạt](../.maturin/next-07/pre-mac-portfolio-execution-001/source/targeted-2.xml) ·
 [JUnit lượt đầu](../.maturin/next-07/pre-mac-portfolio-execution-001/source/targeted-1.xml) ·
 [Cleanup](../.maturin/next-07/pre-mac-portfolio-execution-001/source/cleanup.json).
+
+**Exit installed · `PASS_SCOPED`.** Runtime source
+`e016fce11e68639d157ff3647caf1d4074f44c8d`, tree
+`55f26fb6ba31dea557da06a99ac3201bdff76ecb`. Ghim source guard ở
+`f640704a0ff437b0503889bfd845720b382d98ad`, kiểm 1.488 path và 25 ca.
+Hai vai trò cài độc lập đạt 444/444 ca mỗi vai trò, cùng roster trên
+CPython 3.12.13. Hai wheel Core trùng byte. Biên nhận native ghim
+cùng wheel, ELF và ABI. Quay lui bằng wheel trước đó đạt oracle
+20.100 với ELF này. Tám cổng tĩnh đạt.
+[Biên nhận và SHA-256](../.maturin/next-07/pre-mac-portfolio-execution-001/candidate/qualification.json) ·
+[Direct](../.maturin/next-07/pre-mac-portfolio-execution-001/candidate/installed/direct-boundary.xml) ·
+[Rebuilt](../.maturin/next-07/pre-mac-portfolio-execution-001/candidate/installed/rebuilt-boundary.xml) ·
+[Rollback](../.maturin/next-07/pre-mac-portfolio-execution-001/candidate/installed/rollback.json).
+
+| Hợp đồng đóng | Đối chứng |
+| --- | --- |
+| Multiplier và funding | `contract_size=None` của stock cho NAV 20.100 ở direct, prepared và scorer; omitted cho 20.001. Funding explicit `None` ghi debit 0,01 tại fixing và NAV 999,99. Omitted, zero, scalar, mapping và funding off qua control. |
+| Vốn không dương | Giữ NAV `200 → −120 → −200` và `200 → 0 → 40`. Mẫu return đi vào cạn vốn là −160% hoặc −100%, các mẫu sau là `NaN`. Kết quả WFO và QMS dùng số mẫu tương ứng. QMS ghi `CENSORED`. Gross notional vẫn theo lot thực, tỷ lệ exposure chỉ có tại NAV dương. |
+| Giá khớp và clock | Vectorized chặn entry/exit lúc vắng bar và không lặp wick cũ. Nautilus mua tại 120 với bar 08:00 đầy đủ, bất kể thứ tự BTC/ETH. Nếu bar ETH vắng, target bền đợi đến 09:00 và khớp tại 125. Khi cả hai market vắng lúc 08:00, kết quả vẫn giữ mốc định giá này. Lệnh package khai trực tiếp tại mốc thiếu bar bị từ chối rõ ràng. |
+| Sizing | Với allocation 100, target được neo tại quote đủ điều kiện 120 và mở 5/6 lot. Turnover lúc mở bằng 100, không đổi units ở giá 125. Ca literal một lot ghi turnover 120. |
+
+Probe Nautilus bổ sung dùng 1.230.0 trên hai role và cho cùng digest.
+Lượt đầu của probe thiếu cột volume. Fixture đã bổ sung đúng OHLCV và
+hai role qua lại phép thử, giữ log gốc.
+[Probe hai clock](../.maturin/next-07/pre-mac-portfolio-execution-001/candidate/installed/direct-nautilus-clock.json) ·
+[Lượt đầu](../.maturin/next-07/pre-mac-portfolio-execution-001/candidate/installed/direct-nautilus-clock-first.log).
+
+**Budget và cleanup.** Đóng gói 12,31 giây. Cài, chạy hai role và
+rollback trong 179,94 giây, peak 764.592 KiB. Tổng thu hồi quan sát
+136.249.344 byte và 7.273 inode qua ba inventory. Xác minh 87 tệp
+giữ lại, gồm wheel/sdist, bản kê hash, JUnit và logs.
+[Cleanup ứng viên](../.maturin/next-07/pre-mac-portfolio-execution-001/candidate/cleanup.json) ·
+[Cleanup source guard](../.maturin/next-07/pre-mac-portfolio-execution-001/source-guard/cleanup.json).
+
+**Bước cần duyệt.** Hosted CI theo SHA/tree của commit ghi exit, gồm
+Core, Native, Nightly và QMS. Bảy hàng RI nhận biên nhận kỹ thuật
+đúng ứng viên khi các gate tương ứng đạt. Cổng release và scope
+P00 có review riêng. Nợ Q121 16.7–16.8, R08/ACC-12 và R05 thuộc
+owner Q121. Chứng cứ venue/parity thuộc OMA và các owner dữ liệu.
+29 signoff RI thuộc từng claim phát hành.
+[Gói CI](../.maturin/next-07/pre-mac-portfolio-execution-001/candidate/ci-submission.json) ·
+[Sổ Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md#next-07-readiness-and-remaining-claims) ·
+[Sổ OMA](../docs/upgrades/oma/NEXT07_AUTHORITY_CROSSWALK.md) ·
+[Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--exact-candidate-and-claim-scope).
