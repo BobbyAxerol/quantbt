@@ -15,11 +15,13 @@ def _close_portfolio(data, positions, route, **overrides):
     config = dict(initial_capital=1000., alloc_per_trade=100., fee_rate=0., use_funding=False,
                   hedge_type="signal_notional")
     config.update(overrides)
-    endpoint = QuantBTEndpoint.portfolio(
-        backend="legacy_portfolio" if route == "legacy" else "native_portfolio", **config,
-    )
+    backend = {"legacy": "legacy_portfolio", "vectorized": "native_vectorized"}.get(route, "native_portfolio")
+    endpoint = QuantBTEndpoint.portfolio(backend=backend, **config)
     if route == "prepared":
         return endpoint.prepare_service_context(data=data).backtest(positions=positions)
+    if route == "vectorized":
+        with pytest.warns(RuntimeWarning, match="sequential symbol-order admission"):
+            return endpoint.backtest(data=data, positions=positions)
     return endpoint.backtest(data=data, positions=positions)
 
 
@@ -197,7 +199,7 @@ def test_phase16_prepared_context_rejects_unsupported_legacy_pct_equity():
         endpoint.prepare_service_context(data=data)
 
 
-@pytest.mark.parametrize("route", ("direct", "prepared", "legacy"))
+@pytest.mark.parametrize("route", ("direct", "prepared", "legacy", "vectorized"))
 @pytest.mark.parametrize("explicit_nan", (False, True))
 @pytest.mark.parametrize("signal,at_gap,ending_nav", (
     ([0., 0., 1., 0.], 0., 1000.),
@@ -212,8 +214,9 @@ def test_portfolio_market_gap_blocks_entry_and_exit(route, explicit_nan, signal,
         prices = prices.drop(index[2])
     positions = pd.DataFrame({"A": 0., "B": signal}, index=index)
     result = _close_portfolio({"A": _close_market(index, 100.), "B": prices}, positions, route)
+    turnover = result.diagnostics["turnover"] if route == "vectorized" else result.metadata["turnover_series"]
     assert result.positions["Position_B"].iloc[2] == at_gap
-    assert result.metadata["turnover_series"].iloc[2] == 0.
+    assert turnover.iloc[2] == 0.
     assert result.equity.iloc[-1] == ending_nav
 
 
@@ -221,6 +224,7 @@ def test_portfolio_market_gap_blocks_entry_and_exit(route, explicit_nan, signal,
     ("direct", "signal_notional", 1.),
     ("prepared", "target_weight", 4.),
     ("legacy", "signal_notional", 1.),
+    ("vectorized", "notional", 1.),
 ))
 @pytest.mark.parametrize("observed_breach", (False, True))
 def test_portfolio_market_gap_cannot_replay_an_old_liquidation_range(route, sizing, signal, observed_breach):
@@ -412,3 +416,165 @@ def test_nautilus_portfolio_retains_the_declared_calendar_for_flat_targets():
     )
     assert result.metadata["orders_count"] == 0
     assert result.equity.index.equals(calendar)
+
+
+def _portfolio_scalar_score(endpoint, data, positions):
+    from quantbt.endpoint import _WalkForwardEndpointScorer
+
+    scorer = _WalkForwardEndpointScorer(endpoint.config, "portfolio", market_data=data)
+    try:
+        return scorer._score_portfolio_prepared(positions, positions.index, trading_days=365)
+    finally:
+        scorer.release_prepared_state()
+
+
+@pytest.mark.parametrize(("multiplier_config", "effective_multiplier"), (
+    ({}, 1.0),
+    ({"contract_size": None}, 100.0),
+    ({"contract_size": 10.0}, 10.0),
+    ({"contract_size": {"A": 10.0}}, 10.0),
+))
+def test_portfolio_multiplier_is_resolved_identically_for_direct_prepared_and_wfo(multiplier_config, effective_multiplier):
+    index = pd.date_range("2026-01-01T06:00Z", periods=5, freq="h")
+    data = {"A": _close_market(index, [100., 100., 101., 101., 101.])}
+    positions = pd.DataFrame({"A": [0., 1., 0., 0., 0.]}, index=index)
+    endpoint = QuantBTEndpoint.portfolio(
+        asset_type="stock", initial_capital=20_000., fee_rate=0., use_funding=False,
+        hedge_type="target_units", **multiplier_config,
+    )
+    for result in (
+        endpoint.backtest(data=data, positions=positions),
+        endpoint.prepare_service_context(data=data).backtest(positions=positions),
+    ):
+        assert result.metadata["contract_size"]["A"] == effective_multiplier
+        assert result.equity.iloc[-1] == 20_000. + effective_multiplier
+    assert _portfolio_scalar_score(endpoint, data, positions).final_equity == 20_000. + effective_multiplier
+
+
+@pytest.mark.parametrize(("funding_config", "expected_cost"), (
+    ({"use_funding": True}, 0.0),
+    ({"use_funding": True, "funding_rate": None}, 0.01),
+    ({"use_funding": True, "funding_rate": 0.0}, 0.0),
+    ({"use_funding": True, "funding_rate": 0.0002}, 0.02),
+    ({"use_funding": True, "funding_rate": {"A": 0.0002}}, 0.02),
+    ({"use_funding": False, "funding_rate": None}, 0.0),
+))
+def test_portfolio_funding_default_and_override_match_prepared_and_wfo(funding_config, expected_cost):
+    index = pd.date_range("2026-01-01T06:00Z", periods=5, freq="h")
+    data = {"A": _close_market(index, 100.)}
+    positions = pd.DataFrame({"A": [0., 1., 0., 0., 0.]}, index=index)
+    endpoint = QuantBTEndpoint.portfolio(initial_capital=1000., fee_rate=0., hedge_type="target_units", **funding_config)
+    for result in (
+        endpoint.backtest(data=data, positions=positions),
+        endpoint.prepare_service_context(data=data).backtest(positions=positions),
+    ):
+        np.testing.assert_array_equal(result.funding, [0., 0., expected_cost, 0., 0.])
+        assert result.metadata["funding_rates_report"].iloc[2]["A"] == expected_cost / 100.0
+        assert result.equity.iloc[-1] == 1000. - expected_cost
+    assert _portfolio_scalar_score(endpoint, data, positions).final_equity == 1000. - expected_cost
+
+
+@pytest.mark.parametrize("freq", ("h", "D"))
+@pytest.mark.parametrize(("prices", "nav", "terminating_return"), (
+    ([100., 100., 60., 50., 50.], [200., 200., -120., -200., -200.], -1.6),
+    ([100., 100., 75., 80., 80.], [200., 200., 0., 40., 40.], -1.0),
+))
+def test_portfolio_returns_stop_at_capital_exhaustion_while_ledger_continues(freq, prices, nav, terminating_return):
+    from quantbt.metrics.performance import avg_win_loss, cagr, hitrate
+    from quantbt.optimization.meta_selection.observer import ResultMetricAdapter, canonical_metric_contract, economics_identity
+    from quantbt.optimization.meta_selection.records import OutcomeStatus
+
+    index = pd.date_range("2026-01-01", periods=5, freq=freq, tz="UTC")
+    data = {"A": _close_market(index, prices)}
+    positions = pd.DataFrame({"A": [0., 1., 1., 1., 0.]}, index=index)
+    config = dict(initial_capital=200., alloc_per_trade=800., leverage=10., maintenance_ratio=0.,
+                  use_funding=False, fee_rate=0., hedge_type="signal_notional")
+    for route in ("direct", "prepared", "legacy"):
+        result = _close_portfolio(data, positions, route, **config)
+        np.testing.assert_array_equal(result.equity, nav)
+        np.testing.assert_array_equal(result.positions["Position_A"], [0., 8., 8., 8., 0.])
+        np.testing.assert_array_equal(result.returns, [0., 0., terminating_return, np.nan, np.nan])
+        if freq == "D":
+            np.testing.assert_array_equal(result.daily_returns, [0., terminating_return])
+        exposure = result.metadata["exposure_report"]
+        assert exposure["gross_notional"].iloc[2] == 8. * prices[2]
+        assert np.isnan(exposure["gross_leverage"].iloc[2])
+        assert np.isnan(exposure["net_exposure_pct"].iloc[2])
+        if nav[3] > 0:
+            assert exposure["gross_leverage"].iloc[3] == 8. * prices[3] / nav[3]
+        assert avg_win_loss(result) == (0., 100. * terminating_return)
+        assert hitrate(result) == (0., 0.)
+        report = result.full_report()
+        assert report["metric_population"]["avg_win_pct"]["sample_count"] == 0
+        assert report["metric_population"]["avg_loss_pct"]["sample_count"] == 1
+        assert report["avg_loss_pct"] == 100. * terminating_return
+        assert report["final_equity"] == nav[-1]
+        expected_cagr = terminating_return if freq == "h" else -1.
+        assert report["cagr_pct"] == 100. * expected_cagr
+        assert cagr(result) == expected_cagr
+
+    endpoint = QuantBTEndpoint.portfolio(**config)
+    scalar = _portfolio_scalar_score(endpoint, data, positions)
+    assert scalar.final_equity == nav[-1]
+    assert scalar.full_report()["avg_win_pct"] == 0.
+    assert scalar.full_report()["avg_loss_pct"] == 100. * terminating_return
+    assert scalar.full_report()["long_hitrate_pct"] == 0.
+    assert scalar.full_report()["cagr_pct"] == 100. * expected_cagr
+    result = endpoint.backtest(data=data, positions=positions)
+    observed = ResultMetricAdapter(canonical_metric_contract()).observe(
+        result, expected_index=index, economics_id=economics_identity(endpoint.config, symbols=["A"]),
+        input_signature="0" * 64,
+    )
+    assert observed.status == OutcomeStatus.CENSORED
+    assert observed.sample_count == (3 if freq == "h" else 2)
+
+
+@pytest.mark.parametrize("route", ("direct", "prepared", "legacy", "vectorized"))
+@pytest.mark.parametrize("hedge_type", ("signal_notional", "signal"))
+def test_portfolio_signal_notional_locks_on_first_executable_close(route, hedge_type):
+    index = pd.date_range("2026-01-01", periods=6, freq="h", tz="UTC")
+    data = {"A": _close_market(index, 100.),
+            "B": _close_market(index, [100., 100., 110., 120., 125., 126.]).drop(index[2])}
+    positions = pd.DataFrame({"A": 0., "B": [0., 0., 1., 1., 1., 0.]}, index=index)
+    result = _close_portfolio(data, positions, route, hedge_type=hedge_type)
+    units = 100. / 120.
+    turnover = result.diagnostics["turnover"] if route == "vectorized" else result.metadata["turnover_series"]
+    np.testing.assert_allclose(result.positions["Position_B"], [0., 0., 0., units, units, 0.])
+    np.testing.assert_array_equal(turnover.iloc[2:5], [0., 100., 0.])
+    assert result.equity.iloc[-1] == pytest.approx(1005.)
+
+    if route in ("direct", "prepared"):
+        literal = _close_portfolio(data, positions, route, hedge_type="target_units")
+        np.testing.assert_array_equal(literal.positions["Position_B"], [0., 0., 0., 1., 1., 0.])
+        assert literal.metadata["turnover_series"].iloc[3] == 120.
+
+
+@pytest.mark.parametrize("missing", (False, True))
+@pytest.mark.parametrize("reverse", (False, True))
+def test_nautilus_portfolio_orders_wait_for_own_observed_close(missing, reverse):
+    pytest.importorskip("nautilus_trader")
+    from quantbt.adapters.nautilus import NautilusBackendConfig
+
+    index = pd.date_range("2026-01-01T06:00Z", periods=5, freq="h")
+    btc, eth = "BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"
+    data = {btc: _close_market(index, 100.), eth: _close_market(index, [100., 100., 120., 125., 125.])}
+    if missing:
+        data[eth] = data[eth].drop(index[2])
+    else:
+        data[btc] = data[btc].drop(index[3])
+    symbols = [eth, btc] if reverse else [btc, eth]
+    positions = pd.DataFrame({btc: 0., eth: [0., 0., .001, .001, 0.]}, index=index)[symbols]
+    endpoint = QuantBTEndpoint.portfolio(
+        backend="nautilus", use_funding=False, hedge_type="target_units", initial_capital=20_000.,
+        nautilus_config=NautilusBackendConfig(bypass_risk=True),
+    )
+    result = endpoint.backtest(data=data, positions=positions, symbols=symbols, datetime_index=index)
+    assert result.equity.index.equals(index)
+    assert len(result.fills) == 2
+    entry, exit_fill = result.fills
+    assert entry.symbol == exit_fill.symbol == eth
+    assert entry.timestamp == index[3 if missing else 2]
+    assert entry.qty == .001
+    assert entry.price == (125. if missing else 120.)
+    assert exit_fill.timestamp == index[-1] and exit_fill.price == 125.
+    assert result.closes[f"Close_{eth}"].iloc[2] == (100. if missing else 120.)

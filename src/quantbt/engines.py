@@ -30,6 +30,7 @@ from .core.orders import OrderAction, OrderCommand, OrderIntent, order_intents_t
 from .core.instrument_registry_v2 import InstrumentRegistryV2
 from .core.market_calendar_v2 import PreparedMarketHandleV2
 from .core.preprocessor import validate_datetime
+from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
 from .core.portfolio_validation import validate_portfolio_configuration, validate_portfolio_backend_mode
 from .core.results import BacktestResultV2, OptionBacktestResult
 from .core.runtime_governance import RuntimeBudgetV1
@@ -844,6 +845,7 @@ class PortfolioBacktestEngine:
                 funding_rate=self.funding_rate if self.funding_rate is not None else 0.0,
                 alloc_per_trade=self.alloc_per_trade,
                 hedge_type=self.hedge_type,
+                use_pyramiding=bool(self.kwargs.get("use_pyramiding", True)),
                 contract_size=self.contract_size or 1.0,
                 leverage=self.leverage,
                 instruments=self.instruments,
@@ -854,13 +856,17 @@ class PortfolioBacktestEngine:
                 min_notional=self.min_notional,
             )
             self.result = engine.result
+            equity = self.result.equity
+            self.result.returns = pd.Series(
+                capital_prefix_returns(equity.to_numpy(dtype=float)), index=equity.index, name=self.result.returns.name,
+            )
+            self.result.metadata["return_contract"] = POSITIVE_CAPITAL_PREFIX
             return self.result
 
         if self.backend == "native_portfolio":
             asset_type = self.asset_type.lower()
             default_fee = 0.0004 if asset_type == "crypto" else 0.0001
             fee_oneway = self.fee_rate if self.fee_rate is not None else default_fee / 2.0
-            default_contract = 1.0 if asset_type == "crypto" else 100.0
             backend = NativePortfolioBackend(
                 NativePortfolioConfig(
                     account=self.account,
@@ -878,9 +884,9 @@ class PortfolioBacktestEngine:
                 datetime_index=self.datetime_index,
                 mode=self.mode,
                 alloc_per_trade=self.alloc_per_trade,
-                contract_size=self.contract_size if self.contract_size is not None else default_contract,
+                contract_size=self.contract_size,
                 hedge_type=self.hedge_type,
-                funding_rate=self.funding_rate if self.funding_rate is not None else 0.0001,
+                funding_rate=self.funding_rate,
                 leverage=self.leverage,
                 maintenance_ratio=self.maintenance_ratio,
                 asset_type=self.asset_type,

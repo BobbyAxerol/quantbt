@@ -18,6 +18,7 @@ from typing import Dict, List, Optional, Sequence, Union
 import numpy as np
 import pandas as pd
 
+from ..core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
 from ..core.engine import _engine_portfolio, _engine_portfolio_equity_sizing
 from ..core.constraints import QuantityConstraints, build_quantity_constraints, quantize_target_units_matrix
 from ..core.portfolio_validation import validate_portfolio_configuration
@@ -150,6 +151,8 @@ class NativePortfolioBackend:
                 raise ValueError("portfolio positions must be finite")
             raw_signals = np.where(np.isnan(raw_signals), 0., raw_signals)
 
+        if contract_size is None:
+            contract_size = 1.0 if asset_type.lower() == "crypto" else 100.0
         cs_arr = self._per_symbol_array(contract_size, symbol_list, default=1.0)
         constraints = build_quantity_constraints(
             symbol_list,
@@ -295,23 +298,16 @@ class NativePortfolioBackend:
         if _scalar_score_trading_days is not None:
             from ..metrics.performance import compute_performance_metrics
 
-            returns_arr = np.zeros_like(equity_arr, dtype=np.float64)
-            if len(equity_arr) > 1:
-                returns_arr[1:] = np.divide(
-                    equity_arr[1:] - equity_arr[:-1],
-                    equity_arr[:-1],
-                    out=np.zeros(len(equity_arr) - 1, dtype=np.float64),
-                    where=equity_arr[:-1] != 0.0,
-                )
             metrics = compute_performance_metrics(
                 timestamps=idx,
                 equity=equity_arr,
-                returns=returns_arr,
+                returns=capital_prefix_returns(equity_arr),
                 positions=pos_arr,
                 symbols=symbol_list,
                 initial_capital=float(self.config.account.initial_capital),
                 liquidated=bool(liq_flag),
                 trading_days=int(_scalar_score_trading_days),
+                return_contract=POSITIVE_CAPITAL_PREFIX,
             )
             final_positions = (
                 np.asarray(pos_arr[-1], dtype=np.float64).copy()
@@ -332,6 +328,7 @@ class NativePortfolioBackend:
                     "score_scalar": True,
                     "score_pandas_materialized": False,
                     "trading_days": int(_scalar_score_trading_days),
+                    "return_contract": POSITIVE_CAPITAL_PREFIX,
                     **({'allocation_contract':'beta_neutral_two_sided_v2'} if portfolio_mode=='beta_neutral' else {}),
                 },
             )
@@ -406,6 +403,8 @@ class NativePortfolioBackend:
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
         close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
         policy = self._market_policy()
+        if funding_rate is None:
+            funding_rate = 0.0001
         funding_dict = prepare_funding(funding_rate if policy[0] else 0.0, symbol_list, idx)
         market = build_market_arrays(symbol_list, idx, close_dict, high_dict, low_dict, funding_dict)
         tradable = self._tradable_matrix(
@@ -473,7 +472,7 @@ class NativePortfolioBackend:
         if sizing_mode in ("signal_notional", "signal"):
             return scale_signal_notional_matrix(
                 raw_signals, closes, alloc_arr,
-                use_pyramiding=use_pyramiding, contract_sizes=contract_sizes,
+                use_pyramiding=use_pyramiding, contract_sizes=contract_sizes, tradable=tradable,
             )
 
         sig = raw_signals if use_pyramiding else np.sign(raw_signals)
@@ -651,14 +650,7 @@ class NativePortfolioBackend:
             },
             index=idx,
         )
-        returns_arr = np.zeros_like(equity_arr, dtype=np.float64)
-        if len(equity_arr) > 1:
-            returns_arr[1:] = np.divide(
-                equity_arr[1:] - equity_arr[:-1],
-                equity_arr[:-1],
-                out=np.zeros(len(equity_arr) - 1, dtype=np.float64),
-                where=equity_arr[:-1] != 0.0,
-            )
+        returns_arr = capital_prefix_returns(equity_arr)
 
         metadata = {
             "backend": "native_portfolio",
@@ -670,6 +662,7 @@ class NativePortfolioBackend:
             "hedge_type": hedge_type,
             "engine": "native_portfolio_v1",
             "report_level": level,
+            "return_contract": POSITIVE_CAPITAL_PREFIX,
             "initial_buying_power": (self.config.account.initial_capital * float(leverages[0])
                                      if np.all(leverages == leverages[0]) else None),
             "funding_rate_unit": "per_event_or_carried_interval_sum",

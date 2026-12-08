@@ -30,6 +30,7 @@ from typing import Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
+from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
 from .core.preprocessor import (
     align_portfolio_prices,
     validate_datetime,
@@ -234,6 +235,7 @@ class MultiSymbolPortfolio:
                 alloc=self.alloc[s],
                 use_pyramiding=use_pyramiding,
                 contract_size=self.cs[s],
+                tradable=self._tradable[:, column],
             )
 
         # ── apply portfolio mode ──────────────────────────────────────────
@@ -380,7 +382,7 @@ class MultiSymbolPortfolio:
 
         # ── assemble result ───────────────────────────────────────────────
         equity_s = pd.Series(eq_arr, index=idx, name="equity")
-        returns  = equity_s.pct_change().fillna(0)
+        returns = pd.Series(capital_prefix_returns(eq_arr), index=idx, name=equity_s.name)
 
         pos_df   = pd.DataFrame(
             {f"Position_{s}": pos_arr[:, j] for j, s in enumerate(self.symbols)}, index=idx
@@ -435,6 +437,7 @@ class MultiSymbolPortfolio:
                 "asset_type":           self.asset_type,
                 "hedge_type":           self.hedge_type,
                 "engine":               "numba_portfolio",
+                "return_contract":      POSITIVE_CAPITAL_PREFIX,
                 "initial_buying_power": (
                     self.initial_capital * float(lev_arr[0]) if np.all(lev_arr == lev_arr[0]) else None
                 ),
@@ -561,10 +564,9 @@ class MultiSymbolPortfolio:
             },
             index=self._idx,
         )
-        out["gross_leverage"] = out["gross_notional"] / out["equity"].replace(0.0, np.nan)
-        out["net_exposure_pct"] = out["net_notional"] / out["equity"].replace(0.0, np.nan)
-        out["gross_leverage"] = out["gross_leverage"].fillna(0.0)
-        out["net_exposure_pct"] = out["net_exposure_pct"].fillna(0.0)
+        positive_equity = equity.where(equity > 0.0)
+        out["gross_leverage"] = out["gross_notional"] / positive_equity
+        out["net_exposure_pct"] = out["net_notional"] / positive_equity
         return out
 
     def _build_rebalance_report(

@@ -87674,3 +87674,50 @@ Thu hồi quan sát 25.452.544 byte và 968 inode. Kiểm 19 tệp giữ lại
 cùng các hash artifact của ứng viên.
 [Inventory](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/inventory.json) ·
 [Cleanup](../.maturin/next-07/pre-ci-portfolio-boundary-review-001/probe/cleanup.json).
+
+<a id="next-07-portfolio-boundary-repair"></a>
+
+## NEXT-07 · Sửa hợp đồng portfolio trước MAC P00
+
+**Goal · `APPROVED`.** Đóng bốn lỗi đã tái hiện và quy tắc neo
+`signal_notional` tại [review gốc](#next-07-pre-ci-portfolio-boundary-review).
+Giữ một owner cho sizing, quyền khớp và báo cáo theo mốc. Dùng dữ
+liệu tổng hợp với kết quả literal. Áp dụng các tiêu chí PF04/PF06/PF08/PF09
+trong [guide MAC V0.5](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md)
+và mục [phương pháp portfolio](../docs/portfolio_engine_v3.md#close-target-portfolio-input-and-return-contracts).
+
+**Checkpoint.** Nền NEXT-07 `df1fbb0`, artifact cũ khóa theo
+`e522bd5`. Đối chiếu Q121 `95d4679`, RI `3000958`, OMA `26aaa56`
+và MAC `84e8da1`. Giao nhau với MAC ở ingress, portfolio,
+preparation và exposure. Ghép sửa trong NEXT-07 trước, kiểm clocks, metrics
+và scorer, rồi dùng đúng source đã nghiệm thu làm đầu vào review P00.
+
+| Owner và hợp đồng | Exit |
+| --- | --- |
+| Q121 SDK/WFO · multiplier, funding | Direct, prepared và scorer cùng NAV với omitted, `None`, zero funding, scalar, mapping và funding off. Trường chuẩn phí/funding và unit giữ giá trị đã áp dụng. |
+| Q121 metrics và RI/APF · vốn không dương | Oracle âm và hồi phục từ 0 qua intraday/daily. Full report và scorer loại mẫu sau lần hết vốn. NAV, turnover, vị thế và notional còn truy đọc. |
+| Q121 routing và OMA · quyền khớp khi vắng bar | Vectorized và Nautilus giữ mark định giá. Kiểm entry, exit và wick cũ trên bar vắng. Nautilus khớp theo instrument chính ở hai thứ tự market và giữ calendar kết quả. |
+| Q121 sizing · notional chờ quote | Allocation 100 khớp 5/6 lot @120, turnover 100. Giữ units khi giá kế tiếp đổi. Route khai 1 lot vẫn khớp 1 lot và turnover 120. |
+
+**Exit ứng viên.** Chạy roster chịu ảnh hưởng trên core wheel trực
+tiếp và wheel dựng từ sdist, cùng ELF đã ghim. Kiểm lại source guard,
+rollback bằng artifact đã lưu, cleanup và ghi SHA/tree. CI dùng gói
+duyệt riêng. Mỗi khoản nợ còn mở giữ owner, phạm vi, bằng chứng và
+cổng tiếp theo theo [sổ Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md#next-07-readiness-and-remaining-claims),
+[sổ OMA](../docs/upgrades/oma/NEXT07_AUTHORITY_CROSSWALK.md) và
+[sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--exact-candidate-and-claim-scope).
+
+**Budget.** Mỗi lượt dùng một slot `primus-build` và một luồng số.
+Tối đa 1 GiB đĩa tăng thêm, dự phòng 5 GiB và 100.000 inode. Giữ
+artifact, test receipts và logs. [Inventory](../.maturin/next-07/pre-mac-portfolio-execution-001/inventory.json).
+
+**Checkpoint source · `PASS_SCOPED`.** 445/445 ca đạt, gồm direct,
+prepared, scorer, QMS, legacy, vectorized, Nautilus và regression #71.
+Tại NAV `200 → 0 → 40`, QMS báo `CENSORED` và giữ đúng số mẫu
+trước khi vốn hết. Lượt đầu bắt lỗi tên NumPy ở wrapper vectorized. Đã
+sửa, chạy lại cùng roster và giữ báo cáo lỗi gốc. Cleanup thu hồi
+3.465.216 byte và 57 inode, xác minh đủ tám tệp giữ lại. Cổng kế tiếp
+là ghim source, đóng gói Core và nghiệm thu offline.
+[JUnit của lượt đạt](../.maturin/next-07/pre-mac-portfolio-execution-001/source/targeted-2.xml) ·
+[JUnit lượt đầu](../.maturin/next-07/pre-mac-portfolio-execution-001/source/targeted-1.xml) ·
+[Cleanup](../.maturin/next-07/pre-mac-portfolio-execution-001/source/cleanup.json).

@@ -100,8 +100,9 @@ def _build_exposure_report(
     target_gross = np.abs(target_notional_arr).sum(axis=1)
     target_beta_exposure = (target_notional_arr * betas.reshape(1, -1)).sum(axis=1)
     mean_leverage = float(np.mean(leverages))
-    gross_leverage = np.divide(gross, equity_arr, out=np.zeros_like(gross), where=equity_arr != 0.0)
-    net_exposure_pct = np.divide(net, equity_arr, out=np.zeros_like(net), where=equity_arr != 0.0)
+    positive_equity = equity_arr > 0.0
+    gross_leverage = np.divide(gross, equity_arr, out=np.full_like(gross, np.nan), where=positive_equity)
+    net_exposure_pct = np.divide(net, equity_arr, out=np.full_like(net, np.nan), where=positive_equity)
     return pd.DataFrame(
         {
             "long_notional": np.where(accepted_notional_arr > 0.0, accepted_notional_arr, 0.0).sum(axis=1),

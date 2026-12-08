@@ -189,6 +189,8 @@ class NautilusBacktestEngine:
         orders: Sequence[OrderIntent],
         symbols: Optional[Sequence[str]] = None,
         params: Optional[Dict] = None,
+        *,
+        _valuation_closes: Optional[Dict[str, pd.Series]] = None,
     ) -> BacktestResultV2:
         """
         Run explicit component package orders through NautilusTrader.
@@ -213,6 +215,16 @@ class NautilusBacktestEngine:
             raise ValueError(f"missing Nautilus data for symbols: {missing}")
 
         frames = {symbol: ensure_utc_ohlcv(data[symbol]) for symbol in symbol_list}
+        instruments = {symbol: make_binance_perpetual(symbol, nt) for symbol in symbol_list}
+        instrument_ids = {symbol: str(instrument.id) for symbol, instrument in instruments.items()}
+        bars_by_instrument = {instrument_ids[symbol]: frame.index for symbol, frame in frames.items()}
+        package_orders = _orders_payload(orders, instrument_ids=instrument_ids)
+        for ts_event, payload in package_orders.items():
+            timestamp = pd.Timestamp(ts_event, unit="ns", tz="UTC")
+            for item in payload:
+                calendar = bars_by_instrument.get(item["instrument_id"])
+                if calendar is None or timestamp not in calendar:
+                    raise ValueError(f"Nautilus order for {item['symbol']!r} needs an observed bar at {timestamp}")
         engine = nt.BacktestEngine(
             config=nt.BacktestEngineConfig(
                 trader_id=nt.TraderId(self.config.trader_id),
@@ -224,8 +236,6 @@ class NautilusBacktestEngine:
             )
         )
 
-        instruments = {symbol: make_binance_perpetual(symbol, nt) for symbol in symbol_list}
-        instrument_ids = {symbol: str(instrument.id) for symbol, instrument in instruments.items()}
         package_order_map = build_nautilus_package_order_table(orders, instrument_ids=instrument_ids)
         engine.add_venue(
             venue=nt.BINANCE_VENUE,
@@ -245,7 +255,8 @@ class NautilusBacktestEngine:
                 f"{instrument.id}-{timeframe_to_nautilus(self.config.timeframe)}-LAST-EXTERNAL"
             )
             wrangler = nt.BarDataWrangler(bar_type=bar_type, instrument=instrument)
-            engine.add_data(wrangler.process(frames[symbol]))
+            if not frames[symbol].empty:
+                engine.add_data(wrangler.process(frames[symbol]))
             bar_types[symbol] = str(bar_type)
 
         strategy_cls, config_cls = self._make_package_strategy_classes(nt)
@@ -254,7 +265,7 @@ class NautilusBacktestEngine:
                 strategy_id=self.config.strategy_id,
                 instrument_ids=[str(instruments[symbol].id) for symbol in symbol_list],
                 bar_types=bar_types,
-                package_orders=_orders_payload(orders, instrument_ids=instrument_ids),
+                package_orders=package_orders,
                 close_positions_on_stop=self.config.close_positions_on_stop,
             )
         )
@@ -271,7 +282,10 @@ class NautilusBacktestEngine:
                 fills_report = engine.trader.generate_order_fills_report()
 
             instrument_symbols = [str(instruments[symbol].id) for symbol in symbol_list]
-            close_map = {str(instruments[symbol].id): frames[symbol]["close"] for symbol in symbol_list}
+            close_map = {
+                instrument_ids[symbol]: frames[symbol]["close"] if _valuation_closes is None else _valuation_closes[symbol]
+                for symbol in symbol_list
+            }
             completed_result=result_from_nautilus_reports(
                 account_report=account_report,
                 orders_report=orders_report,
@@ -472,8 +486,11 @@ class NautilusBacktestEngine:
                 super().__init__(config)
                 self.instrument_ids = [nt.InstrumentId.from_str(value) for value in config.instrument_ids]
                 self.bar_types = [nt.BarType.from_str(value) for value in config.bar_types.values()]
-                self.package_orders = config.package_orders
-                self.submitted_timestamps = set()
+                self.package_orders = {}
+                for timestamp, payload in config.package_orders.items():
+                    for item in payload:
+                        key = (timestamp, item["instrument_id"])
+                        self.package_orders.setdefault(key, []).append(item)
                 self.instruments = {}
                 self.order_groups = {}
                 self.client_to_group = {}
@@ -495,22 +512,14 @@ class NautilusBacktestEngine:
                     self.subscribe_bars(bar_type)
 
             def on_bar(self, bar):
-                ts_event = int(bar.ts_event)
-                if ts_event in self.submitted_timestamps:
-                    return
-                payload = self.package_orders.get(ts_event)
-                if not payload:
-                    return
-                for item in payload:
-                    instrument_id = nt.InstrumentId.from_str(item["instrument_id"])
-                    instrument = self.instruments.get(str(instrument_id))
-                    if instrument is None:
-                        continue
+                instrument_id = bar.bar_type.instrument_id
+                key = (int(bar.ts_event), str(instrument_id))
+                for item in self.package_orders.pop(key, ()):
+                    instrument = self.instruments[key[1]]
                     side = nt.OrderSide.BUY if item["side"] == "buy" else nt.OrderSide.SELL
                     order = self._make_order(item, instrument_id, instrument, side)
                     self._register_group_order(item, order)
                     self.submit_order(order)
-                self.submitted_timestamps.add(ts_event)
 
             def _register_group_order(self, item, order):
                 self.order_sources[str(order.client_order_id)]=item

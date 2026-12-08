@@ -96,14 +96,15 @@ def scale_signal_notional(
     alloc: float,
     use_pyramiding: bool = True,
     contract_size: float = 1.0,
+    *,
+    tradable: np.ndarray | None = None,
 ) -> pd.Series:
     """
     Anchor-on-change scaling.
 
-    Units are computed once per signal transition using the prevailing price
-    at that bar, then held constant until the next transition.  This is the
-    standard approach in institutional systematic desks to avoid phantom
-    rebalancing trades.
+    The first eligible price fixes the units until the signal changes. When
+    a tradability mask is supplied, a valuation-only price gives an indicative
+    target while the scale is waiting for an executable quote.
     """
     sig_vals = signal.values if use_pyramiding else np.sign(signal.values)
     pr_vals  = close.to_numpy(dtype=np.float64) * _contract_multiplier(contract_size)
@@ -112,12 +113,15 @@ def scale_signal_notional(
 
     current_scale = 0.0
     for i in range(n):
-        if i == 0 or sig_vals[i] != sig_vals[i - 1] or current_scale == 0.0:
+        if i == 0 or sig_vals[i] != sig_vals[i - 1]:
+            current_scale = 0.0
+        scale = current_scale
+        if scale == 0.0:
             if sig_vals[i] != 0 and np.isfinite(pr_vals[i]) and pr_vals[i] > 0.0:
-                current_scale = alloc / pr_vals[i]
-            else:
-                current_scale = 0.0
-        target[i] = sig_vals[i] * current_scale
+                scale = alloc / pr_vals[i]
+                if tradable is None or tradable[i]:
+                    current_scale = scale
+        target[i] = sig_vals[i] * scale
 
     return pd.Series(target, index=signal.index)
 
@@ -150,6 +154,8 @@ def compute_target_units(
     alloc:          float,
     use_pyramiding: bool = True,
     contract_size: float = 1.0,
+    *,
+    tradable: np.ndarray | None = None,
 ) -> pd.Series:
     """
     Central dispatcher.  Returns target-unit series for any supported mode.
@@ -172,7 +178,7 @@ def compute_target_units(
         return scale_unit(signal, close, alloc, use_pyramiding, contract_size)
 
     if ht in ("signal_notional", "signal"):
-        return scale_signal_notional(signal, close, alloc, use_pyramiding, contract_size)
+        return scale_signal_notional(signal, close, alloc, use_pyramiding, contract_size, tradable=tradable)
 
     if ht in ("%_equity", "pct_equity"):
         return scale_pct_equity(signal, use_pyramiding)

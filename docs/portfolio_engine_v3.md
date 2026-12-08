@@ -17,6 +17,31 @@ supported. Carried-position risk uses simultaneous adverse symbol extrema as a
 conservative stress convention, not observed joint chronology. Missing ranges
 and ignored conditional feature columns now warn before an account runs.
 
+## Close-target portfolio input and return contracts
+
+On the default backend, direct, prepared and WFO paths resolve the same
+configuration. Omitting `contract_size` uses 1. Explicit `None` selects 1
+for crypto or 100 for stock. With funding enabled, omitting `funding_rate`
+uses 0 and explicit `None` uses 0.0001 per UTC 8-hour event. A supplied
+scalar or per-symbol rate overrides the default. Disable funding explicitly
+when the profile has no funding.
+
+The portfolio calendar can include bars without a quote for a symbol.
+Carried prices remain available to value positions. With the default
+zero-staleness policy, an order needs an observed close for its symbol.
+`signal_notional` fixes the units for each signal at its first eligible
+execution price. An earlier valuation mark can represent the pending target.
+`target_units` preserves the submitted units where supported. Nautilus
+package orders use the matching instrument's observed bar, and the portfolio
+report uses the declared calendar for valuation.
+
+`return_contract="positive_capital_prefix_v1"` includes the return into
+zero or negative equity. Subsequent bar returns are unavailable (`NaN`),
+and periodic statistics and CAGR use only the valid prefix. WFO meta
+observations record the sample size and mark capital exhaustion as censored. The full equity,
+PnL, position and turnover paths remain available. Gross leverage and net
+exposure ratios are unavailable at valuations with zero or negative equity.
+
 ## Account Correctness Repair (2026-10-21)
 
 The [account repair and migration report](portfolio_review/REPAIR_REPORT.md)

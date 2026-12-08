@@ -70,7 +70,8 @@ from .core.fill_replay_v2 import (
     run_fill_replay_v2_native,
 )
 from .core.market_tape import PreparedMarketTape, prepare_market_tape
-from .core.preprocessor import PreparedMarketArrays, slice_prepared_market_arrays
+from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
+from .core.preprocessor import PreparedMarketArrays, align_portfolio_prices, slice_prepared_market_arrays
 from .core.market_calendar_v2 import (
     CalendarPolicyV2,
     MissingObservationPolicyV1,
@@ -4770,7 +4771,7 @@ class QuantBTEndpoint:
             lows=lows,
             datetime_index=datetime_index,
             symbols=symbol_list,
-            preserve_observations=backend in {"native_portfolio", "legacy_portfolio", "legacy"},
+            preserve_observations=True,
         )
         if backend == "nautilus":
             native_reference = PortfolioBacktestEngine(
@@ -4798,13 +4799,23 @@ class QuantBTEndpoint:
                 report_level=self.config.report_level,
             ).result
             target_units = native_reference.metadata["target_units_report"].reindex(columns=symbol_list)
+            marks, bar_highs, bar_lows, observed = align_portfolio_prices(close_map, high_map, low_map, symbol_list, idx)
+            frames = _frames_from_symbol_maps(observed, bar_highs, bar_lows, symbol_list)
+            for symbol, frame in frames.items():
+                has_bar = np.isfinite(frame["close"]) & (frame["close"] > 0.0)
+                bars = frame.loc[has_bar].copy()
+                for column in ("high", "low"):
+                    bars[column] = bars[column].fillna(bars["close"])
+                frames[symbol] = bars
             orders = _build_portfolio_orders_from_target_units_for_nautilus(
                 target_units=target_units,
+                market_frames=frames,
                 symbols=symbol_list,
                 tag=f"portfolio:{self.config.sizing if self.config.sizing else 'signal_notional'}",
             )
             result = self._run_nautilus_package_orders(
-                data=_frames_from_symbol_maps(close_map, high_map, low_map, symbol_list),
+                data=frames,
+                valuation_closes=marks,
                 orders=orders,
                 symbols=symbol_list,
                 params={
@@ -4815,6 +4826,9 @@ class QuantBTEndpoint:
                     "order_count_input": len(orders),
                 },
             )
+            result.returns = pd.Series(capital_prefix_returns(result.equity.to_numpy(dtype=np.float64)),
+                                       index=result.equity.index, name=result.returns.name)
+            result.metadata["return_contract"] = POSITIVE_CAPITAL_PREFIX
             result.metadata["engine"] = "nautilus_portfolio_matrix"
             result.metadata["native_portfolio_reference_final_equity"] = float(native_reference.equity.iloc[-1])
             from .reporting import build_portfolio_nautilus_validation_report
@@ -4861,10 +4875,14 @@ class QuantBTEndpoint:
         self._store_result(self.engine.result)
         return self.result
 
-    def _run_nautilus_package_orders(self, data, orders, symbols, params):
+    def _run_nautilus_package_orders(self, data, orders, symbols, params, *, valuation_closes=None):
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
         from .core.nautilus_liquidity import is_native_candle_profile
         if is_native_candle_profile(self.config.execution_contract):
+            if valuation_closes is not None and any(
+                not data[symbol].index.equals(valuation_closes[symbol].index) for symbol in symbols
+            ):
+                raise ValueError("native vertex portfolio requires an observed bar at every declared close")
             from .core.portfolio_validation import validate_gross_cross_account
             validate_gross_cross_account(self.config.account)
             if self.config.nautilus_depth_config is not None or self.config.use_funding:
@@ -4926,6 +4944,7 @@ class QuantBTEndpoint:
                 data=data,
                 symbols=symbols,
                 account=self.config.account,
+                valuation_closes=valuation_closes,
                 metadata={
                     "backend": "nautilus",
                     "engine": "nautilus_package_orders_preflight_rejected",
@@ -4941,6 +4960,7 @@ class QuantBTEndpoint:
             orders=run_orders,
             symbols=symbols,
             params=run_params,
+            _valuation_closes=valuation_closes,
         )
 
     def _store_result(self, result):
@@ -6629,17 +6649,22 @@ def _prepared_native_event_open_volume_arrays(data, idx: pd.DatetimeIndex, symbo
     )
 
 
-def _empty_nautilus_preflight_result(data, symbols, account: AccountConfig, metadata: Dict) -> BacktestResultV2:
+def _empty_nautilus_preflight_result(
+    data, symbols, account: AccountConfig, metadata: Dict, *, valuation_closes=None,
+) -> BacktestResultV2:
     symbol_list = list(symbols)
     if not symbol_list:
         raise ValueError("symbols are required for empty Nautilus preflight result")
-    first = data[symbol_list[0]]
+    first = (valuation_closes if valuation_closes is not None else data)[symbol_list[0]]
     idx = _ensure_utc_index(first.index)
     equity = pd.Series(float(account.initial_capital), index=idx, name="equity")
     returns = pd.Series(0.0, index=idx, name="returns")
     positions = pd.DataFrame({f"Position_{symbol}": 0.0 for symbol in symbol_list}, index=idx)
     closes = {}
     for symbol in symbol_list:
+        if valuation_closes is not None:
+            closes[f"Close_{symbol}"] = valuation_closes[symbol]
+            continue
         frame = data[symbol]
         close = frame["close"] if "close" in frame else frame["Close"]
         close = close.copy()
@@ -6893,6 +6918,7 @@ def _build_portfolio_orders_for_nautilus(
 
 def _build_portfolio_orders_from_target_units_for_nautilus(
     target_units: pd.DataFrame,
+    market_frames: FrameMap,
     symbols,
     tag: str,
 ) -> tuple[OrderIntent, ...]:
@@ -6904,7 +6930,7 @@ def _build_portfolio_orders_from_target_units_for_nautilus(
         if symbol not in target:
             raise ValueError(f"target_units missing symbol {symbol!r}")
         prev = 0.0
-        for ts, value in target[symbol].fillna(0.0).items():
+        for ts, value in target[symbol].reindex(market_frames[symbol].index).fillna(0.0).items():
             current = float(value)
             delta = current - prev
             if abs(delta) > 1e-12:

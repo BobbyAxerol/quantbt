@@ -16,10 +16,12 @@ import pandas as pd
 
 from ..core.preprocessor import (
     PreparedMarketArrays,
+    align_portfolio_prices,
     align_series,
     build_arrays,
     build_market_arrays,
     build_signal_matrix,
+    build_tradable_matrix,
     market_data_signature,
     prepare_funding,
     validate_datetime,
@@ -56,7 +58,6 @@ from ..core.arbitrage import (
 )
 from ..core.basket import build_frozen_basket_orders
 from ..core.orders import OrderIntent
-from ..core.preprocessor import build_tradable_matrix
 from ..core.schema import OrderSide
 from ..core.target_intents import StaticDcaTargetStepV1, StaticTargetTapeV1, compile_static_dca_target_tape
 from ..preparation.native_execution import NativeExecutionPreparationCache
@@ -391,11 +392,9 @@ class NativeVectorizedBackend:
         """
         idx = validate_datetime(datetime_index)
         symbol_list = symbols or list(closes.keys())
-        close_dict = align_series(closes, symbol_list, idx)
         high_low_source = self._high_low_source(highs, lows)
         self._warn_high_low_fallback(high_low_source)
-        high_dict = align_series(highs, symbol_list, idx, fallback=close_dict)
-        low_dict = align_series(lows, symbol_list, idx, fallback=close_dict)
+        close_dict, high_dict, low_dict, _ = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
         funding_dict = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbol_list, idx)
         market = build_market_arrays(
             symbols=symbol_list,
@@ -446,11 +445,9 @@ class NativeVectorizedBackend:
                 "Numba remains the frozen target-units compatibility route"
             )
 
-        close_dict = align_series(closes, symbol_list, idx)
         high_low_source = self._high_low_source(highs, lows)
         self._warn_high_low_fallback(high_low_source)
-        high_dict = align_series(highs, symbol_list, idx, fallback=close_dict)
-        low_dict = align_series(lows, symbol_list, idx, fallback=close_dict)
+        close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
         target_dict = align_series(
             target_units,
             symbol_list,
@@ -492,7 +489,7 @@ class NativeVectorizedBackend:
             _target_kind=_target_kind,
             _equity_fraction=_equity_fraction,
             _retain_account_attribution=_retain_account_attribution,
-            tradable_mask=build_tradable_matrix(closes, idx, symbol_list, closes_m),
+            tradable_mask=build_tradable_matrix(observed, idx, symbol_list, closes_m),
         )
 
     def run_target_notionals(
@@ -968,7 +965,6 @@ class NativeVectorizedBackend:
             idx = validate_datetime(datetime_index)
         symbol_list = symbols or list(positions.keys())
         pos_dict = None if raw_signal_matrix is not None else align_series(positions, symbol_list, idx, fill_val=0.0)
-        close_dict = None if market_arrays is not None else align_series(closes, symbol_list, idx)
         high_low_source = "prepared_market_arrays" if market_arrays is not None else self._high_low_source(highs, lows)
         if market_arrays is None:
             self._warn_high_low_fallback(high_low_source)
@@ -976,8 +972,7 @@ class NativeVectorizedBackend:
 
         if ht in ("signal_notional", "signal"):
             if market_arrays is None:
-                high_dict = align_series(highs, symbol_list, idx, fallback=close_dict)
-                low_dict = align_series(lows, symbol_list, idx, fallback=close_dict)
+                close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
                 funding_dict = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbol_list, idx)
                 closes_m, highs_m, lows_m, signals_m, funding_m, is_funding = build_arrays(
                     symbols=symbol_list,
@@ -989,6 +984,7 @@ class NativeVectorizedBackend:
                     funding_dict=funding_dict,
                 )
             else:
+                observed = closes
                 if market_arrays.signature != market_data_signature(idx, symbol_list):
                     raise ValueError("prepared market arrays do not match datetime_index/symbols")
                 closes_m = market_arrays.closes
@@ -1002,6 +998,7 @@ class NativeVectorizedBackend:
                     signals_m = np.ascontiguousarray(raw_signal_matrix, dtype=np.float64)
                     if signals_m.shape != closes_m.shape:
                         raise ValueError("raw_signal_matrix shape does not match prepared market arrays")
+            tradable = build_tradable_matrix(observed, idx, symbol_list, closes_m)
             allocs = np.array([alloc[s] for s in symbol_list], dtype=np.float64)
             target_m = scale_signal_notional_matrix(
                 signals=signals_m,
@@ -1009,6 +1006,7 @@ class NativeVectorizedBackend:
                 allocs=allocs,
                 use_pyramiding=use_pyramiding,
                 contract_sizes=self._per_symbol_array(contract_size, symbol_list, default=1.0),
+                tradable=tradable,
             )
             return self._run_target_arrays(
                 idx=idx,
@@ -1029,10 +1027,12 @@ class NativeVectorizedBackend:
                 min_notional=min_notional,
                 high_low_source=high_low_source,
                 _scalar_score_trading_days=_scalar_score_trading_days,
-                tradable_mask=build_tradable_matrix(closes, idx, symbol_list, closes_m),
+                tradable_mask=tradable,
             )
 
-        if close_dict is None:
+        if market_arrays is None:
+            close_dict, _, _, _ = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
+        else:
             close_dict = {
                 symbol: pd.Series(market_arrays.closes[:, j], index=idx, name=symbol)
                 for j, symbol in enumerate(symbol_list)
@@ -1057,7 +1057,7 @@ class NativeVectorizedBackend:
         return self.run_target_units(
             datetime_index=idx,
             target_units=target_units,
-            closes=close_dict,
+            closes=closes if closes is not None else close_dict,
             highs=highs,
             lows=lows,
             funding_rate=funding_rate,
