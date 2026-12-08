@@ -87409,3 +87409,56 @@ riêng sau CI.
 [Core](../.github/workflows/ci.yml) · [Native](../.github/workflows/native.yml) ·
 [Nightly](../.github/workflows/native-nightly.yml) · [QMS](../.github/workflows/qms-candidate.yml) ·
 [Gói CI](../.maturin/next-07/hmd-candidate-001/ci-submission.json).
+
+<a id="next-07-portfolio-hmd-fixes"></a>
+
+## NEXT-07 · PF01/PF09 và dữ liệu Binance HMD
+
+**Scope và owner.** Gói bốn phát hiện đã duyệt trên nền `d2918f6`.
+Đã xác nhận các handoff Q121 `95d4679`, RI `3000958` và OMA `26aaa56`
+là tổ tiên. Q121 giữ sizing và trường phí kết quả. Data/benchmark giữ
+product identity và độ phủ nến phút. RI/APF và OMA nhận kết quả theo
+roster hồi quy chịu ảnh hưởng. MAC giữ biên nhận cho scope P02/P07.
+[Phạm vi, budget và overlap](../.maturin/next-07/domain-hmd-fixes-001/inventory.json) ·
+[Baseline P00](../.maturin/mac-v05/p00-review-001/candidate-observations.json).
+
+| Phần sửa | Exit local |
+| --- | --- |
+| **PF01 · `9170371`** | `native_portfolio` truyền multiplier theo từng instrument vào sizing hiện có cho `signal_notional` và `signal`. Ca gốc nhận 0,1 hợp đồng và NAV 2.001. Ca hai instrument long/short giữ notional 100/-100, đúng lot, fee và equity ở direct và prepared. |
+| **PF09 · `9170371`** | Public legacy result đưa chuỗi phí đã ghi vào `result.fees`. Ca gốc ghi 1,00 và 1,01, NAV 1.998,99. Chuỗi phí chuẩn khớp metadata và ca kiểm phí từng leg. |
+| **Completeness HMD · `eb598bc`** | SDK đọc theo tháng với đúng cột và khoảng UTC. Binance gộp một observation cho mỗi phút, kể cả bar vắt qua tháng. Thiếu phút giữa/cuối hoặc trùng phút bị từ chối. Gamma trong ca đủ dữ liệu đọc đúng close tại cuối bar. |
+| **Product HMD · `eb598bc`** | Hai route spot/perpetual từ chối mã quarterly dạng `PAIR_YYMMDD` trước khi gọi reader. Ca spot và perpetual hợp lệ giữ provenance theo manifest. |
+
+**Ứng viên `PASS_SCOPED`.** Source `eb598bc2c5e8ab9f913dd0f5ae0815656969b3dc`,
+tree `d2067bbb7fa6145b0521d8eb26d4c1ef8351ddd0`. Core 1.3.0 direct
+và sdist-built trùng SHA-256 `10527f58c7ed81959f20d510395a1444305a55f942c5f52b45b87a9dcc3556d9`.
+Core sdist `c293b10031a1213148d605a018430830fa1a845bdf59d2280248abe713936d87`.
+Native 0.4.5 CP312 wheel `071f32dca8581d9e020e224cd987697c5d6b3cc53d158b040543376b6b249dbe`,
+ELF `3719d91dd5233b5959808646a06093bc2f27db4eac7d14e8ab19667e543b9866`.
+Đối chiếu 862 thành phần core trùng byte và bốn phần tử đổi đúng scope.
+Cả hai role cài offline đều đạt phép thử PF01/PF09 đã tái hiện tại P00.
+[Biên nhận ứng viên](../.maturin/next-07/domain-hmd-fixes-001/candidate/qualification.json) ·
+[Oracle direct](../.maturin/next-07/domain-hmd-fixes-001/candidate/installed/direct-literal.json) ·
+[Oracle rebuilt](../.maturin/next-07/domain-hmd-fixes-001/candidate/installed/rebuilt-literal.json).
+
+**Kiểm dữ liệu và hồi quy.** Source đạt 125 ca portfolio và 56 ca HMD.
+Installed đạt 212 ca direct và 26 ca chọn lại trên rebuilt, gồm WFO
+off/shadow và prepared, RI/APF cutoff, rollback triangle, lifecycle và
+funding BAR1M. Tám cổng tĩnh Core đạt. Cả hai cặp đọc năm lát HMD đã
+đối chiếu độc lập trên manifest `7a9ce440811878069b4b2cfd74878e0ff3a22e27ad0e8203d375e742664a70e8`,
+publication `2026-12-08T06:37:51Z`. Đã giữ log lượt đầu fixture gamma
+sai giá close và lần tập hợp biên nhận vướng symlink của pytest. Các
+lượt kiểm sau đã đạt và giữ 33 tệp fixture/readback tổng hợp.
+[Portfolio JUnit](../.maturin/next-07/domain-hmd-fixes-001/candidate/installed/direct-portfolio.xml) ·
+[HMD JUnit](../.maturin/next-07/domain-hmd-fixes-001/candidate/installed/direct-hmd.xml) ·
+[Lát HMD](../.maturin/next-07/domain-hmd-fixes-001/candidate/installed/direct-data.json).
+
+**Cleanup và điểm trình duyệt.** Một slot `primus-build`. Build 9,54
+giây. Installed 141,33 giây, peak 415.480 KiB. Cleanup candidate tăng
+129.130.496 byte trống và 7.227 inode, kiểm 113 tệp bằng chứng. Sổ
+CI của `d2918f6` là biên nhận của mốc trước. Cổng source C02/E04 còn
+ghim `08d2aa9`, từ chối cả `d2918f6` và ứng viên mới. Cần ghim
+successor và review phạm vi các source guard trước khi đề nghị hosted
+CI. Các gate kinh tế MAC tiếp tục theo thứ tự trong unified plan.
+[Cleanup](../.maturin/next-07/domain-hmd-fixes-001/candidate/cleanup.json) ·
+[Đối chiếu cổng source](../.maturin/next-07/domain-hmd-fixes-001/candidate/hosted-source-guard.json).
