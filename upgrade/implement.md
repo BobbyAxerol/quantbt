@@ -87508,3 +87508,63 @@ làm mất một phía market-neutral, tradability, data alignment và cache
 identity rộng hơn. QMS/Core còn cổng C02/E04 ghim source `08d2aa9`.
 [Cleanup ứng viên](../.maturin/next-07/p00-domain-closures-001/candidate/cleanup.json) ·
 [Cổng source đã tái hiện](../.maturin/mac-v05/p00-followup-001/source-guard.xml).
+
+<a id="next-07-pre-mac-baseline-review"></a>
+
+## NEXT-07 · Rà điều kiện trước khi mở MAC V0.5
+
+**Goal và trạng thái · `OPEN_CONFIRMED_FINDINGS`.** Đối chiếu code,
+guide, sổ Q121/RI/OMA và journal sau bảy bản sửa, trên HEAD
+`18a6b94` và wheel source `f99691d`, tree
+`39ef182b23d37268ad432476d73d16322db7f5c6`, ELF `3719d91d…`.
+Kiểm bằng artifact đã ghim và bar tổng hợp trên endpoint thật.
+Q121 `95d4679`, RI `3000958` và OMA `26aaa56` là các handoff
+được kế thừa. Nhánh MAC ở `2e4f19a`, cửa vào P00 vẫn chờ.
+[Guide và điều kiện P00](#mac-v05-p00) ·
+[Biên nhận và owner](../.maturin/next-07/pre-mac-baseline-review-001/probe/review.json).
+
+| Guide và owner | Hành vi tại clock đã kiểm | Exit cần đóng trên NEXT-07 |
+| --- | --- | --- |
+| **P1 · PF08 / P01/P07 · Q121 market và risk** | Ở 02:00, B vắng cả bar. Direct, prepared và legacy mua hoặc bán 1 lot @100 bằng close từ 01:00. Ca mở có NAV 1.020 thay vì 1.000. Ca đóng có NAV 1.000 thay vì 1.020. Với long 8 mở ở close 01:00, bar vắng còn lặp Low 70 của 01:00, kích hoạt thanh lý ở 02:00 và đưa NAV 200 về 0. [Nguồn](../src/quantbt/endpoint.py#L6576) · [Đối chứng thanh lý](../.maturin/next-07/pre-mac-baseline-review-001/probe/stale-range-liquidation.json) | Giữ provenance quan sát khi align market. Bar vắng chặn rebalance và loại range cũ khỏi stress của bar mới. Kiểm mua, đóng, valuation, stress thật và sự tương đương giữa bar vắng với ô mark `NaN`. |
+| **P1 · PF08 / P07/P09 · Q121 prepared/WFO** | NaN của B ở bar đầy đủ làm đường NumPy nhanh từ chối cả rebalance. Direct đóng A @110, NAV 1.010. Prepared đóng A muộn @120, NAV 1.020. DataFrame và mapping cùng tái hiện, đối chứng zero khớp cả hai route. [Nguồn](../src/quantbt/endpoint.py#L6800) | Dùng chung quy tắc target `NaN` giữa packer chuẩn và fast path. Kiểm trực tiếp, prepared, WFO, target vô hạn và trường hợp bar market vắng. |
+| **P1 · PF02 / P07 · Q121 portfolio** | Hai phía đề nghị +1/−1. Lot step 2 của B loại chân short. Cả hai backend và prepared vẫn mở +1 A, NAV 1.010. Đối chứng hai chân đủ lot giữ NAV 1.000. [Nguồn](../src/quantbt/backends/native_portfolio.py#L240) | Kiểm khả năng tạo hai phía sau lượng tử hóa và admission. Chốt policy từ chối khi mở mới chỉ còn một phía, cùng xử lý giảm risk, residual và ca đối chứng đủ lot. |
+| **P1 · PF01/PF08 / P02/P07 · Q121 sizing** | `unit` ở native direct/prepared neo theo bar đầu. Hai bar đầu thiếu giá làm cả phiên giữ 0. Khi giá đầu hợp lệ là 100, legacy nhận 1 lot ngay bar đó và NAV đạt 1.010. Native giữ 1.000. [Nguồn](../src/quantbt/backends/native_portfolio.py#L452) | Neo theo quan sát đầu đủ điều kiện của từng symbol, đúng multiplier và lot. Kiểm prefix, first eligible bar và suffix mutation. |
+| **P1 · PF08 / P07/P09 · Q121 prepared/WFO** | API backend nhận lại market arrays có cùng hai đầu và số bar nhưng khác timestamp ở giữa. Lệnh mang clock 02:00 ghi giá 130 của 01:00, NAV 980. Prepare đúng lịch dùng 105, NAV 1.005. [Signature](../src/quantbt/core/preprocessor.py#L412) · [Cache scorer](../src/quantbt/endpoint.py#L6318) | Ràng buộc toàn bộ lịch và dữ liệu vào identity của state chuẩn bị. Test calendar collision, đổi giá cùng lịch, cache owner và WFO reset. |
+
+**Cổng source trước CI.** Trên đúng ứng viên, cả năm node kiểm source
+được chọn vào roster current. Kết quả là một pass, ba fail và một
+lỗi setup. Profile current còn ghim `08d2aa9`, trong khi ứng viên thêm
+25 và đổi 201 path được kiểm. Đóng bằng successor đã review, chạy lại
+roster Core/QMS và giữ phép từ chối bytes ngoài phạm vi. Các receipt
+lịch sử tiếp tục gắn với đúng source của chúng.
+[JUnit](../.maturin/next-07/pre-mac-baseline-review-001/probe/source-guard.xml) ·
+[Danh sách delta](../.maturin/next-07/pre-mac-baseline-review-001/probe/source-delta.json).
+
+**Độ phủ dùng lại.** Bốn ca CAU-10 và CAU-13 đạt trên wheel, gồm purge
+phi tuần tự, tiếp giáp protected interval, prefix witness và từ chối
+khi thiếu quyền producer. CAU-13 của producer bên ngoài vẫn cần chứng
+cứ của bên sinh tape. BAR1M opt-in đã có profile hai trader, ba
+settlement giao dịch và IOC trên market phụ trong giới hạn đã công bố.
+Q121 16.7–16.8/R08/ACC-12 rộng và R05 `INCONCLUSIVE` theo sổ. OMA
+giữ 23 ID và ba exit nhóm. RI giữ 29 signoff, gồm bảy hàng cần hosted
+evidence của ứng viên khi áp dụng. Đóng từng claim bằng đúng scope đã
+duyệt.
+[Causal JUnit](../.maturin/next-07/pre-mac-baseline-review-001/probe/causality.xml) ·
+[Sổ Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md#next-07-readiness-and-remaining-claims) ·
+[BAR1M](../docs/ohlcv_execution.md#two-trading-accounts-and-a-third-traded-settlement) ·
+[Authority OMA](../docs/upgrades/oma/NEXT07_AUTHORITY_CROSSWALK.md) ·
+[Step 58 RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--exact-candidate-and-claim-scope).
+
+**Gói đóng trước khi vào MAC.** Xử lý provenance market trước, sau đó
+sizing, kiểm trung tính sau lượng tử hóa và đồng nhất direct/prepared.
+Review source guard theo delta cuối. Exit gồm oracle dương và đối chứng
+lỗi cho năm nhóm trên hai core role cùng ELF, hồi quy sizing/ledger/WFO
+chịu ảnh hưởng, exact source gate và cleanup. Xác nhận base và phạm vi
+còn mở theo claim trước khi bắt đầu P00.
+
+**Budget và cleanup của lượt rà.** Tổng 29,83 giây, peak 314.052 KiB.
+Giữ 91 tệp fixture causal và log lần gọi đầu dùng cờ của wrapper
+cho pytest. Lượt source guard chạy lại dùng bộ chọn đúng. Cleanup
+thu hồi quan sát 25.804.800 byte và 1.069 inode, kiểm 119 tệp giữ lại.
+[Inventory](../.maturin/next-07/pre-mac-baseline-review-001/inventory.json) ·
+[Cleanup](../.maturin/next-07/pre-mac-baseline-review-001/probe/cleanup.json).
