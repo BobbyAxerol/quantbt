@@ -86967,6 +86967,35 @@ profile. Ghim owner và tiêu chí xử lý từng gap khi khóa P00.
 [Inventory](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/inventory.json) ·
 [Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/cleanup.json).
 
+<a id="mac-v05-p00-domain-closure-evidence"></a>
+
+#### P00 · Kế thừa biên nhận sửa bảy phát hiện trên NEXT-07
+
+**Phạm vi và owner.** Các bản sửa được nghiệm thu local trên source
+`f99691dfcf81a8e38ef9ab88ae8c6dae15a452e4`, tree
+`39ef182b23d37268ad432476d73d16322db7f5c6`. P00 nhận baseline fail và
+candidate pass theo đúng profile close-target hoặc gamma hedge đã kiểm.
+Q121 sở hữu ledger và route, data/options sở hữu giá hedge, RI/APF đọc
+funding qua trường kết quả chuẩn.
+[Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
+[Plan NEXT-07](../../next-07-bar1m-cross-pool-delay/upgrade/implement.md#next-07-p00-domain-closures).
+
+| Ô ma trận | Evidence được kế thừa | Exit còn lại theo guide |
+| --- | --- | --- |
+| **PF05/PF04 · P05/P07/P08** | Admission tại close từ chối trước phí khi equity bằng MM dương. Khi MMR 0, NAV −120 được giữ, giảm vị thế từ 8 về 0 và giới hạn reduce-only vẫn có hiệu lực sau khi mark hồi phục. | Các profile margin, closeout và debt rộng hơn giữ oracle riêng. |
+| **PF02/PF06 · P07/P13** | Market-neutral legacy một phía giữ vị thế 0. Chuỗi funding chuẩn khớp debit/credit +2/−2 và NAV 998/1.002 ở fixing đã kiểm. | P07 kiểm phía đối ứng có thể mất do lot/admission và residual. P13 giữ ma trận readback theo từng profile. |
+| **PF08 · P01/P07/P09** | Direct và prepared dùng cùng thứ tự, báo lỗi khi symbol thừa, thiếu hoặc trùng. WFO giữ parity prepared/scalar trong roster đã kiểm. | P01/P09 giữ các ca cost/schema, lịch sparse, dữ liệu về muộn và prepared fingerprint theo guide. |
+| **HMD gamma · P00/P01** | Spot và perpetual yêu cầu bar đã đóng tại cutoff. Thiếu giờ 02:00 dừng trước hedge. Ca đủ dùng 120.000, NAV 100.080. | Tái dùng fixture cho route HMD tương đương và ghi provenance của từng loại dữ liệu khi khóa scope. |
+
+**Biên nhận và trạng thái.** Core wheel trực tiếp và wheel dựng từ
+sdist trùng hash. Cả hai role dùng ELF CP312 đã ghim và đạt 309/57 ca
+tương ứng. Tám cổng tĩnh đạt, cleanup xác minh artifact và log đã giữ.
+Việc khóa mandatory/optional/refusal, source binding toàn ma trận
+và review phạm vi vẫn thuộc exit P00. Cổng source C02/E04 giữ
+trạng thái mở theo biên nhận `08d2aa9` đã ghi ở trên.
+[Ứng viên](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/p00-domain-closures-001/candidate/qualification.json) ·
+[Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/p00-domain-closures-001/candidate/cleanup.json).
+
 <a id="mac-v05-p01"></a>
 
 ### P01 · Canonical inputs, identity và chi phí
