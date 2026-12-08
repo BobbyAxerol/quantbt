@@ -87765,3 +87765,61 @@ owner Q121. Chứng cứ venue/parity thuộc OMA và các owner dữ liệu.
 [Sổ Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md#next-07-readiness-and-remaining-claims) ·
 [Sổ OMA](../docs/upgrades/oma/NEXT07_AUTHORITY_CROSSWALK.md) ·
 [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--exact-candidate-and-claim-scope).
+
+<a id="next-07-pre-ci-execution-domain-review"></a>
+
+## NEXT-07 · Rà matching, TIF, basket, algo và ledger trước CI
+
+**Goal · `REVIEW_COMPLETE_REPAIRS_OPEN`.** Rà các route public theo
+giờ có quyền khớp, phần dư, phí, cash, vị thế, margin và đọc lại kết quả.
+Ứng viên `9d49cf3426e7b20f0a3b7bbc5bddc4598654128e`, tree
+`9fd61872ee5fcb3d52a54d0ebb66a14eeca6ff41`, runtime `e016fce`.
+Core direct trùng byte với wheel dựng từ sdist, dùng native ELF
+`3719d91d…` trên CPython 3.12.13. Đối chiếu các tip Q121 `95d4679`,
+OMA `26aaa56`, RI `3000958` và MAC `f83590b`. Q121 giữ planner và
+ledger, OMA giữ quyền khớp theo profile, RI/APF kiểm readback, MAC dùng
+kết quả theo phase. [Biên nhận](../.maturin/next-07/pre-ci-execution-domain-review-001/review.json) ·
+[Guide OHLC](../docs/ohlcv_execution.md#limit-entry-and-a-tp-in-the-same-candle) ·
+[Guide algo](../docs/upgrades/q121-10/policy_examples.md) ·
+[Guide basket](../docs/pair_basket_guide.md) ·
+[Guide MAC V0.5](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md).
+
+| Phần đã kiểm | Kết quả trên ứng viên |
+| --- | --- |
+| Wick, OCO và lifecycle V4/V5/BAR1M | 415 ca. 32 đối chứng mới với long/short, OHLC/OLHC và đảo thứ tự TP/SL khớp oracle độc lập. 12 ca OCO sát maintenance khớp điểm thanh lý 80, stop 90 thoát trước và TP 105 có thể thoát trước wick tùy path. |
+| Matching, limit và TIF | 341 ca. Một ca kết hợp cùng book xác nhận post-only crossing bị từ chối, FOK thiếu một lot giữ depth, IOC sau đó nhận bốn lot ở 100/101, GTC post-only nhận hai lot maker từ print. Phí `3/3/1`, cash 19.393, base 6 và NAV 19.993. |
+| Algo, chase và protection | 621 ca. Chỉ lùi clock nhận BBO từ t6 sang t12 làm maker fill t10 biến mất, cash giữ 20.000. Nhận BBO t6 cho `5 @100`, phí maker 1 và cash 19.499. |
+| Basket và giao dịch atomic | 833 ca, gồm native package, shared budget, quote FOK, rollback và triangle. Probe riêng xác nhận các lỗi ở đường basket theo signal trong bảng dưới. |
+| Ledger, margin và reconcile | 350 ca, gồm funding, restore, oracle FIFO, hedge side, pool, OKX credit và Binance closeout. Một ca yêu cầu native PyPI được chạy riêng và đạt phép từ chối trước khi tạo owner với ELF phát hành đã ghim. |
+
+Tổng 2.560 ca trên ứng viên, 16 ca archive được bỏ qua theo roster.
+Lượt ghép đầu có 96 lỗi setup ở census Python vì harness nạp ELF và
+thiếu cờ chạy riêng. Lượt tách đúng môi trường đạt 96/96, gồm 117 lượt
+gọi thành công và 23 preflight lưu capture. Lỗi cài wheel đầu do cách
+truyền đối số được giữ log. Tổng probe bổ sung có 67 đối chứng với
+49 kết quả khớp và 18 kết quả lệch, gồm các cách tái hiện cùng nguyên nhân.
+[JUnit và ca archive](../.maturin/next-07/pre-ci-execution-domain-review-001/review.json).
+
+| Owner và độ ưu tiên | Phát hiện đã tái hiện | Exit sửa |
+| --- | --- | --- |
+| Q121/OMA · P1 · Basket và bar vắng | Python/Rust bán ETH `1,1 @100` lúc 08:00 dù thiếu bar ETH. Nautilus cũng khớp ở 100. Biểu diễn cùng mốc bằng NaN làm cả basket đứng ngoài. [Ingress](../src/quantbt/endpoint.py#L4110) · [Hai cách biểu diễn](../.maturin/next-07/pre-ci-execution-domain-review-001/state-boundaries.json) | Giữ mask quan sát theo chân và calendar thật trước khi sizing, sinh lệnh và stress. Ca missing/NaN đồng nhất, thiếu một chân có disposition minh bạch theo policy. |
+| Q121 · P1 · Gross basket | Budget 2.200 và multiplier `10/1` cho gross thực 12.100, lượng `+11/−11` và NAV 21.100. Oracle `+2/−2`, gross 2.200 và NAV 20.200. Python/Rust khớp nhau ở kết quả sai. [Sizing](../src/quantbt/core/basket.py#L186) · [Probe](../.maturin/next-07/pre-ci-execution-domain-review-001/probe.json) | Dùng multiplier thực của từng leg trong gross, khớp lot step, phí, initial margin và báo cáo số hợp đồng. |
+| Q121 · P1 · Unwind basket | Vốn 150, BTC mở long 1 và ETH short bị từ chối. Signal về 0 đóng BTC nhưng mua mới ETH 1. [Planner](../src/quantbt/core/basket.py#L83) · [Vị thế và fill](../.maturin/next-07/pre-ci-execution-domain-review-001/probe.json) | Dùng fill thực của cùng account để đóng và đổi target, kiểm partial, reject, reduce-only và residual. Với `ALL_OR_NONE` route cũ, code hiện chỉ giữ nhãn và vẫn có fill một chân. Guard rõ ràng hoặc dùng owner atomic đã nghiệm thu. |
+| OMA/Q121 · P1 · Volume Nautilus | `basket()` và `portfolio()` ghi đè volume 1.000 bằng 0. Cùng lệnh IOC 1 lot khớp 0,001 qua hai façade và đủ 1 lot qua adapter nhận OHLCV gốc. Đối chứng volume 0 cho đúng kết quả 0,001. [Chuẩn hóa](../src/quantbt/endpoint.py#L6617) · [Volume và fill](../.maturin/next-07/pre-ci-execution-domain-review-001/volume-control.json) | Giữ OHLCV thuộc bar thực, giữ close-target clock, kiểm IOC/FOK và immutable provenance volume. |
+| OMA/Q121/RI · P1 · Calendar Nautilus | Hoán vị 08:00 và 09:00 trong lịch portfolio làm Nautilus mua tại 09:00 @125 thay vì 08:00 @120. Ledger theo lịch lùi giờ, phí và NAV đổi. Native portfolio cho kết quả như lịch chuẩn. [Portfolio ingress](../src/quantbt/endpoint.py#L4725) · [Ledger](../.maturin/next-07/pre-ci-execution-domain-review-001/state-boundaries.json) | Chuẩn hóa calendar một lần trước planner, adapter và projection. Kiểm thứ tự, trùng mốc, fill, phí và NAV theo close đúng. |
+| Q121/WFO · P1 · Sizing bar khởi tạo | Bar đầu giá 80 chỉ khởi tạo account. Cả ba backend vẫn neo allocation 100 vào đó, rồi khớp 1,25 ở close 100, NAV 1.025. Theo quy tắc first eligible, oracle là 1 lot và NAV 1.020. [Kernel](../src/quantbt/core/engine.py#L779) · [Probe](../.maturin/next-07/pre-ci-execution-domain-review-001/probe.json) | Ghim chính sách bar khởi tạo trong mask sizing. Kiểm direct/prepared/scorer, gap đầu phiên và `target_units` trên thời điểm thực thi đầu tiên. |
+
+**Budget và cleanup.** Một slot `primus-build`, một luồng số và các
+fixture tổng hợp. Lượt roster 297,70 giây, peak 601.044 KiB.
+Thu hồi quan sát 51.462.144 byte và 1.978 inode. Xác minh 502 tệp
+giữ lại và hash cặp artifact sau cleanup.
+[Inventory](../.maturin/next-07/pre-ci-execution-domain-review-001/inventory.json) ·
+[Cleanup](../.maturin/next-07/pre-ci-execution-domain-review-001/cleanup.json).
+
+**Gói sửa để duyệt trước CI.** Chốt market observations/calendar/volume
+và công thức sizing rồi nối unwind với actual fills của ledger hiện có.
+Đóng bằng oracle trên hai vai trò Core và companion phù hợp, chạy lại
+OCO/limit/TIF, basket/atomic, reconcile và checkpoint chịu ảnh hưởng.
+Trình lại SHA/tree khi exit local đạt. Các phạm vi queue và latency venue,
+liquidation theo profile, 16.7–16.8/R08/ACC-12 và RI signoff tiếp tục
+theo các sổ đã ghim.
