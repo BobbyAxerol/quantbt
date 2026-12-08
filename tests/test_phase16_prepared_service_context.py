@@ -398,3 +398,17 @@ def test_portfolio_wfo_cache_keys_use_full_window_calendar():
         assert scorer.prepared_cache_metadata()["market_cache_misses"] == 3
     finally:
         scorer.release_prepared_state()
+
+
+def test_nautilus_portfolio_retains_the_declared_calendar_for_flat_targets():
+    index = pd.date_range("2026-01-01", periods=4, freq="h", tz="UTC")
+    calendar = index[1:3]
+    symbol = "BTCUSDT-PERP.BINANCE"
+    endpoint = QuantBTEndpoint.portfolio(backend="nautilus", use_funding=False)
+    result = endpoint.backtest(
+        data={symbol: _close_market(index, 100.)},
+        positions=pd.DataFrame({symbol: 0.}, index=calendar),
+        datetime_index=calendar,
+    )
+    assert result.metadata["orders_count"] == 0
+    assert result.equity.index.equals(calendar)

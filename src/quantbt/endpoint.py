@@ -4755,15 +4755,6 @@ class QuantBTEndpoint:
             validate_portfolio_payload(positions, _infer_datetime_index(positions, None), declared_symbols or ())
         pos_map = _positions_to_map(positions)
         pos_map = {symbol: pos_map[symbol] for symbol in symbol_list}
-        close_map, high_map, low_map, idx, _ = _normalize_symbol_data(
-            data=data,
-            closes=closes,
-            highs=highs,
-            lows=lows,
-            datetime_index=datetime_index,
-            symbols=symbol_list,
-            preserve_observations=True,
-        )
         if (
             self.config.mode.lower().strip() == "walk_forward"
             and self.config.walkforward_target_mode.lower().strip() == "portfolio"
@@ -4772,6 +4763,15 @@ class QuantBTEndpoint:
             backend = "native_portfolio"
         else:
             backend = _resolve_backend(self.config)
+        close_map, high_map, low_map, idx, _ = _normalize_symbol_data(
+            data=data,
+            closes=closes,
+            highs=highs,
+            lows=lows,
+            datetime_index=datetime_index,
+            symbols=symbol_list,
+            preserve_observations=backend in {"native_portfolio", "legacy_portfolio", "legacy"},
+        )
         if backend == "nautilus":
             native_reference = PortfolioBacktestEngine(
                 positions=pos_map,
