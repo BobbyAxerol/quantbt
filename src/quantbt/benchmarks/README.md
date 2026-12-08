@@ -105,7 +105,9 @@ primus-build -- "$HMD_PYTHON" -m quantbt.benchmarks.gamma_scalping_backtestsampl
   prices become usable at the bar close. Each aggregated Binance bar requires
   complete one-minute input. Concrete quarterly symbols are rejected on the
   spot and perpetual paths. The report records the manifest and price source,
-  including any fallback to the option snapshot index.
+  including a whole-run fallback to the option snapshot index if the initial
+  HMD close is missing. Once using HMD, the run stops if any option snapshot
+  lacks its latest completed hedge bar.
 - Cython/C++ should only be considered after a larger profile shows pure
   kernels, not pandas/tape/report facade work, dominating runtime.
 

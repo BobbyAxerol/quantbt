@@ -185,6 +185,40 @@ def test_gamma_uses_the_last_completed_hedge_bar(sdk):
         load_underlying_prices_for_chain(chain, source="spot", timeframe="1h")
 
 
+@pytest.mark.parametrize("source,reader", (("spot", "CryptoBinanceSpot1m"), ("perp", "CryptoBinance1m")))
+def test_gamma_rejects_missing_hedge_hour_after_first_price(sdk, source, reader):
+    from quantbt import GammaScalpingConfig, OptionHedgeConfig, QuantBTEndpoint, build_gamma_scalping_strategy_run
+    from tests.options.test_strategy_adapter_contract import _gamma_chain_and_registry
+
+    chain, registry = _gamma_chain_and_registry()
+    snapshots = pd.date_range("2026-01-01T01:00Z", periods=3, freq="h")
+    timestamp_map = dict(zip(sorted(chain["timestamp_ns"].unique()), snapshots.as_unit("ns").asi8))
+    chain["timestamp_ns"] = chain["timestamp_ns"].map(timestamp_map)
+    chain = chain.sort_values(["timestamp_ns", "instrument_id"])
+    minute_frame = minute_bars("2026-01-01T00:00", 180, "BTCUSDT")
+    for field in ("open", "high", "low", "close"):
+        minute_frame[field] = [100_000.] * 60 + [120_000.] * 60 + [110_000.] * 60
+
+    sdk.frames[reader] = minute_frame
+    underlying, _ = load_underlying_prices_for_chain(chain, source=source, timeframe="1h")
+    run = build_gamma_scalping_strategy_run(
+        chain, registry, GammaScalpingConfig(hedge_policy=OptionHedgeConfig(policy="fixed_threshold", threshold=.01)),
+    )
+    endpoint = QuantBTEndpoint.options(
+        initial_capital=100_000., reporting_currency="USD", initial_balances={"USD": 100_000.}, fee_rate=0.,
+    )
+    result = endpoint.backtest(
+        chain=chain, instruments=registry, strategy_run=run, underlying=underlying,
+        net_option_delta=pd.Series([.1, .2, 0.], index=snapshots),
+    )
+    assert result.hedge_report["underlying_price"].tolist() == [100_000., 120_000., 110_000.]
+    assert result.equity.iloc[-1] == pytest.approx(100_080.)
+
+    sdk.frames[reader] = minute_frame.drop(index=range(60, 120))
+    with pytest.raises(ValueError, match=r"missing the completed hedge bar at 2026-01-01T02:00:00\+00:00"):
+        load_underlying_prices_for_chain(chain, source=source, timeframe="1h")
+
+
 def test_qms_registrations_bind_both_historical_symbols(sdk, monkeypatch, tmp_path):
     from tools import qms_e04_study, qms_e05_source_guard, qms_real_review
 
