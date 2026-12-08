@@ -3077,6 +3077,8 @@ Sizing semantics:
   `equity * alloc_per_trade`;
 - `target_notional`: input matrix is signed notional;
 - `target_units`: input matrix is explicit contracts/units.
+- `unit`: per-symbol allocation is converted to contracts at the first
+  eligible execution price and stays anchored there.
 
 `risk_parity` uses inverse rolling volatility from close returns
 (`risk_lookback`, default `60`). `beta_neutral` uses optional
@@ -3128,6 +3130,11 @@ Tradability and missing-data policy:
   Its stress evaluation uses that mark for the missing range;
 - `market_neutral` requires both long and short sides. If one side is missing,
   the target is zeroed instead of becoming accidental directional exposure;
+- if lot rounding would leave only one side on a risk-increasing
+  market-neutral rebalance, admission rejects the rebalance before posting.
+  A rebalance that only reduces existing positions can leave residual
+  exposure, which is reported from accepted quantities;
+- a `NaN` in a target cell supplies a flat target. Infinite targets are invalid.
 - `risk_parity` is causal: rolling volatility uses only past/current close
   returns and warm-up bars with insufficient observations target zero exposure.
 

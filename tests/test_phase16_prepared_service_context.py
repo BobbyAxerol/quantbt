@@ -249,3 +249,70 @@ def test_portfolio_can_value_off_grid_observation_without_executing_at_it():
     result = _close_portfolio(data, positions, "prepared")
     np.testing.assert_allclose(result.positions["Position_B"], [0., 1., 1., 0.])
     np.testing.assert_allclose(result.equity, [1000., 1000., 1004., 1010.])
+
+
+@pytest.mark.parametrize("route", ("direct", "prepared", "legacy"))
+def test_portfolio_unit_anchors_at_first_eligible_mark(route):
+    index = pd.date_range("2026-01-01", periods=5, freq="h", tz="UTC")
+    observed = pd.DatetimeIndex([index[0] - pd.Timedelta(minutes=30), *index[2:]])
+    data = {"A": _close_market(index, 100.), "B": _close_market(observed, [80., 100., 110., 110.])}
+    targets = pd.DataFrame({"A": 0., "B": [1., 1., 1., 1., 0.]}, index=index)
+    result = _close_portfolio(data, targets, route, hedge_type="unit", contract_size={"A": 1., "B": 2.})
+    np.testing.assert_allclose(result.positions["Position_B"], [0., 0., .5, .5, 0.])
+    np.testing.assert_allclose(result.equity, [1000., 1000., 1000., 1010., 1010.])
+    assert result.closes["Close_B"].iloc[0] == 80.
+
+
+@pytest.mark.parametrize("representation", ("frame", "mapping"))
+def test_portfolio_nan_target_is_flat_on_direct_and_prepared_routes(representation):
+    index = pd.date_range("2026-01-01", periods=4, freq="h", tz="UTC")
+    a = _close_market(index, [100., 100., 110., 120.])
+    data = {"A": a, "B": _close_market(index, 100.)}
+    positions = pd.DataFrame({"A": [0., 1., 0., 0.], "B": [0., 0., np.nan, 0.]}, index=index)
+    source = positions if representation == "frame" else {name: positions[name] for name in positions}
+    direct = _close_portfolio(data, source, "direct", hedge_type="target_units")
+    prepared = _close_portfolio(data, source, "prepared", hedge_type="target_units")
+    np.testing.assert_allclose(direct.positions["Position_A"], [0., 1., 0., 0.])
+    assert direct.equity.iloc[-1] == 1010.
+    pd.testing.assert_frame_equal(prepared.positions, direct.positions)
+    pd.testing.assert_series_equal(prepared.equity, direct.equity)
+    assert pd.isna(positions.loc[index[2], "B"])
+
+
+@pytest.mark.parametrize("route", ("direct", "prepared", "legacy"))
+def test_portfolio_rejects_infinite_targets(route):
+    index = pd.date_range("2026-01-01", periods=3, freq="h", tz="UTC")
+    targets = pd.DataFrame({"A": [0., np.inf, 0.]}, index=index)
+    with pytest.raises(ValueError, match="positions must be finite"):
+        _close_portfolio({"A": _close_market(index, 100.)}, targets, route)
+
+
+@pytest.mark.parametrize("route,sizing,signal", (
+    ("direct", "signal_notional", 1.),
+    ("prepared", "signal_notional", 1.),
+    ("direct", "target_weight", .1),
+    ("legacy", "signal_notional", 1.),
+))
+def test_market_neutral_rejects_one_sided_open_after_quantization(route, sizing, signal):
+    index = pd.date_range("2026-01-01", periods=4, freq="h", tz="UTC")
+    markets = {symbol: _close_market(index, [100., 100., 110., 110.]) for symbol in ("A", "B")}
+    targets = pd.DataFrame({"A": [0., signal, 0., 0.], "B": [0., -signal, 0., 0.]}, index=index)
+    config = dict(hedge_type=sizing, portfolio_mode="market_neutral", fee_rate=.001)
+    clipped = _close_portfolio(markets, targets, route, qty_step={"A": 1., "B": 2.}, **config)
+    assert clipped.metadata["target_units_report"].iloc[1].to_dict() == {"A": 1., "B": 0.}
+    np.testing.assert_allclose(clipped.positions, 0.)
+    np.testing.assert_allclose(clipped.fees, 0.)
+    np.testing.assert_allclose(clipped.metadata["turnover_series"], 0.)
+    np.testing.assert_allclose(clipped.equity, 1000.)
+    admitted = _close_portfolio(markets, targets, route, qty_step=1., **config)
+    assert admitted.positions.iloc[1].to_dict() == {"Position_A": 1., "Position_B": -1.}
+
+
+def test_market_neutral_allows_pure_reductions_with_residual_lot_exposure():
+    index = pd.date_range("2026-01-01", periods=4, freq="h", tz="UTC")
+    markets = {symbol: _close_market(index, 100.) for symbol in ("A", "B")}
+    targets = pd.DataFrame({"A": [0., 2., 1., 0.], "B": [0., -2., -1., 0.]}, index=index)
+    result = _close_portfolio(markets, targets, "direct", portfolio_mode="market_neutral",
+                              qty_step={"A": 1., "B": 2.})
+    assert result.positions.iloc[2].to_dict() == {"Position_A": 1., "Position_B": 0.}
+    assert result.metadata["turnover_series"].iloc[2] == 300.

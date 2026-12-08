@@ -223,11 +223,14 @@ class MultiSymbolPortfolio:
 
         # ── scale positions → notional units ─────────────────────────────
         self._scaled: Dict[str, pd.Series] = {}
-        for s in self.symbols:
+        for column, s in enumerate(self.symbols):
+            sizing_close = self._close[s]
+            if self.hedge_type == "unit":
+                sizing_close = sizing_close.where(self._tradable[:, column])
             self._scaled[s] = compute_target_units(
                 hedge_type=self.hedge_type,
                 signal=self._pos[s],
-                close=self._close[s],
+                close=sizing_close,
                 alloc=self.alloc[s],
                 use_pyramiding=use_pyramiding,
                 contract_size=self.cs[s],
@@ -372,6 +375,7 @@ class MultiSymbolPortfolio:
             min_notionals  = qc.min_notional,
             funding_paid   = funding_paid,
             attribution    = attribution,
+            market_neutral = self.mode == "market_neutral",
         )
 
         # ── assemble result ───────────────────────────────────────────────

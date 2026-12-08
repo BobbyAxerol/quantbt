@@ -144,6 +144,10 @@ class NativePortfolioBackend:
             raw_signals = np.ascontiguousarray(raw_signal_matrix, dtype=np.float64)
             if raw_signals.shape != market.closes.shape:
                 raise ValueError("raw_signal_matrix shape does not match prepared market arrays")
+        if not np.isfinite(raw_signals).all():
+            if np.isinf(raw_signals).any():
+                raise ValueError("portfolio positions must be finite")
+            raw_signals = np.where(np.isnan(raw_signals), 0., raw_signals)
 
         cs_arr = self._per_symbol_array(contract_size, symbol_list, default=1.0)
         constraints = build_quantity_constraints(
@@ -245,6 +249,7 @@ class NativePortfolioBackend:
                 alloc_arr=alloc_arr,
                 contract_sizes=cs_arr,
                 use_pyramiding=use_pyramiding,
+                tradable=tradable_mask,
             )
             target_units = self._apply_mode(
                 mode=portfolio_mode,
@@ -284,6 +289,7 @@ class NativePortfolioBackend:
                 contract_sizes=cs_arr,
                 use_funding=bool(self.config.use_funding),
                 tradable=tradable_mask,
+                market_neutral=portfolio_mode == "market_neutral",
                 qty_steps=constraints.qty_step,
                 min_qtys=constraints.min_qty,
                 min_notionals=constraints.min_notional,
@@ -433,6 +439,7 @@ class NativePortfolioBackend:
         alloc_arr: np.ndarray,
         contract_sizes: np.ndarray,
         use_pyramiding: bool,
+        tradable: Optional[np.ndarray] = None,
     ) -> np.ndarray:
         if sizing_mode in ("signal_notional", "signal"):
             return scale_signal_notional_matrix(
@@ -451,14 +458,19 @@ class NativePortfolioBackend:
             )
 
         if sizing_mode == "unit":
-            first_denom = denom[0:1, :]
+            eligible = np.isfinite(denom) & (denom > 0.)
+            if tradable is not None:
+                eligible &= tradable
+            first = eligible.argmax(axis=0)
+            first_denom = denom[first, np.arange(denom.shape[1])]
             scale = np.divide(
-                alloc_arr.reshape(1, -1),
+                alloc_arr,
                 first_denom,
-                out=np.zeros((1, raw_signals.shape[1]), dtype=np.float64),
-                where=first_denom != 0.0,
+                out=np.zeros_like(alloc_arr),
+                where=eligible.any(axis=0),
             )
-            return np.ascontiguousarray(sig * scale, dtype=np.float64)
+            anchored = np.arange(len(sig))[:, None] >= first
+            return np.ascontiguousarray(np.where(anchored, sig * scale, 0.), dtype=np.float64)
 
         if sizing_mode == "target_units":
             return np.ascontiguousarray(raw_signals, dtype=np.float64)

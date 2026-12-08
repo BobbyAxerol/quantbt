@@ -711,6 +711,20 @@ def _portfolio_admits_rebalance(
 
 
 @njit(cache=True)
+def _portfolio_rebalance_leaves_one_side(current, targets):
+    has_long = False
+    has_short = False
+    for s in range(len(current)):
+        # Match the quantity that the posting loop would actually keep.
+        projected = targets[s] if abs(targets[s] - current[s]) > 1e-12 else current[s]
+        has_long = has_long or projected > 0.0
+        has_short = has_short or projected < 0.0
+        if has_long and has_short:
+            return False
+    return has_long != has_short
+
+
+@njit(cache=True)
 def _engine_portfolio(
     n_bars:          int,
     n_syms:          int,
@@ -734,6 +748,7 @@ def _engine_portfolio(
     funding_paid=None,
     attribution=None,
     work=None,
+    market_neutral=False,
 ):
     """
     Numba portfolio simulation kernel.
@@ -879,6 +894,8 @@ def _engine_portfolio(
                 fee_est += trade_notional * fee_rate
                 slip_est += abs(delta) * c * cs * slippage_rate
 
+        if market_neutral and not (invalid_target or pure_reduction):
+            invalid_target = _portfolio_rebalance_leaves_one_side(current_pos, target_pos[i])
         can_rebalance = _portfolio_admits_rebalance(
             equity - fee_est - slip_est, target_im, target_mm, invalid_target, pure_reduction, insolvent,
         )
@@ -1163,6 +1180,8 @@ def _engine_portfolio_equity_sizing(
                 fee_est += trade_notional * fee_rate
                 slip_est += abs(delta) * c * cs * slippage_rate
 
+        if portfolio_mode_id == 1 and not (invalid_target or pure_reduction):
+            invalid_target = _portfolio_rebalance_leaves_one_side(current_pos, target_units)
         can_rebalance = _portfolio_admits_rebalance(
             equity - fee_est - slip_est, target_im, target_mm, invalid_target, pure_reduction, insolvent,
         )
