@@ -89425,3 +89425,73 @@ cho phạm vi đã kiểm ghim đúng SHA/tree của commit biên nhận. Core C
 Native Gate, Native Nightly và QMS Installed Candidate chờ duyệt.
 [Hợp đồng endpoint](../docs/nautilus_backend.md) ·
 [Gói CI](../.maturin/next-07/post-depth-clock-review-002/ci-submission.json).
+
+<a id="next07-bar1m-trailing-admission-audit"></a>
+
+#### NEXT-07 · Rà BAR1M, trailing và admission cùng điểm giá
+
+**Goal.** Kiểm mốc cập nhật trailing, thứ tự entry/TP/SL, stop-limit
+qua gap và sổ phí/cash theo từng route. Đối chiếu OMA §10.6–10.7,
+Q121-10-W02–W05 và quy tắc admission V4 sau phí đã ghi trong mục margin và deficit của NEXT-07.
+Dùng hai wheel đã ghim của checkout `5a4d67c` trên cùng ELF.
+Phạm vi gồm nến và giá quan sát tổng hợp, hai chế độ feedback,
+Python/Numba/Rust theo route hỗ trợ, warm/cold restore bên BAR1M.
+[Guide OMA §10.6–10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Guide Q121-10](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10) ·
+[Inventory](../.maturin/next-07/bar1m-trailing-review-001/inventory.json).
+
+| Hợp đồng và owner | Đối chứng và tiêu chí thoát |
+| --- | --- |
+| **OMA/Q121 · Trailing và BAR1M** | Kiểm long/short, OHLC/OLHC, close có hoặc thiếu tín hiệu cập nhật, wick và candidate stop kém chặt hơn. Trên route ordered observations kiểm activation, nguồn Last/Mark, tick/PPM, clock native và client, trigger/limit/gap. BAR1M từ chối generic trailing, bracket chạy ở client và point trigger feed ngoài profile trước khi tạo owner. |
+| **OMA/Q121 · Lifecycle và shared depth** | Kiểm STOP LIMIT qua hai phút. Gap xuống dưới limit giữ hàng, recovery có depth khớp ở giá đủ điều kiện, gap mở thuận được cải thiện giá. Đối chiếu cả fee, signed cash, receipt, audit và hai lần đọc lại sau checkpoint. Kiểm cùng bar ENT/TP/SL, priority GTC, amend/cancel, chase, partial, IOC/FOK và post-only theo từng route. |
+| **Q121 · V4 admission và ledger** | Kiểm long/short dưới, sát và trên maintenance sau phí. Giữ đối chứng thứ hai đề nghị tăng exposure ở cùng Open, tiếp theo là reduce-only. Chốt fill, phí, turnover và NAV. So khớp Python static/reactive, owner và Rust static trên hai wheel. |
+| **RI · Reader** | Chạy lại các ca APF đọc actual fill và receipt đã có trong roster BAR1M. Kế thừa vết đối chiếu EP-26, EP-38 và EP-40 trên cùng core/ELF đã ghim. |
+
+Đối chiếu theo refs cục bộ Q121 `95d4679`, RI `3000958`, OMA
+`26aaa56` và convergence `b9909e2`. Q121 sở hữu oracle V4, OMA sở
+hữu tài liệu chọn route, RI tiêu thụ receipt. Tích hợp trên NEXT-07.
+Các thay đổi của lượt này giới hạn ở test và tài liệu. Exit cần
+giữ đủ các lần chạy lỗi, xác minh lại artifact và source, ghi cleanup và
+chốt SHA/tree mới cho cổng CI đang chờ. Budget một worker, tăng thêm
+1 GiB, dự phòng 5 GiB và 100.000 inode. Suite rộng tối đa 360 giây,
+oracle và các bộ kiểm riêng tối đa 180 giây mỗi lượt.
+[Handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh).
+
+#### Exit rà BAR1M, trailing và admission cùng điểm giá
+
+**`LOCAL_PASS_SCOPED`.** Hai wheel giữ cùng artifact runtime, ELF
+`2fa00052cbc11e3a76486ac2e520e62c84715da3a21957171c7c534db6843bb3`.
+Đối chiếu cùng roster, giá, lượng, phí và cutoff trên hai lượt cài.
+[Biên nhận và hash artifact](../.maturin/next-07/bar1m-trailing-review-001/baseline/qualification.json).
+
+| Phạm vi | Kết quả |
+| --- | --- |
+| **Trailing theo bar** | Trên tape 1m, long từ **100** cập nhật stop **105** sau close, gap Open khớp **104** và NAV **1.003,796**. Short từ **100** cập nhật stop **95**, gap khớp **96** và NAV **1.003,804**. Wick, lần thiếu giá trị cập nhật và candidate làm nới stop giữ stop đang dùng. Chạy Python reference, Numba, Rust, cùng public direct/prepared. |
+| **Trailing theo quan sát** | Với trigger ở **t6** đến client ở **t10**, native khớp **5 @104** ở **t7**, client khớp **5 @96** ở **t12**. Short PPM làm tròn bảo thủ tới stop **94**, chỉ chọn nguồn Last đã khai báo. Stop-limit không dùng quote dưới giá limit. |
+| **BAR1M và stop-limit** | Entry **1 @95**. Stop và limit cùng ở **92**. Phút sau mở **85** và high **91** thì còn **1 lot**, cash **19.904**. Recovery tới **92** có capacity khớp **1 @92**, cash **19.995**. Open **94** khớp **1 @94**, cash **19.997**. Recovery volume **0** giữ vị thế. Mỗi fill có phí **1**. Cả hai feedback giữ posting ở close và receipt ở **close +20 ns** qua warm/cold restore. |
+| **V4 cùng Open** | Hai oracle cũ còn đòi nhận entry rồi thanh lý khi fee **60** khiến equity còn **40**, dưới maintenance **50**. Test cập nhật theo hợp đồng đã duyệt. Vốn **99/100** giữ nguyên NAV và không phát sinh fill, fee hoặc turnover. Vốn **101** cho entry và reduce-only tại **100**, chặn lệnh tăng vị thế chen giữa. Phí **100**, turnover **200**, NAV **1**, flat. |
+
+Mỗi wheel đạt **1.260** ca hồi quy lệnh/BAR1M, **46** oracle bổ sung,
+**100** ca public V4 Python, **66** ca owner Python và **12** ca V4 Rust.
+Một ca chỉ áp dụng khi cài ELF PyPI 0.4.5 riêng được skip có điều kiện.
+Lượt ghép roster ban đầu khiến **96** ca Python-only dừng ở setup. Lượt
+tách tiến trình giữ capture của oracle cũ, sau đó xác minh bộ oracle sửa
+lại trên cả hai wheel. Giữ cả lần test dùng sai trường turnover và lần
+đọc đúng từ diagnostics.
+[JUnit direct](../.maturin/next-07/bar1m-trailing-review-001/baseline/direct-chronology-verified.xml) ·
+[JUnit sdist](../.maturin/next-07/bar1m-trailing-review-001/baseline/rebuilt-chronology-verified.xml) ·
+[Đối chứng 1m](../.maturin/next-07/bar1m-trailing-review-001/baseline/direct-final.json) ·
+[Ma trận V4 Rust](../.maturin/next-07/bar1m-trailing-review-001/baseline/direct-native-verified.json).
+
+Thu hồi **63.655.936 byte**, **2.389 inode**. RSS đỉnh **719.120 KiB**.
+Xác minh **4.052** tệp đã giữ, hash wheel/sdist và trạng thái source.
+[Cleanup](../.maturin/next-07/bar1m-trailing-review-001/baseline/cleanup.json).
+
+**Giới hạn và owner.** BAR1M giữ opt-in. OMA/Q121 giữ profile bracket
+native và từ chối trailing tổng quát trên route này. Nâng cấp để ghép
+trailing HTF với execution 1m cần khai riêng nguồn và clock reference,
+kiểm late observation, gap và checkpoint rồi mới mở claim. OHLC/OLHC
+giữ giả định path được khai báo. Parity venue tiếp tục cần trace tương
+ứng. CI hosted chờ duyệt cho đúng SHA/tree của biên nhận này.
+[Chọn route](../docs/ohlcv_execution.md#when-to-use-bar1m) ·
+[Gói CI](../.maturin/next-07/bar1m-trailing-review-001/ci-submission.json).

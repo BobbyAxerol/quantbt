@@ -364,6 +364,8 @@ result's order/fill clocks and source fingerprints.
 | --- | --- |
 | Cash-spot GTC limits with minute-close matching and shared participation | [Rust native-currency strategy endpoint with BAR1M close inputs](#modeled-bar1m-cash-spot-close) |
 | Cash-spot GTC limits and supported amend/cancel or one `ActualFillBracket` with finer modeled order | Same endpoint with explicit `modeled_path` (`OHLC` or `OLHC`), and the arrival and lifecycle options documented below. Run both paths when the within-minute order can change the outcome. |
+| Trailing stop updated at the strategy's bar close | [Intrabar bracket](fast_intrabar.md#execution-semantics) with a declared trailing value. The updated stop first applies in the next bar. |
+| Trailing triggered by ordered Last, Mark or Index observations | [Native order algorithms](upgrades/q121-10/policy_examples.md#timing-and-budget-rules) with `AlgorithmTrailing` and independent executable liquidity. |
 | Isolated linear with modeled maintenance, partial IOC and qualified mark, FX and quote depth | Same endpoint with [active maintenance](#modeled-bar1m-active-maintenance), including same-minute delayed action and scheduled funding. |
 | One linear market and one trading campaign with a collateral-only account | Same endpoint with an explicit [gross collateral pool](#modeled-bar1m-cross-gross-pool). |
 | Next-open execution with only parent OHLC data | [Explicit V4 chronology](#explicit-chronological-selection) on supported routes. |
@@ -476,6 +478,14 @@ committed at its path cursor. Publication to the strategy still follows
 the receipt frontier. The combined request requires the native
 `modeled_bar_path_lifecycle_protection_v1` capability. This cash-spot
 route rejects active derivatives maintenance before starting the owner.
+
+BAR1M protection accepts the native `ActualFillBracket` profile. The planner
+rejects `AlgorithmTrailing`, client-managed brackets and separate trigger
+observations on that profile. Preserve the parent strategy's declared trailing
+clock when adding minute data. A triggered sell stop-limit remains working
+through a gap below its limit. It can execute on a later eligible touch with
+remaining minute capacity. Posting follows the modeled close and client
+feedback follows the receipt clock.
 
 ## Independently timed marks and FX for native orders
 
