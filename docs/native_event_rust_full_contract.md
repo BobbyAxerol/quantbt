@@ -779,6 +779,9 @@ Compiled-only score, compact and audit requests check the calendar, symbol
 axis and compiler layout before looking up a cached native request.
 Source-consistent imported tapes are compiled into immutable buffers before
 the owner uses them.
+Cached pointers hold their own NumPy layout views over the verified bytes.
+A shared full runner serializes execution, diagnostics and cache clears
+while Rust holds its command buffer and mutable session.
 
 ## Conformance evidence
 

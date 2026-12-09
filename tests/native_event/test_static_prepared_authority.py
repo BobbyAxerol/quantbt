@@ -1,4 +1,6 @@
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from threading import Event
 
 import numpy as np
 import pandas as pd
@@ -14,6 +16,7 @@ from quantbt import (
     OrderIntent,
     OrderSide,
     OrderType,
+    RustBatchedRunner,
     TimeInForce,
 )
 
@@ -205,3 +208,131 @@ def test_prepared_native_owner_keeps_funding_when_caches_are_cleared(calendar, a
     with pytest.raises(AttributeError, match="prepared_market_core"):
         funded.prepared_market_core = unfunded.prepared_market_core
     assert funded.run_tape_audit(tape).equity[-1] == 984.
+
+
+@pytest.fixture
+def single_symbol_tapes(calendar):
+    engine = _backend("rust", fee=0.)
+    close = _market(calendar, [100., 100., 110., 120., 120.])
+    first = replace(_entry(calendar), tif=TimeInForce.GTC)
+    rows = (first, replace(first, timestamp=calendar[2], order_id="second", qty=2.))
+    return engine, close, rows
+
+
+@pytest.mark.parametrize("profile", ["score", "audit", "sparse"])
+def test_compatibility_runner_binds_compiled_only_requests(calendar, single_symbol_tapes, profile):
+    engine, close, rows = single_symbol_tapes
+    market = engine.prepare_market_arrays(calendar, close)
+    warm, cold = (RustBatchedRunner(idx=calendar, symbols=["A"], market_arrays=market, leverage=10.)
+                  for _ in range(2))
+    tape = engine.compile_order_commands(calendar, rows, symbols=["A"])
+
+    def execute(owner, compiled):
+        if profile == "score":
+            return owner.run_tape_score(compiled).final_equity
+        if profile == "audit":
+            return owner.run_tape_audit(compiled).equity[-1]
+        return owner.open_sparse_session(compiled).run_until(4).final_equity
+
+    assert execute(warm, tape) == 1040.
+    imported = replace(tape, command_qty=tape.command_qty.copy())
+    tape.command_qty.strides = (0,)
+    for owner in (warm, cold):
+        with pytest.raises(ValueError, match="compiled tape contradicts"):
+            execute(owner, tape)
+        assert execute(owner, imported) == 1040.
+
+
+def test_compatibility_market_fallback_binds_supplied_observations(calendar, single_symbol_tapes):
+    engine, close, rows = single_symbol_tapes
+    market = engine.prepare_market_arrays(calendar, close)
+    stale = engine.prepare_market_arrays(calendar, _market(calendar))
+
+    def runner(prepared, **kwargs):
+        return RustBatchedRunner(idx=calendar, symbols=["A"], market_arrays=prepared, leverage=10., **kwargs)
+
+    correct, wrong = runner(market), runner(stale)
+    tape = engine.compile_order_commands(calendar, rows, symbols=["A"])
+    assert wrong.run_tape_score(tape).final_equity == 1000.
+    for supplied in (correct.prepared_market_core, wrong.prepared_market_core):
+        with pytest.warns(RuntimeWarning, match="rebuilds the legacy prepared core from market_arrays"):
+            rebound = runner(market, prepared_market_core=supplied)
+        assert rebound.run_tape_score(tape).final_equity == 1040.
+        assert rebound.run_tape_audit(tape).equity[-1] == 1040.
+        with pytest.raises(AttributeError, match="prepared_market_core"):
+            rebound.prepared_market_core = supplied
+
+    changed = calendar.delete(2).insert(2, calendar[2] + pd.Timedelta(minutes=1))
+    with pytest.raises(ValueError, match="calendar/symbols do not match"):
+        RustBatchedRunner(idx=changed, symbols=["A"], market_arrays=market)
+
+
+def test_compatibility_sparse_session_retains_its_bound_tape(calendar, single_symbol_tapes):
+    engine, close, rows = single_symbol_tapes
+    market = engine.prepare_market_arrays(calendar, close)
+    runner = RustBatchedRunner(idx=calendar, symbols=["A"], market_arrays=market, leverage=10.)
+    tape = engine.compile_order_commands(calendar, rows, symbols=["A"])
+    malformed = replace(tape, command_qty=np.array([1., 1.]))
+    session = runner.open_sparse_session()
+    with pytest.raises(ValueError, match="compiled tape contradicts"):
+        session.run_until(1, malformed)
+    assert session.next_bar == 0 and session.compiled_commands is None
+    assert session.run_until(1, tape).fill_qty.tolist() == [1.]
+    tape.command_ptr.dtype = np.float64
+    tape.command_expires_bar.dtype = np.float64
+    terminal = session.run_until(4)
+    assert terminal.fill_qty.tolist() == [2.]
+    assert terminal.final_position == 3. and terminal.final_equity == 1040.
+    session.reset()
+    assert session.run_until(4).fill_qty.tolist() == [1., 2.]
+    with pytest.raises(ValueError, match="compiled tape contradicts"):
+        runner.open_sparse_session(tape)
+
+
+@pytest.mark.parametrize("abi", ["0.5", "0.4_compat"])
+def test_full_cache_keeps_pointer_layout_when_caller_changes_a_previous_tape(calendar, single_symbol_tapes, abi):
+    _, close, rows = single_symbol_tapes
+    engine = _backend("rust", abi=abi, fee=0.)
+    owner = engine.prepare_rust_batched_runner(calendar, close)
+    first = engine.compile_order_commands(calendar, rows, symbols=["A"])
+    second = engine.compile_order_commands(calendar, rows, symbols=["A"])
+    assert owner.run_tape_score(first)["final_equity"] == 1040.
+    first.command_ptr.dtype = np.float64
+    result = owner.run_tape_audit(second)
+    assert result.fill_qty.tolist() == [1., 2.]
+    assert result.equity[-1] == 1040.
+
+
+def test_full_compat_runs_keep_their_own_buffer_when_sharing_a_runner(calendar, single_symbol_tapes, monkeypatch):
+    _, close, rows = single_symbol_tapes
+    engine = _backend("rust", abi="0.4_compat", fee=0.)
+    owner = engine.prepare_rust_batched_runner(calendar, close)
+    first = engine.compile_order_commands(calendar, rows, symbols=["A"])
+    second = engine.compile_order_commands(
+        calendar, (replace(rows[0], qty=2.), replace(rows[1], qty=1.)), symbols=["A"],
+    )
+    paused, release = Event(), Event()
+    original_session = owner._new_session
+
+    def pause_first():
+        if not paused.is_set():
+            paused.set()
+            assert release.wait(10.)
+        return original_session()
+
+    monkeypatch.setattr(owner, "_new_session", pause_first)
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        first_output = executor.submit(owner.run_tape_score, first)
+        try:
+            assert paused.wait(10.)
+            second_output = executor.submit(owner.run_tape_score, second)
+            # Give the second caller the opportunity to enter before the
+            # first consumes its pointer and prices.
+            try:
+                second_output.result(timeout=.25)
+            except TimeoutError:
+                pass
+        finally:
+            release.set()
+        assert first_output.result(timeout=10.)["final_equity"] == 1040.
+        assert second_output.result(timeout=10.)["final_equity"] == 1050.

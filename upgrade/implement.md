@@ -88857,3 +88857,29 @@ cùng hash artifact. Cleanup áp dụng các scratch đã kiểm trước khi gh
 checkout tiếp theo. [Tape và market](../.maturin/next-07/post-ep33-local-review-001/baseline/results.json) ·
 [Prepared và cap](../.maturin/next-07/post-ep33-local-review-001/baseline/edge-results.json) ·
 [Parent bị từ chối](../.maturin/next-07/post-ep33-local-review-001/baseline/parent-results.json).
+
+<a id="next07-prepared-runner-followup"></a>
+
+#### EP-27/28 · Kiểm ownership qua hai caller Rust dùng prepared tape
+
+**Mục tiêu.** Q121/MAC giữ tính nhất quán của tape đã ghim khi caller đổi
+layout của mảng nguồn, chạy chung runner hoặc thử lại sparse session.
+Đối chiếu scope Rust full và compatibility single-symbol qua các hợp
+đồng công bố. [Full-tape contract](../docs/native_event_rust_full_contract.md) ·
+[Single-symbol sparse](../docs/native_event_rust_batched.md).
+
+| Route và phát hiện tại `e26f0be` | Exit |
+| --- | --- |
+| Full ABI 0.5 và 0.4 compat lưu cùng ndarray descriptor của caller. Sau khi đổi dtype pointer của tape cũ, audit trên tape hợp lệ khác cùng identity dừng ở PyO3. | Cache giữ descriptor riêng với dữ liệu bytes đã được bind. Kiểm cùng digest, profile mới và raw audit trên cả hai ABI. |
+| ABI 0.4 compat dùng chung buffer và session. Khi A tạm dừng trước khi đọc buffer, B ghi tape khác. A nhận NAV 1.050 từ tape B, oracle của A là 1.040. | Một transaction thực thi hoặc clear cache mỗi full runner. Giữ NAV từng request và kiểm lại score, compact, audit. |
+| Compatibility single-symbol trả NAV 1.040 cache nóng và 1.030 ở runner mới cho cùng tape sai. Sparse continuation dừng khi caller đổi dtype pointer. Native core legacy đưa NAV 1.040 về 1.000 khi thay bằng thị trường phẳng. | Từ chối tape sai trong score/audit/sparse, cho phép retry ở cursor chưa đổi. Tape đã bind giữ dữ liệu qua các chunk và reset. Standalone legacy core được dựng từ đúng market arrays và báo `RuntimeWarning` khi caller cấp core cũ. Verified core reuse vẫn đi qua API full runner. |
+
+Fixture tổng hợp. Một worker, một luồng số qua `primus-build`, 180 giây
+đóng gói, 360 giây mỗi suite chính, 1 GiB tăng thêm, 5 GiB dự phòng và
+100.000 inode. Chạy lại trên cả hai core wheel cùng native ELF, kiểm
+rollback và ghi receipt cleanup trước khi ghim ứng viên. Hai lần mở thêm
+scope legacy trong bảng dùng cùng owner EP-27/28. Ghi các giới hạn
+compatibility theo route, ca tái hiện, artifact, owner và exit mở rộng.
+[Legacy repro](../.maturin/next-07/post-ep33-local-review-001/candidate/rebuilt-run/legacy-runner-probe.json) ·
+[Full repro](../.maturin/next-07/post-ep33-local-review-001/candidate/direct-run/full-runner-buffer-probe.json) ·
+[Inventory ứng viên](../.maturin/next-07/post-ep33-local-review-002/inventory.json).
