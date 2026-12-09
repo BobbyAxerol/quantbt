@@ -88298,3 +88298,67 @@ turnover và inventory khi leg B làm hỏng preview. Kiểm ngưỡng 101
 trên cả bốn policy và ca thanh lý hợp lệ sau giảm có phí. Dùng lại
 cargo target của phase và ghim ELF mới cho hai bản cài.
 [Inventory bổ sung](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/inventory.json).
+
+
+#### Nghiệm thu local EP-08–EP-17
+
+**LOCAL PASS cho cả mười mục.** Code `ee266b1cc16dddc039ff25c6ebbadb62a16cd700`.
+Ứng viên nghiệm thu `414c5492c4c797f546f3676ebf382d80ca5c8bf6`, tree `e1819f74b171349ef12c211af4374f083e8e1c3c`.
+Source guard đối chiếu 1.489 tệp và 12 thay đổi runtime cùng một fixture Rust.
+[Biên nhận ứng viên](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/candidate/qualification.json) ·
+[Source guard](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/source-guard/verification.json).
+
+| Mục | Kết quả chốt |
+|---|---|
+| EP-08, EP-10 | DCA chỉ đặt, đóng và dùng wick tại quan sát có hiệu lực. Cap safety giữ qua gap. Close-target Numba lọc wick hỏng. Ca High 160 quan sát thật vẫn thanh lý. |
+| EP-09, EP-14 | Numba và Rust từ chối tăng hoặc đảo vị thế nếu equity sau chi phí chạm maintenance của các vị thế dự kiến. Ca vốn 101 giữ NAV 101, fee và turnover đều bằng 0. Zero-MMR ghi NAV có dấu, cho giảm inventory và flat tường minh. Weight/fraction khác 0 cần vốn dương tại cutoff. |
+| EP-09 · Rust shared | Bốn policy giữ NAV 101, zero fill và fee tại ngưỡng. Vốn 101,01 nhận đúng 10 lots. Ca hai symbol giữ A và phí 0,5 ở policy tuần tự, all-or-none hoàn toàn bộ preview. |
+| EP-11 | Funding được tính ở preflight theo cùng tập sự kiện của ledger. MARKET IOC giảm theo lot đã khớp. Basis/funding kết thúc flat với NAV −74 và index basket flat với NAV −76 ở các ca deficit giữ nguyên phí. |
+| EP-12, EP-13, EP-17 | FOK lượng 5 ở capacity 2 ghi zero fill. IOC đối chứng khớp 2. All-or-none yêu cầu clock hiệu lực chung, rollback giữ quota. Hai IOC dùng chung cap 5 khớp 4 rồi 1. |
+| EP-15, EP-16 | Raw và prepared cùng lịch nhưng mâu thuẫn nội dung bị từ chối tại ingress đã kiểm. Hồi quy WFO giữ reuse snapshot theo owner. Drawdown native và public cùng 132,17% trên path đã ghim. Return samples dừng tại mốc cạn vốn. |
+
+Hồi quy source **462 ca** và unit Rust
+**1243 ca**. Wheel trực tiếp đạt **1038 ca**,
+wheel dựng từ sdist đạt **1038 ca**. Mỗi bản cài đạt **67/67
+đối chứng** từ lượt review. Hai wheel core trùng từng byte.
+Kế thừa phần đóng gói core từ `88ac1c04532d6337f03cfe3ecbb59e117c1a15f7`
+theo manifest nguồn đã đối chiếu. Hai consumer cùng dùng
+ELF `fe47cd1729dcdab439cb2f6a3f4358fe6bfdd7c89905cf372c65ba78bab6aa0f`. Rollback core về ứng viên EP-01–EP-07
+đạt phép thử positions/NAV trên ELF đó.
+[Source JUnit](../.maturin/next-07/pre-ci-endpoint-ep08-17-001/source/verified.xml) ·
+[Rust](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/rust/tests-final.log) ·
+[Direct JUnit](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/candidate/direct-run/roster.xml) ·
+[Sdist JUnit](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/candidate/rebuilt-run/roster.xml) ·
+[Oracle installed](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/candidate/direct-run/oracles.json) ·
+[Oracle shared](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/candidate/direct-run/shared-admission-verified.json) ·
+[Artifacts](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/candidate/artifacts.sha256) ·
+[Rollback](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/candidate/rollback.json).
+
+Rust unit dùng profile test sau khi lượt release unit chạm timeout 240
+giây ở ứng viên trung gian. Hai consumer chạy ELF release đã ghim. Lượt
+ứng viên trung gian dừng sau khi xác nhận lỗi shared. Retest bốn policy
+và cả 67 đối chứng dùng ứng viên cuối. Probe shared đọc lại mảng lot
+dạng phẳng theo shape bar × symbol. Biên nhận chốt giữ nguyên SHA của
+artifact và xác nhận NAV, phí, fill và lots khớp qua cả hai lượt probe.
+[Rust timeout](../.maturin/next-07/pre-ci-endpoint-ep08-17-001/rust/tests.log) ·
+[Đối chứng shared trước sửa](../.maturin/next-07/pre-ci-endpoint-ep08-17-001/candidate/shared-admission-boundary.json) ·
+[Native release](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/rust/build.log).
+
+Mỗi bản cài có 1 skip và 1
+ca thuộc roster lịch sử được route theo quy tắc archive.
+[Danh sách theo node](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/candidate/direct-run/roster-result.json).
+
+Một worker và một luồng số. RSS đỉnh **2,795,288 KiB**.
+Cleanup cả hai lượt ứng viên thu hồi **885,788,672 byte** và
+**10,011 inode**. Hash artifact và hồ sơ được đối chiếu lại.
+[Cleanup native](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/rust/cleanup.json) ·
+[Cleanup cargo target dùng lại](../.maturin/next-07/pre-ci-endpoint-ep08-17-001/rust/cleanup.json) ·
+[Cleanup source](../.maturin/next-07/pre-ci-endpoint-ep08-17-001/source/cleanup.json) ·
+[Cleanup ứng viên trung gian](../.maturin/next-07/pre-ci-endpoint-ep08-17-001/candidate/cleanup.json) ·
+[Cleanup ứng viên](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/candidate/cleanup.json).
+
+**Debt và quyết định tiếp theo.** Trạng thái của 16.7–16.8, R05, R08,
+ACC-12, venue/paper/live và RI signoff giữ theo sổ tương ứng. BAR1M tiếp tục
+opt-in. Trình một gói phê duyệt hosted CI trên SHA/tree sau commit biên nhận,
+gồm Core, Native Gate, Native Nightly và QMS Installed Candidate Qualification.
+[Gói CI](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/ci-submission.json).
