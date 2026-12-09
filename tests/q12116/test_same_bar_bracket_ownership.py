@@ -50,6 +50,58 @@ def _commands(spec):
 
 
 @pytest.mark.parametrize("runtime", ["python", "rust"])
+@pytest.mark.parametrize("contract", [ChronologicalOHLCV1, CloseIngressOHLCV1])
+@pytest.mark.parametrize("reversed_tape", [False, True])
+def test_shared_default_bracket_ids_bind_parent_and_oco_by_instrument(runtime, contract, reversed_tape):
+    from quantbt.core.orders import order_intents_to_lifecycle_commands
+
+    other = "ETHUSDT-PERP.BINANCE"
+    data = {}
+    legs = []
+    for symbol, price, target_bar in ((SYMBOL, 100., 2), (other, 200., 3)):
+        frame = pd.DataFrame(price, index=INDEX, columns=["open", "high", "low", "close"]).assign(volume=100.)
+        frame.loc[INDEX[target_bar], "high"] = price + 10.
+        data[symbol] = frame
+        plan = build_bracket_order_plan(BracketOrderSpec(
+            symbol=symbol, entry_timestamp=INDEX[1], qty=1., side=OrderSide.BUY,
+            take_profit_price=price + 5., stop_loss_price=price - 5.,
+        ))
+        legs.append(plan.orders)
+    raw = tuple(order for package in (reversed(legs) if reversed_tape else legs) for order in package)
+    commands = order_intents_to_lifecycle_commands(raw)
+    assert len({row.order_id for row in commands}) == len(commands)
+    assert len({row.oco_group_id for row in commands if row.oco_group_id}) == 2
+    entries = {row.symbol: row.order_id for row in commands if row.metadata["leg_role"] == "entry"}
+    assert all(row.parent_order_id == entries[row.symbol] for row in commands if row.reduce_only)
+
+    endpoint = QuantBTEndpoint.event_driven_chronological(
+        chronology=contract(OPENING, "OHLC"), input_mode="orders", backend=runtime,
+        initial_capital=1000., leverage=10., fee_rate=FEE, use_funding=False,
+    )
+    result = endpoint.simulate(data=data, orders=raw)
+    assert [(row.symbol, row.qty, row.price) for row in result.fills if row.side is OrderSide.SELL] == [
+        (SYMBOL, 1., 105.), (other, 1., 205.),
+    ]
+    assert list(result.positions.iloc[-1]) == [0., 0.]
+    assert result.equity.iloc[-1] == pytest.approx(1010. - .61)
+    canceled = result.metadata["chronology_lifecycle_v1"].query("event_name == 'cancel'")
+    assert set(canceled["order_id"]) == {row.order_id for row in commands if row.metadata["leg_role"] == "stop_loss"}
+
+
+def test_scoped_tag_resolution_prefers_explicit_id_and_refuses_ambiguity():
+    from quantbt.core.orders import order_intents_to_lifecycle_commands
+
+    parent, tp, _ = build_bracket_order_plan(_spec(OrderSide.BUY, OrderType.MARKET)).orders
+    parent = replace(parent, order_id="owned-entry")
+    unrelated = replace(parent, order_id="unrelated", tag="owned-entry")
+    child = replace(tp, metadata={**tp.metadata, "parent_order_id": parent.order_id})
+    assert order_intents_to_lifecycle_commands((parent, unrelated, child))[-1].parent_order_id == "owned-entry"
+    ambiguous = replace(unrelated, tag=parent.tag)
+    with pytest.raises(ValueError, match="requires one parent in the order scope"):
+        order_intents_to_lifecycle_commands((parent, ambiguous, tp))
+
+
+@pytest.mark.parametrize("runtime", ["python", "rust"])
 @pytest.mark.parametrize("path", ["OHLC", "OLHC"])
 @pytest.mark.parametrize("side", SIDES)
 @pytest.mark.parametrize("entry_type", [OrderType.LIMIT, OrderType.MARKET])

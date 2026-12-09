@@ -88987,3 +88987,32 @@ biên nhận lifecycle và rollback. Ghi từng gap theo ID, owner, route,
 clock, artifact và exit trước khi ghim SHA/tree mới. Gói CI
 `81b670c` giữ làm biên nhận mốc đã rà. Đề xuất dùng ứng viên kế tiếp
 sau exit của gói này cho cổng CI. [Gói CI mốc trước](../.maturin/next-07/post-ep33-local-review-002/ci-submission.json).
+
+<a id="next07-ep34-38-remediation"></a>
+
+#### EP-34–EP-38 · Gói sửa đã duyệt
+
+Bobby duyệt trọn gói để xử lý [lượt rà parent và FOK](#next07-ep34-38-interaction-review).
+Checkout khởi điểm `e09fe8a`, đối chiếu source trên bốn nhánh bàn giao
+theo các merge base trong inventory. Q121/MAC giữ converter dùng chung.
+OMA/Q121 giữ native Nautilus, quantity và lifecycle. RI đọc tiếp các
+receipt fill/fee từ owner này.
+
+- EP-34 giữ parent thật cho cả exit projected và resting. Khi rà thêm
+  ca entry đến sau, preflight gắn việc hủy sibling vào đúng nhóm exit
+  để entry vẫn đi qua admission của nó.
+- EP-35 ưu tiên ID tường minh. Tag gắn theo instrument, strategy và
+  package. Trùng tên giữa hai scope có ID và nhóm OCO độc lập trên tape.
+- EP-36 kiểm tồn kho thực sau khi lượng được đưa lên lot lattice.
+  Conditional reduce-only FOK giữ cổng từ chối tại ingress khi chưa có
+  chứng cứ tồn kho ở trigger. IOC tiếp tục theo lượng khả dụng.
+- EP-37 dùng lượng thập phân cho capacity và sổ tiêu thụ preflight.
+  Shallow synthetic book và gross cap chung cùng tuân thủ FOK trước commit.
+- EP-38 kiểm parent và alias tại ingress trước khi hủy. Lượt thay hợp lệ
+  giữ native cancel ACK rồi gửi lệnh mới theo scope của Candle V1/V2.
+
+Exit gồm 113 đối chứng được ghi ở baseline, các ca hồi quy và rollback
+ở hai bản cài với cùng native ELF, cùng hash source và cleanup. Một worker,
+một luồng số qua `primus-build`. Budget 1 GiB đĩa tăng thêm, 5 GiB dự phòng,
+100.000 inode, 180 giây đóng gói, 360 giây mỗi suite chính.
+[Inventory và handoff refs](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/inventory.json).

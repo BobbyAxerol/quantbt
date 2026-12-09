@@ -1,4 +1,5 @@
 from dataclasses import replace
+from decimal import Decimal
 from math import nextafter
 
 import pandas as pd
@@ -8,8 +9,14 @@ from quantbt import (
     BasketLegSpec,
     BasketSpec,
     BracketOrderSpec,
+    ChronologicalOHLCV1,
     DcaGridSpec,
+    NautilusCandleExecutionV1,
+    NautilusCandleExecutionV2,
     NautilusExecutionDepthConfig,
+    NautilusVertexLiquidityV1,
+    OrderAction,
+    OrderCommand,
     OrderIntent,
     OrderSide,
     OrderType,
@@ -298,3 +305,160 @@ def test_resting_participation_expires_immediate_quantity_at_the_next_bar():
     frame.loc[frame.index[2], "volume"] = nextafter(1., 0.)
     with pytest.raises(NotImplementedError, match="participation budget"):
         require_resting_participation(frame, orders, frame.index[1], .1, ETH)
+
+
+@pytest.mark.parametrize("tif", [TimeInForce.IOC, TimeInForce.FOK])
+@pytest.mark.parametrize("parent_state", ["filled", "denied", "excluded", "later"])
+def test_projected_brackets_use_actual_parent_at_the_due_clock(tif, parent_state):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars().assign(volume=1e7)
+    index = frame.index
+    frame.loc[index[2], ["high", "close"]] = 110.
+    spec = BracketOrderSpec(
+        symbol=BTC, side=OrderSide.BUY, qty=100_000. if parent_state == "denied" else 1.,
+        entry_timestamp=index[3 if parent_state == "later" else 1], exit_timestamp=index[2],
+        take_profit_price=105., exit_tif=tif, reduce_only_exits=False,
+    )
+    parent, exit_order = build_bracket_order_plan(spec).orders
+    if parent_state == "excluded":
+        frame.loc[index[1], "volume"] = 0.
+    data = {BTC: frame}
+    projection = simulate_nautilus_order_package_depth(
+        (parent, replace(exit_order, qty=1.)), data, NautilusExecutionDepthConfig(
+            max_participation_rate=1., activate_oco_after_entry_fill=parent_state in {"filled", "denied"},
+        ), _native_lifecycle=True,
+    )
+    accepted_exit = projection.orders[-1] if parent_state != "later" else projection.orders[0]
+    assert accepted_exit.metadata["depth_status"] == "filled"
+    result = _adapter().run_order_packages(data, projection.orders)
+    order_map = result.metadata["package_order_map"].set_index("leg_role")
+    receipts = result.metadata["nautilus_order_refusals"]
+    if parent_state == "filled":
+        assert [(row.qty, row.price) for row in result.fills] == [(1., 100.), (1., 110.)]
+        assert result.positions.iloc[-1, 0] == 0.
+        assert result.equity.iloc[-1] == pytest.approx(1009.9622)
+        assert order_map["client_order_id"].notna().all() and not receipts
+        return
+    refusal, = receipts
+    assert refusal["reason"] == "parent_entry_not_filled"
+    assert refusal["authority"] == "native_parent_fill_before_submission"
+    assert refusal["timestamp_ns"] == index[2].value
+    assert pd.isna(order_map.loc["take_profit", "client_order_id"])
+    if parent_state == "later":
+        assert [(row.timestamp, row.qty, row.price) for row in result.fills] == [(index[3], 1., 100.)]
+        assert result.positions.iloc[-1, 0] == 1.
+        assert result.equity.iloc[-1] == pytest.approx(999.982)
+    else:
+        assert not result.fills and result.fees.sum() == 0.
+        assert result.positions.iloc[-1, 0] == 0. and result.equity.iloc[-1] == 1000.
+
+
+def _vertex_profile(index, version, *, symbols=1, first_open_size=10.):
+    opening = tuple((index - pd.Timedelta(hours=1)).as_unit("ns").asi8)
+    clock = ChronologicalOHLCV1(opening, "OHLC")
+    if version == 1:
+        return NautilusCandleExecutionV1(clock, price_ceiling=250., quote_size=16.)
+    snapshots = [(10., 10.)] * (symbols * (1 + 4 * (len(index) - 1)))
+    snapshots[symbols] = (first_open_size, first_open_size)
+    return NautilusCandleExecutionV2(
+        clock, price_ceiling=250., liquidity=NautilusVertexLiquidityV1(sizes=tuple(snapshots)),
+    )
+
+
+def _vertex_orders(data, commands, version, *, first_open_size=10.):
+    index = next(iter(data.values())).index
+    profile = _vertex_profile(index, version, symbols=len(data), first_open_size=first_open_size)
+    return QuantBTEndpoint.orders(
+        backend="nautilus", execution_contract=profile, report_level="audit", initial_capital=2500.,
+        leverage=10., slippage_bps=0., use_funding=False,
+    ).simulate(data=data, symbols=list(data), order_commands=commands)
+
+
+@pytest.mark.parametrize(("version", "entry_request", "kind"), [
+    (1, 1., OrderType.LIMIT), (2, 2., OrderType.MARKET),
+])
+@pytest.mark.parametrize("side", [OrderSide.BUY, OrderSide.SELL])
+def test_vertex_reduce_only_fok_preserves_the_full_lattice_request(version, entry_request, kind, side):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    side_out = OrderSide.SELL if side is OrderSide.BUY else OrderSide.BUY
+    entry = OrderCommand(frame.index[1], symbol=BTC, side=side, order_type=OrderType.MARKET, qty=entry_request,
+                         order_id="entry", tif=TimeInForce.IOC)
+    closing = OrderCommand(frame.index[2], symbol=BTC, side=side_out, order_type=kind, qty=2.,
+                           price=100. if kind is OrderType.LIMIT else None,
+                           order_id="exit", tif=TimeInForce.FOK, reduce_only=True)
+    for requested in (2., 1.):
+        result = _vertex_orders({BTC: frame}, (entry, replace(closing, qty=requested)), version, first_open_size=1.)
+        if requested == 2.:
+            assert [(row.order_id, row.qty) for row in result.fills] == [("entry", 1.)]
+            assert result.positions.iloc[-1, 0] == side.sign
+            assert result.equity.iloc[-1] == pytest.approx(2499.982)
+            refusal, = (event for event in result.metadata["owned_cycle_lifecycle_v1"]["events"]
+                        if event["status"] == "REJECTED")
+            assert refusal["reason"] == "FOK_REQUIRES_FULL_REDUCE_ONLY_POSITION"
+            assert (refusal["requested_quantity"], refusal["eligible_quantity"]) == (2., 1.)
+        else:
+            assert [(row.order_id, row.qty) for row in result.fills] == [("entry", 1.), ("exit", 1.)]
+            assert result.positions.iloc[-1, 0] == 0.
+            assert result.equity.iloc[-1] == pytest.approx(2499.964)
+
+
+@pytest.mark.parametrize("version", [1, 2])
+@pytest.mark.parametrize("kind", [OrderType.STOP_MARKET, OrderType.STOP_LIMIT])
+def test_vertex_conditional_reduce_only_fok_requires_trigger_authority(version, kind):
+    from quantbt.adapters.nautilus.owned_candle import prepare_commands
+
+    index = _bars().index
+    close = OrderCommand(index[2], symbol=BTC, side=OrderSide.SELL, qty=2., order_type=kind,
+                         price=95. if kind is OrderType.STOP_LIMIT else None, trigger_price=95.,
+                         reduce_only=True, tif=TimeInForce.FOK)
+    with pytest.raises(NotImplementedError, match="requires MARKET or LIMIT") as error:
+        prepare_commands((close,), index, [BTC], {}, _vertex_profile(index, version))
+    assert error.value.quantbt_preflight_refusal_v1["native_owner_started"] is False
+
+
+@pytest.mark.parametrize("model", ["ohlcv_volume_cap", "synthetic_book"])
+@pytest.mark.parametrize("cap", [nextafter(.3, 0.), .3, nextafter(.3, 1.)])
+def test_immediate_fok_respects_exact_capacity_and_leaves_failed_depth_available(model, cap):
+    frame = _bars().assign(volume=cap)
+    at = frame.index[1]
+    requested = _entry(frame, BTC, .3)
+    first = replace(requested, tif=TimeInForce.FOK)
+    second = replace(first, qty=.1)
+    options = (dict(max_participation_rate=1.) if model == "ohlcv_volume_cap" else
+               dict(synthetic_base_depth_qty=cap, synthetic_levels=1))
+    projected = simulate_nautilus_order_package_depth((first, second), {BTC: frame},
+        NautilusExecutionDepthConfig(depth_model=model, **options))
+    assert projected.order_report["timestamp"].tolist() == [at, at]
+    if Decimal(str(cap)) < Decimal("0.3"):
+        assert projected.order_report["reject_reason"].tolist() == ["fok_requires_full_quantity", ""]
+        assert [item.qty for item in projected.orders] == [.1]
+    else:
+        assert [item.qty for item in projected.orders] == [.3]
+        assert projected.order_report.iloc[1]["filled_qty"] == 0.
+
+
+@pytest.mark.parametrize("version", [1, 2])
+@pytest.mark.parametrize("invalid_parent", ["foreign", "working", None])
+def test_vertex_replace_checks_parent_before_canceling_the_working_order(version, invalid_parent):
+    pytest.importorskip("nautilus_trader")
+    frame, other = _bars(), _bars(200.)
+    frame.loc[frame.index[3], "low"] = 89.
+    working = OrderCommand(frame.index[1], symbol=BTC, side=OrderSide.BUY, qty=1., price=90.,
+                           order_type=OrderType.LIMIT, order_id="working", tif=TimeInForce.GTC)
+    foreign = replace(working, symbol=ETH, order_id="foreign", price=150.)
+    replacement = replace(
+        working, timestamp=frame.index[2], order_id="replacement", target_order_id="working",
+        action=OrderAction.REPLACE, price=95., parent_order_id=invalid_parent,
+        activation_policy="on_parent_first_fill" if invalid_parent else "immediate",
+    )
+    result = _vertex_orders({BTC: frame, ETH: other}, (working, foreign, replacement), version)
+    lifecycle = result.metadata["owned_cycle_lifecycle_v1"]
+    if invalid_parent:
+        rejected, = [e for e in lifecycle["events"] if e["status"] == "REJECTED"]
+        assert (rejected["order_id"], rejected["reason"]) == ("replacement", "PARENT_OWNER_OR_ID")
+        assert "working" not in lifecycle["cancel_requests"]
+        assert [(row.order_id, row.qty, row.price) for row in result.fills] == [("working", 1., 90.)]
+    else:
+        assert lifecycle["cancel_requests"]["working"] == "ACK_CANCELED"
+        assert [(row.order_id, row.qty, row.price) for row in result.fills] == [("replacement", 1., 95.)]

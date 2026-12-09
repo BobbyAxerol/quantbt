@@ -146,8 +146,9 @@ bracket before starting Nautilus, including requests with legacy depth
 preflight. The native fee, quote and fill clocks remain visible in the typed
 profile's reports.
 Legacy MARKET brackets activate each exit after a committed fill of its
-declared parent. The package order map links submitted legs to native
-client order IDs.
+declared parent, including legs admitted by depth preflight. An IOC or FOK
+exit with no parent fill at its scheduled submission gets a refusal receipt.
+The package order map links submitted legs to native client order IDs.
 
 Report bundle:
 
@@ -283,9 +284,10 @@ preflight.orders  # accepted / adjusted orders
 ```
 
 Participation is a gross quantity budget shared by orders for the same
-symbol and effective bar, including opposite sides. FOK requires the
-original requested quantity. Rejected orders and rolled-back groups leave
-the budget available to subsequent orders.
+symbol and effective bar, including opposite sides. The preflight compares
+declared decimal quantities and tracks their consumption across each
+transaction. FOK requires the full requested quantity. Rejected orders
+and rolled-back groups leave the budget available to subsequent orders.
 
 The standalone preflight projects the effective bar. In the legacy Nautilus
 package endpoints, standalone conditional GTC orders are submitted at their
@@ -314,6 +316,14 @@ at the same clock updates the available position. An adapter refusal records
 the requested and eligible quantities and the submission clock in
 `nautilus_order_refusals`. Conditional reduce-only FOK on this legacy path
 requires trigger-time authority and raises before the engine starts.
+
+Candle V1/V2 check the complete reduce-only MARKET or LIMIT FOK quantity
+on the native lot lattice against actual strategy inventory at submission.
+An insufficient request produces a lifecycle refusal with both quantities.
+Conditional reduce-only FOK requires trigger-time inventory authority and
+is refused at admission. A replacement with invalid parent ownership is
+refused before requesting cancellation of the working order. Valid revisions
+use the native cancel acknowledgment before submission of the replacement.
 
 The all-or-none preflight keeps a package together across latency. Every
 leg must have the same effective timestamp and full modeled capacity

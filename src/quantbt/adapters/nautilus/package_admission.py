@@ -36,8 +36,8 @@ def require_legacy_bracket_clock(orders) -> None:
         raise error
 
 
-def bind_legacy_bracket_parents(orders) -> dict[int, int]:
-    """Resolve unprojected legacy bracket exits to their own entry rows."""
+def bind_legacy_bracket_parents(orders) -> dict[int, int | None]:
+    """Bind each legacy bracket exit to its entry in the submitted roster."""
     entries = {
         oco_scope(order.symbol, order.metadata): index for index, order in enumerate(orders)
         if order.metadata.get("structured_type") == "bracket_oco" and order.metadata.get("leg_role") == "entry"
@@ -45,13 +45,21 @@ def bind_legacy_bracket_parents(orders) -> dict[int, int]:
     parents = {}
     for index, order in enumerate(orders):
         if (order.metadata.get("structured_type") != "bracket_oco"
-                or order.metadata.get("leg_role") not in {"take_profit", "stop_loss"}
-                or "depth_order_index" in order.metadata):
+                or order.metadata.get("leg_role") not in {"take_profit", "stop_loss"}):
             continue
         scope = oco_scope(order.symbol, order.metadata)
-        parent = entries.get(scope) if scope is not None else None
-        if parent is None or orders[parent].tag != order.metadata.get("parent_tag"):
+        tag = order.metadata.get("parent_tag")
+        parent = entries.get(scope)
+        if scope is None or not tag or (parent is None and "depth_order_index" not in order.metadata):
             raise ValueError("legacy Nautilus bracket protection requires its declared parent")
+        if parent is not None:
+            source = orders[parent]
+            depth_parent = order.metadata.get("depth_parent_index")
+            if source.tag != tag or (depth_parent is not None
+                    and source.metadata.get("depth_order_index") != depth_parent):
+                raise ValueError("legacy Nautilus bracket protection requires its declared parent")
+        # A depth projection can retain an exit when its entry was omitted
+        # from the execution roster. Preserve the row for a refusal receipt.
         parents[index] = parent
     return parents
 

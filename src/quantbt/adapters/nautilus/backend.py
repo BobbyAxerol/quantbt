@@ -587,8 +587,12 @@ class NautilusBacktestEngine:
                     if item["leg_role"] in {"take_profit", "stop_loss"} and group in self.filled_exit_groups:
                         return
                     if parent is not None and parent not in self.filled_parents:
-                        if item["tif"] == TimeInForce.GTC.value:
+                        if parent[1] is not None and item["tif"] == TimeInForce.GTC.value:
                             self.waiting_for_parent.setdefault(parent, []).append(item)
+                        else:
+                            self._refuse_order(
+                                item, "parent_entry_not_filled", "native_parent_fill_before_submission",
+                            )
                         return
                 instrument = self.instruments[item["instrument_id"]]
                 side = nt.OrderSide.BUY if item["side"] == "buy" else nt.OrderSide.SELL
@@ -597,24 +601,25 @@ class NautilusBacktestEngine:
                     eligible = max(Decimal(0), current if side == nt.OrderSide.SELL else -current)
                     requested = Decimal(item["native_quantity"])
                     if eligible < requested:
-                        self.order_refusals.append({
-                            "package_order_index": item["package_order_index"],
-                            "depth_order_index": item["depth_order_index"],
-                            "instrument_id": item["instrument_id"],
-                            "order_id": item["order_id"],
-                            "tag": item["tag"],
-                            "side": item["side"],
-                            "requested_quantity": str(requested),
-                            "eligible_quantity": str(eligible),
-                            "timestamp_ns": self.clock.timestamp_ns(),
-                            "status": "REJECTED",
-                            "reason": "fok_requires_full_reduce_only_position",
-                            "authority": "native_position_before_submission",
-                        })
+                        self._refuse_order(
+                            item, "fok_requires_full_reduce_only_position", "native_position_before_submission",
+                            requested_quantity=str(requested), eligible_quantity=str(eligible),
+                        )
                         return
                 order = self._make_order(item, instrument.id, instrument, side)
                 self._register_group_order(item, order)
                 self.submit_order(order)
+
+            def _refuse_order(self, item, reason, authority, **detail):
+                identity = {
+                    name: item[name] for name in (
+                        "package_order_index", "depth_order_index", "instrument_id", "order_id", "tag", "side",
+                    )
+                }
+                self.order_refusals.append(dict(
+                    identity, timestamp_ns=self.clock.timestamp_ns(), status="REJECTED",
+                    reason=reason, authority=authority, **detail,
+                ))
 
             def _current_position_qty(self, instrument):
                 return sum(
@@ -803,9 +808,10 @@ def _orders_payload(
     instrument_ids: Optional[Dict[str, str]] = None,
     *,
     native_quantities: Optional[Sequence[Decimal]] = None,
-    legacy_parents: Optional[Dict[int, int]] = None,
+    legacy_parents: Optional[Dict[int, int | None]] = None,
 ) -> Dict[int, List[Dict]]:
     payload: Dict[int, List[Dict]] = {}
+    legacy_parents = legacy_parents or {}
     for order_index, order in enumerate(orders):
         timestamp = pd.Timestamp(order.timestamp)
         if timestamp.tz is None:
@@ -814,12 +820,11 @@ def _orders_payload(
             timestamp = timestamp.tz_convert("UTC")
         side = order.side.value if isinstance(order.side, OrderSide) else str(order.side)
         depth_parent = order.metadata.get("depth_parent_index")
-        package_parent = (legacy_parents or {}).get(order_index)
         parent_key = None
-        if depth_parent is not None:
+        if order_index in legacy_parents:
+            parent_key = ("package", legacy_parents[order_index])
+        elif depth_parent is not None:
             parent_key = ("depth", depth_parent)
-        elif package_parent is not None:
-            parent_key = ("package", package_parent)
         item = {
             "symbol": order.symbol,
             "instrument_id": (instrument_ids or {}).get(order.symbol, order.symbol),

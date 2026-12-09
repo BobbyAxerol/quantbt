@@ -179,6 +179,13 @@ For a fixed-size bracket, link both protective commands to the actual entry
 and give them the same OCO group. The full-fill activation policy starts
 protection at the committed entry, including during the same candle.
 
+For tapes built from `OrderIntent`, a metadata `parent_order_id` names the
+actual lifecycle order ID. A `parent_tag` resolves within the instrument,
+strategy and package of the child. A tag must identify one parent in
+that scope. Structured packages can reuse display tags across scopes.
+The converter assigns distinct lifecycle IDs and OCO memberships where
+those tags or group names collide.
+
 ```python
 from quantbt.core.orders import OrderCommand
 from quantbt.core.schema import OrderSide, OrderType
