@@ -9,6 +9,7 @@ before a heavier event backend is used.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
+from decimal import Decimal
 from fractions import Fraction
 from math import nextafter
 from typing import Dict, Iterable, Optional, Sequence, Tuple
@@ -18,7 +19,7 @@ import pandas as pd
 
 from .orders import OrderIntent
 from .schema import OrderSide, OrderType, TimeInForce
-from .structured_orders import oco_scope, validate_structured_oco_entries
+from .structured_orders import is_bracket_exit, oco_scope, validate_structured_oco_entries
 
 
 SUPPORTED_DEPTH_MODELS = ("ohlcv_volume_cap", "synthetic_book", "l2_replay")
@@ -144,7 +145,9 @@ def simulate_nautilus_order_package_depth(
         else:
             singles.append(item)
 
-    native_lifecycle = _bind_native_lifecycle(singles, planned, frames, cfg) if _native_lifecycle else {}
+    immediate = _native_immediate_depth(singles, groups, cfg) if _native_lifecycle else set()
+    immediate_policy = vars(replace(cfg, metadata={})) if immediate else None
+    native_lifecycle = _bind_native_lifecycle(singles, planned, frames, cfg, immediate) if _native_lifecycle else {}
     timeline = sorted(
         [(min(item.effective_timestamp or key[0] for item in values), "group", key, values)
          for key, values in groups.items()]
@@ -194,6 +197,7 @@ def simulate_nautilus_order_package_depth(
             item, frames, cfg, states,
             native_lifecycle=item.index in native_lifecycle,
             parent_index=native_lifecycle.get(item.index),
+            immediate_policy=immediate_policy if item.index in immediate else None,
         )
         rows.append(evaluated.row)
         if evaluated.accepted_order is not None:
@@ -307,6 +311,7 @@ def _evaluate_order(
     *,
     native_lifecycle: bool = False,
     parent_index: Optional[int] = None,
+    immediate_policy: Optional[dict] = None,
 ) -> _EvaluatedOrder:
     order = item.order
     ts = item.effective_timestamp
@@ -327,6 +332,8 @@ def _evaluate_order(
             "depth_parent_index": parent_index,
             "depth_max_participation_rate": cfg.max_participation_rate,
         }
+        if immediate_policy is not None:
+            metadata["_native_immediate_depth"] = immediate_policy
         return _EvaluatedOrder(
             row={**base, "status": "native_lifecycle"},
             accepted_order=replace(order, timestamp=ts, metadata=metadata),
@@ -493,6 +500,58 @@ def _evaluate_depth_fill(order, bar, cfg, quantity_limit, remaining, levels) -> 
     )
 
 
+class ImmediateDepthBudget:
+    """Capacity for one native submission bar, debited by committed fills."""
+
+    def __init__(self, bar: pd.Series, config: NautilusExecutionDepthConfig):
+        self.bar = bar
+        self.config = config
+        self.books: dict[OrderSide, _BookLevels] = {}
+        self.used = Fraction(0)
+        self.cap = None
+        self.invalid_volume = False
+        if config.max_participation_rate is not None:
+            volume = float(bar["volume"])
+            if np.isfinite(volume) and volume >= 0.:
+                self.cap = Fraction(str(volume)) * Fraction(str(config.max_participation_rate))
+            else:
+                self.invalid_volume = True
+
+    def authorize(self, order: OrderIntent, eligible: Decimal, increment: Decimal) -> tuple[Decimal, str]:
+        if self.invalid_volume:
+            return Decimal(0), "invalid_participation_volume"
+        remaining = None if self.cap is None else self.cap - self.used
+        fill = _evaluate_depth_fill(
+            order, self.bar, self.config, Fraction(eligible), remaining, self.books.get(order.side),
+        )
+        if not fill.fillable:
+            return Decimal(0), fill.reason
+        quantity = (fill.available_qty // Fraction(increment)) * increment
+        if order.tif is TimeInForce.FOK and quantity < eligible:
+            return Decimal(0), "fok_requires_full_quantity"
+        if not quantity:
+            return Decimal(0), "no_queue_capacity"
+        if not self.config.allow_partial_fills and quantity < eligible:
+            return Decimal(0), "insufficient_queue_capacity"
+        return quantity, ""
+
+    def record_fill(self, order: OrderIntent, quantity: Decimal) -> None:
+        executed = Fraction(quantity)
+        if self.invalid_volume or (self.cap is not None and self.used + executed > self.cap):
+            raise RuntimeError("actual native fill exceeded the modeled gross participation budget")
+        if self.config.depth_model == "synthetic_book":
+            levels = self.books.get(order.side)
+            if levels is None:
+                levels = _synthetic_book_levels(order, float(self.bar["close"]), self.config)
+            if levels is None:
+                raise RuntimeError("actual native fill has no valid modeled depth levels")
+            fill = _synthetic_book_fill(order, levels, executed, float(self.bar["close"]))
+            if fill.available_qty != executed or fill.remaining_levels is None:
+                raise RuntimeError("actual native fill exceeded the modeled synthetic book")
+            self.books[order.side] = fill.remaining_levels
+        self.used += executed
+
+
 def _synthetic_book_fill(order, levels: _BookLevels, target_qty, executable_price) -> _DepthFill:
     if target_qty <= 0:
         return _DepthFill(True, executable_price, "", Fraction(0))
@@ -594,11 +653,38 @@ def _effective_timestamp(
     return pd.Timestamp(index[target])
 
 
+def _native_immediate_depth(singles, groups, cfg) -> set[int]:
+    # Once protection has a native submission clock, later immediate orders on
+    # the symbol also need its actual position and shared capacity.
+    first_by_symbol = {}
+    for item in singles:
+        order = item.order
+        if (item.effective_timestamp is not None and is_bracket_exit(order.metadata)
+                and order.tif in (TimeInForce.IOC, TimeInForce.FOK)):
+            first_by_symbol.setdefault(order.symbol, item.effective_timestamp)
+    for values in groups.values():
+        for item in values:
+            order = item.order
+            first = first_by_symbol.get(order.symbol)
+            if first is None:
+                continue
+            if (order.reduce_only and cfg.cap_reduce_only_to_position
+                    and item.effective_timestamp is not None and item.effective_timestamp >= first):
+                raise NotImplementedError("all-or-none reduce-only depth requires inventory independent of native immediate orders")
+    return {
+        item.index for item in singles
+        if item.order.symbol in first_by_symbol and item.effective_timestamp is not None
+        and item.effective_timestamp >= first_by_symbol[item.order.symbol]
+        and (item.order.tif is not TimeInForce.GTC or item.order.order_type is OrderType.MARKET)
+    }
+
+
 def _bind_native_lifecycle(
     singles: Sequence[_PlannedOrder],
     planned: Sequence[_PlannedOrder],
     frames: Dict[str, pd.DataFrame],
     cfg: NautilusExecutionDepthConfig,
+    immediate: set[int],
 ) -> Dict[int, Optional[int]]:
     """Admit native resting orders when preflight capacity cannot bind.
 
@@ -607,23 +693,27 @@ def _bind_native_lifecycle(
     Prices and future touches never select or resize submitted orders.
     """
     first_by_symbol = {}
-    delegated = set()
-    for item in singles:
+    delegated = set(immediate)
+    singleton_indices = {item.index for item in singles}
+    immediate_symbols = {item.order.symbol for item in singles if item.index in immediate}
+    for item in planned:
         order = item.order
         frame = frames.get(order.symbol)
-        if (order.tif is TimeInForce.GTC and order.order_type is not OrderType.MARKET
+        standalone = item.index in singleton_indices
+        if ((standalone or order.symbol in immediate_symbols)
+                and order.tif is TimeInForce.GTC and order.order_type is not OrderType.MARKET
                 and frame is not None and item.effective_timestamp in frame.index):
-            delegated.add(item.index)
             first_by_symbol.setdefault(order.symbol, item.effective_timestamp)
-    if not delegated:
+            if standalone:
+                delegated.add(item.index)
+    if not delegated and not first_by_symbol:
         return {}
-    if cfg.depth_model != "ohlcv_volume_cap" or cfg.queue_ahead_qty != 0.0:
+    if first_by_symbol and (cfg.depth_model != "ohlcv_volume_cap" or cfg.queue_ahead_qty != 0.0):
         raise NotImplementedError(
             "native resting orders require depth without a queue or synthetic book; "
             "use explicit NautilusCandleExecutionV2 vertex liquidity for modeled resting depth"
         )
 
-    singleton_indices = {item.index for item in singles}
     for item in planned:
         order = item.order
         first = first_by_symbol.get(order.symbol)
@@ -653,7 +743,7 @@ def _bind_native_lifecycle(
     for item in planned:
         order = item.order
         if order.tag:
-            parents.setdefault((order.symbol, _package_id(order), order.tag), []).append(item.index)
+            parents.setdefault(_native_parent_key(order, order.tag), []).append(item.index)
     bindings = {}
     for item in singles:
         if item.index not in delegated:
@@ -662,12 +752,19 @@ def _bind_native_lifecycle(
         tag = order.metadata.get("parent_tag")
         parent = None
         if tag and cfg.activate_oco_after_entry_fill:
-            matches = parents.get((order.symbol, _package_id(order), tag), ())
+            matches = parents.get(_native_parent_key(order, tag), ())
             if len(matches) != 1 or matches[0] == item.index:
                 raise ValueError("native resting depth requires a unique declared parent order")
             parent = matches[0]
         bindings[item.index] = parent
     return bindings
+
+
+def _native_parent_key(order: OrderIntent, tag: str) -> tuple:
+    scope = oco_scope(order.symbol, order.metadata)
+    if scope and scope[0] in {"bracket_oco", "dca_grid"}:
+        return scope, tag
+    return order.symbol, _package_id(order), tag
 
 
 def require_resting_participation(frame, scheduled, first, rate, symbol) -> None:

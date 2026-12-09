@@ -5,17 +5,17 @@ from decimal import Decimal, ROUND_DOWN
 
 import pandas as pd
 
-from ...core.execution_depth import require_resting_participation
+from ...core.execution_depth import ImmediateDepthBudget, NautilusExecutionDepthConfig, require_resting_participation
+from ...core.orders import OrderIntent
 from ...core.schema import OrderType, TimeInForce
-from ...core.structured_orders import oco_scope
+from ...core.structured_orders import is_bracket_exit, oco_scope
 
 
 def require_legacy_bracket_clock(orders) -> None:
     """Require an owned vertex clock when a bracket's entry can rest or trigger."""
     protection_groups = {
         oco_scope(order.symbol, order.metadata) for order in orders
-        if order.metadata.get("structured_type") == "bracket_oco"
-        and order.metadata.get("leg_role") in {"take_profit", "stop_loss"}
+        if is_bracket_exit(order.metadata)
     }
     protection_groups.discard(None)
     if protection_groups and any(
@@ -44,8 +44,7 @@ def bind_legacy_bracket_parents(orders) -> dict[int, int | None]:
     }
     parents = {}
     for index, order in enumerate(orders):
-        if (order.metadata.get("structured_type") != "bracket_oco"
-                or order.metadata.get("leg_role") not in {"take_profit", "stop_loss"}):
+        if not is_bracket_exit(order.metadata):
             continue
         scope = oco_scope(order.symbol, order.metadata)
         tag = order.metadata.get("parent_tag")
@@ -58,6 +57,8 @@ def bind_legacy_bracket_parents(orders) -> dict[int, int | None]:
             if source.tag != tag or (depth_parent is not None
                     and source.metadata.get("depth_order_index") != depth_parent):
                 raise ValueError("legacy Nautilus bracket protection requires its declared parent")
+            if source.side == order.side:
+                raise ValueError("legacy Nautilus bracket exit must oppose its declared parent")
         # A depth projection can retain an exit when its entry was omitted
         # from the execution roster. Preserve the row for a refusal receipt.
         parents[index] = parent
@@ -76,7 +77,8 @@ def prepare_package_quantities(orders, frames, instruments) -> tuple[Decimal, ..
         if tif is TimeInForce.FOK and order.reduce_only and order.order_type not in (OrderType.MARKET, OrderType.LIMIT):
             raise NotImplementedError("legacy Nautilus reduce-only FOK requires MARKET or LIMIT at the submission clock")
         submitted = requested
-        if status in {"filled", "partial"} and tif is not TimeInForce.FOK:
+        if ((status in {"filled", "partial"} or "_native_immediate_depth" in order.metadata)
+                and tif is not TimeInForce.FOK):
             step = instrument.size_increment.as_decimal()
             submitted = (requested / step).to_integral_value(rounding=ROUND_DOWN) * step
             if not submitted:
@@ -103,3 +105,48 @@ def prepare_package_quantities(orders, frames, instruments) -> tuple[Decimal, ..
         for symbol, (first, rate) in resting.items():
             require_resting_participation(frames[symbol], scheduled[symbol], first, rate, symbol)
     return tuple(quantities)
+
+
+class NativeImmediateDepth:
+    """Bind each deferred order and actual fill to one instrument and bar budget."""
+
+    def __init__(self, orders: tuple[OrderIntent, ...], frames, instrument_ids):
+        self.orders = orders
+        self.frames = frames
+        self.symbols = {instrument: symbol for symbol, instrument in instrument_ids.items()}
+        self.policies: dict[tuple[str, int], NautilusExecutionDepthConfig] = {}
+        for order in orders:
+            policy = order.metadata.get("_native_immediate_depth")
+            if policy is None:
+                continue
+            key = instrument_ids[order.symbol], pd.to_datetime(order.timestamp, utc=True).value
+            config = NautilusExecutionDepthConfig(**policy)
+            if self.policies.setdefault(key, config) != config:
+                raise ValueError("orders at one native submission clock require the same depth policy")
+        self.current: dict[str, tuple[int, ImmediateDepthBudget]] = {}
+
+    def _budget(self, instrument_id: str, timestamp: int) -> ImmediateDepthBudget | None:
+        policy = self.policies.get((instrument_id, timestamp))
+        if policy is None:
+            return None
+        current = self.current.get(instrument_id)
+        if current is not None and current[0] == timestamp:
+            return current[1]
+        bar = self.frames[self.symbols[instrument_id]].loc[pd.Timestamp(timestamp, tz="UTC")]
+        budget = ImmediateDepthBudget(bar, policy)
+        self.current[instrument_id] = timestamp, budget
+        return budget
+
+    def authorize(self, item: dict, timestamp: int, eligible: Decimal, increment: Decimal) -> tuple[Decimal, str]:
+        budget = self._budget(item["instrument_id"], timestamp)
+        if budget is None:
+            raise RuntimeError("native immediate order is outside its declared depth clock")
+        return budget.authorize(self.orders[item["package_order_index"]], eligible, increment)
+
+    def record_fill(self, item: dict, timestamp: int, quantity: Decimal) -> None:
+        order = self.orders[item["package_order_index"]]
+        if item["depth_immediate"] and pd.to_datetime(order.timestamp, utc=True).value != timestamp:
+            raise RuntimeError("native immediate order filled outside its declared depth clock")
+        budget = self._budget(item["instrument_id"], timestamp)
+        if budget is not None:
+            budget.record_fill(order, quantity)

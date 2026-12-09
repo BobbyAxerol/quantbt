@@ -27,6 +27,7 @@ from quantbt import (
 from quantbt.adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
 from quantbt.core.execution_depth import require_resting_participation
 from quantbt.core.structured_orders import build_bracket_order_plan
+from quantbt.reporting.parity import build_nautilus_depth_execution_report
 
 
 BTC, ETH = "BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"
@@ -329,7 +330,7 @@ def test_projected_brackets_use_actual_parent_at_the_due_clock(tif, parent_state
         ), _native_lifecycle=True,
     )
     accepted_exit = projection.orders[-1] if parent_state != "later" else projection.orders[0]
-    assert accepted_exit.metadata["depth_status"] == "filled"
+    assert accepted_exit.metadata["depth_status"] == "native_lifecycle"
     result = _adapter().run_order_packages(data, projection.orders)
     order_map = result.metadata["package_order_map"].set_index("leg_role")
     receipts = result.metadata["nautilus_order_refusals"]
@@ -351,6 +352,256 @@ def test_projected_brackets_use_actual_parent_at_the_due_clock(tif, parent_state
     else:
         assert not result.fills and result.fees.sum() == 0.
         assert result.positions.iloc[-1, 0] == 0. and result.equity.iloc[-1] == 1000.
+
+
+@pytest.mark.parametrize("side", [OrderSide.BUY, OrderSide.SELL])
+@pytest.mark.parametrize(("tif", "parent_volume", "closes"), [
+    (TimeInForce.IOC, 1., True),
+    (TimeInForce.FOK, 1., False),
+    (TimeInForce.FOK, 2., True),
+    (TimeInForce.GTC, 1., True),
+])
+@pytest.mark.parametrize("reduce_only", [False, True])
+def test_public_legacy_bracket_exit_uses_the_actual_parent_quantity(side, tif, parent_volume, closes, reduce_only):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    entry_clock, exit_clock = frame.index[1:3]
+    closing_price = 100. + side.sign * 10.
+    frame.loc[entry_clock, "volume"] = parent_volume
+    frame.loc[exit_clock:, "close"] = closing_price
+    frame.loc[exit_clock:, "high" if side is OrderSide.BUY else "low"] = closing_price
+    spec = BracketOrderSpec(
+        symbol=BTC, side=side, entry_timestamp=entry_clock, exit_timestamp=exit_clock,
+        qty=2., take_profit_price=100. + side.sign * 5., exit_tif=tif, reduce_only_exits=reduce_only,
+    )
+    result = QuantBTEndpoint.nautilus_bracket_orders(
+        spec=spec, initial_capital=1000., use_funding=False,
+        nautilus_depth_config=NautilusExecutionDepthConfig(
+            max_participation_rate=1., allow_partial_fills=True,
+        ),
+    ).simulate(data=frame)
+    exit_side = OrderSide.SELL if side is OrderSide.BUY else OrderSide.BUY
+    expected = [(entry_clock, side, parent_volume, 100.)]
+    if closes:
+        expected.append((exit_clock, exit_side, parent_volume, closing_price))
+    assert [(f.timestamp, f.side, f.qty, f.price) for f in result.fills] == expected
+    fees = parent_volume * (.018 + (closing_price * .00018 if closes else 0.))
+    assert result.fees.sum() == pytest.approx(fees)
+    assert result.equity.iloc[-1] == pytest.approx(1000. + parent_volume * 10. - fees)
+    assert result.positions.iloc[-1, 0] == (0. if closes else parent_volume * side.sign)
+    mapping = result.metadata["package_order_map"].set_index("leg_role")
+    exit_row = mapping.loc["take_profit"]
+    assert Decimal(exit_row["native_lot_quantity"]) == 2
+    report = build_nautilus_depth_execution_report(result)
+    assert report.iloc[-1]["comparison_status"] == "native_lifecycle"
+    if closes:
+        assert Decimal(exit_row["native_submitted_quantity"]) == Decimal(str(parent_volume))
+        assert pd.notna(exit_row["client_order_id"])
+        assert not result.metadata["nautilus_order_refusals"]
+    else:
+        assert pd.isna(exit_row["client_order_id"])
+        assert pd.isna(exit_row["native_submitted_quantity"])
+        receipt, = result.metadata["nautilus_order_refusals"]
+        assert receipt["reason"] == "fok_requires_full_parent_position"
+        assert Decimal(receipt["requested_quantity"]) == 2 and Decimal(receipt["eligible_quantity"]) == 1
+        assert receipt["timestamp_ns"] == exit_clock.value
+
+
+@pytest.mark.parametrize("exit_qty", [1., 2.])
+def test_legacy_bracket_fok_cannot_use_lots_opened_by_another_parent(exit_qty):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[1], "volume"] = 1.
+    frame.loc[frame.index[3]:, ["high", "close"]] = 110.
+    common = BracketOrderSpec(
+        symbol=BTC, side=OrderSide.BUY, entry_timestamp=frame.index[1], exit_timestamp=frame.index[3],
+        qty=2., take_profit_price=105., exit_tif=TimeInForce.FOK, reduce_only_exits=False,
+        package_id="partial", tag="shared",
+    )
+    partial_entry, partial_exit = build_bracket_order_plan(common).orders
+    full = build_bracket_order_plan(replace(common, package_id="full", entry_timestamp=frame.index[2])).orders
+    projection = simulate_nautilus_order_package_depth(
+        (partial_entry, replace(partial_exit, qty=exit_qty), *full), {BTC: frame}, NautilusExecutionDepthConfig(
+            max_participation_rate=1., allow_partial_fills=True,
+        ), _native_lifecycle=True,
+    )
+    result = _adapter().run_order_packages({BTC: frame}, projection.orders)
+    expected = [(OrderSide.BUY, 1., 100.), (OrderSide.BUY, 2., 100.)]
+    binding = result.metadata["package_order_map"].set_index("package_order_index")
+    if exit_qty == 1.:
+        expected.append((OrderSide.SELL, 1., 110.))
+        assert not result.metadata["nautilus_order_refusals"]
+    else:
+        receipt, = result.metadata["nautilus_order_refusals"]
+        assert binding.loc[receipt["package_order_index"], "package_id"] == "partial"
+        assert Decimal(receipt["eligible_quantity"]) == 1
+    assert [(f.side, f.qty, f.price) for f in result.fills] == [*expected, (OrderSide.SELL, 2., 110.)]
+    assert result.positions.iloc[-1, 0] == (0. if exit_qty == 1. else 1.)
+    fees = .0936 + (.0198 if exit_qty == 1. else 0.)
+    assert result.fees.sum() == pytest.approx(fees)
+    assert result.equity.iloc[-1] == pytest.approx(1030. - fees)
+
+
+@pytest.mark.parametrize("primary_fills", [False, True])
+@pytest.mark.parametrize("same_clock", [False, True])
+def test_legacy_depth_oco_and_gross_capacity_follow_actual_immediate_fills(primary_fills, same_clock):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    entry_clock, exit_clock = frame.index[1:3]
+    if same_clock:
+        entry_clock = exit_clock
+    frame.loc[exit_clock, ["high", "close", "volume"]] = (
+        110., 110. if primary_fills else 100., 80. if same_clock else 40.,
+    )
+    entry, primary, stop = build_bracket_order_plan(BracketOrderSpec(
+        symbol=BTC, side=OrderSide.BUY, entry_timestamp=entry_clock, exit_timestamp=exit_clock,
+        qty=1., take_profit_price=105., stop_loss_price=95., exit_tif=TimeInForce.IOC,
+    )).orders
+    sibling = replace(stop, order_type=OrderType.LIMIT, price=95., trigger_price=None)
+    next_order = OrderIntent(exit_clock, BTC, OrderSide.BUY, OrderType.MARKET, 1.,
+                             tif=TimeInForce.IOC, tag="next")
+    orders = (entry, primary, sibling, next_order)
+    depth = NautilusExecutionDepthConfig(max_participation_rate=.025)
+    projection = simulate_nautilus_order_package_depth(orders, {BTC: frame}, depth, _native_lifecycle=True)
+    assert len(projection.orders) == 4
+    assert projection.order_report["status"].tolist()[-3:] == ["native_lifecycle"] * 3
+    result = _adapter().run_order_packages({BTC: frame}, projection.orders)
+    entry_price = 110. if same_clock and primary_fills else 100.
+    exit_price = 110. if primary_fills else 100.
+    assert [(f.side, f.qty, f.price) for f in result.fills] == [
+        (OrderSide.BUY, 1., entry_price), (OrderSide.SELL, 1., exit_price),
+    ]
+    mapping = result.metadata["package_order_map"].set_index("tag")
+    assert pd.isna(mapping.loc["next", "client_order_id"])
+    if primary_fills:
+        assert pd.isna(mapping.loc[sibling.tag, "client_order_id"])
+    else:
+        primary_id = mapping.loc[primary.tag, "client_order_id"]
+        assert result.metadata["orders_report"].loc[primary_id, "status"] == "CANCELED"
+        assert pd.notna(mapping.loc[sibling.tag, "client_order_id"])
+    refusal, = result.metadata["nautilus_order_refusals"]
+    assert refusal["tag"] == "next" and refusal["reason"] == "no_queue_capacity"
+    assert refusal["timestamp_ns"] == exit_clock.value
+    fees = (entry_price + exit_price) * .00018
+    assert result.fees.sum() == pytest.approx(fees)
+    assert result.equity.iloc[-1] == pytest.approx(1000. + exit_price - entry_price - fees)
+    assert result.positions.iloc[-1, 0] == 0.
+
+
+def test_legacy_depth_oco_preserves_synthetic_depth_after_unfilled_or_denied_order():
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    close = frame.index[2]
+    frame.loc[close, ["high", "volume"]] = 110., 1e6
+    entry, primary, stop = build_bracket_order_plan(BracketOrderSpec(
+        symbol=BTC, side=OrderSide.BUY, entry_timestamp=frame.index[1], exit_timestamp=close,
+        qty=1., take_profit_price=105., stop_loss_price=95., exit_tif=TimeInForce.IOC,
+    )).orders
+    alternate = replace(stop, order_type=OrderType.LIMIT, price=95., trigger_price=None)
+    denied = OrderIntent(close, BTC, OrderSide.SELL, OrderType.MARKET, 100_000., tag="denied", tif=TimeInForce.IOC)
+    next_order = replace(denied, tag="would_exceed_remaining_book")
+    projection = simulate_nautilus_order_package_depth(
+        (entry, denied, primary, alternate, next_order), {BTC: frame},
+        NautilusExecutionDepthConfig(
+            depth_model="synthetic_book", synthetic_base_depth_qty=100_000.25, synthetic_levels=1,
+            queue_ahead_qty=.25,
+        ), _native_lifecycle=True,
+    )
+    result = _adapter().run_order_packages({BTC: frame}, projection.orders)
+    mapping = result.metadata["package_order_map"].set_index("tag")
+    report = result.metadata["orders_report"]
+    assert report.loc[mapping.loc["denied", "client_order_id"], "status"] == "DENIED"
+    assert pd.notna(mapping.loc[alternate.tag, "client_order_id"])
+    assert pd.isna(mapping.loc["would_exceed_remaining_book", "client_order_id"])
+    assert [(r["tag"], r["reason"]) for r in result.metadata["nautilus_order_refusals"]] == [
+        (primary.tag, "no_queue_capacity"),
+        ("would_exceed_remaining_book", "insufficient_queue_capacity"),
+    ]
+    assert [(f.timestamp, f.side, f.qty) for f in result.fills] == [
+        (frame.index[1], OrderSide.BUY, 1.), (close, OrderSide.SELL, 1.),
+    ]
+    assert result.positions.iloc[-1, 0] == 0.
+    assert result.equity.iloc[-1] == pytest.approx(999.964)
+
+
+def test_legacy_bracket_ioc_misses_its_clock_and_cannot_use_a_later_wick():
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[2], ["high", "low"]] = 110., 90.
+    frame.loc[frame.index[3], ["high", "low"]] = 110., 90.
+    spec = BracketOrderSpec(
+        symbol=BTC, side=OrderSide.BUY, entry_timestamp=frame.index[1], exit_timestamp=frame.index[2],
+        qty=1., take_profit_price=105., stop_loss_price=95., exit_tif=TimeInForce.IOC,
+    )
+    result = QuantBTEndpoint.nautilus_bracket_orders(
+        spec=spec, initial_capital=1000., use_funding=False,
+        nautilus_depth_config=NautilusExecutionDepthConfig(),
+    ).simulate(data=frame)
+    assert [(f.timestamp, f.qty, f.price) for f in result.fills] == [(frame.index[1], 1., 100.)]
+    assert not result.metadata["oco_cancellations"]
+    assert result.positions.iloc[-1, 0] == 1.
+    assert result.equity.iloc[-1] == pytest.approx(999.982)
+
+
+def test_native_partial_exit_charges_only_the_committed_quantity_to_gross_depth():
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    exit_clock = frame.index[2]
+    frame.loc[exit_clock, ["high", "volume"]] = 110., 1.
+    entry, primary, stop = build_bracket_order_plan(BracketOrderSpec(
+        symbol=BTC, side=OrderSide.BUY, entry_timestamp=frame.index[1], exit_timestamp=exit_clock,
+        qty=1., take_profit_price=105., stop_loss_price=95., exit_tif=TimeInForce.IOC,
+    )).orders
+    sibling = replace(stop, order_type=OrderType.LIMIT, price=95., trigger_price=None)
+    after_partial = OrderIntent(exit_clock, BTC, OrderSide.BUY, OrderType.MARKET, .75,
+                                tif=TimeInForce.IOC, tag="uses_remainder")
+    projection = simulate_nautilus_order_package_depth(
+        (entry, primary, sibling, after_partial), {BTC: frame},
+        NautilusExecutionDepthConfig(max_participation_rate=1.), _native_lifecycle=True,
+    )
+    result = _adapter().run_order_packages({BTC: frame}, projection.orders)
+    mapping = result.metadata["package_order_map"].set_index("tag")
+    assert Decimal(mapping.loc[sibling.tag, "native_submitted_quantity"]) == 1
+    assert Decimal(mapping.loc["uses_remainder", "native_submitted_quantity"]) == Decimal(".75")
+    sold, = [f for f in result.fills if f.side is OrderSide.SELL]
+    assert (sold.qty, sold.price, sold.timestamp) == (.25, 100., exit_clock)
+    at_exit = [f for f in result.fills if f.timestamp == exit_clock]
+    assert sum(f.qty for f in at_exit) <= 1.
+    assert result.positions.iloc[-1, 0] == pytest.approx(1. + sum(f.qty * f.side.sign for f in at_exit))
+    assert result.equity.iloc[-1] == pytest.approx(1000. - sum(f.fee for f in result.fills))
+
+
+def test_immediate_bracket_and_projected_package_share_actual_gross_capacity():
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    exit_clock = frame.index[2]
+    frame.loc[exit_clock, ["high", "volume"]] = 110., 80.
+    entry, primary, stop = build_bracket_order_plan(BracketOrderSpec(
+        symbol=BTC, side=OrderSide.BUY, entry_timestamp=frame.index[1], exit_timestamp=exit_clock,
+        qty=1., take_profit_price=105., stop_loss_price=95., exit_tif=TimeInForce.IOC,
+    )).orders
+    sibling = replace(stop, order_type=OrderType.LIMIT, price=95., trigger_price=None)
+    market = OrderIntent(exit_clock, BTC, OrderSide.BUY, OrderType.MARKET, 1.,
+                         tif=TimeInForce.IOC, tag="independent")
+    atomic_candidate = replace(market, tag="grouped", metadata={
+        "package_type": "basket_package", "package_id": "grouped",
+    })
+    projection = simulate_nautilus_order_package_depth(
+        (entry, primary, sibling, market, atomic_candidate), {BTC: frame},
+        NautilusExecutionDepthConfig(all_or_none_packages=True, max_participation_rate=.025),
+        _native_lifecycle=True,
+    )
+    assert projection.package_report["status"].tolist() == ["accepted"]
+    result = _adapter().run_order_packages({BTC: frame}, projection.orders)
+    assert [(f.timestamp, f.side, f.qty, f.price) for f in result.fills] == [
+        (frame.index[1], OrderSide.BUY, 1., 100.),
+        (exit_clock, OrderSide.BUY, 1., 100.),
+        (exit_clock, OrderSide.SELL, 1., 100.),
+    ]
+    refusal, = result.metadata["nautilus_order_refusals"]
+    assert (refusal["tag"], refusal["reason"]) == ("independent", "no_queue_capacity")
+    assert result.positions.iloc[-1, 0] == 1.
+    assert result.equity.iloc[-1] == pytest.approx(999.946)
 
 
 def _vertex_profile(index, version, *, symbols=1, first_open_size=10.):

@@ -146,9 +146,14 @@ bracket before starting Nautilus, including requests with legacy depth
 preflight. The native fee, quote and fill clocks remain visible in the typed
 profile's reports.
 Legacy MARKET brackets activate each exit after a committed fill of its
-declared parent, including legs admitted by depth preflight. An IOC or FOK
-exit with no parent fill at its scheduled submission gets a refusal receipt.
-The package order map links submitted legs to native client order IDs.
+declared parent, including legs admitted by depth preflight. At submission,
+an exit is bounded by its parent's remaining actual fill even when
+`reduce_only_exits=False`. Immediate exits also respect the current opposite
+position. IOC can submit the smaller eligible quantity. FOK requires its
+whole requested quantity. Refusal receipts identify the submission clock
+and the quantity where applicable. The package order map links submitted
+legs to native client order IDs and records `native_submitted_quantity`
+alongside the prepared `native_lot_quantity`.
 
 Report bundle:
 
@@ -292,13 +297,18 @@ rejected. Rejected orders and rolled-back groups leave the budget available
 to subsequent orders.
 
 The standalone preflight projects the effective bar. In the legacy Nautilus
-package endpoints, standalone conditional GTC orders are submitted at their
-effective time and kept by Nautilus through later bars. Depth rows for these
-orders have status `native_lifecycle`. A bracket uses the actual parent fill
-and the first actual exit fill to activate protection and cancel its sibling.
-The recorded fill, fee and time come from Nautilus.
+package endpoints, conditional GTC orders are submitted at their effective
+time and kept by Nautilus through later bars. The first scheduled IOC/FOK
+bracket exit starts native-time capacity checks for immediate orders on that
+instrument, including unrelated orders at the same clock. The depth report
+marks delegated rows `native_lifecycle`. At the effective bar, modeled
+volume, queue and synthetic book limits bound submission on the native lot
+lattice. Actual fills consume gross participation across both directions and
+synthetic depth on the executed side. An unfilled or denied IOC/FOK leaves
+capacity available at that clock. The first actual exit fill cancels its
+sibling. Nautilus supplies the execution price, fill quantity, fee and time.
 
-This legacy combination requires OHLCV depth with zero queue ahead. With a
+Legacy resting orders require OHLCV depth with zero queue ahead. With a
 participation rate, a gross bound of eligible requests must fit every bar
 where the resting orders can execute. The bound uses requested quantity and
 observed bar volume. The adapter repeats the bound with the native lot
@@ -334,7 +344,10 @@ replacement.
 The all-or-none preflight keeps a package together across latency. Every
 leg must have the same effective timestamp and full modeled capacity
 before the package is submitted to Nautilus. At the same effective time,
-all-or-none groups are evaluated before standalone orders.
+all-or-none groups are evaluated before standalone orders. When a group
+shares a native-time depth clock with a bracket, committed group fills
+consume the same capacity. Projected all-or-none reduce-only sizing requires
+inventory independent of that native-time route.
 
 The preflight requires a positive finite price for each observation it
 uses. When partial fills are disabled, a reduce-only order must have

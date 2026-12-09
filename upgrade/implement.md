@@ -89164,3 +89164,35 @@ trường hợp capacity dùng chung và receipt cash/fee trên wheel trực ti�
 và wheel dựng từ sdist. Cập nhật kết quả, giới hạn profile và cleanup
 trước khi chọn SHA/tree cho cổng CI. Mốc `181fdad` vẫn là đối chứng
 lịch sử của gói CI cũ.
+
+<a id="next07-ep39-40-approved"></a>
+
+#### EP-39–EP-40 · Gói đã duyệt
+
+Bobby duyệt chung EP-39 và EP-40. Goal là giữ quyền gửi exit của từng
+bracket trong lượng parent đã khớp thực, và để native fill quyết định
+hủy sibling và giảm capacity tại clock thực thi. Q121 giữ quyền định
+nghĩa lượng trên lot lattice. OMA nối preflight với matching owner
+legacy. RI giữ cùng nguồn fill và phí qua kết quả chuẩn.
+[Guide Q121 §10B](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10) ·
+[Hợp đồng Nautilus](../docs/nautilus_backend.md) ·
+[Handoff giữa các nhánh](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh).
+
+| Requirement và owner | Route và exit |
+| --- | --- |
+| EP-39 · OMA/Q121 | Legacy bracket direct hoặc qua depth. IOC dùng phần lượng parent còn đủ quyền, FOK cần đủ lượng gốc. Kiểm cả hai phía, cờ reduce-only, hai package cùng instrument, native lots, lượng gửi thực, phí và NAV. Bracket GTC dùng lượng parent ở lúc gửi và vòng đời native sau đó. |
+| EP-40 · OMA/Q121 | Legacy depth giữ roster từ clock exit IOC/FOK đủ điều kiện. Các lệnh tức thời trong cùng instrument chia sẻ gross/side capacity theo cấu hình. Match, cancel và fee thuộc native. Kiểm wick từng chạm, close không đủ điều kiện, sibling đủ giá, cùng clock entry/exit, queue/lot lattice, native refusal và phần capacity còn lại. |
+
+Checkpoint `7f21a0f`, tree `4c7515c`. Q121 `95d4679`, RI `3000958`
+và OMA `26aaa56` đã thuộc lineage. MAC `f83590b` có merge base
+`d2918f6`. Kiểm theo Git refs trong workspace hiện tại. Scope tiếp nhận
+gồm depth policy, binding bracket và receipt của legacy Nautilus.
+[Inventory, overlap và artifact đối chứng](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/inventory.json).
+
+Exit yêu cầu ca lỗi và ca đối chứng chạy qua source, wheel trực tiếp và
+wheel dựng từ sdist cùng ELF. Kiểm lại roster chịu ảnh hưởng, biên nhận
+native, rollback và hash. Dữ liệu tổng hợp UTC, một worker và một luồng
+số qua `primus-build`. Budget 1 GiB đĩa tăng thêm, 5 GiB dự phòng,
+100.000 inode, 180 giây cho mỗi probe hoặc đóng gói và 360 giây mỗi suite.
+Cleanup scratch theo inventory trước khi ghi exit. Các debt mới ghi
+riêng theo ID, route, owner, ảnh hưởng, bằng chứng và quyết định tiếp.

@@ -17,7 +17,9 @@ from ...core.schema import OrderSide, OrderType, TimeInForce
 from ...core.structured_orders import oco_scope, validate_structured_oco_entries
 from ._dependency import require_nautilus
 from .instruments import ensure_utc_ohlcv, make_binance_perpetual, require_distinct_binance_perpetuals, timeframe_to_nautilus
-from .package_admission import bind_legacy_bracket_parents, prepare_package_quantities, require_legacy_bracket_clock
+from .package_admission import (
+    NativeImmediateDepth, bind_legacy_bracket_parents, prepare_package_quantities, require_legacy_bracket_clock,
+)
 from .reports import result_from_nautilus_reports
 from .execution_facts import NautilusExecutionRecorder,attach_error_prefix,finish_native_engine
 
@@ -240,6 +242,9 @@ class NautilusBacktestEngine:
                     raise ValueError("close targets require finite units and market IOC intents")
         else:
             quantities = prepare_package_quantities(orders, frames, instruments)
+        depth_admission = None
+        if any("_native_immediate_depth" in order.metadata for order in orders):
+            depth_admission = NativeImmediateDepth(tuple(orders), frames, instrument_ids)
         package_orders = _orders_payload(
             orders, instrument_ids=instrument_ids, native_quantities=quantities, legacy_parents=legacy_parents,
         )
@@ -273,7 +278,7 @@ class NautilusBacktestEngine:
             fee_model=nt.MakerTakerFeeModel(),
             bar_execution=True,
             # Same-clock protection and FOK use actual fills from earlier submissions.
-            use_message_queue=not legacy_parents and not any(
+            use_message_queue=not legacy_parents and depth_admission is None and not any(
                 order.metadata.get("depth_status") == "native_lifecycle"
                 or (order.reduce_only and order.tif is TimeInForce.FOK)
                 for order in orders
@@ -301,7 +306,8 @@ class NautilusBacktestEngine:
                 package_orders=package_orders,
                 close_positions_on_stop=self.config.close_positions_on_stop,
                 resolve_market_targets=_resolve_market_targets,
-            )
+            ),
+            depth_admission=depth_admission,
         )
         primary_error=None;completed_result=None
         try:
@@ -319,6 +325,11 @@ class NautilusBacktestEngine:
                     item["package_order_index"]: client_id for client_id, item in strategy.order_sources.items()
                 }
                 package_order_map["client_order_id"] = package_order_map["package_order_index"].map(submitted)
+            if legacy_parents or depth_admission is not None:
+                submitted_qty = {
+                    item["package_order_index"]: item["native_quantity"] for item in strategy.order_sources.values()
+                }
+                package_order_map["native_submitted_quantity"] = package_order_map["package_order_index"].map(submitted_qty)
             account_report = engine.trader.generate_account_report(nt.BINANCE_VENUE)
             orders_report = engine.trader.generate_orders_report()
             positions_report = engine.trader.generate_positions_report()
@@ -531,8 +542,9 @@ class NautilusBacktestEngine:
             resolve_market_targets: bool = False
 
         class QuantBTPackageStrategy(nt.Strategy):
-            def __init__(self, config: QuantBTPackageConfig):
+            def __init__(self, config: QuantBTPackageConfig, *, depth_admission=None):
                 super().__init__(config)
+                self.depth_admission = depth_admission
                 self.instrument_ids = [nt.InstrumentId.from_str(value) for value in config.instrument_ids]
                 self.bar_types = [nt.BarType.from_str(value) for value in config.bar_types.values()]
                 self.package_orders = {}
@@ -545,7 +557,7 @@ class NautilusBacktestEngine:
                 self.client_to_group = {}
                 self.client_to_role = {}
                 self.canceled_siblings = []
-                self.filled_parents = set()
+                self.parent_fills = {}
                 self.parent_keys = {
                     item["parent_key"] for items in self.package_orders.values() for item in items
                     if item["parent_key"] is not None
@@ -586,7 +598,7 @@ class NautilusBacktestEngine:
                     group = oco_scope(item["instrument_id"], item)
                     if item["leg_role"] in {"take_profit", "stop_loss"} and group in self.filled_exit_groups:
                         return
-                    if parent is not None and parent not in self.filled_parents:
+                    if parent is not None and parent not in self.parent_fills:
                         if parent[1] is not None and item["tif"] == TimeInForce.GTC.value:
                             self.waiting_for_parent.setdefault(parent, []).append(item)
                         else:
@@ -596,19 +608,55 @@ class NautilusBacktestEngine:
                         return
                 instrument = self.instruments[item["instrument_id"]]
                 side = nt.OrderSide.BUY if item["side"] == "buy" else nt.OrderSide.SELL
-                if item["reduce_only"] and item["tif"] == TimeInForce.FOK.value:
+                tif = item["tif"]
+                requested = Decimal(item["native_quantity"] or str(item["qty"]))
+                is_bracket = parent is not None and parent[0] == "package"
+                immediate = tif in (TimeInForce.IOC.value, TimeInForce.FOK.value)
+                eligible = requested
+                if is_bracket:
+                    parent_quantity = self.parent_fills[parent]
+                    if tif == TimeInForce.FOK.value and parent_quantity < requested:
+                        self._refuse_order(
+                            item, "fok_requires_full_parent_position", "native_parent_fill_before_submission",
+                            requested_quantity=str(requested), eligible_quantity=str(parent_quantity),
+                        )
+                        return
+                    eligible = min(eligible, parent_quantity)
+                check_position = (is_bracket and immediate) or (
+                    item["reduce_only"] and (tif == TimeInForce.FOK.value or item["depth_immediate"])
+                )
+                if check_position:
                     current = self._current_position_qty(instrument)
-                    eligible = max(Decimal(0), current if side == nt.OrderSide.SELL else -current)
-                    requested = Decimal(item["native_quantity"])
-                    if eligible < requested:
+                    current = max(Decimal(0), current if side == nt.OrderSide.SELL else -current)
+                    eligible = min(eligible, current)
+                    if tif == TimeInForce.FOK.value and eligible < requested:
                         self._refuse_order(
                             item, "fok_requires_full_reduce_only_position", "native_position_before_submission",
                             requested_quantity=str(requested), eligible_quantity=str(eligible),
                         )
                         return
+                if not eligible:
+                    self._refuse_order(
+                        item, "no_eligible_exit_quantity", "native_position_before_submission",
+                        requested_quantity=str(requested), eligible_quantity=str(eligible),
+                    )
+                    return
+                if item["depth_immediate"]:
+                    eligible, reason = self.depth_admission.authorize(
+                        item, self.clock.timestamp_ns(), eligible, instrument.size_increment.as_decimal(),
+                    )
+                    if reason:
+                        self._refuse_order(item, reason, "modeled_depth_at_native_submission")
+                        return
+                if eligible != requested:
+                    item = {**item, "native_quantity": str(eligible)}
                 order = self._make_order(item, instrument.id, instrument, side)
                 self._register_group_order(item, order)
                 self.submit_order(order)
+                if (item["depth_immediate"] or is_bracket and immediate) and not order.is_closed:
+                    self.cancel_order(order)
+                    if not order.is_closed:
+                        raise RuntimeError("native immediate order has no terminal acknowledgment at submission")
 
             def _refuse_order(self, item, reason, authority, **detail):
                 identity = {
@@ -668,9 +716,18 @@ class NautilusBacktestEngine:
                 source = self.order_sources.get(client_order_id)
                 self.execution_recorder.capture(event, source=source)
                 if source is not None:
+                    quantity = event.last_qty.as_decimal()
+                    if self.depth_admission is not None:
+                        self.depth_admission.record_fill(source, int(event.ts_event), quantity)
+                    parent = source["parent_key"]
+                    if parent is not None and parent[0] == "package":
+                        remaining = self.parent_fills[parent] - quantity
+                        if remaining < 0:
+                            raise RuntimeError("native bracket exit exceeded its actual parent fill")
+                        self.parent_fills[parent] = remaining
                     for key in (("package", source["package_order_index"]), ("depth", source["depth_order_index"])):
                         if key in self.parent_keys:
-                            self.filled_parents.add(key)
+                            self.parent_fills[key] = self.parent_fills.get(key, Decimal(0)) + quantity
                             for child in self.waiting_for_parent.pop(key, ()):
                                 self._submit_package_order(child)
                 role = self.client_to_role.get(client_order_id)
@@ -849,6 +906,7 @@ def _orders_payload(
             "depth_bounded": "depth_original_qty" in order.metadata,
             "depth_order_index": order.metadata.get("depth_order_index"),
             "depth_native_lifecycle": order.metadata.get("depth_status") == "native_lifecycle",
+            "depth_immediate": "_native_immediate_depth" in order.metadata,
             "parent_key": parent_key,
         }
         payload.setdefault(int(timestamp.value), []).append(item)

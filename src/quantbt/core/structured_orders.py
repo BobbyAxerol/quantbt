@@ -138,6 +138,11 @@ def oco_scope(instrument: str, metadata: dict) -> tuple | None:
     return ("declared", group)
 
 
+def is_bracket_exit(metadata: dict) -> bool:
+    return (metadata.get("structured_type") == "bracket_oco"
+            and metadata.get("leg_role") in {"take_profit", "stop_loss"})
+
+
 def validate_structured_oco_entries(orders: Sequence[OrderIntent]) -> None:
     entries = set()
     for order in orders:
