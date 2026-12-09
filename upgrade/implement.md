@@ -88484,3 +88484,55 @@ Các gate venue, RI và phát hành tiếp tục theo từng claim trong sổ
 nghiệm thu.
 [Biên nhận cleanup](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/candidate/cleanup.json) ·
 [Gói CI](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/ci-submission.json).
+
+<a id="next07-execution-boundary-review-after-ep23"></a>
+
+### NEXT-07 · Rà reactive prepared và vòng đời Nautilus sau EP-23
+
+**Mục tiêu.** Phát hiện sai khác làm đổi fill, phí, vị thế, NAV hoặc
+kết luận đối soát trước CI và trước khi kế thừa baseline cho MAC P00.
+Kiểm contract V2/V4/V5 và route Nautilus có depth preflight trên dữ liệu
+tổng hợp. [Guide NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md#2-ràng-buộc-với-source-và-ownership) ·
+[ExecutionPlan](../docs/architecture/execution-plan.md#ownership-boundaries) ·
+[Hợp đồng Nautilus](../docs/nautilus_backend.md) ·
+[MAC P00](#mac-v05-p00).
+
+**Source và artifact.** Rà tại `38a332bbefcc2b14a75f5e1a26a80f9f1d494e55`,
+tree `a6a75b24b506b70febbac86f884dd9d0eb40bb7f`. So với checkout đã
+đóng gói `2d66c816be43f5dee774c1d9f41eef53dbdcd799`, delta chỉ có
+unified plan. Consumer offline CPython 3.12.13 nạp core wheel trực tiếp,
+ELF `2fa00052cbc11e3a76486ac2e520e62c84715da3a21957171c7c534db6843bb3`
+và NautilusTrader 1.230.0. Wheel dựng từ sdist đã có biên nhận trùng
+byte với core wheel trực tiếp. Mỗi module được đối chiếu với đúng
+member trong wheel. Điểm giao theo Q121 `95d4679`, RI `3000958`,
+OMA `26aaa56` và MAC `f83590b`. [Artifact đã ghim](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/candidate/qualification.json) ·
+[Input và budget](../.maturin/next-07/pre-ci-execution-boundary-review-005/inventory.json).
+
+| ID, trạng thái và owner | Route, thay đổi đã tái hiện | Tiêu chí đóng |
+| --- | --- | --- |
+| **EP-24 · OPEN · P1 · Q121, OMA và MAC** | `NativeEventBackend.run_strategy` nhận prepared cùng lịch nhưng bỏ raw funding thật. Long 8 lot, funding debit 16, NAV đúng 984. Cache giữ rate 0 thay cho 0,02 từ raw, đưa NAV lên 1.000 trên Python/Rust V2/V4/V5. V4/V5 cũng bỏ fill LIMIT 95 khi raw Low 90 và cache Low 100. V2 Python nhận một fill tại bar thiếu Close trong ca cache khai có Close. Tape tĩnh từ chối các input mâu thuẫn. V2 replay-certified chạy đủ năm callback rồi mới trả lỗi funding. [Reactive ingress](../src/quantbt/backends/native_event.py#L4465) · [Replay](../src/quantbt/backends/native_event.py#L5073) | Bind lịch, universe, observed Close, range và funding trước callback hay session. Từ chối raw/prepared mâu thuẫn trong fast và replay. Giữ đối chứng input khớp, dấu funding, wick và bar thiếu. Kiểm prepared runner WFO trên cùng market có chứng nhận ownership và tái sử dụng snapshot hợp lệ. |
+| **EP-25 · OPEN · P1 · OMA, Q121 đối chiếu lifecycle** | `nautilus_dca_grid` với depth dư bỏ lệnh safety GTC chỉ vì bar nhận lệnh chưa chạm. Bar sau có fill `1 @95` trong ca đối chứng. Vị thế cuối 2 → 1, phí 0,059 → 0,040, NAV 1.014,941 → 1.004,960. Hai ca bracket chạm TP hoặc SL ở bar sau cũng giữ lại long 1 khi lệnh thoát đáng lẽ đóng hết. Các ca IOC/FOK hết hiệu lực ở bar đầu đạt đối chứng. [Đánh giá depth](../src/quantbt/core/execution_depth.py#L287) · [Nối preflight vào endpoint](../src/quantbt/endpoint.py#L4936) | Giữ vòng đời lệnh chờ ở execution owner qua các bar và áp capacity tại mốc được phép khớp. Nếu profile depth hiện tại thiếu quyền thực thi cần thiết thì báo giới hạn ở ingress. Kiểm GTC untouched/touch muộn, bracket TP/SL và quyền hủy OCO, partial và leaves, cùng IOC/FOK và all-or-none. So fill, phí, vị thế và NAV với ledger thực chạy. |
+| **EP-26 · OPEN · P2 · OMA, RI đối chiếu readback** | `build_nautilus_depth_parity_summary` báo `pass` khi preflight dự kiến hai fill, Nautilus ghi một fill và một lệnh `DENIED`. Hàng thiếu fill có diff NaN và bị bỏ khi lấy max. Ca cả hai fill thực sự khớp trả `pass`. [Báo cáo fill](../src/quantbt/reporting/parity.py#L53) · [Tổng hợp](../src/quantbt/reporting/parity.py#L94) | Nối preflight với receipt theo định danh lệnh và tổng hợp actual partial theo lệnh. Phát hiện thiếu/thừa và sai side hay clock trong phạm vi hợp đồng. Báo mục thiếu bằng chứng theo trạng thái riêng. Kiểm ca `DENIED`, fill đảo thứ tự, partial nhiều receipt và đối chứng khớp đủ. |
+
+**Exit của lượt rà · REVIEW COMPLETE.** Hai biên nhận cuối có 48 ca.
+28 đối chứng đạt và 20 ca lệch thuộc ba ID trên. Lượt đầu lưu để truy
+vết quy ước funding expense và phí instrument của Nautilus đã hiệu chỉnh
+trong oracle. Hai lượt cuối dùng một worker và một luồng số qua
+`primus-build`. RSS đỉnh 625.100 KiB trong budget 2 GiB, giới hạn
+300 giây mỗi lượt, 384 MiB đĩa tăng thêm, dự phòng 5 GiB và 100.000 inode.
+Thu hồi 26.591.232 byte và 997 inode, xác minh 27 file giữ lại và hash
+artifact. [36 ca giá, TIF, bracket và parity](../.maturin/next-07/pre-ci-execution-boundary-review-005/candidate/review.json) ·
+[12 ca wick và replay](../.maturin/next-07/pre-ci-execution-boundary-review-005/candidate/clocks.json) ·
+[Cleanup](../.maturin/next-07/pre-ci-execution-boundary-review-005/candidate/cleanup.json).
+
+**Gói sửa trước CI trình duyệt.** Sửa EP-24–EP-26 theo owner và route
+trong bảng. Tái dùng EP-19, EP-21–EP-23 và các probe trên. Exit là
+đối chứng đạt trên direct wheel và wheel dựng từ sdist với cùng ELF,
+roster bị ảnh hưởng, biên nhận rollback và cleanup, rồi ghim SHA/tree
+mới cho cổng CI. Ghi technical debt theo ID, route và profile, owner,
+clock/authority thiếu, bằng chứng có hash, exit test và quyết định tiếp
+theo. Chỉ đóng từng ID bằng kết quả thực chạy. Các cổng 16.7–16.8,
+R08, ACC-12, OMA venue và RI signoff theo sổ và claim tương ứng.
+[Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md#L5993) ·
+[OMA](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries) ·
+[RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md).
