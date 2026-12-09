@@ -369,13 +369,6 @@ def _evaluate_order(
     available = float(capacity)
     if not available:
         return _reject({**base, "available_qty": 0.0}, "no_queue_capacity")
-    required_qty = requested if order.tif is TimeInForce.FOK else quantity_limit
-    if capacity < required_qty:
-        if order.tif is TimeInForce.FOK:
-            return _reject({**base, "available_qty": available}, "fok_requires_full_quantity")
-        if not cfg.allow_partial_fills:
-            return _reject({**base, "available_qty": available}, "insufficient_queue_capacity")
-
     filled_qty = available
     submitted = Fraction(str(filled_qty))
     if submitted > capacity:
@@ -383,6 +376,10 @@ def _evaluate_order(
         submitted = Fraction(str(filled_qty))
     if not submitted:
         return _reject({**base, "available_qty": 0.0}, "no_queue_capacity")
+    if order.tif is TimeInForce.FOK and submitted < requested:
+        return _reject({**base, "available_qty": available}, "fok_requires_full_quantity")
+    if not cfg.allow_partial_fills and submitted < quantity_limit:
+        return _reject({**base, "available_qty": available}, "insufficient_queue_capacity")
     if submitted < capacity and depth_fill.remaining_levels is not None:
         # Debit only the quantity that can cross the public float boundary.
         depth_fill = _evaluate_depth_fill(order, bar, cfg, submitted, remaining, levels)

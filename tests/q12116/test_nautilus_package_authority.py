@@ -438,8 +438,30 @@ def test_immediate_fok_respects_exact_capacity_and_leaves_failed_depth_available
         assert projected.order_report.iloc[1]["filled_qty"] == 0.
 
 
+@pytest.mark.parametrize("model", ["ohlcv_volume_cap", "synthetic_book"])
+@pytest.mark.parametrize(("quantity", "capacity", "next_quantity"), [
+    (Decimal("0.30000000000000000001"), 1., .8),
+    (9_007_199_254_740_993, 1e16, 2e15),
+])
+@pytest.mark.parametrize("tif", [TimeInForce.FOK, TimeInForce.IOC])
+def test_immediate_full_quantity_policy_checks_representable_amount(model, quantity, capacity, next_quantity, tif):
+    frame = _bars().assign(volume=capacity)
+    first = replace(_entry(frame, BTC, quantity), tif=tif, tag="exact_request")
+    second = replace(first, qty=next_quantity, tag="next")
+    options = (dict(max_participation_rate=1.) if model == "ohlcv_volume_cap" else
+               dict(synthetic_base_depth_qty=capacity, synthetic_levels=1))
+    projected = simulate_nautilus_order_package_depth(
+        (first, second), {BTC: frame},
+        NautilusExecutionDepthConfig(depth_model=model, allow_partial_fills=False, **options),
+    )
+    assert projected.order_report["status"].tolist() == ["rejected", "filled"]
+    reason = "fok_requires_full_quantity" if tif is TimeInForce.FOK else "insufficient_queue_capacity"
+    assert projected.order_report["reject_reason"].tolist() == [reason, ""]
+    assert [(row.tag, row.qty) for row in projected.orders] == [("next", next_quantity)]
+
+
 @pytest.mark.parametrize("version", [1, 2])
-@pytest.mark.parametrize("invalid_parent", ["foreign", "working", None])
+@pytest.mark.parametrize("invalid_parent", ["foreign", "working", "child", "grandchild", None])
 def test_vertex_replace_checks_parent_before_canceling_the_working_order(version, invalid_parent):
     pytest.importorskip("nautilus_trader")
     frame, other = _bars(), _bars(200.)
@@ -447,18 +469,77 @@ def test_vertex_replace_checks_parent_before_canceling_the_working_order(version
     working = OrderCommand(frame.index[1], symbol=BTC, side=OrderSide.BUY, qty=1., price=90.,
                            order_type=OrderType.LIMIT, order_id="working", tif=TimeInForce.GTC)
     foreign = replace(working, symbol=ETH, order_id="foreign", price=150.)
+    child = replace(working, side=OrderSide.SELL, price=105., order_id="child",
+                    reduce_only=True, parent_order_id="working", activation_policy="on_parent_first_fill")
+    grandchild = replace(child, price=110., order_id="grandchild", parent_order_id="child")
     replacement = replace(
         working, timestamp=frame.index[2], order_id="replacement", target_order_id="working",
         action=OrderAction.REPLACE, price=95., parent_order_id=invalid_parent,
         activation_policy="on_parent_first_fill" if invalid_parent else "immediate",
     )
-    result = _vertex_orders({BTC: frame, ETH: other}, (working, foreign, replacement), version)
+    result = _vertex_orders({BTC: frame, ETH: other}, (working, foreign, child, grandchild, replacement), version)
     lifecycle = result.metadata["owned_cycle_lifecycle_v1"]
     if invalid_parent:
         rejected, = [e for e in lifecycle["events"] if e["status"] == "REJECTED"]
-        assert (rejected["order_id"], rejected["reason"]) == ("replacement", "PARENT_OWNER_OR_ID")
+        reason = ("PARENT_DEPENDENCY_CYCLE" if invalid_parent in {"child", "grandchild"}
+                  else "PARENT_OWNER_OR_ID")
+        assert (rejected["order_id"], rejected["reason"]) == ("replacement", reason)
         assert "working" not in lifecycle["cancel_requests"]
         assert [(row.order_id, row.qty, row.price) for row in result.fills] == [("working", 1., 90.)]
     else:
         assert lifecycle["cancel_requests"]["working"] == "ACK_CANCELED"
         assert [(row.order_id, row.qty, row.price) for row in result.fills] == [("replacement", 1., 95.)]
+
+
+@pytest.mark.parametrize("version", [1, 2])
+@pytest.mark.parametrize("quantity", [1., 2.])
+def test_vertex_replace_fok_refusal_leaves_the_working_protection(version, quantity):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[3], "high"] = 111.
+    entry = OrderCommand(frame.index[1], symbol=BTC, side=OrderSide.BUY,
+                         order_type=OrderType.MARKET, order_id="entry", qty=1., tif=TimeInForce.IOC)
+    working = replace(entry, side=OrderSide.SELL, order_id="tp", reduce_only=True,
+                      order_type=OrderType.LIMIT, price=105., tif=TimeInForce.GTC)
+    replacement = replace(working, timestamp=frame.index[2], order_id="close", target_order_id="tp",
+                          action=OrderAction.REPLACE, order_type=OrderType.MARKET, price=None,
+                          tif=TimeInForce.FOK, qty=quantity)
+    result = _vertex_orders({BTC: frame}, (entry, working, replacement), version)
+    lifecycle = result.metadata["owned_cycle_lifecycle_v1"]
+    if quantity == 2.:
+        refusal, = [e for e in lifecycle["events"] if e["status"] == "REJECTED"]
+        assert refusal["reason"] == "FOK_REQUIRES_FULL_REDUCE_ONLY_POSITION"
+        assert (refusal["requested_quantity"], refusal["eligible_quantity"]) == (2., 1.)
+        assert "tp" not in lifecycle["cancel_requests"]
+        assert result.equity.iloc[-1] == pytest.approx(2505. - .018 - .021)
+        expected_close = ("tp", 1., 105.)
+    else:
+        assert lifecycle["cancel_requests"]["tp"] == "ACK_CANCELED"
+        assert result.equity.iloc[-1] == pytest.approx(2499.964)
+        expected_close = ("close", 1., 100.)
+    assert [(fill.order_id, fill.qty, fill.price) for fill in result.fills] == [
+        ("entry", 1., 100.), expected_close,
+    ]
+    assert result.positions.iloc[-1, 0] == 0.
+
+
+@pytest.mark.parametrize("version", [1, 2])
+def test_vertex_replace_waiting_fok_uses_inventory_at_actual_activation(version):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[3], "low"] = 89.
+    working = OrderCommand(frame.index[1], symbol=BTC, side=OrderSide.BUY, qty=1., price=80.,
+                           order_type=OrderType.LIMIT, order_id="working", tif=TimeInForce.GTC)
+    parent = replace(working, price=90., order_id="parent")
+    replacement = replace(working, timestamp=frame.index[2], order_id="close", target_order_id="working",
+                          action=OrderAction.REPLACE, side=OrderSide.SELL, reduce_only=True,
+                          order_type=OrderType.MARKET, price=None, tif=TimeInForce.FOK,
+                          parent_order_id="parent", activation_policy="on_parent_first_fill")
+    result = _vertex_orders({BTC: frame}, (working, parent, replacement), version)
+    lifecycle = result.metadata["owned_cycle_lifecycle_v1"]
+    assert lifecycle["cancel_requests"]["working"] == "ACK_CANCELED"
+    assert not [event for event in lifecycle["events"] if event["status"] == "REJECTED"]
+    assert [(fill.order_id, fill.qty) for fill in result.fills] == [("parent", 1.), ("close", 1.)]
+    assert result.fills[0].timestamp == result.fills[1].timestamp
+    assert result.fees.sum() > 0.
+    assert result.positions.iloc[-1, 0] == 0.

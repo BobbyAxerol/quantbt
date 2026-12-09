@@ -89073,3 +89073,34 @@ các cổng evidence Q121, OMA và RI hiện hành.
 Native Gate, Native Nightly và QMS Installed Candidate. Gắn evidence RI
 theo các claim áp dụng khi workflow đạt.
 [Gói CI](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/ci-submission.json).
+
+<a id="next07-ep34-38-qualification-review"></a>
+
+### NEXT-07 · Rà hồi quy sau EP-34–EP-38
+
+**Goal.** Kiểm lại parent identity, lượng FOK qua API và thứ tự REPLACE
+trên hai artifact của mốc `181fdad`. Nghiệm thu các sửa chữa trong
+[phạm vi đã duyệt](#next07-ep34-38-remediation) qua cùng owner và ledger.
+Quyền thực thi theo clock và cấu hình của route hiện hành.
+[Guide Q121 V1.4 §10B](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Hợp đồng Nautilus](../docs/nautilus_backend.md) ·
+[Inventory và SHA/tree](../.maturin/next-07/post-ep38-local-review-001/inventory.json).
+
+Mỗi wheel ghi 15 ca lệch, 16 đối chứng đúng và bốn quan sát legacy.
+[Wheel trực tiếp](../.maturin/next-07/post-ep38-local-review-001/baseline/direct.json) ·
+[Wheel từ sdist](../.maturin/next-07/post-ep38-local-review-001/baseline/rebuilt.json).
+
+| ID và owner | Lỗi và exit |
+| --- | --- |
+| EP-35 · Q121/MAC/OMA | Hai intent trùng tag làm ID mới `order-0` vô tình khớp tham chiếu của một child vốn thiếu parent. Giữ riêng tên parent đã khai khi tạo ID khử trùng. Đối chứng parent explicit, ID mặc định có sẵn, Python/Rust V4 và Candle V1/V2. |
+| EP-37 · OMA/Q121 | FOK cho khớp thiếu sau khi lượng thập phân hoặc số nguyên lớn được đưa sang float. Kiểm đủ lượng ở biên gửi. Sau refusal, OHLCV cap và synthetic book vẫn có capacity cho lệnh kế tiếp. Kiểm cả IOC với chính sách cấm partial. |
+| EP-38 · OMA/Q121 | REPLACE phụ thuộc child hoặc grandchild đang chờ chính lệnh bị thay làm mất lệnh cũ. Chặn vòng phụ thuộc trước cancel và giữ fill `1 @90`. Kiểm revision hợp lệ vẫn dùng ACK rồi khớp `1 @95`. |
+| EP-36/38 · OMA/Q121 | REPLACE reduce-only FOK cần 2 khi chỉ có 1 đã hủy TP cũ rồi mới bị từ chối. Chặn ở clock hiện tại khi replacement đã đủ điều kiện gửi. Giữ TP `1 @105`. Khi parent độc lập còn chờ, kiểm inventory ở clock actual activation. |
+
+**Exit local.** Source và hai bản cài chạy các ca trên cùng roster
+chronology, package, depth và các đối chứng đã duyệt. Đối chiếu fill,
+định danh, phí, vị thế, NAV và ACK. Chạy rollback core trên cùng ELF,
+ghim hash source/artifact và ghi cleanup. Một worker, một luồng số qua
+`primus-build`. Budget 1 GiB đĩa tăng thêm, dự phòng 5 GiB và 100.000
+inode. Mỗi suite tối đa 360 giây, mỗi probe hoặc lượt đóng gói 180 giây.
+[Inventory thực hiện](../.maturin/next-07/post-ep38-local-review-002/inventory.json).

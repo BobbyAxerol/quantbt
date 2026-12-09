@@ -286,8 +286,10 @@ preflight.orders  # accepted / adjusted orders
 Participation is a gross quantity budget shared by orders for the same
 symbol and effective bar, including opposite sides. The preflight compares
 declared decimal quantities and tracks their consumption across each
-transaction. FOK requires the full requested quantity. Rejected orders
-and rolled-back groups leave the budget available to subsequent orders.
+transaction. FOK requires the full requested quantity through conversion to
+the public float quantity. A request that loses quantity at conversion is
+rejected. Rejected orders and rolled-back groups leave the budget available
+to subsequent orders.
 
 The standalone preflight projects the effective bar. In the legacy Nautilus
 package endpoints, standalone conditional GTC orders are submitted at their
@@ -321,9 +323,13 @@ Candle V1/V2 check the complete reduce-only MARKET or LIMIT FOK quantity
 on the native lot lattice against actual strategy inventory at submission.
 An insufficient request produces a lifecycle refusal with both quantities.
 Conditional reduce-only FOK requires trigger-time inventory authority and
-is refused at admission. A replacement with invalid parent ownership is
-refused before requesting cancellation of the working order. Valid revisions
-use the native cancel acknowledgment before submission of the replacement.
+is refused at admission. A replacement with invalid parent ownership, a
+cycle through waiting children, or insufficient actual quantity for an
+immediately eligible reduce-only FOK is refused before requesting
+cancellation of the working order. If a replacement waits for an independent
+parent, its reduce-only quantity is checked at actual activation. Valid
+revisions use the native cancel acknowledgment before submission of the
+replacement.
 
 The all-or-none preflight keeps a package together across latency. Every
 leg must have the same effective timestamp and full modeled capacity

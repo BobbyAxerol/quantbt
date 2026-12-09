@@ -8,7 +8,7 @@ import pytest
 from quantbt import (
     AccountConfig, BracketOrderSpec, ChronologicalOHLCV1, CloseIngressOHLCV1,
     NativeEventBackend, NativeEventConfig, NautilusCandleExecutionV1, NautilusCandleExecutionV2,
-    NautilusVertexLiquidityV1, OrderSide, OrderType, QuantBTEndpoint, TimeInForce,
+    NautilusVertexLiquidityV1, OrderIntent, OrderSide, OrderType, QuantBTEndpoint, TimeInForce,
     UnorderedOHLCVWarning,
 )
 from quantbt.adapters.nautilus import NautilusBacktestEngine, NautilusBackendConfig
@@ -99,6 +99,41 @@ def test_scoped_tag_resolution_prefers_explicit_id_and_refuses_ambiguity():
     ambiguous = replace(unrelated, tag=parent.tag)
     with pytest.raises(ValueError, match="requires one parent in the order scope"):
         order_intents_to_lifecycle_commands((parent, ambiguous, tp))
+
+
+@pytest.mark.parametrize("parent_kind", ["missing", "explicit", "existing_generated"])
+@pytest.mark.parametrize("runtime", ["python", "rust"])
+def test_disambiguating_intent_ids_preserves_declared_parent_identity(parent_kind, runtime):
+    from quantbt.core.orders import order_intents_to_lifecycle_commands
+
+    parent = OrderIntent(INDEX[1], SYMBOL, OrderSide.BUY, OrderType.MARKET, 1.,
+                         tif=TimeInForce.IOC, tag="shared")
+    other = replace(parent, order_type=OrderType.LIMIT, price=80., tif=TimeInForce.GTC)
+    child = OrderIntent(INDEX[2], SYMBOL, OrderSide.SELL, OrderType.MARKET, 1.,
+                        tif=TimeInForce.IOC, reduce_only=True, order_id="child",
+                        metadata={"parent_order_id": "order-0"})
+    if parent_kind == "explicit":
+        parent = replace(parent, order_id="order-0")
+    elif parent_kind == "existing_generated":
+        parent = replace(parent, tag=None)
+    intents = (parent, other, child)
+    tape = order_intents_to_lifecycle_commands(intents)
+    matched = parent_kind != "missing"
+    assert tape[-1].parent_order_id == "order-0"
+    assert ("order-0" in {row.order_id for row in tape[:2]}) == matched
+    assert tape[0].order_id != tape[1].order_id
+
+    frame = pd.DataFrame(100., index=INDEX, columns=["open", "high", "low", "close"]).assign(volume=100.)
+    result = QuantBTEndpoint.event_driven_chronological(
+        chronology=ChronologicalOHLCV1(OPENING, "OHLC"), input_mode="orders", backend=runtime,
+        initial_capital=1000., leverage=10., fee_rate=FEE, use_funding=False,
+    ).simulate(data={SYMBOL: frame}, orders=intents)
+    assert [(row.order_id, row.price, row.qty) for row in result.fills] == (
+        [(tape[0].order_id, 100., 1.), ("child", 100., 1.)] if matched
+        else [(tape[0].order_id, 100., 1.)]
+    )
+    assert result.positions.iloc[-1, 0] == (0. if matched else 1.)
+    assert result.equity.iloc[-1] == pytest.approx(999.8 if matched else 999.9)
 
 
 @pytest.mark.parametrize("runtime", ["python", "rust"])

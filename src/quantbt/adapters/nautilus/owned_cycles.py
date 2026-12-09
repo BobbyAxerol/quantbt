@@ -140,10 +140,17 @@ class NautilusOwnedCycles:
         raise NotImplementedError('unsupported native lifecycle action')
 
     def replace_native(self, target, command, aliases):
-        """Check known parent constraints before requesting the original cancel."""
-        _, refusal = self._parent_link(command, aliases=aliases)
+        """Check the replacement's known constraints before canceling the target."""
+        parent, refusal = self._parent_link(command, aliases=aliases)
         if refusal is not None:
             self._reject(command, refusal)
+            return False
+        waiting = parent is not None and not self._eligible(command, parent)
+        if waiting and self._waiting_parent_cycle(command, aliases):
+            self._reject(command, 'PARENT_DEPENDENCY_CYCLE')
+            return False
+        if (not waiting and command.reduce_only and command.tif is TimeInForce.FOK
+                and self._refuse_insufficient_fok(command, self._reducible_quantity(command))):
             return False
         self.replacing.update(target.aliases)
         try:
@@ -153,6 +160,21 @@ class NautilusOwnedCycles:
             self.replacing.difference_update(target.aliases)
         self.release_waiters()
         return True
+
+    def _waiting_parent_cycle(self, command, aliases):
+        # Replacement rebinds all of the target's aliases. Follow the pending
+        # dependencies that would be waiting for that new revision.
+        seen = set(aliases)
+        reference = command.parent_order_id
+        while reference is not None:
+            if reference in seen:
+                return True
+            seen.add(reference)
+            parent = self.aliases.get(reference)
+            if parent is None or parent.status != 'WAITING_PARENT':
+                break
+            reference = parent.command.parent_order_id
+        return False
 
     def _parent_link(self, command, *, aliases=(), adopted=False):
         ref = command.parent_order_id
@@ -203,22 +225,30 @@ class NautilusOwnedCycles:
     def _eligible(c,facts):
         return facts.ever_filled if c.activation_policy is OrderActivationPolicy.ON_PARENT_FIRST_FILL else facts.full_fill_reached
 
+    def _reducible_quantity(self, command):
+        current = self.inventory.quantity(command.strategy_id, self.columns[command.symbol])
+        return max(0., -current * command.side.sign)
+
+    def _refuse_insufficient_fok(self, command, eligible):
+        if command.tif is not TimeInForce.FOK or command.qty <= eligible:
+            return False
+        self._reject(
+            command, 'FOK_REQUIRES_FULL_REDUCE_ONLY_POSITION', requested_quantity=command.qty,
+            eligible_quantity=eligible, authority='actual_strategy_position_before_submission',
+        )
+        return True
+
     def _submit(self,state):
-        c=state.command;instrument=self.instruments[c.symbol];col=self.columns[c.symbol]
+        c=state.command;instrument=self.instruments[c.symbol]
         qty=c.qty
         if c.tif is TimeInForce.GTD and int(__import__('pandas').Timestamp(c.expires_at).value)<=self.now_ns:
             state.status='EXPIRED_BEFORE_SUBMIT';state.facts.terminal=True
             self.event(c,'gtd_deadline','EXPIRED_NO_NATIVE_SUBMIT');return
         if c.reduce_only:
-            current=self.inventory.quantity(c.strategy_id,col)
-            eligible = max(0., -current * c.side.sign)
-            if c.tif is TimeInForce.FOK and qty > eligible:
+            eligible = self._reducible_quantity(c)
+            if self._refuse_insufficient_fok(c, eligible):
                 state.status = 'REJECTED'
                 state.facts.terminal = True
-                self._reject(
-                    c, 'FOK_REQUIRES_FULL_REDUCE_ONLY_POSITION', requested_quantity=qty,
-                    eligible_quantity=eligible, authority='actual_strategy_position_before_submission',
-                )
                 return
             if eligible == 0.:
                 state.status='REJECTED';state.facts.terminal=True;self._reject(c,'OWNER_HAS_NO_REDUCIBLE_INVENTORY');return

@@ -321,12 +321,19 @@ def _available_lifecycle_id(prefix: str, index: int, used: set[str]) -> str:
     return identifier
 
 
-def _intent_order_ids(orders: Sequence[OrderIntent]) -> tuple[str, ...]:
+def _intent_order_ids(orders: Sequence[OrderIntent], *, linked_metadata: bool) -> tuple[str, ...]:
     ids = [order.order_id or order.tag or f"order-{i}" for i, order in enumerate(orders)]
     explicit = [order.order_id for order in orders if order.order_id]
     if len(explicit) != len(set(explicit)):
         raise ValueError("duplicate explicit lifecycle order_id")
     used = set(ids)
+    if linked_metadata:
+        # A disambiguated ID must not acquire a child that declared a
+        # different or absent parent.
+        used.update(
+            str(parent) for order in orders
+            if (parent := order.metadata.get("parent_order_id")) is not None
+        )
     counts = Counter(ids)
     for index, order in enumerate(orders):
         if not order.order_id and counts[ids[index]] > 1:
@@ -381,7 +388,7 @@ def order_intents_to_lifecycle_commands(
     metadata. This helper lifts those fields into the explicit command contract
     while preserving all old order intent fields for compatibility.
     """
-    order_ids = _intent_order_ids(orders)
+    order_ids = _intent_order_ids(orders, linked_metadata=linked_metadata)
     scopes = tuple(map(_intent_link_scope, orders)) if linked_metadata else ()
     oco_ids = _linked_oco_ids(orders, scopes) if linked_metadata else ()
     scoped_tags = defaultdict(list)
