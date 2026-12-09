@@ -81,6 +81,8 @@ CARRY_AND_READBACK_ROSTER = (
     "tests/families_q12112/test_triangle_venues.py",
 )
 FOLLOWUP_ROSTER = (
+    "tests/native_event/test_reactive_prepared_market_binding.py",
+    "tests/test_phase34b_native_event_prepared_score.py",
     "tests/q12116/test_next07_event_integrity.py",
     "tests/q12116/test_r3_b_chronology.py::test_v4_refuses_off_calendar_execution_clocks_before_the_account",
     "tests/q12116/test_r3_b_chronology.py::test_v4_checks_clock_of_order_below_the_lot_floor",
@@ -133,11 +135,18 @@ RI_PREFLIGHT_ROSTER = (
     "tests/diagnostics/test_quick_populations.py::test_static_reporting_inventory_refuses_original_stream_requests",
     "tests/liquidity_q12109/test_public_depth.py::test_delayed_native_bar_availability_refuses_before_import",
 )
+NAUTILUS_DEPTH_ROSTER = (
+    "tests/q12116/test_nautilus_depth_lifecycle.py",
+    "tests/q12116/test_nautilus_partial_liquidity.py",
+    "tests/test_phase5_4_endpoint_depth.py",
+    "tests/test_phase5_4_debt_domain_validation.py",
+)
 ROSTER_SHARDS = {
     "execution": EXECUTION_ROSTER,
     "risk": RISK_ROSTER,
     "carry-readback": CARRY_AND_READBACK_ROSTER,
     "follow-up": FOLLOWUP_ROSTER,
+    "nautilus-depth": NAUTILUS_DEPTH_ROSTER,
     "ri-readback": RI_READBACK_ROSTER,
     "ri-preflight": RI_PREFLIGHT_ROSTER,
 }
@@ -192,6 +201,14 @@ def worker(core: Path, native: Path, output: Path, selectors: tuple[str, ...] = 
         from _quantbt_native import _quantbt_native as elf
 
         bindings["elf"] = installed_member(elf, native, "_quantbt_native/" + Path(elf.__file__).name)
+    if selectors == NAUTILUS_DEPTH_ROSTER:
+        from importlib import import_module
+        from importlib.metadata import version
+
+        bindings["nautilus_trader"] = {"version": version("nautilus-trader")}
+        for name in ("adapters.nautilus.backend", "core.execution_depth", "reporting.depth_reconciliation"):
+            module = import_module(f"quantbt.{name}")
+            bindings[name] = installed_member(module, core, f"quantbt/{name.replace('.', '/')}.py")
     record(output.with_suffix(".origins.json"), bindings)
     # Only add the checkout after both production packages are bound.
     sys.path.insert(0, str(ROOT))
