@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.q121162.convergence_source_delta.v1",
   "base_commit": "08d2aa943cfbeef4061eb7d3acd60a8d5482f600",
-  "source_commit": "9e8b53ed8025dbf27b6f1a20d8022b751561fcb0",
+  "source_commit": "ca2624644a473c69193d156249f298c28abaa164",
   "scopes": [
     "src",
     "rust",
@@ -585,7 +585,7 @@
     ],
     "src/quantbt/adapters/nautilus/backend.py": [
       "bc29fac4b6925e4a4ea649331d180ba4d5993292992b22a639e449054a4a2fbc",
-      "10e321fcfecce30df5a01acf93f5a30343d0287e807d687f4a009e50f5ba42bb"
+      "aed1ff3d946055b87db77433cc27ee7c244fc6bfad517400076740f9f1c36d71"
     ],
     "src/quantbt/adapters/nautilus/instruments.py": [
       "b25a29ea46d2ce0f5e2713326ab9bf2b36363db5fe6eb37c738f2242ead97e72",
@@ -597,11 +597,11 @@
     ],
     "src/quantbt/adapters/nautilus/owned_cycles.py": [
       "195c345502f40fd8829ffbe062ba9350b0cee9b8cb098ae996cab8d489a2e5d2",
-      "e94c4d637151dc6ab477d05dc945673b9081ceae8e8e14fb30dbb3a2a55498e2"
+      "a30d6fd6308da9182fd85d9de5c4850c0601c2c7b03cbf9c649cbd0d720eecb2"
     ],
     "src/quantbt/adapters/nautilus/package_admission.py": [
       null,
-      "092f5c72b38c73678038c0643ca1dd880ef6e791e7128ffd4e7731e58920b46e"
+      "a6f8ce3b70d39782b5a44bd144a5aecba2e0f5754193ea805b5faabea5986363"
     ],
     "src/quantbt/adapters/nautilus/reports.py": [
       "494686d32f097e87920e43b67d966707b99c9ad7d5aa08383225ba1af8d6eaad",
@@ -733,7 +733,7 @@
     ],
     "src/quantbt/core/execution_depth.py": [
       "74cb874cb58795c441c77568e6e5c12750a1b06fcebb7529cd0c85d2c8450a5f",
-      "d9001855073db1b0a84fec33a1c484f61844e1e3df212b3f1acb903ad61bac1d"
+      "2cd20c7f807a54a1fa21333a984f28b3213e919d2680c30f94c63641eb6ffec3"
     ],
     "src/quantbt/core/fill_replay_receipts.py": [
       null,
@@ -1041,7 +1041,7 @@
     ],
     "src/quantbt/reporting/depth_reconciliation.py": [
       null,
-      "9b8be1d43b6ec0bea8544ab2b5b9f3d62e2e2db3bfa5d1e78228be939b9c78bd"
+      "ff7d60fc76d13f3cd32d60a3991e0095015358da3e249357d8607931cd2ec0fe"
     ],
     "src/quantbt/reporting/parity.py": [
       "85960df1286ab89e9c22de896b81717c0033eee6d0e95bd3ad31c72d80d37f24",
