@@ -263,6 +263,23 @@ symbol and effective bar, including opposite sides. FOK requires the
 original requested quantity. Rejected orders and rolled-back groups leave
 the budget available to subsequent orders.
 
+The standalone preflight projects the effective bar. In the legacy Nautilus
+package endpoints, standalone conditional GTC orders are submitted at their
+effective time and kept by Nautilus through later bars. Depth rows for these
+orders have status `native_lifecycle`. A bracket uses the actual parent fill
+and the first actual exit fill to activate protection and cancel its sibling.
+The recorded fill, fee and time come from Nautilus.
+
+This legacy combination requires OHLCV depth with zero queue ahead. With a
+participation rate, a gross bound of eligible requests must fit every bar
+where the resting orders can execute. The bound uses requested quantity and
+observed bar volume. Touches and simulated fills do not enter the bound.
+Requests that require binding capacity, a synthetic book or queue ahead for
+resting orders raise before the legacy engine starts. Use the explicit
+`NautilusCandleExecutionV2` profile with vertex liquidity for supported
+resting depth and partial fills. IOC/FOK and the standalone stress helper
+keep their existing effective-bar scope.
+
 The all-or-none preflight keeps a package together across latency. Every
 leg must have the same effective timestamp and full modeled capacity
 before the package is submitted to Nautilus. At the same effective time,

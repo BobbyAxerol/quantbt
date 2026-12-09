@@ -94,6 +94,8 @@ def simulate_nautilus_order_package_depth(
     orders: Sequence[OrderIntent],
     data: Dict[str, pd.DataFrame],
     config: Optional[NautilusExecutionDepthConfig] = None,
+    *,
+    _native_lifecycle: bool = False,
 ) -> PackageDepthPreflightResult:
     """
     Simulate lightweight package execution constraints on OHLCV bars.
@@ -123,7 +125,8 @@ def simulate_nautilus_order_package_depth(
     rows: list[Dict] = []
     package_rows: list[Dict] = []
 
-    planned = [_PlannedOrder(order=order, effective_timestamp=_effective_timestamp(order, frames, cfg)) for order in orders]
+    planned = [_PlannedOrder(index, order, _effective_timestamp(order, frames, cfg))
+               for index, order in enumerate(orders)]
     planned.sort(key=lambda item: (item.effective_timestamp.value if item.effective_timestamp is not None else np.iinfo(np.int64).max))
 
     groups: Dict[Tuple[pd.Timestamp, str, str], list[_PlannedOrder]] = {}
@@ -137,6 +140,7 @@ def simulate_nautilus_order_package_depth(
         else:
             singles.append(item)
 
+    native_lifecycle = _bind_native_lifecycle(singles, planned, frames, cfg) if _native_lifecycle else {}
     timeline = sorted(
         [(min(item.effective_timestamp or key[0] for item in values), "group", key, values)
          for key, values in groups.items()]
@@ -155,7 +159,7 @@ def simulate_nautilus_order_package_depth(
             clocks = {item.effective_timestamp for item in items}
             if len(clocks) != 1 or None in clocks:
                 reason = "all_or_none_execution_clock_mismatch"
-                rows.extend(_reject(_base_row(item.order, item.effective_timestamp, cfg), reason).row
+                rows.extend(_reject(_base_row(item, cfg), reason).row
                             for item in items)
                 package_rows.append(_package_row(package_id, items, "rejected", reason))
                 continue
@@ -182,7 +186,11 @@ def simulate_nautilus_order_package_depth(
             continue
 
         item = items[0]
-        evaluated = _evaluate_order(item, frames, cfg, states)
+        evaluated = _evaluate_order(
+            item, frames, cfg, states,
+            native_lifecycle=item.index in native_lifecycle,
+            parent_index=native_lifecycle.get(item.index),
+        )
         rows.append(evaluated.row)
         if evaluated.accepted_order is not None:
             accepted.append(evaluated.accepted_order)
@@ -195,6 +203,7 @@ def simulate_nautilus_order_package_depth(
         "rejected_orders": int((order_report["status"] == "rejected").sum()) if not order_report.empty else 0,
         "partial_orders": int((order_report["status"] == "partial").sum()) if not order_report.empty else 0,
         "canceled_orders": int((order_report["status"] == "canceled").sum()) if not order_report.empty else 0,
+        "native_lifecycle_orders": int((order_report["status"] == "native_lifecycle").sum()),
         "latency_bars": int(cfg.latency_bars),
         "allow_partial_fills": bool(cfg.allow_partial_fills),
         "all_or_none_packages": bool(cfg.all_or_none_packages),
@@ -235,6 +244,7 @@ class _State:
 
 @dataclass(frozen=True)
 class _PlannedOrder:
+    index: int
     order: OrderIntent
     effective_timestamp: Optional[pd.Timestamp]
 
@@ -256,6 +266,7 @@ class _DepthFill:
 
 
 _ORDER_REPORT_COLUMNS = [
+    "depth_order_index",
     "timestamp",
     "effective_timestamp",
     "symbol",
@@ -289,10 +300,13 @@ def _evaluate_order(
     frames: Dict[str, pd.DataFrame],
     cfg: NautilusExecutionDepthConfig,
     state: _State,
+    *,
+    native_lifecycle: bool = False,
+    parent_index: Optional[int] = None,
 ) -> _EvaluatedOrder:
     order = item.order
     ts = item.effective_timestamp
-    base = _base_row(order, ts, cfg)
+    base = _base_row(item, cfg)
     if ts is None:
         return _reject(base, "latency_out_of_range")
     if order.symbol not in frames:
@@ -300,6 +314,18 @@ def _evaluate_order(
     frame = frames[order.symbol]
     if ts not in frame.index:
         return _reject(base, "timestamp_not_in_data")
+    if native_lifecycle:
+        metadata = {
+            **order.metadata,
+            "depth_order_index": item.index,
+            "depth_effective_timestamp": ts,
+            "depth_status": "native_lifecycle",
+            "depth_parent_index": parent_index,
+        }
+        return _EvaluatedOrder(
+            row={**base, "status": "native_lifecycle"},
+            accepted_order=replace(order, timestamp=ts, metadata=metadata),
+        )
     if _is_oco_exit(order) and cfg.activate_oco_after_entry_fill:
         parent_tag = order.metadata.get("parent_tag")
         if parent_tag and parent_tag not in state.filled_tags:
@@ -355,6 +381,7 @@ def _evaluate_order(
     status = "partial" if filled_qty < requested else "filled"
     metadata = {
         **order.metadata,
+        "depth_order_index": item.index,
         "depth_original_qty": requested,
         "depth_effective_timestamp": ts,
         "depth_status": status,
@@ -547,6 +574,93 @@ def _effective_timestamp(
     return pd.Timestamp(index[target])
 
 
+def _bind_native_lifecycle(
+    singles: Sequence[_PlannedOrder],
+    planned: Sequence[_PlannedOrder],
+    frames: Dict[str, pd.DataFrame],
+    cfg: NautilusExecutionDepthConfig,
+) -> Dict[int, Optional[int]]:
+    """Admit native resting orders when preflight capacity cannot bind.
+
+    This is a gross input bound. It uses every eligible request and can
+    reject a workload even if many orders would expire without a fill.
+    Prices and future touches never select or resize submitted orders.
+    """
+    first_by_symbol = {}
+    delegated = set()
+    for item in singles:
+        order = item.order
+        frame = frames.get(order.symbol)
+        if (order.tif is TimeInForce.GTC and order.order_type is not OrderType.MARKET
+                and frame is not None and item.effective_timestamp in frame.index):
+            delegated.add(item.index)
+            first_by_symbol.setdefault(order.symbol, item.effective_timestamp)
+    if not delegated:
+        return {}
+    if cfg.depth_model != "ohlcv_volume_cap" or cfg.queue_ahead_qty != 0.0:
+        raise NotImplementedError(
+            "native resting orders require depth without a queue or synthetic book; "
+            "use explicit NautilusCandleExecutionV2 vertex liquidity for modeled resting depth"
+        )
+
+    singleton_indices = {item.index for item in singles}
+    for item in planned:
+        order = item.order
+        first = first_by_symbol.get(order.symbol)
+        if not (order.reduce_only and first is not None and item.effective_timestamp is not None
+                and item.effective_timestamp >= first):
+            continue
+        if item.index not in singleton_indices:
+            raise NotImplementedError("all-or-none reduce-only depth requires inventory independent of native resting orders")
+        delegated.add(item.index)
+
+    for symbol, first in first_by_symbol.items():
+        frame = frames[symbol]
+        if not frame.index.is_unique:
+            raise ValueError("native resting depth requires a unique observed bar calendar")
+        active = frame.index.searchsorted(first)
+        ohlc = frame.iloc[active:][["open", "high", "low", "close"]].to_numpy(dtype=float)
+        if not np.all(np.isfinite(ohlc) & (ohlc > 0.0)):
+            raise ValueError("native resting depth requires positive finite observed OHLC")
+        if cfg.max_participation_rate is None:
+            continue
+        changes = np.zeros(len(frame) + 1)
+        for item in planned:
+            order = item.order
+            if order.symbol != symbol or item.effective_timestamp not in frame.index:
+                continue
+            start = frame.index.get_loc(item.effective_timestamp)
+            changes[start] += float(order.qty)
+            if order.tif in (TimeInForce.IOC, TimeInForce.FOK):
+                changes[start + 1] -= float(order.qty)
+        required = changes[:-1].cumsum()[active:]
+        observed = frame["volume"].to_numpy(dtype=float)[active:]
+        if not np.all(np.isfinite(observed) & (observed >= 0.) & (observed * cfg.max_participation_rate >= required)):
+            raise NotImplementedError(
+                f"native resting depth can exceed the bar participation budget for {symbol}; "
+                "use explicit NautilusCandleExecutionV2 vertex liquidity for modeled resting depth"
+            )
+    parents = {}
+    for item in planned:
+        order = item.order
+        if order.tag:
+            parents.setdefault((order.symbol, _package_id(order), order.tag), []).append(item.index)
+    bindings = {}
+    for item in singles:
+        if item.index not in delegated:
+            continue
+        order = item.order
+        tag = order.metadata.get("parent_tag")
+        parent = None
+        if tag and cfg.activate_oco_after_entry_fill:
+            matches = parents.get((order.symbol, _package_id(order), tag), ())
+            if len(matches) != 1 or matches[0] == item.index:
+                raise ValueError("native resting depth requires a unique declared parent order")
+            parent = matches[0]
+        bindings[item.index] = parent
+    return bindings
+
+
 def _normalize_data(data: Dict[str, pd.DataFrame]) -> Dict[str, pd.DataFrame]:
     out = {}
     for symbol, frame in data.items():
@@ -565,10 +679,12 @@ def _normalize_data(data: Dict[str, pd.DataFrame]) -> Dict[str, pd.DataFrame]:
     return out
 
 
-def _base_row(order: OrderIntent, effective_timestamp: Optional[pd.Timestamp], cfg: NautilusExecutionDepthConfig) -> Dict:
+def _base_row(item: _PlannedOrder, cfg: NautilusExecutionDepthConfig) -> Dict:
+    order = item.order
     return {
+        "depth_order_index": item.index,
         "timestamp": _utc_timestamp(order.timestamp),
-        "effective_timestamp": effective_timestamp,
+        "effective_timestamp": item.effective_timestamp,
         "symbol": order.symbol,
         "side": order.side.value if isinstance(order.side, OrderSide) else str(order.side),
         "order_type": order.order_type.value if isinstance(order.order_type, OrderType) else str(order.order_type),

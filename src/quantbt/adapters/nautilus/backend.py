@@ -255,6 +255,7 @@ class NautilusBacktestEngine:
             starting_balances=[nt.Money(self.config.starting_balance, nt.USDT)],
             fee_model=nt.MakerTakerFeeModel(),
             bar_execution=True,
+            use_message_queue=not any(order.metadata.get("depth_status") == "native_lifecycle" for order in orders),
         )
         for instrument in instruments.values():
             engine.add_instrument(instrument)
@@ -285,6 +286,12 @@ class NautilusBacktestEngine:
             engine.add_strategy(strategy=strategy)
             engine.run()
 
+            if "depth_order_index" in package_order_map:
+                submitted = {
+                    item["depth_order_index"]: client_id
+                    for client_id, item in strategy.order_sources.items() if item["depth_order_index"] is not None
+                }
+                package_order_map["client_order_id"] = package_order_map["depth_order_index"].map(submitted)
             account_report = engine.trader.generate_account_report(nt.BINANCE_VENUE)
             orders_report = engine.trader.generate_orders_report()
             positions_report = engine.trader.generate_positions_report()
@@ -510,6 +517,9 @@ class NautilusBacktestEngine:
                 self.client_to_group = {}
                 self.client_to_role = {}
                 self.canceled_siblings = []
+                self.filled_depth_orders = set()
+                self.waiting_for_parent = {}
+                self.filled_exit_groups = set()
                 self.execution_recorder=NautilusExecutionRecorder()
                 self.order_sources={}
                 self.cancel_errors=[]
@@ -535,10 +545,23 @@ class NautilusBacktestEngine:
                         item = self._resolve_market_target(key[0], item, instrument)
                         if item is None:
                             continue
-                    side = nt.OrderSide.BUY if item["side"] == "buy" else nt.OrderSide.SELL
-                    order = self._make_order(item, instrument_id, instrument, side)
-                    self._register_group_order(item, order)
-                    self.submit_order(order)
+                    self._submit_package_order(item)
+
+            def _submit_package_order(self, item):
+                if item["depth_native_lifecycle"]:
+                    group_id = item["oco_group_id"]
+                    if item["leg_role"] in {"take_profit", "stop_loss"} and group_id in self.filled_exit_groups:
+                        return
+                    parent = item["depth_parent_index"]
+                    if parent is not None and parent not in self.filled_depth_orders:
+                        if item["tif"] == TimeInForce.GTC.value:
+                            self.waiting_for_parent.setdefault(parent, []).append(item)
+                        return
+                instrument = self.instruments[item["instrument_id"]]
+                side = nt.OrderSide.BUY if item["side"] == "buy" else nt.OrderSide.SELL
+                order = self._make_order(item, instrument.id, instrument, side)
+                self._register_group_order(item, order)
+                self.submit_order(order)
 
             def _resolve_market_target(self, timestamp, item, instrument):
                 increment = instrument.size_increment.as_decimal()
@@ -581,15 +604,22 @@ class NautilusBacktestEngine:
 
             def on_order_filled(self, event):
                 client_order_id = str(event.client_order_id)
-                self.execution_recorder.capture(event,source=self.order_sources.get(client_order_id))
+                source = self.order_sources.get(client_order_id)
+                self.execution_recorder.capture(event, source=source)
+                depth_index = None if source is None else source["depth_order_index"]
+                if depth_index is not None:
+                    self.filled_depth_orders.add(depth_index)
+                    for child in self.waiting_for_parent.pop(depth_index, ()):
+                        self._submit_package_order(child)
                 role = self.client_to_role.get(client_order_id)
                 if role not in {"take_profit", "stop_loss"}:
                     return
                 group_id = self.client_to_group.get(client_order_id)
                 if not group_id:
                     return
+                self.filled_exit_groups.add(group_id)
                 for sibling_id, sibling_order in list(self.order_groups.get(group_id, {}).items()):
-                    if sibling_id == client_order_id:
+                    if sibling_id == client_order_id or sibling_order.is_closed:
                         continue
                     sibling_role = self.client_to_role.get(sibling_id)
                     if sibling_role not in {"take_profit", "stop_loss"}:
@@ -706,6 +736,8 @@ def build_nautilus_package_order_table(
                 "previous_units": order.metadata.get("previous_units"),
             }
         )
+        if "depth_order_index" in order.metadata:
+            rows[-1]["depth_order_index"] = order.metadata["depth_order_index"]
     return pd.DataFrame(rows)
 
 
@@ -741,6 +773,9 @@ def _orders_payload(
             "parent_tag": order.metadata.get("parent_tag"),
             "target_units": order.metadata.get("target_units"),
             "depth_bounded": "depth_original_qty" in order.metadata,
+            "depth_order_index": order.metadata.get("depth_order_index"),
+            "depth_native_lifecycle": order.metadata.get("depth_status") == "native_lifecycle",
+            "depth_parent_index": order.metadata.get("depth_parent_index"),
         }
         payload.setdefault(int(timestamp.value), []).append(item)
     return payload

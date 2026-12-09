@@ -4922,6 +4922,7 @@ class QuantBTEndpoint:
                 orders=run_orders,
                 data=data,
                 config=self.config.nautilus_depth_config,
+                _native_lifecycle=True,
             )
             run_orders = depth_result.orders
             run_params.update(
