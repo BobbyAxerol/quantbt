@@ -17,7 +17,7 @@ from ...core.schema import OrderSide, OrderType, TimeInForce
 from ...core.structured_orders import oco_scope, validate_structured_oco_entries
 from ._dependency import require_nautilus
 from .instruments import ensure_utc_ohlcv, make_binance_perpetual, require_distinct_binance_perpetuals, timeframe_to_nautilus
-from .package_admission import prepare_package_quantities, require_legacy_bracket_clock
+from .package_admission import bind_legacy_bracket_parents, prepare_package_quantities, require_legacy_bracket_clock
 from .reports import result_from_nautilus_reports
 from .execution_facts import NautilusExecutionRecorder,attach_error_prefix,finish_native_engine
 
@@ -218,6 +218,7 @@ class NautilusBacktestEngine:
         if any(order.tif is TimeInForce.GTD for order in orders):
             raise NotImplementedError("GTD requires an explicit expiry clock on the native candle route")
         validate_structured_oco_entries(orders)
+        legacy_parents = bind_legacy_bracket_parents(orders)
         nt = require_nautilus()
         missing = sorted(set(symbol_list) - set(data.keys()))
         if missing:
@@ -239,7 +240,9 @@ class NautilusBacktestEngine:
                     raise ValueError("close targets require finite units and market IOC intents")
         else:
             quantities = prepare_package_quantities(orders, frames, instruments)
-        package_orders = _orders_payload(orders, instrument_ids=instrument_ids, native_quantities=quantities)
+        package_orders = _orders_payload(
+            orders, instrument_ids=instrument_ids, native_quantities=quantities, legacy_parents=legacy_parents,
+        )
         bars_by_instrument = {instrument_ids[symbol]: frame.index for symbol, frame in frames.items()}
         for ts_event, payload in package_orders.items():
             timestamp = pd.Timestamp(ts_event, unit="ns", tz="UTC")
@@ -269,8 +272,8 @@ class NautilusBacktestEngine:
             starting_balances=[nt.Money(self.config.starting_balance, nt.USDT)],
             fee_model=nt.MakerTakerFeeModel(),
             bar_execution=True,
-            # Reduce-only FOK checks the account after earlier submissions at the same clock.
-            use_message_queue=not any(
+            # Same-clock protection and FOK use actual fills from earlier submissions.
+            use_message_queue=not legacy_parents and not any(
                 order.metadata.get("depth_status") == "native_lifecycle"
                 or (order.reduce_only and order.tif is TimeInForce.FOK)
                 for order in orders
@@ -311,6 +314,11 @@ class NautilusBacktestEngine:
                     for client_id, item in strategy.order_sources.items() if item["depth_order_index"] is not None
                 }
                 package_order_map["client_order_id"] = package_order_map["depth_order_index"].map(submitted)
+            elif legacy_parents:
+                submitted = {
+                    item["package_order_index"]: client_id for client_id, item in strategy.order_sources.items()
+                }
+                package_order_map["client_order_id"] = package_order_map["package_order_index"].map(submitted)
             account_report = engine.trader.generate_account_report(nt.BINANCE_VENUE)
             orders_report = engine.trader.generate_orders_report()
             positions_report = engine.trader.generate_positions_report()
@@ -537,7 +545,11 @@ class NautilusBacktestEngine:
                 self.client_to_group = {}
                 self.client_to_role = {}
                 self.canceled_siblings = []
-                self.filled_depth_orders = set()
+                self.filled_parents = set()
+                self.parent_keys = {
+                    item["parent_key"] for items in self.package_orders.values() for item in items
+                    if item["parent_key"] is not None
+                }
                 self.waiting_for_parent = {}
                 self.filled_exit_groups = set()
                 self.order_refusals = []
@@ -569,12 +581,12 @@ class NautilusBacktestEngine:
                     self._submit_package_order(item)
 
             def _submit_package_order(self, item):
-                if item["depth_native_lifecycle"]:
+                parent = item["parent_key"]
+                if item["depth_native_lifecycle"] or parent is not None:
                     group = oco_scope(item["instrument_id"], item)
                     if item["leg_role"] in {"take_profit", "stop_loss"} and group in self.filled_exit_groups:
                         return
-                    parent = item["depth_parent_index"]
-                    if parent is not None and parent not in self.filled_depth_orders:
+                    if parent is not None and parent not in self.filled_parents:
                         if item["tif"] == TimeInForce.GTC.value:
                             self.waiting_for_parent.setdefault(parent, []).append(item)
                         return
@@ -650,11 +662,12 @@ class NautilusBacktestEngine:
                 client_order_id = str(event.client_order_id)
                 source = self.order_sources.get(client_order_id)
                 self.execution_recorder.capture(event, source=source)
-                depth_index = None if source is None else source["depth_order_index"]
-                if depth_index is not None:
-                    self.filled_depth_orders.add(depth_index)
-                    for child in self.waiting_for_parent.pop(depth_index, ()):
-                        self._submit_package_order(child)
+                if source is not None:
+                    for key in (("package", source["package_order_index"]), ("depth", source["depth_order_index"])):
+                        if key in self.parent_keys:
+                            self.filled_parents.add(key)
+                            for child in self.waiting_for_parent.pop(key, ()):
+                                self._submit_package_order(child)
                 role = self.client_to_role.get(client_order_id)
                 if role not in {"take_profit", "stop_loss"}:
                     return
@@ -790,6 +803,7 @@ def _orders_payload(
     instrument_ids: Optional[Dict[str, str]] = None,
     *,
     native_quantities: Optional[Sequence[Decimal]] = None,
+    legacy_parents: Optional[Dict[int, int]] = None,
 ) -> Dict[int, List[Dict]]:
     payload: Dict[int, List[Dict]] = {}
     for order_index, order in enumerate(orders):
@@ -799,6 +813,13 @@ def _orders_payload(
         else:
             timestamp = timestamp.tz_convert("UTC")
         side = order.side.value if isinstance(order.side, OrderSide) else str(order.side)
+        depth_parent = order.metadata.get("depth_parent_index")
+        package_parent = (legacy_parents or {}).get(order_index)
+        parent_key = None
+        if depth_parent is not None:
+            parent_key = ("depth", depth_parent)
+        elif package_parent is not None:
+            parent_key = ("package", package_parent)
         item = {
             "symbol": order.symbol,
             "instrument_id": (instrument_ids or {}).get(order.symbol, order.symbol),
@@ -823,7 +844,7 @@ def _orders_payload(
             "depth_bounded": "depth_original_qty" in order.metadata,
             "depth_order_index": order.metadata.get("depth_order_index"),
             "depth_native_lifecycle": order.metadata.get("depth_status") == "native_lifecycle",
-            "depth_parent_index": order.metadata.get("depth_parent_index"),
+            "parent_key": parent_key,
         }
         payload.setdefault(int(timestamp.value), []).append(item)
     return payload

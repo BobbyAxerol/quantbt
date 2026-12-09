@@ -145,6 +145,9 @@ protection from actual parent fills. The legacy package adapter rejects this
 bracket before starting Nautilus, including requests with legacy depth
 preflight. The native fee, quote and fill clocks remain visible in the typed
 profile's reports.
+Legacy MARKET brackets activate each exit after a committed fill of its
+declared parent. The package order map links submitted legs to native
+client order IDs.
 
 Report bundle:
 
@@ -297,6 +300,8 @@ where the resting orders can execute. The bound uses requested quantity and
 observed bar volume. The adapter repeats the bound with the native lot
 quantities before creating the engine, including both sides. A projected
 effective-bar fill is floored to a whole lot within its approved quantity.
+The gross participation check compares the declared decimal quantities
+and volume limit, including equality at the cap.
 Requests that require binding capacity, a synthetic book or queue ahead for
 resting orders raise before the legacy engine starts. Use the explicit
 `NautilusCandleExecutionV2` profile with vertex liquidity for supported

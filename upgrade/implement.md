@@ -88829,3 +88829,31 @@ BAR1M tiếp tục opt-in. Numeric V2 giữ phạm vi lịch sử đã công b�
 Native Gate, Native Nightly và QMS Installed Candidate. Native Gate
 CPython 3.12 chạy roster mới trên cả hai role. Gắn evidence RI theo
 claim áp dụng sau CI. [Gói CI](../.maturin/next-07/pre-ci-endpoint-ep33-001/ci-submission.json).
+
+<a id="next07-post-ep33-boundary-review"></a>
+
+### NEXT-07 · Rà lại các ràng buộc EP-27–EP-33 trước CI
+
+**Mục tiêu.** Đối chiếu bản cài `3a2389c` với các hợp đồng đã duyệt về
+tape, market, parent/OCO và participation. Sửa lỗi trong các route đã
+nhận và chạy lại đối chứng trên ứng viên kế tiếp. Q121, OMA, RI và MAC
+được đối chiếu từ merge base. Các kết quả trên cùng ELF chỉ cấp evidence
+cho scope local tương ứng.
+[Handoff phối hợp](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh) ·
+[Guide NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
+[Audit EP-33](#next07-ep33-local-exit) ·
+[Pin artifact và budget](../.maturin/next-07/post-ep33-local-review-001/inventory.json).
+
+| Owner và route | Đối chứng trên build EP-33 | Exit local |
+| --- | --- | --- |
+| Q121/MAC · EP-27/28 · compiled-only V2 | Đổi stride của tape đưa hai lệnh 1/2 lot thành 1/1. Cache nóng giữ NAV 1.040, runner mới trả 1.030. ABI 0.5 cache nóng nhận cả signature sai lịch. ABI 0.4 có thể thay core qua thuộc tính runner rồi mất funding debit 16. | Bind tape trước lookup ở score, audit, compact và scalar facade. Kiểm source nhập ngoài, layout, symbol, lịch, hai ABI và quyền của core đã ghim. |
+| Q121/MAC · EP-33 · prepared V4/V5 | Cặp market/instrument hợp lệ đạt SL 95 với symbol tường minh. Bỏ tham số symbol làm cả Python lẫn Rust từ chối vì SDK gửi `asset`. | Lấy đúng universe của handle, giữ guard cho xung đột symbol và đối chiếu raw/prepared trên hai contract. |
+| OMA/Q121 · EP-32 · legacy depth | Gross 0,1 + 0,2 bị chặn với cap đúng 0,3. Biên 0,29999 từ chối và biên 0,30001 nhận. | Kiểm lượng lập lịch và cap exact từ số thập phân của input, gồm IOC/FOK hết quyền ở bar kế tiếp, GTC và biên một ULP dưới ngưỡng. |
+| OMA/Q121 · EP-29/33 · Nautilus bracket MARKET | Entry bị `DENIED`, TP không reduce-only mở short 1 hoặc long 1 trên adapter không depth. Với depth, cùng fixture không có fill và NAV 1.000. | Chỉ phát exit sau fill của đúng parent. Kiểm entry bị từ chối, entry khớp, exit cùng clock và hủy OCO. Giữ các authority của depth và candle hiện hành. |
+
+Một worker qua `primus-build`. Dùng nến tổng hợp. Budget 1 GiB tăng thêm,
+5 GiB dự phòng và 100.000 inode. Giữ toàn bộ chứng cứ của các lượt đầu
+cùng hash artifact. Cleanup áp dụng các scratch đã kiểm trước khi ghim
+checkout tiếp theo. [Tape và market](../.maturin/next-07/post-ep33-local-review-001/baseline/results.json) ·
+[Prepared và cap](../.maturin/next-07/post-ep33-local-review-001/baseline/edge-results.json) ·
+[Parent bị từ chối](../.maturin/next-07/post-ep33-local-review-001/baseline/parent-results.json).

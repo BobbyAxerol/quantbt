@@ -371,6 +371,28 @@ def _buffer_layout(buffers) -> _BufferLayout:
     return tuple((array.dtype, array.shape, array.strides) for array in buffers)
 
 
+def _has_compiler_layout(compiled, buffers) -> bool:
+    return (compiled._compiler_layout == _buffer_layout(buffers)
+            and all(isinstance(array.base, bytes) and not array.flags.writeable for array in buffers))
+
+
+def bind_compiled_command_tape(compiled, idx, market_signature, symbols) -> CompiledOrderCommandArrays:
+    """Validate the tape's own source and layout before a prepared owner uses it."""
+    if not isinstance(compiled, CompiledOrderCommandArrays):
+        raise TypeError("compiled commands require CompiledOrderCommandArrays")
+    if compiled.symbols != tuple(symbols) or compiled.index_signature != market_signature:
+        raise ValueError("compiled commands do not match prepared market arrays")
+    buffers = tuple(getattr(compiled, name) for name in _COMMAND_BUFFERS)
+    if _has_compiler_layout(compiled, buffers):
+        return compiled
+    # Imported tapes carry the rows in execution order. Recover their original
+    # source order and use the same binding as the dual-input API.
+    rows = sorted(compiled.sorted_commands, key=lambda pair: pair[0])
+    if any(index != original for index, (original, _) in enumerate(rows)):
+        raise ValueError("compiled tape contradicts the supplied source orders or commands")
+    return require_compiled_tape_source(compiled, tuple(row for _, row in rows), idx, symbols)
+
+
 def require_compiled_tape_source(compiled, source, idx, symbols):
     """Bind a legacy dual-input call to its declared orders and primitive tape."""
     if isinstance(compiled, CompiledOrderCommandArrays):
@@ -393,8 +415,7 @@ def require_compiled_tape_source(compiled, source, idx, symbols):
     except (TypeError, ValueError) as exc:
         raise ValueError(error) from exc
     buffers = tuple(getattr(compiled, name) for name in names)
-    if (compiled._compiler_layout == _buffer_layout(buffers)
-            and all(isinstance(array.base, bytes) and not array.flags.writeable for array in buffers)):
+    if _has_compiler_layout(compiled, buffers):
         return compiled
 
     # Caches created outside the compiler can still be used after a complete

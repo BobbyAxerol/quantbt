@@ -9,6 +9,7 @@ before a heavier event backend is used.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
+from fractions import Fraction
 from typing import Dict, Iterable, Optional, Sequence, Tuple
 
 import numpy as np
@@ -660,22 +661,33 @@ def _bind_native_lifecycle(
 
 def require_resting_participation(frame, scheduled, first, rate, symbol) -> None:
     """Prove a gross per-bar bound for immediate requests and live leaves."""
-    changes = np.zeros(len(frame) + 1)
+    error = (
+        f"native resting depth can exceed the bar participation budget for {symbol}; "
+        "use explicit NautilusCandleExecutionV2 vertex liquidity for modeled resting depth"
+    )
+    changes = {}
     for timestamp, qty, tif in scheduled:
         if timestamp not in frame.index:
             continue
         start = frame.index.get_loc(timestamp)
-        changes[start] += float(qty)
+        lots = Fraction(str(qty))
+        changes[start] = changes.get(start, 0) + lots
         if tif in (TimeInForce.IOC, TimeInForce.FOK):
-            changes[start + 1] -= float(qty)
+            changes[start + 1] = changes.get(start + 1, 0) - lots
     active = frame.index.searchsorted(first)
-    required = changes[:-1].cumsum()[active:]
-    observed = frame["volume"].to_numpy(dtype=float)[active:]
-    if not np.all(np.isfinite(observed) & (observed >= 0.) & (observed * rate >= required)):
-        raise NotImplementedError(
-            f"native resting depth can exceed the bar participation budget for {symbol}; "
-            "use explicit NautilusCandleExecutionV2 vertex liquidity for modeled resting depth"
-        )
+    observed = frame["volume"].to_numpy(dtype=float)
+    if not np.all(np.isfinite(observed[active:]) & (observed[active:] >= 0.)):
+        raise NotImplementedError(error)
+    fraction = Fraction(str(rate))
+    required = Fraction()
+    start = active
+    # Live quantity is constant between scheduled changes. Compare against the
+    # smallest observed volume in each interval on the declared decimal inputs.
+    for end, delta in [*sorted(changes.items()), (len(frame), 0)]:
+        if end > start and Fraction(str(observed[start:end].min())) * fraction < required:
+            raise NotImplementedError(error)
+        required += delta
+        start = max(start, end)
 
 
 def _normalize_data(data: Dict[str, pd.DataFrame]) -> Dict[str, pd.DataFrame]:

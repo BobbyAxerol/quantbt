@@ -3893,6 +3893,7 @@ class QuantBTEndpoint:
                     row._validate_numeric_fields()
         if prepared_market is not None:
             prepared_market.require_open()
+            symbols = list(symbols or self.config.symbols or prepared_market.symbols)
             idx = prepared_market.datetime_index
             frame = data
         elif isinstance(data, dict):

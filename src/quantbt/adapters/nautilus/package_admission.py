@@ -36,6 +36,26 @@ def require_legacy_bracket_clock(orders) -> None:
         raise error
 
 
+def bind_legacy_bracket_parents(orders) -> dict[int, int]:
+    """Resolve unprojected legacy bracket exits to their own entry rows."""
+    entries = {
+        oco_scope(order.symbol, order.metadata): index for index, order in enumerate(orders)
+        if order.metadata.get("structured_type") == "bracket_oco" and order.metadata.get("leg_role") == "entry"
+    }
+    parents = {}
+    for index, order in enumerate(orders):
+        if (order.metadata.get("structured_type") != "bracket_oco"
+                or order.metadata.get("leg_role") not in {"take_profit", "stop_loss"}
+                or "depth_order_index" in order.metadata):
+            continue
+        scope = oco_scope(order.symbol, order.metadata)
+        parent = entries.get(scope) if scope is not None else None
+        if parent is None or orders[parent].tag != order.metadata.get("parent_tag"):
+            raise ValueError("legacy Nautilus bracket protection requires its declared parent")
+        parents[index] = parent
+    return parents
+
+
 def prepare_package_quantities(orders, frames, instruments) -> tuple[Decimal, ...]:
     """Bind the quantities that will actually be submitted before starting the owner."""
     quantities = []

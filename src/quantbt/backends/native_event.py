@@ -110,6 +110,7 @@ from ..core.basket import build_frozen_basket_orders, require_best_effort_basket
 from ..core.order_compiler import (
     CompiledOrderArrays,
     CompiledOrderCommandArrays,
+    bind_compiled_command_tape,
     compile_order_commands,
     require_compiled_tape_source,
     compile_order_intents,
@@ -5487,6 +5488,9 @@ class NativeEventBackend:
                 metadata=metadata,
             )
 
+        compiled_commands = bind_compiled_command_tape(
+            compiled_commands, idx, market_arrays.signature, symbol_list,
+        )
         requirements = NativeEventScoreRequirements(
             need_trade_stats=True,
             need_context_fills=False,

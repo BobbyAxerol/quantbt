@@ -22,7 +22,7 @@ from ..core.event import ORDER_STATUS_CANCELED, ORDER_STATUS_PENDING, ORDER_STAT
 from ..core.event_contracts import EventClockContract, require_active_event_clock_contract
 from ..core.constraints import quantize_signed_quantity
 from ..core.quantity_request import quantize_requested_quantity_v2,deferred_target_quantity
-from ..core.order_compiler import CompiledOrderCommandArrays, command_tape_fingerprint
+from ..core.order_compiler import CompiledOrderCommandArrays, bind_compiled_command_tape, command_tape_fingerprint
 from ..core.orders import OrderAction, OrderActivationPolicy, OrderCommand
 from ..core.preprocessor import native_market_core_key
 from ..core.reactive import NativeActiveOrderSnapshot, NativeFillEvent, NativeOrderEvent, NativeStrategyContext
@@ -1566,9 +1566,9 @@ class RustFullRunner:
             cached = _prepared_market_cache.get(key)
         if prepared_market_core is not None and prepared_market_core is not cached:
             raise ValueError("prepared native market core does not match the supplied market in this backend cache")
-        self.prepared_market_core = cached
-        if self.prepared_market_core is None:
-            self.prepared_market_core = self._module.FullPreparedMarketCore(
+        core = cached
+        if core is None:
+            core = self._module.FullPreparedMarketCore(
                 np.ascontiguousarray(self.idx.asi8, dtype=np.int64),
                 opens,
                 np.ascontiguousarray(market_arrays.highs, dtype=np.float64),
@@ -1580,7 +1580,8 @@ class RustFullRunner:
                 **native_observed_close_argument(self._module.FullPreparedMarketCore, market_arrays.observed_close),
             )
             if _prepared_market_cache is not None:
-                _prepared_market_cache.put(key, self.prepared_market_core, size_bytes=self.prepared_market_core.prepared_bytes)
+                _prepared_market_cache.put(key, core, size_bytes=core.prepared_bytes)
+        self._prepared_market_core = core
         self._command_buffer = RustFullCommandBuffer()
         self._cached_tape_fingerprint: Optional[str] = None
         self._cached_tape_arrays: Optional[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = None
@@ -1611,6 +1612,11 @@ class RustFullRunner:
                 event_contract_code=self.event_contract.contract_code,
             )
 
+    @property
+    def prepared_market_core(self):
+        """The immutable native observations bound by this runner."""
+        return self._prepared_market_core
+
     def _new_session(self):
         if self._session is None:
             self._session = self._module.FullReactiveSessionCore.from_prepared(
@@ -1639,8 +1645,9 @@ class RustFullRunner:
         return self._session
 
     def _tape_arrays(self, compiled_commands: CompiledOrderCommandArrays):
-        if compiled_commands.index_signature != self.market_arrays.signature:
-            raise ValueError("compiled commands do not match the Rust runner calendar/symbols")
+        compiled_commands = bind_compiled_command_tape(
+            compiled_commands, self.idx, self.market_arrays.signature, self.symbols,
+        )
         if np.any(compiled_commands.command_activation != 0) and not self._parent_outcomes_capable:
             raise NativeEventRustBackendError('parent-dependent requests require native_event_parent_outcomes_v1')
         fingerprint = getattr(compiled_commands, "tape_fingerprint", "") or _command_tape_fingerprint(
@@ -1670,6 +1677,9 @@ class RustFullRunner:
 
         if self.native_static_abi != "0.5" or self._typed_template is None:
             raise NativeEventRustBackendError("typed static request is unavailable for ABI 0.4 compatibility mode")
+        compiled_commands = bind_compiled_command_tape(
+            compiled_commands, self.idx, self.market_arrays.signature, self.symbols,
+        )
         fingerprint = getattr(compiled_commands, "tape_fingerprint", "") or _command_tape_fingerprint(
             compiled_commands
         )

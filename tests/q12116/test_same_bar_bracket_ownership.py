@@ -149,6 +149,32 @@ def test_v1_rejects_the_contingent_stop_and_v3_still_refuses_execution():
         QuantBTEndpoint.event_driven(input_mode="orders", execution_contract="v3")
 
 
+@pytest.mark.parametrize("runtime", ["python", "rust"])
+@pytest.mark.parametrize("close_ingress", [False, True])
+def test_public_prepared_bracket_infers_instrument_axis_and_preserves_the_path(runtime, close_ingress):
+    frame = _frame(OrderSide.BUY, OrderType.LIMIT)
+    contract = CloseIngressOHLCV1 if close_ingress else ChronologicalOHLCV1
+    spec = _spec(OrderSide.BUY, OrderType.LIMIT, timestamp=INDEX[1 if close_ingress else 2])
+    commands = _commands(spec)
+    endpoint = QuantBTEndpoint.event_driven_chronological(
+        chronology=contract(OPENING, "OHLC"), input_mode="orders", backend=runtime,
+        initial_capital=1000., leverage=10., fee_rate=FEE, use_funding=False,
+    )
+    data = {SYMBOL: frame}
+    market = QuantBTEndpoint.prepare_market(data)
+    instruments = QuantBTEndpoint.prepare_instruments(symbols=[SYMBOL], leverage=10., fee_rate=FEE)
+    raw = endpoint.simulate(data=data, order_commands=commands)
+    args = dict(order_commands=commands, prepared_market=market, prepared_instruments=instruments)
+    for symbols in ({}, {"symbols": [SYMBOL]}):
+        prepared = endpoint.simulate(**args, **symbols)
+        assert prepared.symbols == raw.symbols == [SYMBOL]
+        assert [fill.price for fill in prepared.fills] == [100., 95.]
+        pd.testing.assert_series_equal(prepared.equity, raw.equity, check_freq=False)
+        pd.testing.assert_series_equal(prepared.fees, raw.fees, check_freq=False)
+    with pytest.raises(ValueError, match="prepared market symbols"):
+        endpoint.simulate(**args, symbols=["other"])
+
+
 @pytest.mark.parametrize("route", ["adapter", "endpoint", "legacy_depth"])
 @pytest.mark.parametrize("reduce_only", [False, True])
 def test_legacy_nautilus_requires_a_vertex_owner_for_priced_entry_protection(route, reduce_only, monkeypatch):

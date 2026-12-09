@@ -138,3 +138,70 @@ def test_static_native_market_core_binds_exact_observations(calendar, abi, chang
     assert result.positions[-1, 0] == fill
     if abi == "0.5":
         assert reused.run_tape_compact(tape)["equity"][-1] == expected_nav
+
+
+@pytest.mark.parametrize("abi", ["0.5", "0.4_compat"])
+@pytest.mark.parametrize("profile", ["score", "audit", "compact"])
+@pytest.mark.parametrize("change", ["strides", "dtype", "calendar", "symbols"])
+def test_compiled_only_cache_checks_tape_before_reuse(calendar, abi, profile, change):
+    engine = _backend("rust", abi=abi, fee=0.)
+    close = _market(calendar, [100., 100., 110., 120., 120.])
+    first = _entry(calendar)
+    second = replace(first, timestamp=calendar[2], order_id="second", qty=2.)
+    tape = engine.compile_order_commands(calendar, (first, second), symbols=["A"])
+    warm = engine.prepare_rust_batched_runner(calendar, close)
+    cold = engine.prepare_rust_batched_runner(calendar, close)
+
+    def nav(owner, compiled):
+        if profile == "score":
+            return owner.run_tape_score(compiled)["final_equity"]
+        if profile == "audit":
+            return owner.run_tape_audit(compiled).equity[-1]
+        return owner.run_tape_compact(compiled)["equity"][-1]
+
+    assert nav(warm, tape) == 1040.
+    imported = replace(tape, command_qty=tape.command_qty.copy())
+    assert nav(warm, imported) == 1040.
+    if change == "calendar":
+        shifted = engine.compile_order_commands(calendar + pd.Timedelta(hours=1), (first, second), symbols=["A"])
+        changed = replace(tape, index_signature=shifted.index_signature)
+    elif change == "symbols":
+        changed = replace(tape, symbols=("B",))
+    else:
+        changed = tape
+        if change == "strides":
+            changed.command_qty.strides = (0,)
+        else:
+            changed.command_qty.dtype = np.int64
+    for runner in (warm, cold):
+        with pytest.raises(ValueError, match="compiled (tape contradicts|commands do not match)"):
+            nav(runner, changed)
+    assert nav(warm, imported) == nav(cold, imported) == 1040.
+
+
+@pytest.mark.parametrize("runtime", ["python", "rust"])
+def test_compiled_scalar_facade_rejects_changed_primitive_layout(calendar, runtime):
+    engine = _backend(runtime, fee=0.)
+    close = _market(calendar, [100., 100., 110., 120., 120.])
+    first = _entry(calendar)
+    rows = (first, replace(first, timestamp=calendar[2], order_id="second", qty=2.))
+    market = engine.prepare_market_arrays(calendar, close)
+    tape = engine.compile_order_commands(calendar, rows, symbols=["A"])
+    assert engine.run_compiled_tape_score(calendar, tape, market_arrays=market).final_equity == 1040.
+    tape.command_qty.strides = (0,)
+    with pytest.raises(ValueError, match="compiled tape contradicts"):
+        engine.run_compiled_tape_score(calendar, tape, market_arrays=market)
+
+
+@pytest.mark.parametrize("abi", ["0.5", "0.4_compat"])
+def test_prepared_native_owner_keeps_funding_when_caches_are_cleared(calendar, abi):
+    engine = _backend("rust", abi=abi, funding=True, fee=0.)
+    close = _market(calendar)
+    funded = engine.prepare_rust_batched_runner(calendar, close, funding_rate=.02)
+    unfunded = engine.prepare_rust_batched_runner(calendar, close, funding_rate=0.)
+    tape = engine.compile_order_commands(calendar, (_entry(calendar, qty=8.),), symbols=["A"])
+    assert funded.run_tape_score(tape)["final_equity"] == 984.
+    funded.clear_caches()
+    with pytest.raises(AttributeError, match="prepared_market_core"):
+        funded.prepared_market_core = unfunded.prepared_market_core
+    assert funded.run_tape_audit(tape).equity[-1] == 984.

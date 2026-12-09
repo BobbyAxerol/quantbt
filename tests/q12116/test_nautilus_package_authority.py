@@ -1,3 +1,6 @@
+from dataclasses import replace
+from math import nextafter
+
 import pandas as pd
 import pytest
 
@@ -15,6 +18,7 @@ from quantbt import (
     simulate_nautilus_order_package_depth,
 )
 from quantbt.adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
+from quantbt.core.execution_depth import require_resting_participation
 from quantbt.core.structured_orders import build_bracket_order_plan
 
 
@@ -221,3 +225,76 @@ def test_native_resting_depth_checks_lattice_quantity_across_both_sides(two_side
         assert list(map(float, result.metadata["package_order_map"]["native_lot_quantity"])) == (
             [1., 1.] if two_sides else [2.]
         )
+
+
+@pytest.mark.parametrize("with_depth", [False, True])
+@pytest.mark.parametrize("side", [OrderSide.BUY, OrderSide.SELL])
+def test_market_bracket_requires_its_own_committed_parent_fill(with_depth, side):
+    pytest.importorskip("nautilus_trader")
+    bars = _bars().assign(volume=1e6)
+    bars.loc[bars.index[3], "high" if side is OrderSide.BUY else "low"] = 100. + 10. * side.sign
+    spec = BracketOrderSpec(
+        symbol=BTC, side=side, entry_timestamp=bars.index[1], exit_timestamp=bars.index[1],
+        qty=100_000., tag="reused", package_id="denied",
+        take_profit_price=100. + 5. * side.sign, stop_loss_price=100. - 5. * side.sign,
+        reduce_only_exits=False,
+    )
+    parent, tp, sl = build_bracket_order_plan(spec).orders
+    denied = (parent, replace(tp, qty=1.), replace(sl, qty=1.))
+    allowed = build_bracket_order_plan(replace(spec, qty=1., package_id="allowed")).orders
+    data = {BTC: bars}
+
+    def run(orders):
+        if with_depth:
+            orders = simulate_nautilus_order_package_depth(
+                orders, data, NautilusExecutionDepthConfig(), _native_lifecycle=True,
+            ).orders
+        return _adapter().run_order_packages(data, orders)
+
+    result = run(denied)
+    assert result.metadata["orders_report"]["status"].tolist() == ["DENIED"]
+    assert result.metadata["package_order_map"]["client_order_id"].notna().tolist() == [True, False, False]
+    assert not result.fills and result.fees.sum() == 0.
+    assert result.positions.iloc[-1, 0] == 0. and result.equity.iloc[-1] == 1000.
+
+    # The admitted entry shares the instrument, timestamps and caller tags.
+    # It can arm its own exits only.
+    combined = run((*denied, *allowed))
+    assert [(fill.timestamp, fill.side, fill.qty, fill.price) for fill in combined.fills] == [
+        (bars.index[1], side, 1., 100.),
+        (bars.index[3], OrderSide.SELL if side is OrderSide.BUY else OrderSide.BUY, 1., 100. + 5. * side.sign),
+    ]
+    plan = combined.metadata["package_order_map"].sort_values("package_order_index")
+    assert not plan.loc[(plan.package_id == "denied") & (plan.leg_role != "entry"), "client_order_id"].notna().any()
+    assert combined.positions.iloc[-1, 0] == 0.
+    fees = .018 + (100. + 5. * side.sign) * .0002
+    assert combined.fees.sum() == pytest.approx(fees)
+    assert combined.equity.iloc[-1] == pytest.approx(1005. - fees)
+
+
+@pytest.mark.parametrize("capacity", [nextafter(.3, 0.), .3, nextafter(.3, 1.)])
+def test_legacy_depth_handles_exact_decimal_capacity_before_and_after_native_lot_conversion(capacity):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars().assign(volume=capacity)
+    data = {ETH: frame}
+    orders = (
+        OrderIntent(frame.index[1], ETH, OrderSide.BUY, OrderType.LIMIT, .1, price=95.),
+        OrderIntent(frame.index[1], ETH, OrderSide.SELL, OrderType.LIMIT, .2, price=105.),
+    )
+    config = NautilusExecutionDepthConfig(max_participation_rate=1.)
+    if capacity < .3:
+        with pytest.raises(NotImplementedError, match="participation budget"):
+            simulate_nautilus_order_package_depth(orders, data, config, _native_lifecycle=True)
+        return
+    prepared = simulate_nautilus_order_package_depth(orders, data, config, _native_lifecycle=True)
+    result = _adapter().run_order_packages(data, prepared.orders)
+    assert list(map(float, result.metadata["package_order_map"]["native_lot_quantity"])) == [.1, .2]
+
+
+def test_resting_participation_expires_immediate_quantity_at_the_next_bar():
+    frame = _bars().assign(volume=[1., 3., 1., 1., 1.])
+    orders = [(frame.index[1], .1, tif) for tif in (TimeInForce.GTC, TimeInForce.IOC, TimeInForce.FOK)]
+    require_resting_participation(frame, orders, frame.index[1], .1, ETH)
+    frame.loc[frame.index[2], "volume"] = nextafter(1., 0.)
+    with pytest.raises(NotImplementedError, match="participation budget"):
+        require_resting_participation(frame, orders, frame.index[1], .1, ETH)
