@@ -67,6 +67,11 @@ public policy is `reject_run`: non-finite target inputs fail the request rather
 than being converted to a flat target. Compatibility Numba routes retain their
 historical missing-signal behavior.
 
+The explicit Rust shared-portfolio target route also checks the maintenance
+on the remaining positions before each exposure increase. Sequential and
+pro-rata policies apply the check to each proposed fill. All-or-none checks
+the same condition in its account preview before committing the group.
+
 With zero maintenance, a signed NAV remains visible in the result. Units and
 notional targets can reduce the actual inventory, including reductions that
 incur fees. Weight and equity-fraction inputs require positive pre-rebalance

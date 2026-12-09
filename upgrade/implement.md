@@ -88280,3 +88280,21 @@ cleanup xác minh. Một worker qua `primus-build`, một luồng số, budget
 theo sổ từng nhánh. Cổng hosted CI trình riêng trên SHA/tree mới.
 [Inventory](../.maturin/next-07/pre-ci-endpoint-ep08-17-001/inventory.json) ·
 [Runbook](../docs/BUILD_TEST_CLEANUP.md).
+
+#### EP-09 · Đối chứng Rust shared portfolio
+
+Ứng viên `88ac1c0` xác nhận cùng lỗi tại route shared tường minh. Cả bốn
+policy ghi một fill, phí 1 và NAV `101 → 0` ở ngưỡng sau phí. Direct
+close-target giữ NAV 101 trên cùng ELF. Dừng lượt ứng viên trung gian
+sau khi niêm phong đối chứng, rồi áp dụng guard tại điểm commit chung.
+[Đối chứng installed](
+../.maturin/next-07/pre-ci-endpoint-ep08-17-001/candidate/shared-admission-boundary.json).
+
+Q121/MAC giữ owner linear gross. Giữ thứ tự giảm, sizing pro-rata và
+preview all-or-none của từng policy. Tính MM sau delta trên các vị thế
+đã được chấp nhận tại close. Ca nhiều symbol phải giữ fill A hợp lệ
+khi B bị từ chối ở các policy tuần tự. All-or-none hoàn cả phí,
+turnover và inventory khi leg B làm hỏng preview. Kiểm ngưỡng 101
+trên cả bốn policy và ca thanh lý hợp lệ sau giảm có phí. Dùng lại
+cargo target của phase và ghim ELF mới cho hai bản cài.
+[Inventory bổ sung](../.maturin/next-07/pre-ci-endpoint-ep08-17-002/inventory.json).
