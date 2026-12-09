@@ -138,6 +138,7 @@ RI_PREFLIGHT_ROSTER = (
 )
 NAUTILUS_DEPTH_ROSTER = (
     "tests/q12116/test_nautilus_package_authority.py",
+    "tests/q12116/test_same_bar_bracket_ownership.py",
     "tests/q12116/test_nautilus_depth_lifecycle.py",
     "tests/q12116/test_nautilus_partial_liquidity.py",
     "tests/test_phase5_4_endpoint_depth.py",
@@ -209,7 +210,8 @@ def worker(core: Path, native: Path, output: Path, selectors: tuple[str, ...] = 
 
         bindings["nautilus_trader"] = {"version": version("nautilus-trader")}
         for name in ("adapters.nautilus.backend", "adapters.nautilus.package_admission",
-                     "core.execution_depth", "reporting.depth_reconciliation"):
+                     "core.event_chronology_contract", "core.execution_depth", "engines",
+                     "reporting.depth_reconciliation"):
             module = import_module(f"quantbt.{name}")
             bindings[name] = installed_member(module, core, f"quantbt/{name.replace('.', '/')}.py")
     record(output.with_suffix(".origins.json"), bindings)
