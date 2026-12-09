@@ -89104,3 +89104,63 @@ ghim hash source/artifact và ghi cleanup. Một worker, một luồng số qua
 `primus-build`. Budget 1 GiB đĩa tăng thêm, dự phòng 5 GiB và 100.000
 inode. Mỗi suite tối đa 360 giây, mỗi probe hoặc lượt đóng gói 180 giây.
 [Inventory thực hiện](../.maturin/next-07/post-ep38-local-review-002/inventory.json).
+
+#### Exit hồi quy EP-34–EP-38
+
+**`LOCAL_PASS_SCOPED` cho bốn sửa chữa.** Runtime `1a18baaa4e8cf87fb807155a20c1f23dea981468`,
+tree `1d0eef4ec95de66ef084c498331a936764a1a043`. Checkout đóng gói
+`3b6402f4994f503f7e53795e2d717b07950473aa`, tree
+`633cbd69898d302545a33ff1785c3cde04efb7a0`. Source guard xác minh 1.491
+thành phần và đúng ba file runtime thay đổi. Wheel core trực tiếp và
+wheel dựng từ sdist trùng byte. Cả hai dùng lại ELF
+`2fa00052cbc11e3a76486ac2e520e62c84715da3a21957171c7c534db6843bb3`.
+[Biên nhận tổng hợp](../.maturin/next-07/post-ep38-local-review-002/candidate/qualification.json) ·
+[Source guard](../.maturin/next-07/post-ep38-local-review-002/source-guard/rebind.json) ·
+[Hash artifact](../.maturin/next-07/post-ep38-local-review-002/candidate/artifacts.sha256).
+
+Source đạt 441 ca, 8 ca chronology Python-only và 22 ca source guard.
+Mỗi wheel đạt 441 ca hồi quy, 31 đối chứng mới, 113 đối chứng EP-34–EP-38,
+46 đối chứng EP-27–EP-32 và 8 ca chronology Python-only. Hai shard CI
+chạy local đạt 341 và 226 ca trên mỗi wheel. Các roster có giao nhau.
+Hai wheel cho kết quả kinh tế giống nhau ở 15 ca từng lệch và 16 ca
+đối chứng mới. Rollback cùng ELF giữ funding reactive 16,16 và NAV 991,84.
+Script 46 ca lỗi khi ghi trường checkout ở lượt đầu. Lượt lặp chỉ sửa
+trường biên nhận, dùng cùng wheel, ELF và oracle. GitHub Actions còn chờ.
+[JUnit direct](../.maturin/next-07/post-ep38-local-review-002/candidate/direct-run/roster.xml) ·
+[JUnit sdist](../.maturin/next-07/post-ep38-local-review-002/candidate/rebuilt-run/roster.xml) ·
+[15 ca đã sửa trên direct](../.maturin/next-07/post-ep38-local-review-002/candidate/direct-run/followup-verification.json) ·
+[Đối soát sdist](../.maturin/next-07/post-ep38-local-review-002/candidate/rebuilt-run/followup-verification.json) ·
+[Log lượt đầu](../.maturin/next-07/post-ep38-local-review-002/candidate/direct-run/oracles.log) ·
+[Lượt lặp](../.maturin/next-07/post-ep38-local-review-002/candidate/direct-run/oracles-retry.log) ·
+[Rollback](../.maturin/next-07/post-ep38-local-review-002/candidate/rollback.json).
+
+Thu hồi 216.817.664 byte và 9.808 inode ở ba stage. Artifact, JSON,
+JUnit, log và trạng thái source đã được kiểm lại sau cleanup. RSS cao nhất
+ghi nhận 672.320 KiB trong roster source.
+[Cleanup lượt rà](../.maturin/next-07/post-ep38-local-review-001/baseline/cleanup.json) ·
+[Cleanup source](../.maturin/next-07/post-ep38-local-review-002/source/cleanup.json) ·
+[Cleanup candidate](../.maturin/next-07/post-ep38-local-review-002/candidate/cleanup.json).
+
+<a id="next07-ep39-40-legacy-bracket-review"></a>
+
+#### Nợ legacy bracket và cổng nghiệm thu tiếp theo
+
+Hai vấn đề tái hiện trên cả hai wheel, có bốn ca ghi nhận. Phạm vi
+đề xuất là legacy Nautilus package và depth; giữ execution journal và
+ledger native làm owner. Q121 giữ hợp đồng quantity, OMA giữ binding
+clock/matching, RI xác minh readback nếu receipt schema cần mở rộng.
+[Guide Q121 V1.4 §10B](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10) ·
+[Đối chứng direct](../.maturin/next-07/post-ep38-local-review-002/candidate/direct-run/followup.json) ·
+[Đối chứng sdist](../.maturin/next-07/post-ep38-local-review-002/candidate/rebuilt-run/followup.json).
+
+| ID, mức và owner | Evidence và đề xuất exit |
+| --- | --- |
+| **EP-39 · OPEN · P1 · OMA/Q121** | Bracket legacy depth với `reduce_only_exits=False` vào thực tế **1 @100** từ yêu cầu 2. Cả IOC và FOK có thể bán **2 @110**, kết thúc short **−1**, phí **0,0576** và NAV **1.019,9424**. Cần duyệt lượng bảo vệ theo fill còn đủ điều kiện của parent thật trong bracket, gồm trường hợp caller tắt cờ reduce-only. Đề xuất IOC được 1 lot, FOK 2 bị từ chối trước submit, FOK 1 được gửi. Kiểm thêm ca parent khớp đủ, long/short, hai package cùng instrument và phí trên fill thực. [Admission legacy](../src/quantbt/adapters/nautilus/backend.py#L583) |
+| **EP-40 · OPEN · P1 · OMA/Q121** | Với hai exit LIMIT IOC khai báo thủ công trong cùng bracket, wick lên **110**, close **100**. Lệnh TP **105** bị native hủy khi gửi. Legacy không depth vẫn đóng qua sibling **95** tại **100**, NAV **999,964**. Depth loại sibling do fill dự phóng của TP, giữ long **1**, NAV **999,982**. Đề xuất chỉ hủy sibling sau fill native, kể cả khi lệnh đi trước bị hủy, bị từ chối hoặc hết quyền ở close. Kiểm gross cap, phí và receipt; profile có capacity ràng buộc cần quyết định giữ hoặc trả capacity theo fill thực. [Depth preflight](../src/quantbt/core/execution_depth.py#L301) |
+
+Gộp EP-39 và EP-40 vào một lượt duyệt hợp đồng và kiểm synthetic trên
+public route. Exit yêu cầu lặp fixture lỗi, đối chứng thành công, các
+trường hợp capacity dùng chung và receipt cash/fee trên wheel trực tiếp
+và wheel dựng từ sdist. Cập nhật kết quả, giới hạn profile và cleanup
+trước khi chọn SHA/tree cho cổng CI. Mốc `181fdad` vẫn là đối chứng
+lịch sử của gói CI cũ.
