@@ -88604,3 +88604,56 @@ Gate, Native Nightly và QMS Installed Candidate theo đúng ref. Native
 Gate CPython 3.12 dùng extra `validation` đã lock để nghiệm thu
 Nautilus trên hai role cài đặt. Các claim venue theo từng profile và
 RI signoff giữ điều kiện theo sổ. [Gói CI](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/ci-submission.json).
+
+<a id="next07-execution-boundary-review-after-ep26"></a>
+
+### NEXT-07 · Rà tape tĩnh, quyền OCO và lượng thực thi sau EP-26
+
+**Mục tiêu.** Kiểm quyền của tape, market snapshot, instrument và
+lượng lệnh trước khi dùng kết quả cho CI hoặc MAC P00. Đối chiếu
+fill, phí, vị thế và NAV bằng fixture tổng hợp trên đúng bản cài.
+[Guide NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
+[Hợp đồng Rust full tape](../docs/native_event_rust_full_contract.md) ·
+[Hợp đồng Nautilus](../docs/nautilus_backend.md) · [MAC P00](#mac-v05-p00).
+
+**Source và artifact.** Lượt rà ghim `10b9ce112d6edbf28ce0d2e19f30e7912e4494af`,
+tree `cb96fc5921d085a4f490f578dcc021cb48fb8277`. Checkout đóng gói
+`636d8278952a360dc71df6dd153ac391183bdf76` có cùng runtime.
+Consumer CPython 3.12.13 cài wheel trực tiếp và native ELF
+`2fa00052cbc11e3a76486ac2e520e62c84715da3a21957171c7c534db6843bb3`.
+Differential dùng NautilusTrader 1.230.0. Biên nhận EP-26 chứng minh
+wheel dựng từ sdist trùng byte với wheel trực tiếp. Đối chiếu các tip
+Q121 `95d4679`, RI `3000958`, OMA `26aaa56` và MAC `f83590b`.
+[Bản cài EP-26](#next07-ep24-26-local-exit) ·
+[Inventory, budget và hash đầu vào](../.maturin/next-07/pre-ci-execution-boundary-review-006/inventory.json).
+
+| ID, trạng thái và owner | Evidence trên wheel đã cài | Tiêu chí đóng |
+| --- | --- | --- |
+| **EP-27 · OPEN · P1 · Q121/MAC** | V1 Python và V2 Python/Rust nhận cùng lịch với raw 1 lot và compiled 2 lot. Khớp 2, phí 0,1 → 0,2, NAV 1.009,9 → 1.019,8. Raw LIMIT 95 chưa chạm cũng bị thay bằng MARKET 100 trong cả ba route. V4/V5 từ chối tape mâu thuẫn. [V1](../src/quantbt/backends/native_event.py#L5649) · [V2](../src/quantbt/backends/native_event.py#L3765) · [Guard V4/V5](../src/quantbt/backends/native_event_chronological_tape.py#L57) | Ràng buộc source với primitive tape trước execution. Kiểm lệnh thiếu/thừa, đổi qty/type, cancel/replace và quantity preflight. Giữ prepared reuse có kiểm danh tính và scope report. |
+| **EP-28 · OPEN · P1 · Q121/MAC** | `prepare_rust_batched_runner` chấp nhận native core cũ trên ABI 0.5 và `0.4_compat`. Mỗi ABI xác nhận bốn sai khác ở funding, giá, observed Close và lịch của owner. Funding NAV 984 → 1.000, đổi mark NAV 1.080 → 1.000, và 8 lot được mở trên bar không có Close. Score và audit cùng nhận core sai. [Prepared runner](../src/quantbt/backends/native_event.py#L3291) · [Rust owner](../src/quantbt/backends/_native_event_rust.py#L1556) | Bind native market core theo đúng lịch, universe, giá, mask và funding tại preparation. Kiểm từ chối trước account với bundle lệch, kiểm hot reuse của bundle hợp lệ và đối chiếu score, compact, audit. |
+| **EP-29 · OPEN · P1 · OMA/Q121** | Hai `BracketOrderSpec` độc lập ở BTC và ETH cùng dùng ID mặc định. TP của BTC hủy cả hai exit của ETH trên adapter package, với và không có depth. ETH còn long 1 và NAV 1.009,880 thay vì flat và NAV 1.019,838 khi tách ID. [Bracket plan](../src/quantbt/core/structured_orders.py#L131) · [OCO owner](../src/quantbt/adapters/nautilus/backend.py#L594) | Ghim scope bracket theo owner và instrument hoặc từ chối ID mơ hồ trước khi đặt lệnh. Kiểm receipt hủy ở đúng sibling, lệnh thuộc bracket còn lại, đảo thứ tự instrument và kiểm activation theo parent fill. |
+| **EP-30 · OPEN · P1 · OMA/Q121** | DCA lập exit FOK reduce-only 3 lot. Safety 2 lot chưa khớp, vị thế còn 1. Nautilus giảm yêu cầu xuống 1 rồi khớp và báo `FILLED` trên cả route legacy trực tiếp và có depth. Đối chứng IOC giảm 1 hợp lệ, FOK khớp đủ 3 khi safety đã khớp. [Submit](../src/quantbt/adapters/nautilus/backend.py#L550) · [Preflight TIF và cap](../src/quantbt/core/execution_depth.py#L298) | Xác nhận đủ lượng gốc theo vị thế thực và lot ở đúng clock. Ca FOK thiếu giữ vị thế, phí và cash như oracle và ghi terminal outcome. Kiểm IOC cap, FOK đủ, chiều long/short và depth/legacy. |
+| **EP-31 · OPEN · P1 · OMA/MAC, RI đọc báo cáo** | `BTC` và `BTCUSDT-PERP.BINANCE` cùng vào một instrument. Portfolio đặt 1 và 2 lot, khớp cùng @100 rồi mark cả 3 @120. Hai chuỗi giá đều phẳng nhưng NAV thành 1.059,946. Basket hai chân cũng mở và đóng trên cùng BTC. Đối chứng hai instrument riêng dùng giá đúng từng chân. [Canonical map](../src/quantbt/adapters/nautilus/backend.py#L223) · [Portfolio caller](../src/quantbt/endpoint.py#L4734) | Bind canonical ID duy nhất trước khi dựng feed/owner cho portfolio, basket và adapter dùng chung. Kiểm alias hợp lệ đơn lẻ, cặp trùng với giá giống và khác nhau, mark, fees và proof không có receipt cho request bị từ chối. |
+| **EP-32 · OPEN · P2 · OMA/Q121** | Depth gross bound nhận safety GTC raw 1,9996 trong capacity 1,9997. Nautilus nộp 2 lot và khớp 0,5 + 1,5 cùng bar. Capacity 1,9995 bị chặn và 2,0001 đủ. [Chứng minh capacity](../src/quantbt/core/execution_depth.py#L577) · [Chuẩn hóa quantity của native](../src/quantbt/adapters/nautilus/backend.py#L647) | Dùng cùng size lattice và lượng sẽ gửi để chứng minh capacity trước native. Kiểm biên round-up, cap gộp hai phía, GTC partial leaves và FOK toàn lượng. |
+
+**Exit lượt rà · REVIEW COMPLETE.** 46 ca gồm 25 đối chứng đạt và
+21 ca lệch thuộc sáu ID. Hai control ban đầu của portfolio và basket
+được chỉnh theo sizing `unit` và tỷ lệ lot của basket. Biên nhận giữ
+các lượt trước hiệu chỉnh. Một worker và một luồng số qua
+`primus-build`, 300 giây mỗi lượt, 384 MiB đĩa tăng thêm, dự phòng 5 GiB
+và 100.000 inode. Lượt cuối dùng 7,84 giây và RSS đỉnh 528.788 KiB.
+Thu hồi 26.624.000 byte và 1.009 inode, xác minh 27 file giữ lại và
+hash artifact. [46 ca và nguồn import](../.maturin/next-07/pre-ci-execution-boundary-review-006/candidate/verified.json) ·
+[Cleanup](../.maturin/next-07/pre-ci-execution-boundary-review-006/candidate/cleanup.json).
+
+**Gói sửa trước CI trình duyệt.** Sửa EP-27–EP-32 theo bảng. Khóa
+canonical ID trước OCO và dùng cùng quantity lattice khi sửa FOK và
+depth. Static tape và prepared core có thể kiểm độc lập. Rerun roster
+bị ảnh hưởng cùng EP-24–EP-26 trên direct wheel và wheel dựng từ sdist.
+Ghim ABI/ELF sau kiểm source delta, rollback và cleanup. Ghi từng
+technical debt bằng ID, route/profile, owner, ảnh hưởng, evidence hash
+và exit test trước khi trình SHA/tree kế tiếp. Các claim 16.7–16.8,
+R08, ACC-12, venue và RI signoff theo các sổ hiện hành.
+[Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md) ·
+[OMA](../docs/upgrades/oma/oma-12-report.md) ·
+[RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md).
