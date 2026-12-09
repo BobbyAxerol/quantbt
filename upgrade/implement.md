@@ -88883,3 +88883,62 @@ compatibility theo route, ca tái hiện, artifact, owner và exit mở rộng.
 [Legacy repro](../.maturin/next-07/post-ep33-local-review-001/candidate/rebuilt-run/legacy-runner-probe.json) ·
 [Full repro](../.maturin/next-07/post-ep33-local-review-001/candidate/direct-run/full-runner-buffer-probe.json) ·
 [Inventory ứng viên](../.maturin/next-07/post-ep33-local-review-002/inventory.json).
+
+<a id="next07-post-ep33-boundary-exit"></a>
+
+### NEXT-07 · Nghiệm thu local bổ sung EP-27–EP-33
+
+**Trạng thái `LOCAL_PASS_SCOPED`.** Hoàn tất exit của
+[lượt rà trước CI](#next07-post-ep33-boundary-review). Runtime
+`58c3678ce1ea90983c5701e4486faee4adffd26b`, tree `82bf2f6874bee683db714b43280e15e06d2aae20`.
+Checkout đóng gói `007437e831fe9a39dd93cc4a4481f44e01a8b303`, tree `46a806c62014635e0e01fb1a0a464407ba546ff0`.
+Hai core wheel trùng byte và dùng chung native ELF
+`2fa00052cbc11e3a76486ac2e520e62c84715da3a21957171c7c534db6843bb3`.
+[Biên nhận](../.maturin/next-07/post-ep33-local-review-002/candidate/qualification.json) ·
+[Hash artifact](../.maturin/next-07/post-ep33-local-review-002/candidate/artifacts.sha256) ·
+[Source guard](../.maturin/next-07/post-ep33-local-review-002/source-guard/rebind.json).
+
+| Owner và route | Exit đã kiểm |
+| --- | --- |
+| Q121/MAC · EP-27/28 | Compiled-only V2 chặn tape sửa stride, dtype, lịch hoặc symbol trước khi dùng cache. Source nhập ngoài hợp lệ được bind lại. ABI 0.5 và 0.4 compat kiểm score, audit, compact theo khả năng ABI. Core đã bind chỉ đọc, ca funding giữ debit 16 và NAV 984 qua clear cache. |
+| Q121/MAC · Ownership buffer và sparse | Hai lượt chung full runner giữ NAV 1.040 và 1.050 theo đúng tape. Đổi NumPy descriptor ngoài runner giữ cache của tape hợp lệ qua profile. Legacy score/audit/sparse từ chối tape sai trước state. Sparse giữ đường fill 1 + 2 qua chunk và reset, retry được sau input sai. Legacy runner dùng lại cùng quan sát từ market arrays qua fallback có cảnh báo. |
+| Q121/MAC · EP-33 | Public prepared V4/V5 lấy đúng instrument của handle khi thiếu symbol, giữ guard đối với symbol đã khai sai. Python và Rust giữ entry 100, SL 95, hủy TP và đối chiếu vị thế, phí, NAV với raw input. |
+| OMA/Q121 · EP-32 | Legacy depth nhận gross 0,1 + 0,2 tại cap 0,3 và từ chối cap thấp hơn một ULP. Oracle Decimal duyệt độc lập từng bar trên 1,225 ca mỗi wheel, gồm 256 timeline trộn GTC/IOC/FOK, thiếu clock và volume không hợp lệ. |
+| OMA/Q121 · EP-29/33 | Legacy Nautilus MARKET chỉ kích hoạt TP/SL từ fill của đúng entry. Entry bị DENIED giữ flat, phí 0 và NAV 1.000 theo cả hai chiều. Bracket thứ hai cùng instrument và tag vẫn khớp đúng. Rerun COR-12, cancel sibling và BAR1M restore trên các route đã kiểm. |
+
+**Hồi quy và rollback.** Source đạt **332
+ca** và **22** ca guard. Hai bản cài đạt
+**332 ca mỗi bản**, 46/46 đối chứng EP-27–EP-32 và
+20 đối chứng bổ sung về buffer, market core và sparse
+riêng từng bản.
+Roster của hai shard CI chạy local trên mỗi bản, gồm
+`follow-up` **341** và `nautilus-depth`
+**165** ca. Các roster có phần trùng.
+Rollback cài core EP-33 cùng ELF giữ funding reactive 16,16 và NAV
+991,84. Lượt source đầu giữ bốn assertion lỗi do metadata `freq` của
+pandas. Đối chiếu cuối dùng timestamp và giá trị của series.
+Lượt sửa runner đầu vướng một assertion giữ fast path fingerprint.
+Đường trực tiếp đọc fingerprint đã tính ở compiler, rồi chạy lại toàn
+roster source và installed.
+[JUnit direct](../.maturin/next-07/post-ep33-local-review-002/candidate/direct-run/roster.xml) ·
+[JUnit sdist](../.maturin/next-07/post-ep33-local-review-002/candidate/rebuilt-run/roster.xml) ·
+[Lượt source đầu](../.maturin/next-07/post-ep33-local-review-001/source/focused.log) ·
+[Lượt runner đầu](../.maturin/next-07/post-ep33-local-review-002/source/focused-final.log) ·
+[Đối chứng runner](../.maturin/next-07/post-ep33-local-review-002/candidate/direct-run/extra-probes.json) ·
+[Rollback](../.maturin/next-07/post-ep33-local-review-002/candidate/rollback.json).
+
+**Tài nguyên và phạm vi còn mở.** Chạy offline với một worker và một
+luồng số qua `primus-build`. RSS đỉnh của lượt installed
+653,444 KiB. Cleanup theo inventory thu hồi 362,102,784 byte và
+16,769 inode. Đã kiểm lại log, artifact và source. Q121/OMA
+giữ V2 unordered cho replay lịch sử, BAR1M opt-in và price-path OHLC/OLHC
+theo kịch bản. Claim queue hoặc venue cần trace của profile tương ứng.
+Q121 16.7–16.8, R08, ACC-12, sổ authority OMA và RI signoff giữ exit
+riêng theo từng claim. [Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md) ·
+[OMA](../docs/upgrades/oma/oma-12-report.md) ·
+[RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md).
+
+**Gói CI trình duyệt riêng.** Ghim commit biên nhận này thay cho
+`3a2389c`. Đối chiếu Core CI, Native Gate, Native Nightly và QMS
+Installed Candidate trên cùng SHA/tree, kèm bằng chứng của các claim
+RI áp dụng. [Gói CI](../.maturin/next-07/post-ep33-local-review-002/ci-submission.json).
