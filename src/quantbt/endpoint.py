@@ -1864,10 +1864,11 @@ class QuantBTEndpoint:
     @classmethod
     def native_event_bracket_orders(cls, spec: Optional[BracketOrderSpec] = None, **kwargs) -> "QuantBTEndpoint":
         """
-        Create a native-event v2 bracket/OCO lifecycle endpoint.
+        Create a native-event bracket/OCO lifecycle endpoint.
 
-        Entry, take-profit, and stop-loss legs are linked through parent/OCO
-        command fields and simulated by the deterministic OHLC lifecycle kernel.
+        Select ChronologicalOHLCV1 or CloseIngressOHLCV1 for linked price
+        protection using the declared candle path. Explicit V2 is available
+        for historical unordered-bar reproduction.
         """
         if spec is None:
             spec = BracketOrderSpec(**_pop_dataclass_kwargs(kwargs, BracketOrderSpec))
@@ -3897,11 +3898,11 @@ class QuantBTEndpoint:
         elif isinstance(data, dict):
             # Preserve each instrument's actual OHLCV; do not duplicate one
             # DataFrame across delivery/perpetual legs.
-            symbol_list = list(symbols or self.config.symbols or data)
-            idx = _ensure_utc_index(datetime_index if datetime_index is not None else data[symbol_list[0]].index)
-            if set(data) != set(symbol_list) or any(
+            symbols = list(symbols or self.config.symbols or data)
+            idx = _ensure_utc_index(datetime_index if datetime_index is not None else data[symbols[0]].index)
+            if set(data) != set(symbols) or any(
                 not isinstance(data[s], pd.DataFrame) or not data[s].index.equals(idx)
-                or not {"open", "high", "low", "close"}.issubset(data[s]) for s in symbol_list
+                or not {"open", "high", "low", "close"}.issubset(data[s]) for s in symbols
             ):
                 raise ValueError("orders require one exact OHLCV calendar and fixed instrument universe")
             frame = data
@@ -4893,6 +4894,7 @@ class QuantBTEndpoint:
     ):
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
         from .adapters.nautilus.instruments import require_distinct_binance_perpetuals
+        from .adapters.nautilus.package_admission import require_legacy_bracket_clock
         from .core.nautilus_liquidity import is_native_candle_profile
 
         require_distinct_binance_perpetuals(symbols)
@@ -4919,6 +4921,8 @@ class QuantBTEndpoint:
             self.engine=NautilusBacktestEngine(config)
             return self.engine.run_order_packages(data=data,orders=orders,symbols=symbols,params=params)
 
+        if not is_native_candle_profile(getattr(self.config.nautilus_config, "execution_profile", None)):
+            require_legacy_bracket_clock(orders)
         run_params = dict(params or {})
         run_orders = _annotate_orders_for_depth(orders, run_params)
         depth_result = None

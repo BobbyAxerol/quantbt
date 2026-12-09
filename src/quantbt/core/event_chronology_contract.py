@@ -43,6 +43,7 @@ class ChronologicalOHLCV1:
             raise ValueError("opening_ns requires a nonempty immutable tuple")
         if any(isinstance(value, bool) or not isinstance(value, Integral) for value in self.opening_ns):
             raise TypeError("opening_ns requires integer UTC nanoseconds")
+        object.__setattr__(self, "opening_ns", tuple(map(int, self.opening_ns)))
 
     def __setstate__(self, state):
         names=('opening_ns','path','risk_source','funding_settlement','fill_capacity')

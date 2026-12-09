@@ -7,6 +7,33 @@ import pandas as pd
 
 from ...core.execution_depth import require_resting_participation
 from ...core.schema import OrderType, TimeInForce
+from ...core.structured_orders import oco_scope
+
+
+def require_legacy_bracket_clock(orders) -> None:
+    """Require an owned vertex clock when a bracket's entry can rest or trigger."""
+    protection_groups = {
+        oco_scope(order.symbol, order.metadata) for order in orders
+        if order.metadata.get("structured_type") == "bracket_oco"
+        and order.metadata.get("leg_role") in {"take_profit", "stop_loss"}
+    }
+    protection_groups.discard(None)
+    if protection_groups and any(
+        order.metadata.get("leg_role") == "entry"
+        and order.order_type is not OrderType.MARKET
+        and oco_scope(order.symbol, order.metadata) in protection_groups
+        for order in orders
+    ):
+        error = NotImplementedError(
+            "NAUTILUS_BRACKET_REQUIRES_TYPED_CANDLE: bracket protection after a price-based entry "
+            "requires NautilusCandleExecutionV1 or NautilusCandleExecutionV2 with an explicit path."
+        )
+        error.quantbt_preflight_refusal_v1 = {
+            "native_owner_started": False,
+            "contract": "legacy_nautilus_bar",
+            "reason": "same_bar_bracket_clock_unavailable",
+        }
+        raise error
 
 
 def prepare_package_quantities(orders, frames, instruments) -> tuple[Decimal, ...]:

@@ -88752,7 +88752,7 @@ chạm của model. Bám cổng P0 của Q121 và clock COR-12 của OMA. Đối
 các đường OHLC và OLHC như hai kịch bản, kiểm lệnh chờ, hủy OCO, vị thế,
 phí và NAV. [Guide Q121 V1.4](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
 [Audit TP/limit](../docs/upgrades/q121-16/TP_LIMIT_MATCHER_AUDIT_REPORT.md) ·
-[Guide OMA COR-12](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#176-bar1m-path-and-ambiguity) ·
+[Guide OMA COR-12 §17.6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
 [Phạm vi NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md).
 
 **Đối chứng.** Ghim bản cài từ checkout `f231dd1`, tree

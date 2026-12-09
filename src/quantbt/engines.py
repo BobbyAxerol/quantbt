@@ -334,6 +334,7 @@ class BacktestEngineV2:
                         if self.execution_contract is not None
                         else "event_lifecycle_v2_next_bar_close"
                     ),
+                    _require_explicit_linked_oco=self.execution_contract is None,
                     runtime_budget=self.runtime_budget,
                     shadow_evidence_dir=self.shadow_evidence_dir,
                 )
@@ -430,6 +431,9 @@ class BacktestEngineV2:
                     )
                 )
                 commands = order_intents_to_lifecycle_commands(generated_orders)
+            if self.execution_contract is None:
+                from .core.order_group_policy import require_explicit_linked_oco_model
+                require_explicit_linked_oco_model(commands)
             if self.prepared_market is not None:
                 opens, volumes = None, None
             else:

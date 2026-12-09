@@ -17,7 +17,7 @@ from ...core.schema import OrderSide, OrderType, TimeInForce
 from ...core.structured_orders import oco_scope, validate_structured_oco_entries
 from ._dependency import require_nautilus
 from .instruments import ensure_utc_ohlcv, make_binance_perpetual, require_distinct_binance_perpetuals, timeframe_to_nautilus
-from .package_admission import prepare_package_quantities
+from .package_admission import prepare_package_quantities, require_legacy_bracket_clock
 from .reports import result_from_nautilus_reports
 from .execution_facts import NautilusExecutionRecorder,attach_error_prefix,finish_native_engine
 
@@ -214,6 +214,7 @@ class NautilusBacktestEngine:
             return self.result
         if not orders:
             raise ValueError("run_order_packages requires at least one OrderIntent")
+        require_legacy_bracket_clock(orders)
         if any(order.tif is TimeInForce.GTD for order in orders):
             raise NotImplementedError("GTD requires an explicit expiry clock on the native candle route")
         validate_structured_oco_entries(orders)

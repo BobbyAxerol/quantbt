@@ -138,6 +138,14 @@ admission. Structured brackets and DCA plans scope their OCO group to the
 instrument and package. Distinct instruments can therefore reuse a plan's
 default ID and retain independent entry and exit receipts.
 
+For a bracket with a resting limit or triggered entry, select
+`NautilusCandleExecutionV1` or `NautilusCandleExecutionV2` with explicit
+opening clocks and an OHLC or OLHC path. The vertex owner activates
+protection from actual parent fills. The legacy package adapter rejects this
+bracket before starting Nautilus, including requests with legacy depth
+preflight. The native fee, quote and fill clocks remain visible in the typed
+profile's reports.
+
 Report bundle:
 
 - `export_nautilus_report_bundle(...)` writes a self-contained evidence folder

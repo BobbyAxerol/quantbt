@@ -1484,11 +1484,16 @@ Lifecycle commands with Nautilus:
 - native lifecycle-only actions such as `CANCEL` and `AMEND` remain audited by
   native-event v2 and are not exchange-native Nautilus command objects yet.
 
-Native structured lifecycle endpoints:
+Native structured lifecycle endpoints use verified opening times aligned with
+the close labels of each candle.
 
 ```python
+from quantbt import ChronologicalOHLCV1, QuantBTEndpoint
+
 bt = QuantBTEndpoint.native_event_bracket_orders(
     spec=bracket_spec,
+    execution_contract=ChronologicalOHLCV1(tuple(opening_ns), path="OHLC"),
+    native_backend="python",
     initial_capital=100_000,
     leverage=5,
 )

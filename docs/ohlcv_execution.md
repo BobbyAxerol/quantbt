@@ -154,6 +154,12 @@ from quantbt import UnorderedOHLCVWarning
 warnings.simplefilter("error", UnorderedOHLCVWarning)
 ```
 
+For SDK order tapes and object callbacks, parent-linked limit or stop OCO
+protection requires an explicit execution model. Select V4 or V5 for a new
+bracket with an ordered path. Historical V2 study reproduction uses
+`execution_contract="event_lifecycle_v2_next_bar_close"` explicitly and
+retains the unordered assumption in the report.
+
 Select V4 below and supply actual opening clocks and close-labeled data. Its
 OHLC/OLHC path is still an explicit scenario. Smaller bars/trade prints can
 resolve ordering only where their coverage and remaining ambiguity permit it.

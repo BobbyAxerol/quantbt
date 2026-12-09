@@ -247,6 +247,7 @@ class NativeEventConfig:
     prepared_cache_max_entries: int = 8
     runtime_budget: RuntimeBudgetV1 = field(default_factory=RuntimeBudgetV1)
     shadow_evidence_dir: Optional[str] = None
+    _require_explicit_linked_oco: bool = field(default=False, repr=False)
 
     def __post_init__(self) -> None:
         clock = require_active_event_clock_contract(self.execution_contract)
@@ -4902,7 +4903,9 @@ class NativeEventBackend:
                 emitted_order_ids=emitted_order_ids,
             )
             if scheduled:
-                from ..core.order_group_policy import validate_fill_group_commands
+                from ..core.order_group_policy import require_explicit_linked_oco_model, validate_fill_group_commands
+                if self.config._require_explicit_linked_oco:
+                    require_explicit_linked_oco_model(scheduled)
                 validate_fill_group_commands(scheduled,self.config.chronology,
                     self.config.native_backend,self.config.reactive_runtime)
                 record_scheduled(scheduled, callback=callback, effective_bar=effective_bar)
