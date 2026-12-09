@@ -89286,3 +89286,57 @@ Budget 1 GiB đĩa tăng thêm, dự phòng 5 GiB và 100.000 inode, 180 giây
 mỗi probe và đóng gói, 360 giây mỗi suite hồi quy. Các quyết định
 scope về legacy STOP direct và GTC netting được ghi cùng bằng chứng.
 [Inventory sửa](../.maturin/next-07/post-ep40-local-review-002/inventory.json).
+
+<a id="next07-ep40-clock-and-depth-review-exit"></a>
+
+#### Exit rà lại EP-26, EP-32, EP-38 và EP-40
+
+**`LOCAL_PASS_SCOPED`.** Tám ca lệch thuộc phạm vi đã duyệt đều đạt
+trên hai bản cài. Runtime `9e8b53ed8025dbf27b6f1a20d8022b751561fcb0`,
+tree `b11cb405bb8cf6be04a9046f488744380c8165ec`. Checkout đóng gói
+`bc8c5d4d02bfc5160f9a0e84e927c9b0ab53eb2f`, tree
+`c4cdf1a7700579b3eed089511edf9975488dc699`.
+Wheel trực tiếp và wheel dựng từ sdist trùng byte, SHA-256
+`73901e1c028614eee15c960e463a45266528f4ac4df43c37b9c2359f07839fbd`.
+Source guard xác minh 1.491 thành phần, gồm năm file runtime được sửa.
+[Biên nhận](../.maturin/next-07/post-ep40-local-review-002/candidate/qualification.json) ·
+[Hash artifact](../.maturin/next-07/post-ep40-local-review-002/candidate/artifacts.sha256) ·
+[Source guard](../.maturin/next-07/post-ep40-local-review-002/source-guard/rebind.json).
+
+| Phần giao và owner | Exit đã xác minh |
+| --- | --- |
+| **EP-40 · OMA/Q121** | Native từ chối lệnh đầu. Hai fill SELL tiếp theo **1** và **3** vẫn đi qua book đã được admit, phí tổng **0,09**, NAV **999,91**. Ca ghép order raw chung cap bị chặn ở ingress. Cùng roster đi qua preflight giữ NAV **999,964**. |
+| **EP-32 · OMA/Q121** | STOP MARKET và STOP LIMIT IOC/FOK qua depth hết quyền tại bar hiệu lực, giữ đúng **1 lot** và NAV **999,982** khi close chưa trigger. GTC còn quyền khớp ở bar kế. |
+| **EP-38 · OMA/Q121** | REPLACE GTD đã hết hạn giữ working order **1 @90** và NAV **2.509,982**. GTD còn hạn giữ cancel ACK và fill revision **1 @95**, trên cả Candle V1/V2. |
+| **EP-26 · OMA/RI** | Đọc lại receipt IOC/FOK sai bar trả `clock_diff`. GTC được đọc từ clock gửi trở đi. Kiểm original witness và các bản thay riêng timestamp. |
+
+Source đạt **487** ca, **8** ca chronology Python-only và **22** ca
+source guard. Mỗi wheel đạt **487** ca hồi quy, **22** đối chứng đạt
+của lượt rà này, **8** ca chronology và các bộ **46**, **113**, **35**
+đối chứng kế thừa từ EP-27 đến EP-40. Hai shard CI local đạt **341** và
+**272** trên mỗi wheel. Các roster có phần giao. Rollback về core cũ
+trên cùng ELF giữ NAV reactive **991,84** và funding **16,16**.
+[JUnit direct](../.maturin/next-07/post-ep40-local-review-002/candidate/direct-run/roster.xml) ·
+[JUnit sdist](../.maturin/next-07/post-ep40-local-review-002/candidate/rebuilt-run/roster.xml) ·
+[Đối soát direct](../.maturin/next-07/post-ep40-local-review-002/candidate/direct-run/review-verification.json) ·
+[Đối soát sdist](../.maturin/next-07/post-ep40-local-review-002/candidate/rebuilt-run/review-verification.json) ·
+[Rollback](../.maturin/next-07/post-ep40-local-review-002/candidate/rollback.json).
+
+Thu hồi **216.940.544 byte**, **9.808 inode**, RSS đỉnh **655.264 KiB**.
+Kiểm lại source, artifact, log, JUnit và JSON sau cleanup.
+[Cleanup baseline](../.maturin/next-07/post-ep40-local-review-001/baseline/cleanup.json) ·
+[Cleanup source](../.maturin/next-07/post-ep40-local-review-002/source/cleanup.json) ·
+[Cleanup candidate](../.maturin/next-07/post-ep40-local-review-002/candidate/cleanup.json).
+
+| Quyết định profile và owner | Evidence, phạm vi và exit nếu mở rộng |
+| --- | --- |
+| **STOP độc lập không depth · OMA/Q121** | Native dùng TIF tại trigger. Hai ca IOC/FOK đều có thể khớp **1 @95** tại bar kế, NAV **994,9649**. Nếu nhận cam kết theo clock submit cho route direct, cần duyệt hợp đồng đó và kiểm cả clock trigger, clock gửi và clock hết quyền. |
+| **Legacy GTC và netting · OMA/Q121** | Sau lệnh đóng độc lập, bracket GTC với `reduce_only_exits=False` có thể mở short **1**, NAV **1.004,943**. Đối chứng reduce-only giữ flat, NAV **999,964**. Nếu cần bảo vệ GTC luôn chặn đảo chiều, duyệt quy tắc giữ lượng và retire/resize khi ledger đổi, rồi kiểm cancel ACK, partial và hai package cùng instrument. |
+
+Bốn quan sát trên hai profile nằm trong biên nhận cả hai wheel. Gói CI
+mới dùng đúng SHA/tree của commit biên nhận này. Core CI, Native Gate,
+Native Nightly và QMS Installed Candidate chờ duyệt. Scope kỹ thuật
+của CI theo các route đã kiểm. Hai quyết định profile cần chốt riêng
+khi mở rộng claim legacy.
+[Biên nhận profile](../.maturin/next-07/post-ep40-local-review-002/candidate/direct-run/review.json) ·
+[Gói CI](../.maturin/next-07/post-ep40-local-review-002/ci-submission.json).
