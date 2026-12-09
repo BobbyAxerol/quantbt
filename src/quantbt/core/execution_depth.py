@@ -16,6 +16,7 @@ import pandas as pd
 
 from .orders import OrderIntent
 from .schema import OrderSide, OrderType, TimeInForce
+from .structured_orders import oco_scope, validate_structured_oco_entries
 
 
 SUPPORTED_DEPTH_MODELS = ("ohlcv_volume_cap", "synthetic_book", "l2_replay")
@@ -119,6 +120,7 @@ def simulate_nautilus_order_package_depth(
             metadata={"accepted_orders": 0, "input_orders": 0},
         )
 
+    validate_structured_oco_entries(orders)
     frames = _normalize_data(data)
     states = _State()
     accepted: list[OrderIntent] = []
@@ -227,9 +229,9 @@ class _State:
     position: Dict[str, float] = field(default_factory=dict)
     participation_used: Dict[str, float] = field(default_factory=dict)
     synthetic_books: Dict[Tuple[str, OrderSide], _BookLevels] = field(default_factory=dict)
-    filled_tags: set[str] = field(default_factory=set)
-    canceled_oco_groups: set[str] = field(default_factory=set)
-    filled_oco_groups: set[str] = field(default_factory=set)
+    filled_tags: set[tuple] = field(default_factory=set)
+    canceled_oco_groups: set[tuple] = field(default_factory=set)
+    filled_oco_groups: set[tuple] = field(default_factory=set)
 
     def copy(self) -> "_State":
         return _State(
@@ -321,6 +323,7 @@ def _evaluate_order(
             "depth_effective_timestamp": ts,
             "depth_status": "native_lifecycle",
             "depth_parent_index": parent_index,
+            "depth_max_participation_rate": cfg.max_participation_rate,
         }
         return _EvaluatedOrder(
             row={**base, "status": "native_lifecycle"},
@@ -328,9 +331,9 @@ def _evaluate_order(
         )
     if _is_oco_exit(order) and cfg.activate_oco_after_entry_fill:
         parent_tag = order.metadata.get("parent_tag")
-        if parent_tag and parent_tag not in state.filled_tags:
+        if parent_tag and _parent_fill_key(order, parent_tag) not in state.filled_tags:
             return _reject(base, "parent_entry_not_filled")
-    oco_group = order.metadata.get("oco_group_id")
+    oco_group = oco_scope(order.symbol, order.metadata)
     if oco_group and oco_group in state.canceled_oco_groups:
         row = {**base, "status": "canceled", "reject_reason": "oco_sibling_already_filled"}
         return _EvaluatedOrder(row=row, accepted_order=None)
@@ -395,10 +398,10 @@ def _evaluate_order(
     if np.isfinite(participation_cap):
         state.participation_used[order.symbol] = used + filled_qty
     if accepted_order.tag:
-        state.filled_tags.add(accepted_order.tag)
+        state.filled_tags.add(_parent_fill_key(accepted_order, accepted_order.tag))
     if oco_group and _is_oco_exit(order) and cfg.cancel_oco_sibling_on_first_exit_fill:
-        state.filled_oco_groups.add(str(oco_group))
-        state.canceled_oco_groups.add(str(oco_group))
+        state.filled_oco_groups.add(oco_group)
+        state.canceled_oco_groups.add(oco_group)
 
     row = {
         **base,
@@ -413,6 +416,11 @@ def _evaluate_order(
         "filled_notional": float(filled_notional),
     }
     return _EvaluatedOrder(row=row, accepted_order=accepted_order)
+
+
+def _parent_fill_key(order: OrderIntent, tag: str) -> tuple:
+    scope = oco_scope(order.symbol, order.metadata)
+    return (scope if scope and scope[0] != "declared" else None, tag)
 
 
 def _commit_fill(state: _State, order: OrderIntent) -> None:
@@ -624,22 +632,11 @@ def _bind_native_lifecycle(
             raise ValueError("native resting depth requires positive finite observed OHLC")
         if cfg.max_participation_rate is None:
             continue
-        changes = np.zeros(len(frame) + 1)
-        for item in planned:
-            order = item.order
-            if order.symbol != symbol or item.effective_timestamp not in frame.index:
-                continue
-            start = frame.index.get_loc(item.effective_timestamp)
-            changes[start] += float(order.qty)
-            if order.tif in (TimeInForce.IOC, TimeInForce.FOK):
-                changes[start + 1] -= float(order.qty)
-        required = changes[:-1].cumsum()[active:]
-        observed = frame["volume"].to_numpy(dtype=float)[active:]
-        if not np.all(np.isfinite(observed) & (observed >= 0.) & (observed * cfg.max_participation_rate >= required)):
-            raise NotImplementedError(
-                f"native resting depth can exceed the bar participation budget for {symbol}; "
-                "use explicit NautilusCandleExecutionV2 vertex liquidity for modeled resting depth"
-            )
+        scheduled = (
+            (item.effective_timestamp, item.order.qty, item.order.tif)
+            for item in planned if item.order.symbol == symbol
+        )
+        require_resting_participation(frame, scheduled, first, cfg.max_participation_rate, symbol)
     parents = {}
     for item in planned:
         order = item.order
@@ -659,6 +656,26 @@ def _bind_native_lifecycle(
             parent = matches[0]
         bindings[item.index] = parent
     return bindings
+
+
+def require_resting_participation(frame, scheduled, first, rate, symbol) -> None:
+    """Prove a gross per-bar bound for immediate requests and live leaves."""
+    changes = np.zeros(len(frame) + 1)
+    for timestamp, qty, tif in scheduled:
+        if timestamp not in frame.index:
+            continue
+        start = frame.index.get_loc(timestamp)
+        changes[start] += float(qty)
+        if tif in (TimeInForce.IOC, TimeInForce.FOK):
+            changes[start + 1] -= float(qty)
+    active = frame.index.searchsorted(first)
+    required = changes[:-1].cumsum()[active:]
+    observed = frame["volume"].to_numpy(dtype=float)[active:]
+    if not np.all(np.isfinite(observed) & (observed >= 0.) & (observed * rate >= required)):
+        raise NotImplementedError(
+            f"native resting depth can exceed the bar participation budget for {symbol}; "
+            "use explicit NautilusCandleExecutionV2 vertex liquidity for modeled resting depth"
+        )
 
 
 def _normalize_data(data: Dict[str, pd.DataFrame]) -> Dict[str, pd.DataFrame]:

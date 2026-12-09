@@ -131,6 +131,13 @@ Scope:
 - account, orders, fills, and positions reports converted to
   `BacktestResultV2`.
 
+Package and portfolio inputs use one market tape per canonical Binance
+perpetual. A single alias such as `BTC` is supported. Supplying both
+`BTC` and `BTCUSDT-PERP.BINANCE` in the same universe raises at
+admission. Structured brackets and DCA plans scope their OCO group to the
+instrument and package. Distinct instruments can therefore reuse a plan's
+default ID and retain independent entry and exit receipts.
+
 Report bundle:
 
 - `export_nautilus_report_bundle(...)` writes a self-contained evidence folder
@@ -279,12 +286,21 @@ The recorded fill, fee and time come from Nautilus.
 This legacy combination requires OHLCV depth with zero queue ahead. With a
 participation rate, a gross bound of eligible requests must fit every bar
 where the resting orders can execute. The bound uses requested quantity and
-observed bar volume. Touches and simulated fills do not enter the bound.
+observed bar volume. The adapter repeats the bound with the native lot
+quantities before creating the engine, including both sides. A projected
+effective-bar fill is floored to a whole lot within its approved quantity.
 Requests that require binding capacity, a synthetic book or queue ahead for
 resting orders raise before the legacy engine starts. Use the explicit
 `NautilusCandleExecutionV2` profile with vertex liquidity for supported
 resting depth and partial fills. IOC/FOK and the standalone stress helper
 keep their existing effective-bar scope.
+
+Legacy reduce-only MARKET and LIMIT FOK orders require the full original
+lot quantity in the actual native position at submission. An earlier fill
+at the same clock updates the available position. An adapter refusal records
+the requested and eligible quantities and the submission clock in
+`nautilus_order_refusals`. Conditional reduce-only FOK on this legacy path
+requires trigger-time authority and raises before the engine starts.
 
 The all-or-none preflight keeps a package together across latency. Every
 leg must have the same effective timestamp and full modeled capacity

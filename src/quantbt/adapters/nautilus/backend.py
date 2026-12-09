@@ -14,8 +14,10 @@ import pandas as pd
 from ...core.orders import OrderIntent
 from ...core.results import BacktestResultV2
 from ...core.schema import OrderSide, OrderType, TimeInForce
+from ...core.structured_orders import oco_scope, validate_structured_oco_entries
 from ._dependency import require_nautilus
-from .instruments import ensure_utc_ohlcv, make_binance_perpetual, timeframe_to_nautilus
+from .instruments import ensure_utc_ohlcv, make_binance_perpetual, require_distinct_binance_perpetuals, timeframe_to_nautilus
+from .package_admission import prepare_package_quantities
 from .reports import result_from_nautilus_reports
 from .execution_facts import NautilusExecutionRecorder,attach_error_prefix,finish_native_engine
 
@@ -197,23 +199,25 @@ class NautilusBacktestEngine:
         """
         Run explicit component package orders through NautilusTrader.
 
-        Orders are submitted as market IOC component orders at their original
+        Explicit orders keep their type and TIF at the declared submission
         timestamps. The returned result exposes raw Nautilus reports plus a
         stable `package_order_map` linking quantbt package intents to symbols,
         target units, and original package metadata.
         """
+        symbol_list = list(symbols or data)
+        if not symbol_list:
+            raise ValueError("symbols are required")
+        require_distinct_binance_perpetuals(symbol_list)
         if self.config.execution_profile is not None:
             from .owned_candle import run_owned_candle
-            self.result=run_owned_candle(self.config,data,orders,symbols,params)
+            self.result=run_owned_candle(self.config,data,orders,symbol_list,params)
             return self.result
         if not orders:
             raise ValueError("run_order_packages requires at least one OrderIntent")
         if any(order.tif is TimeInForce.GTD for order in orders):
             raise NotImplementedError("GTD requires an explicit expiry clock on the native candle route")
+        validate_structured_oco_entries(orders)
         nt = require_nautilus()
-        symbol_list = list(symbols or data.keys())
-        if not symbol_list:
-            raise ValueError("symbols are required")
         missing = sorted(set(symbol_list) - set(data.keys()))
         if missing:
             raise ValueError(f"missing Nautilus data for symbols: {missing}")
@@ -221,14 +225,21 @@ class NautilusBacktestEngine:
         frames = {symbol: ensure_utc_ohlcv(data[symbol]) for symbol in symbol_list}
         instruments = {symbol: make_binance_perpetual(symbol, nt) for symbol in symbol_list}
         instrument_ids = {symbol: str(instrument.id) for symbol, instrument in instruments.items()}
-        bars_by_instrument = {instrument_ids[symbol]: frame.index for symbol, frame in frames.items()}
-        package_orders = _orders_payload(orders, instrument_ids=instrument_ids)
+        if len(set(instrument_ids.values())) != len(symbol_list):
+            raise ValueError("duplicate canonical Nautilus instrument after native resolution")
+        if any(order.symbol not in instruments for order in orders):
+            raise ValueError("Nautilus package order requires a declared instrument")
+        quantities = None
         if _resolve_market_targets:
             for order in orders:
                 target = order.metadata.get("target_units")
                 if (order.order_type is not OrderType.MARKET or order.tif is not TimeInForce.IOC
                         or target is None or not isfinite(float(target))):
                     raise ValueError("close targets require finite units and market IOC intents")
+        else:
+            quantities = prepare_package_quantities(orders, frames, instruments)
+        package_orders = _orders_payload(orders, instrument_ids=instrument_ids, native_quantities=quantities)
+        bars_by_instrument = {instrument_ids[symbol]: frame.index for symbol, frame in frames.items()}
         for ts_event, payload in package_orders.items():
             timestamp = pd.Timestamp(ts_event, unit="ns", tz="UTC")
             for item in payload:
@@ -247,6 +258,8 @@ class NautilusBacktestEngine:
         )
 
         package_order_map = build_nautilus_package_order_table(orders, instrument_ids=instrument_ids)
+        if quantities is not None:
+            package_order_map["native_lot_quantity"] = [str(quantity) for quantity in quantities]
         engine.add_venue(
             venue=nt.BINANCE_VENUE,
             oms_type=nt.OmsType.NETTING,
@@ -255,7 +268,12 @@ class NautilusBacktestEngine:
             starting_balances=[nt.Money(self.config.starting_balance, nt.USDT)],
             fee_model=nt.MakerTakerFeeModel(),
             bar_execution=True,
-            use_message_queue=not any(order.metadata.get("depth_status") == "native_lifecycle" for order in orders),
+            # Reduce-only FOK checks the account after earlier submissions at the same clock.
+            use_message_queue=not any(
+                order.metadata.get("depth_status") == "native_lifecycle"
+                or (order.reduce_only and order.tif is TimeInForce.FOK)
+                for order in orders
+            ),
         )
         for instrument in instruments.values():
             engine.add_instrument(instrument)
@@ -334,6 +352,7 @@ class NautilusBacktestEngine:
                        if _resolve_market_targets else {}),
                     **self.config.metadata,
                     **(params or {}),
+                    "nautilus_order_refusals": list(strategy.order_refusals),
                 },
             )
             self.result=completed_result
@@ -520,6 +539,7 @@ class NautilusBacktestEngine:
                 self.filled_depth_orders = set()
                 self.waiting_for_parent = {}
                 self.filled_exit_groups = set()
+                self.order_refusals = []
                 self.execution_recorder=NautilusExecutionRecorder()
                 self.order_sources={}
                 self.cancel_errors=[]
@@ -549,8 +569,8 @@ class NautilusBacktestEngine:
 
             def _submit_package_order(self, item):
                 if item["depth_native_lifecycle"]:
-                    group_id = item["oco_group_id"]
-                    if item["leg_role"] in {"take_profit", "stop_loss"} and group_id in self.filled_exit_groups:
+                    group = oco_scope(item["instrument_id"], item)
+                    if item["leg_role"] in {"take_profit", "stop_loss"} and group in self.filled_exit_groups:
                         return
                     parent = item["depth_parent_index"]
                     if parent is not None and parent not in self.filled_depth_orders:
@@ -559,19 +579,42 @@ class NautilusBacktestEngine:
                         return
                 instrument = self.instruments[item["instrument_id"]]
                 side = nt.OrderSide.BUY if item["side"] == "buy" else nt.OrderSide.SELL
+                if item["reduce_only"] and item["tif"] == TimeInForce.FOK.value:
+                    current = self._current_position_qty(instrument)
+                    eligible = max(Decimal(0), current if side == nt.OrderSide.SELL else -current)
+                    requested = Decimal(item["native_quantity"])
+                    if eligible < requested:
+                        self.order_refusals.append({
+                            "package_order_index": item["package_order_index"],
+                            "depth_order_index": item["depth_order_index"],
+                            "instrument_id": item["instrument_id"],
+                            "order_id": item["order_id"],
+                            "tag": item["tag"],
+                            "side": item["side"],
+                            "requested_quantity": str(requested),
+                            "eligible_quantity": str(eligible),
+                            "timestamp_ns": self.clock.timestamp_ns(),
+                            "status": "REJECTED",
+                            "reason": "fok_requires_full_reduce_only_position",
+                            "authority": "native_position_before_submission",
+                        })
+                        return
                 order = self._make_order(item, instrument.id, instrument, side)
                 self._register_group_order(item, order)
                 self.submit_order(order)
+
+            def _current_position_qty(self, instrument):
+                return sum(
+                    (pos.quantity.as_decimal() if pos.side == nt.PositionSide.LONG else -pos.quantity.as_decimal()
+                     for pos in self.cache.positions_open(instrument_id=instrument.id)),
+                    Decimal(0),
+                )
 
             def _resolve_market_target(self, timestamp, item, instrument):
                 increment = instrument.size_increment.as_decimal()
                 desired = Decimal(str(item["target_units"]))
                 desired = (desired / increment).to_integral_value(rounding=ROUND_DOWN) * increment
-                current = sum(
-                    (pos.quantity.as_decimal() if pos.side == nt.PositionSide.LONG else -pos.quantity.as_decimal()
-                     for pos in self.cache.positions_open(instrument_id=instrument.id)),
-                    Decimal(0),
-                )
+                current = self._current_position_qty(instrument)
                 delta = desired - current
                 if item["depth_bounded"] and delta:
                     if (delta > 0) != (item["side"] == "buy"):
@@ -593,13 +636,13 @@ class NautilusBacktestEngine:
 
             def _register_group_order(self, item, order):
                 self.order_sources[str(order.client_order_id)]=item
-                group_id = item.get("oco_group_id")
+                group = oco_scope(item["instrument_id"], item)
                 role = item.get("leg_role")
-                if not group_id:
+                if group is None:
                     return
                 client_order_id = str(order.client_order_id)
-                self.order_groups.setdefault(group_id, {})[client_order_id] = order
-                self.client_to_group[client_order_id] = group_id
+                self.order_groups.setdefault(group, {})[client_order_id] = order
+                self.client_to_group[client_order_id] = group
                 self.client_to_role[client_order_id] = role
 
             def on_order_filled(self, event):
@@ -614,11 +657,11 @@ class NautilusBacktestEngine:
                 role = self.client_to_role.get(client_order_id)
                 if role not in {"take_profit", "stop_loss"}:
                     return
-                group_id = self.client_to_group.get(client_order_id)
-                if not group_id:
+                group = self.client_to_group.get(client_order_id)
+                if group is None:
                     return
-                self.filled_exit_groups.add(group_id)
-                for sibling_id, sibling_order in list(self.order_groups.get(group_id, {}).items()):
+                self.filled_exit_groups.add(group)
+                for sibling_id, sibling_order in list(self.order_groups.get(group, {}).items()):
                     if sibling_id == client_order_id or sibling_order.is_closed:
                         continue
                     sibling_role = self.client_to_role.get(sibling_id)
@@ -628,7 +671,7 @@ class NautilusBacktestEngine:
                         self.cancel_order(sibling_order)
                         self.canceled_siblings.append(
                             {
-                                "oco_group_id": group_id,
+                                "oco_group_id": source["oco_group_id"],
                                 "filled_client_order_id": client_order_id,
                                 "canceled_client_order_id": sibling_id,
                             }
@@ -645,7 +688,7 @@ class NautilusBacktestEngine:
                     timestamp_ns=int(event.ts_event),status='REJECTED',reason=str(event.reason)))
 
             def _make_order(self, item, instrument_id, instrument, side):
-                quantity = instrument.make_qty(Decimal(str(item["qty"])))
+                quantity = instrument.make_qty(Decimal(item["native_quantity"] or str(item["qty"])))
                 tif = self._time_in_force(item.get("tif", "gtc"))
                 order_type = str(item.get("order_type", "market")).lower().strip()
                 kwargs = {
@@ -744,9 +787,11 @@ def build_nautilus_package_order_table(
 def _orders_payload(
     orders: Sequence[OrderIntent],
     instrument_ids: Optional[Dict[str, str]] = None,
+    *,
+    native_quantities: Optional[Sequence[Decimal]] = None,
 ) -> Dict[int, List[Dict]]:
     payload: Dict[int, List[Dict]] = {}
-    for order in orders:
+    for order_index, order in enumerate(orders):
         timestamp = pd.Timestamp(order.timestamp)
         if timestamp.tz is None:
             timestamp = timestamp.tz_localize("UTC")
@@ -758,6 +803,8 @@ def _orders_payload(
             "instrument_id": (instrument_ids or {}).get(order.symbol, order.symbol),
             "side": side,
             "qty": float(order.qty),
+            "package_order_index": order_index,
+            "native_quantity": None if native_quantities is None else str(native_quantities[order_index]),
             "order_type": getattr(order.order_type, "value", str(order.order_type)),
             "price": order.price,
             "trigger_price": order.trigger_price,

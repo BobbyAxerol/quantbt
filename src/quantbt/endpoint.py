@@ -4784,7 +4784,9 @@ class QuantBTEndpoint:
         )
         if backend == "nautilus":
             from .core.nautilus_liquidity import is_native_candle_profile
+            from .adapters.nautilus.instruments import require_distinct_binance_perpetuals
 
+            require_distinct_binance_perpetuals(symbol_list)
             idx = validate_datetime(idx)
             native_reference = PortfolioBacktestEngine(
                 positions=pos_map,
@@ -4890,7 +4892,10 @@ class QuantBTEndpoint:
         self, data, orders, symbols, params, *, valuation_closes=None, resolve_market_targets=False,
     ):
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
+        from .adapters.nautilus.instruments import require_distinct_binance_perpetuals
         from .core.nautilus_liquidity import is_native_candle_profile
+
+        require_distinct_binance_perpetuals(symbols)
         if is_native_candle_profile(self.config.execution_contract):
             if resolve_market_targets:
                 raise NotImplementedError("native candle packages require explicit order quantities")

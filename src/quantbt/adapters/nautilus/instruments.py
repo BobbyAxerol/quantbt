@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal
+from typing import Sequence
 
 import pandas as pd
 
@@ -182,6 +183,19 @@ def normalize_binance_perp_symbol(instrument_id: str) -> str:
         f"Unsupported Nautilus Binance perpetual {instrument_id!r}. "
         f"Supported: {', '.join(supported_binance_perpetuals())}"
     )
+
+
+def require_distinct_binance_perpetuals(symbols: Sequence[str]) -> None:
+    """Reject aliases that would share one native tape and netting position."""
+    original_by_id = {}
+    for symbol in symbols:
+        canonical = normalize_binance_perp_symbol(symbol)
+        if canonical in original_by_id:
+            raise ValueError(
+                f"duplicate canonical Nautilus instrument {canonical}: "
+                f"{original_by_id[canonical]!r} and {symbol!r}"
+            )
+        original_by_id[canonical] = symbol
 
 
 def make_binance_perpetual(instrument_id: str, nt):

@@ -128,6 +128,28 @@ class DcaGridSpec:
         validate_dca_cycle_spec(self)
 
 
+def oco_scope(instrument: str, metadata: dict) -> tuple | None:
+    group = metadata.get("oco_group_id")
+    if not group:
+        return None
+    kind = metadata.get("structured_type")
+    if kind in {"bracket_oco", "dca_grid"}:
+        return kind, instrument, metadata.get("package_id"), group
+    return ("declared", group)
+
+
+def validate_structured_oco_entries(orders: Sequence[OrderIntent]) -> None:
+    entries = set()
+    for order in orders:
+        scope = oco_scope(order.symbol, order.metadata)
+        if (scope is None or scope[0] == "declared"
+                or order.metadata.get("leg_role") not in {"entry", "base"}):
+            continue
+        if scope in entries:
+            raise ValueError(f"ambiguous structured OCO entries for {order.symbol}: {scope[-1]}")
+        entries.add(scope)
+
+
 def build_bracket_order_plan(spec: BracketOrderSpec) -> StructuredOrderPlan:
     ts_entry = _utc_timestamp(spec.entry_timestamp)
     ts_exit = _utc_timestamp(spec.exit_timestamp or spec.entry_timestamp)
