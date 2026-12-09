@@ -82,6 +82,7 @@ CARRY_AND_READBACK_ROSTER = (
 )
 FOLLOWUP_ROSTER = (
     "tests/native_event/test_reactive_prepared_market_binding.py",
+    "tests/native_event/test_static_prepared_authority.py",
     "tests/test_phase34b_native_event_prepared_score.py",
     "tests/q12116/test_next07_event_integrity.py",
     "tests/q12116/test_r3_b_chronology.py::test_v4_refuses_off_calendar_execution_clocks_before_the_account",
@@ -136,6 +137,7 @@ RI_PREFLIGHT_ROSTER = (
     "tests/liquidity_q12109/test_public_depth.py::test_delayed_native_bar_availability_refuses_before_import",
 )
 NAUTILUS_DEPTH_ROSTER = (
+    "tests/q12116/test_nautilus_package_authority.py",
     "tests/q12116/test_nautilus_depth_lifecycle.py",
     "tests/q12116/test_nautilus_partial_liquidity.py",
     "tests/test_phase5_4_endpoint_depth.py",
@@ -206,7 +208,8 @@ def worker(core: Path, native: Path, output: Path, selectors: tuple[str, ...] = 
         from importlib.metadata import version
 
         bindings["nautilus_trader"] = {"version": version("nautilus-trader")}
-        for name in ("adapters.nautilus.backend", "core.execution_depth", "reporting.depth_reconciliation"):
+        for name in ("adapters.nautilus.backend", "adapters.nautilus.package_admission",
+                     "core.execution_depth", "reporting.depth_reconciliation"):
             module = import_module(f"quantbt.{name}")
             bindings[name] = installed_member(module, core, f"quantbt/{name.replace('.', '/')}.py")
     record(output.with_suffix(".origins.json"), bindings)

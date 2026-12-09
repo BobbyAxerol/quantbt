@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.q121162.convergence_source_delta.v1",
   "base_commit": "08d2aa943cfbeef4061eb7d3acd60a8d5482f600",
-  "source_commit": "b6c22443cd8578d6dd009ef588ee5a04103a8791",
+  "source_commit": "3a474c9e2ec9ff4a7d3cec35518b2dbed1c6ddb8",
   "scopes": [
     "src",
     "rust",
@@ -585,7 +585,15 @@
     ],
     "src/quantbt/adapters/nautilus/backend.py": [
       "bc29fac4b6925e4a4ea649331d180ba4d5993292992b22a639e449054a4a2fbc",
-      "dc885c43cbf6a9feb66962d89bc9810941a8823ac060d11e0cc463d26016a503"
+      "5ec1ac9dd9dd036bcc962f121b421785cc8e2f88975e33c46b45c5eeb1c49343"
+    ],
+    "src/quantbt/adapters/nautilus/instruments.py": [
+      "b25a29ea46d2ce0f5e2713326ab9bf2b36363db5fe6eb37c738f2242ead97e72",
+      "d5162a801d15a278e4a2b1cce3d6fc6de60840d52113644b60d9b8847e510f1a"
+    ],
+    "src/quantbt/adapters/nautilus/package_admission.py": [
+      null,
+      "7d45dfa080bfd93e307857596dc14e683cc451cd3c87c70b6454abc8edf3cd93"
     ],
     "src/quantbt/adapters/nautilus/reports.py": [
       "494686d32f097e87920e43b67d966707b99c9ad7d5aa08383225ba1af8d6eaad",
@@ -593,7 +601,7 @@
     ],
     "src/quantbt/backends/_native_event_rust.py": [
       "855c9336ceace91968a7a2d1d9aa07bba35f7a8a04aae574e5d441441edfa033",
-      "2171b22c1fc20ed6fb182bb57b22581f486372501ac0787d2a65d759c3743e6a"
+      "c1a147c79fc4d204a889602b94069141a8c4a878a8201cd29e49ce8909ceecce"
     ],
     "src/quantbt/backends/_order_business_reporting.py": [
       "1d700087efd318ef6ab00c67105ab3604aec6018bc6b1242a55c105dd82dc378",
@@ -629,7 +637,7 @@
     ],
     "src/quantbt/backends/native_event.py": [
       "5fb230fd09af734094996b94675ee05e3205a9d0b59a215ec0053c8757fd7fb7",
-      "01d9d3410fcf40e86159fbd569d5183bbc5a5e31fc455134353a3d6c074c1151"
+      "153182d2344742af3e49f0f8cbe4a329d306c62f02a6f6dd7728bb422c34337d"
     ],
     "src/quantbt/backends/native_event_chronological.py": [
       "ac68f353ce8166c372251b81cc6144bc49d296d86510e2dd7172a8ab56804cf7",
@@ -717,7 +725,7 @@
     ],
     "src/quantbt/core/execution_depth.py": [
       "74cb874cb58795c441c77568e6e5c12750a1b06fcebb7529cd0c85d2c8450a5f",
-      "ae69ef9953e794c4a27ef4d2322e374253ce253f38f5033fabe6d4c478ceb513"
+      "240b9c57e78cf6e12903e12269eea12f39150f887e933d635e9a2a4642875bce"
     ],
     "src/quantbt/core/fill_replay_receipts.py": [
       null,
@@ -817,7 +825,7 @@
     ],
     "src/quantbt/core/order_compiler.py": [
       "4d183d18f8af880d977f9cff35a9ff85211cc6fc3873af4cb69624df29a0a398",
-      "8721192b3ecb5911e8c301f70c9b85ca13aad67cbc5dc5a0ad04df80b5fc90d7"
+      "6a30be2d5d4c2d85884b55e8b5db60082818c320e258d4bbe2ff55e96f530727"
     ],
     "src/quantbt/core/order_contingent.py": [
       "29bcf4474094c348612abbe5cc9e4bdd49845d9dcb466462af3da1a5a3d1eaef",
@@ -841,7 +849,7 @@
     ],
     "src/quantbt/core/preprocessor.py": [
       "1ebd308e842c899fe0455c6bdb4d4fa232151fc8b93c6c529e23a6e450ab6934",
-      "b1c3b588e7d1d3c7f7a82d48ce4984a3d5c1f266650e511c91c62522c0481fc1"
+      "ddb1dbd3f5616f96cb4694d676e039a771234b2824e0eabe3b340d5639b59274"
     ],
     "src/quantbt/core/research_audit_artifact.py": [
       "4cc291a1cb4a1ef3dae7947b53df88e912162ecb107b45854dfd4ac9a0ec05b6",
@@ -858,6 +866,10 @@
     "src/quantbt/core/strategy_inventory.py": [
       "9bf1abfec92acaebcfa26831182e707d191be28d41ef99b9e2275995d79b42f3",
       "22b9a60a3dfbcc72acb2c6cd6dd772d0db2fa8486c8ce0e3891cac136a6d1b6b"
+    ],
+    "src/quantbt/core/structured_orders.py": [
+      "5631fda12eaa48363e267de7349b297b5bf2f43bb99727e8692112dd0765f437",
+      "2defd804c5e7a417535279b3363dbe7646441322c8e8cdf51178cc322f6934ed"
     ],
     "src/quantbt/core/types.py": [
       "53062b561afb285673d7460219423fee73c4374114be3b275dd0aa796b3db88c",
@@ -917,7 +929,7 @@
     ],
     "src/quantbt/endpoint.py": [
       "18d4e583f9a49276270a0e1060299458bc9708081d658d0d18b5c56c0c546aa0",
-      "97edc3e274c7ac8246fbe3cf2c4b71155e48923df24ab220a460dbdfd5afa477"
+      "024797bed5a39f75aa9fc516531ea999b81ba7e93e9a251821150ab80e11769e"
     ],
     "src/quantbt/engine_spi/native_event.py": [
       "9d9b9ac6154330f493ce9442e9d19f2d0f94765761f8635525f21f813281521f",
