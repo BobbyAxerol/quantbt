@@ -88181,3 +88181,63 @@ Native Event API, Native Nightly và QMS Installed Candidate. Cổng CI cần
 biên nhận checkout đúng SHA/tree, kết luận các job và artifact của roster
 chịu ảnh hưởng. Quyết định phát hành có cổng riêng.
 [Gói CI](../.maturin/next-07/pre-ci-endpoint-execution-fixes-001/ci-submission.json).
+
+<a id="next07-endpoint-boundary-review"></a>
+
+### NEXT-07 · Rà ca biên sau nghiệm thu EP-01–07
+
+**Goal.** Kiểm quyền quan sát, admission, funding, TIF, tính nguyên gói
+và readback tại các biên chưa có trong roster EP-01–07. Rà trên
+`35a8401e4ad33c1b9dfd1d67254ac0c466ddc7e8`, tree
+`1a2c271286cc9e3551d64479670b108ceed42a9e`, dùng lại Core wheel
+`ac518eb830aed26d39efbaf5b4badebe12eeedfcbb06ae58a1b3437520c69df8`
+và ELF `3b98003b69c997dc682d698478727a2c0fccca5f2af001fbb8c0c08cc464864f`.
+Hai Core wheel EP-01–07 trùng bytes. Đối chứng dùng consumer wheel trực
+tiếp cài offline và fixture tổng hợp. Tip đối chiếu Q121 `95d4679`,
+OMA `26aaa56`, RI `3000958`, MAC `f83590b`. Q121 giữ market, risk
+và ledger. OMA giữ clock và adapter. Q121/RI kiểm metric và report.
+MAC nhận lại baseline theo phạm vi đã kiểm.
+[Guide NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
+[Hợp đồng close-target](../docs/contracts/v1_1_target_execution_clock.md) ·
+[Order policies](../docs/order_fill_policies.md) ·
+[Inventory](../.maturin/next-07/pre-ci-execution-boundary-review-003/inventory.json).
+
+Lượt cuối có **67 đối chứng**, **32 đạt**, **35 lệch oracle**, zero
+lỗi harness. Bảy ca đưa đồng thời snapshot raw và prepared không cùng
+nội dung và một ca quota participation thuộc kiểm tra phạm vi hợp đồng.
+Các control stat-arb sau funding, exact prepared cùng snapshot, FOK đủ
+depth, IOC partial và typed native FOK/post-only đạt. Ở control typed,
+FOK thiếu một lot và post-only vượt spread không tiêu thanh khoản.
+IOC kế tiếp vẫn ghi `3 @100 + 2 @101`, NAV `19.998`. Lượt đầu của
+index basket dùng funding 300, để lại NAV dương 27 sau fixing. Lượt
+chốt dùng 400 để chứng minh hành vi trong deficit âm và giữ riêng cả
+hai biên nhận.
+[Oracle, nguồn import và số liệu](../.maturin/next-07/pre-ci-execution-boundary-review-003/candidate/final.json) ·
+[Lượt đầu](../.maturin/next-07/pre-ci-execution-boundary-review-003/candidate/installed.json).
+
+| Mục | Đã tái hiện | Owner và exit đề xuất |
+|---|---|---|
+| **EP-08 · P1 · DCA close/range** | Close thiếu vẫn mở ở giá carry 100 và nâng NAV từ oracle 1.000 lên 1.010. Lệnh flat trên nến thiếu đóng tại carry, mất 20 PnL. Low 0 hoặc âm làm safety tăng 1 lên 2,111 lot. Bỏ hẳn một dòng lặp wick Low 40 từ bar mở và thanh lý về 0, trong khi cùng mốc biểu diễn bằng NaN giữ NAV 200. [Ladder](../src/quantbt/core/engine.py#L374) | Q121/OMA. Tách mark carry, close có quyền đặt/đóng và wick có quyền stress/touch. Kiểm dòng vắng, NaN, bound hỏng, GTC/safety còn đứng, và wick dương quan sát thật. Giữ logic close-ingress của EP-02. |
+| **EP-09 · P1 · Close-target maintenance** | `signal_notional` vectorized Numba và Rust mở 10 units tại vốn 101, thu phí 1, ghi turnover 1.000 và thanh lý cùng bar về 0. Native event từ chối và giữ 101. Ca 100,99 bị từ chối, ca 101,01 mở hợp lệ. [Numba](../src/quantbt/core/vectorized.py#L272) · [Rust](../rust/crates/quantbt-execution/src/target.rs#L1311) | Q121. Preview equity sau phí/slippage và MM của vị thế sau ứng viên trước commit. Kiểm giảm thuần, reversal, multi-symbol và output báo cáo. |
+| **EP-10 · P1 · Wick close-target Numba** | Short 8 và Close 100. High vô hạn đưa NAV 200 về 0. Rust từ chối range đó. High 160 thật vẫn thanh lý. [Market arrays](../src/quantbt/core/preprocessor.py#L353) | Q121 market/risk. Dùng policy quan sát hoặc từ chối rõ trước stress. Kiểm direct và prepared. |
+| **EP-11 · P1 · Funding và thoát linear package** | Basis/funding native event giữ +1/−1 sau debit 300 và báo NAV −102 dù plan về flat. Oracle đóng có phí là −74. Index 3 chân debit 400 giữ +1/−1/+1, NAV −103 so với flat −76. Vectorized giữ NAV đúng khi đóng, nhưng plan vẫn ghi target đảo chiều tại fixing dù ledger từ chối. Stat-arb đạt đối chứng. [Basis](../src/quantbt/backends/native_event.py#L7871) · [Package vectorized](../src/quantbt/backends/native_vectorized.py#L1321) | Q121 ledger/planner. Bind funding đã tới trước margin, đối chiếu actual held lots khi giảm, ghi đủ fee và khoản thiếu hụt. Kiểm route ghi cùng plan, status, fill và PnL qua fixing, khi đóng và khi có leg bị từ chối. |
+| **EP-12 · P1 · FOK Nautilus** | Basis FOK 5 lot qua preflight giới hạn 2 lot vẫn khớp ±2, phí 0,116. Cùng capacity, IOC ±2 là control hợp lệ. FOK đủ 5 đạt. [Depth guard](../src/quantbt/core/execution_depth.py#L312) | OMA matching. Dùng quantity FOK gốc để kiểm đủ quyền thực thi. Khi thiếu thanh khoản, giữ zero fill/fee và kiểm IOC tiếp theo vẫn dùng được capacity. |
+| **EP-13 · P1 · All-or-none Nautilus** | Public basis thiếu nhãn loại package cho preflight, mở chân A 5 lot khi B không có depth. Với nhãn đúng, latency một bar trên lịch lệch vẫn chia cùng package thành hai nhóm tại hai mốc, nhận A và từ chối B. Lịch cùng mốc từ chối cả hai. [Adapter](../src/quantbt/endpoint.py#L4667) · [Grouping](../src/quantbt/core/execution_depth.py#L135) | OMA/Q121. Giữ package ID và cutoff gốc xuyên latency. Từ chối cả gói trước submit nếu thiếu mốc chung đủ quyền. Kiểm cả sổ order, fees và ca hai chân đạt. |
+| **EP-14 · P1 · Rust target trong deficit** | Explicit MMR 0 ở notional, weight và equity fraction dừng bằng lỗi metric `finite and non-negative` khi mark lỗ qua 0. Control target units trả NAV −120 và flat. [Reducer selection](../rust/crates/quantbt-execution/src/target.rs#L845) | Q121. Chốt thực thi giảm thuần trên signed equity cho từng target kind. Công thức weight/fraction cần kiểm giữ hướng và từ chối tăng/đảo khi vốn không dương. Đối chiếu score và audit. |
+| **EP-15 · P2 · Prepared market binding** | Hai snapshot cùng lịch và symbol nhưng khác giá vẫn được nhận trong API backend. V1/V2/V5 fresh khớp 1 @110 và NAV 1.010. Prepared cũ khớp @100 và NAV 1.020. V4 fresh khớp limit @95 và NAV 1.025. Prepared cũ mất fill, NAV 1.000. Cả bảy ca prepared cùng snapshot đạt. [Binding](../src/quantbt/backends/native_event.py#L3645) · [V1](../src/quantbt/backends/native_event.py#L5556) | Q121 data/OMA. Chốt một nguồn giá có thẩm quyền hoặc từ chối snapshot mâu thuẫn khi cả hai cùng khai. Kiểm raw/prepared và reuse WFO với cùng lịch, khác giá, range, funding và mask. |
+| **EP-16 · P2 · Drawdown signed NAV** | Cùng path `230, 228, −72, −74, −74`, Rust báo drawdown 131,30% và public full report báo 132,17%. Event V2 Rust tái hiện 164% và 166,4%. Native reducer dừng cập nhật peak/drawdown cùng lúc dừng lấy mẫu return. [Reducer](../rust/crates/quantbt-engine/src/metrics_v2.rs#L295) | Q121 metrics/RI. Dùng full NAV path cho drawdown, duy trì cutoff riêng cho sample returns. Kiểm score, audit và public report trên cùng sổ phí. |
+| **EP-17 · P2 · Participation legacy** | Hai IOC cùng symbol/candle mỗi lệnh ghi 4 lot, tổng 8 khi volume rate ngụ ý cap 5. Hiện helper tính độc lập cho từng lệnh. [Quota](../src/quantbt/core/execution_depth.py#L488) | OMA xác nhận quota được tính trên từng lệnh hay dùng chung theo symbol/bar. Nếu dùng chung, kiểm 4+1, hủy/FOK và rollback giữ đúng residual. |
+
+**Review hoàn tất.** Các mục trên đang mở. Trình duyệt chung một gói
+sửa trước CI, ưu tiên clock/admission, rồi funding và TIF/package.
+Nghiệm thu theo oracle cùng ledger, chạy hồi quy ở các route chịu ảnh
+hưởng, giữ exact wheel/sdist/ELF và rollback, sau đó trình gói CI trên
+SHA/tree mới. Gói CI `35a8401` giữ làm bằng chứng của lần trình trước.
+BAR1M và các signoff sản xuất tiếp tục theo phạm vi trong sổ từng nhánh.
+
+Một worker qua `primus-build`, một luồng số, dự phòng 5 GiB, budget
+384 MiB. Dùng lại toàn bộ artifact đã ghim. Đỉnh RSS 675.100 KiB,
+lượt chốt 9,27 giây. Cleanup riêng scratch consumer thu hồi
+**27.856.896 byte** và **1.012 inode**, đối chiếu 25 tệp giữ lại và
+hash artifact đã ghim.
+[Cleanup](../.maturin/next-07/pre-ci-execution-boundary-review-003/candidate/cleanup.json).
