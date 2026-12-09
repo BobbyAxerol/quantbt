@@ -121,7 +121,9 @@ def align_portfolio_prices(closes, highs, lows, symbols, idx):
     low = align_series(lows, symbols, idx, fallback=observed, forward_fill=False)
     valid_closes = {}
     for symbol in symbols:
-        source = closes[symbol]
+        source = closes.get(symbol)
+        if source is None:
+            source = observed[symbol]
         if not isinstance(source, pd.Series):
             source = pd.Series(source, index=idx)
         source = source[~source.index.duplicated(keep="first")]
@@ -135,12 +137,31 @@ def align_portfolio_prices(closes, highs, lows, symbols, idx):
 
 def build_event_market_arrays(symbols, idx, closes, highs, lows, funding):
     """Retain observations separately from the valuation close carried forward."""
+    marks, _, _, observed = align_portfolio_prices(closes, None, None, symbols, idx)
     return build_market_arrays(
-        symbols, idx, align_series(closes, symbols, idx),
+        symbols, idx, marks,
         align_series(highs, symbols, idx, forward_fill=False),
         align_series(lows, symbols, idx, forward_fill=False), funding,
-        observed_closes=align_series(closes, symbols, idx, forward_fill=False),
+        observed_closes=observed,
     )
+
+
+def require_matching_prepared_market(prepared, observed, *, highs, lows, funding):
+    """Bind a raw market snapshot to the consumer's normalized prepared input."""
+    fields = ["closes", "observed_close"]
+    if highs:
+        fields.append("highs")
+    if lows:
+        fields.append("lows")
+    if highs and lows:
+        fields.append("observed_hlc")
+    if funding:
+        fields.extend(("funding", "is_funding_bar"))
+    for field in fields:
+        cached = getattr(prepared, field)
+        raw = getattr(observed, field)
+        if not np.array_equal(cached, raw):
+            raise ValueError(f"prepared market arrays contradict raw market data ({field})")
 
 
 def prepare_funding(
@@ -291,6 +312,9 @@ def build_arrays(
     signals_dict:  Dict[str, pd.Series],
     funding_dict:  Dict[str, pd.Series],
     preserve_signal_nan: bool = False,
+    *,
+    observed_closes: Optional[Dict[str, pd.Series]] = None,
+    sanitize_ranges: bool = True,
 ) -> tuple:
     """
     Pack all per-symbol Series into contiguous float64 numpy arrays
@@ -308,6 +332,8 @@ def build_arrays(
         highs_dict=highs_dict,
         lows_dict=lows_dict,
         funding_dict=funding_dict,
+        observed_closes=observed_closes,
+        sanitize_ranges=sanitize_ranges,
     )
     signals = build_signal_matrix(
         symbols=symbols,
@@ -327,6 +353,7 @@ def build_market_arrays(
     funding_dict:  Dict[str, pd.Series],
     *,
     observed_closes: Optional[Dict[str, pd.Series]] = None,
+    sanitize_ranges: bool = True,
 ) -> PreparedMarketArrays:
     """
     Pack immutable market arrays without allocating a dummy signal matrix.
@@ -362,8 +389,12 @@ def build_market_arrays(
             valid_low = np.isfinite(low) & (low > 0.)
             observed_close[:, k] = seen
             observed_hlc[:, k] = seen & valid_high & valid_low
-            highs[:, k] = np.where(seen & valid_high, high, c)
-            lows[:, k] = np.where(seen & valid_low, low, c)
+            if sanitize_ranges:
+                highs[:, k] = np.where(seen & valid_high, high, c)
+                lows[:, k] = np.where(seen & valid_low, low, c)
+            else:
+                highs[:, k] = highs_dict[sym].fillna(c_ser).values
+                lows[:, k] = lows_dict[sym].fillna(c_ser).values
 
     is_funding_bar = make_funding_mask(idx)
     closes = np.ascontiguousarray(closes, dtype=np.float64)

@@ -4736,6 +4736,7 @@ class QuantBTEndpoint:
             params={
                 "arb_id": spec.arb_id,
                 "arb_type": spec.arb_type.value,
+                "package_type": "arbitrage_package",
                 "arbitrage_plan": plan,
                 "package_target_units": plan.target_units,
                 "nautilus_bar_volume_source": volume_sources,

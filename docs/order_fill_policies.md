@@ -110,6 +110,11 @@ Only a ladder and safety cap already in force can use the current range.
 Standing take-profit orders retain priority. Safety limits fill at their
 grid trigger and multiple enabled levels can fill in one bar.
 
+On a bar with no observed Close, a carried mark can value the account. The
+engine waits for an observed bar to apply a close instruction or evaluate a
+touch. The last cap applied at an observed Close stays in force across gaps.
+An unusable High or Low falls back to the observed Close for that bound.
+
 `dca_allow_same_bar_exit` allows a take-profit touch after a standing safety
 fill under the unordered range policy. A new base first exposes its TP and
 position to subsequent observations. Increases require positive

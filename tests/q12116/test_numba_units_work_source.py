@@ -473,17 +473,24 @@ def test_single_kernel_original_arguments_and_all_twelve_economic_returns_unchan
     engine = kernel_node()
     historical = dedent(ORIGINAL_KERNEL)
     previous_guard = "            if (not reduction and required > avail) or fee_cost + slip_cost > equity + 1e-12:"
-    # NEXT07-EP-04 admits paid reductions of actual inventory in a zero-MMR
-    # deficit and rejects new exposure. Keep the historical body and allow
-    # precisely this admission delta in the instrumented kernel.
+    # EP-04 and EP-09 admit paid reductions of actual zero-MMR inventory
+    # and require new exposure to clear projected maintenance after costs.
+    # The historical returns and every unrelated statement remain pinned.
     approved_guard = indent(dedent("""\
-        deficit_close = maint_ratio == 0.0 and equity < 0.0 and reduction
-        increase_unfunded = not reduction and (equity < 0.0 or required > avail)
+        projected_mm = max(0.0, close_mm + (abs(target) - abs(current_pos[s])) * c * cs * maint_ratio)
+        deficit_close = maint_ratio == 0.0 and equity <= 0.0 and reduction
+        maintenance_breach = projected_mm > 0.0 and equity - fee_cost - slip_cost <= projected_mm
+        increase_unfunded = not reduction and (equity <= 0.0 or required > avail or maintenance_breach)
         costs_unfunded = fee_cost + slip_cost > equity + 1e-12
         if increase_unfunded or (costs_unfunded and not deficit_close):
     """).rstrip(), " " * 12)
     assert historical.count(previous_guard) == 1
-    expected = ast.parse(historical.replace(previous_guard, approved_guard, 1)).body[0]
+    position_commit = "            current_pos[s] = target\n"
+    assert historical.count(position_commit) == 1
+    expected_source = historical.replace(previous_guard, approved_guard, 1).replace(
+        position_commit, position_commit + "            close_mm = projected_mm\n", 1,
+    )
+    expected = ast.parse(expected_source).body[0]
     assert engine.args.args[-1].arg == "work" and engine.args.defaults[-1].value is None
     stripped = RemoveProbes().visit(deepcopy(engine))
     stripped.args.args.pop()
@@ -612,7 +619,8 @@ def test_all_eighteen_probe_sites_and_every_loop_exit_are_exactly_audited():
     commit = index_of(orders.body, "current_pos[s] = target")
     check(orders.body[commit + 1], "_numba_units_work_fill(work, target, delta)")
     assert ast.unparse(orders.body[commit - 1]) == "equity -= fee_cost + slip_cost"
-    assert ast.unparse(orders.body[commit + 2]) == "fee_arr[i] += fee_cost"
+    assert ast.unparse(orders.body[commit + 2]) == "close_mm = projected_mm"
+    assert ast.unparse(orders.body[commit + 3]) == "fee_arr[i] += fee_cost"
     position_writes = [node for node in ast.walk(engine) if isinstance(node, ast.Assign)
                        and any(ast.unparse(target) == "current_pos[s]" for target in node.targets)]
     assert Counter(ast.unparse(node.value) for node in position_writes) == Counter({"0.0": 3, "target": 1})

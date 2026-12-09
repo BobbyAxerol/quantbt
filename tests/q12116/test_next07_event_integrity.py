@@ -111,6 +111,88 @@ ROUTES = (("v1", "python"), *((v, r) for v in ("v2", "v4", "v5") for r in ("pyth
 
 
 @pytest.mark.parametrize(("version", "runtime"), ROUTES)
+def test_prepared_execution_rejects_same_calendar_with_different_prices(version, runtime):
+    owner = backend(runtime)
+    stale = market()
+    prices = market([100., 100., 110., 120., 120.])
+    highs, lows = market(125.), market(95.)
+    clock = {"opens": stale} if version in ("v4", "v5") else {}
+    prepared = owner.prepare_market_arrays(INDEX, stale, highs, lows)
+    rows = (order(version, 2),)
+    with pytest.raises(ValueError, match=r"prepared market arrays contradict .*\(closes\)"):
+        execute(owner, version, rows, prices, highs=highs, lows=lows, market_arrays=prepared, **clock)
+    exact = owner.prepare_market_arrays(INDEX, prices, highs, lows)
+    result = execute(owner, version, rows, prices, highs=highs, lows=lows, market_arrays=exact, **clock)
+    fill_price = 100. if version == "v4" else 110.
+    assert [(fill.timestamp, fill.price) for fill in result.fills] == [(INDEX[2], fill_price)]
+    assert result.equity.iloc[-1] == 1120. - fill_price
+
+
+def test_prepared_execution_binds_ranges_funding_and_observation_mask():
+    owner = backend()
+    owner = NativeEventBackend(replace(owner.config, use_funding=True))
+    prices = market()
+    prepared = owner.prepare_market_arrays(INDEX, prices, prices, prices, funding_rate=0.001)
+    rows = (order("v1", 2),)
+    worse_low = market([100., 100., 90., 100., 100.])
+    with pytest.raises(ValueError, match=r"contradict .*\(lows\)"):
+        execute(owner, "v1", rows, prices, lows=worse_low, market_arrays=prepared)
+    with pytest.raises(ValueError, match=r"contradict .*\(funding\)"):
+        execute(owner, "v1", rows, prices, funding_rate=0., market_arrays=prepared)
+    missing = {"A": prices["A"].drop(INDEX[2])}
+    with pytest.raises(ValueError, match=r"contradict .*\(observed_close\)"):
+        execute(owner, "v1", rows, missing, market_arrays=prepared)
+    exact = owner.prepare_market_arrays(INDEX, missing, prices, prices)
+    assert not execute(owner, "v1", rows, {}, symbols=["A"], market_arrays=exact).fills
+
+
+@pytest.mark.parametrize("runtime", ("numba", "rust"))
+def test_vectorized_signal_preparation_checks_live_snapshot(runtime):
+    owner = NativeVectorizedBackend(NativeVectorizedConfig(
+        account=AccountConfig(initial_capital=1000.), target_runtime=runtime, use_funding=False,
+    ))
+    prices = market()
+    prepared = owner.prepare_market_arrays(INDEX, prices, prices, prices)
+    different = market([100., 100., 110., 100., 100.])
+    with pytest.raises(ValueError, match=r"contradict .*\(closes\)"):
+        owner.run_signals(INDEX, market(1.), different, highs=different, lows=different,
+                          alloc_per_trade=100., market_arrays=prepared)
+
+
+@pytest.mark.parametrize("runtime", ("numba", "rust"))
+def test_target_maintenance_previews_other_symbols_and_reversals(runtime):
+    owner = NativeVectorizedBackend(NativeVectorizedConfig(
+        account=AccountConfig(initial_capital=151., leverage=20., maintenance_ratio=.1),
+        target_runtime=runtime, fee_rate=.001, use_funding=False,
+    ))
+    prices = {"A": market()["A"], "B": market()["A"]}
+    targets = {"A": market([0., 5., 5., -15., 0.])["A"], "B": market([0., 10., 0., 0., 0.])["A"]}
+    result = owner.run_target_units(INDEX, targets, prices, highs=prices, lows=prices)
+    assert result.positions.to_numpy().tolist() == [[0., 0.], [5., 0.], [5., 0.], [5., 0.], [0., 0.]]
+    assert result.diagnostics["rejected_orders"].tolist() == [0, 1, 0, 1, 0]
+    assert result.fees.tolist() == [0., .5, 0., 0., .5]
+    assert not result.liquidated and result.equity.iloc[-1] == 150.
+
+
+@pytest.mark.parametrize(("method", "kwargs"), (
+    ("run_target_weights", {}),
+    ("run_equity_fraction_targets", {"equity_fraction": 1.}),
+))
+def test_nonzero_equity_target_cannot_flip_a_position_in_deficit(method, kwargs):
+    owner = NativeVectorizedBackend(NativeVectorizedConfig(
+        account=AccountConfig(initial_capital=200., leverage=10., maintenance_ratio=0.),
+        target_runtime="rust", fee_rate=0., use_funding=False,
+    ))
+    prices = market([100., 100., 260., 260., 100.])
+    result = getattr(owner, method)(
+        INDEX, market([0., -1., -1., 0., 0.]), prices, highs=prices, lows=prices, **kwargs,
+    )
+    assert result.positions.iloc[:, 0].tolist() == [0., -2., -2., 0., 0.]
+    assert result.diagnostics["rejected_orders"].tolist() == [0, 0, 1, 0, 0]
+    assert result.equity.iloc[-1] == -120.
+
+
+@pytest.mark.parametrize(("version", "runtime"), ROUTES)
 @pytest.mark.parametrize("capital", (100.99, 101., 101.01))
 def test_event_admission_requires_positive_headroom_after_the_fee(version, runtime, capital):
     result = execute(backend(runtime, capital=capital, maintenance=.1, fee=.001), version,

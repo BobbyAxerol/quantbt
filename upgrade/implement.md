@@ -88241,3 +88241,42 @@ lượt chốt 9,27 giây. Cleanup riêng scratch consumer thu hồi
 **27.856.896 byte** và **1.012 inode**, đối chiếu 25 tệp giữ lại và
 hash artifact đã ghim.
 [Cleanup](../.maturin/next-07/pre-ci-execution-boundary-review-003/candidate/cleanup.json).
+
+### NEXT-07 · Thực hiện EP-08–EP-17
+
+**Goal và phạm vi đã duyệt.** Đóng các lỗi đã tái hiện ở
+[review EP-08–EP-17](#next07-endpoint-boundary-review) trên
+`861d7a149434aa5a037330d868930ebb27bf6cc6`, tree
+`383f001f8918af4495b52020830f47c60df8e8b1`.
+Q121 giữ thị trường, risk, funding, ledger và source binding. OMA giữ
+thời điểm lệnh, FOK, package và participation. RI/APF kiểm đọc lại
+drawdown và PnL. MAC nhận baseline theo từng route. Tip đối chiếu Q121
+`95d4679`, RI `3000958`, OMA `26aaa56`, MAC `f83590b`.
+[Guide NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
+[Hợp đồng close-target](../docs/contracts/v1_1_target_execution_clock.md) ·
+[Oracle trước sửa](../.maturin/next-07/pre-ci-execution-boundary-review-003/candidate/final.json).
+
+- DCA giữ giá carry cho valuation. Tín hiệu close trên bar không có giá
+  executable chờ điểm quan sát tiếp theo. Cap safety có hiệu lực tại
+  close quan sát được. Kiểm quyền dùng wick, ngưỡng MM sau phí, giảm thuần
+  và đảo chiều. Close-target giữ kiểm guard sau funding, trước commit fill.
+- Basis, funding và index dùng funding cùng kỳ cho preflight. Native event
+  đối chiếu số lượng giảm trên book đã khớp. Kiểm giá, lots, phí, funding
+  và PnL, kể cả khi một chân trước đó bị từ chối.
+- FOK kiểm lượng yêu cầu gốc. All-or-none giữ package và cutoff xuyên
+  latency, từ chối cả nhóm khi thiếu mốc chung. Participation giới hạn
+  tổng gross lots theo symbol và bar hiệu lực, kể cả hai phía. FOK hụt
+  và nhóm rollback để đủ quota còn lại cho lệnh tiếp theo.
+- Prepared từ chối nội dung raw và prepared mâu thuẫn tại ingress.
+  WFO giữ market đã ghim của owner. Rust zero-MMR trả NAV có dấu với
+  target units/notional và flat tường minh cho weight/fraction. Nonzero
+  weight/fraction thiếu mẫu số vốn dương sinh reject. Native drawdown
+  đọc đủ NAV path. Return sample giữ mốc dừng khi vốn không dương.
+
+Exit gồm oracle cả mười mục, source guard đã ghim, hồi quy theo route,
+cài direct wheel và wheel dựng từ sdist với cùng ELF, rollback và
+cleanup xác minh. Một worker qua `primus-build`, một luồng số, budget
+3 GiB, dự phòng 5 GiB và 100.000 inode. Scope release, BAR1M và signoff
+theo sổ từng nhánh. Cổng hosted CI trình riêng trên SHA/tree mới.
+[Inventory](../.maturin/next-07/pre-ci-endpoint-ep08-17-001/inventory.json) ·
+[Runbook](../docs/BUILD_TEST_CLEANUP.md).

@@ -344,7 +344,7 @@ def _engine_event_v1(
                 rejected_bar[i] += 1
                 continue
             net_fill_cost = fee_cost - delta * (c - exec_price) * cs
-            deficit_close = (maint_ratio == 0.0 and equity < 0.0 and reduction
+            deficit_close = (maint_ratio == 0.0 and equity <= 0.0 and reduction
                              and order_reduce_only is not None and order_reduce_only[oid])
             if (not reduction and (
                     required > equity - cur_im or not _event_survives_maintenance(

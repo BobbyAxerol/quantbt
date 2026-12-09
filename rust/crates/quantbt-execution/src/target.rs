@@ -842,8 +842,8 @@ fn execute_direct_target(
     }
     let metric_contract =
         MetricContractV2::default().with_zero_base_return_policy(request.metric_zero_base_policy);
-    let signed_deficit =
-        request.kind == DirectTargetKindV1::Units && account.maintenance_ratio == 0.0;
+    let pct_equity_transition = request.kind == DirectTargetKindV1::PctEquityTransition;
+    let signed_deficit = !pct_equity_transition && account.maintenance_ratio == 0.0;
     let mut metric_reducer =
         OnlineMetricReducerV2::new(metric_contract, equity)?.with_signed_deficit(signed_deficit);
     let mut score = NativeScoreOutputV1 {
@@ -875,7 +875,6 @@ fn execute_direct_target(
     let mut liquidation_bar = -1_i64;
     let mut liquidation_reason = TARGET_LIQ_NONE;
     let mut command_count = 0_usize;
-    let pct_equity_transition = request.kind == DirectTargetKindV1::PctEquityTransition;
     // Public `num_trades` includes the initial position snapshot for every
     // symbol, even when the first target is flat.
     let mut report_previous_positions = current_positions.clone();
@@ -1004,7 +1003,7 @@ fn execute_direct_target(
             }
         }
 
-        let close_maintenance_before = maintenance_margin(
+        let mut close_maintenance_before = maintenance_margin(
             &current_positions,
             market,
             source_bar,
@@ -1098,20 +1097,34 @@ fn execute_direct_target(
             {
                 continue;
             }
-            let resolution = resolve_target(
-                raw,
+            let needs_positive_capital = matches!(
                 request.kind,
-                request.invalid_target_policy,
-                close,
-                contract_sizes[symbol],
-                if pct_equity_transition {
-                    equity
-                } else {
-                    equity_snapshot
-                },
-                request.equity_fraction[symbol],
-                request.qty_step[symbol],
-            )?;
+                DirectTargetKindV1::Weight | DirectTargetKindV1::EquityFraction
+            );
+            let resolution = if needs_positive_capital
+                && equity_snapshot <= 0.0
+                && raw.is_finite()
+                && raw != 0.0
+            {
+                TargetResolution::Hold {
+                    rejection_code: TARGET_REJECT_INSUFFICIENT_MARGIN,
+                }
+            } else {
+                resolve_target(
+                    raw,
+                    request.kind,
+                    request.invalid_target_policy,
+                    close,
+                    contract_sizes[symbol],
+                    if pct_equity_transition {
+                        equity
+                    } else {
+                        equity_snapshot
+                    },
+                    request.equity_fraction[symbol],
+                    request.qty_step[symbol],
+                )?
+            };
             let (requested_units, target_units) = match resolution {
                 TargetResolution::Value {
                     requested_units,
@@ -1207,18 +1220,29 @@ fn execute_direct_target(
                     fee_cost + slippage_cost + margin_delta.max(0.0)
                 };
                 let pure_reduction = is_reduction(current_positions[symbol], target_units);
-                let units_in_deficit = request.kind == DirectTargetKindV1::Units && equity < 0.0;
+                let projected_equity = equity - fee_cost - slippage_cost;
+                let projected_maintenance = (close_maintenance_before
+                    + (target_units.abs() - current_positions[symbol].abs())
+                        * close
+                        * contract_sizes[symbol]
+                        * account.maintenance_ratio)
+                    .max(0.0);
                 let insufficient = if pure_reduction {
                     fee_cost + slippage_cost > equity + 1.0e-12
-                        && !(units_in_deficit && account.maintenance_ratio == 0.0)
+                        && !(signed_deficit && equity <= 0.0)
                 } else {
-                    required > available || units_in_deficit
+                    required > available
+                        || (!pct_equity_transition
+                            && (equity <= 0.0
+                                || (projected_maintenance > 0.0
+                                    && projected_equity <= projected_maintenance)))
                 };
                 if insufficient {
                     rejection_code = TARGET_REJECT_INSUFFICIENT_MARGIN;
                 } else {
                     equity -= fee_cost + slippage_cost;
                     current_positions[symbol] = target_units;
+                    close_maintenance_before = projected_maintenance;
                     if let Some(probe) = work.as_deref_mut() {
                         probe.record_fills(1);
                     }

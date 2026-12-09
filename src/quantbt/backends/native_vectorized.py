@@ -24,6 +24,7 @@ from ..core.preprocessor import (
     build_tradable_matrix,
     market_data_signature,
     prepare_funding,
+    require_matching_prepared_market,
     validate_datetime,
 )
 from ..core.constraints import build_quantity_constraints, quantize_target_units_matrix
@@ -395,17 +396,21 @@ class NativeVectorizedBackend:
         symbol_list = symbols or list(closes.keys())
         high_low_source = self._high_low_source(highs, lows)
         self._warn_high_low_fallback(high_low_source)
-        close_dict, high_dict, low_dict, _ = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
+        return self._build_market_arrays(idx, symbol_list, closes, highs, lows, funding_rate)
+
+    def _build_market_arrays(self, idx, symbol_list, closes, highs, lows, funding_rate):
+        close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
         funding_dict = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbol_list, idx)
-        market = build_market_arrays(
+        return build_market_arrays(
             symbols=symbol_list,
             idx=idx,
             closes_dict=close_dict,
             highs_dict=high_dict,
             lows_dict=low_dict,
             funding_dict=funding_dict,
+            observed_closes=observed,
+            sanitize_ranges=self.config.target_runtime != "rust",
         )
-        return market
 
     def run_target_units(
         self,
@@ -466,6 +471,7 @@ class NativeVectorizedBackend:
             signals_dict=target_dict,
             funding_dict=funding_dict,
             preserve_signal_nan=rust_target_requested,
+            observed_closes=None if rust_target_requested else observed,
         )
 
         return self._run_target_arrays(
@@ -800,7 +806,7 @@ class NativeVectorizedBackend:
             from ..metrics.performance import compute_performance_metrics
 
             return_contract = None
-            if target_kind == "units" and self.config.account.maintenance_ratio == 0.0 and np.any(equity_arr <= 0.0):
+            if target_kind != "pct_equity_transition" and self.config.account.maintenance_ratio == 0.0 and np.any(equity_arr <= 0.0):
                 return_contract = POSITIVE_CAPITAL_PREFIX
                 returns_arr = capital_prefix_returns(equity_arr)
             else:
@@ -918,7 +924,7 @@ class NativeVectorizedBackend:
             diagnostics=diagnostics,
             metadata=metadata,
         )
-        if target_kind == "units":
+        if target_kind != "pct_equity_transition":
             return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
         return result
 
@@ -929,7 +935,7 @@ class NativeVectorizedBackend:
         closes: Dict[str, pd.Series],
         highs: Optional[Dict[str, pd.Series]] = None,
         lows: Optional[Dict[str, pd.Series]] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         contract_size: Union[float, Dict[str, float]] = 1.0,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         alloc_per_trade: Union[float, Dict[str, float]] = 100_000.0,
@@ -978,14 +984,24 @@ class NativeVectorizedBackend:
         symbol_list = symbols or list(positions.keys())
         pos_dict = None if raw_signal_matrix is not None else align_series(positions, symbol_list, idx, fill_val=0.0)
         high_low_source = "prepared_market_arrays" if market_arrays is not None else self._high_low_source(highs, lows)
+        effective_funding = 0.0 if funding_rate is None else funding_rate
         if market_arrays is None:
             self._warn_high_low_fallback(high_low_source)
+        else:
+            if market_arrays.signature != market_data_signature(idx, symbol_list):
+                raise ValueError("prepared market arrays do not match datetime_index/symbols")
+            if closes and not _validated_prepared_market:
+                observed_market = self._build_market_arrays(idx, symbol_list, closes, highs, lows, effective_funding)
+                require_matching_prepared_market(
+                    market_arrays, observed_market,
+                    highs=highs is not None, lows=lows is not None, funding=funding_rate is not None,
+                )
         alloc = self._per_symbol_mapping(alloc_per_trade, symbol_list, default=100_000.0)
 
         if ht in ("signal_notional", "signal"):
             if market_arrays is None:
                 close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
-                funding_dict = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbol_list, idx)
+                funding_dict = prepare_funding(effective_funding if self.config.use_funding else 0.0, symbol_list, idx)
                 closes_m, highs_m, lows_m, signals_m, funding_m, is_funding = build_arrays(
                     symbols=symbol_list,
                     idx=idx,
@@ -994,11 +1010,10 @@ class NativeVectorizedBackend:
                     lows_dict=low_dict,
                     signals_dict=pos_dict,
                     funding_dict=funding_dict,
+                    observed_closes=None if self.config.target_runtime == "rust" else observed,
                 )
             else:
-                observed = closes
-                if market_arrays.signature != market_data_signature(idx, symbol_list):
-                    raise ValueError("prepared market arrays do not match datetime_index/symbols")
+                observed = closes if closes else None
                 closes_m = market_arrays.closes
                 highs_m = market_arrays.highs
                 lows_m = market_arrays.lows
@@ -1011,6 +1026,8 @@ class NativeVectorizedBackend:
                     if signals_m.shape != closes_m.shape:
                         raise ValueError("raw_signal_matrix shape does not match prepared market arrays")
             tradable = build_tradable_matrix(observed, idx, symbol_list, closes_m)
+            if market_arrays is not None and market_arrays.observed_close is not None:
+                tradable &= market_arrays.observed_close
             allocs = np.array([alloc[s] for s in symbol_list], dtype=np.float64)
             target_m = scale_signal_notional_matrix(
                 signals=signals_m,
@@ -1073,7 +1090,7 @@ class NativeVectorizedBackend:
             closes=closes if closes is not None else close_dict,
             highs=highs,
             lows=lows,
-            funding_rate=funding_rate,
+            funding_rate=effective_funding,
             contract_size=contract_size,
             leverage=leverage,
             symbols=symbol_list,
@@ -1129,10 +1146,12 @@ class NativeVectorizedBackend:
         )
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
-        plan = self._apply_atomic_package_margin_policy(
-            idx, plan, close_dict, contract_sizes, fee_rates, leverage, observed_closes=observed,
-        )
         basis_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
+        funding_dict = prepare_funding(basis_funding, symbols, idx)
+        plan = self._apply_atomic_package_margin_policy(
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage,
+            funding_rates=funding_dict, observed_closes=observed,
+        )
         target_units = {symbol: plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
@@ -1148,7 +1167,6 @@ class NativeVectorizedBackend:
             symbols=symbols,
             _retain_account_attribution=True,
         )
-        funding_dict = prepare_funding(basis_funding if self.config.use_funding else 0.0, symbols, idx)
         leg_pnl_report = self._leg_pnl_report(
             idx=idx,
             symbols=symbols,
@@ -1318,10 +1336,12 @@ class NativeVectorizedBackend:
         )
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
-        plan = self._apply_atomic_package_margin_policy(
-            idx, plan, close_dict, contract_sizes, fee_rates, leverage, observed_closes=observed,
-        )
         package_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
+        funding_dict = prepare_funding(package_funding, symbols, idx)
+        plan = self._apply_atomic_package_margin_policy(
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage,
+            funding_rates=funding_dict, observed_closes=observed,
+        )
         target_units = {symbol: plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
@@ -1337,7 +1357,6 @@ class NativeVectorizedBackend:
             symbols=symbols,
             _retain_account_attribution=True,
         )
-        funding_dict = prepare_funding(package_funding if self.config.use_funding else 0.0, symbols, idx)
         leg_pnl_report = self._leg_pnl_report(
             idx=idx,
             symbols=symbols,

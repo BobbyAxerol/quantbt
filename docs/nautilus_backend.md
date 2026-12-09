@@ -258,6 +258,15 @@ preflight.package_report
 preflight.orders  # accepted / adjusted orders
 ```
 
+Participation is a gross quantity budget shared by orders for the same
+symbol and effective bar, including opposite sides. FOK requires the
+original requested quantity. Rejected orders and rolled-back groups leave
+the budget available to subsequent orders.
+
+The all-or-none preflight keeps a package together across latency. Every
+leg must have the same effective timestamp and full modeled capacity
+before the package is submitted to Nautilus.
+
 Synthetic book stress:
 
 ```python

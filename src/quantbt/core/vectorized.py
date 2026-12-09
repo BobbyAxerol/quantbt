@@ -268,8 +268,10 @@ def _engine_units_v2(
             if margin_delta > 0.0:
                 required += margin_delta
 
-            deficit_close = maint_ratio == 0.0 and equity < 0.0 and reduction
-            increase_unfunded = not reduction and (equity < 0.0 or required > avail)
+            projected_mm = max(0.0, close_mm + (abs(target) - abs(current_pos[s])) * c * cs * maint_ratio)
+            deficit_close = maint_ratio == 0.0 and equity <= 0.0 and reduction
+            maintenance_breach = projected_mm > 0.0 and equity - fee_cost - slip_cost <= projected_mm
+            increase_unfunded = not reduction and (equity <= 0.0 or required > avail or maintenance_breach)
             costs_unfunded = fee_cost + slip_cost > equity + 1e-12
             if increase_unfunded or (costs_unfunded and not deficit_close):
                 rejected[i] += 1
@@ -280,6 +282,7 @@ def _engine_units_v2(
             current_pos[s] = target
             if work is not None:
                 _numba_units_work_fill(work, target, delta)
+            close_mm = projected_mm
             fee_arr[i] += fee_cost
             if attribution is not None:
                 attribution[i, s, 0] += fee_cost

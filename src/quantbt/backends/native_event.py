@@ -122,6 +122,7 @@ from ..core.preprocessor import (
     build_event_market_arrays,
     build_tradable_matrix,
     prepare_funding,
+    require_matching_prepared_market,
     validate_datetime,
 )
 from ..core.portfolio_validation import validate_gross_cross_account
@@ -3271,6 +3272,15 @@ class NativeEventBackend:
         )
         return prepared
 
+    def _bind_raw_prepared_market(self, market, idx, symbols, closes, highs, lows, funding_rate):
+        funding = prepare_funding(
+            funding_rate if self.config.use_funding and funding_rate is not None else 0.0, symbols, idx,
+        )
+        observed = build_event_market_arrays(symbols, idx, closes, highs, lows, funding)
+        require_matching_prepared_market(
+            market, observed, highs=highs is not None, lows=lows is not None, funding=funding_rate is not None,
+        )
+
     def prepare_rust_batched_runner(
         self,
         datetime_index: Union[pd.DatetimeIndex, pd.Series],
@@ -3487,7 +3497,7 @@ class NativeEventBackend:
         closes: Dict[str, pd.Series],
         highs: Optional[Dict[str, pd.Series]] = None,
         lows: Optional[Dict[str, pd.Series]] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         contract_size: Union[float, Dict[str, float]] = 1.0,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         fee_rate: Optional[Union[float, Dict[str, float]]] = None,
@@ -3633,13 +3643,14 @@ class NativeEventBackend:
         if chronology is not None and (market_arrays is None
                                       or (_prepared_opens_arr is None and closes and highs and lows)):
             chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
+        bind_raw_market = market_arrays is not None and bool(closes) and _prepared_opens_arr is None
         if market_arrays is None:
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
                 closes=closes,
                 highs=highs,
                 lows=lows,
-                funding_rate=funding_rate,
+                funding_rate=0.0 if funding_rate is None else funding_rate,
                 symbols=symbol_list,
             )
         elif market_arrays.signature != self._market_signature(idx, symbol_list):
@@ -3683,6 +3694,9 @@ class NativeEventBackend:
             for values in (constraints.qty_step, constraints.min_qty, constraints.min_notional):
                 if np.shape(values) != (len(symbol_list),) or not np.isfinite(values).all() or np.any(values < 0):
                     raise ValueError("chronological quantity constraints require aligned finite nonnegative values")
+        if bind_raw_market:
+            self._bind_raw_prepared_market(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
+
         required = {
             "native_event_v2_full_contract",
             "native_event_v2_multisymbol",
@@ -5516,7 +5530,7 @@ class NativeEventBackend:
         closes: Dict[str, pd.Series],
         highs: Optional[Dict[str, pd.Series]] = None,
         lows: Optional[Dict[str, pd.Series]] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         contract_size: Union[float, Dict[str, float]] = 1.0,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         fee_rate: Optional[Union[float, Dict[str, float]]] = None,
@@ -5542,20 +5556,21 @@ class NativeEventBackend:
             raise NotImplementedError("GTD requires an OrderCommand with an explicit expiry clock")
 
         if market_arrays is None:
-            marks, observed_highs, observed_lows, _ = align_portfolio_prices(
-                closes, highs, lows, symbol_list, idx,
-            )
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
-                closes=marks,
-                highs=observed_highs,
-                lows=observed_lows,
-                funding_rate=funding_rate,
+                closes=closes,
+                highs=highs,
+                lows=lows,
+                funding_rate=0.0 if funding_rate is None else funding_rate,
                 symbols=symbol_list,
             )
         elif market_arrays.signature != self._market_signature(idx, symbol_list) or not market_arrays.idx.equals(idx):
             raise ValueError("prepared market arrays do not match datetime_index/symbols")
-        tradable = build_tradable_matrix(closes, idx, symbol_list, market_arrays.closes)
+        elif closes:
+            self._bind_raw_prepared_market(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
+        tradable = build_tradable_matrix(None, idx, symbol_list, market_arrays.closes)
+        if market_arrays.observed_close is not None:
+            tradable &= market_arrays.observed_close
         if tradable.all():
             tradable = None
             high_values, low_values = market_arrays.highs, market_arrays.lows
@@ -7645,7 +7660,7 @@ class NativeEventBackend:
         require_best_effort_basket_execution(basket)
         idx = validate_datetime(datetime_index)
         symbol_list = list(symbols or closes)
-        marks, observed_highs, observed_lows, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
+        observed = align_series(closes, symbol_list, idx, forward_fill=False)
         plan = build_frozen_basket_orders(
             datetime_index=idx,
             basket=basket,
@@ -7658,20 +7673,16 @@ class NativeEventBackend:
             contract_size=contract_size,
             first_executable_bar=1,
         )
-        market = self.prepare_market_arrays(idx, marks, observed_highs, observed_lows, funding_rate, symbol_list)
+        market = self.prepare_market_arrays(idx, closes, highs, lows, funding_rate, symbol_list)
         if market_arrays is not None:
-            fields = ("closes", "highs", "lows", "funding", "is_funding_bar")
-            if market_arrays.symbols != market.symbols or not market_arrays.idx.equals(idx) or any(
-                not np.array_equal(getattr(market_arrays, field), getattr(market, field), equal_nan=True)
-                for field in fields
-            ):
-                raise ValueError("prepared basket market does not match observed prices, ranges or calendar")
+            if market_arrays.symbols != market.symbols or not market_arrays.idx.equals(idx):
+                raise ValueError("prepared basket market does not match observed symbols or calendar")
+            require_matching_prepared_market(market_arrays, market, highs=True, lows=True, funding=True)
             market = market_arrays
         result = self.run_orders(
             datetime_index=idx,
             orders=plan.orders,
-            closes=observed,
-            funding_rate=funding_rate,
+            closes={},
             contract_size=plan.metadata["contract_sizes"],
             leverage=leverage,
             fee_rate=fee_rate,
@@ -7762,27 +7773,9 @@ class NativeEventBackend:
             observed_closes=observed,
         )
 
-        targets = tuple(order.metadata["target_units"] for order in arb_plan.orders)
-        reductions = tuple(
-            target * order.metadata["previous_units"] >= 0.
-            and abs(target) < abs(order.metadata["previous_units"])
-            for order, target in zip(arb_plan.orders, targets)
-        )
-        result = self.run_orders(
-            datetime_index=idx,
-            orders=tuple(replace(order, reduce_only=reduction)
-                         for order, reduction in zip(arb_plan.orders, reductions)),
-            closes=closes,
-            highs=highs,
-            lows=lows,
-            funding_rate=stat_funding,
-            contract_size=contract_sizes,
-            leverage=leverage,
-            fee_rate=fee_rates,
-            symbols=symbols,
-            market_arrays=market_arrays,
-            _retain_account_attribution=True,
-            _market_target_units=targets,
+        result = self._run_linear_package_plan(
+            idx, arb_plan, closes=closes, highs=highs, lows=lows, funding_rate=stat_funding,
+            contract_sizes=contract_sizes, fee_rates=fee_rates, leverage=leverage, market_arrays=market_arrays,
         )
         roles = self._stat_arb_roles(spec)
         leg_pnl_report = self._leg_pnl_report(
@@ -7858,6 +7851,7 @@ class NativeEventBackend:
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         basis_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
+        funding_dict = prepare_funding(basis_funding, symbols, idx)
 
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
@@ -7869,24 +7863,13 @@ class NativeEventBackend:
             first_executable_bar=1,
         )
         plan = self._apply_atomic_package_margin_policy(
-            idx, plan, close_dict, contract_sizes, fee_rates, leverage, observed_closes=observed,
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage,
+            funding_rates=funding_dict, observed_closes=observed,
         )
-        result = self.run_orders(
-            datetime_index=idx,
-            orders=plan.orders,
-            closes=closes,
-            highs=highs,
-            lows=lows,
-            funding_rate=basis_funding,
-            contract_size=contract_sizes,
-            leverage=leverage,
-            fee_rate=fee_rates,
-            symbols=symbols,
-            market_arrays=market_arrays,
-            _retain_account_attribution=True,
+        result = self._run_linear_package_plan(
+            idx, plan, closes=closes, highs=highs, lows=lows, funding_rate=basis_funding,
+            contract_sizes=contract_sizes, fee_rates=fee_rates, leverage=leverage, market_arrays=market_arrays,
         )
-
-        funding_dict = prepare_funding(basis_funding if self.config.use_funding else 0.0, symbols, idx)
         leg_pnl_report = self._basis_leg_pnl_report(
             idx=idx,
             spec=spec,
@@ -7967,6 +7950,7 @@ class NativeEventBackend:
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         package_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
+        funding_dict = prepare_funding(package_funding, symbols, idx)
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
             spec=spec,
@@ -7977,24 +7961,13 @@ class NativeEventBackend:
             first_executable_bar=1,
         )
         plan = self._apply_atomic_package_margin_policy(
-            idx, plan, close_dict, contract_sizes, fee_rates, leverage, observed_closes=observed,
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage,
+            funding_rates=funding_dict, observed_closes=observed,
         )
-        result = self.run_orders(
-            datetime_index=idx,
-            orders=plan.orders,
-            closes=closes,
-            highs=highs,
-            lows=lows,
-            funding_rate=package_funding,
-            contract_size=contract_sizes,
-            leverage=leverage,
-            fee_rate=fee_rates,
-            symbols=symbols,
-            market_arrays=market_arrays,
-            _retain_account_attribution=True,
+        result = self._run_linear_package_plan(
+            idx, plan, closes=closes, highs=highs, lows=lows, funding_rate=package_funding,
+            contract_sizes=contract_sizes, fee_rates=fee_rates, leverage=leverage, market_arrays=market_arrays,
         )
-
-        funding_dict = prepare_funding(package_funding if self.config.use_funding else 0.0, symbols, idx)
         leg_pnl_report = self._basis_leg_pnl_report(
             idx=idx,
             spec=spec,
@@ -8046,6 +8019,30 @@ class NativeEventBackend:
         if pos >= len(idx):
             raise ValueError("order timestamp is after the available data")
         return int(pos)
+
+    def _run_linear_package_plan(
+        self, idx, plan, *, closes, highs, lows, funding_rate, contract_sizes, fee_rates, leverage, market_arrays,
+    ) -> BacktestResultV2:
+        # A market IOC target is resolved against the inventory the matcher
+        # actually owns. The preflight may have projected a fill that failed.
+        targets = None
+        if all(order.order_type is OrderType.MARKET and order.tif is TimeInForce.IOC for order in plan.orders):
+            targets = tuple(order.metadata["target_units"] for order in plan.orders)
+        return self.run_orders(
+            datetime_index=idx,
+            orders=plan.orders,
+            closes=closes,
+            highs=highs,
+            lows=lows,
+            funding_rate=funding_rate,
+            contract_size=contract_sizes,
+            leverage=leverage,
+            fee_rate=fee_rates,
+            symbols=[leg.symbol for leg in plan.spec.legs],
+            market_arrays=market_arrays,
+            _retain_account_attribution=True,
+            _market_target_units=targets,
+        )
 
     def _apply_atomic_package_margin_policy(
         self, idx, plan, closes, contract_sizes, fee_rates, leverage,

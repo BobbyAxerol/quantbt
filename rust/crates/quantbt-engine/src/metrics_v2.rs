@@ -292,10 +292,6 @@ impl OnlineMetricReducerV2 {
         {
             return Err("native metric timestamps must be monotonic".to_owned());
         }
-        if self.capital_exhausted {
-            self.end_timestamp_ns = Some(timestamp_ns);
-            return Ok(());
-        }
         self.start_timestamp_ns.get_or_insert(timestamp_ns);
         self.initial_mark_equity.get_or_insert(equity);
         self.end_timestamp_ns = Some(timestamp_ns);
@@ -304,6 +300,9 @@ impl OnlineMetricReducerV2 {
             self.max_drawdown = self
                 .max_drawdown
                 .max((self.peak_equity - equity) / self.peak_equity);
+        }
+        if self.capital_exhausted {
+            return Ok(());
         }
         self.gross_exposure_sum += gross_exposure;
         self.exposure_observations += 1;
@@ -474,7 +473,7 @@ mod tests {
         assert_eq!(snapshot.final_equity, -130.0);
         assert_eq!(snapshot.sample_count, 2);
         assert!((snapshot.mean_return + 0.8).abs() < 1e-12);
-        assert!((snapshot.max_drawdown - 1.6).abs() < 1e-12);
+        assert!((snapshot.max_drawdown - 1.65).abs() < 1e-12);
     }
 
     fn legacy_snapshot(equities: &[f64], daily: bool) -> super::NativeMetricSnapshotV2 {

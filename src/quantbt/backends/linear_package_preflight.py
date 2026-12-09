@@ -152,6 +152,8 @@ def _append_package_orders(
         if abs(delta) <= 1e-12:
             continue
         side = OrderSide.BUY if delta > 0.0 else OrderSide.SELL
+        previous = current_units[symbol]
+        desired = desired_units[symbol]
         orders.append(
             OrderIntent(
                 timestamp=ts,
@@ -160,6 +162,7 @@ def _append_package_orders(
                 order_type=spec.execution_policy.order_type,
                 qty=abs(delta),
                 tif=spec.execution_policy.tif,
+                reduce_only=previous * desired >= 0.0 and abs(desired) < abs(previous),
                 tag=spec.arb_id,
                 metadata={
                     "arb_id": spec.arb_id,
@@ -187,6 +190,7 @@ def _atomic_package_has_margin(
     maintenance_ratio: float,
 ) -> tuple[bool, Dict[str, float]]:
     cur_im = 0.0
+    target_mm = 0.0
     margin_delta_sum = 0.0
     cost_sum = 0.0
     only_reductions = True
@@ -197,6 +201,7 @@ def _atomic_package_has_margin(
         current = float(current_units[symbol])
         target = float(desired_units[symbol])
         cur_im += abs(current) * close_price * cs / lev
+        target_mm += abs(target) * close_price * cs * maintenance_ratio
         delta = target - current
         if abs(delta) <= 1e-12:
             continue
@@ -210,12 +215,14 @@ def _atomic_package_has_margin(
 
     available = float(equity) if only_reductions else max(0.0, float(equity) - cur_im)
     required = cost_sum if only_reductions else cost_sum + max(0.0, margin_delta_sum)
-    deficit_close = maintenance_ratio == 0.0 and equity < 0.0 and only_reductions
-    allowed = deficit_close or (equity >= 0.0 and required <= available + 1e-12)
+    deficit_close = maintenance_ratio == 0.0 and equity <= 0.0 and only_reductions
+    survives = only_reductions or (equity > 0.0 and equity - cost_sum > target_mm)
+    allowed = deficit_close or (equity >= 0.0 and survives and required <= available + 1e-12)
     return allowed, {
         "available": available,
         "required": required,
         "current_initial_margin": cur_im,
         "margin_delta": margin_delta_sum,
+        "projected_maintenance_margin": target_mm,
         "cost": cost_sum,
     }

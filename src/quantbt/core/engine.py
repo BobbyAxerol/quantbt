@@ -378,6 +378,7 @@ def _engine_dca_ladder(
     lows:                np.ndarray,
     closes:              np.ndarray,
     signals:             np.ndarray,   # signed desired structural level
+    tradable:            np.ndarray,
     funding_rates:       np.ndarray,
     is_funding_bar:      np.ndarray,
     init_capital:        float,
@@ -420,6 +421,7 @@ def _engine_dca_ladder(
     current_lvl  = np.zeros(n_syms, dtype=np.int64)
     anchor_price = np.zeros(n_syms, dtype=np.float64)
     avg_entry    = np.zeros(n_syms, dtype=np.float64)
+    standing_signals = np.zeros(n_syms, dtype=np.float64)
 
     liq_flag = False
     liq_idx  = -1
@@ -485,6 +487,8 @@ def _engine_dca_ladder(
 
         # 4. Work the ladder and cap already in force during the range.
         for s in range(n_syms):
+            if not tradable[i, s]:
+                continue
             c  = closes[i, s]
             hi = highs[i, s]
             lo = lows[i, s]
@@ -515,7 +519,7 @@ def _engine_dca_ladder(
                     anchor_price[s] = 0.0
                     avg_entry[s] = 0.0
 
-            prior_signal = signals[i - 1, s]
+            prior_signal = standing_signals[s]
             if current_lvl[s] == 0 or prior_signal * current_side[s] <= 0.0:
                 continue
             standing_level = int(min(abs(prior_signal), max_safety_orders + 1))
@@ -623,12 +627,15 @@ def _engine_dca_ladder(
 
         # 5. Apply the current close instruction after the intrabar range.
         for s in range(n_syms):
+            if not tradable[i, s]:
+                continue
             c = closes[i, s]
             cs = contract_sizes[s]
             if c <= 0.0 or cs <= 0.0:
                 continue
 
             raw_sig = signals[i, s]
+            standing_signals[s] = raw_sig
             desired_side = 0
             if raw_sig > 0.0:
                 desired_side = 1

@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from .orders import OrderIntent
-from .schema import OrderSide, OrderType
+from .schema import OrderSide, OrderType, TimeInForce
 
 
 SUPPORTED_DEPTH_MODELS = ("ohlcv_volume_cap", "synthetic_book", "l2_replay")
@@ -126,25 +126,38 @@ def simulate_nautilus_order_package_depth(
     planned = [_PlannedOrder(order=order, effective_timestamp=_effective_timestamp(order, frames, cfg)) for order in orders]
     planned.sort(key=lambda item: (item.effective_timestamp.value if item.effective_timestamp is not None else np.iinfo(np.int64).max))
 
-    groups: Dict[Tuple[pd.Timestamp, str], list[_PlannedOrder]] = {}
+    groups: Dict[Tuple[pd.Timestamp, str, str], list[_PlannedOrder]] = {}
     singles: list[_PlannedOrder] = []
     for item in planned:
         package_id = _package_id(item.order)
         package_type = _package_type(item.order)
         if cfg.all_or_none_packages and package_type in set(cfg.all_or_none_package_types) and package_id:
-            key = (item.effective_timestamp or _utc_timestamp(item.order.timestamp), package_id)
+            key = (_utc_timestamp(item.order.timestamp), package_type, package_id)
             groups.setdefault(key, []).append(item)
         else:
             singles.append(item)
 
     timeline = sorted(
-        [(key[0], "group", key, values) for key, values in groups.items()]
+        [(min(item.effective_timestamp or key[0] for item in values), "group", key, values)
+         for key, values in groups.items()]
         + [(item.effective_timestamp or _utc_timestamp(item.order.timestamp), "single", None, [item]) for item in singles],
         key=lambda value: value[0].value,
     )
 
-    for _, kind, group_key, items in timeline:
+    previous_clock = None
+    for clock, kind, group_key, items in timeline:
+        if clock != previous_clock:
+            states.participation_used.clear()
+            previous_clock = clock
         if kind == "group":
+            package_id = group_key[2]
+            clocks = {item.effective_timestamp for item in items}
+            if len(clocks) != 1 or None in clocks:
+                reason = "all_or_none_execution_clock_mismatch"
+                rows.extend(_reject(_base_row(item.order, item.effective_timestamp, cfg), reason).row
+                            for item in items)
+                package_rows.append(_package_row(package_id, items, "rejected", reason))
+                continue
             trial = states.copy()
             trial_rows: list[Dict] = []
             trial_orders: list[OrderIntent] = []
@@ -154,7 +167,6 @@ def simulate_nautilus_order_package_depth(
                 if evaluated.accepted_order is not None:
                     trial_orders.append(evaluated.accepted_order)
             group_ok = bool(trial_orders) and all(row["status"] == "filled" for row in trial_rows)
-            package_id = group_key[1] if group_key else ""
             if group_ok:
                 states = trial
                 accepted.extend(trial_orders)
@@ -162,11 +174,9 @@ def simulate_nautilus_order_package_depth(
                 package_rows.append(_package_row(package_id, items, "accepted", "all_or_none_filled"))
             else:
                 for row in trial_rows:
-                    rejected = dict(row)
-                    rejected["status"] = "rejected"
-                    rejected["reject_reason"] = "all_or_none_package_rejected"
-                    rejected["filled_qty"] = 0.0
-                    rows.append(rejected)
+                    rows.append({**row, "status": "rejected", "reject_reason": "all_or_none_package_rejected",
+                                 "filled_qty": 0.0, "filled_notional": 0.0, "fill_price": np.nan,
+                                 "levels_consumed": 0})
                 package_rows.append(_package_row(package_id, items, "rejected", "all_or_none_package_rejected"))
             continue
 
@@ -202,6 +212,7 @@ def simulate_nautilus_order_package_depth(
 @dataclass
 class _State:
     position: Dict[str, float] = field(default_factory=dict)
+    participation_used: Dict[str, float] = field(default_factory=dict)
     filled_tags: set[str] = field(default_factory=set)
     canceled_oco_groups: set[str] = field(default_factory=set)
     filled_oco_groups: set[str] = field(default_factory=set)
@@ -209,6 +220,7 @@ class _State:
     def copy(self) -> "_State":
         return _State(
             position=dict(self.position),
+            participation_used=dict(self.participation_used),
             filled_tags=set(self.filled_tags),
             canceled_oco_groups=set(self.canceled_oco_groups),
             filled_oco_groups=set(self.filled_oco_groups),
@@ -234,7 +246,6 @@ class _DepthFill:
     reason: str
     available_qty: float
     levels_consumed: int = 0
-    participation_cap_qty: float = np.nan
 
 
 _ORDER_REPORT_COLUMNS = [
@@ -292,39 +303,53 @@ def _evaluate_order(
         return _EvaluatedOrder(row=row, accepted_order=None)
 
     bar = frame.loc[ts]
-    depth_fill = _evaluate_depth_fill(order, bar, cfg)
+    requested = float(order.qty)
+    quantity_limit = requested
+    if order.reduce_only and cfg.cap_reduce_only_to_position:
+        current = float(state.position.get(order.symbol, 0.0))
+        if current == 0.0 or np.sign(current) == order.side.sign:
+            return _reject(base, "reduce_only_no_opposite_position")
+        quantity_limit = min(requested, abs(current))
+
+    participation_cap = np.nan
+    remaining = np.inf
+    used = state.participation_used.get(order.symbol, 0.0)
+    if cfg.max_participation_rate is not None:
+        volume = float(bar["volume"])
+        if not np.isfinite(volume) or volume < 0.0:
+            return _reject(base, "invalid_participation_volume")
+        participation_cap = volume * cfg.max_participation_rate
+        remaining = max(0.0, participation_cap - used)
+    depth_fill = _evaluate_depth_fill(order, bar, cfg, quantity_limit, remaining)
     if not depth_fill.fillable:
         return _reject(base, depth_fill.reason)
 
     available = depth_fill.available_qty
-    requested = float(order.qty)
-    reduce_only_capped = False
-    if order.reduce_only and cfg.cap_reduce_only_to_position:
-        current = float(state.position.get(order.symbol, 0.0))
-        if current == 0.0 or np.sign(current) == order.side.sign:
-            return _reject({**base, "available_qty": available}, "reduce_only_no_opposite_position")
-        available = min(available, abs(current))
-        reduce_only_capped = available < requested
 
     if available <= 0.0:
         return _reject({**base, "available_qty": available}, "no_queue_capacity")
     filled_qty = min(requested, available)
+    if np.isclose(filled_qty, requested, rtol=1e-14, atol=0.0):
+        filled_qty = requested
+    if filled_qty < requested and order.tif is TimeInForce.FOK:
+        return _reject({**base, "available_qty": available}, "fok_requires_full_quantity")
+    reduce_only_capped = order.reduce_only and cfg.cap_reduce_only_to_position
     if filled_qty < requested and not cfg.allow_partial_fills and not reduce_only_capped:
         return _reject({**base, "available_qty": available}, "insufficient_queue_capacity")
 
     status = "partial" if filled_qty < requested else "filled"
-    accepted_order = order
-    if filled_qty != requested or ts != _utc_timestamp(order.timestamp):
-        metadata = {
-            **order.metadata,
-            "depth_original_qty": requested,
-            "depth_effective_timestamp": ts,
-            "depth_status": status,
-            "depth_model": cfg.depth_model,
-        }
-        accepted_order = replace(order, timestamp=ts, qty=float(filled_qty), metadata=metadata)
+    metadata = {
+        **order.metadata,
+        "depth_original_qty": requested,
+        "depth_effective_timestamp": ts,
+        "depth_status": status,
+        "depth_model": cfg.depth_model,
+    }
+    accepted_order = replace(order, timestamp=ts, qty=float(filled_qty), metadata=metadata)
 
     _commit_fill(state, accepted_order)
+    if np.isfinite(participation_cap):
+        state.participation_used[order.symbol] = used + filled_qty
     if accepted_order.tag:
         state.filled_tags.add(accepted_order.tag)
     if oco_group and _is_oco_exit(order) and cfg.cancel_oco_sibling_on_first_exit_fill:
@@ -339,7 +364,7 @@ def _evaluate_order(
         "reject_reason": "",
         "available_qty": float(available),
         "levels_consumed": int(depth_fill.levels_consumed),
-        "participation_cap_qty": float(depth_fill.participation_cap_qty),
+        "participation_cap_qty": float(participation_cap),
         "requested_notional": float(requested * depth_fill.fill_price),
         "filled_notional": float(filled_qty * depth_fill.fill_price),
     }
@@ -378,26 +403,24 @@ def _fillability(order: OrderIntent, bar: pd.Series) -> tuple[bool, float, str]:
     return False, np.nan, "unsupported_order_type"
 
 
-def _evaluate_depth_fill(order: OrderIntent, bar: pd.Series, cfg: NautilusExecutionDepthConfig) -> _DepthFill:
+def _evaluate_depth_fill(order, bar, cfg, quantity_limit, remaining) -> _DepthFill:
     if cfg.depth_model == "synthetic_book":
-        return _synthetic_book_fill(order, bar, cfg)
+        return _synthetic_book_fill(order, bar, cfg, min(quantity_limit, remaining))
 
     fillable, fill_price, reason = _fillability(order, bar)
     if not fillable:
         return _DepthFill(False, fill_price, reason, 0.0)
-    available = _available_qty(order, bar, cfg)
-    participation_cap = _participation_cap_qty(bar, cfg)
+    available = min(quantity_limit, max(0.0, remaining - cfg.queue_ahead_qty))
     return _DepthFill(
         fillable=True,
         fill_price=float(fill_price),
         reason="",
         available_qty=float(available),
         levels_consumed=1,
-        participation_cap_qty=participation_cap,
     )
 
 
-def _synthetic_book_fill(order: OrderIntent, bar: pd.Series, cfg: NautilusExecutionDepthConfig) -> _DepthFill:
+def _synthetic_book_fill(order, bar, cfg, target_qty) -> _DepthFill:
     eligible, executable_price, reason = _fillability(order, bar)
     if not eligible:
         return _DepthFill(False, executable_price, reason, 0.0)
@@ -414,11 +437,8 @@ def _synthetic_book_fill(order: OrderIntent, bar: pd.Series, cfg: NautilusExecut
         else:
             levels = tuple((price, qty) for price, qty in levels if price >= limit_price)
 
-    participation_cap = _participation_cap_qty(bar, cfg)
-    requested = float(order.qty)
-    target_qty = min(requested, participation_cap) if np.isfinite(participation_cap) else requested
     if target_qty <= 0.0:
-        return _DepthFill(True, executable_price, "", 0.0, participation_cap_qty=participation_cap)
+        return _DepthFill(True, executable_price, "", 0.0)
 
     remaining_queue = float(cfg.queue_ahead_qty)
     remaining = target_qty
@@ -445,14 +465,13 @@ def _synthetic_book_fill(order: OrderIntent, bar: pd.Series, cfg: NautilusExecut
             break
 
     if filled <= 0.0:
-        return _DepthFill(True, executable_price, "", 0.0, levels_consumed=consumed, participation_cap_qty=participation_cap)
+        return _DepthFill(True, executable_price, "", 0.0, levels_consumed=consumed)
     return _DepthFill(
         fillable=True,
         fill_price=float(notional / filled),
         reason="",
         available_qty=float(filled),
         levels_consumed=int(consumed),
-        participation_cap_qty=participation_cap,
     )
 
 
@@ -483,21 +502,6 @@ def _synthetic_book_levels(
         qty_multiplier = max(0.0, 1.0 + float(cfg.synthetic_depth_slope) * level)
         out.append((float(price), float(base_qty * qty_multiplier)))
     return tuple(out)
-
-
-def _available_qty(order: OrderIntent, bar: pd.Series, cfg: NautilusExecutionDepthConfig) -> float:
-    if cfg.max_participation_rate is None:
-        return float(order.qty)
-    volume = float(bar.get("volume", 0.0))
-    capacity = max(0.0, volume * float(cfg.max_participation_rate) - float(cfg.queue_ahead_qty))
-    return min(float(order.qty), capacity)
-
-
-def _participation_cap_qty(bar: pd.Series, cfg: NautilusExecutionDepthConfig) -> float:
-    if cfg.max_participation_rate is None:
-        return np.nan
-    volume = float(bar.get("volume", 0.0))
-    return max(0.0, volume * float(cfg.max_participation_rate))
 
 
 def _effective_timestamp(
