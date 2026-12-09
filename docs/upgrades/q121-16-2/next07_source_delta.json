@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.q121162.convergence_source_delta.v1",
   "base_commit": "08d2aa943cfbeef4061eb7d3acd60a8d5482f600",
-  "source_commit": "810fe945a48d4cdc6cbc39841176515e8fbbf550",
+  "source_commit": "e304689b411f9993de30b0819662f3dba19882cd",
   "scopes": [
     "src",
     "rust",
@@ -450,6 +450,10 @@
     "rust/crates/quantbt-execution/src/target.rs": [
       "2805f79274393b944b80c416bbae5190d5e68e6bf78b961d494c0f49fc868d3e",
       "ebdf7ed440d60811abb7df32135be763d0dd012269f49cfb31fe291b821285f9"
+    ],
+    "rust/crates/quantbt-execution/src/target_work_tests.rs": [
+      "b2b753648de41d65e73143b30f980d42b4f0964c55d7f72d6840313de8159881",
+      "a86a2569513da1895abcd8f7944df3e160e8ae286869742369746102e46c5a4d"
     ],
     "rust/native_event/src/carry_request.rs": [
       "6b77b3ec2ee4ab96e6ac58998bed21886a7e6592b5b042d085bda9b37fdd1526",
