@@ -88429,3 +88429,58 @@ có điều kiện theo claim đã công bố.
 [Sổ Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md) ·
 [Sổ RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md) ·
 [Sổ OMA](../docs/upgrades/oma/oma-12-report.md#next-07--đối-chiếu-phạm-vi-owner-trước-ci).
+
+
+<a id="next07-ep18-23-implementation"></a>
+### NEXT-07 · Hoàn tất local EP-18–EP-23
+
+**Scope đã duyệt và exit.** Sáu lỗi trong
+[biên nhận rà soát](#next07-endpoint-boundary-review-after-ep17) đạt
+`LOCAL_PASS_SCOPED`. Runtime `962b44da9dd1efc5b0e25ab943f4bc76da18787a`.
+Ứng viên cài đặt `2d66c816be43f5dee774c1d9f41eef53dbdcd799`, tree `6bee74ad7bf7039a3da339b7797b9356c7aa6dbc`.
+Dùng dữ liệu tổng hợp và một worker qua `primus-build`. Cổng hosted CI
+dùng SHA/tree sau commit biên nhận. [Guide NEXT-07](QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
+[Inventory](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/inventory.json) ·
+[Qualification](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/candidate/qualification.json).
+
+| Mục và owner | Kết quả chốt |
+| --- | --- |
+| **EP-18 · Q121/MAC** | Unit, notional và signal_notional đưa cùng snapshot vào sizing và kernel. Giữ quyền theo observed Close, wick và funding. Bar vắng chờ giá thật, High 160 vẫn thanh lý, funding debit 16 vào ledger. |
+| **EP-19 · Q121/OMA** | Raw range hoặc funding đi kèm prepared được kiểm ngay cả khi Close vắng. Overlay khớp dùng mark và mask gốc, overlay mâu thuẫn bị từ chối trước fill. V1 Python, V2/V4/V5 Python và Rust đạt. |
+| **EP-20 · Q121/MAC/RI** | Bốn policy Rust shared cho giảm thuần khi MMR 0 và vốn không dương. Ca NAV −120 và close có phí với NAV −6,4 giữ được sổ signed. Weight/fraction có tín hiệu khác 0 cần mẫu số vốn dương. Score/compact/audit và WorkCapture đạt đối chiếu. |
+| **EP-21 · OMA** | Wick thực dùng và giá khớp phải hữu hạn, dương. Low/High/Close hỏng, bid âm và NaN từ chối trước khi tiêu quota hoặc thay đổi vị thế. |
+| **EP-22 · OMA** | Synthetic book giữ lượng còn lại theo mức giá, symbol, phía và bar hiệu lực. Hai lệnh 2 lot lần lượt nhận 100,1 và 101,1. Lệnh dư bị từ chối và bar sau tái lập book. FOK hụt và preview all-or-none thất bại giữ depth còn lại. |
+| **EP-23 · OMA** | Reduce-only cap theo tồn kho. Khi partial tắt, book phải đủ lượng thực sự còn được giảm. Ca long 10, lệnh bán 6, capacity 3 bị từ chối. Ca tồn kho 3 với cùng capacity đóng hết. |
+
+Chốt policy bằng test cùng timestamp. Preflight xét package all-or-none
+trước lệnh lẻ. Synthetic book neo độ sâu suy ra vào request đầu tiên
+được nhận trên từng phía khi cấu hình bỏ trống độ sâu gốc. Queue ahead
+được trừ lúc khởi tạo book của phía đó. Bar hiệu lực mới tạo book mới.
+[Hợp đồng Nautilus](../docs/nautilus_backend.md) ·
+[Đối chứng policy](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/candidate/direct-run/oracles.json).
+
+**Nghiệm thu cài đặt.** Source đạt **511 ca**,
+Rust unit **1245 ca**. Wheel trực tiếp
+đạt **910** và wheel dựng từ sdist đạt **910**
+ca hồi quy. Mỗi role đạt **77/77 đối chứng** EP-18–EP-23 và **67/67**
+ca EP-08–EP-17. Hai core wheel trùng byte. Cả hai role dùng ELF
+`2fa00052cbc11e3a76486ac2e520e62c84715da3a21957171c7c534db6843bb3`. Rollback core về ứng viên EP-17 đạt ca positions
+và NAV với cùng ELF. Source guard kiểm 1.489 tệp và sáu tệp delta.
+[Direct JUnit](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/candidate/direct-run/roster.xml) ·
+[Sdist JUnit](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/candidate/rebuilt-run/roster.xml) ·
+[Source JUnit](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/source/initial.xml) ·
+[Rust](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/rust/tests-final.log) ·
+[Rollback](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/candidate/rollback.json).
+
+Mỗi role có 2 ca skip theo điều kiện fixture và
+1 ca route theo roster archive.
+[Roster chi tiết](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/candidate/direct-run/roster-result.json).
+
+**Tài nguyên và bàn giao.** RSS đỉnh 2,795,988 KiB.
+Cleanup thu hồi 697,839,616 byte và 8,678 inode,
+giữ input, log và artifact đã xác minh hash. Trình một gói duyệt push
+và chạy Core, Native Gate, Native Nightly, QMS Installed Candidate.
+Các gate venue, RI và phát hành tiếp tục theo từng claim trong sổ
+nghiệm thu.
+[Biên nhận cleanup](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/candidate/cleanup.json) ·
+[Gói CI](../.maturin/next-07/pre-ci-endpoint-ep18-23-001/ci-submission.json).
