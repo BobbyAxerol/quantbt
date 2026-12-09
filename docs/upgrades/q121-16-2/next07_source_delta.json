@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.q121162.convergence_source_delta.v1",
   "base_commit": "08d2aa943cfbeef4061eb7d3acd60a8d5482f600",
-  "source_commit": "3a474c9e2ec9ff4a7d3cec35518b2dbed1c6ddb8",
+  "source_commit": "b8b471363b14a62d3e7f4c457f4aae99ad9cab90",
   "scopes": [
     "src",
     "rust",
@@ -637,7 +637,7 @@
     ],
     "src/quantbt/backends/native_event.py": [
       "5fb230fd09af734094996b94675ee05e3205a9d0b59a215ec0053c8757fd7fb7",
-      "153182d2344742af3e49f0f8cbe4a329d306c62f02a6f6dd7728bb422c34337d"
+      "f0c9b2bb3108cfaa04fd4a56ce192f2419890abb3f58713b43a52728dfa13b87"
     ],
     "src/quantbt/backends/native_event_chronological.py": [
       "ac68f353ce8166c372251b81cc6144bc49d296d86510e2dd7172a8ab56804cf7",
@@ -825,7 +825,7 @@
     ],
     "src/quantbt/core/order_compiler.py": [
       "4d183d18f8af880d977f9cff35a9ff85211cc6fc3873af4cb69624df29a0a398",
-      "6a30be2d5d4c2d85884b55e8b5db60082818c320e258d4bbe2ff55e96f530727"
+      "712d6cfa32a846486e63c8b7f984e50c445d798c04be585fadd7c406f0b9bbcb"
     ],
     "src/quantbt/core/order_contingent.py": [
       "29bcf4474094c348612abbe5cc9e4bdd49845d9dcb466462af3da1a5a3d1eaef",
