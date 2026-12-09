@@ -88942,3 +88942,48 @@ riêng theo từng claim. [Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STA
 `3a2389c`. Đối chiếu Core CI, Native Gate, Native Nightly và QMS
 Installed Candidate trên cùng SHA/tree, kèm bằng chứng của các claim
 RI áp dụng. [Gói CI](../.maturin/next-07/post-ep33-local-review-002/ci-submission.json).
+
+<a id="next07-ep34-38-interaction-review"></a>
+
+### NEXT-07 · Rà tổ hợp parent, OCO, FOK và REPLACE trước CI
+
+**Mục tiêu và trạng thái.** `REVIEW_COMPLETE_REMEDIATION_OPEN`. Rà tính
+nhất quán của lệnh con, lot đã khớp, phí, vị thế và NAV trên ứng viên
+`81b670c09bcf0b027488d53ddf80064d7cfa1d74`, tree
+`dc91bc0fd78df48a6dad63e3ac759b7ea3c125d5`. Dùng lại wheel trực tiếp,
+wheel dựng từ sdist và cùng native ELF đã ghim. Tips Q121 `95d4679`,
+RI `3000958`, OMA `26aaa56`, MAC `f83590b` đã đối chiếu theo merge base.
+Inventory ghi phạm vi đối chiếu ở từng nhánh. [Guide Q121 V1.4](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Audit same-bar](../docs/upgrades/q121-16/TP_LIMIT_MATCHER_AUDIT_REPORT.md) ·
+[Scope Nautilus vertices](../docs/upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_REPORT.md) ·
+[Inventory SHA và overlap](../.maturin/next-07/post-ep33-interaction-review-001/inventory.json).
+
+| ID, mức và owner | Evidence trên hai wheel | Exit đề xuất |
+| --- | --- | --- |
+| **EP-34 · P1 · OMA/Q121** | Legacy depth nhận IOC/FOK exit dựa trên fill dự phóng của MARKET parent. Native trả `DENIED` cho entry nhưng exit vẫn bán **1 @110**, để short **−1** và NAV **1.009,9802**. Đối chứng không depth giữ flat và NAV **1.000**. Entry được native khớp hợp lệ đóng hết trên cả hai route. [Bind parent](../src/quantbt/adapters/nautilus/package_admission.py#L39) · [Submit](../src/quantbt/adapters/nautilus/backend.py#L583) | Nối parent đã được native commit qua cả lệnh depth projected và resting. Kiểm parent bị loại từ preflight, native từ chối, native fill đúng trước con, IOC/FOK quá clock, OCO và client order map. Ca từ chối giữ cash, phí và vị thế. |
+| **EP-35 · P1 · Q121/MAC/OMA, RI đọc ledger** | Converter tra parent tag dùng chung. Hai package cùng instrument nhưng khác ID làm TP của lệnh chưa khớp đóng vị thế khác ở **105** thay cho **110**, NAV V4/V5 **2.504,795** so với **2.509,790**. Khi parent của instrument kia còn treo, TP đúng bị mất trên cả raw/prepared, Python/Rust và Candle V1/V2. ID parent tường minh cũng bị ánh xạ sang lệnh khác có tag trùng. [Converter](../src/quantbt/core/orders.py#L314) | Ưu tiên ID tường minh. Resolve tag theo đúng scope của instrument, strategy và package. Từ chối tham chiếu mơ hồ trước khi mở owner. Kiểm đảo thứ tự, hai instrument, hai package cùng instrument, parent chưa khớp, raw/prepared và các output phí/NAV. |
+| **EP-36 · P1 · OMA/Q121** | Candle V1/V2 tự hạ reduce-only FOK từ **2 xuống 1** rồi báo khớp. Có ở MARKET/LIMIT, long/short và sau IOC khớp một phần trên V2. NAV giảm từ oracle **2.499,982** về **2.499,964** và mất vị thế **1 lot** đáng lẽ còn. FOK đủ lượng và IOC cap đều có đối chứng đạt. [Typed submit](../src/quantbt/adapters/nautilus/owned_cycles.py#L186) | So toàn lượng trên lot lattice với tồn kho thực ở clock có quyền thực thi. FOK thiếu lượng ghi lý do và giữ prefix ledger. Kiểm phần tồn kho thay đổi giữa submit/trigger của conditional FOK trong profile được nhận và giữ guard cho route thiếu authority. |
+| **EP-37 · P2 · OMA/Q121** | Preflight cho FOK **0,3** tại volume **0,29999999999999993** do `isclose`, cả một lệnh và hai lệnh ngược phía **0,1 + 0,2**. Native chạy lượng vượt cap đã khai. Exact cap **0,3** và phía trên đều đạt. [Immediate cap](../src/quantbt/core/execution_depth.py#L373) | Chứng minh cap theo giá trị thập phân, chỉ commit lượng đủ quyền. Kiểm đủ và thiếu một ULP, gross hai phía, FOK từ chối để lại capacity và all-or-none rollback. |
+| **EP-38 · Cần chốt ingress · OMA/Q121** | Candle V1/V2 ACK hủy lệnh cũ rồi từ chối `REPLACE` có parent khác instrument với `PARENT_OWNER_OR_ID`. Lệnh cũ mất fill **1 @90** và NAV còn **2.500** thay vì **2.509,982** ở đối chứng. [Replace](../src/quantbt/adapters/nautilus/owned_cycles.py#L137) · [Hợp đồng cancel/reprice](../docs/upgrades/q121-16/OWNED_NAUTILUS_SOURCE_REPORT.md) | Đề xuất kiểm owner và quan hệ parent có thể xác định tại ingress trước yêu cầu hủy. Giữ ACK gốc khi thay hợp lệ và ghi semantics riêng cho lỗi venue sau ACK. Kiểm lệnh cũ, alias, later fill, phí và vị thế. |
+
+**Biên nhận của lượt rà.** Hai bản cài cho cùng kết quả từng ca. Mỗi bản
+có **113 ca**, gồm 72 đối chứng đạt, 39 ca lệch thuộc EP-34–EP-37 và
+hai quan sát REPLACE thuộc EP-38. ABI 0.5 và 0.4 compat đều giữ chuỗi
+NAV 1.040, 1.050, 1.050, 1.040 khi chạy hai tape và đổi descriptor
+ngoài runner. Các lượt setup giữ lỗi tham số profile và fixture account.
+Chạy offline một worker, một luồng số, budget 180 giây mỗi probe,
+256 MiB tăng thêm, dự phòng 5 GiB và 100.000 inode. RSS đỉnh
+473.812 KiB ở roster hoàn tất. Cleanup thu hồi 48.562.176 byte,
+1.903 inode và kiểm lại 35 file giữ lại.
+[Biên nhận và oracle](../.maturin/next-07/post-ep33-interaction-review-001/review.json) ·
+[Cleanup](../.maturin/next-07/post-ep33-interaction-review-001/baseline/cleanup.json).
+
+**Gói sửa trình duyệt trước CI.** Chốt EP-34–EP-36 trước. Kiểm EP-37
+cùng preflight và transaction dùng chung physical depth. Duyệt ranh giới
+từ chối trước hủy của EP-38 trong cùng gói. Chạy lại 113 ca cùng roster
+chịu ảnh hưởng trên hai bản cài, đối chiếu fill, fees, vị thế, NAV,
+biên nhận lifecycle và rollback. Ghi từng gap theo ID, owner, route,
+clock, artifact và exit trước khi ghim SHA/tree mới. Gói CI
+`81b670c` giữ làm biên nhận mốc đã rà. Đề xuất dùng ứng viên kế tiếp
+sau exit của gói này cho cổng CI. [Gói CI mốc trước](../.maturin/next-07/post-ep33-local-review-002/ci-submission.json).
