@@ -74,10 +74,10 @@ NEXT_RELEASE_SOURCE_CHANGES = frozenset({
     "src/quantbt/planning/point_risk.py",
 })
 RELEASE_SOURCE_COMMIT = "08d2aa943cfbeef4061eb7d3acd60a8d5482f600"
-CURRENT_SOURCE_COMMIT = "fc32af1b19976509fda08ed9b3a6a99726a08bae"
+CURRENT_SOURCE_COMMIT = "9e8b53ed8025dbf27b6f1a20d8022b751561fcb0"
 CURRENT_PAIR = ("1.3.0", "0.4.5")
 NEXT07_SOURCE_DELTA = "docs/upgrades/q121-16-2/next07_source_delta.json"
-NEXT07_SOURCE_DELTA_SHA256 = "52751c630f59e0038b453eaa6f718122c2ddd994d0a6d75b17ca71cb486e983c"
+NEXT07_SOURCE_DELTA_SHA256 = "d2c02566e546b6d4b8c530b8f0391ed29682b1254efd77b5dd59aab6c739148d"
 RELEASE_IDENTITY_CHANGES = frozenset({
     "contracts/generated_product_manifest.json",
     "contracts/generated_public_api_inventory.json",
