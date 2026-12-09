@@ -1,6 +1,7 @@
 """Reconcile Nautilus package preflight with actual execution receipts."""
 
 from collections import Counter, defaultdict
+from fractions import Fraction
 from math import fsum, isfinite
 
 import numpy as np
@@ -85,11 +86,36 @@ def _comparison_status(order, symbol, fills, unavailable, binding):
     if any(fill["timestamp"] < expected_clock or (must_match_clock and fill["timestamp"] != expected_clock)
            for fill in fills):
         return "clock_diff"
+    quantity_status = _submitted_quantity_status(binding, fills)
+    if quantity_status is not None:
+        return quantity_status
     if delegated:
         return "native_lifecycle"
     if not all(isfinite(float(order[field])) and float(order[field]) > 0. for field in ("filled_qty", "fill_price")):
         return "insufficient_evidence"
     return "matched"
+
+
+def _submitted_quantity_status(binding, fills):
+    if binding is None:
+        return None
+    fok = str(binding.get("tif")).lower() == "fok"
+    submitted = binding.get("native_submitted_quantity")
+    if fok and pd.isna(submitted):
+        # In older reports an admitted FOK's prepared lots are its full request.
+        submitted = binding.get("native_lot_quantity")
+    if pd.isna(submitted):
+        return None
+    try:
+        requested = Fraction(str(submitted))
+        filled = sum(Fraction(str(fill["qty"])) for fill in fills)
+    except (ValueError, ZeroDivisionError):
+        return "insufficient_evidence"
+    if requested <= 0:
+        return "insufficient_evidence"
+    if filled > requested or (fok and filled != requested):
+        return "quantity_diff"
+    return None
 
 
 def _comparison_row(number, order, symbol, client_id, fills, status):

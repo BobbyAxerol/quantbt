@@ -244,7 +244,8 @@ class NautilusBacktestEngine:
         else:
             quantities = prepare_package_quantities(orders, frames, instruments)
         depth_admission = None
-        if any("_native_immediate_depth" in order.metadata for order in orders):
+        if any("_native_immediate_depth" in order.metadata or "_native_depth_binding" in order.metadata
+               for order in orders):
             depth_admission = NativeImmediateDepth(tuple(orders), frames, instrument_ids)
         package_orders = _orders_payload(
             orders, instrument_ids=instrument_ids, native_quantities=quantities, legacy_parents=legacy_parents,

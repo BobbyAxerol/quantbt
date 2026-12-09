@@ -89340,3 +89340,37 @@ của CI theo các route đã kiểm. Hai quyết định profile cần chốt r
 khi mở rộng claim legacy.
 [Biên nhận profile](../.maturin/next-07/post-ep40-local-review-002/candidate/direct-run/review.json) ·
 [Gói CI](../.maturin/next-07/post-ep40-local-review-002/ci-submission.json).
+
+<a id="next07-native-depth-revision-quantity-audit"></a>
+
+#### NEXT-07 · Đối chứng roster, lượng receipt và REPLACE sau lượt rà clock
+
+**Goal.** Rà `de60880` trên hai wheel và kiểm các ràng buộc của gói
+EP-26, EP-38, EP-40 đã duyệt. Mỗi wheel tái hiện **15** ca lệch và
+**13** ca đối chứng đúng. Q121 và OMA giữ admission và lifecycle.
+RI đọc quantity đã gửi và fill thực từ cùng native binding.
+[Guide Q121 §10B](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10) ·
+[Hợp đồng Nautilus](../docs/nautilus_backend.md) ·
+[Handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh) ·
+[Inventory và overlap](../.maturin/next-07/post-depth-clock-review-001/inventory.json) ·
+[Baseline direct](../.maturin/next-07/post-depth-clock-review-001/baseline/direct.json) ·
+[Baseline sdist](../.maturin/next-07/post-depth-clock-review-001/baseline/rebuilt.json).
+
+| Phần giao và owner | Evidence và exit |
+| --- | --- |
+| EP-40 · OMA/Q121 | Hai roster qua preflight riêng có thể vượt cap chung sau khi native ghi fill, kể cả khi index nguồn không trùng. Giảm volume của bar đã dùng ở preflight cũng gây dừng sau posting. Ghim thành viên, thứ tự và OHLCV ở clock cùng budget. Từ chối roster hoặc bar thay đổi trước khi tạo native owner. Kiểm lại preflight chung và bar ngoài clock đó. |
+| EP-26 · OMA/RI | Reader vẫn báo `native_lifecycle` cho FOK gửi 1 nhưng receipt chỉ có 0,5, và cho receipt khớp 1,25. Khi có lượng gửi, đối chiếu số thực theo native binding và báo `quantity_diff`. Giữ IOC/GTC partial hợp lệ, FOK đủ lượng qua nhiều receipt và hồ sơ cũ thiếu trường này. |
+| EP-38 · OMA/Q121 | Bốn nhánh refusal do policy conflict, group đã đóng, thiếu quyền adopt hoặc reversal bị cấm làm mất working order. Dùng chung quy tắc admission để chặn trước cancel. Kiểm cả replace hợp lệ và ca lease chưa có vị thế có thể đổi policy khi hủy lệnh cuối. |
+
+Đối chiếu Q121 `95d4679`, RI `3000958`, OMA `26aaa56` và MAC
+`f83590b`. Cùng nguồn native ghi fill và phí. Consumer kiểm lượng theo
+đúng order đã gửi. Profile STOP direct và GTC netting giữ phạm vi
+quyết định ở lượt trước.
+
+Exit gồm đối chứng source, wheel trực tiếp và wheel từ sdist trên cùng
+ELF. Chạy lại roster chịu ảnh hưởng, biên nhận cũ, source guard và
+rollback. Chạy synthetic offline với một worker và một luồng số qua
+`primus-build`. Budget 1 GiB tăng thêm, 5 GiB dự phòng và 100.000
+inode. Mỗi probe hoặc lượt đóng gói tối đa 180 giây, mỗi suite 360
+giây. Ghi cleanup trước exit và ghim lại gói CI theo SHA/tree mới.
+[Inventory thực hiện](../.maturin/next-07/post-depth-clock-review-002/inventory.json).

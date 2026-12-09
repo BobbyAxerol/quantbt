@@ -8,9 +8,12 @@ before a heavier event backend is used.
 
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from fractions import Fraction
+from hashlib import sha256
+import json
 from math import nextafter
 from typing import Dict, Iterable, Optional, Sequence, Tuple
 
@@ -202,6 +205,12 @@ def simulate_nautilus_order_package_depth(
         rows.append(evaluated.row)
         if evaluated.accepted_order is not None:
             accepted.append(evaluated.accepted_order)
+
+    if immediate:
+        bindings = _native_depth_admission_bindings(accepted, frames)
+        for index, binding in bindings.items():
+            order = accepted[index]
+            accepted[index] = replace(order, metadata={**order.metadata, "_native_depth_binding": binding})
 
     order_report = pd.DataFrame(rows, columns=_ORDER_REPORT_COLUMNS)
     package_report = pd.DataFrame(package_rows, columns=_PACKAGE_REPORT_COLUMNS)
@@ -685,6 +694,58 @@ def _native_immediate_depth(singles, groups, cfg) -> set[int]:
         and item.effective_timestamp >= first_by_symbol[item.order.symbol]
         and (item.order.tif is not TimeInForce.GTC or item.order.order_type is OrderType.MARKET)
     }
+
+
+_DEPTH_BINDING_FIELDS = (
+    "depth_order_index", "depth_original_qty", "depth_status", "depth_parent_index",
+    "depth_max_participation_rate", "_native_immediate_depth", "structured_type",
+    "package_id", "package_type", "leg_role", "oco_group_id", "parent_tag", "target_units",
+)
+
+
+def _native_depth_admission_bindings(
+    orders: Sequence[OrderIntent], frames: Dict[str, pd.DataFrame],
+) -> dict[int, str]:
+    """Identify each instrument's shared depth roster and its observed bars."""
+    clocks: dict[str, set[pd.Timestamp]] = defaultdict(set)
+    stamps = [_utc_timestamp(order.timestamp) for order in orders]
+    for order, stamp in zip(orders, stamps, strict=True):
+        if "_native_immediate_depth" in order.metadata:
+            clocks[order.symbol].add(stamp)
+    last_clock = {symbol: max(bars) for symbol, bars in clocks.items()}
+    members: dict[str, list[int]] = defaultdict(list)
+    for index, (order, stamp) in enumerate(zip(orders, stamps, strict=True)):
+        symbol = order.symbol
+        if symbol not in last_clock:
+            continue
+        may_rest = ((order.order_type is not OrderType.MARKET and order.tif is TimeInForce.GTC)
+                    or order.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT))
+        if stamp in clocks[symbol] or (may_rest and stamp <= last_clock[symbol]):
+            members[symbol].append(index)
+
+    bindings = {}
+    for symbol, indices in members.items():
+        roster = []
+        for index in indices:
+            order = orders[index]
+            if order.metadata.get("depth_order_index") is None:
+                raise ValueError("orders sharing native depth capacity require a common package preflight")
+            roster.append((
+                stamps[index].value, order.side, order.order_type, order.tif, order.qty,
+                order.price, order.trigger_price, order.reduce_only, order.order_id, order.tag,
+                tuple(order.metadata.get(name) for name in _DEPTH_BINDING_FIELDS),
+            ))
+        bar_clocks = sorted(clocks[symbol])
+        frame = frames[symbol]
+        if not frame.index.is_unique or not all(stamp in frame.index for stamp in bar_clocks):
+            raise ValueError("native depth binding requires a unique observed bar at every submission clock")
+        bars = frame.loc[bar_clocks, ["open", "high", "low", "close", "volume"]].to_numpy(dtype=float)
+        observations = [(stamp.value, tuple(float(value).hex() for value in bar))
+                        for stamp, bar in zip(bar_clocks, bars, strict=True)]
+        payload = json.dumps((symbol, roster, observations), sort_keys=True, separators=(",", ":"), default=str)
+        binding = sha256(payload.encode()).hexdigest()
+        bindings.update(dict.fromkeys(indices, binding))
+    return bindings
 
 
 def _bind_native_lifecycle(

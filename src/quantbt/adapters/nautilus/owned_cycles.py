@@ -155,6 +155,21 @@ class NautilusOwnedCycles:
         if (not waiting and command.reduce_only and command.tif is TimeInForce.FOK
                 and self._refuse_insufficient_fok(command, self._reducible_quantity(command))):
             return False
+        key = identity(command)
+        lease = self.cycles.get(key)
+        quantity = 0.
+        if not command.reduce_only and (lease is not None or command.owned_protection is not None):
+            quantity = self.inventory.quantity(command.strategy_id, self.columns[command.symbol])
+        if (lease is not None and not quantity and not lease.entered and target.order is not None
+                and key == identity(target.command) and not target.command.reduce_only
+                and not self._has_live_entry(key, excluding=target)):
+            # The native cancel callback retires an unentered lease when its
+            # last working entry goes away.
+            lease = None
+        refusal = self._cycle_refusal(command, quantity, lease)
+        if refusal is not None:
+            self._reject(command, refusal)
+            return False
         self.replacing.update(target.aliases)
         try:
             self.cancel(target,command)
@@ -192,21 +207,42 @@ class NautilusOwnedCycles:
             return None, 'PARENT_UNFILLED_TERMINAL'
         return facts, None
 
+    def _has_live_entry(self, key, *, excluding=None):
+        return any(
+            state is not excluding and identity(state.command) == key
+            and not state.command.reduce_only and self.live(state)
+            for state in self.states
+        )
+
+    def _cycle_refusal(self, command, quantity, lease, *, role=None):
+        if (*identity(command), command.group_id) in self.closed_groups:
+            return 'CLOSED_CYCLE'
+        if role is not None or command.reduce_only:
+            return None
+        if lease is not None and lease.closing:
+            return 'CYCLE_CLOSING'
+        policy = command.owned_protection
+        if policy is None:
+            return None
+        if lease is not None and policy != lease.policy:
+            return 'POLICY_CONFLICT'
+        if lease is None and quantity and not policy.adopt_inventory:
+            return 'ADOPTION_REQUIRED'
+        if quantity * command.side.sign < 0. and not policy.allow_reversal:
+            return 'REVERSAL_NOT_ALLOWED'
+        return None
+
     def _place(self,c,*,aliases=(),role=None):
         key=identity(c);col=self.columns[c.symbol];quantity=self.inventory.quantity(c.strategy_id,col)
-        if (c.symbol,c.strategy_id,c.group_id) in self.closed_groups:
-            self._reject(c,'CLOSED_CYCLE');return
         lease=self.cycles.get(key);policy=c.owned_protection
+        refusal = self._cycle_refusal(c, quantity, lease, role=role)
+        if refusal is not None:
+            self._reject(c, refusal)
+            return
         new_lease=None
-        if role is None and not c.reduce_only:
-            if lease is not None and lease.closing:self._reject(c,'CYCLE_CLOSING');return
-            if policy is not None:
-                if lease is not None and policy!=lease.policy:self._reject(c,'POLICY_CONFLICT');return
-                if lease is None:
-                    if quantity and not policy.adopt_inventory:self._reject(c,'ADOPTION_REQUIRED');return
-                    lease=_Cycle(policy,c,entered=bool(quantity),sign=1 if quantity>0 else -1 if quantity<0 else c.side.sign)
-                    new_lease=lease
-                if quantity*c.side.sign<0 and not policy.allow_reversal:self._reject(c,'REVERSAL_NOT_ALLOWED');return
+        if role is None and not c.reduce_only and policy is not None and lease is None:
+            lease = _Cycle(policy, c, entered=bool(quantity), sign=1 if quantity > 0 else -1 if quantity < 0 else c.side.sign)
+            new_lease = lease
         adopted=bool(role and lease is not None and lease.policy.adopt_inventory and quantity)
         parent, refusal = self._parent_link(c, aliases=aliases, adopted=adopted)
         if refusal is not None:
@@ -527,7 +563,7 @@ class NautilusOwnedCycles:
                             if identity(state.command)==key and self.live(state):
                                 if state.command.group_id is not None:self.closed_groups.add((symbol,owner,state.command.group_id))
                                 self.cancel(state)
-                    elif not any(identity(s.command)==key and not s.command.reduce_only and self.live(s) for s in self.states):
+                    elif not self._has_live_entry(key):
                         del self.cycles[key]
                     return
                 lease.entered=True;sign=1 if q>0 else -1

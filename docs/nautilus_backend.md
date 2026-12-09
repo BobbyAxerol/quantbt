@@ -236,6 +236,8 @@ Parity audit:
   wrong instruments or sides, and clock mismatches fail the comparison.
   Archives require a unique symbol, side and clock when native IDs are absent.
   Ambiguous or incomplete receipts report `insufficient_evidence`.
+  A fill above the recorded native submission or a partial FOK receipt reports
+  `quantity_diff` when the requested quantity is available.
   Deferred orders with no preflight fill projection report
   `native_lifecycle_unmodeled`; the row still carries its actual receipts.
 - The table includes requested quantity/price, fill price, fee, position after
@@ -308,7 +310,10 @@ synthetic depth on the executed side. An unfilled or denied IOC/FOK leaves
 capacity available at that clock. The first actual exit fill cancels its
 sibling. Nautilus supplies the execution price, fill quantity, fee and time.
 Orders that share an active native-time depth budget must go through a common
-package preflight. A projected conditional IOC/FOK must terminate at its
+package preflight. The adapter verifies the admitted roster and observed
+OHLCV at the shared clocks before starting Nautilus. Re-run preflight from
+the original intents when composing the roster or changing one of those bars.
+A projected conditional IOC/FOK must terminate at its
 effective bar, including a stop whose prior wick gave it modeled eligibility.
 Direct standalone stops use the native trigger and TIF contract.
 
@@ -338,9 +343,11 @@ on the native lot lattice against actual strategy inventory at submission.
 An insufficient request produces a lifecycle refusal with both quantities.
 Conditional reduce-only FOK requires trigger-time inventory authority and
 is refused at admission. A replacement with invalid parent ownership, a
-cycle through waiting children, an elapsed GTD deadline, or insufficient
-actual quantity for an immediately eligible reduce-only FOK is refused before requesting
-cancellation of the working order. If a replacement waits for an independent
+cycle through waiting children, an elapsed GTD deadline, insufficient
+actual quantity for an immediately eligible reduce-only FOK, or a known
+owned-cycle refusal is rejected before requesting cancellation of the working
+order. Canceling the last entry of an unentered cycle can release its
+policy for a valid replacement. If a replacement waits for an independent
 parent, its reduce-only quantity is checked at actual activation. Valid
 revisions use the native cancel acknowledgment before submission of the
 replacement.

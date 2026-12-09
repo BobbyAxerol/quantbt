@@ -26,6 +26,7 @@ from quantbt import (
 )
 from quantbt.adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
 from quantbt.core.execution_depth import require_resting_participation
+from quantbt.core.owned_protection import OwnedProtectionV2
 from quantbt.core.structured_orders import build_bracket_order_plan
 from quantbt.reporting.parity import build_nautilus_depth_execution_report
 
@@ -667,6 +668,79 @@ def test_unbound_order_cannot_join_an_active_package_depth_budget(resting):
     assert result.equity.iloc[-1] == pytest.approx(999.964)
 
 
+@pytest.mark.parametrize("padding", [0, 3])
+def test_joining_preflight_outputs_cannot_bypass_a_bound_depth_roster(padding):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    clock = frame.index[2]
+    frame.loc[clock, ["high", "volume"]] = (110., 40.)
+    data = {BTC: frame}
+    bracket = _manual_legacy_ioc_bracket(frame)
+    follow = OrderIntent(clock, BTC, OrderSide.BUY, OrderType.MARKET, 1., tif=TimeInForce.IOC)
+    config = NautilusExecutionDepthConfig(max_participation_rate=.025)
+    main = simulate_nautilus_order_package_depth(bracket, data, config, _native_lifecycle=True)
+    before_history = replace(follow, timestamp=frame.index[0] - pd.Timedelta(hours=1))
+    independent = simulate_nautilus_order_package_depth(
+        (before_history,) * padding + (follow,), data, config, _native_lifecycle=True,
+    )
+    assert independent.orders[0].metadata["depth_order_index"] == padding
+    with pytest.raises(ValueError, match="same roster and bars") as refusal:
+        _adapter().run_order_packages(data, main.orders + independent.orders)
+    assert not hasattr(refusal.value, "quantbt_nautilus_partial")
+
+    joined = simulate_nautilus_order_package_depth((*bracket, follow), data, config, _native_lifecycle=True)
+    result = _adapter().run_order_packages(data, joined.orders)
+    assert result.positions.iloc[-1, 0] == 0.
+    assert result.equity.iloc[-1] == pytest.approx(999.964)
+
+
+@pytest.mark.parametrize("change_bound_volume", [False, True])
+def test_shared_depth_preflight_binds_the_observed_bar_before_posting(change_bound_volume):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[2], ["high", "volume"]] = (110., 80.)
+    group = OrderIntent(
+        frame.index[2], BTC, OrderSide.BUY, OrderType.MARKET, 2., tif=TimeInForce.IOC,
+        metadata={"package_type": "basket_package", "package_id": "group"},
+    )
+    admitted = simulate_nautilus_order_package_depth(
+        (*_manual_legacy_ioc_bracket(frame), group), {BTC: frame},
+        NautilusExecutionDepthConfig(max_participation_rate=.025, all_or_none_packages=True),
+        _native_lifecycle=True,
+    )
+    assert admitted.package_report["status"].tolist() == ["accepted"]
+    updated = frame.copy()
+    updated.loc[updated.index[2 if change_bound_volume else 4], "volume"] = 40.
+    if change_bound_volume:
+        with pytest.raises(ValueError, match="same roster and bars") as refusal:
+            _adapter().run_order_packages({BTC: updated}, admitted.orders)
+        assert not hasattr(refusal.value, "quantbt_nautilus_partial")
+    else:
+        result = _adapter().run_order_packages({BTC: updated}, admitted.orders)
+        assert result.positions.iloc[-1, 0] == 3.
+        assert result.equity.iloc[-1] == pytest.approx(999.946)
+
+
+def test_projected_groups_cannot_drop_the_orders_that_bind_their_shared_depth():
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[2], ["high", "volume"]] = (110., 80.)
+    group = OrderIntent(
+        frame.index[2], BTC, OrderSide.BUY, OrderType.MARKET, 2., tif=TimeInForce.IOC,
+        metadata={"package_type": "basket_package", "package_id": "group"},
+    )
+    admitted = simulate_nautilus_order_package_depth(
+        (*_manual_legacy_ioc_bracket(frame), group), {BTC: frame},
+        NautilusExecutionDepthConfig(max_participation_rate=.025, all_or_none_packages=True),
+        _native_lifecycle=True,
+    )
+    projected_only = tuple(order for order in admitted.orders if order.metadata["depth_status"] == "filled")
+    assert len(projected_only) == 2
+    with pytest.raises(ValueError, match="same roster and bars") as refusal:
+        _adapter().run_order_packages({BTC: frame}, projected_only)
+    assert not hasattr(refusal.value, "quantbt_nautilus_partial")
+
+
 @pytest.mark.parametrize("kind", [OrderType.STOP_MARKET, OrderType.STOP_LIMIT])
 @pytest.mark.parametrize("tif", [TimeInForce.IOC, TimeInForce.FOK, TimeInForce.GTC])
 def test_projected_conditional_tif_respects_the_effective_bar(kind, tif):
@@ -718,6 +792,55 @@ def test_depth_readback_uses_bound_tif_to_verify_the_receipt_clock(tif, later):
     assert report["comparison_status"].tolist() == ["matched", exit_status]
 
 
+@pytest.mark.parametrize("tif", [TimeInForce.IOC, TimeInForce.FOK, TimeInForce.GTC])
+@pytest.mark.parametrize("quantity", [1., .5, 1.25])
+def test_depth_readback_validates_actual_quantity_against_the_native_submission(tif, quantity):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[2], ["high", "close"]] = 110.
+    entry, tp, _ = _manual_legacy_ioc_bracket(frame)
+    projected = simulate_nautilus_order_package_depth(
+        (entry, replace(tp, tif=tif)), {BTC: frame}, _native_lifecycle=True,
+    )
+    result = _adapter().run_order_packages(
+        {BTC: frame}, projected.orders, params={"nautilus_depth_order_report": projected.order_report},
+    )
+    facts = result.metadata["nautilus_execution_facts_v1"]
+    filled_entry, filled_exit = facts.rows
+    readback = replace(result, metadata={
+        **result.metadata, "nautilus_execution_facts_v1": replace(
+            facts, rows=(filled_entry, replace(filled_exit, signed_quantity=-quantity)),
+        ),
+    })
+    report = build_nautilus_depth_execution_report(readback)
+    mismatch = quantity > 1. or (tif is TimeInForce.FOK and quantity != 1.)
+    assert report["comparison_status"].tolist() == [
+        "matched", "quantity_diff" if mismatch else "native_lifecycle",
+    ]
+
+
+def test_depth_readback_adds_multiple_exact_fok_receipts_on_the_native_lattice():
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[2], ["high", "close"]] = 110.
+    entry, tp, _ = _manual_legacy_ioc_bracket(frame)
+    projected = simulate_nautilus_order_package_depth(
+        (entry, replace(tp, qty=.3, tif=TimeInForce.FOK)), {BTC: frame}, _native_lifecycle=True,
+    )
+    result = _adapter().run_order_packages(
+        {BTC: frame}, projected.orders, params={"nautilus_depth_order_report": projected.order_report},
+    )
+    facts = result.metadata["nautilus_execution_facts_v1"]
+    filled_entry, filled_exit = facts.rows
+    split = replace(facts, rows=(filled_entry, replace(filled_exit, signed_quantity=-.1),
+                    replace(filled_exit, signed_quantity=-.2, trade_id=filled_exit.trade_id + "-next")),
+                    observed_count=3)
+    readback = replace(result, metadata={**result.metadata, "nautilus_execution_facts_v1": split})
+    report = build_nautilus_depth_execution_report(readback)
+    assert report["comparison_status"].tolist() == ["matched", "native_lifecycle"]
+    assert report["receipt_count"].tolist() == [1, 2]
+
+
 def _vertex_profile(index, version, *, symbols=1, first_open_size=10.):
     opening = tuple((index - pd.Timedelta(hours=1)).as_unit("ns").asi8)
     clock = ChronologicalOHLCV1(opening, "OHLC")
@@ -765,6 +888,58 @@ def test_vertex_expired_gtd_replacement_leaves_working_order(version, expired):
         assert result.equity.iloc[-1] == pytest.approx(2504.981)
     assert [(f.order_id, f.qty, f.price) for f in result.fills] == [expected]
     assert result.positions.iloc[-1, 0] == 1.
+
+
+@pytest.mark.parametrize("version", [1, 2])
+@pytest.mark.parametrize("cause", [
+    "policy-conflict", "same-policy", "closed-group", "adoption-required",
+    "reversal-forbidden", "dormant-change", "dormant-with-peer",
+])
+def test_vertex_replace_runs_owned_admission_before_canceling(version, cause):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[4], "low"] = 89.
+    policy = OwnedProtectionV2(take_profit_pct=.30)
+    other_policy = OwnedProtectionV2(take_profit_pct=.40)
+    entry = OrderCommand(frame.index[1], symbol=BTC, side=OrderSide.BUY, qty=1., order_type=OrderType.MARKET,
+                         order_id="entry", tif=TimeInForce.IOC, strategy_id="owner", group_id="cycle",
+                         owned_protection=policy)
+    working = replace(entry, timestamp=frame.index[2], price=90., order_id="working",
+                      order_type=OrderType.LIMIT, tif=TimeInForce.GTC, group_id="fresh", owned_protection=None)
+    replacement = replace(working, timestamp=frame.index[3], price=95., order_id="revision",
+                          target_order_id="working", action=OrderAction.REPLACE, owned_protection=policy)
+    flatten = replace(entry, timestamp=frame.index[2], order_id="flatten", side=OrderSide.SELL,
+                      reduce_only=True, owned_protection=None)
+    peer = replace(working, price=80., order_id="peer")
+    tapes = {
+        "policy-conflict": (entry, working, replace(replacement, owned_protection=other_policy)),
+        "same-policy": (entry, working, replacement),
+        "closed-group": (entry, flatten, working, replace(replacement, group_id="cycle")),
+        "adoption-required": (replace(entry, owned_protection=None), working, replacement),
+        "reversal-forbidden": (entry, working, replace(replacement, side=OrderSide.SELL, price=105.)),
+        "dormant-change": (replace(working, owned_protection=policy), replace(replacement, owned_protection=other_policy)),
+        "dormant-with-peer": (replace(working, owned_protection=policy), peer,
+                              replace(replacement, owned_protection=other_policy)),
+    }
+    expected_refusals = {
+        "policy-conflict": "POLICY_CONFLICT", "closed-group": "CLOSED_CYCLE",
+        "adoption-required": "ADOPTION_REQUIRED", "reversal-forbidden": "REVERSAL_NOT_ALLOWED",
+        "dormant-with-peer": "POLICY_CONFLICT",
+    }
+    result = _vertex_orders({BTC: frame}, tapes[cause], version)
+    lifecycle = result.metadata["owned_cycle_lifecycle_v1"]
+    last = result.fills[-1]
+    if cause in expected_refusals:
+        refusal, = [e for e in lifecycle["events"] if e["status"] == "REJECTED"]
+        assert (refusal["order_id"], refusal["reason"]) == ("revision", expected_refusals[cause])
+        assert "working" not in lifecycle["cancel_requests"]
+        assert (last.order_id, last.qty, last.price) == ("working", 1., 90.)
+    else:
+        assert lifecycle["cancel_requests"]["working"] == "ACK_CANCELED"
+        assert (last.order_id, last.qty, last.price) == ("revision", 1., 95.)
+    assert result.equity.iloc[-1] == pytest.approx(
+        2500. + sum((100. - f.price) * f.qty * f.side.sign - f.fee for f in result.fills)
+    )
 
 
 @pytest.mark.parametrize(("version", "entry_request", "kind"), [

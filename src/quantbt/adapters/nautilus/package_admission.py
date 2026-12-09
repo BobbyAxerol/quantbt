@@ -5,7 +5,9 @@ from decimal import Decimal, ROUND_DOWN
 
 import pandas as pd
 
-from ...core.execution_depth import ImmediateDepthBudget, NautilusExecutionDepthConfig, require_resting_participation
+from ...core.execution_depth import (
+    ImmediateDepthBudget, NautilusExecutionDepthConfig, _native_depth_admission_bindings, require_resting_participation,
+)
 from ...core.orders import OrderIntent
 from ...core.schema import OrderSide, OrderType, TimeInForce
 from ...core.structured_orders import is_bracket_exit, oco_scope
@@ -117,11 +119,14 @@ class NativeImmediateDepth:
     """Bind each deferred order and actual fill to one instrument and bar budget."""
 
     def __init__(self, orders: tuple[OrderIntent, ...], frames, instrument_ids):
+        bindings = _native_depth_admission_bindings(orders, frames)
+        if any(order.metadata.get("_native_depth_binding") != bindings.get(index)
+               for index, order in enumerate(orders)):
+            raise ValueError("native depth requires a common package preflight with the same roster and bars")
         self.orders = orders
         self.frames = frames
         self.symbols = {instrument: symbol for symbol, instrument in instrument_ids.items()}
         self.policies: dict[tuple[str, int], NautilusExecutionDepthConfig] = {}
-        last_clock: dict[str, int] = {}
         keys = [(instrument_ids[order.symbol], pd.to_datetime(order.timestamp, utc=True).value) for order in orders]
         for key, order in zip(keys, orders, strict=True):
             policy = order.metadata.get("_native_immediate_depth")
@@ -130,18 +135,9 @@ class NativeImmediateDepth:
             config = NautilusExecutionDepthConfig(**policy)
             if self.policies.setdefault(key, config) != config:
                 raise ValueError("orders at one native submission clock require the same depth policy")
-            instrument, timestamp = key
-            last_clock[instrument] = max(timestamp, last_clock.get(instrument, timestamp))
         self.projected_seeds: dict[tuple[str, int], dict[OrderSide, OrderIntent]] = {}
         for key, order in zip(keys, orders, strict=True):
             policy = self.policies.get(key)
-            instrument, timestamp = key
-            last_bound = last_clock.get(instrument)
-            may_rest = ((order.order_type is not OrderType.MARKET and order.tif is TimeInForce.GTC)
-                        or order.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT))
-            if (order.metadata.get("depth_order_index") is None
-                    and (policy is not None or (may_rest and last_bound is not None and timestamp <= last_bound))):
-                raise ValueError("orders sharing native depth capacity require a common package preflight")
             if (policy is not None and policy.depth_model == "synthetic_book"
                     and order.metadata.get("depth_status") == "filled"):
                 # Keep the initial book behind the admitted package even
