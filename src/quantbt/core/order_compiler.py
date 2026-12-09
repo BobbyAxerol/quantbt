@@ -66,6 +66,7 @@ _COMMAND_BUFFERS = (
     "command_expires_bar",
     "original_index",
 )
+_BufferLayout = tuple[tuple[np.dtype, tuple[int, ...], tuple[int, ...]], ...]
 
 
 @dataclass(frozen=True)
@@ -81,7 +82,7 @@ class CompiledOrderArrays:
     order_price: np.ndarray
     order_tif: np.ndarray
     original_index: np.ndarray
-    _compiler_bound: bool = field(init=False, default=False, repr=False, compare=False)
+    _compiler_layout: _BufferLayout = field(init=False, default=(), repr=False, compare=False)
 
     @property
     def n_orders(self) -> int:
@@ -121,7 +122,7 @@ class CompiledOrderCommandArrays:
     original_index: np.ndarray
     id_values: Tuple[str, ...]
     tape_fingerprint: str = ""
-    _compiler_bound: bool = field(init=False, default=False, repr=False, compare=False)
+    _compiler_layout: _BufferLayout = field(init=False, default=(), repr=False, compare=False)
 
     @property
     def n_commands(self) -> int:
@@ -362,22 +363,26 @@ def _seal_compiled_tape(compiled, names):
     compiled = replace(compiled, **buffers)
     if isinstance(compiled, CompiledOrderCommandArrays):
         compiled = replace(compiled, tape_fingerprint=command_tape_fingerprint(compiled))
-    object.__setattr__(compiled, "_compiler_bound", True)
+    object.__setattr__(compiled, "_compiler_layout", _buffer_layout(buffers.values()))
     return compiled
 
 
-def require_compiled_tape_source(compiled, source, idx, symbols) -> None:
+def _buffer_layout(buffers) -> _BufferLayout:
+    return tuple((array.dtype, array.shape, array.strides) for array in buffers)
+
+
+def require_compiled_tape_source(compiled, source, idx, symbols):
     """Bind a legacy dual-input call to its declared orders and primitive tape."""
     if isinstance(compiled, CompiledOrderCommandArrays):
-        rows, names = compiled.sorted_commands, _COMMAND_BUFFERS
+        rows, names, tape_kind = compiled.sorted_commands, _COMMAND_BUFFERS, "commands"
         compiler = compile_order_commands
     elif isinstance(compiled, CompiledOrderArrays):
-        rows, names = compiled.sorted_orders, _ORDER_BUFFERS
+        rows, names, tape_kind = compiled.sorted_orders, _ORDER_BUFFERS, "orders"
         compiler = compile_order_intents
     else:
         raise TypeError("compiled tape requires typed order or command arrays")
     if compiled.symbols != tuple(symbols) or compiled.index_signature != market_data_signature(idx, symbols):
-        raise ValueError("compiled tape does not match prepared market arrays")
+        raise ValueError(f"compiled {tape_kind} do not match prepared market arrays")
     error = "compiled tape contradicts the supplied source orders or commands"
     if len(source) != len(rows):
         raise ValueError(error)
@@ -387,20 +392,24 @@ def require_compiled_tape_source(compiled, source, idx, symbols) -> None:
             raise ValueError(error)
     except (TypeError, ValueError) as exc:
         raise ValueError(error) from exc
-    if compiled._compiler_bound and all(not getattr(compiled, name).flags.writeable for name in names):
-        return
+    buffers = tuple(getattr(compiled, name) for name in names)
+    if (compiled._compiler_layout == _buffer_layout(buffers)
+            and all(isinstance(array.base, bytes) and not array.flags.writeable for array in buffers)):
+        return compiled
 
     # Caches created outside the compiler can still be used after a complete
-    # check. Native score/compact reuse of a compiled-only tape is separate.
+    # check. Execute the verified copy so mutable caller arrays cannot drift.
     expected = compiler(idx, source, {symbol: col for col, symbol in enumerate(symbols)})
     if (tuple(original for original, _ in rows) != tuple(expected.original_index)
-            or any(not np.array_equal(getattr(compiled, name), getattr(expected, name)) for name in names)):
+            or any(actual.dtype != verified.dtype or not np.array_equal(actual, verified)
+                   for actual, verified in zip(buffers, (getattr(expected, name) for name in names), strict=True))):
         raise ValueError(error)
     if isinstance(compiled, CompiledOrderCommandArrays) and (
         compiled.id_values != expected.id_values
         or (compiled.tape_fingerprint and compiled.tape_fingerprint != expected.tape_fingerprint)
     ):
         raise ValueError(error)
+    return expected
 
 
 def order_intents_to_commands(orders: Sequence[OrderIntent]) -> Tuple[OrderCommand, ...]:

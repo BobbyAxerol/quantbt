@@ -3728,7 +3728,7 @@ class NativeEventBackend:
         if compiled_commands is not None and chronology is None:
             if not isinstance(compiled_commands, CompiledOrderCommandArrays):
                 raise TypeError("compiled commands require CompiledOrderCommandArrays")
-            require_compiled_tape_source(compiled_commands, command_rows, idx, symbol_list)
+            compiled_commands = require_compiled_tape_source(compiled_commands, command_rows, idx, symbol_list)
 
         effective_commands, quantity_preflight = self._apply_command_quantity_constraints(
             idx=idx,
@@ -5614,7 +5614,7 @@ class NativeEventBackend:
         if compiled_orders is not None:
             if not isinstance(compiled_orders, CompiledOrderArrays):
                 raise TypeError("compiled orders require CompiledOrderArrays")
-            require_compiled_tape_source(compiled_orders, orders, idx, symbol_list)
+            compiled_orders = require_compiled_tape_source(compiled_orders, orders, idx, symbol_list)
         if _market_target_units is None:
             effective_orders, quantity_preflight = self._apply_order_quantity_constraints(
                 idx=idx,

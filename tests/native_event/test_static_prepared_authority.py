@@ -46,7 +46,7 @@ def _entry(calendar, *, kind=OrderCommand, qty=1., limit=None):
 
 
 @pytest.mark.parametrize(("version", "runtime"), [(1, "python"), (2, "python"), (2, "rust")])
-@pytest.mark.parametrize("changing", ["qty", "type", "population", "primitive"])
+@pytest.mark.parametrize("changing", ["qty", "type", "population", "primitive", "dtype", "strides"])
 def test_dual_input_tape_refuses_a_different_source_before_execution(calendar, version, runtime, changing):
     engine = _backend(runtime)
     compiler, run, kind, key = (
@@ -61,15 +61,25 @@ def test_dual_input_tape_refuses_a_different_source_before_execution(calendar, v
     assert control.equity.iloc[-1] == pytest.approx(1009.9)
 
     raw = (first,)
+    field = "order_qty" if version == 1 else "command_qty"
     if changing == "qty":
         packed = compiler(calendar, (replace(first, qty=2.),), symbols=["A"])
     elif changing == "type":
         raw = (_entry(calendar, kind=kind, limit=95.),)
     elif changing == "population":
         raw = ()
-    else:
-        field = "order_qty" if version == 1 else "command_qty"
+    elif changing == "primitive":
+        imported = replace(packed, **{field: getattr(packed, field).copy()})
+        replayed = run(calendar, raw, market, **{key: imported})
+        assert replayed.fills == control.fills
         packed = replace(packed, **{field: np.array([2.])})
+    elif changing == "dtype":
+        getattr(packed, field).dtype = np.int64
+    else:
+        raw = (first, replace(first, timestamp=calendar[2], qty=2., order_id="second"))
+        packed = compiler(calendar, raw, symbols=["A"])
+        getattr(packed, field).strides = (0,)
+        assert getattr(packed, field).tolist() == [1., 1.]
     with pytest.raises(ValueError, match="compiled tape contradicts"):
         run(calendar, raw, market, **{key: packed})
 

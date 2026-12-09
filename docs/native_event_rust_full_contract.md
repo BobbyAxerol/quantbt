@@ -767,10 +767,11 @@ prepare after eviction, supply the market arrays through
 use the bound market before creating a session or typed request.
 
 Legacy `run_orders` and `run_order_commands` accept a compiled tape alongside
-the source orders. Both inputs must describe the same tape. Compiler-owned
-immutable primitives retain their source binding. Imported arrays undergo
-a source-to-primitive check before execution. Quantity preflight can compile
-a new tape from the verified source when quantities change.
+the source orders. Both inputs must describe the same tape. The compiler
+binds the primitive bytes, dtype, shape and strides. Imported arrays undergo
+a source-to-primitive check and execute from the verified copy. Quantity
+preflight can compile a new tape from the verified source when quantities
+change.
 
 ## Conformance evidence
 
