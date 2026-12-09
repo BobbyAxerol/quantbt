@@ -89374,3 +89374,54 @@ rollback. Chạy synthetic offline với một worker và một luồng số qua
 inode. Mỗi probe hoặc lượt đóng gói tối đa 180 giây, mỗi suite 360
 giây. Ghi cleanup trước exit và ghim lại gói CI theo SHA/tree mới.
 [Inventory thực hiện](../.maturin/next-07/post-depth-clock-review-002/inventory.json).
+
+<a id="next07-native-depth-revision-quantity-audit-exit"></a>
+
+#### Exit đối chứng roster, lượng receipt và REPLACE
+
+**`LOCAL_PASS_SCOPED`.** Mỗi wheel sửa đủ **15** ca lệch và giữ đúng
+**13** đối chứng. Runtime `ca2624644a473c69193d156249f298c28abaa164`,
+tree `c449f0e6fb39a54e41d918bc059a20655406eef8`. Checkout đóng gói
+`66461dd8110c5ba9a2c3549a96d8a7d84f0dfa13`, tree
+`1ebd5c3fb6d6effd9be21ab5da3749277f94d2be`. Wheel trực tiếp và wheel
+từ sdist trùng byte, SHA-256
+`24a431f442d9ecfe83cb4c4374bb83c085aafeb0ffce3799ddebb9f299b4ff72`.
+Dùng cùng native ELF và source guard xác minh **1.491** thành phần,
+gồm năm file runtime thay đổi.
+[Biên nhận](../.maturin/next-07/post-depth-clock-review-002/candidate/qualification.json) ·
+[Hash artifact](../.maturin/next-07/post-depth-clock-review-002/candidate/artifacts.sha256) ·
+[Source guard](../.maturin/next-07/post-depth-clock-review-002/source-guard/rebind.json).
+
+| Phần giao và owner | Exit nghiệm thu |
+| --- | --- |
+| **EP-40 · OMA/Q121** | Roster từ hai lượt preflight bị từ chối trước native, gồm ca index nguồn **0/1/2/3** riêng biệt. Bar đã ghim từ volume **80 → 40** cũng bị từ chối trước posting. Cùng roster đi qua preflight giữ flat và NAV **999,964**. Đổi volume ở bar ngoài clock dùng chung giữ NAV **999,946**. Ca bỏ toàn bộ lệnh mang clock chia sẻ cũng bị chặn. |
+| **EP-26 · OMA/RI** | Reader báo `quantity_diff` cho FOK **0,5/1** và receipt **1,25/1**. FOK **0,1 + 0,2** cho request **0,3** đạt. IOC/GTC partial đúng lượng hợp lệ. Các hồ sơ cũ dùng lượng chuẩn bị cho FOK khi trường lượng gửi vắng. |
+| **EP-38 · OMA/Q121** | Bốn refusal đã biết giữ working order **1 @90** trên Candle V1/V2. Replace hợp lệ giữ cancel ACK và fill **1 @95**. Lease chưa có vị thế nhả policy nếu hủy entry cuối. Nếu cùng lease còn entry khác, policy conflict giữ lệnh cũ. |
+
+Source đạt **516** ca hồi quy, **8** ca chronology Python-only và **22**
+ca source guard. Mỗi wheel đạt **516** ca, **28** đối chứng của lượt này,
+**8** ca chronology và các bộ **46**, **113**, **35**, **22** đối chứng
+kế thừa. Roster có giao. Hai shard CI local trên mỗi wheel đạt **341**
+và **301**. Rollback về core trước lượt rà trên cùng ELF giữ NAV
+reactive **991,84** và funding **16,16**.
+[JUnit direct](../.maturin/next-07/post-depth-clock-review-002/candidate/direct-run/roster.xml) ·
+[JUnit sdist](../.maturin/next-07/post-depth-clock-review-002/candidate/rebuilt-run/roster.xml) ·
+[Đối chiếu direct](../.maturin/next-07/post-depth-clock-review-002/candidate/direct-run/audit-verification.json) ·
+[Đối chiếu sdist](../.maturin/next-07/post-depth-clock-review-002/candidate/rebuilt-run/audit-verification.json) ·
+[Rollback](../.maturin/next-07/post-depth-clock-review-002/candidate/rollback.json).
+
+Thu hồi **216.956.928 byte**, **9.807 inode**. RSS đỉnh **675.964 KiB**.
+Hash artifact, log, JUnit và JSON đạt sau cleanup.
+[Cleanup baseline](../.maturin/next-07/post-depth-clock-review-001/baseline/cleanup.json) ·
+[Cleanup source](../.maturin/next-07/post-depth-clock-review-002/source/cleanup.json) ·
+[Cleanup candidate](../.maturin/next-07/post-depth-clock-review-002/candidate/cleanup.json).
+
+**Giới hạn và quyết định tiếp.** Roster thực thi dùng chung capacity cần
+biên nhận preflight khớp với bar dùng chung. Chạy lại preflight từ intent
+gốc khi ghép roster hoặc đổi bar. Kết quả archive dùng hợp đồng đọc đã
+ghi. Hai quyết định legacy STOP direct và GTC netting nằm ở
+[lượt rà trước](#next07-ep40-clock-and-depth-review-exit). Gói CI mới
+cho phạm vi đã kiểm ghim đúng SHA/tree của commit biên nhận. Core CI,
+Native Gate, Native Nightly và QMS Installed Candidate chờ duyệt.
+[Hợp đồng endpoint](../docs/nautilus_backend.md) ·
+[Gói CI](../.maturin/next-07/post-depth-clock-review-002/ci-submission.json).
