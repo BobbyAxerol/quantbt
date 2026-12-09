@@ -8,6 +8,7 @@ from quantbt import (
     OrderIntent,
     OrderSide,
     OrderType,
+    TimeInForce,
     l2_replay_available,
     simulate_nautilus_order_package_depth,
 )
@@ -63,6 +64,43 @@ def test_phase15b_synthetic_market_order_consumes_book_levels_with_vwap():
     assert row["filled_qty"] == 2.0
     assert row["fill_price"] == pytest.approx((100.05 + 100.15) / 2.0)
     assert row["depth_model"] == "synthetic_book"
+
+
+def test_synthetic_depth_consumption_is_transactional_by_bar_and_level():
+    symbol = "BTCUSDT-PERP.BINANCE"
+    index = _idx()
+    config = NautilusExecutionDepthConfig(
+        depth_model="synthetic_book", synthetic_levels=2, synthetic_base_depth_qty=2.,
+        synthetic_spread_bps=20., synthetic_level_spacing_bps=100., all_or_none_packages=True,
+    )
+    package = {"package_type": "arbitrage_package", "package_id": "failed"}
+    orders = [
+        _order(3., tif=TimeInForce.FOK, metadata=package),
+        OrderIntent(index[1], "OTHER", OrderSide.BUY, OrderType.MARKET, 5.,
+                    tif=TimeInForce.FOK, metadata=package),
+        _order(5., tif=TimeInForce.FOK),
+        _order(2., tif=TimeInForce.FOK),
+        _order(2., tif=TimeInForce.FOK),
+        _order(1., tif=TimeInForce.FOK),
+        OrderIntent(index[2], symbol, OrderSide.BUY, OrderType.MARKET, 2., tif=TimeInForce.FOK),
+    ]
+    result = simulate_nautilus_order_package_depth(orders, {symbol: _frame(), "OTHER": _frame()}, config)
+    rows = result.order_report
+    assert rows["filled_qty"].tolist() == [0., 0., 0., 2., 2., 0., 2.]
+    assert rows.loc[[3, 4, 6], "fill_price"].tolist() == pytest.approx([100.1, 101.1, 100.1])
+    assert result.package_report["status"].tolist() == ["rejected"]
+
+
+def test_synthetic_queue_ahead_consumes_initial_depth_once_per_side():
+    symbol = "BTCUSDT-PERP.BINANCE"
+    config = NautilusExecutionDepthConfig(
+        depth_model="synthetic_book", synthetic_levels=2, synthetic_base_depth_qty=2.,
+        synthetic_spread_bps=20., synthetic_level_spacing_bps=100., queue_ahead_qty=1.,
+    )
+    orders = [_order(1.), _order(2.), _order(1., side=OrderSide.SELL), _order(1.)]
+    result = simulate_nautilus_order_package_depth(orders, {symbol: _frame()}, config)
+    assert result.order_report["filled_qty"].tolist() == [1., 2., 1., 0.]
+    assert result.order_report.loc[:2, "fill_price"].tolist() == pytest.approx([100.1, 101.1, 99.9])
 
 
 def test_phase15b_synthetic_partial_fill_respects_book_depth_and_queue():

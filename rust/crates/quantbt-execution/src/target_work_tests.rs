@@ -789,6 +789,90 @@ fn shared_post_cost_maintenance_guard_keeps_atomic_and_sequential_accounting() {
     }
 }
 
+#[test]
+fn shared_signed_deficit_keeps_costed_reductions_in_every_retention() {
+    let mut inner = request(
+        &[100.0, 100.0, 80.0, 80.0, 80.0],
+        1,
+        &[0.0, 8.0, 8.0, 0.0, 0.0],
+        168.0,
+        0.01,
+        0.0,
+        0.0,
+        0.0,
+    );
+    let market = inner.template.market().as_ref().clone();
+    replace_template(
+        &mut inner,
+        market,
+        AccountModelV1::new(168.0, 0.0, 0.0, false).unwrap(),
+        10.0,
+    );
+    let direct = inner.execute().unwrap();
+    for policy in POLICIES {
+        for (profile, limit) in RETENTIONS {
+            let request = shared(with_retention(inner.clone(), profile, limit), policy);
+            let mut probe = ExecutionWorkProbeV1::new();
+            let observed = request.execute_observed(&mut probe).unwrap();
+            let score = observed.output.score();
+            assert_complete(
+                &probe,
+                ExecutionWorkRouteV1::SharedPortfolioTarget,
+                request.fingerprint(),
+                5,
+                2,
+                2,
+            );
+            assert_shared_equal(&request.execute().unwrap(), &observed);
+            assert_eq!(score.final_positions, vec![0.0]);
+            assert_eq!(score.final_equity, -6.4);
+            assert_eq!(score.total_fee, 14.4);
+            assert_eq!(score.fill_count, 2);
+            assert!(!score.liquidated);
+            assert_eq!(score.metrics_v2, direct.output.score().metrics_v2);
+            assert!((score.metrics_v2.max_drawdown - 174.4 / 168.0).abs() < 1.0e-12);
+        }
+    }
+}
+
+#[test]
+fn shared_nonzero_equity_targets_cannot_reverse_insolvent_inventory() {
+    let mut inner = request(
+        &[100.0, 100.0, 60.0, 60.0, 60.0],
+        1,
+        &[0.0, 4.0, 4.0, 0.0, 0.0],
+        200.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+    );
+    let market = inner.template.market().as_ref().clone();
+    replace_template(
+        &mut inner,
+        market,
+        AccountModelV1::new(200.0, 0.0, 0.0, false).unwrap(),
+        10.0,
+    );
+    for kind in [
+        DirectTargetKindV1::Weight,
+        DirectTargetKindV1::EquityFraction,
+    ] {
+        inner.kind = kind;
+        refresh(&mut inner);
+        for policy in POLICIES {
+            let request = shared(inner.clone(), policy);
+            let result = request.execute().unwrap();
+            let score = result.output.score();
+            assert_eq!(score.final_positions, vec![0.0]);
+            assert_eq!(score.final_equity, -120.0);
+            assert_eq!(score.fill_count, 2);
+            assert_eq!(score.rejected_count, 1);
+            assert_eq!(result.target_audit.accepted_units, [8.0, 8.0, 0.0]);
+        }
+    }
+}
+
 fn parity_fixture() -> DirectTargetRequestV1 {
     let mut request = request(
         &[

@@ -1097,34 +1097,20 @@ fn execute_direct_target(
             {
                 continue;
             }
-            let needs_positive_capital = matches!(
+            let resolution = resolve_target(
+                raw,
                 request.kind,
-                DirectTargetKindV1::Weight | DirectTargetKindV1::EquityFraction
-            );
-            let resolution = if needs_positive_capital
-                && equity_snapshot <= 0.0
-                && raw.is_finite()
-                && raw != 0.0
-            {
-                TargetResolution::Hold {
-                    rejection_code: TARGET_REJECT_INSUFFICIENT_MARGIN,
-                }
-            } else {
-                resolve_target(
-                    raw,
-                    request.kind,
-                    request.invalid_target_policy,
-                    close,
-                    contract_sizes[symbol],
-                    if pct_equity_transition {
-                        equity
-                    } else {
-                        equity_snapshot
-                    },
-                    request.equity_fraction[symbol],
-                    request.qty_step[symbol],
-                )?
-            };
+                request.invalid_target_policy,
+                close,
+                contract_sizes[symbol],
+                if pct_equity_transition {
+                    equity
+                } else {
+                    equity_snapshot
+                },
+                request.equity_fraction[symbol],
+                request.qty_step[symbol],
+            )?;
             let (requested_units, target_units) = match resolution {
                 TargetResolution::Value {
                     requested_units,
@@ -1655,9 +1641,11 @@ impl SharedPortfolioStateV1 {
             account.maintenance_ratio,
         );
         let insufficient = if is_reduction(current, target_units) {
-            fee + slippage > self.equity + 1.0e-12
+            let deficit_reduction = account.maintenance_ratio == 0.0 && self.equity <= 0.0;
+            fee + slippage > self.equity + 1.0e-12 && !deficit_reduction
         } else {
-            required > available + 1.0e-12
+            self.equity <= 0.0
+                || required > available + 1.0e-12
                 || (projected_maintenance > 0.0
                     && self.equity - fee - slippage <= projected_maintenance)
         };
@@ -1889,7 +1877,8 @@ fn execute_shared_portfolio_target(
         probe.record_account_start();
     }
     let metric_contract = MetricContractV2::default();
-    let mut metric_reducer = OnlineMetricReducerV2::new(metric_contract, state.equity)?;
+    let mut metric_reducer = OnlineMetricReducerV2::new(metric_contract, state.equity)?
+        .with_signed_deficit(account.maintenance_ratio == 0.0);
     let mut score = NativeScoreOutputV1 {
         final_equity: state.equity,
         metric_contract,
@@ -2703,6 +2692,17 @@ fn resolve_target(
     let denominator = close * contract_size;
     if !denominator.is_finite() || denominator <= 0.0 || !equity_snapshot.is_finite() {
         return Err("native direct target has an invalid close/equity denominator".to_owned());
+    }
+    if raw != 0.0
+        && equity_snapshot <= 0.0
+        && matches!(
+            kind,
+            DirectTargetKindV1::Weight | DirectTargetKindV1::EquityFraction
+        )
+    {
+        return Ok(TargetResolution::Hold {
+            rejection_code: TARGET_REJECT_INSUFFICIENT_MARGIN,
+        });
     }
     let requested_units = match kind {
         DirectTargetKindV1::Units => raw,

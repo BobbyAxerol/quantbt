@@ -148,6 +148,7 @@ def simulate_nautilus_order_package_depth(
     for clock, kind, group_key, items in timeline:
         if clock != previous_clock:
             states.participation_used.clear()
+            states.synthetic_books.clear()
             previous_clock = clock
         if kind == "group":
             package_id = group_key[2]
@@ -209,10 +210,14 @@ def simulate_nautilus_order_package_depth(
     )
 
 
+_BookLevels = Tuple[Tuple[float, float], ...]
+
+
 @dataclass
 class _State:
     position: Dict[str, float] = field(default_factory=dict)
     participation_used: Dict[str, float] = field(default_factory=dict)
+    synthetic_books: Dict[Tuple[str, OrderSide], _BookLevels] = field(default_factory=dict)
     filled_tags: set[str] = field(default_factory=set)
     canceled_oco_groups: set[str] = field(default_factory=set)
     filled_oco_groups: set[str] = field(default_factory=set)
@@ -221,6 +226,7 @@ class _State:
         return _State(
             position=dict(self.position),
             participation_used=dict(self.participation_used),
+            synthetic_books=dict(self.synthetic_books),
             filled_tags=set(self.filled_tags),
             canceled_oco_groups=set(self.canceled_oco_groups),
             filled_oco_groups=set(self.filled_oco_groups),
@@ -246,6 +252,7 @@ class _DepthFill:
     reason: str
     available_qty: float
     levels_consumed: int = 0
+    remaining_levels: Optional[_BookLevels] = None
 
 
 _ORDER_REPORT_COLUMNS = [
@@ -320,7 +327,10 @@ def _evaluate_order(
             return _reject(base, "invalid_participation_volume")
         participation_cap = volume * cfg.max_participation_rate
         remaining = max(0.0, participation_cap - used)
-    depth_fill = _evaluate_depth_fill(order, bar, cfg, quantity_limit, remaining)
+    book_side = (order.symbol, order.side)
+    depth_fill = _evaluate_depth_fill(
+        order, bar, cfg, quantity_limit, remaining, state.synthetic_books.get(book_side),
+    )
     if not depth_fill.fillable:
         return _reject(base, depth_fill.reason)
 
@@ -328,14 +338,19 @@ def _evaluate_order(
 
     if available <= 0.0:
         return _reject({**base, "available_qty": available}, "no_queue_capacity")
-    filled_qty = min(requested, available)
-    if np.isclose(filled_qty, requested, rtol=1e-14, atol=0.0):
-        filled_qty = requested
-    if filled_qty < requested and order.tif is TimeInForce.FOK:
-        return _reject({**base, "available_qty": available}, "fok_requires_full_quantity")
-    reduce_only_capped = order.reduce_only and cfg.cap_reduce_only_to_position
-    if filled_qty < requested and not cfg.allow_partial_fills and not reduce_only_capped:
-        return _reject({**base, "available_qty": available}, "insufficient_queue_capacity")
+    filled_qty = min(quantity_limit, available)
+    required_qty = requested if order.tif is TimeInForce.FOK else quantity_limit
+    if np.isclose(filled_qty, required_qty, rtol=1e-14, atol=0.0) and required_qty <= quantity_limit:
+        filled_qty = required_qty
+    if filled_qty < required_qty:
+        if order.tif is TimeInForce.FOK:
+            return _reject({**base, "available_qty": available}, "fok_requires_full_quantity")
+        if not cfg.allow_partial_fills:
+            return _reject({**base, "available_qty": available}, "insufficient_queue_capacity")
+
+    filled_notional = filled_qty * depth_fill.fill_price
+    if not np.isfinite(filled_notional):
+        return _reject(base, "nonfinite_fill_notional")
 
     status = "partial" if filled_qty < requested else "filled"
     metadata = {
@@ -348,6 +363,8 @@ def _evaluate_order(
     accepted_order = replace(order, timestamp=ts, qty=float(filled_qty), metadata=metadata)
 
     _commit_fill(state, accepted_order)
+    if depth_fill.remaining_levels is not None:
+        state.synthetic_books[book_side] = depth_fill.remaining_levels
     if np.isfinite(participation_cap):
         state.participation_used[order.symbol] = used + filled_qty
     if accepted_order.tag:
@@ -366,7 +383,7 @@ def _evaluate_order(
         "levels_consumed": int(depth_fill.levels_consumed),
         "participation_cap_qty": float(participation_cap),
         "requested_notional": float(requested * depth_fill.fill_price),
-        "filled_notional": float(filled_qty * depth_fill.fill_price),
+        "filled_notional": float(filled_notional),
     }
     return _EvaluatedOrder(row=row, accepted_order=accepted_order)
 
@@ -380,36 +397,46 @@ def _commit_fill(state: _State, order: OrderIntent) -> None:
 
 
 def _fillability(order: OrderIntent, bar: pd.Series) -> tuple[bool, float, str]:
-    high = float(bar["high"])
-    low = float(bar["low"])
-    close = float(bar["close"])
     if order.order_type is OrderType.MARKET:
+        close = float(bar["close"])
+        if not np.isfinite(close) or close <= 0.0:
+            return False, np.nan, "invalid_market_close"
         return True, close, ""
-    if order.order_type is OrderType.LIMIT:
-        price = float(order.price)
-        touched = low <= price if order.side is OrderSide.BUY else high >= price
-        return touched, price, "" if touched else "limit_not_touched"
-    if order.order_type is OrderType.STOP_MARKET:
+    triggered = True
+    if order.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT):
         trigger = float(order.trigger_price)
-        touched = high >= trigger if order.side is OrderSide.BUY else low <= trigger
-        return touched, trigger, "" if touched else "stop_not_triggered"
-    if order.order_type is OrderType.STOP_LIMIT:
-        trigger = float(order.trigger_price)
+        trigger_bound = float(bar["high"] if order.side is OrderSide.BUY else bar["low"])
+        if not np.isfinite(trigger_bound) or trigger_bound <= 0.0:
+            return False, np.nan, "invalid_stop_observation"
+        triggered = trigger_bound >= trigger if order.side is OrderSide.BUY else trigger_bound <= trigger
+        if order.order_type is OrderType.STOP_MARKET:
+            return triggered, trigger, "" if triggered else "stop_not_triggered"
+    if order.order_type in (OrderType.LIMIT, OrderType.STOP_LIMIT):
         price = float(order.price)
-        triggered = high >= trigger if order.side is OrderSide.BUY else low <= trigger
-        touched = low <= price if order.side is OrderSide.BUY else high >= price
+        touch_bound = float(bar["low"] if order.side is OrderSide.BUY else bar["high"])
+        if not np.isfinite(touch_bound) or touch_bound <= 0.0:
+            return False, np.nan, "invalid_limit_observation"
+        touched = touch_bound <= price if order.side is OrderSide.BUY else touch_bound >= price
         ok = triggered and touched
-        return ok, price, "" if ok else "stop_limit_not_triggered_or_touched"
+        reason = "limit_not_touched" if order.order_type is OrderType.LIMIT else "stop_limit_not_triggered_or_touched"
+        return ok, price, "" if ok else reason
     return False, np.nan, "unsupported_order_type"
 
 
-def _evaluate_depth_fill(order, bar, cfg, quantity_limit, remaining) -> _DepthFill:
-    if cfg.depth_model == "synthetic_book":
-        return _synthetic_book_fill(order, bar, cfg, min(quantity_limit, remaining))
-
+def _evaluate_depth_fill(order, bar, cfg, quantity_limit, remaining, levels) -> _DepthFill:
     fillable, fill_price, reason = _fillability(order, bar)
     if not fillable:
         return _DepthFill(False, fill_price, reason, 0.0)
+    if cfg.depth_model == "synthetic_book":
+        close = float(bar["close"])
+        if not np.isfinite(close) or close <= 0.0:
+            return _DepthFill(False, np.nan, "invalid_close_for_synthetic_book", 0.0)
+        if levels is None:
+            levels = _synthetic_book_levels(order, close, cfg)
+            if levels is None:
+                return _DepthFill(False, np.nan, "invalid_synthetic_book_level", 0.0)
+        return _synthetic_book_fill(order, levels, min(quantity_limit, remaining), fill_price)
+
     available = min(quantity_limit, max(0.0, remaining - cfg.queue_ahead_qty))
     return _DepthFill(
         fillable=True,
@@ -420,43 +447,25 @@ def _evaluate_depth_fill(order, bar, cfg, quantity_limit, remaining) -> _DepthFi
     )
 
 
-def _synthetic_book_fill(order, bar, cfg, target_qty) -> _DepthFill:
-    eligible, executable_price, reason = _fillability(order, bar)
-    if not eligible:
-        return _DepthFill(False, executable_price, reason, 0.0)
-
-    close = float(bar["close"])
-    if not np.isfinite(close) or close <= 0.0:
-        return _DepthFill(False, np.nan, "invalid_close_for_synthetic_book", 0.0)
-
-    levels = _synthetic_book_levels(order, close, cfg)
-    if order.order_type in (OrderType.LIMIT, OrderType.STOP_LIMIT):
-        limit_price = float(order.price)
-        if order.side is OrderSide.BUY:
-            levels = tuple((price, qty) for price, qty in levels if price <= limit_price)
-        else:
-            levels = tuple((price, qty) for price, qty in levels if price >= limit_price)
-
+def _synthetic_book_fill(order, levels: _BookLevels, target_qty, executable_price) -> _DepthFill:
     if target_qty <= 0.0:
         return _DepthFill(True, executable_price, "", 0.0)
 
-    remaining_queue = float(cfg.queue_ahead_qty)
+    limit = float(order.price) if order.order_type in (OrderType.LIMIT, OrderType.STOP_LIMIT) else None
+    remaining_levels = list(levels)
     remaining = target_qty
     filled = 0.0
     notional = 0.0
     consumed = 0
-    for price, level_qty in levels:
-        qty_after_queue = float(level_qty)
-        if remaining_queue > 0.0:
-            queue_take = min(qty_after_queue, remaining_queue)
-            qty_after_queue -= queue_take
-            remaining_queue -= queue_take
-        if qty_after_queue <= 0.0:
-            consumed += 1
+    for j, (price, level_qty) in enumerate(levels):
+        if limit is not None and (price > limit if order.side is OrderSide.BUY else price < limit):
+            break
+        if level_qty <= 0.0:
             continue
-        take = min(remaining, qty_after_queue)
+        take = min(remaining, level_qty)
         if take <= 0.0:
             break
+        remaining_levels[j] = (price, level_qty - take)
         filled += take
         notional += take * float(price)
         remaining -= take
@@ -472,6 +481,7 @@ def _synthetic_book_fill(order, bar, cfg, target_qty) -> _DepthFill:
         reason="",
         available_qty=float(filled),
         levels_consumed=int(consumed),
+        remaining_levels=tuple(remaining_levels),
     )
 
 
@@ -479,7 +489,7 @@ def _synthetic_book_levels(
     order: OrderIntent,
     reference_price: float,
     cfg: NautilusExecutionDepthConfig,
-) -> Tuple[Tuple[float, float], ...]:
+) -> Optional[_BookLevels]:
     half_spread = reference_price * float(cfg.synthetic_spread_bps) / 20_000.0
     spacing_bps = cfg.synthetic_level_spacing_bps
     if spacing_bps is None:
@@ -493,6 +503,9 @@ def _synthetic_book_levels(
     else:
         base_qty = float(order.qty)
 
+    remaining_queue = float(cfg.queue_ahead_qty)
+    if not np.isfinite(remaining_queue):
+        return None
     out: list[Tuple[float, float]] = []
     for level in range(int(cfg.synthetic_levels)):
         if order.side is OrderSide.BUY:
@@ -500,7 +513,16 @@ def _synthetic_book_levels(
         else:
             price = reference_price - half_spread - level * spacing
         qty_multiplier = max(0.0, 1.0 + float(cfg.synthetic_depth_slope) * level)
-        out.append((float(price), float(base_qty * qty_multiplier)))
+        quantity = float(base_qty * qty_multiplier)
+        if not np.isfinite(quantity):
+            return None
+        if quantity <= 0.0:
+            continue
+        if not np.isfinite(price) or price <= 0.0:
+            return None
+        queue_take = min(quantity, remaining_queue)
+        remaining_queue -= queue_take
+        out.append((float(price), quantity - queue_take))
     return tuple(out)
 
 

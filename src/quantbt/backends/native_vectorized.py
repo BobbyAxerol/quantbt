@@ -25,6 +25,7 @@ from ..core.preprocessor import (
     market_data_signature,
     prepare_funding,
     require_matching_prepared_market,
+    require_matching_prepared_overlay,
     validate_datetime,
 )
 from ..core.constraints import build_quantity_constraints, quantize_target_units_matrix
@@ -932,7 +933,7 @@ class NativeVectorizedBackend:
         self,
         datetime_index: Union[pd.DatetimeIndex, pd.Series],
         positions: Dict[str, pd.Series],
-        closes: Dict[str, pd.Series],
+        closes: Optional[Dict[str, pd.Series]],
         highs: Optional[Dict[str, pd.Series]] = None,
         lows: Optional[Dict[str, pd.Series]] = None,
         funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
@@ -982,124 +983,99 @@ class NativeVectorizedBackend:
         else:
             idx = validate_datetime(datetime_index)
         symbol_list = symbols or list(positions.keys())
-        pos_dict = None if raw_signal_matrix is not None else align_series(positions, symbol_list, idx, fill_val=0.0)
+        signal_notional = ht in ("signal_notional", "signal")
+        if not signal_notional and (closes or market_arrays is None) and set(closes or {}) != set(symbol_list):
+            raise ValueError("symbols and closes must contain the same keys")
+
         high_low_source = "prepared_market_arrays" if market_arrays is not None else self._high_low_source(highs, lows)
         effective_funding = 0.0 if funding_rate is None else funding_rate
         if market_arrays is None:
+            if closes is None:
+                raise ValueError("run_signals requires closes or prepared market arrays")
             self._warn_high_low_fallback(high_low_source)
+            market_arrays = self._build_market_arrays(idx, symbol_list, closes, highs, lows, effective_funding)
         else:
             if market_arrays.signature != market_data_signature(idx, symbol_list):
                 raise ValueError("prepared market arrays do not match datetime_index/symbols")
-            if closes and not _validated_prepared_market:
-                observed_market = self._build_market_arrays(idx, symbol_list, closes, highs, lows, effective_funding)
-                require_matching_prepared_market(
-                    market_arrays, observed_market,
-                    highs=highs is not None, lows=lows is not None, funding=funding_rate is not None,
-                )
-        alloc = self._per_symbol_mapping(alloc_per_trade, symbol_list, default=100_000.0)
-
-        if ht in ("signal_notional", "signal"):
-            if market_arrays is None:
-                close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
-                funding_dict = prepare_funding(effective_funding if self.config.use_funding else 0.0, symbol_list, idx)
-                closes_m, highs_m, lows_m, signals_m, funding_m, is_funding = build_arrays(
-                    symbols=symbol_list,
-                    idx=idx,
-                    closes_dict=close_dict,
-                    highs_dict=high_dict,
-                    lows_dict=low_dict,
-                    signals_dict=pos_dict,
-                    funding_dict=funding_dict,
-                    observed_closes=None if self.config.target_runtime == "rust" else observed,
-                )
-            else:
-                observed = closes if closes else None
-                closes_m = market_arrays.closes
-                highs_m = market_arrays.highs
-                lows_m = market_arrays.lows
-                funding_m = market_arrays.funding
-                is_funding = market_arrays.is_funding_bar
-                if raw_signal_matrix is None:
-                    signals_m = build_signal_matrix(symbol_list, idx, pos_dict)
+            if not _validated_prepared_market:
+                if closes:
+                    supplied = self._build_market_arrays(idx, symbol_list, closes, highs, lows, effective_funding)
+                    require_matching_prepared_market(
+                        market_arrays, supplied,
+                        highs=highs is not None, lows=lows is not None, funding=funding_rate is not None,
+                    )
                 else:
-                    signals_m = np.ascontiguousarray(raw_signal_matrix, dtype=np.float64)
-                    if signals_m.shape != closes_m.shape:
-                        raise ValueError("raw_signal_matrix shape does not match prepared market arrays")
-            tradable = build_tradable_matrix(observed, idx, symbol_list, closes_m)
-            if market_arrays is not None and market_arrays.observed_close is not None:
-                tradable &= market_arrays.observed_close
-            allocs = np.array([alloc[s] for s in symbol_list], dtype=np.float64)
+                    funding = None
+                    if funding_rate is not None:
+                        funding = prepare_funding(
+                            funding_rate if self.config.use_funding else 0.0, symbol_list, idx,
+                        )
+                    require_matching_prepared_overlay(
+                        market_arrays, highs=highs, lows=lows, funding=funding,
+                        sanitize_ranges=self.config.target_runtime != "rust",
+                    )
+
+        closes_m = market_arrays.closes
+        tradable = build_tradable_matrix(
+            closes if _validated_prepared_market and closes else None, idx, symbol_list, closes_m,
+        )
+        if market_arrays.observed_close is not None:
+            tradable &= market_arrays.observed_close
+
+        if raw_signal_matrix is None:
+            pos_dict = align_series(positions, symbol_list, idx, fill_val=0.0)
+            signals_m = build_signal_matrix(symbol_list, idx, pos_dict, preserve_nan=not signal_notional)
+        else:
+            signals_m = np.ascontiguousarray(raw_signal_matrix, dtype=np.float64)
+            if signals_m.shape != closes_m.shape:
+                raise ValueError("raw_signal_matrix shape does not match prepared market arrays")
+        alloc = self._per_symbol_mapping(alloc_per_trade, symbol_list, default=100_000.0)
+        if signal_notional:
             target_m = scale_signal_notional_matrix(
                 signals=signals_m,
                 closes=closes_m,
-                allocs=allocs,
+                allocs=np.array([alloc[symbol] for symbol in symbol_list], dtype=np.float64),
                 use_pyramiding=use_pyramiding,
                 contract_sizes=self._per_symbol_array(contract_size, symbol_list, default=1.0),
                 tradable=tradable,
                 first_executable_bar=_first_signal_execution_bar,
             )
-            return self._run_target_arrays(
-                idx=idx,
-                symbol_list=symbol_list,
-                closes_m=closes_m,
-                highs_m=highs_m,
-                lows_m=lows_m,
-                target_m=target_m,
-                funding_m=funding_m,
-                is_funding=is_funding,
-                contract_size=contract_size,
-                leverage=leverage,
-                instruments=instruments,
-                qty_step=qty_step,
-                lot_size=lot_size,
-                slot_size=slot_size,
-                min_qty=min_qty,
-                min_notional=min_notional,
-                high_low_source=high_low_source,
-                _scalar_score_trading_days=_scalar_score_trading_days,
-                tradable_mask=tradable,
-            )
-
-        if market_arrays is None:
-            close_dict, _, _, _ = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
         else:
-            close_dict = {
-                symbol: pd.Series(market_arrays.closes[:, j], index=idx, name=symbol)
+            target_units = {
+                symbol: compute_target_units(
+                    hedge_type=hedge_type,
+                    signal=pd.Series(signals_m[:, j], index=idx, name=symbol),
+                    close=pd.Series(closes_m[:, j], index=idx, name=symbol),
+                    alloc=alloc[symbol],
+                    use_pyramiding=use_pyramiding,
+                    contract_size=(contract_size.get(symbol, 1.0) if isinstance(contract_size, dict) else contract_size),
+                )
                 for j, symbol in enumerate(symbol_list)
             }
-        if pos_dict is None:
-            pos_dict = {
-                symbol: pd.Series(raw_signal_matrix[:, j], index=idx, name=symbol)
-                for j, symbol in enumerate(symbol_list)
-            }
-        target_units = {
-            s: compute_target_units(
-                hedge_type=hedge_type,
-                signal=pos_dict[s],
-                close=close_dict[s],
-                alloc=alloc[s],
-                use_pyramiding=use_pyramiding,
-                contract_size=(contract_size.get(s, 1.0) if isinstance(contract_size, dict) else contract_size),
+            target_m = build_signal_matrix(
+                symbol_list, idx, target_units, preserve_nan=self.config.target_runtime == "rust",
             )
-            for s in symbol_list
-        }
 
-        return self.run_target_units(
-            datetime_index=idx,
-            target_units=target_units,
-            closes=closes if closes is not None else close_dict,
-            highs=highs,
-            lows=lows,
-            funding_rate=effective_funding,
+        return self._run_target_arrays(
+            idx=idx,
+            symbol_list=symbol_list,
+            closes_m=closes_m,
+            highs_m=market_arrays.highs,
+            lows_m=market_arrays.lows,
+            target_m=target_m,
+            funding_m=market_arrays.funding,
+            is_funding=market_arrays.is_funding_bar,
             contract_size=contract_size,
             leverage=leverage,
-            symbols=symbol_list,
             instruments=instruments,
             qty_step=qty_step,
             lot_size=lot_size,
             slot_size=slot_size,
             min_qty=min_qty,
             min_notional=min_notional,
+            high_low_source=high_low_source,
+            _scalar_score_trading_days=_scalar_score_trading_days,
+            tradable_mask=tradable,
         )
 
     def score_signals(self, *, trading_days: int = 365, **kwargs) -> BacktestScalarScoreResult:

@@ -265,7 +265,19 @@ the budget available to subsequent orders.
 
 The all-or-none preflight keeps a package together across latency. Every
 leg must have the same effective timestamp and full modeled capacity
-before the package is submitted to Nautilus.
+before the package is submitted to Nautilus. At the same effective time,
+all-or-none groups are evaluated before standalone orders.
+
+The preflight requires a positive finite price for each observation it
+uses. When partial fills are disabled, a reduce-only order must have
+liquidity for the entire executable quantity after applying its position cap.
+
+The synthetic book shares each price level across orders on the same
+symbol, side and effective bar. Queue ahead consumes the initial book
+once. With no explicit base depth, the first accepted order supplies the
+base quantity for that side. A rejected FOK or rolled-back group leaves
+the book available at its prior quantities. Each new bar starts with a
+fresh modeled book.
 
 Synthetic book stress:
 

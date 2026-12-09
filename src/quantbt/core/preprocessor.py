@@ -158,10 +158,49 @@ def require_matching_prepared_market(prepared, observed, *, highs, lows, funding
     if funding:
         fields.extend(("funding", "is_funding_bar"))
     for field in fields:
-        cached = getattr(prepared, field)
-        raw = getattr(observed, field)
-        if not np.array_equal(cached, raw):
-            raise ValueError(f"prepared market arrays contradict raw market data ({field})")
+        _require_matching_prepared_field(field, getattr(prepared, field), getattr(observed, field))
+
+
+def _require_matching_prepared_field(field, cached, values):
+    if not np.array_equal(cached, values):
+        raise ValueError(f"prepared market arrays contradict raw market data ({field})")
+
+
+def require_matching_prepared_overlay(prepared, *, highs, lows, funding, sanitize_ranges=True):
+    """Verify fields supplied alongside a snapshot that owns the close prices."""
+    idx, symbols = prepared.idx, list(prepared.symbols)
+    if highs is not None or lows is not None:
+        observed_close = prepared.observed_close
+        if observed_close is None:
+            observed_close = np.isfinite(prepared.closes) & (prepared.closes > 0.)
+        range_observations = []
+        for field, supplied in (("highs", highs), ("lows", lows)):
+            if supplied is None:
+                continue
+            columns = (
+                np.array([supplied.get(symbol) is not None for symbol in symbols], dtype=bool)
+                if isinstance(supplied, dict) else np.ones(len(symbols), dtype=bool)
+            )
+            if not columns.any():
+                continue
+            aligned = align_series(supplied, symbols, idx, forward_fill=False)
+            values = np.column_stack([aligned[symbol].to_numpy(dtype=float) for symbol in symbols])
+            normalized, observed = _normalize_market_range(
+                values, prepared.closes, observed_close, sanitize_ranges,
+            )
+            _require_matching_prepared_field(field, getattr(prepared, field)[:, columns], normalized[:, columns])
+            range_observations.append((columns, observed))
+        if len(range_observations) == 2:
+            (high_columns, high_observed), (low_columns, low_observed) = range_observations
+            paired = high_columns & low_columns
+            actual = (high_observed & low_observed)[:, paired]
+            cached = prepared.observed_hlc
+            expected = np.ones_like(actual) if cached is None else cached[:, paired]
+            _require_matching_prepared_field("observed_hlc", expected, actual)
+    if funding is not None:
+        values = np.column_stack([funding[symbol].fillna(0).to_numpy() for symbol in symbols])
+        _require_matching_prepared_field("funding", prepared.funding, values)
+        _require_matching_prepared_field("is_funding_bar", prepared.is_funding_bar, make_funding_mask(idx))
 
 
 def prepare_funding(
@@ -344,6 +383,12 @@ def build_arrays(
     return market.closes, market.highs, market.lows, signals, market.funding, market.is_funding_bar
 
 
+def _normalize_market_range(values, marks, observed_close, sanitize_ranges):
+    observed = observed_close & np.isfinite(values) & (values > 0.)
+    usable = observed if sanitize_ranges else observed_close & ~np.isnan(values)
+    return np.where(usable, values, marks), observed
+
+
 def build_market_arrays(
     symbols:       list,
     idx:           pd.DatetimeIndex,
@@ -385,16 +430,10 @@ def build_market_arrays(
             high = highs_dict[sym].to_numpy()
             low = lows_dict[sym].to_numpy()
             seen = np.isfinite(close) & (close > 0.)
-            valid_high = np.isfinite(high) & (high > 0.)
-            valid_low = np.isfinite(low) & (low > 0.)
+            highs[:, k], valid_high = _normalize_market_range(high, c, seen, sanitize_ranges)
+            lows[:, k], valid_low = _normalize_market_range(low, c, seen, sanitize_ranges)
             observed_close[:, k] = seen
-            observed_hlc[:, k] = seen & valid_high & valid_low
-            if sanitize_ranges:
-                highs[:, k] = np.where(seen & valid_high, high, c)
-                lows[:, k] = np.where(seen & valid_low, low, c)
-            else:
-                highs[:, k] = highs_dict[sym].fillna(c_ser).values
-                lows[:, k] = lows_dict[sym].fillna(c_ser).values
+            observed_hlc[:, k] = valid_high & valid_low
 
     is_funding_bar = make_funding_mask(idx)
     closes = np.ascontiguousarray(closes, dtype=np.float64)

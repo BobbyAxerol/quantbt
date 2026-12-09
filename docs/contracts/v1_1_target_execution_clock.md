@@ -78,6 +78,12 @@ incur fees. Weight and equity-fraction inputs require positive pre-rebalance
 equity for nonzero targets. An explicit zero target can close inventory.
 Return samples stop once capital is exhausted. Maximum drawdown uses the
 entire NAV path, including the cost of subsequent reductions.
+These zero-maintenance rules also govern the explicit Rust shared-portfolio
+target route under each admission policy.
+
+A prepared close-target run uses its snapshot's valuation prices, observed
+close mask, range and funding through sizing and execution. Any supplied
+market fields must agree with that snapshot.
 
 ## Static DCA Versus Reactive DCA/Grid
 

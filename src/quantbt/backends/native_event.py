@@ -123,6 +123,7 @@ from ..core.preprocessor import (
     build_tradable_matrix,
     prepare_funding,
     require_matching_prepared_market,
+    require_matching_prepared_overlay,
     validate_datetime,
 )
 from ..core.portfolio_validation import validate_gross_cross_account
@@ -3273,6 +3274,12 @@ class NativeEventBackend:
         return prepared
 
     def _bind_raw_prepared_market(self, market, idx, symbols, closes, highs, lows, funding_rate):
+        if not closes:
+            funding = None
+            if funding_rate is not None:
+                funding = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbols, idx)
+            require_matching_prepared_overlay(market, highs=highs, lows=lows, funding=funding)
+            return
         funding = prepare_funding(
             funding_rate if self.config.use_funding and funding_rate is not None else 0.0, symbols, idx,
         )
@@ -3598,7 +3605,7 @@ class NativeEventBackend:
         sink = self.config.audit_sink if audit_sink is None else _normalize_native_event_audit_sink(audit_sink)
         sink_path = self.config.audit_sink_path if audit_sink_path is None else audit_sink_path
         if symbols is None:
-            symbol_list = list(closes.keys())
+            symbol_list = list(market_arrays.symbols if market_arrays is not None and not closes else closes)
         else:
             symbol_list = list(symbols)
 
@@ -3643,7 +3650,7 @@ class NativeEventBackend:
         if chronology is not None and (market_arrays is None
                                       or (_prepared_opens_arr is None and closes and highs and lows)):
             chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
-        bind_raw_market = market_arrays is not None and bool(closes) and _prepared_opens_arr is None
+        bind_raw_market = market_arrays is not None and _prepared_opens_arr is None
         if market_arrays is None:
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
@@ -5551,7 +5558,7 @@ class NativeEventBackend:
             raise NotImplementedError("legacy OrderIntent execution does not implement the selected clock; "
                 "use the event_driven lifecycle facade with OrderCommand inputs for V3/V4")
         idx = validate_datetime(datetime_index)
-        symbol_list = symbols or list(closes.keys())
+        symbol_list = symbols or list(market_arrays.symbols if market_arrays is not None and not closes else closes)
         if any(order.tif is TimeInForce.GTD for order in orders):
             raise NotImplementedError("GTD requires an OrderCommand with an explicit expiry clock")
 
@@ -5566,7 +5573,7 @@ class NativeEventBackend:
             )
         elif market_arrays.signature != self._market_signature(idx, symbol_list) or not market_arrays.idx.equals(idx):
             raise ValueError("prepared market arrays do not match datetime_index/symbols")
-        elif closes:
+        else:
             self._bind_raw_prepared_market(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
         tradable = build_tradable_matrix(None, idx, symbol_list, market_arrays.closes)
         if market_arrays.observed_close is not None:

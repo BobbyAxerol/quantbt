@@ -146,6 +146,33 @@ def test_prepared_execution_binds_ranges_funding_and_observation_mask():
     assert not execute(owner, "v1", rows, {}, symbols=["A"], market_arrays=exact).fills
 
 
+@pytest.mark.parametrize(("version", "runtime"), ROUTES)
+def test_prepared_execution_checks_range_and_funding_without_raw_close(version, runtime):
+    owner = backend(runtime)
+    owner = NativeEventBackend(replace(owner.config, use_funding=True))
+    prices = market()
+    lows = market([100., 100., 85., 100., 100.])
+    prepared = owner.prepare_market_arrays(INDEX, prices, prices, lows, funding_rate=.02)
+    rows = (order(version, 1, order_type=OrderType.LIMIT, price=90., tif=TimeInForce.GTC),)
+    clock = {"opens": prices} if version in ("v4", "v5") else {}
+    with pytest.raises(ValueError, match=r"contradict .*\(lows\)"):
+        execute(owner, version, rows, {}, lows=prices, market_arrays=prepared, **clock)
+    with pytest.raises(ValueError, match=r"contradict .*\(funding\)"):
+        execute(owner, version, rows, {}, funding_rate=0., market_arrays=prepared, **clock)
+    result = execute(owner, version, rows, {}, lows=lows, funding_rate=.02, market_arrays=prepared, **clock)
+    assert [(fill.qty, fill.price) for fill in result.fills] == [(1., 90.)]
+
+
+def test_prepared_execution_can_verify_bounds_for_only_the_supplied_symbols():
+    owner = backend()
+    prices = {"A": market()["A"], "B": market(120.)["A"]}
+    lows = {"A": market(90.)["A"], "B": market(110.)["A"]}
+    prepared = owner.prepare_market_arrays(INDEX, prices, prices, lows)
+    rows = (order("v1", 1, order_type=OrderType.LIMIT, price=90., tif=TimeInForce.GTC),)
+    result = execute(owner, "v1", rows, {}, lows={"A": lows["A"]}, market_arrays=prepared)
+    assert [(fill.symbol, fill.price) for fill in result.fills] == [("A", 90.)]
+
+
 @pytest.mark.parametrize("runtime", ("numba", "rust"))
 def test_vectorized_signal_preparation_checks_live_snapshot(runtime):
     owner = NativeVectorizedBackend(NativeVectorizedConfig(
@@ -157,6 +184,32 @@ def test_vectorized_signal_preparation_checks_live_snapshot(runtime):
     with pytest.raises(ValueError, match=r"contradict .*\(closes\)"):
         owner.run_signals(INDEX, market(1.), different, highs=different, lows=different,
                           alloc_per_trade=100., market_arrays=prepared)
+
+
+@pytest.mark.parametrize("runtime", ("numba", "rust"))
+@pytest.mark.parametrize("mode", ("unit", "notional"))
+def test_fixed_sizing_uses_observation_mask_range_and_funding_from_prepared(runtime, mode):
+    owner = NativeVectorizedBackend(NativeVectorizedConfig(
+        account=AccountConfig(initial_capital=200., leverage=10., maintenance_ratio=.1),
+        execution=ExecutionConfig(slippage_bps=0.),
+        target_runtime=runtime, fee_rate=0., use_funding=True,
+    ))
+    close = market([100., 100., 100., np.nan, 100.])
+    low = market([100., 100., 100., 30., 60.])
+    signals = market([0., 1., 1., 1., 1.])
+    prepared = owner.prepare_market_arrays(INDEX, close, close, low, funding_rate=.02)
+    args = dict(hedge_type=mode, alloc_per_trade=800.)
+    direct = owner.run_signals(INDEX, signals, close, highs=close, lows=low, funding_rate=.02, **args)
+    cached = owner.run_signals(INDEX, signals, None, market_arrays=prepared, **args)
+    assert direct.positions.iloc[:, 0].tolist() == [0., 8., 8., 8., 0.]
+    assert direct.funding.tolist() == [0., 0., 16., 0., 0.]
+    assert direct.liquidated and direct.liquidation_bar == 4
+    pd.testing.assert_series_equal(direct.equity, cached.equity)
+    pd.testing.assert_frame_equal(direct.positions, cached.positions)
+    pd.testing.assert_series_equal(direct.funding, cached.funding)
+    assert cached.liquidated and cached.liquidation_bar == 4
+    with pytest.raises(ValueError, match=r"contradict .*\(funding\)"):
+        owner.run_signals(INDEX, signals, None, market_arrays=prepared, funding_rate=0., **args)
 
 
 @pytest.mark.parametrize("runtime", ("numba", "rust"))
