@@ -58,7 +58,7 @@ def reconcile_depth_orders(depth: pd.DataFrame, submitted: pd.DataFrame, receipt
         ambiguous = not identified and legacy_counts[key] != 1
         if ambiguous:
             fills = ()
-        status = _comparison_status(order, symbol, fills, receipts is None or ambiguous)
+        status = _comparison_status(order, symbol, fills, receipts is None or ambiguous, binding)
         rows.append(_comparison_row(len(rows), order, symbol, client_id, fills, status))
     for fills in actual.values():
         first = fills[0]
@@ -68,7 +68,7 @@ def reconcile_depth_orders(depth: pd.DataFrame, submitted: pd.DataFrame, receipt
     return pd.DataFrame(rows, columns=DEPTH_EXECUTION_COLUMNS)
 
 
-def _comparison_status(order, symbol, fills, unavailable):
+def _comparison_status(order, symbol, fills, unavailable, binding):
     delegated = order["status"] == "native_lifecycle"
     if unavailable:
         return "insufficient_evidence"
@@ -79,7 +79,10 @@ def _comparison_status(order, symbol, fills, unavailable):
         return "insufficient_evidence"
     if any(fill["symbol"] != symbol or fill["side"] != str(order["side"]).lower() for fill in fills):
         return "identity_diff"
-    if any(fill["timestamp"] < expected_clock or (not delegated and fill["timestamp"] != expected_clock)
+    order_type = order.get("order_type") if binding is None else binding.get("order_type", order.get("order_type"))
+    immediate = order_type == "market" or (binding is not None and binding.get("tif") in {"ioc", "fok"})
+    must_match_clock = not delegated or immediate
+    if any(fill["timestamp"] < expected_clock or (must_match_clock and fill["timestamp"] != expected_clock)
            for fill in fills):
         return "clock_diff"
     if delegated:

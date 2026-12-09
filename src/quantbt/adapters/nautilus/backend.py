@@ -18,7 +18,8 @@ from ...core.structured_orders import oco_scope, validate_structured_oco_entries
 from ._dependency import require_nautilus
 from .instruments import ensure_utc_ohlcv, make_binance_perpetual, require_distinct_binance_perpetuals, timeframe_to_nautilus
 from .package_admission import (
-    NativeImmediateDepth, bind_legacy_bracket_parents, prepare_package_quantities, require_legacy_bracket_clock,
+    NativeImmediateDepth, bind_legacy_bracket_parents, prepare_package_quantities,
+    projected_conditional_immediate, require_legacy_bracket_clock,
 )
 from .reports import result_from_nautilus_reports
 from .execution_facts import NautilusExecutionRecorder,attach_error_prefix,finish_native_engine
@@ -281,6 +282,7 @@ class NautilusBacktestEngine:
             use_message_queue=not legacy_parents and depth_admission is None and not any(
                 order.metadata.get("depth_status") == "native_lifecycle"
                 or (order.reduce_only and order.tif is TimeInForce.FOK)
+                or projected_conditional_immediate(order)
                 for order in orders
             ),
         )
@@ -653,7 +655,9 @@ class NautilusBacktestEngine:
                 order = self._make_order(item, instrument.id, instrument, side)
                 self._register_group_order(item, order)
                 self.submit_order(order)
-                if (item["depth_immediate"] or is_bracket and immediate) and not order.is_closed:
+                clock_bound = (item["depth_immediate"] or item["projected_conditional_immediate"]
+                               or is_bracket and immediate)
+                if clock_bound and not order.is_closed:
                     self.cancel_order(order)
                     if not order.is_closed:
                         raise RuntimeError("native immediate order has no terminal acknowledgment at submission")
@@ -907,6 +911,7 @@ def _orders_payload(
             "depth_order_index": order.metadata.get("depth_order_index"),
             "depth_native_lifecycle": order.metadata.get("depth_status") == "native_lifecycle",
             "depth_immediate": "_native_immediate_depth" in order.metadata,
+            "projected_conditional_immediate": projected_conditional_immediate(order),
             "parent_key": parent_key,
         }
         payload.setdefault(int(timestamp.value), []).append(item)

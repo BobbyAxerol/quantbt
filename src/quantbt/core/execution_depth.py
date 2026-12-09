@@ -503,10 +503,14 @@ def _evaluate_depth_fill(order, bar, cfg, quantity_limit, remaining, levels) -> 
 class ImmediateDepthBudget:
     """Capacity for one native submission bar, debited by committed fills."""
 
-    def __init__(self, bar: pd.Series, config: NautilusExecutionDepthConfig):
+    def __init__(
+        self, bar: pd.Series, config: NautilusExecutionDepthConfig, projected_seeds: Iterable[OrderIntent] = (),
+    ):
         self.bar = bar
         self.config = config
-        self.books: dict[OrderSide, _BookLevels] = {}
+        self.books: dict[OrderSide, _BookLevels] = {
+            order.side: self._book_levels(order) for order in projected_seeds
+        }
         self.used = Fraction(0)
         self.cap = None
         self.invalid_volume = False
@@ -516,6 +520,12 @@ class ImmediateDepthBudget:
                 self.cap = Fraction(str(volume)) * Fraction(str(config.max_participation_rate))
             else:
                 self.invalid_volume = True
+
+    def _book_levels(self, order: OrderIntent) -> _BookLevels:
+        levels = _synthetic_book_levels(order, float(self.bar["close"]), self.config)
+        if levels is None:
+            raise RuntimeError("native depth has no valid modeled book levels")
+        return levels
 
     def authorize(self, order: OrderIntent, eligible: Decimal, increment: Decimal) -> tuple[Decimal, str]:
         if self.invalid_volume:
@@ -542,9 +552,7 @@ class ImmediateDepthBudget:
         if self.config.depth_model == "synthetic_book":
             levels = self.books.get(order.side)
             if levels is None:
-                levels = _synthetic_book_levels(order, float(self.bar["close"]), self.config)
-            if levels is None:
-                raise RuntimeError("actual native fill has no valid modeled depth levels")
+                levels = self._book_levels(order)
             fill = _synthetic_book_fill(order, levels, executed, float(self.bar["close"]))
             if fill.available_qty != executed or fill.remaining_levels is None:
                 raise RuntimeError("actual native fill exceeded the modeled synthetic book")

@@ -89250,3 +89250,39 @@ theo phạm vi từng claim. Hai lỗi đã đóng trong phạm vi local trên.
 và QMS Installed Candidate lấy cùng checkout của commit biên nhận.
 Exit ghi kết quả terminal, artifact và biên nhận RI áp dụng.
 [Gói CI đã ghim](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/ci-submission.json).
+
+<a id="next07-ep40-clock-and-depth-review"></a>
+
+#### NEXT-07 · Rà lại depth, adoption và clock sau EP-40
+
+**Goal.** Kiểm lại giao nhau của EP-26, EP-32, EP-38 và EP-40 trên
+checkout `21eab47`. Mỗi wheel tái hiện 10 ca lệch với giả định IOC/FOK
+có hiệu lực trong bar gửi, 14 ca đối chứng đạt và hai quan sát GTC.
+Tám ca thuộc các hợp đồng đã duyệt của depth, replace và readback.
+Hai ca STOP độc lập không depth dùng TIF tại trigger trong native.
+[Guide Q121 §10B](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10) ·
+[Hợp đồng Nautilus](../docs/nautilus_backend.md) ·
+[Biên nhận direct](../.maturin/next-07/post-ep40-local-review-001/baseline/direct.json) ·
+[Biên nhận sdist](../.maturin/next-07/post-ep40-local-review-001/baseline/rebuilt.json).
+
+| Phần giao và owner | Lỗi và exit |
+| --- | --- |
+| EP-40 · OMA/Q121 | Packet all-or-none dùng synthetic book dự phóng. Lệnh đầu bị native từ chối, book dựng lại theo lệnh nhỏ khiến fill sau vượt book và phiên dừng sau ghi sổ. Giữ mức ban đầu từ packet đã được admit và chỉ trừ fill thực. Kiểm cấu hình depth suy ra và depth khai rõ. |
+| EP-40 · OMA/Q121 | Order raw ghép ngoài preflight vào clock có cap 1 làm native khớp thêm 1 lot rồi dừng sau posting. Từ chối đầu vào tranh cùng budget trước khi tạo native owner. Kiểm control cho roster qua preflight và order resting có thể chạm clock chung. |
+| EP-32 · OMA/Q121 | STOP IOC/FOK qua depth giữ lệnh qua bar và khớp **1 @95** tại bar kế. Giữ clock của preflight khi gửi native, gồm cancel terminal ở close và đối chứng GTC được khớp muộn. |
+| EP-38 · OMA/Q121 | GTD đã hết hạn hủy lệnh cũ trước khi bị đánh dấu expired. Giữ lệnh cũ **1 @90** trên Candle V1/V2. GTD còn hạn dùng cancel ACK và lệnh mới **1 @95**. |
+| EP-26 · OMA/RI | Reader coi receipt IOC/FOK bị dời sang bar kế vẫn hợp lệ. Dùng TIF và order type trong bảng native binding để so clock. GTC có quyền khớp đến muộn giữ đối chứng riêng. |
+
+Checkpoint Q121 `95d4679`, RI `3000958`, OMA `26aaa56` và MAC
+`f83590b`. Trình tự chia sẻ là giữ quyền queue/cap của OMA trên cùng
+native fill, sau đó kiểm reader của RI. Các nhánh không có source
+delta đi vào vùng sửa tại lượt kiểm.
+[Inventory rà soát](../.maturin/next-07/post-ep40-local-review-001/inventory.json).
+
+Exit gồm chạy lại tám ca trên hai wheel, đối chứng các ca hợp lệ,
+roster hồi quy source và installed, xác minh source, rollback và
+cleanup. Chạy synthetic một worker và một luồng số qua `primus-build`.
+Budget 1 GiB đĩa tăng thêm, dự phòng 5 GiB và 100.000 inode, 180 giây
+mỗi probe và đóng gói, 360 giây mỗi suite hồi quy. Các quyết định
+scope về legacy STOP direct và GTC netting được ghi cùng bằng chứng.
+[Inventory sửa](../.maturin/next-07/post-ep40-local-review-002/inventory.json).

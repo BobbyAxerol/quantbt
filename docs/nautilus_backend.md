@@ -307,6 +307,10 @@ lattice. Actual fills consume gross participation across both directions and
 synthetic depth on the executed side. An unfilled or denied IOC/FOK leaves
 capacity available at that clock. The first actual exit fill cancels its
 sibling. Nautilus supplies the execution price, fill quantity, fee and time.
+Orders that share an active native-time depth budget must go through a common
+package preflight. A projected conditional IOC/FOK must terminate at its
+effective bar, including a stop whose prior wick gave it modeled eligibility.
+Direct standalone stops use the native trigger and TIF contract.
 
 Legacy resting orders require OHLCV depth with zero queue ahead. With a
 participation rate, a gross bound of eligible requests must fit every bar
@@ -334,8 +338,8 @@ on the native lot lattice against actual strategy inventory at submission.
 An insufficient request produces a lifecycle refusal with both quantities.
 Conditional reduce-only FOK requires trigger-time inventory authority and
 is refused at admission. A replacement with invalid parent ownership, a
-cycle through waiting children, or insufficient actual quantity for an
-immediately eligible reduce-only FOK is refused before requesting
+cycle through waiting children, an elapsed GTD deadline, or insufficient
+actual quantity for an immediately eligible reduce-only FOK is refused before requesting
 cancellation of the working order. If a replacement waits for an independent
 parent, its reduce-only quantity is checked at actual activation. Valid
 revisions use the native cancel acknowledgment before submission of the
@@ -346,7 +350,9 @@ leg must have the same effective timestamp and full modeled capacity
 before the package is submitted to Nautilus. At the same effective time,
 all-or-none groups are evaluated before standalone orders. When a group
 shares a native-time depth clock with a bracket, committed group fills
-consume the same capacity. Projected all-or-none reduce-only sizing requires
+consume the same capacity. The initial synthetic book for an admitted group
+comes from its preflight, including when the first projected candidate is
+denied by native risk. Projected all-or-none reduce-only sizing requires
 inventory independent of that native-time route.
 
 The preflight requires a positive finite price for each observation it

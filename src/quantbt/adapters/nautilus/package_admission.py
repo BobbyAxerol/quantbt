@@ -7,8 +7,14 @@ import pandas as pd
 
 from ...core.execution_depth import ImmediateDepthBudget, NautilusExecutionDepthConfig, require_resting_participation
 from ...core.orders import OrderIntent
-from ...core.schema import OrderType, TimeInForce
+from ...core.schema import OrderSide, OrderType, TimeInForce
 from ...core.structured_orders import is_bracket_exit, oco_scope
+
+
+def projected_conditional_immediate(order: OrderIntent) -> bool:
+    return (order.metadata.get("depth_status") in {"filled", "partial"}
+            and order.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT)
+            and order.tif in (TimeInForce.IOC, TimeInForce.FOK))
 
 
 def require_legacy_bracket_clock(orders) -> None:
@@ -115,14 +121,32 @@ class NativeImmediateDepth:
         self.frames = frames
         self.symbols = {instrument: symbol for symbol, instrument in instrument_ids.items()}
         self.policies: dict[tuple[str, int], NautilusExecutionDepthConfig] = {}
-        for order in orders:
+        last_clock: dict[str, int] = {}
+        keys = [(instrument_ids[order.symbol], pd.to_datetime(order.timestamp, utc=True).value) for order in orders]
+        for key, order in zip(keys, orders, strict=True):
             policy = order.metadata.get("_native_immediate_depth")
             if policy is None:
                 continue
-            key = instrument_ids[order.symbol], pd.to_datetime(order.timestamp, utc=True).value
             config = NautilusExecutionDepthConfig(**policy)
             if self.policies.setdefault(key, config) != config:
                 raise ValueError("orders at one native submission clock require the same depth policy")
+            instrument, timestamp = key
+            last_clock[instrument] = max(timestamp, last_clock.get(instrument, timestamp))
+        self.projected_seeds: dict[tuple[str, int], dict[OrderSide, OrderIntent]] = {}
+        for key, order in zip(keys, orders, strict=True):
+            policy = self.policies.get(key)
+            instrument, timestamp = key
+            last_bound = last_clock.get(instrument)
+            may_rest = ((order.order_type is not OrderType.MARKET and order.tif is TimeInForce.GTC)
+                        or order.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT))
+            if (order.metadata.get("depth_order_index") is None
+                    and (policy is not None or (may_rest and last_bound is not None and timestamp <= last_bound))):
+                raise ValueError("orders sharing native depth capacity require a common package preflight")
+            if (policy is not None and policy.depth_model == "synthetic_book"
+                    and order.metadata.get("depth_status") == "filled"):
+                # Keep the initial book behind the admitted package even
+                # when its first candidate is later denied by native risk.
+                self.projected_seeds.setdefault(key, {}).setdefault(order.side, order)
         self.current: dict[str, tuple[int, ImmediateDepthBudget]] = {}
 
     def _budget(self, instrument_id: str, timestamp: int) -> ImmediateDepthBudget | None:
@@ -133,7 +157,8 @@ class NativeImmediateDepth:
         if current is not None and current[0] == timestamp:
             return current[1]
         bar = self.frames[self.symbols[instrument_id]].loc[pd.Timestamp(timestamp, tz="UTC")]
-        budget = ImmediateDepthBudget(bar, policy)
+        seeds = self.projected_seeds.get((instrument_id, timestamp), {})
+        budget = ImmediateDepthBudget(bar, policy, seeds.values())
         self.current[instrument_id] = timestamp, budget
         return budget
 

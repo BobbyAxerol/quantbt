@@ -604,6 +604,120 @@ def test_immediate_bracket_and_projected_package_share_actual_gross_capacity():
     assert result.equity.iloc[-1] == pytest.approx(999.946)
 
 
+def _manual_legacy_ioc_bracket(frame):
+    entry, primary, stop = build_bracket_order_plan(BracketOrderSpec(
+        symbol=BTC, side=OrderSide.BUY, entry_timestamp=frame.index[1], exit_timestamp=frame.index[2],
+        qty=1., take_profit_price=105., stop_loss_price=95., exit_tif=TimeInForce.IOC,
+    )).orders
+    return entry, primary, replace(stop, order_type=OrderType.LIMIT, price=95., trigger_price=None)
+
+
+@pytest.mark.parametrize("base_depth", [None, 100_000.])
+def test_live_depth_keeps_admitted_package_book_after_native_denial(base_depth):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars().assign(volume=1e8)
+    frame.loc[frame.index[2], "high"] = 110.
+    def sell(tag, quantity):
+        return OrderIntent(frame.index[2], BTC, OrderSide.SELL, OrderType.MARKET, quantity,
+                           tif=TimeInForce.IOC, tag=tag,
+                           metadata={"package_type": "basket_package", "package_id": tag})
+
+    grouped = (sell("denied", 100_000.), sell("small", 1.), sell("later", 3.))
+    projection = simulate_nautilus_order_package_depth(
+        (*_manual_legacy_ioc_bracket(frame), *grouped), {BTC: frame},
+        NautilusExecutionDepthConfig(
+            all_or_none_packages=True, depth_model="synthetic_book", synthetic_levels=3,
+            synthetic_base_depth_qty=base_depth,
+        ), _native_lifecycle=True,
+    )
+    assert projection.package_report["status"].tolist() == ["accepted"] * 3
+    result = _adapter().run_order_packages({BTC: frame}, projection.orders)
+    binding = result.metadata["package_order_map"].set_index("tag")
+    denied = binding.loc["denied", "client_order_id"]
+    assert result.metadata["orders_report"].loc[denied, "status"] == "DENIED"
+    assert [(f.side, f.qty, f.price) for f in result.fills] == [
+        (OrderSide.BUY, 1., 100.), (OrderSide.SELL, 1., 100.), (OrderSide.SELL, 3., 100.),
+    ]
+    assert result.positions.iloc[-1, 0] == -3.
+    assert result.equity.iloc[-1] == pytest.approx(999.91)
+
+
+@pytest.mark.parametrize("resting", [False, True])
+def test_unbound_order_cannot_join_an_active_package_depth_budget(resting):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[2], ["high", "volume"]] = (110., 160. if resting else 40.)
+    bracket = _manual_legacy_ioc_bracket(frame)
+    config = NautilusExecutionDepthConfig(max_participation_rate=.025)
+    planned = simulate_nautilus_order_package_depth(
+        bracket, {BTC: frame}, config, _native_lifecycle=True,
+    ).orders
+    raw = OrderIntent(
+        frame.index[1 if resting else 2], BTC, OrderSide.BUY, OrderType.LIMIT if resting else OrderType.MARKET,
+        1., price=90. if resting else None, tif=TimeInForce.GTC if resting else TimeInForce.IOC,
+    )
+    with pytest.raises(ValueError, match="common package preflight") as refusal:
+        _adapter().run_order_packages({BTC: frame}, (*planned, raw))
+    assert not hasattr(refusal.value, "quantbt_nautilus_partial")
+    bound = simulate_nautilus_order_package_depth(
+        (*bracket, raw), {BTC: frame}, config, _native_lifecycle=True,
+    )
+    result = _adapter().run_order_packages({BTC: frame}, bound.orders)
+    assert result.positions.iloc[-1, 0] == 0.
+    assert result.equity.iloc[-1] == pytest.approx(999.964)
+
+
+@pytest.mark.parametrize("kind", [OrderType.STOP_MARKET, OrderType.STOP_LIMIT])
+@pytest.mark.parametrize("tif", [TimeInForce.IOC, TimeInForce.FOK, TimeInForce.GTC])
+def test_projected_conditional_tif_respects_the_effective_bar(kind, tif):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars().assign(volume=1e8)
+    frame.loc[frame.index[2:4], "low"] = 89.
+    order = OrderIntent(frame.index[2], BTC, OrderSide.SELL, kind, 1.,
+                        trigger_price=95., price=90. if kind is OrderType.STOP_LIMIT else None, tif=tif)
+    planned = simulate_nautilus_order_package_depth(
+        (_entry(frame, BTC), order), {BTC: frame}, _native_lifecycle=True,
+    ).orders
+    result = _adapter().run_order_packages({BTC: frame}, planned)
+    if tif is TimeInForce.GTC:
+        assert [(f.timestamp, f.side) for f in result.fills] == [
+            (frame.index[1], OrderSide.BUY), (frame.index[3], OrderSide.SELL),
+        ]
+        assert result.positions.iloc[-1, 0] == 0.
+    else:
+        assert [(f.timestamp, f.side) for f in result.fills] == [(frame.index[1], OrderSide.BUY)]
+        assert result.positions.iloc[-1, 0] == 1.
+        assert result.equity.iloc[-1] == pytest.approx(999.982)
+        assert result.metadata["orders_report"]["status"].tolist() == ["FILLED", "CANCELED"]
+
+
+@pytest.mark.parametrize("tif", [TimeInForce.IOC, TimeInForce.FOK, TimeInForce.GTC])
+@pytest.mark.parametrize("later", [False, True])
+def test_depth_readback_uses_bound_tif_to_verify_the_receipt_clock(tif, later):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[2], ["high", "close"]] = 110.
+    source, tp, _ = _manual_legacy_ioc_bracket(frame)
+    projected = simulate_nautilus_order_package_depth(
+        (source, replace(tp, tif=tif)), {BTC: frame}, _native_lifecycle=True,
+    )
+    result = _adapter().run_order_packages(
+        {BTC: frame}, projected.orders, params={"nautilus_depth_order_report": projected.order_report},
+    )
+    if later:
+        facts = result.metadata["nautilus_execution_facts_v1"]
+        entry, exit_order = facts.rows
+        # Change just the reader's clock witness in the copy under test.
+        result = replace(result, metadata={
+            **result.metadata, "nautilus_execution_facts_v1": replace(
+                facts, rows=(entry, replace(exit_order, timestamp_ns=frame.index[3].value)),
+            ),
+        })
+    report = build_nautilus_depth_execution_report(result)
+    exit_status = "clock_diff" if later and tif is not TimeInForce.GTC else "native_lifecycle"
+    assert report["comparison_status"].tolist() == ["matched", exit_status]
+
+
 def _vertex_profile(index, version, *, symbols=1, first_open_size=10.):
     opening = tuple((index - pd.Timedelta(hours=1)).as_unit("ns").asi8)
     clock = ChronologicalOHLCV1(opening, "OHLC")
@@ -623,6 +737,34 @@ def _vertex_orders(data, commands, version, *, first_open_size=10.):
         backend="nautilus", execution_contract=profile, report_level="audit", initial_capital=2500.,
         leverage=10., slippage_bps=0., use_funding=False,
     ).simulate(data=data, symbols=list(data), order_commands=commands)
+
+
+@pytest.mark.parametrize("version", [1, 2])
+@pytest.mark.parametrize("expired", [False, True])
+def test_vertex_expired_gtd_replacement_leaves_working_order(version, expired):
+    pytest.importorskip("nautilus_trader")
+    frame = _bars()
+    frame.loc[frame.index[3], "low"] = 89.
+    working = OrderCommand(frame.index[1], symbol=BTC, side=OrderSide.BUY, qty=1., price=90.,
+                           order_type=OrderType.LIMIT, order_id="working", tif=TimeInForce.GTC)
+    expiry = (frame.index[1] - pd.Timedelta(microseconds=1) if expired
+              else frame.index[-1] + pd.Timedelta(microseconds=1))
+    replacement = replace(working, timestamp=frame.index[2], order_id="replacement", target_order_id="working",
+                          action=OrderAction.REPLACE, price=95., tif=TimeInForce.GTD, expires_at=expiry)
+    result = _vertex_orders({BTC: frame}, (working, replacement), version)
+    audit = result.metadata["owned_cycle_lifecycle_v1"]
+    if expired:
+        refusal, = [e for e in audit["events"] if e["status"] == "REJECTED"]
+        assert refusal["reason"] == "GTD_EXPIRED_BEFORE_REPLACE"
+        assert "working" not in audit["cancel_requests"]
+        expected = ("working", 1., 90.)
+        assert result.equity.iloc[-1] == pytest.approx(2509.982)
+    else:
+        assert audit["cancel_requests"]["working"] == "ACK_CANCELED"
+        expected = ("replacement", 1., 95.)
+        assert result.equity.iloc[-1] == pytest.approx(2504.981)
+    assert [(f.order_id, f.qty, f.price) for f in result.fills] == [expected]
+    assert result.positions.iloc[-1, 0] == 1.
 
 
 @pytest.mark.parametrize(("version", "entry_request", "kind"), [

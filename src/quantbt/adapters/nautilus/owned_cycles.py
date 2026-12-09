@@ -145,6 +145,9 @@ class NautilusOwnedCycles:
         if refusal is not None:
             self._reject(command, refusal)
             return False
+        if self._gtd_expired(command):
+            self._reject(command, 'GTD_EXPIRED_BEFORE_REPLACE')
+            return False
         waiting = parent is not None and not self._eligible(command, parent)
         if waiting and self._waiting_parent_cycle(command, aliases):
             self._reject(command, 'PARENT_DEPENDENCY_CYCLE')
@@ -238,10 +241,14 @@ class NautilusOwnedCycles:
         )
         return True
 
+    def _gtd_expired(self, command):
+        return (command.tif is TimeInForce.GTD
+                and int(__import__('pandas').Timestamp(command.expires_at).value) <= self.now_ns)
+
     def _submit(self,state):
         c=state.command;instrument=self.instruments[c.symbol]
         qty=c.qty
-        if c.tif is TimeInForce.GTD and int(__import__('pandas').Timestamp(c.expires_at).value)<=self.now_ns:
+        if self._gtd_expired(c):
             state.status='EXPIRED_BEFORE_SUBMIT';state.facts.terminal=True
             self.event(c,'gtd_deadline','EXPIRED_NO_NATIVE_SUBMIT');return
         if c.reduce_only:
