@@ -88657,3 +88657,23 @@ R08, ACC-12, venue và RI signoff theo các sổ hiện hành.
 [Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md) ·
 [OMA](../docs/upgrades/oma/oma-12-report.md) ·
 [RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md).
+
+<a id="next07-ep27-32-remediation"></a>
+
+### NEXT-07 · Gói sửa EP-27–EP-32 đã duyệt
+
+Bobby duyệt trọn gói tại `ca2505d`, tree
+`52916ddf21af5f8e82d117b7fab2faf22d2da3bb`. Q121 `95d4679`,
+RI `3000958`, OMA `26aaa56` và MAC `f83590b` giữ nguyên tip.
+So từng merge base, các nhánh bàn giao không có delta source trong vùng
+tape, backend và Nautilus đang sửa. Giữ các thay đổi tài liệu và hồ sơ
+audit cục bộ ở worktree Q121.
+[Phạm vi và exit đã duyệt](#next07-execution-boundary-review-after-ep26) ·
+[Handoff phối hợp](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh) ·
+[Budget và inventory](../.maturin/next-07/pre-ci-endpoint-ep27-32-001/inventory.json).
+
+| Mục | Owner và thứ tự |
+| --- | --- |
+| EP-27–EP-28 | Q121 khóa source của tape và market core. MAC kiểm prepared reuse, score, compact và audit trước khi kế thừa. |
+| EP-29, EP-31 | OMA khóa canonical instrument trước feed và ràng scope OCO theo bracket. MAC kiểm portfolio/basket. RI đối chiếu ledger và provenance. |
+| EP-30, EP-32 | OMA/Q121 kiểm FOK theo tồn kho thật và chứng minh depth bằng lượng sẽ gửi trên lot lattice. Nghiệm thu cùng IOC, package và các ca EP-25–EP-26 trên hai bản cài. |

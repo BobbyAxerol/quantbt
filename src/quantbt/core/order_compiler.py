@@ -8,7 +8,7 @@ kernel semantics.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 import hashlib
 from typing import Dict, Sequence, Tuple
 
@@ -41,6 +41,33 @@ ACTIVATION_ON_PARENT_FIRST_FILL = 1
 ACTIVATION_ON_PARENT_FULL_FILL = 2
 
 
+_ORDER_BUFFERS = (
+    "order_ptr", "order_symbol", "order_side", "order_type", "order_qty", "order_price",
+    "order_tif", "original_index",
+)
+_COMMAND_BUFFERS = (
+    "command_ptr",
+    "command_bar",
+    "command_action",
+    "command_symbol",
+    "command_side",
+    "command_type",
+    "command_qty",
+    "command_price",
+    "command_trigger_price",
+    "command_tif",
+    "command_reduce_only",
+    "command_order_id",
+    "command_target_order_id",
+    "command_parent_order_id",
+    "command_group_id",
+    "command_oco_group_id",
+    "command_activation",
+    "command_expires_bar",
+    "original_index",
+)
+
+
 @dataclass(frozen=True)
 class CompiledOrderArrays:
     index_signature: MarketDataSignature
@@ -54,6 +81,7 @@ class CompiledOrderArrays:
     order_price: np.ndarray
     order_tif: np.ndarray
     original_index: np.ndarray
+    _compiler_bound: bool = field(init=False, default=False, repr=False, compare=False)
 
     @property
     def n_orders(self) -> int:
@@ -93,6 +121,7 @@ class CompiledOrderCommandArrays:
     original_index: np.ndarray
     id_values: Tuple[str, ...]
     tape_fingerprint: str = ""
+    _compiler_bound: bool = field(init=False, default=False, repr=False, compare=False)
 
     @property
     def n_commands(self) -> int:
@@ -135,27 +164,7 @@ def command_tape_fingerprint(compiled: CompiledOrderCommandArrays) -> str:
     if adaptive_rows:
         digest.update(b'actual_fill_group_v1')
         digest.update(repr(adaptive_rows).encode('ascii'))
-    for name in (
-        "command_ptr",
-        "command_bar",
-        "command_action",
-        "command_symbol",
-        "command_side",
-        "command_type",
-        "command_qty",
-        "command_price",
-        "command_trigger_price",
-        "command_tif",
-        "command_reduce_only",
-        "command_order_id",
-        "command_target_order_id",
-        "command_parent_order_id",
-        "command_group_id",
-        "command_oco_group_id",
-        "command_activation",
-        "command_expires_bar",
-        "original_index",
-    ):
+    for name in _COMMAND_BUFFERS:
         array = np.ascontiguousarray(getattr(compiled, name))
         digest.update(name.encode("ascii"))
         digest.update(str(array.dtype).encode("ascii"))
@@ -224,7 +233,7 @@ def compile_order_intents(
         order_ptr[:] = np.cumsum(counts, dtype=np.int64)
 
     sorted_orders = tuple((int(orig_idx), orders[int(orig_idx)]) for orig_idx in original_index)
-    return CompiledOrderArrays(
+    compiled = CompiledOrderArrays(
         index_signature=market_data_signature(idx, list(symbol_to_col.keys())),
         symbols=tuple(symbol_to_col.keys()),
         sorted_orders=sorted_orders,
@@ -237,6 +246,7 @@ def compile_order_intents(
         order_tif=order_tif,
         original_index=original_index,
     )
+    return _seal_compiled_tape(compiled, _ORDER_BUFFERS)
 
 
 def compile_order_commands(
@@ -341,32 +351,56 @@ def compile_order_commands(
         original_index=original_index,
         id_values=id_values,
     )
-    immutable_buffers = {}
-    for name in (
-        "command_ptr",
-        "command_bar",
-        "command_action",
-        "command_symbol",
-        "command_side",
-        "command_type",
-        "command_qty",
-        "command_price",
-        "command_trigger_price",
-        "command_tif",
-        "command_reduce_only",
-        "command_order_id",
-        "command_target_order_id",
-        "command_parent_order_id",
-        "command_group_id",
-        "command_oco_group_id",
-        "command_activation",
-        "command_expires_bar",
-        "original_index",
-    ):
+    return _seal_compiled_tape(compiled, _COMMAND_BUFFERS)
+
+
+def _seal_compiled_tape(compiled, names):
+    buffers = {}
+    for name in names:
         array = getattr(compiled, name)
-        immutable_buffers[name] = np.frombuffer(array.tobytes(), dtype=array.dtype)
-    compiled = replace(compiled, **immutable_buffers)
-    return replace(compiled, tape_fingerprint=command_tape_fingerprint(compiled))
+        buffers[name] = np.frombuffer(array.tobytes(), dtype=array.dtype)
+    compiled = replace(compiled, **buffers)
+    if isinstance(compiled, CompiledOrderCommandArrays):
+        compiled = replace(compiled, tape_fingerprint=command_tape_fingerprint(compiled))
+    object.__setattr__(compiled, "_compiler_bound", True)
+    return compiled
+
+
+def require_compiled_tape_source(compiled, source, idx, symbols) -> None:
+    """Bind a legacy dual-input call to its declared orders and primitive tape."""
+    if isinstance(compiled, CompiledOrderCommandArrays):
+        rows, names = compiled.sorted_commands, _COMMAND_BUFFERS
+        compiler = compile_order_commands
+    elif isinstance(compiled, CompiledOrderArrays):
+        rows, names = compiled.sorted_orders, _ORDER_BUFFERS
+        compiler = compile_order_intents
+    else:
+        raise TypeError("compiled tape requires typed order or command arrays")
+    if compiled.symbols != tuple(symbols) or compiled.index_signature != market_data_signature(idx, symbols):
+        raise ValueError("compiled tape does not match prepared market arrays")
+    error = "compiled tape contradicts the supplied source orders or commands"
+    if len(source) != len(rows):
+        raise ValueError(error)
+    try:
+        if any(original < 0 or original >= len(source)
+               or (row is not source[original] and row != source[original]) for original, row in rows):
+            raise ValueError(error)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(error) from exc
+    if compiled._compiler_bound and all(not getattr(compiled, name).flags.writeable for name in names):
+        return
+
+    # Caches created outside the compiler can still be used after a complete
+    # check. Native score/compact reuse of a compiled-only tape is separate.
+    expected = compiler(idx, source, {symbol: col for col, symbol in enumerate(symbols)})
+    if (tuple(original for original, _ in rows) != tuple(expected.original_index)
+            or any(not np.array_equal(getattr(compiled, name), getattr(expected, name)) for name in names)):
+        raise ValueError(error)
+    if isinstance(compiled, CompiledOrderCommandArrays) and (
+        compiled.id_values != expected.id_values
+        or (compiled.tape_fingerprint and compiled.tape_fingerprint != expected.tape_fingerprint)
+    ):
+        raise ValueError(error)
 
 
 def order_intents_to_commands(orders: Sequence[OrderIntent]) -> Tuple[OrderCommand, ...]:

@@ -111,6 +111,7 @@ from ..core.order_compiler import (
     CompiledOrderArrays,
     CompiledOrderCommandArrays,
     compile_order_commands,
+    require_compiled_tape_source,
     compile_order_intents,
 )
 from ..core.orders import Fill, OrderAction, OrderActivationPolicy, OrderCommand, OrderIntent
@@ -121,6 +122,7 @@ from ..core.preprocessor import (
     align_series,
     build_event_market_arrays,
     build_tradable_matrix,
+    native_market_core_key,
     prepare_funding,
     require_matching_prepared_market,
     require_matching_prepared_overlay,
@@ -2425,31 +2427,7 @@ class NativeEventBackend:
     def _reactive_market_cache_key(kwargs) -> tuple[str, ...]:
         """Content key for immutable market ownership; never object identity."""
 
-        market_arrays = kwargs["market_arrays"]
-        digest = hashlib.sha256()
-        for array in (
-            market_arrays.idx.asi8,
-            kwargs["opens_arr"],
-            market_arrays.highs,
-            market_arrays.lows,
-            market_arrays.closes,
-            kwargs["volumes_arr"],
-            market_arrays.funding,
-            market_arrays.is_funding_bar,
-            market_arrays.observed_close,
-            market_arrays.observed_hlc,
-        ):
-            if array is None:
-                continue
-            contiguous = np.ascontiguousarray(array)
-            digest.update(str(contiguous.dtype).encode("ascii"))
-            digest.update(str(contiguous.shape).encode("ascii"))
-            digest.update(contiguous.tobytes())
-        return (
-            "reactive-market-v2",
-            str(market_arrays.signature),
-            digest.hexdigest(),
-        )
+        return native_market_core_key(kwargs["market_arrays"], kwargs["opens_arr"], kwargs["volumes_arr"])
 
     @staticmethod
     def _reactive_market_bytes(kwargs) -> int:
@@ -3314,6 +3292,8 @@ class NativeEventBackend:
         tape once and pass it to the typed score/compact/audit runner. ABI 0.5
         is the default; ``native_static_abi='0.4_compat'`` remains an explicit
         rollback setting inherited from this backend configuration.
+        Explicit market-core reuse requires a core from this backend's
+        cache with the same observed market and symbol order.
         """
         if self.config.execution.min_order_notional > 0.0:
             raise NotImplementedError("prepared batched runner cannot enforce min_order_notional; use run_order_commands with constraints")
@@ -3361,6 +3341,7 @@ class NativeEventBackend:
             opens_arr=opens_arr,
             event_contract=clock,
             prepared_market_core=prepared_market_core,
+            _prepared_market_cache=self._rust_prepared_market_cores,
             native_static_abi=self.config.native_static_abi,
             native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
         )
@@ -3744,6 +3725,11 @@ class NativeEventBackend:
                 raise NativeEventRustBackendError(
                     "native_backend='rust' requires full-contract capabilities: " + ", ".join(missing)
                 )
+        if compiled_commands is not None and chronology is None:
+            if not isinstance(compiled_commands, CompiledOrderCommandArrays):
+                raise TypeError("compiled commands require CompiledOrderCommandArrays")
+            require_compiled_tape_source(compiled_commands, command_rows, idx, symbol_list)
+
         effective_commands, quantity_preflight = self._apply_command_quantity_constraints(
             idx=idx,
             commands=command_rows,
@@ -5625,6 +5611,10 @@ class NativeEventBackend:
             min_qty=min_qty,
             min_notional=min_notional,
         )
+        if compiled_orders is not None:
+            if not isinstance(compiled_orders, CompiledOrderArrays):
+                raise TypeError("compiled orders require CompiledOrderArrays")
+            require_compiled_tape_source(compiled_orders, orders, idx, symbol_list)
         if _market_target_units is None:
             effective_orders, quantity_preflight = self._apply_order_quantity_constraints(
                 idx=idx,

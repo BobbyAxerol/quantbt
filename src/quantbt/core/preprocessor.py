@@ -51,6 +51,33 @@ class PreparedMarketArrays:
     observed_hlc: Optional[np.ndarray] = None
 
 
+def native_market_core_key(market: PreparedMarketArrays, opens: np.ndarray, volumes: np.ndarray) -> tuple[str, ...]:
+    """Bind a reusable native core to the exact observations and symbol axis."""
+    digest = sha256()
+    for name, array in (
+        ("timestamps", market.idx.asi8),
+        ("opens", opens),
+        ("highs", market.highs),
+        ("lows", market.lows),
+        ("closes", market.closes),
+        ("volumes", volumes),
+        ("funding", market.funding),
+        ("funding_mask", market.is_funding_bar),
+        ("observed_close", market.observed_close),
+        ("observed_hlc", market.observed_hlc),
+    ):
+        digest.update(name.encode("ascii"))
+        if array is None:
+            digest.update(b"absent")
+            continue
+        contiguous = np.ascontiguousarray(array)
+        digest.update(str(contiguous.dtype).encode("ascii"))
+        digest.update(str(contiguous.shape).encode("ascii"))
+        if contiguous.size:
+            digest.update(memoryview(contiguous).cast("B"))
+    return ("event-native-market", str(market.signature), digest.hexdigest())
+
+
 def validate_datetime(dt_input) -> pd.DatetimeIndex:
     """Return a sorted, unique, UTC DatetimeIndex from any sensible input."""
     if isinstance(dt_input, pd.DatetimeIndex):

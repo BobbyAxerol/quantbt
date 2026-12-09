@@ -24,6 +24,7 @@ from ..core.constraints import quantize_signed_quantity
 from ..core.quantity_request import quantize_requested_quantity_v2,deferred_target_quantity
 from ..core.order_compiler import CompiledOrderCommandArrays, command_tape_fingerprint
 from ..core.orders import OrderAction, OrderActivationPolicy, OrderCommand
+from ..core.preprocessor import native_market_core_key
 from ..core.reactive import NativeActiveOrderSnapshot, NativeFillEvent, NativeOrderEvent, NativeStrategyContext
 from ..core.schema import OrderSide, OrderType, TimeInForce
 from ..core.native_event_capabilities import (
@@ -1498,6 +1499,7 @@ class RustFullRunner:
         opens_arr: Optional[np.ndarray] = None,
         volumes_arr: Optional[np.ndarray] = None,
         prepared_market_core=None,
+        _prepared_market_cache=None,
         max_tape_cache_bytes: int = 64 * 1024 * 1024,
         native_static_abi: str = "0.5",
         native_order_ambiguity_capture_limit: int | None = None,
@@ -1534,8 +1536,9 @@ class RustFullRunner:
         if int(max_tape_cache_bytes) < 0:
             raise ValueError("max_tape_cache_bytes must be >= 0")
         self.max_tape_cache_bytes = int(max_tape_cache_bytes)
-        if len(self.symbols) == 0 or market_arrays.closes.shape[1] != len(self.symbols):
-            raise NativeEventRustBackendError("full Rust runner symbols do not match prepared market arrays")
+        if (not self.symbols or self.symbols != market_arrays.symbols
+                or not self.idx.equals(market_arrays.idx)):
+            raise ValueError("full Rust runner calendar/symbols do not match prepared market arrays")
         self._module = _require_r1_extension()
         status = probe_native_event_rust_extension(module=self._module)
         self._parent_outcomes_capable = bool(status.capabilities.get('native_event_parent_outcomes_v1', False))
@@ -1553,12 +1556,18 @@ class RustFullRunner:
             raise NativeEventRustBackendError(
                 "installed _quantbt_native wheel lacks Rust full-contract capabilities: " + ", ".join(missing)
             )
-        self.prepared_market_core = prepared_market_core
+        shape = market_arrays.closes.shape
+        opens = np.zeros(shape, dtype=np.float64) if opens_arr is None else np.ascontiguousarray(opens_arr, dtype=np.float64)
+        volumes = np.zeros(shape, dtype=np.float64) if volumes_arr is None else np.ascontiguousarray(volumes_arr, dtype=np.float64)
+        key = None
+        cached = None
+        if _prepared_market_cache is not None:
+            key = ("static-full-tape", *native_market_core_key(market_arrays, opens, volumes))
+            cached = _prepared_market_cache.get(key)
+        if prepared_market_core is not None and prepared_market_core is not cached:
+            raise ValueError("prepared native market core does not match the supplied market in this backend cache")
+        self.prepared_market_core = cached
         if self.prepared_market_core is None:
-            shape = market_arrays.closes.shape
-            zeros = np.zeros(shape, dtype=np.float64)
-            opens = zeros if opens_arr is None else np.ascontiguousarray(opens_arr, dtype=np.float64)
-            volumes = zeros if volumes_arr is None else np.ascontiguousarray(volumes_arr, dtype=np.float64)
             self.prepared_market_core = self._module.FullPreparedMarketCore(
                 np.ascontiguousarray(self.idx.asi8, dtype=np.int64),
                 opens,
@@ -1570,6 +1579,8 @@ class RustFullRunner:
                 np.ascontiguousarray(market_arrays.is_funding_bar, dtype=np.bool_),
                 **native_observed_close_argument(self._module.FullPreparedMarketCore, market_arrays.observed_close),
             )
+            if _prepared_market_cache is not None:
+                _prepared_market_cache.put(key, self.prepared_market_core, size_bytes=self.prepared_market_core.prepared_bytes)
         self._command_buffer = RustFullCommandBuffer()
         self._cached_tape_fingerprint: Optional[str] = None
         self._cached_tape_arrays: Optional[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = None

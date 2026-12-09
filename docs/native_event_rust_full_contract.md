@@ -759,6 +759,19 @@ compatibility, but on a full-capability wheel it returns `RustFullRunner`.
 The older `RustBatchedRunner` remains a separate legacy single-symbol runner
 and deliberately keeps its narrower fail-fast contract.
 
+The backend verifies any supplied `prepared_market_core` against the live
+entry for the same input in its prepared-market cache. The identity includes
+the UTC calendar, symbol order, OHLCV, funding and observed close masks. To
+prepare after eviction, supply the market arrays through
+`prepare_rust_batched_runner` and omit the old core. Both native static ABIs
+use the bound market before creating a session or typed request.
+
+Legacy `run_orders` and `run_order_commands` accept a compiled tape alongside
+the source orders. Both inputs must describe the same tape. Compiler-owned
+immutable primitives retain their source binding. Imported arrays undergo
+a source-to-primitive check before execution. Quantity preflight can compile
+a new tape from the verified source when quantities change.
+
 ## Conformance evidence
 
 The shared suite is:
