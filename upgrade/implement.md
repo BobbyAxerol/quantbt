@@ -88555,3 +88555,52 @@ thực thi và đọc lại trong gói này. Giữ delta tài liệu và dữ li
 | EP-24 | Q121 chốt market binding trước khởi tạo callback. MAC kiểm prepared runner và WFO. Cùng snapshot phải đi qua cả execution chính và replay. |
 | EP-25 | OMA giữ GTC trong Nautilus trên profile bar có thể xác nhận capacity dư. Leg all-or-none tại bar vẫn dùng hợp đồng preflight. Các model cần thay đổi queue hoặc chia capacity trong lúc lệnh chờ dùng guard ingress, với profile vertex liquidity sẵn có cho bài kiểm cần quyền depth. |
 | EP-26 | OMA ghi đường nối từ projection và lệnh gửi đến receipt thực. RI kiểm readback, gồm trạng thái thiếu bằng chứng. Ghép sau EP-25 để gắn đúng ID và clock của leg đang chờ. |
+
+<a id="next07-ep24-26-local-exit"></a>
+
+### NEXT-07 · Nghiệm thu local EP-24–EP-26
+
+**Trạng thái `LOCAL_PASS_SCOPED`.** Ba lỗi đã đạt exit của
+[gói được duyệt](#next07-ep24-26-remediation). Runtime `b6c22443cd8578d6dd009ef588ee5a04103a8791`,
+tree `5d138fc8617adf7e518b79a45dd155f91579bb42`. Checkout đóng gói `636d8278952a360dc71df6dd153ac391183bdf76`,
+tree `bdfd8f2dd7b10bfb5a099f46dc7f8a2ccedd4548`. Cùng artifact native từ EP-23, ELF
+`2fa00052cbc11e3a76486ac2e520e62c84715da3a21957171c7c534db6843bb3`. Source guard xác minh 1.490 file và đúng
+sáu file source thay đổi. Core wheel trực tiếp và core wheel dựng từ
+sdist trùng byte. [Qualification](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/candidate/qualification.json) ·
+[Source guard](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/source-guard/rebind.json) ·
+[Hash artifact](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/candidate/artifacts.sha256).
+
+| ID và owner | Kết quả |
+| --- | --- |
+| **EP-24 · Q121/OMA/MAC** | Raw và prepared phải khớp dữ liệu quan sát, range, funding và các mảng Open/volume cùng cấp. Từ chối trước callback và session. Replay dùng lại market đã bind. Fixture funding debit 16 cho NAV 984, wick Low 90 cho LIMIT 95 và NAV 1.005. Python/Rust V2/V4/V5, prepared score và cache ownership đạt. |
+| **EP-25 · OMA/Q121** | DCA GTC khớp 1 @95 ở bar sau, đủ 2 lot và NAV 1.014,941 sau phí. Bracket TP/SL đóng hết và có xác nhận hủy sibling tại fill. Parent bị từ chối không kích hoạt con. IOC/FOK, all-or-none effective bar và partial/leaves trên profile vertex đã chạy. Contract legacy nhận GTC khi bound capacity gross không thể thiếu. Queue, synthetic depth và cap có thể chạm ngưỡng báo lỗi trước engine. Dùng profile `NautilusCandleExecutionV2` cho thanh khoản theo vertex. |
+| **EP-26 · OMA/RI** | Dòng preflight nối native client order ID, gộp receipt partial và kiểm symbol, side, clock. Ca một fill và một `DENIED` trả `execution_diff`. Ca đủ fill trả `pass`. Archive mơ hồ trả `insufficient_evidence`. Lệnh chờ do native quản lý có trạng thái `native_lifecycle_unmodeled` khi preflight chưa dự phóng fill. |
+
+**Kiểm thử cài đặt.** Mỗi role đạt **1.046 ca
+hồi quy**, **48/48 đối chứng EP-24–EP-26** và **77/77 đối chứng
+EP-18–EP-23**. Các ca mới chạy thật trên CPython 3.12.13 và
+NautilusTrader 1.230.0. Roster hosted `follow-up`
+(275 ca) và `nautilus-depth`
+(60 ca) cũng đạt độc lập trên mỗi
+role, không skip. Hai skip có điều kiện và một deselection archive
+giữ theo roster chung. Rollback cài lại core EP-23 trên cùng ELF,
+đối chiếu positions, NAV và funding reactive.
+[JUnit direct](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/candidate/direct-run/roster.xml) ·
+[JUnit sdist](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/candidate/rebuilt-run/roster.xml) ·
+[Đối chứng 48 ca](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/candidate/direct-run/oracles.json) ·
+[Rollback](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/candidate/rollback.json).
+
+**Tài nguyên.** Một worker qua `primus-build`. RSS đỉnh
+881.772 KiB cho lượt installed. Thu hồi
+178.909.184 byte và 8.019 inode.
+Giữ biên nhận cài đặt, lần đầu chỉnh fixture danh sách fill trống,
+ca synthetic GTC bị chặn và toàn bộ hash artifact. Lượt rollback đầu
+dừng ở lỗi cú pháp harness. Lượt rollback riêng sau hiệu chỉnh đạt
+trên cùng consumer đã cài và cùng hash artifact. [Cleanup source](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/source/cleanup.json) ·
+[Cleanup candidate](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/candidate/cleanup.json).
+
+**Gói duyệt CI.** Pin SHA/tree của commit biên nhận này. Core CI, Native
+Gate, Native Nightly và QMS Installed Candidate theo đúng ref. Native
+Gate CPython 3.12 dùng extra `validation` đã lock để nghiệm thu
+Nautilus trên hai role cài đặt. Các claim venue theo từng profile và
+RI signoff giữ điều kiện theo sổ. [Gói CI](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/ci-submission.json).
