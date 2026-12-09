@@ -88536,3 +88536,22 @@ R08, ACC-12, OMA venue và RI signoff theo sổ và claim tương ứng.
 [Q121](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md#L5993) ·
 [OMA](../docs/upgrades/oma/oma-12-report.md#authority-and-release-claim-boundaries) ·
 [RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md).
+
+<a id="next07-ep24-26-remediation"></a>
+
+### NEXT-07 · Gói sửa EP-24–EP-26 đã duyệt
+
+Bobby duyệt trọn gói tại checkpoint `60e8806`, tree
+`0b948dc3022331133b71237f0b24c367f5b2043c`. Đối chiếu Q121 `95d4679`,
+RI `3000958`, OMA `26aaa56` và MAC `f83590b`. Ba handoff đầu là
+tổ tiên của checkpoint. Delta của MAC từ `d2918f6` không đổi file
+thực thi và đọc lại trong gói này. Giữ delta tài liệu và dữ liệu audit
+đang có ở worktree Q121. [Biên nhận phát hiện và exit](#next07-execution-boundary-review-after-ep23) ·
+[Handoff phối hợp](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh) ·
+[Budget và cleanup](../.maturin/next-07/pre-ci-endpoint-ep24-26-001/inventory.json).
+
+| ID | Owner, thứ tự và binding |
+| --- | --- |
+| EP-24 | Q121 chốt market binding trước khởi tạo callback. MAC kiểm prepared runner và WFO. Cùng snapshot phải đi qua cả execution chính và replay. |
+| EP-25 | OMA giữ GTC trong Nautilus trên profile bar có thể xác nhận capacity dư. Leg all-or-none tại bar vẫn dùng hợp đồng preflight. Các model cần thay đổi queue hoặc chia capacity trong lúc lệnh chờ dùng guard ingress, với profile vertex liquidity sẵn có cho bài kiểm cần quyền depth. |
+| EP-26 | OMA ghi đường nối từ projection và lệnh gửi đến receipt thực. RI kiểm readback, gồm trạng thái thiếu bằng chứng. Ghép sau EP-25 để gắn đúng ID và clock của leg đang chờ. |

@@ -4270,12 +4270,12 @@ class NativeEventBackend:
         self,
         datetime_index: Union[pd.DatetimeIndex, pd.Series],
         strategy,
-        closes: Dict[str, pd.Series],
+        closes: Optional[Dict[str, pd.Series]],
         highs: Optional[Dict[str, pd.Series]] = None,
         lows: Optional[Dict[str, pd.Series]] = None,
         opens: Optional[Dict[str, pd.Series]] = None,
         volumes: Optional[Dict[str, pd.Series]] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         contract_size: Union[float, Dict[str, float]] = 1.0,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         fee_rate: Optional[Union[float, Dict[str, float]]] = None,
@@ -4313,6 +4313,8 @@ class NativeEventBackend:
         Strategy callbacks observe post-bar engine state and may emit commands
         for the next bar. ``replay_certified`` remains the explicit oracle
         mode; ordinary single-pass runs report from their primary engine.
+        Raw observations supplied alongside a prepared snapshot must agree
+        with it. Omitted observations use the prepared snapshot.
         """
         run_started_ns = perf_counter_ns()
         self._runtime_safe_point(started_ns=run_started_ns)
@@ -4361,63 +4363,6 @@ class NativeEventBackend:
             validate_sink(level, self.config.audit_sink if audit_sink is None else _normalize_native_event_audit_sink(audit_sink),
                 self.config.audit_sink_path if audit_sink_path is None else audit_sink_path)
 
-        strategy_prepare_started_ns = perf_counter_ns()
-        strategy_adapter = PreparedStrategyAdapter.prepare(strategy)
-        strategy_prepare_ns = perf_counter_ns() - strategy_prepare_started_ns
-        if not _return_score:
-            # Keep public accounting/report retention stable while deriving
-            # ephemeral callback payloads exclusively from the declared
-            # strategy contract.  This avoids retaining active-order snapshots
-            # for numeric strategies that never inspect them. Audit is the
-            # deliberate exception: it requests a full active-order artifact,
-            # so its terminal report remains complete.
-            score_requirements = NativeEventScoreRequirements.from_strategy(
-                strategy,
-                base=NativeEventScoreRequirements.public_reactive_contract(plan),
-            )
-            score_requirements = replace(
-                score_requirements,
-                need_context_active_orders=bool(strategy_adapter.requirements.active_orders != "none"),
-            )
-        planning_started_ns = perf_counter_ns()
-        planned_symbols = tuple(symbols or tuple(closes.keys()))
-        execution_plan = resolve_execution_plan(
-            BacktestRequest(
-                endpoint_mode="native_event_strategy",
-                input_mode="strategy",
-                requested_backend=backend_selection.requested,
-                backend_policy=self.config.backend_policy or "certified_only",
-                execution_contract_id=require_active_event_clock_contract(self.config.execution_contract).contract_id,
-                strategy_mode=StrategyMode.PYTHON_CALLBACK_COMPAT,
-                workload=WorkloadClass.PYTHON_CALLBACK,
-                profile=RunProfile(level),
-                report_level=level,
-                audit_sink=self.config.audit_sink if audit_sink is None else str(audit_sink),
-                symbols=planned_symbols,
-                trace_requested=level == "audit",
-                public_result=not _return_score,
-                declared_strategy_requirements=bool(
-                    hasattr(strategy, "quantbt_requirements")
-                    or hasattr(strategy, "native_context_requirements")
-                ),
-                required_capabilities=(
-                    _CHRONOLOGY_RUST_CAPABILITIES
-                    if self.config.chronology is not None
-                    else (
-                        ("native_event_v2_full_contract",)
-                        if backend_selection.extension.capabilities.get("native_event_v2_full_contract", False)
-                        else ()
-                    )
-                ),
-                metadata=(
-                    ("context_mode", strategy_adapter.requirements.context_mode),
-                    ("strategy_id", strategy_adapter.strategy_id),
-                ) + (() if self.config.native_order_ambiguity_capture_limit is None else
-                    (("native_order_ambiguity_capture_v1", {"limit": self.config.native_order_ambiguity_capture_limit}),)),
-            )
-        )
-        planning_ns = perf_counter_ns() - planning_started_ns
-
         market_prepare_started_ns = perf_counter_ns()
         # A prepared runner may prove that this exact immutable market clock
         # was validated once already.  It is a private, owner-token-bound fast
@@ -4450,37 +4395,66 @@ class NativeEventBackend:
                 "public result runs must use one explicit cold segment"
             )
         clock = require_active_event_clock_contract(self.config.execution_contract)
-        symbol_list = list(symbols) if symbols is not None else list(closes.keys())
+        if symbols is not None:
+            symbol_list = list(symbols)
+        elif closes:
+            symbol_list = list(closes)
+        elif market_arrays is not None:
+            symbol_list = list(market_arrays.symbols)
+        else:
+            raise ValueError("native-event strategy requires closes or prepared market arrays")
+        chronology = self.config.chronology
         if market_arrays is None:
-            if self.config.chronology is not None:
-                self.config.chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
+            if chronology is not None:
+                chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
                 closes=closes,
                 highs=highs,
                 lows=lows,
-                funding_rate=funding_rate,
+                funding_rate=0.0 if funding_rate is None else funding_rate,
                 symbols=symbol_list,
             )
-        elif market_arrays.signature != self._market_signature(idx, symbol_list):
-            raise ValueError("prepared market arrays do not match datetime_index/symbols")
-        if opens_arr is None:
-            if self.config.chronology is not None:
-                self.config.chronology.validate_open_source(idx, symbol_list, opens)
-            if opens is None and clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
-                raise ValueError(
-                    f"{clock.contract_id} requires explicit open prices; "
-                    "pass opens={symbol: series} or prepared opens_arr"
-                )
-            open_dict = align_series(opens, symbol_list, idx, fallback=align_series(closes, symbol_list, idx))
-            opens_arr = np.ascontiguousarray(np.column_stack([open_dict[s].to_numpy(dtype=np.float64) for s in symbol_list]))
         else:
-            opens_arr = np.ascontiguousarray(opens_arr, dtype=np.float64)
-        if volumes_arr is None:
-            volume_dict = align_series(volumes, symbol_list, idx, fallback={s: pd.Series(0.0, index=idx) for s in symbol_list})
-            volumes_arr = np.ascontiguousarray(np.column_stack([volume_dict[s].to_numpy(dtype=np.float64) for s in symbol_list]))
+            if market_arrays.signature != self._market_signature(idx, symbol_list):
+                raise ValueError("prepared market arrays do not match datetime_index/symbols")
+            if chronology is not None and closes and highs and lows and opens is not None:
+                chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
+            if closes or highs is not None or lows is not None or funding_rate is not None:
+                self._bind_raw_prepared_market(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
+
+        if opens is None:
+            if opens_arr is None:
+                if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
+                    raise ValueError(
+                        f"{clock.contract_id} requires explicit open prices; "
+                        "pass opens={symbol: series} or prepared opens_arr"
+                    )
+                opens_arr = market_arrays.closes
         else:
-            volumes_arr = np.ascontiguousarray(volumes_arr, dtype=np.float64)
+            if chronology is not None:
+                chronology.validate_open_source(idx, symbol_list, opens)
+            fallback = (
+                align_series(closes, symbol_list, idx) if closes else
+                {symbol: pd.Series(market_arrays.closes[:, col], index=idx) for col, symbol in enumerate(symbol_list)}
+            )
+            open_map = align_series(opens, symbol_list, idx, fallback=fallback)
+            raw_opens = np.column_stack([open_map[s].to_numpy(dtype=np.float64) for s in symbol_list])
+            if opens_arr is not None and not np.array_equal(opens_arr, raw_opens, equal_nan=True):
+                raise ValueError("prepared opens array contradicts raw market data (opens)")
+            opens_arr = raw_opens
+
+        if volumes is None:
+            if volumes_arr is None:
+                volumes_arr = np.zeros_like(market_arrays.closes)
+        else:
+            volume_map = align_series(volumes, symbol_list, idx, fill_val=0.0)
+            raw_volumes = np.column_stack([volume_map[s].to_numpy(dtype=np.float64) for s in symbol_list])
+            if volumes_arr is not None and not np.array_equal(volumes_arr, raw_volumes, equal_nan=True):
+                raise ValueError("prepared volumes array contradicts raw market data (volumes)")
+            volumes_arr = raw_volumes
+        opens_arr = np.ascontiguousarray(opens_arr, dtype=np.float64)
+        volumes_arr = np.ascontiguousarray(volumes_arr, dtype=np.float64)
         if opens_arr.shape != market_arrays.closes.shape or volumes_arr.shape != market_arrays.closes.shape:
             raise ValueError("prepared opens/volumes arrays must match market array shape")
         if self.config.chronology is not None:
@@ -4496,6 +4470,62 @@ class NativeEventBackend:
             volumes_arr=volumes_arr,
         )
         market_prepare_ns = perf_counter_ns() - market_prepare_started_ns
+
+        strategy_prepare_started_ns = perf_counter_ns()
+        strategy_adapter = PreparedStrategyAdapter.prepare(strategy)
+        strategy_prepare_ns = perf_counter_ns() - strategy_prepare_started_ns
+        if not _return_score:
+            # Keep public accounting/report retention stable while deriving
+            # ephemeral callback payloads exclusively from the declared
+            # strategy contract.  This avoids retaining active-order snapshots
+            # for numeric strategies that never inspect them. Audit is the
+            # deliberate exception: it requests a full active-order artifact,
+            # so its terminal report remains complete.
+            score_requirements = NativeEventScoreRequirements.from_strategy(
+                strategy,
+                base=NativeEventScoreRequirements.public_reactive_contract(plan),
+            )
+            score_requirements = replace(
+                score_requirements,
+                need_context_active_orders=bool(strategy_adapter.requirements.active_orders != "none"),
+            )
+        planning_started_ns = perf_counter_ns()
+        execution_plan = resolve_execution_plan(
+            BacktestRequest(
+                endpoint_mode="native_event_strategy",
+                input_mode="strategy",
+                requested_backend=backend_selection.requested,
+                backend_policy=self.config.backend_policy or "certified_only",
+                execution_contract_id=require_active_event_clock_contract(self.config.execution_contract).contract_id,
+                strategy_mode=StrategyMode.PYTHON_CALLBACK_COMPAT,
+                workload=WorkloadClass.PYTHON_CALLBACK,
+                profile=RunProfile(level),
+                report_level=level,
+                audit_sink=self.config.audit_sink if audit_sink is None else str(audit_sink),
+                symbols=tuple(symbol_list),
+                trace_requested=level == "audit",
+                public_result=not _return_score,
+                declared_strategy_requirements=bool(
+                    hasattr(strategy, "quantbt_requirements")
+                    or hasattr(strategy, "native_context_requirements")
+                ),
+                required_capabilities=(
+                    _CHRONOLOGY_RUST_CAPABILITIES
+                    if self.config.chronology is not None
+                    else (
+                        ("native_event_v2_full_contract",)
+                        if backend_selection.extension.capabilities.get("native_event_v2_full_contract", False)
+                        else ()
+                    )
+                ),
+                metadata=(
+                    ("context_mode", strategy_adapter.requirements.context_mode),
+                    ("strategy_id", strategy_adapter.strategy_id),
+                ) + (() if self.config.native_order_ambiguity_capture_limit is None else
+                    (("native_order_ambiguity_capture_v1", {"limit": self.config.native_order_ambiguity_capture_limit}),)),
+            )
+        )
+        planning_ns = perf_counter_ns() - planning_started_ns
 
         contract_sizes = self._per_symbol_array(contract_size, symbol_list, default=1.0, positive=True)
         constraints = self._quantity_constraints(
@@ -5072,10 +5102,7 @@ class NativeEventBackend:
             replay_result = self.run_order_commands(
                 datetime_index=idx,
                 commands=tuple(emitted),
-                closes=closes,
-                highs=highs,
-                lows=lows,
-                funding_rate=funding_rate,
+                closes={},
                 contract_size=contract_size,
                 leverage=leverage,
                 fee_rate=fee_rate,
@@ -5090,7 +5117,7 @@ class NativeEventBackend:
                 report_level=level,
                 audit_sink=audit_sink,
                 audit_sink_path=audit_sink_path,
-                opens=opens,
+                _prepared_opens_arr=opens_arr,
                 execution_contract=clock,
                 _force_python_backend=True,
             )
