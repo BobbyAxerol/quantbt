@@ -89196,3 +89196,57 @@ số qua `primus-build`. Budget 1 GiB đĩa tăng thêm, 5 GiB dự phòng,
 100.000 inode, 180 giây cho mỗi probe hoặc đóng gói và 360 giây mỗi suite.
 Cleanup scratch theo inventory trước khi ghi exit. Các debt mới ghi
 riêng theo ID, route, owner, ảnh hưởng, bằng chứng và quyết định tiếp.
+
+<a id="next07-ep39-40-local-exit"></a>
+
+#### EP-39–EP-40 · Nghiệm thu local
+
+**`LOCAL_PASS_SCOPED`.** Đạt exit của [gói đã duyệt](#next07-ep39-40-approved).
+Runtime `fc32af1b19976509fda08ed9b3a6a99726a08bae`, tree
+`692f38927d4530dab9c8d2745683a869b7ac250b`.
+Checkout đóng gói `e1aacb7e645c9d659a0f1e4b1cc713e0159e452c`, tree
+`2b17e880bf4504687a5138c1b1a33bab1603c3f3`. Hai wheel core trùng byte
+với SHA-256 `728bbbaffb0f5c4b55c3322f24919b1f4f8371eb80067a031f642697004df755`.
+Dùng cùng ELF `2fa00052cbc11e3a76486ac2e520e62c84715da3a21957171c7c534db6843bb3`.
+[Biên nhận tổng hợp](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/candidate/qualification.json) ·
+[Artifact](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/candidate/artifacts.sha256) ·
+[Source guard](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/source-guard/rebind.json).
+
+| ID và owner | Exit xác minh |
+| --- | --- |
+| **EP-39 · OMA/Q121** | Parent yêu cầu 2 và khớp **1 @100**. IOC gửi **1** và đóng tại **110**, phí **0,0378**, NAV **1.009,9622**. FOK yêu cầu 2 bị từ chối trước submit, giữ long **1** và chỉ ghi phí entry **0,018**. Kiểm thêm FOK 1, parent khớp đủ, hai chiều, GTC, cờ reduce-only, hai package cùng instrument và lượng gửi thực trên package order map. |
+| **EP-40 · OMA/Q121** | Wick **110**, close **100**. TP **105** hủy ở native. Sibling **95** khớp **1 @100** và đóng vị thế, NAV **999,964** trên cả đường có depth và đường đối chứng. Ca TP khớp thì sibling không được gửi. Một fill **0,25 lot** để lại **0,75 lot** trong gross cap. Kiểm clock trùng entry/exit, hết quyền ở close, synthetic book có queue, lệnh native bị từ chối và packet all-or-none cùng dùng capacity. |
+
+Source đạt **467** ca, **8** ca chronology Python-only và **22** ca guard.
+Mỗi wheel đạt **467** ca, **35** đối chứng của lượt này, **113** đối chứng
+EP-34–EP-38, **46** đối chứng EP-27–EP-32 và **8** ca chronology.
+Hai shard CI chạy local đạt **341** và **252** trên mỗi wheel. Các roster
+có phần giao. Rollback về core chính xác trước EP-39 trên cùng ELF giữ
+funding reactive **16,16** và NAV **991,84**.
+[JUnit direct](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/candidate/direct-run/roster.xml) ·
+[JUnit sdist](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/candidate/rebuilt-run/roster.xml) ·
+[Oracle direct](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/candidate/direct-run/followup.json) ·
+[Oracle sdist](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/candidate/rebuilt-run/followup.json) ·
+[Rollback](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/candidate/rollback.json).
+
+Lượt source đầu giữ log hai lỗi fixture. So quantity theo số Decimal
+thay cho số chữ số thập phân. Tách cap mô hình khỏi thanh khoản close
+của native trong ca cần fill đủ, rồi kiểm riêng ca native chỉ khớp 0,25.
+RSS đỉnh **676.580 KiB**. Thu hồi **168.284.160 byte** và **7.905 inode**,
+kiểm lại artifact, log, JUnit và source sau cleanup.
+[Log lượt đầu](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/source/package-initial.log) ·
+[Cleanup source](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/source/cleanup.json) ·
+[Cleanup candidate](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/candidate/cleanup.json).
+
+**Giới hạn theo profile.** OMA/Q121 giữ legacy MARKET bracket trên
+native netting. Sau khi gửi, GTC tuân theo cờ reduce-only đã khai và
+giới hạn resting depth có envelope OHLCV, queue bằng 0. All-or-none
+dùng kiểm admission dự phóng và cần inventory độc lập nếu có reduce-only
+ở vùng đã giao sizing cho native. RI tiếp tục đọc native fill/cash/fee
+theo phạm vi từng claim. Hai lỗi đã đóng trong phạm vi local trên.
+[Hợp đồng endpoint](../docs/nautilus_backend.md).
+
+**Trình duyệt CI trên một SHA/tree.** Core CI, Native Gate, Native Nightly
+và QMS Installed Candidate lấy cùng checkout của commit biên nhận.
+Exit ghi kết quả terminal, artifact và biên nhận RI áp dụng.
+[Gói CI đã ghim](../.maturin/next-07/pre-ci-endpoint-ep39-40-001/ci-submission.json).
