@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.q121162.convergence_source_delta.v1",
   "base_commit": "08d2aa943cfbeef4061eb7d3acd60a8d5482f600",
-  "source_commit": "1a18baaa4e8cf87fb807155a20c1f23dea981468",
+  "source_commit": "fc32af1b19976509fda08ed9b3a6a99726a08bae",
   "scopes": [
     "src",
     "rust",
@@ -585,7 +585,7 @@
     ],
     "src/quantbt/adapters/nautilus/backend.py": [
       "bc29fac4b6925e4a4ea649331d180ba4d5993292992b22a639e449054a4a2fbc",
-      "5c5e41caabbd45aacce3d5f3536ab73af363beed0a3d72a65b29f827b35fed48"
+      "120725456a703293cc828220e4fe2c8929b1f684943808838f9786872ad20911"
     ],
     "src/quantbt/adapters/nautilus/instruments.py": [
       "b25a29ea46d2ce0f5e2713326ab9bf2b36363db5fe6eb37c738f2242ead97e72",
@@ -601,7 +601,7 @@
     ],
     "src/quantbt/adapters/nautilus/package_admission.py": [
       null,
-      "86ac25d5733e6dceb731348e35c5dcbb22755408f239ba120126f752a586ccac"
+      "1432b5b835c525e8f106a34c3c4164cd4f37b3b786d68aa44bfd72622752c915"
     ],
     "src/quantbt/adapters/nautilus/reports.py": [
       "494686d32f097e87920e43b67d966707b99c9ad7d5aa08383225ba1af8d6eaad",
@@ -733,7 +733,7 @@
     ],
     "src/quantbt/core/execution_depth.py": [
       "74cb874cb58795c441c77568e6e5c12750a1b06fcebb7529cd0c85d2c8450a5f",
-      "b2d861122ae1984147d90caabfaf55cbd544c6e827b4715ac3cd191278a9de07"
+      "a0670b291dae0fd568a1b750e172b78443a9137c84d8281713aa21d15623ef35"
     ],
     "src/quantbt/core/fill_replay_receipts.py": [
       null,
@@ -881,7 +881,7 @@
     ],
     "src/quantbt/core/structured_orders.py": [
       "5631fda12eaa48363e267de7349b297b5bf2f43bb99727e8692112dd0765f437",
-      "2defd804c5e7a417535279b3363dbe7646441322c8e8cdf51178cc322f6934ed"
+      "c85545a010102b1a312a9a86d81ba1f6d52afce63e7ad509fd75a7268e173b96"
     ],
     "src/quantbt/core/types.py": [
       "53062b561afb285673d7460219423fee73c4374114be3b275dd0aa796b3db88c",
