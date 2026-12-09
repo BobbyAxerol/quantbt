@@ -88779,3 +88779,53 @@ Một worker offline qua `primus-build`. Budget 1 GiB đĩa tăng thêm,
 test chính. Fixture tổng hợp. Giữ hash source, ABI/ELF, hai artifact,
 JUnit và lỗi đầu tiên. Chỉ dọn scratch trong inventory đã kiểm trước
 exit. CI trình trên SHA/tree sau EP-33.
+
+<a id="next07-ep33-local-exit"></a>
+
+### NEXT-07 · EP-33 · Nghiệm thu local cùng nến
+
+**Trạng thái `LOCAL_PASS_SCOPED`.** Runtime `3d3d36edd36e6b49505b40e948c6654b96503aa2`,
+tree `bb0ee5a7301f05c9b667b9e9db7e01d5c5a5bcfc`. Bản dựng ghim `92cdca29855042c8f15a9a79fdd8ece8ad944cb3`,
+tree `518e270467c071f6f3b8185109b8e7c17e858b93`. Hai core wheel trùng byte, chung native
+ELF `2fa00052cbc11e3a76486ac2e520e62c84715da3a21957171c7c534db6843bb3`. EP-32 cung cấp mốc rollback và
+nghiệm thu rộng gồm 1.106 ca mỗi role. [Biên nhận EP-33](../.maturin/next-07/pre-ci-endpoint-ep33-001/candidate/qualification.json) ·
+[Hash artifact](../.maturin/next-07/pre-ci-endpoint-ep33-001/candidate/artifacts.sha256) ·
+[Source guard](../.maturin/next-07/pre-ci-endpoint-ep33-001/source-guard/rebind.json) ·
+[Biên nhận EP-32](#next07-ep27-32-local-exit).
+
+| Owner và model | Exit đã kiểm |
+| --- | --- |
+| **Q121/MAC · V4/V5** | Long limit 100 với O102/H110/L90/C101 lấy SL 95 ở phần path sau entry, hủy TP và kết thúc flat với NAV 994,805. Kiểm short đối xứng. MARKET tại Open của V4 chọn exit theo chạm đầu tiên của đường OHLC/OLHC. V5 MARKET ở Close giữ vị thế khi hai wick đã qua. Python và Rust chạy chung oracle fees, NAV, OCO và suy symbol từ dict OHLC. |
+| **Q121 · V1/V2/V3** | V1 từ chối stop trong tape bracket. V2 SDK yêu cầu chọn model cho parent-linked price OCO trong static tape và object callback. Explicit V2 cho tái lập lịch sử cùng nhãn unordered, kể cả hai chế độ WFO được kiểm. V3 tiếp tục trả `EVENT_V3_RETIRED`. |
+| **OMA · Nautilus** | Legacy package và legacy depth từ chối bracket entry chờ giá trước khi tạo native owner. Candle V1/V2 nhận clock nguyên NumPy, kích hoạt trên actual entry, hủy đúng exit sibling và ghi phí native. Trong nến mẫu, stop khớp ở vertex khả dụng 90 với long và 110 với short. Market bracket legacy có đối chứng trên vòng đời được công bố. |
+| **OMA/RI · BAR1M** | COR-12 giữ actual entry 10, TP 4, SL 6 và trạng thái theo receipt 10/6/0 trong sequential feedback. Cùng ledger và thứ tự publication sau checkpoint qua cả hai feedback policies. |
+
+**Nghiệm thu cài đặt.** Mỗi role đạt **508
+ca hồi quy** và **46/46 đối chứng EP-27–EP-32**. Roster giữ 0 skip
+và 0 deselection theo kiểm kê. Tám ca đường giá Python
+chạy riêng trên từng role theo fixture không nạp native. Hai shard
+CPython 3.12 chạy tại chỗ trên mỗi role, `follow-up` 305 ca
+và `nautilus-depth` 153 ca.
+Rollback cài core EP-32 với cùng ELF, giữ đúng vị thế, NAV và funding.
+[JUnit trực tiếp](../.maturin/next-07/pre-ci-endpoint-ep33-001/candidate/direct-final-run/roster.xml) ·
+[JUnit từ sdist](../.maturin/next-07/pre-ci-endpoint-ep33-001/candidate/rebuilt-final-run/roster.xml) ·
+[Cổng Python riêng](../.maturin/next-07/pre-ci-endpoint-ep33-001/candidate/direct-final-run/public-python.xml) ·
+[Rollback](../.maturin/next-07/pre-ci-endpoint-ep33-001/candidate/rollback-final.json).
+
+**Tài nguyên và debt.** Một worker offline qua `primus-build`.
+RSS đỉnh 728.724 KiB. Thu hồi
+174.706.688 byte và 8.031 inode, đã kiểm lại hash
+source, log và artifact. Lưu lượt source đầu với fixture warning,
+retention và routing cần cập nhật, cùng lượt V3 roster từ chối hash.
+Fixture lịch sử giữ đúng node và nội dung hàm. Lượt cài ban đầu
+giữ các lỗi setup của suite Python cần môi trường riêng. OHLC/OLHC là kịch bản
+khai báo. Parity giá venue và queue vẫn cần chứng cứ của profile.
+BAR1M tiếp tục opt-in. Numeric V2 giữ phạm vi lịch sử đã công bố.
+[Cleanup source](../.maturin/next-07/pre-ci-endpoint-ep33-001/source/cleanup.json) ·
+[Cleanup candidate](../.maturin/next-07/pre-ci-endpoint-ep33-001/candidate/cleanup.json) ·
+[Roster và ca đối chứng](../.maturin/next-07/pre-ci-endpoint-ep33-001/candidate/qualification.json).
+
+**Gói CI riêng.** Ghim SHA/tree của commit biên nhận này cho Core CI,
+Native Gate, Native Nightly và QMS Installed Candidate. Native Gate
+CPython 3.12 chạy roster mới trên cả hai role. Gắn evidence RI theo
+claim áp dụng sau CI. [Gói CI](../.maturin/next-07/pre-ci-endpoint-ep33-001/ci-submission.json).
