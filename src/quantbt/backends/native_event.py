@@ -4448,7 +4448,10 @@ class NativeEventBackend:
             if volumes_arr is None:
                 volumes_arr = np.zeros_like(market_arrays.closes)
         else:
-            volume_map = align_series(volumes, symbol_list, idx, fill_val=0.0)
+            volume_map = align_series(
+                volumes, symbol_list, idx,
+                fallback={symbol: pd.Series(0.0, index=idx) for symbol in symbol_list},
+            )
             raw_volumes = np.column_stack([volume_map[s].to_numpy(dtype=np.float64) for s in symbol_list])
             if volumes_arr is not None and not np.array_equal(volumes_arr, raw_volumes, equal_nan=True):
                 raise ValueError("prepared volumes array contradicts raw market data (volumes)")

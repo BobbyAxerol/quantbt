@@ -204,10 +204,16 @@ Parity audit:
 - `summarize_native_nautilus_parity_report(...)` returns compact max-diff and
   pass/fail diagnostics for stakeholder review.
 - `build_nautilus_depth_parity_summary(result)` summarizes optional preflight
-  depth diagnostics versus the submitted Nautilus package counts.
+  depth diagnostics versus submitted Nautilus orders and committed executions.
 - `build_nautilus_depth_execution_report(result)` returns row-level depth
   fill-price / quantity versus Nautilus fill-price / quantity comparison for
-  package workflows.
+  package workflows. It links the preflight row to the native client order ID
+  and aggregates partial receipts by that ID. Missing and extra executions,
+  wrong instruments or sides, and clock mismatches fail the comparison.
+  Archives require a unique symbol, side and clock when native IDs are absent.
+  Ambiguous or incomplete receipts report `insufficient_evidence`.
+  Deferred orders with no preflight fill projection report
+  `native_lifecycle_unmodeled`; the row still carries its actual receipts.
 - The table includes requested quantity/price, fill price, fee, position after
   fill, equity and diffs.
 - Use this report to make native-vs-Nautilus differences visible during

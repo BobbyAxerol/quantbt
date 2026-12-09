@@ -8,6 +8,8 @@ from quantbt import (
     OrderSide,
     QuantBTEndpoint,
     TimeInForce,
+    build_nautilus_depth_execution_report,
+    build_nautilus_depth_parity_summary,
 )
 
 
@@ -52,6 +54,10 @@ def test_depth_dca_respects_submission_and_later_gtc_touch(tif, touch_bar):
     assert _fill_rows(result) == _fill_rows(native) == expected
     if tif is TimeInForce.GTC:
         assert list(result.metadata["nautilus_depth_order_report"]["status"]) == ["filled", "native_lifecycle"]
+        summary = build_nautilus_depth_parity_summary(result)
+        assert summary["status"] == "native_lifecycle_unmodeled"
+        report = build_nautilus_depth_execution_report(result)
+        assert report["receipt_count"].tolist() == [1, len(expected) - 1]
     assert result.positions.iloc[-1, 0] == len(expected)
     assert result.fees.sum() == pytest.approx(.059 if len(expected) == 2 else .04)
     assert result.equity.iloc[-1] == pytest.approx(1014.941 if len(expected) == 2 else 1004.96)
@@ -121,3 +127,31 @@ def test_depth_refuses_unowned_dynamic_capacity_before_engine(monkeypatch, depth
     frame.loc[frame.index[2], ["low", "volume"]] = (90., .5)
     with pytest.raises(NotImplementedError, match=match):
         _dca(frame, TimeInForce.GTC, depth)
+
+
+@pytest.mark.parametrize("safety_qty", [1., 100000.])
+def test_depth_parity_requires_actual_fill_for_each_projected_fill(safety_qty):
+    pytest.importorskip("nautilus_trader")
+    frame = _market()
+    frame["volume"] = 1e7
+    spec = DcaGridSpec(
+        symbol=SYMBOL, entry_timestamp=frame.index[1], entry_price=100. / .95,
+        side=OrderSide.BUY, base_qty=1., safety_qty=safety_qty, safety_order_count=1,
+        step_pct=.05, safety_tif=TimeInForce.IOC,
+    )
+    result = QuantBTEndpoint.nautilus_dca_grid(
+        spec=spec, initial_capital=1000., use_funding=False,
+        nautilus_depth_config=NautilusExecutionDepthConfig(max_participation_rate=1.),
+    ).simulate(data=frame)
+    summary = build_nautilus_depth_parity_summary(result)
+    assert summary["nautilus_orders"] == summary["accepted_after_depth"] == 2
+    report = build_nautilus_depth_execution_report(result)
+    if safety_qty == 1.:
+        assert report["comparison_status"].tolist() == ["matched", "matched"]
+        assert summary["passed"]
+    else:
+        assert result.metadata["orders_report"]["status"].tolist() == ["FILLED", "DENIED"]
+        assert report["comparison_status"].tolist() == ["matched", "missing_fill"]
+        assert report["filled_qty_diff"].tolist() == [0., -safety_qty]
+        assert summary["status"] == "execution_diff"
+        assert not summary["passed"]
