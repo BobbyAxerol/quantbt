@@ -89016,3 +89016,60 @@ Exit gồm 113 đối chứng được ghi ở baseline, các ca hồi quy và r
 một luồng số qua `primus-build`. Budget 1 GiB đĩa tăng thêm, 5 GiB dự phòng,
 100.000 inode, 180 giây đóng gói, 360 giây mỗi suite chính.
 [Inventory và handoff refs](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/inventory.json).
+
+<a id="next07-ep34-38-local-exit"></a>
+
+### NEXT-07 · Nghiệm thu local EP-34–EP-38
+
+**Trạng thái `LOCAL_PASS_SCOPED`.** Đạt exit của
+[gói đã duyệt](#next07-ep34-38-remediation). Runtime
+`67edd7f1d5db4fd47925bdeef41e1e3e1b648ad8`, tree `92616d4f0e809807ba7ee0ed4a0c2d99e60f5448`.
+Checkout đóng gói `3723d86ea094586271a1f21607c53610ee53f9cb`, tree `d7309c498269a93f7c6823ac285af5d05a6f38f3`.
+Wheel core trực tiếp và wheel dựng từ sdist trùng byte. Native ELF
+`2fa00052cbc11e3a76486ac2e520e62c84715da3a21957171c7c534db6843bb3` được tái sử dụng từ mốc trước.
+[Biên nhận](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/candidate/qualification.json) ·
+[Hash artifact](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/candidate/artifacts.sha256) ·
+[Source guard](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/source-guard/rebind.json).
+
+| ID và owner | Exit thực tế |
+| --- | --- |
+| **EP-34 · OMA/Q121** | Legacy depth giữ quyền gửi IOC/FOK ở clock đã khai và cần fill của đúng parent. Entry bị `DENIED` hoặc loại ở preflight giữ tài khoản flat, NAV 1.000. Lệnh con đến trước parent bị từ chối trước native và parent đến sau vẫn khớp. Ca đúng thứ tự đóng 1 @110 sau entry 1 @100. Client order map và receipt ghi đúng chân đã gửi. |
+| **EP-35 · Q121/MAC/OMA** | Compiler giữ explicit ID và scope tag theo instrument, strategy và package. Hai bracket trùng tag giữ TP của đúng entry. V4/V5 đóng tại 110 theo ca đối chứng, NAV 2.509,790. Raw/prepared và Python/Rust đồng nhất trong scope. Hai bracket dùng ID mặc định qua hai instrument giữ ID lifecycle và nhóm OCO riêng, đảo thứ tự vẫn đúng. |
+| **EP-36 · OMA/Q121** | MARKET/LIMIT reduce-only FOK đủ lượng khớp toàn lượng. Ca yêu cầu 2 trên tồn kho 1, gồm entry IOC khớp một phần V2, ghi refusal và giữ NAV 2.499,982. Kiểm long/short, IOC hợp lệ và guard conditional FOK tại ingress. |
+| **EP-37 · OMA/Q121** | FOK theo cap khai báo chính xác. Case 0,3 tại cap thấp hơn một ULP từ chối. Cap đúng 0,3 nhận, kể cả gross 0,1 + 0,2. Kiểm standalone OHLCV và synthetic book, ngân sách sau từ chối và rollback all-or-none. |
+| **EP-38 · OMA/Q121** | REPLACE có parent sai instrument hoặc tự tham chiếu được từ chối trước cancel. Entry cũ vẫn khớp 1 @90, NAV 2.509,982. REPLACE hợp lệ dùng cancel ACK trước khi lệnh mới khớp 1 @95. Phần đọc receipt giữ đúng native ID và phí. |
+
+**Hồi quy và rollback.** Source đạt **417**
+ca hồi quy, **8** ca chronology Python-only
+và **22** ca source guard. Mỗi wheel đạt
+**417 ca hồi quy**, **113 đối chứng EP-34–EP-38**, **46 đối chứng
+EP-27–EP-32** và **8** ca chronology Python-only.
+Bộ 113 ca gồm 39 ca từng lệch và hai quan sát REPLACE đã có oracle đóng.
+Hai shard CI chạy local trên mỗi bản gồm `follow-up`
+**341** và `nautilus-depth`
+**202** ca. Các roster có phần giao.
+Rollback về core trước EP-34 với cùng ELF giữ vị thế, NAV và funding
+reactive 16,16 với NAV 991,84.
+[JUnit direct](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/candidate/direct-run/roster.xml) ·
+[JUnit sdist](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/candidate/rebuilt-run/roster.xml) ·
+[113 ca direct](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/candidate/direct-run/interaction-verification.json) ·
+[113 ca sdist](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/candidate/rebuilt-run/interaction-verification.json) ·
+[Rollback](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/candidate/rollback.json).
+
+**Tài nguyên và scope.** Một worker offline qua `primus-build`, RSS
+đỉnh 646,712 KiB. Thu hồi 168,230,912 byte và 7,905 inode.
+Kiểm lại hash artifact, log và source. Lượt source đầu giữ lỗi cấu hình
+của fixture Python-only và hai ca preflight hủy nhầm entry đến muộn.
+Lượt cuối chạy fixture ở tiến trình riêng và xác minh exit dự phóng
+giữ đúng nhóm sibling. Conditional reduce-only FOK giữ cổng trigger
+authority. REPLACE trên venue sau cancel ACK giữ lifecycle ACK thật,
+với phạm vi async và parity theo từng profile. BAR1M vẫn opt-in, theo
+các cổng evidence Q121, OMA và RI hiện hành.
+[Source đầu](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/source/focused-initial.log) ·
+[Cleanup source](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/source/cleanup.json) ·
+[Cleanup candidate](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/candidate/cleanup.json).
+
+**Gói CI riêng.** Ghim SHA/tree của commit biên nhận này cho Core CI,
+Native Gate, Native Nightly và QMS Installed Candidate. Gắn evidence RI
+theo các claim áp dụng khi workflow đạt.
+[Gói CI](../.maturin/next-07/pre-ci-endpoint-ep34-38-001/ci-submission.json).
