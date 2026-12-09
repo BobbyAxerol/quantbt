@@ -635,7 +635,30 @@ fn every_direct_liquidation_branch_and_tail_completes_metric_work_without_cleari
         TARGET_LIQ_AFTER_FUNDING,
         TARGET_LIQ_AFTER_REBALANCE,
     ] {
-        let request = liquidation_fixture(reason);
+        let (request, expected_fills) = if reason == TARGET_LIQ_AFTER_REBALANCE {
+            // Open with equity 31 - 20 = 11 above maintenance 10. A valid
+            // one-lot reduction costs 2 and leaves equity at maintenance 9.
+            let mut request = request(
+                &[100.0; 5],
+                1,
+                &[0.0, 10.0, 9.0, 9.0, 9.0],
+                31.0,
+                0.02,
+                0.0,
+                0.0,
+                0.0,
+            );
+            let market = request.template.market().as_ref().clone();
+            replace_template(
+                &mut request,
+                market,
+                AccountModelV1::new(31.0, 0.01, 0.0, false).unwrap(),
+                100.0,
+            );
+            (request, 2)
+        } else {
+            (liquidation_fixture(reason), 1)
+        };
         let mut probe = ExecutionWorkProbeV1::new();
         let result = request.execute_observed(&mut probe).unwrap();
         assert_complete(
@@ -643,18 +666,40 @@ fn every_direct_liquidation_branch_and_tail_completes_metric_work_without_cleari
             ExecutionWorkRouteV1::DirectTarget,
             request.fingerprint(),
             5,
-            1,
-            1,
+            expected_fills,
+            expected_fills,
         );
         assert_eq!(result.output.score().liquidation_reason, reason);
         assert_eq!(result.output.score().final_positions, vec![0.0]);
         assert_eq!(result.output.score().final_equity, 0.0);
-        assert_eq!(result.output.score().fill_count, 1);
+        assert_eq!(result.output.score().fill_count, expected_fills as i64);
         if reason == TARGET_LIQ_INTRABAR {
             assert_eq!(result.report_trade_count, 3);
         }
         assert_direct_equal(&request.execute().unwrap(), &result);
     }
+}
+
+#[test]
+fn direct_maintenance_rejections_never_register_liquidation_or_fill_work() {
+    let request = liquidation_fixture(TARGET_LIQ_AFTER_REBALANCE);
+    let mut probe = ExecutionWorkProbeV1::new();
+    let result = request.execute_observed(&mut probe).unwrap();
+    assert_complete(
+        &probe,
+        ExecutionWorkRouteV1::DirectTarget,
+        request.fingerprint(),
+        5,
+        4,
+        0,
+    );
+    let score = result.output.score();
+    assert!(!score.liquidated);
+    assert_eq!(score.final_positions, vec![0.0]);
+    assert_eq!(score.final_equity, 100.0);
+    assert_eq!(score.fill_count, 0);
+    assert_eq!(score.rejected_count, 4);
+    assert_direct_equal(&request.execute().unwrap(), &result);
 }
 
 #[test]
