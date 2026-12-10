@@ -86675,7 +86675,8 @@ joint và các view root/alpha/account đọc từ kết quả đó.
 source review, đối chiếu hồ sơ và ghim các mốc nghiệm thu đã thực hiện.
 P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal), ghim successor
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
-và được Bobby duyệt ma trận. P01-01–05 đã được duyệt triển khai. P02–P14 ở `PLAN_ONLY`. Các kết quả kế
+và được Bobby duyệt ma trận. P01-01–05 đạt `P01_LOCAL_PASS_SCOPED` trên
+runtime `8e56e2a`, chờ duyệt exit. P02–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87101,6 +87102,27 @@ reuse hợp lệ. V0.4.3 cell được quyết định theo quyền/data ở P00
 đúng loại replay. V03-04..06 là oracle reference cho phase này.
 [Guide P01](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#7-p01--canonical-inputs-event-identity-and-cost-normalization) ·
 [R3 A](#next-07-independent-audit-r3-a-exit).
+
+**Kết quả P01 · 10/12/2026.** Q121 schema, ledger và market preparation
+đã nghiệm thu 5 WP local trên runtime `8e56e2a`, tree `d4d11fa`.
+Đã sửa snapshot fill/funding, từ chối input trùng cột hoặc trùng tên
+instrument sau chuẩn hóa, và chuẩn hóa timestamp UTC ns trước khi
+lập calendar/cache. Prepared V4/V5 nhận cùng thời điểm từ index ms
+và từ chối lịch lệch 1 ns trên cả Python và Rust. Bản cài direct và
+sdist-built đạt **542/542 mỗi vai trò** với ELF `493d7c50…`.
+Script R4 gốc chạy đủ 10 ca mỗi vai trò. Trên bản phát hành, funding
+ghi 3 và NAV 996,25. Trên ứng viên, funding ghi đủ 9 và NAV 990,25.
+`pct_equity` đối chiếu NAV 1.039,50 và chi phí 10,50 khi phí 1%.
+Kiểm lại tip dev, Q121, RI, OMA, convergence và NEXT-07 trước commit.
+Cleanup thu hồi **434.036.736 byte**, giữ 178 file đúng hash.
+[Review P01 và migration](../docs/upgrades/mac-v0.5/p01/phase_review.md) ·
+[Receipt](../docs/upgrades/mac-v0.5/p01/receipt.json).
+
+**Điều kiện tiếp theo.** Chờ Bobby duyệt exit P01 và trọn P02-01–05.
+PF08 và PF09 còn các ca kế toán portfolio và cross-instrument ở P07.
+P02 chịu trách nhiệm về sizing, số lượng thực, cash/PnL, multiplier/lot
+và parity direct/prepared theo từng contract. Giữ review và receipt
+P00 trên đúng ứng viên gốc. CI và phát hành theo phase đã ghi.
 
 <a id="mac-v05-p02"></a>
 
