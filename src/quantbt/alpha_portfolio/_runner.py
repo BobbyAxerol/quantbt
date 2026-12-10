@@ -13,6 +13,7 @@ from ..backends.financial_order_adapter import FinancialOrderContext
 from ..contracts._shared import ContractError, canonical_json, content_digest, strict_json
 from ..contracts.numeric import checked_count
 from ..core.financial_replay import native_financial_module
+from ..optimization.work_capture import work_span
 
 from ._allocation import StaticAllocation
 from ._binding import PortfolioMarket, bind_portfolio
@@ -174,8 +175,8 @@ class AlphaPortfolioEndpoint:
                 pass
             return run.finish()
 
-    def _backtest_wfo(self, periods, work) -> AlphaPortfolioResult:
-        with AlphaPortfolioRun(*self._prepare(), checkpoint=None, periods=periods, work=work) as run:
+    def _backtest_wfo(self, periods) -> AlphaPortfolioResult:
+        with AlphaPortfolioRun(*self._prepare(), checkpoint=None, periods=periods) as run:
             while run.advance() is not None:
                 pass
             return run.finish()
@@ -184,7 +185,7 @@ class AlphaPortfolioEndpoint:
 class AlphaPortfolioRun:
     """Step the original native owner, using private, owner-local callback views."""
 
-    def __init__(self, bound, schedules, budgets, *, checkpoint, periods=(), work=None):
+    def __init__(self, bound, schedules, budgets, *, checkpoint, periods=()):
         self._bound = bound
         self._schedules = schedules
         self._budget_by_symbol = budgets
@@ -202,7 +203,6 @@ class AlphaPortfolioRun:
         if not self._static and not callable(self._policy_callback):
             raise ContractError("UNSUPPORTED_CAPITAL_POLICY", "capital_policy", "expected static allocation or a typed capital callback")
         self._periods = periods
-        self._work = work
         if periods:
             for actor in self._actors.values():
                 claim_financial_wfo_actor(actor)
@@ -237,9 +237,9 @@ class AlphaPortfolioRun:
             frontier.account.received_at, frontier.account.decision_id, self._capital.controller.view(),
             frontier.committed.resources,
         )
-        if self._work is not None:
-            self._work.callback()
-        returned = self._policy_callback(context)
+        with work_span("user_callback", "AlphaPortfolioRun.capital_policy",
+                       labels=(("received_at_ns", context.received_at),)):
+            returned = self._policy_callback(context)
         if returned is None:
             return ()
         if type(returned) is not tuple or any(type(item) is not CapitalIntent for item in returned):
@@ -291,7 +291,9 @@ class AlphaPortfolioRun:
                     self._bound.spec.accounts[0].cash_quantum,
                 )
                 context = AlphaOrderContext(view, command_capacity, capital=scoped, seed=self._seeds[alpha])
-                returned = dispatch_callback(actor, self._callbacks[alpha], context, self._work)
+                with work_span("user_callback", "AlphaPortfolioRun.alpha_callback",
+                               labels=(("alpha", alpha), ("received_at_ns", context.received_at))):
+                    returned = dispatch_callback(actor, self._callbacks[alpha], context, None)
                 commands = context._finished_commands(returned)
                 for row in commands:
                     if row.action == "place" and not row.reduce_only:

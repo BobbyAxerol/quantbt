@@ -14,7 +14,7 @@ from ..metrics.financial_wfo import financial_wfo_request_identity
 from .financial_replay_adapter import NativeFinancialReplayResult
 
 
-def execute_financial_wfo_account(endpoint, request, *, strategy=None, portfolio=None, periods=(), work=None):
+def execute_financial_wfo_account(endpoint, request, *, strategy=None, portfolio=None, periods=()):
     """Execute and bind one explicitly requested account, without legacy fallback.
 
     Python caller code is trusted, not sandboxed. A free old result/new request
@@ -55,7 +55,7 @@ def execute_financial_wfo_account(endpoint, request, *, strategy=None, portfolio
                 or periods[-1].closing_at_ns != component.as_of
                 or any(a.closing_at_ns != b.opening_at_ns for a, b in zip(periods, periods[1:]))):
             raise ValueError("financial WFO portfolio action windows must bind the full account horizon")
-        mac = portfolio._backtest_wfo(periods, work)
+        mac = portfolio._backtest_wfo(periods)
         result = mac.native_result
         extra = {
             "financial_wfo_mac_run_sha256": mac.manifest.run_sha256,

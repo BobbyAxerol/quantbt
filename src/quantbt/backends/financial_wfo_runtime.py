@@ -113,7 +113,7 @@ def execute_financial_window(config, window):
             result = execute_financial_wfo_account(QuantBTEndpoint(config), execution.request, strategy=strategy)
         else:
             result = execute_financial_wfo_account(
-                QuantBTEndpoint(config), execution.request, portfolio=execution.portfolio, periods=periods, work=work,
+                QuantBTEndpoint(config), execution.request, portfolio=execution.portfolio, periods=periods,
             )
         plan = request.observation_plan
         if work is not None:

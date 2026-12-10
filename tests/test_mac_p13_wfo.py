@@ -238,7 +238,15 @@ def _assert_original_score(result, policies, period, bump=0):
     ("mode_4_is_only_robust", "per_fold_causal"),
 ))
 def test_mac_wfo_scores_actual_orders_and_deploys_one_continuous_account(mode, schedule, score_calls):
-    result, builds = _run(mode, schedule)
+    from quantbt.optimization.work_capture import capture_actual_work
+
+    with capture_actual_work(run_id="mac-joint-study", producer_revision="a" * 64) as capture:
+        result, builds = _run(mode, schedule)
+        work = capture.snapshot()
+    windows = [entry for entry in work.records if entry.kind == "financial_window"]
+    assert all(entry.outcome == "COMPLETE" for entry in windows)
+    assert len(windows) == len(builds)
+    assert any(entry.source == "AlphaPortfolioRun.alpha_callback" for entry in work.records)
     final, = [row for row in builds if row[0].account_role == "continuous_deployment"]
     value, _, actors = final
     assert len(value.policies) == 2
