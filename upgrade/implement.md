@@ -87727,6 +87727,16 @@ import origin, hash và receipt cleanup. Exit B vẫn cần hai cổng hosted.
 [Review B](../docs/upgrades/mac-v0.5/p14/release_b_recovery.md)
 · [Receipt B](../docs/upgrades/mac-v0.5/p14/release_b_recovery_receipt.json).
 
+**B · `LOCAL_CORE_RECOVERY_PASS_READY_FOR_HOSTED`.** Core 3.12 và 3.13
+lượt đầu báo cùng 99 selector lỗi trên 34 file. Mọi selector đã đạt
+khi chạy lại local. Sửa runtime dò capability hedge trên typed record,
+đối chiếu các fixture và oracle lịch sử theo đúng lineage. Hai bản cài
+core mới đạt 141 ca mỗi vai trò trên ELF A. Cleanup bốn scratch thu
+180.486.144 byte. Ghim successor cho hai hosted gate, giữ Native Gate
+xanh trên `4902587` ở đúng phạm vi ứng viên đó.
+[Review Core](../docs/upgrades/mac-v0.5/p14/release_b_core_recovery.md)
+· [Receipt Core](../docs/upgrades/mac-v0.5/p14/release_b_core_receipt.json).
+
 <a id="mac-v05-gate-p-p09-p14-approval"></a>
 
 ### Gói duyệt Gate P và P09–P14 · `mac-v05-p09-p14-pre-ci`
