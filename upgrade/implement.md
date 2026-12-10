@@ -90633,3 +90633,72 @@ và HMD. Lifecycle GTC nhiều snapshot, GTD options, hedge đa underlying
 và các điều kiện Nautilus explicit ngoài profile đã chạy có guard theo
 hợp đồng. CI và release giữ cổng riêng.
 [Cleanup](../.maturin/next-07/options-prepared-and-adapter-fixes-005/cleanup.json).
+
+<a id="next07-financial-clock-reporting-audit-006"></a>
+
+#### NEXT-07 · Rà quyền quote, tiền tệ hedge, thứ tự portfolio và chi phí · 2026-12-10
+
+**Goal.** Tìm sai lệch có thể tái hiện từ dữ liệu đến fill, ledger và
+report trước khi mở rộng Portfolio & Multi-Alpha Capital V0.5. Kiểm public
+Options direct/prepared, conditional portfolio V4/V5 Python/Rust và Nautilus
+close-bar, cùng hồi quy BAR1M, funding, tài khoản, APF và WFO. Audit trên
+`0e031c06b91feb3a3796d7302b8a39ff61ae21ba`, tree
+`40beccc83ffc52833d74a88a385b6e685ac0643e`. Trạng thái
+`AUDIT_REPRODUCED_REMEDIATION_OPEN`.
+[Lượt trước](#next07-options-prepared-adapter-audit-005) ·
+[Guide Q121 V1.4](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide OMA V1.2](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Audit R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md) ·
+[Options](../docs/options_p0_containment.md) ·
+[Conditional portfolio](../docs/conditional_execution.md).
+
+**Phối hợp.** Kiểm diff từ merge base của dev `a443138`, Q121 `95d4679`,
+RI `3000958`, OMA `26aaa56`, hội tụ `b9909e2` và MAC `f83590b`.
+Hai nhánh cuối có phần riêng trong unified plan. Options và bộ hạ lệnh
+conditional portfolio không có thay đổi từ phía các nhánh song song ở
+checkpoint này. OMA sở hữu policy quote và hedge, Q121 sở hữu execution
+và chi phí, MAC sở hữu hợp đồng thứ tự portfolio khi nối nhiều alpha, RI
+đọc NAV và provenance ở cutoff đã khai. Tái kiểm các hợp đồng này khi
+ứng viên ghép hoặc entry point đổi.
+[Handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh).
+
+| Mức và owner | Public route, oracle và kết quả | Exit để đóng nợ |
+| --- | --- | --- |
+| **P1 · Options quote sequence · OMA/Q121** | Hai bản cập nhật cùng timestamp, cùng mã, sequence **1 → 2**. Ask cũ **100 × 2**, ask cập nhật **120 × 1**. Direct và prepared dùng mark **120** nhưng cả hai lệnh khớp **1 @100**, NAV **1.040**. Chỉ giữ bản cập nhật cho một fill **1 @120**, NAV **1.000**. Nếu sequence 2 rút hết ask, ghép hai bản cập nhật vẫn khớp hai lot, còn chỉ giữ sequence 2 cho **0 fill**. Đảo thứ tự dòng đầu vào tái hiện cùng kết quả. [Matcher](../src/quantbt/options/execution.py#L445) · [Valuation](../src/quantbt/options/reporting.py#L22) | Ghim quyền quote theo sequence tại cutoff của snapshot, hoặc từ chối hợp đồng có cập nhật trùng mốc nếu clock đó chưa được hỗ trợ. Fill, depth, mark, Greeks và liquidation dùng cùng phiên bản đủ điều kiện. Kiểm IOC/FOK, hai package tranh depth, ask rút về 0, thứ tự payload đảo và direct/prepared. |
+| **P1 · Options depth vô hạn · OMA/Q121** | Cùng tape, đổi riêng `ask_size` từ **0** sang **+∞** tạo hai fill **1 @100** và NAV **1.040** ở mark sau **120**. Ask **0** và **NaN** đều cho **0 fill**, còn **−∞** bị từ chối. Direct và prepared trùng kết quả. [Validation](../src/quantbt/options/data.py#L114) · [Depth](../src/quantbt/options/execution.py#L82) | Chỉ cấp thanh khoản từ size hữu hạn hợp lệ. Kiểm hai phía, missing, zero, NaN, ±∞, depth sau partial và liquidation. Dữ liệu bị từ chối hoặc thiếu depth giữ nguyên cash/fee/position tương ứng. |
+| **P1 · Options hedge FX · OMA/Q121, RI đọc NAV** | Cùng ví **1.000 USD**, cùng fill và hedge BTC, index **100.000 → 100.100**. NAV kết hợp là **900 USD**. Khi chỉ chuyển sang báo cáo EUR với **1 USD = 0,5 EUR**, NAV options là **500 EUR**. Overlay vẫn trừ **100** và công bố **400 EUR** trong cả equity và manifest. Oracle là **500 − 50 = 450 EUR**. Ca tắt hedge giữ đúng **1.000 USD / 500 EUR**. [Overlay](../src/quantbt/options/reporting.py#L288) · [FX ingress](../src/quantbt/backends/native_option.py#L232) | Ghim đồng định giá của hedge, đổi PnL và phí mô phỏng đúng một lần qua authority FX đang có, giữ đơn vị và nguồn trong report. Kiểm lại NAV, returns, manifest và phí hedge ở hai đồng báo cáo, case thiếu rate hoặc thiếu đơn vị, cùng direct/prepared. |
+| **P1 · Conditional portfolio bỏ thứ tự factory · Q121/MAC** | Với `symbols=["A","B"]` ở factory, vốn **150** và mỗi target **1 @100**, theo thứ tự khai báo A khớp và NAV **160**. Chỉ đảo thứ tự key của market dict làm route từ chối cùng matrix đích. Xếp lại hai cột theo dict nhưng giữ nguyên target từng mã làm B khớp và NAV **180**, dù factory vẫn khai A trước. Cấp `symbols` tại `simulate()` khôi phục A. Cả V4/V5, Python/Rust đều tái hiện. [Lowering](../src/quantbt/api/portfolio_conditional.py#L29) · [Endpoint](../src/quantbt/endpoint.py#L4801) | Áp dụng thứ tự khai báo nhất quán khi tạo lệnh và phân vốn. Kiểm precedence runtime/factory, validation universe và thứ tự công bố. Chạy đảo dict, cột, thiếu mã và vốn đủ/thiếu trên V4/V5, Python/Rust. |
+| **P2 · Nautilus slippage báo sai hiệu lực · Q121/OMA** | `portfolio(backend="nautilus")` với BTC 1m HMD, `slippage_bps=0 → 100` giữ cùng hai fill **±0,03** với giá **74.797,1 / 74.771,1**, phí và NAV **198,41233172**. `run_config.execution` báo **100 bps**. Native portfolio trên cùng input phản ánh chênh chi phí trượt giá **44,87046**, đúng oracle `0,03 × 1% × (74.797,1 + 74.771,1)`. [Adapter](../src/quantbt/endpoint.py#L4991) · [Run config](../src/quantbt/endpoint.py#L5200) · [HMD](../.maturin/next-07/financial-clock-reporting-audit-006/direct-hmd_slippage.json) | Tôn trọng cơ chế giá native của Nautilus. Từ chối override chưa hỗ trợ hoặc tách rõ requested/applied trong result, manifest và report. Kiểm close-bar portfolio và các caller chung theo từng profile, giữ các guard Candle hiện hành. |
+| **Test debt · Q121** | Ca thiếu `low` của B đỏ trên mỗi bản cài vì regex theo diagnostic cũ. Probe riêng xác nhận Python/Rust cùng trả `chronology missing required OHLC columns` và không có kết quả run. [Test](../tests/q12116/test_next03_issue71_portfolio.py#L157) · [Guard witness](../.maturin/next-07/financial-clock-reporting-audit-006/direct-joint_mark_guard.json) | Ghim assertion theo lỗi hiện hành hoặc mã lỗi ổn định. Giữ ca thiếu cột, lịch lệch, isolated, và chứng minh guard chặn trước ledger. Chạy lại roster đỏ sau thay đổi. |
+
+**Exit audit local.** Dùng Core wheel trực tiếp và dựng từ sdist có cùng
+SHA-256 `1a02d702a70d0ea6f95327bf7d4f47097ef764c7c155d22b22147b26f2e868d4`,
+cùng ELF `493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921`.
+Mỗi bản ghi **915 ca đạt và một ca đỏ** nêu trên, **62** tình huống
+public tổng hợp khác nhau, **22** đối chứng dương trên capture HMD có
+hash, **4** đối chứng slippage HMD và **2** kiểm guard thiếu cột.
+Fixture `O/H/L/C = 100/106/97/101` tiếp tục cho đúng một exit
+`105` trên OHLC và `98` trên OLHC. Các ca BAR1M còn kiểm sửa/hủy, late
+receipt, funding trong pool, hedge trader, thanh lý và cold restore. APF/WFO
+qua roster phạm vi đã khai. Lượt thăm dò thiếu NAV ở expiry dừng với
+`OPTION_HEDGE_VALUATION_UNAVAILABLE`. Đã giữ log lượt đó và xác nhận guard
+trên cả hai đường Options. Ca tắt hedge giữ NAV unavailable tới settlement
+và ghi payoff **125** ở receipt. Chưa có bằng chứng parity paper/live từ
+capture nến. Các claim venue và signoff phát hành giữ cổng riêng.
+[Qualification](../.maturin/next-07/financial-clock-reporting-audit-006/qualification.json) ·
+[Options](../.maturin/next-07/financial-clock-reporting-audit-006/direct-probe.json) ·
+[V4/V5](../.maturin/next-07/financial-clock-reporting-audit-006/direct-probe_extended_checked.json) ·
+[JUnit direct](../.maturin/next-07/financial-clock-reporting-audit-006/direct-controls.xml) ·
+[JUnit sdist](../.maturin/next-07/financial-clock-reporting-audit-006/rebuilt-controls.xml) ·
+[APF/WFO và tài khoản](../.maturin/next-07/financial-clock-reporting-audit-006/direct-control_cross_domain.xml).
+
+**Budget và cleanup.** Một slot `primus-build`, 3 CPU, 6–8 GiB RAM, hai
+vai trò cài offline, 240 giây mỗi probe, trần 512 MiB tăng thêm và dự
+phòng 5 GiB, 100.000 inode. RSS tối đa ghi **803.748 KiB** mỗi tiến trình.
+Đã kiểm lại **82** tệp giữ lại, core/sdist, ELF, source và capture HMD sau
+khi thu hồi scratch. Quan sát tăng **69.251.072 byte** và **2.632 inode**
+trống. Mở gói sửa các mục trong bảng sau khi được duyệt. Mỗi nhóm cần
+oracle độc lập, đối chứng âm, rollback hoặc fail-closed theo hợp đồng và
+chạy lại trên hai bản cài đã ghim. CI chờ ứng viên sau khi xử lý các mục trên.
+[Inventory](../.maturin/next-07/financial-clock-reporting-audit-006/inventory.json) ·
+[Cleanup receipt](../.maturin/next-07/financial-clock-reporting-audit-006/cleanup.json).
