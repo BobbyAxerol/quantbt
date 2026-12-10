@@ -89911,3 +89911,56 @@ owner. Sổ kỹ thuật giữ riêng claim về queue, quote/latency và parity
 venue. Lượt này chốt local, quyết định CI chung theo SHA/tree riêng.
 [Debt theo hồ sơ alpha Tier‑2](#next07-tier2-1h2h-okx-nautilus) ·
 [Biên nhận cleanup](../.maturin/next-07/tier2-adapter-edge-review-001/baseline/cleanup.json).
+
+<a id="next07-broad-clock-ledger-review"></a>
+
+#### NEXT-07 · Rà đầu vào giá, funding prepared và quyền giữ lệnh bảo vệ
+
+**Goal.** Tìm lỗi có thể đổi fill, phí, funding hoặc NAV ngoài các ca
+trailing và time-stop vừa chốt. Kiểm route V4/V5 Python/Rust, đầu vào
+trực tiếp và prepared, cùng route 1h của Dynamic Grid Tier‑2 local trên
+tape HMD đã ghim. Ca HMD phát một lệnh cố định ở close để cô lập loader
+và engine. Biên nhận dùng đúng core wheel trực tiếp, core wheel dựng từ
+sdist và native ELF của lượt trước.
+[Hợp đồng chronology](../docs/ohlcv_execution.md#explicit-chronological-selection) ·
+[OMA §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Ownership](../docs/architecture/execution-plan.md#ownership-boundaries) ·
+[Bản alpha đã ghim](#next07-tier2-causal-trail-fix2).
+
+**Checkpoint.** Checkout `77614fe`, tree `4d8d569`. Q121 `95d4679`,
+RI `3000958`, OMA `26aaa56` và MAC `f83590b` đối chiếu theo ref local.
+Q121 giữ ingress và funding, OMA giữ eligibility và lifecycle,
+RI giữ readback theo clock thực thi, Alpha/dữ liệu giữ mốc dựng nến HMD.
+Kiểm yêu cầu đầu vào trước khi sửa engine chung. Sau khi tích hợp,
+rerun các route raw/prepared, Python/Rust và reader liên quan trên đúng
+SHA/tree. Cập nhật cổng CI theo commit chứa bản sửa.
+[Inventory và hash nguồn](../.maturin/next-07/broad-clock-ledger-review-001/inventory.json).
+
+| Mức, owner | Lỗi đã đối chứng | Exit cho gói sửa |
+| --- | --- | --- |
+| **P1 · Funding prepared · Q121/RI** | Giữ fill và phí khi đảo vị thế, multiplier 10. V4 ghi có 11 ở direct và 0 ở prepared chỉ chứa OHLCV. V5 ghi nợ 22 ở direct và 0 ở prepared. Handle nhúng cùng rate 1% khớp cả hai đường. Handle 1,5% cùng config 1% tự dùng 1,5%, V5 ghi nợ 33. [Nguồn prepared](../src/quantbt/preparation/native_event.py#L304) · [Ledger](../.maturin/next-07/broad-clock-ledger-review-001/baseline/direct-ledger-final.json) | Ghim nguồn rate và event clock thực sự dùng. Từ chối hai nguồn bất đồng hoặc funding thiếu authority. Kiểm use_funding tắt, long/short, reversal, multiplier, scalar và settled rate, cash/NAV cùng readback. |
+| **P1 · Cờ funding · Q121/dữ liệu** | Chuỗi `"False"` bị ép thành True. V4 thu thêm 20 lúc 07:00 UTC. V5 ghi có thêm 9 lúc 09:00 UTC từ chuỗi `"False"` hoặc NaN. Boolean đúng chỉ ghi tại 08:00. [Ép kiểu của handle](../src/quantbt/core/market_calendar_v2.py#L743) · [Đối chứng mask](../.maturin/next-07/broad-clock-ledger-review-001/baseline/direct-funding-mask.json) | Kiểm kiểu và dữ kiện của event flag khi tạo handle. Ca chuỗi, NaN và lưới rate/flag lệch phải bị chặn trước posting. Kiểm funding của nhiều instrument và mốc bảo toàn đúng một lần. |
+| **P1 · Open thiếu · Q121/OMA** | DataFrame đơn thiếu Open vẫn khớp MARKET V4 **1 @110** và ghi pha OPEN. Dữ liệu đủ khớp **1 @90**. Với LIMIT đang chờ trên V4/V5, bỏ Open đổi giá **90 tại Open → 95 trong path**. Route dict và chuẩn bị handle chặn Open thiếu. [Chuẩn hóa frame](../src/quantbt/endpoint.py#L6778) · [Input và fill](../.maturin/next-07/broad-clock-ledger-review-001/baseline/direct-inputs-final.json) | Đòi OHLC quan sát trước fallback legacy khi chọn V4/V5. Kiểm trực tiếp qua facade và engine, callback, dict, prepared, cả lệnh mới và lệnh đã đứng. |
+| **P1 · Gắn timestamp sai · Q121/OMA** | Hoán vị hai dòng trong dict, giữ nguyên từng cặp thời gian/giá. V4/V5 khớp **1 @120** dưới clock có giá **90**. NAV **1.019,91 → 989,88**. Một DataFrame có hai bản ghi trái nhau cùng giờ còn đổi giá **90 → 125** khi đảo thứ tự trùng. [Chuẩn hóa index](../src/quantbt/engines.py#L1012) · [Đối chứng](../.maturin/next-07/broad-clock-ledger-review-001/baseline/rebuilt-inputs-final.json) | Ràng buộc nguyên dòng OHLCV theo timestamp. Chuẩn hóa bằng sort nguyên dòng hoặc từ chối lịch sai trước execution. Chặn duplicate mâu thuẫn. Kiểm Open, HLC, volume và mark với nhiều instrument. |
+| **P1 · Lệnh thay thế không đủ lượng · OMA/Q121** | Long 1 lot, TP đang chờ **1 @130**. REPLACE sang reduce-only FOK 2 làm engine hủy TP cũ rồi hủy FOK, vẫn long 1 và NAV **989,90**. Khi TP còn hoạt động, đóng flat và NAV **1.029,77**. FOK 1 hợp lệ đóng tại đúng pha V4/V5. Cùng điều kiện bảo toàn đã có oracle riêng ở Candle V1/V2. [Luồng thay lệnh](../src/quantbt/backends/native_event.py#L1448) · [Oracle EP-36/38](../tests/q12116/test_nautilus_package_authority.py#L1064) | Với replacement tức thời đủ điều kiện gửi, kiểm full reduce-only quantity và capacity trước khi thu hồi lệnh cũ. Ghim kết quả hủy/reject trong journal. Kiểm FOK đủ/thiếu, chờ parent thực, IOC và các path có bảo vệ đang mở. |
+| **P1 · Tape HMD theo giờ · Alpha/dữ liệu** | 18:00 UTC 04/11/2024, tape Binance đủ có low ETH **2.416,88**, LIMIT **2.409,10** chưa chạm. Bỏ giờ ETH làm hồi lại low **2.405,10** giờ trước, khớp **0,2 ETH** trên nến zero volume dù ghi `tradable=False`. Thiếu phút đầu làm Open **2.424,00 → 2.425,77**. Thiếu giờ BTC làm mất clock ETH có đủ dữ liệu và dời fill sang 19:00. [Nguồn dựng giờ](alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_trail_fix2/strategy_unified.py#L274) · [Trace HMD](../.maturin/next-07/broad-clock-ledger-review-001/baseline/direct-alpha-hour.json) | Kiểm độ đầy đủ từng bucket và nguồn clock trước khi tạo nến thực thi. Giữ carry riêng cho định giá khi profile cho phép. Kiểm mất phút đầu/cuối, giờ mất ở instrument chính/phụ, trước niêm yết và 1h/2h. |
+| **P2 · Clock đọc lại V5 · Q121/RI** | APF đọc đúng bút toán và vị thế, nhưng Rust V5 ghi `clock_policy=chronological_v4_modeled_bar_label` trong provenance báo cáo. [Reader](../src/quantbt/core/event_outcomes.py#L228) · [Đối chứng readback](../.maturin/next-07/broad-clock-ledger-review-001/baseline/rebuilt-ledger-final.json) | Ràng buộc clock hiển thị với contract đã xác thực. Kiểm V4/V5, Python/Rust, direct/prepared và đọc lại kết quả lưu. |
+
+#### Exit lượt rà soát
+
+**`AUDIT_REPRODUCED`.** Hai vai trò wheel cùng kết quả ở **180** ca
+mỗi bản, gồm 54 ca input/revision, 108 ca funding và ledger, 12 ca cờ
+funding và sáu ca HMD. Đối chứng khớp phí, cash/NAV, thứ tự funding
+giữa V4 và V5, cost basis khi đảo vị thế và IOC dùng đúng capacity
+còn lại sau FOK. Kiểm ban đầu xác nhận prepared bắt buộc có registry
+instrument. Lượt sau cung cấp registry để đo funding thực tế. Lượt này
+ghi biên nhận tái hiện. Các gói sửa và CI giữ cổng duyệt riêng.
+[Biên nhận tổng hợp](../.maturin/next-07/broad-clock-ledger-review-001/baseline/findings.json) ·
+[Ledger đối chứng](../.maturin/next-07/broad-clock-ledger-review-001/baseline/rebuilt-ledger-final.json).
+
+Budget một worker qua `primus-build`, mỗi probe tối đa 360 giây,
+512 MiB tăng thêm và dự phòng 5 GiB cùng 100.000 inode. RSS đỉnh
+**364.308 KiB**. Dọn đúng scratch của lượt rà, thu hồi **57.327.616
+byte** và **2.191 inode**. Kiểm lại hash **56** tệp, source alpha,
+native/core artifact và sáu tape HMD Binance đã dùng.
+[Biên nhận cleanup](../.maturin/next-07/broad-clock-ledger-review-001/baseline/cleanup.json).
