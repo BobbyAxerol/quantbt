@@ -3937,10 +3937,16 @@ class QuantBTEndpoint:
         backend = _resolve_backend(self.config)
         event_version = str(self.config.event_engine_version).lower().strip()
         from .core.nautilus_liquidity import is_native_candle_profile
+        if backend == "nautilus":
+            _require_no_nautilus_close_funding(self.config, data, "orders")
         if backend=='nautilus' and is_native_candle_profile(self.config.execution_contract):
+            from .adapters.nautilus.package_admission import require_native_quantity_rules_for_explicit_orders
+
             values=list(symbols or self.config.symbols or ['asset'])
+            require_native_quantity_rules_for_explicit_orders(self._nautilus_package_quantity_rules(values) is not None)
             result=self._run_nautilus_package_orders(data=frame if isinstance(frame,dict) else {values[0]:frame},
-                orders=order_commands if order_commands is not None else orders,symbols=values,params={})
+                orders=order_commands if order_commands is not None else orders,symbols=values,
+                params={"nautilus_funding_policy": "no_funding_postings"})
             self._store_result(result)
             return self.result
         if order_commands is not None:
@@ -4049,8 +4055,13 @@ class QuantBTEndpoint:
         if spec is None:
             raise ValueError(f"{self.config.mode} endpoint requires a structured order spec")
         from .core.event_chronology_contract import ChronologicalOHLCV1, chronological_market_frames
+        from .core.nautilus_liquidity import is_native_candle_profile
 
-        if isinstance(self.config.execution_contract, ChronologicalOHLCV1):
+        contract = self.config.execution_contract
+        candle_profile = is_native_candle_profile(contract) or is_native_candle_profile(
+            getattr(self.config.nautilus_config, "execution_profile", None)
+        )
+        if isinstance(contract, ChronologicalOHLCV1) or candle_profile:
             frame = chronological_market_frames(data, symbols=[spec.symbol], datetime_index=datetime_index)[spec.symbol]
         else:
             frame = _standardize_frame(data, datetime_index=datetime_index)
@@ -4058,7 +4069,8 @@ class QuantBTEndpoint:
         if spec.symbol not in symbol_list:
             symbol_list = [spec.symbol]
         if isinstance(spec, DcaGridSpec):
-            plan = build_dca_grid_order_plan(spec, close=frame["close"])
+            entry_open = frame["open"] if type(contract) is ChronologicalOHLCV1 or candle_profile else None
+            plan = build_dca_grid_order_plan(spec, close=frame["close"], entry_open=entry_open)
         elif isinstance(spec, BracketOrderSpec):
             plan = build_bracket_order_plan(spec)
         else:
@@ -4078,6 +4090,7 @@ class QuantBTEndpoint:
             from .core.ohlcv_sequence_notice import structured_dca_protection_assumptions
             assumptions=structured_dca_protection_assumptions(spec)
             if assumptions is not None:
+                assumptions["reference_price_source"] = plan.metadata["reference_price_source"]
                 params['conditional_protection_assumptions_v1']=assumptions
             commands = order_intents_to_lifecycle_commands(plan.orders)
             self.engine = BacktestEngineV2(
@@ -4117,11 +4130,17 @@ class QuantBTEndpoint:
                 }
             )
         elif backend == "nautilus":
+            from .adapters.nautilus.package_admission import require_native_quantity_rules_for_explicit_orders
+
+            _require_no_nautilus_close_funding(self.config, data, "orders")
+            require_native_quantity_rules_for_explicit_orders(
+                self._nautilus_package_quantity_rules([spec.symbol]) is not None
+            )
             result = self._run_nautilus_package_orders(
                 data={spec.symbol: frame},
                 orders=plan.orders,
                 symbols=[spec.symbol],
-                params=params,
+                params={**params, "nautilus_funding_policy": "no_funding_postings"},
             )
             result.metadata["engine"] = f"nautilus_{plan.package_type}"
         else:
@@ -6773,22 +6792,9 @@ def _frames_from_symbol_maps(close_map, high_map, low_map, symbols) -> FrameMap:
 
 
 def _require_no_nautilus_close_funding(config, data, route):
-    from .contracts._shared import ContractError
+    from .adapters.nautilus.package_admission import require_no_close_funding
 
-    if not config.use_funding:
-        return
-    frames = data.values() if isinstance(data, dict) else (data,)
-    funding_columns = {"funding_rate", "funding", "funding_event_mask", "funding_event"}
-    embedded = any(isinstance(frame, pd.DataFrame)
-                   and funding_columns.intersection(str(column).lower() for column in frame.columns)
-                   for frame in frames)
-    rate = config.funding_rate
-    if embedded or (rate is not None and not (np.isscalar(rate) and rate == 0.0)):
-        raise ContractError(
-            f"NAUTILUS_{route.upper()}_FUNDING_UNSUPPORTED", "funding_rate",
-            f"the close-bar adapter has no {route} funding posting",
-            action=f"Use a funding-capable {route} backend or set use_funding=False",
-        )
+    require_no_close_funding(data, use_funding=config.use_funding, rate=config.funding_rate, route=route)
 
 
 def _prepare_nautilus_close_bars(data, closes, highs, lows, symbols, idx):

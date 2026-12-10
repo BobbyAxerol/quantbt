@@ -1,8 +1,10 @@
 """Admission of fixed legacy package quantities on the native lot lattice."""
 
 from collections import defaultdict
+from collections.abc import Mapping
 from decimal import Decimal, ROUND_DOWN
 
+import numpy as np
 import pandas as pd
 
 from ...contracts._shared import ContractError
@@ -13,6 +15,31 @@ from ...core.execution_depth import (
 from ...core.orders import OrderIntent
 from ...core.schema import OrderSide, OrderType, TimeInForce
 from ...core.structured_orders import is_bracket_exit, oco_scope
+
+
+def require_no_close_funding(data, *, use_funding, rate, route):
+    if not use_funding:
+        return
+    frames = data.values() if isinstance(data, Mapping) else (data,)
+    funding_columns = {"funding_rate", "funding", "funding_event_mask", "funding_event"}
+    embedded = any(isinstance(frame, pd.DataFrame)
+                   and funding_columns.intersection(str(column).lower() for column in frame.columns)
+                   for frame in frames)
+    if embedded or (rate is not None and not (np.isscalar(rate) and rate == 0.0)):
+        raise ContractError(
+            f"NAUTILUS_{route.upper()}_FUNDING_UNSUPPORTED", "funding_rate",
+            f"the close-bar adapter has no {route} funding posting",
+            action=f"Use a funding-capable {route} backend or set use_funding=False",
+        )
+
+
+def require_native_quantity_rules_for_explicit_orders(has_overrides):
+    if has_overrides:
+        raise ContractError(
+            "NAUTILUS_EXPLICIT_QUANTITY_CONSTRAINTS_UNSUPPORTED", "quantity_constraints",
+            "explicit Nautilus orders use the native instrument's quantity grid",
+            action="Use a native-event backend for custom lot or minimum quantity and notional rules",
+        )
 
 
 def require_best_effort_arbitrage_policy(policy):

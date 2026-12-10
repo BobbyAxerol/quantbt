@@ -90584,3 +90584,52 @@ Quan sát thêm **67.416.064 byte** và **2.426 inode** trống.
 Nợ runtime ở sáu mục trên giữ trạng thái mở theo exit đã ghi.
 [Inventory](../.maturin/next-07/options-prepared-and-adapter-audit-005/inventory.json) ·
 [Cleanup](../.maturin/next-07/options-prepared-and-adapter-audit-005/cleanup.json).
+
+#### NEXT-07 · Đóng lỗi DCA next-open, Options prepared và Nautilus explicit · 2026-12-10
+
+**Goal và scope được duyệt.** Sửa sáu mục trong
+[lượt audit đã tái hiện](#next07-options-prepared-adapter-audit-005) từ
+`c6062d34cea97ba80ea70cfd32bec992f023b0d5`. Q121/OMA giữ quyền ở
+clock, package admission và funding. OMA/Q121 giữ Options, RI đọc
+provenance khi có. Kiểm sáu refs dev, Q121, RI, OMA, hội tụ và MAC
+theo merge base. Các file runtime liên quan không có thay đổi từ phía
+nhánh song song trong lần rà. Core thay đổi, native source và ABI giữ
+nguyên theo manifest.
+[Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Plan audit R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md) ·
+[Inventory](../.maturin/next-07/options-prepared-and-adapter-fixes-005/inventory.json).
+
+| Mục | Exit đã đạt trên hai bản cài |
+| --- | --- |
+| **DCA next-open** | V4 Python/Rust và Nautilus Candle V1/V2 dùng Open hợp lệ khi bỏ `entry_price`. Base, safety, TP/SL và phí giữ đúng với cả OHLC/OLHC khi chỉ đổi Close về sau. Fixture giữ **1 @100**. BTC 1m HMD giữ **0,0069953859 @74.813,6** trên V4 và **0,006 @74.813,6** trên Candle, với phí Candle **0,08079869**. Giá khai trước vẫn là authority khi có. V5 close-ingress giữ reference Close và khớp **0,8 @125** trong control. |
+| **Options prepared** | Tape bất biến, bind fingerprint theo nội dung và kiểm spread/latency hiệu lực. Direct, cache và prepared tape cùng từ chối spread **400 bps** khi trần là **100 bps**, latency vượt ngưỡng hoặc thiếu trường bắt buộc. Đổi giá cùng lịch làm cache cũ bị từ chối. Cache mới và direct khớp **1 @120**, NAV **980**. Đảo thứ tự row cùng nội dung vẫn dùng được cache. |
+| **Options hedge** | Tự suy ra một underlying từ các vị thế thực. Đổi thứ tự quote BTC/ETH của fixture vẫn định giá hedge theo BTC, PnL **−50** và NAV **950**. Thiếu delta của vị thế đang mở trả lỗi có symbol và clock. Nhiều underlying đã giữ cần mô hình hedge riêng, route một underlying có guard. |
+| **Options TIF** | IOC và GTC snapshot khớp **1/2**, ghi hủy residual tại snapshot. FOK từ chối thiếu depth. GTD bị chặn khi tạo request. Snapshot sau có thêm depth giữ nguyên fills. |
+| **Nautilus explicit lot/notional** | Legacy explicit, bracket, DCA và Candle V1/V2 chặn override step, minimum quantity và notional trước matching. Instrument native vẫn giữ lưới mặc định. Basket/Basis/Stat-arb tiếp tục áp dụng luật của route market-target đã nghiệm thu. |
+| **Nautilus explicit funding** | Dùng chung guard cho scalar, mapping và funding embedded có hiệu lực. Ca zero/off của close bar ghi `no_funding_postings`. Ca native ghi debit **1** theo cùng lịch. |
+
+**Nghiệm thu local · `LOCAL_PASS_SCOPED`.** Wheel trực tiếp và wheel
+dựng từ sdist trùng Core
+`1a02d702a70d0ea6f95327bf7d4f47097ef764c7c155d22b22147b26f2e868d4`.
+Hai bản dùng lại ELF
+`493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921`.
+Mỗi bản đạt **1.134/1.134 ca**, gồm **59** ca hồi quy mới.
+Kết quả trùng nhau ở **83** ca đối chứng tổng hợp và **54** ca HMD.
+Lượt đầu giữ phép thử fixture cố sửa timestamp trong tape bất biến.
+Đã thay bằng snapshot hợp lệ của hợp đồng còn giao dịch tại mốc expiry,
+giữ oracle fallback hiện hữu, rồi chạy lại đủ roster trên đúng hai wheel.
+[Qualification](../.maturin/next-07/options-prepared-and-adapter-fixes-005/qualification.json) ·
+[JUnit direct](../.maturin/next-07/options-prepared-and-adapter-fixes-005/candidate-final/direct-controls_verified.xml) ·
+[JUnit sdist](../.maturin/next-07/options-prepared-and-adapter-fixes-005/candidate-final/rebuilt-controls_verified.xml) ·
+[DCA HMD](../.maturin/next-07/options-prepared-and-adapter-fixes-005/candidate-final/direct-dca_clock_verified.json) ·
+[Đối chứng public](../.maturin/next-07/options-prepared-and-adapter-fixes-005/candidate-final/direct-probe.json).
+
+**Budget và cleanup.** Một slot `primus-build`, hai môi trường cài,
+trần 1 GiB tăng thêm và dự phòng 5 GiB, 100.000 inode. Thu hồi hai scratch
+đã kiểm, quan sát thêm **235.466.752 byte** và **13.140 inode** trống.
+Giữ và kiểm lại **144** mục chứng cứ, artifact build, source, log fixture
+và HMD. Lifecycle GTC nhiều snapshot, GTD options, hedge đa underlying
+và các điều kiện Nautilus explicit ngoài profile đã chạy có guard theo
+hợp đồng. CI và release giữ cổng riêng.
+[Cleanup](../.maturin/next-07/options-prepared-and-adapter-fixes-005/cleanup.json).

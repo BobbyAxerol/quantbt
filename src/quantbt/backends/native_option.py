@@ -225,6 +225,9 @@ class NativeOptionBackend:
                 max_source_latency_ns=self.config.max_source_latency_ns,
             )
         tape.validate_compatible(registry_signature=registry.signature)
+        if prepared_cache is not None or prepared_tape is not None:
+            tape.bind_chain(chain, max_spread_bps=self.config.max_spread_bps,
+                            max_source_latency_ns=self.config.max_source_latency_ns)
         _validate_tape_coverage(packages_sorted, tape)
         rates = currency_amounts({**self.config.conversion_rates, **(conversion_rates or {})}, "conversion_rates", positive=True)
         report_ccy = str(self.config.reporting_currency if reporting_currency is None else reporting_currency).strip().upper()

@@ -519,6 +519,12 @@ Current executable routes:
 Experimental Nautilus routes are intended for controlled validation and audit,
 not broad optimizer sweeps.
 
+Explicit Nautilus orders and the structured bracket/DCA routes use the native
+instrument grid. Custom lot, minimum quantity and minimum notional rules
+fail with `NAUTILUS_EXPLICIT_QUANTITY_CONSTRAINTS_UNSUPPORTED`. A funding
+request that requires postings fails before matching. Close-bar results
+record the applied no-funding policy in `run_config`.
+
 ## Shared Configuration
 
 Factories expose common account and execution fields, but their effective
@@ -1269,6 +1275,13 @@ This route compiles a deterministic package into explicit orders. Nautilus
 handles bar high/low touch behavior, order lifecycle, fills and sibling
 cancellation. TP/SL exits are reduce-only and sized to the maximum planned
 ladder quantity for conservative validation.
+
+For structured DCA under V4 or Nautilus Candle V1/V2, an omitted
+`entry_price` uses the Open of the effective execution bar. The same
+reference sets base size, safety levels and static percentage exits.
+Supply `entry_price` to replay a predeclared reference. Close execution
+profiles retain the Close reference. The structured plan records the
+source as `reference_price_source`.
 
 ## Explicit Orders
 
@@ -4753,12 +4766,19 @@ Useful config:
 - `liquidate_on_maintenance_breach`: defaults to `True`; maintenance is checked
   through the market/event timeline and liquidation uses adverse BBO prices.
 - `prepared_cache`: optional `OptionPreparedRunCache` passed to `backtest(...)`
-  when replaying many package sets over the same option chain.
+  when replaying many package sets over the same option chain. It checks
+  chain content and the effective spread and source-latency limits. Reprepare
+  when the market payload changes or a persisted tape lacks a chain fingerprint.
 - `hedge_policy`: optional `OptionHedgeConfig`. If omitted, the endpoint uses
   `strategy_run.hedge_policy` when available.
 - `net_option_delta`: optional externally supplied net-delta series. If omitted
   during a hedged run, QuantBT computes the path from executed option positions
   and observable chain Greeks.
+
+The delta hedge represents one underlying across held positions. The implicit
+price tape uses that underlying's own observations, and a held position with
+an unavailable delta requires an explicit net-delta series. An explicit
+underlying series must be denominated for the declared hedge instrument.
 
 ACC-01 requires the converted opening wallet to match `initial_capital`
 (`rel_tol=1e-10`, `abs_tol=1e-8` in reporting currency); `{}` follows the omitted

@@ -550,7 +550,20 @@ class BacktestEngineV2:
             iter(self.alloc_per_trade.values())
         )
         if self.orders or self.order_commands:
+            from .adapters.nautilus.package_admission import (
+                require_native_quantity_rules_for_explicit_orders, require_no_close_funding,
+            )
+            from .core.constraints import build_quantity_constraints
+
             idx, closes, highs, lows, symbols = self._market_data()
+            require_no_close_funding(self.data, use_funding=self.use_funding, rate=self.funding_rate, route="orders")
+            options = dict(qty_step=self.qty_step, lot_size=self.lot_size, slot_size=self.slot_size,
+                           min_qty=self.min_qty, min_notional=self.min_notional, instruments=self.instruments)
+            rules = build_quantity_constraints(symbols, **options)
+            minimum = build_quantity_constraints(symbols, instruments=self.instruments).min_notional
+            require_native_quantity_rules_for_explicit_orders(
+                rules.enabled or minimum.any() or self.execution.min_order_notional > 0.
+            )
             package_orders = self.orders
             input_mode = "explicit_orders"
             if self.order_commands:
@@ -584,6 +597,7 @@ class BacktestEngineV2:
             package_params = {
                 "input_mode": input_mode,
                 "order_count_input": int(len(package_orders)),
+                "nautilus_funding_policy": "no_funding_postings",
             }
             if self.order_commands:
                 package_params["command_count_input"] = int(len(self.order_commands))

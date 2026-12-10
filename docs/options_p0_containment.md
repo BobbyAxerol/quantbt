@@ -56,6 +56,12 @@ leaves cash, positions, fees, realized PnL, ledger events, and quote capacity
 unchanged. Fills share the bid or ask size of the same snapshot across legs
 and packages. A newer observed snapshot supplies its own capacity.
 
+IOC, FOK and the compatibility GTC label are evaluated once at the package
+snapshot. A GTC attempt cancels any unfilled balance at that snapshot.
+GTD requests fail with `OPTION_TIF_UNSUPPORTED` because this route has no GTD
+expiry clock. Prepared tapes bind the chain's quote, Greek and clock fields
+and enforce the current spread and source-latency limits on reuse.
+
 Package debit and credit guards are denominated in `reporting_currency`.
 Passing another `package.metadata["guard_currency"]` fails closed in V1.1.
 

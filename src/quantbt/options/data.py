@@ -121,13 +121,7 @@ def validate_option_chain_frame(
     if max_spread_bps is not None:
         if max_spread_bps < 0.0:
             raise ValueError("max_spread_bps must be >= 0")
-        mid = 0.5 * (out["bid_price"].to_numpy() + out["ask_price"].to_numpy())
-        spread_bps = np.divide(
-            out["ask_price"].to_numpy() - out["bid_price"].to_numpy(),
-            mid,
-            out=np.full(len(out), np.inf, dtype=np.float64),
-            where=mid > 0.0,
-        ) * 10_000.0
+        spread_bps = option_quote_spread_bps(out["bid_price"].to_numpy(), out["ask_price"].to_numpy())
         if bool((spread_bps > float(max_spread_bps)).any()):
             raise ValueError("option chain contains quotes wider than max_spread_bps")
     if bool((out["expiry_ns"] <= out["timestamp_ns"]).any()):
@@ -139,6 +133,11 @@ def validate_option_chain_frame(
     if bool(out.duplicated(subset=[column for column in ("timestamp_ns", "instrument_id", "sequence_id") if column in out]).any()):
         raise ValueError("option chain contains duplicate timestamp/instrument/sequence rows")
     return out
+
+
+def option_quote_spread_bps(bid: np.ndarray, ask: np.ndarray) -> np.ndarray:
+    mid = 0.5 * (bid + ask)
+    return np.divide(ask - bid, mid, out=np.full(len(bid), np.inf), where=mid > 0.0) * 10_000.0
 
 
 def _coerce_int64(frame: pd.DataFrame, columns: Iterable[str], *, required: set[str]) -> None:

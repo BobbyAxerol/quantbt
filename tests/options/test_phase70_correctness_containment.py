@@ -265,11 +265,14 @@ def test_phase70_legacy_last_tape_settlement_is_visibly_non_certified(
     option_phase3_registry,
 ):
     chain, _, instrument = _single_inverse(option_phase3_chain, option_phase3_registry)
-    registry = OptionInstrumentRegistry.from_iterable([instrument])
+    later = next(spec for spec in option_phase3_registry.instruments
+                 if spec.expiry_ns > instrument.expiry_ns and spec.underlying_id == instrument.underlying_id)
+    terminal_quote = option_phase3_chain.loc[option_phase3_chain["instrument_id"] == later.symbol].tail(1)
+    # An observed, still-live instrument supplies the terminal underlying mark.
+    # The expired contract must stay absent from that snapshot.
+    chain = pd.concat([chain, terminal_quote.assign(timestamp_ns=instrument.expiry_ns)], ignore_index=True)
+    registry = OptionInstrumentRegistry.from_iterable([instrument, later])
     prepared_tape = prepare_option_tape(chain, registry)
-    # A synthetic post-expiry terminal snapshot exercises the retained legacy
-    # fallback without weakening canonical-chain validation for ordinary users.
-    prepared_tape.timestamp_ns[-1] = int(instrument.expiry_ns)
     result = NativeOptionBackend(
         NativeOptionConfig(
             account=AccountConfig(initial_capital=20_000.0),

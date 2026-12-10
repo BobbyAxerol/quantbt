@@ -171,6 +171,8 @@ def execute_option_package(
     orders = tuple(compiled_orders) if compiled_orders is not None else compile_option_package_orders(package)
     if any(int(order.timestamp) != int(package.timestamp_ns) for order in orders):
         raise ValueError("compiled option orders must retain the package decision timestamp")
+    if any(order.tif is TimeInForce.GTD for order in orders):
+        raise ValueError("OPTION_TIF_UNSUPPORTED: snapshot option packages do not support GTD expiry")
     policy = package.execution_policy
     if policy is OptionPackageExecutionPolicy.ATOMIC_ALL_OR_NONE:
         return _execute_atomic_all_or_none(package, orders, tape, cfg, state)
@@ -357,13 +359,14 @@ def _evaluate_order(
     if row_index is None:
         return _OrderEvaluation(None, _base_rejected_row(package_id, order, "instrument_not_listed_at_snapshot", cfg), 0.0, 0.0)
     fill_price, liquidity, fillable, reason = _fill_price(order, tape, row_index, cfg)
+    terminal_unfilled = "rejected" if order.tif is TimeInForce.FOK else "canceled"
     if not fillable:
-        return _OrderEvaluation(None, _row_from_order(package_id, order, tape, row_index, cfg, 0.0, 0.0, "open", reason, liquidity), 0.0, 0.0)
+        return _OrderEvaluation(None, _row_from_order(package_id, order, tape, row_index, cfg, 0.0, 0.0, terminal_unfilled, reason, liquidity), 0.0, 0.0)
     available = state.depth.remaining(row_index, order.side)
     fill_qty = min(float(order.qty), available)
     residual = float(order.qty) - fill_qty
     if fill_qty <= 0.0:
-        return _OrderEvaluation(None, _row_from_order(package_id, order, tape, row_index, cfg, 0.0, fill_price, "open", "no_top_of_book_size", liquidity), 0.0, 0.0)
+        return _OrderEvaluation(None, _row_from_order(package_id, order, tape, row_index, cfg, 0.0, fill_price, terminal_unfilled, "no_top_of_book_size", liquidity), 0.0, 0.0)
     if residual > 1e-12 and order.tif is TimeInForce.FOK:
         return _OrderEvaluation(None, _row_from_order(package_id, order, tape, row_index, cfg, 0.0, fill_price, "rejected", "fok_insufficient_size", liquidity), 0.0, 0.0)
     if residual > 1e-12 and order.tif is TimeInForce.IOC:
@@ -373,9 +376,9 @@ def _evaluate_order(
         reason = "ioc_residual_canceled"
     elif residual > 1e-12 and order.tif is TimeInForce.GTC:
         if not cfg.allow_partial_fill:
-            return _OrderEvaluation(None, _row_from_order(package_id, order, tape, row_index, cfg, 0.0, fill_price, "open", "gtc_waiting_for_size", liquidity), 0.0, 0.0)
+            return _OrderEvaluation(None, _row_from_order(package_id, order, tape, row_index, cfg, 0.0, fill_price, "canceled", "gtc_partial_not_allowed", liquidity), 0.0, 0.0)
         status = "partial"
-        reason = "gtc_residual_open"
+        reason = "gtc_residual_canceled_at_snapshot"
     else:
         status = "filled"
         reason = ""
