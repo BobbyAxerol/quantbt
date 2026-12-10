@@ -1,10 +1,10 @@
 # MAC V0.5 · P01 · Canonical inputs, identity và chi phí
 
-**P01-01–05 đạt local trên runtime `8e56e2a`, chờ Bobby duyệt exit.**
+**Bobby đã duyệt exit P01-01–05 trên runtime `8e56e2a` ngày 10/12/2026.**
 Wheel trực tiếp và wheel dựng lại từ sdist đều đạt **542 ca pytest**
 gồm 505 hồi quy và 37 ca PF08. Hai vai trò chạy **10 ca R4 gốc** và đối
 chiếu kết quả ledger, calendar, refusal trên cùng ELF native.
-[Biên nhận SHA/tree, test và artifact](receipt.json)
+[Biên nhận SHA/tree, test và artifact](receipt.json) · [Phê duyệt exit](exit_review.json)
 
 Bobby duyệt P01-01–05 cùng ma trận P00 tại `b176516`. Nền phát hành
 là `v1.3.0` (`9604f11`). Nền kỹ thuật trước sửa là NEXT-07 `d05872d`,
@@ -60,7 +60,7 @@ giữ lại, source, wheel, sdist và ELF. Cài offline lại trước khi chạ
 - Bản ghi V0.4.3 và R3 là chứng cứ lịch sử theo manifest P00. P01 dùng
   chính archive R4 cùng fixture tổng hợp cục bộ. Dữ liệu HMD và venue
   giữ biên bản nguồn và cổng theo profile.
-- P02 đề xuất phê duyệt trọn **P02-01–05**. Q121 sizing/accounting kiểm
+- Bobby đã duyệt trọn **P02-01–05** trong Goal `mac-v05-standalone-gate-s`. Q121 sizing/accounting kiểm
   unit/notional/fraction, multiplier và lot, pre-trade NAV, direct/prepared
   và reset. Oracle chốt gồm `1000 × .5 / 100 = 5` tại multiplier 1 và ca
   đảo chiều `+3 @100 → −5 @110` với phí `0.85`, realized `30`,

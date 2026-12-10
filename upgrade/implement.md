@@ -86675,8 +86675,9 @@ joint và các view root/alpha/account đọc từ kết quả đó.
 source review, đối chiếu hồ sơ và ghim các mốc nghiệm thu đã thực hiện.
 P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal), ghim successor
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
-và được Bobby duyệt ma trận. P01-01–05 đạt `P01_LOCAL_PASS_SCOPED` trên
-runtime `8e56e2a`, chờ duyệt exit. P02–P14 ở `PLAN_ONLY`. Các kết quả kế
+và được Bobby duyệt ma trận. P01-01–05 ở `REVIEWED_EXIT` trên runtime
+`8e56e2a`. Bobby đã duyệt P02–P06 trong Goal `mac-v05-standalone-gate-s`.
+P02 đang thực hiện. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87118,7 +87119,8 @@ Cleanup thu hồi **434.036.736 byte**, giữ 178 file đúng hash.
 [Review P01 và migration](../docs/upgrades/mac-v0.5/p01/phase_review.md) ·
 [Receipt](../docs/upgrades/mac-v0.5/p01/receipt.json).
 
-**Điều kiện tiếp theo.** Chờ Bobby duyệt exit P01 và trọn P02-01–05.
+**Exit P01 đã duyệt.** Bobby duyệt exit P01 và toàn bộ P02-01–05 trong
+[Goal đến Gate S](#mac-v05-gate-s-approval). [Phê duyệt exit P01](../docs/upgrades/mac-v0.5/p01/exit_review.json).
 PF08 và PF09 còn các ca kế toán portfolio và cross-instrument ở P07.
 P02 chịu trách nhiệm về sizing, số lượng thực, cash/PnL, multiplier/lot
 và parity direct/prepared theo từng contract. Giữ review và receipt
@@ -87233,7 +87235,7 @@ Phải xử lý P0/P1 bắt buộc trước P07. Advanced ngoài scope có dispo
 đã ghim và thực hiện đủ **27 WP P02–P06** theo ma trận P00. Nền làm việc
 `feat/mac-v0.5` tại `a3407fd`, với runtime `8e56e2a`. Duyệt gói cho phép
 tự tái hiện, sửa mọi gap trong phạm vi, chạy lại ca chịu ảnh hưởng, cleanup
-và commit local. Trạng thái gói là `PENDING_MAINTAINER_APPROVAL`.
+và commit local. Bobby đã duyệt gói ngày 10/12/2026 và Goal đang chạy.
 [Receipt P01](../docs/upgrades/mac-v0.5/p01/receipt.json) ·
 [Ma trận P00](../docs/upgrades/mac-v0.5/p00/scope.json).
 
