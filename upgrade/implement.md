@@ -86677,7 +86677,7 @@ P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal)
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
 và được Bobby duyệt ma trận. P01-01–05 ở `REVIEWED_EXIT` trên runtime
 `8e56e2a`. Bobby đã duyệt P02–P06 trong Goal `mac-v05-standalone-gate-s`.
-P02–P05 đạt local và P06 đang thực hiện. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
+P02–P06 đạt local và Gate S đang đối chiếu lại ứng viên cuối. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87260,6 +87260,15 @@ mô phỏng venue, closed/partial, P0/P1 chưa đóng và quyền nguồn còn t
 Phải xử lý P0/P1 bắt buộc trước P07. Advanced ngoài scope có disposition
 được duyệt và kiểm explicit refusal. [Guide P06 và Gate S](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#12-p06--standalone-specialized-routes-gate-s) ·
 [R3 C và D](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#5-exit-local-gói-c).
+
+**Kết quả P06 · 10/12/2026.** P06-01–05 đạt 438/438 ca mỗi vai trò trên
+core/ELF P05, test SHA `a91c4e4`. DCA V4 opt-in qua ca retirement
+OHLC/OLHC. Inverse, expiry và options theo native product contract.
+QuantLib 1.44 đối chiếu bốn ô Black-76 mỗi vai trò. R4 triangle đạt
+1.000,98 USDT khi sweep hoàn tất, hoặc giữ 900 USDT + 99 B khi chân
+cuối thiếu thanh khoản. Atomic có rollback/restore riêng. Cleanup thu
+hồi 231.092.224 byte. Gate S đang rebind receipt P00–P04 vào artifact này.
+[Review P06](../docs/upgrades/mac-v0.5/p06/phase_review.md) · [Receipt P06](../docs/upgrades/mac-v0.5/p06/receipt.json).
 
 <a id="mac-v05-gate-s-approval"></a>
 
