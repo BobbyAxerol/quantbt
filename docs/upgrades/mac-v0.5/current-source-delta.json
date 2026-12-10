@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.mac.convergence_source_delta.v1",
   "base_commit": "ca2624644a473c69193d156249f298c28abaa164",
-  "source_commit": "ce56c67994cac2547e01b641fd30fd84e782533a",
+  "source_commit": "3260056d6396578ee1ffeb665cfcdcdac7dd5817",
   "scopes": [
     "src",
     "rust",
@@ -111,13 +111,17 @@
       null,
       "cdc6849025b3c1fa7478a5aeacb8cb445ae173caeff4567f3033c9e0056c002b"
     ],
+    "src/quantbt/alpha_portfolio/_research_evidence.py": [
+      null,
+      "8481da9897ef83e79ffba55ace31920b9b894cfa585f059073cd7a3b3e6a935b"
+    ],
     "src/quantbt/alpha_portfolio/_result.py": [
       null,
-      "3245ce88cd76203dee844e1ab05888e525f9215566bf1b8febcd196bd2200565"
+      "1c3a2859a5e16cc4bdbff59710e57d5d995e99b84c132ec9b5a5dd194bdd9da1"
     ],
     "src/quantbt/alpha_portfolio/_runner.py": [
       null,
-      "def04bb3bd816e4d6850c4b3979f254721f2dc6acc114e621cdaba92244c1088"
+      "bd512841bf16c5000a4ae2f2668d03fa0a043f031aa0ceabc891d3c751025af2"
     ],
     "src/quantbt/alpha_portfolio/_session.py": [
       null,
@@ -143,6 +147,10 @@
       "97d7de54b2746e0bbb7a94c80c0a3dd1bee30cf84f102b9d3205d14c02788032",
       "4c75903f63acdcad2a951928aa6326e4a9345331e3ca3ff1bcd35e8ce5608a48"
     ],
+    "src/quantbt/backends/_financial_wfo_ownership.py": [
+      "e13aa59b8dd1849ef10910b89c32425deb85c459894f8e430fac507a265d0a42",
+      "5dee372dd8ad98b3141ac736182bb8206b20a2adf14e8c839518de58dbeed54b"
+    ],
     "src/quantbt/backends/_native_event_rust.py": [
       "489c4e5caf045bbd4a7b3f5828b89e11ee2e94435633ca5a96a0a5c59fabe831",
       "5accd409d9e90e6a2f9c894a5464c7c1fa1c9e584bf947a61d7cea74d460e0fb"
@@ -150,6 +158,18 @@
     "src/quantbt/backends/financial_stream_adapter.py": [
       "36cb1e7208cbcf33e804651f20426710fa92955661915a182d10f1e617bc6ece",
       "e8e1418395b3a3007b3d140f0268989432e2e5634deac0279c770ee398da05cb"
+    ],
+    "src/quantbt/backends/financial_wfo_adapter.py": [
+      "ee126b5187ed0e2473c2a6e6e76f8bf6b1c21e5cb62d02e9e036a75754a379a5",
+      "0a78c7ec46d59a900e0fab38e9a87e66a2423ffc178629e445e258a69ed5c271"
+    ],
+    "src/quantbt/backends/financial_wfo_runtime.py": [
+      "515215495833fd050090d7237d877b80680b38c5021baaa8d947ab4d0de3af0b",
+      "a5418cd7cb0c44349ea46f70a703d3bd3c9460c7277132679e7b4a23867f8f1f"
+    ],
+    "src/quantbt/backends/financial_wfo_scorer.py": [
+      "d87333dabb09973131d4c1e0941910058e09a800a16b56fb75f23c8881ab19a9",
+      "a00c75e39b47ac9a9025b7fa6bfcf28e92352a5e9497d4ac90d01aa6a920b6da"
     ],
     "src/quantbt/backends/native_bar_controller_restore.py": [
       "da78fc7dc7d91fee1a4f31fa35e94464469adc67f58a806db12d012b1b6536b6",
@@ -234,6 +254,14 @@
     "src/quantbt/core/fill_replay_v2.py": [
       "b7602bd5d95e675beca385bf55c0b1b19970a44713d15ea3f457e504f77bcf93",
       "c55711f2f29b3ab717171267ada18eb8906b1adc21c00e19969e85fe3e12d3b2"
+    ],
+    "src/quantbt/core/financial_wfo.py": [
+      "056f6b4b7232f8d8a1c42152e2434f9191f1df09bafafdac92a80163242f70a4",
+      "2bbe48e2dab7e36e337de59169228cad1d6e3739232483ae1af0ead5adeb538b"
+    ],
+    "src/quantbt/core/financial_wfo_economics.py": [
+      "3ca2d0fb55b602175630511608462b597b66cf6a1543f889f623114d81148e86",
+      "52cf25b1967e6766bd0c9cf88cd78782b06cb969972116560dfd1a7efb13d7f3"
     ],
     "src/quantbt/core/funding_clock.py": [
       "0975673a0de2c72454fb7cbf4605e05ad40dcd83758f428018574b2d68ee3325",
