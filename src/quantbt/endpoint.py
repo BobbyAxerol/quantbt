@@ -89,6 +89,7 @@ from .core.results import (
 )
 from .core.runtime_governance import RuntimeBudgetV1
 from .core.research_audit import ResearchRetentionPlanV1
+from .core.portfolio_validation import validate_gross_cross_account
 from .core.schema import AccountConfig, BasketLegSpec, BasketSpec, ExecutionConfig, InstrumentSpec, OrderSide, OrderType, TimeInForce
 from .core.structured_orders import (
     BracketOrderSpec,
@@ -3719,6 +3720,7 @@ class QuantBTEndpoint:
         if backend in {"native_vectorized", "legacy"}:
             _validate_single_target_signal(sig.to_numpy(dtype=np.float64))
         if backend == "legacy":
+            validate_gross_cross_account(self.config.account)
             config = _bind_legacy_single_inputs(self.config, str(symbol_list[0]))
             self.engine = BacktestEngine(
                 Datetime=idx,
@@ -4393,6 +4395,10 @@ class QuantBTEndpoint:
 
         wf_config = self.config.walkforward_config or WalkForwardConfig(target_mode=self.config.walkforward_target_mode)
         target_mode = self.config.walkforward_target_mode.lower().strip()
+        if target_mode in {"pct_equity", "%_equity", "dca_ladder", "signal_notional", "single_signal", "unit", "notional"}:
+            scalar_config = _walkforward_scoring_config(self.config, target_mode)
+            if _resolve_backend(scalar_config) in {"legacy", "native_vectorized"}:
+                validate_gross_cross_account(scalar_config.account)
         meta_enabled = wf_config.meta_selection is not None
         if meta_enabled:
             from .optimization.meta_selection.config import MetaHistoryContext, validate_meta_route
@@ -5018,7 +5024,6 @@ class QuantBTEndpoint:
                 not data[symbol].index.equals(valuation_closes[symbol].index) for symbol in symbols
             ):
                 raise ValueError("native vertex portfolio requires an observed bar at every declared close")
-            from .core.portfolio_validation import validate_gross_cross_account
             validate_gross_cross_account(self.config.account)
             if self.config.nautilus_depth_config is not None or self.config.use_funding:
                 raise NotImplementedError('native vertex profile requires use_funding=False and no legacy depth preflight')

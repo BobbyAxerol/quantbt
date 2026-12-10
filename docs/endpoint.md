@@ -4229,6 +4229,11 @@ The legacy scalar `pct_equity` result retains its historical
 contract size, sizing constraints and funding using BTC, with the existing
 DEFAULT values as compatibility fallbacks.
 
+Scalar legacy account execution and the corresponding WFO routes require
+cross margin, netting and a zero margin buffer. An unsupported account
+configuration is rejected before scoring or creating a strategy account.
+Choose an explicit financial profile for other supported account modes.
+
 Prepared endpoint scoring:
 
 - `optimization_config["use_prepared_scoring_cache"]` defaults to `True`.
