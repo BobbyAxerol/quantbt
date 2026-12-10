@@ -90534,3 +90534,53 @@ Nợ còn ngoài scope là funding thực thi trên Nautilus close-bar và
 hedge tự động khi options thiếu mark. Hai đường này có guard công khai.
 CI và parity venue giữ cổng riêng.
 [Cleanup receipt](../.maturin/next-07/replay-basket-boundary-fixes-004/cleanup.json).
+
+<a id="next07-options-prepared-adapter-audit-005"></a>
+
+#### NEXT-07 · Rà DCA next-open, Options prepared và Nautilus explicit · 2026-12-10
+
+**Goal và phạm vi.** Kiểm clock tham chiếu khi tạo DCA, danh tính
+và điều kiện quote của options cache, tính đúng mã của delta hedge,
+trạng thái TIF ở BBO, cùng quyết định lot, notional và funding của
+Nautilus explicit. Audit qua public endpoint trên nền
+`2236efbe15c11e887adcabf8ed7ebf9546fc4656`,
+tree `281a8ea8a3f66ad263e3bb3d292bfd9621f0f2fb`.
+Trạng thái `AUDIT_REPRODUCED_REMEDIATION_OPEN`.
+[Lượt sửa trước](#next07-replay-basket-boundary-audit-004) ·
+[Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Plan audit R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md) ·
+[Hợp đồng Options](../docs/options_p0_containment.md) ·
+[Clock OHLCV](../docs/ohlcv_execution.md).
+
+| Mức và owner | Public route và phép đối chứng | Exit khi sửa |
+| --- | --- | --- |
+| **P1 · Clock DCA · Q121/OMA** | `native_event_dca_grid` V4 Python/Rust và `nautilus_dca_grid` Candle V1/V2 đều đọc Close của bar thực thi để tính base notional. Với Open **100** cố định, Close **100 → 125** đổi fill tại Open từ **1 → 0,8 lot** ở cả OHLC và OLHC. Giá tham chiếu khai trước giữ đúng **1 lot**. Trên nến BTC 1m HMD, Open **74.813,6** giữ nguyên. Chỉ đổi Close **74.771,1 → 74.756,1** làm cả hai Candle profile đổi fill **0,006 → 0,007** và phí **0,08079869 → 0,09426514**. [Compiler](../src/quantbt/core/structured_orders.py#L225) · [Route](../src/quantbt/endpoint.py#L4047) · [Receipt](../.maturin/next-07/options-prepared-and-adapter-audit-005/direct-dca_clock_verified.json) | Ghim reference quan sát trước Open hoặc tính từ thực kiện eligible ở đúng clock. Kiểm sizing base và safety, mức TP/SL, fill/fee và tape identity trên cả hai path. So ca đổi riêng Close ở cùng bar. Ghi rõ migration của static legacy. |
+| **P1 · Options prepared · OMA/Q121** | `options(..., prepared_cache=...)` nhận quote **400 bps** và fill **1 @102** khi endpoint đặt trần **100 bps**. Direct từ chối. Cache cũng vượt guard latency **100 ns** với nguồn tại **1.000.000 ns** hoặc thiếu trường latency. Với cùng calendar/registry, raw chain cập nhật cho fill **1 @120**, NAV **980** ở direct và cache mới. Cache cũ vẫn fill **1 @100**, NAV **1.000** và giữ hash dữ liệu cũ. [Cache](../src/quantbt/options/cache.py#L48) · [Ingress](../src/quantbt/backends/native_option.py#L218) | Gắn cache với dữ liệu và policy hiệu lực. Thay payload cùng calendar, thiếu trường latency và siết spread đều phải có kết quả direct/prepared tương đương hoặc lỗi rõ trước ledger. Giữ control tái dùng đúng dữ liệu và policy. |
+| **P1 · Options delta hedge · OMA/Q121** | Với option BTC duy nhất đang giữ và delta **0,5**, hedge giá BTC **100.000 → 100.100** cho PnL **−50**, NAV **950**. Đổi thứ tự sequence của hai quote BTC/ETH làm fallback chọn ETH **2.000 → 2.400** và ghi **−200**, NAV **800**, dù danh mục options giữ NAV **1.000**. Cấp tape BTC rõ cứu đúng kết quả. Bỏ delta của vị thế đang mở làm engine ghi delta **0** và bỏ cả hedge. [Underlying và Greeks](../src/quantbt/options/reporting.py#L344) | Ghim underlying và đơn vị của từng exposure. Đổi thứ tự quote và thêm instrument ngoài vị thế giữ kết quả. Missing Greek phải có trạng thái rõ. Tổ hợp nhiều underlying cần hợp đồng sizing và hedge instrument riêng hoặc guard trước run. Kiểm timing fill, fees và cash cho profile hỗ trợ. |
+| **P2 · Options TIF · OMA** | Gói best-effort đặt **2** với ask size **1**. GTD không có expiry vẫn khớp **1** và ghi `filled` dù còn **1**. GTC ghi `gtc_residual_open` nhưng snapshot tiếp theo có size **10** vẫn không xử lý residual. IOC đúng partial/hủy, FOK đúng từ chối, cùng dữ liệu. [Option leg](../src/quantbt/options/packages.py#L28) · [BBO matcher](../src/quantbt/options/execution.py#L347) | GTD cần expiry có thể thi hành hoặc được từ chối từ ingress. GTC cần owner cho residual qua các snapshot hoặc ghi trạng thái terminal của profile một snapshot. Kiểm no-depth, partial, expiry/depth đến sau, IOC và FOK. |
+| **P1 · Nautilus explicit lot/notional · Q121/OMA** | `orders(backend="nautilus")`, bracket và DCA legacy cùng nhận lệnh **1 @100** khi khai step **2** hoặc min notional **150**. Candle V1/V2 explicit tái hiện cùng kết quả. Native explicit và native DCA cùng từ chối và giữ NAV **1.000**. [Legacy adapter](../src/quantbt/engines.py#L545) · [Structured adapter](../src/quantbt/endpoint.py#L4117) · [Candle ingress](../src/quantbt/endpoint.py#L4972) | Áp dụng hoặc từ chối rõ min qty, step, min notional theo profile ở ingress/admission. Kiểm actual depth, release của lệnh bị chặn và reduce-only dưới minima. Giữ kết quả các route Basket/Basis/Stat-arb đã sửa. |
+| **P1 · Nautilus explicit funding · Q121/OMA** | Explicit orders, bracket và DCA legacy giữ `use_funding=True`, rate **1%** trong `run_config`, nhưng funding rỗng. Cùng lịch native explicit/DCA ghi debit **1** tại **08:00 UTC**. So sánh bật/tắt trên từng runtime để giữ phí venue riêng. [Legacy adapter](../src/quantbt/engines.py#L545) · [Guard close-bar đã có](../src/quantbt/endpoint.py#L6777) | Tái sử dụng guard hoặc cung cấp bút toán có chứng từ fixing. Kiểm scalar, map, embedded, zero/off và giữ applied policy đúng trên mọi public entry point bị ảnh hưởng. |
+
+**Exit audit local.** Hai wheel cùng digest Core
+`520293627acf1a1c69d61061a7e5e40a570759404827c9e762be1e0b8aa8a39a`
+và ELF `493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921`.
+Mỗi vai trò đạt **421/421** ca hồi quy và cùng kết quả cho **83** ca
+tổng hợp, **54** ca HMD, gồm **18** ca bracket hai path và **4** ca
+leverage. Lượt DCA sơ bộ ghi nhận guard tài trợ khi trần giá không phù hợp
+với fixture tổng hợp. Lượt xác minh dùng trần khai trước và notional sát
+biên lot của Nautilus trên HMD. Giữ log lượt đầu và ghi lại lỗi đọc cột
+giá trong checker đã được sửa trước khi chốt bằng chứng.
+[Qualification](../.maturin/next-07/options-prepared-and-adapter-audit-005/qualification.json) ·
+[Đối chứng public](../.maturin/next-07/options-prepared-and-adapter-audit-005/direct-probe.json) ·
+[JUnit direct](../.maturin/next-07/options-prepared-and-adapter-audit-005/direct-controls.xml) ·
+[JUnit sdist](../.maturin/next-07/options-prepared-and-adapter-audit-005/rebuilt-controls.xml).
+
+**Budget và cleanup.** Dùng lại artifact đã ghim, một slot
+`primus-build`, hai vai trò, tối đa 240 giây mỗi probe, 512 MiB đĩa tăng
+thêm, dự phòng 5 GiB và 100.000 inode. Đã kiểm lại **56** tệp giữ lại,
+source, wheel/sdist, ELF và capture HMD sau khi thu hồi scratch.
+Quan sát thêm **67.416.064 byte** và **2.426 inode** trống.
+Nợ runtime ở sáu mục trên giữ trạng thái mở theo exit đã ghi.
+[Inventory](../.maturin/next-07/options-prepared-and-adapter-audit-005/inventory.json) ·
+[Cleanup](../.maturin/next-07/options-prepared-and-adapter-audit-005/cleanup.json).
