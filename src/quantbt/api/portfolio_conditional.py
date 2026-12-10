@@ -11,11 +11,17 @@ def lower_targets(spec,targets,index,symbols):
     if (not isinstance(targets, pd.DataFrame) or not targets.index.equals(index)
             or not targets.columns.is_unique or set(targets.columns) != set(symbols)):
         raise ValueError("conditional targets require the exact OHLCV calendar and matching symbol columns")
-    if not np.isfinite(targets.to_numpy(dtype=float)).all():raise ValueError('targets must be finite; no implicit fill')
+    raw = targets.loc[:, list(symbols)].to_numpy(dtype=object)
+    if any(isinstance(value, bool) or not isinstance(value, (int, float, np.integer, np.floating))
+           for value in raw.flat):
+        raise ValueError("conditional targets must be real numbers")
+    values = np.asarray(raw, dtype=np.float64)
+    if not np.isfinite(values).all():
+        raise ValueError("conditional targets must be finite; no implicit fill")
     rows=[];previous={}
     for observed in range(len(index)-1):
-        for symbol in symbols:
-            value=float(targets.iloc[observed][symbol])
+        for column, symbol in enumerate(symbols):
+            value = float(values[observed, column])
             if spec.reentry=='on_target_change' and previous.get(symbol)==value:continue
             previous[symbol]=value;identifier=f'portfolio-target-{observed}-{symbol}'
             rows.append(OrderCommand(timestamp=index[observed+1],symbol=symbol,

@@ -171,6 +171,10 @@ class RustChronologyProjection:
                 leaves = normalize_lot_quantity(leaves, step)
             state.cancelled_qty += leaves
             state.working_qty = 0.0
+        elif fact[6] == 1 and self.owner.chronology.fill_capacity is not None:
+            # A terminal fill records the matched order's quantity. Its
+            # working remainder is zero once native retires the order.
+            state.working_qty = 0.0
         state.reject_code = fact[23]
         if fact[6] != 0:
             state.terminal_event = NAMES[fact[5]]

@@ -2073,7 +2073,10 @@ Notional/weight/equity-fraction remain explicit experimental target resolvers
 until each has its own broader corpus. Rust owns accepted target deltas,
 quantization, fees, slippage, funding, shared margin, liquidation, and bounded
 per-symbol attribution. Planner logic, risk-parity/covariance/beta estimation,
-and generic endpoint routing remain Python-owned.
+and generic endpoint routing remain Python-owned. The supplied targets are
+effective on the close stamped by the caller. Provide an already causal target
+tape. Trading, stale and funding masks accept booleans or numeric 0 and 1.
+Missing values and strings in supplied masks raise an input error.
 
 The legacy helper remains linear quote-settled gross-cross `target_units` with
 all-or-none admission, and the package helper remains one ordered same-bar

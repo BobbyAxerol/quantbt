@@ -228,8 +228,15 @@ refuse them before an account runs. Feature columns are not protective orders.
 `PortfolioConditionalV1` admits targets in the order of `symbols` supplied to
 the run, then the endpoint's configured `symbols` if the run omits it. In
 the absence of both declarations it uses market dictionary order. The market
-and target columns must contain the same unique symbol IDs. Column order
-does not override an explicit symbol order.
+and target columns must contain the same unique symbol IDs. An explicit
+symbol order takes precedence over column order. Every target cell must be a
+finite real number, including the final close observation. Boolean and string
+values fail before account creation.
+
+With candle capacity, the command report's `working_qty` is the remaining
+executable quantity. Fully filled orders have zero working quantity on both
+backends. Superseding a partially filled entry retires its leaves and keeps
+protection sized to the actual position.
 
 The `native_vectorized` portfolio alias implements `longshort` only. Other
 allocation modes now reject on both the public endpoint and direct engine
