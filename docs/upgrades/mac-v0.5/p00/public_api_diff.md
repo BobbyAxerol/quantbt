@@ -9,7 +9,7 @@ The AST comparison records 50 public methods and zero added, removed or
 changed method signatures or top-level exports across these checkpoints.
 The installed shard separately checks route behavior for high-ID replay,
 cost inputs and portfolio sizing and costs. [Source map](source_map.csv) ·
-[Signature comparison](../../../../.maturin/mac-v05/p00/approved/endpoint-compatibility.json)
+Signature comparison `.maturin/mac-v05/p00/approved/endpoint-compatibility.json`
 
 | Contract | Source binding and decision |
 | --- | --- |

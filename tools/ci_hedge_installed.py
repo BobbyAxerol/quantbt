@@ -144,6 +144,18 @@ NAUTILUS_DEPTH_ROSTER = (
     "tests/test_phase5_4_endpoint_depth.py",
     "tests/test_phase5_4_debt_domain_validation.py",
 )
+MAC_ROSTER = (
+    "tests/test_mac_p09_native_reference.py",
+    "tests/test_mac_p09_session.py",
+    "tests/test_mac_p10_capital.py",
+    "tests/test_mac_p10_capital_session.py",
+    "tests/test_mac_p11_joint.py",
+    "tests/test_mac_p12_scope.py",
+    "tests/test_mac_p12_transit.py",
+    "tests/test_mac_p13_parameters.py",
+    "tests/test_mac_p13_evidence.py",
+    "tests/test_mac_p13_wfo.py",
+)
 ROSTER_SHARDS = {
     "execution": EXECUTION_ROSTER,
     "risk": RISK_ROSTER,
@@ -152,6 +164,7 @@ ROSTER_SHARDS = {
     "nautilus-depth": NAUTILUS_DEPTH_ROSTER,
     "ri-readback": RI_READBACK_ROSTER,
     "ri-preflight": RI_PREFLIGHT_ROSTER,
+    "mac": MAC_ROSTER,
 }
 ROSTER = EXECUTION_ROSTER + RISK_ROSTER + CARRY_AND_READBACK_ROSTER + FOLLOWUP_ROSTER
 

@@ -10,7 +10,7 @@ Bobby duyệt P01-01–05 cùng ma trận P00 tại `b176516`. Nền phát hành
 là `v1.3.0` (`9604f11`). Nền kỹ thuật trước sửa là NEXT-07 `d05872d`,
 đã ghép trong MAC. Chủ sở hữu là Q121 schema, ledger và market preparation.
 SDK của P01 chỉ kế thừa các cổng input, precision và cost đã đăng ký.
-[Guide P01](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#7-p01--canonical-inputs-event-identity-and-cost-normalization) ·
+[Kế hoạch P01 và guide](../../../../upgrade/implement.md#mac-v05-p01) ·
 [Quyết định P00](../p00/phase_review.md) · [Ma trận đã duyệt](../p00/scope.json)
 
 ## Kết quả theo work package
@@ -48,9 +48,9 @@ tối đa 1 GiB. Peak RSS đo được **506.872 KiB**. Ba đường dẫn scrat
 kiểm quyền sở hữu và process trước khi xóa. Sau cleanup có thêm
 **434.036.736 byte** và **20.817 inode** trống. Đã đối chiếu lại 178 file
 giữ lại, source, wheel, sdist và ELF. Cài offline lại trước khi chạy lại.
-[Inventory](../../../../.maturin/mac-v05/p01/approved/inventory.json) ·
-[Cleanup](../../../../.maturin/mac-v05/p01/approved/cleanup.json) ·
-[Overlap theo tip](../../../../.maturin/mac-v05/p01/approved/overlap-review.json)
+Inventory `.maturin/mac-v05/p01/approved/inventory.json` ·
+Cleanup `.maturin/mac-v05/p01/approved/cleanup.json` ·
+Overlap theo tip `.maturin/mac-v05/p01/approved/overlap-review.json`
 
 ## Phạm vi bằng chứng và các cổng tiếp theo
 

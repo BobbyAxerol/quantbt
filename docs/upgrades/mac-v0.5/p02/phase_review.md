@@ -10,7 +10,7 @@ file đã giữ. P03 mở theo gói phê duyệt của Bobby.
 P02-01–05 thực hiện theo Goal `mac-v05-standalone-gate-s`.
 Q121 sizing và account ledger giữ các route standalone. Phép kiểm dùng
 fixture tổng hợp có giá, lot, multiplier và clock đã ghim.
-[Guide P02](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#8-p02--single-instrument-target-sizing-and-accounting) ·
+[Kế hoạch P02 và guide](../../../../upgrade/implement.md#mac-v05-p02) ·
 [Exit P01](../p01/exit_review.json)
 
 | WP | Route và oracle | Kết quả |

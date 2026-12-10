@@ -14,7 +14,7 @@ hai vai trò, ledger/trace hoặc ca từ chối theo profile, đối chiếu
 source và biên nhận cleanup. Candidate runtime dùng đúng bản sửa
 P05 `40294e5`.
 [Ma trận P00](../p00/scope.json) ·
-[Guide Gate S](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#12-p06--standalone-specialized-routes-gate-s)
+[Kế hoạch Gate S và guide](../../../../upgrade/implement.md#mac-v05-gate-s-approval)
 
 | Phase | Mốc phạm vi | Receipt |
 | --- | --- | --- |
@@ -48,9 +48,9 @@ RSS theo worker là 683.428 KiB. Các lượt cleanup P02–P06 và Gate S
 thu hồi **833.470.464 byte**. File log và artifact giữ đúng SHA-256.
 Biên nhận chi tiết ghi node ID/JUnit theo role, evidence của oracle và
 trạng thái cổng. Các công việc ngoài phạm vi đi theo ma trận đã duyệt.
-[Binding chi tiết](../../../../.maturin/mac-v05/gate-s/final/qualification.json) ·
-[Kiểm cấu trúc](../../../../.maturin/mac-v05/gate-s/final/archived-gate-structural.json) ·
-[Cleanup cuối](../../../../.maturin/mac-v05/gate-s/final/cleanup.json)
+Binding chi tiết `.maturin/mac-v05/gate-s/final/qualification.json` ·
+Kiểm cấu trúc `.maturin/mac-v05/gate-s/final/archived-gate-structural.json` ·
+Cleanup cuối `.maturin/mac-v05/gate-s/final/cleanup.json`
 
 ## Phạm vi còn lại
 

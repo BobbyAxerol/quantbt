@@ -4,7 +4,7 @@
 trên core/ELF P05 với test SHA `a91c4e4`. Mỗi vai trò cũng chạy 4 đối
 chiếu QuantLib và 2 ca triangle R4 archival. Q121 product/package và
 OMA giữ contract riêng theo sản phẩm.
-[Guide P06](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#12-p06--standalone-specialized-routes-gate-s) ·
+[Kế hoạch P06 và guide](../../../../upgrade/implement.md#mac-v05-p06) ·
 [Receipt P06](receipt.json)
 
 | WP | Kết quả |
@@ -27,4 +27,4 @@ Cleanup thu hồi **231.092.224 byte** và đối chiếu lại 72 file. Giữ w
 QuantLib, R4 gốc, receipts, và log lượt đầu thiếu fixture options. Sau
 khi nạp đúng fixture của repo, toàn bộ options roster đạt. Bước tiếp là
 đối chiếu lại bằng chứng P00–P04 trên đúng ứng viên Gate S.
-[Cleanup](../../../../.maturin/mac-v05/gate-s/p06/cleanup.json)
+Cleanup `.maturin/mac-v05/gate-s/p06/cleanup.json`

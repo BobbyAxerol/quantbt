@@ -4,8 +4,8 @@
 `QuantBTEndpoint.alpha_portfolio()`. Scope là một account linear gross,
 một đồng quote và instrument rời nhau. MAC giữ grant, mandate, receipt
 và clock của alpha. Q121 native giữ admission, fill, funding, NAV và audit.
-[Guide](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#17-p11--multi-alpha-capital-mvp-gate-mac)
-· [SDK](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/V05_SDK_ADDENDUM_VI.md).
+[Kế hoạch P11 và guide](../../../../upgrade/implement.md#mac-v05-p11)
+· [Kế hoạch P11 và SDK](../../../../upgrade/implement.md#mac-v05-p11).
 
 | Phạm vi | Bằng chứng |
 | --- | --- |
@@ -27,7 +27,7 @@ metadata ghi account owner của từng phiên.
 Close gốc đi qua quote mô hình với arrival xác định. BTC khớp 2/3 rồi
 hủy phần dư. ETH short và cover. Oracle Decimal cho tổng PnL trước phí
 0,10980, phí 0,028 và NAV 1.000,08180. Hai vai trò cùng input digest
-và trace. [Pilot](../../../../.maturin/mac-v05/gate-s/p11/retained-okx-pilot.py)
+và trace. Pilot `.maturin/mac-v05/gate-s/p11/retained-okx-pilot.py`
 · [Ví dụ SDK44](../../../../examples/mac_shared_capital.py).
 
 **Debt theo owner.** MAC dùng cận giữ vốn theo price band và phí cố định.
@@ -42,4 +42,4 @@ ví dụ SDK44. Source `7d71069c998b43c48ee8fba4fdce0ea86f1f64c9`, tree
 Lượt đầu giữ log lỗi so account owner instance và ca overlap đặt sai lớp.
 Cleanup thu **143.024.128 byte** và **7.978 inode**, giữ hash 91 tệp.
 Rollback cài cặp wheel P10. [Biên nhận](receipt.json) ·
-[Cleanup](../../../../.maturin/mac-v05/gate-s/p11/cleanup.json).
+Cleanup `.maturin/mac-v05/gate-s/p11/cleanup.json`.

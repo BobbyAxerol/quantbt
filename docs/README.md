@@ -8,8 +8,8 @@ Use this page as the first stop when deciding which QuantBT document to read.
 |---|---|
 | Install | `pip install quantbt-engine` or `poetry add quantbt-engine` |
 | Import | `from quantbt import QuantBTEndpoint` |
-| Prepared next pair | `quantbt-engine==1.2.0 / quantbt-native==0.4.3`; local artifact qualification is distinct from remote/public proof |
-| Documented predecessor | `quantbt-engine==1.1.1 / quantbt-native==0.4.2`; not a live index query |
+| Published rollback baseline for MAC | `quantbt-engine==1.3.0` with `quantbt-native==0.4.5`, identified by the [published artifact hashes](upgrades/mac-v0.5/p00/artifact_manifest.json) |
+| MAC candidate pairing | Verify the core and native wheel hashes in the [local qualification plan](../upgrade/implement.md#mac-v05-p14) |
 | Native companion install | Exact marked dependency on Linux x86_64 CPython 3.11-3.13; certified wheels require glibc, musl does not auto-fallback |
 | Native policy | Rust auto only for exact one-symbol Native Strategy IR `score` at >=2,000 bars; Python/Numba otherwise |
 
@@ -37,6 +37,7 @@ to verify the pair and [Endpoint contract](endpoint.md) to select a route.
 | Understand market/limit/stop fill behavior | [Order fill policies](order_fill_policies.md) |
 | Build pair trades or baskets | [Pair and basket guide](pair_basket_guide.md) |
 | Understand Portfolio Engine V3 roadmap | [Portfolio Engine V3](portfolio_engine_v3.md) |
+| Run two order-driven alphas on one audited native account | [Shared-capital alpha portfolios](alpha_portfolio.md) |
 | Use Nautilus as third-party execution validation, reports, and depth preflight | [Nautilus backend](nautilus_backend.md) |
 | Choose a strict causal WFO schedule and read its audit metadata | [Causal walk-forward guide](walkforward_causal.md) |
 | Understand WFO parameter selection methodology | [Walk-forward methodology](walkforward_methodology_vi.md) |

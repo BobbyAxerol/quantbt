@@ -2,8 +2,8 @@
 
 **Goal.** P13-01–06, SDK49–55 nối cùng native account của Gate MAC
 vào scheduler và scorer WFO hiện có, APF và RI. Giữ audit retention
-và lý do từ chối từng profile ngoài scope. [Guide P13](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#19-p13--wfo-apf-ri-and-performance-reuse-not-duplicate)
-· [SDK](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/V05_SDK_ADDENDUM_VI.md).
+và lý do từ chối từng profile ngoài scope. [Kế hoạch P13 và guide](../../../../upgrade/implement.md#mac-v05-p13)
+· [Kế hoạch P13 và SDK](../../../../upgrade/implement.md#mac-v05-p13).
 
 | Phạm vi | Bằng chứng |
 | --- | --- |
@@ -40,4 +40,4 @@ tree `d65a6c6a5d8a14b46a9729644c0eb1db75162933`. Hai core wheel cùng
 Native ELF P10 `fbfb37fe3196bd62d648b21b0ee41d5523d5f27020b39f338b12434f51b161fa`.
 Cleanup thu **260.833.280 byte**, **15.411 inode**, xác minh lại **162 tệp**.
 Rollback local dùng cặp wheel Gate MAC. [Biên nhận](receipt.json) ·
-[Cleanup](../../../../.maturin/mac-v05/gate-s/p13/cleanup.json).
+Cleanup `.maturin/mac-v05/gate-s/p13/cleanup.json`.

@@ -2,7 +2,7 @@
 
 **Goal.** Giữ đúng scope P00 đã duyệt và kiểm P12-01–06, SDK45–48
 qua cấu hình public. Dùng cùng hai wheel và ELF từ Gate MAC.
-[Guide P12](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#18-p12--segregated-hybrid-and-advanced-profiles-controlled-extension)
+[Kế hoạch P12 và guide](../../../../upgrade/implement.md#mac-v05-p12)
 · [Scope P00](../p00/scope.json).
 
 | Profile | Kết quả và owner |
@@ -20,7 +20,7 @@ standalone và một oracle V03 chính xác. WPs của MAC ghi
 `d60e3d663b1ec7850d60139123df5ee4106cd86d`. Cleanup thu **58.060.800
 byte** và **2.247 inode**, giữ hash **52 tệp**. [Scope guards](../../../../tests/test_mac_p12_scope.py)
 · [Oracle transit](../../../../tests/test_mac_p12_transit.py)
-· [Biên nhận](receipt.json) · [Cleanup](../../../../.maturin/mac-v05/gate-s/p12/cleanup.json).
+· [Biên nhận](receipt.json) · Cleanup `.maturin/mac-v05/gate-s/p12/cleanup.json`.
 
 **Debt.** Chỉ mở rộng khi một tuple có owner, quyền source, chính sách
 định giá, một ledger authority và oracle riêng. MAC cần chứng minh

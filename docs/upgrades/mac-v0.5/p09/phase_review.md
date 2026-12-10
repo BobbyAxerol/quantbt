@@ -5,8 +5,8 @@ khoản linear gross thanh toán bằng đồng quote. Runtime/SDK phối hợp 
 giữ P09-01–05 và SDK03–25. Seam private dùng
 `NativeFinancialStreamSessionV2` và `FinancialOrderContext`. Scope P11 sẽ
 tiếp tục tích hợp controller và public facade.
-[Guide P09](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#15-p09--one-financial-session-per-physical-account-adapter-seam-and-single-alpha-parity)
-· [SDK addendum](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/V05_SDK_ADDENDUM_VI.md)
+[Kế hoạch P09 và guide](../../../../upgrade/implement.md#mac-v05-p09)
+· [Kế hoạch P09 và SDK](../../../../upgrade/implement.md#mac-v05-p09)
 · [Route/source matrix](session_capability_matrix.csv).
 
 | WP | Bằng chứng và điều kiện |
@@ -39,4 +39,4 @@ Source `16af3e773394b7c02af683b77551974283d8507b`, tree
 `b79f6a0e019a77dd871df23db13dcc4ca8ba405eacdcce3b9bce15fb2ea84b4b`
 và native ELF đã ghim từ Gate P. Cleanup thu **142.028.800 byte** và
 **7.898 inode**, giữ hash **82 tệp**. [Biên nhận](receipt.json)
-· [Cleanup](../../../../.maturin/mac-v05/gate-s/p09/cleanup.json)
+· Cleanup `.maturin/mac-v05/gate-s/p09/cleanup.json`

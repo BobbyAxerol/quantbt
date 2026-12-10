@@ -4,7 +4,7 @@
 `native_portfolio`, route `legacy_portfolio` và runner prepared với
 cùng dữ liệu, account, clock và sizing. Portfolio / Numba sở hữu
 P07-01–05. Phạm vi gồm sáu mode native theo ma trận, cùng các mode
-và sizing legacy được khai báo. [Guide P07](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#13-p07--portfolio-close-target-correctness-existing-default-and-legacy-routes)
+và sizing legacy được khai báo. [Kế hoạch P07 và guide](../../../../upgrade/implement.md#mac-v05-p07)
 
 | WP | Oracle và biên nhận |
 | --- | --- |
@@ -17,7 +17,7 @@ và sizing legacy được khai báo. [Guide P07](../../../../upgrade/local/QUAN
 Corpus cố định có **195 fixture, 274 lượt route, 66 ô mode/sizing, 40
 lượt multiplier và 800 phép kiểm Fraction/thuộc tính engine** trên mỗi
 wheel. Điểm xuất phát gồm giá public trong archive và fixture ghép từ
-BTCUSDT 1m. [Oracle gốc và digest](../../../../.maturin/mac-v05/gate-s/p07/qualification-control-archive.json)
+BTCUSDT 1m. Oracle gốc và digest `.maturin/mac-v05/gate-s/p07/qualification-control-archive.json`
 · [Ca hồi quy](../../../../tests/test_mac_p07_portfolio_market_authority.py)
 · [Hợp đồng đối với người dùng](../../../endpoint.md#multi-symbol-portfolio)
 
@@ -37,7 +37,7 @@ Cleanup thu thêm **240.939.008 byte** và **13.768 inode** trống, giữ
 hash **131** tệp. Giữ log ứng viên đầu thiếu helper legacy và log source
 guard trước khi cập nhật inventory từ 1.491 lên 1.492 file.
 [Receipt P07](receipt.json)
-· [Cleanup](../../../../.maturin/mac-v05/gate-s/p07/cleanup.json)
+· Cleanup `.maturin/mac-v05/gate-s/p07/cleanup.json`
 
 **Chốt lại ở Gate P.** Sau P07, rà độc lập bổ sung oracle gross/net ở
 thang 6e307 và spec cổ phiếu rỗng/thưa. Hai ca này đạt trên cùng ứng

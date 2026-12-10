@@ -3,7 +3,7 @@
 **P04-01–06 đạt local.** Q121 matcher và OMA order profile xác nhận
 **252/252 ca mỗi vai trò** trên core/ELF P02, test SHA `dfdfdfc`.
 Kế thừa ca lifecycle R3-B trên cùng bytes từ P03.
-[Guide P04](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#10-p04--single-order-matching-and-complete-lifecycle) ·
+[Kế hoạch P04 và guide](../../../../upgrade/implement.md#mac-v05-p04) ·
 [Receipt P04](receipt.json) · [Receipt P03](../p03/receipt.json)
 
 | WP | Kết quả và scope |
@@ -19,4 +19,4 @@ Các kết quả mô phỏng native giữ declared depth, ưu tiên và fee. Cla
 queue và calibration venue tiếp tục theo authority của profile.
 Cleanup thu hồi **57.593.856 byte** và đối chiếu lại 31 file.
 [Ca literal và rollback](../../../../tests/test_mac_p04_depth_gates.py) ·
-[Biên nhận cleanup](../../../../.maturin/mac-v05/gate-s/p04/cleanup.json)
+Biên nhận cleanup `.maturin/mac-v05/gate-s/p04/cleanup.json`

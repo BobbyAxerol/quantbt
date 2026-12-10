@@ -3,8 +3,8 @@
 **Goal.** P10-01–06 và SDK26–36 dùng một financial owner linear gross,
 thanh toán bằng đồng quote. Controller giữ funded claim, mandate, lock và
 hold theo từng order. Native owner duy trì cash, position và accounting.
-[Guide P10](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#16-p10--capital-control-layer-and-receipt-coupling)
-· [SDK](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/V05_SDK_ADDENDUM_VI.md).
+[Kế hoạch P10 và guide](../../../../upgrade/implement.md#mac-v05-p10)
+· [Kế hoạch P10 và SDK](../../../../upgrade/implement.md#mac-v05-p10).
 
 | WP | Owner và bằng chứng |
 | --- | --- |
@@ -27,8 +27,8 @@ Chuyển claim nội bộ không tạo bút toán hoặc dòng vốn ngoài.
 với available cộng reserved ở t13. Bộ nối cash receipt dùng ID nguồn do
 caller khai trong khi native agenda dùng operation ID. Lượt chẩn đoán tiếp
 chuyển phép so restore sang từng audit row. Page envelope mang metadata của
-instance. [Lượt installed đầu](../../../../.maturin/mac-v05/gate-s/p10/first-installed-attempt/final-direct-seam.xml)
-· [Ca đã sửa](../../../../.maturin/mac-v05/gate-s/p10/debug-capital-source-003.log).
+instance. Lượt installed đầu `.maturin/mac-v05/gate-s/p10/first-installed-attempt/final-direct-seam.xml`
+· Ca đã sửa `.maturin/mac-v05/gate-s/p10/debug-capital-source-003.log`.
 
 **Debt theo owner.** MAC áp dụng mức margin toàn tài khoản làm mức chặn
 recall thận trọng cho alpha còn vị thế khi có nhiều owner hoạt động. Q121
@@ -48,4 +48,4 @@ Native ELF `fbfb37fe3196bd62d648b21b0ee41d5523d5f27020b39f338b12434f51b161fa`.
 Cleanup thu **460.124.160 byte**, **12.804 inode** và xác minh lại
 **108 tệp** giữ lại. Rollback local dùng đúng hai wheel P09, quét lại ABI
 và test trước khi dùng. [Biên nhận](receipt.json)
-· [Cleanup](../../../../.maturin/mac-v05/gate-s/p10/cleanup.json).
+· Cleanup `.maturin/mac-v05/gate-s/p10/cleanup.json`.

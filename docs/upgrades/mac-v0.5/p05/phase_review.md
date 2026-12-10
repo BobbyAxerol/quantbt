@@ -6,7 +6,7 @@
 Q121 financial ledger và OMA risk nghiệm thu theo từng chính sách và
 clock đã ghim. Bộ kiểm dùng dữ liệu tổng hợp và policy snapshot đã đăng
 ký cho từng profile.
-[Guide P05](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#11-p05--funding-single-account-margin-native-accounting-and-closeout) ·
+[Kế hoạch P05 và guide](../../../../upgrade/implement.md#mac-v05-p05) ·
 [Receipt P05](receipt.json)
 
 | WP | Kết quả cần đọc trong biên nhận |
@@ -31,5 +31,5 @@ trình không nạp native và capture riêng. Giữ log setup. Ca thay thế
 gọi cùng route công khai với oracle độc lập cho cả hai runtime trên
 từng wheel. Đây là biên nhận mô phỏng theo policy đã ghim. Các claim
 ngoài profile giữ authority đã đăng ký.
-[Fixture trước sửa](../../../../.maturin/mac-v05/gate-s/p05/legacy-before.json) ·
-[Log setup ban đầu](../../../../.maturin/mac-v05/gate-s/p05/harness-attempt-001/final-direct-risk.log)
+Fixture trước sửa `.maturin/mac-v05/gate-s/p05/legacy-before.json` ·
+Log setup ban đầu `.maturin/mac-v05/gate-s/p05/harness-attempt-001/final-direct-risk.log`

@@ -87659,6 +87659,15 @@ tag, publish và post-publish proof theo phê duyệt riêng.
 [Artifact checks](../tools/verify_wheels.py) · [Core CI](../.github/workflows/ci.yml) ·
 [Native Gate](../.github/workflows/native.yml).
 
+**P14 đang thực hiện theo Goal.** Ghim lại core wheel, sdist, wheel dựng
+từ sdist và ELF P13 sau khi kiểm hash nguồn. Roster cuối hợp nhất Gate P
+với P09–P13 và các oracle lưu trữ, bỏ ca trùng theo selector. Cài mới
+offline với dependency từ lock, kiểm ngoài checkout và quay lui bằng cặp
+PyPI đã ghim ở P00. Kiểm docs và architecture trên Git archive để loại
+ảnh hưởng từ bundle local. Cổng Native Gate có roster MAC tổng hợp trên
+cả hai role. [Hướng dẫn public](../docs/alpha_portfolio.md)
+· [Scope P00](../docs/upgrades/mac-v0.5/p00/scope.json).
+
 <a id="mac-v05-gate-p-p09-p14-approval"></a>
 
 ### Gói duyệt Gate P và P09–P14 · `mac-v05-p09-p14-pre-ci`

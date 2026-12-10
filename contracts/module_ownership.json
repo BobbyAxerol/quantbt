@@ -52,6 +52,11 @@
       "responsibility": "Legacy-compatible portfolio facade and migration surface."
     },
     {
+      "path_prefix": "src/quantbt/alpha_portfolio/",
+      "owner": "portfolio",
+      "responsibility": "Shared-account alpha configuration, capital claims and receipt orchestration, with read-only attribution over the native financial owner."
+    },
+    {
       "path_prefix": "src/quantbt/reporting/",
       "owner": "performance",
       "responsibility": "Reporting and certification artifacts that must not mutate execution state."
@@ -162,6 +167,24 @@
       "owner": "correctness",
       "reason": "Fast Numba intrabar kernel remains coupled to its audited replay forms until an independently certified split is practical.",
       "review_target": "Intrabar certification release"
+    },
+    {
+      "path": "src/quantbt/adapters/nautilus/backend.py",
+      "owner": "release",
+      "reason": "The inherited Nautilus validation adapter keeps original account and execution evidence together for its scoped comparison.",
+      "review_target": "Nautilus data and lifecycle adapter extraction with exact parity"
+    },
+    {
+      "path": "src/quantbt/core/intrabar_reference.py",
+      "owner": "correctness",
+      "reason": "The inherited scalar chronology oracle keeps paths and same-bar bracket decisions together for exact V4 and V5 comparisons.",
+      "review_target": "Intrabar reference extraction with causality and liquidation parity"
+    },
+    {
+      "path": "src/quantbt/preparation/native_execution.py",
+      "owner": "native-core",
+      "reason": "Prepared native execution retains validated calendar, target and quantity bindings during the portfolio migration.",
+      "review_target": "Prepared target binding review with direct and prepared result parity"
     }
   ]
 }

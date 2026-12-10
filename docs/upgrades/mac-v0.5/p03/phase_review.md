@@ -4,7 +4,7 @@
 vai trò trên cùng core/ELF của P02 với test SHA `91bf7b3`. Q121 native
 event giữ entry và matching, OMA giữ phương pháp đường giá và các clock
 độc lập. Cleanup thu hồi **65.499.136 byte** và đối chiếu lại 47 file.
-[Guide P03](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#9-p03--single-instrument-execution-chronology-and-intrabar) ·
+[Kế hoạch P03 và guide](../../../../upgrade/implement.md#mac-v05-p03) ·
 [Biên nhận](receipt.json)
 
 | WP | Nghiệm thu |
@@ -22,4 +22,4 @@ Draft oracle BAR1M đầu dự đoán fill tại đỉnh/đáy 112/88. Biên nh�
 đã khai báo. P04 tiếp tục limit/depth, reserve và terminal receipts.
 [Ca kiểm mới](../../../../tests/test_mac_p03_chronology_gates.py) ·
 [Quy tắc đường giá](../../../ohlcv_execution.md) ·
-[Log lần đầu](../../../../.maturin/mac-v05/gate-s/p03/attempt-001/final-direct-bar1m.log)
+Log lần đầu `.maturin/mac-v05/gate-s/p03/attempt-001/final-direct-bar1m.log`

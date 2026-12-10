@@ -3,7 +3,7 @@
 **Goal.** Nghiệm thu `PortfolioConditionalV1` qua một tài khoản linear
 thanh toán bằng đồng quote và kiểm helper Rust cùng các policy admission đã
 khai báo. Owner là Portfolio event, Rust shared account và OMA risk.
-[Guide P08](../../../../upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#14-p08--conditional-portfolio-shared-account-and-multi-instrument-risk-gate-p)
+[Kế hoạch P08 và guide](../../../../upgrade/implement.md#mac-v05-p08)
 
 | WP | Oracle và phạm vi |
 | --- | --- |
@@ -43,7 +43,7 @@ corpus 195 fixture, 96 vector lệnh và 96 guard. Mỗi vector lệnh chạy
 cả Python và Rust. Tám đối chứng BTCUSDT 1m giữ đúng prefix khi đổi dữ
 liệu tương lai. Core SHA-256 `6cdf0d5390379f904d27129ce5a862d3392457daea21709d5438fcaf6d14556f`. Native ELF `493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921`.
 Binary hiện dùng ABI `full-command-v1`.
-[Receipt P08](receipt.json) · [Bằng chứng corpus](../../../../.maturin/mac-v05/gate-s/p08/qualification-control-corpus.json).
+[Receipt P08](receipt.json) · Bằng chứng corpus `.maturin/mac-v05/gate-s/p08/qualification-control-corpus.json`.
 
 **Cleanup.** Một slot `primus-build`, giới hạn 3 CPU và 6–8 GiB RAM.
 Dự phòng 5 GiB và 100.000 inode, dự trù scratch tối đa 2.560 MiB.
@@ -51,4 +51,4 @@ RSS đỉnh 677.848 KiB mỗi tiến trình test. Thu thêm
 **421.351.424 byte** và **24.595 inode**.
 Đối chiếu hash **441** tệp. Giữ artifact, log
 đối chứng lỗi, phân loại từng tuple và các biên nhận.
-[Cleanup](../../../../.maturin/mac-v05/gate-s/p08/cleanup.json)
+Cleanup `.maturin/mac-v05/gate-s/p08/cleanup.json`

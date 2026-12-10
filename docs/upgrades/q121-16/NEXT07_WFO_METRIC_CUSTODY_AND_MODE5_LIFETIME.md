@@ -111,8 +111,8 @@ file descriptors. Cleanup rechecked 64 retained files and observed
 observed workload and R06/R07 cover the archive and owner lifecycle in this
 fixture. Full-study attribution stays unqualified, the R05 finding stays
 `INCONCLUSIVE`, and MAC joint execution has its own P13 exit.
-[Qualification](../../../.maturin/next-07/wfo-active-qms-installed-001/qualification.json)
-· [Cleanup](../../../.maturin/next-07/wfo-active-qms-installed-001/cleanup.json)
+Local qualification and cleanup are retained under
+`.maturin/next-07/wfo-active-qms-installed-001/`.
 · [MAC P13](../../../upgrade/implement.md#mac-v05-p13).
 
 ## RC05 · Native original-metric process worker
@@ -255,8 +255,8 @@ retained those logs and outputs, rechecked 73 files and reclaimed
 48,250,880 bytes and 1,886 inodes. The fixed-window runs used zero
 optimizer proposals. Broader R04 workload attribution and R05 performance
 remain at their recorded gates.
-[Installed receipt](../../../.maturin/next-07/wfo-reactive-owner-001/qualification.json) ·
-[Cleanup](../../../.maturin/next-07/wfo-reactive-owner-001/cleanup.json).
+Local qualification and cleanup are retained under
+`.maturin/next-07/wfo-reactive-owner-001/`.
 
 ## RC11 · Active APF cache and exact candidate readback
 
