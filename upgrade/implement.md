@@ -87493,6 +87493,20 @@ pending restore có receipts. Root NAV invariant sau internal claim moves.
 External flows đi owner và TWR boundary. [Guide P10](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#16-p10--capital-control-layer-and-receipt-coupling) ·
 [Native account operations](../rust/crates/quantbt-engine/src/account/native_currency/operations.rs).
 
+**Biên nhận P10 · `LOCAL_PASS_SCOPED` · 2026-12-10.** Source
+`4b5730d7db946043a803a15c46468124ad788037`, tree
+`9e2b1494c19e11e3608f67e568617f2c0b5860c7`. Mỗi vai trò installed đạt
+**216 ca**. Hai core wheel trùng hash và dùng native ELF `fbfb37fe…`.
+Actual partial giữ IM 60 và hold 22. Recall 50 trả `WAIT` ở AON và
+`PARTIAL 20` khi được phép. t13 hủy đã có hiệu lực và chưa giao receipt,
+hold còn giữ qua restore. Sau receipt t15, recall tiếp đúng 20. Funding
+−3 giao ở t16 và NAV cuối 1.023. Khoản rút/nạp thực ghi principal và phí
+trên cùng ledger. Các grant chỉ chuyển claim. Cleanup thu **460.124.160
+byte**, **12.804 inode** và kiểm lại 108 tệp. Debt còn lại gồm phân bổ IM
+native theo từng owner và public multi-alpha isolation trong P11.
+[Review P10](../docs/upgrades/mac-v0.5/p10/phase_review.md) ·
+[Receipt P10](../docs/upgrades/mac-v0.5/p10/receipt.json).
+
 <a id="mac-v05-p11"></a>
 
 ### P11 · Multi-alpha vốn chung · Gate MAC
@@ -87520,6 +87534,12 @@ của kết quả joint đã chạy, có redacted V0.4.3 làm witness cho input.
 Test two-alpha examples, unsupported same-symbol/mode/backend,
 failure before mutation và digest parity. [Guide P11](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#17-p11--multi-alpha-capital-mvp-gate-mac) ·
 [Canonical results](../src/quantbt/core/results.py).
+
+**Đang thực hiện theo Goal đã duyệt.** Giữ AST/registry, root account
+owner P10 và custody của P00. Bind lịch 1h/4h riêng ở explicit decision
+và receipt owner. Tách observation strategy khỏi view tài nguyên của
+controller. Ghép public facade, native attribution và các ca joint
+trước khi chốt roster installed P11. [Scope](../docs/upgrades/mac-v0.5/p00/scope.json).
 
 <a id="mac-v05-p12"></a>
 
