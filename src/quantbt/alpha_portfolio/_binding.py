@@ -37,6 +37,7 @@ class PortfolioMarket:
     identities: IdentityRegistryV1
     symbols: tuple[str, ...]
     capital_events: tuple[FinancialOperation, ...] = ()
+    decision_times_by_alpha: tuple[tuple[str, tuple[int, ...]], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -218,11 +219,14 @@ def bind_portfolio(spec: AlphaPortfolioSpec, registry: ComponentRegistry,
         elf_sha256 = file_digest(binary, "sha256").hexdigest()
 
     before = prepare_financial_binding(market.request)
+    prepared = (before.request_identity, market.identities, market.symbols, ownership)
+    if market.decision_times_by_alpha:
+        prepared += (market.decision_times_by_alpha,)
     manifest = RunManifest(
         spec_sha256=spec.fingerprint,
         economic_spec_sha256=spec.economic_fingerprint,
         financial_binding_sha256=before.identity,
-        prepared_inputs_sha256=content_digest((before.request_identity, market.identities, market.symbols, ownership)),
+        prepared_inputs_sha256=content_digest(prepared),
         registry_sha256=registry.fingerprint,
         native_descriptor_sha256=content_digest((descriptor, DESCRIPTOR)),
         native_elf_sha256=elf_sha256,

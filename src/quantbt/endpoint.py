@@ -2214,6 +2214,14 @@ class QuantBTEndpoint:
         return cls(_config_from_kwargs(mode="portfolio", backend=backend, portfolio_mode=portfolio_mode, **kwargs))
 
     @classmethod
+    def alpha_portfolio(cls, *, registry, market, seed: int = 0, **configuration):
+        """Bind order-driven alphas to one explicit shared native account."""
+        from .alpha_portfolio._runner import AlphaPortfolioEndpoint
+        from .alpha_portfolio.spec import normalize_alpha_portfolio
+
+        return AlphaPortfolioEndpoint(normalize_alpha_portfolio(**configuration), registry, market, seed)
+
+    @classmethod
     def nautilus_validation(cls, **kwargs) -> "QuantBTEndpoint":
         """
         Create a Nautilus validation endpoint.
