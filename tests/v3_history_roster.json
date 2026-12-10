@@ -721,7 +721,7 @@
         "test_parent_revision_and_cycle_boundaries[waiting_alias-reactive-event_lifecycle_v3_next_open]",
         "test_parent_revision_and_cycle_boundaries[waiting_alias-static-event_lifecycle_v3_next_open]"
       ],
-      "sha256": "c2632599a341f03109e9bf294ba7ed12ac797bc3ce47a8a211bdb3106e334698"
+      "sha256": "b20b6460c627ad6a7d653e7faa860e142ff8e942458f579e568ccd8d0cbba360"
     },
     "tests/native_event/test_phase54a5_differential_corpus.py": {
       "group": "native_event",
@@ -740,7 +740,7 @@
         "test_fee_affordability_uses_actual_fill_price_equity[numba]",
         "test_fee_affordability_uses_actual_fill_price_equity[rust]"
       ],
-      "sha256": "0dbcdde72989a6eacd2b3e1997428ef7a3800f76abd540ca596df0114b74d68c"
+      "sha256": "c929c3d5c6a50e29388a0cf6d6f59fa8bf033dc0bae393fdc25d8ca8ec9ea3f5"
     },
     "tests/orders_q12108/test_legacy_acceptance.py": {
       "group": "reactive_and_wfo",

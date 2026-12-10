@@ -1715,14 +1715,14 @@ class RustFullRunner:
         optional cold-path behavior for existing callers.
         """
 
-        if self.native_static_abi != "0.5":
-            raise NativeEventRustBackendError(
-                "run_tape_typed requires native_static_abi='0.5'; ABI 0.4 is compatibility-only"
-            )
         from .native_static_work import static_runner_invocation
 
         with self._run_lock:
             self.order_ambiguity = None
+            if self.native_static_abi != "0.5":
+                raise NativeEventRustBackendError(
+                    "run_tape_typed requires native_static_abi='0.5'; ABI 0.4 is compatibility-only"
+                )
             request, runner = self._typed_request(compiled_commands, profile)
             with static_runner_invocation(request, runner) as output:
                 self._capture_ambiguity(runner, compiled_commands, output)

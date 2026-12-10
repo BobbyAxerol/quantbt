@@ -2,12 +2,28 @@
 
 All notable changes to `quantbt-engine` are documented here.
 
-## [Unreleased]
+## [1.4.0]
 
-- Added `QuantBTEndpoint.alpha_portfolio()` for disjoint alpha instrument sets
-  on one shared quote-settled linear account. The candidate uses core `1.4.0`
-  and native `0.4.6`. See the [supported portfolio contract](docs/alpha_portfolio.md)
-  and the [release qualification gates](docs/upgrades/mac-v0.5/p14/pre_release_audit.md).
+- Added opt-in `QuantBTEndpoint.alpha_portfolio()` for disjoint alpha
+  instrument sets, one quote-settled linear account and one native ledger.
+  Capital policies use delivered receipts and prices. Strategy and policy
+  factories create fresh instances for every run and restore.
+  [Supported portfolio contract](docs/alpha_portfolio.md)
+- Added audit-mode MAC integrations with causal WFO Mode 1 and Mode 4
+  and retained account evidence for APF and RI readback.
+  [Research integration](docs/upgrades/mac-v0.5/p13/phase_review.md)
+- Clear previous native order-ambiguity evidence when a typed run is refused
+  at the ABI preflight.
+- Includes the NEXT-07 modeled execution and accounting work for the
+  named standalone profiles, including delayed cross-pool maintenance,
+  funding and hedge-side accounting, plus three-leg atomic sizing by
+  actual net output in native spot packages.
+  [NEXT-07 guide](upgrade/QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md)
+- The supported Linux pairing is core `1.4.0` and native `0.4.6`.
+  The published rollback baseline is core `1.3.0` and native `0.4.5`.
+  [Installation](docs/native/install.md) · [Release scope](docs/upgrades/mac-v0.5/p14/pre_release_audit.md)
+
+## Earlier qualification notes
 
 - Retired `event_lifecycle_v3_next_open` for new SDK execution and planning.
   Requests using V3, its aliases or code 3 fail with `EVENT_V3_RETIRED`

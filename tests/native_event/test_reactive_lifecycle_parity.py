@@ -113,6 +113,9 @@ def test_native_event_parent_activation_parity():
 
 def test_native_event_oco_parity():
     df = bars(8)
+    df.loc[:, ["open", "high", "low", "close"]] = 100.0
+    df.loc[df.index[1], "high"] = 103.0
+    df.loc[df.index[2], "low"] = 94.0
     t0 = df.index[0]
     strategy = ScheduledCommandStrategy(
         {
@@ -148,9 +151,21 @@ def test_native_event_oco_parity():
         }
     )
 
-    candidate, _ = _assert_strategy_parity(strategy, df)
-    assert [fill.order_id for fill in candidate.fills][:2] == ["entry", "take-profit"]
-    assert "cancel" in set(candidate.metadata["order_events"]["event_name"])
+    with pytest.raises(NotImplementedError, match="EVENT_LINKED_OCO_REQUIRES_EXECUTION_MODEL"):
+        run_reactive("replay_certified", strategy, data=df)
+    candidate, _ = _assert_strategy_parity(
+        strategy, df, execution_contract="event_lifecycle_v2_next_bar_close",
+    )
+    assert candidate.metadata["execution_contract_id"] == "event_lifecycle_v2_next_bar_close"
+    assert [(fill.order_id, fill.timestamp, fill.qty, fill.price) for fill in candidate.fills] == [
+        ("entry", df.index[1], 1.0, 100.0),
+        ("take-profit", df.index[1], 1.0, 102.0),
+    ]
+    events = candidate.metadata["order_events"]
+    cancellations = events.loc[events["event_name"] == "cancel", ["bar", "order_id", "target_order_id"]]
+    assert list(cancellations.itertuples(index=False, name=None)) == [(1, "take-profit", "stop-loss")]
+    assert candidate.positions.iloc[-1, 0] == 0.0
+    assert candidate.equity.iloc[-1] == pytest.approx(10_000.0 + 2.0 - (100.0 + 102.0) * 0.0002, rel=0, abs=1e-10)
 
 
 def test_native_event_gtd_expiry_bar_parity():
