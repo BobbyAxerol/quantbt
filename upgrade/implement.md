@@ -86674,7 +86674,8 @@ joint và các view root/alpha/account đọc từ kết quả đó.
 **Trạng thái 07/12/2026 UTC · `PLAN_REVIEW_READY`.** Kế hoạch này bao gồm
 source review, đối chiếu hồ sơ và ghim các mốc nghiệm thu đã thực hiện.
 P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal), ghim successor
-và duyệt phạm vi P00. P01–P14 ở `PLAN_ONLY` trong MAC. Các kết quả kế
+và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
+và chờ maintainer duyệt ma trận đã lập. P01–P14 ở `PLAN_ONLY` trong MAC. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87043,6 +87044,43 @@ P00 ở trạng thái chờ review source đầu vào, ma trận
 mandatory/optional/refusal và phê duyệt trọn phase. Kết quả ở đây
 được dùng để chọn phép thử theo route và profile đã có biên nhận.
 [Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze).
+
+<a id="mac-v05-p00-approved-intake-20261210"></a>
+
+#### P00 · Nghiệm thu kỹ thuật và chốt hồ sơ review · 2026-12-10
+
+**Phạm vi duyệt.** Bobby duyệt P00-01–05 và SDK01–02, baseline
+`v1.3.0` tại `9604f11` và runtime NEXT-07 `d05872d`, tree
+`7b3c40a`. Ghép local `867bbf1` giữ sáu commit kế hoạch MAC. So
+với `d05872d`, merge chỉ đổi `upgrade/implement.md`. Ghim tài
+khoản flat linear quote-settled, tập instrument riêng cho mỗi alpha,
+một owner ghi bút toán. CI và chứng nhận release có cổng riêng.
+[Intake](../docs/upgrades/mac-v0.5/p00/intake.json) ·
+[Scope và oracle](../docs/upgrades/mac-v0.5/p00/scope.json).
+
+**Kết quả.** Chốt 50 public method, 26 họ, 63 profile và 1.467
+yêu cầu gốc với 82 nhóm ca theo WP. Cả 17 hàng P00 đã có gắn WP
+hoặc cổng chịu trách nhiệm cụ thể. Ledger theo dõi 11 finding
+historical/candidate. Kế thừa đúng tuple runtime và bổ sung
+**190/190 ca mỗi wheel** trực tiếp/dựng từ sdist trên cùng ELF.
+Kiểm ví dụ PF01 đúng **0,1 hợp đồng**, NAV **2.001** trên cả hai bản.
+SDK01–02 có hồ sơ xác minh source. Reference SDK 66/66 và selftest
+cấu trúc 15/15 giữ cấp bằng chứng riêng.
+[Route map](../docs/upgrades/mac-v0.5/p00/route_binding.csv) ·
+[Requirements](../docs/upgrades/mac-v0.5/p00/requirement_binding.csv) ·
+[Findings](../docs/upgrades/mac-v0.5/p00/baseline_findings.json) ·
+[Validation](../.maturin/mac-v05/p00/approved/p00-local-validation.json).
+
+**Exit và debt.** Năm WP đã đạt kiểm kỹ thuật. Independent review
+đối chiếu digest scope cuối và artifact. Các fixture chỉ áp dụng sau
+Gate P/Gate MAC giữ điều kiện theo phase sở hữu. Venue/data thực, RI
+signoff và các profile ngoài bản đầu có disposition riêng. Hồ sơ
+cần maintainer nghiệm thu chính ma trận đã tạo để hoàn tất exit P00.
+Trình review P00 cùng **P01-01–05** trong một gói theo thứ tự phụ
+thuộc. Giữ cả raw proof và xác minh 47 file sau khi thu hồi scratch,
+tăng **62.939.136 byte** và **2.290 inode** trống.
+[Review và gói P01](../docs/upgrades/mac-v0.5/p00/phase_review.md) ·
+[Cleanup](../.maturin/mac-v05/p00/approved/cleanup.json).
 
 <a id="mac-v05-p01"></a>
 

@@ -1,0 +1,671 @@
+{
+  "schema": "MAC-P00-artifact-manifest-v1",
+  "release_baseline": {
+    "tag": "v1.3.0",
+    "source_sha": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+    "tree": "56c24e07f642545d8e676ff09ebc73bf90ae54ad",
+    "approved_local_financial_tuple": "CPython 3.12, Linux x86-64 manylinux, recorded isolated consumer",
+    "artifacts": {
+      "core_wheel": {
+        "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/core-publish/python-dist/quantbt_engine-1.3.0-py3-none-any.whl",
+        "sha256": "f12e60c325fe7985652a705baa7a87f218e095293457b05ae019087a80f47dfc",
+        "bytes": 2679523,
+        "distribution": "quantbt-engine",
+        "package_version": "1.3.0",
+        "requires_python": "<3.14,>=3.11",
+        "requires_dist": [
+          "numpy<2.3,>=2.2.6",
+          "pandas<2.4,>=2.3.3",
+          "numba<0.66,>=0.65.1",
+          "quantbt-native==0.4.5; sys_platform == \"linux\" and platform_machine == \"x86_64\" and implementation_name == \"cpython\" and python_version >= \"3.11\" and python_version < \"3.14\"",
+          "optuna<4.9,>=4.8.0; extra == \"optimization\"",
+          "cmaes==0.12.0; extra == \"optimization\"",
+          "arch<8.1,>=8.0.0; extra == \"optimization\"",
+          "scikit-learn<1.9,>=1.8.0; extra == \"optimization\"",
+          "quantstats==0.0.81; extra == \"reports\"",
+          "matplotlib<3.11,>=3.10.9; extra == \"viz\"",
+          "seaborn<0.14,>=0.13.2; extra == \"viz\"",
+          "nautilus-trader<1.231,>=1.230.0; python_version >= \"3.12\" and extra == \"validation\"",
+          "optuna<4.9,>=4.8.0; extra == \"all\"",
+          "cmaes==0.12.0; extra == \"all\"",
+          "arch<8.1,>=8.0.0; extra == \"all\"",
+          "scikit-learn<1.9,>=1.8.0; extra == \"all\"",
+          "quantstats==0.0.81; extra == \"all\"",
+          "matplotlib<3.11,>=3.10.9; extra == \"all\"",
+          "seaborn<0.14,>=0.13.2; extra == \"all\"",
+          "nautilus-trader<1.231,>=1.230.0; python_version >= \"3.12\" and extra == \"all\""
+        ],
+        "tags": [
+          "py3-none-any"
+        ],
+        "verified_record_rows": 855,
+        "package_init_sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541"
+      },
+      "core_sdist": {
+        "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/core-publish/python-dist/quantbt_engine-1.3.0.tar.gz",
+        "sha256": "a9885d03f50813605217ca215673e2ed10a2190d32db6236ad2c020e350fd065",
+        "bytes": 2700023,
+        "core_package_members_matched": 850
+      },
+      "cp312_manylinux": {
+        "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/native-publish/native-distribution-cpython-3.12/quantbt_native-0.4.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "e53497d4880a620e5067a11e7dcb22369a5ce677495e38699512fde90ea72e63",
+        "bytes": 4685351,
+        "distribution": "quantbt-native",
+        "package_version": "0.4.5",
+        "requires_python": ">=3.11, <3.14",
+        "requires_dist": [],
+        "tags": [
+          "cp312-cp312-manylinux2014_x86_64",
+          "cp312-cp312-manylinux_2_17_x86_64"
+        ],
+        "verified_record_rows": 6,
+        "elf": {
+          "member": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "99a644fbbcf2683d969ceb3f3de03cf4a59f853bd435fc576a0a09bc8124dc81"
+        },
+        "tag_receipt": {
+          "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/native-publish/native-wheel-evidence-cpython-3.12/native-wheel-cpython-3.12.json",
+          "sha256": "eb217c0ce2bdec7b10bbb5a4681f9402fe6611467f39dccf7bf47a35d6cb1577",
+          "bytes": 466
+        },
+        "hosted_consumers": {
+          "ubuntu-22.04": {
+            "receipt": {
+              "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/public-consumer/public-native-consumer-pypi-ubuntu-22.04-cp3.12/public-native-consumer-ubuntu-22.04-cp3.12.json",
+              "sha256": "e38069d1394ae5c630d6d0a49fd27a4db64b03e02223a45c2dfa9bd1f78ac962",
+              "bytes": 58861
+            },
+            "observed_import_paths": {
+              "core_path": "/tmp/quantbt-public-consumer-m53q5_0l/.venv/lib/python3.12/site-packages/quantbt/__init__.py",
+              "native_path": "/tmp/quantbt-public-consumer-m53q5_0l/.venv/lib/python3.12/site-packages/_quantbt_native/__init__.py"
+            },
+            "reported_descriptor": {
+              "command_abi": "full-command-v1",
+              "core_package_version": "1.3.0",
+              "descriptor_version": "native-event-product-v1",
+              "lifecycle_registry_fingerprint": "601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d",
+              "native_package_version": "0.4.5",
+              "native_protocol_max": 1,
+              "native_protocol_min": 1,
+              "product_registry_fingerprint": "60d9dbb51f719e165c5ae89fa60533dc2d7ce6cbfb41d6c2d83d243525f70214",
+              "result_abi": "native-event-result-v1",
+              "strategy_ir": "native-strategy-ir-v1",
+              "trace_schema": "canonical-execution-trace-v1"
+            },
+            "observed_core_runtime_dependencies": {
+              "cmaes": "0.12.0",
+              "numba": "0.65.1",
+              "numpy": "2.2.6",
+              "optuna": "4.8.0",
+              "pandas": "2.3.3"
+            },
+            "scope": "Historical PyPI public consumer tuple at the recorded platform and interpreter"
+          },
+          "ubuntu-24.04": {
+            "receipt": {
+              "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/public-consumer/public-native-consumer-pypi-ubuntu-24.04-cp3.12/public-native-consumer-ubuntu-24.04-cp3.12.json",
+              "sha256": "93e2099212690cc2a2b9d35fc810a81c94e7dc381cc0b15f24a0e4c611d4d0dc",
+              "bytes": 58861
+            },
+            "observed_import_paths": {
+              "core_path": "/tmp/quantbt-public-consumer-yi8_6hrl/.venv/lib/python3.12/site-packages/quantbt/__init__.py",
+              "native_path": "/tmp/quantbt-public-consumer-yi8_6hrl/.venv/lib/python3.12/site-packages/_quantbt_native/__init__.py"
+            },
+            "reported_descriptor": {
+              "command_abi": "full-command-v1",
+              "core_package_version": "1.3.0",
+              "descriptor_version": "native-event-product-v1",
+              "lifecycle_registry_fingerprint": "601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d",
+              "native_package_version": "0.4.5",
+              "native_protocol_max": 1,
+              "native_protocol_min": 1,
+              "product_registry_fingerprint": "60d9dbb51f719e165c5ae89fa60533dc2d7ce6cbfb41d6c2d83d243525f70214",
+              "result_abi": "native-event-result-v1",
+              "strategy_ir": "native-strategy-ir-v1",
+              "trace_schema": "canonical-execution-trace-v1"
+            },
+            "observed_core_runtime_dependencies": {
+              "cmaes": "0.12.0",
+              "numba": "0.65.1",
+              "numpy": "2.2.6",
+              "optuna": "4.8.0",
+              "pandas": "2.3.3"
+            },
+            "scope": "Historical PyPI public consumer tuple at the recorded platform and interpreter"
+          }
+        }
+      },
+      "cp313_manylinux": {
+        "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/native-publish/native-distribution-cpython-3.13/quantbt_native-0.4.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "9005cef99b784cce641de4c6ec610e9ea337502f2a2ba79eb521c438fdaab7e9",
+        "bytes": 4685957,
+        "distribution": "quantbt-native",
+        "package_version": "0.4.5",
+        "requires_python": ">=3.11, <3.14",
+        "requires_dist": [],
+        "tags": [
+          "cp313-cp313-manylinux2014_x86_64",
+          "cp313-cp313-manylinux_2_17_x86_64"
+        ],
+        "verified_record_rows": 6,
+        "elf": {
+          "member": "_quantbt_native/_quantbt_native.cpython-313-x86_64-linux-gnu.so",
+          "sha256": "033b5941d9d17cdc3fed268de429fefb7461c7b12b80272e1fed02aedc02394c"
+        },
+        "tag_receipt": {
+          "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/native-publish/native-wheel-evidence-cpython-3.13/native-wheel-cpython-3.13.json",
+          "sha256": "d1312487b492e9240a0a32a31cad5fe14b90488cd2394826c69b6c185ea7ec0a",
+          "bytes": 466
+        },
+        "hosted_consumers": {
+          "ubuntu-22.04": {
+            "receipt": {
+              "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/public-consumer/public-native-consumer-pypi-ubuntu-22.04-cp3.13/public-native-consumer-ubuntu-22.04-cp3.13.json",
+              "sha256": "0976444fe8a72af091771344461b91bbccbd272564c0a699f5923d545cb04011",
+              "bytes": 58859
+            },
+            "observed_import_paths": {
+              "core_path": "/tmp/quantbt-public-consumer-sby7o9g8/.venv/lib/python3.13/site-packages/quantbt/__init__.py",
+              "native_path": "/tmp/quantbt-public-consumer-sby7o9g8/.venv/lib/python3.13/site-packages/_quantbt_native/__init__.py"
+            },
+            "reported_descriptor": {
+              "command_abi": "full-command-v1",
+              "core_package_version": "1.3.0",
+              "descriptor_version": "native-event-product-v1",
+              "lifecycle_registry_fingerprint": "601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d",
+              "native_package_version": "0.4.5",
+              "native_protocol_max": 1,
+              "native_protocol_min": 1,
+              "product_registry_fingerprint": "60d9dbb51f719e165c5ae89fa60533dc2d7ce6cbfb41d6c2d83d243525f70214",
+              "result_abi": "native-event-result-v1",
+              "strategy_ir": "native-strategy-ir-v1",
+              "trace_schema": "canonical-execution-trace-v1"
+            },
+            "observed_core_runtime_dependencies": {
+              "cmaes": "0.12.0",
+              "numba": "0.65.1",
+              "numpy": "2.2.6",
+              "optuna": "4.8.0",
+              "pandas": "2.3.3"
+            },
+            "scope": "Historical PyPI public consumer tuple at the recorded platform and interpreter"
+          },
+          "ubuntu-24.04": {
+            "receipt": {
+              "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/public-consumer/public-native-consumer-pypi-ubuntu-24.04-cp3.13/public-native-consumer-ubuntu-24.04-cp3.13.json",
+              "sha256": "6494691b8c645c2018a6ec696bcee09d8cc186d597e21ab3c3f127b00130d2f5",
+              "bytes": 58861
+            },
+            "observed_import_paths": {
+              "core_path": "/tmp/quantbt-public-consumer-1k27oy_3/.venv/lib/python3.13/site-packages/quantbt/__init__.py",
+              "native_path": "/tmp/quantbt-public-consumer-1k27oy_3/.venv/lib/python3.13/site-packages/_quantbt_native/__init__.py"
+            },
+            "reported_descriptor": {
+              "command_abi": "full-command-v1",
+              "core_package_version": "1.3.0",
+              "descriptor_version": "native-event-product-v1",
+              "lifecycle_registry_fingerprint": "601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d",
+              "native_package_version": "0.4.5",
+              "native_protocol_max": 1,
+              "native_protocol_min": 1,
+              "product_registry_fingerprint": "60d9dbb51f719e165c5ae89fa60533dc2d7ce6cbfb41d6c2d83d243525f70214",
+              "result_abi": "native-event-result-v1",
+              "strategy_ir": "native-strategy-ir-v1",
+              "trace_schema": "canonical-execution-trace-v1"
+            },
+            "observed_core_runtime_dependencies": {
+              "cmaes": "0.12.0",
+              "numba": "0.65.1",
+              "numpy": "2.2.6",
+              "optuna": "4.8.0",
+              "pandas": "2.3.3"
+            },
+            "scope": "Historical PyPI public consumer tuple at the recorded platform and interpreter"
+          }
+        }
+      }
+    },
+    "release_manifest": {
+      "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/core-publish/pypi-release-manifest/release-manifest.json",
+      "sha256": "a082acc448c449af2deb30ea51d29934ebf442ac8b98baa6a8a399cb3d10ff89",
+      "bytes": 5103
+    },
+    "retained_file_index": {
+      "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/retained-files.json",
+      "sha256": "efa53bc69e96552463e2e9c1e316e6eb32286c323b8b94dddb3b214b9a207076",
+      "bytes": 25492,
+      "verified_entries": 133
+    },
+    "local_financial_probe": {
+      "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/release-observations.json",
+      "sha256": "647d9a4ca5c601fa7c4bac88a1832e3c49e59ccb35e8a0ef3cccd0c8c0c34562",
+      "bytes": 5321
+    },
+    "local_financial_probe_python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+    "local_financial_origins": {
+      "core": {
+        "origin_at_execution": "/home/bobby/pool_alpha/quantbt/upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/scratch/release/lib/python3.12/site-packages/quantbt/__init__.py",
+        "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541"
+      },
+      "native": {
+        "origin_at_execution": "/home/bobby/pool_alpha/quantbt/upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/scratch/release/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "99a644fbbcf2683d969ceb3f3de03cf4a59f853bd435fc576a0a09bc8124dc81"
+      }
+    },
+    "pypi_index_snapshots": {
+      "core": {
+        "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/quantbt-engine-1.3.0-pypi.json",
+        "sha256": "5bbd5dc6a19de6a03e46797a8f374cc0f563f4f68bca663f1f6bc906bc5af8db",
+        "bytes": 78056
+      },
+      "native": {
+        "path": "upgrade/local/post-v1.2.1-qualification/.maturin/next-release/production-v1.3.0/quantbt-native-0.4.5-pypi.json",
+        "sha256": "e7feb5991b40dbbc1e16c19017716a9c315a91869c39df64ecca0f67afe73844",
+        "bytes": 7053
+      }
+    },
+    "source_lock": {
+      "uv.lock_sha256": "a339c4449b66dc88108ea360cd7111a90abc41f0367db810a793cd33f1162a65",
+      "pyproject.toml_sha256": "ceb0f44d90e4018d3e486355b708c17fba087844871c44cd69c9fb064ad10a6c",
+      "rust/Cargo.lock_sha256": "e7052f278baba41bc5ea1ac89a97c9e6814d007feb0f274f83ff999430b9450b"
+    }
+  },
+  "candidate": {
+    "source_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+    "tree": "7b3c40adaedc23e84b14f943cd4264ed461f8c3d",
+    "build_parent_sha": "f96b4367a5935a51c8db4afac850511f837e2d2f",
+    "build_parent_tree": "fcf2ec27fa096d1d97f939c048ba1e52e6cebfb3",
+    "artifacts": {
+      "core_direct": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct/quantbt_engine-1.3.0-py3-none-any.whl",
+        "sha256": "a40506f8b6461a8dd191cb7ba9c7d5a948ab968c8ec5a8620703ef48f68e3f68",
+        "bytes": 2792460,
+        "distribution": "quantbt-engine",
+        "package_version": "1.3.0",
+        "requires_python": "<3.14,>=3.11",
+        "requires_dist": [
+          "numpy<2.3,>=2.2.6",
+          "pandas<2.4,>=2.3.3",
+          "numba<0.66,>=0.65.1",
+          "quantbt-native==0.4.5; sys_platform == \"linux\" and platform_machine == \"x86_64\" and implementation_name == \"cpython\" and python_version >= \"3.11\" and python_version < \"3.14\"",
+          "optuna<4.9,>=4.8.0; extra == \"optimization\"",
+          "cmaes==0.12.0; extra == \"optimization\"",
+          "arch<8.1,>=8.0.0; extra == \"optimization\"",
+          "scikit-learn<1.9,>=1.8.0; extra == \"optimization\"",
+          "quantstats==0.0.81; extra == \"reports\"",
+          "matplotlib<3.11,>=3.10.9; extra == \"viz\"",
+          "seaborn<0.14,>=0.13.2; extra == \"viz\"",
+          "nautilus-trader<1.231,>=1.230.0; python_version >= \"3.12\" and extra == \"validation\"",
+          "optuna<4.9,>=4.8.0; extra == \"all\"",
+          "cmaes==0.12.0; extra == \"all\"",
+          "arch<8.1,>=8.0.0; extra == \"all\"",
+          "scikit-learn<1.9,>=1.8.0; extra == \"all\"",
+          "quantstats==0.0.81; extra == \"all\"",
+          "matplotlib<3.11,>=3.10.9; extra == \"all\"",
+          "seaborn<0.14,>=0.13.2; extra == \"all\"",
+          "nautilus-trader<1.231,>=1.230.0; python_version >= \"3.12\" and extra == \"all\""
+        ],
+        "tags": [
+          "py3-none-any"
+        ],
+        "verified_record_rows": 871,
+        "package_init_sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541"
+      },
+      "core_sdist": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct/quantbt_engine-1.3.0.tar.gz",
+        "sha256": "35d67bf2f5b58170b8d3556620834a8ac22b8a54f8b32f859587a7bc8ead5b38",
+        "bytes": 2366158,
+        "core_package_members_matched": 866
+      },
+      "core_rebuilt": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/rebuilt/quantbt_engine-1.3.0-py3-none-any.whl",
+        "sha256": "a40506f8b6461a8dd191cb7ba9c7d5a948ab968c8ec5a8620703ef48f68e3f68",
+        "bytes": 2792460,
+        "distribution": "quantbt-engine",
+        "package_version": "1.3.0",
+        "requires_python": "<3.14,>=3.11",
+        "requires_dist": [
+          "numpy<2.3,>=2.2.6",
+          "pandas<2.4,>=2.3.3",
+          "numba<0.66,>=0.65.1",
+          "quantbt-native==0.4.5; sys_platform == \"linux\" and platform_machine == \"x86_64\" and implementation_name == \"cpython\" and python_version >= \"3.11\" and python_version < \"3.14\"",
+          "optuna<4.9,>=4.8.0; extra == \"optimization\"",
+          "cmaes==0.12.0; extra == \"optimization\"",
+          "arch<8.1,>=8.0.0; extra == \"optimization\"",
+          "scikit-learn<1.9,>=1.8.0; extra == \"optimization\"",
+          "quantstats==0.0.81; extra == \"reports\"",
+          "matplotlib<3.11,>=3.10.9; extra == \"viz\"",
+          "seaborn<0.14,>=0.13.2; extra == \"viz\"",
+          "nautilus-trader<1.231,>=1.230.0; python_version >= \"3.12\" and extra == \"validation\"",
+          "optuna<4.9,>=4.8.0; extra == \"all\"",
+          "cmaes==0.12.0; extra == \"all\"",
+          "arch<8.1,>=8.0.0; extra == \"all\"",
+          "scikit-learn<1.9,>=1.8.0; extra == \"all\"",
+          "quantstats==0.0.81; extra == \"all\"",
+          "matplotlib<3.11,>=3.10.9; extra == \"all\"",
+          "seaborn<0.14,>=0.13.2; extra == \"all\"",
+          "nautilus-trader<1.231,>=1.230.0; python_version >= \"3.12\" and extra == \"all\""
+        ],
+        "tags": [
+          "py3-none-any"
+        ],
+        "verified_record_rows": 871,
+        "package_init_sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541"
+      },
+      "cp312_native": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct/quantbt_native-0.4.5-cp312-cp312-linux_x86_64.whl",
+        "sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+        "bytes": 5112709,
+        "distribution": "quantbt-native",
+        "package_version": "0.4.5",
+        "requires_python": ">=3.11, <3.14",
+        "requires_dist": [],
+        "tags": [
+          "cp312-cp312-linux_x86_64"
+        ],
+        "verified_record_rows": 6,
+        "elf": {
+          "member": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921"
+        }
+      }
+    },
+    "package_protocol": {
+      "command_abis": [
+        "full-command-v1"
+      ],
+      "core_version": "1.3.0",
+      "fallback": "explicit_rust_fails_fast; auto_routes_certified_static_ir_or_python_with_reason",
+      "native_protocol_max": 1,
+      "native_protocol_min": 1,
+      "native_version": "0.4.5",
+      "result_abis": [
+        "native-event-result-v1"
+      ],
+      "status": "exact_staged_pair"
+    },
+    "staged_verification": {
+      "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/staged-verification.json",
+      "sha256": "11d2bdf823d6b01ded4236303518bdf4459fc005983dbf688c250ec9d1a80648",
+      "bytes": 1092
+    },
+    "qualification": {
+      "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/qualification.json",
+      "sha256": "3fe05e9e8a5466c3d9f579aadc58621c9bef1f52e9a64131614564b2c63ece97",
+      "bytes": 894
+    },
+    "recorded_counts_per_role": {
+      "regression": 1906,
+      "targeted": 377,
+      "public_oracles": 40,
+      "hmd_cells": 22
+    },
+    "independent_installed_roles": {
+      "direct": {
+        "receipts": {
+          "controls_junit": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-controls.xml",
+            "sha256": "464b7c1aaf0ae190f8516f064bf979ab93e4f60be3675ef20e5b8dd0233a1cb5",
+            "bytes": 315357
+          },
+          "controls": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-controls.json",
+            "sha256": "0b3f2875602f9dabffdee925778394aa1bce7526d22c83d6d8a976864b050bca",
+            "bytes": 2523
+          },
+          "focus_junit": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-focus.xml",
+            "sha256": "9b772c91dd2bcdf95e7edae5a663ad3c19b662d9e3d6c2876fb1937118a62cef",
+            "bytes": 62823
+          },
+          "focus": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-focus.json",
+            "sha256": "0919ab14d7f70047305fd8fc9e313f18a25573b52abaad11ab8340af91f3b686",
+            "bytes": 1539
+          },
+          "probe_confirmed": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-probe_confirmed.json",
+            "sha256": "317b6205e7a1d8277f5a1c8dbe6b2d1b45b4db15252750c55209ee6cb1a498ee",
+            "bytes": 27034
+          },
+          "hmd_control": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-hmd_control.json",
+            "sha256": "01f74036bd9e8a83c9593b1670787c99917fb16b90e53928976f82cbdfa06980",
+            "bytes": 12533
+          }
+        },
+        "origins": {
+          "core": {
+            "origin_at_execution": "/home/bobby/pool_alpha/quantbt/upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/scratch/direct/lib/python3.12/site-packages/quantbt/__init__.py",
+            "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+            "scratch_origin_at_receipt_time": true
+          },
+          "elf": {
+            "origin_at_execution": "/home/bobby/pool_alpha/quantbt/upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/scratch/direct/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+            "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+            "scratch_origin_at_receipt_time": true
+          }
+        }
+      },
+      "rebuilt": {
+        "receipts": {
+          "controls_junit": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/rebuilt-controls.xml",
+            "sha256": "a2e6a25edb20b08bd707815dcebfb63a4def9dfe788ace5a75878b27ac773cc0",
+            "bytes": 315358
+          },
+          "controls": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/rebuilt-controls.json",
+            "sha256": "ba4ab60634a744a116b4ce79b4fabf58439a9ac3b3e0f3a79787e3049dd8fc82",
+            "bytes": 2525
+          },
+          "focus_junit": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/rebuilt-focus.xml",
+            "sha256": "10b9edeb80367fb41c7f1546fc9f3f670996db5523d5eb79f03e881f5a87b948",
+            "bytes": 62823
+          },
+          "focus": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/rebuilt-focus.json",
+            "sha256": "da15fd197ae3b01c67cb7320312760490de17873ac4eea512ae351ee4f9224b3",
+            "bytes": 1541
+          },
+          "probe_confirmed": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/rebuilt-probe_confirmed.json",
+            "sha256": "6686e30de074a4703d37a0a0675401ca65ec8b47d5873c674968c9c24b501e78",
+            "bytes": 27036
+          },
+          "hmd_control": {
+            "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/rebuilt-hmd_control.json",
+            "sha256": "ef676f6a7497000e597968433e80ad57b48a453ade56506e0df790f916b6d306",
+            "bytes": 12535
+          }
+        },
+        "origins": {
+          "core": {
+            "origin_at_execution": "/home/bobby/pool_alpha/quantbt/upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/scratch/rebuilt/lib/python3.12/site-packages/quantbt/__init__.py",
+            "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+            "scratch_origin_at_receipt_time": true
+          },
+          "elf": {
+            "origin_at_execution": "/home/bobby/pool_alpha/quantbt/upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/scratch/rebuilt/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+            "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+            "scratch_origin_at_receipt_time": true
+          }
+        }
+      }
+    },
+    "fresh_p00_rebind_shard": {
+      "scope": "Existing FillReplay high ID/fee and legacy portfolio cost regression tests run offline on the approved candidate wheels.",
+      "roles": {
+        "direct": {
+          "result": {
+            "path": "upgrade/local/mac-v0.5/.maturin/mac-v05/p00/approved/direct-controls.json",
+            "sha256": "5be3a5204b02f2502573e9639d325ced7faf5795bc4e07ecc9228babb6845d43",
+            "bytes": 1482
+          },
+          "junit": {
+            "path": "upgrade/local/mac-v0.5/.maturin/mac-v05/p00/approved/direct-controls.xml",
+            "sha256": "07db73fd8127d61e9d9a7f4079532f3133911ee80c4629829dbf918d1b18d3a2",
+            "bytes": 30959
+          },
+          "python": "3.12.13",
+          "dependencies": {
+            "quantbt-engine": "1.3.0",
+            "quantbt-native": "0.4.5",
+            "numpy": "2.2.6",
+            "pandas": "2.3.3",
+            "pytest": "9.1.1"
+          },
+          "test_inputs_sha256": {
+            "tests/test_fill_replay_v2_identity.py": "f910f3e48422a61bbb182d03699457d88091b392ec71f6912685864fcd5f5adb",
+            "tests/test_r3_order_validation_and_pct_equity_cost.py": "8b365b029e457795ecdf09bec243fe11b144252dfb27dc8f33a016e67504259f",
+            "tests/test_portfolio_legacy_review_fixes.py": "68bf4dfe32b5885be86808b44102d73e46a22597e195aeb4d7831f783502bc5e"
+          },
+          "observed_origins": {
+            "core": {
+              "origin_at_execution": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/p00/approved/scratch/direct/lib/python3.12/site-packages/quantbt/__init__.py",
+              "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+              "scratch_origin_at_receipt_time": true
+            },
+            "elf": {
+              "origin_at_execution": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/p00/approved/scratch/direct/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+              "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+              "scratch_origin_at_receipt_time": true
+            }
+          },
+          "passing_nodes": 190,
+          "case_roster_sha256": "4251b99d3388e86fbebc09806b59f91d508d439a55c0b855a6594ef03f9769ec"
+        },
+        "rebuilt": {
+          "result": {
+            "path": "upgrade/local/mac-v0.5/.maturin/mac-v05/p00/approved/rebuilt-controls.json",
+            "sha256": "d6902be0822939f685df4ad1a9c2e65e9e6a911816e7389690ba6c33dac2f3c9",
+            "bytes": 1484
+          },
+          "junit": {
+            "path": "upgrade/local/mac-v0.5/.maturin/mac-v05/p00/approved/rebuilt-controls.xml",
+            "sha256": "59e21537112b654b33c813310bfe925a84b7089dbbadaf67ae8d290780f1c0e6",
+            "bytes": 30959
+          },
+          "python": "3.12.13",
+          "dependencies": {
+            "quantbt-engine": "1.3.0",
+            "quantbt-native": "0.4.5",
+            "numpy": "2.2.6",
+            "pandas": "2.3.3",
+            "pytest": "9.1.1"
+          },
+          "test_inputs_sha256": {
+            "tests/test_fill_replay_v2_identity.py": "f910f3e48422a61bbb182d03699457d88091b392ec71f6912685864fcd5f5adb",
+            "tests/test_r3_order_validation_and_pct_equity_cost.py": "8b365b029e457795ecdf09bec243fe11b144252dfb27dc8f33a016e67504259f",
+            "tests/test_portfolio_legacy_review_fixes.py": "68bf4dfe32b5885be86808b44102d73e46a22597e195aeb4d7831f783502bc5e"
+          },
+          "observed_origins": {
+            "core": {
+              "origin_at_execution": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/p00/approved/scratch/rebuilt/lib/python3.12/site-packages/quantbt/__init__.py",
+              "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+              "scratch_origin_at_receipt_time": true
+            },
+            "elf": {
+              "origin_at_execution": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/p00/approved/scratch/rebuilt/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+              "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+              "scratch_origin_at_receipt_time": true
+            }
+          },
+          "passing_nodes": 190,
+          "case_roster_sha256": "4251b99d3388e86fbebc09806b59f91d508d439a55c0b855a6594ef03f9769ec"
+        }
+      }
+    },
+    "source_join": {
+      "core_source": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/core-source.sha256",
+        "sha256": "54cf5e7d1335a5ed80e72313127339dd5aef5726a857f49090f0077045f9331e",
+        "bytes": 94964,
+        "verified_entries": 871
+      },
+      "test_sources": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/test-source.sha256",
+        "sha256": "cede969000068d669d4fe61e54de110cd865cb39efbd930cc61806101cee4e48",
+        "bytes": 315202,
+        "verified_entries": 2901
+      },
+      "native_source": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/replay-basket-boundary-fixes-004/native-final/native-source.sha256",
+        "sha256": "8fa13586b3bc32bd039eedaffa0a8c5394428e87c153d84a4e7564990385c3d4",
+        "bytes": 75952,
+        "verified_entries": 604
+      },
+      "candidate_artifacts": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/artifacts.sha256",
+        "sha256": "3755627e5345192a85a0ad124b3d6eb661db4c6380a7b7e28867552750a02324",
+        "bytes": 1003,
+        "verified_entries": 4
+      },
+      "native_artifacts": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/replay-basket-boundary-fixes-004/native-final/native-artifacts.sha256",
+        "sha256": "87d96bd7621fcf7004e4f44a0d73a86ebdc3d16dad11938a2492bc56731070ac",
+        "bytes": 255,
+        "verified_entries": 1
+      },
+      "retained_candidate_evidence": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/retained.sha256",
+        "sha256": "a18c74dce17dbc9f94a298d2004d105c225bd630baa36f5a642f221a7e6bf5bb",
+        "bytes": 24442,
+        "verified_entries": 110
+      },
+      "retained_baseline_probe_evidence": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/retained.sha256",
+        "sha256": "bf3191d4d8c26b937b87a44690f1cdd2fcda07fc3323ae4565208039871ca221",
+        "bytes": 5216,
+        "verified_entries": 26
+      }
+    },
+    "source_lock": {
+      "uv.lock": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/uv.lock",
+        "sha256": "a339c4449b66dc88108ea360cd7111a90abc41f0367db810a793cd33f1162a65",
+        "bytes": 394679
+      },
+      "pyproject.toml": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/pyproject.toml",
+        "sha256": "ceb0f44d90e4018d3e486355b708c17fba087844871c44cd69c9fb064ad10a6c",
+        "bytes": 3249
+      },
+      "rust/Cargo.lock": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/rust/Cargo.lock",
+        "sha256": "e7052f278baba41bc5ea1ac89a97c9e6814d007feb0f274f83ff999430b9450b",
+        "bytes": 14561
+      }
+    },
+    "build_tool_dependencies_manifest": {
+      "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/build-dependencies.sha256",
+      "sha256": "97d187478efb93eefa4d6b4ebd35a9fe7910bab5a07bfa56b287027fdaa4f9c1",
+      "bytes": 493
+    },
+    "installed_harness": {
+      "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/run.sh",
+      "sha256": "a68508b50070ab13e8f245aaaa2899da42676a3aff7772facf9bb833e4d89bcc",
+      "bytes": 2821
+    },
+    "scope": "CPython 3.12 Linux x86-64 offline installed roles from the exact local wheels. Dependency versions from hosted CP313 or prior fixtures do not qualify these runtime results."
+  },
+  "workflow_source": {
+    ".github/workflows/ci.yml": {
+      "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.github/workflows/ci.yml",
+      "sha256": "1d9acc6cea10c40f0354f784a2fc50c79cfe20fadedf054be90b69257e9fcc61",
+      "bytes": 7781
+    },
+    ".github/workflows/native.yml": {
+      "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.github/workflows/native.yml",
+      "sha256": "001c7f56ff0bd74861224c885944fb1d6dcbfffc56b90724569c1b4b88ae1477",
+      "bytes": 9314
+    }
+  },
+  "reference_limits": [
+    "Release CP313 receipts remain provenance for their recorded platform and interpreter; the baseline financial comparisons use CP312.",
+    "Evidence is inherited only for the route, clock, fixture, retention and owner declared by each receipt.",
+    "Peer oracles and synthetic references do not certify MAC execution, venue parity or release promotion."
+  ]
+}

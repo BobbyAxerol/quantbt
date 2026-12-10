@@ -1,0 +1,448 @@
+{
+  "schema": "MAC-P00-data-manifest-v1",
+  "approved_base": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+  "guide": {
+    "outer_checksums": {
+      "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/SHA256SUMS.txt",
+      "sha256": "b005974b70de9e92478f532aaf02742da6faee868290e6beda708a8b72c36ece",
+      "bytes": 2197,
+      "verified_entries": 21
+    },
+    "primary": {
+      "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+      "sha256": "0d63fa59509168379cd0f411e2a36edd1e01b71efbde416b3b541da2be73ce33",
+      "bytes": 322772
+    },
+    "sdk_addendum": {
+      "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/V05_SDK_ADDENDUM_VI.md",
+      "sha256": "1ded3d4af10c6ac5e36040fd885e9b30230d28bb37e625569f89c8289fa1588b",
+      "bytes": 61010
+    },
+    "inherited_integrity": {
+      "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/evidence/inherited_integrity.json",
+      "sha256": "83f56e1caf360cbda9c37bf772ddc1bb6f5d4a149757fdc5de9ef5e7465974e0",
+      "bytes": 1819
+    },
+    "sdk_reference_spec": {
+      "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/examples/reference_flat_spec.json",
+      "sha256": "3bedd02580d3711acbbaff2fa8127adde0e807d6e9ef592bb5e36cd25e5e64c2",
+      "bytes": 2073
+    },
+    "sdk_reference_evidence": {
+      "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/evidence/sdk_reference_results.json",
+      "sha256": "3c5ef20ee531eeaa6bab41b8c0e72a4b9e8d45d6ba295f963b818de57be6007d",
+      "bytes": 11734
+    },
+    "reference_scope": "Stdlib synthetic SDK examples and historical archives; no installed engine execution established by the SDK reference."
+  },
+  "historical_market_data": {
+    "source": "Read-only retained HMD capture, original loader primus.historical_market_data",
+    "sdk_version_at_capture": "0.1.0rc13",
+    "release_manifest": {
+      "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/hmd-release-manifest.json",
+      "sha256": "cb32571873a4e5748732b542c457fa7c2875f359b71673007e35b9cb4d852120",
+      "bytes": 51167
+    },
+    "release_manifest_updated_at": "2026-12-10T04:50:24+00:00",
+    "capture": {
+      "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-clock-mark-fix-001/baseline/capture.json",
+      "sha256": "7bf697229b2d3064e02a6a3314fb8451b19efa6964bdcf1734bf819a98dac1e3",
+      "bytes": 9043
+    },
+    "capture_source": {
+      "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/market.py",
+      "sha256": "614c2da10ae05dcb62d9ec8cec7d025d5df6eba2370c3525dbb987aa5f0c8c35",
+      "bytes": 4832
+    },
+    "time_role": "Minute OHLCV for recorded clock/price and intrabar stress controls; economic funding, positions, fees, FX and receipts come from their separately bound fixtures.",
+    "tapes": {
+      "binance-swap-BTCUSDT": {
+        "symbol": "BTCUSDT",
+        "product": "swap",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": null,
+        "quantity_units": {},
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/binance-swap-BTCUSDT.parquet",
+          "sha256": "c492335a2b733e1d57f253a12dd737a1b87c6e7aaa807767b1b1349aaff1d3e6",
+          "bytes": 4644853
+        }
+      },
+      "binance-swap-ETHUSDT": {
+        "symbol": "ETHUSDT",
+        "product": "swap",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": null,
+        "quantity_units": {},
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/binance-swap-ETHUSDT.parquet",
+          "sha256": "4710d9ee2385cf760273fe4d2643801d08afe79d2f6fa0f237c94369f2bfca39",
+          "bytes": 4519539
+        }
+      },
+      "binance-swap-SOLUSDT": {
+        "symbol": "SOLUSDT",
+        "product": "swap",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": null,
+        "quantity_units": {},
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/binance-swap-SOLUSDT.parquet",
+          "sha256": "44be5c6a58425fbc64caab0336ece93334a330bdaf3982d5cd540c1bd96924af",
+          "bytes": 3617377
+        }
+      },
+      "binance-swap-BNBUSDT": {
+        "symbol": "BNBUSDT",
+        "product": "swap",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": null,
+        "quantity_units": {},
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/binance-swap-BNBUSDT.parquet",
+          "sha256": "6e17d76fb47955a2004993e1221822be05b4b1ba1f41cb0af2586f485fdfc2cb",
+          "bytes": 3552925
+        }
+      },
+      "binance-swap-DOGEUSDT": {
+        "symbol": "DOGEUSDT",
+        "product": "swap",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": null,
+        "quantity_units": {},
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/binance-swap-DOGEUSDT.parquet",
+          "sha256": "f6b2655a2ea37d495241d5f3aad978e99013b12e5d714e90a7a7159517b6423c",
+          "bytes": 3954564
+        }
+      },
+      "binance-spot-BTCUSDT": {
+        "symbol": "BTCUSDT",
+        "product": "spot",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": null,
+        "quantity_units": {},
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/binance-spot-BTCUSDT.parquet",
+          "sha256": "a23dae9e4c1e88d809b0cf008837b63723047b3391bedd38e93be0625c3f7af1",
+          "bytes": 5313831
+        }
+      },
+      "okx-swap-BTCUSDT": {
+        "symbol": "BTC-USDT-SWAP",
+        "product": "swap",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": "a7027b860973be1053076e7259457dfea3b1adea1eaf3e74074caf5882de0125",
+        "quantity_units": {
+          "volume_unit": [
+            "BTC"
+          ],
+          "quote_volume_unit": [
+            "USDT"
+          ],
+          "volume_native_unit": [
+            "CONTRACTS"
+          ]
+        },
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/okx-swap-BTCUSDT.parquet",
+          "sha256": "9cc962622d372a27f429913753336ab059df6d13d691af194966f634d1b09337",
+          "bytes": 5039482
+        }
+      },
+      "okx-swap-ETHUSDT": {
+        "symbol": "ETH-USDT-SWAP",
+        "product": "swap",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": "a7027b860973be1053076e7259457dfea3b1adea1eaf3e74074caf5882de0125",
+        "quantity_units": {
+          "volume_unit": [
+            "ETH"
+          ],
+          "quote_volume_unit": [
+            "USDT"
+          ],
+          "volume_native_unit": [
+            "CONTRACTS"
+          ]
+        },
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/okx-swap-ETHUSDT.parquet",
+          "sha256": "8bb7420e3c4df91f2764f819d32c1ac4c4d0f420a54719e92ad5d4f8ab54a805",
+          "bytes": 4746140
+        }
+      },
+      "okx-swap-SOLUSDT": {
+        "symbol": "SOL-USDT-SWAP",
+        "product": "swap",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": "a7027b860973be1053076e7259457dfea3b1adea1eaf3e74074caf5882de0125",
+        "quantity_units": {
+          "volume_unit": [
+            "SOL"
+          ],
+          "quote_volume_unit": [
+            "USDT"
+          ],
+          "volume_native_unit": [
+            "CONTRACTS"
+          ]
+        },
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/okx-swap-SOLUSDT.parquet",
+          "sha256": "4180353b9a7691391e4a98bc982e0abd006565f3dc6ac332ad31d443e77413e1",
+          "bytes": 4540601
+        }
+      },
+      "okx-swap-BNBUSDT": {
+        "symbol": "BNB-USDT-SWAP",
+        "product": "swap",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": "a7027b860973be1053076e7259457dfea3b1adea1eaf3e74074caf5882de0125",
+        "quantity_units": {
+          "volume_unit": [
+            "BNB"
+          ],
+          "quote_volume_unit": [
+            "USDT"
+          ],
+          "volume_native_unit": [
+            "CONTRACTS"
+          ]
+        },
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/okx-swap-BNBUSDT.parquet",
+          "sha256": "1d2ffaa870c51e09d37fea68ab5b99c12472e5d913ba1f47ba3131195ecff66f",
+          "bytes": 3350627
+        }
+      },
+      "okx-swap-DOGEUSDT": {
+        "symbol": "DOGE-USDT-SWAP",
+        "product": "swap",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": "a7027b860973be1053076e7259457dfea3b1adea1eaf3e74074caf5882de0125",
+        "quantity_units": {
+          "volume_unit": [
+            "DOGE"
+          ],
+          "quote_volume_unit": [
+            "USDT"
+          ],
+          "volume_native_unit": [
+            "CONTRACTS"
+          ]
+        },
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/okx-swap-DOGEUSDT.parquet",
+          "sha256": "c162615518086d9223402d1457b839aa832738206b3668cd7a1e8c1b97fe88fc",
+          "bytes": 4084413
+        }
+      },
+      "okx-spot-BTCUSDT": {
+        "symbol": "BTC-USDT",
+        "product": "spot",
+        "rows": 116160,
+        "missing": 0,
+        "earliest_missing": [],
+        "missing_eval": 0,
+        "snapshot_id": "a7027b860973be1053076e7259457dfea3b1adea1eaf3e74074caf5882de0125",
+        "quantity_units": {
+          "volume_unit": [
+            "BTC"
+          ],
+          "quote_volume_unit": [
+            "USDT"
+          ],
+          "volume_native_unit": [
+            "BTC"
+          ]
+        },
+        "start": "2024-08-29T08:00:00+00:00",
+        "end_exclusive": "2024-11-18T00:00:00+00:00",
+        "parquet": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/historical/okx-spot-BTCUSDT.parquet",
+          "sha256": "a14ca1f70c7d99bcdbc319a2a9677f44b6418e607c0431335c3a0dbf2f3a4743",
+          "bytes": 6094414
+        }
+      }
+    },
+    "candidate_scope": {
+      "retained_tape": "binance-swap-BTCUSDT",
+      "controls_per_role": 22,
+      "brackets": 18,
+      "leverage": 4,
+      "touched_bar_open_utc": "2024-11-07T13:31:00+00:00",
+      "direct_receipt": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-hmd_control.json",
+        "sha256": "01f74036bd9e8a83c9593b1670787c99917fb16b90e53928976f82cbdfa06980",
+        "bytes": 12533
+      },
+      "rebuilt_receipt": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/public-endpoint-companion-fixes-007/candidate/rebuilt-hmd_control.json",
+        "sha256": "ef676f6a7497000e597968433e80ad57b48a453ade56506e0df790f916b6d306",
+        "bytes": 12535
+      }
+    },
+    "frozen_alpha": {
+      "strategy_unified.py": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/upgrade/alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_hour_fix3/strategy_unified.py",
+        "sha256": "4f31b0c6495c218da57ee455b5d833631df51cfc2aee9bdfb1a01caf1ff560bd",
+        "bytes": 81159
+      },
+      "params.py": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/upgrade/alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_hour_fix3/params.py",
+        "sha256": "35ce08ff09e25038d5699d8687545bafd38a82889acdfd45b7b86e1d23b89763",
+        "bytes": 7974
+      },
+      "params_frozen.json": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/upgrade/alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_hour_fix3/params_frozen.json",
+        "sha256": "482c2b03de48792541b55323690af49d99451040031a8acf14a0f10e4cb004ad",
+        "bytes": 3971
+      },
+      "README.md": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/upgrade/alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_hour_fix3/README.md",
+        "sha256": "b71c8abe1b832c9c8c7968ebbdf849fde1aa1c01424e73c87e4a1746459cfea3",
+        "bytes": 924
+      },
+      "freeze_manifest.json": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/upgrade/alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_hour_fix3/freeze_manifest.json",
+        "sha256": "36703ec1cfcb28a69d2311843e455c453a4253382a89cecbcb6cc3f5ebb9d070",
+        "bytes": 1001
+      }
+    }
+  },
+  "peer_evidence": {
+    "nautilus_recorded": {
+      "receipt": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/direct-nautilus-v2.json",
+        "sha256": "018e8f7c735d36c1a5313531cebcc5599858f4050321b531e5b05e453f8f0f40",
+        "bytes": 14863
+      },
+      "runtime": {
+        "version": "1.230.0",
+        "engine_elf": "/home/bobby/pool_alpha/.venv/lib/python3.12/site-packages/nautilus_trader/backtest/engine.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "4ec7d79c999b3326a021b5ad31b9734cfe38c2963763f0c778b00b54051d5f30"
+      },
+      "distribution_identity": {
+        "version": "1.230.0",
+        "license": "LGPL-3.0-or-later",
+        "license_files": [
+          {
+            "file": "nautilus_trader-1.230.0.dist-info/licenses/LICENSE",
+            "sha256": "ee907919ec88c9c017b1f8b608db20960b6598aefcc4fe58820bde955d65ed3c"
+          }
+        ],
+        "installed_record_sha256": "7f88ec80b67fb7b6b80a925d812393d708e76fbfbd8cd7a7f6e61ed46316ba75",
+        "installed_wheel_tags": [
+          "cp312-cp312-manylinux_2_35_x86_64"
+        ],
+        "engine_elf_sha256": "4ec7d79c999b3326a021b5ad31b9734cfe38c2963763f0c778b00b54051d5f30",
+        "metadata_requires_dist": [
+          "betfair-parser (==0.19.1) ; extra == \"betfair\"",
+          "click (>=8.4.1,<9.0.0)",
+          "defusedxml (>=0.7.1,<1.0.0) ; extra == \"ib\"",
+          "docker (>=7.1.0,<8.0.0) ; extra == \"docker\"",
+          "fsspec (==2026.2.0)",
+          "kaleido (>=1.3.0,<2.0.0) ; extra == \"visualization\"",
+          "msgspec (>=0.21.1,<1.0.0)",
+          "nautilus-ibapi (==10.45.1) ; extra == \"ib\"",
+          "numpy (>=1.26.4)",
+          "pandas (>=2.3.3,<4.0.0)",
+          "plotly (>=6.8.0,<7.0.0) ; extra == \"visualization\"",
+          "portion (>=2.6.1)",
+          "protobuf (==5.29.6) ; extra == \"ib\"",
+          "py-clob-client-v2 (>=1.0.1,<2.0.0) ; extra == \"polymarket\"",
+          "pyarrow (>=24.0.0)",
+          "pytz (>=2026.2)",
+          "simplejson (==3.20.2) ; extra == \"visualization\"",
+          "tqdm (>=4.68.3,<5.0.0)",
+          "uvloop (==0.22.1) ; sys_platform != \"win32\""
+        ],
+        "candidate_dependency_lock": {
+          "path": "upgrade/local/next-07-bar1m-cross-pool-delay/uv.lock",
+          "sha256": "a339c4449b66dc88108ea360cd7111a90abc41f0367db810a793cd33f1162a65",
+          "bytes": 394679
+        },
+        "locked_archive_name": "nautilus_trader-1.230.0-cp312-cp312-manylinux_2_35_x86_64.whl",
+        "locked_archive_expected_sha256": "8f4ff2e8af10e93ed643496eb62999b00558085f0e0bff17fc76e08809ba91b9",
+        "archive_bytes": "External comparator receipt reused from the installed engine identity; archived wheel was not retained in this lane."
+      },
+      "scope": "Native Nautilus quotes scripted from actual OHLC vertices, with an extra exact-level quote only on named controls. Same fee risk assumptions for the common cases. No historical bid/ask reconstruction."
+    },
+    "okx_recorded": {
+      "receipt": {
+        "path": "upgrade/local/next-07-bar1m-cross-pool-delay/.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/direct-okx-v2.json",
+        "sha256": "235b6608825efb8caef98c61b8c11dde5916fca20514f865c16c9638063017ec",
+        "bytes": 53350
+      },
+      "scope": "2026-12-10 public rules and documented Lv1 fee, declared counterfactual against 2024 alpha order tapes",
+      "policy_sources_at_review": {
+        "orders": "https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-place-order",
+        "cross": "https://www.okx.com/help/iii-single-currency-margin-cross-margin-trading",
+        "liquidation": "https://www.okx.com/en-gb/help/frequently-issues-of-contracts-for-compulsory-liquidation",
+        "funding": "https://www.okx.com/en-us/help/perps-funding-fee-mechanism",
+        "fees": "https://www.okx.com/help/how-to-calculate-the-contract-transaction-fee"
+      }
+    }
+  },
+  "blocked_data": [
+    "User account fills, funding, FX, cash, actual venue settlement and production queue policy have no new authority in this P00 package.",
+    "Historical OHLCV does not establish execution queue, exact intrabar trade path, risk liquidation timing or paper/live support.",
+    "Recorded L2, mark/index, FX and released-account receipts require separately matched venue clocks in their owning phases."
+  ]
+}
