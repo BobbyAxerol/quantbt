@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.mac.convergence_source_delta.v1",
   "base_commit": "ca2624644a473c69193d156249f298c28abaa164",
-  "source_commit": "282571216b8df894934663a835db28375581b93c",
+  "source_commit": "32090b2f1b9f54e506784597df15ccee3d0c9e32",
   "scopes": [
     "src",
     "rust",
@@ -117,7 +117,7 @@
     ],
     "src/quantbt/backends/native_portfolio_package.py": [
       "39a4c4bea49ab5935d463686bf1e620e1aecfc46f13ff709d225bfd27d16d8da",
-      "1a45c9c99506ebe46ee01a7f0325968a94cc1e1ff0d5194c4d89b65523e8490d"
+      "128b57af36e0702d68e32154fc56266582065ce4b8389247de1a191b42ad9321"
     ],
     "src/quantbt/backends/owned_protection.py": [
       "85d2717885d7a03f08fd7e41b8dbe0a03d963e077197a892819defffc81fd49f",
@@ -129,11 +129,11 @@
     ],
     "src/quantbt/core/constraints.py": [
       "e41a6cab4fab9ecee7de2ffa5144a8953d42639bba29446580d9e2986e71dbd5",
-      "56e20e449e3bbdd64c883368d2e90e5fc6b0a0f203e79be5bec87a71c25464e2"
+      "945bbd4c5f7ee8361d6287636878efc9361fc4de6e4e094e326404c4540cc356"
     ],
     "src/quantbt/core/engine.py": [
       "eaa1e494a73f8d60712d75ab2c39d477b13edaa42f9b9f0e214ec1805517f876",
-      "dc5d48fadb739be02f823254e08627fe594bee378afde3b5320f5eb3b380ab30"
+      "b3678a38808a48f6250141d05d23e8c8a95d6b21593f19dd451c36347569eeb0"
     ],
     "src/quantbt/core/event.py": [
       "f3a91c4d8b1c1d2c8c78583003304f2141ae8c7d6da423e5da298f775c36c8f4",
@@ -205,7 +205,7 @@
     ],
     "src/quantbt/endpoint.py": [
       "524b8190932d9da8cb8bd1002937ade1df9588dc61e442dce12512ffecacaf73",
-      "0bb4f49c1037f55e4a49a11a1fa54dc81b935049c78b59e7a80fc9bf49543c0a"
+      "3e15cfead45b0b974ead7477644f4e1326d595ec0b8c7be9e4641d957789b206"
     ],
     "src/quantbt/engines.py": [
       "6125c08df2c86eb6e6232fa5cb562261b866b4efe27cbc9eb212a96a77fa515b",
