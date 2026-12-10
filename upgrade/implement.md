@@ -87594,7 +87594,53 @@ tag, publish và post-publish proof theo phê duyệt riêng.
 [Artifact checks](../tools/verify_wheels.py) · [Core CI](../.github/workflows/ci.yml) ·
 [Native Gate](../.github/workflows/native.yml).
 
-### Phạm vi trình duyệt kế tiếp
+<a id="mac-v05-gate-p-p09-p14-approval"></a>
+
+### Gói duyệt Gate P và P09–P14 · `mac-v05-p09-p14-pre-ci`
+
+**Trạng thái `PROPOSED` · 2026-12-10 UTC.** Xin Bobby duyệt Gate P
+trên ứng viên `50970b50a123861eda6110c2ff28cc696ecaccb4`, tree
+`5c2d753dbae0a313a491b62ad7d7b34a17f2b2fd`. Hai vai trò installed
+đạt 2.615 ca pytest mỗi vai trò, cùng 60 vector conditional trên Python
+và Rust, 36 vector standalone và 96 guard. Hồ sơ local `ef9e05a`
+gắn bằng chứng với đúng ứng viên. [Biên nhận Gate P](../docs/upgrades/mac-v0.5/gate-p/receipt.json)
+· [Scope P00 đã duyệt](../docs/upgrades/mac-v0.5/p00/scope.json).
+
+**Goal đề xuất.** Sau khi ghi review Gate P, thực hiện liên tục **34 WP
+P09-01–05, P10-01–06, P11-01–06, P12-01–06, P13-01–06 và
+P14-01–05 đến mốc local trước CI**, bao gồm SDK03–60 theo applicability.
+Bản đầu gồm một tài khoản linear thanh toán bằng đồng quote, một financial
+session sở hữu sổ và ít nhất hai alpha có tập instrument tách biệt.
+Dùng guide chi tiết qua liên kết gốc của từng phase bên trên.
+
+| Mốc | Phạm vi và exit của gói |
+| --- | --- |
+| [P09](#mac-v05-p09) · Runtime/SDK, Q121 | Ghim route stateful chung và seam có authority. So single-alpha với standalone đến từng intent, receipt, fill, fees, funding, margin và checkpoint. Kiểm preflight sai tuple/owner/schema trước mutation, và đổi dữ liệu tương lai giữ prefix. |
+| [P10](#mac-v05-p10) · MAC capital, Q121 account | Nối grant/recall/lock và reserve/release với actual receipts và state version. Kiểm cạnh tranh vốn, partial, reject, retry, duplicate và pending restore. Đối chiếu oracle 1.000.000 và lượng tử 1,01. Root NAV invariant khi chuyển claim nội bộ. |
+| [P11](#mac-v05-p11) · MAC SDK/strategy | Chạy joint hai alpha qua một account. Hai cấu hình Simple/Advanced khớp fingerprint và trace. Kiểm nhiều clock, recall sau actual release, thiếu thanh khoản, cô lập order/owner, restore và root/alpha/account export. Gate MAC đạt kỹ thuật trên artifact installed trước P12. |
+| [P12](#mac-v05-p12) · MAC/product/ledger | Bản đầu giữ scope P00. Nghiệm thu refusal trước mutation cho segregated/hybrid, cross-currency, same-symbol ownership, hedge nâng cao, package/options chung và portfolio margin hỗn hợp. Ghi owner, reason, test và điều kiện mở lại từng tuple. Dùng bằng chứng standalone theo phạm vi đã có. |
+| [P13](#mac-v05-p13) · Q121 WFO/APF, RI, MAC | Nối joint replay qua evaluator/reader hiện có. Chạy Mode 1, Mode 4 per-fold causal và Mode 5 diagnostics theo tuple đã bind trong scope P00. Tách explicit refusal cho tổ hợp ngoài hợp đồng. Kiểm state mới mỗi trial, checkpoint khi carry, cutoff và score/audit parity. Đọc lạnh APF/RI, oracle TWR 21%, workload cùng dữ liệu, retention và ngân sách để đo p50/p95/RSS. |
+| [P14](#mac-v05-p14) · Maintainer, QA | Ghim SHA/tree và core wheel trực tiếp, sdist, wheel dựng từ sdist, native wheel/ELF và ABI. Cài offline ngoài checkout, chạy roster bắt buộc và examples, kiểm import, dependencies, restore/rollback, docs và claim theo issue. Exit của Goal là gói CI trên đúng ứng viên, đợi phê duyệt hosted CI để đóng phần hosted của P14. |
+
+Sau mỗi phase, ghi kết quả, exact source/artifact, ca đạt và ca thất bại,
+nợ, owner và điều kiện đóng từng mục. Tự sửa và chạy lại ca chịu ảnh hưởng
+trong scope. Các soát xét độc lập có thể chạy song song bằng subagent đã
+dùng, còn tích hợp đi theo phụ thuộc P09 → P10 → P11/Gate MAC → P12 → P13
+→ P14. Kế thừa proof theo exact tuple và dữ liệu đã ghim. Nếu cửa vào
+thiếu authority thực hoặc phát hiện cần mở rộng profile, tiếp tục các phần
+độc lập và ghi quyết định còn thiếu tại mốc bị ảnh hưởng.
+
+Trước mỗi lượt ghi inventory, dự trù bytes/inode và danh sách scratch.
+Build/test nặng chạy qua `primus-build --` với giới hạn máy hiện hành,
+giữ 5 GiB và 100.000 inode dự phòng. Giữ raw receipts, artifact và
+offline dependencies. Cleanup có kiểm hash và biên nhận. Commit local
+theo phase với author BobbyAxerol. [Runbook](../docs/BUILD_TEST_CLEANUP.md).
+
+**Cổng riêng.** Full BAR1M tiếp tục opt-in. Profile mới ngoài P00,
+hosted CI trên exact SHA/tree, merge, tag, publish và nghiệm thu sau
+phát hành có quyết định riêng.
+
+### Hồ sơ trình duyệt P00
 
 **P00 trọn phase.** Duyệt theo bảng năm WP và ca tái hiện mới. Bắt đầu
 source/WP binding từ lineage `dev` và đối chiếu release CP312 đã cài.
