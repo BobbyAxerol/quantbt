@@ -86677,8 +86677,8 @@ P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal)
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
 và được Bobby duyệt ma trận. P01-01–05 ở `REVIEWED_EXIT` trên runtime
 `8e56e2a`. Bobby đã duyệt P02–P06 trong Goal `mac-v05-standalone-gate-s`.
-P02–P06 đạt local và Bobby đã duyệt Gate S. P07 đạt local, P08 đang thực hiện.
-P08 đã duyệt theo phụ thuộc P07. P09–P14 ở `PLAN_ONLY`. Các kết quả kế
+P02–P06 đạt local và Bobby đã duyệt Gate S. P07–P08 đạt local và
+đã trình ứng viên Gate P. P09–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87367,8 +87367,9 @@ byte và **13.768** inode. P08 dùng đúng ứng viên này làm baseline.
 
 **Entry và goal.** Sau P07. Q121 event/shared Rust và OMA risk giữ
 P08-01..06. `PortfolioConditionalV1` dùng typed targets và existing event
-owner. Shared Rust target helper giữ next-close matrix và resolver/policy
-đã qualified. Kiểm target units với sequential/reduce-first/pro-rata/AON,
+owner. Helper Rust nhận target đã hiệu lực tại Close do caller khai,
+với resolver/policy đã qualified. Conditional V4/V5 tự hạ target sang
+Open/Close kế tiếp theo contract. Kiểm target units với sequential/reduce-first/pro-rata/AON,
 rồi từng resolver khác theo contract thực. Kiểm exact single-account
 conservation, lệnh cạnh tranh cash/depth, pending holds, OCO ownership,
 supersession, atomic failure, coherent risk cùng mark/FX/funding và
@@ -87383,6 +87384,34 @@ target helper được ghi rõ. Phần mở rộng multi-alpha chờ Gate P revi
 [Guide P08](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#14-p08--conditional-portfolio-shared-account-and-multi-instrument-risk-gate-p) ·
 [Shared target owner](../src/quantbt/backends/native_portfolio_package.py) ·
 [Joint-path regression](../tests/q12116/test_next03_issue71_portfolio.py).
+
+**Biên nhận P08 · `LOCAL_PASS_SCOPED` · 2026-12-10.** Source
+`50970b50a123861eda6110c2ff28cc696ecaccb4`, tree `5c2d753dbae0a313a491b62ad7d7b34a17f2b2fd`.
+Owner Portfolio event/Rust và OMA risk ghi đủ P08-01–06. Cả hai wheel
+đạt **2.615 ca pytest phân biệt** trong **19 nhóm**. Phủ **60
+vector conditional** và **36 vector event** trên Python/Rust, cùng
+**96 guard**. Ca PF10 giữ NAV **200** ở đường đồng bộ. Ca adverse ghi
+NAV **−40**, MM **8**, hai fill đóng hết và writeoff **40**. Ca
+supersession giữ bracket của đúng 1 lot đã khớp, chỉ hủy phần chưa
+khớp và giữ order mã khác. Ca reserve native-currency xác nhận hủy A
+giữ 2.020 đơn vị nhỏ nhất của B. Helper Rust giữ units theo bốn policy,
+bao gồm AON và giảm risk trước, cùng kiểm resolver bổ sung đúng phạm vi.
+Mask bỏ trống giữ mặc định. Mask không hợp lệ và target sai kiểu bị chặn.
+Rà độc lập và retest P07 bổ sung multiplier cổ phiếu rỗng/thưa và
+gross/net ở thang 6e307. 50 chữ ký API khớp Gate S. Cleanup thu thêm
+**421.351.424 byte** và kiểm hash **441** tệp.
+[Review P08](../docs/upgrades/mac-v0.5/p08/phase_review.md) ·
+[Receipt P08](../docs/upgrades/mac-v0.5/p08/receipt.json).
+
+**Gate P · `READY_FOR_GATE_P_MAINTAINER_REVIEW`.** Ghim cả
+**48 WP P00–P08** và đúng manifest của cặp wheel trên cùng ELF.
+Bằng chứng Gate S được giữ và kiểm lại trên các roster standalone.
+PF01–PF09 được chạy lại qua corpus P07, PF10 qua actual closeout.
+Phạm vi và debt ghi theo từng route. Full BAR1M tiếp tục opt-in.
+P09 chờ Bobby duyệt Gate P trên SHA/tree trên. CI và phát hành theo
+cổng riêng.
+[Gói duyệt Gate P](../docs/upgrades/mac-v0.5/gate-p/phase_review.md) ·
+[Biên nhận và scope](../docs/upgrades/mac-v0.5/gate-p/receipt.json).
 
 <a id="mac-v05-p09"></a>
 

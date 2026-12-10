@@ -38,3 +38,10 @@ hash **131** tệp. Giữ log ứng viên đầu thiếu helper legacy và log s
 guard trước khi cập nhật inventory từ 1.491 lên 1.492 file.
 [Receipt P07](receipt.json)
 · [Cleanup](../../../../.maturin/mac-v05/gate-s/p07/cleanup.json)
+
+**Chốt lại ở Gate P.** Sau P07, rà độc lập bổ sung oracle gross/net ở
+thang 6e307 và spec cổ phiếu rỗng/thưa. Hai ca này đạt trên cùng ứng
+viên Gate P, cùng lượt chạy lại corpus. BTC-USD và ETH-USD dùng 28 giá
+Close public trong 14 ngày. BTCUSDT 1m dùng tape đã ghim cho fixture
+close-target và ca chronology có đối chứng đổi hậu tố.
+[Ứng viên và biên nhận hiện hành](../gate-p/receipt.json)
