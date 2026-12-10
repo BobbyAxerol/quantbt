@@ -234,7 +234,7 @@ def financial_method(monkeypatch, *, fails=None, callback=False):
         def factory():
             action("factory")
             return Actor()
-        return SimpleNamespace(request=request, strategy_factory=factory if callback else None)
+        return SimpleNamespace(request=request, strategy_factory=factory if callback else None, portfolio=None)
     def execute(endpoint, request, *, strategy):
         action("execution")
         return SimpleNamespace(metadata={}, native="native witness, not an owner", observation_history="history")
