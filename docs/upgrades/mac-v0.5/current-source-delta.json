@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.mac.convergence_source_delta.v1",
   "base_commit": "ca2624644a473c69193d156249f298c28abaa164",
-  "source_commit": "32bdfdece787049cc4445f252ae9b0507e82b785",
+  "source_commit": "ce56c67994cac2547e01b641fd30fd84e782533a",
   "scopes": [
     "src",
     "rust",
@@ -81,7 +81,7 @@
     ],
     "src/quantbt/alpha_portfolio/__init__.py": [
       null,
-      "6f9a4e9c2c23638a1fa109d417144937a577c9783d7cf3d84914dbd9ebfb7655"
+      "ffc5d11f52385f3a625c4e5ebc85a3e7b297cd74c147fabec35c07c539a9ecbc"
     ],
     "src/quantbt/alpha_portfolio/_allocation.py": [
       null,
@@ -89,7 +89,7 @@
     ],
     "src/quantbt/alpha_portfolio/_binding.py": [
       null,
-      "809c3f45080cedf0846dbec163f93b12c5fb690fb24752a42a8ed69ef8a93fcf"
+      "8fbb3c5650ddc88a1a144ef54e0997936cd36476b5f6e6de981eef6a69a679dd"
     ],
     "src/quantbt/alpha_portfolio/_capital.py": [
       null,
@@ -102,6 +102,22 @@
     "src/quantbt/alpha_portfolio/_capital_session.py": [
       null,
       "7cc2c4b5565b8ae69d58aa88afbe510b6a7218e0e1871a9d9946ea299d1be418"
+    ],
+    "src/quantbt/alpha_portfolio/_contribution_returns.py": [
+      null,
+      "4ef8cf6230afdcefc2d09d5f39515541d834ea6675a94d8689f26aafefd3ed2b"
+    ],
+    "src/quantbt/alpha_portfolio/_owner_observation.py": [
+      null,
+      "cdc6849025b3c1fa7478a5aeacb8cb445ae173caeff4567f3033c9e0056c002b"
+    ],
+    "src/quantbt/alpha_portfolio/_result.py": [
+      null,
+      "3245ce88cd76203dee844e1ab05888e525f9215566bf1b8febcd196bd2200565"
+    ],
+    "src/quantbt/alpha_portfolio/_runner.py": [
+      null,
+      "def04bb3bd816e4d6850c4b3979f254721f2dc6acc114e621cdaba92244c1088"
     ],
     "src/quantbt/alpha_portfolio/_session.py": [
       null,
@@ -269,7 +285,7 @@
     ],
     "src/quantbt/endpoint.py": [
       "524b8190932d9da8cb8bd1002937ade1df9588dc61e442dce12512ffecacaf73",
-      "3e15cfead45b0b974ead7477644f4e1326d595ec0b8c7be9e4641d957789b206"
+      "36cabbb00227f8fe16da11e09974a284ad167aa7d3d3a9003eaa2a4af96944da"
     ],
     "src/quantbt/engines.py": [
       "6125c08df2c86eb6e6232fa5cb562261b866b4efe27cbc9eb212a96a77fa515b",
