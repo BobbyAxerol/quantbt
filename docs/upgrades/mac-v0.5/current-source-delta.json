@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.mac.convergence_source_delta.v1",
   "base_commit": "ca2624644a473c69193d156249f298c28abaa164",
-  "source_commit": "3260056d6396578ee1ffeb665cfcdcdac7dd5817",
+  "source_commit": "2a9b2af3aaf9669d8ff947e238a51ee627a525d6",
   "scopes": [
     "src",
     "rust",
@@ -11,13 +11,17 @@
     "MANIFEST.in"
   ],
   "approved_delta": {
+    "contracts/module_ownership.json": [
+      "07db8eade859e7cce74e7cfd2a708680a7206f892f2fddbe7ebd06b98aa56811",
+      "dddb54e8745c0be035a0d50b09ac1c20c86ec3c8908fa6b9d4c474a46845827a"
+    ],
     "rust/crates/quantbt-engine/src/account/carry/mod.rs": [
       "c5be27e495152b007cedffa4e80bd81304df2f6412db1ca5e7b514b03a4e8d5a",
       "051ac17ca5bf87069909b64e11a4f65b7bbb2643a29e566b66ae444058d072bb"
     ],
     "rust/crates/quantbt-engine/src/account/carry/orders/mod.rs": [
       "2071a1b6917240c81203fd54f537f8bb4bc3473e195e04637c46d625ba246815",
-      "923f85cc4789b82266b9e93898a2968219001e2d2fe238c79d1b68c1dd825eb3"
+      "677500c0a71ddf8242ba859f17b06bfcb1dbf64b4a03ad53dcb4d24bde98e652"
     ],
     "rust/crates/quantbt-engine/src/account/carry/orders/risk.rs": [
       "e4dee8cc92edfe76c33c2037d244775e6fafc577aebd8004d1438553b90b7576",
