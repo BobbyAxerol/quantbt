@@ -1,12 +1,12 @@
 # MAC V0.5 · Gate S · Hồ sơ trình duyệt
 
-**Sẵn sàng trình Bobby duyệt Gate S.** Ứng viên `de3a63d`, tree
+**Bobby đã duyệt Gate S và mở P07–P08 ngày 10/12/2026.** Ứng viên `de3a63d`, tree
 `f211c2445699c02afc1b5f599751f4862fb06804`. Wheel trực tiếp và wheel
 dựng từ sdist có cùng hash core `6a0bbb49…` và ELF `493d7c50…`.
 Mỗi bản cài có **2.003 ca pytest riêng biệt đạt**, thêm **72 ca order
 archive, 8 ca BTC 1m, 10 ca R4 identity, 2 ca R4 triangle và 4 ca
 QuantLib**. Kiểm cấu trúc V0.3 nối đủ 37 nhóm gate với từng bằng chứng
-thực thi. [Receipt cuối Gate S](receipt.json)
+thực thi. [Receipt cuối Gate S](receipt.json) · [Phê duyệt Gate S](exit_review.json)
 
 Goal `mac-v05-standalone-gate-s` ghim phạm vi 37 nhóm nghiệm thu P00–P06
 trong ma trận Bobby đã duyệt. Các phase P02–P06 có kết quả installed

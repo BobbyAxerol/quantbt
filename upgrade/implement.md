@@ -86677,8 +86677,8 @@ P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal)
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
 và được Bobby duyệt ma trận. P01-01–05 ở `REVIEWED_EXIT` trên runtime
 `8e56e2a`. Bobby đã duyệt P02–P06 trong Goal `mac-v05-standalone-gate-s`.
-P02–P06 đạt local và ứng viên Gate S đang chờ Bobby duyệt.
-P07–P14 ở `PLAN_ONLY`. Các kết quả kế
+P02–P06 đạt local và Bobby đã duyệt Gate S. P07 đang thực hiện.
+P08 đã duyệt theo phụ thuộc P07. P09–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87318,7 +87318,8 @@ standalone archive, 8 ca BTC 1m, 10 ca R4 identity, 2 ca R4 triangle
 và 4 ca QuantLib. Cổng cấu trúc archive nối đủ 37 nhóm P00–P06.
 P0/P1 bắt buộc trong scope có biên nhận đạt. Các claim mở rộng giữ
 owner và authority trong review. Tổng cleanup thu hồi 833.470.464
-byte. Trình maintainer duyệt Gate S trên đúng SHA/tree trước P07.
+byte. Bobby đã duyệt Gate S trên đúng SHA/tree và mở P07–P08.
+[Phê duyệt Gate S](../docs/upgrades/mac-v0.5/gate-s/exit_review.json).
 [Review Gate S](../docs/upgrades/mac-v0.5/gate-s/phase_review.md) ·
 [Receipt Gate S](../docs/upgrades/mac-v0.5/gate-s/receipt.json).
 
