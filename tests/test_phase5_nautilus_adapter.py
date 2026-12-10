@@ -707,3 +707,25 @@ def test_nautilus_dependency_is_lazy_and_reports_missing_package_cleanly():
     except ImportError:
         with pytest.raises(ImportError, match="optional 'nautilus_trader'"):
             NautilusBacktestEngine.check_available()
+
+
+@pytest.mark.parametrize("embedded", [False, True])
+def test_public_nautilus_signal_refuses_effective_funding(embedded):
+    pytest.importorskip("nautilus_trader")
+    from quantbt import QuantBTEndpoint
+    from quantbt.contracts._shared import ContractError
+
+    idx = pd.date_range("2026-01-01T06:00Z", periods=5, freq="h")
+    frame = pd.DataFrame({key: 100. for key in ("open", "high", "low", "close")}, index=idx).assign(volume=20.)
+    if embedded:
+        frame = frame.assign(funding_rate=.01, funding_event_mask=idx.hour == 8)
+    signal = pd.Series([0., 1., 1., 0., 0.], index=idx)
+    options = dict(funding_rate=0. if embedded else .01, initial_capital=1000., alloc_per_trade=100.,
+                   symbols=["BTCUSDT-PERP.BINANCE"])
+    with pytest.raises(ContractError, match="NAUTILUS_SIGNAL_FUNDING_UNSUPPORTED"):
+        QuantBTEndpoint.nautilus_validation(use_funding=True, **options).simulate(data=frame, signal=signal)
+    result = QuantBTEndpoint.nautilus_validation(use_funding=False, **options).simulate(data=frame, signal=signal)
+    assert list(result.funding) == []
+    assert result.metadata["run_config"]["funding"] == {
+        "use_funding": False, "funding_rate": None, "policy": "no_funding_postings",
+    }

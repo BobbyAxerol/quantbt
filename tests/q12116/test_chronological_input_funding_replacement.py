@@ -378,3 +378,18 @@ def test_native_checkpoint_retains_protection_after_failed_fok_replacement(clock
             cold.close()
     finally:
         root.close()
+
+
+def test_prepared_orders_reject_conflicting_caller_calendar(runtime, clock):
+    market = endpoint(runtime, clock, use_funding=False)
+    data = frame([100., 90., 120., 115., 110.])
+    registry = market.prepare_instruments(symbols=[SYMBOL], contract_size=1., leverage=5., qty_step=1., fee_rate=.001)
+    with market.prepare_market(data, symbols=[SYMBOL]) as prepared:
+        args = dict(prepared_market=prepared, prepared_instruments=registry, order_commands=(place(1, "entry"),))
+        changed = pd.DatetimeIndex([IDX[0], IDX[1] + pd.Timedelta("1ns"), *IDX[2:]])
+        with pytest.raises(ValueError, match="datetime_index must match the prepared market calendar"):
+            market.simulate(datetime_index=changed, **args)
+        assert market.engine is None and market.result is None
+        result = market.simulate(datetime_index=IDX.tz_convert("Asia/Ho_Chi_Minh"), **args)
+        assert [(fill.symbol, fill.price) for fill in result.fills] == [(SYMBOL, 90.)]
+        assert result.equity.index.equals(IDX)

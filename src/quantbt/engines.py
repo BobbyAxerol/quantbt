@@ -544,6 +544,7 @@ class BacktestEngineV2:
 
     def _run_nautilus(self) -> BacktestResultV2:
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
+        from .adapters.nautilus.package_admission import require_no_close_funding
 
         symbol_override = self.symbols[0] if self.symbols else None
         trade_notional = self.alloc_per_trade if not isinstance(self.alloc_per_trade, dict) else next(
@@ -551,7 +552,7 @@ class BacktestEngineV2:
         )
         if self.orders or self.order_commands:
             from .adapters.nautilus.package_admission import (
-                require_native_quantity_rules_for_explicit_orders, require_no_close_funding,
+                require_native_quantity_rules_for_explicit_orders,
             )
             from .core.constraints import build_quantity_constraints
 
@@ -608,6 +609,7 @@ class BacktestEngineV2:
                 params=package_params,
             )
 
+        require_no_close_funding(self.data, use_funding=self.use_funding, rate=self.funding_rate, route="signal")
         data = _single_frame(self.data)
         if data is None:
             idx, closes, highs, lows, symbols = self._market_data()
@@ -646,7 +648,9 @@ class BacktestEngineV2:
             if symbol_override and config.instrument_id == "BTCUSDT-PERP.BINANCE":
                 updates["instrument_id"] = symbol_override
             config = replace(config, **updates)
-        return NautilusBacktestEngine(config).run_signal_series(data=data, signal=signal)
+        result = NautilusBacktestEngine(config).run_signal_series(data=data, signal=signal)
+        result.metadata["nautilus_funding_policy"] = "no_funding_postings"
+        return result
 
     def _market_data(self) -> Tuple[pd.DatetimeIndex, SeriesMap, SeriesMap, SeriesMap, List[str]]:
         return _market_data(

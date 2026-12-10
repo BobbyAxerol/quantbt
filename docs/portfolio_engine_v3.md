@@ -131,7 +131,7 @@ Implemented as an explicit backend:
 
 
 ```python
-QuantBTEndpoint.portfolio(backend="native_portfolio", ...)
+endpoint = QuantBTEndpoint.portfolio(backend="native_portfolio")
 ```
 
 The default is now `native_portfolio`. Use `backend="legacy_portfolio"` when a
@@ -330,7 +330,10 @@ validation = result.metadata["portfolio_nautilus_validation_report"]
 Important implementation rule: Nautilus package orders are compiled from the
 native portfolio `target_units_report`, not directly from raw signals. This
 means `market_neutral`, `directional`, and `equal_weight` transforms are applied
-before the third-party validation run.
+before the third-party validation run. The target planner uses a zero-cost
+native close reference. Equity-dependent target sizes refer to that path.
+Actual Nautilus fees, fills and equity belong to the matching account. The
+result records the planner as `portfolio_target_source`.
 
 On the close-bar profile, observed closes drive target IOC attempts. Each
 active target is compared with actual Nautilus positions at the next observed

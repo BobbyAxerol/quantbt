@@ -330,7 +330,8 @@ result = bt.backtest(
 
 `PreparedMarketHandleV2` is immutable and can be reused across static runs;
 `close()`/`release()` invalidates it deliberately. A supplied V2 handle always
-resolves `calendar_contract` to `exact_v2`, recorded together with the requested
+resolves `calendar_contract` to `exact_v2`. If supplied, `datetime_index` must
+match the handle's calendar. The result records the calendar together with the requested
 and resolved instrument constraints in result metadata. `union` and
 `primary_clock` preserve missing raw OHLCV as missing and record observation,
 stale, and tradability flags. Current static lowering accepts only an
@@ -523,7 +524,9 @@ Explicit Nautilus orders and the structured bracket/DCA routes use the native
 instrument grid. Custom lot, minimum quantity and minimum notional rules
 fail with `NAUTILUS_EXPLICIT_QUANTITY_CONSTRAINTS_UNSUPPORTED`. A funding
 request that requires postings fails before matching. Close-bar results
-record the applied no-funding policy in `run_config`.
+record the applied no-funding policy in `run_config`. The Nautilus signal
+route also refuses nonzero configured funding or funding fields in market
+data when funding is enabled. Use a funding-capable route for those inputs.
 
 ## Shared Configuration
 
@@ -3357,9 +3360,9 @@ Requirements:
   `min_notional`. `contract_size` is a PnL and notional multiplier, not the
   Binance lot size. Do not set `contract_size=0.001` just to allow fractional
   ETH/BTC orders.
-- DCA/grid, explicit order replay, pair trading, and multi-symbol portfolio
-  validation remain on native QuantBT backends until their Nautilus event
-  adapters are added;
+- for DCA/grid, explicit orders, pair trading and multi-symbol portfolio
+  validation, select the corresponding route and check its capability limits.
+  [Nautilus support matrix](#nautilus-support-matrix)
 - OHLCV data is converted to Nautilus external bars;
 - signal is a single-symbol target series.
 - `simulate(show_order_logs=True, order_log_mode="fills_only")` prints a
@@ -4673,6 +4676,10 @@ Rules for services:
   fill-level validation.
 
 ## Options Endpoint
+
+Supply one chain using `chain=` or the `data=` alias. Use `packages=` or
+`strategy_run=` for option execution. Generic bar signals, prepared markets
+and replay tapes are rejected on this route.
 
 `QuantBTEndpoint.options(...)` is the Python-primary public route for native option
 research. It is intentionally separate from `native_event` and generic

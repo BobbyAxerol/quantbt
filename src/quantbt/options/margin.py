@@ -357,9 +357,9 @@ def _scenario_requirement(
 
 
 def _underlying_price(instrument: OptionInstrumentSpec, underlying_prices: Dict[str, float]) -> float:
-    if instrument.underlying_id in underlying_prices:
-        return _positive_map_value(underlying_prices, instrument.underlying_id, "underlying")
-    return _positive_map_value(underlying_prices, instrument.symbol, "underlying")
+    if instrument.symbol in underlying_prices:
+        return _positive_map_value(underlying_prices, instrument.symbol, "underlying")
+    return _positive_map_value(underlying_prices, instrument.underlying_id, "underlying")
 
 
 def _marks_from_bbo(bid_prices: Dict[str, float], ask_prices: Dict[str, float]) -> Dict[str, float]:

@@ -19,7 +19,7 @@ from .fees import OptionFeeResult, OptionFeeSchedule, calculate_option_fee
 from .ledger import OptionLedger
 from .lifecycle import settle_option_expiry
 from .margin import OptionLiquidationAudit, OptionMarginRequirement, liquidate_option_positions, validate_margin_requirement
-from .reporting import snapshot_marks, snapshot_underlyings
+from .reporting import snapshot_marks, snapshot_underlying_price, snapshot_underlyings
 from .schema import OptionInstrumentSpec
 from .tape import PreparedOptionTape
 
@@ -69,10 +69,6 @@ def maintenance_liquidation_if_needed(
             metadata={"liquidation_enabled": False, "venue_exact": margin.venue_exact, "decision_timestamp_ns": decision_ns},
         )
     underlyings = snapshot_underlyings(tape, snapshot_idx)
-    reference_prices = {
-        symbol: underlyings.get(instrument.underlying_id, marks.get(symbol, 0.0))
-        for symbol, instrument in instruments.items()
-    }
 
     def fee_resolver(fill, instrument):
         return option_fee(
@@ -80,7 +76,7 @@ def maintenance_liquidation_if_needed(
             instrument,
             tape,
             config.fee_schedule,
-            reference_price=reference_prices.get(instrument.symbol),
+            reference_price=underlyings[fill.symbol],
         )
 
     snapshot_rows = tape.snapshot_slice(snapshot_idx)
@@ -178,8 +174,6 @@ def apply_legacy_last_tape_settlements(
     instruments: Mapping[str, OptionInstrumentSpec],
 ) -> tuple[list[Dict], list]:
     last_timestamp = int(tape.timestamp_ns[-1])
-    marks = snapshot_marks(tape, tape.snapshot_count - 1)
-    underlyings = snapshot_underlyings(tape, tape.snapshot_count - 1)
     records = []
     settlements = []
     for symbol, position in list(ledger.positions.items()):
@@ -190,13 +184,17 @@ def apply_legacy_last_tape_settlements(
             or symbol in ledger.settled_symbols
         ):
             continue
-        settlement_price = float(
-            underlyings.get(instrument.underlying_id, marks.get(symbol, 0.0))
-        )
+        eligible_symbols = {
+            candidate.symbol for candidate in instruments.values()
+            if (candidate.underlying_id == instrument.underlying_id
+                and candidate.underlying_index_id == instrument.underlying_index_id
+                and candidate.quote_currency == instrument.quote_currency)
+        }
+        settlement_price = snapshot_underlying_price(tape, tape.snapshot_count - 1, eligible_symbols)
         if not np.isfinite(settlement_price) or settlement_price <= 0.0:
             raise OptionCapabilityError(
                 "OPTION_LEGACY_SETTLEMENT_PRICE_MISSING",
-                f"last tape snapshot has no valid settlement fallback price for {symbol!r}",
+                f"last tape snapshot has no compatible {instrument.quote_currency} settlement price for {symbol!r}",
             )
         settlement = settle_option_expiry(
             ledger,

@@ -2818,10 +2818,18 @@ class QuantBTEndpoint:
             orders=orders,order_commands=order_commands,strategy=strategy,intent=intent,
             intent_cols=intent_cols,session_tape=session_tape,fill_replay=fill_replay,funding_replay=funding_replay,
             funding_event_timestamps=funding_event_timestamps,funding_event_rates=funding_event_rates,
-            basket=basket,hedge_ratios=hedge_ratios))
+            basket=basket, hedge_ratios=hedge_ratios, chain=chain, instruments=instruments, packages=packages,
+            strategy_run=strategy_run, underlying=underlying, hedge_policy=hedge_policy, net_option_delta=net_option_delta,
+            settlement_events=settlement_events, conversion_rates=conversion_rates, prepared_cache=prepared_cache,
+            prepared_market=prepared_market, prepared_instruments=prepared_instruments, params=params,
+            param_ranges=param_ranges, datetime_index=datetime_index, symbols=symbols, closes=closes, highs=highs, lows=lows))
+        if mode != "orders" and calendar_contract != "legacy_v1":
+            raise ValueError(f"{mode} does not consume calendar_contract")
         if meta_history is not None and mode != "walk_forward":
             raise ValueError("META_ROUTE_UNSUPPORTED: meta_history is a walk_forward runtime handle")
         if mode == "options":
+            if chain is not None and data is not None:
+                raise ValueError("options requires one quote chain; supply chain or data")
             return self._run_options(
                 chain=chain if chain is not None else data,
                 instruments=instruments,
@@ -3701,6 +3709,8 @@ class QuantBTEndpoint:
                 stacklevel=2,
             )
         symbol_list = list(symbols or self.config.symbols or ["DEFAULT"])
+        if len(symbol_list) != 1:
+            raise ValueError(f"{self.config.mode} requires exactly one symbol")
         if (
             self.config.mode.lower().strip() == "pct_equity"
             and str(self.config.target_runtime).lower().strip() == "rust"
@@ -3912,6 +3922,8 @@ class QuantBTEndpoint:
             prepared_market.require_open()
             symbols = list(symbols or self.config.symbols or prepared_market.symbols)
             idx = prepared_market.datetime_index
+            if datetime_index is not None and not _ensure_utc_index(datetime_index).equals(idx):
+                raise ValueError("datetime_index must match the prepared market calendar")
             frame = data
         elif isinstance(chronology, ChronologicalOHLCV1):
             frame, idx = data, datetime_index
@@ -4866,8 +4878,8 @@ class QuantBTEndpoint:
                 mode=self.config.portfolio_mode,
                 backend="native_portfolio",
                 account=self.config.account,
-                execution=self.config.execution,
-                fee_rate=self.config.canonical_one_way_fee_rate,
+                execution=replace(self.config.execution, slippage_bps=0.0),
+                fee_rate=0.0,
                 alloc_per_trade=self.config.alloc_per_trade,
                 contract_size=self.config.contract_size,
                 hedge_type=self.config.sizing if self.config.sizing else "signal_notional",
@@ -4914,6 +4926,7 @@ class QuantBTEndpoint:
                     "portfolio_mode": normalize_portfolio_mode(self.config.portfolio_mode),
                     "portfolio_target_policy": "maintain_at_observed_close" if maintain_targets else "target_transitions",
                     "portfolio_target_units": target_units,
+                    "portfolio_target_source": "native_close_targets_zero_cost_reference",
                     "package_target_units": target_units,
                     "order_count_input": len(orders),
                     "nautilus_bar_volume_source": volume_sources,
@@ -5185,6 +5198,9 @@ def _attach_endpoint_run_config(result, config: EndpointConfig) -> None:
         metadata["event_driven_facade"] = dict(config.metadata["event_driven_facade"])
     payload = _endpoint_run_config_payload(config)
     _sync_applied_nautilus_config(payload, metadata)
+    if config.mode == "options":
+        payload["requested_funding"] = payload["funding"]
+        payload["funding"] = {"use_funding": False, "funding_rate": None, "policy": "option_settlement_events"}
     metadata["run_config"] = payload
     metadata.setdefault("initial_capital", payload["account"]["initial_capital"])
     metadata.setdefault("leverage", payload["account"]["leverage"])

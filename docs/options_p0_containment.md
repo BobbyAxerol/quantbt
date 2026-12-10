@@ -59,7 +59,9 @@ multiple updates to one contract at the same snapshot timestamp, the highest
 `sequence_id` supplies the complete quote, mark and Greeks. Incoming row
 order has no effect. A zero or missing size supplies no executable depth,
 and infinite sizes are rejected. Prepare existing tapes again to bind this
-quote policy.
+quote policy. Margin and liquidation fees use the held contract's quote
+and units. A shared underlying alias is available when the observed
+contracts agree on index identity and quote currency.
 
 IOC, FOK and the compatibility GTC label are evaluated once at the package
 snapshot. A GTC attempt cancels any unfilled balance at that snapshot.
@@ -159,6 +161,10 @@ source = last_tape_mark_research_fallback
 ```
 
 It must not be used as exchange settlement evidence.
+
+The opt-in last-tape research settlement looks for a terminal quote with the
+expired contract's underlying, index identity and quote currency. A run
+without a compatible price requires an explicit settlement event.
 
 ## Endpoint Configuration
 

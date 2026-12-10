@@ -29,7 +29,9 @@ def snapshot_marks(tape: PreparedOptionTape, snapshot_idx: int) -> Dict[str, flo
 
 def snapshot_underlyings(tape: PreparedOptionTape, snapshot_idx: int) -> Dict[str, float]:
     rows = tape.snapshot_slice(snapshot_idx)
-    out = {}
+    prices_by_symbol = {}
+    prices_by_underlying = {}
+    identities_by_underlying = {}
     registry = tape.registry.by_symbol
     for idx in range(rows.start, rows.stop):
         symbol = tape.instrument_id[idx]
@@ -39,9 +41,17 @@ def snapshot_underlyings(tape: PreparedOptionTape, snapshot_idx: int) -> Dict[st
             if np.isfinite(tape.index_price[idx])
             else tape.forward_price[idx]
         )
-        out[instrument.underlying_id] = price
-        out[symbol] = price
-    return out
+        underlying = instrument.underlying_id
+        identities_by_underlying.setdefault(underlying, set()).add(
+            (instrument.underlying_index_id, instrument.quote_currency)
+        )
+        prices_by_underlying[underlying] = price
+        prices_by_symbol[symbol] = price
+    aliases = {
+        underlying: price for underlying, price in prices_by_underlying.items()
+        if len(identities_by_underlying[underlying]) == 1
+    }
+    return {**aliases, **prices_by_symbol}
 
 
 def build_option_result(
@@ -430,7 +440,7 @@ def _normalize_underlying_prices(
         }
         base = pd.Series(
             [
-                _snapshot_underlying_price(tape, i, eligible_symbols)
+                snapshot_underlying_price(tape, i, eligible_symbols)
                 for i in range(tape.snapshot_count)
             ],
             index=tape_index,
@@ -508,7 +518,7 @@ def _mark_lookup(tape: PreparedOptionTape) -> Dict[tuple[int, str], float]:
     return out
 
 
-def _snapshot_underlying_price(
+def snapshot_underlying_price(
     tape: PreparedOptionTape, snapshot_idx: int, eligible_symbols: set[str],
 ) -> float:
     rows = tape.snapshot_slice(snapshot_idx)

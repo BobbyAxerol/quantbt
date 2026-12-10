@@ -453,3 +453,61 @@ def test_option_hedge_requires_fx_for_explicit_underlying_currency():
             packages=[_package(START, "entry")], underlying=prices,
             hedge_policy=OptionHedgeConfig(underlying_price_currency="JPY"),
         )
+
+
+def _eur_companion(clock, *, price):
+    instrument = replace(OPTION, symbol="OTHER-EUR", quote_currency="EUR", premium_currency="EUR",
+                         settlement_currency="EUR")
+    quote = {**_quote(clock, instrument), "quote_currency": "EUR", "settlement_currency": "EUR",
+             "index_price": price, "forward_price": price, "sequence_id": 2}
+    return instrument, quote
+
+
+@pytest.mark.parametrize("prepared", [False, True])
+@pytest.mark.parametrize("risk_sensitive", [False, True])
+def test_option_closeout_uses_held_contract_index_and_quote_currency(prepared, risk_sensitive):
+    from quantbt import OptionFeeSchedule
+
+    capital = 2900. if risk_sensitive else 115.
+    margin = replace(MARGIN, short_option_margin_rate=.02) if risk_sensitive else MARGIN
+    fees = None if risk_sensitive else OptionFeeSchedule("usd-literal", "USD", taker_rate=.0001, cap_premium_fraction=0.)
+    mark, price = (300., 150_000.) if risk_sensitive else (110., 100_000.)
+    initial = {**_quote(START), "index_price": 100_000., "forward_price": 100_000.}
+    last = {**_quote(END, mark=mark), "index_price": price, "forward_price": price, "sequence_id": 1}
+    sibling, foreign = _eur_companion(END, price=50_000.)
+    specs = (OPTION, sibling)
+    registry = OptionInstrumentRegistry.from_iterable(specs)
+    for quotes in ([initial, last], [initial, last, foreign], [foreign, last, initial]):
+        cache = OptionPreparedRunCache.from_chain(pd.DataFrame(quotes), registry) if prepared else None
+        result = _engine(quotes, [_package(START, "short", side=OrderSide.SELL)], specs=specs,
+                         capital=capital, margin=margin, prepared_cache=cache,
+                         fee_schedule=fees, conversion_rates={"EUR": 2.})
+        assert result.liquidated
+        expected_fee = 0. if risk_sensitive else 10.
+        assert [(fill.signed_qty, fill.price, fill.fee) for fill in result.fills] == [
+            (-1., 100., expected_fee), (1., 100., expected_fee),
+        ]
+        assert result.equity.iloc[-1] == result.cash_report["USD"].iloc[-1] == capital - 2. * expected_fee
+        assert result.positions.iloc[-1].eq(0.).all()
+
+
+@pytest.mark.parametrize("prepared", [False, True])
+def test_legacy_option_expiry_requires_terminal_index_in_the_contract_quote_currency(prepared):
+    receipt = START + 11
+    usd = {**_quote(receipt), "index_price": 101_125., "forward_price": 101_125., "sequence_id": 1}
+    sibling, eur = _eur_companion(receipt, price=50_562.5)
+    specs = (LONG, OPTION, sibling)
+    registry = OptionInstrumentRegistry.from_iterable(specs)
+
+    def run(rows):
+        cache = OptionPreparedRunCache.from_chain(pd.DataFrame(rows), registry) if prepared else None
+        return _engine(rows, [_package(START, "entry", LONG)], specs=specs, prepared_cache=cache,
+                       settle_expired=True, conversion_rates={"EUR": 2.})
+
+    assert run([_quote(START, LONG), usd]).equity.iloc[-1] == 1025.
+    result = run([_quote(START, LONG), usd, eur])
+    assert result.settlements_report["cashflow"].tolist() == [125.]
+    assert result.equity.iloc[-1] == 1025.
+    assert result.metadata["settlement_certified"] is False
+    with pytest.raises(ValueError, match="no compatible USD settlement price"):
+        run([_quote(START, LONG), eur])

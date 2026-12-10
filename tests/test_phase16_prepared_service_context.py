@@ -722,3 +722,24 @@ def test_nautilus_portfolio_separates_requested_and_applied_slippage(tmp_path):
     assert not exported["custom_slippage_applied_to_nautilus"]
     manifest = json.loads((bundle / "run_manifest.json").read_text())
     assert manifest["effective_execution"] == exported
+
+
+def test_nautilus_weight_targets_ignore_unapplied_generic_costs():
+    pytest.importorskip("nautilus_trader")
+    index = pd.date_range("2026-02-01T06:00Z", periods=6, freq="h")
+    symbol = "BTCUSDT-PERP.BINANCE"
+    data = {symbol: _close_market(index, [100., 100., 125., 110., 105., 105.]).assign(volume=1000.)}
+    positions = pd.DataFrame({symbol: [0., .5, .5, .5, .5, 0.]}, index=index)
+
+    def run(fee, bps):
+        return QuantBTEndpoint.portfolio(
+            backend="nautilus", sizing="target_weight", initial_capital=1000., alloc_per_trade=500.,
+            leverage=1., use_funding=False, fee_rate=fee, slippage_bps=bps,
+        ).simulate(data=data, positions=positions)
+
+    result, bumped = run(0., 0.), run(.01, 100.)
+    pd.testing.assert_frame_equal(result.metadata["portfolio_target_units"], bumped.metadata["portfolio_target_units"])
+    pd.testing.assert_series_equal(result.equity, bumped.equity)
+    assert [(fill.signed_qty, fill.price) for fill in result.fills[:2]] == [(5., 100.), (-.5, 125.)]
+    assert result.metadata["portfolio_target_source"] == "native_close_targets_zero_cost_reference"
+    assert result.equity.iloc[-1] == pytest.approx(1033.2675108)

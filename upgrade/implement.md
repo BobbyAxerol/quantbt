@@ -86853,7 +86853,9 @@ Xuất `intake.json`, route/source map, `scope.json`, expected/diff register,
 artifact manifest và independent scope review. Exit do maintainer chấp
 thuận source/import đã xác minh, scope mandatory/optional/refusal theo từng
 profile, các gap gắn owner/phase, budget và biên nhận cleanup. Source review
-lần này chưa là P00 exit. [Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
+lần này chưa là P00 exit. Biên nhận trước P00 đã được cập nhật theo
+[lượt rà và đóng lỗi endpoint](#next07-public-endpoint-companion-review-007).
+[Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
 [Capability matrix](../docs/contracts/generated_product_compatibility.md).
 
 <a id="mac-v05-p01"></a>
@@ -90755,3 +90757,57 @@ và **13.812 inode** trống, giữ và kiểm hash **159** tệp. Sáu mục c�
 gói đạt exit local. CI trên SHA ứng viên và các claim venue/paper/live
 giữ cổng nghiệm thu riêng.
 [Cleanup receipt](../.maturin/next-07/financial-clock-reporting-fixes-006/cleanup.json).
+
+<a id="next07-public-endpoint-companion-review-007"></a>
+
+#### NEXT-07 · Rà endpoint và tài liệu trước bàn giao MAC P00 · 2026-12-10
+
+**Goal và phạm vi đã duyệt.** Đối chiếu API công khai, chủ sở hữu dữ liệu
+và quyền ghi sổ với tài liệu rồi xử lý phát hiện trong cùng lượt.
+Baseline `f96b4367a5935a51c8db4afac850511f837e2d2f`, tree
+`fcf2ec27fa096d1d97f939c048ba1e52e6cebfb3`. Kiểm 50 method theo chín
+nhóm, gồm chuẩn bị, signal/legacy, intrabar/BAR1M, explicit/replay,
+structured, portfolio/package/options, WFO, dispatch/report và
+capabilities. So với `v1.3.0` và baseline bằng công cụ kiểm chữ ký.
+Kiểm refs dev, Q121, RI, OMA, hội tụ và MAC qua merge base. Hội tụ và
+MAC có phần riêng trong unified plan. Gói này ghi `LOCAL_PASS_SCOPED`.
+[Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Audit R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md) ·
+[MAC P00](#mac-v05-p00) ·
+[Endpoint census](../.maturin/next-07/public-endpoint-companion-fixes-007/endpoint-doc-census.json) ·
+[Refs và inventory](../.maturin/next-07/public-endpoint-companion-fixes-007/inventory.json).
+
+| Owner và điểm giao | Phát hiện và exit đã đạt |
+| --- | --- |
+| **OMA/Q121 · Option fee và maintenance** | Quote EUR của mã ngoài vị thế dùng chung underlying làm phí thanh lý USD **10 → 5** và NAV **95 → 100**. Ở ca nhạy maintenance, nó bỏ thanh lý và để NAV **2.700** thay vì đóng hết tại **2.900**. Margin ưu tiên giá theo mã đang giữ. Phí thanh lý lấy đúng index của quote dùng để đóng. Direct/prepared đạt cùng oracle cả khi đảo dòng. Alias chung chỉ có hiệu lực khi index ID và đồng quote nhất quán. |
+| **OMA/Q121 · Settlement research** | Quote EUR trong snapshot cuối từng thay giá chỉ số USD và biến payoff **125 → 0**. Kết quả đã giữ **125 USD**, NAV **1.025**. Khi snapshot cuối thiếu giá đúng underlying, index ID và đồng quote, route báo `OPTION_LEGACY_SETTLEMENT_PRICE_MISSING`. Hợp đồng settlement có chứng từ tiếp tục theo profile hiện hành. [Options](../docs/options_p0_containment.md) |
+| **Q121/OMA · Nautilus signal funding** | Rate **1%** hoặc funding nhúng từng được nhận dù route không có posting. Route từ chối bằng `NAUTILUS_SIGNAL_FUNDING_UNSUPPORTED` trước matching. Ca zero/off chạy và ghi rõ `no_funding_postings`. [Nautilus](../docs/endpoint.md#nautilus-support-matrix) |
+| **Q121/MAC · Nautilus weight reference** | Chỉ bật 100 bps generic đã đổi lệnh giảm tại **125** từ **0,50 → 0,52 lot** qua NAV của reference. Route giờ dùng reference close zero-cost, giữ đúng **0,50** và NAV **1.033,2675108** khi chỉ đổi phí/trượt giá generic. Phí và giá khớp thực do Nautilus ghi. `portfolio_target_source` công bố contract của phần tính target. [Portfolio](../docs/portfolio_engine_v3.md#phase-11d---nautilus-validation) |
+| **Q121/OMA · Input và calendar** | Options từng nhận signal, prepared bars và hai nguồn chain. Signal từng nhận option packages, prepared handle hoặc hai mã. Runtime từ chối các input không có owner. Lịch ở V4/V5 prepared lệch **1 ns** nay bị từ chối trên Python/Rust. Lịch trùng instant ở timezone khác vẫn khớp **1 @90**, fee **0,09**. [Endpoint](../docs/endpoint.md) |
+| **Q121/RI · Tài liệu** | Sửa hướng dẫn Nautilus đã cũ, một anchor Phase 16.7 bị gãy và một ví dụ portfolio lỗi cú pháp. Kiểm link/fragment toàn cây `docs/` đạt. **163** khối Python ở chín tài liệu public qua parse. **50** chữ ký endpoint đạt kiểm tương thích. |
+
+**Nghiệm thu cài mới.** Core wheel trực tiếp và dựng từ sdist cùng
+SHA-256 `a40506f8b6461a8dd191cb7ba9c7d5a948ab968c8ec5a8620703ef48f68e3f68`.
+ELF `493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921`.
+Mỗi bản đạt **1.906/1.906** hồi quy, **377/377** ca trọng tâm,
+**40** đối chứng đầu vào/ledger và **22** đối chứng BTC 1m HMD. Roster có
+V4/V5, OCO/TP/SL, BAR1M, funding/restore, FillReplay, Options, Nautilus,
+portfolio/basket/arbitrage, APF, RI và WFO. Lượt audit đầu dùng sai tên
+tham số trong fixture Nautilus. Giữ log và chạy lại trên bản gốc sau sửa
+fixture trước khi kết luận.
+[Qualification](../.maturin/next-07/public-endpoint-companion-fixes-007/qualification.json) ·
+[Probe trước sửa](../.maturin/next-07/public-endpoint-companion-audit-007/direct-probe_confirmed.json) ·
+[Probe sau sửa](../.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-probe_confirmed.json) ·
+[JUnit direct](../.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-controls.xml) ·
+[JUnit sdist](../.maturin/next-07/public-endpoint-companion-fixes-007/candidate/rebuilt-controls.xml).
+
+**Budget, cleanup và bàn giao.** Một slot `primus-build` 3 CPU,
+6–8 GiB RAM. Trần đĩa tăng 512 MiB audit, 1 GiB sửa, dự phòng 5 GiB
+cùng 100.000 inode. Đã kiểm lại **110** tệp và thu hồi hai scratch.
+Quan sát tăng **191.422.464 byte** và **9.562 inode** trống. Guide MAC
+V0.5 khớp hash `0d63fa59509168379cd0f411e2a36edd1e01b71efbde416b3b541da2be73ce33`.
+Mốc này làm đầu vào P00 cho route map và việc chọn base. Nautilus weight
+giữ scope reference target, còn venue/paper/live và quyết định phát hành
+theo evidence riêng. CI và exit P00 giữ trạng thái chờ.
+[Cleanup receipt](../.maturin/next-07/public-endpoint-companion-fixes-007/cleanup.json).
