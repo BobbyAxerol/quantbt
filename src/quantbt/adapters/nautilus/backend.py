@@ -4,6 +4,7 @@ NautilusTrader backend adapter.
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 from decimal import Decimal, ROUND_DOWN
 from math import isfinite
@@ -282,6 +283,18 @@ class NautilusBacktestEngine:
             )
         )
 
+        portfolio_admission = None
+        if _resolve_market_targets:
+            bar_counts = Counter(
+                int(timestamp) for calendar in bars_by_instrument.values()
+                for timestamp in calendar.as_unit("ns").asi8 if int(timestamp) in package_orders
+            )
+            portfolio_admission = (
+                bar_counts,
+                (params or {}).get("portfolio_mode") == "market_neutral",
+                Decimal(str(self.config.leverage)),
+                Decimal(str((params or {}).get("portfolio_close_admission", {}).get("maintenance_ratio", 0.0))),
+            )
         package_order_map = build_nautilus_package_order_table(orders, instrument_ids=instrument_ids)
         if quantities is not None:
             package_order_map["native_lot_quantity"] = [str(quantity) for quantity in quantities]
@@ -293,8 +306,9 @@ class NautilusBacktestEngine:
             starting_balances=[nt.Money(self.config.starting_balance, nt.USDT)],
             fee_model=nt.MakerTakerFeeModel(),
             bar_execution=True,
-            # Same-clock protection and FOK use actual fills from earlier submissions.
-            use_message_queue=not legacy_parents and depth_admission is None and not any(
+            **({"default_leverage": Decimal(str(self.config.leverage))} if _resolve_market_targets else {}),
+            # A reduction must settle before the portfolio can use the released margin.
+            use_message_queue=not _resolve_market_targets and not legacy_parents and depth_admission is None and not any(
                 order.metadata.get("depth_status") == "native_lifecycle"
                 or (order.reduce_only and order.tif is TimeInForce.FOK)
                 or projected_conditional_immediate(order)
@@ -326,6 +340,7 @@ class NautilusBacktestEngine:
             ),
             depth_admission=depth_admission,
             target_constraints=target_constraints,
+            portfolio_admission=portfolio_admission,
         )
         primary_error=None;completed_result=None
         try:
@@ -367,6 +382,7 @@ class NautilusBacktestEngine:
                 positions_report=positions_report,
                 symbols=instrument_symbols,
                 initial_capital=self.config.starting_balance,
+                leverage=self.config.leverage if _resolve_market_targets else 1.,
                 closes=close_map,
                 execution_facts=strategy.execution_recorder.freeze(),
                 metadata={
@@ -566,10 +582,14 @@ class NautilusBacktestEngine:
             resolve_market_targets: bool = False
 
         class QuantBTPackageStrategy(nt.Strategy):
-            def __init__(self, config: QuantBTPackageConfig, *, depth_admission=None, target_constraints=None):
+            def __init__(self, config: QuantBTPackageConfig, *, depth_admission=None, target_constraints=None,
+                         portfolio_admission=None):
                 super().__init__(config)
                 self.depth_admission = depth_admission
                 self.target_constraints = target_constraints or {}
+                self.portfolio_admission = portfolio_admission
+                self.latest_closes = {}
+                self.close_targets = []
                 self.instrument_ids = [nt.InstrumentId.from_str(value) for value in config.instrument_ids]
                 self.bar_types = [nt.BarType.from_str(value) for value in config.bar_types.values()]
                 self.package_orders = {}
@@ -607,15 +627,74 @@ class NautilusBacktestEngine:
                     self.subscribe_bars(bar_type)
 
             def on_bar(self, bar):
-                instrument_id = bar.bar_type.instrument_id
-                key = (int(bar.ts_event), str(instrument_id))
+                key = (int(bar.ts_event), str(bar.bar_type.instrument_id))
+                if self.config.resolve_market_targets:
+                    self._on_target_close(key, bar.close.as_decimal())
+                    return
                 for item in self.package_orders.pop(key, ()):
-                    instrument = self.instruments[key[1]]
-                    if self.config.resolve_market_targets:
-                        item = self._resolve_market_target(key[0], item, instrument, bar.close.as_decimal())
-                        if item is None:
-                            continue
                     self._submit_package_order(item)
+
+            def _on_target_close(self, key, close):
+                timestamp, instrument_id = key
+                self.latest_closes[instrument_id] = close
+                remaining, neutral, leverage, maintenance = self.portfolio_admission
+                if timestamp not in remaining:
+                    return
+                self.close_targets.extend(self.package_orders.pop(key, ()))
+                remaining[timestamp] -= 1
+                if remaining[timestamp]:
+                    return
+                del remaining[timestamp]
+                growth = []
+                for item in self.close_targets:
+                    instrument = self.instruments[item["instrument_id"]]
+                    order = self._resolve_market_target(timestamp, item, instrument, self.latest_closes[item["instrument_id"]])
+                    if order is None:
+                        continue
+                    if order["reduce_only"]:
+                        self._submit_package_order(order)
+                    else:
+                        growth.append((order, self.resolved_market_targets[-1]))
+                self.close_targets.clear()
+                if not growth:
+                    return
+                reason = self._portfolio_growth_refusal(growth, neutral, leverage, maintenance)
+                for order, receipt in growth:
+                    if reason is None:
+                        self._submit_package_order(order)
+                    else:
+                        receipt.update(submitted_signed_qty=0., refusal=reason)
+                        self._refuse_order(order, reason, "portfolio_close_admission")
+
+            def _portfolio_growth_refusal(self, growth, neutral, leverage, maintenance):
+                account = self.portfolio.account(nt.BINANCE_VENUE)
+                equity = account.balance_total(nt.USDT).as_decimal()
+                positions = {}
+                for key, instrument in self.instruments.items():
+                    active = self.cache.positions_open(instrument_id=instrument.id)
+                    positions[key] = sum(
+                        (p.quantity.as_decimal() if p.side == nt.PositionSide.LONG else -p.quantity.as_decimal()
+                         for p in active), Decimal(0),
+                    )
+                    for position in active:
+                        mark = instrument.make_price(self.latest_closes[key])
+                        equity += position.unrealized_pnl(mark).as_decimal()
+                fees = Decimal(0)
+                gross_before = dict(positions)
+                for order, _ in growth:
+                    key = order["instrument_id"]
+                    quantity = Decimal(order["qty"])
+                    positions[key] += quantity if order["side"] == "buy" else -quantity
+                    fees += quantity * self.latest_closes[key] * self.instruments[key].taker_fee
+                if neutral and not (min(positions.values()) < 0 < max(positions.values())):
+                    return "market_neutral_requires_both_sides"
+                gross = sum(max(abs(quantity), abs(gross_before[key])) * self.latest_closes[key]
+                            for key, quantity in positions.items() if quantity or gross_before[key])
+                if equity - fees < gross / leverage:
+                    return "insufficient_initial_margin"
+                if equity - fees <= gross * maintenance:
+                    return "insufficient_maintenance_margin"
+                return None
 
             def _submit_package_order(self, item):
                 parent = item["parent_key"]

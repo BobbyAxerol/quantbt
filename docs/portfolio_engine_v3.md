@@ -332,6 +332,21 @@ native portfolio `target_units_report`, not directly from raw signals. This
 means `market_neutral`, `directional`, and `equal_weight` transforms are applied
 before the third-party validation run.
 
+On the close-bar profile, observed closes drive target IOC attempts. Each
+active target is compared with actual Nautilus positions at the next observed
+close, so a rejected or partial attempt can be retried while the target still
+applies. Targets backed by an explicit depth forecast and Candle V1/V2 use
+target transitions. The close-bar growth check uses gross notional, declared
+account leverage, maintenance and taker fees. Completed reductions release
+margin before this check.
+
+For `market_neutral`, a growth batch must retain both position signs after
+lot quantization and minimum-size checks. Native IOC matching can still
+produce unequal fills. The result's `portfolio_net_notional` series gives
+the actual residual exposure at each close. The validation report counts
+executions from retained receipts and marks fill evidence unavailable when
+the count cannot be established.
+
 Validation targets:
 
 - order and fill count;

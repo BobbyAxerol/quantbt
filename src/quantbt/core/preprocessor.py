@@ -193,7 +193,7 @@ def _require_matching_prepared_field(field, cached, values):
         raise ValueError(f"prepared market arrays contradict raw market data ({field})")
 
 
-def require_matching_prepared_overlay(prepared, *, highs, lows, funding, sanitize_ranges=True):
+def require_matching_prepared_overlay(prepared, *, highs, lows, funding, sanitize_ranges=True, funding_event_mask=None):
     """Verify fields supplied alongside a snapshot that owns the close prices."""
     idx, symbols = prepared.idx, list(prepared.symbols)
     if highs is not None or lows is not None:
@@ -227,7 +227,8 @@ def require_matching_prepared_overlay(prepared, *, highs, lows, funding, sanitiz
     if funding is not None:
         values = np.column_stack([funding[symbol].fillna(0).to_numpy() for symbol in symbols])
         _require_matching_prepared_field("funding", prepared.funding, values)
-        _require_matching_prepared_field("is_funding_bar", prepared.is_funding_bar, make_funding_mask(idx))
+        expected_mask = make_funding_mask(idx) if funding_event_mask is None else funding_event_mask
+        _require_matching_prepared_field("is_funding_bar", prepared.is_funding_bar, expected_mask)
 
 
 def prepare_funding(

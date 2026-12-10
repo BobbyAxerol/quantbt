@@ -4877,7 +4877,12 @@ class QuantBTEndpoint:
             frames, marks, volume_sources = _prepare_nautilus_close_bars(
                 data if closes is None else None, close_map, high_map, low_map, symbol_list, idx,
             )
+            resolve_targets = not is_native_candle_profile(self.config.execution_contract)
+            maintain_targets = resolve_targets and self.config.nautilus_depth_config is None
+            from .core.portfolio import normalize_portfolio_mode
+
             orders = _build_portfolio_orders_from_target_units_for_nautilus(
+                maintain_targets=maintain_targets,
                 target_units=target_units,
                 market_frames=frames,
                 symbols=symbol_list,
@@ -4890,19 +4895,27 @@ class QuantBTEndpoint:
                 symbols=symbol_list,
                 params={
                     "input_mode": "portfolio_matrix",
-                    "portfolio_mode": self.config.portfolio_mode,
+                    "portfolio_mode": normalize_portfolio_mode(self.config.portfolio_mode),
+                    "portfolio_target_policy": "maintain_at_observed_close" if maintain_targets else "target_transitions",
                     "portfolio_target_units": target_units,
                     "package_target_units": target_units,
                     "order_count_input": len(orders),
                     "nautilus_bar_volume_source": volume_sources,
                     "nautilus_funding_policy": "no_funding_postings",
                 },
-                resolve_market_targets=not is_native_candle_profile(self.config.execution_contract),
+                resolve_market_targets=resolve_targets,
                 target_constraints=native_reference.metadata["quantity_constraints"],
             )
             result.returns = pd.Series(capital_prefix_returns(result.equity.to_numpy(dtype=np.float64)),
                                        index=result.equity.index, name=result.returns.name)
             result.metadata["return_contract"] = POSITIVE_CAPITAL_PREFIX
+            if resolve_targets:
+                quantities = result.positions.to_numpy(dtype=float)
+                observed_marks = result.closes.to_numpy(dtype=float)
+                result.metadata["portfolio_net_notional"] = pd.Series(
+                    (quantities * observed_marks).sum(axis=1), index=result.equity.index,
+                    name="net_notional",
+                )
             result.metadata["engine"] = "nautilus_portfolio_matrix"
             result.metadata["native_portfolio_reference_final_equity"] = float(native_reference.equity.iloc[-1])
             from .reporting import build_portfolio_nautilus_validation_report
@@ -5009,6 +5022,17 @@ class QuantBTEndpoint:
             run_params.setdefault("nautilus_depth_enabled", False)
 
         config = self.config.nautilus_config
+        if resolve_market_targets:
+            config = replace(
+                config or NautilusBackendConfig(timeframe=str(self.config.metadata.get("timeframe", "1h"))),
+                leverage=self.config.account.leverage,
+            )
+            run_params["portfolio_close_admission"] = {
+                "model": "gross_cross_at_observed_close",
+                "leverage": config.leverage,
+                "maintenance_ratio": self.config.account.maintenance_ratio,
+                "matching": "native_ioc_best_effort",
+            }
         if config is None:
             config = NautilusBackendConfig(
                 instrument_id=symbols[0],
@@ -7056,6 +7080,8 @@ def _build_portfolio_orders_from_target_units_for_nautilus(
     market_frames: FrameMap,
     symbols,
     tag: str,
+    *,
+    maintain_targets: bool = False,
 ) -> tuple[OrderIntent, ...]:
     idx = _ensure_utc_index(target_units.index)
     target = target_units.copy()
@@ -7066,17 +7092,19 @@ def _build_portfolio_orders_from_target_units_for_nautilus(
             raise ValueError(f"target_units missing symbol {symbol!r}")
         prev = 0.0
         execution_index = market_frames[symbol].index.intersection(idx[1:])
+        has_target = False
         for ts, value in target[symbol].reindex(execution_index).fillna(0.0).items():
             current = float(value)
             delta = current - prev
-            if abs(delta) > 1e-12:
+            has_target = has_target or abs(current) > 1e-12
+            if abs(delta) > 1e-12 or (maintain_targets and has_target):
                 orders.append(
                     OrderIntent(
                         timestamp=ts,
                         symbol=symbol,
                         side=OrderSide.BUY if delta > 0.0 else OrderSide.SELL,
                         order_type=OrderType.MARKET,
-                        qty=abs(delta),
+                        qty=abs(delta) or abs(current) or 1.,
                         tif=TimeInForce.IOC,
                         reduce_only=current == 0.0,
                         tag=tag,

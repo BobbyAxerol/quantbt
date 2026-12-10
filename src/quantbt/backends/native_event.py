@@ -127,7 +127,6 @@ from ..core.preprocessor import (
     PreparedMarketArrays,
     align_portfolio_prices,
     align_series,
-    build_event_market_arrays,
     build_tradable_matrix,
     native_market_core_key,
     prepare_funding,
@@ -3301,16 +3300,21 @@ class NativeEventBackend:
         return prepared
 
     def _bind_raw_prepared_market(self, market, idx, symbols, closes, highs, lows, funding_rate):
+        from ..preparation.native_event import _requested_funding_mask, build_event_market_with_funding
+
         if not closes:
-            funding = None
+            funding, events = None, None
             if funding_rate is not None:
-                funding = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbols, idx)
-            require_matching_prepared_overlay(market, highs=highs, lows=lows, funding=funding)
+                effective = funding_rate if self.config.use_funding else 0.0
+                funding = prepare_funding(effective, symbols, idx)
+                events, _ = _requested_funding_mask(effective, symbols, idx)
+            require_matching_prepared_overlay(
+                market, highs=highs, lows=lows, funding=funding, funding_event_mask=events,
+            )
             return
-        funding = prepare_funding(
-            funding_rate if self.config.use_funding and funding_rate is not None else 0.0, symbols, idx,
+        observed = build_event_market_with_funding(
+            symbols, idx, closes, highs, lows, funding_rate=funding_rate, use_funding=self.config.use_funding,
         )
-        observed = build_event_market_arrays(symbols, idx, closes, highs, lows, funding)
         require_matching_prepared_market(
             market, observed, highs=highs is not None, lows=lows is not None, funding=funding_rate is not None,
         )

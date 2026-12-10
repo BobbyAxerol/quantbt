@@ -205,6 +205,7 @@ def liquidate_option_positions(
     fee_rate: float = 0.0,
     fee_resolver: Optional[Callable[[Fill, OptionInstrumentSpec], Optional[OptionFeeResult]]] = None,
     quote_timestamp_ns: Optional[int] = None,
+    valuation_marks: Optional[Dict[str, float]] = None,
 ) -> OptionLiquidationAudit:
     """Liquidate all option positions with adverse bid/ask prices if breached."""
     timestamp_ns = index(timestamp_ns)
@@ -213,9 +214,10 @@ def liquidate_option_positions(
         raise ValueError("liquidation quote_timestamp_ns must be at or before the decision timestamp")
     validate_margin_requirement(margin_requirement, reporting_currency)
     finite_number(fee_rate, "liquidation fee_rate", minimum=0.0)
+    bbo_marks = _marks_from_bbo(bid_prices, ask_prices)
     equity_before = ledger.equity(
         conversion_rates=conversion_rates,
-        marks=_marks_from_bbo(bid_prices, ask_prices),
+        marks=bbo_marks if valuation_marks is None else valuation_marks,
         instruments=instruments,
         reporting_currency=reporting_currency,
     )
@@ -294,7 +296,7 @@ def liquidate_option_positions(
         )
     equity_after = preview.equity(
         conversion_rates=conversion_rates,
-        marks=_marks_from_bbo(bid_prices, ask_prices),
+        marks=bbo_marks,
         instruments=instruments,
         reporting_currency=reporting_currency,
     )
@@ -302,6 +304,7 @@ def liquidate_option_positions(
     ledger.positions = preview.positions
     ledger.fees = preview.fees
     ledger.realized_pnl = preview.realized_pnl
+    ledger.margin_locked = dict.fromkeys(preview.margin_locked, 0.0)
     ledger.events = preview.events
     return OptionLiquidationAudit(
         breached=True,
@@ -349,8 +352,14 @@ def _underlying_price(instrument: OptionInstrumentSpec, underlying_prices: Dict[
 
 
 def _marks_from_bbo(bid_prices: Dict[str, float], ask_prices: Dict[str, float]) -> Dict[str, float]:
-    symbols = set(bid_prices).union(ask_prices)
-    return {symbol: 0.5 * (_positive_map_value(bid_prices, symbol, "bid") + _positive_map_value(ask_prices, symbol, "ask")) for symbol in symbols}
+    marks = {}
+    for symbol in sorted(set(bid_prices) | set(ask_prices)):
+        bid = _positive_map_value(bid_prices, symbol, "bid")
+        ask = _positive_map_value(ask_prices, symbol, "ask")
+        if bid > ask:
+            raise ValueError(f"crossed liquidation quote for {symbol}: bid must be <= ask")
+        marks[symbol] = bid + (ask - bid) / 2
+    return marks
 
 
 def _positive_map_value(values: Dict[str, float], key: str, label: str) -> float:

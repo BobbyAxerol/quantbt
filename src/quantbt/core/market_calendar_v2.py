@@ -228,6 +228,7 @@ class MarketExecutionViewV2:
     stale: np.ndarray
     tradable: np.ndarray
     market_fingerprint: str
+    funding_schedule_declared: bool = False
 
 
 @dataclass(slots=True)
@@ -251,11 +252,12 @@ class PreparedMarketHandleV2:
     source_rows: Mapping[str, int]
     allocation_id: int
     capability_witness: object = None
+    funding_schedule_declared: bool = False
     _closed: bool = field(default=False, init=False, repr=False)
 
     def __setattr__(self, name, value):
-        if name == "capability_witness" and hasattr(self, name):
-            raise AttributeError("prepared capability witness is immutable; prepare a new market handle")
+        if name in ("capability_witness", "funding_schedule_declared") and hasattr(self, name):
+            raise AttributeError(f"prepared {name} is immutable; prepare a new market handle")
         object.__setattr__(self, name, value)
 
     def __setstate__(self, state):
@@ -266,6 +268,7 @@ class PreparedMarketHandleV2:
             raise ContractError("SCHEMA_VERSION_MISMATCH", "prepared_market_pickle", "expected trusted V2 slot state")
         values = dict(state[1])
         values.setdefault("capability_witness", None)
+        values.setdefault("funding_schedule_declared", False)
         values.setdefault("_closed", False)
         if set(values) != {f.name for f in fields(self)}:
             raise ContractError("SCHEMA_VERSION_MISMATCH", "prepared_market_pickle", "unknown or incomplete market state")
@@ -379,6 +382,7 @@ class PreparedMarketHandleV2:
             stale=self.stale,
             tradable=self.tradable,
             market_fingerprint=self.fingerprint,
+            funding_schedule_declared=self.funding_schedule_declared,
         )
 
     def metadata(self) -> dict[str, object]:
@@ -581,6 +585,11 @@ def prepare_market_handle_v2(
         mappings=maps,
         arrays=arrays,
     )
+    funding_schedule_declared = any(
+        {"funding_event_mask", "funding_event"}.intersection(frame.columns) for frame in frames.values()
+    )
+    if funding_schedule_declared:
+        fingerprint = sha256(f"{fingerprint}:explicit-funding-mask".encode()).hexdigest()
     if cache is not None:
         cached = cache.get(fingerprint)
         if cached is not None:
@@ -602,6 +611,7 @@ def prepare_market_handle_v2(
         fingerprint=fingerprint,
         source_rows={symbol: int(len(frame)) for symbol, frame in frames.items()},
         allocation_id=_ALLOCATION_SEQUENCE,
+        funding_schedule_declared=funding_schedule_declared,
     )
     return cache.put(handle) if cache is not None else handle
 

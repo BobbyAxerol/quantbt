@@ -90265,3 +90265,51 @@ route hiện có và ghi lại từng exit. Đóng debt bằng đối chứng v�
 trên hai wheel, kiểm lỗi bất biến, rollback theo artifact và các test
 chịu ảnh hưởng. Việc nghiệm thu CI gắn với SHA/tree của ứng viên sửa.
 [Cleanup](../.maturin/next-07/independent-endpoint-domain-audit-002/cleanup.json).
+
+<a id="next07-independent-endpoint-domain-fixes-002"></a>
+
+#### NEXT-07 · Đóng tám mục options, portfolio Nautilus và funding · 2026-12-10
+
+**Goal và scope được duyệt.** Sửa trọn gói tám mục của
+[lượt rà trước](#next07-independent-endpoint-domain-audit-002) từ `94c3da7ee37fd8800aa81fd118906a8b48f068e8`.
+OMA/Q121 giữ owner quyết định và ghi sổ options. Q121/MAC giữ owner
+target, admission và vị thế portfolio. Q121/RI giữ clock funding và
+đọc lại chứng cứ. Cùng endpoint, package version và native ELF.
+[Guide Q121 §§07–13](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-07) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Options](../docs/options_p0_containment.md#margin-and-liquidation) ·
+[Portfolio Nautilus](../docs/portfolio_engine_v3.md#phase-11d---nautilus-validation) ·
+[Funding V4/V5](../docs/ohlcv_execution.md).
+
+| Mục | Exit kiểm trên hai bản cài |
+| --- | --- |
+| Options · mark và giá thực thi | Short **1 @100**, mark **106**, equity **96** dưới MM **100,7**. Ask **100/104** đóng hết, cash lần lượt **102/98**. Mark **102** khỏe và chế độ tắt liquidation giữ nguyên vị thế đúng hợp đồng. |
+| SDK options · BBO và lock | BBO chéo ở một trong hai vị thế hoặc quote thuộc tương lai làm toàn bộ ledger giữ nguyên. Hai fill hợp lệ có phí tổng **0,38**, cash **1,62**, vị thế flat và margin lock **36 → 0**. |
+| Portfolio close-bar · leverage | Vốn **102**, gross **300**, ca **1x** chặn và ca **20x** mở ba lot. Ca đang giữ long qua mark **100 → 90** từ chối tăng vị thế, lệnh đóng vẫn khớp. Với HMD BTC, gross **2.243,913** trên vốn **200**, ca **1x** giữ **200**, ca **20x** còn **198,41233172** sau hai fill và phí. |
+| Portfolio close-bar · neutral và target | Cùng cutoff, lot step **1/2** chặn entry một phía, NAV **1.000**. Step **1/1** khớp hai chân. Với minimum **150**, target giữ nguyên qua close **100 → 160** được thử lại theo vị thế đã khớp. Sau thoát ở **180**, NAV **1.019,9388**. Target đã rút giữ flat. Profile depth khai báo và Candle V1/V2 giữ cadence transition. IOC khớp theo native, residual được xuất dưới `portfolio_net_notional`. |
+| Readback | Bằng chứng ledger empty xuất **0 fill**, mất retention xuất `unavailable`. Hai fill đi qua đọc nguội vẫn là **2**. Phép so sánh partial dựa trên native order ID khi giữ đủ receipt. |
+| Funding V4/V5 | Direct/prepared, Python/Rust giữ đúng event **08:00** kể cả rate 0. Frame khai **07:00** hoặc khai rỗng trong khi request có **08:00** đều bị từ chối trước execution. Series explicit rỗng sinh 0 receipt. Tape sparse và legacy cho expense **10/20** theo lịch tương ứng. Market cache giữ khác biệt giữa lịch rỗng đã khai và lịch vắng mặt. Overlay chống trôi clock khi dùng lại arrays. |
+
+**Exit local · `LOCAL_PASS_SCOPED`.** Direct wheel và wheel dựng từ sdist
+trùng Core SHA-256 `377c15a29d15571db900d496dc8b423c8cfed49db80f6e2e24eab41ba2e39e78`. ELF dùng lại có SHA-256 `4a99063d7324a861cff5ab9f1bb3239c9e3187ff2ca14fe3ed89f0b531487a1e`.
+Mỗi vai trò đạt **756/756 ca**, gồm **24 ca
+mới**. Cả hai chạy lại alpha với **173 fill** trên **12.528 bar**, bốn ca
+thiếu phút và **18 ca bracket** trên cùng nến BTC. Fill, phí, funding,
+vị thế và NAV của tám replay alpha bằng mức nền đã ghim. Dùng một slot
+`primus-build`, hai role offline, giới hạn 240 giây mỗi probe, 1 GiB đĩa
+tăng thêm, dự phòng 5 GiB và 100.000 inode. Giữ artifact của lượt đầu
+đạt 679 ca và của ứng viên cuối. Cặp rollback giữ Core đã nghiệm thu
+trước sửa và ELF cùng hash theo [baseline trước sửa](#next07-independent-endpoint-domain-audit-002).
+[Qualification](../.maturin/next-07/independent-endpoint-domain-fixes-002/qualification.json) ·
+[JUnit direct](../.maturin/next-07/independent-endpoint-domain-fixes-002/candidate-final/direct-controls.xml) ·
+[JUnit sdist](../.maturin/next-07/independent-endpoint-domain-fixes-002/candidate-final/rebuilt-controls.xml) ·
+[Ca chốt HMD](../.maturin/next-07/independent-endpoint-domain-fixes-002/candidate-final/direct-observed_minute_v3.json).
+
+**Cleanup và debt theo phạm vi.** Sau khi kiểm tiến trình và hash,
+thu hồi hai scratch được ghi trong inventory. Đĩa tăng **236.265.472 byte**
+trống và **13.336 inode**. Xác nhận **114 tệp** giữ lại, hash
+source, wheel/sdist, ELF, log và capture. Tám mục đóng ở phạm vi local
+nêu trên. Exact-neutrality với fill bất đối xứng, dynamic venue margin
+và chứng nhận CI theo SHA/tree dựa trên cổng tương ứng của unified plan.
+[Inventory](../.maturin/next-07/independent-endpoint-domain-fixes-002/inventory.json) ·
+[Cleanup](../.maturin/next-07/independent-endpoint-domain-fixes-002/cleanup.json).

@@ -93,6 +93,7 @@ def maintenance_liquidation_if_needed(
         fee_rate=float(config.margin.liquidation_fee_rate),
         fee_resolver=fee_resolver,
         quote_timestamp_ns=int(tape.timestamp_ns[snapshot_idx]),
+        valuation_marks=marks,
     )
 
 

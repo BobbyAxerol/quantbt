@@ -65,9 +65,12 @@ Passing another `package.metadata["guard_currency"]` fails closed in V1.1.
 `OptionMarginModel.EXTERNAL_VALIDATOR` returns `venue_exact=True`.
 
 Margin is evaluated after package admission, settlement, and every observable
-market snapshot. A maintenance breach can liquidate open options at the
-adverse bid/ask. `result.liquidated` is derived from those committed
-liquidation fills, rather than inferred from final equity.
+market snapshot. The configured valuation mark determines the maintenance
+breach. Liquidation buys at the ask and sells at the bid of the eligible
+snapshot. `result.liquidated` comes from committed liquidation fills.
+The standalone `liquidate_option_positions()` helper uses midpoint valuation
+when `valuation_marks` is omitted. It rejects crossed quotes before posting
+and releases the option margin locks when it closes all positions.
 
 The approximate short margin floor uses underlying notional in quote
 currency, converted once to reporting currency. Premium and scenario loss

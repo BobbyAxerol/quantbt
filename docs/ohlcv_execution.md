@@ -253,10 +253,14 @@ canonical calendar to be ordered on input.
 Raw frames and prepared order replay accept `funding_rate` with an
 explicit `funding_event_mask`. The event mask uses the exact bar calendar
 and must be shared across instruments. An endpoint rate can supply the
-schedule when the market has no funding source. When both sources are
-supplied, their effective rates at settlement times must agree. A disabled
-funding policy produces zero postings. Event flags accept booleans or exact
-0/1 values.
+schedule when the market has no funding source. `FundingEventRates` supplies
+only the timestamps in its settled series, including explicitly supplied zero
+rates. When both an event mask and that series are supplied, the event clocks
+and effective rates must agree. An explicitly empty mask declares zero
+events. V4/V5 require the same event clock across symbols. Scalar rates and
+observation series keep their recurring UTC settlement schedule. A disabled
+funding policy produces zero postings. Event flags accept booleans or exact 0/1
+values.
 
 A due FOK replacement is checked at its own matching priority, after
 any earlier fills, against full executable quantity, size minima, fees
