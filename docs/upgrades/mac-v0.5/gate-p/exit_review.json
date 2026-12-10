@@ -1,0 +1,24 @@
+{
+  "schema": "qbt-mac-gate-p-exit-review/v1",
+  "status": "REVIEWED_EXIT",
+  "reviewer": "Bobby",
+  "date_utc": "2026-12-10",
+  "source_sha": "50970b50a123861eda6110c2ff28cc696ecaccb4",
+  "source_tree": "5c2d753dbae0a313a491b62ad7d7b34a17f2b2fd",
+  "handoff_sha": "ef9e05a",
+  "evidence": {
+    "path": "receipt.json",
+    "sha256": "75a7e5e67a9ea02db43723ee7568cb8db5194c4caaddac10dab8f851d8a4f9f5"
+  },
+  "approved_goal": "mac-v05-p09-p14-pre-ci",
+  "approved_followup": [
+    "P09-01–05",
+    "P10-01–06",
+    "P11-01–06",
+    "P12-01–06",
+    "P13-01–06",
+    "P14-01–05 local pre-CI"
+  ],
+  "active_next_phase": "P09",
+  "hosted_ci": "SEPARATE_APPROVAL"
+}
