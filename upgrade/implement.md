@@ -87715,6 +87715,16 @@ B dùng commit hồ sơ A với SHA/tree ghim trong dispatch.
 [Review A](../docs/upgrades/mac-v0.5/p14/release_a_review.md)
 · [Receipt A](../docs/upgrades/mac-v0.5/p14/release_a_receipt.json).
 
+**B · `LOCAL_RECOVERY_PASS_READY_FOR_HOSTED_RERUN`.** Native Gate
+CPython 3.11 và 3.13 lần đầu cùng phát hiện sidecar ambiguity cũ khi
+từ chối typed ABI và các fixture lệch hợp đồng. Đã sửa sidecar, rà ổn
+định vòng đời OCO, maintenance và roster V3 lịch sử. Hai bản cài đạt
+313 ca mỗi vai trò trên cùng ELF. Ghim successor sau commit hồ sơ để
+chạy lại cả Core và Native Gate. Giữ log thất bại, wheel/sdist, JUnit,
+import origin, hash và receipt cleanup. Exit B vẫn cần hai cổng hosted.
+[Review B](../docs/upgrades/mac-v0.5/p14/release_b_recovery.md)
+· [Receipt B](../docs/upgrades/mac-v0.5/p14/release_b_recovery_receipt.json).
+
 <a id="mac-v05-gate-p-p09-p14-approval"></a>
 
 ### Gói duyệt Gate P và P09–P14 · `mac-v05-p09-p14-pre-ci`
