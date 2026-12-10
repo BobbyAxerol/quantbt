@@ -25,20 +25,21 @@ from tests.q12116.test_oma_bar1m_suffix_protection import protection_request
 
 
 @pytest.mark.parametrize("runtime", ("python", "rust"))
+@pytest.mark.parametrize("entry_bar", (1, 2), ids=("carried", "same-open"))
 @pytest.mark.parametrize("path,winner,exit_price,fee", (
     ("OHLC", "take_profit", 110., .210),
     ("OLHC", "stop_loss", 90., .190),
 ))
-def test_mac_p03_v4_single_exit_for_exact_dual_touch(runtime, path, winner, exit_price, fee):
+def test_mac_p03_v4_single_exit_for_exact_dual_touch(runtime, entry_bar, path, winner, exit_price, fee):
     data = market_frame()
     data.loc[INDEX[2], ["open", "high", "low", "close"]] = [100., 112., 88., 100.]
-    spec = replace(bracket(bar=2), stop_loss_price=90., take_profit_price=110.)
+    spec = replace(bracket(bar=entry_bar), stop_loss_price=90., take_profit_price=110.)
     endpoint = QuantBTEndpoint.native_event_bracket_orders(
         spec=spec, execution_contract=ChronologicalOHLCV1(OPENINGS, path),
         native_backend=runtime, report_level="audit", **COSTS,
     )
     result = endpoint.simulate(data=data)
-    assert_round_trip(result, entry_bar=2, exit_price=exit_price, fees=fee)
+    assert_round_trip(result, entry_bar=entry_bar, exit_price=exit_price, fees=fee)
     entry, exit_fill = result.fills
     assert entry.metadata["phase"] == "OPEN"
     assert (exit_fill.metadata["phase"], exit_fill.metadata["leg_role"]) == ("PATH", winner)
