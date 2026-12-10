@@ -116,3 +116,22 @@ def test_portfolio_uses_instrument_multiplier_unless_explicitly_overridden(route
                   instruments={"A": spec}, **override)
     assert result.positions["Position_A"].iloc[1] == pytest.approx(1. / multiplier)
     assert result.equity.iloc[-1] == pytest.approx(2001.)
+
+
+@pytest.mark.parametrize("backend", ["native_portfolio", "legacy_portfolio"])
+def test_one_symbol_portfolio_and_standalone_reconcile_actual_quantity_cost_and_nav(backend):
+    index = _calendar()
+    bars = _market(index, [125., 100., 125., 125.])
+    target = pd.Series([0., 1., 1., 0.], index=index)
+    config = dict(initial_capital=2000., leverage=4., contract_size=10., alloc_per_trade=100.,
+                  fee_rate=.001, slippage_bps=20., use_funding=False)
+    portfolio = QuantBTEndpoint.portfolio(backend=backend, hedge_type="signal_notional", **config)
+    scalar = QuantBTEndpoint.signal_notional(**config)
+    portfolio_result = portfolio.backtest(data={"A": bars}, positions=target.to_frame("A"))
+    scalar_result = scalar.backtest(data=bars, signal=target)
+    for result in (portfolio_result, scalar_result):
+        np.testing.assert_allclose(result.positions.iloc[:, 0], [0., .1, .1, 0.], rtol=0., atol=1e-12)
+        np.testing.assert_allclose(result.fees, [0., .1002, 0., .12475], rtol=0., atol=1e-12)
+        np.testing.assert_allclose(result.equity, [2000., 1999.6998, 2024.6998, 2024.32505],
+                                   rtol=0., atol=1e-9)
+        assert not result.fills
