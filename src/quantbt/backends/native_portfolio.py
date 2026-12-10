@@ -12,12 +12,14 @@ endpoint defaults.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import MISSING, dataclass, field, replace
 from typing import Dict, List, Optional, Sequence, Union
 
 import numpy as np
 import pandas as pd
 
+from ..core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
+from ..core.funding_clock import LEGACY_PORTFOLIO_FUNDING_RATE
 from ..core.engine import _engine_portfolio, _engine_portfolio_equity_sizing
 from ..core.constraints import QuantityConstraints, build_quantity_constraints, quantize_target_units_matrix
 from ..core.portfolio_validation import validate_portfolio_configuration
@@ -30,6 +32,7 @@ from ..core.portfolio import (
 )
 from ..core.preprocessor import (
     PreparedMarketArrays,
+    align_portfolio_prices,
     align_series,
     build_market_arrays,
     build_tradable_matrix,
@@ -76,14 +79,14 @@ class NativePortfolioBackend:
     def run_signals(
         self,
         positions: Optional[Dict[str, pd.Series]],
-        closes: Dict[str, pd.Series],
+        closes: Optional[Dict[str, pd.Series]],
         datetime_index: Union[pd.DatetimeIndex, pd.Series],
         *,
         mode: str = "longshort",
         alloc_per_trade: Union[float, Dict[str, float]] = 100_000.0,
         contract_size: Union[float, Dict[str, float], None] = 1.0,
         hedge_type: str = "signal_notional",
-        funding_rate: Union[float, Dict[str, float], pd.Series, None] = 0.0,
+        funding_rate: Union[float, Dict[str, float], pd.Series, None] = MISSING,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         maintenance_ratio: Optional[float] = None,
         highs: Optional[Dict[str, pd.Series]] = None,
@@ -108,11 +111,14 @@ class NativePortfolioBackend:
         idx = validate_datetime(datetime_index)
         if positions is None and raw_signal_matrix is None:
             raise ValueError("positions or raw_signal_matrix is required")
-        position_keys = set(positions.keys()) if positions is not None else set()
-        symbol_list = list(symbols) if symbols is not None else list(positions.keys() if positions is not None else closes.keys())
-        if positions is not None and set(symbol_list) != position_keys:
+        if closes is None and market_arrays is None:
+            raise ValueError("closes or prepared portfolio market arrays are required")
+        if symbols is None:
+            symbols = positions if positions is not None else closes if closes is not None else market_arrays.symbols
+        symbol_list = list(symbols)
+        if positions is not None and set(symbol_list) != set(positions):
             raise ValueError("symbols and positions must contain the same keys")
-        if market_arrays is None and set(symbol_list) != set(closes.keys()):
+        if closes is not None and set(symbol_list) != set(closes):
             raise ValueError("symbols and closes must contain the same keys")
 
         portfolio_mode = normalize_portfolio_mode(mode)
@@ -128,13 +134,11 @@ class NativePortfolioBackend:
                 closes=closes,
                 highs=highs,
                 lows=lows,
-                funding_rate=funding_rate,
+                funding_rate=0.0 if funding_rate is MISSING else funding_rate,
                 symbols=symbol_list,
             )
-        elif market_arrays.signature != market_data_signature(idx, symbol_list):
-            raise ValueError("prepared market arrays do not match datetime_index/symbols")
         else:
-            market = market_arrays
+            market = self._bound_market_arrays(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
 
         if raw_signal_matrix is None:
             pos_dict = align_series(positions, symbol_list, idx, fill_val=0.0)
@@ -143,7 +147,13 @@ class NativePortfolioBackend:
             raw_signals = np.ascontiguousarray(raw_signal_matrix, dtype=np.float64)
             if raw_signals.shape != market.closes.shape:
                 raise ValueError("raw_signal_matrix shape does not match prepared market arrays")
+        if not np.isfinite(raw_signals).all():
+            if np.isinf(raw_signals).any():
+                raise ValueError("portfolio positions must be finite")
+            raw_signals = np.where(np.isnan(raw_signals), 0., raw_signals)
 
+        if contract_size is None:
+            contract_size = 1.0 if asset_type.lower() == "crypto" else 100.0
         cs_arr = self._per_symbol_array(contract_size, symbol_list, default=1.0)
         constraints = build_quantity_constraints(
             symbol_list,
@@ -171,13 +181,7 @@ class NativePortfolioBackend:
             raise ValueError("maintenance_ratio must be finite and nonnegative")
 
         beta_arr = self._per_symbol_array(betas, symbol_list, default=1.0)
-        tradable_mask = self._tradable_matrix(
-            closes=closes,
-            idx=idx,
-            symbols=symbol_list,
-            market=market,
-            max_stale_bars=int(self.config.account.metadata.get("portfolio_max_stale_bars", 0)),
-        )
+        tradable_mask = market.portfolio_tradable
         risk_vol = self._risk_volatility_matrix(market.closes, lookback=int(risk_lookback))
         inv_vol = np.divide(1.0, risk_vol, out=np.zeros_like(risk_vol), where=risk_vol > 0.0)
         equity_aware = sizing_mode in {"%_equity", "target_weight", "gross_exposure", "net_exposure"}
@@ -186,6 +190,8 @@ class NativePortfolioBackend:
         funding_paid = np.zeros(len(idx), dtype=np.float64) if _scalar_score_trading_days is None else None
         attribution = (np.zeros((len(idx), len(symbol_list), 4), dtype=np.float64)
                        if _scalar_score_trading_days is None and level in {"full", "standard"} else None)
+        rebalance_reasons = (np.empty(len(idx), dtype=np.int8)
+                             if _scalar_score_trading_days is None and level == "full" else None)
         if portfolio_work is not None:
             portfolio_work.configure(timestamps_ns=idx.as_unit('ns').asi8, symbols=tuple(symbol_list),
                 output_kind='full_result' if _scalar_score_trading_days is None else 'scalar_score',
@@ -235,6 +241,7 @@ class NativePortfolioBackend:
                 tradable=tradable_mask,
                 funding_paid=funding_paid,
                 attribution=attribution,
+                rebalance_reasons=rebalance_reasons,
             )
         else:
             target_units = self._scale_target_units(
@@ -244,6 +251,7 @@ class NativePortfolioBackend:
                 alloc_arr=alloc_arr,
                 contract_sizes=cs_arr,
                 use_pyramiding=use_pyramiding,
+                tradable=tradable_mask,
             )
             target_units = self._apply_mode(
                 mode=portfolio_mode,
@@ -283,33 +291,28 @@ class NativePortfolioBackend:
                 contract_sizes=cs_arr,
                 use_funding=bool(self.config.use_funding),
                 tradable=tradable_mask,
+                market_neutral=portfolio_mode == "market_neutral",
                 qty_steps=constraints.qty_step,
                 min_qtys=constraints.min_qty,
                 min_notionals=constraints.min_notional,
                 funding_paid=funding_paid,
                 attribution=attribution,
+                rebalance_reasons=rebalance_reasons,
             )
 
         if _scalar_score_trading_days is not None:
             from ..metrics.performance import compute_performance_metrics
 
-            returns_arr = np.zeros_like(equity_arr, dtype=np.float64)
-            if len(equity_arr) > 1:
-                returns_arr[1:] = np.divide(
-                    equity_arr[1:] - equity_arr[:-1],
-                    equity_arr[:-1],
-                    out=np.zeros(len(equity_arr) - 1, dtype=np.float64),
-                    where=equity_arr[:-1] != 0.0,
-                )
             metrics = compute_performance_metrics(
                 timestamps=idx,
                 equity=equity_arr,
-                returns=returns_arr,
+                returns=capital_prefix_returns(equity_arr),
                 positions=pos_arr,
                 symbols=symbol_list,
                 initial_capital=float(self.config.account.initial_capital),
                 liquidated=bool(liq_flag),
                 trading_days=int(_scalar_score_trading_days),
+                return_contract=POSITIVE_CAPITAL_PREFIX,
             )
             final_positions = (
                 np.asarray(pos_arr[-1], dtype=np.float64).copy()
@@ -330,6 +333,7 @@ class NativePortfolioBackend:
                     "score_scalar": True,
                     "score_pandas_materialized": False,
                     "trading_days": int(_scalar_score_trading_days),
+                    "return_contract": POSITIVE_CAPITAL_PREFIX,
                     **({'allocation_contract':'beta_neutral_two_sided_v2'} if portfolio_mode=='beta_neutral' else {}),
                 },
             )
@@ -362,6 +366,7 @@ class NativePortfolioBackend:
             report_level=self.config.report_level if report_level is None else report_level,
             funding_paid=funding_paid,
             attribution=attribution,
+            rebalance_reasons=rebalance_reasons,
         )
         spec = PortfolioDomainSpec(mode=portfolio_mode, sizing_mode=sizing_mode)
         if result.metadata.get("report_level") == "minimal":
@@ -397,17 +402,51 @@ class NativePortfolioBackend:
         """
         Normalize portfolio market data once for WFO/service loops.
 
-        The returned object is immutable ndarray-backed market state with a
-        datetime/symbol signature. `run_signals` rejects stale reuse against a
-        different index or symbol order, avoiding identity-cache bugs.
+        The snapshot owns prices, funding and permissions to trade. It can be
+        reused on its exact calendar with `closes=None` in `run_signals`.
         """
-        idx = validate_datetime(datetime_index)
+        idx = validate_datetime(datetime_index).copy(deep=True)
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
-        close_dict = align_series(closes, symbol_list, idx)
-        high_dict = align_series(highs, symbol_list, idx, fallback=close_dict)
-        low_dict = align_series(lows, symbol_list, idx, fallback=close_dict)
-        funding_dict = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbol_list, idx)
-        return build_market_arrays(symbol_list, idx, close_dict, high_dict, low_dict, funding_dict)
+        close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
+        policy = self._market_policy()
+        if funding_rate is None:
+            funding_rate = LEGACY_PORTFOLIO_FUNDING_RATE
+        funding_dict = prepare_funding(funding_rate if policy[0] else 0.0, symbol_list, idx)
+        market = build_market_arrays(symbol_list, idx, close_dict, high_dict, low_dict, funding_dict)
+        tradable = self._tradable_matrix(
+            closes=observed, idx=idx, symbols=symbol_list, market=market, max_stale_bars=policy[1],
+        )
+        tradable.setflags(write=False)
+        return replace(market, portfolio_tradable=tradable, portfolio_policy=policy)
+
+    def _market_policy(self) -> tuple[bool, int]:
+        max_stale_bars = int(self.config.account.metadata.get("portfolio_max_stale_bars", 0))
+        return bool(self.config.use_funding), max(0, max_stale_bars)
+
+    def _bound_market_arrays(self, market, idx, symbols, closes, highs, lows, funding_rate):
+        if market.signature != market_data_signature(idx, symbols) or not market.idx.equals(idx):
+            raise ValueError("prepared market arrays do not match datetime_index/symbols")
+        if market.portfolio_tradable is None or market.portfolio_policy != self._market_policy():
+            raise ValueError("prepared portfolio market arrays do not match the funding/tradability policy")
+        if closes is None:
+            if highs is not None or lows is not None or funding_rate is not MISSING:
+                raise ValueError("raw market inputs require closes alongside the prepared portfolio snapshot")
+            return market
+
+        current = self.prepare_market_arrays(
+            idx, closes, highs, lows, 0.0 if funding_rate is MISSING else funding_rate, symbols,
+        )
+        comparisons = ["closes", "portfolio_tradable"]
+        if highs is not None:
+            comparisons.append("highs")
+        if lows is not None:
+            comparisons.append("lows")
+        if funding_rate is not MISSING:
+            comparisons.append("funding")
+        for name in comparisons:
+            if not np.array_equal(getattr(market, name), getattr(current, name), equal_nan=True):
+                raise ValueError(f"prepared market arrays do not match supplied {name}")
+        return market
 
     @staticmethod
     def prepare_signal_matrix(
@@ -434,9 +473,14 @@ class NativePortfolioBackend:
         alloc_arr: np.ndarray,
         contract_sizes: np.ndarray,
         use_pyramiding: bool,
+        tradable: Optional[np.ndarray] = None,
     ) -> np.ndarray:
         if sizing_mode in ("signal_notional", "signal"):
-            return scale_signal_notional_matrix(raw_signals, closes, alloc_arr, use_pyramiding=use_pyramiding)
+            return scale_signal_notional_matrix(
+                raw_signals, closes, alloc_arr,
+                use_pyramiding=use_pyramiding, contract_sizes=contract_sizes, tradable=tradable,
+                first_executable_bar=1,
+            )
 
         sig = raw_signals if use_pyramiding else np.sign(raw_signals)
         denom = closes * contract_sizes.reshape(1, -1)
@@ -449,14 +493,19 @@ class NativePortfolioBackend:
             )
 
         if sizing_mode == "unit":
-            first_denom = denom[0:1, :]
+            eligible = np.isfinite(denom) & (denom > 0.)
+            if tradable is not None:
+                eligible &= tradable
+            first = eligible.argmax(axis=0)
+            first_denom = denom[first, np.arange(denom.shape[1])]
             scale = np.divide(
-                alloc_arr.reshape(1, -1),
+                alloc_arr,
                 first_denom,
-                out=np.zeros((1, raw_signals.shape[1]), dtype=np.float64),
-                where=first_denom != 0.0,
+                out=np.zeros_like(alloc_arr),
+                where=eligible.any(axis=0),
             )
-            return np.ascontiguousarray(sig * scale, dtype=np.float64)
+            anchored = np.arange(len(sig))[:, None] >= first
+            return np.ascontiguousarray(np.where(anchored, sig * scale, 0.), dtype=np.float64)
 
         if sizing_mode == "target_units":
             return np.ascontiguousarray(raw_signals, dtype=np.float64)
@@ -575,6 +624,7 @@ class NativePortfolioBackend:
         report_level: str,
         funding_paid: np.ndarray,
         attribution: Optional[np.ndarray] = None,
+        rebalance_reasons: Optional[np.ndarray] = None,
     ) -> BacktestResultV2:
         level = _normalize_report_level(report_level)
         equity = pd.Series(equity_arr, index=idx, name="equity")
@@ -608,14 +658,7 @@ class NativePortfolioBackend:
             },
             index=idx,
         )
-        returns_arr = np.zeros_like(equity_arr, dtype=np.float64)
-        if len(equity_arr) > 1:
-            returns_arr[1:] = np.divide(
-                equity_arr[1:] - equity_arr[:-1],
-                equity_arr[:-1],
-                out=np.zeros(len(equity_arr) - 1, dtype=np.float64),
-                where=equity_arr[:-1] != 0.0,
-            )
+        returns_arr = capital_prefix_returns(equity_arr)
 
         metadata = {
             "backend": "native_portfolio",
@@ -627,12 +670,14 @@ class NativePortfolioBackend:
             "hedge_type": hedge_type,
             "engine": "native_portfolio_v1",
             "report_level": level,
+            "return_contract": POSITIVE_CAPITAL_PREFIX,
             "initial_buying_power": (self.config.account.initial_capital * float(leverages[0])
                                      if np.all(leverages == leverages[0]) else None),
             "funding_rate_unit": "per_event_or_carried_interval_sum",
             "funding_calendar": "utc_8h_events_close_proxy_interval_settlement_v2",
             "account_contract": "linear_gross_cross_netting_close_v2",
             "liquidation_contract": "simultaneous_adverse_ohlc_zero_equity_legacy",
+            **_portfolio_reports._insolvency_metadata(equity_arr, maintenance_ratio),
             "position_mode": "netting",
             "margin_mode": "cross",
             "leverage_by_symbol": dict(zip(symbol_list, leverages.tolist())),
@@ -697,8 +742,7 @@ class NativePortfolioBackend:
                     accepted_units_arr=pos_arr,
                     closes_arr=closes_m,
                     contract_sizes=contract_sizes,
-                    tradable_mask=tradable_mask,
-                    quantity_constraints=quantity_constraints,
+                    rebalance_reasons=rebalance_reasons,
                 )
                 reconciliation_report = self._build_reconciliation_report(
                     initial_capital=float(self.config.account.initial_capital),

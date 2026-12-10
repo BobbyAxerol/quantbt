@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from ..core.schema import OrderSide
+from .data import _latest_snapshot_quotes, _sort_option_quotes
 from .hedging import OptionHedgeConfig
 from .packages import OptionPackageIntent, OptionPackageLeg
 from .schema import OptionInstrumentRegistry
@@ -164,8 +165,9 @@ def _canonical_strategy_frame(chain: pd.DataFrame) -> pd.DataFrame:
     if missing:
         raise ValueError(f"gamma scalping chain missing columns: {missing}")
     frame = chain.copy()
-    for column in ("timestamp_ns", "expiry_ns"):
-        frame[column] = pd.to_numeric(frame[column], errors="raise").astype("int64")
+    for column in ("timestamp_ns", "expiry_ns", "sequence_id"):
+        if column in frame:
+            frame[column] = pd.to_numeric(frame[column], errors="raise").astype("int64")
     for column in ("strike", "bid_price", "ask_price", "bid_size", "ask_size", "index_price"):
         frame[column] = pd.to_numeric(frame[column], errors="raise").astype("float64")
     if "volume" not in frame:
@@ -175,7 +177,8 @@ def _canonical_strategy_frame(chain: pd.DataFrame) -> pd.DataFrame:
     frame["volume"] = pd.to_numeric(frame["volume"], errors="coerce").fillna(0.0).astype("float64")
     frame["open_interest"] = pd.to_numeric(frame["open_interest"], errors="coerce").fillna(0.0).astype("float64")
     frame["option_kind"] = frame["option_kind"].astype(str).str.lower().str.strip()
-    return frame.sort_values(["timestamp_ns", "expiry_ns", "strike", "option_kind", "instrument_id"]).reset_index(drop=True)
+    snapshots = _latest_snapshot_quotes(_sort_option_quotes(frame))
+    return snapshots.sort_values(["timestamp_ns", "expiry_ns", "strike", "option_kind", "instrument_id"]).reset_index(drop=True)
 
 
 def _select_atm_pair(frame: pd.DataFrame, timestamp_ns: int, cfg: GammaScalpingConfig) -> Optional[dict]:
@@ -183,7 +186,10 @@ def _select_atm_pair(frame: pd.DataFrame, timestamp_ns: int, cfg: GammaScalpingC
     if snap.empty:
         return None
     snap = snap[(snap["bid_price"] > 0.0) & (snap["ask_price"] > 0.0) & (snap["ask_price"] >= snap["bid_price"])]
-    snap = snap[(snap["bid_size"] >= cfg.min_bid_size) & (snap["ask_size"] >= cfg.min_ask_size)]
+    snap = snap[
+        np.isfinite(snap["bid_size"]) & np.isfinite(snap["ask_size"])
+        & (snap["bid_size"] >= cfg.min_bid_size) & (snap["ask_size"] >= cfg.min_ask_size)
+    ]
     snap = snap[(snap["volume"] >= cfg.min_volume) & (snap["open_interest"] >= cfg.min_open_interest)]
     dte = (snap["expiry_ns"] - int(timestamp_ns)) / _DAY_NS
     snap = snap[(dte >= cfg.min_dte_days) & (dte <= cfg.max_dte_days)]

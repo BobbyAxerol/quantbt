@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pandas as pd
+import pytest
 
 from quantbt import (
     BacktestResultV2,
@@ -116,6 +117,81 @@ def test_phase5_4_depth_execution_report_fails_on_fill_price_or_qty_diff():
     assert summary["passed"] is False
     assert summary["max_abs_fill_price_diff"] == 0.5
     assert summary["max_abs_filled_qty_diff"] == 0.5
+
+
+def test_depth_reconciliation_uses_native_order_id_and_aggregates_partial_receipts():
+    from quantbt.core.nautilus_execution_facts import NautilusExecutionFactV1, NautilusExecutionFactsV1
+
+    result = _depth_result(fill_prices=[999., 999.], fill_qty=[9., 9.])
+    depth = result.metadata["nautilus_depth_order_report"]
+    clock = depth["effective_timestamp"].iloc[0]
+    depth["effective_timestamp"] = clock
+    depth["depth_order_index"] = [0, 1]
+    result.metadata["package_order_map"] = pd.DataFrame({
+        "depth_order_index": [1, 0], "client_order_id": ["sell", "buy"], "instrument_id": ["ETH", "BTC"],
+    })
+
+    def receipt(order_id, trade_id, symbol, quantity, price):
+        return NautilusExecutionFactV1(
+            clock.value, symbol, quantity, price, .01, "USDT", order_id, trade_id, "TAKER",
+        )
+
+    result.metadata["nautilus_execution_facts_v1"] = NautilusExecutionFactsV1((
+        receipt("sell", "1", "ETH", -2., 101.),
+        receipt("buy", "2", "BTC", .4, 97.),
+        receipt("buy", "3", "BTC", .6, 102.),
+    ))
+    report = build_nautilus_depth_execution_report(result)
+    assert report["client_order_id"].tolist() == ["buy", "sell"]
+    assert report["receipt_count"].tolist() == [2, 1]
+    assert report["nautilus_filled_qty"].tolist() == [1., 2.]
+    assert report["nautilus_fill_price"].tolist() == pytest.approx([100., 101.])
+    assert build_nautilus_depth_parity_summary(result)["passed"]
+
+
+@pytest.mark.parametrize(("field", "value", "status"), [
+    ("timestamp", pd.Timedelta(nanoseconds=1), "clock_diff"),
+    ("side", "sell", "identity_diff"),
+    ("symbol", "OTHER", "identity_diff"),
+])
+def test_depth_reconciliation_detects_receipt_contract_mismatch(field, value, status):
+    result = _depth_result(fill_prices=[100., 101.], fill_qty=[1., 2.])
+    result.metadata["nautilus_depth_order_report"]["depth_order_index"] = [0, 1]
+    result.metadata["package_order_map"] = pd.DataFrame({
+        "depth_order_index": [0, 1], "client_order_id": ["buy", "sell"], "instrument_id": ["BTC", "ETH"],
+    })
+    receipts = result.metadata["fills_report"]
+    receipts["client_order_id"] = ["buy", "sell"]
+    receipts.at[0, field] = receipts.at[0, field] + value if field == "timestamp" else value
+    summary = build_nautilus_depth_parity_summary(result)
+    assert summary["status"] == "execution_diff"
+    assert summary["comparison_status_counts"] == {status: 1, "matched": 1}
+    assert summary["max_abs_fill_price_diff"] == 0.
+    assert summary["max_abs_filled_qty_diff"] == 0.
+
+
+def test_depth_archive_without_unique_receipts_cannot_pass():
+    result = _depth_result(fill_prices=[100., 101.], fill_qty=[1., 2.])
+    result.metadata.pop("fills_report")
+    assert build_nautilus_depth_parity_summary(result)["status"] == "insufficient_evidence"
+
+    result = _depth_result(fill_prices=[100., 101.], fill_qty=[1., 2.])
+    depth = result.metadata["nautilus_depth_order_report"]
+    for name in ("timestamp", "effective_timestamp", "symbol", "side"):
+        depth[name] = depth[name].iloc[0]
+    summary = build_nautilus_depth_parity_summary(result)
+    assert summary["status"] == "insufficient_evidence"
+    assert summary["comparison_status_counts"]["insufficient_evidence"] == 2
+
+
+def test_depth_reconciliation_rejects_an_extra_actual_fill():
+    result = _depth_result(fill_prices=[100., 101.], fill_qty=[1., 2.])
+    fills = result.metadata["fills_report"]
+    extra = fills.iloc[[0]].assign(symbol="EXTRA")
+    result.metadata["fills_report"] = pd.concat([fills, extra], ignore_index=True)
+    summary = build_nautilus_depth_parity_summary(result)
+    assert summary["status"] == "execution_diff"
+    assert summary["comparison_status_counts"] == {"matched": 2, "unexpected_fill": 1}
 
 
 def _depth_result(fill_prices, fill_qty):

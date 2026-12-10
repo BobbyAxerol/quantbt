@@ -243,6 +243,7 @@ def run_fill_replay_v2(
             RejectCode.ACCEPTED,
         )
 
+        state = _process_liquidation(state, spec, trace, bar_index, int(timestamp))
         if spec.funding_phase == "before_fills_at_close":
             state, accepted, rejected = _process_funding(
                 state,
@@ -254,8 +255,7 @@ def run_fill_replay_v2(
             )
             accepted_funding += accepted
             rejected_funding += rejected
-
-        state = _process_liquidation(state, spec, trace, bar_index, int(timestamp))
+            state = _process_liquidation(state, spec, trace, bar_index, int(timestamp))
 
         for row in fills_by_bar.get(bar_index, ()):
             before = _snapshot(state, spec)

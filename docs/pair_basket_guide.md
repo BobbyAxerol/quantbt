@@ -38,18 +38,25 @@ result = engine.result
 
 Behavior:
 
-- entry units are computed once from prices at the signal transition;
+- entry units are computed from the observed closes and contract multipliers
+  for all legs. If a leg has no close, the planner waits while the signal
+  remains available and records the deferral;
 - hedge ratio is frozen until exit;
 - price drift does not create micro-rebalances;
-- exit closes the exact frozen units;
-- basket plan diagnostics are stored in `result.metadata["basket_plan"]`.
+- on each planned transition, the executor sizes the submitted delta from
+  the position actually filled. A flat target can only reduce that position;
+- `result.metadata["basket_plan"]` contains the requested units and orders.
+  Read the fills and positions to reconcile execution and any residual.
 
 Current package behavior:
 
-- native routes generate deterministic leg orders from a frozen basket plan;
-- package metadata records `basket_id`, target units, and component orders;
-- all-or-none package preflight is available for Nautilus package validation
-  routes where the package is compiled into explicit orders;
-- full exchange-native queue/depth semantics remain experimental and should be
-  validated with representative Nautilus runs before being presented as
-  production parity.
+- Signal baskets support `BEST_EFFORT`. Individual legs can be rejected or
+  partially filled. The compatibility `native_event` basket uses the Numba
+  event-v1 owner and records it in `basket_execution_authority`.
+- The Nautilus bar route uses each instrument's observed OHLCV and its native
+  instrument quantities. Where input has only price series, volume defaults
+  to zero and `nautilus_bar_volume_source` records that fallback.
+- For `ALL_OR_NONE`, use a typed account-atomic package on
+  `QuantBTEndpoint.event_driven(accounting_backend="native_currency_v1")`.
+  Nautilus depth preflight reports fill feasibility for supplied depth.
+  Its estimate carries no account-atomic guarantee.

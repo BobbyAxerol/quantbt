@@ -8,8 +8,11 @@ from __future__ import annotations
 import numpy as np
 
 from ..core.event_chronology import first_passage_fraction, mark_boundary, risk_crossing_fraction
-from ..core.event import LIQ_INTRABAR, LIQ_AFTER_FUNDING, ORDER_STATUS_CANCELED
-from ..core.schema import OrderType
+from ..core.event import (
+    LIQ_INTRABAR, LIQ_AFTER_FUNDING, ORDER_STATUS_CANCELED, REJECT_FOK_INSUFFICIENT_QUANTITY,
+    REJECT_INSUFFICIENT_MARGIN, REJECT_MIN_NOTIONAL_AT_FILL, REJECT_NONE,
+)
+from ..core.schema import OrderType, TimeInForce
 from ..core.event_chronology_contract import ChronologicalOHLCV1, expiry_ns
 from ..core.close_ingress import CloseIngressOHLCV1
 
@@ -29,20 +32,83 @@ def point_fill(order_type, side, price, trigger, armed, current, slippage):
 
 
 def margin_allows_fill(owner, bar, symbol, delta, execution, fee, reduce_only):
-    """Admit against post-fill equity and IM at the current valuation point."""
+    """Admit against post-fill equity and margin at the current valuation point."""
     current = owner.current_pos[symbol]
     point = owner._chronology_prices[symbol]
     multiplier = owner.contract_sizes[symbol]
     projected_equity = owner.equity + delta * (point - execution) * multiplier - fee
     if not np.isfinite(projected_equity):
         raise ValueError("chronological post-fill equity arithmetic overflow")
-    if reduce_only and current!=0. and delta!=0. and (current>0.)!=(delta>0.) and abs(delta) <= abs(current):
+    reduction = current * delta < 0.0 and abs(delta) <= abs(current)
+    if reduce_only and reduction:
         return bool(projected_equity >= 0.0)
-    initial, _ = owner._refresh_close_margin(bar)
-    projected_initial = initial + (abs(current + delta) - abs(current)) * point * multiplier / owner.leverages[symbol]
-    if not np.isfinite(projected_initial):
+    initial, maintenance = owner._refresh_close_margin(bar)
+    notional_change = (abs(current + delta) - abs(current)) * point * multiplier
+    projected_initial = initial + notional_change / owner.leverages[symbol]
+    projected_maintenance = maintenance + notional_change * owner.maintenance_ratio
+    if not np.isfinite(projected_initial) or not np.isfinite(projected_maintenance):
         raise ValueError("chronological post-fill margin arithmetic overflow")
-    return bool(projected_equity >= projected_initial)
+    return bool(projected_equity >= projected_initial
+                and (reduction or projected_maintenance <= 0.0
+                     or projected_equity > projected_maintenance))
+
+
+def replacement_is_due(owner, command, symbol):
+    """A dormant stop and a waiting child retain their ordinary lifecycle."""
+    if command.tif is not TimeInForce.FOK:
+        return False
+    if command.order_type not in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT):
+        return True
+    _, _, armed, _, _ = point_fill(
+        command.order_type, command.side.sign, command.price, command.trigger_price,
+        False, owner._chronology_prices[symbol], owner.slippage,
+    )
+    return armed
+
+
+def replacement_reject_reason(owner, bar, command, symbol):
+    """Preview a due FOK at its matching priority without touching the old order."""
+    from .chronological_capacity import available, configured
+    from .owned_protection import entry_can_fill
+    from ..core.quantity_lattice import normalize_lot_quantity
+
+    clock = (owner.chronology.opening_ns[bar] if owner._chronology_trace["phase"] == "OPEN"
+             else owner.idx[bar].as_unit("ns").value)
+    touched, execution, *_ = point_fill(
+        command.order_type, command.side.sign, command.price, command.trigger_price,
+        False, owner._chronology_prices[symbol], owner.slippage,
+    )
+    if not touched or (command.expires_at is not None and expiry_ns(command.expires_at) <= clock):
+        return REJECT_FOK_INSUFFICIENT_QUANTITY
+    if not entry_can_fill(owner, command):
+        return 12  # owned protection is missing its eligible children
+    eligible = min(float(command.qty), available(owner, symbol))
+    if command.reduce_only:
+        positions = owner.strategy_inventory
+        entitled = (positions.quantity(command.strategy_id, symbol)
+                    if positions is not None and positions.enabled else owner.current_pos[symbol])
+        if entitled * command.side.sign >= 0.0:
+            return REJECT_FOK_INSUFFICIENT_QUANTITY
+        eligible = min(eligible, abs(entitled))
+    step = float(owner.constraints.qty_step[symbol])
+    requested = float(command.qty)
+    if step > 0.0:
+        eligible = normalize_lot_quantity(eligible, step)
+        requested = normalize_lot_quantity(requested, step)
+    if eligible <= 0.0 or eligible < requested:
+        return REJECT_FOK_INSUFFICIENT_QUANTITY
+    notional = eligible * execution * owner.contract_sizes[symbol]
+    if not command.reduce_only:
+        if configured(owner) and eligible < owner.constraints.min_qty[symbol]:
+            return 13  # modeled capacity is below the minimum lot quantity
+        if notional < owner.constraints.min_notional[symbol]:
+            return REJECT_MIN_NOTIONAL_AT_FILL
+    fee = notional * owner.fee_rates[symbol]
+    if not margin_allows_fill(owner, bar, symbol, eligible * command.side.sign, execution, fee, command.reduce_only):
+        return REJECT_INSUFFICIENT_MARGIN
+    if owner.strategy_inventory is not None:
+        owner.strategy_inventory.check_capacity(command.strategy_id, symbol)
+    return REJECT_NONE
 
 
 def _order_crossings(owner, end):
@@ -163,17 +229,28 @@ def _ingress_commands(owner,bar):
         from .portfolio_target import supersede
         for command in targets:supersede(owner,bar,command)
         owner._match_orders(bar)
-        if owner.liquidated:return False
+        if owner.liquidated:return ()
+    replacements = []
     for command in commands:
-        owner._chronology_current_command=command
-        owner._chronology_current_outcome=None
-        try:
-            owner._apply_command(bar,command)
-            outcome=owner._chronology_current_outcome
-            if outcome is None:raise RuntimeError('chronological command has no explicit disposition')
-            if owner.retain_terminal_orders:owner._chronology_command_outcomes.append((command,bar,*outcome))
-        finally:owner._chronology_current_command=None
-    return not owner.liquidated
+        apply_ingress_command(owner, bar, command, replacements=replacements)
+    return replacements
+
+
+def apply_ingress_command(owner, bar, command, *, replacements=None, expected_target=None):
+    owner._chronology_current_command = command
+    owner._chronology_current_outcome = None
+    try:
+        accepted = owner._apply_command(bar, command, replacements=replacements, expected_target=expected_target)
+        outcome = owner._chronology_current_outcome
+        if outcome is None:
+            if replacements and replacements[-1][1] is command:
+                return None
+            raise RuntimeError("chronological command has no explicit disposition")
+        if owner.retain_terminal_orders:
+            owner._chronology_command_outcomes.append((command, bar, *outcome))
+        return accepted
+    finally:
+        owner._chronology_current_command = None
 
 
 def process_bar(owner, bar):
@@ -193,10 +270,11 @@ def process_bar(owner, bar):
     _mark(owner, owner.opens_arr[bar])
     _expire(owner, bar, profile.opening_ns[bar])
     if not check_risk(owner, bar, LIQ_INTRABAR):
-        if not close_ingress and not _ingress_commands(owner,bar):
+        replacements = () if close_ingress else _ingress_commands(owner, bar)
+        if owner.liquidated:
             owner._compact_pending();owner._record_bar(bar);return
         _expire(owner, bar, profile.opening_ns[bar])
-        owner._match_orders(bar)
+        owner._match_orders(bar, replacements=replacements)
         points = (owner.market_arrays.highs, owner.market_arrays.lows)
         if profile.path == "OLHC":
             points = points[::-1]
@@ -227,10 +305,13 @@ def process_bar(owner, bar):
                 window = getattr(owner, "window", None)
                 owner.funding_path[bar if window is None else window.local(bar)] += cost
         if not check_risk(owner, bar, LIQ_AFTER_FUNDING):
+            replacements = ()
             if close_ingress:
                 owner._match_orders(bar)
-                if not owner.liquidated:_ingress_commands(owner,bar)
+                if not owner.liquidated:
+                    replacements = _ingress_commands(owner, bar)
                 _expire(owner,bar,owner.idx[bar].as_unit('ns').value)
-            if not owner.liquidated:owner._match_orders(bar)
+            if not owner.liquidated:
+                owner._match_orders(bar, replacements=replacements)
     owner._compact_pending()
     owner._record_bar(bar)

@@ -330,7 +330,8 @@ result = bt.backtest(
 
 `PreparedMarketHandleV2` is immutable and can be reused across static runs;
 `close()`/`release()` invalidates it deliberately. A supplied V2 handle always
-resolves `calendar_contract` to `exact_v2`, recorded together with the requested
+resolves `calendar_contract` to `exact_v2`. If supplied, `datetime_index` must
+match the handle's calendar. The result records the calendar together with the requested
 and resolved instrument constraints in result metadata. `union` and
 `primary_clock` preserve missing raw OHLCV as missing and record observation,
 stale, and tradability flags. Current static lowering accepts only an
@@ -518,6 +519,14 @@ Current executable routes:
 
 Experimental Nautilus routes are intended for controlled validation and audit,
 not broad optimizer sweeps.
+
+Explicit Nautilus orders and the structured bracket/DCA routes use the native
+instrument grid. Custom lot, minimum quantity and minimum notional rules
+fail with `NAUTILUS_EXPLICIT_QUANTITY_CONSTRAINTS_UNSUPPORTED`. A funding
+request that requires postings fails before matching. Close-bar results
+record the applied no-funding policy in `run_config`. The Nautilus signal
+route also refuses nonzero configured funding or funding fields in market
+data when funding is enabled. Use a funding-capable route for those inputs.
 
 ## Shared Configuration
 
@@ -1099,6 +1108,10 @@ event. `funding_phase` is either `before_fills_at_close` or
 For reusable typed tapes rather than DataFrames, import
 `FillReplayTapeV2` and `FundingReplayTapeV2` directly from `quantbt`. Use
 integer columns or canonical decimal text for large event IDs and sequences.
+Tapes produced by `from_frame` bind the declared symbol universe. The
+endpoint preserves instrument identity when the same symbols are reordered
+and rejects an incompatible universe for a nonempty bound tape. Low-level
+typed array constructors without a symbol axis use positional codes.
 With a matching native companion, audit results include
 `fill_replay_event_receipts_v1`, which joins each supplied fill or funding
 decision to the canonical trace using its exact input identity.
@@ -1208,10 +1221,14 @@ Input requirement:
 
 Execution logic:
 
-- base order fills when signal transitions from flat to level one;
-- safety orders are activated by level transitions;
+- base order and signal exit execute at Close, after the preceding range;
+- safety orders use the level in force before the bar. A new cap takes effect
+  after the Close that receives it;
 - each safety order fills at its trigger/grid price if `high/low` touches it;
-- fills do not use close price unless the grid trigger is the close price.
+- standing TP and safety orders retain the unordered range policy. Enable
+  `dca_allow_same_bar_exit` to permit TP after a standing safety fill;
+- admission of a new base includes fees and requires post-cost equity above
+  maintenance. Historical reports retain the original DCA contract ID.
 
 Routing:
 
@@ -1261,6 +1278,13 @@ This route compiles a deterministic package into explicit orders. Nautilus
 handles bar high/low touch behavior, order lifecycle, fills and sibling
 cancellation. TP/SL exits are reduce-only and sized to the maximum planned
 ladder quantity for conservative validation.
+
+For structured DCA under V4 or Nautilus Candle V1/V2, an omitted
+`entry_price` uses the Open of the effective execution bar. The same
+reference sets base size, safety levels and static percentage exits.
+Supply `entry_price` to replay a predeclared reference. Close execution
+profiles retain the Close reference. The structured plan records the
+source as `reference_price_source`.
 
 ## Explicit Orders
 
@@ -1480,11 +1504,16 @@ Lifecycle commands with Nautilus:
 - native lifecycle-only actions such as `CANCEL` and `AMEND` remain audited by
   native-event v2 and are not exchange-native Nautilus command objects yet.
 
-Native structured lifecycle endpoints:
+Native structured lifecycle endpoints use verified opening times aligned with
+the close labels of each candle.
 
 ```python
+from quantbt import ChronologicalOHLCV1, QuantBTEndpoint
+
 bt = QuantBTEndpoint.native_event_bracket_orders(
     spec=bracket_spec,
+    execution_contract=ChronologicalOHLCV1(tuple(opening_ns), path="OHLC"),
+    native_backend="python",
     initial_capital=100_000,
     leverage=5,
 )
@@ -2311,6 +2340,11 @@ result = QuantBTEndpoint.basket(
 
 The route compiles `BasketSpec` into explicit per-leg market `OrderIntent`
 packages, preserving `basket_id`, target units, and package metadata for audit.
+Market IOC targets apply the declared lot grid, minimum quantity and minimum
+notional before submission, along with the instrument's native grid. The
+close-bar Nautilus Basket and Basis/Stat-arb routes reject funding requests
+that require postings. Their result metadata records the applied no-funding
+policy. Use a funding-capable backend when the study requires funding.
 Native basket remains the faster research path.
 
 ```python
@@ -2540,7 +2574,15 @@ Input requirement:
 - `signal`: scalar entry/exit series where `0` means flat and sign controls
   package direction;
 - `hedge_ratios`: optional per-leg ratio series for dynamic beta/hedge models;
-- each price series must be finite and strictly positive after UTC alignment.
+- a package transition requires a finite, positive observed close for every
+  leg at the same UTC timestamp. Carry-forward marks can value existing
+  positions. Missing rows and NaN closes defer new transitions until all legs
+  have an observed close and the signal still calls for the change;
+- Nautilus close-bar validation uses unit contract multipliers and preserves
+  observed bar volume from OHLCV inputs. Explicit price maps use the
+  zero-volume fallback. Market IOC package targets reconcile with actual
+  filled inventory. Zero-signal runs produce a flat account on the reporting
+  calendar.
 
 Package execution policy:
 
@@ -2556,6 +2598,15 @@ Package execution policy:
 
 Stat-arb reporting:
 
+- The legacy event and vectorized pair routes size gross notional from the
+  specified leg multipliers, with explicit `contract_size` overrides.
+  A signal transition waits for a current close in each leg.
+- Package margin preflight includes carry posted before order matching on that
+  bar. The event route resolves closing quantities against filled positions.
+  With zero maintenance, an already negative NAV can still fund a reduction
+  of existing positions through a signed debit for execution costs. Opening
+  and reversing in deficit remain blocked. Return sampling ends at the first
+  nonpositive valuation while the ledger retains the terminal signed NAV.
 - `leg_pnl_report`: row-level per-symbol PnL with `role`, `price_pnl`,
   `fill_pnl`, `fee`, `funding_pnl`, `total_pnl`, and `cumulative_pnl`;
 - `package_pnl_report`: timestamp-level reconciliation with `leg_pnl`,
@@ -3009,9 +3060,20 @@ result = bt.backtest(
 Input requirement:
 
 - `positions`: DataFrame with DatetimeIndex and symbol columns, or
-  `{symbol: Series}`;
+  `{symbol: Series}` with unique symbol IDs;
 - `data`: `{symbol: OHLCV DataFrame}`;
-- all symbols in `positions` should exist in `data`.
+- The call's `symbols` or the endpoint's configured `symbols` sets the universe
+  and its order. Positions must cover that exact universe. Without a declared
+  universe, direct runs order the submitted position IDs lexically, while a
+  prepared context fixes the universe from its market inputs in lexical order.
+  Pass `symbols` when preparing only a subset of the supplied market data.
+  Directional ties use the first eligible symbol in this order.
+
+A prepared close-target portfolio owns its full calendar, prices, funding
+and tradability for the declared policy. Reuse validates every timestamp.
+When a backend caller supplies market inputs alongside prepared arrays,
+those inputs must match the state being reused. Prepare again for a new
+calendar or market inputs.
 
 Supported portfolio modes:
 
@@ -3072,6 +3134,8 @@ Sizing semantics:
   `equity * alloc_per_trade`;
 - `target_notional`: input matrix is signed notional;
 - `target_units`: input matrix is explicit contracts/units.
+- `unit`: per-symbol allocation is converted to contracts at the first
+  eligible execution price and stays anchored there.
 
 `risk_parity` uses inverse rolling volatility from close returns
 (`risk_lookback`, default `60`). `beta_neutral` uses optional
@@ -3104,15 +3168,30 @@ turnover_notional = abs(delta_qty) * execution_price * contract_size
 - fees, slippage, turnover, symbol PnL, and rebalance reports are all derived
   from the same accepted `delta_qty`;
 - buying-power checks use post-fee/post-slippage equity, including gross-neutral
-  reversals.
+  reversals. A risk increase requires equity strictly above positive
+  maintenance margin before any trade or fee posts.
+- with zero maintenance margin, negative equity after marking and funding
+  puts the portfolio in reduce-only mode for the rest of the run. Eligible
+  reductions book at the declared close and the deficit remains in NAV.
+  Result metadata records the first insolvency bar and ending deficit.
+- the public portfolio result exposes posted `fees` and signed `funding`.
+  Positive funding is a debit and negative funding is a credit.
 
 Tradability and missing-data policy:
 
 - leading missing prices are not tradable;
 - non-tradable/stale symbols cannot be rebalanced on that bar;
 - existing positions may still mark to the last valid close when available;
+- the close-target portfolio routes retain the actual observation time of
+  each quote and range. A missing bar can use a carried close for valuation.
+  Its stress evaluation uses that mark for the missing range;
 - `market_neutral` requires both long and short sides. If one side is missing,
   the target is zeroed instead of becoming accidental directional exposure;
+- if lot rounding would leave only one side on a risk-increasing
+  market-neutral rebalance, admission rejects the rebalance before posting.
+  A rebalance that only reduces existing positions can leave residual
+  exposure, which is reported from accepted quantities;
+- a `NaN` in a target cell supplies a flat target. Infinite targets are invalid.
 - `risk_parity` is causal: rolling volatility uses only past/current close
   returns and warm-up bars with insufficient observations target zero exposure.
 
@@ -3272,15 +3351,18 @@ Requirements:
   is halved internally, while Nautilus `fee_rate=` is currently metadata for
   reporting and the signal adapter uses the Nautilus instrument fee model.
   Custom endpoint slippage and funding are also not applied by the current
-  Nautilus signal-series adapter.
+  Nautilus signal-series adapter. For endpoint runs, Nautilus matcher prices
+  own execution. `run_config.requested_execution` retains the requested
+  external slippage. The effective execution config and bundle report show
+  zero external slippage applied to fills.
 - for crypto fractional trading, use the same shared venue quantity constraints
   as native backends: `qty_step`/`lot_size`/`slot_size`/`min_qty`/
   `min_notional`. `contract_size` is a PnL and notional multiplier, not the
   Binance lot size. Do not set `contract_size=0.001` just to allow fractional
   ETH/BTC orders.
-- DCA/grid, explicit order replay, pair trading, and multi-symbol portfolio
-  validation remain on native QuantBT backends until their Nautilus event
-  adapters are added;
+- for DCA/grid, explicit orders, pair trading and multi-symbol portfolio
+  validation, select the corresponding route and check its capability limits.
+  [Nautilus support matrix](#nautilus-support-matrix)
 - OHLCV data is converted to Nautilus external bars;
 - signal is a single-symbol target series.
 - `simulate(show_order_logs=True, order_log_mode="fills_only")` prints a
@@ -4595,6 +4677,10 @@ Rules for services:
 
 ## Options Endpoint
 
+Supply one chain using `chain=` or the `data=` alias. Use `packages=` or
+`strategy_run=` for option execution. Generic bar signals, prepared markets
+and replay tapes are rejected on this route.
+
 `QuantBTEndpoint.options(...)` is the Python-primary public route for native option
 research. It is intentionally separate from `native_event` and generic
 arbitrage because options require quote-side execution, premium-currency
@@ -4690,12 +4776,19 @@ Useful config:
 - `liquidate_on_maintenance_breach`: defaults to `True`; maintenance is checked
   through the market/event timeline and liquidation uses adverse BBO prices.
 - `prepared_cache`: optional `OptionPreparedRunCache` passed to `backtest(...)`
-  when replaying many package sets over the same option chain.
+  when replaying many package sets over the same option chain. It checks
+  chain content and the effective spread and source-latency limits. Reprepare
+  when the market payload changes or a persisted tape lacks a chain fingerprint.
 - `hedge_policy`: optional `OptionHedgeConfig`. If omitted, the endpoint uses
   `strategy_run.hedge_policy` when available.
 - `net_option_delta`: optional externally supplied net-delta series. If omitted
   during a hedged run, QuantBT computes the path from executed option positions
   and observable chain Greeks.
+
+The delta hedge represents one underlying across held positions. The implicit
+price tape uses that underlying's own observations, and a held position with
+an unavailable delta requires an explicit net-delta series. An explicit
+underlying series must be denominated for the declared hedge instrument.
 
 ACC-01 requires the converted opening wallet to match `initial_capital`
 (`rel_tol=1e-10`, `abs_tol=1e-8` in reporting currency); `{}` follows the omitted

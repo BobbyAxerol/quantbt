@@ -118,7 +118,7 @@ def test_phase4_limit_fidelity_modes_are_explicit(option_phase3_chain, option_ph
     cross_only = execute_option_package(passive, tape, config=OptionExecutionConfig(limit_fidelity=OptionLimitFidelity.CROSS_ONLY))
     maker_touch = execute_option_package(passive, tape, config=OptionExecutionConfig(limit_fidelity=OptionLimitFidelity.MAKER_TOUCH))
 
-    assert cross_only.order_report.loc[0, "status"] == "open"
+    assert cross_only.order_report.loc[0, "status"] == "canceled"
     assert cross_only.order_report.loc[0, "reject_reason"] == "limit_not_crossed"
     assert maker_touch.order_report.loc[0, "status"] == "filled"
     assert maker_touch.order_report.loc[0, "fill_price"] == pytest.approx(0.0205)

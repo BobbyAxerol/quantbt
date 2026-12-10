@@ -30,7 +30,10 @@ from typing import Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
+from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
+from .core.funding_clock import LEGACY_PORTFOLIO_FUNDING_RATE
 from .core.preprocessor import (
+    align_portfolio_prices,
     validate_datetime,
     make_funding_mask,
     prepare_funding,
@@ -44,6 +47,7 @@ from .core.types import BacktestResult
 from .core.engine import _engine_portfolio
 from .sizing.modes import compute_target_units
 from .backends.numba_portfolio_observation import observe_numba_portfolio_backend, activate_numba_portfolio
+from .backends.portfolio_reports import _insolvency_metadata
 
 
 class MultiSymbolPortfolio:
@@ -158,7 +162,7 @@ class MultiSymbolPortfolio:
         self.cs          = _per_sym(contract_size, default_cs)
         self.lev         = _per_sym(leverage, 1.0)
         self.alloc       = _per_sym(alloc_per_trade, 100_000.0)
-        self.fund_rates  = _per_sym(funding_rate, 0.0001) if self.use_funding else {s: 0.0 for s in self.symbols}
+        self.fund_rates  = _per_sym(funding_rate, LEGACY_PORTFOLIO_FUNDING_RATE) if self.use_funding else {s: 0.0 for s in self.symbols}
 
         if not np.isfinite(initial_capital) or initial_capital <= 0.0:
             raise ValueError("initial_capital must be finite and > 0")
@@ -205,11 +209,9 @@ class MultiSymbolPortfolio:
         }
         if any(not np.isfinite(series.to_numpy(dtype=float)).all() for series in self._pos.values()):
             raise ValueError("positions must be finite")
-        raw_close = align_series(closes, self.symbols, self._idx)
-        raw_high = align_series(highs, self.symbols, self._idx, fallback=raw_close)
-        raw_low = align_series(lows, self.symbols, self._idx, fallback=raw_close)
+        marks, high, low, observed = align_portfolio_prices(closes, highs, lows, self.symbols, self._idx)
         market = build_market_arrays(
-            self.symbols, self._idx, raw_close, raw_high, raw_low,
+            self.symbols, self._idx, marks, high, low,
             {s: pd.Series(0.0, index=self._idx) for s in self.symbols},
         )
         self._close = {s: pd.Series(market.closes[:, j], index=self._idx) for j, s in enumerate(self.symbols)}
@@ -218,19 +220,24 @@ class MultiSymbolPortfolio:
         from .backends.native_portfolio import NativePortfolioBackend
 
         self._tradable = NativePortfolioBackend._tradable_matrix(
-            closes=closes, idx=self._idx, symbols=self.symbols, market=market,
+            closes=observed, idx=self._idx, symbols=self.symbols, market=market,
         )
 
         # ── scale positions → notional units ─────────────────────────────
         self._scaled: Dict[str, pd.Series] = {}
-        for s in self.symbols:
+        for column, s in enumerate(self.symbols):
+            sizing_close = self._close[s]
+            if self.hedge_type == "unit":
+                sizing_close = sizing_close.where(self._tradable[:, column])
             self._scaled[s] = compute_target_units(
                 hedge_type=self.hedge_type,
                 signal=self._pos[s],
-                close=self._close[s],
+                close=sizing_close,
                 alloc=self.alloc[s],
                 use_pyramiding=use_pyramiding,
                 contract_size=self.cs[s],
+                tradable=self._tradable[:, column],
+                first_executable_bar=1,
             )
 
         # ── apply portfolio mode ──────────────────────────────────────────
@@ -266,14 +273,14 @@ class MultiSymbolPortfolio:
             long_sum   = (notional_df * long_mask).sum(axis=1)          # positive
             short_sum  = (notional_df * short_mask).abs().sum(axis=1)   # positive
 
-            target = (long_sum + short_sum) / 2.0   # equal notional on each side
+            has_both_sides = (long_sum > 0.0) & (short_sum > 0.0)
+            target = ((long_sum + short_sum) / 2.0).where(has_both_sides, 0.0)
+            long_scale = (target / long_sum.where(has_both_sides)).fillna(0.0)
+            short_scale = (target / short_sum.where(has_both_sides)).fillna(0.0)
 
             for s in self.symbols:
                 col = notional_df[s]
                 original_units = pos_df[s]
-                # scale independently per side; avoids the sequential mutation bug
-                long_scale  = (target / long_sum.replace(0, np.nan)).fillna(1.0)
-                short_scale = (target / short_sum.replace(0, np.nan)).fillna(1.0)
                 pos_df[s]   = np.where(col > 0, original_units * long_scale,
                               np.where(col < 0, original_units * short_scale, 0.0))
 
@@ -372,11 +379,12 @@ class MultiSymbolPortfolio:
             min_notionals  = qc.min_notional,
             funding_paid   = funding_paid,
             attribution    = attribution,
+            market_neutral = self.mode == "market_neutral",
         )
 
         # ── assemble result ───────────────────────────────────────────────
         equity_s = pd.Series(eq_arr, index=idx, name="equity")
-        returns  = equity_s.pct_change().fillna(0)
+        returns = pd.Series(capital_prefix_returns(eq_arr), index=idx, name=equity_s.name)
 
         pos_df   = pd.DataFrame(
             {f"Position_{s}": pos_arr[:, j] for j, s in enumerate(self.symbols)}, index=idx
@@ -431,6 +439,7 @@ class MultiSymbolPortfolio:
                 "asset_type":           self.asset_type,
                 "hedge_type":           self.hedge_type,
                 "engine":               "numba_portfolio",
+                "return_contract":      POSITIVE_CAPITAL_PREFIX,
                 "initial_buying_power": (
                     self.initial_capital * float(lev_arr[0]) if np.all(lev_arr == lev_arr[0]) else None
                 ),
@@ -440,6 +449,7 @@ class MultiSymbolPortfolio:
                 "funding_calendar":     "utc_8h_events_close_proxy_interval_settlement_v2",
                 "account_contract":     "linear_gross_cross_netting_close_v2",
                 "liquidation_contract": "simultaneous_adverse_ohlc_zero_equity_legacy",
+                **_insolvency_metadata(eq_arr, self.maintenance_ratio),
                 "target_units_report":  target_units_report,
                 "accepted_units_report": accepted_units_report,
                 "target_notional_report": target_units_report.mul(close_report, axis=0).mul(pd.Series(self.cs), axis=1),
@@ -556,10 +566,9 @@ class MultiSymbolPortfolio:
             },
             index=self._idx,
         )
-        out["gross_leverage"] = out["gross_notional"] / out["equity"].replace(0.0, np.nan)
-        out["net_exposure_pct"] = out["net_notional"] / out["equity"].replace(0.0, np.nan)
-        out["gross_leverage"] = out["gross_leverage"].fillna(0.0)
-        out["net_exposure_pct"] = out["net_exposure_pct"].fillna(0.0)
+        positive_equity = equity.where(equity > 0.0)
+        out["gross_leverage"] = out["gross_notional"] / positive_equity
+        out["net_exposure_pct"] = out["net_notional"] / positive_equity
         return out
 
     def _build_rebalance_report(

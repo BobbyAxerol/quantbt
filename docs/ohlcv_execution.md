@@ -154,6 +154,12 @@ from quantbt import UnorderedOHLCVWarning
 warnings.simplefilter("error", UnorderedOHLCVWarning)
 ```
 
+For SDK order tapes and object callbacks, parent-linked limit or stop OCO
+protection requires an explicit execution model. Select V4 or V5 for a new
+bracket with an ordered path. Historical V2 study reproduction uses
+`execution_contract="event_lifecycle_v2_next_bar_close"` explicitly and
+retains the unordered assumption in the report.
+
 Select V4 below and supply actual opening clocks and close-labeled data. Its
 OHLC/OLHC path is still an explicit scenario. Smaller bars/trade prints can
 resolve ordering only where their coverage and remaining ambiguity permit it.
@@ -172,6 +178,13 @@ A marketable reduce-only order can be canceled while the account is flat.
 For a fixed-size bracket, link both protective commands to the actual entry
 and give them the same OCO group. The full-fill activation policy starts
 protection at the committed entry, including during the same candle.
+
+For tapes built from `OrderIntent`, a metadata `parent_order_id` names the
+actual lifecycle order ID. A `parent_tag` resolves within the instrument,
+strategy and package of the child. A tag must identify one parent in
+that scope. Structured packages can reuse display tags across scopes.
+The converter assigns distinct lifecycle IDs and OCO memberships where
+those tags or group names collide.
 
 ```python
 from quantbt.core.orders import OrderCommand
@@ -230,6 +243,34 @@ produce different stop/TP and liquidation outcomes. Compare declared scenarios
 when sequence uncertainty matters. Event chronology currently uses last-price
 risk, gross-cross/net inventory and full eligible quantity, not venue mark tiers
 or an available-volume/queue model. Funding remains at its declared boundary.
+
+Chronological orders and callbacks require an observed Open, High, Low and
+Close for each timestamp and instrument. Raw frames keep each complete row
+bound to its timestamp when sorted. Duplicate timestamps and conflicting
+calendars are rejected before execution. A prepared market requires its
+canonical calendar to be ordered on input.
+
+Raw frames and prepared order replay accept `funding_rate` with an
+explicit `funding_event_mask`. The event mask uses the exact bar calendar
+and must be shared across instruments. An endpoint rate can supply the
+schedule when the market has no funding source. `FundingEventRates` supplies
+only the timestamps in its settled series, including explicitly supplied zero
+rates. When both an event mask and that series are supplied, the event clocks
+and effective rates must agree. An explicitly empty mask declares zero
+events. V4/V5 require the same event clock across symbols. The prepared intrabar route preserves explicit zero-rate
+events as part of the market signature. An explicitly empty intrabar tape
+has zero events. Scalar rates and
+observation series keep their recurring UTC settlement schedule. A disabled
+funding policy produces zero postings. Event flags accept booleans or exact 0/1
+values.
+
+A due FOK replacement is checked at its own matching priority, after
+any earlier fills, against full executable quantity, size minima, fees
+and post-fill margin. The working order retains its standing priority and
+aliases until the replacement passes those checks. A standing fill or
+cancel can retire the target first, making the replacement ineligible.
+Waiting children and untriggered stops keep their existing activation rules.
+Rust requires `native_event_chronological_fok_replace_v2` for this command.
 
 Chronological linear orders check margin and fees when a fill is feasible.
 For scheduled native-currency orders with ordinary Gross margin, admission
@@ -351,6 +392,8 @@ result's order/fill clocks and source fingerprints.
 | --- | --- |
 | Cash-spot GTC limits with minute-close matching and shared participation | [Rust native-currency strategy endpoint with BAR1M close inputs](#modeled-bar1m-cash-spot-close) |
 | Cash-spot GTC limits and supported amend/cancel or one `ActualFillBracket` with finer modeled order | Same endpoint with explicit `modeled_path` (`OHLC` or `OLHC`), and the arrival and lifecycle options documented below. Run both paths when the within-minute order can change the outcome. |
+| Trailing stop updated at the strategy's bar close | [Intrabar bracket](fast_intrabar.md#execution-semantics) with a declared trailing value. The updated stop first applies in the next bar. |
+| Trailing triggered by ordered Last, Mark or Index observations | [Native order algorithms](upgrades/q121-10/policy_examples.md#timing-and-budget-rules) with `AlgorithmTrailing` and independent executable liquidity. |
 | Isolated linear with modeled maintenance, partial IOC and qualified mark, FX and quote depth | Same endpoint with [active maintenance](#modeled-bar1m-active-maintenance), including same-minute delayed action and scheduled funding. |
 | One linear market and one trading campaign with a collateral-only account | Same endpoint with an explicit [gross collateral pool](#modeled-bar1m-cross-gross-pool). |
 | Next-open execution with only parent OHLC data | [Explicit V4 chronology](#explicit-chronological-selection) on supported routes. |
@@ -435,8 +478,11 @@ With `modeled_arrival_policy="equal_thirds_v1"`, the specified minute
 interval also accepts plain GTC limit arrivals during execution. The
 policy assigns each of the three OHLC or OLHC segments one third of
 the minute. An arriving order can first use the next distinct modeled
-tick. At the close the native ledger applies admission and funds checks in
-modeled order, and the usual feedback frontier governs publication.
+tick. A flat OHLC minute supplies the opening price for resting orders
+and has no later modeled tick, even with positive volume. The close-only
+profile can match an eligible order arriving inside that minute at the close.
+The equal-thirds path applies admission and funds checks in modeled order
+at the close, and the usual feedback frontier governs publication.
 The audit exposes `modeled_arrival_at` for a fill from an order admitted
 in that minute. Source checks cover this route and checkpoint cuts.
 Installed qualification and native protection are tracked in the guide.
@@ -450,6 +496,9 @@ A touch already eligible at the effective tick executes first. Valid
 amendments use the remaining path and native priority rules. The audit
 retains the accepted revision of earlier fills. Commands, ledger effects
 and client receipts keep their existing close/publication boundaries.
+An order takes one pending lifecycle action. A second amend or cancel
+submitted while the first action is pending gets `ORDER_ACTION_ALREADY_PENDING`
+at the receipt frontier. Submit the next revision after the earlier response.
 The qualified scope and artifact evidence are recorded with the option.
 [A198 lifecycle source receipt](upgrades/oma/convergence-a198-native-lifecycle-source.json) ·
 [A198 lifecycle installed receipt](upgrades/oma/convergence-a198-native-lifecycle-installed.json)
@@ -463,6 +512,14 @@ committed at its path cursor. Publication to the strategy still follows
 the receipt frontier. The combined request requires the native
 `modeled_bar_path_lifecycle_protection_v1` capability. This cash-spot
 route rejects active derivatives maintenance before starting the owner.
+
+BAR1M protection accepts the native `ActualFillBracket` profile. The planner
+rejects `AlgorithmTrailing`, client-managed brackets and separate trigger
+observations on that profile. Preserve the parent strategy's declared trailing
+clock when adding minute data. A triggered sell stop-limit remains working
+through a gap below its limit. It can execute on a later eligible touch with
+remaining minute capacity. Posting follows the modeled close and client
+feedback follows the receipt clock.
 
 ## Independently timed marks and FX for native orders
 

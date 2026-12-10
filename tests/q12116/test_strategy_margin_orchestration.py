@@ -58,6 +58,31 @@ def test_prepare_shared_market_preserves_actual_configured_funding_and_closes_ha
     with pytest.raises(RuntimeError): market.execution_view()
 
 
+@pytest.mark.parametrize("source,expected", (("omitted", 0.), ("configured", 1.), ("market", 1.)))
+def test_real_comparison_uses_one_exact_funding_source(source, expected):
+    endpoint, plan, frame, commands = inputs("cross")
+    if source != "configured":
+        endpoint = QuantBTEndpoint(replace(endpoint.config, funding_rate=None))
+    if source == "market":
+        frame = frame.assign(funding_rate=.01, funding_event_mask=frame.index.hour == 8)
+    comparison = endpoint.simulate(data=frame, symbols=["A"], order_commands=commands, strategy_margin_plan=plan)
+    account, = comparison.accounts
+    assert account.account_id == "cross"
+    result = account.result
+    assert [(fill.order_id, fill.price, fill.qty) for fill in result.fills] == [("alpha-entry", 100., 1.)]
+    assert result.funding.sum() == pytest.approx(expected)
+    assert result.fees.sum() == pytest.approx(.1)
+    assert result.equity.iloc[-1] == pytest.approx(999.9 - expected)
+
+
+def test_comparison_rejects_conflicting_funding_before_dispatch(monkeypatch):
+    endpoint, plan, frame, commands = inputs("cross")
+    frame = frame.assign(funding_rate=.02, funding_event_mask=frame.index.hour == 8)
+    monkeypatch.setattr(QuantBTEndpoint, "backtest", lambda *args, **kwargs: pytest.fail("created child owner"))
+    with pytest.raises(ValueError, match="conflicts with prepared funding"):
+        run_comparison(endpoint, plan=plan, data=frame, commands=commands, symbols=["A"])
+
+
 @pytest.mark.parametrize('mode,expected', [('both', ['isolated:alpha','isolated:beta','cross']),
     ('isolated',['isolated:alpha','isolated:beta']), ('cross',['cross'])])
 def test_coordinator_shares_only_immutable_inputs_and_runs_idle_real_dispatch(monkeypatch, mode, expected):

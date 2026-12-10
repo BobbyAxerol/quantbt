@@ -11,9 +11,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 import importlib
 import os
+from threading import Lock, RLock
 from time import perf_counter_ns
 from types import ModuleType
 from typing import Callable, Mapping, Optional, Sequence
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -22,11 +24,13 @@ from ..core.event import ORDER_STATUS_CANCELED, ORDER_STATUS_PENDING, ORDER_STAT
 from ..core.event_contracts import EventClockContract, require_active_event_clock_contract
 from ..core.constraints import quantize_signed_quantity
 from ..core.quantity_request import quantize_requested_quantity_v2,deferred_target_quantity
-from ..core.order_compiler import CompiledOrderCommandArrays, command_tape_fingerprint
+from ..core.order_compiler import CompiledOrderCommandArrays, bind_compiled_command_tape, command_tape_fingerprint
 from ..core.orders import OrderAction, OrderActivationPolicy, OrderCommand
+from ..core.preprocessor import native_market_core_key
 from ..core.reactive import NativeActiveOrderSnapshot, NativeFillEvent, NativeOrderEvent, NativeStrategyContext
 from ..core.schema import OrderSide, OrderType, TimeInForce
 from ..core.native_event_capabilities import (
+    native_observed_close_argument,
     normalize_native_event_capabilities,
     semantic_descriptor_fingerprint,
     validate_native_event_semantic_descriptor,
@@ -1293,10 +1297,12 @@ def compile_rust_batched_tape(
             raise NativeEventRustBackendError("Rust batched tape does not support expiry")
 
     return (
-        np.ascontiguousarray(compiled_commands.command_ptr, dtype=np.int64),
+        # Keep the array descriptors independent of the caller's tape. The
+        # verified backing bytes can be shared across sparse sessions.
+        np.ascontiguousarray(compiled_commands.command_ptr, dtype=np.int64).view(),
         np.ascontiguousarray(codes, dtype=np.int64),
         np.ascontiguousarray(values, dtype=np.float64),
-        np.ascontiguousarray(expiry, dtype=np.int64),
+        expiry.view(),
     )
 
 
@@ -1345,7 +1351,7 @@ def compile_rust_full_tape(
         if command.expires_at is not None and int(expiry[row]) < 0:
             raise NativeEventRustBackendError("compiled full tape lost command expiry")
     return (
-        np.ascontiguousarray(compiled_commands.command_ptr, dtype=np.int64),
+        np.ascontiguousarray(compiled_commands.command_ptr, dtype=np.int64).view(),
         codes,
         values,
         expiry,
@@ -1497,6 +1503,7 @@ class RustFullRunner:
         opens_arr: Optional[np.ndarray] = None,
         volumes_arr: Optional[np.ndarray] = None,
         prepared_market_core=None,
+        _prepared_market_cache=None,
         max_tape_cache_bytes: int = 64 * 1024 * 1024,
         native_static_abi: str = "0.5",
         native_order_ambiguity_capture_limit: int | None = None,
@@ -1533,8 +1540,9 @@ class RustFullRunner:
         if int(max_tape_cache_bytes) < 0:
             raise ValueError("max_tape_cache_bytes must be >= 0")
         self.max_tape_cache_bytes = int(max_tape_cache_bytes)
-        if len(self.symbols) == 0 or market_arrays.closes.shape[1] != len(self.symbols):
-            raise NativeEventRustBackendError("full Rust runner symbols do not match prepared market arrays")
+        if (not self.symbols or self.symbols != market_arrays.symbols
+                or not self.idx.equals(market_arrays.idx)):
+            raise ValueError("full Rust runner calendar/symbols do not match prepared market arrays")
         self._module = _require_r1_extension()
         status = probe_native_event_rust_extension(module=self._module)
         self._parent_outcomes_capable = bool(status.capabilities.get('native_event_parent_outcomes_v1', False))
@@ -1552,13 +1560,19 @@ class RustFullRunner:
             raise NativeEventRustBackendError(
                 "installed _quantbt_native wheel lacks Rust full-contract capabilities: " + ", ".join(missing)
             )
-        self.prepared_market_core = prepared_market_core
-        if self.prepared_market_core is None:
-            shape = market_arrays.closes.shape
-            zeros = np.zeros(shape, dtype=np.float64)
-            opens = zeros if opens_arr is None else np.ascontiguousarray(opens_arr, dtype=np.float64)
-            volumes = zeros if volumes_arr is None else np.ascontiguousarray(volumes_arr, dtype=np.float64)
-            self.prepared_market_core = self._module.FullPreparedMarketCore(
+        shape = market_arrays.closes.shape
+        opens = np.zeros(shape, dtype=np.float64) if opens_arr is None else np.ascontiguousarray(opens_arr, dtype=np.float64)
+        volumes = np.zeros(shape, dtype=np.float64) if volumes_arr is None else np.ascontiguousarray(volumes_arr, dtype=np.float64)
+        key = None
+        cached = None
+        if _prepared_market_cache is not None:
+            key = ("static-full-tape", *native_market_core_key(market_arrays, opens, volumes))
+            cached = _prepared_market_cache.get(key)
+        if prepared_market_core is not None and prepared_market_core is not cached:
+            raise ValueError("prepared native market core does not match the supplied market in this backend cache")
+        core = cached
+        if core is None:
+            core = self._module.FullPreparedMarketCore(
                 np.ascontiguousarray(self.idx.asi8, dtype=np.int64),
                 opens,
                 np.ascontiguousarray(market_arrays.highs, dtype=np.float64),
@@ -1567,7 +1581,12 @@ class RustFullRunner:
                 volumes,
                 np.ascontiguousarray(market_arrays.funding, dtype=np.float64),
                 np.ascontiguousarray(market_arrays.is_funding_bar, dtype=np.bool_),
+                **native_observed_close_argument(self._module.FullPreparedMarketCore, market_arrays.observed_close),
             )
+            if _prepared_market_cache is not None:
+                _prepared_market_cache.put(key, core, size_bytes=core.prepared_bytes)
+        self._prepared_market_core = core
+        self._run_lock = RLock()
         self._command_buffer = RustFullCommandBuffer()
         self._cached_tape_fingerprint: Optional[str] = None
         self._cached_tape_arrays: Optional[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = None
@@ -1598,6 +1617,11 @@ class RustFullRunner:
                 event_contract_code=self.event_contract.contract_code,
             )
 
+    @property
+    def prepared_market_core(self):
+        """The immutable native observations bound by this runner."""
+        return self._prepared_market_core
+
     def _new_session(self):
         if self._session is None:
             self._session = self._module.FullReactiveSessionCore.from_prepared(
@@ -1626,11 +1650,12 @@ class RustFullRunner:
         return self._session
 
     def _tape_arrays(self, compiled_commands: CompiledOrderCommandArrays):
+        compiled_commands = bind_compiled_command_tape(
+            compiled_commands, self.idx, self.market_arrays.signature, self.symbols,
+        )
         if np.any(compiled_commands.command_activation != 0) and not self._parent_outcomes_capable:
             raise NativeEventRustBackendError('parent-dependent requests require native_event_parent_outcomes_v1')
-        fingerprint = getattr(compiled_commands, "tape_fingerprint", "") or _command_tape_fingerprint(
-            compiled_commands
-        )
+        fingerprint = compiled_commands.tape_fingerprint or _command_tape_fingerprint(compiled_commands)
         if fingerprint == self._cached_tape_fingerprint and self._cached_tape_arrays is not None:
             return self._cached_tape_arrays
         arrays = compile_rust_full_tape(compiled_commands, buffer=self._command_buffer)
@@ -1655,9 +1680,10 @@ class RustFullRunner:
 
         if self.native_static_abi != "0.5" or self._typed_template is None:
             raise NativeEventRustBackendError("typed static request is unavailable for ABI 0.4 compatibility mode")
-        fingerprint = getattr(compiled_commands, "tape_fingerprint", "") or _command_tape_fingerprint(
-            compiled_commands
+        compiled_commands = bind_compiled_command_tape(
+            compiled_commands, self.idx, self.market_arrays.signature, self.symbols,
         )
+        fingerprint = compiled_commands.tape_fingerprint or _command_tape_fingerprint(compiled_commands)
         normalized_profile = str(profile).lower().strip()
         key = (fingerprint, normalized_profile)
         if self.native_order_ambiguity_capture_limit is not None:
@@ -1689,21 +1715,38 @@ class RustFullRunner:
         optional cold-path behavior for existing callers.
         """
 
-        self.order_ambiguity = None
         if self.native_static_abi != "0.5":
             raise NativeEventRustBackendError(
                 "run_tape_typed requires native_static_abi='0.5'; ABI 0.4 is compatibility-only"
             )
         from .native_static_work import static_runner_invocation
 
-        request, runner = self._typed_request(compiled_commands, profile)
-        with static_runner_invocation(request, runner) as output:
-            self._capture_ambiguity(runner, compiled_commands, output)
-            if hasattr(runner, "diagnostics"):
-                diagnostics = dict(runner.diagnostics())
-                self._last_typed_diagnostics = diagnostics
-                self._typed_diagnostics[(str(request.fingerprint), str(profile).lower().strip())] = diagnostics
-            return output
+        with self._run_lock:
+            self.order_ambiguity = None
+            request, runner = self._typed_request(compiled_commands, profile)
+            with static_runner_invocation(request, runner) as output:
+                self._capture_ambiguity(runner, compiled_commands, output)
+                if hasattr(runner, "diagnostics"):
+                    diagnostics = dict(runner.diagnostics())
+                    self._last_typed_diagnostics = diagnostics
+                    self._typed_diagnostics[(str(request.fingerprint), str(profile).lower().strip())] = diagnostics
+                return output
+
+    def _run_compat_tape(self, compiled_commands: CompiledOrderCommandArrays, profile: str):
+        # The legacy native call releases the GIL while borrowing this runner's
+        # command buffer and resetting its account session.
+        with self._run_lock:
+            self.order_ambiguity = None
+            arrays = self._tape_arrays(compiled_commands)
+            session = self._new_session()
+            run = getattr(session, f"run_tape_{profile}", None)
+            if run is None:
+                raise NativeEventRustBackendError(
+                    f"installed _quantbt_native wheel does not expose the ABI 0.5 {profile} static-tape profile"
+                )
+            payload = run(*arrays)
+            self._capture_ambiguity(session, compiled_commands, payload)
+            return payload
 
     def _capture_ambiguity(self, owner, compiled_commands, output):
         if self.native_order_ambiguity_capture_limit is not None:
@@ -1724,28 +1767,34 @@ class RustFullRunner:
     def clear_tape_cache(self) -> None:
         """Release compiled tape arrays while retaining prepared market state."""
 
-        self._cached_tape_fingerprint = None
-        self._cached_tape_arrays = None
-        self._cached_tape_bytes = 0
-        for runner in self._typed_runners.values():
-            if hasattr(runner, "close"):
-                runner.close()
-        self._typed_requests.clear()
-        self._typed_runners.clear()
-        self._last_typed_diagnostics = {}
-        self._typed_diagnostics.clear()
-        self.order_ambiguity = None
-        self._command_buffer.clear()
+        with self._run_lock:
+            self._cached_tape_fingerprint = None
+            self._cached_tape_arrays = None
+            self._cached_tape_bytes = 0
+            for runner in self._typed_runners.values():
+                if hasattr(runner, "close"):
+                    runner.close()
+            self._typed_requests.clear()
+            self._typed_runners.clear()
+            self._last_typed_diagnostics = {}
+            self._typed_diagnostics.clear()
+            self.order_ambiguity = None
+            self._command_buffer.clear()
 
     def clear_caches(self) -> None:
         """Release runner-local tape/session caches without mutating market data."""
 
-        self.clear_tape_cache()
-        self._session = None
+        with self._run_lock:
+            self.clear_tape_cache()
+            self._session = None
 
     def cache_info(self) -> Mapping[str, object]:
         """Return observable bounded-cache and command-buffer counters."""
 
+        with self._run_lock:
+            return self._cache_info()
+
+    def _cache_info(self) -> Mapping[str, object]:
         info = {
             "tape_cache_bytes": self.tape_cache_bytes,
             "tape_cache_entries": int(self._cached_tape_arrays is not None),
@@ -1847,16 +1896,11 @@ class RustFullRunner:
         return info
 
     def run_tape_score(self, compiled_commands: CompiledOrderCommandArrays) -> Mapping[str, object]:
-        self.order_ambiguity = None
         if self.native_static_abi == "0.5":
             # Public compatibility helper only. Static endpoint execution uses
             # ``run_tape_typed`` directly and does not build this mapping.
             return dict(self.run_tape_typed(compiled_commands, profile="score").as_dict())
-        ptr, codes, values, expiry = self._tape_arrays(compiled_commands)
-        owner = self._new_session()
-        payload = owner.run_tape_score(ptr, codes, values, expiry)
-        self._capture_ambiguity(owner, compiled_commands, payload)
-        return payload
+        return self._run_compat_tape(compiled_commands, "score")
 
     def run_tape_compact(self, compiled_commands: CompiledOrderCommandArrays) -> Mapping[str, object]:
         """Run one tape with dense account paths but without audit row ledgers.
@@ -1866,23 +1910,10 @@ class RustFullRunner:
         materialization; endpoint report adaptation remains outside Rust.
         """
 
-        self.order_ambiguity = None
         if self.native_static_abi == "0.5":
             payload = dict(self.run_tape_typed(compiled_commands, profile="compact").as_dict())
-            for key in (
-                "equity", "positions", "fees", "turnover", "funding", "initial_margin", "maintenance_margin",
-            ):
-                payload[key] = np.ascontiguousarray(np.asarray(payload[key]), dtype=np.float64)
-            payload["positions"] = payload["positions"].reshape(len(self.idx), len(self.symbols))
-            return payload
-        ptr, codes, values, expiry = self._tape_arrays(compiled_commands)
-        session = self._new_session()
-        if not hasattr(session, "run_tape_compact"):
-            raise NativeEventRustBackendError(
-                "installed _quantbt_native wheel does not expose the ABI 0.5 compact static-tape profile"
-            )
-        payload = dict(session.run_tape_compact(ptr, codes, values, expiry))
-        self._capture_ambiguity(session, compiled_commands, payload)
+        else:
+            payload = dict(self._run_compat_tape(compiled_commands, "compact"))
         for key in (
             "equity", "positions", "fees", "turnover", "funding", "initial_margin", "maintenance_margin",
         ):
@@ -1891,25 +1922,10 @@ class RustFullRunner:
         return payload
 
     def run_tape_audit(self, compiled_commands: CompiledOrderCommandArrays) -> RustFullAuditResult:
-        self.order_ambiguity = None
         if self.native_static_abi == "0.5":
             payload = self.run_tape_typed(compiled_commands, profile="audit")
-            return RustFullAuditResult.from_audit_payload(
-                payload,
-                n_bars=len(self.idx),
-                n_symbols=len(self.symbols),
-                id_values=tuple(compiled_commands.id_values),
-                command_report=_build_rust_command_intent_report(compiled_commands),
-                command_metadata={
-                    command.order_id: dict(command.metadata)
-                    for _, command in compiled_commands.sorted_commands
-                    if command.order_id
-                },
-            )
-        ptr, codes, values, expiry = self._tape_arrays(compiled_commands)
-        owner = self._new_session()
-        payload = owner.run_tape_audit(ptr, codes, values, expiry)
-        self._capture_ambiguity(owner, compiled_commands, payload)
+        else:
+            payload = self._run_compat_tape(compiled_commands, "audit")
         return RustFullAuditResult.from_audit_payload(
             payload,
             n_bars=len(self.idx),
@@ -1951,6 +1967,8 @@ class RustBatchedRunner:
     ) -> None:
         if len(symbols) != 1:
             raise NativeEventRustBackendError("Rust batched runner supports exactly one symbol")
+        if market_arrays.observed_close is not None:
+            raise NativeEventRustBackendError("legacy Rust batched runner requires observed closes")
         if use_funding:
             raise NativeEventRustBackendError("Rust batched runner does not support funding")
         if float(maintenance_ratio) != 0.0:
@@ -1961,8 +1979,11 @@ class RustBatchedRunner:
             raise ValueError("fee_rate and slippage must be >= 0")
         if int(max_tape_cache_bytes) < 0:
             raise ValueError("max_tape_cache_bytes must be >= 0")
-        self.idx = pd.DatetimeIndex(idx)
+        self.idx = pd.DatetimeIndex(idx).as_unit("ns")
         self.symbols = tuple(symbols)
+        if self.symbols != market_arrays.symbols or not np.array_equal(self.idx.asi8, market_arrays.idx.asi8):
+            raise ValueError("legacy Rust runner calendar/symbols do not match prepared market arrays")
+        self._market_signature = market_arrays.signature
         self.contract_size = float(contract_size)
         self.leverage = float(leverage)
         self.fee_rate = float(fee_rate)
@@ -1983,22 +2004,32 @@ class RustBatchedRunner:
             raise NativeEventRustBackendError(
                 "installed _quantbt_native wheel lacks Rust batched capabilities: " + ", ".join(missing)
             )
-        self.prepared_market_core = prepared_market_core
-        self._cached_tape_fingerprint: Optional[str] = None
-        self._cached_tape_arrays: Optional[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = None
-        self._cached_tape_bytes = 0
-        if self.prepared_market_core is None:
-            close = np.ascontiguousarray(market_arrays.closes[:, 0], dtype=np.float64)
-            self.prepared_market_core = self._module.PreparedMarketCore(
-                np.ascontiguousarray(self.idx.asi8, dtype=np.int64),
-                close,
-                np.ascontiguousarray(market_arrays.highs[:, 0], dtype=np.float64),
-                np.ascontiguousarray(market_arrays.lows[:, 0], dtype=np.float64),
-                close,
-                np.zeros(len(self.idx), dtype=np.float64),
-                np.zeros(len(self.idx), dtype=np.float64),
-                np.zeros(len(self.idx), dtype=np.bool_),
+        self._cached_tape: Optional[tuple[str, tuple[np.ndarray, ...], int]] = None
+        if prepared_market_core is not None:
+            if not isinstance(prepared_market_core, self._module.PreparedMarketCore):
+                raise TypeError("prepared_market_core must be a legacy PreparedMarketCore")
+            warnings.warn(
+                "RustBatchedRunner rebuilds the legacy prepared core from market_arrays. "
+                "Use NativeEventBackend.prepare_rust_batched_runner for verified core reuse.",
+                RuntimeWarning,
+                stacklevel=2,
             )
+        close = np.ascontiguousarray(market_arrays.closes[:, 0], dtype=np.float64)
+        self._prepared_market_core = self._module.PreparedMarketCore(
+            np.ascontiguousarray(self.idx.asi8, dtype=np.int64),
+            close,
+            np.ascontiguousarray(market_arrays.highs[:, 0], dtype=np.float64),
+            np.ascontiguousarray(market_arrays.lows[:, 0], dtype=np.float64),
+            close,
+            np.zeros(len(self.idx), dtype=np.float64),
+            np.zeros(len(self.idx), dtype=np.float64),
+            np.zeros(len(self.idx), dtype=np.bool_),
+        )
+
+    @property
+    def prepared_market_core(self):
+        """Return the native observations bound at construction."""
+        return self._prepared_market_core
 
     def open_sparse_session(
         self,
@@ -2029,17 +2060,17 @@ class RustBatchedRunner:
         )
 
     def _tape_arrays(self, compiled_commands: CompiledOrderCommandArrays):
-        fingerprint = getattr(compiled_commands, "tape_fingerprint", "") or _command_tape_fingerprint(
-            compiled_commands
+        compiled_commands = bind_compiled_command_tape(
+            compiled_commands, self.idx, self._market_signature, self.symbols,
         )
-        if fingerprint == self._cached_tape_fingerprint and self._cached_tape_arrays is not None:
-            return self._cached_tape_arrays
+        fingerprint = compiled_commands.tape_fingerprint or _command_tape_fingerprint(compiled_commands)
+        cached = self._cached_tape
+        if cached is not None and fingerprint == cached[0]:
+            return cached[1]
         arrays = compile_rust_batched_tape(compiled_commands, symbol=self.symbols[0])
         byte_size = sum(int(array.nbytes) for array in arrays)
         if byte_size <= self.max_tape_cache_bytes:
-            self._cached_tape_fingerprint = fingerprint
-            self._cached_tape_arrays = arrays
-            self._cached_tape_bytes = byte_size
+            self._cached_tape = (fingerprint, arrays, byte_size)
         else:
             self.clear_tape_cache()
         return arrays
@@ -2048,14 +2079,13 @@ class RustBatchedRunner:
     def tape_cache_bytes(self) -> int:
         """Current resident size of the bounded primitive tape cache."""
 
-        return int(self._cached_tape_bytes)
+        cached = self._cached_tape
+        return 0 if cached is None else cached[2]
 
     def clear_tape_cache(self) -> None:
         """Release cached command arrays and their fingerprint immediately."""
 
-        self._cached_tape_fingerprint = None
-        self._cached_tape_arrays = None
-        self._cached_tape_bytes = 0
+        self._cached_tape = None
 
     def run_tape_score(self, compiled_commands: CompiledOrderCommandArrays) -> RustBatchedScoreResult:
         """Run a complete static tape through one PyO3 call and return scalars."""
@@ -2109,12 +2139,17 @@ class RustBatchedSession:
         compiled_commands: Optional[CompiledOrderCommandArrays] = None,
     ) -> None:
         self.runner = runner
-        self.compiled_commands = compiled_commands
-        self._core = runner._new_session()
         self._tape_arrays_cache = (
             None if compiled_commands is None else runner._tape_arrays(compiled_commands)
         )
+        self._compiled_commands = compiled_commands
+        self._core = runner._new_session()
+        self._run_lock = Lock()
         self.next_bar = 0
+
+    @property
+    def compiled_commands(self):
+        return self._compiled_commands
 
     @staticmethod
     def _arrays(payload: Mapping[str, object]) -> dict[str, np.ndarray]:
@@ -2153,30 +2188,33 @@ class RustBatchedSession:
         was supplied to :meth:`open_sparse_session`; replacing the tape
         mid-session is rejected to avoid an accounting mismatch.
         """
-        if command_batch is not None:
-            if self.compiled_commands is not None and command_batch is not self.compiled_commands:
+        with self._run_lock:
+            if (command_batch is not None and self._compiled_commands is not None
+                    and command_batch is not self._compiled_commands):
                 raise NativeEventRustBackendError("cannot replace the command tape during a sparse session")
-            self.compiled_commands = command_batch
-        if self.compiled_commands is None:
-            raise NativeEventRustBackendError("run_until requires a compiled command tape")
-        stop = int(stop_bar)
-        if stop < self.next_bar:
-            raise ValueError("run_until stop_bar must advance beyond the previous chunk")
-        if self._tape_arrays_cache is None:
-            self._tape_arrays_cache = self.runner._tape_arrays(self.compiled_commands)
-        ptr, codes, values, expiry = self._tape_arrays_cache
-        payload = self._core.run_until(
-            stop,
-            ptr,
-            codes,
-            values,
-            expiry,
-            bool(wake_on_fill),
-            bool(wake_on_order_event),
-            bool(wake_on_liquidation),
-        )
+            stop = int(stop_bar)
+            if stop < self.next_bar:
+                raise ValueError("run_until stop_bar must advance beyond the previous chunk")
+            if stop >= len(self.runner.idx):
+                raise ValueError("stop_bar is outside the prepared market tape")
+            if self._tape_arrays_cache is None:
+                if command_batch is None:
+                    raise NativeEventRustBackendError("run_until requires a compiled command tape")
+                self._tape_arrays_cache = self.runner._tape_arrays(command_batch)
+                self._compiled_commands = command_batch
+            ptr, codes, values, expiry = self._tape_arrays_cache
+            payload = self._core.run_until(
+                stop,
+                ptr,
+                codes,
+                values,
+                expiry,
+                bool(wake_on_fill),
+                bool(wake_on_order_event),
+                bool(wake_on_liquidation),
+            )
+            self.next_bar = stop + 1
         arrays = self._arrays(payload)
-        self.next_bar = stop + 1
         return RustBatchedChunkResult(
             start_bar=int(payload["start_bar"]),
             stop_bar=int(payload["stop_bar"]),
@@ -2206,8 +2244,9 @@ class RustBatchedSession:
     def reset(self) -> None:
         """Reset lifecycle/accounting while retaining Rust buffer capacity."""
 
-        self._core.reset()
-        self.next_bar = 0
+        with self._run_lock:
+            self._core.reset()
+            self.next_bar = 0
 
 
 class RustReactiveSessionAdapter:
@@ -2286,6 +2325,8 @@ class RustReactiveSessionAdapter:
         self._owned_projection=None
         self._native_owned_configured=False
         self._owned_capable=extension_status.capabilities.get('native_event_owned_execution_v1') is True
+        from ..core.event_chronology_contract import FOK_REPLACE_CAPABILITY
+        self._fok_replace_capable = extension_status.capabilities.get(FOK_REPLACE_CAPABILITY) is True
         if liquidation_execution is not None and not self._owned_capable:
             raise NativeEventRustBackendError('actual closeout requires native owned clock/lot authority')
         self.chronology = chronology
@@ -2465,6 +2506,7 @@ class RustReactiveSessionAdapter:
                     np.ascontiguousarray(volumes_arr, dtype=np.float64),
                     np.ascontiguousarray(market_arrays.funding, dtype=np.float64),
                     np.ascontiguousarray(market_arrays.is_funding_bar, dtype=np.bool_),
+                    **native_observed_close_argument(self._module.FullPreparedMarketCore, market_arrays.observed_close),
                 )
             factory = self._module.FullReactiveSessionCore.from_prepared
             market_args = (self.prepared_market_core,)
@@ -2797,6 +2839,9 @@ class RustReactiveSessionAdapter:
         if self.chronology is not None:
             if commands and (int(bar) <= self.processed_bar or int(bar) <= 0):
                 raise ValueError("chronological commands must follow the opening observation and cannot backdate")
+            from ..core.event_chronology_contract import FOK_REPLACE_CAPABILITY, requires_fok_replace_capability
+            if not getattr(self, "_fok_replace_capable", False) and requires_fok_replace_capability(commands):
+                raise NativeEventRustBackendError(f"chronological FOK replacement requires {FOK_REPLACE_CAPABILITY}")
             for command in commands:
                 self.chronology.validate_expiry(self.idx, command)
         if any(command.activation_policy is not OrderActivationPolicy.IMMEDIATE for command in commands) and not self._parent_outcomes_capable:
@@ -3570,6 +3615,7 @@ class RustReactiveNumericCoRuntime:
                 self.volumes_arr,
                 np.ascontiguousarray(market_arrays.funding, dtype=np.float64),
                 np.ascontiguousarray(market_arrays.is_funding_bar, dtype=np.bool_),
+                **native_observed_close_argument(self._module.FullPreparedMarketCore, market_arrays.observed_close),
             )
         market_mask = sum(self._MARKET_MASK[name] for name in requirements.market)
         account_mask = sum(self._ACCOUNT_MASK[name] for name in requirements.account)
@@ -4506,6 +4552,7 @@ class RustReactiveCandidateBatchCoRuntime:
                 self.volumes_arr,
                 np.ascontiguousarray(market_arrays.funding, dtype=np.float64),
                 np.ascontiguousarray(market_arrays.is_funding_bar, dtype=np.bool_),
+                **native_observed_close_argument(self._module.FullPreparedMarketCore, market_arrays.observed_close),
             )
         market_mask = sum(self._MARKET_MASK[name] for name in requirements.market)
         account_mask = sum(self._ACCOUNT_MASK[name] for name in requirements.account)

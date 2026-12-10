@@ -276,9 +276,13 @@ PYTHONPATH=src primus-build -- "$HMD_PYTHON" benchmarks/gamma_scalping_backtests
   quotes, and loads BTCUSDT spot or USD-M perpetual candles through the HMD
   SDK. Set `OPTIONS_CSV` to the authorized options export and
   `HISTORICAL_MARKET_DATA_ROOT` to the read-only HMD mount. The hedge uses
-  prices at completed bar closes and reports the manifest and source. If an
+  prices at completed bar closes and reports the manifest and source. Each
+  aggregated Binance bar requires one observation per minute. The spot and
+  perpetual routes reject concrete quarterly symbols. If an
   accepted HMD read has no eligible opening price for the run, the report
-  identifies the option snapshot index as its source.
+  identifies the option snapshot index as the source for the entire run.
+  Once using HMD, the run stops if any option snapshot lacks its latest
+  completed hedge bar.
 - Cython/C++ should only be considered after a larger profile shows pure
   kernels, not pandas/tape/report facade work, dominating runtime.
 

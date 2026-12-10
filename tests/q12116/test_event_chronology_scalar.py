@@ -454,11 +454,14 @@ def test_scalar_rejects_invalid_window_clocks_before_owner_creation(prepared, da
         score(backend(prepared, profile=profile), prepared)
 
 
-def test_scalar_rejects_interior_calendar_alias_even_with_same_legacy_signature(prepared):
+def test_scalar_rejects_interior_calendar_alias_with_unchanged_outer_timestamps(prepared):
     calendar = list(prepared.idx)
     calendar[2] += pd.Timedelta(nanoseconds=1)
     different = pd.DatetimeIndex(calendar)
-    assert market_data_signature(different, ["A"]) == prepared.market.signature
+    signature = market_data_signature(different, ["A"])
+    original = prepared.market.signature
+    assert signature != original
+    assert replace(signature, calendar_sha256=None) == replace(original, calendar_sha256=None)
     market = replace(prepared.market, idx=different)
     with pytest.raises(ValueError, match="full exact reporting calendar"):
         score(backend(prepared), prepared, market_arrays=market)

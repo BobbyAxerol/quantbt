@@ -118,6 +118,9 @@ After sizing, the same shared quantity constraints used by the event and
 portfolio backends are applied: `qty_step`/`lot_size`/`slot_size`, `min_qty`,
 and `min_notional`. If `tick_size` is provided, entry, stop, take-profit, and
 trailing prices are quantized conservatively to the exchange tick.
+Protective comparisons treat binary encodings within two floating-point
+steps and one hundred-millionth of a declared tick as the same touch.
+This preserves inclusive trigger semantics at decimal tick boundaries.
 
 ### Fixed-Notional Units And Zero-Fill Diagnostics
 

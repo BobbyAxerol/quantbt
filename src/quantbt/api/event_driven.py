@@ -81,6 +81,7 @@ def execute_native_event_lifecycle(
     runtime_budget: RuntimeBudgetV1 | None = None,
     shadow_evidence_dir: str | None = None,
     native_order_ambiguity_capture_limit: int | None = None,
+    funding_frames=None,
 ) -> NativeEventLifecycleOutcome:
     """Execute the P1 static-command compatibility route.
 
@@ -135,6 +136,9 @@ def execute_native_event_lifecycle(
     )
     if chronology is not None:
         required += _CHRONOLOGY_RUST_CAPABILITIES + ("native_event_chronological_batch_v1",)
+        from ..core.event_chronology_contract import FOK_REPLACE_CAPABILITY, requires_fok_replace_capability
+        if requires_fok_replace_capability(commands):
+            required += (FOK_REPLACE_CAPABILITY,)
     profile = _profile(report_level)
     request = BacktestRequest(
         endpoint_mode="orders",
@@ -175,6 +179,7 @@ def execute_native_event_lifecycle(
         opens=opens,
         volumes=volumes,
         funding_rate=funding_rate,
+        funding_frames=funding_frames,
         symbols=symbol_values,
         instruments=instruments,
         contract_size=contract_size,

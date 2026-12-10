@@ -17,6 +17,35 @@ supported. Carried-position risk uses simultaneous adverse symbol extrema as a
 conservative stress convention, not observed joint chronology. Missing ranges
 and ignored conditional feature columns now warn before an account runs.
 
+## Close-target portfolio input and return contracts
+
+On the default backend, direct, prepared and WFO paths resolve the same
+configuration. Omitting `contract_size` uses 1. Explicit `None` selects 1
+for crypto or 100 for stock. With funding enabled, omitting `funding_rate`
+uses 0 and explicit `None` uses 0.0001 per UTC 8-hour event. A supplied
+scalar or per-symbol rate overrides the default. Disable funding explicitly
+when the profile has no funding.
+
+The portfolio calendar can include bars without a quote for a symbol.
+Carried prices remain available to value positions. With the default
+zero-staleness policy, an order needs an observed close for its symbol.
+`signal_notional` fixes the units for each signal at its first eligible
+execution price after the portfolio's initialization bar. An earlier
+valuation mark can represent the pending target.
+`target_units` preserves the submitted units where supported. Nautilus
+package orders use the matching instrument's observed OHLCV. The portfolio
+report uses the declared calendar in chronological UTC order for valuation.
+Price-series-only input uses zero bar volume, recorded in
+`nautilus_bar_volume_source`. The Nautilus portfolio adapter supports unit
+contract multipliers, as defined by its validation instruments.
+
+`return_contract="positive_capital_prefix_v1"` includes the return into
+zero or negative equity. Subsequent bar returns are unavailable (`NaN`),
+and periodic statistics and CAGR use only the valid prefix. WFO meta
+observations record the sample size and mark capital exhaustion as censored. The full equity,
+PnL, position and turnover paths remain available. Gross leverage and net
+exposure ratios are unavailable at valuations with zero or negative equity.
+
 ## Account Correctness Repair (2026-10-21)
 
 The [account repair and migration report](portfolio_review/REPAIR_REPORT.md)
@@ -102,7 +131,7 @@ Implemented as an explicit backend:
 
 
 ```python
-QuantBTEndpoint.portfolio(backend="native_portfolio", ...)
+endpoint = QuantBTEndpoint.portfolio(backend="native_portfolio")
 ```
 
 The default is now `native_portfolio`. Use `backend="legacy_portfolio"` when a
@@ -301,7 +330,27 @@ validation = result.metadata["portfolio_nautilus_validation_report"]
 Important implementation rule: Nautilus package orders are compiled from the
 native portfolio `target_units_report`, not directly from raw signals. This
 means `market_neutral`, `directional`, and `equal_weight` transforms are applied
-before the third-party validation run.
+before the third-party validation run. The target planner uses a zero-cost
+native close reference. Equity-dependent target sizes refer to that path.
+Actual Nautilus fees, fills and equity belong to the matching account. The
+result records the planner as `portfolio_target_source`.
+
+On the close-bar profile, observed closes drive target IOC attempts. Each
+active target is compared with actual Nautilus positions at the next observed
+close, so a rejected or partial attempt can be retried while the target still
+applies. Targets backed by an explicit depth forecast and Candle V1/V2 use
+target transitions. The close-bar growth check uses gross notional, declared
+account leverage, maintenance and taker fees. Completed reductions release
+margin before this check.
+
+For `market_neutral`, a growth batch must retain both position signs after
+lot quantization and minimum-size checks. Native IOC matching can still
+produce unequal fills. The result's `portfolio_net_notional` series gives
+the actual residual exposure at each close. The validation report counts
+executions from retained receipts and compares the valuation calendar, close
+marks, and full NAV path. It reports the maximum absolute NAV difference and
+the first bar outside tolerance. Evidence is unavailable when required
+retained observations or the fill count cannot be established.
 
 Validation targets:
 

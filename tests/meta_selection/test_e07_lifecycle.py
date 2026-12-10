@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from quantbt import OrderAction, OrderActivationPolicy, OrderCommand, OrderSide, OrderType, QuantBTEndpoint
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
 from quantbt.wfo_execution import WfoExecutionWindow, execute_window, stitch_execution_windows
 from tests.meta_selection.pre_e06_02_support import account_equal
 
@@ -88,8 +89,8 @@ def test_e07_parent_oco_protections_not_reset_at_factory_boundary(backend, exit_
     parts = tuple(WfoExecutionWindow("event_driven", index,
         strategy_factory=lambda first=first: Child(first))
         for first, index in ((True, data.index[:3]), (False, data.index[3:])))
-    result = execute_window(financial(backend, "event_driven").config, data,
-                            stitch_execution_windows(parts, data.index))
+    config = replace(financial(backend, "event_driven").config, execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE)
+    result = execute_window(config, data, stitch_execution_windows(parts, data.index))
     price = 102. if exit_kind == "tp" else 95.
     assert [(f.order_id, f.timestamp, f.price) for f in result.fills] == [
         ("parent", data.index[3], 100.), (exit_kind, data.index[5], price)]

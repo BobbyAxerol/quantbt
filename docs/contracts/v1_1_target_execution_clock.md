@@ -25,7 +25,8 @@ following deterministic sequence:
 6. Resolve each raw target against close[t] and its instrument rules.
 7. Compute delta_qty = accepted_target_qty - actual_position_qty.
 8. In stable symbol order, preview fee + slippage + positive margin increase,
-   then commit or reject that delta atomically for that symbol.
+   then preview maintenance on the positions that would remain after the fill.
+   Commit an exposure increase only with positive post-cost headroom.
 9. Check post-rebalance margin and emit the bar snapshot.
 ```
 
@@ -65,6 +66,24 @@ actual position unchanged and produces typed rejection evidence. The certified
 public policy is `reject_run`: non-finite target inputs fail the request rather
 than being converted to a flat target. Compatibility Numba routes retain their
 historical missing-signal behavior.
+
+The explicit Rust shared-portfolio target route also checks the maintenance
+on the remaining positions before each exposure increase. Sequential and
+pro-rata policies apply the check to each proposed fill. All-or-none checks
+the same condition in its account preview before committing the group.
+
+With zero maintenance, a signed NAV remains visible in the result. Units and
+notional targets can reduce the actual inventory, including reductions that
+incur fees. Weight and equity-fraction inputs require positive pre-rebalance
+equity for nonzero targets. An explicit zero target can close inventory.
+Return samples stop once capital is exhausted. Maximum drawdown uses the
+entire NAV path, including the cost of subsequent reductions.
+These zero-maintenance rules also govern the explicit Rust shared-portfolio
+target route under each admission policy.
+
+A prepared close-target run uses its snapshot's valuation prices, observed
+close mask, range and funding through sizing and execution. Any supplied
+market fields must agree with that snapshot.
 
 ## Static DCA Versus Reactive DCA/Grid
 

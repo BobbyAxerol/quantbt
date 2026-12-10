@@ -60,7 +60,8 @@ class NautilusOwnedCycles:
     def live(state):
         return (state.status=='WAITING_PARENT' or state.order is not None and not state.order.is_closed)
 
-    def _reject(self,c,reason):self.event(c,'command','REJECTED',reason=reason)
+    def _reject(self, c, reason, **detail):
+        self.event(c, 'command', 'REJECTED', reason=reason, **detail)
 
     @staticmethod
     def _cancel_scope(c,s):
@@ -112,6 +113,9 @@ class NautilusOwnedCycles:
                 leaves=c.qty
                 if target.command.reduce_only:
                     owned=self.inventory.quantity(c.strategy_id,self.columns[target.command.symbol])
+                    if target.command.tif is TimeInForce.FOK and leaves > max(0., -owned * target.command.side.sign):
+                        self._reject(c, 'FOK_REQUIRES_FULL_REDUCE_ONLY_POSITION')
+                        return
                     if owned*target.command.side.sign>=0.:
                         self.cancel(target,c);self._reject(c,'OWNER_HAS_NO_REDUCIBLE_INVENTORY');return
                     leaves=min(leaves,abs(owned))
@@ -129,13 +133,43 @@ class NautilusOwnedCycles:
                     changes.update(order_type=OrderType.LIMIT,trigger_price=None,
                         metadata={**target.command.metadata,'native_preserved_trigger_order':target.native_id})
                 updated=replace(target.command,qty=leaves,**changes)
-                self.replace_native(target,updated,target.aliases)
-                self.event(c,'reprice_cancel_replace','ACCEPTED');return
+                if self.replace_native(target, updated, target.aliases):
+                    self.event(c, 'reprice_cancel_replace', 'ACCEPTED')
+                return
             self.strategy.modify_order(target.order,**kw);self.event(c,'modify_request','REQUESTED');return
         raise NotImplementedError('unsupported native lifecycle action')
 
-    def replace_native(self,target,command,aliases):
-        """Keep deferred children attached to the accepted parent revision."""
+    def replace_native(self, target, command, aliases):
+        """Check the replacement's known constraints before canceling the target."""
+        parent, refusal = self._parent_link(command, aliases=aliases)
+        if refusal is not None:
+            self._reject(command, refusal)
+            return False
+        if self._gtd_expired(command):
+            self._reject(command, 'GTD_EXPIRED_BEFORE_REPLACE')
+            return False
+        waiting = parent is not None and not self._eligible(command, parent)
+        if waiting and self._waiting_parent_cycle(command, aliases):
+            self._reject(command, 'PARENT_DEPENDENCY_CYCLE')
+            return False
+        if (not waiting and command.reduce_only and command.tif is TimeInForce.FOK
+                and self._refuse_insufficient_fok(command, self._reducible_quantity(command))):
+            return False
+        key = identity(command)
+        lease = self.cycles.get(key)
+        quantity = 0.
+        if not command.reduce_only and (lease is not None or command.owned_protection is not None):
+            quantity = self.inventory.quantity(command.strategy_id, self.columns[command.symbol])
+        if (lease is not None and not quantity and not lease.entered and target.order is not None
+                and key == identity(target.command) and not target.command.reduce_only
+                and not self._has_live_entry(key, excluding=target)):
+            # The native cancel callback retires an unentered lease when its
+            # last working entry goes away.
+            lease = None
+        refusal = self._cycle_refusal(command, quantity, lease)
+        if refusal is not None:
+            self._reject(command, refusal)
+            return False
         self.replacing.update(target.aliases)
         try:
             self.cancel(target,command)
@@ -143,30 +177,77 @@ class NautilusOwnedCycles:
         finally:
             self.replacing.difference_update(target.aliases)
         self.release_waiters()
+        return True
+
+    def _waiting_parent_cycle(self, command, aliases):
+        # Replacement rebinds all of the target's aliases. Follow the pending
+        # dependencies that would be waiting for that new revision.
+        seen = set(aliases)
+        reference = command.parent_order_id
+        while reference is not None:
+            if reference in seen:
+                return True
+            seen.add(reference)
+            parent = self.aliases.get(reference)
+            if parent is None or parent.status != 'WAITING_PARENT':
+                break
+            reference = parent.command.parent_order_id
+        return False
+
+    def _parent_link(self, command, *, aliases=(), adopted=False):
+        ref = command.parent_order_id
+        if ref is None:
+            return None, None
+        parent = self.aliases.get(ref)
+        if (parent is None or ref == command.order_id or ref in aliases
+                or identity(parent.command) != identity(command)):
+            return None, 'PARENT_OWNER_OR_ID'
+        facts = self.parents.lookup(ref)
+        if facts is None or (facts.terminal and not self._eligible(command, facts) and not adopted):
+            return None, 'PARENT_UNFILLED_TERMINAL'
+        return facts, None
+
+    def _has_live_entry(self, key, *, excluding=None):
+        return any(
+            state is not excluding and identity(state.command) == key
+            and not state.command.reduce_only and self.live(state)
+            for state in self.states
+        )
+
+    def _cycle_refusal(self, command, quantity, lease, *, role=None):
+        if (*identity(command), command.group_id) in self.closed_groups:
+            return 'CLOSED_CYCLE'
+        if role is not None or command.reduce_only:
+            return None
+        if lease is not None and lease.closing:
+            return 'CYCLE_CLOSING'
+        policy = command.owned_protection
+        if policy is None:
+            return None
+        if lease is not None and policy != lease.policy:
+            return 'POLICY_CONFLICT'
+        if lease is None and quantity and not policy.adopt_inventory:
+            return 'ADOPTION_REQUIRED'
+        if quantity * command.side.sign < 0. and not policy.allow_reversal:
+            return 'REVERSAL_NOT_ALLOWED'
+        return None
 
     def _place(self,c,*,aliases=(),role=None):
         key=identity(c);col=self.columns[c.symbol];quantity=self.inventory.quantity(c.strategy_id,col)
-        if (c.symbol,c.strategy_id,c.group_id) in self.closed_groups:
-            self._reject(c,'CLOSED_CYCLE');return
         lease=self.cycles.get(key);policy=c.owned_protection
+        refusal = self._cycle_refusal(c, quantity, lease, role=role)
+        if refusal is not None:
+            self._reject(c, refusal)
+            return
         new_lease=None
-        if role is None and not c.reduce_only:
-            if lease is not None and lease.closing:self._reject(c,'CYCLE_CLOSING');return
-            if policy is not None:
-                if lease is not None and policy!=lease.policy:self._reject(c,'POLICY_CONFLICT');return
-                if lease is None:
-                    if quantity and not policy.adopt_inventory:self._reject(c,'ADOPTION_REQUIRED');return
-                    lease=_Cycle(policy,c,entered=bool(quantity),sign=1 if quantity>0 else -1 if quantity<0 else c.side.sign)
-                    new_lease=lease
-                if quantity*c.side.sign<0 and not policy.allow_reversal:self._reject(c,'REVERSAL_NOT_ALLOWED');return
-        parent=self.parents.lookup(c.parent_order_id)
+        if role is None and not c.reduce_only and policy is not None and lease is None:
+            lease = _Cycle(policy, c, entered=bool(quantity), sign=1 if quantity > 0 else -1 if quantity < 0 else c.side.sign)
+            new_lease = lease
         adopted=bool(role and lease is not None and lease.policy.adopt_inventory and quantity)
-        if c.parent_order_id:
-            state=self.aliases.get(c.parent_order_id)
-            if state is None or state.command.strategy_id!=c.strategy_id or state.command.symbol!=c.symbol:
-                self._reject(c,'PARENT_OWNER_OR_ID');return
-            if parent is None or parent.terminal and not self._eligible(c,parent) and not adopted:
-                self._reject(c,'PARENT_UNFILLED_TERMINAL');return
+        parent, refusal = self._parent_link(c, aliases=aliases, adopted=adopted)
+        if refusal is not None:
+            self._reject(c, refusal)
+            return
         if len(self.states)>=self.limit:raise ValueError('native owned order cap exceeded')
         if new_lease is not None:self.cycles[key]=new_lease
         if lease is not None:lease.groups.add(c.group_id)
@@ -183,17 +264,38 @@ class NautilusOwnedCycles:
     def _eligible(c,facts):
         return facts.ever_filled if c.activation_policy is OrderActivationPolicy.ON_PARENT_FIRST_FILL else facts.full_fill_reached
 
+    def _reducible_quantity(self, command):
+        current = self.inventory.quantity(command.strategy_id, self.columns[command.symbol])
+        return max(0., -current * command.side.sign)
+
+    def _refuse_insufficient_fok(self, command, eligible):
+        if command.tif is not TimeInForce.FOK or command.qty <= eligible:
+            return False
+        self._reject(
+            command, 'FOK_REQUIRES_FULL_REDUCE_ONLY_POSITION', requested_quantity=command.qty,
+            eligible_quantity=eligible, authority='actual_strategy_position_before_submission',
+        )
+        return True
+
+    def _gtd_expired(self, command):
+        return (command.tif is TimeInForce.GTD
+                and int(__import__('pandas').Timestamp(command.expires_at).value) <= self.now_ns)
+
     def _submit(self,state):
-        c=state.command;instrument=self.instruments[c.symbol];col=self.columns[c.symbol]
+        c=state.command;instrument=self.instruments[c.symbol]
         qty=c.qty
-        if c.tif is TimeInForce.GTD and int(__import__('pandas').Timestamp(c.expires_at).value)<=self.now_ns:
+        if self._gtd_expired(c):
             state.status='EXPIRED_BEFORE_SUBMIT';state.facts.terminal=True
             self.event(c,'gtd_deadline','EXPIRED_NO_NATIVE_SUBMIT');return
         if c.reduce_only:
-            current=self.inventory.quantity(c.strategy_id,col)
-            if not current or current*c.side.sign>=0:
+            eligible = self._reducible_quantity(c)
+            if self._refuse_insufficient_fok(c, eligible):
+                state.status = 'REJECTED'
+                state.facts.terminal = True
+                return
+            if eligible == 0.:
                 state.status='REJECTED';state.facts.terminal=True;self._reject(c,'OWNER_HAS_NO_REDUCIBLE_INVENTORY');return
-            qty=min(qty,abs(current))
+            qty = min(qty, eligible)
         quantity=instrument.make_qty(Decimal(str(qty)))
         if number(quantity)<=0.:
             state.status='REJECTED';state.facts.terminal=True;self._reject(c,'QUANTITY_ROUNDS_TO_ZERO');return
@@ -313,6 +415,9 @@ class NautilusOwnedCycles:
             if owned*c.side.sign>=0.:
                 self.cancel(state);continue
             if number(state.order.leaves_qty)>abs(owned):
+                if c.tif is TimeInForce.FOK:
+                    self.cancel(state)
+                    continue
                 desired=number(state.order.filled_qty)+abs(owned)
                 self.strategy.modify_order(state.order,quantity=self.instruments[c.symbol].make_qty(Decimal(str(desired))))
 
@@ -458,7 +563,7 @@ class NautilusOwnedCycles:
                             if identity(state.command)==key and self.live(state):
                                 if state.command.group_id is not None:self.closed_groups.add((symbol,owner,state.command.group_id))
                                 self.cancel(state)
-                    elif not any(identity(s.command)==key and not s.command.reduce_only and self.live(s) for s in self.states):
+                    elif not self._has_live_entry(key):
                         del self.cycles[key]
                     return
                 lease.entered=True;sign=1 if q>0 else -1

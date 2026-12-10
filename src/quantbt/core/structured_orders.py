@@ -10,6 +10,7 @@ simulation.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 from typing import Dict, Optional, Sequence
 
 import pandas as pd
@@ -128,6 +129,33 @@ class DcaGridSpec:
         validate_dca_cycle_spec(self)
 
 
+def oco_scope(instrument: str, metadata: dict) -> tuple | None:
+    group = metadata.get("oco_group_id")
+    if not group:
+        return None
+    kind = metadata.get("structured_type")
+    if kind in {"bracket_oco", "dca_grid"}:
+        return kind, instrument, metadata.get("package_id"), group
+    return ("declared", group)
+
+
+def is_bracket_exit(metadata: dict) -> bool:
+    return (metadata.get("structured_type") == "bracket_oco"
+            and metadata.get("leg_role") in {"take_profit", "stop_loss"})
+
+
+def validate_structured_oco_entries(orders: Sequence[OrderIntent]) -> None:
+    entries = set()
+    for order in orders:
+        scope = oco_scope(order.symbol, order.metadata)
+        if (scope is None or scope[0] == "declared"
+                or order.metadata.get("leg_role") not in {"entry", "base"}):
+            continue
+        if scope in entries:
+            raise ValueError(f"ambiguous structured OCO entries for {order.symbol}: {scope[-1]}")
+        entries.add(scope)
+
+
 def build_bracket_order_plan(spec: BracketOrderSpec) -> StructuredOrderPlan:
     ts_entry = _utc_timestamp(spec.entry_timestamp)
     ts_exit = _utc_timestamp(spec.exit_timestamp or spec.entry_timestamp)
@@ -189,14 +217,24 @@ def build_bracket_order_plan(spec: BracketOrderSpec) -> StructuredOrderPlan:
     return _structured_plan(package_id, "bracket_oco", orders, metadata={**spec.metadata, **common})
 
 
-def build_dca_grid_order_plan(spec: DcaGridSpec, close: pd.Series) -> StructuredOrderPlan:
+def build_dca_grid_order_plan(
+    spec: DcaGridSpec, close: pd.Series, *, entry_open: pd.Series | None = None,
+) -> StructuredOrderPlan:
     close = _prepare_close(close)
     ts_entry = _utc_timestamp(spec.entry_timestamp)
     if ts_entry not in close.index:
         raise ValueError("DCA entry_timestamp must exist in close index")
-    entry_price = float(spec.entry_price if spec.entry_price is not None else close.loc[ts_entry])
-    if entry_price <= 0.0:
-        raise ValueError("DCA entry_price must be > 0")
+    if spec.entry_price is not None:
+        entry_price, reference_source = float(spec.entry_price), "explicit_predeclared"
+    elif entry_open is not None:
+        opening = _prepare_close(entry_open)
+        if not opening.index.equals(close.index):
+            raise ValueError("DCA opening prices must match the execution calendar")
+        entry_price, reference_source = float(opening.loc[ts_entry]), "execution_bar_open"
+    else:
+        entry_price, reference_source = float(close.loc[ts_entry]), "entry_bar_close"
+    if not math.isfinite(entry_price) or entry_price <= 0.0:
+        raise ValueError("DCA entry_price must be finite and > 0")
 
     package_id = spec.package_id
     oco_group_id = f"{package_id}:exit-oco"
@@ -210,7 +248,7 @@ def build_dca_grid_order_plan(spec: DcaGridSpec, close: pd.Series) -> Structured
         "oco_group_id": oco_group_id,
         "oco_policy": "cancel_sibling_on_first_exit_fill",
         "entry_price_reference": entry_price,
-        "reference_price_source": 'explicit_predeclared' if spec.entry_price is not None else 'entry_bar_close',
+        "reference_price_source": reference_source,
         "cycle_policy": spec.cycle_policy,
     }
     if spec.cycle_policy=='actual_fill_vwap_v1':
@@ -276,7 +314,6 @@ def build_dca_grid_order_plan(spec: DcaGridSpec, close: pd.Series) -> Structured
 
     avg_full_ladder = weighted_cost / total_qty
     if spec.cycle_policy != 'static_legacy':
-        import math
         if not all(math.isfinite(v) and v>0 for v in (total_qty,weighted_cost,avg_full_ladder)):
             raise ValueError('DCA cycle compiled ladder must be finite and positive')
         # Safety entries depend on an actual base fill, including its margin

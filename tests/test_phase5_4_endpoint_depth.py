@@ -11,7 +11,7 @@ from quantbt import (
     NautilusExecutionDepthConfig,
     OrderSide,
     QuantBTEndpoint,
-    build_nautilus_depth_parity_summary,
+    TimeInForce,
 )
 from quantbt.core.results import BacktestResultV2
 
@@ -39,7 +39,7 @@ def _install_fake_nautilus(monkeypatch):
         def __init__(self, config):
             captured["config"] = config
 
-        def run_order_packages(self, data, orders, symbols, params=None):
+        def run_order_packages(self, data, orders, symbols, params=None, **bindings):
             captured["runs"] += 1
             captured["data"] = data
             captured["orders"] = tuple(orders)
@@ -99,7 +99,7 @@ def test_phase5_4_endpoint_depth_can_reject_structured_package_before_nautilus(m
     assert result.metadata["nautilus_depth_package_report"].iloc[0]["status"] == "rejected"
 
 
-def test_phase5_4_endpoint_depth_filters_bracket_oco_before_nautilus(monkeypatch):
+def test_phase5_4_endpoint_depth_leaves_bracket_oco_to_nautilus(monkeypatch):
     captured = _install_fake_nautilus(monkeypatch)
     df = _df()
     idx = df.index
@@ -122,25 +122,23 @@ def test_phase5_4_endpoint_depth_filters_bracket_oco_before_nautilus(monkeypatch
     result = endpoint.simulate(data=df)
 
     assert captured["runs"] == 1
-    assert len(captured["orders"]) == 2
-    assert [order.metadata["leg_role"] for order in captured["orders"]] == ["entry", "take_profit"]
+    assert len(captured["orders"]) == 3
+    assert [order.metadata["leg_role"] for order in captured["orders"]] == ["entry", "take_profit", "stop_loss"]
+    assert [order.metadata.get("depth_parent_index") for order in captured["orders"]] == [None, 0, 0]
     assert captured["params"]["order_count_before_depth"] == 3
-    assert captured["params"]["order_count_after_depth"] == 2
-    assert captured["params"]["nautilus_depth_order_report"]["status"].tolist() == ["filled", "filled", "canceled"]
+    assert captured["params"]["order_count_after_depth"] == 3
+    assert captured["params"]["nautilus_depth_order_report"]["status"].tolist() == [
+        "filled", "native_lifecycle", "native_lifecycle",
+    ]
     assert result.metadata["nautilus_depth_enabled"] is True
-    summary = build_nautilus_depth_parity_summary(result)
-    assert summary["status"] == "pass"
-    assert summary["accepted_after_depth"] == 2
-    assert summary["depth_canceled"] == 1
 
 
 def test_phase5_4_endpoint_depth_annotates_basket_package_reports(monkeypatch):
     captured = _install_fake_nautilus(monkeypatch)
     df = _df()
-    data = {
-        "BTCUSDT-PERP.BINANCE": df,
-        "ETHUSDT-PERP.BINANCE": df.assign(close=df["close"] * 0.5),
-    }
+    hedge = df.copy()
+    hedge[["open", "high", "low", "close"]] *= .5
+    data = {"BTCUSDT-PERP.BINANCE": df, "ETHUSDT-PERP.BINANCE": hedge}
     signal = pd.Series([0.0, 1.0, 1.0, 0.0, 0.0, 0.0], index=df.index)
     basket = BasketSpec(
         basket_id="DEPTH-BASKET",
@@ -149,7 +147,7 @@ def test_phase5_4_endpoint_depth_annotates_basket_package_reports(monkeypatch):
             BasketLegSpec("ETHUSDT-PERP.BINANCE", -1.0),
         ),
         gross_notional=10_000.0,
-        execution_policy=BasketExecutionPolicy.ALL_OR_NONE,
+        execution_policy=BasketExecutionPolicy.BEST_EFFORT,
     )
 
     endpoint = QuantBTEndpoint.basket(
@@ -183,6 +181,7 @@ def test_phase15b_endpoint_depth_accepts_synthetic_book_model(monkeypatch):
             qty=1.5,
             take_profit_price=110.0,
             stop_loss_price=95.0,
+            exit_tif=TimeInForce.IOC,
         ),
         initial_capital=10_000.0,
         use_funding=False,

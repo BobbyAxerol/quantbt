@@ -346,6 +346,14 @@ fn replay(
             0,
         );
 
+        process_liquidation(
+            bar,
+            timestamp,
+            config.liquidation_fee_rate,
+            &mut account,
+            &mut trace,
+            &mut trace_sequence,
+        )?;
         if config.funding_phase == FundingPhaseV1::BeforeFillsAtClose {
             process_funding_at_bar(
                 bar,
@@ -359,15 +367,15 @@ fn replay(
                 &mut accepted_funding,
                 &mut rejected_funding,
             );
+            process_liquidation(
+                bar,
+                timestamp,
+                config.liquidation_fee_rate,
+                &mut account,
+                &mut trace,
+                &mut trace_sequence,
+            )?;
         }
-        process_liquidation(
-            bar,
-            timestamp,
-            config.liquidation_fee_rate,
-            &mut account,
-            &mut trace,
-            &mut trace_sequence,
-        )?;
         process_fills_at_bar(
             bar,
             timestamp,

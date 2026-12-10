@@ -18,6 +18,8 @@ def _signal_notional_matrix_numba(
     allocs: np.ndarray,
     use_pyramiding: bool,
     contract_sizes: np.ndarray,
+    tradable: np.ndarray | None,
+    first_executable_bar: int,
 ) -> np.ndarray:
     n_bars, n_syms = signals.shape
     out = np.zeros((n_bars, n_syms), dtype=np.float64)
@@ -33,13 +35,16 @@ def _signal_notional_matrix_numba(
                     sig = -1.0
                 else:
                     sig = 0.0
-            if i == 0 or sig != prev_sig or current_scale == 0.0:
+            if sig != prev_sig:
+                current_scale = 0.0
+            scale = current_scale
+            if scale == 0.0:
                 denom = closes[i, j] * contract_sizes[j]
                 if sig != 0.0 and np.isfinite(denom) and denom > 0.0:
-                    current_scale = allocs[j] / denom
-                else:
-                    current_scale = 0.0
-            out[i, j] = sig * current_scale
+                    scale = allocs[j] / denom
+                    if i >= first_executable_bar and (tradable is None or tradable[i, j]):
+                        current_scale = scale
+            out[i, j] = sig * scale
             prev_sig = sig
     return out
 
@@ -50,13 +55,16 @@ def scale_signal_notional_matrix(
     allocs: np.ndarray,
     use_pyramiding: bool = True,
     contract_sizes: np.ndarray | None = None,
+    *,
+    tradable: np.ndarray | None = None,
+    first_executable_bar: int = 0,
 ) -> np.ndarray:
     """
     Return target-unit matrix for signal_notional sizing.
 
     The behavior is intentionally identical to `scale_signal_notional` applied
-    per symbol: anchor units on signal transition and keep them frozen between
-    transitions.
+    per symbol. A valuation-only price can express a pending target until the
+    first permitted execution quote fixes the scale for that signal.
     ``contract_sizes`` defaults to one for backward-compatible contract units.
     """
     sig = np.ascontiguousarray(signals, dtype=np.float64)
@@ -73,4 +81,7 @@ def scale_signal_notional_matrix(
         raise ValueError("contract_sizes length must match number of symbols")
     if np.any(~np.isfinite(cs)) or np.any(cs <= 0.0):
         raise ValueError("contract_sizes must be finite and > 0")
-    return _signal_notional_matrix_numba(sig, cls, alc, bool(use_pyramiding), cs)
+    permitted = None if tradable is None else np.ascontiguousarray(tradable, dtype=np.bool_)
+    if permitted is not None and permitted.shape != sig.shape:
+        raise ValueError("tradable must have the same shape as signals")
+    return _signal_notional_matrix_numba(sig, cls, alc, bool(use_pyramiding), cs, permitted, first_executable_bar)

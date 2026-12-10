@@ -112,6 +112,9 @@ def validate_option_chain_frame(
     out["option_kind"] = out["option_kind"].astype(str).str.strip().str.lower()
     _validate_positive(out, ("timestamp_ns", "expiry_ns", "strike", "index_price", "forward_price"))
     _validate_non_negative(out, ("bid_price", "bid_size", "ask_price", "ask_size", "mark_price"))
+    for column in ("bid_size", "ask_size"):
+        if bool(np.isinf(out[column]).any()):
+            raise ValueError(f"{column} must be finite when supplied")
     if reject_crossed and bool((out["bid_price"] > out["ask_price"]).any()):
         raise ValueError("option chain contains crossed quotes: bid_price > ask_price")
     if bool((out["bid_price"] <= 0.0).any()):
@@ -121,24 +124,33 @@ def validate_option_chain_frame(
     if max_spread_bps is not None:
         if max_spread_bps < 0.0:
             raise ValueError("max_spread_bps must be >= 0")
-        mid = 0.5 * (out["bid_price"].to_numpy() + out["ask_price"].to_numpy())
-        spread_bps = np.divide(
-            out["ask_price"].to_numpy() - out["bid_price"].to_numpy(),
-            mid,
-            out=np.full(len(out), np.inf, dtype=np.float64),
-            where=mid > 0.0,
-        ) * 10_000.0
+        spread_bps = option_quote_spread_bps(out["bid_price"].to_numpy(), out["ask_price"].to_numpy())
         if bool((spread_bps > float(max_spread_bps)).any()):
             raise ValueError("option chain contains quotes wider than max_spread_bps")
     if bool((out["expiry_ns"] <= out["timestamp_ns"]).any()):
         raise ValueError("option chain contains expired quotes")
     if not set(out["option_kind"].unique()).issubset({"call", "put"}):
         raise ValueError("option_kind must be call or put")
-    out = out.sort_values(["timestamp_ns", "sequence_id", "instrument_id"] if "sequence_id" in out else ["timestamp_ns", "instrument_id"])
-    out = out.reset_index(drop=True)
-    if bool(out.duplicated(subset=[column for column in ("timestamp_ns", "instrument_id", "sequence_id") if column in out]).any()):
+    return _sort_option_quotes(out)
+
+
+def _sort_option_quotes(frame: pd.DataFrame) -> pd.DataFrame:
+    fields = ["timestamp_ns", "instrument_id"]
+    if "sequence_id" in frame:
+        fields.insert(1, "sequence_id")
+    if frame.duplicated(subset=fields).any():
         raise ValueError("option chain contains duplicate timestamp/instrument/sequence rows")
-    return out
+    return frame.sort_values(fields).reset_index(drop=True)
+
+
+def _latest_snapshot_quotes(sorted_quotes: pd.DataFrame) -> pd.DataFrame:
+    """Expose the highest sequence for each instrument at a snapshot cutoff."""
+    return sorted_quotes.drop_duplicates(["timestamp_ns", "instrument_id"], keep="last", ignore_index=True)
+
+
+def option_quote_spread_bps(bid: np.ndarray, ask: np.ndarray) -> np.ndarray:
+    mid = 0.5 * (bid + ask)
+    return np.divide(ask - bid, mid, out=np.full(len(bid), np.inf), where=mid > 0.0) * 10_000.0
 
 
 def _coerce_int64(frame: pd.DataFrame, columns: Iterable[str], *, required: set[str]) -> None:

@@ -4,6 +4,10 @@ import numpy as np
 from numba import njit
 from numba.extending import register_jitable
 
+from .intrabar_primitives import _snap_protective_touch
+
+
+_snap_protective_touch_numba = register_jitable(_snap_protective_touch)
 
 # Frozen admission codes; importing intrabar_kernel here would create a cycle.
 REASON_NONE = 0
@@ -55,7 +59,9 @@ def _checked(value):
 
 
 @register_jitable
-def _first_passage(start, end, level, above):
+def _first_passage(start, end, level, above, tick_size):
+    start = _snap_protective_touch_numba(start, level, tick_size)
+    end = _snap_protective_touch_numba(end, level, tick_size)
     if (start >= level if above else start <= level):
         return 0.0
     if (end >= level if above else end <= level):
@@ -82,7 +88,7 @@ def _risk_fraction(equity, position, start, end, contract_size, maintenance_rati
 def ordered_intrabar_boundary_numba(
     equity, position, last_reference, open_price, high, low, close, stop, target,
     contract_size, maintenance_ratio, high_first, has_close_funding,
-    close_funding_rate, improve_tp_gap,
+    close_funding_rate, improve_tp_gap, tick_size=0.,
 ):
     """Return (equity, reference, reason, limit, funding, ambiguous, applied).
 
@@ -116,8 +122,10 @@ def ordered_intrabar_boundary_numba(
     equity = _checked(equity + _checked(position * (open_price - last_reference) * contract_size))
     current = open_price
     funding = 0.0
-    stop_hit = np.isfinite(stop) and (low <= stop if side > 0 else high >= stop)
-    tp_hit = np.isfinite(target) and (high >= target if side > 0 else low <= target)
+    stop_point = _snap_protective_touch_numba(low if side > 0 else high, stop, tick_size)
+    target_point = _snap_protective_touch_numba(high if side > 0 else low, target, tick_size)
+    stop_hit = np.isfinite(stop) and (stop_point <= stop if side > 0 else stop_point >= stop)
+    tp_hit = np.isfinite(target) and (target_point >= target if side > 0 else target_point <= target)
     ambiguous = bool(stop_hit and tp_hit)
     first_extreme = high if high_first else low
     second_extreme = low if high_first else high
@@ -129,12 +137,12 @@ def ordered_intrabar_boundary_numba(
         fraction = _risk_fraction(equity, position, current, end, contract_size, maintenance_ratio)
         reason = REASON_NONE if np.isnan(fraction) else REASON_LIQUIDATION
         if np.isfinite(stop):
-            crossed = _first_passage(current, end, stop, side < 0)
+            crossed = _first_passage(current, end, stop, side < 0, tick_size)
             if not np.isnan(crossed) and (reason == REASON_NONE or crossed < fraction):
                 fraction = crossed
                 reason = REASON_STOP
         if np.isfinite(target):
-            crossed = _first_passage(current, end, target, side > 0)
+            crossed = _first_passage(current, end, target, side > 0, tick_size)
             if not np.isnan(crossed) and (reason == REASON_NONE or crossed < fraction):
                 fraction = crossed
                 reason = REASON_TP

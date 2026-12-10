@@ -1,8 +1,8 @@
 """Internal existing-owner controls, not public/native qualification.
 
-Bounded roster: 61 owner instances (20 opening, 4 child suffix, 4 stop-limit,
+Bounded roster: 65 owner instances (20 opening, 4 child suffix, 4 stop-limit,
 8 conditional TIF, 6 risk crossing, 6 funding/expiry, 1 funding liquidation,
-4 future-close, 2 joint-symbol, 2 per-fill risk, 2 legacy, 2 admission edges).
+4 future-close, 2 joint-symbol, 6 same-point admission, 2 legacy, 2 admission edges).
 Pure controls create no accounts. Never replay an account to repair evidence.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ import pytest
 
 
 ACCOUNT_LIMIT = 96
-PLANNED_ACCOUNTS = 61
+PLANNED_ACCOUNTS = 65
 ACCOUNT_BYTES = 1024 * 1024
 TOTAL_BYTES = 32 * ACCOUNT_BYTES
 PATHS = ("OHLC", "OLHC")
@@ -83,7 +83,7 @@ def api(capture_invocation):
     from quantbt.backends.native_event import _NativeEventReactiveSession
     from quantbt.backends.native_event_chronological import ChronologicalOHLCV1, point_fill
     from quantbt.core.constraints import build_quantity_constraints
-    from quantbt.core.event import LIQ_AFTER_FUNDING, LIQ_AFTER_ORDER, LIQ_INTRABAR
+    from quantbt.core.event import LIQ_AFTER_FUNDING, LIQ_INTRABAR
     from quantbt.core.event import ORDER_STATUS_PENDING, ORDER_STATUS_REJECTED
     from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
     from quantbt.core.orders import OrderActivationPolicy, OrderCommand
@@ -478,17 +478,21 @@ def test_joint_symbol_path_does_not_combine_incompatible_worst_extremes(run_owne
 
 
 @pytest.mark.parametrize("side", SIDES)
-def test_risk_is_rechecked_after_each_fill_before_next_order(run_owner, api, side):
+@pytest.mark.parametrize(("capital", "admitted"), ((99, False), (100, False), (101, True)))
+def test_same_point_admission_checks_post_fee_maintenance(run_owner, api, side, capital, admitted):
     def commands(idx, openings):
         return {1: [_order(api, idx, 1, "entry", side),
+                    _order(api, idx, 1, "add", side),
                     _order(api, idx, 1, "exit", _opposite(side), reduce_only=True)]}
 
     owner = run_owner([(100, 100, 100, 100)] * 2, commands,
-                      capital=100, leverage=10, fee=.6, maintenance=.5)
-    assert _fills(owner) == [("entry", 1, 100)]
-    assert owner.total_fee == 60
-    assert owner.liquidated and owner.equity == 0
-    assert owner.liquidation_reason == api["LIQ_AFTER_ORDER"]
+                      capital=capital, leverage=10, fee=.5, maintenance=.5)
+    expected_fills = [("entry", 1, 100), ("exit", 1, 100)] if admitted else []
+    expected_fees = 100 if admitted else 0
+    assert _fills(owner) == expected_fills
+    assert owner.total_fee == expected_fees
+    assert owner.total_turnover == (200 if admitted else 0)
+    assert not owner.liquidated and owner.equity == capital - expected_fees
     assert owner.current_pos.tolist() == [0]
 
 

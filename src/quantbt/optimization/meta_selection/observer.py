@@ -9,6 +9,7 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 
+from ...core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_return_sample_end
 from ...core.runtime_governance import RuntimeBudgetError, RuntimeCanceledError
 from ...metrics.work_capture import metric_work_scope, observe_metric_call
 
@@ -32,9 +33,11 @@ def canonical_metric_contract(*, trading_days=365, accepted_contract_units=False
             performance.compute_performance_metrics,
             performance._array_sharpe,
             performance._array_returns_for_stats,
+            performance._array_return_sample,
             performance._array_daily_equity,
             performance._array_finite_returns,
             performance._array_annualization_periods,
+            capital_return_sample_end,
         )
     )
     if type(accepted_contract_units) is not bool:
@@ -183,13 +186,16 @@ class ResultMetricAdapter:
             report = result.full_report(
                 trading_days=self.contract.trading_days, scope="full"
             )
+        return_contract = result.metadata.get("return_contract")
+        equity = result.equity.to_numpy(dtype=float)
         with metric_work_scope(
             source="ResultMetricAdapter.return_sample", operation="return_sample_support",
         ) as metric_work:
             sample = _array_returns_for_stats(
                 result.equity.index,
-                result.equity.to_numpy(dtype=float),
+                equity,
                 result.returns.to_numpy(dtype=float),
+                return_contract=return_contract,
             )
             if metric_work is not None:
                 metric_work.record_sample_count(len(sample), unit="canonical_returns_v1")
@@ -198,9 +204,9 @@ class ResultMetricAdapter:
         raw = float(report["sharpe"])
         if not result.equity.index.equals(expected_index):
             status = OutcomeStatus.INCOMPLETE_WINDOW
-        elif not np.isfinite(result.equity.to_numpy(dtype=float)).all():
+        elif not np.isfinite(equity).all():
             status = OutcomeStatus.OUTCOME_FAILED
-        elif result.liquidated:
+        elif result.liquidated or (return_contract == POSITIVE_CAPITAL_PREFIX and np.any(equity <= 0.0)):
             status = OutcomeStatus.CENSORED
         elif count < 2:
             status = OutcomeStatus.INSUFFICIENT_SAMPLE

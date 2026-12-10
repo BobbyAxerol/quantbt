@@ -438,6 +438,7 @@ def run_real_binance_gamma_scalping_sample(
     spot/perp candles come from the HMD Binance reader. Their close prices
     become available at bar close. If an accepted read gives no eligible
     starting price, the option snapshot index is used and identified.
+    Once using HMD, each option snapshot requires its latest completed hedge bar.
     """
     raw = pd.read_csv(options_csv, compression="gzip")
     chain, registry = canonicalize_binance_options_history(raw)
@@ -718,17 +719,21 @@ def load_underlying_prices_for_chain(chain: pd.DataFrame, *, source: str, timefr
 
     if source not in {"spot", "perp"} or chain.empty:
         raise ValueError("provide option snapshots and a spot or perpetual hedge")
-    earliest = pd.Timestamp(int(chain["timestamp_ns"].min()), tz="UTC")
-    latest = pd.Timestamp(int(chain["timestamp_ns"].max()), tz="UTC")
     interval = pd.Timedelta(timeframe)
+    snapshots = pd.DatetimeIndex(pd.to_datetime(chain["timestamp_ns"], unit="ns", utc=True))
+    required_closes = snapshots.floor(interval).unique().sort_values()
     market, dataset = ("spot", "binance_spot_1m") if source == "spot" else ("perpetual", "crypto_1m")
     frame = load_hmd_ohlcv(
-        "binance", market, "BTCUSDT", start=earliest.floor(interval) - interval,
-        end=latest.floor(interval), timeframe=timeframe,
+        "binance", market, "BTCUSDT", start=required_closes[0] - interval,
+        end=required_closes[-1], timeframe=timeframe,
     )
-    if not frame.empty and frame.index[0] + interval <= earliest:
+    closed = frame.index + interval
+    if required_closes[0] in closed:
+        missing = required_closes.difference(closed)
+        if len(missing):
+            raise ValueError(f"HMD is missing the completed hedge bar at {missing[0].isoformat()}")
         prices = frame["close"].copy()
-        prices.index = (frame.index + interval).as_unit("ns").asi8
+        prices.index = closed.as_unit("ns").asi8
         prices.attrs["hmd"] = {**frame.attrs["hmd"], "price_available_at": "bar_close_utc"}
         return prices, dataset
     fallback = chain.groupby("timestamp_ns")["index_price"].first().sort_index()

@@ -219,3 +219,61 @@ def test_receipt_join_refuses_swapped_fill_and_funding_rejections(monkeypatch):
     with pytest.raises(RuntimeError, match="wrong rejected input kind") as caught:
         _run(fills, funding)
     assert caught.value.quantbt_execution_complete is True
+
+
+@pytest.mark.parametrize("report_level", ("audit", "minimal"))
+@pytest.mark.parametrize(("typed_fill", "typed_funding"), ((True, False), (False, True), (True, True)))
+def test_bound_tapes_preserve_origins_when_market_axis_is_reordered(report_level, typed_fill, typed_funding):
+    fills, funding = _fills(), _funding()
+    expected = _run(fills, funding, symbols=("Y", "X"), report_level=report_level)
+    actual = _run(_fill_tape(fills) if typed_fill else fills,
+                  _funding_tape(funding) if typed_funding else funding,
+                  symbols=("Y", "X"), report_level=report_level)
+    pd.testing.assert_series_equal(actual.equity, expected.equity)
+    pd.testing.assert_frame_equal(actual.positions, expected.positions)
+    pd.testing.assert_series_equal(actual.fees, expected.fees)
+    pd.testing.assert_series_equal(actual.funding, expected.funding)
+    for report in ("fills_report", "funding_report"):
+        pd.testing.assert_frame_equal(actual.metadata[report], expected.metadata[report])
+    if report_level == "audit":
+        assert actual.metadata[CAPABILITY].to_metadata() == expected.metadata[CAPABILITY].to_metadata()
+
+
+@pytest.mark.parametrize("bind_funding", (False, True))
+def test_bound_tape_rejects_a_different_symbol_universe_before_native(monkeypatch, bind_funding):
+    def unexpected_native_load():
+        pytest.fail("an incompatible symbol universe reached native")
+
+    monkeypatch.setattr(fill_replay_v2, "_load_native_module", unexpected_native_load)
+    if bind_funding:
+        fills = _fills()
+        funding = _funding_tape(_funding().iloc[:1], ("X", "OTHER"))
+    else:
+        fills = _fill_tape(_fills().iloc[:1], ("X", "OTHER"))
+        funding = None
+    with pytest.raises(FillReplayV2Error, match="symbol universe"):
+        _run(fills, funding)
+
+
+def test_array_constructed_tape_retains_explicit_positional_codes():
+    expected = _run(_fills(), _funding())
+    fills = replace(_fill_tape(_fills()), symbols=None)
+    funding = replace(_funding_tape(_funding()), symbols=None)
+    actual = _run(fills, funding)
+    assert actual.metadata[CAPABILITY].to_metadata() == expected.metadata[CAPABILITY].to_metadata()
+
+
+def test_old_native_cannot_run_funding_before_fills_without_mark_first(monkeypatch):
+    def unexpected_native_run(*args, **kwargs):
+        pytest.fail("old native attempted a mark-first replay")
+
+    monkeypatch.setattr(fill_replay_v2, "_load_native_module", lambda: SimpleNamespace(
+        capabilities=lambda: {CAPABILITY: True}, run_fill_replay_v2_native=unexpected_native_run,
+    ))
+    clock = pd.date_range("2025-01-01", periods=3, freq="h", tz="UTC")
+    data = {"X": pd.DataFrame(dict(open=100., high=100., low=100., close=100.), index=clock)}
+    endpoint = QuantBTEndpoint.fill_replay(
+        accounting_backend="rust_v2", funding_phase="before_fills_at_close", initial_capital=1000.,
+    )
+    with pytest.raises(fill_replay_v2.FillReplayV2NativeUnavailable, match="mark-first maintenance"):
+        endpoint.backtest(data=data, symbols=["X"], fill_replay=_fills().iloc[:1])

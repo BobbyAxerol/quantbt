@@ -14,7 +14,7 @@ arbitrary Python strategy.
 ## Usage
 
 ```python
-from quantbt import NativeEventBackend, NativeEventConfig, AccountConfig
+from quantbt import AccountConfig, NativeEventBackend, NativeEventConfig, RustBatchedRunner
 
 backend = NativeEventBackend(
     NativeEventConfig(
@@ -36,12 +36,13 @@ market = backend.prepare_market_arrays(
     symbols=["BTC"],
 )
 compiled = backend.compile_order_commands(index, commands, symbols=["BTC"])
-runner = backend.prepare_rust_batched_runner(
-    index,
-    {"BTC": frame["close"]},
-    {"BTC": frame["high"]},
-    {"BTC": frame["low"]},
+runner = RustBatchedRunner(
+    idx=index,
     symbols=["BTC"],
+    market_arrays=market,
+    initial_capital=10_000,
+    leverage=5,
+    fee_rate=0.0002,
 )
 
 score = runner.run_tape_score(compiled)
@@ -58,6 +59,12 @@ buffers such as `fill_bar`, `fill_price`, `event_kind`, `equity`, and
 `positions`. The market preparation is reusable, while each call creates a
 fresh mutable session so trials cannot leak order state into one another.
 
+The runner binds the calendar, symbol and source tape before caching.
+The standalone `prepared_market_core` argument uses a compatibility
+fallback. It emits `RuntimeWarning` and builds the core from the supplied
+market arrays. Use `NativeEventBackend.prepare_rust_batched_runner` when
+you need to reuse a verified core through the current full-tape contract.
+
 `RustBatchedSession.run_until(stop_bar)` keeps the same Rust order/account
 state across consecutive chunks. Each chunk returns scalar accounting plus
 contiguous sparse `fill_*`, `event_*`, and `wake_*` arrays. `wake_kind` uses
@@ -67,6 +74,10 @@ current sparse contract is still the same certified single-symbol slice as
 the full-tape runner: immediate GTC market/limit/stop, cancel/amend/replace,
 reduce-only, fee and slippage, without funding, liquidation, quantity rules,
 package orders, non-GTC TIF, or multi-symbol state.
+
+The sparse session holds its bound tape across chunks and reset. If an
+initial tape supplied to `run_until` fails validation, retry at the same
+cursor with a valid tape.
 
 ## Certified scope
 

@@ -198,8 +198,14 @@ class BacktestEngine:
         # ── funding rates ─────────────────────────────────────────────────
         fr_input = funding_rate if use_funding_rate else 0.0
         self._funding = prepare_funding(fr_input, self.symbols, self._idx)
+        observed_closes = None
+        if self._is_dca_ladder:
+            observed_closes = align_series(Close, self.symbols, self._idx, forward_fill=False)
+            self._highs = align_series(High, self.symbols, self._idx, forward_fill=False)
+            self._lows = align_series(Low, self.symbols, self._idx, forward_fill=False)
         market = build_market_arrays(
             self.symbols, self._idx, self._closes, self._highs, self._lows, self._funding,
+            observed_closes=observed_closes,
         )
         self._closes = {s: pd.Series(market.closes[:, j], index=self._idx) for j, s in enumerate(self.symbols)}
         self._highs = {s: pd.Series(market.highs[:, j], index=self._idx) for j, s in enumerate(self.symbols)}
@@ -298,6 +304,7 @@ class BacktestEngine:
                 lows                = lows,
                 closes              = closes,
                 signals             = signals,
+                tradable            = self._tradable,
                 funding_rates       = funding,
                 is_funding_bar      = is_funding,
                 init_capital        = self.initial_capital,
@@ -421,6 +428,9 @@ class BacktestEngine:
                 ),
             },
         )
+        if self._is_dca_ladder:
+            from .core.ohlcv_sequence_notice import DCA_CLOSE_INGRESS
+            self._result.metadata["execution_contract_id"] = DCA_CLOSE_INGRESS
         return self._result
 
     @property

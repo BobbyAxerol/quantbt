@@ -131,10 +131,13 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("financial_product_model_restatement_v3", true)?;
     values.set_item("financial_actual_clock_v2", true)?;
     values.set_item("fill_replay_event_receipts_v1", true)?;
+    values.set_item("fill_replay_mark_maintenance_first_v1", true)?;
     values.set_item("order_raw_correction_authority_v1", true)?;
     values.set_item("financial_bar_controller_actual_work_v1", true)?;
     values.set_item("native_event_chronological_step_v1", true)?;
     values.set_item("native_event_owned_execution_v1", true)?;
+    values.set_item("native_event_chronological_fok_replace_v1", true)?;
+    values.set_item("native_event_chronological_fok_replace_v2", true)?;
     values.set_item("native_event_forced_closeout_v1", true)?;
     values.set_item("native_event_capacity_closeout_v2", true)?;
     values.set_item("native_event_close_ingress_v1", true)?;
@@ -2287,6 +2290,7 @@ pub(crate) struct FullPreparedMarketCore {
 #[pymethods]
 impl FullPreparedMarketCore {
     #[new]
+    #[pyo3(signature = (timestamps_ns, opens, highs, lows, closes, volumes, funding, funding_mask, *, observed_close=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         timestamps_ns: PyReadonlyArray1<'_, i64>,
@@ -2297,6 +2301,7 @@ impl FullPreparedMarketCore {
         volumes: PyReadonlyArray2<'_, f64>,
         funding: PyReadonlyArray2<'_, f64>,
         funding_mask: PyReadonlyArray1<'_, bool>,
+        observed_close: Option<PyReadonlyArray2<'_, bool>>,
     ) -> PyResult<Self> {
         let shapes = [
             opens.shape(),
@@ -2326,9 +2331,26 @@ impl FullPreparedMarketCore {
             closes.shape()[1],
         )
         .map_err(pyo3::exceptions::PyValueError::new_err)?;
+        let market = if let Some(observed) = observed_close {
+            if observed.shape() != closes.shape() {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "observed close mask must match the full market tape",
+                ));
+            }
+            market
+                .with_observed_close(observed.as_slice()?.to_vec())
+                .map_err(pyo3::exceptions::PyValueError::new_err)?
+        } else {
+            market
+        };
         Ok(Self {
             inner: Arc::new(market),
         })
+    }
+
+    #[staticmethod]
+    fn supports_observed_close() -> bool {
+        true
     }
 
     #[getter]
@@ -2353,6 +2375,7 @@ impl FullPreparedMarketCore {
             + self.inner.volumes.len() * std::mem::size_of::<f64>()
             + self.inner.funding.len() * std::mem::size_of::<f64>()
             + self.inner.funding_mask.len() * std::mem::size_of::<bool>()
+            + self.inner.observed_close_bytes()
     }
 
     /// Number of native `Arc` owners for the immutable market tape. It is a
@@ -8057,6 +8080,7 @@ impl FullReactiveSessionCore {
             volumes,
             funding,
             funding_mask,
+            None,
         )?;
         let inner = FullSession::new(
             prepared.inner.clone(),

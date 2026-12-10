@@ -7,6 +7,7 @@ import pytest
 
 from quantbt import (QuantBTEndpoint, OrderCommand, OrderAction, OrderSide,
                      OrderType, OrderActivationPolicy)
+from quantbt.core.event_contracts import EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
 from quantbt.wfo_execution import WfoExecutionWindow, execute_window
 from public_fixtures import public_setup, market
 
@@ -59,7 +60,8 @@ def test_public_lifecycle_uses_original_fills_not_proxy(tmp_path, backend):
     alpha = partial(lifecycle_output, seen)
     original = QuantBTEndpoint.event_driven(input_mode="strategy", backend=backend,
         profile="audit", symbols=["X"], initial_capital=20000., leverage=3.,
-        fee_rate=.001, slippage_bps=0., use_funding=False)
+        fee_rate=.001, slippage_bps=0., use_funding=False,
+        execution_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE)
     e, _, ranges, _ = public_setup(tmp_path, frame=frame, strategy=alpha,
         ranges={"period": 6}, trials=1, execution_endpoint=original, target_mode="event_driven")
     result = e.backtest(data=frame, param_ranges=ranges)

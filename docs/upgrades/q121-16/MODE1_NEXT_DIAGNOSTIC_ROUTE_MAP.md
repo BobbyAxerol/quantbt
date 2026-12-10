@@ -460,7 +460,7 @@ This is Mode1 admission work only, not a new forecast of the main Carry queue.
 | N04 raw calls/manifest/statistics | Preserve all 84 Mode1 calls and original economic/contract/lineage hashes and verdicts. Reuse source/artifact proofs only where exact; do not relabel old timings as fresh current pairs. |
 
 Before any later source implementation, re-pin the affected closure and follow
-[16.7](../../../upgrade/implement.md#L50920) and its detailed
+[16.7](../../../upgrade/implement.md#q121-16-7-execution-p0-p3) and its detailed
 guide. Keep changes to a small opt-in measurement adapter/worker and focused
 tests; the current core/native capture contracts already cover the intended
 owner. No production optimization or native rebuild is implied by this map.

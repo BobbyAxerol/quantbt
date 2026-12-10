@@ -20,8 +20,8 @@ use quantbt_portfolio::{
 };
 
 use crate::{
-    FingerprintWriter, NativeExecutionTemplateV1, NativeOutputProfileV1, hex_fingerprint,
-    terminal_fingerprint_v2,
+    AccountModelV1, FingerprintWriter, NativeExecutionTemplateV1, NativeOutputProfileV1,
+    hex_fingerprint, terminal_fingerprint_v2,
 };
 
 /// Immutable schema for direct target requests. It is separate from the
@@ -842,7 +842,10 @@ fn execute_direct_target(
     }
     let metric_contract =
         MetricContractV2::default().with_zero_base_return_policy(request.metric_zero_base_policy);
-    let mut metric_reducer = OnlineMetricReducerV2::new(metric_contract, equity)?;
+    let pct_equity_transition = request.kind == DirectTargetKindV1::PctEquityTransition;
+    let signed_deficit = !pct_equity_transition && account.maintenance_ratio == 0.0;
+    let mut metric_reducer =
+        OnlineMetricReducerV2::new(metric_contract, equity)?.with_signed_deficit(signed_deficit);
     let mut score = NativeScoreOutputV1 {
         final_equity: equity,
         metric_contract,
@@ -872,7 +875,6 @@ fn execute_direct_target(
     let mut liquidation_bar = -1_i64;
     let mut liquidation_reason = TARGET_LIQ_NONE;
     let mut command_count = 0_usize;
-    let pct_equity_transition = request.kind == DirectTargetKindV1::PctEquityTransition;
     // Public `num_trades` includes the initial position snapshot for every
     // symbol, even when the first target is flat.
     let mut report_previous_positions = current_positions.clone();
@@ -1001,7 +1003,7 @@ fn execute_direct_target(
             }
         }
 
-        let close_maintenance_before = maintenance_margin(
+        let mut close_maintenance_before = maintenance_margin(
             &current_positions,
             market,
             source_bar,
@@ -1204,16 +1206,31 @@ fn execute_direct_target(
                     fee_cost + slippage_cost + margin_delta.max(0.0)
                 };
                 let pure_reduction = is_reduction(current_positions[symbol], target_units);
+                let projected_equity = equity - fee_cost - slippage_cost;
+                let projected_maintenance = projected_target_maintenance(
+                    close_maintenance_before,
+                    current_positions[symbol],
+                    target_units,
+                    close,
+                    contract_sizes[symbol],
+                    account.maintenance_ratio,
+                );
                 let insufficient = if pure_reduction {
                     fee_cost + slippage_cost > equity + 1.0e-12
+                        && !(signed_deficit && equity <= 0.0)
                 } else {
                     required > available
+                        || (!pct_equity_transition
+                            && (equity <= 0.0
+                                || (projected_maintenance > 0.0
+                                    && projected_equity <= projected_maintenance)))
                 };
                 if insufficient {
                     rejection_code = TARGET_REJECT_INSUFFICIENT_MARGIN;
                 } else {
                     equity -= fee_cost + slippage_cost;
                     current_positions[symbol] = target_units;
+                    close_maintenance_before = projected_maintenance;
                     if let Some(probe) = work.as_deref_mut() {
                         probe.record_fills(1);
                     }
@@ -1450,6 +1467,17 @@ fn execute_direct_target(
     })
 }
 
+fn projected_target_maintenance(
+    maintenance: f64,
+    current: f64,
+    target: f64,
+    close: f64,
+    contract_size: f64,
+    ratio: f64,
+) -> f64 {
+    (maintenance + (target.abs() - current.abs()) * close * contract_size * ratio).max(0.0)
+}
+
 #[derive(Clone, Copy, Debug)]
 struct SharedPortfolioCandidateV1 {
     symbol: usize,
@@ -1473,6 +1501,7 @@ struct SharedPortfolioFillV1 {
 #[derive(Clone, Debug)]
 struct SharedPortfolioStateV1 {
     equity: f64,
+    close_maintenance: f64,
     positions: Vec<f64>,
     /// Close-mark cost basis used only to split the already authoritative mark
     /// PnL into realized/unrealized attribution.  Slippage remains a separate
@@ -1491,6 +1520,7 @@ impl SharedPortfolioStateV1 {
     fn new(initial_capital: f64, n_symbols: usize) -> Self {
         Self {
             equity: initial_capital,
+            close_maintenance: 0.0,
             positions: vec![0.0; n_symbols],
             basis_close: vec![0.0; n_symbols],
             realized_pnl: vec![0.0; n_symbols],
@@ -1559,7 +1589,7 @@ impl SharedPortfolioStateV1 {
         contract_sizes: &[f64],
         leverages: &[f64],
         fee_rates: &[f64],
-        slippage_rate: f64,
+        account: AccountModelV1,
         min_qty: f64,
         min_notional: f64,
     ) -> Result<Option<SharedPortfolioFillV1>, i64> {
@@ -1581,9 +1611,9 @@ impl SharedPortfolioStateV1 {
             return Err(rejection);
         }
         let price = if delta > 0.0 {
-            close * (1.0 + slippage_rate)
+            close * (1.0 + account.slippage_rate)
         } else {
-            close * (1.0 - slippage_rate)
+            close * (1.0 - account.slippage_rate)
         };
         let turnover = delta.abs() * price * contract_sizes[symbol];
         let fee = turnover * fee_rates[symbol];
@@ -1602,10 +1632,22 @@ impl SharedPortfolioStateV1 {
             ))
         .max(0.0);
         let required = fee + slippage + margin_delta.max(0.0);
+        let projected_maintenance = projected_target_maintenance(
+            self.close_maintenance,
+            current,
+            target_units,
+            close,
+            contract_sizes[symbol],
+            account.maintenance_ratio,
+        );
         let insufficient = if is_reduction(current, target_units) {
-            fee + slippage > self.equity + 1.0e-12
+            let deficit_reduction = account.maintenance_ratio == 0.0 && self.equity <= 0.0;
+            fee + slippage > self.equity + 1.0e-12 && !deficit_reduction
         } else {
-            required > available + 1.0e-12
+            self.equity <= 0.0
+                || required > available + 1.0e-12
+                || (projected_maintenance > 0.0
+                    && self.equity - fee - slippage <= projected_maintenance)
         };
         if insufficient {
             return Err(TARGET_REJECT_INSUFFICIENT_MARGIN);
@@ -1641,6 +1683,7 @@ impl SharedPortfolioStateV1 {
 
         self.equity -= fee + slippage;
         self.positions[symbol] = target_units;
+        self.close_maintenance = projected_maintenance;
         self.fees[symbol] += fee;
         self.slippage[symbol] += slippage;
         self.turnover[symbol] += turnover;
@@ -1834,7 +1877,8 @@ fn execute_shared_portfolio_target(
         probe.record_account_start();
     }
     let metric_contract = MetricContractV2::default();
-    let mut metric_reducer = OnlineMetricReducerV2::new(metric_contract, state.equity)?;
+    let mut metric_reducer = OnlineMetricReducerV2::new(metric_contract, state.equity)?
+        .with_signed_deficit(account.maintenance_ratio == 0.0);
     let mut score = NativeScoreOutputV1 {
         final_equity: state.equity,
         metric_contract,
@@ -1954,7 +1998,7 @@ fn execute_shared_portfolio_target(
         if market.funding_mask[source_bar] && account.use_funding {
             funding_bar = state.apply_funding(market, source_bar, n_symbols, contract_sizes);
         }
-        let close_maintenance_before = maintenance_margin(
+        state.close_maintenance = maintenance_margin(
             &state.positions,
             market,
             source_bar,
@@ -1962,7 +2006,7 @@ fn execute_shared_portfolio_target(
             contract_sizes,
             account.maintenance_ratio,
         );
-        if close_maintenance_before > 0.0 && state.equity <= close_maintenance_before {
+        if state.close_maintenance > 0.0 && state.equity <= state.close_maintenance {
             liquidated = true;
             liquidation_bar = bar as i64;
             liquidation_reason = TARGET_LIQ_AFTER_FUNDING;
@@ -2083,7 +2127,7 @@ fn execute_shared_portfolio_target(
                             contract_sizes,
                             leverages,
                             fee_rates,
-                            account.slippage_rate,
+                            account,
                             direct.min_qty[candidate.symbol],
                             direct.min_notional[candidate.symbol],
                         ) {
@@ -2113,7 +2157,7 @@ fn execute_shared_portfolio_target(
                                 contract_sizes,
                                 leverages,
                                 fee_rates,
-                                account.slippage_rate,
+                                account,
                                 direct.min_qty[candidate.symbol],
                                 direct.min_notional[candidate.symbol],
                             ) {
@@ -2142,7 +2186,7 @@ fn execute_shared_portfolio_target(
                                 contract_sizes,
                                 leverages,
                                 fee_rates,
-                                account.slippage_rate,
+                                account,
                                 direct.min_qty[candidate.symbol],
                                 direct.min_notional[candidate.symbol],
                             ) {
@@ -2223,7 +2267,7 @@ fn execute_shared_portfolio_target(
                                 contract_sizes,
                                 leverages,
                                 fee_rates,
-                                account.slippage_rate,
+                                account,
                                 direct.min_qty[candidate.symbol],
                                 direct.min_notional[candidate.symbol],
                             ) {
@@ -2266,7 +2310,7 @@ fn execute_shared_portfolio_target(
                                 contract_sizes,
                                 leverages,
                                 fee_rates,
-                                account.slippage_rate,
+                                account,
                                 direct.min_qty[candidate.symbol],
                                 direct.min_notional[candidate.symbol],
                             ) {
@@ -2300,7 +2344,7 @@ fn execute_shared_portfolio_target(
                                 contract_sizes,
                                 leverages,
                                 fee_rates,
-                                account.slippage_rate,
+                                account,
                                 direct.min_qty[candidate.symbol],
                                 direct.min_notional[candidate.symbol],
                             ) {
@@ -2324,7 +2368,7 @@ fn execute_shared_portfolio_target(
                                 contract_sizes,
                                 leverages,
                                 fee_rates,
-                                account.slippage_rate,
+                                account,
                                 direct.min_qty[candidate.symbol],
                                 direct.min_notional[candidate.symbol],
                             ) {
@@ -2648,6 +2692,17 @@ fn resolve_target(
     let denominator = close * contract_size;
     if !denominator.is_finite() || denominator <= 0.0 || !equity_snapshot.is_finite() {
         return Err("native direct target has an invalid close/equity denominator".to_owned());
+    }
+    if raw != 0.0
+        && equity_snapshot <= 0.0
+        && matches!(
+            kind,
+            DirectTargetKindV1::Weight | DirectTargetKindV1::EquityFraction
+        )
+    {
+        return Ok(TargetResolution::Hold {
+            rejection_code: TARGET_REJECT_INSUFFICIENT_MARGIN,
+        });
     }
     let requested_units = match kind {
         DirectTargetKindV1::Units => raw,

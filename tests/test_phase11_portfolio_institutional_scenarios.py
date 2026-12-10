@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from quantbt import AccountConfig, ExecutionConfig, MultiSymbolPortfolio, PortfolioBacktestEngine, PortfolioDomainSpec, QuantBTEndpoint, validate_portfolio_result_contract
 
@@ -391,6 +392,26 @@ def test_phase41_leading_missing_price_is_not_tradable_until_valid_observation()
     accepted = result.metadata["accepted_units_report"]["NEW"]
     assert accepted.iloc[1] == 0.0
     assert accepted.iloc[2] == 1.0
+
+
+@pytest.mark.parametrize("sizing", ["target_units", "target_weight"])
+def test_market_neutral_report_names_joint_rejection_after_quantity_rounding(sizing):
+    idx = _daily_idx(4)
+    target = 1. if sizing == "target_units" else .01
+    positions = {
+        "BTC": pd.Series([0., target, target, 0.], index=idx),
+        "ETH": pd.Series([0., -target, -target, 0.], index=idx),
+    }
+    closes = {symbol: pd.Series(100., index=idx) for symbol in positions}
+    common = dict(positions=positions, closes=closes, highs=closes, lows=closes, datetime_index=idx,
+                  mode="market_neutral", backend="native_portfolio", hedge_type=sizing,
+                  account=AccountConfig(initial_capital=10_000.), use_funding=False, fee_rate=0.)
+    rejected = PortfolioBacktestEngine(qty_step={"BTC": 1., "ETH": 2.}, **common).result
+    assert not rejected.positions.to_numpy().any()
+    assert set(rejected.metadata["rebalance_report"]["reason"]) == {"MARKET_NEUTRAL_ONE_SIDED"}
+    accepted = PortfolioBacktestEngine(qty_step=1., **common).result
+    assert accepted.positions.iloc[1].tolist() == [1., -1.]
+    assert accepted.metadata["rebalance_report"].empty
 
 
 def test_phase41_stale_price_and_asynchronous_calendar_rebalance_is_rejected_with_reason():

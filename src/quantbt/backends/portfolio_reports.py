@@ -7,6 +7,21 @@ from typing import Dict, List, Optional
 import numpy as np
 import pandas as pd
 
+from ..core.engine import PORTFOLIO_REBALANCE_REASONS
+
+
+def _insolvency_metadata(equity: np.ndarray, maintenance_ratio: float) -> dict:
+    if maintenance_ratio != 0.0:
+        return {}
+    negative = equity < 0.0
+    if not negative.any():
+        return {}
+    return {"insolvency": {
+        "first_bar": int(negative.argmax()),
+        "policy": "reduce_only",
+        "ending_deficit": max(0.0, -float(equity[-1])),
+    }}
+
 
 def _build_symbol_pnl_report(
     *,
@@ -87,8 +102,9 @@ def _build_exposure_report(
     target_gross = np.abs(target_notional_arr).sum(axis=1)
     target_beta_exposure = (target_notional_arr * betas.reshape(1, -1)).sum(axis=1)
     mean_leverage = float(np.mean(leverages))
-    gross_leverage = np.divide(gross, equity_arr, out=np.zeros_like(gross), where=equity_arr != 0.0)
-    net_exposure_pct = np.divide(net, equity_arr, out=np.zeros_like(net), where=equity_arr != 0.0)
+    positive_equity = equity_arr > 0.0
+    gross_leverage = np.divide(gross, equity_arr, out=np.full_like(gross, np.nan), where=positive_equity)
+    net_exposure_pct = np.divide(net, equity_arr, out=np.full_like(net, np.nan), where=positive_equity)
     return pd.DataFrame(
         {
             "long_notional": np.where(accepted_notional_arr > 0.0, accepted_notional_arr, 0.0).sum(axis=1),
@@ -119,8 +135,7 @@ def _build_rebalance_report(
     accepted_units_arr: np.ndarray,
     closes_arr: np.ndarray,
     contract_sizes: np.ndarray,
-    tradable_mask: np.ndarray,
-    quantity_constraints: Dict[str, Dict[str, float]],
+    rebalance_reasons: Optional[np.ndarray],
 ) -> pd.DataFrame:
     diff = target_units_arr - accepted_units_arr
     row_idx, col_idx = np.nonzero(np.abs(diff) > 1e-10)
@@ -131,31 +146,8 @@ def _build_rebalance_report(
     unit_diff = diff[row_idx, col_idx]
     notional_diff = unit_diff * closes_arr[row_idx, col_idx] * contract_sizes[col_idx]
     symbol_arr = np.asarray(symbols, dtype=object)
-    reasons = []
-    for r, c in zip(row_idx, col_idx):
-        symbol = symbols[int(c)]
-        target = float(target_units_arr[r, c])
-        close = float(closes_arr[r, c])
-        cs = float(contract_sizes[c])
-        constraints = quantity_constraints.get(symbol, {})
-        min_qty = float(constraints.get("min_qty", 0.0) or 0.0)
-        min_notional = float(constraints.get("min_notional", 0.0) or 0.0)
-        previous = float(accepted_units_arr[r - 1, c]) if r > 0 else 0.0
-        reduction = previous * target >= 0.0 and abs(target) <= abs(previous)
-        abs_delta = abs(target - previous)
-        notional = abs_delta * close * cs if np.isfinite(close) else np.nan
-        if not np.isfinite(target):
-            reasons.append("INVALID_TARGET")
-        elif not np.isfinite(close) or close <= 0.0:
-            reasons.append("NON_TRADABLE")
-        elif not bool(tradable_mask[r, c]):
-            reasons.append("STALE_PRICE")
-        elif not reduction and min_qty > 0.0 and 0.0 < abs_delta < min_qty:
-            reasons.append("MIN_QTY")
-        elif not reduction and min_notional > 0.0 and np.isfinite(notional) and 0.0 < notional < min_notional:
-            reasons.append("MIN_NOTIONAL")
-        else:
-            reasons.append("POST_COST_MARGIN")
+    reasons = (np.full(len(row_idx), "UNKNOWN", dtype=object) if rebalance_reasons is None
+               else np.asarray(PORTFOLIO_REBALANCE_REASONS, dtype=object)[rebalance_reasons[row_idx]])
     return pd.DataFrame(
         {
             "timestamp": idx.take(row_idx),

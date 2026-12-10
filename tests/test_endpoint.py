@@ -358,17 +358,19 @@ def test_endpoint_basket_can_route_to_nautilus_package_orders(monkeypatch):
         def __init__(self, config):
             captured["config"] = config
 
-        def run_order_packages(self, data, orders, symbols, params=None):
+        def run_order_packages(self, data, orders, symbols, params=None, *,
+                               _valuation_closes, _resolve_market_targets):
             captured["data"] = data
             captured["orders"] = tuple(orders)
             captured["symbols"] = list(symbols)
             captured["params"] = dict(params or {})
-            idx = next(iter(data.values())).index
+            assert _resolve_market_targets
+            idx = _valuation_closes[symbols[0]].index
             return BacktestResultV2(
                 equity=pd.Series(10_000.0, index=idx),
                 returns=pd.Series(0.0, index=idx),
                 positions=pd.DataFrame({f"Position_{symbol}": 0.0 for symbol in symbols}, index=idx),
-                closes=pd.DataFrame({f"Close_{symbol}": data[symbol]["close"] for symbol in symbols}, index=idx),
+                closes=pd.DataFrame({f"Close_{symbol}": _valuation_closes[symbol] for symbol in symbols}, index=idx),
                 symbols=list(symbols),
                 initial_capital=10_000.0,
                 metadata={"backend": "nautilus", "engine": "nautilus_package_orders", **captured["params"]},
@@ -470,17 +472,19 @@ def test_endpoint_portfolio_can_route_to_nautilus_package_orders(monkeypatch):
         def __init__(self, config):
             captured["config"] = config
 
-        def run_order_packages(self, data, orders, symbols, params=None):
+        def run_order_packages(self, data, orders, symbols, params=None, *,
+                               _valuation_closes, _resolve_market_targets):
             captured["data"] = data
             captured["orders"] = tuple(orders)
             captured["symbols"] = list(symbols)
             captured["params"] = dict(params or {})
-            idx = next(iter(data.values())).index
+            assert _resolve_market_targets
+            idx = _valuation_closes[symbols[0]].index
             return BacktestResultV2(
                 equity=pd.Series(10_000.0, index=idx),
                 returns=pd.Series(0.0, index=idx),
                 positions=pd.DataFrame({f"Position_{symbol}": 0.0 for symbol in symbols}, index=idx),
-                closes=pd.DataFrame({f"Close_{symbol}": data[symbol]["close"] for symbol in symbols}, index=idx),
+                closes=pd.DataFrame({f"Close_{symbol}": _valuation_closes[symbol] for symbol in symbols}, index=idx),
                 symbols=list(symbols),
                 initial_capital=10_000.0,
                 metadata={"backend": "nautilus", "engine": "nautilus_package_orders", **captured["params"]},

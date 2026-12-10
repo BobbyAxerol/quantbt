@@ -8,13 +8,14 @@ import pandas as pd
 import pytest
 
 from quantbt import (
-    ChronologicalOHLCV1, CloseIngressOHLCV1, OrderAction, OrderCommand,
+    ChronologicalOHLCV1, CloseIngressOHLCV1, OrderAction, OrderActivationPolicy, OrderCommand,
     OrderSide, OrderType, QuantBTEndpoint, TimeInForce,
 )
 from quantbt.backends import native_event_commit
 from quantbt.backends.native_event_chronological_rust import RustChronologyProjection
 from quantbt.core.candle_capacity import CandleFillCapacityV1
 from quantbt.core.funding_clock import FundingEventRates
+from quantbt.core.event import REJECT_PARENT_OUTCOME_NOT_ELIGIBLE
 from quantbt.errors import ExecutionInvariantError, NativeProtocolError
 
 
@@ -459,7 +460,7 @@ def test_replace_reports_old_retirement_and_keeps_the_new_partial_leaves(backend
 
 
 @pytest.mark.parametrize("backend", ("python", "rust"))
-@pytest.mark.parametrize("scope", ("absent", "local", "foreign"))
+@pytest.mark.parametrize("scope", ("absent", "local", "same_name"))
 def test_v4_replace_preserves_strategy_oco_ownership(backend, scope):
     frame = _market(FLAT, FLAT, (90., 95., 89., 94.), (80., 82., 75., 80.))
     alpha = _command(frame, 1, "alpha-old", strategy_id="alpha", kind=OrderType.LIMIT, price=95.)
@@ -467,19 +468,24 @@ def test_v4_replace_preserves_strategy_oco_ownership(backend, scope):
                     oco_group_id="beta-group")
     commands = (alpha, beta)
     if scope != "absent":
-        commands += (_command(frame, 2, "alpha-new", strategy_id="alpha", kind=OrderType.LIMIT,
-            price=95., action=OrderAction.REPLACE, target_order_id="alpha-old",
-            oco_group_id="alpha-group" if scope == "local" else "beta-group"),)
+        group = "alpha-group" if scope == "local" else "beta-group"
+        commands += (
+            _command(frame, 1, "alpha-sibling", strategy_id="alpha", kind=OrderType.LIMIT, price=80.,
+                     oco_group_id=group),
+            _command(frame, 2, "alpha-new", strategy_id="alpha", kind=OrderType.LIMIT,
+                     price=95., qty=2., action=OrderAction.REPLACE, target_order_id="alpha-old",
+                     oco_group_id=group),
+        )
     result = _run(frame, commands, 4, backend)
-    rejected = backend == "python" and scope == "foreign"
-    filled_alpha = "alpha-old" if rejected or scope == "absent" else "alpha-new"
-    assert _fills(result) == [(filled_alpha, 1., 90., "OPEN"), ("beta-old", 1., 80., "OPEN")]
-    assert result.equity.iloc[-1] == 990.
+    filled_alpha = "alpha-old" if scope == "absent" else "alpha-new"
+    alpha_qty = 1. if scope == "absent" else 2.
+    assert _fills(result) == [(filled_alpha, alpha_qty, 90., "OPEN"), ("beta-old", 1., 80., "OPEN")]
+    assert result.positions["Position_X"].iloc[-1] == alpha_qty + 1.
+    assert result.equity.iloc[-1] == 1000. - 10. * alpha_qty
     journal = result.metadata["chronology_lifecycle_v1"]
     assert journal.query("order_id == 'beta-old'").event_name.tolist() == ["place", "fill"]
-    if rejected:
-        assert journal.query("order_id == 'alpha-old'").event_name.tolist() == ["place", "fill"]
-        assert journal.query("order_id == 'alpha-new'").reject_code.tolist() == [11]
+    if scope != "absent":
+        assert journal.query("order_id == 'alpha-sibling'").event_name.tolist() == ["place", "cancel"]
 
 
 def test_v4_rejected_replace_preserves_working_alias_and_priority():
@@ -490,7 +496,8 @@ def test_v4_rejected_replace_preserves_working_alias_and_priority():
     first = _command(frame, 2, "alpha-working", strategy_id="alpha", kind=OrderType.LIMIT, price=95., qty=2.,
                      action=OrderAction.REPLACE, target_order_id="alpha-old")
     later = _command(frame, 2, "alpha-later", strategy_id="alpha", kind=OrderType.LIMIT, price=95.)
-    denied = replace(first, timestamp=frame.index[3], order_id="alpha-denied", oco_group_id="beta-group")
+    denied = replace(first, timestamp=frame.index[3], order_id="alpha-denied", parent_order_id="beta-old",
+                     activation_policy=OrderActivationPolicy.ON_PARENT_FULL_FILL)
     cancel = OrderCommand(timestamp=frame.index[4], target_order_id="alpha-old",
                           order_id="cancel-alias", strategy_id="alpha", action=OrderAction.CANCEL)
     result = _run(frame, (alpha, beta, first, later, denied, cancel), 4, "python", capacity=(0, 1, 1, 1, 1))
@@ -503,7 +510,7 @@ def test_v4_rejected_replace_preserves_working_alias_and_priority():
     assert states.loc["beta-old", ["lifecycle_order_status", "working_qty"]].tolist() == ["ACTIVE", 1.]
     journal = result.metadata["chronology_lifecycle_v1"]
     assert journal.query("order_id == 'alpha-working'").event_name.tolist() == ["replace", "fill", "cancel"]
-    assert journal.query("order_id == 'alpha-denied'").reject_code.tolist() == [11]
+    assert journal.query("order_id == 'alpha-denied'").reject_code.tolist() == [REJECT_PARENT_OUTCOME_NOT_ELIGIBLE]
 
 
 @pytest.mark.parametrize("version", (4, 5))
