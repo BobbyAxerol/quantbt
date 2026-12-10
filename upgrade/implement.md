@@ -86677,7 +86677,7 @@ P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal)
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
 và được Bobby duyệt ma trận. P01-01–05 ở `REVIEWED_EXIT` trên runtime
 `8e56e2a`. Bobby đã duyệt P02–P06 trong Goal `mac-v05-standalone-gate-s`.
-P02–P03 đạt local và P04 đang thực hiện. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
+P02–P04 đạt local và P05 đang thực hiện. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87205,6 +87205,14 @@ receipt, owner protection, conflict và cold restore. Advanced ngoài tuple
 có refusal trước mutation. Chạy exact roster có clocks, qty/fee/leave,
 depth/hold và result cả khi lỗi. [Guide P04](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#10-p04--single-order-matching-and-complete-lifecycle) ·
 [Typed execution](../src/quantbt/core/order_execution.py) · [Installed roster](../tools/ci_hedge_installed.py).
+
+**Kết quả P04 · 10/12/2026.** P04-01–06 đạt 252/252 ca installed mỗi
+vai trò trên cùng core/ELF P02, test SHA `dfdfdfc`. Buy 4 trên hai mức
+depth thu đúng phí 0,402. IOC khớp 5, hủy 1. FOK6 thất bại giữ nguyên
+cash, reserve và depth, rồi FOK5 khớp đủ. Có ca ownership, trailing,
+clock, amend/cancel, expiry, late receipt và cold restore.
+Cleanup thu hồi 57.593.856 byte.
+[Review P04](../docs/upgrades/mac-v0.5/p04/phase_review.md) · [Receipt P04](../docs/upgrades/mac-v0.5/p04/receipt.json).
 
 <a id="mac-v05-p05"></a>
 
