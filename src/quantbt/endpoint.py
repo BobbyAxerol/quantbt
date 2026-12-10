@@ -3700,14 +3700,7 @@ class QuantBTEndpoint:
     def _run_single(self, data, signal, signal_col, datetime_index, symbols):
         frame, idx, sig = _normalize_single_data(data=data, signal=signal, signal_col=signal_col, datetime_index=datetime_index)
         backend = _resolve_backend(self.config)
-        markers = _intrabar_marker_columns(frame)
-        if backend == "native_vectorized" and markers:
-            warnings.warn(
-                "native_vectorized is close_target_v2 and does not certify intrabar SL/TP/trailing columns "
-                f"{markers}; use an explicit intrabar/fill-replay/event contract for those semantics.",
-                RuntimeWarning,
-                stacklevel=2,
-            )
+        markers = _warn_target_intrabar_columns(frame) if backend == "native_vectorized" else []
         symbol_list = list(symbols or self.config.symbols or ["DEFAULT"])
         if len(symbol_list) != 1:
             raise ValueError(f"{self.config.mode} requires exactly one symbol")
@@ -3723,32 +3716,35 @@ class QuantBTEndpoint:
             )
             self._store_result(result)
             return self.result
+        if backend in {"native_vectorized", "legacy"}:
+            _validate_single_target_signal(sig.to_numpy(dtype=np.float64))
         if backend == "legacy":
+            config = _bind_legacy_single_inputs(self.config, str(symbol_list[0]))
             self.engine = BacktestEngine(
                 Datetime=idx,
                 Position=sig,
                 Close=frame["close"],
                 High=frame.get("high"),
                 Low=frame.get("low"),
-                fee=self.config.fee,
-                use_pyramiding=self.config.use_pyramiding,
-                initial_capital=self.config.account.initial_capital,
-                leverage=self.config.account.leverage,
-                maintenance_ratio=self.config.account.maintenance_ratio,
-                contract_size=self.config.contract_size,
-                use_funding_rate=self.config.use_funding,
-                funding_rate=self.config.funding_rate,
-                alloc_per_trade=self.config.alloc_per_trade,
-                hedge_type=self.config.sizing,
-                slippage=self.config.slippage,
+                fee=config.fee,
+                use_pyramiding=config.use_pyramiding,
+                initial_capital=config.account.initial_capital,
+                leverage=config.account.leverage,
+                maintenance_ratio=config.account.maintenance_ratio,
+                contract_size=config.contract_size,
+                use_funding_rate=config.use_funding,
+                funding_rate=config.funding_rate,
+                alloc_per_trade=config.alloc_per_trade,
+                hedge_type=config.sizing,
+                slippage=config.slippage,
                 symbols=None,
-                instruments=self.config.instruments,
-                qty_step=self.config.qty_step,
-                lot_size=self.config.lot_size,
-                slot_size=self.config.slot_size,
-                min_qty=self.config.min_qty,
-                min_notional=self.config.min_notional,
-                **self.config.dca_kwargs,
+                instruments=config.instruments,
+                qty_step=config.qty_step,
+                lot_size=config.lot_size,
+                slot_size=config.slot_size,
+                min_qty=config.min_qty,
+                min_notional=config.min_notional,
+                **config.dca_kwargs,
             )
             self._store_result(self.engine.result)
             return self.result
@@ -3819,23 +3815,23 @@ class QuantBTEndpoint:
                 "use the legacy pct_equity endpoint for multi-symbol compatibility"
             )
         requested_symbol = str(symbol_list[0])
-        # The legacy BacktestEngine receives ``symbols=None`` for this route
-        # and therefore resolves its one compatible position column and its
-        # scalar/mapping constraints through DEFAULT.  Do the same here: a
-        # caller-provided label must not silently change old pct_equity math.
+        # Retain the historical result column while using the declared
+        # instrument to bind symbol-keyed inputs.
         symbol = "DEFAULT"
+        config = _bind_legacy_single_inputs(self.config, requested_symbol)
         raw_signal = pd.to_numeric(signal, errors="raise").astype(float)
-        if not bool(self.config.use_pyramiding):
+        _validate_single_target_signal(raw_signal.to_numpy(dtype=np.float64))
+        if not bool(config.use_pyramiding):
             raw_signal = pd.Series(np.sign(raw_signal.to_numpy(dtype=np.float64)), index=idx, dtype=float)
 
-        execution = _resolve_pct_equity_execution(self.config)
+        execution = _resolve_pct_equity_execution(config)
 
         self.engine = NativeVectorizedBackend(
             NativeVectorizedConfig(
-                account=self.config.account,
+                account=config.account,
                 execution=execution,
-                fee_rate=self.config.v2_fee_rate,
-                use_funding=bool(self.config.use_funding),
+                fee_rate=config.v2_fee_rate,
+                use_funding=bool(config.use_funding),
                 target_runtime="rust",
             )
         )
@@ -3845,18 +3841,18 @@ class QuantBTEndpoint:
             closes={symbol: frame["close"]},
             highs={symbol: frame.get("high", frame["close"])},
             lows={symbol: frame.get("low", frame["close"])},
-            funding_rate=self.config.funding_rate,
-            contract_size=self.config.contract_size,
-            leverage=self.config.account.leverage,
-            fee_rate=self.config.v2_fee_rate,
+            funding_rate=config.funding_rate,
+            contract_size=config.contract_size,
+            leverage=config.account.leverage,
+            fee_rate=config.v2_fee_rate,
             symbols=[symbol],
-            instruments=self.config.instruments,
-            qty_step=self.config.qty_step,
-            lot_size=self.config.lot_size,
-            slot_size=self.config.slot_size,
-            min_qty=self.config.min_qty,
-            min_notional=self.config.min_notional,
-            equity_fraction=self.config.alloc_per_trade,
+            instruments=config.instruments,
+            qty_step=config.qty_step,
+            lot_size=config.lot_size,
+            slot_size=config.slot_size,
+            min_qty=config.min_qty,
+            min_notional=config.min_notional,
+            equity_fraction=config.alloc_per_trade,
         )
         accepted_positions = result.positions.copy(deep=True)
         requested_positions = pd.DataFrame(
@@ -3882,7 +3878,10 @@ class QuantBTEndpoint:
                     "requested_position_surface": "metadata.legacy_requested_positions_report",
                     "accepted_position_surface": "metadata.pct_equity_transition.accepted_positions",
                     "legacy_symbol_surface": symbol,
-                    "requested_symbol_ignored_for_legacy_compatibility": requested_symbol,
+                    "resolved_input_symbol": symbol if config is self.config else requested_symbol,
+                    "requested_symbol_ignored_for_legacy_compatibility": (
+                        requested_symbol if config is self.config else None
+                    ),
                     "accepted_positions": accepted_positions,
                 },
             }
@@ -5700,6 +5699,7 @@ class QuantBTPreparedContext:
                     execution=config.execution,
                     fee_rate=config.v2_fee_rate,
                     use_funding=bool(config.use_funding),
+                    target_runtime=config.target_runtime,
                 )
             )
             market = backend.prepare_market_arrays(
@@ -5806,9 +5806,12 @@ class QuantBTPreparedContext:
             signal = _signal_from_data(self.frame, signal_col)
         if signal is None:
             raise ValueError("prepared single-symbol context requires signal or signal_col")
+        markers = _warn_target_intrabar_columns(self.frame)
         raw = _series_to_raw_matrix(signal, self.idx)
+        raw[np.isnan(raw)] = 0.0
+        _validate_single_target_signal(raw)
         symbol = self.symbols[0]
-        return self.backend.run_signals(
+        result = self.backend.run_signals(
             datetime_index=self.idx,
             positions={symbol: pd.Series(0.0, index=self.idx)},
             closes=self.close_map,
@@ -5830,6 +5833,10 @@ class QuantBTPreparedContext:
             min_qty=config.min_qty,
             min_notional=config.min_notional,
         )
+        if markers:
+            result.metadata["intrabar_misuse_markers"] = markers
+            result.metadata["certification_status"] = "uncertified_intrabar_columns_on_close_target"
+        return result
 
     def _run_portfolio(self, *, positions=None):
         if positions is None:
@@ -5958,8 +5965,12 @@ class _WalkForwardEndpointScorer:
         if wf_config is not None:
             from .backends.native_wfo_public import NativePreparedPublicWfoScorerV1
 
+            native_config = config
+            if self.target_mode in {"pct_equity", "%_equity"} and self.symbols and len(self.symbols) == 1:
+                native_config = _bind_legacy_single_inputs(config, str(self.symbols[0]))
+                native_config = replace(native_config, symbols=["DEFAULT"])
             self._native_prepared_wfo = NativePreparedPublicWfoScorerV1(
-                config=config,
+                config=native_config,
                 target_mode=self.target_mode,
                 wf_config=wf_config,
                 meta_metric_support=self.meta_metric_support,
@@ -6745,6 +6756,41 @@ def _normalize_single_data(data, signal, signal_col, datetime_index):
     return frame, frame.index, sig
 
 
+def _bind_legacy_single_inputs(config: EndpointConfig, instrument: str) -> EndpointConfig:
+    """Resolve named scalar inputs for the historical DEFAULT result axis."""
+    if instrument == "DEFAULT":
+        return config
+    overrides = {}
+    for field in ("contract_size", "funding_rate", "alloc_per_trade", "qty_step",
+                  "lot_size", "slot_size", "min_qty", "min_notional"):
+        values = getattr(config, field)
+        if isinstance(values, dict) and instrument in values:
+            overrides[field] = {"DEFAULT": values[instrument]}
+    specs = config.instruments
+    if specs is not None:
+        mapping = specs if isinstance(specs, dict) else {spec.symbol: spec for spec in specs}
+        if instrument in mapping:
+            overrides["instruments"] = {"DEFAULT": mapping[instrument]}
+    return replace(config, **overrides) if overrides else config
+
+
+def _validate_single_target_signal(values: np.ndarray) -> None:
+    if np.isinf(values).any():
+        raise ValueError("single-symbol target signal must not contain infinite values")
+
+
+def _warn_target_intrabar_columns(frame: pd.DataFrame) -> list[str]:
+    markers = _intrabar_marker_columns(frame)
+    if markers:
+        warnings.warn(
+            "native_vectorized is close_target_v2 and does not certify intrabar SL/TP/trailing columns "
+            f"{markers}; use an explicit intrabar/fill-replay/event contract for those semantics.",
+            RuntimeWarning,
+            stacklevel=3,
+        )
+    return markers
+
+
 def _intrabar_marker_columns(frame: pd.DataFrame) -> list[str]:
     markers = {
         "limit", "limit_price", "trigger_price", "stop_value", "take_profit_value",
@@ -7058,13 +7104,13 @@ def _positions_to_raw_matrix(positions, idx: pd.DatetimeIndex, symbols: Sequence
 def _series_index_matches(series: pd.Series, idx: pd.DatetimeIndex) -> bool:
     if not isinstance(series.index, pd.DatetimeIndex) or len(series.index) != len(idx):
         return False
-    return bool(np.array_equal(_ensure_utc_index(series.index).asi8, idx.asi8))
+    return bool(np.array_equal(_ensure_utc_index(series.index).as_unit("ns").asi8, idx.as_unit("ns").asi8))
 
 
 def _frame_index_matches(frame: pd.DataFrame, idx: pd.DatetimeIndex) -> bool:
     if not isinstance(frame.index, pd.DatetimeIndex) or len(frame.index) != len(idx):
         return False
-    return bool(np.array_equal(_ensure_utc_index(frame.index).asi8, idx.asi8))
+    return bool(np.array_equal(_ensure_utc_index(frame.index).as_unit("ns").asi8, idx.as_unit("ns").asi8))
 
 
 def _build_portfolio_orders_for_nautilus(

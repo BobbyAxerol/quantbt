@@ -4217,6 +4217,18 @@ continue using normal `.backtest(...)` or existing backend prepared APIs. The
 context is caller-owned, run-local, and signature-validated by the backend; it
 does not use a mutable global cache.
 
+For single-symbol `signal_notional`, the prepared run uses the same
+`target_runtime` as the direct endpoint and starts each run with a fresh
+account. An explicit `NaN` signal requests flat exposure. Infinite signals
+are rejected before sizing, including when pyramiding is disabled.
+Intrabar marker columns produce the same capability warning on both
+entry points.
+
+The legacy scalar `pct_equity` result retains its historical
+`Position_DEFAULT` column. Passing `symbols=["BTC"]` resolves keyed
+contract size, sizing constraints and funding using BTC, with the existing
+DEFAULT values as compatibility fallbacks.
+
 Prepared endpoint scoring:
 
 - `optimization_config["use_prepared_scoring_cache"]` defaults to `True`.
