@@ -76,13 +76,15 @@ def input_tree(value, *, depth=0):
     if is_dataclass(value) and not isinstance(value, type):
         name = type(value).__module__ + "." + type(value).__qualname__
         if name == "quantbt.core.financial_wfo.FinancialWfoProviderV1":
-            if {f.name for f in fields(value)} != {"provider_id", "economics_id", "build", "schema_version"}:
+            declared = {"provider_id", "economics_id", "build", "trial_retention", "schema_version"}
+            if {f.name for f in fields(value)} != declared:
                 raise ValueError("undeclared financial provider fields require an explicit projection")
             # Callable identity is a source reference, not a pickle/replay of
             # captured facts. Exact executed requests remain in native custody.
             builder = value.build
             return dict(kind=name, provider_id=value.provider_id, economics_id=value.economics_id,
-                schema_version=value.schema_version, build=dict(module=builder.__module__,
+                schema_version=value.schema_version, trial_retention=value.trial_retention,
+                build=dict(module=builder.__module__,
                     qualified_name=builder.__qualname__,
                     scope="PINNED_SOURCE_AND_FULL_EXECUTED_REQUESTS_NOT_CHECKPOINT"))
         return dict(kind=name, fields={f.name: input_tree(getattr(value, f.name), depth=depth + 1)

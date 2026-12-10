@@ -25,8 +25,8 @@ REVISION = "a" * 64
 # Source preimages captured before any boundary edits in this lane.
 PERFORMANCE_SHA256 = "aa6cbbb372f80548a2e87f67dfe4caea82c0c1c94b0fb52cf7c9c782a74d7ea6"
 DEFINITION_ID = "f3074c3d24999a70d840105048171270e3e0d117f474d3e20e19f43ab08760e2"
-CURRENT_PERFORMANCE_SHA256 = "1d340aeec1db97daa9524ce2219ab022309d4a82c3360af346d9b99a381a45aa"
-CURRENT_DEFINITION_ID = "aa299a2117d093c72d3cc144c8a15a5d55d292e1d383a29cdeda89e884ff2ff4"
+ADOPTED_PERFORMANCE_SHA256 = "1d340aeec1db97daa9524ce2219ab022309d4a82c3360af346d9b99a381a45aa"
+ADOPTED_DEFINITION_ID = "aa299a2117d093c72d3cc144c8a15a5d55d292e1d383a29cdeda89e884ff2ff4"
 ACTIVITY_ID = "2fe28a583ecf3648dd0f1eb868a8e0650a6831d523ff17bb8d327d98f82a556b"
 CANONICAL_SOURCE_SHA256 = "e5ce36a4bd10d6eae120c768e1344f62a581619ab7c42e975c807fdce9a320f8"
 RESULTS = (
@@ -258,8 +258,8 @@ def test_sample_count_comes_from_original_canonical_helper(cold, monkeypatch, ca
     expected_sample = original(index, result.equity.to_numpy(dtype=float), result.returns.to_numpy(dtype=float))
     returned = []
 
-    def selected(*args):
-        sample = original(*args)
+    def selected(*args, **kwargs):
+        sample = original(*args, **kwargs)
         returned.append(sample)
         return sample
 
@@ -341,8 +341,15 @@ def test_canonical_sources_and_digests_match_pre_edit_preimages(cold):
     definitions = {node.name: ast.get_source_segment(original, node) + "\n"
                    for node in ast.parse(original).body if isinstance(node, ast.FunctionDef)}
     assert hashlib.sha256("\n".join(definitions[name] for name in reducers).encode()).hexdigest() == DEFINITION_ID
-    assert hashlib.sha256((SOURCE / "metrics/performance.py").read_bytes()).hexdigest() == CURRENT_PERFORMANCE_SHA256
-    source = (SOURCE / "optimization/meta_selection/observer.py").read_text()
+    reviewed = "beac6c842b68b1bca331ee96ef6cbc0a7aaf3eba"
+    adopted = committed_blob(reviewed, "src/quantbt/metrics/performance.py", ADOPTED_PERFORMANCE_SHA256).decode()
+    adopted_defs = {node.name: ast.get_source_segment(adopted, node) + "\n"
+                    for node in ast.parse(adopted).body if isinstance(node, ast.FunctionDef)}
+    assert hashlib.sha256("\n".join(adopted_defs[name] for name in reducers).encode()).hexdigest() == ADOPTED_DEFINITION_ID
+    source = committed_blob(
+        reviewed, "src/quantbt/optimization/meta_selection/observer.py",
+        "2e65e3d3d807e487653413fb3cee67c2ef9f080fb1a34e6b7e904c33f4e1b19c",
+    ).decode()
     function = next(node for node in ast.parse(source).body
                     if isinstance(node, ast.FunctionDef) and node.name == "canonical_metric_contract")
     preimage = ast.get_source_segment(source, function) + "\n"
@@ -352,6 +359,9 @@ def test_canonical_sources_and_digests_match_pre_edit_preimages(cold):
         literal_result(cold).full_report()
         after = cold.observer.canonical_metric_contract()
     assert before == after
-    assert after.definition_id == CURRENT_DEFINITION_ID
+    reducers = (*reducers[:4], "_array_return_sample", *reducers[4:])
+    current = [inspect.getsource(getattr(cold.performance, name)) for name in reducers]
+    current.append(inspect.getsource(cold.observer.capital_return_sample_end))
+    assert after.definition_id == hashlib.sha256("\n".join(current).encode()).hexdigest()
     assert after.activity_definition_id == ACTIVITY_ID
     assert len(owner.snapshot().records) == 1

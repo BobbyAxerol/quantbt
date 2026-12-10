@@ -46,8 +46,11 @@ def test_phase46f_core_metadata_and_release_notes_are_complete() -> None:
     is_candidate = not registry["versions"]["native_package"]["published"]
     suffix = " candidate" if is_candidate else ""
     assert all(label == suffix for _, _, label in pair_rows)
-    release_notes = sections["Unreleased" if is_candidate else project["version"]]
-    title = "Candidate Core" if is_candidate else "Core"
+    if project["version"] in sections:
+        release_notes, title = sections[project["version"]], "Core"
+    else:
+        assert is_candidate
+        release_notes, title = sections["Unreleased"], "Candidate Core"
     assert f"### {title} {project['version']} / Native {native_version}\n" in release_notes
     assert "Local qualification alone is not evidence of publication." in pair
     assert "## [1.1.1]" in changelog

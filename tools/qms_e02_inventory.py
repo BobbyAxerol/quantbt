@@ -6,6 +6,7 @@ import textwrap
 
 from quantbt import QuantBTEndpoint, walkforward_support_matrix
 from quantbt.optimization.meta_selection.domains import check_route_inventory
+from quantbt.optimization.meta_selection.domains.scalar_contract import ALIASES
 
 
 def dispatch_routes(source):
@@ -17,8 +18,7 @@ def dispatch_routes(source):
                     routes.add(value.value)
                 elif isinstance(value, (ast.Set, ast.Tuple, ast.List)):
                     routes.update(v.value for v in value.elts if isinstance(v, ast.Constant) and isinstance(v.value, str))
-    # Existing alias does not bypass the public meta target-mode preflight.
-    return sorted("pct_equity" if r == "%_equity" else r for r in routes)
+    return sorted({ALIASES.get(route, route) for route in routes})
 
 
 def verify(source=None):

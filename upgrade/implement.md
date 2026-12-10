@@ -86683,8 +86683,10 @@ sau P07–P08. P09 đã đạt local và Goal `mac-v05-p09-p14-pre-ci`
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
-**Guide và thứ tự áp dụng.** [Guide đầy đủ QBT-MAC-V0.5](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md)
+**Guide và thứ tự áp dụng.** Guide đầy đủ QBT-MAC-V0.5 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md`)
 SHA-256 `0d63fa59509168379cd0f411e2a36edd1e01b71efbde416b3b541da2be73ce33`.
+Bundle của chủ sở hữu và receipt `.maturin` giữ đường dẫn local đã ghim.
+Phạm vi public và cách dùng nằm trong [hướng dẫn MAC](../docs/alpha_portfolio.md).
 Guide V0.5 điều chỉnh SDK, cấu hình và phạm vi phát hành đầu. Phụ lục
 V0.3 giữ thứ tự và WP. V0.4 giữ oracle và ma trận venue. V0.4.1–.3 giữ
 biên nhận runtime đúng mốc. Chính sách có hiệu lực cho venue/product/account
@@ -86692,7 +86694,7 @@ và hợp đồng tài chính đã duyệt chi phối binding. Dùng các ví d�
 thiết kế chờ source binding. P11 dùng universe tách biệt, nên yêu cầu
 same-symbol trong oracle V0.4 là ca từ chối ở P11 và là cell kiểm kinh tế
 riêng ở P12 nếu được chọn.
-[SDK addendum](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/V05_SDK_ADDENDUM_VI.md) ·
+SDK addendum (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/V05_SDK_ADDENDUM_VI.md`) ·
 [Rules](../AGENTS.md) · [ExecutionPlan](../docs/architecture/execution-plan.md) ·
 [Strategy boundary](../docs/adr/ADR-RP-002-strategy-engine-boundary.md) ·
 [WFO schedules](../docs/adr/ADR-RP-005-wfo-optimizer-schedules.md).
@@ -86706,10 +86708,10 @@ V0.5 có 60 SDK acceptance amendments. P00 ánh xạ từng yêu cầu theo
 namespace, tuple và phase owner. Một yêu cầu hỗn hợp có thể có nhiều
 case con hoặc lần rerun. Dùng triage gốc để bắt đầu review. Số hàng bản đồ,
 số test và số claim đạt được ghi riêng.
-[Bundle và thứ tự đọc](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/README.md) ·
-[Archives V0.3/V0.4](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_4.zip) ·
-[SDK01–SDK60](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/registers/sdk_acceptance.csv) ·
-[SDK theo phase](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/registers/sdk_phase_amendments.csv).
+Bundle và thứ tự đọc (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/README.md`) ·
+Archives V0.3/V0.4 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_4.zip`) ·
+SDK01–SDK60 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/registers/sdk_acceptance.csv`) ·
+SDK theo phase (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/registers/sdk_phase_amendments.csv`).
 
 ### Mốc kế thừa, scope và phối hợp
 
@@ -86719,7 +86721,7 @@ số test và số claim đạt được ghi riêng.
 | Lineage `dev` và mốc review | `feat/next-07-bar1m-cross-pool-delay` có đủ ba handoff. `cf38828640a59e104b5a7b70a4a054270def4011` là mốc lập plan với 214 ca theo mỗi core role. Rà V0.5 lần này đọc HEAD `0cb261bf448db6fa3247b961fcedecfcf7276ccf`, tree `85dcb3f412a3dde9ee8cab5a8dcf8ad9621274ba`. Diff từ `deb93aa` ở `src/`, `rust/`, `tests/`, `tools/` và `.github/` rỗng. Ghim base MAC tại P00 sau review exit NEXT-07. [Release local ban đầu](#next-07-local-release-qualification) |
 | Runtime local để rebind | `cabb6ae84f8472b593d832c54271c8e7826a8ecc`, tree `cf40170fab9988ba3020c1ab6ad499e4aae7b5d9`. Direct và sdist-built wheel cùng SHA-256 `551704d47af51fc1675ba004ba396dc0a1432e4db8f23194b30c93c1525a9529`, sdist `a42e6dfacf83a54efccebf9004954d6c347479e6ad0c2d7102a02a4138db64aa`, native CP312 wheel `071f32dca8581d9e020e224cd987697c5d6b3cc53d158b040543376b6b249dbe`, ELF `3719d91dd5233b5959808646a06093bc2f27db4eac7d14e8ab19667e543b9866`. Đạt 246 ID mỗi core role cho delta và đối chứng predecessor. Đây là runtime của gói CI NEXT-07 trình tại SHA `deb93aa`. [Runtime và roster](#next-07-bar1m-fixing-receipt) · [Biên nhận](../.maturin/next-07/debt-goal/funding-publication-custody-001/installed/qualification.json) |
 | R3 A–D và các receipt trước delta | Roster installed A 469, B 942, C 179 và D 77 ca mỗi role giữ SHA và scope riêng. `74713d6` đạt 829 ID mỗi role trước delta. Hai ca IOC ở market thứ ba và các lượt owner WFO/APF có biên nhận theo scope. Đối chiếu test ID, artifact, fixture và capability khi rebind. [R3 A](#next-07-independent-audit-r3-a-exit) · [R3 B](#next-07-independent-audit-r3-b-exit) · [R3 C](#next-07-independent-audit-r3-c-exit) · [R3 D](#next-07-independent-audit-r3-d-exit) · [NEXT-07 receipts](#next-07-debt-goal-exact-follow-up) |
-| Gói V0.5 | 21 hash manifest đã khớp. SDK reference có 66/66 bản ghi, gồm ba nhóm property với 900 cấu hình, và 0 lần gọi QuantBT. Gói evidence giữ ở `upgrade/local/`, sử dụng liên kết local từ worktree. Inventory, expected vectors, old failures và dữ liệu nguồn giữ digest riêng. [Manifest](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/SHA256SUMS.txt) · [SDK reference receipt](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/evidence/sdk_reference_results.json) |
+| Gói V0.5 | 21 hash manifest đã khớp. SDK reference có 66/66 bản ghi, gồm ba nhóm property với 900 cấu hình, và 0 lần gọi QuantBT. Gói evidence giữ ở `upgrade/local/`, sử dụng liên kết local từ worktree. Inventory, expected vectors, old failures và dữ liệu nguồn giữ digest riêng. Manifest (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/SHA256SUMS.txt`) · SDK reference receipt (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/evidence/sdk_reference_results.json`) |
 
 **Checkpoint phối hợp.** Đã kiểm Q121 `95d467914721b0887dee7b7c2bc7e8ccb8298007`,
 RI `30009583637c4f3cf89c252e0e8a3cbc9f5808f4` và
@@ -86762,9 +86764,9 @@ data/tape/profile, cutoff, capabilities và schema. Ghi request, acceptance,
 actual fill/posting, reservation, risk, receipt, terminal state và lần
 sai đầu tiên ở trường áp dụng. Xác định test/rerun theo dependency, vai trò
 cài và claim. Dùng `gate_check.py` từ archive cho cấu trúc, reviewer đọc
-thực tế oracle, traces và scope. [Guide và mẫu](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md) ·
-[Source binding template](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/examples/source_binding_template.json) ·
-[SDK receipt template](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/examples/sdk_receipt_template.json).
+thực tế oracle, traces và scope. Guide và mẫu (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md`) ·
+Source binding template (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/examples/source_binding_template.json`) ·
+SDK receipt template (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/examples/sdk_receipt_template.json`).
 
 **Ghi debt và review.** Giữ nguyên ID gốc có namespace, ví dụ `PF:PF01`,
 `R3:G02`, `R4:FillReplay`, `MAC:SDK01` và `RI:INT-02`. Với mỗi gap ghi
@@ -86829,7 +86831,7 @@ lớn cần scope và budget trước khi chạy.
 | PF09 · P01/P02/P07/P08 · Q121 costs/report | Có canonical fee binding ở portfolio và oracle legacy từng leg. Phần scalar R4 đã có receipt riêng. [Portfolio fee/fill report](../docs/upgrades/q121-16/PORTFOLIO_FILL_READBACK_ADDENDUM.md) · [Portfolio tests](../tests/test_portfolio_legacy_review_fixes.py) | Truy đúng actual accepted delta, turnover, multiplier, fee/slip và equity across retained modes. Run aliases dương/zero, reversal và reject trên hai backend portfolio. |
 | PF10 · P04/P08/P09/P11 · Q121 event và MAC identity | `PortfolioConditionalV1` lower target sang MARKET/LIMIT trên event owner có sẵn. Shared target helper có scope từng resolver/policy. Q121 có audit retained fills và lifecycle theo route. [Conditional adapter](../src/quantbt/api/portfolio_conditional.py) · [Q121 audit](../docs/upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) | Gate P kiểm owner/intent/receipt, depth, reserve/release và supersession theo profile thực thi. P09/P11 thêm scoping per alpha. Các type/TIF ngoài scope đi qua preflight refusal có receipt. |
 | #70 triangle · P06/P12 · Q121 packages | R4 sequential có actual buy/sell theo proceeds, 99 B, 1.000,98 USDT cuối khi đủ ba chân, hoặc 900 USDT + 99 B khi thiếu depth chân 3. Modeled atomic native `sim_account_atomic_net_output` có oracle net-output và rollback riêng. [Triangle contract](../docs/endpoint.md) · [Installed tests](../tests/families_q12112/test_triangle_venues.py) | Giữ hai bộ oracle. Sequential giữ committed legs/residual, atomic FOK thất bại giữ cash/reserve/depth/fees nguyên tử trong declared profile. Rebind warm/cold và rejection. |
-| V0.4.3 Demo bridge · P00/P01/P02/P05 · release QA, Q121/OMA | 30 fill facts trích báo cáo, 6 variants và 162 reference rows. Lượt gốc có 0 runtime trên official CP313 và local còn thiếu interpreter đúng tuple. NEXT-07 đã chạy 12/12 ca kế toán trên mỗi core role CP312 của `c579f71`. [Runtime bridge](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_V0_4_3_RUNTIME_BRIDGE.md) · [Receipt local và scope](../docs/upgrades/oma/NEXT07_AUTHORITY_CROSSWALK.md) | Gắn theo đúng artifact, giữ redacted high-ID/decimal export làm fixture cho P01 và SDK43. SDK43 còn cần result mới qua đường public P11. Claim account và market execution cần snapshot, bill, mark, quote, depth và clock tương ứng. |
+| V0.4.3 Demo bridge · P00/P01/P02/P05 · release QA, Q121/OMA | 30 fill facts trích báo cáo, 6 variants và 162 reference rows. Lượt gốc có 0 runtime trên official CP313 và local còn thiếu interpreter đúng tuple. NEXT-07 đã chạy 12/12 ca kế toán trên mỗi core role CP312 của `c579f71`. Runtime bridge (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_V0_4_3_RUNTIME_BRIDGE.md`) · [Receipt local và scope](../docs/upgrades/oma/NEXT07_AUTHORITY_CROSSWALK.md) | Gắn theo đúng artifact, giữ redacted high-ID/decimal export làm fixture cho P01 và SDK43. SDK43 còn cần result mới qua đường public P11. Claim account và market execution cần snapshot, bill, mark, quote, depth và clock tương ứng. |
 | #72 và MAC orchestration · P09–P13 · MAC, Q121/APF/RI | APF có read-only joint account evidence và flow-aware reducers. Packet B có năm shared Carry/TA account runs cùng owner trên scope cố định. Bằng chứng của Packet B, strategy margin và NEXT-07 pool áp dụng theo declared profiles. [Joint replay](../docs/upgrades/q121-16/JOINT_FIVE_LONG_ACCOUNT_REPORT.md) · [Static comparison API](../src/quantbt/api/strategy_margin.py) | MAC cần manifest chung, per-alpha actual receipt, tài nguyên tại frontier, claim journal, controller và result views. Giữ một financial session mỗi account. Reuse archived runs để readback, dùng pilot nhỏ để kiểm capability mới. |
 | R3:G44/G45/G49/G50 và hồ sơ venue/RI · P05/P08/P13/P14 · Q121/OMA/RI | Có receipt scoped cho phép cộng native gần ngưỡng, BAR1M ambiguity, WFO Mode 4/5 và owner release. Crosswalk OMA có Demo accounting và Nautilus IOC theo profile. RI có bảy hàng kỹ thuật cần gắn evidence đúng ứng viên khi áp dụng. [Receipt D](#next-07-independent-audit-r3-d-exit) · [Owner WFO](#next-07-wfo-reactive-owners) · [OMA](../docs/upgrades/oma/NEXT07_AUTHORITY_CROSSWALK.md) · [RI](../docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md#next-07--exact-candidate-and-claim-scope) | P00 ghim điều kiện từng claim. P13 giữ độ phủ workload rộng và R05. OMA giữ 23 ID và ba exit nhóm về venue, RI giữ 29 signoff và điều kiện production cùng vốn, Original, signed cash/FX, membership, archive. RI-F giữ 0 lượt xem. |
 
@@ -86860,7 +86862,7 @@ thuận source/import đã xác minh, scope mandatory/optional/refusal theo từ
 profile, các gap gắn owner/phase, budget và biên nhận cleanup. Source review
 lần này chưa là P00 exit. Biên nhận trước P00 đã được cập nhật theo
 [lượt rà và đóng lỗi endpoint](#next07-public-endpoint-companion-review-007).
-[Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
+Guide P00 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze`) ·
 [Capability matrix](../docs/contracts/generated_product_compatibility.md).
 
 <a id="mac-v05-p00-review-next07"></a>
@@ -86875,16 +86877,16 @@ phát hành `9604f11` là baseline kinh tế riêng. Đã cài offline bằng
 wheel PyPI CP312 đúng hash và đối chiếu với cặp NEXT-07 CP312 từ
 `2b3879a`. Ghim lại successor có HMD lúc khóa P00. Đây là tiền kiểm
 source, artifact và ca tái hiện cho review phạm vi.
-[Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
-[Biên nhận nền và ngân sách](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/inventory.json) ·
-[Biên nhận NEXT-07](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/hmd-candidate-001/qualification.json).
+Guide P00 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze`) ·
+Biên nhận nền và ngân sách (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/inventory.json`) ·
+Biên nhận NEXT-07 (`../../next-07-bar1m-cross-pool-delay/.maturin/next-07/hmd-candidate-001/qualification.json`).
 
 | Phát hiện và bằng chứng | Owner và exit cần giữ |
 | --- | --- |
-| **PF01 · Sai sizing trên portfolio mặc định.** Cả hai cặp cài, allocation 100, giá mở 100 và multiplier 10 nhận 1 hợp đồng ở `signal_notional`. Oracle là 0,1. Giá lên 101 làm NAV cuối 2.010, oracle là 2.001. Alias `signal` với phí một chiều 1% ghi phí 20,10, oracle là 2,01. Đối chứng multiplier 1 và `notional` trên backend mặc định đúng. [Baseline](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/release-observations.json) · [NEXT-07](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/candidate-observations.json) | **Q121 · P02 đối chứng scalar, P07-02 sửa portfolio.** Truy `contract_sizes` qua sizing helper hiện có. Đối chiếu target, accepted, notional, phí và NAV theo leg trên direct/prepared, hai alias, chiều long/short, multiplier 1/10 và ngưỡng lot. [Điểm gọi sizing](../src/quantbt/backends/native_portfolio.py#L429) |
-| **PF09 · Phí legacy sai ở trường đọc chuẩn.** Legacy nhận 0,1 hợp đồng, ghi 2,01 trong metadata và NAV 1.998,99. Chuỗi `result.fees` trống qua adapter. [Biên nhận](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/legacy-readback.json) | **Q121 result/APF · P07-03.** Chốt trường phí theo retention và profile. So chuỗi phí đã ghi với public result và report. Giữ đúng đích NAV và quyền đọc ở P08/P13. [Adapter](../src/quantbt/core/results.py#L126) |
-| **HMD · Nến Binance thiếu phút.** Fixture qua SDK thật cho 1 nến 1h từ 59 hàng phút ở cả spot lẫn perpetual. Gamma dùng close 158 tại 01:00 UTC. Ca đủ 60 phút dùng 159. [Đối chứng HMD](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/candidate-observations.json) | **Data/benchmark · NEXT-07.** Ghim completeness theo phút trước khi dùng bar làm giá thực thi hoặc giá hedge. Test đủ 60, thiếu phút cuối, thiếu giữa giờ và phút trùng. Ghi rõ chính sách thiếu dữ liệu của route; nếu dùng fallback thì receipt phải chỉ ra nguồn và clock. [Reader](../src/quantbt/benchmarks/_hmd_ohlcv.py#L65) |
-| **HMD · Sai product identity.** Fixture `BTCUSDT_240329` được reader nhận và trả provenance `perpetual` vì SDK dùng chung storage cho USD-M futures. [Biên nhận](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/candidate-observations.json) | **Data/Q121 · NEXT-07.** Refusal khi mã quarterly được khai là perpetual, đồng thời kiểm spot/perpetual chuẩn và provenance. Nếu sau này nhận quarterly, dùng profile riêng với maturity và clock tương ứng. |
+| **PF01 · Sai sizing trên portfolio mặc định.** Cả hai cặp cài, allocation 100, giá mở 100 và multiplier 10 nhận 1 hợp đồng ở `signal_notional`. Oracle là 0,1. Giá lên 101 làm NAV cuối 2.010, oracle là 2.001. Alias `signal` với phí một chiều 1% ghi phí 20,10, oracle là 2,01. Đối chứng multiplier 1 và `notional` trên backend mặc định đúng. Baseline (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/release-observations.json`) · NEXT-07 (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/candidate-observations.json`) | **Q121 · P02 đối chứng scalar, P07-02 sửa portfolio.** Truy `contract_sizes` qua sizing helper hiện có. Đối chiếu target, accepted, notional, phí và NAV theo leg trên direct/prepared, hai alias, chiều long/short, multiplier 1/10 và ngưỡng lot. [Điểm gọi sizing](../src/quantbt/backends/native_portfolio.py#L429) |
+| **PF09 · Phí legacy sai ở trường đọc chuẩn.** Legacy nhận 0,1 hợp đồng, ghi 2,01 trong metadata và NAV 1.998,99. Chuỗi `result.fees` trống qua adapter. Biên nhận (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/legacy-readback.json`) | **Q121 result/APF · P07-03.** Chốt trường phí theo retention và profile. So chuỗi phí đã ghi với public result và report. Giữ đúng đích NAV và quyền đọc ở P08/P13. [Adapter](../src/quantbt/core/results.py#L126) |
+| **HMD · Nến Binance thiếu phút.** Fixture qua SDK thật cho 1 nến 1h từ 59 hàng phút ở cả spot lẫn perpetual. Gamma dùng close 158 tại 01:00 UTC. Ca đủ 60 phút dùng 159. Đối chứng HMD (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/candidate-observations.json`) | **Data/benchmark · NEXT-07.** Ghim completeness theo phút trước khi dùng bar làm giá thực thi hoặc giá hedge. Test đủ 60, thiếu phút cuối, thiếu giữa giờ và phút trùng. Ghi rõ chính sách thiếu dữ liệu của route; nếu dùng fallback thì receipt phải chỉ ra nguồn và clock. [Reader](../src/quantbt/benchmarks/_hmd_ohlcv.py#L65) |
+| **HMD · Sai product identity.** Fixture `BTCUSDT_240329` được reader nhận và trả provenance `perpetual` vì SDK dùng chung storage cho USD-M futures. Biên nhận (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/candidate-observations.json`) | **Data/Q121 · NEXT-07.** Refusal khi mã quarterly được khai là perpetual, đồng thời kiểm spot/perpetual chuẩn và provenance. Nếu sau này nhận quarterly, dùng profile riêng với maturity và clock tương ứng. |
 
 Rà HMD dùng fixture tổng hợp, qua SDK và manifest
 `6e6d6c61e472294bcfd42940570c5daacc012852cb585cb7e32c2d18396489e8`.
@@ -86907,16 +86909,16 @@ lại hai điều kiện HMD. Khóa scope sau khi ghim candidate, inventory và
 rồi mới nối SDK và joint execution ở P09–P11. Phần advanced đi theo
 profile P12. Hồ sơ P00 chỉ nhận exit khi maintainer review ma trận
 và quyền kế thừa từng claim.
-[Index source](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/source-factory-preview.csv) ·
-[Register đã xác minh](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/intake-review.json) ·
-[Quy tắc SDK theo phase](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/V05_SDK_ADDENDUM_VI.md#12-phase-implementation-amendments--order-mandatory).
+Index source (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/source-factory-preview.csv`) ·
+Register đã xác minh (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/intake-review.json`) ·
+Quy tắc SDK theo phase (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/V05_SDK_ADDENDUM_VI.md#12-phase-implementation-amendments--order-mandatory`).
 
 **Budget và cleanup.** Lượt hai cặp cài mất 24,58 giây, peak
 323.144 KiB. Lượt readback legacy thêm 3,99 giây. Một slot
 `primus-build`, dự phòng 5 GiB và 100.000 inode theo inventory.
 Cleanup thu hồi 48.508.928 byte và 1.904 inode, kiểm lại 26 đường
 bằng chứng và artifact. Các kết quả tài chính tại những ca sai oracle
-được ghi là finding. [Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/cleanup.json).
+được ghi là finding. Cleanup (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-review-001/cleanup.json`).
 
 <a id="mac-v05-p00-domain-fixes"></a>
 
@@ -86931,8 +86933,8 @@ lát dữ liệu qua hai bộ cài. Kế thừa ca này cho P02/P07 theo tuple �
 chạy, rồi mở rộng ma trận của từng phase. Hồ sơ P00 vẫn ở bước xem
 xét scope. Cổng source C02/E04 trên hosted tiếp tục theo quyết định
 review successor riêng.
-[Nghiệm thu NEXT-07](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/domain-hmd-fixes-001/candidate/qualification.json) ·
-[Cổng source](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/domain-hmd-fixes-001/candidate/hosted-source-guard.json).
+Nghiệm thu NEXT-07 (`../../next-07-bar1m-cross-pool-delay/.maturin/next-07/domain-hmd-fixes-001/candidate/qualification.json`) ·
+Cổng source (`../../next-07-bar1m-cross-pool-delay/.maturin/next-07/domain-hmd-fixes-001/candidate/hosted-source-guard.json`).
 
 <a id="mac-v05-p00-followup"></a>
 
@@ -86944,8 +86946,8 @@ review successor riêng.
 đi qua endpoint thật. Ca gamma dùng dữ liệu phút tổng hợp qua
 route HMD và mô phỏng hedge của options endpoint. Đã kiểm manifest,
 origin và hash artifact. Đây là phát hiện runtime để khóa ma trận P00.
-[Quan sát](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/observations.json) ·
-[Phán quyết và đối chứng](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/review.json).
+Quan sát (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/observations.json`) ·
+Phán quyết và đối chứng (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/review.json`).
 
 | Phạm vi và owner | Tái hiện | Phép thử đóng |
 | --- | --- | --- |
@@ -86963,7 +86965,7 @@ ghim `08d2aa9`. Bộ lọc Core archive chọn cả năm node vào roster hiện
 hành. QMS gọi cả các ca ở pre-M5.12 và E04. Cần review một lần trên exact
 successor, rồi kiểm các ca từ chối source lạ lẫn chứng cứ lịch sử trên
 tuple gốc trước khi trình hosted CI.
-[JUnit cổng source](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/source-guard.xml) ·
+JUnit cổng source (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/source-guard.xml`) ·
 [Core](../.github/workflows/ci.yml) · [QMS](../.github/workflows/qms-candidate.yml).
 
 **Budget và quyết định tiếp.** Một slot `primus-build`, 16,93 giây,
@@ -86971,8 +86973,8 @@ peak 322.716 KiB. Cleanup tăng 24.854.528 byte trống và 963 inode,
 xác minh 20 đường dẫn giữ lại. Ưu tiên PF05/PF04, sau đó chuẩn hóa
 direct/prepared và giá hedge. PF02/PF06 ghép vào phép thử P07 theo
 profile. Ghim owner và tiêu chí xử lý từng gap khi khóa P00.
-[Inventory](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/inventory.json) ·
-[Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/cleanup.json).
+Inventory (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/inventory.json`) ·
+Cleanup (`../../next-07-bar1m-cross-pool-delay/.maturin/mac-v05/p00-followup-001/cleanup.json`).
 
 <a id="mac-v05-p00-domain-closure-evidence"></a>
 
@@ -86984,8 +86986,8 @@ profile. Ghim owner và tiêu chí xử lý từng gap khi khóa P00.
 candidate pass theo đúng profile close-target hoặc gamma hedge đã kiểm.
 Q121 sở hữu ledger và route, data/options sở hữu giá hedge, RI/APF đọc
 funding qua trường kết quả chuẩn.
-[Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
-[Plan NEXT-07](../../next-07-bar1m-cross-pool-delay/upgrade/implement.md#next-07-p00-domain-closures).
+Guide P00 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze`) ·
+[Plan NEXT-07](#next-07-p00-domain-closures).
 
 | Ô ma trận | Evidence được kế thừa | Exit còn lại theo guide |
 | --- | --- | --- |
@@ -87000,8 +87002,8 @@ tương ứng. Tám cổng tĩnh đạt, cleanup xác minh artifact và log đã
 Việc khóa mandatory/optional/refusal, source binding toàn ma trận
 và review phạm vi vẫn thuộc exit P00. Cổng source C02/E04 giữ
 trạng thái mở theo biên nhận `08d2aa9` đã ghi ở trên.
-[Ứng viên](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/p00-domain-closures-001/candidate/qualification.json) ·
-[Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/p00-domain-closures-001/candidate/cleanup.json).
+Ứng viên (`../../next-07-bar1m-cross-pool-delay/.maturin/next-07/p00-domain-closures-001/candidate/qualification.json`) ·
+Cleanup (`../../next-07-bar1m-cross-pool-delay/.maturin/next-07/p00-domain-closures-001/candidate/cleanup.json`).
 
 <a id="mac-v05-p00-next07-preflight"></a>
 
@@ -87014,16 +87016,16 @@ prepared identity. Causal valuation, quyền khớp, giá stress và lịch
 validation đã được kiểm với bar vắng và đối chứng có giá. P00 nhận kết
 quả tương ứng cho P01/P02/P07/P09, gồm cả biên nhận Nautilus về lịch
 đã khai.
-[NEXT-07 và exit](../../next-07-bar1m-cross-pool-delay/upgrade/implement.md#next-07-pre-mac-baseline-fixes) ·
-[Wheel, sdist và ELF](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/pre-mac-portfolio-calendar-001/candidate/qualification.json).
+[NEXT-07 và exit](#next-07-pre-mac-baseline-fixes) ·
+Wheel, sdist và ELF (`../../next-07-bar1m-cross-pool-delay/.maturin/next-07/pre-mac-portfolio-calendar-001/candidate/qualification.json`).
 
 **Trạng thái.** Roster local cuối đạt 72 ca direct, 77 ca rebuilt,
 tám cổng tĩnh và source guard successor. Khi mở P00, dùng receipt này
 cho exact intake. Cổng P00 tiếp tục cần review base, ma trận
 mandatory/optional/refusal và source binding theo năm WP. Hosted CI
 giữ gói duyệt riêng theo SHA/tree.
-[Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze) ·
-[Cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/pre-mac-portfolio-calendar-001/candidate/cleanup.json).
+Guide P00 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze`) ·
+Cleanup (`../../next-07-bar1m-cross-pool-delay/.maturin/next-07/pre-mac-portfolio-calendar-001/candidate/cleanup.json`).
 
 <a id="mac-v05-p00-next07-portfolio-boundary-repair"></a>
 
@@ -87035,8 +87037,8 @@ giữ gói duyệt riêng theo SHA/tree.
 `PASS_SCOPED_LOCAL`. Hai vai trò core wheel đạt 444/444 ca mỗi vai trò,
 cùng native ELF. Kiểm được quay lui, tám cổng tĩnh và 25 ca source
 guard trên 1.488 path. Dùng các biên nhận sau khi review exact base.
-[Exit NEXT-07](../../next-07-bar1m-cross-pool-delay/upgrade/implement.md#next-07-portfolio-boundary-repair) ·
-[Biên nhận installed và cleanup](../../next-07-bar1m-cross-pool-delay/.maturin/next-07/pre-mac-portfolio-execution-001/candidate/qualification.json).
+[Exit NEXT-07](#next-07-portfolio-boundary-repair) ·
+Biên nhận installed và cleanup (`../../next-07-bar1m-cross-pool-delay/.maturin/next-07/pre-mac-portfolio-execution-001/candidate/qualification.json`).
 
 | Owner và phase nhận | Bằng chứng từ NEXT-07 |
 | --- | --- |
@@ -87047,7 +87049,7 @@ guard trên 1.488 path. Dùng các biên nhận sau khi review exact base.
 P00 ở trạng thái chờ review source đầu vào, ma trận
 mandatory/optional/refusal và phê duyệt trọn phase. Kết quả ở đây
 được dùng để chọn phép thử theo route và profile đã có biên nhận.
-[Guide P00](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze).
+Guide P00 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze`).
 
 <a id="mac-v05-p00-approved-intake-20261210"></a>
 
@@ -87103,7 +87105,7 @@ refusal và separate slippage controls. Ghim source→candidate replay,
 posting/clock path, migration note, cả hai vai trò installed hoặc phép
 reuse hợp lệ. V0.4.3 cell được quyết định theo quyền/data ở P00, luôn ghi
 đúng loại replay. V03-04..06 là oracle reference cho phase này.
-[Guide P01](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#7-p01--canonical-inputs-event-identity-and-cost-normalization) ·
+Guide P01 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#7-p01--canonical-inputs-event-identity-and-cost-normalization`) ·
 [R3 A](#next-07-independent-audit-r3-a-exit).
 
 **Kết quả P01 · 10/12/2026.** Q121 schema, ledger và market preparation
@@ -87146,7 +87148,7 @@ Case +3 @100 rồi −5 @110, fee .85, realized 30, còn −2 và NAV 1.029,15.
 So requested, accepted, modeled transition hoặc actual fills theo declared
 capability, fee/slip từng leg và report. Kiểm multiplier .01/.1/1/2/10/100
 và negative/lot controls. Ghi đúng output nào unavailable.
-[Guide P02](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#8-p02--single-instrument-target-sizing-and-accounting) ·
+Guide P02 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#8-p02--single-instrument-target-sizing-and-accounting`) ·
 [Shared sizing helper](../src/quantbt/sizing/fast.py).
 
 **Kết quả P02 · 10/12/2026.** P02-01–05 đạt local, source `020d5da`,
@@ -87175,7 +87177,7 @@ khép đúng sibling. V5 close ingress từ chối dùng wick trước activatio
 Off-calendar ±1 ns, alternate columns và late receipts kiểm theo
 corresponding contract. Rebind CAU-13 registered tape, giữ raw tape
 `caller_supplied`, kiểm actual backend và equality theo từng event.
-[Guide P03](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#9-p03--single-instrument-execution-chronology-and-intrabar) ·
+Guide P03 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#9-p03--single-instrument-execution-chronology-and-intrabar`) ·
 [V4/V5](../docs/ohlcv_execution.md) · [CAU](../docs/upgrades/q121-16/CAUSAL_PUBLIC_TAPES_REPORT.md).
 
 **Kết quả P03 · 10/12/2026.** P03-01–05 đạt local trên core/ELF P02,
@@ -87205,7 +87207,7 @@ order/input vectors đã đăng ký.
 side, partial→change→terminal, post-only, reserve/commit/release, late
 receipt, owner protection, conflict và cold restore. Advanced ngoài tuple
 có refusal trước mutation. Chạy exact roster có clocks, qty/fee/leave,
-depth/hold và result cả khi lỗi. [Guide P04](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#10-p04--single-order-matching-and-complete-lifecycle) ·
+depth/hold và result cả khi lỗi. Guide P04 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#10-p04--single-order-matching-and-complete-lifecycle`) ·
 [Typed execution](../src/quantbt/core/order_execution.py) · [Installed roster](../tools/ci_hedge_installed.py).
 
 **Kết quả P04 · 10/12/2026.** P04-01–06 đạt 252/252 ca installed mỗi
@@ -87233,7 +87235,7 @@ theo scope từng artifact. V03-11/12, R3 gói C, PF03–06 và #71 phần risk/
 native cash, IM/MM, reserves, residual lots/debt và liabilities sau restore.
 Kiểm adverse/safe, zero/equality, insufficient quote, FX expiry trước/sau
 receipt, paid debt và failure/no mutation. Phép tính mô phỏng, observed
-account và calibration có receipts theo cell. [Guide P05](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#11-p05--funding-single-account-margin-native-accounting-and-closeout) ·
+account và calibration có receipts theo cell. Guide P05 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#11-p05--funding-single-account-margin-native-accounting-and-closeout`) ·
 [OMA risk guide](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md).
 
 **Kết quả P05 · 10/12/2026.** P05-01–06 đạt 450/450 ca mỗi vai trò trên
@@ -87260,7 +87262,7 @@ theo route. Package, leg ordering và payout giữ từng contract.
 định, source/artifact/ABI và review. Biên nhận ghi rõ legacy/native, phạm vi
 mô phỏng venue, closed/partial, P0/P1 chưa đóng và quyền nguồn còn thiếu.
 Phải xử lý P0/P1 bắt buộc trước P07. Advanced ngoài scope có disposition
-được duyệt và kiểm explicit refusal. [Guide P06 và Gate S](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#12-p06--standalone-specialized-routes-gate-s) ·
+được duyệt và kiểm explicit refusal. Guide P06 và Gate S (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#12-p06--standalone-specialized-routes-gate-s`) ·
 [R3 C và D](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#5-exit-local-gói-c).
 
 **Kết quả P06 · 10/12/2026.** P06-01–05 đạt 438/438 ca mỗi vai trò trên
@@ -87343,7 +87345,7 @@ engine thực chạy, dùng VectorBT/LEAN chỉ cho target overlap.
 stress/debt và equity khớp public outputs. Rule legacy/strict có migration
 được review. Kiểm handling phí/slip/margin ở ngưỡng và trường hợp có hai
 symbol cạnh tranh vốn. `CORE_MATCH_REPORT_GAP` còn mở khi field bắt buộc
-thiếu. [Guide P07](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#13-p07--portfolio-close-target-correctness-existing-default-and-legacy-routes) ·
+thiếu. Guide P07 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#13-p07--portfolio-close-target-correctness-existing-default-and-legacy-routes`) ·
 [Portfolio audit trước](../docs/upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md).
 
 **Biên nhận P07 · `LOCAL_PASS_SCOPED` · 2026-12-10.** Source test
@@ -87382,7 +87384,7 @@ safe NAV200 và adverse NAV−40/MM8, actual closeout/residual ledger và
 tail clock. FOK/AON failure giữ depth/cash theo contract, reduce-risk và
 supersession giữ owner/cutoff. Scope static/conditional và scope shared
 target helper được ghi rõ. Phần mở rộng multi-alpha chờ Gate P review.
-[Guide P08](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#14-p08--conditional-portfolio-shared-account-and-multi-instrument-risk-gate-p) ·
+Guide P08 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#14-p08--conditional-portfolio-shared-account-and-multi-instrument-risk-gate-p`) ·
 [Shared target owner](../src/quantbt/backends/native_portfolio_package.py) ·
 [Joint-path regression](../tests/q12116/test_next03_issue71_portfolio.py).
 
@@ -87450,7 +87452,7 @@ Preflight negative cho V4+V5 không có common tuple, overlap, sai registry,
 manifest, retention, thiếu mark/native và explicit Rust. Kiểm before/after
 account state/version, no instance construction on failed preflight và
 future suffix/cutoff. Bảng source seam và SDK field/error/export decisions
-qua review. [Guide P09](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#15-p09--one-financial-session-per-physical-account-adapter-seam-and-single-alpha-parity) ·
+qua review. Guide P09 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#15-p09--one-financial-session-per-physical-account-adapter-seam-and-single-alpha-parity`) ·
 [Callback owner adapter](../src/quantbt/backends/financial_order_adapter.py) ·
 [Checkpoint stream](../src/quantbt/backends/financial_stream_adapter.py) ·
 [Prepared session](../src/quantbt/engine_spi/protocol.py).
@@ -87490,7 +87492,7 @@ với .4/.3 và quantum .01 cho `.40/.30/.31`. Recall 50 chỉ reclaimable 20
 kiểm AON/refusal và explicit partial. Grants cạnh tranh, duplicate payload,
 late receipt, risk rejects, lock/reduce, authority + version conflict và
 pending restore có receipts. Root NAV invariant sau internal claim moves.
-External flows đi owner và TWR boundary. [Guide P10](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#16-p10--capital-control-layer-and-receipt-coupling) ·
+External flows đi owner và TWR boundary. Guide P10 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#16-p10--capital-control-layer-and-receipt-coupling`) ·
 [Native account operations](../rust/crates/quantbt-engine/src/account/native_currency/operations.rs).
 
 **Biên nhận P10 · `LOCAL_PASS_SCOPED` · 2026-12-10.** Source
@@ -87532,7 +87534,7 @@ Mở result/report giữ run lineage, scope, actual attribution, availability
 và retention. SDK43 đối chiếu chính xác ID và tiền lượng tử qua export
 của kết quả joint đã chạy, có redacted V0.4.3 làm witness cho input.
 Test two-alpha examples, unsupported same-symbol/mode/backend,
-failure before mutation và digest parity. [Guide P11](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#17-p11--multi-alpha-capital-mvp-gate-mac) ·
+failure before mutation và digest parity. Guide P11 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#17-p11--multi-alpha-capital-mvp-gate-mac`) ·
 [Canonical results](../src/quantbt/core/results.py).
 
 **Gate MAC · `LOCAL_PASS_SCOPED` · 2026-12-10.** Source
@@ -87566,7 +87568,7 @@ stale FX/reject/refund, cash chưa usable trước credit, không double-count
 root. Kiểm owner cùng và ngược side qua fills/fee/funding/restore, không
 phát sinh gross funding từ virtual offset. Đính exact selected profiles
 hoặc reviewed exclusions kèm test refusal. Giữ giới hạn hiện hữu của
-pool/hedge/settlement và venue. [Guide P12](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#18-p12--segregated-hybrid-and-advanced-profiles-controlled-extension) ·
+pool/hedge/settlement và venue. Guide P12 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#18-p12--segregated-hybrid-and-advanced-profiles-controlled-extension`) ·
 [Native operations](../rust/crates/quantbt-engine/src/account/native_currency/operations.rs).
 
 **Biên nhận P12 · `LOCAL_PASS_SCOPED` · 2026-12-10.** Source
@@ -87612,7 +87614,7 @@ rerun explicit. Cold APF/RI readback, V03-32 TWR 21%, counter/retained
 artifacts và lifecycle checked. Sau parity, đo workload đại diện với
 đúng số alpha/owner, data, CPU, retention và same work, đo p50/p95/RSS,
 prep/execution/render, kèm cold/warm và failure cleanup. Giữ R05 và RI
-signoff theo biên nhận. [Guide P13](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#19-p13--wfo-apf-ri-and-performance-reuse-not-duplicate) ·
+signoff theo biên nhận. Guide P13 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#19-p13--wfo-apf-ri-and-performance-reuse-not-duplicate`) ·
 [Evaluator](../src/quantbt/optimization/evaluators/portfolio.py) ·
 [Financial WFO](../src/quantbt/backends/financial_wfo_scorer.py) ·
 [WFO custody](../docs/upgrades/q121-16/NEXT07_WFO_METRIC_CUSTODY_AND_MODE5_LIFETIME.md) ·
@@ -87654,7 +87656,7 @@ rollback route. Mọi P0/P1 bắt buộc đã đóng, optional exclusions và
 limitations thấy được trong scope/release notes. Từng issue gắn claim và
 receipt đã review. Trình kết quả, SHA/tree và quyết định release. Merge,
 tag, publish và post-publish proof theo phê duyệt riêng.
-[Guide P14](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#20-p14--installed-release-acceptance-final-evidence-and-rollback) ·
+Guide P14 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#20-p14--installed-release-acceptance-final-evidence-and-rollback`) ·
 [Core packaging](../pyproject.toml) · [Native packaging](../rust/native_event/pyproject.toml) ·
 [Artifact checks](../tools/verify_wheels.py) · [Core CI](../.github/workflows/ci.yml) ·
 [Native Gate](../.github/workflows/native.yml).
@@ -88248,7 +88250,7 @@ cùng các hash artifact của ứng viên.
 `signal_notional` tại [review gốc](#next-07-pre-ci-portfolio-boundary-review).
 Giữ một owner cho sizing, quyền khớp và báo cáo theo mốc. Dùng dữ
 liệu tổng hợp với kết quả literal. Áp dụng các tiêu chí PF04/PF06/PF08/PF09
-trong [guide MAC V0.5](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md)
+trong guide MAC V0.5 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md`)
 và mục [phương pháp portfolio](../docs/portfolio_engine_v3.md#close-target-portfolio-input-and-return-contracts).
 
 **Checkpoint.** Nền NEXT-07 `df1fbb0`, artifact cũ khóa theo
@@ -88347,7 +88349,7 @@ kết quả theo phase. [Biên nhận](../.maturin/next-07/pre-ci-execution-doma
 [Guide OHLC](../docs/ohlcv_execution.md#limit-entry-and-a-tp-in-the-same-candle) ·
 [Guide algo](../docs/upgrades/q121-10/policy_examples.md) ·
 [Guide basket](../docs/pair_basket_guide.md) ·
-[Guide MAC V0.5](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md).
+Guide MAC V0.5 (`local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md`).
 
 | Phần đã kiểm | Kết quả trên ứng viên |
 | --- | --- |
@@ -90249,7 +90251,7 @@ sleeve cùng tín hiệu 1h/2h và đổi clock khớp xuống 1m. Đối chiế
 tắc venue cấp hợp đồng, fee, funding và margin với policy OKX. Dùng
 NautilusTrader để đối chiếu limit, amend, cancel và TP/SL trong phạm
 vi cùng đường giá, quyền thanh khoản và clock lệnh.
-[Bản alpha](../../../alphas/raw-supplied/v2_1_q130_mode5_fullset_tier2_1h2h/README.md) ·
+Bản alpha (`../../../alphas/raw-supplied/v2_1_q130_mode5_fullset_tier2_1h2h/README.md`) ·
 [Guide OMA §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
 [Guide Q121-10](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10).
 
@@ -90351,8 +90353,8 @@ ghim. Bản sửa nằm trong thư mục alpha local với hai file tham số
 cùng hash bản cha.
 [Phát hiện Tier‑2](#next07-tier2-1h2h-okx-nautilus) ·
 [Guide OMA §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
-[Alpha đã sửa](alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_clock_mark_fix1/README.md) ·
-[Manifest bản local](alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_clock_mark_fix1/freeze_manifest.json).
+Alpha đã sửa (`alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_clock_mark_fix1/README.md`) ·
+Manifest bản local (`alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_clock_mark_fix1/freeze_manifest.json`).
 
 | Owner và route | Thay đổi và exit |
 | --- | --- |
@@ -90415,7 +90417,7 @@ clock của fill và kết quả NAV. Các nhánh cần kiểm lại roster ch�
 hưởng khi đổi runtime dùng chung.
 [Guide OMA §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
 [Biên nhận bản cha](#next07-tier2-clock-mark-fix1) ·
-[Manifest alpha local](alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_trail_fix2/freeze_manifest.json).
+Manifest alpha local (`alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_trail_fix2/freeze_manifest.json`).
 
 | Owner và route | Lỗi quan sát được | Thay đổi và exit |
 | --- | --- | --- |
@@ -90508,7 +90510,7 @@ SHA/tree. Cập nhật cổng CI theo commit chứa bản sửa.
 | **P1 · Open thiếu · Q121/OMA** | DataFrame đơn thiếu Open vẫn khớp MARKET V4 **1 @110** và ghi pha OPEN. Dữ liệu đủ khớp **1 @90**. Với LIMIT đang chờ trên V4/V5, bỏ Open đổi giá **90 tại Open → 95 trong path**. Route dict và chuẩn bị handle chặn Open thiếu. [Chuẩn hóa frame](../src/quantbt/endpoint.py#L6778) · [Input và fill](../.maturin/next-07/broad-clock-ledger-review-001/baseline/direct-inputs-final.json) | Đòi OHLC quan sát trước fallback legacy khi chọn V4/V5. Kiểm trực tiếp qua facade và engine, callback, dict, prepared, cả lệnh mới và lệnh đã đứng. |
 | **P1 · Gắn timestamp sai · Q121/OMA** | Hoán vị hai dòng trong dict, giữ nguyên từng cặp thời gian/giá. V4/V5 khớp **1 @120** dưới clock có giá **90**. NAV **1.019,91 → 989,88**. Một DataFrame có hai bản ghi trái nhau cùng giờ còn đổi giá **90 → 125** khi đảo thứ tự trùng. [Chuẩn hóa index](../src/quantbt/engines.py#L1012) · [Đối chứng](../.maturin/next-07/broad-clock-ledger-review-001/baseline/rebuilt-inputs-final.json) | Ràng buộc nguyên dòng OHLCV theo timestamp. Chuẩn hóa bằng sort nguyên dòng hoặc từ chối lịch sai trước execution. Chặn duplicate mâu thuẫn. Kiểm Open, HLC, volume và mark với nhiều instrument. |
 | **P1 · Lệnh thay thế không đủ lượng · OMA/Q121** | Long 1 lot, TP đang chờ **1 @130**. REPLACE sang reduce-only FOK 2 làm engine hủy TP cũ rồi hủy FOK, vẫn long 1 và NAV **989,90**. Khi TP còn hoạt động, đóng flat và NAV **1.029,77**. FOK 1 hợp lệ đóng tại đúng pha V4/V5. Cùng điều kiện bảo toàn đã có oracle riêng ở Candle V1/V2. [Luồng thay lệnh](../src/quantbt/backends/native_event.py#L1448) · [Oracle EP-36/38](../tests/q12116/test_nautilus_package_authority.py#L1064) | Với replacement tức thời đủ điều kiện gửi, kiểm full reduce-only quantity và capacity trước khi thu hồi lệnh cũ. Ghim kết quả hủy/reject trong journal. Kiểm FOK đủ/thiếu, chờ parent thực, IOC và các path có bảo vệ đang mở. |
-| **P1 · Tape HMD theo giờ · Alpha/dữ liệu** | 18:00 UTC 04/11/2024, tape Binance đủ có low ETH **2.416,88**, LIMIT **2.409,10** chưa chạm. Bỏ giờ ETH làm hồi lại low **2.405,10** giờ trước, khớp **0,2 ETH** trên nến zero volume dù ghi `tradable=False`. Thiếu phút đầu làm Open **2.424,00 → 2.425,77**. Thiếu giờ BTC làm mất clock ETH có đủ dữ liệu và dời fill sang 19:00. [Nguồn dựng giờ](alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_trail_fix2/strategy_unified.py#L274) · [Trace HMD](../.maturin/next-07/broad-clock-ledger-review-001/baseline/direct-alpha-hour.json) | Kiểm độ đầy đủ từng bucket và nguồn clock trước khi tạo nến thực thi. Giữ carry riêng cho định giá khi profile cho phép. Kiểm mất phút đầu/cuối, giờ mất ở instrument chính/phụ, trước niêm yết và 1h/2h. |
+| **P1 · Tape HMD theo giờ · Alpha/dữ liệu** | 18:00 UTC 04/11/2024, tape Binance đủ có low ETH **2.416,88**, LIMIT **2.409,10** chưa chạm. Bỏ giờ ETH làm hồi lại low **2.405,10** giờ trước, khớp **0,2 ETH** trên nến zero volume dù ghi `tradable=False`. Thiếu phút đầu làm Open **2.424,00 → 2.425,77**. Thiếu giờ BTC làm mất clock ETH có đủ dữ liệu và dời fill sang 19:00. Nguồn dựng giờ (`alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_trail_fix2/strategy_unified.py#L274`) · [Trace HMD](../.maturin/next-07/broad-clock-ledger-review-001/baseline/direct-alpha-hour.json) | Kiểm độ đầy đủ từng bucket và nguồn clock trước khi tạo nến thực thi. Giữ carry riêng cho định giá khi profile cho phép. Kiểm mất phút đầu/cuối, giờ mất ở instrument chính/phụ, trước niêm yết và 1h/2h. |
 | **P2 · Clock đọc lại V5 · Q121/RI** | APF đọc đúng bút toán và vị thế, nhưng Rust V5 ghi `clock_policy=chronological_v4_modeled_bar_label` trong provenance báo cáo. [Reader](../src/quantbt/core/event_outcomes.py#L228) · [Đối chứng readback](../.maturin/next-07/broad-clock-ledger-review-001/baseline/rebuilt-ledger-final.json) | Ràng buộc clock hiển thị với contract đã xác thực. Kiểm V4/V5, Python/Rust, direct/prepared và đọc lại kết quả lưu. |
 
 #### Exit lượt rà soát
@@ -90607,7 +90609,7 @@ restore ở cả hai feedback, giữ posting lúc seal và receipt lúc
 fill, vị thế, phí, funding và NAV so với bản alpha cha khi lịch đủ.
 Các ca cố ý bỏ phút/giờ hoặc mô phỏng trước niêm yết bị từ chối trước
 khi tạo phiên. Bản alpha local giữ nguyên tham số frozen.
-[Alpha giờ đã kiểm](alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_hour_fix3/README.md) ·
+Alpha giờ đã kiểm (`alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_hour_fix3/README.md`) ·
 [Biên nhận HMD](../.maturin/next-07/broad-clock-ledger-fixes-001/candidate-acceptance/rebuilt-alpha.json).
 
 **Cleanup và debt.** Thu hồi **697.180.160 byte** và **25.475 inode**

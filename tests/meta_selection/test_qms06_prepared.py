@@ -551,15 +551,22 @@ def test_q6_t02_incompatible_route_fails_before_search(
         execute(bt)
 
 
-@pytest.mark.parametrize("field,value", [("fee_rate", 0.0004), ("slippage", 0.001)])
-def test_q6_t02_pct_equity_economics_guard(field, value, candidate_cache):
+@pytest.mark.parametrize("field,value,reason", [
+    ("fee_rate", 0.0004, r"fee_rate to equal legacy fee / 2"),
+    ("slippage", 0.001, r"ExecutionConfig\.slippage_bps to equal legacy slippage"),
+])
+def test_q6_t02_pct_equity_economics_guard(field, value, reason, monkeypatch):
     bt = endpoint(prepared="require", target="pct_equity")
     from quantbt.core.schema import ExecutionConfig
 
-    config = replace(
-        bt.config, execution=ExecutionConfig(slippage_bps=2.0), **{field: value}
-    )
-    with pytest.raises(NativePreparedPublicWfoUnsupported):
+    def premature(*args, **kwargs):
+        pytest.fail("contradictory public costs reached preparation or search")
+
+    monkeypatch.setattr(NativeExecutionPreparationCache, "__init__", premature)
+    monkeypatch.setattr(optuna, "create_study", premature)
+    execution = ExecutionConfig(slippage_bps=2.0) if field == "slippage" else bt.config.execution
+    config = replace(bt.config, execution=execution, **{field: value})
+    with pytest.raises(ValueError, match=reason):
         execute(QuantBTEndpoint(config))
 
 

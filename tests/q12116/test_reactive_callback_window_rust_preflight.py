@@ -34,7 +34,7 @@ def inputs():
         market_arrays=SimpleNamespace(
             symbols=["A", "B"], highs=prices + 2, lows=prices - 2,
             closes=prices + 1, funding=np.zeros((7, 2)),
-            is_funding_bar=np.zeros(7, dtype=np.bool_),
+            is_funding_bar=np.zeros(7, dtype=np.bool_), observed_close=None,
         ),
         opens_arr=prices, volumes_arr=prices + 10,
         constraints=SimpleNamespace(

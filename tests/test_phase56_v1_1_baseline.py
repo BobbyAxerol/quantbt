@@ -142,6 +142,12 @@ def test_phase56_inventory_covers_every_public_factory_and_separates_authority(
     assert by_id["portfolio_generic"]["resolved_backend_baseline"] == "Python/NumPy/Numba native_portfolio backend"
     assert by_id["native_workload::event_static_tape_v2_v3"]["auto_promotion"] is False
     assert by_id["native_workload::portfolio_target_market_v1"]["auto_promotion"] is False
+    if not historical:
+        mac = by_id["alpha_portfolio_shared_quote"]
+        assert mac["profiles"] == ["audit"]
+        assert mac["requested_backends"] == ["auto", "rust"]
+        assert mac["authority"]["strategy"] == "registered Python alpha and capital policy factories"
+        assert mac["authority"]["accounting"] == "one Rust native quote-currency financial owner"
 
 
 def test_phase56_corpus_hashes_and_measurements_are_complete(historical_baseline) -> None:

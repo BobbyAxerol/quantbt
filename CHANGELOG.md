@@ -4,6 +4,8 @@ All notable changes to `quantbt-engine` are documented here.
 
 ## [1.4.0]
 
+### Core 1.4.0 / Native 0.4.6
+
 - Added opt-in `QuantBTEndpoint.alpha_portfolio()` for disjoint alpha
   instrument sets, one quote-settled linear account and one native ledger.
   Capital policies use delivered receipts and prices. Strategy and policy

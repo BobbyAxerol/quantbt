@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace
-from types import SimpleNamespace
+from types import MethodType, SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -626,22 +626,24 @@ def test_fake_scalar_owner_is_advanced_once_and_retained_exactly_on_failure(
 @pytest.mark.parametrize("chronological", (False, True))
 @pytest.mark.parametrize("compact", (False, True))
 def test_storage_only_preserves_v4_cancel_scope_metadata_without_an_account(prepared, chronological, compact):
-    command = replace(prepared.commands[1], metadata={
+    command = replace(prepared.commands[1], oco_group_id="protection", metadata={
         "campaign_id": "campaign", "cycle_id": "cycle", "level_id": "level"})
     events = []
     holder = SimpleNamespace(
         chronology=prepared.profile if chronological else None, compact_score_state=compact,
         symbol_to_col={"A": 0}, parent_outcomes=ParentOutcomeStore(), command_seq=0,
         pending=[], orders=[], retain_terminal_orders=False, id_to_order={},
-        closed_order_groups=set(), actual_fill_groups={},
+        closed_order_groups=set(), actual_fill_groups={}, members_by_oco_group={},
         strategy_inventory=SimpleNamespace(enabled=False) if chronological else None,
         _parent_attachment_rejected=lambda command, aliases: False,
         _event=lambda *args, **kwargs: events.append((args, kwargs)))
+    holder._oco_key = MethodType(routing._NativeEventReactiveSession._oco_key, holder)
     # Invoke storage only on this holder: no session initialization, matching, or bar processing.
     state = routing._NativeEventReactiveSession._place_order(holder, 1, command, "place")
     assert isinstance(state, routing._ReactiveOrderState)
     assert holder.pending == [state]
     assert holder.id_to_order[command.order_id] is state
+    assert holder.members_by_oco_group == {(None, "protection"): [state]}
     assert holder.command_seq == 1 and len(events) == 1
     assert holder.orders == []
     if chronological or not compact:

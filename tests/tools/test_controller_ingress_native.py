@@ -32,6 +32,9 @@ def test_source_action_allowlist_does_not_admit_internal_order_actions():
     assert set(re.findall(r"OrderActionV1::(\w+)", body)) == {
         "ConfigureBarController", "ConfigureBarControllerV2", "BarControllerOpen",
         "BarControllerRange", "MaintenanceCheck", "ModeledBarMaintenanceDetectionV1",
+        "MaintenanceCheckBySide", "ConfigureHedgeOrderSidesV1", "BinanceTakeoverScopeV1",
+        "BinanceTakeoverV1", "BinanceTakeoverNativeIocV1", "OkxLiquidationCheckV1",
+        "OkxLiquidationSearchV1",
     }
     assert "!matches!(action, CarryActionV1::Order(_)) || external_order_source(action)" in source
     assert "event.source_id == 0 || !permitted_source_action(&event.action)" in source

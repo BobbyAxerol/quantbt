@@ -71,8 +71,9 @@ def test_supported_legacy_rows_declare_their_actual_account_scope(name):
     assert row["status"] == "supported" and "native_vectorized" in row["backends"]
     assert row["account_profile"] == "legacy_linear_gross_cross"
     assert "linear" in row["limits"] and "zero borrow/yield" in row["limits"]
-    if "nautilus" in row["backends"]:
-        assert "package validation" in row["limits"]
+    if name in {"BasisArbitrageSpec", "StatArbPairSpec"}:
+        assert "nautilus" in row["backends"].split(",")
+        assert "Nautilus close-bar requires best_effort and unit multipliers" in row["limits"]
 
 
 @pytest.mark.parametrize("field,kwargs", [("borrow_rate", {"borrow": .01}), ("cash_yield", {"yield_rate": .01})])

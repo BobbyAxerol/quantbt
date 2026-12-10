@@ -252,6 +252,11 @@ def test_shared_chronological_funding_uses_local_buffer_not_absolute_source_bar(
     idx = pd.date_range("2026-01-01", periods=8, freq="h", tz="UTC")
     prices = np.full((8, 1), 100.0)
     records = []
+    match_calls = []
+
+    def match_orders(bar, *, replacements=()):
+        match_calls.append((bar, tuple(replacements)))
+
     owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), idx=idx,
         liquidated=False, chronology=NS(opening_ns=tuple(idx.asi8 - 1), path="OHLC", fill_capacity=None),
         _chronology_policy_fingerprint="test", opens_arr=prices,
@@ -259,7 +264,7 @@ def test_shared_chronological_funding_uses_local_buffer_not_absolute_source_bar(
             funding=np.full((8, 1), 0.001), is_funding_bar=np.ones(8, dtype=bool)),
         current_pos=np.array([2.0]), contract_sizes=np.ones(1), _chronology_prices=prices[4],
         equity=1000.0, total_funding=0.0, funding_path=np.zeros(3), use_funding=True,
-        scheduled={}, _match_orders=lambda bar: None, _compact_pending=lambda: None,
+        scheduled={}, _match_orders=match_orders, _compact_pending=lambda: None,
         _record_bar=lambda bar: None, _chronology_account_event=lambda *row: records.append(row))
     monkeypatch.setattr(shared, "_mark", lambda *args: None)
     monkeypatch.setattr(shared, "_expire", lambda *args: None)
@@ -269,6 +274,7 @@ def test_shared_chronological_funding_uses_local_buffer_not_absolute_source_bar(
     np.testing.assert_array_equal(owner.funding_path, [0.0, 0.2, 0.0])
     assert owner.equity == 999.8 and owner.total_funding == 0.2
     assert records[0][0:2] == (4, "funding_settlement")
+    assert match_calls == [(4, ()), (4, ())]
 
 
 def test_stub_chronological_opening_observation_does_not_invoke_walker(monkeypatch):

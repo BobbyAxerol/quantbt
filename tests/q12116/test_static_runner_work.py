@@ -6,6 +6,7 @@ from copy import deepcopy
 from dataclasses import FrozenInstanceError, dataclass, replace
 from pathlib import Path
 import sys
+from threading import RLock
 from types import MethodType, ModuleType, SimpleNamespace as NS
 
 import pytest
@@ -160,7 +161,7 @@ def exact_method(request, runner):
         return request, runner
 
     owner = NS(native_static_abi="0.5", _typed_request=prepared,
-        native_order_ambiguity_capture_limit=None,
+        native_order_ambiguity_capture_limit=None, _run_lock=RLock(),
         _last_typed_diagnostics={}, _typed_diagnostics={}, preparations=preparations)
     for name in names:
         setattr(owner, name, MethodType(namespace[name], owner))

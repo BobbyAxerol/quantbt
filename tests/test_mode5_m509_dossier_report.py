@@ -69,3 +69,52 @@ def test_m509_tools_are_research_metadata_not_a_financial_engine():
         names = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)}
         assert not names & {"backtest", "simulate", "create_study", "optimize", "request", "read_csv"}
         assert "upgrade/alphas" not in path.read_text()
+
+
+def test_docs_validate_source_lines_and_keep_missing_targets_visible(tmp_path):
+    (tmp_path / "guide.md").write_text("# Guide\n\nSource note.\n")
+    (tmp_path / "source.py").write_text("first = 1\nsecond = 2\n")
+    page = tmp_path / "report.md"
+    page.write_text(
+        "[Heading](guide.md#guide) [Line](guide.md#L3) [Range](source.py#L1-L2)\n"
+        "[Zero](guide.md#L0) [Reversed](source.py#L2-L1) [Past EOF](guide.md#L4)\n"
+        "[Missing heading](guide.md#absent) [Missing evidence](.maturin/receipt.json)\n"
+        "Local evidence `.maturin/other-receipt.json` is a path reference.\n"
+    )
+    violations = validate_links(tmp_path, check_anchors=True, files=[page])
+    assert [item.split(": ", 1)[1] for item in violations] == [
+        "invalid source line range 'guide.md#L0'",
+        "invalid source line range 'source.py#L2-L1'",
+        "invalid source line range 'guide.md#L4'",
+        "missing Markdown anchor 'guide.md#absent'",
+        "missing link target '.maturin/receipt.json'",
+    ]
+
+
+def test_only_the_unified_journal_accepts_canonical_workspace_receipts(tmp_path, monkeypatch):
+    import tools.check_docs_links as links
+
+    root = tmp_path / "repository"
+    (root / "upgrade").mkdir(parents=True)
+    (root / "docs").mkdir()
+    (tmp_path / "outside.md").write_text("# Outside\n")
+    monkeypatch.setattr(links, "ROOT", root)
+    journal = root / "upgrade/implement.md"
+    journal.write_text(
+        "[Local](../.maturin/run/receipt.json)\n"
+        "[Traversal](../.maturin/run/../receipt.json)\n"
+        "[Encoded](../.maturin/run/%2E%2E/receipt.json)\n"
+        "[Outside](../../outside.md)\n"
+        "[Missing public](../docs/missing.md)\n"
+    )
+    assert validate_links(root, check_anchors=True, files=[journal]) == [
+        "upgrade/implement.md: invalid workspace receipt path '../.maturin/run/../receipt.json'",
+        "upgrade/implement.md: invalid workspace receipt path '../.maturin/run/%2E%2E/receipt.json'",
+        "upgrade/implement.md: link target outside repository '../../outside.md'",
+        "upgrade/implement.md: missing link target '../docs/missing.md'",
+    ]
+    public = root / "docs/evidence.md"
+    public.write_text("[Local](../.maturin/run/receipt.json)\n")
+    assert validate_links(root, check_anchors=True, files=[public]) == [
+        "docs/evidence.md: missing link target '../.maturin/run/receipt.json'",
+    ]

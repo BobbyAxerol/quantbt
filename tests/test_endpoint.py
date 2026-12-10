@@ -166,7 +166,10 @@ def test_endpoint_orders_can_route_to_nautilus_adapter(monkeypatch):
     assert captured["symbols"] == ["ETHUSDT-PERP.BINANCE"]
     assert captured["orders"] == (order,)
     assert list(captured["data"]["ETHUSDT-PERP.BINANCE"].columns) == ["open", "high", "low", "close", "volume"]
-    assert captured["params"] == {"input_mode": "explicit_orders", "order_count_input": 1}
+    assert captured["params"] == {
+        "input_mode": "explicit_orders", "order_count_input": 1,
+        "nautilus_funding_policy": "no_funding_postings",
+    }
     assert result.metadata["input_mode"] == "explicit_orders"
     assert result.metadata["order_count_input"] == 1
 
@@ -517,11 +520,19 @@ def test_endpoint_portfolio_can_route_to_nautilus_package_orders(monkeypatch):
 
     assert captured["config"].starting_balance == 10_000.0
     assert captured["symbols"] == [btc, eth]
-    assert len(captured["orders"]) == 4
+    assert [(order.timestamp, order.symbol) for order in captured["orders"]] == [
+        (timestamp, symbol) for timestamp in df.index[1:] for symbol in (btc, eth)
+    ]
+    assert all(order.tif is TimeInForce.IOC for order in captured["orders"])
     assert captured["orders"][0].symbol == btc
     assert captured["orders"][1].symbol == eth
     assert captured["params"]["input_mode"] == "portfolio_matrix"
-    assert captured["params"]["order_count_input"] == 4
+    assert captured["params"]["order_count_input"] == 8
+    assert captured["params"]["portfolio_target_policy"] == "maintain_at_observed_close"
+    assert [order.metadata["target_units"] for order in captured["orders"]] == [
+        7.5, -3.75, 7.5, -3.75, 0., 0., 0., 0.,
+    ]
+    assert [order.reduce_only for order in captured["orders"]] == [False] * 4 + [True] * 4
     assert captured["orders"][0].qty == 7.5
     assert captured["orders"][1].qty == 3.75
     assert "portfolio_target_units" in result.metadata
