@@ -86677,7 +86677,7 @@ P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal)
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
 và được Bobby duyệt ma trận. P01-01–05 ở `REVIEWED_EXIT` trên runtime
 `8e56e2a`. Bobby đã duyệt P02–P06 trong Goal `mac-v05-standalone-gate-s`.
-P02–P04 đạt local và P05 đang thực hiện. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
+P02–P05 đạt local và P06 đang thực hiện. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87233,6 +87233,14 @@ Kiểm adverse/safe, zero/equality, insufficient quote, FX expiry trước/sau
 receipt, paid debt và failure/no mutation. Phép tính mô phỏng, observed
 account và calibration có receipts theo cell. [Guide P05](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#11-p05--funding-single-account-margin-native-accounting-and-closeout) ·
 [OMA risk guide](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md).
+
+**Kết quả P05 · 10/12/2026.** P05-01–06 đạt 450/450 ca mỗi vai trò trên
+runtime `40294e5` cùng ELF. Scalar legacy và WFO kiểm account mode/buffer
+trước khi tạo owner. Maintenance sau phí đúng ngưỡng bị từ chối trước
+posting. Funding tại fixing, tiền native, FX, debt/partial closeout,
+correction và checkpoint đối chiếu đúng từng profile. Bổ sung chứng cứ
+route BAR1M public `R:24.01`. Cleanup thu hồi 144.785.408 byte.
+[Review P05](../docs/upgrades/mac-v0.5/p05/phase_review.md) · [Receipt P05](../docs/upgrades/mac-v0.5/p05/receipt.json).
 
 <a id="mac-v05-p06"></a>
 
