@@ -90313,3 +90313,60 @@ nêu trên. Exact-neutrality với fill bất đối xứng, dynamic venue margi
 và chứng nhận CI theo SHA/tree dựa trên cổng tương ứng của unified plan.
 [Inventory](../.maturin/next-07/independent-endpoint-domain-fixes-002/inventory.json) ·
 [Cleanup](../.maturin/next-07/independent-endpoint-domain-fixes-002/cleanup.json).
+
+<a id="next07-option-lifecycle-target-audit-003"></a>
+
+#### NEXT-07 · Rà vòng đời options, funding intrabar và đối chiếu NAV · 2026-12-10
+
+**Goal và phạm vi.** Rà installed sau khi đóng tám mục ở lượt trước.
+Hai bản cài offline giữ cùng Core
+`377c15a29d15571db900d496dc8b423c8cfed49db80f6e2e24eab41ba2e39e78`
+và ELF `4a99063d7324a861cff5ab9f1bb3239c9e3187ff2ca14fe3ed89f0b531487a1e`.
+Source `72d4268582a46a2d93ec03cb5f84e74e3b14a563`, tree
+`934696fc287da3d969ca2724a151d1f73c1545e3`. Rà cấp API công khai, với fixture
+tổng hợp cho clock và ledger, capture HMD đã ghim cho đối chứng giá.
+[Guide Q121 §§07–13](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-07) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Hợp đồng options](../docs/options_p0_containment.md) ·
+[Đối chiếu portfolio](../docs/portfolio_engine_v3.md#phase-11d---nautilus-validation) ·
+[Đồng hồ OHLCV](../docs/ohlcv_execution.md) ·
+[Inventory](../.maturin/next-07/option-lifecycle-target-audit-003/inventory.json).
+
+**Bảy mục `OPEN` đã tái hiện trên cả hai wheel.** Owner và tiêu chí đóng
+cho từng mục nằm cùng bằng chứng ở dưới.
+
+| Mức, owner và route | Quan sát đối chiếu | Tiêu chí đóng |
+| --- | --- | --- |
+| P1 · OMA/Q121 · `options().backtest`, sức chứa BBO | Hai lệnh BUY **1 @100** dùng cùng ask size **1** và đều khớp, dù cùng cutoff hoặc cách nhau **1 ns** trên cùng snapshot. Một package atomic có hai chân FOK cùng instrument cũng lấy **2**. Snapshot mới và ask size **2** đều là đối chứng hợp lệ. | Ghim quota theo snapshot, instrument và side, trừ fill đã commit. Atomic thiếu quota phải từ chối trọn gói và trả quota. Ca gói đầu bị chặn bởi max debit vẫn để một lot cho gói sau. [Quote execution](../src/quantbt/options/execution.py#L315) |
+| P1 · OMA/Q121 · liquidation options và depth | Short **1**, equity theo mark **96** dưới MM **100,7**. Cả ask size **0 / 0,25 / 1** đều mua **1 @100** rồi NAV **102**. | Dùng giá và size đủ điều kiện ở cùng cutoff. Ca size 0 có 0 fill. Size 0,25 giới hạn fill ở 0,25, ghi rõ vị thế dư và quyết định risk tiếp theo. Kiểm phí, cash và refresh. [Liquidation route](../src/quantbt/options/authority.py#L80) |
+| P1 · OMA/Q121 · liquidation options và tuổi quote | Sau khi quyền chọn khác đáo hạn, tài khoản breach. `max_quote_age_ns=10` vẫn cho fill ở **t+11 ns** bằng quote từ **t**. Ca **t+5 ns** và ca có snapshot mới tại **t+11 ns** có quote đủ tuổi. | Kiểm quote age trước khi dùng làm giá thực thi. Giữ chứng cứ breach và vị thế dư trong khoảng chờ. Test trước, đúng và sau ngưỡng, cùng clock nhận quote mới. [Quote eligibility](../src/quantbt/options/tape.py#L86) |
+| P1 · OMA/Q121 · availability của settlement options | Khoản quyết toán **−15** được ghi ở **t**, kết thúc NAV **187**, dù `source_timestamp_ns=t+1 ns`. Receipt vẫn gắn provenance `official_source` và `certified_provenance=True`. Chỉ đưa source về **t** thì chronology mới phù hợp. | Từ chối event nguồn đến sau posting hoặc dùng clock nhận đã khai cho posting. Kiểm bất biến cash và readback trước và sau khi nguồn khả dụng. [Settlement admission](../src/quantbt/backends/option_validation.py#L45) |
+| P1 · OMA/Q121 · settlement cùng cutoff | Hai quyền chọn đều OTM, hai payoff đều **0**. Cùng cutoff, engine thanh lý short **1 @100** xen giữa hai settlement, NAV **85**. Đảo thứ tự input vẫn vậy. Chỉ dời receipt của long thêm **1 ns** để short quyết toán trước thì không có fill thanh lý, NAV **185**. | Xử lý batch settlement khả dụng cùng cutoff trước khi xét breach. Bảo vệ vị thế đã hết quyền giao dịch. Kiểm cash **185**, phí, chứng từ và các cutoff thật sự khác nhau. [Timeline](../src/quantbt/backends/native_option.py#L347) |
+| P2 · Q121/RI · báo cáo portfolio Nautilus | Cùng fill, vị thế và NAV cuối. Đổi một close giữa kỳ, NAV synthetic lệch **50**, drawdown đổi từ **0,0036%** thành **5,0018%**. Với HMD BTC, chỉ đổi close **74.813,6 → 74.740,6** thì NAV tại bar lệch **0,73**. Cả hai báo cáo đối chiếu đều vẫn `pass`. | Kiểm identity input/cutoff và so sánh NAV từng bar, giữ bar lệch đầu tiên. Phân biệt thiếu retention và parity. Đối chứng cùng source phải đạt. [Validation report](../src/quantbt/reporting/portfolio_nautilus.py#L42) |
+| P2 · Q121/OMA · `prepare_intrabar` | Một event funding explicit rate **0** cho mask rỗng và cùng signature với ca không khai event, cả reference/Numba/Rust. Rate **0,01** tại đúng bar giữ được mask. Tape explicit rỗng bị từ chối ở validator. | Ghim event identity riêng khỏi giá trị cash. Tape explicit rỗng có 0 event, tape zero có đúng một event. Kiểm signature, prepared readback và cash ở ba backend. [Prepared tape funding](../src/quantbt/core/market_tape.py#L433) |
+
+[Probe direct](../.maturin/next-07/option-lifecycle-target-audit-003/direct-verified_probe.json) ·
+[Probe wheel dựng từ sdist](../.maturin/next-07/option-lifecycle-target-audit-003/rebuilt-verified_probe.json).
+
+**Exit rà local.** Hai vai trò cho số liệu giống nhau trên 9 nhóm probe.
+Mỗi vai trò đạt **384/384 ca hồi quy**, gồm 24 ca đóng lượt trước, options,
+OCO/FOK, BAR1M protection và funding qua restore, APF, parity portfolio.
+Mỗi vai trò đạt **18 ca bracket** và **4 ca leverage** từ nến HMD đã ghim.
+Ở đối chứng đảo chiều không đủ min-notional, native portfolio và Nautilus
+đều giữ long **2**, còn target flat đóng cả hai ở cùng close **25**.
+Giữ kết quả này làm đối chứng của hợp đồng target. Các input expired quote
+bị chặn ở lượt thăm dò đầu được lưu cùng log. Probe cuối dùng quote tại
+mốc trước expiry và kiểm riêng lỗi settlement.
+[JUnit direct](../.maturin/next-07/option-lifecycle-target-audit-003/direct-controls.xml) ·
+[JUnit sdist](../.maturin/next-07/option-lifecycle-target-audit-003/rebuilt-controls.xml) ·
+[Nến HMD](../.maturin/next-07/option-lifecycle-target-audit-003/direct-hmd_control.json) ·
+[Qualification](../.maturin/next-07/option-lifecycle-target-audit-003/qualification.json).
+
+**Budget và cleanup.** Một slot `primus-build`, hai lượt cài độc lập,
+tối đa 240 giây mỗi probe, 512 MiB tăng thêm, dự phòng 5 GiB và
+100.000 inode. Thu hồi scratch bất hoạt, ghi nhận **61.231.104 byte**
+và **2.318 inode** trống. Kiểm hash **46 tệp** giữ lại cùng source,
+cặp wheel và capture. Trạng thái lượt rà là
+`AUDIT_REPRODUCED_REMEDIATION_OPEN`. Exit triển khai cho từng mục dùng
+oracle ở bảng và chạy lại roster chịu ảnh hưởng trên SHA/tree sửa.
+[Cleanup](../.maturin/next-07/option-lifecycle-target-audit-003/cleanup.json).
