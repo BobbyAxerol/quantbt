@@ -309,3 +309,147 @@ def test_portfolio_report_detects_intermediate_nav_and_market_mismatch():
     assert not report["checks"]["valuation_closes_match"]
     missing = replace(matched, closes=matched.closes * np.nan)
     assert build_portfolio_nautilus_validation_report(native, missing)["status"] == "unavailable"
+
+
+@pytest.mark.parametrize("prepared", [False, True])
+@pytest.mark.parametrize("updated_size", [0., 1.])
+@pytest.mark.parametrize("reverse_rows", [False, True])
+def test_snapshot_uses_latest_option_sequence_for_matching_marks_and_greeks(prepared, updated_size, reverse_rows):
+    old = {**_quote(START, ask_size=2.), "sequence_id": 1, "delta": .9}
+    latest = {**_quote(START, price=120., ask_size=updated_size), "sequence_id": 2, "delta": .4}
+    quotes = [old, latest] if not reverse_rows else [latest, old]
+    quotes.append(_quote(END, price=120.))
+    registry = OptionInstrumentRegistry.from_iterable([OPTION])
+    cache = OptionPreparedRunCache.from_chain(pd.DataFrame(quotes), registry) if prepared else None
+    packages = [_package(START, name) for name in ("a", "b")]
+    result = _engine(quotes, packages, prepared_cache=cache)
+    assert [(fill.qty, fill.price, fill.metadata["quote_sequence_id"]) for fill in result.fills] == (
+        [(1., 120., 2)] if updated_size else []
+    )
+    assert result.positions.iloc[-1, 0] == updated_size
+    assert result.cash_report["USD"].iloc[-1] == 1000. - 120. * updated_size
+    assert result.equity.tolist() == [1000., 1000.]
+    assert result.greeks_report.query("timestamp_ns == @START")["delta"].tolist() == [.4]
+    assert result.run_manifest["row_count"] == 2
+    assert result.run_manifest["snapshot_quote_policy"] == "latest_sequence_per_instrument_v1"
+
+
+@pytest.mark.parametrize("tif", ["ioc", "fok"])
+def test_ioc_and_fok_use_only_the_latest_option_depth(tif):
+    quotes = [
+        {**_quote(START, ask_size=3.), "sequence_id": 1},
+        {**_quote(START, price=120., ask_size=1.), "sequence_id": 2},
+    ]
+    original = _package(START, "first")
+    first = replace(original, quantity=2., execution_policy="best_effort", legs=(replace(original.legs[0], tif=tif),))
+    result = _engine(quotes, [first, _package(START, "second")])
+    fill, = result.fills
+    assert fill.metadata["package_id"] == ("first" if tif == "ioc" else "second")
+    assert (fill.qty, fill.price) == (1., 120.)
+
+
+@pytest.mark.parametrize("side,field", [(OrderSide.BUY, "ask_size"), (OrderSide.SELL, "bid_size")])
+@pytest.mark.parametrize("size", [0., np.nan, np.inf, -np.inf])
+@pytest.mark.parametrize("prepared", [False, True])
+def test_invalid_depth_cannot_be_used_by_an_option_order(side, field, size, prepared):
+    quote = {**_quote(START), field: size}
+    registry = OptionInstrumentRegistry.from_iterable([OPTION])
+
+    def run():
+        cache = OptionPreparedRunCache.from_chain(pd.DataFrame([quote]), registry) if prepared else None
+        return _engine([quote], [_package(START, "order", side=side)], prepared_cache=cache)
+
+    if np.isinf(size):
+        with pytest.raises(ValueError, match=field):
+            run()
+    else:
+        result = run()
+        assert not result.fills
+        assert result.equity.iloc[-1] == result.cash_report["USD"].iloc[-1] == 1000.
+        assert result.positions.iloc[-1, 0] == result.fees.sum() == 0.
+
+
+@pytest.mark.parametrize("updated_size", [0., .25])
+def test_option_liquidation_uses_remaining_depth_of_the_latest_sequence(updated_size):
+    result = _engine([
+        _quote(START),
+        {**_quote(END, mark=106., ask_size=12.), "sequence_id": 1},
+        {**_quote(END, mark=106., ask_size=updated_size), "sequence_id": 2},
+    ], [_package(START, "short", side=OrderSide.SELL)], capital=102.)
+    fills = [fill for fill in result.fills if fill.metadata.get("liquidation")]
+    assert [(fill.qty, fill.price, fill.metadata["quote_sequence_id"]) for fill in fills] == (
+        [(.25, 100., 2)] if updated_size else []
+    )
+    assert result.positions.iloc[-1, 0] == -1. + updated_size
+
+
+def test_previous_prepared_quote_policy_requires_reprepare():
+    quotes = [_quote(START)]
+    registry = OptionInstrumentRegistry.from_iterable([OPTION])
+    cache = OptionPreparedRunCache.from_chain(pd.DataFrame(quotes), registry)
+    legacy = replace(cache.tape, signature=replace(cache.tape.signature, snapshot_quote_policy=None))
+    with pytest.raises(ValueError, match="obsolete snapshot quote policy"):
+        _engine(quotes, [_package(START, "one")], prepared_cache=OptionPreparedRunCache(legacy))
+    with pytest.raises(ValueError, match="obsolete snapshot quote policy"):
+        execute_option_package(_package(START, "one"), legacy)
+
+
+@pytest.mark.parametrize("prepared", [False, True])
+@pytest.mark.parametrize("explicit_price_currency", [False, True])
+def test_option_hedge_fx_converts_native_price_pnl_once(prepared, explicit_price_currency):
+    from quantbt import OptionHedgeConfig
+
+    other = replace(OPTION, symbol="OTHER-EUR", quote_currency="EUR", premium_currency="EUR", settlement_currency="EUR")
+    quotes = [
+        {**_quote(START), "index_price": 100_000., "sequence_id": 1},
+        {**_quote(START, other), "quote_currency": "EUR", "settlement_currency": "EUR",
+         "index_price": 50_000., "sequence_id": 9},
+        {**_quote(END), "index_price": 100_200., "sequence_id": 2},
+        {**_quote(END, other), "quote_currency": "EUR", "settlement_currency": "EUR",
+         "index_price": 70_000., "sequence_id": 9},
+    ]
+    registry = OptionInstrumentRegistry.from_iterable([OPTION, other])
+    chain = pd.DataFrame(quotes)
+    explicit_underlying = (
+        pd.Series([50_000., 50_100.], index=pd.to_datetime([START, END], utc=True))
+        if explicit_price_currency else None
+    )
+    for report_ccy, usd_rate, eur_rate in (("USD", 1., 2.), ("EUR", .5, 1.)):
+        endpoint = QuantBTEndpoint.options(option_config=NativeOptionConfig(
+            account=AccountConfig(initial_capital=1000. * usd_rate),
+            initial_balances={"USD": 1000.}, reporting_currency=report_ccy,
+            option_execution=OptionExecutionConfig(fee_rate=.01),
+            conversion_rates={"USD": usd_rate, "EUR": eur_rate},
+        ))
+        config = OptionHedgeConfig(underlying_price_currency="eur" if explicit_price_currency else None)
+        cache = OptionPreparedRunCache.from_chain(chain, registry) if prepared else None
+        result = endpoint.backtest(
+            chain=chain, instruments=registry, packages=[_package(START, "entry")],
+            underlying=explicit_underlying, hedge_policy=config, prepared_cache=cache,
+        )
+        prices, raw_pnl, fx_rate, currency = (
+            ([50_000., 50_100.], -50., eur_rate, "EUR") if explicit_price_currency
+            else ([100_000., 100_200.], -100., usd_rate, "USD")
+        )
+        assert result.hedge_report["underlying_price"].tolist() == prices
+        assert result.hedge_report["cumulative_hedge_pnl"].tolist() == [0., raw_pnl]
+        assert result.hedge_report["cumulative_hedge_pnl_reporting"].tolist() == [0., -100. * usd_rate]
+        assert result.returns.iloc[-1] == pytest.approx(-100. / 999.)
+        assert result.equity.iloc[-1] == result.run_manifest["final_equity"] == 899. * usd_rate
+        assert result.fees.sum() == usd_rate
+        assert result.run_manifest["delta_hedge"]["hedge_fx_rate"] == fx_rate
+        assert result.run_manifest["delta_hedge"]["hedge_pnl_currency"] == currency
+
+
+def test_option_hedge_requires_fx_for_explicit_underlying_currency():
+    from quantbt import OptionHedgeConfig
+
+    endpoint = QuantBTEndpoint.options(initial_capital=1000.)
+    prices = pd.Series([100_000., 100_200.], index=pd.to_datetime([START, END], utc=True))
+    with pytest.raises(ValueError, match="missing conversion rate for JPY->USD"):
+        endpoint.backtest(
+            chain=pd.DataFrame([_quote(START), _quote(END)]),
+            instruments=OptionInstrumentRegistry.from_iterable([OPTION]),
+            packages=[_package(START, "entry")], underlying=prices,
+            hedge_policy=OptionHedgeConfig(underlying_price_currency="JPY"),
+        )

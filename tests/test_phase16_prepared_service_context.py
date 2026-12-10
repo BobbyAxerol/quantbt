@@ -687,3 +687,38 @@ def test_nautilus_portfolio_funding_fails_closed_and_disabled_run_is_labeled(emb
     result = QuantBTEndpoint.portfolio(use_funding=False, **options).simulate(data={symbol: frame}, positions=positions)
     assert float(result.funding.sum()) == 0.
     assert result.metadata["run_config"]["funding"]["use_funding"] is False
+
+
+def test_nautilus_portfolio_separates_requested_and_applied_slippage(tmp_path):
+    import json
+
+    from quantbt import export_nautilus_report_bundle
+
+    pytest.importorskip("nautilus_trader")
+    index = pd.date_range("2026-02-01T06:00Z", periods=4, freq="h")
+    symbol = "BTCUSDT-PERP.BINANCE"
+    data = {symbol: _close_market(index, [100., 100., 110., 110.]).assign(volume=1000.)}
+    positions = pd.DataFrame({symbol: [0., 1., 1., 0.]}, index=index)
+
+    def run(bps):
+        return QuantBTEndpoint.portfolio(
+            backend="nautilus", sizing="target_units", initial_capital=1000.,
+            use_funding=False, report_level="full", slippage_bps=bps,
+        ).simulate(data=data, positions=positions)
+
+    baseline, requested = run(0.), run(100.)
+    assert [(fill.signed_qty, fill.price) for fill in requested.fills] == [(1., 100.), (-1., 110.)]
+    np.testing.assert_array_equal(requested.equity, baseline.equity)
+    np.testing.assert_array_equal(requested.fees, baseline.fees)
+    config = requested.metadata["run_config"]
+    assert config["requested_execution"]["slippage_bps"] == 100.
+    assert config["execution"]["slippage_bps"] == requested.metadata["slippage_bps"] == 0.
+    assert config["execution"]["slippage_policy"] == "nautilus_matcher_prices"
+
+    bundle = export_nautilus_report_bundle(requested, tmp_path, "slippage", make_quantstats=False)
+    exported = json.loads((bundle / "config.json").read_text())["effective_execution"]
+    assert exported["requested_slippage_bps"] == 100.
+    assert exported["applied_external_slippage_bps"] == 0.
+    assert not exported["custom_slippage_applied_to_nautilus"]
+    manifest = json.loads((bundle / "run_manifest.json").read_text())
+    assert manifest["effective_execution"] == exported

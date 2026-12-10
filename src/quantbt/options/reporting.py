@@ -146,6 +146,7 @@ def build_option_result(
         "reporting_currency": report_ccy,
         "data_hash": _chain_data_hash(marks_report),
         "chain_fingerprint": tape.signature.chain_fingerprint,
+        "snapshot_quote_policy": tape.signature.snapshot_quote_policy,
         "registry_signature_hash": _stable_hash(repr(registry.signature.signature)),
         "convention_versions": sorted(
             {
@@ -254,6 +255,7 @@ def attach_delta_hedge_contract(
     net_option_delta: Optional[pd.Series],
     account: AccountConfig,
     report_ccy: str,
+    conversion_rates: Mapping[str, float] | None = None,
 ) -> OptionBacktestResult:
     path_timestamps = np.array([stamp.value for stamp in result.equity.index], dtype=np.int64)
     index = _datetime_index_from_ns(path_timestamps)
@@ -274,10 +276,30 @@ def attach_delta_hedge_contract(
             metadata={"underlyings": sorted(underlyings)},
         )
     underlying_id = next(iter(underlyings), None)
+    hedge_instruments = held or [instruments[symbol] for symbol in set(tape.instrument_id)]
+    quote_currencies = {instrument.quote_currency for instrument in hedge_instruments}
+    price_currency = getattr(hedge_policy, "underlying_price_currency", None)
+    if price_currency is None or underlying is None:
+        if len(quote_currencies) != 1:
+            raise OptionCapabilityError(
+                "OPTION_HEDGE_PRICE_CURRENCY_REQUIRED",
+                "delta hedge requires one quote currency or an explicit underlying price series with a currency",
+                metadata={"quote_currencies": sorted(quote_currencies)},
+            )
+        quote_currency, = quote_currencies
+        if price_currency is not None and price_currency != quote_currency:
+            raise OptionCapabilityError(
+                "OPTION_HEDGE_PRICE_CURRENCY_MISMATCH",
+                "the chain index price uses the option quote currency",
+            )
+        price_currency = quote_currency
+    fx_rate = _conversion_rate_to_reporting(price_currency, conversion_rates or {}, report_ccy)
     deltas = _normalize_net_delta(
         net_option_delta, result.greeks_report, positions, registry, index
     )
-    prices, underlying_source = _normalize_underlying_prices(underlying, tape, index, underlying_id=underlying_id)
+    prices, underlying_source = _normalize_underlying_prices(
+        underlying, tape, index, underlying_id=underlying_id, price_currency=price_currency,
+    )
 
     hedge = run_delta_hedge_path(
         timestamps_ns=list(path_timestamps),
@@ -287,12 +309,15 @@ def attach_delta_hedge_contract(
     )
     hedge_report = hedge.hedge_report.copy()
     hedge_report.index = index
-    cumulative_hedge = pd.Series(
-        hedge_report["cumulative_hedge_pnl"].to_numpy(dtype=np.float64),
-        index=index,
-        name="hedge_pnl",
-    )
-    combined = (option_equity + cumulative_hedge).rename("equity")
+    hedge_report["hedge_pnl_currency"] = price_currency
+    hedge_report["reporting_currency"] = report_ccy
+    hedge_report["hedge_fx_rate"] = fx_rate
+    for column in ("hedge_pnl_for_prior_move", "cumulative_hedge_pnl"):
+        converted = hedge_report[column] * fx_rate
+        if not np.isfinite(converted).all():
+            raise ValueError("hedge PnL in reporting currency must be finite")
+        hedge_report[f"{column}_reporting"] = converted
+    combined = (option_equity + hedge_report["cumulative_hedge_pnl_reporting"]).rename("equity")
     combined_returns = (
         combined.pct_change().replace([np.inf, -np.inf], np.nan).fillna(0.0)
     )
@@ -319,7 +344,13 @@ def attach_delta_hedge_contract(
         "policy": hedge_policy.policy.value,
         "target_delta": float(hedge_policy.target_delta),
         "final_hedge_qty": float(hedge.final_hedge_qty),
-        "hedge_pnl": float(hedge.hedge_pnl),
+        "hedge_pnl": float(hedge_report["cumulative_hedge_pnl_reporting"].iloc[-1]),
+        "hedge_pnl_native": float(hedge.hedge_pnl),
+        "hedge_pnl_currency": price_currency,
+        "reporting_currency": report_ccy,
+        "hedge_fx_rate": fx_rate,
+        "hedge_fx_policy": "constant_run_rate",
+        "hedge_cost_model": "frictionless_price_overlay",
         "hedge_rebalances": int(hedge_report["should_rebalance"].sum())
         if not hedge_report.empty
         else 0,
@@ -389,10 +420,14 @@ def _normalize_underlying_prices(
     index: pd.DatetimeIndex,
     *,
     underlying_id: str | None,
+    price_currency: str,
 ) -> tuple[pd.Series, str]:
     if underlying is None:
         tape_index = _datetime_index_from_ns(tape.timestamp_ns.astype(np.int64))
-        eligible_symbols = {spec.symbol for spec in tape.registry.instruments if spec.underlying_id == underlying_id}
+        eligible_symbols = {
+            spec.symbol for spec in tape.registry.instruments
+            if spec.underlying_id == underlying_id and spec.quote_currency == price_currency
+        }
         base = pd.Series(
             [
                 _snapshot_underlying_price(tape, i, eligible_symbols)
@@ -555,6 +590,7 @@ def _fills_report(fills_with_fees: Sequence[tuple], conversion_rates: Mapping[st
                 "effective_timestamp_ns": int(fill.timestamp),
                 "decision_timestamp_ns": fill.metadata.get("decision_timestamp_ns", int(fill.timestamp)),
                 "quote_timestamp_ns": fill.metadata.get("quote_timestamp_ns"),
+                "quote_sequence_id": fill.metadata.get("quote_sequence_id"),
                 "symbol": fill.symbol,
                 "side": fill.side.value,
                 "qty": float(fill.qty),

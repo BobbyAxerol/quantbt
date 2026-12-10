@@ -120,9 +120,13 @@ def maintenance_liquidation_if_needed(
         valuation_marks=marks,
         _executable_quantities=quantities,
     )
-    for fill, _ in audit.fills_with_fees:
-        quote_depth.consume(row_by_symbol[fill.symbol], fill.side, fill.qty)
-    return replace(audit, metadata={
+    fills_with_fees = []
+    for fill, fee in audit.fills_with_fees:
+        row = row_by_symbol[fill.symbol]
+        quote_depth.consume(row, fill.side, fill.qty)
+        sequence = None if tape.sequence_id is None else int(tape.sequence_id[row])
+        fills_with_fees.append((replace(fill, metadata={**fill.metadata, "quote_sequence_id": sequence}), fee))
+    return replace(audit, fills_with_fees=tuple(fills_with_fees), metadata={
         **audit.metadata,
         "decision_timestamp_ns": decision_ns,
         "quote_timestamp_ns": quote_ns,

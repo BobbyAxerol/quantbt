@@ -17,11 +17,17 @@ from typing import Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
-from .data import CANONICAL_OPTION_CHAIN_COLUMNS, option_quote_spread_bps, validate_option_chain_frame
+from .data import (
+    CANONICAL_OPTION_CHAIN_COLUMNS,
+    _latest_snapshot_quotes,
+    option_quote_spread_bps,
+    validate_option_chain_frame,
+)
 from .schema import InstrumentRegistrySignature, OptionInstrumentRegistry
 
 
 YEAR_NS = 365 * 24 * 60 * 60 * 1_000_000_000
+SNAPSHOT_QUOTE_POLICY = "latest_sequence_per_instrument_v1"
 
 
 @dataclass(frozen=True)
@@ -35,6 +41,7 @@ class OptionTapeSignature:
     chain_fingerprint: str | None = None
     maximum_spread_bps: float | None = None
     maximum_source_latency_ns: int | None = None
+    snapshot_quote_policy: str | None = None
 
 
 @dataclass(frozen=True)
@@ -65,6 +72,7 @@ class PreparedOptionTape:
     source_latency_ns: np.ndarray
     registry: OptionInstrumentRegistry
     signature: OptionTapeSignature
+    sequence_id: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         if self.timestamp_ns.ndim != 1 or self.row_ptr.ndim != 1:
@@ -94,6 +102,7 @@ class PreparedOptionTape:
         return len(self.instrument_code)
 
     def snapshot_index_at_or_before(self, decision_timestamp_ns: int, *, max_quote_age_ns: Optional[int] = None) -> int:
+        self.validate_compatible()
         decision_ts = int(decision_timestamp_ns)
         idx = int(np.searchsorted(self.timestamp_ns, decision_ts, side="right") - 1)
         if idx < 0:
@@ -115,6 +124,8 @@ class PreparedOptionTape:
         convention_signature: Optional[Tuple] = None,
         timestamps_ns: Optional[Sequence[int]] = None,
     ) -> None:
+        if self.signature.snapshot_quote_policy != SNAPSHOT_QUOTE_POLICY:
+            raise ValueError("prepared option tape uses an obsolete snapshot quote policy; prepare the chain again")
         if registry_signature is not None and registry_signature != self.signature.instrument_registry_signature:
             raise ValueError("prepared option tape registry signature mismatch")
         if convention_signature is not None and tuple(convention_signature) != self.signature.convention_signature:
@@ -186,6 +197,10 @@ def prepare_option_tape(
     source_latency = int(canonical["source_latency_ns"].max()) if "source_latency_ns" in canonical and len(canonical) else None
     _validate_source_latency(source_latency, max_source_latency_ns)
     _validate_registry_static_fields(canonical, registry)
+    maximum_spread = float(option_quote_spread_bps(
+        canonical["bid_price"].to_numpy(), canonical["ask_price"].to_numpy(),
+    ).max())
+    canonical = _latest_snapshot_quotes(canonical)
     timestamps, row_ptr = _build_row_ptr(canonical["timestamp_ns"].to_numpy(dtype=np.int64))
     ids = tuple(canonical["instrument_id"].astype(str).tolist())
     code_map = {symbol: code for code, symbol in enumerate(registry.symbols)}
@@ -200,10 +215,9 @@ def prepare_option_tape(
         instrument_registry_signature=registry.signature,
         convention_signature=convention_sig,
         chain_fingerprint=_chain_fingerprint(chain),
-        maximum_spread_bps=float(option_quote_spread_bps(
-            canonical["bid_price"].to_numpy(), canonical["ask_price"].to_numpy(),
-        ).max()),
+        maximum_spread_bps=maximum_spread,
         maximum_source_latency_ns=source_latency,
+        snapshot_quote_policy=SNAPSHOT_QUOTE_POLICY,
     )
     return PreparedOptionTape(
         timestamp_ns=timestamps,
@@ -232,6 +246,7 @@ def prepare_option_tape(
         source_latency_ns=_int_column(canonical, "source_latency_ns", default=0),
         registry=registry,
         signature=signature,
+        sequence_id=canonical["sequence_id"].to_numpy(dtype=np.int64) if "sequence_id" in canonical else None,
     )
 
 

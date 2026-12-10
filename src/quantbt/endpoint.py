@@ -4799,12 +4799,13 @@ class QuantBTEndpoint:
         return result
 
     def _run_portfolio(self, data, positions, closes, highs, lows, datetime_index, symbols):
+        declared_symbols = symbols or self.config.symbols
         if self.config.portfolio_execution is not None:
             if any(v is not None for v in (closes,highs,lows)):
                 raise ValueError('conditional portfolio requires complete per-symbol OHLCV data')
             from .api.portfolio_conditional import run_conditional_portfolio
-            return run_conditional_portfolio(self,data,positions,datetime_index,symbols)
-        declared_symbols = symbols or self.config.symbols
+            symbol_list = _portfolio_target_symbols(positions, declared_symbols or data)
+            return run_conditional_portfolio(self, data, positions, datetime_index, symbol_list)
         symbol_list = _portfolio_target_symbols(positions, declared_symbols)
         from .core.ohlcv_sequence_notice import UnorderedOHLCVWarning
         if isinstance(data,dict):
@@ -5201,6 +5202,9 @@ def _sync_applied_nautilus_config(payload: Dict, metadata: Dict) -> None:
     """Keep report run_config aligned with the adapter config that actually ran."""
     if payload.get("backend") != "nautilus":
         return
+    execution = payload["execution"]
+    payload["requested_execution"] = dict(execution)
+    execution.update(slippage_bps=0.0, legacy_slippage_rate=0.0, slippage_policy="nautilus_matcher_prices")
     native = metadata.get("nautilus_candle_execution_v2") or metadata.get("nautilus_candle_execution_v1")
     native_fees = native["native_fees"] if native is not None else metadata.get("nautilus_instrument_fees")
     if native_fees is not None:
@@ -5212,7 +5216,6 @@ def _sync_applied_nautilus_config(payload: Dict, metadata: Dict) -> None:
     if native is not None:
         payload['requested_generic_account']=dict(payload['account'])
         payload['account'].update(maintenance_ratio=None,margin_model='native_instrument_margin')
-        payload['execution']['legacy_slippage_rate']=0.
         payload['native_candle_execution']=native['profile']
     if "nautilus_funding_policy" in metadata:
         payload["requested_funding"] = payload["funding"]

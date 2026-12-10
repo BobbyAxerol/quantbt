@@ -542,6 +542,7 @@ class NativeOptionBackend:
                 net_option_delta=net_option_delta,
                 account=self.config.account,
                 report_ccy=report_ccy,
+                conversion_rates=rates,
             )
         return result
 

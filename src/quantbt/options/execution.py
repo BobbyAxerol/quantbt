@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+from math import isfinite
 from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
@@ -81,7 +82,10 @@ class OptionQuoteDepth:
 
     def remaining(self, row: int, side: OrderSide) -> float:
         sizes = self.tape.ask_size if side is OrderSide.BUY else self.tape.bid_size
-        return max(0., float(sizes[row]) - self._used.get((row, side), 0.))
+        quantity = float(sizes[row])
+        if not isfinite(quantity):
+            return 0.
+        return max(0., quantity - self._used.get((row, side), 0.))
 
     def consume(self, row: int, side: OrderSide, quantity: float) -> None:
         key = (row, side)
@@ -406,6 +410,7 @@ def _evaluate_order(
             "option_row_index": int(row_index),
             "package_id": package_id,
             "quote_timestamp_ns": int(tape.timestamp_ns[snapshot_index]),
+            "quote_sequence_id": None if tape.sequence_id is None else int(tape.sequence_id[row_index]),
             "decision_timestamp_ns": int(order.timestamp),
             "effective_timestamp_ns": int(order.timestamp),
             "contract_multiplier": float(instrument.multiplier),

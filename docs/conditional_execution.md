@@ -225,6 +225,12 @@ refuse them before an account runs. Feature columns are not protective orders.
 
 ## Portfolio sizing and risk
 
+`PortfolioConditionalV1` admits targets in the order of `symbols` supplied to
+the run, then the endpoint's configured `symbols` if the run omits it. In
+the absence of both declarations it uses market dictionary order. The market
+and target columns must contain the same unique symbol IDs. Column order
+does not override an explicit symbol order.
+
 The `native_vectorized` portfolio alias implements `longshort` only. Other
 allocation modes now reject on both the public endpoint and direct engine
 facade; select `native_portfolio` for supported allocation transforms.

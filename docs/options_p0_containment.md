@@ -54,7 +54,12 @@ backend its provisional cash guard is disabled, then reapplied from the exact
 fills and fee schedule that the `OptionLedger` commits. Rejected admission
 leaves cash, positions, fees, realized PnL, ledger events, and quote capacity
 unchanged. Fills share the bid or ask size of the same snapshot across legs
-and packages. A newer observed snapshot supplies its own capacity.
+and packages. A newer observed snapshot supplies its own capacity. For
+multiple updates to one contract at the same snapshot timestamp, the highest
+`sequence_id` supplies the complete quote, mark and Greeks. Incoming row
+order has no effect. A zero or missing size supplies no executable depth,
+and infinite sizes are rejected. Prepare existing tapes again to bind this
+quote policy.
 
 IOC, FOK and the compatibility GTC label are evaluated once at the package
 snapshot. A GTC attempt cancels any unfilled balance at that snapshot.
@@ -173,7 +178,13 @@ relative tolerance `1e-10` and absolute tolerance `1e-8`. Omitted/empty balances
 use capital in reporting currency. Applied fees retain their original currency
 and conversion witness; common fees use reporting currency at effective fill
 time, not quote time. Expiry realized PnL retires remaining entry basis, while
-payoff cashflow and fees stay separate; mixed currencies remain separate ledger
+payoff cashflow and fees stay separate. The delta-hedge price overlay uses
+the option quote currency for the implicit chain index. An explicit
+underlying series can declare its unit with
+`OptionHedgeConfig(underlying_price_currency=...)`. The combined NAV uses
+hedge PnL converted once at the run's constant FX rate. The hedge report
+retains native and reporting PnL with the rate and both currency codes. The
+overlay models price PnL without hedge trading costs. Mixed currencies remain separate ledger
 components. Fee equality in `accounting_reconciliation` is explicitly not full
 account reconciliation. None of these repairs adds a new execution/risk model.
 

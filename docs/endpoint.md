@@ -3348,7 +3348,10 @@ Requirements:
   is halved internally, while Nautilus `fee_rate=` is currently metadata for
   reporting and the signal adapter uses the Nautilus instrument fee model.
   Custom endpoint slippage and funding are also not applied by the current
-  Nautilus signal-series adapter.
+  Nautilus signal-series adapter. For endpoint runs, Nautilus matcher prices
+  own execution. `run_config.requested_execution` retains the requested
+  external slippage. The effective execution config and bundle report show
+  zero external slippage applied to fills.
 - for crypto fractional trading, use the same shared venue quantity constraints
   as native backends: `qty_step`/`lot_size`/`slot_size`/`min_qty`/
   `min_notional`. `contract_size` is a PnL and notional multiplier, not the

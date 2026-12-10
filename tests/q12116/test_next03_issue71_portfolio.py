@@ -154,8 +154,42 @@ def test_conditional_portfolio_refuses_unavailable_joint_risk(missing):
         profile, OwnedProtectionV2(.995, .995, adopt_inventory=True, allow_reversal=True), basis="units",
     )
     account = AccountConfig(1000., leverage=10., margin_mode="isolated" if missing == "isolated" else "cross")
-    with pytest.raises((ValueError, NotImplementedError), match="exact OHLCV calendar|margin_mode|CROSS|cross"):
+    reason = {
+        "joint_mark": "chronology missing required OHLC columns.*low",
+        "joint_calendar": "exact OHLCV calendar",
+        "isolated": "margin_mode|CROSS|cross",
+    }[missing]
+    with pytest.raises((ValueError, NotImplementedError), match=reason):
         endpoint = QuantBTEndpoint.portfolio(backend="native_event", native_backend="rust",
                                              portfolio_execution=spec, account=account)
         endpoint.simulate(data=data, positions=pd.DataFrame({"A": (4., 4., 4.), "B": (-4., -4., -4.)},
                                                            index=index), symbols=["A", "B"])
+
+
+@pytest.mark.parametrize("backend", ["python", "rust"])
+@pytest.mark.parametrize("version", ["v4", "v5"])
+def test_conditional_portfolio_uses_declared_symbol_priority(backend, version):
+    from quantbt.core.close_ingress import CloseIngressOHLCV1
+
+    index, data = _market((110,) * 4, (130,) * 4)
+    clock = CloseIngressOHLCV1 if version == "v5" else ChronologicalOHLCV1
+    profile = clock(tuple(int(at) - 3_600_000_000_000 for at in index.asi8), "OHLC")
+    spec = PortfolioConditionalV1(profile, OwnedProtectionV2(.9, .9, adopt_inventory=True, allow_reversal=True))
+    reverse = {"B": data["B"], "A": data["A"]}
+    targets = pd.DataFrame(1., index=index, columns=["A", "B"])
+
+    def run(market, positions, *, capital=150., **kwargs):
+        return QuantBTEndpoint.portfolio(
+            symbols=["A", "B"], backend="native_event", native_backend=backend,
+            account=AccountConfig(capital, leverage=1.), portfolio_execution=spec, fee_rate=0., use_funding=False,
+        ).simulate(data=market, positions=positions, **kwargs)
+
+    assert run(data, targets).equity.iloc[-1] == 160.
+    result = run(reverse, targets.loc[:, ["B", "A"]])
+    assert result.metadata["portfolio_conditional_v1"]["symbols"] == ["A", "B"]
+    assert [(fill.symbol, fill.qty, fill.price) for fill in result.fills] == [("A", 1., 100.)]
+    assert result.equity.iloc[-1] == 160.
+    assert run(reverse, targets, symbols=["B", "A"]).equity.iloc[-1] == 180.
+    assert run(reverse, targets, capital=250.).equity.iloc[-1] == 290.
+    with pytest.raises(ValueError, match="same keys"):
+        run({"A": data["A"]}, targets)

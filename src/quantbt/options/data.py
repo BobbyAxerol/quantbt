@@ -112,6 +112,9 @@ def validate_option_chain_frame(
     out["option_kind"] = out["option_kind"].astype(str).str.strip().str.lower()
     _validate_positive(out, ("timestamp_ns", "expiry_ns", "strike", "index_price", "forward_price"))
     _validate_non_negative(out, ("bid_price", "bid_size", "ask_price", "ask_size", "mark_price"))
+    for column in ("bid_size", "ask_size"):
+        if bool(np.isinf(out[column]).any()):
+            raise ValueError(f"{column} must be finite when supplied")
     if reject_crossed and bool((out["bid_price"] > out["ask_price"]).any()):
         raise ValueError("option chain contains crossed quotes: bid_price > ask_price")
     if bool((out["bid_price"] <= 0.0).any()):
@@ -128,11 +131,21 @@ def validate_option_chain_frame(
         raise ValueError("option chain contains expired quotes")
     if not set(out["option_kind"].unique()).issubset({"call", "put"}):
         raise ValueError("option_kind must be call or put")
-    out = out.sort_values(["timestamp_ns", "sequence_id", "instrument_id"] if "sequence_id" in out else ["timestamp_ns", "instrument_id"])
-    out = out.reset_index(drop=True)
-    if bool(out.duplicated(subset=[column for column in ("timestamp_ns", "instrument_id", "sequence_id") if column in out]).any()):
+    return _sort_option_quotes(out)
+
+
+def _sort_option_quotes(frame: pd.DataFrame) -> pd.DataFrame:
+    fields = ["timestamp_ns", "instrument_id"]
+    if "sequence_id" in frame:
+        fields.insert(1, "sequence_id")
+    if frame.duplicated(subset=fields).any():
         raise ValueError("option chain contains duplicate timestamp/instrument/sequence rows")
-    return out
+    return frame.sort_values(fields).reset_index(drop=True)
+
+
+def _latest_snapshot_quotes(sorted_quotes: pd.DataFrame) -> pd.DataFrame:
+    """Expose the highest sequence for each instrument at a snapshot cutoff."""
+    return sorted_quotes.drop_duplicates(["timestamp_ns", "instrument_id"], keep="last", ignore_index=True)
 
 
 def option_quote_spread_bps(bid: np.ndarray, ask: np.ndarray) -> np.ndarray:
