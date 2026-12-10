@@ -29,6 +29,11 @@ candidate checks on the exact release SHA/tree. Use the published
 
 The [QMS handoff](meta_selection/RELEASE_HANDOFF.md) distinguishes installed
 artifact qualification from the pending public-index proof. Meta stays opt-in.
+
+The installed QMS candidate gate requires 17 pct-equity cases and three alias
+cases on each core artifact role. The pct-equity roster includes the prepared
+WFO instrument-multiplier check from [MAC P02](upgrades/mac-v0.5/p02/phase_review.md).
+
 The [M5-12 preparation](mode5/M5_12_PREPARATION.md) preserves the earlier1.1.2
 qualification. The historical
 [1.2.0 supplement](mode5/M5_12_RELEASE120_REPORT.md) retains its original

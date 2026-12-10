@@ -87737,6 +87737,26 @@ xanh trên `4902587` ở đúng phạm vi ứng viên đó.
 [Review Core](../docs/upgrades/mac-v0.5/p14/release_b_core_recovery.md)
 · [Receipt Core](../docs/upgrades/mac-v0.5/p14/release_b_core_receipt.json).
 
+**B · `HOSTED_PASS_EXACT`.** Core và Native Gate đạt 6/6 job trên
+`de7a6a10a0757ece21c01035ac0fe0e954088969`, tree
+`500d13803b31e96f18f239d061a36571da51f705`. Hai bản cài hosted cùng
+đạt 1.473 ca, mỗi job Core kiểm 268 ca archive. Đã xác minh artifact,
+ELF, import origin và JUnit đúng pin.
+[Core CI](https://github.com/BobbyAxerol/quantbt/actions/runs/48639144089)
+· [Native Gate](https://github.com/BobbyAxerol/quantbt/actions/runs/48639151091).
+
+**C · `PR_QMS_ROSTER_RECOVERY`.** PR #77 vào dev có cây ghép thử
+trùng cây B. Ma trận wheel đạt 15/15 và Native đạt 3/3. QMS ghi
+20 ca pytest đạt nhưng guard vẫn yêu cầu 19, do thiếu ca multiplier
+cho prepared pct-equity WFO. Chốt đúng 17 ca pct và ba ca alias ở cả
+hai role. Ca thiếu, dư và skip vẫn bị từ chối. Local đạt 20/20 trên
+mỗi bản cài, có JUnit, origin và ngân sách một luồng mỗi numeric pool.
+Giữ nguyên nguồn đóng gói và Rust. Hosted PR sẽ chứng nhận cây mới
+với roster đã cập nhật.
+[PR #77](https://github.com/BobbyAxerol/quantbt/pull/77)
+· [QMS lần đầu](https://github.com/BobbyAxerol/quantbt/actions/runs/48664559151)
+· [Receipt QMS local](../.maturin/mac-v05/gate-s/release-c-qms-paired/receipt.json).
+
 <a id="mac-v05-gate-p-p09-p14-approval"></a>
 
 ### Gói duyệt Gate P và P09–P14 · `mac-v05-p09-p14-pre-ci`

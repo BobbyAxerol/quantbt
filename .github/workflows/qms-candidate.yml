@@ -111,12 +111,12 @@ jobs:
         run: |
           lane="$(python -c 'import sys; print("cp" + "".join(map(str, sys.version_info[:2])) )')"
           .venv/bin/python -m tools.m5_12_installed_preflight --lane "$PWD/.maturin/qms08/qualified/$lane" 2>&1 | tee "$PWD/.maturin/qms08/qualified/$lane/m5-12-preflight.log"
-      - name: Prove 19 installed pct and alias cases from core wheel
+      - name: Prove 20 installed pct and alias cases from core wheel
         shell: bash
         run: |
           lane="$(python -c 'import sys; print("cp" + "".join(map(str, sys.version_info[:2])) )')"
           .venv/bin/python -B -m tools.m5_12_pct_installed --lane "$PWD/.maturin/qms08/qualified/$lane" --kind pair
-      - name: Prove 19 installed pct and alias cases from core sdist
+      - name: Prove 20 installed pct and alias cases from core sdist
         shell: bash
         run: |
           lane="$(python -c 'import sys; print("cp" + "".join(map(str, sys.version_info[:2])) )')"
