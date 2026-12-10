@@ -471,9 +471,14 @@ def test_header_validation_and_unwrap_do_not_walk_or_copy_payloads(monkeypatch):
     def unexpected(*args, **kwargs):
         raise AssertionError("header path must not walk or copy the financial payload")
 
+    class OpaqueOperation:
+        @property
+        def kind(self):
+            unexpected()
+
     monkeypatch.setattr(financial_transport, "_validate_tree", unexpected)
     monkeypatch.setattr(copy, "deepcopy", unexpected)
-    component = financial(operations=(object(),))
+    component = financial(operations=(OpaqueOperation(),))
     value = FinancialExecutionRequestV1(financial=component)
     assert value.validate() is None
     assert financial_component(value) is component

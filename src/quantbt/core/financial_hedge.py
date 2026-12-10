@@ -74,7 +74,9 @@ def maintenance_by_side(event: CarryEvent, position_side: HedgeSide) -> CarryEve
 
 def hedge_setup(financial):
     carry = financial.carry_bundle
-    return () if carry is None else tuple(row for row in carry.events if row.kind == SETUP)
+    return () if carry is None else tuple(
+        row for row in carry.events if type(row) is CarryEvent and row.kind == SETUP
+    )
 
 
 def bar1m_hedge_profile(financial):
@@ -119,8 +121,11 @@ def required_capabilities(financial) -> tuple[str, ...]:
     events = () if financial.carry_bundle is None else financial.carry_bundle.events
     setup = hedge_setup(financial)
     bar1m = bar1m_hedge_profile(financial)
-    if (not setup and not any(row.kind in (ENTITLEMENT, MAINTENANCE) for row in events)
-            and not any(row.kind == FILL for row in financial.operations)):
+    if not (
+        setup
+        or any(type(row) is CarryEvent and row.kind in (ENTITLEMENT, MAINTENANCE) for row in events)
+        or any(type(row) is FinancialOperation and row.kind == FILL for row in financial.operations)
+    ):
         return ()
 
     def invalid(reason):
@@ -156,7 +161,8 @@ def required_capabilities(financial) -> tuple[str, ...]:
     scope = {row.payload[:2] for row in setup}
     if len(set(order_ids)) != len(order_ids) or len(scope) != len(setup):
         raise invalid("duplicate hedge order ID or account/symbol binding")
-    if any(row.kind not in (FILL, "fee", "capital") for row in financial.operations):
+    if any(type(row) is not FinancialOperation or row.kind not in (FILL, "fee", "capital")
+           for row in financial.operations):
         raise invalid("hedge root permits only side-aware fills and simple cash operations")
     trader = marker.payload[0]
     symbols = ({index: index for index in range(len(financial.instruments))} if orders is None else {
@@ -180,7 +186,7 @@ def required_capabilities(financial) -> tuple[str, ...]:
 
         allowed.add(BAR1M_DETECTION_KIND)
         allowed.add("funding_correction")
-    if any(row.kind not in allowed for row in events):
+    if any(type(row) is not CarryEvent or row.kind not in allowed for row in events):
         raise invalid("carry action is outside the hedge profile")
     if any(row.kind == ENTITLEMENT and row.payload[:2] not in instruments for row in events):
         raise invalid("hedge funding must belong to the declared trader and instrument")
