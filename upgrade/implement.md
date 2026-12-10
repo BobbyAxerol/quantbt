@@ -86677,7 +86677,7 @@ P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal)
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
 và được Bobby duyệt ma trận. P01-01–05 ở `REVIEWED_EXIT` trên runtime
 `8e56e2a`. Bobby đã duyệt P02–P06 trong Goal `mac-v05-standalone-gate-s`.
-P02 đang thực hiện. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
+P02 đạt local và P03 đang thực hiện. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87146,6 +87146,15 @@ capability, fee/slip từng leg và report. Kiểm multiplier .01/.1/1/2/10/100
 và negative/lot controls. Ghi đúng output nào unavailable.
 [Guide P02](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#8-p02--single-instrument-target-sizing-and-accounting) ·
 [Shared sizing helper](../src/quantbt/sizing/fast.py).
+
+**Kết quả P02 · 10/12/2026.** P02-01–05 đạt local, source `020d5da`,
+tree `c2e7901`. Hai vai trò installed đạt 196/196 ca mỗi vai trò cùng
+ELF đã ghim. Đã sửa multiplier/lot/funding theo mã, giữ runtime thực thi
+qua prepared, áp dụng `NaN` như target flat và chặn infinity trước sign
+clipping. Ca reversal giữ cash/NAV 1.029,15, phí 0,85 và short 2.
+Cleanup thu hồi 262.512.640 byte. Phần margin/OMS scalar thuộc P05,
+phần nhiều instrument thuộc P07. [Review P02](../docs/upgrades/mac-v0.5/p02/phase_review.md) ·
+[Receipt P02](../docs/upgrades/mac-v0.5/p02/receipt.json).
 
 <a id="mac-v05-p03"></a>
 
