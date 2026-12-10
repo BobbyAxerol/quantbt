@@ -89673,3 +89673,105 @@ Thu hồi **63.516.672 byte** và **2.367 inode**, xác minh **85** tệp
 local bằng biên nhận và gắn lại SHA/tree của hồ sơ CI chờ duyệt.
 [Cleanup](../.maturin/next-07/hmd-alpha-minute-review-001/baseline/cleanup.json) ·
 [Gói CI](../.maturin/next-07/hmd-alpha-minute-review-001/ci-submission.json).
+
+<a id="next07-tier2-1h2h-okx-nautilus"></a>
+
+#### NEXT-07 · Dynamic Grid Tier‑2 1h/2h, policy OKX và Nautilus
+
+**Goal.** Chạy đúng `v2_1_q130_mode5_fullset_tier2_1h2h` với hai preset
+đóng băng 50% và 100%. Kiểm các lệnh khớp và sổ mô phỏng khi giữ mười
+sleeve cùng tín hiệu 1h/2h và đổi clock khớp xuống 1m. Đối chiếu quy
+tắc venue cấp hợp đồng, fee, funding và margin với policy OKX. Dùng
+NautilusTrader để đối chiếu limit, amend, cancel và TP/SL trong phạm
+vi cùng đường giá, quyền thanh khoản và clock lệnh.
+[Bản alpha](../../../alphas/raw-supplied/v2_1_q130_mode5_fullset_tier2_1h2h/README.md) ·
+[Guide OMA §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Guide Q121-10](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10).
+
+**Nền.** Ghim `0df61bec5ba20c824dccc78202f24da6a6987f44`, tree
+`2682400df53545b61a368820d5c27fa7f05aa66a`, 13 tệp trong freeze
+manifest và cả hai wheel cùng ELF `fc44cefac47747ad44a06ecc08b1301d45b6416577853d24070e5c7050c7bc66`.
+Đọc HMD SDK `0.1.0rc13`, manifest
+`cb32571873a4e5748732b542c457fa7c2875f359b71673007e35b9cb4d852120`.
+Cửa sổ `2024-11-04 00:00 → 2024-11-18 00:00 UTC`, mốc cuối loại
+trừ. Có **1.393.920** nến gồm warmup, 12 chuỗi Binance và OKX đầy đủ.
+Runner gốc `--mode 1m` tạo **5 sleeve 1h**. Biến thể kiểm giữ
+`MultiIntervalV5GridStrategy` của preset Tier‑2, đưa cùng đối tượng
+quyết định qua `V5On1mAdapterStrategy` cùng lịch 1h/2h đã ghim. Dùng
+các tham số alpha hiện hữu và hiệu chỉnh riêng phần lưu audit.
+[Manifest, phạm vi và dữ liệu](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/capture.json) ·
+[Giá trị đầu vào và budget](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/inventory.json).
+
+| Owner và cổng | Exit |
+| --- | --- |
+| **Alpha và Q121 · Tier‑2 thực trên nến 1h và 1m** | Giữ 336 mốc 1h và 168 mốc 2h. Gắn mỗi fill với revision hiệu lực. Đối chiếu giá, vị thế, fee, funding, IM/MM theo cấu hình đóng băng và NAV từng phút. Cắt nguồn tại 16/11, kiểm cả lệnh và fill trước cutoff. |
+| **OMA/Q121 · OKX USDT linear SWAP cross/net** | Lưu snapshot công khai 10/12/2026 đủ năm định nghĩa instrument và năm bảng tier cùng URL, thời điểm thu và SHA. Áp dụng có khai báo counterfactual đối với nến 2024. Kiểm payload, lot, scale, fee, funding và MM bằng Decimal và phép thử native có mark khai báo. |
+| **OMA · Nautilus 1.230.0** | Đi qua native BacktestEngine trên các quote mô phỏng từ nến lịch sử, cùng lệnh và giá working. Kiểm sửa/hủy trước wick, OCO, trailing trigger và chênh giá do quote qua ngưỡng. |
+| **RI · Bằng chứng** | Ghim trace ứng viên, hash source/data/native và JUnit. Giữ rõ các điểm lệch của alpha và phạm vi đã kiểm của engine. Các kết quả này thuộc cửa sổ đã dùng để chọn tham số của alpha. |
+
+Một worker qua `primus-build`, một luồng số cho replay, tối đa 1.100
+giây mỗi lượt và 1 GiB đĩa tăng thêm. Dự phòng 5 GiB và 100.000
+inode. Chỉ thu hồi `baseline/scratch` đã kiểm bất hoạt. Giữ nến,
+bảng policy công khai, mọi log trước và sau khi hiệu chỉnh harness.
+[Inventory](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/inventory.json).
+
+#### Exit Tier‑2 · Kết quả trong phạm vi và các gap của adapter
+
+**`LOCAL_PASS_SCOPED_WITH_OPEN_ALPHA_GAPS`.** Wheel trực tiếp đạt
+**9** lượt với **730 fill**. Wheel từ sdist lặp hai lượt trọng tâm
+OKX 50% trên 1h và 1m, khớp toàn bộ lệnh, fill và sổ. Mỗi wheel
+đạt **414** kiểm tra hồi quy installed, cùng hai cảnh báo có chủ đích
+ở ca kiểm V2 legacy. Các lần đầu của hai harness dừng vì đối số phí
+tối thiểu và tên trường trùng phương thức Nautilus. Giữ log cùng
+các biên nhận chạy lại.
+[Biên nhận, hash và JUnit](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/qualification.json).
+
+| Lượt OLHC trên OKX | Nến 1h | Khớp 1m |
+| --- | ---: | ---: |
+| **Preset 50%** | 81 fill · NAV 10.395,46265 | 82 fill · NAV 10.356,67337 |
+| **Preset 100%** | 81 fill · NAV 10.811,68726 | 82 fill · NAV 10.732,05953 |
+
+Trong lượt OKX 50% 1m, có **39** limit fill sau amend và **7** stop
+fill sau trailing amend. Giữ 43 entry và 39 exit. OHLC và OLHC cho
+cùng NAV trong cửa sổ này. Sổ khớp phép tính độc lập và giữ nguyên
+prefix sau khi rút ngắn tape.
+[Trace alpha và số liệu Binance/OKX](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/direct-tier2-v1.json).
+
+- **Oracle OKX.** Lệnh BTC thực **0,003 BTC @75.732** đổi thành
+  **0,30 hợp đồng** đúng bước. Đối chứng native dùng IOC taker Lv1,
+  mark **75.731,7** và funding **0,001** đã khai báo. Phí
+  **0,113598**, funding cash **−0,2271951**, IM **45,43902**,
+  MM **0,9087804** và NAV **9.999,6583069** khớp oracle.
+  Đối chiếu riêng biên tier BTC và ngưỡng 100% có phí thanh lý.
+  [Biên nhận số và SHA policy](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/direct-okx-v2.json) ·
+  [Cross margin OKX](https://www.okx.com/help/iii-single-currency-margin-cross-margin-trading) ·
+  [Funding OKX](https://www.okx.com/en-us/help/perps-funding-fee-mechanism) ·
+  [Phí OKX](https://www.okx.com/help/how-to-calculate-the-contract-transaction-fee).
+- **Oracle Nautilus.** **10/13** đối chứng khớp giá và lượng giữa
+  hai mô hình, gồm GTC BTC **0,003 @75.732**, amend và cancel
+  trước touch. Ba ca stop giữ cùng nhánh thoát và lượng nhưng
+  chênh giá khi bộ quote nhảy qua trigger. Ví dụ trailing ETH
+  thật có trigger **3.121,23**. Nautilus dùng quote kế **3.121,01**,
+  còn V4 dùng giao cắt tại **3.121,23**. Khi thêm đúng quote
+  **3.121,23** vào phép đối chứng, hai bên khớp giá.
+  [Native Nautilus và V4 Python/Rust](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/direct-nautilus-v2.json) ·
+  [Giả định tái tạo đường giá của Nautilus](https://nautilustrader.io/docs/latest/concepts/backtesting/bar-execution/).
+
+| Nợ xác nhận và owner | Bằng chứng và tiêu chí đóng |
+| --- | --- |
+| **Bước lệnh OKX · Alpha/OMA** | Trong lượt 50% 1m, **49** PLACE, **714** AMEND và **12** fill DOGE lệch lưới của snapshot OKX. Ví dụ **1.579 DOGE** tương ứng **1,579 hợp đồng**, trong khi bước là **0,01 hợp đồng = 10 DOGE**. Gắn sizing và reserve với definition đã ghim, rồi kiểm lại từ các lệnh đã phát đến cả TP/SL và residual. Giữ riêng quyền áp dụng lịch sử của snapshot. |
+| **Time-stop 72h · Alpha** | Adapter 1m ghi tuổi theo chỉ số giờ trước. ETH 2h vào trong phút **04:35–04:36 ngày 13/11**, thoát tại Open **04:00 ngày 16/11**, tức tối đa **71h25**. DOGE 2h có ca tương tự. Ghim tuổi từ fill, chỉ ra mốc đủ điều kiện kế tiếp trên lịch từng sleeve và kiểm ca chạm mốc trước/sau. |
+| **Mark cuối kỳ · Alpha/RI** | Tổng hai sleeve BTC còn **0,016 BTC**. Báo cáo theo coin tra khóa base trên bảng close cấp sleeve, rồi dùng giá fill cuối **88.700,8**. Mark cuối thực của tape là **89.860,0**. BTC báo PnL **24,57** thay vì **43,12 USDT** trên OKX 50% 1m. NAV tổng của engine đã khớp. Tiêu chí đóng là đọc đúng mark theo base và khớp tổng attribution với ledger sau khi đưa funding về đúng dòng. |
+| **Một sổ vật lý OKX · Alpha/OMA/Q121** | Hai alias một instrument định giá tổng đúng trên tape. Hai basis sleeve có thể ghi realized PnL khác thời điểm so với basis net vật lý. Lệch một fill tối đa **5,17642 USDT** ở preset 50% OKX. Ghim độ chênh ở cash, phí và funding theo một instrument trên venue, đồng thời đối chiếu phân bổ sleeve. |
+
+[Biên nhận time-stop, mark, basis và fill lệch lot](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/direct-domain.json).
+BAR1M native giữ opt-in. Lượt alpha dùng khớp V4 trên nến thật. Mô
+hình đường giá 1m và quote dựng vẫn giữ các điều kiện riêng về queue,
+latency và thanh khoản. Policy OKX dùng cutoff công khai đã ghi. Bản
+alpha đóng băng và runtime giữ nguyên nội dung.
+
+Thu hồi **60.653.568 byte** và **2.279 inode**. Xác minh **109** tệp
+đã giữ cùng hash artifact. RSS đỉnh lượt alpha **751.984 KiB**.
+Sau khi chốt commit local, gắn SHA/tree mới vào hồ sơ CI chờ duyệt.
+[Cleanup](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/cleanup.json) ·
+[Hồ sơ CI](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/ci-submission.json).
