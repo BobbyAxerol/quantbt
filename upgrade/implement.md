@@ -87707,6 +87707,14 @@ installed, cleanup và commit local là cổng A trước push/CI. B–E chạy
 theo các cổng đã ghi, gồm PR vào dev, PR lên main, tag, native trước
 core và cài lại từ PyPI. [Gói đã duyệt](../docs/upgrades/mac-v0.5/p14/pre_release_audit.md#gói-xin-duyệt-một-lần-mac-v05-audit-to-release)
 
+**A · `LOCAL_PASS_READY_FOR_HOSTED_CI`.** Đóng MAC-R01–03 trên
+core 1.4.0/native 0.4.6. Hai bản cài đạt 501 ca mỗi role, 12 ca mới,
+cold restore, tiền/funding/mark theo receipt, cách ly actor, khóa
+companion và cài sạch rollback. Cleanup thu 1.657.208.832 byte.
+B dùng commit hồ sơ A với SHA/tree ghim trong dispatch.
+[Review A](../docs/upgrades/mac-v0.5/p14/release_a_review.md)
+· [Receipt A](../docs/upgrades/mac-v0.5/p14/release_a_receipt.json).
+
 <a id="mac-v05-gate-p-p09-p14-approval"></a>
 
 ### Gói duyệt Gate P và P09–P14 · `mac-v05-p09-p14-pre-ci`

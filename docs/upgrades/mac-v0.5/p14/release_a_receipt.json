@@ -1,0 +1,206 @@
+{
+  "status": "LOCAL_PASS_READY_FOR_HOSTED_CI",
+  "source_sha": "2bf43a0fb9b48bee647f7e3b98d69c3d6333083a",
+  "source_tree": "48458283cbdd2a2b14b74867e8e164b97f018b48",
+  "runtime_native_build": {
+    "sha": "b542bd7afe68c8dd7333c07e6eba89df85df1705",
+    "tree": "9f3ef14534c28b313593db4b5b8c464b55494f90"
+  },
+  "runtime_core_build": {
+    "sha": "c92df802ca2c93baf41223d28f2650fa3eec3258",
+    "tree": "2dee4e01128731d54d5a47bc53964be41b9b1cd8"
+  },
+  "roles": {
+    "direct": {
+      "case_count": 501,
+      "groups": {
+        "new": {
+          "count": 12,
+          "pytest": {
+            "path": ".maturin/mac-v05/gate-s/release-a/direct-new.json",
+            "sha256": "83a4fa063281fc2edeebdb5fbe437e71154d2416a39cc2c185710372f4f753b6"
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-a/direct-new.xml",
+            "sha256": "797000e3907f05abbe106783fcc94e6154681cff3c714bec484ef759fe3f5086"
+          }
+        },
+        "mac": {
+          "count": 88,
+          "pytest": {
+            "path": ".maturin/mac-v05/gate-s/release-a/direct-mac.json",
+            "sha256": "e98cb2b6195d56f2bd1020870b9a837dc2e7859730e8563e9f534c4b3f104026"
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-a/direct-mac.xml",
+            "sha256": "22790534a6f5d8bc18aa3a9e01ea5b3650a9d6f7df0ca8149b77398d7f2045cf"
+          }
+        },
+        "carry": {
+          "count": 173,
+          "pytest": {
+            "path": ".maturin/mac-v05/gate-s/release-a/direct-carry.json",
+            "sha256": "57161f73368894491a15381c7dec605a8a5061c71574b3037f682fc412665ae8"
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-a/direct-carry.xml",
+            "sha256": "d348d1e8dd6e89938c70b4b8abbd9b79c27092ae970a23e3dc78fc47002760eb"
+          }
+        },
+        "package": {
+          "count": 180,
+          "pytest": {
+            "path": ".maturin/mac-v05/gate-s/release-a/direct-package.json",
+            "sha256": "1f83c3224c902ca689f09aa8abf89a6a0ab8910b5c46e853b7cbef54004706d0"
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-a/direct-package.xml",
+            "sha256": "00b0fe4c6cad39777ef965f1e40bfe6dd693a68dedcd5716e930b62ae266db98"
+          }
+        },
+        "issue": {
+          "count": 48,
+          "pytest": {
+            "path": ".maturin/mac-v05/gate-s/release-a/direct-issue.json",
+            "sha256": "3ae03d0bfc8e73483ab0b3eb11758498ddd1e722489ee09aab15f384451dd3d3"
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-a/direct-issue.xml",
+            "sha256": "9e76bf7e49ee34d89c29b6b10075ac957e8a728ec3f0d719fb88037fa814e4be"
+          }
+        }
+      },
+      "import": {
+        "path": ".maturin/mac-v05/gate-s/release-a/direct-binding.json",
+        "sha256": "a21df16da913abf7ee04ef7acaf816b363a4a1732df361d5e15e577166758c34"
+      },
+      "example": {
+        "path": ".maturin/mac-v05/gate-s/release-a/direct-public-example.log",
+        "sha256": "54c39c70c9f3fb5ddddc843a9410c356e19ccb3423d6b4d6c480bb0677dcf427"
+      }
+    },
+    "rebuilt": {
+      "case_count": 501,
+      "groups": {
+        "new": {
+          "count": 12,
+          "pytest": {
+            "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-new.json",
+            "sha256": "da3041cc175f0f672525e9550e9abc092d5d964959c7d9a9978ea2844ae43522"
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-new.xml",
+            "sha256": "c098494896592389389c51f7f80f0975a1110cd7d1fed4d2d12fa0c08ba9c315"
+          }
+        },
+        "mac": {
+          "count": 88,
+          "pytest": {
+            "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-mac.json",
+            "sha256": "c956422c8a4360ce74faeb4471acb637689427d75e4539946c353895c1e47aab"
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-mac.xml",
+            "sha256": "1d38369dfb90ca3bcbe852f7cc31ca5a670e956b8fa3eb7c0d04e1fdc46db390"
+          }
+        },
+        "carry": {
+          "count": 173,
+          "pytest": {
+            "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-carry.json",
+            "sha256": "d9f7055eb45fa8ba36ac524cc6a76154c98ba14027c7b4bcbcd1d28813ac5920"
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-carry.xml",
+            "sha256": "3f07679cccc4925fe97a2771156798990cdddf5f02db1c78a492bfee96a26cc1"
+          }
+        },
+        "package": {
+          "count": 180,
+          "pytest": {
+            "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-package.json",
+            "sha256": "0a5678b73ef53a1e4e4a5a275bb8a48b0c5774730aeca2ae8b4286f6945b7cff"
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-package.xml",
+            "sha256": "79ec49ab5381e16a07e2068eea56079c2ae92eb3a53dfcfb2a4081ba524008df"
+          }
+        },
+        "issue": {
+          "count": 48,
+          "pytest": {
+            "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-issue.json",
+            "sha256": "040306910c913aad0d2dd5b893d36b7a31e41e13f4594fd6aa8331509a94e945"
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-issue.xml",
+            "sha256": "77cdf297e84e03eaef36576abb13bb9f9eca9a32848133b3ba8832b000251be7"
+          }
+        }
+      },
+      "import": {
+        "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-binding.json",
+        "sha256": "328424d560947d8f8ac24aeec3cb9adc989046377b0a96e0276cff58c9032988"
+      },
+      "example": {
+        "path": ".maturin/mac-v05/gate-s/release-a/rebuilt-public-example.log",
+        "sha256": "54c39c70c9f3fb5ddddc843a9410c356e19ccb3423d6b4d6c480bb0677dcf427"
+      }
+    }
+  },
+  "packaging": {
+    "roles": {
+      "direct": {
+        "byte_matching_runtime_members": 880,
+        "sha256": "f1aa648f7eda472d1d9cec3d9e25375b8f7061aef3dcc27bca5eae1aebb1f84a"
+      },
+      "native": {
+        "elf_sha256": "83362c384d5aa883bcd18fdbf66f7d13a13be66566fa300a3417ced154e0bfe1",
+        "wheel_sha256": "199e20bd0cf9634eda96990732fb96eb51f78ebcbea47d330aee2a84bea926b4"
+      },
+      "rebuilt": {
+        "byte_matching_runtime_members": 880,
+        "sha256": "f1aa648f7eda472d1d9cec3d9e25375b8f7061aef3dcc27bca5eae1aebb1f84a"
+      },
+      "sdist": {
+        "byte_matching_runtime_members": 880,
+        "sha256": "301f4637322c5b0f0714c2d37e8cb1eddba27c66362a893d315ee28e98ef4f53"
+      }
+    },
+    "status": "PASS"
+  },
+  "mixed_negative": {
+    "path": ".maturin/mac-v05/gate-s/release-a/mixed-negative.log",
+    "sha256": "f5e848e600ae5658675ae252f87d397b748fdd3aab1eb800fd6a6b62f700c135"
+  },
+  "rollback": {
+    "path": ".maturin/mac-v05/gate-s/release-a/rollback-external-consumer.log",
+    "sha256": "cc32f0e683211e3c228e8ce795f93fc03c164729b8433212e85f075853bef6d6"
+  },
+  "native_lint": {
+    "path": ".maturin/mac-v05/gate-s/release-a/native-final/clippy.log",
+    "sha256": "1bd0b0fb0f7e2b6c165cb0ecfcc03159b5fa1b6483b672219c5604e890e1e04c"
+  },
+  "source_gates": {
+    "path": ".maturin/mac-v05/gate-s/release-a/source-gates.log",
+    "sha256": "1e5d25a826dfc6cc372f5a9a6149eed1871a51c5552eb81eb652e60168ade569"
+  },
+  "artifacts_sha256": {
+    "path": ".maturin/mac-v05/gate-s/release-a/candidate-final/artifacts.sha256",
+    "sha256": "608c579b0e156e36452fede20f556c7c3f1ae055a7c35cd598d3d94f826904c1"
+  },
+  "inventory": {
+    "path": ".maturin/mac-v05/gate-s/release-a/inventory.json",
+    "sha256": "0631dbb9a4599033028df9059d71e33af2f4facb84d1e6af75b4b07dcd26862c"
+  },
+  "cleanup": {
+    "status": "PASS",
+    "bytes": 1657208832,
+    "inodes": 39272,
+    "kept": 145,
+    "manifest": {
+      "path": ".maturin/mac-v05/gate-s/release-a/retained.sha256",
+      "sha256": "6e8cf3045f32ff4faee4fe9a9e7c5b2b8bdfb75fca35a2a66c6ce891779f53ac"
+    }
+  }
+}
