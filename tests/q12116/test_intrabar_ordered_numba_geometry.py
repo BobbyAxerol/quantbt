@@ -18,7 +18,7 @@ import pytest
 ARGUMENTS = (
     "equity", "position", "last_reference", "open_price", "high", "low", "close",
     "stop", "target", "contract_size", "maintenance_ratio", "high_first",
-    "has_close_funding", "close_funding_rate", "improve_tp_gap",
+    "has_close_funding", "close_funding_rate", "improve_tp_gap", "tick_size",
 )
 REASONS = {None: 0, "stop_loss": 5, "take_profit": 6, "liquidation": 7}
 
@@ -42,7 +42,7 @@ def inputs(**overrides):
         equity=1000.0, position=190.0, last_reference=100.0, open_price=100.0,
         high=115.0, low=85.0, close=100.0, stop=90.0, target=np.nan,
         contract_size=1.0, maintenance_ratio=0.05, high_first=False,
-        has_close_funding=False, close_funding_rate=0.0, improve_tp_gap=False,
+        has_close_funding=False, close_funding_rate=0.0, improve_tp_gap=False, tick_size=0.0,
     )
     return values | overrides
 
@@ -84,9 +84,10 @@ def assert_reference(geometry, values, function=None):
 
 def test_positional_geometry_api_has_no_quantity_step_or_account_inputs(geometry):
     _, python, _ = geometry
-    assert tuple(inspect.signature(python).parameters) == ARGUMENTS
-    assert all(parameter.default is inspect.Parameter.empty
-               for parameter in inspect.signature(python).parameters.values())
+    parameters = inspect.signature(python).parameters
+    assert tuple(parameters) == ARGUMENTS
+    assert parameters["tick_size"].default == 0.0
+    assert all(parameters[name].default is inspect.Parameter.empty for name in ARGUMENTS[:-1])
 
 
 @pytest.mark.parametrize("side", [1, -1])

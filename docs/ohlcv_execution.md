@@ -450,8 +450,11 @@ With `modeled_arrival_policy="equal_thirds_v1"`, the specified minute
 interval also accepts plain GTC limit arrivals during execution. The
 policy assigns each of the three OHLC or OLHC segments one third of
 the minute. An arriving order can first use the next distinct modeled
-tick. At the close the native ledger applies admission and funds checks in
-modeled order, and the usual feedback frontier governs publication.
+tick. A flat OHLC minute supplies the opening price for resting orders
+and has no later modeled tick, even with positive volume. The close-only
+profile can match an eligible order arriving inside that minute at the close.
+The equal-thirds path applies admission and funds checks in modeled order
+at the close, and the usual feedback frontier governs publication.
 The audit exposes `modeled_arrival_at` for a fill from an order admitted
 in that minute. Source checks cover this route and checkpoint cuts.
 Installed qualification and native protection are tracked in the guide.
@@ -465,6 +468,9 @@ A touch already eligible at the effective tick executes first. Valid
 amendments use the remaining path and native priority rules. The audit
 retains the accepted revision of earlier fills. Commands, ledger effects
 and client receipts keep their existing close/publication boundaries.
+An order takes one pending lifecycle action. A second amend or cancel
+submitted while the first action is pending gets `ORDER_ACTION_ALREADY_PENDING`
+at the receipt frontier. Submit the next revision after the earlier response.
 The qualified scope and artifact evidence are recorded with the option.
 [A198 lifecycle source receipt](upgrades/oma/convergence-a198-native-lifecycle-source.json) ·
 [A198 lifecycle installed receipt](upgrades/oma/convergence-a198-native-lifecycle-installed.json)

@@ -89495,3 +89495,81 @@ giữ giả định path được khai báo. Parity venue tiếp tục cần tra
 ứng. CI hosted chờ duyệt cho đúng SHA/tree của biên nhận này.
 [Chọn route](../docs/ohlcv_execution.md#when-to-use-bar1m) ·
 [Gói CI](../.maturin/next-07/bar1m-trailing-review-001/ci-submission.json).
+
+<a id="next07-minute-tick-protection"></a>
+
+#### NEXT-07 · Chạm tick thập phân và vòng đời lệnh trên nến phút
+
+**Goal.** Giữ điểm chạm inclusive của SL, trailing và TP trên grid đã
+khai báo. Kiểm cả điểm Open trước wick và giữ nguyên phép đối chứng
+giá chưa đạt ngưỡng. Đối chiếu thêm BAR1M qua ba phút, lệnh sửa còn
+pending và trailing theo Last với fill nhận muộn. Dùng dữ liệu tổng hợp.
+[Guide OMA §10.6–10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Guide Q121-10](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10) ·
+[Hợp đồng intrabar](../docs/fast_intrabar.md#execution-semantics).
+
+**Phát hiện trên `f5873ea`.** Cả hai wheel ghi **40/120** ca lệch
+trên Python và Rust. Nhân số tick với bước **0,1** sinh ngưỡng nội bộ
+**100,10000000000001**. Nến mở tại **100,1** bị bỏ qua, SL **99**
+khớp và NAV **999** thay vì TP **100,1**, NAV **1.000,1**. Trailing
+long/short và TP chạm wick gặp cùng lỗi theo chiều tương ứng của
+dấu phẩy động. Các ca cách ngưỡng **0,000001** giữ đối chứng.
+[Đối chiếu direct](../.maturin/next-07/bar1m-lifecycle-trailing-review-001/baseline/direct-decimal-before.json) ·
+[Đối chiếu sdist](../.maturin/next-07/bar1m-lifecycle-trailing-review-001/baseline/rebuilt-decimal-before.json).
+
+| Owner và scope | Sửa và exit |
+| --- | --- |
+| **Q121 · Intrabar Python, Numba và Rust** | Khi so giá bảo vệ, đồng nhất hai cách biểu diễn của cùng tick trong sai số tối đa hai ULP và **10⁻⁸ tick**. Dùng tại gap Open, wick, đếm ambiguity và scan theo path. Giữ thứ tự maintenance, slippage và tham số account theo profile. Kiểm cả legacy có named path và chronological, direct/prepared, cùng partial TP Rust. |
+| **OMA · BAR1M và thuật toán lệnh** | Kiểm entry 2/3 lot rồi stop dùng một lot mỗi phút qua hai lần restore. Đối chiếu sửa thứ hai khi còn pending, sửa ở phút sau khi đã nhận ACK, STP khi cancel chưa hiệu lực và bảo vệ toàn bộ lượng late fill khi có đủ depth. Trailing native và client giữ clock riêng. |
+| **RI · Evidence** | Giữ fills, cash, fee, funding, ambiguity và receipt trên hai artifact; chạy lại consumer chịu ảnh hưởng. Hội tụ trên NEXT-07, với Q121 `95d4679`, RI `3000958`, OMA `26aaa56` và convergence `b9909e2` là các mốc đối chiếu owner. |
+
+Budget một worker và một luồng số. Lượt baseline tối đa 1 GiB tăng
+thêm. Lượt sửa tối đa 4 GiB, dự phòng 5 GiB và 100.000 inode. Dựng Rust
+release offline một lần với giới hạn 1.200 giây. Core wheel trực tiếp và
+từ sdist dùng chung ELF mới. Giữ log và artifact qua cleanup, xác minh
+SHA/tree ứng viên rồi chốt kết quả local.
+[Handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh) ·
+[Inventory baseline](../.maturin/next-07/bar1m-lifecycle-trailing-review-001/inventory.json) ·
+[Inventory sửa](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/inventory.json).
+
+#### Exit chạm tick thập phân và vòng đời lệnh phút
+
+**`LOCAL_PASS_SCOPED`.** Cả hai core wheel cùng hash
+`55ca5784cc02b612816dea6343abfdf92973d5e8b753c6b5e7acf9c495fe9602`.
+Native release ELF
+`fc44cefac47747ad44a06ecc08b1301d45b6416577853d24070e5c7050c7bc66`.
+[Hash artifacts](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/candidate/artifacts.sha256) ·
+[Biên nhận nghiệm thu](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/candidate/qualification.json).
+
+| Phần kiểm | Kết quả |
+| --- | --- |
+| **SL, trailing, TP và OCO** | Open chạm **100,1** nhận TP trước wick, NAV **1.000,1**. Trailing short khớp **100,1**, long khớp **99,9**. Cách ngưỡng **0,000001** giữ kết quả chưa chạm. Rust multi-TP qua prepared khớp một lot tại **100,1**, giữ một lot và NAV **1.000,1**. |
+| **BAR1M stop-limit** | Entry **2/3 lot @95**, hủy một lot chưa khớp khi stop kích hoạt. Hai phút sau lần lượt khớp **1 @92**, **1 @94**. Ba phí **1** cho cash **19.993**, vị thế flat. Warm/cold restore khớp fill, fee, cash và receipt ở **close +20 ns** cho OHLC, OLHC và hai feedback policy. |
+| **Amend/cancel và STP** | R2 khớp **1 @108**. R3 gửi khi pending nhận `ORDER_ACTION_ALREADY_PENDING`. Sau receipt, R4 khớp lot còn lại **@108** ở phút sau. Native và client dùng clock đã khai báo. Khi cancel còn trên đường, STP chặn lần thoát tự khớp. Quote sau đó đủ ba lot thì đóng hết late fill, cash **19.991**. |
+| **Phút OHLC phẳng** | Với volume **3**, path đủ điều kiện cho lệnh chờ trước Open. Lệnh đến trong phút giữ reserve và chờ tick khác. Cùng lệnh đến trong phút trên close-only khớp **1 @100** khi close. Hai lựa chọn được ghi ở hướng dẫn BAR1M. |
+
+Mỗi wheel đạt **180** đối chứng tick, **38** đối chứng vòng đời,
+**1.144** ca intrabar gồm public/compiled/prepared và **1.212** ca BAR1M
+và lệnh. **166** ca V4 Python và **12** ca V4 Rust của lượt trước cũng
+đạt. Một ca riêng cho ELF PyPI cũ giữ skip có điều kiện. Hai lần chạy
+ban đầu được giữ nguyên. Bộ intrabar chạy lại sau khi cập nhật test
+chữ ký nội bộ. Ca flat close-only chạy lại bằng actor phù hợp với
+quyền đọc thanh khoản của route.
+[Ma trận tick](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/candidate/direct-decimal-touch.json) ·
+[Vòng đời và restore](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/candidate/direct-lifecycle-verified.json) ·
+[JUnit intrabar](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/candidate/rebuilt-intrabar-verified.xml) ·
+[JUnit BAR1M và lệnh](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/candidate/rebuilt-bar1m.xml).
+
+Thu hồi **439.205.888 byte** và **9.599 inode** qua ba cleanup.
+RSS đỉnh **2.802.848 KiB** dựng native và **662.288 KiB** đóng gói
+và kiểm consumer. Xác minh hash source, artifact, capture và log.
+[Cleanup baseline](../.maturin/next-07/bar1m-lifecycle-trailing-review-001/baseline/cleanup.json) ·
+[Cleanup Rust](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/rust/cleanup.json) ·
+[Cleanup ứng viên](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/candidate/cleanup.json).
+
+**Giới hạn và quyết định tiếp.** BAR1M chạy theo path và clock khai báo.
+OMA/Q121 giữ trailing theo bar hoặc theo ordered observations ở route
+tương ứng. Claim ghép trailing HTF với BAR1M và claim parity venue
+giữ cổng riêng. Gói CI hosted ghim đúng source và tree của ứng viên
+mới, chờ duyệt.
+[Gói CI](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/ci-submission.json).

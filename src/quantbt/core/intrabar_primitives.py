@@ -28,3 +28,13 @@ def _quantize_price(price: float, side: int, tick_size: float) -> float:
     if side > 0:
         return float(np.ceil((float(price) / tick) - 1e-12) * tick)
     return float(np.floor((float(price) / tick) + 1e-12) * tick)
+
+
+def _snap_protective_touch(price: float, level: float, tick_size: float) -> float:
+    """Reconcile decimal tick representations for a protective comparison."""
+    distance = abs(price - level)
+    if 0.0 < distance <= tick_size * 1e-8:
+        # The declared tick caps the tolerance even at very large prices.
+        if distance <= 2.0 * (np.nextafter(level, np.inf) - level):
+            return level
+    return price
