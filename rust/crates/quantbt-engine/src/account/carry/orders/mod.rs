@@ -50,6 +50,7 @@ mod reports;
 mod resources;
 mod revised_reductions;
 mod risk;
+pub use risk::{CapitalResourceSnapshotV1, CapitalWorkingOrderResourceV1};
 pub(in crate::account::carry) use risk::validate_maintenance_ingress;
 mod scheduling;
 mod stp;

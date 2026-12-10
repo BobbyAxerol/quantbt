@@ -193,6 +193,11 @@ class NativeFinancialStreamSessionV2:
         return self._open().submit_orders(commands)
     def pending_decision(self):
         return self._open().pending_financial_decision_v1()
+    def capital_resources_at_pending_decision(self, decision_id, event_id):
+        reader = getattr(self._open(), "capital_resources_at_pending_decision_v1", None)
+        if not callable(reader):
+            raise RuntimeError("native wheel lacks the MAC capital resource reader")
+        return reader(decision_id, event_id)
     def fail_order_callback(self):
         return self._open().fail_order_callback()
     def result(self,*,finalize=False):

@@ -7,6 +7,7 @@ use crate::{
 use pyo3::{
     exceptions::{PyRuntimeError, PyValueError},
     prelude::*,
+    types::PyDict,
 };
 use quantbt_engine::account::{
     carry::{
@@ -55,6 +56,84 @@ pub(super) struct FinancialFeedbackOwner {
 }
 
 impl FinancialFeedbackOwner {
+    /// Controller-only committed snapshot, separate from the delivered client view.
+    pub(super) fn capital_resources_at_pending_decision_v1<'py>(
+        &self,
+        py: Python<'py>,
+        expected_decision_id: u64,
+        expected_event_id: u64,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        if self.done
+            || self.failed
+            || !self.committed_stream_risk
+            || self.feedback_delivery != OrderFeedbackDeliveryV1::Sequential
+            || self.stream.as_ref().is_none_or(|stream| {
+                stream.metadata.execution_source != "native" || stream.imported.is_some()
+            })
+        {
+            return Err(PyRuntimeError::new_err(
+                "capital resources require the active native committed-risk stream",
+            ));
+        }
+        let snapshot = py
+            .detach(|| {
+                self.session.capital_resources_at_pending_decision_v1(
+                    expected_decision_id,
+                    expected_event_id,
+                )
+            })
+            .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        let working_orders: Vec<_> = snapshot
+            .working_orders
+            .into_iter()
+            .map(|row| {
+                (
+                    row.order_id,
+                    row.revision_id,
+                    row.symbol,
+                    row.working_lots,
+                    row.reduce_only,
+                    row.reservation_id,
+                    row.reserved_count,
+                )
+            })
+            .collect();
+        let out = PyDict::new(py);
+        out.set_item("schema", "quantbt.mac.capital_resources.v1")?;
+        out.set_item("decision_id", snapshot.decision_id)?;
+        out.set_item("event_id", snapshot.event_id)?;
+        out.set_item("received_at", snapshot.received_at)?;
+        out.set_item("microstep", snapshot.microstep)?;
+        out.set_item("account", snapshot.account)?;
+        out.set_item("currency", 0)?;
+        out.set_item("account_generation", snapshot.account_generation)?;
+        out.set_item(
+            "last_committed_operation",
+            snapshot.last_committed_operation,
+        )?;
+        out.set_item("last_available_at", snapshot.last_available_at)?;
+        out.set_item("balances", snapshot.balances.to_vec())?;
+        out.set_item("positions", snapshot.positions)?;
+        out.set_item("working_orders", working_orders)?;
+        out.set_item("nav", snapshot.nav)?;
+        out.set_item("eligible_collateral", snapshot.eligible_collateral)?;
+        out.set_item("initial_margin", snapshot.initial_margin)?;
+        out.set_item("maintenance_margin", snapshot.maintenance_margin)?;
+        out.set_item("completion_headroom", snapshot.completion_headroom)?;
+        out.set_item(
+            "risk_status",
+            if snapshot.nav.is_some()
+                && snapshot.eligible_collateral.is_some()
+                && snapshot.completion_headroom.is_some()
+            {
+                "QUALIFIED"
+            } else {
+                "UNAVAILABLE"
+            },
+        )?;
+        Ok(out)
+    }
+
     pub(super) fn binance_ioc_receipt_sha256(
         &self,
         maintenance_event_id: u64,

@@ -14,7 +14,7 @@ from ..contracts.identity import IdentityRegistryV1
 from ..contracts.numeric import DecimalQuantumV1, checked_count
 from ..core.financial_audit import FinancialAuditedReplayRequestV2
 from ..core.financial_execution_binding import prepare_financial_binding
-from ..core.financial_replay import FinancialPrice, native_financial_module
+from ..core.financial_replay import FinancialOperation, FinancialPrice, native_financial_module
 from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.order_execution import OrderExecutionBundle
 from ..core.order_risk_observations import OrderRiskObservationPlanV2
@@ -36,6 +36,7 @@ class PortfolioMarket:
     request: FinancialExecutionRequestV1
     identities: IdentityRegistryV1
     symbols: tuple[str, ...]
+    capital_events: tuple[FinancialOperation, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -155,6 +156,25 @@ def _bind_instruments(spec, market, orders, request):
     return tuple(ownership)
 
 
+def _validate_capital_events(market, request, orders, physical):
+    _require(type(market.capital_events) is tuple and market.capital_events == request.operations,
+             "UNSUPPORTED_INTENT_SOURCE", "market.capital_events", "native inputs must match the explicit external flow tape")
+    for row in market.capital_events:
+        _require(type(row) is FinancialOperation and row.kind == "capital" and len(row.payload) == 4,
+                 "UNSUPPORTED_CAPITAL_EVENT", "market.capital_events", "expected an external native capital operation")
+        source, destination, currency, count = row.payload
+        _require(
+            (source, destination) in ((-1, physical), (physical, -1))
+            and currency == 0 and count > 0 and not row.resources and row.reservation_id is None
+            and row.replacement is None and row.revision == 0
+            and orders.started_at <= row.economic_at <= row.available_at
+            and row.available_at + orders.profile.feedback_latency_ns <= request.as_of
+            and all(fee_currency == 0 for fee_currency, _, _ in row.fees),
+            "UNSUPPORTED_CAPITAL_EVENT", "market.capital_events",
+            "external quote flow and feedback must be within the modeled session",
+        )
+
+
 def bind_portfolio(spec: AlphaPortfolioSpec, registry: ComponentRegistry,
                    market: PortfolioMarket, *, seed: int = 0) -> BoundPortfolio:
     """Resolve an immutable plan. The only executable factories here read descriptors."""
@@ -171,9 +191,10 @@ def bind_portfolio(spec: AlphaPortfolioSpec, registry: ComponentRegistry,
              "UNSUPPORTED_EXECUTION_PROFILE", "financial_request", "expected the audited committed-risk stream")
     orders = request.order_bundle
     _require(not (orders.recorded_reports or orders.scheduled_commands or orders.package_bundle
-                  or orders.algorithm_bundle or orders.liquidity_bundle or request.operations),
+                  or orders.algorithm_bundle or orders.liquidity_bundle),
              "UNSUPPORTED_INTENT_SOURCE", "financial_request", "use modeled quotes with intents owned by registered alphas")
     physical = _validate_account(spec, orders, request)
+    _validate_capital_events(market, request, orders, physical)
     ownership = _bind_instruments(spec, market, orders, request)
     strategies = tuple(registry.resolve(alpha.strategy, "strategy", path=alpha.id) for alpha in spec.alphas)
     for alpha, component in zip(spec.alphas, strategies, strict=True):

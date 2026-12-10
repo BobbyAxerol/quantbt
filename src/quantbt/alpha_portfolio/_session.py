@@ -13,6 +13,7 @@ from ..contracts._shared import ContractError, canonical_json, strict_json
 from ..core.order_execution import OrderExecutionCommand
 
 from ._binding import FEEDBACK_POLICY, BoundPortfolio, revalidate
+from ._capital_feedback import committed_capital
 
 
 CHECKPOINT_SCHEMA = "quantbt.mac.account_session.v1"
@@ -86,11 +87,18 @@ class AccountSession:
         self._pending = self._capture(observation)
         return self._pending
 
+    def capital_resources(self, *, expected: AccountFrontier, expected_working):
+        if self._pending is None or expected is not self._pending:
+            raise ContractError("STALE_DECISION", "frontier", "capital resources require this session's current decision")
+        payload = self._owner.capital_resources_at_pending_decision(expected.decision_id, expected.event_id)
+        return committed_capital(self.bound, expected, payload, self._orders, expected_working)
+
     def submit(
         self,
         batches: tuple[tuple[str, tuple[OrderExecutionCommand, ...]], ...],
         *,
         expected: AccountFrontier,
+        _ingress=None,
     ) -> None:
         """Validate the entire scoped batch before submitting it at the native decision."""
         if self._pending is None or expected is not self._pending:
@@ -121,9 +129,16 @@ class AccountSession:
 
         if len(commands) > self._maximum:
             raise ContractError("COMMAND_CAPACITY", "commands", "batch exceeds the native callback capacity")
-        self._owner.submit_orders(tuple(commands))
-        self._orders.update(staged_orders)
-        self._command_ids.update(staged_commands)
+        def commit(selected):
+            self._owner.submit_orders(selected)
+            self._orders.update((cmd.order_id, staged_orders[cmd.order_id])
+                                for cmd in selected if cmd.action == "place")
+            self._command_ids.update(cmd.command_id for cmd in selected)
+
+        if _ingress is None:
+            commit(tuple(commands))
+        else:
+            _ingress(tuple(commands), commit)
         self._pending = None
 
     def finish(self):

@@ -639,6 +639,8 @@ fn invalid<T>(message: &'static str) -> FinancialResult<T> {
 }
 
 mod binance_takeover;
+mod capital_resources;
+pub use capital_resources::{CapitalResourceSnapshotV1, CapitalWorkingOrderResourceV1};
 mod completion;
 mod live_v2;
 mod maintenance;
