@@ -89573,3 +89573,103 @@ tương ứng. Claim ghép trailing HTF với BAR1M và claim parity venue
 giữ cổng riêng. Gói CI hosted ghim đúng source và tree của ứng viên
 mới, chờ duyệt.
 [Gói CI](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/ci-submission.json).
+
+<a id="next07-hmd-frozen-alpha-minute-review"></a>
+
+#### NEXT-07 · Rà khớp 1m bằng hai alpha đóng băng trên HMD
+
+**Goal.** Kiểm lệnh chờ, revision, TP/SL và trailing trên dữ liệu giao dịch
+lịch sử với tín hiệu vẫn chạy ở khung 1h. Đối chiếu clock, giá, lượng,
+cash, fee, funding và NAV từng phút. Dùng hai đường giá OHLC và OLHC.
+Kiểm riêng các cấu hình có thể đổi kết quả khi entry và bảo vệ chạm
+trong cùng một phút. Lượt này giữ nguyên tham số hai alpha.
+[Guide OMA §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Guide Q121-10](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10) ·
+[Hợp đồng khớp OHLCV](../docs/ohlcv_execution.md) ·
+[Hợp đồng intrabar](../docs/fast_intrabar.md#execution-semantics).
+
+**Nền và dữ liệu.** Ghim runtime `4a2374326b517efa8cfe3367b023820f9d672644`,
+tree `d4bb9e301746a4bb3321ead444ef5f0c7ebd9e7e`. Kế thừa hai wheel
+từ lượt chạm tick thập phân, cùng ELF
+`fc44cefac47747ad44a06ecc08b1301d45b6416577853d24070e5c7050c7bc66`.
+Đọc qua HMD SDK `0.1.0rc13`, manifest
+`c2d39cf4c9662a39609f65ce3c05500c6aa68967d7e52fbfdfe152297a43ca38`.
+Hai manifest đóng băng của alpha có đủ hash cho **20** thành phần.
+Sáu chuỗi gồm **672.480** nến lịch sử và warmup, đủ mọi phút trong
+khoảng đã ghim. Dữ liệu gồm năm Binance USD-M perpetual và BTCUSDT spot
+cho basis. Không ghi lên kho HMD hoặc lineage.
+[Biên nhận dữ liệu và alpha](../.maturin/next-07/hmd-alpha-minute-review-001/baseline/market.json) ·
+[Wheel và sdist](../.maturin/next-07/bar1m-lifecycle-trailing-review-002/candidate/artifacts.sha256).
+
+| Phạm vi, owner và public route | Exit |
+| --- | --- |
+| **Dynamic Grid V5.3 · OMA/Q121** · Adapter đóng băng `v2_1_q130_mode5_fullset_standalone_1h`, 04–12/11/2024 UTC, mốc cuối loại trừ. Khớp 1m qua V4 Python reactive, đầu vào hourly đủ 60 phút. | Ghép từng fill với revision đã được nhận. Kiểm điểm chạm limit, vị trí sau OCO, cutoff sau callback, NAV và funding. Cắt phần tương lai rồi đối chiếu fill trước cutoff. |
+| **BB Scalping Flagship ETH1h · Q121** · Hàm tín hiệu và tham số đóng băng, 01/11–01/12/2024 UTC, mốc cuối loại trừ. Chiếu tín hiệu vào đúng phút đóng 1h, dùng intrabar chronological cho phép đối chứng này. | Đối chiếu Rust direct/prepared, Numba chạy JIT và Python reference. Oracle Decimal tính giá, hướng SL/TP và stop đang hiệu lực từng phút. Kiểm trên thang giá gốc và tại bước giá ETH đã khai báo. Giữ nguyên tín hiệu trước cutoff khi cắt nguồn. |
+| **OCO, BAR1M và quyền khớp · OMA/Q121** · Giữ nến DOGE thực và cùng lượng của một fill Dynamic Grid. Dùng lệnh kiểm soát thay đổi loại entry, ngưỡng bảo vệ và clock so với lượt alpha. | Kiểm lý do khớp hoặc chờ, thứ tự trong phút, sibling bị hủy, phí và NAV. Chạy roster installed riêng cho nhánh BAR1M native, GTC/IOC/FOK, post-only, chase, trailing, stop-limit và restore. |
+| **Đọc bằng chứng · RI** | Hai vai trò core cùng ELF phải khớp trace và kết quả. Hash nguồn, nến, log lỗi của harness, JUnit và artifact trước và sau cleanup. Dùng biên nhận theo phạm vi, giữ riêng điều kiện nghiệm thu phát hành. |
+
+Budget một worker qua `primus-build`, một luồng số cho replay, tối đa
+600 giây mỗi lượt, đĩa tăng thêm tối đa 1 GiB, dự phòng 5 GiB và
+100.000 inode. SDK đọc theo cột và ngày. Chỉ `baseline/scratch` trong
+lane này được thu hồi sau khi các tiến trình kết thúc.
+[Inventory và scope](../.maturin/next-07/hmd-alpha-minute-review-001/inventory.json).
+
+#### Exit rà alpha thực tế và khớp 1m
+
+**`LOCAL_PASS_SCOPED`.** Mỗi wheel đạt sáu lượt alpha, **16** đối
+chứng trên nến lịch sử có lệnh kiểm soát và **756** ca hồi quy installed.
+Kết quả hai wheel giống nhau. Hai cảnh báo V2 nằm ở ca kiểm từ chối
+OCO với mô hình legacy. Các lượt harness tra nhầm revision, nhầm kiểu
+fill và nhầm ID trước khi biên dịch OCO được giữ riêng. Sau khi sửa
+phép đối chiếu, không tái hiện sai lệch runtime trong roster này.
+[Biên nhận nghiệm thu](../.maturin/next-07/hmd-alpha-minute-review-001/baseline/qualification.json) ·
+[JUnit direct](../.maturin/next-07/hmd-alpha-minute-review-001/baseline/direct-focused-v2.xml) ·
+[JUnit sdist](../.maturin/next-07/hmd-alpha-minute-review-001/baseline/rebuilt-focused.xml).
+
+- **Dynamic Grid.** Mỗi path xử lý 11.520 callback phút, **733**
+  amend được nhận, **5** entry và **5** TP. Năm entry đều có revision
+  trước fill. Mỗi TP hủy đúng SL cùng nhóm. Funding mô phỏng được tính
+  lại độc lập từ basis, **1,38 BNB × 598,17 × 0,0001 = 0,08254746**.
+  NAV cuối **10.085,86619344**, phí **1,7117591**, sai số NAV tối đa
+  **1,17 × 10⁻¹⁰**. Lượt này có TP và vị thế trở về flat. Khối
+  lượng khớp trên mỗi nến tối đa **0,1792%** volume nến tương ứng.
+  [Trace và NAV](../.maturin/next-07/hmd-alpha-minute-review-001/baseline/direct-alpha-v3.json) ·
+  [OCO và funding](../.maturin/next-07/hmd-alpha-minute-review-001/baseline/direct-focused-v2.json).
+- **BB Scalping.** Mỗi biến thể có **3 entry, 2 TP và 1 SL**.
+  Oracle kiểm **8** lần siết trailing stop và **16** lần giữ mức cũ.
+  Tín hiệu short **22:00 UTC ngày 04/11** vào tại Open phút kế, giá
+  **2.370,05** với tick **0,01**. SL ban đầu của short khớp **2.426,75**
+  trong phút có nhãn đóng **04:17 UTC ngày 05/11**, đã tính slippage
+  và tick. Hai long thoát TP. NAV **20.784,05035811** với tick và
+  **20.784,26128944** ở thang gốc. Các route khớp trong sai số NAV
+  **10⁻⁷**. Sai số với phép tính NAV độc lập dưới **10⁻¹⁰**.
+  [Tín hiệu, giá và kết quả installed](../.maturin/next-07/hmd-alpha-minute-review-001/baseline/rebuilt-alpha.json).
+- **Entry và bảo vệ trong cùng nến.** Nến DOGE mở lúc **13:50 UTC
+  ngày 07/11** có O/H/L/C **0,18749 / 0,18761 / 0,18520 / 0,18612**.
+  Market tại Open nhận TP **0,18755** trên OHLC và SL **0,18540** trên
+  OLHC. Với buy limit **0,18620** và SL **0,18540**, cả hai đường đều
+  khớp entry rồi SL. Khi hạ riêng SL ra ngoài wick, OHLC giữ vị thế
+  vì High đến trước entry, còn OLHC nhận TP sau entry. Trên V5,
+  lệnh buy limit **0,18610** gửi ở close vẫn chờ dù Low trước đó đã
+  qua giá limit. Python và Rust khớp từng kết quả.
+  [Oracle theo phút](../.maturin/next-07/hmd-alpha-minute-review-001/baseline/rebuilt-focused.json).
+
+**Giới hạn và owner.** Dynamic Grid tạo TP/SL sau khi callback đọc
+entry fill ở close phút. Hai lệnh bảo vệ sớm nhất có hiệu lực ở Open
+phút sau. Muốn bảo vệ phần còn lại trong phút entry cần policy đã
+khai báo và liên kết với entry fill trước đó. Đây là điều kiện của
+adapter do owner alpha quản lý. OMA giữ BAR1M opt-in và phân biệt
+nến 1m thật với quan sát trình tự giao dịch, depth và receipt thật.
+Mức volume trên là tỷ lệ so sánh sau replay. Funding của Dynamic Grid
+là giá trị suy từ công thức alpha. Các biên nhận venue, paper và live
+theo từng claim vẫn mở. Lượt này dùng các fixture định lượng cho
+thanh khoản native và một cửa sổ lịch sử cho mỗi alpha. Claim hiệu
+suất alpha và thay đổi tham số nằm ngoài lượt kiểm.
+[Giả định 1m](../docs/ohlcv_execution.md#when-to-use-bar1m) ·
+[Sổ OMA](../docs/upgrades/oma/oma-12-report.md).
+
+Thu hồi **63.516.672 byte** và **2.367 inode**, xác minh **85** tệp
+đã giữ cùng hash wheel/sdist. RSS đỉnh **672.272 KiB**. Chốt commit
+local bằng biên nhận và gắn lại SHA/tree của hồ sơ CI chờ duyệt.
+[Cleanup](../.maturin/next-07/hmd-alpha-minute-review-001/baseline/cleanup.json) ·
+[Gói CI](../.maturin/next-07/hmd-alpha-minute-review-001/ci-submission.json).
