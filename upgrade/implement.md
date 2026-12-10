@@ -87679,6 +87679,25 @@ tài liệu so với cây runtime đã dựng. Cleanup thu hồi
 tuple ngoài P00 tiếp tục theo điều kiện đã ghi ở P12/P13. Merge, tag
 và phát hành dùng cổng riêng.
 
+<a id="mac-v05-audit-to-release"></a>
+
+#### Rà lại P14 trước CI và gói `mac-v05-audit-to-release`
+
+**`REMEDIATION_PROPOSED` · 2026-12-10 UTC.** Rà lại ứng viên local
+`14ca4ac` trên hai bản cài. Cả hai đạt 355 ca hồi quy. Hai probe
+đối chứng phát hiện MAC-R01 policy đọc margin trước receipt và MAC-R02
+factory tái dùng làm đổi 3 fill/NAV 1.030 thành 0 fill/NAV 1.000 trong
+cùng run identity. Hai mục phải đóng trước hosted CI. Cặp version
+đề xuất cho release là core 1.4.0/native 0.4.6, có kiểm cặp cũ và rollback.
+P14 receipts tiếp tục chứng minh các ca đã chạy trên nguồn được ghim.
+
+**Xin duyệt một lần A–E.** A sửa và nghiệm thu local, B hosted CI,
+C tích hợp/chứng nhận, D promotion/tag/publish, E cài mới từ PyPI và
+bàn giao nợ. Chi tiết từng gate, quyền, issue và evidence ở
+[Biên bản rà soát và gói duyệt](../docs/upgrades/mac-v0.5/p14/pre_release_audit.md).
+Khi A đạt, ghi SHA/tree successor cho hosted CI. Mở phase và đổi version
+sau quyết định của maintainer.
+
 <a id="mac-v05-gate-p-p09-p14-approval"></a>
 
 ### Gói duyệt Gate P và P09–P14 · `mac-v05-p09-p14-pre-ci`
