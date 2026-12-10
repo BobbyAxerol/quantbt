@@ -344,8 +344,10 @@ For `market_neutral`, a growth batch must retain both position signs after
 lot quantization and minimum-size checks. Native IOC matching can still
 produce unequal fills. The result's `portfolio_net_notional` series gives
 the actual residual exposure at each close. The validation report counts
-executions from retained receipts and marks fill evidence unavailable when
-the count cannot be established.
+executions from retained receipts and compares the valuation calendar, close
+marks, and full NAV path. It reports the maximum absolute NAV difference and
+the first bar outside tolerance. Evidence is unavailable when required
+retained observations or the fill count cannot be established.
 
 Validation targets:
 

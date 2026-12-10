@@ -23,7 +23,7 @@ from ..options.capabilities import (
     OptionSettlementPolicy,
     validate_option_capabilities,
 )
-from ..options.execution import OptionExecutionConfig, execute_option_package
+from ..options.execution import OptionExecutionConfig, OptionQuoteDepth, execute_option_package
 from ..options.authority import (
     apply_legacy_last_tape_settlements as _apply_legacy_last_tape_settlements,
     maintenance_liquidation_if_needed as _maintenance_liquidation_if_needed,
@@ -208,6 +208,12 @@ class NativeOptionBackend:
             instrument_map,
             settlement_policy=self.config.settlement_policy,
         )
+        for event in settlement_events_normalized:
+            if event.source_timestamp_ns is not None and int(event.source_timestamp_ns) > event.timestamp_ns:
+                raise OptionCapabilityError(
+                    "OPTION_SETTLEMENT_SOURCE_AFTER_POSTING",
+                    f"settlement source for {event.symbol!r} is later than the posting timestamp",
+                )
         if prepared_cache is not None:
             prepared_cache.validate(registry)
             tape = prepared_cache.tape
@@ -254,7 +260,7 @@ class NativeOptionBackend:
         liquidation_audits: list[OptionLiquidationAudit] = []
         liquidated = False
         account_closed = False
-        last_margin: Optional[OptionMarginRequirement] = None
+        quote_depth = OptionQuoteDepth(tape)
 
         packages_by_timestamp = _events_by_timestamp(packages_sorted)
         settlements_by_timestamp = _events_by_timestamp(settlement_events_normalized)
@@ -269,8 +275,63 @@ class NativeOptionBackend:
             timestamp_override_ns=int(tape.timestamp_ns[0]),
         ))
 
+        def record_margin(label, timestamp_ns, snapshot_idx):
+            return _record_margin_state(
+                margin_timeline,
+                ledger=ledger,
+                tape=tape,
+                snapshot_idx=snapshot_idx,
+                instruments=instrument_map,
+                config=self.config,
+                conversion_rates=rates,
+                reporting_currency=report_ccy,
+                label=label,
+                timestamp_override_ns=timestamp_ns,
+            )
+
+        def assess_maintenance(label, timestamp_ns, snapshot_idx):
+            nonlocal account_closed, liquidated
+            margin = record_margin(label, timestamp_ns, snapshot_idx)
+            audit = _maintenance_liquidation_if_needed(
+                ledger=ledger,
+                margin=margin,
+                tape=tape,
+                snapshot_idx=snapshot_idx,
+                instruments=instrument_map,
+                config=self.config,
+                conversion_rates=rates,
+                reporting_currency=report_ccy,
+                event_timestamp_ns=timestamp_ns,
+                quote_depth=quote_depth,
+            )
+            if audit is None:
+                return
+            liquidation_audits.append(audit)
+            if self.config.liquidate_on_maintenance_breach and audit.breached:
+                account_closed = True
+            if audit.fills_with_fees:
+                applied_fills.extend(audit.fills_with_fees)
+                liquidated = True
+                record_margin(f"liquidation:{label}", timestamp_ns, snapshot_idx)
+
         for timestamp_ns in timeline:
             snapshot_idx = _snapshot_index_at_or_before(tape, timestamp_ns)
+            quote_depth.select(snapshot_idx)
+            batch = settlements_by_timestamp.get(timestamp_ns, ())
+            for event in batch:
+                instrument = instrument_map[event.symbol]
+                settlement = settle_option_expiry(
+                    ledger,
+                    instrument,
+                    timestamp_ns=int(event.timestamp_ns),
+                    settlement_price=float(event.settlement_price),
+                    representation=event.representation,
+                )
+                settlements.append(settlement)
+                settlement_records.append(_settlement_provenance_record(event, instrument, fallback=False))
+            if batch:
+                assess_maintenance("settlement_batch", timestamp_ns, snapshot_idx)
+
             for package in packages_by_timestamp.get(timestamp_ns, ()):
                 pkg_result = execute_option_package(
                     package,
@@ -278,9 +339,11 @@ class NativeOptionBackend:
                     config=quote_config,
                     positions={symbol: position.qty for symbol, position in ledger.positions.items()},
                     compiled_orders=prepared_cache.compile_package(package) if prepared_cache is not None else None,
+                    _quote_depth=quote_depth,
                 )
                 if account_closed:
-                    admitted = _reject_quoted_package(pkg_result, package, "LIQUIDATED_ACCOUNT", report_ccy)
+                    reason = "LIQUIDATED_ACCOUNT" if liquidated else "MAINTENANCE_CLOSEOUT_PENDING"
+                    admitted = _reject_quoted_package(pkg_result, package, reason, report_ccy)
                 else:
                     admitted = _admit_option_package(
                         package=package,
@@ -301,131 +364,14 @@ class NativeOptionBackend:
                 package_reports.append(admitted["package_report"])
                 if admitted["accepted"]:
                     applied_fills.extend(admitted["fills_with_fees"])
-                    last_margin = admitted["margin"]
-                last_margin = _record_margin_state(
-                    margin_timeline,
-                    ledger=ledger,
-                    tape=tape,
-                    snapshot_idx=snapshot_idx,
-                    instruments=instrument_map,
-                    config=self.config,
-                    conversion_rates=rates,
-                    reporting_currency=report_ccy,
-                    label=f"package:{package.package_id}",
-                    timestamp_override_ns=int(package.timestamp_ns),
-                )
-                liquidation = _maintenance_liquidation_if_needed(
-                    ledger=ledger,
-                    margin=last_margin,
-                    tape=tape,
-                    snapshot_idx=snapshot_idx,
-                    instruments=instrument_map,
-                    config=self.config,
-                    conversion_rates=rates,
-                    reporting_currency=report_ccy,
-                    event_timestamp_ns=int(package.timestamp_ns),
-                )
-                if liquidation is not None:
-                    liquidation_audits.append(liquidation)
-                    if liquidation.breached and self.config.liquidate_on_maintenance_breach:
-                        applied_fills.extend(liquidation.fills_with_fees)
-                        liquidated = True
-                        account_closed = True
-                        last_margin = _record_margin_state(
-                            margin_timeline,
-                            ledger=ledger,
-                            tape=tape,
-                            snapshot_idx=snapshot_idx,
-                            instruments=instrument_map,
-                            config=self.config,
-                            conversion_rates=rates,
-                            reporting_currency=report_ccy,
-                            label=f"liquidation:{package.package_id}",
-                            timestamp_override_ns=int(package.timestamp_ns),
-                        )
+                    for fill, _ in admitted["fills_with_fees"]:
+                        quote_depth.consume(fill.metadata["option_row_index"], fill.side, fill.qty)
+                assess_maintenance(f"package:{package.package_id}", timestamp_ns, snapshot_idx)
 
-            for event in settlements_by_timestamp.get(timestamp_ns, ()):
-                instrument = instrument_map[event.symbol]
-                settlement = settle_option_expiry(
-                    ledger,
-                    instrument,
-                    timestamp_ns=int(event.timestamp_ns),
-                    settlement_price=float(event.settlement_price),
-                    representation=event.representation,
-                )
-                settlements.append(settlement)
-                settlement_records.append(_settlement_provenance_record(event, instrument, fallback=False))
-                last_margin = _record_margin_state(
-                    margin_timeline,
-                    ledger=ledger,
-                    tape=tape,
-                    snapshot_idx=snapshot_idx,
-                    instruments=instrument_map,
-                    config=self.config,
-                    conversion_rates=rates,
-                    reporting_currency=report_ccy,
-                    label=f"settlement:{event.symbol}",
-                    timestamp_override_ns=int(event.timestamp_ns),
-                )
-                liquidation = _maintenance_liquidation_if_needed(
-                    ledger=ledger,
-                    margin=last_margin,
-                    tape=tape,
-                    snapshot_idx=snapshot_idx,
-                    instruments=instrument_map,
-                    config=self.config,
-                    conversion_rates=rates,
-                    reporting_currency=report_ccy,
-                    event_timestamp_ns=int(event.timestamp_ns),
-                )
-                if liquidation is not None:
-                    liquidation_audits.append(liquidation)
-                    if liquidation.breached and self.config.liquidate_on_maintenance_breach:
-                        applied_fills.extend(liquidation.fills_with_fees)
-                        liquidated = True
-                        account_closed = True
-
-            last_margin = _record_margin_state(
-                margin_timeline,
-                ledger=ledger,
-                tape=tape,
-                snapshot_idx=snapshot_idx,
-                instruments=instrument_map,
-                config=self.config,
-                conversion_rates=rates,
-                reporting_currency=report_ccy,
-                label="mark_to_market",
-                timestamp_override_ns=int(timestamp_ns),
-            )
-            liquidation = _maintenance_liquidation_if_needed(
-                ledger=ledger,
-                margin=last_margin,
-                tape=tape,
-                snapshot_idx=snapshot_idx,
-                instruments=instrument_map,
-                config=self.config,
-                conversion_rates=rates,
-                reporting_currency=report_ccy,
-                event_timestamp_ns=int(timestamp_ns),
-            )
-            if liquidation is not None:
-                liquidation_audits.append(liquidation)
-                if liquidation.breached and self.config.liquidate_on_maintenance_breach:
-                    applied_fills.extend(liquidation.fills_with_fees)
-                    liquidated = True
-                    account_closed = True
-                    last_margin = _record_margin_state(
-                        margin_timeline,
-                        ledger=ledger,
-                        tape=tape,
-                        snapshot_idx=snapshot_idx,
-                        instruments=instrument_map,
-                        config=self.config,
-                        conversion_rates=rates,
-                        reporting_currency=report_ccy,
-                        label="liquidation:mark_to_market",
-                        timestamp_override_ns=int(timestamp_ns),
-                    )
+            if batch or timestamp_ns in packages_by_timestamp:
+                record_margin("mark_to_market", timestamp_ns, snapshot_idx)
+            else:
+                assess_maintenance("mark_to_market", timestamp_ns, snapshot_idx)
             snapshots.append(
                 _snapshot_state(
                     tape,
@@ -435,7 +381,7 @@ class NativeOptionBackend:
                     rates,
                     report_ccy,
                     "mark_to_market",
-                    timestamp_override_ns=int(timestamp_ns),
+                    timestamp_override_ns=timestamp_ns,
                 )
             )
 

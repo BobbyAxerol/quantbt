@@ -257,7 +257,9 @@ schedule when the market has no funding source. `FundingEventRates` supplies
 only the timestamps in its settled series, including explicitly supplied zero
 rates. When both an event mask and that series are supplied, the event clocks
 and effective rates must agree. An explicitly empty mask declares zero
-events. V4/V5 require the same event clock across symbols. Scalar rates and
+events. V4/V5 require the same event clock across symbols. The prepared intrabar route preserves explicit zero-rate
+events as part of the market signature. An explicitly empty intrabar tape
+has zero events. Scalar rates and
 observation series keep their recurring UTC settlement schedule. A disabled
 funding policy produces zero postings. Event flags accept booleans or exact 0/1
 values.

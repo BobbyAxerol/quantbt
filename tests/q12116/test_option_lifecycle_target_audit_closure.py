@@ -1,0 +1,261 @@
+"""Independent lifecycle and accounting oracles for the NEXT-07 audit findings."""
+
+from dataclasses import replace
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from quantbt import (
+    AccountConfig, IntrabarIntentTape, NativeOptionConfig, OptionInstrumentRegistry,
+    OptionMarginConfig, OptionPackageIntent, OptionPackageLeg, OptionSettlementEvent,
+    QuantBTEndpoint, build_portfolio_nautilus_validation_report,
+)
+from quantbt.core.intrabar_reference import IntrabarLevelMode
+from quantbt.core.schema import OrderSide
+from quantbt.options.cache import OptionPreparedRunCache
+from quantbt.options.execution import OptionExecutionConfig, execute_option_package
+from quantbt.options.tape import prepare_option_tape
+from tests.options.conftest import _row, ns
+from tests.q12116.test_endpoint_domain_audit_closure import BTC, OPTION, PORTFOLIO_INDEX, _candles
+
+
+START = ns("2026-01-01 00:00")
+END = START + 1_000_000_000
+LONG = replace(OPTION, symbol="A-LONG", strike=101_000., expiry_ns=START + 5)
+SHORT = replace(OPTION, symbol="B-SHORT", expiry_ns=START + 5)
+MARGIN = OptionMarginConfig(maintenance_ratio=.95, short_option_margin_rate=0., long_option_margin_rate=0.)
+
+
+def _quote(clock, spec=OPTION, *, price=100., mark=None, ask_size=12.):
+    source = _row(clock, clock-START+1, spec.symbol, spec.strike, "call", spec.expiry_ns,
+                  100_000., price, price, .5)
+    source.update(underlying_id=spec.underlying_id, settlement_currency="USD", ask_size=ask_size)
+    if mark is not None:
+        source["mark_price"] = mark
+    return source
+
+
+def _package(clock, name, spec=OPTION, side=OrderSide.BUY):
+    return OptionPackageIntent(clock, name, (OptionPackageLeg(spec.symbol, side, 1.),))
+
+
+def _event(clock, spec, *, source_clock=None, intrinsic=0.):
+    return OptionSettlementEvent(
+        spec.symbol, clock, spec.strike + intrinsic,
+        source="settlement_fixture", source_timestamp_ns=clock if source_clock is None else source_clock,
+        last_trading_timestamp_ns=START, expiry_timestamp_ns=spec.expiry_ns, source_is_official=True,
+    )
+
+
+def _engine(quotes, packages, *, specs=(OPTION,), settlements=(), capital=1000., margin=MARGIN, prepared_cache=None,
+            **config):
+    endpoint = QuantBTEndpoint.options(
+        option_config=NativeOptionConfig(account=AccountConfig(initial_capital=capital), margin=margin, **config),
+    )
+    return endpoint.backtest(
+        chain=pd.DataFrame(quotes), instruments=OptionInstrumentRegistry.from_iterable(specs),
+        packages=packages, settlement_events=settlements, prepared_cache=prepared_cache,
+    )
+
+
+@pytest.mark.parametrize("next_clock,depth,reject_first,expected", [
+    (START, 1., False, [START]),
+    (START+1, 1., False, [START]),
+    (END, 1., False, [START, END]),
+    (START, 2., False, [START, START]),
+    (START, 1., True, [START]),
+])
+def test_quote_capacity_follows_the_committed_snapshot(next_clock, depth, reject_first, expected):
+    first = _package(START, "a-first")
+    if reject_first:
+        first = replace(first, max_debit=50.)
+    result = _engine([_quote(START, ask_size=depth), _quote(END, ask_size=1.)],
+                     [first, _package(next_clock, "b-second")])
+    assert [fill.timestamp for fill in result.fills] == expected
+    assert sum(fill.qty for fill in result.fills) == len(expected)
+    if reject_first:
+        assert all(fill.metadata["package_id"] == "b-second" for fill in result.fills)
+
+
+@pytest.mark.parametrize("available", [1., 2.])
+def test_atomic_shared_quote_rolls_back_in_sdk_and_endpoint(available):
+    first = _package(START, "a-atomic")
+    first = replace(first, legs=first.legs * 2)
+    quotes = [_quote(START, ask_size=available)]
+    registry = OptionInstrumentRegistry.from_iterable([OPTION])
+    tape = prepare_option_tape(pd.DataFrame(quotes), registry)
+    package = execute_option_package(first, tape)
+    assert len(package.fills) == (2 if available == 2. else 0)
+    assert package.cash == (-200. if available == 2. else 0.)
+    result = _engine(quotes, [first, _package(START, "b-single")])
+    assert [fill.metadata["package_id"] for fill in result.fills] == (
+        ["a-atomic", "a-atomic"] if available == 2. else ["b-single"]
+    )
+
+
+def test_prepared_option_cache_reuses_data_and_resets_depth_each_run():
+    quotes = [_quote(START, ask_size=1.)]
+    registry = OptionInstrumentRegistry.from_iterable([OPTION])
+    cache = OptionPreparedRunCache.from_chain(pd.DataFrame(quotes), registry)
+    packages = [_package(START, "first"), _package(START, "second")]
+    for _ in range(2):
+        result = _engine(quotes, packages, prepared_cache=cache)
+        assert sum(fill.qty for fill in result.fills) == 1.
+        assert result.fills[0].metadata["package_id"] == "first"
+
+
+@pytest.mark.parametrize("fee_rate", [0., .01])
+@pytest.mark.parametrize("size,fill_qty,cash,nav,residual", [
+    (0., 0., 202., 96., -1.),
+    (.25, .25, 177., 97.5, -.75),
+    (1., 1., 102., 102., 0.),
+])
+def test_liquidation_is_bounded_by_ask_depth(size, fill_qty, cash, nav, residual, fee_rate):
+    result = _engine([_quote(START), _quote(END, mark=106., ask_size=size)],
+                     [_package(START, "short", side=OrderSide.SELL)], capital=102.,
+                     margin=replace(MARGIN, liquidation_fee_rate=fee_rate))
+    closeouts = [fill for fill in result.fills if fill.metadata.get("liquidation")]
+    assert sum(fill.qty for fill in closeouts) == fill_qty
+    assert result.positions.iat[-1, 0] == residual
+    fee = 100. * fill_qty * fee_rate
+    assert result.fees.sum() == pytest.approx(fee)
+    assert result.equity.iloc[-1] == pytest.approx(nav-fee)
+    reconstructed_cash = 102. - sum(fill.side.sign * fill.qty * fill.price + fill.fee for fill in result.fills)
+    assert reconstructed_cash == pytest.approx(cash-fee)
+    assert bool(result.liquidated) == bool(closeouts)
+    report = result.metadata["liquidation_report"].iloc[-1]
+    assert report["residual_positions"] == ({OPTION.symbol: residual} if residual else {})
+    assert report["liquidation_execution_status"] == ("complete" if size == 1. else "partial" if size else "pending")
+
+
+@pytest.mark.parametrize("clock,refresh,expected", [
+    (START+5, None, START),
+    (START+10, None, START),
+    (START+11, None, None),
+    (START+11, START+11, START+11),
+    (START+11, START+12, START+12),
+])
+def test_received_quote_age_and_retry(clock, refresh, expected):
+    quotes = [_quote(START), _quote(START, LONG, price=20.)]
+    if refresh is not None:
+        quotes.append(_quote(refresh))
+    result = _engine(
+        quotes, [_package(START, "a-short", side=OrderSide.SELL), _package(START, "b-long", LONG)],
+        specs=(OPTION, LONG), settlements=[_event(clock, LONG)], capital=105.,
+        option_execution=OptionExecutionConfig(max_quote_age_ns=10),
+    )
+    closeouts = [fill for fill in result.fills if fill.metadata.get("liquidation")]
+    if expected is None:
+        assert not closeouts
+        assert result.positions.iat[-1, 0] == -1.
+    else:
+        fill, = closeouts
+        assert fill.metadata["quote_timestamp_ns"] == expected
+        assert fill.timestamp == max(clock, expected)
+    if clock == START+11 and refresh != clock:
+        first = result.metadata["liquidation_report"].iloc[0]
+        assert first["fill_count"] == 0
+        assert first["residual_reasons"] == {OPTION.symbol: "stale_quote"}
+
+
+def test_order_and_liquidation_share_same_snapshot_depth():
+    # After the long expires worthless, the short needs liquidation.
+    # The earlier .75 lot reduction already consumed part of its only ask.
+    short = replace(_package(START, "a-short", side=OrderSide.SELL), quantity=2.)
+    reduction = replace(_package(START, "c-reduce"), quantity=.75)
+    result = _engine(
+        [_quote(START, ask_size=1.), _quote(START, LONG, price=90.)],
+        [short, _package(START, "b-long", LONG), reduction], specs=(OPTION, LONG),
+        settlements=[_event(START+5, LONG)], capital=205.,
+    )
+    short_buys = [fill for fill in result.fills if fill.symbol == OPTION.symbol and fill.side is OrderSide.BUY]
+    assert [(fill.qty, fill.timestamp) for fill in short_buys] == [(.75, START), (.25, START+5)]
+    assert not short_buys[0].metadata.get("liquidation") and short_buys[1].metadata["liquidation"]
+    assert result.equity.iloc[-1] == 115.
+    assert result.metadata["liquidation_report"].iloc[-1]["residual_positions"] == {OPTION.symbol: -1.}
+
+
+@pytest.mark.parametrize("source_delay", [0, 1])
+def test_expiry_source_must_exist_before_posting(source_delay):
+    spec = replace(OPTION, expiry_ns=END)
+    event = _event(END, spec, source_clock=END+source_delay, intrinsic=15.)
+    args = dict(specs=(spec,), settlements=[event], capital=102.)
+    if source_delay:
+        with pytest.raises(ValueError, match="OPTION_SETTLEMENT_SOURCE_AFTER_POSTING"):
+            _engine([_quote(START, spec)], [_package(START, "short", spec, OrderSide.SELL)], **args)
+    else:
+        result = _engine([_quote(START, spec)], [_package(START, "short", spec, OrderSide.SELL)], **args)
+        assert result.settlements_report["cashflow"].tolist() == [-15.]
+        assert result.equity.iloc[-1] == 187.
+
+
+@pytest.mark.parametrize("short_delay,reverse", [(0, False), (0, True), (1, False)])
+def test_same_clock_expiries_and_untradable_residual(short_delay, reverse):
+    events = [_event(START+5, LONG), _event(START+5+short_delay, SHORT)]
+    if reverse:
+        events.reverse()
+    result = _engine(
+        [_quote(START, LONG, price=20.), _quote(START, SHORT)],
+        [_package(START, "first-short", SHORT, OrderSide.SELL), _package(START, "second-long", LONG)],
+        specs=(LONG, SHORT), settlements=events, capital=105.,
+    )
+    assert len(result.fills) == 2 and not result.liquidated
+    assert result.equity.iloc[-1] == 185. and result.positions.iloc[-1].tolist() == [0., 0.]
+    assert result.settlements_report["cashflow"].tolist() == [0., 0.]
+    if short_delay:
+        report = result.metadata["liquidation_report"].iloc[0]
+        assert report["residual_reasons"] == {SHORT.symbol: "awaiting_expiry_settlement"}
+        assert report["fill_count"] == 0
+
+
+@pytest.mark.parametrize("runtime", ["reference", "numba", "rust"])
+def test_intrabar_funding_preserves_explicit_zero_event_identity(runtime):
+    market = QuantBTEndpoint.intrabar_bracket_chronological(
+        path="OLHC", backend=runtime, initial_capital=1000., leverage=1., maintenance_ratio=0.,
+        use_funding=True, fee_rate=0., funding_rate=pd.Series(0., index=PORTFOLIO_INDEX),
+        level_mode=IntrabarLevelMode.ABSOLUTE_PRICE,
+    )
+    orders = IntrabarIntentTape.from_arrays(
+        entry_side=[1, 0, 0, 0, 0], entry_size=[1., 0., 0., 0., 0.],
+        stop_value=[90.] + [np.nan] * 4, take_profit_value=[110.] + [np.nan] * 4,
+        level_mode=IntrabarLevelMode.ABSOLUTE_PRICE,
+    )
+    signatures = []
+    for idx, rate, count, cost in ((PORTFOLIO_INDEX[:0], [], 0, 0.), (PORTFOLIO_INDEX[2:3], [0.], 1, 0.),
+                                   (PORTFOLIO_INDEX[2:3], [.01], 1, 1.)):
+        kwargs = dict(funding_event_timestamps=idx, funding_event_rates=pd.Series(rate, index=idx, dtype=float))
+        prepared = market.prepare_intrabar(data=_candles(100.), symbols=[BTC], **kwargs)
+        assert int(prepared.market.funding_event_mask.sum()) == count
+        signatures.append(prepared.market.signature)
+        for result in (prepared.run(orders), market.simulate(data=_candles(100.), intent=orders, symbols=[BTC], **kwargs)):
+            assert result.funding.sum() == pytest.approx(cost)
+            assert result.equity.iloc[-1] == pytest.approx(1000. - cost)
+    assert len(set(signatures)) == 3
+    with pytest.raises(ValueError, match="must match"):
+        market.prepare_intrabar(data=_candles(100.), symbols=[BTC],
+                               funding_event_timestamps=PORTFOLIO_INDEX[:0], funding_event_rates=[.01])
+
+
+def test_portfolio_report_detects_intermediate_nav_and_market_mismatch():
+    pytest.importorskip("nautilus_trader")
+    target = pd.DataFrame({BTC: [0., 1., 1., 0., 0.]}, index=PORTFOLIO_INDEX)
+
+    def run(backend, prices):
+        return QuantBTEndpoint.portfolio(
+            backend=backend, initial_capital=1000., sizing="target_units", fee_rate=.00018,
+            use_funding=False, report_level="full",
+        ).simulate(data={BTC: _candles(prices)}, positions=target)
+
+    native = run("native_portfolio", 100.)
+    matched = run("nautilus", 100.)
+    changed = run("nautilus", [100., 100., 50., 100., 100.])
+    assert build_portfolio_nautilus_validation_report(native, matched)["status"] == "pass"
+    report = build_portfolio_nautilus_validation_report(native, changed)
+    assert report["status"] == "diff" and report["final_equity_diff"] == pytest.approx(0.)
+    assert report["max_abs_equity_path_diff"] == pytest.approx(50.)
+    assert report["first_equity_difference_at"] == PORTFOLIO_INDEX[2].isoformat()
+    assert report["checks"]["valuation_calendars_match"]
+    assert not report["checks"]["valuation_closes_match"]
+    missing = replace(matched, closes=matched.closes * np.nan)
+    assert build_portfolio_nautilus_validation_report(native, missing)["status"] == "unavailable"

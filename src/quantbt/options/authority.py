@@ -6,12 +6,15 @@ state transitions which must not be duplicated by result/report construction.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Dict, Mapping, Optional
 
 import numpy as np
 import pandas as pd
 
 from .capabilities import OptionCapabilityError
+from ..core.schema import OrderSide
+from .execution import OptionQuoteDepth
 from .fees import OptionFeeResult, OptionFeeSchedule, calculate_option_fee
 from .ledger import OptionLedger
 from .lifecycle import settle_option_expiry
@@ -32,6 +35,7 @@ def maintenance_liquidation_if_needed(
     conversion_rates: Mapping[str, float],
     reporting_currency: str,
     event_timestamp_ns: Optional[int] = None,
+    quote_depth: OptionQuoteDepth,
 ) -> Optional[OptionLiquidationAudit]:
     """Apply maintenance liquidation from observable BBO when required."""
     validate_margin_requirement(margin, reporting_currency)
@@ -46,6 +50,8 @@ def maintenance_liquidation_if_needed(
     )
     if equity >= float(margin.maintenance_margin):
         return None
+    quote_ns = int(tape.timestamp_ns[snapshot_idx])
+    decision_ns = quote_ns if event_timestamp_ns is None else int(event_timestamp_ns)
     if not config.liquidate_on_maintenance_breach:
         return OptionLiquidationAudit(
             breached=True,
@@ -60,7 +66,7 @@ def maintenance_liquidation_if_needed(
                 if not position.is_flat
             },
             liquidation_orders=pd.DataFrame(),
-            metadata={"liquidation_enabled": False, "venue_exact": margin.venue_exact},
+            metadata={"liquidation_enabled": False, "venue_exact": margin.venue_exact, "decision_timestamp_ns": decision_ns},
         )
     underlyings = snapshot_underlyings(tape, snapshot_idx)
     reference_prices = {
@@ -77,7 +83,29 @@ def maintenance_liquidation_if_needed(
             reference_price=reference_prices.get(instrument.symbol),
         )
 
-    return liquidate_option_positions(
+    snapshot_rows = tape.snapshot_slice(snapshot_idx)
+    row_by_symbol = {tape.instrument_id[row]: row for row in range(snapshot_rows.start, snapshot_rows.stop)}
+    max_age = config.option_execution.max_quote_age_ns
+    stale = max_age is not None and decision_ns - quote_ns > int(max_age)
+    quantities = {}
+    blocked = {}
+    for symbol, position in ledger.positions.items():
+        if position.is_flat:
+            continue
+        row = row_by_symbol.get(symbol)
+        if decision_ns >= instruments[symbol].expiry_ns:
+            blocked[symbol] = "awaiting_expiry_settlement"
+        elif stale:
+            blocked[symbol] = "stale_quote"
+        elif row is None:
+            blocked[symbol] = "unobserved_quote"
+        else:
+            side = OrderSide.SELL if position.qty > 0. else OrderSide.BUY
+            quantities[symbol] = quote_depth.remaining(row, side)
+            if quantities[symbol] < abs(position.qty):
+                blocked[symbol] = "insufficient_top_of_book_size"
+
+    audit = liquidate_option_positions(
         ledger,
         dict(instruments),
         bid_prices=snapshot_bids(tape, snapshot_idx),
@@ -85,16 +113,22 @@ def maintenance_liquidation_if_needed(
         margin_requirement=margin,
         conversion_rates=dict(conversion_rates),
         reporting_currency=reporting_currency,
-        timestamp_ns=int(
-            tape.timestamp_ns[snapshot_idx]
-            if event_timestamp_ns is None
-            else event_timestamp_ns
-        ),
+        timestamp_ns=decision_ns,
         fee_rate=float(config.margin.liquidation_fee_rate),
         fee_resolver=fee_resolver,
-        quote_timestamp_ns=int(tape.timestamp_ns[snapshot_idx]),
+        quote_timestamp_ns=quote_ns,
         valuation_marks=marks,
+        _executable_quantities=quantities,
     )
+    for fill, _ in audit.fills_with_fees:
+        quote_depth.consume(row_by_symbol[fill.symbol], fill.side, fill.qty)
+    return replace(audit, metadata={
+        **audit.metadata,
+        "decision_timestamp_ns": decision_ns,
+        "quote_timestamp_ns": quote_ns,
+        "quote_age_ns": decision_ns - quote_ns,
+        "residual_reasons": blocked,
+    })
 
 
 def snapshot_bids(tape: PreparedOptionTape, snapshot_idx: int) -> Dict[str, float]:

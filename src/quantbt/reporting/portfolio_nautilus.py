@@ -86,7 +86,34 @@ def build_portfolio_nautilus_validation_report(
     target_diff = _target_units_diff(native_target, nautilus_target)
     position_report = build_portfolio_nautilus_position_report(native_result, nautilus_result)
     max_position_diff = _max_abs(position_report, "position_diff")
-    final_equity_diff = float(native_result.equity.iloc[-1] - nautilus_result.equity.iloc[-1])
+    native_equity, nautilus_equity = native_result.equity, nautilus_result.equity
+    nav_available = bool(len(native_equity) and len(nautilus_equity)
+                         and np.isfinite(native_equity).all() and np.isfinite(nautilus_equity).all())
+    calendars_match = (
+        native_equity.index.is_unique and nautilus_equity.index.is_unique
+        and native_equity.index.is_monotonic_increasing and nautilus_equity.index.is_monotonic_increasing
+        and native_equity.index.equals(nautilus_equity.index)
+    )
+    native_marks = native_result.closes.sort_index(axis=1)
+    nautilus_marks = nautilus_result.closes.sort_index(axis=1)
+    marks_available = bool(not native_marks.empty and not nautilus_marks.empty
+                           and np.isfinite(native_marks.to_numpy(dtype=float)).all()
+                           and np.isfinite(nautilus_marks.to_numpy(dtype=float)).all())
+    valuations_match = (
+        marks_available and calendars_match
+        and native_marks.index.equals(native_equity.index) and nautilus_marks.index.equals(nautilus_equity.index)
+        and native_marks.columns.equals(nautilus_marks.columns)
+        and np.array_equal(native_marks.to_numpy(dtype=float), nautilus_marks.to_numpy(dtype=float))
+    )
+    final_equity_diff = float(native_equity.iloc[-1] - nautilus_equity.iloc[-1]) if nav_available else None
+    max_equity_difference = None
+    first_equity_difference_at = None
+    if nav_available and calendars_match:
+        absolute_diff = (native_equity - nautilus_equity).abs()
+        max_equity_difference = float(absolute_diff.max())
+        outside = absolute_diff.index[absolute_diff > float(equity_tolerance)]
+        if len(outside):
+            first_equity_difference_at = outside[0].isoformat()
 
     checks = {
         "input_mode_is_portfolio_matrix": (nautilus_result.metadata or {}).get("input_mode") == "portfolio_matrix",
@@ -97,11 +124,15 @@ def build_portfolio_nautilus_validation_report(
         ),
         "fills_do_not_exceed_orders": filled_orders is not None and filled_orders <= nautilus_orders,
         "positions_within_tolerance": max_position_diff <= float(position_tolerance),
-        "final_equity_within_tolerance": abs(final_equity_diff) <= float(equity_tolerance),
+        "valuation_calendars_match": calendars_match,
+        "valuation_closes_match": valuations_match,
+        "equity_path_within_tolerance": max_equity_difference is not None and max_equity_difference <= float(equity_tolerance),
+        "final_equity_within_tolerance": final_equity_diff is not None and abs(final_equity_diff) <= float(equity_tolerance),
     }
     passed = all(bool(value) for value in checks.values())
+    evidence_available = nav_available and marks_available and nautilus_fills is not None
     return {
-        "status": "pass" if passed else "unavailable" if nautilus_fills is None else "diff",
+        "status": "pass" if passed else "diff" if evidence_available else "unavailable",
         "passed": bool(passed),
         "checks": checks,
         "expected_order_count": int(expected_orders),
@@ -109,7 +140,9 @@ def build_portfolio_nautilus_validation_report(
         "nautilus_fills": None if nautilus_fills is None else int(nautilus_fills),
         "max_abs_target_units_diff": float(target_diff),
         "max_abs_position_diff": float(max_position_diff),
-        "final_equity_diff": float(final_equity_diff),
+        "final_equity_diff": final_equity_diff,
+        "max_abs_equity_path_diff": max_equity_difference,
+        "first_equity_difference_at": first_equity_difference_at,
         "target_tolerance": float(target_tolerance),
         "position_tolerance": float(position_tolerance),
         "equity_tolerance": float(equity_tolerance),

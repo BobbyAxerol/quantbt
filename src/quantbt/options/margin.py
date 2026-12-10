@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from enum import Enum
 from operator import index
-from typing import Callable, Dict, Optional, Protocol, Tuple
+from typing import Callable, Dict, Mapping, Optional, Protocol, Tuple
 
 import pandas as pd
 
@@ -206,8 +206,9 @@ def liquidate_option_positions(
     fee_resolver: Optional[Callable[[Fill, OptionInstrumentSpec], Optional[OptionFeeResult]]] = None,
     quote_timestamp_ns: Optional[int] = None,
     valuation_marks: Optional[Dict[str, float]] = None,
+    _executable_quantities: Optional[Mapping[str, float]] = None,
 ) -> OptionLiquidationAudit:
-    """Liquidate all option positions with adverse bid/ask prices if breached."""
+    """Close eligible option quantities at adverse bid/ask prices if breached."""
     timestamp_ns = index(timestamp_ns)
     quote_ns = timestamp_ns if quote_timestamp_ns is None else index(quote_timestamp_ns)
     if quote_ns > timestamp_ns:
@@ -215,9 +216,10 @@ def liquidate_option_positions(
     validate_margin_requirement(margin_requirement, reporting_currency)
     finite_number(fee_rate, "liquidation fee_rate", minimum=0.0)
     bbo_marks = _marks_from_bbo(bid_prices, ask_prices)
+    marks = bbo_marks if valuation_marks is None else valuation_marks
     equity_before = ledger.equity(
         conversion_rates=conversion_rates,
-        marks=bbo_marks if valuation_marks is None else valuation_marks,
+        marks=marks,
         instruments=instruments,
         reporting_currency=reporting_currency,
     )
@@ -243,13 +245,15 @@ def liquidate_option_positions(
         instrument = instruments.get(symbol)
         if instrument is None:
             raise ValueError(f"missing instrument for {symbol}")
-        if position.qty > 0.0:
-            side = OrderSide.SELL
-            price = _positive_map_value(bid_prices, symbol, "bid")
-        else:
-            side = OrderSide.BUY
-            price = _positive_map_value(ask_prices, symbol, "ask")
         qty = abs(float(position.qty))
+        if _executable_quantities is not None:
+            available = finite_number(_executable_quantities.get(symbol, 0.), f"executable quantity for {symbol}", minimum=0.)
+            qty = min(qty, available)
+        if qty <= 1e-12:
+            continue
+        side = OrderSide.SELL if position.qty > 0.0 else OrderSide.BUY
+        prices = bid_prices if side is OrderSide.SELL else ask_prices
+        price = _positive_map_value(prices, symbol, "bid" if side is OrderSide.SELL else "ask")
         fee = qty * price * instrument.multiplier * float(fee_rate)
         fill = Fill(
             timestamp=int(timestamp_ns),
@@ -296,16 +300,19 @@ def liquidate_option_positions(
         )
     equity_after = preview.equity(
         conversion_rates=conversion_rates,
-        marks=bbo_marks,
+        marks=marks,
         instruments=instruments,
         reporting_currency=reporting_currency,
     )
-    ledger.cash = preview.cash
-    ledger.positions = preview.positions
-    ledger.fees = preview.fees
-    ledger.realized_pnl = preview.realized_pnl
-    ledger.margin_locked = dict.fromkeys(preview.margin_locked, 0.0)
-    ledger.events = preview.events
+    residual = {symbol: pos.qty for symbol, pos in preview.positions.items() if not pos.is_flat}
+    if fills_with_fees:
+        ledger.cash = preview.cash
+        ledger.positions = preview.positions
+        ledger.fees = preview.fees
+        ledger.realized_pnl = preview.realized_pnl
+        if not residual:
+            ledger.margin_locked = dict.fromkeys(preview.margin_locked, 0.0)
+        ledger.events = preview.events
     return OptionLiquidationAudit(
         breached=True,
         breach_reason="maintenance_margin_breach",
@@ -313,12 +320,16 @@ def liquidate_option_positions(
         maintenance_margin=float(margin_requirement.maintenance_margin),
         equity_after=float(equity_after),
         final_cash=dict(ledger.cash),
-        final_positions={symbol: pos.qty for symbol, pos in ledger.positions.items() if not pos.is_flat},
+        final_positions=residual,
         liquidation_orders=pd.DataFrame(rows),
         fills_with_fees=tuple(fills_with_fees),
         metadata={
             "venue_exact": margin_requirement.venue_exact,
-            "liquidation_sequence": "all_positions_adverse_bid_ask",
+            "liquidation_sequence": (
+                "all_positions_adverse_bid_ask" if _executable_quantities is None else "eligible_top_of_book"
+            ),
+            "liquidation_execution_status": "complete" if not residual else "partial" if fills_with_fees else "pending",
+            "residual_positions": residual,
             "fee_rate": float(fee_rate),
         },
     )

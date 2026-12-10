@@ -52,7 +52,9 @@ observable BBO quote
 `execute_option_package(...)` remains a snapshot quote simulator. Inside the
 backend its provisional cash guard is disabled, then reapplied from the exact
 fills and fee schedule that the `OptionLedger` commits. Rejected admission
-leaves cash, positions, fees, realized PnL, and ledger events unchanged.
+leaves cash, positions, fees, realized PnL, ledger events, and quote capacity
+unchanged. Fills share the bid or ask size of the same snapshot across legs
+and packages. A newer observed snapshot supplies its own capacity.
 
 Package debit and credit guards are denominated in `reporting_currency`.
 Passing another `package.metadata["guard_currency"]` fails closed in V1.1.
@@ -67,7 +69,11 @@ Passing another `package.metadata["guard_currency"]` fails closed in V1.1.
 Margin is evaluated after package admission, settlement, and every observable
 market snapshot. The configured valuation mark determines the maintenance
 breach. Liquidation buys at the ask and sells at the bid of the eligible
-snapshot. `result.liquidated` comes from committed liquidation fills.
+snapshot, subject to the configured quote age and the remaining side size.
+Liquidation leaves the unmatched quantity on the ledger and reports why it
+remains. The account blocks later packages once forced closeout starts.
+Residual maintenance breaches can retry on later eligible snapshots.
+`result.liquidated` comes from committed liquidation fills.
 The standalone `liquidate_option_positions()` helper uses midpoint valuation
 when `valuation_marks` is omitted. It rejects crossed quotes before posting
 and releases the option margin locks when it closes all positions.
@@ -114,8 +120,12 @@ result = endpoint.backtest(
 )
 ```
 
-Settlement before expiry, duplicate events, mismatched expiry provenance, and
-orders at or after expiry fail before financial state changes.
+Settlement before expiry, a source timestamp after posting, duplicate events,
+mismatched expiry provenance, and orders at or after expiry fail before
+financial state changes. Settlements with the same posting timestamp are
+applied together before the maintenance check and new packages at that
+timestamp. An expired position awaiting settlement is ineligible for quote
+execution.
 
 The legacy `settle_expired=True` alias maps to
 `legacy_last_tape_mark_research`. It is retained for compatibility, but result

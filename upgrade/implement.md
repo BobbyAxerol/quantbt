@@ -90370,3 +90370,58 @@ cặp wheel và capture. Trạng thái lượt rà là
 `AUDIT_REPRODUCED_REMEDIATION_OPEN`. Exit triển khai cho từng mục dùng
 oracle ở bảng và chạy lại roster chịu ảnh hưởng trên SHA/tree sửa.
 [Cleanup](../.maturin/next-07/option-lifecycle-target-audit-003/cleanup.json).
+
+<a id="next07-option-lifecycle-target-fixes-003"></a>
+
+#### NEXT-07 · Đóng bảy mục vòng đời options, NAV và funding intrabar · 2026-12-10
+
+**Goal và scope được duyệt.** Sửa trọn gói
+[lượt rà trên 72d4268](#next07-option-lifecycle-target-audit-003) từ
+`16e7e22fc543d7e260faef6f85816a91cdce7ee1`. OMA/Q121 sở hữu quota quote, liquidation, settlement
+và clock options. Q121/RI sở hữu đối chiếu NAV, Q121/OMA giữ funding
+intrabar. Kế thừa public route, cấu hình sản phẩm và ELF đã ghim.
+[Guide Q121 §§07–13](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-07) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Options](../docs/options_p0_containment.md) ·
+[Đối chiếu portfolio](../docs/portfolio_engine_v3.md#phase-11d---nautilus-validation) ·
+[OHLCV và intrabar](../docs/ohlcv_execution.md).
+
+| Mục | Exit trên cả hai bản cài |
+| --- | --- |
+| Quota options · OMA/Q121 | Ask size **1** cho đúng **1 lot** ở cùng snapshot, kể cả hai quyết định lệch **1 ns**. Hai chân atomic FOK không lấy được **2** từ size **1**. Quota còn nguyên sau khi gói bị reject và được nạp mới ở snapshot mới. Cache tái sử dụng tạo quota mới cho mỗi run. |
+| Liquidation options · OMA/Q121 | Ask size **0** giữ short **1** và NAV **96**. Ask size **0,25** chỉ đóng **0,25**, giữ short **0,75** và NAV **97,50** trước phí, **97,25** với phí liquidation **1%**. Ask size **1** đóng trọn. Ca order dùng **0,75** và closeout chỉ dùng **0,25** chứng minh chung một quota. |
+| Tuổi quote · OMA/Q121 | Quote tại **t** dùng được ở **t+5** và **t+10 ns** với ngưỡng **10 ns**. Ở **t+11 ns**, engine ghi breach, 0 fill và vị thế dư. Quote đủ điều kiện tại **t+11/t+12 ns** cho phép xử lý tiếp. |
+| Source settlement · OMA/Q121 | Receipt nguồn đúng cutoff ghi **−15**, NAV **187**. Nguồn ở **t+1 ns** cho posting khai **t** bị từ chối trước chuẩn bị tape. Giữ bộ kiểm chứng mã lỗi và trật tự kiểm cấu trúc đã ghim trước đó. |
+| Settlement cùng cutoff · OMA/Q121 | Hai vị thế OTM được quyết toán theo lô, payoff **0**, NAV **185**, không sinh fill thanh lý xen giữa. Đảo thứ tự input giữ cùng kết quả. Short đã hết hạn mà settlement tới sau **1 ns** giữ trạng thái chờ, 0 fill, rồi đóng theo receipt. |
+| Đối chiếu NAV · Q121/RI | Cùng lịch và close đạt `pass`. Ca đổi close ở giữa kỳ cho `diff`, ghi NAV lệch tối đa **50** trên fixture, **0,73** tại **2024-11-07 13:32 UTC** trên lát HMD. Trường hợp thiếu chứng cứ định giá ghi `unavailable`. |
+| Funding intrabar · Q121/OMA | Tape explicit rỗng có **0 event**. Tape rate **0** có **1 event** và signature riêng. Cả direct và prepared trên reference/Numba/Rust giữ cash đúng khi có khoản **1** từ đối chứng rate **0,01**. |
+
+**Nghiệm thu local · `LOCAL_PASS_SCOPED`.** Core SHA-256
+`650109d4501471b41a7dccab2a2890b6bbde453b7a5aea6bca50c2579b108d00` trùng giữa wheel trực tiếp và wheel dựng từ sdist.
+ELF giữ `4a99063d7324a861cff5ab9f1bb3239c9e3187ff2ca14fe3ed89f0b531487a1e`. Mỗi bản đạt
+**965/965 ca**, gồm **29 ca mới**. HMD giữ các biên nhận
+**173 fill**, **12.528 bar** của tám replay alpha và đạt **18** ca bracket
+cùng **4** ca leverage. Một lượt đối chiếu riêng kiểm đúng chênh NAV nội kỳ
+trên nến BTC thật.
+[Qualification](../.maturin/next-07/option-lifecycle-target-fixes-003/qualification.json) ·
+[JUnit direct](../.maturin/next-07/option-lifecycle-target-fixes-003/candidate-final/direct-controls.xml) ·
+[JUnit sdist](../.maturin/next-07/option-lifecycle-target-fixes-003/candidate-final/rebuilt-controls.xml) ·
+[HMD và NAV](../.maturin/next-07/option-lifecycle-target-fixes-003/candidate-final/direct-hmd_nav.json).
+
+Lượt đầu bộ rộng ghi **16** ca đỏ. Wheel nền tái hiện đúng **2** ca
+dùng kỳ vọng margin cũ. Cập nhật oracle theo công thức đã nghiệm thu,
+gồm short floor đổi đơn vị một lần và spread test dùng vốn **17.000**,
+equity sau chi phí **16.970**, IM **17.000**. Với 14 ca còn lại, giữ helper
+kiểm cấu trúc byte-pinned và kiểm availability tại ingress trước tape.
+[JUnit lượt đầu](../.maturin/next-07/option-lifecycle-target-fixes-003/candidate/direct-controls.xml) ·
+[Đối chứng wheel nền](../.maturin/next-07/option-lifecycle-target-fixes-003/historical/baseline-controls.json).
+
+**Budget và cleanup.** Một slot `primus-build`, hai vai trò cài offline,
+240 giây/lượt, 1 GiB tăng thêm, dự phòng 5 GiB và 100.000 inode. Thu hồi
+ba scratch đã kiểm tiến trình, thêm **260.665.344 byte**
+và **14.541 inode** trống. Xác minh
+**139 tệp**, source, wheel/sdist, ELF và capture HMD.
+Bảy mục đóng trên scope khớp BBO và lịch mô phỏng. Venue depth động
+và CI theo SHA/tree giữ cổng xác nhận riêng.
+[Inventory](../.maturin/next-07/option-lifecycle-target-fixes-003/inventory.json) ·
+[Cleanup](../.maturin/next-07/option-lifecycle-target-fixes-003/cleanup.json).

@@ -118,17 +118,19 @@ def test_nautilus_option_spread_preserves_post_cost_margin_rejection(linear_opti
     chain, registry = linear_option_chain_registry
     package = vertical(TS0, "BTC-C100.TEST", "BTC-C110.TEST", package_id="call-vertical")
 
+    # The long mark adds 2000 USD and the short floor adds 15000 USD.
+    # Crossing both quotes costs 30 USD versus their marks.
     validation = validate_option_packages_with_nautilus(
         chain=chain,
         instruments=registry,
         packages=[package],
-        native_config=NativeOptionConfig(account=AccountConfig(initial_capital=20_000.0),
-            initial_balances={"USD": 20_000.0}, reporting_currency="USD"),
+        native_config=NativeOptionConfig(account=AccountConfig(initial_capital=17_000.0),
+            initial_balances={"USD": 17_000.0}, reporting_currency="USD"),
         settlement_events=[
             {
                 "symbol": "BTC-C100.TEST",
                 "timestamp_ns": EXPIRY,
-                "settlement_price": 120_000.0,
+                "settlement_price": 117_000.0,
             }
         ],
     )
@@ -139,10 +141,10 @@ def test_nautilus_option_spread_preserves_post_cost_margin_rejection(linear_opti
     package_row = result.packages_report.iloc[0]
     assert package_row["status"] == "rejected"
     assert package_row["reject_reason"] == "POST_COST_MARGIN"
-    assert package_row["preflight_initial_margin"] == 32_000.0
-    assert package_row["preflight_equity"] == 19_970.0
+    assert package_row["preflight_initial_margin"] == 17_000.0
+    assert package_row["preflight_equity"] == 16_970.0
     assert result.fills_report.empty
-    assert list(result.equity) == [20_000.0] * len(result.equity)
+    assert list(result.equity) == [17_000.0] * len(result.equity)
     assert result.settlements_report.iloc[0]["cashflow"] == 0.0
     assert not {"quantity", "fill_price", "fee"} & set(validation.component_parity_report["component"])
 

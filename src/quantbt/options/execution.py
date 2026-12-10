@@ -64,12 +64,38 @@ class OptionPackageExecutionResult:
 
 
 @dataclass
+class OptionQuoteDepth:
+    """Remaining side size for the current observed snapshot of a run."""
+
+    tape: PreparedOptionTape
+    _used: dict[tuple[int, OrderSide], float] = field(default_factory=dict)
+    _snapshot: Optional[int] = None
+
+    def select(self, snapshot: int) -> None:
+        if snapshot != self._snapshot:
+            self._used.clear()
+            self._snapshot = snapshot
+
+    def copy(self) -> "OptionQuoteDepth":
+        return OptionQuoteDepth(self.tape, self._used.copy(), self._snapshot)
+
+    def remaining(self, row: int, side: OrderSide) -> float:
+        sizes = self.tape.ask_size if side is OrderSide.BUY else self.tape.bid_size
+        return max(0., float(sizes[row]) - self._used.get((row, side), 0.))
+
+    def consume(self, row: int, side: OrderSide, quantity: float) -> None:
+        key = (row, side)
+        self._used[key] = self._used.get(key, 0.) + quantity
+
+
+@dataclass
 class _ExecutionState:
     cash: float
     positions: Dict[str, float]
+    depth: OptionQuoteDepth
 
     def copy(self) -> "_ExecutionState":
-        return _ExecutionState(cash=float(self.cash), positions=dict(self.positions))
+        return _ExecutionState(self.cash, self.positions.copy(), self.depth.copy())
 
 
 @dataclass(frozen=True)
@@ -135,12 +161,13 @@ def execute_option_package(
     config: Optional[OptionExecutionConfig] = None,
     positions: Optional[Dict[str, float]] = None,
     compiled_orders: Optional[Tuple[OrderIntent, ...]] = None,
+    _quote_depth: Optional[OptionQuoteDepth] = None,
 ) -> OptionPackageExecutionResult:
     """Execute one option package against the latest observable tape snapshot."""
     cfg = config or OptionExecutionConfig()
     for symbol, qty in (positions or {}).items():
         finite_number(qty, f"positions[{symbol}]")
-    state = _ExecutionState(cash=float(cfg.initial_cash), positions=dict(positions or {}))
+    state = _ExecutionState(float(cfg.initial_cash), dict(positions or {}), _quote_depth or OptionQuoteDepth(tape))
     orders = tuple(compiled_orders) if compiled_orders is not None else compile_option_package_orders(package)
     if any(int(order.timestamp) != int(package.timestamp_ns) for order in orders):
         raise ValueError("compiled option orders must retain the package decision timestamp")
@@ -166,17 +193,20 @@ def _execute_atomic_all_or_none(
     state: _ExecutionState,
 ) -> OptionPackageExecutionResult:
     trial = state.copy()
-    evaluations = [_evaluate_order(order, tape, cfg, trial, package.package_id) for order in orders]
+    evaluations = []
+    fills = []
+    for order in orders:
+        ev = _evaluate_order(order, tape, cfg, trial, package.package_id)
+        evaluations.append(ev)
+        if ev.fill is not None:
+            _apply_evaluation(trial, ev)
+            fills.append(ev.fill)
     all_full = all(row.row["status"] == "filled" for row in evaluations)
     guard_ok, guard_reason = _package_cash_guard(package, evaluations, cfg)
     if not all_full or not guard_ok:
         reason = guard_reason or "atomic_all_or_none_unfilled_leg"
         rows = [_rejected_row(ev.row, reason) for ev in evaluations]
         return _final_result(package, cfg, state, state, [], rows, "rejected", reason)
-    fills = []
-    for ev in evaluations:
-        _apply_evaluation(trial, ev)
-        fills.append(ev.fill)
     return _final_result(package, cfg, state, trial, fills, [ev.row for ev in evaluations], "filled", "")
 
 
@@ -329,7 +359,7 @@ def _evaluate_order(
     fill_price, liquidity, fillable, reason = _fill_price(order, tape, row_index, cfg)
     if not fillable:
         return _OrderEvaluation(None, _row_from_order(package_id, order, tape, row_index, cfg, 0.0, 0.0, "open", reason, liquidity), 0.0, 0.0)
-    available = _available_qty(order, tape, row_index)
+    available = state.depth.remaining(row_index, order.side)
     fill_qty = min(float(order.qty), available)
     residual = float(order.qty) - fill_qty
     if fill_qty <= 0.0:
@@ -409,10 +439,6 @@ def _fill_price(
     return limit, LiquiditySide.MAKER, False, "limit_not_touched"
 
 
-def _available_qty(order: OrderIntent, tape: PreparedOptionTape, row_index: int) -> float:
-    return finite_number(tape.ask_size[row_index] if order.side is OrderSide.BUY else tape.bid_size[row_index], "top of book size", minimum=0.0)
-
-
 def _find_row_index(tape: PreparedOptionTape, rows: slice, symbol: str) -> Optional[int]:
     for idx in range(rows.start, rows.stop):
         if tape.instrument_id[idx] == symbol:
@@ -427,6 +453,7 @@ def _apply_evaluation(state: _ExecutionState, evaluation: _OrderEvaluation) -> N
     qty = finite_number(state.positions.get(evaluation.fill.symbol, 0.0) + evaluation.position_delta, "execution.position")
     state.cash = cash
     state.positions[evaluation.fill.symbol] = qty
+    state.depth.consume(evaluation.fill.metadata["option_row_index"], evaluation.fill.side, evaluation.fill.qty)
 
 
 def _package_cash_guard(
