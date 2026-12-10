@@ -90178,3 +90178,90 @@ Các claim venue và lịch thực dùng sổ authority tương ứng. Gói CI d
 SHA/tree trong biên nhận commit local và có cổng duyệt riêng.
 [Cleanup](../.maturin/next-07/post-dual-touch-contract-fixes-001/cleanup.json) ·
 [Commit](../.maturin/next-07/post-dual-touch-contract-fixes-001/commit.json).
+
+<a id="next07-independent-endpoint-domain-audit-002"></a>
+
+#### NEXT-07 · Rà options, portfolio Nautilus và đồng hồ funding · 2026-12-10
+
+**Goal và phạm vi.** Quét lại các endpoint công khai trên ứng viên đã đóng
+tám nhóm ở lượt trước. Ghim source `ab15b117dbe53996d6abf30d01c90e3379c8d265`,
+tree `21deb38fe6350f0fab929ee58b6efe36ccf420cc`. Đối chiếu lineage Q121
+`95d4679`, RI `3000958`, OMA `26aaa56` và MAC `f83590b` theo merge base
+trong inventory. Dùng hai bản cài offline độc lập, wheel trực tiếp và wheel
+dựng từ sdist. Hai wheel có cùng Core
+`7fdf947f0420b97fa5467b5143d4bfc46ff4a85f4658a97967b11f429afcb915`
+và cùng ELF
+`4a99063d7324a861cff5ab9f1bb3239c9e3187ff2ca14fe3ed89f0b531487a1e`.
+Test bám route options, portfolio, event V4/V5, intrabar và BAR1M. Đối chiếu
+từng fill, phí, vị thế, NAV và clock với phép tính độc lập. Dùng lại capture
+HMD OKX/Binance được lập qua SDK `0.1.0rc13` và alpha đóng băng của Bobby.
+[Inventory](../.maturin/next-07/independent-endpoint-domain-audit-002/inventory.json) ·
+[Guide Q121 §§07–13](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-07) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Hợp đồng options](../docs/options_p0_containment.md#margin-and-liquidation) ·
+[Portfolio với Nautilus](../docs/portfolio_engine_v3.md#phase-11d---nautilus-validation) ·
+[Đồng hồ OHLCV](../docs/ohlcv_execution.md) ·
+[ExecutionPlan](../docs/architecture/execution-plan.md).
+
+**Phát hiện · `AUDIT_REPRODUCED_REMEDIATION_OPEN`.** Mỗi hàng giữ trạng thái
+`OPEN` đến khi phép thử đóng đạt trên ứng viên sửa. Hai hàng hợp đồng
+portfolio là các sai lệch quan sát được ở profile close-bar có validation
+`diff`. Owner cần chốt hành vi rõ cho từng profile trước khi nâng claim.
+
+| Phạm vi, owner và route | Quan sát và đối chứng | Exit sửa cần có |
+| --- | --- | --- |
+| P1 · OMA/Q121 options · `QuantBTEndpoint.options()` | Short **1 @100**, cash trước giao dịch **102**. Mark **106** cho equity **96** dưới MM **100,7** nhưng BBO **100/100** khiến engine giữ vị thế vì xét lại theo midpoint. Chỉ đổi ask lên **104**, engine mua thanh lý ở **104**, cash **98**. Đối chứng mark **102** khỏe. | Ghim một quyết định theo mark và clock. Dùng BBO để định giá fill. Ca breach mua **1 @100**, đóng vị thế và còn cash **102**. Kiểm ca khỏe, cơ chế tắt liquidation, phí, quote đến muộn và ledger. [Authority](../src/quantbt/options/authority.py#L24) · [Helper](../src/quantbt/options/margin.py#L195) |
+| P1 · OMA/Q121 options · SDK `liquidate_option_positions()` | BBO chéo **20/16** được dùng để mua **1 @16**, cash **14**. BBO hợp lệ **17/19** mua **1 @19**, cash **11**. Ở cùng bid/ask hợp lệ, quote thuộc tương lai bị từ chối và ledger nguyên vẹn. | Từ chối quote chéo trước mutation trên SDK. Kiểm nhiều vị thế và giữ nguyên toàn bộ cash, phí, reserve, event khi một quote lỗi. Đối chứng quote hợp lệ thu phí **0,19**, cash **10,81**. [BBO](../src/quantbt/options/margin.py#L351) |
+| P2 · OMA/Q121 options · SDK `OptionLedger` | Sau lần đóng hợp lệ SDK báo flat, cash **11**, nhưng `margin_locked[USD]` vẫn **18**. Tính IM trên ledger flat cho **0**. | Cập nhật hoặc giải phóng margin thuộc quyết định closeout trong cùng commit ledger. Kiểm reserve theo đồng tiền, báo cáo đối soát và ca từ chối bất biến. [Liquidation commit](../src/quantbt/options/margin.py#L292) |
+| P1 · Q121/MAC portfolio · `portfolio(backend="nautilus")` close-bar | Vốn **102**, gross **300**. Native portfolio chặn ở **1x** và mở **3 lot** ở **20x**. Nautilus mở **3 lot** với cả hai khai báo và cho cùng NAV **131,8866**. Nến HMD thực tái hiện **0,03 lot**, gross **2.243,913** trên vốn **200**. Hai cấu hình cùng ra NAV **198,41233172**. | Gắn leverage yêu cầu vào risk owner thực hoặc chặn profile thiếu authority ở preflight. Kiểm 1x chặn, 20x nhận khi vượt IM và model cho phép. Kết quả phân biệt requested và effective. Lặp đối chứng trên nến thật cùng phí, và giữ kiểm envelope riêng của Candle V1/V2. [Adapter](../src/quantbt/endpoint.py#L4952) · [Native venue](../src/quantbt/adapters/nautilus/backend.py#L288) |
+| Hợp đồng · Q121/MAC portfolio · `market_neutral` close-bar | Target **+1/−1**, lot step **1/2**. Nautilus để lại long **1/0**, chốt NAV **1.029,9586**. Native giữ flat **1.000**. Đổi riêng lot step của chân short về **1**, cả hai chân khớp. | Khai hành vi khi lượng tử hóa làm rơi một chân ở cutoff. Kiểm reject hoặc xử lý rebalance theo cả nhóm với oracle **flat** ở profile yêu cầu neutral, và công bố residual trong profile cho phép best-effort. Kiểm đối chứng có đủ cả hai chân. [Portfolio binding](../src/quantbt/endpoint.py#L4824) |
+| Hợp đồng · Q121/MAC portfolio · target còn hiệu lực sau refusal | Target long **1** liên tiếp. Notional tối thiểu **150**, close **100 → 160**. Native mua **1 @160**, bán **1 @180**, NAV **1.020**. Nautilus không sinh lượt thử mới và giữ **1.000**. Chỉ trì hoãn lúc phát target đến close **160**, Nautilus nhận hai lệnh và NAV **1.019,9388** sau phí. | Ghim chính sách target liên tục theo profile hoặc khai báo transition-only. Kiểm target giữ nguyên, bỏ target, partial, điểm target trở nên đủ điều kiện và giờ khớp. [Target order compiler](../src/quantbt/endpoint.py#L7054) |
+| P2 · Q121/RI readback · `portfolio_nautilus_validation_report` | Cùng ca min-notional, ledger và `fills_count` có **0**, report xuất **2 fill** vì lấy số lệnh đầu vào. Ca đặt target mới thật sự có **2 fill**. | Dùng actual fill count, phân biệt chứng cứ không khả dụng và zero. Kiểm ca reject, ca thiếu retention, ca hai fill và readback archive. [Report](../src/quantbt/reporting/portfolio_nautilus.py#L42) |
+| P2 · Q121/RI funding · `FundingEventRates` V4/V5 | Runtime Python/Rust và direct/prepared đều nhận xung đột giữa receipt 0 ở **07:00** từ frame và event 0 ở **08:00** trong request. Cùng clock **08:00** đạt, xung đột rate khác 0 bị chặn. Trong tape riêng khai đúng một kỳ **08:00**, report còn ghi receipt 0 ở **16:00**. Tape explicit rỗng cũng sinh hai receipt 0. | Giữ danh tính event, kiểm đúng mask khi có hai nguồn. Tape explicit rỗng có 0 receipt, tape sparse có đúng event đã khai. Giữ schedule cho input legacy và dòng tiền đối chứng **10/20**. Kiểm Python/Rust, direct/prepared, feed disable và audit. [Funding ingress](../src/quantbt/preparation/native_event.py#L236) |
+
+[Case direct](../.maturin/next-07/independent-endpoint-domain-audit-002/direct-public_verified.json) ·
+[Case dựng từ sdist](../.maturin/next-07/independent-endpoint-domain-audit-002/rebuilt-public_verified.json) ·
+[Lịch funding](../.maturin/next-07/independent-endpoint-domain-audit-002/direct-funding_schedule.json).
+
+**Đối chứng trên giá thật.** Cả hai vai trò wheel chạy 8 lượt alpha đã
+đóng băng, gồm 1h/2h trên 14 ngày và 1m hai path trên hai ngày, tổng
+**173 fill** và **12.528 bar mỗi vai trò**. Ledger Decimal tính lại phí,
+funding theo proxy của alpha, vị thế và NAV từng bar từ dữ liệu close HMD.
+Sai số NAV tuyệt đối tối đa **1,89 × 10⁻¹⁰**. Bốn ca bỏ một phút từ feed
+hourly hoặc feed execution đều bị chặn trước khi tạo engine. Capture HMD
+có hash
+`7bf697229b2d3064e02a6a3314fb8451b19efa6964bdcf1734bf819a98dac1e3`.
+
+Trong phút Binance BTC lúc **2024-11-07 13:31 UTC**, Open **74.797**,
+High **74.816,5**, Low **74.740,6**, Close **74.813,6**. Gắn bracket
+entry ở Open, TP **74.798**, SL **74.796**. Cả **18 ca** intrabar
+reference/Numba/Rust direct/prepared, event V4 Python/Rust và Nautilus
+Candle V1/V2 đạt đường đã khai. OHLC đóng tại TP. OLHC đóng tại mức SL
+trên QuantBT, tại quote **74.740,6** trên Nautilus vertex. Mỗi ca có
+đúng một exit, vị thế flat và phí/NAV đúng theo từng mô hình. Đây là hai
+kịch bản trên cùng nến 1m, với metadata `DECLARED_MODEL_ONLY`.
+[Alpha và HMD](../.maturin/next-07/independent-endpoint-domain-audit-002/direct-alpha_actual_v2.json) ·
+[Nến BTC và leverage](../.maturin/next-07/independent-endpoint-domain-audit-002/direct-observed_minute_v3.json).
+
+**Exit rà soát local.** Mỗi wheel đạt **658/658 ca** trong 20 file test,
+gồm OCO same-bar, FOK, working stop, depth, triangle, BAR1M với restore,
+hedge pooling, funding, APF và QMS. Hai vai trò cho số liệu giống nhau
+trên cả probe và alpha. Roster hồi quy mất khoảng 110 giây mỗi vai trò,
+RSS lớn nhất **665.596 KiB**. Lượt đầu và cả ca fixture vertex có vốn
+dưới envelope được giữ trong biên nhận. Ngân sách một slot
+`primus-build`, hai vai trò, 240 giây mỗi probe, 512 MiB tăng thêm,
+dự phòng 5 GiB và 100.000 inode. Exit dựa trên artifact đã ghim và các
+profile đã chạy.
+[Biên nhận tổng hợp](../.maturin/next-07/independent-endpoint-domain-audit-002/qualification.json) ·
+[JUnit direct](../.maturin/next-07/independent-endpoint-domain-audit-002/direct-controls.xml) ·
+[JUnit sdist](../.maturin/next-07/independent-endpoint-domain-audit-002/rebuilt-controls.xml) ·
+[Phép kiểm lưu giữ](../.maturin/next-07/independent-endpoint-domain-audit-002/verify.py).
+
+**Cleanup và hành động kế tiếp.** Thu hồi đúng scratch bất hoạt, quan
+sát thêm **61.308.928 byte** và **2.346 inode** trống, xác minh hash
+**82 tệp** trong lane cùng source, ảnh cài, alpha và capture dùng lại.
+Gói sửa kế tiếp cần owner chốt hai hành vi portfolio, triển khai trên
+route hiện có và ghi lại từng exit. Đóng debt bằng đối chứng với oracle
+trên hai wheel, kiểm lỗi bất biến, rollback theo artifact và các test
+chịu ảnh hưởng. Việc nghiệm thu CI gắn với SHA/tree của ứng viên sửa.
+[Cleanup](../.maturin/next-07/independent-endpoint-domain-audit-002/cleanup.json).
