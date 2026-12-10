@@ -86678,8 +86678,8 @@ và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#ma
 và được Bobby duyệt ma trận. P01-01–05 ở `REVIEWED_EXIT` trên runtime
 `8e56e2a`. Bobby đã duyệt P02–P06 trong Goal `mac-v05-standalone-gate-s`.
 P02–P06 đạt local và Bobby đã duyệt Gate S. Bobby đã duyệt Gate P
-sau P07–P08. Goal `mac-v05-p09-p14-pre-ci` đang chạy P09. P10–P14
-đã duyệt theo phụ thuộc và scope local trước CI. Các kết quả kế
+sau P07–P08. P09 đã đạt local và Goal `mac-v05-p09-p14-pre-ci`
+đang chạy P10. P11–P14 đã duyệt theo phụ thuộc và scope local trước CI. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87410,7 +87410,7 @@ Bằng chứng Gate S được giữ và kiểm lại trên các roster standalo
 PF01–PF09 được chạy lại qua corpus P07, PF10 qua actual closeout.
 Phạm vi và debt ghi theo từng route. Full BAR1M tiếp tục opt-in.
 Bobby đã duyệt Gate P trên đúng SHA/tree và bật Goal P09–P14.
-P09 đang thực hiện. CI và phát hành theo cổng riêng.
+P09 đã đạt local. CI và phát hành theo cổng riêng.
 [Phê duyệt Gate P](../docs/upgrades/mac-v0.5/gate-p/exit_review.json).
 [Gói duyệt Gate P](../docs/upgrades/mac-v0.5/gate-p/phase_review.md) ·
 [Biên nhận và scope](../docs/upgrades/mac-v0.5/gate-p/receipt.json).
@@ -87454,6 +87454,19 @@ qua review. [Guide P09](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE
 [Callback owner adapter](../src/quantbt/backends/financial_order_adapter.py) ·
 [Checkpoint stream](../src/quantbt/backends/financial_stream_adapter.py) ·
 [Prepared session](../src/quantbt/engine_spi/protocol.py).
+
+**Biên nhận P09 · `LOCAL_PASS_SCOPED` · 2026-12-10.** Source
+`16af3e773394b7c02af683b77551974283d8507b`, tree
+`cdfcf31a65f796343914dc187663f5f0753c94a5`. Hai vai trò installed đạt
+**177/177** mỗi wheel. Scope chọn audited native-currency stream, một
+tài khoản linear gross và `SEQUENTIAL_FEEDBACK`. Single-alpha khớp
+standalone đến từng audit row, gồm partial 3/4, cancel phần dư, funding
+−3, hai phí 2, exit 3 @110 và NAV **1.023**. Checkpoint t13 giữ đúng
+receipt đang chờ và quyền sở hữu lệnh. Preflight từ chối các tuple ngoài
+scope trước mutation. P10 nối actual resources và pending margin qua
+cùng native owner. Cleanup đối chiếu **82** tệp và thu **142.028.800** byte.
+[Review P09](../docs/upgrades/mac-v0.5/p09/phase_review.md) ·
+[Receipt](../docs/upgrades/mac-v0.5/p09/receipt.json).
 
 <a id="mac-v05-p10"></a>
 
