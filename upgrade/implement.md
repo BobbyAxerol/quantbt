@@ -86677,7 +86677,8 @@ P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal)
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
 và được Bobby duyệt ma trận. P01-01–05 ở `REVIEWED_EXIT` trên runtime
 `8e56e2a`. Bobby đã duyệt P02–P06 trong Goal `mac-v05-standalone-gate-s`.
-P02–P06 đạt local và Gate S đang đối chiếu lại ứng viên cuối. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
+P02–P06 đạt local và ứng viên Gate S đang chờ Bobby duyệt.
+P07–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87267,7 +87268,7 @@ OHLC/OLHC. Inverse, expiry và options theo native product contract.
 QuantLib 1.44 đối chiếu bốn ô Black-76 mỗi vai trò. R4 triangle đạt
 1.000,98 USDT khi sweep hoàn tất, hoặc giữ 900 USDT + 99 B khi chân
 cuối thiếu thanh khoản. Atomic có rollback/restore riêng. Cleanup thu
-hồi 231.092.224 byte. Gate S đang rebind receipt P00–P04 vào artifact này.
+hồi 231.092.224 byte. Gate S đã đối chiếu lại receipt P00–P04 vào artifact này.
 [Review P06](../docs/upgrades/mac-v0.5/p06/phase_review.md) · [Receipt P06](../docs/upgrades/mac-v0.5/p06/receipt.json).
 
 <a id="mac-v05-gate-s-approval"></a>
@@ -87308,6 +87309,18 @@ bằng chứng không thể thay bằng oracle tương đương theo guide, ghi 
 điều kiện đóng và kết quả các ô đã chạy. Gate S giữ trạng thái mở.
 Bàn giao SHA/tree và hồ sơ để maintainer duyệt Gate S. P07–P08, CI hosted
 và phát hành theo các gói riêng.
+
+**Gate S · Ứng viên trình duyệt · 10/12/2026.** Source `de3a63d`, tree
+`f211c2445699c02afc1b5f599751f4862fb06804`. Hai core role dùng hash
+`6a0bbb49…`, cùng ELF `493d7c50…` và ABI `full-command-v1`.
+Mỗi vai trò đạt **2.003 ca pytest riêng biệt**, thêm 72 ca order
+standalone archive, 8 ca BTC 1m, 10 ca R4 identity, 2 ca R4 triangle
+và 4 ca QuantLib. Cổng cấu trúc archive nối đủ 37 nhóm P00–P06.
+P0/P1 bắt buộc trong scope có biên nhận đạt. Các claim mở rộng giữ
+owner và authority trong review. Tổng cleanup thu hồi 833.470.464
+byte. Trình maintainer duyệt Gate S trên đúng SHA/tree trước P07.
+[Review Gate S](../docs/upgrades/mac-v0.5/gate-s/phase_review.md) ·
+[Receipt Gate S](../docs/upgrades/mac-v0.5/gate-s/receipt.json).
 
 <a id="mac-v05-p07"></a>
 
