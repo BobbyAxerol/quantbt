@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 from enum import Enum
+from operator import index
 from typing import Callable, Dict, Optional, Protocol, Tuple
 
 import pandas as pd
@@ -136,11 +137,17 @@ def calculate_option_margin(
         mark = _positive_map_value(marks, symbol, "mark")
         conversion = _conversion_rate(instrument.premium_currency, rates, reporting_currency)
         qty = finite_number(position.qty, f"position qty for {symbol}")
-        abs_qty = abs(qty)
         long_value = max(qty, 0.0) * mark * instrument.multiplier * conversion
         short_abs_value = max(-qty, 0.0) * mark * instrument.multiplier * conversion
         underlying = _underlying_price(instrument, underlying_prices)
-        underlying_notional = abs_qty * underlying * instrument.multiplier * _conversion_rate(instrument.quote_currency, rates, reporting_currency)
+        short_floor = 0.0
+        if qty < 0.0 and cfg.model in (
+            OptionMarginModel.STANDARD_VENUE_APPROX, OptionMarginModel.SCENARIO_PM_APPROX,
+        ):
+            # Underlying prices are in quote currency. Scenario PnL and
+            # premium values below use the separate premium currency.
+            quote_conversion = _conversion_rate(instrument.quote_currency, rates, reporting_currency)
+            short_floor = -qty * underlying * instrument.multiplier * quote_conversion * cfg.short_option_margin_rate
         if cfg.model is OptionMarginModel.NO_MARGIN_RESEARCH:
             requirement = 0.0
             reason = "research_no_margin"
@@ -148,10 +155,13 @@ def calculate_option_margin(
             requirement = long_value * cfg.long_option_margin_rate
             reason = "long_premium_only"
         elif cfg.model is OptionMarginModel.STANDARD_VENUE_APPROX:
-            requirement = long_value * cfg.long_option_margin_rate + max(short_abs_value, underlying_notional * cfg.short_option_margin_rate)
-            reason = "standard_short_notional_approx"
+            requirement = long_value * cfg.long_option_margin_rate + max(short_abs_value, short_floor)
+            reason = "standard_short_notional_approx" if qty < 0.0 else "long_premium_only"
         elif cfg.model is OptionMarginModel.SCENARIO_PM_APPROX:
-            requirement = _scenario_requirement(position_qty=qty, mark=mark, underlying=underlying, instrument=instrument, cfg=cfg, conversion=conversion)
+            requirement = _scenario_requirement(
+                position_qty=qty, mark=mark, underlying=underlying, instrument=instrument,
+                cfg=cfg, conversion=conversion, short_floor=short_floor,
+            )
             reason = "scenario_pm_approx"
         else:
             raise ValueError(f"unsupported margin model: {cfg.model}")
@@ -197,6 +207,10 @@ def liquidate_option_positions(
     quote_timestamp_ns: Optional[int] = None,
 ) -> OptionLiquidationAudit:
     """Liquidate all option positions with adverse bid/ask prices if breached."""
+    timestamp_ns = index(timestamp_ns)
+    quote_ns = timestamp_ns if quote_timestamp_ns is None else index(quote_timestamp_ns)
+    if quote_ns > timestamp_ns:
+        raise ValueError("liquidation quote_timestamp_ns must be at or before the decision timestamp")
     validate_margin_requirement(margin_requirement, reporting_currency)
     finite_number(fee_rate, "liquidation fee_rate", minimum=0.0)
     equity_before = ledger.equity(
@@ -246,7 +260,7 @@ def liquidate_option_positions(
             metadata={
                 "liquidation": True,
                 "adverse_bid_ask": True,
-                "quote_timestamp_ns": int(timestamp_ns if quote_timestamp_ns is None else quote_timestamp_ns),
+                "quote_timestamp_ns": quote_ns,
                 "decision_timestamp_ns": int(timestamp_ns),
                 "effective_timestamp_ns": int(timestamp_ns),
             },
@@ -315,6 +329,7 @@ def _scenario_requirement(
     instrument: OptionInstrumentSpec,
     cfg: OptionMarginConfig,
     conversion: float,
+    short_floor: float,
 ) -> float:
     if position_qty >= 0.0:
         return abs(position_qty) * mark * instrument.multiplier * conversion * cfg.long_option_margin_rate
@@ -324,8 +339,7 @@ def _scenario_requirement(
         shocked_mark = max(mark * (1.0 + abs(float(shock)) * underlying / max(underlying, 1e-12)), 0.0)
         pnl = float(position_qty) * (shocked_mark - base_value) * instrument.multiplier * conversion
         worst_loss = max(worst_loss, -pnl)
-    floor = abs(position_qty) * underlying * instrument.multiplier * conversion * cfg.short_option_margin_rate
-    return max(worst_loss, floor)
+    return max(worst_loss, short_floor)
 
 
 def _underlying_price(instrument: OptionInstrumentSpec, underlying_prices: Dict[str, float]) -> float:

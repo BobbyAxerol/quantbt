@@ -69,6 +69,12 @@ market snapshot. A maintenance breach can liquidate open options at the
 adverse bid/ask. `result.liquidated` is derived from those committed
 liquidation fills, rather than inferred from final equity.
 
+The approximate short margin floor uses underlying notional in quote
+currency, converted once to reporting currency. Premium and scenario loss
+use the instrument's premium currency. Long-side margin follows the
+configured long premium rate. When supplied, a liquidation quote timestamp
+must be at or before the decision timestamp.
+
 Useful evidence:
 
 ```python

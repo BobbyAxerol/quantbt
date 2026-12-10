@@ -14,7 +14,7 @@ from .generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT, CHRON
 
 EVENT_LIFECYCLE_V4_CHRONOLOGICAL = "event_lifecycle_v4_chronological"
 CHRONOLOGICAL_CONTRACT_IDS=frozenset((EVENT_LIFECYCLE_V4_CHRONOLOGICAL,'event_lifecycle_v5_close_chronological'))
-FOK_REPLACE_CAPABILITY = "native_event_chronological_fok_replace_v1"
+FOK_REPLACE_CAPABILITY = "native_event_chronological_fok_replace_v2"
 
 
 def requires_fok_replace_capability(commands):

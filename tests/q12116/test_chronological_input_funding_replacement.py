@@ -13,7 +13,10 @@ from quantbt.backends._native_event_rust import RustReactiveSessionAdapter
 from quantbt.core.bar_input_stream import BarInputPolicyV1
 from quantbt.core.candle_capacity import CandleFillCapacityV1
 from quantbt.core.constraints import QuantityConstraints
-from quantbt.core.event import REJECT_FOK_INSUFFICIENT_QUANTITY
+from quantbt.core.event import (
+    REJECT_FOK_INSUFFICIENT_QUANTITY, REJECT_INSUFFICIENT_MARGIN,
+    REJECT_MIN_NOTIONAL_AT_FILL, REJECT_UNKNOWN_ORDER,
+)
 from quantbt.core.funding_clock import FundingEventRates
 from quantbt.core.orders import OrderAction, OrderActivationPolicy, OrderCommand
 from quantbt.core.preprocessor import PreparedMarketArrays
@@ -171,12 +174,37 @@ def test_prepared_funding_rejects_two_disagreeing_sources(runtime, clock, confli
     market = endpoint(runtime, clock, use_funding=True, funding_rate=conflict)
     with pytest.raises(ValueError, match="conflicts with prepared funding"):
         prepared_result(market, data, reversal())
+    with pytest.raises(ValueError, match="conflicts with frame funding"):
+        market.simulate(data=data, order_commands=reversal(), symbols=[SYMBOL])
 
     # The data owns the rates when the endpoint omits funding_rate.
     embedded = prepared_result(endpoint(runtime, clock, use_funding=True), data, reversal())
     assert float(embedded.funding.sum()) == pytest.approx(-1.65 if clock is ChronologicalOHLCV1 else 3.3)
+    raw = endpoint(runtime, clock, use_funding=True).simulate(data=data, order_commands=reversal(), symbols=[SYMBOL])
+    pd.testing.assert_series_equal(raw.funding, embedded.funding, check_freq=False)
+    pd.testing.assert_series_equal(raw.equity, embedded.equity, check_freq=False)
+    assert completed_outcome_metrics(raw)["status"] == "available"
     disabled = prepared_result(endpoint(runtime, clock, use_funding=False, funding_rate=conflict), data, reversal())
     assert float(disabled.funding.sum()) == 0.
+    raw_disabled = endpoint(runtime, clock, use_funding=False, funding_rate=conflict).simulate(
+        data=data, order_commands=reversal(), symbols=[SYMBOL],
+    )
+    pd.testing.assert_series_equal(raw_disabled.funding, disabled.funding, check_freq=False)
+
+
+def test_funding_frame_clock_is_preserved_on_strategy_routes(runtime, clock):
+    data = frame([100., 100., 110., 90., 90.]).assign(funding_rate=.01, funding_event_mask=IDX == IDX[2])
+
+    class Strategy:
+        def on_bar_close(self, context):
+            return (place(1, "entry"),) if context.bar_index == 0 else ()
+
+    market = endpoint(runtime, clock, mode="strategy", use_funding=True)
+    raw = market.simulate(data=data, symbols=[SYMBOL], strategy=Strategy())
+    prepared = market.prepare_native_event_strategy(data={SYMBOL: data}).run(Strategy())
+    assert float(raw.funding.sum()) == pytest.approx(1.1)
+    pd.testing.assert_series_equal(raw.funding, prepared.funding, check_freq=False)
+    pd.testing.assert_series_equal(raw.equity, prepared.equity, check_freq=False)
 
 
 @pytest.mark.parametrize("flags", [
@@ -229,6 +257,54 @@ def test_replace_checks_immediate_fok_before_retiring_protection(runtime, clock,
     assert result.positions.iloc[-1, 0] == 0.
 
 
+@pytest.mark.parametrize("remaining", [0., 1.])
+def test_fok_replace_has_its_own_priority_and_leaves_the_working_alias_on_failure(runtime, clock, remaining):
+    data = frame([100., 100., 100., 100., 90.])
+    data.loc[IDX[3], "high"] = 130.
+    working = place(1, "tp", OrderSide.SELL, 2., order_type=OrderType.LIMIT, price=130., reduce_only=True)
+    earlier = place(2, "priority", OrderSide.SELL, tif=TimeInForce.IOC, reduce_only=True)
+    request = place(2, "replace", OrderSide.SELL, tif=TimeInForce.FOK, reduce_only=True,
+                    action=OrderAction.REPLACE, target_order_id="tp")
+    later = place(2, "later", tif=TimeInForce.IOC)
+    capacity = CandleFillCapacityV1(((0.,), (2.,), (1. + remaining,), (2.,), (2.,)))
+    result = endpoint(runtime, clock, capacity=capacity, use_funding=False).simulate(
+        data=data, symbols=[SYMBOL], order_commands=(place(1, "entry", qty=2.), working, earlier, request, later),
+    )
+    assert [(f.order_id, f.qty) for f in result.fills] == [
+        ("entry", 2.), ("priority", 1.), ("replace" if remaining else "tp", 1.),
+    ]
+    assert result.equity.iloc[-1] == pytest.approx(9_999.6 if remaining else 10_029.57)
+    outcome = result.metadata["command_report"].set_index("order_id").loc["replace"]
+    assert outcome["reject_code"] == (0 if remaining else REJECT_FOK_INSUFFICIENT_QUANTITY)
+    assert result.positions.iloc[-1, 0] == 0.
+
+
+@pytest.mark.parametrize(("cause", "code"), [
+    ("notional", REJECT_MIN_NOTIONAL_AT_FILL), ("margin", REJECT_INSUFFICIENT_MARGIN),
+    ("price", REJECT_FOK_INSUFFICIENT_QUANTITY), ("target_filled", REJECT_UNKNOWN_ORDER),
+])
+def test_fok_replace_keeps_old_protection_through_fill_admission(runtime, clock, cause, code):
+    data = frame([100., 120., 100., 100., 90.])
+    data.loc[IDX[3], "high"] = 130.
+    if cause == "target_filled":
+        data.loc[IDX[2], ["open", "high", "close"]] = 130.
+    working = place(1, "tp", OrderSide.SELL, order_type=OrderType.LIMIT, price=130., reduce_only=True)
+    replacement = place(
+        2, "replace", OrderSide.SELL, qty=1000. if cause == "margin" else 1.,
+        order_type=OrderType.LIMIT if cause == "price" else OrderType.MARKET,
+        price=140. if cause == "price" else None,
+        action=OrderAction.REPLACE, target_order_id="tp", tif=TimeInForce.FOK,
+    )
+    market = endpoint(runtime, clock, use_funding=False, min_notional=110. if cause == "notional" else 0.)
+    result = market.simulate(data=data, symbols=[SYMBOL], order_commands=(place(1, "entry"), working, replacement))
+    assert [(f.order_id, f.price) for f in result.fills] == [("entry", 120.), ("tp", 130.)]
+    assert result.equity.iloc[-1] == pytest.approx(10_009.75)
+    journal = result.metadata["chronology_lifecycle_v1"]
+    reject, = journal.query("event_name == 'reject' and order_id == 'replace'")["reject_code"]
+    assert reject == code
+    assert not (journal.event_name == "replace").any()
+
+
 def test_waiting_replacement_checks_position_after_real_parent_fill(runtime, clock):
     data = frame([100.] * len(IDX))
     data.loc[IDX[3], "low"] = 89.
@@ -247,7 +323,8 @@ def test_waiting_replacement_checks_position_after_real_parent_fill(runtime, clo
     assert result.positions.iloc[-1, 0] == 0.
 
 
-def test_native_checkpoint_retains_protection_after_failed_fok_replacement(clock):
+@pytest.mark.parametrize("cause", ["position", "margin"])
+def test_native_checkpoint_retains_protection_after_failed_fok_replacement(clock, cause):
     data = frame([100., 100., 100., 100., 90.])
     data.loc[IDX[3], "high"] = 130.
 
@@ -268,8 +345,9 @@ def test_native_checkpoint_retains_protection_after_failed_fok_replacement(clock
                 chronology=profile, retain_terminal_orders=True, bar_input_policy=BarInputPolicyV1(16, 32))
     entry, tp = place(1, "entry"), place(1, "tp", OrderSide.SELL, order_type=OrderType.LIMIT,
                                          price=130., reduce_only=True)
-    replacement = place(2, "new", OrderSide.SELL, qty=2., action=OrderAction.REPLACE, target_order_id="tp",
-                        tif=TimeInForce.FOK, reduce_only=True)
+    replacement = place(2, "new", OrderSide.SELL, qty=2. if cause == "position" else 1000.,
+                        action=OrderAction.REPLACE, target_order_id="tp",
+                        tif=TimeInForce.FOK, reduce_only=cause == "position")
     root = RustReactiveSessionAdapter(**args)
     try:
         root.process_bar(0)
@@ -291,7 +369,7 @@ def test_native_checkpoint_retains_protection_after_failed_fok_replacement(clock
                 owner.finalize_bar_inputs()
                 reject, = [row for row in owner.events if row.event_name == "reject"]
                 assert (reject.order_id, reject.target_order_id, reject.metadata["reject_code"]) == (
-                    "new", "tp", REJECT_FOK_INSUFFICIENT_QUANTITY,
+                    "new", "tp", REJECT_FOK_INSUFFICIENT_QUANTITY if cause == "position" else REJECT_INSUFFICIENT_MARGIN,
                 )
                 assert [(row.order_id, row.price) for row in owner.fills] == [("entry", 100.), ("tp", 130.)]
                 assert owner.pos_path[:, 0].tolist() == [0., 1., 1., 0., 0.]

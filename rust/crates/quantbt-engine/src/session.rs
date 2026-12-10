@@ -6,7 +6,7 @@
 //! compatibility with pre-47 wheels; the PyO3 layer exposes this module under a
 //! versioned full-contract class.
 
-use std::sync::Arc;
+use std::{collections::VecDeque, sync::Arc};
 
 mod cancel_scopes;
 mod transaction;
@@ -21,6 +21,7 @@ pub use chronological_tape::{
     ChronologicalAuditV1, ChronologicalBarAuditV1, NativeChronologicalOutputV1,
 };
 use chronological_tape::{CommandExpiryV1, CommandExpiryValueV1};
+use chronology::DeferredFokReplacement;
 #[cfg(test)]
 mod chronology_preparation_tests;
 #[cfg(test)]
@@ -3068,8 +3069,17 @@ impl FullSession {
             }
         }
 
-        let (command_rejected, command_canceled) =
-            self.process_commands(bar, codes, values, expiry, command_count, &mut sink, None)?;
+        let mut replacements = VecDeque::new();
+        let (command_rejected, command_canceled) = self.process_commands(
+            bar,
+            codes,
+            values,
+            expiry,
+            command_count,
+            &mut sink,
+            None,
+            &mut replacements,
+        )?;
         rejected += command_rejected;
         canceled += command_canceled;
 
@@ -3082,7 +3092,7 @@ impl FullSession {
         self.execution_model
             .begin_bar(&self.bar_volumes, &mut self.liquidity_ledger)?;
         let (fee_total, turnover, match_rejected, match_canceled) =
-            self.match_pending_orders(bar, &mut sink)?;
+            self.match_pending_orders(bar, &mut sink, &mut replacements)?;
         rejected += match_rejected;
         canceled += match_canceled;
 
@@ -3155,6 +3165,7 @@ impl FullSession {
         command_count: usize,
         sink: &mut DetailSink<'_>,
         cancel_scopes: Option<&CancelCreatorScopeV1>,
+        replacements: &mut VecDeque<DeferredFokReplacement>,
     ) -> Result<(i64, i64), String> {
         let mut rejected = 0_i64;
         let mut canceled = 0_i64;
@@ -3444,19 +3455,7 @@ impl FullSession {
                             let mut order =
                                 self.build_request_order(code, value, expiry.at(command_index))?;
                             let activation_parent = if valid {
-                                let admission = match self
-                                    .admit_parent_attachment(&mut order, &aliases)
-                                {
-                                    Ok(_)
-                                        if !self.chronological_replacement_has_full_quantity(
-                                            &order,
-                                        )? =>
-                                    {
-                                        Err(REJECT_FOK_INSUFFICIENT_QUANTITY)
-                                    }
-                                    result => result,
-                                };
-                                match admission {
+                                match self.admit_parent_attachment(&mut order, &aliases) {
                                     Ok(parent) => parent,
                                     Err(reject_code) => {
                                         rejected += 1;
@@ -3487,71 +3486,99 @@ impl FullSession {
                             } else {
                                 None
                             };
-                            if valid {
-                                self.check_order_ambiguity_capacity()?;
+                            if valid && self.chronological_fok_replacement_is_due(&order) {
+                                replacements.push_back(DeferredFokReplacement {
+                                    frontier: self.next_order_sequence,
+                                    order,
+                                    target: handle,
+                                    activation_parent,
+                                    local_row: command_index,
+                                    code: code.try_into().expect("validated command width"),
+                                    terminal_slot: self
+                                        .terminal_capture
+                                        .as_mut()
+                                        .and_then(|capture| capture.current_slot.take()),
+                                });
+                                continue;
                             }
-                            self.release_order_observed(
-                                handle,
-                                STATUS_CANCELED,
-                                EVENT_REPLACE,
-                                0.0,
-                                0,
-                                chronology::counts(sink),
-                            )?;
-                            if !valid {
-                                rejected += 1;
-                                Self::add_event_with_reject(
-                                    sink,
-                                    EVENT_REJECT,
-                                    STATUS_REJECTED,
-                                    order_id,
+                            if valid && self.chronology.is_some() {
+                                self.commit_chronological_replacement(
+                                    handle,
+                                    order,
+                                    &aliases,
                                     target_id,
-                                    code[1],
-                                    REJECT_UNSUPPORTED_ORDER_TYPE,
-                                );
+                                    activation_parent,
+                                    sink,
+                                )?;
                             } else {
-                                match self.insert_order(order, &aliases)? {
-                                    Some(handle) => {
-                                        self.record_chronological_order_handle(
-                                            handle,
-                                            chronology::counts(sink),
-                                            EVENT_REPLACE,
-                                        );
-                                        Self::add_event(
-                                            sink,
-                                            EVENT_REPLACE,
-                                            STATUS_PENDING,
-                                            order_id,
-                                            target_id,
-                                            code[1],
-                                        );
-                                        if let Some(parent_id) = activation_parent {
+                                if valid {
+                                    self.check_order_ambiguity_capacity()?;
+                                }
+                                if self.chronology.is_none() {
+                                    self.release_order_observed(
+                                        handle,
+                                        STATUS_CANCELED,
+                                        EVENT_REPLACE,
+                                        0.0,
+                                        0,
+                                        chronology::counts(sink),
+                                    )?;
+                                }
+                                if !valid {
+                                    rejected += 1;
+                                    Self::add_event_with_reject(
+                                        sink,
+                                        EVENT_REJECT,
+                                        STATUS_REJECTED,
+                                        order_id,
+                                        target_id,
+                                        code[1],
+                                        REJECT_UNSUPPORTED_ORDER_TYPE,
+                                    );
+                                } else {
+                                    match self.insert_order(order, &aliases)? {
+                                        Some(handle) => {
                                             self.record_chronological_order_handle(
                                                 handle,
                                                 chronology::counts(sink),
-                                                EVENT_ACTIVATE,
+                                                EVENT_REPLACE,
                                             );
                                             Self::add_event(
                                                 sink,
-                                                EVENT_ACTIVATE,
+                                                EVENT_REPLACE,
                                                 STATUS_PENDING,
                                                 order_id,
-                                                parent_id,
+                                                target_id,
                                                 code[1],
                                             );
+                                            if let Some(parent_id) = activation_parent {
+                                                self.record_chronological_order_handle(
+                                                    handle,
+                                                    chronology::counts(sink),
+                                                    EVENT_ACTIVATE,
+                                                );
+                                                Self::add_event(
+                                                    sink,
+                                                    EVENT_ACTIVATE,
+                                                    STATUS_PENDING,
+                                                    order_id,
+                                                    parent_id,
+                                                    code[1],
+                                                );
+                                            }
                                         }
-                                    }
-                                    None => {
-                                        rejected += 1;
-                                        Self::add_event_with_reject(
-                                            sink,
-                                            EVENT_REJECT,
-                                            STATUS_REJECTED,
-                                            order_id,
-                                            target_id,
-                                            code[1],
-                                            REJECT_INSUFFICIENT_MARGIN,
-                                        );
+                                        None => {
+                                            rejected += 1;
+                                            Self::add_event_with_reject(
+                                                sink,
+                                                EVENT_REJECT,
+                                                STATUS_REJECTED,
+                                                order_id,
+                                                target_id,
+                                                code[1],
+                                                REJECT_INSUFFICIENT_MARGIN,
+                                            );
+                                        }
                                     }
                                 }
                             }
@@ -3659,6 +3686,7 @@ impl FullSession {
         &mut self,
         bar: usize,
         sink: &mut DetailSink<'_>,
+        replacements: &mut VecDeque<DeferredFokReplacement>,
     ) -> Result<(f64, f64, i64, i64), String> {
         let mut fee_total = 0.0;
         let mut turnover = 0.0;
@@ -3670,25 +3698,42 @@ impl FullSession {
         self.matching_candidates.clear();
         self.lifecycle_indexes
             .append_active_priority_handles(&mut self.matching_candidates);
+        let submitted_count = self.matching_candidates.len();
         let mut cursor = 0;
-        while cursor < self.matching_candidates.len() {
-            let handle = self.matching_candidates[cursor];
+        while cursor < self.matching_candidates.len() || !replacements.is_empty() {
+            let mut due = false;
+            if let Some(replacement) = replacements.front() {
+                let next_order = self
+                    .matching_candidates
+                    .get(cursor)
+                    .and_then(|handle| self.orders.get(*handle));
+                due = cursor >= submitted_count
+                    || next_order.is_some_and(|order| replacement.frontier <= order.sequence);
+            }
+            let handle = if due {
+                let replacement = replacements.pop_front().expect("due replacement");
+                let Some(handle) = self.match_fok_replacement(bar, replacement, sink)? else {
+                    rejected += 1;
+                    continue;
+                };
+                handle
+            } else {
+                let handle = self.matching_candidates[cursor];
+                cursor += 1;
+                handle
+            };
             self.matching_scan_count += 1;
             let Some(order) = self.orders.get(handle).copied() else {
-                cursor += 1;
                 continue;
             };
             if !order.active || order.status != STATUS_PENDING {
-                cursor += 1;
                 continue;
             }
             if !self.owned_resolve_target(bar, handle, sink)? {
                 canceled += 1;
-                cursor += 1;
                 continue;
             }
             let Some(order) = self.orders.get(handle).copied() else {
-                cursor += 1;
                 continue;
             };
             if !self.owned_ready_to_fill(&order) {
@@ -3710,7 +3755,6 @@ impl FullSession {
                     i64::from(order.symbol),
                     12,
                 );
-                cursor += 1;
                 continue;
             }
             let decision = self.fill_decision(&order, bar);
@@ -3734,7 +3778,6 @@ impl FullSession {
                         ORDER_STOP_MARKET | ORDER_STOP_LIMIT
                     )
                 {
-                    cursor += 1;
                     continue;
                 }
                 if order.tif as i64 != TIF_GTC && order.tif as i64 != TIF_GTD {
@@ -3756,7 +3799,6 @@ impl FullSession {
                         order.symbol as i64,
                     );
                 }
-                cursor += 1;
                 continue;
             };
             let mut qty = order.qty;
@@ -3785,7 +3827,6 @@ impl FullSession {
                         order.symbol as i64,
                         REJECT_REDUCE_ONLY_NO_POSITION,
                     );
-                    cursor += 1;
                     continue;
                 }
                 qty = qty.min(entitled.abs());
@@ -3811,7 +3852,6 @@ impl FullSession {
                         i64::from(order.symbol),
                     );
                 }
-                cursor += 1;
                 continue;
             }
             if self.owned_execution.is_some()
@@ -3835,7 +3875,6 @@ impl FullSession {
                     -1,
                     i64::from(order.symbol),
                 );
-                cursor += 1;
                 continue;
             }
             if self.owned_below_minimum(&order, qty) {
@@ -3857,7 +3896,6 @@ impl FullSession {
                     i64::from(order.symbol),
                     13,
                 );
-                cursor += 1;
                 continue;
             }
             let symbol = order.symbol as usize;
@@ -3896,7 +3934,6 @@ impl FullSession {
                         order.symbol as i64,
                     );
                 }
-                cursor += 1;
                 continue;
             };
             // Completion uses accepted leaves, not the reduce-only clipped preview.
@@ -3926,7 +3963,6 @@ impl FullSession {
                     -1,
                     order.symbol as i64,
                 );
-                cursor += 1;
                 continue;
             }
             let qty = fill.quantity;
@@ -3991,7 +4027,6 @@ impl FullSession {
                     order.symbol as i64,
                     reject_code,
                 );
-                cursor += 1;
                 continue;
             }
             self.commit_actual_fill_v1(bar, &order, fill, !partial, None)?;
@@ -4092,9 +4127,12 @@ impl FullSession {
             {
                 break;
             }
-            cursor += 1;
         }
 
+        for replacement in replacements.drain(..) {
+            self.match_fok_replacement(bar, replacement, sink)?;
+            rejected += 1;
+        }
         canceled += self.owned_synchronize(sink)?;
         Ok((fee_total, turnover, rejected, canceled))
     }

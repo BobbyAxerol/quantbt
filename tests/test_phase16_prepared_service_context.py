@@ -635,3 +635,55 @@ def test_nautilus_portfolio_rejects_multiplier_different_from_the_matching_instr
     )
     with pytest.raises(ValueError, match="Nautilus portfolio requires.*unit contract multipliers"):
         endpoint.backtest(data=data, positions=positions)
+
+
+@pytest.mark.parametrize(("target", "step", "minimum", "fills"), [
+    (1., 2., 0., []), (1., 1., 150., []), (2., 2., 150., [2., -2.]),
+])
+def test_nautilus_portfolio_target_admission_uses_declared_quantity_rules(target, step, minimum, fills, tmp_path):
+    pytest.importorskip("nautilus_trader")
+    index = pd.date_range("2026-02-01T06:00Z", periods=5, freq="h")
+    symbol = "BTCUSDT-PERP.BINANCE"
+    positions = pd.DataFrame({symbol: [0., target, target, 0., 0.]}, index=index)
+    market = {symbol: _close_market(index, 100.).assign(volume=1000.)}
+    result = QuantBTEndpoint.portfolio(
+        backend="nautilus", sizing="target_units", use_funding=False, initial_capital=1_000.,
+        qty_step=step, min_notional=minimum, fee=.02,
+    ).simulate(data=market, positions=positions)
+    assert [row.signed_qty for row in result.fills] == fills
+    if fills:
+        config = result.metadata["run_config"]
+        assert config["requested_generic_fees"]["one_way_fee_rate"] == .01
+        assert config["fees"]["applied_fee_source"] == "native_instrument_maker_taker"
+        taker = config["fees"]["native_instruments"][symbol]["taker"]
+        assert float(result.fees.sum()) == pytest.approx(400. * taker)
+        assert float(result.equity.iloc[-1]) == pytest.approx(1_000. - 400. * taker)
+        import json
+        from quantbt import export_nautilus_report_bundle
+
+        bundle = export_nautilus_report_bundle(result, tmp_path, "applied-fees", make_quantstats=False)
+        exported = json.loads((bundle / "config.json").read_text())
+        assert exported["effective_fees"]["requested_fee_rate"] == .01
+        assert exported["effective_fees"]["native_instruments"] == config["fees"]["native_instruments"]
+        assert exported["funding"]["use_funding"] is False
+
+
+@pytest.mark.parametrize("embedded", [False, True])
+def test_nautilus_portfolio_funding_fails_closed_and_disabled_run_is_labeled(embedded):
+    pytest.importorskip("nautilus_trader")
+    from quantbt.contracts._shared import ContractError
+
+    index = pd.date_range("2026-02-01T06:00Z", periods=5, freq="h")
+    symbol = "BTCUSDT-PERP.BINANCE"
+    frame = _close_market(index, 100.).assign(volume=1000.)
+    if embedded:
+        frame = frame.assign(funding_rate=.01, funding_event_mask=index == index[2])
+    positions = pd.DataFrame({symbol: [0., 1., 1., 0., 0.]}, index=index)
+    options = dict(backend="nautilus", sizing="target_units", initial_capital=1_000.,
+                   funding_rate=0. if embedded else .01)
+    with pytest.raises(ContractError) as failure:
+        QuantBTEndpoint.portfolio(use_funding=True, **options).simulate(data={symbol: frame}, positions=positions)
+    assert failure.value.code == "NAUTILUS_PORTFOLIO_FUNDING_UNSUPPORTED"
+    result = QuantBTEndpoint.portfolio(use_funding=False, **options).simulate(data={symbol: frame}, positions=positions)
+    assert float(result.funding.sum()) == 0.
+    assert result.metadata["run_config"]["funding"]["use_funding"] is False

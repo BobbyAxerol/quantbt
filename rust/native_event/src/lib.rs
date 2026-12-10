@@ -136,6 +136,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_chronological_step_v1", true)?;
     values.set_item("native_event_owned_execution_v1", true)?;
     values.set_item("native_event_chronological_fok_replace_v1", true)?;
+    values.set_item("native_event_chronological_fok_replace_v2", true)?;
     values.set_item("native_event_forced_closeout_v1", true)?;
     values.set_item("native_event_capacity_closeout_v2", true)?;
     values.set_item("native_event_close_ingress_v1", true)?;

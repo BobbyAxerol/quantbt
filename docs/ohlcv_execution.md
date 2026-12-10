@@ -250,17 +250,21 @@ bound to its timestamp when sorted. Duplicate timestamps and conflicting
 calendars are rejected before execution. A prepared market requires its
 canonical calendar to be ordered on input.
 
-Prepared order replay accepts funding in the market handle with an explicit
-event mask. An endpoint rate can supply the funding schedule when the handle
-has no funding source. When both sources are supplied, their effective rates
-at settlement times must agree. An explicitly disabled funding policy
-produces no funding postings. Event flags require booleans or exact 0/1 values.
+Raw frames and prepared order replay accept `funding_rate` with an
+explicit `funding_event_mask`. The event mask uses the exact bar calendar
+and must be shared across instruments. An endpoint rate can supply the
+schedule when the market has no funding source. When both sources are
+supplied, their effective rates at settlement times must agree. A disabled
+funding policy produces zero postings. Event flags accept booleans or exact
+0/1 values.
 
-An immediately executable FOK replacement checks its full quantity against
-the held position when reduce-only and against available modeled capacity
-before replacing the live order. A refusal retains the working order.
-Replacements waiting for a parent become eligible at the parent event.
-Rust requires `native_event_chronological_fok_replace_v1` for this command.
+A due FOK replacement is checked at its own matching priority, after
+any earlier fills, against full executable quantity, size minima, fees
+and post-fill margin. The working order retains its standing priority and
+aliases until the replacement passes those checks. A standing fill or
+cancel can retire the target first, making the replacement ineligible.
+Waiting children and untriggered stops keep their existing activation rules.
+Rust requires `native_event_chronological_fok_replace_v2` for this command.
 
 Chronological linear orders check margin and fees when a fill is feasible.
 For scheduled native-currency orders with ordinary Gross margin, admission

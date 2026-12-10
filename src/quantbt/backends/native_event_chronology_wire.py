@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 import math
 
-from ..core.event import ORDER_EVENT_REJECT, ORDER_STATUS_REJECTED, REJECT_FOK_INSUFFICIENT_QUANTITY
+from ..core.event_contracts import ORDER_EVENT_REJECT, ORDER_STATUS_REJECTED, REJECT_FOK_INSUFFICIENT_QUANTITY
 from ..core.generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT
 from ..core.event_chronology_contract import EVENT_LIFECYCLE_V4_CHRONOLOGICAL
 

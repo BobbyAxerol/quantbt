@@ -1,7 +1,7 @@
 """Public projection over the one Rust chronological account authority."""
 from __future__ import annotations
 
-from ..core.event import REJECT_FOK_INSUFFICIENT_QUANTITY
+from ..core.event_contracts import REJECT_FOK_INSUFFICIENT_QUANTITY
 from ..core.event_chronology_contract import expiry_ns
 from ..core.orders import OrderAction
 from ..core.reactive import NativeFillEvent, NativeOrderEvent

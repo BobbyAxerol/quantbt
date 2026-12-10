@@ -150,12 +150,16 @@ def test_nautilus_vertex_bracket_uses_first_eligible_quote(path, winner, exit_pr
         profile = NautilusCandleExecutionV1(chronology, price_ceiling=130., quote_size=10.)
     spec = bracket(bar=entry_bar)
     result = QuantBTEndpoint.nautilus_bracket_orders(
-        spec=spec, execution_contract=profile, initial_capital=1000., use_funding=False,
+        spec=spec, execution_contract=profile, initial_capital=1000., use_funding=False, fee=.02,
     ).simulate(data=market_frame())
     assert result.fills[-1].order_id == f"{spec.package_id}:{winner}"
     assert result.metadata["orders_report"]["status"].tolist().count("CANCELED") == 1
     exit_fee_rate = .0002 if path == "OHLC" else .00018
     assert_round_trip(result, entry_bar=entry_bar, exit_price=exit_price, fees=.018 + exit_price * exit_fee_rate)
+    config = result.metadata["run_config"]
+    assert config["requested_generic_fees"]["one_way_fee_rate"] == .01
+    assert config["fees"]["applied_fee_source"] == "native_instrument_maker_taker"
+    assert config["fees"]["native_instruments"][SYMBOL] == {"maker": .0002, "taker": .00018}
 
 
 @pytest.mark.parametrize("path,trigger_tick,exit_tick", (("OHLC", 105, 106), ("OLHC", 98, 97)))

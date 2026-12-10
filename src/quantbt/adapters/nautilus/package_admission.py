@@ -5,12 +5,23 @@ from decimal import Decimal, ROUND_DOWN
 
 import pandas as pd
 
+from ...contracts._shared import ContractError
+from ...core.arbitrage import PackageExecutionKind
 from ...core.execution_depth import (
     ImmediateDepthBudget, NautilusExecutionDepthConfig, _native_depth_admission_bindings, require_resting_participation,
 )
 from ...core.orders import OrderIntent
 from ...core.schema import OrderSide, OrderType, TimeInForce
 from ...core.structured_orders import is_bracket_exit, oco_scope
+
+
+def require_best_effort_arbitrage_policy(policy):
+    if policy != PackageExecutionKind.BEST_EFFORT:
+        raise ContractError(
+            "NAUTILUS_PACKAGE_EXECUTION_UNSUPPORTED", "execution_policy.kind",
+            "the bar adapter commits legs independently",
+            action="Select best_effort for a leg-level check or use a native package backend",
+        )
 
 
 def projected_conditional_immediate(order: OrderIntent) -> bool:

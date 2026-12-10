@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 
 from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
+from .core.funding_clock import LEGACY_PORTFOLIO_FUNDING_RATE
 from .core.preprocessor import (
     align_portfolio_prices,
     validate_datetime,
@@ -161,7 +162,7 @@ class MultiSymbolPortfolio:
         self.cs          = _per_sym(contract_size, default_cs)
         self.lev         = _per_sym(leverage, 1.0)
         self.alloc       = _per_sym(alloc_per_trade, 100_000.0)
-        self.fund_rates  = _per_sym(funding_rate, 0.0001) if self.use_funding else {s: 0.0 for s in self.symbols}
+        self.fund_rates  = _per_sym(funding_rate, LEGACY_PORTFOLIO_FUNDING_RATE) if self.use_funding else {s: 0.0 for s in self.symbols}
 
         if not np.isfinite(initial_capital) or initial_capital <= 0.0:
             raise ValueError("initial_capital must be finite and > 0")

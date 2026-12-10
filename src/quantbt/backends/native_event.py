@@ -85,8 +85,8 @@ from .linear_package_preflight import apply_package_margin_policy
 from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2,deferred_target_quantity
 from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
 from .native_event_chronological import (
-    ChronologicalOHLCV1, check_risk, margin_allows_fill, point_fill,
-    process_bar as process_chronological_bar, replacement_has_full_quantity,
+    ChronologicalOHLCV1, apply_ingress_command, check_risk, margin_allows_fill, point_fill,
+    process_bar as process_chronological_bar, replacement_is_due, replacement_reject_reason,
 )
 from ..core.event_chronology_contract import (
     CHRONOLOGICAL_CONTRACT_IDS,
@@ -1419,7 +1419,7 @@ class _NativeEventReactiveSession:
             )
             self.online_score.last_observed_bar = int(bar)
 
-    def _apply_command(self, bar: int, command: OrderCommand) -> None:
+    def _apply_command(self, bar: int, command: OrderCommand, *, replacements=None, expected_target=None):
         if getattr(self, '_capacity_closeout', None) is not None:
             from ..core.capacity_closeout import REJECT_LATCHED_LIQUIDATION_V2
             self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
@@ -1455,7 +1455,10 @@ class _NativeEventReactiveSession:
                 self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_CLOSED_ORDER_GROUP)
                 return
             target = self._lookup_pending(command.target_order_id)
-            if target is None:
+            successor = self._lookup_pending(command.order_id) if expected_target is not None else None
+            if target is None or (expected_target is not None and (
+                target is not expected_target or self.liquidated or (successor is not None and successor is not target)
+            )):
                 self._event(
                     bar,
                     command,
@@ -1467,8 +1470,9 @@ class _NativeEventReactiveSession:
             else:
                 aliases = tuple(alias for alias in dict.fromkeys((*target.aliases, command.order_id)) if alias)
                 if self.chronology is not None:
-                    self._place_order(bar, command, "replace", aliases=aliases, replacing=target)
-                    return
+                    return self._place_order(
+                        bar, command, "replace", aliases=aliases, replacing=target, replacements=replacements,
+                    )
                 if self._parent_attachment_rejected(command, aliases):
                     self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
                                 reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
@@ -1564,6 +1568,7 @@ class _NativeEventReactiveSession:
     def _place_order(
         self, bar: int, command: OrderCommand, event_name: str, *, aliases: tuple[str, ...] = (),
         replacing: Optional[_ReactiveOrderState] = None,
+        replacements=None,
     ) -> Optional[_ReactiveOrderState]:
         if command.symbol is None or command.symbol not in self.symbol_to_col:
             self._event(bar, command, "reject", ORDER_STATUS_REJECTED)
@@ -1593,11 +1598,16 @@ class _NativeEventReactiveSession:
                            and parent is not None and self._parent_eligible(command, parent))
         if replacing is not None:
             active_at_submission = command.activation_policy is OrderActivationPolicy.IMMEDIATE or late_activation
-            if active_at_submission and not replacement_has_full_quantity(
-                    self, command, self.symbol_to_col[command.symbol]):
-                self._event(bar, command, "reject", ORDER_STATUS_REJECTED,
-                            target_order_id=command.target_order_id, reject_code=REJECT_FOK_INSUFFICIENT_QUANTITY)
-                return None
+            symbol = self.symbol_to_col[command.symbol]
+            if active_at_submission and replacement_is_due(self, command, symbol):
+                if replacements is not None:
+                    replacements.append((self.command_seq, command, replacing))
+                    return None
+                reason = replacement_reject_reason(self, bar, command, symbol)
+                if reason != REJECT_NONE:
+                    self._event(bar, command, "reject", ORDER_STATUS_REJECTED,
+                                target_order_id=command.target_order_id, reject_code=reason)
+                    return None
             self._cancel_state(bar, replacing, "replace", ORDER_STATUS_CANCELED, command)
         admits_place(self,command,commit=True)
         admits_owned(self,command,commit=True)
@@ -1645,13 +1655,23 @@ class _NativeEventReactiveSession:
             synchronize(self,bar)
         return state
 
-    def _match_orders(self, bar: int) -> None:
+    def _match_orders(self, bar: int, *, replacements=()) -> None:
         matching_queue = [state for state in self.pending if state.active and state.status == ORDER_STATUS_PENDING]
         observed = self.market_arrays.observed_close
+        submitted_count = len(matching_queue)
+        staged = iter(replacements)
+        replacement = next(staged, None)
         cursor = 0
-        while cursor < len(matching_queue):
-            state = matching_queue[cursor]
-            cursor += 1
+        while cursor < len(matching_queue) or replacement is not None:
+            if replacement is not None and (cursor >= submitted_count or replacement[0] <= matching_queue[cursor].command_index):
+                _, command, target = replacement
+                replacement = next(staged, None)
+                state = apply_ingress_command(self, bar, command, expected_target=target)
+                if state is None:
+                    continue
+            else:
+                state = matching_queue[cursor]
+                cursor += 1
             if not state.active or state.status != ORDER_STATUS_PENDING:
                 continue
             if observed is not None and not observed[bar, state.symbol_col]:
@@ -1795,6 +1815,10 @@ class _NativeEventReactiveSession:
                 self._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,command)
             if self.chronology is not None and check_risk(self, bar, LIQ_AFTER_ORDER):
                 break
+        while replacement is not None:
+            _, command, target = replacement
+            apply_ingress_command(self, bar, command, expected_target=target)
+            replacement = next(staged, None)
         from .owned_protection import synchronize
         synchronize(self,bar)
 
@@ -3235,8 +3259,10 @@ class NativeEventBackend:
         closes: Dict[str, pd.Series],
         highs: Optional[Dict[str, pd.Series]] = None,
         lows: Optional[Dict[str, pd.Series]] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         symbols: Optional[Sequence[str]] = None,
+        *,
+        _funding_frames=None,
     ) -> PreparedMarketArrays:
         """
         Normalize OHLC/funding inputs into immutable ndarray-backed market arrays.
@@ -3248,8 +3274,12 @@ class NativeEventBackend:
         """
         idx = validate_datetime(datetime_index)
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
-        funding_dict = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbol_list, idx)
-        prepared = build_event_market_arrays(symbol_list, idx, closes, highs, lows, funding_dict)
+        from ..preparation.native_event import build_event_market_with_funding
+
+        prepared = build_event_market_with_funding(
+            symbol_list, idx, closes, highs, lows, funding_rate=funding_rate,
+            use_funding=self.config.use_funding, funding_frames=_funding_frames,
+        )
         native_bytes = sum(
             int(value.nbytes)
             for value in (
@@ -4313,6 +4343,7 @@ class NativeEventBackend:
         _prepared_reactive_market_binding: object | None = None,
         _metric_witness_trading_days: int | None = None,
         _metric_witness_control=None,
+        _funding_frames=None,
     ) -> Union[BacktestResultV2, NativeEventScoreResult]:
         """
         Run a reactive strategy against its declared lifecycle semantics.
@@ -4419,8 +4450,9 @@ class NativeEventBackend:
                 closes=closes,
                 highs=highs,
                 lows=lows,
-                funding_rate=0.0 if funding_rate is None else funding_rate,
+                funding_rate=funding_rate,
                 symbols=symbol_list,
+                _funding_frames=_funding_frames,
             )
         else:
             if market_arrays.signature != self._market_signature(idx, symbol_list):

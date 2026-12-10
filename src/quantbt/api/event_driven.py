@@ -81,6 +81,7 @@ def execute_native_event_lifecycle(
     runtime_budget: RuntimeBudgetV1 | None = None,
     shadow_evidence_dir: str | None = None,
     native_order_ambiguity_capture_limit: int | None = None,
+    funding_frames=None,
 ) -> NativeEventLifecycleOutcome:
     """Execute the P1 static-command compatibility route.
 
@@ -178,6 +179,7 @@ def execute_native_event_lifecycle(
         opens=opens,
         volumes=volumes,
         funding_rate=funding_rate,
+        funding_frames=funding_frames,
         symbols=symbol_values,
         instruments=instruments,
         contract_size=contract_size,

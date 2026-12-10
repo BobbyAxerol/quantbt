@@ -736,6 +736,19 @@ def _funding_flags(values):
     raise ValueError("funding event mask requires booleans or exact 0/1 values without missing data")
 
 
+def frame_funding_arrays(frame, symbol, lookup):
+    """Read the settled rate and event columns without carrying them forward."""
+    rate_column = lookup.get("funding_rate", lookup.get("funding"))
+    event_column = lookup.get("funding_event_mask", lookup.get("funding_event"))
+    rates = (np.zeros(len(frame), dtype=np.float64) if rate_column is None
+             else pd.to_numeric(frame[rate_column], errors="raise").to_numpy(dtype=np.float64))
+    events = (np.zeros(len(frame), dtype=np.bool_) if event_column is None
+              else _funding_flags(frame[event_column]))
+    if rate_column is None and events.any():
+        raise ValueError(f"funding events for {symbol!r} require explicit funding rates")
+    return rates, events
+
+
 def _materialize_market_arrays(frames, symbols, canonical, maps, missing_policy) -> dict[str, np.ndarray]:
     shape = (len(canonical), len(symbols))
     floats = {name: np.full(shape, np.nan, dtype=np.float64) for name in ("opens", "highs", "lows", "closes", "volumes", "funding_rates")}
@@ -751,13 +764,8 @@ def _materialize_market_arrays(frames, symbols, canonical, maps, missing_policy)
             floats[field][target_rows, column] = source[local_rows]
         volume_source = np.zeros(len(frame), dtype=np.float64) if "volume" not in lookup else pd.to_numeric(frame[lookup["volume"]], errors="raise").to_numpy(dtype=np.float64)
         floats["volumes"][target_rows, column] = volume_source[local_rows]
-        funding_name = "funding_rate" if "funding_rate" in lookup else "funding" if "funding" in lookup else None
-        funding_source = np.zeros(len(frame), dtype=np.float64) if funding_name is None else pd.to_numeric(frame[lookup[funding_name]], errors="raise").to_numpy(dtype=np.float64)
+        funding_source, event_source = frame_funding_arrays(frame, symbol, lookup)
         floats["funding_rates"][target_rows, column] = funding_source[local_rows]
-        event_name = "funding_event_mask" if "funding_event_mask" in lookup else "funding_event" if "funding_event" in lookup else None
-        event_source = np.zeros(len(frame), dtype=np.bool_) if event_name is None else _funding_flags(frame[lookup[event_name]])
-        if funding_name is None and np.any(event_source):
-            raise ValueError(f"prepared funding events for {symbol!r} require explicit funding rates")
         masks["funding_event_mask"][target_rows, column] = event_source[local_rows]
         for name in ("observed", "stale", "tradable"):
             masks[name][:, column] = getattr(mapping, name)

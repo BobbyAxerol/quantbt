@@ -186,7 +186,8 @@ class BacktestEngineV2:
         self.closes = closes
         self.highs = highs
         self.lows = lows
-        self.funding_rate = 0.0 if funding_rate is None and prepared_market is None else funding_rate
+        self.funding_rate = (0.0 if funding_rate is None and prepared_market is None
+                             and not isinstance(execution_contract, ChronologicalOHLCV1) else funding_rate)
         self.contract_size = contract_size
         self.leverage = leverage
         self.symbols = symbols
@@ -288,6 +289,7 @@ class BacktestEngineV2:
 
     def _run_native_event(self) -> BacktestResultV2:
         market_data = self.data
+        funding_frames = None
         if self.prepared_market is not None:
             if (self.strategy is not None or self.basket is not None
                     or not (self._explicit_order_commands or self.order_commands or self.orders
@@ -314,6 +316,7 @@ class BacktestEngineV2:
             market_data = chronological_market_frames(
                 self.data, symbols=self.symbols, datetime_index=self.datetime_index,
             )
+            funding_frames = market_data
             symbols = list(market_data)
             idx = market_data[symbols[0]].index
             closes = {symbol: frame["close"] for symbol, frame in market_data.items()}
@@ -390,6 +393,7 @@ class BacktestEngineV2:
                 report_level=self.report_level,
                 audit_sink=self.audit_sink,
                 audit_sink_path=self.audit_sink_path,
+                _funding_frames=funding_frames,
             )
 
         if self.basket is not None:
@@ -465,6 +469,7 @@ class BacktestEngineV2:
                 opens=opens,
                 volumes=volumes,
                 funding_rate=self.funding_rate,
+                funding_frames=funding_frames,
                 contract_size=self.contract_size,
                 leverage=self.leverage,
                 fee_rate=self.fee_rate,

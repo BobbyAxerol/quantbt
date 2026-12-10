@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from .native_event_chronology_wire import _float, _integer, _need, I64_MAX, I64_MIN
-from ..core.event import COMMAND_ACTION_REPLACE, REJECT_FOK_INSUFFICIENT_QUANTITY
+from ..core.event_contracts import COMMAND_ACTION_REPLACE, REJECT_FOK_INSUFFICIENT_QUANTITY
 from ..core.generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT
 from ..core.orders import OrderAction
 
@@ -135,7 +135,8 @@ def decode_chronological_order_views_v1(payload, *, bar_index, n_symbols,
             else:
                 _need(len(dispositions) == command_count
                       or (not dispositions and unprocessed_due_liquidation), "complete command dispositions")
-        previous_end = 0
+        spans = []
+        previous_ingress_end = 0
         max_reject = 14 if capacity_policy else 13 if owned_policy else 8
         for local_index, row in enumerate(dispositions):
             _need(isinstance(row, tuple) and len(row) == 10, "command-disposition row10")
@@ -152,7 +153,14 @@ def decode_chronological_order_views_v1(payload, *, bar_index, n_symbols,
             _need(0 <= action <= 4 or (not row[5] and reason == 6), "unsupported action must be rejected explicitly")
             _integer(row[7])
             first, end = _integer(row[8]), _integer(row[9])
-            _need(previous_end <= first < end <= legacy_event_count,
+            _need(first < end <= legacy_event_count,
                   "command spans within committed legacy events")
+            if action != COMMAND_ACTION_REPLACE:
+                _need(previous_ingress_end <= first, "stable ingress command spans")
+                previous_ingress_end = end
+            spans.append((first, end))
+        previous_end = 0
+        for first, end in sorted(spans):
+            _need(previous_end <= first, "non-overlapping command spans")
             previous_end = end
     return ChronologyOrderViewsV1(bar_index, active, dispositions)

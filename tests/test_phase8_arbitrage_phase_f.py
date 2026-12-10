@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from quantbt import (
+    ArbExecutionPolicy,
     ArbitrageLeg,
     BacktestResultV2,
     BasisArbitrageSpec,
@@ -14,6 +15,7 @@ from quantbt import (
     HedgePolicyKind,
     NativeEventBackend,
     NativeEventConfig,
+    PackageExecutionKind,
     QuantBTEndpoint,
     SizingPolicy,
     SizingPolicyKind,
@@ -23,6 +25,7 @@ from quantbt import (
 from quantbt.adapters import nautilus as nautilus_mod
 from quantbt.adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine, build_nautilus_package_order_table
 from quantbt.adapters.nautilus._dependency import require_nautilus
+from quantbt.contracts._shared import ContractError
 from quantbt.core.schema import AccountConfig
 
 
@@ -65,6 +68,10 @@ def _stat_spec():
         hedge_policy=HedgePolicy(kind=HedgePolicyKind.BETA_NEUTRAL, freeze_on_entry=True),
         sizing_policy=SizingPolicy(kind=SizingPolicyKind.TARGET_GROSS_NOTIONAL, notional=20_000.0),
     )
+
+
+def _best_effort(spec):
+    return replace(spec, execution_policy=ArbExecutionPolicy(kind=PackageExecutionKind.BEST_EFFORT))
 
 
 def test_phase_f_builds_nautilus_package_order_map_from_quantbt_orders():
@@ -122,7 +129,7 @@ def test_phase_f_arbitrage_endpoint_routes_package_orders_to_nautilus_adapter(mo
     idx = _idx()
     endpoint = QuantBTEndpoint.arbitrage(
         arb_type="stat_arb_pair",
-        spec=_stat_spec(),
+        spec=_best_effort(_stat_spec()),
         backend="nautilus",
         initial_capital=10_000.0,
         leverage=5.0,
@@ -154,7 +161,7 @@ def test_phase_f_nautilus_package_orders_optional_smoke_matches_native_event_tar
         pytest.skip("nautilus_trader not installed")
 
     idx = _idx()
-    spec = _stat_spec()
+    spec = _best_effort(_stat_spec())
     native = NativeEventBackend(
         NativeEventConfig(
             account=AccountConfig(initial_capital=20_000.0, leverage=5.0),
@@ -207,7 +214,7 @@ def _nautilus_arb_fixture(family):
         spec = replace(_stat_spec(), legs=legs,
                        sizing_policy=SizingPolicy(SizingPolicyKind.TARGET_GROSS_NOTIONAL, notional=2200.))
     config = NautilusBackendConfig(timeframe="1h", starting_balance=5000., bypass_risk=True)
-    endpoint = QuantBTEndpoint.arbitrage(spec.arb_type.value, spec, backend="nautilus", use_funding=False,
+    endpoint = QuantBTEndpoint.arbitrage(spec.arb_type.value, _best_effort(spec), backend="nautilus", use_funding=False,
                                         initial_capital=5000., nautilus_config=config)
     return index, {BTC: frame, ETH: frame.copy()}, endpoint, config
 
@@ -266,7 +273,38 @@ def test_nautilus_stat_arb_rejects_a_nonunit_contract_multiplier(override):
     settings = {"contract_size": {BTC: 10., ETH: 1.}} if override else {}
     if not override:
         spec = replace(spec, legs=(replace(spec.legs[0], contract_size=10.), spec.legs[1]))
-    endpoint = QuantBTEndpoint.arbitrage(spec.arb_type.value, spec, backend="nautilus",
+    endpoint = QuantBTEndpoint.arbitrage(spec.arb_type.value, _best_effort(spec), backend="nautilus",
                                         nautilus_config=config, use_funding=False, **settings)
     with pytest.raises(NotImplementedError, match="unit contract multipliers"):
         endpoint.simulate(data=data, signal=pd.Series([0., 1., 1., 0., 0.], index=index))
+
+
+@pytest.mark.parametrize("family", ["basis", "stat"])
+@pytest.mark.parametrize("second_leg", ["enough", "depth", "margin"])
+def test_nautilus_arbitrage_refuses_atomic_legs_before_dispatch(family, second_leg, monkeypatch):
+    index, data, best_effort, config = _nautilus_arb_fixture(family)
+    if second_leg == "depth":
+        data[ETH] = data[ETH].assign(volume=.2)
+    elif second_leg == "margin":
+        data[ETH].loc[:, ["open", "high", "low", "close"]] = 300_000.
+    spec = replace(best_effort.config.arbitrage_spec, execution_policy=ArbExecutionPolicy())
+    endpoint = QuantBTEndpoint.arbitrage(spec.arb_type.value, spec, backend="nautilus",
+                                        nautilus_config=config, initial_capital=1_000., use_funding=False)
+    monkeypatch.setattr(NautilusBacktestEngine, "run_order_packages",
+                        lambda *args, **kwargs: pytest.fail("atomic intent reached independent legs"))
+    with pytest.raises(ContractError) as failure:
+        endpoint.simulate(data=data, signal=pd.Series([0., 1., 1., 0., 0.], index=index))
+    assert failure.value.code == "NAUTILUS_PACKAGE_EXECUTION_UNSUPPORTED"
+
+
+def test_nautilus_direct_basis_plan_keeps_the_package_policy_guard(monkeypatch):
+    from quantbt.adapters.nautilus import backend
+
+    index, data, best_effort, config = _nautilus_arb_fixture("basis")
+    spec = replace(best_effort.config.arbitrage_spec, execution_policy=ArbExecutionPolicy())
+    plan = build_arbitrage_order_plan(datetime_index=index, spec=spec, signal=pd.Series([0., 1., 1., 0., 0.], index=index),
+                                     closes={symbol: frame["close"] for symbol, frame in data.items()})
+    monkeypatch.setattr(backend, "require_nautilus", lambda: pytest.fail("atomic legs reached the native owner"))
+    with pytest.raises(ContractError) as failure:
+        NautilusBacktestEngine(config).run_order_packages(data, plan.orders)
+    assert failure.value.code == "NAUTILUS_PACKAGE_EXECUTION_UNSUPPORTED"

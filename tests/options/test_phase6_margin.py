@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pandas as pd
 import pytest
 
@@ -110,6 +112,27 @@ def test_phase6_standard_and_scenario_margin_reports_venue_exact_false():
     assert scenario.metadata["venue_exact"] is False
 
 
+@pytest.mark.parametrize("model", ["standard_venue_approx", "scenario_pm_approx"])
+@pytest.mark.parametrize("side", [OrderSide.BUY, OrderSide.SELL])
+def test_approximate_margin_uses_correct_currency_and_side(model, side):
+    spec = replace(
+        _linear_spec(), premium_convention=PremiumConvention.INVERSE_BASE,
+        premium_currency="BTC", settlement_currency="BTC", convention_version="deribit_inverse_v1",
+    )
+    ledger = OptionLedger.from_cash({"BTC": 1.})
+    ledger.apply_fill(Fill(timestamp=1, symbol=spec.symbol, side=side, qty=1., price=.01,
+                           liquidity=LiquiditySide.TAKER), spec, timestamp_ns=1)
+    margin = calculate_option_margin(
+        ledger, {spec.symbol: spec}, {spec.symbol: .01}, {spec.underlying_id: 100_000.},
+        config=OptionMarginConfig(model=model, scenario_shocks=(0.,), short_option_margin_rate=.15),
+        reporting_currency="USD", conversion_rates={"USDC": .98, "BTC": 100_000.},
+    )
+    expected = 1_000. if side is OrderSide.BUY else 14_700.
+    assert margin.initial_margin == pytest.approx(expected)
+    assert margin.maintenance_margin == pytest.approx(.20 * expected)
+    assert ledger.margin_locked == {"USD": pytest.approx(expected)}
+
+
 def test_phase6_external_margin_validator_interface_is_explicit():
     class DummyValidator:
         def calculate_margin(self, ledger, instruments, marks, underlying_prices, reporting_currency, conversion_rates):
@@ -212,3 +235,28 @@ def test_phase6_liquidation_noops_when_equity_above_maintenance(option_phase3_re
     assert audit.breached is False
     assert audit.liquidation_orders.empty
     assert audit.equity_after == pytest.approx(100_000.0)
+
+
+@pytest.mark.parametrize("quote_ns", [1, 2, 3, 4])
+def test_liquidation_rejects_future_quote_before_any_ledger_change(quote_ns):
+    spec = _linear_spec()
+    ledger = OptionLedger.from_cash({"USDC": 100.})
+    ledger.apply_fill(Fill(timestamp=1, symbol=spec.symbol, side=OrderSide.BUY, qty=1., price=10.,
+                           liquidity=LiquiditySide.TAKER), spec, timestamp_ns=1)
+    requirement = OptionMarginRequirement(100., 100., OptionMarginModel.STANDARD_VENUE_APPROX,
+                                          False, "USDC", pd.DataFrame())
+    request = dict(bid_prices={spec.symbol: 4. if quote_ns < 4 else 1.},
+                   ask_prices={spec.symbol: 6.}, margin_requirement=requirement,
+                   conversion_rates={}, reporting_currency="USDC", timestamp_ns=2,
+                   quote_timestamp_ns=quote_ns)
+    if quote_ns > 2:
+        before = ledger.clone()
+        with pytest.raises(ValueError, match="quote_timestamp_ns must be at or before"):
+            liquidate_option_positions(ledger, {spec.symbol: spec}, **request)
+        assert ledger == before
+    else:
+        audit = liquidate_option_positions(ledger, {spec.symbol: spec}, **request)
+        fill, _ = audit.fills_with_fees[0]
+        assert audit.final_cash == {"USDC": 94.}
+        assert fill.metadata["quote_timestamp_ns"] == quote_ns
+        assert fill.metadata["decision_timestamp_ns"] == 2

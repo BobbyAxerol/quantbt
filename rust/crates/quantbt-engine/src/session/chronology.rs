@@ -5,6 +5,7 @@ use crate::chronology::{first_passage_fraction, mark_boundary, risk_crossing_fra
 mod capacity_closeout;
 mod forced_closeout;
 mod input_extension;
+mod replacement;
 pub use capacity_closeout::{
     CAPACITY_CLOSEOUT_SCHEMA_V2, CapacityCloseoutOrderV2, CapacityCloseoutProgressV2,
     CapacityCloseoutWitnessV2, REJECT_LATCHED_LIQUIDATION_V2,
@@ -13,6 +14,8 @@ pub use forced_closeout::{
     FORCED_CLOSEOUT_SCHEMA_V1, ForcedCloseoutOrderV1, ForcedCloseoutWitnessV1,
     SYSTEM_ORDER_ID_BASE_V1,
 };
+pub(super) use replacement::DeferredFokReplacement;
+use std::collections::VecDeque;
 
 pub const CHRONOLOGICAL_CONTRACT_CODE_V1: i64 =
     quantbt_domain::generated_chronology_contracts::CONTRACT_CODE;
@@ -994,30 +997,6 @@ impl FullSession {
         }
     }
 
-    pub(super) fn chronological_replacement_has_full_quantity(
-        &self,
-        order: &OrderState,
-    ) -> Result<bool, String> {
-        if self.chronology.is_none()
-            || !order.active
-            || i64::from(order.tif) != TIF_FOK
-            || self.chronological_fill_decision(order).raw_price.is_none()
-        {
-            return Ok(true);
-        }
-        let symbol = order.symbol as usize;
-        let mut quantity = order.qty;
-        if order.reduce_only() {
-            let entitled = self.owned_reduction_position(order, self.positions[symbol]);
-            if entitled * f64::from(order.side) >= 0.0 {
-                return Ok(false);
-            }
-            quantity = quantity.min(entitled.abs());
-        }
-        let available = self.owned_executable_quantity(order, quantity)?;
-        Ok(available >= self.owned_normalize_quantity(order.qty, symbol)?)
-    }
-
     pub(super) fn chronological_fill_reject(
         &self,
         order: &OrderState,
@@ -1357,11 +1336,22 @@ impl FullSession {
         sink: &mut DetailSink<'_>,
         totals: &mut (f64, f64, i64, i64),
     ) -> Result<(), String> {
-        if self.capacity_closeout_pending_v2() {
+        self.chronological_match_with_replacements(bar, sink, totals, &mut VecDeque::new())
+    }
+
+    fn chronological_match_with_replacements(
+        &mut self,
+        bar: usize,
+        sink: &mut DetailSink<'_>,
+        totals: &mut (f64, f64, i64, i64),
+        replacements: &mut VecDeque<DeferredFokReplacement>,
+    ) -> Result<(), String> {
+        if self.capacity_closeout_pending_v2() && replacements.is_empty() {
             return Ok(());
         }
         let start = counts(sink);
-        let (fee, turnover, rejected, canceled) = self.match_pending_orders(bar, sink)?;
+        let (fee, turnover, rejected, canceled) =
+            self.match_pending_orders(bar, sink, replacements)?;
         totals.0 += fee;
         totals.1 += turnover;
         totals.2 += rejected;
@@ -1464,6 +1454,7 @@ impl FullSession {
         sink: &mut DetailSink<'_>,
         cancel_scopes: Option<&CancelCreatorScopeV1>,
         totals: &mut (f64, f64, i64, i64),
+        replacements: &mut VecDeque<DeferredFokReplacement>,
     ) -> Result<(), String> {
         let start = counts(sink);
         let (targets, canceled) = if self.capacity_closeout_latched_v2() {
@@ -1488,6 +1479,7 @@ impl FullSession {
             command_count,
             sink,
             cancel_scopes,
+            replacements,
         )?;
         totals.2 += rejected;
         totals.3 += canceled;
@@ -1571,6 +1563,7 @@ impl FullSession {
             DetailSink::CountOnly(&mut counters)
         };
         let mut totals = (0.0, 0.0, 0, 0);
+        let mut replacements = VecDeque::new();
         let mut funding = 0.0;
         if !opening_observation && !self.liquidated {
             let open: Vec<_> = (0..self.market.n_symbols)
@@ -1598,6 +1591,7 @@ impl FullSession {
                         &mut sink,
                         cancel_scopes,
                         &mut totals,
+                        &mut replacements,
                     )?;
                 }
                 let start = counts(&sink);
@@ -1611,7 +1605,12 @@ impl FullSession {
                 self.bar_volumes.fill(0.0);
                 self.execution_model
                     .begin_bar(&self.bar_volumes, &mut self.liquidity_ledger)?;
-                self.chronological_match(bar, &mut sink, &mut totals)?;
+                self.chronological_match_with_replacements(
+                    bar,
+                    &mut sink,
+                    &mut totals,
+                    &mut replacements,
+                )?;
                 let path = self.chronology.as_ref().unwrap().identity.profile.path;
                 for segment in 0..3 {
                     if self.liquidated {
@@ -1690,6 +1689,7 @@ impl FullSession {
                             &mut sink,
                             cancel_scopes,
                             &mut totals,
+                            &mut replacements,
                         )?;
                         let start = counts(&sink);
                         self.chronological_expire(
@@ -1699,10 +1699,25 @@ impl FullSession {
                             &mut totals.3,
                         )?;
                         self.chronological_span(&sink, start);
-                        self.chronological_match(bar, &mut sink, &mut totals)?;
+                        self.chronological_match_with_replacements(
+                            bar,
+                            &mut sink,
+                            &mut totals,
+                            &mut replacements,
+                        )?;
                     }
                 }
             }
+        }
+        debug_assert!(replacements.is_empty());
+        let dispositions = &mut self.chronology.as_mut().unwrap().command_dispositions;
+        // Tape rows and actual event order have separate clocks. Publish
+        // dispositions in input order after all due matching has completed.
+        if !dispositions
+            .windows(2)
+            .all(|rows| rows[0].local_row < rows[1].local_row)
+        {
+            dispositions.sort_unstable_by_key(|row| row.local_row);
         }
         if let Some(closeout) = self.forced_closeout_witness_v1().filter(|w| w.bar == bar) {
             for order in &closeout.orders {

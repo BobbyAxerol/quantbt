@@ -1152,10 +1152,12 @@ class QuantBTEndpoint:
         symbol_list = list(symbols or config.symbols or (closes.keys() if closes is not None else []))
         if not symbol_list and data is not None and not isinstance(data, dict):
             symbol_list = ["asset"]
+        funding_frames = None
         if isinstance(config.execution_contract, ChronologicalOHLCV1):
             if any(value is not None for value in (closes, highs, lows)):
                 raise ValueError("chronology requires one observed OHLC source in data")
             market_frames = chronological_market_frames(data, symbols=symbol_list or None, datetime_index=datetime_index)
+            funding_frames = market_frames
             symbol_list = list(market_frames)
             idx = market_frames[symbol_list[0]].index
             close_map = {symbol: frame["close"] for symbol, frame in market_frames.items()}
@@ -1228,8 +1230,9 @@ class QuantBTEndpoint:
             closes=close_map,
             highs=high_map,
             lows=low_map,
-            funding_rate=0.0 if config.funding_rate is None else config.funding_rate,
+            funding_rate=config.funding_rate,
             symbols=symbol_list,
+            _funding_frames=funding_frames,
         )
         # Keep the immutable prepared market as the single source of truth for
         # repeated reactive WFO runs.  The private binding below is accepted
@@ -1917,10 +1920,8 @@ class QuantBTEndpoint:
 
         Supported today:
 
-        - `BasisArbitrageSpec`: native event, native vectorized, Nautilus
-          package-order validation.
-        - `StatArbPairSpec`: native event, native vectorized, Nautilus
-          package-order validation.
+        - `BasisArbitrageSpec` and `StatArbPairSpec`: native event, native
+          vectorized, and Nautilus best-effort leg validation.
         - `CalendarSpreadSpec`, `FundingArbitrageSpec`, and
           `IndexBasketArbSpec`: native event and native vectorized linear
           package-style execution, with zero borrow/yield.
@@ -1977,7 +1978,7 @@ class QuantBTEndpoint:
                 "route": "run_basis_arbitrage",
                 "sizing": "target_notional_to_base_qty or target_base_qty; linear contracts only",
                 "account_profile": "legacy_linear_gross_cross",
-                "limits": "linear legs; zero borrow/yield; Nautilus close-bar validation requires unit multipliers",
+                "limits": "linear legs; zero borrow/yield; Nautilus close-bar requires best_effort and unit multipliers",
             },
             "FamilyExecutionSpec": {
                 "status": "opt_in_local_source_candidate",
@@ -1996,7 +1997,7 @@ class QuantBTEndpoint:
                 "route": "run_stat_arb_pair_arbitrage",
                 "sizing": "target_gross_notional; optional dynamic hedge_ratios",
                 "account_profile": "legacy_linear_gross_cross",
-                "limits": "linear legs; zero borrow/yield; Nautilus close-bar validation requires unit multipliers",
+                "limits": "linear legs; zero borrow/yield; Nautilus close-bar requires best_effort and unit multipliers",
             },
             "CalendarSpreadSpec": {
                 "status": "supported",
@@ -4684,6 +4685,9 @@ class QuantBTEndpoint:
         return result
 
     def _run_nautilus_arbitrage(self, spec, signal, data, close_map, high_map, low_map, idx, hedge_ratios):
+        from .adapters.nautilus.package_admission import require_best_effort_arbitrage_policy
+
+        require_best_effort_arbitrage_policy(spec.execution_policy.kind)
         symbols = [leg.symbol for leg in spec.legs]
         contract_sizes = self.config.contract_size
         if isinstance(contract_sizes, dict):
@@ -4756,6 +4760,7 @@ class QuantBTEndpoint:
                 "arb_id": spec.arb_id,
                 "arb_type": spec.arb_type.value,
                 "package_type": "arbitrage_package",
+                "package_execution_policy": spec.execution_policy.kind.value,
                 "arbitrage_plan": plan,
                 "package_target_units": plan.target_units,
                 "nautilus_bar_volume_source": volume_sources,
@@ -4817,10 +4822,24 @@ class QuantBTEndpoint:
             preserve_observations=True,
         )
         if backend == "nautilus":
+            from .contracts._shared import ContractError
             from .core.nautilus_liquidity import is_native_candle_profile
             from .adapters.nautilus.instruments import require_distinct_binance_perpetuals
 
             require_distinct_binance_perpetuals(symbol_list)
+            rate = self.config.funding_rate
+            embedded_funding = isinstance(data, dict) and any(
+                isinstance(frame, pd.DataFrame)
+                and {"funding_rate", "funding", "funding_event_mask", "funding_event"}.intersection(
+                    str(column).lower() for column in frame.columns
+                ) for frame in data.values()
+            )
+            if self.config.use_funding and (embedded_funding or (rate is not None and not (np.isscalar(rate) and rate == 0.0))):
+                raise ContractError(
+                    "NAUTILUS_PORTFOLIO_FUNDING_UNSUPPORTED", "funding_rate",
+                    "the close-bar adapter has no portfolio funding posting",
+                    action="Use a funding-capable portfolio backend or set use_funding=False",
+                )
             idx = validate_datetime(idx)
             native_reference = PortfolioBacktestEngine(
                 positions=pos_map,
@@ -4837,13 +4856,19 @@ class QuantBTEndpoint:
                 contract_size=self.config.contract_size,
                 hedge_type=self.config.sizing if self.config.sizing else "signal_notional",
                 asset_type=self.config.asset_type,
-                use_funding=self.config.use_funding,
-                funding_rate=self.config.funding_rate,
+                use_funding=False,
+                funding_rate=0.0,
                 leverage=self.config.account.leverage,
                 maintenance_ratio=self.config.account.maintenance_ratio,
                 use_pyramiding=self.config.use_pyramiding,
                 betas=self.config.betas,
                 risk_lookback=self.config.risk_lookback,
+                instruments=self.config.instruments,
+                qty_step=self.config.qty_step,
+                lot_size=self.config.lot_size,
+                slot_size=self.config.slot_size,
+                min_qty=self.config.min_qty,
+                min_notional=self.config.min_notional,
                 report_level=self.config.report_level,
             ).result
             if any(value != 1.0 for value in native_reference.metadata["contract_size"].values()):
@@ -4870,8 +4895,10 @@ class QuantBTEndpoint:
                     "package_target_units": target_units,
                     "order_count_input": len(orders),
                     "nautilus_bar_volume_source": volume_sources,
+                    "nautilus_funding_policy": "no_funding_postings",
                 },
                 resolve_market_targets=not is_native_candle_profile(self.config.execution_contract),
+                target_constraints=native_reference.metadata["quantity_constraints"],
             )
             result.returns = pd.Series(capital_prefix_returns(result.equity.to_numpy(dtype=np.float64)),
                                        index=result.equity.index, name=result.returns.name)
@@ -4923,7 +4950,8 @@ class QuantBTEndpoint:
         return self.result
 
     def _run_nautilus_package_orders(
-        self, data, orders, symbols, params, *, valuation_closes=None, resolve_market_targets=False,
+        self, data, orders, symbols, params, *, valuation_closes=None,
+        resolve_market_targets=False, target_constraints=None,
     ):
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
         from .adapters.nautilus.instruments import require_distinct_binance_perpetuals
@@ -5011,6 +5039,7 @@ class QuantBTEndpoint:
                     "fills_count": 0,
                     "positions_count": 0,
                     **run_params,
+                    "nautilus_instrument_fees": {},
                 },
             )
         bindings = {}
@@ -5018,6 +5047,10 @@ class QuantBTEndpoint:
             bindings["_valuation_closes"] = valuation_closes
         if resolve_market_targets:
             bindings["_resolve_market_targets"] = True
+        if target_constraints and any(
+            rules["qty_step"] or rules["min_qty"] or rules["min_notional"] for rules in target_constraints.values()
+        ):
+            bindings["_target_constraints"] = target_constraints
         return self.engine.run_order_packages(
             data=data,
             orders=run_orders,
@@ -5118,16 +5151,24 @@ def _sync_applied_nautilus_config(payload: Dict, metadata: Dict) -> None:
     """Keep report run_config aligned with the adapter config that actually ran."""
     if payload.get("backend") != "nautilus":
         return
-    native=metadata.get('nautilus_candle_execution_v1')
-    if native is not None:
+    native = metadata.get("nautilus_candle_execution_v2") or metadata.get("nautilus_candle_execution_v1")
+    native_fees = native["native_fees"] if native is not None else metadata.get("nautilus_instrument_fees")
+    if native_fees is not None:
         payload['requested_generic_fees']=payload['fees']
         payload['fees']=dict(round_trip_fee=None,one_way_fee_rate=None,canonical_one_way_fee_rate=None,
-            explicit_fee_rate=None,legacy_fee_converted=False,applied_fee_source='native_instrument_maker_taker',
-            native_instruments=native['native_fees'])
+            explicit_fee_rate=None,legacy_fee_converted=False,
+            applied_fee_source="native_instrument_maker_taker" if native_fees else "no_executable_orders",
+            native_instruments=native_fees)
+    if native is not None:
         payload['requested_generic_account']=dict(payload['account'])
         payload['account'].update(maintenance_ratio=None,margin_model='native_instrument_margin')
         payload['execution']['legacy_slippage_rate']=0.
         payload['native_candle_execution']=native['profile']
+    if "nautilus_funding_policy" in metadata:
+        payload["requested_funding"] = payload["funding"]
+        payload["funding"] = {
+            "use_funding": False, "funding_rate": None, "policy": metadata["nautilus_funding_policy"],
+        }
     nautilus = dict(payload.get("nautilus") or {})
     if not nautilus:
         return
@@ -5343,6 +5384,12 @@ def _require_matching_metadata(metadata: Dict, key: str, value: object) -> None:
 
 def _config_from_kwargs(**kwargs) -> EndpointConfig:
     mode_name = str(kwargs.get("mode", "")).lower().strip()
+    if mode_name == "portfolio" and "funding_rate" in kwargs and kwargs["funding_rate"] is None:
+        # An explicit None requests the portfolio model's default rate.
+        # The omitted endpoint setting retains its separate zero-rate default.
+        from .core.funding_clock import LEGACY_PORTFOLIO_FUNDING_RATE
+
+        kwargs["funding_rate"] = LEGACY_PORTFOLIO_FUNDING_RATE
     metadata = dict(kwargs.pop("metadata", {}) or {})
     if "tick_size" in kwargs:
         metadata.setdefault("tick_size", kwargs.pop("tick_size"))

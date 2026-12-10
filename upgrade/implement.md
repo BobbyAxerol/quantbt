@@ -90113,3 +90113,68 @@ mỗi probe. Budget tăng 512 MiB và giữ 5 GiB cùng 100.000 inode. RSS đỉ
 75 tệp, hash artifact và source. Giữ lượt probe đầu dừng khi đọc cột
 `status` của bảng rỗng cùng biên nhận chạy lại.
 [Cleanup](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/cleanup.json).
+
+<a id="next07-post-dual-touch-contract-fixes"></a>
+
+#### NEXT-07 · Sửa tám sai lệch hợp đồng sau lượt rà
+
+**Goal và phê duyệt.** Bobby duyệt sửa trọn tám nhóm ở
+[lượt kiểm trên `fbbca6f`](#next07-post-dual-touch-contract-review).
+Nền trước sửa `97d8023`. Quyền quyết định chính nằm ở matcher, ingress
+funding, native Nautilus adapter, option ledger và portfolio kernel.
+Đối chiếu Q121 `95d4679`, RI `3000958`, OMA `26aaa56` và MAC `f83590b`
+theo merge base trong inventory. Các nhánh owner giữ cổng venue riêng.
+[Guide lifecycle Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-08) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Hợp đồng options](../docs/options_p0_containment.md#margin-and-liquidation) ·
+[Inventory](../.maturin/next-07/post-dual-touch-contract-fixes-001/inventory.json).
+
+**Scope triển khai.** REPLACE FOK đang tới lượt dùng capacity và sổ
+tại đúng priority trong pha V4/V5. Chuyển alias sau khi qua admission.
+Rust khai capability `native_event_chronological_fok_replace_v2`.
+DataFrame trực tiếp và handle prepared dùng cùng phép đối chiếu nguồn
+funding V4/V5. Nautilus close-bar khai best-effort cho các chân arbitrage,
+kiểm quantity ở close và từ chối yêu cầu funding chưa được hỗ trợ.
+Candle V1/V2 và close-bar báo phí theo instrument. Options dùng đúng
+đơn vị floor và clock quote. Portfolio chuyển mã chặn thực từ kernel
+sang report full.
+[Execution clock](../docs/ohlcv_execution.md) ·
+[Nautilus SDK](../docs/nautilus_backend.md).
+
+**Exit.** Chạy ca tái hiện và đối chứng cùng V4/V5, rollback qua ELF
+trước, checkpoint native, options, danh mục và readback APF/WFO trên
+hai wheel. Dựng native offline một slot `primus-build`, tối đa hai job
+Rust. Ngân sách đĩa tăng tối đa 8 GiB, dự phòng 5 GiB và 100.000 inode.
+Cleanup thu hồi scratch đã ghi trong inventory và kiểm hash biên nhận.
+
+**Exit local · `LOCAL_PASS_SCOPED`.** Đóng cả tám nhóm. Wheel trực tiếp
+và wheel dựng từ sdist trùng hash Core `7fdf947f0420b97fa5467b5143d4bfc46ff4a85f4658a97967b11f429afcb915`.
+Hai bản cài dùng ELF `4a99063d7324a861cff5ab9f1bb3239c9e3187ff2ca14fe3ed89f0b531487a1e`.
+Mỗi bản đạt **1.158/1.158 ca**. Rust session đạt **325 ca**, có 12 ca
+được gắn `ignore` sẵn vì cần roster tài chính lưu trữ. Lượt đọc nguội
+và kiểm lại các ca phát hiện khi chạy rộng đạt **144 ca**. ELF trước
+từ chối capability FOK V2 khi lập kế hoạch trên cả V4/V5. Ca tương thích
+vẫn đóng TP `130` và giữ NAV `10.029,77`.
+[Biên nhận tổng hợp](../.maturin/next-07/post-dual-touch-contract-fixes-001/qualification.json) ·
+[JUnit direct](../.maturin/next-07/post-dual-touch-contract-fixes-001/candidate-verified/direct-installed.xml) ·
+[JUnit sdist](../.maturin/next-07/post-dual-touch-contract-fixes-001/candidate-verified/rebuilt-installed.xml) ·
+[Rollback](../.maturin/next-07/post-dual-touch-contract-fixes-001/candidate-verified/rollback.json) ·
+[Rust](../.maturin/next-07/post-dual-touch-contract-fixes-001/native-tests.log).
+
+**Đối chứng.** V4/V5 Python và Rust giữ TP qua thiếu capacity, notional
+và margin. Trong ca đủ capacity, FOK khớp sau IOC ưu tiên. BAR1M và
+funding theo episode nằm trong roster hồi quy. Portfolio nhận lại mức
+`0,0001` khi khai `funding_rate=None`, cho cùng cashflow trên direct,
+prepared và scorer. Lượt đầu chạy rộng được lưu để đối chiếu lỗi nạp
+DTO kéo theo kernel, ngưỡng buffer option theo công thức cũ và fixture
+Nautilus thiếu khai báo best-effort. Sau sửa, báo cáo Nautilus xuất
+đúng bảng phí theo instrument cùng lý do từ chối trước hạch toán.
+[Lượt đầu](../.maturin/next-07/post-dual-touch-contract-fixes-001/candidate/direct-installed.log) ·
+[Lượt kiểm lại](../.maturin/next-07/post-dual-touch-contract-fixes-001/review-retry.log).
+
+**Cleanup và cổng kế tiếp.** Xác minh 112 tệp giữ lại, thu hồi thực tế
+**616.624.128 byte** và **14.549 inode** từ ba thư mục scratch đã duyệt.
+Các claim venue và lịch thực dùng sổ authority tương ứng. Gói CI dùng
+SHA/tree trong biên nhận commit local và có cổng duyệt riêng.
+[Cleanup](../.maturin/next-07/post-dual-touch-contract-fixes-001/cleanup.json) ·
+[Commit](../.maturin/next-07/post-dual-touch-contract-fixes-001/commit.json).

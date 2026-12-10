@@ -45,15 +45,44 @@ def _quantize_signed_qty(qty: float, price: float, contract_size: float, qty_ste
     return sign * q
 
 
+_PORTFOLIO_ACCEPTED = 0
+_PORTFOLIO_INVALID_TARGET = 1
+_PORTFOLIO_NON_TRADABLE = 2
+_PORTFOLIO_STALE_PRICE = 3
+_PORTFOLIO_MIN_QTY = 4
+_PORTFOLIO_MIN_NOTIONAL = 5
+_PORTFOLIO_UNBALANCED = 6
+_PORTFOLIO_POST_COST_MARGIN = 7
+_PORTFOLIO_INSOLVENT = 8
+_PORTFOLIO_LIQUIDATED = 9
+_PORTFOLIO_INITIAL_SNAPSHOT = 10
+PORTFOLIO_REBALANCE_REASONS = (
+    "ACCEPTED", "INVALID_TARGET", "NON_TRADABLE", "STALE_PRICE", "MIN_QTY",
+    "MIN_NOTIONAL", "MARKET_NEUTRAL_ONE_SIDED", "POST_COST_MARGIN",
+    "INSOLVENT_REDUCE_ONLY", "LIQUIDATED", "INITIAL_SNAPSHOT",
+)
+
+
 @njit(cache=True)
-def _delta_order_allowed(current, target, price, contract_size, min_qty, min_notional):
-    if not np.isfinite(target) or not np.isfinite(price) or price <= 0.0:
-        return False
+def _delta_order_reject_reason(current, target, price, contract_size, min_qty, min_notional):
+    if not np.isfinite(target):
+        return _PORTFOLIO_INVALID_TARGET
+    if not np.isfinite(price) or price <= 0.0:
+        return _PORTFOLIO_NON_TRADABLE
     reduction = current * target >= 0.0 and abs(target) <= abs(current)
     if reduction:
-        return True
+        return _PORTFOLIO_ACCEPTED
     delta = abs(target - current)
-    return delta + 1e-12 >= min_qty and delta * price * contract_size + 1e-12 >= min_notional
+    if delta + 1e-12 < min_qty:
+        return _PORTFOLIO_MIN_QTY
+    if delta * price * contract_size + 1e-12 < min_notional:
+        return _PORTFOLIO_MIN_NOTIONAL
+    return _PORTFOLIO_ACCEPTED
+
+
+@njit(cache=True)
+def _delta_order_allowed(current, target, price, contract_size, min_qty, min_notional):
+    return _delta_order_reject_reason(current, target, price, contract_size, min_qty, min_notional) == _PORTFOLIO_ACCEPTED
 
 
 @njit(cache=True)
@@ -767,6 +796,13 @@ def _portfolio_rebalance_leaves_one_side(current, targets):
 
 
 @njit(cache=True)
+def _portfolio_rebalance_reason(admitted, validation_reason, insolvent):
+    if admitted or validation_reason != _PORTFOLIO_ACCEPTED:
+        return validation_reason
+    return _PORTFOLIO_INSOLVENT if insolvent else _PORTFOLIO_POST_COST_MARGIN
+
+
+@njit(cache=True)
 def _engine_portfolio(
     n_bars:          int,
     n_syms:          int,
@@ -791,6 +827,7 @@ def _engine_portfolio(
     attribution=None,
     work=None,
     market_neutral=False,
+    rebalance_reasons=None,
 ):
     """
     Numba portfolio simulation kernel.
@@ -816,10 +853,14 @@ def _engine_portfolio(
 
     _portfolio_work.started(work)
     equity_curve[0] = equity
+    if rebalance_reasons is not None:
+        rebalance_reasons[0] = _PORTFOLIO_INITIAL_SNAPSHOT
     _portfolio_work.opening(work)
 
     for i in range(1, n_bars):
         _portfolio_work.enter(work, i)
+        if rebalance_reasons is not None:
+            rebalance_reasons[i] = _PORTFOLIO_LIQUIDATED
         if liq_flag:
             equity_curve[i] = 0.0
             for s in range(n_syms):
@@ -908,7 +949,7 @@ def _engine_portfolio(
         target_mm = 0.0
         fee_est = 0.0
         slip_est = 0.0
-        invalid_target = False
+        invalid_reason = _PORTFOLIO_ACCEPTED
         pure_reduction = True
         for s in range(n_syms):
             c = closes[i, s]
@@ -920,27 +961,31 @@ def _engine_portfolio(
 
             delta = target_pos[i, s] - current_pos[s]
             _portfolio_work.submitted(work, target_pos[i, s], current_pos[s], delta)
-            if not np.isfinite(target_pos[i, s]):
-                invalid_target = True
+            if not np.isfinite(target_pos[i, s]) and invalid_reason == _PORTFOLIO_ACCEPTED:
+                invalid_reason = _PORTFOLIO_INVALID_TARGET
             if current_pos[s] * target_pos[i, s] < 0.0 or abs(target_pos[i, s]) > abs(current_pos[s]) + 1e-12:
                 pure_reduction = False
             if abs(delta) > 1e-12:
                 if not tradable[i, s] or c <= 0.0 or not np.isfinite(c):
-                    invalid_target = True
+                    if invalid_reason == _PORTFOLIO_ACCEPTED:
+                        invalid_reason = _PORTFOLIO_NON_TRADABLE if c <= 0.0 or not np.isfinite(c) else _PORTFOLIO_STALE_PRICE
                     continue
                 exec_price = c * (1.0 + slippage_rate) if delta > 0.0 else c * (1.0 - slippage_rate)
                 if min_qtys is not None and min_notionals is not None:
-                    if not _delta_order_allowed(current_pos[s], target_pos[i, s], c, cs, min_qtys[s], min_notionals[s]):
-                        invalid_target = True
+                    if invalid_reason == _PORTFOLIO_ACCEPTED:
+                        invalid_reason = _delta_order_reject_reason(current_pos[s], target_pos[i, s], c, cs, min_qtys[s], min_notionals[s])
                 trade_notional = abs(delta) * exec_price * cs
                 fee_est += trade_notional * fee_rate
                 slip_est += abs(delta) * c * cs * slippage_rate
 
-        if market_neutral and not (invalid_target or pure_reduction):
-            invalid_target = _portfolio_rebalance_leaves_one_side(current_pos, target_pos[i])
+        if (market_neutral and invalid_reason == _PORTFOLIO_ACCEPTED and not pure_reduction
+                and _portfolio_rebalance_leaves_one_side(current_pos, target_pos[i])):
+            invalid_reason = _PORTFOLIO_UNBALANCED
         can_rebalance = _portfolio_admits_rebalance(
-            equity - fee_est - slip_est, target_im, target_mm, invalid_target, pure_reduction, insolvent,
+            equity - fee_est - slip_est, target_im, target_mm, invalid_reason != _PORTFOLIO_ACCEPTED, pure_reduction, insolvent,
         )
+        if rebalance_reasons is not None:
+            rebalance_reasons[i] = _portfolio_rebalance_reason(can_rebalance, invalid_reason, insolvent)
 
         # 5. Execute accepted target at close.
         if can_rebalance:
@@ -974,6 +1019,8 @@ def _engine_portfolio(
                 close_mm += abs(p) * closes[i, s] * contract_sizes[s] * maint_ratio
 
         if close_mm > 0.0 and equity <= close_mm:
+            if rebalance_reasons is not None:
+                rebalance_reasons[i] = _PORTFOLIO_LIQUIDATED
             liq_flag = True
             liq_idx  = i
             _allocate_portfolio_liquidation(equity, current_pos, closes[i], contract_sizes, current_pnl, attribution, i)
@@ -1031,6 +1078,7 @@ def _engine_portfolio_equity_sizing(
     funding_paid=None,
     attribution=None,
     work=None,
+    rebalance_reasons=None,
 ):
     """
     Portfolio kernel for sizing modes which depend on live equity.
@@ -1064,10 +1112,14 @@ def _engine_portfolio_equity_sizing(
     insolvent = False
     _portfolio_work.started(work)
     equity_curve[0] = equity
+    if rebalance_reasons is not None:
+        rebalance_reasons[0] = _PORTFOLIO_INITIAL_SNAPSHOT
     _portfolio_work.opening(work)
 
     for i in range(1, n_bars):
         _portfolio_work.enter(work, i)
+        if rebalance_reasons is not None:
+            rebalance_reasons[i] = _PORTFOLIO_LIQUIDATED
         if liq_flag:
             equity_curve[i] = 0.0
             for s in range(n_syms):
@@ -1194,7 +1246,7 @@ def _engine_portfolio_equity_sizing(
         target_mm = 0.0
         fee_est = 0.0
         slip_est = 0.0
-        invalid_target = False
+        invalid_reason = _PORTFOLIO_ACCEPTED
         pure_reduction = True
         if work is not None:
             _portfolio_work.bump(work, _portfolio_work.REBALANCES)
@@ -1207,26 +1259,30 @@ def _engine_portfolio_equity_sizing(
             target_mm += abs(target_units[s]) * c * cs * maint_ratio
             delta = target_units[s] - current_pos[s]
             _portfolio_work.submitted(work, target_units[s], current_pos[s], delta)
-            if not np.isfinite(target_units[s]):
-                invalid_target = True
+            if not np.isfinite(target_units[s]) and invalid_reason == _PORTFOLIO_ACCEPTED:
+                invalid_reason = _PORTFOLIO_INVALID_TARGET
             if current_pos[s] * target_units[s] < 0.0 or abs(target_units[s]) > abs(current_pos[s]) + 1e-12:
                 pure_reduction = False
             if abs(delta) > 1e-12:
                 if not tradable[i, s] or c <= 0.0 or not np.isfinite(c):
-                    invalid_target = True
+                    if invalid_reason == _PORTFOLIO_ACCEPTED:
+                        invalid_reason = _PORTFOLIO_NON_TRADABLE if c <= 0.0 or not np.isfinite(c) else _PORTFOLIO_STALE_PRICE
                     continue
                 exec_price = c * (1.0 + slippage_rate) if delta > 0.0 else c * (1.0 - slippage_rate)
-                if not _delta_order_allowed(current_pos[s], target_units[s], c, cs, min_qtys[s], min_notionals[s]):
-                    invalid_target = True
+                if invalid_reason == _PORTFOLIO_ACCEPTED:
+                    invalid_reason = _delta_order_reject_reason(current_pos[s], target_units[s], c, cs, min_qtys[s], min_notionals[s])
                 trade_notional = abs(delta) * exec_price * cs
                 fee_est += trade_notional * fee_rate
                 slip_est += abs(delta) * c * cs * slippage_rate
 
-        if portfolio_mode_id == 1 and not (invalid_target or pure_reduction):
-            invalid_target = _portfolio_rebalance_leaves_one_side(current_pos, target_units)
+        if (portfolio_mode_id == 1 and invalid_reason == _PORTFOLIO_ACCEPTED and not pure_reduction
+                and _portfolio_rebalance_leaves_one_side(current_pos, target_units)):
+            invalid_reason = _PORTFOLIO_UNBALANCED
         can_rebalance = _portfolio_admits_rebalance(
-            equity - fee_est - slip_est, target_im, target_mm, invalid_target, pure_reduction, insolvent,
+            equity - fee_est - slip_est, target_im, target_mm, invalid_reason != _PORTFOLIO_ACCEPTED, pure_reduction, insolvent,
         )
+        if rebalance_reasons is not None:
+            rebalance_reasons[i] = _portfolio_rebalance_reason(can_rebalance, invalid_reason, insolvent)
 
         if can_rebalance:
             for s in range(n_syms):
@@ -1257,6 +1313,8 @@ def _engine_portfolio_equity_sizing(
                 close_mm += abs(p) * closes[i, s] * contract_sizes[s] * maint_ratio
 
         if close_mm > 0.0 and equity <= close_mm:
+            if rebalance_reasons is not None:
+                rebalance_reasons[i] = _PORTFOLIO_LIQUIDATED
             liq_flag = True
             liq_idx = i
             _allocate_portfolio_liquidation(equity, current_pos, closes[i], contract_sizes, current_pnl, attribution, i)

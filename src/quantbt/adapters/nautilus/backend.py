@@ -19,7 +19,7 @@ from ._dependency import require_nautilus
 from .instruments import ensure_utc_ohlcv, make_binance_perpetual, require_distinct_binance_perpetuals, timeframe_to_nautilus
 from .package_admission import (
     NativeImmediateDepth, bind_legacy_bracket_parents, prepare_package_quantities,
-    projected_conditional_immediate, require_legacy_bracket_clock,
+    projected_conditional_immediate, require_best_effort_arbitrage_policy, require_legacy_bracket_clock,
 )
 from .reports import result_from_nautilus_reports
 from .execution_facts import NautilusExecutionRecorder,attach_error_prefix,finish_native_engine
@@ -178,6 +178,7 @@ class NautilusBacktestEngine:
                     **self._instrument_constraint_metadata(instrument),
                     **self.config.metadata,
                     **(params or {}),
+                    "nautilus_instrument_fees": self._instrument_fee_schedule((instrument,)),
                 },
             )
             self.result=completed_result
@@ -198,6 +199,7 @@ class NautilusBacktestEngine:
         *,
         _valuation_closes: Optional[Dict[str, pd.Series]] = None,
         _resolve_market_targets: bool = False,
+        _target_constraints: Optional[Dict[str, Dict[str, float]]] = None,
     ) -> BacktestResultV2:
         """
         Run explicit component package orders through NautilusTrader.
@@ -211,6 +213,10 @@ class NautilusBacktestEngine:
         if not symbol_list:
             raise ValueError("symbols are required")
         require_distinct_binance_perpetuals(symbol_list)
+        for order in orders:
+            policy = order.metadata.get("package_policy")
+            if policy is not None:
+                require_best_effort_arbitrage_policy(policy)
         if self.config.execution_profile is not None:
             from .owned_candle import run_owned_candle
             self.result=run_owned_candle(self.config,data,orders,symbol_list,params)
@@ -234,6 +240,14 @@ class NautilusBacktestEngine:
             raise ValueError("duplicate canonical Nautilus instrument after native resolution")
         if any(order.symbol not in instruments for order in orders):
             raise ValueError("Nautilus package order requires a declared instrument")
+        target_constraints = {}
+        for symbol, rules in (_target_constraints or {}).items():
+            native_step = instruments[symbol].size_increment.as_decimal()
+            requested_step = Decimal(str(rules["qty_step"]))
+            step = max(native_step, requested_step)
+            if requested_step and step % min(native_step, requested_step):
+                raise ValueError(f"Nautilus portfolio quantity grid for {symbol!r} is incompatible with the native increment")
+            target_constraints[symbol] = (step, Decimal(str(rules["min_qty"])), Decimal(str(rules["min_notional"])))
         quantities = None
         if _resolve_market_targets:
             for order in orders:
@@ -311,6 +325,7 @@ class NautilusBacktestEngine:
                 resolve_market_targets=_resolve_market_targets,
             ),
             depth_admission=depth_admission,
+            target_constraints=target_constraints,
         )
         primary_error=None;completed_result=None
         try:
@@ -375,6 +390,7 @@ class NautilusBacktestEngine:
                        if _resolve_market_targets else {}),
                     **self.config.metadata,
                     **(params or {}),
+                    "nautilus_instrument_fees": self._instrument_fee_schedule(instruments.values()),
                     "nautilus_order_refusals": list(strategy.order_refusals),
                 },
             )
@@ -391,6 +407,11 @@ class NautilusBacktestEngine:
         if not self.config.use_test_instrument:
             raise NotImplementedError("custom Nautilus instruments are not wired yet")
         return make_binance_perpetual(self.config.instrument_id, nt)
+
+    @staticmethod
+    def _instrument_fee_schedule(instruments):
+        return {str(instrument.id): {"maker": float(instrument.maker_fee), "taker": float(instrument.taker_fee)}
+                for instrument in instruments}
 
     @staticmethod
     def _instrument_constraint_metadata(instrument) -> Dict:
@@ -545,9 +566,10 @@ class NautilusBacktestEngine:
             resolve_market_targets: bool = False
 
         class QuantBTPackageStrategy(nt.Strategy):
-            def __init__(self, config: QuantBTPackageConfig, *, depth_admission=None):
+            def __init__(self, config: QuantBTPackageConfig, *, depth_admission=None, target_constraints=None):
                 super().__init__(config)
                 self.depth_admission = depth_admission
+                self.target_constraints = target_constraints or {}
                 self.instrument_ids = [nt.InstrumentId.from_str(value) for value in config.instrument_ids]
                 self.bar_types = [nt.BarType.from_str(value) for value in config.bar_types.values()]
                 self.package_orders = {}
@@ -590,7 +612,7 @@ class NautilusBacktestEngine:
                 for item in self.package_orders.pop(key, ()):
                     instrument = self.instruments[key[1]]
                     if self.config.resolve_market_targets:
-                        item = self._resolve_market_target(key[0], item, instrument)
+                        item = self._resolve_market_target(key[0], item, instrument, bar.close.as_decimal())
                         if item is None:
                             continue
                     self._submit_package_order(item)
@@ -681,10 +703,13 @@ class NautilusBacktestEngine:
                     Decimal(0),
                 )
 
-            def _resolve_market_target(self, timestamp, item, instrument):
+            def _resolve_market_target(self, timestamp, item, instrument, close):
                 increment = instrument.size_increment.as_decimal()
+                step, min_qty, min_notional = self.target_constraints.get(
+                    item["symbol"], (increment, Decimal(0), Decimal(0)),
+                )
                 desired = Decimal(str(item["target_units"]))
-                desired = (desired / increment).to_integral_value(rounding=ROUND_DOWN) * increment
+                desired = (desired / step).to_integral_value(rounding=ROUND_DOWN) * step
                 current = self._current_position_qty(instrument)
                 delta = desired - current
                 if item["depth_bounded"] and delta:
@@ -692,7 +717,14 @@ class NautilusBacktestEngine:
                         delta = Decimal(0)
                     else:
                         delta = min(abs(delta), Decimal(str(item["qty"]))).copy_sign(delta)
+                reduction = delta * current < 0 and abs(delta) <= abs(current)
+                increment = increment if reduction else step
                 qty = (abs(delta) / increment).to_integral_value(rounding=ROUND_DOWN) * increment
+                if qty and not reduction:
+                    reason = "min_qty" if qty < min_qty else "min_notional" if qty * close < min_notional else None
+                    if reason is not None:
+                        self._refuse_order(item, reason, "portfolio_target_quantity_constraints", eligible_quantity=str(qty))
+                        qty = Decimal(0)
                 self.resolved_market_targets.append({
                     "timestamp_ns": timestamp, "instrument_id": str(instrument.id),
                     "target_units": float(desired), "actual_units": float(current),

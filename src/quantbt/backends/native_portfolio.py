@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 from ..core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
+from ..core.funding_clock import LEGACY_PORTFOLIO_FUNDING_RATE
 from ..core.engine import _engine_portfolio, _engine_portfolio_equity_sizing
 from ..core.constraints import QuantityConstraints, build_quantity_constraints, quantize_target_units_matrix
 from ..core.portfolio_validation import validate_portfolio_configuration
@@ -189,6 +190,8 @@ class NativePortfolioBackend:
         funding_paid = np.zeros(len(idx), dtype=np.float64) if _scalar_score_trading_days is None else None
         attribution = (np.zeros((len(idx), len(symbol_list), 4), dtype=np.float64)
                        if _scalar_score_trading_days is None and level in {"full", "standard"} else None)
+        rebalance_reasons = (np.empty(len(idx), dtype=np.int8)
+                             if _scalar_score_trading_days is None and level == "full" else None)
         if portfolio_work is not None:
             portfolio_work.configure(timestamps_ns=idx.as_unit('ns').asi8, symbols=tuple(symbol_list),
                 output_kind='full_result' if _scalar_score_trading_days is None else 'scalar_score',
@@ -238,6 +241,7 @@ class NativePortfolioBackend:
                 tradable=tradable_mask,
                 funding_paid=funding_paid,
                 attribution=attribution,
+                rebalance_reasons=rebalance_reasons,
             )
         else:
             target_units = self._scale_target_units(
@@ -293,6 +297,7 @@ class NativePortfolioBackend:
                 min_notionals=constraints.min_notional,
                 funding_paid=funding_paid,
                 attribution=attribution,
+                rebalance_reasons=rebalance_reasons,
             )
 
         if _scalar_score_trading_days is not None:
@@ -361,6 +366,7 @@ class NativePortfolioBackend:
             report_level=self.config.report_level if report_level is None else report_level,
             funding_paid=funding_paid,
             attribution=attribution,
+            rebalance_reasons=rebalance_reasons,
         )
         spec = PortfolioDomainSpec(mode=portfolio_mode, sizing_mode=sizing_mode)
         if result.metadata.get("report_level") == "minimal":
@@ -404,7 +410,7 @@ class NativePortfolioBackend:
         close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
         policy = self._market_policy()
         if funding_rate is None:
-            funding_rate = 0.0001
+            funding_rate = LEGACY_PORTFOLIO_FUNDING_RATE
         funding_dict = prepare_funding(funding_rate if policy[0] else 0.0, symbol_list, idx)
         market = build_market_arrays(symbol_list, idx, close_dict, high_dict, low_dict, funding_dict)
         tradable = self._tradable_matrix(
@@ -618,6 +624,7 @@ class NativePortfolioBackend:
         report_level: str,
         funding_paid: np.ndarray,
         attribution: Optional[np.ndarray] = None,
+        rebalance_reasons: Optional[np.ndarray] = None,
     ) -> BacktestResultV2:
         level = _normalize_report_level(report_level)
         equity = pd.Series(equity_arr, index=idx, name="equity")
@@ -735,8 +742,7 @@ class NativePortfolioBackend:
                     accepted_units_arr=pos_arr,
                     closes_arr=closes_m,
                     contract_sizes=contract_sizes,
-                    tradable_mask=tradable_mask,
-                    quantity_constraints=quantity_constraints,
+                    rebalance_reasons=rebalance_reasons,
                 )
                 reconciliation_report = self._build_reconciliation_report(
                     initial_capital=float(self.config.account.initial_capital),

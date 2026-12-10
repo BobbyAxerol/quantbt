@@ -185,6 +185,20 @@ PYTHONPATH=/root/bobby/pool_alpha poetry run python3 \
   --rows 96
 ```
 
+Close-bar basis and stat-arb validation require an explicit
+`ArbExecutionPolicy(kind="best_effort")`. The adapter submits each leg
+independently. Atomic package requests return
+`NAUTILUS_PACKAGE_EXECUTION_UNSUPPORTED` before execution. Use the native
+package owner for an all-or-none simulation.
+
+Close-bar portfolio validation applies requested quantity grids and minimum
+opening order sizes at the observed close. The lot grid must be compatible
+with the native instrument. Nonzero or explicitly scheduled funding on this
+route returns `NAUTILUS_PORTFOLIO_FUNDING_UNSUPPORTED`. Native portfolio
+routes support their documented funding profiles. The report records the
+applied instrument maker/taker fees and preserves requested generic fees
+separately, including on the V1 and V2 candle routes.
+
 Phase 15A exports representative stakeholder bundles for:
 
 - single-symbol `%_equity` signal validation;
