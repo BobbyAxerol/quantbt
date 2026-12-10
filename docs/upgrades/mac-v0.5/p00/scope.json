@@ -1,8 +1,8 @@
 {
   "schema": "qbt-mac-v03-scope/1",
   "scope_id": "mac-v05-p00-d05872d",
-  "status": "P00_INTAKE_READY_FOR_MAINTAINER_REVIEW",
-  "reviewer": null,
+  "status": "MAINTAINER_REVIEWED_SCOPE",
+  "reviewer": "Bobby",
   "authorized_profile": {
     "base_approval": "Bobby, 2026-12-10 conversation approval for P00-01..05 and SDK01–02",
     "candidate_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
@@ -4696,5 +4696,11 @@
       "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
       "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
     }
-  ]
+  ],
+  "review_approval": {
+    "date": "2026-12-10",
+    "source": "Conversation approval of the P00 matrix and P01-01..05",
+    "technical_preimage_sha256": "d76785c36d454f087ac2394c30e4f14b68b5eaeb39cc4a928ba99f70c05598e7",
+    "dossier_commit": "b176516adbb917e6f7ad7893c0bcb721a6c5de6c"
+  }
 }

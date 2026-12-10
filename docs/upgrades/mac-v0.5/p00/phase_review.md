@@ -1,7 +1,6 @@
 # MAC V0.5 · Review P00 · 2026-12-10
 
-**P00 đã hoàn tất phần kỹ thuật và sẵn sàng để maintainer duyệt ma trận
-cuối.** Phạm vi được Bobby duyệt gồm P00-01–05 và SDK01–02. Baseline
+**Bobby đã duyệt ma trận cuối và đóng exit P00 ngày 10/12/2026.** Phạm vi được Bobby duyệt gồm P00-01–05 và SDK01–02. Baseline
 `v1.3.0` là `9604f11`. Runtime ứng viên là `d05872d`, tree
 `7b3c40a`. Merge local `867bbf1` giữ sáu commit kế hoạch MAC và có
 runtime cùng byte với ứng viên. Chênh lệch duy nhất so với runtime
@@ -39,9 +38,9 @@ các profile ngoài scope bản đầu. [Sổ findings](baseline_findings.json) 
 **62.939.136 byte**, **2.290 inode** trống. [Inventory](../../../../.maturin/mac-v05/p00/approved/inventory.json) ·
 [Cleanup receipt](../../../../.maturin/mac-v05/p00/approved/cleanup.json)
 
-## Gói trình duyệt tiếp
+## Gói đã duyệt tiếp theo
 
-Duyệt ma trận P00 và **toàn phase P01-01–05** trong một lần. Q121 giữ
+Bobby đã duyệt **toàn phase P01-01–05** cùng lúc với ma trận P00. Q121 giữ
 schema/ledger. Dùng cohort đã ghim để đóng các điểm input và chi phí,
 gồm typed/DataFrame IDs quanh `2^53`, duplicate/conflict, currency và
 thời gian, fee/slippage, calendar và prepared identity. Bắt đầu từ

@@ -86675,7 +86675,7 @@ joint và các view root/alpha/account đọc từ kết quả đó.
 source review, đối chiếu hồ sơ và ghim các mốc nghiệm thu đã thực hiện.
 P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal), ghim successor
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
-và chờ maintainer duyệt ma trận đã lập. P01–P14 ở `PLAN_ONLY` trong MAC. Các kết quả kế
+và được Bobby duyệt ma trận. P01-01–05 đã được duyệt triển khai. P02–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87074,10 +87074,9 @@ cấu trúc 15/15 giữ cấp bằng chứng riêng.
 **Exit và debt.** Năm WP đã đạt kiểm kỹ thuật. Independent review
 đối chiếu digest scope cuối và artifact. Các fixture chỉ áp dụng sau
 Gate P/Gate MAC giữ điều kiện theo phase sở hữu. Venue/data thực, RI
-signoff và các profile ngoài bản đầu có disposition riêng. Hồ sơ
-cần maintainer nghiệm thu chính ma trận đã tạo để hoàn tất exit P00.
-Trình review P00 cùng **P01-01–05** trong một gói theo thứ tự phụ
-thuộc. Giữ cả raw proof và xác minh 47 file sau khi thu hồi scratch,
+signoff và các profile ngoài bản đầu có disposition riêng. Bobby đã duyệt chính ma trận tại `b176516` và **P01-01–05**
+trong một gói ngày 10/12/2026. Exit P00 có phê duyệt và biên nhận
+kiểm cấu trúc của archive. Giữ cả raw proof và xác minh 47 file sau khi thu hồi scratch,
 tăng **62.939.136 byte** và **2.290 inode** trống.
 [Review và gói P01](../docs/upgrades/mac-v0.5/p00/phase_review.md) ·
 [Cleanup](../.maturin/mac-v05/p00/approved/cleanup.json).

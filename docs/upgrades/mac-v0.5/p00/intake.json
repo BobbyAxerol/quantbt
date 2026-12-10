@@ -1,10 +1,10 @@
 {
   "schema": "qbt-mac-v03-receipts/1",
   "phase": "P00",
-  "local_status": "P00_LOCAL_INTAKE_COMPLETE",
+  "local_status": "P00_REVIEWED_EXIT",
   "scope_id": "mac-v05-p00-d05872d",
-  "scope_sha256": "dd92ef245e3100806607c2ecf47737ca394c1cc2834e266887f2869f68c96055",
-  "scope_file_sha256": "d76785c36d454f087ac2394c30e4f14b68b5eaeb39cc4a928ba99f70c05598e7",
+  "scope_sha256": "2546d25dfe90ba35f9096f41782973a684104367f6be007691bd9478dd3bde2f",
+  "scope_file_sha256": "67b29abae6034bd79900a15b7aee1dca7e92ca2ae0127bedeba91265d6718e16",
   "candidate": {
     "source_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
     "source_tree": "7b3c40adaedc23e84b14f943cd4264ed461f8c3d",
@@ -52,7 +52,7 @@
     "approved_by": "Bobby",
     "date": "2026-12-10",
     "approved_action": "P00-01..05 and SDK01–02; v1.3.0 release baseline, d05872d technical base, flat disjoint linear account",
-    "completed_matrix_review": "PENDING_MAINTAINER"
+    "completed_matrix_review": "APPROVED_BY_BOBBY"
   },
   "receipts": [
     {
@@ -146,15 +146,15 @@
       "actual_engine_executed": false,
       "technical_check": "Bind the approved first profile, phase dependencies and oracle groups with independent readback.",
       "evidence_path": "scope.json",
-      "evidence_sha256": "d76785c36d454f087ac2394c30e4f14b68b5eaeb39cc4a928ba99f70c05598e7",
+      "evidence_sha256": "67b29abae6034bd79900a15b7aee1dca7e92ca2ae0127bedeba91265d6718e16",
       "command": "Read the retained proof and run .maturin/mac-v05/p00/approved/validate-p00.py",
       "reviewed_by": "P00 local technical review"
     }
   ],
   "phase_reviews": {
     "P00": {
-      "status": "LOCAL_TECHNICAL_REVIEW_PASS_MAINTAINER_PENDING",
-      "reviewer": null,
+      "status": "REVIEWED_EXIT",
+      "reviewer": "Bobby",
       "locally_completed_wp": [
         "P00-01",
         "P00-02",
@@ -162,7 +162,17 @@
         "P00-04",
         "P00-05"
       ],
-      "technical_review": ".maturin/mac-v05/p00/approved/artifact-scope-review.json"
+      "technical_review": ".maturin/mac-v05/p00/approved/artifact-scope-review.json",
+      "completed_wp": [
+        "P00-01",
+        "P00-02",
+        "P00-03",
+        "P00-04",
+        "P00-05"
+      ],
+      "unresolved_mandatory_p0": 0,
+      "unresolved_mandatory_p1": 0,
+      "reviewed_technical_scope_file_sha256": "d76785c36d454f087ac2394c30e4f14b68b5eaeb39cc4a928ba99f70c05598e7"
     }
   },
   "evidence": {
