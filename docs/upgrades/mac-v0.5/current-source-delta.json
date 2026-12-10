@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.mac.convergence_source_delta.v1",
   "base_commit": "ca2624644a473c69193d156249f298c28abaa164",
-  "source_commit": "32090b2f1b9f54e506784597df15ccee3d0c9e32",
+  "source_commit": "48fd11f6d6c131dd971e39d536d815adee12ed46",
   "scopes": [
     "src",
     "rust",
@@ -54,6 +54,26 @@
     "src/quantbt/adapters/nautilus/package_admission.py": [
       "a6f8ce3b70d39782b5a44bd144a5aecba2e0f5754193ea805b5faabea5986363",
       "a132001558fb984cd8ba7285dd6568580216135df112ae5d170124dd381d8ff6"
+    ],
+    "src/quantbt/alpha_portfolio/__init__.py": [
+      null,
+      "6f9a4e9c2c23638a1fa109d417144937a577c9783d7cf3d84914dbd9ebfb7655"
+    ],
+    "src/quantbt/alpha_portfolio/_binding.py": [
+      null,
+      "fe6dc1a11bea54faa2aab0e4a68c0b048b720d78bc991d4955aee383dd7cb85f"
+    ],
+    "src/quantbt/alpha_portfolio/_session.py": [
+      null,
+      "87ddfc68964750aa388126fd7adc20a531ee5c4f3c8664777b4e3fcc0559d6af"
+    ],
+    "src/quantbt/alpha_portfolio/registry.py": [
+      null,
+      "615a5bd67bbe82ff44fb54783db5dae8e23bf78150f8e61aaf69eed89d17f6cb"
+    ],
+    "src/quantbt/alpha_portfolio/spec.py": [
+      null,
+      "d0faf6b48604fc7b195daaa717f04834ef25f8b4a47a9be8219d78af446f0017"
     ],
     "src/quantbt/api/event_driven.py": [
       "b24b4212dca8f462d3534dea5cf2b985409a8ea401b7d6b9ada602b7d0d3c9ca",
