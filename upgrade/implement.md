@@ -86677,7 +86677,7 @@ P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal)
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
 và được Bobby duyệt ma trận. P01-01–05 ở `REVIEWED_EXIT` trên runtime
 `8e56e2a`. Bobby đã duyệt P02–P06 trong Goal `mac-v05-standalone-gate-s`.
-P02–P06 đạt local và Bobby đã duyệt Gate S. P07 đang thực hiện.
+P02–P06 đạt local và Bobby đã duyệt Gate S. P07 đạt local, P08 đang thực hiện.
 P08 đã duyệt theo phụ thuộc P07. P09–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
@@ -87344,6 +87344,22 @@ stress/debt và equity khớp public outputs. Rule legacy/strict có migration
 symbol cạnh tranh vốn. `CORE_MATCH_REPORT_GAP` còn mở khi field bắt buộc
 thiếu. [Guide P07](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#13-p07--portfolio-close-target-correctness-existing-default-and-legacy-routes) ·
 [Portfolio audit trước](../docs/upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md).
+
+**Biên nhận P07 · `LOCAL_PASS_SCOPED` · 2026-12-10.** Source test
+`a69dd45bda2310f3fbb532765c108b784608358e`, tree
+`6f60c3f9d257886d56558936436b4aa47c470aa8`. Portfolio/Numba đã
+đóng PF01–PF09 trong phạm vi close-target. Sáu sửa chữa bao phủ nguồn
+multiplier, target trùng clock, quyền dùng giá carry, delta rỗng khi thiếu
+giá, wick lỗi và ổn định signed-net. Một mã đối chiếu standalone với
+0,1 hợp đồng, phí 0,22495, NAV 2.024,32505. Hai vai trò cùng đạt
+**587/587** ca, **274/274** lượt của **195** fixture, đủ **66** ô,
+**40** lượt multiplier và **800** thuộc tính Fraction/engine. Giữ bốn
+sai lệch của oracle lịch sử và 39 gap ánh xạ reporting bên cạnh bảng
+oracle hiện hành khớp. Đối chiếu refs trước khi commit không có overlap
+trong tập file sửa. Cleanup kiểm **131** tệp, thu thêm **240.939.008**
+byte và **13.768** inode. P08 dùng đúng ứng viên này làm baseline.
+[Review P07](../docs/upgrades/mac-v0.5/p07/phase_review.md) ·
+[Receipt P07](../docs/upgrades/mac-v0.5/p07/receipt.json).
 
 <a id="mac-v05-p08"></a>
 
