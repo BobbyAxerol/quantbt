@@ -89833,3 +89833,81 @@ Cleanup thu hồi **57.331.712 byte** và **2.191 inode**. Xác minh
 **50** tệp được giữ, bản cha, bản sửa và hash các wheel.
 [Cleanup](../.maturin/next-07/tier2-1h2h-clock-mark-fix-001/baseline/cleanup.json) ·
 [SHA/tree cho hồ sơ CI](../.maturin/next-07/tier2-1h2h-clock-mark-fix-001/ci-submission.json).
+
+<a id="next07-tier2-causal-trail-fix2"></a>
+
+#### NEXT-07 · Rà soát trailing và độ đầy đủ của tape 1m cho Dynamic Grid Tier‑2
+
+**Goal.** Kiểm hồi quy time-stop 72 giờ và mark cuối kỳ của bản local trước.
+Đóng hai lỗi tái hiện ở adapter alpha. Dùng cùng nến HMD, cache nguồn,
+core wheel trực tiếp, core wheel dựng từ sdist và native ELF đã ghim.
+Scope gồm runner có trailing ở 1h/2h, route standalone 1m và đối chứng
+lệnh resting, amend/cancel, TP/SL. Bản mã và tham số nằm trong cây alpha
+local. Biên nhận Q121/RI/OMA dùng cùng producer và hợp đồng kết quả đã
+ghim. Các mốc nguồn được đối chiếu là Q121 `95d4679`, RI `3000958`,
+OMA `26aaa56` và MAC `f83590b`. Phần giao khi tích hợp là bằng chứng
+clock của fill và kết quả NAV. Các nhánh cần kiểm lại roster chịu ảnh
+hưởng khi đổi runtime dùng chung.
+[Guide OMA §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Biên nhận bản cha](#next07-tier2-clock-mark-fix1) ·
+[Manifest alpha local](alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_trail_fix2/freeze_manifest.json).
+
+| Owner và route | Lỗi quan sát được | Thay đổi và exit |
+| --- | --- | --- |
+| Alpha / OMA · Trailing long/short | 8 trong 73 lần sửa stop dùng râu giá trước entry trên bốn lượt replay 1m. Ca OKX ETH 2h bị đóng sớm tại 01:28 UTC ngày 15/11/2024, giá 3.035,91. | Khi đã có vị thế trước Open, dùng cực trị của nến quan sát. Với entry nội phút, chỉ dùng phần đường giá từ điểm khớp đến Close. Chờ đúng lịch quyết định của sleeve để gửi amend. Kiểm đối xứng long/short cho hai path, lần khớp Open, lần khớp LIMIT trong path và râu thuận lợi giữa hai lần quyết định. |
+| Alpha / dữ liệu · `run_backtest(mode="1m")` | Bỏ phút ETH lúc 04:00 UTC ngày 13/11/2024 khỏi tape Binance. Bản cha khớp 0,2 ETH @3.208,25 bằng Open phút trước dù volume điền bằng 0. Tape đủ khớp @3.210,61. | Ghim lịch UTC theo cửa sổ yêu cầu. Đòi đủ phút ở cả năm instrument, báo lỗi khi thiếu, trùng hoặc ngoài lịch trước khi tạo phiên. Kiểm cả Binance và OKX. Tape đủ giữ cùng giá, phí và NAV. Nến quan sát có volume bằng 0 vẫn theo hợp đồng khớp hiện hành. |
+| Alpha / Q121 / RI · Vòng đời và báo cáo | Hồi quy có thể đẩy lệnh sửa ngược vào râu hoặc làm time-stop hủy nhầm TP/SL đã khớp. | Kiểm sửa SL sau quyết định, OCO khi TP/SL cùng nằm trong nến, MARKET time-stop tại Open, tuổi 72 giờ, mark cuối cho alias 1h/2h và đối chiếu NAV từ fill, fee, funding. Xác minh hai vai trò wheel trên cùng ELF và đối chiếu Nautilus với quote dựng từ nến đã ghim. |
+
+Policy OKX theo dõi cực trị từ mốc kích hoạt. Trong alpha, runner bắt
+đầu ghi nhận sau entry rồi tự gửi amend theo lịch của sleeve. Nautilus
+được dùng để đối chiếu hành vi khớp trên đường giá mô phỏng và clock
+của lệnh. Ở các ca có quote nhảy qua trigger, kết quả quote đi theo giá
+có thể giao dịch mà Nautilus quan sát. Ca dùng quote đúng trigger cho
+phép đối chiếu giá khớp ở đúng mức.
+[OKX trailing stop](https://www.okx.com/learn/what-is-trailing-stop) ·
+[NautilusTrader Bar-Based Execution](https://nautilustrader.io/docs/latest/concepts/backtesting/bar-execution/).
+
+Budget một worker qua `primus-build`, 360 giây mỗi probe, tối đa
+512 MiB tăng thêm, dự phòng 5 GiB và 100.000 inode. Chỉ thu hồi
+`baseline/scratch`, giữ cả log lần probe đầu chưa đạt.
+[Inventory](../.maturin/next-07/tier2-adapter-edge-review-001/inventory.json).
+
+#### Exit rà soát trailing và tape 1m
+
+**`LOCAL_PASS_SCOPED`.** Mỗi wheel đạt 414 ca hồi quy core, 16 ca
+time-stop/TP/SL, 20 ca biên thời gian và attribution, 12 ca trailing và
+14 ca kiểm đầu vào HMD. Hai cảnh báo V2 phát từ ca xác minh guard
+`EVENT_LINKED_OCO_REQUIRES_EXECUTION_MODEL`. Kiểm lại tên trục raw
+`time` và UTC minute labels trên hai wheel. Nautilus đạt 13 ca đối
+chiếu, trong đó 10 ca cùng giá và ba ca đi theo quote vượt trigger đã
+khai báo.
+
+Tape HMD từ **04/11 đến trước 18/11/2024 UTC** chạy năm kịch bản
+trên wheel trực tiếp với **404 fill**. Hai ca OKX 50% lặp trên
+wheel dựng từ sdist đạt **162 fill** và cùng lệnh, fill, fee, funding
+và báo cáo tài khoản. Đối chứng theo nến giờ OKX 50% giữ **81 fill**,
+NAV **10.395,46264695** và cùng chuỗi lệnh. Bốn kịch bản 1m sau sửa
+có **0/76** lần amend dùng râu trước entry so với **8/73** ở bản cha.
+Ca OKX ETH 2h nói trên giữ lệnh chờ đến khi có đủ giá sau entry,
+sau đó đóng tại **14:40 @3.045,59**. Replay kiểm từng bar theo fill,
+fee, funding, vị thế và close. Kiểm thêm prefix bằng tape cắt cuối.
+
+Thu hồi **60.641.280 byte** và **2.279 inode**, đối chiếu hash **160**
+tệp giữ lại, 12 tape HMD, source alpha và artifact. RSS đỉnh
+**765.772 KiB**.
+[Biên nhận nghiệm thu](../.maturin/next-07/tier2-adapter-edge-review-001/baseline/qualification.json) ·
+[Bar bị thiếu](../.maturin/next-07/tier2-adapter-edge-review-001/baseline/direct-coverage-final.json) ·
+[Đối chiếu Nautilus](../.maturin/next-07/tier2-adapter-edge-review-001/baseline/rebuilt-nautilus.json).
+
+**Debt và điều kiện còn lại.** Route 1m yêu cầu một khoảng có đủ dữ liệu
+cùng lúc cho năm instrument, gồm cả thời điểm chuẩn bị khớp. Khoảng
+trước niêm yết hoặc thiếu phút dừng với lỗi dữ liệu. Cách đưa thời kỳ
+trước niêm yết vào một run cần hợp đồng riêng về capability/market
+state của Alpha và OMA. Đối chứng 1h/2h ở đây dùng giờ hoàn chỉnh.
+Owner Alpha/dữ liệu giữ ca thiếu giờ đầu vào cho nghiệm thu route giờ.
+Bước lượng DOGE theo profile OKX và realized
+PnL khi quy hai sleeve về một vị thế vật lý tiếp tục theo biên nhận
+owner. Sổ kỹ thuật giữ riêng claim về queue, quote/latency và parity
+venue. Lượt này chốt local, quyết định CI chung theo SHA/tree riêng.
+[Debt theo hồ sơ alpha Tier‑2](#next07-tier2-1h2h-okx-nautilus) ·
+[Biên nhận cleanup](../.maturin/next-07/tier2-adapter-edge-review-001/baseline/cleanup.json).
