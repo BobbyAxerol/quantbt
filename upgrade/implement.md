@@ -87659,28 +87659,39 @@ tag, publish và post-publish proof theo phê duyệt riêng.
 [Artifact checks](../tools/verify_wheels.py) · [Core CI](../.github/workflows/ci.yml) ·
 [Native Gate](../.github/workflows/native.yml).
 
-**P14 đang thực hiện theo Goal.** Ghim lại core wheel, sdist, wheel dựng
-từ sdist và ELF P13 sau khi kiểm hash nguồn. Roster cuối hợp nhất Gate P
-với P09–P13 và các oracle lưu trữ, bỏ ca trùng theo selector. Cài mới
-offline với dependency từ lock, kiểm ngoài checkout và quay lui bằng cặp
-PyPI đã ghim ở P00. Kiểm docs và architecture trên Git archive để loại
-ảnh hưởng từ bundle local. Cổng Native Gate có roster MAC tổng hợp trên
-cả hai role. [Hướng dẫn public](../docs/alpha_portfolio.md)
-· [Scope P00](../docs/upgrades/mac-v0.5/p00/scope.json).
+**P14 local `READY_FOR_HOSTED_CI_APPROVAL` · 2026-12-10 UTC.**
+Nguồn đã dựng `12024bff7b0883fb84f481c9276c7fe42bdaa298`, tree
+`e95deb1a96ac6119767a74854def98c581ad5152`. **2.919 ca pytest mỗi role**,
+cùng 36 vector standalone, 60 vector conditional × hai backend,
+96 guard, 66 ca sizing bổ sung và các oracle đã ghim. Hai wheel chạy
+cùng ABI và một native ELF. Cài sạch ngoài checkout, hash sdist,
+Python imports, `pip check`, example, Git archive, Rustfmt, Clippy và
+quay lui cặp PyPI đã ghim đều đạt. Worker MAC của Native Gate đạt
+88 ca mỗi role ở local. Báo cáo và receipt P14 chỉ thêm
+tài liệu so với cây runtime đã dựng. Cleanup thu hồi
+3.216.240.640 byte và giữ artifacts, logs và exact receipts.
+[Review P14](../docs/upgrades/mac-v0.5/p14/phase_review.md)
+· [Biên nhận P14](../docs/upgrades/mac-v0.5/p14/receipt.json)
+· [Hướng dẫn public](../docs/alpha_portfolio.md).
+
+**Quyết định kế tiếp.** Duyệt riêng Core CI và Native Gate
+`workflow_dispatch` với đúng SHA/tree của commit hồ sơ P14. Các
+tuple ngoài P00 tiếp tục theo điều kiện đã ghi ở P12/P13. Merge, tag
+và phát hành dùng cổng riêng.
 
 <a id="mac-v05-gate-p-p09-p14-approval"></a>
 
 ### Gói duyệt Gate P và P09–P14 · `mac-v05-p09-p14-pre-ci`
 
-**Trạng thái `APPROVED_ACTIVE` · 2026-12-10 UTC.** Bobby đã duyệt
-Gate P trên ứng viên `50970b50a123861eda6110c2ff28cc696ecaccb4`, tree
+**Trạng thái `LOCAL_COMPLETE_AWAITING_HOSTED_CI` · 2026-12-10 UTC.**
+Bobby đã duyệt Gate P trên ứng viên `50970b50a123861eda6110c2ff28cc696ecaccb4`, tree
 `5c2d753dbae0a313a491b62ad7d7b34a17f2b2fd`. Hai vai trò installed
 đạt 2.615 ca pytest mỗi vai trò, cùng 60 vector conditional trên Python
 và Rust, 36 vector standalone và 96 guard. Hồ sơ local `ef9e05a`
 gắn bằng chứng với đúng ứng viên. [Biên nhận Gate P](../docs/upgrades/mac-v0.5/gate-p/receipt.json)
 · [Scope P00 đã duyệt](../docs/upgrades/mac-v0.5/p00/scope.json).
 
-**Goal đã bật.** Review Gate P đã ghi. Phạm vi thực hiện liên tục **34 WP
+**Goal hoàn tất phần local.** Review Gate P đã ghi. Phạm vi đã nghiệm thu **34 WP
 P09-01–05, P10-01–06, P11-01–06, P12-01–06, P13-01–06 và
 P14-01–05 đến mốc local trước CI**, bao gồm SDK03–60 theo applicability.
 Bản đầu gồm một tài khoản linear thanh toán bằng đồng quote, một financial
