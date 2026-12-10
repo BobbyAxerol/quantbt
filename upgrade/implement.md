@@ -90425,3 +90425,64 @@ Bảy mục đóng trên scope khớp BBO và lịch mô phỏng. Venue depth đ
 và CI theo SHA/tree giữ cổng xác nhận riêng.
 [Inventory](../.maturin/next-07/option-lifecycle-target-fixes-003/inventory.json) ·
 [Cleanup](../.maturin/next-07/option-lifecycle-target-fixes-003/cleanup.json).
+
+<a id="next07-replay-basket-boundary-audit-004"></a>
+
+#### NEXT-07 · Rà FillReplay, Basket và các cutoff định giá · 2026-12-10
+
+**Goal và phạm vi.** Kiểm sự ổn định của instrument trong FillReplay V2,
+quyền đặt lệnh và funding của Nautilus Basket/Basis/Stat-arb, thứ tự
+maintenance tại Close, và vị thế options ở khoảng chờ settlement.
+Đối chứng qua public endpoint trên hai vai trò cài offline. Giữ nguyên bộ
+alpha, profile và dữ liệu nguồn. Trạng thái
+`AUDIT_REPRODUCED_REMEDIATION_OPEN` trên
+`3489e73e180aa86fe4910fc72aa9f6111c6b89f9`,
+tree `6652c0f795282f02233ab686eb95addc101bd410`.
+[Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Plan audit R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md) ·
+[Hợp đồng FillReplay](../docs/contracts/v1_1_linear_accounting_fill_replay_v2.md) ·
+[Hợp đồng Options](../docs/options_p0_containment.md) ·
+[Ownership ExecutionPlan](../docs/architecture/execution-plan.md).
+
+| Mức và owner | Public route và phát hiện | Exit khi sửa |
+| --- | --- | --- |
+| **P1 · Q121, RI đọc receipt** | `fill_replay(accounting_backend="rust_v2")` nhận typed tape từ `from_frame` gồm fill và funding của X. Đảo riêng trục `symbols` ở endpoint làm NAV **998 → 1.097**, đổi cả hai receipt thành Y và vẫn báo `accounting_certified`. Đảo riêng funding làm mất khoản **1**. DataFrame theo tên và typed tape theo trục gốc đều đạt **998**. [Typed tape](../src/quantbt/core/fill_replay_v2.py#L40) · [Ingress và report](../src/quantbt/endpoint.py#L3540) | Ghim định danh trục khi hạ typed tape, kiểm tập và thứ tự trước native, rồi ánh xạ an toàn hoặc từ chối rõ. Kiểm hai thứ tự, khác tập, từng tape riêng, ID số lớn, compact/audit, readback receipt và đường tương thích cho tape positional. Giữ phí, funding và outcome identity theo instrument thật. |
+| **P1 · Q121/OMA** | `basket` qua Nautilus bỏ qua `qty_step=2` hoặc `min_notional=150` ở chân BTC, vẫn vào **1 @100** và thoát **1 @130**. Native đi đúng scope best-effort, chỉ giao dịch chân ETH. `arbitrage` Basis/Stat-arb qua Nautilus vẫn khớp **11 @100** khi step là **20** hoặc minimum là **1.200**. [Basket](../src/quantbt/endpoint.py#L4132) · [Arbitrage](../src/quantbt/endpoint.py#L4687) · [Nautilus target admission](../src/quantbt/adapters/nautilus/backend.py#L785) | Dùng ràng buộc công khai chung tại lúc resolve IOC, hoặc từ chối cấu hình ngoài capability trước native. Kiểm step, minimum quantity/notional, cỡ venue, một chân bị chặn, fill partial rồi giảm vị thế thực, fee và quyết toán. Giữ logic best-effort đã khai. |
+| **P1 · Q121/OMA** | `basket(backend="nautilus", use_funding=True)` giữ flag và rate trong `run_config` nhưng funding trống. Một lot long tại fix **08:00 UTC**, rate **1%**, mark **100** làm native ghi debit **1**, NAV **1.030 → 1.029**. Nautilus giữ NAV **1.029,8786** trong cả hai lần bật/tắt. [Basket](../src/quantbt/endpoint.py#L4132) · [Guard portfolio](../src/quantbt/endpoint.py#L4830) | Hoặc ghi bút toán theo đúng fixing, hoặc từ chối yêu cầu funding có hiệu lực trước khi nạp matcher. Rà cả tape/rate đã khai, rate 0 và dữ liệu embedded theo capability. Metadata phải cho thấy chính sách thực áp dụng. Kiểm tách tiền funding với phí native ở cùng tập fill. |
+| **P1 · Q121, OMA review clock** | **Lệch mô tả hợp đồng.** `funding_phase` của FillReplay đổi cả thứ tự liquidation ngay sau mark dù không có fill người dùng ở bar đó. Short một lot, cash **50**, mark **130** cho equity **20 < MM 26**. `before_fills_at_close` ghi credit **13** và giữ short, NAV **33**. `after_fills_at_close` thanh lý tại **130**, funding được nhận với posting **0**, NAV **20**. Chứng từ chuẩn mô tả kiểm maintenance ngay sau mỗi mark. [Rust agenda](../rust/crates/quantbt-engine/src/fill_replay.rs#L325) · [Funding và liquidation](../docs/contracts/v1_1_linear_accounting_fill_replay_v2.md#funding-and-liquidation) | Chốt thứ tự mark, maintenance, funding, fill và liquidation ở cùng timestamp. Mark trước funding là oracle theo mô tả hiện tại. Nếu giữ ưu tiên funding theo profile thì công bố/version hóa thứ tự và có chứng từ riêng cho đúng profile. Kiểm rate 0, mark chưa breach, credit/debit và hai pha cùng có/không có fill. So trace và terminal ledger trên compact/audit. |
+| **P2 · OMA/Q121** | **Giới hạn snapshot thưa.** `options` long **1 @100**, expiry **t+5 ns**, receipt payoff **125** tại **t+11 ns**. Thêm duy nhất quote của công cụ khác tại **t+7 ns** làm phiên lỗi `missing mark for A-LONG`. Quote thưa trước expiry cũng bị chặn. Nếu quote đến cùng hoặc sau receipt, ledger flat và NAV **1.025**. [Mark snapshot](../src/quantbt/options/reporting.py#L21) · [Định giá ledger](../src/quantbt/options/authority.py#L270) | Khai rõ snapshot đầy đủ và cập nhật thưa. Với profile hỗ trợ thưa, biểu diễn mark/valuation thiếu theo cutoff, giữ vị thế và ghi đúng một settlement ở receipt. Không dùng payoff tương lai hay mark ghi sổ làm báo giá khớp. Kiểm long/short, prepared, quote trước expiry/cùng receipt và nguy cơ liquidation nhầm. |
+
+**Đối chứng độc lập.** Trên nến 1m HMD OKX/Binance, đẩy typed fill đã
+lập cho BTC sang trục ETH làm NAV lần lượt
+**999,032912 → 279,990852** và **999,085864 → 279,8372502**.
+Giá và bút toán được đối chiếu bằng Decimal từ các nến đóng và fee khai báo.
+Trên cùng lát Binance, Nautilus Basket vẫn khớp **0,01 BTC** với step
+**0,1** hoặc minimum **1.000**. Giá vào **74.813,6** cho notional **748,136**.
+Đây là order/funding mô phỏng chạy trên nến thật, với dữ liệu lấy từ
+capture SDK đã ghim. [Case tổng hợp](../.maturin/next-07/replay-basket-boundary-audit-004/direct-probe.json) ·
+[Case HMD](../.maturin/next-07/replay-basket-boundary-audit-004/direct-hmd_identity.json) ·
+[Bản dựng từ sdist](../.maturin/next-07/replay-basket-boundary-audit-004/rebuilt-hmd_identity.json).
+
+**Exit audit local.** Mỗi vai trò qua **525/525** ca đã có, gồm
+**363** ca về replay, package, options, intrabar và valuation, cùng
+**162** ca về BBO/depth, trailing, chase, post-only, FOK và protection.
+Hai vai trò ghi cùng kết quả cho **32** ca public tổng hợp và **34** ca
+HMD, trong đó **18** ca bracket hai path và **4** ca đòn bẩy giữ đúng oracle.
+Core wheel của hai vai trò cùng SHA-256
+`650109d4501471b41a7dccab2a2890b6bbde453b7a5aea6bca50c2579b108d00`.
+ELF `4a99063d7324a861cff5ab9f1bb3239c9e3187ff2ca14fe3ed89f0b531487a1e`.
+[Qualification](../.maturin/next-07/replay-basket-boundary-audit-004/qualification.json) ·
+[JUnit endpoint](../.maturin/next-07/replay-basket-boundary-audit-004/direct-controls.xml) ·
+[JUnit order](../.maturin/next-07/replay-basket-boundary-audit-004/direct-working_order_controls.xml) ·
+[Bracket HMD](../.maturin/next-07/replay-basket-boundary-audit-004/direct-hmd_control.json).
+
+**Budget và custody.** Một slot `primus-build`, hai vai trò, tối đa
+240 giây mỗi probe, 512 MiB đĩa tăng thêm, dự phòng 5 GiB và 100.000 inode.
+Lượt này dùng khoảng 61,2 MiB đĩa và RSS tối đa 713.128 KiB mỗi tiến trình.
+Đã thu hồi scratch của hai môi trường cài, ghi tăng **63.631.360 byte**
+và **2.358 inode** trống, kiểm lại **57** tệp giữ lại và manifest
+source/wheel/sdist/ELF/HMD. Code sản phẩm, chứng nhận CI và parity venue
+giữ cổng nghiệm thu riêng.
+[Inventory](../.maturin/next-07/replay-basket-boundary-audit-004/inventory.json) ·
+[Cleanup](../.maturin/next-07/replay-basket-boundary-audit-004/cleanup.json).
