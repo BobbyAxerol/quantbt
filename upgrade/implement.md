@@ -89760,8 +89760,8 @@ prefix sau khi rút ngắn tape.
 | Nợ xác nhận và owner | Bằng chứng và tiêu chí đóng |
 | --- | --- |
 | **Bước lệnh OKX · Alpha/OMA** | Trong lượt 50% 1m, **49** PLACE, **714** AMEND và **12** fill DOGE lệch lưới của snapshot OKX. Ví dụ **1.579 DOGE** tương ứng **1,579 hợp đồng**, trong khi bước là **0,01 hợp đồng = 10 DOGE**. Gắn sizing và reserve với definition đã ghim, rồi kiểm lại từ các lệnh đã phát đến cả TP/SL và residual. Giữ riêng quyền áp dụng lịch sử của snapshot. |
-| **Time-stop 72h · Alpha** | Adapter 1m ghi tuổi theo chỉ số giờ trước. ETH 2h vào trong phút **04:35–04:36 ngày 13/11**, thoát tại Open **04:00 ngày 16/11**, tức tối đa **71h25**. DOGE 2h có ca tương tự. Ghim tuổi từ fill, chỉ ra mốc đủ điều kiện kế tiếp trên lịch từng sleeve và kiểm ca chạm mốc trước/sau. |
-| **Mark cuối kỳ · Alpha/RI** | Tổng hai sleeve BTC còn **0,016 BTC**. Báo cáo theo coin tra khóa base trên bảng close cấp sleeve, rồi dùng giá fill cuối **88.700,8**. Mark cuối thực của tape là **89.860,0**. BTC báo PnL **24,57** thay vì **43,12 USDT** trên OKX 50% 1m. NAV tổng của engine đã khớp. Tiêu chí đóng là đọc đúng mark theo base và khớp tổng attribution với ledger sau khi đưa funding về đúng dòng. |
+| **Time-stop 72h · Alpha · Đã sửa local** | Adapter 1m ghi tuổi theo chỉ số giờ trước. ETH 2h vào trong phút **04:35–04:36 ngày 13/11**, thoát tại Open **04:00 ngày 16/11**, tức tối đa **71h25**. DOGE 2h có ca tương tự. [Clock từ fill và kết quả chạy lại](#next07-tier2-clock-mark-fix1). |
+| **Mark cuối kỳ · Alpha/RI · Đã sửa local** | Tổng hai sleeve BTC còn **0,016 BTC**. Báo cáo theo coin tra khóa base trên bảng close cấp sleeve, rồi dùng giá fill cuối **88.700,8**. Mark cuối thực của tape là **89.860,0**. BTC báo PnL **24,57** thay vì **43,12 USDT** trên OKX 50% 1m. NAV tổng của engine đã khớp. [Bản sửa khóa close theo coin và biên nhận](#next07-tier2-clock-mark-fix1). |
 | **Một sổ vật lý OKX · Alpha/OMA/Q121** | Hai alias một instrument định giá tổng đúng trên tape. Hai basis sleeve có thể ghi realized PnL khác thời điểm so với basis net vật lý. Lệch một fill tối đa **5,17642 USDT** ở preset 50% OKX. Ghim độ chênh ở cash, phí và funding theo một instrument trên venue, đồng thời đối chiếu phân bổ sleeve. |
 
 [Biên nhận time-stop, mark, basis và fill lệch lot](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/direct-domain.json).
@@ -89775,3 +89775,61 @@ Thu hồi **60.653.568 byte** và **2.279 inode**. Xác minh **109** tệp
 Sau khi chốt commit local, gắn SHA/tree mới vào hồ sơ CI chờ duyệt.
 [Cleanup](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/baseline/cleanup.json) ·
 [Hồ sơ CI](../.maturin/next-07/tier2-1h2h-okx-nautilus-001/ci-submission.json).
+
+<a id="next07-tier2-clock-mark-fix1"></a>
+
+#### NEXT-07 · Sửa time-stop và mark cuối kỳ cho Dynamic Grid Tier‑2
+
+**Goal.** Đóng hai lỗi đã tái hiện trong adapter và báo cáo alpha.
+Giữ bản đóng băng làm đối chứng và dùng lại nến HMD cùng wheel đã
+ghim. Bản sửa nằm trong thư mục alpha local với hai file tham số
+cùng hash bản cha.
+[Phát hiện Tier‑2](#next07-tier2-1h2h-okx-nautilus) ·
+[Guide OMA §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Alpha đã sửa](alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_clock_mark_fix1/README.md) ·
+[Manifest bản local](alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_clock_mark_fix1/freeze_manifest.json).
+
+| Owner và route | Thay đổi và exit |
+| --- | --- |
+| **Alpha · Time-stop của GridV5 và Tier‑2 1h/2h** | Ghi entry ở timestamp Open khi có bằng chứng pha Open. Với fill trong path mô phỏng, dùng nhãn đóng làm mốc bảo thủ. So tuổi đủ 72 giờ tại callback đủ điều kiện của sleeve. Giữ TP/SL trong thời gian chờ. Kiểm ngay trước và tại mốc hết hạn, side long/short, nhịp 1h/2h và việc hủy hai lệnh bảo vệ đúng một lần. |
+| **Alpha/RI · Attribution theo coin** | Chuẩn hóa close của sleeve về coin trước khi tính MTM. Giữ ưu tiên cho giá base được khai báo rõ. Khi chỉ có alias và giá alias mâu thuẫn, báo lỗi dữ liệu. Kiểm hai sleeve cùng coin, vị thế short, flat và phép đối chiếu tổng attribution với NAV sau khi tính riêng funding. |
+| **Q121/OMA · Runtime và hồi quy** | Core/native giữ cùng ELF đã nghiệm thu. Replay lại Binance và OKX trên nến khóa hash. So từng fill, fee, funding và giá cuối kỳ trên hai vai trò wheel. Dùng lại oracle Nautilus để kiểm limit, amend/cancel và TP/SL trước mốc thay đổi. |
+
+Budget 512 MiB đĩa tăng thêm, dự phòng 5 GiB và 100.000 inode, một
+worker qua `primus-build`, tối đa 900 giây mỗi lượt. Chỉ thu hồi
+`baseline/scratch` sau khi xác minh không còn tiến trình sử dụng.
+[Inventory](../.maturin/next-07/tier2-1h2h-clock-mark-fix-001/inventory.json).
+
+#### Exit time-stop và mark cuối kỳ
+
+**`LOCAL_PASS_SCOPED`.** Mỗi wheel đạt 20 ca biên. Chín ca tái hiện
+sai lệch trên bản cha. Lượt trực tiếp chạy năm kịch bản với
+**404 fill** trên HMD. Wheel dựng từ sdist lặp đúng hai
+kịch bản OKX 50% trọng tâm. Hai wheel khớp lệnh, fill, fee, funding
+và attribution. Các ca Nautilus cho cùng kết quả đợt trước trên 13
+đối chứng. Roster 414 ca cho mỗi wheel kế thừa từ cùng runtime. CLI kiểm
+được cả bốn thành phần của bản alpha local trong chế độ verify manifest.
+[Biên nhận nghiệm thu](../.maturin/next-07/tier2-1h2h-clock-mark-fix-001/baseline/qualification.json) ·
+[Ma trận biên](../.maturin/next-07/tier2-1h2h-clock-mark-fix-001/baseline/rebuilt-boundaries.json).
+
+- **Time-stop.** ETH sleeve 2h vào trong phút 04:35–04:36 ngày
+  13/11/2024 UTC. Bản trước đóng lúc 04:00 ngày 16/11. Bản sửa
+  gửi lệnh ở **06:00**, mốc 2h đầu tiên sau khi đủ tuổi. Khớp
+  **0,115 ETH @3.130,53** ở Open. Phần giữ trước mốc bị ảnh
+  hưởng có cùng lệnh và fill. Kiểm thêm prefix sau mốc sửa bằng
+  cách cắt bỏ phần cuối tape.
+- **Mark cuối kỳ.** Trên OKX 50% 1m, báo cáo đọc giá đóng
+  **89.860,0** cho tổng **0,016 BTC**. PnL BTC ra
+  **43,12 USDT** và tổng các coin khớp phép tính độc lập.
+  Kịch bản OKX 50% khớp theo nến giờ giữ **81 fill**, NAV
+  **10.395,46264695** và cùng phí, funding như bản cha.
+
+[Trace HMD, clock và attribution từng coin](../.maturin/next-07/tier2-1h2h-clock-mark-fix-001/baseline/direct-fixed.json).
+Bước lượng DOGE theo snapshot OKX và chênh basis khi quy về một sổ
+vật lý vẫn thuộc phạm vi đã ghi của owner. Bản mã alpha là kết quả
+local trong thư mục bảo toàn nguồn riêng của repo.
+
+Cleanup thu hồi **57.331.712 byte** và **2.191 inode**. Xác minh
+**50** tệp được giữ, bản cha, bản sửa và hash các wheel.
+[Cleanup](../.maturin/next-07/tier2-1h2h-clock-mark-fix-001/baseline/cleanup.json) ·
+[SHA/tree cho hồ sơ CI](../.maturin/next-07/tier2-1h2h-clock-mark-fix-001/ci-submission.json).
