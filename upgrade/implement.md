@@ -87225,6 +87225,45 @@ Phải xử lý P0/P1 bắt buộc trước P07. Advanced ngoài scope có dispo
 được duyệt và kiểm explicit refusal. [Guide P06 và Gate S](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#12-p06--standalone-specialized-routes-gate-s) ·
 [R3 C và D](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md#5-exit-local-gói-c).
 
+<a id="mac-v05-gate-s-approval"></a>
+
+### Gói duyệt một lần · P01 exit và P02–P06 đến Gate S
+
+**Goal đề xuất `mac-v05-standalone-gate-s`.** Duyệt exit P01 trên receipt
+đã ghim và thực hiện đủ **27 WP P02–P06** theo ma trận P00. Nền làm việc
+`feat/mac-v0.5` tại `a3407fd`, với runtime `8e56e2a`. Duyệt gói cho phép
+tự tái hiện, sửa mọi gap trong phạm vi, chạy lại ca chịu ảnh hưởng, cleanup
+và commit local. Trạng thái gói là `PENDING_MAINTAINER_APPROVAL`.
+[Receipt P01](../docs/upgrades/mac-v0.5/p01/receipt.json) ·
+[Ma trận P00](../docs/upgrades/mac-v0.5/p00/scope.json).
+
+| Phase và owner | Ca chốt bắt buộc |
+| --- | --- |
+| [P02-01–05](#mac-v05-p02) · Q121 sizing/accounting | Sizing một mã qua scalar, vectorized và prepared, với multiplier `0,01/0,1/1/2/10/100`, bước lot, minimum, long/short, reset và cutoff. NAV 1.000, allocation 50%, giá 100, multiplier 1 cho 5 hợp đồng. Ca đảo chiều `+3 @100 → −5 @110` cho fee 0,85, realized 30, vị thế −2, NAV 1.029,15. |
+| [P03-01–05](#mac-v05-p03) · Q121 event và OMA clock | V2 compatibility, V3 retirement, V4 next-Open, V5 Close ingress, intrabar và BAR1M opt-in theo profile. Với `O100/H112/L88/C100`, giữ TP110 theo OHLC và SL90 theo OLHC. Kiểm ENT/TP/SL cùng nến, trailing, gap, wick trước kích hoạt, cùng timestamp và dữ liệu tương lai. Đối chiếu static/reactive và Python/Rust theo từng event khi contract tương thích. |
+| [P04-01–06](#mac-v05-p04) · Q121 matcher và OMA order profile | Kiểm MARKET/LIMIT/STOP, GTC/GTD, IOC/FOK, post-only, replace/cancel, reduce-only, OCO/bracket và nhóm algo theo capability. Với ask `2@100 + 3@101 + 4@102`, buy4 ghi phí 0,402 ở 0,1%. FOK6 limit101 giữ nguyên depth/cash, IOC6 limit101 fill5 và cancel1. Rerun partial, reserve/release, late receipt và cold restore. |
+| [P05-01–06](#mac-v05-p05) · Q121 financial ledger và OMA risk | Funding theo vị thế thực tại fixing và hiệu lực clock, ghi một lần qua restore. Đối soát IM/MM, mark/FX, reserve, cash, fee, debt, insolvency và partial closeout theo profile. Ghim từng policy OKX/Binance áp dụng, kiểm equality, thiếu depth, FX quá hạn và lỗi trước commit. Kiểm lớp risk BAR1M opt-in với ca thiếu hoặc trùng phút. |
+| [P06-01–05](#mac-v05-p06) · Q121 product/package và OMA | Grid/DCA protection, cancel/reset, inverse/delivery, options exercise/settlement và arbitrage. Ca tuần tự #70 dùng đúng 99 B net và NAV 1.000,98. Khi chân cuối thiếu thanh khoản, ledger giữ 900 USDT và 99 B. Atomic reject giữ depth, reserve và cash theo hợp đồng. Từng product có receipt kinh tế và ca từ chối riêng. |
+
+**Cách chạy.** Rà source, chuẩn bị oracle và đối chiếu receipt song song
+khi lane độc lập. Chốt và ghép theo phụ thuộc P02 → P03 → P04 → P05 → P06.
+Mỗi WP ghi public route, owner, clock/capability, oracle độc lập, ca dương,
+ca từ chối, first divergence, rollback và debt cần bàn giao. Kế thừa theo
+artifact, fixture và contract. Khi sửa, chạy lại các gate bị ảnh hưởng.
+Các build/test nặng dùng `primus-build`. Trước mỗi lượt ghi ngân sách
+wall/RSS/đĩa, inventory cleanup và phần dự phòng theo runbook.
+[Quy tắc hồ sơ](#mac-v05) · [Cleanup](../docs/BUILD_TEST_CLEANUP.md).
+
+**Điều kiện đạt Gate S.** Đối chiếu 37 nhóm gate P00–P06 với ma trận đã
+duyệt. Roster standalone bắt buộc trên ứng viên cuối chạy trên wheel
+trực tiếp và wheel dựng từ sdist, ghim cùng ELF và ABI. Review đọc ledger/
+trace theo từng profile, ca từ chối, thay đổi đã kiểm, rollback và cleanup.
+Mọi P0/P1 bắt buộc có exit đạt. Nếu một ô bắt buộc thiếu quyền đọc hoặc
+bằng chứng không thể thay bằng oracle tương đương theo guide, ghi owner,
+điều kiện đóng và kết quả các ô đã chạy. Gate S giữ trạng thái mở.
+Bàn giao SHA/tree và hồ sơ để maintainer duyệt Gate S. P07–P08, CI hosted
+và phát hành theo các gói riêng.
+
 <a id="mac-v05-p07"></a>
 
 ### P07 · Portfolio close-target, legacy và default native portfolio
