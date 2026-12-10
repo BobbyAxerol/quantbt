@@ -87569,6 +87569,18 @@ hoặc reviewed exclusions kèm test refusal. Giữ giới hạn hiện hữu c�
 pool/hedge/settlement và venue. [Guide P12](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#18-p12--segregated-hybrid-and-advanced-profiles-controlled-extension) ·
 [Native operations](../rust/crates/quantbt-engine/src/account/native_currency/operations.rs).
 
+**Biên nhận P12 · `LOCAL_PASS_SCOPED` · 2026-12-10.** Source
+`747accd75afc5b92f8faab03dfc55ffa6fcc7183`, tree
+`d60e3d663b1ec7850d60139123df5ee4106cd86d`. Hai role đạt **141 ca**
+trên cùng artifact Gate MAC. MAC từ chối 14 cấu hình topology ngoài
+scope P00 trước khi mở account. FillReplay standalone xác minh
+V03 NAV699 sau phí1, transit100 và tiền chưa usable đến credit.
+Ca refund giữ đúng 699. Hedge, FX, options, inverse và PM giữ receipt
+riêng theo route. Cleanup thu 58.060.800 byte. P13 triển khai
+WFO/APF/RI trên tuple MAC đã qua Gate MAC.
+[Review P12](../docs/upgrades/mac-v0.5/p12/phase_review.md) ·
+[Receipt P12](../docs/upgrades/mac-v0.5/p12/receipt.json).
+
 <a id="mac-v05-p13"></a>
 
 ### P13 · WFO, APF, RI và performance
