@@ -1196,8 +1196,7 @@ def _engine_portfolio_equity_sizing(
             continue
 
         insolvent = insolvent or (maint_ratio == 0.0 and equity < 0.0)
-        sum_abs_sig = 0.0
-        sum_sig = 0.0
+        max_abs_sig = 0.0
         for s in range(n_syms):
             sig = raw_signals[i, s]
             if not use_pyramiding:
@@ -1207,9 +1206,19 @@ def _engine_portfolio_equity_sizing(
                     sig = -1.0
                 else:
                     sig = 0.0
-            sum_abs_sig += abs(sig)
-            sum_sig += sig
+            max_abs_sig = max(max_abs_sig, abs(sig))
             target_notional[s] = sig
+
+        sum_abs_sig = 0.0
+        sum_sig = 0.0
+        if sizing_mode_id >= 2 and max_abs_sig > 0.0:
+            # Normalize before summing so finite signals at a large or small
+            # common scale keep the same gross and signed-net proportions.
+            for s in range(n_syms):
+                scaled = target_notional[s] / max_abs_sig
+                target_notional[s] = scaled
+                sum_abs_sig += abs(scaled)
+                sum_sig += scaled
 
         for s in range(n_syms):
             sig = target_notional[s]

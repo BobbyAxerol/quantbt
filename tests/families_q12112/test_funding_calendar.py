@@ -3,6 +3,8 @@
 Author-only synthetic specifications. No facade, observed-market, calibration,
 profitability, independent-reference or installed-artifact certificate is implied.
 """
+from dataclasses import replace
+
 import pytest
 
 from .funding_calendar import (
@@ -135,6 +137,22 @@ def test_w02_basket_partial_fills_share_physical_cash_and_full_leaves_reserves(
     assert [row["original_total"] for row in rows(output, "order_quantities")] == [6, 3, 1]
     if retention == "audit":
         assert sum(output.report_fee_counts.tolist()) == fees
+
+
+def test_canceling_one_instrument_leaves_the_other_instruments_funded_remainder():
+    request = partial_basket(cancel=True)
+    orders = request.order_bundle
+    cancel_a, cancel_b = orders.scheduled_commands[-2:]
+    assert (cancel_a.command.order_id, cancel_b.command.order_id) == (100_000, 200_000)
+    only_a = replace(request, order_bundle=replace(orders, scheduled_commands=orders.scheduled_commands[:-1]))
+    result = run(only_a)
+    # A's two leaves each reserve 10 plus 1% fee. B's one 20 lot stays funded.
+    assert balances(result)[(0, 0)] == (4_900, 2_020, 0, 0, 0, 0, 0)
+    assert balances(result)[(0, 1)][0] == 400
+    assert balances(result)[(0, 2)][0] == 200
+    assert result.native.order_execution.original_fill_count == 2
+    assert sum(result.native.order_execution.report_fee_counts.tolist()) == 80
+    assert result.nav == pytest.approx(149.2, abs=1e-10)
 
 
 @pytest.mark.parametrize("missing,stale", ((True, False), (False, True)))

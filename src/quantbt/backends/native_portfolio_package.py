@@ -201,6 +201,10 @@ def run_portfolio_target_market(
     expected = (int(template.core.bars), len(tuple(symbols)))
     if targets.shape != expected:
         raise ValueError("target_units must have shape (bars, symbols)")
+    if tradable is None:
+        tradable = np.ones(expected, dtype=np.bool_)
+    if stale is None:
+        stale = np.zeros(expected, dtype=np.bool_)
     min_qty_values = (
         np.zeros(expected[1], dtype=np.float64)
         if min_qty is None

@@ -101,6 +101,8 @@ def resolve_contract_multipliers(
 ) -> Dict[str, float]:
     """Use explicit multipliers, instrument specs, then the asset default."""
     specs = _instrument_map(instruments)
+    if isinstance(contract_size, dict):
+        default = 1.0
     return {
         symbol: _value_for(
             contract_size, symbol, specs[symbol].contract_size if symbol in specs else default,

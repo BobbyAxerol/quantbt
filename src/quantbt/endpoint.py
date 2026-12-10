@@ -2210,7 +2210,7 @@ class QuantBTEndpoint:
                 legacy_overrides=overrides)))
         if (backend.lower().strip() in {"auto", "native_portfolio", "legacy_portfolio"}
                 and kwargs.get("instruments") is not None and kwargs.get("portfolio_execution") is None):
-            kwargs.setdefault("contract_size", None)
+            kwargs.setdefault("contract_size", {})
         return cls(_config_from_kwargs(mode="portfolio", backend=backend, portfolio_mode=portfolio_mode, **kwargs))
 
     @classmethod

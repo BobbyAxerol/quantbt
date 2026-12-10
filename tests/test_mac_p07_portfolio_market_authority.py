@@ -93,14 +93,15 @@ def test_only_a_valid_range_can_trigger_short_stress_termination(route, wick, ex
 
 
 @pytest.mark.parametrize("route", ["direct", "prepared"])
-@pytest.mark.parametrize("scale", [1., 5e-13])
-def test_signed_net_normalization_depends_on_relative_signal_size(route, scale):
+@pytest.mark.parametrize("sizing,allocation", [("net_exposure", .1), ("gross_exposure", .3)])
+@pytest.mark.parametrize("scale", [1., 5e-13, 6e307])
+def test_exposure_normalization_depends_on_relative_signal_size(route, sizing, allocation, scale):
     index = _calendar()
     market = _market(index, 100.)
     targets = pd.DataFrame({"A": np.array([0., 2., 2., 0.]) * scale,
                             "B": np.array([0., -1., -1., 0.]) * scale}, index=index)
     result = _run({"A": market, "B": market}, targets, route,
-                  hedge_type="net_exposure", alloc_per_trade=.1, initial_capital=1000.)
+                  hedge_type=sizing, alloc_per_trade=allocation, initial_capital=1000.)
     np.testing.assert_allclose(result.positions.iloc[1], [2., -1.], rtol=0., atol=1e-12)
     assert result.equity.iloc[-1] == 1000.
 
@@ -116,6 +117,20 @@ def test_portfolio_uses_instrument_multiplier_unless_explicitly_overridden(route
                   instruments={"A": spec}, **override)
     assert result.positions["Position_A"].iloc[1] == pytest.approx(1. / multiplier)
     assert result.equity.iloc[-1] == pytest.approx(2001.)
+
+
+@pytest.mark.parametrize("route", ["direct", "prepared", "legacy"])
+@pytest.mark.parametrize("has_spec,expected_a", [(False, 1.), (True, .1)])
+def test_stock_portfolio_keeps_default_multiplier_for_unconfigured_symbol(route, has_spec, expected_a):
+    index = _calendar()
+    prices = _market(index, [100., 100., 101., 101.])
+    targets = pd.DataFrame({"A": [0., 1., 1., 0.], "B": [0., 1., 1., 0.]}, index=index)
+    specs = {"A": InstrumentSpec("A", contract_size=10.)} if has_spec else {}
+    result = _run({"A": prices, "B": prices}, targets, route,
+                  hedge_type="signal_notional", alloc_per_trade=100., initial_capital=2000.,
+                  instruments=specs, asset_type="stock")
+    np.testing.assert_allclose(result.positions.iloc[1], [expected_a, 1.], rtol=0., atol=1e-12)
+    assert result.equity.iloc[-1] == pytest.approx(2002.)
 
 
 @pytest.mark.parametrize("backend", ["native_portfolio", "legacy_portfolio"])

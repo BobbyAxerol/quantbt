@@ -3144,7 +3144,8 @@ Sizing semantics:
 
 The default and legacy close-target backends use `InstrumentSpec.contract_size`
 when the caller omits the multiplier. An explicit scalar or per-symbol
-`contract_size` takes precedence for the symbols it covers.
+`contract_size` takes precedence for the symbols it covers. A symbol with
+neither value retains the public portfolio default of one unit per contract.
 
 `risk_parity` uses inverse rolling volatility from close returns
 (`risk_lookback`, default `60`). `beta_neutral` uses optional
