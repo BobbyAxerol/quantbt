@@ -114,6 +114,32 @@ def test_frame_bounds_allow_exact_signed_limit_and_uint64_without_float_cast():
         _fill_tape(_fills(), ("X", " X "))
 
 
+@pytest.mark.parametrize("maker,parser", ((_fills, _fill_tape), (_funding, _funding_tape)))
+def test_frame_tapes_refuse_ambiguous_columns(maker, parser):
+    frame = maker()
+    bad = pd.concat([frame, frame[["symbol"]]], axis=1)
+    with pytest.raises(FillReplayV2Error, match="requires unique columns"):
+        parser(bad)
+
+
+def test_frame_tapes_keep_identity_and_posting_after_source_mutation():
+    fills = _fills().assign(event_id=np.array([1 << 53, (1 << 53) + 1, U64_MAX], dtype=np.uint64))
+    funding = _funding().assign(event_id=np.array([0, 1 << 63, 1 << 63, U64_MAX], dtype=np.uint64))
+    with pd.option_context("mode.copy_on_write", False):
+        fill_tape = _fill_tape(fills)
+        funding_tape = _funding_tape(funding)
+        fills.loc[0, "event_id"] = 7
+        fills.loc[0, "price"] = 80.0
+        fills.loc[0, "fee"] = 8.0
+        funding.loc[0, "rate"] = 0.05
+    result = _run(fill_tape, funding_tape)
+    assert fill_tape.event_id.tolist() == [1 << 53, (1 << 53) + 1, U64_MAX]
+    assert fill_tape.price.tolist() == [100.0, 100.0, 200.0]
+    assert result.fees.tolist() == [1.0, 2.0, 3.0]
+    assert result.funding.tolist() == [1.0, 6.0, 2.0]
+    assert result.equity.tolist() == [998.0, 990.0, 985.0]
+
+
 @pytest.mark.parametrize("typed", (False, True), ids=("frame", "typed"))
 @pytest.mark.parametrize("symbols", (("X", "Y"), ("Y", "X")))
 def test_installed_facade_binds_exact_ids_to_actual_acceptance_and_rejection(typed, symbols):

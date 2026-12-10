@@ -73,7 +73,7 @@ class FillReplayTapeV2:
         contract_sizes: Sequence[float],
         fee_rate: float = 0.0,
     ) -> "FillReplayTapeV2":
-        """Normalize a human-readable explicit-fill table without reordering it.
+        """Snapshot a human-readable explicit-fill table without reordering it.
 
         Required columns are ``bar_index`` and ``price`` plus either
         ``signed_qty`` or the legacy pair ``side``/``qty``.  `event_id` and
@@ -90,6 +90,8 @@ class FillReplayTapeV2:
         symbol_axis = _symbol_axis(symbols)
         if frame.empty:
             return replace(cls.empty(), symbols=symbol_axis)
+        if not frame.columns.is_unique:
+            raise FillReplayV2Error("fill replay V2 frame requires unique columns")
         required = {"bar_index", "price"}
         missing = sorted(required - set(frame.columns))
         if missing:
@@ -181,11 +183,15 @@ class FundingReplayTapeV2:
 
     @classmethod
     def from_frame(cls, frame: pd.DataFrame, *, symbols: Sequence[str]) -> "FundingReplayTapeV2":
+        """Snapshot a funding table without sharing writable columns."""
+
         if not isinstance(frame, pd.DataFrame):
             raise TypeError("FundingReplayTapeV2.from_frame requires a pandas DataFrame")
         symbol_axis = _symbol_axis(symbols)
         if frame.empty:
             return replace(cls.empty(), symbols=symbol_axis)
+        if not frame.columns.is_unique:
+            raise FillReplayV2Error("funding replay V2 frame requires unique columns")
         missing = sorted({"bar_index", "rate"} - set(frame.columns))
         if missing:
             raise FillReplayV2Error(f"funding replay V2 frame is missing columns {missing}")
@@ -647,7 +653,9 @@ def _side_signs(values) -> np.ndarray:
 
 
 def _float_array(values, *, name: str, positive: bool = False, nonnegative: bool = False, nonzero: bool = False) -> np.ndarray:
-    array = np.ascontiguousarray(pd.to_numeric(values, errors="raise").to_numpy(dtype=np.float64) if isinstance(values, pd.Series) else np.asarray(values, dtype=np.float64))
+    if isinstance(values, pd.Series):
+        values = pd.to_numeric(values, errors="raise").to_numpy(dtype=np.float64, copy=False)
+    array = np.array(values, dtype=np.float64, order="C", copy=True)
     if not np.isfinite(array).all():
         raise FillReplayV2Error(f"{name} must be finite")
     if positive and np.any(array <= 0.0):
@@ -666,7 +674,7 @@ def _int_array(values, *, name: str, dtype=np.int64) -> np.ndarray:
     if isinstance(raw, np.ndarray) and raw.dtype.kind in "iu":
         if raw.size and (int(raw.min()) < 0 or int(raw.max()) > maximum):
             raise FillReplayV2Error(error)
-        return np.ascontiguousarray(raw, dtype=dtype)
+        return np.array(raw, dtype=dtype, order="C", copy=True)
 
     parsed = []
     for value in raw:

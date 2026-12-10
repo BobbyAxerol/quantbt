@@ -71,7 +71,8 @@ def _utc_index(index, *, symbol: str) -> pd.DatetimeIndex:
         raise ValueError(f"market calendar for {symbol!r} has duplicate timestamp {duplicate.isoformat()}")
     if not index.is_monotonic_increasing:
         raise ValueError(f"market calendar for {symbol!r} must be strictly increasing")
-    return index
+    # CalendarPlanV2 stores and hashes the physical timestamp integers as nanoseconds.
+    return index.as_unit("ns")
 
 
 def _first_exact_divergence(reference: pd.DatetimeIndex, candidate: pd.DatetimeIndex) -> tuple[int, object, object]:
@@ -494,6 +495,8 @@ def prepare_calendar_plan_v2(
     indexes: dict[str, pd.DatetimeIndex] = {}
     for key, value in raw.items():
         symbol = str(key)
+        if symbol in indexes:
+            raise ValueError(f"market calendar requires unique normalized symbols: {symbol!r}")
         index = value.index if isinstance(value, (pd.Series, pd.DataFrame)) else value
         indexes[symbol] = _utc_index(pd.DatetimeIndex(index), symbol=symbol)
     symbols = tuple(sorted(indexes))
@@ -626,8 +629,12 @@ def _normalize_frames(data, *, symbols, cutoff_timestamp) -> dict[str, pd.DataFr
         values = {str(symbol): frame for symbol, frame in data.items()}
         if not values:
             raise ValueError("market data mapping is empty")
-        if symbols is not None and set(map(str, symbols)) != set(values):
-            raise ValueError("symbols must match the supplied market-data mapping exactly")
+        if len(values) != len(data):
+            raise ValueError("market data requires unique normalized symbols")
+        if symbols is not None:
+            requested = tuple(map(str, symbols))
+            if len(requested) != len(values) or set(requested) != set(values):
+                raise ValueError("symbols must match the supplied market-data mapping exactly")
     else:
         raise TypeError("data must be an OHLCV DataFrame or {symbol: DataFrame} mapping")
     cutoff = None if cutoff_timestamp is None else pd.Timestamp(cutoff_timestamp)
@@ -651,6 +658,8 @@ def _normalize_frames(data, *, symbols, cutoff_timestamp) -> dict[str, pd.DataFr
 
 def _validate_frame(frame: pd.DataFrame, symbol: str) -> None:
     lookup = {str(column).lower(): column for column in frame.columns}
+    if len(lookup) != len(frame.columns):
+        raise ValueError(f"market data for {symbol!r} requires unique case-insensitive columns")
     required = ("open", "high", "low", "close")
     missing = [name for name in required if name not in lookup]
     if missing:

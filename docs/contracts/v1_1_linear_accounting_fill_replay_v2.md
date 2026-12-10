@@ -170,6 +170,13 @@ or text when constructing the frame. Symbol codes must be actual integer
 indices in the requested symbol order, or names from the same symbol universe.
 Boolean and floating symbol codes are rejected.
 
+The DataFrame factories require unique column names on nonempty tapes.
+`FillReplayTapeV2.from_frame` and `FundingReplayTapeV2.from_frame` take
+an owned snapshot of the event columns. Mutating the source DataFrame
+afterward has no effect on the tape. Build a new tape to submit a revised
+input. The lower-level typed array constructors still accept caller-supplied
+arrays under the explicit typed tape contract.
+
 The historical default remains `accounting_backend="numba_v1"` for backward
 compatibility. It is a single-symbol, no-funding, no-margin/liquidation
 comparator; it does not silently become V2. Inverse/quanto contracts,

@@ -390,6 +390,6 @@ def test_prepared_orders_reject_conflicting_caller_calendar(runtime, clock):
         with pytest.raises(ValueError, match="datetime_index must match the prepared market calendar"):
             market.simulate(datetime_index=changed, **args)
         assert market.engine is None and market.result is None
-        result = market.simulate(datetime_index=IDX.tz_convert("Asia/Ho_Chi_Minh"), **args)
+        result = market.simulate(datetime_index=IDX.as_unit("ms").tz_convert("Asia/Ho_Chi_Minh"), **args)
         assert [(fill.symbol, fill.price) for fill in result.fills] == [(SYMBOL, 90.)]
         assert result.equity.index.equals(IDX)

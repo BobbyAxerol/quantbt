@@ -3922,7 +3922,7 @@ class QuantBTEndpoint:
             prepared_market.require_open()
             symbols = list(symbols or self.config.symbols or prepared_market.symbols)
             idx = prepared_market.datetime_index
-            if datetime_index is not None and not _ensure_utc_index(datetime_index).equals(idx):
+            if datetime_index is not None and not _ensure_utc_index(datetime_index).as_unit("ns").equals(idx):
                 raise ValueError("datetime_index must match the prepared market calendar")
             frame = data
         elif isinstance(chronology, ChronologicalOHLCV1):
