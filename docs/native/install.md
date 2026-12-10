@@ -14,10 +14,16 @@ required native numeric capabilities need the exact compatible companion:
 pip install quantbt-engine
 ```
 
-The `v1.3.0` release installs `quantbt-engine==1.3.0` with
+The MAC release candidate pairs `quantbt-engine==1.4.0` with
+`quantbt-native==0.4.6` on the supported Linux profile. Use the staged
+candidate artifacts for qualification and the matching pair from the
+public index after publication. See the
+[MAC release plan](../../upgrade/implement.md#mac-v05-audit-to-release).
+
+The published `v1.3.0` rollback baseline installs `quantbt-engine==1.3.0` with
 `quantbt-native==0.4.5` on the supported Linux profile. Six fresh PyPI
 installs verified the pair on Ubuntu 22.04 and 24.04 with CPython 3.11–3.13.
-The rollback pair uses core `1.2.1` and native `0.4.4`.
+The earlier rollback from `v1.3.0` uses core `1.2.1` and native `0.4.4`.
 [Production verification](../../upgrade/implement.md#next-06-production-exit)
 
 Historical `1.2.0 / 0.4.3` source/artifact qualification remains in the
