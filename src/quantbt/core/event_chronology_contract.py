@@ -1,6 +1,7 @@
 """Versioned, immutable modeled-path request for corrected event chronology."""
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 import hashlib
 import json
@@ -13,6 +14,14 @@ from .generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT, CHRON
 
 EVENT_LIFECYCLE_V4_CHRONOLOGICAL = "event_lifecycle_v4_chronological"
 CHRONOLOGICAL_CONTRACT_IDS=frozenset((EVENT_LIFECYCLE_V4_CHRONOLOGICAL,'event_lifecycle_v5_close_chronological'))
+FOK_REPLACE_CAPABILITY = "native_event_chronological_fok_replace_v1"
+
+
+def requires_fok_replace_capability(commands):
+    from .orders import OrderAction
+    from .schema import TimeInForce
+
+    return any(command.action is OrderAction.REPLACE and command.tif is TimeInForce.FOK for command in commands)
 
 
 def chronology_clock_spec():
@@ -133,6 +142,66 @@ def expiry_ns(value):
     if timestamp.tz is None:
         raise ValueError("chronology expiry requires an explicit timezone")
     return timestamp.as_unit("ns").value
+
+
+def chronological_market_frames(data, *, symbols=None, datetime_index=None):
+    """Bind each observed OHLCV row to its source clock before any alignment."""
+    if isinstance(data, pd.DataFrame):
+        names = tuple(symbols or ("asset",))
+        if len(names) != 1:
+            raise ValueError("chronology single DataFrame requires exactly one symbol")
+        frames = {names[0]: data}
+    elif isinstance(data, Mapping):
+        names = tuple(symbols or data)
+        if not names or len(set(names)) != len(names) or set(names) != set(data):
+            raise ValueError("chronology symbols must match the supplied frames exactly")
+        frames = data
+    else:
+        raise ValueError("chronology requires observed OHLC DataFrames")
+
+    expected = None if datetime_index is None else _chronological_index(datetime_index).sort_values()
+    normalized = {}
+    for symbol in names:
+        frame = frames[symbol]
+        if not isinstance(frame, pd.DataFrame):
+            raise ValueError(f"chronology requires an observed OHLC DataFrame for {symbol!r}")
+        columns = frame.columns.map(lambda name: str(name).lower())
+        if not columns.is_unique:
+            raise ValueError(f"chronology requires unique column names for {symbol!r}")
+        missing = set(("open", "high", "low", "close")).difference(columns)
+        if missing:
+            raise ValueError(f"chronology missing required OHLC columns for {symbol!r}: {sorted(missing)}")
+
+        item = frame.copy(deep=False)
+        item.columns = columns
+        clock = next((name for name in ("timestamp", "datetime", "date") if name in columns), None)
+        if clock is not None:
+            index = _chronological_index(item[clock])
+            item = item.drop(columns=clock)
+        elif pd.api.types.is_numeric_dtype(item.index.dtype):
+            if datetime_index is None:
+                raise ValueError(f"chronology requires a market calendar for {symbol!r}")
+            index = _chronological_index(datetime_index)
+        else:
+            index = _chronological_index(item.index)
+        if len(index) != len(item):
+            raise ValueError(f"chronology calendar length differs from OHLC rows for {symbol!r}")
+        item.index = index
+        if not index.is_monotonic_increasing:
+            item = item.sort_index()
+        if expected is None:
+            expected = item.index
+        if not item.index.equals(expected):
+            raise ValueError(f"chronology requires one exact OHLCV calendar for {symbol!r}")
+        normalized[symbol] = item
+    return normalized
+
+
+def _chronological_index(source):
+    index = pd.DatetimeIndex(pd.to_datetime(source, utc=True)).as_unit("ns")
+    if len(index) == 0 or index.hasnans or not index.is_unique:
+        raise ValueError("chronology market calendar requires nonempty, unique timestamps without NaT")
+    return index
 
 
 def _validate_observations(idx, symbols, mapping, name):

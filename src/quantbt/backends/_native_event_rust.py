@@ -2325,6 +2325,8 @@ class RustReactiveSessionAdapter:
         self._owned_projection=None
         self._native_owned_configured=False
         self._owned_capable=extension_status.capabilities.get('native_event_owned_execution_v1') is True
+        from ..core.event_chronology_contract import FOK_REPLACE_CAPABILITY
+        self._fok_replace_capable = extension_status.capabilities.get(FOK_REPLACE_CAPABILITY) is True
         if liquidation_execution is not None and not self._owned_capable:
             raise NativeEventRustBackendError('actual closeout requires native owned clock/lot authority')
         self.chronology = chronology
@@ -2837,6 +2839,9 @@ class RustReactiveSessionAdapter:
         if self.chronology is not None:
             if commands and (int(bar) <= self.processed_bar or int(bar) <= 0):
                 raise ValueError("chronological commands must follow the opening observation and cannot backdate")
+            from ..core.event_chronology_contract import FOK_REPLACE_CAPABILITY, requires_fok_replace_capability
+            if not getattr(self, "_fok_replace_capable", False) and requires_fok_replace_capability(commands):
+                raise NativeEventRustBackendError(f"chronological FOK replacement requires {FOK_REPLACE_CAPABILITY}")
             for command in commands:
                 self.chronology.validate_expiry(self.idx, command)
         if any(command.activation_policy is not OrderActivationPolicy.IMMEDIATE for command in commands) and not self._parent_outcomes_capable:

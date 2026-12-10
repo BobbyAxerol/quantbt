@@ -244,6 +244,24 @@ when sequence uncertainty matters. Event chronology currently uses last-price
 risk, gross-cross/net inventory and full eligible quantity, not venue mark tiers
 or an available-volume/queue model. Funding remains at its declared boundary.
 
+Chronological orders and callbacks require an observed Open, High, Low and
+Close for each timestamp and instrument. Raw frames keep each complete row
+bound to its timestamp when sorted. Duplicate timestamps and conflicting
+calendars are rejected before execution. A prepared market requires its
+canonical calendar to be ordered on input.
+
+Prepared order replay accepts funding in the market handle with an explicit
+event mask. An endpoint rate can supply the funding schedule when the handle
+has no funding source. When both sources are supplied, their effective rates
+at settlement times must agree. An explicitly disabled funding policy
+produces no funding postings. Event flags require booleans or exact 0/1 values.
+
+An immediately executable FOK replacement checks its full quantity against
+the held position when reduce-only and against available modeled capacity
+before replacing the live order. A refusal retains the working order.
+Replacements waiting for a parent become eligible at the parent event.
+Rust requires `native_event_chronological_fok_replace_v1` for this command.
+
 Chronological linear orders check margin and fees when a fill is feasible.
 For scheduled native-currency orders with ordinary Gross margin, admission
 also checks the projected exposure from working orders. A pending order

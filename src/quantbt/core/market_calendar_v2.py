@@ -287,11 +287,12 @@ class PreparedMarketHandleV2:
                 raise ValueError(f"{name} shape must be {shape}")
             object.__setattr__(self, name, values)
         for name in ("funding_event_mask", "observed", "stale", "tradable"):
-            values = _readonly(getattr(self, name), np.bool_)
+            raw = getattr(self, name)
+            values = _readonly(_funding_flags(raw) if name == "funding_event_mask" else raw, np.bool_)
             if values.shape != shape:
                 raise ValueError(f"{name} shape must be {shape}")
             object.__setattr__(self, name, values)
-        shared_mask = _readonly(self.shared_funding_event_mask, np.bool_)
+        shared_mask = _readonly(_funding_flags(self.shared_funding_event_mask), np.bool_)
         if shared_mask.shape != (shape[0],):
             raise ValueError("shared_funding_event_mask must have one value per canonical bar")
         object.__setattr__(self, "shared_funding_event_mask", shared_mask)
@@ -724,6 +725,17 @@ def _build_maps(source_indexes, canonical, *, policy, missing_policy, primary_sy
     return tuple(maps)
 
 
+def _funding_flags(values):
+    flags = np.asarray(values)
+    if flags.dtype.kind == "b":
+        return flags
+    if flags.dtype.kind in "iuf" and np.isin(flags, (0, 1)).all():
+        return flags.astype(np.bool_)
+    if flags.dtype.kind == "O" and all(isinstance(value, (bool, np.bool_)) for value in flags.flat):
+        return flags.astype(np.bool_)
+    raise ValueError("funding event mask requires booleans or exact 0/1 values without missing data")
+
+
 def _materialize_market_arrays(frames, symbols, canonical, maps, missing_policy) -> dict[str, np.ndarray]:
     shape = (len(canonical), len(symbols))
     floats = {name: np.full(shape, np.nan, dtype=np.float64) for name in ("opens", "highs", "lows", "closes", "volumes", "funding_rates")}
@@ -743,7 +755,9 @@ def _materialize_market_arrays(frames, symbols, canonical, maps, missing_policy)
         funding_source = np.zeros(len(frame), dtype=np.float64) if funding_name is None else pd.to_numeric(frame[lookup[funding_name]], errors="raise").to_numpy(dtype=np.float64)
         floats["funding_rates"][target_rows, column] = funding_source[local_rows]
         event_name = "funding_event_mask" if "funding_event_mask" in lookup else "funding_event" if "funding_event" in lookup else None
-        event_source = np.zeros(len(frame), dtype=np.bool_) if event_name is None else frame[lookup[event_name]].astype(bool).to_numpy(dtype=np.bool_)
+        event_source = np.zeros(len(frame), dtype=np.bool_) if event_name is None else _funding_flags(frame[lookup[event_name]])
+        if funding_name is None and np.any(event_source):
+            raise ValueError(f"prepared funding events for {symbol!r} require explicit funding rates")
         masks["funding_event_mask"][target_rows, column] = event_source[local_rows]
         for name in ("observed", "stale", "tradable"):
             masks[name][:, column] = getattr(mapping, name)

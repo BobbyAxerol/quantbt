@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from .native_event_chronology_wire import _float, _integer, _need, I64_MAX, I64_MIN
+from ..core.event import COMMAND_ACTION_REPLACE, REJECT_FOK_INSUFFICIENT_QUANTITY
 from ..core.generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT
 from ..core.orders import OrderAction
 
@@ -135,6 +136,7 @@ def decode_chronological_order_views_v1(payload, *, bar_index, n_symbols,
                 _need(len(dispositions) == command_count
                       or (not dispositions and unprocessed_due_liquidation), "complete command dispositions")
         previous_end = 0
+        max_reject = 14 if capacity_policy else 13 if owned_policy else 8
         for local_index, row in enumerate(dispositions):
             _need(isinstance(row, tuple) and len(row) == 10, "command-disposition row10")
             cells += 11
@@ -143,7 +145,9 @@ def decode_chronological_order_views_v1(payload, *, bar_index, n_symbols,
             _integer(row[1], -1); action = _integer(row[2], I64_MIN)
             _integer(row[3], -1); _integer(row[4], -1)
             _need(type(row[5]) is bool, "exact accepted boolean")
-            reason = _integer(row[6], 0, 14 if capacity_policy else 13 if owned_policy else 8)
+            reason = _integer(row[6])
+            _need(reason <= max_reject or (action == COMMAND_ACTION_REPLACE and reason == REJECT_FOK_INSUFFICIENT_QUANTITY),
+                  "valid command rejection code")
             _need((row[5] and reason == 0) or (not row[5] and reason > 0), "command acceptance/reason")
             _need(0 <= action <= 4 or (not row[5] and reason == 6), "unsupported action must be rejected explicitly")
             _integer(row[7])

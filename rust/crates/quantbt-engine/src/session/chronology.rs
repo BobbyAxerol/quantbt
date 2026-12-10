@@ -834,10 +834,12 @@ impl FullSession {
         else {
             return Ok(());
         };
+        let valid_reject = (1..=max_reject).contains(&reject_code)
+            || (code[0] == ACTION_REPLACE && reject_code == REJECT_FOK_INSUFFICIENT_QUANTITY);
         if legacy_event_start < 0
             || legacy_event_end <= legacy_event_start
             || canceled_count < 0
-            || (!accepted && !(1..=max_reject).contains(&reject_code))
+            || (!accepted && !valid_reject)
         {
             return Err(
                 "chronology command completion is missing valid legacy event evidence".to_owned(),
@@ -990,6 +992,30 @@ impl FullSession {
             ambiguity: 0,
             apply_price_cost: false,
         }
+    }
+
+    pub(super) fn chronological_replacement_has_full_quantity(
+        &self,
+        order: &OrderState,
+    ) -> Result<bool, String> {
+        if self.chronology.is_none()
+            || !order.active
+            || i64::from(order.tif) != TIF_FOK
+            || self.chronological_fill_decision(order).raw_price.is_none()
+        {
+            return Ok(true);
+        }
+        let symbol = order.symbol as usize;
+        let mut quantity = order.qty;
+        if order.reduce_only() {
+            let entitled = self.owned_reduction_position(order, self.positions[symbol]);
+            if entitled * f64::from(order.side) >= 0.0 {
+                return Ok(false);
+            }
+            quantity = quantity.min(entitled.abs());
+        }
+        let available = self.owned_executable_quantity(order, quantity)?;
+        Ok(available >= self.owned_normalize_quantity(order.qty, symbol)?)
     }
 
     pub(super) fn chronological_fill_reject(

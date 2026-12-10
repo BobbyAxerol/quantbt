@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from ..core.event_contracts import reject_retired_event_contract
+from ..core.funding_clock import funding_mask
 from ..core.constraints import quantize_signed_quantity
 from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2,deferred_target_quantity
 from ..core.event_chronology_contract import (
@@ -232,6 +233,42 @@ class NativeEventPreparation:
     legacy_market_arrays: object
 
 
+def _bind_prepared_funding(view, index, funding_rate, use_funding):
+    rates, events = view.funding_rates, view.funding_event_mask
+    if not use_funding:
+        return rates, events
+    has_events = bool(events.any())
+    if not has_events and np.any(rates != 0.0):
+        raise ValueError("prepared funding rates require an explicit event mask")
+    if funding_rate is None:
+        return rates, events
+
+    requested = prepare_funding(funding_rate, list(view.symbols), index)
+    aligned = np.ascontiguousarray(np.column_stack([requested[s] for s in view.symbols]), dtype=np.float64)
+    scheduled = funding_mask(index)
+    if has_events:
+        retained = np.where(events[:, None], rates, 0.0)
+        proposed = np.where(scheduled[:, None], aligned, 0.0)
+        if not np.array_equal(retained, proposed):
+            raise ValueError("funding_rate conflicts with prepared funding rates or event times")
+        return rates, events
+    aligned.flags.writeable = False
+    scheduled.flags.writeable = False
+    return aligned, scheduled
+
+
+def lower_event_market_view(view, index, *, chronology, funding_rate, use_funding):
+    funding, events = (
+        (view.funding_rates, view.funding_event_mask) if chronology is None
+        else _bind_prepared_funding(view, index, funding_rate, use_funding)
+    )
+    return PreparedMarketArrays(
+        idx=index, symbols=view.symbols, closes=view.closes, highs=view.highs, lows=view.lows,
+        funding=funding, is_funding_bar=events, signature=market_data_signature(index, list(view.symbols)),
+        observed_close=view.observed, observed_hlc=view.observed,
+    )
+
+
 def prepare_native_event_lifecycle(
     *,
     plan: ExecutionPlan,
@@ -242,7 +279,7 @@ def prepare_native_event_lifecycle(
     lows=None,
     opens=None,
     volumes=None,
-    funding_rate=0.0,
+    funding_rate=None,
     symbols: Sequence[str] | None = None,
     instruments=None,
     contract_size=1.0,
@@ -312,15 +349,8 @@ def prepare_native_event_lifecycle(
         # The V2 path passes the handle-owned arrays directly into the native
         # lifecycle runner.  Do not construct compatibility pandas Series that
         # would never be consumed by this preparation or execution route.
-        market_arrays = PreparedMarketArrays(
-            idx=index,
-            symbols=symbol_values,
-            closes=view.closes,
-            highs=view.highs,
-            lows=view.lows,
-            funding=view.funding_rates,
-            is_funding_bar=view.funding_event_mask,
-            signature=market_data_signature(index, list(symbol_values)),
+        market_arrays = lower_event_market_view(
+            view, index, chronology=chronology, funding_rate=funding_rate, use_funding=use_funding,
         )
         opens_array = view.opens
         volumes_array = view.volumes
@@ -339,7 +369,7 @@ def prepare_native_event_lifecycle(
             if opens is None:
                 raise ValueError("event_lifecycle_v4_chronological requires explicit open prices")
             chronology.validate_source(index, symbol_values, closes, highs, lows, opens)
-        funding_map = prepare_funding(funding_rate if use_funding else 0.0, list(symbol_values), index)
+        funding_map = prepare_funding(funding_rate if use_funding and funding_rate is not None else 0.0, list(symbol_values), index)
         market_arrays = build_event_market_arrays(
             list(symbol_values), index, closes, highs, lows, funding_map,
         )

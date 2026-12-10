@@ -6,7 +6,9 @@ import numpy as np
 from ..core.bar_controller_checkpoint import pack_controller_checkpoint, unpack_controller_checkpoint
 from ..core.candle_capacity import CandleFillCapacityV1
 from ..core.close_ingress import CloseIngressOHLCV1
-from ..core.event_chronology_contract import ChronologicalOHLCV1
+from ..core.event_chronology_contract import (
+    ChronologicalOHLCV1, FOK_REPLACE_CAPABILITY, requires_fok_replace_capability,
+)
 from ..preparation.models import PreparedMarket
 from .native_bar_controller import require_controller, configuration_identity, _prepare, _publish, _verify_columns
 from .native_bar_controller_state import capture, decode, score_restore, need
@@ -148,6 +150,9 @@ def restore_checkpoint(cls, packet, expected_sha256, caller_schema, root_inputs)
     _match_inspection(state,inspection)
     owner = cls(**root_inputs)
     try:
+        if not owner._fok_replace_capable:
+            need(not any(requires_fok_replace_capability(rows) for rows in state["owner"]["scheduled"].values()),
+                 f"queued FOK replacement requires {FOK_REPLACE_CAPABILITY}")
         need(configuration_identity(owner) == state['configuration'], "known root economics/retention differs")
         need((state['score'] is not None) == owner.scalar_score, "root score-retention contract differs")
         if owner._bar_input_controller is None:

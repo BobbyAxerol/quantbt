@@ -25,6 +25,7 @@ from .backends import (
     NativeVectorizedConfig,
 )
 from .api import execute_native_event_lifecycle
+from .core.event_chronology_contract import ChronologicalOHLCV1, chronological_market_frames
 from .core.event_contracts import reject_retired_event_contract
 from .core.orders import OrderAction, OrderCommand, OrderIntent, order_intents_to_lifecycle_commands
 from .core.instrument_registry_v2 import InstrumentRegistryV2
@@ -97,7 +98,7 @@ class BacktestEngineV2:
         closes: Optional[SeriesMap] = None,
         highs: Optional[SeriesMap] = None,
         lows: Optional[SeriesMap] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         contract_size: Union[float, Dict[str, float]] = 1.0,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         symbols: Optional[List[str]] = None,
@@ -185,7 +186,7 @@ class BacktestEngineV2:
         self.closes = closes
         self.highs = highs
         self.lows = lows
-        self.funding_rate = funding_rate
+        self.funding_rate = 0.0 if funding_rate is None and prepared_market is None else funding_rate
         self.contract_size = contract_size
         self.leverage = leverage
         self.symbols = symbols
@@ -286,6 +287,7 @@ class BacktestEngineV2:
         )
 
     def _run_native_event(self) -> BacktestResultV2:
+        market_data = self.data
         if self.prepared_market is not None:
             if (self.strategy is not None or self.basket is not None
                     or not (self._explicit_order_commands or self.order_commands or self.orders
@@ -306,6 +308,17 @@ class BacktestEngineV2:
             closes: SeriesMap = {}
             highs: SeriesMap = {}
             lows: SeriesMap = {}
+        elif isinstance(self.execution_contract, ChronologicalOHLCV1):
+            if any(value is not None for value in (self.closes, self.highs, self.lows)):
+                raise ValueError("chronology requires one observed OHLC source in data")
+            market_data = chronological_market_frames(
+                self.data, symbols=self.symbols, datetime_index=self.datetime_index,
+            )
+            symbols = list(market_data)
+            idx = market_data[symbols[0]].index
+            closes = {symbol: frame["close"] for symbol, frame in market_data.items()}
+            highs = {symbol: frame["high"] for symbol, frame in market_data.items()}
+            lows = {symbol: frame["low"] for symbol, frame in market_data.items()}
         else:
             idx, closes, highs, lows, symbols = self._market_data()
 
@@ -346,7 +359,7 @@ class BacktestEngineV2:
                 opens, volumes = None, None
             else:
                 opens, volumes = _market_open_volume(
-                    data=self.data,
+                    data=market_data,
                     datetime_index=idx,
                     closes=closes,
                     symbols=symbols,
@@ -438,7 +451,7 @@ class BacktestEngineV2:
                 opens, volumes = None, None
             else:
                 opens, volumes = _market_open_volume(
-                    data=self.data,
+                    data=market_data,
                     datetime_index=idx,
                     closes=closes,
                     symbols=symbols,

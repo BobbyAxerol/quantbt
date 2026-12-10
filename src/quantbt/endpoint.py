@@ -264,7 +264,8 @@ class EndpointConfig:
     use_funding:
         Whether funding should be applied where the selected engine supports it.
     funding_rate:
-        Scalar, series, or per-symbol mapping of funding rates.
+        Scalar, series, or per-symbol mapping of funding rates. For chronological
+        prepared orders, an omitted rate lets the prepared market supply funding.
     contract_size:
         Contract multiplier, scalar or per-symbol mapping.
     slippage:
@@ -327,7 +328,7 @@ class EndpointConfig:
     alloc_per_trade: Union[float, Dict[str, float]] = 100_000.0
     use_pyramiding: bool = True
     use_funding: bool = True
-    funding_rate: Union[float, pd.Series, Dict] = 0.0
+    funding_rate: Optional[Union[float, pd.Series, Dict]] = None
     contract_size: Union[float, Dict[str, float]] = 1.0
     instruments: Optional[Union[Dict[str, InstrumentSpec], Sequence[InstrumentSpec]]] = None
     qty_step: Optional[Union[float, Dict[str, float]]] = None
@@ -371,11 +372,14 @@ class EndpointConfig:
     metadata: Dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
+        from .core.event_chronology_contract import ChronologicalOHLCV1
         from .core.order_ambiguity import validate_native_order_ambiguity_limit
         from .core.ohlcv_input_contract import validate_bar_execution_configuration
 
         reject_retired_event_contract(self.execution_contract)
         reject_retired_event_contract(self.event_engine_version)
+        if self.funding_rate is None and not isinstance(self.execution_contract, ChronologicalOHLCV1):
+            object.__setattr__(self, "funding_rate", 0.0)
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
         validate_bar_execution_configuration(self.mode,self.execution_contract,backend=self.backend,portfolio_mode=self.portfolio_mode)
         if self.account.liquidation_execution is not None:
@@ -1143,12 +1147,24 @@ class QuantBTEndpoint:
         _validate_native_order_ambiguity_config(config)
         if str(config.backend).lower().strip() not in {"native_event", "auto"}:
             raise ValueError("prepare_native_event_strategy requires backend='native_event' or auto")
+        from .core.event_chronology_contract import ChronologicalOHLCV1, chronological_market_frames
+
         symbol_list = list(symbols or config.symbols or (closes.keys() if closes is not None else []))
-        if data is not None and not isinstance(data, dict) and not symbol_list:
+        if not symbol_list and data is not None and not isinstance(data, dict):
             symbol_list = ["asset"]
-        if not symbol_list:
+        if isinstance(config.execution_contract, ChronologicalOHLCV1):
+            if any(value is not None for value in (closes, highs, lows)):
+                raise ValueError("chronology requires one observed OHLC source in data")
+            market_frames = chronological_market_frames(data, symbols=symbol_list or None, datetime_index=datetime_index)
+            symbol_list = list(market_frames)
+            idx = market_frames[symbol_list[0]].index
+            close_map = {symbol: frame["close"] for symbol, frame in market_frames.items()}
+            high_map = {symbol: frame["high"] for symbol, frame in market_frames.items()}
+            low_map = {symbol: frame["low"] for symbol, frame in market_frames.items()}
+            opens_arr, volumes_arr = _prepared_native_event_open_volume_arrays(market_frames, idx, symbol_list, close_map)
+        elif not symbol_list:
             raise ValueError("prepare_native_event_strategy requires symbols")
-        if data is not None and not isinstance(data, dict):
+        elif data is not None and not isinstance(data, dict):
             if len(symbol_list) != 1:
                 raise ValueError("single DataFrame native-event preparation requires exactly one symbol")
             if _validated_canonical_frame:
@@ -1212,7 +1228,7 @@ class QuantBTEndpoint:
             closes=close_map,
             highs=high_map,
             lows=low_map,
-            funding_rate=config.funding_rate,
+            funding_rate=0.0 if config.funding_rate is None else config.funding_rate,
             symbols=symbol_list,
         )
         # Keep the immutable prepared market as the single source of truth for
@@ -3896,6 +3912,9 @@ class QuantBTEndpoint:
             symbols = list(symbols or self.config.symbols or prepared_market.symbols)
             idx = prepared_market.datetime_index
             frame = data
+        elif isinstance(chronology, ChronologicalOHLCV1):
+            frame, idx = data, datetime_index
+            symbols = list(symbols or self.config.symbols or (tuple(data) if isinstance(data, dict) else ("asset",)))
         elif isinstance(data, dict):
             # Preserve each instrument's actual OHLCV; do not duplicate one
             # DataFrame across delivery/perpetual legs.
@@ -3927,6 +3946,7 @@ class QuantBTEndpoint:
             event_version = "v2"
         self.engine = BacktestEngineV2(
             data=frame,
+            datetime_index=idx if isinstance(chronology, ChronologicalOHLCV1) and prepared_market is None else None,
             symbols=list(symbols or self.config.symbols or ["asset"]),
             backend=backend,
             native_backend=self.config.native_backend,
@@ -3970,15 +3990,22 @@ class QuantBTEndpoint:
     def _run_native_event_strategy(self, data, strategy, datetime_index, symbols):
         if strategy is None:
             raise ValueError("native_event_strategy endpoint requires strategy=...")
-        frame, idx, _ = _normalize_single_data(
-            data=data,
-            signal=pd.Series(0.0, index=_infer_index(data, datetime_index)),
-            signal_col=None,
-            datetime_index=datetime_index,
-        )
-        symbol_list = list(symbols or self.config.symbols or ["asset"])
+        from .core.event_chronology_contract import ChronologicalOHLCV1
+
+        chronology = isinstance(self.config.execution_contract, ChronologicalOHLCV1)
+        if chronology:
+            frame = data
+        else:
+            frame, _, _ = _normalize_single_data(
+                data=data,
+                signal=pd.Series(0.0, index=_infer_index(data, datetime_index)),
+                signal_col=None,
+                datetime_index=datetime_index,
+            )
+        symbol_list = list(symbols or self.config.symbols or (tuple(data) if chronology and isinstance(data, dict) else ("asset",)))
         self.engine = BacktestEngineV2(
             data=frame,
+            datetime_index=datetime_index if chronology else None,
             symbols=symbol_list,
             backend="native_event",
             native_backend=self.config.native_backend,
@@ -4020,7 +4047,12 @@ class QuantBTEndpoint:
         spec = self.config.structured_order_spec
         if spec is None:
             raise ValueError(f"{self.config.mode} endpoint requires a structured order spec")
-        frame = _standardize_frame(data, datetime_index=datetime_index)
+        from .core.event_chronology_contract import ChronologicalOHLCV1, chronological_market_frames
+
+        if isinstance(self.config.execution_contract, ChronologicalOHLCV1):
+            frame = chronological_market_frames(data, symbols=[spec.symbol], datetime_index=datetime_index)[spec.symbol]
+        else:
+            frame = _standardize_frame(data, datetime_index=datetime_index)
         symbol_list = list(symbols or self.config.symbols or [spec.symbol])
         if spec.symbol not in symbol_list:
             symbol_list = [spec.symbol]

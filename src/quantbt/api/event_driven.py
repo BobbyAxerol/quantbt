@@ -135,6 +135,9 @@ def execute_native_event_lifecycle(
     )
     if chronology is not None:
         required += _CHRONOLOGY_RUST_CAPABILITIES + ("native_event_chronological_batch_v1",)
+        from ..core.event_chronology_contract import FOK_REPLACE_CAPABILITY, requires_fok_replace_capability
+        if requires_fok_replace_capability(commands):
+            required += (FOK_REPLACE_CAPABILITY,)
     profile = _profile(report_level)
     request = BacktestRequest(
         endpoint_mode="orders",

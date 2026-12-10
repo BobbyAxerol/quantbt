@@ -79,11 +79,11 @@ use quantbt_domain::ids::{ExternalOrderId, OrderHandle, SymbolId};
 const STATUS_PENDING: i64 = 0;
 const STATUS_FILLED: i64 = 1;
 const STATUS_CANCELED: i64 = 2;
-const STATUS_REJECTED: i64 = 3;
+pub const STATUS_REJECTED: i64 = 3;
 
 const ACTION_PLACE: i64 = 0;
 const ACTION_CANCEL: i64 = 1;
-const ACTION_REPLACE: i64 = 2;
+pub const ACTION_REPLACE: i64 = 2;
 const ACTION_AMEND: i64 = 3;
 const ACTION_CANCEL_ALL: i64 = 4;
 
@@ -246,6 +246,7 @@ pub const REJECT_INVALID_AMEND: i64 = 4;
 pub const REJECT_REDUCE_ONLY_NO_POSITION: i64 = 5;
 pub const REJECT_UNSUPPORTED_ACTION: i64 = 6;
 pub const REJECT_PARENT_OUTCOME_NOT_ELIGIBLE: i64 = 7;
+pub const REJECT_FOK_INSUFFICIENT_QUANTITY: i64 = 15;
 
 pub const LIQ_NONE: i64 = 0;
 pub const LIQ_INTRABAR: i64 = 1;
@@ -3443,7 +3444,19 @@ impl FullSession {
                             let mut order =
                                 self.build_request_order(code, value, expiry.at(command_index))?;
                             let activation_parent = if valid {
-                                match self.admit_parent_attachment(&mut order, &aliases) {
+                                let admission = match self
+                                    .admit_parent_attachment(&mut order, &aliases)
+                                {
+                                    Ok(_)
+                                        if !self.chronological_replacement_has_full_quantity(
+                                            &order,
+                                        )? =>
+                                    {
+                                        Err(REJECT_FOK_INSUFFICIENT_QUANTITY)
+                                    }
+                                    result => result,
+                                };
+                                match admission {
                                     Ok(parent) => parent,
                                     Err(reject_code) => {
                                         rejected += 1;

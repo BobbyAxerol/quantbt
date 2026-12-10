@@ -89964,3 +89964,92 @@ Budget một worker qua `primus-build`, mỗi probe tối đa 360 giây,
 byte** và **2.191 inode**. Kiểm lại hash **56** tệp, source alpha,
 native/core artifact và sáu tape HMD Binance đã dùng.
 [Biên nhận cleanup](../.maturin/next-07/broad-clock-ledger-review-001/baseline/cleanup.json).
+
+<a id="next07-broad-clock-ledger-fixes"></a>
+
+#### NEXT-07 · Sửa bảy lỗi đầu vào, funding và lifecycle, kiểm nến 1m chạm cả TP lẫn SL
+
+**Goal.** Đóng bảy lỗi đã được duyệt ở lượt rà trước và chạy ca nến 1m
+người dùng cung cấp trên các route có mô hình đường giá. Mỗi kết quả
+phải giữ đúng giá khớp, phí, bút toán, vị thế và clock theo profile.
+[Ca tái hiện và tiêu chí gốc](#next07-broad-clock-ledger-review) ·
+[Guide OMA §10.7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#107-v11--finite-contract-bar1m_conditional_v1) ·
+[Hợp đồng OHLC/OLHC](../docs/ohlcv_execution.md#explicit-chronological-selection) ·
+[Cleanup](../docs/BUILD_TEST_CLEANUP.md).
+
+**Nền và quyền sở hữu.** Source `3af23e11092d92e7f50d17f4be2c957b13d3ba3a`,
+tree `442df0f706079ab46f7817706d868ce6fb747176`. Đối chiếu ref local
+Q121 `95d4679`, RI `3000958`, OMA `26aaa56` và MAC `f83590b`.
+Q121 sở hữu dữ liệu market và ledger funding. OMA sở hữu điều kiện
+khớp và vòng đời. RI đọc provenance từ kết quả Q121. Alpha/dữ liệu
+sở hữu lịch HMD của Dynamic Grid Tier‑2. MAC tiếp tục dùng hợp đồng
+chuẩn bị và báo cáo chung khi tích hợp trên lineage NEXT-07.
+[Inventory và hash đầu vào](../.maturin/next-07/broad-clock-ledger-fixes-001/inventory.json).
+
+| Owner | Route và thay đổi | Exit và debt |
+| --- | --- | --- |
+| Q121 / OMA | V4/V5 trực tiếp, callback và structured bracket dùng OHLC quan sát. Ghép nguyên dòng với UTC, kiểm lịch chung và cấm trùng timestamp. | Giữ giá khi hoán vị dòng, từ chối thiếu OHLC, lịch xung đột hay dữ kiện mâu thuẫn trước execution. Giữ giới hạn thị trường và lịch của profile prepared. |
+| Q121 / RI | V4/V5 prepared ràng buộc rate và funding event. Cờ nhận boolean hoặc số đúng 0/1. APF Rust V5 dùng clock của V5. | Hai đường ghi cùng fill, fee, funding và NAV khi nguồn khớp. Từ chối cờ sai hoặc hai nguồn funding bất đồng. Kiểm đọc lại lifecycle và APF. Funding theo event/tier rộng hơn tiếp tục theo guide riêng. |
+| OMA / Q121 | REPLACE FOK có thể khớp ngay kiểm lượng theo vị thế và capacity trước khi hủy lệnh đang chờ. Ledger giữ TP cũ nếu không đủ lượng. | Kiểm thiếu vị thế, thiếu capacity, đủ lượng, IOC và kích hoạt theo parent. Kiểm code reject và ID mới/cũ trong report, cùng khả năng từ chối với ELF trước khi chuẩn bị phiên. |
+| Alpha / dữ liệu | Dynamic Grid Tier‑2 dùng bucket đủ 60 phút trên hai nguồn HMD và lịch UTC chung. | Kiểm rơi giờ BTC/ETH, rơi phút đầu/cuối, rơi giờ BTC spot và trước niêm yết. Đối chiếu phiếu fill, chi phí và NAV trên lịch đủ dữ liệu. Giữ hồ sơ cho khoảng có thành phần chưa giao dịch. |
+| OMA / Q121 | Long 1 lot entry `100`, TP `105`, SL `98`, nến 1m `100/106/97/101`. Kiểm vị thế đã mở và entry ở Open. | Với intrabar bracket và Event V4/V5, OHLC đóng đúng một lệnh TP `105`, OLHC đóng đúng một lệnh SL `98`. Market V5 vào ở Close `101` chỉ thấy thời gian sau lệnh. Nautilus theo quote khai báo. BAR1M theo trigger và tick đủ điều kiện của stop-limit/profit child, kiểm từng mốc posting và receipt. |
+
+**Hồi quy phát hiện trong khi đóng.** Checkpoint V4/V5 phải tra năng lực
+FOK từ ELF của phiên khôi phục. Nhật ký từ chối giữ ID lệnh mới và
+ID TP cũ. Prepared callback dùng cùng kiểm dữ liệu quan sát với direct.
+Route so sánh margin bị dừng ở bản trước vì view thiếu cờ quan sát.
+Route này chuyển sang cùng kiểu prepared view và luật nguồn funding với
+V4/V5. Kiểm cả kết quả thật và từ chối xung đột trước khi chạy tài khoản.
+[Checkpoint](../tests/q12116/test_chronological_input_funding_replacement.py) ·
+[Margin comparison](../tests/q12116/test_strategy_margin_orchestration.py).
+
+**Nghiệm thu.** Wheel trực tiếp và wheel dựng từ sdist phải dùng cùng
+ELF. Ghim wheel, sdist, JUnit, import origin và hash của native owner.
+Lượt kiểm dùng một slot `primus-build`. Hai môi trường có thể chạy
+song song trong slot, mỗi probe một thread số và tối đa 360 giây. Native build
+tối đa 1.200 giây, hai compile jobs. Tổng scratch tăng tối đa 4 GiB,
+dự phòng 5 GiB và 100.000 inode. Chỉ dọn scratch đã kiểm không còn
+owner. Giữ nguyên biên nhận các lượt chưa đạt.
+[Ca nến 1m](../tests/q12116/test_intrabar_literal_dual_touch.py) ·
+[Ca funding và REPLACE](../tests/q12116/test_chronological_input_funding_replacement.py).
+
+##### Exit kiểm local
+
+**`LOCAL_PASS_SCOPED`.** Mỗi wheel đạt **1.427 ca pytest**, gồm 126 ca
+trọng tâm, 56 ca nến 1m và 1.245 ca hồi quy. Hai wheel Core trùng SHA-256
+`64a4f817d8cceb36a0c5dd1c506bb153743886e95f067f1ca95e42d69a1a87b4`
+và nạp cùng ELF
+`1597fbc7759acac19e833ad0eda4b44170d1c74f3fe5883a5177018ab3b3093a`.
+Lượt rollback trên ELF trước giữ các lệnh V4/V5 tương thích và từ chối
+yêu cầu REPLACE FOK mới trước chuẩn bị phiên Rust. Ca Python giữ TP
+cũ đến lúc khớp `130`, NAV `10.029,77` trên cùng fixture.
+[Biên nhận tổng hợp](../.maturin/next-07/broad-clock-ledger-fixes-001/qualification.json) ·
+[Artifact và SHA](../.maturin/next-07/broad-clock-ledger-fixes-001/candidate-acceptance/artifacts.sha256).
+
+Với entry `100`, OHLC chạm TP `105` trước và OLHC chạm SL `98` trước.
+Intrabar bracket và Event V4/V5 khớp tại hai mức này. Với phí 0,1%
+mỗi fill, NAV cuối là **1.004,795** và **997,802**. Nautilus Candle V1/V2
+khớp TP `105` hoặc SL tại quote `97`. BAR1M dùng child sau trigger
+và khớp tại cursor đủ điều kiện kế tiếp, lần lượt `106` và `97`.
+Các ca đã có vị thế hoặc vào ở Open chỉ ghi một fill thoát. Ca MARKET
+V5 đến tại Close `101` giữ vị thế Long qua phút đó. BAR1M qua warm/cold
+restore ở cả hai feedback, giữ posting lúc seal và receipt lúc
+`seal +20 ns`, cùng một ledger và provenance từ trigger đến fill.
+[JUnit nến 1m](../.maturin/next-07/broad-clock-ledger-fixes-001/candidate-acceptance/rebuilt-intrabar.xml).
+
+**Alpha/dữ liệu.** Mỗi wheel đạt 26 ca HMD. Trên tape 04–18/11/2024 UTC
+đã ghim, bốn lượt 1h/2h trên Binance và OKX cho **161 fill**, giữ đúng
+fill, vị thế, phí, funding và NAV so với bản alpha cha khi lịch đủ.
+Các ca cố ý bỏ phút/giờ hoặc mô phỏng trước niêm yết bị từ chối trước
+khi tạo phiên. Bản alpha local giữ nguyên tham số frozen.
+[Alpha giờ đã kiểm](alphas/local/v2_1_q130_mode5_fullset_tier2_1h2h_causal_hour_fix3/README.md) ·
+[Biên nhận HMD](../.maturin/next-07/broad-clock-ledger-fixes-001/candidate-acceptance/rebuilt-alpha.json).
+
+**Cleanup và debt.** Thu hồi **697.180.160 byte** và **25.475 inode**
+qua năm biên nhận. Kiểm lại hash source, wheel/sdist, log, alpha và
+12 tape HMD. Các lượt hụt gate vẫn còn trong sổ. Alpha/dữ liệu giữ
+điều kiện lịch đủ trên cả năm instrument. OMA giữ BAR1M opt-in và
+claim theo path khai báo. Thứ tự thực tế trong phút cần trade/quote
+quan sát. Các claim venue và CI chung giữ cổng của chúng.
+[Cleanup ứng viên](../.maturin/next-07/broad-clock-ledger-fixes-001/candidate-acceptance/cleanup.json) ·
+[Cleanup native](../.maturin/next-07/broad-clock-ledger-fixes-001/rust/cleanup.json).

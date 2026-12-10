@@ -9,7 +9,7 @@ import numpy as np
 
 from ..core.event_chronology import first_passage_fraction, mark_boundary, risk_crossing_fraction
 from ..core.event import LIQ_INTRABAR, LIQ_AFTER_FUNDING, ORDER_STATUS_CANCELED
-from ..core.schema import OrderType
+from ..core.schema import OrderType, TimeInForce
 from ..core.event_chronology_contract import ChronologicalOHLCV1, expiry_ns
 from ..core.close_ingress import CloseIngressOHLCV1
 
@@ -48,6 +48,37 @@ def margin_allows_fill(owner, bar, symbol, delta, execution, fee, reduce_only):
     return bool(projected_equity >= projected_initial
                 and (reduction or projected_maintenance <= 0.0
                      or projected_equity > projected_maintenance))
+
+
+def replacement_has_full_quantity(owner, command, symbol):
+    """Check a FOK replacement at the point where it is already executable."""
+    if command.tif is not TimeInForce.FOK:
+        return True
+    touched, *_ = point_fill(
+        command.order_type, command.side.sign, command.price, command.trigger_price,
+        False, owner._chronology_prices[symbol], owner.slippage,
+    )
+    if not touched:
+        return True
+    from .chronological_capacity import available
+    from ..core.quantity_lattice import normalize_lot_quantity
+
+    remaining = available(owner, symbol)
+    if command.reduce_only:
+        positions = owner.strategy_inventory
+        entitled = (positions.quantity(command.strategy_id, symbol)
+                    if positions is not None and positions.enabled else owner.current_pos[symbol])
+        if entitled * command.side.sign >= 0.0:
+            return False
+        remaining = min(remaining, abs(entitled))
+    if remaining == np.inf:
+        return True
+    step = float(owner.constraints.qty_step[symbol])
+    requested = float(command.qty)
+    if step > 0.0:
+        remaining = normalize_lot_quantity(remaining, step)
+        requested = normalize_lot_quantity(requested, step)
+    return remaining >= requested
 
 
 def _order_crossings(owner, end):

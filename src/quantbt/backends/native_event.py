@@ -51,6 +51,7 @@ from ..core.event import (
     ORDER_TYPE_MARKET,
     ORDER_TYPE_STOP_LIMIT,
     ORDER_TYPE_STOP_MARKET,
+    REJECT_FOK_INSUFFICIENT_QUANTITY,
     REJECT_INSUFFICIENT_MARGIN,
     REJECT_INVALID_AMEND,
     REJECT_NONE,
@@ -85,9 +86,14 @@ from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUA
 from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
 from .native_event_chronological import (
     ChronologicalOHLCV1, check_risk, margin_allows_fill, point_fill,
-    process_bar as process_chronological_bar,
+    process_bar as process_chronological_bar, replacement_has_full_quantity,
 )
-from ..core.event_chronology_contract import EVENT_LIFECYCLE_V4_CHRONOLOGICAL,CHRONOLOGICAL_CONTRACT_IDS
+from ..core.event_chronology_contract import (
+    CHRONOLOGICAL_CONTRACT_IDS,
+    EVENT_LIFECYCLE_V4_CHRONOLOGICAL,
+    FOK_REPLACE_CAPABILITY,
+    requires_fok_replace_capability,
+)
 from ..core.close_ingress import CloseIngressOHLCV1
 from .native_reactive_window import ReactiveWindowV1, retain_partial_owner
 from ..core.native_event_promotion import NativeBackendPolicy
@@ -1460,7 +1466,7 @@ class _NativeEventReactiveSession:
                 )
             else:
                 aliases = tuple(alias for alias in dict.fromkeys((*target.aliases, command.order_id)) if alias)
-                if self.chronology is not None and not isinstance(self.chronology, CloseIngressOHLCV1):
+                if self.chronology is not None:
                     self._place_order(bar, command, "replace", aliases=aliases, replacing=target)
                     return
                 if self._parent_attachment_rejected(command, aliases):
@@ -1582,16 +1588,22 @@ class _NativeEventReactiveSession:
             self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
                         reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
             return None
+        parent = self.parent_outcomes.lookup(command.parent_order_id)
+        late_activation = (command.activation_policy is not OrderActivationPolicy.IMMEDIATE
+                           and parent is not None and self._parent_eligible(command, parent))
         if replacing is not None:
+            active_at_submission = command.activation_policy is OrderActivationPolicy.IMMEDIATE or late_activation
+            if active_at_submission and not replacement_has_full_quantity(
+                    self, command, self.symbol_to_col[command.symbol]):
+                self._event(bar, command, "reject", ORDER_STATUS_REJECTED,
+                            target_order_id=command.target_order_id, reject_code=REJECT_FOK_INSUFFICIENT_QUANTITY)
+                return None
             self._cancel_state(bar, replacing, "replace", ORDER_STATUS_CANCELED, command)
         admits_place(self,command,commit=True)
         admits_owned(self,command,commit=True)
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
             for alias in aliases:
                 self.inventory_order_owners[alias]=command.strategy_id
-        parent = self.parent_outcomes.lookup(command.parent_order_id)
-        late_activation = (command.activation_policy is not OrderActivationPolicy.IMMEDIATE
-                           and parent is not None and self._parent_eligible(command, parent))
         # V4 cancel scopes can match campaign/cycle/level metadata. Retention
         # must not strip facts that participate in financial order selection.
         stored_command = (_compact_score_command(command)
@@ -1897,8 +1909,11 @@ class _NativeEventReactiveSession:
         if self.chronology is not None:
             subject = command.order_id if event_name == "activate" else target_order_id or related_order_id or command.order_id
             target = self.id_to_order.get(subject)
-            if event_name == "reject" and command.action not in {OrderAction.PLACE, OrderAction.REPLACE}:
-                subject, lifecycle_status = None, "COMMAND_REJECTED"
+            if event_name == "reject":
+                if command.action in {OrderAction.PLACE, OrderAction.REPLACE}:
+                    subject, lifecycle_status = command.order_id, "REJECTED"
+                else:
+                    subject, lifecycle_status = None, "COMMAND_REJECTED"
             elif event_name in {"expire", "liquidate"}:
                 lifecycle_status = "EXPIRED" if event_name == "expire" else "LIQUIDATED"
             elif target is not None:
@@ -1926,6 +1941,8 @@ class _NativeEventReactiveSession:
                 chronology_detail['reject_reason']='CAPACITY_FILL_BELOW_MINIMUM_QUANTITY'
             if reject_code == 14:
                 chronology_detail['reject_reason']='LIQUIDATION_LATCHED_ORDINARY_EXECUTION_DISABLED'
+            if reject_code == REJECT_FOK_INSUFFICIENT_QUANTITY:
+                chronology_detail["reject_reason"] = "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"
             if reject_code == REJECT_INVALID_AMEND:
                 chronology_detail['reject_reason']='INVALID_REQUESTED_QUANTITY_AMENDMENT'
             if event_name == 'amend' and target is not None:
@@ -3702,6 +3719,8 @@ class NativeEventBackend:
         if chronology is not None:
             required.update(_CHRONOLOGY_RUST_CAPABILITIES)
             required.add("native_event_chronological_batch_v1")
+            if requires_fok_replace_capability(command_rows):
+                required.add(FOK_REPLACE_CAPABILITY)
         static_selection = resolve_native_event_backend(
             requested=self.config.native_backend,
             backend_policy=self.config.backend_policy,
