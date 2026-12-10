@@ -81,12 +81,22 @@ rejection. Rejected funding leaves its ID available for a corrected input
 later in the tape. After successful settlement, another use of the same ID
 is rejected as `DUPLICATE_FUNDING_EVENT` (12).
 
-After each mark, funding phase, and supplied-fill phase, the account checks the
-maintenance condition. A breach enters deterministic liquidation state,
+The account checks maintenance on each new mark, again after any pre-fill
+funding, and on the final close state after supplied fills and any post-fill
+funding. Supplied fills also undergo post-cost margin admission. A breach enters
+deterministic liquidation state,
 cancels/reserves no hidden exposure, and emits ordinary executable close fills
 in ascending symbol order at the observed mark. The terminal state is
 `LIQUIDATED` or `BANKRUPT`; subsequent user fills reject with
 `TERMINAL_LIQUIDATION`.
+
+At a close, maintenance on the newly observed mark runs before either
+funding phase. The phase selects entitlement relative to supplied fills.
+Funding booked before fills can itself cause liquidation before admission.
+`before_fills_at_close` requires a native companion advertising
+`fill_replay_mark_maintenance_first_v1`. Older companions used
+funding before the first maintenance check for that phase. Historical
+receipts retain their original ordering.
 
 ## Audit And Parity Evidence
 

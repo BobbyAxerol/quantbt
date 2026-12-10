@@ -276,9 +276,10 @@ def snapshot_state(
     report_ccy: str,
     label: str,
     timestamp_override_ns: Optional[int] = None,
+    unvalued_expiries: tuple[str, ...] = (),
 ) -> Dict:
     marks = snapshot_marks(tape, snapshot_idx)
-    equity = ledger.equity(
+    equity = np.nan if unvalued_expiries else ledger.equity(
         conversion_rates=conversion_rates,
         marks=marks,
         instruments=instruments,
@@ -292,6 +293,7 @@ def snapshot_state(
         ),
         "label": label,
         "equity": float(equity),
+        "unvalued_expiries": unvalued_expiries,
         "cash": dict(ledger.cash),
         "positions": {
             symbol: position.qty for symbol, position in ledger.positions.items()

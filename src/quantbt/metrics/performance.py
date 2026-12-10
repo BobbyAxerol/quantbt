@@ -639,6 +639,8 @@ def full_report(result: BacktestResult, trading_days: int = 365) -> Dict:
 
     positions = result.positions[[f"Position_{sym}" for sym in result.symbols]].to_numpy(dtype=np.float64)
     metadata = getattr(result, "metadata", None)
+    if isinstance(metadata, Mapping) and metadata.get("option_valuation_path_complete") is False and result.equity.hasnans:
+        raise ValueError("performance metrics require a complete valuation path; see valuation_status_report")
     report = compute_performance_metrics(
         timestamps=result.equity.index,
         equity=result.equity.to_numpy(dtype=np.float64),

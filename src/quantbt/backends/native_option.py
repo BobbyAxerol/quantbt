@@ -275,7 +275,7 @@ class NativeOptionBackend:
             timestamp_override_ns=int(tape.timestamp_ns[0]),
         ))
 
-        def record_margin(label, timestamp_ns, snapshot_idx):
+        def record_margin(label, timestamp_ns, snapshot_idx, unvalued_expiries):
             return _record_margin_state(
                 margin_timeline,
                 ledger=ledger,
@@ -287,11 +287,14 @@ class NativeOptionBackend:
                 reporting_currency=report_ccy,
                 label=label,
                 timestamp_override_ns=timestamp_ns,
+                unvalued_expiries=unvalued_expiries,
             )
 
-        def assess_maintenance(label, timestamp_ns, snapshot_idx):
+        def assess_maintenance(label, timestamp_ns, snapshot_idx, unvalued_expiries):
             nonlocal account_closed, liquidated
-            margin = record_margin(label, timestamp_ns, snapshot_idx)
+            margin = record_margin(label, timestamp_ns, snapshot_idx, unvalued_expiries)
+            if margin is None:
+                return
             audit = _maintenance_liquidation_if_needed(
                 ledger=ledger,
                 margin=margin,
@@ -312,7 +315,7 @@ class NativeOptionBackend:
             if audit.fills_with_fees:
                 applied_fills.extend(audit.fills_with_fees)
                 liquidated = True
-                record_margin(f"liquidation:{label}", timestamp_ns, snapshot_idx)
+                record_margin(f"liquidation:{label}", timestamp_ns, snapshot_idx, ())
 
         for timestamp_ns in timeline:
             snapshot_idx = _snapshot_index_at_or_before(tape, timestamp_ns)
@@ -329,8 +332,19 @@ class NativeOptionBackend:
                 )
                 settlements.append(settlement)
                 settlement_records.append(_settlement_provenance_record(event, instrument, fallback=False))
+            marks = _snapshot_marks(tape, snapshot_idx)
+            unvalued_expiries = tuple(sorted(
+                symbol for symbol, position in ledger.positions.items()
+                if not position.is_flat and symbol not in marks and timestamp_ns >= instrument_map[symbol].expiry_ns
+            ))
+            if unvalued_expiries and hedge_policy is not None:
+                raise OptionCapabilityError(
+                    "OPTION_HEDGE_VALUATION_UNAVAILABLE",
+                    "delta hedge requires complete valuation while expired positions await settlement",
+                    metadata={"symbols": unvalued_expiries, "timestamp_ns": timestamp_ns},
+                )
             if batch:
-                assess_maintenance("settlement_batch", timestamp_ns, snapshot_idx)
+                assess_maintenance("settlement_batch", timestamp_ns, snapshot_idx, unvalued_expiries)
 
             for package in packages_by_timestamp.get(timestamp_ns, ()):
                 pkg_result = execute_option_package(
@@ -344,6 +358,8 @@ class NativeOptionBackend:
                 if account_closed:
                     reason = "LIQUIDATED_ACCOUNT" if liquidated else "MAINTENANCE_CLOSEOUT_PENDING"
                     admitted = _reject_quoted_package(pkg_result, package, reason, report_ccy)
+                elif unvalued_expiries:
+                    admitted = _reject_quoted_package(pkg_result, package, "PENDING_SETTLEMENT_VALUATION_UNAVAILABLE", report_ccy)
                 else:
                     admitted = _admit_option_package(
                         package=package,
@@ -366,12 +382,12 @@ class NativeOptionBackend:
                     applied_fills.extend(admitted["fills_with_fees"])
                     for fill, _ in admitted["fills_with_fees"]:
                         quote_depth.consume(fill.metadata["option_row_index"], fill.side, fill.qty)
-                assess_maintenance(f"package:{package.package_id}", timestamp_ns, snapshot_idx)
+                assess_maintenance(f"package:{package.package_id}", timestamp_ns, snapshot_idx, unvalued_expiries)
 
             if batch or timestamp_ns in packages_by_timestamp:
-                record_margin("mark_to_market", timestamp_ns, snapshot_idx)
+                record_margin("mark_to_market", timestamp_ns, snapshot_idx, unvalued_expiries)
             else:
-                assess_maintenance("mark_to_market", timestamp_ns, snapshot_idx)
+                assess_maintenance("mark_to_market", timestamp_ns, snapshot_idx, unvalued_expiries)
             snapshots.append(
                 _snapshot_state(
                     tape,
@@ -382,6 +398,7 @@ class NativeOptionBackend:
                     report_ccy,
                     "mark_to_market",
                     timestamp_override_ns=timestamp_ns,
+                    unvalued_expiries=unvalued_expiries,
                 )
             )
 
@@ -417,14 +434,13 @@ class NativeOptionBackend:
                         "legacy_last_tape_settlement",
                     )
                 )
-        else:
-            _require_expired_positions_settled(ledger, instrument_map, int(tape.timestamp_ns[-1]))
-
         final_snapshot_idx = tape.snapshot_count - 1
         final_timestamp_ns = max(
             int(tape.timestamp_ns[-1]),
             max((int(event.timestamp_ns) for event in settlement_events_normalized), default=int(tape.timestamp_ns[-1])),
         )
+        if self.config.settlement_policy is OptionSettlementPolicy.EXPLICIT_EVENTS_ONLY:
+            _require_expired_positions_settled(ledger, instrument_map, final_timestamp_ns)
         margin = _record_margin_state(
             margin_timeline,
             ledger=ledger,
@@ -665,7 +681,24 @@ def _record_margin_state(
     reporting_currency: str,
     label: str,
     timestamp_override_ns: Optional[int] = None,
-) -> OptionMarginRequirement:
+    unvalued_expiries: tuple[str, ...] = (),
+) -> OptionMarginRequirement | None:
+    timestamp_ns = int(tape.timestamp_ns[snapshot_idx] if timestamp_override_ns is None else timestamp_override_ns)
+    if unvalued_expiries:
+        timeline.append({
+            "timestamp_ns": timestamp_ns,
+            "label": label,
+            "equity": np.nan,
+            "initial_margin": np.nan,
+            "maintenance_margin": np.nan,
+            "available_collateral": np.nan,
+            "margin_model": config.margin.model.value,
+            "venue_exact": None,
+            "maintenance_breached": None,
+            "valuation_status": "awaiting_expiry_settlement",
+            "unvalued_expiries": unvalued_expiries,
+        })
+        return None
     margin, equity = _margin_at_snapshot(
         ledger,
         tape,
@@ -678,9 +711,7 @@ def _record_margin_state(
     required = float(margin.initial_margin) + float(config.account.margin_buffer)
     timeline.append(
         {
-            "timestamp_ns": int(
-                tape.timestamp_ns[snapshot_idx] if timestamp_override_ns is None else timestamp_override_ns
-            ),
+            "timestamp_ns": timestamp_ns,
             "label": label,
             "equity": float(equity),
             "initial_margin": float(margin.initial_margin),
@@ -689,6 +720,8 @@ def _record_margin_state(
             "margin_model": margin.model.value,
             "venue_exact": bool(margin.venue_exact),
             "maintenance_breached": bool(equity < margin.maintenance_margin),
+            "valuation_status": "available",
+            "unvalued_expiries": (),
         }
     )
     return margin

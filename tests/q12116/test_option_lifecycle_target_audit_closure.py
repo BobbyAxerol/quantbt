@@ -209,6 +209,56 @@ def test_same_clock_expiries_and_untradable_residual(short_delay, reverse):
         assert report["fill_count"] == 0
 
 
+@pytest.mark.parametrize("prepared", (False, True))
+@pytest.mark.parametrize("side", (OrderSide.BUY, OrderSide.SELL))
+def test_sparse_quote_preserves_expiry_cash_and_receipt_without_certifying_nav(prepared, side):
+    gap = START + 7
+    receipt = START + 11
+    quotes = [_quote(START, LONG), _quote(START), _quote(gap), _quote(receipt)]
+    packages = [_package(START, "hold", LONG, side), _package(gap, "blocked"), _package(receipt, "resume")]
+    cache = None
+    if prepared:
+        cache = OptionPreparedRunCache.from_chain(
+            pd.DataFrame(quotes), OptionInstrumentRegistry.from_iterable((LONG, OPTION)),
+        )
+    result = _engine(quotes, packages, specs=(LONG, OPTION), prepared_cache=cache,
+                     settlements=[_event(receipt, LONG, source_clock=START+5, intrinsic=125.)])
+    stamp = pd.Timestamp(gap)
+    assert [(fill.symbol, fill.timestamp) for fill in result.fills] == [(LONG.symbol, START), (OPTION.symbol, receipt)]
+    assert result.fees.sum() == 0 and not result.liquidated
+    assert result.positions[f"Position_{LONG.symbol}"].tolist() == [side.sign, side.sign, 0.]
+    assert result.cash_report["USD"].tolist() == [1000.-100.*side.sign, 1000.-100.*side.sign, 900.+25.*side.sign]
+    assert np.isnan(result.equity.loc[stamp]) and np.isnan(result.closes.loc[stamp, f"Close_{LONG.symbol}"])
+    assert result.returns.iloc[1:].isna().all()
+    assert result.equity.iloc[-1] == 1000. + 25. * side.sign
+    assert result.settlements_report["cashflow"].tolist() == [125. * side.sign]
+    unavailable = result.metadata["valuation_status_report"].loc[stamp]
+    assert unavailable["status"] == "awaiting_expiry_settlement"
+    assert unavailable["unvalued_expiries"] == (LONG.symbol,)
+    gap_margin = result.metadata["margin_timeline_report"].query("timestamp_ns == @gap")
+    assert gap_margin["maintenance_breached"].isna().all() and gap_margin["maintenance_margin"].isna().all()
+    assert "PENDING_SETTLEMENT_VALUATION_UNAVAILABLE" in result.packages_report["reject_reason"].tolist()
+    with pytest.raises(ValueError, match="complete valuation path"):
+        result.full_report()
+    from quantbt.metrics.report_contracts import ReportingContractV1
+    from quantbt.metrics.reporting.adapters import account_from_completed
+
+    contract = ReportingContractV1(scope="full", unit="account_period", currency="USD",
+        baseline_equity=1000., baseline_time_ns=START, scope_end_ns=receipt, sampling="observed_bar",
+        annual_periods=365., equity_clock="bar_close")
+    with pytest.raises(LookupError, match="scope includes unavailable valuation"):
+        account_from_completed(result, contract, result_identity="options-gap", naive_timezone="UTC")
+
+
+def test_missing_live_mark_and_expired_position_without_receipt_still_fail_closed():
+    package = [_package(START, "hold", LONG)]
+    kwargs = dict(specs=(LONG, OPTION))
+    with pytest.raises(ValueError, match="missing mark for A-LONG"):
+        _engine([_quote(START, LONG), _quote(START+4)], package, **kwargs)
+    with pytest.raises(ValueError, match="OPTION_SETTLEMENT_EVENT_REQUIRED"):
+        _engine([_quote(START, LONG), _quote(START+7)], package, **kwargs)
+
+
 @pytest.mark.parametrize("runtime", ["reference", "numba", "rust"])
 def test_intrabar_funding_preserves_explicit_zero_event_identity(runtime):
     market = QuantBTEndpoint.intrabar_bracket_chronological(

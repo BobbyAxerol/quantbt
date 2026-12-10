@@ -90486,3 +90486,51 @@ source/wheel/sdist/ELF/HMD. Code sản phẩm, chứng nhận CI và parity venu
 giữ cổng nghiệm thu riêng.
 [Inventory](../.maturin/next-07/replay-basket-boundary-audit-004/inventory.json) ·
 [Cleanup](../.maturin/next-07/replay-basket-boundary-audit-004/cleanup.json).
+
+#### NEXT-07 · Đóng lỗi FillReplay, Basket và cutoff options · 2026-12-10
+
+**Goal và phạm vi duyệt.** Sửa năm mục trong
+[lượt rà đã tái hiện](#next07-replay-basket-boundary-audit-004) từ
+`180a6354c136ff6c22874faeba33a09e620f24ab`. Q121 sở hữu FillReplay và
+thứ tự maintenance, RI đọc receipt và valuation, OMA/Q121 sở hữu package,
+funding và options. Rà refs Q121 `95d4679`, RI `3000958`, OMA `26aaa56`,
+hội tụ `b9909e2`, MAC `f83590b` và dev `a443138`. Các nhánh này không
+có thay đổi ngoài merge base ở các file runtime giao nhau đã kiểm.
+Thứ tự tích hợp là native capability và replay, ingress package,
+rồi quyền định giá và báo cáo.
+[Guide Q121](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Plan audit R3](QUANTBT_INDEPENDENT_AUDIT_R3_REMEDIATION_PLAN_VI.md) ·
+[Inventory refs/budget](../.maturin/next-07/replay-basket-boundary-fixes-004/inventory.json).
+
+| Mục và owner | Exit đạt trên cả hai bản cài |
+| --- | --- |
+| **FillReplay · Q121/RI** | Typed fill/funding từ DataFrame ghim trục instrument. Hoán vị cùng tập được ánh xạ trước native, khác tập bị từ chối ở ingress. Ca có ID lớn kiểm audit receipt, compact, phí và vị thế. Tape mảng không khai trục giữ mã theo vị trí. Với nến HMD, cùng typed tape và mọi thứ tự giữ BTC cùng NAV **999,032912** (OKX) và **999,085864** (Binance). |
+| **Nautilus package · Q121/OMA** | Basket, Basis và Stat-arb áp dụng lot grid và minimum quantity/notional ở market IOC. Khi chân BTC không đủ điều kiện, chân ETH đủ điều kiện vẫn khớp theo best-effort. Trên lát HMD Binance, ca step **0,1** và min notional **1.000** đều chặn BTC, giữ đúng hai fill ETH và NAV **999,9985886** sau phí. Arbitrage ngoài market IOC từ chối yêu cầu lọc lượng chưa được hỗ trợ. |
+| **Funding package · Q121/OMA** | Basket và Basis/Stat-arb Nautilus chặn yêu cầu funding có hiệu lực trước khi nạp matcher, kể cả nguồn embedded. Route không phát sinh funding ghi chính sách đã áp dụng trong `run_config`. Ca rate 0 và tắt funding giữ fill như cũ. |
+| **Maintenance trước funding · Q121/OMA** | Sau mark **130**, cả hai pha đều thanh lý short tại **130**, funding sau thanh lý ghi **0**, NAV **20**, dù credit khai báo có thể nâng equity lên **33**. Kiểm có và không có fill đầu vào tại Close, so trace compact/audit và companion cũ. `before_fills_at_close` yêu cầu capability `fill_replay_mark_maintenance_first_v1`. |
+| **Options chờ settlement · OMA/Q121, RI đọc report** | Với quote thưa ở **t+7 ns**, vị thế long/short và cash giữ nguyên, valuation và margin ghi thiếu, lệnh mới bị chặn. Tại receipt **t+11 ns**, payoff **±125** được ghi một lần, với NAV **1.025/975** và không sinh liquidation từ mark thiếu. Direct và prepared cho cùng kết quả. Báo cáo metrics nhận diện đoạn NAV thiếu. Snapshot giữ yêu cầu đủ mark cho vị thế còn giao dịch. |
+
+**Nghiệm thu local · `LOCAL_PASS_SCOPED`.** Wheel trực tiếp và wheel
+dựng từ sdist trùng digest Core
+`520293627acf1a1c69d61061a7e5e40a570759404827c9e762be1e0b8aa8a39a`,
+cùng ELF `493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921`.
+Mỗi bản đạt **991/991** ca, gồm **34** ca mới, cùng **34** ca HMD.
+Rust FillReplay đạt **3/3** ca. Lượt đầu ghi một lỗi fixture vì thiếu
+`symbols=["X"]` khi giả lập companion cũ. Đã giữ log lượt đầu và chạy lại
+cả roster trên cùng artifact sau khi sửa fixture.
+[Qualification](../.maturin/next-07/replay-basket-boundary-fixes-004/qualification.json) ·
+[JUnit direct](../.maturin/next-07/replay-basket-boundary-fixes-004/candidate/direct-controls_confirmed.xml) ·
+[JUnit sdist](../.maturin/next-07/replay-basket-boundary-fixes-004/candidate/rebuilt-controls_confirmed.xml) ·
+[HMD](../.maturin/next-07/replay-basket-boundary-fixes-004/candidate/direct-hmd_identity.json) ·
+[Native tests](../.maturin/next-07/replay-basket-boundary-fixes-004/native-tests.log).
+
+**Budget và cleanup.** Một slot `primus-build`, hai cargo jobs, dự phòng
+5 GiB và 100.000 inode, trần 8 GiB tăng thêm. Lượt này giữ tối đa khoảng
+462,6 MiB trước cleanup. Đã kiểm lại **92** file chứng cứ, giữ source,
+wheel/sdist, ELF, log lỗi fixture và capture HMD. Thu hồi hai scratch,
+quan sát tăng **465.088.512 byte** và **7.387 inode** trống.
+Nợ còn ngoài scope là funding thực thi trên Nautilus close-bar và
+hedge tự động khi options thiếu mark. Hai đường này có guard công khai.
+CI và parity venue giữ cổng riêng.
+[Cleanup receipt](../.maturin/next-07/replay-basket-boundary-fixes-004/cleanup.json).

@@ -131,6 +131,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("financial_product_model_restatement_v3", true)?;
     values.set_item("financial_actual_clock_v2", true)?;
     values.set_item("fill_replay_event_receipts_v1", true)?;
+    values.set_item("fill_replay_mark_maintenance_first_v1", true)?;
     values.set_item("order_raw_correction_authority_v1", true)?;
     values.set_item("financial_bar_controller_actual_work_v1", true)?;
     values.set_item("native_event_chronological_step_v1", true)?;

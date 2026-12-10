@@ -4149,6 +4149,7 @@ class QuantBTEndpoint:
         idx = validate_datetime(idx)
         backend = _resolve_backend(self.config)
         if backend == "nautilus":
+            _require_no_nautilus_close_funding(self.config, data, "basket")
             frames, marks, volume_sources = _prepare_nautilus_close_bars(
                 data if closes is None else None, close_map, high_map, low_map, symbol_list, idx,
             )
@@ -4176,9 +4177,11 @@ class QuantBTEndpoint:
                     "package_target_units": plan.target_units,
                     "order_count_input": len(plan.orders),
                     "nautilus_bar_volume_source": volume_sources,
+                    "nautilus_funding_policy": "no_funding_postings",
                 },
                 valuation_closes=marks,
                 resolve_market_targets=True,
+                target_constraints=self._nautilus_package_quantity_rules(symbol_list),
             )
             result.metadata["engine"] = "nautilus_basket_package"
             self._store_result(result)
@@ -4255,6 +4258,7 @@ class QuantBTEndpoint:
         if backend == "nautilus":
             if not isinstance(spec, (BasisArbitrageSpec, StatArbPairSpec)):
                 raise NotImplementedError("Phase F Nautilus arbitrage supports BasisArbitrageSpec and StatArbPairSpec only")
+            _require_no_nautilus_close_funding(self.config, data, "arbitrage")
             result = self._run_nautilus_arbitrage(
                 spec=spec,
                 signal=sig,
@@ -4747,15 +4751,19 @@ class QuantBTEndpoint:
         else:
             raise NotImplementedError(f"Nautilus arbitrage does not support {type(spec).__name__}")
 
+        resolve_targets = all(
+            order.order_type is OrderType.MARKET and order.tif is TimeInForce.IOC for order in plan.orders
+        )
+        constraints = self._nautilus_package_quantity_rules(symbols)
+        if constraints and not resolve_targets:
+            raise NotImplementedError("Nautilus arbitrage quantity constraints require market IOC targets")
         result = self._run_nautilus_package_orders(
             data=bars,
             orders=plan.orders,
             symbols=symbols,
             valuation_closes=marks,
-            resolve_market_targets=all(
-                order.order_type is OrderType.MARKET and order.tif is TimeInForce.IOC
-                for order in plan.orders
-            ),
+            resolve_market_targets=resolve_targets,
+            target_constraints=constraints,
             params={
                 "arb_id": spec.arb_id,
                 "arb_type": spec.arb_type.value,
@@ -4764,6 +4772,7 @@ class QuantBTEndpoint:
                 "arbitrage_plan": plan,
                 "package_target_units": plan.target_units,
                 "nautilus_bar_volume_source": volume_sources,
+                "nautilus_funding_policy": "no_funding_postings",
                 **extra_metadata,
             },
         )
@@ -4822,24 +4831,11 @@ class QuantBTEndpoint:
             preserve_observations=True,
         )
         if backend == "nautilus":
-            from .contracts._shared import ContractError
             from .core.nautilus_liquidity import is_native_candle_profile
             from .adapters.nautilus.instruments import require_distinct_binance_perpetuals
 
             require_distinct_binance_perpetuals(symbol_list)
-            rate = self.config.funding_rate
-            embedded_funding = isinstance(data, dict) and any(
-                isinstance(frame, pd.DataFrame)
-                and {"funding_rate", "funding", "funding_event_mask", "funding_event"}.intersection(
-                    str(column).lower() for column in frame.columns
-                ) for frame in data.values()
-            )
-            if self.config.use_funding and (embedded_funding or (rate is not None and not (np.isscalar(rate) and rate == 0.0))):
-                raise ContractError(
-                    "NAUTILUS_PORTFOLIO_FUNDING_UNSUPPORTED", "funding_rate",
-                    "the close-bar adapter has no portfolio funding posting",
-                    action="Use a funding-capable portfolio backend or set use_funding=False",
-                )
+            _require_no_nautilus_close_funding(self.config, data, "portfolio")
             idx = validate_datetime(idx)
             native_reference = PortfolioBacktestEngine(
                 positions=pos_map,
@@ -4961,6 +4957,17 @@ class QuantBTEndpoint:
         )
         self._store_result(self.engine.result)
         return self.result
+
+    def _nautilus_package_quantity_rules(self, symbols):
+        config = self.config
+        constraints = build_quantity_constraints(
+            symbols, instruments=config.instruments, qty_step=config.qty_step, lot_size=config.lot_size,
+            slot_size=config.slot_size, min_qty=config.min_qty, min_notional=config.min_notional,
+        )
+        instrument_minimum = build_quantity_constraints(symbols, instruments=config.instruments).min_notional
+        minimum = np.maximum(np.maximum(constraints.min_notional, instrument_minimum), config.execution.min_order_notional)
+        constraints = replace(constraints, min_notional=minimum)
+        return constraints.as_dict() if constraints.enabled else None
 
     def _run_nautilus_package_orders(
         self, data, orders, symbols, params, *, valuation_closes=None,
@@ -6763,6 +6770,25 @@ def _frames_from_symbol_maps(close_map, high_map, low_map, symbols) -> FrameMap:
             index=close.index,
         )
     return frames
+
+
+def _require_no_nautilus_close_funding(config, data, route):
+    from .contracts._shared import ContractError
+
+    if not config.use_funding:
+        return
+    frames = data.values() if isinstance(data, dict) else (data,)
+    funding_columns = {"funding_rate", "funding", "funding_event_mask", "funding_event"}
+    embedded = any(isinstance(frame, pd.DataFrame)
+                   and funding_columns.intersection(str(column).lower() for column in frame.columns)
+                   for frame in frames)
+    rate = config.funding_rate
+    if embedded or (rate is not None and not (np.isscalar(rate) and rate == 0.0)):
+        raise ContractError(
+            f"NAUTILUS_{route.upper()}_FUNDING_UNSUPPORTED", "funding_rate",
+            f"the close-bar adapter has no {route} funding posting",
+            action=f"Use a funding-capable {route} backend or set use_funding=False",
+        )
 
 
 def _prepare_nautilus_close_bars(data, closes, highs, lows, symbols, idx):

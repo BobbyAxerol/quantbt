@@ -235,3 +235,54 @@ def test_nautilus_basket_unwinds_its_real_partial_ioc_instead_of_the_forecast():
     assert [row["submitted_signed_qty"] for row in result.metadata["resolved_market_targets"]] == [1., -.001]
     assert result.fees.sum() == pytest.approx(0.00003618)
     assert result.equity.iloc[-1] == pytest.approx(20_000.00096382, abs=1e-10)
+
+
+@pytest.mark.parametrize(("field", "threshold"), (("qty_step", 2.), ("lot_size", 2.), ("min_qty", 2.), ("min_notional", 150.)))
+def test_nautilus_basket_applies_per_leg_quantity_constraints(field, threshold):
+    pytest.importorskip("nautilus_trader")
+    from quantbt.adapters.nautilus import NautilusBackendConfig
+
+    index = pd.date_range("2026-02-01T06:00Z", periods=5, freq="h")
+    btc, eth = "BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"
+    endpoint = _endpoint_basket(
+        (btc, eth), 200., backend="nautilus", initial_capital=1000.,
+        nautilus_config=NautilusBackendConfig(bypass_risk=True), **{field: {btc: threshold}},
+    )
+    result = endpoint.backtest(
+        data={btc: _basket_market(index, [100., 100., 100., 130., 130.]), eth: _basket_market(index, 100.)},
+        signal=pd.Series([0., 1., 1., 0., 0.], index=index),
+    )
+    assert [(f.symbol, f.signed_qty) for f in result.fills] == [(eth, -1.), (eth, 1.)]
+    assert result.positions.iloc[-1].tolist() == [0., 0.]
+    assert result.equity.iloc[-1] == pytest.approx(1000. - result.fees.sum())
+
+
+@pytest.mark.parametrize("supply", ("scalar", "symbol_map", "embedded_event", "zero", "disabled"))
+def test_nautilus_basket_requires_funding_capability_before_dispatch(supply, monkeypatch):
+    from quantbt.adapters.nautilus import NautilusBacktestEngine
+    from quantbt.contracts._shared import ContractError
+
+    index = pd.date_range("2026-02-01T06:00Z", periods=5, freq="h")
+    symbol = "BTCUSDT-PERP.BINANCE"
+    data = _basket_market(index, 100.)
+    if supply == "embedded_event":
+        data["funding_event_mask"] = [False, False, True, False, False]
+    funding = {"scalar": .01, "symbol_map": {symbol: .01}, "disabled": .01}.get(supply, 0.)
+    endpoint = QuantBTEndpoint.basket(
+        basket=BasketSpec("funding", (BasketLegSpec(symbol, 1.),), 100.),
+        backend="nautilus", initial_capital=1000., use_funding=supply != "disabled", funding_rate=funding,
+    )
+    args = dict(data={symbol: data}, signal=pd.Series([0., 1., 1., 0., 0.], index=index))
+    if supply in ("zero", "disabled"):
+        pytest.importorskip("nautilus_trader")
+        result = endpoint.backtest(**args)
+        assert len(result.fills) == 2
+        assert result.metadata["run_config"]["funding"] == {
+            "use_funding": False, "funding_rate": None, "policy": "no_funding_postings",
+        }
+    else:
+        def unexpected(*args, **kwargs):
+            pytest.fail("funding request reached the matcher")
+        monkeypatch.setattr(NautilusBacktestEngine, "run_order_packages", unexpected)
+        with pytest.raises(ContractError, match="NAUTILUS_BASKET_FUNDING_UNSUPPORTED"):
+            endpoint.backtest(**args)

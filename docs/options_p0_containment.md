@@ -127,6 +127,16 @@ applied together before the maintenance check and new packages at that
 timestamp. An expired position awaiting settlement is ineligible for quote
 execution.
 
+For live positions a chain snapshot must include their marks. If a snapshot
+omits a mark for an expired, unsettled position, the ledger retains its cash
+and position until the settlement receipt. `valuation_status_report` records
+`awaiting_expiry_settlement` and the unvalued symbols. NAV, returns spanning
+the gap, and maintenance are unavailable at the affected clocks. New packages
+are rejected while valuation is unavailable, and automatic delta hedging
+requires a continuous valuation path. Settlement posts only at the explicit
+receipt. A run ending with an expired position still requires an explicit
+settlement under the default policy.
+
 The legacy `settle_expired=True` alias maps to
 `legacy_last_tape_mark_research`. It is retained for compatibility, but result
 metadata and `settlements_report` record:

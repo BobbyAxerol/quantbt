@@ -49,6 +49,8 @@ def account_from_completed(result, contract, *, result_identity, profile="comple
     timestamps, marks = times.asi8, equity.to_numpy()
     if not selected.all():
         timestamps, marks = timestamps[selected], marks[selected]
+    if (getattr(result, "metadata", None) or {}).get("option_valuation_path_complete") is False and not np.isfinite(marks).all():
+        raise LookupError("scope includes unavailable valuation; see valuation_status_report")
     timestamps = frozen_array(timestamps, np.int64, integer=True)
     marks = frozen_array(marks, np.float64)
     validate_account_path(timestamps, marks)

@@ -236,6 +236,22 @@ def test_nautilus_arbitrage_keeps_observed_volume_and_matches_direct_adapter(fam
 
 
 @pytest.mark.parametrize("family", ("basis", "stat"))
+@pytest.mark.parametrize(("field", "threshold"), (("qty_step", 20.), ("min_qty", 12.), ("min_notional", 1200.)))
+def test_nautilus_arbitrage_keeps_the_eligible_leg_when_quantity_is_filtered(family, field, threshold):
+    pytest.importorskip("nautilus_trader")
+    index, data, original, config = _nautilus_arb_fixture(family)
+    spec = original.config.arbitrage_spec
+    endpoint = QuantBTEndpoint.arbitrage(
+        spec.arb_type.value, spec, backend="nautilus", initial_capital=5000., use_funding=False,
+        nautilus_config=config, **{field: {BTC: threshold}},
+    )
+    result = endpoint.backtest(data=data, signal=pd.Series([0., 1., 1., 0., 0.], index=index))
+    assert [(fill.symbol, fill.signed_qty) for fill in result.fills] == [(ETH, -11.), (ETH, 11.)]
+    assert result.positions.iloc[-1].tolist() == [0., 0.]
+    assert result.equity.iloc[-1] == pytest.approx(5000. - result.fees.sum())
+
+
+@pytest.mark.parametrize("family", ("basis", "stat"))
 def test_nautilus_arbitrage_defers_sparse_bars_and_returns_a_flat_result(family):
     pytest.importorskip("nautilus_trader")
     index, data, endpoint, _ = _nautilus_arb_fixture(family)

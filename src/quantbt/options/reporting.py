@@ -71,7 +71,8 @@ def build_option_result(
     equity = pd.Series(
         [snap["equity"] for snap in snapshots], index=index, name="equity"
     )
-    returns = equity.pct_change().replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    returns = equity.pct_change(fill_method=None).replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    returns = returns.mask(equity.isna() | equity.shift().isna())
     if len(returns):
         returns.iloc[0] = equity.iloc[0] / account.initial_capital - 1.0
 
@@ -98,6 +99,15 @@ def build_option_result(
         index=equity.index,
         columns=[f"Close_{symbol}" for symbol in symbols],
     ).ffill()
+    unvalued_expiries = [snap["unvalued_expiries"] for snap in snapshots]
+    for stamp, unvalued in zip(index, unvalued_expiries, strict=True):
+        if unvalued:
+            closes.loc[stamp, [f"Close_{symbol}" for symbol in unvalued]] = np.nan
+    valuations = pd.DataFrame(
+        {"status": ["awaiting_expiry_settlement" if symbols else "available" for symbols in unvalued_expiries],
+         "unvalued_expiries": unvalued_expiries},
+        index=index,
+    )
     cash_report = _cash_report(snapshots, equity.index)
     marks_report = _marks_report(tape)
     greeks_report = _greeks_report(tape)
@@ -170,6 +180,7 @@ def build_option_result(
             "settlements_report",
             "margin_report",
             "margin_timeline_report",
+            "valuation_status_report",
             "liquidation_report",
             "accounting_reconciliation",
             "attribution_report",
@@ -186,6 +197,8 @@ def build_option_result(
         "settlements_report": settlements_report,
         "margin_report": margin.detail_report,
         "margin_timeline_report": margin_timeline_report,
+        "valuation_status_report": valuations,
+        "option_valuation_path_complete": not any(unvalued_expiries),
         "liquidation_report": liquidation_report,
         "accounting_reconciliation": accounting_reconciliation,
         "attribution_report": attribution_report,

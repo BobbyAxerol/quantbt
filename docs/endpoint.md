@@ -1099,6 +1099,10 @@ event. `funding_phase` is either `before_fills_at_close` or
 For reusable typed tapes rather than DataFrames, import
 `FillReplayTapeV2` and `FundingReplayTapeV2` directly from `quantbt`. Use
 integer columns or canonical decimal text for large event IDs and sequences.
+Tapes produced by `from_frame` bind the declared symbol universe. The
+endpoint preserves instrument identity when the same symbols are reordered
+and rejects an incompatible universe for a nonempty bound tape. Low-level
+typed array constructors without a symbol axis use positional codes.
 With a matching native companion, audit results include
 `fill_replay_event_receipts_v1`, which joins each supplied fill or funding
 decision to the canonical trace using its exact input identity.
@@ -2320,6 +2324,11 @@ result = QuantBTEndpoint.basket(
 
 The route compiles `BasketSpec` into explicit per-leg market `OrderIntent`
 packages, preserving `basket_id`, target units, and package metadata for audit.
+Market IOC targets apply the declared lot grid, minimum quantity and minimum
+notional before submission, along with the instrument's native grid. The
+close-bar Nautilus Basket and Basis/Stat-arb routes reject funding requests
+that require postings. Their result metadata records the applied no-funding
+policy. Use a funding-capable backend when the study requires funding.
 Native basket remains the faster research path.
 
 ```python

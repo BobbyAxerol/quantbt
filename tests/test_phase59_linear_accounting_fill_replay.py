@@ -327,6 +327,37 @@ def test_phase59_funding_phase_changes_only_the_declared_close_boundary_position
     assert after.equity.iloc[-1] == pytest.approx(before.equity.iloc[-1] - 1.0)
 
 
+@pytest.mark.parametrize("phase", ("before_fills_at_close", "after_fills_at_close"))
+@pytest.mark.parametrize("input_fill", (False, True))
+def test_mark_breach_liquidates_before_funding_even_when_the_credit_would_rescue(phase, input_fill):
+    marks = [[100.], [130.]]
+    fills = [ReplayFillV2(0, 0, 1, 0, -1., 100., 0.)]
+    if input_fill:
+        fills.append(ReplayFillV2(1, 0, 3, 0, 1., 128., 0.))
+    funding = [ReplayFundingV2(1, 1, 2, 0, .1)]
+    result = _run_rust_v2(
+        marks=marks, symbols=("BTC",), fills=fills, funding=funding, initial_capital=50.,
+        leverage=10., maintenance_ratio=.2, contract_sizes=(1.,), funding_phase=phase,
+    )
+    assert result.liquidated and result.equity.iloc[-1] == 20.
+    assert result.positions.iat[-1, 0] == result.funding.sum() == 0.
+    trace = result.metadata["canonical_trace_v2"].rows
+    liq, = (row for row in trace if row.event_kind is CanonicalEventKindV2.LIQUIDATION_FILL)
+    bill, = (row for row in trace if row.event_kind is CanonicalEventKindV2.FUNDING_APPLIED)
+    assert liq.price == 130. and liq.cash_after == bill.cash_before == bill.cash_after == 20.
+    assert liq.sequence < bill.sequence
+    assert result.metadata["mark_maintenance_order"] == "before_funding_and_fills"
+    receipts = result.metadata["fill_replay_event_receipts_v1"].rows
+    assert sum(r.input_kind == "fill" and not r.accepted for r in receipts) == input_fill
+    compact = QuantBTEndpoint.fill_replay(
+        accounting_backend="rust_v2", initial_capital=50., leverage=10., maintenance_ratio=.2,
+        funding_phase=phase, report_level="minimal",
+    ).backtest(data=_frame(_index(2), [100., 130.]), symbols=["BTC"],
+               fill_replay=_fill_frame(fills, ("BTC",)), funding_replay=_funding_frame(funding, ("BTC",)))
+    assert compact.metadata["trace_fingerprint"] == result.metadata["trace_fingerprint"]
+    pd.testing.assert_series_equal(compact.equity, result.equity)
+
+
 def test_phase59_endpoint_result_keeps_normal_metrics_surface_and_rejects_open_bar_labels() -> None:
     index = _index(2)
     frame = _frame(index, [100.0, 101.0])
