@@ -90053,3 +90053,63 @@ claim theo path khai báo. Thứ tự thực tế trong phút cần trade/quote
 quan sát. Các claim venue và CI chung giữ cổng của chúng.
 [Cleanup ứng viên](../.maturin/next-07/broad-clock-ledger-fixes-001/candidate-acceptance/cleanup.json) ·
 [Cleanup native](../.maturin/next-07/broad-clock-ledger-fixes-001/rust/cleanup.json).
+
+<a id="next07-post-dual-touch-contract-review"></a>
+
+#### NEXT-07 · Rà rộng hợp đồng lệnh, portfolio và quyền hạch toán
+
+**Goal.** Tìm sai lệch còn lại có thể đổi fill, phí, funding, ký quỹ,
+vị thế, NAV hoặc cách kết quả giải thích một quyết định. Dùng fixture
+tổng hợp nhỏ với ca đối chứng đủ điều kiện và ca chỉ đổi một dữ kiện.
+Bằng chứng QA neo vào hợp đồng mô phỏng của route đã chọn.
+[Guide Q121 §§07–13](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-07) ·
+[Guide OMA](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md) ·
+[Guide BAR1M/hedge](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md) ·
+[Options mô phỏng](../docs/options_p0_containment.md#margin-and-liquidation) ·
+[Ownership](../docs/architecture/execution-plan.md#ownership-boundaries).
+
+**Checkpoint.** Source `fbbca6f3c1b5712acc603234e6bafee69a82daf2`,
+tree `e81036578effaa0145c91f9272b0cff955972c42`. Đối chiếu Q121
+`95d4679`, RI `3000958`, OMA `26aaa56` và MAC `f83590b`.
+Q121 sở hữu lifecycle, input funding và margin mô phỏng. OMA sở hữu
+route Nautilus và giới hạn của profile thực thi. MAC dùng chung quyền
+sizing, hạn mức vào lệnh và lý do từ chối ở portfolio. RI đọc
+provenance phí/funding, cutoff và báo cáo từ owner đã thực thi.
+Thứ tự tích hợp đề xuất là sửa owner sinh quyết định và ledger trước,
+rồi nghiệm thu adapter và reader chịu ảnh hưởng trên lineage NEXT-07.
+[Inventory, refs và merge base](../.maturin/next-07/post-dual-touch-contract-review-001/inventory.json).
+
+| Mức và owner | Sai lệch đã tái hiện | Exit để đóng |
+| --- | --- | --- |
+| **P1 · REPLACE FOK · OMA/Q121** | V4/V5 Python và Rust retire TP tại ingress. Lệnh ưu tiên cùng điểm dùng hết capacity sau phép kiểm của lệnh thay thế, rồi FOK bị hủy. Còn long 1, NAV `9.989,70` so với TP khớp `130` và NAV `10.029,57`. Với ngưỡng notional hoặc thiếu IM, journal ghi hủy lệnh cũ trước reject `8` hoặc `1`, NAV `9.969,88` so với `10.009,75`. [Nguồn qty](../src/quantbt/backends/native_event_chronological.py#L53) · [Journal](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/direct-events.json) | Chốt REPLACE FOK theo quyền thực thi của lệnh trong hàng ưu tiên và toàn bộ admission tại điểm khớp. Reject giữ TP, alias, reserve và ledger cũ. Kiểm FOK đủ/thiếu capacity, min notional, post-cost margin, IOC, parent và restore. |
+| **P1 · Funding trên DataFrame · Q121/RI** | Cùng DataFrame chứa rate `1%` và event mask tại 08:00, cùng fill, position, fee và multiplier 10. Route direct ghi funding 0. Handle prepared và rate khai rõ ghi có `11` ở V4, ghi nợ `22` ở V5. [Hạ đầu vào](../src/quantbt/preparation/native_event.py#L372) · [Đối chứng hai clock](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/rebuilt-events.json) | Bind nguồn funding ngay tại ingress hoặc trả lỗi có lý do cho nguồn ngoài profile. Kiểm raw/prepared, clock của event, xung đột config, funding off, fill đảo phía và APF. |
+| **P1 · Basis atomic Nautilus · OMA/Q121 Arb** | Package khai `ATOMIC_ALL_OR_NONE`, yêu cầu `+2/-2`. Chân sau chỉ có quyền khớp `0,05` nhưng chân đầu giữ `+2`, NAV `1.099,906`. Ca vốn `1.000`, leverage khai 1, còn mở cả chân notional `300.000`. Hai route atomic native giữ flat khi thiếu margin, NAV `1.000`. Ca đủ thanh khoản và vốn khớp đủ hai chân. [Dispatcher](../src/quantbt/endpoint.py#L4686) · [Fill và report](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/direct-portfolios-final.json) | Chỉ nhận yêu cầu atomic khi owner có commit chung cho các chân, capacity, fee và margin. Route thiếu khả năng trả lỗi có cấu trúc trước execution. Kiểm leg 2 partial, reject, hai phía đủ và NAV qua kỳ giữ vị thế. |
+| **P1 · Portfolio Nautilus · OMA/MAC/Q121** | Route close-bar nhận target 1 lot và vẫn ghi khớp `1 @100` khi khai `qty_step=2` hoặc `min_notional=150`. Native và legacy portfolio giữ flat. Bật funding `1%` qua settlement vẫn cho NAV Nautilus `999,964` và trường funding rỗng, trong khi report mang `use_funding=True` và run đối chứng native ghi nợ `1`. [Tạo reference](../src/quantbt/endpoint.py#L4825) · [Đối chứng chi phí](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/rebuilt-portfolios-final.json) | Truyền cùng ràng buộc market/lot vào admission hoặc từ chối cấu hình ngoài capability. Phân biệt funding được yêu cầu và thực sự dùng. Kiểm size 1/2, min notional, tài khoản flat, funding bật/tắt và báo cáo so sánh. |
+| **P1 · Margin options mô phỏng · Q121/OMA** | Với short inverse 1 lot, underlying USD `100.000`, sàn `1%` và shock 0, `scenario_pm_approx` cho IM `100.000.000 USD` thay vì `1.000 USD`. Lỗi quy đổi floor dùng FX premium trên giá underlying vốn đã ở USD. Standard inverse và scenario linear đều cho `1.000`. Với long đã có đủ tiền trả premium `10`, `standard_venue_approx` đưa IM lên `15.010` khi bật rate dành cho short, từ chối lệnh với vốn `100`. [Formula floor](../src/quantbt/options/margin.py#L327) · [Đối chứng option](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/direct-options-verified.json) | Giữ tiền quote cho floor và quy đổi đúng một lần sang reporting currency. Áp floor short cho phía short, giữ chính sách premium long của model. Kiểm model approximate, quote/premium/reporting khác nhau, cash sau fill, native endpoint và trạng thái margin. |
+| **P1 · Clock liquidation options · Q121** | Hàm SDK `liquidate_option_positions` chấp nhận quote ở `t3/t4` cho quyết định tại `t2`. Chỉ đổi bid tương lai `4 → 1` làm cash đã ghi tại `t2` đổi `94 → 91`. Quote ở `t1` là đối chứng hợp lệ. [Hàm liquidate](../src/quantbt/options/margin.py#L185) · [Clock trên fill](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/rebuilt-options-verified.json) | Xác nhận quote đã khả dụng tại decision trước định giá hoặc thay đổi ledger. Kiểm cùng tick, quote tương lai, atomic refusal và đọc lại proof clock. Biên nhận hiện tại kiểm hàm SDK cô lập. |
+| **P2 · Provenance phí Nautilus · OMA/RI** | Candle V2 trả phí actual `0,039` nhưng `run_config` ghi `legacy_fee` và `1%` one-way khi người gọi khai mức đó. Candle V1 cùng fill gắn đúng bảng maker/taker native. Portfolio close-bar cũng ghi source phí cấu hình trong khi actual round trip 1 lot @100 thu `0,036`. [Sync config](../src/quantbt/endpoint.py#L5117) · [Phí thực và metadata](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/direct-provenance.json) | Báo nguồn và rate native thực sự áp dụng cho từng profile, giữ phí yêu cầu riêng trong provenance. Kiểm cùng fill qua V1/V2, portfolio, JSON và báo cáo đọc lại. |
+| **P2 · Lý do từ chối portfolio · Q121/MAC/RI** | `market_neutral` đúng khi từ chối mở một phía do chân B bị lượng tử hóa về 0. Với vốn `10.000`, leg A chỉ cần IM `20`, report lại ghi `POST_COST_MARGIN`. Khi giảm step B về 1, hai phía nhận `+1/-1`. [Bộ dựng lý do](../src/quantbt/backends/portfolio_reports.py#L172) · [Report thử](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/rebuilt-provenance.json) | Đưa lý do thực từ bước chọn rebalance vào report. Kiểm cùng case với thiếu margin thật, min qty/notional, non-tradable và rollup APF/WFO. |
+
+**Exit audit · `AUDIT_REPRODUCED_REMEDIATION_OPEN`.** Hai wheel trùng
+Core SHA và cùng native ELF của `fbbca6f`. **41 nhóm probe** cho cùng
+kết quả theo từng vai trò. **241 ca đối chứng mỗi wheel** đạt, gồm BAR1M
+funding theo episode, hedge pool và checkpoint, partial closeout,
+Binance/OKX margin, FOK/chase, lineage APF và cutoff QMS.
+[Biên nhận tổng hợp](../.maturin/next-07/post-dual-touch-contract-review-001/review.json) ·
+[JUnit direct](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/direct-controls.xml) ·
+[JUnit sdist](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/rebuilt-controls.xml).
+
+**Next act.** Trình một gói sửa tám nhóm theo bảng, chốt lifecycle,
+funding và các cổng admission trước, tiếp theo là reader. Exit gói
+sửa gồm oracle bị đổi, ca đối chứng giữ nguyên, cùng wheel/sdist trên
+ELF exact, rollback và cleanup. Chọn cổng CI sau khi gói sửa có SHA/tree
+và các biên nhận của route chịu ảnh hưởng. Các hồ sơ venue, paper/live
+và signoff riêng dùng scope gốc.
+
+**Budget và cleanup.** Tái dùng artifact, cài offline. Một slot
+`primus-build`, hai consumer tối đa, một thread số mỗi probe, 180 giây
+mỗi probe. Budget tăng 512 MiB và giữ 5 GiB cùng 100.000 inode. RSS đỉnh
+562.960 KiB. Thu hồi **60.321.792 byte** và **2.273 inode**, kiểm lại
+75 tệp, hash artifact và source. Giữ lượt probe đầu dừng khi đọc cột
+`status` của bảng rỗng cùng biên nhận chạy lại.
+[Cleanup](../.maturin/next-07/post-dual-touch-contract-review-001/baseline/cleanup.json).
