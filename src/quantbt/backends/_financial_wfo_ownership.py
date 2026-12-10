@@ -7,10 +7,10 @@ _LIVE_ACTORS = WeakValueDictionary()
 _ACTOR_LOCK = Lock()
 
 
-def claim_financial_wfo_actor(actor):
+def claim_financial_wfo_actor(actor, *, callback="on_order_event"):
     """Claim one fresh actor, without retaining its callback or execution state."""
-    if not callable(getattr(actor, "on_order_event", None)):
-        raise TypeError("financial WFO callback must implement on_order_event")
+    if not callable(getattr(actor, callback, None)):
+        raise TypeError(f"financial WFO callback must implement {callback}")
     identity = id(actor)
     with _ACTOR_LOCK:
         if _LIVE_ACTORS.get(identity) is actor:

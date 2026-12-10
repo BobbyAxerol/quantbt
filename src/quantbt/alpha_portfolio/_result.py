@@ -56,6 +56,19 @@ class AlphaPortfolioResult:
             raise ContractError("UNKNOWN_ALPHA", "alpha", "alpha is absent from this run")
         return self._alphas[alpha_id]
 
+    @property
+    def account_observation_digest(self) -> str:
+        """Native valuation and flow revision for a bound APF manifest."""
+        from ._research_evidence import account_observation_digest
+
+        return account_observation_digest(self)
+
+    def to_account_evidence(self, *, spec, manifest):
+        """Read the retained full-account path through the existing APF contract."""
+        from ._research_evidence import account_evidence
+
+        return account_evidence(self, spec=spec, manifest=manifest)
+
     def export_attribution(self, path: str | Path) -> None:
         """Export exact owner IDs and native integer counts as decimal strings."""
         payload = {

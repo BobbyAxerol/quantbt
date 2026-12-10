@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from base64 import b64decode, b64encode
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from fractions import Fraction
 from math import ceil
 
 from ..backends._financial_callback import dispatch_callback
+from ..backends._financial_wfo_ownership import claim_financial_wfo_actor
 from ..backends.financial_order_adapter import FinancialOrderContext
 from ..contracts._shared import ContractError, canonical_json, content_digest, strict_json
 from ..contracts.numeric import checked_count
@@ -136,6 +137,34 @@ class AlphaPortfolioEndpoint:
         bound, _, _ = self._prepare()
         return bound.manifest
 
+    def with_parameters(self, changes):
+        """Bind candidate overrides by literal ('alpha', id, parameter) or ('capital', parameter)."""
+        if type(changes) is not tuple:
+            raise ContractError("INVALID_PARAMETER_PATH", "parameters", "use immutable path/value pairs")
+        alphas = {alpha.id: alpha for alpha in self.spec.alphas}
+        capital = self.spec.capital_policy
+        seen = set()
+        for entry in changes:
+            if type(entry) is not tuple or len(entry) != 2:
+                raise ContractError("INVALID_PARAMETER_PATH", "parameters", "expected a path and candidate value")
+            path, value = entry
+            if type(path) is not tuple or any(type(part) is not str or not part for part in path):
+                raise ContractError("INVALID_PARAMETER_PATH", "parameters", "paths are tuples of literal names")
+            if path in seen:
+                raise ContractError("DUPLICATE_PARAMETER_PATH", "parameters", "a candidate path may be set once")
+            seen.add(path)
+            if len(path) == 2 and path[0] == "capital":
+                capital = replace(capital, params={**capital.params, path[1]: value})
+                self.registry.resolve(capital, "capital")
+            elif len(path) == 3 and path[0] == "alpha" and path[1] in alphas:
+                alpha = alphas[path[1]]
+                strategy = replace(alpha.strategy, params={**alpha.strategy.params, path[2]: value})
+                self.registry.resolve(strategy, "strategy", path=alpha.id)
+                alphas[alpha.id] = replace(alpha, strategy=strategy)
+            else:
+                raise ContractError("INVALID_PARAMETER_PATH", "parameters", "path must name a bound alpha or the capital policy")
+        return replace(self, spec=replace(self.spec, alphas=tuple(alphas.values()), capital_policy=capital))
+
     def begin(self, *, checkpoint: AccountCheckpoint | None = None) -> AlphaPortfolioRun:
         return AlphaPortfolioRun(*self._prepare(), checkpoint=checkpoint)
 
@@ -145,11 +174,17 @@ class AlphaPortfolioEndpoint:
                 pass
             return run.finish()
 
+    def _backtest_wfo(self, periods, work) -> AlphaPortfolioResult:
+        with AlphaPortfolioRun(*self._prepare(), checkpoint=None, periods=periods, work=work) as run:
+            while run.advance() is not None:
+                pass
+            return run.finish()
+
 
 class AlphaPortfolioRun:
     """Step the original native owner, using private, owner-local callback views."""
 
-    def __init__(self, bound, schedules, budgets, *, checkpoint):
+    def __init__(self, bound, schedules, budgets, *, checkpoint, periods=(), work=None):
         self._bound = bound
         self._schedules = schedules
         self._budget_by_symbol = budgets
@@ -166,6 +201,13 @@ class AlphaPortfolioRun:
         self._policy_callback = getattr(self._policy, "on_capital_frontier", None)
         if not self._static and not callable(self._policy_callback):
             raise ContractError("UNSUPPORTED_CAPITAL_POLICY", "capital_policy", "expected static allocation or a typed capital callback")
+        self._periods = periods
+        self._work = work
+        if periods:
+            for actor in self._actors.values():
+                claim_financial_wfo_actor(actor)
+            if not self._static:
+                claim_financial_wfo_actor(self._policy, callback="on_capital_frontier")
         self._authorized = tuple(self._actors)
         self._seeds = {alpha: int(content_digest((bound.manifest.seed, alpha))[:16], 16) for alpha in self._authorized}
         self._sequences = dict.fromkeys(self._authorized, 0)
@@ -195,6 +237,8 @@ class AlphaPortfolioRun:
             frontier.account.received_at, frontier.account.decision_id, self._capital.controller.view(),
             frontier.committed.resources,
         )
+        if self._work is not None:
+            self._work.callback()
         returned = self._policy_callback(context)
         if returned is None:
             return ()
@@ -210,6 +254,11 @@ class AlphaPortfolioRun:
             if frontier is None:
                 return None
             account = frontier.account
+            if self._periods and not any(
+                window.first_action_at_ns <= account.received_at < window.closing_at_ns for window in self._periods
+            ):
+                self._capital.submit((), expected=frontier)
+                return account
             capital = self._capital.controller.view()
             actions = self._capital_intents(frontier)
             if actions:
@@ -242,7 +291,7 @@ class AlphaPortfolioRun:
                     self._bound.spec.accounts[0].cash_quantum,
                 )
                 context = AlphaOrderContext(view, command_capacity, capital=scoped, seed=self._seeds[alpha])
-                returned = dispatch_callback(actor, self._callbacks[alpha], context, None)
+                returned = dispatch_callback(actor, self._callbacks[alpha], context, self._work)
                 commands = context._finished_commands(returned)
                 for row in commands:
                     if row.action == "place" and not row.reduce_only:

@@ -103,13 +103,18 @@ def execute_financial_window(config, window):
             if invocation is not None:
                 invocation.bind_request(identity)
         strategy = None if execution.strategy_factory is None else execution.strategy_factory()
+        periods = tuple(child.period for child in window.parts) if window.parts else (window.period,)
         if strategy is not None:
             claim_financial_wfo_actor(strategy)
-            periods = tuple(child.period for child in window.parts) if window.parts else (window.period,)
             strategy = _PermittedFinancialCallbacks(strategy, periods)
         if work is not None:
             work.set_phase("execution")
-        result = execute_financial_wfo_account(QuantBTEndpoint(config), execution.request, strategy=strategy)
+        if execution.portfolio is None:
+            result = execute_financial_wfo_account(QuantBTEndpoint(config), execution.request, strategy=strategy)
+        else:
+            result = execute_financial_wfo_account(
+                QuantBTEndpoint(config), execution.request, portfolio=execution.portfolio, periods=periods, work=work,
+            )
         plan = request.observation_plan
         if work is not None:
             work.set_phase("measurement")
