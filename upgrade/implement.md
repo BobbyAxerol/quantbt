@@ -86677,7 +86677,7 @@ P00 mở sau khi review exit của [goal NEXT-07](#next-07-oma-wfo-ri-debt-goal)
 và duyệt phạm vi P00. P00 đã đạt [kiểm kỹ thuật ngày 10/12](#mac-v05-p00-approved-intake-20261210)
 và được Bobby duyệt ma trận. P01-01–05 ở `REVIEWED_EXIT` trên runtime
 `8e56e2a`. Bobby đã duyệt P02–P06 trong Goal `mac-v05-standalone-gate-s`.
-P02 đạt local và P03 đang thực hiện. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
+P02–P03 đạt local và P04 đang thực hiện. P07–P14 ở `PLAN_ONLY`. Các kết quả kế
 thừa giữ trạng thái, route và artifact đã chạy. Review exit trước khi
 mở phase phụ thuộc.
 
@@ -87175,6 +87175,15 @@ corresponding contract. Rebind CAU-13 registered tape, giữ raw tape
 `caller_supplied`, kiểm actual backend và equality theo từng event.
 [Guide P03](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#9-p03--single-instrument-execution-chronology-and-intrabar) ·
 [V4/V5](../docs/ohlcv_execution.md) · [CAU](../docs/upgrades/q121-16/CAUSAL_PUBLIC_TAPES_REPORT.md).
+
+**Kết quả P03 · 10/12/2026.** P03-01–05 đạt local trên core/ELF P02,
+test SHA `91bf7b3`, **511/511 ca mỗi vai trò**. V4 thực thi tại TP110
+hoặc SL90 theo đường đã khai. BAR1M suffix kiểm tick đủ điều kiện đầu
+tiên sau trigger là 111 hoặc 89, posting tại seal và receipt +20 ns.
+V2, V3 retirement, V5, cold restore và prefix đều có ca kiểm. Giữ log
+của oracle ban đầu dự đoán sai giá đỉnh/đáy, sau đó đối chiếu quy tắc
+biên mở của child. Cleanup thu hồi 65.499.136 byte.
+[Review P03](../docs/upgrades/mac-v0.5/p03/phase_review.md) · [Receipt P03](../docs/upgrades/mac-v0.5/p03/receipt.json).
 
 <a id="mac-v05-p04"></a>
 
