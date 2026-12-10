@@ -37,10 +37,14 @@ from .core.preprocessor import (
     validate_datetime,
     make_funding_mask,
     prepare_funding,
-    align_series,
+    align_portfolio_targets,
     build_market_arrays,
 )
-from .core.constraints import build_quantity_constraints, quantize_target_units_matrix
+from .core.constraints import (
+    build_quantity_constraints,
+    quantize_target_units_matrix,
+    resolve_contract_multipliers,
+)
 from .core.schema import InstrumentSpec
 from .metrics.performance import full_report
 from .core.types import BacktestResult
@@ -159,7 +163,9 @@ class MultiSymbolPortfolio:
             return v if isinstance(v, dict) else {s: (default if v is None else v) for s in self.symbols}
 
         default_cs       = cfg["contract"]
-        self.cs          = _per_sym(contract_size, default_cs)
+        self.cs          = resolve_contract_multipliers(
+            self.symbols, contract_size, instruments, default=default_cs,
+        )
         self.lev         = _per_sym(leverage, 1.0)
         self.alloc       = _per_sym(alloc_per_trade, 100_000.0)
         self.fund_rates  = _per_sym(funding_rate, LEGACY_PORTFOLIO_FUNDING_RATE) if self.use_funding else {s: 0.0 for s in self.symbols}
@@ -205,11 +211,13 @@ class MultiSymbolPortfolio:
         # ── align data ────────────────────────────────────────────────────
         self._pos = {
             s: series.fillna(0.0)
-            for s, series in align_series(positions, self.symbols, self._idx, fill_val=0.0).items()
+            for s, series in align_portfolio_targets(positions, self.symbols, self._idx).items()
         }
         if any(not np.isfinite(series.to_numpy(dtype=float)).all() for series in self._pos.values()):
             raise ValueError("positions must be finite")
-        marks, high, low, observed = align_portfolio_prices(closes, highs, lows, self.symbols, self._idx)
+        marks, high, low, observed = align_portfolio_prices(
+            closes, highs, lows, self.symbols, self._idx, sanitize_ranges=True,
+        )
         market = build_market_arrays(
             self.symbols, self._idx, marks, high, low,
             {s: pd.Series(0.0, index=self._idx) for s in self.symbols},

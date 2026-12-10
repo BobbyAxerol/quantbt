@@ -1223,7 +1223,7 @@ def _engine_portfolio_equity_sizing(
                 else:
                     target_notional[s] = 0.0
             else:
-                if abs(sum_sig) > 1e-12:
+                if abs(sum_sig) > 1e-12 * sum_abs_sig:
                     target_notional[s] = sig / sum_sig * equity * exposure_scalar
                 else:
                     target_notional[s] = 0.0
@@ -1232,7 +1232,9 @@ def _engine_portfolio_equity_sizing(
 
         for s in range(n_syms):
             denom = closes[i, s] * contract_sizes[s]
-            if tradable[i, s] and denom != 0.0:
+            # A carried mark can size an intent for comparison with inventory.
+            # Only a fresh close can authorize a nonzero order delta below.
+            if denom > 0.0:
                 target_units[s] = target_notional[s] / denom
             else:
                 target_units[s] = 0.0

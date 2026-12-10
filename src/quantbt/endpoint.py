@@ -2208,6 +2208,9 @@ class QuantBTEndpoint:
             return cls(_config_from_kwargs(**family_config_values(kwargs.get("financial_family"),
                 facade="portfolio", backend=backend, default_backend="native_portfolio", kwargs=kwargs,
                 legacy_overrides=overrides)))
+        if (backend.lower().strip() in {"auto", "native_portfolio", "legacy_portfolio"}
+                and kwargs.get("instruments") is not None and kwargs.get("portfolio_execution") is None):
+            kwargs.setdefault("contract_size", None)
         return cls(_config_from_kwargs(mode="portfolio", backend=backend, portfolio_mode=portfolio_mode, **kwargs))
 
     @classmethod

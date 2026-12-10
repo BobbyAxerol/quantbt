@@ -3131,11 +3131,17 @@ Sizing semantics:
 - `gross_exposure`: raw signed signal is normalized to target gross exposure
   `equity * alloc_per_trade`;
 - `net_exposure`: raw signed signal is normalized to target net exposure
-  `equity * alloc_per_trade`;
+  `equity * alloc_per_trade`. The net must exceed \`1e-12\` of the
+  sum of absolute signals in magnitude. A more closely offset vector resolves
+  to a flat target;
 - `target_notional`: input matrix is signed notional;
 - `target_units`: input matrix is explicit contracts/units.
 - `unit`: per-symbol allocation is converted to contracts at the first
   eligible execution price and stays anchored there.
+
+The default and legacy close-target backends use `InstrumentSpec.contract_size`
+when the caller omits the multiplier. An explicit scalar or per-symbol
+`contract_size` takes precedence for the symbols it covers.
 
 `risk_parity` uses inverse rolling volatility from close returns
 (`risk_lookback`, default `60`). `beta_neutral` uses optional
@@ -3182,16 +3188,22 @@ Tradability and missing-data policy:
 - leading missing prices are not tradable;
 - non-tradable/stale symbols cannot be rebalanced on that bar;
 - existing positions may still mark to the last valid close when available;
+- for equity-sized targets, the carried mark can determine whether a target
+  already matches the inventory. Only a fresh close can authorize a nonzero
+  delta. A required stale trade still blocks the shared rebalance;
 - the close-target portfolio routes retain the actual observation time of
   each quote and range. A missing bar can use a carried close for valuation.
-  Its stress evaluation uses that mark for the missing range;
+  Its stress evaluation uses that mark for the missing range. The default and
+  legacy close-target backends use the close for any nonfinite, nonpositive,
+  or inverted range endpoint;
 - `market_neutral` requires both long and short sides. If one side is missing,
   the target is zeroed instead of becoming accidental directional exposure;
 - if lot rounding would leave only one side on a risk-increasing
   market-neutral rebalance, admission rejects the rebalance before posting.
   A rebalance that only reduces existing positions can leave residual
   exposure, which is reported from accepted quantities;
-- a `NaN` in a target cell supplies a flat target. Infinite targets are invalid.
+- each symbol must have unique target timestamps. A missing update carries
+  the previous target input. An explicit `NaN` supplies a flat target.
 - `risk_parity` is causal: rolling volatility uses only past/current close
   returns and warm-up bars with insufficient observations target zero exposure.
 

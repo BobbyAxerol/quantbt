@@ -21,7 +21,12 @@ import pandas as pd
 from ..core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
 from ..core.funding_clock import LEGACY_PORTFOLIO_FUNDING_RATE
 from ..core.engine import _engine_portfolio, _engine_portfolio_equity_sizing
-from ..core.constraints import QuantityConstraints, build_quantity_constraints, quantize_target_units_matrix
+from ..core.constraints import (
+    QuantityConstraints,
+    build_quantity_constraints,
+    quantize_target_units_matrix,
+    resolve_contract_multipliers,
+)
 from ..core.portfolio_validation import validate_portfolio_configuration
 from ..core.portfolio import (
     NATIVE_PORTFOLIO_SUPPORTED_SIZING_MODES,
@@ -33,7 +38,7 @@ from ..core.portfolio import (
 from ..core.preprocessor import (
     PreparedMarketArrays,
     align_portfolio_prices,
-    align_series,
+    align_portfolio_targets,
     build_market_arrays,
     build_tradable_matrix,
     build_signal_matrix,
@@ -141,7 +146,7 @@ class NativePortfolioBackend:
             market = self._bound_market_arrays(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
 
         if raw_signal_matrix is None:
-            pos_dict = align_series(positions, symbol_list, idx, fill_val=0.0)
+            pos_dict = align_portfolio_targets(positions, symbol_list, idx)
             raw_signals = build_signal_matrix(symbol_list, idx, pos_dict)
         else:
             raw_signals = np.ascontiguousarray(raw_signal_matrix, dtype=np.float64)
@@ -152,9 +157,10 @@ class NativePortfolioBackend:
                 raise ValueError("portfolio positions must be finite")
             raw_signals = np.where(np.isnan(raw_signals), 0., raw_signals)
 
-        if contract_size is None:
-            contract_size = 1.0 if asset_type.lower() == "crypto" else 100.0
-        cs_arr = self._per_symbol_array(contract_size, symbol_list, default=1.0)
+        multipliers = resolve_contract_multipliers(
+            symbol_list, contract_size, instruments, default=1.0 if asset_type.lower() == "crypto" else 100.0,
+        )
+        cs_arr = np.asarray(list(multipliers.values()), dtype=np.float64)
         constraints = build_quantity_constraints(
             symbol_list,
             instruments=instruments,
@@ -407,21 +413,20 @@ class NativePortfolioBackend:
         """
         idx = validate_datetime(datetime_index).copy(deep=True)
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
-        close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
+        close_dict, high_dict, low_dict, observed = align_portfolio_prices(
+            closes, highs, lows, symbol_list, idx, sanitize_ranges=True,
+        )
         policy = self._market_policy()
         if funding_rate is None:
             funding_rate = LEGACY_PORTFOLIO_FUNDING_RATE
         funding_dict = prepare_funding(funding_rate if policy[0] else 0.0, symbol_list, idx)
         market = build_market_arrays(symbol_list, idx, close_dict, high_dict, low_dict, funding_dict)
-        tradable = self._tradable_matrix(
-            closes=observed, idx=idx, symbols=symbol_list, market=market, max_stale_bars=policy[1],
-        )
+        tradable = build_tradable_matrix(observed, idx, symbol_list, market.closes)
         tradable.setflags(write=False)
         return replace(market, portfolio_tradable=tradable, portfolio_policy=policy)
 
     def _market_policy(self) -> tuple[bool, int]:
-        max_stale_bars = int(self.config.account.metadata.get("portfolio_max_stale_bars", 0))
-        return bool(self.config.use_funding), max(0, max_stale_bars)
+        return bool(self.config.use_funding), 0
 
     def _bound_market_arrays(self, market, idx, symbols, closes, highs, lows, funding_rate):
         if market.signature != market_data_signature(idx, symbols) or not market.idx.equals(idx):
@@ -461,7 +466,7 @@ class NativePortfolioBackend:
         symbol_list = list(symbols)
         if set(symbol_list) != set(positions.keys()):
             raise ValueError("symbols and positions must contain the same keys")
-        pos_dict = align_series(positions, symbol_list, idx, fill_val=0.0)
+        pos_dict = align_portfolio_targets(positions, symbol_list, idx)
         return build_signal_matrix(symbol_list, idx, pos_dict)
 
     @staticmethod

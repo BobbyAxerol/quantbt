@@ -141,7 +141,14 @@ def align_series(
     return out
 
 
-def align_portfolio_prices(closes, highs, lows, symbols, idx):
+def align_portfolio_targets(positions, symbols, idx):
+    for target in positions.values():
+        if isinstance(target, pd.Series) and not target.index.is_unique:
+            raise ValueError("portfolio target timestamps must be unique")
+    return align_series(positions, symbols, idx, fill_val=0.0)
+
+
+def align_portfolio_prices(closes, highs, lows, symbols, idx, *, sanitize_ranges=False):
     """Carry eligible marks while retaining exact close and range observations."""
     observed = align_series(closes, symbols, idx, forward_fill=False)
     high = align_series(highs, symbols, idx, fallback=observed, forward_fill=False)
@@ -157,8 +164,12 @@ def align_portfolio_prices(closes, highs, lows, symbols, idx):
         valid_closes[symbol] = source.where(np.isfinite(source) & (source > 0.)).dropna().sort_index()
         observed_close = observed[symbol]
         has_bar = np.isfinite(observed_close) & (observed_close > 0.)
-        high[symbol] = high[symbol].where(has_bar)
-        low[symbol] = low[symbol].where(has_bar)
+        high_usable = low_usable = has_bar
+        if sanitize_ranges:
+            high_usable = has_bar & np.isfinite(high[symbol]) & (high[symbol] >= observed_close)
+            low_usable = has_bar & (low[symbol] > 0.) & (low[symbol] <= observed_close)
+        high[symbol] = high[symbol].where(high_usable)
+        low[symbol] = low[symbol].where(low_usable)
     return align_series(valid_closes, symbols, idx), high, low, observed
 
 
