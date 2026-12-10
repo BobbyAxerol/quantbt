@@ -75,12 +75,12 @@ NEXT_RELEASE_SOURCE_CHANGES = frozenset({
 })
 RELEASE_SOURCE_COMMIT = "08d2aa943cfbeef4061eb7d3acd60a8d5482f600"
 NEXT07_SOURCE_COMMIT = "ca2624644a473c69193d156249f298c28abaa164"
-CURRENT_SOURCE_COMMIT = "915a3eda10e94415d8e2c471bdb264bdb565afce"
+CURRENT_SOURCE_COMMIT = "4e817a94e4c3ab74454d2f8d361d7e8239e6e5a0"
 CURRENT_PAIR = ("1.4.0", "0.4.6")
 NEXT07_SOURCE_DELTA = "docs/upgrades/q121-16-2/next07_source_delta.json"
 NEXT07_SOURCE_DELTA_SHA256 = "a143b7e0284ce86236f1d94a398c7f00679c66098edf085b198149c9cc8509ef"
 MAC_SOURCE_DELTA = "docs/upgrades/mac-v0.5/current-source-delta.json"
-MAC_SOURCE_DELTA_SHA256 = "ee6c2210c41b27a87590db0a3ccbcce1d7a93f6108bd7d817da34bf6e8daf2a6"
+MAC_SOURCE_DELTA_SHA256 = "4dbff62763e8e23eec1da6600f384c4d3d1931dce42ec0bdb3733d5457222a7a"
 RELEASE_IDENTITY_CHANGES = frozenset({
     "contracts/generated_product_manifest.json",
     "contracts/generated_public_api_inventory.json",

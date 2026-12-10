@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.mac.convergence_source_delta.v1",
   "base_commit": "ca2624644a473c69193d156249f298c28abaa164",
-  "source_commit": "915a3eda10e94415d8e2c471bdb264bdb565afce",
+  "source_commit": "4e817a94e4c3ab74454d2f8d361d7e8239e6e5a0",
   "scopes": [
     "src",
     "rust",
@@ -294,6 +294,10 @@
     "src/quantbt/core/fill_replay_v2.py": [
       "b7602bd5d95e675beca385bf55c0b1b19970a44713d15ea3f457e504f77bcf93",
       "c55711f2f29b3ab717171267ada18eb8906b1adc21c00e19969e85fe3e12d3b2"
+    ],
+    "src/quantbt/core/financial_hedge.py": [
+      "997457975f8f0229d7cfca8d2043dc402e03ebddfe93df2c70b8aac56fa10813",
+      "4f3174b0aec40cf0526c1129f5030f953ff69f36d3ee9eba3cc93006b4945780"
     ],
     "src/quantbt/core/financial_wfo.py": [
       "056f6b4b7232f8d8a1c42152e2434f9191f1df09bafafdac92a80163242f70a4",
