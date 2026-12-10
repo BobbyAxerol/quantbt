@@ -87618,6 +87618,18 @@ signoff theo biên nhận. [Guide P13](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_C
 [WFO custody](../docs/upgrades/q121-16/NEXT07_WFO_METRIC_CUSTODY_AND_MODE5_LIFETIME.md) ·
 [APF joint evidence](../src/quantbt/diagnostics/apf/joint_replay.py).
 
+**Biên nhận P13 · `LOCAL_PASS_SCOPED` · 2026-12-10.** Source
+`4180ddfc6a5d22e73d31372112e8a508cd1a49c3`, tree
+`d65a6c6a5d8a14b46a9729644c0eb1db75162933`. Hai vai trò đạt
+**177 ca** và profiler cùng work. Mode 1 global và Mode 4 causal dùng
+native MAC audit. APF đạt TWR21% với tăng vốn vật lý 76%, đồng thời
+chứng minh phí cấp vốn và receipt đến muộn giữ đúng quyền đọc. RI
+đạt cold readback trên diagnostic scope, 0 lượt replay khi đọc archive.
+Profiler 11 cửa sổ và 4 fill native cuối, p50 3,84–4,70 s trong fixture,
+peak khoảng 311 MiB. Cleanup thu 260.833.280 byte. R05 và các claim
+production/venue giữ điều kiện riêng. [Review P13](../docs/upgrades/mac-v0.5/p13/phase_review.md)
+· [Receipt P13](../docs/upgrades/mac-v0.5/p13/receipt.json).
+
 <a id="mac-v05-p14"></a>
 
 ### P14 · Installed qualification, docs, rollback và release review
