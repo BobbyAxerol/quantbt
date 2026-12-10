@@ -554,7 +554,7 @@ def test_q6_t02_incompatible_route_fails_before_search(
 @pytest.mark.parametrize("field,value,reason", [
     ("fee_rate", 0.0004, r"fee_rate to equal legacy fee / 2"),
     ("slippage", 0.001, r"ExecutionConfig\.slippage_bps to equal legacy slippage"),
-])
+], ids=["fee_rate-0.0004", "slippage-0.001"])
 def test_q6_t02_pct_equity_economics_guard(field, value, reason, monkeypatch):
     bt = endpoint(prepared="require", target="pct_equity")
     from quantbt.core.schema import ExecutionConfig
