@@ -98,7 +98,7 @@ def test_next07_profile_rejects_modified_delta_even_with_rebased_digest(tmp_path
     from tools.portfolio_repair_source_guard import _committed_source_hashes
 
     release = _committed_source_hashes(guard.RELEASE_SOURCE_COMMIT, guard.SCOPES)
-    current = _committed_source_hashes(guard.CURRENT_SOURCE_COMMIT, guard.SCOPES)
+    current = _committed_source_hashes(guard.NEXT07_SOURCE_COMMIT, guard.SCOPES)
     manifest = json.loads((guard.ROOT / guard.NEXT07_SOURCE_DELTA).read_text())
     manifest["approved_delta"].pop("src/quantbt/endpoint.py")
     path = tmp_path / guard.NEXT07_SOURCE_DELTA
