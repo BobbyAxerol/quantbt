@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.mac.convergence_source_delta.v1",
   "base_commit": "ca2624644a473c69193d156249f298c28abaa164",
-  "source_commit": "a5c4ca824532ee93a2394e52c5af6d4d89099588",
+  "source_commit": "282571216b8df894934663a835db28375581b93c",
   "scopes": [
     "src",
     "rust",
@@ -61,7 +61,7 @@
     ],
     "src/quantbt/api/portfolio_conditional.py": [
       "cf2433d191c1b673bc17bd80691f78d6a3e23ec940392246d8fc09d5c6b36dab",
-      "8e49d6831d45e6ab47b6d73f9b7523c4a730564f58cbf410040e7e1b1e4ee7b4"
+      "46eed4b8048a0d04b0fed727afdde49d8017294d349afc3f60af2b230405219d"
     ],
     "src/quantbt/api/strategy_margin.py": [
       "97d7de54b2746e0bbb7a94c80c0a3dd1bee30cf84f102b9d3205d14c02788032",
@@ -93,7 +93,7 @@
     ],
     "src/quantbt/backends/native_event_chronological_rust.py": [
       "0fd3bb947653539020bf6eabbcfd31c0f59e19c1d0b440aa2e97ce36e242a390",
-      "d3c2cbc05f96d21aa3d88c99bdb555bab2982cf47e65497bc98533064fe513e4"
+      "32c5d13ef4c0d068c15e795a83aba252fe0ab82b28ed61747885edb073165ed7"
     ],
     "src/quantbt/backends/native_event_chronological_score.py": [
       "0b91d0d60f7c1e9ebc430b84c849d7061f95f20e201e2d7852258f1c4d857f92",
@@ -114,6 +114,10 @@
     "src/quantbt/backends/native_portfolio.py": [
       "e1f5a6372dba4e3592b7b5135b1101cf25ff21e6ace389b84a2ed1d72685ce19",
       "f4796c500438e02c8eff617d85d65113aaf7d56879b2d8f994169cbb2cfd2ea7"
+    ],
+    "src/quantbt/backends/native_portfolio_package.py": [
+      "39a4c4bea49ab5935d463686bf1e620e1aecfc46f13ff709d225bfd27d16d8da",
+      "1a45c9c99506ebe46ee01a7f0325968a94cc1e1ff0d5194c4d89b65523e8490d"
     ],
     "src/quantbt/backends/owned_protection.py": [
       "85d2717885d7a03f08fd7e41b8dbe0a03d963e077197a892819defffc81fd49f",
@@ -258,6 +262,10 @@
     "src/quantbt/preparation/native_event.py": [
       "5b472b409a8240f930bcfc3f82afd069a26502b0872b5ea6aab739f9e057c238",
       "d36162d022f5aed2414b470a8a05f8bf053ba093dbb6cae708a04efc643e0297"
+    ],
+    "src/quantbt/preparation/native_execution.py": [
+      "9949f9ec2dbc3ed35dbf0b7ccbffa50b0a92dcaf7b9c911fd794e54a7386ebb2",
+      "8e3091b0a0558f5fce2cf9a39a5ceca8dc11d3d32e3f5ac31add37b1c052f516"
     ],
     "src/quantbt/reporting/nautilus_bundle.py": [
       "0626ae658a2ba82ddf382e98e679f2bfe80e8df0146ecef42e1413d185c5d4f4",
