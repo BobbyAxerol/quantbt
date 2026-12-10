@@ -87535,11 +87535,17 @@ Test two-alpha examples, unsupported same-symbol/mode/backend,
 failure before mutation và digest parity. [Guide P11](local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#17-p11--multi-alpha-capital-mvp-gate-mac) ·
 [Canonical results](../src/quantbt/core/results.py).
 
-**Đang thực hiện theo Goal đã duyệt.** Giữ AST/registry, root account
-owner P10 và custody của P00. Bind lịch 1h/4h riêng ở explicit decision
-và receipt owner. Tách observation strategy khỏi view tài nguyên của
-controller. Ghép public facade, native attribution và các ca joint
-trước khi chốt roster installed P11. [Scope](../docs/upgrades/mac-v0.5/p00/scope.json).
+**Gate MAC · `LOCAL_PASS_SCOPED` · 2026-12-10.** Source
+`7d71069c998b43c48ee8fba4fdce0ea86f1f64c9`, tree
+`a61c6038a58db4a56323b37e781b92f64096d3b9`. Mỗi vai trò đạt **229 ca**,
+Pilot 4 và ví dụ public. Hai lịch và receipt riêng trên cùng native owner.
+Static NAV 1.030, đổi quote tương lai chỉ đổi suffix. Partial 30/31 sau
+receipt hủy, phí A4/B2, funding A−4, NAV 990, residual 0. Per-alpha return
+dùng exact biên vốn và native NAV. Pilot OKX đã ghim NAV 1.000,08180 theo
+quote mô hình. Cleanup thu 143.024.128 byte. P12 tiếp tục topology và
+profile theo P00. P13 tiếp tục retention và research.
+[Review P11](../docs/upgrades/mac-v0.5/p11/phase_review.md) ·
+[Receipt P11](../docs/upgrades/mac-v0.5/p11/receipt.json).
 
 <a id="mac-v05-p12"></a>
 
