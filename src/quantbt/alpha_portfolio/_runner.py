@@ -8,7 +8,6 @@ from fractions import Fraction
 from math import ceil
 
 from ..backends._financial_callback import dispatch_callback
-from ..backends._financial_wfo_ownership import claim_financial_wfo_actor
 from ..backends.financial_order_adapter import FinancialOrderContext
 from ..contracts._shared import ContractError, canonical_json, content_digest, strict_json
 from ..contracts.numeric import checked_count
@@ -22,7 +21,7 @@ from ._capital_session import CapitalSession
 from ._contribution_returns import ClaimBoundary
 from ._owner_observation import OwnerReceiptCursor, owner_observation, scheduled_decision_index
 from ._result import AlphaPortfolioResult, portfolio_result
-from ._session import AccountCheckpoint
+from ._session import AccountCheckpoint, claim_runtime_actors
 from .registry import ComponentRegistry
 from .spec import AlphaPortfolioSpec
 
@@ -129,8 +128,8 @@ class AlphaPortfolioEndpoint:
                 raise ContractError("UNSUPPORTED_SETTLEMENT", "market", "the quote wallet and reporting currency are identical")
         schedules = _schedules(bound)
         native = native_financial_module(self.market.request)
-        if not callable(getattr(native.NativeFeedbackSessionCore, "capital_resources_at_pending_decision_v1", None)):
-            raise ContractError("UNSUPPORTED_NATIVE_CAPITAL", "backend", "install the companion native capital resource reader")
+        if not callable(getattr(native.NativeFeedbackSessionCore, "capital_resources_at_pending_decision_v2", None)):
+            raise ContractError("UNSUPPORTED_NATIVE_CAPITAL", "backend", "install the companion native receipt-causal capital reader")
         return bound, schedules, _capital_budget_table(bound)
 
     def validate(self):
@@ -195,19 +194,13 @@ class AlphaPortfolioRun:
         self._callbacks = {alpha: getattr(actor, "on_order_event", None) for alpha, actor in self._actors.items()}
         if any(not callable(value) for value in self._callbacks.values()):
             raise ContractError("UNSUPPORTED_STRATEGY", "alphas", "each configured alpha needs an owner-scoped order callback")
-        if len({id(actor) for actor in self._actors.values()}) != len(self._actors):
-            raise ContractError("SHARED_STRATEGY_STATE", "alphas", "each alpha requires its own strategy instance")
         self._policy = bound.registry.resolve(bound.spec.capital_policy, "capital").instantiate()
         self._static = type(self._policy) is StaticAllocation
         self._policy_callback = getattr(self._policy, "on_capital_frontier", None)
         if not self._static and not callable(self._policy_callback):
             raise ContractError("UNSUPPORTED_CAPITAL_POLICY", "capital_policy", "expected static allocation or a typed capital callback")
+        claim_runtime_actors(self._actors, policy=self._policy)
         self._periods = periods
-        if periods:
-            for actor in self._actors.values():
-                claim_financial_wfo_actor(actor)
-            if not self._static:
-                claim_financial_wfo_actor(self._policy, callback="on_capital_frontier")
         self._authorized = tuple(self._actors)
         self._seeds = {alpha: int(content_digest((bound.manifest.seed, alpha))[:16], 16) for alpha in self._authorized}
         self._sequences = dict.fromkeys(self._authorized, 0)
@@ -217,9 +210,9 @@ class AlphaPortfolioRun:
         self._result = None
         self._failed = False
         if checkpoint is None:
-            self._capital = CapitalSession(bound)
+            self._capital = CapitalSession(bound, policy_observations=not self._static)
         else:
-            self._capital, state = CapitalSession.restore(bound, checkpoint)
+            self._capital, state = CapitalSession.restore(bound, checkpoint, policy_observations=not self._static)
             try:
                 self._restore_state(state)
             except BaseException:
@@ -233,9 +226,11 @@ class AlphaPortfolioRun:
             count = self._bound.market.request.financial.opening_balances[0][2][0]
             return tuple(CapitalIntent(f"opening-{alpha}", "grant", alpha, amount)
                          for alpha, amount in self._policy.initial_grants(count, self._authorized))
+        resources = frontier.committed.received_policy
+        if resources is None:
+            raise ContractError("INVALID_NATIVE_CAPITAL", "policy", "missing delivered resource view")
         context = CapitalPolicyContext(
-            frontier.account.received_at, frontier.account.decision_id, self._capital.controller.view(),
-            frontier.committed.resources,
+            frontier.account.received_at, frontier.account.decision_id, self._capital.controller.view(), resources,
         )
         with work_span("user_callback", "AlphaPortfolioRun.capital_policy",
                        labels=(("received_at_ns", context.received_at),)):

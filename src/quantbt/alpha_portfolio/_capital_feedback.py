@@ -19,6 +19,7 @@ _STATUS = {"Accepted": "accepted", "Canceled": "canceled", "Expired": "expired"}
 @dataclass(frozen=True, slots=True)
 class CommittedCapital:
     resources: CapitalResources
+    received_policy: CapitalResources | None
     nav_count: int | None
     balances: tuple[int, ...]
     positions: tuple[tuple[int, int, float, int], ...]
@@ -37,11 +38,12 @@ def _amount_count(quantum, value, rounding):
     return quantum.count(Decimal(str(value)), rounding)
 
 
-def committed_capital(bound, frontier, payload, owners, expected_working):
+def committed_capital(bound, frontier, payload, owners, expected_working, *, include_received=False):
     account = bound.physical_account
+    schema = "quantbt.mac.capital_resources.v2" if include_received else _RESOURCE_SCHEMA
     if (payload["schema"], payload["decision_id"], payload["event_id"],
             payload["received_at"], payload["account"], payload["currency"]) != (
-            _RESOURCE_SCHEMA, frontier.decision_id, frontier.event_id, frontier.received_at, account, 0):
+            schema, frontier.decision_id, frontier.event_id, frontier.received_at, account, 0):
         raise ContractError("STALE_CAPITAL_RESOURCES", "frontier", "native snapshot must bind this decision")
     request = bound.market.request.financial
     quantum = DecimalQuantumV1(request.currencies[0].quantum)
@@ -79,8 +81,22 @@ def committed_capital(bound, frontier, payload, owners, expected_working):
         raise ContractError("INVALID_NATIVE_CAPITAL", "resources", "unexpected committed resource shape")
     known_available = frontier.observations.known_balance_count(account, 0, 0)
     available = 0 if known_available is None else max(0, min(balances[0], known_available))
+    frontier_id = f"decision-{frontier.decision_id}"
+    delivered = None
+    if include_received:
+        received = payload["received_policy"]
+        exposed = {instrument_owners[instrument] for instrument in received["exposed_instruments"]}
+        acknowledged_margin = _amount_count(quantum, received["margin"], RoundingMode.CEILING)
+        known_headroom = _amount_count(quantum, received["headroom"], RoundingMode.FLOOR)
+        known_margins = (() if acknowledged_margin is None else
+                         tuple((alpha, acknowledged_margin if alpha in exposed else 0)
+                               for alpha, _ in bound.ownership))
+        waiting = {owners[order] for order in received["unacknowledged_orders"]}
+        delivered = CapitalResources(frontier_id, max(0, known_available or 0), known_headroom,
+                                     known_margins, tuple(sorted(waiting)))
     return CommittedCapital(
-        CapitalResources(f"decision-{frontier.decision_id}", available, headroom, margin_rows, tuple(sorted(pending))),
+        CapitalResources(frontier_id, available, headroom, margin_rows, tuple(sorted(pending))),
+        delivered,
         _amount_count(quantum, payload["nav"], RoundingMode.HALF_EVEN),
         balances, positions, working, payload["account_generation"], payload["microstep"],
         payload["last_committed_operation"], payload["last_available_at"],

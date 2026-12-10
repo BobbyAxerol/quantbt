@@ -13,7 +13,7 @@ from ..contracts.numeric import checked_count
 from .spec import _decimal_text, _identifier
 
 
-@dataclass(frozen=True, slots=True, init=False)
+@dataclass(frozen=True, slots=True, weakref_slot=True, init=False)
 class StaticAllocation:
     """Compute opening grants without posting cash or holding controller state."""
 

@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from hashlib import sha256
 
 from ..backends._financial_callback import dispatch_callback
+from ..backends._financial_wfo_ownership import ReusedFinancialCallbackActor, claim_financial_callback_actors
 from ..backends.financial_order_adapter import FinancialOrderContext
 from ..backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from ..contracts._shared import ContractError, canonical_json, strict_json
@@ -87,11 +88,14 @@ class AccountSession:
         self._pending = self._capture(observation)
         return self._pending
 
-    def capital_resources(self, *, expected: AccountFrontier, expected_working):
+    def capital_resources(self, *, expected: AccountFrontier, expected_working, include_received=False):
         if self._pending is None or expected is not self._pending:
             raise ContractError("STALE_DECISION", "frontier", "capital resources require this session's current decision")
-        payload = self._owner.capital_resources_at_pending_decision(expected.decision_id, expected.event_id)
-        return committed_capital(self.bound, expected, payload, self._orders, expected_working)
+        payload = self._owner.capital_resources_at_pending_decision(
+            expected.decision_id, expected.event_id, include_received=include_received,
+        )
+        return committed_capital(self.bound, expected, payload, self._orders, expected_working,
+                                 include_received=include_received)
 
     def submit(
         self,
@@ -224,6 +228,29 @@ class AccountSession:
         self.close()
 
 
+def claim_runtime_actors(strategies: dict[str, object], *, policy=None) -> None:
+    """Bind fresh factory instances before a MAC account can open or restore."""
+    owners = tuple(strategies)
+    actors = tuple(strategies.values())
+    if policy is not None:
+        actors += (policy,)
+    try:
+        claim_financial_callback_actors(actors)
+    except ReusedFinancialCallbackActor as error:
+        if error.actor_index == len(owners):
+            raise ContractError(
+                "SHARED_CAPITAL_POLICY_STATE", "capital_policy", "factory must return a fresh policy instance",
+            ) from error
+        raise ContractError(
+            "SHARED_STRATEGY_STATE", owners[error.actor_index], "factory must return a fresh strategy instance",
+        ) from error
+    except TypeError as error:
+        raise ContractError(
+            "UNSUPPORTED_ACTOR_OWNERSHIP", "factories",
+            "factory instances must support weak references; slotted actors can add a __weakref__ slot",
+        ) from error
+
+
 def run_single_alpha(bound: BoundPortfolio):
     """Run one qualified alpha through the existing native feedback contract."""
     bound = revalidate(bound)
@@ -235,6 +262,7 @@ def run_single_alpha(bound: BoundPortfolio):
     callback = getattr(strategy, "on_order_event", None)
     if not callable(callback):
         raise ContractError("UNSUPPORTED_STRATEGY", alpha.id, "expected an executable native order callback")
+    claim_runtime_actors({alpha.id: strategy})
 
     with AccountSession(bound) as session:
         while (frontier := session.advance()) is not None:

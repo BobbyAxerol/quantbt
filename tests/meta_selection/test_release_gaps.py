@@ -144,7 +144,7 @@ def test_declared_release_pair_and_default_features_are_exact():
     import tomllib
     from tools.qms08_package import ROOT, declared_pair
 
-    expected = ("1.3.0", "0.4.5")
+    expected = ("1.4.0", "0.4.6")
     assert declared_pair() == expected
     cargo = tomllib.loads((ROOT / "rust/native_event/Cargo.toml").read_text())
     assert cargo["features"]["default"] == ["qms-numeric-candidate", "qms-prepared-witness-candidate"]

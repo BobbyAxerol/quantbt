@@ -155,6 +155,8 @@ MAC_ROSTER = (
     "tests/test_mac_p13_parameters.py",
     "tests/test_mac_p13_evidence.py",
     "tests/test_mac_p13_wfo.py",
+    "tests/test_mac_release_actor_lifetime.py",
+    "tests/test_mac_release_policy_receipts.py",
 )
 ROSTER_SHARDS = {
     "execution": EXECUTION_ROSTER,

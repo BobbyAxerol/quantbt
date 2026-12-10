@@ -535,12 +535,33 @@ impl NativeFeedbackSessionCore {
                 "capital resource decision and event IDs require exact uint64",
             ));
         }
-        self.financial_mut()?
-            .capital_resources_at_pending_decision_v1(
-                py,
-                expected_decision_id.extract()?,
-                expected_event_id.extract()?,
-            )
+        self.financial_mut()?.capital_resources_at_pending_decision(
+            py,
+            expected_decision_id.extract()?,
+            expected_event_id.extract()?,
+            false,
+        )
+    }
+
+    fn capital_resources_at_pending_decision_v2<'py>(
+        &mut self,
+        py: Python<'py>,
+        expected_decision_id: &Bound<'_, PyAny>,
+        expected_event_id: &Bound<'_, PyAny>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        if !expected_decision_id.is_exact_instance_of::<pyo3::types::PyInt>()
+            || !expected_event_id.is_exact_instance_of::<pyo3::types::PyInt>()
+        {
+            return Err(PyValueError::new_err(
+                "capital resource decision and event IDs require exact uint64",
+            ));
+        }
+        self.financial_mut()?.capital_resources_at_pending_decision(
+            py,
+            expected_decision_id.extract()?,
+            expected_event_id.extract()?,
+            true,
+        )
     }
 
     fn financial_continuation_work_v1<'py>(

@@ -1,6 +1,11 @@
 //! Bounded account resources for the controller at a held client decision.
 use super::*;
+use crate::{
+    account::carry::CarryActionV1,
+    session::causal_clock::{ActorV1, EventIdV1, ObservationV1},
+};
 use quantbt_domain::ids::CurrencyId;
+use std::collections::BTreeMap;
 
 pub struct CapitalWorkingOrderResourceV1 {
     pub order_id: u64,
@@ -29,6 +34,15 @@ pub struct CapitalResourceSnapshotV1 {
     pub initial_margin: Option<f64>,
     pub maintenance_margin: Option<f64>,
     pub completion_headroom: Option<f64>,
+    pub received: Option<ReceivedCapitalResourcesV1>,
+}
+
+/// Policy-facing evidence from delivered facts. Never used for native admission.
+pub struct ReceivedCapitalResourcesV1 {
+    pub exposed_instruments: Vec<u32>,
+    pub unacknowledged_orders: Vec<u64>,
+    pub margin: Option<f64>,
+    pub headroom: Option<f64>,
 }
 
 fn gross_amounts(unit: &RiskUnitReportV1) -> Option<(f64, f64, f64)> {
@@ -50,6 +64,7 @@ impl CarrySessionV1 {
         &self,
         expected_decision_id: u64,
         expected_event_id: u64,
+        include_received: bool,
     ) -> FinancialResult<CapitalResourceSnapshotV1> {
         let orders = self
             .order_execution
@@ -256,6 +271,142 @@ impl CarrySessionV1 {
             initial_margin: margin.map(|value| value.1),
             maintenance_margin: margin.map(|value| value.2),
             completion_headroom,
+            received: if include_received {
+                Some(self.received_capital_resources(orders, template, received_at))
+            } else {
+                None
+            },
         })
+    }
+
+    fn received_capital_resources(
+        &self,
+        orders: &OrderExecutionStateV1,
+        template: &RiskRequestV1,
+        at: i64,
+    ) -> ReceivedCapitalResourcesV1 {
+        let acknowledged: BTreeSet<_> = orders
+            .received_report_ids
+            .iter()
+            .map(|id| &orders.reports[id].report)
+            .filter(|report| {
+                matches!(
+                    report.kind,
+                    OrderReportKindV1::Accepted
+                        | OrderReportKindV1::Rejected
+                        | OrderReportKindV1::Canceled
+                        | OrderReportKindV1::Amended
+                )
+            })
+            .map(|report| report.command_id)
+            .collect();
+        let pending: BTreeSet<_> = orders
+            .commands
+            .values()
+            .filter(|row| !acknowledged.contains(&row.command.command_id))
+            .map(|row| match &row.command.kind {
+                OrderCommandKindV1::Place(place) => place.order_id,
+                OrderCommandKindV1::Cancel { order_id }
+                | OrderCommandKindV1::Amend { order_id, .. } => *order_id,
+            })
+            .collect();
+        let amounts = self.received_capital_risk(orders, template, at);
+        ReceivedCapitalResourcesV1 {
+            exposed_instruments: orders
+                .received
+                .positions
+                .iter()
+                .filter_map(|((_, instrument), &lots)| (lots != 0).then_some(instrument.0))
+                .collect(),
+            unacknowledged_orders: pending.into_iter().collect(),
+            margin: amounts.map(|(_, initial, maintenance)| initial.max(maintenance)),
+            headroom: amounts
+                .map(|(collateral, initial, maintenance)| collateral - initial.max(maintenance))
+                .filter(|value| value.is_finite()),
+        }
+    }
+
+    fn received_capital_risk(
+        &self,
+        orders: &OrderExecutionStateV1,
+        template: &RiskRequestV1,
+        at: i64,
+    ) -> Option<(f64, f64, f64)> {
+        let mut frame = orders.package_client_display_frame.clone()?;
+        // Retain the newest dispatched vintage per input, among sources known
+        // to the current client wake. Receipt order alone can regress a mark.
+        let mut prices = BTreeMap::new();
+        for event in self.economic.values() {
+            let (mark, key, value, maximum_age_ns) = match event.action {
+                CarryActionV1::MarkObservation {
+                    instrument,
+                    value,
+                    maximum_age_ns,
+                } => (true, instrument.0, value, maximum_age_ns),
+                CarryActionV1::FxObservation {
+                    asset,
+                    value,
+                    maximum_age_ns,
+                } => (false, u32::from(asset.0), value, maximum_age_ns),
+                _ => continue,
+            };
+            if event.received_at > at {
+                continue;
+            }
+            let Some((registered, Some(order))) = self.clock.registered_dispatch_v1(event.event_id)
+            else {
+                continue;
+            };
+            let observation = [ObservationV1 {
+                id: EventIdV1(event.event_id),
+                times: registered.times,
+                revision: event.revision,
+                corrects: None,
+            }];
+            if self
+                .clock
+                .known_observations(ActorV1::Client, &observation)
+                .next()
+                .is_none()
+            {
+                continue;
+            }
+            let price = FinancialPriceV1 {
+                value,
+                economic_at: event.economic_at,
+                available_at: event.available_at,
+                revision: u64::from(event.revision),
+                maximum_age_ns,
+            };
+            let latest = prices.entry((mark, key)).or_insert((order, price));
+            if order > latest.0 {
+                *latest = (order, price);
+            }
+        }
+        for ((mark, key), (_, price)) in prices {
+            let slots = if mark {
+                &mut frame.instrument_marks
+            } else {
+                &mut frame.fx_to_reporting
+            };
+            *slots.get_mut(key as usize)? = Some(price);
+        }
+        let mut request = order_risk_request(template, at).ok()?;
+        request.frame = Self::project_live_risk_frame_v2(&template.frame, &frame, at).ok()?;
+        let snapshot = orders
+            .received
+            .valuation_snapshot(&orders.received_opening, &self.account.plan)
+            .ok()?;
+        let view = FinancialObservedViewV1::new(
+            self.account.plan.clone(),
+            snapshot,
+            orders.received.as_of,
+        )
+        .ok()?;
+        let risk = view.actual_risk(&request, &BTreeSet::new()).ok()?;
+        let [unit] = risk.units.as_slice() else {
+            return None;
+        };
+        gross_amounts(unit)
     }
 }

@@ -9,10 +9,10 @@ The core SDK retires V3 for new execution with `EVENT_V3_RETIRED`. V3 entries be
 ## Registry
 
 - Product registry: `quantbt-native-event-product-v1` schema `1`
-- Product fingerprint: `60d9dbb51f719e165c5ae89fa60533dc2d7ce6cbfb41d6c2d83d243525f70214`
+- Product fingerprint: `b2826d8e7827e02f6766c31b6c8dce092b2e2e65c8637b43f2a70ec2b71a8845`
 - Lifecycle registry fingerprint: `601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d`
-- Core distribution: `quantbt-engine==1.3.0`
-- Native distribution: `quantbt-native==0.4.5` (published: `false`)
+- Core distribution: `quantbt-engine==1.4.0`
+- Native distribution: `quantbt-native==0.4.6` (published: `false`)
 
 ## Promotion Policy
 
@@ -112,7 +112,7 @@ The `Auto profiles` column is the exact profile shape eligible for generated `ba
 
 | Core | Native | Protocol | Status | Fallback |
 |---|---|---|---|---|
-| `1.3.0` | `0.4.5` | `1..1` | `exact_staged_pair` | explicit_rust_fails_fast; auto_routes_certified_static_ir_or_python_with_reason |
+| `1.4.0` | `0.4.6` | `1..1` | `exact_staged_pair` | explicit_rust_fails_fast; auto_routes_certified_static_ir_or_python_with_reason |
 
 ## Deprecations
 

@@ -26,7 +26,8 @@ class CapitalFrontier:
 class CapitalSession:
     """Move claims at native frontiers and take economic effects from the owner."""
 
-    def __init__(self, bound):
+    def __init__(self, bound, *, policy_observations=False):
+        self._policy_observations = policy_observations
         self.session = AccountSession(bound)
         try:
             opening = bound.market.request.financial.opening_balances[0][2][0]
@@ -51,7 +52,10 @@ class CapitalSession:
         holds = self.controller.view().holds
         working = {order_id: holds.get((budget.alpha, order_id), 0) // budget.per_lot_count
                    for order_id, budget in self._budgets.items()}
-        return CapitalFrontier(account, self.session.capital_resources(expected=account, expected_working=working))
+        resources = self.session.capital_resources(
+            expected=account, expected_working=working, include_received=self._policy_observations,
+        )
+        return CapitalFrontier(account, resources)
 
     def advance(self) -> CapitalFrontier | None:
         if self._frontier is not None:
@@ -152,7 +156,7 @@ class CapitalSession:
         return self.session.checkpoint(payload)
 
     @classmethod
-    def restore(cls, bound, checkpoint: AccountCheckpoint) -> tuple[CapitalSession, bytes]:
+    def restore(cls, bound, checkpoint: AccountCheckpoint, *, policy_observations=False) -> tuple[CapitalSession, bytes]:
         session, state = AccountSession.restore(bound, checkpoint)
         try:
             payload = strict_json(state.decode("ascii"))
@@ -160,6 +164,7 @@ class CapitalSession:
                 raise ContractError("CHECKPOINT_BINDING", "checkpoint", "invalid capital session schema")
             result = cls.__new__(cls)
             result.session = session
+            result._policy_observations = policy_observations
             result.controller = CapitalController.restore(
                 b64decode(payload["control"], validate=True), expected_sha256=payload["control_sha256"],
             )

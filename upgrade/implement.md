@@ -87698,6 +87698,15 @@ bàn giao nợ. Chi tiết từng gate, quyền, issue và evidence ở
 Khi A đạt, ghi SHA/tree successor cho hosted CI. Mở phase và đổi version
 sau quyết định của maintainer.
 
+**`APPROVED_ACTIVE` · 2026-12-10 UTC.** Bobby đã duyệt trọn A–E,
+core 1.4.0/native 0.4.6. Mở A để đóng MAC-R01–03 và các sai lệch
+trong phạm vi P00. Policy chỉ thấy receipt và giá đã tới clock nhận,
+native vẫn giữ quyền admission trên ledger đã ghi sổ. Roster installed
+bổ sung actor lifetime và receipt-causal capital policy. Hai vai trò
+installed, cleanup và commit local là cổng A trước push/CI. B–E chạy
+theo các cổng đã ghi, gồm PR vào dev, PR lên main, tag, native trước
+core và cài lại từ PyPI. [Gói đã duyệt](../docs/upgrades/mac-v0.5/p14/pre_release_audit.md#gói-xin-duyệt-một-lần-mac-v05-audit-to-release)
+
 <a id="mac-v05-gate-p-p09-p14-approval"></a>
 
 ### Gói duyệt Gate P và P09–P14 · `mac-v05-p09-p14-pre-ci`

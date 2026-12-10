@@ -44,7 +44,11 @@ digest and typed parameter schema. Pass the same identity in a
 text where the contract asks for amounts. Bind research overrides with
 `with_parameters()` using paths `("alpha", alpha_id, parameter)` and
 `("capital", parameter)`. The registry validates each value against its
-declared type before a candidate runs.
+declared type before a candidate runs. Strategy and capital policy
+factories must return a fresh instance for each run, including a
+restored run. Slotted instances need weak-reference support
+(`weakref_slot=True` on a slotted dataclass where available, or
+`__weakref__` in explicit slots).
 
 ## Decision and receipt clocks
 
@@ -66,6 +70,11 @@ A working order can hold capital until its cancel or fill receipt arrives.
 When committed native state is ahead of the delivered owner state, the
 recall decision records `WAIT` with `PENDING_OWNER_RECEIPT`. A policy can
 use the next frontier's delivered holds to retry with a new action key.
+The policy resource view uses cash, position effects and prices received
+at its decision clock. Headroom describes the received positions under
+gross margin. Native admission separately checks working-order
+completion on the committed account. The pending owners in the policy
+view have submitted commands awaiting their delivered response.
 The joint acceptance example waits for the cancel receipt before
 transferring the released claim.
 [Receipt and restore example](../tests/test_mac_p11_joint.py)

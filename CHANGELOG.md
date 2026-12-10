@@ -4,6 +4,11 @@ All notable changes to `quantbt-engine` are documented here.
 
 ## [Unreleased]
 
+- Added `QuantBTEndpoint.alpha_portfolio()` for disjoint alpha instrument sets
+  on one shared quote-settled linear account. The candidate uses core `1.4.0`
+  and native `0.4.6`. See the [supported portfolio contract](docs/alpha_portfolio.md)
+  and the [release qualification gates](docs/upgrades/mac-v0.5/p14/pre_release_audit.md).
+
 - Retired `event_lifecycle_v3_next_open` for new SDK execution and planning.
   Requests using V3, its aliases or code 3 fail with `EVENT_V3_RETIRED`
   before starting execution. Use `event_driven_chronological` with

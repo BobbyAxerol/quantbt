@@ -57,11 +57,12 @@ pub(super) struct FinancialFeedbackOwner {
 
 impl FinancialFeedbackOwner {
     /// Controller-only committed snapshot, separate from the delivered client view.
-    pub(super) fn capital_resources_at_pending_decision_v1<'py>(
+    pub(super) fn capital_resources_at_pending_decision<'py>(
         &self,
         py: Python<'py>,
         expected_decision_id: u64,
         expected_event_id: u64,
+        include_received: bool,
     ) -> PyResult<Bound<'py, PyDict>> {
         if self.done
             || self.failed
@@ -80,6 +81,7 @@ impl FinancialFeedbackOwner {
                 self.session.capital_resources_at_pending_decision_v1(
                     expected_decision_id,
                     expected_event_id,
+                    include_received,
                 )
             })
             .map_err(|error| PyValueError::new_err(error.to_string()))?;
@@ -99,7 +101,12 @@ impl FinancialFeedbackOwner {
             })
             .collect();
         let out = PyDict::new(py);
-        out.set_item("schema", "quantbt.mac.capital_resources.v1")?;
+        let schema = if include_received {
+            "quantbt.mac.capital_resources.v2"
+        } else {
+            "quantbt.mac.capital_resources.v1"
+        };
+        out.set_item("schema", schema)?;
         out.set_item("decision_id", snapshot.decision_id)?;
         out.set_item("event_id", snapshot.event_id)?;
         out.set_item("received_at", snapshot.received_at)?;
@@ -131,6 +138,14 @@ impl FinancialFeedbackOwner {
                 "UNAVAILABLE"
             },
         )?;
+        if let Some(known) = snapshot.received {
+            let received = PyDict::new(py);
+            received.set_item("exposed_instruments", known.exposed_instruments)?;
+            received.set_item("unacknowledged_orders", known.unacknowledged_orders)?;
+            received.set_item("margin", known.margin)?;
+            received.set_item("headroom", known.headroom)?;
+            out.set_item("received_policy", received)?;
+        }
         Ok(out)
     }
 
