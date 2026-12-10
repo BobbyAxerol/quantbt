@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.mac.convergence_source_delta.v1",
   "base_commit": "ca2624644a473c69193d156249f298c28abaa164",
-  "source_commit": "48fd11f6d6c131dd971e39d536d815adee12ed46",
+  "source_commit": "32bdfdece787049cc4445f252ae9b0507e82b785",
   "scopes": [
     "src",
     "rust",
@@ -11,6 +11,22 @@
     "MANIFEST.in"
   ],
   "approved_delta": {
+    "rust/crates/quantbt-engine/src/account/carry/mod.rs": [
+      "c5be27e495152b007cedffa4e80bd81304df2f6412db1ca5e7b514b03a4e8d5a",
+      "051ac17ca5bf87069909b64e11a4f65b7bbb2643a29e566b66ae444058d072bb"
+    ],
+    "rust/crates/quantbt-engine/src/account/carry/orders/mod.rs": [
+      "2071a1b6917240c81203fd54f537f8bb4bc3473e195e04637c46d625ba246815",
+      "923f85cc4789b82266b9e93898a2968219001e2d2fe238c79d1b68c1dd825eb3"
+    ],
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk.rs": [
+      "e4dee8cc92edfe76c33c2037d244775e6fafc577aebd8004d1438553b90b7576",
+      "4dca0a9098ef78323f2cd32825aaac56f40ca858b6005fe94451d0eb8ed78e01"
+    ],
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/capital_resources.rs": [
+      null,
+      "c187f20fcb88ec003b614d161ce1f4e3ffb6d792518e97d9c35bc64d306ad961"
+    ],
     "rust/crates/quantbt-engine/src/fill_replay.rs": [
       "c842d1503dbcc14523428641c7a54ef225e89d82834b910aaaef57cd98f9529c",
       "75e34eff1b264923561644944db314e07621621360a6a191e0bc24f5b2109826"
@@ -39,6 +55,14 @@
       "04f142179358398490daddf930593250778a4e1b77ff58e2a80b6677b295e5e7",
       "cc62df2f6c53effb4f7c7ad99c0ff453298885db08e52a29b1ba173d1a8cfc5d"
     ],
+    "rust/native_event/src/feedback_financial.rs": [
+      "638de6a285aa58875fb82f5a4aae9e3c784e600a167df65dff7b545ff9c6271d",
+      "e9a2f5b4f4a9820936ba6ccab7b42ebc671c3b6b7ea3d15a7cd5aa6de8958bdb"
+    ],
+    "rust/native_event/src/feedback_session.rs": [
+      "cd7a1fefd9bbb6fe464af03055b6769b0ece95a31b00c9e798c74acf982a44ad",
+      "5b266f8b058c7a13359277608c72db6a968f56b5899e1e7ee22fe177916bbd0b"
+    ],
     "rust/native_event/src/lib.rs": [
       "3695bb89f6cd5449a9c1a60c4b77203e82de34f32e338765f6b4ad500b0d2f98",
       "8e6f589fdbe3001692802e8c2eb5627f667b377e69b87a2494a8ef56460b5590"
@@ -59,13 +83,29 @@
       null,
       "6f9a4e9c2c23638a1fa109d417144937a577c9783d7cf3d84914dbd9ebfb7655"
     ],
+    "src/quantbt/alpha_portfolio/_allocation.py": [
+      null,
+      "9f8e9527197e58ff8750760a982e27a1fc783bf39d5b12de5a1fd3b90aa1a250"
+    ],
     "src/quantbt/alpha_portfolio/_binding.py": [
       null,
-      "fe6dc1a11bea54faa2aab0e4a68c0b048b720d78bc991d4955aee383dd7cb85f"
+      "809c3f45080cedf0846dbec163f93b12c5fb690fb24752a42a8ed69ef8a93fcf"
+    ],
+    "src/quantbt/alpha_portfolio/_capital.py": [
+      null,
+      "da484902a97bb1d265085d147eb76f79a0591bd514f1a9e7be650bee28dc472f"
+    ],
+    "src/quantbt/alpha_portfolio/_capital_feedback.py": [
+      null,
+      "e739af7e77bab0fb647760c46d3c9d71891737ba74c269a9da1390fb58bcefa0"
+    ],
+    "src/quantbt/alpha_portfolio/_capital_session.py": [
+      null,
+      "7cc2c4b5565b8ae69d58aa88afbe510b6a7218e0e1871a9d9946ea299d1be418"
     ],
     "src/quantbt/alpha_portfolio/_session.py": [
       null,
-      "87ddfc68964750aa388126fd7adc20a531ee5c4f3c8664777b4e3fcc0559d6af"
+      "a398af566735ce448671b0af91ad0fc036eefdd4eb9782d0f375fc37b4e1beb4"
     ],
     "src/quantbt/alpha_portfolio/registry.py": [
       null,
@@ -90,6 +130,10 @@
     "src/quantbt/backends/_native_event_rust.py": [
       "489c4e5caf045bbd4a7b3f5828b89e11ee2e94435633ca5a96a0a5c59fabe831",
       "5accd409d9e90e6a2f9c894a5464c7c1fa1c9e584bf947a61d7cea74d460e0fb"
+    ],
+    "src/quantbt/backends/financial_stream_adapter.py": [
+      "36cb1e7208cbcf33e804651f20426710fa92955661915a182d10f1e617bc6ece",
+      "e8e1418395b3a3007b3d140f0268989432e2e5634deac0279c770ee398da05cb"
     ],
     "src/quantbt/backends/native_bar_controller_restore.py": [
       "da78fc7dc7d91fee1a4f31fa35e94464469adc67f58a806db12d012b1b6536b6",
