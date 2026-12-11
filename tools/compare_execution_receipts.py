@@ -151,7 +151,8 @@ def compare(expected, observed, *, expected_raw_sha256, observed_raw_sha256):
               "expected_events": len(left), "observed_events": len(right)}
     for index, (one, two) in enumerate(zip(left, right)):
         one, two = _normalized(one), _normalized(two)
-        if one != two:
+        # Preserve JSON scalar types, including nested terms and snapshots.
+        if json.dumps(one, sort_keys=True) != json.dumps(two, sort_keys=True):
             return result | {"status": "DIVERGENCE", "index": index, "expected": one, "observed": two}
     if len(left) != len(right):
         return result | {"status": "POPULATION_MISMATCH", "first_missing_index": min(len(left), len(right))}

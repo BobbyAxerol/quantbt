@@ -61,6 +61,16 @@ def test_same_nav_does_not_mask_first_execution_divergence(changed):
     assert result["expected"]["key"] == result["observed"]["key"] == "trade"
 
 
+def test_normalized_receipts_compare_json_types_inside_order_facts():
+    model = _capture()
+    observed = _capture("paper")
+    model["events"][1]["facts"]["terms"] = {"reduce_only": True}
+    observed["events"][1]["facts"]["terms"] = {"reduce_only": 1}
+    result = _compare(model, observed)
+    assert result["status"] == "DIVERGENCE"
+    assert result["index"] == 1
+
+
 @pytest.mark.parametrize("failure", ("raw", "float_id", "misbound_order", "missing_reconnect", "conflict", "future_quote"))
 def test_capture_rejects_unqualified_ownership_and_provenance(failure):
     other = _capture()
