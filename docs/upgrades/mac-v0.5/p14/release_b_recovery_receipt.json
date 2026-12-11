@@ -1,0 +1,127 @@
+{
+  "status": "LOCAL_RECOVERY_PASS_READY_FOR_HOSTED_RERUN",
+  "commit": "2560cc864dc2db3b8ae736a6c8e2ac936e440950",
+  "tree": "6cb9ed98d60c3ef282dc7e217e89c5170458a261",
+  "first_runs": {
+    "core": 48620405394,
+    "native": 48620411475
+  },
+  "failed_logs": [
+    {
+      "path": ".maturin/mac-v05/gate-s/release-b/native-cp311-first-failure.log",
+      "sha256": "3328980d03ad54e066efd0dd64d23c251c3c50696af2938ec6c27da7c3bcd6fa"
+    },
+    {
+      "path": ".maturin/mac-v05/gate-s/release-b/native-cp313-first-failure.log",
+      "sha256": "cdcb2bcfd369a37cd7ffd17c9540b0aa171477a4f2a03ffffb2adf6a35d2bffc"
+    }
+  ],
+  "roles": {
+    "direct": {
+      "cases": 313,
+      "groups": {
+        "native": {
+          "cases": 244,
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/direct-native.xml",
+            "sha256": "4d3391d0fdcb9f82a8e2f938c07d7ddd1bc656f0c1f9910c1cf974e687b825dd"
+          },
+          "evidence": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/direct-native.json",
+            "sha256": "f38ccdbf1ae59c1fe34de192ff764c2e363dfef6d8180d838ccde9e87911e1ca"
+          }
+        },
+        "shared-runner": {
+          "cases": 1,
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/direct-shared-runner.xml",
+            "sha256": "c3d0da137084c2b548067dafdffe02c84d65cc862db4ddda229a45804a800eac"
+          },
+          "evidence": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/direct-shared-runner.json",
+            "sha256": "8945efbc4bec789eba715985a02c8952e88493c40ff231d74c9f5f73423e8798"
+          }
+        },
+        "mac": {
+          "cases": 68,
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/direct-mac.xml",
+            "sha256": "499e82e8927665ba373fa1a8c61d1b1f85cf1d6d274e16f4bc2d40db57b5bba1"
+          },
+          "evidence": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/direct-mac.json",
+            "sha256": "7a1d55e290581bff848734ea9321d2a0def3f3e5746f3e8036245c617f3d973c"
+          }
+        }
+      },
+      "binding": {
+        "path": ".maturin/mac-v05/gate-s/release-b2/direct-binding.json",
+        "sha256": "74f757a67d1be128b4ba1d5b8de049257f37d29977e70e2c2ff719996c1a39b7"
+      }
+    },
+    "rebuilt": {
+      "cases": 313,
+      "groups": {
+        "native": {
+          "cases": 244,
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/rebuilt-native.xml",
+            "sha256": "306b18cf423bc08ee489039326798312057c5e80e56084897233966ffb7b3bd0"
+          },
+          "evidence": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/rebuilt-native.json",
+            "sha256": "ed18083688f6ff1b6e1b99c978d525569f29ab6104d2f75c59255c76cef4db0e"
+          }
+        },
+        "shared-runner": {
+          "cases": 1,
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/rebuilt-shared-runner.xml",
+            "sha256": "6283b6701418bed6ea26131790ed9e937d29922c017da920a3c548c95f65abad"
+          },
+          "evidence": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/rebuilt-shared-runner.json",
+            "sha256": "b9192fd05a1c004aca29293bc0990b8ea9fef17a2eee22c921558631bbeb4a7f"
+          }
+        },
+        "mac": {
+          "cases": 68,
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/rebuilt-mac.xml",
+            "sha256": "d5c3ada2cc5613d66719fd12ec6d392f55f93c1827a36bf7de3a95e71016507e"
+          },
+          "evidence": {
+            "path": ".maturin/mac-v05/gate-s/release-b2/rebuilt-mac.json",
+            "sha256": "756f5fda1aefa4dc11a1e598c6ca79cd733403b35ccbe7a88b9126817cc376b1"
+          }
+        }
+      },
+      "binding": {
+        "path": ".maturin/mac-v05/gate-s/release-b2/rebuilt-binding.json",
+        "sha256": "e8f92ea13f6c4d788cb7ec1b8e3d3cf50726261d31389149a216ee62035bb606"
+      }
+    }
+  },
+  "artifact_manifest": {
+    "path": ".maturin/mac-v05/gate-s/release-b2/candidate/artifacts.sha256",
+    "sha256": "5fbb3b1866e7a2b748ea73c9155014f212b67032d03869f1f7a4e9f527989ca6"
+  },
+  "cleanup": {
+    "status": "PASS",
+    "before": {
+      "bytes": 558600736768,
+      "inodes": 81079973
+    },
+    "after": {
+      "bytes": 558718869504,
+      "inodes": 81086574
+    },
+    "retained_files": 67,
+    "gained_bytes": 118132736,
+    "gained_inodes": 6601,
+    "manifest": {
+      "path": ".maturin/mac-v05/gate-s/release-b2/retained.sha256",
+      "sha256": "2de960586748c627e25e0ee717bbb1f0213a879027a1a64ca75ae2577fd5f660"
+    }
+  }
+}

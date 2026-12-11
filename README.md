@@ -15,8 +15,10 @@ while a governed Rust/PyO3 companion accelerates certified event workloads.
 Completed research/audit runs use the shared result/report surface. Explicit
 score/compact profiles retain only their documented outputs, not full audit data.
 
-This branch prepares **core 1.3.0 / native 0.4.5** for qualification.
-Current source adds explicit V4/V5 causal execution, strategy-owned partial
+The supported Linux pairing for **QuantBT 1.4.0** uses native **0.4.6**.
+The [multi-alpha portfolio](docs/alpha_portfolio.md) uses one native account and
+one quote currency, with disjoint instruments assigned to each alpha.
+V4/V5 support explicit causal execution, strategy-owned partial
 TP/SL, adaptive safety/amendments and portfolio targets with limits on the same
 Python or qualified Rust account. Native capability descriptors and exact
 artifact identities are required; version alone is insufficient. See the
@@ -28,7 +30,7 @@ an exit makes the position flat. Select `cancel_pending_on_exit_v1` with declare
 reference prices and quantities; legacy defaults retain their documented risks.
 See [execution/migration](docs/conditional_execution.md) and the
 [general portfolio upgrade](docs/portfolio_execution_upgrade.md).
-The Q121 candidate adds typed native-currency ledger/debt/carry/product/order/
+The Q121 routes include typed native-currency ledger/debt/carry/product/order/
 liquidity/package contracts and read-only APF evidence analysis. Capability,
 data fidelity and accounting scope are explicit: modeled execution is not a
 venue-calibrated exchange simulator. See the
@@ -44,11 +46,11 @@ For OHLCV TP/SL/limit experiments, read
 Legacy V2 and archived V3 results can reuse pre-entry extrema. V4 requires
 verified opening timestamps and an explicit modeled OHLC or OLHC path.
 Portfolio targets do not execute conditional orders, and default legacy static
-DCA exits do not automatically cancel pending safety orders. The candidate exposes warnings,
-input refusals and report assumptions; no version upgrade silently changes the
-selected model. These are local candidate changes, not a release receipt.
+DCA exits do not automatically cancel pending safety orders. QuantBT exposes
+warnings, input refusals and report assumptions. Keep the selected execution
+model and declared price path with the result.
 
-### APF Evidence And Returns (Unreleased Q121 Candidate)
+### APF Evidence And Returns
 
 `QuantBTDiagnostics` / `APF` provide opt-in, read-only qualification of retained
 account evidence from folders, frames or a caller-provided resolver. The same
@@ -204,10 +206,10 @@ Release pair declared by this source revision:
 
 | Distribution | Version | Purpose |
 |---|---:|---|
-| `quantbt-engine` | `1.3.0` candidate | Public API, Python/Numba engines, APF, reports and compatibility oracle |
-| `quantbt-native` | `0.4.5` candidate | Internal PyO3 extension, Q121 typed native contracts and existing QMS capabilities |
+| `quantbt-engine` | `1.4.0` candidate | Public API, multi-alpha portfolio, Python/Numba engines and APF |
+| `quantbt-native` | `0.4.6` candidate | Internal PyO3 extension, shared account capital resources and existing QMS capabilities |
 
-The rollback pair is `1.2.1 / 0.4.4`. QMS is opt-in. Enabling its
+The published rollback pair is `1.3.0 / 0.4.5`. QMS is opt-in. Enabling its
 compiled capability does not enable meta selection or change an existing
 endpoint/account policy. See the
 [QMS release handoff](docs/meta_selection/RELEASE_HANDOFF.md) for exact artifact,

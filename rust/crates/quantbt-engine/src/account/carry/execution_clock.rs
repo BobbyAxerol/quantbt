@@ -10,6 +10,9 @@ use crate::{
 };
 use std::collections::BTreeMap;
 
+pub(super) type RecordedRootEvents<'a> =
+    BTreeMap<u64, Vec<(u64, usize, &'a FinancialOperationV1, bool)>>;
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct FinancialClockEventV2 {
     pub event_id: u64,
@@ -59,13 +62,14 @@ pub struct FinancialExecutionClockV2 {
     pub root_mapping_complete: bool,
     pub events: Vec<FinancialClockEventV2>,
     pub roots: Vec<FinancialRootClockV2>,
+    pub funding_fixing_anchors: Option<Vec<(u64, u64)>>,
     pub action_receipts: Option<Vec<FinancialActionReceiptV1>>,
     pub terminal_order_feedback: Option<TerminalOrderFeedbackV1>,
     pub working_order_handoff: Option<WorkingOrderHandoffV1>,
     pub modeled_working_order_handoff: Option<ModeledWorkingOrderHandoffV1>,
     pub terminal_correction_orders: Option<WorkingOrderHandoffV1>,
     pub correction_handoff: Option<ImportedCorrectionHandoffV1>,
-    pub funding_handoff: Option<ImportedFundingBoundaryV2>,
+    pub funding_handoff: Option<ImportedFundingBoundaryV3>,
     pub product_lifecycle: Option<ImportedProductLifecycleV1>,
 }
 
@@ -79,6 +83,106 @@ enum ReceiptCapture {
 }
 
 impl CarrySessionV1 {
+    fn capture_funding_fixing_anchors(&self, budget: usize) -> Option<Vec<(u64, u64)>> {
+        let mut anchors = Vec::new();
+        let mut late = false;
+        for &id in self.state.entitlements.keys() {
+            let Some(fixing) = self.economic.get(&id) else {
+                continue;
+            };
+            if fixing.economic_at == fixing.available_at {
+                continue;
+            }
+            late = true;
+            if self.imported_funding_lots(id).ok()?.is_some() {
+                // The predecessor's ordinal is outside this physical clock.
+                return None;
+            }
+            if let Some((_, anchor)) = self.funding_causal_prefix(fixing).ok()? {
+                if anchors.len() == budget.min(4096) {
+                    return None;
+                }
+                anchors.push((id, anchor));
+            }
+        }
+        late.then_some(anchors)
+    }
+
+    pub(super) fn recorded_root_events<'a>(
+        &'a self,
+        in_scope: impl Fn(&CarryEventV1) -> bool,
+    ) -> RecordedRootEvents<'a> {
+        let mut recorded = RecordedRootEvents::new();
+        for event in self.economic.values().filter(|event| in_scope(event)) {
+            let Some((_, Some(ordinal))) = self.clock.registered_dispatch_v1(event.event_id) else {
+                continue;
+            };
+            let mut insert = |op: &'a FinancialOperationV1, grouped| {
+                recorded.entry(op.operation_id).or_default().push((
+                    event.event_id,
+                    ordinal,
+                    op,
+                    grouped,
+                ));
+            };
+            match &event.action {
+                CarryActionV1::Order(OrderActionV1::ObservedReport {
+                    operation: Some(op),
+                    ..
+                }) => {
+                    insert(op, false);
+                }
+                CarryActionV1::Order(OrderActionV1::ObservedCorrectionGroup(group)) => {
+                    for member in &group.members {
+                        insert(&member.operation, true);
+                    }
+                }
+                CarryActionV1::Order(OrderActionV1::ObservedCorrectionBatch(legs)) => {
+                    for member in legs.iter().flat_map(|leg| &leg.members) {
+                        insert(&member.operation, true);
+                    }
+                }
+                _ => {}
+            }
+        }
+        recorded
+    }
+
+    pub(super) fn financial_root_source(
+        &self,
+        op: &FinancialOperationV1,
+        recorded: &RecordedRootEvents<'_>,
+    ) -> Option<(u64, &'static str)> {
+        if self.financial.get(&op.operation_id) == Some(op) {
+            return Some((op.operation_id, "RAW_INPUT"));
+        }
+        let report = recorded.get(&op.operation_id).and_then(|candidates| {
+            // An immutable retry does not become a second posting source.
+            let mut body = op.clone();
+            body.reservation = None;
+            candidates
+                .iter()
+                .filter(|(id, _, original, grouped)| {
+                    if *grouped {
+                        let mut member = body.clone();
+                        member.causation_id = original.causation_id;
+                        body.causation_id == Some(*id) && **original == member
+                    } else {
+                        **original == body
+                    }
+                })
+                .min_by_key(|(_, ordinal, _, _)| *ordinal)
+                .map(|(id, _, _, _)| (*id, "RECORDED_REPORT"))
+        });
+        report.or_else(|| {
+            let cause = op.causation_id?;
+            self.economic
+                .get(&cause)
+                .filter(|event| matches!(event.action, CarryActionV1::Order(_)))
+                .map(|_| (cause, "GENERATED_CAUSE"))
+        })
+    }
+
     fn capture_action_receipts_v1(
         &self,
         budget: usize,
@@ -256,6 +360,7 @@ impl CarrySessionV1 {
                 matches!(
                     op.kind,
                     FinancialOperationKindV1::PositionFill { .. }
+                        | FinancialOperationKindV1::PositionFillBySide { .. }
                         | FinancialOperationKindV1::Correction { .. }
                 )
             })
@@ -297,7 +402,10 @@ impl CarrySessionV1 {
                 "raw_financial"
             } else {
                 match self.economic.get(&event.id.0).map(|e| &e.action) {
-                    Some(CarryActionV1::FundingEntitlement { .. }) => "funding_entitlement",
+                    Some(
+                        CarryActionV1::FundingEntitlement { .. }
+                        | CarryActionV1::FundingEntitlementBySide { .. },
+                    ) => "funding_entitlement",
                     Some(CarryActionV1::Order(OrderActionV1::ImportProductReceiptsV1(_))) => {
                         "imported_product_receipts"
                     }
@@ -327,7 +435,8 @@ impl CarrySessionV1 {
                     )) => "recorded_report",
                     Some(
                         CarryActionV1::ImportFundingV1(_)
-                        | CarryActionV1::ImportFundingWithHistoryV2(_),
+                        | CarryActionV1::ImportFundingWithHistoryV2(_)
+                        | CarryActionV1::ImportFundingWithProofV3(_),
                     ) => "imported_funding",
                     Some(CarryActionV1::ImportProductLifecycleV1(_)) => {
                         "imported_product_lifecycle"
@@ -359,82 +468,16 @@ impl CarrySessionV1 {
             ));
         }
         let by_event: BTreeMap<_, _> = events.iter().map(|event| (event.event_id, event)).collect();
-        let mut recorded: BTreeMap<u64, Vec<(u64, &FinancialOperationV1, bool)>> = BTreeMap::new();
-        for event in self.economic.values() {
-            if !by_event.contains_key(&event.event_id) {
-                continue;
-            }
-            match &event.action {
-                CarryActionV1::Order(OrderActionV1::ObservedReport {
-                    operation: Some(op),
-                    ..
-                }) => {
-                    recorded
-                        .entry(op.operation_id)
-                        .or_default()
-                        .push((event.event_id, op, false));
-                }
-                CarryActionV1::Order(OrderActionV1::ObservedCorrectionGroup(group)) => {
-                    for member in &group.members {
-                        let op = &member.operation;
-                        recorded.entry(op.operation_id).or_default().push((
-                            event.event_id,
-                            op,
-                            true,
-                        ));
-                    }
-                }
-                CarryActionV1::Order(OrderActionV1::ObservedCorrectionBatch(legs)) => {
-                    for member in legs.iter().flat_map(|leg| &leg.members) {
-                        let op = &member.operation;
-                        recorded.entry(op.operation_id).or_default().push((
-                            event.event_id,
-                            op,
-                            true,
-                        ));
-                    }
-                }
-                _ => {}
-            }
-        }
+        let recorded = self.recorded_root_events(|event| by_event.contains_key(&event.event_id));
         let mut roots = Vec::with_capacity(root_count);
         for op in &self.account.history {
             let kind = match op.kind {
                 FinancialOperationKindV1::PositionFill { .. } => "PositionFill",
+                FinancialOperationKindV1::PositionFillBySide { .. } => "PositionFillBySide",
                 FinancialOperationKindV1::Correction { .. } => "Correction",
                 _ => continue,
             };
-            let mut source = None;
-            if self.financial.get(&op.operation_id) == Some(op) {
-                source = Some((op.operation_id, "RAW_INPUT"));
-            } else if let Some(candidates) = recorded.get(&op.operation_id) {
-                // A retry can repeat one immutable report. The actual first
-                // successful publication owns this already committed root.
-                let mut body = op.clone();
-                body.reservation = None;
-                source = candidates
-                    .iter()
-                    .filter(|(id, original, grouped)| {
-                        if *grouped {
-                            let mut member = body.clone();
-                            member.causation_id = original.causation_id;
-                            body.causation_id == Some(*id) && **original == member
-                        } else {
-                            **original == body
-                        }
-                    })
-                    .min_by_key(|(id, _, _)| by_event[id].dispatch_ordinal)
-                    .map(|(id, _, _)| (*id, "RECORDED_REPORT"));
-            }
-            if source.is_none()
-                && let Some(cause) = op.causation_id
-                && self
-                    .economic
-                    .get(&cause)
-                    .is_some_and(|event| matches!(event.action, CarryActionV1::Order(_)))
-            {
-                source = Some((cause, "GENERATED_CAUSE"));
-            }
+            let source = self.financial_root_source(op, &recorded);
             let bound = source.and_then(|(id, binding)| {
                 by_event
                     .get(&id)
@@ -509,6 +552,9 @@ impl CarrySessionV1 {
             .as_ref()
             .filter(|_| recorded_stream)
             .and_then(|rows| self.capture_product_lifecycle(observed_at, remaining - rows.len()));
+        let funding_fixing_anchors = self.capture_funding_fixing_anchors(
+            remaining - action_receipts.as_ref().map_or(0, Vec::len),
+        );
         Ok(Some(FinancialExecutionClockV2 {
             account_owner: self.account.owner,
             account_generation: self.account.generation,
@@ -521,6 +567,7 @@ impl CarrySessionV1 {
             root_mapping_complete,
             events,
             roots,
+            funding_fixing_anchors,
             action_receipts,
             terminal_order_feedback,
             working_order_handoff,

@@ -40,7 +40,9 @@ pub fn validate_imported_opening_frontier<'a>(
                     && event.available_at == opening_at
                     && event.received_at == opening_at
                     && valuation.as_of == opening_at => {}
-            CarryActionV1::ImportFundingV1(_) | CarryActionV1::ImportFundingWithHistoryV2(_)
+            CarryActionV1::ImportFundingV1(_)
+            | CarryActionV1::ImportFundingWithHistoryV2(_)
+            | CarryActionV1::ImportFundingWithProofV3(_)
                 if event.event_id == super::IMPORTED_FUNDING_SETUP_ID
                     && event.available_at == opening_at => {}
             CarryActionV1::ImportProductLifecycleV1(_)

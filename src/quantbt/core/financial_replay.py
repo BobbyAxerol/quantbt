@@ -330,8 +330,14 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     if request.order_bundle is not None and request.order_bundle.risk_observation_plan is not None:
         request.order_bundle.risk_observation_plan.validate_bundle(request.order_bundle)
         from .order_risk_observations import OrderRiskObservationPlanV2, RecordedOrderRiskObservationPlanV1
+        from .risk import OKX_OPTION_EXPIRY_CAPABILITY
+
         plan_type = type(request.order_bundle.risk_observation_plan)
-        if request.product_bundle is not None and plan_type is not RecordedOrderRiskObservationPlanV1:
+        modeled_option_expiry = (plan_type is OrderRiskObservationPlanV2
+            and type(envelope) is FinancialExecutionRequestV1
+            and OKX_OPTION_EXPIRY_CAPABILITY in envelope.handshake.required_capabilities)
+        if (request.product_bundle is not None and plan_type is not RecordedOrderRiskObservationPlanV1
+                and not modeled_option_expiry):
             raise ValueError("modeled committed order-risk observations do not support product-managed marks")
         if request.order_bundle.initial_risk.frame.risk_currency != request.reporting_currency:
             raise ValueError("committed order-risk prices require the declared risk/reporting numeraire to match")

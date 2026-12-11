@@ -16,7 +16,7 @@ from ..contracts._shared import ContractError
 from ..contracts.compatibility import BoundaryHandshakeV1
 from ..contracts.contingent import LevelSpecV1, QuantitySpecV1
 from ..contracts.numeric import RoundingMode
-from . import carry, financial_observations, liquidity_execution
+from . import carry, financial_hedge, financial_observations, liquidity_execution
 from . import order_algorithms, order_business, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
 from .financial_replay import (
     FinancialReplayRequest, RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY,
@@ -69,6 +69,15 @@ from .order_close_all import (CAPABILITY as _CLOSE_ALL_CAPABILITY, ExecutionAlgo
 from .order_maintenance import (CAPABILITY as _MAINTENANCE_CAPABILITY,
                                 LATENCY_CAPABILITY as _MAINTENANCE_LATENCY_CAPABILITY,
                                 BAR1M_REPEATED_CAPABILITY, BAR1M_DELAYED_CAPABILITY, BAR1M_CROSS_MINUTE_CAPABILITY,
+                                BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+                                BAR1M_CROSS_POOL_SECONDARY_IOC_CAPABILITY,
+                                BAR1M_FUNDING_CORRECTION_CAPABILITY,
+                                BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY,
+                                BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY, BAR1M_MULTI_SETTLEMENT_CAPABILITY,
+                                BAR1M_COLLATERAL_FX_CAPABILITY, BAR1M_POOLED_PRIORITY_CAPABILITY,
+                                BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY,
+                                VENUE_LIQUIDATION_CANCEL_CAPABILITY, VENUE_LIQUIDATION_SEQUENCE_CAPABILITY,
+                                OKX_LIQUIDATION_PHASE_CAPABILITY, OKX_LIQUIDATION_SEARCH_CAPABILITY,
                                 required_capabilities as maintenance_capabilities)
 from .package_parent_control import (CAPABILITY as _PARENT_CONTROL_CAPABILITY,
                                      PackageParentControlPlanV1)
@@ -77,6 +86,36 @@ __all__ = ["FinancialExecutionRequestV1", "financial_component"]
 
 _BASE_CAPABILITIES = frozenset(("financial_envelope_v1", "financial_account_v1"))
 _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
+    financial_hedge.CAPABILITY,
+    financial_hedge.READBACK_CAPABILITY,
+    financial_hedge.COIN_M_HEDGE_CAPABILITY,
+    financial_hedge.CROSS_POOL_CAPABILITY,
+    financial_hedge.POOL_ROSTER_CAPABILITY,
+    financial_hedge.BAR1M_CAPABILITY,
+    financial_hedge.BAR1M_CROSS_MARKET_CAPABILITY,
+    financial_hedge.BAR1M_DELAY_CAPABILITY,
+    financial_hedge.BAR1M_DUAL_BRACKET_CAPABILITY,
+    financial_hedge.BAR1M_POOL_ROSTER_CAPABILITY,
+    financial_hedge.BAR1M_POOL_DELAY_CAPABILITY,
+    financial_hedge.BAR1M_POOL_MULTI_DELAY_CAPABILITY,
+    risk.VENUE_LINEAR_CAPABILITY,
+    risk.BINANCE_ACCOUNT_MARGIN_CAPABILITY,
+    risk.BINANCE_TAKEOVER_CAPABILITY,
+    risk.BINANCE_NATIVE_IOC_CAPABILITY,
+    risk.BINANCE_COIN_MARGIN_CAPABILITY,
+    risk.BINANCE_COIN_IOC_CAPABILITY,
+    risk.BINANCE_COIN_BAND_CAPABILITY,
+    risk.BINANCE_COIN_FUNDING_CAPABILITY,
+    risk.OKX_OPTIONS_MARGIN_CAPABILITY,
+    risk.OKX_OPTION_EXPIRY_CAPABILITY,
+    risk.OKX_ACCOUNT_MARGIN_CAPABILITY,
+    risk.OKX_PENDING_SPOT_CAPABILITY,
+    risk.OKX_POTENTIAL_BORROW_CAPABILITY,
+    risk.OKX_DERIVATIVE_MR8_CAPABILITY,
+    "financial_okx_forced_repay_v1",
+    risk.OKX_DERIVATIVE_BORROW_CAPABILITY,
+    risk.OKX_WORKING_CREDIT_CAPABILITY,
+    "financial_okx_forced_repay_upl_v1",
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_carry_trace_rows_v1",
@@ -105,16 +144,24 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY,
     liquidity_execution.MODELED_BAR_PATH_CROSS_MARKET_CAPABILITY,
+    liquidity_execution.MODELED_BAR_PATH_POOLED_MARKET_CAPABILITY,
+    liquidity_execution.BAR1M_TWO_TRADER_CROSS_POOL_CAPABILITY,
+    liquidity_execution.BAR1M_THREE_TRADED_SETTLEMENT_CAPABILITY,
     carry.BAR1M_INTRAMINUTE_FUNDING_CAPABILITY,
     carry.BAR1M_MULTI_MINUTE_FUNDING_CAPABILITY,
+    carry.BAR1M_FUNDING_EPISODE_CUSTODY_CAPABILITY,
+    carry.BAR1M_FUNDING_FIXING_RECEIPT_CAPABILITY,
     order_execution.CAMPAIGN_ENTRY_SLOTS_CAPABILITY,
     "package_execution_v1", package_execution.PACKAGE_CASH_BUDGET_CAPABILITY, "historical_funding_entitlement_v1",
     package_execution.PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY,
+    package_execution.PACKAGE_ATOMIC_NET_OUTPUT_CAPABILITY,
     "financial_stream_committed_risk_report_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
     order_risk_observations.RECORDED_RISK_CAPABILITY,
     risk.CROSS_MARGIN_CAPABILITY,
+    risk.PORTFOLIO_MARGIN_CAPABILITY,
     risk.BAR1M_CROSS_MARGIN_CAPABILITY,
+    risk.BAR1M_EXPANDED_POOL_CAPABILITY,
     risk.TIERED_MAINTENANCE_CAPABILITY,
     carry.ORDER_QUOTA_CAPABILITY,
     "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",
@@ -155,6 +202,16 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     BAR1M_REPEATED_CAPABILITY,
     BAR1M_DELAYED_CAPABILITY,
     BAR1M_CROSS_MINUTE_CAPABILITY,
+    BAR1M_CROSS_POOL_DELAYED_CAPABILITY, BAR1M_CROSS_POOL_FUNDING_CAPABILITY,
+    BAR1M_CROSS_POOL_SECONDARY_IOC_CAPABILITY,
+    BAR1M_FUNDING_CORRECTION_CAPABILITY,
+    BAR1M_MULTI_SETTLEMENT_CAPABILITY, BAR1M_CROSS_POOL_MULTI_DELAY_CAPABILITY,
+    BAR1M_COLLATERAL_FX_CAPABILITY,
+    BAR1M_POOLED_PRIORITY_CAPABILITY,
+    BAR1M_CROSS_POOL_FUNDING_SCHEDULE_CAPABILITY,
+    BAR1M_OWNED_FUNDING_SCHEDULE_CAPABILITY,
+    VENUE_LIQUIDATION_SEQUENCE_CAPABILITY, VENUE_LIQUIDATION_CANCEL_CAPABILITY,
+    OKX_LIQUIDATION_PHASE_CAPABILITY, OKX_LIQUIDATION_SEARCH_CAPABILITY,
     _MAINTENANCE_LATENCY_CAPABILITY,
     _AUDIT_CAPABILITY,
     _PARENT_CONTROL_CAPABILITY,
@@ -217,10 +274,33 @@ def _tuple(value: object, path: str) -> tuple:
     return value
 
 
+def _bar1m_fixing_extends_publication(events, orders) -> bool:
+    """Require the fixing receipt gate when it advances the previous clock."""
+    latency = orders.profile.feedback_latency_ns
+    fixings = tuple(event for event in events
+                    if event.kind in ("funding_entitlement", financial_hedge.ENTITLEMENT)
+                    and type(event.received_at) is int and event.received_at > event.available_at + latency)
+    if not fixings:
+        return False
+    bills = tuple(event for event in events if event.kind in ("funding_payment", "funding_correction")
+                  and type(event.received_at) is int)
+    for bar in orders.liquidity_bundle.events:
+        if type(bar) is not liquidity_execution.ModeledBarPathEventV1:
+            continue
+        previous_receipt = max(bar.received_at, bar.available_at + latency)
+        fixing_receipt = max((row.received_at for row in fixings if row.available_at < bar.available_at),
+                             default=previous_receipt)
+        if fixing_receipt > previous_receipt and not any(
+                bill.available_at < bar.available_at and bill.received_at >= fixing_receipt for bill in bills):
+            return True
+    return False
+
+
 def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]:
     _financial_root(financial)
     required = set(_BASE_CAPABILITIES)
     required.update(audit_capabilities(financial))
+    required.update(financial_hedge.required_capabilities(financial))
     required.update(product_revision_capabilities(financial))
     required.update(order_revision_capabilities(financial))
     required.update(claim_revision_capabilities(financial))
@@ -232,7 +312,11 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
     required.update(close_all_capabilities(financial))
     required.update(maintenance_capabilities(financial))
     required.update(risk.required_cross_margin_capabilities(financial))
+    required.update(risk.required_portfolio_margin_capabilities(financial))
     required.update(risk.required_tiered_maintenance_capabilities(financial))
+    required.update(risk.required_venue_linear_capabilities(financial))
+    required.update(risk.required_binance_account_capabilities(financial))
+    required.update(risk.required_okx_options_capabilities(financial))
     required.update(carry.order_quota_capabilities(financial.carry_bundle))
     required.update(order_risk_observations.recorded_linear_product_risk_capabilities(financial))
     required.update(order_algorithms.protective_handoff_capabilities(financial))
@@ -320,8 +404,13 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         required.update(modeled_path_caps)
         active_maintenance = liquidity_execution.MODELED_BAR_PATH_ACTIVE_MAINTENANCE_CAPABILITY in modeled_path_caps
         if active_maintenance:
+            if financial.carry_bundle is not None and any(
+                    event.kind == "funding_correction" for event in financial.carry_bundle.events):
+                required.add(BAR1M_FUNDING_CORRECTION_CAPABILITY)
             required.update((_MAINTENANCE_CAPABILITY, "financial_stream_committed_risk_report_v1"))
             carry_events = () if financial.carry_bundle is None else financial.carry_bundle.events
+            if _bar1m_fixing_extends_publication(carry_events, orders):
+                required.add(carry.BAR1M_FUNDING_FIXING_RECEIPT_CAPABILITY)
             funding_events = tuple(event for event in carry_events if event.kind in carry.FUNDING_PAIR_KINDS)
             if funding_events:
                 required.add(carry.BAR1M_INTRAMINUTE_FUNDING_CAPABILITY)
@@ -337,9 +426,11 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
                 raise ContractError("UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", prefix + "algorithm_bundle",
                                     "native protection requires the explicit modeled path suffix")
             accounts = financial.accounts[:1] if risk.uses_bar1m_cross_margin(orders) else financial.accounts
-            validate_modeled_bar_path_protection(orders, accounts,
-                                                execution_end_at=orders.liquidity_bundle.profile.execution_end_at,
-                                                active_maintenance=active_maintenance)
+            validate_modeled_bar_path_protection(
+                orders, accounts, physical_hedge=financial_hedge.bar1m_hedge_profile(financial),
+                execution_end_at=orders.liquidity_bundle.profile.execution_end_at,
+                active_maintenance=active_maintenance,
+            )
             required.add(liquidity_execution.MODELED_BAR_PATH_PROTECTION_CAPABILITY)
             if lifecycle:
                 required.add(liquidity_execution.MODELED_BAR_PATH_LIFECYCLE_PROTECTION_CAPABILITY)

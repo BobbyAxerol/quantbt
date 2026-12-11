@@ -1,6 +1,6 @@
 """Owner-approved real-alpha review; private inputs/artifacts, no release actions.
 
-Run prepare with the data-loader environment, then worker with the qualified
+Run prepare with the HMD reader environment, then worker with the qualified
 installed candidate environment. Never execute notebook tuning/display cells.
 """
 
@@ -23,9 +23,7 @@ from time import perf_counter, process_time
 
 REPO = Path(__file__).resolve().parents[1]
 PRIVATE_ROOT = REPO / "data/local/qms-real-review"
-NOTEBOOK = Path(
-    "/root/bobby/pool_alpha/alphas_storage/TA/gradient_rsi/gradient_rsi_holdout_live.ipynb"
-)
+NOTEBOOK = Path.home() / "pool_alpha/alphas_storage/TA/gradient_rsi/gradient_rsi_holdout_live.ipynb"
 ACCOUNT = dict(
     initial_capital=20000, leverage=1, maintenance_ratio=0.005,
     contract_size=1.0, use_funding=True, funding_rate=0.0001,
@@ -91,32 +89,28 @@ def extract_alpha(notebook):
     return code, ranges
 
 
-def prepare(root):
-    import pandas as pd
+def prepare(root, *, notebook=NOTEBOOK):
+    from quantbt.benchmarks._hmd_ohlcv import load_hmd_ohlcv
 
-    root.mkdir(parents=True, exist_ok=True)
-    code, ranges = extract_alpha(NOTEBOOK)
-    (root / "alpha.py").write_text(code)
-    sys.path.insert(0, "/root/bobby/pool_alpha/alphas_storage/_get_data")
-    from data_loader import CryptoBinance1m
+    root = private_path(root)
+    if root.exists():
+        raise FileExistsError("choose a new private review root for the HMD registration")
+    code, ranges = extract_alpha(notebook)
 
     started = perf_counter()
-    frame = CryptoBinance1m().load_resampled(
-        "ETHUSDT", timeframe="1h", start_date="2020-01-01",
-        end_date="2024-04-30 23:59:59", check_val=True,
-    ).sort_values("time").rename(columns={"time": "datetime"}).set_index("datetime")
-    frame.index = pd.DatetimeIndex(frame.index)
-    frame.index = (frame.index.tz_localize("UTC") if frame.index.tz is None
-                   else frame.index.tz_convert("UTC"))
-    frame = frame.loc["2020-01-01":"2024-04-30 23:59:59"]
+    frame = load_hmd_ohlcv(
+        "binance", "perpetual", "ETHUSDT", timeframe="1h", start="2020-01-01", end="2024-05-01",
+    )
     market = validate_market(frame)
+    root.mkdir(parents=True, exist_ok=False)
+    (root / "alpha.py").write_text(code)
     frame.to_csv(root / "market.csv.gz", compression="gzip", index_label="datetime")
     registration = {
         "schema": "qms-real-review-v1", "alpha": "Gradient RSI", "symbol": "ETHUSDT",
-        "timeframe": "1h", "notebook_sha256": sha256(NOTEBOOK.read_bytes()).hexdigest(),
+        "timeframe": "1h", "notebook_sha256": sha256(Path(notebook).read_bytes()).hexdigest(),
         "alpha_sha256": sha256(code.encode()).hexdigest(), "ranges": ranges,
         "account": ACCOUNT, "canonical_one_way_fee_rate": 0.00025,
-        "market": market, "load_seconds": perf_counter() - started,
+        "market": market, "market_source": frame.attrs["hmd"], "load_seconds": perf_counter() - started,
         "source_commit": "6c0f877", "research_exposure": "research_only",
         "calendar": "monthly 2022-01 through 2024-04; rolling 365D IS",
         "main_trials_per_fold": 128, "minimum_origins": 12, "seed": 731,
@@ -159,9 +153,15 @@ def memory():
     return values
 
 
-def load_inputs(root):
+def read_market_file(path, market_source):
+    """Keep registered HMD floats exact and use the historical CSV parser for older receipts."""
     import pandas as pd
 
+    precision = "round_trip" if market_source and "manifest_sha256" in market_source else None
+    return pd.read_csv(path, index_col="datetime", parse_dates=["datetime"], float_precision=precision)
+
+
+def load_inputs(root):
     registration = json.loads((root / "registration.json").read_text())
     alpha_path = root / "alpha.py"
     if sha256(alpha_path.read_bytes()).hexdigest() != registration["alpha_sha256"]:
@@ -170,7 +170,7 @@ def load_inputs(root):
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
-    frame = pd.read_csv(root / "market.csv.gz", index_col="datetime", parse_dates=["datetime"])
+    frame = read_market_file(root / "market.csv.gz", registration.get("market_source"))
     if validate_market(frame) != registration["market"]:
         raise ValueError("private market identity changed")
     ranges = {k: tuple(v) for k, v in registration["ranges"].items()}
@@ -470,13 +470,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("prepare", "worker", "summarize"))
     parser.add_argument("--root", type=Path, default=PRIVATE_ROOT)
+    parser.add_argument("--notebook", type=Path, default=NOTEBOOK)
     parser.add_argument("--kind", choices=("sampler", "meta"), default="meta")
     parser.add_argument("--arm", choices=("off", "shadow", "active_rust", "active_reference"), default="off")
     parser.add_argument("--recipe", choices=RECIPES, default="tpe_legacy")
     args = parser.parse_args()
     root = private_path(args.root)
     if args.action == "prepare":
-        prepare(root)
+        prepare(root, notebook=args.notebook)
     elif args.action == "summarize":
         summarize(root)
     else:

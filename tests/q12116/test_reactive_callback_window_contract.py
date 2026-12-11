@@ -141,7 +141,7 @@ def test_partial_owner_success_does_not_create_exception_or_return_an_owner():
 
 def test_stub_driver_only_processes_requested_absolute_bars():
     observed = []
-    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), processed_bar=2,
+    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), processed_bar=2, poisoned=False,
         execution_counters={"bars_processed": 0}, _process_single_bar=observed.append)
     native_event._NativeEventReactiveSession.process_bar(owner, 5)
     native_event._NativeEventReactiveSession.process_bar(owner, 5)
@@ -163,7 +163,7 @@ def test_stub_driver_preserves_committed_prefix_and_original_failure():
             raise original
         observed.append(bar)
 
-    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), processed_bar=2,
+    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), processed_bar=2, poisoned=False,
         execution_counters={"bars_processed": 0}, _process_single_bar=step)
     with pytest.raises(RuntimeError) as caught:
         native_event._NativeEventReactiveSession.process_bar(owner, 5)
@@ -171,11 +171,12 @@ def test_stub_driver_preserves_committed_prefix_and_original_failure():
     assert observed == [3]
     assert owner.processed_bar == 3
     assert owner.execution_counters["bars_processed"] == 1
+    assert owner.poisoned
 
 
 def test_stub_schedule_drops_preload_and_suffix_without_touching_commands():
     command = NS(close_group_on_flat_fill=False, actual_fill_group=None, strategy_id=None)
-    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), chronology=None, scheduled={})
+    owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), chronology=None, scheduled={}, poisoned=False)
     for bar in (0, 2, 4, 6, 7, 8):
         native_event._NativeEventReactiveSession.schedule(owner, bar, [command])
     assert owner.scheduled == {4: [command]}
@@ -187,7 +188,7 @@ def test_stub_chronology_schedule_uses_full_expiry_clock_after_opening():
     command = NS(close_group_on_flat_fill=False, actual_fill_group=None, strategy_id=None)
     owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), processed_bar=2, idx=idx,
         chronology=NS(validate_expiry=lambda clock, item: validations.append((clock, item))),
-        scheduled={})
+        scheduled={}, poisoned=False)
     with pytest.raises(ValueError, match="after opening observation"):
         native_event._NativeEventReactiveSession.schedule(owner, 3, [command])
     native_event._NativeEventReactiveSession.schedule(owner, 4, [command])
@@ -251,6 +252,11 @@ def test_shared_chronological_funding_uses_local_buffer_not_absolute_source_bar(
     idx = pd.date_range("2026-01-01", periods=8, freq="h", tz="UTC")
     prices = np.full((8, 1), 100.0)
     records = []
+    match_calls = []
+
+    def match_orders(bar, *, replacements=()):
+        match_calls.append((bar, tuple(replacements)))
+
     owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), idx=idx,
         liquidated=False, chronology=NS(opening_ns=tuple(idx.asi8 - 1), path="OHLC", fill_capacity=None),
         _chronology_policy_fingerprint="test", opens_arr=prices,
@@ -258,7 +264,7 @@ def test_shared_chronological_funding_uses_local_buffer_not_absolute_source_bar(
             funding=np.full((8, 1), 0.001), is_funding_bar=np.ones(8, dtype=bool)),
         current_pos=np.array([2.0]), contract_sizes=np.ones(1), _chronology_prices=prices[4],
         equity=1000.0, total_funding=0.0, funding_path=np.zeros(3), use_funding=True,
-        scheduled={}, _match_orders=lambda bar: None, _compact_pending=lambda: None,
+        scheduled={}, _match_orders=match_orders, _compact_pending=lambda: None,
         _record_bar=lambda bar: None, _chronology_account_event=lambda *row: records.append(row))
     monkeypatch.setattr(shared, "_mark", lambda *args: None)
     monkeypatch.setattr(shared, "_expire", lambda *args: None)
@@ -268,6 +274,7 @@ def test_shared_chronological_funding_uses_local_buffer_not_absolute_source_bar(
     np.testing.assert_array_equal(owner.funding_path, [0.0, 0.2, 0.0])
     assert owner.equity == 999.8 and owner.total_funding == 0.2
     assert records[0][0:2] == (4, "funding_settlement")
+    assert match_calls == [(4, ()), (4, ())]
 
 
 def test_stub_chronological_opening_observation_does_not_invoke_walker(monkeypatch):

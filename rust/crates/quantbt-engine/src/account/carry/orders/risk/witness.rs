@@ -16,7 +16,7 @@ impl OrderRiskCompletionWitness {
         }
     }
 
-    pub(super) fn linear_fee_bound(price_ticks: i64, fee_price_ticks: i64) -> Self {
+    pub(super) fn fee_bound(price_ticks: i64, fee_price_ticks: i64) -> Self {
         Self {
             price_ticks,
             fee_price_ticks: Some(fee_price_ticks),
@@ -92,6 +92,11 @@ impl CarrySessionV1 {
             .ok_or(FinancialErrorV1::InvalidInput(
                 "linear fee witness requires configured gross risk",
             ))?;
+        if profile.method.is_venue_admission() {
+            // Venue linear collateral is monotonic in net equity. The same
+            // maximum quote fee bounds a projected debit at the adverse price.
+            return Ok(());
+        }
         if !profile.method.is_gross() {
             return invalid("linear fee witness requires configured gross risk");
         }

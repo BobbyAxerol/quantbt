@@ -114,18 +114,47 @@ impl CarrySessionV1 {
             if !matches!(command.kind, OrderCommandKindV1::Cancel { .. })
                 && next.lifecycle.lifecycle().is_working()
             {
-                reason = self.validate_working_order(&mut next, event)?;
+                // A retained book revision stays in the existing maker queue.
+                // Only an arriving revision can take the current depth.
+                let retained_maker = matches!(effect.priority, PriorityEffectV1::Retained(_))
+                    && state.liquidity.is_some()
+                    && !state.liquidity_arrivals.contains(&id);
+                let role = if next.place.post_only || retained_maker {
+                    OrderLiquidityRoleV1::Maker
+                } else {
+                    OrderLiquidityRoleV1::Taker
+                };
+                reason = self.validate_working_order(&mut next, event, role)?;
                 if reason.is_none() {
                     let risk = match self.order_quota_base(&next) {
                         Err(error) => Err(error),
-                        Ok(quota) => match self.order_completion_proposal(&next, event) {
-                            Ok(operations) => match quota {
+                        Ok(quota) => match self
+                            .order_completion_proposal_with_role(&next, event, role)
+                        {
+                            Ok(mut operations) => match quota {
                                 Some(base) => {
                                     self.preview_order_quota(operations, &next, base, event)
                                 }
-                                None => {
-                                    self.check_order_risk(&next, &operations, event.available_at)
-                                }
+                                None if maintenance_quote_ioc && modeled_maintenance_order => self
+                                    .check_modeled_maintenance_risk(
+                                        &next,
+                                        &operations,
+                                        event.available_at,
+                                    ),
+                                None => self
+                                    .preview_derivative_order_credit(
+                                        &old,
+                                        &next,
+                                        event,
+                                        &mut operations,
+                                    )
+                                    .and_then(|_| {
+                                        self.check_order_risk(
+                                            &next,
+                                            &operations,
+                                            self.modeled_order_risk_clocks(event)?,
+                                        )
+                                    }),
                             },
                             Err(error)
                                 if quota.is_some() || super::risk::risk_price_rejection(&error) =>
@@ -241,8 +270,14 @@ impl CarrySessionV1 {
                 state.liquidity_arrived_at.insert(id, event.available_at);
             }
         }
-        if next.lifecycle.lifecycle().is_working() {
+        if next.lifecycle.lifecycle().is_working()
+            && !matches!(
+                &event.action,
+                CarryActionV1::Order(OrderActionV1::OkxLiquidationExecutionV1 { .. })
+            )
+        {
             let mut actions = Vec::new();
+            let bound_quote = self.maintenance_quote(event, command.command_id);
             if !modeled_path
                 && self
                     .order_execution
@@ -275,7 +310,9 @@ impl CarrySessionV1 {
                 .current_liquidity
                 .values()
             {
-                if price_eligible(&next, &row.opportunity) {
+                if bound_quote.is_none_or(|id| row.opportunity.liquidity_id == id)
+                    && price_eligible(&next, &row.opportunity)
+                {
                     actions.push((
                         OrderActionV1::Match {
                             liquidity_id: row.opportunity.liquidity_id,
@@ -310,6 +347,7 @@ impl CarrySessionV1 {
         &self,
         order: &mut NativeOrderV1,
         event: &CarryEventV1,
+        role: OrderLiquidityRoleV1,
     ) -> FinancialResult<Option<&'static str>> {
         if !self.account.plan.accounts.contains(&order.place.account) {
             return Ok(Some("UNKNOWN_ACCOUNT"));
@@ -328,6 +366,28 @@ impl CarrySessionV1 {
             .is_some_and(|book| book.market_halted(order.place.symbol))
         {
             return Ok(Some("ORDER_MARKET_HALTED"));
+        }
+        if let OrderInstrumentKindV1::Position { instrument } = binding.kind
+            && self.account.plan.instruments[instrument.0 as usize].product
+                == FinancialProductV1::Inverse
+            && (!(matches!(order.place.demand, OrderDemandV1::Lots(_))
+                && (matches!(
+                    order.place.tif,
+                    OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+                ) || (binding.lower_price_ticks != binding.upper_price_ticks
+                    && order.place.tif == OrderTimeInForceV1::Gtc)))
+                || !self.live_order_risk_v2()
+                || !self
+                    .order_execution
+                    .as_ref()
+                    .and_then(|owner| owner.risk.as_ref())
+                    .is_some_and(|risk| {
+                        risk.profiles.iter().any(|p| {
+                            p.account == order.place.account && p.method.is_binance_account()
+                        })
+                    }))
+        {
+            return Ok(Some("INVERSE_REQUIRES_VENUE_FIXED_LOT_IMMEDIATE"));
         }
         if matches!(order.place.tif, OrderTimeInForceV1::Gtd {expires_at} if expires_at <= event.economic_at)
         {
@@ -387,12 +447,8 @@ impl CarrySessionV1 {
         {
             return Ok(Some("NO_TRADABLE_PRICE_IN_BAND"));
         }
-        let lots = self.demand_lots(
-            order,
-            order.reserve_price_ticks,
-            OrderLiquidityRoleV1::Taker,
-            binding.maximum_lots,
-        )?;
+        let lots =
+            self.demand_lots(order, order.reserve_price_ticks, role, binding.maximum_lots)?;
         if lots < binding.minimum_lots {
             return Ok(Some("QUANTITY_MINIMUM"));
         }
@@ -402,7 +458,7 @@ impl CarrySessionV1 {
         }
         let math = crate::orders::execution_v1::financial::fill_math(
             binding,
-            OrderLiquidityRoleV1::Taker,
+            role,
             order.place.side,
             &self.account.plan,
         )?;
@@ -464,10 +520,25 @@ impl CarrySessionV1 {
         Ok(())
     }
 
+    #[cfg(test)]
     pub(super) fn order_completion_proposal(
         &self,
         order: &NativeOrderV1,
         event: &CarryEventV1,
+    ) -> FinancialResult<Vec<FinancialOperationV1>> {
+        let role = if order.place.post_only {
+            OrderLiquidityRoleV1::Maker
+        } else {
+            OrderLiquidityRoleV1::Taker
+        };
+        self.order_completion_proposal_with_role(order, event, role)
+    }
+
+    fn order_completion_proposal_with_role(
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+        role: OrderLiquidityRoleV1,
     ) -> FinancialResult<Vec<FinancialOperationV1>> {
         let mut operations = Vec::new();
         if let Some(id) = order.reservation_id {
@@ -478,11 +549,6 @@ impl CarrySessionV1 {
             )?);
         }
         let binding = self.effective_order_binding(order)?;
-        let role = if order.place.post_only {
-            OrderLiquidityRoleV1::Maker
-        } else {
-            OrderLiquidityRoleV1::Taker
-        };
         let cap = if order.place.reduce_only {
             self.reducible_order_lots(order)?
         } else {
@@ -505,6 +571,7 @@ impl CarrySessionV1 {
                 .ok_or(FinancialErrorV1::Overflow)?,
             event.economic_at,
         )?;
+        self.bind_order_position_fill(order, &mut operation)?;
         operation.available_at = event.available_at;
         operation.causation_id = Some(event.event_id);
         operation.correlation_id = order.place.order_id;

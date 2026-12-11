@@ -1,0 +1,23 @@
+{
+  "schema": "qbt-mac-p01-exit-review/v1",
+  "status": "REVIEWED_EXIT",
+  "reviewer": "Bobby",
+  "reviewed_on_utc": "2026-12-10",
+  "goal": "mac-v05-standalone-gate-s",
+  "approval_packet_sha": "40bf411",
+  "source_sha": "8e56e2a652204b5d86a1ab59b89e80a69c8426f8",
+  "source_tree": "d4d11fa66400da773aa28e6a191f9f08ce845b35",
+  "evidence": {
+    "path": "receipt.json",
+    "sha256": "ba252473c278f667f97780d60cc1b1b6a2bd50c4331d62c6b689aabd09c74ff8"
+  },
+  "completed_wp": [
+    "P01-01",
+    "P01-02",
+    "P01-03",
+    "P01-04",
+    "P01-05"
+  ],
+  "unresolved_mandatory_p0": 0,
+  "unresolved_mandatory_p1": 0
+}

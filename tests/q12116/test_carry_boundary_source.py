@@ -149,7 +149,7 @@ def test_missing_capability_or_descriptor_is_not_granted_by_version():
                                    "core_package_version", "native_package_version", "command_abi", "result_abi"])
 def test_product_descriptor_cannot_be_reused_with_changed_identity(field):
     value = native_runtime_product_descriptor()
-    pair = require_native_package_pair("1.3.0", "0.4.5")
+    pair = require_native_package_pair("1.4.0", "0.4.6")
     validate_native_runtime_product_descriptor(value, pair=pair)
     changed = deepcopy(value)
     changed[field] = "unsupported-v999"

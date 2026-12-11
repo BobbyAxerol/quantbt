@@ -1,33 +1,8 @@
-import pandas as pd
-import numpy as np
-import warnings
-warnings.filterwarnings('ignore')
-import sys
-from pathlib import Path
-sys.path.append(str(Path("/root/bobby/pool_alpha/alphas_storage/_get_data").resolve()))
+"""Opt-in real market demo. Importing it only defines the strategy."""
 
-from data_loader import CryptoBinance1m
-
-perpetual_eth_re = CryptoBinance1m().load(
-    symbols="ETHUSDT",
-    check_val = True
-)
-
-perpetual_eth_re['datetime'] = pd.to_datetime(perpetual_eth_re['time'])
-perpetual_eth_re = perpetual_eth_re[['datetime', 'open', 'high', 'low', 'close', 'volume']]
-df_eth = perpetual_eth_re.copy()
-df_eth = df_eth.sort_values('datetime').set_index('datetime')
-data_eth = df_eth.resample('1h').agg({
-    'open': 'first',
-    'high': 'max',
-    'low': 'min',
-    'close': 'last',
-    'volume': 'sum'
-})
-
+import argparse
 
 import numpy as np
-import pandas as pd
 from numba import njit
 
 # =====================================================================
@@ -258,50 +233,49 @@ def backtest_scalping_forex(df, p):
 
 
 
-baba = {'psar_start': 0.26, 'psar_inc': 0.34, 'psar_max': 0.1, 'macd_fast': 41, 'macd_slow': 45, 'macd_sig': 40, 'shortlen_obv': 46, 'longlen_obv': 37, 'ema_len': 140, 'is_sma_osc': False, 'is_sma_sig': False} # 1h eth, Ok nhé, số cũng oke lẫn đường cũng pass
-
-
-base = {
-    'initial_capital': 10000.0,
-    'transaction_cost': 0.04,      # Phí sàn Binance (0.04%)       # Đi 50% vốn mỗi lệnh
+_PARAMS = {
+    "psar_start": 0.26, "psar_inc": 0.34, "psar_max": 0.1,
+    "macd_fast": 41, "macd_slow": 45, "macd_sig": 40,
+    "shortlen_obv": 46, "longlen_obv": 37, "ema_len": 140,
+    "is_sma_osc": False, "is_sma_sig": False,
+    "initial_capital": 10_000.0, "transaction_cost": 0.04,
 }
 
-hehe = {**baba, **base}
 
-df_result = backtest_scalping_forex(data_eth, hehe)
+def load_real_signals(*, venue: str, start: str, end: str):
+    from quantbt.benchmarks._hmd_ohlcv import OHLCV, load_hmd_ohlcv
 
-
-import sys
-sys.path.append('/root/bobby/pool_alpha')
-from quantbt import BacktestEngine
-
-
-import importlib
-import quantbt as be_module
-importlib.reload(be_module)
-from quantbt import BacktestEngine
-
-print("RELOADED & RE-IMPORTED!")
+    symbols = {"okx": "ETH-USDT-SWAP", "binance": "ETHUSDT"}
+    if venue not in symbols:
+        raise ValueError("choose OKX or Binance for the real market demo")
+    frame = load_hmd_ohlcv(
+        venue, "perpetual", symbols[venue], start=start, end=end, timeframe="1h",
+    )
+    if len(frame) < _PARAMS["ema_len"]:
+        raise ValueError("choose a range with at least 140 observed hourly bars")
+    return backtest_scalping_forex(frame.loc[:, list(OHLCV)], _PARAMS)
 
 
-bt = BacktestEngine(
-    Datetime        = df_result.index,
-    Position        = df_result['pos_weight'],           # pd.Series: weights e.g. 1.0 / -0.5 / 0.0
-    Close           = df_result['close'],
-    High            = df_result['high'],       # optional, enables intrabar liq check
-    Low             = df_result['low'],
-    fee             = 0.0004,           # round-trip; halved internally to one-way
-    use_pyramiding  = False,
-    initial_capital = 20_000,
-    leverage        = 5,
-    maintenance_ratio = 0.005,
-    contract_size   = 1.0,
-    use_funding_rate = True,
-    funding_rate    = 0.0001,
-    alloc_per_trade = 0.5,
-    hedge_type      = "%_equity",
-    slippage        = 0.0001,       # 1 bp execution slippage
-)
+def main():
+    from quantbt import BacktestEngine
 
-re = bt.analyze()     
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--venue", choices=("okx", "binance"), default="okx")
+    parser.add_argument("--start", required=True, help="First UTC bar opening")
+    parser.add_argument("--end", required=True, help="Exclusive UTC boundary")
+    args = parser.parse_args()
+    result = load_real_signals(venue=args.venue, start=args.start, end=args.end)
+    print(result.attrs["hmd"])
+    bt = BacktestEngine(
+        Datetime=result.index, Position=result["pos_weight"], Close=result["close"],
+        High=result["high"], Low=result["low"], fee=0.0004, use_pyramiding=False,
+        initial_capital=20_000, leverage=5, maintenance_ratio=0.005, contract_size=1.0,
+        use_funding_rate=True, funding_rate=0.0001, alloc_per_trade=0.5,
+        hedge_type="%_equity", slippage=0.0001,
+    )
+    bt.analyze()
+
+
+if __name__ == "__main__":
+    main()
 # bt.tearsheet()               # full dashboard (optional)

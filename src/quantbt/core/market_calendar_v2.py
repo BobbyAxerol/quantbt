@@ -71,7 +71,8 @@ def _utc_index(index, *, symbol: str) -> pd.DatetimeIndex:
         raise ValueError(f"market calendar for {symbol!r} has duplicate timestamp {duplicate.isoformat()}")
     if not index.is_monotonic_increasing:
         raise ValueError(f"market calendar for {symbol!r} must be strictly increasing")
-    return index
+    # CalendarPlanV2 stores and hashes the physical timestamp integers as nanoseconds.
+    return index.as_unit("ns")
 
 
 def _first_exact_divergence(reference: pd.DatetimeIndex, candidate: pd.DatetimeIndex) -> tuple[int, object, object]:
@@ -228,6 +229,7 @@ class MarketExecutionViewV2:
     stale: np.ndarray
     tradable: np.ndarray
     market_fingerprint: str
+    funding_schedule_declared: bool = False
 
 
 @dataclass(slots=True)
@@ -251,11 +253,12 @@ class PreparedMarketHandleV2:
     source_rows: Mapping[str, int]
     allocation_id: int
     capability_witness: object = None
+    funding_schedule_declared: bool = False
     _closed: bool = field(default=False, init=False, repr=False)
 
     def __setattr__(self, name, value):
-        if name == "capability_witness" and hasattr(self, name):
-            raise AttributeError("prepared capability witness is immutable; prepare a new market handle")
+        if name in ("capability_witness", "funding_schedule_declared") and hasattr(self, name):
+            raise AttributeError(f"prepared {name} is immutable; prepare a new market handle")
         object.__setattr__(self, name, value)
 
     def __setstate__(self, state):
@@ -266,6 +269,7 @@ class PreparedMarketHandleV2:
             raise ContractError("SCHEMA_VERSION_MISMATCH", "prepared_market_pickle", "expected trusted V2 slot state")
         values = dict(state[1])
         values.setdefault("capability_witness", None)
+        values.setdefault("funding_schedule_declared", False)
         values.setdefault("_closed", False)
         if set(values) != {f.name for f in fields(self)}:
             raise ContractError("SCHEMA_VERSION_MISMATCH", "prepared_market_pickle", "unknown or incomplete market state")
@@ -287,11 +291,12 @@ class PreparedMarketHandleV2:
                 raise ValueError(f"{name} shape must be {shape}")
             object.__setattr__(self, name, values)
         for name in ("funding_event_mask", "observed", "stale", "tradable"):
-            values = _readonly(getattr(self, name), np.bool_)
+            raw = getattr(self, name)
+            values = _readonly(_funding_flags(raw) if name == "funding_event_mask" else raw, np.bool_)
             if values.shape != shape:
                 raise ValueError(f"{name} shape must be {shape}")
             object.__setattr__(self, name, values)
-        shared_mask = _readonly(self.shared_funding_event_mask, np.bool_)
+        shared_mask = _readonly(_funding_flags(self.shared_funding_event_mask), np.bool_)
         if shared_mask.shape != (shape[0],):
             raise ValueError("shared_funding_event_mask must have one value per canonical bar")
         object.__setattr__(self, "shared_funding_event_mask", shared_mask)
@@ -378,6 +383,7 @@ class PreparedMarketHandleV2:
             stale=self.stale,
             tradable=self.tradable,
             market_fingerprint=self.fingerprint,
+            funding_schedule_declared=self.funding_schedule_declared,
         )
 
     def metadata(self) -> dict[str, object]:
@@ -489,6 +495,8 @@ def prepare_calendar_plan_v2(
     indexes: dict[str, pd.DatetimeIndex] = {}
     for key, value in raw.items():
         symbol = str(key)
+        if symbol in indexes:
+            raise ValueError(f"market calendar requires unique normalized symbols: {symbol!r}")
         index = value.index if isinstance(value, (pd.Series, pd.DataFrame)) else value
         indexes[symbol] = _utc_index(pd.DatetimeIndex(index), symbol=symbol)
     symbols = tuple(sorted(indexes))
@@ -580,6 +588,11 @@ def prepare_market_handle_v2(
         mappings=maps,
         arrays=arrays,
     )
+    funding_schedule_declared = any(
+        {"funding_event_mask", "funding_event"}.intersection(frame.columns) for frame in frames.values()
+    )
+    if funding_schedule_declared:
+        fingerprint = sha256(f"{fingerprint}:explicit-funding-mask".encode()).hexdigest()
     if cache is not None:
         cached = cache.get(fingerprint)
         if cached is not None:
@@ -601,6 +614,7 @@ def prepare_market_handle_v2(
         fingerprint=fingerprint,
         source_rows={symbol: int(len(frame)) for symbol, frame in frames.items()},
         allocation_id=_ALLOCATION_SEQUENCE,
+        funding_schedule_declared=funding_schedule_declared,
     )
     return cache.put(handle) if cache is not None else handle
 
@@ -615,8 +629,12 @@ def _normalize_frames(data, *, symbols, cutoff_timestamp) -> dict[str, pd.DataFr
         values = {str(symbol): frame for symbol, frame in data.items()}
         if not values:
             raise ValueError("market data mapping is empty")
-        if symbols is not None and set(map(str, symbols)) != set(values):
-            raise ValueError("symbols must match the supplied market-data mapping exactly")
+        if len(values) != len(data):
+            raise ValueError("market data requires unique normalized symbols")
+        if symbols is not None:
+            requested = tuple(map(str, symbols))
+            if len(requested) != len(values) or set(requested) != set(values):
+                raise ValueError("symbols must match the supplied market-data mapping exactly")
     else:
         raise TypeError("data must be an OHLCV DataFrame or {symbol: DataFrame} mapping")
     cutoff = None if cutoff_timestamp is None else pd.Timestamp(cutoff_timestamp)
@@ -640,6 +658,8 @@ def _normalize_frames(data, *, symbols, cutoff_timestamp) -> dict[str, pd.DataFr
 
 def _validate_frame(frame: pd.DataFrame, symbol: str) -> None:
     lookup = {str(column).lower(): column for column in frame.columns}
+    if len(lookup) != len(frame.columns):
+        raise ValueError(f"market data for {symbol!r} requires unique case-insensitive columns")
     required = ("open", "high", "low", "close")
     missing = [name for name in required if name not in lookup]
     if missing:
@@ -724,6 +744,30 @@ def _build_maps(source_indexes, canonical, *, policy, missing_policy, primary_sy
     return tuple(maps)
 
 
+def _funding_flags(values):
+    flags = np.asarray(values)
+    if flags.dtype.kind == "b":
+        return flags
+    if flags.dtype.kind in "iuf" and np.isin(flags, (0, 1)).all():
+        return flags.astype(np.bool_)
+    if flags.dtype.kind == "O" and all(isinstance(value, (bool, np.bool_)) for value in flags.flat):
+        return flags.astype(np.bool_)
+    raise ValueError("funding event mask requires booleans or exact 0/1 values without missing data")
+
+
+def frame_funding_arrays(frame, symbol, lookup):
+    """Read the settled rate and event columns without carrying them forward."""
+    rate_column = lookup.get("funding_rate", lookup.get("funding"))
+    event_column = lookup.get("funding_event_mask", lookup.get("funding_event"))
+    rates = (np.zeros(len(frame), dtype=np.float64) if rate_column is None
+             else pd.to_numeric(frame[rate_column], errors="raise").to_numpy(dtype=np.float64))
+    events = (np.zeros(len(frame), dtype=np.bool_) if event_column is None
+              else _funding_flags(frame[event_column]))
+    if rate_column is None and events.any():
+        raise ValueError(f"funding events for {symbol!r} require explicit funding rates")
+    return rates, events
+
+
 def _materialize_market_arrays(frames, symbols, canonical, maps, missing_policy) -> dict[str, np.ndarray]:
     shape = (len(canonical), len(symbols))
     floats = {name: np.full(shape, np.nan, dtype=np.float64) for name in ("opens", "highs", "lows", "closes", "volumes", "funding_rates")}
@@ -739,11 +783,8 @@ def _materialize_market_arrays(frames, symbols, canonical, maps, missing_policy)
             floats[field][target_rows, column] = source[local_rows]
         volume_source = np.zeros(len(frame), dtype=np.float64) if "volume" not in lookup else pd.to_numeric(frame[lookup["volume"]], errors="raise").to_numpy(dtype=np.float64)
         floats["volumes"][target_rows, column] = volume_source[local_rows]
-        funding_name = "funding_rate" if "funding_rate" in lookup else "funding" if "funding" in lookup else None
-        funding_source = np.zeros(len(frame), dtype=np.float64) if funding_name is None else pd.to_numeric(frame[lookup[funding_name]], errors="raise").to_numpy(dtype=np.float64)
+        funding_source, event_source = frame_funding_arrays(frame, symbol, lookup)
         floats["funding_rates"][target_rows, column] = funding_source[local_rows]
-        event_name = "funding_event_mask" if "funding_event_mask" in lookup else "funding_event" if "funding_event" in lookup else None
-        event_source = np.zeros(len(frame), dtype=np.bool_) if event_name is None else frame[lookup[event_name]].astype(bool).to_numpy(dtype=np.bool_)
         masks["funding_event_mask"][target_rows, column] = event_source[local_rows]
         for name in ("observed", "stale", "tradable"):
             masks[name][:, column] = getattr(mapping, name)

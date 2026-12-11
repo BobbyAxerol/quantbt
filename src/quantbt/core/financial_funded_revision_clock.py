@@ -6,7 +6,7 @@ their observed costs outside the trade population. No account runs here.
 from dataclasses import dataclass, field
 import hashlib
 
-from .financial_actual_clock import FinancialClockBindingV2
+from .financial_actual_clock import FinancialClockBindingV2, actual_clock_population
 from .financial_funded_outcome_source import FinancialFundedOutcomeSourceV1, _population
 from .financial_funded_revision import _funding
 from .financial_funding_attribution import FinancialFundingAttributionV1, _digest, _sha
@@ -46,18 +46,13 @@ class FinancialFundedRevisionSourceV2:
         rows,size=_population(self.pages)
         added_rows,added_size=_population(self.revision.revised)
         clock=self.clock_binding.clock
-        limits=self.pages.metadata()['page_limits'];clock_reads=0
-        for total,width in ((len(clock.event_rows),13),(len(clock.root_rows),5)):
-            capacity=min(limits['page_rows'],(limits['maximum_page_cells']-3)//width)
-            if capacity<=0:raise OutcomeUnavailable('actual clock page budget cannot retain one row')
-            clock_reads+=max(1,(total+capacity-1)//capacity)
+        clock_reads, clock_rows, clock_bytes = actual_clock_population(clock, self.pages.metadata()['page_limits'])
         if 2*(_reads(self.pages.metadata())+_reads(self.revision.revised.metadata())+clock_reads)>self.funded.limits[0]:
             raise OutcomeUnavailable('combined financial/actual-clock two-pass page budget is insufficient')
         if len(self.pages.rows('account.operations'))*len(self.pages.rows('carry.entitlements'))>2_000_000:
             raise OutcomeUnavailable('funded revision lot-membership projection exceeds two million work cells')
-        if (rows+added_rows+self.funded.chronology.visited+len(clock.event_rows)+len(clock.root_rows)>self.funded.limits[1]
-                or size+added_size+len(_encode(self.funded.chronology._payload()))
-                    +len(clock.header_json)+sum(map(len,clock.event_rows+clock.root_rows))>self.funded.limits[2]):
+        if (rows+added_rows+self.funded.chronology.visited+clock_rows>self.funded.limits[1]
+                or size+added_size+len(_encode(self.funded.chronology._payload()))+clock_bytes>self.funded.limits[2]):
             raise OutcomeUnavailable('combined funded revision/actual clock exceeds declared row/byte budget')
 
     def _identity(self):
@@ -103,29 +98,30 @@ def _restore_source(funded,revision,clock,identity):
 
 def _actual_owner_selector(clock):
     """Only integer lot membership; gross/fees remain native committed facts."""
-    events={row['event_id']:row for row in clock.events()}
-    roots={row['operation_id']:row for row in clock.roots()}
+    from .financial_funding_dispatch import FundingDispatch
+
+    dispatch = FundingDispatch(clock)
     def select(operations,boundary,account,instrument):
-        node=events.get(boundary['event_id'])
-        require(node is not None and node['role']=='funding_entitlement'
-            and node['actor']=='Exchange' and node['phase']=='FundingBoundary'
-            and node['economic_at']==boundary['economic_at']
-            and node['available_at']==boundary['available_at'],
-            'funding boundary lacks its actual native dispatch')
+        same_tick = any(row['parent_row'] is None and (
+            row['kind'] == 'PositionFill' and row['economic_at'] == boundary['economic_at']
+            and (row['account'], row['instrument']) == (account, instrument)
+            or row['kind'] == 'Correction' and row['available_at'] == boundary['economic_at']
+        ) for row in operations)
+        fixing = dispatch.fixing(boundary, same_tick=same_tick)
         effective={}
         sequence={op['operation_id']:op['row'] for op in operations if op['parent_row'] is None}
         for op in operations:
             if op['parent_row'] is not None or op['kind'] not in ('PositionFill','Correction'): continue
-            fact=roots.get(op['operation_id'])
-            require(fact is not None and fact['dispatch_ordinal'] is not None,
+            ordinal = dispatch.ordinals.get(op['operation_id'])
+            require(ordinal is not None,
                 'original financial root lacks actual funding membership')
-            if fact['dispatch_ordinal']>=node['dispatch_ordinal']: continue
+            if not fixing.observed(op['available_at'], ordinal): continue
             if op['kind']=='PositionFill': effective[op['operation_id']]=op
             else:
                 require(op['target'] in effective,'funding correction precedes its actual original root')
                 effective[op['target']]=operations[op['replacement_row']]
         from .financial_funded_revision import _lot_owner
-        return _lot_owner(effective,sequence,boundary,account,instrument)
+        return _lot_owner(effective,sequence,boundary,account,instrument,include_tick=fixing.includes_economic_tick)
     return select
 
 

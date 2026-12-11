@@ -7,14 +7,11 @@ pub(super) fn source(
     native: &FinancialReplayRequestV1,
 ) -> PyResult<Option<OrderRiskObservationSourceV1>> {
     use quantbt_engine::account::risk::RiskMethodV1;
-    let pooled = risk.is_some_and(|r| {
-        r.profiles
-            .iter()
-            .any(|p| matches!(p.method, RiskMethodV1::CrossGross(_)))
-    });
+    let pooled = risk.is_some_and(|r| r.profiles.iter().any(|p| p.method.pool_id().is_some()));
+    let venue = risk.is_some_and(|r| r.profiles.iter().any(|p| p.method.is_venue_admission()));
     let Some(value) = optional_attr(bundle, "risk_observation_plan")?.filter(|v| !v.is_none())
     else {
-        return if pooled {
+        return if pooled || venue {
             Err(error(
                 "cross gross orders require live V2 risk observations",
             ))
@@ -35,13 +32,26 @@ pub(super) fn source(
     let extended = source != OrderRiskObservationSourceV1::CommittedCarryPricesV1;
     let recorded = source == OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1;
     let risk = risk.ok_or_else(|| error("order-risk observations require initial_risk"))?;
-    if risk.frame.reporting_currency != native.valuation.reporting_currency
-        || risk.profiles.is_empty()
-        || risk
+    let joint = !recorded
+        && extended
+        && !risk.scenarios.is_empty()
+        && risk
             .profiles
             .iter()
-            .any(|p| p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross()))
-        || !risk.scenarios.is_empty()
+            .all(|profile| profile.method.is_pooled_scenario());
+    let options = venue && risk.profiles.iter().any(|p| p.method.is_okx_options());
+    if risk.frame.reporting_currency != native.valuation.reporting_currency
+        || risk.profiles.is_empty()
+        || (venue
+            && (source != OrderRiskObservationSourceV1::CommittedCarryPricesV2
+                || risk.profiles.len() != 1))
+        || risk.profiles.iter().any(|p| {
+            p.method != RiskMethodV1::Gross
+                && !(extended && p.method.is_gross())
+                && !joint
+                && !venue
+        })
+        || ((!joint && !options) && !risk.scenarios.is_empty())
         || !risk.commitments.is_empty()
         || (!extended && (!risk.obligations.is_empty() || !risk.horizons.is_empty()))
         || risk.planner.is_some()
@@ -51,28 +61,55 @@ pub(super) fn source(
             "order-risk observations require bounded gross risk in declared NAV numeraire",
         ));
     }
+    let accounts = &native.plan.accounts;
     let pooled_bar = if source == OrderRiskObservationSourceV1::CommittedCarryPricesV2
-        && matches!((native.plan.accounts.as_slice(), risk.profiles.as_slice()),
-            ([trader, collateral], [active, member]) if *trader != *collateral
-                && active.account == *trader && member.account == *collateral
-                && matches!((&active.method, &member.method),
-                    (RiskMethodV1::CrossGross(a), RiskMethodV1::CrossGross(b)) if a == b))
+        && (2..=4).contains(&accounts.len())
+        && accounts
+            .iter()
+            .collect::<std::collections::BTreeSet<_>>()
+            .len()
+            == accounts.len()
+        && matches!(risk.profiles.first().map(|profile| &profile.method),
+            Some(RiskMethodV1::CrossGross(pool)) if risk.profiles.len() == accounts.len()
+                && risk.profiles.iter().zip(accounts).all(|(profile, account)|
+                    profile.account == *account && profile.method == RiskMethodV1::CrossGross(*pool)))
         && let Some(liquidity) = optional_attr(bundle, "liquidity_bundle")?.filter(|v| !v.is_none())
     {
-        crate::financial_transport::modeled_bar_maintenance_fidelity(
-            &liquidity
-                .getattr("profile")?
-                .getattr("fidelity")?
-                .extract::<String>()?,
-        )
+        let fidelity = liquidity
+            .getattr("profile")?
+            .getattr("fidelity")?
+            .extract::<String>()?;
+        if accounts.len() == 2 {
+            crate::financial_transport::modeled_bar_maintenance_fidelity(&fidelity)
+        } else {
+            crate::financial_transport::modeled_cross_market_fidelity(&fidelity)
+        }
     } else {
         false
     };
     for field in ["liquidity_bundle", "algorithm_bundle", "package_bundle"] {
         let pooled_refusal =
             pooled && field != "liquidity_bundle" && !(pooled_bar && field == "algorithm_bundle");
-        if (!extended || recorded || pooled_refusal)
-            && optional_attr(bundle, field)?.is_some_and(|v| !v.is_none())
+        let configured = optional_attr(bundle, field)?.filter(|value| !value.is_none());
+        let working_credit_book = if field == "liquidity_bundle"
+            && risk
+                .profiles
+                .iter()
+                .any(|p| p.method.uses_okx_working_credit())
+            && let Some(liquidity) = &configured
+        {
+            matches!(
+                liquidity
+                    .getattr("profile")?
+                    .getattr("fidelity")?
+                    .extract::<&str>()?,
+                "synthetic" | "observed_l1" | "observed_l2"
+            )
+        } else {
+            false
+        };
+        if (!extended || recorded || pooled_refusal || (venue && !working_credit_book))
+            && configured.is_some()
         {
             if pooled {
                 return Err(error(

@@ -1,0 +1,23 @@
+{
+  "completed_at": "2026-12-05T15:23:28.720932+00:00",
+  "consumer_reports": {
+    "public-native-consumer-ubuntu-22.04-cp3.11.json": "8b5a594f802903cac2b980982478975a3f3e89704d0c3b7ec00a20297a76fc05",
+    "public-native-consumer-ubuntu-22.04-cp3.12.json": "e38069d1394ae5c630d6d0a49fd27a4db64b03e02223a45c2dfa9bd1f78ac962",
+    "public-native-consumer-ubuntu-22.04-cp3.13.json": "0976444fe8a72af091771344461b91bbccbd272564c0a699f5923d545cb04011",
+    "public-native-consumer-ubuntu-24.04-cp3.11.json": "0082361ace8d757e1d1f3af3e6284b456efa1c0073e35c8387204bc2f31f5732",
+    "public-native-consumer-ubuntu-24.04-cp3.12.json": "93e2099212690cc2a2b9d35fc810a81c94e7dc381cc0b15f24a0e4c611d4d0dc",
+    "public-native-consumer-ubuntu-24.04-cp3.13.json": "6494691b8c645c2018a6ec696bcee09d8cc186d597e21ab3c3f127b00130d2f5"
+  },
+  "core": "1.3.0",
+  "main": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+  "native": "0.4.5",
+  "release_url": "https://github.com/BobbyAxerol/quantbt/releases/tag/v1.3.0",
+  "run_ids": [
+    47488308704,
+    47499405943,
+    47500371688,
+    47510840176
+  ],
+  "tag": "v1.3.0",
+  "tree": "56c24e07f642545d8e676ff09ebc73bf90ae54ad"
+}

@@ -76,20 +76,24 @@ pub struct OrderExecutionOutputCore {
 }
 
 impl OrderExecutionOutputCore {
-    pub(crate) fn adapt(output: &OrderExecutionOutputV1) -> Self {
+    pub(crate) fn adapt(output: &OrderExecutionOutputV1) -> PyResult<Self> {
         let profile = &output.profile;
         let (report_mode_code, report_mode) = codes::report_mode(profile.report_mode);
-        Self {
+        Ok(Self {
             close_all: output.close_all.clone(),
             business_responses: output
                 .business_responses
                 .as_deref()
                 .map(super::frontiers::business),
-            report_frontiers: output.report_frontiers.as_deref().map(|rows| {
-                rows.iter()
-                    .map(super::frontiers::OrderReportFrontierCore::adapt)
-                    .collect()
-            }),
+            report_frontiers: output
+                .report_frontiers
+                .as_deref()
+                .map(|rows| {
+                    rows.iter()
+                        .map(super::frontiers::OrderReportFrontierCore::adapt)
+                        .collect::<PyResult<_>>()
+                })
+                .transpose()?,
             packages: (!output.packages.is_empty())
                 .then(|| super::packages::PackageExecutionCore::adapt(&output.packages)),
             algorithms: (!output.algorithms.is_empty())
@@ -129,6 +133,6 @@ impl OrderExecutionOutputCore {
                 .as_deref()
                 .map(super::account::AccountReportColumns::adapt),
             rule_columns: super::rules::RuleColumns::adapt(output),
-        }
+        })
     }
 }

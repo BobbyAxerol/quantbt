@@ -1,0 +1,212 @@
+{
+  "schema": "qbt-mac-v03-receipts/1",
+  "phase": "P00",
+  "local_status": "P00_REVIEWED_EXIT",
+  "scope_id": "mac-v05-p00-d05872d",
+  "scope_sha256": "2546d25dfe90ba35f9096f41782973a684104367f6be007691bd9478dd3bde2f",
+  "scope_file_sha256": "67b29abae6034bd79900a15b7aee1dca7e92ca2ae0127bedeba91265d6718e16",
+  "candidate": {
+    "source_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+    "source_tree": "7b3c40adaedc23e84b14f943cd4264ed461f8c3d",
+    "core_wheel_sha256": "a40506f8b6461a8dd191cb7ba9c7d5a948ab968c8ec5a8620703ef48f68e3f68",
+    "native_wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+    "native_elf_sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+    "environment_sha256": "52f6813bfd8cf549c8ff06e633d1a73130638a04d061c899c98971cf26481280"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "installed_versions": {
+      "quantbt-engine": "1.3.0",
+      "quantbt-native": "0.4.5",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "pytest": "9.1.1"
+    },
+    "lock_hashes": {
+      "uv.lock": "a339c4449b66dc88108ea360cd7111a90abc41f0367db810a793cd33f1162a65",
+      "pyproject.toml": "ceb0f44d90e4018d3e486355b708c17fba087844871c44cd69c9fb064ad10a6c",
+      "rust/Cargo.lock": "e7052f278baba41bc5ea1ac89a97c9e6814d007feb0f274f83ff999430b9450b"
+    },
+    "role_receipts": {
+      "direct": "5be3a5204b02f2502573e9639d325ced7faf5795bc4e07ecc9228babb6845d43",
+      "rebuilt": "d6902be0822939f685df4ad1a9c2e65e9e6a911816e7389690ba6c33dac2f3c9"
+    }
+  },
+  "release_baseline": {
+    "source_sha": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+    "tree": "56c24e07f642545d8e676ff09ebc73bf90ae54ad",
+    "tag": "v1.3.0"
+  },
+  "local_integration": {
+    "sha": "867bbf1fc01cb12374bcb3983aaa14d4be6d7dd0",
+    "tree": "8ab20cbfdd9762af305d269f0abc6a4959128e9b",
+    "parents": [
+      "f83590b37a852793492615a863ef6f15df60200c",
+      "d05872ddf5308893ba324caec8f381c9122dd4f3"
+    ],
+    "diff_from_candidate": [
+      "upgrade/implement.md"
+    ]
+  },
+  "approval": {
+    "approved_by": "Bobby",
+    "date": "2026-12-10",
+    "approved_action": "P00-01..05 and SDK01–02; v1.3.0 release baseline, d05872d technical base, flat disjoint linear account",
+    "completed_matrix_review": "APPROVED_BY_BOBBY"
+  },
+  "receipts": [
+    {
+      "case_id": "MAC:P00-01:gate",
+      "profile_id": "local-intake",
+      "candidate": {
+        "source_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+        "source_tree": "7b3c40adaedc23e84b14f943cd4264ed461f8c3d",
+        "core_wheel_sha256": "a40506f8b6461a8dd191cb7ba9c7d5a948ab968c8ec5a8620703ef48f68e3f68",
+        "native_wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+        "native_elf_sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+        "environment_sha256": "52f6813bfd8cf549c8ff06e633d1a73130638a04d061c899c98971cf26481280"
+      },
+      "result": "INTAKE_IDENTITY",
+      "actual_engine_executed": false,
+      "technical_check": "Authenticate exact release, candidate, package member inventory and real import origins.",
+      "evidence_path": "artifact_manifest.json",
+      "evidence_sha256": "c48ec98dae5a682450651ce5a1ddd64a169cde62bcb10c0900aa3a1327609d90",
+      "command": "Read the retained proof and run .maturin/mac-v05/p00/approved/validate-p00.py",
+      "reviewed_by": "P00 local technical review"
+    },
+    {
+      "case_id": "MAC:P00-02:gate",
+      "profile_id": "local-intake",
+      "candidate": {
+        "source_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+        "source_tree": "7b3c40adaedc23e84b14f943cd4264ed461f8c3d",
+        "core_wheel_sha256": "a40506f8b6461a8dd191cb7ba9c7d5a948ab968c8ec5a8620703ef48f68e3f68",
+        "native_wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+        "native_elf_sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+        "environment_sha256": "52f6813bfd8cf549c8ff06e633d1a73130638a04d061c899c98971cf26481280"
+      },
+      "result": "INTAKE_IDENTITY",
+      "actual_engine_executed": false,
+      "technical_check": "Bind all public methods and related families to source owners.",
+      "evidence_path": "source_map.csv",
+      "evidence_sha256": "93b4645197712145ce9fc75aff34187c690c38e3d30f5abf1dfff17ea26bec4c",
+      "command": "Read the retained proof and run .maturin/mac-v05/p00/approved/validate-p00.py",
+      "reviewed_by": "P00 local technical review"
+    },
+    {
+      "case_id": "MAC:P00-03:gate",
+      "profile_id": "local-intake",
+      "candidate": {
+        "source_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+        "source_tree": "7b3c40adaedc23e84b14f943cd4264ed461f8c3d",
+        "core_wheel_sha256": "a40506f8b6461a8dd191cb7ba9c7d5a948ab968c8ec5a8620703ef48f68e3f68",
+        "native_wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+        "native_elf_sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+        "environment_sha256": "52f6813bfd8cf549c8ff06e633d1a73130638a04d061c899c98971cf26481280"
+      },
+      "result": "INTAKE_IDENTITY",
+      "actual_engine_executed": false,
+      "technical_check": "Bind profile tuples, expected outcomes and open authority rows.",
+      "evidence_path": "route_binding.csv",
+      "evidence_sha256": "d1f1c51091b00473eb1a63557a7b431ce6462f1eb0eccb18fe54cd4662c70a7c",
+      "command": "Read the retained proof and run .maturin/mac-v05/p00/approved/validate-p00.py",
+      "reviewed_by": "P00 local technical review"
+    },
+    {
+      "case_id": "MAC:P00-04:gate",
+      "profile_id": "local-intake",
+      "candidate": {
+        "source_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+        "source_tree": "7b3c40adaedc23e84b14f943cd4264ed461f8c3d",
+        "core_wheel_sha256": "a40506f8b6461a8dd191cb7ba9c7d5a948ab968c8ec5a8620703ef48f68e3f68",
+        "native_wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+        "native_elf_sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+        "environment_sha256": "52f6813bfd8cf549c8ff06e633d1a73130638a04d061c899c98971cf26481280"
+      },
+      "result": "INTAKE_IDENTITY",
+      "actual_engine_executed": false,
+      "technical_check": "Preserve baseline divergences and pin successor test outcomes with scope.",
+      "evidence_path": "baseline_findings.json",
+      "evidence_sha256": "f3542db221eafe3cd57046b168f328ad0eed551a220567a74e09eb6da78f68c4",
+      "command": "Read the retained proof and run .maturin/mac-v05/p00/approved/validate-p00.py",
+      "reviewed_by": "P00 local technical review"
+    },
+    {
+      "case_id": "MAC:P00-05:gate",
+      "profile_id": "local-intake",
+      "candidate": {
+        "source_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+        "source_tree": "7b3c40adaedc23e84b14f943cd4264ed461f8c3d",
+        "core_wheel_sha256": "a40506f8b6461a8dd191cb7ba9c7d5a948ab968c8ec5a8620703ef48f68e3f68",
+        "native_wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+        "native_elf_sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+        "environment_sha256": "52f6813bfd8cf549c8ff06e633d1a73130638a04d061c899c98971cf26481280"
+      },
+      "result": "INTAKE_IDENTITY",
+      "actual_engine_executed": false,
+      "technical_check": "Bind the approved first profile, phase dependencies and oracle groups with independent readback.",
+      "evidence_path": "scope.json",
+      "evidence_sha256": "67b29abae6034bd79900a15b7aee1dca7e92ca2ae0127bedeba91265d6718e16",
+      "command": "Read the retained proof and run .maturin/mac-v05/p00/approved/validate-p00.py",
+      "reviewed_by": "P00 local technical review"
+    }
+  ],
+  "phase_reviews": {
+    "P00": {
+      "status": "REVIEWED_EXIT",
+      "reviewer": "Bobby",
+      "locally_completed_wp": [
+        "P00-01",
+        "P00-02",
+        "P00-03",
+        "P00-04",
+        "P00-05"
+      ],
+      "technical_review": ".maturin/mac-v05/p00/approved/artifact-scope-review.json",
+      "completed_wp": [
+        "P00-01",
+        "P00-02",
+        "P00-03",
+        "P00-04",
+        "P00-05"
+      ],
+      "unresolved_mandatory_p0": 0,
+      "unresolved_mandatory_p1": 0,
+      "reviewed_technical_scope_file_sha256": "d76785c36d454f087ac2394c30e4f14b68b5eaeb39cc4a928ba99f70c05598e7"
+    }
+  },
+  "evidence": {
+    "registered_ids": {
+      "family": 26,
+      "guide": 714,
+      "mac_v02": 40,
+      "portfolio": 301,
+      "r3": 52,
+      "sdk": 60,
+      "venue": 192,
+      "wp": 82
+    },
+    "profile_rows": 63,
+    "candidate_retained_prior_regressions_per_role": 1906,
+    "p00_supplemental_regression_per_role": {
+      "direct": 190,
+      "rebuilt": 190
+    },
+    "p00_sdk_reference_only": 66,
+    "gate_schema_selftest_only": 15,
+    "standalone_example": {
+      "path": "examples/standalone_portfolio_intake.py",
+      "sha256": "c9b443db12841103540f107764ca2723ef231e2dc1efd29b021df9aaec2b39eb",
+      "peer_receipts": {
+        "direct": ".maturin/mac-v05/p00/approved/direct-standalone-example.json",
+        "rebuilt": ".maturin/mac-v05/p00/approved/rebuilt-standalone-example.json"
+      }
+    },
+    "validation_receipt": ".maturin/mac-v05/p00/approved/p00-local-validation.json",
+    "validation_receipt_sha256": "196f579281873fe32c3c70322dddb4ba7b72fc8794d576ea79ef361474f98fe0",
+    "cleanup_receipt": ".maturin/mac-v05/p00/approved/cleanup.json",
+    "cleanup_receipt_sha256": "aba58a2000eff19dc359f6253d467b7cd7fd6efeb1b1c765b9595ef9a1fdd95d",
+    "retained_manifest": ".maturin/mac-v05/p00/approved/retained.sha256",
+    "handoff": "phase_review.md"
+  }
+}

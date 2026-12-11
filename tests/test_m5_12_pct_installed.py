@@ -20,14 +20,14 @@ def outcomes():
         str(tool.ROOT / name): count for name, count in tool.MODULES.items()}
 
 
-def test_roster_is_additional_exact_16_plus_3_with_both_source_amendments():
-    assert tool.MODULES == {"tests/test_phase77_2_pct_equity_native.py": 16, "tests/test_m5_12_pct_alias.py": 3}
-    assert tool.COUNTS == dict(tests=19, failures=0, errors=0, skipped=0)
+def test_roster_is_additional_exact_17_plus_3_with_both_source_amendments():
+    assert tool.MODULES == {"tests/test_phase77_2_pct_equity_native.py": 17, "tests/test_m5_12_pct_alias.py": 3}
+    assert tool.COUNTS == dict(tests=20, failures=0, errors=0, skipped=0)
     assert set(tool.MODULES) <= set(tool.PINNED_FILES)
     assert {"tools/m5_12_pct_source_amendment.py", "tools/m5_12_pct_alias_amendment.py"} <= set(tool.PINNED_FILES)
 
 
-def junit(path, *, count=19, skipped=0):
+def junit(path, *, count=20, skipped=0):
     root = ET.Element("testsuites")
     suite = ET.SubElement(root, "testsuite", tests=str(count), failures="0", errors="0", skipped=str(skipped))
     for i in range(count):
@@ -134,7 +134,7 @@ def test_serial_kind_uses_exact_current_source_and_retains_commands(host, kind):
     result = tool.qualify(host.lane, kind=kind)
     assert result["source"] == host.proof["source"]
     assert result["complete_pair"] is result["publication"] is False
-    assert result["consumer"]["counts"] == dict(tests=19, failures=0, errors=0, skipped=0)
+    assert result["consumer"]["counts"] == dict(tests=20, failures=0, errors=0, skipped=0)
     command, kwargs = host.commands[0]
     assert command[:3] == [str(host.lane / kind / "bin/python"), "-I", "-B"]
     assert command[command.index("--kind") + 1] == kind
@@ -298,11 +298,11 @@ def test_same_version_does_not_replace_exact_native_capability(value):
             tool.check_capability(native)
 
 
-@pytest.mark.parametrize("count,skipped", ((18, 0), (19, 1), (20, 0)))
+@pytest.mark.parametrize("count,skipped", ((19, 0), (20, 1), (21, 0)))
 def test_junit_count_and_skip_negatives(tmp_path, count, skipped):
     path = tmp_path / "result.xml"
     junit(path, count=count, skipped=skipped)
-    with pytest.raises(ValueError, match="exactly 19"):
+    with pytest.raises(ValueError, match="exactly 20"):
         tool.counts_from_xml(path)
 
 
@@ -334,7 +334,7 @@ def test_child_requires_actual_allowed_schema_and_original_proof_hash(schema, de
             tool.validate_proof_binding(manifest, proof, "original-hash")
 
 
-def test_candidate_executes_both_19_case_kinds_after_artifact_build_and_retains_receipts():
+def test_candidate_executes_both_20_case_kinds_after_artifact_build_and_retains_receipts():
     import yaml
     root = Path(__file__).resolve().parents[1]
     workflow = yaml.load((root / ".github/workflows/qms-candidate.yml").read_text(), Loader=yaml.BaseLoader)
@@ -342,6 +342,10 @@ def test_candidate_executes_both_19_case_kinds_after_artifact_build_and_retains_
     build = next(i for i, step in enumerate(steps) if "tools.qms08_package --release-pair" in step.get("run", ""))
     pct = [(i, step) for i, step in enumerate(steps) if "-m tools.m5_12_pct_installed" in step.get("run", "")]
     assert len(pct) == 2 and {step["run"].split("--kind ")[1].split()[0] for _, step in pct} == {"pair", "sdist"}
+    assert {step["name"] for _, step in pct} == {
+        f"Prove {tool.COUNTS['tests']} installed pct and alias cases from core {artifact}"
+        for artifact in ("wheel", "sdist")
+    }
     for index, step in pct:
         assert build < index < len(steps) - 1 and step["shell"] == "bash"
         assert '--lane "$PWD/.maturin/qms08/qualified/$lane"' in step["run"]

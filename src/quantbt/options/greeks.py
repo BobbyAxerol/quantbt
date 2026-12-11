@@ -50,7 +50,8 @@ def linear_black76_greeks(
     kind = _coerce_kind(option_kind)
     fwd, strike_, tau, vol, df = _validated_greek_inputs(forward, strike, time_to_expiry, volatility, discount)
     price = black76_price(fwd, strike_, tau, vol, kind, discount=df)
-    if tau <= 0.0 or vol <= 0.0:
+    total_vol = vol * math.sqrt(tau)
+    if total_vol == 0.0:
         delta = df if (kind is OptionKind.CALL and fwd > strike_) else 0.0
         if kind is OptionKind.PUT and fwd < strike_:
             delta = -df
@@ -60,8 +61,8 @@ def linear_black76_greeks(
     if kind is OptionKind.CALL:
         delta = df * normal_cdf(d1)
     else:
-        delta = df * (normal_cdf(d1) - 1.0)
-    gamma = df * pdf / (fwd * vol * math.sqrt(tau))
+        delta = -df * normal_cdf(-d1)
+    gamma = df * pdf / (fwd * total_vol)
     vega = df * fwd * pdf * math.sqrt(tau)
     theta = -0.5 * df * fwd * pdf * vol / math.sqrt(tau)
     return OptionGreeks(

@@ -85,8 +85,21 @@ def market_array_chain(source):
     wrapper, delegate = functions["build_arrays"], functions["build_market_arrays"]
     body = [n for n in wrapper.body if not (isinstance(n, ast.Expr)
             and isinstance(n.value, ast.Constant) and isinstance(n.value.value, str))]
-    expected = ast.parse("""market = build_market_arrays(symbols=symbols, idx=idx,
-closes_dict=closes_dict, highs_dict=highs_dict, lows_dict=lows_dict, funding_dict=funding_dict)
+    observation_names = {"observed_closes", "sanitize_ranges"}
+    flags = [{arg.arg for arg in function.args.kwonlyargs} & observation_names
+             for function in (wrapper, delegate)]
+    if flags == [observation_names, observation_names]:
+        market_flags = ", observed_closes=observed_closes, sanitize_ranges=sanitize_ranges"
+        output_masks = (
+            ", observed_close=None if observed_close is None or observed_close.all() else observed_close"
+            ", observed_hlc=None if observed_hlc is None or observed_hlc.all() else observed_hlc"
+        )
+    elif any(flags):
+        return False
+    else:
+        market_flags = output_masks = ""
+    expected = ast.parse(f"""market = build_market_arrays(symbols=symbols, idx=idx,
+closes_dict=closes_dict, highs_dict=highs_dict, lows_dict=lows_dict, funding_dict=funding_dict{market_flags})
 signals = build_signal_matrix(symbols=symbols, idx=idx, signals_dict=signals_dict,
 preserve_nan=preserve_signal_nan)
 return market.closes, market.highs, market.lows, signals, market.funding, market.is_funding_bar
@@ -110,7 +123,7 @@ return market.closes, market.highs, market.lows, signals, market.funding, market
     returns = [n for n in ast.walk(delegate) if isinstance(n, ast.Return)]
     expected_return = ast.parse("PreparedMarketArrays(idx=idx, symbols=tuple(symbols), closes=closes, "
         "highs=highs, lows=lows, funding=funding, is_funding_bar=is_funding_bar, "
-        "signature=market_data_signature(idx, symbols))", mode="eval").body
+        f"signature=market_data_signature(idx, symbols){output_masks})", mode="eval").body
     return (len(returns) == 1 and returns[0] is delegate.body[-1]
             and ast.dump(returns[0].value) == ast.dump(expected_return))
 

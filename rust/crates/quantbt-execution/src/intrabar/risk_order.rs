@@ -1,7 +1,5 @@
 //! Opt-in chronological scalar brackets on the existing intrabar account owner.
 
-use quantbt_engine::chronology::first_passage_fraction;
-
 use super::multi_tp_walk::choose_event;
 use super::*;
 
@@ -86,21 +84,24 @@ impl IntrabarRequestV1 {
         let open = self.open(t);
         let close = self.close(t);
         let side = sign(state.position);
+        let tick = self.account.tick_size;
         // New entries own their actual fill basis, not the opening reference.
         self.multi_tp_mark(state, last_ref, open)?;
         let stop_hit = state.active_stop.is_finite()
             && state.active_stop > 0.0
             && if side > 0 {
-                self.low(t) <= state.active_stop
+                snap_protective_touch(self.low(t), state.active_stop, tick) <= state.active_stop
             } else {
-                self.high(t) >= state.active_stop
+                snap_protective_touch(self.high(t), state.active_stop, tick) >= state.active_stop
             };
         let tp_hit = state.active_take_profit.is_finite()
             && state.active_take_profit > 0.0
             && if side > 0 {
-                self.high(t) >= state.active_take_profit
+                snap_protective_touch(self.high(t), state.active_take_profit, tick)
+                    >= state.active_take_profit
             } else {
-                self.low(t) <= state.active_take_profit
+                snap_protective_touch(self.low(t), state.active_take_profit, tick)
+                    <= state.active_take_profit
             };
         if stop_hit && tp_hit && *flags & INTRABAR_FLAG_AMBIGUOUS == 0 {
             *flags |= INTRABAR_FLAG_AMBIGUOUS;
@@ -205,7 +206,13 @@ impl IntrabarRequestV1 {
             if threshold.is_finite() && threshold > 0.0 {
                 choose_event(
                     &mut event,
-                    first_passage_fraction(start, end, threshold, at_or_above)?,
+                    protective_crossing(
+                        start,
+                        end,
+                        threshold,
+                        at_or_above,
+                        self.account.tick_size,
+                    )?,
                     priority,
                 );
             }

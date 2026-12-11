@@ -223,6 +223,8 @@ pub struct OnlineMetricReducerV2 {
     max_drawdown: f64,
     gross_exposure_sum: f64,
     exposure_observations: u64,
+    signed_deficit: bool,
+    capital_exhausted: bool,
 }
 
 impl OnlineMetricReducerV2 {
@@ -258,7 +260,17 @@ impl OnlineMetricReducerV2 {
             max_drawdown: 0.0,
             gross_exposure_sum: 0.0,
             exposure_observations: 0,
+            signed_deficit: false,
+            capital_exhausted: false,
         })
+    }
+
+    /// Used by the legacy zero-maintenance account, which reports a signed
+    /// deficit even after exposure is reduced to zero.
+    #[must_use]
+    pub fn with_signed_deficit(mut self, enabled: bool) -> Self {
+        self.signed_deficit = enabled;
+        self
     }
 
     pub fn observe(
@@ -268,7 +280,7 @@ impl OnlineMetricReducerV2 {
         gross_exposure: f64,
     ) -> Result<(), String> {
         if !equity.is_finite()
-            || equity < 0.0
+            || (!self.signed_deficit && equity < 0.0)
             || !gross_exposure.is_finite()
             || gross_exposure < 0.0
         {
@@ -288,6 +300,9 @@ impl OnlineMetricReducerV2 {
             self.max_drawdown = self
                 .max_drawdown
                 .max((self.peak_equity - equity) / self.peak_equity);
+        }
+        if self.capital_exhausted {
+            return Ok(());
         }
         self.gross_exposure_sum += gross_exposure;
         self.exposure_observations += 1;
@@ -312,6 +327,7 @@ impl OnlineMetricReducerV2 {
                 }
             }
         }
+        self.capital_exhausted = self.signed_deficit && equity <= 0.0;
         Ok(())
     }
 
@@ -377,7 +393,9 @@ impl OnlineMetricReducerV2 {
         };
         let total_return = input.final_equity / self.initial_equity - 1.0;
         let cagr = match (self.start_timestamp_ns, self.end_timestamp_ns) {
-            (Some(start), Some(end)) if end > start && input.final_equity > 0.0 => {
+            (Some(start), Some(end))
+                if !self.capital_exhausted && end > start && input.final_equity > 0.0 =>
+            {
                 let years = (end - start) as f64 / (365.25 * NS_PER_DAY as f64);
                 if years > 0.0 {
                     (input.final_equity / self.initial_equity).powf(1.0 / years) - 1.0
@@ -429,6 +447,34 @@ mod tests {
         MetricContractV2, MetricFinishInputV2, OnlineMetricReducerV2, ReturnFrequencyV2,
         ShortRunMetricPolicyV2, TradeCountDefinitionV2, ZeroVariancePolicyV2,
     };
+
+    #[test]
+    fn signed_account_deficit_keeps_ledger_value_and_ends_the_return_sample() {
+        let contract = MetricContractV2::crypto_daily();
+        let mut reducer = OnlineMetricReducerV2::new(contract, 200.0)
+            .unwrap()
+            .with_signed_deficit(true);
+        for (day, equity) in [200.0, 200.0, -120.0, -130.0].into_iter().enumerate() {
+            reducer
+                .observe(day as i64 * super::NS_PER_DAY, equity, 0.0)
+                .unwrap();
+        }
+        let snapshot = reducer.finish(MetricFinishInputV2 {
+            final_equity: -130.0,
+            turnover: 1280.0,
+            total_fee: 10.0,
+            total_funding: 0.0,
+            fill_count: 2,
+            event_count: 2,
+            rejected_count: 0,
+            canceled_count: 0,
+            liquidated: false,
+        });
+        assert_eq!(snapshot.final_equity, -130.0);
+        assert_eq!(snapshot.sample_count, 2);
+        assert!((snapshot.mean_return + 0.8).abs() < 1e-12);
+        assert!((snapshot.max_drawdown - 1.65).abs() < 1e-12);
+    }
 
     fn legacy_snapshot(equities: &[f64], daily: bool) -> super::NativeMetricSnapshotV2 {
         let mut contract = MetricContractV2::crypto_daily()

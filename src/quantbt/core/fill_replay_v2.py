@@ -8,7 +8,7 @@ QuantBT pandas artifacts.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import importlib
 from typing import Any, Mapping, Sequence
 
@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from ..verification.canonical_trace_v2 import CanonicalEventKindV2, CanonicalTraceRowV2, CanonicalTraceV2
+from .fill_replay_receipts import CAPABILITY as _RECEIPT_CAPABILITY, bind_event_receipts
 from .market_tape import PreparedMarketTape
 from .schema import AccountConfig, MarginMode, OmsMode
 
@@ -25,6 +26,7 @@ _FUNDING_PHASE_CODES = {
     "after_fills_at_close": 1,
 }
 _OUTPUT_PROFILE_CODES = {"score": 0, "compact": 1, "audit": 2}
+_MARK_FIRST_CAPABILITY = "fill_replay_mark_maintenance_first_v1"
 
 
 class FillReplayV2Error(ValueError):
@@ -46,6 +48,7 @@ class FillReplayTapeV2:
     signed_qty: np.ndarray
     price: np.ndarray
     fee: np.ndarray
+    symbols: tuple[str, ...] | None = field(default=None, kw_only=True)
 
     @classmethod
     def empty(cls) -> "FillReplayTapeV2":
@@ -70,19 +73,25 @@ class FillReplayTapeV2:
         contract_sizes: Sequence[float],
         fee_rate: float = 0.0,
     ) -> "FillReplayTapeV2":
-        """Normalize a human-readable explicit-fill table without reordering it.
+        """Snapshot a human-readable explicit-fill table without reordering it.
 
         Required columns are ``bar_index`` and ``price`` plus either
         ``signed_qty`` or the legacy pair ``side``/``qty``.  `event_id` and
         `sequence` default to monotonically increasing IDs only when omitted.
+        IDs are uint64; bar indices and sequences are nonnegative int64.
+        Use integer or canonical decimal text for values outside the safe
+        consecutive-integer range of the input floating dtype.
         Existing order is intentionally preserved so out-of-order rows fail in
         the Rust authority rather than being silently corrected at the facade.
         """
 
         if not isinstance(frame, pd.DataFrame):
             raise TypeError("FillReplayTapeV2.from_frame requires a pandas DataFrame")
+        symbol_axis = _symbol_axis(symbols)
         if frame.empty:
-            return cls.empty()
+            return replace(cls.empty(), symbols=symbol_axis)
+        if not frame.columns.is_unique:
+            raise FillReplayV2Error("fill replay V2 frame requires unique columns")
         required = {"bar_index", "price"}
         missing = sorted(required - set(frame.columns))
         if missing:
@@ -91,9 +100,9 @@ class FillReplayTapeV2:
             raise FillReplayV2Error("fill replay V2 requires signed_qty or side plus qty")
         count = len(frame)
         symbol_codes = _symbol_codes(frame.get("symbol"), symbols, label="fill", count=count)
-        bar_index = _int_array(frame["bar_index"], name="fill bar_index", nonnegative=True)
-        sequence = _uint_array(frame.get("sequence", pd.Series(np.arange(count), index=frame.index)), name="fill sequence")
-        event_id = _uint_array(frame.get("event_id", pd.Series(np.arange(1, count + 1), index=frame.index)), name="fill event_id")
+        bar_index = _int_array(frame["bar_index"], name="fill bar_index")
+        sequence = _int_array(frame.get("sequence", np.arange(count)), name="fill sequence")
+        event_id = _int_array(frame.get("event_id", np.arange(1, count + 1)), name="fill event_id", dtype=np.uint64)
         price = _float_array(frame["price"], name="fill price", positive=True)
         if "signed_qty" in frame:
             signed_qty = _float_array(frame["signed_qty"], name="fill signed_qty", nonzero=True)
@@ -106,13 +115,14 @@ class FillReplayTapeV2:
             sizes = np.asarray(contract_sizes, dtype=np.float64)
             fee = np.abs(signed_qty) * price * sizes[symbol_codes] * float(fee_rate)
         return cls(
-            bar_index=np.ascontiguousarray(bar_index, dtype=np.int64),
-            sequence=np.ascontiguousarray(sequence, dtype=np.int64),
-            event_id=np.ascontiguousarray(event_id, dtype=np.uint64),
+            bar_index=bar_index,
+            sequence=sequence,
+            event_id=event_id,
             symbol=np.ascontiguousarray(symbol_codes, dtype=np.int64),
             signed_qty=np.ascontiguousarray(signed_qty, dtype=np.float64),
             price=np.ascontiguousarray(price, dtype=np.float64),
             fee=np.ascontiguousarray(fee, dtype=np.float64),
+            symbols=symbol_axis,
         )
 
     @classmethod
@@ -133,24 +143,26 @@ class FillReplayTapeV2:
         side = _float_array(getattr(tape, "side"), name="legacy fill side", nonzero=True)
         count = len(qty)
         return cls(
-            bar_index=np.ascontiguousarray(_int_array(getattr(tape, "bar_index"), name="legacy fill bar_index", nonnegative=True), dtype=np.int64),
-            sequence=np.ascontiguousarray(_uint_array(getattr(tape, "sequence"), name="legacy fill sequence"), dtype=np.int64),
+            bar_index=_int_array(tape.bar_index, name="legacy fill bar_index"),
+            sequence=_int_array(tape.sequence, name="legacy fill sequence"),
             event_id=np.arange(1, count + 1, dtype=np.uint64),
             symbol=np.zeros(count, dtype=np.int64),
             signed_qty=np.ascontiguousarray(np.sign(side) * qty, dtype=np.float64),
             price=np.ascontiguousarray(_float_array(getattr(tape, "price"), name="legacy fill price", positive=True), dtype=np.float64),
             fee=np.ascontiguousarray(_float_array(getattr(tape, "fee"), name="legacy fill fee", nonnegative=True), dtype=np.float64),
+            symbols=_symbol_axis(symbols),
         )
 
     def to_frame(self, symbols: Sequence[str]) -> pd.DataFrame:
         """Return the normalized, immutable-input representation for audits."""
 
+        axis = getattr(self, "symbols", None) or symbols
         return pd.DataFrame(
             {
                 "bar_index": self.bar_index,
                 "sequence": self.sequence,
                 "event_id": self.event_id,
-                "symbol": [symbols[int(value)] for value in self.symbol],
+                "symbol": [axis[int(value)] for value in self.symbol],
                 "signed_qty": self.signed_qty,
                 "price": self.price,
                 "fee": self.fee,
@@ -167,26 +179,33 @@ class FundingReplayTapeV2:
     event_id: np.ndarray
     symbol: np.ndarray
     rate: np.ndarray
+    symbols: tuple[str, ...] | None = field(default=None, kw_only=True)
 
     @classmethod
     def from_frame(cls, frame: pd.DataFrame, *, symbols: Sequence[str]) -> "FundingReplayTapeV2":
+        """Snapshot a funding table without sharing writable columns."""
+
         if not isinstance(frame, pd.DataFrame):
             raise TypeError("FundingReplayTapeV2.from_frame requires a pandas DataFrame")
+        symbol_axis = _symbol_axis(symbols)
         if frame.empty:
-            return cls.empty()
+            return replace(cls.empty(), symbols=symbol_axis)
+        if not frame.columns.is_unique:
+            raise FillReplayV2Error("funding replay V2 frame requires unique columns")
         missing = sorted({"bar_index", "rate"} - set(frame.columns))
         if missing:
             raise FillReplayV2Error(f"funding replay V2 frame is missing columns {missing}")
         count = len(frame)
         return cls(
-            bar_index=np.ascontiguousarray(_int_array(frame["bar_index"], name="funding bar_index", nonnegative=True), dtype=np.int64),
-            sequence=np.ascontiguousarray(_uint_array(frame.get("sequence", pd.Series(np.arange(count), index=frame.index)), name="funding sequence"), dtype=np.int64),
-            event_id=np.ascontiguousarray(_uint_array(frame.get("event_id", pd.Series(np.arange(1, count + 1), index=frame.index)), name="funding event_id"), dtype=np.uint64),
+            bar_index=_int_array(frame["bar_index"], name="funding bar_index"),
+            sequence=_int_array(frame.get("sequence", np.arange(count)), name="funding sequence"),
+            event_id=_int_array(frame.get("event_id", np.arange(1, count + 1)), name="funding event_id", dtype=np.uint64),
             symbol=np.ascontiguousarray(
                 _symbol_codes(frame.get("symbol"), symbols, label="funding", count=count),
                 dtype=np.int64,
             ),
             rate=np.ascontiguousarray(_float_array(frame["rate"], name="funding rate"), dtype=np.float64),
+            symbols=symbol_axis,
         )
 
     @classmethod
@@ -200,12 +219,13 @@ class FundingReplayTapeV2:
         )
 
     def to_frame(self, symbols: Sequence[str]) -> pd.DataFrame:
+        axis = getattr(self, "symbols", None) or symbols
         return pd.DataFrame(
             {
                 "bar_index": self.bar_index,
                 "sequence": self.sequence,
                 "event_id": self.event_id,
-                "symbol": [symbols[int(value)] for value in self.symbol],
+                "symbol": [axis[int(value)] for value in self.symbol],
                 "rate": self.rate,
             }
         )
@@ -261,15 +281,24 @@ def run_fill_replay_v2_native(
     ):
         raise FillReplayV2Error("audit executed outcomes require an explicit base_currency")
     n_symbols = tape.n_symbols
+    market_axis = _symbol_axis(tape.symbols)
     contract_sizes_array = _contract_array(contract_sizes, n_symbols, "contract_sizes")
     leverages_array = _contract_array(leverages, n_symbols, "leverages")
-    funding = funding or FundingReplayTapeV2.empty()
+    fills = _bind_symbols(fills, market_axis, label="fill")
+    funding = _bind_symbols(funding or FundingReplayTapeV2.empty(), market_axis, label="funding")
     module = _load_native_module()
     runner = getattr(module, "run_fill_replay_v2_native", None)
     if not callable(runner):
         raise FillReplayV2NativeUnavailable(
             "installed quantbt-native does not expose FillReplay V2; install a matching native wheel"
         )
+    capabilities = getattr(module, "capabilities", None)
+    advertised = capabilities() if callable(capabilities) else {}
+    if phase == _FUNDING_PHASE_CODES["before_fills_at_close"] and advertised.get(_MARK_FIRST_CAPABILITY) is not True:
+        raise FillReplayV2NativeUnavailable(
+            "before_fills_at_close requires mark-first maintenance; install a matching quantbt-native wheel"
+        )
+    expect_receipts = profile == _OUTPUT_PROFILE_CODES["audit"] and advertised.get(_RECEIPT_CAPABILITY) is True
     payload = dict(
         runner(
             np.ascontiguousarray(tape.timestamps_ns, dtype=np.int64),
@@ -297,15 +326,23 @@ def run_fill_replay_v2_native(
         )
     )
     try:
-        return _adapt_payload(tape=tape, payload=payload, account=account)
+        return _adapt_payload(tape=tape, payload=payload, account=account, fills=fills,
+                              funding_tape=funding, expect_receipts=expect_receipts)
     except BaseException as error:
         error.quantbt_native_fill_replay_output = payload
         error.quantbt_execution_complete = True
         raise
 
 
-def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any], account=None) -> NativeFillReplayV2Result:
+def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any], account,
+                   fills: FillReplayTapeV2, funding_tape: FundingReplayTapeV2,
+                   expect_receipts: bool) -> NativeFillReplayV2Result:
     profile = str(payload["output_profile"])
+    has_receipts = _RECEIPT_CAPABILITY in payload
+    if has_receipts and not expect_receipts:
+        raise RuntimeError("native FillReplay returned event receipts without the advertised audit capability")
+    if expect_receipts and not has_receipts:
+        raise RuntimeError("native FillReplay audit omitted advertised event receipts")
     score = {
         key: payload[key]
         for key in (
@@ -339,11 +376,13 @@ def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any], acco
         "funding_certified": True,
         "margin_certified": True,
         "liquidation_certified": True,
+        "mark_maintenance_order": "before_funding_and_fills",
         "execution_generation_certified": False,
         "causality_certified": False,
         "data_signature": tape.signature,
         "account_fingerprint": str(score["account_fingerprint"]),
         "trace_fingerprint": str(score["trace_fingerprint"]),
+        "fill_replay_event_receipt_status": "unavailable_native" if profile == "audit" else "not_retained",
         "accepted_fill_count": int(score["accepted_fill_count"]),
         "rejected_fill_count": int(score["rejected_fill_count"]),
         "accepted_funding_count": int(score["accepted_funding_count"]),
@@ -405,11 +444,18 @@ def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any], acco
         canonical_trace=trace,
         metadata=metadata,
     )
-    if account is not None:
-        from .outcome_source import build_fill_replay_outcome_source
-        source = build_fill_replay_outcome_source(result=result, tape=tape, account=account)
-        if source is not None:
-            metadata["executed_outcome_source_v1"] = source
+    from .outcome_source import build_fill_replay_outcome_source
+    source = build_fill_replay_outcome_source(result=result, tape=tape, account=account)
+    if source is not None:
+        metadata["executed_outcome_source_v1"] = source
+    if has_receipts:
+        if source is None:
+            raise RuntimeError("native FillReplay event receipts require the audit profile")
+        metadata[_RECEIPT_CAPABILITY] = bind_event_receipts(
+            payload[_RECEIPT_CAPABILITY], trace=trace, fills=fills,
+            funding=funding_tape, outcome_source=source, score=score,
+        )
+        metadata["fill_replay_event_receipt_status"] = "retained"
     return result
 
 
@@ -533,13 +579,43 @@ def _normalize_choice(value: str, mapping: Mapping[str, int], name: str) -> int:
     return mapping[normalized]
 
 
+def _symbol_lookup(symbols: Sequence[str]) -> dict[str, int]:
+    if len(symbols) == 0 or any(not isinstance(symbol, str) or not symbol.strip() for symbol in symbols):
+        raise FillReplayV2Error("FillReplay V2 requires nonempty symbol names")
+    lookup = {symbol.strip(): index for index, symbol in enumerate(symbols)}
+    if len(lookup) != len(symbols):
+        raise FillReplayV2Error("FillReplay V2 requires unique normalized symbol names")
+    return lookup
+
+
+def _symbol_axis(symbols: Sequence[str]) -> tuple[str, ...]:
+    return tuple(_symbol_lookup(symbols))
+
+
+def _bind_symbols(tape, market_axis: tuple[str, ...], *, label: str):
+    # Array constructors without an axis retain the historical positional contract.
+    source_axis = getattr(tape, "symbols", None)
+    if source_axis is None or not tape.symbol.size:
+        return tape
+    names = _symbol_axis(source_axis)
+    if set(names) != set(market_axis):
+        raise FillReplayV2Error(f"{label} replay symbol universe does not match the market tape")
+    if tape.symbol.dtype.kind not in "iu" or np.any(tape.symbol < 0) or np.any(tape.symbol >= len(names)):
+        raise FillReplayV2Error(f"{label} replay symbol code is outside the bound symbol axis")
+    if names == market_axis:
+        return tape
+    lookup = _symbol_lookup(market_axis)
+    axis_map = np.asarray([lookup[name] for name in names], dtype=np.int64)
+    return replace(tape, symbol=axis_map[tape.symbol], symbols=market_axis)
+
+
 def _symbol_codes(values, symbols: Sequence[str], *, label: str, count: int | None = None) -> np.ndarray:
+    lookup = _symbol_lookup(symbols)
     count = (0 if values is None else len(values)) if count is None else int(count)
     if values is None:
         if len(symbols) != 1:
             raise FillReplayV2Error(f"multi-symbol {label} tape requires a symbol column")
         return np.zeros(count, dtype=np.int64)
-    lookup = {str(symbol): index for index, symbol in enumerate(symbols)}
     codes = np.empty(len(values), dtype=np.int64)
     for index, value in enumerate(values):
         if isinstance(value, str):
@@ -547,14 +623,13 @@ def _symbol_codes(values, symbols: Sequence[str], *, label: str, count: int | No
             if key not in lookup:
                 raise FillReplayV2Error(f"unknown {label} symbol {value!r}")
             codes[index] = lookup[key]
-        else:
-            try:
-                candidate = int(value)
-            except (TypeError, ValueError) as exc:
-                raise FillReplayV2Error(f"invalid {label} symbol {value!r}") from exc
+        elif isinstance(value, (int, np.integer)) and not isinstance(value, (bool, np.bool_)):
+            candidate = int(value)
             if candidate < 0 or candidate >= len(symbols):
                 raise FillReplayV2Error(f"{label} symbol index {candidate} is outside the market tape")
             codes[index] = candidate
+        else:
+            raise FillReplayV2Error(f"invalid {label} symbol {value!r}: expected a name or integer index")
     return codes
 
 
@@ -578,7 +653,9 @@ def _side_signs(values) -> np.ndarray:
 
 
 def _float_array(values, *, name: str, positive: bool = False, nonnegative: bool = False, nonzero: bool = False) -> np.ndarray:
-    array = np.ascontiguousarray(pd.to_numeric(values, errors="raise").to_numpy(dtype=np.float64) if isinstance(values, pd.Series) else np.asarray(values, dtype=np.float64))
+    if isinstance(values, pd.Series):
+        values = pd.to_numeric(values, errors="raise").to_numpy(dtype=np.float64, copy=False)
+    array = np.array(values, dtype=np.float64, order="C", copy=True)
     if not np.isfinite(array).all():
         raise FillReplayV2Error(f"{name} must be finite")
     if positive and np.any(array <= 0.0):
@@ -590,18 +667,38 @@ def _float_array(values, *, name: str, positive: bool = False, nonnegative: bool
     return array
 
 
-def _int_array(values, *, name: str, nonnegative: bool = False) -> np.ndarray:
-    numeric = _float_array(values, name=name)
-    if np.any(numeric != np.floor(numeric)):
-        raise FillReplayV2Error(f"{name} must contain integers")
-    if nonnegative and np.any(numeric < 0.0):
-        raise FillReplayV2Error(f"{name} must be >= 0")
-    return np.ascontiguousarray(numeric, dtype=np.int64)
+def _int_array(values, *, name: str, dtype=np.int64) -> np.ndarray:
+    maximum = int(np.iinfo(dtype).max)
+    error = f"{name} must contain exact integers in [0, {maximum}]"
+    raw = values.to_numpy(copy=False) if isinstance(values, pd.Series) else values
+    if isinstance(raw, np.ndarray) and raw.dtype.kind in "iu":
+        if raw.size and (int(raw.min()) < 0 or int(raw.max()) > maximum):
+            raise FillReplayV2Error(error)
+        return np.array(raw, dtype=dtype, order="C", copy=True)
 
-
-def _uint_array(values, *, name: str) -> np.ndarray:
-    numeric = _int_array(values, name=name, nonnegative=True)
-    return np.ascontiguousarray(numeric, dtype=np.uint64)
+    parsed = []
+    for value in raw:
+        if isinstance(value, (bool, np.bool_)):
+            raise FillReplayV2Error(error)
+        if isinstance(value, (int, np.integer)):
+            integer = int(value)
+        elif isinstance(value, str) and (value == "0" or (
+            1 <= len(value) <= 20 and value[0] != "0" and value.isascii() and value.isdecimal()
+        )):
+            integer = int(value)
+        elif isinstance(value, (float, np.floating)):
+            precision = np.finfo(value.dtype if isinstance(value, np.floating) else np.float64).nmant + 1
+            if not np.isfinite(value) or value != np.trunc(value):
+                raise FillReplayV2Error(error)
+            integer = int(value)
+            if abs(integer) >= 1 << precision:
+                raise FillReplayV2Error(error + "; supply large values as integers or decimal text")
+        else:
+            raise FillReplayV2Error(error)
+        if not 0 <= integer <= maximum:
+            raise FillReplayV2Error(error)
+        parsed.append(integer)
+    return np.asarray(parsed, dtype=dtype)
 
 
 __all__ = [

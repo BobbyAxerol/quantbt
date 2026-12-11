@@ -4,8 +4,8 @@ This is the release-owner checklist for a future governed public release.
 The version values below identify the pair prepared for certification.
 
 ```text
-quantbt-engine==1.3.0
-quantbt-native==0.4.5
+quantbt-engine==1.4.0
+quantbt-native==0.4.6
 ```
 
 For a later release, select new unpublished core/native versions and update
@@ -15,20 +15,25 @@ cannot be uploaded again under old filenames. Update versions, generated
 contracts and lockfiles on `dev`, then merge the checked commit to `main`
 before creating the final tag.
 
-[NEXT-06](../upgrade/QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet)
+[The MAC release plan](upgrades/mac-v0.5/p14/pre_release_audit.md)
 defines the scope, owner decisions and fresh evidence matrix. Run the
 candidate checks on the exact release SHA/tree. Use the published
-`1.2.1/0.4.4` pair for the rollback consumer check.
+`1.3.0/0.4.5` pair for the rollback consumer check.
 
 | Candidate gate | Current scope/status |
 | --- | --- |
 | Staged CPython/Linux qualification | Requires exact wheel/sdist and native receipts |
 | Remote CI/native/platform matrix | Requires the exact release SHA/tree |
-| Index publication | TestPyPI validate-only for NEXT-06. PyPI uses the protected native-first sequence. |
+| Index publication | PyPI uses the protected native-first sequence. TestPyPI requires separate matching RC metadata. |
 | Public-index consumer proof | Six fresh consumer jobs after both distributions are available on PyPI |
 
 The [QMS handoff](meta_selection/RELEASE_HANDOFF.md) distinguishes installed
 artifact qualification from the pending public-index proof. Meta stays opt-in.
+
+The installed QMS candidate gate requires 17 pct-equity cases and three alias
+cases on each core artifact role. The pct-equity roster includes the prepared
+WFO instrument-multiplier check from [MAC P02](upgrades/mac-v0.5/p02/phase_review.md).
+
 The [M5-12 preparation](mode5/M5_12_PREPARATION.md) preserves the earlier1.1.2
 qualification. The historical
 [1.2.0 supplement](mode5/M5_12_RELEASE120_REPORT.md) retains its original
@@ -84,8 +89,8 @@ binary wheel.
 ## TestPyPI Sequence
 
 This optional channel requires separately prepared and approved RC metadata.
-The current project version 1.3.0 is final-shaped; do not attach an RC tag to
-unchanged final metadata. An RC/core-version change also regenerates native
+The current project uses the final version format `1.4.0`. Prepare matching
+RC metadata before creating an RC tag. An RC/core-version change also regenerates native
 product metadata and requires a matching artifact certificate. This section
 does not authorize creating an RC or dispatching any workflow. The RC examples
 below are hypothetical; they are not the approved local final-shaped artifacts.
@@ -160,21 +165,21 @@ PY
 ```
 
 Set the expected versions to the exact uploaded pair. For the PyPI
-1.3.0 release, set `EXPECTED_CORE_VERSION=1.3.0` and
-`EXPECTED_NATIVE_VERSION=0.4.5`. Run the smoke with the default PyPI source
+1.4.0 release, set `EXPECTED_CORE_VERSION=1.4.0` and
+`EXPECTED_NATIVE_VERSION=0.4.6`. Run the smoke with the default PyPI source
 after the production publication steps succeed.
 
 ## Production Sequence
 
 1. Work from the final clean current `main` commit and create the matching
-   final tag `v1.3.0`. The tag must equal `project.version` and
+   final tag `v1.4.0`. The tag must equal `project.version` and
    point to the exact current `main` tip.
 2. Verify **Native Release Certification** on the final tag. Run
-   **Publish quantbt-native** with `ref: v1.3.0`, `index: pypi`; approve
+   **Publish quantbt-native** with `ref: v1.4.0`, `index: pypi`. Approve
    its protected `pypi` environment only after checking the wheel names and
    certificate.
-3. Verify `quantbt-native==0.4.5` is visible on PyPI for CPython 3.11-3.13.
-4. Create and publish the GitHub Release for `v1.3.0`. The existing
+3. Verify `quantbt-native==0.4.6` is visible on PyPI for CPython 3.11-3.13.
+4. Create and publish the GitHub Release for `v1.4.0`. The existing
    **Publish quantbt-engine** workflow preflights the public companion,
    performs core regression/build/install gates, and then waits for the
    protected PyPI approval before upload.

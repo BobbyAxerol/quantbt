@@ -385,14 +385,32 @@ def test_prepared_builder_uses_immutable_opt_in_and_conditional_cache_partition(
                    and item.func.id == "_digest" for item in ast.walk(guard)) for guard in guards)
 
 
-def test_empty_capture_tape_stays_on_lifecycle_route_including_prepared_market():
-    tree = source_tree("engines.py")
-    node = function(tree, "_run_native_event")
-    route = next(item for item in ast.walk(node) if isinstance(item, ast.If)
-                 and any(isinstance(child, ast.Call) and isinstance(child.func, ast.Name)
-                         and child.func.id == "execute_native_event_lifecycle" for child in ast.walk(item)))
-    assert f"self.{OPTION} is not None" in ast.unparse(route.test)
-    assert f"self.{OPTION} is not None" in ast.unparse(node.body[0].body[0].test)
+@pytest.mark.parametrize("prepared", [False, True], ids=["direct", "prepared"])
+def test_empty_capture_tape_stays_on_lifecycle_route_including_prepared_market(monkeypatch, prepared):
+    import quantbt.engines as engines
+
+    idx = pd.date_range("2026-01-01", periods=2, freq="h", tz="UTC")
+    frame = pd.DataFrame({"open": 100., "high": 101., "low": 99., "close": 100.}, index=idx)
+    market = None
+    inputs = {"data": {"asset": frame}}
+    if prepared:
+        market = QuantBTEndpoint.prepare_market(inputs["data"])
+        inputs = {"prepared_market": market, "prepared_instruments": QuantBTEndpoint.prepare_instruments(symbols=["asset"])}
+    engine = BacktestEngineV2(backend="native_event", native_backend="rust", order_commands=(),
+                              auto_run=False, **inputs, **{OPTION: 2})
+    calls = []
+
+    def stop(**kwargs):
+        calls.append(kwargs)
+        raise StopPlanning
+
+    monkeypatch.setattr(engines, "execute_native_event_lifecycle", stop)
+    with pytest.raises(StopPlanning):
+        engine.run()
+    [call] = calls
+    assert call["commands"] == () and call[OPTION] == 2
+    assert call["market_handle"] is market
+    assert engine.result is None
 
 
 def test_prepared_profile_limit_is_active_only():

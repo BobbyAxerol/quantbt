@@ -92,6 +92,25 @@ def build_quantity_constraints(
     return out
 
 
+def resolve_contract_multipliers(
+    symbols: Sequence[str],
+    contract_size: NumberOrMap,
+    instruments: Optional[Union[Dict[str, InstrumentSpec], Sequence[InstrumentSpec]]],
+    *,
+    default: float,
+) -> Dict[str, float]:
+    """Use explicit multipliers, instrument specs, then the asset default."""
+    specs = _instrument_map(instruments)
+    if isinstance(contract_size, dict):
+        default = 1.0
+    return {
+        symbol: _value_for(
+            contract_size, symbol, specs[symbol].contract_size if symbol in specs else default,
+        )
+        for symbol in symbols
+    }
+
+
 def quantize_target_units_matrix(
     target_units: np.ndarray,
     prices: np.ndarray,

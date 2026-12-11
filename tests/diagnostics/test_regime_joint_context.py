@@ -133,6 +133,118 @@ def test_stale_and_corrected_inputs_cannot_advance_original_checkpoint():
     assert session.checkpoint() == checkpoint
 
 
+def _with_changed_state_grants(raw, registration, *rows):
+    access = registration["access"]
+    grants = tuple(raw.context.witness(row).manifest_id for row in rows)
+    return registration | {"access": replace(access, manifests=(*access.manifests, *grants))}
+
+
+@pytest.mark.parametrize("expired_index, label, reason", (
+    (0, "EFFICIENT", None), (1, "UNKNOWN", "STALE_PENDING_RESET"),
+), ids=("outside-window", "inside-window"))
+def test_confirmation_uses_fresh_suffix_at_expiry(expired_index, label, reason):
+    raw, registration = provider_fixture()
+    rows = list(raw.context.observations[1:4])
+    changed = replace(rows[expired_index], expires_ns=16 * HOUR)
+    rows[expired_index] = changed
+    registration = _with_changed_state_grants(raw, registration, changed)
+    recipe = raw.audit.data["rule_id"]
+    batch = RegimeConfirmationSession(**registration)
+    batch.append(tuple(rows), source_recipe_id=recipe)
+    chunk = RegimeConfirmationSession(**registration)
+    chunk.append(tuple(rows[:2]), source_recipe_id=recipe)
+    checkpoint = chunk.checkpoint()
+    resumed = RegimeConfirmationSession.resume(Record(checkpoint.payload), expected_id=checkpoint.identity, **registration)
+    emission, = resumed.append((rows[-1],), source_recipe_id=recipe)
+    assert emission.label == label
+    assert resumed.tape().reasons[-1] == reason
+    assert resumed.checkpoint() == batch.checkpoint()
+    assert RegimeAxisTapeV1.from_record(batch.tape().seal(), expected_id=batch.tape().identity) == resumed.tape()
+    dependencies = {witness.manifest_id for witness in emission.dependencies}
+    assert raw.context.witness(rows[0]).manifest_id not in dependencies
+    assert raw.context.witness(rows[1]).manifest_id in dependencies
+
+
+def test_confirmation_retains_newer_support_but_resets_at_gap_and_label_change():
+    raw, registration = provider_fixture()
+    recipe = raw.audit.data["rule_id"]
+    rows = raw.context.observations[1:]
+    first, second, third, fourth, fifth = rows
+    changed_second = replace(second, expires_ns=20 * HOUR)
+    rule = replace(registration["rule"], confirmations=3)
+    witness = replace(registration["rule_witness"], manifest_id=rule.identity)
+    access = _with_changed_state_grants(raw, registration, changed_second)["access"]
+    access = replace(access, manifests=(*access.manifests, rule.identity))
+    three = RegimeConfirmationSession(rule=rule, rule_witness=witness, access=access)
+    three.append((first, changed_second, third, fourth, fifth), source_recipe_id=recipe)
+    assert [row.label for row in three.tape().context.observations] == [
+        "UNKNOWN", "UNKNOWN", "EFFICIENT", "UNKNOWN", "EFFICIENT",
+    ]
+    assert three.tape().reasons[3] == "STALE_PENDING_RESET"
+
+    changed_fifth = replace(fifth, label="DIFFERENT")
+    two = RegimeConfirmationSession(**_with_changed_state_grants(raw, registration, changed_fifth))
+    separated = (first, second, fourth, changed_fifth)
+    two.append(separated, source_recipe_id=recipe)
+    assert two.tape().reasons == ("CONFIRMATION_WARMUP", None, "GAP_RESET", "CONFIRMATION_WARMUP")
+    assert two.tape().context.observations[-1].label == "UNKNOWN"
+    checkpoint = two.checkpoint()
+    assert two.append(separated, source_recipe_id=recipe) == ()
+    assert two.checkpoint() == checkpoint
+
+
+def _legacy_confirmation_checkpoint(session):
+    return Record.of(session.checkpoint().data | {"schema": "quantbt.ri.consecutive_confirmation_checkpoint.v1"})
+
+
+def test_legacy_confirmation_restores_when_the_complete_prefix_is_proved():
+    raw, registration = provider_fixture()
+    rows = raw.context.observations[1:4]
+    recipe = raw.audit.data["rule_id"]
+    rule, witness = registration["rule"], registration["rule_witness"]
+    one = replace(rule, confirmations=1)
+    one_witness = replace(witness, manifest_id=one.identity, ready_ns=13 * HOUR)
+    one_access = replace(registration["access"], manifests=(*registration["access"].manifests, one.identity))
+    single = dict(rule=one, rule_witness=one_witness, access=one_access)
+    for config in (registration, single):
+        owner = RegimeConfirmationSession(**config)
+        owner.append(rows[:2], source_recipe_id=recipe)
+        previous = _legacy_confirmation_checkpoint(owner)
+        restored = RegimeConfirmationSession.resume(previous, expected_id=previous.identity, **config)
+        assert restored.tape() == owner.tape()
+        assert restored.append(rows[-1:], source_recipe_id=recipe) == owner.append(
+            rows[-1:], source_recipe_id=recipe)
+        assert restored.checkpoint() == owner.checkpoint()
+
+
+@pytest.mark.parametrize("before_rule_ready", (False, True), ids=("recorded-reset", "unemitted-prefix"))
+def test_legacy_confirmation_with_possible_lost_support_requires_raw_replay(before_rule_ready):
+    raw, registration = provider_fixture()
+    recipe = raw.audit.data["rule_id"]
+    first, second, third, fourth = raw.context.observations[1:5]
+    changed = replace(first, expires_ns=16 * HOUR)
+    rows = (changed, second, third, fourth)
+    rule = replace(registration["rule"], confirmations=3)
+    witness = replace(registration["rule_witness"], manifest_id=rule.identity,
+                      ready_ns=17 * HOUR if before_rule_ready else 0)
+    access = _with_changed_state_grants(raw, registration, changed)["access"]
+    access = replace(access, manifests=(*access.manifests, rule.identity))
+    options = dict(rule=rule, rule_witness=witness, access=access)
+    owner = RegimeConfirmationSession(**options)
+    owner.append(rows[:3], source_recipe_id=recipe)
+    legacy = _legacy_confirmation_checkpoint(owner).data
+    # The legacy reset retained only the last raw row, even when its fresher predecessor was usable.
+    legacy["pending"] = legacy["pending"][-1:]
+    checkpoint = Record.of(legacy)
+    assert checkpoint.data["reasons"] == ([] if before_rule_ready else
+           ["CONFIRMATION_WARMUP", "CONFIRMATION_WARMUP", "STALE_PENDING_RESET"])
+    with pytest.raises(EvidenceError, match="replay of the original raw state source"):
+        RegimeConfirmationSession.resume(checkpoint, expected_id=checkpoint.identity, **options)
+    fresh = RegimeConfirmationSession(**options)
+    fresh.append(rows, source_recipe_id=recipe)
+    assert fresh.tape().context.observations[-1].label == "EFFICIENT"
+
+
 def test_joint_report_uses_original_opening_microsteps_and_separates_restated_vintage(tmp_path, monkeypatch):
     original, registration = provider_fixture()
     producer = RegimeConfirmationSession(**registration)

@@ -4,7 +4,9 @@ use crate::financial_audit::{
 };
 use numpy::{Element, PyArray1, PyArrayMethods};
 use pyo3::prelude::*;
-use quantbt_engine::account::carry::{CarryReportV1, LiquidityPointV1};
+use quantbt_engine::account::carry::{
+    CarryReportV1, LiquidityPointV1, ModeledBarFundingEpisodeV1, ModeledBarFundingVisitV1,
+};
 use quantbt_engine::account::native_currency::*;
 
 fn readonly<'py, T: Element>(py: Python<'py>, values: Vec<T>) -> Bound<'py, PyArray1<T>> {
@@ -46,6 +48,7 @@ pub struct FinancialReplayOutputCore {
     balance_keys: Vec<u32>,
     balance_counts: Vec<i64>,
     position_keys: Vec<u32>,
+    position_sides: Vec<u8>,
     position_lots: Vec<i64>,
     position_basis: Vec<f64>,
     posting_metadata: Vec<i64>,
@@ -110,6 +113,8 @@ pub struct FinancialReplayOutputCore {
         Option<quantbt_engine::orders::execution_v1::OrderExecutionOutputV1>,
     pub(crate) modeled_bar_path_fills:
         Option<Vec<quantbt_engine::account::carry::ModeledBarPathFillV1>>,
+    pub(crate) modeled_bar_funding_episodes:
+        FinancialResult<Option<Vec<ModeledBarFundingEpisodeV1>>>,
 }
 
 impl FinancialReplayOutputCore {
@@ -167,6 +172,7 @@ impl FinancialReplayOutputCore {
             balance_keys: Vec::new(),
             balance_counts: Vec::new(),
             position_keys: Vec::new(),
+            position_sides: Vec::new(),
             position_lots: Vec::new(),
             position_basis: Vec::new(),
             posting_metadata: Vec::new(),
@@ -217,6 +223,7 @@ impl FinancialReplayOutputCore {
             financial_risk_uses_committed_prices: false,
             order_execution: None,
             modeled_bar_path_fills: None,
+            modeled_bar_funding_episodes: Ok(None),
         };
         if let Some(valuation) = valuation {
             for (id, nav) in &valuation.accounts {
@@ -238,8 +245,18 @@ impl FinancialReplayOutputCore {
                 ]);
             }
         }
+        let hedge = account.has_hedge_positions();
         for (key, position) in &account.state().positions {
-            result.position_keys.extend([key.0.0, key.1.0]);
+            let (account_id, instrument, side) = split_position_key_v1(*key)
+                .expect("native account contains validated position keys");
+            result.position_keys.extend([account_id.0, instrument.0]);
+            if hedge {
+                result.position_sides.push(match side {
+                    PositionSideV1::Net => 0,
+                    PositionSideV1::Long => 1,
+                    PositionSideV1::Short => 2,
+                });
+            }
             result.position_lots.push(position.lots);
             result.position_basis.push(position.average_entry);
             result
@@ -477,6 +494,11 @@ impl FinancialReplayOutputCore {
     ) -> Option<FundingHandoffTuple<'py>> {
         self.audit_facts.as_ref()?.funding_handoff_v1(py)
     }
+    fn financial_funding_fixing_anchors_v1(
+        &self,
+    ) -> Option<crate::financial_audit::FundingFixingAnchorsV1> {
+        self.audit_facts.as_ref()?.funding_fixing_anchors_v1()
+    }
     fn financial_imported_product_lifecycle_v1<'py>(
         &self,
         py: Python<'py>,
@@ -542,10 +564,11 @@ impl FinancialReplayOutputCore {
             .map(crate::financial_observations::FinancialObservationOutputCore::adapt)
     }
     #[getter]
-    fn order_execution(&self) -> Option<crate::order_output::OrderExecutionOutputCore> {
+    fn order_execution(&self) -> PyResult<Option<crate::order_output::OrderExecutionOutputCore>> {
         self.order_execution
             .as_ref()
             .map(crate::order_output::OrderExecutionOutputCore::adapt)
+            .transpose()
     }
     fn modeled_bar_path_fills_v1<'py>(
         &self,
@@ -603,6 +626,9 @@ impl FinancialReplayOutputCore {
                 proof.set_item("quote_source_sequence", maintenance.quote_source_sequence)?;
                 proof.set_item("quote_available_at", maintenance.quote_available_at)?;
                 proof.set_item("quote_received_at", maintenance.quote_received_at)?;
+                if maintenance.priority != 0 {
+                    proof.set_item("priority", maintenance.priority)?;
+                }
                 row.set_item("maintenance", proof)?;
             }
             rows.append(row)?;
@@ -613,6 +639,71 @@ impl FinancialReplayOutputCore {
         result.set_item("rows", rows)?;
         Ok(Some(result))
     }
+
+    fn modeled_bar_funding_episodes_v1<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        use pyo3::types::{PyDict, PyList};
+
+        let Some(episodes) = self
+            .modeled_bar_funding_episodes
+            .as_ref()
+            .map_err(|error| {
+                pyo3::exceptions::PyValueError::new_err(format!(
+                    "BAR1M funding episode custody: {error}"
+                ))
+            })?
+        else {
+            return Ok(None);
+        };
+        let visit_object = |visit: &ModeledBarFundingVisitV1| -> PyResult<Bound<'py, PyDict>> {
+            let item = PyDict::new(py);
+            item.set_item("source_event_id", visit.source_event_id)?;
+            item.set_item("source_id", visit.source_id)?;
+            item.set_item("source_sequence", visit.source_sequence)?;
+            item.set_item("source_economic_at", visit.source_economic_at)?;
+            item.set_item("source_available_at", visit.source_available_at)?;
+            item.set_item("source_received_at", visit.source_received_at)?;
+            item.set_item("visit_event_id", visit.visit_event_id)?;
+            item.set_item("visit_dispatch", visit.visit_dispatch)?;
+            item.set_item("booked_at", visit.booked_at)?;
+            item.set_item("received_at", visit.received_at)?;
+            Ok(item)
+        };
+        let rows = PyList::empty(py);
+        for episode in episodes {
+            let item = PyDict::new(py);
+            item.set_item("payment_event_id", episode.payment_event_id)?;
+            item.set_item("revision", episode.revision)?;
+            item.set_item("account", episode.account.0)?;
+            item.set_item("instrument", episode.instrument.0)?;
+            item.set_item(
+                "position_side",
+                match episode.position_side {
+                    PositionSideV1::Net => "net",
+                    PositionSideV1::Long => "long",
+                    PositionSideV1::Short => "short",
+                },
+            )?;
+            item.set_item("settlement_currency", episode.settlement_currency.0)?;
+            item.set_item("opening_operation_id", episode.opening_operation_id)?;
+            item.set_item("eligible_lots", episode.eligible_lots)?;
+            item.set_item("requested_lots", episode.requested_lots)?;
+            item.set_item("amount_count", episode.amount_count)?;
+            item.set_item("cash_operation_id", episode.cash_operation_id)?;
+            item.set_item("account_report_id", episode.account_report_id)?;
+            item.set_item("fixing", visit_object(&episode.fixing)?)?;
+            item.set_item("settlement", visit_object(&episode.settlement)?)?;
+            rows.append(item)?;
+        }
+        let result = PyDict::new(py);
+        result.set_item("schema", "quantbt.modeled_bar_funding_episodes.v1")?;
+        result.set_item("evidence_class", "modeled_path")?;
+        result.set_item("rows", rows)?;
+        Ok(Some(result))
+    }
+
     #[getter]
     fn carry_trace<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
         readonly(py, self.carry_trace.clone())
@@ -714,6 +805,11 @@ impl FinancialReplayOutputCore {
     fn position_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
         readonly(py, self.position_keys.clone())
     }
+    #[getter]
+    fn position_sides<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u8>> {
+        readonly(py, self.position_sides.clone())
+    }
+
     #[getter]
     fn position_lots<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
         readonly(py, self.position_lots.clone())

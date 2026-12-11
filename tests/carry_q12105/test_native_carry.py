@@ -1,6 +1,7 @@
 """Actual native economic events, independent expected amounts and prefix views."""
 from dataclasses import replace
-from decimal import Decimal, ROUND_HALF_EVEN
+from decimal import Decimal, ROUND_HALF_EVEN, localcontext
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -69,6 +70,156 @@ def test_round_each_event_not_aggregate_interest_and_no_hidden_terminal_payment(
     result = run_financial_replay(request(events, as_of=10*DAY, opening_balances=((0, 0, (5400, 0, 0, 400, 0, 0, 0)),)))
     assert result.balance_counts.tolist() == [5400, 0, 0, 400, 0, 0, 0]
     assert result.nav == 50
+
+
+@pytest.mark.parametrize("law,elapsed,expected", (
+    ("effective_apy", 0, 0),
+    ("effective_apy", 50, 1),
+    ("effective_apy", 100, 2),
+    ("effective_apy", 200, 3),
+    ("effective_apy", 1_000, 15),
+    ("effective_apy", 1_000_000, 15_471),
+    ("nominal_apr", 50, 1),
+    ("nominal_apr", 1_000, 16),
+))
+def test_small_growth_is_preserved_until_interest_quantum_booking(law, elapsed, expected):
+    year = 365 * DAY
+    principal = 10**16
+    rate = "0.05"
+    with localcontext() as context:
+        context.prec = 90
+        span = Decimal(elapsed) / year
+        growth = ((1 + Decimal(rate)) ** span - 1 if law == "effective_apy" else Decimal(rate) * span)
+        assert int((principal * growth).to_integral_value(rounding=ROUND_HALF_EVEN)) == expected
+    profile = event(0, "borrow_terms", (0, 0, year, 0, principal, 0, year), 0, rate=rate, law=law)
+    accrue = event(1, "accrue", (0, 0, 0), elapsed)
+    body = request([profile, accrue], as_of=elapsed,
+        currencies=(FinancialCurrency("0.00000001", principal_limit=principal),),
+        opening_balances=((0, 0, (2 * principal, 0, 0, principal, 0, 0, 0)),))
+    result = run_financial_replay(body)
+    assert result.balance_counts.tolist() == [2 * principal, 0, 0, principal, expected, 0, 0]
+    if expected:
+        repay = event(2, "repay", (0, 0, expected, 1, 0), elapsed)
+        paid = run_financial_replay(replace(body, carry_bundle=CarryBundle((profile, accrue, repay))))
+        assert paid.balance_counts.tolist() == [2 * principal - expected, 0, 0, principal, 0, 0, 0]
+
+
+@pytest.mark.parametrize("rounding,rate,expected", (
+    ("floor", "0.17", 17), ("ceiling", "0.07", 7), ("exact", "0.20", 20),
+    ("half_even", "0.065", 6), ("half_even", "0.075", 8),
+    ("exact", "0.065", None),
+))
+def test_full_effective_period_books_the_declared_exact_rate(rounding, rate, expected):
+    year = 365 * DAY
+    profile = event(0, "borrow_terms", (0, 0, year, 0, 100, 0, year), 0,
+                    rate=rate, law="effective_apy")
+    accrue = event(1, "accrue", (0, 0, 0), year)
+    body = request((profile, accrue), as_of=year,
+                   currencies=(FinancialCurrency("0.01", rounding=rounding, principal_limit=100),),
+                   opening_balances=((0, 0, (200, 0, 0, 100, 0, 0, 0)),))
+    endpoint = QuantBTEndpoint.fill_replay(accounting_backend="native_currency_v1", report_level="audit")
+    if expected is None:
+        with pytest.raises(ValueError, match="OFF_GRID"):
+            endpoint.simulate(financial_request=body)
+        return
+    result = endpoint.simulate(financial_request=body)
+    assert result.native.balance_counts.tolist() == [200, 0, 0, 100, expected, 0, 0]
+
+
+@pytest.mark.parametrize("period", (1_000, 365 * DAY))
+def test_large_full_apy_period_cancels_time_ratio_before_multiplying(period):
+    principal = 1_000_000_000_000_000_003
+    rate = "0.210000000000000001"
+    expected = round(principal * Fraction(rate))
+    assert expected == 210_000_000_000_000_002
+    profile = event(0, "borrow_terms", (0, 0, period, 0, principal, 0, period), 0,
+                    rate=rate, law="effective_apy")
+    accrue = event(1, "accrue", (0, 0, 0), period)
+    body = request((profile, accrue), as_of=period,
+                   currencies=(FinancialCurrency("1e-8", rounding="half_even", principal_limit=principal),),
+                   opening_balances=((0, 0, (2 * principal, 0, 0, principal, 0, 0, 0)),))
+    result = run_financial_replay(body)
+    assert result.balance_counts.tolist() == [2 * principal, 0, 0, principal, expected, 0, 0]
+
+
+@pytest.mark.parametrize("rounding", ("exact", "floor", "ceiling", "half_even"))
+@pytest.mark.parametrize("rate,elapsed,bookings", (
+    ("0.20", 2000, (44, 44, 44, 44)),
+    ("0.01", 2000, (None, 2, 3, 2)),
+    ("0.17", 1000, (17, 17, 17, 17)),
+    ("0.21", 500, (10, 10, 10, 10)),
+    ("0.05", 3000, (None, 15, 16, 16)),
+    ("0.20", 1000, (20, 20, 20, 20)),
+    ("0.21", 1500, (None, 33, 34, 33)),
+    ("0.209999999999999999", 500, (None, 9, 10, 10)),
+    ("0.210000000000000001", 500, (None, 10, 11, 10)),
+    ("0.221025", 500, (None, 10, 11, 10)),
+    ("0.221025000000000001", 500, (None, 10, 11, 11)),
+))
+def test_effective_apy_rounding_uses_the_exact_reduced_power_when_available(rounding, rate, elapsed, bookings):
+    principal = 100
+    expected = dict(zip(("exact", "floor", "ceiling", "half_even"), bookings, strict=True))[rounding]
+    profile = event(0, "borrow_terms", (0, 0, 1000, 0, principal, 0, 5000), 0,
+                    rate=rate, law="effective_apy")
+    accrue = event(1, "accrue", (0, 0, 0), elapsed)
+    body = request((profile, accrue), as_of=elapsed,
+                   currencies=(FinancialCurrency("0.01", rounding=rounding, principal_limit=principal),),
+                   opening_balances=((0, 0, (200, 0, 0, principal, 0, 0, 0)),))
+    endpoint = QuantBTEndpoint.fill_replay(accounting_backend="native_currency_v1", report_level="audit")
+    if expected is None:
+        with pytest.raises(ValueError, match="OFF_GRID"):
+            endpoint.simulate(financial_request=body)
+        return
+    result = endpoint.simulate(financial_request=body)
+    assert result.native.balance_counts.tolist() == [200, 0, 0, principal, expected, 0, 0]
+    if rate == "0.21" and elapsed == 500:
+        repay = event(2, "repay", (0, 0, expected, 1, 0), elapsed)
+        paid = endpoint.simulate(financial_request=replace(body, carry_bundle=CarryBundle((profile, accrue, repay))))
+        assert paid.native.balance_counts.tolist() == [190, 0, 0, principal, 0, 0, 0]
+
+
+@pytest.mark.parametrize("rounding", ("floor", "ceiling", "half_even", "exact"))
+@pytest.mark.parametrize("principal,quantum,rate,lower", (
+    pytest.param(100, "0.01", "0.209999999999999999", 9, id="small-below"),
+    pytest.param(100, "0.01", "0.210000000000000001", 10, id="small-above"),
+    pytest.param(10**16, "1e-8", "0.209999999999999999", 10**15 - 1, id="large-below"),
+    pytest.param(10**16, "1e-8", "0.210000000000000001", 10**15, id="large-above"),
+    pytest.param(10**16, "1e-8", "0.21", 10**15, id="large-exact"),
+    pytest.param(10**16 + 100, "1e-8", "0.221025", 1_050_000_000_000_010, id="large-half-tie"),
+    pytest.param(10**16 + 100, "1e-8", "0.221025000000000001", 1_050_000_000_000_010, id="large-half-above"),
+    pytest.param(2**63 - 16, "1e-8", "1e-18", 4, id="near-i64-principal"),
+))
+def test_effective_apy_half_period_boundary_survives_cross_product_overflow(principal, quantum, rate, lower, rounding):
+    base = 1 + Fraction(rate)
+    lower_base = (1 + Fraction(lower, principal)) ** 2
+    midpoint_base = (1 + Fraction(2 * lower + 1, 2 * principal)) ** 2
+    assert lower_base <= base < (1 + Fraction(lower + 1, principal)) ** 2
+    if rounding == "floor":
+        expected = lower
+    elif rounding == "ceiling":
+        expected = lower + int(base != lower_base)
+    elif rounding == "half_even":
+        expected = lower + int(base > midpoint_base or (base == midpoint_base and lower % 2 == 1))
+    else:
+        expected = lower if base == lower_base else None
+
+    cash = max(100, 2 * lower + 2)
+    profile = event(0, "borrow_terms", (0, 0, 1000, 0, principal, 0, 5000), 0,
+                    rate=rate, law="effective_apy")
+    accrue = event(1, "accrue", (0, 0, 0), 500)
+    body = request((profile, accrue), as_of=500,
+                   currencies=(FinancialCurrency(quantum, rounding=rounding, principal_limit=principal),),
+                   opening_balances=((0, 0, (cash, 0, 0, principal, 0, 0, 0)),))
+    endpoint = QuantBTEndpoint.fill_replay(accounting_backend="native_currency_v1", report_level="audit")
+    if expected is None:
+        with pytest.raises(ValueError, match="OFF_GRID"):
+            endpoint.simulate(financial_request=body)
+        return
+    result = endpoint.simulate(financial_request=body)
+    assert result.native.balance_counts.tolist() == [cash, 0, 0, principal, expected, 0, 0]
+    repay = event(2, "repay", (0, 0, expected, 1, 0), 500)
+    paid = endpoint.simulate(financial_request=replace(body, carry_bundle=CarryBundle((profile, accrue, repay))))
+    assert paid.native.balance_counts.tolist() == [cash - expected, 0, 0, principal, 0, 0, 0]
 
 
 def test_rate_change_and_partial_payments_preserve_expense_once():

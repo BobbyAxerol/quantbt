@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import functools
-from typing import Any
+from typing import Any, Literal
 
 from ..core.financial_replay import FinancialReplayRequest, native_financial_module, run_financial_replay
 from ..core.order_contingent import validate_modeled_bar_path_protection_feedback
@@ -64,11 +64,25 @@ class FinancialOrderContext:
         return self.observations.known_balance_count(account, currency, bucket)
 
     def known_position_count(self, account: int, instrument: int):
-        """Received contract-lot knowledge, never current exchange inventory."""
+        """Received signed net lots, including Long plus Short for hedge positions."""
         for value in (account, instrument):
             if type(value) is not int or not 0 <= value < (1 << 32):
                 raise ValueError("known position lookup requires exact uint32 IDs")
         return self.observations.known_position_count(account, instrument)
+
+    def known_position_count_by_side(
+        self, account: int, instrument: int, position_side: Literal["net", "long", "short"]
+    ) -> int | None:
+        """Received lots for the specific physical side. Missing sides return zero."""
+        for value in (account, instrument):
+            if type(value) is not int or not 0 <= value < (1 << 32):
+                raise ValueError("known position lookup requires exact uint32 IDs")
+        if type(position_side) is not str or position_side not in ("net", "long", "short"):
+            raise ValueError("position_side must be net, long or short")
+        lookup = getattr(self.observations, "known_position_count_by_side", None)
+        if not callable(lookup):
+            raise RuntimeError("native wheel lacks physical-side position observation")
+        return lookup(account, instrument, position_side)
 
     def submit(self, command: OrderExecutionCommand) -> None:
         if not isinstance(command, OrderExecutionCommand):

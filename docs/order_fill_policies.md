@@ -41,14 +41,22 @@ Use `NativeEventBackend.run_order_commands(...)` or
 
 Rules:
 
-- market orders fill at current close;
+- market orders use the observed close. A carried close can mark positions;
+  an unobserved bar provides no executable price or wick;
+- if a bar has an observed close, V1/V2 use it for a missing, nonpositive or
+  nonfinite high/low bound. Previous wicks expire with their bar. V4/V5
+  require valid observed OHLC on direct and prepared inputs;
 - buy market price includes positive slippage, sell market price includes
   negative slippage;
 - buy limits fill when `Low <= limit_price`;
 - sell limits fill when `High >= limit_price`;
 - fill price is the limit price, not close;
-- IOC orders cancel if not filled on the order bar;
-- GTC orders stay active until touched;
+- IOC orders cancel if the order bar cannot fill them. A reduce-only IOC
+  can reduce up to the current position;
+- FOK orders require the full admissible quantity. If a reduce-only request
+  exceeds the current position, the FOK cancels without reducing any of it;
+- GTC orders stay active until touched on an observed bar;
+- GTD requires an `OrderCommand` with an explicit expiry clock;
 - orders above buying power are rejected.
 
 Current limitation:
@@ -59,6 +67,10 @@ Current limitation:
 
 Lifecycle-v2 rules:
 
+- a carried close can value the account. Matching requires an observed close
+  for that symbol, including on prepared tapes. Immediate orders cancel on a
+  missing bar and resting orders keep their declared lifetime;
+- compiled tapes bind to every UTC timestamp in the execution calendar;
 - place activates an order immediately unless a parent activation policy is set;
 - cancel cancels a pending active or waiting order by `target_order_id`;
 - replace cancels the target slot and creates a new executable slot;
@@ -70,6 +82,15 @@ Lifecycle-v2 rules:
 - stop-market orders trigger from high/low and fill at trigger price plus
   slippage;
 - stop-limit orders require both trigger touch and limit touch in the bar.
+
+Event admission tests post-fee maintenance headroom before increasing
+exposure. With a zero maintenance ratio, V1 and V2 can execute a reduce-only
+order against an account already in deficit. The result preserves signed NAV
+through the close and computes returns through the first nonpositive valuation.
+
+V4/V5 with strategy inventory scope OCO by strategy owner and group ID.
+Two owners can reuse a group name. A fill cancels only the siblings of the
+same owner, including after a valid replacement.
 
 ## DCA Ladder
 
@@ -84,8 +105,20 @@ Example level semantics:
 - `6`: base + five safety orders allowed;
 - negative values represent short ladders.
 
-Safety orders are detected from `High`/`Low` and filled at their grid trigger
-price. Multiple levels can fill in the same bar.
+The DCA close-ingress contract fills new bases and signal exits at Close.
+Only a ladder and safety cap already in force can use the current range.
+Standing take-profit orders retain priority. Safety limits fill at their
+grid trigger and multiple enabled levels can fill in one bar.
+
+On a bar with no observed Close, a carried mark can value the account. The
+engine waits for an observed bar to apply a close instruction or evaluate a
+touch. The last cap applied at an observed Close stays in force across gaps.
+An unusable High or Low falls back to the observed Close for that bound.
+
+`dca_allow_same_bar_exit` allows a take-profit touch after a standing safety
+fill under the unordered range policy. A new base first exposes its TP and
+position to subsequent observations. Increases require positive
+maintenance headroom after costs.
 
 ## Typed Financial Parent Policies (Q121-10 Candidate)
 

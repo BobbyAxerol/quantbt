@@ -157,3 +157,15 @@ def _row(timestamp_ns: int, sequence_id: int, symbol: str, kind: str, strike: fl
         "sequence_id": sequence_id,
         "source_latency_ns": 1_000_000,
     }
+
+
+def test_gamma_strategy_selects_from_latest_sequence_of_each_quote():
+    chain, registry = _gamma_chain_and_registry()
+    first_snapshot = chain["timestamp_ns"].min()
+    quote = chain[(chain["timestamp_ns"] == first_snapshot) & (chain["instrument_id"] == "BTC-C100.TEST")]
+    withdrawn = quote.assign(sequence_id=99, ask_size=0.)
+    with_update = pd.concat([withdrawn, chain], ignore_index=True)
+    run = build_gamma_scalping_strategy_run(with_update, registry, GammaScalpingConfig(min_ask_size=1.))
+    opening = run.selected_contracts.query("action == 'open'").iloc[0]
+    assert opening["timestamp_ns"] == first_snapshot
+    assert opening["call_id"] == "BTC-C110.TEST"

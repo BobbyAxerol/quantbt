@@ -5,6 +5,7 @@ import warnings
 
 LEGACY = frozenset(('event_lifecycle_v2_next_bar_close', 'event_lifecycle_v3_next_open', 'event_v1'))
 V4 = 'event_lifecycle_v4_chronological'
+DCA_CLOSE_INGRESS = 'dca_ladder_close_ingress_v2'
 
 
 class UnorderedOHLCVWarning(UserWarning):
@@ -80,6 +81,12 @@ def sequence_assumptions(contract_id, *, path=None):
                    'TP and post-entry liquidation can reuse pre-entry extremes; no chronological intrabar sequence is certified. '
                    'Use explicit event_driven_chronological orders for an ordered ladder experiment.')
         limit_entry = True
+    elif contract_id == DCA_CLOSE_INGRESS:
+        basis = 'CLOSE_INGRESS_STANDING_LADDER_RANGE'
+        summary = ('Legacy DCA applies close instructions after the bar range. Standing safety limits, '
+                   'TP priority and simultaneous adverse marks are modeled from unordered bar ranges. '
+                   'Use explicit event_driven_chronological orders for an ordered ladder experiment.')
+        limit_entry = True
     elif contract_id in ('native_portfolio_v1','numba_portfolio','close_target_v2'):
         basis = 'CLOSE_TARGET_SIMULTANEOUS_ADVERSE_EXTREMES_RISK'
         summary = ('Close targets execute at close with shared-capital netting; TP/SL/limit orders are unsupported. '
@@ -134,8 +141,9 @@ def assumptions_from_result(result):
     profile = metadata.get('chronological_profile_v1')
     profile = profile if isinstance(profile, Mapping) else {}
     contract_id = metadata.get('execution_contract_id') or contract.get('engine_id') or metadata.get('engine_id')
-    if metadata.get('hedge_type') == 'dca_ladder':
-        contract_id = 'dca_ladder_legacy_v1'
+    if metadata.get('hedge_type') in ('dca_ladder', 'dca'):
+        if metadata.get('execution_contract_id') != DCA_CLOSE_INGRESS:
+            contract_id = 'dca_ladder_legacy_v1'
     path = profile.get('path') or contract.get('same_bar_policy')
     if contract_id in ('nautilus_candle_vertices_v1','nautilus_candle_liquidity_v2'):
         native=metadata.get('nautilus_candle_execution_v2' if contract_id=='nautilus_candle_liquidity_v2' else 'nautilus_candle_execution_v1',{})
@@ -150,5 +158,5 @@ def assumptions_from_result(result):
 
 
 def warn_legacy_sequence(contract_id):
-    if contract_id in LEGACY or contract_id == 'dca_ladder_legacy_v1':
+    if contract_id in LEGACY or contract_id in ('dca_ladder_legacy_v1', DCA_CLOSE_INGRESS):
         warnings.warn(sequence_assumptions(contract_id)['summary'], UnorderedOHLCVWarning, stacklevel=3)

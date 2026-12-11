@@ -71,7 +71,7 @@ def test_f07_external_margin_output_validated_without_mutating_ledger(field, val
     assert ledger == before
 
 
-def test_f07_existing_standard_and_scenario_formula_is_unchanged(option_phase3_registry):
+def test_f07_standard_and_scenario_use_the_same_quote_notional_floor(option_phase3_registry):
     original = option_phase3_registry.by_symbol["BTC-01FEB26-100000-C.DERIBIT"]
     spec = replace(original, multiplier=2.0, contract_size=2.0)
     ledger = OptionLedger.from_cash({"USD": 100_000.0})
@@ -82,8 +82,10 @@ def test_f07_existing_standard_and_scenario_formula_is_unchanged(option_phase3_r
                                        config=OptionMarginConfig(model="scenario_pm_approx"))
     assert standard.initial_margin == pytest.approx(30_000.0)
     assert standard.maintenance_margin == pytest.approx(6_000.0)
-    # Preserve the existing scenario approximation's base-currency conversion.
-    assert scenario.initial_margin == pytest.approx(3_000_000_000.0)
+    # The short floor is 2 * 100000 USD * 0.15. The worst premium shock is
+    # 2 * 0.02 BTC * 0.20 * 100000 USD/BTC = 800 USD.
+    assert scenario.initial_margin == pytest.approx(30_000.0)
+    assert scenario.maintenance_margin == pytest.approx(6_000.0)
     assert standard.venue_exact is False
 
 

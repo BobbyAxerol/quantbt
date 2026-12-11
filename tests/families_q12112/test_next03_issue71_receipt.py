@@ -28,7 +28,7 @@ FIRST_RESIZE = 27
 RETRY = 33
 
 
-def receipt_rehedge_case(*, as_of=40, depth=100, retry=0, adjusted=False):
+def receipt_rehedge_case(*, as_of=40, depth=100, retry=0, adjusted=False, fixed_hedge=False):
     fees = (OrderExecutionFee(currency=0, basis="quote_notional", rate="0.001", minimum_count=0),)
     initial_fx = (price(1), price(100), price(100))
     terminal_fx = (price(1), price(100), price(110 if adjusted else 100))
@@ -40,6 +40,10 @@ def receipt_rehedge_case(*, as_of=40, depth=100, retry=0, adjusted=False):
                            tolerance=1e-9, exposure_per_lot=.01, maximum_lots=1000),
         nodes=(PackageTrade(node_id=1, command=command(0, 0, 1, 1000)),
                PackageTrade(node_id=2, command=command(1, HEDGE, -1, 1000))))
+    if fixed_hedge:
+        primary, hedge = package.nodes
+        package = replace(package, policy="sequential", hedge=None,
+                          nodes=(primary, replace(hedge, after=(primary.node_id,))))
     depth_rows = [opportunity(0, 0, 1, 5, 100, 1000), opportunity(1, HEDGE, -1, 10, 100, 1000)]
     if depth:
         depth_rows.append(opportunity(2, HEDGE, -1, FIRST_RESIZE, 100, depth))
@@ -119,6 +123,22 @@ def test_adjusted_price_control_and_legacy_freeze_do_not_book_growth_twice():
     assert _rebase_trace(adjusted) == [] and len(_rebase_trace(rebase)) == 1
     assert fills(adjusted) == fills(rebase)
     assert HedgePolicy(kind=HedgePolicyKind.DELTA_NEUTRAL).freeze_on_entry is True
+
+
+def test_receipt_migration_rehedges_physical_units_without_using_adjusted_nav_as_inventory():
+    raw = run(receipt_rehedge_case(), family="receipt_debt_hedge")
+    frozen = run(receipt_rehedge_case(fixed_hedge=True), family="receipt_debt_hedge")
+    adjusted = run(receipt_rehedge_case(adjusted=True), family="receipt_debt_hedge")
+    entry_fills = [(5, 0, 1000), (10, HEDGE, -1000)]
+    assert fills(raw) == entry_fills + [(FIRST_RESIZE, HEDGE, -100)]
+    assert fills(frozen) == fills(adjusted) == entry_fills
+    assert _rebase_trace(raw) == _rebase_trace(frozen) == [[REBASE, 20, 20, 0, 2, 1000, 100, 0, 0]]
+    assert _rebase_trace(adjusted) == []
+    assert [(balances(result)[(0, 2)][0], positions(result)[(0, 0)])
+            for result in (raw, frozen, adjusted)] == [(1100, -1100), (1100, -1000), (1000, -1000)]
+    assert _fill_fees(raw) == [(10, 0, 10_000), (FIRST_RESIZE, 0, 1000)]
+    assert _fill_fees(frozen) == _fill_fees(adjusted) == [(10, 0, 10_000)]
+    assert (raw.nav, frozen.nav, adjusted.nav) == pytest.approx((3098.9, 3099., 3099.))
 
 
 def test_partial_receipt_hedge_restores_before_retry_and_keeps_rebase_identity():

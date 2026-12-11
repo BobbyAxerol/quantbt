@@ -15,9 +15,9 @@ def validate_gross_cross_account(account, *, allow_margin_buffer=False, allow_li
     if account.liquidation_execution is not None and not allow_liquidation_execution:
         raise NotImplementedError('this account route does not execute the selected liquidation policy')
     if account.margin_mode != MarginMode.CROSS:
-        raise NotImplementedError("linear native account supports margin_mode='cross' only")
+        raise NotImplementedError("linear account supports margin_mode='cross' only")
     if account.oms_mode != OmsMode.NETTING:
-        raise NotImplementedError("linear native account supports oms_mode='netting' only")
+        raise NotImplementedError("linear account supports oms_mode='netting' only")
     if account.margin_buffer != 0.0 and not allow_margin_buffer:
         raise NotImplementedError("this linear account does not approximate margin_buffer; pass 0.0")
 

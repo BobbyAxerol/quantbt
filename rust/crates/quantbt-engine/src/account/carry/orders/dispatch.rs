@@ -10,6 +10,7 @@ impl CarrySessionV1 {
         action: &OrderActionV1,
         delivery: OrderFeedbackDeliveryV1,
     ) -> FinancialResult<()> {
+        self.guard_hedge_order_action(action)?;
         self.preflight_order_frontier(action)?;
         self.guard_bar_controller_action(action)?;
         self.guard_close_all_action(action)?;
@@ -48,6 +49,9 @@ impl CarrySessionV1 {
                     event.available_at,
                 )?;
                 self.order_execution = Some(order);
+            }
+            OrderActionV1::ConfigureHedgeOrderSidesV1(binding) => {
+                self.validate_hedge_order_setup(event, binding)?;
             }
             OrderActionV1::ConfigureRiskObservations(source) => {
                 self.configure_order_risk_observations(*source, event.available_at)?;
@@ -112,8 +116,33 @@ impl CarrySessionV1 {
             OrderActionV1::ConfigureRiskObservationsV2(opening) => {
                 self.configure_order_risk_observations_v2(opening, event.available_at)?;
             }
+            OrderActionV1::OkxLiquidationCheckV1(_) | OrderActionV1::OkxLiquidationSearchV1(_) => {
+                self.schedule_okx_liquidation(event)?
+            }
+            OrderActionV1::OkxLiquidationExecutionV1 { source_event } => {
+                self.execute_okx_liquidation(event, *source_event)?
+            }
             OrderActionV1::MaintenanceCheck(authority) => {
                 self.check_maintenance_ioc(event, authority)?;
+            }
+            OrderActionV1::BinanceTakeoverScopeV1(_) => {}
+            OrderActionV1::BinanceTakeoverV1(mandate) => {
+                self.execute_binance_takeover(event, mandate, None)?
+            }
+            OrderActionV1::BinanceTakeoverNativeIocV1 {
+                mandate,
+                receipt_sha256,
+            } => {
+                self.execute_binance_takeover(event, mandate, Some(receipt_sha256))?;
+            }
+            OrderActionV1::VenueMaintenanceCancelWorking { source_event } => {
+                self.venue_maintenance_cancel_working(event, *source_event)?;
+            }
+            OrderActionV1::MaintenanceCheckBySide {
+                authority,
+                position_side,
+            } => {
+                self.check_maintenance_ioc_by_side(event, authority, *position_side)?;
             }
             OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. } => {
                 return Err(FinancialErrorV1::InvalidInput(

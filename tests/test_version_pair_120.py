@@ -27,7 +27,7 @@ def test_current_candidate_metadata_and_generated_pair_are_exact():
     locked = tomllib.loads((ROOT / "uv.lock").read_text())["package"]
     registry = json.loads((ROOT / "contracts/native_event_product_registry.json").read_text())
     generated = ROOT / "src/quantbt/core/generated_product_contracts.py"
-    core, native = "1.3.0", "0.4.5"
+    core, native = "1.4.0", "0.4.6"
     assert project["version"] == literal_assignment(ROOT / "src/quantbt/__init__.py", "__version__") == core
     assert next(p["version"] for p in locked if p["name"] == "quantbt-engine") == core
     assert registry["versions"]["core_package"]["version"] == core
@@ -39,6 +39,8 @@ def test_current_candidate_metadata_and_generated_pair_are_exact():
     assert next(p["version"] for p in locked if p["name"] == "quantbt-native") == native
     assert tomllib.loads((ROOT / "rust/native_event/pyproject.toml").read_text())["project"]["version"] == native
     assert tomllib.loads((ROOT / "rust/native_event/Cargo.toml").read_text())["package"]["version"] == native
+    cargo_lock = tomllib.loads((ROOT / "rust/Cargo.lock").read_text())["package"]
+    assert next(p["version"] for p in cargo_lock if p["name"] == "quantbt-native") == native
     assert len([dep for dep in project["dependencies"] if dep.startswith(f"quantbt-native=={native};")]) == 1
     rust = (ROOT / "rust/crates/quantbt-domain/src/generated_product_contracts.rs").read_text()
     assert f'pub const CORE_PACKAGE_VERSION: &str = "{core}";' in rust
@@ -57,6 +59,7 @@ def test_current_candidate_metadata_and_generated_pair_are_exact():
     ("1.2.1", "0.4.4", False, True),
     ("1.3.0rc1", "0.4.5", False, True),
     ("1.3.0", "0.4.3", False, False),
+    ("1.4.0", "0.4.6", False, True),
 ])
 def test_public_cli_selects_qms_for_the_requested_release_pair(monkeypatch, core, native, explicit, expected):
     from tools import verify_public_native_consumer as public

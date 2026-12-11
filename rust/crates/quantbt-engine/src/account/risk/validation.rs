@@ -1,10 +1,19 @@
 use super::types::*;
 use crate::account::native_currency::*;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub fn validate_risk_request_v1(
     account: &FinancialAccountV1,
     request: &RiskRequestV1,
+) -> FinancialResult<()> {
+    validate_risk_request_through(account, request, request.frame.as_of, None)
+}
+
+pub(super) fn validate_risk_request_through(
+    account: &FinancialAccountV1,
+    request: &RiskRequestV1,
+    ledger_through: i64,
+    native_order_start: Option<usize>,
 ) -> FinancialResult<()> {
     if request.version != RISK_SCHEMA_V1 {
         return invalid("risk schema version");
@@ -29,6 +38,29 @@ pub fn validate_risk_request_v1(
     {
         return invalid("cross gross margin has no scenario, factor or recovery planner authority");
     }
+    let mut pools = BTreeMap::<u64, (&RiskProfileV1, usize)>::new();
+    for profile in &request.profiles {
+        if let Some(pool_id) = profile.method.pool_id() {
+            let (first, members) = pools.entry(pool_id).or_insert((profile, 0));
+            if first.method != profile.method
+                || (profile.method.is_pooled_scenario() && first.margin != profile.margin)
+            {
+                return invalid("inconsistent margin policy within one shared collateral pool");
+            }
+            *members += 1;
+        }
+    }
+    if pools.values().any(|(profile, size)| {
+        profile.method.is_pooled_scenario()
+            && (*size < 2
+                || request.scenarios.is_empty()
+                || request.planner.is_some()
+                || !request.factor_bands.is_empty())
+    }) {
+        return invalid(
+            "joint portfolio margin requires multiple members and a declared scenario grid",
+        );
+    }
     let mut factor_ids = BTreeSet::new();
     for band in &request.factor_bands {
         if !account.plan.accounts.contains(&band.account) {
@@ -44,7 +76,7 @@ pub fn validate_risk_request_v1(
     }
     if account
         .last_available_at
-        .is_some_and(|at| at > request.frame.as_of)
+        .is_some_and(|at| at > ledger_through)
     {
         return invalid("risk before financial knowledge frontier");
     }
@@ -65,8 +97,23 @@ pub fn validate_risk_request_v1(
             return invalid("risk profile identity/timestamps");
         }
         let p = &profile.margin;
+        if let RiskMethodV1::VenueLinear(policy) = &profile.method {
+            super::venue_linear::validate(account, request, profile, policy)?;
+        }
+        if let RiskMethodV1::BinanceAccount(policy) = &profile.method {
+            super::binance_account::validate(account, request, profile, policy)?;
+        }
+        if let Some(policy) = profile.method.okx_account_policy() {
+            super::okx_account::validate(account, request, profile, policy)?;
+        }
+        if let RiskMethodV1::OkxOptions(policy) = &profile.method {
+            super::okx_options::validate(account, request, profile, policy)?;
+        }
         if let RiskMethodV1::TieredGross(schedule) = &profile.method {
-            if p.maintenance_rate != 0.0
+            if matches!(
+                &schedule.basis,
+                RiskMaintenanceBasisV1::InverseSettlementNotional
+            ) || p.maintenance_rate != 0.0
                 || p.maintenance_addon != 0.0
                 || !request.scenarios.is_empty()
                 || request.planner.is_some()
@@ -143,7 +190,7 @@ pub fn validate_risk_request_v1(
     validate_source_amounts(account, request)?;
     ids.clear();
     let mut operation_ids = BTreeSet::new();
-    for commitment in &request.commitments {
+    for (index, commitment) in request.commitments.iter().enumerate() {
         if !account.plan.accounts.contains(&commitment.account) {
             return Err(FinancialErrorV1::UnknownAccount);
         }
@@ -155,7 +202,11 @@ pub fn validate_risk_request_v1(
             return invalid("risk commitment identity/charges");
         }
         validate_packet(&commitment.operations)?;
-        validate_commitment_owner(account, commitment)?;
+        validate_commitment_owner(
+            account,
+            commitment,
+            native_order_start.is_some_and(|start| index >= start),
+        )?;
         for operation in &commitment.operations {
             if !operation_ids.insert(operation.operation_id) {
                 return invalid("risk commitment operation identity");
@@ -207,16 +258,35 @@ pub fn validate_risk_request_v1(
 fn validate_commitment_owner(
     account: &FinancialAccountV1,
     packet: &RiskCommitmentV1,
+    native_order: bool,
 ) -> FinancialResult<()> {
     use FinancialOperationKindV1 as K;
-    for operation in &packet.operations {
+    for (index, operation) in packet.operations.iter().enumerate() {
         let owner = match &operation.kind {
             K::PositionFill { account, .. }
+            | K::PositionFillBySide { account, .. }
             | K::SpotFill { account, .. }
             | K::Fee { account }
             | K::Borrow { account, .. }
             | K::Repay { account, .. }
             | K::PayInterest { account, .. } => *account,
+            // Only the carry owner projects accrued interest immediately
+            // before its matching draw. A pending projection has no booked
+            // cause. An actual candidate carries the same cause on both rows.
+            K::AccrueInterest { account, amount }
+                if native_order
+                    && amount.count > 0
+                    && packet.operations.get(index + 1).is_some_and(|next| {
+                        matches!(next.kind, K::Borrow { account: borrower, amount: draw }
+                            if borrower == *account && draw.currency == amount.currency && draw.count > 0)
+                            && next.causation_id == operation.causation_id
+                            && next.correlation_id == operation.correlation_id
+                            && next.economic_at == operation.economic_at
+                            && next.available_at == operation.available_at
+                    }) =>
+            {
+                *account
+            }
             K::Reserve(reservation) => reservation.account,
             K::Release { id } => account
                 .state

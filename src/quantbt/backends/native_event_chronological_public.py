@@ -8,6 +8,7 @@ import importlib.util
 
 import numpy as np
 import pandas as pd
+
 from .native_event_chronological_tape import bind_commands, validate_native_scopes
 
 
@@ -193,6 +194,8 @@ def project_result(result, *, session, commands, report_level):
     metadata["lifecycle_event_report_v1"] = frame
     metadata["order_events"] = frame
     if session.retain_terminal_orders:
+        from ..core.event import REJECT_FOK_INSUFFICIENT_QUANTITY
+
         source_ids = {id(actual): id(original) for actual, original in session._chronology_source_commands}
         dispositions, states = defaultdict(deque), defaultdict(deque)
         for command, bar, accepted, reason in session._chronology_command_outcomes:
@@ -251,6 +254,8 @@ def project_result(result, *, session, commands, report_level):
             for code,reason in [(11,'STRATEGY_INVENTORY_LIFECYCLE_OWNER_CONFLICT'),
                 (12,'OWNED_PROTECTION_POLICY_OR_LIFECYCLE_CONFLICT'),(13,'CAPACITY_FILL_BELOW_MINIMUM_QUANTITY')]:
                 if rows[-1]['reject_code']==code:rows[-1]['reject_reason']=reason
+            if rows[-1]["reject_code"] == REJECT_FOK_INSUFFICIENT_QUANTITY:
+                rows[-1]["reject_reason"] = "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"
         metadata["chronological_command_outcomes_v1"] = pd.DataFrame(rows)
         if report_level in {"standard", "audit"}:
             metadata["command_report"] = pd.DataFrame(rows)

@@ -6,12 +6,13 @@ import pickle
 import pytest
 
 from quantbt import APF, QuantBTDiagnostics
-from quantbt.diagnostics.apf import (EvidenceBudget, EvidenceBundle, EvidenceManifest,
+from quantbt.diagnostics.apf import (DirectoryEvidenceSource, EvidenceBudget, EvidenceBundle, EvidenceManifest,
     InMemoryEvidenceSource, LegacyEvidenceAdapter, ResourceLimit, evidence_from_backtest_result,
     resample_returns)
 from quantbt.diagnostics.apf.normalization import normalize
+from quantbt.mode5.dossier.records import Record
 
-from .fixtures import DAY, YEAR, bundle, manifest, plan
+from .fixtures import DAY, YEAR, bundle, manifest, plan, reseal
 
 
 def service(*bundles, budget=None):
@@ -116,6 +117,75 @@ def test_explicit_resampling_compounds_and_respects_gaps():
     missing = resample_returns(p,(0,3*DAY)).data["rows"][0]
     assert missing["simple_net_return"] is None
     assert "INCOMPLETE_CONTIGUOUS_COVERAGE" in missing["reasons"]
+
+
+@pytest.mark.parametrize(
+    "values, expected, expected_log",
+    [((100., 110., 121.), .21, math.log(1.21)), ((100., 1e-18, 100.), 0., 0.),
+     ((100., 110., 0.), -1., None), ((100., 110., -25.), -1.25, None)],
+    ids=["ordinary", "positive-tail-recovery", "zero-nav", "negative-nav"],
+)
+def test_resample_uses_qualified_endpoint_nav(values, expected, expected_log):
+    panel = normalize(bundle(values, times=(0, 10, 20)), plan(asof_ns=20))
+    result = resample_returns(panel, (0, 20)).data["rows"][0]
+    assert result["reasons"] == []
+    assert result["available_at_ns"] == 20
+    assert result["simple_net_return"] == pytest.approx(expected)
+    if expected_log is None:
+        assert result["log_net_return"] is None and result["log_reason"] is not None
+    else:
+        assert result["log_net_return"] == pytest.approx(expected_log)
+    if values[1] < 1e-15:
+        assert panel.data["rows"][1]["simple_net_return"] == -1.
+        assert panel.data["rows"][1]["unit_nav"] > 0.
+
+
+def test_resample_archive_preserves_late_source_and_opening_clocks(tmp_path):
+    from .test_sources import _directory
+
+    data = bundle((100., 110., 100.), times=(0, 10, 20)).record.data
+    data["tables"]["economic_path"][0]["available_at_ns"] = 30
+    evidence = reseal(data)
+    path = tmp_path / "archive"
+    _directory(path, evidence)
+    for cutoff in (20, 29, 30):
+        reader = QuantBTDiagnostics(DirectoryEvidenceSource(path))
+        result = reader.prepare_returns(runs=(evidence.manifest.key,), plan=plan(asof_ns=cutoff))
+        panel = Record.of(result.to_dict()["series"][0]["panel"])
+        view = resample_returns(panel, (0, 10, 20)).data
+        assert view["source_panel"] == panel.identity
+        assert [row["available_at_ns"] for row in view["rows"]] == [30, 30]
+        if cutoff < 30:
+            assert all(row["simple_net_return"] is None for row in view["rows"])
+        else:
+            assert [row["simple_net_return"] for row in view["rows"]] == pytest.approx([.1, 100./110.-1.])
+            assert resample_returns(panel, (0, 20)).data["rows"][0]["simple_net_return"] == 0.
+
+    old_panel = panel.data
+    for row, receipt in zip(old_panel["rows"], (30, 10, 20), strict=True):
+        row.pop("valuation_available_at_ns")
+        row["available_at_ns"] = receipt
+    historical = resample_returns(Record.of(old_panel), (0, 20)).data["rows"][0]
+    assert historical["available_at_ns"] is None
+    assert historical["simple_net_return"] == 0.
+
+
+def test_resample_keeps_segment_and_data_role_boundaries():
+    m = manifest(end=20, evidence_role="mixed")
+    m["data_role_intervals"] = [dict(start_ns=0, end_ns=10, role="IS"),
+                               dict(start_ns=10, end_ns=20, role="strict_OOS")]
+    source = bundle((100., 110., 121.), times=(0, 10, 20), meta=m)
+    panel = normalize(source, plan(asof_ns=20))
+    assert "SEGMENT_OR_DATA_ROLE_BOUNDARY" in resample_returns(panel, (0, 20)).data["rows"][0]["reasons"]
+    second = resample_returns(panel, (10, 20)).data["rows"][0]
+    assert second["simple_net_return"] == pytest.approx(.1)
+
+    data = source.record.data
+    data["tables"]["economic_path"][1]["segment_id"] = "restart"
+    data["tables"]["economic_path"][2]["segment_id"] = "restart"
+    panel = normalize(reseal(data), plan(asof_ns=20))
+    assert resample_returns(panel, (0, 20)).data["rows"][0]["simple_net_return"] is None
+    assert resample_returns(panel, (10, 20)).data["rows"][0]["simple_net_return"] == pytest.approx(.1)
 
 
 def test_legacy_explicit_mapping_and_real_result_adapter():

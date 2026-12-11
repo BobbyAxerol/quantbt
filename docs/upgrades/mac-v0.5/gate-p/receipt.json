@@ -1,0 +1,153 @@
+{
+  "schema": "qbt-mac-gate-p-review/v1",
+  "status": "READY_FOR_GATE_P_MAINTAINER_REVIEW",
+  "source_sha": "50970b50a123861eda6110c2ff28cc696ecaccb4",
+  "source_tree": "5c2d753dbae0a313a491b62ad7d7b34a17f2b2fd",
+  "runtime_source_sha": "32090b2f1b9f54e506784597df15ccee3d0c9e32",
+  "scope": {
+    "path": "docs/upgrades/mac-v0.5/p00/scope.json",
+    "sha256": "67b29abae6034bd79900a15b7aee1dca7e92ca2ae0127bedeba91265d6718e16"
+  },
+  "work_packages": {
+    "P00": 5,
+    "P01": 5,
+    "P02": 5,
+    "P03": 5,
+    "P04": 6,
+    "P05": 6,
+    "P06": 5,
+    "P07": 5,
+    "P08": 6
+  },
+  "gate_s_exit": {
+    "path": "docs/upgrades/mac-v0.5/gate-s/exit_review.json",
+    "sha256": "295e89a0ad4e5efb4d34674dd386b56cfa364f2b6c16d87152c54791ab45f408"
+  },
+  "p07_exit": {
+    "path": "docs/upgrades/mac-v0.5/p07/receipt.json",
+    "sha256": "3bd5473e2f4c5ea8e4c9816a6f60f76cf21aa02923e5af10575b382794054b21"
+  },
+  "p08_exit": {
+    "path": "docs/upgrades/mac-v0.5/p08/receipt.json",
+    "sha256": "55408284721af7fe9a92a24e6fe55fe004eb85c1de6f0f81536698040ebc1163"
+  },
+  "current_affected_source_paths": [
+    "src/quantbt/api/portfolio_conditional.py",
+    "src/quantbt/backends/native_event_chronological_rust.py",
+    "src/quantbt/backends/native_portfolio.py",
+    "src/quantbt/backends/native_portfolio_package.py",
+    "src/quantbt/core/constraints.py",
+    "src/quantbt/core/engine.py",
+    "src/quantbt/core/preprocessor.py",
+    "src/quantbt/endpoint.py",
+    "src/quantbt/portfolio.py",
+    "src/quantbt/preparation/native_execution.py"
+  ],
+  "artifact_manifest": {
+    "path": ".maturin/mac-v05/gate-s/p08/candidate/artifacts.sha256",
+    "sha256": "82d82cdf25dd4ec9416a6f46d771ad2d7c85d3c003dd661618b9d56500fc4744"
+  },
+  "core_source_manifest": {
+    "path": ".maturin/mac-v05/gate-s/p08/candidate/core-source.sha256",
+    "sha256": "2abfd42cf985081b464cce87507a4a6aa5e7e7209ed389822154a143604fa302"
+  },
+  "core_sdist": {
+    "path": ".maturin/mac-v05/gate-s/p08/candidate/direct/quantbt_engine-1.3.0.tar.gz",
+    "sha256": "d62748f83d04e7ac9cd20136c189cb7b595d20305de56a4c22d5ced93cdfafb5",
+    "bytes": 2366018
+  },
+  "installed_roles": {
+    "direct": {
+      "pair": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-direct-pair.log",
+        "sha256": "653a4f9fa29d064f32c2581f978133eec61a84ca3fc5ff77485d8b70630584fd"
+      },
+      "portfolio_archive": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-direct-archive.log",
+        "sha256": "02f87faa22e1a8e25dff7521857748d12acbfe81b08a25e17b12d38107a76b4e"
+      },
+      "standalone_orders": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-direct-event-vectors.log",
+        "sha256": "983ef841b220e7ba7caec7f268bae44677accc95402a7b2c9bb1ed380eef17c9"
+      },
+      "p07_archive": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-direct-p07-archive.json",
+        "sha256": "8eac46c32e670077e6228d5b954b3d5fc8d1fc4c38c57750207c14dea2a19a44"
+      },
+      "archived_btc_tape": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-direct-btc-tape.log",
+        "sha256": "469beabecf44bede6573cc473f085f14e2ed2d52b827f799fceba2596f6c7d5a"
+      },
+      "nautilus_oracle": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-direct-nautilus-oracle-identity.json",
+        "sha256": "8509b3eba17927b6563ded1ce94782176e7e13c0872ae338f1ef1cf91756af16"
+      },
+      "core_sha256": "6cdf0d5390379f904d27129ce5a862d3392457daea21709d5438fcaf6d14556f",
+      "native_elf_sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921"
+    },
+    "rebuilt": {
+      "pair": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-rebuilt-pair.log",
+        "sha256": "57556e710f0844fbfe425b3ae848c088a9429be6e87bae379c34e0b31b017a78"
+      },
+      "portfolio_archive": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-rebuilt-archive.log",
+        "sha256": "8869d3e449b4d783ad9969a2a0397487ed75264e6670a187d8458487e8388461"
+      },
+      "standalone_orders": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-rebuilt-event-vectors.log",
+        "sha256": "41eeea5fb591bcafca31128b7680c3611bb356a5dc7136173ab004ed63eb590d"
+      },
+      "p07_archive": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-rebuilt-p07-archive.json",
+        "sha256": "53bd1b5ff32a8e48df5605c90d66534de10c781f7ce3794618c7afa52ff4b9f9"
+      },
+      "archived_btc_tape": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-rebuilt-btc-tape.log",
+        "sha256": "86128618c45c68c7fe5b702e2640efac66f790d6bb75e4b08da80c80af7a4238"
+      },
+      "nautilus_oracle": {
+        "path": ".maturin/mac-v05/gate-s/p08/final-rebuilt-nautilus-oracle-identity.json",
+        "sha256": "8509b3eba17927b6563ded1ce94782176e7e13c0872ae338f1ef1cf91756af16"
+      },
+      "core_sha256": "6cdf0d5390379f904d27129ce5a862d3392457daea21709d5438fcaf6d14556f",
+      "native_elf_sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921"
+    }
+  },
+  "installed_pytest_distinct_per_role": {
+    "direct": 2615,
+    "rebuilt": 2615
+  },
+  "installed_corpus": {
+    "path": ".maturin/mac-v05/gate-s/p08/qualification-control-corpus.json",
+    "sha256": "03f1d25e331416dac767f899fabfd2710e94bff07d62efb7350a9333d86bc6c5"
+  },
+  "per_role_corpus_counts": {
+    "conditional_vectors": 60,
+    "conditional_backend_executions": 120,
+    "standalone_order_vectors": 36,
+    "standalone_order_backend_executions": 72,
+    "input_guards": 96,
+    "p07_fixtures": 195,
+    "p07_actual_route_invocations": 274,
+    "p07_mode_sizing_cells": 66,
+    "p07_multiplier_retests": 40,
+    "p07_property_controls": 800,
+    "archived_btc_chronology": 8
+  },
+  "cleanup": {
+    "path": ".maturin/mac-v05/gate-s/p08/cleanup.json",
+    "sha256": "10b1fa1b5986702f5d0ad29e31330dd7d036c7ae93e4c44ef1010a033936c771"
+  },
+  "known_limits": [
+    "Conditional portfolio remains a single strategy owner on one linear account.",
+    "Portfolio-enabled liquidation uses V1 full closeout. Capacity V2 residual remains on typed static orders.",
+    "BAR1M requires explicit opt-in and its separate data, clock, account and profile evidence.",
+    "Alternative Rust target resolvers keep bounded evidence; generic venue or portfolio margin requires separate scope."
+  ],
+  "activation": {
+    "P09": "awaits Gate P review",
+    "hosted_ci": "not_run",
+    "publication": "not_run"
+  }
+}

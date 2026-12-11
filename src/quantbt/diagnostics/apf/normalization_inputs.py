@@ -42,6 +42,17 @@ def clock(row):
     return integer(row["time_ns"]), integer(row["sequence"], "sequence", minimum=0)
 
 
+def reporting_amount(value, rate):
+    """Convert a native amount without turning a nonzero value into zero."""
+    try:
+        converted = number(value * rate)
+    except (EvidenceError, OverflowError) as error:
+        raise EvidenceError("FX_CONVERSION_NONFINITE") from error
+    if converted == 0 and value != 0:
+        raise EvidenceError("FX_CONVERSION_UNDERFLOW")
+    return converted
+
+
 def validate_points(rows, manifest):
     required = {"time_ns", "sequence", "available_at_ns", "equity", "status", "segment_id",
                 "active_exposure", "event_refs"}
@@ -94,8 +105,9 @@ class FXView:
         self.times = [r["time_ns"] for r in self.rows]
 
     def at(self, time_ns, available_ns):
+        """Return the qualified rate and its knowledge clock."""
         if self.native == self.report:
-            return 1.
+            return 1., available_ns
         # Typical monotone histories resolve in O(log n), without scanning the
         # complete FX tape again for every account mark.
         eligible, latest = [], None
@@ -113,7 +125,7 @@ class FXView:
             raise EvidenceError("FX_REVISION_CONFLICT")
         if any(time_ns-r["time_ns"] > r["max_age_ns"] for r in eligible):
             raise EvidenceError("FX_MISSING_OR_STALE")
-        return rates.pop()
+        return rates.pop(), latest[1]
 
 
 def external_amount(flow, manifest):

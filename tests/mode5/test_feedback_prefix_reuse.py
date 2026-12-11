@@ -228,13 +228,16 @@ def test_packing_scans_changes_rollbacks_removals_and_same_bar_reordering():
         cache.pack((commands[0], commands[0]))
 
 
-def test_packing_retains_nan_and_equality_error_behavior():
+def test_packing_rejects_nonfinite_orders_and_preserves_equality_error_behavior():
     cache, commands = tape_fixture()
-    command = replace(commands[0], price=float("nan"))
-    assert_tape(cache.pack((command,)), original_pack(cache, (command,)))
-    calls = cache.compiled_rows
-    cache.pack((command,))
-    assert cache.compiled_rows == calls
+    command = replace(commands[0])
+    object.__setattr__(command, "price", float("nan"))
+    with pytest.raises(ValueError, match="price > 0 and finite"):
+        original_pack(cache, (command,))
+    with pytest.raises(ValueError, match="price > 0 and finite"):
+        cache.pack((command,))
+    assert cache.compiled_rows == 0
+    assert cache.id_namespace == ()
     left = replace(commands[0], metadata={"array": np.array([1, 2])})
     right = replace(commands[0], metadata={"array": np.array([1, 2])})
     cache.pack((left,))

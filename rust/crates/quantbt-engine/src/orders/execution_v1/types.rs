@@ -1,7 +1,10 @@
-use crate::orders::budget_v1::{OrderFeeRuleV1, OrderQuoteBudgetModeV1};
+use crate::{
+    account::native_currency::{FinancialPriceV1, PositionSideV1},
+    orders::budget_v1::{OrderFeeRuleV1, OrderQuoteBudgetModeV1},
+};
 use quantbt_domain::{
     ids::{AccountId, CurrencyId, InstrumentId},
-    quantity_contract::DecimalQuantumV1,
+    quantity_contract::{DecimalQuantumV1, ExactDecimalV1},
 };
 
 pub const ORDER_EXECUTION_SCHEMA_V1: u32 = 1;
@@ -134,6 +137,99 @@ pub struct OrderMaintenanceCheckV1 {
     pub command_id: u64,
     pub maximum_lots: i64,
     pub limit_ticks: i64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct BinanceTakeoverScopeV1 {
+    pub account: AccountId,
+    pub fund: AccountId,
+    pub settlement: CurrencyId,
+    pub capacity: i64,
+    pub authority_sha256: String,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct BinanceAdlCapacityV1 {
+    pub account: AccountId,
+    pub signed_lots: i64,
+    pub maximum_lots: i64,
+    pub pnl_count: i64,
+    pub equity_count: i64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct BinanceTakeoverMandateV1 {
+    pub account: AccountId,
+    pub instrument: InstrumentId,
+    pub fund: AccountId,
+    pub settlement: CurrencyId,
+    pub remaining_lots: i64,
+    pub ioc_terminal_at: i64,
+    pub ioc_received_at: i64,
+    pub mark: FinancialPriceV1,
+    pub bankruptcy_price: ExactDecimalV1,
+    pub maximum_fund_lots: i64,
+    pub available_fund_count: i64,
+    pub coverage_per_lot: i64,
+    pub candidates: Vec<BinanceAdlCapacityV1>,
+    pub authority_sha256: String,
+}
+
+/// Declared OKX portfolio liquidation phases in policy order.
+#[derive(
+    Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, serde::Serialize, serde::Deserialize,
+)]
+pub enum OkxLiquidationPhaseV1 {
+    Ddh1,
+    Ddh2,
+    Basis,
+}
+
+impl OkxLiquidationPhaseV1 {
+    pub fn stress_index(self) -> usize {
+        match self {
+            Self::Ddh1 => 6,  // MR9
+            Self::Ddh2 => 0,  // MR1
+            Self::Basis => 3, // MR4
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct OkxLiquidationLegV1 {
+    pub authority: OrderMaintenanceCheckV1,
+    pub quote_event_id: u64,
+    /// Source-declared future expiry for a basis leg. DDH may use a perpetual.
+    pub expiry_at: i64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct OkxLiquidationMandateV1 {
+    pub phase: OkxLiquidationPhaseV1,
+    pub unit_id: u64,
+    pub legs: Vec<OkxLiquidationLegV1>,
+}
+
+/// One bounded search at the same native frontier as a fixed phase mandate.
+/// Here each leg's maximum authorizes a quote candidate rather than an exact fill.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct OkxLiquidationSearchV1 {
+    pub mandate: OkxLiquidationMandateV1,
+    pub size_step: i64,
+}
+
+pub const MAX_OKX_LIQUIDATION_CANDIDATES_V1: usize = 8;
+pub const MAX_OKX_LIQUIDATION_TRIALS_V1: usize = 128;
+
+pub const HEDGE_ORDER_SIDES_SETUP_EVENT_ID: u64 = (1 << 56) + (5 << 48);
+pub const HEDGE_ORDER_SIDES_SETUP_END: u64 = HEDGE_ORDER_SIDES_SETUP_EVENT_ID + 64;
+
+/// Immutable physical position identities, independent of the trade side.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct HedgeOrderSidesV1 {
+    pub account: AccountId,
+    pub symbol: u32,
+    pub position_sides: std::collections::BTreeMap<u64, PositionSideV1>,
 }
 
 /// Events are dispatched by CarrySession's Q121-03 clock. Actor/phase mapping
@@ -367,6 +463,28 @@ pub enum OrderActionV1 {
         arrival_event_id: u64,
         arrival_at: i64,
     },
+    ConfigureHedgeOrderSidesV1(HedgeOrderSidesV1),
+    MaintenanceCheckBySide {
+        authority: OrderMaintenanceCheckV1,
+        position_side: PositionSideV1,
+    },
+    /// Exchange effective cancellation following a native breach decision.
+    VenueMaintenanceCancelWorking {
+        source_event: u64,
+    },
+    /// Authored, quote-bound decision and its generated exchange visit.
+    OkxLiquidationCheckV1(OkxLiquidationMandateV1),
+    OkxLiquidationExecutionV1 {
+        source_event: u64,
+    },
+    BinanceTakeoverScopeV1(BinanceTakeoverScopeV1),
+    BinanceTakeoverV1(Box<BinanceTakeoverMandateV1>),
+    OkxLiquidationSearchV1(OkxLiquidationSearchV1),
+    /// Appended to keep legacy durable checkpoint discriminants stable.
+    BinanceTakeoverNativeIocV1 {
+        mandate: Box<BinanceTakeoverMandateV1>,
+        receipt_sha256: [u8; 32],
+    },
 }
 
 #[derive(
@@ -550,6 +668,9 @@ impl OrderActionV1 {
     pub fn maintenance_authority(&self) -> Option<&OrderMaintenanceCheckV1> {
         match self {
             Self::MaintenanceCheck(check)
+            | Self::MaintenanceCheckBySide {
+                authority: check, ..
+            }
             | Self::ModeledBarMaintenanceDetectionV1 { check, .. } => Some(check),
             _ => None,
         }
@@ -595,11 +716,13 @@ impl OrderActionV1 {
             | Self::ConfigureBusinessResponses(_)
             | Self::ConfigureRiskObservations(_)
             | Self::ConfigureRiskObservationsV2(_)
+            | Self::BinanceTakeoverScopeV1(_)
             | Self::ConfigureFees { .. }
             | Self::Definition { .. }
             | Self::ConfigureLiquidity(_)
             | Self::ConfigureSyntheticDepthStp { .. }
             | Self::ConfigureCampaignEntrySlots(_)
+            | Self::ConfigureHedgeOrderSidesV1(_)
             | Self::ConfigureAlgorithms(_)
             | Self::ConfigureCloseAll(_)
             | Self::ConfigurePackages(_)
@@ -617,6 +740,9 @@ impl OrderActionV1 {
             }
             Self::CloseAllWake { .. }
             | Self::MaintenanceCheck(_)
+            | Self::OkxLiquidationCheckV1(_)
+            | Self::OkxLiquidationSearchV1(_)
+            | Self::MaintenanceCheckBySide { .. }
             | Self::ModeledBarMaintenanceDetectionV1 { .. } => (Actor::Native, Phase::Decision),
             Self::AlgorithmWake { locus, .. } | Self::PackageWake { locus, .. } => (
                 match locus {
@@ -649,7 +775,10 @@ impl OrderActionV1 {
             Self::CommandArrival(OrderCommandV1 {
                 kind: OrderCommandKindV1::Cancel { .. },
                 ..
-            }) => (Actor::Exchange, Phase::CancelEffective),
+            })
+            | Self::VenueMaintenanceCancelWorking { .. } => {
+                (Actor::Exchange, Phase::CancelEffective)
+            }
             Self::CommandArrival(_) => (Actor::Exchange, Phase::CommandArrival),
             Self::Match { .. }
             | Self::LiquidityMatch { .. }
@@ -661,7 +790,10 @@ impl OrderActionV1 {
             | Self::ObservedReport { .. }
             | Self::ObservedCorrectionGroup(_)
             | Self::ObservedCorrectionBatch(_)
-            | Self::BusinessResponse { .. } => (Actor::Exchange, Phase::Execution),
+            | Self::BusinessResponse { .. }
+            | Self::BinanceTakeoverV1(_)
+            | Self::BinanceTakeoverNativeIocV1 { .. }
+            | Self::OkxLiquidationExecutionV1 { .. } => (Actor::Exchange, Phase::Execution),
             Self::Expire { .. } => (Actor::Exchange, Phase::ExpiryBoundary),
         }
     }

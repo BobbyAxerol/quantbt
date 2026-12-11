@@ -47,6 +47,8 @@ class OptionPackageLeg:
         object.__setattr__(self, "side", _coerce_enum(OrderSide, self.side, "side"))
         object.__setattr__(self, "order_type", _coerce_enum(OrderType, self.order_type, "order_type"))
         object.__setattr__(self, "tif", _coerce_enum(TimeInForce, self.tif, "tif"))
+        if self.tif not in (TimeInForce.FOK, TimeInForce.IOC, TimeInForce.GTC):
+            raise ValueError("OPTION_TIF_UNSUPPORTED: snapshot option packages do not support GTD expiry")
         if not self.instrument_id:
             raise ValueError("instrument_id is required")
         finite_number(self.ratio, "ratio", positive=True)

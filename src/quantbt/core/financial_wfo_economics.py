@@ -1,9 +1,12 @@
 """Nominal financial evaluation family, separate from dated market facts."""
 from __future__ import annotations
 
+from dataclasses import replace
+
 from ..metrics._financial_wfo_identity import request_identity
 from .financial_transport import financial_component
-from .risk import uses_cross_margin
+from .order_risk_observations import OrderRiskObservationPlanV2
+from .risk import RiskProfile, uses_cross_margin
 
 
 def _fixed_order_risk_contract(risk):
@@ -55,8 +58,19 @@ def financial_wfo_economics_identity(value):
                            ages(risk.frame.fx), ages(risk.frame.marks))
     # Product/risk-dependent WFO needs an explicit nominal profile projection;
     # hashing a dated future frame would silently contaminate the family.
-    if request.product_bundle is not None or request.risk_request is not None:
+    terminal_risk = request.risk_request
+    if request.product_bundle is not None:
         raise NotImplementedError("FINANCIAL_WFO_PROFILE_UNSUPPORTED: product/risk profile family required")
+    if terminal_risk is not None:
+        initial = None if orders is None else orders.initial_risk
+        if (initial is None or type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
+                or len(initial.profiles) != 1 or type(initial.profiles[0]) is not RiskProfile
+                or initial.profiles[0].method != "gross" or len(request.accounts) != 1
+                or len(request.currencies) != 1 or any(i.product != "linear" for i in request.instruments)
+                or terminal_risk.frame.as_of != request.as_of
+                or replace(terminal_risk, frame=replace(terminal_risk.frame, as_of=initial.frame.as_of)) != initial):
+            raise NotImplementedError("FINANCIAL_WFO_PROFILE_UNSUPPORTED: fixed committed gross report required")
+        order_contract += ("committed-gross-terminal-report-v1",)
     return request_identity(("quantbt.financial_wfo.economics.v1", request.accounts,
         request.currencies, request.reporting_currency, request.instruments,
         request.opening_balances, request.opening_positions, request.opening_reservations,

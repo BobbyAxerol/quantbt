@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from ..metrics.work_capture import observe_metric_call
+from .capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_daily_returns
 from .orders import Fill, OrderIntent, Trade
 from .types import BacktestResult
 
@@ -68,6 +69,8 @@ class BacktestResultV2:
 
     @property
     def daily_returns(self) -> pd.Series:
+        if self.metadata.get("return_contract") == POSITIVE_CAPITAL_PREFIX:
+            return capital_prefix_daily_returns(self.equity, self.returns)
         return self.daily_equity.pct_change().dropna()
 
     @observe_metric_call(source="BacktestResultV2.full_report", operation="report_request")

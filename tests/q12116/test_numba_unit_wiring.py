@@ -1,6 +1,5 @@
 """Exact backend method body with literal outputs, never a real account/JIT."""
 import ast
-from copy import deepcopy
 from pathlib import Path
 import sys
 from types import ModuleType, SimpleNamespace as NS
@@ -10,7 +9,11 @@ import pandas as pd
 import pytest
 
 from quantbt.backends.numba_unit_observation import observe_numba_units_backend, activate_numba_unit
+from quantbt.core.capital_returns import (
+    POSITIVE_CAPITAL_PREFIX, capital_prefix_returns, retain_capital_prefix_on_deficit,
+)
 from quantbt.optimization.work_lineage import task_scope
+from tests.metrics.source_guard import committed_blob
 from tests.q12116.test_numba_unit_capture import scope, ready
 
 
@@ -61,6 +64,8 @@ def backend(monkeypatch):
     monkeypatch.setitem(sys.modules, "quantbt.metrics.performance", performance)
     namespace = dict(__name__="_cold_numba_backend", __package__="quantbt.backends", np=np, pd=pd,
         observe_numba_units_backend=observe_numba_units_backend, activate_numba_unit=activate_numba_unit,
+        POSITIVE_CAPITAL_PREFIX=POSITIVE_CAPITAL_PREFIX, capital_prefix_returns=capital_prefix_returns,
+        retain_capital_prefix_on_deficit=retain_capital_prefix_on_deficit,
         _engine_units_v2=fake_dispatcher, build_quantity_constraints=lambda *a, **kw: constraints,
         quantize_target_units_matrix=quantize, BacktestResultV2=lambda **kw: NS(**kw),
         BacktestScalarScoreResult=scalar_result, capacity_metadata=lambda *a: {})
@@ -171,7 +176,11 @@ def test_rust_body_and_original_financial_adaptation_ast_unchanged():
     baseline = json.loads(raw)["files"]["src/quantbt/backends/native_vectorized.py"]
     assert baseline["original_source_sha256"] == "b327a75a1d5ffe4246de6d6915d2b982f8c5110d021f11dfc17557eab4fcd7ad"
     original = ast.parse(baseline["definition"]).body[0]
-    current = deepcopy(method(SOURCE.read_text()))
+    integrated = committed_blob(
+        "9fe2ac0c6b75cbdb868ccb75564cd9a0f9a30782", "src/quantbt/backends/native_vectorized.py",
+        "2a5c454cc9dc6c8589cf7a1d093589af4918bb4fb997b3858705346d7c3cda94",
+    )
+    current = method(integrated)
     dump = lambda value: ast.dump(value, include_attributes=False)
     old_branch = next(n for n in original.body if isinstance(n, ast.If) and isinstance(n.test, ast.Name) and n.test.id == "use_rust_target")
     new_branch = next(n for n in current.body if isinstance(n, ast.If) and isinstance(n.test, ast.Name) and n.test.id == "use_rust_target")

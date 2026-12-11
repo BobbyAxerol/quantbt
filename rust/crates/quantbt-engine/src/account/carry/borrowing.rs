@@ -11,6 +11,18 @@ impl CarrySessionV1 {
         currency: CurrencyId,
         operations: &mut Vec<FinancialOperationV1>,
     ) -> FinancialResult<i64> {
+        self.accrue_for_event(event, state, account, currency, operations, false)
+    }
+
+    fn accrue_for_event(
+        &self,
+        event: &CarryEventV1,
+        state: &mut CarryStateV1,
+        account: AccountId,
+        currency: CurrencyId,
+        operations: &mut Vec<FinancialOperationV1>,
+        allow_unused_expired: bool,
+    ) -> FinancialResult<i64> {
         let loan = state
             .borrow
             .get_mut(&(account, currency))
@@ -21,6 +33,7 @@ impl CarrySessionV1 {
             &loan.terms,
             loan.accrued_through,
             event.economic_at,
+            allow_unused_expired,
         )?;
         loan.accrued_through = event.economic_at;
         if interest > 0 {
@@ -37,6 +50,40 @@ impl CarrySessionV1 {
             )?);
         }
         Ok(interest)
+    }
+
+    fn okx_linear_upl_offset(
+        &self,
+        at: i64,
+        account: AccountId,
+        currency: CurrencyId,
+    ) -> FinancialResult<Option<i64>> {
+        use crate::account::finite_sum::FiniteSum;
+        use quantbt_domain::quantity_contract::RoundingMode;
+
+        let mut frame = self.frame.clone();
+        frame.as_of = at;
+        let value = self.account.full_valuation(&frame)?;
+        let mut upl = FiniteSum::default();
+        for row in value
+            .positions
+            .iter()
+            .filter(|row| row.key.0 == account && row.settlement == currency)
+        {
+            let (_, instrument, _) = split_position_key_v1(row.key)?;
+            if self.account.plan.instruments[instrument.0 as usize].product
+                != FinancialProductV1::Linear
+            {
+                continue;
+            }
+            let Some(amount) = row.economic_value_native else {
+                return Ok(None);
+            };
+            upl.add(amount)?;
+        }
+        let mut spec = self.spec(currency)?.clone();
+        spec.rounding = RoundingMode::Ceiling;
+        book_float(&spec, -upl.value()?).map(Some)
     }
 
     pub(crate) fn borrowing(
@@ -62,6 +109,8 @@ impl CarrySessionV1 {
                 account, currency, ..
             }
             | A::Recall { account, currency } => (*account, *currency),
+            A::OkxForcedRepayV1 { account, debt, .. }
+            | A::OkxForcedRepayUplV1 { account, debt, .. } => (*account, debt.currency),
             _ => return Ok(false),
         };
         let balance = self.balance(account, currency)?;
@@ -83,10 +132,13 @@ impl CarrySessionV1 {
                     terms,
                     event.economic_at,
                     event.economic_at,
+                    false,
                 )?;
                 if state.borrow.contains_key(&(account, currency)) {
+                    // Renewal can replace an expired rate when the previous
+                    // terms have no accrued exposure to price.
                     trace.amount_count =
-                        self.accrue_into(event, state, account, currency, operations)?;
+                        self.accrue_for_event(event, state, account, currency, operations, true)?;
                 }
                 let recalled = state
                     .borrow
@@ -129,7 +181,12 @@ impl CarrySessionV1 {
                             },
                         },
                     )?);
-                    trace.amount_count = *count;
+                    if self.venue_borrow_allowed(account, event.available_at, operations)? {
+                        trace.amount_count = *count;
+                    } else {
+                        operations.pop();
+                        trace.disposition = CarryDispositionV1::Rejected;
+                    }
                 }
             }
             A::Accrue { capitalize, .. } => {
@@ -201,9 +258,166 @@ impl CarrySessionV1 {
                     }
                 }
             }
+            A::OkxForcedRepayV1 {
+                collateral,
+                bridge,
+                debt,
+                ..
+            }
+            | A::OkxForcedRepayUplV1 {
+                collateral,
+                bridge,
+                debt,
+                ..
+            } => {
+                let use_upl = matches!(event.action, A::OkxForcedRepayUplV1 { .. });
+                let configured = self
+                    .order_execution
+                    .as_ref()
+                    .and_then(|orders| orders.risk.as_deref())
+                    .is_some_and(|risk| {
+                        risk.profiles.iter().any(|profile| {
+                            profile.account == account
+                                && profile.method.uses_okx_derivative_mr8()
+                                && (!use_upl || !profile.method.uses_okx_auto_borrow())
+                                && profile.method.okx_account_policy().is_some_and(|policy| {
+                                    policy.loans.iter().any(|terms| terms.currency == currency)
+                                })
+                        })
+                    });
+                if self.mode != FinancialAdmissionV1::ModelProposal
+                    || !configured
+                    || event.economic_at != event.available_at
+                    || event.received_at != event.available_at
+                    || !event.fees.is_empty()
+                    || bridge.currency == currency
+                    || bridge.count <= 0
+                    || debt.count <= 0
+                    || collateral.is_some_and(|asset| {
+                        asset.count <= 0
+                            || asset.currency == currency
+                            || asset.currency == bridge.currency
+                    })
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "OKX forced repayment requires qualified native conversion",
+                    ));
+                }
+                let loan = self
+                    .state
+                    .borrow
+                    .get(&(account, currency))
+                    .ok_or(FinancialErrorV1::InvalidInput("missing borrow terms"))?;
+                if event.available_at < loan.terms.available_at
+                    || i128::from(event.available_at) - i128::from(loan.terms.available_at)
+                        > i128::from(loan.terms.maximum_age_ns)
+                {
+                    trace.disposition = CarryDispositionV1::Rejected;
+                    return Ok(true);
+                }
+                let free = loan.terms.free_count;
+                let accrued = self.accrue_into(event, state, account, currency, operations)?;
+                let interest = add(balance.interest, accrued)?;
+                let booked_due = add(balance.principal, interest)?;
+                let liability = if use_upl {
+                    let Some(mark_offset) =
+                        self.okx_linear_upl_offset(event.available_at, account, currency)?
+                    else {
+                        trace.disposition = CarryDispositionV1::Rejected;
+                        return Ok(true);
+                    };
+                    let cash = add(balance.available, balance.reserved)?;
+                    add(add(booked_due, balance.payable)?, mark_offset)?
+                        .checked_sub(cash)
+                        .ok_or(FinancialErrorV1::Overflow)?
+                        .max(0)
+                } else {
+                    booked_due
+                };
+                let excess = liability.saturating_sub(free).max(0);
+                trace.requested_count = excess;
+                if excess == 0 {
+                    trace.disposition = CarryDispositionV1::Observation;
+                    return Ok(true);
+                }
+                let own = if use_upl {
+                    0
+                } else {
+                    balance.available.max(0).min(excess)
+                };
+                let uncovered = excess - own;
+                if uncovered > 0 {
+                    let source = collateral.unwrap_or(*bridge);
+                    let source_balance = self.balance(account, source.currency)?;
+                    let source_equity = source_balance.settled_liquid_inventory()
+                        - i128::from(source_balance.reserved);
+                    if debt.count > uncovered
+                        || source_balance.available < source.count
+                        || source_equity < i128::from(source.count)
+                    {
+                        trace.disposition = CarryDispositionV1::Shortfall;
+                        return Ok(true);
+                    }
+                    for (input, output) in collateral
+                        .iter()
+                        .map(|asset| (*asset, *bridge))
+                        .chain([(*bridge, *debt)])
+                    {
+                        operations.push(Self::operation(
+                            event,
+                            operations.len() as u64,
+                            K::AssetConversion {
+                                account,
+                                input,
+                                output,
+                                from_locked: false,
+                                to_receivable: false,
+                            },
+                        )?);
+                    }
+                }
+                let covered = add(own, if uncovered == 0 { 0 } else { debt.count })?;
+                // A conversion against UPL tops up the native wallet. Only
+                // existing interest and principal can produce repayment rows.
+                let paid = covered.min(booked_due);
+                let paid_interest = interest.min(paid);
+                for (count, is_interest) in [(paid_interest, true), (paid - paid_interest, false)] {
+                    if count > 0 {
+                        let amount = ResourceAmountV1 { currency, count };
+                        operations.push(Self::operation(
+                            event,
+                            operations.len() as u64,
+                            if is_interest {
+                                K::PayInterest { account, amount }
+                            } else {
+                                K::Repay { account, amount }
+                            },
+                        )?);
+                    }
+                }
+                trace.amount_count = covered;
+                if covered < excess {
+                    trace.disposition = CarryDispositionV1::Shortfall;
+                }
+            }
             A::Recall { .. } => {
+                // The source keeps its economic clock in the trace. A modeled
+                // working-credit recall affects the ledger when it is known,
+                // so it cannot rewind a draw whose accrual cursor is newer.
+                let at_cursor;
+                let effect = if event.economic_at < event.available_at
+                    && self.uses_okx_working_credit((account, currency))
+                {
+                    at_cursor = CarryEventV1 {
+                        economic_at: event.available_at,
+                        ..event.clone()
+                    };
+                    &at_cursor
+                } else {
+                    event
+                };
                 trace.amount_count =
-                    self.accrue_into(event, state, account, currency, operations)?;
+                    self.accrue_for_event(effect, state, account, currency, operations, true)?;
                 state.borrow.get_mut(&(account, currency)).unwrap().recalled = true;
                 trace.requested_count = add(
                     balance.principal,

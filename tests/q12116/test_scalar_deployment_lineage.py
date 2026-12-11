@@ -18,7 +18,7 @@ def exact_scalar_branch():
     path = ROOT / "src/quantbt/endpoint.py"
     tree = ast.parse(path.read_bytes())
     cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "QuantBTEndpoint")
-    method = next(n for n in cls.body if getattr(n, "name", None) == "_run_walk_forward")
+    method = next(n for n in cls.body if getattr(n, "name", None) == "_run_walk_forward_with_scorer")
     branch = next(n for n in method.body if isinstance(n, ast.If)
         and isinstance(n.test, ast.Compare) and isinstance(n.test.left, ast.Name)
         and n.test.left.id == "target_mode" and any(isinstance(c, ast.Name)

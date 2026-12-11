@@ -14,6 +14,7 @@ from .schema import OptionKind
 
 
 Number = Union[int, float]
+_SQRT_TWO = math.sqrt(2.0)
 
 
 def black76_price(
@@ -28,13 +29,20 @@ def black76_price(
     """Return linear Black-76 option value in quote currency per 1 underlying."""
     kind = _coerce_kind(option_kind)
     fwd, strike_, tau, vol, df = _validate_inputs(forward, strike, time_to_expiry, volatility, discount)
-    intrinsic = black76_intrinsic(fwd, strike_, kind, discount=df)
-    if tau <= 0.0 or vol <= 0.0:
-        return intrinsic
-    d1, d2 = black76_d1_d2(fwd, strike_, tau, vol)
-    if kind is OptionKind.CALL:
-        return df * (fwd * normal_cdf(d1) - strike_ * normal_cdf(d2))
-    return df * (strike_ * normal_cdf(-d2) - fwd * normal_cdf(-d1))
+    spread = fwd - strike_ if kind is OptionKind.CALL else strike_ - fwd
+    intrinsic = max(spread, 0.0)
+    total_vol = vol * math.sqrt(tau)
+    if total_vol == 0.0:
+        return df * intrinsic
+    if fwd == strike_:
+        return df * (fwd * math.erf(total_vol / (2.0 * _SQRT_TWO)))
+
+    # The OTM leg has no intrinsic value. Evaluate its small tail directly
+    # and recover the ITM leg with parity instead of subtracting CDFs near 1.
+    low, high = sorted((fwd, strike_))
+    d1, d2 = _black76_d1_d2(low, high, total_vol)
+    time_value = max(low * normal_cdf(d1) - high * normal_cdf(d2), 0.0)
+    return df * (intrinsic + time_value)
 
 
 def black76_intrinsic(
@@ -138,9 +146,20 @@ def black76_d1_d2(forward: Number, strike: Number, time_to_expiry: Number, volat
     vol = _non_negative_float(volatility, "volatility")
     if tau <= 0.0 or vol <= 0.0:
         raise ValueError("d1/d2 require time_to_expiry > 0 and volatility > 0")
-    vol_sqrt_t = vol * math.sqrt(tau)
-    d1 = (math.log(fwd / strike_) + 0.5 * vol * vol * tau) / vol_sqrt_t
-    return d1, d1 - vol_sqrt_t
+    total_vol = vol * math.sqrt(tau)
+    if total_vol == 0.0:
+        raise ValueError("d1/d2 require representable positive total volatility")
+    return _black76_d1_d2(fwd, strike_, total_vol)
+
+
+def _black76_d1_d2(fwd: float, strike: float, total_vol: float) -> tuple[float, float]:
+    if strike / 2.0 <= fwd <= strike * 2.0:
+        log_moneyness = math.log1p((fwd - strike) / strike)
+    else:
+        log_moneyness = math.log(fwd) - math.log(strike)
+    center = log_moneyness / total_vol
+    half_vol = total_vol / 2.0
+    return center + half_vol, center - half_vol
 
 
 def normal_pdf(x: Number) -> float:
@@ -149,7 +168,7 @@ def normal_pdf(x: Number) -> float:
 
 
 def normal_cdf(x: Number) -> float:
-    return 0.5 * (1.0 + math.erf(float(x) / math.sqrt(2.0)))
+    return 0.5 * math.erfc(-float(x) / _SQRT_TWO)
 
 
 def _coerce_kind(option_kind: Union[OptionKind, str]) -> OptionKind:

@@ -7,7 +7,7 @@ from typing import Sequence
 
 import numpy as np
 
-from ..core.orders import OrderAction, OrderActivationPolicy, OrderCommand
+from ..core.orders import OrderAction, OrderActivationPolicy, OrderCommand, _validate_command_values
 from ..core.schema import OrderSide, OrderType, TimeInForce
 from ..errors import EngineErrorContext, ResourceLimitError
 
@@ -176,6 +176,7 @@ class CommandWriter:
         oco_handle: int | None = None,
         activation: OrderActivationPolicy = OrderActivationPolicy.IMMEDIATE,
     ) -> int:
+        _validate_command_values(action, order_type, qty, price, trigger_price)
         row = self._reserve_row()
         side_sign = side.sign if isinstance(side, OrderSide) else int(side)
         handle = self._handle(order_handle) if action in {OrderAction.PLACE, OrderAction.REPLACE} else -1

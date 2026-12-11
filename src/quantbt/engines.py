@@ -25,11 +25,13 @@ from .backends import (
     NativeVectorizedConfig,
 )
 from .api import execute_native_event_lifecycle
+from .core.event_chronology_contract import ChronologicalOHLCV1, chronological_market_frames
 from .core.event_contracts import reject_retired_event_contract
 from .core.orders import OrderAction, OrderCommand, OrderIntent, order_intents_to_lifecycle_commands
 from .core.instrument_registry_v2 import InstrumentRegistryV2
 from .core.market_calendar_v2 import PreparedMarketHandleV2
 from .core.preprocessor import validate_datetime
+from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
 from .core.portfolio_validation import validate_portfolio_configuration, validate_portfolio_backend_mode
 from .core.results import BacktestResultV2, OptionBacktestResult
 from .core.runtime_governance import RuntimeBudgetV1
@@ -96,7 +98,7 @@ class BacktestEngineV2:
         closes: Optional[SeriesMap] = None,
         highs: Optional[SeriesMap] = None,
         lows: Optional[SeriesMap] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         contract_size: Union[float, Dict[str, float]] = 1.0,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         symbols: Optional[List[str]] = None,
@@ -115,6 +117,7 @@ class BacktestEngineV2:
         calendar_contract: str = "legacy_v1",
         auto_run: bool = True,
         native_order_ambiguity_capture_limit: Optional[int] = None,
+        _first_signal_execution_bar: int = 0,
     ):
         from .core.order_ambiguity import validate_native_order_ambiguity_limit
 
@@ -155,6 +158,7 @@ class BacktestEngineV2:
         self.use_funding = bool(use_funding)
         self.alloc_per_trade = alloc_per_trade
         self.hedge_type = hedge_type
+        self._first_signal_execution_bar = _first_signal_execution_bar
         self.use_pyramiding = use_pyramiding
         self.positions = positions
         self.target_units = target_units
@@ -182,7 +186,8 @@ class BacktestEngineV2:
         self.closes = closes
         self.highs = highs
         self.lows = lows
-        self.funding_rate = funding_rate
+        self.funding_rate = (0.0 if funding_rate is None and prepared_market is None
+                             and not isinstance(execution_contract, ChronologicalOHLCV1) else funding_rate)
         self.contract_size = contract_size
         self.leverage = leverage
         self.symbols = symbols
@@ -272,6 +277,7 @@ class BacktestEngineV2:
             alloc_per_trade=self.alloc_per_trade,
             hedge_type=self.hedge_type,
             use_pyramiding=self.use_pyramiding,
+            _first_signal_execution_bar=self._first_signal_execution_bar,
             symbols=symbols,
             instruments=self.instruments,
             qty_step=self.qty_step,
@@ -282,6 +288,8 @@ class BacktestEngineV2:
         )
 
     def _run_native_event(self) -> BacktestResultV2:
+        market_data = self.data
+        funding_frames = None
         if self.prepared_market is not None:
             if (self.strategy is not None or self.basket is not None
                     or not (self._explicit_order_commands or self.order_commands or self.orders
@@ -302,6 +310,18 @@ class BacktestEngineV2:
             closes: SeriesMap = {}
             highs: SeriesMap = {}
             lows: SeriesMap = {}
+        elif isinstance(self.execution_contract, ChronologicalOHLCV1):
+            if any(value is not None for value in (self.closes, self.highs, self.lows)):
+                raise ValueError("chronology requires one observed OHLC source in data")
+            market_data = chronological_market_frames(
+                self.data, symbols=self.symbols, datetime_index=self.datetime_index,
+            )
+            funding_frames = market_data
+            symbols = list(market_data)
+            idx = market_data[symbols[0]].index
+            closes = {symbol: frame["close"] for symbol, frame in market_data.items()}
+            highs = {symbol: frame["high"] for symbol, frame in market_data.items()}
+            lows = {symbol: frame["low"] for symbol, frame in market_data.items()}
         else:
             idx, closes, highs, lows, symbols = self._market_data()
 
@@ -330,6 +350,7 @@ class BacktestEngineV2:
                         if self.execution_contract is not None
                         else "event_lifecycle_v2_next_bar_close"
                     ),
+                    _require_explicit_linked_oco=self.execution_contract is None,
                     runtime_budget=self.runtime_budget,
                     shadow_evidence_dir=self.shadow_evidence_dir,
                 )
@@ -341,7 +362,7 @@ class BacktestEngineV2:
                 opens, volumes = None, None
             else:
                 opens, volumes = _market_open_volume(
-                    data=self.data,
+                    data=market_data,
                     datetime_index=idx,
                     closes=closes,
                     symbols=symbols,
@@ -372,6 +393,7 @@ class BacktestEngineV2:
                 report_level=self.report_level,
                 audit_sink=self.audit_sink,
                 audit_sink_path=self.audit_sink_path,
+                _funding_frames=funding_frames,
             )
 
         if self.basket is not None:
@@ -426,11 +448,14 @@ class BacktestEngineV2:
                     )
                 )
                 commands = order_intents_to_lifecycle_commands(generated_orders)
+            if self.execution_contract is None:
+                from .core.order_group_policy import require_explicit_linked_oco_model
+                require_explicit_linked_oco_model(commands)
             if self.prepared_market is not None:
                 opens, volumes = None, None
             else:
                 opens, volumes = _market_open_volume(
-                    data=self.data,
+                    data=market_data,
                     datetime_index=idx,
                     closes=closes,
                     symbols=symbols,
@@ -444,6 +469,7 @@ class BacktestEngineV2:
                 opens=opens,
                 volumes=volumes,
                 funding_rate=self.funding_rate,
+                funding_frames=funding_frames,
                 contract_size=self.contract_size,
                 leverage=self.leverage,
                 fee_rate=self.fee_rate,
@@ -518,13 +544,27 @@ class BacktestEngineV2:
 
     def _run_nautilus(self) -> BacktestResultV2:
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
+        from .adapters.nautilus.package_admission import require_no_close_funding
 
         symbol_override = self.symbols[0] if self.symbols else None
         trade_notional = self.alloc_per_trade if not isinstance(self.alloc_per_trade, dict) else next(
             iter(self.alloc_per_trade.values())
         )
         if self.orders or self.order_commands:
+            from .adapters.nautilus.package_admission import (
+                require_native_quantity_rules_for_explicit_orders,
+            )
+            from .core.constraints import build_quantity_constraints
+
             idx, closes, highs, lows, symbols = self._market_data()
+            require_no_close_funding(self.data, use_funding=self.use_funding, rate=self.funding_rate, route="orders")
+            options = dict(qty_step=self.qty_step, lot_size=self.lot_size, slot_size=self.slot_size,
+                           min_qty=self.min_qty, min_notional=self.min_notional, instruments=self.instruments)
+            rules = build_quantity_constraints(symbols, **options)
+            minimum = build_quantity_constraints(symbols, instruments=self.instruments).min_notional
+            require_native_quantity_rules_for_explicit_orders(
+                rules.enabled or minimum.any() or self.execution.min_order_notional > 0.
+            )
             package_orders = self.orders
             input_mode = "explicit_orders"
             if self.order_commands:
@@ -558,6 +598,7 @@ class BacktestEngineV2:
             package_params = {
                 "input_mode": input_mode,
                 "order_count_input": int(len(package_orders)),
+                "nautilus_funding_policy": "no_funding_postings",
             }
             if self.order_commands:
                 package_params["command_count_input"] = int(len(self.order_commands))
@@ -568,6 +609,7 @@ class BacktestEngineV2:
                 params=package_params,
             )
 
+        require_no_close_funding(self.data, use_funding=self.use_funding, rate=self.funding_rate, route="signal")
         data = _single_frame(self.data)
         if data is None:
             idx, closes, highs, lows, symbols = self._market_data()
@@ -606,7 +648,9 @@ class BacktestEngineV2:
             if symbol_override and config.instrument_id == "BTCUSDT-PERP.BINANCE":
                 updates["instrument_id"] = symbol_override
             config = replace(config, **updates)
-        return NautilusBacktestEngine(config).run_signal_series(data=data, signal=signal)
+        result = NautilusBacktestEngine(config).run_signal_series(data=data, signal=signal)
+        result.metadata["nautilus_funding_policy"] = "no_funding_postings"
+        return result
 
     def _market_data(self) -> Tuple[pd.DatetimeIndex, SeriesMap, SeriesMap, SeriesMap, List[str]]:
         return _market_data(
@@ -818,6 +862,8 @@ class PortfolioBacktestEngine:
                 **legacy_kwargs,
             )
             self.result = BacktestResultV2.from_legacy(self.portfolio.result)
+            self.result.fees = self.result.metadata["fee_series"].rename("fees")
+            self.result.funding = self.result.metadata["funding_cost_series"].rename("funding")
             self.result.metadata["backend"] = "legacy_portfolio"
             return self.result
 
@@ -842,7 +888,9 @@ class PortfolioBacktestEngine:
                 funding_rate=self.funding_rate if self.funding_rate is not None else 0.0,
                 alloc_per_trade=self.alloc_per_trade,
                 hedge_type=self.hedge_type,
+                use_pyramiding=bool(self.kwargs.get("use_pyramiding", True)),
                 contract_size=self.contract_size or 1.0,
+                _first_signal_execution_bar=1,
                 leverage=self.leverage,
                 instruments=self.instruments,
                 qty_step=self.qty_step,
@@ -852,13 +900,17 @@ class PortfolioBacktestEngine:
                 min_notional=self.min_notional,
             )
             self.result = engine.result
+            equity = self.result.equity
+            self.result.returns = pd.Series(
+                capital_prefix_returns(equity.to_numpy(dtype=float)), index=equity.index, name=self.result.returns.name,
+            )
+            self.result.metadata["return_contract"] = POSITIVE_CAPITAL_PREFIX
             return self.result
 
         if self.backend == "native_portfolio":
             asset_type = self.asset_type.lower()
             default_fee = 0.0004 if asset_type == "crypto" else 0.0001
             fee_oneway = self.fee_rate if self.fee_rate is not None else default_fee / 2.0
-            default_contract = 1.0 if asset_type == "crypto" else 100.0
             backend = NativePortfolioBackend(
                 NativePortfolioConfig(
                     account=self.account,
@@ -876,9 +928,9 @@ class PortfolioBacktestEngine:
                 datetime_index=self.datetime_index,
                 mode=self.mode,
                 alloc_per_trade=self.alloc_per_trade,
-                contract_size=self.contract_size if self.contract_size is not None else default_contract,
+                contract_size=self.contract_size,
                 hedge_type=self.hedge_type,
-                funding_rate=self.funding_rate if self.funding_rate is not None else 0.0001,
+                funding_rate=self.funding_rate,
                 leverage=self.leverage,
                 maintenance_ratio=self.maintenance_ratio,
                 asset_type=self.asset_type,

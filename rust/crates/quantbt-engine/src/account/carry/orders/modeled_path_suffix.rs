@@ -153,23 +153,24 @@ impl CarrySessionV1 {
             };
             root.is_some_and(|row| row.causes.iter().any(|source| closes.contains_key(source)))
         };
-        let protected = order
-            .algorithms
-            .values()
-            .next()
-            .filter(|_| order.modeled_path_protection_enabled());
+        let protected = order.modeled_path_protection_enabled();
         let maintenance: Vec<_> = if self.modeled_maintenance_enabled() {
             self.economic
                 .values()
                 .filter_map(|row| match &row.action {
-                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(check)) => Some(check),
+                    CarryActionV1::Order(
+                        OrderActionV1::MaintenanceCheck(check)
+                        | OrderActionV1::MaintenanceCheckBySide {
+                            authority: check, ..
+                        },
+                    ) => Some(check),
                     _ => None,
                 })
                 .collect()
         } else {
             Vec::new()
         };
-        let private_commands: BTreeSet<_> = if protected.is_some() {
+        let private_commands: BTreeSet<_> = if protected {
             self.economic
                 .values()
                 .filter_map(|event| match &event.action {
@@ -199,19 +200,19 @@ impl CarrySessionV1 {
         }
         // Validate command shapes before budgeting the public arrivals.
         self.guard_modeled_path_commands(commands)?;
-        if let Some(owner) = protected {
-            // The physical tables already contain children created by the
-            // private path. Charge the declared campaign bound instead of
-            // making the callback's return depend on which children exist.
-            let spec = owner.spec();
-            let action_limit = spec.maximum_actions as u64;
-            let order_ids = spec.template.order_id..=spec.template.order_id + action_limit;
-            let command_ids = spec.command_id_base..=spec.command_id_base + action_limit;
+        if protected {
+            // Charge both declared bounds before revealing any private children.
+            let specs = order.algorithms.values().map(|owner| owner.spec());
+            let internal = |id, base: fn(&_) -> u64| {
+                specs
+                    .clone()
+                    .any(|spec| id >= base(spec) && id - base(spec) <= spec.maximum_actions as u64)
+            };
             let public_orders = order
                 .orders
                 .iter()
                 .filter(|(_, row)| {
-                    !order_ids.contains(&row.place.order_id)
+                    !internal(row.place.order_id, |spec| spec.template.order_id)
                         && !maintenance
                             .iter()
                             .any(|check| check.order_id == row.place.order_id)
@@ -221,7 +222,7 @@ impl CarrySessionV1 {
                 .commands
                 .keys()
                 .filter(|id| {
-                    !command_ids.contains(id)
+                    !internal(**id, |spec| spec.command_id_base)
                         && !maintenance.iter().any(|check| check.command_id == **id)
                 })
                 .count();
@@ -238,7 +239,9 @@ impl CarrySessionV1 {
             } else {
                 requested
             };
-            let reserved_actions = spec.maximum_actions.saturating_add(maintenance.len());
+            let reserved_actions = specs
+                .map(|spec| spec.maximum_actions)
+                .fold(maintenance.len(), usize::saturating_add);
             if public_orders
                 .saturating_add(reserved_actions)
                 .saturating_add(new_orders)
@@ -333,10 +336,12 @@ impl CarrySessionV1 {
         // Up to two trigger visits per minute. Each policy action has a
         // command, continuation, receipt, and at most one expiry or fill
         // visit with its receipt. All bounds depend on the declared policy.
-        let protection_slots = protected
-            .map_or(0, |owner| {
-                8usize.saturating_add(owner.spec().maximum_actions.saturating_mul(6))
-            })
+        let protection_slots = order
+            .algorithms
+            .values()
+            .filter(|_| protected)
+            .map(|owner| 8usize.saturating_add(owner.spec().maximum_actions.saturating_mul(6)))
+            .fold(0, usize::saturating_add)
             .saturating_add(if self.modeled_maintenance_enabled() {
                 let observations = self
                     .economic
@@ -389,11 +394,14 @@ impl CarrySessionV1 {
                     private_at_arrival = private_at_arrival
                         .saturating_add(steps_per_close)
                         .saturating_add(protection_slots);
-                } else if protected.is_some_and(|owner| {
-                    let deadline = owner.spec().deadline_at;
-                    arrival == deadline
-                        || deadline.checked_add(order.profile.feedback_latency_ns) == Some(arrival)
-                }) {
+                } else if protected
+                    && order.algorithms.values().any(|owner| {
+                        let deadline = owner.spec().deadline_at;
+                        arrival == deadline
+                            || deadline.checked_add(order.profile.feedback_latency_ns)
+                                == Some(arrival)
+                    })
+                {
                     private_at_arrival = private_at_arrival.saturating_add(protection_slots);
                 }
             }
@@ -492,7 +500,7 @@ impl CarrySessionV1 {
         let source = self.modeled_suffix_source(event, symbol)?;
         let state = self.order_execution.as_ref().expect("order owner");
         let joint = self.modeled_cross_markets();
-        let primary = joint.is_none_or(|(active, _)| symbol == active);
+        let primary = joint.is_none_or(|markets| symbol == markets.primary_symbol);
         let protection = primary && state.modeled_path_protection_enabled();
         let lifecycle = self.modeled_path_lifecycle_enabled();
         let has_capacity = state
@@ -515,8 +523,13 @@ impl CarrySessionV1 {
             let Some(order) = state.orders.get(handle) else {
                 continue;
             };
+            // The protection agenda discovers its own exit orders dynamically.
             if order.place.symbol == symbol
-                && !(protection && order.place.reduce_only)
+                && !(protection
+                    && order.place.reduce_only
+                    && self
+                        .protection_owner_for_order(order.place.order_id)
+                        .is_ok())
                 && order
                     .lifecycle
                     .current_revision()
@@ -632,6 +645,7 @@ impl CarrySessionV1 {
                     }
                     CarryActionV1::Order(
                         OrderActionV1::MaintenanceCheck(_)
+                        | OrderActionV1::MaintenanceCheckBySide { .. }
                         | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. },
                     ) => (
                         3,
@@ -640,8 +654,14 @@ impl CarrySessionV1 {
                         },
                     ),
                     CarryActionV1::FundingEntitlement { .. }
-                    | CarryActionV1::FundingPayment { .. } => (
-                        if matches!(row.action, CarryActionV1::FundingEntitlement { .. }) {
+                    | CarryActionV1::FundingEntitlementBySide { .. }
+                    | CarryActionV1::FundingPayment { .. }
+                    | CarryActionV1::FundingCorrection { .. } => (
+                        if matches!(
+                            row.action,
+                            CarryActionV1::FundingEntitlement { .. }
+                                | CarryActionV1::FundingEntitlementBySide { .. }
+                        ) {
                             1
                         } else {
                             2
@@ -659,7 +679,13 @@ impl CarrySessionV1 {
                         arrival_step: true,
                         priority_at: row.available_at,
                         point_phase,
-                        priority: row.event_id,
+                        priority: if point_phase == 2 && self.hedge_order_sides().is_some() {
+                            row.source_sequence
+                        } else if point_phase == 3 && row.microstep != 0 {
+                            u64::from(row.microstep)
+                        } else {
+                            row.event_id
+                        },
                     },
                     step,
                 ));

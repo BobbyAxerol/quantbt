@@ -51,6 +51,7 @@ from ..core.event import (
     ORDER_TYPE_MARKET,
     ORDER_TYPE_STOP_LIMIT,
     ORDER_TYPE_STOP_MARKET,
+    REJECT_FOK_INSUFFICIENT_QUANTITY,
     REJECT_INSUFFICIENT_MARGIN,
     REJECT_INVALID_AMEND,
     REJECT_NONE,
@@ -80,13 +81,19 @@ from ..core.event_contracts import (
     decide_bar_fill,
 )
 from ..core.constraints import QuantityConstraints, build_quantity_constraints, quantize_signed_quantity
+from .linear_package_preflight import apply_package_margin_policy
 from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2,deferred_target_quantity
 from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
 from .native_event_chronological import (
-    ChronologicalOHLCV1, check_risk, margin_allows_fill, point_fill,
-    process_bar as process_chronological_bar,
+    ChronologicalOHLCV1, apply_ingress_command, check_risk, margin_allows_fill, point_fill,
+    process_bar as process_chronological_bar, replacement_is_due, replacement_reject_reason,
 )
-from ..core.event_chronology_contract import EVENT_LIFECYCLE_V4_CHRONOLOGICAL,CHRONOLOGICAL_CONTRACT_IDS
+from ..core.event_chronology_contract import (
+    CHRONOLOGICAL_CONTRACT_IDS,
+    EVENT_LIFECYCLE_V4_CHRONOLOGICAL,
+    FOK_REPLACE_CAPABILITY,
+    requires_fok_replace_capability,
+)
 from ..core.close_ingress import CloseIngressOHLCV1
 from .native_reactive_window import ReactiveWindowV1, retain_partial_owner
 from ..core.native_event_promotion import NativeBackendPolicy
@@ -99,27 +106,32 @@ from ..core.arbitrage import (
     FundingArbitrageSpec,
     IndexBasketArbSpec,
     OptionsVolArbSpec,
-    PackageExecutionKind,
-    PackageRejection,
     SizingPolicyKind,
     SpotPerpCashCarrySpec,
     StatArbPairSpec,
     TriangularArbSpec,
     build_arbitrage_order_plan,
 )
-from ..core.basket import build_frozen_basket_orders
+from ..core.basket import build_frozen_basket_orders, require_best_effort_basket_execution
 from ..core.order_compiler import (
     CompiledOrderArrays,
     CompiledOrderCommandArrays,
+    bind_compiled_command_tape,
     compile_order_commands,
+    require_compiled_tape_source,
     compile_order_intents,
 )
 from ..core.orders import Fill, OrderAction, OrderActivationPolicy, OrderCommand, OrderIntent
+from ..core.capital_returns import retain_capital_prefix_on_deficit
 from ..core.preprocessor import (
     PreparedMarketArrays,
+    align_portfolio_prices,
     align_series,
-    build_market_arrays,
+    build_tradable_matrix,
+    native_market_core_key,
     prepare_funding,
+    require_matching_prepared_market,
+    require_matching_prepared_overlay,
     validate_datetime,
 )
 from ..core.portfolio_validation import validate_gross_cross_account
@@ -156,7 +168,7 @@ from ..core.schema import (
     TimeInForce,
     InstrumentSpec,
 )
-from ..errors import AuditMismatchError, EngineErrorContext
+from ..errors import AuditMismatchError, EngineErrorContext, ExecutionInvariantError
 from ..strategies import CommandBatchView, PreparedStrategyAdapter, resolve_strategy_requirements
 from ..preparation.cache import CachePolicy, PreparedObjectCache
 from ..planning import (
@@ -241,6 +253,7 @@ class NativeEventConfig:
     prepared_cache_max_entries: int = 8
     runtime_budget: RuntimeBudgetV1 = field(default_factory=RuntimeBudgetV1)
     shadow_evidence_dir: Optional[str] = None
+    _require_explicit_linked_oco: bool = field(default=False, repr=False)
 
     def __post_init__(self) -> None:
         clock = require_active_event_clock_contract(self.execution_contract)
@@ -1147,7 +1160,7 @@ class _NativeEventReactiveSession:
         self.total_turnover = 0.0
         self._bar_outcome_journal = None
         self.children_by_parent_id: Dict[str, List[_ReactiveOrderState]] = {}
-        self.members_by_oco_group: Dict[str, List[_ReactiveOrderState]] = {}
+        self.members_by_oco_group: Dict[tuple[Optional[str], str], List[_ReactiveOrderState]] = {}
         self.closed_order_groups: set[tuple[str,str]] = set()
         self.actual_fill_groups = {}
         from ..core.strategy_inventory import StrategyInventoryBook
@@ -1160,6 +1173,7 @@ class _NativeEventReactiveSession:
         self._capacity_total=np.zeros(len(symbols),dtype=float)
         self.expiry_by_bar: Dict[int, List[_ReactiveOrderState]] = {}
         self.processed_bar = self.window.start - 1
+        self.poisoned = False
         self.generation = 0
         self.last_initial_margin = 0.0
         self.last_maintenance_margin = 0.0
@@ -1215,6 +1229,8 @@ class _NativeEventReactiveSession:
         self._record_bar(self.window.start)
 
     def schedule(self, bar: int, commands: Sequence[OrderCommand]) -> None:
+        if self.poisoned:
+            raise ExecutionInvariantError("Python event session is poisoned after a failed bar")
         if not commands or bar < self.window.start or bar >= self.window.end:
             return
         self.window.local(bar)
@@ -1237,13 +1253,22 @@ class _NativeEventReactiveSession:
             self.events_by_bar.pop(int(bar), None)
 
     def process_bar(self, bar: int) -> None:
+        if self.poisoned:
+            raise ExecutionInvariantError("Python event session is poisoned after a failed bar")
         self.window.local(bar)
         bar = int(bar)
         if bar <= self.processed_bar:
             return
         started_ns = perf_counter_ns()
         for i in range(self.processed_bar + 1, int(bar) + 1):
-            self._process_single_bar(i)
+            try:
+                self._process_single_bar(i)
+            except BaseException as error:
+                # Keep the stopped owner for diagnostics. A failed bar may
+                # already contain staged changes and cannot be retried.
+                self.poisoned = True
+                error.quantbt_partial_owner = self
+                raise
             self.processed_bar = i
             self.execution_counters["bars_processed"] += 1
         self.execution_counters["native_step_ns"] = self.execution_counters.get("native_step_ns", 0) + (
@@ -1254,6 +1279,7 @@ class _NativeEventReactiveSession:
         self.process_bar(bar)
         self.execution_counters["contexts_materialized"] += 1
         self.execution_counters["timestamp_contexts_deferred"] += 1
+        # Compatibility callbacks can read every account scalar on this object.
         init_margin, maint_margin = self._refresh_close_margin(bar)
         if self.emit_context_positions and self.n_symbols == 1:
             positions = {self.symbols[0]: float(self.current_pos[0])}
@@ -1269,9 +1295,6 @@ class _NativeEventReactiveSession:
             events_this_bar = tuple(self.events_by_bar.get(int(bar), self.empty_events))
         else:
             events_this_bar = self.empty_events
-        if not self.emit_context_margin:
-            init_margin = 0.0
-            maint_margin = 0.0
         # Construct the public dataclass directly. The timestamp descriptor
         # defers Pandas boxing, so an extra ``**kwargs`` factory layer would be
         # pure hot-path allocation with no compatibility benefit.
@@ -1395,7 +1418,7 @@ class _NativeEventReactiveSession:
             )
             self.online_score.last_observed_bar = int(bar)
 
-    def _apply_command(self, bar: int, command: OrderCommand) -> None:
+    def _apply_command(self, bar: int, command: OrderCommand, *, replacements=None, expected_target=None):
         if getattr(self, '_capacity_closeout', None) is not None:
             from ..core.capacity_closeout import REJECT_LATCHED_LIQUIDATION_V2
             self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
@@ -1431,7 +1454,10 @@ class _NativeEventReactiveSession:
                 self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_CLOSED_ORDER_GROUP)
                 return
             target = self._lookup_pending(command.target_order_id)
-            if target is None:
+            successor = self._lookup_pending(command.order_id) if expected_target is not None else None
+            if target is None or (expected_target is not None and (
+                target is not expected_target or self.liquidated or (successor is not None and successor is not target)
+            )):
                 self._event(
                     bar,
                     command,
@@ -1442,6 +1468,10 @@ class _NativeEventReactiveSession:
                 )
             else:
                 aliases = tuple(alias for alias in dict.fromkeys((*target.aliases, command.order_id)) if alias)
+                if self.chronology is not None:
+                    return self._place_order(
+                        bar, command, "replace", aliases=aliases, replacing=target, replacements=replacements,
+                    )
                 if self._parent_attachment_rejected(command, aliases):
                     self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
                                 reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
@@ -1536,6 +1566,8 @@ class _NativeEventReactiveSession:
 
     def _place_order(
         self, bar: int, command: OrderCommand, event_name: str, *, aliases: tuple[str, ...] = (),
+        replacing: Optional[_ReactiveOrderState] = None,
+        replacements=None,
     ) -> Optional[_ReactiveOrderState]:
         if command.symbol is None or command.symbol not in self.symbol_to_col:
             self._event(bar, command, "reject", ORDER_STATUS_REJECTED)
@@ -1545,7 +1577,7 @@ class _NativeEventReactiveSession:
             self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_CLOSED_ORDER_GROUP)
             return None
         from .actual_fill_group import admits_place,REJECT_ADAPTIVE_GROUP_CONFLICT
-        if not admits_place(self,command):
+        if not admits_place(self,command,retiring=replacing):
             self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_ADAPTIVE_GROUP_CONFLICT)
             return None
         from .owned_protection import admits as admits_owned
@@ -1554,25 +1586,33 @@ class _NativeEventReactiveSession:
             return None
         aliases = tuple(alias for alias in dict.fromkeys((*aliases, command.order_id)) if alias)
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
-            if command.oco_group_id and any(self._is_pending(s) and
-                    s.command.oco_group_id==command.oco_group_id and
-                    s.command.strategy_id!=command.strategy_id for s in self.pending):
-                self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=11)
-                return None
             if len(self.inventory_order_owners)+len(aliases)>self.strategy_inventory.limit:
                 raise ValueError('strategy inventory order owner capacity exceeded before placement')
         if self._parent_attachment_rejected(command, aliases):
             self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
                         reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
             return None
+        parent = self.parent_outcomes.lookup(command.parent_order_id)
+        late_activation = (command.activation_policy is not OrderActivationPolicy.IMMEDIATE
+                           and parent is not None and self._parent_eligible(command, parent))
+        if replacing is not None:
+            active_at_submission = command.activation_policy is OrderActivationPolicy.IMMEDIATE or late_activation
+            symbol = self.symbol_to_col[command.symbol]
+            if active_at_submission and replacement_is_due(self, command, symbol):
+                if replacements is not None:
+                    replacements.append((self.command_seq, command, replacing))
+                    return None
+                reason = replacement_reject_reason(self, bar, command, symbol)
+                if reason != REJECT_NONE:
+                    self._event(bar, command, "reject", ORDER_STATUS_REJECTED,
+                                target_order_id=command.target_order_id, reject_code=reason)
+                    return None
+            self._cancel_state(bar, replacing, "replace", ORDER_STATUS_CANCELED, command)
         admits_place(self,command,commit=True)
         admits_owned(self,command,commit=True)
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
             for alias in aliases:
                 self.inventory_order_owners[alias]=command.strategy_id
-        parent = self.parent_outcomes.lookup(command.parent_order_id)
-        late_activation = (command.activation_policy is not OrderActivationPolicy.IMMEDIATE
-                           and parent is not None and self._parent_eligible(command, parent))
         # V4 cancel scopes can match campaign/cycle/level metadata. Retention
         # must not strip facts that participate in financial order selection.
         stored_command = (_compact_score_command(command)
@@ -1597,8 +1637,9 @@ class _NativeEventReactiveSession:
             self.id_to_order[alias] = state
         if command.parent_order_id and state.waiting_parent:
             self.children_by_parent_id.setdefault(command.parent_order_id, []).append(state)
-        if command.oco_group_id:
-            self.members_by_oco_group.setdefault(command.oco_group_id, []).append(state)
+        group = self._oco_key(command)
+        if group is not None:
+            self.members_by_oco_group.setdefault(group, []).append(state)
         if command.expires_at is not None and self.chronology is None:
             expiry_bar = max(self._expiry_bar(command.expires_at), int(bar) + 1)
             if self.window.start <= expiry_bar < self.window.end:
@@ -1613,13 +1654,28 @@ class _NativeEventReactiveSession:
             synchronize(self,bar)
         return state
 
-    def _match_orders(self, bar: int) -> None:
+    def _match_orders(self, bar: int, *, replacements=()) -> None:
         matching_queue = [state for state in self.pending if state.active and state.status == ORDER_STATUS_PENDING]
+        observed = self.market_arrays.observed_close
+        submitted_count = len(matching_queue)
+        staged = iter(replacements)
+        replacement = next(staged, None)
         cursor = 0
-        while cursor < len(matching_queue):
-            state = matching_queue[cursor]
-            cursor += 1
+        while cursor < len(matching_queue) or replacement is not None:
+            if replacement is not None and (cursor >= submitted_count or replacement[0] <= matching_queue[cursor].command_index):
+                _, command, target = replacement
+                replacement = next(staged, None)
+                state = apply_ingress_command(self, bar, command, expected_target=target)
+                if state is None:
+                    continue
+            else:
+                state = matching_queue[cursor]
+                cursor += 1
             if not state.active or state.status != ORDER_STATUS_PENDING:
+                continue
+            if observed is not None and not observed[bar, state.symbol_col]:
+                if state.command.tif not in (TimeInForce.GTC, TimeInForce.GTD):
+                    self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, state.command)
                 continue
             if state.command.portfolio_target is not None:
                 from .portfolio_target import resolve
@@ -1721,10 +1777,11 @@ class _NativeEventReactiveSession:
                 allows_fill = margin_allows_fill(self, bar, state.symbol_col, delta, float(exec_price),
                                                   fee_cost, reducing)
             else:
-                required, cur_im = self._margin_required(bar, state.symbol_col, delta, float(exec_price), fee_cost)
+                required, cur_im, cur_mm = self._margin_required(bar, state.symbol_col, delta, float(exec_price), fee_cost)
                 allows_fill = _event_margin_allows_fill(
                     command.reduce_only, self.current_pos[state.symbol_col], delta,
                     self.equity, cur_im, required, close, float(exec_price), cs, fee_cost,
+                    cur_mm, self.maintenance_ratio,
                 )
             if not allows_fill:
                 state.status = ORDER_STATUS_REJECTED
@@ -1757,6 +1814,10 @@ class _NativeEventReactiveSession:
                 self._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,command)
             if self.chronology is not None and check_risk(self, bar, LIQ_AFTER_ORDER):
                 break
+        while replacement is not None:
+            _, command, target = replacement
+            apply_ingress_command(self, bar, command, expected_target=target)
+            replacement = next(staged, None)
         from .owned_protection import synchronize
         synchronize(self,bar)
 
@@ -1794,18 +1855,24 @@ class _NativeEventReactiveSession:
         if (filled.command.owned_protection is not None and filled.command.reduce_only
                 and self.strategy_inventory.quantity(filled.command.strategy_id,filled.symbol_col)!=0):
             return
-        group = filled.command.oco_group_id
-        if not group:
+        group = self._oco_key(filled.command)
+        if group is None:
             return
         siblings = self.members_by_oco_group.get(group, ())
         for sibling in tuple(siblings):
             if sibling is filled:
                 continue
-            if self._is_pending(sibling) and sibling.command.oco_group_id == group:
+            if self._is_pending(sibling):
                 self._cancel_state(bar, sibling, "cancel", ORDER_STATUS_CANCELED, filled.command)
         self.members_by_oco_group[group] = [sibling for sibling in siblings if self._is_pending(sibling)]
         if not self.members_by_oco_group[group]:
             self.members_by_oco_group.pop(group, None)
+
+    def _oco_key(self, command: OrderCommand) -> Optional[tuple[Optional[str], str]]:
+        if not command.oco_group_id:
+            return None
+        owner = command.strategy_id if self.strategy_inventory is not None and self.strategy_inventory.enabled else None
+        return owner, command.oco_group_id
 
     def _expire_orders(self, bar: int) -> None:
         for state in tuple(self.expiry_by_bar.pop(int(bar), ())):
@@ -1865,8 +1932,11 @@ class _NativeEventReactiveSession:
         if self.chronology is not None:
             subject = command.order_id if event_name == "activate" else target_order_id or related_order_id or command.order_id
             target = self.id_to_order.get(subject)
-            if event_name == "reject" and command.action not in {OrderAction.PLACE, OrderAction.REPLACE}:
-                subject, lifecycle_status = None, "COMMAND_REJECTED"
+            if event_name == "reject":
+                if command.action in {OrderAction.PLACE, OrderAction.REPLACE}:
+                    subject, lifecycle_status = command.order_id, "REJECTED"
+                else:
+                    subject, lifecycle_status = None, "COMMAND_REJECTED"
             elif event_name in {"expire", "liquidate"}:
                 lifecycle_status = "EXPIRED" if event_name == "expire" else "LIQUIDATED"
             elif target is not None:
@@ -1894,6 +1964,8 @@ class _NativeEventReactiveSession:
                 chronology_detail['reject_reason']='CAPACITY_FILL_BELOW_MINIMUM_QUANTITY'
             if reject_code == 14:
                 chronology_detail['reject_reason']='LIQUIDATION_LATCHED_ORDINARY_EXECUTION_DISABLED'
+            if reject_code == REJECT_FOK_INSUFFICIENT_QUANTITY:
+                chronology_detail["reject_reason"] = "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"
             if reject_code == REJECT_INVALID_AMEND:
                 chronology_detail['reject_reason']='INVALID_REQUESTED_QUANTITY_AMENDMENT'
             if event_name == 'amend' and target is not None:
@@ -1962,8 +2034,8 @@ class _NativeEventReactiveSession:
                 self.children_by_parent_id[parent_id] = children
             else:
                 self.children_by_parent_id.pop(parent_id, None)
-        group = state.command.oco_group_id
-        if group and group in self.members_by_oco_group:
+        group = self._oco_key(state.command)
+        if group is not None and group in self.members_by_oco_group:
             members = [member for member in self.members_by_oco_group[group] if member is not state and self._is_pending(member)]
             if members:
                 self.members_by_oco_group[group] = members
@@ -2044,8 +2116,10 @@ class _NativeEventReactiveSession:
     def _close_margin(self, bar: int) -> tuple[float, float]:
         return self._refresh_close_margin(bar)
 
-    def _margin_required(self, bar: int, sym: int, delta: float, exec_price: float, fee_cost: float) -> tuple[float, float]:
-        cur_im, _ = self._refresh_close_margin(bar)
+    def _margin_required(
+        self, bar: int, sym: int, delta: float, exec_price: float, fee_cost: float,
+    ) -> tuple[float, float, float]:
+        cur_im, cur_mm = self._refresh_close_margin(bar)
         close = float(self.market_arrays.closes[bar, sym] if self._chronology_prices is None else self._chronology_prices[sym])
         old_im = abs(self.current_pos[sym]) * close * self.contract_sizes[sym] / self.leverages[sym]
         new_im = abs(self.current_pos[sym] + delta) * exec_price * self.contract_sizes[sym] / self.leverages[sym]
@@ -2053,7 +2127,7 @@ class _NativeEventReactiveSession:
         margin_delta = new_im - old_im
         if margin_delta > 0.0:
             required += margin_delta
-        return float(required), float(cur_im)
+        return float(required), float(cur_im), float(cur_mm)
 
     def _liquidated_intrabar(self, bar: int) -> bool:
         worst_equity = self.equity
@@ -2395,27 +2469,7 @@ class NativeEventBackend:
     def _reactive_market_cache_key(kwargs) -> tuple[str, ...]:
         """Content key for immutable market ownership; never object identity."""
 
-        market_arrays = kwargs["market_arrays"]
-        digest = hashlib.sha256()
-        for array in (
-            market_arrays.idx.asi8,
-            kwargs["opens_arr"],
-            market_arrays.highs,
-            market_arrays.lows,
-            market_arrays.closes,
-            kwargs["volumes_arr"],
-            market_arrays.funding,
-            market_arrays.is_funding_bar,
-        ):
-            contiguous = np.ascontiguousarray(array)
-            digest.update(str(contiguous.dtype).encode("ascii"))
-            digest.update(str(contiguous.shape).encode("ascii"))
-            digest.update(contiguous.tobytes())
-        return (
-            "reactive-market-v2",
-            str(market_arrays.signature),
-            digest.hexdigest(),
-        )
+        return native_market_core_key(kwargs["market_arrays"], kwargs["opens_arr"], kwargs["volumes_arr"])
 
     @staticmethod
     def _reactive_market_bytes(kwargs) -> int:
@@ -3204,8 +3258,10 @@ class NativeEventBackend:
         closes: Dict[str, pd.Series],
         highs: Optional[Dict[str, pd.Series]] = None,
         lows: Optional[Dict[str, pd.Series]] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         symbols: Optional[Sequence[str]] = None,
+        *,
+        _funding_frames=None,
     ) -> PreparedMarketArrays:
         """
         Normalize OHLC/funding inputs into immutable ndarray-backed market arrays.
@@ -3217,17 +3273,11 @@ class NativeEventBackend:
         """
         idx = validate_datetime(datetime_index)
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
-        close_dict = align_series(closes, symbol_list, idx)
-        high_dict = align_series(highs, symbol_list, idx, fallback=close_dict)
-        low_dict = align_series(lows, symbol_list, idx, fallback=close_dict)
-        funding_dict = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbol_list, idx)
-        prepared = build_market_arrays(
-            symbols=symbol_list,
-            idx=idx,
-            closes_dict=close_dict,
-            highs_dict=high_dict,
-            lows_dict=low_dict,
-            funding_dict=funding_dict,
+        from ..preparation.native_event import build_event_market_with_funding
+
+        prepared = build_event_market_with_funding(
+            symbol_list, idx, closes, highs, lows, funding_rate=funding_rate,
+            use_funding=self.config.use_funding, funding_frames=_funding_frames,
         )
         native_bytes = sum(
             int(value.nbytes)
@@ -3237,7 +3287,10 @@ class NativeEventBackend:
                 prepared.closes,
                 prepared.funding,
                 prepared.is_funding_bar,
+                prepared.observed_close,
+                prepared.observed_hlc,
             )
+            if value is not None
         )
         self.config.runtime_budget.require_preflight(
             bars=len(idx),
@@ -3245,6 +3298,26 @@ class NativeEventBackend:
             native_memory_bytes=native_bytes,
         )
         return prepared
+
+    def _bind_raw_prepared_market(self, market, idx, symbols, closes, highs, lows, funding_rate):
+        from ..preparation.native_event import _requested_funding_mask, build_event_market_with_funding
+
+        if not closes:
+            funding, events = None, None
+            if funding_rate is not None:
+                effective = funding_rate if self.config.use_funding else 0.0
+                funding = prepare_funding(effective, symbols, idx)
+                events, _ = _requested_funding_mask(effective, symbols, idx)
+            require_matching_prepared_overlay(
+                market, highs=highs, lows=lows, funding=funding, funding_event_mask=events,
+            )
+            return
+        observed = build_event_market_with_funding(
+            symbols, idx, closes, highs, lows, funding_rate=funding_rate, use_funding=self.config.use_funding,
+        )
+        require_matching_prepared_market(
+            market, observed, highs=highs is not None, lows=lows is not None, funding=funding_rate is not None,
+        )
 
     def prepare_rust_batched_runner(
         self,
@@ -3272,6 +3345,8 @@ class NativeEventBackend:
         tape once and pass it to the typed score/compact/audit runner. ABI 0.5
         is the default; ``native_static_abi='0.4_compat'`` remains an explicit
         rollback setting inherited from this backend configuration.
+        Explicit market-core reuse requires a core from this backend's
+        cache with the same observed market and symbol order.
         """
         if self.config.execution.min_order_notional > 0.0:
             raise NotImplementedError("prepared batched runner cannot enforce min_order_notional; use run_order_commands with constraints")
@@ -3319,6 +3394,7 @@ class NativeEventBackend:
             opens_arr=opens_arr,
             event_contract=clock,
             prepared_market_core=prepared_market_core,
+            _prepared_market_cache=self._rust_prepared_market_cores,
             native_static_abi=self.config.native_static_abi,
             native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
         )
@@ -3462,7 +3538,7 @@ class NativeEventBackend:
         closes: Dict[str, pd.Series],
         highs: Optional[Dict[str, pd.Series]] = None,
         lows: Optional[Dict[str, pd.Series]] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         contract_size: Union[float, Dict[str, float]] = 1.0,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         fee_rate: Optional[Union[float, Dict[str, float]]] = None,
@@ -3528,6 +3604,8 @@ class NativeEventBackend:
                         market_arrays.closes,
                         market_arrays.funding,
                         market_arrays.is_funding_bar,
+                        market_arrays.observed_close,
+                        market_arrays.observed_hlc,
                     )
                 )
             )
@@ -3561,7 +3639,7 @@ class NativeEventBackend:
         sink = self.config.audit_sink if audit_sink is None else _normalize_native_event_audit_sink(audit_sink)
         sink_path = self.config.audit_sink_path if audit_sink_path is None else audit_sink_path
         if symbols is None:
-            symbol_list = list(closes.keys())
+            symbol_list = list(market_arrays.symbols if market_arrays is not None and not closes else closes)
         else:
             symbol_list = list(symbols)
 
@@ -3603,15 +3681,17 @@ class NativeEventBackend:
             configured_fee = self.config.fee_rate if fee_rate is None else fee_rate
             fee_rates = self._per_symbol_array(configured_fee, symbol_list, default=0.0)
 
+        if chronology is not None and (market_arrays is None
+                                      or (_prepared_opens_arr is None and closes and highs and lows)):
+            chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
+        bind_raw_market = market_arrays is not None and _prepared_opens_arr is None
         if market_arrays is None:
-            if chronology is not None:
-                chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
                 closes=closes,
                 highs=highs,
                 lows=lows,
-                funding_rate=funding_rate,
+                funding_rate=0.0 if funding_rate is None else funding_rate,
                 symbols=symbol_list,
             )
         elif market_arrays.signature != self._market_signature(idx, symbol_list):
@@ -3655,6 +3735,9 @@ class NativeEventBackend:
             for values in (constraints.qty_step, constraints.min_qty, constraints.min_notional):
                 if np.shape(values) != (len(symbol_list),) or not np.isfinite(values).all() or np.any(values < 0):
                     raise ValueError("chronological quantity constraints require aligned finite nonnegative values")
+        if bind_raw_market:
+            self._bind_raw_prepared_market(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
+
         required = {
             "native_event_v2_full_contract",
             "native_event_v2_multisymbol",
@@ -3670,6 +3753,8 @@ class NativeEventBackend:
         if chronology is not None:
             required.update(_CHRONOLOGY_RUST_CAPABILITIES)
             required.add("native_event_chronological_batch_v1")
+            if requires_fok_replace_capability(command_rows):
+                required.add(FOK_REPLACE_CAPABILITY)
         static_selection = resolve_native_event_backend(
             requested=self.config.native_backend,
             backend_policy=self.config.backend_policy,
@@ -3695,6 +3780,11 @@ class NativeEventBackend:
                 raise NativeEventRustBackendError(
                     "native_backend='rust' requires full-contract capabilities: " + ", ".join(missing)
                 )
+        if compiled_commands is not None and chronology is None:
+            if not isinstance(compiled_commands, CompiledOrderCommandArrays):
+                raise TypeError("compiled commands require CompiledOrderCommandArrays")
+            compiled_commands = require_compiled_tape_source(compiled_commands, command_rows, idx, symbol_list)
+
         effective_commands, quantity_preflight = self._apply_command_quantity_constraints(
             idx=idx,
             commands=command_rows,
@@ -3705,6 +3795,9 @@ class NativeEventBackend:
             defer_notional=chronology is not None,
         )
         if quantity_preflight["changed_count"] or quantity_preflight["dropped_count"]:
+            if chronology is not None:
+                from ..core.order_compiler import validate_v4_effective_labels
+                validate_v4_effective_labels(chronology, idx, command_rows)
             compiled_commands = None
             commands = tuple(effective_commands)
         else:
@@ -3898,7 +3991,7 @@ class NativeEventBackend:
 
                 attach_native_accounting_audit(result, contract_sizes=contract_sizes)
                 attach_canonical_execution_trace(result)
-            return result
+            return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
 
         ambiguity_evaluated = np.zeros(compiled_commands.n_commands, dtype=bool) if plan.keep_command_terminal_state else None
         ambiguity_first_bar = np.full(compiled_commands.n_commands, -1, dtype=np.int64) if plan.keep_command_terminal_state else None
@@ -3978,6 +4071,7 @@ class NativeEventBackend:
             ambiguity_evaluated=ambiguity_evaluated,
             ambiguity_first_bar=ambiguity_first_bar,
             ambiguity_first_code=ambiguity_first_code,
+            tradable=market_arrays.observed_close,
         )
         engine_finished_ns = perf_counter_ns() if diagnostics_requested else 0
 
@@ -4211,18 +4305,18 @@ class NativeEventBackend:
 
             attach_native_accounting_audit(result, contract_sizes=contract_sizes)
             attach_canonical_execution_trace(result)
-        return result
+        return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
 
     def run_strategy(
         self,
         datetime_index: Union[pd.DatetimeIndex, pd.Series],
         strategy,
-        closes: Dict[str, pd.Series],
+        closes: Optional[Dict[str, pd.Series]],
         highs: Optional[Dict[str, pd.Series]] = None,
         lows: Optional[Dict[str, pd.Series]] = None,
         opens: Optional[Dict[str, pd.Series]] = None,
         volumes: Optional[Dict[str, pd.Series]] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         contract_size: Union[float, Dict[str, float]] = 1.0,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         fee_rate: Optional[Union[float, Dict[str, float]]] = None,
@@ -4253,6 +4347,7 @@ class NativeEventBackend:
         _prepared_reactive_market_binding: object | None = None,
         _metric_witness_trading_days: int | None = None,
         _metric_witness_control=None,
+        _funding_frames=None,
     ) -> Union[BacktestResultV2, NativeEventScoreResult]:
         """
         Run a reactive strategy against its declared lifecycle semantics.
@@ -4260,6 +4355,8 @@ class NativeEventBackend:
         Strategy callbacks observe post-bar engine state and may emit commands
         for the next bar. ``replay_certified`` remains the explicit oracle
         mode; ordinary single-pass runs report from their primary engine.
+        Raw observations supplied alongside a prepared snapshot must agree
+        with it. Omitted observations use the prepared snapshot.
         """
         run_started_ns = perf_counter_ns()
         self._runtime_safe_point(started_ns=run_started_ns)
@@ -4308,63 +4405,6 @@ class NativeEventBackend:
             validate_sink(level, self.config.audit_sink if audit_sink is None else _normalize_native_event_audit_sink(audit_sink),
                 self.config.audit_sink_path if audit_sink_path is None else audit_sink_path)
 
-        strategy_prepare_started_ns = perf_counter_ns()
-        strategy_adapter = PreparedStrategyAdapter.prepare(strategy)
-        strategy_prepare_ns = perf_counter_ns() - strategy_prepare_started_ns
-        if not _return_score:
-            # Keep public accounting/report retention stable while deriving
-            # ephemeral callback payloads exclusively from the declared
-            # strategy contract.  This avoids retaining active-order snapshots
-            # for numeric strategies that never inspect them. Audit is the
-            # deliberate exception: it requests a full active-order artifact,
-            # so its terminal report remains complete.
-            score_requirements = NativeEventScoreRequirements.from_strategy(
-                strategy,
-                base=NativeEventScoreRequirements.public_reactive_contract(plan),
-            )
-            score_requirements = replace(
-                score_requirements,
-                need_context_active_orders=bool(strategy_adapter.requirements.active_orders != "none"),
-            )
-        planning_started_ns = perf_counter_ns()
-        planned_symbols = tuple(symbols or tuple(closes.keys()))
-        execution_plan = resolve_execution_plan(
-            BacktestRequest(
-                endpoint_mode="native_event_strategy",
-                input_mode="strategy",
-                requested_backend=backend_selection.requested,
-                backend_policy=self.config.backend_policy or "certified_only",
-                execution_contract_id=require_active_event_clock_contract(self.config.execution_contract).contract_id,
-                strategy_mode=StrategyMode.PYTHON_CALLBACK_COMPAT,
-                workload=WorkloadClass.PYTHON_CALLBACK,
-                profile=RunProfile(level),
-                report_level=level,
-                audit_sink=self.config.audit_sink if audit_sink is None else str(audit_sink),
-                symbols=planned_symbols,
-                trace_requested=level == "audit",
-                public_result=not _return_score,
-                declared_strategy_requirements=bool(
-                    hasattr(strategy, "quantbt_requirements")
-                    or hasattr(strategy, "native_context_requirements")
-                ),
-                required_capabilities=(
-                    _CHRONOLOGY_RUST_CAPABILITIES
-                    if self.config.chronology is not None
-                    else (
-                        ("native_event_v2_full_contract",)
-                        if backend_selection.extension.capabilities.get("native_event_v2_full_contract", False)
-                        else ()
-                    )
-                ),
-                metadata=(
-                    ("context_mode", strategy_adapter.requirements.context_mode),
-                    ("strategy_id", strategy_adapter.strategy_id),
-                ) + (() if self.config.native_order_ambiguity_capture_limit is None else
-                    (("native_order_ambiguity_capture_v1", {"limit": self.config.native_order_ambiguity_capture_limit}),)),
-            )
-        )
-        planning_ns = perf_counter_ns() - planning_started_ns
-
         market_prepare_started_ns = perf_counter_ns()
         # A prepared runner may prove that this exact immutable market clock
         # was validated once already.  It is a private, owner-token-bound fast
@@ -4397,10 +4437,18 @@ class NativeEventBackend:
                 "public result runs must use one explicit cold segment"
             )
         clock = require_active_event_clock_contract(self.config.execution_contract)
-        symbol_list = list(symbols) if symbols is not None else list(closes.keys())
+        if symbols is not None:
+            symbol_list = list(symbols)
+        elif closes:
+            symbol_list = list(closes)
+        elif market_arrays is not None:
+            symbol_list = list(market_arrays.symbols)
+        else:
+            raise ValueError("native-event strategy requires closes or prepared market arrays")
+        chronology = self.config.chronology
         if market_arrays is None:
-            if self.config.chronology is not None:
-                self.config.chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
+            if chronology is not None:
+                chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
                 closes=closes,
@@ -4408,26 +4456,51 @@ class NativeEventBackend:
                 lows=lows,
                 funding_rate=funding_rate,
                 symbols=symbol_list,
+                _funding_frames=_funding_frames,
             )
-        elif market_arrays.signature != self._market_signature(idx, symbol_list):
-            raise ValueError("prepared market arrays do not match datetime_index/symbols")
-        if opens_arr is None:
-            if self.config.chronology is not None:
-                self.config.chronology.validate_open_source(idx, symbol_list, opens)
-            if opens is None and clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
-                raise ValueError(
-                    f"{clock.contract_id} requires explicit open prices; "
-                    "pass opens={symbol: series} or prepared opens_arr"
-                )
-            open_dict = align_series(opens, symbol_list, idx, fallback=align_series(closes, symbol_list, idx))
-            opens_arr = np.ascontiguousarray(np.column_stack([open_dict[s].to_numpy(dtype=np.float64) for s in symbol_list]))
         else:
-            opens_arr = np.ascontiguousarray(opens_arr, dtype=np.float64)
-        if volumes_arr is None:
-            volume_dict = align_series(volumes, symbol_list, idx, fallback={s: pd.Series(0.0, index=idx) for s in symbol_list})
-            volumes_arr = np.ascontiguousarray(np.column_stack([volume_dict[s].to_numpy(dtype=np.float64) for s in symbol_list]))
+            if market_arrays.signature != self._market_signature(idx, symbol_list):
+                raise ValueError("prepared market arrays do not match datetime_index/symbols")
+            if chronology is not None and closes and highs and lows and opens is not None:
+                chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
+            if closes or highs is not None or lows is not None or funding_rate is not None:
+                self._bind_raw_prepared_market(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
+
+        if opens is None:
+            if opens_arr is None:
+                if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
+                    raise ValueError(
+                        f"{clock.contract_id} requires explicit open prices; "
+                        "pass opens={symbol: series} or prepared opens_arr"
+                    )
+                opens_arr = market_arrays.closes
         else:
-            volumes_arr = np.ascontiguousarray(volumes_arr, dtype=np.float64)
+            if chronology is not None:
+                chronology.validate_open_source(idx, symbol_list, opens)
+            fallback = (
+                align_series(closes, symbol_list, idx) if closes else
+                {symbol: pd.Series(market_arrays.closes[:, col], index=idx) for col, symbol in enumerate(symbol_list)}
+            )
+            open_map = align_series(opens, symbol_list, idx, fallback=fallback)
+            raw_opens = np.column_stack([open_map[s].to_numpy(dtype=np.float64) for s in symbol_list])
+            if opens_arr is not None and not np.array_equal(opens_arr, raw_opens, equal_nan=True):
+                raise ValueError("prepared opens array contradicts raw market data (opens)")
+            opens_arr = raw_opens
+
+        if volumes is None:
+            if volumes_arr is None:
+                volumes_arr = np.zeros_like(market_arrays.closes)
+        else:
+            volume_map = align_series(
+                volumes, symbol_list, idx,
+                fallback={symbol: pd.Series(0.0, index=idx) for symbol in symbol_list},
+            )
+            raw_volumes = np.column_stack([volume_map[s].to_numpy(dtype=np.float64) for s in symbol_list])
+            if volumes_arr is not None and not np.array_equal(volumes_arr, raw_volumes, equal_nan=True):
+                raise ValueError("prepared volumes array contradicts raw market data (volumes)")
+            volumes_arr = raw_volumes
+        opens_arr = np.ascontiguousarray(opens_arr, dtype=np.float64)
+        volumes_arr = np.ascontiguousarray(volumes_arr, dtype=np.float64)
         if opens_arr.shape != market_arrays.closes.shape or volumes_arr.shape != market_arrays.closes.shape:
             raise ValueError("prepared opens/volumes arrays must match market array shape")
         if self.config.chronology is not None:
@@ -4443,6 +4516,62 @@ class NativeEventBackend:
             volumes_arr=volumes_arr,
         )
         market_prepare_ns = perf_counter_ns() - market_prepare_started_ns
+
+        strategy_prepare_started_ns = perf_counter_ns()
+        strategy_adapter = PreparedStrategyAdapter.prepare(strategy)
+        strategy_prepare_ns = perf_counter_ns() - strategy_prepare_started_ns
+        if not _return_score:
+            # Keep public accounting/report retention stable while deriving
+            # ephemeral callback payloads exclusively from the declared
+            # strategy contract.  This avoids retaining active-order snapshots
+            # for numeric strategies that never inspect them. Audit is the
+            # deliberate exception: it requests a full active-order artifact,
+            # so its terminal report remains complete.
+            score_requirements = NativeEventScoreRequirements.from_strategy(
+                strategy,
+                base=NativeEventScoreRequirements.public_reactive_contract(plan),
+            )
+            score_requirements = replace(
+                score_requirements,
+                need_context_active_orders=bool(strategy_adapter.requirements.active_orders != "none"),
+            )
+        planning_started_ns = perf_counter_ns()
+        execution_plan = resolve_execution_plan(
+            BacktestRequest(
+                endpoint_mode="native_event_strategy",
+                input_mode="strategy",
+                requested_backend=backend_selection.requested,
+                backend_policy=self.config.backend_policy or "certified_only",
+                execution_contract_id=require_active_event_clock_contract(self.config.execution_contract).contract_id,
+                strategy_mode=StrategyMode.PYTHON_CALLBACK_COMPAT,
+                workload=WorkloadClass.PYTHON_CALLBACK,
+                profile=RunProfile(level),
+                report_level=level,
+                audit_sink=self.config.audit_sink if audit_sink is None else str(audit_sink),
+                symbols=tuple(symbol_list),
+                trace_requested=level == "audit",
+                public_result=not _return_score,
+                declared_strategy_requirements=bool(
+                    hasattr(strategy, "quantbt_requirements")
+                    or hasattr(strategy, "native_context_requirements")
+                ),
+                required_capabilities=(
+                    _CHRONOLOGY_RUST_CAPABILITIES
+                    if self.config.chronology is not None
+                    else (
+                        ("native_event_v2_full_contract",)
+                        if backend_selection.extension.capabilities.get("native_event_v2_full_contract", False)
+                        else ()
+                    )
+                ),
+                metadata=(
+                    ("context_mode", strategy_adapter.requirements.context_mode),
+                    ("strategy_id", strategy_adapter.strategy_id),
+                ) + (() if self.config.native_order_ambiguity_capture_limit is None else
+                    (("native_order_ambiguity_capture_v1", {"limit": self.config.native_order_ambiguity_capture_limit}),)),
+            )
+        )
+        planning_ns = perf_counter_ns() - planning_started_ns
 
         contract_sizes = self._per_symbol_array(contract_size, symbol_list, default=1.0, positive=True)
         constraints = self._quantity_constraints(
@@ -4643,10 +4772,16 @@ class NativeEventBackend:
         command_compile_ns = 0
         ignored_commands_after_end = 0
         quantity_preflight_summary = {"changed_count": 0, "dropped_count": 0, "dropped_orders": []}
+        provenance_batches = [] if (
+            self.config.chronology is not None and plan.keep_command_tape and not _return_score
+            and strategy_adapter.requirements.context_mode == "compatibility"
+        ) else None
 
         def record_scheduled(
             commands: Sequence[OrderCommand] = (),
             *,
+            callback: str,
+            effective_bar: int,
             count: Optional[int] = None,
             order_count: Optional[int] = None,
         ) -> None:
@@ -4665,6 +4800,12 @@ class NativeEventBackend:
             emitted_executable_command_count += command_count
             emitted_order_count += new_order_count
             if not _return_score:
+                if provenance_batches is not None and commands:
+                    start = len(emitted)
+                    provenance_batches.append((
+                        callback, int(idx[effective_bar - 1].value), int(idx[effective_bar].value),
+                        start, start + len(commands),
+                    ))
                 emitted.extend(commands)
                 emitted_audit_tape.extend(commands)
 
@@ -4734,6 +4875,8 @@ class NativeEventBackend:
         def schedule_reactive_batch(
             commands,
             effective_bar: int,
+            *,
+            callback: str = "on_bar_close",
         ) -> tuple[tuple[OrderCommand, ...], int]:
             nonlocal command_compile_ns
             compile_started_ns = perf_counter_ns()
@@ -4793,6 +4936,8 @@ class NativeEventBackend:
                 )
                 record_scheduled(
                     materialized,
+                    callback=callback,
+                    effective_bar=effective_bar,
                     count=len(commands),
                     order_count=numeric_order_count,
                 )
@@ -4814,10 +4959,12 @@ class NativeEventBackend:
                 emitted_order_ids=emitted_order_ids,
             )
             if scheduled:
-                from ..core.order_group_policy import validate_fill_group_commands
+                from ..core.order_group_policy import require_explicit_linked_oco_model, validate_fill_group_commands
+                if self.config._require_explicit_linked_oco:
+                    require_explicit_linked_oco_model(scheduled)
                 validate_fill_group_commands(scheduled,self.config.chronology,
                     self.config.native_backend,self.config.reactive_runtime)
-                record_scheduled(scheduled)
+                record_scheduled(scheduled, callback=callback, effective_bar=effective_bar)
                 session.schedule(effective_bar, quantize_reactive_schedule(scheduled))
             command_compile_ns += perf_counter_ns() - compile_started_ns
             return scheduled, ignored
@@ -4846,7 +4993,7 @@ class NativeEventBackend:
                 score_start_bar,
                 context=initial_context,
             )
-            scheduled, ignored = schedule_reactive_batch(initial_commands, score_start_bar + 1)
+            scheduled, ignored = schedule_reactive_batch(initial_commands, score_start_bar + 1, callback="initialize")
             ignored_commands_after_end += ignored
             if ignored:
                 record_outside_tape(
@@ -5003,10 +5150,7 @@ class NativeEventBackend:
             replay_result = self.run_order_commands(
                 datetime_index=idx,
                 commands=tuple(emitted),
-                closes=closes,
-                highs=highs,
-                lows=lows,
-                funding_rate=funding_rate,
+                closes={},
                 contract_size=contract_size,
                 leverage=leverage,
                 fee_rate=fee_rate,
@@ -5021,7 +5165,7 @@ class NativeEventBackend:
                 report_level=level,
                 audit_sink=audit_sink,
                 audit_sink_path=audit_sink_path,
-                opens=opens,
+                _prepared_opens_arr=opens_arr,
                 execution_contract=clock,
                 _force_python_backend=True,
             )
@@ -5116,6 +5260,16 @@ class NativeEventBackend:
                 "strategy_projection_fingerprint": execution_plan.projection_fingerprint,
             }
         )
+        if provenance_batches is not None:
+            from .native_event_chronological_tape import callback_tape_provenance
+            from ..core.wfo_contracts import strategy_fingerprint
+
+            final_result.metadata["chronological_command_provenance_v1"] = callback_tape_provenance(
+                chronology=self.config.chronology, idx=idx, symbols=symbol_list,
+                commands=emitted, batches=provenance_batches,
+                producer={"strategy_id": strategy_adapter.strategy_id,
+                          "strategy_fingerprint": strategy_fingerprint(type(strategy))},
+            )
         observability["oracle_verify_ns"] = int(oracle_verify_ns)
         if replay_result is not None:
             final_result.metadata["single_pass_replay_certified"] = True
@@ -5389,6 +5543,9 @@ class NativeEventBackend:
                 metadata=metadata,
             )
 
+        compiled_commands = bind_compiled_command_tape(
+            compiled_commands, idx, market_arrays.signature, symbol_list,
+        )
         requirements = NativeEventScoreRequirements(
             need_trade_stats=True,
             need_context_fills=False,
@@ -5458,7 +5615,7 @@ class NativeEventBackend:
         closes: Dict[str, pd.Series],
         highs: Optional[Dict[str, pd.Series]] = None,
         lows: Optional[Dict[str, pd.Series]] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         contract_size: Union[float, Dict[str, float]] = 1.0,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         fee_rate: Optional[Union[float, Dict[str, float]]] = None,
@@ -5472,13 +5629,16 @@ class NativeEventBackend:
         min_qty: Optional[Union[float, Dict[str, float]]] = None,
         min_notional: Optional[Union[float, Dict[str, float]]] = None,
         _retain_account_attribution: bool = False,
+        _market_target_units: Optional[Sequence[float]] = None,
     ) -> BacktestResultV2:
         self._reject_ambiguity_route("legacy OrderIntent execution")
         if require_active_event_clock_contract(self.config.execution_contract).contract_id != EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE:
             raise NotImplementedError("legacy OrderIntent execution does not implement the selected clock; "
                 "use the event_driven lifecycle facade with OrderCommand inputs for V3/V4")
         idx = validate_datetime(datetime_index)
-        symbol_list = symbols or list(closes.keys())
+        symbol_list = symbols or list(market_arrays.symbols if market_arrays is not None and not closes else closes)
+        if any(order.tif is TimeInForce.GTD for order in orders):
+            raise NotImplementedError("GTD requires an OrderCommand with an explicit expiry clock")
 
         if market_arrays is None:
             market_arrays = self.prepare_market_arrays(
@@ -5486,11 +5646,22 @@ class NativeEventBackend:
                 closes=closes,
                 highs=highs,
                 lows=lows,
-                funding_rate=funding_rate,
+                funding_rate=0.0 if funding_rate is None else funding_rate,
                 symbols=symbol_list,
             )
-        elif market_arrays.signature != self._market_signature(idx, symbol_list):
+        elif market_arrays.signature != self._market_signature(idx, symbol_list) or not market_arrays.idx.equals(idx):
             raise ValueError("prepared market arrays do not match datetime_index/symbols")
+        else:
+            self._bind_raw_prepared_market(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
+        tradable = build_tradable_matrix(None, idx, symbol_list, market_arrays.closes)
+        if market_arrays.observed_close is not None:
+            tradable &= market_arrays.observed_close
+        if tradable.all():
+            tradable = None
+            high_values, low_values = market_arrays.highs, market_arrays.lows
+        else:
+            high_values = np.where(tradable, market_arrays.highs, market_arrays.closes)
+            low_values = np.where(tradable, market_arrays.lows, market_arrays.closes)
 
         contract_sizes = self._per_symbol_array(contract_size, symbol_list, default=1.0, positive=True)
         constraints = self._quantity_constraints(
@@ -5502,19 +5673,30 @@ class NativeEventBackend:
             min_qty=min_qty,
             min_notional=min_notional,
         )
-        effective_orders, quantity_preflight = self._apply_order_quantity_constraints(
-            idx=idx,
-            orders=orders,
-            closes=market_arrays.closes,
-            symbol_list=symbol_list,
-            contract_sizes=contract_sizes,
-            constraints=constraints,
-        )
-        if quantity_preflight["changed_count"] or quantity_preflight["dropped_count"]:
-            compiled_orders = None
-            orders = tuple(effective_orders)
+        if compiled_orders is not None:
+            if not isinstance(compiled_orders, CompiledOrderArrays):
+                raise TypeError("compiled orders require CompiledOrderArrays")
+            compiled_orders = require_compiled_tape_source(compiled_orders, orders, idx, symbol_list)
+        if _market_target_units is None:
+            effective_orders, quantity_preflight = self._apply_order_quantity_constraints(
+                idx=idx,
+                orders=orders,
+                closes=market_arrays.closes,
+                symbol_list=symbol_list,
+                contract_sizes=contract_sizes,
+                constraints=constraints,
+            )
+            if quantity_preflight["changed_count"] or quantity_preflight["dropped_count"]:
+                compiled_orders = None
+                orders = tuple(effective_orders)
         else:
             effective_orders = tuple(orders)
+            if compiled_orders is not None or len(_market_target_units) != len(orders) or any(
+                order.order_type is not OrderType.MARKET for order in orders
+            ):
+                raise ValueError("market targets require one target per uncompiled market intent")
+            quantity_preflight = {"authority": "actual_market_delta", "changed_count": 0,
+                                  "dropped_count": 0, "dropped_orders": []}
 
         if compiled_orders is None:
             compiled_orders = self.compile_orders(datetime_index=idx, orders=effective_orders, symbols=symbol_list)
@@ -5524,6 +5706,17 @@ class NativeEventBackend:
         ):
             raise ValueError("compiled orders do not match prepared market arrays")
         n_orders = compiled_orders.n_orders
+        resolved_delta = None
+        market_targets = None
+        if _market_target_units is not None:
+            requested = np.asarray(_market_target_units, dtype=np.float64)[compiled_orders.original_index]
+            if not np.isfinite(requested).all():
+                raise ValueError("market target units must be finite")
+            market_targets = np.asarray([
+                quantize_signed_quantity(target, 1.0, qty_step=constraints.qty_step[col])
+                for target, col in zip(requested, compiled_orders.order_symbol)
+            ], dtype=np.float64)
+            resolved_delta = np.zeros(n_orders, dtype=np.float64)
         attribution = (np.zeros((len(idx), len(symbol_list), 4), dtype=np.float64)
                        if _retain_account_attribution else None)
         leverages = self._per_symbol_array(
@@ -5568,8 +5761,8 @@ class NativeEventBackend:
             order_qty=compiled_orders.order_qty,
             order_price=compiled_orders.order_price,
             order_tif=compiled_orders.order_tif,
-            highs=market_arrays.highs,
-            lows=market_arrays.lows,
+            highs=high_values,
+            lows=low_values,
             closes=market_arrays.closes,
             funding_rates=market_arrays.funding,
             is_funding_bar=market_arrays.is_funding_bar,
@@ -5582,9 +5775,15 @@ class NativeEventBackend:
             use_funding=bool(self.config.use_funding),
             attribution=attribution,
             order_reduce_only=np.asarray([item[1].reduce_only for item in compiled_orders.sorted_orders], dtype=np.bool_),
+            market_target_units=market_targets,
+            resolved_order_delta=resolved_delta,
+            target_min_qty=constraints.min_qty,
+            target_min_notional=constraints.min_notional,
+            tradable=tradable,
         )
 
-        fills = self._build_fills(compiled_orders.sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee)
+        fills = self._build_fills(compiled_orders.sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee,
+                                  resolved_delta=resolved_delta)
         equity = pd.Series(equity_arr, index=idx, name="equity")
         positions = pd.DataFrame(
             {f"Position_{s}": pos_arr[:, j] for j, s in enumerate(symbol_list)},
@@ -5613,9 +5812,12 @@ class NativeEventBackend:
                 "fill_price": fill_price,
                 "fill_fee": fill_fee,
             }
-        ).sort_values("original_index", kind="stable")
+        )
+        if resolved_delta is not None:
+            order_report["resolved_signed_qty"] = resolved_delta
+        order_report = order_report.sort_values("original_index", kind="stable")
 
-        return BacktestResultV2(
+        result = BacktestResultV2(
             equity=equity,
             returns=equity.pct_change().fillna(0.0),
             positions=positions,
@@ -5651,6 +5853,7 @@ class NativeEventBackend:
                 "liquidation_reason": int(liq_reason),
             },
         )
+        return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
 
     @staticmethod
     def _apply_order_quantity_constraints(
@@ -5960,6 +6163,8 @@ class NativeEventBackend:
         audit_sink: Optional[str],
         audit_sink_path: Optional[str],
     ) -> BacktestResultV2:
+        if getattr(session, "poisoned", False):
+            raise ExecutionInvariantError("event result requires an unpoisoned session")
         if getattr(session, "_bar_input_controller", None) is not None:
             from .native_bar_controller import prepare_result
             prepare_result(session)
@@ -6124,7 +6329,8 @@ class NativeEventBackend:
             except BaseException as error:
                 error.quantbt_partial_owner = session
                 raise
-        return result
+            return result
+        return retain_capital_prefix_on_deficit(result, session.maintenance_ratio)
 
     @staticmethod
     def _attach_reactive_accounting_trace(
@@ -7537,42 +7743,56 @@ class NativeEventBackend:
         """
         Build frozen basket orders from a scalar signal and execute them.
 
-        Basket legs are sized once on signal transitions and held constant until
-        the next transition. Phase 4 carries all-or-none policy in metadata; the
-        current matching kernel executes generated leg orders best-effort.
+        Sizing uses each leg's observed close. The event-v1 owner resolves
+        the requested market targets from its actual positions.
         """
+        require_best_effort_basket_execution(basket)
+        idx = validate_datetime(datetime_index)
+        symbol_list = list(symbols or closes)
+        observed = align_series(closes, symbol_list, idx, forward_fill=False)
         plan = build_frozen_basket_orders(
-            datetime_index=datetime_index,
+            datetime_index=idx,
             basket=basket,
             signal=signal,
-            closes=closes,
+            closes=observed,
             hedge_ratios=hedge_ratios,
             order_type=OrderType.MARKET,
             tif=TimeInForce.IOC,
             rebalance_threshold=rebalance_threshold,
-        )
-        result = self.run_orders(
-            datetime_index=datetime_index,
-            orders=plan.orders,
-            closes=closes,
-            highs=highs,
-            lows=lows,
-            funding_rate=funding_rate,
             contract_size=contract_size,
+            first_executable_bar=1,
+        )
+        market = self.prepare_market_arrays(idx, closes, highs, lows, funding_rate, symbol_list)
+        if market_arrays is not None:
+            if market_arrays.symbols != market.symbols or not market_arrays.idx.equals(idx):
+                raise ValueError("prepared basket market does not match observed symbols or calendar")
+            require_matching_prepared_market(market_arrays, market, highs=True, lows=True, funding=True)
+            market = market_arrays
+        result = self.run_orders(
+            datetime_index=idx,
+            orders=plan.orders,
+            closes={},
+            contract_size=plan.metadata["contract_sizes"],
             leverage=leverage,
             fee_rate=fee_rate,
-            symbols=symbols,
-            market_arrays=market_arrays,
+            symbols=symbol_list,
+            market_arrays=market,
             instruments=instruments,
             qty_step=qty_step,
             lot_size=lot_size,
             slot_size=slot_size,
             min_qty=min_qty,
             min_notional=min_notional,
+            _market_target_units=tuple(order.metadata["target_units"] for order in plan.orders),
         )
-        result.metadata["basket_plan"] = plan
-        result.metadata["basket_target_units"] = plan.target_units
-        result.metadata["basket_execution_policy"] = basket.execution_policy.value
+        result.metadata.update(
+            basket_plan=plan,
+            basket_target_units=plan.target_units,
+            basket_execution_policy=basket.execution_policy.value,
+            basket_execution_authority="numba_event_v1",
+            native_event_backend_requested=self._backend_selection.requested,
+            native_event_backend_resolved="numba",
+        )
         return result
 
     def run_stat_arb_pair_arbitrage(
@@ -7602,10 +7822,11 @@ class NativeEventBackend:
         basket = self._stat_arb_basket_from_spec(spec)
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
-        close_dict = align_series(closes, symbols, idx)
+        close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         stat_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
+        funding_dict = prepare_funding(stat_funding, symbols, idx)
         rebalance_threshold = spec.hedge_policy.rebalance_threshold
         if not spec.hedge_policy.freeze_on_entry and rebalance_threshold is None:
             rebalance_threshold = 0.0
@@ -7614,11 +7835,13 @@ class NativeEventBackend:
             datetime_index=idx,
             basket=basket,
             signal=signal,
-            closes=close_dict,
+            closes=observed,
             hedge_ratios=hedge_ratios,
             order_type=OrderType.MARKET,
             tif=TimeInForce.IOC,
             rebalance_threshold=rebalance_threshold,
+            contract_size=contract_sizes,
+            first_executable_bar=1,
         )
         arb_plan = self._apply_atomic_package_margin_policy(
             idx=idx,
@@ -7635,23 +7858,14 @@ class NativeEventBackend:
             contract_sizes=contract_sizes,
             fee_rates=fee_rates,
             leverage=leverage,
+            funding_rates=funding_dict,
+            observed_closes=observed,
         )
 
-        result = self.run_orders(
-            datetime_index=idx,
-            orders=arb_plan.orders,
-            closes=close_dict,
-            highs=highs,
-            lows=lows,
-            funding_rate=stat_funding,
-            contract_size=contract_sizes,
-            leverage=leverage,
-            fee_rate=fee_rates,
-            symbols=symbols,
-            market_arrays=market_arrays,
-            _retain_account_attribution=True,
+        result = self._run_linear_package_plan(
+            idx, arb_plan, closes=closes, highs=highs, lows=lows, funding_rate=stat_funding,
+            contract_sizes=contract_sizes, fee_rates=fee_rates, leverage=leverage, market_arrays=market_arrays,
         )
-        funding_dict = prepare_funding(stat_funding if self.config.use_funding else 0.0, symbols, idx)
         roles = self._stat_arb_roles(spec)
         leg_pnl_report = self._leg_pnl_report(
             idx=idx,
@@ -7722,35 +7936,29 @@ class NativeEventBackend:
 
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
-        close_dict = align_series(closes, symbols, idx)
+        close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         basis_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
+        funding_dict = prepare_funding(basis_funding, symbols, idx)
 
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
             spec=spec,
             signal=signal,
-            closes=close_dict,
+            closes=observed,
             hedge_ratios=hedge_ratios,
+            defer_missing_closes=True,
+            first_executable_bar=1,
         )
-        plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
-        result = self.run_orders(
-            datetime_index=idx,
-            orders=plan.orders,
-            closes=close_dict,
-            highs=highs,
-            lows=lows,
-            funding_rate=basis_funding,
-            contract_size=contract_sizes,
-            leverage=leverage,
-            fee_rate=fee_rates,
-            symbols=symbols,
-            market_arrays=market_arrays,
-            _retain_account_attribution=True,
+        plan = self._apply_atomic_package_margin_policy(
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage,
+            funding_rates=funding_dict, observed_closes=observed,
         )
-
-        funding_dict = prepare_funding(basis_funding if self.config.use_funding else 0.0, symbols, idx)
+        result = self._run_linear_package_plan(
+            idx, plan, closes=closes, highs=highs, lows=lows, funding_rate=basis_funding,
+            contract_sizes=contract_sizes, fee_rates=fee_rates, leverage=leverage, market_arrays=market_arrays,
+        )
         leg_pnl_report = self._basis_leg_pnl_report(
             idx=idx,
             spec=spec,
@@ -7827,34 +8035,28 @@ class NativeEventBackend:
 
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
-        close_dict = align_series(closes, symbols, idx)
+        close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         package_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
+        funding_dict = prepare_funding(package_funding, symbols, idx)
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
             spec=spec,
             signal=signal,
-            closes=close_dict,
+            closes=observed,
             hedge_ratios=hedge_ratios,
+            defer_missing_closes=True,
+            first_executable_bar=1,
         )
-        plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
-        result = self.run_orders(
-            datetime_index=idx,
-            orders=plan.orders,
-            closes=close_dict,
-            highs=highs,
-            lows=lows,
-            funding_rate=package_funding,
-            contract_size=contract_sizes,
-            leverage=leverage,
-            fee_rate=fee_rates,
-            symbols=symbols,
-            market_arrays=market_arrays,
-            _retain_account_attribution=True,
+        plan = self._apply_atomic_package_margin_policy(
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage,
+            funding_rates=funding_dict, observed_closes=observed,
         )
-
-        funding_dict = prepare_funding(package_funding if self.config.use_funding else 0.0, symbols, idx)
+        result = self._run_linear_package_plan(
+            idx, plan, closes=closes, highs=highs, lows=lows, funding_rate=package_funding,
+            contract_sizes=contract_sizes, fee_rates=fee_rates, leverage=leverage, market_arrays=market_arrays,
+        )
         leg_pnl_report = self._basis_leg_pnl_report(
             idx=idx,
             spec=spec,
@@ -7907,193 +8109,41 @@ class NativeEventBackend:
             raise ValueError("order timestamp is after the available data")
         return int(pos)
 
-    def _apply_atomic_package_margin_policy(
-        self,
-        idx: pd.DatetimeIndex,
-        plan: ArbitragePlan,
-        closes: Dict[str, pd.Series],
-        contract_sizes: Dict[str, float],
-        fee_rates: Dict[str, float],
-        leverage: Optional[Union[float, Dict[str, float]]],
-    ) -> ArbitragePlan:
-        spec = plan.spec
-        if spec.execution_policy.kind not in (PackageExecutionKind.ATOMIC_ALL_OR_NONE, PackageExecutionKind.BEST_EFFORT):
-            return plan
-
-        symbols = [leg.symbol for leg in spec.legs]
-        current_units = {symbol: 0.0 for symbol in symbols}
-        equity = float(self.config.account.initial_capital)
-        target_rows = []
-        orders = []
-        rejections = list(plan.rejections)
-        leverages = self._leverage_mapping(leverage, symbols)
-        slippage = self.config.execution.slippage_rate
-
-        for i, ts in enumerate(idx):
-            if i > 0:
-                prev_ts = idx[i - 1]
-                for symbol in symbols:
-                    units = current_units[symbol]
-                    if units != 0.0:
-                        equity += units * (
-                            float(closes[symbol].loc[ts]) - float(closes[symbol].loc[prev_ts])
-                        ) * float(contract_sizes[symbol])
-
-            original_desired = {symbol: float(plan.target_units.loc[ts, symbol]) for symbol in symbols}
-            changed_symbols = [
-                symbol for symbol in symbols
-                if abs(original_desired[symbol] - current_units[symbol]) > 1e-12
-            ]
-            if changed_symbols:
-                if spec.execution_policy.kind is PackageExecutionKind.ATOMIC_ALL_OR_NONE:
-                    allowed, details = self._atomic_package_has_margin(
-                        ts=ts,
-                        symbols=symbols,
-                        current_units=current_units,
-                        desired_units=original_desired,
-                        closes=closes,
-                        contract_sizes=contract_sizes,
-                        fee_rates=fee_rates,
-                        leverages=leverages,
-                        equity=equity,
-                        slippage=slippage,
-                    )
-                    if not allowed:
-                        rejections.append(
-                            PackageRejection(
-                                timestamp=ts,
-                                arb_id=spec.arb_id,
-                                reason="insufficient_margin_atomic",
-                                failed_legs=tuple(changed_symbols),
-                                metadata={"details": details, "policy": spec.execution_policy.kind.value},
-                            )
-                        )
-                    else:
-                        self._append_package_orders(orders, ts, spec, symbols, current_units, original_desired)
-                        equity -= float(details.get("cost", 0.0))
-                        current_units = original_desired
-                else:
-                    for symbol in symbols:
-                        if abs(original_desired[symbol] - current_units[symbol]) <= 1e-12:
-                            continue
-                        candidate_units = dict(current_units)
-                        candidate_units[symbol] = original_desired[symbol]
-                        allowed, details = self._atomic_package_has_margin(
-                            ts=ts,
-                            symbols=symbols,
-                            current_units=current_units,
-                            desired_units=candidate_units,
-                            closes=closes,
-                            contract_sizes=contract_sizes,
-                            fee_rates=fee_rates,
-                            leverages=leverages,
-                            equity=equity,
-                            slippage=slippage,
-                        )
-                        if not allowed:
-                            rejections.append(
-                                PackageRejection(
-                                    timestamp=ts,
-                                    arb_id=spec.arb_id,
-                                    reason="insufficient_margin_best_effort",
-                                    failed_legs=(symbol,),
-                                    metadata={"details": details, "policy": spec.execution_policy.kind.value},
-                                )
-                            )
-                            continue
-                        self._append_package_orders(orders, ts, spec, [symbol], current_units, candidate_units)
-                        equity -= float(details.get("cost", 0.0))
-                        current_units = candidate_units
-
-            target_rows.append({symbol: current_units[symbol] for symbol in symbols})
-
-        return ArbitragePlan(
-            spec=spec,
-            orders=tuple(orders),
-            target_units=pd.DataFrame(target_rows, index=idx),
-            signals=plan.signals,
-            entry_ratios=plan.entry_ratios,
-            rejections=tuple(rejections),
-            metadata={**plan.metadata, "execution_margin_policy": "package_preflight"},
+    def _run_linear_package_plan(
+        self, idx, plan, *, closes, highs, lows, funding_rate, contract_sizes, fee_rates, leverage, market_arrays,
+    ) -> BacktestResultV2:
+        # A market IOC target is resolved against the inventory the matcher
+        # actually owns. The preflight may have projected a fill that failed.
+        targets = None
+        if all(order.order_type is OrderType.MARKET and order.tif is TimeInForce.IOC for order in plan.orders):
+            targets = tuple(order.metadata["target_units"] for order in plan.orders)
+        return self.run_orders(
+            datetime_index=idx,
+            orders=plan.orders,
+            closes=closes,
+            highs=highs,
+            lows=lows,
+            funding_rate=funding_rate,
+            contract_size=contract_sizes,
+            leverage=leverage,
+            fee_rate=fee_rates,
+            symbols=[leg.symbol for leg in plan.spec.legs],
+            market_arrays=market_arrays,
+            _retain_account_attribution=True,
+            _market_target_units=targets,
         )
 
-    @staticmethod
-    def _append_package_orders(
-        orders: List[OrderIntent],
-        ts,
-        spec: ArbitrageSpec,
-        symbols: List[str],
-        current_units: Dict[str, float],
-        desired_units: Dict[str, float],
-    ) -> None:
-        for symbol in symbols:
-            delta = desired_units[symbol] - current_units[symbol]
-            if abs(delta) <= 1e-12:
-                continue
-            side = OrderSide.BUY if delta > 0.0 else OrderSide.SELL
-            orders.append(
-                OrderIntent(
-                    timestamp=ts,
-                    symbol=symbol,
-                    side=side,
-                    order_type=spec.execution_policy.order_type,
-                    qty=abs(delta),
-                    tif=spec.execution_policy.tif,
-                    tag=spec.arb_id,
-                    metadata={
-                        "arb_id": spec.arb_id,
-                        "arb_type": spec.arb_type.value,
-                        "package_policy": spec.execution_policy.kind.value,
-                        "hedge_policy": spec.hedge_policy.kind.value,
-                        "sizing_policy": spec.sizing_policy.kind.value,
-                        "target_units": desired_units[symbol],
-                        "previous_units": current_units[symbol],
-                    },
-                )
-            )
-
-    def _atomic_package_has_margin(
-        self,
-        ts,
-        symbols: List[str],
-        current_units: Dict[str, float],
-        desired_units: Dict[str, float],
-        closes: Dict[str, pd.Series],
-        contract_sizes: Dict[str, float],
-        fee_rates: Dict[str, float],
-        leverages: Dict[str, float],
-        equity: float,
-        slippage: float,
-    ) -> tuple[bool, Dict[str, float]]:
-        cur_im = 0.0
-        margin_delta_sum = 0.0
-        cost_sum = 0.0
-        for symbol in symbols:
-            close_price = float(closes[symbol].loc[ts])
-            cs = float(contract_sizes[symbol])
-            lev = float(leverages[symbol])
-            current = float(current_units[symbol])
-            target = float(desired_units[symbol])
-            cur_im += abs(current) * close_price * cs / lev
-            delta = target - current
-            if abs(delta) <= 1e-12:
-                continue
-            exec_price = close_price * (1.0 + slippage if delta > 0.0 else 1.0 - slippage)
-            old_im = abs(current) * close_price * cs / lev
-            new_im = abs(target) * exec_price * cs / lev
-            margin_delta_sum += new_im - old_im
-            cost_sum += abs(delta) * exec_price * cs * float(fee_rates[symbol])
-            cost_sum += abs(delta) * abs(exec_price - close_price) * cs
-
-        available = max(0.0, float(equity) - cur_im)
-        required = cost_sum + max(0.0, margin_delta_sum)
-        return required <= available + 1e-12, {
-            "available": available,
-            "required": required,
-            "current_initial_margin": cur_im,
-            "margin_delta": margin_delta_sum,
-            "cost": cost_sum,
-        }
+    def _apply_atomic_package_margin_policy(
+        self, idx, plan, closes, contract_sizes, fee_rates, leverage,
+        *, funding_rates=None, observed_closes=None,
+    ) -> ArbitragePlan:
+        return apply_package_margin_policy(
+            idx, plan, closes, contract_sizes, fee_rates,
+            self._leverage_mapping(leverage, [leg.symbol for leg in plan.spec.legs]),
+            float(self.config.account.initial_capital), self.config.execution.slippage_rate,
+            funding_rates=funding_rates, observed_closes=observed_closes,
+            maintenance_ratio=self.config.account.maintenance_ratio,
+        )
 
     def _leverage_mapping(self, leverage, symbols: List[str]) -> Dict[str, float]:
         default = float(self.config.account.leverage)
@@ -8437,7 +8487,9 @@ class NativeEventBackend:
         return pd.DataFrame(rows)
 
     @staticmethod
-    def _build_fills(sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee, *, fill_order=None) -> List[Fill]:
+    def _build_fills(
+        sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee, *, fill_order=None, resolved_delta=None,
+    ) -> List[Fill]:
         fills: List[Fill] = []
         filled_indices = np.flatnonzero(fill_bar >= 0)
         if fill_order is None:
@@ -8454,11 +8506,14 @@ class NativeEventBackend:
                 metadata.setdefault("parent_order_id", order.parent_order_id)
             if getattr(order, "oco_group_id", None) is not None:
                 metadata.setdefault("oco_group_id", order.oco_group_id)
+            side = order.side
+            if resolved_delta is not None:
+                side = OrderSide.BUY if resolved_delta[sorted_idx] > 0.0 else OrderSide.SELL
             fills.append(
                 Fill(
                     timestamp=idx[bar],
                     symbol=order.symbol,
-                    side=order.side,
+                    side=side,
                     qty=float(fill_qty[sorted_idx]),
                     price=float(fill_price[sorted_idx]),
                     fee=float(fill_fee[sorted_idx]),

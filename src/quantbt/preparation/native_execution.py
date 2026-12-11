@@ -76,6 +76,16 @@ def _normalise_array(
     """Return an exact contiguous input and observable ingress-copy stats."""
 
     raw = np.asarray(value)
+    if dtype == np.dtype(np.bool_) and raw.dtype.kind != "b":
+        if raw.dtype.kind == "O":
+            valid = all(
+                isinstance(item, (bool, np.bool_, int, float, np.integer, np.floating))
+                and item in (0, 1) for item in raw.flat
+            )
+        else:
+            valid = raw.dtype.kind in "iuf" and np.all((raw == 0) | (raw == 1))
+        if not valid:
+            raise ValueError(f"{name} must contain booleans or numeric 0 and 1")
     result = np.ascontiguousarray(raw, dtype=dtype)
     if result.ndim != ndim:
         raise ValueError(f"{name} must be {ndim}-dimensional")

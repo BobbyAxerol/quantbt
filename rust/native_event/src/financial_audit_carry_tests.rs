@@ -6,6 +6,7 @@ use quantbt_domain::{
     quantity_contract::{DecimalQuantumV1, ExactDecimalV1, PriceDomain, RoundingMode},
 };
 use quantbt_engine::{
+    account::native_currency::{PositionSideV1, position_key_v1},
     account::products::risk::{ProductFactorResultV1, ProductRiskOutputV1},
     orders::{
         algorithms_v1::AlgorithmLocusV1, execution_v1::package_output::PackageAdverseV1,
@@ -18,6 +19,7 @@ const HIGH: u64 = (1_u64 << 53) + 1;
 const A: AccountId = AccountId(u32::MAX);
 const C: CurrencyId = CurrencyId(u16::MAX);
 const INSTRUMENT: InstrumentId = InstrumentId(u32::MAX);
+const FUNDING_INSTRUMENT: InstrumentId = InstrumentId((1_u32 << 30) - 1);
 
 fn decimal(value: &str) -> ExactDecimalV1 {
     value.parse().unwrap()
@@ -47,7 +49,9 @@ fn literal_state() -> CarryStateV1 {
         u64::MAX,
         FundingEntitlementV1 {
             account: A,
-            instrument: INSTRUMENT,
+            instrument: position_key_v1(A, FUNDING_INSTRUMENT, PositionSideV1::Short)
+                .unwrap()
+                .1,
             lots: i64::MIN,
             requested_lots: 9,
             reference: decimal("9007199254740993.125"),
@@ -203,11 +207,12 @@ fn every_carry_map_value_and_key_is_preserved_literally() {
         vec![
             ("entitlement_id", U(u64::MAX)),
             ("account", U(u32::MAX.into())),
-            ("instrument", U(u32::MAX.into())),
+            ("instrument", U(FUNDING_INSTRUMENT.0.into())),
             ("lots", S(i64::MIN)),
             ("requested_lots", S(9)),
             ("reference", D("9007199254740993.125".into())),
             ("paid", B(false)),
+            ("position_side", T("short")),
         ],
     );
     only(

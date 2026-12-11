@@ -115,6 +115,7 @@ def test_endpoint_native_event_bracket_uses_parent_oco_lifecycle():
         initial_capital=10_000.0,
         leverage=10.0,
         use_funding=False,
+        execution_contract="event_lifecycle_v2_next_bar_close",
     )
     result = endpoint.simulate(data=df)
     report = result.metadata["command_report"].sort_values("original_index")

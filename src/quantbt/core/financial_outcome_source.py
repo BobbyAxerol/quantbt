@@ -356,6 +356,12 @@ def build_financial_outcome_source(
 ):
     """Read bounded committed facts once; never execute or reconstruct an account."""
     metadata = getattr(result, "metadata", None)
+    from .financial_hedge import CAPABILITY as HEDGE_CAPABILITY
+
+    if isinstance(metadata, Mapping) and HEDGE_CAPABILITY in metadata.get(
+        "financial_transport_capabilities", ()
+    ):
+        raise OutcomeUnavailable("one-way episode reduction does not support physical hedge positions")
     binding = (
         executed_financial_binding(metadata)
         if isinstance(metadata, Mapping)

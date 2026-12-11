@@ -294,3 +294,51 @@ def test_legacy_dca_sizing_alias_warns_before_configuration(mode,sizing):
         warnings.simplefilter('error',UnorderedOHLCVWarning)
         with pytest.raises(UnorderedOHLCVWarning,match='Legacy DCA'):
             EndpointConfig(mode=mode,sizing=sizing)
+
+
+@pytest.mark.parametrize("field", ["signal", "positions", "order_commands", "prepared_market", "datetime_index"])
+def test_options_rejects_bar_inputs_before_choosing_quote_source(monkeypatch, field):
+    from quantbt import QuantBTEndpoint
+
+    endpoint = QuantBTEndpoint.options()
+    monkeypatch.setattr(QuantBTEndpoint, "_run_options", lambda *args, **kwargs: pytest.fail("options dispatch reached"))
+    with pytest.raises(ValueError, match=f"does not consume execution inputs.*{field}"):
+        endpoint.backtest(chain=object(), **{field: object()})
+
+
+def test_options_quote_source_alias_accepts_one_input(monkeypatch):
+    from quantbt import QuantBTEndpoint
+
+    endpoint = QuantBTEndpoint.options()
+    data, chain = object(), object()
+    monkeypatch.setattr(QuantBTEndpoint, "_run_options", lambda _, **kwargs: kwargs["chain"])
+    assert endpoint.backtest(data=data) is data
+    assert endpoint.backtest(chain=chain) is chain
+    with pytest.raises(ValueError, match="requires one quote chain"):
+        endpoint.backtest(data=data, chain=chain)
+
+
+@pytest.mark.parametrize("field", ["prepared_market", "prepared_instruments", "packages", "prepared_cache",
+                                   "conversion_rates", "calendar_contract"])
+def test_signal_refuses_options_and_unused_preparation_inputs(monkeypatch, field):
+    from quantbt import QuantBTEndpoint
+
+    endpoint = QuantBTEndpoint.signal_notional()
+    monkeypatch.setattr(QuantBTEndpoint, "_run_single", lambda *args, **kwargs: pytest.fail("signal dispatch reached"))
+    with pytest.raises(ValueError, match=f"does not consume.*{field}"):
+        endpoint.simulate(**{field: object()})
+
+
+def test_signal_notional_requires_one_symbol():
+    import pandas as pd
+
+    from quantbt import QuantBTEndpoint
+
+    idx = pd.date_range("2026-01-01", periods=3, freq="h")
+    prices = pd.DataFrame({key: 100. for key in ("open", "high", "low", "close")}, index=idx)
+    signal = pd.Series([0., 1., 0.], index=idx)
+    endpoint = QuantBTEndpoint.signal_notional(use_funding=False)
+    with pytest.raises(ValueError, match="requires exactly one symbol"):
+        endpoint.simulate(data=prices, signal=signal, symbols=["A", "B"])
+    assert endpoint.result is None
+    assert endpoint.simulate(data=prices, signal=signal, symbols=["A"]).symbols == ["A"]

@@ -1,5 +1,6 @@
 //! Exact owned frontier records. Getters copy containers; no mutable native view.
-use pyo3::prelude::*;
+use super::positions::{PositionProjection, side_name};
+use pyo3::{exceptions::PyValueError, prelude::*};
 use quantbt_engine::orders::{algorithms_v1::*, execution_v1::*, lifecycle_v1::*};
 
 type OrderRow = (
@@ -82,6 +83,10 @@ pub struct OrderReportFrontierCore {
     #[pyo3(get)]
     pub known_positions: Vec<(u32, u32, i128)>,
     #[pyo3(get)]
+    pub positions_by_side: Vec<(u32, u32, &'static str, i64)>,
+    #[pyo3(get)]
+    pub known_positions_by_side: Vec<(u32, u32, &'static str, i128)>,
+    #[pyo3(get)]
     pub orders: Vec<OrderRow>,
     #[pyo3(get)]
     pub policies: Vec<PolicyRow>,
@@ -94,8 +99,16 @@ pub struct OrderReportFrontierCore {
 }
 
 impl OrderReportFrontierCore {
-    pub(super) fn adapt(row: &OrderReportFrontierV1) -> Self {
-        Self { schema_version: 1, event_id: row.event_id, report_id: row.report_id,
+    pub(super) fn adapt(row: &OrderReportFrontierV1) -> PyResult<Self> {
+        let actual = PositionProjection::adapt(
+            row.positions
+                .iter()
+                .map(|&(key, lots)| (key, i128::from(lots))),
+        )?;
+        let known = PositionProjection::adapt(row.known_positions.iter().copied())?;
+        let overflow =
+            || PyValueError::new_err("frontier net position exceeds the published count range");
+        Ok(Self { schema_version: 1, event_id: row.event_id, report_id: row.report_id,
             at: row.at, microstep: row.microstep,
             phase: match row.phase {
                 OrderFrontierPhaseV1::NativeReportApplied => "native_report_applied",
@@ -108,8 +121,20 @@ impl OrderReportFrontierCore {
             committed_operation_id: row.committed_operation_id,
             balances: row.balances.iter().map(|((a,c), counts)| (a.0,c.0,*counts)).collect(),
             known_balances: row.known_balances.iter().map(|((a,c), counts)| (a.0,c.0,*counts)).collect(),
-            positions: row.positions.iter().map(|((a,i), lots)| (a.0,i.0,*lots)).collect(),
-            known_positions: row.known_positions.iter().map(|((a,i), lots)| (a.0,i.0,*lots)).collect(),
+            positions: actual.net.into_iter().map(|((account, instrument), lots)| {
+                let lots = lots.and_then(|count| i64::try_from(count).ok()).ok_or_else(overflow)?;
+                Ok((account, instrument, lots))
+            }).collect::<PyResult<_>>()?,
+            known_positions: known.net.into_iter().map(|((account, instrument), lots)| {
+                Ok((account, instrument, lots.ok_or_else(overflow)?))
+            }).collect::<PyResult<_>>()?,
+            positions_by_side: actual.sides.into_iter().map(|(account, instrument, side, lots)| {
+                let lots = i64::try_from(lots).map_err(|_| PyValueError::new_err("frontier position exceeds the published count range"))?;
+                Ok((account, instrument, side_name(side), lots))
+            }).collect::<PyResult<_>>()?,
+            known_positions_by_side: known.sides.into_iter().map(|(account, instrument, side, lots)| {
+                (account, instrument, side_name(side), lots)
+            }).collect(),
             orders: row.orders.iter().map(|r| {
                 let q = r.quantities;
                 let pending = r.pending_action.map(|p| match p {
@@ -167,7 +192,7 @@ impl OrderReportFrontierCore {
                     TerminalReasonV1::Canceled => "Canceled" },
                     [t.times.economic.0,t.times.available.0,t.times.received.0],t.economic_ordinal.map(|id|id.0)))
             }).collect(),
-        }
+        })
     }
 }
 

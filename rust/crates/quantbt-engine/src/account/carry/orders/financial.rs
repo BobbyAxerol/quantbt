@@ -62,8 +62,9 @@ impl CarrySessionV1 {
         &self,
         operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
+        credit: Option<BalanceKeyV1>,
     ) -> FinancialResult<PreparedOrderFinancialV1> {
-        self.prepare_order_financial_inner(operations, mode, true, None)
+        self.prepare_order_financial_inner(operations, mode, true, credit)
     }
 
     pub(super) fn prepare_quota_order_financial(
@@ -136,7 +137,10 @@ impl CarrySessionV1 {
                     let loan = state
                         .borrow
                         .get_mut(&(account, amount.currency))
-                        .filter(|loan| loan.terms.law.order_quota().is_some())
+                        .filter(|loan| {
+                            loan.terms.law.order_quota().is_some()
+                                || self.uses_okx_derivative_credit((account, amount.currency))
+                        })
                         .ok_or(FinancialErrorV1::BorrowCapacity)?;
                     loan.accrued_through = operation.economic_at;
                 }
@@ -146,6 +150,16 @@ impl CarrySessionV1 {
                     ..
                 } => {
                     if !positions.insert((account, instrument)) {
+                        repeated_position = true;
+                    }
+                }
+                FinancialOperationKindV1::PositionFillBySide {
+                    account,
+                    instrument,
+                    position_side,
+                    ..
+                } => {
+                    if !positions.insert(position_key_v1(account, instrument, position_side)?) {
                         repeated_position = true;
                     }
                 }

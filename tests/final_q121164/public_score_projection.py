@@ -18,7 +18,7 @@ financial_audit_page_v1 financial_imported_correction_handoff_v1 financial_impor
 financial_imported_product_lifecycle_v1 financial_revised_audit_metadata_v1 financial_revised_audit_page_v1
 financial_stream_metadata_v2 financial_terminal_correction_orders_v1 financial_terminal_order_feedback_v1
 financial_working_order_handoff_v1 fx_validity_ids fx_validity_metadata fx_validity_schema
-modeled_bar_path_fills_v1
+financial_funding_fixing_anchors_v1 modeled_bar_funding_episodes_v1 modeled_bar_path_fills_v1 position_sides
 """.split())
 ORDER_FIELDS = frozenset((
     *ORDER_EXACT, *(name for name in ORDER_LAYOUTS if not name.startswith(("known_", "received_"))),
@@ -41,6 +41,9 @@ def capture_score(result, arm, decisions):
     native = result.native
     order = native.order_execution
     assert native.bar_controller is None and native.modeled_bar_path_fills_v1() is None
+    assert native.financial_funding_fixing_anchors_v1() is None
+    assert native.modeled_bar_funding_episodes_v1() is None
+    assert native.position_sides.size == 0
     assert order.business_responses is None and order.report_frontiers is None
     assert order.packages is None and order.algorithms is None and order.liquidity is None
     compatible = _view(native, NATIVE_FIELDS, NATIVE_EXTENSIONS)

@@ -10,13 +10,15 @@ import numpy as np
 from numba import njit
 from .engine import _allocate_portfolio_liquidation
 
+from .event_contracts import (
+    COMMAND_ACTION_REPLACE, ORDER_EVENT_REJECT, ORDER_STATUS_REJECTED, REJECT_FOK_INSUFFICIENT_QUANTITY,
+)
 from .generated_native_event_contracts import CONTRACT_CODES
 
 
 ORDER_STATUS_PENDING = 0
 ORDER_STATUS_FILLED = 1
 ORDER_STATUS_CANCELED = 2
-ORDER_STATUS_REJECTED = 3
 
 ORDER_TYPE_MARKET = 0
 ORDER_TYPE_LIMIT = 1
@@ -48,7 +50,6 @@ LIQ_AFTER_ORDER = 3
 
 COMMAND_ACTION_PLACE = 0
 COMMAND_ACTION_CANCEL = 1
-COMMAND_ACTION_REPLACE = 2
 COMMAND_ACTION_AMEND = 3
 COMMAND_ACTION_CANCEL_ALL = 4
 
@@ -63,7 +64,6 @@ ORDER_EVENT_AMEND = 3
 ORDER_EVENT_FILL = 4
 ORDER_EVENT_EXPIRE = 5
 ORDER_EVENT_ACTIVATE = 6
-ORDER_EVENT_REJECT = 7
 
 EVENT_CONTRACT_V2_NEXT_BAR_CLOSE = CONTRACT_CODES["event_lifecycle_v2_next_bar_close"]
 EVENT_CONTRACT_V3_NEXT_OPEN = CONTRACT_CODES["event_lifecycle_v3_next_open"]
@@ -158,6 +158,11 @@ def _engine_event_v1(
     use_funding:     bool,
     attribution=None,
     order_reduce_only=None,
+    market_target_units=None,
+    resolved_order_delta=None,
+    target_min_qty=None,
+    target_min_notional=None,
+    tradable=None,
 ):
     equity_curve = np.zeros(n_bars, dtype=np.float64)
     pos_out      = np.zeros((n_bars, n_syms), dtype=np.float64)
@@ -259,11 +264,24 @@ def _engine_event_v1(
             side = order_side[oid]
             otype = order_type[oid]
             tif = order_tif[oid]
+            qty = order_qty[oid]
+
+            if market_target_units is not None:
+                delta = market_target_units[oid] - current_pos[sym]
+                resolved_order_delta[oid] = delta
+                if abs(delta) <= 1e-12:
+                    order_status[oid] = ORDER_STATUS_CANCELED
+                    canceled_bar[i] += 1
+                    continue
+                side = SIDE_BUY if delta > 0.0 else SIDE_SELL
+                qty = abs(delta)
 
             touched = False
             exec_price = closes[i, sym]
 
-            if otype == ORDER_TYPE_MARKET:
+            if tradable is not None and not tradable[i, sym]:
+                pass  # The carried mark can value holdings but cannot fill an order.
+            elif otype == ORDER_TYPE_MARKET:
                 touched = True
                 exec_price = closes[i, sym] * (1.0 + slippage if side > 0 else 1.0 - slippage)
             elif otype == ORDER_TYPE_LIMIT:
@@ -289,12 +307,15 @@ def _engine_event_v1(
                     canceled_bar[i] += 1
                 continue
 
-            qty = order_qty[oid]
             if order_reduce_only is not None and order_reduce_only[oid]:
                 if current_pos[sym] * side >= 0.0:
                     order_status[oid] = ORDER_STATUS_REJECTED
                     reject_code[oid] = REJECT_REDUCE_ONLY_NO_POSITION
                     rejected_bar[i] += 1
+                    continue
+                if tif == TIF_FOK and abs(current_pos[sym]) + 1e-12 < qty:
+                    order_status[oid] = ORDER_STATUS_CANCELED
+                    canceled_bar[i] += 1
                     continue
                 qty = min(qty, abs(current_pos[sym]))
             delta = qty * side
@@ -303,7 +324,7 @@ def _engine_event_v1(
             trade_notional = abs(delta) * exec_price * cs
             fee_cost = trade_notional * fee_rates[sym]
 
-            cur_im, _ = _event_close_margin(
+            cur_im, cur_mm = _event_close_margin(
                 n_syms, current_pos, closes, contract_sizes, leverages, maint_ratio, i
             )
             old_im = abs(current_pos[sym]) * c * cs / leverages[sym]
@@ -315,8 +336,20 @@ def _engine_event_v1(
 
             target = current_pos[sym] + delta
             reduction = target * current_pos[sym] >= 0.0 and abs(target) <= abs(current_pos[sym])
+            if market_target_units is not None and not reduction and (
+                qty + 1e-12 < target_min_qty[sym] or trade_notional + 1e-12 < target_min_notional[sym]
+            ):
+                order_status[oid] = ORDER_STATUS_REJECTED
+                reject_code[oid] = REJECT_MIN_NOTIONAL_AT_FILL
+                rejected_bar[i] += 1
+                continue
             net_fill_cost = fee_cost - delta * (c - exec_price) * cs
-            if (not reduction and required > equity - cur_im) or net_fill_cost > equity + 1e-12:
+            deficit_close = (maint_ratio == 0.0 and equity <= 0.0 and reduction
+                             and order_reduce_only is not None and order_reduce_only[oid])
+            if (not reduction and (
+                    required > equity - cur_im or not _event_survives_maintenance(
+                        current_pos[sym], delta, equity - net_fill_cost, cur_mm, c * cs, maint_ratio)
+                )) or (not deficit_close and net_fill_cost > equity + 1e-12):
                 order_status[oid] = ORDER_STATUS_REJECTED
                 reject_code[oid] = REJECT_INSUFFICIENT_MARGIN
                 rejected_bar[i] += 1
@@ -410,18 +443,23 @@ def _record_order_event(
 
 
 @njit(cache=True)
+def _event_survives_maintenance(current, delta, equity, maintenance, mark_notional, ratio):
+    projected = maintenance + (abs(current + delta) - abs(current)) * mark_notional * ratio
+    return projected <= 0.0 or equity > projected
+
+
+@njit(cache=True)
 def _event_margin_allows_fill(
     reduce_only, current, delta, equity, current_initial_margin,
-    required, close, exec_price, contract_size, fee_cost,
+    required, close, exec_price, contract_size, fee_cost, maintenance, maint_ratio,
 ):
-    # A solvent reduction releases collateral; pre-close free margin is not
-    # the funding source for its fee. Exposure-increasing orders stay unchanged.
-    pure_reduction = (
-        reduce_only and current * delta < 0.0 and abs(delta) <= abs(current)
-    )
-    if pure_reduction:
-        return fee_cost <= equity + delta * (close - exec_price) * contract_size
-    return required <= equity - current_initial_margin
+    reduction = current * delta < 0.0 and abs(delta) <= abs(current)
+    projected_equity = equity + delta * (close - exec_price) * contract_size - fee_cost
+    if reduce_only and reduction:
+        return projected_equity >= 0.0 or (maint_ratio == 0.0 and equity < 0.0)
+    return required <= equity - current_initial_margin and (reduction or _event_survives_maintenance(
+        current, delta, projected_equity, maintenance, close * contract_size, maint_ratio,
+    ))
 
 
 @njit(cache=True)
@@ -438,7 +476,7 @@ def _event_margin_required(
     exec_price: float,
     fee_cost: float,
 ):
-    cur_im, _ = _event_close_margin(
+    cur_im, cur_mm = _event_close_margin(
         n_syms, current_pos, closes, contract_sizes, leverages, maint_ratio, i
     )
     cs = contract_sizes[sym]
@@ -449,7 +487,7 @@ def _event_margin_required(
     required = fee_cost
     if margin_delta > 0.0:
         required += margin_delta
-    return required, cur_im
+    return required, cur_im, cur_mm
 
 
 @njit(cache=True)
@@ -687,6 +725,7 @@ def _engine_event_v2(
     ambiguity_evaluated=None,
     ambiguity_first_bar=None,
     ambiguity_first_code=None,
+    tradable=None,
 ):
     if event_contract_code != EVENT_CONTRACT_V2_NEXT_BAR_CLOSE and event_contract_code != EVENT_CONTRACT_V3_NEXT_OPEN:
         raise ValueError("compiled event kernel supports only legacy V2/V3, not chronological V4")
@@ -1010,11 +1049,14 @@ def _engine_event_v2(
             otype = command_type[oid]
             tif = command_tif[oid]
 
-            touched, exec_price, armed, reason, ambiguity = _event_contract_touched_price(
-                event_contract_code, otype, side, working_price[oid], working_trigger[oid],
-                trigger_armed[oid], opens[i, sym], highs[i, sym], lows[i, sym],
-                closes[i, sym], slippage,
-            )
+            if tradable is not None and not tradable[i, sym]:
+                touched, exec_price, armed, reason, ambiguity = False, 0.0, trigger_armed[oid], 0, 0
+            else:
+                touched, exec_price, armed, reason, ambiguity = _event_contract_touched_price(
+                    event_contract_code, otype, side, working_price[oid], working_trigger[oid],
+                    trigger_armed[oid], opens[i, sym], highs[i, sym], lows[i, sym],
+                    closes[i, sym], slippage,
+                )
             trigger_armed[oid] = armed
             if ambiguity_evaluated is not None:
                 ambiguity_evaluated[oid] = True
@@ -1074,13 +1116,13 @@ def _engine_event_v2(
             trade_notional = abs(delta) * exec_price * cs
             fee_cost = trade_notional * fee_rates[sym]
 
-            required, cur_im = _event_margin_required(
+            required, cur_im, cur_mm = _event_margin_required(
                 n_syms, current_pos, closes, contract_sizes, leverages,
                 maint_ratio, i, sym, delta, exec_price, fee_cost,
             )
             if not _event_margin_allows_fill(
                 command_reduce_only[oid] == 1, current_pos[sym], delta,
-                equity, cur_im, required, c, exec_price, cs, fee_cost,
+                equity, cur_im, required, c, exec_price, cs, fee_cost, cur_mm, maint_ratio,
             ):
                 active[oid] = 0
                 command_status[oid] = ORDER_STATUS_REJECTED

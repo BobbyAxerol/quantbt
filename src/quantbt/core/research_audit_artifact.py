@@ -947,9 +947,11 @@ def build_walkforward_research_audit(
                 }
             ],
         )
+    performance = result_metadata.get("perf_01_profile", result_metadata.get("performance_profile"))
+    # Runtime finalization publishes the snapshot after this configurable opt-in.
     artifact.finalize_runtime(
         runtime=result_metadata.get("wfo_evaluation_runtime"),
-        performance=result_metadata.get("perf_01_profile", result_metadata.get("performance_profile", {})),
+        performance=None if type(performance) is bool else performance,
     )
     writer.close()
     return artifact

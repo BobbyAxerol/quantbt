@@ -38,9 +38,7 @@ impl FinancialObservedViewV1 {
                 ));
             }
         }
-        for &(owner, instrument) in snapshot.positions.keys() {
-            account.validate_position(owner, instrument)?;
-        }
+        account.validate_position_book(&snapshot)?;
         account.state = snapshot;
         account.last_available_at = Some(as_of);
         Ok(Self { account })

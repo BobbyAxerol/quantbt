@@ -29,6 +29,7 @@ class PreparedMarket:
     funding_rates: np.ndarray
     funding_event_mask: np.ndarray
     fingerprint: str
+    observed_close: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "timestamps_ns", _readonly(self.timestamps_ns, np.int64))
@@ -41,6 +42,11 @@ class PreparedMarket:
                 raise ValueError(f"prepared market {name} shape must be {shape}")
         if self.funding_event_mask.shape != (shape[0],):
             raise ValueError("funding_event_mask must have one value per bar")
+        if self.observed_close is not None:
+            observed = _readonly(self.observed_close, np.bool_)
+            if observed.shape != shape:
+                raise ValueError("observed_close must match prepared market shape")
+            object.__setattr__(self, "observed_close", observed)
 
     @property
     def n_bars(self) -> int:

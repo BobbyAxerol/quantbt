@@ -168,6 +168,21 @@ impl CarrySessionV1 {
                         "settlement payment amount/availability",
                     ));
                 }
+                if self.mode == FinancialAdmissionV1::ModelProposal
+                    && self
+                        .order_execution()
+                        .and_then(|owner| owner.risk.as_ref())
+                        .is_some_and(|risk| {
+                            risk.profiles.iter().any(|profile| {
+                                profile.account == claim.account && profile.method.is_okx_options()
+                            })
+                        })
+                    && event.fees.iter().any(|fee| fee.currency != claim.currency)
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "OKX option expiry payment fees must use its settlement currency",
+                    ));
+                }
                 let signed = if claim.remaining > 0 {
                     *count
                 } else {

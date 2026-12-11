@@ -95,7 +95,7 @@ def required_capabilities(request) -> tuple[str, ...]:
     return tuple(sorted(required))
 
 
-def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at, active_maintenance=False):
+def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at, active_maintenance=False, physical_hedge=False):
     """Admit the declared native protection shape before session setup."""
     from ._order_algorithm_compatibility import validate_algorithm_combinations
     from .order_algorithms import ExecutionAlgorithmBundle, ExecutionAlgorithmTask
@@ -104,35 +104,36 @@ def validate_modeled_bar_path_protection(orders, accounts, *, execution_end_at, 
     code = "UNSUPPORTED_MODELED_BAR_PATH_PROTECTION"
     bundle = orders.algorithm_bundle
     if (type(bundle) is not ExecutionAlgorithmBundle or type(bundle.tasks) is not tuple
-            or len(bundle.tasks) != 1 or type(bundle.observations) is not tuple or bundle.observations):
-        raise ContractError(code, field, "expected one ordinary native task with no external trigger observations")
-    task = bundle.tasks[0]
-    if type(task) is not ExecutionAlgorithmTask or type(task.policy) is not ActualFillBracket or task.locus != "native":
-        raise ContractError(code, field, "expected a native ActualFillBracket task")
-    policy = task.policy
-    if (policy.activation not in ("first_fill", "full_fill") or policy.source != "last" or policy.oco != "fill"
-            or type(policy.stop_limit) is not LevelSpecV1 or policy.stop_expires_at is not None
-            or type(policy.take_profits) is not tuple or len(policy.take_profits) != 1
-            or type(policy.take_profits[0]) is not FillProfitTarget
-            or type(policy.take_profits[0].quantity) is not QuantitySpecV1
-            or policy.take_profits[0].quantity.kind != "share"):
-        raise ContractError(code, field, "expected last-price first/full-fill protection with fill OCO, "
-                            "a stop-limit and one share-based profit target")
-    from .liquidity_execution import ModeledBarPathCrossMarketProfileV1
-    profile = getattr(orders.liquidity_bundle, "profile", None)
-    instrument_count = 2 if type(profile) is ModeledBarPathCrossMarketProfileV1 else 1
-    if (type(accounts) is not tuple or len(accounts) != 1 or type(orders.instruments) is not tuple
-            or len(orders.instruments) != instrument_count or type(orders.instruments[0]) is not OrderExecutionInstrument
-            or orders.instruments[0].kind != ("position" if active_maintenance else "spot")):
-        raise ContractError(code, field, "protection requires one account and the selected position or cash-spot instrument")
-    template = task.template
-    if (type(template) is not OrderExecutionCommand or template.account != accounts[0]
-            or template.symbol != orders.instruments[0].symbol or template.side != 1 or template.action != "place"
-            or template.style != "limit" or template.tif != "gtc" or template.demand_unit != "lots"
-            or template.reduce_only or template.post_only):
-        raise ContractError(code, field, "expected a plain long GTC limit entry in lots on the bound account and symbol")
-    if task.starts_at < orders.started_at or task.deadline_at <= execution_end_at:
-        raise ContractError(code, field, "the native task must start within the order lifetime and expire after the execution end")
+            or len(bundle.tasks) not in ((1, 2) if physical_hedge else (1,))
+            or type(bundle.observations) is not tuple or bundle.observations):
+        raise ContractError(code, field, "expected native bracket tasks without external trigger observations")
+    for task in bundle.tasks:
+        if type(task) is not ExecutionAlgorithmTask or type(task.policy) is not ActualFillBracket or task.locus != "native":
+            raise ContractError(code, field, "expected a native ActualFillBracket task")
+        policy = task.policy
+        if (policy.activation not in ("first_fill", "full_fill") or policy.source != "last" or policy.oco != "fill"
+                or type(policy.stop_limit) is not LevelSpecV1 or policy.stop_expires_at is not None
+                or type(policy.take_profits) is not tuple or len(policy.take_profits) != 1
+                or type(policy.take_profits[0]) is not FillProfitTarget
+                or type(policy.take_profits[0].quantity) is not QuantitySpecV1
+                or policy.take_profits[0].quantity.kind != "share"):
+            raise ContractError(code, field, "expected last-price first/full-fill protection with fill OCO, "
+                                "a stop-limit and one share-based profit target")
+        from .liquidity_execution import ModeledBarPathCrossMarketProfileV1
+        profile = getattr(orders.liquidity_bundle, "profile", None)
+        instrument_count = len(profile.market_symbols) if isinstance(profile, ModeledBarPathCrossMarketProfileV1) else 1
+        if (type(accounts) is not tuple or len(accounts) != 1 or type(orders.instruments) is not tuple
+                or len(orders.instruments) != instrument_count or type(orders.instruments[0]) is not OrderExecutionInstrument
+                or orders.instruments[0].kind != ("position" if active_maintenance else "spot")):
+            raise ContractError(code, field, "protection requires one account and the selected position or cash-spot instrument")
+        template = task.template
+        if (type(template) is not OrderExecutionCommand or template.account != accounts[0]
+                or template.symbol != orders.instruments[0].symbol or template.side not in ((-1, 1) if physical_hedge else (1,)) or template.action != "place"
+                or template.style != "limit" or template.tif != "gtc" or template.demand_unit != "lots"
+                or template.reduce_only or template.post_only):
+            raise ContractError(code, field, "expected a plain GTC limit entry in lots on the bound account and symbol")
+        if task.starts_at < orders.started_at or task.deadline_at <= execution_end_at:
+            raise ContractError(code, field, "the native task must start within the order lifetime and expire after the execution end")
     if orders.fee_profiles or orders.definition_events:
         raise ContractError(code, field, "protection requires static fees and a fixed instrument grid")
     validate_algorithm_combinations(orders)

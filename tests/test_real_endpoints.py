@@ -1,33 +1,16 @@
 from __future__ import annotations
 
+import argparse
 import json
-import sys
-from pathlib import Path
 from typing import Dict
 
 
-PROJECT_ROOT = Path("/root/bobby/pool_alpha")
-PACKAGE_ROOT = PROJECT_ROOT / "quantbt"
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
-
-
-def load_real_df():
-    """
-    Execute only the data/signal construction part of test_real.py.
-
-    The source file is notebook-style and runs a legacy analyze() at the end.
-    For endpoint matrix testing we stop before the first quantbt import so this
-    runner controls every backtest call explicitly.
-    """
-    source_path = PACKAGE_ROOT / "tests" / "test_real.py"
-    source = source_path.read_text(encoding="utf-8")
-    marker = "\n\n\nimport sys\nsys.path.append('/root/bobby/pool_alpha')\nfrom quantbt import BacktestEngine\n"
-    if marker not in source:
-        raise RuntimeError("test_real.py layout changed; marker not found")
-    namespace: Dict = {"__name__": "__quantbt_real_signal_build__"}
-    exec(compile(source.split(marker, 1)[0], str(source_path), "exec"), namespace)
-    return namespace["df_result"]
+def load_real_df(*, start: str, end: str):
+    if __package__:
+        from .test_real import load_real_signals
+    else:
+        from test_real import load_real_signals
+    return load_real_signals(venue="binance", start=start, end=end)
 
 
 def summarize_result(name: str, result) -> Dict:
@@ -159,7 +142,7 @@ def run_nautilus_optional(df):
         engine = BacktestEngineV2(
             data=sample[["open", "high", "low", "close", "volume"]],
             signals=sample["pos_weight"],
-            symbols=["BTCUSDT-PERP.BINANCE"],
+            symbols=["ETHUSDT-PERP.BINANCE"],
             backend="nautilus",
             account=AccountConfig(initial_capital=20_000, leverage=5, maintenance_ratio=0.005),
             alloc_per_trade=10_000,
@@ -194,7 +177,11 @@ def sample_with_transitions(df, min_transitions: int, max_rows: int):
 
 
 def main() -> int:
-    df = load_real_df()
+    parser = argparse.ArgumentParser(description="Opt-in real Binance endpoint matrix on HMD.")
+    parser.add_argument("--start", required=True, help="First UTC bar opening")
+    parser.add_argument("--end", required=True, help="Exclusive UTC boundary")
+    args = parser.parse_args()
+    df = load_real_df(start=args.start, end=args.end)
     summaries = [
         {
             "name": "source_custom_core",
@@ -203,6 +190,7 @@ def main() -> int:
             "final_equity": float(df["equity"].iloc[-1]),
             "pos_changes": int((df["pos_weight"].fillna(0.0).diff().fillna(0.0) != 0.0).sum()),
             "rows": int(len(df)),
+            "market_source": df.attrs["hmd"],
         },
         run_legacy_pct_equity(df),
         run_v2_vectorized_signal_notional(df),

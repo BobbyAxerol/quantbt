@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 from bisect import bisect_left, insort
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import islice
 import math
 
 import pandas as pd
 
-from .common import MetaRecordError, digest, token, utc
+from .common import MetaRecordError, digest, token, utc, wire
 from .panel import FrozenLabelPanel
 from .memo import ImmutableMemo, derived_property
 from .records import CandidateForwardRecord, MetaTask, OutcomeStatus
@@ -31,8 +31,12 @@ class TrainingRow:
     origin_weight: float
 
 
+class _RevisionSource(ImmutableMemo):
+    __slots__ = ("_source_verification",)
+
+
 @dataclass(frozen=True, slots=True)
-class SealedTaskRevision(ImmutableMemo):
+class SealedTaskRevision(_RevisionSource):
     task: MetaTask
     panel: FrozenLabelPanel
     outcomes: tuple[CandidateForwardRecord, ...]
@@ -127,9 +131,22 @@ class SealedTaskRevision(ImmutableMemo):
                 "same-task diagnostics must use the same market input witness"
             )
 
+    def _without_archive_review(self):
+        if self.verification == "unverified":
+            return self
+        imported = replace(self, verification="unverified")
+        object.__setattr__(imported, "_source_verification", self.verification)
+        return imported
+
+    def _archive_payload(self):
+        payload = wire(self)
+        payload["verification"] = getattr(self, "_source_verification", self.verification)
+        return payload
+
     @derived_property
     def content_digest(self):
-        return digest({"schema": "qms-revision-v1", "record": self})
+        record = self._archive_payload() if hasattr(self, "_source_verification") else self
+        return digest({"schema": "qms-revision-v1", "record": record})
 
     @property
     def revision_id(self):
@@ -221,20 +238,8 @@ class HistorySnapshot(ImmutableMemo):
                 or task.outcome_origin not in self.outcome_origins
                 or task.research_exposure not in self.research_exposures
                 or revision.verification == "unverified"
-                or not _available(
-                    revision.revision_available_at,
-                    revision.publication_order,
-                    self.information_as_of,
-                    self.snapshot_order,
-                )
-                or any(
-                    not _available(
-                        o.label_available_at,
-                        o.publication_order,
-                        self.information_as_of,
-                        self.snapshot_order,
-                    )
-                    for o in revision.outcomes
+                or not _revision_available(
+                    revision, self.information_as_of, self.snapshot_order,
                 )
             ):
                 raise MetaRecordError(
@@ -247,21 +252,15 @@ class HistorySnapshot(ImmutableMemo):
 
     @derived_property
     def snapshot_id(self):
-        return digest(
-            {
-                "schema": "qms-training-snapshot-v1",
-                "family": self.family_id,
-                "corpora": self.authorized_corpora,
-                "cohorts": self.outcome_origins,
-                "exposures": self.research_exposures,
-                "as_of": self.information_as_of,
-                "order": self.snapshot_order,
-                "references": sorted(
-                    (r.task.task_id, r.revision_id, r.content_digest)
-                    for r in self.revisions
-                ),
-            }
+        return training_snapshot_digest(
+            self.family_id, self.information_as_of, self.history_permissions,
+            ((r.task.task_id, r.revision_id, r.content_digest) for r in self.revisions),
         )
+
+    @property
+    def history_permissions(self):
+        return dict(corpora=self.authorized_corpora, cohorts=self.outcome_origins,
+                    exposures=self.research_exposures, snapshot_order=self.snapshot_order)
 
     @derived_property
     def origin_count(self):
@@ -274,12 +273,67 @@ class HistorySnapshot(ImmutableMemo):
         )
 
 
+def protected_intervals(intervals):
+    if type(intervals) is not tuple or len(intervals) > 64 or any(
+            type(interval) is not tuple or len(interval) != 2 for interval in intervals):
+        raise MetaRecordError("at most 64 immutable protected target intervals required")
+    normalized = tuple((utc(start), utc(end)) for start, end in intervals)
+    if any(start >= end for start, end in normalized) or any(
+            previous[1] > current[0] for previous, current in zip(normalized, normalized[1:])):
+        raise MetaRecordError("protected target intervals must be positive, ordered and disjoint")
+    return normalized
+
+
+def _overlaps_protected_target(task, intervals):
+    start, end = task.forward_start, task.forward_end
+    return start < end and any(start < stop and begin < end for begin, stop in intervals)
+
+
+def training_snapshot_digest(family, as_of, permissions, references):
+    payload = dict(schema="qms-training-snapshot-v1", family=family, as_of=as_of,
+                   corpora=permissions["corpora"], cohorts=permissions["cohorts"],
+                   exposures=permissions["exposures"], order=permissions["snapshot_order"],
+                   references=sorted(references))
+    if "protected_target_intervals" in permissions:
+        payload["schema"] = "qms-training-snapshot-v2"
+        payload["protected_target_intervals"] = permissions["protected_target_intervals"]
+    return digest(payload)
+
+
+@dataclass(frozen=True, slots=True)
+class ProtectedHistorySnapshot(HistorySnapshot):
+    protected_target_intervals: tuple = ()
+
+    def __post_init__(self):
+        HistorySnapshot.__post_init__(self)
+        intervals = protected_intervals(self.protected_target_intervals)
+        if not intervals or any(_overlaps_protected_target(revision.task, intervals)
+                                for revision in self.revisions):
+            raise MetaRecordError("protected snapshot requires a scope with no overlapping target labels")
+        object.__setattr__(self, "protected_target_intervals", intervals)
+
+    @property
+    def history_permissions(self):
+        return HistorySnapshot.history_permissions.fget(self) | dict(
+            protected_target_intervals=tuple((start.isoformat(), end.isoformat())
+                                             for start, end in self.protected_target_intervals))
+
+
 def _available(available, publication_order, cutoff, snapshot_order):
     return available < cutoff or (
         available == cutoff
         and publication_order is not None
         and snapshot_order is not None
         and publication_order < snapshot_order
+    )
+
+
+def _revision_available(revision, cutoff, snapshot_order):
+    return _available(
+        revision.revision_available_at, revision.publication_order, cutoff, snapshot_order,
+    ) and all(
+        _available(outcome.label_available_at, outcome.publication_order, cutoff, snapshot_order)
+        for outcome in revision.outcomes
     )
 
 
@@ -310,7 +364,12 @@ class MetaHistory:
 
     def append(self, revision: SealedTaskRevision):
         rid, tid = revision.revision_id, revision.task.task_id
-        if rid in self._revisions:
+        existing = self._revisions.get(rid)
+        if existing is not None:
+            # A later review can bind the same sealed content. Past snapshots
+            # retain their immutable revisions and the bucket keeps its order.
+            if existing.verification == "unverified" and revision.verification != "unverified":
+                self._revisions[rid] = revision
             return rid
         retiring = sum(
             (tid, o.evaluation_id) in self._pending for o in revision.outcomes
@@ -332,6 +391,12 @@ class MetaHistory:
                 raise MetaRecordError(
                     "correction cannot change sealed IS/panel or move availability backwards"
                 )
+            if (
+                revision.revision_available_at == parent.revision_available_at
+                and revision.publication_order is not None and parent.publication_order is not None
+                and revision.publication_order <= parent.publication_order
+            ):
+                raise MetaRecordError("same-clock correction publication order must follow its parent")
         key = (
             revision.task.family.family_id,
             revision.task.corpus_id,
@@ -356,9 +421,13 @@ class MetaHistory:
         research_exposures,
         information_as_of,
         snapshot_order=None,
+        protected_target_intervals=(),
     ):
         cutoff = utc(information_as_of)
+        intervals = protected_intervals(protected_target_intervals)
+        cutoff_ns = cutoff.value
         latest = {}
+        visible_at_cutoff = set()
         # Exact bucket lookup plus binary availability bound; no all-archive scan.
         for corpus in sorted(set(authorized_corpora)):
             for cohort in sorted(set(outcome_origins)):
@@ -366,30 +435,24 @@ class MetaHistory:
                     bucket = self._buckets.get(
                         (family_id, corpus, cohort, exposure), ()
                     )
-                    stop = bisect_left(bucket, (cutoff.value + 1, -1, ""))
-                    for _, sequence, rid in islice(bucket, stop):
+                    stop = bisect_left(bucket, (cutoff_ns + 1, -1, ""))
+                    for at_ns, sequence, rid in islice(bucket, stop):
                         revision = self._revisions[rid]
-                        if (
-                            revision.verification != "unverified"
-                            and _available(
-                                revision.revision_available_at,
-                                revision.publication_order,
-                                cutoff,
-                                snapshot_order,
-                            )
-                            and all(
-                                _available(
-                                    o.label_available_at,
-                                    o.publication_order,
-                                    cutoff,
-                                    snapshot_order,
-                                )
-                                for o in revision.outcomes
-                            )
-                        ):
-                            latest[revision.task.task_id] = (sequence, revision)
+                        if revision.verification == "unverified":
+                            continue
+                        if at_ns == cutoff_ns:
+                            if not _revision_available(revision, cutoff, snapshot_order):
+                                continue
+                            parent = self._revisions.get(revision.parent_revision_id)
+                            # Bucket order visits each parent first. A parent
+                            # at this timestamp needs eligible labels and review.
+                            if (parent is not None and parent.revision_available_at == cutoff
+                                    and parent.revision_id not in visible_at_cutoff):
+                                continue
+                            visible_at_cutoff.add(rid)
+                        latest[revision.task.task_id] = (sequence, revision)
         revisions = tuple(pair[1] for _, pair in sorted(latest.items()))
-        return HistorySnapshot(
+        args = (
             family_id,
             tuple(authorized_corpora),
             tuple(outcome_origins),
@@ -398,3 +461,8 @@ class MetaHistory:
             revisions,
             snapshot_order,
         )
+        if not intervals:
+            return HistorySnapshot(*args)
+        selected = tuple(revision for revision in revisions
+                         if not _overlaps_protected_target(revision.task, intervals))
+        return ProtectedHistorySnapshot(*args[:5], selected, snapshot_order, intervals)

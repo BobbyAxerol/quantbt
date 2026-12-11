@@ -340,6 +340,57 @@ def test_active_maintenance_checkpoint_keeps_one_cash_and_fee_history(feedback, 
 
 
 @pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("cutoff", (C3 - 1, PRE_RECEIPT), ids=("pending-risk", "pending-receipt"))
+@pytest.mark.parametrize("depth", (0, 4), ids=("zero-depth", "partial-depth"))
+def test_maintenance_retires_standing_gtc_before_ioc(feedback, cutoff, depth):
+    class RestingActor(RiskActor):
+        def on_order_event(self, context):
+            if context.received_at == ORDINARY_AT:
+                # The simulated wick never reaches this resting buy.
+                context.submit(place(ORDINARY, 0, price=59, lots=1).command)
+            elif context.received_at != CANCEL_AT:
+                super().on_order_event(context)
+
+    request, inputs = active_request(), maintenance_inputs(depth=depth)
+    prepared = prepare_bar1m_close(request, inputs, feedback_policy=feedback)
+    expected_actor = RestingActor()
+    expected = endpoint().simulate(financial_request=request, market_inputs=inputs,
+                                   strategy=expected_actor, feedback_policy=feedback)
+    assert_literal_reduction(expected, expected_actor, feedback, depth=depth)
+    cancel, = [row for row in reports(expected) if row["order_id"] == ORDINARY and row["report_kind"] == 7]
+    assert cancel["reason"] == "MODELED_BAR_MAINTENANCE_CANCEL"
+    assert (cancel["filled_count"], cancel["working_count"], cancel["terminal_unfilled_count"]) == (0, 0, 1)
+    assert _clock(cancel) == (C3, C3, RECEIPT)
+    terminal_reason = "IMMEDIATE_REMAINDER_CANCELED" if depth else "NO_TRADABLE_REMAINDER"
+    terminal, = [row for row in reports(expected) if row["reason"] == terminal_reason]
+    assert terminal["order_id"] == REDUCTION
+    assert cancel["report_id"] < terminal["report_id"]
+    if depth:
+        assert cancel["report_id"] < fills(expected)[-1]["report_id"]
+
+    actor = RestingActor()
+    with Bar1MCloseStreamV1(prepared, horizon=cutoff) as warm:
+        warm.drain(actor)
+        assert actor.fill_views == []
+        checkpoint = warm.checkpoint(caller_schema=CALLER, caller_state=actor.caller())
+        warm.append(END, expected_generation=0)
+        warm.drain(actor)
+        assert facts(warm.result(finalize=True)) == facts(expected)
+        assert actor.caller() == expected_actor.caller()
+
+    packet = Bar1MCloseCheckpointV1.from_manifest(checkpoint.manifest(), checkpoint.packet)
+    cold, caller = Bar1MCloseStreamV1.restore(
+        prepared, packet, expected_sha256=packet.fingerprint, caller_schema=CALLER,
+    )
+    with cold:
+        actor = RestingActor.restore(caller)
+        cold.append(END, expected_generation=0)
+        cold.drain(actor)
+        assert facts(cold.result(finalize=True)) == facts(expected)
+        assert actor.caller() == expected_actor.caller()
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
 @pytest.mark.parametrize("minute_offset", (0, 1), ids=("same-minute", "following-minute"))
 def test_repeated_maintenance_uses_residual_position_and_new_depth(feedback, minute_offset):
     inputs = repeated_inputs(minute_offset=minute_offset)

@@ -55,6 +55,9 @@ impl LiquidityExecutionCore {
                 LiquidityFidelityV1::ModeledBarPathCrossMarketV1 { .. } => {
                     crate::financial_transport::MODELED_BAR_CROSS_MARKET
                 }
+                LiquidityFidelityV1::ModeledBarPathPooledMarketV1 { .. } => {
+                    crate::financial_transport::MODELED_BAR_POOLED_MARKET
+                }
             },
             maximum_levels: output.spec.maximum_levels,
             maximum_age_ns: output.spec.maximum_age_ns,
@@ -73,6 +76,11 @@ impl LiquidityExecutionCore {
                     execution_end_at,
                 }
                 | LiquidityFidelityV1::ModeledBarPathCrossMarketV1 {
+                    execution_open_at,
+                    execution_end_at,
+                    ..
+                }
+                | LiquidityFidelityV1::ModeledBarPathPooledMarketV1 {
                     execution_open_at,
                     execution_end_at,
                     ..

@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 import math
 
+from ..core.event_contracts import ORDER_EVENT_REJECT, ORDER_STATUS_REJECTED, REJECT_FOK_INSUFFICIENT_QUANTITY
 from ..core.generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT
 from ..core.event_chronology_contract import EVENT_LIFECYCLE_V4_CHRONOLOGICAL
 
@@ -173,10 +174,17 @@ def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closin
             _need(row[8] <= 3, "fill order type")
     if events is not None:
         _need(isinstance(events, tuple) and len(events) == base["event_count"], "complete typed events")
+        max_reject = 14 if capacity_policy else 13 if owned_policy else 8
         for row in events:
             _need(isinstance(row, tuple) and len(row) == 6, "event row shape")
-            _integer(row[0], 0, 7); _integer(row[1], 0, 3)
-            _integer(row[2], -1); _integer(row[3], -1); _integer(row[4], -1, n_symbols - 1); _integer(row[5], 0, 14 if capacity_policy else 13 if owned_policy else 8)
+            kind = _integer(row[0], 0, 7)
+            status = _integer(row[1], 0, 3)
+            _integer(row[2], -1)
+            _integer(row[3], -1)
+            _integer(row[4], -1, n_symbols - 1)
+            reason = _integer(row[5])
+            _need(reason <= max_reject or (kind == ORDER_EVENT_REJECT and status == ORDER_STATUS_REJECTED
+                  and reason == REJECT_FOK_INSUFFICIENT_QUANTITY), "valid event rejection code")
         filled = [row for row in events if row[0] == 4]
         _need(len(filled) == base["fill_count"], "one native FILL event per actual fill")
         if fills is not None:

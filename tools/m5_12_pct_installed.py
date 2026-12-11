@@ -11,14 +11,14 @@ import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = {"tests/test_phase77_2_pct_equity_native.py": 16, "tests/test_m5_12_pct_alias.py": 3}
+MODULES = {"tests/test_phase77_2_pct_equity_native.py": 17, "tests/test_m5_12_pct_alias.py": 3}
 SCHEMA = "quantbt.m5_12.installed_pct.v1"
 PROOF_SCHEMA = "quantbt.m5_12.local_artifacts.v2"
 RELEASE_PROOF_SCHEMA = "qms-release-installed-pair-v1"
 PROOF_SCHEMAS = frozenset((PROOF_SCHEMA, RELEASE_PROOF_SCHEMA))
 CAPABILITY = "PCT_EQUITY_ACCEPTED_QTY_ACTIVITY_V1"
 ACTIVITY = "accepted_qty_position_states_v1"
-COUNTS = dict(tests=19, failures=0, errors=0, skipped=0)
+COUNTS = dict(tests=sum(MODULES.values()), failures=0, errors=0, skipped=0)
 NUMERIC_THREADS = dict(blas_threads=1, openmp_threads=1, numba_threads=1)
 PINNED_FILES = (*MODULES, "tools/m5_12_pct_installed.py", "tools/qms_e08_consumer.py",
     "tools/qms08_gate.py", "tools/qms08_package.py",
@@ -79,9 +79,9 @@ def counts_from_xml(path):
     suites = [root] if root.tag == "testsuite" else root.findall("testsuite")
     cases = list(root.iter("testcase"))
     counts = {key: sum(int(s.get(key, 0)) for s in suites) for key in COUNTS}
-    if (counts != COUNTS or len(cases) != 19 or any(
+    if (counts != COUNTS or len(cases) != COUNTS["tests"] or any(
             case.find(tag) is not None for case in cases for tag in ("failure", "error", "skipped"))):
-        raise ValueError("pct installed proof requires exactly 19 passing JUnit cases and no skips")
+        raise ValueError(f"pct installed proof requires exactly {COUNTS['tests']} passing JUnit cases and no skips")
     return counts
 
 
@@ -101,7 +101,7 @@ class Outcomes:
 
 
 def validate_outcomes(collected, reports, modules, xfail):
-    if (len(collected) != 19 or len(set(collected)) != 19 or set(reports) != set(collected)
+    if (len(collected) != COUNTS["tests"] or len(set(collected)) != len(collected) or set(reports) != set(collected)
             or modules != {str(ROOT / name): count for name, count in MODULES.items()} or xfail
             or any(phases != dict(setup="passed", call="passed", teardown="passed")
                    for phases in reports.values())):

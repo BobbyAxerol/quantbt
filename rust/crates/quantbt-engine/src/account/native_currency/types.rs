@@ -10,6 +10,60 @@ pub type BalanceKeyV1 = (AccountId, CurrencyId);
 pub type PositionKeyV1 = (AccountId, InstrumentId);
 pub type FinancialResult<T> = Result<T, FinancialErrorV1>;
 
+// Keep the legacy two-cell position-map wire. The upper bits belong to the
+// storage key alone and must never enter a market/instrument lookup.
+const POSITION_SIDE_SHIFT: u32 = 30;
+pub(crate) const POSITION_INSTRUMENT_LIMIT: u32 = 1 << POSITION_SIDE_SHIFT;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
+pub enum PositionSideV1 {
+    Net,
+    Long,
+    Short,
+}
+
+impl PositionSideV1 {
+    pub(crate) const fn accepts_lots(self, lots: i64) -> bool {
+        match self {
+            Self::Net => true,
+            Self::Long => lots >= 0,
+            Self::Short => lots <= 0,
+        }
+    }
+}
+
+pub fn position_key_v1(
+    account: AccountId,
+    instrument: InstrumentId,
+    side: PositionSideV1,
+) -> FinancialResult<PositionKeyV1> {
+    if instrument.0 >= POSITION_INSTRUMENT_LIMIT {
+        return Err(FinancialErrorV1::UnknownInstrument);
+    }
+    let tag = match side {
+        PositionSideV1::Net => 0,
+        PositionSideV1::Long => 1,
+        PositionSideV1::Short => 2,
+    };
+    Ok((
+        account,
+        InstrumentId(instrument.0 | (tag << POSITION_SIDE_SHIFT)),
+    ))
+}
+
+pub fn split_position_key_v1(
+    (account, stored): PositionKeyV1,
+) -> FinancialResult<(AccountId, InstrumentId, PositionSideV1)> {
+    let side = match stored.0 >> POSITION_SIDE_SHIFT {
+        0 => PositionSideV1::Net,
+        1 => PositionSideV1::Long,
+        2 => PositionSideV1::Short,
+        _ => return Err(FinancialErrorV1::InvalidInput("position side key")),
+    };
+    let instrument = InstrumentId(stored.0 & (POSITION_INSTRUMENT_LIMIT - 1));
+    Ok((account, instrument, side))
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum FinancialErrorV1 {
     InvalidInput(&'static str),
@@ -353,6 +407,37 @@ pub enum FinancialOperationKindV1 {
         revised_remaining: i64,
         retained_supplied_total: bool,
     },
+    /// Signed fill of an explicitly selected linear hedge leg.
+    PositionFillBySide {
+        account: AccountId,
+        instrument: InstrumentId,
+        position_side: PositionSideV1,
+        lots: i64,
+        price: ExactDecimalV1,
+    },
+}
+
+impl FinancialOperationKindV1 {
+    pub(crate) fn position_fill(
+        &self,
+    ) -> Option<(AccountId, InstrumentId, PositionSideV1, i64, ExactDecimalV1)> {
+        match *self {
+            Self::PositionFill {
+                account,
+                instrument,
+                lots,
+                price,
+            } => Some((account, instrument, PositionSideV1::Net, lots, price)),
+            Self::PositionFillBySide {
+                account,
+                instrument,
+                position_side,
+                lots,
+                price,
+            } => Some((account, instrument, position_side, lots, price)),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -443,6 +528,16 @@ pub struct PositionPostingV1 {
 pub(crate) fn add(left: i64, right: i64) -> FinancialResult<i64> {
     left.checked_add(right).ok_or(FinancialErrorV1::Overflow)
 }
+pub(super) fn fits_exact_position_lots(lots: i64) -> bool {
+    lots.unsigned_abs() < (1_u64 << f64::MANTISSA_DIGITS)
+}
+pub(super) fn position_lots_after_fill(previous: i64, delta: i64) -> FinancialResult<i64> {
+    let lots = add(previous, delta)?;
+    if !fits_exact_position_lots(lots) {
+        return Err(FinancialErrorV1::Overflow);
+    }
+    Ok(lots)
+}
 pub(crate) fn negate(value: i64) -> FinancialResult<i64> {
     value.checked_neg().ok_or(FinancialErrorV1::Overflow)
 }
@@ -480,3 +575,33 @@ pub(crate) fn book_float(spec: &NativeCurrencySpecV1, value: f64) -> FinancialRe
     Ok(count as i64)
 }
 pub type SharedFinancialPlanV1 = Arc<FinancialPlanV1>;
+
+#[cfg(test)]
+mod position_lots_tests {
+    use super::*;
+
+    #[test]
+    fn checked_position_lots_keep_one_way_flips_and_exact_bounds() {
+        let maximum = (1_i64 << f64::MANTISSA_DIGITS) - 1;
+        assert!(fits_exact_position_lots(maximum));
+        assert!(fits_exact_position_lots(-maximum));
+        assert!(!fits_exact_position_lots(maximum + 1));
+        assert!(!fits_exact_position_lots(i64::MIN));
+        assert_eq!(position_lots_after_fill(10, -4), Ok(6));
+        assert_eq!(position_lots_after_fill(-6, 6), Ok(0));
+        assert_eq!(position_lots_after_fill(6, -8), Ok(-2));
+        assert_eq!(position_lots_after_fill(maximum - 1, 1), Ok(maximum));
+        assert_eq!(
+            position_lots_after_fill(maximum, 1),
+            Err(FinancialErrorV1::Overflow)
+        );
+        assert_eq!(
+            position_lots_after_fill(-maximum, -1),
+            Err(FinancialErrorV1::Overflow)
+        );
+        assert_eq!(
+            position_lots_after_fill(i64::MAX, 1),
+            Err(FinancialErrorV1::Overflow)
+        );
+    }
+}

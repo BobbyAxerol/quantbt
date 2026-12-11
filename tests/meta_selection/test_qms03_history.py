@@ -674,6 +674,27 @@ def test_q3_t08_rehashed_raw_metric_is_not_verified_by_reusing_an_output_referen
         )
 
 
+def test_q3_t08_chunk_requires_source_and_restored_revision_ids_to_agree():
+    from quantbt.core.research_audit import ColumnarResearchTableV1
+
+    task, schema = make_task()
+    revision = revision_for(task, schema)
+    chunk = retention_chunk(revision, chunk_id="qms03-history-identity")
+    row, = chunk.to_records()
+    document = json.loads(row["checkpoint_json"])
+    source = document["payload"]
+    source["revision_available_at"] = source["revision_available_at"].replace("+00:00", "Z")
+    document["content_digest"] = digest(source)
+    row["checkpoint_json"] = json.dumps(document)
+    row["revision_id"] = digest({"schema": "qms-revision-v1", "record": source})
+    assert row["revision_id"] != revision.revision_id
+    mismatched = ColumnarResearchTableV1.from_records(
+        table_name=chunk.table_name, chunk_id=chunk.chunk_id, records=[row],
+    )
+    with pytest.raises(MetaRecordError, match="retained revision references mismatch"):
+        restore_chunk(mismatched, expected_logical_digest=mismatched.logical_digest)
+
+
 @pytest.mark.parametrize(
     "corruption",
     [

@@ -1,0 +1,4706 @@
+{
+  "schema": "qbt-mac-v03-scope/1",
+  "scope_id": "mac-v05-p00-d05872d",
+  "status": "MAINTAINER_REVIEWED_SCOPE",
+  "reviewer": "Bobby",
+  "authorized_profile": {
+    "base_approval": "Bobby, 2026-12-10 conversation approval for P00-01..05 and SDK01–02",
+    "candidate_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+    "release_baseline_sha": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+    "topology": "flat_shared_account",
+    "product": "linear_quote_settled",
+    "physical_accounts": 1,
+    "financial_posting_authorities_per_account": 1,
+    "alpha_instrument_overlap": false,
+    "alpha_count_minimum": 2,
+    "venue_claim": "model_fixture_scope; observed venue or paper/live requires separate authority",
+    "execution_profile_binding": "choose exact eligible session at Gate P/P09 from resolved_capabilities; no production default implied",
+    "data_roles": [
+      "signal/observation",
+      "execution",
+      "valuation",
+      "funding",
+      "FX",
+      "client_receipt"
+    ],
+    "advanced_profiles": {
+      "same_symbol_multi_owner": "EXPECTED_REFUSAL_IN_MVP",
+      "multiple_settlement_currency": "EXPECTED_REFUSAL_IN_MVP",
+      "hierarchy_segregated_hybrid": "EXPECTED_REFUSAL_IN_MVP",
+      "joint_options_inverse_or_portfolio_margin": "EXPECTED_REFUSAL_IN_MVP",
+      "live_and_venue_certification": "SEPARATE_AUTHORITY"
+    }
+  },
+  "anchors": {
+    "guide": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md#6-p00--exact-intake-route-inventory-and-scope-freeze",
+    "official_phase_plan_sha256": "6539c5cacbf1e4dd9617a0637fe194009b40776cbd362fd25bca74cb5f38882d",
+    "official_work_packages_sha256": "73dc2421c30192bac562986c94d9c997fd9b087438db95bd5b91c25471628ad2",
+    "requirement_index": "requirement_binding.csv",
+    "route_index": "route_binding.csv",
+    "source_index": "source_map.csv",
+    "artifact_manifest": "artifact_manifest.json",
+    "data_manifest": "data_manifest.json",
+    "baseline_diffs": "baseline_findings.json"
+  },
+  "profiles": {
+    "local-intake": {
+      "phase": "P00",
+      "endpoint": "50-method inventory and installed import witnesses",
+      "backend": "custody",
+      "product": "baseline v1.3.0 and NEXT-07 CP312",
+      "contract": "artifact/route clock identity",
+      "input_kind": "read-only"
+    },
+    "linear-ingress": {
+      "phase": "P01",
+      "endpoint": "FillReplay V2, orders and pct_equity",
+      "backend": "Rust linear V2 and qualified scalar",
+      "product": "linear quote settlement",
+      "contract": "actual event ids and canonical same-clock ordering",
+      "input_kind": "typed/frame and scalar"
+    },
+    "standalone-scalar": {
+      "phase": "P02",
+      "endpoint": "pct_equity and signal_notional",
+      "backend": "legacy Numba and selected Rust",
+      "product": "linear quote settlement",
+      "contract": "pre-trade eligible NAV at selected clock",
+      "input_kind": "single-symbol OHLCV and target"
+    },
+    "declared-chronology": {
+      "phase": "P03",
+      "endpoint": "orders, native_event_strategy, intrabar_bracket_chronological",
+      "backend": "explicit Python/Numba/Rust",
+      "product": "linear quote settlement",
+      "contract": "V2 close, V4 open, V5 close and opt-in BAR1M",
+      "input_kind": "observed clock and path-tagged commands"
+    },
+    "bounded-order-lifecycle": {
+      "phase": "P04",
+      "endpoint": "orders and conditional/bracket routes",
+      "backend": "selected native event authority",
+      "product": "qualified linear or spot cell",
+      "contract": "venue profile order/receipt chronology",
+      "input_kind": "command tape and depth"
+    },
+    "financial-owner": {
+      "phase": "P05",
+      "endpoint": "fill_replay, native_event_strategy and risk controls",
+      "backend": "native_currency_v1 / rust_v2",
+      "product": "selected single-account product tuple",
+      "contract": "fixing/effect/receipt clocks",
+      "input_kind": "typed financial requests"
+    },
+    "standalone-specialized": {
+      "phase": "P06",
+      "endpoint": "DCA, options, basket and arbitrage",
+      "backend": "qualified route-specific owner",
+      "product": "selected linear, spot, options or multi-leg tuple",
+      "contract": "per-leg clock and calendar",
+      "input_kind": "product-specific typed tapes"
+    },
+    "portfolio-target": {
+      "phase": "P07",
+      "endpoint": "portfolio",
+      "backend": "native_portfolio / legacy_portfolio",
+      "product": "linear gross cross netting",
+      "contract": "close-target clock",
+      "input_kind": "direct/prepared position matrices"
+    },
+    "portfolio-conditional": {
+      "phase": "P08",
+      "endpoint": "PortfolioConditionalV1 and bounded shared target helper",
+      "backend": "native_event/Rust",
+      "product": "shared linear account",
+      "contract": "declared joint path or explicit target contract",
+      "input_kind": "position/command tape"
+    },
+    "single-alpha-seam": {
+      "phase": "P09",
+      "endpoint": "existing session with planned private MAC adapter",
+      "backend": "bind qualified owner after Gate P",
+      "product": "one linear quote-settled account",
+      "contract": "owner observation/receipt/ingress",
+      "input_kind": "registered strategy / typed spec"
+    },
+    "actual-capital-receipts": {
+      "phase": "P10",
+      "endpoint": "planned MAC controller over one financial session",
+      "backend": "same owner as P09",
+      "product": "flat quote-settled account",
+      "contract": "actual reserve/commit/release frontier",
+      "input_kind": "capital policy intents and receipts"
+    },
+    "flat-disjoint-mac": {
+      "phase": "P11",
+      "endpoint": "planned MAC Simple/Advanced over one session",
+      "backend": "P09 owner qualified at Gate P",
+      "product": "two disjoint alphas on one linear quote-settled account",
+      "contract": "one common owner clock with explicit alpha schedules",
+      "input_kind": "joint session with retained owner receipts"
+    },
+    "advanced-scope-boundary": {
+      "phase": "P12",
+      "endpoint": "planned MAC preflight / existing specialized profiles",
+      "backend": "separate authority before any selected extension",
+      "product": "outside flat linear MVP",
+      "contract": "authority-specific, selected at separate review",
+      "input_kind": "optional topology or expected refusal"
+    },
+    "joint-research": {
+      "phase": "P13",
+      "endpoint": "walk_forward, prepared evaluators, APF and RI readback",
+      "backend": "existing owner and evaluator",
+      "product": "selected Gate MAC account/claim",
+      "contract": "fold cutoff and observed outcome",
+      "input_kind": "typed retained joint outcomes"
+    },
+    "release-intake": {
+      "phase": "P14",
+      "endpoint": "wheel consumer and rollback",
+      "backend": "exact final core/native tuple",
+      "product": "reviewed release profile",
+      "contract": "manifest and execution clocks",
+      "input_kind": "offline clean wheel and rollback proof"
+    }
+  },
+  "evidence_rule": "Intake identifies case groups. Requirement and route indexes carry individual rows, receipt scope and blockers. ENGINE_MATCH is an expected exit, not a current result. Future runtime cells require the owning phase plus actual engine proof or exact scoped inheritance.",
+  "cases": [
+    {
+      "case_id": "MAC:P00-01:gate",
+      "phase": "P00",
+      "wp_id": "P00-01",
+      "owner": "Release / QA",
+      "task": "Authenticate source, core/native wheel and imported bytes",
+      "profile_id": "local-intake",
+      "endpoint": "50-method inventory and installed import witnesses",
+      "backend": "custody",
+      "product": "baseline v1.3.0 and NEXT-07 CP312",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "artifact/route clock identity",
+      "input_kind": "read-only",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "exact receipt",
+      "requirement_ids": [
+        "PFAM:01",
+        "PFAM:25",
+        "PFAM:26",
+        "WP:P00-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-01.01",
+        "mac-v05-route-01.02",
+        "mac-v05-route-01.03",
+        "mac-v05-route-25.01",
+        "mac-v05-route-26.01",
+        "mac-v05-route-26.02"
+      ],
+      "route_case_ids": [
+        "R:01.01",
+        "R:01.02",
+        "R:01.03",
+        "R:25.01",
+        "R:26.01",
+        "R:26.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "INTAKE_IDENTITY",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P00-01:oracle"
+      ],
+      "oracle": "Release and successor have independently pinned SHA/tree, archive hashes and real import origins.",
+      "expected_fixture_path": "intake.json",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 824,
+        "heading": "6. P00 — Exact intake, route inventory and scope freeze"
+      },
+      "fixture_label": "intake.json",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "LOCAL_INTAKE_READY"
+    },
+    {
+      "case_id": "MAC:P00-02:gate",
+      "phase": "P00",
+      "wp_id": "P00-02",
+      "owner": "Release / QA",
+      "task": "Enumerate public, prepared, replay and internal helper routes",
+      "profile_id": "local-intake",
+      "endpoint": "50-method inventory and installed import witnesses",
+      "backend": "custody",
+      "product": "baseline v1.3.0 and NEXT-07 CP312",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "artifact/route clock identity",
+      "input_kind": "read-only",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "exact receipt",
+      "requirement_ids": [
+        "PFAM:01",
+        "PFAM:02",
+        "PFAM:03",
+        "PFAM:04",
+        "PFAM:05",
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:08",
+        "PFAM:09",
+        "PFAM:10",
+        "PFAM:11",
+        "PFAM:12",
+        "PFAM:13",
+        "PFAM:14",
+        "PFAM:15",
+        "PFAM:16",
+        "PFAM:17",
+        "PFAM:18",
+        "PFAM:19",
+        "PFAM:20",
+        "PFAM:21",
+        "PFAM:22",
+        "PFAM:23",
+        "PFAM:24",
+        "PFAM:25",
+        "PFAM:26",
+        "WP:P00-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-01.01",
+        "mac-v05-route-01.02",
+        "mac-v05-route-01.03",
+        "mac-v05-route-02.01",
+        "mac-v05-route-02.02",
+        "mac-v05-route-02.03",
+        "mac-v05-route-03.01",
+        "mac-v05-route-03.02",
+        "mac-v05-route-04.01",
+        "mac-v05-route-04.02",
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-07.01",
+        "mac-v05-route-07.02",
+        "mac-v05-route-08.01",
+        "mac-v05-route-08.02",
+        "mac-v05-route-08.03",
+        "mac-v05-route-09.01",
+        "mac-v05-route-09.02",
+        "mac-v05-route-09.03",
+        "mac-v05-route-10.01",
+        "mac-v05-route-10.02",
+        "mac-v05-route-10.03",
+        "mac-v05-route-11.01",
+        "mac-v05-route-11.02",
+        "mac-v05-route-11.03",
+        "mac-v05-route-11.04",
+        "mac-v05-route-11.05",
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02",
+        "mac-v05-route-13.01",
+        "mac-v05-route-14.01",
+        "mac-v05-route-14.02",
+        "mac-v05-route-14.03",
+        "mac-v05-route-14.04",
+        "mac-v05-route-15.01",
+        "mac-v05-route-15.02",
+        "mac-v05-route-16.01",
+        "mac-v05-route-16.02",
+        "mac-v05-route-16.03",
+        "mac-v05-route-17.01",
+        "mac-v05-route-17.02",
+        "mac-v05-route-17.03",
+        "mac-v05-route-18.01",
+        "mac-v05-route-18.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-20.01",
+        "mac-v05-route-20.02",
+        "mac-v05-route-21.01",
+        "mac-v05-route-21.02",
+        "mac-v05-route-22.01",
+        "mac-v05-route-22.02",
+        "mac-v05-route-23.01",
+        "mac-v05-route-23.02",
+        "mac-v05-route-24.01",
+        "mac-v05-route-24.02",
+        "mac-v05-route-25.01",
+        "mac-v05-route-26.01",
+        "mac-v05-route-26.02"
+      ],
+      "route_case_ids": [
+        "R:01.01",
+        "R:01.02",
+        "R:01.03",
+        "R:02.01",
+        "R:02.02",
+        "R:02.03",
+        "R:03.01",
+        "R:03.02",
+        "R:04.01",
+        "R:04.02",
+        "R:05.01",
+        "R:05.02",
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:07.01",
+        "R:07.02",
+        "R:08.01",
+        "R:08.02",
+        "R:08.03",
+        "R:09.01",
+        "R:09.02",
+        "R:09.03",
+        "R:10.01",
+        "R:10.02",
+        "R:10.03",
+        "R:11.01",
+        "R:11.02",
+        "R:11.03",
+        "R:11.04",
+        "R:11.05",
+        "R:12.01",
+        "R:12.02",
+        "R:13.01",
+        "R:14.01",
+        "R:14.02",
+        "R:14.03",
+        "R:14.04",
+        "R:15.01",
+        "R:15.02",
+        "R:16.01",
+        "R:16.02",
+        "R:16.03",
+        "R:17.01",
+        "R:17.02",
+        "R:17.03",
+        "R:18.01",
+        "R:18.02",
+        "R:19.01",
+        "R:19.02",
+        "R:20.01",
+        "R:20.02",
+        "R:21.01",
+        "R:21.02",
+        "R:22.01",
+        "R:22.02",
+        "R:23.01",
+        "R:23.02",
+        "R:24.01",
+        "R:24.02",
+        "R:25.01",
+        "R:26.01",
+        "R:26.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "INTAKE_IDENTITY",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P00-02:oracle"
+      ],
+      "oracle": "Enumerate 50 callable locators and follow every registered family to a source owner or a named refusal.",
+      "expected_fixture_path": "source_map.csv",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 824,
+        "heading": "6. P00 — Exact intake, route inventory and scope freeze"
+      },
+      "fixture_label": "source_map.csv",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "LOCAL_INTAKE_READY"
+    },
+    {
+      "case_id": "MAC:P00-03:gate",
+      "phase": "P00",
+      "wp_id": "P00-03",
+      "owner": "Release / QA",
+      "task": "Bind supported product/account/order/TIF/clock/backend/retention tuples",
+      "profile_id": "local-intake",
+      "endpoint": "50-method inventory and installed import witnesses",
+      "backend": "custody",
+      "product": "baseline v1.3.0 and NEXT-07 CP312",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "artifact/route clock identity",
+      "input_kind": "read-only",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "exact receipt",
+      "requirement_ids": [
+        "PFAM:01",
+        "PFAM:04",
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:10",
+        "PFAM:11",
+        "PFAM:12",
+        "PFAM:19",
+        "PFAM:20",
+        "PFAM:24",
+        "PFAM:26",
+        "WP:P00-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-01.01",
+        "mac-v05-route-01.02",
+        "mac-v05-route-01.03",
+        "mac-v05-route-04.01",
+        "mac-v05-route-04.02",
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-07.01",
+        "mac-v05-route-07.02",
+        "mac-v05-route-10.01",
+        "mac-v05-route-10.02",
+        "mac-v05-route-10.03",
+        "mac-v05-route-11.01",
+        "mac-v05-route-11.02",
+        "mac-v05-route-11.03",
+        "mac-v05-route-11.04",
+        "mac-v05-route-11.05",
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-20.01",
+        "mac-v05-route-20.02",
+        "mac-v05-route-24.01",
+        "mac-v05-route-24.02",
+        "mac-v05-route-26.01",
+        "mac-v05-route-26.02"
+      ],
+      "route_case_ids": [
+        "R:01.01",
+        "R:01.02",
+        "R:01.03",
+        "R:04.01",
+        "R:04.02",
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:07.01",
+        "R:07.02",
+        "R:10.01",
+        "R:10.02",
+        "R:10.03",
+        "R:11.01",
+        "R:11.02",
+        "R:11.03",
+        "R:11.04",
+        "R:11.05",
+        "R:12.01",
+        "R:12.02",
+        "R:19.01",
+        "R:19.02",
+        "R:20.01",
+        "R:20.02",
+        "R:24.01",
+        "R:24.02",
+        "R:26.01",
+        "R:26.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "INTAKE_IDENTITY",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P00-03:oracle"
+      ],
+      "oracle": "Resolve typed backend, product, account, clock and output roles before making a capability claim.",
+      "expected_fixture_path": "route_binding.csv",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 824,
+        "heading": "6. P00 — Exact intake, route inventory and scope freeze"
+      },
+      "fixture_label": "route_binding.csv",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "LOCAL_INTAKE_READY"
+    },
+    {
+      "case_id": "MAC:P00-04:gate",
+      "phase": "P00",
+      "wp_id": "P00-04",
+      "owner": "Release / QA",
+      "task": "Re-run R3/R4 baseline and freeze raw receipts",
+      "profile_id": "local-intake",
+      "endpoint": "50-method inventory and installed import witnesses",
+      "backend": "custody",
+      "product": "baseline v1.3.0 and NEXT-07 CP312",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "artifact/route clock identity",
+      "input_kind": "read-only",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "exact receipt",
+      "requirement_ids": [
+        "PFAM:01",
+        "PFAM:02",
+        "PFAM:10",
+        "PFAM:11",
+        "PFAM:26",
+        "WP:P00-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-01.01",
+        "mac-v05-route-01.02",
+        "mac-v05-route-01.03",
+        "mac-v05-route-02.01",
+        "mac-v05-route-02.02",
+        "mac-v05-route-02.03",
+        "mac-v05-route-10.01",
+        "mac-v05-route-10.02",
+        "mac-v05-route-10.03",
+        "mac-v05-route-11.01",
+        "mac-v05-route-11.02",
+        "mac-v05-route-11.03",
+        "mac-v05-route-11.04",
+        "mac-v05-route-11.05",
+        "mac-v05-route-26.01",
+        "mac-v05-route-26.02"
+      ],
+      "route_case_ids": [
+        "R:01.01",
+        "R:01.02",
+        "R:01.03",
+        "R:02.01",
+        "R:02.02",
+        "R:02.03",
+        "R:10.01",
+        "R:10.02",
+        "R:10.03",
+        "R:11.01",
+        "R:11.02",
+        "R:11.03",
+        "R:11.04",
+        "R:11.05",
+        "R:26.01",
+        "R:26.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "INTAKE_IDENTITY",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P00-04:oracle"
+      ],
+      "oracle": "Retain baseline divergences and bind each successor witness to exact case and artifact.",
+      "expected_fixture_path": "baseline_findings.json",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 824,
+        "heading": "6. P00 — Exact intake, route inventory and scope freeze"
+      },
+      "fixture_label": "baseline_findings.json",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "LOCAL_INTAKE_READY"
+    },
+    {
+      "case_id": "MAC:P00-05:gate",
+      "phase": "P00",
+      "wp_id": "P00-05",
+      "owner": "Release / QA",
+      "task": "Freeze oracle and candidate profile manifest",
+      "profile_id": "local-intake",
+      "endpoint": "50-method inventory and installed import witnesses",
+      "backend": "custody",
+      "product": "baseline v1.3.0 and NEXT-07 CP312",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "artifact/route clock identity",
+      "input_kind": "read-only",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "exact receipt",
+      "requirement_ids": [
+        "PFAM:19",
+        "PFAM:23",
+        "PFAM:25",
+        "PFAM:26",
+        "WP:P00-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-23.01",
+        "mac-v05-route-23.02",
+        "mac-v05-route-25.01",
+        "mac-v05-route-26.01",
+        "mac-v05-route-26.02"
+      ],
+      "route_case_ids": [
+        "R:19.01",
+        "R:19.02",
+        "R:23.01",
+        "R:23.02",
+        "R:25.01",
+        "R:26.01",
+        "R:26.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "INTAKE_IDENTITY",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P00-05:oracle"
+      ],
+      "oracle": "Every retained gate and unresolved claim has an owner, phase, expected outcome and evidence disposition.",
+      "expected_fixture_path": "scope.json",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 824,
+        "heading": "6. P00 — Exact intake, route inventory and scope freeze"
+      },
+      "fixture_label": "scope.json",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "LOCAL_INTAKE_READY"
+    },
+    {
+      "case_id": "MAC:P01-01:gate",
+      "phase": "P01",
+      "wp_id": "P01-01",
+      "owner": "Core schema / ledger",
+      "task": "Typed event and symbol identity",
+      "profile_id": "linear-ingress",
+      "endpoint": "FillReplay V2, orders and pct_equity",
+      "backend": "Rust linear V2 and qualified scalar",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "actual event ids and canonical same-clock ordering",
+      "input_kind": "typed/frame and scalar",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:10",
+        "PFAM:19",
+        "WP:P01-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-10.01",
+        "mac-v05-route-10.02"
+      ],
+      "route_case_ids": [
+        "R:10.01",
+        "R:10.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P01-01:oracle"
+      ],
+      "oracle": "Adjacent IDs around 2^53 and u64 limits remain exact in typed/frame posting and trace.",
+      "expected_fixture_path": "tests/test_fill_replay_v2_identity.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 830,
+        "heading": "7. P01 — Canonical inputs, event identity and cost normalization"
+      },
+      "fixture_label": "tests/test_fill_replay_v2_identity.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P01-02:gate",
+      "phase": "P01",
+      "wp_id": "P01-02",
+      "owner": "Core schema / ledger",
+      "task": "duplicate/replay/ordering and invalid input guards",
+      "profile_id": "linear-ingress",
+      "endpoint": "FillReplay V2, orders and pct_equity",
+      "backend": "Rust linear V2 and qualified scalar",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "actual event ids and canonical same-clock ordering",
+      "input_kind": "typed/frame and scalar",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:04",
+        "PFAM:10",
+        "PFAM:19",
+        "WP:P01-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-10.01",
+        "mac-v05-route-10.02"
+      ],
+      "route_case_ids": [
+        "R:10.01",
+        "R:10.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P01-02:oracle"
+      ],
+      "oracle": "Conflicting duplicate, overflow, bool and fractional identity fail before mutation.",
+      "expected_fixture_path": "tests/test_fill_replay_v2_identity.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 830,
+        "heading": "7. P01 — Canonical inputs, event identity and cost normalization"
+      },
+      "fixture_label": "tests/test_fill_replay_v2_identity.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P01-03:gate",
+      "phase": "P01",
+      "wp_id": "P01-03",
+      "owner": "Core schema / ledger",
+      "task": "cost normalization fee/slippage aliases and receipt effective values",
+      "profile_id": "linear-ingress",
+      "endpoint": "FillReplay V2, orders and pct_equity",
+      "backend": "Rust linear V2 and qualified scalar",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "actual event ids and canonical same-clock ordering",
+      "input_kind": "typed/frame and scalar",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:02",
+        "PFAM:10",
+        "WP:P01-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-02.01",
+        "mac-v05-route-02.03",
+        "mac-v05-route-10.01",
+        "mac-v05-route-10.02"
+      ],
+      "route_case_ids": [
+        "R:02.01",
+        "R:02.03",
+        "R:10.01",
+        "R:10.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P01-03:oracle"
+      ],
+      "oracle": "One way 1% yields actual fee 10.50 and NAV 1039.50, with slippage separately attributable.",
+      "expected_fixture_path": "tests/test_r3_order_validation_and_pct_equity_cost.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 830,
+        "heading": "7. P01 — Canonical inputs, event identity and cost normalization"
+      },
+      "fixture_label": "tests/test_r3_order_validation_and_pct_equity_cost.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P01-04:gate",
+      "phase": "P01",
+      "wp_id": "P01-04",
+      "owner": "Core schema / ledger",
+      "task": "deterministic data normalization, cache identity and provenance",
+      "profile_id": "linear-ingress",
+      "endpoint": "FillReplay V2, orders and pct_equity",
+      "backend": "Rust linear V2 and qualified scalar",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "actual event ids and canonical same-clock ordering",
+      "input_kind": "typed/frame and scalar",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:08",
+        "PFAM:10",
+        "PFAM:24",
+        "WP:P01-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-10.01",
+        "mac-v05-route-10.02"
+      ],
+      "route_case_ids": [
+        "R:10.01",
+        "R:10.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P01-04:oracle"
+      ],
+      "oracle": "Identical instants bind the same calendar; a shifted nanosecond and malformed funding masks fail closed.",
+      "expected_fixture_path": "tests/q12116/test_chronological_input_funding_replacement.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 830,
+        "heading": "7. P01 — Canonical inputs, event identity and cost normalization"
+      },
+      "fixture_label": "tests/q12116/test_chronological_input_funding_replacement.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P01-05:gate",
+      "phase": "P01",
+      "wp_id": "P01-05",
+      "owner": "Core schema / ledger",
+      "task": "before/after wheel R4 reproductions",
+      "profile_id": "linear-ingress",
+      "endpoint": "FillReplay V2, orders and pct_equity",
+      "backend": "Rust linear V2 and qualified scalar",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "actual event ids and canonical same-clock ordering",
+      "input_kind": "typed/frame and scalar",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:02",
+        "PFAM:10",
+        "WP:P01-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-02.01",
+        "mac-v05-route-02.03",
+        "mac-v05-route-10.01",
+        "mac-v05-route-10.02"
+      ],
+      "route_case_ids": [
+        "R:02.01",
+        "R:02.03",
+        "R:10.01",
+        "R:10.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P01-05:oracle"
+      ],
+      "oracle": "Before/after R4 identity and fee retain the exact bad baseline, expected literal values and successor trace.",
+      "expected_fixture_path": "baseline_findings.json",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 830,
+        "heading": "7. P01 — Canonical inputs, event identity and cost normalization"
+      },
+      "fixture_label": "baseline_findings.json",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P02-01:gate",
+      "phase": "P02",
+      "wp_id": "P02-01",
+      "owner": "Core sizing / accounting",
+      "task": "Instrument metadata, lots, minimums, multiplier and sign",
+      "profile_id": "standalone-scalar",
+      "endpoint": "pct_equity and signal_notional",
+      "backend": "legacy Numba and selected Rust",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "pre-trade eligible NAV at selected clock",
+      "input_kind": "single-symbol OHLCV and target",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:01",
+        "PFAM:02",
+        "PFAM:03",
+        "WP:P02-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-01.01",
+        "mac-v05-route-01.02",
+        "mac-v05-route-01.03",
+        "mac-v05-route-02.02",
+        "mac-v05-route-03.01"
+      ],
+      "route_case_ids": [
+        "R:01.01",
+        "R:01.02",
+        "R:01.03",
+        "R:02.02",
+        "R:03.01"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P02-01:oracle"
+      ],
+      "oracle": "NAV 1000, fraction 0.5, mark 100 and multiplier 1 resolve 5 contracts; multiplier scales notional, lot and proceeds.",
+      "expected_fixture_path": "tests/test_portfolio_legacy_review_fixes.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 836,
+        "heading": "8. P02 — Single-instrument target sizing and accounting"
+      },
+      "fixture_label": "tests/test_portfolio_legacy_review_fixes.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P02-02:gate",
+      "phase": "P02",
+      "wp_id": "P02-02",
+      "owner": "Core sizing / accounting",
+      "task": "pct_equity/signal_notional/unit/notional and vectorized route",
+      "profile_id": "standalone-scalar",
+      "endpoint": "pct_equity and signal_notional",
+      "backend": "legacy Numba and selected Rust",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "pre-trade eligible NAV at selected clock",
+      "input_kind": "single-symbol OHLCV and target",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:01",
+        "PFAM:02",
+        "PFAM:03",
+        "WP:P02-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-01.01",
+        "mac-v05-route-01.02",
+        "mac-v05-route-01.03",
+        "mac-v05-route-02.02",
+        "mac-v05-route-03.01"
+      ],
+      "route_case_ids": [
+        "R:01.01",
+        "R:01.02",
+        "R:01.03",
+        "R:02.02",
+        "R:03.01"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P02-02:oracle"
+      ],
+      "oracle": "Unit, target units and signal notional follow their size anchors on both signs and reversal.",
+      "expected_fixture_path": "tests/test_portfolio_legacy_review_fixes.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 836,
+        "heading": "8. P02 — Single-instrument target sizing and accounting"
+      },
+      "fixture_label": "tests/test_portfolio_legacy_review_fixes.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P02-03:gate",
+      "phase": "P02",
+      "wp_id": "P02-03",
+      "owner": "Core sizing / accounting",
+      "task": "trade/position/PnL bridge, reversals, fees, slippage",
+      "profile_id": "standalone-scalar",
+      "endpoint": "pct_equity and signal_notional",
+      "backend": "legacy Numba and selected Rust",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "pre-trade eligible NAV at selected clock",
+      "input_kind": "single-symbol OHLCV and target",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:01",
+        "PFAM:02",
+        "PFAM:25",
+        "WP:P02-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-01.01",
+        "mac-v05-route-01.02",
+        "mac-v05-route-01.03",
+        "mac-v05-route-02.02"
+      ],
+      "route_case_ids": [
+        "R:01.01",
+        "R:01.02",
+        "R:01.03",
+        "R:02.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P02-03:oracle"
+      ],
+      "oracle": "Carried plus realized/unrealized PnL, fees and cash reconcile at every actual transition.",
+      "expected_fixture_path": "tests/test_r3_order_validation_and_pct_equity_cost.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 836,
+        "heading": "8. P02 — Single-instrument target sizing and accounting"
+      },
+      "fixture_label": "tests/test_r3_order_validation_and_pct_equity_cost.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P02-04:gate",
+      "phase": "P02",
+      "wp_id": "P02-04",
+      "owner": "Core sizing / accounting",
+      "task": "no future leakage, prepared/reset/score parity",
+      "profile_id": "standalone-scalar",
+      "endpoint": "pct_equity and signal_notional",
+      "backend": "legacy Numba and selected Rust",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "pre-trade eligible NAV at selected clock",
+      "input_kind": "single-symbol OHLCV and target",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:01",
+        "PFAM:02",
+        "PFAM:08",
+        "WP:P02-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-01.01",
+        "mac-v05-route-01.02",
+        "mac-v05-route-01.03",
+        "mac-v05-route-02.02"
+      ],
+      "route_case_ids": [
+        "R:01.01",
+        "R:01.02",
+        "R:01.03",
+        "R:02.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P02-04:oracle"
+      ],
+      "oracle": "Unavailable input cannot create a fill; legal earlier prefix is unchanged by future suffix.",
+      "expected_fixture_path": "tests/q12116/test_ohlcv_input_authority.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 836,
+        "heading": "8. P02 — Single-instrument target sizing and accounting"
+      },
+      "fixture_label": "tests/q12116/test_ohlcv_input_authority.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P02-05:gate",
+      "phase": "P02",
+      "wp_id": "P02-05",
+      "owner": "Core sizing / accounting",
+      "task": "input rejection and public result assertions",
+      "profile_id": "standalone-scalar",
+      "endpoint": "pct_equity and signal_notional",
+      "backend": "legacy Numba and selected Rust",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "pre-trade eligible NAV at selected clock",
+      "input_kind": "single-symbol OHLCV and target",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:01",
+        "PFAM:03",
+        "PFAM:25",
+        "WP:P02-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-01.01",
+        "mac-v05-route-01.02",
+        "mac-v05-route-01.03",
+        "mac-v05-route-03.01"
+      ],
+      "route_case_ids": [
+        "R:01.01",
+        "R:01.02",
+        "R:01.03",
+        "R:03.01"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P02-05:oracle"
+      ],
+      "oracle": "Unsupported minima, precision and scope reject consistently, with actual accepted positions in public output.",
+      "expected_fixture_path": "tests/test_portfolio_legacy_review_fixes.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 836,
+        "heading": "8. P02 — Single-instrument target sizing and accounting"
+      },
+      "fixture_label": "tests/test_portfolio_legacy_review_fixes.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P03-01:gate",
+      "phase": "P03",
+      "wp_id": "P03-01",
+      "owner": "Native event / intrabar",
+      "task": "V2 frozen compatibility and V3 retired guards",
+      "profile_id": "declared-chronology",
+      "endpoint": "orders, native_event_strategy, intrabar_bracket_chronological",
+      "backend": "explicit Python/Numba/Rust",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "V2 close, V4 open, V5 close and opt-in BAR1M",
+      "input_kind": "observed clock and path-tagged commands",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:04",
+        "PFAM:06",
+        "PFAM:07",
+        "WP:P03-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-07.01",
+        "mac-v05-route-07.02"
+      ],
+      "route_case_ids": [
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:07.01",
+        "R:07.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P03-01:oracle"
+      ],
+      "oracle": "V2 remains next-close and live V3 requires the retired refusal; archived readback preserves identity.",
+      "expected_fixture_path": "tools/v3_test_roster.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 842,
+        "heading": "9. P03 — Single-instrument execution chronology and intrabar"
+      },
+      "fixture_label": "tools/v3_test_roster.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P03-02:gate",
+      "phase": "P03",
+      "wp_id": "P03-02",
+      "owner": "Native event / intrabar",
+      "task": "V4 opening and V5 closing ingress",
+      "profile_id": "declared-chronology",
+      "endpoint": "orders, native_event_strategy, intrabar_bracket_chronological",
+      "backend": "explicit Python/Numba/Rust",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "V2 close, V4 open, V5 close and opt-in BAR1M",
+      "input_kind": "observed clock and path-tagged commands",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:06",
+        "PFAM:07",
+        "WP:P03-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-07.01",
+        "mac-v05-route-07.02"
+      ],
+      "route_case_ids": [
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:07.01",
+        "R:07.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P03-02:oracle"
+      ],
+      "oracle": "V4 eligible Open and V5 post-funding Close stay distinct under prepared and raw input.",
+      "expected_fixture_path": "tests/q12116/test_chronological_input_funding_replacement.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 842,
+        "heading": "9. P03 — Single-instrument execution chronology and intrabar"
+      },
+      "fixture_label": "tests/q12116/test_chronological_input_funding_replacement.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P03-03:gate",
+      "phase": "P03",
+      "wp_id": "P03-03",
+      "owner": "Native event / intrabar",
+      "task": "OHLC/OLHC gap/trigger chronology and mark/trade separation",
+      "profile_id": "declared-chronology",
+      "endpoint": "orders, native_event_strategy, intrabar_bracket_chronological",
+      "backend": "explicit Python/Numba/Rust",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "V2 close, V4 open, V5 close and opt-in BAR1M",
+      "input_kind": "observed clock and path-tagged commands",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:08",
+        "PFAM:24",
+        "WP:P03-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-07.01",
+        "mac-v05-route-07.02",
+        "mac-v05-route-08.01",
+        "mac-v05-route-08.02",
+        "mac-v05-route-08.03"
+      ],
+      "route_case_ids": [
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:07.01",
+        "R:07.02",
+        "R:08.01",
+        "R:08.02",
+        "R:08.03"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P03-03:oracle"
+      ],
+      "oracle": "For price path 100/106/97/101 and bracket 105/98, the single exit is 105 OHLC or 98 OLHC.",
+      "expected_fixture_path": "tests/q12116/test_intrabar_literal_dual_touch.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 842,
+        "heading": "9. P03 — Single-instrument execution chronology and intrabar"
+      },
+      "fixture_label": "tests/q12116/test_intrabar_literal_dual_touch.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P03-04:gate",
+      "phase": "P03",
+      "wp_id": "P03-04",
+      "owner": "Native event / intrabar",
+      "task": "intrabar Python/Numba/Rust and event static/reactive shadow",
+      "profile_id": "declared-chronology",
+      "endpoint": "orders, native_event_strategy, intrabar_bracket_chronological",
+      "backend": "explicit Python/Numba/Rust",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "V2 close, V4 open, V5 close and opt-in BAR1M",
+      "input_kind": "observed clock and path-tagged commands",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:08",
+        "WP:P03-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-07.01",
+        "mac-v05-route-07.02",
+        "mac-v05-route-08.01",
+        "mac-v05-route-08.02",
+        "mac-v05-route-08.03"
+      ],
+      "route_case_ids": [
+        "R:05.01",
+        "R:05.02",
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:07.01",
+        "R:07.02",
+        "R:08.01",
+        "R:08.02",
+        "R:08.03"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P03-04:oracle"
+      ],
+      "oracle": "Reference, compiled and qualified event routes agree per observed event on the same path and commands.",
+      "expected_fixture_path": "tests/q12116/test_r3_b_chronology.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 842,
+        "heading": "9. P03 — Single-instrument execution chronology and intrabar"
+      },
+      "fixture_label": "tests/q12116/test_r3_b_chronology.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P03-05:gate",
+      "phase": "P03",
+      "wp_id": "P03-05",
+      "owner": "Native event / intrabar",
+      "task": "prefix perturbation and per-event trace parity",
+      "profile_id": "declared-chronology",
+      "endpoint": "orders, native_event_strategy, intrabar_bracket_chronological",
+      "backend": "explicit Python/Numba/Rust",
+      "product": "linear quote settlement",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "V2 close, V4 open, V5 close and opt-in BAR1M",
+      "input_kind": "observed clock and path-tagged commands",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:06",
+        "PFAM:08",
+        "PFAM:24",
+        "WP:P03-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-08.01",
+        "mac-v05-route-08.02",
+        "mac-v05-route-08.03"
+      ],
+      "route_case_ids": [
+        "R:05.01",
+        "R:05.02",
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:08.01",
+        "R:08.02",
+        "R:08.03"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P03-05:oracle"
+      ],
+      "oracle": "Only legal observations affect the prefix, including late receipt and ambiguity scenarios.",
+      "expected_fixture_path": "tests/q12116/test_oma_bar1m_scenario_pair.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 842,
+        "heading": "9. P03 — Single-instrument execution chronology and intrabar"
+      },
+      "fixture_label": "tests/q12116/test_oma_bar1m_scenario_pair.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P04-01:gate",
+      "phase": "P04",
+      "wp_id": "P04-01",
+      "owner": "Matching / order controls",
+      "task": "Enumerate MARKET/LIMIT/STOP types and TIF",
+      "profile_id": "bounded-order-lifecycle",
+      "endpoint": "orders and conditional/bracket routes",
+      "backend": "selected native event authority",
+      "product": "qualified linear or spot cell",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "venue profile order/receipt chronology",
+      "input_kind": "command tape and depth",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:04",
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:08",
+        "WP:P04-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-04.01",
+        "mac-v05-route-04.02"
+      ],
+      "route_case_ids": [
+        "R:04.01",
+        "R:04.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P04-01:oracle"
+      ],
+      "oracle": "Route matrix identifies supported MARKET/LIMIT/STOP, TIF and unsupported tuples before matching.",
+      "expected_fixture_path": "tests/q12116/test_r3_b_chronology.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 848,
+        "heading": "10. P04 — Single-order matching and complete lifecycle"
+      },
+      "fixture_label": "tests/q12116/test_r3_b_chronology.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P04-02:gate",
+      "phase": "P04",
+      "wp_id": "P04-02",
+      "owner": "Matching / order controls",
+      "task": "finite/unlimited modeled capacity, FOK/IOC, partial, gap, priority",
+      "profile_id": "bounded-order-lifecycle",
+      "endpoint": "orders and conditional/bracket routes",
+      "backend": "selected native event authority",
+      "product": "qualified linear or spot cell",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "venue profile order/receipt chronology",
+      "input_kind": "command tape and depth",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:24",
+        "WP:P04-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-07.01",
+        "mac-v05-route-07.02",
+        "mac-v05-route-24.01",
+        "mac-v05-route-24.02"
+      ],
+      "route_case_ids": [
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:07.01",
+        "R:07.02",
+        "R:24.01",
+        "R:24.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P04-02:oracle"
+      ],
+      "oracle": "At 2@100 and 3@101, buy4 retains two fills, with 0.402 fee in the 0.001 fixture and finite-depth conservation.",
+      "expected_fixture_path": "tests/q12116/test_chronological_input_funding_replacement.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 848,
+        "heading": "10. P04 — Single-order matching and complete lifecycle"
+      },
+      "fixture_label": "tests/q12116/test_chronological_input_funding_replacement.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P04-03:gate",
+      "phase": "P04",
+      "wp_id": "P04-03",
+      "owner": "Matching / order controls",
+      "task": "amend/replace/cancel/expire/trigger persistence",
+      "profile_id": "bounded-order-lifecycle",
+      "endpoint": "orders and conditional/bracket routes",
+      "backend": "selected native event authority",
+      "product": "qualified linear or spot cell",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "venue profile order/receipt chronology",
+      "input_kind": "command tape and depth",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:24",
+        "WP:P04-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-07.01",
+        "mac-v05-route-07.02",
+        "mac-v05-route-24.01",
+        "mac-v05-route-24.02"
+      ],
+      "route_case_ids": [
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:07.01",
+        "R:07.02",
+        "R:24.01",
+        "R:24.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P04-03:oracle"
+      ],
+      "oracle": "Replace/amend/cancel/expire retains owner, remaining order, effective clock and ack; reject leaves prior order intact.",
+      "expected_fixture_path": "tests/q12116/test_oma_bar1m_lifecycle_protection.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 848,
+        "heading": "10. P04 — Single-order matching and complete lifecycle"
+      },
+      "fixture_label": "tests/q12116/test_oma_bar1m_lifecycle_protection.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P04-04:gate",
+      "phase": "P04",
+      "wp_id": "P04-04",
+      "owner": "Matching / order controls",
+      "task": "reduce-only, parent-child, OCO/bracket/trailing",
+      "profile_id": "bounded-order-lifecycle",
+      "endpoint": "orders and conditional/bracket routes",
+      "backend": "selected native event authority",
+      "product": "qualified linear or spot cell",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "venue profile order/receipt chronology",
+      "input_kind": "command tape and depth",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:08",
+        "PFAM:24",
+        "WP:P04-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-07.01",
+        "mac-v05-route-07.02",
+        "mac-v05-route-08.01",
+        "mac-v05-route-08.02",
+        "mac-v05-route-08.03",
+        "mac-v05-route-24.01",
+        "mac-v05-route-24.02"
+      ],
+      "route_case_ids": [
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:07.01",
+        "R:07.02",
+        "R:08.01",
+        "R:08.02",
+        "R:08.03",
+        "R:24.01",
+        "R:24.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P04-04:oracle"
+      ],
+      "oracle": "Exactly one eligible protection exit and no sibling consumption outside its owner; reduce-only uses actual position.",
+      "expected_fixture_path": "tests/q12116/test_intrabar_literal_dual_touch.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 848,
+        "heading": "10. P04 — Single-order matching and complete lifecycle"
+      },
+      "fixture_label": "tests/q12116/test_intrabar_literal_dual_touch.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P04-05:gate",
+      "phase": "P04",
+      "wp_id": "P04-05",
+      "owner": "Matching / order controls",
+      "task": "BBO/post-only/chasing/iceberg/algo profile guards",
+      "profile_id": "bounded-order-lifecycle",
+      "endpoint": "orders and conditional/bracket routes",
+      "backend": "selected native event authority",
+      "product": "qualified linear or spot cell",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "venue profile order/receipt chronology",
+      "input_kind": "command tape and depth",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:20",
+        "WP:P04-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-07.01",
+        "mac-v05-route-07.02",
+        "mac-v05-route-20.01",
+        "mac-v05-route-20.02"
+      ],
+      "route_case_ids": [
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:07.01",
+        "R:07.02",
+        "R:20.01",
+        "R:20.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P04-05:oracle"
+      ],
+      "oracle": "Apply only declared BBO/TIF/post-only policies and reject unqualified chase/iceberg/algo ingress.",
+      "expected_fixture_path": "tests/q12116/test_nautilus_package_authority.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 848,
+        "heading": "10. P04 — Single-order matching and complete lifecycle"
+      },
+      "fixture_label": "tests/q12116/test_nautilus_package_authority.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P04-06:gate",
+      "phase": "P04",
+      "wp_id": "P04-06",
+      "owner": "Matching / order controls",
+      "task": "reservation, release, terminal state and failure injection",
+      "profile_id": "bounded-order-lifecycle",
+      "endpoint": "orders and conditional/bracket routes",
+      "backend": "selected native event authority",
+      "product": "qualified linear or spot cell",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "venue profile order/receipt chronology",
+      "input_kind": "command tape and depth",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:24",
+        "WP:P04-06"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-07.01",
+        "mac-v05-route-07.02",
+        "mac-v05-route-24.01",
+        "mac-v05-route-24.02"
+      ],
+      "route_case_ids": [
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:07.01",
+        "R:07.02",
+        "R:24.01",
+        "R:24.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P04-06:oracle"
+      ],
+      "oracle": "Fill commits actual use and cancel releases remainder exactly once, including restart after pending amendment.",
+      "expected_fixture_path": "tests/q12116/test_oma_bar1m_lifecycle_protection.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 848,
+        "heading": "10. P04 — Single-order matching and complete lifecycle"
+      },
+      "fixture_label": "tests/q12116/test_oma_bar1m_lifecycle_protection.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P05-01:gate",
+      "phase": "P05",
+      "wp_id": "P05-01",
+      "owner": "Financial risk / OMA",
+      "task": "Funding event entitlement, timing and carried qty",
+      "profile_id": "financial-owner",
+      "endpoint": "fill_replay, native_event_strategy and risk controls",
+      "backend": "native_currency_v1 / rust_v2",
+      "product": "selected single-account product tuple",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fixing/effect/receipt clocks",
+      "input_kind": "typed financial requests",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:10",
+        "PFAM:15",
+        "PFAM:19",
+        "PFAM:24",
+        "WP:P05-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-10.03",
+        "mac-v05-route-15.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-24.02"
+      ],
+      "route_case_ids": [
+        "R:10.03",
+        "R:15.02",
+        "R:19.01",
+        "R:19.02",
+        "R:24.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P05-01:oracle"
+      ],
+      "oracle": "Exact fixing quantity and bill FX apply before client arrival and post once across warm/cold restore.",
+      "expected_fixture_path": "tests/q12116/test_oma_bar1m_cross_pool_funding.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 866,
+        "heading": "11. P05 — Funding, single-account margin, native accounting and closeout"
+      },
+      "fixture_label": "tests/q12116/test_oma_bar1m_cross_pool_funding.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P05-02:gate",
+      "phase": "P05",
+      "wp_id": "P05-02",
+      "owner": "Financial risk / OMA",
+      "task": "IM/MM tiers, pending reservation, reduce risk and insolvency",
+      "profile_id": "financial-owner",
+      "endpoint": "fill_replay, native_event_strategy and risk controls",
+      "backend": "native_currency_v1 / rust_v2",
+      "product": "selected single-account product tuple",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fixing/effect/receipt clocks",
+      "input_kind": "typed financial requests",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:13",
+        "PFAM:14",
+        "PFAM:19",
+        "WP:P05-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-13.01",
+        "mac-v05-route-14.01",
+        "mac-v05-route-14.02",
+        "mac-v05-route-14.03",
+        "mac-v05-route-14.04",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:13.01",
+        "R:14.01",
+        "R:14.02",
+        "R:14.03",
+        "R:14.04",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P05-02:oracle"
+      ],
+      "oracle": "Signed NAV, correct gross IM/MM and reserve/loss reconcile under selected mode and risk tier.",
+      "expected_fixture_path": "tests/q12116/test_recorded_gross_margin_native.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 866,
+        "heading": "11. P05 — Funding, single-account margin, native accounting and closeout"
+      },
+      "fixture_label": "tests/q12116/test_recorded_gross_margin_native.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P05-03:gate",
+      "phase": "P05",
+      "wp_id": "P05-03",
+      "owner": "Financial risk / OMA",
+      "task": "actual liquidation vs stress termination, debt/residual",
+      "profile_id": "financial-owner",
+      "endpoint": "fill_replay, native_event_strategy and risk controls",
+      "backend": "native_currency_v1 / rust_v2",
+      "product": "selected single-account product tuple",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fixing/effect/receipt clocks",
+      "input_kind": "typed financial requests",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:13",
+        "PFAM:14",
+        "PFAM:19",
+        "WP:P05-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-13.01",
+        "mac-v05-route-14.01",
+        "mac-v05-route-14.02",
+        "mac-v05-route-14.03",
+        "mac-v05-route-14.04",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:13.01",
+        "R:14.01",
+        "R:14.02",
+        "R:14.03",
+        "R:14.04",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P05-03:oracle"
+      ],
+      "oracle": "Stress or breach is distinguishable from actual closeout; residual inventory/debt and fees survive partial execution.",
+      "expected_fixture_path": "tests/q12116/test_oma_bar1m_active_maintenance.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 866,
+        "heading": "11. P05 — Funding, single-account margin, native accounting and closeout"
+      },
+      "fixture_label": "tests/q12116/test_oma_bar1m_active_maintenance.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P05-04:gate",
+      "phase": "P05",
+      "wp_id": "P05-04",
+      "owner": "Financial risk / OMA",
+      "task": "native currency, FX, haircuts, borrow/repay, settlement V6 where supported",
+      "profile_id": "financial-owner",
+      "endpoint": "fill_replay, native_event_strategy and risk controls",
+      "backend": "native_currency_v1 / rust_v2",
+      "product": "selected single-account product tuple",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fixing/effect/receipt clocks",
+      "input_kind": "typed financial requests",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:10",
+        "PFAM:19",
+        "WP:P05-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-10.03",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:10.03",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P05-04:oracle"
+      ],
+      "oracle": "Cash, fees, position and FX sum per economic clock and quote currency; late receipt cannot enter earlier visibility.",
+      "expected_fixture_path": "tests/q12116/test_imported_cash_receipt_fx.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 866,
+        "heading": "11. P05 — Funding, single-account margin, native accounting and closeout"
+      },
+      "fixture_label": "tests/q12116/test_imported_cash_receipt_fx.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P05-05:gate",
+      "phase": "P05",
+      "wp_id": "P05-05",
+      "owner": "Financial risk / OMA",
+      "task": "replay, correction, fault and checkpoint reconciliation",
+      "profile_id": "financial-owner",
+      "endpoint": "fill_replay, native_event_strategy and risk controls",
+      "backend": "native_currency_v1 / rust_v2",
+      "product": "selected single-account product tuple",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fixing/effect/receipt clocks",
+      "input_kind": "typed financial requests",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:10",
+        "PFAM:19",
+        "PFAM:25",
+        "WP:P05-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-10.03",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:10.03",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P05-05:oracle"
+      ],
+      "oracle": "Replayed ledger, corrections, postings, checkpoint identities and published reads reconcile per event.",
+      "expected_fixture_path": "tests/test_fill_replay_v2_identity.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 866,
+        "heading": "11. P05 — Funding, single-account margin, native accounting and closeout"
+      },
+      "fixture_label": "tests/test_fill_replay_v2_identity.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P05-06:gate",
+      "phase": "P05",
+      "wp_id": "P05-06",
+      "owner": "Financial risk / OMA",
+      "task": "opt-in BAR1M data roles",
+      "profile_id": "financial-owner",
+      "endpoint": "fill_replay, native_event_strategy and risk controls",
+      "backend": "native_currency_v1 / rust_v2",
+      "product": "selected single-account product tuple",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fixing/effect/receipt clocks",
+      "input_kind": "typed financial requests",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:08",
+        "PFAM:14",
+        "PFAM:24",
+        "WP:P05-06"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-14.01",
+        "mac-v05-route-14.02",
+        "mac-v05-route-14.03",
+        "mac-v05-route-14.04",
+        "mac-v05-route-24.02"
+      ],
+      "route_case_ids": [
+        "R:14.01",
+        "R:14.02",
+        "R:14.03",
+        "R:14.04",
+        "R:24.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P05-06:oracle"
+      ],
+      "oracle": "Require separate complete minute tape and parent signal clock, with admitted same-frontier product controls only.",
+      "expected_fixture_path": "tests/q12116/test_oma_bar1m_cross_pool_funding.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 866,
+        "heading": "11. P05 — Funding, single-account margin, native accounting and closeout"
+      },
+      "fixture_label": "tests/q12116/test_oma_bar1m_cross_pool_funding.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P06-01:gate",
+      "phase": "P06",
+      "wp_id": "P06-01",
+      "owner": "Grid / options / arbitrage owners",
+      "task": "grid/DCA state, cancel pending, protection and reset",
+      "profile_id": "standalone-specialized",
+      "endpoint": "DCA, options, basket and arbitrage",
+      "backend": "qualified route-specific owner",
+      "product": "selected linear, spot, options or multi-leg tuple",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "per-leg clock and calendar",
+      "input_kind": "product-specific typed tapes",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:09",
+        "PFAM:20",
+        "WP:P06-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-09.01",
+        "mac-v05-route-09.02",
+        "mac-v05-route-09.03",
+        "mac-v05-route-20.01",
+        "mac-v05-route-20.02"
+      ],
+      "route_case_ids": [
+        "R:09.01",
+        "R:09.02",
+        "R:09.03",
+        "R:20.01",
+        "R:20.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P06-01:oracle"
+      ],
+      "oracle": "Base and safety orders arm protection on actual fill, and causal reference cannot use later bar Close.",
+      "expected_fixture_path": "tests/q12116/test_dca_cycle_policy.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 872,
+        "heading": "12. P06 — Standalone specialized routes: Gate S"
+      },
+      "fixture_label": "tests/q12116/test_dca_cycle_policy.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P06-02:gate",
+      "phase": "P06",
+      "wp_id": "P06-02",
+      "owner": "Grid / options / arbitrage owners",
+      "task": "inverse/delivery and options premium/exercise/settlement/margin",
+      "profile_id": "standalone-specialized",
+      "endpoint": "DCA, options, basket and arbitrage",
+      "backend": "qualified route-specific owner",
+      "product": "selected linear, spot, options or multi-leg tuple",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "per-leg clock and calendar",
+      "input_kind": "product-specific typed tapes",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:18",
+        "PFAM:19",
+        "WP:P06-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-18.01",
+        "mac-v05-route-18.02"
+      ],
+      "route_case_ids": [
+        "R:18.01",
+        "R:18.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P06-02:oracle"
+      ],
+      "oracle": "Latest quote, finite depth, settlement, fees and quote FX stay with the actual contract and receipt.",
+      "expected_fixture_path": "tests/q12116/test_option_lifecycle_target_audit_closure.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 872,
+        "heading": "12. P06 — Standalone specialized routes: Gate S"
+      },
+      "fixture_label": "tests/q12116/test_option_lifecycle_target_audit_closure.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P06-03:gate",
+      "phase": "P06",
+      "wp_id": "P06-03",
+      "owner": "Grid / options / arbitrage owners",
+      "task": "arb funding, triangle, multi-leg actual amounts and sequential proceeds",
+      "profile_id": "standalone-specialized",
+      "endpoint": "DCA, options, basket and arbitrage",
+      "backend": "qualified route-specific owner",
+      "product": "selected linear, spot, options or multi-leg tuple",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "per-leg clock and calendar",
+      "input_kind": "product-specific typed tapes",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:15",
+        "PFAM:16",
+        "PFAM:17",
+        "WP:P06-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-15.01",
+        "mac-v05-route-16.01",
+        "mac-v05-route-16.02",
+        "mac-v05-route-16.03",
+        "mac-v05-route-17.01",
+        "mac-v05-route-17.02",
+        "mac-v05-route-17.03"
+      ],
+      "route_case_ids": [
+        "R:15.01",
+        "R:16.01",
+        "R:16.02",
+        "R:16.03",
+        "R:17.01",
+        "R:17.02",
+        "R:17.03"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P06-03:oracle"
+      ],
+      "oracle": "Arbitrage uses both observed leg prices, correct multipliers and actual resource/funding authority.",
+      "expected_fixture_path": "tests/test_phase8_arbitrage_phase_f.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 872,
+        "heading": "12. P06 — Standalone specialized routes: Gate S"
+      },
+      "fixture_label": "tests/test_phase8_arbitrage_phase_f.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P06-04:gate",
+      "phase": "P06",
+      "wp_id": "P06-04",
+      "owner": "Grid / options / arbitrage owners",
+      "task": "bounded atomic packages/prefund/depth and residuals",
+      "profile_id": "standalone-specialized",
+      "endpoint": "DCA, options, basket and arbitrage",
+      "backend": "qualified route-specific owner",
+      "product": "selected linear, spot, options or multi-leg tuple",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "per-leg clock and calendar",
+      "input_kind": "product-specific typed tapes",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:16",
+        "PFAM:17",
+        "PFAM:19",
+        "WP:P06-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-16.01",
+        "mac-v05-route-16.02",
+        "mac-v05-route-16.03",
+        "mac-v05-route-17.01",
+        "mac-v05-route-17.02",
+        "mac-v05-route-17.03"
+      ],
+      "route_case_ids": [
+        "R:16.01",
+        "R:16.02",
+        "R:16.03",
+        "R:17.01",
+        "R:17.02",
+        "R:17.03"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P06-04:oracle"
+      ],
+      "oracle": "Atomic escrow/depth/cash are conserved on refusal, sequential legs use actual net output and retain any failure residual.",
+      "expected_fixture_path": "tests/families_q12112/test_triangle_venues.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 872,
+        "heading": "12. P06 — Standalone specialized routes: Gate S"
+      },
+      "fixture_label": "tests/families_q12112/test_triangle_venues.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P06-05:gate",
+      "phase": "P06",
+      "wp_id": "P06-05",
+      "owner": "Grid / options / arbitrage owners",
+      "task": "native parity, negative controls, product capabilities",
+      "profile_id": "standalone-specialized",
+      "endpoint": "DCA, options, basket and arbitrage",
+      "backend": "qualified route-specific owner",
+      "product": "selected linear, spot, options or multi-leg tuple",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "per-leg clock and calendar",
+      "input_kind": "product-specific typed tapes",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:09",
+        "PFAM:15",
+        "PFAM:16",
+        "PFAM:17",
+        "PFAM:18",
+        "PFAM:20",
+        "WP:P06-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-09.01",
+        "mac-v05-route-09.02",
+        "mac-v05-route-09.03",
+        "mac-v05-route-15.01",
+        "mac-v05-route-16.01",
+        "mac-v05-route-16.02",
+        "mac-v05-route-16.03",
+        "mac-v05-route-17.01",
+        "mac-v05-route-17.02",
+        "mac-v05-route-17.03",
+        "mac-v05-route-18.01",
+        "mac-v05-route-18.02",
+        "mac-v05-route-20.01",
+        "mac-v05-route-20.02"
+      ],
+      "route_case_ids": [
+        "R:09.01",
+        "R:09.02",
+        "R:09.03",
+        "R:15.01",
+        "R:16.01",
+        "R:16.02",
+        "R:16.03",
+        "R:17.01",
+        "R:17.02",
+        "R:17.03",
+        "R:18.01",
+        "R:18.02",
+        "R:20.01",
+        "R:20.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P06-05:oracle"
+      ],
+      "oracle": "Specialized standalone supported and refusal cells pass individually with independent scoped comparator and correct ledger.",
+      "expected_fixture_path": "tests/q12116/test_nautilus_package_authority.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 872,
+        "heading": "12. P06 — Standalone specialized routes: Gate S"
+      },
+      "fixture_label": "tests/q12116/test_nautilus_package_authority.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P07-01:gate",
+      "phase": "P07",
+      "wp_id": "P07-01",
+      "owner": "Portfolio / Numba",
+      "task": "public default/legacy/native dispatch and modes",
+      "profile_id": "portfolio-target",
+      "endpoint": "portfolio",
+      "backend": "native_portfolio / legacy_portfolio",
+      "product": "linear gross cross netting",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "close-target clock",
+      "input_kind": "direct/prepared position matrices",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:03",
+        "PFAM:11",
+        "WP:P07-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-11.01",
+        "mac-v05-route-11.02",
+        "mac-v05-route-11.03",
+        "mac-v05-route-11.04"
+      ],
+      "route_case_ids": [
+        "R:11.01",
+        "R:11.02",
+        "R:11.03",
+        "R:11.04"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P07-01:oracle"
+      ],
+      "oracle": "Default and legacy resolve declared modes and known return types without silent backend promotion.",
+      "expected_fixture_path": "tests/test_phase16_prepared_service_context.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 878,
+        "heading": "13. P07 — Portfolio close-target correctness: existing default and legacy routes"
+      },
+      "fixture_label": "tests/test_phase16_prepared_service_context.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P07-02:gate",
+      "phase": "P07",
+      "wp_id": "P07-02",
+      "owner": "Portfolio / Numba",
+      "task": "multiplier, neutrality, near-zero/rounding and no update",
+      "profile_id": "portfolio-target",
+      "endpoint": "portfolio",
+      "backend": "native_portfolio / legacy_portfolio",
+      "product": "linear gross cross netting",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "close-target clock",
+      "input_kind": "direct/prepared position matrices",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:02",
+        "PFAM:03",
+        "PFAM:11",
+        "WP:P07-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-11.01",
+        "mac-v05-route-11.02",
+        "mac-v05-route-11.03",
+        "mac-v05-route-11.04"
+      ],
+      "route_case_ids": [
+        "R:11.01",
+        "R:11.02",
+        "R:11.03",
+        "R:11.04"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P07-02:oracle"
+      ],
+      "oracle": "Allocation 100 at mark 100 multiplier 10 gives 0.1 contract; fees/target/NAV parity and two-sided neutrality are explicit.",
+      "expected_fixture_path": "tests/test_portfolio_legacy_review_fixes.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 878,
+        "heading": "13. P07 — Portfolio close-target correctness: existing default and legacy routes"
+      },
+      "fixture_label": "tests/test_portfolio_legacy_review_fixes.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P07-03:gate",
+      "phase": "P07",
+      "wp_id": "P07-03",
+      "owner": "Portfolio / Numba",
+      "task": "shared capital target rebalance, fee/funding/attribution",
+      "profile_id": "portfolio-target",
+      "endpoint": "portfolio",
+      "backend": "native_portfolio / legacy_portfolio",
+      "product": "linear gross cross netting",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "close-target clock",
+      "input_kind": "direct/prepared position matrices",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:11",
+        "PFAM:15",
+        "WP:P07-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-11.01",
+        "mac-v05-route-11.02",
+        "mac-v05-route-11.03",
+        "mac-v05-route-11.04"
+      ],
+      "route_case_ids": [
+        "R:11.01",
+        "R:11.02",
+        "R:11.03",
+        "R:11.04"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P07-03:oracle"
+      ],
+      "oracle": "Admission uses actual shared capital and posts applicable fee/funding once and only on eligible inventory.",
+      "expected_fixture_path": "tests/test_portfolio_legacy_review_fixes.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 878,
+        "heading": "13. P07 — Portfolio close-target correctness: existing default and legacy routes"
+      },
+      "fixture_label": "tests/test_portfolio_legacy_review_fixes.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P07-04:gate",
+      "phase": "P07",
+      "wp_id": "P07-04",
+      "owner": "Portfolio / Numba",
+      "task": "stale data/duplicates/prepared/score",
+      "profile_id": "portfolio-target",
+      "endpoint": "portfolio",
+      "backend": "native_portfolio / legacy_portfolio",
+      "product": "linear gross cross netting",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "close-target clock",
+      "input_kind": "direct/prepared position matrices",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:03",
+        "PFAM:11",
+        "PFAM:23",
+        "WP:P07-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-11.01",
+        "mac-v05-route-11.02",
+        "mac-v05-route-11.03",
+        "mac-v05-route-11.04"
+      ],
+      "route_case_ids": [
+        "R:11.01",
+        "R:11.02",
+        "R:11.03",
+        "R:11.04"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P07-04:oracle"
+      ],
+      "oracle": "Direct/prepared/scorer match same data and settings, with cutoff, reset, missing/stale and symbol priority controls.",
+      "expected_fixture_path": "tests/test_phase16_prepared_service_context.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 878,
+        "heading": "13. P07 — Portfolio close-target correctness: existing default and legacy routes"
+      },
+      "fixture_label": "tests/test_phase16_prepared_service_context.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P07-05:gate",
+      "phase": "P07",
+      "wp_id": "P07-05",
+      "owner": "Portfolio / Numba",
+      "task": "typed stress vs actual liquidation and single-symbol reduction",
+      "profile_id": "portfolio-target",
+      "endpoint": "portfolio",
+      "backend": "native_portfolio / legacy_portfolio",
+      "product": "linear gross cross netting",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "close-target clock",
+      "input_kind": "direct/prepared position matrices",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:11",
+        "PFAM:12",
+        "PFAM:14",
+        "WP:P07-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-11.01",
+        "mac-v05-route-11.02",
+        "mac-v05-route-11.03",
+        "mac-v05-route-11.04"
+      ],
+      "route_case_ids": [
+        "R:11.01",
+        "R:11.02",
+        "R:11.03",
+        "R:11.04"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P07-05:oracle"
+      ],
+      "oracle": "Single-symbol reduction parity; stress differs from modeled closeout and insolvency leaves no invisible recapitalization.",
+      "expected_fixture_path": "tests/q12116/test_next03_issue71_portfolio.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 878,
+        "heading": "13. P07 — Portfolio close-target correctness: existing default and legacy routes"
+      },
+      "fixture_label": "tests/q12116/test_next03_issue71_portfolio.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P08-01:gate",
+      "phase": "P08",
+      "wp_id": "P08-01",
+      "owner": "Portfolio event / Rust",
+      "task": "V4/V5 conditional target lowering and actual ownership",
+      "profile_id": "portfolio-conditional",
+      "endpoint": "PortfolioConditionalV1 and bounded shared target helper",
+      "backend": "native_event/Rust",
+      "product": "shared linear account",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "declared joint path or explicit target contract",
+      "input_kind": "position/command tape",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:06",
+        "PFAM:07",
+        "PFAM:12",
+        "WP:P08-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02"
+      ],
+      "route_case_ids": [
+        "R:12.01",
+        "R:12.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P08-01:oracle"
+      ],
+      "oracle": "Target lowering respects requested clock, owner and stale/unknown marks without silent active-order overwrite.",
+      "expected_fixture_path": "tests/q12116/test_next03_issue71_portfolio.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 892,
+        "heading": "14. P08 — Conditional portfolio, shared account and multi-instrument risk: Gate P"
+      },
+      "fixture_label": "tests/q12116/test_next03_issue71_portfolio.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P08-02:gate",
+      "phase": "P08",
+      "wp_id": "P08-02",
+      "owner": "Portfolio event / Rust",
+      "task": "joint coherent/adverse path and maintenance/closeout",
+      "profile_id": "portfolio-conditional",
+      "endpoint": "PortfolioConditionalV1 and bounded shared target helper",
+      "backend": "native_event/Rust",
+      "product": "shared linear account",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "declared joint path or explicit target contract",
+      "input_kind": "position/command tape",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:12",
+        "PFAM:14",
+        "PFAM:24",
+        "WP:P08-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02",
+        "mac-v05-route-24.01"
+      ],
+      "route_case_ids": [
+        "R:12.01",
+        "R:12.02",
+        "R:24.01"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P08-02:oracle"
+      ],
+      "oracle": "Coherent pair preserves NAV 200, adverse joint path gives NAV −40 and MM 8 before closeout.",
+      "expected_fixture_path": "tests/q12116/test_next03_issue71_portfolio.py",
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 892,
+        "heading": "14. P08 — Conditional portfolio, shared account and multi-instrument risk: Gate P"
+      },
+      "fixture_label": "tests/q12116/test_next03_issue71_portfolio.py",
+      "fixture_binding": "PINNED_LOCATOR",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P08-03:gate",
+      "phase": "P08",
+      "wp_id": "P08-03",
+      "owner": "Portfolio event / Rust",
+      "task": "shared Rust admission 4 policies × supported resolvers",
+      "profile_id": "portfolio-conditional",
+      "endpoint": "PortfolioConditionalV1 and bounded shared target helper",
+      "backend": "native_event/Rust",
+      "product": "shared linear account",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "declared joint path or explicit target contract",
+      "input_kind": "position/command tape",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:03",
+        "PFAM:11",
+        "PFAM:12",
+        "WP:P08-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-03.02",
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02"
+      ],
+      "route_case_ids": [
+        "R:03.02",
+        "R:12.01",
+        "R:12.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P08-03:oracle"
+      ],
+      "oracle": "Each supported one of four admission policies has exact accepted lots and staged cash; unsupported resolver fails closed.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 892,
+        "heading": "14. P08 — Conditional portfolio, shared account and multi-instrument risk: Gate P"
+      },
+      "fixture_label": "Guide P08 shared target resolver/policy matrix",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P08-04:gate",
+      "phase": "P08",
+      "wp_id": "P08-04",
+      "owner": "Portfolio event / Rust",
+      "task": "pending reservations, OCO/owner restrictions",
+      "profile_id": "portfolio-conditional",
+      "endpoint": "PortfolioConditionalV1 and bounded shared target helper",
+      "backend": "native_event/Rust",
+      "product": "shared linear account",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "declared joint path or explicit target contract",
+      "input_kind": "position/command tape",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:12",
+        "PFAM:14",
+        "PFAM:19",
+        "WP:P08-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02"
+      ],
+      "route_case_ids": [
+        "R:12.01",
+        "R:12.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P08-04:oracle"
+      ],
+      "oracle": "Shares reserve, pending working order and risk state survive revaluation, duplicate receipts and restart.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 892,
+        "heading": "14. P08 — Conditional portfolio, shared account and multi-instrument risk: Gate P"
+      },
+      "fixture_label": "Guide P08 pending and revaluation controls",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P08-05:gate",
+      "phase": "P08",
+      "wp_id": "P08-05",
+      "owner": "Portfolio event / Rust",
+      "task": "one-account conservation, permutation under declared priority, BAR1M optional",
+      "profile_id": "portfolio-conditional",
+      "endpoint": "PortfolioConditionalV1 and bounded shared target helper",
+      "backend": "native_event/Rust",
+      "product": "shared linear account",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "declared joint path or explicit target contract",
+      "input_kind": "position/command tape",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:12",
+        "PFAM:13",
+        "PFAM:19",
+        "WP:P08-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02"
+      ],
+      "route_case_ids": [
+        "R:12.01",
+        "R:12.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P08-05:oracle"
+      ],
+      "oracle": "Exactly one economic account funds all accepted legs; common cash movement and residual net reconcile.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 892,
+        "heading": "14. P08 — Conditional portfolio, shared account and multi-instrument risk: Gate P"
+      },
+      "fixture_label": "Guide P08 single-authority accounting",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P08-06:gate",
+      "phase": "P08",
+      "wp_id": "P08-06",
+      "owner": "Portfolio event / Rust",
+      "task": "independent comparator and regression",
+      "profile_id": "portfolio-conditional",
+      "endpoint": "PortfolioConditionalV1 and bounded shared target helper",
+      "backend": "native_event/Rust",
+      "product": "shared linear account",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "declared joint path or explicit target contract",
+      "input_kind": "position/command tape",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:12",
+        "PFAM:20",
+        "PFAM:25",
+        "WP:P08-06"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02"
+      ],
+      "route_case_ids": [
+        "R:12.01",
+        "R:12.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P08-06:oracle"
+      ],
+      "oracle": "All selected portfolio cases use exact same candidate/economics with literal or qualified independent controls.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 892,
+        "heading": "14. P08 — Conditional portfolio, shared account and multi-instrument risk: Gate P"
+      },
+      "fixture_label": "Guide P08 independent comparator and PF01–PF10",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P09-01:gate",
+      "phase": "P09",
+      "wp_id": "P09-01",
+      "owner": "Runtime architecture",
+      "task": "Bind exact existing session seams",
+      "profile_id": "single-alpha-seam",
+      "endpoint": "existing session with planned private MAC adapter",
+      "backend": "bind qualified owner after Gate P",
+      "product": "one linear quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "owner observation/receipt/ingress",
+      "input_kind": "registered strategy / typed spec",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:19",
+        "PFAM:25",
+        "WP:P09-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-25.01"
+      ],
+      "route_case_ids": [
+        "R:05.01",
+        "R:05.02",
+        "R:19.01",
+        "R:19.02",
+        "R:25.01"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P09-01:oracle"
+      ],
+      "oracle": "One authority per account, with a source-bound private seam and one-alpha standalone comparison.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 902,
+        "heading": "15. P09 — One financial session per physical account: adapter seam and single-alpha parity"
+      },
+      "fixture_label": "Guide P09 one native session",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P09-02:gate",
+      "phase": "P09",
+      "wp_id": "P09-02",
+      "owner": "Runtime architecture",
+      "task": "capability intersection and strict preflight",
+      "profile_id": "single-alpha-seam",
+      "endpoint": "existing session with planned private MAC adapter",
+      "backend": "bind qualified owner after Gate P",
+      "product": "one linear quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "owner observation/receipt/ingress",
+      "input_kind": "registered strategy / typed spec",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:12",
+        "PFAM:19",
+        "WP:P09-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:05.01",
+        "R:05.02",
+        "R:12.01",
+        "R:12.02",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P09-02:oracle"
+      ],
+      "oracle": "Unsupported backend, clock, slot, duplicate or untrusted component fails before changing account state.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 902,
+        "heading": "15. P09 — One financial session per physical account: adapter seam and single-alpha parity"
+      },
+      "fixture_label": "Guide SDK03–25 capability and spec rules",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P09-03:gate",
+      "phase": "P09",
+      "wp_id": "P09-03",
+      "owner": "Runtime architecture",
+      "task": "adapter targets/orders/packages to common authority",
+      "profile_id": "single-alpha-seam",
+      "endpoint": "existing session with planned private MAC adapter",
+      "backend": "bind qualified owner after Gate P",
+      "product": "one linear quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "owner observation/receipt/ingress",
+      "input_kind": "registered strategy / typed spec",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:06",
+        "PFAM:19",
+        "WP:P09-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-06.01",
+        "mac-v05-route-06.02",
+        "mac-v05-route-06.03",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:05.01",
+        "R:05.02",
+        "R:06.01",
+        "R:06.02",
+        "R:06.03",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P09-03:oracle"
+      ],
+      "oracle": "Adapt only supported target/order/package intents at legal ingress and emit the underlying actual receipts.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 902,
+        "heading": "15. P09 — One financial session per physical account: adapter seam and single-alpha parity"
+      },
+      "fixture_label": "Guide P09 adapter parity",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P09-04:gate",
+      "phase": "P09",
+      "wp_id": "P09-04",
+      "owner": "Runtime architecture",
+      "task": "snapshots/receipts/version checkpoint and resume",
+      "profile_id": "single-alpha-seam",
+      "endpoint": "existing session with planned private MAC adapter",
+      "backend": "bind qualified owner after Gate P",
+      "product": "one linear quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "owner observation/receipt/ingress",
+      "input_kind": "registered strategy / typed spec",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:19",
+        "PFAM:25",
+        "WP:P09-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-25.01"
+      ],
+      "route_case_ids": [
+        "R:05.01",
+        "R:05.02",
+        "R:19.01",
+        "R:19.02",
+        "R:25.01"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P09-04:oracle"
+      ],
+      "oracle": "Views see delivered receipts and condition versions; resume binds parent/fingerprint and restores exact account state.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 902,
+        "heading": "15. P09 — One financial session per physical account: adapter seam and single-alpha parity"
+      },
+      "fixture_label": "Guide P09 snapshots and checkpoints",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P09-05:gate",
+      "phase": "P09",
+      "wp_id": "P09-05",
+      "owner": "Runtime architecture",
+      "task": "single alpha parity, no repeated backtest resets",
+      "profile_id": "single-alpha-seam",
+      "endpoint": "existing session with planned private MAC adapter",
+      "backend": "bind qualified owner after Gate P",
+      "product": "one linear quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "owner observation/receipt/ingress",
+      "input_kind": "registered strategy / typed spec",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:19",
+        "PFAM:25",
+        "WP:P09-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-25.01"
+      ],
+      "route_case_ids": [
+        "R:05.01",
+        "R:05.02",
+        "R:19.01",
+        "R:19.02",
+        "R:25.01"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P09-05:oracle"
+      ],
+      "oracle": "Typed standalone and private adapted run match actual timing, fills, fees, cash, outcome and reject trace.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 902,
+        "heading": "15. P09 — One financial session per physical account: adapter seam and single-alpha parity"
+      },
+      "fixture_label": "Guide P09 one-alpha per-event comparison",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P10-01:gate",
+      "phase": "P10",
+      "wp_id": "P10-01",
+      "owner": "Capital orchestration / QA",
+      "task": "hierarchy, funded claims, budget and constraints",
+      "profile_id": "actual-capital-receipts",
+      "endpoint": "planned MAC controller over one financial session",
+      "backend": "same owner as P09",
+      "product": "flat quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "actual reserve/commit/release frontier",
+      "input_kind": "capital policy intents and receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:13",
+        "PFAM:19",
+        "WP:P10-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-13.01",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:13.01",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P10-01:oracle"
+      ],
+      "oracle": "Claims conserve existing account NAV and cannot create balances by internal transfer or hierarchy math.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 937,
+        "heading": "16. P10 — Capital control layer and receipt coupling"
+      },
+      "fixture_label": "Guide P10 capital golden V03-19..21",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P10-02:gate",
+      "phase": "P10",
+      "wp_id": "P10-02",
+      "owner": "Capital orchestration / QA",
+      "task": "grants/recall/lock/unlock lifecycle and idempotence",
+      "profile_id": "actual-capital-receipts",
+      "endpoint": "planned MAC controller over one financial session",
+      "backend": "same owner as P09",
+      "product": "flat quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "actual reserve/commit/release frontier",
+      "input_kind": "capital policy intents and receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:13",
+        "PFAM:19",
+        "WP:P10-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-13.01",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:13.01",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P10-02:oracle"
+      ],
+      "oracle": "Grant, lock, recall and partial release are idempotent with deterministic operation identity.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 937,
+        "heading": "16. P10 — Capital control layer and receipt coupling"
+      },
+      "fixture_label": "Guide P10 V03-23..25",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P10-03:gate",
+      "phase": "P10",
+      "wp_id": "P10-03",
+      "owner": "Capital orchestration / QA",
+      "task": "reserve/commit/release on owner receipt",
+      "profile_id": "actual-capital-receipts",
+      "endpoint": "planned MAC controller over one financial session",
+      "backend": "same owner as P09",
+      "product": "flat quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "actual reserve/commit/release frontier",
+      "input_kind": "capital policy intents and receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:13",
+        "PFAM:19",
+        "WP:P10-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-13.01",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:13.01",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P10-03:oracle"
+      ],
+      "oracle": "Reserve and release observe underlying posted amounts; no sizing credit before actual release receipt.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 937,
+        "heading": "16. P10 — Capital control layer and receipt coupling"
+      },
+      "fixture_label": "Guide P10 actual settlement sequence",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P10-04:gate",
+      "phase": "P10",
+      "wp_id": "P10-04",
+      "owner": "Capital orchestration / QA",
+      "task": "deterministic concurrency, state versions and bounded circuits",
+      "profile_id": "actual-capital-receipts",
+      "endpoint": "planned MAC controller over one financial session",
+      "backend": "same owner as P09",
+      "product": "flat quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "actual reserve/commit/release frontier",
+      "input_kind": "capital policy intents and receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:13",
+        "PFAM:19",
+        "WP:P10-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-13.01",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:13.01",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P10-04:oracle"
+      ],
+      "oracle": "Contested grants allocate by declared policy with exact rounding and reject stale retries deterministically.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 937,
+        "heading": "16. P10 — Capital control layer and receipt coupling"
+      },
+      "fixture_label": "Guide P10 same-time admission witness",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P10-05:gate",
+      "phase": "P10",
+      "wp_id": "P10-05",
+      "owner": "Capital orchestration / QA",
+      "task": "external flows and return boundaries",
+      "profile_id": "actual-capital-receipts",
+      "endpoint": "planned MAC controller over one financial session",
+      "backend": "same owner as P09",
+      "product": "flat quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "actual reserve/commit/release frontier",
+      "input_kind": "capital policy intents and receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:19",
+        "PFAM:21",
+        "WP:P10-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-21.01",
+        "mac-v05-route-21.02"
+      ],
+      "route_case_ids": [
+        "R:19.01",
+        "R:19.02",
+        "R:21.01",
+        "R:21.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P10-05:oracle"
+      ],
+      "oracle": "External flows pass through the account owner, while internal claim moves leave root NAV unchanged.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 937,
+        "heading": "16. P10 — Capital control layer and receipt coupling"
+      },
+      "fixture_label": "Guide P10 external flows and V03-32",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P10-06:gate",
+      "phase": "P10",
+      "wp_id": "P10-06",
+      "owner": "Capital orchestration / QA",
+      "task": "reference and owner-backed tests",
+      "profile_id": "actual-capital-receipts",
+      "endpoint": "planned MAC controller over one financial session",
+      "backend": "same owner as P09",
+      "product": "flat quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "actual reserve/commit/release frontier",
+      "input_kind": "capital policy intents and receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:13",
+        "PFAM:19",
+        "PFAM:25",
+        "WP:P10-06"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-13.01",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-25.01"
+      ],
+      "route_case_ids": [
+        "R:13.01",
+        "R:19.01",
+        "R:19.02",
+        "R:25.01"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P10-06:oracle"
+      ],
+      "oracle": "Reconcile actual checkpoint and retained posting trace with independent golden witnesses at every boundary.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 937,
+        "heading": "16. P10 — Capital control layer and receipt coupling"
+      },
+      "fixture_label": "Guide P10 actual authority vs reference controls",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P11-01:gate",
+      "phase": "P11",
+      "wp_id": "P11-01",
+      "owner": "MAC / strategy adapters",
+      "task": "lifecycle of multiple alpha factories and clocks",
+      "profile_id": "flat-disjoint-mac",
+      "endpoint": "planned MAC Simple/Advanced over one session",
+      "backend": "P09 owner qualified at Gate P",
+      "product": "two disjoint alphas on one linear quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "one common owner clock with explicit alpha schedules",
+      "input_kind": "joint session with retained owner receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:12",
+        "PFAM:19",
+        "WP:P11-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:05.01",
+        "R:05.02",
+        "R:12.01",
+        "R:12.02",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P11-01:oracle"
+      ],
+      "oracle": "Fresh alpha state and disjoint instrument ownership run on one session and accepted separate observation schedules.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 955,
+        "heading": "17. P11 — Multi-Alpha Capital MVP: Gate MAC"
+      },
+      "fixture_label": "Guide P11 two-alpha pilot",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P11-02:gate",
+      "phase": "P11",
+      "wp_id": "P11-02",
+      "owner": "MAC / strategy adapters",
+      "task": "scheduler and ingress barrier",
+      "profile_id": "flat-disjoint-mac",
+      "endpoint": "planned MAC Simple/Advanced over one session",
+      "backend": "P09 owner qualified at Gate P",
+      "product": "two disjoint alphas on one linear quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "one common owner clock with explicit alpha schedules",
+      "input_kind": "joint session with retained owner receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:19",
+        "PFAM:24",
+        "WP:P11-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-24.01",
+        "mac-v05-route-24.02"
+      ],
+      "route_case_ids": [
+        "R:05.01",
+        "R:05.02",
+        "R:19.01",
+        "R:19.02",
+        "R:24.01",
+        "R:24.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P11-02:oracle"
+      ],
+      "oracle": "Priority and receipt clocks define legal mutation order; late receipt cannot affect earlier strategy intent.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 955,
+        "heading": "17. P11 — Multi-Alpha Capital MVP: Gate MAC"
+      },
+      "fixture_label": "Guide P11 causality and frontier",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P11-03:gate",
+      "phase": "P11",
+      "wp_id": "P11-03",
+      "owner": "MAC / strategy adapters",
+      "task": "dynamic grant/recall/rotation with actual fills",
+      "profile_id": "flat-disjoint-mac",
+      "endpoint": "planned MAC Simple/Advanced over one session",
+      "backend": "P09 owner qualified at Gate P",
+      "product": "two disjoint alphas on one linear quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "one common owner clock with explicit alpha schedules",
+      "input_kind": "joint session with retained owner receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:12",
+        "PFAM:13",
+        "PFAM:19",
+        "WP:P11-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02",
+        "mac-v05-route-13.01",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:12.01",
+        "R:12.02",
+        "R:13.01",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P11-03:oracle"
+      ],
+      "oracle": "A new alpha may spend only actual subsequently delivered grant after reduce/cancel/release succeeds.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 955,
+        "heading": "17. P11 — Multi-Alpha Capital MVP: Gate MAC"
+      },
+      "fixture_label": "Guide P11 golden V03-18..29",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P11-04:gate",
+      "phase": "P11",
+      "wp_id": "P11-04",
+      "owner": "MAC / strategy adapters",
+      "task": "owner-scoped positions/orders/attribution, no-update vs flat",
+      "profile_id": "flat-disjoint-mac",
+      "endpoint": "planned MAC Simple/Advanced over one session",
+      "backend": "P09 owner qualified at Gate P",
+      "product": "two disjoint alphas on one linear quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "one common owner clock with explicit alpha schedules",
+      "input_kind": "joint session with retained owner receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:12",
+        "PFAM:19",
+        "PFAM:21",
+        "PFAM:25",
+        "WP:P11-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-21.01",
+        "mac-v05-route-21.02",
+        "mac-v05-route-25.01"
+      ],
+      "route_case_ids": [
+        "R:12.01",
+        "R:12.02",
+        "R:19.01",
+        "R:19.02",
+        "R:21.01",
+        "R:21.02",
+        "R:25.01"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P11-04:oracle"
+      ],
+      "oracle": "All fills, fee, reserve and funding keep owner scope; root/account/alpha readbacks consume one retained truth.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 955,
+        "heading": "17. P11 — Multi-Alpha Capital MVP: Gate MAC"
+      },
+      "fixture_label": "Guide P11 owner attribution",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P11-05:gate",
+      "phase": "P11",
+      "wp_id": "P11-05",
+      "owner": "MAC / strategy adapters",
+      "task": "checkpoint/fault/negative controls, root reconciliation and public result",
+      "profile_id": "flat-disjoint-mac",
+      "endpoint": "planned MAC Simple/Advanced over one session",
+      "backend": "P09 owner qualified at Gate P",
+      "product": "two disjoint alphas on one linear quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "one common owner clock with explicit alpha schedules",
+      "input_kind": "joint session with retained owner receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:19",
+        "PFAM:25",
+        "WP:P11-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-25.01"
+      ],
+      "route_case_ids": [
+        "R:05.01",
+        "R:05.02",
+        "R:19.01",
+        "R:19.02",
+        "R:25.01"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P11-05:oracle"
+      ],
+      "oracle": "Pending recall, duplicate receipt, no liquidity and invalid owner controls preserve state and operation identity.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 955,
+        "heading": "17. P11 — Multi-Alpha Capital MVP: Gate MAC"
+      },
+      "fixture_label": "Guide P11 negative and restore controls",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P11-06:gate",
+      "phase": "P11",
+      "wp_id": "P11-06",
+      "owner": "MAC / strategy adapters",
+      "task": "end-to-end pilots and mandatory exclusions",
+      "profile_id": "flat-disjoint-mac",
+      "endpoint": "planned MAC Simple/Advanced over one session",
+      "backend": "P09 owner qualified at Gate P",
+      "product": "two disjoint alphas on one linear quote-settled account",
+      "account_mode": "single shared linear quote-settled account, owners disjoint",
+      "contract": "one common owner clock with explicit alpha schedules",
+      "input_kind": "joint session with retained owner receipts",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:12",
+        "PFAM:19",
+        "PFAM:25",
+        "WP:P11-06"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-05.01",
+        "mac-v05-route-05.02",
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-25.01"
+      ],
+      "route_case_ids": [
+        "R:05.01",
+        "R:05.02",
+        "R:12.01",
+        "R:12.02",
+        "R:19.01",
+        "R:19.02",
+        "R:25.01"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P11-06:oracle"
+      ],
+      "oracle": "Both forms yield equal normalized identity/economics; unsupported same-symbol and unsupported topology refuse.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 955,
+        "heading": "17. P11 — Multi-Alpha Capital MVP: Gate MAC"
+      },
+      "fixture_label": "Guide P11 Simple/Advanced end-to-end",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P12-01:gate",
+      "phase": "P12",
+      "wp_id": "P12-01",
+      "owner": "MAC / product owners",
+      "task": "account partitions, transfer debit/transit/credit/refund",
+      "profile_id": "advanced-scope-boundary",
+      "endpoint": "planned MAC preflight / existing specialized profiles",
+      "backend": "separate authority before any selected extension",
+      "product": "outside flat linear MVP",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "authority-specific, selected at separate review",
+      "input_kind": "optional topology or expected refusal",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:12",
+        "PFAM:13",
+        "PFAM:19",
+        "WP:P12-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02",
+        "mac-v05-route-13.01",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:12.01",
+        "R:12.02",
+        "R:13.01",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "EXPECTED_REFUSAL",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P12-01:oracle"
+      ],
+      "oracle": "Unselected partition/segregated/hybrid profiles refuse before state; selected scope requires separately reviewed transfer proof.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 985,
+        "heading": "18. P12 — Segregated, hybrid and advanced profiles (controlled extension)"
+      },
+      "fixture_label": "Guide P12 topology/refusal",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P12-02:gate",
+      "phase": "P12",
+      "wp_id": "P12-02",
+      "owner": "MAC / product owners",
+      "task": "cross-currency and native valuation",
+      "profile_id": "advanced-scope-boundary",
+      "endpoint": "planned MAC preflight / existing specialized profiles",
+      "backend": "separate authority before any selected extension",
+      "product": "outside flat linear MVP",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "authority-specific, selected at separate review",
+      "input_kind": "optional topology or expected refusal",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:14",
+        "PFAM:19",
+        "WP:P12-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-14.01",
+        "mac-v05-route-14.02",
+        "mac-v05-route-14.03",
+        "mac-v05-route-14.04",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:14.01",
+        "R:14.02",
+        "R:14.03",
+        "R:14.04",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "EXPECTED_REFUSAL",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P12-02:oracle"
+      ],
+      "oracle": "Unselected cross-currency mutation refuses; future transfer oracle includes 699 transit after fee 1 and no cash before receipt.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 985,
+        "heading": "18. P12 — Segregated, hybrid and advanced profiles (controlled extension)"
+      },
+      "fixture_label": "Guide P12 V03-30/31",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P12-03:gate",
+      "phase": "P12",
+      "wp_id": "P12-03",
+      "owner": "MAC / product owners",
+      "task": "same-symbol ownership and hedge/net policy",
+      "profile_id": "advanced-scope-boundary",
+      "endpoint": "planned MAC preflight / existing specialized profiles",
+      "backend": "separate authority before any selected extension",
+      "product": "outside flat linear MVP",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "authority-specific, selected at separate review",
+      "input_kind": "optional topology or expected refusal",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:12",
+        "PFAM:14",
+        "PFAM:19",
+        "WP:P12-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-12.01",
+        "mac-v05-route-12.02",
+        "mac-v05-route-14.01",
+        "mac-v05-route-14.02",
+        "mac-v05-route-14.03",
+        "mac-v05-route-14.04",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:12.01",
+        "R:12.02",
+        "R:14.01",
+        "R:14.02",
+        "R:14.03",
+        "R:14.04",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "EXPECTED_REFUSAL",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P12-03:oracle"
+      ],
+      "oracle": "Same symbol across owners and advanced hedge account require explicit qualification or refusal before mutation.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 985,
+        "heading": "18. P12 — Segregated, hybrid and advanced profiles (controlled extension)"
+      },
+      "fixture_label": "Guide P12 overlap/select",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P12-04:gate",
+      "phase": "P12",
+      "wp_id": "P12-04",
+      "owner": "MAC / product owners",
+      "task": "bounded package and segregated options sessions",
+      "profile_id": "advanced-scope-boundary",
+      "endpoint": "planned MAC preflight / existing specialized profiles",
+      "backend": "separate authority before any selected extension",
+      "product": "outside flat linear MVP",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "authority-specific, selected at separate review",
+      "input_kind": "optional topology or expected refusal",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:16",
+        "PFAM:17",
+        "PFAM:18",
+        "PFAM:19",
+        "WP:P12-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-16.01",
+        "mac-v05-route-16.02",
+        "mac-v05-route-16.03",
+        "mac-v05-route-17.01",
+        "mac-v05-route-17.02",
+        "mac-v05-route-17.03",
+        "mac-v05-route-18.01",
+        "mac-v05-route-18.02",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:16.01",
+        "R:16.02",
+        "R:16.03",
+        "R:17.01",
+        "R:17.02",
+        "R:17.03",
+        "R:18.01",
+        "R:18.02",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "EXPECTED_REFUSAL",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P12-04:oracle"
+      ],
+      "oracle": "Unselected product topology refuses; qualified standalone package economics remain separately observable.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 985,
+        "heading": "18. P12 — Segregated, hybrid and advanced profiles (controlled extension)"
+      },
+      "fixture_label": "Guide P12 package and options separation",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P12-05:gate",
+      "phase": "P12",
+      "wp_id": "P12-05",
+      "owner": "MAC / product owners",
+      "task": "common risk/ledger authority before mixed product PM",
+      "profile_id": "advanced-scope-boundary",
+      "endpoint": "planned MAC preflight / existing specialized profiles",
+      "backend": "separate authority before any selected extension",
+      "product": "outside flat linear MVP",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "authority-specific, selected at separate review",
+      "input_kind": "optional topology or expected refusal",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:13",
+        "PFAM:14",
+        "PFAM:19",
+        "WP:P12-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-13.01",
+        "mac-v05-route-14.01",
+        "mac-v05-route-14.02",
+        "mac-v05-route-14.03",
+        "mac-v05-route-14.04",
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02"
+      ],
+      "route_case_ids": [
+        "R:13.01",
+        "R:14.01",
+        "R:14.02",
+        "R:14.03",
+        "R:14.04",
+        "R:19.01",
+        "R:19.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "EXPECTED_REFUSAL",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P12-05:oracle"
+      ],
+      "oracle": "Unselected mixed PM scope refuses before margin, borrow, queue or liquidation changes.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 985,
+        "heading": "18. P12 — Segregated, hybrid and advanced profiles (controlled extension)"
+      },
+      "fixture_label": "Guide P12 common risk authority",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P12-06:gate",
+      "phase": "P12",
+      "wp_id": "P12-06",
+      "owner": "MAC / product owners",
+      "task": "explicit qualification/exclusion per advanced tuple",
+      "profile_id": "advanced-scope-boundary",
+      "endpoint": "planned MAC preflight / existing specialized profiles",
+      "backend": "separate authority before any selected extension",
+      "product": "outside flat linear MVP",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "authority-specific, selected at separate review",
+      "input_kind": "optional topology or expected refusal",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:19",
+        "PFAM:20",
+        "PFAM:22",
+        "WP:P12-06"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-19.01",
+        "mac-v05-route-19.02",
+        "mac-v05-route-20.01",
+        "mac-v05-route-20.02",
+        "mac-v05-route-22.01",
+        "mac-v05-route-22.02"
+      ],
+      "route_case_ids": [
+        "R:19.01",
+        "R:19.02",
+        "R:20.01",
+        "R:20.02",
+        "R:22.01",
+        "R:22.02"
+      ],
+      "route_join": "FAMILY_CANDIDATES_REQUIRE_OWNER_BINDING",
+      "expected_kind": "EXPECTED_REFUSAL",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P12-06:oracle"
+      ],
+      "oracle": "Each deferred advanced profile has owner, reviewed disposition and intended refusal; no promotion from reference evidence.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 985,
+        "heading": "18. P12 — Segregated, hybrid and advanced profiles (controlled extension)"
+      },
+      "fixture_label": "Guide P12 disposition register",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P13-01:gate",
+      "phase": "P13",
+      "wp_id": "P13-01",
+      "owner": "WFO / APF / RI / native",
+      "task": "APF screen vs joint replay and flow-adjusted returns",
+      "profile_id": "joint-research",
+      "endpoint": "walk_forward, prepared evaluators, APF and RI readback",
+      "backend": "existing owner and evaluator",
+      "product": "selected Gate MAC account/claim",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fold cutoff and observed outcome",
+      "input_kind": "typed retained joint outcomes",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:19",
+        "PFAM:21",
+        "PFAM:22",
+        "WP:P13-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-21.01",
+        "mac-v05-route-21.02",
+        "mac-v05-route-22.01",
+        "mac-v05-route-22.02"
+      ],
+      "route_case_ids": [
+        "R:21.01",
+        "R:21.02",
+        "R:22.01",
+        "R:22.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P13-01:oracle"
+      ],
+      "oracle": "Actual signed joint replay, equal market/capital scope and flow-aware TWR 21% in original fixture.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 993,
+        "heading": "19. P13 — WFO, APF, RI and performance: reuse, not duplicate"
+      },
+      "fixture_label": "Guide P13 joint APF/RI and V03-32",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P13-02:gate",
+      "phase": "P13",
+      "wp_id": "P13-02",
+      "owner": "WFO / APF / RI / native",
+      "task": "Mode1, Mode4 per-fold causal, Mode5 diagnostics with frozen inputs",
+      "profile_id": "joint-research",
+      "endpoint": "walk_forward, prepared evaluators, APF and RI readback",
+      "backend": "existing owner and evaluator",
+      "product": "selected Gate MAC account/claim",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fold cutoff and observed outcome",
+      "input_kind": "typed retained joint outcomes",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:21",
+        "PFAM:22",
+        "PFAM:23",
+        "WP:P13-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-21.01",
+        "mac-v05-route-21.02",
+        "mac-v05-route-22.01",
+        "mac-v05-route-22.02",
+        "mac-v05-route-23.01",
+        "mac-v05-route-23.02"
+      ],
+      "route_case_ids": [
+        "R:21.01",
+        "R:21.02",
+        "R:22.01",
+        "R:22.02",
+        "R:23.01",
+        "R:23.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P13-02:oracle"
+      ],
+      "oracle": "Modes run only with declared cutoff and retention, while unsupported mode-route combinations refuse explicitly.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 993,
+        "heading": "19. P13 — WFO, APF, RI and performance: reuse, not duplicate"
+      },
+      "fixture_label": "Guide P13 Mode 1/4/5 roster",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P13-03:gate",
+      "phase": "P13",
+      "wp_id": "P13-03",
+      "owner": "WFO / APF / RI / native",
+      "task": "reset vs continuous state, optimizer isolation and trial manifests",
+      "profile_id": "joint-research",
+      "endpoint": "walk_forward, prepared evaluators, APF and RI readback",
+      "backend": "existing owner and evaluator",
+      "product": "selected Gate MAC account/claim",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fold cutoff and observed outcome",
+      "input_kind": "typed retained joint outcomes",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:19",
+        "PFAM:23",
+        "WP:P13-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-23.01",
+        "mac-v05-route-23.02"
+      ],
+      "route_case_ids": [
+        "R:23.01",
+        "R:23.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P13-03:oracle"
+      ],
+      "oracle": "Independent trials clear state and continuous carry requires verifiable checkpoint and resumed ownership.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 993,
+        "heading": "19. P13 — WFO, APF, RI and performance: reuse, not duplicate"
+      },
+      "fixture_label": "Guide P13 order/RNG reset and checkpoint",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P13-04:gate",
+      "phase": "P13",
+      "wp_id": "P13-04",
+      "owner": "WFO / APF / RI / native",
+      "task": "optional compiled/sparse/prepared Rust parity",
+      "profile_id": "joint-research",
+      "endpoint": "walk_forward, prepared evaluators, APF and RI readback",
+      "backend": "existing owner and evaluator",
+      "product": "selected Gate MAC account/claim",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fold cutoff and observed outcome",
+      "input_kind": "typed retained joint outcomes",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:05",
+        "PFAM:23",
+        "PFAM:26",
+        "WP:P13-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-23.01",
+        "mac-v05-route-23.02",
+        "mac-v05-route-26.02"
+      ],
+      "route_case_ids": [
+        "R:23.01",
+        "R:23.02",
+        "R:26.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P13-04:oracle"
+      ],
+      "oracle": "Where selected, cold/warm or compiled/sparse parity matches actual execution, with disabled claims otherwise.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 993,
+        "heading": "19. P13 — WFO, APF, RI and performance: reuse, not duplicate"
+      },
+      "fixture_label": "Guide P13 optional compiled and prepared",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P13-05:gate",
+      "phase": "P13",
+      "wp_id": "P13-05",
+      "owner": "WFO / APF / RI / native",
+      "task": "p50/p95/RSS performance measured with identical retention",
+      "profile_id": "joint-research",
+      "endpoint": "walk_forward, prepared evaluators, APF and RI readback",
+      "backend": "existing owner and evaluator",
+      "product": "selected Gate MAC account/claim",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fold cutoff and observed outcome",
+      "input_kind": "typed retained joint outcomes",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:23",
+        "PFAM:26",
+        "WP:P13-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-23.01",
+        "mac-v05-route-23.02",
+        "mac-v05-route-26.02"
+      ],
+      "route_case_ids": [
+        "R:23.01",
+        "R:23.02",
+        "R:26.02"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P13-05:oracle"
+      ],
+      "oracle": "Report latency and RSS on identical work, retention, data, CPU and proposed/accepted workloads after parity.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 993,
+        "heading": "19. P13 — WFO, APF, RI and performance: reuse, not duplicate"
+      },
+      "fixture_label": "Guide P13 same-work comparator",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P13-06:gate",
+      "phase": "P13",
+      "wp_id": "P13-06",
+      "owner": "WFO / APF / RI / native",
+      "task": "selected audit rerun, evidence and data provenance",
+      "profile_id": "joint-research",
+      "endpoint": "walk_forward, prepared evaluators, APF and RI readback",
+      "backend": "existing owner and evaluator",
+      "product": "selected Gate MAC account/claim",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "fold cutoff and observed outcome",
+      "input_kind": "typed retained joint outcomes",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "audit and applicable compact/score parity",
+      "requirement_ids": [
+        "PFAM:21",
+        "PFAM:22",
+        "PFAM:23",
+        "PFAM:25",
+        "WP:P13-06"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-21.01",
+        "mac-v05-route-21.02",
+        "mac-v05-route-22.01",
+        "mac-v05-route-22.02",
+        "mac-v05-route-23.01",
+        "mac-v05-route-23.02",
+        "mac-v05-route-25.01"
+      ],
+      "route_case_ids": [
+        "R:21.01",
+        "R:21.02",
+        "R:22.01",
+        "R:22.02",
+        "R:23.01",
+        "R:23.02",
+        "R:25.01"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P13-06:oracle"
+      ],
+      "oracle": "Selected rerun retains actual trace/cost and as-of readback, with no reliance on retrospective or missing owner evidence.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 993,
+        "heading": "19. P13 — WFO, APF, RI and performance: reuse, not duplicate"
+      },
+      "fixture_label": "Guide P13 selected run audit",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P14-01:gate",
+      "phase": "P14",
+      "wp_id": "P14-01",
+      "owner": "Maintainer / independent QA",
+      "task": "build reproducible candidate core/native artifacts and install outside checkout",
+      "profile_id": "release-intake",
+      "endpoint": "wheel consumer and rollback",
+      "backend": "exact final core/native tuple",
+      "product": "reviewed release profile",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "manifest and execution clocks",
+      "input_kind": "offline clean wheel and rollback proof",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "exact receipt",
+      "requirement_ids": [
+        "PFAM:25",
+        "PFAM:26",
+        "WP:P14-01"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-26.01"
+      ],
+      "route_case_ids": [
+        "R:26.01"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P14-01:oracle"
+      ],
+      "oracle": "Exact direct/sdist/rebuilt artifacts and native ABI import outside checkout, dependencies and supported wheel platform validated.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 1003,
+        "heading": "20. P14 — Installed release acceptance, final evidence and rollback"
+      },
+      "fixture_label": "Guide P14 installed package qualification",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P14-02:gate",
+      "phase": "P14",
+      "wp_id": "P14-02",
+      "owner": "Maintainer / independent QA",
+      "task": "rerun all mandatory cases, pin regressions and first divergence",
+      "profile_id": "release-intake",
+      "endpoint": "wheel consumer and rollback",
+      "backend": "exact final core/native tuple",
+      "product": "reviewed release profile",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "manifest and execution clocks",
+      "input_kind": "offline clean wheel and rollback proof",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "exact receipt",
+      "requirement_ids": [
+        "PFAM:19",
+        "PFAM:21",
+        "PFAM:23",
+        "PFAM:25",
+        "PFAM:26",
+        "WP:P14-02"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-26.01"
+      ],
+      "route_case_ids": [
+        "R:26.01"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P14-02:oracle"
+      ],
+      "oracle": "Every approved required profile has exact current run or permitted inheritance, including negative, rollback and restore.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 1003,
+        "heading": "20. P14 — Installed release acceptance, final evidence and rollback"
+      },
+      "fixture_label": "Guide P14 mandatory roster",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P14-03:gate",
+      "phase": "P14",
+      "wp_id": "P14-03",
+      "owner": "Maintainer / independent QA",
+      "task": "scope manifest, correct refusal/exclusions, docs migration",
+      "profile_id": "release-intake",
+      "endpoint": "wheel consumer and rollback",
+      "backend": "exact final core/native tuple",
+      "product": "reviewed release profile",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "manifest and execution clocks",
+      "input_kind": "offline clean wheel and rollback proof",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "exact receipt",
+      "requirement_ids": [
+        "PFAM:25",
+        "PFAM:26",
+        "WP:P14-03"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-26.01"
+      ],
+      "route_case_ids": [
+        "R:26.01"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P14-03:oracle"
+      ],
+      "oracle": "Final docs, claim limits, identities, route versions and migration are consistent with every installed receipt.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 1003,
+        "heading": "20. P14 — Installed release acceptance, final evidence and rollback"
+      },
+      "fixture_label": "Guide P14 scope and release notes",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P14-04:gate",
+      "phase": "P14",
+      "wp_id": "P14-04",
+      "owner": "Maintainer / independent QA",
+      "task": "validate result metrics and independent reference",
+      "profile_id": "release-intake",
+      "endpoint": "wheel consumer and rollback",
+      "backend": "exact final core/native tuple",
+      "product": "reviewed release profile",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "manifest and execution clocks",
+      "input_kind": "offline clean wheel and rollback proof",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "exact receipt",
+      "requirement_ids": [
+        "PFAM:21",
+        "PFAM:22",
+        "PFAM:25",
+        "PFAM:26",
+        "WP:P14-04"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-26.01"
+      ],
+      "route_case_ids": [
+        "R:26.01"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P14-04:oracle"
+      ],
+      "oracle": "Runnable single-alpha and joint examples use actual installed cash/fill/metrics scope and stable exports.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 1003,
+        "heading": "20. P14 — Installed release acceptance, final evidence and rollback"
+      },
+      "fixture_label": "Guide P14 consumer examples",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    },
+    {
+      "case_id": "MAC:P14-05:gate",
+      "phase": "P14",
+      "wp_id": "P14-05",
+      "owner": "Maintainer / independent QA",
+      "task": "release approval separate from implementation/merge/publish",
+      "profile_id": "release-intake",
+      "endpoint": "wheel consumer and rollback",
+      "backend": "exact final core/native tuple",
+      "product": "reviewed release profile",
+      "account_mode": "route-specific; see route_binding.csv via route_profile_ids",
+      "contract": "manifest and execution clocks",
+      "input_kind": "offline clean wheel and rollback proof",
+      "order_type": "profile-specific from route_binding.csv",
+      "tif": "profile-specific from route_binding.csv",
+      "retention": "exact receipt",
+      "requirement_ids": [
+        "PFAM:26",
+        "WP:P14-05"
+      ],
+      "route_profile_ids": [
+        "mac-v05-route-26.01"
+      ],
+      "route_case_ids": [
+        "R:26.01"
+      ],
+      "route_join": "FAMILY_AND_PHASE_CANDIDATES",
+      "expected_kind": "ENGINE_MATCH",
+      "optional": false,
+      "assertion_ids": [
+        "MAC:P14-05:oracle"
+      ],
+      "oracle": "A reviewed readiness packet binds source, CI, rollback and P0/P1 status; release approval is recorded separately.",
+      "expected_fixture_path": null,
+      "oracle_ref": {
+        "path": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_UPGRADE_V0_5_VI.md",
+        "line": 1003,
+        "heading": "20. P14 — Installed release acceptance, final evidence and rollback"
+      },
+      "fixture_label": "Guide P14 explicit release gate",
+      "fixture_binding": "OWNER_PHASE_EXECUTABLE_FIXTURE_PENDING",
+      "disposition": "RUN_OR_EXACT_REBIND_IN_OWNER_PHASE"
+    }
+  ],
+  "review_approval": {
+    "date": "2026-12-10",
+    "source": "Conversation approval of the P00 matrix and P01-01..05",
+    "technical_preimage_sha256": "d76785c36d454f087ac2394c30e4f14b68b5eaeb39cc4a928ba99f70c05598e7",
+    "dossier_commit": "b176516adbb917e6f7ad7893c0bcb721a6c5de6c"
+  }
+}

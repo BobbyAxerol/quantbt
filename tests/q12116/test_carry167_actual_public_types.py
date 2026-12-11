@@ -229,6 +229,7 @@ def test_provider_input_tree_uses_source_identity_without_calling_builder(author
     assert declaration == dict(
         kind="quantbt.core.financial_wfo.FinancialWfoProviderV1",
         provider_id="authored-no-execution-provider", economics_id=ECONOMICS, schema_version=1,
+        trial_retention="score",
         build=dict(module=forbidden_provider_build.__module__,
                    qualified_name="forbidden_provider_build",
                    scope="PINNED_SOURCE_AND_FULL_EXECUTED_REQUESTS_NOT_CHECKPOINT"),
@@ -238,6 +239,8 @@ def test_provider_input_tree_uses_source_identity_without_calling_builder(author
     sink.value("authored_input_trees", "provider", input_tree(authored.provider))
     assert writer.rows("authored_input_trees") == [dict(key="provider", payload=declaration)]
     assert authored.provider.build is forbidden_provider_build
+    audit = replace(authored.provider, trial_retention="audit")
+    assert roundtrip(audit, inputs=True) == {**declaration, "trial_retention": "audit"}
     with pytest.raises(ResearchAuditSchemaError, match="unsupported research-audit value type"):
         roundtrip(authored.provider)
 

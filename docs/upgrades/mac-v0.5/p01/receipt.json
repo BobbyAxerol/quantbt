@@ -1,0 +1,305 @@
+{
+  "status": "P01_LOCAL_PASS_SCOPED",
+  "installed_roles": {
+    "direct": {
+      "executed_pytest_cases": 505,
+      "archived_r4_cases": 10,
+      "wheel": "6f410c8e981705ac3ed621ff94ddbed681bd4bc63dd32177bd729dd0f5e84d30",
+      "native_wheel": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+      "elf": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+      "manifest_sha256": "6d85ddc285799ad69dc86296a8ac6790505bc1fb44ec09a38264c4a9b93421b1",
+      "pf08_ingress_cases": 37,
+      "total_pytest_cases": 542,
+      "import_binding": {
+        "core": {
+          "origin": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/p01/approved/scratch/final-direct/venv/lib/python3.12/site-packages/quantbt/__init__.py",
+          "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541"
+        },
+        "elf": {
+          "origin": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/p01/approved/scratch/final-direct/venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921"
+        }
+      },
+      "runtime_versions": {
+        "quantbt-engine": "1.3.0",
+        "quantbt-native": "0.4.5",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pytest": "9.1.1"
+      },
+      "wheel_artifact": {
+        "path": ".maturin/mac-v05/p01/approved/candidate-final/direct/quantbt_engine-1.3.0-py3-none-any.whl",
+        "sha256": "6f410c8e981705ac3ed621ff94ddbed681bd4bc63dd32177bd729dd0f5e84d30",
+        "bytes": 2792671
+      },
+      "resources": {
+        "roster_rss_kib": 506872,
+        "pf08_rss_kib": 347652
+      },
+      "files": {
+        "r4": {
+          "path": ".maturin/mac-v05/p01/approved/final-direct-r4-exact.json",
+          "sha256": "1bf34fd3cd2570e466bb5c37475e0594d8d88ba538ff3cd923a4a99e4ff147a5",
+          "bytes": 8489
+        },
+        "ledger_and_clocks": {
+          "path": ".maturin/mac-v05/p01/approved/final-direct.json",
+          "sha256": "a8921bf04a225b152d4771abc818ba758411a5b88e7a9db536ffdaf2c8c5519b",
+          "bytes": 41792
+        },
+        "refusals": {
+          "path": ".maturin/mac-v05/p01/approved/final-direct-symbol-ambiguity.json",
+          "sha256": "e9584b86d240b8ccfbee0ae2583c15bd9d825800cc7f9fbac35e6e78c08dc8ef",
+          "bytes": 1109
+        },
+        "roster": {
+          "path": ".maturin/mac-v05/p01/approved/final-direct-roster.json",
+          "sha256": "6d85ddc285799ad69dc86296a8ac6790505bc1fb44ec09a38264c4a9b93421b1",
+          "bytes": 2244
+        },
+        "pf08": {
+          "path": ".maturin/mac-v05/p01/approved/final-direct-pf08.json",
+          "sha256": "25b21a5898429b40f37d643644365df24a5e25b59cd424efcaac1793a6a8589d",
+          "bytes": 2163
+        },
+        "roster_junit": {
+          "path": ".maturin/mac-v05/p01/approved/final-direct-roster.xml",
+          "sha256": "687ee2e2a067b7c0d0be7fd4809c67b49d99a0e1743ac3bed021bf011f5615ce",
+          "bytes": 89097
+        },
+        "pf08_junit": {
+          "path": ".maturin/mac-v05/p01/approved/final-direct-pf08.xml",
+          "sha256": "06a3221c83818dbd0205db92449289e312216b150ee2d41d6cf225bee7013336",
+          "bytes": 6965
+        }
+      }
+    },
+    "rebuilt": {
+      "executed_pytest_cases": 505,
+      "archived_r4_cases": 10,
+      "wheel": "6f410c8e981705ac3ed621ff94ddbed681bd4bc63dd32177bd729dd0f5e84d30",
+      "native_wheel": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+      "elf": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+      "manifest_sha256": "015e10a8bf6b6e485abcc625da3c1e3077f6f94b0d5dc10eb7a312da65517593",
+      "pf08_ingress_cases": 37,
+      "total_pytest_cases": 542,
+      "import_binding": {
+        "core": {
+          "origin": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/p01/approved/scratch/final-rebuilt/venv/lib/python3.12/site-packages/quantbt/__init__.py",
+          "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541"
+        },
+        "elf": {
+          "origin": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/p01/approved/scratch/final-rebuilt/venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921"
+        }
+      },
+      "runtime_versions": {
+        "quantbt-engine": "1.3.0",
+        "quantbt-native": "0.4.5",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pytest": "9.1.1"
+      },
+      "wheel_artifact": {
+        "path": ".maturin/mac-v05/p01/approved/candidate-final/rebuilt/quantbt_engine-1.3.0-py3-none-any.whl",
+        "sha256": "6f410c8e981705ac3ed621ff94ddbed681bd4bc63dd32177bd729dd0f5e84d30",
+        "bytes": 2792671
+      },
+      "resources": {
+        "roster_rss_kib": 506668,
+        "pf08_rss_kib": 348028
+      },
+      "files": {
+        "r4": {
+          "path": ".maturin/mac-v05/p01/approved/final-rebuilt-r4-exact.json",
+          "sha256": "1bf34fd3cd2570e466bb5c37475e0594d8d88ba538ff3cd923a4a99e4ff147a5",
+          "bytes": 8489
+        },
+        "ledger_and_clocks": {
+          "path": ".maturin/mac-v05/p01/approved/final-rebuilt.json",
+          "sha256": "03233360923158c95c5be737f08e7ae7607d9f355ebc1760366ed43ea9e43428",
+          "bytes": 41795
+        },
+        "refusals": {
+          "path": ".maturin/mac-v05/p01/approved/final-rebuilt-symbol-ambiguity.json",
+          "sha256": "4ee5d0f60fffda3d21d67578cf5568ed1e3c19a1a8f3bae4982551140c6a1fac",
+          "bytes": 1110
+        },
+        "roster": {
+          "path": ".maturin/mac-v05/p01/approved/final-rebuilt-roster.json",
+          "sha256": "015e10a8bf6b6e485abcc625da3c1e3077f6f94b0d5dc10eb7a312da65517593",
+          "bytes": 2246
+        },
+        "pf08": {
+          "path": ".maturin/mac-v05/p01/approved/final-rebuilt-pf08.json",
+          "sha256": "42e46603a31e8cf3b85c40cd6dbaf6fcea5eeabe80a3b6ae116863787099e62b",
+          "bytes": 2165
+        },
+        "roster_junit": {
+          "path": ".maturin/mac-v05/p01/approved/final-rebuilt-roster.xml",
+          "sha256": "39d5b2723311b692b8b6adb7c220df2b0f7c04259b9c7fb4e9fcd53911b05853",
+          "bytes": 89097
+        },
+        "pf08_junit": {
+          "path": ".maturin/mac-v05/p01/approved/final-rebuilt-pf08.xml",
+          "sha256": "e551b5b950a0dab4834a433321c7b6c51cb3150e2e4f67cd895f7af670b4a774",
+          "bytes": 6965
+        }
+      }
+    }
+  },
+  "archive_release_raw_matches": true,
+  "raw_observations_match": true,
+  "schema": "qbt-mac-p01-local-receipt/v1",
+  "review": "PENDING_MAINTAINER_REVIEW",
+  "owner": "Q121 core schema / ledger and market preparation",
+  "scope_id": "mac-v05-p00-d05872d",
+  "scope": {
+    "path": "docs/upgrades/mac-v0.5/p00/scope.json",
+    "sha256": "67b29abae6034bd79900a15b7aee1dca7e92ca2ae0127bedeba91265d6718e16",
+    "bytes": 180805
+  },
+  "source_sha": "8e56e2a652204b5d86a1ab59b89e80a69c8426f8",
+  "source_tree": "d4d11fa66400da773aa28e6a191f9f08ce845b35",
+  "source_manifest": {
+    "path": ".maturin/mac-v05/p01/approved/candidate-final/core-source.sha256",
+    "sha256": "d6f229197b62bd7f3d00f1079e19c9a978b3ce86876de2ec37ebb2ca04a23206",
+    "bytes": 94964
+  },
+  "baseline_source": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+  "before_fix_source": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+  "data_role": "deterministic synthetic fixtures; archived R4 original script and expectation",
+  "overlap": {
+    "path": ".maturin/mac-v05/p01/approved/overlap-review.json",
+    "sha256": "2f852115dd225a5b0d9137b4e9774cb5d0ceaaf55528be240488831f672126c6",
+    "bytes": 2252
+  },
+  "inventory": {
+    "path": ".maturin/mac-v05/p01/approved/inventory.json",
+    "sha256": "e7cbc13f78524c5d4f55b574425607ade4139b40a6bb4f507762a9d0724b9211",
+    "bytes": 2849
+  },
+  "build": {
+    "sdist": {
+      "path": ".maturin/mac-v05/p01/approved/candidate-final/direct/quantbt_engine-1.3.0.tar.gz",
+      "sha256": "0155d3c41c0f95ebe06ae700b5eca89e8565b2aa06e957e3aaed7b6d689b9bfa",
+      "bytes": 2364477
+    },
+    "native_wheel": {
+      "path": ".maturin/mac-v05/p01/approved/candidate-final/direct/quantbt_native-0.4.5-cp312-cp312-linux_x86_64.whl",
+      "sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+      "bytes": 5112709
+    },
+    "log": {
+      "path": ".maturin/mac-v05/p01/approved/candidate-final/build.log",
+      "sha256": "1a4f929f1c96fff03dc46cd3da7592089ce9fe76258220e74a6824b53d9f3cb6",
+      "bytes": 532270
+    },
+    "staged_verification": {
+      "path": ".maturin/mac-v05/p01/approved/candidate-final/staged-verification.json",
+      "sha256": "334b0a33288309a674e304c0ec8eed621d8423712ca2d3ecded70862edee4ba0",
+      "bytes": 1092
+    },
+    "offline_python_only": true
+  },
+  "origins": {
+    "archived_r4_script": {
+      "path": ".maturin/mac-v05/p01/approved/r4-original-identity_probe.py",
+      "sha256": "7cc9e02aa17ce0254e1b74f777f1ff1876b52f3b3fd93caa2a8a67bc99c6bec4",
+      "bytes": 3233
+    },
+    "archived_r4_raw_result": {
+      "path": ".maturin/mac-v05/p01/approved/r4-original-identity_probe.json",
+      "sha256": "20c2b94597f4abaf58ccd6b5be96f6bf36062a7b353f6d73b3bf6b608052a18f",
+      "bytes": 9027
+    },
+    "release_r4": {
+      "path": ".maturin/mac-v05/p01/approved/release-final-roster-r4-exact.json",
+      "sha256": "20c2b94597f4abaf58ccd6b5be96f6bf36062a7b353f6d73b3bf6b608052a18f",
+      "bytes": 9027
+    },
+    "release_cost_and_ingress": {
+      "path": ".maturin/mac-v05/p01/approved/release-final-roster.json",
+      "sha256": "fb9f67e16a0f2e221f6f4fbff12f1ef6f5a7e297700e3c8efabbddac8aeb926a",
+      "bytes": 29926
+    },
+    "before_fix": {
+      "path": ".maturin/mac-v05/p01/approved/before-fix.json",
+      "sha256": "20ba210c982c8e81740b603da4e51538cb5ba698f1d38c755814e511b13c08aa",
+      "bytes": 40731
+    },
+    "before_fix_r4": {
+      "path": ".maturin/mac-v05/p01/approved/before-fix-r4-exact.json",
+      "sha256": "1bf34fd3cd2570e466bb5c37475e0594d8d88ba538ff3cd923a4a99e4ff147a5",
+      "bytes": 8489
+    },
+    "before_fix_ambiguous_input": {
+      "path": ".maturin/mac-v05/p01/approved/before-fix-symbol-ambiguity.json",
+      "sha256": "514c88a82ae7335b2373c7b592a647c8cfbb04eedf46803085a7aaa79390a28e",
+      "bytes": 1387
+    }
+  },
+  "gates": {
+    "MAC:P01-01:gate": {
+      "wp": "P01-01",
+      "result": "LOCAL_ENGINE_MATCH_SCOPED",
+      "profile_id": "linear-ingress",
+      "oracle": "Adjacent IDs around 2^53 and u64 limits remain exact in typed/frame posting and trace."
+    },
+    "MAC:P01-02:gate": {
+      "wp": "P01-02",
+      "result": "LOCAL_ENGINE_MATCH_SCOPED",
+      "profile_id": "linear-ingress",
+      "oracle": "Conflicting duplicate, overflow, bool and fractional identity fail before mutation."
+    },
+    "MAC:P01-03:gate": {
+      "wp": "P01-03",
+      "result": "LOCAL_ENGINE_MATCH_SCOPED",
+      "profile_id": "linear-ingress",
+      "oracle": "One way 1% yields actual fee 10.50 and NAV 1039.50, with slippage separately attributable."
+    },
+    "MAC:P01-04:gate": {
+      "wp": "P01-04",
+      "result": "LOCAL_ENGINE_MATCH_SCOPED",
+      "profile_id": "linear-ingress",
+      "oracle": "Identical instants bind the same calendar; a shifted nanosecond and malformed funding masks fail closed."
+    },
+    "MAC:P01-05:gate": {
+      "wp": "P01-05",
+      "result": "LOCAL_ENGINE_MATCH_SCOPED",
+      "profile_id": "linear-ingress",
+      "oracle": "Before/after R4 identity and fee retain the exact bad baseline, expected literal values and successor trace."
+    }
+  },
+  "known_limits": [
+    "CP312 Linux x86-64 for current installed pair, archived CP313 R4 result retained",
+    "No hosted CI or release certification is implied by the local receipts",
+    "PF08 and PF09 broader portfolio accounting remain bound to P07",
+    "Scalar Numba fees measured by cash bridge on fixed oracle; explicit fee path verified on Rust"
+  ],
+  "cleanup": {
+    "path": ".maturin/mac-v05/p01/approved/cleanup.json",
+    "sha256": "6e86c23f25645f6ab35913ddcc0a868098cce7e7017b6ef4bbaef6e993e3f7a7",
+    "status": "PASS",
+    "runtime_sha": "8e56e2a652204b5d86a1ab59b89e80a69c8426f8",
+    "removed": [
+      ".maturin/mac-v05/p01/approved/scratch",
+      ".maturin/mac-v05/p01/approved/candidate/scratch",
+      ".maturin/mac-v05/p01/approved/candidate-final/scratch"
+    ],
+    "allocated_bytes_before": 462974976,
+    "before": {
+      "free_bytes": 560151433216,
+      "free_inodes": 81070551
+    },
+    "after": {
+      "free_bytes": 560585469952,
+      "free_inodes": 81091368
+    },
+    "gained_bytes": 434036736,
+    "gained_inodes": 20817,
+    "retained_count": 178,
+    "retained_manifest_sha256": "6b28e3cac12463597796df0698340bfc4834ef25cc0cf416b6be1b11149ccff7",
+    "requires_fresh_offline_install": true
+  }
+}

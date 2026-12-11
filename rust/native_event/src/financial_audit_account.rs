@@ -8,6 +8,18 @@ use quantbt_domain::quantity_contract::{PriceDomain, RoundingMode};
 use quantbt_engine::account::native_currency::*;
 use std::sync::Arc;
 
+pub(crate) fn hedge_audit_side(side: PositionSideV1) -> Option<&'static str> {
+    match side {
+        PositionSideV1::Net => None,
+        PositionSideV1::Long => Some("long"),
+        PositionSideV1::Short => Some("short"),
+    }
+}
+
+fn extra_side_cell(key: PositionKeyV1) -> usize {
+    usize::from(split_position_key_v1(key).is_ok_and(|(_, _, side)| side != PositionSideV1::Net))
+}
+
 const SECTIONS: [&str; 20] = [
     "account.operations",
     "account.fees",
@@ -182,11 +194,12 @@ impl FinancialAccountPagesV1 {
             4 => 5,
             5 => 7,
             6 | 7 => 10,
-            8 | 9 => 6,
+            8 => 6 + extra_side_cell(self.opening.positions[row]),
+            9 => 6 + extra_side_cell(self.terminal.positions[row]),
             10 | 11 | 14 | 15 | 18 => 7,
             12 | 13 => 6,
             16 => 11,
-            17 => 13,
+            17 => 13 + extra_side_cell(self.snapshot.position_postings()[row].key),
             19 => match self.snapshot.discrepancies()[row] {
                 FinancialDiscrepancyV1::CurrencyShortfall(_)
                 | FinancialDiscrepancyV1::BorrowLimit(_) => 4,
@@ -296,7 +309,12 @@ impl FinancialAccountPagesV1 {
                     8 | 9 => {
                         let key = keys.positions[index];
                         let value = &state.positions[&key];
-                        fields!("account" => key.0.0, "instrument" => key.1.0,
+                        let (account, instrument, side) =
+                            split_position_key_v1(key).map_err(invalid)?;
+                        if let Some(side) = hedge_audit_side(side) {
+                            fields!("position_side" => side);
+                        }
+                        fields!("account" => account.0, "instrument" => instrument.0,
                             "lots" => value.lots, "average_entry" => value.average_entry,
                             "realized_native_count" => value.realized_native_count);
                     }
@@ -333,9 +351,14 @@ impl FinancialAccountPagesV1 {
             }
             17 => {
                 let value = &snapshot.position_postings()[index];
+                let (account, instrument, side) =
+                    split_position_key_v1(value.key).map_err(invalid)?;
+                if let Some(side) = hedge_audit_side(side) {
+                    fields!("position_side" => side);
+                }
                 fields!("operation_id" => value.operation_id, "source_event_id" => value.source_event_id,
                     "economic_at" => value.economic_at, "available_at" => value.available_at,
-                    "account" => value.key.0.0, "instrument" => value.key.1.0,
+                    "account" => account.0, "instrument" => instrument.0,
                     "before_lots" => value.before.lots, "before_average_entry" => value.before.average_entry,
                     "before_realized_native_count" => value.before.realized_native_count,
                     "after_lots" => value.after.lots, "after_average_entry" => value.after.average_entry,

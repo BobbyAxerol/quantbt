@@ -173,6 +173,30 @@ def test_missing_native_custody_retains_known_source_and_metric_inputs(missing):
     assert actual['counters']['fills']['value'] is None
 
 
+@pytest.mark.parametrize("missing", ["unreceived", "identity", "account"])
+def test_metric_join_preserves_dispatch_but_cannot_certify_incomplete_native_custody(missing):
+    lineage, financial = snapshots()
+    row, = financial.records
+    if missing == "unreceived":
+        row = replace(row, native_work=None, capture_error_type="builtins.LookupError")
+        financial = replace(financial, records=(row,))
+        lineage = replace(lineage, physical_accounts=(physical(row),))
+    elif missing == "identity":
+        financial = replace(financial, identity_status="INVALID", identity_error_type="builtins.OSError")
+    else:
+        lineage = replace(lineage, physical_accounts=())
+
+    actual = view(lineage=lineage, financial=financial).metadata()
+    assert actual["external_metric_instrumented_capture_complete"]
+    assert not actual["external_metric_attribution_complete"]
+    assert actual["external_metric_return_sample_support"]["value"] == 3
+    assert actual["counters"]["fills"]["value"] is None
+    assert actual["report_dispatches_without_financial_task"] == [1, 2]
+    for joined in actual["external_metric_source_join"]:
+        assert joined["attribution"] == "UNRESOLVED_NATIVE_CUSTODY"
+        assert joined["financial_bridge_invocations"] == [row.invocation]
+
+
 def test_conflicting_financial_source_request_does_not_get_bound_attribution():
     left,right=snapshots();source=replace(left.source_spans[1],request_contract='c'*64)
     left=replace(left,source_spans=(left.source_spans[0],source))

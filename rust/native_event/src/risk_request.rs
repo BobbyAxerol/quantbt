@@ -60,6 +60,7 @@ fn maintenance_schedule(v: &Bound<'_, PyAny>) -> PyResult<RiskMaintenanceSchedul
             contract_multiplier: exact(v, "contract_multiplier")?,
         },
         "settlement_notional" => RiskMaintenanceBasisV1::SettlementNotional,
+        "inverse_settlement_notional" => RiskMaintenanceBasisV1::InverseSettlementNotional,
         _ => return Err(error("unsupported tiered maintenance basis")),
     };
     let mut tiers = Vec::new();
@@ -78,7 +79,146 @@ fn maintenance_schedule(v: &Bound<'_, PyAny>) -> PyResult<RiskMaintenanceSchedul
         resolved_sha256: v.getattr("resolved_sha256")?.extract()?,
     })
 }
-fn profile(v: &Bound<'_, PyAny>, currencies: usize) -> PyResult<RiskProfileV1> {
+
+fn venue_linear(v: &Bound<'_, PyAny>) -> PyResult<RiskVenueLinearPolicyV1> {
+    let rules = match v.getattr("venue")?.extract::<String>()?.as_str() {
+        "binance" => RiskVenueLinearRulesV1::Binance(maintenance_schedule(
+            &v.getattr("maintenance_schedule")?,
+        )?),
+        "okx" => RiskVenueLinearRulesV1::Okx {
+            spot_shock: v.getattr("spot_shock")?.extract()?,
+            extreme_shock: v.getattr("extreme_shock")?.extract()?,
+            basis_rate: v.getattr("basis_rate")?.extract()?,
+            minimum_charge_rate: v.getattr("minimum_charge_rate")?.extract()?,
+            maximum_raw_charge_usd: v.getattr("maximum_raw_charge_usd")?.extract()?,
+            depeg_rate: v.getattr("depeg_rate")?.extract()?,
+        },
+        _ => return Err(error("unsupported venue linear margin policy")),
+    };
+    Ok(RiskVenueLinearPolicyV1 {
+        rules,
+        source_sha256: v.getattr("source_sha256")?.extract()?,
+        policy_sha256: v.getattr("policy_sha256")?.extract()?,
+    })
+}
+
+fn okx_units(v: &Bound<'_, PyAny>) -> PyResult<Vec<RiskOkxOptionUnitV1>> {
+    rows(v, "units", 32)?
+        .iter()
+        .map(|unit| {
+            let groups = unit.getattr("stress")?;
+            let scenarios = OKX_STRESS_COMPONENTS.map(|name| {
+                groups
+                    .getattr(name.to_ascii_lowercase().as_str())?
+                    .extract::<Vec<u64>>()
+            });
+            let [mr1, mr2, mr3, mr4, mr5, mr6, mr9] = scenarios;
+            Ok(RiskOkxOptionUnitV1 {
+                unit_id: unsigned(int_attr(unit, "unit_id")?)?,
+                contracts: rows(unit, "contracts", 256)?
+                    .iter()
+                    .map(|row| {
+                        Ok(RiskOkxOptionChargeV1 {
+                            instrument: instrument(int_attr(row, "instrument")?)?,
+                            long_per_lot_usd: row.getattr("long_per_lot_usd")?.extract()?,
+                            short_per_lot_usd: row.getattr("short_per_lot_usd")?.extract()?,
+                        })
+                    })
+                    .collect::<PyResult<_>>()?,
+                scenarios: [mr1?, mr2?, mr3?, mr4?, mr5?, mr6?, mr9?],
+                maximum_raw_charge_usd: unit.getattr("maximum_raw_charge_usd")?.extract()?,
+            })
+        })
+        .collect()
+}
+
+fn okx_options(
+    v: &Bound<'_, PyAny>,
+    template: &FinancialValuationFrameV1,
+) -> PyResult<RiskOkxOptionsPolicyV1> {
+    Ok(RiskOkxOptionsPolicyV1 {
+        anchor: frame(&v.getattr("anchor")?, template)?,
+        source_sha256: v.getattr("source_sha256")?.extract()?,
+        policy_sha256: v.getattr("policy_sha256")?.extract()?,
+        units: okx_units(v)?,
+    })
+}
+
+fn scenario(
+    value: &Bound<'_, PyAny>,
+    template: &FinancialValuationFrameV1,
+) -> PyResult<RiskScenarioV1> {
+    Ok(RiskScenarioV1 {
+        scenario_id: unsigned(int_attr(value, "scenario_id")?)?,
+        frame: frame(&value.getattr("frame")?, template)?,
+        collateral_factors: rows(value, "collateral_factors", template.fx_to_reporting.len())?
+            .iter()
+            .map(|f| f.extract())
+            .collect::<PyResult<_>>()?,
+    })
+}
+
+fn okx_account(
+    value: &Bound<'_, PyAny>,
+    template: &FinancialValuationFrameV1,
+) -> PyResult<RiskOkxAccountPolicyV1> {
+    let currencies = template.fx_to_reporting.len();
+    Ok(RiskOkxAccountPolicyV1 {
+        source_sha256: value.getattr("source_sha256")?.extract()?,
+        policy_sha256: value.getattr("policy_sha256")?.extract()?,
+        units: okx_units(value)?,
+        grids: rows(value, "grids", 32)?
+            .iter()
+            .map(|row| {
+                let anchor = frame(&row.getattr("anchor")?, template)?;
+                let scenarios = rows(row, "scenarios", RISK_MAX_SCENARIOS_V1)?
+                    .iter()
+                    .map(|row| scenario(row, &anchor))
+                    .collect::<PyResult<_>>()?;
+                let deltas = rows(row, "deltas", template.instrument_marks.len())?
+                    .iter()
+                    .map(|delta| delta.extract())
+                    .collect::<PyResult<_>>()?;
+                Ok(RiskOkxStressFrameV1 {
+                    anchor,
+                    scenarios,
+                    deltas,
+                })
+            })
+            .collect::<PyResult<_>>()?,
+        spot_offsets: rows(value, "spot_offsets", currencies)?
+            .iter()
+            .map(|row| {
+                Ok(RiskOkxSpotOffsetV1 {
+                    unit_id: unsigned(int_attr(row, "unit_id")?)?,
+                    currency: currency(int_attr(row, "currency")?)?,
+                    maximum_spot_in_use: row.getattr("maximum_spot_in_use")?.extract()?,
+                })
+            })
+            .collect::<PyResult<_>>()?,
+        loans: rows(value, "loans", currencies)?
+            .iter()
+            .map(|row| {
+                Ok(RiskOkxLoanScheduleV1 {
+                    currency: currency(int_attr(row, "currency")?)?,
+                    initial_rate: row.getattr("initial_rate")?.extract()?,
+                    maintenance: rows(row, "maintenance", 64)?
+                        .iter()
+                        .map(|tier| {
+                            Ok(RiskCollateralTierV1 {
+                                upper_bound: tier.getattr("upper_bound")?.extract()?,
+                                factor: tier.getattr("factor")?.extract()?,
+                            })
+                        })
+                        .collect::<PyResult<_>>()?,
+                })
+            })
+            .collect::<PyResult<_>>()?,
+    })
+}
+
+fn profile(v: &Bound<'_, PyAny>, template: &FinancialValuationFrameV1) -> PyResult<RiskProfileV1> {
+    let currencies = template.fx_to_reporting.len();
     let method = match v.getattr("method")?.extract::<String>()?.as_str() {
         "gross" => RiskMethodV1::Gross,
         "scenario" => RiskMethodV1::Scenario,
@@ -86,14 +226,76 @@ fn profile(v: &Bound<'_, PyAny>, currencies: usize) -> PyResult<RiskProfileV1> {
         "tiered_gross" => RiskMethodV1::TieredGross(std::sync::Arc::new(maintenance_schedule(
             &v.getattr("maintenance_schedule")?,
         )?)),
-        "cross_gross" => {
+        "venue_linear" => RiskMethodV1::VenueLinear(std::sync::Arc::new(venue_linear(
+            &v.getattr("venue_policy")?,
+        )?)),
+        "okx_account_margin" => {
+            let policy = std::sync::Arc::new(okx_account(v, template)?);
+            let derivative_mr8 =
+                v.hasattr("derivative_mr8")? && v.getattr("derivative_mr8")?.extract::<bool>()?;
+            let auto_borrow = v.hasattr("derivative_auto_borrow")?
+                && v.getattr("derivative_auto_borrow")?.extract::<bool>()?;
+            let working_credit = v.hasattr("derivative_working_credit")?
+                && v.getattr("derivative_working_credit")?.extract::<bool>()?;
+            if working_credit {
+                if !auto_borrow || !derivative_mr8 {
+                    return Err(error(
+                        "OKX working credit requires derivative auto-borrow and MR8",
+                    ));
+                }
+                RiskMethodV1::OkxAccountWorkingCredit(policy)
+            } else if auto_borrow {
+                if !derivative_mr8 {
+                    return Err(error("OKX derivative auto-borrow requires derivative MR8"));
+                }
+                RiskMethodV1::OkxAccountAutoBorrow(policy)
+            } else if derivative_mr8 {
+                RiskMethodV1::OkxAccountDerivativeMr8(policy)
+            } else {
+                RiskMethodV1::OkxAccount(policy)
+            }
+        }
+        "okx_options_margin" => {
+            RiskMethodV1::OkxOptions(std::sync::Arc::new(okx_options(v, template)?))
+        }
+        "binance_account_margin" => {
+            RiskMethodV1::BinanceAccount(std::sync::Arc::new(RiskBinanceAccountPolicyV1 {
+                source_sha256: v.getattr("source_sha256")?.extract()?,
+                policy_sha256: v.getattr("policy_sha256")?.extract()?,
+                futures: rows(v, "futures", 256)?
+                    .iter()
+                    .map(|item| {
+                        Ok(RiskBinanceFuturesMarginV1 {
+                            schedule: maintenance_schedule(&item.getattr("schedule")?)?,
+                            initial_rate: item.getattr("initial_rate")?.extract()?,
+                        })
+                    })
+                    .collect::<PyResult<_>>()?,
+                loans: rows(v, "loans", currencies)?
+                    .iter()
+                    .map(|item| {
+                        Ok(RiskBinanceLoanMarginV1 {
+                            currency: currency(int_attr(item, "currency")?)?,
+                            initial_rate: item.getattr("initial_rate")?.extract()?,
+                            maintenance_rate: item.getattr("maintenance_rate")?.extract()?,
+                        })
+                    })
+                    .collect::<PyResult<_>>()?,
+            }))
+        }
+        method @ ("cross_gross" | "cross_scenario") => {
             let id = v.getattr("pool_id")?;
             if !id.is_exact_instance_of::<PyInt>() {
                 return Err(error(
                     "cross margin pool_id must be an exact unsigned integer",
                 ));
             }
-            RiskMethodV1::CrossGross(id.extract()?)
+            let id = id.extract()?;
+            if method == "cross_gross" {
+                RiskMethodV1::CrossGross(id)
+            } else {
+                RiskMethodV1::CrossScenario(id)
+            }
         }
         _ => return Err(error("unsupported risk method")),
     };
@@ -236,21 +438,21 @@ pub(crate) fn lower_record(
     if base.as_of != template.as_of {
         return Err(error("risk/financial frontier mismatch"));
     }
-    let profiles = rows(v, "profiles", plan.accounts.len())?
+    let profiles: Vec<RiskProfileV1> = rows(v, "profiles", plan.accounts.len())?
         .iter()
-        .map(|p| profile(p, base.fx_to_reporting.len()))
+        .map(|p| profile(p, &base))
         .collect::<PyResult<_>>()?;
     let mut scenarios = Vec::new();
     for s in rows(v, "scenarios", RISK_MAX_SCENARIOS_V1)? {
-        let factors = rows(&s, "collateral_factors", base.fx_to_reporting.len())?
-            .iter()
-            .map(|f| f.extract::<f64>())
-            .collect::<PyResult<_>>()?;
-        scenarios.push(RiskScenarioV1 {
-            scenario_id: unsigned(int_attr(&s, "scenario_id")?)?,
-            frame: frame(&s.getattr("frame")?, &base)?,
-            collateral_factors: factors,
-        });
+        let scenario = scenario(&s, &base)?;
+        if profiles.iter().any(|p| p.method.is_pooled_scenario())
+            && scenario.frame.as_of != base.as_of
+        {
+            return Err(error(
+                "joint portfolio margin scenario frontier differs from base",
+            ));
+        }
+        scenarios.push(scenario);
     }
     let mut obligations = Vec::new();
     for o in rows(v, "obligations", 4096)? {

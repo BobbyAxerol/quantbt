@@ -115,12 +115,18 @@ impl CarrySessionV1 {
     /// Configure observation/callback policy first. Regular execution pays no
     /// serialization cost unless this explicit method is called.
     pub fn enable_durable_checkpoints_v1(&mut self) -> FinancialResult<()> {
+        if self.hedge_checkpoint_root() {
+            return Err(invalid());
+        }
         let identity = self.initial_checkpoint_identity()?;
         self.durable_identity = Some(identity);
         Ok(())
     }
 
     pub fn durable_checkpoint_v1(&self, caller: CallerStateV1) -> FinancialResult<Vec<u8>> {
+        if self.hedge_checkpoint_root() {
+            return Err(invalid());
+        }
         let identity = self.durable_identity.ok_or(FinancialErrorV1::InvalidInput(
             "arm financial durable checkpoint before dispatch",
         ))?;
@@ -147,6 +153,9 @@ impl CarrySessionV1 {
         bytes: &[u8],
         schema: &str,
     ) -> FinancialResult<FinancialSessionCheckpointV1> {
+        if self.hedge_checkpoint_root() {
+            return Err(invalid());
+        }
         let expected = self.initial_checkpoint_identity()?;
         if bytes.len() < HEADER + 32
             || bytes.len() > codec::MAX_BYTES + HEADER + 32
@@ -167,6 +176,8 @@ impl CarrySessionV1 {
         .map_err(|_| invalid())?;
         if caller.schema() != schema
             || packet.session.durable_identity != Some(expected)
+            || packet.session.hedge_checkpoint_root()
+            || packet.session.account.has_hedge_positions()
             || codec::encode(&self.account.plan).map_err(|_| invalid())?
                 != codec::encode(&packet.session.account.plan).map_err(|_| invalid())?
             || self.account.opening != packet.session.account.opening

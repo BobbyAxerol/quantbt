@@ -72,7 +72,8 @@ class RecordedPolicy:
         expected = {name for name in ORDER_LAYOUTS if name.startswith(("known_", "received_"))}
         if set(arrays) != expected:
             raise DimensionError("incomplete received decision schema")
-        _surface(obs, (*expected, *DECISION_EXACT, "array_schema", "known_balance_count", "known_position_count"))
+        _surface(obs, (*expected, *DECISION_EXACT, "array_schema", "known_balance_count",
+                       "known_position_count", "known_position_count_by_side"))
         record = {name: _freeze(getattr(obs, name)) for name in DECISION_EXACT}
         record["arrays"] = arrays
         self.records.append(record)

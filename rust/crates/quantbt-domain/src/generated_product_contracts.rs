@@ -2,11 +2,11 @@
 #![allow(dead_code)]
 
 pub const PRODUCT_CONTRACT_REGISTRY_FINGERPRINT: &str =
-    "60d9dbb51f719e165c5ae89fa60533dc2d7ce6cbfb41d6c2d83d243525f70214";
+    "b2826d8e7827e02f6766c31b6c8dce092b2e2e65c8637b43f2a70ec2b71a8845";
 pub const LIFECYCLE_REGISTRY_FINGERPRINT: &str =
     "601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d";
-pub const CORE_PACKAGE_VERSION: &str = "1.3.0";
-pub const NATIVE_PACKAGE_VERSION: &str = "0.4.5";
+pub const CORE_PACKAGE_VERSION: &str = "1.4.0";
+pub const NATIVE_PACKAGE_VERSION: &str = "0.4.6";
 pub const NATIVE_API_VERSION: &str = "0.4";
 pub const SEMANTIC_DESCRIPTOR_VERSION: &str = "native-event-semantics-v1";
 pub const CORE_PROTOCOL_MIN: i64 = 1;

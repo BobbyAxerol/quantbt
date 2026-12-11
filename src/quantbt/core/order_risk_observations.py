@@ -52,12 +52,19 @@ class OrderRiskObservationPlanV2:
             raise ValueError("order-risk observations V2 require initial_risk price/rule policies")
         if bundle.recorded_reports:
             raise ValueError("order-risk observations V2 cannot reinterpret recorded facts")
-        from .risk import uses_bar1m_cross_margin, uses_cross_margin
+        from .risk import (
+            uses_bar1m_cross_margin, uses_binance_account_margin, uses_cross_margin, uses_portfolio_margin,
+            uses_okx_account_margin, uses_okx_options_margin, uses_venue_linear,
+        )
         pooled = uses_cross_margin(risk)
         if pooled and (bundle.package_bundle is not None
                        or (bundle.algorithm_bundle is not None and not uses_bar1m_cross_margin(bundle))):
             raise ValueError("cross gross order margin requires live V2 ordinary or depth orders")
-        _validate_v2_policy(risk, allow_cross=pooled, allow_tiered=True)
+        _validate_v2_policy(risk, allow_cross=pooled, allow_tiered=True,
+                            allow_portfolio=uses_portfolio_margin(risk), allow_venue=uses_venue_linear(risk),
+                            allow_binance_account=uses_binance_account_margin(risk),
+                            allow_okx_options=uses_okx_options_margin(risk),
+                            allow_okx_account=uses_okx_account_margin(risk))
         packages = getattr(bundle, 'package_bundle', None)
         for update in (() if packages is None else packages.risk_updates):
             _validate_v2_policy(update.request)
@@ -67,14 +74,25 @@ class OrderRiskObservationPlanV2:
                 raise ValueError("live V2 policy update changes price identity/dimensions")
 
 
-def _validate_v2_policy(risk, *, allow_cross=False, allow_tiered=False):
+def _validate_v2_policy(risk, *, allow_cross=False, allow_tiered=False, allow_portfolio=False, allow_venue=False,
+                        allow_binance_account=False, allow_okx_options=False, allow_okx_account=False):
     methods = ("gross",)
     if allow_cross:
         methods += ("cross_gross",)
     if allow_tiered:
         methods += ("tiered_gross",)
+    if allow_portfolio:
+        methods = ("cross_scenario",)
+    if allow_venue:
+        methods = ("venue_linear",)
+    if allow_binance_account:
+        methods = ("binance_account_margin",)
+    if allow_okx_options:
+        methods = ("okx_options_margin",)
+    if allow_okx_account:
+        methods = ("okx_account_margin",)
     if (not risk.profiles or any(p.method not in methods for p in risk.profiles)
-            or risk.scenarios or risk.commitments or risk.planner is not None
+            or bool(risk.scenarios) != (allow_portfolio or allow_okx_options) or risk.commitments or risk.planner is not None
             or risk.factor_bands):
         raise ValueError("order-risk observations V2 require native gross risk without scenario/factor/planner reinterpretation")
 
@@ -154,6 +172,13 @@ def recorded_linear_product_risk_capabilities(request):
     retires_orders = any(event.kind == 'expiry_retire_orders_v1' for event in products.events)
     if orders is None or type(orders.risk_observation_plan) is not RecordedOrderRiskObservationPlanV1:
         if retires_orders:
+            from .risk import uses_okx_account_margin, uses_okx_options_margin
+
+            if (orders is not None and type(orders.risk_observation_plan) is OrderRiskObservationPlanV2
+                    and (uses_okx_options_margin(orders.initial_risk)
+                         or uses_okx_account_margin(orders.initial_risk))):
+                # The venue capability gate validates this separate lifecycle.
+                return ()
             raise ValueError('product expiry retirement requires recorded gross order risk authority')
         return ()
     if any(event.kind not in ('definition', 'fixing', 'expiry', 'payment', 'authorize_fill_restatement_v3',

@@ -628,6 +628,29 @@ fn liquidation_fixture(reason: i64) -> DirectTargetRequestV1 {
     request
 }
 
+fn costed_reduction_liquidation_fixture() -> DirectTargetRequestV1 {
+    // Open with equity 31 - 20 = 11 above maintenance 10. A valid
+    // one-lot reduction costs 2 and leaves equity at maintenance 9.
+    let mut request = request(
+        &[100.0; 5],
+        1,
+        &[0.0, 10.0, 9.0, 9.0, 9.0],
+        31.0,
+        0.02,
+        0.0,
+        0.0,
+        0.0,
+    );
+    let market = request.template.market().as_ref().clone();
+    replace_template(
+        &mut request,
+        market,
+        AccountModelV1::new(31.0, 0.01, 0.0, false).unwrap(),
+        100.0,
+    );
+    request
+}
+
 #[test]
 fn every_direct_liquidation_branch_and_tail_completes_metric_work_without_clearing_fills() {
     for reason in [
@@ -635,7 +658,11 @@ fn every_direct_liquidation_branch_and_tail_completes_metric_work_without_cleari
         TARGET_LIQ_AFTER_FUNDING,
         TARGET_LIQ_AFTER_REBALANCE,
     ] {
-        let request = liquidation_fixture(reason);
+        let (request, expected_fills) = if reason == TARGET_LIQ_AFTER_REBALANCE {
+            (costed_reduction_liquidation_fixture(), 2)
+        } else {
+            (liquidation_fixture(reason), 1)
+        };
         let mut probe = ExecutionWorkProbeV1::new();
         let result = request.execute_observed(&mut probe).unwrap();
         assert_complete(
@@ -643,18 +670,40 @@ fn every_direct_liquidation_branch_and_tail_completes_metric_work_without_cleari
             ExecutionWorkRouteV1::DirectTarget,
             request.fingerprint(),
             5,
-            1,
-            1,
+            expected_fills,
+            expected_fills,
         );
         assert_eq!(result.output.score().liquidation_reason, reason);
         assert_eq!(result.output.score().final_positions, vec![0.0]);
         assert_eq!(result.output.score().final_equity, 0.0);
-        assert_eq!(result.output.score().fill_count, 1);
+        assert_eq!(result.output.score().fill_count, expected_fills as i64);
         if reason == TARGET_LIQ_INTRABAR {
             assert_eq!(result.report_trade_count, 3);
         }
         assert_direct_equal(&request.execute().unwrap(), &result);
     }
+}
+
+#[test]
+fn direct_maintenance_rejections_never_register_liquidation_or_fill_work() {
+    let request = liquidation_fixture(TARGET_LIQ_AFTER_REBALANCE);
+    let mut probe = ExecutionWorkProbeV1::new();
+    let result = request.execute_observed(&mut probe).unwrap();
+    assert_complete(
+        &probe,
+        ExecutionWorkRouteV1::DirectTarget,
+        request.fingerprint(),
+        5,
+        4,
+        0,
+    );
+    let score = result.output.score();
+    assert!(!score.liquidated);
+    assert_eq!(score.final_positions, vec![0.0]);
+    assert_eq!(score.final_equity, 100.0);
+    assert_eq!(score.fill_count, 0);
+    assert_eq!(score.rejected_count, 4);
+    assert_direct_equal(&request.execute().unwrap(), &result);
 }
 
 #[test]
@@ -664,8 +713,13 @@ fn every_shared_liquidation_branch_and_tail_completes_metric_work_without_cleari
         TARGET_LIQ_AFTER_FUNDING,
         TARGET_LIQ_AFTER_REBALANCE,
     ] {
+        let (request, expected_fills) = if reason == TARGET_LIQ_AFTER_REBALANCE {
+            (costed_reduction_liquidation_fixture(), 2)
+        } else {
+            (liquidation_fixture(reason), 1)
+        };
         for policy in POLICIES {
-            let request = shared(liquidation_fixture(reason), policy);
+            let request = shared(request.clone(), policy);
             let mut probe = ExecutionWorkProbeV1::new();
             let result = request.execute_observed(&mut probe).unwrap();
             assert_complete(
@@ -673,14 +727,148 @@ fn every_shared_liquidation_branch_and_tail_completes_metric_work_without_cleari
                 ExecutionWorkRouteV1::SharedPortfolioTarget,
                 request.fingerprint(),
                 5,
-                1,
-                1,
+                expected_fills,
+                expected_fills,
             );
             assert_eq!(result.output.score().liquidation_reason, reason);
             assert_eq!(result.output.score().final_positions, vec![0.0]);
             assert_eq!(result.output.score().final_equity, 0.0);
-            assert_eq!(result.output.score().fill_count, 1);
+            assert_eq!(result.output.score().fill_count, expected_fills as i64);
             assert_shared_equal(&request.execute().unwrap(), &result);
+        }
+    }
+}
+
+#[test]
+fn shared_post_cost_maintenance_guard_keeps_atomic_and_sequential_accounting() {
+    // A is admissible. Adding B would leave equity 149.5 below
+    // maintenance 150, even though both can satisfy initial margin.
+    let mut request = request(
+        &[100.0; 6],
+        2,
+        &[0.0, 0.0, 5.0, 10.0, 5.0, 10.0],
+        151.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+    );
+    let market = request.template.market().as_ref().clone();
+    replace_template(
+        &mut request,
+        market,
+        AccountModelV1::new(151.0, 0.1, 0.0, false).unwrap(),
+        20.0,
+    );
+    for policy in POLICIES {
+        let request = shared(request.clone(), policy);
+        let mut probe = ExecutionWorkProbeV1::new();
+        let result = request.execute_observed(&mut probe).unwrap();
+        let atomic = policy == PortfolioAdmissionPolicyV1::AllOrNoneRebalance;
+        let (commands, fills) = if atomic { (4, 0) } else { (3, 1) };
+        assert_complete(
+            &probe,
+            ExecutionWorkRouteV1::SharedPortfolioTarget,
+            request.fingerprint(),
+            3,
+            commands,
+            fills,
+        );
+        let score = result.output.score();
+        assert!(!score.liquidated);
+        assert_eq!(score.fill_count, fills as i64);
+        assert_eq!(
+            score.final_positions,
+            vec![if atomic { 0.0 } else { 5.0 }, 0.0]
+        );
+        assert_eq!(score.final_equity, if atomic { 151.0 } else { 150.5 });
+        assert_eq!(score.total_fee, if atomic { 0.0 } else { 0.5 });
+        assert_eq!(score.total_turnover, if atomic { 0.0 } else { 500.0 });
+        assert_eq!(score.rejected_count, if atomic { 4 } else { 2 });
+        assert_shared_equal(&request.execute().unwrap(), &result);
+    }
+}
+
+#[test]
+fn shared_signed_deficit_keeps_costed_reductions_in_every_retention() {
+    let mut inner = request(
+        &[100.0, 100.0, 80.0, 80.0, 80.0],
+        1,
+        &[0.0, 8.0, 8.0, 0.0, 0.0],
+        168.0,
+        0.01,
+        0.0,
+        0.0,
+        0.0,
+    );
+    let market = inner.template.market().as_ref().clone();
+    replace_template(
+        &mut inner,
+        market,
+        AccountModelV1::new(168.0, 0.0, 0.0, false).unwrap(),
+        10.0,
+    );
+    let direct = inner.execute().unwrap();
+    for policy in POLICIES {
+        for (profile, limit) in RETENTIONS {
+            let request = shared(with_retention(inner.clone(), profile, limit), policy);
+            let mut probe = ExecutionWorkProbeV1::new();
+            let observed = request.execute_observed(&mut probe).unwrap();
+            let score = observed.output.score();
+            assert_complete(
+                &probe,
+                ExecutionWorkRouteV1::SharedPortfolioTarget,
+                request.fingerprint(),
+                5,
+                2,
+                2,
+            );
+            assert_shared_equal(&request.execute().unwrap(), &observed);
+            assert_eq!(score.final_positions, vec![0.0]);
+            assert_eq!(score.final_equity, -6.4);
+            assert_eq!(score.total_fee, 14.4);
+            assert_eq!(score.fill_count, 2);
+            assert!(!score.liquidated);
+            assert_eq!(score.metrics_v2, direct.output.score().metrics_v2);
+            assert!((score.metrics_v2.max_drawdown - 174.4 / 168.0).abs() < 1.0e-12);
+        }
+    }
+}
+
+#[test]
+fn shared_nonzero_equity_targets_cannot_reverse_insolvent_inventory() {
+    let mut inner = request(
+        &[100.0, 100.0, 60.0, 60.0, 60.0],
+        1,
+        &[0.0, 4.0, 4.0, 0.0, 0.0],
+        200.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+    );
+    let market = inner.template.market().as_ref().clone();
+    replace_template(
+        &mut inner,
+        market,
+        AccountModelV1::new(200.0, 0.0, 0.0, false).unwrap(),
+        10.0,
+    );
+    for kind in [
+        DirectTargetKindV1::Weight,
+        DirectTargetKindV1::EquityFraction,
+    ] {
+        inner.kind = kind;
+        refresh(&mut inner);
+        for policy in POLICIES {
+            let request = shared(inner.clone(), policy);
+            let result = request.execute().unwrap();
+            let score = result.output.score();
+            assert_eq!(score.final_positions, vec![0.0]);
+            assert_eq!(score.final_equity, -120.0);
+            assert_eq!(score.fill_count, 2);
+            assert_eq!(score.rejected_count, 1);
+            assert_eq!(result.target_audit.accepted_units, [8.0, 8.0, 0.0]);
         }
     }
 }

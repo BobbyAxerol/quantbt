@@ -30,7 +30,10 @@ impl FinancialAccountV1 {
                 operation.operation_id,
             );
             self.history.push(operation.clone());
-            if matches!(operation.kind, FinancialOperationKindV1::PositionFill { lots, .. } if lots != 0)
+            if operation
+                .kind
+                .position_fill()
+                .is_some_and(|(_, _, _, lots, _)| lots != 0)
                 || matches!(operation.kind, FinancialOperationKindV1::SpotFill { base_count, .. } if base_count != 0)
             {
                 self.original_nonzero_fill_count = self

@@ -330,7 +330,8 @@ result = bt.backtest(
 
 `PreparedMarketHandleV2` is immutable and can be reused across static runs;
 `close()`/`release()` invalidates it deliberately. A supplied V2 handle always
-resolves `calendar_contract` to `exact_v2`, recorded together with the requested
+resolves `calendar_contract` to `exact_v2`. If supplied, `datetime_index` must
+match the handle's calendar. The result records the calendar together with the requested
 and resolved instrument constraints in result metadata. `union` and
 `primary_clock` preserve missing raw OHLCV as missing and record observation,
 stale, and tradability flags. Current static lowering accepts only an
@@ -518,6 +519,14 @@ Current executable routes:
 
 Experimental Nautilus routes are intended for controlled validation and audit,
 not broad optimizer sweeps.
+
+Explicit Nautilus orders and the structured bracket/DCA routes use the native
+instrument grid. Custom lot, minimum quantity and minimum notional rules
+fail with `NAUTILUS_EXPLICIT_QUANTITY_CONSTRAINTS_UNSUPPORTED`. A funding
+request that requires postings fails before matching. Close-bar results
+record the applied no-funding policy in `run_config`. The Nautilus signal
+route also refuses nonzero configured funding or funding fields in market
+data when funding is enabled. Use a funding-capable route for those inputs.
 
 ## Shared Configuration
 
@@ -734,6 +743,12 @@ Routing:
 - backend: `legacy`;
 - engine: `BacktestEngine`;
 - sizing: `%_equity`.
+
+Use `fee_rate` for a one-way fee or `fee` for the legacy round-trip fee.
+When supplied together they must represent the same cost. For slippage,
+choose `slippage_bps` or the legacy fractional `slippage`. An explicit
+`slippage_bps=0` disables slippage. Omitting both costs keeps the legacy fee
+and slippage defaults.
 
 ## Signal Notional, Vectorized
 
@@ -1091,7 +1106,16 @@ event. `funding_phase` is either `before_fills_at_close` or
 `execution_contract_id="fill_replay_v2"` in result metadata.
 
 For reusable typed tapes rather than DataFrames, import
-`FillReplayTapeV2` and `FundingReplayTapeV2` directly from `quantbt`.
+`FillReplayTapeV2` and `FundingReplayTapeV2` directly from `quantbt`. Use
+integer columns or canonical decimal text for large event IDs and sequences.
+Tapes produced by `from_frame` bind the declared symbol universe. The
+endpoint preserves instrument identity when the same symbols are reordered
+and rejects an incompatible universe for a nonempty bound tape. Low-level
+typed array constructors without a symbol axis use positional codes.
+With a matching native companion, audit results include
+`fill_replay_event_receipts_v1`, which joins each supplied fill or funding
+decision to the canonical trace using its exact input identity.
+`fills_report` and `funding_report` expose the normalized input tapes.
 
 This is an A2 accounting certificate, not a matching engine: inverse/quanto,
 multi-currency, venue portfolio margin, queue/depth, order lifecycle, and fill
@@ -1197,10 +1221,14 @@ Input requirement:
 
 Execution logic:
 
-- base order fills when signal transitions from flat to level one;
-- safety orders are activated by level transitions;
+- base order and signal exit execute at Close, after the preceding range;
+- safety orders use the level in force before the bar. A new cap takes effect
+  after the Close that receives it;
 - each safety order fills at its trigger/grid price if `high/low` touches it;
-- fills do not use close price unless the grid trigger is the close price.
+- standing TP and safety orders retain the unordered range policy. Enable
+  `dca_allow_same_bar_exit` to permit TP after a standing safety fill;
+- admission of a new base includes fees and requires post-cost equity above
+  maintenance. Historical reports retain the original DCA contract ID.
 
 Routing:
 
@@ -1250,6 +1278,13 @@ This route compiles a deterministic package into explicit orders. Nautilus
 handles bar high/low touch behavior, order lifecycle, fills and sibling
 cancellation. TP/SL exits are reduce-only and sized to the maximum planned
 ladder quantity for conservative validation.
+
+For structured DCA under V4 or Nautilus Candle V1/V2, an omitted
+`entry_price` uses the Open of the effective execution bar. The same
+reference sets base size, safety levels and static percentage exits.
+Supply `entry_price` to replay a predeclared reference. Close execution
+profiles retain the Close reference. The structured plan records the
+source as `reference_price_source`.
 
 ## Explicit Orders
 
@@ -1302,8 +1337,8 @@ Input requirement:
 - `symbol`: instrument name;
 - `side`: `OrderSide.BUY` or `OrderSide.SELL`;
 - `order_type`: `MARKET` or `LIMIT` on the current native-event v1 route;
-- `qty`: positive quantity;
-- `price`: required for limit orders;
+- `qty`: finite positive quantity;
+- `price`: finite positive value for limit orders, with `None` for an omitted price;
 - `tif`: `GTC`, `IOC`, `FOK`, or `GTD`.
 
 Lifecycle-v2 contract:
@@ -1469,11 +1504,16 @@ Lifecycle commands with Nautilus:
 - native lifecycle-only actions such as `CANCEL` and `AMEND` remain audited by
   native-event v2 and are not exchange-native Nautilus command objects yet.
 
-Native structured lifecycle endpoints:
+Native structured lifecycle endpoints use verified opening times aligned with
+the close labels of each candle.
 
 ```python
+from quantbt import ChronologicalOHLCV1, QuantBTEndpoint
+
 bt = QuantBTEndpoint.native_event_bracket_orders(
     spec=bracket_spec,
+    execution_contract=ChronologicalOHLCV1(tuple(opening_ns), path="OHLC"),
+    native_backend="python",
     initial_capital=100_000,
     leverage=5,
 )
@@ -1635,6 +1675,12 @@ contract adapter for `report_level="minimal"`; `standard` and `audit`
 materialize `OrderCommand` objects only when their public reports require
 them. The declaration changes only callback projection/retention. It does not
 change timing, matching, fees, funding, margin, liquidation, or accounting.
+
+Compatibility callbacks receive the current account scalars on
+`NativeStrategyContext`. Equity, initial margin, maintenance margin and
+available equity retain their account values even with a narrower account
+declaration. Numeric callbacks require a declaration for each account field
+they read. Both paths use the same account owners across report levels.
 
 For `standard` and `audit`, QuantBT deliberately retains one terminal
 active-order artifact even if the strategy declares `active_orders="none"`.
@@ -2027,7 +2073,10 @@ Notional/weight/equity-fraction remain explicit experimental target resolvers
 until each has its own broader corpus. Rust owns accepted target deltas,
 quantization, fees, slippage, funding, shared margin, liquidation, and bounded
 per-symbol attribution. Planner logic, risk-parity/covariance/beta estimation,
-and generic endpoint routing remain Python-owned.
+and generic endpoint routing remain Python-owned. The supplied targets are
+effective on the close stamped by the caller. Provide an already causal target
+tape. Trading, stale and funding masks accept booleans or numeric 0 and 1.
+Missing values and strings in supplied masks raise an input error.
 
 The legacy helper remains linear quote-settled gross-cross `target_units` with
 all-or-none admission, and the package helper remains one ordered same-bar
@@ -2294,6 +2343,11 @@ result = QuantBTEndpoint.basket(
 
 The route compiles `BasketSpec` into explicit per-leg market `OrderIntent`
 packages, preserving `basket_id`, target units, and package metadata for audit.
+Market IOC targets apply the declared lot grid, minimum quantity and minimum
+notional before submission, along with the instrument's native grid. The
+close-bar Nautilus Basket and Basis/Stat-arb routes reject funding requests
+that require postings. Their result metadata records the applied no-funding
+policy. Use a funding-capable backend when the study requires funding.
 Native basket remains the faster research path.
 
 ```python
@@ -2462,11 +2516,58 @@ provider must advertise `order_package_atomic_multi_currency_v1` before the acco
 has a local simulation scope. The existing RFQ and modeled spread policies
 retain their single-settlement quote contract.
 
-You can inspect the live matrix from Python:
+For a modeled triangle funded by its own fills, select
+`PackagePlan(policy="sim_account_atomic_net_output", ...)`. The legacy
+`TriangularArbSpec` remains schema-only. Use the `FamilyExecutionSpec` route
+above and supply one native attempt with three distinct spot limit trades on
+one account. The first leg requests fixed lots. Each later leg links directly
+to the preceding leg through `after` and a 1/1 `PackageResource` in the currency
+actually received. The resource count, lot cap, price bounds and fee rules
+bound the next fill. Any unspent amount stays in its physical currency.
+
+Given a sequential plan with these currency links and a fixed-lot entry,
+convert its two dependent commands to lot caps before passing it to the same
+family endpoint.
+
+```python
+from dataclasses import replace
+
+def atomic_net_output_plan(sequential_plan, middle_lot_cap, final_lot_cap):
+    entry, middle, final = sequential_plan.nodes
+    dependents = tuple(
+        replace(node, command=replace(node.command, demand_unit="lots", demand_count=cap))
+        for node, cap in zip((middle, final), (middle_lot_cap, final_lot_cap), strict=True)
+    )
+    return replace(
+        sequential_plan, nodes=(entry, *dependents),
+        policy="sim_account_atomic_net_output", locus="native",
+        target_units=1, maximum_attempts=1, recovery_policy="abandon",
+        sweep_currency=None,
+    )
+```
+
+The native provider must advertise `order_package_atomic_net_output_v1`.
+The three fills post at one economic boundary and use actual native fees in
+the base or quote currency of each leg. The profile requires fees fixed
+across volume tiers on participating quote currencies. If a dependent leg
+cannot reserve its size from the preceding leg's net proceeds or cannot fill
+that size, the staged fills, fees, balances and depth roll back. Independent
+orders keep their fills. In audit, inspect `result.summary()["packages"]` for
+`atomic_commits`, `legs` and the account balances. The quantity and fee
+receipts come from `result.native.order_execution`. This local profile uses
+the simulation clock and available book liquidity.
+[Runnable synthetic triangle and rollback cases](../tests/families_q12112/test_triangle_venues.py)
+
+The `1.3.0/0.4.5` release qualified the modeled financed sequential spot
+pair, financed sequential spot triangle, and prefunded fixed-lot atomic
+triangle. The `FamilyExecutionSpec` matrix row uses the historical
+`opt_in_local_source_candidate` label for the shared opt-in facade.
+Use the profile limits above and the installed native capability for
+admission. [Production verification](../upgrade/implement.md#next-06-production-exit)
 
 ```python
 matrix = QuantBTEndpoint.arbitrage_support_matrix()
-matrix["StatArbPairSpec"]
+matrix["FamilyExecutionSpec"]
 ```
 
 Input requirement:
@@ -2476,19 +2577,39 @@ Input requirement:
 - `signal`: scalar entry/exit series where `0` means flat and sign controls
   package direction;
 - `hedge_ratios`: optional per-leg ratio series for dynamic beta/hedge models;
-- each price series must be finite and strictly positive after UTC alignment.
+- a package transition requires a finite, positive observed close for every
+  leg at the same UTC timestamp. Carry-forward marks can value existing
+  positions. Missing rows and NaN closes defer new transitions until all legs
+  have an observed close and the signal still calls for the change;
+- Nautilus close-bar validation uses unit contract multipliers and preserves
+  observed bar volume from OHLCV inputs. Explicit price maps use the
+  zero-volume fallback. Market IOC package targets reconcile with actual
+  filled inventory. Zero-signal runs produce a flat account on the reporting
+  calendar.
 
 Package execution policy:
 
 - `PackageExecutionKind.ATOMIC_ALL_OR_NONE`: the package is preflighted as a
   whole. If margin is insufficient, no leg order is generated and
-  `package_rejection_report` records `insufficient_margin_atomic`;
+  `package_rejection_report` records `insufficient_margin_atomic`. Legacy
+  routes submit individual leg orders after this check. The prefunded
+  atomic triangle in the native-currency family specifies its own all-leg
+  commit boundary using executable depth and each prior leg's net output;
 - `PackageExecutionKind.BEST_EFFORT`: legs are preflighted sequentially. Legs
   with enough margin can open, rejected legs are recorded as
   `insufficient_margin_best_effort`, and only actual open legs are later closed.
 
 Stat-arb reporting:
 
+- The legacy event and vectorized pair routes size gross notional from the
+  specified leg multipliers, with explicit `contract_size` overrides.
+  A signal transition waits for a current close in each leg.
+- Package margin preflight includes carry posted before order matching on that
+  bar. The event route resolves closing quantities against filled positions.
+  With zero maintenance, an already negative NAV can still fund a reduction
+  of existing positions through a signed debit for execution costs. Opening
+  and reversing in deficit remain blocked. Return sampling ends at the first
+  nonpositive valuation while the ledger retains the terminal signed NAV.
 - `leg_pnl_report`: row-level per-symbol PnL with `role`, `price_pnl`,
   `fill_pnl`, `fee`, `funding_pnl`, `total_pnl`, and `cumulative_pnl`;
 - `package_pnl_report`: timestamp-level reconciliation with `leg_pnl`,
@@ -2550,6 +2671,367 @@ Routing:
 - `nautilus`: validation adapter for `BasisArbitrageSpec` and
   `StatArbPairSpec` package orders only.
 
+### Same-instrument hedge accounting
+
+The `native_currency_v1` financial owner supports an explicit hedge profile
+for a flat opening account with one positive-price linear instrument and one
+settlement currency. Long and Short can coexist on the same instrument. Both
+legs post to the same cash ledger and contribute their own exposure to gross
+initial and maintenance margin.
+
+Use `quantbt.core.financial_hedge.hedge_order_sides` in a root
+`CarryBundle` and enable complete financial auditing. For recorded fills,
+leave the bindings empty and use `position_fill_by_side`. For scheduled
+native orders, bind each order ID to `"long"` or `"short"`. Trade direction
+and position side are separate. For example, sell reduce-only on Long
+decreases Long and buy reduce-only on Short decreases Short. An amendment
+or cancellation keeps the original order's side. Both sides share the
+instrument book, depth and physical-account buying power.
+
+```python
+from quantbt.core.financial_hedge import hedge_order_sides
+
+hedge = hedge_order_sides(
+    account=0, symbol=0, started_at=0,
+    sides=((10, "long"), (11, "short"), (12, "long")),
+)
+```
+
+Each fixing supplied through `funding_entitlement_by_side` refers to one leg.
+A payment consumes that entitlement into the shared cash ledger. Payments
+available at the same ledger clock must cite one source and its ordered
+sequence. Each bill posts in that order. A debit that exceeds spendable cash
+fails under the existing account policy.
+`maintenance_by_side` scopes an immediate maintenance IOC to a declared leg
+and uses the existing live gross-risk and executable-quote authority.
+
+Read `position_side` in native position, posting and funding-entitlement audit
+rows. Terminal native position arrays expose `position_sides` (1 for Long,
+2 for Short) alongside the real account and instrument keys. Risk units include
+side labels alongside their quantities. Use `position_side_lots` in the
+typed hedge risk point and `known_position_count_by_side` on a received
+order view. The two-key received quantity is the signed net.
+`collect_bound_hedge_audit_pages` validates the retained journal and actual
+dispatch clocks. APF order evidence keeps the committed side and the client
+receipt cutoff. Episode reduction still requires a qualified side-aware
+attribution contract.
+
+Stream checkpoints use `QBTFC003` for hedge roots. One-way roots retain their
+existing wire format. Hedge requests negotiate both
+`financial_physical_hedge_v1` and `financial_physical_hedge_readback_v1`.
+For a shared settlement pool, bind a `CrossMarginRiskProfileV1` to every
+declared account with the same pool ID and select one hedge trader in the
+order-side setup. This composition requires `financial_cross_pool_hedge_v1`.
+Both legs contribute gross position requirements. Each fee, funding bill,
+reserve and liquidation fill posts to the trading account. Collateral members
+retain their physical cash. Read pooled requirements and shortfall in
+`margin_pools` and physical amounts by account and side.
+
+For an ordinary modeled or recorded pool with multiple traders or linear
+settlements, supply one `hedge_order_sides` binding for every trading
+account and symbol. Set `binding_index` to contiguous values starting at
+zero, and keep order IDs unique across the root. Recorded trades use the
+native instrument ordinal as the binding symbol. The roster negotiates
+`financial_cross_pool_hedge_roster_v1`. Declare collateral schedules and
+reporting FX for each currency. The pool adds eligible collateral and
+margin in its reporting currency. Funding source sequence applies within
+each physical settlement wallet. Fees and realized cash still post in
+the currency and wallet of the order owner.
+For modeled BAR1M, select an explicit OHLC or OLHC path and the active
+maintenance inputs. Bind the native Long bracket order IDs and every callback
+order to its physical leg with `hedge_order_sides`. An ordinary Short limit
+can work while the Long bracket is active. Bind an immediate maintenance
+check to its position with `maintenance_by_side`. Executable IOC depth must
+come from the qualified quote source. A shared pool can add one collateral-only
+member. Use `funding_entitlement_by_side` for each leg and retain the independent
+trade, mark and FX sources. Each leg can fix once in a minute. Due bills from
+the same funding source follow their native source sequence. The ledger books
+at the sealed close and feedback remains private through its receipt frontier.
+This profile requires `bar1m_physical_hedge_v1` and retains `QBTFC003`
+checkpoints. BAR1M remains opt-in.
+
+For two brackets, bind a native Long task and a native Short task, including
+their disjoint parent, child and command namespaces. The two tasks share the
+same modeled path and depth budget. Each protection fill retains its own
+parent activation receipt. This requires `bar1m_physical_hedge_dual_bracket_v1`.
+
+For an isolated hedge delayed across closes, declare a quote-free
+`bar1m_maintenance_detection` followed by a `maintenance_by_side` IOC in a
+later covered minute. Bind both order IDs to the same physical side.
+The engine latches the breach, then rechecks the latest mark, FX and
+executable depth at arrival. The pair requires
+`bar1m_physical_hedge_delayed_maintenance_v1`.
+
+For two traders on one modeled BAR1M instrument, set
+`Bar1MCloseInputsV1.cross_margin_pool_id` and give the second account its own
+`hedge_order_sides` binding with `binding_index=1`. The primary account owns
+the native bracket. Both traders share modeled minute volume, while the
+ledger posts each fill and fee to its physical account. This profile needs
+`bar1m_physical_hedge_pool_roster_v1`. Add a quote-free detection and linked
+IOC on the same account and side for delayed pooled maintenance, which
+requires `bar1m_physical_hedge_pool_delayed_maintenance_v1`.
+[BAR1M profile](ohlcv_execution.md#physical-hedge-traders-and-delayed-maintenance-on-one-market)
+
+Use the ordinary profile for one-way reversal. Recorded order reports, legacy
+observation plans, packages and dated product lifecycle have separate hedge
+capabilities and acceptance gates.
+[Hedge guide and literal oracles](../upgrade/QUANTBT_HEDGE_MODE_SAME_INSTRUMENT_GUIDE_VI.md).
+
+
+### Declared joint portfolio margin
+
+Use a typed financial envelope and a `PortfolioMarginRiskProfileV1` for
+each member of a declared pool. Provide the member's collateral tier
+schedule and the same pool-level IM/MM parameters on every member. Supply
+joint `RiskScenario` frames with explicit stressed marks and FX, timestamps,
+age limits and collateral factors. The native owner aggregates members'
+NAV and eligible collateral per scenario before selecting the worst loss.
+Floors and add-ons apply once per pool. Cash, debt, fees and positions stay
+with their physical account.
+
+Read `risk.actual.margin_pools` from the result summary for pooled
+requirements, shortfalls and scenario losses. Declared completion paths
+carry the same pool view. For ordinary modeled orders, select
+`OrderRiskObservationPlanV2`. Admission checks the working orders'
+remaining exposure and each candidate on that same ledger. Actual risk
+uses committed mark and FX. Stressed prices retain their declared source
+times and age limits. An explicit immediate maintenance IOC is assessed
+against pooled margin. An unwind that worsens the deficit is refused.
+For dated venue formulas and policy, exact venue PM requires the
+corresponding qualified authority. BAR1M, hedge PM and managed product
+orders have separate profile requirements.
+
+For readback using venue formulas, call
+`portfolio_risk_snapshot(account=..., required_profile="venue_pm",
+venue_evidence=...)` with a dated `OkxPortfolioMarginEvidenceV1` or
+`BinancePortfolioMarginEvidenceV1`. Use `venue_portfolio_ledger_sha256` to
+bind the capture to the executed net-mode valuation inputs, ledger and
+working order snapshot at its cutoff. A cold restore of the same state
+retains the binding.
+The result reports adjusted equity, IM, MM, the ratio when MM is positive,
+and the components used. Native trade admission still uses the configured
+execution policy. The supplied venue components need their own provenance
+for a venue-parity claim.
+[Policy definitions and source dates](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#policy-venue-ghi-nhận-ngày-2026-12-06)
+[Guide and literal oracles](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md)
+
+### Modeled venue portfolio margin admission for one linear perpetual
+
+Use `VenueLinearRiskProfileV1` on the ordinary Rust financial order
+endpoint with `OrderRiskObservationPlanV2`. Set the same profile on
+`order_bundle.initial_risk` and the terminal `risk_request`. Declare
+one net account, one linear instrument, settlement cash, and a separate
+USD risk numeraire. Supply authoritative modeled mark/settlement index
+prices and their clocks through the existing committed price inputs.
+
+- `BinanceLinearVenuePolicyV1` applies declared USD-M notional brackets
+  and the configured initial rate. Marginal collateral tier bounds are
+  in USD and apply to signed net cash plus UPL. Above the new-order
+  threshold, the usual margin and spendable rules still apply. At or
+  below uniMMR 1.2, new orders require reduce-only.
+- `OkxLinearVenuePolicyV1` projects one risk unit using declared linear
+  shocks and basis, depeg and minimum charges. The minimum charge is
+  limited to the configured band. The profile reports MR1, MR4, MR6,
+  MR7 and MR9, alongside initial and maintenance margin.
+
+Both policies negotiate `financial_venue_linear_admission_v1` and
+use the native working-order completion checks. Call
+`portfolio_risk_snapshot(account=..., required_profile="venue_linear")`
+for the typed retained risk point. The retained risk
+unit reports committed mark and index, position notional, component
+values, source hash and resolved policy hash. The account owner still
+posts actual fills and fees. The qualification covers simulated
+linear perpetual orders with explicit policy provenance.
+[Profile scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp8--admission-native-theo-profile-venue-tuyến-tính)
+
+### Account-level modeled portfolio margin
+
+Use audited financial execution with committed V2 price observations.
+Supply immutable source and resolved-policy hashes and declare margin
+currency, collateral schedules, mark age and asset index age. The
+normal matching and account ledger own fills, premium, fees and cash.
+
+- `BinanceAccountRiskProfileV1` covers a net account with USD-M linear
+  derivatives, multiple collateral assets and Cross Margin spot orders.
+  The risk point reports Open Loss on working spot orders and initial
+  and maintenance margin for both derivatives and actual principal plus
+  interest. Borrow must have native carry terms and pass account risk.
+  At uniMMR ≤ 1.05, an explicit ordinary reduce-only maintenance IOC
+  can use its own execution opportunity. Use
+  `portfolio_risk_snapshot(account=..., required_profile="binance_account_margin")`.
+- `OkxOptionsRiskProfileV1` covers a net derivatives account with
+  linear and premium-settled contracts. Declare risk unit membership,
+  a grid of scenario marks at the anchor cutoff and each first-band
+  reduction cost. The engine computes MR1–MR7 and MR9 per unit on
+  native positions and sums unit margin across the account. It rejects
+  admission when a committed mark or index no longer matches the
+  qualified grid, or the modeled reduction cost exceeds its band.
+  An explicit ordinary reduce-only IOC can reduce a position at the
+  100% maintenance threshold. Use
+  `portfolio_risk_snapshot(account=..., required_profile="okx_options_margin")`.
+
+These capabilities qualify modeled orders and declared IOC execution.
+Venue parity requires matching account policy, valuation and execution
+evidence. See [HP9 scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp9--composition-bar1m-và-portfolio-margin-cấp-tài-khoản).
+
+#### Dated stress, COIN-M holdings and staged closeout
+
+- `OkxAccountRiskProfileV1` consumes a timeline of qualified stress
+  frames. `okx_black76_stress_frame` prepares observed forward,
+  volatility and rate inputs using the existing Black-76 calculators
+  for quote and base premiums. Native valuation selects the dated frame only when its
+  marks and asset indices match committed observations. The report
+  includes the grid clock, held spot actually used and the initial
+  and maintenance components of MR8. The account checks stress with
+  and without spot offsets across reachable working-order completion
+  states. A scoped native borrow quota can support fixed-lot resting
+  spot sells with quote-currency fees. Their uncovered amount appears
+  as `MR8_potential_usd`. Fill posts only the amount actually drawn,
+  and effective cancel releases the unused quota.
+- `quantbt.options.venue_iv.fit_okx_option_summary_iv` fits a dated
+  surface from one OKX option family using mark volatility or
+  synchronous bid and ask volatility. Pass the fitted input into
+  `okx_black76_stress_frame`. Interpolation uses total variance within
+  the supplied strike and expiry coverage.
+  [OKX option market data](https://www.okx.com/docs-v5/en/#rest-api-market-data-get-option-market-data).
+- `financial_binance_coin_m_account_margin_v1` includes existing net
+  inverse positions in the same Binance account assessment. Use the
+  `inverse_settlement_notional` schedule with cap and deduction in
+  settlement coin. Native UPL, IM and MM use reciprocal mark
+  arithmetic and the asset index. Ordinary spot and USD-M orders
+  share the resulting admission budget. A COIN-M binding can execute
+  fixed-lot IOC/FOK at one declared tick or on a declared band.
+  A band with distinct positive bounds also supports fixed-lot GTC,
+  partial fills, amend and cancel. Fees and realized PnL settle in coin.
+  Reserve accounts for the price floor and partial-fill rounding.
+- `bind_venue_liquidation_sequence` turns an ordered list of permitted
+  quotes into modeled account closeout steps. The native owner
+  applies its venue threshold, uses only the quote bound to that
+  step, and rechecks account risk at each step. The Binance
+  quote-bound route cancels working Cross Margin spot orders at the
+  threshold, releases their reserves, and checks recovery before
+  attempting the futures IOC. Quote replacement, unavailable
+  observations, and recovery can leave a step unfilled.
+
+[HP11 acceptance and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp11--pending-risk-coin-m-resting-orders-và-dữ-liệu-venue).
+
+#### Qualified borrowing and venue closeout
+
+- `OkxAccountRiskProfileV1(derivative_mr8=True)` includes native
+  settlement equity, marked derivative positions and estimated fees
+  of uncompleted orders in the MR8 envelope. It exposes
+  `MR8_derivative_deficit_usd`. Liquid cash and reserve checks
+  continue using the native ledger at execution.
+- `quantbt.core.okx_carry.okx_forced_repayment` binds authorized
+  native conversion amounts and a loan clock. Above the declared
+  interest-free limit, native repayment pays interest before
+  principal. It commits the conversion and repayment together.
+- `bind_okx_liquidation_phases` accepts declared DDH1, DDH2 and
+  basis opportunities in venue stage order. DDH requires the
+  corresponding risk component to dominate. DDH2 also needs an open
+  option in the selected risk unit. Basis requires
+  both expiry legs to qualify and complete in the same native
+  transaction.
+- `quantbt.core.binance_closeout.allocate_binance_post_ioc` uses
+  named fund capacity before ADL. `bind_binance_closeout_receipts`
+  joins the plan to independently supplied paired facts for
+  canonical native replay. The caller supplies bankruptcy price,
+  fund budget and the qualified counterparty snapshot.
+- `quantbt.options.venue_iv` compares an existing calibration with
+  disjoint, same-generation public OKX marks within the fitted
+  coverage. The receipt carries per-node residuals and input hashes.
+
+[HP12 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp12--mr8-forced-repayment-và-các-bước-venue).
+
+#### Credit at execution and closeout selection
+
+- Use `OkxAccountAutoBorrowProfileV1` for qualified ordinary fixed-lot
+  linear limit IOCs. Current settlement borrow terms
+  authorize credit. The native fill creates only the principal needed
+  by actual postings for loss and fees, up to the available quota.
+  The order keeps its owned reserve and passes margin preflight.
+- Set `include_unrealized_loss=True` in `okx_forced_repayment` with
+  auto-borrow off. The conversion uses the native marked linear exposure
+  and the interest-free quota. A conversion covering UPL adds real
+  settlement cash and preserves the mark on the position. Existing
+  interest and principal may be repaid from the converted proceeds.
+- Use `OkxLiquidationSearchV1` with `bind_okx_liquidation_phases` to
+  supply a finite roster of time-qualified quotes and size bounds.
+  Native chooses the executable DDH or basis hedge by maintenance
+  headroom and phase stress. A basis proposal must cover both matched
+  underlying quantities and commit atomically.
+- Use `binance_takeover_scope` and `binance_takeover_mandate` with
+  maintenance IOC authority and an audited order session. Carry inputs
+  supply the post-IOC identity, named settlement fund, bankruptcy price
+  and candidate counterparties. Native checks positive-cap counterparties
+  against the ledger before screening and ranking them. Inconsistent facts
+  reject the whole takeover. Allocation uses shared fund coverage first.
+  For a native-verified IOC digest, read
+  `session.binance_ioc_receipt_sha256(maintenance_event_id)` after delivery
+  from `NativeFinancialStreamSessionV2`, then build the mandate with
+  `verify_native_ioc_receipt=True`. The native stream checks that digest
+  before posting. The default mandate carries the caller's evidence digest.
+- `quantbt.options.venue_iv_parity` compares disjoint holdouts with
+  separately identified public mark price and Greeks. The strict default
+  requires equal observation clocks. An explicit tolerance admits
+  a sensitivity run and preserves discrepancies in the result.
+
+[HP13 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp13--credit-tại-fill-upl-và-chọn-closeout).
+
+#### Working and depth-book credit
+
+Use `OkxAccountWorkingCreditProfileV1` from `quantbt.core.risk`
+for audited fixed-lot linear limit orders with same-settlement fees.
+GTC reserves owned cash and uses the remaining completion bound against the
+account's shared settlement credit. The completion envelope checks each
+subset of working orders, using the same wallet and live borrowing terms.
+Admission uses the conservative completion bound before matching. Actual
+level prices and realized postings determine the credit drawn.
+Acceptance, amendment and cancellation release or replace the reservation.
+The native journal draws principal at execution. Admission also checks
+the working credit needed at the projected position basis after the
+candidate fill. Loss of credit authority blocks projections that need that
+loan, and the risk report retains the rejected completion. Each actual fill
+checks its own funding at execution. Book execution can use synthetic or observed
+L1/L2 inputs. An eligible multi-level match retains each fill's price and
+fee, and commits the posting and consumption together. Future fills for a
+standing book order use the maker schedule. Ordinary non-post-only GTC
+opportunities require identical maker and taker schedules for preflight.
+
+[HP14 qualification and scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp14--credit-cho-gtc-và-depth-book).
+
+#### COIN-M funding and OKX option expiry
+
+- A `BinanceAccountRiskProfileV1` replay can post COIN-M funding using
+  an explicit entitlement and fixing mark. The native ledger uses the
+  signed position at the fixing, multiplies its contracts by their
+  face value, and divides by the fixing mark before applying the
+  rate and rounding in settlement coin. A later correction posts
+  the difference once against the same entitlement. Discovery of a
+  fixing after a trade retains the position at the fixing cutoff.
+  [Binance funding rules](https://www.binance.com/en-AE/support/faq/detail/360033525031).
+- For one inverse contract, one trader and distinct reporting and
+  settlement currencies, use `hedge_order_sides` with scheduled
+  ordinary orders and `funding_entitlement_by_side` for each open
+  side. Initial and maintenance margin use the sum of absolute side
+  sizes. Funding uses each side's signed size and shares the coin
+  wallet. Supply bill order and source clocks in the carry tape.
+  This profile covers ordinary fills, scoped reduce-only and
+  checkpoint replay. Maintenance takeover and detached attribution
+  keep their existing profile limits.
+- With `OkxOptionsRiskProfileV1` and scheduled ordinary orders,
+  use a `ProductBundle` to declare a cash-settled call or put, its
+  final fixing, an expiry retirement with pending settlement, and
+  the subsequent payment. The trade cutoff closes the option to
+  new orders. Retirement releases working-order reserves and
+  creates the payable or receivable, with its own report clock.
+  Payment settles the claim and any explicit fee in the option's
+  settlement currency. The original stress observation remains
+  subject to its freshness policy. The expired option contributes
+  zero position exposure after retirement.
+  [OKX option exercise rules](https://www.okx.com/en-us/help/iv-introduction-to-delivery-exercise-rules-6-20-2022).
+
+
 ## Multi-Symbol Portfolio
 
 Use this for a position matrix across many symbols.
@@ -2581,9 +3063,20 @@ result = bt.backtest(
 Input requirement:
 
 - `positions`: DataFrame with DatetimeIndex and symbol columns, or
-  `{symbol: Series}`;
+  `{symbol: Series}` with unique symbol IDs;
 - `data`: `{symbol: OHLCV DataFrame}`;
-- all symbols in `positions` should exist in `data`.
+- The call's `symbols` or the endpoint's configured `symbols` sets the universe
+  and its order. Positions must cover that exact universe. Without a declared
+  universe, direct runs order the submitted position IDs lexically, while a
+  prepared context fixes the universe from its market inputs in lexical order.
+  Pass `symbols` when preparing only a subset of the supplied market data.
+  Directional ties use the first eligible symbol in this order.
+
+A prepared close-target portfolio owns its full calendar, prices, funding
+and tradability for the declared policy. Reuse validates every timestamp.
+When a backend caller supplies market inputs alongside prepared arrays,
+those inputs must match the state being reused. Prepare again for a new
+calendar or market inputs.
 
 Supported portfolio modes:
 
@@ -2641,9 +3134,18 @@ Sizing semantics:
 - `gross_exposure`: raw signed signal is normalized to target gross exposure
   `equity * alloc_per_trade`;
 - `net_exposure`: raw signed signal is normalized to target net exposure
-  `equity * alloc_per_trade`;
+  `equity * alloc_per_trade`. The net must exceed \`1e-12\` of the
+  sum of absolute signals in magnitude. A more closely offset vector resolves
+  to a flat target;
 - `target_notional`: input matrix is signed notional;
 - `target_units`: input matrix is explicit contracts/units.
+- `unit`: per-symbol allocation is converted to contracts at the first
+  eligible execution price and stays anchored there.
+
+The default and legacy close-target backends use `InstrumentSpec.contract_size`
+when the caller omits the multiplier. An explicit scalar or per-symbol
+`contract_size` takes precedence for the symbols it covers. A symbol with
+neither value retains the public portfolio default of one unit per contract.
 
 `risk_parity` uses inverse rolling volatility from close returns
 (`risk_lookback`, default `60`). `beta_neutral` uses optional
@@ -2676,15 +3178,36 @@ turnover_notional = abs(delta_qty) * execution_price * contract_size
 - fees, slippage, turnover, symbol PnL, and rebalance reports are all derived
   from the same accepted `delta_qty`;
 - buying-power checks use post-fee/post-slippage equity, including gross-neutral
-  reversals.
+  reversals. A risk increase requires equity strictly above positive
+  maintenance margin before any trade or fee posts.
+- with zero maintenance margin, negative equity after marking and funding
+  puts the portfolio in reduce-only mode for the rest of the run. Eligible
+  reductions book at the declared close and the deficit remains in NAV.
+  Result metadata records the first insolvency bar and ending deficit.
+- the public portfolio result exposes posted `fees` and signed `funding`.
+  Positive funding is a debit and negative funding is a credit.
 
 Tradability and missing-data policy:
 
 - leading missing prices are not tradable;
 - non-tradable/stale symbols cannot be rebalanced on that bar;
 - existing positions may still mark to the last valid close when available;
+- for equity-sized targets, the carried mark can determine whether a target
+  already matches the inventory. Only a fresh close can authorize a nonzero
+  delta. A required stale trade still blocks the shared rebalance;
+- the close-target portfolio routes retain the actual observation time of
+  each quote and range. A missing bar can use a carried close for valuation.
+  Its stress evaluation uses that mark for the missing range. The default and
+  legacy close-target backends use the close for any nonfinite, nonpositive,
+  or inverted range endpoint;
 - `market_neutral` requires both long and short sides. If one side is missing,
   the target is zeroed instead of becoming accidental directional exposure;
+- if lot rounding would leave only one side on a risk-increasing
+  market-neutral rebalance, admission rejects the rebalance before posting.
+  A rebalance that only reduces existing positions can leave residual
+  exposure, which is reported from accepted quantities;
+- each symbol must have unique target timestamps. A missing update carries
+  the previous target input. An explicit `NaN` supplies a flat target.
 - `risk_parity` is causal: rolling volatility uses only past/current close
   returns and warm-up bars with insufficient observations target zero exposure.
 
@@ -2844,15 +3367,18 @@ Requirements:
   is halved internally, while Nautilus `fee_rate=` is currently metadata for
   reporting and the signal adapter uses the Nautilus instrument fee model.
   Custom endpoint slippage and funding are also not applied by the current
-  Nautilus signal-series adapter.
+  Nautilus signal-series adapter. For endpoint runs, Nautilus matcher prices
+  own execution. `run_config.requested_execution` retains the requested
+  external slippage. The effective execution config and bundle report show
+  zero external slippage applied to fills.
 - for crypto fractional trading, use the same shared venue quantity constraints
   as native backends: `qty_step`/`lot_size`/`slot_size`/`min_qty`/
   `min_notional`. `contract_size` is a PnL and notional multiplier, not the
   Binance lot size. Do not set `contract_size=0.001` just to allow fractional
   ETH/BTC orders.
-- DCA/grid, explicit order replay, pair trading, and multi-symbol portfolio
-  validation remain on native QuantBT backends until their Nautilus event
-  adapters are added;
+- for DCA/grid, explicit orders, pair trading and multi-symbol portfolio
+  validation, select the corresponding route and check its capability limits.
+  [Nautilus support matrix](#nautilus-support-matrix)
 - OHLCV data is converted to Nautilus external bars;
 - signal is a single-symbol target series.
 - `simulate(show_order_logs=True, order_log_mode="fills_only")` prints a
@@ -3707,6 +4233,23 @@ continue using normal `.backtest(...)` or existing backend prepared APIs. The
 context is caller-owned, run-local, and signature-validated by the backend; it
 does not use a mutable global cache.
 
+For single-symbol `signal_notional`, the prepared run uses the same
+`target_runtime` as the direct endpoint and starts each run with a fresh
+account. An explicit `NaN` signal requests flat exposure. Infinite signals
+are rejected before sizing, including when pyramiding is disabled.
+Intrabar marker columns produce the same capability warning on both
+entry points.
+
+The legacy scalar `pct_equity` result retains its historical
+`Position_DEFAULT` column. Passing `symbols=["BTC"]` resolves keyed
+contract size, sizing constraints and funding using BTC, with the existing
+DEFAULT values as compatibility fallbacks.
+
+Scalar legacy account execution and the corresponding WFO routes require
+cross margin, netting and a zero margin buffer. An unsupported account
+configuration is rejected before scoring or creating a strategy account.
+Choose an explicit financial profile for other supported account modes.
+
 Prepared endpoint scoring:
 
 - `optimization_config["use_prepared_scoring_cache"]` defaults to `True`.
@@ -4167,6 +4710,10 @@ Rules for services:
 
 ## Options Endpoint
 
+Supply one chain using `chain=` or the `data=` alias. Use `packages=` or
+`strategy_run=` for option execution. Generic bar signals, prepared markets
+and replay tapes are rejected on this route.
+
 `QuantBTEndpoint.options(...)` is the Python-primary public route for native option
 research. It is intentionally separate from `native_event` and generic
 arbitrage because options require quote-side execution, premium-currency
@@ -4262,12 +4809,19 @@ Useful config:
 - `liquidate_on_maintenance_breach`: defaults to `True`; maintenance is checked
   through the market/event timeline and liquidation uses adverse BBO prices.
 - `prepared_cache`: optional `OptionPreparedRunCache` passed to `backtest(...)`
-  when replaying many package sets over the same option chain.
+  when replaying many package sets over the same option chain. It checks
+  chain content and the effective spread and source-latency limits. Reprepare
+  when the market payload changes or a persisted tape lacks a chain fingerprint.
 - `hedge_policy`: optional `OptionHedgeConfig`. If omitted, the endpoint uses
   `strategy_run.hedge_policy` when available.
 - `net_option_delta`: optional externally supplied net-delta series. If omitted
   during a hedged run, QuantBT computes the path from executed option positions
   and observable chain Greeks.
+
+The delta hedge represents one underlying across held positions. The implicit
+price tape uses that underlying's own observations, and a held position with
+an unavailable delta requires an explicit net-delta series. An explicit
+underlying series must be denominated for the declared hedge instrument.
 
 ACC-01 requires the converted opening wallet to match `initial_capital`
 (`rel_tol=1e-10`, `abs_tol=1e-8` in reporting currency); `{}` follows the omitted

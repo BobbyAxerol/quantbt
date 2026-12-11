@@ -313,7 +313,7 @@ def _wfo_strategy(data, params, train_index, test_index, fold):
     return pd.Series(np.where((phase // 11) % 2 == 0, direction, -direction), index=test_index)
 
 
-def _wfo_result(*, native_policy: str, target_runtime: str, mode: str):
+def _wfo_result(*, native_policy: str, target_runtime: str, mode: str, symbol=None, contract_size=1.0):
     data = _market()
     config: dict[str, object] = {
         "scoring_backend": "endpoint",
@@ -345,9 +345,10 @@ def _wfo_result(*, native_policy: str, target_runtime: str, mode: str):
         optuna_trials=2,
         random_seed=71,
         target_runtime=target_runtime,
-        **_pct_kwargs(),
+        **{**_pct_kwargs(), "contract_size": contract_size},
     )
-    return endpoint.backtest(data=data, param_ranges={"direction": [-1.0, 1.0]})
+    return endpoint.backtest(data=data, symbols=[symbol] if symbol else None,
+                             param_ranges={"direction": [-1.0, 1.0]})
 
 
 @pytest.mark.parametrize(
@@ -378,6 +379,19 @@ def test_prepared_pct_equity_wfo_matches_legacy_selection_and_stitched_account(m
     assert prepared["resolved_policy"] == "native_prepared"
     assert prepared["fallback_rows"] == 0
     assert native.metadata["walk_forward_native_final_execution"]["resolved"] == "rust_pct_equity_transition_v1"
+
+
+def test_prepared_pct_equity_wfo_uses_the_declared_instrument_multiplier() -> None:
+    options = dict(native_policy="require", target_runtime="rust", mode="mode_1_decay")
+    scalar = _wfo_result(contract_size=10.0, **options)
+    named = _wfo_result(symbol="E", contract_size={"E": 10.0}, **options)
+    _assert_account_paths(scalar, named)
+    expected = scalar.metadata["walk_forward"]
+    actual = named.metadata["walk_forward"]
+    assert actual["native_prepared_wfo"]["resolved_policy"] == "native_prepared"
+    assert named.metadata["walk_forward_native_final_execution"]["resolved"] == "rust_pct_equity_transition_v1"
+    np.testing.assert_allclose(actual["trial_table"]["objective"], expected["trial_table"]["objective"])
+    assert actual["best_trial"]["params"] == expected["best_trial"]["params"]
 
 
 def test_pct_equity_auto_preserves_legacy_wfo_route() -> None:

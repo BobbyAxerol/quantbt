@@ -119,10 +119,35 @@ Public disclosure omits private account/run detail. Chart consumers read fields;
 they do not recalculate financial paths. Shared rendering certification remains
 Q121-15/16.
 
-Unit/physical boundary paths inherit their parent manifest's knowledge vintage
-and snapshot identity. They are chart/DD observations, not permission to backdate
-an allocator to each economic timestamp. Fine-grained return rows retain their
-own availability too; causal consumers must satisfy both parent and row rights.
+Unit and physical boundary paths carry `available_at_ns` and inherit their
+parent manifest's knowledge vintage and snapshot identity. Causal consumers
+require permission from the parent and the published row clock. A return row's
+`available_at_ns` includes the valuation and flow inputs and the unit NAV
+state in its segment. Read `valuation_available_at_ns` for the closing mark's
+receipt clock. Before receipt, the row reports `valuation_status=NOT_AVAILABLE`
+and `VALUATION_NOT_AVAILABLE`. The source's eventual status appears when the
+valuation is available. Recompute a previously materialized panel from the
+archived inputs before relying on its derived row clocks under this contract.
+
+Physical funds growth uses the qualified opening and closing NAV. Physical
+funds drawdown also requires the full observed mark grid and admitted flow
+boundary valuations. A pending or unvalued boundary makes full-period
+drawdown unavailable even when both endpoint valuations support growth.
+The physical metrics require reconciled full economic NAV and a compatible
+capital basis. The panel can still display the source observations for review.
+An FX conversion that rounds a nonzero amount to zero makes the converted
+mark or flow boundary unavailable with `FX_CONVERSION_UNDERFLOW`.
+Recompute retained reports from their source archives to recheck boundary
+coverage.
+
+`resample_returns` reads the opening and closing unit NAV of each exact
+bucket within a single segment and data role. It preserves a terminal zero
+or negative NAV and returns a log return only when all component intervals
+support it. The bucket's `available_at_ns` is the latest readiness clock of
+its opening mark and component intervals. A historical panel without
+the corrected source clocks can supply descriptive values with a null
+bucket clock. Recompute it from the source archive for causal use.
+
 Exposure table presence alone never certifies Level E. Exact/full redemption
 requires an explicit scope-end/segment treatment; the service preserves its
 pre-redemption unit path and does not invent a100% investment loss.

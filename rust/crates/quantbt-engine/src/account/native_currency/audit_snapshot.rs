@@ -439,7 +439,8 @@ impl FinancialAccountV1 {
         previous_index = 0;
         for posting in &self.position_postings {
             let (operation, index) = self.audit_posting_origin(order, posting.operation_id)?;
-            self.validate_position(posting.key.0, posting.key.1)?;
+            let (account, instrument, side) = split_position_key_v1(posting.key)?;
+            self.validate_position(account, instrument)?;
             let before = positions.get(&posting.key).map_or_else(
                 || {
                     self.opening
@@ -450,35 +451,14 @@ impl FinancialAccountV1 {
                 },
                 |previous| previous.after,
             );
-            let scope_matches = match operation.kind {
-                FinancialOperationKindV1::PositionFill {
-                    account,
-                    instrument,
-                    ..
-                }
-                | FinancialOperationKindV1::PositionSettlement {
-                    account,
-                    instrument,
-                    ..
-                }
-                | FinancialOperationKindV1::PendingSettlementRevisionV2 {
-                    account,
-                    instrument,
-                    ..
-                }
-                | FinancialOperationKindV1::ModeledSettlementRevisionV3 {
-                    account,
-                    instrument,
-                    ..
-                } => posting.key == (account, instrument),
-                FinancialOperationKindV1::Correction { .. } => true,
-                _ => false,
-            };
+            let scope_matches = position_posting_key(&operation.kind)? == Some(posting.key)
+                || matches!(operation.kind, FinancialOperationKindV1::Correction { .. });
             if index < previous_index
                 || posting.source_event_id != operation.source_event_id
                 || posting.economic_at != operation.economic_at
                 || posting.available_at != operation.available_at
                 || posting.before != before
+                || !side.accepts_lots(posting.after.lots)
                 || !scope_matches
                 || position_members
                     .insert((posting.operation_id, posting.key), ())
@@ -490,27 +470,8 @@ impl FinancialAccountV1 {
             previous_index = index;
         }
         for operation in &self.history {
-            if let FinancialOperationKindV1::PositionFill {
-                account,
-                instrument,
-                ..
-            }
-            | FinancialOperationKindV1::PositionSettlement {
-                account,
-                instrument,
-                ..
-            }
-            | FinancialOperationKindV1::PendingSettlementRevisionV2 {
-                account,
-                instrument,
-                ..
-            }
-            | FinancialOperationKindV1::ModeledSettlementRevisionV3 {
-                account,
-                instrument,
-                ..
-            } = operation.kind
-                && !position_members.contains_key(&(operation.operation_id, (account, instrument)))
+            if let Some(key) = position_posting_key(&operation.kind)?
+                && !position_members.contains_key(&(operation.operation_id, key))
             {
                 return Err(inconsistent_history());
             }
@@ -522,7 +483,8 @@ impl FinancialAccountV1 {
             .chain(self.state.positions.keys())
             .chain(positions.keys())
         {
-            self.validate_position(key.0, key.1)?;
+            let (account, instrument, _) = split_position_key_v1(*key)?;
+            self.validate_position(account, instrument)?;
             let after = positions.get(key).map_or_else(
                 || self.opening.positions.get(key).copied().unwrap_or_default(),
                 |posting| posting.after,
@@ -548,6 +510,31 @@ impl FinancialAccountV1 {
         let index = *order.get(&operation_id).ok_or_else(inconsistent_history)?;
         Ok((&self.history[index], index))
     }
+}
+
+fn position_posting_key(kind: &FinancialOperationKindV1) -> FinancialResult<Option<PositionKeyV1>> {
+    use FinancialOperationKindV1 as K;
+    if let Some((account, instrument, side, _, _)) = kind.position_fill() {
+        return position_key_v1(account, instrument, side).map(Some);
+    }
+    Ok(match *kind {
+        K::PositionSettlement {
+            account,
+            instrument,
+            ..
+        }
+        | K::PendingSettlementRevisionV2 {
+            account,
+            instrument,
+            ..
+        }
+        | K::ModeledSettlementRevisionV3 {
+            account,
+            instrument,
+            ..
+        } => Some((account, instrument)),
+        _ => None,
+    })
 }
 
 fn inconsistent_history() -> FinancialErrorV1 {

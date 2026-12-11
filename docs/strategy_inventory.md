@@ -51,6 +51,10 @@ executes an independent cash account or sums standalone equity curves.
 - Lifecycle edits cannot amend/replace/cancel another owner's order. Once
   ownership is enabled, cancel-all is restricted to the command owner, including
   the unassigned bucket. A parent/OCO relationship cannot cross owners.
+- Python V4 refuses use of an OCO group ID while that ID has a pending order
+  owned by another strategy. A rejected replacement preserves the working
+  target, its aliases and its priority. Rust scopes OCO siblings by owner, so
+  different owners may reuse an OCO group ID with independent orders.
 - Liquidation records non-fill terminal MTM and the account writeoff separately;
   it does not manufacture exit fills or realized trade outcomes.
 

@@ -71,6 +71,7 @@ class NoContextObjectsStrategy(EnterExitStrategy):
     def __init__(self):
         super().__init__(entry_bar=2, exit_bar=40)
         self.context_shapes = []
+        self.context_margins = []
 
     def on_bar_close(self, context):
         self.context_shapes.append(
@@ -79,10 +80,11 @@ class NoContextObjectsStrategy(EnterExitStrategy):
                 len(context.order_events_this_bar),
                 len(context.active_orders),
                 len(context.positions),
-                context.initial_margin,
-                context.maintenance_margin,
             )
         )
+        self.context_margins.append((
+            context.initial_margin, context.maintenance_margin, context.equity - context.available_equity,
+        ))
         return super().on_bar_close(context)
 
 
@@ -131,7 +133,14 @@ def test_context_declaration_avoids_current_bar_event_objects_and_snapshots():
     )
 
     assert scalar.metrics["num_trades"] == 3
-    assert all(shape == (0, 0, 0, 0, 0.0, 0.0) for shape in strategy.context_shapes)
+    bars = _bars()
+    assert strategy.context_shapes == [(0, 0, 0, 0)] * len(bars)
+    # V2 executes the 2/40 close decisions on bars 3/41. Margin as scalars
+    # remains visible to compatibility callbacks throughout that position.
+    notional = np.zeros(len(bars))
+    notional[3:41] = bars["close"].to_numpy()[3:41]
+    expected_margins = np.column_stack((notional / 10, notional * 0.005, notional / 10))
+    np.testing.assert_allclose(strategy.context_margins, expected_margins, rtol=0, atol=1e-12)
     assert scalar.metadata["score_requirements"]["need_context_fills"] is False
     assert scalar.metadata["score_requirements"]["need_context_events"] is False
 

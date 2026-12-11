@@ -9,6 +9,7 @@ import pandas as pd
 
 
 LEGACY_FUNDING_STEP_NS = 8 * 3_600_000_000_000
+LEGACY_PORTFOLIO_FUNDING_RATE = 0.0001
 
 
 @dataclass(frozen=True)

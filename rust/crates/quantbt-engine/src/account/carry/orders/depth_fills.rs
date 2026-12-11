@@ -1,8 +1,11 @@
 //! One order, many actual prices, one financial journal/commit. There is no
 //! average-price synthetic fill and no order-owned account/PnL state.
-use super::{emission::empty_effects, metadata::*, quantities::business_error};
+use super::{
+    emission::empty_effects, metadata::*, okx_derivative_credit::CREDIT_REMAINDER_CANCELED,
+    quantities::business_error,
+};
 use crate::{
-    account::{carry::*, native_currency::*},
+    account::{carry::*, native_currency::*, risk::RISK_MAX_PACKET_OPERATIONS_V1},
     orders::{execution_v1::*, lifecycle_v1::*, liquidity_v1::*},
 };
 use quantbt_domain::ids::OrderHandle;
@@ -31,9 +34,8 @@ struct StagedLevel {
 }
 
 impl CarrySessionV1 {
-    /// Returns false on a business rejection/no fill. Structural errors stop the
-    /// run; in particular a sweep exceeding the existing 64-operation risk
-    /// packet is never silently truncated into a partial FOK.
+    /// Returns false on a business rejection or no fill. The native risk packet
+    /// counts all finance operations. Over-budget sweeps terminate atomically.
     pub(super) fn fill_depth_order(
         &mut self,
         event: &CarryEventV1,
@@ -160,6 +162,9 @@ impl CarrySessionV1 {
             if lots == 0 {
                 continue;
             }
+            if operations.len() == RISK_MAX_PACKET_OPERATIONS_V1 {
+                return self.reject_depth_packet_operation_limit(event, &old);
+            }
             let amounts = math.amounts(lots, price)?;
             let quantity = if let Some(budget) = &mut next.quote_budget {
                 let consumed = budget.consumed_by(&amounts)?;
@@ -231,6 +236,7 @@ impl CarrySessionV1 {
                 id,
                 event.economic_at,
             )?;
+            self.bind_order_position_fill(&old, &mut fill)?;
             fill.available_at = event.available_at;
             fill.causation_id = Some(event.event_id);
             fill.correlation_id = old.place.order_id;
@@ -257,9 +263,6 @@ impl CarrySessionV1 {
             let mut report = self.fill_report(event, &next, &opportunity, &fill.fees, None)?;
             report.report_id = report_id;
             operations.push(fill);
-            if operations.len() > 62 {
-                return Err(FinancialErrorV1::Capacity);
-            }
             stages.push(StagedLevel {
                 order: next.clone(),
                 report,
@@ -350,10 +353,32 @@ impl CarrySessionV1 {
                 "IMMEDIATE_REMAINDER_CANCELED"
             }));
         }
+        let before_credit = operations.len();
+        let credit = match self.attach_okx_derivative_credit(&old, event, &mut operations, 0) {
+            Ok(value) => value,
+            Err(error) => return self.depth_business_rejection(event, &old, error),
+        };
+        let offset = operations.len() - before_credit;
+        if operations.len() > RISK_MAX_PACKET_OPERATIONS_V1 {
+            return self.reject_depth_packet_operation_limit(event, &old);
+        }
+        for stage in &mut stages {
+            stage.operation_end += offset;
+            stage.operation_id = operations[stage.operation_end - 1].operation_id;
+        }
         next.reservation_id = None;
+        let mut working_credit = None;
         if next.lifecycle.lifecycle().is_working() {
-            let resources = self.order_required_resources_after(&next, event, &operations)?;
+            let mut resources = self.order_required_resources_after(&next, event, &operations)?;
+            working_credit =
+                match self.derivative_credit_remainder(&next, &operations, &mut resources) {
+                    Ok(value) => value,
+                    Err(error) => return self.depth_business_rejection(event, &old, error),
+                };
             if !resources.is_empty() {
+                if operations.len() == RISK_MAX_PACKET_OPERATIONS_V1 {
+                    return self.reject_depth_packet_operation_limit(event, &old);
+                }
                 let reserve = self.order_operation(
                     operations.len() as u64,
                     event,
@@ -374,7 +399,43 @@ impl CarrySessionV1 {
                 operations.push(reserve);
             }
         }
-        if let Err(error) = self.check_depth_order_risk(&old, &operations, event.available_at) {
+        let mut risk = if matches!(&event.action, CarryActionV1::Order(
+            OrderActionV1::ModeledBarProtectionVisitV1 {
+                action: ModeledBarProtectionActionV1::MaintenanceMatch { order_id, .. }, ..
+            }) if *order_id == old.place.order_id)
+        {
+            self.check_modeled_maintenance_risk(&old, &operations, event.available_at)
+        } else if working_credit.is_some() {
+            self.check_order_risk_inner(
+                &old,
+                &operations,
+                event.available_at,
+                true,
+                false,
+                working_credit,
+            )
+        } else {
+            self.check_depth_order_risk(&old, &operations, self.modeled_order_risk_clocks(event)?)
+        };
+        let mut remainder = None;
+        if working_credit.is_some() && matches!(risk, Err(FinancialErrorV1::BorrowCapacity)) {
+            let cancel_ordinal = ordinal
+                .checked_add(stages.len() as u64)
+                .ok_or(FinancialErrorV1::Overflow)?;
+            risk = self.cancel_unfunded_credit_leaves(
+                &old,
+                &mut next,
+                event,
+                &mut operations,
+                EconomicOrdinalV1(cancel_ordinal),
+                true,
+            );
+            if risk.is_ok() {
+                remainder =
+                    Some(self.terminal_report(event, &next, false, CREDIT_REMAINDER_CANCELED)?);
+            }
+        }
+        if let Err(error) = risk {
             return match error {
                 FinancialErrorV1::InvalidInput(reason) => {
                     self.terminate_order(event, old.place.order_id, reason)?;
@@ -383,13 +444,16 @@ impl CarrySessionV1 {
                 error => self.depth_business_rejection(event, &old, error),
             };
         }
-        let prepared = match self
-            .prepare_order_financial_observed(&operations, FinancialAdmissionV1::ModelProposal)
-        {
+        let prepared = match self.prepare_order_financial_observed(
+            &operations,
+            FinancialAdmissionV1::ModelProposal,
+            credit,
+        ) {
             Ok(value) => value,
             Err(error) => return self.depth_business_rejection(event, &old, error),
         };
-        let reports: Vec<_> = stages.iter().map(|stage| stage.report.clone()).collect();
+        let mut reports: Vec<_> = stages.iter().map(|stage| stage.report.clone()).collect();
+        reports.extend(remainder.iter().cloned());
         self.preflight_order_install(reports.len(), operations.len())?;
         self.preflight_order_reports(event.event_id, &reports)?;
         // Coalesce journal facts (first before, final after) for each delivered
@@ -454,6 +518,9 @@ impl CarrySessionV1 {
                 );
             self.publish_order_report(event.event_id, stage.report, effect)?;
         }
+        if let Some(canceled) = remainder {
+            self.publish_order_report(event.event_id, canceled, empty_effects())?;
+        }
         Ok(true)
     }
 
@@ -514,6 +581,15 @@ impl CarrySessionV1 {
             }
         }
         Ok(())
+    }
+
+    fn reject_depth_packet_operation_limit(
+        &mut self,
+        event: &CarryEventV1,
+        order: &NativeOrderV1,
+    ) -> FinancialResult<bool> {
+        self.terminate_order(event, order.place.order_id, "DEPTH_PACKET_OPERATION_LIMIT")?;
+        Ok(false)
     }
 
     fn depth_business_rejection(

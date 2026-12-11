@@ -21,19 +21,43 @@ impl CarrySessionV1 {
             ))?;
         let extended = source != OrderRiskObservationSourceV1::CommittedCarryPricesV1;
         let recorded = source == OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1;
+        let venue = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2
+            && risk
+                .profiles
+                .as_slice()
+                .first()
+                .is_some_and(|p| p.method.is_venue_admission())
+            && risk.profiles.len() == 1;
+        let joint = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2
+            && risk
+                .profiles
+                .iter()
+                .all(|profile| profile.method.is_pooled_scenario())
+            && !risk.scenarios.is_empty();
+        let options = venue && risk.profiles[0].method.is_okx_options();
+        let option_expiry = options
+            && self.economic.values().all(|event| match &event.action {
+                crate::account::carry::CarryActionV1::Product(action) => {
+                    action.supports_modeled_okx_expiry()
+                }
+                _ => true,
+            });
         if orders.risk_observations.is_some()
             || risk.frame.as_of != at
-            || (!recorded && !self.state.products.managed.is_empty())
+            || (!recorded && !option_expiry && !self.state.products.managed.is_empty())
             || self.account.operation_count() != 0
             || risk.frame.reporting_currency != self.frame.reporting_currency
             || risk.frame.fx_to_reporting.len() != self.frame.fx_to_reporting.len()
             || risk.frame.instrument_marks.len() != self.frame.instrument_marks.len()
             || risk.profiles.is_empty()
             || risk.profiles.iter().any(|p| {
-                (p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross()))
+                (p.method != RiskMethodV1::Gross
+                    && !(extended && p.method.is_gross())
+                    && !joint
+                    && !venue)
                     || (recorded && matches!(p.method, RiskMethodV1::TieredGross(_)))
             })
-            || !risk.scenarios.is_empty()
+            || ((!joint && !options) && !risk.scenarios.is_empty())
             || !risk.commitments.is_empty()
             || (!extended && (!risk.obligations.is_empty() || !risk.horizons.is_empty()))
             || risk.planner.is_some()
@@ -82,10 +106,31 @@ impl CarrySessionV1 {
                 &self.frame.instrument_marks,
             )?;
             if !self.state.products.managed.is_empty() {
-                request.frame = self.product_frame(&self.state, &request.frame, at);
+                request.frame = self.product_order_risk_frame(&request, at);
             }
         }
         Ok(request)
+    }
+
+    pub(super) fn product_order_risk_frame(
+        &self,
+        request: &RiskRequestV1,
+        at: i64,
+    ) -> FinancialValuationFrameV1 {
+        let mut frame = self.product_frame(&self.state, &request.frame, at);
+        if let [profile] = request.profiles.as_slice()
+            && profile.method.is_okx_options()
+        {
+            // Settled options have no remaining execution or exposure. Keep
+            // the original observation solely to qualify the immutable grid.
+            for &(account, instrument) in &self.state.products.closed {
+                if account == profile.account {
+                    let index = instrument.0 as usize;
+                    frame.instrument_marks[index] = request.frame.instrument_marks[index];
+                }
+            }
+        }
+        frame
     }
 }
 

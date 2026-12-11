@@ -435,9 +435,10 @@ def run_real_binance_gamma_scalping_sample(
     Run the gamma-scalping sample on a real Binance options snapshot CSV.
 
     The CSV is converted into QuantBT's canonical option-chain schema. BTCUSDT
-    spot/perp candles are loaded from `_get_data` for the hedge path; if that
-    loader is unavailable for the requested range, the snapshot `spot_BTCUSDT`
-    column is used as a transparent fallback.
+    spot/perp candles come from the HMD Binance reader. Their close prices
+    become available at bar close. If an accepted read gives no eligible
+    starting price, the option snapshot index is used and identified.
+    Once using HMD, each option snapshot requires its latest completed hedge bar.
     """
     raw = pd.read_csv(options_csv, compression="gzip")
     chain, registry = canonicalize_binance_options_history(raw)
@@ -503,6 +504,7 @@ def run_real_binance_gamma_scalping_sample(
         "combined_option_plus_hedge_pnl": float(cached.equity.iloc[-1] - cached.equity.iloc[0]),
         "hedge_rebalances": int(cached.hedge_report["should_rebalance"].sum()),
         "hedge_price_source": hedge_price_source,
+        "hedge_market_source": hedge_prices.attrs.get("hmd"),
         "prepared_cache_used": bool(cached.metadata.get("prepared_cache_used")),
         "package_cache_size": int(cached.metadata.get("package_cache_size", 0)),
         "parity": {
@@ -713,34 +715,29 @@ def selected_straddle_delta_path(chain: pd.DataFrame, selected: dict) -> pd.Seri
 
 
 def load_underlying_prices_for_chain(chain: pd.DataFrame, *, source: str, timeframe: str) -> tuple[pd.Series, str]:
-    timestamps = sorted(chain["timestamp_ns"].unique())
-    start = pd.Timestamp(int(timestamps[0]), tz="UTC").tz_localize(None)
-    end = pd.Timestamp(int(timestamps[-1]), tz="UTC").tz_localize(None)
-    dataset = "binance_spot_1m" if source == "spot" else "crypto_1m"
-    try:
-        get_data_path = Path("/root/bobby/pool_alpha/alphas_storage/_get_data")
-        if str(get_data_path) not in sys.path:
-            sys.path.insert(0, str(get_data_path))
-        from data_loader import load_data  # type: ignore
+    from quantbt.benchmarks._hmd_ohlcv import load_hmd_ohlcv
 
-        ohlcv = load_data(
-            dataset,
-            symbols="BTCUSDT",
-            start_date=str(start),
-            end_date=str(end),
-            timeframe=timeframe,
-            check_val=False,
-        )
-        if not ohlcv.empty:
-            out = ohlcv.copy()
-            out["timestamp_ns"] = pd.to_datetime(out["time"], utc=True).astype("int64")
-            series = out.set_index("timestamp_ns")["close"].sort_index()
-            return series, dataset
-    except Exception as exc:
-        fallback = chain.groupby("timestamp_ns")["index_price"].first().sort_index()
-        return fallback, f"option_chain_index_price_fallback:{exc}"
+    if source not in {"spot", "perp"} or chain.empty:
+        raise ValueError("provide option snapshots and a spot or perpetual hedge")
+    interval = pd.Timedelta(timeframe)
+    snapshots = pd.DatetimeIndex(pd.to_datetime(chain["timestamp_ns"], unit="ns", utc=True))
+    required_closes = snapshots.floor(interval).unique().sort_values()
+    market, dataset = ("spot", "binance_spot_1m") if source == "spot" else ("perpetual", "crypto_1m")
+    frame = load_hmd_ohlcv(
+        "binance", market, "BTCUSDT", start=required_closes[0] - interval,
+        end=required_closes[-1], timeframe=timeframe,
+    )
+    closed = frame.index + interval
+    if required_closes[0] in closed:
+        missing = required_closes.difference(closed)
+        if len(missing):
+            raise ValueError(f"HMD is missing the completed hedge bar at {missing[0].isoformat()}")
+        prices = frame["close"].copy()
+        prices.index = closed.as_unit("ns").asi8
+        prices.attrs["hmd"] = {**frame.attrs["hmd"], "price_available_at": "bar_close_utc"}
+        return prices, dataset
     fallback = chain.groupby("timestamp_ns")["index_price"].first().sort_index()
-    return fallback, "option_chain_index_price_fallback:no_loader_rows"
+    return fallback, "option_chain_index_price_fallback:no_initial_hmd_price"
 
 
 def _binance_expiry_to_ns(value: str) -> int:

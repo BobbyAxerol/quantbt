@@ -212,6 +212,24 @@ fn kind(row: &mut Row, value: &FinancialOperationKindV1, replacement_row: Option
             ]);
             "PositionFill"
         }
+        K::PositionFillBySide {
+            account,
+            instrument,
+            position_side,
+            lots,
+            price,
+        } => {
+            row.extend([
+                ("account", Cell::Unsigned(u64::from(account.0))),
+                ("instrument", Cell::Unsigned(u64::from(instrument.0))),
+                ("lots", Cell::Signed(*lots)),
+                ("price", Cell::Decimal(price.to_string())),
+            ]);
+            if let Some(side) = crate::financial_audit_account::hedge_audit_side(*position_side) {
+                row.push(("position_side", Cell::Tag(side)));
+            }
+            "PositionFillBySide"
+        }
         K::PositionSettlement {
             account,
             instrument,

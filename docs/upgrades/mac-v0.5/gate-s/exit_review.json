@@ -1,0 +1,18 @@
+{
+  "schema": "qbt-mac-gate-s-exit-review/v1",
+  "status": "REVIEWED_EXIT",
+  "reviewer": "Bobby",
+  "date_utc": "2026-12-10",
+  "source_sha": "de3a63dcc5967de3c4285d988f0858b85d97c09e",
+  "source_tree": "f211c2445699c02afc1b5f599751f4862fb06804",
+  "handoff_sha": "4979c2d",
+  "evidence": {
+    "path": "receipt.json",
+    "sha256": "8aaa24c11dcf5f4d98c32c7b83f0338b937f10edb3b54c9db305f6485699adf9"
+  },
+  "approved_followup": [
+    "P07-01–05",
+    "P08-01–06"
+  ],
+  "active_next_phase": "P07"
+}

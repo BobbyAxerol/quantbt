@@ -63,10 +63,16 @@ class FinancialActualClockV2:
     header_json:bytes
     event_rows:tuple[bytes,...]
     root_rows:tuple[bytes,...]
+    funding_anchors: tuple[tuple[int, int], ...] | None = None
     identity:str=field(init=False)
     def __post_init__(self):
         self._fields();object.__setattr__(self,'identity',self._identity())
-    def _identity(self):return hashlib.sha256(_encode([SCHEMA,self.header_json.decode(),[r.decode()for r in self.event_rows],[r.decode()for r in self.root_rows]])).hexdigest()
+    def _identity(self):
+        payload = [SCHEMA, self.header_json.decode(), [r.decode() for r in self.event_rows],
+                   [r.decode() for r in self.root_rows]]
+        if self.funding_anchors is not None:
+            payload.append(['funding_fixing_anchors_v1', self.funding_anchors])
+        return hashlib.sha256(_encode(payload)).hexdigest()
     def _fields(self):
         require(type(self)is FinancialActualClockV2 and type(self.header_json)is bytes and type(self.event_rows)is tuple and type(self.root_rows)is tuple and all(type(r)is bytes for r in self.event_rows+self.root_rows),'exact immutable actual clock source required')
         h=self.metadata();_schema(h)
@@ -87,7 +93,7 @@ class FinancialActualClockV2:
             events[event['event_id']]=event
         ids=set();ordinal=0;mapped=True
         for root in self.roots():
-            _row(root,_ROOT);require(root['operation_id']not in ids and root['kind']in ('PositionFill','Correction'),'actual financial root population mismatch');ids.add(root['operation_id'])
+            _row(root,_ROOT);require(root['operation_id']not in ids and root['kind']in ('PositionFill','PositionFillBySide','Correction'),'actual financial root population mismatch');ids.add(root['operation_id'])
             if root['binding']=='UNMAPPED':
                 require(root['event_id']is None and root['dispatch_ordinal']is None,'unmapped root has fabricated dispatch');mapped=False;continue
             require(root['binding']in ('RAW_INPUT','RECORDED_REPORT','GENERATED_CAUSE') and root['event_id']in events,'unqualified financial root clock binding')
@@ -96,6 +102,23 @@ class FinancialActualClockV2:
             require(event['role']in roles[root['binding']],'financial root source role mismatch')
             if root['binding']=='RAW_INPUT':require(root['event_id']==root['operation_id'],'raw financial input node mismatch')
         require(mapped==h['root_mapping_complete'],'financial root mapping completeness mismatch')
+        if self.funding_anchors is None:
+            return
+        require(type(self.funding_anchors) is tuple and len(self.funding_anchors) <= 4096
+                and h['charged_clock_rows'] + len(self.funding_anchors) <= h['maximum_auxiliary_rows'],
+                'funding fixing anchors exceed the native clock budget')
+        prior = -1
+        for row in self.funding_anchors:
+            require(type(row) is tuple and len(row) == 2 and all(type(value) is int for value in row),
+                    'exact funding fixing and anchor IDs required')
+            fixing_id, anchor_id = row
+            fixing, anchor = events.get(fixing_id), events.get(anchor_id)
+            require(fixing_id > prior and fixing is not None and anchor is not None
+                    and fixing['role'] == 'funding_entitlement'
+                    and anchor['economic_at'] == anchor['at_ns'] == fixing['economic_at'] < fixing['available_at']
+                    and anchor['dispatch_ordinal'] < fixing['dispatch_ordinal'],
+                    'funding fixing anchor differs from native dispatch')
+            prior = fixing_id
     def metadata(self):return _decode(self.header_json)
     def events(self):return tuple(_decode(r)for r in self.event_rows)
     def roots(self):return tuple(_decode(r)for r in self.root_rows)
@@ -107,7 +130,7 @@ class FinancialActualClockV2:
     def bind_pages(self,pages):
         self.validate_header(pages.metadata())
         if not self.metadata()['root_mapping_complete']:raise OutcomeUnavailable('original financial roots lack complete actual dispatch authority')
-        expected={r['operation_id']:r for r in pages.rows('account.operations') if r['parent_row']is None and r['kind']in ('PositionFill','Correction')}
+        expected={r['operation_id']:r for r in pages.rows('account.operations') if r['parent_row']is None and r['kind']in ('PositionFill','PositionFillBySide','Correction')}
         require(set(expected)=={r['operation_id']for r in self.roots()},'actual clock financial root roster differs from native journal')
         events={r['event_id']:r for r in self.events()}
         for root in self.roots():
@@ -116,15 +139,33 @@ class FinancialActualClockV2:
     def to_metadata(self):
         self.validate();return dict(schema=SCHEMA,identity=self.identity,events=len(self.event_rows),financial_roots=len(self.root_rows),authority='ACTUAL_NATIVE_DISPATCH_NOT_TIMESTAMP_SORT')
     def __reduce__(self):
-        self.validate();return _restore_clock,(self.header_json,self.event_rows,self.root_rows,self.identity)
+        self.validate()
+        return _restore_clock, (self.header_json, self.event_rows, self.root_rows, self.identity, self.funding_anchors)
 
-def _restore_clock(header,events,roots,identity):
-    value=FinancialActualClockV2(header_json=header,event_rows=events,root_rows=roots)
+def _restore_clock(header,events,roots,identity,anchors=None):
+    value=FinancialActualClockV2(header_json=header,event_rows=events,root_rows=roots,funding_anchors=anchors)
     require(value.identity==identity,'transported actual clock identity mismatch');return value
+
+def actual_clock_population(clock, page_limits):
+    """Return one-pass reads, retained rows and bytes for a bound sidecar."""
+    rows = len(clock.event_rows) + len(clock.root_rows)
+    size = len(clock.header_json) + sum(map(len, clock.event_rows + clock.root_rows))
+    reads = 0
+    for population, width in ((clock.event_rows, 13), (clock.root_rows, 5)):
+        capacity = min(page_limits['page_rows'], (page_limits['maximum_page_cells'] - 3) // width)
+        if capacity <= 0:
+            raise OutcomeUnavailable('actual clock page budget cannot retain one row')
+        reads += max(1, (len(population) + capacity - 1) // capacity)
+    if clock.funding_anchors is not None:
+        reads += 1
+        rows += len(clock.funding_anchors)
+        size += len(_encode(clock.funding_anchors))
+    return reads, rows, size
 
 def collect_actual_clock(native,binding,*,maximum_pages=1024,maximum_rows=200000,maximum_bytes=4*1024**2):
     require(all(type(v)is int and v>0 for v in (maximum_pages,maximum_rows,maximum_bytes)),'exact positive actual clock capture limits required')
     header_reader=getattr(native,'financial_actual_clock_metadata_v2',None);page_reader=getattr(native,'financial_actual_clock_page_v2',None)
+    funding_reader = getattr(native, 'financial_funding_fixing_anchors_v1', None)
     if not callable(header_reader)or not callable(page_reader):return None
     binding.validate_native(native);original=_decode(binding.audit_header_json)
     def read(reader,*args):
@@ -157,7 +198,21 @@ def collect_actual_clock(native,binding,*,maximum_pages=1024,maximum_rows=200000
                 if p['next_start']is None:require(end==total,'actual clock page stopped early');break
                 require(type(p['next_start'])is int and start<p['next_start']==end<total,'actual clock page cursor mismatch');start=end
             sections.append(tuple(rows))
-        value=FinancialActualClockV2(header_json=encoded,event_rows=sections[0],root_rows=sections[1]);value.validate_header(original);return value
+        anchors = None
+        funding = read(funding_reader) if callable(funding_reader) else None
+        if funding is not None:
+            require(type(funding) is tuple and len(funding) == 4
+                    and all(type(funding[i]) is int and funding[i] == h[key] for i, key in enumerate(
+                        ('account_owner', 'account_generation', 'observed_at')))
+                    and type(funding[3]) is list and len(funding[3]) <= 4096,
+                    'funding fixing anchor source identity mismatch')
+            if (reads + 1 > maximum_pages // 2 or h['charged_clock_rows'] + len(funding[3]) > maximum_rows
+                    or size + len(_encode(funding[3])) > maximum_bytes):
+                raise OutcomeUnavailable('funding fixing anchors exceed the actual clock source budget')
+            anchors = tuple(funding[3])
+        value=FinancialActualClockV2(header_json=encoded,event_rows=sections[0],root_rows=sections[1],funding_anchors=anchors)
+        value.validate_header(original)
+        return value
     first=capture();second=capture();require(first==second,'actual clock changed between capture passes');binding.validate_native(native);return first
 
 @dataclass(frozen=True,slots=True,kw_only=True)

@@ -10,7 +10,6 @@ use crate::{
     orders::{execution_v1::*, liquidity_v1::BookLevelV1},
     session::causal_clock::ActorV1,
 };
-use quantbt_domain::ids::InstrumentId;
 
 const RISK: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("MODELED_BAR_ACTIVE_MAINTENANCE_SOURCE");
@@ -35,9 +34,12 @@ impl CarrySessionV1 {
                 CarryActionV1::MarkObservation { .. }
                     | CarryActionV1::FxObservation { .. }
                     | CarryActionV1::FundingEntitlement { .. }
+                    | CarryActionV1::FundingEntitlementBySide { .. }
                     | CarryActionV1::FundingPayment { .. }
+                    | CarryActionV1::FundingCorrection { .. }
                     | CarryActionV1::Order(
                         OrderActionV1::MaintenanceCheck(_)
+                            | OrderActionV1::MaintenanceCheckBySide { .. }
                             | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. }
                             | OrderActionV1::Opportunity(_)
                     )
@@ -184,6 +186,52 @@ impl CarrySessionV1 {
         Ok(quote)
     }
 
+    pub(super) fn modeled_maintenance_quote_remaining(
+        &self,
+        mandate: &CarryEventV1,
+        quote_event: u64,
+        quote: &OrderOpportunityV1,
+    ) -> FinancialResult<i64> {
+        if mandate.microstep == 0 {
+            return Ok(quote.lots);
+        }
+        let mut remaining = quote.lots;
+        for visit in self.economic.values() {
+            let CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                action:
+                    ModeledBarProtectionActionV1::MaintenanceMatch {
+                        source_event,
+                        order_id,
+                    },
+                failed: false,
+                ..
+            }) = &visit.action
+            else {
+                continue;
+            };
+            let earlier = self.economic.get(source_event).ok_or(RISK)?;
+            if earlier.available_at != mandate.available_at
+                || !(1..mandate.microstep).contains(&earlier.microstep)
+                || !earlier.causes.contains(&quote_event)
+                || !self
+                    .clock
+                    .registered_dispatch_v1(visit.event_id)
+                    .is_some_and(|(_, serial)| serial.is_some())
+            {
+                continue;
+            }
+            // A skipped mandate's numeric order ID can never claim depth.
+            // Only fills from its own dispatched maintenance match debit it.
+            let (_, order) = self.order_snapshot(*order_id)?;
+            let consumed = i64::try_from(order.lifecycle.quantities().filled).map_err(|_| RISK)?;
+            remaining = remaining
+                .checked_sub(consumed)
+                .filter(|lots| *lots >= 0)
+                .ok_or(RISK)?;
+        }
+        Ok(remaining)
+    }
+
     pub(super) fn validate_modeled_maintenance_action(
         &self,
         source: &Source,
@@ -216,8 +264,8 @@ impl CarrySessionV1 {
         }
     }
 
-    /// Cancel only the admitted orders of this campaign, at an actual breach.
-    /// An unrelated or pending order retains the existing maintenance refusal.
+    /// At a breach, retire the campaign protection and the standing GTCs on
+    /// this physical position before submitting its reduction.
     pub(super) fn stage_modeled_maintenance_point(
         &mut self,
         event: &CarryEventV1,
@@ -227,22 +275,28 @@ impl CarrySessionV1 {
     ) -> FinancialResult<bool> {
         let (mandate, authority) = self.modeled_maintenance_terms(source, source_event)?;
         let authority = authority.clone();
-        let joint = self.modeled_cross_markets().is_some();
+        let markets = self.modeled_cross_markets();
+        let joint = markets.is_some();
         let assessment_at = if joint {
             mandate.available_at
         } else {
             source.close_at
         };
-        if authority.symbol != phase.symbol {
+        if markets.map_or(authority.symbol != phase.symbol, |markets| {
+            !markets.symbols().any(|symbol| symbol == authority.symbol)
+        }) {
             return Err(RISK);
         }
-        if joint
-            && self
-                .account
-                .state()
-                .positions
-                .get(&(authority.account, InstrumentId(1)))
-                .is_none_or(|position| position.lots >= 0)
+        let orders = self.order_execution.as_ref().ok_or(RISK)?;
+        if let Some(markets) = markets
+            && !markets.symbols().skip(1).all(|symbol| {
+                orders.orders.iter().any(|(_, order)| {
+                    order.place.symbol == symbol
+                        && !order.place.reduce_only
+                        && markets.trades(order.place.account, self.account.plan.accounts[0])
+                        && order.lifecycle.quantities().filled > 0
+                })
+            })
         {
             return Err(FinancialErrorV1::InvalidInput(
                 "MODELED_BAR_CROSS_MARKET_HEDGE_NOT_FILLED",
@@ -255,7 +309,7 @@ impl CarrySessionV1 {
         }
         if self.modeled_maintenance_is_detection(source_event) {
             let breached = self
-                .modeled_maintenance_proposal(&authority, source.close_at)?
+                .modeled_maintenance_proposal(&authority, assessment_at, source.close_at)?
                 .is_some();
             self.schedule_order_actions(
                 ActorV1::Exchange,
@@ -270,16 +324,23 @@ impl CarrySessionV1 {
             )?;
             return Ok(true);
         }
-        self.modeled_maintenance_quote(source, source_event)?;
+        if let Some((quote_event, quote)) = self.modeled_maintenance_quote(source, source_event)?
+            && mandate.microstep != 0
+            && self.modeled_maintenance_quote_remaining(mandate, quote_event.event_id, quote)? == 0
+        {
+            return Ok(false);
+        }
         // Earlier modeled touches are already posted on the sealed ledger at
         // close. Only the mark/FX visited by this cursor are installed, and
         // the finite contract requires the cited observations to cover close.
-        let Some(place) = self.modeled_maintenance_proposal(&authority, assessment_at)? else {
+        let Some(place) =
+            self.modeled_maintenance_proposal(&authority, assessment_at, source.close_at)?
+        else {
             return Ok(false);
         };
         if joint
             && self
-                .modeled_maintenance_proposal(&authority, source.close_at)?
+                .modeled_maintenance_proposal(&authority, source.close_at, source.close_at)?
                 .is_none()
         {
             return Err(FinancialErrorV1::InvalidInput(
@@ -287,7 +348,18 @@ impl CarrySessionV1 {
             ));
         }
         let orders = self.order_execution.as_ref().ok_or(RISK)?;
-        let (&policy_id, owner) = orders.algorithms.iter().next().ok_or(RISK)?;
+        let side = self.hedge_order_side(authority.order_id)?;
+        let mut policy_id = None;
+        for (&id, owner) in &orders.algorithms {
+            let template = &owner.spec().template;
+            if template.account == authority.account
+                && template.symbol == authority.symbol
+                && self.hedge_order_side(template.order_id)? == side
+                && policy_id.replace(id).is_some()
+            {
+                return Err(RISK);
+            }
+        }
         if orders.commands.contains_key(&authority.command_id)
             || orders.aliases.resolve(authority.order_id as i64).is_some()
             || orders
@@ -304,27 +376,38 @@ impl CarrySessionV1 {
                 && (order.lifecycle.lifecycle().is_working()
                     || order.lifecycle.pending_action().is_some())
             {
-                if !owner.owns_order(order.place.order_id) {
-                    return Err(EXPOSURE);
+                if self.hedge_order_side(order.place.order_id)? != side {
+                    continue;
                 }
+                let owned = policy_id
+                    .and_then(|id| orders.algorithms.get(&id))
+                    .is_some_and(|owner| owner.owns_order(order.place.order_id));
+                let standing_limit = order.place.tif == OrderTimeInForceV1::Gtc
+                    && matches!(order.place.style, OrderStyleV1::Limit { .. });
                 if !order.lifecycle.lifecycle().is_working()
                     || order.lifecycle.pending_action().is_some()
+                    || (!owned && !standing_limit)
                 {
                     return Err(EXPOSURE);
                 }
                 cancellations.push((order.sequence, order.place.order_id));
             }
         }
+        // A canceled order keeps its retained slot. Check room for the IOC
+        // before retiring working protection.
+        orders.check_submission_capacity(1, 1)?;
         cancellations.sort_unstable();
         for (_, order_id) in cancellations {
             self.terminate_order(event, order_id, "MODELED_BAR_MAINTENANCE_CANCEL")?;
         }
         self.reconcile_modeled_protection_reports(event)?;
-        self.order_execution
-            .as_mut()
-            .and_then(|orders| orders.algorithms.get_mut(&policy_id))
-            .ok_or(RISK)?
-            .stop_for_modeled_maintenance(event.available_at)?;
+        if let Some(policy_id) = policy_id {
+            self.order_execution
+                .as_mut()
+                .and_then(|orders| orders.algorithms.get_mut(&policy_id))
+                .ok_or(RISK)?
+                .stop_for_modeled_maintenance(event.available_at)?;
+        }
 
         let command = OrderCommandV1 {
             command_id: authority.command_id,
@@ -371,7 +454,7 @@ impl CarrySessionV1 {
         source_event: u64,
         order_id: u64,
     ) -> FinancialResult<()> {
-        let (_, authority) = self.modeled_maintenance_terms(source, source_event)?;
+        let (mandate, authority) = self.modeled_maintenance_terms(source, source_event)?;
         if authority.order_id != order_id {
             return Err(RISK);
         }
@@ -380,18 +463,22 @@ impl CarrySessionV1 {
             return Ok(());
         }
         let quote = self.modeled_maintenance_quote(source, source_event)?;
-        let level = quote.and_then(|(_, quote)| {
+        let level = if let Some((quote_event, quote)) = quote {
             let price_eligible = if order.place.side == 1 {
                 quote.price_ticks <= authority.limit_ticks
             } else {
                 quote.price_ticks >= authority.limit_ticks
             };
-            (quote.side == order.place.side && price_eligible).then_some(BookLevelV1 {
+            let lots =
+                self.modeled_maintenance_quote_remaining(mandate, quote_event.event_id, quote)?;
+            (quote.side == order.place.side && price_eligible && lots > 0).then_some(BookLevelV1 {
                 side: -quote.side,
                 price_ticks: quote.price_ticks,
-                lots: quote.lots,
+                lots,
             })
-        });
+        } else {
+            None
+        };
         self.fill_depth_order_with_remainder(
             event,
             handle,

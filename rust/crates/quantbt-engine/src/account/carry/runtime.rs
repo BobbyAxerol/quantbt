@@ -275,7 +275,14 @@ impl CarrySessionV1 {
         &self.state
     }
     pub fn liquidity_ladder(&self) -> FinancialResult<Vec<LiquidityPointV1>> {
-        self.account
+        self.liquidity_ladder_for(&self.account)
+    }
+
+    pub(super) fn liquidity_ladder_for(
+        &self,
+        account: &FinancialAccountV1,
+    ) -> FinancialResult<Vec<LiquidityPointV1>> {
+        account
             .state()
             .balances
             .iter()
@@ -387,11 +394,18 @@ impl CarrySessionV1 {
                 ));
             }
         }
-        for (&(a, i), p) in &self.account.state().positions {
+        for (&key, p) in &self.account.state().positions {
             if p.lots != 0 {
+                let (account, instrument, side) =
+                    split_position_key_v1(key).expect("validated ledger position key");
+                let leg = match side {
+                    PositionSideV1::Net => "",
+                    PositionSideV1::Long => "/long",
+                    PositionSideV1::Short => "/short",
+                };
                 report.outstanding.push(format!(
-                    "account{}/instrument{}: open lots={}",
-                    a.0, i.0, p.lots
+                    "account{}/instrument{}{}: open lots={}",
+                    account.0, instrument.0, leg, p.lots
                 ));
             }
         }

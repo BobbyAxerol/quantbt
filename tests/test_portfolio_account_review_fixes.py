@@ -144,7 +144,7 @@ def test_shared_dca_sizing_applies_multiplier_to_base_and_safety_orders():
     index = pd.date_range("2024-01-01", periods=4, freq="h", tz="UTC")
     prices = pd.Series([100., 100., 99., 99.], index=index)
     result = BacktestEngine(
-        Datetime=index, Position=pd.Series([0., 1., 2., 0.], index=index), Close=prices,
+        Datetime=index, Position=pd.Series([0., 2., 2., 0.], index=index), Close=prices,
         High=prices, Low=prices, hedge_type="dca_ladder", initial_capital=1000,
         leverage=1, contract_size=10, fee=0, slippage=0, use_funding_rate=False,
         dca_base_notional=100, dca_safety_notional=100, dca_step_pct=.01,

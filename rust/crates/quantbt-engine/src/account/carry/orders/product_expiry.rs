@@ -21,23 +21,37 @@ impl CarrySessionV1 {
     ) -> FinancialResult<()> {
         let invalid = || {
             FinancialErrorV1::InvalidInput(
-                "product expiry retirement requires ordinary recorded linear orders",
+                "product expiry retirement requires qualified ordinary orders",
             )
         };
         let owner = self.order_execution.as_ref().ok_or_else(invalid)?;
-        if owner.risk_observations
-            != Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)
+        let profile = self
+            .state
+            .products
+            .profiles
+            .get(&instrument)
+            .ok_or_else(invalid)?;
+        let recorded_linear = owner.risk_observations
+            == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)
+            && profile.kind == ProductKindV1::LinearFuture;
+        let modeled_option = self.mode == FinancialAdmissionV1::ModelProposal
+            && owner.risk_observations
+                == Some(OrderRiskObservationSourceV1::CommittedCarryPricesV2)
+            && owner.risk.as_deref().is_some_and(|risk| {
+                risk.profiles.len() == 1
+                    && risk.profiles[0].account == account
+                    && risk.profiles[0].method.is_okx_options()
+            })
+            && profile.kind.native_product() == FinancialProductV1::Premium
+            && event.economic_at == profile.expires_at
+            && event.fees.is_empty()
+            && matches!(&event.action, CarryActionV1::Product(action) if action.supports_modeled_okx_expiry());
+        if !(recorded_linear || modeled_option)
             || owner.liquidity.is_some()
             || owner.business_plan.is_some()
             || !owner.algorithms.is_empty()
             || !owner.packages.is_empty()
             || !owner.close_all.is_empty()
-            || !self
-                .state
-                .products
-                .profiles
-                .get(&instrument)
-                .is_some_and(|profile| profile.kind == ProductKindV1::LinearFuture)
         {
             return Err(invalid());
         }

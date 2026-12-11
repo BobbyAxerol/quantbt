@@ -1,6 +1,6 @@
 """Bounded public V4 admission controls. Authoring is not an execution receipt.
 
-117 planned successful public calls, including eight OCO first-crossing controls. The historical admission had
+125 planned successful public calls, including eight OCO first-crossing controls. The historical admission had
 25 prelaunch rejection fixtures; current source has 23 after moving Rust static
 and callback admission to pure positive/missing-capability routing witnesses.
 No private-owner execution, native extension, optimizer, compilation, or replay.
@@ -38,7 +38,7 @@ SIDES = ("long", "short")
 ATTEMPT_LIMIT = 192
 PACKET_LIMIT = 1024 * 1024
 TOTAL_LIMIT = 64 * PACKET_LIMIT
-PLANNED_PUBLIC_CALLS = 117
+PLANNED_PUBLIC_CALLS = 125
 
 
 def _restore_proxy(items):
@@ -509,14 +509,21 @@ def test_minimum_notional_rejects_at_actual_eligible_price(public, api, phase, s
 
 
 @pytest.mark.parametrize("side", SIDES)
-def test_risk_rechecked_between_same_point_fills(public, api, side):
+@pytest.mark.parametrize(("capital", "admitted"), ((99, False), (100, False), (101, True)))
+def test_same_point_admission_checks_post_fee_maintenance(public, api, side, capital, admitted):
     frame = _frame([(100, 100, 100, 100)] * 2)
     commands = [_order(api, frame, 1, "entry", side),
+                _order(api, frame, 1, "add", side),
                 _order(api, frame, 1, "exit", _opposite(side), reduce_only=True)]
-    for result in _matched(public, frame, commands, capital=100, leverage=10, fee=.6, maintenance=.5):
-        assert _fills(result) == [("entry", 1, 100)]
-        assert result.fees.sum() == 60
-        assert result.liquidated and result.equity.iloc[-1] == 0
+    # One lot costs 50 in fees and requires 50 maintenance. The second
+    # increasing order would breach maintenance on the post-fill ledger.
+    expected_fills = [("entry", 1, 100), ("exit", 1, 100)] if admitted else []
+    expected_fees = 100 if admitted else 0
+    for result in _matched(public, frame, commands, capital=capital, leverage=10, fee=.5, maintenance=.5):
+        assert _fills(result) == expected_fills
+        assert result.fees.sum() == expected_fees
+        assert result.diagnostics["turnover"].sum() == (200 if admitted else 0)
+        assert not result.liquidated and result.equity.iloc[-1] == capital - expected_fees
         assert result.positions.iloc[-1].to_numpy() == pytest.approx([0])
 
 

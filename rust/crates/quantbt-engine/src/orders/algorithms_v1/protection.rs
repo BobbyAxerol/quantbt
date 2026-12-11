@@ -10,7 +10,7 @@ use crate::orders::execution_v1::*;
 impl AlgorithmStateV1 {
     pub(super) fn require_modeled_path_protection(&self) -> FinancialResult<()> {
         if self.spec.locus != AlgorithmLocusV1::Native
-            || self.spec.template.side != 1
+            || !matches!(self.spec.template.side, -1 | 1)
             || !matches!(&self.spec.policy, AlgorithmPolicyV1::FillBracket { spec }
                 if spec.source == TriggerSourceV1::Last)
         {

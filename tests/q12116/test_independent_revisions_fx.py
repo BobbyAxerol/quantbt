@@ -42,6 +42,7 @@ def test_changing_source_revision_without_rebinding_dependents_blocks_claim(chan
     metadata = revision_chain()
     valid = panel_of(result_for(evidence((100., 105.), meta=metadata)))
     assert metric(valid, "total_return") == pytest.approx(.05)
+    assert metric(valid, "physical_funds_growth") == pytest.approx(.05)
     for node in metadata["source_revisions"]:
         if node["source_id"] == changed:
             node["revision"] = "2"
@@ -50,7 +51,11 @@ def test_changing_source_revision_without_rebinding_dependents_blocks_claim(chan
     assert any(reason.startswith("DEPENDENCY_REVISION_MISMATCH:") for reason in invalid["reasons"])
     assert metric(invalid, "total_return") is None
     assert metric(invalid, "cagr") is None
-    assert metric(invalid, "physical_funds_growth") == pytest.approx(.05)
+    assert [row["native_equity"] for row in invalid["rows"]] == [100., 105.]
+    for name in ("physical_funds_growth", "physical_funds_max_drawdown"):
+        row = invalid["metrics"][name]
+        assert row["value"] is None and row["status"] == "UNAVAILABLE"
+        assert row["reason"].startswith("DEPENDENCY_REVISION_MISMATCH:")
 
 
 def test_cyclic_derivation_is_not_a_reconciled_economic_path():

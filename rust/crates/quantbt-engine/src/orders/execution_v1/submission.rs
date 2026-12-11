@@ -268,6 +268,15 @@ impl OrderExecutionStateV1 {
             .values()
             .filter(|(handle, _)| handle.is_none())
             .count();
+        self.check_submission_capacity(new_orders, batch.commands.len())?;
+        Ok(batch)
+    }
+
+    pub(crate) fn check_submission_capacity(
+        &self,
+        new_orders: usize,
+        new_commands: usize,
+    ) -> FinancialResult<()> {
         if self
             .orders
             .len()
@@ -276,14 +285,14 @@ impl OrderExecutionStateV1 {
             || self
                 .commands
                 .len()
-                .checked_add(batch.commands.len())
+                .checked_add(new_commands)
                 .is_none_or(|n| {
                     n > self.profile.maximum_orders * self.profile.maximum_reports_per_order
                 })
         {
             return Err(FinancialErrorV1::Capacity);
         }
-        Ok(batch)
+        Ok(())
     }
 
     /// The owner first preflights the corresponding clock batch, then commits

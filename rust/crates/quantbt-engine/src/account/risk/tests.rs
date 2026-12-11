@@ -3,6 +3,23 @@ use crate::account::native_currency::*;
 use quantbt_domain::ids::InstrumentId;
 
 #[test]
+fn same_symbol_hedge_uses_both_legs_in_gross_margin_and_one_cash_collateral() {
+    let instrument = InstrumentId(0);
+    let long = position_key_v1(A, instrument, PositionSideV1::Long).unwrap();
+    let short = position_key_v1(A, instrument, PositionSideV1::Short).unwrap();
+    let account = account(vec![((A, USD), cash(1000))], vec![(long, 2), (short, -2)]);
+    let request = request();
+    let report = assess_risk_v1(&account, &request, &[]).unwrap();
+    let risk = &report.actual.units[0];
+    assert_eq!(risk.position_lots, [(long.1, 2), (short.1, -2)]);
+    near(risk.nav, 1000.0);
+    near(risk.eligible_collateral, 1000.0);
+    near(risk.gross_exposure, 400.0);
+    near(risk.initial_margin, 40.0);
+    near(risk.maintenance_margin, 20.0);
+}
+
+#[test]
 fn independent_tier_boundaries_and_debt_weight_one() {
     let account = account(
         vec![(
@@ -469,5 +486,54 @@ fn all_eight_commitments_are_enumerated_and_the_ninth_is_rejected() {
     assert_eq!(
         validate_risk_request_v1(&account, &request),
         Err(FinancialErrorV1::Capacity)
+    );
+}
+
+#[test]
+fn only_native_order_accrual_with_a_matching_draw_is_a_risk_commitment() {
+    let account = account(vec![((A, USD), cash(1000))], vec![]);
+    let mut request = request();
+    let amount = ResourceAmountV1 {
+        currency: USD,
+        count: 3,
+    };
+    let mut accrual = operation(
+        1,
+        FinancialOperationKindV1::AccrueInterest { account: A, amount },
+    );
+    let mut draw = operation(2, FinancialOperationKindV1::Borrow { account: A, amount });
+    accrual.causation_id = Some(90);
+    draw.causation_id = Some(90);
+    request.commitments.push(RiskCommitmentV1 {
+        commitment_id: 7,
+        account: A,
+        operations: vec![accrual, draw],
+        initial_charge: 0.0,
+        maintenance_charge: 0.0,
+    });
+    let error = Err(FinancialErrorV1::InvalidInput(
+        "unsupported risk commitment operation; lifecycle authority required",
+    ));
+    assert_eq!(validate_risk_request_v1(&account, &request), error);
+    assert_eq!(
+        super::validation::validate_risk_request_through(&account, &request, 100, Some(0)),
+        Ok(())
+    );
+    assert_eq!(
+        super::validation::validate_risk_request_through(&account, &request, 100, Some(1)),
+        error
+    );
+    request.commitments[0].operations[1].causation_id = Some(91);
+    assert_eq!(
+        super::validation::validate_risk_request_through(&account, &request, 100, Some(0)),
+        error
+    );
+    for operation in &mut request.commitments[0].operations {
+        operation.causation_id = None;
+    }
+    assert_eq!(validate_risk_request_v1(&account, &request), error);
+    assert_eq!(
+        super::validation::validate_risk_request_through(&account, &request, 100, Some(0)),
+        Ok(())
     );
 }

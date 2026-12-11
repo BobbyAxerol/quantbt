@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import math
 
 from .event_chronology import first_passage_fraction, risk_crossing_fraction
+from .intrabar_primitives import _snap_protective_touch
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,7 +20,7 @@ class OrderedIntrabarBoundaryV1:
 def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
                              high, low, close, stop, target, contract_size,
                              maintenance_ratio, high_first, close_funding_rate=None,
-                             improve_tp_gap=False):
+                             improve_tp_gap=False, tick_size=0.):
     """Find the first exit, or return the post-settlement closing mark.
 
     The caller still owns actual execution price/fees/position mutations. A bar
@@ -29,8 +30,10 @@ def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
     equity += position * (open_price-last_reference) * contract_size
     current = open_price
     funding = 0.
-    stop_hit = math.isfinite(stop) and (low <= stop if side > 0 else high >= stop)
-    tp_hit = math.isfinite(target) and (high >= target if side > 0 else low <= target)
+    stop_point = _snap_protective_touch(low if side > 0 else high, stop, tick_size)
+    target_point = _snap_protective_touch(high if side > 0 else low, target, tick_size)
+    stop_hit = math.isfinite(stop) and (stop_point <= stop if side > 0 else stop_point >= stop)
+    tp_hit = math.isfinite(target) and (target_point >= target if side > 0 else target_point <= target)
     ambiguous = bool(stop_hit and tp_hit)
     points = (open_price, open_price, high, low, close) if high_first else (
         open_price, open_price, low, high, close)
@@ -48,7 +51,7 @@ def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
         for level, above, priority, reason in ((stop, side < 0, 1, "stop_loss"),
                                               (target, side > 0, 2, "take_profit")):
             if math.isfinite(level):
-                crossed = first_passage_fraction(current, end, level, above)
+                crossed = _protection_crossing(current, end, level, above, tick_size)
                 if crossed is not None:
                     events.append((crossed, priority, reason))
         event = min(events) if events else None
@@ -76,3 +79,12 @@ def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
                 return OrderedIntrabarBoundaryV1(equity, current, reason,
                     target if reason == "take_profit" else None, funding, ambiguous, close_funding_rate is not None)
     return OrderedIntrabarBoundaryV1(equity, current, None, None, funding, ambiguous, close_funding_rate is not None)
+
+
+def _protection_crossing(start, end, level, above, tick_size):
+    return first_passage_fraction(
+        _snap_protective_touch(start, level, tick_size),
+        _snap_protective_touch(end, level, tick_size),
+        level,
+        above,
+    )

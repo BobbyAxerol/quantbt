@@ -14,7 +14,10 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\[[^\]]+\]\(([^)\s]+)(?:\s+[^)]*)?\)")
+SOURCE_LINES = re.compile(r"L([0-9]+)(?:-L([0-9]+))?")
 EXTERNAL_PREFIXES = ("http://", "https://", "mailto:")
+WORKSPACE_RECEIPT_PREFIX = "../.maturin/"
+RECEIPT_SEGMENT = re.compile(r"[A-Za-z0-9_.-]+")
 
 
 def _target(raw: str) -> str:
@@ -79,24 +82,43 @@ def validate_links(root: Path, *, check_anchors: bool = False, files=None) -> li
 
     violations: list[str] = []
     targets = sorted(root.rglob("*.md")) if files is None else sorted(set(files))
-    cache = {}
+    anchors, line_counts = {}, {}
     for path in targets:
         label = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
         for raw in LINK.findall(visible_markdown(path.read_text(encoding="utf-8"))):
             target = _target(raw)
             if raw.startswith(EXTERNAL_PREFIXES):
                 continue
+            if label == "upgrade/implement.md" and raw.startswith(WORKSPACE_RECEIPT_PREFIX):
+                # The unified journal records local evidence custody. Check the
+                # reference without following worktree-local storage or symlinks.
+                parts = raw.removeprefix(WORKSPACE_RECEIPT_PREFIX).split("/")
+                if any(p in (".", "..") or not RECEIPT_SEGMENT.fullmatch(p) for p in parts):
+                    violations.append(f"{label}: invalid workspace receipt path {raw!r}")
+                continue
             if not target and not check_anchors:
                 continue
             candidate = (path.parent / unquote(target)).resolve() if target else path.resolve()
-            if not candidate.exists():
+            if path.is_relative_to(ROOT) and not candidate.is_relative_to(ROOT):
+                violations.append(f"{label}: link target outside repository {raw!r}")
+            elif not candidate.exists():
                 violations.append(f"{label}: missing link target {raw!r}")
-            elif check_anchors and candidate.suffix == ".md" and "#" in raw:
+            elif check_anchors and "#" in raw:
                 fragment = unquote(urlsplit(raw).fragment)
-                if candidate not in cache:
-                    cache[candidate] = markdown_anchors(candidate.read_text(encoding="utf-8"))
-                if fragment and fragment not in cache[candidate]:
-                    violations.append(f"{label}: missing Markdown anchor {raw!r}")
+                if location := SOURCE_LINES.fullmatch(fragment):
+                    if candidate not in line_counts:
+                        try:
+                            line_counts[candidate] = len(candidate.read_text(encoding="utf-8").splitlines()) if candidate.is_file() else 0
+                        except UnicodeError:
+                            line_counts[candidate] = 0
+                    start, end = int(location[1]), int(location[2] or location[1])
+                    if not 1 <= start <= end <= line_counts[candidate]:
+                        violations.append(f"{label}: invalid source line range {raw!r}")
+                elif fragment and candidate.suffix == ".md":
+                    if candidate not in anchors:
+                        anchors[candidate] = markdown_anchors(candidate.read_text(encoding="utf-8"))
+                    if fragment not in anchors[candidate]:
+                        violations.append(f"{label}: missing Markdown anchor {raw!r}")
     return violations
 
 

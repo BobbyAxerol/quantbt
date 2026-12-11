@@ -60,7 +60,7 @@ class FinancialWfoEndpointScorerV1:
         self.provider = config.wfo_financial_provider
         if type(self.provider) is not FinancialWfoProviderV1:
             raise TypeError("financial WFO requires an explicit typed provider")
-        self.score_config = replace(config.wfo_execution_config, report_level="score")
+        self.score_config = replace(config.wfo_execution_config, report_level=self.provider.trial_retention)
         self.symbols = list(symbols or config.symbols or [self.provider.provider_id])
         self.meta_metric_support = bool(meta_metric_support)
         self._meta_economics_id = self.provider.economics_id

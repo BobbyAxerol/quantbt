@@ -10,6 +10,7 @@ import pandas as pd
 
 from ..core.results import OptionBacktestResult
 from ..core.schema import AccountConfig
+from .capabilities import OptionCapabilityError
 from .hedging import OptionHedgeConfig, run_delta_hedge_path
 from .ledger import OptionLedger
 from .margin import OptionLiquidationAudit, OptionMarginRequirement
@@ -28,7 +29,9 @@ def snapshot_marks(tape: PreparedOptionTape, snapshot_idx: int) -> Dict[str, flo
 
 def snapshot_underlyings(tape: PreparedOptionTape, snapshot_idx: int) -> Dict[str, float]:
     rows = tape.snapshot_slice(snapshot_idx)
-    out = {}
+    prices_by_symbol = {}
+    prices_by_underlying = {}
+    identities_by_underlying = {}
     registry = tape.registry.by_symbol
     for idx in range(rows.start, rows.stop):
         symbol = tape.instrument_id[idx]
@@ -38,9 +41,17 @@ def snapshot_underlyings(tape: PreparedOptionTape, snapshot_idx: int) -> Dict[st
             if np.isfinite(tape.index_price[idx])
             else tape.forward_price[idx]
         )
-        out[instrument.underlying_id] = price
-        out[symbol] = price
-    return out
+        underlying = instrument.underlying_id
+        identities_by_underlying.setdefault(underlying, set()).add(
+            (instrument.underlying_index_id, instrument.quote_currency)
+        )
+        prices_by_underlying[underlying] = price
+        prices_by_symbol[symbol] = price
+    aliases = {
+        underlying: price for underlying, price in prices_by_underlying.items()
+        if len(identities_by_underlying[underlying]) == 1
+    }
+    return {**aliases, **prices_by_symbol}
 
 
 def build_option_result(
@@ -71,7 +82,8 @@ def build_option_result(
     equity = pd.Series(
         [snap["equity"] for snap in snapshots], index=index, name="equity"
     )
-    returns = equity.pct_change().replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    returns = equity.pct_change(fill_method=None).replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    returns = returns.mask(equity.isna() | equity.shift().isna())
     if len(returns):
         returns.iloc[0] = equity.iloc[0] / account.initial_capital - 1.0
 
@@ -98,6 +110,15 @@ def build_option_result(
         index=equity.index,
         columns=[f"Close_{symbol}" for symbol in symbols],
     ).ffill()
+    unvalued_expiries = [snap["unvalued_expiries"] for snap in snapshots]
+    for stamp, unvalued in zip(index, unvalued_expiries, strict=True):
+        if unvalued:
+            closes.loc[stamp, [f"Close_{symbol}" for symbol in unvalued]] = np.nan
+    valuations = pd.DataFrame(
+        {"status": ["awaiting_expiry_settlement" if symbols else "available" for symbols in unvalued_expiries],
+         "unvalued_expiries": unvalued_expiries},
+        index=index,
+    )
     cash_report = _cash_report(snapshots, equity.index)
     marks_report = _marks_report(tape)
     greeks_report = _greeks_report(tape)
@@ -134,6 +155,8 @@ def build_option_result(
         "final_equity": float(equity.iloc[-1]),
         "reporting_currency": report_ccy,
         "data_hash": _chain_data_hash(marks_report),
+        "chain_fingerprint": tape.signature.chain_fingerprint,
+        "snapshot_quote_policy": tape.signature.snapshot_quote_policy,
         "registry_signature_hash": _stable_hash(repr(registry.signature.signature)),
         "convention_versions": sorted(
             {
@@ -170,6 +193,7 @@ def build_option_result(
             "settlements_report",
             "margin_report",
             "margin_timeline_report",
+            "valuation_status_report",
             "liquidation_report",
             "accounting_reconciliation",
             "attribution_report",
@@ -186,6 +210,8 @@ def build_option_result(
         "settlements_report": settlements_report,
         "margin_report": margin.detail_report,
         "margin_timeline_report": margin_timeline_report,
+        "valuation_status_report": valuations,
+        "option_valuation_path_complete": not any(unvalued_expiries),
         "liquidation_report": liquidation_report,
         "accounting_reconciliation": accounting_reconciliation,
         "attribution_report": attribution_report,
@@ -239,6 +265,7 @@ def attach_delta_hedge_contract(
     net_option_delta: Optional[pd.Series],
     account: AccountConfig,
     report_ccy: str,
+    conversion_rates: Mapping[str, float] | None = None,
 ) -> OptionBacktestResult:
     path_timestamps = np.array([stamp.value for stamp in result.equity.index], dtype=np.int64)
     index = _datetime_index_from_ns(path_timestamps)
@@ -247,10 +274,42 @@ def attach_delta_hedge_contract(
     closes = result.closes.copy()
     fees = result.fees.copy()
     result.metadata["option_path_method"] = "authoritative_event_snapshots"
+    instruments = registry.by_symbol
+    held = [instruments[symbol] for symbol in registry.symbols if positions[f"Position_{symbol}"].ne(0.).any()]
+    underlyings = {instrument.underlying_id for instrument in held}
+    if not held and underlying is None:
+        underlyings = {instruments[symbol].underlying_id for symbol in tape.instrument_id}
+    if len(underlyings) > 1:
+        raise OptionCapabilityError(
+            "OPTION_HEDGE_MULTIPLE_UNDERLYINGS",
+            "the single-instrument delta hedge requires one underlying across held options",
+            metadata={"underlyings": sorted(underlyings)},
+        )
+    underlying_id = next(iter(underlyings), None)
+    hedge_instruments = held or [instruments[symbol] for symbol in set(tape.instrument_id)]
+    quote_currencies = {instrument.quote_currency for instrument in hedge_instruments}
+    price_currency = getattr(hedge_policy, "underlying_price_currency", None)
+    if price_currency is None or underlying is None:
+        if len(quote_currencies) != 1:
+            raise OptionCapabilityError(
+                "OPTION_HEDGE_PRICE_CURRENCY_REQUIRED",
+                "delta hedge requires one quote currency or an explicit underlying price series with a currency",
+                metadata={"quote_currencies": sorted(quote_currencies)},
+            )
+        quote_currency, = quote_currencies
+        if price_currency is not None and price_currency != quote_currency:
+            raise OptionCapabilityError(
+                "OPTION_HEDGE_PRICE_CURRENCY_MISMATCH",
+                "the chain index price uses the option quote currency",
+            )
+        price_currency = quote_currency
+    fx_rate = _conversion_rate_to_reporting(price_currency, conversion_rates or {}, report_ccy)
     deltas = _normalize_net_delta(
         net_option_delta, result.greeks_report, positions, registry, index
     )
-    prices, underlying_source = _normalize_underlying_prices(underlying, tape, index)
+    prices, underlying_source = _normalize_underlying_prices(
+        underlying, tape, index, underlying_id=underlying_id, price_currency=price_currency,
+    )
 
     hedge = run_delta_hedge_path(
         timestamps_ns=list(path_timestamps),
@@ -260,12 +319,15 @@ def attach_delta_hedge_contract(
     )
     hedge_report = hedge.hedge_report.copy()
     hedge_report.index = index
-    cumulative_hedge = pd.Series(
-        hedge_report["cumulative_hedge_pnl"].to_numpy(dtype=np.float64),
-        index=index,
-        name="hedge_pnl",
-    )
-    combined = (option_equity + cumulative_hedge).rename("equity")
+    hedge_report["hedge_pnl_currency"] = price_currency
+    hedge_report["reporting_currency"] = report_ccy
+    hedge_report["hedge_fx_rate"] = fx_rate
+    for column in ("hedge_pnl_for_prior_move", "cumulative_hedge_pnl"):
+        converted = hedge_report[column] * fx_rate
+        if not np.isfinite(converted).all():
+            raise ValueError("hedge PnL in reporting currency must be finite")
+        hedge_report[f"{column}_reporting"] = converted
+    combined = (option_equity + hedge_report["cumulative_hedge_pnl_reporting"]).rename("equity")
     combined_returns = (
         combined.pct_change().replace([np.inf, -np.inf], np.nan).fillna(0.0)
     )
@@ -288,10 +350,17 @@ def attach_delta_hedge_contract(
     result.metadata["delta_hedge_contract"] = {
         "enabled": True,
         "underlying_source": underlying_source,
+        "underlying_id": underlying_id,
         "policy": hedge_policy.policy.value,
         "target_delta": float(hedge_policy.target_delta),
         "final_hedge_qty": float(hedge.final_hedge_qty),
-        "hedge_pnl": float(hedge.hedge_pnl),
+        "hedge_pnl": float(hedge_report["cumulative_hedge_pnl_reporting"].iloc[-1]),
+        "hedge_pnl_native": float(hedge.hedge_pnl),
+        "hedge_pnl_currency": price_currency,
+        "reporting_currency": report_ccy,
+        "hedge_fx_rate": fx_rate,
+        "hedge_fx_policy": "constant_run_rate",
+        "hedge_cost_model": "frictionless_price_overlay",
         "hedge_rebalances": int(hedge_report["should_rebalance"].sum())
         if not hedge_report.empty
         else 0,
@@ -331,55 +400,53 @@ def _normalize_net_delta(
             series.sort_index().reindex(index, method="ffill")
             .rename("net_option_delta")
         )
-    if greeks_report.empty:
-        return pd.Series(0.0, index=index, name="net_option_delta")
-    greeks = greeks_report.copy()
-    greeks["datetime"] = pd.to_datetime(
-        greeks["timestamp_ns"], utc=True
-    ).dt.tz_convert(None)
-    delta = (
-        greeks.pivot_table(
-            index="datetime",
-            columns="instrument_id",
-            values="delta",
-            aggfunc="last",
-        )
-        .reindex(index)
-        .ffill()
-    )
-    total = pd.Series(0.0, index=index, name="net_option_delta")
+    total = np.zeros(len(index))
     instruments = registry.by_symbol
+    greek_rows = greeks_report.groupby("instrument_id", sort=False).indices
     for symbol in registry.symbols:
-        pos_col = f"Position_{symbol}"
-        if pos_col not in positions or symbol not in delta:
+        units = positions[f"Position_{symbol}"].to_numpy(dtype=np.float64)
+        active = units != 0.
+        if not active.any():
             continue
-        multiplier = float(instruments[symbol].multiplier)
-        contribution = pd.Series(
-            positions[pos_col].to_numpy(dtype=np.float64)
-            * delta[symbol].fillna(0.0).to_numpy(dtype=np.float64)
-            * multiplier,
-            index=index,
-        )
-        total = total.add(contribution, fill_value=0.0)
-    return total.fillna(0.0).rename("net_option_delta")
+        rows = greeks_report.iloc[greek_rows.get(symbol, [])]
+        clocks = _datetime_index_from_ns(rows["timestamp_ns"].to_numpy(dtype=np.int64))
+        observed = pd.Series(rows["delta"].to_numpy(dtype=np.float64), index=clocks)
+        observed = observed[~observed.index.duplicated(keep="last")]
+        deltas = observed.reindex(index, method="ffill").to_numpy(dtype=np.float64)
+        missing = active & ~np.isfinite(deltas)
+        if missing.any():
+            first_missing = int(np.flatnonzero(missing)[0])
+            raise OptionCapabilityError(
+                "OPTION_HEDGE_MISSING_DELTA", f"no finite delta for held option {symbol!r}",
+                metadata={"symbol": symbol, "timestamp_ns": int(index[first_missing].value)},
+            )
+        total[active] += units[active] * deltas[active] * float(instruments[symbol].multiplier)
+    return pd.Series(total, index=index, name="net_option_delta")
 
 
 def _normalize_underlying_prices(
     underlying: Optional[pd.DataFrame | pd.Series],
     tape: PreparedOptionTape,
     index: pd.DatetimeIndex,
+    *,
+    underlying_id: str | None,
+    price_currency: str,
 ) -> tuple[pd.Series, str]:
     if underlying is None:
         tape_index = _datetime_index_from_ns(tape.timestamp_ns.astype(np.int64))
+        eligible_symbols = {
+            spec.symbol for spec in tape.registry.instruments
+            if spec.underlying_id == underlying_id and spec.quote_currency == price_currency
+        }
         base = pd.Series(
             [
-                _snapshot_underlying_price(tape, i)
+                snapshot_underlying_price(tape, i, eligible_symbols)
                 for i in range(tape.snapshot_count)
             ],
             index=tape_index,
             name="underlying_price",
         )
-        return _align_price_series(base, index), "option_chain_index_price"
+        return _align_price_series(base.dropna(), index), "option_chain_index_price"
     if isinstance(underlying, pd.Series):
         series = _coerce_series_index(underlying, "underlying_price")
         return _align_price_series(series, index), "underlying_series"
@@ -451,11 +518,13 @@ def _mark_lookup(tape: PreparedOptionTape) -> Dict[tuple[int, str], float]:
     return out
 
 
-def _snapshot_underlying_price(
-    tape: PreparedOptionTape, snapshot_idx: int
+def snapshot_underlying_price(
+    tape: PreparedOptionTape, snapshot_idx: int, eligible_symbols: set[str],
 ) -> float:
     rows = tape.snapshot_slice(snapshot_idx)
-    for idx in range(rows.start, rows.stop):
+    for idx in range(rows.stop - 1, rows.start - 1, -1):
+        if tape.instrument_id[idx] not in eligible_symbols:
+            continue
         price = (
             tape.index_price[idx]
             if np.isfinite(tape.index_price[idx])
@@ -463,7 +532,7 @@ def _snapshot_underlying_price(
         )
         if np.isfinite(price) and price > 0.0:
             return float(price)
-    raise ValueError("option tape snapshot has no finite underlying/index price")
+    return np.nan
 
 
 def _cash_report(
@@ -531,6 +600,7 @@ def _fills_report(fills_with_fees: Sequence[tuple], conversion_rates: Mapping[st
                 "effective_timestamp_ns": int(fill.timestamp),
                 "decision_timestamp_ns": fill.metadata.get("decision_timestamp_ns", int(fill.timestamp)),
                 "quote_timestamp_ns": fill.metadata.get("quote_timestamp_ns"),
+                "quote_sequence_id": fill.metadata.get("quote_sequence_id"),
                 "symbol": fill.symbol,
                 "side": fill.side.value,
                 "qty": float(fill.qty),

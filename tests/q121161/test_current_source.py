@@ -16,9 +16,12 @@ def test_exact_current_source_is_not_a_reissued_financial_or_artifact_certificat
     assert len(historical.members) == 777
     assert result["source_commit"] == guard.CURRENT_SOURCE_COMMIT
     assert result["source_commit"] != historical.source_commit
-    assert result["pair"] == {"core": "1.3.0", "native": "0.4.5"}
+    assert result["pair"] == {"core": "1.4.0", "native": "0.4.6"}
     assert historical.pair == ("1.2.1", "0.4.4")
-    assert result["members"] == 1462
+    mac_delta = json.loads((guard.ROOT / guard.MAC_SOURCE_DELTA).read_text())["approved_delta"]
+    assert result["members"] == 1491 + sum(
+        int(before is None) - int(after is None) for before, after in mac_delta.values()
+    )
     assert result["inventory_scans"] == 1
     assert not result["historical_financial_invariance_claim_reissued"]
     assert not result["native_artifacts_qualified"]
@@ -92,6 +95,24 @@ def test_current_contract_digest_cannot_be_replaced(tmp_path, monkeypatch):
     monkeypatch.setattr(guard, "ROOT", tmp_path)
     with pytest.raises(AssertionError, match="digest"):
         guard.profile()
+
+
+def test_next07_profile_rejects_modified_delta_even_with_rebased_digest(tmp_path, monkeypatch):
+    from tools.portfolio_repair_source_guard import _committed_source_hashes
+
+    release = _committed_source_hashes(guard.RELEASE_SOURCE_COMMIT, guard.SCOPES)
+    current = _committed_source_hashes(guard.NEXT07_SOURCE_COMMIT, guard.SCOPES)
+    manifest = json.loads((guard.ROOT / guard.NEXT07_SOURCE_DELTA).read_text())
+    manifest["approved_delta"].pop("src/quantbt/endpoint.py")
+    path = tmp_path / guard.NEXT07_SOURCE_DELTA
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(manifest))
+    monkeypatch.setattr(guard, "ROOT", tmp_path)
+    with pytest.raises(AssertionError, match="digest"):
+        guard._verify_next07_delta(release, current)
+    monkeypatch.setattr(guard, "NEXT07_SOURCE_DELTA_SHA256", guard.sha(path.read_bytes()))
+    with pytest.raises(AssertionError, match="missing NEXT-07 source delta"):
+        guard._verify_next07_delta(release, current)
 
 
 @pytest.mark.parametrize("field,value", [("identity", "unreviewed"),

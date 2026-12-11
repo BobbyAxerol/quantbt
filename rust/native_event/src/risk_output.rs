@@ -3,7 +3,7 @@ use pyo3::{
     prelude::*,
     types::{PyDict, PyList},
 };
-use quantbt_engine::account::risk::*;
+use quantbt_engine::account::{native_currency::split_position_key_v1, risk::*};
 
 pub(crate) fn unit_values(u: &RiskUnitReportV1) -> [Option<f64>; 8] {
     [
@@ -35,13 +35,23 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
     let d = PyDict::new(py);
     d.set_item("account", u.account.0)?;
     let positions = PyList::empty(py);
+    let sides = PyList::empty(py);
+    let mut hedge = false;
     for (i, q) in &u.position_lots {
+        let (_, instrument, side) = split_position_key_v1((u.account, *i))
+            .map_err(|err| pyo3::exceptions::PyValueError::new_err(err.to_string()))?;
+        let side = crate::financial_audit_account::hedge_audit_side(side);
+        hedge |= side.is_some();
+        sides.append(side)?;
         let row = PyList::empty(py);
-        row.append(i.0)?;
+        row.append(instrument.0)?;
         row.append(*q)?;
         positions.append(row)?;
     }
     d.set_item("position_lots", positions)?;
+    if hedge {
+        d.set_item("position_sides", sides)?;
+    }
     let exposures = PyList::empty(py);
     for (c, q) in &u.currency_exposures {
         let row = PyList::empty(py);
@@ -71,6 +81,14 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
         u.method.as_ref().map(|m| {
             if matches!(m, RiskMethodV1::TieredGross(_)) {
                 "TieredGross".to_owned()
+            } else if m.is_venue_linear() {
+                "VenueLinear".to_owned()
+            } else if m.is_binance_account() {
+                "BinanceAccount".to_owned()
+            } else if m.is_okx_account() {
+                "OkxAccount".to_owned()
+            } else if m.is_okx_options() {
+                "OkxOptions".to_owned()
             } else {
                 format!("{m:?}")
             }
@@ -80,7 +98,120 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
         d.set_item("margin_manifest_sha256", &schedule.manifest_sha256)?;
         d.set_item("margin_resolved_sha256", &schedule.resolved_sha256)?;
     }
-    if let Some(RiskMethodV1::CrossGross(id)) = &u.method {
+    if let Some(RiskMethodV1::VenueLinear(policy)) = &u.method {
+        use quantbt_engine::account::risk::RiskVenueLinearRulesV1;
+        d.set_item(
+            "venue_policy",
+            match &policy.rules {
+                RiskVenueLinearRulesV1::Binance(_) => "binance_linear_usdm_v1",
+                RiskVenueLinearRulesV1::Okx { .. } => "okx_linear_risk_unit_v1",
+            },
+        )?;
+        d.set_item("venue_source_sha256", &policy.source_sha256)?;
+        d.set_item("venue_policy_sha256", &policy.policy_sha256)?;
+        if let Some(venue) = &u.venue_linear {
+            let components = PyDict::new(py);
+            for &(name, value) in &venue.components {
+                components.set_item(name, value)?;
+            }
+            components.set_item("mark", venue.mark)?;
+            components.set_item("asset_index", venue.asset_index)?;
+            components.set_item("notional_usd", venue.notional_usd)?;
+            d.set_item("venue_components", components)?;
+        }
+    }
+    if let Some(RiskMethodV1::BinanceAccount(policy)) = &u.method {
+        let has_coin_m = policy.futures.iter().any(|row| {
+            matches!(
+                row.schedule.basis,
+                quantbt_engine::account::risk::RiskMaintenanceBasisV1::InverseSettlementNotional
+            )
+        });
+        let name = if has_coin_m {
+            "binance_account_usdm_coinm_spot_margin_v1"
+        } else {
+            "binance_account_usdm_spot_margin_v1"
+        };
+        d.set_item("venue_policy", name)?;
+        d.set_item("venue_source_sha256", &policy.source_sha256)?;
+        d.set_item("venue_policy_sha256", &policy.policy_sha256)?;
+        if let Some(venue) = &u.binance_account {
+            let components = PyDict::new(py);
+            for (name, value) in [
+                ("equity_before_open_loss_usd", venue.equity_before_open_loss),
+                ("open_loss_usd", venue.open_loss),
+                ("futures_initial_margin_usd", venue.futures_initial_margin),
+                (
+                    "futures_maintenance_margin_usd",
+                    venue.futures_maintenance_margin,
+                ),
+                ("loan_initial_margin_usd", venue.loan_initial_margin),
+                ("loan_maintenance_margin_usd", venue.loan_maintenance_margin),
+            ] {
+                components.set_item(name, value)?;
+            }
+            d.set_item("venue_components", components)?;
+        }
+    }
+    let okx = match &u.method {
+        Some(RiskMethodV1::OkxOptions(p)) => Some((
+            &p.source_sha256,
+            &p.policy_sha256,
+            "okx_derivatives_declared_stress_v1",
+            false,
+        )),
+        Some(
+            RiskMethodV1::OkxAccount(p)
+            | RiskMethodV1::OkxAccountDerivativeMr8(p)
+            | RiskMethodV1::OkxAccountAutoBorrow(p)
+            | RiskMethodV1::OkxAccountWorkingCredit(p),
+        ) => Some((
+            &p.source_sha256,
+            &p.policy_sha256,
+            "okx_account_stress_timeline_v1",
+            true,
+        )),
+        _ => None,
+    };
+    if let Some((source, policy, name, expanded)) = okx {
+        use quantbt_engine::account::risk::OKX_STRESS_COMPONENTS;
+        d.set_item("venue_policy", name)?;
+        d.set_item("venue_source_sha256", source)?;
+        d.set_item("venue_policy_sha256", policy)?;
+        if let Some(report) = &u.okx_options {
+            let components = PyDict::new(py);
+            if expanded {
+                d.set_item("grid_as_of_ns", report.grid_as_of)?;
+                components.set_item("MR8_potential_usd", report.borrow_potential)?;
+                if u.method
+                    .as_ref()
+                    .is_some_and(RiskMethodV1::uses_okx_derivative_mr8)
+                {
+                    components.set_item(
+                        "MR8_derivative_deficit_usd",
+                        report.derivative_borrow_deficit,
+                    )?;
+                }
+                components.set_item("MR8_IM_usd", report.borrow_initial)?;
+                components.set_item("MR8_MM_usd", report.borrow_maintenance)?;
+            }
+            for row in &report.units {
+                if expanded {
+                    components
+                        .set_item(format!("unit_{}_spot_in_use", row.unit_id), row.spot_in_use)?;
+                }
+                for (name, amount) in OKX_STRESS_COMPONENTS
+                    .into_iter()
+                    .zip(row.stresses)
+                    .chain([("MR7", row.reduction_floor), ("MM", row.maintenance_margin)])
+                {
+                    components.set_item(format!("unit_{}_{}_usd", row.unit_id, name), amount)?;
+                }
+            }
+            d.set_item("venue_components", components)?;
+        }
+    }
+    if let Some(id) = u.method.as_ref().and_then(RiskMethodV1::pool_id) {
         d.set_item("margin_pool_id", id)?;
         d.set_item("margin_numbers_scope", "PHYSICAL_MEMBER_BEFORE_POOLING")?;
     }
@@ -179,6 +310,20 @@ fn snapshot<'py>(py: Python<'py>, s: &RiskSnapshotV1) -> PyResult<Bound<'py, PyD
                 ("maintenance_shortfall", pool.maintenance_shortfall),
             ] {
                 row.set_item(name, value)?;
+            }
+            if !pool.scenarios.is_empty() {
+                let scenarios = PyList::empty(py);
+                for scenario in &pool.scenarios {
+                    let point = PyDict::new(py);
+                    point.set_item("scenario_id", scenario.scenario_id)?;
+                    point.set_item("nav", scenario.nav)?;
+                    point.set_item("eligible_collateral", scenario.eligible_collateral)?;
+                    point.set_item("nav_loss", scenario.nav_loss)?;
+                    point.set_item("collateral_loss", scenario.collateral_loss)?;
+                    point.set_item("loss", scenario.loss)?;
+                    scenarios.append(point)?;
+                }
+                row.set_item("scenarios", scenarios)?;
             }
             pools.append(row)?;
         }

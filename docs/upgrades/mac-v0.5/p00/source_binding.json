@@ -1,0 +1,62 @@
+{
+  "schema": "quantbt.mac.v05.p00.source_binding.v1",
+  "status": "P00_SOURCE_BOUND",
+  "approved_base_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+  "approved_base_tree": "7b3c40adaedc23e84b14f943cd4264ed461f8c3d",
+  "core_wheel_sha256": "a40506f8b6461a8dd191cb7ba9c7d5a948ab968c8ec5a8620703ef48f68e3f68",
+  "native_wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+  "native_elf_sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+  "source_map": "source_map.csv",
+  "route_map": "route_binding.csv",
+  "resolved_capabilities": "resolved_capabilities.json",
+  "bindings": [
+    {
+      "target_contract": "AlphaPortfolioSpec / QuantBTEndpoint.alpha_portfolio",
+      "existing_locators": [
+        "src/quantbt/endpoint.py:2196 QuantBTEndpoint.portfolio",
+        "src/quantbt/core/prepared_execution_v2.py:76 prepare_execution_plan_v2"
+      ],
+      "authority_owner": "MAC SDK, existing financial owner under Gate P",
+      "reuse_or_extend": "PROPOSED_P09_PLUS, reuse plan and profile resolution; standalone and conditional portfolio contracts stay separate",
+      "decision_ref": "R:11.05"
+    },
+    {
+      "target_contract": "FinancialSession / StrategyAdapter and StrategyContext",
+      "existing_locators": [
+        "src/quantbt/endpoint.py:4009 QuantBTEndpoint._run_native_event_strategy",
+        "src/quantbt/backends/_native_event_rust.py:2252 RustReactiveSessionAdapter",
+        "src/quantbt/backends/financial_order_adapter.py:196 run_native_financial_orders",
+        "src/quantbt/backends/financial_replay_adapter.py:255 run_native_financial_replay",
+        "rust/native_event/src/lib.rs:261 product_descriptor"
+      ],
+      "authority_owner": "Q121 event/session and OMA risk/clocks",
+      "reuse_or_extend": "REUSE posted native owner and observed receipts, bind ingress/retention/ABI then prove identical one-alpha path in P09",
+      "decision_ref": "R:19.01, R:24.01"
+    },
+    {
+      "target_contract": "Result views / WFO evaluator / package exports",
+      "existing_locators": [
+        "src/quantbt/core/results.py:22 BacktestResultV2",
+        "src/quantbt/metrics/reporting/public.py:28 build_completed_report",
+        "src/quantbt/optimization/evaluators/portfolio.py:13 PreparedPortfolioEvaluator",
+        "src/quantbt/backends/financial_wfo_scorer.py:51 FinancialWfoEndpointScorerV1",
+        "src/quantbt/diagnostics/regime_native_lifecycle.py:173 analyze_native_lifecycle"
+      ],
+      "authority_owner": "Execution result authority, Q121 WFO/APF, RI projections",
+      "reuse_or_extend": "REUSE completed facts and evaluator where semantics match; joint actor, alpha projection and mode parity are later gates",
+      "decision_ref": "R:21.01, R:22.01, R:23.01, R:25.01, R:26.01"
+    },
+    {
+      "target_contract": "Capital, risk and admission policies",
+      "existing_locators": [
+        "src/quantbt/api/strategy_margin.py:119 run_comparison",
+        "src/quantbt/api/portfolio_conditional.py:30 run_conditional_portfolio",
+        "src/quantbt/backends/financial_order_adapter.py:196 run_native_financial_orders",
+        "src/quantbt/planning/bar1m.py:208 prepare_bar1m_close"
+      ],
+      "authority_owner": "MAC policy intents over a single native account owner",
+      "reuse_or_extend": "P10-P11 must prove grant/recall against actual committed releases, typed simulated account facts and the same financial ledger",
+      "decision_ref": "R:12.01, R:13.01, R:19.01"
+    }
+  ]
+}

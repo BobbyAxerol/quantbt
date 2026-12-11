@@ -184,6 +184,26 @@ pub enum CarryActionV1 {
     ImportFundingWithHistoryV2(Box<super::ImportedFundingBoundaryV2>),
     ImportProductLifecycleV1(Box<super::ImportedProductLifecycleV1>),
     ImportDormantProductClaimsV1(BTreeMap<u64, crate::account::products::ProductClaimV1>),
+    FundingEntitlementBySide {
+        account: AccountId,
+        instrument: InstrumentId,
+        position_side: PositionSideV1,
+        requested_lots: i64,
+        reference: ExactDecimalV1,
+    },
+    OkxForcedRepayV1 {
+        account: AccountId,
+        collateral: Option<ResourceAmountV1>,
+        bridge: ResourceAmountV1,
+        debt: ResourceAmountV1,
+    },
+    OkxForcedRepayUplV1 {
+        account: AccountId,
+        collateral: Option<ResourceAmountV1>,
+        bridge: ResourceAmountV1,
+        debt: ResourceAmountV1,
+    },
+    ImportFundingWithProofV3(Box<super::ImportedFundingBoundaryV3>),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -258,6 +278,7 @@ pub struct BorrowStateV1 {
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FundingEntitlementV1 {
     pub account: AccountId,
+    /// The instrument element of the canonical position key; Net is unchanged.
     pub instrument: InstrumentId,
     pub lots: i64,
     pub requested_lots: i64,

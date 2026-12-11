@@ -194,7 +194,8 @@ def test_observer_on_off_keeps_walkforward_economics_identical():
     assert unprofiled.best_trial == profiled.best_trial
 
 
-def test_public_endpoint_forwards_opt_in_perf01_profile():
+@pytest.mark.parametrize("research_retention", ("none", "full_trial_ledger"))
+def test_public_endpoint_forwards_opt_in_perf01_profile(research_retention):
     endpoint = QuantBTEndpoint.walk_forward(
         strategy_class=_strategy,
         split_mode="2021-01-01",
@@ -203,7 +204,11 @@ def test_public_endpoint_forwards_opt_in_perf01_profile():
         train_window="180D",
         target_mode="signal_notional",
         optimization_mode="none",
-        optimization_config={"perf_01_profile": True},
+        optimization_config={
+            "perf_01_profile": True,
+            "research_retention": research_retention,
+            "financial_retention": "compact" if research_retention == "full_trial_ledger" else "score",
+        },
         initial_capital=20_000.0,
         alloc_per_trade=1_000.0,
         fee_rate=0.0,
@@ -215,6 +220,11 @@ def test_public_endpoint_forwards_opt_in_perf01_profile():
     assert metadata["required_computation_plan"]["optimization_mode"] == "none"
     assert metadata["perf_01_profile"]["enabled"] is True
     assert metadata["perf_01_profile"]["exclusive_stage_calls"]["prepare_validate_ingest"] >= 1
+    if research_retention == "full_trial_ledger":
+        audit = metadata["research_audit"]
+        audit.clear_materialized()
+        profile = audit.to_pandas("performance")["performance_profile"].iloc[0]
+        assert profile == metadata["perf_01_profile"]
 
 
 def test_exclusive_profiler_refuses_nested_double_counting():

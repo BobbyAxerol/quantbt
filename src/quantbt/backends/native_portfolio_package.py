@@ -201,16 +201,10 @@ def run_portfolio_target_market(
     expected = (int(template.core.bars), len(tuple(symbols)))
     if targets.shape != expected:
         raise ValueError("target_units must have shape (bars, symbols)")
-    tradable_values = (
-        np.ones(expected, dtype=np.bool_)
-        if tradable is None
-        else np.ascontiguousarray(np.asarray(tradable, dtype=np.bool_))
-    )
-    stale_values = (
-        np.zeros(expected, dtype=np.bool_)
-        if stale is None
-        else np.ascontiguousarray(np.asarray(stale, dtype=np.bool_))
-    )
+    if tradable is None:
+        tradable = np.ones(expected, dtype=np.bool_)
+    if stale is None:
+        stale = np.zeros(expected, dtype=np.bool_)
     min_qty_values = (
         np.zeros(expected[1], dtype=np.float64)
         if min_qty is None
@@ -224,8 +218,8 @@ def run_portfolio_target_market(
     request = cache.portfolio_target_market_request(
         template,
         target_units=targets,
-        tradable=tradable_values,
-        stale=stale_values,
+        tradable=tradable,
+        stale=stale,
         min_qty=min_qty_values,
         min_notional=min_notional_values,
         external_id_start=int(external_id_start),
@@ -302,16 +296,6 @@ def run_shared_portfolio_target_market(
     target_values = np.ascontiguousarray(np.asarray(targets, dtype=np.float64))
     if target_values.shape != expected:
         raise ValueError("targets must have shape (bars, symbols)")
-    tradable_values = (
-        np.ones(expected, dtype=np.bool_)
-        if tradable is None
-        else np.ascontiguousarray(np.asarray(tradable, dtype=np.bool_))
-    )
-    stale_values = (
-        np.zeros(expected, dtype=np.bool_)
-        if stale is None
-        else np.ascontiguousarray(np.asarray(stale, dtype=np.bool_))
-    )
     qty_step_values = (
         np.zeros(expected[1], dtype=np.float64)
         if qty_step is None
@@ -337,8 +321,8 @@ def run_shared_portfolio_target_market(
         targets=target_values,
         target_kind=target_kind,
         admission_policy=admission_policy,
-        tradable=tradable_values,
-        stale=stale_values,
+        tradable=tradable,
+        stale=stale,
         qty_step=qty_step_values,
         min_qty=min_qty_values,
         min_notional=min_notional_values,
