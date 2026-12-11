@@ -178,8 +178,22 @@ def observed_amend_effect(amendment, effect, *, cutoff_ns):
         return None
     if effect.filled_lots < before.filled_lots or effect.revision < before.revision:
         raise ContractError("AMEND_EFFECT_REGRESSION", "effect", "received effect regressed cumulative quantity or revision")
+    filled = int(effect.filled_lots)
+    total_at_receipt = filled + int(effect.working_lots)
+    old_total = int(before.total_lots)
+    requested_total = amendment.requested_total
+    if total_at_receipt > max(old_total, requested_total):
+        raise ContractError("AMEND_EFFECT_QUANTITY", "effect", "effect exceeds the authorized total")
+    if effect.state == "FILLED":
+        # A racing fill can finish the old order before the amendment takes effect.
+        filled_original = filled == old_total
+        filled_amended = filled == requested_total and filled > before.filled_lots
+        # OKX marks a shrink at or below cumulative fills as filled. Binance cancels it.
+        okx_shrink = context.profile.venue == "okx_swap" and requested_total <= filled < old_total
+        if not (filled_original or filled_amended or okx_shrink):
+            raise ContractError("AMEND_EFFECT_QUANTITY", "effect", "filled effect cannot finish either order size")
     if effect.state == "WORKING" and (
-        effect.revision == before.revision or effect.filled_lots + effect.working_lots != amendment.requested_total
+        effect.revision == before.revision or total_at_receipt != requested_total
     ):
         raise ContractError("AMEND_EFFECT_QUANTITY", "effect", "working effect must bind its new total and revision")
     return effect

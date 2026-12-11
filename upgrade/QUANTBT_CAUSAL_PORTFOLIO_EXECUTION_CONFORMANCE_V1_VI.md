@@ -594,3 +594,60 @@ Thu hồi **392.527.872 byte** và **17.460 inode**, giữ 67 tệp.
 [Trước sửa oracle](../.maturin/causal-execution-v18/receipts/initial.xml)
 · [Sau sửa oracle](../.maturin/causal-execution-v18/receipts/corrected.xml)
 · [Cleanup](../.maturin/causal-execution-v18/cleanup.json).
+
+### Đối chiếu event-driven với OKX và NautilusTrader · 2026-12-11
+
+**Hợp đồng đối chiếu.** Chạy `event_driven()` trên native currency
+và NautilusTrader 1.230.0 trên cùng tape L2 có delta sổ lệnh, trade
+và lệnh theo lịch. Khóa tick, lot, lượng đứng trước tại giá, giá
+limit, vai trò phí và số dư đầu phiên. Oracle Decimal kiểm từng
+fill và bút toán. Mô hình dùng `ts_init` của tape NautilusTrader
+làm mốc sàn mô phỏng có thể dùng dữ liệu. QuantBT giữ clock nhận
+của client riêng. Sàn mô phỏng có thể dùng depth từ t11, còn chiến
+lược chỉ được đọc depth khi nhận ở t13. Kiểm riêng nguồn Last,
+Mark, Index và quyền thực thi trong roster hồi quy.
+[NautilusTrader execution flow](https://nautilustrader.io/docs/latest/concepts/backtesting/execution-flow/)
+· [Clock dữ liệu](https://nautilustrader.io/docs/latest/concepts/data/)
+· [OKX algo order](https://app.okx.com/docs-v5/en/#order-book-trading-algo-trading-post-place-algo-order).
+
+| Trường hợp | Oracle và kết quả |
+|---|---|
+| TIF và quyền dùng depth | IOC 6 lot khớp **2 @100 và 3 @101**, phí **1,006**, hủy 1 lot dư. FOK 5 lot khớp đủ. Post-only đang cắt giá bị chặn và IOC sau vẫn dùng đủ 5 lot. IOC tại t8 gặp depth chưa khả dụng và khớp 0. IOC theo lịch tại t12 khớp **3 @101** ở cả hai engine. |
+| Fill quanh cancel | Với cả BUY và SELL, partial 2 lot tại t9 vẫn được ghi, cancel có hiệu lực t10, fill đến client t12 và receipt cancel đến t13. Trade sau hiệu lực cancel khớp 0. Nếu trade cùng t10, QuantBT xử lý cancel trước và khớp 0, còn NautilusTrader xử lý trade trước và khớp 2 lot. Khi timestamp bị hòa, dùng sequence nếu nguồn có ghi, hoặc giữ kết quả theo thứ tự đã giả định. |
+| FOK hụt và IOC ngay sau | FOK 6 gặp 5 lot đủ giá, cả hai hủy với fill 0. QuantBT để IOC sau khớp đủ 5 lot. NautilusTrader 1.230.0 thấy 0 lot vì trừ lượng khớp dự kiến trước khi chặn FOK thiếu size. Phép chẩn đoán riêng tắt `liquidity_consumption` và IOC NautilusTrader khớp đủ 5. Chấm ca này theo oracle bảo toàn depth trên book cố định. [OKX FOK và IOC](https://www.okx.com/en-gb/help/x-basic-order-types) · [Mã NautilusTrader 1.230.0](https://github.com/nautechsystems/nautilus_trader/blob/v1.230.0/nautilus_trader/backtest/engine.pyx). |
+| Snapshot lặp cùng mức giá và lượng | QuantBT giữ lượng đã khớp trên sổ mô phỏng, tổng fill **5 lot**. NautilusTrader làm mới lượng sau snapshot, tổng fill **10 lot**. Muốn so fill trực tiếp, hai bên cần cùng quy tắc làm mới depth. Heartbeat OKX có mảng cập nhật rỗng và sequence giữ nguyên, nên lượng trên sổ giữ nguyên. [OKX order book](https://app.okx.com/docs-v5/en/#order-book-trading-market-data-ws-order-book-channel). |
+
+**Sửa đọc receipt amend.** Với lệnh cũ 4 lot và yêu cầu giảm về 3,
+nguồn cũ có thể nhận `FILLED 2`, `FILLED 5` hoặc `CANCELED 5`.
+Adapter kiểm tổng fill và leaves theo hai lượng đã cấp quyền, kiểm
+`WORKING` theo tổng và revision mới, rồi kiểm riêng điều kiện
+`FILLED` của từng venue. Giữ được ca fill đủ 4 trước khi amend có
+hiệu lực và ca fill đủ 3 sau khi sửa. Với lệnh đã fill 2, yêu cầu
+tổng 2 và cumulative đạt 3 trước hiệu lực, OKX cho `FILLED 3`
+còn Binance USDⓈ-M cho `CANCELED` với cùng cumulative 3.
+`REQUEST_ACCEPTED` giữ nghĩa ACK và hiệu lực chỉ khả dụng từ
+receipt. [OKX amend](https://app.okx.com/docs-v5/en/#order-book-trading-trade-post-amend-order)
+· [OKX order channel](https://app.okx.com/docs-v5/en/#order-book-trading-trade-ws-order-channel)
+· [Binance USDⓈ-M modify](https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Order)
+· [Source](../src/quantbt/adapters/venue_order_effects.py).
+
+**Exit `PASS_LOCAL_SCOPED`.** Hai engine cùng đạt oracle ở **8/12
+ca**. Bốn ca còn lại tái hiện đúng các khác biệt trong bảng. Sửa
+harness tách delta L2 thành nhóm input riêng để NautilusTrader giữ
+đúng loại feed. Giữ cả lượt lỗi harness và lượt phát hiện FOK.
+Trên wheel cũ, **12/26** ca amend mới bắt được effect sai được
+nhận. Source đã sửa đạt **238/238** với đúng native ELF đã ghim,
+bao gồm 26 ca amend mới. Replay event dùng wheel đã ghim tại
+`35025c4`. Phần sửa adapter được xác nhận qua import source và
+hash ELF.
+[Replay 12 ca](../.maturin/causal-execution-v19/receipts/event-final.json)
+· [Amend trước sửa](../.maturin/causal-execution-v19/amend-authority/receipts/amend-baseline.xml)
+· [Hồi quy sau sửa](../.maturin/causal-execution-v19/amend-authority/receipts/source.xml)
+· [Hướng dẫn sử dụng](../docs/execution_validation.md#compare-event-driven-execution-on-the-same-book).
+
+Bằng chứng nghiệm thu gắn với tape và phiên bản nêu trên. Phần
+khác biệt về thứ tự khi clock hòa, làm mới depth và FOK của bản
+tham chiếu được ghi để chọn oracle cho từng kịch bản. Hai lượt
+cleanup tăng lần lượt **47.554.560** và **47.202.304 byte** trống.
+[Cleanup replay](../.maturin/causal-execution-v19/cleanup.json)
+· [Cleanup amend](../.maturin/causal-execution-v19/amend-authority/cleanup.json).

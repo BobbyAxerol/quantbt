@@ -78,6 +78,50 @@ def test_amend_acceptance_is_observed_only_after_effect_receipt():
         observed_amend_effect(request, replace(expected, request_id="different"), cutoff_ns=20)
 
 
+@pytest.mark.parametrize("venue,adapter", (
+    ("okx_swap", OKXSwapExecutionAdapter), ("binance_usdm", BinanceUsdMExecutionAdapter),
+))
+@pytest.mark.parametrize("quantity,state,filled,leaves,valid", (
+    (3, "FILLED", 3, 0, True),
+    (3, "FILLED", 4, 0, True),
+    (3, "FILLED", 2, 0, False),
+    (3, "FILLED", 5, 0, False),
+    (3, "CANCELED", 5, 0, False),
+    (3, "REJECTED", 2, 2, True),
+    (3, "REJECTED", 2, 3, False),
+    (6, "WORKING", 5, 1, True),
+    (6, "FILLED", 4, 0, True),
+    (6, "FILLED", 5, 0, False),
+    (6, "FILLED", 6, 0, True),
+))
+def test_amend_effect_conserves_old_and_new_authorized_lots(venue, adapter, quantity, state, filled, leaves, valid):
+    ctx = unit_context(venue)
+    request = adapter(ctx).amend(working(ctx), request_id="11", quantity_basis="total", quantity_lots=quantity)
+    row = effect(ctx, request_id="11", state=state, filled_lots=filled, working_lots=leaves)
+    assert observed_amend_effect(request, row, cutoff_ns=19) is None
+    if valid:
+        assert observed_amend_effect(request, row, cutoff_ns=20) == row
+    else:
+        with pytest.raises(ContractError, match="AMEND_EFFECT_QUANTITY"):
+            observed_amend_effect(request, row, cutoff_ns=20)
+
+
+@pytest.mark.parametrize("venue,adapter,terminal", (
+    ("okx_swap", OKXSwapExecutionAdapter, "FILLED"),
+    ("binance_usdm", BinanceUsdMExecutionAdapter, "CANCELED"),
+))
+@pytest.mark.parametrize("filled", (2, 3))
+def test_shrinking_to_cumulative_quantity_preserves_venue_terminal_state(venue, adapter, terminal, filled):
+    ctx = unit_context(venue)
+    request = adapter(ctx).amend(working(ctx), request_id="11", quantity_basis="total", quantity_lots=2)
+    row = effect(ctx, request_id="11", state=terminal, filled_lots=filled, working_lots=0)
+    assert observed_amend_effect(request, row, cutoff_ns=19) is None
+    assert observed_amend_effect(request, row, cutoff_ns=20) == row
+    if venue == "binance_usdm":
+        with pytest.raises(ContractError, match="AMEND_EFFECT_QUANTITY"):
+            observed_amend_effect(request, replace(row, state="FILLED"), cutoff_ns=20)
+
+
 def test_protection_refusal_does_not_retire_its_sibling_before_ack():
     ctx = unit_context()
     stop = effect(ctx, event_id="refused", venue_order_id="stop", state="REJECTED",

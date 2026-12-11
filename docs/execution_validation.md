@@ -112,14 +112,7 @@ each result so it can be reproduced on the same contract.
   beside the physical position. Keep venue margin tied to the account and
   product that actually owns it.
 
-## Compare a simulation with Paper, Demo or live evidence
-
-For engine qualification, state the execution contract and verify expected
-order effects, quantities, clocks and ledger postings with an independent
-oracle. A deterministic fixture or a trace with equivalent inputs can
-exercise the contract. Require the historical configuration and artifacts
-when reproducing a specific study. Use observed receipts from the declared
-environment when claiming execution parity with that environment.
+## Compare event-driven execution on the same book
 
 For a NautilusTrader differential, bind book type, bid and ask, tick and
 lot, order eligibility, latency, before/after fill callbacks, depth use and
@@ -129,6 +122,46 @@ sequence first exposes 97. Test both engines on the same event sequence or
 record the difference in the modeled quote tapes.
 [NautilusTrader execution flow](https://nautilustrader.io/docs/latest/concepts/backtesting/execution-flow/)
 · [Fill prices and matching](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/).
+
+1. Keep exchange event time, exchange availability and client receipt as
+   separate clocks. Compare the book eligible at order arrival and the
+   information the strategy has received at decision time. Keep the declared
+   Last, Mark or Index trigger independent of the price available for the
+   resulting order. For a trade at the same published timestamp as the
+   cancel effect, use a captured sequence if available. Otherwise record the
+   modeled precedence and test both possible orderings.
+   [OKX algo orders](https://app.okx.com/docs-v5/en/#order-book-trading-algo-trading-post-place-algo-order)
+   · [NautilusTrader data timestamps](https://nautilustrader.io/docs/latest/concepts/data/).
+2. Check a failed FOK using an IOC immediately afterward on an unchanged
+   book. With five lots available and FOK size six, expect zero FOK fills
+   and five lots available for the IOC. NautilusTrader 1.230.0 with
+   liquidity consumption enabled consumes the five provisional lots in
+   this fixture before canceling the FOK, so use the quantity and fee
+   oracle for that case. In a separate snapshot test, both simulators'
+   results depend on their policy for replenishing simulated liquidity.
+   Record the policy and keep a sequence heartbeat with empty depth
+   updates separate from a book refresh.
+   [OKX IOC and FOK](https://www.okx.com/en-gb/help/x-basic-order-types)
+   · [OKX order book sequence](https://app.okx.com/docs-v5/en/#order-book-trading-market-data-ws-order-book-channel)
+   · [Event replay](../upgrade/QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#đối-chiếu-event-driven-với-okx-và-nautilustrader--2026-12-11).
+3. Bind amend effects to the exact request and order. OKX `newSz` is a
+   total. A shrink to or below the already filled size can produce
+   `FILLED` on OKX and `CANCELED` on Binance USDⓈ-M. Use cumulative
+   execution size for the fill total, keep the latest trade size separate,
+   and check the old and requested totals when fills race the amendment.
+   Apply the received effect when its receipt is eligible.
+   [OKX amend](https://app.okx.com/docs-v5/en/#order-book-trading-trade-post-amend-order)
+   · [OKX order channel](https://app.okx.com/docs-v5/en/#order-book-trading-trade-ws-order-channel)
+   · [Binance USDⓈ-M Modify Order](https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Order).
+
+## Compare a simulation with Paper, Demo or live evidence
+
+For engine qualification, state the execution contract and verify expected
+order effects, quantities, clocks and ledger postings with an independent
+oracle. A deterministic fixture or a trace with equivalent inputs can
+exercise the contract. Require the historical configuration and artifacts
+when reproducing a specific study. Use observed receipts from the declared
+environment when claiming execution parity with that environment.
 
 Use the same intent, profile and entitlement cutoffs. Preserve source
 market data, order effects and execution receipts separately. Compare the

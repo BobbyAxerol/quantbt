@@ -91960,3 +91960,45 @@ mục khác trong unified plan của MAC.
   bằng chứng trước sửa và oracle.
   [Inventory](../.maturin/causal-execution-v18/inventory.json)
   · [Cleanup](../.maturin/causal-execution-v18/cleanup.json).
+
+#### P0 · Đối chiếu event-driven và xác thực amend · 2026-12-11
+
+Tiếp nối nền `35025c443a5a` để kiểm hợp đồng event-driven của Q121
+và cách đọc hiệu lực lệnh của OMA. Q121 giữ matcher và ledger.
+OMA giữ ngữ nghĩa hiệu lực lệnh theo venue cùng clock ở adapter.
+Điểm giao file với năm nhánh đã đối chiếu là một mục khác trong
+unified plan của MAC.
+[Guide và oracle theo từng ca](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#đối-chiếu-event-driven-với-okx-và-nautilustrader--2026-12-11)
+· [Mốc nhánh](../.maturin/causal-execution-v19/receipts/owner-checkpoints.txt)
+· [Đối chiếu file](../.maturin/causal-execution-v19/receipts/peer-path-overlap.txt).
+
+- **Clock và ledger.** Route public `event_driven()` với native
+  currency đi qua cùng tape L2 và trade như NautilusTrader 1.230.0.
+  Oracle kiểm fill, phí, cash, vị thế, quyền dùng depth, TIF và
+  biên cancel ở cả hai phía. **8/12 ca** khớp kinh tế. Bốn ca sai
+  biệt đã tái hiện gồm hai ca thứ tự khi trade trùng clock cancel,
+  một ca snapshot lặp và một ca FOK hụt làm mất depth trong
+  NautilusTrader. Dùng oracle OKX và bảo toàn lượng trên sổ cố định
+  cho FOK. Các hợp đồng làm mới depth và tie giữ theo từng mô hình.
+  [Replay và từng receipt](../.maturin/causal-execution-v19/receipts/event-final.json).
+- **Adapter amend.** `observed_amend_effect()` ràng buộc lượng
+  đã fill và còn làm việc với tổng gốc và tổng yêu cầu theo profile.
+  Kiểm terminal, revision và clock nhận. Tái hiện **12 effect sai
+  trong 26 ca mới** trên wheel nền. Hợp đồng shrink đã đối chiếu
+  với OKX và Binance USDⓈ-M. Các ca fill cũ đến trước hiệu lực
+  amend được giữ, đồng thời chặn báo hết khi mới chỉ fill một phần.
+  [Bảng nguồn chính sách](../.maturin/causal-execution-v19/receipts/policy-references.json)
+  · [Oracle amend](../tests/q12116/test_venue_order_effects.py).
+- **Exit `PASS_LOCAL_SCOPED`.** **238/238** trên source adapter
+  với ELF `19792fc2926f`. Replay matcher dùng artifact nền đã
+  ghim. Hồ sơ giữ hash, source import, đợt tái hiện, JUnit và
+  cleanup. Kết quả gắn với fixture L2 và hồ sơ chính sách được dùng.
+  Hosted CI và phát hành đang tạm dừng.
+  [Biên nhận adapter](../.maturin/causal-execution-v19/amend-authority/review.json).
+- Một worker, 3 CPU và 8 GiB RAM, ngân sách mỗi lượt 360 giây
+  và 256 MiB tăng thêm, dự phòng 5 GiB và 100.000 inode. Đã thu
+  hồi hai install scratch, tăng lần lượt **47.554.560** và
+  **47.202.304 byte** trống. Kiểm hash artifact và log sau cleanup.
+  [Inventory](../.maturin/causal-execution-v19/inventory.json)
+  · [Cleanup replay](../.maturin/causal-execution-v19/cleanup.json)
+  · [Cleanup amend](../.maturin/causal-execution-v19/amend-authority/cleanup.json).
