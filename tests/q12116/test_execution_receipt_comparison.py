@@ -122,3 +122,33 @@ def test_matching_captures_cannot_book_the_same_funding_bill_revision_twice():
     report = _compare(model, observed)
     assert report["status"] == "MATCH_NORMALIZED_CAPTURE"
     assert (report["expected_events"], report["observed_events"]) == (9, 9)
+
+
+def test_funding_correction_must_refer_to_the_same_logical_bill():
+    model = _capture()
+    first = model["events"][-2]
+    second = deepcopy(first)
+    second.update(key="next-fixing", source_id="next-fixing", economic_at=9, available_at=9,
+                  received_at=9, receive_sequence=8)
+    second["facts"].update(bill_id="501", fixing_at=8)
+    correction = deepcopy(first)
+    correction.update(key="funding-correction", source_id="funding-correction", economic_at=10,
+                      available_at=10, received_at=10, receive_sequence=9)
+    correction["facts"].update(revision=1, amount_counts={"USDT": 1})
+    model["events"][-1].update(economic_at=11, available_at=11, received_at=11, receive_sequence=10)
+    model["events"][-1:-1] = [second, correction]
+
+    observed = deepcopy(model)
+    observed["source"] = "paper"
+    aliases = {"500": "paper-initial", "501": "paper-next"}
+    for event in observed["events"]:
+        if event["kind"] == "funding":
+            event["facts"]["bill_id"] = aliases[event["facts"]["bill_id"]]
+    assert _compare(model, observed)["status"] == "MATCH_NORMALIZED_CAPTURE"
+
+    # The visible amounts, clocks and terminal snapshot still agree.
+    observed["events"][-2]["facts"]["bill_id"] = aliases["501"]
+    result = _compare(model, observed)
+    assert result["status"] == "DIVERGENCE"
+    assert result["expected"]["funding_bill_key"] == "funding"
+    assert result["observed"]["funding_bill_key"] == "next-fixing"

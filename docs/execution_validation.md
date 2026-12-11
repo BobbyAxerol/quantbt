@@ -112,7 +112,10 @@ single instrument per capture with a stable logical event `key` and
 IDs as text in `source_id`, `order_id`, `trade_id` and `bill_id`. Each funding
 bill and revision identifies one posting in the capture. Preserve the
 original `source_id` for an exact redelivery. Use a distinct revision for
-a correction. Provide economic, availability, receive and delivery sequence fields. Amounts, lots
+a correction. The comparator binds funding revisions to the first
+captured logical event for their bill. Include the original bill when the
+qualification covers corrections to funding booked before the capture.
+Provide economic, availability, receive and delivery sequence fields. Amounts, lots
 and price ticks are integers in the declared units. Keep order flags such as reduce-only
 as JSON booleans. Put opening, reconnect
 and terminal `cash_counts`, `position_lots` and `working_orders` into their

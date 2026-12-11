@@ -133,11 +133,14 @@ def _capture(value, raw_hash):
     return timeline
 
 
-def _normalized(row):
+def _normalized(row, funding_bill_keys):
     # Keep physical venue IDs in the source packet. Match the logical event
     # identity across runs, with chronological and economic fields intact.
     output = {name: row[name] for name in ("key", "kind", "economic_at", "available_at", "received_at")}
     output["facts"] = {key: val for key, val in row["facts"].items() if key not in ("order_id", "trade_id", "bill_id")}
+    if row["kind"] == "funding":
+        # Link every revision to the same logical first receipt across physical IDs.
+        output["funding_bill_key"] = funding_bill_keys.setdefault(row["facts"]["bill_id"], row["key"])
     return output
 
 
@@ -149,8 +152,9 @@ def compare(expected, observed, *, expected_raw_sha256, observed_raw_sha256):
                     if expected["profile"][key] != observed["profile"][key])}
     result = {"expected_source": expected["source"], "observed_source": observed["source"],
               "expected_events": len(left), "observed_events": len(right)}
+    left_bill_keys, right_bill_keys = {}, {}
     for index, (one, two) in enumerate(zip(left, right)):
-        one, two = _normalized(one), _normalized(two)
+        one, two = _normalized(one, left_bill_keys), _normalized(two, right_bill_keys)
         # Preserve JSON scalar types, including nested terms and snapshots.
         if json.dumps(one, sort_keys=True) != json.dumps(two, sort_keys=True):
             return result | {"status": "DIVERGENCE", "index": index, "expected": one, "observed": two}
