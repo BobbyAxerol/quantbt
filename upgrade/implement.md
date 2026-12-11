@@ -87757,6 +87757,28 @@ với roster đã cập nhật.
 · [QMS lần đầu](https://github.com/BobbyAxerol/quantbt/actions/runs/48664559151)
 · [Receipt QMS local](../.maturin/mac-v05/gate-s/release-c-qms-paired/receipt.json).
 
+**C đã tích hợp. D · `PAUSED_BY_MAINTAINER` · 2026-12-11 UTC.** PR #77 vào
+dev đạt 27/27. PR #78 lên main đạt 33/33. Core và Native push đạt 6/6
+trên `d773e23a201dc73200d571c68070e74eff8679bf`, tree
+`047197ffb63cdd3d3b78787672bf421d7c138e51`. Cặp wheel trực tiếp
+và wheel dựng từ sdist đạt 1.473 ca trên mỗi vai trò. Chứng nhận
+tag `v1.4.0` đạt 4/4, gồm 228 shard trên CPython 3.12.
+Native `0.4.6` đã có ba wheel công khai với SHA-256 khớp artifact
+chứng nhận. Lần upload đầu gặp Rekor HTTP 500, lần chạy lại riêng
+job upload đã thành công. [PR #77](https://github.com/BobbyAxerol/quantbt/pull/77)
+· [PR #78](https://github.com/BobbyAxerol/quantbt/pull/78)
+· [Chứng nhận tag](https://github.com/BobbyAxerol/quantbt/actions/runs/48720527760)
+· [Native trên PyPI](https://pypi.org/project/quantbt-native/0.4.6/).
+
+**Điểm tiếp tục.** Theo yêu cầu Bobby, đã hủy workflow publish core.
+CPython 3.11 đạt 220 shard và 268 ca archive. Log dừng của 3.12 và
+3.13 được giữ, hai hàng này vẫn chờ kết quả. Core `1.4.0` chưa có
+trên PyPI. E chưa chạy. GitHub Release và tag đã có từ trước.
+Khi mở lại, dùng đúng SHA/tree, log và hash đã niêm phong. Chạy lại
+phần chịu ảnh hưởng nếu giả định hoặc nguồn thay đổi.
+[Workflow core đã dừng](https://github.com/BobbyAxerol/quantbt/actions/runs/48740663535)
+· [Biên nhận và manifest local](../.maturin/mac-v05/gate-s/release-hold/receipt.json).
+
 <a id="mac-v05-gate-p-p09-p14-approval"></a>
 
 ### Gói duyệt Gate P và P09–P14 · `mac-v05-p09-p14-pre-ci`
