@@ -169,3 +169,37 @@ chịu ảnh hưởng. Giữ biên nhận của lượt fixture dùng nhãn chư
 [JUnit với ELF](../.maturin/backtest-execution-audit/aud-02-stop-path/receipts/matching-installed-elf.xml)
 · [JUnit Python thuần](../.maturin/backtest-execution-audit/aud-02-stop-path/receipts/matching-python.xml)
 · [Cleanup](../.maturin/backtest-execution-audit/aud-02-stop-path/cleanup.json).
+
+## AUD-03 · Funding, margin và sổ tiền
+
+Native currency `fill_replay()` đạt **36/36** oracle Decimal
+với vị thế 3 hoặc 5 lot tại fixing, rate **−2%, 0%, +1%**
+và receipt trước hoặc sau khi giảm hết vị thế. Đối chiếu
+fill, bút toán funding có dấu, outcome và NAV. Khi rate +1%,
+ca fixing 3 lot chốt NAV **1.047**, ca fixing 5 lot chốt
+**1.045**. Dời receipt giữ nguyên số tiền đã ghi sổ tại cùng
+cutoff đủ nhận. Giá tham chiếu, lot và entitlement qua
+lịch đã ghi trong từng ca. [Oracle Decimal](../.maturin/backtest-execution-audit/aud-03-funding-ledger/receipts/funding-matrix.json)
+· [Quy tắc funding OKX](https://www.okx.com/help/perps-funding-fee-mechanism).
+
+**AUD-03.1 · Q121.** Ba ca fee-affordability còn gọi V3 đã
+retire. Đổi đúng ba ca sang public V4 với Open xác minh,
+giữ short 190 @100, thoát tại Open **90**, phí thoát
+**6,84** và NAV **21.885,56**. Kiểm static Python, callback
+Python và static Rust. Phép đối chứng thiếu capability của
+delayed BAR1M dùng đúng native phát hành **0.4.5** đã cài.
+Phần này cập nhật roster, giữ nguyên runtime.
+[Test V4](../tests/native_event/test_reduce_only_margin_release.py)
+· [Ba ca V4](../.maturin/backtest-execution-audit/aud-03-funding-ledger/receipts/v4-approval.xml)
+· [Đối chứng 0.4.5](../.maturin/backtest-execution-audit/aud-03-funding-ledger/receipts/released-native.xml).
+
+**Lượt đầu AUD-03 `PASS_LOCAL_SCOPED`.** Giữ **497 ca đạt**
+trên source và native ứng viên từ lượt đầu, kèm đúng ba
+lỗi roster V3. Dùng kết quả của ba ca V4 và một ca native
+0.4.5 ở hai lượt riêng để đóng các hàng đó. Phạm vi gồm
+reserve, hedge theo side, funding trong pool, account
+correction, thanh lý, restore và readback. Các profile
+kết hợp package và options tiếp tục ở AUD-04. Thu hồi
+**48.848.896 byte**. [Biên nhận](../.maturin/backtest-execution-audit/aud-03-funding-ledger/review.json)
+· [Log nguyên trạng](../.maturin/backtest-execution-audit/aud-03-funding-ledger/receipts/financial-regression.xml)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-03-funding-ledger/cleanup.json).

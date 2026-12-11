@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quantbt import OrderCommand, OrderSide, OrderType, TimeInForce
+from quantbt import ChronologicalOHLCV1, OrderCommand, OrderSide, OrderType, QuantBTEndpoint, TimeInForce
 from quantbt.backends.native_event import NativeEventBackend, NativeEventConfig
 from quantbt.core.event import _event_margin_allows_fill
 from quantbt.core.schema import AccountConfig
@@ -66,11 +66,25 @@ def test_non_reduce_only_increase_reversal_and_legacy_reduction_keep_original_ga
     assert result.equity.iloc[-1]==pytest.approx(18092.4)
 
 
-@pytest.mark.parametrize('kind',['numba','callback_python','rust'])
+@pytest.mark.parametrize("kind", ("static_python", "callback_python", "static_rust"))
 def test_fee_affordability_uses_actual_fill_price_equity(kind):
     frame,commands=scenario(open_price=90.)
-    result=execute(kind,frame,commands,execution_contract='event_lifecycle_v3_next_open')
+    openings = (frame.index - pd.Timedelta("30min")).as_unit("ns")
+    callback = kind == "callback_python"
+    endpoint = QuantBTEndpoint.event_driven_chronological(
+        chronology=ChronologicalOHLCV1(tuple(openings.asi8), "OHLC"),
+        input_mode="strategy" if callback else "orders",
+        backend="rust" if kind == "static_rust" else "python",
+        initial_capital=20_000., leverage=1., fee_rate=.0004, use_funding=False, profile="audit",
+    )
+    if callback:
+        schedule = {i: [replace(command, timestamp=frame.index[i])] for i, command in enumerate(commands)}
+        inputs = {"strategy": ScheduledCommandStrategy(schedule)}
+    else:
+        inputs = {"order_commands": commands}
+    result = endpoint.simulate(data=frame, symbols=["BTC"], **inputs)
     assert len(result.fills)==2 and result.fills[-1].price==pytest.approx(90.)
+    assert result.fills[-1].fee == pytest.approx(6.84)
     assert result.positions.iloc[-1,0]==pytest.approx(0.)
     assert result.equity.iloc[-1]==pytest.approx(20000.-7.6+1900.-6.84)
 

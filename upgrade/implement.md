@@ -92092,3 +92092,23 @@ algo và structured qua AUD-04. Mở lại hàng matching tương ứng
 khi oracle ledger ở AUD-03 hoặc kết quả cài mới thay đổi.
 [Biên nhận](../.maturin/backtest-execution-audit/aud-02-stop-path/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit/aud-02-stop-path/cleanup.json).
+
+### AUD-03 · Funding, risk và roster V4
+
+Q121 và OMA kiểm funding, phí, reserve, margin, hedge,
+closeout và restore trên nền `1b31807`. **36/36** ca
+funding ở ledger gốc và outcome giữ đúng entitlement
+và số tiền theo dấu. Lượt hồi quy có **497 ca đạt**,
+ba ca fee-affordability gọi V3 đã retire và một ca đòi
+native phát hành. Chuyển ba ca sang public V4, đạt
+**3/3** với fill **190 @90**, phí thoát **6,84**, NAV
+**21.885,56**. Ca phát hành đạt **1/1** trên
+ELF **0.4.5**, chặn delayed BAR1M trước native owner.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-03--funding-margin-và-sổ-tiền)
+· [Biên nhận đúng phiên bản](../.maturin/backtest-execution-audit/aud-03-funding-ledger/review.json).
+
+Lượt đầu đạt `PASS_LOCAL_SCOPED`. Một worker, 3 CPU,
+8 GiB RAM, trần 512 MiB cùng dự phòng 5 GiB/100.000 inode.
+Thu hồi **48.848.896 byte**, kiểm hash 33 tệp. Kinh tế
+của các sản phẩm và portfolio kết hợp tiếp tục ở AUD-04.
+[Cleanup](../.maturin/backtest-execution-audit/aud-03-funding-ledger/cleanup.json).
