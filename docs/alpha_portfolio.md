@@ -132,3 +132,27 @@ exact prior core and companion pair together and use that release's
 endpoint and checkpoint contract. Keep the source market inputs and
 recorded run identifiers to reproduce results across versions.
 [Release and rollback plan](../upgrade/implement.md#mac-v05-p14)
+
+## Allocate virtual targets on one instrument
+
+`quantbt.alpha_portfolio.netted_intents.NettedAlphaIntentsV1` is an explicit
+actor for `event_driven(accounting_backend="native_currency_v1", backend="rust")`.
+Bind it to the native financial request, one linear quote-settled NET
+instrument and declared target batches. Each batch has an exact decision
+slot, a received transfer reference, an execution limit and a lifetime.
+
+The actor matches opposing virtual deltas internally in stable alpha-ID
+order. Every internal transfer has zero physical volume and fee. Only the net
+delta enters the native matcher. A sign flip reduces first and waits for
+the terminal receipt before opening the other side. If the reduction is
+partial, a later batch can replan from the received position. Native fill
+receipts allocate external lots and signed quote fees once. The gross lot
+guard covers intermediate virtual positions and the final target.
+
+Read `accounts` for virtual lots, gross PnL at a named mark and quote-native
+fees. The native result owns cash, margin and portfolio NAV. The actor's
+explicit checkpoint state pairs with the existing native stream. This scope
+covers one cohort, fixed instrument units and one settlement currency.
+Overlapping ownership by independent actors in `alpha_portfolio()` requires
+a joint allocation contract. Virtual funding and liquidation attribution have
+their own evidence gates.

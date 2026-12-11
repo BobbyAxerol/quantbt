@@ -41,8 +41,14 @@ pub struct CapitalResourceSnapshotV1 {
 pub struct ReceivedCapitalResourcesV1 {
     pub exposed_instruments: Vec<u32>,
     pub unacknowledged_orders: Vec<u64>,
+    pub nav: Option<f64>,
     pub margin: Option<f64>,
     pub headroom: Option<f64>,
+}
+
+struct ReceivedAmounts {
+    nav: Option<f64>,
+    gross: Option<(f64, f64, f64)>,
 }
 
 fn gross_amounts(unit: &RiskUnitReportV1) -> Option<(f64, f64, f64)> {
@@ -310,7 +316,8 @@ impl CarrySessionV1 {
                 | OrderCommandKindV1::Amend { order_id, .. } => *order_id,
             })
             .collect();
-        let amounts = self.received_capital_risk(orders, template, at);
+        let amounts = self.received_capital_amounts(orders, template, at);
+        let gross = amounts.as_ref().and_then(|value| value.gross);
         ReceivedCapitalResourcesV1 {
             exposed_instruments: orders
                 .received
@@ -319,20 +326,22 @@ impl CarrySessionV1 {
                 .filter_map(|((_, instrument), &lots)| (lots != 0).then_some(instrument.0))
                 .collect(),
             unacknowledged_orders: pending.into_iter().collect(),
-            margin: amounts.map(|(_, initial, maintenance)| initial.max(maintenance)),
-            headroom: amounts
+            nav: amounts.and_then(|value| value.nav),
+            margin: gross.map(|(_, initial, maintenance)| initial.max(maintenance)),
+            headroom: gross
                 .map(|(collateral, initial, maintenance)| collateral - initial.max(maintenance))
                 .filter(|value| value.is_finite()),
         }
     }
 
-    fn received_capital_risk(
+    fn received_capital_amounts(
         &self,
         orders: &OrderExecutionStateV1,
         template: &RiskRequestV1,
         at: i64,
-    ) -> Option<(f64, f64, f64)> {
+    ) -> Option<ReceivedAmounts> {
         let mut frame = orders.package_client_display_frame.clone()?;
+        frame.as_of = at;
         // Retain the newest dispatched vintage per input, among sources known
         // to the current client wake. Receipt order alone can regress a mark.
         let mut prices = BTreeMap::new();
@@ -391,8 +400,6 @@ impl CarrySessionV1 {
             };
             *slots.get_mut(key as usize)? = Some(price);
         }
-        let mut request = order_risk_request(template, at).ok()?;
-        request.frame = Self::project_live_risk_frame_v2(&template.frame, &frame, at).ok()?;
         let snapshot = orders
             .received
             .valuation_snapshot(&orders.received_opening, &self.account.plan)
@@ -403,10 +410,23 @@ impl CarrySessionV1 {
             orders.received.as_of,
         )
         .ok()?;
-        let risk = view.actual_risk(&request, &BTreeSet::new()).ok()?;
-        let [unit] = risk.units.as_slice() else {
-            return None;
-        };
-        gross_amounts(unit)
+        let risk = (|| {
+            let mut request = order_risk_request(template, at).ok()?;
+            request.frame = Self::project_live_risk_frame_v2(&template.frame, &frame, at).ok()?;
+            view.actual_risk(&request, &BTreeSet::new()).ok()
+        })();
+        let unit = risk
+            .as_ref()
+            .and_then(|snapshot| match snapshot.units.as_slice() {
+                [unit] => Some(unit),
+                _ => None,
+            });
+        Some(ReceivedAmounts {
+            nav: unit
+                .and_then(|unit| unit.nav)
+                .or_else(|| view.nav(&frame).ok().flatten())
+                .filter(|value| value.is_finite()),
+            gross: unit.and_then(gross_amounts),
+        })
     }
 }

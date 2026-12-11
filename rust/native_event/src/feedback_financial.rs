@@ -142,6 +142,7 @@ impl FinancialFeedbackOwner {
             let received = PyDict::new(py);
             received.set_item("exposed_instruments", known.exposed_instruments)?;
             received.set_item("unacknowledged_orders", known.unacknowledged_orders)?;
+            received.set_item("nav", known.nav)?;
             received.set_item("margin", known.margin)?;
             received.set_item("headroom", known.headroom)?;
             out.set_item("received_policy", received)?;

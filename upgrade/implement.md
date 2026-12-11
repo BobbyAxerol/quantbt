@@ -91463,3 +91463,18 @@ gói. So lại import origin trong tiến trình mới cho từng vai trò.
 · [Cleanup](../.maturin/causal-execution/cleanup.json)
 · [TS 21 ca](../.maturin/causal-execution/audits/installed-direct/ts.json)
 · [Oracle tại engine](../.maturin/causal-execution/audits/installed-direct/engine-witness.json).
+
+### P0 tiếp nối · BB causal session, netting và hiệu lực venue
+
+Goal local kế thừa G0–G5 và biên nhận `e9add42`. SHA mở lượt
+`c550f39`. Các sửa đổi đi qua owner native hiện hành. Dùng các phép đổi
+suffix sau cutoff, đối chứng giá/lot bằng số hữu tỉ, hoán vị order,
+phản chứng khi ACK đến muộn và cold resume. CI và công bố đang tạm dừng.
+[Guide và sổ nợ](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md).
+
+| Phần | Owner và exit |
+|---|---|
+| S01/E01/E04 BB | Q121 owner công bố NAV của bản chiếu đã nhận. Adapter BB có version riêng dùng signal đóng, quote/trade và receipt native. Chốt cùng số lot khi đổi NAV/volume đến muộn, fallback chỉ từ phần dư đã xác nhận hủy, protection theo vị thế đã khớp. |
+| N01/N02 | MAC lập mục tiêu virtual, giao dịch delta vật lý trong một NETTING account. Chiều đảo giảm vị thế cũ trước, ghi internal cross và partial allocation đúng trạng thái đã nhận. Sổ native giữ quyền cash/margin. |
+| A06/A09/A13 | OMA/TS xác minh rule và fixture cùng clock cho reserve, total/leaves và ACK theo từng lệnh. Gắn trạng thái native hoặc receipt quan sát được trước khi kết luận effect. |
+| D01–D04 và G4/G5 | Chạy các ca causal/matching và ledger chịu ảnh hưởng trên candidate đã ghim, thêm đối chứng Nautilus ở semantics chung. Phạm vi lịch sử dài và paper/live cần chứng cứ rõ nguồn và cùng profile. Giữ SHA/tree, failed receipts, budget và cleanup. |

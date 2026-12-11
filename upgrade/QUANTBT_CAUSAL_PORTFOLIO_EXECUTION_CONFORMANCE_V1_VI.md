@@ -68,3 +68,50 @@ origin, exact wheel/ELF, roster, JUnit và hash sau cleanup. Lưu nguồn, gói
 audit, exact artifacts, kết quả thành công và lỗi. Chỉ loại scratch tái tạo
 được đã kiểm tra không còn process sử dụng. Danh sách file và số byte
 thu hồi nằm ở biên nhận unified plan.
+
+## Lượt tiếp nối với native intents
+
+Lượt này kế thừa baseline `c550f39`. Hành vi alpha mới được khai báo bằng
+`quantbt.bb_native_intents.v1`. Cùng một owner native định giá, admission,
+khớp và ghi cash. Notebook hoặc adapter gọi signal của BB qua
+[`bind_frozen_bb_signals`](bb_frozen_signals.py) rồi chạy
+[`BBNativeIntents`](causal_bb_session.py). Cả hai SHA của code signal và
+params frozen phải khớp. Signal 1h chỉ sẵn sàng khi cả prefix cần dùng đã
+nhận đủ. Close label và nhận muộn được ghi riêng.
+
+```python
+from upgrade.causal_bb_session import BBNativeIntents, BBExecution
+
+actor = BBNativeIntents(markets, BBExecution())
+with actor.open(financial_request) as owner:
+    while actor.advance(owner) is not None:
+        pass
+    result = owner.result(finalize=True)
+```
+
+`markets` khai báo symbol native, price tick, số base unit trên lot,
+weight và các tín hiệu, BBO, Last, turnover phút đã FINAL. Cần khớp exact
+định nghĩa instrument của request. `financial_request` mang mark, funding,
+risk, phí, lịch callback và cơ hội khớp ở clock tương ứng. Feed timestamp
+độc lập tới cùng nanosecond với callback được đọc ở wake sau. Trường price
+collar do BBO và lịch phút đã nhận đủ xác định. Full volume của phút đang
+mở không tham gia. Giá khớp thực do native opportunity quyết định.
+
+| Hàng | Exit local và điều kiện tiếp theo |
+|---|---|
+| S01/S02 | Mark của B làm NAV thực thành 22.000 trước khi client nhận tin. Tại cùng quyết định, BB vẫn dùng NAV đã nhận 20.000 và đặt 20 lot cho A. Ca alpha frozen tạo signal thật trên 260 nến tổng hợp. Đổi cả hậu đoạn và đổi nhãn Open/Close tương đương giữ đúng prefix, cả khi một bar cũ đến muộn. |
+| E01/E02/E04–06/E08 | Long/short timeout gửi IOC sau hiệu lực hủy và lượng đã nhận. Fill 10 lot trước ACK giảm fallback từ 80 còn 70. Liquidity đến sau IOC không được sử dụng. Protection dùng chỉ báo đã nhận sau fill, giữ touch đã quan sát trước khi giá quay lại. Các ca trước và sau cold restore dùng cùng native cash/position. Adaptive slice giữ residual và tôn trọng lịch từng child. |
+| N01/N02 | [Actor netting](../src/quantbt/alpha_portfolio/netted_intents.py) chạy trong native financial strategy. Case `+12k/−8k/+4k` thật sự mở net `+8k`, giảm `8k` rồi mở `−4k` khi nhận terminal. Partial giữ exposures chưa hoàn tất. Internal cross có price và owner, giữ conservation, không sinh volume hoặc phí sàn. Một cohort cùng instrument giữ phạm vi cố định, chưa cấp quyền trùng symbol cho các actor độc lập của MAC. |
+| A09 | OKX SWAP net cross USDT dùng preflight theo mark, net IM, order loss và fee allowance đã khai báo. Hai BUY 4 @80 và 4 @85 trên equity 100 ở 5x cho IM 132. Batch ngăn lệnh thứ hai dùng lại phần hạn mức của lệnh thứ nhất. Admission và posting sau đó vẫn do native quyết định. [OKX margin](https://www.okx.com/en-ae/help/futures-margin-calculation-rules) |
+| A13 | OKX `newSz` và Binance `quantity` mang tổng size. Với partial 2/4, total 2 khác leaves 2. Oracle dùng cumulative tại effect để chấm `FILLED` ở OKX và `CANCELED` ở Binance trong ca total đã đạt. Giữ request ID riêng, hiệu lực chỉ hiện ở đúng receipt. Các áp dụng cần sổ thật giữ price/queue và filter theo profile. [OKX amend](https://app.okx.com/docs-v5/en/#order-book-trading-trade-post-amend-order) · [Binance modify](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-order-trade) |
+| A06 | Bộ đọc effect của hai leg giữ `AWAITING_SIBLING_EFFECT` cho tới khi có ACK hủy thật. Tape g97 trong gói TS ghi refusal 51280, hủy TP đã ACK và nhả reserve. Fixture có kiểm late fill, cumulative overfill, retry, source revision và các thứ tự nạp input. Receipt g97 đầy đủ vẫn cần để đối chiếu clock từng leg và reconnect. |
+| A16/T04/F01 | Guard cờ dữ liệu và xung đột lịch đã được mở rộng ra đường compatibility. Intrabar reference/Numba/Rust với `use_funding=False` và tape đã chứa funding giữ NAV 1.000. Lượt funding bật đúng fixture trừ 1 và để NAV 999. Tape đầu vào giữ nguyên schedule cho các lượt bật. |
+
+G4 mở đối với replay BB đủ kỳ và parity các preset. Thành phần execution mới
+dùng passive GTC, fallback giới hạn IOC, phí và khả năng khớp từ native.
+Lịch 1m, cơ hội khớp và data HMD/venue cần riêng cho lần replay tài chính.
+G5 còn cần export gốc có channel, exact revision, economics và receipt của
+từng order/fill, fee, balance, funding, trạng thái reconnect và provenance
+profile. Chứng nhận live/paper cần so đúng quyền khớp, margin và posting trên
+cùng input. Native transfer dùng giá tham chiếu khai báo. Funding và thanh
+lý theo từng virtual sleeve cùng instrument còn điều kiện nghiệm thu riêng.
