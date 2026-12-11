@@ -324,3 +324,60 @@ còn phải đối chiếu chuỗi gốc của đúng profile, gồm order/effec
 ACK/amend/cancel, fill, fee/bill và snapshot đầu/reconnect/cuối.
 G5 vẫn `OPEN_RAW_LIFECYCLE`. [Cleanup](../.maturin/causal-execution-v12/cleanup.json)
 · [Đối chiếu hồ sơ nguồn TS](../.maturin/causal-execution-v8/receipts/source-ownership.json).
+
+### C6 · G4 baseline BB 1h trên HMD · 2026-12-11
+
+**Baseline R2 trong phạm vi preset đã bàn giao.** Dùng QuantBT 1.3.0,
+native 0.4.5 và source `mode5_sobol_032` đã ghim. Tắt funding theo
+đúng cấu hình đối chứng R2. Lấy nến giao dịch 1m từ HMD `0.1.0rc13`,
+snapshot `2b5369fb0ddf`. Mỗi mã chạy từ giờ đầy đủ đầu tiên của nguồn
+trong cửa sổ yêu cầu đến hết 2026-12-08 UTC. Đọc **15.846.120 phút**
+và **264.102 giờ theo instrument**. Toàn bộ 5 taker Rust và 5 hybrid
+frozen có fill tape và NAV theo giờ. Readback độc lập tính lại cash từ
+từng fill và phí, giữ terminal flat và khớp số giao dịch đóng ở 10/10
+lượt. Sai số cash lớn nhất **`4,98e−9 USDT`**.
+[Kết quả và SHA từng tape](../.maturin/causal-execution-v10/receipts/baseline/qualification.json)
+· [Readback Decimal](../.maturin/causal-execution-v10/receipts/verified-baseline.json)
+· [Import origin và ELF](../.maturin/causal-execution-v10/receipts/import.json).
+
+| OKX SWAP | Taker NAV cuối / fills | Hybrid NAV cuối / fills |
+|---|---:|---:|
+| BTC | 39.459,66 / 570 | 41.071,38 / 585 |
+| ETH | 45.835,17 / 546 | 44.608,09 / 589 |
+| SOL | 27.592,19 / 596 | 27.383,76 / 706 |
+| DOGE | 37.515,64 / 424 | 38.662,82 / 517 |
+| BNB | 21.835,26 / 320 | 21.931,08 / 672 |
+
+**Đối chứng giá và clock.** BTC tái lập mốc R2 285 giao dịch đóng,
+NAV 39.459,66 USDT. Hai đường OHLC và OLHC có cùng fill tape. Chênh
+NAV theo giờ lớn nhất `6,86e−9 USDT`. Với BNB 2026-11-08 22:00 UTC,
+giá high vừa chạm stop của short. Cả hai đường giá vào và thoát trong
+phút này. Hạ riêng High một tick giữ nguyên entry và dời exit đúng
+một phút. Với DOGE 2022-12-05 09:00 UTC, Low xuyên stop sau entry mô
+phỏng trên cả hai đường giá. Phép thử khởi động lại đúng tín hiệu BB
+trên cửa sổ này tái hiện E04 trong hybrid frozen. Giữ entry, price path
+và lịch sử, giảm riêng volume cả phút làm giá stop đổi từ
+`0,107159283` xuống `0,106996695`. Route BB native đã kiểm ở các mục
+trước dùng depth khả dụng tại cutoff và ghi receipt riêng. Giá và
+thứ tự thực thi trên venue vẫn thuộc dữ liệu quan sát ở G5.
+[BNB exact touch](../.maturin/causal-execution-v10/receipts/bnb-same-minute.json)
+· [DOGE E04](../.maturin/causal-execution-v10/receipts/doge-same-minute.json).
+
+**Đầu vào G4 còn mở.** Manifest công bố lúc 15:00 UTC cho cùng 3.905
+nến và 10 rate settlement trong cửa sổ đã kiểm. Mark 1m vẫn thiếu cả
+năm mã. Truy vấn quy tắc instrument tại 2026-10-18 tiếp tục thiếu
+định nghĩa as-of. Funding bắt đầu từ năm 2022 theo các rate quan sát
+được. Có 465 lượt mở vị thế trước rate đầu tiên tính trên 10 lượt
+baseline. Thiếu lịch bao phủ, depth và funding để tái lập kinh tế
+đủ kỳ của ứng viên causal. Alpha/data còn cần bộ TriCore frozen
+4h/6h và hồ sơ nghiên cứu H01/H02 để chạy đủ 15/15 sleeve, tám biến
+thể portfolio và Mode 1/4/5 trên đúng điều kiện. G4 giữ
+`OPEN_FULL_PERIOD`. [HMD coverage](../.maturin/causal-execution-v10/receipts/hmd-current/coverage.json)
+· [Ghim lại rate cửa sổ đã kiểm](../.maturin/causal-execution-v10/receipts/hmd-current/bind-funding.json)
+· [Yêu cầu H01/H02](../../../QuantBT_P0_Causal_Portfolio_Execution_Upgrade_Request_v1.0.md#11-validation--acceptance-gates).
+
+**Exit local.** `PASS_AVAILABLE_STANDALONE_FIRST_COMPARISON`. Wall
+time 32 phút 12 giây, RSS tối đa 2.445.356 KiB. Thu hồi **679.796.736
+byte** và **1.865 inode**, giữ 87 tệp cùng wheel/ELF đã ghim. CI và
+phát hành đang tạm dừng. [Timing](../.maturin/causal-execution-v10/receipts/full.time)
+· [Cleanup](../.maturin/causal-execution-v10/cleanup.json).

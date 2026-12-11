@@ -91753,3 +91753,34 @@ ACK/amend/cancel/fill/bill và snapshot reconnect của hai preset theo
 profile thật. Gói G97 bàn giao hash và tóm tắt. Cả chín file gốc
 được dẫn vẫn thiếu trong gói đã nhận.
 [Đối chiếu SHA nguồn](../.maturin/causal-execution-v8/receipts/source-ownership.json).
+
+#### G4 · Baseline BB 1h, funding tắt theo R2 · 2026-12-11
+
+Goal G4/G5. Owner alpha/data xác nhận phạm vi preset và manifest HMD.
+Q121 giữ engine taker Rust và readback ledger. Đối chiếu source frozen
+chạy riêng từng mã, tài khoản 20.000 USDT, cùng wheel 1.3.0/native
+0.4.5. Exit gồm đủ lịch 1m đã công bố, fill tape, NAV theo giờ, số
+giao dịch đóng và đối soát cash từ fill/fees. Chạy cả hai đường giá
+trên BTC và kiểm exact touch/one-tick miss tại nến BNB thật. Dùng
+cửa sổ DOGE để định vị E04 trong hybrid gốc. [Guide và số theo mã](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6--g4-baseline-bb-1h-trên-hmd--2026-12-11).
+
+- `PASS_AVAILABLE_STANDALONE_FIRST_COMPARISON`. 5 native taker và 5
+  hybrid trên 15.846.120 phút, 264.102 giờ theo mã. Đối soát 10/10
+  cash và terminal lots, sai số cash tối đa `4,98e−9 USDT`. BTC khớp
+  mốc R2 285 giao dịch đóng, NAV 39.459,66. Giữ cùng fills khi đổi
+  OHLC sang OLHC. [Readback](../.maturin/causal-execution-v10/receipts/verified-baseline.json).
+- DOGE có ca entry/stop cùng phút hợp lệ trên hai đường mô phỏng.
+  Hybrid frozen dùng thông tin volume của cả phút ở mốc stop. Test
+  lịch sử đổi riêng volume xác nhận sai lệch E04. BNB chạm high đúng
+  stop short trên cả hai đường. Hạ một tick dời stop sang phút kế
+  tiếp. [DOGE](../.maturin/causal-execution-v10/receipts/doge-same-minute.json)
+  · [BNB](../.maturin/causal-execution-v10/receipts/bnb-same-minute.json).
+- Budget một worker `primus-build`, 3 CPU, RAM cap 8 GiB, 3.300 giây,
+  1 GiB đĩa tăng thêm và dự phòng 5 GiB/100.000 inode. Chạy 32 phút 12
+  giây, RSS tối đa 2.445.356 KiB. Giữ 87 tệp, tăng 679.796.736 byte và
+  1.865 inode trống. [Cleanup và hash](../.maturin/causal-execution-v10/cleanup.json).
+
+G4 `OPEN_FULL_PERIOD`. Alpha/data còn 4h/6h TriCore, tám biến thể
+portfolio H01, hồ sơ H02 và nguồn mark/luật instrument/L2/funding
+point-in-time cho ứng viên causal đủ kỳ. Manifest 15:00 giữ cùng
+thiếu hụt. CI và phát hành tạm dừng. [Coverage đã kiểm](../.maturin/causal-execution-v10/receipts/hmd-current/coverage.json).
