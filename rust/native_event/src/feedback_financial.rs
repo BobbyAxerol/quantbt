@@ -56,14 +56,7 @@ pub(super) struct FinancialFeedbackOwner {
 }
 
 impl FinancialFeedbackOwner {
-    /// Controller-only committed snapshot, separate from the delivered client view.
-    pub(super) fn capital_resources_at_pending_decision<'py>(
-        &self,
-        py: Python<'py>,
-        expected_decision_id: u64,
-        expected_event_id: u64,
-        include_received: bool,
-    ) -> PyResult<Bound<'py, PyDict>> {
+    fn qualify_capital_resource_read(&self) -> PyResult<()> {
         if self.done
             || self.failed
             || !self.committed_stream_risk
@@ -76,6 +69,32 @@ impl FinancialFeedbackOwner {
                 "capital resources require the active native committed-risk stream",
             ));
         }
+        Ok(())
+    }
+
+    pub(super) fn received_nav_at_pending_decision(
+        &self,
+        py: Python<'_>,
+        expected_decision_id: u64,
+        expected_event_id: u64,
+    ) -> PyResult<Option<f64>> {
+        self.qualify_capital_resource_read()?;
+        py.detach(|| {
+            self.session
+                .received_nav_at_pending_decision_v1(expected_decision_id, expected_event_id)
+        })
+        .map_err(|error| PyValueError::new_err(error.to_string()))
+    }
+
+    /// Controller-only committed snapshot, separate from the delivered client view.
+    pub(super) fn capital_resources_at_pending_decision<'py>(
+        &self,
+        py: Python<'py>,
+        expected_decision_id: u64,
+        expected_event_id: u64,
+        include_received: bool,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        self.qualify_capital_resource_read()?;
         let snapshot = py
             .detach(|| {
                 self.session.capital_resources_at_pending_decision_v1(

@@ -156,6 +156,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     package_execution.PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY,
     package_execution.PACKAGE_ATOMIC_NET_OUTPUT_CAPABILITY,
     "financial_stream_committed_risk_report_v1",
+    "financial_received_nav_at_pending_decision_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
     order_risk_observations.RECORDED_RISK_CAPABILITY,
     risk.CROSS_MARGIN_CAPABILITY,

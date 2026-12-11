@@ -202,6 +202,9 @@ class NativeFinancialStreamSessionV2:
         return reader(decision_id, event_id)
     def received_nav_at_pending_decision(self, decision_id, event_id):
         """Report native quote NAV projected only from delivered client facts."""
+        reader = getattr(self._open(), "received_nav_at_pending_decision_v1", None)
+        if callable(reader):
+            return reader(decision_id, event_id)
         payload = self.capital_resources_at_pending_decision(decision_id, event_id, include_received=True)
         if payload.get("schema") != "quantbt.mac.capital_resources.v2":
             raise RuntimeError("received NAV requires the exact V2 capital resource view")

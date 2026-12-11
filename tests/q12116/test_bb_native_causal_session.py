@@ -9,7 +9,9 @@ import pytest
 
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.carry import CarryBundle, CarryEvent
+from quantbt.core.liquidity_execution import LiquidityExecutionBundle, LiquidityExecutionProfile
 from quantbt.core.order_execution import OrderExecutionFee, OrderExecutionScheduledCommand
+from tests.liquidity_q12109.test_public_depth import book_event
 from tests.test_mac_p09_native_reference import _limit, request
 from tests.test_mac_p11_joint import _opportunity, _qualified_request
 from upgrade.causal_bb_session import (
@@ -140,7 +142,8 @@ def test_bb_timeout_respects_cancel_ack_late_partials_and_earlier_extreme(side, 
         assert sum(row["lots"] for row in positions) == side * expected_lots
 
 
-def test_bb_uses_received_not_committed_nav_when_another_symbol_mark_is_late():
+@pytest.mark.parametrize("use_book", (False, True), ids=("opportunity", "observed-l2"))
+def test_bb_uses_received_not_committed_nav_when_another_symbol_mark_is_late(use_book):
     opening = OrderExecutionScheduledCommand(
         command=replace(_limit(700, side=1, lots=20, price=PX), symbol=1),
         event_id=700, source_id=701, source_sequence=0, economic_at=1, available_at=1, received_at=1,
@@ -149,15 +152,35 @@ def test_bb_uses_received_not_committed_nav_when_another_symbol_mark_is_late():
     disjoint = (_opportunity(1, at=4, symbol=1, side=1, price=PX, lots=20),)
     decisions = []
     for mark in ("100", "200"):
-        envelope = native_request(markets=2, times=(12, 22, 25), scheduled=(opening,), opportunities=disjoint,
+        scheduled, opportunities = opening, disjoint
+        if use_book:
+            scheduled = replace(opening, command=replace(opening.command, tif="ioc"))
+            opportunities = ()
+        envelope = native_request(markets=2, times=(12, 22, 25), scheduled=(scheduled,), opportunities=opportunities,
             carry=(CarryEvent(800, "mark", (1, 1000), 8, 8, 801, 0, reference=mark, received_at=22),))
+        if use_book:
+            financial = envelope.financial
+            liquidity = LiquidityExecutionBundle(profile=LiquidityExecutionProfile(
+                revision=1, model_id=1, fidelity="observed_l2", maximum_age_ns=100,
+            ), events=(replace(book_event(1, 2, levels=((1, PX-1, 20), (-1, PX, 20))), symbol=1),))
+            envelope = _qualified_request(replace(financial, order_bundle=replace(
+                financial.order_bundle, liquidity_bundle=liquidity)))
         actor = BBNativeIntents((market,))
         with actor.open(envelope) as owner:
             while (view := owner.advance_orders()) is not None:
                 if view.received_at == 12:
-                    payload = owner.capital_resources_at_pending_decision(view.decision_id, view.event_id, include_received=True)
-                    assert payload["nav"] == (20_000. if mark == "100" else 22_000.)
+                    if use_book:
+                        with pytest.raises(ValueError, match="unsupported MAC native capital resource profile"):
+                            owner.capital_resources_at_pending_decision(view.decision_id, view.event_id, include_received=True)
+                    else:
+                        payload = owner.capital_resources_at_pending_decision(view.decision_id, view.event_id, include_received=True)
+                        assert payload["nav"] == (20_000. if mark == "100" else 22_000.)
                     assert owner.received_nav_at_pending_decision(view.decision_id, view.event_id) == 20_000.
+                    with pytest.raises(ValueError, match="current healthy pending decision"):
+                        owner.received_nav_at_pending_decision(view.decision_id, view.event_id + 1)
+                if view.received_at == 25:
+                    assert owner.received_nav_at_pending_decision(view.decision_id, view.event_id) == (
+                        20_000. if mark == "100" else 22_000.)
                 owner.submit_orders(())
         commands, _ = run(envelope, market)
         decisions.append(commands[0])

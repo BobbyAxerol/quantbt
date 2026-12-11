@@ -2,9 +2,10 @@
 use super::*;
 use crate::{
     account::carry::CarryActionV1,
+    orders::liquidity_v1::LiquidityFidelityV1,
     session::causal_clock::{ActorV1, EventIdV1, ObservationV1},
 };
-use quantbt_domain::ids::CurrencyId;
+use quantbt_domain::ids::{AccountId, CurrencyId};
 use std::collections::BTreeMap;
 
 pub struct CapitalWorkingOrderResourceV1 {
@@ -51,6 +52,14 @@ struct ReceivedAmounts {
     gross: Option<(f64, f64, f64)>,
 }
 
+struct CapitalResourceFrontier<'a> {
+    orders: &'a OrderExecutionStateV1,
+    template: &'a RiskRequestV1,
+    account: AccountId,
+    received_at: i64,
+    microstep: u32,
+}
+
 fn gross_amounts(unit: &RiskUnitReportV1) -> Option<(f64, f64, f64)> {
     if unit.flags.unavailable || unit.method != Some(RiskMethodV1::Gross) {
         return None;
@@ -64,21 +73,19 @@ fn gross_amounts(unit: &RiskUnitReportV1) -> Option<(f64, f64, f64)> {
 }
 
 impl CarrySessionV1 {
-    /// Read actual state from this pending decision. No receipt delivery, matching,
-    /// financial posting or order ID allocation follows from the read.
-    pub fn capital_resources_at_pending_decision_v1(
+    fn capital_resource_frontier(
         &self,
         expected_decision_id: u64,
         expected_event_id: u64,
-        include_received: bool,
-    ) -> FinancialResult<CapitalResourceSnapshotV1> {
+        allow_observed_l2: bool,
+    ) -> FinancialResult<CapitalResourceFrontier<'_>> {
         let orders = self
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput(
                 "capital resources require orders",
             ))?;
-        let (decision_id, received_at) = orders
+        let (_, received_at) = orders
             .last_decision
             .filter(|(id, _)| *id == expected_decision_id)
             .ok_or(FinancialErrorV1::InvalidInput(
@@ -133,7 +140,9 @@ impl CarrySessionV1 {
             || !orders.algorithms.is_empty()
             || !orders.packages.is_empty()
             || !orders.close_all.is_empty()
-            || orders.liquidity.is_some()
+            || orders.liquidity.as_ref().is_some_and(|book| {
+                !allow_observed_l2 || book.spec().fidelity != LiquidityFidelityV1::ObservedL2
+            })
             || plan.instruments.is_empty()
             || plan.instruments.iter().any(|instrument| {
                 instrument.product != FinancialProductV1::Linear || instrument.settlement != quote
@@ -145,11 +154,49 @@ impl CarrySessionV1 {
         {
             return invalid("unsupported MAC native capital resource profile");
         }
+        Ok(CapitalResourceFrontier {
+            orders,
+            template,
+            account: *account,
+            received_at,
+            microstep: frontier.microstep,
+        })
+    }
+
+    /// Project sizing NAV from the delivered account and price frontier.
+    pub fn received_nav_at_pending_decision_v1(
+        &self,
+        expected_decision_id: u64,
+        expected_event_id: u64,
+    ) -> FinancialResult<Option<f64>> {
+        let frontier =
+            self.capital_resource_frontier(expected_decision_id, expected_event_id, true)?;
+        Ok(self
+            .received_capital_amounts(frontier.orders, frontier.template, frontier.received_at)
+            .and_then(|amounts| amounts.nav))
+    }
+
+    /// Read actual state from this pending decision. No receipt delivery, matching,
+    /// financial posting or order ID allocation follows from the read.
+    pub fn capital_resources_at_pending_decision_v1(
+        &self,
+        expected_decision_id: u64,
+        expected_event_id: u64,
+        include_received: bool,
+    ) -> FinancialResult<CapitalResourceSnapshotV1> {
+        let CapitalResourceFrontier {
+            orders,
+            template,
+            account,
+            received_at,
+            microstep,
+        } = self.capital_resource_frontier(expected_decision_id, expected_event_id, false)?;
+        let quote = CurrencyId(0);
 
         let state = self.account.state();
         let balances = state
             .balances
-            .get(&(*account, quote))
+            .get(&(account, quote))
             .copied()
             .unwrap_or_default()
             .fields();
@@ -180,7 +227,7 @@ impl CarrySessionV1 {
             if working_orders.len() == RISK_MAX_COMMITMENTS_V1 {
                 return Err(FinancialErrorV1::Capacity);
             }
-            if order.place.account != *account
+            if order.place.account != account
                 || !matches!(order.place.demand, OrderDemandV1::Lots(_))
             {
                 return invalid("capital resources require working orders in native lots");
@@ -189,7 +236,7 @@ impl CarrySessionV1 {
                 .reservation_id
                 .and_then(|id| state.reservations.get(&id));
             let reserved_count = if let Some(reservation) = reservation {
-                if reservation.account != *account
+                if reservation.account != account
                     || reservation
                         .remaining
                         .iter()
@@ -219,7 +266,7 @@ impl CarrySessionV1 {
         let actual_template = self.current_order_risk_request(template, received_at)?;
         let risk = (|| {
             let mut projected = actual_template.clone();
-            self.pending_order_risk(&mut projected, None, &[], true, None, |key| key == *account)?;
+            self.pending_order_risk(&mut projected, None, &[], true, None, |key| key == account)?;
             assess_risk_with_working_quota(
                 &self.account,
                 &projected,
@@ -241,7 +288,7 @@ impl CarrySessionV1 {
                         };
                         let (collateral, initial, maintenance) = gross_amounts(unit)?;
                         let headroom = collateral - initial.max(maintenance);
-                        (unit.account == *account && headroom.is_finite())
+                        (unit.account == account && headroom.is_finite())
                             .then_some(minimum.min(headroom))
                     })
             })
@@ -255,16 +302,16 @@ impl CarrySessionV1 {
             let [unit] = report.actual.units.as_slice() else {
                 return None;
             };
-            (unit.account == *account)
+            (unit.account == account)
                 .then(|| gross_amounts(unit))
                 .flatten()
         });
         let nav = self.valuation()?.nav;
         Ok(CapitalResourceSnapshotV1 {
-            decision_id,
+            decision_id: expected_decision_id,
             event_id: expected_event_id,
             received_at,
-            microstep: frontier.microstep,
+            microstep,
             account: account.0,
             account_generation: self.account.generation,
             last_committed_operation: self.account.last_committed_operation(),

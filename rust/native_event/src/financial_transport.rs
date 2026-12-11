@@ -211,6 +211,7 @@ const CAPABILITIES: &[&str] = &[
     "order_risk_observations_v2",
     "order_recorded_gross_risk_v1",
     COMMITTED_STREAM_RISK,
+    "financial_received_nav_at_pending_decision_v1",
     "financial_cross_margin_gross_v1",
     "bar1m_cross_margin_gross_v1",
     "bar1m_expanded_collateral_pool_v1",
