@@ -51,13 +51,21 @@ Chạy nguyên script ngoài thu **21 ca** trên hai bản cài. Giá trị theo
 | **G1 · Clock và causal prefix** | **LOCAL_PASS_SCOPED.** BB mới đạt S01/E04 trên dữ liệu cutoff và hàm tín hiệu frozen. F01 đạt reference/Numba/Rust. `FillReplayV2` nhận Close tường minh cho market gắn nhãn Open, giữ thứ tự/identity và từ chối interval chồng lấn hoặc lịch mâu thuẫn. Producer của mỗi tape tĩnh vẫn cần chứng cứ cutoff riêng. |
 | **G2 · Lifecycle** | **LOCAL_PASS_SCOPED.** E01–E06, dual touch, trailing, GTC/IOC/FOK, post-only và order ownership qua ca public đã khai báo. Timeout parent và child của BB dùng lượng khớp được nhận, cả qua cold restore. Đã kiểm thêm entry/protection trước và sau touch trên appended bar. R02–R04 external lifecycle cần sequence và effect theo G5. |
 | **G3 · Capital và ledger** | **LOCAL_PASS_SCOPED.** Shared account trên instrument rời giữ ledger hiện có. Actor N01/N02 hỗ trợ nhiều alpha virtual trên **một** instrument, một vị thế NETTING và ledger native, có internal transfer, funding, liquidation, partial receipts và netting qua checkpoint. Quyền dùng trùng mã giữa các actor `alpha_portfolio` độc lập tiếp tục theo hợp đồng phân bổ chung. |
-| **G4 · Rerun alpha** | **OPEN.** S01/E01/E04 đã sửa trên BB native intents và đạt oracle. Owner alpha cần replay đủ kỳ và kiểm các preset theo H01/H02, với manifest point-in-time, phí/funding/risk cùng profile và phạm vi holdout được ghi nhận. |
-| **G5 · Venue** | **OPEN.** Có preflight OKX net cross, total/leaves theo OKX/Binance, đọc ACK từng leg, các fixture venue và đối chiếu tóm tắt Paper. Owner TS và venue/data cần bản ghi theo instrument/profile và clock cho A06/A09/A10/A13/A14/A16. So on-wire request, revision, effect, fill, liquidity/fee, funding, ledger và reconnect cho Standalone và Tier-2. Nautilus bao phủ giá/path và thanh khoản trong fixture đã kiểm. |
+| **G4 · Tái lập nghiên cứu BB** | **OPEN cho kết quả R2 đủ kỳ.** H01/H02, preset và lịch market point-in-time dùng khi tái lập nghiên cứu trên đúng kỳ. Các sửa đổi S01/E01/E04 của BB native intents đã có oracle kiểm hành vi engine. |
+| **G5 · Đối chiếu venue theo profile** | **OPEN cho parity quan sát của Standalone và Tier-2.** Chấm lifecycle, fill, phí, ledger và reconnect bằng trace có thứ tự của môi trường được công bố. Có thể dùng capture mới đủ trường và đúng profile cho kết quả mới. SHA gốc G97 dùng để tái lập chính báo cáo G97. |
 
-Mỗi hàng OPEN giữ ID guide, route, owner và điều kiện đóng. Khi thay đổi
-producer, source, artifact hoặc profile, thêm biên nhận mới cùng diff và
-ca âm. Kết quả FAIL, BLOCKED và các claim theo điều kiện được giữ để
-kiểm lại. Ghi riêng kết quả technical và kết quả parity theo profile.
+**Phạm vi nghiệm thu engine.** G0–G3 chấm hành vi trên route và profile
+đã công bố bằng oracle độc lập, dữ liệu có clock phù hợp và kết quả
+installed. Với intrabar, kiểm thứ tự theo đường giá đã khai báo, quyền
+dùng depth và việc kích hoạt protection sau entry. Với ledger, kiểm
+reserve, margin, fee, funding, cash, vị thế và restore bằng dữ kiện
+đủ cho phép thử. G4/G5 áp dụng khi xác nhận kết quả nghiên cứu hoặc
+parity của môi trường quan sát tương ứng.
+[Điều kiện G0–G5 trong yêu cầu gốc](../../../QuantBT_P0_Causal_Portfolio_Execution_Upgrade_Request_v1.0.md#11-validation--acceptance-gates).
+
+Khi thay đổi producer, source, artifact hoặc profile, thêm biên nhận
+mới cùng diff và ca âm. Giữ kết quả FAIL, BLOCKED và phạm vi bằng
+chứng để kiểm lại.
 
 ## Chạy local và cleanup
 
@@ -143,13 +151,13 @@ dispatch để gắn eligibility. Sau full close, các sleeve có thể giữ ha
 phần virtual đối ứng có tổng 0. Dừng cấp target mới nếu mandate đã đến
 và còn thiếu terminal receipt. [Quy tắc và usage](../docs/alpha_portfolio.md#allocate-virtual-targets-on-one-instrument).
 
-G4 yêu cầu replay trên cửa sổ đầy đủ với lịch listing/instrument, mark,
-fee, nguồn liquidity và funding đầy đủ theo profile. Nến thật + dung
-lượng khớp giả lập chỉ xác minh cơ chế. Các khoảng dùng funding proxy
-trong frozen report phải mang provenance mô hình khi đối chiếu. G5 yêu
-cầu source lifecycle đúng account/profile và snapshot reconnect. Lưu
-riêng báo cáo tổng hợp và exact source receipts để việc đọc lại cash
-không gán quyền khớp ngoài phạm vi. [Hướng dẫn cho alpha và TS](../docs/execution_validation.md).
+Khi xác nhận lại hiệu năng BB đủ kỳ theo G4, ghim lịch instrument,
+mark, fee, nguồn liquidity và funding cho phạm vi được công bố. Dùng
+nến thật với dung lượng khớp khai báo để kiểm cơ chế; gắn provenance
+mô hình cho giá, liquidity và funding dùng trong oracle. Khi công bố
+parity G5, dùng lifecycle theo đúng môi trường, tài khoản và profile.
+Một ordered tape tương đương hoặc một capture Demo mới có thể chứng
+minh hành vi trên phạm vi đã chạy. [Hướng dẫn cho alpha và TS](../docs/execution_validation.md).
 
 ## C6/C7 · Đối chiếu G97 v2 và HMD · 2026-12-11
 
@@ -171,7 +179,7 @@ source và lịch riêng. [Hồ sơ xác minh đầu vào](../.maturin/causal-ex
 | Cổng còn mở | Owner và điều kiện đóng |
 |---|---|
 | **G4 · BB đủ kỳ và H01/H02** | Alpha/data. HMD manifest `e00892a86250` có 0 khoảng mark 1m trên cả năm SWAP trong core history. **25 truy vấn** instrument as-of trên năm mốc trả thiếu định nghĩa. Funding bắt đầu **2022-01-16 16:00 UTC** cho BTC, ETH, SOL, DOGE và **2022-12-23** cho BNB. Cần manifest bao phủ các giai đoạn instrument đã niêm yết, lịch/đơn vị as-of và mark/liquidity/funding theo role để chạy 2020-01-01 đến hết 2026-12-08. Xử lý khoảng chưa niêm yết và gắn coverage trước replay. Giữ provenance rõ cho mọi kịch bản mô hình. Bộ 15/15 sleeve, tám biến thể và kiểm causal Mode 1/4/5 còn theo H01/H02. [Funding và candle coverage](../.maturin/causal-execution-v4/receipts/hmd-coverage.json) · [Mark/trade](../.maturin/causal-execution-v4/receipts/hmd-market-authority.json) · [Rule coverage](../.maturin/causal-execution-v4/receipts/hmd-dated-book.json). |
-| **G5 · Dữ liệu thực và producer cutover** | TS, alpha và OMA. Manifest và ledger thô của prefix được trỏ bằng SHA `7c95f3bb1a0a` / `28537034b86e`. Lần từ chối 51280 trỏ receipt `78d2e03f6dc7`; Demo ETH trỏ `b60f92d8b3e2`. Gói đã giao chứa các hash và tóm tắt. Cần bytes gốc, exact order/ACK/amend/cancel/fill, fee, funding, sequence và snapshot đầu/reconnect/cuối của hai preset. Ghim TIF và role phí của lệnh GTC trong profile TS. Producer mới cần dùng readback partial, quyết định nghiệp vụ cho stop bị từ chối và trace tiếp diễn theo profile trước lượt Paper 10.000 bar. Áp dụng [receipt comparator](../tools/compare_execution_receipts.py) trên cùng intent và profile. [Hash gốc và kết quả phân loại](../.maturin/causal-execution-v4/receipts/installed/direct/bound-evidence-v2.json). |
+| **G5 · Dữ liệu thực và producer cutover** | TS, alpha và OMA. Các SHA `7c95f3bb1a0a`, `28537034b86e`, `78d2e03f6dc7` và `b60f92d8b3e2` định danh nguồn khi tái lập báo cáo G97. Để đối chiếu một profile, dùng trace có order/ACK/amend/cancel/fill, fee, funding, sequence và snapshot cần cho hành vi được chấm. Ghim TIF và role phí của lệnh GTC. Producer mới cần đọc lượng partial còn lại và trạng thái stop bị từ chối khi áp dụng trên route của mình. Áp dụng [receipt comparator](../tools/compare_execution_receipts.py) trên cùng intent và profile. [Hash gốc và kết quả phân loại](../.maturin/causal-execution-v4/receipts/installed/direct/bound-evidence-v2.json). |
 
 Installed offline đạt **132 native/adapter và 100 Python V4 mỗi wheel**,
 thêm **21 ca tổng hợp TS**, **8 ca BNB** và **4 ca depth HMD** mỗi wheel.
@@ -481,8 +489,28 @@ trong capture đã khai phạm vi bị từ chối.
 · [Sau sửa](../.maturin/causal-execution-v15/receipts/after.log)
 · [Readback G97](../.maturin/causal-execution-v15/receipts/retained-g97-readback.json).
 
-G5 giữ `OPEN_RAW_LIFECYCLE`. TS/OMA còn cần export nguồn theo tài
-khoản cho hai preset, cùng profile, order/effect, fill, fee, bill
-và snapshot đầu/reconnect/cuối. Lượt này giữ 15 tệp và thu hồi hai
-thư mục scratch rỗng. CI và phát hành đang tạm dừng.
+G5 giữ `OPEN_RAW_LIFECYCLE` cho đối chiếu lịch sử hai preset trong
+G97. Một trace đủ dữ kiện theo đúng profile có thể dùng cho đối
+chiếu mới. Lượt này giữ 15 tệp và thu hồi hai thư mục scratch rỗng.
 [Cleanup](../.maturin/causal-execution-v15/cleanup.json).
+
+### G0–G3 · Xác nhận nghiệp vụ engine · 2026-12-11
+
+**PASS_LOCAL_SCOPED.** Trên ứng viên `b7dd307`, đã đạt 222 ca riêng
+biệt trong 10 tệp. Kiểm BB native intents, kích hoạt protection, thứ
+tự khớp theo từng đường giá, cancel/amend, TIF, quyền dùng depth,
+reserve, funding tại fixing, phân bổ rủi ro, receipt và restore. Lượt
+đầu đạt 156 ca và dừng ở bước thiết lập 66 ca chronology do thiếu
+đường dẫn lưu capture. Lượt chạy lại đúng 66 ca đạt và lưu 65 capture
+tài khoản. [Biên nhận và artifact](../.maturin/causal-execution-v16/qualification.json)
+· [Roster](../.maturin/causal-execution-v16/receipts/roster.txt)
+· [Lượt đầu](../.maturin/causal-execution-v16/receipts/core.xml)
+· [Chronology](../.maturin/causal-execution-v16/receipts/chronology.xml).
+
+Dùng lại core wheel đã nghiệm thu ở hai vai trò với cùng ELF. Mã
+engine và pipeline đóng gói trùng nguồn của ứng viên artifact; bộ
+đối chiếu receipt đã được kiểm ở phiên bản hiện tại. H01/H02 và
+coverage HMD đủ kỳ thuộc kết quả nghiên cứu G4. Trace thực thuộc
+claim parity G5 tương ứng. Hướng dẫn chấm hành vi đã cập nhật cho
+agent và người dùng. [Hai vai trò installed](../.maturin/causal-execution-v9/qualification.json)
+· [Hướng dẫn kiểm hành vi](../docs/execution_validation.md#compare-a-simulation-with-paper-demo-or-live-evidence).

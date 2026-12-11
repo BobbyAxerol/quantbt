@@ -91554,12 +91554,19 @@ Giữ nguyên G0–G5 và các phase MAC hiện có. Đối chiếu Q121 `95d467
 Q121 giữ sổ physical và calendar, OMA giữ lifecycle/risk, MAC giữ
 allocation, TS giữ biên nhận ngoài engine. [Guide và tiêu chí chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md).
 
+G0–G3 chấm nghiệp vụ engine trên route đã khai báo. G4 áp dụng cho
+việc tái lập kết quả BB đủ kỳ. G5 áp dụng cho claim đối chiếu Paper,
+Demo hay live theo profile. Dùng fixture độc lập hoặc tape đủ dữ kiện
+để chấm hành vi engine. Dùng H01/H02 cho việc nghiên cứu đúng kỳ và
+SHA gốc khi tái lập một báo cáo cụ thể.
+[Yêu cầu gốc về phạm vi nghiệm thu](../../../QuantBT_P0_Causal_Portfolio_Execution_Upgrade_Request_v1.0.md#11-validation--acceptance-gates).
+
 | Gói | Phạm vi, phép đối chiếu và exit |
 |---|---|
 | C0–C2 · X01–X03/X08 | So release 1.3.0 và ứng viên bằng core/native đã ghim. Sizing multiplier qua direct/prepared và WFO chung, ID nguyên qua typed/DataFrame và cutoff duy nhất cho label, funding rỗng, tắt và thiếu. Sửa mọi sai khác còn tái hiện được trong route công bố. |
 | C3–C5 · X04–X06/X09 | Phân biệt V4/V5 mô hình với account native có reserve. Đối chiếu exact lifecycle, cash, fees, trạng thái và capability. MAC dùng đúng native mandate và fill để phân bổ thanh lý; dùng eligibility/lots từ fixing, cash posting và revision cho funding. Có oracle signed counts, late receipt, pending, checkpoint và fee conservation. |
-| C6 · X07, G4 | Dùng source và params BB frozen, HMD SDK và release manifest để kiểm exact universe, khoảng, continuity, mark/funding và nguồn execution. Giữ đối chứng suffix, đổi label, dual path và nến thực. Chạy phần dữ liệu có thẩm quyền; report phần thiếu theo symbol và nguồn để phân biệt chạy đủ kỳ với phép kiểm từng đoạn. Đối chiếu phát hiện Dynamic Grid với source binding của adapter, giữ riêng hành vi chiến lược frozen. |
-| C7 · X10, G5 | Đối chiếu provenance, request/effect/fill, fee, funding và reconnect theo cùng profile. Dùng ledger replay cho facts giống nhau, fixture độc lập cho tự khớp, Nautilus phiên bản ghim trên giao semantics và receipt venue khi đủ điều kiện. Giữ mẫu active vs thiếu evidence, hash artifacts, cleanup và tài liệu cho agent chọn route. CI và phát hành đang tạm dừng. |
+| C6 · X07, G4 | Chấm hành vi causal bằng oracle, ca suffix, đổi label, dual path và nến đã kiểm. Dùng source BB frozen, HMD manifest, mark/funding và nguồn execution đúng kỳ khi tái lập kết quả đủ kỳ. Chạy phần nguồn đã đủ và ghi rõ coverage của kết quả nghiên cứu. |
+| C7 · X10, G5 | Chấm engine bằng fixture độc lập và Nautilus trên giao semantics. Chấm parity theo request/effect/fill, fee, funding và reconnect từ trace của môi trường đã ghi. Ordered tape tương đương hoặc capture mới có thể chứng minh hành vi trên profile đã chạy. CI và phát hành đang tạm dừng. |
 
 Một worker `primus-build` 3 CPU, giới hạn 6–8 GiB RAM. Trần tăng 3 GiB,
 dự phòng 5 GiB và 100.000 inode. Chỉ thu hồi scratch đã đăng ký. Giữ
@@ -91621,7 +91628,7 @@ cùng artifact. [Qualification](../.maturin/causal-execution-v3/qualification.js
 |---|---|
 | G4 BB đủ kỳ và các preset | Alpha/data. HMD có nến từ các mốc bắt đầu khác nhau theo mã. Funding settlement đầu tiên từ 2022-01-16 cho bốn mã và 2022-12-23 cho BNB. SDK chưa có các khoảng mark 1m trong bộ core history cho năm mã, và từ chối book replay tại ba cửa sổ có tín hiệu. Ghim nguồn/fallback theo role, volume, instrument, lịch listing và clock cho cả cửa sổ nghiên cứu, rồi đối chiếu replay đủ kỳ. [Coverage](../.maturin/causal-execution-v3/receipts/hmd-coverage.json) · [Mark/trade](../.maturin/causal-execution-v3/receipts/hmd-market-authority.json) · [Book](../.maturin/causal-execution-v3/receipts/hmd-book-coverage.json) |
 | X07 Dynamic Grid producer | Alpha/MAC. Dùng observed position, warmup và receipt theo C6 cho partial exit, protection, stale mark và sizing cap. Tạo replay của đúng producer và các preset frozen để nghiệm thu hành vi chiến lược. |
-| G5 Paper/Demo/live và các hàng audit ngoài | TS/OMA và custodian. Cần chuỗi raw order/ACK/fill/bill và snapshot reconnect theo cùng intent, tài khoản và profile. Hai cohort Demo, bảng 274 ca và matrix 79 hàng được mô tả trong báo cáo. Khi có bundle gốc đúng hash, dùng quy trình C0–C7 để ghép từng hàng với oracle và artifact. |
+| G5 Paper/Demo/live và các hàng audit ngoài | TS/OMA và custodian. Dùng chuỗi order, ACK, fill, bill và snapshot reconnect phù hợp intent, tài khoản và profile của claim. Bản gốc đúng hash phục vụ việc tái lập hai cohort Demo, bảng 274 ca hoặc matrix 79 hàng trong báo cáo đã dẫn. Dùng trace mới phù hợp khi nghiệm thu kết quả mới. |
 
 **Cleanup và bàn giao.** Thu hồi đúng thư mục scratch sau xác minh
 bất hoạt. Tăng **1.013.194.752 byte** và **38.028 inode** trống. Giữ và
@@ -91855,6 +91862,28 @@ và readback tương thích bốn capture đã niêm phong.
   manifest của G97 và funding. [Cleanup](../.maturin/causal-execution-v15/cleanup.json)
   · [Checkpoint nhánh](../.maturin/causal-execution-v15/receipts/owner-overlap.txt).
 
-G5 `OPEN_RAW_LIFECYCLE` theo export gốc cho hai preset. G4
-`OPEN_FULL_PERIOD` theo điều kiện dữ liệu và H01/H02 đã ghi. CI
-và phát hành đang tạm dừng.
+Đối chiếu G97 lịch sử giữ `OPEN_RAW_LIFECYCLE` cho phạm vi của báo cáo
+gốc. G4 `OPEN_FULL_PERIOD` theo điều kiện tái lập đủ kỳ và H01/H02.
+Nghiệm thu engine đi theo G0–G3. CI và phát hành đang tạm dừng.
+
+#### G0–G3 · Nghiệm thu nghiệp vụ theo phạm vi đã sửa · 2026-12-11
+
+Theo quyết định của Bobby, dùng oracle và dữ kiện đủ cho route kiểm
+để chấm engine. H01/H02, mark 1m đủ kỳ và SHA nguồn G97 phục vụ các
+kết luận nghiên cứu hoặc đối chiếu lịch sử ghi trong guide. Bằng
+chứng tương đương được dùng cho phép kiểm mới đúng profile.
+[Guide và kết quả](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#g0g3--xác-nhận-nghiệp-vụ-engine--2026-12-11).
+
+- **Exit local `PASS_LOCAL_SCOPED`.** 222 ca trên ứng viên `b7dd307`,
+  gồm 156 ca hồi quy và 66 ca chronology đạt khi bổ sung đường dẫn
+  lưu capture của harness. Q121/OMA giữ kết quả matching, risk và
+  ledger; MAC giữ phân bổ và reconciliation. Ghim core wheel, ELF,
+  source và test roster. [Biên nhận](../.maturin/causal-execution-v16/qualification.json)
+  · [Mốc các nhánh](../.maturin/causal-execution-v16/receipts/owner-checkpoints.txt).
+- Một worker, 3 CPU, 8 GiB RAM, 120 giây, 256 MiB tăng thêm, dự
+  phòng 5 GiB và 100.000 inode. Thu hồi bản cài thử và scratch
+  bất hoạt, đĩa trống tăng 94.339.072 byte. Giữ 218 tệp, gồm log
+  và JUnit cả hai lượt. Xác minh SHA của nguồn và artifact sau
+  cleanup. CI và phát hành tạm dừng.
+  [Inventory](../.maturin/causal-execution-v16/inventory.json)
+  · [Cleanup](../.maturin/causal-execution-v16/cleanup.json).

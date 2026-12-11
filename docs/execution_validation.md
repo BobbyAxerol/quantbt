@@ -93,6 +93,13 @@ each result so it can be reproduced on the same contract.
 
 ## Compare a simulation with Paper, Demo or live evidence
 
+For engine qualification, state the execution contract and verify expected
+order effects, quantities, clocks and ledger postings with an independent
+oracle. A deterministic fixture or a trace with equivalent inputs can
+exercise the contract. Require the historical configuration and artifacts
+when reproducing a specific study. Use observed receipts from the declared
+environment when claiming execution parity with that environment.
+
 Use the same intent, profile and entitlement cutoffs. Preserve source
 market data, order effects and execution receipts separately. Compare the
 first difference in accepted/rejected intent, actual fill, price, maker/taker
