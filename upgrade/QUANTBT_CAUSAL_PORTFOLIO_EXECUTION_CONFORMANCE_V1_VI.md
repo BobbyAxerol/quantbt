@@ -150,3 +150,34 @@ trong frozen report phải mang provenance mô hình khi đối chiếu. G5 yêu
 cầu source lifecycle đúng account/profile và snapshot reconnect. Lưu
 riêng báo cáo tổng hợp và exact source receipts để việc đọc lại cash
 không gán quyền khớp ngoài phạm vi. [Hướng dẫn cho alpha và TS](../docs/execution_validation.md).
+
+## C6/C7 · Đối chiếu G97 v2 và HMD · 2026-12-11
+
+Ghim ứng viên `9d8f9fa7dac7be93255b2790adb3d81f8c44b516`, tree
+`396efa4065619246c2564ecfc54ea0def6270321`. Gói
+`upgrade/alphas/raw-supplied/quantbt-dynamic-grid-audit-g97-v2-20261211`
+có **16 tệp khớp manifest**, SHA-256 manifest
+`b24954d37e9c770671578dbd0fe4d2180a39d40d6bef5afcb79e477793a4df56`.
+Áp dụng gói cho Dynamic Grid Standalone và Tier-2. Bộ BB nghiên cứu có
+source và lịch riêng. [Hồ sơ xác minh đầu vào](../.maturin/causal-execution-v4/receipts/installed/direct/bound-evidence-v2.json).
+
+| Phép đối chiếu | Kết quả và quyền sở hữu |
+|---|---|
+| BNB · V4 và coordinator | Nến 15:10 UTC 2025-10-23 trên HMD OKX khớp OHLC `1122.50/1140.60/1117.50/1139.80`, khả dụng từ 15:11. Ca đưa qua OHLC và OLHC dùng V4 nguyên tử hoặc hai lệnh độc lập. `ClientCoordinatedOcoV1` dùng hai lệnh native đã được admission riêng. Chiến lược gửi hủy khi nhận fill đầu tiên. Native giữ hai fill phát sinh trước hiệu lực hủy, báo `ORDER_NOT_WORKING` nếu cả hai đã khớp, và trả reserve theo lifecycle. Ca hủy có hiệu lực trước chỉ khớp một rung. Đạt cả hai chế độ feedback, partial, mức giá hết liquidity và cold restore. Oracle Decimal cho riêng giao dịch rung thêm sau phí là `−1,285636` và `−0,92039850 USDT` trước funding. Fixture native dùng post-only và queue mô hình để ghim maker eligibility. G97 dùng BBO dựng từ OHLC và thời điểm nội phút mô hình. [Engine](../tests/q12116/test_g97_coordinated_orders.py) · [Nến HMD](../.maturin/causal-execution-v4/receipts/hmd-bnb-overlap.json). |
+| DOGE · Partial và stop placement | Chạy riêng handler source frozen SHA `dc9180a10a6e`. TP khớp `2,00` trên chân `7,58` làm registry frozen ghi `10,30` hợp đồng và bỏ TP. `read_protection_pair_v1` giữ TP còn work `5,58`; tổng vị thế là `15,88`. Đối chứng không fill và full fill là `17,88` và `10,30`. Bộ đọc cộng số lot chính xác quanh biên int64. Candidate kiểm riêng LAST `0,13155` tại đặt SELL STOP mới `0,13376`, từ chối 51280. Stop hợp lệ đã đứng chờ có thể trigger. Gói TS ghi TP canceled có ACK, reserve 0, 0 fill, 0 booking và vị thế `17,88` ở lần dừng. Registry mới dùng readback theo receipt khi chuyển producer. [Đối chứng](../.maturin/causal-execution-v4/receipts/installed/direct/bound-evidence-v2.json) · [Placement](../tests/q12116/test_okx_conditional_placement.py). |
+| ETH · Book quan sát | HMD rc13 snapshot `d2c8a324c697` trả **95** trạng thái `ETH-USDT-SWAP` trong một giây ghi theo archive push time. Lấy trạng thái đầu kiểm trước khi thấy book, IOC ở best, IOC qua hai mức và FOK thiếu depth rồi IOC chạy được cùng lô. Cả hai wheel khớp giá và số lot với oracle nguyên trên sổ lệnh đó. Quy đổi account ở fixture theo factor mô hình. Source chỉ có native contracts và archive time. Dated factors, venue sequence và queue authority còn thiếu. [Book và capability](../.maturin/causal-execution-v4/receipts/hmd-dated-book.json) · [IOC/FOK](../.maturin/causal-execution-v4/receipts/installed/direct/hmd-displayed-depth.json). |
+| Paper · Cùng facts và tự khớp | Biên nhận báo cáo 2.265 giờ chung mỗi preset, cùng **174/291 fills** và **118/193 funding bookings**, sai số NAV tối đa **`1,09e−11/3,09e−11 USDT`** tương ứng. Paper dừng ở callback **2.266**. Báo cáo QuantBT 10.000 nến và báo cáo Paper prefix đi theo hai phạm vi riêng. Biên nhận giữ vai trò, phí và các số đếm của nguồn. Đã đối chiếu các giá trị có trong pack, gồm exact-ID terminal 51280 và phép tính độc lập của rung BNB. [Hồ sơ G97](../.maturin/causal-execution-v4/receipts/installed/direct/bound-evidence-v2.json). |
+
+| Cổng còn mở | Owner và điều kiện đóng |
+|---|---|
+| **G4 · BB đủ kỳ và H01/H02** | Alpha/data. HMD manifest `e00892a86250` có 0 khoảng mark 1m trên cả năm SWAP trong core history. **25 truy vấn** instrument as-of trên năm mốc trả thiếu định nghĩa. Funding bắt đầu **2022-01-16 16:00 UTC** cho BTC, ETH, SOL, DOGE và **2022-12-23** cho BNB. Cần manifest bao phủ các giai đoạn instrument đã niêm yết, lịch/đơn vị as-of và mark/liquidity/funding theo role để chạy 2020-01-01 đến hết 2026-12-08. Xử lý khoảng chưa niêm yết và gắn coverage trước replay. Giữ provenance rõ cho mọi kịch bản mô hình. Bộ 15/15 sleeve, tám biến thể và kiểm causal Mode 1/4/5 còn theo H01/H02. [Funding và candle coverage](../.maturin/causal-execution-v4/receipts/hmd-coverage.json) · [Mark/trade](../.maturin/causal-execution-v4/receipts/hmd-market-authority.json) · [Rule coverage](../.maturin/causal-execution-v4/receipts/hmd-dated-book.json). |
+| **G5 · Dữ liệu thực và producer cutover** | TS, alpha và OMA. Manifest và ledger thô của prefix được trỏ bằng SHA `7c95f3bb1a0a` / `28537034b86e`. Lần từ chối 51280 trỏ receipt `78d2e03f6dc7`; Demo ETH trỏ `b60f92d8b3e2`. Gói đã giao chứa các hash và tóm tắt. Cần bytes gốc, exact order/ACK/amend/cancel/fill, fee, funding, sequence và snapshot đầu/reconnect/cuối của hai preset. Ghim TIF và role phí của lệnh GTC trong profile TS. Producer mới cần dùng readback partial, quyết định nghiệp vụ cho stop bị từ chối và trace tiếp diễn theo profile trước lượt Paper 10.000 bar. Áp dụng [receipt comparator](../tools/compare_execution_receipts.py) trên cùng intent và profile. [Hash gốc và kết quả phân loại](../.maturin/causal-execution-v4/receipts/installed/direct/bound-evidence-v2.json). |
+
+Installed offline đạt **132 native/adapter và 100 Python V4 mỗi wheel**,
+thêm **21 ca tổng hợp TS**, **8 ca BNB** và **4 ca depth HMD** mỗi wheel.
+Lượt gộp ban đầu giữ log lỗi cấu hình fixture Python V4. Lượt đạt chạy
+Python V4 trong tiến trình riêng theo đúng contract của fixture. Cùng
+ELF và hai core wheel trùng byte. Thu hồi **583.532.544 byte** và
+**20.873 inode**, giữ **1.017 tệp** đã đối chiếu cùng các manifest trước.
+Hosted CI và phát hành vẫn tạm dừng. [Qualification](../.maturin/causal-execution-v4/qualification.json)
+· [Cleanup](../.maturin/causal-execution-v4/cleanup.json).

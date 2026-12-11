@@ -91630,3 +91630,41 @@ Lượt installed rộng mất 5m32s và lượt guard mất 1m16s trong cùng c
 `primus-build`. Checklist đã gắn ở `README.md`, `AGENTS.md` và mục
 Unreleased. CI và công bố tiếp tục tạm dừng.
 [Cleanup](../.maturin/causal-execution-v3/cleanup.json).
+
+#### C6/C7 · Tiếp nhận G97 v2 và kiểm contract native · 2026-12-11
+
+Goal G4/G5 tiếp tục từ `5d4e057`. Xác minh gói TS G97 v2 đi kèm SHA
+`b24954d37e9c770671578dbd0fe4d2180a39d40d6bef5afcb79e477793a4df56`
+đủ **16 tệp**. Nguồn BB frozen và Dynamic Grid có định danh riêng.
+Scope nối phần G4/G5 trong [guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6c7--đối-chiếu-g97-v2-và-hmd--2026-12-11).
+
+**C6/C7 kỹ thuật `PASS_LOCAL_SCOPED`** trên `9d8f9fa7dac7`, tree
+`396efa4065619246c2564ecfc54ea0def6270321`. V4 cung cấp OCO nguyên tử.
+Actor native `ClientCoordinatedOcoV1` điều phối hai lệnh độc lập.
+Matcher và ledger hiện có giữ fill trước cancel effect, đúng phí,
+position, reserve và checkpoint. Ca BNB hai preset kiểm tách request
+t12, effect t15 và ack t17, khi fill thứ hai đã xảy ra và khi lẽ ra sẽ
+xảy ra sau effect. Điều kiện maker trong native là post-only. Đối
+chứng nến đúng nguồn OKX HMD. Ca DOGE chạy handler frozen xác minh gap
+5,58 hợp đồng sau partial. Readback ứng viên giữ `15,88` tổng và
+TP còn `5,58`. Ca đặt STOP mới bị 51280 giữ nguyên ledger. Lịch sửa
+producer TS và chọn hành vi sau refusal theo scope G5 của guide.
+
+| Nợ | Owner và exit kế tiếp |
+|---|---|
+| G4 `OPEN_FULL_PERIOD` | Alpha/data ghim lịch niêm yết và instrument as-of, mark 1m, liquidity và funding cho đúng holdout và cửa sổ 2020-01-01 đến 2026-12-08. HMD có positive witness book ETH 95 trạng thái trên archive clock và kiểm IOC/FOK với native contracts. Core history thiếu mark 1m cho năm mã, 25 probe dated rules không có revision, thiếu settlement lịch sử trước 2022. Giữ dữ liệu quan sát và giả định mô hình theo guide H01/H02. |
+| G5 `OPEN_RAW_LIFECYCLE` | TS/alpha/OMA ghép exports gốc theo hash trong G97, với opening, reconnect và terminal của hai preset, lifecycle revision/seq và bill. Tóm tắt cùng facts bao phủ 2.265 giờ mỗi preset và sai số NAV tối đa `3,09e−11 USDT`. Paper dừng ở callback 2.266. Nghiệm thu tự khớp, venue/live và Paper đủ kỳ theo các điều kiện nguồn trong guide. |
+
+**Biên nhận.** Wheel trực tiếp và wheel dựng từ sdist cùng SHA-256
+`c48e3b7412812c3a90240e866ef6063290beafdbd55e080824e4d6ae17513142`.
+Native ELF kế thừa `128a8dc4c274` sau đối chiếu source Rust. Mỗi vai trò
+đạt **132 ca native/adapter**, **100 ca Python V4**, **21 ca TS**, **8 ca
+BNB** và **4 ca HMD depth**. Giữ log lượt Python V4 bị kích hoạt trong
+harness gộp và biên nhận lượt chạy riêng thành công. Một worker
+`primus-build`, trần tăng **1.792 MiB**, dự phòng **5 GiB** và
+**100.000 inode**. Thu hồi đúng scratch, tăng **583.532.544 byte** và
+**20.873 inode** trống. Giữ và kiểm **1.017 tệp** cùng manifest của
+ba lượt trước. CI và phát hành vẫn tạm dừng.
+[Inventory](../.maturin/causal-execution-v4/inventory.json)
+· [Qualification](../.maturin/causal-execution-v4/qualification.json)
+· [Cleanup](../.maturin/causal-execution-v4/cleanup.json).
