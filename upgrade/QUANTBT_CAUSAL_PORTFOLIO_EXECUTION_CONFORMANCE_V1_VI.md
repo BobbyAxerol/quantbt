@@ -224,6 +224,14 @@ QuantBT ràng buộc capacity của print vào đúng mức giá nên giữ ph�
 [Đối chiếu Nautilus](../.maturin/causal-execution-v5/receipts/g97-nautilus-differential.json)
 · [Kiểm công cụ receipt](../.maturin/causal-execution-v6/receipts/g5-types.log).
 
+Manifest HMD đăng lúc 14:25 UTC đã được rà lại qua SDK. Snapshot mới
+có cùng **3.905 nến và 10 rate settlement** trong cửa sổ replay BB đã
+kiểm, gồm clock và nguồn của từng nến. Kết quả về khoảng mark 1m,
+định nghĩa instrument as-of và mốc funding đầu tiên giữ đúng phạm vi
+điều kiện bên dưới. [Manifest và coverage](../.maturin/causal-execution-v7/comparison.json)
+· [Readback nến](../.maturin/causal-execution-v7/compare-execution-candles.json)
+· [Readback funding](../.maturin/causal-execution-v7/bind-latest.json).
+
 | Cổng | Owner và exit còn lại |
 |---|---|
 | G4 `OPEN_FULL_PERIOD` | Alpha và data ghim mark 1m, instrument as-of, liquidity và coverage funding đúng profile. Manifest HMD đang dùng trả 0 đoạn mark 1m cả năm mã, báo thiếu định nghĩa as-of và công bố rate settlement từ năm 2022. Các preset và phân chia mẫu H01/H02 giữ điều kiện riêng theo frozen manifest. [Coverage hiện hành](../.maturin/causal-execution-v5/receipts/hmd-current-gates.json) |

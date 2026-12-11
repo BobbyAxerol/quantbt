@@ -91676,6 +91676,10 @@ Q121 giữ owner risk, matcher và ledger native. Alpha/data giữ clock và
 manifest của BB. OMA/TS giữ hợp đồng venue và lịch sử order/effect.
 Đối chiếu overlap ở các ref Q121, RI, OMA, MAC và `origin/dev` ghi trong
 [biên nhận](../.maturin/causal-execution-v6/receipts/owner-overlap.txt).
+Lượt HMD lúc 14:25 UTC xác minh lại 3.905 nến và 10 rate settlement
+dùng trong replay BB. Điều kiện dữ liệu G4 vẫn mở theo kết quả coverage.
+[Readback manifest mới](../.maturin/causal-execution-v7/comparison.json)
+· [Niêm phong](../.maturin/causal-execution-v7/cleanup.json).
 
 | Phần việc | Trạng thái và biên nhận |
 |---|---|
