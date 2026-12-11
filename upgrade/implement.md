@@ -91478,3 +91478,67 @@ phản chứng khi ACK đến muộn và cold resume. CI và công bố đang t�
 | N01/N02 | MAC lập mục tiêu virtual, giao dịch delta vật lý trong một NETTING account. Chiều đảo giảm vị thế cũ trước, ghi internal cross và partial allocation đúng trạng thái đã nhận. Sổ native giữ quyền cash/margin. |
 | A06/A09/A13 | OMA/TS xác minh rule và fixture cùng clock cho reserve, total/leaves và ACK theo từng lệnh. Gắn trạng thái native hoặc receipt quan sát được trước khi kết luận effect. |
 | D01–D04 và G4/G5 | Chạy các ca causal/matching và ledger chịu ảnh hưởng trên candidate đã ghim, thêm đối chứng Nautilus ở semantics chung. Phạm vi lịch sử dài và paper/live cần chứng cứ rõ nguồn và cùng profile. Giữ SHA/tree, failed receipts, budget và cleanup. |
+
+#### Exit local · 2026-12-11
+
+**`PASS_LOCAL_SCOPED` cho G0–G3.** Source `57a6585cf66953148e4ce5e88de84bf4688c707b`,
+tree `004379a0863f43d70108c4986edffcbaa0817f46`. Lượt này bổ sung theo thứ tự
+`294cff6` guard market/policy funding, `9ae9653` preflight và venue effect,
+`57a6585` received NAV, BB intents và netting. Đối chiếu lineage Q121
+`95d4679`, RI `3000958`, OMA `26aaa56` và MAC `bcf5a33` trên nền
+`origin/dev` `0f84d58`. Diff riêng của MAC sau nền chung chỉ sửa unified
+plan để ghi release hold. Các điểm giao ở cấp hợp đồng là Q121 native
+cash/receipt, OMA order/risk và MAC allocation. RI tiếp tục đọc kết quả
+ledger hiện hành. Khi tích hợp, ghép phần P0 của plan vào mốc MAC và chạy
+lại roster BB, netting, funding, BAR1M và venue effect trên SHA ghép.
+
+- **BB.** Dùng đúng code tín hiệu frozen và params đã ghim. Một mark chưa
+  tới client làm NAV thực thành 22.000, còn NAV 20.000 đã nhận giữ sizing
+  A là 20 lot. Fill 10 làm fallback giảm 80 xuống 70 sau ACK hủy. Đổi râu
+  trước entry, depth đến sau IOC và volume phút chưa FINAL giữ kết quả
+  tại cutoff. Long, short, trailing, late touch và cold restore có oracle.
+- **Allocation và venue.** `+12k/−8k/+4k` phân bổ đủ qua một vị thế net,
+  giảm `8k` rồi mở `−4k` sau receipt. Partial giảm 40/80 giữ net +40.
+  Internal transfers bảo toàn lot và phí, thử cả signed rebate. Với
+  equity 100 ở 5×, từng BUY 4 @80 hoặc 4 @85 đạt, hai lệnh cùng chờ cần
+  IM 132. A13 phân biệt total và leaves khi partial, và công bố effect
+  theo receipt. A06 giữ trạng thái chờ cho tới khi có effect của sibling.
+- **Guard bổ sung.** Các đường compatibility từ chối candle có cờ
+  synthetic hoặc không đủ quyền thực thi và lịch mâu thuẫn. Trên cùng
+  prepared tape, funding tắt giữ NAV 1.000, bật ghi đúng một bill và NAV
+  999 trên reference, Numba và Rust. Giữ log đối chứng trước và sau sửa.
+
+**Artifact và roster.** Hai core wheel 1.4.0 trùng byte với SHA-256
+`0b86b29a6cefdd3c7ab76745fb56bb6520edabe89c7f4f5c37bc172fe9665347`.
+Cùng ELF native 0.4.6 CPython 3.12, Linux, dev profile, SHA-256
+`128a8dc4c27449aa5a17b99f9b55397ef26d9b2908809a3cf7bfe4812b29e93a`.
+Đã so nguồn với wheel, RECORD và import origin trên từng bản cài.
+Wheel trực tiếp đạt 1.888 ca, wheel dựng từ sdist đạt 97 ca trọng tâm.
+Thêm 100 ca V4 reference, 8 ca Nautilus 1.230.0 trong môi trường có dependency,
+72 lượt V4 fast/audit Python/Rust và 21 ca tổng hợp của TS. Rust đạt 1.075
+ca mặc định. Chạy riêng 12 ca Rust có checkpoint/guard, gồm entry/TP theo
+OHLC và OLHC, funding, restore qua tiến trình mới và admission retry.
+Cả 12 ca đều đạt. [Qualification](../.maturin/causal-execution-v2/qualification.json).
+
+**Debt và điều kiện đóng.** Alpha/MAC giữ G4 mở cho replay đủ kỳ
+2020-01-01 đến 2026-12-08 UTC theo H01/H02. Lượt này dùng signal thực
+trên 260 nến tổng hợp và fixture execution đã ghim. Sổ nguồn frozen có
+config và kết quả, cần bổ sung lineage thị trường/fee/funding để chốt
+full-run. MAC cần allocation funding/liquidation theo virtual sleeve và
+phạm vi actor độc lập nếu mở rộng same-symbol. TS/OMA giữ G5 mở cho parity
+venue, paper và live. Tóm tắt 2.265 cutoff có chung fills/funding đạt sai
+số NAV tối đa `3,09e−11 USDT`. g97 ghi DOGE 51280, TP hủy có ACK, reserve
+về 0, không có fill mới. Cần export theo clock, revision, account/profile
+và reconnect để so kết quả tự khớp cũng như các phạm vi tier, queue và fee
+ngoài fixture. Các commit P0 nằm trên nhánh kiểm định. CI và công bố đang
+tạm dừng.
+[Biên nhận Paper theo cùng facts](../.maturin/causal-execution-v2/receipts/paper-evidence-scope.json)
+· [Điều kiện G4/G5](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#phase-exit-và-theo-dõi-nợ).
+
+**Budget và cleanup.** Một worker trong `primus-build`, 3 CPU, giới hạn
+6–8 GiB RAM, trần tăng 4 GiB, dự phòng 5 GiB và 100.000 inode. Roster
+installed và Rust chính mất 6m28s, RSS lớn nhất quan sát khoảng 2,05 GiB.
+Lượt 12 đối chứng dùng lại executable trong budget, giữ checkpoint tạo ra
+cho từng tiến trình. Đã xác nhận scratch bất hoạt rồi thu hồi, tăng
+985.427.968 byte và 19.453 inode trống. Đọc lại SHA của 862 file được giữ
+và manifest lượt trước sau cleanup. [Cleanup](../.maturin/causal-execution-v2/cleanup.json).
