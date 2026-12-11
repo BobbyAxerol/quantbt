@@ -116,10 +116,16 @@ class StrategyInventoryBook:
                 raise ValueError('funding cost without owned entitlement')
             return
         assigned = 0.
+        updates = []
         for index, (_, lot) in enumerate(active):
             amount = cost - assigned if index == len(active)-1 else cost * lot.quantity / total
-            lot.funding += amount
+            updated = lot.funding + amount
             assigned += amount
+            if not math.isfinite(updated) or not math.isfinite(assigned):
+                raise ValueError("owned funding arithmetic overflow")
+            updates.append((lot, updated))
+        for lot, updated in updates:
+            lot.funding = updated
 
     def terminate(self, prices, pre_equity):
         """Non-fill termination stays distinct from a realized exit fill."""

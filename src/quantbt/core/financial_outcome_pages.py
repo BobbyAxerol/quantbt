@@ -119,6 +119,7 @@ _OP_KINDS.update(
         "ReturnTransfer": _spec("claim_id:u count:s"),
         "SpotFill": _spec("account:u base:u quote:u base_count:s price:d"),
         "PositionFill": _spec("account:u instrument:u lots:s price:d"),
+        "PositionFillBySide": _spec("account:u instrument:u position_side:t lots:s price:d"),
         "PositionSettlement": _spec(
             "account:u instrument:u price:d close:b pending:b "
             "payout_currency:u payout_count:s"
@@ -220,10 +221,17 @@ for _side in ("opening", "terminal"):
         _SCHEMAS[f"account.{_side}_{_name}"] = _spec(_fields)
 for _name in _CARRY[-4:]:
     _SCHEMAS[_name] = _spec("package_row:u node_id:u ordinal:u id:u")
+_HEDGE_SIDE_SECTIONS = frozenset({
+    "account.opening_positions",
+    "account.terminal_positions",
+    "account.position_postings",
+    "carry.entitlements",
+})
 _TAGS = {
     "rounding": ("Exact", "Floor", "Ceiling", "TowardZero", "HalfEven"),
     "product": ("Linear", "Premium", "Inverse"),
     "price_domain": ("Positive", "Nonnegative", "Signed", "Bounded"),
+    "position_side": ("long", "short"),
     "bucket": (
         "Available",
         "Reserved",
@@ -295,6 +303,8 @@ def _row(row: object, section: str, index: int) -> None:
         )
     else:
         schema = _SCHEMAS[section]
+        if section in _HEDGE_SIDE_SECTIONS and "position_side" in row:
+            schema = schema | {"position_side": "t"}
     _object(row, set(schema), section)
     for name, kind in schema.items():
         _cell(row[name], kind, section + "." + name)
@@ -523,7 +533,10 @@ def _retained(metadata_json: bytes, section_rows: tuple) -> str:
             raise OutcomeUnavailable("retained audit row coverage differs: " + section)
         bind(section.encode("ascii"))
         digest.update(struct.pack("<Q", len(rows)))
-        limit = _limit(section, metadata["page_limits"]["page_rows"], cells)
+        side_rows = section in _HEDGE_SIDE_SECTIONS and any(
+            b'"position_side":' in blob for blob in rows if type(blob) is bytes
+        )
+        limit = _limit(section, metadata["page_limits"]["page_rows"], cells, hedge=side_rows)
         page_cells = 12
         for index, blob in enumerate(rows):
             row = _decode(blob)
@@ -690,13 +703,13 @@ _PAGE = {
 }
 
 
-def _limit(section: str, page_rows: int, cells: int) -> int:
+def _limit(section: str, page_rows: int, cells: int, *, hedge: bool = False) -> int:
     if section == "account.operations":
         width = len(_OP_BASE) + max(map(len, _OP_KINDS.values()))
     elif section == "account.discrepancies":
         width = max(map(len, _DISCREPANCIES.values()))
     else:
-        width = len(_SCHEMAS[section])
+        width = len(_SCHEMAS[section]) + int(hedge and section in _HEDGE_SIDE_SECTIONS)
     return min(page_rows, max(1, (cells - 12) // width))
 
 
@@ -707,6 +720,7 @@ def collect_financial_audit_pages(
     maximum_pages: int,
     maximum_rows: int,
     maximum_bytes: int,
+    hedge: bool = False,
 ) -> FinancialAuditPagesV1:
     """Copy every declared raw section once, with continuous bounded paging.
 
@@ -722,6 +736,8 @@ def collect_financial_audit_pages(
             raise OutcomeInvalid(
                 name + " must be an explicit positive exact Python int"
             )
+    if type(hedge) is not bool:
+        raise OutcomeInvalid("exact audit position-mode selector required")
     roster = _metadata(metadata)
     if not callable(read_page):
         raise OutcomeInvalid("native audit four-argument page getter required")
@@ -731,7 +747,7 @@ def collect_financial_audit_pages(
     cells = limits["maximum_page_cells"]
     if cells < 12:
         raise OutcomeUnavailable("native audit cell budget cannot hold page identity")
-    page_limits = {s: _limit(s, limits["page_rows"], cells) for s in roster}
+    page_limits = {s: _limit(s, limits["page_rows"], cells, hedge=hedge) for s in roster}
     needed = sum(
         max(1, (metadata["sections"][s] + page_limits[s] - 1) // page_limits[s])
         for s in roster
@@ -842,3 +858,23 @@ def collect_financial_audit_pages(
         if source_rows != expected:
             raise OutcomeInvalid("native audit carry/package source row count mismatch")
     return result
+
+
+def collect_bound_hedge_audit_pages(result):
+    """Read the canonical committed hedge journal with its original clock."""
+    from .financial_actual_clock import FinancialClockBindingV2, METADATA_KEY
+    from .financial_hedge import CAPABILITY
+
+    if CAPABILITY not in result.metadata.get("financial_transport_capabilities", ()):
+        raise OutcomeUnavailable("physical hedge audit capability required")
+    clock = result.metadata.get(METADATA_KEY)
+    if type(clock) is not FinancialClockBindingV2:
+        raise OutcomeUnavailable("qualified actual clock required for physical hedge audit")
+    clock.validate_native(result.native)
+    header = _decode(clock.executed.audit_header_json)
+    pages = collect_financial_audit_pages(
+        header, result.financial_audit_page, maximum_pages=2048,
+        maximum_rows=100_000, maximum_bytes=16 * 1024**2, hedge=True,
+    )
+    clock.clock.bind_pages(pages)
+    return pages

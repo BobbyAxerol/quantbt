@@ -34,6 +34,9 @@ def run_score(backend, *, idx, symbols, compiled, market_arrays, opens_arr,
         "native_event_v2_full_contract", "native_event_v2_multisymbol", "native_event_v2_funding",
         "native_event_v2_liquidation", "native_event_v2_cancel_all_oco", "native_event_v2_tif_expiry",
         "native_event_v2_relationships", "native_event_v2_quantity_preflight"}
+    from ..core.event_chronology_contract import FOK_REPLACE_CAPABILITY, requires_fok_replace_capability
+    if requires_fok_replace_capability(ordered):
+        required.add(FOK_REPLACE_CAPABILITY)
     if any(command.activation_policy is not OrderActivationPolicy.IMMEDIATE for command in ordered):
         required.add("native_event_parent_outcomes_v1")
     selection = backend._runtime_route_selection(resolve_native_event_backend(

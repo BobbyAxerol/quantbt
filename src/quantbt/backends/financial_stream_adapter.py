@@ -162,6 +162,16 @@ class NativeFinancialStreamSessionV2:
         return self._owner
     def state(self):
         return self._open().financial_stream_state_v2()
+    def binance_ioc_receipt_sha256(self, maintenance_event_id):
+        """Return the digest of a delivered native Binance IOC with a remainder.
+
+        Before the qualifying receipt is delivered, the reader returns None.
+        """
+        _integer(maintenance_event_id, "maintenance event ID", 1, (1 << 56) - 1)
+        reader = getattr(self._open(), "binance_ioc_receipt_sha256", None)
+        if not callable(reader):
+            raise RuntimeError("native wheel lacks the Binance IOC receipt reader")
+        return reader(maintenance_event_id)
     def append(self,request,*,financial_clocks=(),expected_generation):
         _integer(expected_generation,"expected stream generation",0,(1<<64)-2)
         request=_request(request)
@@ -183,6 +193,13 @@ class NativeFinancialStreamSessionV2:
         return self._open().submit_orders(commands)
     def pending_decision(self):
         return self._open().pending_financial_decision_v1()
+    def capital_resources_at_pending_decision(self, decision_id, event_id, *, include_received=False):
+        reader_name = ("capital_resources_at_pending_decision_v2" if include_received
+                       else "capital_resources_at_pending_decision_v1")
+        reader = getattr(self._open(), reader_name, None)
+        if not callable(reader):
+            raise RuntimeError("native wheel lacks the MAC capital resource reader")
+        return reader(decision_id, event_id)
     def fail_order_callback(self):
         return self._open().fail_order_callback()
     def result(self,*,finalize=False):

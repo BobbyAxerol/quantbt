@@ -103,6 +103,8 @@ class QuantBTDiagnostics:
             baseline_preflight=baseline_check,
             field_manifest=dict(version="canonical_apf.v1", return_basis=plan.normalization,
                 interval="(period_start, period_end]", first_row="BASELINE_NOT_A_RETURN",
+                availability_clock="SEGMENT_UNIT_STATE_AND_VALUATION_DEPENDENCIES",
+                valuation_clock_field="valuation_available_at_ns",
                 drawdown_basis="FLOW_ADJUSTED_UNIT_NAV", physical_funds="SEPARATE_CAPITAL_FACT",
                 chart_consumer="READ_CANONICAL_FIELDS_NO_FINANCIAL_RECOMPUTATION"),
             limitations=["Q121-13 qualifies evidence and returns only, not Q121-14 dependence/contribution/replay.",

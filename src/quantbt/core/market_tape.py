@@ -307,8 +307,10 @@ def _standard_frame(data: pd.DataFrame, datetime_index=None, *, source_timezone:
     return frame
 
 
-def _strict_index(value, *, name: str, source_timezone: Optional[str] = None) -> pd.DatetimeIndex:
+def _strict_index(value, *, name: str, source_timezone: Optional[str] = None, allow_empty: bool = False) -> pd.DatetimeIndex:
     raw = pd.DatetimeIndex(pd.to_datetime(value, errors="raise"))
+    if allow_empty and raw.empty:
+        return pd.DatetimeIndex([], tz="UTC").as_unit("ns")
     if raw.tz is None:
         if source_timezone is None:
             raise ValueError(f"{name} index is timezone-naive; pass source_timezone for strict market tape")
@@ -438,9 +440,7 @@ def _funding_from_events(
     idx: pd.DatetimeIndex,
     source_timezone: Optional[str],
 ) -> tuple[np.ndarray, np.ndarray]:
-    event_idx = _strict_index(event_timestamps, name="funding_events", source_timezone=source_timezone)
-    if len(event_idx) == 0:
-        return np.zeros((len(idx), len(symbols)), dtype=np.float64), np.zeros(len(idx), dtype=np.bool_)
+    event_idx = _strict_index(event_timestamps, name="funding_events", source_timezone=source_timezone, allow_empty=True)
     event_ns = event_idx.asi8
     if isinstance(event_rates, dict):
         rates_by_symbol = {}
@@ -465,11 +465,9 @@ def _funding_from_events(
             raise ValueError("funding events must align exactly to a market bar timestamp for POSITION_AT_EVENT certification")
         if bar == 0:
             raise ValueError("funding event at the first bar cannot be certified because no prior position interval exists")
+        mask[bar] = True
         for j, symbol in enumerate(symbols):
-            rate = float(rates_by_symbol[symbol][k])
-            if rate != 0.0:
-                funding[bar, j] += rate
-                mask[bar] = True
+            funding[bar, j] = rates_by_symbol[symbol][k]
     return funding, mask
 
 
@@ -479,7 +477,7 @@ def _event_rate_values(
     if isinstance(value, pd.Series):
         series = value.copy()
         series.index = _strict_index(
-            series.index, name=f"funding_event_rates:{name}", source_timezone=source_timezone,
+            series.index, name=f"funding_event_rates:{name}", source_timezone=source_timezone, allow_empty=True,
         )
         if not series.index.equals(event_idx):
             raise ValueError(f"funding event rates for {name} must align exactly to funding_event_timestamps")

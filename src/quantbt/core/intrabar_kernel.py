@@ -26,7 +26,7 @@ from .intrabar_reference import IntrabarFill, IntrabarFillReason, IntrabarIntent
 from .intrabar_session import EntryPositionPolicy, IntrabarSessionTape, ProtectiveExitReentryPolicy, SessionCounterBasis, SessionExecutionPolicy
 from .market_tape import PreparedMarketTape
 from .schema import AccountConfig
-from .intrabar_ordered_numba import ordered_intrabar_boundary_numba
+from .intrabar_ordered_numba import _snap_protective_touch_numba, ordered_intrabar_boundary_numba
 from .quantity_request import requested_quantity_metadata
 
 
@@ -1025,7 +1025,7 @@ def _engine_intrabar_bracket_v1(
                     equity, position, last_ref, open_ref, highs[t], lows[t], close_ref, active_stop,
                     active_tp, contract_size, maintenance_ratio, same_bar_policy == SAME_BAR_OHLC_PATH,
                     bar_timestamp_semantics == BAR_TS_CLOSE and funding_mask[t], funding_rates[t],
-                    tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT)
+                    tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT, tick_size)
                 funding_arr[t] += cost
                 if funded:
                     if record_fills:
@@ -1473,7 +1473,7 @@ def _engine_intrabar_session_bracket_v1(
                     equity, position, last_ref, open_ref, highs[t], lows[t], close_ref, active_stop,
                     active_tp, contract_size, maintenance_ratio, same_bar_policy == SAME_BAR_OHLC_PATH,
                     bar_timestamp_semantics == BAR_TS_CLOSE and funding_mask[t], funding_rates[t],
-                    tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT)
+                    tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT, tick_size)
                 funding_arr[t] += cost
                 if funded:
                     if record_fills:
@@ -1736,16 +1736,16 @@ def _resolve_intrabar_exit_numba(side, open_price, high, low, stop_price, tp_pri
     has_stop = np.isfinite(stop_price) and stop_price > 0.0
     has_tp = np.isfinite(tp_price) and tp_price > 0.0
     if side > 0:
-        stop_hit = has_stop and low <= stop_price
-        tp_hit = has_tp and high >= tp_price
-        stop_gap = has_stop and open_price <= stop_price
-        tp_gap = has_tp and open_price >= tp_price
+        stop_hit = has_stop and _snap_protective_touch_numba(low, stop_price, tick_size) <= stop_price
+        tp_hit = has_tp and _snap_protective_touch_numba(high, tp_price, tick_size) >= tp_price
+        stop_gap = has_stop and _snap_protective_touch_numba(open_price, stop_price, tick_size) <= stop_price
+        tp_gap = has_tp and _snap_protective_touch_numba(open_price, tp_price, tick_size) >= tp_price
         exit_side = -1
     else:
-        stop_hit = has_stop and high >= stop_price
-        tp_hit = has_tp and low <= tp_price
-        stop_gap = has_stop and open_price >= stop_price
-        tp_gap = has_tp and open_price <= tp_price
+        stop_hit = has_stop and _snap_protective_touch_numba(high, stop_price, tick_size) >= stop_price
+        tp_hit = has_tp and _snap_protective_touch_numba(low, tp_price, tick_size) <= tp_price
+        stop_gap = has_stop and _snap_protective_touch_numba(open_price, stop_price, tick_size) >= stop_price
+        tp_gap = has_tp and _snap_protective_touch_numba(open_price, tp_price, tick_size) <= tp_price
         exit_side = 1
     if not stop_hit and not tp_hit:
         return 0, 0.0, 0, False

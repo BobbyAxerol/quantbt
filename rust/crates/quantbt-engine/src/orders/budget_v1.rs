@@ -28,6 +28,7 @@ pub struct OrderFillMathV1 {
     /// Actual principal cash direction: -1 debit, +1 credit,0 for derivative
     /// notional without principal exchange. Directed rounding is side-sensitive.
     pub quote_principal_sign: i8,
+    pub inverse_notional: bool,
     pub currencies: Vec<NativeCurrencySpecV1>,
     pub fees: Vec<OrderFeeRuleV1>,
 }
@@ -141,17 +142,23 @@ impl OrderFillMathV1 {
                 i64::from(self.quote_principal_sign)
             })
             .ok_or(FinancialErrorV1::Overflow)?;
-        let notional_count = self
-            .quote
-            .quantum
-            .product_ratio_count(
+        let notional_count = if self.inverse_notional {
+            self.quote.quantum.product_divided_count(
+                &[quantity, self.multiplier],
+                signed_lots,
+                price,
+                self.quote.rounding,
+            )?
+        } else {
+            self.quote.quantum.product_ratio_count(
                 &[quantity, price, self.multiplier],
                 signed_lots,
                 1,
                 self.quote.rounding,
             )?
-            .checked_abs()
-            .ok_or(FinancialErrorV1::Overflow)?;
+        }
+        .checked_abs()
+        .ok_or(FinancialErrorV1::Overflow)?;
         if notional_count <= 0 {
             return Err(FinancialErrorV1::InvalidInput("zero quote after rounding"));
         }
@@ -181,20 +188,39 @@ impl OrderFillMathV1 {
         price: ExactDecimalV1,
     ) -> FinancialResult<i64> {
         let currency = &self.currencies[fee.currency as usize];
-        let quantity = self.quantity_quantum.step();
-        let factors = match fee.basis {
-            OrderFeeBasisV1::QuoteNotional => vec![quantity, price, self.multiplier, fee.rate],
-            OrderFeeBasisV1::BaseQuantity => vec![quantity, self.multiplier, fee.rate],
-            OrderFeeBasisV1::NativePerLot => vec![fee.rate],
-        };
-        let raw = currency
-            .quantum
-            .product_ratio_count(&factors, lots, 1, currency.rounding)?;
+        let raw = self.raw_fee_count(fee, lots, price, currency.rounding)?;
         Ok(if fee.rate.coefficient() < 0 {
             raw.min(-fee.minimum_count)
         } else {
             raw.max(fee.minimum_count)
         })
+    }
+
+    fn raw_fee_count(
+        &self,
+        fee: &OrderFeeRuleV1,
+        lots: i64,
+        price: ExactDecimalV1,
+        rounding: RoundingMode,
+    ) -> FinancialResult<i64> {
+        let currency = &self.currencies[fee.currency as usize];
+        let quantity = self.quantity_quantum.step();
+        if self.inverse_notional && fee.basis == OrderFeeBasisV1::QuoteNotional {
+            return Ok(currency.quantum.product_divided_count(
+                &[quantity, self.multiplier, fee.rate],
+                lots,
+                price,
+                rounding,
+            )?);
+        }
+        let factors = match fee.basis {
+            OrderFeeBasisV1::QuoteNotional => vec![quantity, price, self.multiplier, fee.rate],
+            OrderFeeBasisV1::BaseQuantity => vec![quantity, self.multiplier, fee.rate],
+            OrderFeeBasisV1::NativePerLot => vec![fee.rate],
+        };
+        Ok(currency
+            .quantum
+            .product_ratio_count(&factors, lots, 1, rounding)?)
     }
 
     pub(crate) fn funded_spot_sell_lots(
@@ -310,24 +336,14 @@ impl OrderFillMathV1 {
                 "fee reserve requires exact positive lot blocks",
             ));
         }
-        let quantity = self.quantity_quantum.step();
         self.fees
             .iter()
             .map(|fee| {
                 if fee.rate.coefficient() < 0 {
                     return Ok((fee.currency, 0));
                 }
-                let currency = &self.currencies[fee.currency as usize];
-                let factors = match fee.basis {
-                    OrderFeeBasisV1::QuoteNotional => {
-                        vec![quantity, price, self.multiplier, fee.rate]
-                    }
-                    OrderFeeBasisV1::BaseQuantity => vec![quantity, self.multiplier, fee.rate],
-                    OrderFeeBasisV1::NativePerLot => vec![fee.rate],
-                };
-                let per_block = currency
-                    .quantum
-                    .product_ratio_count(&factors, step, 1, RoundingMode::Ceiling)?
+                let per_block = self
+                    .raw_fee_count(fee, step, price, RoundingMode::Ceiling)?
                     .max(fee.minimum_count);
                 Ok((
                     fee.currency,

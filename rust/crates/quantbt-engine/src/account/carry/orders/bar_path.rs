@@ -80,6 +80,31 @@ impl BarPath {
         })
     }
 
+    /// First integer nanosecond at or after this tick on the equal-thirds
+    /// path. The same tick remains ordered before point arrivals in its cell.
+    pub(super) fn cursor_at(
+        &self,
+        open_at: i64,
+        close_at: i64,
+        cursor: BarPathCursor,
+    ) -> Option<i64> {
+        let segment = usize::from(cursor.segment);
+        let span = self
+            .vertices
+            .get(segment)?
+            .abs_diff(*self.vertices.get(segment + 1)?);
+        if close_at <= open_at || cursor.distance_ticks > span {
+            return None;
+        }
+        let span = i128::from(span.max(1));
+        let duration = i128::from(close_at) - i128::from(open_at);
+        let denom = 3 * span;
+        let elapsed = duration
+            .checked_mul(i128::from(cursor.segment) * span + i128::from(cursor.distance_ticks))?;
+        let elapsed_ceil = elapsed / denom + i128::from(elapsed % denom != 0);
+        i64::try_from(i128::from(open_at) + elapsed_ceil).ok()
+    }
+
     /// Give each segment one third of the modeled time, including flat
     /// segments. The last whole tick at or before arrival is excluded from
     /// the suffix. At a knot the next segment's start excludes the shared
@@ -232,6 +257,41 @@ mod tests {
             .unwrap();
         assert_eq!(hit.cursor, BarPath::open());
         assert_eq!(hit.price_ticks, 100);
+    }
+
+    #[test]
+    fn cursor_clock_rounds_up_to_the_first_nanosecond_at_the_tick() {
+        let path = BarPath::new(OHLC, 100, 115, 100, 100).unwrap();
+        let open = 180_000_000_000;
+        let seal = 240_000_000_000;
+        let preceding = BarPathCursor {
+            segment: 0,
+            distance_ticks: 11,
+        };
+        let at = path.cursor_at(open, seal, preceding).unwrap();
+        assert_eq!(at, 194_666_666_667);
+        assert_eq!(
+            path.arrival_boundary(open, seal, at).unwrap().start,
+            preceding
+        );
+        assert_eq!(
+            path.arrival_boundary(open, seal, at - 1)
+                .unwrap()
+                .start
+                .distance_ticks,
+            10
+        );
+        assert_eq!(
+            path.cursor_at(
+                open,
+                seal,
+                BarPathCursor {
+                    segment: 2,
+                    distance_ticks: 0
+                }
+            ),
+            Some(220_000_000_000)
+        );
     }
 
     #[test]

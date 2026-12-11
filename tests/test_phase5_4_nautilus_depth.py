@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pandas as pd
+import pytest
 
 from quantbt import (
     NautilusExecutionDepthConfig,
@@ -40,6 +41,51 @@ def _order(ts, symbol, side, order_type, qty, **kwargs):
         qty=qty,
         **kwargs,
     )
+
+
+def test_shared_bar_participation_survives_fok_and_atomic_rejection():
+    idx = _idx()
+    data = {"A": _frame(100.), "B": _frame(100., volume=0.)}
+    group = {"package_id": "both", "package_type": "arbitrage_package"}
+    orders = (
+        _order(idx[1], "A", OrderSide.BUY, OrderType.MARKET, 3., metadata=group),
+        _order(idx[1], "B", OrderSide.SELL, OrderType.MARKET, 3., metadata=group),
+        _order(idx[1], "A", OrderSide.BUY, OrderType.MARKET, 6., tif=TimeInForce.FOK),
+        _order(idx[1], "A", OrderSide.BUY, OrderType.MARKET, 4., tif=TimeInForce.IOC),
+        _order(idx[1], "A", OrderSide.SELL, OrderType.MARKET, 4., tif=TimeInForce.IOC),
+        _order(idx[2], "A", OrderSide.BUY, OrderType.MARKET, 5., tif=TimeInForce.FOK),
+    )
+    depth = simulate_nautilus_order_package_depth(
+        orders, data, NautilusExecutionDepthConfig(
+            all_or_none_packages=True, max_participation_rate=.05, allow_partial_fills=True,
+        ),
+    )
+    assert [row.qty for row in depth.orders] == [4., 1., 5.]
+    assert depth.order_report["filled_qty"].tolist() == [0., 0., 0., 4., 1., 5.]
+    rejected = depth.order_report.iloc[:3]
+    assert rejected["filled_notional"].tolist() == [0., 0., 0.]
+    assert rejected["fill_price"].isna().all()
+    assert rejected["reject_reason"].tolist() == [
+        "all_or_none_package_rejected", "all_or_none_package_rejected", "fok_requires_full_quantity",
+    ]
+    assert depth.package_report["status"].tolist() == ["rejected"]
+
+
+def test_atomic_preflight_requires_one_effective_timestamp_after_latency():
+    idx = _idx()
+    data = {"A": _frame(100.), "B": _frame(100.).drop(idx[2])}
+    group = {"package_id": "staggered", "package_type": "arbitrage_package"}
+    orders = (
+        _order(idx[1], "A", OrderSide.BUY, OrderType.MARKET, 2., metadata=group),
+        _order(idx[1], "B", OrderSide.SELL, OrderType.MARKET, 2., metadata=group),
+    )
+    depth = simulate_nautilus_order_package_depth(
+        orders, data, NautilusExecutionDepthConfig(all_or_none_packages=True, latency_bars=1),
+    )
+    assert not depth.orders
+    assert depth.package_report["status"].tolist() == ["rejected"]
+    assert depth.order_report["effective_timestamp"].tolist() == [idx[2], idx[3]]
+    assert set(depth.order_report["reject_reason"]) == {"all_or_none_execution_clock_mismatch"}
 
 
 def test_phase5_4_all_or_none_package_rejects_every_leg_when_one_leg_cannot_fill():
@@ -104,6 +150,20 @@ def test_phase5_4_partial_fill_respects_volume_participation_and_queue_ahead():
     assert result.orders[0].qty == 3.0
     assert result.order_report.iloc[0]["status"] == "partial"
     assert result.order_report.iloc[0]["available_qty"] == 3.0
+
+
+@pytest.mark.parametrize(("held", "closed"), ((10., 0.), (3., 3.)))
+def test_reduce_only_position_cap_does_not_allow_an_unapproved_liquidity_partial(held, closed):
+    idx = _idx()
+    data = {"A": _frame(100., volume=[100., 100., 30., 100., 100.])}
+    orders = [
+        _order(idx[1], "A", OrderSide.BUY, OrderType.MARKET, held),
+        _order(idx[2], "A", OrderSide.SELL, OrderType.MARKET, 6., reduce_only=True),
+    ]
+    result = simulate_nautilus_order_package_depth(
+        orders, data, NautilusExecutionDepthConfig(max_participation_rate=.1, allow_partial_fills=False),
+    )
+    assert result.order_report["filled_qty"].tolist() == [held, closed]
 
 
 def test_phase5_4_reduce_only_exit_caps_to_position_and_oco_cancels_sibling():

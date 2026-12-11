@@ -323,9 +323,12 @@ def test_huge_calendar_suffix_is_not_iterated_or_converted_per_chunk(batch, monk
                 self.reads.append(key)
             return super().__getitem__(key)
 
-    openings = GuardedOpenings(range(0, size * 10, 10))
+    profile = batch.cold.contract.ChronologicalOHLCV1(tuple(range(0, size * 10, 10)), "OHLC")
+    # Construction normalizes to a plain tuple. Instrument the stored
+    # observations to measure each chunk's access after admission.
+    openings = GuardedOpenings(profile.opening_ns)
     openings.reads = []
-    profile = batch.cold.contract.ChronologicalOHLCV1(openings, "OHLC")
+    object.__setattr__(profile, "opening_ns", openings)
     openings.armed = True
     idx = pd.to_datetime(np.arange(1, size + 1, dtype=np.int64) * 10, unit="ns", utc=True)
     value.options.update(profile=profile, idx=idx)

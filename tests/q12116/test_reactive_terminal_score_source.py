@@ -7,6 +7,9 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from tests.metrics.source_guard import committed_blob
+from .test_metric_work_boundaries import bound_adapter, cold, cold_factory, literal_result
+
 ROOT = Path(__file__).resolve().parents[2]
 NATIVE = ROOT / "rust/native_event/src/reactive_numeric.rs"
 HELPER = ROOT / "rust/native_event/src/reactive_numeric/score_completion.rs"
@@ -112,10 +115,33 @@ def test_failed_batch_candidate_prefixes_are_not_completed():
     assert block.index(".complete_terminal_score_calendar(") < block.index("candidate.core.finish_run_output(output)")
 
 
-def test_existing_meta_observer_censors_liquidation_before_metric_eligibility():
-    text = (ROOT / "src/quantbt/optimization/meta_selection/observer.py").read_text()
+def test_existing_meta_observer_censors_liquidation_before_metric_eligibility(cold):
+    text = committed_blob(
+        "949e05bbb67bd3c19493d6f13b7a60331de38adb",
+        "src/quantbt/optimization/meta_selection/observer.py",
+        "2e65e3d3d807e487653413fb3cee67c2ef9f080fb1a34e6b7e904c33f4e1b19c",
+    ).decode()
     assert "elif result.liquidated:\n            status = OutcomeStatus.CENSORED" in text
     assert text.index("elif result.liquidated:") < text.index("elif count < 2:")
+
+    for liquidated in (True, False):
+        result = literal_result(
+            cold, equity=[100.0, 0.0, 10.0, 10.0, 10.0, 10.0],
+            returns=[0.0, -1.0, np.nan, np.nan, np.nan, np.nan],
+        )
+        result.liquidated = liquidated
+        result.metadata["return_contract"] = cold.observer.POSITIVE_CAPITAL_PREFIX
+        adapter, options = bound_adapter(cold, result)
+        observation = adapter.observe(result, report={"sharpe": 2.0, "num_trades": 3}, **options)
+        assert observation.status is cold.observer.OutcomeStatus.CENSORED
+        assert observation.sample_count == 2
+
+    exhausted = literal_result(cold, equity=[0.0] * 6, returns=[np.nan] * 6)
+    exhausted.metadata["return_contract"] = cold.observer.POSITIVE_CAPITAL_PREFIX
+    adapter, options = bound_adapter(cold, exhausted)
+    observation = adapter.observe(exhausted, report={"sharpe": 2.0, "num_trades": 3}, **options)
+    assert observation.sample_count == 0
+    assert observation.status is cold.observer.OutcomeStatus.CENSORED
 
 
 def test_legacy_reducer_formula_is_unchanged_by_completion_hook():

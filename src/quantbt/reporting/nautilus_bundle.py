@@ -374,6 +374,7 @@ def _run_manifest(
         "backend": metadata.get("backend", "nautilus"),
         "engine": metadata.get("engine", "NautilusTrader BacktestEngine"),
         "execution_model": "event-driven bar execution",
+        "effective_execution": config["effective_execution"],
         "instrument_id": metadata.get("instrument_id") or _first_symbol(result),
         "timeframe": metadata.get("timeframe") or _bar_timeframe(metadata.get("bar_type")),
         "data_start": str(idx[0]) if len(idx) else None,
@@ -412,19 +413,25 @@ def _config_payload_from_result(result: BacktestResultV2, metadata: Dict[str, An
     account = dict(run_config.get("account") or {})
     execution = dict(run_config.get("execution") or {})
     fees = dict(run_config.get("fees") or {})
+    requested_fees = dict(run_config.get("requested_generic_fees") or fees)
     sizing = dict(run_config.get("sizing") or {})
     funding = dict(run_config.get("funding") or {})
     nautilus = dict(run_config.get("nautilus") or {})
 
-    requested_fee_rate = _safe_float(metadata.get("fee_rate"))
+    requested_fee_rate = _safe_float(requested_fees.get("one_way_fee_rate"))
     if requested_fee_rate is None:
-        requested_fee_rate = _safe_float(fees.get("one_way_fee_rate"))
-    requested_slippage = _safe_float(metadata.get("slippage"))
-    if requested_slippage is None:
-        requested_slippage = _safe_float(execution.get("legacy_slippage_rate"))
-    requested_slippage_bps = _safe_float(metadata.get("slippage_bps"))
-    if requested_slippage_bps is None:
-        requested_slippage_bps = _safe_float(execution.get("slippage_bps"))
+        requested_fee_rate = _safe_float(metadata.get("fee_rate"))
+    requested_execution = run_config.get("requested_execution")
+    if requested_execution is None:
+        requested_slippage = _safe_float(metadata.get("slippage"))
+        if requested_slippage is None:
+            requested_slippage = _safe_float(execution.get("legacy_slippage_rate"))
+        requested_slippage_bps = _safe_float(metadata.get("slippage_bps"))
+        if requested_slippage_bps is None:
+            requested_slippage_bps = _safe_float(execution.get("slippage_bps"))
+    else:
+        requested_slippage = _safe_float(requested_execution.get("legacy_slippage_rate"))
+        requested_slippage_bps = _safe_float(requested_execution.get("slippage_bps"))
 
     return {
         "schema_version": 2,
@@ -464,8 +471,10 @@ def _config_payload_from_result(result: BacktestResultV2, metadata: Dict[str, An
             "requested_fee_rate": requested_fee_rate,
             "requested_fee_convention": "one_way",
             "requested_fee_source": "endpoint.fee_rate",
-            "legacy_fee_round_trip_ignored": fees.get("round_trip_fee"),
-            "applied_by": "NautilusTrader MakerTakerFeeModel",
+            "legacy_fee_round_trip_ignored": requested_fees.get("round_trip_fee"),
+            "applied_by": (None if fees.get("applied_fee_source") == "no_executable_orders"
+                           else "NautilusTrader MakerTakerFeeModel"),
+            "native_instruments": fees.get("native_instruments"),
             "custom_fee_rate_applied_to_nautilus": False,
         },
         "effective_execution": {
@@ -474,14 +483,18 @@ def _config_payload_from_result(result: BacktestResultV2, metadata: Dict[str, An
             "requested_slippage_source": "endpoint.slippage",
             "applied_by": "NautilusTrader bar market execution",
             "custom_slippage_applied_to_nautilus": False,
+            "applied_external_slippage_bps": 0.0,
+            "slippage_policy": execution.get("slippage_policy", "nautilus_matcher_prices"),
             "fill_price_policy": execution.get("fill_price_policy"),
             "same_bar_policy": execution.get("same_bar_policy"),
             "allow_partial_fill": execution.get("allow_partial_fill"),
             "reject_on_insufficient_margin": execution.get("reject_on_insufficient_margin"),
         },
         "funding": {
-            "use_funding": metadata.get("use_funding", funding.get("use_funding")),
-            "funding_rate": metadata.get("funding_rate", funding.get("funding_rate")),
+            "use_funding": funding.get("use_funding", metadata.get("use_funding")),
+            "funding_rate": funding.get("funding_rate", metadata.get("funding_rate")),
+            **({"policy": funding["policy"], "requested": run_config.get("requested_funding")}
+               if "policy" in funding else {}),
         },
         "nautilus": nautilus,
         "diagnostics": {

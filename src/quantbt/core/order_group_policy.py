@@ -5,12 +5,26 @@ import math
 from numbers import Integral
 
 from .event_chronology_contract import ChronologicalOHLCV1
-from .schema import TimeInForce
+from .schema import OrderType, TimeInForce
 
 DCA_STATIC_LEGACY = 'static_legacy'
 DCA_CANCEL_PENDING_V1 = 'cancel_pending_on_exit_v1'
 DCA_ACTUAL_FILL_V1 = 'actual_fill_vwap_v1'
 DCA_OWNED_FILL_V2 = 'owned_actual_fill_v2'
+
+
+def require_explicit_linked_oco_model(commands) -> None:
+    """Guard the SDK's implicit V2 model at linked price protection admission."""
+    if any(
+        order.parent_order_id is not None and order.oco_group_id is not None
+        and order.order_type in (OrderType.LIMIT, OrderType.STOP_MARKET, OrderType.STOP_LIMIT)
+        for order in commands
+    ):
+        raise NotImplementedError(
+            "EVENT_LINKED_OCO_REQUIRES_EXECUTION_MODEL: select ChronologicalOHLCV1 "
+            "or CloseIngressOHLCV1 with verified opening clocks and a declared path. "
+            "Explicit event_lifecycle_v2_next_bar_close is available for unordered historical reproduction."
+        )
 
 
 def validate_dca_cycle_spec(spec):

@@ -115,8 +115,11 @@ endpoint = QuantBTEndpoint.event_driven_chronological(
 ```
 
 Use `migrate_legacy_order_commands` with an explicit source clock and timestamp
-role. Already effective labels are preserved; close observations schedule the
-next label. Owned DCA and `PortfolioConditionalV1` can explicitly select this
+role. The source timestamp must match a close on the supplied UTC calendar.
+Already effective labels are preserved. Close observations schedule the next
+label after validating the opening clock. A source timestamp between labels is
+retained as audit-only with `SOURCE_CLOCK_NOT_ON_CALENDAR`.
+Owned DCA and `PortfolioConditionalV1` can explicitly select this
 close profile. Portfolio metadata declares `next_bar_close_after_funding`;
 its V4 option retains `next_bar_open`. No automatic old-result equivalence.
 
@@ -154,7 +157,7 @@ Historical V3 reports preserve their original contracts and results.
 | Legacy `orders` with `OrderIntent`/V1 | Market-at-close and limit orders; unsupported stops reject | Use lifecycle commands for the explicit V4 clock. |
 | Event lifecycle/strategy aliases, V2 | Explicit orders and legacy whole-bar matching | A limit entry followed by TP can reuse a pre-entry extreme. Parent/OCO does not establish price order. |
 | `event_driven_chronological` / V4 | Lifecycle orders/supported object callbacks, explicit opens and OHLC/OLHC path | Correct declared order is not observed trades or venue liquidity. Static multi-symbol mapping and callback capabilities remain distinct. |
-| `native_event_bracket_orders` | Static entry/TP/SL lowered to the selected event contract | Explicitly select V4 for chronological limit-entry protection; default stays legacy. |
+| `native_event_bracket_orders` | Static entry/TP/SL lowered to the selected event contract | Parent-linked price protection requires an explicit contract. V4 and V5 follow the declared path. Explicit V2 reproduces the legacy unordered result. |
 | `native_event_dca_grid`, default `static_legacy` | Static base/safety/exit plan, maximum planned exit quantity | TP/SL does not automatically cancel pending safety orders; later fills can reopen unprotected inventory, including under V4. |
 | `native_event_dca_grid`, `cancel_pending_on_exit_v1` | Explicit qualified Python/Rust chronological owner, declared reference/quantities, base-fill activation and fill-phase retirement | Exit-to-flat cancels pending group orders and refuses later placements. Native source/installed controls supersede the earlier Rust-pending row; Nautilus and adaptive actual-VWAP use their separate named policies. |
 | `dca_ladder` | Legacy close entry, whole-range safety limits and TP priority | TP and post-fill liquidation can reuse pre-entry extrema. Disabling same-bar TP does not certify chronological risk. |
@@ -221,6 +224,19 @@ orders and exits. Native-vectorized conditional-column notices retain their
 refuse them before an account runs. Feature columns are not protective orders.
 
 ## Portfolio sizing and risk
+
+`PortfolioConditionalV1` admits targets in the order of `symbols` supplied to
+the run, then the endpoint's configured `symbols` if the run omits it. In
+the absence of both declarations it uses market dictionary order. The market
+and target columns must contain the same unique symbol IDs. An explicit
+symbol order takes precedence over column order. Every target cell must be a
+finite real number, including the final close observation. Boolean and string
+values fail before account creation.
+
+With candle capacity, the command report's `working_qty` is the remaining
+executable quantity. Fully filled orders have zero working quantity on both
+backends. Superseding a partially filled entry retires its leaves and keeps
+protection sized to the actual position.
 
 The `native_vectorized` portfolio alias implements `longshort` only. Other
 allocation modes now reject on both the public endpoint and direct engine
@@ -328,6 +344,13 @@ order does not establish complete campaign protection. Legacy text reproduction
 remains available explicitly.
 
 ## Matching and outcome accounting are separate gates
+
+The V4/V5 bar owner advances its processed-bar frontier only after the bar
+has finished. A matching, funding or projection failure aborts the endpoint
+call. The failed owner retained on the exception is for diagnostics. Recover
+through a fresh run or a supported checkpoint taken at a committed frontier.
+For modeled capacity, terminal cancellation reports include the accepted
+remaining quantity at retirement, including the remainder of an IOC fill.
 
 `closed_outcomes_v1`/net-open lifecycle reporting reduces authoritative recorded
 inventory episodes. It does not select a path or repair a wrong fill. Correct

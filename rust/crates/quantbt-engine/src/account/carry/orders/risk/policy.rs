@@ -44,6 +44,23 @@ pub(super) fn check_transition(
         if after_mm > before_mm + tolerance(before_mm, after_mm) {
             return invalid("order risk worsens maintenance deficit");
         }
+        if before
+            .method
+            .as_ref()
+            .is_some_and(RiskMethodV1::is_binance_account)
+            && let (Some(a), Some(b), Some(am), Some(bm)) = (
+                before.eligible_collateral,
+                after.eligible_collateral,
+                before.maintenance_margin,
+                after.maintenance_margin,
+            )
+        {
+            let old = (1.05 * am - a).max(0.0);
+            let new = (1.05 * bm - b).max(0.0);
+            if new > old + tolerance(old, new) {
+                return invalid("order risk worsens Binance liquidation headroom");
+            }
+        }
         check_native_liquidity_transition(before, after)?;
         if after_im <= tolerance(after_im, 0.0) {
             continue;

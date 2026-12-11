@@ -1,0 +1,391 @@
+{
+  "schema": "qbt-mac-local-phase-receipt/v1",
+  "phase": "P04",
+  "status": "LOCAL_PASS_SCOPED",
+  "source_sha": "dfdfdfce946c34b6a3e5dfc2f5f44bc84dacd8ab",
+  "source_tree": "5f65debba18cebf01488f149a29ceb4768149b3d",
+  "scope_id": "mac-v05-p00-d05872d",
+  "scope": {
+    "path": "docs/upgrades/mac-v0.5/p00/scope.json",
+    "sha256": "67b29abae6034bd79900a15b7aee1dca7e92ca2ae0127bedeba91265d6718e16",
+    "bytes": 180805
+  },
+  "artifact_manifest": ".maturin/mac-v05/gate-s/p02/candidate-final/artifacts.sha256",
+  "core_source_manifest": ".maturin/mac-v05/gate-s/p02/candidate-final/core-source.sha256",
+  "artifact_manifest_sha256": "96876988c3570f13dce4736038546b93d9a15f3815d7cb1c6cbe42bdd3a4fd6d",
+  "core_source_manifest_sha256": "d8f2fabe4f96d0244ef1b384de0cba4e41ab943cb4bd75f71d6a180116be370f",
+  "sdist": {
+    "path": ".maturin/mac-v05/gate-s/p02/candidate-final/direct/quantbt_engine-1.3.0.tar.gz",
+    "sha256": "7853c718e45f76b6f976481e30a29a20b421562d8a70470fef47cf067aa23c4f",
+    "bytes": 2365131
+  },
+  "branch_overlap": {
+    "dev": {
+      "branch_sha": "a4431380ba149809d16e29bfc78ece0707d5a137",
+      "start_branch_sha": "a4431380ba149809d16e29bfc78ece0707d5a137",
+      "common_ancestor": "a4431380ba149809d16e29bfc78ece0707d5a137",
+      "overlap": []
+    },
+    "feat/v1.2.1-economics-apf": {
+      "branch_sha": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+      "start_branch_sha": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+      "common_ancestor": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+      "overlap": []
+    },
+    "feat/regime-intelligence-v1.2": {
+      "branch_sha": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+      "start_branch_sha": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+      "common_ancestor": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+      "overlap": []
+    },
+    "feat/oma-institutional-simulation-v1.2": {
+      "branch_sha": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+      "start_branch_sha": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+      "common_ancestor": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+      "overlap": []
+    },
+    "integration/q121-ri-oma-convergence": {
+      "branch_sha": "b9909e2cda053617b0f2d1f83280894fb4d991f1",
+      "start_branch_sha": "b9909e2cda053617b0f2d1f83280894fb4d991f1",
+      "common_ancestor": "46b870ef8ac65e19ec2145403788625ebe210e9c",
+      "overlap": []
+    },
+    "feat/next-07-bar1m-cross-pool-delay": {
+      "branch_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "start_branch_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "common_ancestor": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "overlap": []
+    }
+  },
+  "resource_inventory": {
+    "path": ".maturin/mac-v05/gate-s/p04/inventory.json",
+    "sha256": "80cbb9c75bda033474d9c406e163840b280ad8bd7a4f820401e88cc5c1cfa032",
+    "bytes": 1238
+  },
+  "installed_roles": {
+    "direct": {
+      "binding": {
+        "core": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p04/scratch/final-direct/venv/lib/python3.12/site-packages/quantbt/__init__.py",
+          "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p02/candidate-final/direct/quantbt_engine-1.3.0-py3-none-any.whl",
+          "wheel_sha256": "83cc3dfe79101997f370c0ac9dbd89e3cdaff03d7a9528061eed0824bc06f335"
+        },
+        "native": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p04/scratch/final-direct/venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p02/candidate-final/direct/quantbt_native-0.4.5-cp312-cp312-linux_x86_64.whl",
+          "wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680"
+        }
+      },
+      "environment": {
+        "quantbt-engine": "1.3.0",
+        "quantbt-native": "0.4.5",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pytest": "9.1.1"
+      },
+      "unique_installed_cases": 252,
+      "total_case_executions": 252,
+      "groups": [
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p04/final-direct-matching.json",
+            "sha256": "8010e6432df85dcdf5fa16afc739891f13628c97395959202695f3dce7bf1f55",
+            "bytes": 2347
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p04/final-direct-matching.xml",
+            "sha256": "6b2aa016a3a5529ea560e08ba822a960a7d8b33a25780dce72cba273cd6359c5",
+            "bytes": 18046
+          },
+          "cases": 104,
+          "input_sha256": {
+            "tests/liquidity_q12109/test_public_depth.py": "34085f2ee8270efbcab5c4729f72333fdacd5447a280c0256aea73886ff3b2dc",
+            "tests/q12116/test_oma_bar1m_lifecycle_protection.py": "46bfd3ce442e992e919e0aa8c3c1ace5b35b42c044567c209a78afdbbf80c308",
+            "tests/q12116/test_oma_matching_constraints.py": "439ba8a40370d897e742d73241f277b57ffa6e47330f5fd824a1fb871a1792ec",
+            "tests/q12116/test_owned_protection_lifecycle.py": "9fe9b5dceacb641afd1fe0d1ee9e435c5da7fcc961976536d655c1730b208a66",
+            "tests/test_mac_p04_depth_gates.py": "729e04fbdebaf1a27023ae113dfd41a91d5d0a77d103820dcf345b7ac754fa0a"
+          },
+          "selectors": [
+            "tests/test_mac_p04_depth_gates.py",
+            "tests/q12116/test_oma_matching_constraints.py",
+            "tests/q12116/test_owned_protection_lifecycle.py",
+            "tests/q12116/test_oma_bar1m_lifecycle_protection.py",
+            "tests/liquidity_q12109/test_public_depth.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p04/final-direct-algo.json",
+            "sha256": "380f728eae04e6f01ded727725848b3e3197e0b463049225559b53300951b584",
+            "bytes": 2333
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p04/final-direct-algo.xml",
+            "sha256": "5c68d45bd821ec8204c459946eb7952b499dbf614abd241505f0b487441bf708",
+            "bytes": 23961
+          },
+          "cases": 148,
+          "input_sha256": {
+            "tests/algorithms_q12110/test_q12110_public.py": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+            "tests/q12116/test_literal_fok_chase.py": "b15240e00a184ac3c8af1d0d3e5688cf3a56dc493f268dd6abc13fa13d937121",
+            "tests/q12116/test_oma_bar1m_lifecycle.py": "f7c50983419903dbd2ff9c5b4c85dd75b77fde8b7f7e1e99ac5984038609d397",
+            "tests/q12116/test_oma_feedback_publication.py": "8abdabe45a208608dcb458094ecb6392e7811f8eeb21a8f4eb40503b441e381d",
+            "tests/q12116/test_venue_execution_profile.py": "540cf649a2e77471578f681cd44f196a029bb3c3b3da1a58c61ff9a22d01a199"
+          },
+          "selectors": [
+            "tests/algorithms_q12110/test_q12110_public.py",
+            "tests/q12116/test_literal_fok_chase.py",
+            "tests/q12116/test_venue_execution_profile.py",
+            "tests/q12116/test_oma_bar1m_lifecycle.py",
+            "tests/q12116/test_oma_feedback_publication.py"
+          ]
+        }
+      ]
+    },
+    "rebuilt": {
+      "binding": {
+        "core": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p04/scratch/final-rebuilt/venv/lib/python3.12/site-packages/quantbt/__init__.py",
+          "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p02/candidate-final/rebuilt/quantbt_engine-1.3.0-py3-none-any.whl",
+          "wheel_sha256": "83cc3dfe79101997f370c0ac9dbd89e3cdaff03d7a9528061eed0824bc06f335"
+        },
+        "native": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p04/scratch/final-rebuilt/venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p02/candidate-final/direct/quantbt_native-0.4.5-cp312-cp312-linux_x86_64.whl",
+          "wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680"
+        }
+      },
+      "environment": {
+        "quantbt-engine": "1.3.0",
+        "quantbt-native": "0.4.5",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pytest": "9.1.1"
+      },
+      "unique_installed_cases": 252,
+      "total_case_executions": 252,
+      "groups": [
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p04/final-rebuilt-matching.json",
+            "sha256": "486bf672a3e8a47f8a065e53e4ed02a14620c579485d2a07432ffb70d916a80c",
+            "bytes": 2350
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p04/final-rebuilt-matching.xml",
+            "sha256": "da7e9a9a7b501cf680776303a8f8f118d8e6f16f99128662ff8f8233cd03b567",
+            "bytes": 18046
+          },
+          "cases": 104,
+          "input_sha256": {
+            "tests/liquidity_q12109/test_public_depth.py": "34085f2ee8270efbcab5c4729f72333fdacd5447a280c0256aea73886ff3b2dc",
+            "tests/q12116/test_oma_bar1m_lifecycle_protection.py": "46bfd3ce442e992e919e0aa8c3c1ace5b35b42c044567c209a78afdbbf80c308",
+            "tests/q12116/test_oma_matching_constraints.py": "439ba8a40370d897e742d73241f277b57ffa6e47330f5fd824a1fb871a1792ec",
+            "tests/q12116/test_owned_protection_lifecycle.py": "9fe9b5dceacb641afd1fe0d1ee9e435c5da7fcc961976536d655c1730b208a66",
+            "tests/test_mac_p04_depth_gates.py": "729e04fbdebaf1a27023ae113dfd41a91d5d0a77d103820dcf345b7ac754fa0a"
+          },
+          "selectors": [
+            "tests/test_mac_p04_depth_gates.py",
+            "tests/q12116/test_oma_matching_constraints.py",
+            "tests/q12116/test_owned_protection_lifecycle.py",
+            "tests/q12116/test_oma_bar1m_lifecycle_protection.py",
+            "tests/liquidity_q12109/test_public_depth.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p04/final-rebuilt-algo.json",
+            "sha256": "76ec6b7561887c408e154058afd391266b0b1b201eb151f5e22055335dbac66b",
+            "bytes": 2336
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p04/final-rebuilt-algo.xml",
+            "sha256": "e12164c1f33af9c501cb81014d3bb2c36842f80dc8eabc11f3b5d337a5e48dfa",
+            "bytes": 23961
+          },
+          "cases": 148,
+          "input_sha256": {
+            "tests/algorithms_q12110/test_q12110_public.py": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+            "tests/q12116/test_literal_fok_chase.py": "b15240e00a184ac3c8af1d0d3e5688cf3a56dc493f268dd6abc13fa13d937121",
+            "tests/q12116/test_oma_bar1m_lifecycle.py": "f7c50983419903dbd2ff9c5b4c85dd75b77fde8b7f7e1e99ac5984038609d397",
+            "tests/q12116/test_oma_feedback_publication.py": "8abdabe45a208608dcb458094ecb6392e7811f8eeb21a8f4eb40503b441e381d",
+            "tests/q12116/test_venue_execution_profile.py": "540cf649a2e77471578f681cd44f196a029bb3c3b3da1a58c61ff9a22d01a199"
+          },
+          "selectors": [
+            "tests/algorithms_q12110/test_q12110_public.py",
+            "tests/q12116/test_literal_fok_chase.py",
+            "tests/q12116/test_venue_execution_profile.py",
+            "tests/q12116/test_oma_bar1m_lifecycle.py",
+            "tests/q12116/test_oma_feedback_publication.py"
+          ]
+        }
+      ]
+    }
+  },
+  "gates": {
+    "MAC:P04-01:gate": {
+      "wp": "P04-01",
+      "oracle": "Route matrix identifies supported MARKET/LIMIT/STOP, TIF and unsupported tuples before matching.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "tests/q12116/test_oma_matching_constraints.py",
+        "P03 exact artifact R3-B roster: explicit MARKET, LIMIT, STOP_MARKET/STOP_LIMIT, GTC/GTD/IOC/FOK"
+      ]
+    },
+    "MAC:P04-02:gate": {
+      "wp": "P04-02",
+      "oracle": "At 2@100 and 3@101, buy4 retains two fills, with 0.402 fee in the 0.001 fixture and finite-depth conservation.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "tests/test_mac_p04_depth_gates.py",
+        "tests/liquidity_q12109/test_public_depth.py"
+      ]
+    },
+    "MAC:P04-03:gate": {
+      "wp": "P04-03",
+      "oracle": "Replace/amend/cancel/expire retains owner, remaining order, effective clock and ack; reject leaves prior order intact.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "tests/q12116/test_oma_bar1m_lifecycle.py",
+        "tests/q12116/test_oma_bar1m_lifecycle_protection.py",
+        "P03 exact artifact R3-B roster: replace ownership, cancel/amend/gtd"
+      ]
+    },
+    "MAC:P04-04:gate": {
+      "wp": "P04-04",
+      "oracle": "Exactly one eligible protection exit and no sibling consumption outside its owner; reduce-only uses actual position.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "tests/q12116/test_owned_protection_lifecycle.py",
+        "tests/q12116/test_oma_bar1m_lifecycle_protection.py",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes"
+      ]
+    },
+    "MAC:P04-05:gate": {
+      "wp": "P04-05",
+      "oracle": "Apply only declared BBO/TIF/post-only policies and reject unqualified chase/iceberg/algo ingress.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "tests/algorithms_q12110/test_q12110_public.py",
+        "tests/q12116/test_literal_fok_chase.py",
+        "tests/q12116/test_venue_execution_profile.py"
+      ]
+    },
+    "MAC:P04-06:gate": {
+      "wp": "P04-06",
+      "oracle": "Fill commits actual use and cancel releases remainder exactly once, including restart after pending amendment.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "tests/test_mac_p04_depth_gates.py",
+        "tests/q12116/test_oma_matching_constraints.py::test_grouped_fok_consumption_and_effective_cancel_survive_cold_restore",
+        "tests/q12116/test_oma_feedback_publication.py"
+      ]
+    }
+  },
+  "supplemental": [
+    {
+      "evidence": {
+        "path": ".maturin/mac-v05/gate-s/p04/qualification-control-depth.json",
+        "sha256": "0771951fe5969a361dd3d0668c816f9b12f5d004a7b0a4af958bf23dec7a5d99",
+        "bytes": 733
+      },
+      "data": {
+        "scope": "Rust native cash-spot public spot depth profile with modeled liquidity; no queue or observed fill calibration",
+        "ask": [
+          {
+            "tick": 100,
+            "lots": 2
+          },
+          {
+            "tick": 101,
+            "lots": 3
+          },
+          {
+            "tick": 102,
+            "lots": 4
+          }
+        ],
+        "fee": {
+          "quote_notional_rate": "0.001",
+          "currency_quantum": "0.001"
+        },
+        "opening_quote": 2000,
+        "fok_4": {
+          "fills": [
+            [
+              2,
+              100
+            ],
+            [
+              2,
+              101
+            ]
+          ],
+          "total_fee": 0.402,
+          "ending_quote": 1597.598,
+          "ending_base": 4
+        },
+        "ioc_6": {
+          "fills": [
+            [
+              2,
+              100
+            ],
+            [
+              3,
+              101
+            ]
+          ],
+          "total_fee": 0.503,
+          "ending_quote": 1496.497,
+          "ending_base": 5,
+          "terminal_remainder": 1
+        },
+        "fok_6": {
+          "fills": [],
+          "fee": 0,
+          "ending_quote": 2000,
+          "ending_base": 0,
+          "depth_used": 0,
+          "terminal_remainder": 6,
+          "followup_fok5_fills": [
+            [
+              2,
+              100
+            ],
+            [
+              3,
+              101
+            ]
+          ]
+        },
+        "inherited_lifecycle_trace": "docs/upgrades/mac-v0.5/p03/receipt.json"
+      }
+    }
+  ],
+  "cleanup": {
+    "status": "PASS",
+    "source_sha": "dfdfdfce946c34b6a3e5dfc2f5f44bc84dacd8ab",
+    "source_tree": "5f65debba18cebf01488f149a29ceb4768149b3d",
+    "before": {
+      "free_bytes": 560422924288,
+      "free_inodes": 81088630
+    },
+    "after": {
+      "free_bytes": 560480518144,
+      "free_inodes": 81090837
+    },
+    "gained_bytes": 57593856,
+    "gained_inodes": 2207,
+    "removed": [
+      ".maturin/mac-v05/gate-s/p04/scratch"
+    ],
+    "retained_count": 31,
+    "retained_sha256": "a5c9aa10d719d31ea3ea923be5fd2a59f40520af63d4d4a5a4b9418ded92b753",
+    "requires_fresh_offline_install": true
+  }
+}

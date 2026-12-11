@@ -1,0 +1,355 @@
+{
+  "schema": "quantbt.mac.v05.p00.capability_inventory.v1",
+  "state": "P00_SOURCE_BOUND",
+  "source_commit": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+  "source_tree": "7b3c40adaedc23e84b14f943cd4264ed461f8c3d",
+  "original_registry": "V0.4 archive → prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_3.zip → registers/endpoint_matrix_original.csv",
+  "scope": {
+    "selected_mvp": "Flat shared account, disjoint alpha instrument universes, linear quote-settled, one physical financial writer",
+    "selected_mvp_gate": "P11 after Gate P",
+    "phase_tags": {
+      "REQUIRED_REBIND": "Mandatory scope for exact evidence reuse or rerun on the owning phase after P00",
+      "OPTIONAL_EVIDENCE": "Exact supported history or candidate cell, separately review before promotion",
+      "EXPECTED_REFUSAL": "Verify explicit unsupported request before engine mutation",
+      "BLOCKED_AUTHORITY": "Requires exact authorized source and matching release claim",
+      "PENDING_DESIGN": "Guide target; source binding is an extension proposal after Gate P"
+    },
+    "evidence_semantics": "A candidate suite locator names retained test classes. It is a routing aid and does not certify every engine/product/clock permutation."
+  },
+  "public_endpoint_count": 50,
+  "profile_count": 63,
+  "families": [
+    {
+      "id": "PFAM:01",
+      "family": "Signal notional",
+      "route_or_contract": "legacy/native_vectorized/target_runtime variants",
+      "required_comparison": "actual qty cash NAV fee funding turnover flip and lot",
+      "evidence_now": "source + historical + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:01.01",
+        "R:01.02",
+        "R:01.03"
+      ]
+    },
+    {
+      "id": "PFAM:02",
+      "family": "pct equity",
+      "route_or_contract": "legacy and native transition",
+      "required_comparison": "pre-trade NAV fraction leverage constraint cost alias and conflict",
+      "evidence_now": "source + historical + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:02.01",
+        "R:02.02",
+        "R:02.03"
+      ]
+    },
+    {
+      "id": "PFAM:03",
+      "family": "Target units",
+      "route_or_contract": "legacy/native vectorized",
+      "required_comparison": "lot and accepted position contract",
+      "evidence_now": "source + historical",
+      "priority": "P0",
+      "routes": [
+        "R:03.01",
+        "R:03.02"
+      ]
+    },
+    {
+      "id": "PFAM:04",
+      "family": "Static event V2",
+      "route_or_contract": "event_driven orders Python/Rust",
+      "required_comparison": "close effective label fills cancellation order status funding phase",
+      "evidence_now": "source + historical",
+      "priority": "P0",
+      "routes": [
+        "R:04.01",
+        "R:04.02"
+      ]
+    },
+    {
+      "id": "PFAM:05",
+      "family": "Reactive event V2",
+      "route_or_contract": "event_driven strategy Python/Rust",
+      "required_comparison": "callback available_at and next-bar no double shift",
+      "evidence_now": "source + historical",
+      "priority": "P0",
+      "routes": [
+        "R:05.01",
+        "R:05.02"
+      ]
+    },
+    {
+      "id": "PFAM:06",
+      "family": "V4",
+      "route_or_contract": "event_lifecycle_v4_chronological Python/Rust static/reactive",
+      "required_comparison": "opening ingress path choice gap capacity stops exact trace",
+      "evidence_now": "source + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:06.01",
+        "R:06.02",
+        "R:06.03"
+      ]
+    },
+    {
+      "id": "PFAM:07",
+      "family": "V5",
+      "route_or_contract": "event_lifecycle_v5_close_chronological Python/Rust static/reactive",
+      "required_comparison": "close-after-funding no past extremes and migration",
+      "evidence_now": "source + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:07.01",
+        "R:07.02"
+      ]
+    },
+    {
+      "id": "PFAM:08",
+      "family": "Intrabar",
+      "route_or_contract": "intrabar_bracket/reference/Rust and session variants",
+      "required_comparison": "SL TP collision gap trailing lots session boundary compiled parity",
+      "evidence_now": "source + historical",
+      "priority": "P0",
+      "routes": [
+        "R:08.01",
+        "R:08.02",
+        "R:08.03"
+      ]
+    },
+    {
+      "id": "PFAM:09",
+      "family": "DCA grid",
+      "route_or_contract": "legacy static and owned actual-fill",
+      "required_comparison": "actual VWAP TP resize partial reopen policy multiple legs",
+      "evidence_now": "maintainer report + historical",
+      "priority": "P0",
+      "routes": [
+        "R:09.01",
+        "R:09.02",
+        "R:09.03"
+      ]
+    },
+    {
+      "id": "PFAM:10",
+      "family": "Fill replay",
+      "route_or_contract": "legacy and native_currency_v1",
+      "required_comparison": "provided execution tape ledger fee funding correction exact accounting",
+      "evidence_now": "source + historical + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:10.01",
+        "R:10.02",
+        "R:10.03"
+      ]
+    },
+    {
+      "id": "PFAM:11",
+      "family": "Portfolio",
+      "route_or_contract": "ordinary longshort/other advertised modes",
+      "required_comparison": "shared account synchronized marks leverage weighting joint path",
+      "evidence_now": "source risk + historical + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:11.01",
+        "R:11.02",
+        "R:11.03",
+        "R:11.04",
+        "R:11.05"
+      ]
+    },
+    {
+      "id": "PFAM:12",
+      "family": "Conditional portfolio",
+      "route_or_contract": "PortfolioConditionalV1 Python/Rust",
+      "required_comparison": "actual target allocation shared capacity reduce-only single capital authority",
+      "evidence_now": "source + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:12.01",
+        "R:12.02"
+      ]
+    },
+    {
+      "id": "PFAM:13",
+      "family": "Strategy margin",
+      "route_or_contract": "StrategyMarginPlanV1/ResultV1",
+      "required_comparison": "isolated/cross bounds reservation and release loan debt/FX scope",
+      "evidence_now": "source + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:13.01"
+      ]
+    },
+    {
+      "id": "PFAM:14",
+      "family": "Liquidation",
+      "route_or_contract": "LiquidationCloseoutV1/V2 and default terminal model",
+      "required_comparison": "mark trigger then actual execution residual debt and no double loss",
+      "evidence_now": "source + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:14.01",
+        "R:14.02",
+        "R:14.03",
+        "R:14.04"
+      ]
+    },
+    {
+      "id": "PFAM:15",
+      "family": "Arbitrage funding",
+      "route_or_contract": "both compatibility and native financial",
+      "required_comparison": "settlement rates/marks actual entitlement sign and staggered fill",
+      "evidence_now": "source + historical + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:15.01",
+        "R:15.02"
+      ]
+    },
+    {
+      "id": "PFAM:16",
+      "family": "Arbitrage basis/carry",
+      "route_or_contract": "multi-leg typed families",
+      "required_comparison": "expiry settlement roll borrow receipt tokens and fees",
+      "evidence_now": "docs + historical + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:16.01",
+        "R:16.02",
+        "R:16.03"
+      ]
+    },
+    {
+      "id": "PFAM:17",
+      "family": "Arbitrage triangle/other basket",
+      "route_or_contract": "actual leg quantities currency conservation and failed hedge recovery",
+      "required_comparison": "full/partial/no fill atomic scope and rounding",
+      "evidence_now": "docs + historical + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:17.01",
+        "R:17.02",
+        "R:17.03"
+      ]
+    },
+    {
+      "id": "PFAM:18",
+      "family": "Options",
+      "route_or_contract": "native_option packages/financial action",
+      "required_comparison": "linear inverse expiry premium cash Greeks margin package commit rollback",
+      "evidence_now": "source/docs + historical + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:18.01",
+        "R:18.02"
+      ]
+    },
+    {
+      "id": "PFAM:19",
+      "family": "Financial native V6",
+      "route_or_contract": "FinancialActionPlanV6 modeled/recorded",
+      "required_comparison": "order/report corrections and handoff identity cumulative idempotency expiry payment",
+      "evidence_now": "source + maintainer report + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:19.01",
+        "R:19.02"
+      ]
+    },
+    {
+      "id": "PFAM:20",
+      "family": "Nautilus comparator",
+      "route_or_contract": "ordinary and explicit candle V1/V2",
+      "required_comparison": "compare only shared fill contract; no exchange-exact claim",
+      "evidence_now": "docs + blocked runtime",
+      "priority": "P1",
+      "routes": [
+        "R:20.01",
+        "R:20.02"
+      ]
+    },
+    {
+      "id": "PFAM:21",
+      "family": "Portfolio analytics APF",
+      "route_or_contract": "APFPlan/APFResult",
+      "required_comparison": "TWR external flows attribution terminal and calendar FX",
+      "evidence_now": "source exports + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:21.01",
+        "R:21.02"
+      ]
+    },
+    {
+      "id": "PFAM:22",
+      "family": "RI",
+      "route_or_contract": "approved 216-item register",
+      "required_comparison": "regime labeling PIT mature outcomes response opportunity vs forward policy",
+      "evidence_now": "prior specs + oracle only",
+      "priority": "P0",
+      "routes": [
+        "R:22.01",
+        "R:22.02"
+      ]
+    },
+    {
+      "id": "PFAM:23",
+      "family": "WFO/Optuna",
+      "route_or_contract": "Mode 1/4/5 all qualified domain routes",
+      "required_comparison": "fold causal search bank cache isolation holdout mutation and metrics",
+      "evidence_now": "source + historical smoke + oracle",
+      "priority": "P0",
+      "routes": [
+        "R:23.01",
+        "R:23.02"
+      ]
+    },
+    {
+      "id": "PFAM:24",
+      "family": "BAR1M",
+      "route_or_contract": "explicit typed market inputs",
+      "required_comparison": "1m completeness and parent information clock risk gap",
+      "evidence_now": "source + oracle",
+      "priority": "P1",
+      "routes": [
+        "R:24.01",
+        "R:24.02"
+      ]
+    },
+    {
+      "id": "PFAM:25",
+      "family": "Reporting",
+      "route_or_contract": "full/minimal/audit metrics+chart domain exports",
+      "required_comparison": "metric invariance fields actual ledger vs signals no fictitious return",
+      "evidence_now": "source + historical",
+      "priority": "P0",
+      "routes": [
+        "R:25.01"
+      ]
+    },
+    {
+      "id": "PFAM:26",
+      "family": "Package and performance",
+      "route_or_contract": "installed core/native Rust descriptor and Python",
+      "required_comparison": "exact wheel byte identity warm/cold RSS callbacks cache WFO throughput",
+      "evidence_now": "release metadata only",
+      "priority": "P0",
+      "routes": [
+        "R:26.01",
+        "R:26.02"
+      ]
+    }
+  ],
+  "scope_class_counts": {
+    "REQUIRED_REBIND": 41,
+    "OPTIONAL_EVIDENCE": 14,
+    "EXPECTED_REFUSAL": 5,
+    "PENDING_DESIGN": 1,
+    "BLOCKED_AUTHORITY": 2
+  },
+  "route_map": "route_binding.csv",
+  "source_map": "source_map.csv"
+}

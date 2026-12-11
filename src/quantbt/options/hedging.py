@@ -41,9 +41,15 @@ class OptionHedgeConfig:
     min_band: float = 0.01
     hedge_contract_multiplier: float = 1.0
     metadata: Dict = field(default_factory=dict)
+    underlying_price_currency: str | None = field(default=None, kw_only=True)
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "policy", _coerce_policy(self.policy))
+        if self.underlying_price_currency is not None:
+            currency = self.underlying_price_currency
+            if not isinstance(currency, str) or not currency.strip():
+                raise ValueError("underlying_price_currency must be a nonempty currency code")
+            object.__setattr__(self, "underlying_price_currency", currency.strip().upper())
         finite_number(self.target_delta, "target_delta")
         for name in ("threshold", "enter_band", "exit_band", "rebalance_interval_ns", "realized_vol_multiplier", "min_band"):
             finite_number(getattr(self, name), name, minimum=0.0)

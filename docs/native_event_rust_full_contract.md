@@ -759,6 +759,30 @@ compatibility, but on a full-capability wheel it returns `RustFullRunner`.
 The older `RustBatchedRunner` remains a separate legacy single-symbol runner
 and deliberately keeps its narrower fail-fast contract.
 
+The backend verifies any supplied `prepared_market_core` against the live
+entry for the same input in its prepared-market cache. The identity includes
+the UTC calendar, symbol order, OHLCV, funding and observed close masks. To
+prepare after eviction, supply the market arrays through
+`prepare_rust_batched_runner` and omit the old core. Both native static ABIs
+use the bound market before creating a session or typed request.
+The runner exposes the bound core as a read-only reference. Cache eviction
+or clearing a runner's tape caches preserves the core already bound to it.
+
+Legacy `run_orders` and `run_order_commands` accept a compiled tape alongside
+the source orders. Both inputs must describe the same tape. The compiler
+binds the primitive bytes, dtype, shape and strides. Imported arrays undergo
+a source-to-primitive check and execute from the verified copy. Quantity
+preflight can compile a new tape from the verified source when quantities
+change.
+
+Compiled-only score, compact and audit requests check the calendar, symbol
+axis and compiler layout before looking up a cached native request.
+Source-consistent imported tapes are compiled into immutable buffers before
+the owner uses them.
+Cached pointers hold their own NumPy layout views over the verified bytes.
+A shared full runner serializes execution, diagnostics and cache clears
+while Rust holds its command buffer and mutable session.
+
 ## Conformance evidence
 
 The shared suite is:

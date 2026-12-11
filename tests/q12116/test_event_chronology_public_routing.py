@@ -407,9 +407,8 @@ def test_static_rust_v4_requires_batch_before_existing_chronology_handoff(monkey
     engine = routing.NativeEventBackend(routing.NativeEventConfig(
         account=AccountConfig(initial_capital=1000.0), native_backend="python", execution_contract=chronology))
     engine.config = replace(engine.config, native_backend="rust")
-    market = SimpleNamespace(idx=idx, symbols=("x",), signature=engine._market_signature(idx, ["x"]),
-        closes=np.full((2, 1), 100.0), highs=np.full((2, 1), 100.0), lows=np.full((2, 1), 100.0),
-        funding=np.zeros((2, 1)), is_funding_bar=np.zeros(2, dtype=bool))
+    observed = {"x": pd.Series(100.0, index=idx)}
+    market = engine.prepare_market_arrays(idx, observed, observed, observed)
     status = wheel_status(missing=(BATCH_CAPABILITY,) if missing_batch else ())
     seen = {}
     def select(**kwargs):
@@ -445,9 +444,11 @@ def test_static_rust_v4_requires_batch_before_existing_chronology_handoff(monkey
 
 @pytest.mark.parametrize("missing_batch", (False, True))
 def test_callback_rust_v4_declares_transports_without_callback_or_owner_creation(monkeypatch, missing_batch):
+    idx = pd.date_range("2026-01-01", periods=2, freq="h", tz="UTC")
+    chronology = ChronologicalOHLCV1(tuple(int(value) - 1 for value in idx.asi8), "OHLC")
     engine = routing.NativeEventBackend(routing.NativeEventConfig(
         account=AccountConfig(initial_capital=1000.0), native_backend="python",
-        execution_contract=profile(), reactive_kernel_mode="single_pass", audit_mode="native_trace"))
+        execution_contract=chronology, reactive_kernel_mode="single_pass", audit_mode="native_trace"))
     engine.config = replace(engine.config, native_backend="rust")
     status = wheel_status(missing=(BATCH_CAPABILITY,) if missing_batch else ())
     engine._backend_selection = resolve(status=status, mode="python_callback_compat")
@@ -456,12 +457,16 @@ def test_callback_rust_v4_declares_transports_without_callback_or_owner_creation
     adapter = SimpleNamespace(requirements=SimpleNamespace(active_orders="none", context_mode="view"), strategy_id="routing-only")
     monkeypatch.setattr(routing.PreparedStrategyAdapter, "prepare", lambda strategy: adapter)
     monkeypatch.setattr(routing.NativeEventScoreRequirements, "from_strategy", lambda strategy, *, base: base)
-    monkeypatch.setattr(engine, "prepare_market_arrays", forbidden)
+    monkeypatch.setattr(engine, "_create_reactive_session", forbidden)
     def capture(request):
         raise CapturedPlan(request)
     monkeypatch.setattr(routing, "resolve_execution_plan", capture)
+    observed = {"x": pd.Series(100.0, index=idx)}
     with pytest.raises(CapturedPlan) as caught:
-        engine.run_strategy(datetime_index=(), closes={}, symbols=["x"], strategy=SimpleNamespace(on_bar=forbidden))
+        engine.run_strategy(
+            datetime_index=idx, closes=observed, highs=observed, lows=observed, opens=observed,
+            symbols=["x"], strategy=SimpleNamespace(on_bar=forbidden),
+        )
     request = caught.value.request
     assert request.requested_backend == "rust"
     assert request.execution_contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL

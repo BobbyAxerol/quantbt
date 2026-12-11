@@ -1,6 +1,6 @@
 //! Ordered multi-target exits that post only through IntrabarStateV1.
 
-use quantbt_engine::chronology::{first_passage_fraction, risk_crossing_fraction};
+use quantbt_engine::chronology::risk_crossing_fraction;
 
 use super::multi_tp::{MultiTpCampaignV1, grid_value};
 use super::*;
@@ -35,10 +35,11 @@ impl IntrabarRequestV1 {
             );
         }
         self.multi_tp_mark(state, last_ref, open)?;
+        let tick = self.account.tick_size;
         let stop_hit = if campaign.side > 0 {
-            self.low(t) <= state.active_stop
+            snap_protective_touch(self.low(t), state.active_stop, tick) <= state.active_stop
         } else {
-            self.high(t) >= state.active_stop
+            snap_protective_touch(self.high(t), state.active_stop, tick) >= state.active_stop
         };
         let target_hit = campaign
             .target_prices
@@ -47,9 +48,9 @@ impl IntrabarRequestV1 {
             .any(|(price, lots)| {
                 *lots > 0
                     && if campaign.side > 0 {
-                        self.high(t) >= *price
+                        snap_protective_touch(self.high(t), *price, tick) >= *price
                     } else {
-                        self.low(t) <= *price
+                        snap_protective_touch(self.low(t), *price, tick) <= *price
                     }
             });
         if stop_hit && target_hit && *flags & INTRABAR_FLAG_AMBIGUOUS == 0 {
@@ -77,7 +78,13 @@ impl IntrabarRequestV1 {
                     .map(|fraction| (fraction, -2_i16));
                 choose_event(
                     &mut event,
-                    first_passage_fraction(*last_ref, end, state.active_stop, campaign.side < 0)?,
+                    protective_crossing(
+                        *last_ref,
+                        end,
+                        state.active_stop,
+                        campaign.side < 0,
+                        tick,
+                    )?,
                     -1,
                 );
                 for (index, (price, lots)) in campaign
@@ -89,7 +96,7 @@ impl IntrabarRequestV1 {
                     if *lots > 0 {
                         choose_event(
                             &mut event,
-                            first_passage_fraction(*last_ref, end, *price, campaign.side > 0)?,
+                            protective_crossing(*last_ref, end, *price, campaign.side > 0, tick)?,
                             index as i16,
                         );
                     }

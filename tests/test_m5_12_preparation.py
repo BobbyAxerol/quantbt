@@ -60,7 +60,7 @@ def test_endpoint_baselines_are_additive(baseline):
         id="EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE", ctx=ast.Load())))
     assert not result["removed_methods"]
     assert not result["removed_exports"]
-    added = {"event_driven_chronological", "intrabar_bracket_chronological"}
+    added = {"alpha_portfolio", "event_driven_chronological", "intrabar_bracket_chronological"}
     if baseline == "v1.1.1":
         added.add("research_report")
     assert set(result["added_methods"]) == added
@@ -71,10 +71,13 @@ def test_endpoint_baselines_are_additive(baseline):
     reviewed_exports = subprocess.check_output(["git", "show", f"{reviewed_commit}:{api.INIT}"], cwd=ROOT)
     reviewed_methods = api.methods(reviewed_endpoint)
     current_methods = api.methods((ROOT / api.ENDPOINT).read_bytes())
-    assert result["public_method_count"] == len(reviewed_methods) == 50
-    assert current_methods.keys() == reviewed_methods.keys()
-    for name, method in current_methods.items():
-        reviewed = reviewed_methods[name]
+    assert len(reviewed_methods) == 50 and result["public_method_count"] == 51
+    assert current_methods.keys() == reviewed_methods.keys() | {"alpha_portfolio"}
+    mac = current_methods["alpha_portfolio"]
+    assert ast.dump(mac.args) == ast.dump(args("cls, *, registry, market, seed: int = 0, **configuration"))
+    assert api.callable_contract(mac) == api.callable_contract(ast.parse("@classmethod\ndef mac(cls): pass").body[0])
+    for name, reviewed in reviewed_methods.items():
+        method = current_methods[name]
         assert ast.dump(method.args) == ast.dump(reviewed.args), name
         assert api.callable_contract(method) == api.callable_contract(reviewed), name
     assert api.exports((ROOT / api.INIT).read_bytes()) == api.exports(reviewed_exports)

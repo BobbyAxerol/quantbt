@@ -11,6 +11,7 @@ from .event_outcome_source import (
     event_path_identities, fill_timestamp_ns,
 )
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
+from .close_ingress import EVENT_LIFECYCLE_V5_CLOSE_CHRONOLOGICAL
 from .position_episodes import PositionEpisodesV1, near
 
 
@@ -232,4 +233,6 @@ def produce_event_outcomes(result, source):
         initial_equity=source.initial_equity, all_episode_realized_net=net, terminal_unrealized=unrealized,
         terminated_unrealized=source.total_terminated_unrealized, non_trading_account_adjustment=adjustment,
         terminal_equity=source.terminal_equity, reconciliation_error=reconciled-source.terminal_equity,
-        clock_policy="chronological_v4_modeled_bar_label").items()))
+        clock_policy=("chronological_v5_modeled_bar_label"
+                      if metadata["execution_contract_id"] == EVENT_LIFECYCLE_V5_CLOSE_CHRONOLOGICAL
+                      else "chronological_v4_modeled_bar_label")).items()))

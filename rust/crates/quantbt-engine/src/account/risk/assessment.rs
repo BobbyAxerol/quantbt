@@ -7,13 +7,60 @@ pub fn assess_risk_v1(
     request: &RiskRequestV1,
     carry_ladder: &[LiquidityPointV1],
 ) -> FinancialResult<RiskReportV1> {
+    assess_risk_with_working_quota(account, request, carry_ladder, None, None)
+}
+
+pub(crate) fn assess_risk_with_working_quota(
+    account: &FinancialAccountV1,
+    request: &RiskRequestV1,
+    carry_ladder: &[LiquidityPointV1],
+    working_quota: Option<(BalanceKeyV1, i64)>,
+    native_order_start: Option<usize>,
+) -> FinancialResult<RiskReportV1> {
+    assess_risk_at_ledger_frontier(
+        account,
+        request,
+        carry_ladder,
+        working_quota,
+        native_order_start,
+        request.frame.as_of,
+    )
+}
+
+pub(crate) fn assess_risk_at_ledger_frontier(
+    account: &FinancialAccountV1,
+    request: &RiskRequestV1,
+    carry_ladder: &[LiquidityPointV1],
+    working_quota: Option<(BalanceKeyV1, i64)>,
+    native_order_start: Option<usize>,
+    ledger_through: i64,
+) -> FinancialResult<RiskReportV1> {
     if account.poisoned {
         return Err(FinancialErrorV1::Poisoned);
     }
-    validate_risk_request_v1(account, request)?;
+    validate_risk_request_through(account, request, ledger_through, native_order_start)?;
     liquidity::validate_ladder(account, carry_ladder)?;
-    let actual = snapshot(account, request, carry_ladder, 0)?;
-    let completion_paths = envelope::completion_paths(account, request, carry_ladder, &actual)?;
+    let actual = snapshot(
+        account,
+        request,
+        carry_ladder,
+        0,
+        working_quota,
+        ledger_through,
+    )?;
+    let mut completion_paths = envelope::completion_paths(
+        account,
+        request,
+        carry_ladder,
+        &actual,
+        working_quota,
+        ledger_through,
+    )?;
+    super::okx_account::select_completion_branch(&mut completion_paths)?;
+    let actual = completion_paths
+        .first()
+        .and_then(|path| path.snapshot.clone())
+        .unwrap_or(actual);
     let projected = completion_paths
         .last()
         .cloned()
@@ -35,17 +82,47 @@ pub fn assess_risk_v1(
     })
 }
 
+pub(crate) fn assess_risk_on_modeled_bar(
+    account: &FinancialAccountV1,
+    request: &RiskRequestV1,
+    ladder: &[LiquidityPointV1],
+    seal_at: i64,
+) -> FinancialResult<RiskSnapshotV1> {
+    if account.poisoned {
+        return Err(FinancialErrorV1::Poisoned);
+    }
+    let accounts = &account.plan.accounts;
+    if !(2..=4).contains(&accounts.len())
+        || !matches!(request.profiles.first().map(|profile| &profile.method),
+            Some(RiskMethodV1::CrossGross(pool)) if request.profiles.len() == accounts.len()
+                && request.profiles.iter().zip(accounts).all(|(profile, account)|
+                    profile.account == *account && profile.method == RiskMethodV1::CrossGross(*pool)))
+        || !request.obligations.is_empty()
+        || !request.horizons.is_empty()
+        || !request.commitments.is_empty()
+    {
+        return Err(FinancialErrorV1::InvalidInput(
+            "modeled cursor requires the fixed shared gross risk roster",
+        ));
+    }
+    validate_risk_request_through(account, request, seal_at, None)?;
+    liquidity::validate_ladder(account, ladder)?;
+    snapshot(account, request, ladder, 0, None, seal_at)
+}
+
 pub(super) fn snapshot(
     account: &FinancialAccountV1,
     request: &RiskRequestV1,
     ladder: &[LiquidityPointV1],
     completed: u16,
+    working_quota: Option<(BalanceKeyV1, i64)>,
+    ledger_through: i64,
 ) -> FinancialResult<RiskSnapshotV1> {
-    let base = account.full_valuation(&request.frame)?;
+    let base = account.value_on_modeled_bar(&request.frame, ledger_through)?;
     let scenarios = request
         .scenarios
         .iter()
-        .map(|s| account.full_valuation(&s.frame))
+        .map(|s| account.value_on_modeled_bar(&s.frame, ledger_through))
         .collect::<FinancialResult<Vec<_>>>()?;
     let mut units = Vec::with_capacity(account.plan.accounts.len());
     for &physical in &account.plan.accounts {
@@ -76,10 +153,37 @@ pub(super) fn snapshot(
             Some(p) => Some(p),
         };
         let nav = base.accounts.get(&physical).copied().flatten();
-        let collateral = usable
-            .map(|p| collateral_value(&base, &request.frame, p, None, &mut issues))
-            .transpose()?
-            .flatten();
+        let venue_profile = usable.filter(|p| p.method.is_venue_linear());
+        let venue = match venue_profile {
+            Some(profile) => {
+                let RiskMethodV1::VenueLinear(policy) = &profile.method else {
+                    unreachable!()
+                };
+                super::venue_linear::assess(account, &base, &request.frame, profile, policy)?
+            }
+            None => None,
+        };
+        let binance_profile = usable.filter(|p| p.method.is_binance_account());
+        let binance = if let Some(profile) = binance_profile
+            && let RiskMethodV1::BinanceAccount(policy) = &profile.method
+        {
+            super::binance_account::assess(account, &base, request, profile, policy, completed)?
+        } else {
+            None
+        };
+        let collateral = if binance_profile.is_some() {
+            binance
+                .as_ref()
+                .map(|row| finite(row.equity_before_open_loss - row.open_loss))
+                .transpose()?
+        } else if venue_profile.is_some() {
+            venue.as_ref().map(|row| row.adjusted_equity_usd)
+        } else {
+            usable
+                .map(|p| collateral_value(&base, &request.frame, p, None, &mut issues))
+                .transpose()?
+                .flatten()
+        };
         let gross = gross_exposure(account, &base, &request.frame, physical)?;
         let mut scenario_results = Vec::with_capacity(scenarios.len());
         for (scenario, valuation) in request.scenarios.iter().zip(&scenarios) {
@@ -105,7 +209,7 @@ pub(super) fn snapshot(
                 .map(|(a, b)| finite((a - b).max(0.0)))
                 .transpose()?;
             let loss = nav_loss.zip(collateral_loss).map(|(a, b)| a.max(b));
-            if usable.is_some_and(|p| p.method == RiskMethodV1::Scenario) {
+            if usable.is_some_and(|p| p.method.is_scenario()) {
                 issues.extend(valuation_issues(account, valuation, physical));
             }
             scenario_results.push(RiskScenarioResultV1 {
@@ -121,11 +225,11 @@ pub(super) fn snapshot(
             Some(
                 RiskMethodV1::Gross | RiskMethodV1::CrossGross(_) | RiskMethodV1::TieredGross(_),
             ) => gross,
-            Some(RiskMethodV1::Scenario) if scenario_results.is_empty() => {
+            Some(method) if method.is_scenario() && scenario_results.is_empty() => {
                 issues.push(RiskIssueV1::MissingScenarios(physical));
                 None
             }
-            Some(RiskMethodV1::Scenario) => scenario_results
+            Some(method) if method.is_scenario() => scenario_results
                 .iter()
                 .try_fold(0.0_f64, |worst, row| row.loss.map(|v| worst.max(v))),
             _ => None,
@@ -162,6 +266,46 @@ pub(super) fn snapshot(
             })
             .transpose()?
             .flatten();
+        let (okx_options, okx_spot_alternative) = match usable.map(|p| &p.method) {
+            Some(method) if method.is_okx_account() => {
+                let report = super::okx_account::assess(
+                    account,
+                    &base,
+                    request,
+                    physical,
+                    method,
+                    completed,
+                    working_quota,
+                )?;
+                report.map_or((None, None), |row| (Some(row.derivatives), row.with_spot))
+            }
+            Some(RiskMethodV1::OkxOptions(policy)) => (
+                super::okx_options::assess(account, &base, request, &scenarios, policy)?,
+                None,
+            ),
+            _ => (None, None),
+        };
+        let margin = if usable.is_some_and(|p| p.method.is_okx_options()) {
+            okx_options
+                .as_ref()
+                .map(|row| (row.initial_margin, row.maintenance_margin))
+        } else if binance_profile.is_some() {
+            binance
+                .as_ref()
+                .map(|row| -> FinancialResult<_> {
+                    Ok((
+                        finite(row.futures_initial_margin + row.loan_initial_margin)?,
+                        finite(row.futures_maintenance_margin + row.loan_maintenance_margin)?,
+                    ))
+                })
+                .transpose()?
+        } else if venue_profile.is_some() {
+            venue
+                .as_ref()
+                .map(|row| (row.initial_margin_usd, row.maintenance_margin_usd))
+        } else {
+            margin
+        };
         let initial_margin = margin.map(|m| m.0);
         let maintenance_margin = margin.map(|m| m.1);
         let initial_shortfall = initial_margin
@@ -265,6 +409,10 @@ pub(super) fn snapshot(
             profile_id: profile.map(|p| p.profile_id),
             profile_revision: profile.map(|p| p.revision),
             method: profile.map(|p| p.method.clone()),
+            venue_linear: venue,
+            binance_account: binance,
+            okx_options,
+            okx_spot_alternative,
             nav,
             eligible_collateral: collateral,
             gross_exposure: gross,
@@ -280,10 +428,10 @@ pub(super) fn snapshot(
             issues,
         });
     }
-    let margin_pools = pools::gross_margin_pools(&units)?;
+    let margin_pools = pools::margin_pools(&units, request, completed)?;
     let mut flags = RiskFlagsV1::default();
     for unit in &mut units {
-        if let Some(RiskMethodV1::CrossGross(id)) = unit.method {
+        if let Some(id) = unit.method.as_ref().and_then(RiskMethodV1::pool_id) {
             let pool = margin_pools
                 .iter()
                 .find(|pool| pool.pool_id == id)
@@ -335,7 +483,7 @@ pub(super) fn merge_flags(target: &mut RiskFlagsV1, source: &RiskFlagsV1) {
     target.settlement_pending |= source.settlement_pending;
 }
 
-fn collateral_value(
+pub(super) fn collateral_value(
     value: &FinancialValuationV1,
     frame: &FinancialValuationFrameV1,
     profile: &RiskProfileV1,
@@ -351,7 +499,7 @@ fn collateral_value(
     {
         return Ok(None);
     }
-    let mut total = 0.0;
+    let mut total = crate::account::finite_sum::FiniteSum::default();
     for exposure in value
         .exposures
         .iter()
@@ -398,7 +546,7 @@ fn collateral_value(
         let Some(fx) = current_price(frame.fx_to_reporting[index], frame.as_of) else {
             return Ok(None);
         };
-        total = finite(total + finite(native * fx)?)?;
+        total.add(native * fx)?;
     }
     for position in value
         .positions
@@ -414,9 +562,9 @@ fn collateral_value(
         ) else {
             return Ok(None);
         };
-        total = finite(total + finite(native * fx)?)?;
+        total.add(native * fx)?;
     }
-    Ok(Some(total))
+    Ok(Some(total.value()?))
 }
 
 pub(super) fn tier_value(amount: f64, schedule: &RiskCollateralScheduleV1) -> FinancialResult<f64> {
@@ -447,7 +595,8 @@ fn gross_exposure(
 ) -> FinancialResult<Option<f64>> {
     let mut gross = 0.0;
     for position in value.positions.iter().filter(|p| p.key.0 == physical) {
-        let index = position.key.1.0 as usize;
+        let (_, instrument, _) = split_position_key_v1(position.key)?;
+        let index = instrument.0 as usize;
         let Some(mark) = current_price(frame.instrument_marks[index], frame.as_of) else {
             return Ok(None);
         };
@@ -483,19 +632,18 @@ fn valuation_issues(
                     .balances
                     .get(&(physical, *currency))
                     .is_some_and(|b| b.fields().iter().any(|&v| v != 0))
-                    || account.state.positions.iter().any(|(&(a, i), p)| {
-                        a == physical
-                            && p.lots != 0
-                            && account.plan.instruments[i.0 as usize].settlement == *currency
+                    || value.positions.iter().any(|position| {
+                        position.key.0 == physical && position.settlement == *currency
                     })
             }
             FinancialValuationIssueV1::MissingMark(instrument)
             | FinancialValuationIssueV1::StaleMark(instrument)
-            | FinancialValuationIssueV1::UnavailableMark(instrument) => account
-                .state
-                .positions
-                .get(&(physical, *instrument))
-                .is_some_and(|p| p.lots != 0),
+            | FinancialValuationIssueV1::UnavailableMark(instrument) => {
+                value.positions.iter().any(|position| {
+                    split_position_key_v1(position.key)
+                        .is_ok_and(|(a, i, _)| a == physical && i == *instrument)
+                })
+            }
         })
         .cloned()
         .map(RiskIssueV1::Valuation)

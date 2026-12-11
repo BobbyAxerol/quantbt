@@ -9,6 +9,14 @@ contains canonical-to-local and local-to-canonical offsets plus `observed`,
 `stale`, and `tradable` flags. A source bar is tradable only when it is
 observed; a stale mark is never implicitly executable.
 
+Input timestamps are normalized to UTC nanoseconds before mapping and
+fingerprinting. Indexes with different storage units describe the same calendar
+when every instant matches. Market and calendar inputs require unique normalized
+symbols, and prepared market data requires unique case-insensitive column names.
+Rebuild handles created with non-nanosecond indexes by earlier implementations
+from their original data. The original timestamp unit is absent from those
+handles.
+
 ## Policies
 
 - `exact` is the certified default. Timestamp order and length must match

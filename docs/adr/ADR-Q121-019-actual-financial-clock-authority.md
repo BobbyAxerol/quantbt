@@ -34,6 +34,14 @@ eligible economic clocks, may affect entitlement membership. The common episode
 and funding reducers remain the numerical authority. Do not compute PnL from
 prices, funding rates, equity or a second book.
 
+Timely fixings use the actual dispatch ordinal. For a late fixing with a
+same-clock cause, the optional `financial_funding_fixing_anchors_v1` result
+binds the fixing event to its original native anchor on the same account
+generation and horizon. An empty anchor roster proves boundary-first
+membership for late fixings in that capture. Funded readback retains that
+proof in the source identity and charges the existing audit budget. A legacy
+capture with ambiguous same-tick membership needs the original evidence.
+
 A busted canonical entry creates no invented trade. Any retained fee and observed
 funding without a surviving episode remain explicit non-episode account/action
 costs, reconciled once. Preserve the old V1 profile and its guards. Product/FX

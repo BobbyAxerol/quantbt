@@ -323,18 +323,22 @@ def test_independent_owners_share_no_mutable_slots_or_id_lifetimes(tape):
     assert other.compiled_rows == 1 and other.id_namespace == ("right",)
 
 
-def test_nan_and_equality_errors_retain_existing_compiler_behavior(tape):
-    command = order(tape, 1, "nan", price=float("nan"))
+def test_nonfinite_orders_and_equality_errors_match_reference_packing(tape):
+    command = order(tape, 1, "nan")
+    object.__setattr__(command, "price", float("nan"))
     compare(tape, (), 0)
-    compare(tape, (command,), 1)
-    compare(tape, (command,), 1)
-    assert tape.delta.compiled_rows == 1
+    with pytest.raises(ValueError, match="price > 0 and finite"):
+        tape.reference.pack((command,))
+    with pytest.raises(ValueError, match="price > 0 and finite"):
+        tape.delta.pack_bar((command,), 1)
+    assert tape.delta.compiled_rows == 0
+    assert tape.delta.id_namespace == ()
     left = order(tape, 1, "array-meta", metadata={"array": np.array([1, 2])})
     right = replace(left, metadata={"array": np.array([1, 2])})
-    compare(tape, (command, left), 1)
+    compare(tape, (left,), 1)
     with pytest.raises(ValueError, match="truth value"):
-        tape.delta.pack_bar((command, right), 1)
-    compare(tape, (command, left), 1)
+        tape.delta.pack_bar((right,), 1)
+    compare(tape, (left,), 1)
 
 
 def test_future_change_and_speculative_rollback_keep_namespace_and_ordinals(tape):

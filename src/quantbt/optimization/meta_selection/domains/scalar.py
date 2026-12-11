@@ -74,6 +74,8 @@ class ScalarDomainAdapter(DomainAdapter):
     def observer_evaluator(self, data, fold, task):
         from ....endpoint import QuantBTEndpoint
         from ....walkforward import WalkForwardEngine
+        from ...wfo_work_lineage import generation_ids
+        from ...work_lineage import owner as work_owner, task_scope
         from ..runtime import isolated_observer_rng
 
         owner = self.runtime
@@ -86,8 +88,19 @@ class ScalarDomainAdapter(DomainAdapter):
 
         def evaluate(candidate):
             self._check()
-            with isolated_observer_rng(task.resolved_fold_seed + candidate.native_trial_id + 1):
+            labels = ()
+            if work_owner() is not None:
+                labels = tuple(sorted(dict(candidate_id=candidate.candidate_id,
+                    fold_id=int(fold.fold_id), native_trial_id=int(candidate.native_trial_id),
+                    stage=EvaluationStage.POST_SEAL_FORWARD.value,
+                    data_cutoff_ns=int(pd.Timestamp(task.data_cutoff).value),
+                    decision_sealed_at_ns=int(pd.Timestamp(task.decision_sealed_at).value),
+                    retention=owner.engine.scorer.score_config.report_level).items()))
+            with task_scope("observer_forward", labels=labels) as work, \
+                    isolated_observer_rng(task.resolved_fold_seed + candidate.native_trial_id + 1):
                 output = auxiliary._call_strategy(data, dict(candidate.effective_params), fold)
+                if work is not None:
+                    work.bind_generations(generation_ids(auxiliary))
                 self.validate_payload(output, fold.test_index)
                 prefix = data.loc[:fold.test_index[-1]]
                 diagnostic = QuantBTEndpoint(owner.engine.scorer.score_config)

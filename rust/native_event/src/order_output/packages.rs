@@ -183,6 +183,7 @@ impl PackageExecutionCore {
                 PackagePolicyV1::SimAccountAtomicMultiCurrency => {
                     "sim_account_atomic_multi_currency"
                 }
+                PackagePolicyV1::SimAccountAtomicNetOutput => "sim_account_atomic_net_output",
             });
             o.loci.push(match spec.locus {
                 AlgorithmLocusV1::Client => "client",

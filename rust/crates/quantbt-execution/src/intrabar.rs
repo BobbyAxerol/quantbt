@@ -8,6 +8,7 @@
 use std::sync::Arc;
 
 use quantbt_domain::execution_work::{ExecutionWorkProbeV1, ExecutionWorkRouteV1};
+use quantbt_engine::chronology::first_passage_fraction;
 use quantbt_engine::{
     ExecutionModelPlanV1, FullMarketData, MetricContractV2, MetricFinishInputV2,
     NativeMetricSnapshotV2, OnlineMetricReducerV2,
@@ -1626,20 +1627,21 @@ impl IntrabarRequestV1 {
     ) -> Option<IntrabarExitV1> {
         let has_stop = stop.is_finite() && stop > 0.0;
         let has_tp = tp.is_finite() && tp > 0.0;
+        let tick = self.account.tick_size;
         let (stop_hit, tp_hit, stop_gap, tp_gap, exit_side) = if side > 0 {
             (
-                has_stop && low <= stop,
-                has_tp && high >= tp,
-                has_stop && open <= stop,
-                has_tp && open >= tp,
+                has_stop && snap_protective_touch(low, stop, tick) <= stop,
+                has_tp && snap_protective_touch(high, tp, tick) >= tp,
+                has_stop && snap_protective_touch(open, stop, tick) <= stop,
+                has_tp && snap_protective_touch(open, tp, tick) >= tp,
                 -1,
             )
         } else {
             (
-                has_stop && high >= stop,
-                has_tp && low <= tp,
-                has_stop && open >= stop,
-                has_tp && open <= tp,
+                has_stop && snap_protective_touch(high, stop, tick) >= stop,
+                has_tp && snap_protective_touch(low, tp, tick) <= tp,
+                has_stop && snap_protective_touch(open, stop, tick) >= stop,
+                has_tp && snap_protective_touch(open, tp, tick) <= tp,
                 1,
             )
         };
@@ -2106,6 +2108,33 @@ fn quantize_price(price: f64, side: i8, tick_size: f64) -> f64 {
     } else {
         ((price / tick_size) + 1e-12).floor() * tick_size
     }
+}
+
+fn snap_protective_touch(price: f64, level: f64, tick_size: f64) -> f64 {
+    let distance = (price - level).abs();
+    // Quantized levels and OHLC inputs can encode the same decimal tick
+    // differently. Keep the tolerance below a fraction of a tradable tick.
+    if distance > 0.0 && distance <= tick_size * 1e-8 && distance <= 2.0 * (level.next_up() - level)
+    {
+        level
+    } else {
+        price
+    }
+}
+
+fn protective_crossing(
+    start: f64,
+    end: f64,
+    level: f64,
+    above: bool,
+    tick_size: f64,
+) -> Result<Option<f64>, String> {
+    first_passage_fraction(
+        snap_protective_touch(start, level, tick_size),
+        snap_protective_touch(end, level, tick_size),
+        level,
+        above,
+    )
 }
 
 fn level_price(

@@ -152,6 +152,7 @@ impl CarrySessionV1 {
                     if spec.policy.uses_atomic_execution()
                         && (!matches!(p.demand, OrderDemandV1::Lots(_))
                             || n.resource.is_some()
+                                && spec.policy != PackagePolicyV1::SimAccountAtomicNetOutput
                             || n.recovery
                             || spec.hedge.is_some())
                     {

@@ -71,8 +71,11 @@ def after_fill(owner,bar,state):
 
 
 def ready_to_fill(owner,state):
-    c=state.command
-    if c.owned_protection is None or c.reduce_only or getattr(state,'target_reducing',False):return True
+    return entry_can_fill(owner, state.command, target_reducing=getattr(state, 'target_reducing', False))
+
+
+def entry_can_fill(owner, c, *, target_reducing=False):
+    if c.owned_protection is None or c.reduce_only or target_reducing:return True
     kinds=set()
     for child in owner.pending:
         if not owner._is_pending(child) or not managed(child) or key(child.command)!=key(c):continue

@@ -4,7 +4,10 @@ import pytest
 
 
 def test_e02_t05_actual_dispatch_and_discovery_have_registered_or_pending_adapters():
-    assert verify()["pending_routes_not_activated"]
+    report = verify()
+    assert report["pending_routes_not_activated"]
+    assert "single_signal" not in report["typed_dispatch_targets"]
+    assert "signal_notional" in report["typed_dispatch_targets"]
 
 
 def test_e02_t05_future_dispatch_omitted_from_matrix_cannot_escape_conformance():

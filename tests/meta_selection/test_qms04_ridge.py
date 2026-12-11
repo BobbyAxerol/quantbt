@@ -72,6 +72,38 @@ def historical_fit(runtime=None):
     return schema, revisions, past, fit, current
 
 
+def test_cau10_protected_history_binds_model_and_portable_handoff(trained):
+    from quantbt.optimization.meta_selection.handoff import DecisionHandoff, dumps_handoff, loads_handoff
+    from tests.meta_selection.test_qms03_history import snapshot as history_snapshot, witnesses
+
+    schema, revisions, ordinary, _, current = trained
+    history = MetaHistory()
+    for revision in revisions:
+        history.append(revision)
+    dropped = revisions[0].task
+    filtered = history_snapshot(history, current, ordinary.information_as_of,
+                                protected_target_intervals=((dropped.forward_start, dropped.forward_end),))
+    assert {row.revision_id for row in filtered.revisions} == {row.revision_id for row in revisions[1:]}
+    assert {row.revision_id for row in ordinary.revisions} == {row.revision_id for row in revisions}
+    numeric = NumericRuntime(native_policy="reference")
+    fit = RidgeLearner(settings=RidgeSettings(min_matured_origins=2), runtime=numeric).fit(
+        schema, filtered, fit_completed_at=current.search_completed_at,
+    )
+    model = fit.model
+    assert model.training_snapshot_id == filtered.snapshot_id
+    assert model.history_permissions == filtered.history_permissions
+    assert model.origin_count == 2 and all(row[0] != dropped.task_id for row in model.fit_row_references)
+    decision = MetaSelector(runtime=numeric).propose(current, fit)
+    handoff = DecisionHandoff(current, decision, model, filtered, {}, None)
+    verified = {key: value for revision in filtered.revisions for key, value in witnesses(revision).items()}
+    restored = loads_handoff(dumps_handoff(handoff), expected_handoff_id=handoff.handoff_id,
+                             available_as_of=decision.ready_at, authorized_corpora=filtered.authorized_corpora,
+                             expected_family_id=current.family.family_id, outcome_origins=filtered.outcome_origins,
+                             research_exposures=filtered.research_exposures, verified_output_witnesses=verified,
+                             reviewed_revision_ids=tuple(r.revision_id for r in filtered.revisions))
+    assert restored.handoff_id == handoff.handoff_id and restored.snapshot == filtered
+
+
 @pytest.fixture
 def trained():
     return historical_fit()

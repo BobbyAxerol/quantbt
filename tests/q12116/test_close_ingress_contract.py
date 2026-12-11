@@ -45,6 +45,63 @@ def test_migration_retains_initial_and_outside_dispositions_without_inventing_co
         source_contract='event_lifecycle_v2_next_bar_close',timestamp_role='effective_bar_label',opening_ns=opening,path='OHLC')
     assert result.commands==() and [x[-1] for x in result.dispositions]==['INITIAL_SNAPSHOT_NOT_EXECUTABLE','OUTSIDE_TAPE']
     assert len(result.source_commands)==2 and result.calendar_ns==tuple(map(int,idx.asi8))
+
+
+@pytest.mark.parametrize("backend", ("python", "rust"))
+@pytest.mark.parametrize("source,phase", (
+    ("event_lifecycle_v3_next_open", "OPEN"),
+    ("event_lifecycle_v2_next_bar_close", "CLOSE"),
+))
+@pytest.mark.parametrize("role,source_row", (("observed_close", 1), ("effective_bar_label", 2)))
+@pytest.mark.parametrize("gap", (0, 15), ids=("shared-boundary", "gap"))
+def test_migration_only_executes_exact_calendar_labels(backend, source, phase, role, source_row, gap):
+    from quantbt import QuantBTEndpoint
+
+    idx, openings, _ = fixture()
+    open_ns = tuple(at + (gap * 60 * 10**9 if row == 2 else 0) for row, at in enumerate(openings))
+    source_clock = idx[source_row]
+    command = OrderCommand(timestamp=source_clock, symbol="A", side=OrderSide.BUY,
+                           order_type=OrderType.MARKET, qty=1.0, order_id="exact")
+    before = replace(command, timestamp=source_clock - pd.Timedelta(1, unit="ns"), order_id="before")
+    after = replace(command, timestamp=source_clock + pd.Timedelta(1, unit="ns"), order_id="after")
+    source_commands = (before, command, after)
+    migrated = migrate_legacy_order_commands(
+        source_commands, idx, source_contract=source, timestamp_role=role,
+        opening_ns=open_ns, path="OHLC")
+    assert migrated.source_commands == source_commands
+    assert [row[1] for row in migrated.dispositions] == [item.timestamp.value for item in source_commands]
+    assert [row[3] for row in migrated.dispositions] == [
+        "SOURCE_CLOCK_NOT_ON_CALENDAR", "MIGRATED", "SOURCE_CLOCK_NOT_ON_CALENDAR"]
+    assert migrated.commands == (replace(command, timestamp=idx[2]),)
+
+    levels = [100.0, 105.0, 110.0, 125.0]
+    bars = pd.DataFrame({name: levels for name in ("open", "high", "low", "close")}, index=idx)
+    bars["volume"] = 1000.0
+    endpoint = QuantBTEndpoint.event_driven_chronological(
+        chronology=migrated.chronology, input_mode="orders", backend=backend, profile="audit",
+        initial_capital=1000.0, leverage=2.0, fee_rate=0.0, slippage_bps=0.0,
+        qty_step=1.0, use_funding=False)
+    result = endpoint.simulate(data=bars, symbols=["A"], order_commands=migrated.commands)
+    fill, = result.fills
+    assert (fill.order_id, fill.qty, fill.price, fill.timestamp) == ("exact", 1.0, 110.0, idx[2])
+    assert fill.metadata["phase"] == phase
+    assert (fill.metadata["opening_timestamp_ns"], fill.metadata["close_timestamp_ns"]) == (open_ns[2], idx[2].value)
+    if role == "observed_close":
+        assert fill.metadata["opening_timestamp_ns"] >= source_clock.value
+    assert result.equity.iloc[-1] == 1015.0
+
+
+def test_migration_refuses_open_before_previous_close():
+    idx, openings, _ = fixture()
+    invalid = (*openings[:2], idx[1].value - 1, openings[3])
+    command = OrderCommand(timestamp=idx[1], symbol="A", side=OrderSide.BUY,
+                           order_type=OrderType.MARKET, qty=1.0, order_id="exact")
+    with pytest.raises(ValueError, match="opening/closing intervals overlap"):
+        migrate_legacy_order_commands(
+            (command,), idx, source_contract="event_lifecycle_v3_next_open",
+            timestamp_role="observed_close", opening_ns=invalid, path="OHLC")
+
+
 def test_missing_new_native_transport_refuses_before_account_construction(monkeypatch):
     from quantbt.backends.native_event import NativeEventConfig
     from quantbt.core.schema import AccountConfig

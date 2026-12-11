@@ -25,7 +25,9 @@ from .execution_contract import (
 )
 from .constraints import quantize_signed_quantity
 from .quantity_request import requested_quantity_metadata
-from .intrabar_primitives import _optional_float_array, _optional_bool_array, _market_price, _quantize_price
+from .intrabar_primitives import (
+    _market_price, _optional_bool_array, _optional_float_array, _quantize_price, _snap_protective_touch,
+)
 from .intrabar_session import (
     EntryPositionPolicy,
     IntrabarSessionTape,
@@ -588,7 +590,8 @@ def run_intrabar_reference(
                 maintenance_ratio=account.maintenance_ratio,
                 high_first=contract.same_bar_policy is IntrabarSameBarPolicy.OHLC_PATH,
                 close_funding_rate=(float(funding_rates[t]) if not funding_at_open and funding_mask[t] else None),
-                improve_tp_gap=contract.take_profit_gap_policy is TakeProfitGapPolicy.OPEN_PRICE_IMPROVEMENT)
+                improve_tp_gap=contract.take_profit_gap_policy is TakeProfitGapPolicy.OPEN_PRICE_IMPROVEMENT,
+                tick_size=tick_size)
             equity, last_ref = boundary.equity, boundary.reference
             if boundary.ambiguous:
                 flags_arr[t] |= int(IntrabarEventFlag.AMBIGUOUS)
@@ -874,16 +877,16 @@ def _resolve_intrabar_exit(
     has_stop = np.isfinite(stop_price) and stop_price > 0.0
     has_tp = np.isfinite(tp_price) and tp_price > 0.0
     if side > 0:
-        stop_hit = has_stop and low <= stop_price
-        tp_hit = has_tp and high >= tp_price
-        stop_gap = has_stop and open_price <= stop_price
-        tp_gap = has_tp and open_price >= tp_price
+        stop_hit = has_stop and _snap_protective_touch(low, stop_price, tick_size) <= stop_price
+        tp_hit = has_tp and _snap_protective_touch(high, tp_price, tick_size) >= tp_price
+        stop_gap = has_stop and _snap_protective_touch(open_price, stop_price, tick_size) <= stop_price
+        tp_gap = has_tp and _snap_protective_touch(open_price, tp_price, tick_size) >= tp_price
         exit_side = -1
     else:
-        stop_hit = has_stop and high >= stop_price
-        tp_hit = has_tp and low <= tp_price
-        stop_gap = has_stop and open_price >= stop_price
-        tp_gap = has_tp and open_price <= tp_price
+        stop_hit = has_stop and _snap_protective_touch(high, stop_price, tick_size) >= stop_price
+        tp_hit = has_tp and _snap_protective_touch(low, tp_price, tick_size) <= tp_price
+        stop_gap = has_stop and _snap_protective_touch(open_price, stop_price, tick_size) >= stop_price
+        tp_gap = has_tp and _snap_protective_touch(open_price, tp_price, tick_size) <= tp_price
         exit_side = 1
     if not stop_hit and not tp_hit:
         return None

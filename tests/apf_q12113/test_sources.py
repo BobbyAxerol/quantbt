@@ -3,6 +3,7 @@
 from dataclasses import FrozenInstanceError
 from hashlib import sha256
 import json
+import pickle
 
 import pytest
 
@@ -145,6 +146,16 @@ def test_archive_member_paths_are_strictly_relative(tmp_path, member):
     _envelope(tmp_path / "run", envelope)
     with pytest.raises(ArchiveSecurityError):
         DirectoryEvidenceSource(tmp_path / "run").catalog(20)
+
+
+def test_archive_refuses_a_sealed_non_json_manifest(tmp_path):
+    envelope = _directory(tmp_path / "run", _bundle())
+    raw = pickle.dumps(envelope)
+    root = tmp_path / "run"
+    (root / "manifest.json").write_bytes(raw)
+    (root / "COMMITTED").write_text(sha256(raw).hexdigest() + "\n", encoding="ascii")
+    with pytest.raises(EvidenceError, match="bounded UTF-8 JSON required"):
+        DirectoryEvidenceSource(root).catalog(20)
 
 
 @pytest.mark.parametrize("payload", [b'{"x":1,"x":2}', b'{"x":{"y":1,"y":2}}',

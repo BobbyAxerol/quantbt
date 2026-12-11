@@ -19,11 +19,10 @@ def initialize_python_capture(owner, *, requested, currency):
         quantity_steps=owner.constraints.qty_step)
 
 
-def capture_python_funding(owner, bar, total):
+def capture_python_funding(owner, bar, costs, total):
     journal = getattr(owner, "_bar_outcome_journal", None)
     if journal is None:
         return
-    costs = owner.current_pos * owner._chronology_prices * owner.contract_sizes * owner.market_arrays.funding[bar]
     near(float(costs.sum()), total, "Python funding entitlement total")
     for symbol, (position, cost) in enumerate(zip(owner.current_pos, costs)):
         if position or cost:

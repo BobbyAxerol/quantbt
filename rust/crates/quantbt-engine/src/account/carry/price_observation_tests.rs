@@ -32,6 +32,13 @@ fn price(value: f64) -> FinancialPriceV1 {
 }
 
 fn session(retention: FinancialRetentionV1) -> CarrySessionV1 {
+    session_with_carry(retention, Vec::new())
+}
+
+fn session_with_carry(
+    retention: FinancialRetentionV1,
+    events: Vec<CarryEventV1>,
+) -> CarrySessionV1 {
     let quantum = DecimalQuantumV1::new("1".parse().unwrap()).unwrap();
     let currency = NativeCurrencySpecV1 {
         quantum,
@@ -109,7 +116,7 @@ fn session(retention: FinancialRetentionV1) -> CarrySessionV1 {
         request,
         CarryBundleV1 {
             version: CARRY_SCHEMA_V1,
-            events: vec![],
+            events,
             maximum_events: 1_024,
             max_events_per_timestamp: 64,
             max_microstep: 16,
@@ -483,7 +490,22 @@ fn failed_share_validation_rolls_back_price_before_fee_rejection() {
 #[test]
 fn funding_continuation_after_prices_still_posts_once() {
     for retention in RETENTIONS {
-        let (mut a, mut b) = (session(retention), session(retention));
+        let mut fixing = event(
+            0,
+            CarryActionV1::FundingEntitlement {
+                account: A,
+                instrument: I,
+                requested_lots: 3,
+                reference: "100".parse().unwrap(),
+            },
+        );
+        fixing.economic_at = 19;
+        fixing.available_at = 19;
+        fixing.received_at = 19;
+        let mut a = session_with_carry(retention, vec![fixing.clone()]);
+        let mut b = session_with_carry(retention, vec![fixing.clone()]);
+        a.advance_through(fixing.available_at).unwrap();
+        b.advance_through(fixing.available_at).unwrap();
         compare(
             &mut a,
             &mut b,
@@ -500,7 +522,7 @@ fn funding_continuation_after_prices_still_posts_once() {
         let mut payment = event(
             2,
             CarryActionV1::FundingPayment {
-                entitlement: 64,
+                entitlement: fixing.event_id,
                 rate: "0.01".parse().unwrap(),
             },
         );
@@ -510,7 +532,7 @@ fn funding_continuation_after_prices_still_posts_once() {
             source_id: 1,
         });
         compare(&mut a, &mut b, &payment).unwrap();
-        assert!(a.state.entitlements[&64].paid);
+        assert!(a.state.entitlements[&fixing.event_id].paid);
         assert_eq!(a.state.funding_payments[&payment.event_id].amount, -2);
         assert_eq!(a.account.state().balances[&(A, CASH)].available, 9_995);
         assert_eq!(a.account.operation_count(), 2);

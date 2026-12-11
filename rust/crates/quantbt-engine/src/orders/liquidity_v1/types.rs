@@ -1,4 +1,5 @@
 use crate::session::ModeledPathV1;
+use quantbt_domain::ids::AccountId;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum LiquidityFidelityV1 {
@@ -25,6 +26,41 @@ pub enum LiquidityFidelityV1 {
         primary_symbol: u32,
         hedge_symbol: u32,
     },
+    ModeledBarPathPooledMarketV1 {
+        execution_open_at: i64,
+        execution_end_at: i64,
+        primary_symbol: u32,
+        hedge_symbol: u32,
+        third_symbol: Option<u32>,
+        trading_accounts: [AccountId; 2],
+    },
+}
+
+#[derive(Clone, Copy)]
+pub(crate) struct ModeledCrossMarketRosterV1 {
+    pub primary_symbol: u32,
+    pub hedge_symbol: u32,
+    pub third_symbol: Option<u32>,
+    pub trading_accounts: Option<[AccountId; 2]>,
+}
+
+impl ModeledCrossMarketRosterV1 {
+    pub fn symbols(self) -> impl Iterator<Item = u32> {
+        [
+            Some(self.primary_symbol),
+            Some(self.hedge_symbol),
+            self.third_symbol,
+        ]
+        .into_iter()
+        .flatten()
+    }
+
+    pub fn trades(self, account: AccountId, primary_account: AccountId) -> bool {
+        self.trading_accounts
+            .map_or(account == primary_account, |accounts| {
+                accounts.contains(&account)
+            })
+    }
 }
 
 impl LiquidityFidelityV1 {
@@ -40,6 +76,7 @@ impl LiquidityFidelityV1 {
                 | Self::ModeledBarPathLifecycleV1 { .. }
                 | Self::ModeledBarPathRiskV1 { .. }
                 | Self::ModeledBarPathCrossMarketV1 { .. }
+                | Self::ModeledBarPathPooledMarketV1 { .. }
         )
     }
 
@@ -49,23 +86,43 @@ impl LiquidityFidelityV1 {
             Self::ModeledBarPathLifecycleV1 { .. }
                 | Self::ModeledBarPathRiskV1 { .. }
                 | Self::ModeledBarPathCrossMarketV1 { .. }
+                | Self::ModeledBarPathPooledMarketV1 { .. }
         )
     }
 
     pub(crate) fn has_modeled_maintenance(self) -> bool {
         matches!(
             self,
-            Self::ModeledBarPathRiskV1 { .. } | Self::ModeledBarPathCrossMarketV1 { .. }
+            Self::ModeledBarPathRiskV1 { .. }
+                | Self::ModeledBarPathCrossMarketV1 { .. }
+                | Self::ModeledBarPathPooledMarketV1 { .. }
         )
     }
 
-    pub(crate) fn modeled_cross_markets(self) -> Option<(u32, u32)> {
+    pub(crate) fn modeled_cross_markets(self) -> Option<ModeledCrossMarketRosterV1> {
         match self {
             Self::ModeledBarPathCrossMarketV1 {
                 primary_symbol,
                 hedge_symbol,
                 ..
-            } => Some((primary_symbol, hedge_symbol)),
+            } => Some(ModeledCrossMarketRosterV1 {
+                primary_symbol,
+                hedge_symbol,
+                third_symbol: None,
+                trading_accounts: None,
+            }),
+            Self::ModeledBarPathPooledMarketV1 {
+                primary_symbol,
+                hedge_symbol,
+                third_symbol,
+                trading_accounts,
+                ..
+            } => Some(ModeledCrossMarketRosterV1 {
+                primary_symbol,
+                hedge_symbol,
+                third_symbol,
+                trading_accounts: Some(trading_accounts),
+            }),
             _ => None,
         }
     }
@@ -85,6 +142,11 @@ impl LiquidityFidelityV1 {
                 execution_end_at,
             }
             | Self::ModeledBarPathCrossMarketV1 {
+                execution_open_at,
+                execution_end_at,
+                ..
+            }
+            | Self::ModeledBarPathPooledMarketV1 {
                 execution_open_at,
                 execution_end_at,
                 ..

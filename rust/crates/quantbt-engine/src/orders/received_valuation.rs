@@ -5,7 +5,7 @@ use super::ReceivedProjectionV1;
 use crate::account::native_currency::{
     FinancialErrorV1, FinancialInstrumentV1, FinancialPlanV1, FinancialPositionV1,
     FinancialProductV1, FinancialResult, FinancialStateV1, NativeBalanceV1, PositionKeyV1,
-    decimal_float,
+    decimal_float, split_position_key_v1,
 };
 use std::collections::BTreeMap;
 
@@ -45,12 +45,13 @@ fn definition(
     plan: &FinancialPlanV1,
     key: PositionKeyV1,
 ) -> FinancialResult<&FinancialInstrumentV1> {
-    if !plan.accounts.contains(&key.0) {
+    let (account, instrument, _) = split_position_key_v1(key)?;
+    if !plan.accounts.contains(&account) {
         return Err(FinancialErrorV1::UnknownAccount);
     }
     let definition = plan
         .instruments
-        .get(key.1.0 as usize)
+        .get(instrument.0 as usize)
         .ok_or(FinancialErrorV1::UnknownInstrument)?;
     if definition.settlement.0 as usize >= plan.currencies.len() {
         return Err(FinancialErrorV1::UnknownCurrency);

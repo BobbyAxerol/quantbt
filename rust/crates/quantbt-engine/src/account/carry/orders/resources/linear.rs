@@ -1,4 +1,4 @@
-//! Bound the signed cash a linear position can realize across split fills.
+//! Bound the signed cash a futures position can realize across split fills.
 use crate::account::native_currency::{
     FinancialErrorV1, FinancialInstrumentV1, FinancialPositionV1, FinancialProductV1,
     FinancialResult, NativeCurrencySpecV1, book_float, decimal_float, product_position_delta,
@@ -10,14 +10,14 @@ use quantbt_domain::quantity_contract::{ExactDecimalV1, RoundingMode};
 const EXACT_PARTITION_LOTS: usize = 32;
 const MAX_EXACT_INTEGER: i128 = 9_007_199_254_740_991;
 
-pub(super) struct LinearCloseCashBound<'a> {
+pub(super) struct FuturesCloseCashBound<'a> {
     pub(super) definition: &'a FinancialInstrumentV1,
     pub(super) position: FinancialPositionV1,
     pub(super) price: ExactDecimalV1,
     pub(super) currency: &'a NativeCurrencySpecV1,
 }
 
-impl LinearCloseCashBound<'_> {
+impl FuturesCloseCashBound<'_> {
     pub(super) fn extra_for_partitions(&self, lots: i64) -> FinancialResult<i64> {
         let inventory = self
             .position
@@ -39,7 +39,7 @@ impl LinearCloseCashBound<'_> {
             let qty = decimal_float(self.definition.quantity_quantum.amount(lots)?)?;
             Ok::<_, FinancialErrorV1>(
                 product_position_delta(
-                    FinancialProductV1::Linear,
+                    self.definition.product,
                     old_qty,
                     self.position.average_entry,
                     -old_qty.signum() * qty,
@@ -98,7 +98,8 @@ impl LinearCloseCashBound<'_> {
         let qty = self.definition.quantity_quantum.step();
         let multiplier = self.definition.multiplier;
         let settlement = self.currency.quantum.step();
-        if delta.fract() != 0.0
+        if self.definition.product != FinancialProductV1::Linear
+            || delta.fract() != 0.0
             || delta.abs() > MAX_EXACT_INTEGER as f64
             || self.price.scale() != 0
             || self.price.coefficient() > MAX_EXACT_INTEGER
@@ -141,7 +142,7 @@ mod tests {
             rounding: RoundingMode::HalfEven,
             principal_limit: 0,
         };
-        LinearCloseCashBound {
+        FuturesCloseCashBound {
             definition: &definition,
             currency: &currency,
             position: FinancialPositionV1 {

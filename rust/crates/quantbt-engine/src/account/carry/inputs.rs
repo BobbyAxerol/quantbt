@@ -43,6 +43,7 @@ pub(super) fn prepare_carry_inputs_v1(
     super::orders::close_all::validate_ingress(&request, &bundle)?;
     super::orders::validate_maintenance_ingress(&request, &bundle)?;
     super::orders::validate_modeled_path_ingress(&request, &bundle)?;
+    super::income::validate_side_funding_ingress(&request, &bundle)?;
     if request.version != 1 || bundle.version != CARRY_SCHEMA_V1 || bundle.maximum_events == 0 {
         return Err(FinancialErrorV1::InvalidInput(
             "carry/request version or capacity",
@@ -210,10 +211,14 @@ pub(super) fn prepare_carry_inputs_v1(
             _ => (
                 ActorV1::Exchange,
                 match event.action {
-                    CarryActionV1::FundingEntitlement { .. } => ClockPhaseV1::FundingBoundary,
+                    CarryActionV1::FundingEntitlement { .. }
+                    | CarryActionV1::FundingEntitlementBySide { .. } => {
+                        ClockPhaseV1::FundingBoundary
+                    }
                     CarryActionV1::FundingEstimate { .. }
                     | CarryActionV1::ImportFundingV1(_)
                     | CarryActionV1::ImportFundingWithHistoryV2(_)
+                    | CarryActionV1::ImportFundingWithProofV3(_)
                     | CarryActionV1::ImportProductLifecycleV1(_)
                     | CarryActionV1::ImportDormantProductClaimsV1(_)
                     | CarryActionV1::FxObservation { .. }

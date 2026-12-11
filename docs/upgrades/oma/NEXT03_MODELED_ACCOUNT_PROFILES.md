@@ -4,13 +4,25 @@ The execution clocks, account models and acceptance oracles are frozen in the ne
 
 ## Receipt units and perpetual hedging
 
-Use `QuantBTEndpoint.arbitrage("receipt_debt_hedge", family_spec, backend="rust", accounting_backend="native_currency_v1")` with an explicit `FamilyExecutionSpec`. Bind receipt spot and linear hedge instruments to the native account and declare the receipt growth convention in `CarryBundle`. A unit rebase uses the raw price basis and posts its unit increment once. A share-ratio or distribution source has its own entitlement, recognition and settlement terms. The historical `HedgePolicy.freeze_on_entry=True` policy specifies fixed entry units.
+For [issue #71A](https://github.com/BobbyAxerol/quantbt/issues/71), migrate a receipt-token strategy with a perpetual hedge to the native financial family. Supply raw receipt prices and executable quotes, bind the receipt as spot and the hedge as a linear instrument, and retain the currency and lot quantums in `FamilyExecutionSpec` and the typed financial request.
 
-A `PackagePlan` with `policy="hedge_after_primary"` and `locus="native"` evaluates the configured `PackageHedge` on native balances and positions. In the 10-receipt, short-10 control, an effective unit rebase adds one receipt and leaves one unit of residual delta until an executable hedge fill occurs. A short fill of one or one-half unit leaves zero or one-half unit of residual delta respectively. Fill fees are assessed on the booked quantity, and a restored owner continues from the same carry event and actual hedge inventory. [Receipt fixture](../../../tests/families_q12112/test_next03_issue71_receipt.py) · [Package hedge examples](../../../tests/packages_q12111/test_public_hedge.py)
+```python
+endpoint = QuantBTEndpoint.arbitrage(
+    "receipt_debt_hedge", family_spec, input_mode="orders",
+    backend="rust", accounting_backend="native_currency_v1", report_level="audit",
+)
+result = endpoint.simulate(financial_request=financial_request)
+```
+
+Choose the receipt's growth convention before building `CarryBundle`. For a unit rebase, book the change in units once using the event ID and its economic, availability and receipt clocks. A share-ratio change or cash distribution has its own entitlement and settlement. Keep adjusted price series in research or valuation inputs that have a matching convention. Feeding an adjusted price and posting the same growth again would count it twice. Perpetual funding uses its own rate and position entitlement.
+
+A `PackagePlan` with `policy="hedge_after_primary"` and `locus="native"` evaluates its `PackageHedge` against the booked balances and positions. In the synthetic fixture, a rebase grows 10 receipts to 11 at t20 and the client receives the rebase at t25. The native actual residual is +1 before the additional short fill at t27. A full fill leaves zero residual, a half fill leaves +0.5 and zero depth leaves +1. Fees follow the filled quantity. A restored owner continues from the same carry event and inventory.
+
+For the matched control, 11 raw-priced units at 100 and 10 adjusted units at 110 both value the receipt leg at 1,100. The native fixed-lot control stays short 10 against 11 receipts even when resize depth exists. The adjusted-price-only control stays at 10 physical receipts and short 10. The migration books the extra short unit and its 0.10 fee only on execution. The historical `HedgePolicy.freeze_on_entry=True` remains a fixed-entry quantity policy. These controls use synthetic facts so they can be run with the same opening inventory and source clocks. [Receipt fixture](../../../tests/families_q12112/test_next03_issue71_receipt.py) · [Package hedge examples](../../../tests/packages_q12111/test_public_hedge.py)
 
 ## Conditional portfolio chronology
 
-Choose one modeled path and supply verified opening timestamps. `PortfolioConditionalV1` consumes close-observed target positions on the next opening and carries its own protection policy. The legacy close-target portfolio retains its independent adverse-OHLC stress model.
+For [issue #71B](https://github.com/BobbyAxerol/quantbt/issues/71), migrate portfolio targets that require causal order and liquidation timing to V4. Pass UTC bar-open timestamps aligned to the original data and choose the same explicit modeled path for all markets. `PortfolioConditionalV1` consumes close-observed targets on the next opening and carries its own protection policy. Run both `OHLC` and `OLHC` when intrabar ordering can change the result. The legacy close-target route retains its independent adverse-OHLC stress model for users who need that convention.
 
 ```python
 chronology = ChronologicalOHLCV1(opening_ns=opening_timestamps, path="OHLC")
@@ -31,6 +43,8 @@ result = endpoint.simulate(data=ohlcv, positions=targets, symbols=["A", "B"])
 ```
 
 The matched `OHLC` and `OLHC` controls hold long 10 A and short 10 B at 100. A common modeled move keeps equity at 1,000. An opening move to B199 with A100 leaves equity 10 against maintenance 14.95. The native V1 closeout uses the profile’s opening prices, books two system fills and 2.99 in additional fees, and leaves 7.01. On a healthy Open, due MARKET targets can flatten before a later wick. This route supplies synchronous, full-quantity closeout with a modeled last-price proxy. [Public portfolio fixture](../../../tests/q12116/test_next03_issue71_portfolio.py)
+
+In the matched opening-action control, both markets open at 100 with the same +10/−10 positions, equity 300 and flatten targets already due. Changing only A's later Low from 100 to 60 leaves both target reductions at Open 100 and equity at 300. If the same positions stay open, the lower Low triggers maintenance on the path. Check the fill phase, order IDs, fees and terminal cash before treating the old and new results as comparable. The common-shock legacy control still combines A's Low and B's High as a stress observation and may liquidate while the coherent model stays healthy. [Open and wick fixture](../../../tests/q12116/test_next03_issue71_portfolio.py)
 
 ## BAR1M maintenance across a seal
 

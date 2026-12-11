@@ -13,6 +13,8 @@ from typing import Dict, List, Optional
 import numpy as np
 import pandas as pd
 
+from .capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_daily_returns
+
 
 @dataclass
 class BacktestResult:
@@ -63,6 +65,8 @@ class BacktestResult:
 
     @property
     def daily_returns(self) -> pd.Series:
+        if self.metadata.get("return_contract") == POSITIVE_CAPITAL_PREFIX:
+            return capital_prefix_daily_returns(self.equity, self.returns)
         return self.daily_equity.pct_change().dropna()
 
     def full_report(self, trading_days: int = 365, scope: str = "auto", *, reporting=None) -> Dict:

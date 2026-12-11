@@ -425,3 +425,15 @@ requires explicit finalization before it offers a closed-action report. The
 usual cash, inventory, outstanding order, funding and client knowledge
 conditions still apply.
 [Stream action report](upgrades/q121-16/STREAM_ACTION_OWNERSHIP_REPORT.md).
+
+## Native-currency valuation precision
+
+Cash postings, liabilities, fees and position quantity retain their native
+integer counts. Native-currency NAV and collateral use compensated sums of
+the finite reporting-currency amounts, including the members of a Gross risk
+pool. This preserves small residuals when large positive and negative values
+cancel near maintenance. FX products, instrument valuation and returned NAV
+remain binary64. An overflow during conversion or accumulation raises the
+financial overflow error. Missing or premature prices follow the valuation
+capability's unavailable status. Historical receipts retain their original
+valuation output.

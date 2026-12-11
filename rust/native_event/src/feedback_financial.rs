@@ -7,6 +7,7 @@ use crate::{
 use pyo3::{
     exceptions::{PyRuntimeError, PyValueError},
     prelude::*,
+    types::PyDict,
 };
 use quantbt_engine::account::{
     carry::{
@@ -47,6 +48,7 @@ pub(super) struct FinancialFeedbackOwner {
     final_risk: Option<RiskRequestV1>,
     committed_stream_risk: bool,
     recorded_order_risk: bool,
+    joint_order_risk: bool,
     done: bool,
     failed: bool,
     recorded_reports: bool,
@@ -54,6 +56,114 @@ pub(super) struct FinancialFeedbackOwner {
 }
 
 impl FinancialFeedbackOwner {
+    /// Controller-only committed snapshot, separate from the delivered client view.
+    pub(super) fn capital_resources_at_pending_decision<'py>(
+        &self,
+        py: Python<'py>,
+        expected_decision_id: u64,
+        expected_event_id: u64,
+        include_received: bool,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        if self.done
+            || self.failed
+            || !self.committed_stream_risk
+            || self.feedback_delivery != OrderFeedbackDeliveryV1::Sequential
+            || self.stream.as_ref().is_none_or(|stream| {
+                stream.metadata.execution_source != "native" || stream.imported.is_some()
+            })
+        {
+            return Err(PyRuntimeError::new_err(
+                "capital resources require the active native committed-risk stream",
+            ));
+        }
+        let snapshot = py
+            .detach(|| {
+                self.session.capital_resources_at_pending_decision_v1(
+                    expected_decision_id,
+                    expected_event_id,
+                    include_received,
+                )
+            })
+            .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        let working_orders: Vec<_> = snapshot
+            .working_orders
+            .into_iter()
+            .map(|row| {
+                (
+                    row.order_id,
+                    row.revision_id,
+                    row.symbol,
+                    row.working_lots,
+                    row.reduce_only,
+                    row.reservation_id,
+                    row.reserved_count,
+                )
+            })
+            .collect();
+        let out = PyDict::new(py);
+        let schema = if include_received {
+            "quantbt.mac.capital_resources.v2"
+        } else {
+            "quantbt.mac.capital_resources.v1"
+        };
+        out.set_item("schema", schema)?;
+        out.set_item("decision_id", snapshot.decision_id)?;
+        out.set_item("event_id", snapshot.event_id)?;
+        out.set_item("received_at", snapshot.received_at)?;
+        out.set_item("microstep", snapshot.microstep)?;
+        out.set_item("account", snapshot.account)?;
+        out.set_item("currency", 0)?;
+        out.set_item("account_generation", snapshot.account_generation)?;
+        out.set_item(
+            "last_committed_operation",
+            snapshot.last_committed_operation,
+        )?;
+        out.set_item("last_available_at", snapshot.last_available_at)?;
+        out.set_item("balances", snapshot.balances.to_vec())?;
+        out.set_item("positions", snapshot.positions)?;
+        out.set_item("working_orders", working_orders)?;
+        out.set_item("nav", snapshot.nav)?;
+        out.set_item("eligible_collateral", snapshot.eligible_collateral)?;
+        out.set_item("initial_margin", snapshot.initial_margin)?;
+        out.set_item("maintenance_margin", snapshot.maintenance_margin)?;
+        out.set_item("completion_headroom", snapshot.completion_headroom)?;
+        out.set_item(
+            "risk_status",
+            if snapshot.nav.is_some()
+                && snapshot.eligible_collateral.is_some()
+                && snapshot.completion_headroom.is_some()
+            {
+                "QUALIFIED"
+            } else {
+                "UNAVAILABLE"
+            },
+        )?;
+        if let Some(known) = snapshot.received {
+            let received = PyDict::new(py);
+            received.set_item("exposed_instruments", known.exposed_instruments)?;
+            received.set_item("unacknowledged_orders", known.unacknowledged_orders)?;
+            received.set_item("margin", known.margin)?;
+            received.set_item("headroom", known.headroom)?;
+            out.set_item("received_policy", received)?;
+        }
+        Ok(out)
+    }
+
+    pub(super) fn binance_ioc_receipt_sha256(
+        &self,
+        maintenance_event_id: u64,
+    ) -> PyResult<Option<String>> {
+        if self.stream.is_none() {
+            return Err(PyRuntimeError::new_err(
+                "Binance IOC receipt requires a financial input stream",
+            ));
+        }
+        self.session
+            .binance_ioc_receipt_sha256_v1(maintenance_event_id)
+            .map(|receipt| receipt.map(|bytes| crate::financial_stream::hex(&bytes)))
+            .map_err(|error| PyValueError::new_err(error.to_string()))
+    }
+
     pub fn new(
         request: &Bound<'_, PyAny>,
         feedback_delivery: OrderFeedbackDeliveryV1,
@@ -75,6 +185,7 @@ impl FinancialFeedbackOwner {
             risk: final_risk,
             committed_stream_risk,
             recorded_order_risk,
+            joint_order_risk,
             has_orders: orders,
             observations,
             audit,
@@ -235,6 +346,7 @@ impl FinancialFeedbackOwner {
             final_risk,
             committed_stream_risk,
             recorded_order_risk,
+            joint_order_risk,
             done: false,
             failed: false,
             recorded_reports,
@@ -261,7 +373,7 @@ impl FinancialFeedbackOwner {
                 .advance_to_order_decision_with_feedback(self.horizon, self.feedback_delivery),
         });
         match advanced {
-            Ok(Some(view)) => Ok(Some(OrderDecisionCore::adapt(&view))),
+            Ok(Some(view)) => OrderDecisionCore::adapt(&view).map(Some),
             Ok(None) => {
                 self.done = true;
                 Ok(None)
@@ -406,6 +518,8 @@ impl FinancialFeedbackOwner {
             .session
             .modeled_bar_path_fills_v1()
             .map_err(|error| self.error_with_partial(py, error))?;
+        output.modeled_bar_funding_episodes =
+            self.session.modeled_bar_funding_episodes_v1(self.horizon);
         output.attach_carry(
             self.session
                 .finish_report_checked()
@@ -417,7 +531,8 @@ impl FinancialFeedbackOwner {
         if self.done
             && let Some(request) = &self.final_risk
         {
-            let committed = self.committed_stream_risk || self.recorded_order_risk;
+            let committed =
+                self.committed_stream_risk || self.recorded_order_risk || self.joint_order_risk;
             let risk = if committed {
                 self.session.assess_committed_order_risk_v2(request)
             } else {
@@ -478,6 +593,8 @@ impl FinancialFeedbackOwner {
         );
         partial.observations = self.session.observation_history().cloned();
         partial.modeled_bar_path_fills = self.session.modeled_bar_path_fills_v1().ok().flatten();
+        partial.modeled_bar_funding_episodes =
+            self.session.modeled_bar_funding_episodes_v1(self.horizon);
         partial.actual_work = self.actual_work_snapshot();
         partial.stream_observation = self.stream_observation_v2();
         // Error artifacts keep actual committed financial facts. Reporting

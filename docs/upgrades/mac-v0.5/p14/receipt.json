@@ -1,0 +1,2268 @@
+{
+  "schema": "qbt-mac-local-phase-receipt/v1",
+  "phase": "P14",
+  "status": "LOCAL_PASS_SCOPED",
+  "source_sha": "12024bff7b0883fb84f481c9276c7fe42bdaa298",
+  "source_tree": "e95deb1a96ac6119767a74854def98c581ad5152",
+  "scope_id": "mac-v05-p00-d05872d",
+  "scope": {
+    "path": "docs/upgrades/mac-v0.5/p00/scope.json",
+    "sha256": "67b29abae6034bd79900a15b7aee1dca7e92ca2ae0127bedeba91265d6718e16",
+    "bytes": 180805
+  },
+  "artifact_manifest": ".maturin/mac-v05/gate-s/p14/candidate-final/artifacts.sha256",
+  "core_source_manifest": ".maturin/mac-v05/gate-s/p14/candidate-final/core-source.sha256",
+  "artifact_manifest_sha256": "23efccb45fc9d2880bcd2962d187ec25721ef1edb4b4c61e83f342ff31b8534d",
+  "core_source_manifest_sha256": "df06b2480f0ed0adaaa4101653b2f1a9f80ce14439166511ded03b73f62883c7",
+  "sdist": {
+    "path": ".maturin/mac-v05/gate-s/p14/candidate-final/direct/quantbt_engine-1.3.0.tar.gz",
+    "sha256": "5639698d841a5703a887f3a893b427d834c2863bdbd08150cde5b5494050887e",
+    "bytes": 2406282
+  },
+  "branch_overlap": {
+    "dev": {
+      "branch_sha": "a4431380ba149809d16e29bfc78ece0707d5a137",
+      "start_branch_sha": "a4431380ba149809d16e29bfc78ece0707d5a137",
+      "common_ancestor": "a4431380ba149809d16e29bfc78ece0707d5a137",
+      "overlap": []
+    },
+    "feat/v1.2.1-economics-apf": {
+      "branch_sha": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+      "start_branch_sha": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+      "common_ancestor": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+      "overlap": []
+    },
+    "feat/regime-intelligence-v1.2": {
+      "branch_sha": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+      "start_branch_sha": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+      "common_ancestor": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+      "overlap": []
+    },
+    "feat/oma-institutional-simulation-v1.2": {
+      "branch_sha": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+      "start_branch_sha": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+      "common_ancestor": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+      "overlap": []
+    },
+    "integration/q121-ri-oma-convergence": {
+      "branch_sha": "b9909e2cda053617b0f2d1f83280894fb4d991f1",
+      "start_branch_sha": "b9909e2cda053617b0f2d1f83280894fb4d991f1",
+      "common_ancestor": "46b870ef8ac65e19ec2145403788625ebe210e9c",
+      "overlap": []
+    },
+    "feat/next-07-bar1m-cross-pool-delay": {
+      "branch_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "start_branch_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "common_ancestor": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "overlap": []
+    }
+  },
+  "resource_inventory": {
+    "path": ".maturin/mac-v05/gate-s/p14/inventory.json",
+    "sha256": "d047dd703121404c96c076c468b3a65caf8fd4c4938ab31d1b8a2934a6768e41",
+    "bytes": 1974
+  },
+  "installed_roles": {
+    "direct": {
+      "binding": {
+        "core": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p14/scratch/final-direct/venv/lib/python3.12/site-packages/quantbt/__init__.py",
+          "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p14/candidate-final/direct/quantbt_engine-1.3.0-py3-none-any.whl",
+          "wheel_sha256": "3043b0503073ddd471236e9d32afd1dcd4745788b023c22013c1ff6aad6d6821"
+        },
+        "native": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p14/scratch/final-direct/venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "fbfb37fe3196bd62d648b21b0ee41d5523d5f27020b39f338b12434f51b161fa",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p14/candidate-final/direct/quantbt_native-0.4.5-cp312-cp312-linux_x86_64.whl",
+          "wheel_sha256": "aacb91266e88fd3cb0f1845d70692c38921a1260acbf476cce50c434412e27ba"
+        }
+      },
+      "environment": {
+        "quantbt-engine": "1.3.0",
+        "quantbt-native": "0.4.5",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pytest": "9.1.1"
+      },
+      "unique_installed_cases": 2919,
+      "total_case_executions": 2919,
+      "groups": [
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-authority.json",
+            "sha256": "790ef0ea088f8723aa7d36ccbe21ed23cc0176e9bf3dac9a3ee87615b89c40d1",
+            "bytes": 1840
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-authority.xml",
+            "sha256": "9c67661a48bf134b08a8c5a55eb167fd608351da1390b66b65f3f6090b4ec95f",
+            "bytes": 5752
+          },
+          "cases": 32,
+          "input_sha256": {
+            "tests/test_mac_p08_conditional_supersession.py": "12354f3f6be05284354873fb5bc408d2eebe03afd2eae3c2be88e219178cc9fd",
+            "tests/test_mac_p08_shared_account_authority.py": "c4fc23700a9e179b3fbf39ae4aa2f495e8da70a94b583cc0a36265f6bd46c4f4"
+          },
+          "selectors": [
+            "tests/test_mac_p08_shared_account_authority.py",
+            "tests/test_mac_p08_conditional_supersession.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-conditional.json",
+            "sha256": "5832444ce27bc99b51d9368de9c10755fe1055496c3379cba115abbf0ed49fed",
+            "bytes": 2667
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-conditional.xml",
+            "sha256": "cf3d59fc4bcc178b6978131cb1ce1f8edcaf7059f285146d0d52c389ac43cbc3",
+            "bytes": 26660
+          },
+          "cases": 168,
+          "input_sha256": {
+            "tests/q12116/test_capacity_closeout_contract.py": "b563e2e2ec48b5d3310db1765ef16ba76bf5bcec8a12a6824bf1eb4c482f7c58",
+            "tests/q12116/test_closing_portfolio_targets.py": "d67b9e0cacd76ae0c123f72f99764e7b5eff25d9ab953df96d8efdf231bc4d1e",
+            "tests/q12116/test_next03_issue71_portfolio.py": "5c04e5d6f7422ef4e7b0978add64e5024521466f76c9b9b3649118fbe2d0ad32",
+            "tests/q12116/test_owned_protection_lifecycle.py": "9fe9b5dceacb641afd1fe0d1ee9e435c5da7fcc961976536d655c1730b208a66",
+            "tests/q12116/test_portfolio_conditional.py": "8a7ac0f13d5d08cdcf26b01e67eeff156404294e00369454d2e659de3bcd83a3",
+            "tests/q12116/test_r3_b_chronology.py": "edd4fb9c228661f7fbc54497b947e4ff03eb5a857cd16f918d218e7075c23dee",
+            "tests/q12116/test_r3_c_margin.py": "e259d5cb484dd8b6c74d49531236af5649c5192fde1a2eb2c4cfe9be14990210"
+          },
+          "selectors": [
+            "tests/q12116/test_portfolio_conditional.py",
+            "tests/q12116/test_next03_issue71_portfolio.py",
+            "tests/q12116/test_closing_portfolio_targets.py",
+            "tests/q12116/test_r3_b_chronology.py",
+            "tests/q12116/test_owned_protection_lifecycle.py",
+            "tests/q12116/test_capacity_closeout_contract.py",
+            "tests/q12116/test_r3_c_margin.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-shared.json",
+            "sha256": "8d6f1eb76702206cd925ef2f8c49165096f6815283e61f0fdb70ab8f1a8c2d7e",
+            "bytes": 2615
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-shared.xml",
+            "sha256": "e04ab15b5ec24673151593e2850c47ca13db96c3583b4346b0d08abfcb1cadb9",
+            "bytes": 14563
+          },
+          "cases": 85,
+          "input_sha256": {
+            "tests/packages_q12111/test_public_atomic.py": "dcda52266eaec9385f8cad8f4c4309f5a263e743269a5d362699a0741e0555a9",
+            "tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py": "b17b5cadac1e01fc8445cec6f40d48adef02fb4a1e70fad436287d517549270b",
+            "tests/q12116/test_oma_ordinary_margin.py": "b4f561c6f1c61356729289bf93b15f5782d0f0d95a373dbacd8826ef6a3aea78",
+            "tests/risk_q12107/test_hp14_depth_packet_budget.py": "630009034efc13d5671ccf6b98beddc1a1a1134e06a1941ea3e7c183b7f2d5bf",
+            "tests/test_phase67_rust_shared_portfolio.py": "ab5271def399008c30dabac4a3a17bbed7e86e667c1bb2e6ecf74e61f7d3ad2a"
+          },
+          "selectors": [
+            "tests/test_phase67_rust_shared_portfolio.py",
+            "tests/packages_q12111/test_public_atomic.py",
+            "tests/q12116/test_oma_ordinary_margin.py::test_margin_capacity_tracks_the_working_remainder_through_partial_and_cancel",
+            "tests/risk_q12107/test_hp14_depth_packet_budget.py::test_fok_over_budget_releases_only_owned_reserve_and_restores_the_unspent_book",
+            "tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py::test_delayed_pool_keeps_working_protection_when_ioc_capacity_is_exhausted"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-comparator.json",
+            "sha256": "c18ac919088f661ae3687aa57fe72549e1b2f2dd0812b1ae60a837fac9eadebb",
+            "bytes": 1810
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-comparator.xml",
+            "sha256": "efdccbc76fecbebe842b8e00b176cf8c13f4bdd80da830beb897369bfd7960cf",
+            "bytes": 555
+          },
+          "cases": 2,
+          "input_sha256": {
+            "tests/test_phase5_nautilus_adapter.py": "77f8b3a65da3953701ebfe06fb6e47ac1bd9ec6b9e35afdb66cbf61d8e067438"
+          },
+          "selectors": [
+            "tests/test_phase5_nautilus_adapter.py::test_native_vs_nautilus_explicit_market_replay_parity_smoke",
+            "tests/test_phase5_nautilus_adapter.py::test_nautilus_endpoint_basket_and_portfolio_package_smoke"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p07-oracles.json",
+            "sha256": "f755d519f7367deea4c738adb560115ab4f42b02ee92a45afd162cc42ad4c78b",
+            "bytes": 1668
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p07-oracles.xml",
+            "sha256": "12390adeff6590874c85509c46b6f16a6d38c64ee0e79eb4286ed752628704f1",
+            "bytes": 10109
+          },
+          "cases": 56,
+          "input_sha256": {
+            "tests/test_mac_p07_portfolio_market_authority.py": "321ee0c3760293739cf5d4fc854ee88eb91d5b66d0b3b4eaca7d26e9d58bfbc9"
+          },
+          "selectors": [
+            "tests/test_mac_p07_portfolio_market_authority.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p07-portfolio.json",
+            "sha256": "119a43807fcac508f53c161d9eb91c43f34e7f31b0e610ccbb06be7724892af8",
+            "bytes": 3753
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p07-portfolio.xml",
+            "sha256": "171a0779aa2d1fdf227683da25519b2a51cad560b484f40482799a04e69ec3d8",
+            "bytes": 83186
+          },
+          "cases": 527,
+          "input_sha256": {
+            "tests/q12116/test_portfolio_allocation_causality.py": "4c507811d2e072a6b31c770b00a9ea1df74c6c9190e82a64dad0d8f3aaeb1e8d",
+            "tests/q121161/test_current_source.py": "9006add6c84ae9916001295e8d3b2a7b8541605097087e2e858dfdf2140ab31c",
+            "tests/test_mac_p02_standalone_sizing.py": "2951fc2027c3208677976dc77147da732b2fe42412522125a30dbeb640355e91",
+            "tests/test_phase11_native_portfolio_backend.py": "691f504522c1542190e446ce2ab78ec7ec6ec837a0518922b0a8d41a7c73cbd6",
+            "tests/test_phase11_native_portfolio_full_surface.py": "ebdb0e8e08a0e9bbca291564df9cc1baee2a892401d3fc79a24ef06488629ffb",
+            "tests/test_phase11_portfolio_engine_spec.py": "24af56bbc8cb94882d8ee3e9e0b139c8615dde1136aafe703b6f797ae8240054",
+            "tests/test_phase11_portfolio_institutional_scenarios.py": "ef4803b1b6988b48b165e13964218100b166864aa0d1b292f1cecc3376f1952f",
+            "tests/test_phase13_portfolio_report_parity.py": "0e9c8dd8e67dd11ac5dd8ceae4f16a90330e9bf49e2e42c6b6d7304006592122",
+            "tests/test_phase16_prepared_service_context.py": "fe9922403808df9b06d00deab282a7a67293dc9857abe62ee86a83e5c8e831fe",
+            "tests/test_portfolio_account_review_fixes.py": "8789b3c59ec3ab7c4d1aef6510d27c8c1c3a3fb426479749e8d6d6e48cb8ba21",
+            "tests/test_portfolio_guard_current_qualification.py": "c6f46e8864069f3fad4f1ceaa61c8a46b1de0656ce08bf02a66accfe839af5f6",
+            "tests/test_portfolio_legacy_review_fixes.py": "68bf4dfe32b5885be86808b44102d73e46a22597e195aeb4d7831f783502bc5e",
+            "tests/test_tradability_zero_stale.py": "ddcde8338ca9cd0f47827e9c533fb53a4dbab205927814225bad964de08e567f"
+          },
+          "selectors": [
+            "tests/test_portfolio_legacy_review_fixes.py",
+            "tests/test_portfolio_account_review_fixes.py",
+            "tests/test_portfolio_guard_current_qualification.py",
+            "tests/test_phase11_portfolio_engine_spec.py",
+            "tests/test_phase11_native_portfolio_backend.py",
+            "tests/test_phase11_native_portfolio_full_surface.py",
+            "tests/test_phase11_portfolio_institutional_scenarios.py",
+            "tests/test_phase13_portfolio_report_parity.py",
+            "tests/test_phase16_prepared_service_context.py",
+            "tests/q12116/test_portfolio_allocation_causality.py",
+            "tests/test_mac_p02_standalone_sizing.py",
+            "tests/test_tradability_zero_stale.py",
+            "tests/q121161/test_current_source.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-ingress.json",
+            "sha256": "a7d98602d74681d67749b4844c125880c6e24d5e1e086868d6fa112c4c06e414",
+            "bytes": 2211
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-ingress.xml",
+            "sha256": "9b5bf74a1504f466640423b2bbd9d64d154aea3b15a716edd8fb390f374a5669",
+            "bytes": 42614
+          },
+          "cases": 231,
+          "input_sha256": {
+            "tests/q12116/test_event_chronology_public_routing.py": "b72ee64a23f3a29b2b1489f913a064ccbe424f2019a7e1063bc9728e8d5637e6",
+            "tests/test_fill_replay_v2_identity.py": "738b340ab3eae83da19681b40e23a6064a2d63e22984618288d87e0ae823f49b",
+            "tests/test_phase59_linear_accounting_fill_replay.py": "f185062b0b0b532e0a6ee0926cba6d98b267cbc15317851239d4c95783a7afa7",
+            "tests/test_r3_order_validation_and_pct_equity_cost.py": "8b365b029e457795ecdf09bec243fe11b144252dfb27dc8f33a016e67504259f"
+          },
+          "selectors": [
+            "tests/test_fill_replay_v2_identity.py",
+            "tests/test_phase59_linear_accounting_fill_replay.py",
+            "tests/test_r3_order_validation_and_pct_equity_cost.py",
+            "tests/q12116/test_event_chronology_public_routing.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-sizing.json",
+            "sha256": "bc8ed41118fb45ebc67134f9af3591308568ea7a5403eb081322c143c618fc84",
+            "bytes": 2230
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-sizing.xml",
+            "sha256": "46898dd17cf8ff7088d40d70498c03218095ba986ad671a0c7037f3f91b9dd35",
+            "bytes": 1477
+          },
+          "cases": 8,
+          "input_sha256": {
+            "tests/q12116/test_ohlcv_input_authority.py": "17578a4b5ac93fe6267b3d06572b2dd489c17d20e755676e67cf3ce8a1de0c6c",
+            "tests/test_phase14c_prepared_report_levels.py": "ac62451516900a2609c7c3bc5ce094c3459248afb87c6a1be2b0395eb3a6f916",
+            "tests/test_phase2_native_vectorized.py": "04b076193fb265ee268b9dd34bcb6c71baf7ad2fbdb93de0e6927f3c90e2a7d7"
+          },
+          "selectors": [
+            "tests/test_phase2_native_vectorized.py",
+            "tests/test_phase14c_prepared_report_levels.py::test_native_vectorized_prepared_signal_notional_matches_normal_run_and_rejects_stale_signature",
+            "tests/q12116/test_ohlcv_input_authority.py::test_target_marker_warning_precedes_account",
+            "tests/q12116/test_ohlcv_input_authority.py::test_unit_allocation_is_not_literal_target_units"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-prepared.json",
+            "sha256": "f9942bf5e60572514a3d441ee177139ea16d45ad88850e95e7626d5fc0e8a7bf",
+            "bytes": 1992
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-prepared.xml",
+            "sha256": "0547fd289fe9b390553aeb8a67ea462670fb5c959eecc2f9bce21e5c9d2cc8db",
+            "bytes": 4809
+          },
+          "cases": 28,
+          "input_sha256": {
+            "tests/test_phase66_rust_target_vectorized.py": "4d11f02cf5d37119f362b782551e19c1044e377f00bd0a96f51815a91babdfa2",
+            "tests/test_phase73_prepared_evaluation.py": "9ba0bcf45efe796244b87d753abc30b347807bedf6fb93c966a664050947f70a",
+            "tests/test_phase77_2_pct_equity_native.py": "09ed8ef84481dce6d5423e5a614113be21b12b6bfec120d2e7eab11cc2286adc"
+          },
+          "selectors": [
+            "tests/test_phase66_rust_target_vectorized.py",
+            "tests/test_phase77_2_pct_equity_native.py",
+            "tests/test_phase73_prepared_evaluation.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-clocks.json",
+            "sha256": "1b9724e20a5082f62110ec70d0d870aceace8f6c1778cd3ef86c9ab00c3b9066",
+            "bytes": 3240
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-clocks.xml",
+            "sha256": "4b8228fdffda4d091b7f70ce0e05cf8c365557c215a190c43fbdad43cd7cf733",
+            "bytes": 60216
+          },
+          "cases": 332,
+          "input_sha256": {
+            "tests/native_event/test_phase52b_ownership_cache_audit.py": "cf43eba1eb2c97f3093a959e833c046a21da9ddf602aff739d27d64875cb42b2",
+            "tests/q12116/test_chronological_input_funding_replacement.py": "b12a7a89a561c6ed431573a1a7e1e3a07ca18357936f3f2b57264e5de473c9a6",
+            "tests/q12116/test_close_ingress_contract.py": "e2903f5686dee57f8f15bd71fece6ff5ddfc7ae6ee67da822dc9d9823df1c2b8",
+            "tests/q12116/test_event_v3_retirement.py": "7e2322d8552bcd1a5ccb13871f4db127e18152b358ec47845f9b3be4cc69dc68",
+            "tests/q12116/test_intrabar_literal_dual_touch.py": "7c56018f6778be965db66a7df33b93f008faaf82705095665bbba67ebf9969ea",
+            "tests/q12116/test_same_bar_bracket_ownership.py": "dbd540ba8980f6cda5d2c03b80eb69faae42239ccd6c9ad50e4272f17c172f1f",
+            "tests/test_mac_p03_chronology_gates.py": "89f0f8a807ccf42272040dad8b162e6ca773e514b24fa20dbfdf26c2214e6c02",
+            "tests/test_next01_reactive_public_runtime.py": "bf6a87b0fab5ce66f7b12bd46f1d2278a8668aa9003c8687f7887b3752562261"
+          },
+          "selectors": [
+            "tests/test_mac_p03_chronology_gates.py::test_mac_p03_v4_single_exit_for_exact_dual_touch",
+            "tests/q12116/test_event_v3_retirement.py",
+            "tests/q12116/test_close_ingress_contract.py",
+            "tests/q12116/test_same_bar_bracket_ownership.py",
+            "tests/q12116/test_intrabar_literal_dual_touch.py",
+            "tests/q12116/test_chronological_input_funding_replacement.py",
+            "tests/native_event/test_phase52b_ownership_cache_audit.py::test_rust_is_single_authoritative_state_and_matches_python_primary_trace",
+            "tests/native_event/test_phase52b_ownership_cache_audit.py::test_rust_oco_event_identity_matches_python_public_ledger",
+            "tests/test_next01_reactive_public_runtime.py::test_dynamic_callback_replacement_and_lazy_timestamp_snapshot_are_preserved"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-bar1m.json",
+            "sha256": "7812b71bd7035ae514c240740eaeddb951d32e01bbf90eec63686bb2ed2103c5",
+            "bytes": 2884
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-bar1m.xml",
+            "sha256": "34bd4baefc54a28874c2a3f8c3d65849628dc19c59040c3092ead35a7677da48",
+            "bytes": 17220
+          },
+          "cases": 100,
+          "input_sha256": {
+            "tests/q12116/test_oma_bar1m_modeled_path.py": "cfce1455f8082190ab69a210cbc0dae4a979060e2c748d33a333393d01dea831",
+            "tests/q12116/test_oma_bar1m_modeled_suffix.py": "3d2367f681bf96846e238d4b69e094604384ce5c41341127da6c9e6e142f43f7",
+            "tests/q12116/test_oma_bar1m_scenario_pair.py": "6714b843dbb4571287d0942cb7730c8217749ef428821ba204ea1fdf1e419295",
+            "tests/q12116/test_oma_qualified_point_risk.py": "c57bf4ac3ead0e5059fb8711b947f03c3997c217f6f20b12a2e47018b55736ff",
+            "tests/q12116/test_r3_b_restore.py": "8dea31b70a25b19eba6beffd562943fde3d9d2df2367a3c8e8539f950c87221d",
+            "tests/q12116/test_r3_d_tape.py": "3d0bb566784cd91aaffbe6ae1a75783a2792c3611ac5d3150360b227a6ce94b6",
+            "tests/test_mac_p03_chronology_gates.py": "89f0f8a807ccf42272040dad8b162e6ca773e514b24fa20dbfdf26c2214e6c02",
+            "tests/test_phase58_market_calendar_instrument_v2.py": "d2fa8036456772f2493d3176f7729cff3d8c95fdaa0d5994c185fa118e97336b"
+          },
+          "selectors": [
+            "tests/test_mac_p03_chronology_gates.py::test_mac_p03_bar1m_child_uses_first_tick_strictly_after_trigger",
+            "tests/q12116/test_oma_bar1m_scenario_pair.py",
+            "tests/q12116/test_oma_bar1m_modeled_path.py",
+            "tests/q12116/test_oma_bar1m_modeled_suffix.py",
+            "tests/q12116/test_oma_qualified_point_risk.py",
+            "tests/q12116/test_r3_d_tape.py",
+            "tests/q12116/test_r3_b_restore.py",
+            "tests/test_phase58_market_calendar_instrument_v2.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-lifecycle.json",
+            "sha256": "b3a8d37c8d951d1abccd8a6e2ae6f2dbdf9e3cdb049ff199a1d607da48c8c19f",
+            "bytes": 3013
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-final-lifecycle.xml",
+            "sha256": "8a16d113897d8433a09b05e72e65a3e8e35ce947eb5ab315ea798bccbdd69219",
+            "bytes": 40793
+          },
+          "cases": 246,
+          "input_sha256": {
+            "tests/algorithms_q12110/test_q12110_public.py": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+            "tests/liquidity_q12109/test_public_depth.py": "34085f2ee8270efbcab5c4729f72333fdacd5447a280c0256aea73886ff3b2dc",
+            "tests/q12116/test_literal_fok_chase.py": "b15240e00a184ac3c8af1d0d3e5688cf3a56dc493f268dd6abc13fa13d937121",
+            "tests/q12116/test_oma_bar1m_lifecycle.py": "f7c50983419903dbd2ff9c5b4c85dd75b77fde8b7f7e1e99ac5984038609d397",
+            "tests/q12116/test_oma_bar1m_lifecycle_protection.py": "46bfd3ce442e992e919e0aa8c3c1ace5b35b42c044567c209a78afdbbf80c308",
+            "tests/q12116/test_oma_feedback_publication.py": "8abdabe45a208608dcb458094ecb6392e7811f8eeb21a8f4eb40503b441e381d",
+            "tests/q12116/test_oma_matching_constraints.py": "439ba8a40370d897e742d73241f277b57ffa6e47330f5fd824a1fb871a1792ec",
+            "tests/q12116/test_venue_execution_profile.py": "540cf649a2e77471578f681cd44f196a029bb3c3b3da1a58c61ff9a22d01a199",
+            "tests/test_mac_p04_depth_gates.py": "729e04fbdebaf1a27023ae113dfd41a91d5d0a77d103820dcf345b7ac754fa0a"
+          },
+          "selectors": [
+            "tests/test_mac_p04_depth_gates.py",
+            "tests/q12116/test_oma_matching_constraints.py",
+            "tests/q12116/test_oma_bar1m_lifecycle_protection.py",
+            "tests/liquidity_q12109/test_public_depth.py",
+            "tests/algorithms_q12110/test_q12110_public.py",
+            "tests/q12116/test_literal_fok_chase.py",
+            "tests/q12116/test_venue_execution_profile.py",
+            "tests/q12116/test_oma_bar1m_lifecycle.py",
+            "tests/q12116/test_oma_feedback_publication.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p05-carry.json",
+            "sha256": "040010f8707baa7d92396a81eb5e4c0c70f60348f3c9e7f0561e216b41519339",
+            "bytes": 2689
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p05-carry.xml",
+            "sha256": "cd2d5945539f23f5f00627455db03065a7f392f06f26988d7a58fc0170275dbf",
+            "bytes": 27913
+          },
+          "cases": 171,
+          "input_sha256": {
+            "tests/q12116/test_financial_correction_attribution.py": "6b2050ad73071b1de3ffe3fcc4bc36a581a1a2e03deb251f63c56dc80633d554",
+            "tests/q12116/test_funding_clock_and_identity.py": "df6e1d615f9f1bb617b05ff80c31cb5fe86a883220cc190f9c8325369952d9fa",
+            "tests/q12116/test_imported_cash_receipt_fx.py": "1af2b625e853661f0dc75511df1663c9f668535f32d73f686fc1c3e52156213f",
+            "tests/q12116/test_literal_identity_settlement.py": "46e470b189de1125385749cf0c019fb15164276ff93da396bc99001922108559",
+            "tests/q12116/test_r3_c_attribution.py": "da2fecc2f811a7c2d5f539242e4b34481711659ab5959687ef847e9f65625863",
+            "tests/test_mac_p05_scalar_account_guard.py": "1bff0b5233d1d853f29d7da1ebd429269677049d40d33a4a99002864a78e04a4",
+            "tests/test_q12105_funding_clock.py": "997e3d29966eb813ec95b0eec5601c4cad87664e80379f87fcec676c1fa325d8"
+          },
+          "selectors": [
+            "tests/test_mac_p05_scalar_account_guard.py",
+            "tests/test_q12105_funding_clock.py",
+            "tests/q12116/test_funding_clock_and_identity.py",
+            "tests/q12116/test_r3_c_attribution.py",
+            "tests/q12116/test_literal_identity_settlement.py",
+            "tests/q12116/test_imported_cash_receipt_fx.py",
+            "tests/q12116/test_financial_correction_attribution.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p05-risk.json",
+            "sha256": "048402ebe0fddcd80eaf5a547c17f6534f38cbd90505cd4076a37e145f765f1a",
+            "bytes": 2184
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p05-risk.xml",
+            "sha256": "9ca36bd660111382d1815f613185895fd42fcb1b229f543807d5e5696e4680d9",
+            "bytes": 9470
+          },
+          "cases": 56,
+          "input_sha256": {
+            "tests/q12116/test_liquidation_closeout_audit.py": "7d1a4d6cc9166e5e5295e41a97710bd17a698de2c34692ca8696c2a97346c5f7",
+            "tests/risk_q12107/test_venue_linear_admission.py": "4471921f7fd3faa628ce1e5ed8d3a3f630425ba2dd683adae5317b79f1c0dbe0",
+            "tests/risk_q12107/test_venue_maintenance.py": "59e8b30536a6717a2748394752fbb0c9695b4eca05f06c8a8e805994ee2cc7f8",
+            "tests/test_mac_p05_maintenance_boundary.py": "e96e3cc408116d170a1406c34b40614d5fd6fcac6481320a0c7fb0607c7e3631"
+          },
+          "selectors": [
+            "tests/test_mac_p05_maintenance_boundary.py",
+            "tests/risk_q12107/test_venue_linear_admission.py",
+            "tests/risk_q12107/test_venue_maintenance.py",
+            "tests/q12116/test_liquidation_closeout_audit.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p05-minutes.json",
+            "sha256": "6e582f2a084deeb58d45c3bc60a778cf04aac84db33d65b5d77054d4147b16b2",
+            "bytes": 2381
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p05-minutes.xml",
+            "sha256": "2da979c91e3a462df5378423bd673d1f08bd74c0a30b8b06a87d1655833e516c",
+            "bytes": 23313
+          },
+          "cases": 127,
+          "input_sha256": {
+            "tests/contracts/test_oma_minute_resolution.py": "2caef4801232b811db624dbef2fb7a57ccb134ba3042d4ef15b9ef7f4090bf27",
+            "tests/q12116/test_oma_bar1m_active_maintenance.py": "b00a4dc96bf3f2c6923e8a239ebb056efefdf8ad381587a89d73eae9cfb604ec",
+            "tests/q12116/test_oma_bar1m_cross_pool_funding.py": "798836fa46a27124943f2cf3bb51be95a61ba420dad61f40424bb218323209d3",
+            "tests/q12116/test_oma_bar1m_intraminute_funding.py": "bc66725e82c29078fe954ebe2bd59a5e57820ec458d0f7b5f2c7a1ba194cc7a3",
+            "tests/q12116/test_oma_bar1m_public_close.py": "453fb6a0e9dbb308860290a835c3f594530f9bf8a7f624289b27b6dc32981899"
+          },
+          "selectors": [
+            "tests/contracts/test_oma_minute_resolution.py",
+            "tests/q12116/test_oma_bar1m_public_close.py",
+            "tests/q12116/test_oma_bar1m_active_maintenance.py",
+            "tests/q12116/test_oma_bar1m_cross_pool_funding.py",
+            "tests/q12116/test_oma_bar1m_intraminute_funding.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p06-grid.json",
+            "sha256": "b62d0c26ad90703291ac0c6fa7222af5f1ec6c60b0d22ba62916804f90062e03",
+            "bytes": 2323
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p06-grid.xml",
+            "sha256": "8bb73bc61655cc83c64791ea983e39119cf8baae8a593baa4ab34dcee0fb3e99",
+            "bytes": 22075
+          },
+          "cases": 139,
+          "input_sha256": {
+            "tests/q12116/test_actual_fill_dca.py": "025387f99450487263ece455d1de833e920366fb01703458cfa3a3cecd7205d6",
+            "tests/q12116/test_dca_cycle_policy.py": "88c36867337716e52bf3fbd93d972f93dd8e9006c596656fee05f1e5018b7340",
+            "tests/q12116/test_oma_dynamic_grid_ladder.py": "8c827564daa6235441c8714a772827c79b53444a8ce9bfd0fc7359b2c9565dd1",
+            "tests/q12116/test_options_prepared_adapter_audit_closure.py": "9780a4ad6c35ff28d4c952c08df82a760fdef08ebb7c9ebba160dbea60133577",
+            "tests/test_mac_p06_dca_cycle.py": "d7a71dcb193ee1030592c412f48c2add464df3560ab769b3f2023202b917bb08"
+          },
+          "selectors": [
+            "tests/test_mac_p06_dca_cycle.py",
+            "tests/q12116/test_dca_cycle_policy.py",
+            "tests/q12116/test_oma_dynamic_grid_ladder.py",
+            "tests/q12116/test_actual_fill_dca.py",
+            "tests/q12116/test_options_prepared_adapter_audit_closure.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p06-products.json",
+            "sha256": "445b94799eb3218e845529ef8f647dc8522566206154ef4073fef58f7d6534a1",
+            "bytes": 2596
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p06-products.xml",
+            "sha256": "814f50dea4a16af4d37e25389a7437caeb84fef2c95dee82ede45c9d1a2f88b2",
+            "bytes": 34129
+          },
+          "cases": 207,
+          "input_sha256": {
+            "tests/options/test_acc01_lifecycle.py": "c10e6baff6de8362cf23b8a5b4f861338d5e5398863b86be9bf1afe26f20a8eb",
+            "tests/options/test_acc01_reporting.py": "5ef0dc1a05672bf5361a8348a7e826588673f53965dc3d2f8cde352ec006f0ad",
+            "tests/products_q12106/test_public_product_runtime.py": "1a2dab9ee9c2786c93bbe00a453efd96bce27fab87f3d2e2d83d658be5bd464b",
+            "tests/products_q12106/test_public_risk.py": "b764d16d2812f1d2f6f31623199b77081237d9a3659dafe2e862757dc22cdd7c",
+            "tests/q12116/test_literal_options_lifecycle.py": "29400a8cda346bfa1b4f7a9bba9ea5ba3fad90ab28f89e1a73e085ee74c7bbce",
+            "tests/test_mac_p06_black76_integral.py": "4fb5049e70c5512bd6e82c7836c355cc45aeeb42cd85b306e3f8f7a36e69b1d2",
+            "tests/options/conftest.py": "88441489f7cf402db3a8127f86f270639bd8e1f3959630dd37153077c8bd7528"
+          },
+          "selectors": [
+            "tests/test_mac_p06_black76_integral.py",
+            "tests/products_q12106/test_public_product_runtime.py",
+            "tests/products_q12106/test_public_risk.py",
+            "tests/q12116/test_literal_options_lifecycle.py",
+            "tests/options/test_acc01_lifecycle.py",
+            "tests/options/test_acc01_reporting.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p06-packages.json",
+            "sha256": "c4551310fc3d2f2cd9864b02b8e63f8b8e36cf25cbc2064865230ad878187ab1",
+            "bytes": 1998
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-p06-packages.xml",
+            "sha256": "48112d6dcc7a2849d4ed1dd7643a9f36d4f215af79fd7eb65672c76873c9c6aa",
+            "bytes": 15290
+          },
+          "cases": 90,
+          "input_sha256": {
+            "tests/families_q12112/test_funding_calendar.py": "e9701aab7014180e0a0f9c5b7b3b6c129fda96bc377d60836ca5dbb7f10f0f96",
+            "tests/families_q12112/test_triangle_venues.py": "fcf4370fc50582141b19dffdc985201be5982b6bef5b4a37c2d491b9739ec8c8",
+            "tests/test_phase8_arbitrage_phase_f.py": "783710d109c80aa1481f771d7989648d690ecf4b2a2f2b4ea925d978a9c41ceb"
+          },
+          "selectors": [
+            "tests/families_q12112/test_triangle_venues.py",
+            "tests/families_q12112/test_funding_calendar.py",
+            "tests/test_phase8_arbitrage_phase_f.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-legacy-target-contract.json",
+            "sha256": "393fdc6c103c8d1fa066c547897b07027d52babf6ae415de4c7cc6818e342dfc",
+            "bytes": 1717
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p08-legacy-target-contract.xml",
+            "sha256": "783e64db214896932e37a3715c31e077752adb4157f81a087e52a76049f25978",
+            "bytes": 1422
+          },
+          "cases": 6,
+          "input_sha256": {
+            "tests/native_event/contract/test_phase54b3_portfolio_package_promotion.py": "2f2837ad4440ab3e051ee9d2ea9b4c44f5a2f7884f6741ccf68e085419aacdef"
+          },
+          "selectors": [
+            "tests/native_event/contract/test_phase54b3_portfolio_package_promotion.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p11-seam.json",
+            "sha256": "255cee8562b539b3f0bf21657293ed6db3c526d3d9beadb68d16f290c335b754",
+            "bytes": 2228
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p11-seam.xml",
+            "sha256": "1f5f207167cb040446b08d0405642f8d5bdc1ce8f38350ed8d44f2b533b5f81c",
+            "bytes": 8245
+          },
+          "cases": 57,
+          "input_sha256": {
+            "tests/test_mac_p09_native_reference.py": "cd95f8cb5597444d549c272bb44dadca24e4b84845276d2b18cc69d4564513bc",
+            "tests/test_mac_p09_session.py": "129625dd0b17560a15a96376bb2fa50a0d35e81dedd52694219e29c44ec14c30",
+            "tests/test_mac_p10_capital.py": "ee0d4f2aa1e05c79121de16c48556dd1d939e375f0da7b5812a3c2ab84897bc6",
+            "tests/test_mac_p10_capital_session.py": "f6cc442a1e790023d5a82a075e06f2f9b74def491074ee170c86186c74831de6",
+            "tests/test_mac_p11_joint.py": "66646d5aa8820b89e969a238b01e6235b15536ff91f00a25b5b91fc86f872b7f"
+          },
+          "selectors": [
+            "tests/test_mac_p09_native_reference.py",
+            "tests/test_mac_p09_session.py",
+            "tests/test_mac_p10_capital.py",
+            "tests/test_mac_p10_capital_session.py",
+            "tests/test_mac_p11_joint.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p11-native-receipts.json",
+            "sha256": "26c0a36670f3f3488a68b503aded95b210d0aed5d42afeeca9aef40a6cabe759",
+            "bytes": 2586
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p11-native-receipts.xml",
+            "sha256": "f452af214357c98a94c397454181653d4f71ffc280cd5baf7f921215030579ef",
+            "bytes": 13317
+          },
+          "cases": 80,
+          "input_sha256": {
+            "tests/financial_wfo_q121163/test_native_metrics.py": "b2e270ae3b00e05886dd23d654bdf677f2f1dfd7095f78c985d41c102d50b7df",
+            "tests/orders_q12108/test_public_account_receipts.py": "97d71664168205ca4e79c39492e8a6d1e38f550aa28105fed28c1bd294950047",
+            "tests/orders_q12108/test_public_financial_orders.py": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350",
+            "tests/orders_q12108/test_public_order_boundary.py": "7c006229a012b6d3de6d5600890398b872af1141aaf0841537bed66b5b1070b4",
+            "tests/q12116/test_financial_stream_binding.py": "7ae3bdb2ee733a1660e32ec1935e6b1b192d1e5eb81680458dea041c06cdab81",
+            "tests/q12116/test_physical_action_partial_cancel.py": "d473ea51bef6b4960931bedd21bd9f62f62f21073fd4757e6c80f47274795973"
+          },
+          "selectors": [
+            "tests/orders_q12108/test_public_financial_orders.py",
+            "tests/orders_q12108/test_public_account_receipts.py",
+            "tests/q12116/test_physical_action_partial_cancel.py",
+            "tests/q12116/test_financial_stream_binding.py",
+            "tests/financial_wfo_q121163/test_native_metrics.py",
+            "tests/orders_q12108/test_public_order_boundary.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p12-refusal.json",
+            "sha256": "642d224cca315690df3e8f7903d8dcf82ff7f09936392383cf84237299e4e56b",
+            "bytes": 1626
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p12-refusal.xml",
+            "sha256": "9f768cf2905d03b4eb1f4f97a12d049e409c9c036e6337643ea4d659cf3dc438",
+            "bytes": 2197
+          },
+          "cases": 14,
+          "input_sha256": {
+            "tests/test_mac_p12_scope.py": "581293c0227f19dfbfd964f9c634d3ffc701d3aaf8eef33be95d88d16ef12e86"
+          },
+          "selectors": [
+            "tests/test_mac_p12_scope.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p12-transit.json",
+            "sha256": "d1dc60f17b1c06093338b268ea3e32bc758273f7f3e96c5441f3929972d939c8",
+            "bytes": 2254
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p12-transit.xml",
+            "sha256": "6388744f4b1eefc3c92d9c360e03e4204f470f94f944bbea65cbd30dcfd3db33",
+            "bytes": 4075
+          },
+          "cases": 21,
+          "input_sha256": {
+            "tests/accounting_q12104/test_native_transfers_exposure.py": "949dc4e3c024178751db38453044b6496a742ca752eed2cd886672254ea7a91e",
+            "tests/q12116/test_imported_action_transfer_fx_fees.py": "9d8e81df1cb20720326d2d7de17d7226ecf490df20266a524840823c1dd1486d",
+            "tests/q12116/test_imported_action_transfer_receipts.py": "66a5df3f686ff6d4769e0edcc18d9baa796ee60663014d2e48bd762c04ac9dea",
+            "tests/q12116/test_imported_fx_opening_continuity.py": "5ce4a715cdbec7622331c216cb0d5401de4810659060a411cdbe751a65a17571"
+          },
+          "selectors": [
+            "tests/accounting_q12104/test_native_transfers_exposure.py",
+            "tests/q12116/test_imported_action_transfer_receipts.py",
+            "tests/q12116/test_imported_action_transfer_fx_fees.py",
+            "tests/q12116/test_imported_fx_opening_continuity.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p12-advanced-standalone.json",
+            "sha256": "98bcff5325147fb013e36a46093cf78a57f629db40f065fbd09489178cd4bb91",
+            "bytes": 2038
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p12-advanced-standalone.xml",
+            "sha256": "6c7011e373b64a95d349bd2bdf9409816c1f2e29367a69d98fd9341697253f0c",
+            "bytes": 3288
+          },
+          "cases": 19,
+          "input_sha256": {
+            "tests/q12116/test_hedge_financial_ledger.py": "8203a4c2a65a846c578bfe393e04c29f3a3b21c1efb736e41a874a059d5e8121",
+            "tests/risk_q12107/test_joint_portfolio_margin.py": "8a08935932aeb25cb35ee3450de963044ce9d64ff0850e4bb17ce518fb537242",
+            "tests/risk_q12107/test_venue_portfolio_margin_lifecycle.py": "fd8e165fc62cd9e39d81d5192706e21e74e7d150d70ef2231a72149b9d47ed4e"
+          },
+          "selectors": [
+            "tests/q12116/test_hedge_financial_ledger.py",
+            "tests/risk_q12107/test_joint_portfolio_margin.py",
+            "tests/risk_q12107/test_venue_portfolio_margin_lifecycle.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p12-golden-transit.json",
+            "sha256": "40430f8ce63b8e8acfdf631184c52802fd3764a519a1cc146e0324885b8e1e35",
+            "bytes": 1629
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p12-golden-transit.xml",
+            "sha256": "dd99aa6b8930627f28c673ba9b40b5c7cfd5a79cad35ed6f30a8f6c9b3dc1574",
+            "bytes": 425
+          },
+          "cases": 1,
+          "input_sha256": {
+            "tests/test_mac_p12_transit.py": "0b5141f782ac0e833005510c2c2bb58ed8f7f0c8ded7615e73019599f821cdda"
+          },
+          "selectors": [
+            "tests/test_mac_p12_transit.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p13-joint-research.json",
+            "sha256": "453c23d93183866ab9c710f0b7e3bb56628640f18b103c6a1c0379e6e5013e3d",
+            "bytes": 1914
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p13-joint-research.xml",
+            "sha256": "b00946d642bc883895018d73dc16de9078a3e58414202e40ed04188cdca196b8",
+            "bytes": 2601
+          },
+          "cases": 16,
+          "input_sha256": {
+            "tests/test_mac_p13_evidence.py": "87234e2a14a70c1dcd5bd39de3b9d67299fc7f6514fe3b8db0ed62f722463b2b",
+            "tests/test_mac_p13_parameters.py": "fca34f4e753728046b17a75f6fb3cff944e331e4a3eafe4903ff5a8871276ca5",
+            "tests/test_mac_p13_wfo.py": "948f3042439b45f88c495fa86db791e3685006843549e4dff558a97c5b8abaf5"
+          },
+          "selectors": [
+            "tests/test_mac_p13_wfo.py",
+            "tests/test_mac_p13_evidence.py",
+            "tests/test_mac_p13_parameters.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p13-financial-regression.json",
+            "sha256": "3929de26caa3793d6b94141e89e7578bdc5bcf0c75d355a72024f6849f9b42fe",
+            "bytes": 2369
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p13-financial-regression.xml",
+            "sha256": "88ad3b842439d484b37e34e99d6c83e58ed1d05178cae742b11155597c2d5fb7",
+            "bytes": 3142
+          },
+          "cases": 18,
+          "input_sha256": {
+            "tests/financial_wfo_q121163/test_public_runtime.py": "293beef22f1ade9d44868cb5041ed8c5bfd993f959eaf63030263765246820d3",
+            "tests/financial_wfo_q121163/test_qualification_matrix.py": "16fdeeac03b49c9a74c968a9c71ee955c3dee698dfd83c168436f9fc63f22331",
+            "tests/financial_wfo_q121163/test_windows.py": "3872d46e99e62b611ad5bc00c8a0e537cfd88a0499642f16aff7f009296cc244"
+          },
+          "selectors": [
+            "tests/financial_wfo_q121163/test_public_runtime.py",
+            "tests/financial_wfo_q121163/test_windows.py",
+            "tests/financial_wfo_q121163/test_qualification_matrix.py::test_financial_mode_schedule_matrix_original_accounts[mode1-global]",
+            "tests/financial_wfo_q121163/test_qualification_matrix.py::test_financial_mode_schedule_matrix_original_accounts[mode4-causal]",
+            "tests/financial_wfo_q121163/test_qualification_matrix.py::test_financial_diagnostics_first_mode5_has_no_metric_projection"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p13-readback.json",
+            "sha256": "4fc54baa5372ff9b1e13849dae4405eac7935f2573b550fc09f39630b611823c",
+            "bytes": 2160
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-direct-p13-readback.xml",
+            "sha256": "fffa9b0ac3565c2d5cc985f34e6d3f7278aa56440b4e02be3336cad0f8aae86c",
+            "bytes": 12519
+          },
+          "cases": 82,
+          "input_sha256": {
+            "tests/apf_q12114/test_joint_replay.py": "cf4a3898fd00300d70585f900abd0edd1a4d302a0362d5d9fefb738763aee69e",
+            "tests/apf_q12114/test_regime_cohort_audit.py": "8a06d6f77564e03e7eff64a6ddaf064a08f417c053bac05277063eecc4fa702d",
+            "tests/diagnostics/test_quick_preflight.py": "1b2df9adadf693fc458c4874ccf4d603b2f89a702218f8af63592b98b5b59582",
+            "tests/diagnostics/test_regime_joint_context.py": "5da57f9d21f0ad8d62222d0afbc3a310790a3e9f9b439fe2bc7c230ef747c363"
+          },
+          "selectors": [
+            "tests/apf_q12114/test_joint_replay.py",
+            "tests/apf_q12114/test_regime_cohort_audit.py",
+            "tests/diagnostics/test_regime_joint_context.py",
+            "tests/diagnostics/test_quick_preflight.py"
+          ]
+        }
+      ]
+    },
+    "rebuilt": {
+      "binding": {
+        "core": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p14/scratch/final-rebuilt/venv/lib/python3.12/site-packages/quantbt/__init__.py",
+          "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p14/candidate-final/rebuilt/quantbt_engine-1.3.0-py3-none-any.whl",
+          "wheel_sha256": "3043b0503073ddd471236e9d32afd1dcd4745788b023c22013c1ff6aad6d6821"
+        },
+        "native": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p14/scratch/final-rebuilt/venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "fbfb37fe3196bd62d648b21b0ee41d5523d5f27020b39f338b12434f51b161fa",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p14/candidate-final/direct/quantbt_native-0.4.5-cp312-cp312-linux_x86_64.whl",
+          "wheel_sha256": "aacb91266e88fd3cb0f1845d70692c38921a1260acbf476cce50c434412e27ba"
+        }
+      },
+      "environment": {
+        "quantbt-engine": "1.3.0",
+        "quantbt-native": "0.4.5",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pytest": "9.1.1"
+      },
+      "unique_installed_cases": 2919,
+      "total_case_executions": 2919,
+      "groups": [
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-authority.json",
+            "sha256": "9f216d5b671910dde85784d4dd8833ee236a59595bbe836bc1a5780e79314031",
+            "bytes": 1843
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-authority.xml",
+            "sha256": "a97993e6f056fafd7bfd1cc83e2f3938b2299b39511326c73d66ec890a1dd03f",
+            "bytes": 5752
+          },
+          "cases": 32,
+          "input_sha256": {
+            "tests/test_mac_p08_conditional_supersession.py": "12354f3f6be05284354873fb5bc408d2eebe03afd2eae3c2be88e219178cc9fd",
+            "tests/test_mac_p08_shared_account_authority.py": "c4fc23700a9e179b3fbf39ae4aa2f495e8da70a94b583cc0a36265f6bd46c4f4"
+          },
+          "selectors": [
+            "tests/test_mac_p08_shared_account_authority.py",
+            "tests/test_mac_p08_conditional_supersession.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-conditional.json",
+            "sha256": "38d4fa63a2c51fc8bbe499895a7dfb0c4d75c98c5818a4bba5d704eefba1c650",
+            "bytes": 2670
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-conditional.xml",
+            "sha256": "5acab48121abcd339fcbd1f38755defc9913c9a63c5bff8dafbf9b2cd7fee617",
+            "bytes": 26660
+          },
+          "cases": 168,
+          "input_sha256": {
+            "tests/q12116/test_capacity_closeout_contract.py": "b563e2e2ec48b5d3310db1765ef16ba76bf5bcec8a12a6824bf1eb4c482f7c58",
+            "tests/q12116/test_closing_portfolio_targets.py": "d67b9e0cacd76ae0c123f72f99764e7b5eff25d9ab953df96d8efdf231bc4d1e",
+            "tests/q12116/test_next03_issue71_portfolio.py": "5c04e5d6f7422ef4e7b0978add64e5024521466f76c9b9b3649118fbe2d0ad32",
+            "tests/q12116/test_owned_protection_lifecycle.py": "9fe9b5dceacb641afd1fe0d1ee9e435c5da7fcc961976536d655c1730b208a66",
+            "tests/q12116/test_portfolio_conditional.py": "8a7ac0f13d5d08cdcf26b01e67eeff156404294e00369454d2e659de3bcd83a3",
+            "tests/q12116/test_r3_b_chronology.py": "edd4fb9c228661f7fbc54497b947e4ff03eb5a857cd16f918d218e7075c23dee",
+            "tests/q12116/test_r3_c_margin.py": "e259d5cb484dd8b6c74d49531236af5649c5192fde1a2eb2c4cfe9be14990210"
+          },
+          "selectors": [
+            "tests/q12116/test_portfolio_conditional.py",
+            "tests/q12116/test_next03_issue71_portfolio.py",
+            "tests/q12116/test_closing_portfolio_targets.py",
+            "tests/q12116/test_r3_b_chronology.py",
+            "tests/q12116/test_owned_protection_lifecycle.py",
+            "tests/q12116/test_capacity_closeout_contract.py",
+            "tests/q12116/test_r3_c_margin.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-shared.json",
+            "sha256": "05344b377426822f2307859e10d7438e371e6bddca399ea169c24b0a344c353f",
+            "bytes": 2618
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-shared.xml",
+            "sha256": "cef853fd1563e4f70e135376ed817c2d0b7266b1f5b2df06598cbacabb7526f3",
+            "bytes": 14563
+          },
+          "cases": 85,
+          "input_sha256": {
+            "tests/packages_q12111/test_public_atomic.py": "dcda52266eaec9385f8cad8f4c4309f5a263e743269a5d362699a0741e0555a9",
+            "tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py": "b17b5cadac1e01fc8445cec6f40d48adef02fb4a1e70fad436287d517549270b",
+            "tests/q12116/test_oma_ordinary_margin.py": "b4f561c6f1c61356729289bf93b15f5782d0f0d95a373dbacd8826ef6a3aea78",
+            "tests/risk_q12107/test_hp14_depth_packet_budget.py": "630009034efc13d5671ccf6b98beddc1a1a1134e06a1941ea3e7c183b7f2d5bf",
+            "tests/test_phase67_rust_shared_portfolio.py": "ab5271def399008c30dabac4a3a17bbed7e86e667c1bb2e6ecf74e61f7d3ad2a"
+          },
+          "selectors": [
+            "tests/test_phase67_rust_shared_portfolio.py",
+            "tests/packages_q12111/test_public_atomic.py",
+            "tests/q12116/test_oma_ordinary_margin.py::test_margin_capacity_tracks_the_working_remainder_through_partial_and_cancel",
+            "tests/risk_q12107/test_hp14_depth_packet_budget.py::test_fok_over_budget_releases_only_owned_reserve_and_restores_the_unspent_book",
+            "tests/q12116/test_oma_bar1m_cross_pool_delayed_maintenance.py::test_delayed_pool_keeps_working_protection_when_ioc_capacity_is_exhausted"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-comparator.json",
+            "sha256": "3d12247ea9406f8b02edb95b5888b850cf1ffc277fb9b14ca0dcb1d69b716ca5",
+            "bytes": 1813
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-comparator.xml",
+            "sha256": "57da1666255672157b78beb4e16e74caa84520550d59e1bc26a90edecf917d64",
+            "bytes": 555
+          },
+          "cases": 2,
+          "input_sha256": {
+            "tests/test_phase5_nautilus_adapter.py": "77f8b3a65da3953701ebfe06fb6e47ac1bd9ec6b9e35afdb66cbf61d8e067438"
+          },
+          "selectors": [
+            "tests/test_phase5_nautilus_adapter.py::test_native_vs_nautilus_explicit_market_replay_parity_smoke",
+            "tests/test_phase5_nautilus_adapter.py::test_nautilus_endpoint_basket_and_portfolio_package_smoke"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p07-oracles.json",
+            "sha256": "d83489ee95a8fa4a54a51646f5198f3781e3b1cc5a260024bf8c037d0e77518c",
+            "bytes": 1671
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p07-oracles.xml",
+            "sha256": "35a1f4099eee24f640d8b30c3df8502d999228a29a2bff09935f574858ea7561",
+            "bytes": 10109
+          },
+          "cases": 56,
+          "input_sha256": {
+            "tests/test_mac_p07_portfolio_market_authority.py": "321ee0c3760293739cf5d4fc854ee88eb91d5b66d0b3b4eaca7d26e9d58bfbc9"
+          },
+          "selectors": [
+            "tests/test_mac_p07_portfolio_market_authority.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p07-portfolio.json",
+            "sha256": "a76934111d7fcdcd57a871155590eeb0feab44ff52472f6fd13042ff0785ff2d",
+            "bytes": 3756
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p07-portfolio.xml",
+            "sha256": "04bc6f7b6e3568e895727ebadf585bf4ad6d3ef1d33a92f3cd74c7054c7a3706",
+            "bytes": 83187
+          },
+          "cases": 527,
+          "input_sha256": {
+            "tests/q12116/test_portfolio_allocation_causality.py": "4c507811d2e072a6b31c770b00a9ea1df74c6c9190e82a64dad0d8f3aaeb1e8d",
+            "tests/q121161/test_current_source.py": "9006add6c84ae9916001295e8d3b2a7b8541605097087e2e858dfdf2140ab31c",
+            "tests/test_mac_p02_standalone_sizing.py": "2951fc2027c3208677976dc77147da732b2fe42412522125a30dbeb640355e91",
+            "tests/test_phase11_native_portfolio_backend.py": "691f504522c1542190e446ce2ab78ec7ec6ec837a0518922b0a8d41a7c73cbd6",
+            "tests/test_phase11_native_portfolio_full_surface.py": "ebdb0e8e08a0e9bbca291564df9cc1baee2a892401d3fc79a24ef06488629ffb",
+            "tests/test_phase11_portfolio_engine_spec.py": "24af56bbc8cb94882d8ee3e9e0b139c8615dde1136aafe703b6f797ae8240054",
+            "tests/test_phase11_portfolio_institutional_scenarios.py": "ef4803b1b6988b48b165e13964218100b166864aa0d1b292f1cecc3376f1952f",
+            "tests/test_phase13_portfolio_report_parity.py": "0e9c8dd8e67dd11ac5dd8ceae4f16a90330e9bf49e2e42c6b6d7304006592122",
+            "tests/test_phase16_prepared_service_context.py": "fe9922403808df9b06d00deab282a7a67293dc9857abe62ee86a83e5c8e831fe",
+            "tests/test_portfolio_account_review_fixes.py": "8789b3c59ec3ab7c4d1aef6510d27c8c1c3a3fb426479749e8d6d6e48cb8ba21",
+            "tests/test_portfolio_guard_current_qualification.py": "c6f46e8864069f3fad4f1ceaa61c8a46b1de0656ce08bf02a66accfe839af5f6",
+            "tests/test_portfolio_legacy_review_fixes.py": "68bf4dfe32b5885be86808b44102d73e46a22597e195aeb4d7831f783502bc5e",
+            "tests/test_tradability_zero_stale.py": "ddcde8338ca9cd0f47827e9c533fb53a4dbab205927814225bad964de08e567f"
+          },
+          "selectors": [
+            "tests/test_portfolio_legacy_review_fixes.py",
+            "tests/test_portfolio_account_review_fixes.py",
+            "tests/test_portfolio_guard_current_qualification.py",
+            "tests/test_phase11_portfolio_engine_spec.py",
+            "tests/test_phase11_native_portfolio_backend.py",
+            "tests/test_phase11_native_portfolio_full_surface.py",
+            "tests/test_phase11_portfolio_institutional_scenarios.py",
+            "tests/test_phase13_portfolio_report_parity.py",
+            "tests/test_phase16_prepared_service_context.py",
+            "tests/q12116/test_portfolio_allocation_causality.py",
+            "tests/test_mac_p02_standalone_sizing.py",
+            "tests/test_tradability_zero_stale.py",
+            "tests/q121161/test_current_source.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-ingress.json",
+            "sha256": "d84afe4de423c5a3ad50ae34dc6daeb965183a838790f455faa01dbb79548634",
+            "bytes": 2214
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-ingress.xml",
+            "sha256": "58a472ff32729a21f9bb3cd11310917ef92229d45db79a75fac3d7784984563b",
+            "bytes": 42614
+          },
+          "cases": 231,
+          "input_sha256": {
+            "tests/q12116/test_event_chronology_public_routing.py": "b72ee64a23f3a29b2b1489f913a064ccbe424f2019a7e1063bc9728e8d5637e6",
+            "tests/test_fill_replay_v2_identity.py": "738b340ab3eae83da19681b40e23a6064a2d63e22984618288d87e0ae823f49b",
+            "tests/test_phase59_linear_accounting_fill_replay.py": "f185062b0b0b532e0a6ee0926cba6d98b267cbc15317851239d4c95783a7afa7",
+            "tests/test_r3_order_validation_and_pct_equity_cost.py": "8b365b029e457795ecdf09bec243fe11b144252dfb27dc8f33a016e67504259f"
+          },
+          "selectors": [
+            "tests/test_fill_replay_v2_identity.py",
+            "tests/test_phase59_linear_accounting_fill_replay.py",
+            "tests/test_r3_order_validation_and_pct_equity_cost.py",
+            "tests/q12116/test_event_chronology_public_routing.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-sizing.json",
+            "sha256": "742c02e978611df2e908e96aafe91eb6382647fbae67405a74f88a6345657b5e",
+            "bytes": 2233
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-sizing.xml",
+            "sha256": "adf9a66d5c1defd30f1f156568bab260b0ef797ada0c843b3df4382f5888b185",
+            "bytes": 1477
+          },
+          "cases": 8,
+          "input_sha256": {
+            "tests/q12116/test_ohlcv_input_authority.py": "17578a4b5ac93fe6267b3d06572b2dd489c17d20e755676e67cf3ce8a1de0c6c",
+            "tests/test_phase14c_prepared_report_levels.py": "ac62451516900a2609c7c3bc5ce094c3459248afb87c6a1be2b0395eb3a6f916",
+            "tests/test_phase2_native_vectorized.py": "04b076193fb265ee268b9dd34bcb6c71baf7ad2fbdb93de0e6927f3c90e2a7d7"
+          },
+          "selectors": [
+            "tests/test_phase2_native_vectorized.py",
+            "tests/test_phase14c_prepared_report_levels.py::test_native_vectorized_prepared_signal_notional_matches_normal_run_and_rejects_stale_signature",
+            "tests/q12116/test_ohlcv_input_authority.py::test_target_marker_warning_precedes_account",
+            "tests/q12116/test_ohlcv_input_authority.py::test_unit_allocation_is_not_literal_target_units"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-prepared.json",
+            "sha256": "cc3a70bf7e9cd788a6c00839e139118bbffd478a50c9eeeef0e514ae763347aa",
+            "bytes": 1995
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-prepared.xml",
+            "sha256": "e653798b037604067cd98d1dce6e6040924206a0cc262b3928ee12b5e2553c6e",
+            "bytes": 4809
+          },
+          "cases": 28,
+          "input_sha256": {
+            "tests/test_phase66_rust_target_vectorized.py": "4d11f02cf5d37119f362b782551e19c1044e377f00bd0a96f51815a91babdfa2",
+            "tests/test_phase73_prepared_evaluation.py": "9ba0bcf45efe796244b87d753abc30b347807bedf6fb93c966a664050947f70a",
+            "tests/test_phase77_2_pct_equity_native.py": "09ed8ef84481dce6d5423e5a614113be21b12b6bfec120d2e7eab11cc2286adc"
+          },
+          "selectors": [
+            "tests/test_phase66_rust_target_vectorized.py",
+            "tests/test_phase77_2_pct_equity_native.py",
+            "tests/test_phase73_prepared_evaluation.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-clocks.json",
+            "sha256": "6b3501a43e50356d28b45d4f6e981c410d2eae4af95c462a7acf214fb6ea77af",
+            "bytes": 3243
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-clocks.xml",
+            "sha256": "e27e7eec318018a4771dac4519d862ebb295e267f9b618cdd31e39a4257cb079",
+            "bytes": 60216
+          },
+          "cases": 332,
+          "input_sha256": {
+            "tests/native_event/test_phase52b_ownership_cache_audit.py": "cf43eba1eb2c97f3093a959e833c046a21da9ddf602aff739d27d64875cb42b2",
+            "tests/q12116/test_chronological_input_funding_replacement.py": "b12a7a89a561c6ed431573a1a7e1e3a07ca18357936f3f2b57264e5de473c9a6",
+            "tests/q12116/test_close_ingress_contract.py": "e2903f5686dee57f8f15bd71fece6ff5ddfc7ae6ee67da822dc9d9823df1c2b8",
+            "tests/q12116/test_event_v3_retirement.py": "7e2322d8552bcd1a5ccb13871f4db127e18152b358ec47845f9b3be4cc69dc68",
+            "tests/q12116/test_intrabar_literal_dual_touch.py": "7c56018f6778be965db66a7df33b93f008faaf82705095665bbba67ebf9969ea",
+            "tests/q12116/test_same_bar_bracket_ownership.py": "dbd540ba8980f6cda5d2c03b80eb69faae42239ccd6c9ad50e4272f17c172f1f",
+            "tests/test_mac_p03_chronology_gates.py": "89f0f8a807ccf42272040dad8b162e6ca773e514b24fa20dbfdf26c2214e6c02",
+            "tests/test_next01_reactive_public_runtime.py": "bf6a87b0fab5ce66f7b12bd46f1d2278a8668aa9003c8687f7887b3752562261"
+          },
+          "selectors": [
+            "tests/test_mac_p03_chronology_gates.py::test_mac_p03_v4_single_exit_for_exact_dual_touch",
+            "tests/q12116/test_event_v3_retirement.py",
+            "tests/q12116/test_close_ingress_contract.py",
+            "tests/q12116/test_same_bar_bracket_ownership.py",
+            "tests/q12116/test_intrabar_literal_dual_touch.py",
+            "tests/q12116/test_chronological_input_funding_replacement.py",
+            "tests/native_event/test_phase52b_ownership_cache_audit.py::test_rust_is_single_authoritative_state_and_matches_python_primary_trace",
+            "tests/native_event/test_phase52b_ownership_cache_audit.py::test_rust_oco_event_identity_matches_python_public_ledger",
+            "tests/test_next01_reactive_public_runtime.py::test_dynamic_callback_replacement_and_lazy_timestamp_snapshot_are_preserved"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-bar1m.json",
+            "sha256": "76f210cb80723c2a877f9132cd6ed5ad20197ba310ea3de35c5e581816488dac",
+            "bytes": 2887
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-bar1m.xml",
+            "sha256": "57245895c6a2e08349a518132c75e51ce614aa68893b27368118b9e0172291a6",
+            "bytes": 17220
+          },
+          "cases": 100,
+          "input_sha256": {
+            "tests/q12116/test_oma_bar1m_modeled_path.py": "cfce1455f8082190ab69a210cbc0dae4a979060e2c748d33a333393d01dea831",
+            "tests/q12116/test_oma_bar1m_modeled_suffix.py": "3d2367f681bf96846e238d4b69e094604384ce5c41341127da6c9e6e142f43f7",
+            "tests/q12116/test_oma_bar1m_scenario_pair.py": "6714b843dbb4571287d0942cb7730c8217749ef428821ba204ea1fdf1e419295",
+            "tests/q12116/test_oma_qualified_point_risk.py": "c57bf4ac3ead0e5059fb8711b947f03c3997c217f6f20b12a2e47018b55736ff",
+            "tests/q12116/test_r3_b_restore.py": "8dea31b70a25b19eba6beffd562943fde3d9d2df2367a3c8e8539f950c87221d",
+            "tests/q12116/test_r3_d_tape.py": "3d0bb566784cd91aaffbe6ae1a75783a2792c3611ac5d3150360b227a6ce94b6",
+            "tests/test_mac_p03_chronology_gates.py": "89f0f8a807ccf42272040dad8b162e6ca773e514b24fa20dbfdf26c2214e6c02",
+            "tests/test_phase58_market_calendar_instrument_v2.py": "d2fa8036456772f2493d3176f7729cff3d8c95fdaa0d5994c185fa118e97336b"
+          },
+          "selectors": [
+            "tests/test_mac_p03_chronology_gates.py::test_mac_p03_bar1m_child_uses_first_tick_strictly_after_trigger",
+            "tests/q12116/test_oma_bar1m_scenario_pair.py",
+            "tests/q12116/test_oma_bar1m_modeled_path.py",
+            "tests/q12116/test_oma_bar1m_modeled_suffix.py",
+            "tests/q12116/test_oma_qualified_point_risk.py",
+            "tests/q12116/test_r3_d_tape.py",
+            "tests/q12116/test_r3_b_restore.py",
+            "tests/test_phase58_market_calendar_instrument_v2.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-lifecycle.json",
+            "sha256": "ea5b1cab00a2435c8138174e4418d98c7f12533c3c2ba595c5daa8f38036a86f",
+            "bytes": 3016
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-final-lifecycle.xml",
+            "sha256": "f5d4df03513b57acddd669788cc6799fc1b960589e69b5dd5e395516970d3d24",
+            "bytes": 40793
+          },
+          "cases": 246,
+          "input_sha256": {
+            "tests/algorithms_q12110/test_q12110_public.py": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+            "tests/liquidity_q12109/test_public_depth.py": "34085f2ee8270efbcab5c4729f72333fdacd5447a280c0256aea73886ff3b2dc",
+            "tests/q12116/test_literal_fok_chase.py": "b15240e00a184ac3c8af1d0d3e5688cf3a56dc493f268dd6abc13fa13d937121",
+            "tests/q12116/test_oma_bar1m_lifecycle.py": "f7c50983419903dbd2ff9c5b4c85dd75b77fde8b7f7e1e99ac5984038609d397",
+            "tests/q12116/test_oma_bar1m_lifecycle_protection.py": "46bfd3ce442e992e919e0aa8c3c1ace5b35b42c044567c209a78afdbbf80c308",
+            "tests/q12116/test_oma_feedback_publication.py": "8abdabe45a208608dcb458094ecb6392e7811f8eeb21a8f4eb40503b441e381d",
+            "tests/q12116/test_oma_matching_constraints.py": "439ba8a40370d897e742d73241f277b57ffa6e47330f5fd824a1fb871a1792ec",
+            "tests/q12116/test_venue_execution_profile.py": "540cf649a2e77471578f681cd44f196a029bb3c3b3da1a58c61ff9a22d01a199",
+            "tests/test_mac_p04_depth_gates.py": "729e04fbdebaf1a27023ae113dfd41a91d5d0a77d103820dcf345b7ac754fa0a"
+          },
+          "selectors": [
+            "tests/test_mac_p04_depth_gates.py",
+            "tests/q12116/test_oma_matching_constraints.py",
+            "tests/q12116/test_oma_bar1m_lifecycle_protection.py",
+            "tests/liquidity_q12109/test_public_depth.py",
+            "tests/algorithms_q12110/test_q12110_public.py",
+            "tests/q12116/test_literal_fok_chase.py",
+            "tests/q12116/test_venue_execution_profile.py",
+            "tests/q12116/test_oma_bar1m_lifecycle.py",
+            "tests/q12116/test_oma_feedback_publication.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p05-carry.json",
+            "sha256": "3f87c38dc4dec334bc592350667e5c9255986d928bed5d34e20b376bba5efddc",
+            "bytes": 2692
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p05-carry.xml",
+            "sha256": "291243c895a5d508b34684272981cf1c8b6d15553d56a7ba143324bfe6d24eb3",
+            "bytes": 27913
+          },
+          "cases": 171,
+          "input_sha256": {
+            "tests/q12116/test_financial_correction_attribution.py": "6b2050ad73071b1de3ffe3fcc4bc36a581a1a2e03deb251f63c56dc80633d554",
+            "tests/q12116/test_funding_clock_and_identity.py": "df6e1d615f9f1bb617b05ff80c31cb5fe86a883220cc190f9c8325369952d9fa",
+            "tests/q12116/test_imported_cash_receipt_fx.py": "1af2b625e853661f0dc75511df1663c9f668535f32d73f686fc1c3e52156213f",
+            "tests/q12116/test_literal_identity_settlement.py": "46e470b189de1125385749cf0c019fb15164276ff93da396bc99001922108559",
+            "tests/q12116/test_r3_c_attribution.py": "da2fecc2f811a7c2d5f539242e4b34481711659ab5959687ef847e9f65625863",
+            "tests/test_mac_p05_scalar_account_guard.py": "1bff0b5233d1d853f29d7da1ebd429269677049d40d33a4a99002864a78e04a4",
+            "tests/test_q12105_funding_clock.py": "997e3d29966eb813ec95b0eec5601c4cad87664e80379f87fcec676c1fa325d8"
+          },
+          "selectors": [
+            "tests/test_mac_p05_scalar_account_guard.py",
+            "tests/test_q12105_funding_clock.py",
+            "tests/q12116/test_funding_clock_and_identity.py",
+            "tests/q12116/test_r3_c_attribution.py",
+            "tests/q12116/test_literal_identity_settlement.py",
+            "tests/q12116/test_imported_cash_receipt_fx.py",
+            "tests/q12116/test_financial_correction_attribution.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p05-risk.json",
+            "sha256": "797cd65bf8942cfbd47ff7b070c0c151a4de1a8e43cc93ee5884aecc85958cc9",
+            "bytes": 2187
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p05-risk.xml",
+            "sha256": "b181bf697742024dcc589208c1731a0c3d76cafafd24fdea3f5b766f28a32a9b",
+            "bytes": 9470
+          },
+          "cases": 56,
+          "input_sha256": {
+            "tests/q12116/test_liquidation_closeout_audit.py": "7d1a4d6cc9166e5e5295e41a97710bd17a698de2c34692ca8696c2a97346c5f7",
+            "tests/risk_q12107/test_venue_linear_admission.py": "4471921f7fd3faa628ce1e5ed8d3a3f630425ba2dd683adae5317b79f1c0dbe0",
+            "tests/risk_q12107/test_venue_maintenance.py": "59e8b30536a6717a2748394752fbb0c9695b4eca05f06c8a8e805994ee2cc7f8",
+            "tests/test_mac_p05_maintenance_boundary.py": "e96e3cc408116d170a1406c34b40614d5fd6fcac6481320a0c7fb0607c7e3631"
+          },
+          "selectors": [
+            "tests/test_mac_p05_maintenance_boundary.py",
+            "tests/risk_q12107/test_venue_linear_admission.py",
+            "tests/risk_q12107/test_venue_maintenance.py",
+            "tests/q12116/test_liquidation_closeout_audit.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p05-minutes.json",
+            "sha256": "917e61edcf89489d5cbff2f049b8d69e798565357676db2d908379102af6e303",
+            "bytes": 2384
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p05-minutes.xml",
+            "sha256": "ab74767bfc5b6a91e6d850224697ffff9cc75d0f9c395212bf8decbe6f471acd",
+            "bytes": 23313
+          },
+          "cases": 127,
+          "input_sha256": {
+            "tests/contracts/test_oma_minute_resolution.py": "2caef4801232b811db624dbef2fb7a57ccb134ba3042d4ef15b9ef7f4090bf27",
+            "tests/q12116/test_oma_bar1m_active_maintenance.py": "b00a4dc96bf3f2c6923e8a239ebb056efefdf8ad381587a89d73eae9cfb604ec",
+            "tests/q12116/test_oma_bar1m_cross_pool_funding.py": "798836fa46a27124943f2cf3bb51be95a61ba420dad61f40424bb218323209d3",
+            "tests/q12116/test_oma_bar1m_intraminute_funding.py": "bc66725e82c29078fe954ebe2bd59a5e57820ec458d0f7b5f2c7a1ba194cc7a3",
+            "tests/q12116/test_oma_bar1m_public_close.py": "453fb6a0e9dbb308860290a835c3f594530f9bf8a7f624289b27b6dc32981899"
+          },
+          "selectors": [
+            "tests/contracts/test_oma_minute_resolution.py",
+            "tests/q12116/test_oma_bar1m_public_close.py",
+            "tests/q12116/test_oma_bar1m_active_maintenance.py",
+            "tests/q12116/test_oma_bar1m_cross_pool_funding.py",
+            "tests/q12116/test_oma_bar1m_intraminute_funding.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p06-grid.json",
+            "sha256": "b41616c3279ff8cb63ec449cabe9034bce0977e7c3b59c3e45dc794a3aaca72f",
+            "bytes": 2326
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p06-grid.xml",
+            "sha256": "122b25f6535669833a9cac01b4a5bced6c87fa1681248ddd22f3174046928657",
+            "bytes": 22075
+          },
+          "cases": 139,
+          "input_sha256": {
+            "tests/q12116/test_actual_fill_dca.py": "025387f99450487263ece455d1de833e920366fb01703458cfa3a3cecd7205d6",
+            "tests/q12116/test_dca_cycle_policy.py": "88c36867337716e52bf3fbd93d972f93dd8e9006c596656fee05f1e5018b7340",
+            "tests/q12116/test_oma_dynamic_grid_ladder.py": "8c827564daa6235441c8714a772827c79b53444a8ce9bfd0fc7359b2c9565dd1",
+            "tests/q12116/test_options_prepared_adapter_audit_closure.py": "9780a4ad6c35ff28d4c952c08df82a760fdef08ebb7c9ebba160dbea60133577",
+            "tests/test_mac_p06_dca_cycle.py": "d7a71dcb193ee1030592c412f48c2add464df3560ab769b3f2023202b917bb08"
+          },
+          "selectors": [
+            "tests/test_mac_p06_dca_cycle.py",
+            "tests/q12116/test_dca_cycle_policy.py",
+            "tests/q12116/test_oma_dynamic_grid_ladder.py",
+            "tests/q12116/test_actual_fill_dca.py",
+            "tests/q12116/test_options_prepared_adapter_audit_closure.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p06-products.json",
+            "sha256": "a370a98a7f7f4c4cff6c4bf78cfd8dace0e31d925d29ada914a5a4b4a3492e24",
+            "bytes": 2599
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p06-products.xml",
+            "sha256": "07a0316286ce0f6586428c78d16e4df890eb61cb00eaa903ba96d8af35f2aec8",
+            "bytes": 34129
+          },
+          "cases": 207,
+          "input_sha256": {
+            "tests/options/test_acc01_lifecycle.py": "c10e6baff6de8362cf23b8a5b4f861338d5e5398863b86be9bf1afe26f20a8eb",
+            "tests/options/test_acc01_reporting.py": "5ef0dc1a05672bf5361a8348a7e826588673f53965dc3d2f8cde352ec006f0ad",
+            "tests/products_q12106/test_public_product_runtime.py": "1a2dab9ee9c2786c93bbe00a453efd96bce27fab87f3d2e2d83d658be5bd464b",
+            "tests/products_q12106/test_public_risk.py": "b764d16d2812f1d2f6f31623199b77081237d9a3659dafe2e862757dc22cdd7c",
+            "tests/q12116/test_literal_options_lifecycle.py": "29400a8cda346bfa1b4f7a9bba9ea5ba3fad90ab28f89e1a73e085ee74c7bbce",
+            "tests/test_mac_p06_black76_integral.py": "4fb5049e70c5512bd6e82c7836c355cc45aeeb42cd85b306e3f8f7a36e69b1d2",
+            "tests/options/conftest.py": "88441489f7cf402db3a8127f86f270639bd8e1f3959630dd37153077c8bd7528"
+          },
+          "selectors": [
+            "tests/test_mac_p06_black76_integral.py",
+            "tests/products_q12106/test_public_product_runtime.py",
+            "tests/products_q12106/test_public_risk.py",
+            "tests/q12116/test_literal_options_lifecycle.py",
+            "tests/options/test_acc01_lifecycle.py",
+            "tests/options/test_acc01_reporting.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p06-packages.json",
+            "sha256": "3e78f301519f489c2fd4ee4fd56da5ff4da21638f5990b2b3711c5bd1225c4c5",
+            "bytes": 2001
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-p06-packages.xml",
+            "sha256": "6f25b6345bc1bb87a2817625fc7e48390454276992f0f4dc604088f94f1f9852",
+            "bytes": 15290
+          },
+          "cases": 90,
+          "input_sha256": {
+            "tests/families_q12112/test_funding_calendar.py": "e9701aab7014180e0a0f9c5b7b3b6c129fda96bc377d60836ca5dbb7f10f0f96",
+            "tests/families_q12112/test_triangle_venues.py": "fcf4370fc50582141b19dffdc985201be5982b6bef5b4a37c2d491b9739ec8c8",
+            "tests/test_phase8_arbitrage_phase_f.py": "783710d109c80aa1481f771d7989648d690ecf4b2a2f2b4ea925d978a9c41ceb"
+          },
+          "selectors": [
+            "tests/families_q12112/test_triangle_venues.py",
+            "tests/families_q12112/test_funding_calendar.py",
+            "tests/test_phase8_arbitrage_phase_f.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-legacy-target-contract.json",
+            "sha256": "098e3e693001480b1cfa175c766b85d493536540787f70f3ff102d3a1dd859c6",
+            "bytes": 1720
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p08-legacy-target-contract.xml",
+            "sha256": "915b2d85e92e780fb32b14d59cfac5905da768a030028b0416ca171247c5c628",
+            "bytes": 1422
+          },
+          "cases": 6,
+          "input_sha256": {
+            "tests/native_event/contract/test_phase54b3_portfolio_package_promotion.py": "2f2837ad4440ab3e051ee9d2ea9b4c44f5a2f7884f6741ccf68e085419aacdef"
+          },
+          "selectors": [
+            "tests/native_event/contract/test_phase54b3_portfolio_package_promotion.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p11-seam.json",
+            "sha256": "9c30e9e3e1f332e8f5c697bbc095f1f368ab321f251a77ad7cbe5c3c4d33f293",
+            "bytes": 2231
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p11-seam.xml",
+            "sha256": "1e4fc803f8108f85ce880f4ec8442040b9e51c97d3beee30b0c2152c42d57e3c",
+            "bytes": 8245
+          },
+          "cases": 57,
+          "input_sha256": {
+            "tests/test_mac_p09_native_reference.py": "cd95f8cb5597444d549c272bb44dadca24e4b84845276d2b18cc69d4564513bc",
+            "tests/test_mac_p09_session.py": "129625dd0b17560a15a96376bb2fa50a0d35e81dedd52694219e29c44ec14c30",
+            "tests/test_mac_p10_capital.py": "ee0d4f2aa1e05c79121de16c48556dd1d939e375f0da7b5812a3c2ab84897bc6",
+            "tests/test_mac_p10_capital_session.py": "f6cc442a1e790023d5a82a075e06f2f9b74def491074ee170c86186c74831de6",
+            "tests/test_mac_p11_joint.py": "66646d5aa8820b89e969a238b01e6235b15536ff91f00a25b5b91fc86f872b7f"
+          },
+          "selectors": [
+            "tests/test_mac_p09_native_reference.py",
+            "tests/test_mac_p09_session.py",
+            "tests/test_mac_p10_capital.py",
+            "tests/test_mac_p10_capital_session.py",
+            "tests/test_mac_p11_joint.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p11-native-receipts.json",
+            "sha256": "5ce5bd6c7f81cda6162cf2c5956e11dc8a0dc0467b1fe2e2fd026091e1b5b26b",
+            "bytes": 2589
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p11-native-receipts.xml",
+            "sha256": "b49cc2765339b24b220a22a6d1784bc049d4d872cc4cffe2168f46506f4d25a3",
+            "bytes": 13317
+          },
+          "cases": 80,
+          "input_sha256": {
+            "tests/financial_wfo_q121163/test_native_metrics.py": "b2e270ae3b00e05886dd23d654bdf677f2f1dfd7095f78c985d41c102d50b7df",
+            "tests/orders_q12108/test_public_account_receipts.py": "97d71664168205ca4e79c39492e8a6d1e38f550aa28105fed28c1bd294950047",
+            "tests/orders_q12108/test_public_financial_orders.py": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350",
+            "tests/orders_q12108/test_public_order_boundary.py": "7c006229a012b6d3de6d5600890398b872af1141aaf0841537bed66b5b1070b4",
+            "tests/q12116/test_financial_stream_binding.py": "7ae3bdb2ee733a1660e32ec1935e6b1b192d1e5eb81680458dea041c06cdab81",
+            "tests/q12116/test_physical_action_partial_cancel.py": "d473ea51bef6b4960931bedd21bd9f62f62f21073fd4757e6c80f47274795973"
+          },
+          "selectors": [
+            "tests/orders_q12108/test_public_financial_orders.py",
+            "tests/orders_q12108/test_public_account_receipts.py",
+            "tests/q12116/test_physical_action_partial_cancel.py",
+            "tests/q12116/test_financial_stream_binding.py",
+            "tests/financial_wfo_q121163/test_native_metrics.py",
+            "tests/orders_q12108/test_public_order_boundary.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p12-refusal.json",
+            "sha256": "2fc2d3645324fcec1868d8c229016df21a70bba4f2afabbee68456e5dcc49332",
+            "bytes": 1629
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p12-refusal.xml",
+            "sha256": "c3c00529ea11bd3df73d6c057cbc6a582f1eba76b7a3cd0f1a0b5e3225d9a192",
+            "bytes": 2197
+          },
+          "cases": 14,
+          "input_sha256": {
+            "tests/test_mac_p12_scope.py": "581293c0227f19dfbfd964f9c634d3ffc701d3aaf8eef33be95d88d16ef12e86"
+          },
+          "selectors": [
+            "tests/test_mac_p12_scope.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p12-transit.json",
+            "sha256": "03fcbb3b201303bd9792799e6de0c488ec1511fa1eb16202f40ee74a1b1e6b70",
+            "bytes": 2257
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p12-transit.xml",
+            "sha256": "1841c6f3d559ae5f59996011188c3166fecef25c128a537d6d0b750d3d41d93d",
+            "bytes": 4076
+          },
+          "cases": 21,
+          "input_sha256": {
+            "tests/accounting_q12104/test_native_transfers_exposure.py": "949dc4e3c024178751db38453044b6496a742ca752eed2cd886672254ea7a91e",
+            "tests/q12116/test_imported_action_transfer_fx_fees.py": "9d8e81df1cb20720326d2d7de17d7226ecf490df20266a524840823c1dd1486d",
+            "tests/q12116/test_imported_action_transfer_receipts.py": "66a5df3f686ff6d4769e0edcc18d9baa796ee60663014d2e48bd762c04ac9dea",
+            "tests/q12116/test_imported_fx_opening_continuity.py": "5ce4a715cdbec7622331c216cb0d5401de4810659060a411cdbe751a65a17571"
+          },
+          "selectors": [
+            "tests/accounting_q12104/test_native_transfers_exposure.py",
+            "tests/q12116/test_imported_action_transfer_receipts.py",
+            "tests/q12116/test_imported_action_transfer_fx_fees.py",
+            "tests/q12116/test_imported_fx_opening_continuity.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p12-advanced-standalone.json",
+            "sha256": "2ec71b3fcf73b7809548bae7364f9cc0518e024777f380be3c103df37d51921c",
+            "bytes": 2041
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p12-advanced-standalone.xml",
+            "sha256": "8e2d502fc57b72be7731077414303e825cf7aabf2c288e16151f56ce596ab08f",
+            "bytes": 3288
+          },
+          "cases": 19,
+          "input_sha256": {
+            "tests/q12116/test_hedge_financial_ledger.py": "8203a4c2a65a846c578bfe393e04c29f3a3b21c1efb736e41a874a059d5e8121",
+            "tests/risk_q12107/test_joint_portfolio_margin.py": "8a08935932aeb25cb35ee3450de963044ce9d64ff0850e4bb17ce518fb537242",
+            "tests/risk_q12107/test_venue_portfolio_margin_lifecycle.py": "fd8e165fc62cd9e39d81d5192706e21e74e7d150d70ef2231a72149b9d47ed4e"
+          },
+          "selectors": [
+            "tests/q12116/test_hedge_financial_ledger.py",
+            "tests/risk_q12107/test_joint_portfolio_margin.py",
+            "tests/risk_q12107/test_venue_portfolio_margin_lifecycle.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p12-golden-transit.json",
+            "sha256": "4b0dee20e436ff50368146e36001213c9dae6b360b99cb85c83e8170b5b52f83",
+            "bytes": 1632
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p12-golden-transit.xml",
+            "sha256": "5b1efc4b57a9faa899676a9cc146edc1ce6d20a3740efb89cc5ada49da7856ae",
+            "bytes": 425
+          },
+          "cases": 1,
+          "input_sha256": {
+            "tests/test_mac_p12_transit.py": "0b5141f782ac0e833005510c2c2bb58ed8f7f0c8ded7615e73019599f821cdda"
+          },
+          "selectors": [
+            "tests/test_mac_p12_transit.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p13-joint-research.json",
+            "sha256": "d3e9fb3f3465b5e49f39ad495fa63e8dad317752eac2f49f5cf819c75686de86",
+            "bytes": 1917
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p13-joint-research.xml",
+            "sha256": "164a03afe8b207b2767f18188ed7e045e59bf5f706068a61181774bbfaec597d",
+            "bytes": 2602
+          },
+          "cases": 16,
+          "input_sha256": {
+            "tests/test_mac_p13_evidence.py": "87234e2a14a70c1dcd5bd39de3b9d67299fc7f6514fe3b8db0ed62f722463b2b",
+            "tests/test_mac_p13_parameters.py": "fca34f4e753728046b17a75f6fb3cff944e331e4a3eafe4903ff5a8871276ca5",
+            "tests/test_mac_p13_wfo.py": "948f3042439b45f88c495fa86db791e3685006843549e4dff558a97c5b8abaf5"
+          },
+          "selectors": [
+            "tests/test_mac_p13_wfo.py",
+            "tests/test_mac_p13_evidence.py",
+            "tests/test_mac_p13_parameters.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p13-financial-regression.json",
+            "sha256": "f0a9d9afc5123fdafcd3e59a7b058e7b22b1e5fcf07ef03f1c4eebdd75ed5b57",
+            "bytes": 2372
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p13-financial-regression.xml",
+            "sha256": "f1b2f054bd2b8737c1bd75b5d5e4af8ba016db226722bb77e3a07259d6acc33a",
+            "bytes": 3142
+          },
+          "cases": 18,
+          "input_sha256": {
+            "tests/financial_wfo_q121163/test_public_runtime.py": "293beef22f1ade9d44868cb5041ed8c5bfd993f959eaf63030263765246820d3",
+            "tests/financial_wfo_q121163/test_qualification_matrix.py": "16fdeeac03b49c9a74c968a9c71ee955c3dee698dfd83c168436f9fc63f22331",
+            "tests/financial_wfo_q121163/test_windows.py": "3872d46e99e62b611ad5bc00c8a0e537cfd88a0499642f16aff7f009296cc244"
+          },
+          "selectors": [
+            "tests/financial_wfo_q121163/test_public_runtime.py",
+            "tests/financial_wfo_q121163/test_windows.py",
+            "tests/financial_wfo_q121163/test_qualification_matrix.py::test_financial_mode_schedule_matrix_original_accounts[mode1-global]",
+            "tests/financial_wfo_q121163/test_qualification_matrix.py::test_financial_mode_schedule_matrix_original_accounts[mode4-causal]",
+            "tests/financial_wfo_q121163/test_qualification_matrix.py::test_financial_diagnostics_first_mode5_has_no_metric_projection"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p13-readback.json",
+            "sha256": "c3a7c281e97a6b2cdb717489e678915f67c83f755b24cc95c4d32ae94a409b88",
+            "bytes": 2163
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p14/final-rebuilt-p13-readback.xml",
+            "sha256": "53809caefd0fa60e104894905e393edb742292e7fb2e7ac76744760dc97fd45d",
+            "bytes": 12519
+          },
+          "cases": 82,
+          "input_sha256": {
+            "tests/apf_q12114/test_joint_replay.py": "cf4a3898fd00300d70585f900abd0edd1a4d302a0362d5d9fefb738763aee69e",
+            "tests/apf_q12114/test_regime_cohort_audit.py": "8a06d6f77564e03e7eff64a6ddaf064a08f417c053bac05277063eecc4fa702d",
+            "tests/diagnostics/test_quick_preflight.py": "1b2df9adadf693fc458c4874ccf4d603b2f89a702218f8af63592b98b5b59582",
+            "tests/diagnostics/test_regime_joint_context.py": "5da57f9d21f0ad8d62222d0afbc3a310790a3e9f9b439fe2bc7c230ef747c363"
+          },
+          "selectors": [
+            "tests/apf_q12114/test_joint_replay.py",
+            "tests/apf_q12114/test_regime_cohort_audit.py",
+            "tests/diagnostics/test_regime_joint_context.py",
+            "tests/diagnostics/test_quick_preflight.py"
+          ]
+        }
+      ]
+    }
+  },
+  "gates": {
+    "MAC:P14-01:gate": {
+      "wp": "P14-01",
+      "oracle": "Exact direct/sdist/rebuilt artifacts and native ABI import outside checkout, dependencies and supported wheel platform validated.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "Final formatted core/sdist/ELF source and artifact sha256 manifests",
+        "run-smoke.sh",
+        "consumer-smoke.py"
+      ]
+    },
+    "MAC:P14-02:gate": {
+      "wp": "P14-02",
+      "oracle": "Every approved required profile has exact current run or permitted inheritance, including negative, rollback and restore.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "Coalesced prior installed mandatory tests and exact raw corpus oracles",
+        "run-corpus.sh"
+      ]
+    },
+    "MAC:P14-03:gate": {
+      "wp": "P14-03",
+      "oracle": "Final docs, claim limits, identities, route versions and migration are consistent with every installed receipt.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "docs/alpha_portfolio.md",
+        "examples/mac_shared_capital.py",
+        "Tracked-only docs and architecture gate"
+      ]
+    },
+    "MAC:P14-04:gate": {
+      "wp": "P14-04",
+      "oracle": "Runnable single-alpha and joint examples use actual installed cash/fill/metrics scope and stable exports.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "Frozen v1.3.0 release baseline artifact manifest",
+        "prepare-rollback.py",
+        "consumer-smoke.py"
+      ]
+    },
+    "MAC:P14-05:gate": {
+      "wp": "P14-05",
+      "oracle": "A reviewed readiness packet binds source, CI, rollback and P0/P1 status; release approval is recorded separately.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "Local acceptance and exact SHA/tree review for separate hosted CI",
+        "tools/ci_hedge_installed.py MAC shard"
+      ]
+    }
+  },
+  "supplemental": [
+    {
+      "evidence": {
+        "path": ".maturin/mac-v05/gate-s/p14/qualification-control-p14.json",
+        "sha256": "2ec426474a9eae4cbb81e8e005db6456bc5e2c39c3721ca678553f53210477a9",
+        "bytes": 36533
+      },
+      "data": {
+        "packaging": {
+          "roles": {
+            "direct": {
+              "byte_matching_runtime_members": 880,
+              "sha256": "3043b0503073ddd471236e9d32afd1dcd4745788b023c22013c1ff6aad6d6821"
+            },
+            "native": {
+              "elf_sha256": "fbfb37fe3196bd62d648b21b0ee41d5523d5f27020b39f338b12434f51b161fa",
+              "wheel_sha256": "aacb91266e88fd3cb0f1845d70692c38921a1260acbf476cce50c434412e27ba"
+            },
+            "rebuilt": {
+              "byte_matching_runtime_members": 880,
+              "sha256": "3043b0503073ddd471236e9d32afd1dcd4745788b023c22013c1ff6aad6d6821"
+            },
+            "sdist": {
+              "byte_matching_runtime_members": 880,
+              "sha256": "5639698d841a5703a887f3a893b427d834c2863bdbd08150cde5b5494050887e"
+            }
+          },
+          "status": "PASS"
+        },
+        "consumers": {
+          "direct": {
+            "new_consumer": {
+              "path": "final-direct-external-consumer.log",
+              "sha256": "9ebf01559c122b050e7d771259d542986fe980505c4daf4c43e29dbce80ab704"
+            },
+            "pip_check": {
+              "path": "final-direct-pip-check.log",
+              "sha256": "ffd4c39732fedd6704b6f7b16078f53db5a4b03767cb57c266214d7e9f7a9c5c"
+            },
+            "ci_mac_nodes": [
+              "tests/test_mac_p09_native_reference.py::test_public_native_strategy_has_one_partial_fee_funding_cancel_and_actual_close",
+              "tests/test_mac_p09_session.py::test_canonical_forms_funding_identity_and_retention",
+              "tests/test_mac_p09_session.py::test_spec_requires_exact_supported_schema[True]",
+              "tests/test_mac_p09_session.py::test_spec_requires_exact_supported_schema[0]",
+              "tests/test_mac_p09_session.py::test_spec_requires_exact_supported_schema[2]",
+              "tests/test_mac_p09_session.py::test_spec_rejects_unknown_economic_fields_and_duplicate_json[opening_cash]",
+              "tests/test_mac_p09_session.py::test_spec_rejects_unknown_economic_fields_and_duplicate_json[initial_capital]",
+              "tests/test_mac_p09_session.py::test_spec_rejects_unknown_economic_fields_and_duplicate_json[mystery]",
+              "tests/test_mac_p09_session.py::test_spec_refuses_impossible_opening_amount[NaN]",
+              "tests/test_mac_p09_session.py::test_spec_refuses_impossible_opening_amount[inf]",
+              "tests/test_mac_p09_session.py::test_spec_refuses_impossible_opening_amount[1e10000]",
+              "tests/test_mac_p09_session.py::test_spec_refuses_impossible_opening_amount[0.1]",
+              "tests/test_mac_p09_session.py::test_spec_refuses_impossible_opening_amount[True]",
+              "tests/test_mac_p09_session.py::test_component_tags_preserve_type_and_resolve_without_execution",
+              "tests/test_mac_p09_session.py::test_preflight_owner_and_clock_failures_before_factory",
+              "tests/test_mac_p09_session.py::test_preflight_refuses_missing_opening_marks_and_changed_plan",
+              "tests/test_mac_p09_session.py::test_single_alpha_matches_actual_standalone_per_receipt_and_recreates_state",
+              "tests/test_mac_p09_session.py::test_checkpoint_restores_pending_frontier_ownership_and_exact_native_ledger",
+              "tests/test_mac_p09_session.py::test_future_executable_quote_change_cannot_change_received_prefix",
+              "tests/test_mac_p09_session.py::test_callback_failure_discards_staged_cancel_without_rewinding_actual_fill",
+              "tests/test_mac_p10_capital.py::test_static_allocation_conserves_opening_cash_counts[one-million]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_conserves_opening_cash_counts[quantum-residual]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights0-INVALID_WEIGHTS]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights1-INVALID_WEIGHTS]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights2-INVALID_WEIGHTS]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights3-INVALID_DECIMAL]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights4-INVALID_DECIMAL]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights5-INVALID_DECIMAL]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights6-INVALID_WEIGHTS]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights7-INVALID_WEIGHTS]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_distinguishes_missing_owner_weight_from_explicit_zero",
+              "tests/test_mac_p10_capital.py::test_static_allocation_requires_exact_integer_count[True]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_requires_exact_integer_count[1.0]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_requires_exact_integer_count[-1]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_requires_exact_integer_count[1]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_precision_is_independent_of_decimal_ambient_context",
+              "tests/test_mac_p10_capital.py::test_static_allocation_is_immutable_and_grants_use_the_declared_owner_order",
+              "tests/test_mac_p10_capital.py::test_contested_grants_require_current_version_and_exact_retry_is_idempotent",
+              "tests/test_mac_p10_capital.py::test_partial_receipt_keeps_only_working_hold_and_cold_cancel_preserves_other_owner",
+              "tests/test_mac_p10_capital.py::test_recall_waits_for_confirmed_cancel_and_partial_requires_explicit_policy",
+              "tests/test_mac_p10_capital.py::test_lock_and_mandate_change_permissions_without_moving_claims",
+              "tests/test_mac_p10_capital.py::test_external_receipts_change_treasury_once_and_policy_cannot_create_cash",
+              "tests/test_mac_p10_capital.py::test_same_frontier_grants_follow_declared_owner_order_and_resource_facts_cannot_change",
+              "tests/test_mac_p10_capital.py::test_reallocation_moves_only_the_actual_reclaimable_claim_and_preserves_signed_residual",
+              "tests/test_mac_p10_capital.py::test_waiting_actions_count_towards_frontier_limit_without_moving_claims",
+              "tests/test_mac_p10_capital.py::test_native_withdrawal_preserves_funded_claims_and_exposes_treasury_deficit",
+              "tests/test_mac_p10_capital_session.py::test_actual_order_holds_cancel_delay_funding_and_cold_restore",
+              "tests/test_mac_p10_capital_session.py::test_actual_external_tape_principal_and_fees_use_native_receipt_clock",
+              "tests/test_mac_p10_capital_session.py::test_actual_order_budget_failure_never_ingests_order",
+              "tests/test_mac_p11_joint.py::test_joint_two_alpha_clocks_use_one_wallet_and_attributed_native_fills",
+              "tests/test_mac_p11_joint.py::test_joint_later_quote_changes_cover_not_past_observations_or_fills",
+              "tests/test_mac_p11_joint.py::test_joint_partial_cancel_funding_wait_and_reallocation_survive_cold_restore",
+              "tests/test_mac_p11_joint.py::test_joint_preflight_refuses_conflicting_instruments_and_clocks_before_opening_account",
+              "tests/test_mac_p11_joint.py::test_joint_missing_flow_marks_leave_owner_returns_unavailable",
+              "tests/test_mac_p11_joint.py::test_joint_refuses_factories_sharing_mutable_strategy_before_account_open",
+              "tests/test_mac_p11_joint.py::test_joint_native_ingress_refuses_orders_on_another_alphas_position_or_working_order[reduce_only]",
+              "tests/test_mac_p11_joint.py::test_joint_native_ingress_refuses_orders_on_another_alphas_position_or_working_order[cancel]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_hierarchy_before_interpreting_parents[nested]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_hierarchy_before_interpreting_parents[cycle]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_hierarchy_before_interpreting_parents[unknown-parent]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_two_configured_physical_accounts",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[mode-segregated]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[mode-hybrid]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[mode-shared_hedge]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[risk_profile-portfolio_margin]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[product-option]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[product-inverse]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_shared_symbol_even_through_distinct_aliases",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_foreign_reporting_and_second_native_currency",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_transfer_topology_and_undeclared_transit",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_actual_standalone_option_lifecycle",
+              "tests/test_mac_p12_transit.py::test_v03_transit_fee_counts_once_and_destination_cannot_spend_before_credit",
+              "tests/test_mac_p13_parameters.py::test_joint_candidate_parameter_paths_are_typed_and_invalidate_run_identity",
+              "tests/test_mac_p13_parameters.py::test_bad_joint_candidate_parameter_never_starts_runtime[overrides0-INVALID_PARAMETER_PATH]",
+              "tests/test_mac_p13_parameters.py::test_bad_joint_candidate_parameter_never_starts_runtime[overrides1-INVALID_PARAMETER_PATH]",
+              "tests/test_mac_p13_parameters.py::test_bad_joint_candidate_parameter_never_starts_runtime[overrides2-DUPLICATE_PARAMETER_PATH]",
+              "tests/test_mac_p13_parameters.py::test_bad_joint_candidate_parameter_never_starts_runtime[overrides3-PARAM]",
+              "tests/test_mac_p13_parameters.py::test_joint_runtime_requires_audit_retention_before_factory[score]",
+              "tests/test_mac_p13_parameters.py::test_joint_runtime_requires_audit_retention_before_factory[compact]",
+              "tests/test_mac_p13_evidence.py::test_native_v03_32_twr_uses_native_pre_post_and_archive",
+              "tests/test_mac_p13_evidence.py::test_native_flow_receipt_gates_same_time_nav_before_and_at_knowledge_cutoff",
+              "tests/test_mac_p13_evidence.py::test_apf_requires_event_receipt_witness_for_research",
+              "tests/test_mac_p13_evidence.py::test_native_fill_receipt_gates_same_time_valuation",
+              "tests/test_mac_p13_evidence.py::test_attached_native_capital_fee_remains_investment_pnl",
+              "tests/test_mac_p13_evidence.py::test_joint_comparison_and_ri_read_only_same_capital",
+              "tests/test_mac_p13_wfo.py::test_mac_wfo_scores_actual_orders_and_deploys_one_continuous_account[mode_1_decay-global]",
+              "tests/test_mac_p13_wfo.py::test_mac_wfo_scores_actual_orders_and_deploys_one_continuous_account[mode_4_is_only_robust-per_fold_causal]",
+              "tests/test_mac_p13_wfo.py::test_mac_mode4_does_not_reselect_past_folds_after_future_mark_changes"
+            ],
+            "ci_mac_local_result": {
+              "path": "final-direct-native-mac.result.json",
+              "sha256": "fb6489c5451f9637188d3f3f53cedbf1611faaab4bcc0492c7e167626706562b"
+            },
+            "specialized_probes": {
+              "pair": {
+                "path": "final-direct-pair.log",
+                "sha256": "cc47ff940cb4d7ed90d78ab6fd891e2416566d6f585c3af01d4b53dfb26e766b"
+              },
+              "r4-exact": {
+                "path": "final-direct-r4-exact.log",
+                "sha256": "1bf34fd3cd2570e466bb5c37475e0594d8d88ba538ff3cd923a4a99e4ff147a5"
+              },
+              "r4-extended": {
+                "path": "final-direct-r4-extended.log",
+                "sha256": "495be1df6cd2e22ee6ea9bd8c60dc32736c54446287a146cb92057b835b36bce"
+              },
+              "pf01": {
+                "path": "final-direct-pf01.log",
+                "sha256": "17f9cc595154494216f944573254eb8b3301ceb539b2208e1f1d67a9a728da17"
+              },
+              "order-vectors": {
+                "path": "final-direct-order-vectors.log",
+                "sha256": "6e6782310aa5ca4d6f88522dba665dd2b4e98bfd63196cb5612664e30b421eb1"
+              },
+              "p08-archive": {
+                "path": "final-direct-p08-archive.log",
+                "sha256": "5731de6572800a6039d5fb4d897bd4cda3c0b1d3ac38372d00a2eae62878ea1f"
+              },
+              "p02-probe": {
+                "path": "final-direct-p02-probe.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "btc-tape": {
+                "path": "final-direct-btc-tape.log",
+                "sha256": "933117d58957b8fce0711400618b69d06ebcd3f8c1d2314172c37fb1f7ed0f3d"
+              },
+              "p07-archive": {
+                "path": "final-direct-p07-archive.log",
+                "sha256": "df13449b35dd1a31bd0c2da72bd788dc028cf203ddf5cdfeeb72c20837a73bf3"
+              },
+              "quantlib": {
+                "path": "final-direct-quantlib.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "triangle": {
+                "path": "final-direct-triangle.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "okx-pilot": {
+                "path": "final-direct-okx-pilot.log",
+                "sha256": "623e287e506a9066dbc16d19bfd26dacf510eaf61e61be583be0d84d21f29059"
+              },
+              "public-example": {
+                "path": "final-direct-public-example.log",
+                "sha256": "54c39c70c9f3fb5ddddc843a9410c356e19ccb3423d6b4d6c480bb0677dcf427"
+              },
+              "study-profile": {
+                "path": "final-direct-study-profile.log",
+                "sha256": "c1891d0823a6628f5b1ce6868a9c10cc04cfb9848ef139b4466c39571933c93f"
+              }
+            },
+            "structured_probe_outputs": {
+              "r4-extended": {
+                "path": "final-direct-r4-extended.json",
+                "sha256": "f45f037edff9633d7d0985909ac4d211bf030f43a794bf014046c15507dce1bd"
+              },
+              "p02-supplement": {
+                "path": "final-direct-p02-supplement.json",
+                "sha256": "10b958a06a19f58e6ebf7ef87c48e3a2b092b9a733b5b46b77d8851c8e99f67a"
+              },
+              "p07-archive": {
+                "path": "final-direct-p07-archive.json",
+                "sha256": "13f36c54aa7f130aee3937e89e4d21993380fc957a6abccbd4a794c05def2fbc"
+              },
+              "quantlib": {
+                "path": "final-direct-quantlib.json",
+                "sha256": "8fa22dffa7733d2050b8cfc1d1b11debb6747d4a4cbd4cbbbc177338df7425b3"
+              },
+              "triangle": {
+                "path": "final-direct-triangle.json",
+                "sha256": "1d3ffbfd332c19b34a917749156d94689fa23a4cf5024736f15733df13c0ec1f"
+              }
+            },
+            "study": {
+              "evidence_scope": "same audit workload within each installed role",
+              "p50_seconds": 4.898514878004789,
+              "p95_seconds": 7.970088304020464,
+              "peak_rss_kib": 319640,
+              "seconds": [
+                {
+                  "native_execution_and_attribution": 3.5837319560232572,
+                  "prepare": 0.27392734005115926,
+                  "report_read": 0.03303840599255636,
+                  "wall": 7.970088304020464
+                },
+                {
+                  "native_execution_and_attribution": 3.5263962591416202,
+                  "prepare": 0.30255415494320914,
+                  "report_read": 0.0216757720336318,
+                  "wall": 4.240920790005475
+                },
+                {
+                  "native_execution_and_attribution": 4.09587412601104,
+                  "prepare": 0.34928266901988536,
+                  "report_read": 0.01794479601085186,
+                  "wall": 4.898514878004789
+                }
+              ],
+              "status": "PASS",
+              "workload": {
+                "financial_windows": 11,
+                "mac_run_sha256": "f3daf874db26b9ab0f17fe3f83538c6f48ff008c5c41c5d965d60de805566cd7",
+                "native_fills": 4,
+                "nav": 990.0,
+                "requests": [
+                  "f0c8a17991f683164ec7326b1d74e6fae41f98c93a0e1ccb881ef9a1a8bb8399",
+                  "f0c8a17991f683164ec7326b1d74e6fae41f98c93a0e1ccb881ef9a1a8bb8399",
+                  "f0c8a17991f683164ec7326b1d74e6fae41f98c93a0e1ccb881ef9a1a8bb8399",
+                  "f0c8a17991f683164ec7326b1d74e6fae41f98c93a0e1ccb881ef9a1a8bb8399",
+                  "9c698a1b20de7e6e92e0b05b393725f668fb6f457bdc3daad9f7eeef1214ca2d",
+                  "4090c22427ac07ea8968cfdb921ae7d2570d08ab42680d82fd8ff54f79a027d7",
+                  "4090c22427ac07ea8968cfdb921ae7d2570d08ab42680d82fd8ff54f79a027d7",
+                  "4090c22427ac07ea8968cfdb921ae7d2570d08ab42680d82fd8ff54f79a027d7",
+                  "4090c22427ac07ea8968cfdb921ae7d2570d08ab42680d82fd8ff54f79a027d7",
+                  "a30467aa006c1901018e35437ed70206a3a19f25d6f60b6234f0b4429bce903c",
+                  "8dcb0c0bcfa1ac2b48125d915f385890829559fee08c552d74e1c66f80270205"
+                ],
+                "score": [
+                  0.0020000000000000018,
+                  -0.0029940119760478723,
+                  0.005005005005005003,
+                  -0.005976095617529875,
+                  0.005010020040080221,
+                  -0.0009970089730807485,
+                  -0.004990019960079861,
+                  0.02106318956870612,
+                  -0.026522593320235766,
+                  0.024217961654894093,
+                  -0.005911330049261032,
+                  -0.014866204162537144,
+                  0.024144869215291687,
+                  -0.027504911591355596
+                ],
+                "study_attempts": [
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          "rebuilt": {
+            "new_consumer": {
+              "path": "final-rebuilt-external-consumer.log",
+              "sha256": "f5cf3737937d3cf3d2f5737ec570a7bd94df6b38827bb540a26849f411f34d7a"
+            },
+            "pip_check": {
+              "path": "final-rebuilt-pip-check.log",
+              "sha256": "5c48a260fdd759d6b2d9333ad2662d7c844ec94f472d1f66f45a3aaffaa762ab"
+            },
+            "ci_mac_nodes": [
+              "tests/test_mac_p09_native_reference.py::test_public_native_strategy_has_one_partial_fee_funding_cancel_and_actual_close",
+              "tests/test_mac_p09_session.py::test_canonical_forms_funding_identity_and_retention",
+              "tests/test_mac_p09_session.py::test_spec_requires_exact_supported_schema[True]",
+              "tests/test_mac_p09_session.py::test_spec_requires_exact_supported_schema[0]",
+              "tests/test_mac_p09_session.py::test_spec_requires_exact_supported_schema[2]",
+              "tests/test_mac_p09_session.py::test_spec_rejects_unknown_economic_fields_and_duplicate_json[opening_cash]",
+              "tests/test_mac_p09_session.py::test_spec_rejects_unknown_economic_fields_and_duplicate_json[initial_capital]",
+              "tests/test_mac_p09_session.py::test_spec_rejects_unknown_economic_fields_and_duplicate_json[mystery]",
+              "tests/test_mac_p09_session.py::test_spec_refuses_impossible_opening_amount[NaN]",
+              "tests/test_mac_p09_session.py::test_spec_refuses_impossible_opening_amount[inf]",
+              "tests/test_mac_p09_session.py::test_spec_refuses_impossible_opening_amount[1e10000]",
+              "tests/test_mac_p09_session.py::test_spec_refuses_impossible_opening_amount[0.1]",
+              "tests/test_mac_p09_session.py::test_spec_refuses_impossible_opening_amount[True]",
+              "tests/test_mac_p09_session.py::test_component_tags_preserve_type_and_resolve_without_execution",
+              "tests/test_mac_p09_session.py::test_preflight_owner_and_clock_failures_before_factory",
+              "tests/test_mac_p09_session.py::test_preflight_refuses_missing_opening_marks_and_changed_plan",
+              "tests/test_mac_p09_session.py::test_single_alpha_matches_actual_standalone_per_receipt_and_recreates_state",
+              "tests/test_mac_p09_session.py::test_checkpoint_restores_pending_frontier_ownership_and_exact_native_ledger",
+              "tests/test_mac_p09_session.py::test_future_executable_quote_change_cannot_change_received_prefix",
+              "tests/test_mac_p09_session.py::test_callback_failure_discards_staged_cancel_without_rewinding_actual_fill",
+              "tests/test_mac_p10_capital.py::test_static_allocation_conserves_opening_cash_counts[one-million]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_conserves_opening_cash_counts[quantum-residual]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights0-INVALID_WEIGHTS]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights1-INVALID_WEIGHTS]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights2-INVALID_WEIGHTS]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights3-INVALID_DECIMAL]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights4-INVALID_DECIMAL]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights5-INVALID_DECIMAL]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights6-INVALID_WEIGHTS]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_refuses_invalid_weights[weights7-INVALID_WEIGHTS]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_distinguishes_missing_owner_weight_from_explicit_zero",
+              "tests/test_mac_p10_capital.py::test_static_allocation_requires_exact_integer_count[True]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_requires_exact_integer_count[1.0]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_requires_exact_integer_count[-1]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_requires_exact_integer_count[1]",
+              "tests/test_mac_p10_capital.py::test_static_allocation_precision_is_independent_of_decimal_ambient_context",
+              "tests/test_mac_p10_capital.py::test_static_allocation_is_immutable_and_grants_use_the_declared_owner_order",
+              "tests/test_mac_p10_capital.py::test_contested_grants_require_current_version_and_exact_retry_is_idempotent",
+              "tests/test_mac_p10_capital.py::test_partial_receipt_keeps_only_working_hold_and_cold_cancel_preserves_other_owner",
+              "tests/test_mac_p10_capital.py::test_recall_waits_for_confirmed_cancel_and_partial_requires_explicit_policy",
+              "tests/test_mac_p10_capital.py::test_lock_and_mandate_change_permissions_without_moving_claims",
+              "tests/test_mac_p10_capital.py::test_external_receipts_change_treasury_once_and_policy_cannot_create_cash",
+              "tests/test_mac_p10_capital.py::test_same_frontier_grants_follow_declared_owner_order_and_resource_facts_cannot_change",
+              "tests/test_mac_p10_capital.py::test_reallocation_moves_only_the_actual_reclaimable_claim_and_preserves_signed_residual",
+              "tests/test_mac_p10_capital.py::test_waiting_actions_count_towards_frontier_limit_without_moving_claims",
+              "tests/test_mac_p10_capital.py::test_native_withdrawal_preserves_funded_claims_and_exposes_treasury_deficit",
+              "tests/test_mac_p10_capital_session.py::test_actual_order_holds_cancel_delay_funding_and_cold_restore",
+              "tests/test_mac_p10_capital_session.py::test_actual_external_tape_principal_and_fees_use_native_receipt_clock",
+              "tests/test_mac_p10_capital_session.py::test_actual_order_budget_failure_never_ingests_order",
+              "tests/test_mac_p11_joint.py::test_joint_two_alpha_clocks_use_one_wallet_and_attributed_native_fills",
+              "tests/test_mac_p11_joint.py::test_joint_later_quote_changes_cover_not_past_observations_or_fills",
+              "tests/test_mac_p11_joint.py::test_joint_partial_cancel_funding_wait_and_reallocation_survive_cold_restore",
+              "tests/test_mac_p11_joint.py::test_joint_preflight_refuses_conflicting_instruments_and_clocks_before_opening_account",
+              "tests/test_mac_p11_joint.py::test_joint_missing_flow_marks_leave_owner_returns_unavailable",
+              "tests/test_mac_p11_joint.py::test_joint_refuses_factories_sharing_mutable_strategy_before_account_open",
+              "tests/test_mac_p11_joint.py::test_joint_native_ingress_refuses_orders_on_another_alphas_position_or_working_order[reduce_only]",
+              "tests/test_mac_p11_joint.py::test_joint_native_ingress_refuses_orders_on_another_alphas_position_or_working_order[cancel]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_hierarchy_before_interpreting_parents[nested]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_hierarchy_before_interpreting_parents[cycle]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_hierarchy_before_interpreting_parents[unknown-parent]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_two_configured_physical_accounts",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[mode-segregated]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[mode-hybrid]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[mode-shared_hedge]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[risk_profile-portfolio_margin]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[product-option]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_unqualified_account_profiles[product-inverse]",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_shared_symbol_even_through_distinct_aliases",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_foreign_reporting_and_second_native_currency",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_transfer_topology_and_undeclared_transit",
+              "tests/test_mac_p12_scope.py::test_preflight_refuses_actual_standalone_option_lifecycle",
+              "tests/test_mac_p12_transit.py::test_v03_transit_fee_counts_once_and_destination_cannot_spend_before_credit",
+              "tests/test_mac_p13_parameters.py::test_joint_candidate_parameter_paths_are_typed_and_invalidate_run_identity",
+              "tests/test_mac_p13_parameters.py::test_bad_joint_candidate_parameter_never_starts_runtime[overrides0-INVALID_PARAMETER_PATH]",
+              "tests/test_mac_p13_parameters.py::test_bad_joint_candidate_parameter_never_starts_runtime[overrides1-INVALID_PARAMETER_PATH]",
+              "tests/test_mac_p13_parameters.py::test_bad_joint_candidate_parameter_never_starts_runtime[overrides2-DUPLICATE_PARAMETER_PATH]",
+              "tests/test_mac_p13_parameters.py::test_bad_joint_candidate_parameter_never_starts_runtime[overrides3-PARAM]",
+              "tests/test_mac_p13_parameters.py::test_joint_runtime_requires_audit_retention_before_factory[score]",
+              "tests/test_mac_p13_parameters.py::test_joint_runtime_requires_audit_retention_before_factory[compact]",
+              "tests/test_mac_p13_evidence.py::test_native_v03_32_twr_uses_native_pre_post_and_archive",
+              "tests/test_mac_p13_evidence.py::test_native_flow_receipt_gates_same_time_nav_before_and_at_knowledge_cutoff",
+              "tests/test_mac_p13_evidence.py::test_apf_requires_event_receipt_witness_for_research",
+              "tests/test_mac_p13_evidence.py::test_native_fill_receipt_gates_same_time_valuation",
+              "tests/test_mac_p13_evidence.py::test_attached_native_capital_fee_remains_investment_pnl",
+              "tests/test_mac_p13_evidence.py::test_joint_comparison_and_ri_read_only_same_capital",
+              "tests/test_mac_p13_wfo.py::test_mac_wfo_scores_actual_orders_and_deploys_one_continuous_account[mode_1_decay-global]",
+              "tests/test_mac_p13_wfo.py::test_mac_wfo_scores_actual_orders_and_deploys_one_continuous_account[mode_4_is_only_robust-per_fold_causal]",
+              "tests/test_mac_p13_wfo.py::test_mac_mode4_does_not_reselect_past_folds_after_future_mark_changes"
+            ],
+            "ci_mac_local_result": {
+              "path": "final-rebuilt-native-mac.result.json",
+              "sha256": "fb6489c5451f9637188d3f3f53cedbf1611faaab4bcc0492c7e167626706562b"
+            },
+            "specialized_probes": {
+              "pair": {
+                "path": "final-rebuilt-pair.log",
+                "sha256": "f1be7f487786a9410c3e43929f15bebbc0581aedd0ce740ba28a5360aac19e60"
+              },
+              "r4-exact": {
+                "path": "final-rebuilt-r4-exact.log",
+                "sha256": "1bf34fd3cd2570e466bb5c37475e0594d8d88ba538ff3cd923a4a99e4ff147a5"
+              },
+              "r4-extended": {
+                "path": "final-rebuilt-r4-extended.log",
+                "sha256": "495be1df6cd2e22ee6ea9bd8c60dc32736c54446287a146cb92057b835b36bce"
+              },
+              "pf01": {
+                "path": "final-rebuilt-pf01.log",
+                "sha256": "adf20261e511e854b246a8b44a0780689ad54455e5e9f6f88f9a09598f60b7d5"
+              },
+              "order-vectors": {
+                "path": "final-rebuilt-order-vectors.log",
+                "sha256": "2ea0bebb3a2ed042d0a420e3ad94c8941fbe3dc9c118a4e792453f52d69fe8f5"
+              },
+              "p08-archive": {
+                "path": "final-rebuilt-p08-archive.log",
+                "sha256": "68d5fe487cffa3045e3d239a3bb09591e30a6e13de0d366ac73d45e4d6a06b37"
+              },
+              "p02-probe": {
+                "path": "final-rebuilt-p02-probe.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "btc-tape": {
+                "path": "final-rebuilt-btc-tape.log",
+                "sha256": "29a308834b403b3ff3a6f478747a5c587399413bbfba2f63e7a55b61e68efc90"
+              },
+              "p07-archive": {
+                "path": "final-rebuilt-p07-archive.log",
+                "sha256": "df13449b35dd1a31bd0c2da72bd788dc028cf203ddf5cdfeeb72c20837a73bf3"
+              },
+              "quantlib": {
+                "path": "final-rebuilt-quantlib.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "triangle": {
+                "path": "final-rebuilt-triangle.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "okx-pilot": {
+                "path": "final-rebuilt-okx-pilot.log",
+                "sha256": "173df9ce99818fe74c1969054a6ca4bf32a3946dde9112caa4ffde24f71b7771"
+              },
+              "public-example": {
+                "path": "final-rebuilt-public-example.log",
+                "sha256": "54c39c70c9f3fb5ddddc843a9410c356e19ccb3423d6b4d6c480bb0677dcf427"
+              },
+              "study-profile": {
+                "path": "final-rebuilt-study-profile.log",
+                "sha256": "1127f4be7274cd77feeb9fdd7b75b1901362661383ca63f7df625161f93e210d"
+              }
+            },
+            "structured_probe_outputs": {
+              "r4-extended": {
+                "path": "final-rebuilt-r4-extended.json",
+                "sha256": "0695e6782f946186d94ad77df920484231a119bf82e0a6368dad56b9817829ad"
+              },
+              "p02-supplement": {
+                "path": "final-rebuilt-p02-supplement.json",
+                "sha256": "10b958a06a19f58e6ebf7ef87c48e3a2b092b9a733b5b46b77d8851c8e99f67a"
+              },
+              "p07-archive": {
+                "path": "final-rebuilt-p07-archive.json",
+                "sha256": "7f5c5d166065262f8ecd41226e7618860491cde0864c7a7d78658bd4a473883e"
+              },
+              "quantlib": {
+                "path": "final-rebuilt-quantlib.json",
+                "sha256": "3db63f4f4fb3cb4f3965e07aeade1b2c3531f18334a6dde18fe3a2b8a6154ef6"
+              },
+              "triangle": {
+                "path": "final-rebuilt-triangle.json",
+                "sha256": "1d3ffbfd332c19b34a917749156d94689fa23a4cf5024736f15733df13c0ec1f"
+              }
+            },
+            "study": {
+              "evidence_scope": "same audit workload within each installed role",
+              "p50_seconds": 3.178006355999969,
+              "p95_seconds": 7.588867775979452,
+              "peak_rss_kib": 320196,
+              "seconds": [
+                {
+                  "native_execution_and_attribution": 3.0933805151144043,
+                  "prepare": 0.24716271396027878,
+                  "report_read": 0.02893406798830256,
+                  "wall": 7.588867775979452
+                },
+                {
+                  "native_execution_and_attribution": 2.6291578129166737,
+                  "prepare": 0.2235281629837118,
+                  "report_read": 0.01763029402354732,
+                  "wall": 3.178006355999969
+                },
+                {
+                  "native_execution_and_attribution": 2.411759746086318,
+                  "prepare": 0.19875784602481872,
+                  "report_read": 0.011627542960923165,
+                  "wall": 2.8976825830177404
+                }
+              ],
+              "status": "PASS",
+              "workload": {
+                "financial_windows": 11,
+                "mac_run_sha256": "f3daf874db26b9ab0f17fe3f83538c6f48ff008c5c41c5d965d60de805566cd7",
+                "native_fills": 4,
+                "nav": 990.0,
+                "requests": [
+                  "f0c8a17991f683164ec7326b1d74e6fae41f98c93a0e1ccb881ef9a1a8bb8399",
+                  "f0c8a17991f683164ec7326b1d74e6fae41f98c93a0e1ccb881ef9a1a8bb8399",
+                  "f0c8a17991f683164ec7326b1d74e6fae41f98c93a0e1ccb881ef9a1a8bb8399",
+                  "f0c8a17991f683164ec7326b1d74e6fae41f98c93a0e1ccb881ef9a1a8bb8399",
+                  "9c698a1b20de7e6e92e0b05b393725f668fb6f457bdc3daad9f7eeef1214ca2d",
+                  "4090c22427ac07ea8968cfdb921ae7d2570d08ab42680d82fd8ff54f79a027d7",
+                  "4090c22427ac07ea8968cfdb921ae7d2570d08ab42680d82fd8ff54f79a027d7",
+                  "4090c22427ac07ea8968cfdb921ae7d2570d08ab42680d82fd8ff54f79a027d7",
+                  "4090c22427ac07ea8968cfdb921ae7d2570d08ab42680d82fd8ff54f79a027d7",
+                  "a30467aa006c1901018e35437ed70206a3a19f25d6f60b6234f0b4429bce903c",
+                  "8dcb0c0bcfa1ac2b48125d915f385890829559fee08c552d74e1c66f80270205"
+                ],
+                "score": [
+                  0.0020000000000000018,
+                  -0.0029940119760478723,
+                  0.005005005005005003,
+                  -0.005976095617529875,
+                  0.005010020040080221,
+                  -0.0009970089730807485,
+                  -0.004990019960079861,
+                  0.02106318956870612,
+                  -0.026522593320235766,
+                  0.024217961654894093,
+                  -0.005911330049261032,
+                  -0.014866204162537144,
+                  0.024144869215291687,
+                  -0.027504911591355596
+                ],
+                "study_attempts": [
+                  2,
+                  2
+                ]
+              }
+            }
+          }
+        },
+        "published_rollback": {
+          "status": "PASS",
+          "record": {
+            "path": "rollback-external-consumer.log",
+            "sha256": "922d3823c84b05e5195961be4767120d27ce4a5c44c606720eec5d0ee6b7a25b"
+          },
+          "dependency_check": {
+            "path": "rollback-pip-check.log",
+            "sha256": "cc2136cc1de06c2863ac5062fdc0359413aed6c03985ee07db69cb9978bfb316"
+          },
+          "elf_sha256": "99a644fbbcf2683d969ceb3f3de03cf4a59f853bd435fc576a0a09bc8124dc81"
+        },
+        "clean_archive_source_gates": {
+          "path": "clean-source-gates.log",
+          "sha256": "4ce9f4396167bb56dd6b7bdff823c63fc9c1458f2612e75c4a121cddac5c0597"
+        },
+        "rustfmt": {
+          "path": "rust-format-corrected.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "clippy_workspace_all_targets": {
+          "path": "native-final/clippy.log",
+          "sha256": "e885bf13a3665c2a9fc325828173e8a9dc2fb8346896d78d07434d92e2e51383"
+        },
+        "exact_archive_corpus": {
+          "roles": {
+            "direct": {
+              "p02_sizing": {
+                "approved_sha256": "10b958a06a19f58e6ebf7ef87c48e3a2b092b9a733b5b46b77d8851c8e99f67a",
+                "final_sha256": "10b958a06a19f58e6ebf7ef87c48e3a2b092b9a733b5b46b77d8851c8e99f67a",
+                "routes": 66
+              },
+              "p08_conditional": {
+                "approved_sha256": "02f87faa22e1a8e25dff7521857748d12acbfe81b08a25e17b12d38107a76b4e",
+                "backend_cases": 120,
+                "final_sha256": "5731de6572800a6039d5fb4d897bd4cda3c0b1d3ac38372d00a2eae62878ea1f",
+                "guards": 96,
+                "vectors": 60
+              },
+              "r4_identity": {
+                "approved_sha256": "1bf34fd3cd2570e466bb5c37475e0594d8d88ba538ff3cd923a4a99e4ff147a5",
+                "cases": 10,
+                "final_sha256": "1bf34fd3cd2570e466bb5c37475e0594d8d88ba538ff3cd923a4a99e4ff147a5"
+              }
+            },
+            "rebuilt": {
+              "p02_sizing": {
+                "approved_sha256": "10b958a06a19f58e6ebf7ef87c48e3a2b092b9a733b5b46b77d8851c8e99f67a",
+                "final_sha256": "10b958a06a19f58e6ebf7ef87c48e3a2b092b9a733b5b46b77d8851c8e99f67a",
+                "routes": 66
+              },
+              "p08_conditional": {
+                "approved_sha256": "8869d3e449b4d783ad9969a2a0397487ed75264e6670a187d8458487e8388461",
+                "backend_cases": 120,
+                "final_sha256": "68d5fe487cffa3045e3d239a3bb09591e30a6e13de0d366ac73d45e4d6a06b37",
+                "guards": 96,
+                "vectors": 60
+              },
+              "r4_identity": {
+                "approved_sha256": "1bf34fd3cd2570e466bb5c37475e0594d8d88ba538ff3cd923a4a99e4ff147a5",
+                "cases": 10,
+                "final_sha256": "1bf34fd3cd2570e466bb5c37475e0594d8d88ba538ff3cd923a4a99e4ff147a5"
+              }
+            }
+          },
+          "status": "MATCH_APPROVED_SEMANTICS"
+        },
+        "superseded_lint_attempt": {
+          "path": "rust-format.log",
+          "sha256": "8d928d63599e323942219b880e9329e877c4973968c49975f8d08f5ca7188bec"
+        },
+        "superseded_corpus_checker_attempt": {
+          "path": "corpus-first-check.log",
+          "sha256": "e5546b2e6da0f47f5169e9a43c55dc9891f8d0678bf700378919624e8d3b8fda"
+        },
+        "hosted_ci": "AWAITING_SEPARATE_APPROVAL"
+      }
+    }
+  ],
+  "cleanup": {
+    "status": "PASS",
+    "source_sha": "12024bff7b0883fb84f481c9276c7fe42bdaa298",
+    "source_tree": "e95deb1a96ac6119767a74854def98c581ad5152",
+    "before": {
+      "free_bytes": 555665522688,
+      "free_inodes": 81021763
+    },
+    "after": {
+      "free_bytes": 558881763328,
+      "free_inodes": 81087734
+    },
+    "gained_bytes": 3216240640,
+    "gained_inodes": 65971,
+    "removed": [
+      ".maturin/mac-v05/gate-s/p14/scratch",
+      ".maturin/mac-v05/gate-s/p14/native-final/scratch",
+      ".maturin/mac-v05/gate-s/p14/candidate-final/scratch"
+    ],
+    "retained_count": 544,
+    "retained_sha256": "3c6450316f8631ea20df36551c3991f4f0c12a9e6bcb61cc2abdeaf0c014339d",
+    "requires_fresh_offline_install": true
+  }
+}

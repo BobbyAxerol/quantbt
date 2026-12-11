@@ -19,7 +19,7 @@ def test_old_version_only_envelope_rejects_new_financial_source_and_requires_exa
         historical.verify()
 
     value = verify_convergence_source()
-    assert value["pair"] == {"core": "1.3.0", "native": "0.4.5"}
+    assert value["pair"] == {"core": "1.4.0", "native": "0.4.6"}
     assert not value["historical_financial_invariance_claim_reissued"]
 
 

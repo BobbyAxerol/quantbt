@@ -9,9 +9,9 @@ from quantbt.metrics.reporting.flow_units import (
 from quantbt.metrics.reporting.drawdown import scan_ordered_mark_depth
 from quantbt.mode5.dossier.records import Record
 
-from .contracts import APFPlan, EvidenceBundle, number
+from .contracts import APFPlan, EvidenceBundle
 from .errors import EvidenceError
-from .normalization_inputs import FXView, clock, revision_reasons, validate_points
+from .normalization_inputs import FXView, clock, reporting_amount, revision_reasons, validate_points
 from .normalization_boundaries import collect_boundaries
 
 DAY_NS = 86_400_000_000_000
@@ -90,7 +90,8 @@ def _drawdown_reporting(rows, plan, reasons, unit_path):
         segments=reports), complete_reduced
 
 
-def _summary(rows, plan, reasons, unit_path, physical_path, coverage_reasons, drawdown_reporting, reduced, worst_periods):
+def _summary(rows, unit_path, physical_path, coverage_reasons, physical_boundaries_complete, valuation_issue,
+             drawdown_reporting, reduced, worst_periods):
     unavailable = _metric(None, "COMPLETE_CONTIGUOUS_UNIT_PATH_REQUIRED")
     metrics = dict(total_return=unavailable, cagr=unavailable, investment_max_drawdown=unavailable)
     if reduced is not None:
@@ -121,21 +122,28 @@ def _summary(rows, plan, reasons, unit_path, physical_path, coverage_reasons, dr
             metrics["investment_max_drawdown"] = dict(value=max(depths), status="OBSERVED_PREFIX_ONLY",
                 reason="COMPLETE_INVESTMENT_HORIZON_NOT_QUALIFIED", unit="ratio")
     physical = [r["physical_equity"] for r in rows]
-    if physical and not coverage_reasons and all(x is not None for x in physical) and physical[0] > 0:
+    has_endpoints = bool(valuation_issue is None and physical and physical[0] is not None and physical[0] > 0
+                         and physical[-1] is not None)
+    if (has_endpoints and not coverage_reasons and physical_boundaries_complete
+            and all(equity is not None for equity in physical)):
         # Preserve the rounded depth and let _metric classify an infinite result.
         with np.errstate(over="ignore", under="ignore"):
             maximum = scan_ordered_mark_depth([r[0] for r in physical_path], [r[1] for r in physical_path])
         metrics["physical_funds_max_drawdown"] = _metric(maximum)
+    else:
+        metrics["physical_funds_max_drawdown"] = _metric(None, valuation_issue or "FULL_VALUED_PHYSICAL_PATH_REQUIRED")
+    if has_endpoints and not any(reason in coverage_reasons for reason in (
+        "DECLARED_HORIZON_NOT_FULLY_OBSERVED", "FLOW_AFTER_TERMINAL_VALUATION",
+    )):
         metrics["physical_funds_growth"] = _metric(physical[-1]/physical[0]-1)
     else:
-        metrics["physical_funds_max_drawdown"] = _metric(None, "FULL_VALUED_PHYSICAL_PATH_REQUIRED")
-        metrics["physical_funds_growth"] = _metric(None, "POSITIVE_OPENING_PHYSICAL_NAV_REQUIRED")
+        metrics["physical_funds_growth"] = _metric(None, valuation_issue or "POSITIVE_OPENING_PHYSICAL_NAV_REQUIRED")
     metrics["closed_trade_profit_factor"] = _metric(None, "AUTHORITATIVE_CLOSED_TRADE_LEDGER_REQUIRED")
     metrics["closed_action_win_rate"] = _metric(None, "AUTHORITATIVE_ACTION_ATTRIBUTION_REQUIRED")
     return metrics
 
 
-def _unit_mark(path, time_ns, nav, segment, origin, event_ref=None):
+def _unit_mark(path, time_ns, available_at, nav, segment, origin, event_ref=None):
     if nav is None:
         return
     previous = path[-1] if path and path[-1]["segment_id"] == segment else None
@@ -143,7 +151,10 @@ def _unit_mark(path, time_ns, nav, segment, origin, event_ref=None):
     simple = gross-1 if gross is not None and isfinite(gross) else None
     from math import log
     log_return = log(nav)-log(previous["unit_nav"]) if previous and previous["unit_nav"] > 0 and nav > 0 else None
-    path.append(dict(time_ns=time_ns, unit_nav=nav, segment_id=segment, origin=origin, event_ref=event_ref,
+    if previous:
+        available_at = max(available_at, previous["available_at_ns"])
+    path.append(dict(time_ns=time_ns, available_at_ns=available_at, unit_nav=nav,
+        segment_id=segment, origin=origin, event_ref=event_ref,
         peak_unit_nav=max(previous["peak_unit_nav"],nav) if previous else nav,
         investment_drawdown=1-nav/max(previous["peak_unit_nav"],nav) if previous else 0.,
         simple_net_return=simple, log_net_return=log_return,
@@ -174,18 +185,23 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
     if flows != sorted(flows, key=clock):
         raise EvidenceError("ordered flow tape required")
     global_reasons = revision_reasons(m)
-    if m["economics"]["flow_contract"] == "UNKNOWN":
-        global_reasons.append("FLOW_HISTORY_UNKNOWN")
-    if m["economics"]["flow_contract"] == "ATTESTED_NONE" and flows:
-        global_reasons.append("NO_FLOW_ATTESTATION_CONTRADICTED")
-    if m["economics"]["flow_contract"] == "EXPLICIT_EVENTS" and "cashflows" not in tables:
-        global_reasons.append("FLOW_TABLE_MISSING")
     if m["economics"]["valuation_basis"] != "FULL_ECONOMIC_NAV":
         global_reasons.append("FULL_ECONOMIC_NAV_REQUIRED")
     if m["economics"]["capital_basis"] not in {"FULL_ACCOUNT", "FULL_FUNDED_SCOPE"}:
         global_reasons.append("INCOMPATIBLE_CAPITAL_BASIS")
     if m["scope"]["kind"] == "SLEEVE" and m["scope"]["attribution"] != "RECONCILED_SLEEVE":
         global_reasons.append("ATTRIBUTION_UNAVAILABLE")
+    valuation_issue = next(iter(global_reasons), None)
+    flow_contract = m["economics"]["flow_contract"]
+    physical_boundaries_complete = False
+    if flow_contract == "UNKNOWN":
+        global_reasons.append("FLOW_HISTORY_UNKNOWN")
+    elif flow_contract == "ATTESTED_NONE" and flows:
+        global_reasons.append("NO_FLOW_ATTESTATION_CONTRADICTED")
+    elif flow_contract == "EXPLICIT_EVENTS" and "cashflows" not in tables:
+        global_reasons.append("FLOW_TABLE_MISSING")
+    else:
+        physical_boundaries_complete = True
     fx = FXView(tables.get("fx", []), m, plan)
     rows, invalidity, unit_path, physical_path = [], [], [], []
     units, previous_nav, peak = None, None, None
@@ -195,25 +211,28 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
             break
         reasons = list(global_reasons)
         physical = None
-        if point["available_at_ns"] > plan.asof_ns:
+        valuation_available_at = point["available_at_ns"]
+        mark_available_at = valuation_available_at
+        valuation_known = valuation_available_at <= plan.asof_ns
+        valuation_status = point["status"] if valuation_known else "NOT_AVAILABLE"
+        if not valuation_known:
             reasons.append("VALUATION_NOT_AVAILABLE")
-        if point["status"] != "VALID":
-            reasons.append("VALUATION_" + point["status"])
-        elif point["available_at_ns"] <= plan.asof_ns:
+        elif valuation_status != "VALID":
+            reasons.append("VALUATION_" + valuation_status)
+        else:
             try:
-                rate = fx.at(point["time_ns"], point["available_at_ns"])
+                rate, fx_available_at = fx.at(point["time_ns"], valuation_available_at)
+                mark_available_at = max(valuation_available_at, fx_available_at)
+                physical = reporting_amount(point["equity"], rate)
             except EvidenceError as error:
                 reasons.append(str(error))
-            else:
-                try:
-                    physical = number(point["equity"] * rate)
-                except (EvidenceError, OverflowError):
-                    reasons.append("FX_CONVERSION_NONFINITE")
         batch = collect_boundaries(flows, cursor, previous, point, fx, m, plan)
         cursor, boundaries, boundary_flows, external = batch.next_cursor, batch.boundaries, batch.flows, batch.external_flow
         reasons.extend(batch.reasons)
         physical_path.extend(batch.physical_marks)
+        physical_boundaries_complete = physical_boundaries_complete and batch.physical_marks_complete
         new_segment = previous is None or point["segment_id"] != previous["segment_id"]
+        available_at = mark_available_at
         if new_segment:
             if point["segment_id"] in segment_seen:
                 raise EvidenceError("segment identity cannot be reused after discontinuity")
@@ -224,13 +243,19 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
                         old = exact_interval(units, previous_nav, boundaries[-1].post_nav, boundaries)
                         for flow, navs in zip(boundary_flows, old.boundary_unit_navs):
                             for side, value in zip(("PRE_FLOW", "POST_FLOW"), navs):
-                                _unit_mark(unit_path, flow["time_ns"], value, previous["segment_id"], side, flow["flow_id"])
+                                _unit_mark(unit_path, flow["time_ns"], flow["available_at_ns"], value,
+                                           previous["segment_id"], side, flow["flow_id"])
                     except ValueError as error:
                         reasons.append(str(error))
                 reasons.append("EXPLICIT_SEGMENT_BOUNDARY_NO_STITCHING")
             terminal = False
             units = physical if physical is not None and physical > 0 and not [r for r in reasons if r != "EXPLICIT_SEGMENT_BOUNDARY_NO_STITCHING"] else None
             previous_nav, peak = (1., 1.) if units is not None else (None, None)
+        else:
+            # Returns, unit NAV and drawdown depend on the opening unit
+            # state as well as current marks and accepted flow valuations.
+            available_at = max(available_at, rows[-1]["available_at_ns"],
+                               *(ready for _, _, ready in batch.physical_marks))
         interval_reasons = [r for r in reasons if r != "EXPLICIT_SEGMENT_BOUNDARY_NO_STITCHING"]
         if previous is not None and plan.frequency_ns is not None and point["time_ns"]-previous["time_ns"] != plan.frequency_ns:
             interval_reasons.append("CALENDAR_GAP_OR_FREQUENCY_MISMATCH")
@@ -246,7 +271,8 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
                     result = exact_interval(units, previous_nav, physical, tuple(boundaries))
                     for flow, navs in zip(boundary_flows, result.boundary_unit_navs):
                         for side, value in zip(("PRE_FLOW", "POST_FLOW"), navs):
-                            _unit_mark(unit_path, flow["time_ns"], value, point["segment_id"], side, flow["flow_id"])
+                            _unit_mark(unit_path, flow["time_ns"], flow["available_at_ns"], value,
+                                       point["segment_id"], side, flow["flow_id"])
                             if value is not None:
                                 peak = max(peak if peak is not None else value, value)
                     units, nav, simple, log, log_reason = (result.units, result.unit_nav,
@@ -270,9 +296,9 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
             interval_reasons.append("NONPOSITIVE_OPENING_CAPITAL")
             nav = None
             terminal = True
-        _unit_mark(unit_path, point["time_ns"], nav, point["segment_id"], "ACCOUNT_MARK")
+        _unit_mark(unit_path, point["time_ns"], available_at, nav, point["segment_id"], "ACCOUNT_MARK")
         if physical is not None:
-            physical_path.append((point["time_ns"], physical))
+            physical_path.append((point["time_ns"], physical, mark_available_at))
         role, role_crossing = _role(point, previous, m)
         if role_crossing:
             interval_reasons.append("DATA_ROLE_BOUNDARY_REQUIRES_VALUATION")
@@ -285,18 +311,18 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
         row = dict(run_key=m["key"], scope_id=m["scope"]["scope_id"],
             period_start_ns=previous["time_ns"] if previous is not None else point["time_ns"],
             period_end_ns=point["time_ns"], observed_at_ns=point["time_ns"],
-            available_at_ns=point["available_at_ns"], segment_id=point["segment_id"],
-            native_equity=point["equity"] if point["available_at_ns"] <= plan.asof_ns else None,
+            available_at_ns=available_at, valuation_available_at_ns=valuation_available_at,
+            segment_id=point["segment_id"], native_equity=point["equity"] if valuation_known else None,
             native_currency=m["economics"]["native_currency"],
             physical_equity=physical, reporting_currency=plan.reporting_currency,
             risk_numeraire=plan.risk_numeraire, unit_nav=nav, units=units,
             simple_net_return=simple, log_net_return=log, log_reason=log_reason,
             investment_drawdown=dd, external_flow=external if not reasons else None, net_pnl=pnl,
-            active_exposure=point["active_exposure"] if point["available_at_ns"] <= plan.asof_ns else None,
-            valuation_status=point["status"],
+            active_exposure=point["active_exposure"] if valuation_known else None,
+            valuation_status=valuation_status,
             stage=m["stage"], data_role=role, source_revision=m["key"]["revision"],
             observation_status=m["observation_status"],
-            event_refs=point["event_refs"] if point["available_at_ns"] <= plan.asof_ns else [],
+            event_refs=point["event_refs"] if valuation_known else [],
             return_basis=plan.normalization, normalization="EXACT" if not reasons else "BLOCKED",
             reasons=reasons)
         rows.append(row)
@@ -318,11 +344,12 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
         evidence_id=bundle.identity, plan_id=plan.identity, rows=rows, invalidity=invalidity,
         status="SUPPORTED_RETURN" if not reasons and valid else "PARTIAL" if valid else "BLOCKED",
         reasons=reasons, qualified_intervals=valid, observed_intervals=max(0, len(rows)-1),
-        metrics=_summary(rows, plan, reasons, unit_path, physical_path, coverage_reasons,
+        metrics=_summary(rows, unit_path, physical_path, coverage_reasons, physical_boundaries_complete, valuation_issue,
                          drawdown_reporting, reduced, worst_periods),
         worst_periods=worst_periods, drawdown_reporting=drawdown_reporting,
         unit_path=unit_path,
-        physical_path=[dict(time_ns=t, physical_equity=value) for t,value in physical_path],
+        physical_path=[dict(time_ns=t, physical_equity=value, available_at_ns=available)
+                       for t, value, available in physical_path],
         fields_available={"returns": bool(valid), "physical_equity": any(r["physical_equity"] is not None for r in rows),
                           "exposure": any(r["active_exposure"] is not None and r["valuation_status"] == "VALID" for r in rows),
                           "exposure_table_present_unqualified": "exposure" in tables, "replay": False},

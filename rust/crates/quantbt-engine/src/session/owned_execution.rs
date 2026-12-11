@@ -590,14 +590,22 @@ impl NativeOwnerBookV1 {
             };
         }
         let mut assigned = 0.0;
+        let mut updates = Vec::with_capacity(active.len());
         for (offset, index) in active.iter().enumerate() {
             let amount = if offset + 1 == active.len() {
                 cost - assigned
             } else {
                 cost * self.lots[*index].quantity / total
             };
-            self.lots[*index].funding += amount;
+            let updated = self.lots[*index].funding + amount;
             assigned += amount;
+            if !updated.is_finite() || !assigned.is_finite() {
+                return Err("owned funding arithmetic overflow".to_owned());
+            }
+            updates.push((*index, updated));
+        }
+        for (index, updated) in updates {
+            self.lots[index].funding = updated;
         }
         Ok(())
     }

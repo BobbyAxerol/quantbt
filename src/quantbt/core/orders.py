@@ -6,8 +6,10 @@ Order, fill, and trade records used by event-driven backends and result V2.
 
 from __future__ import annotations
 
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from enum import Enum
+from math import isfinite
 from typing import Dict, Optional, Sequence, Tuple
 
 from .schema import LiquiditySide, OrderSide, OrderType, TimeInForce
@@ -33,6 +35,44 @@ class OrderActivationPolicy(str, Enum):
     ON_PARENT_FULL_FILL = "on_parent_full_fill"
 
 
+def _require_positive_order_value(value: Optional[float], message: str) -> None:
+    try:
+        if value is not None and isfinite(value) and float(value) > 0.0:
+            return
+    except (OverflowError, TypeError):
+        pass
+    raise ValueError(f"{message} and finite")
+
+
+def _validate_order_prices(
+    order_type: Optional[OrderType], price: Optional[float], trigger_price: Optional[float], *, record: str,
+) -> None:
+    if order_type in (OrderType.LIMIT, OrderType.STOP_LIMIT):
+        _require_positive_order_value(price, f"limit {record} require price > 0")
+    elif price is not None:
+        _require_positive_order_value(price, "price must be > 0")
+    if order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT):
+        _require_positive_order_value(trigger_price, f"stop {record} require trigger_price > 0")
+    elif trigger_price is not None:
+        _require_positive_order_value(trigger_price, "trigger_price must be > 0")
+
+
+def _validate_command_values(
+    action: OrderAction,
+    order_type: Optional[OrderType],
+    qty: Optional[float],
+    price: Optional[float],
+    trigger_price: Optional[float],
+) -> None:
+    if action in (OrderAction.PLACE, OrderAction.REPLACE):
+        _require_positive_order_value(qty, f"{action.value} command requires qty > 0")
+        _validate_order_prices(order_type, price, trigger_price, record="commands")
+    elif action is OrderAction.AMEND:
+        if qty is not None:
+            _require_positive_order_value(qty, "amend qty must be > 0")
+        _validate_order_prices(None, price, trigger_price, record="commands")
+
+
 @dataclass(frozen=True)
 class OrderIntent:
     timestamp: object
@@ -51,14 +91,11 @@ class OrderIntent:
     def __post_init__(self) -> None:
         if not self.symbol:
             raise ValueError("symbol is required")
-        if self.qty <= 0.0:
-            raise ValueError("qty must be > 0")
-        if self.order_type in (OrderType.LIMIT, OrderType.STOP_LIMIT):
-            if self.price is None or self.price <= 0.0:
-                raise ValueError("limit orders require price > 0")
-        if self.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT):
-            if self.trigger_price is None or self.trigger_price <= 0.0:
-                raise ValueError("stop orders require trigger_price > 0")
+        self._validate_numeric_fields()
+
+    def _validate_numeric_fields(self) -> None:
+        _require_positive_order_value(self.qty, "qty must be > 0")
+        _validate_order_prices(self.order_type, self.price, self.trigger_price, record="orders")
 
     @property
     def signed_qty(self) -> float:
@@ -132,30 +169,17 @@ class OrderCommand:
                 raise ValueError(f"{action.value} command requires side")
             if self.order_type is None:
                 raise ValueError(f"{action.value} command requires order_type")
-            if self.qty is None or self.qty <= 0.0:
-                raise ValueError(f"{action.value} command requires qty > 0")
-            if self.order_type in (OrderType.LIMIT, OrderType.STOP_LIMIT):
-                if self.price is None or self.price <= 0.0:
-                    raise ValueError("limit commands require price > 0")
-            if self.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT):
-                if self.trigger_price is None or self.trigger_price <= 0.0:
-                    raise ValueError("stop commands require trigger_price > 0")
             if action is OrderAction.REPLACE and not self.target_order_id:
                 raise ValueError("replace command requires target_order_id")
         elif action in (OrderAction.CANCEL, OrderAction.AMEND):
             if not self.target_order_id:
                 raise ValueError(f"{action.value} command requires target_order_id")
-            if action is OrderAction.AMEND:
-                if self.qty is not None and self.qty <= 0.0:
-                    raise ValueError("amend qty must be > 0")
-                if self.price is not None and self.price <= 0.0:
-                    raise ValueError("amend price must be > 0")
-                if self.trigger_price is not None and self.trigger_price <= 0.0:
-                    raise ValueError("amend trigger_price must be > 0")
-        elif action is OrderAction.CANCEL_ALL:
-            pass
-        else:
+        elif action is not OrderAction.CANCEL_ALL:
             raise NotImplementedError(f"unsupported order action={action!r}")
+        self._validate_numeric_fields()
+
+    def _validate_numeric_fields(self) -> None:
+        _validate_command_values(self.action, self.order_type, self.qty, self.price, self.trigger_price)
 
     @classmethod
     def from_intent(cls, intent: OrderIntent) -> "OrderCommand":
@@ -288,6 +312,70 @@ def _normalize_activation_policy(policy: OrderActivationPolicy | str) -> OrderAc
     return OrderActivationPolicy(str(policy))
 
 
+def _available_lifecycle_id(prefix: str, index: int, used: set[str]) -> str:
+    identifier = f"{prefix}-{index}"
+    while identifier in used:
+        index += 1
+        identifier = f"{prefix}-{index}"
+    used.add(identifier)
+    return identifier
+
+
+def _intent_order_ids(orders: Sequence[OrderIntent], *, linked_metadata: bool) -> tuple[str, ...]:
+    ids = [order.order_id or order.tag or f"order-{i}" for i, order in enumerate(orders)]
+    explicit = [order.order_id for order in orders if order.order_id]
+    if len(explicit) != len(set(explicit)):
+        raise ValueError("duplicate explicit lifecycle order_id")
+    used = set(ids)
+    if linked_metadata:
+        # A disambiguated ID must not acquire a child that declared a
+        # different or absent parent.
+        used.update(
+            str(parent) for order in orders
+            if (parent := order.metadata.get("parent_order_id")) is not None
+        )
+    counts = Counter(ids)
+    for index, order in enumerate(orders):
+        if not order.order_id and counts[ids[index]] > 1:
+            ids[index] = _available_lifecycle_id("order", index, used)
+    return tuple(ids)
+
+
+def _intent_group_id(metadata: Dict):
+    return metadata.get("group_id") or metadata.get("package_id") or metadata.get("arb_id")
+
+
+def _intent_link_scope(order: OrderIntent) -> tuple:
+    metadata = order.metadata
+    return (order.symbol, metadata.get("execution_strategy_id_v1"), metadata.get("structured_type"),
+            metadata.get("package_id"), _intent_group_id(metadata))
+
+
+def _linked_oco_ids(orders: Sequence[OrderIntent], scopes: Sequence[tuple]) -> tuple[str | None, ...]:
+    ids = []
+    groups = defaultdict(set)
+    for order, scope in zip(orders, scopes, strict=True):
+        role = str(order.metadata.get("leg_role", "")).lower().strip()
+        oco_id = order.metadata.get("oco_group_id") if order.reduce_only or role in {
+            "take_profit", "stop_loss", "exit",
+        } else None
+        structured = scope if order.metadata.get("structured_type") in {"bracket_oco", "dca_grid"} else None
+        ids.append((str(oco_id), structured) if oco_id else (None, None))
+        if oco_id:
+            groups[str(oco_id)].add(structured)
+    scoped_ids = {}
+    used = set(groups)
+    result = []
+    for index, (oco_id, scope) in enumerate(ids):
+        if scope is not None and len(groups[oco_id]) > 1:
+            key = (oco_id, scope)
+            if key not in scoped_ids:
+                scoped_ids[key] = _available_lifecycle_id("oco", index, used)
+            oco_id = scoped_ids[key]
+        result.append(oco_id)
+    return tuple(result)
+
+
 def order_intents_to_lifecycle_commands(
     orders: Sequence[OrderIntent],
     *,
@@ -300,31 +388,38 @@ def order_intents_to_lifecycle_commands(
     metadata. This helper lifts those fields into the explicit command contract
     while preserving all old order intent fields for compatibility.
     """
-    commands = []
-    tag_to_id = {}
-    for idx, order in enumerate(orders):
-        order_id = order.order_id or order.tag or f"order-{idx}"
-        tag_to_id[order.tag] = order_id
+    order_ids = _intent_order_ids(orders, linked_metadata=linked_metadata)
+    scopes = tuple(map(_intent_link_scope, orders)) if linked_metadata else ()
+    oco_ids = _linked_oco_ids(orders, scopes) if linked_metadata else ()
+    scoped_tags = defaultdict(list)
+    if linked_metadata:
+        for index, order in enumerate(orders):
+            if order.tag:
+                scoped_tags[(scopes[index], order.tag)].append(index)
 
-    for idx, order in enumerate(orders):
+    commands = []
+    for index, order in enumerate(orders):
         metadata = dict(order.metadata)
         policy=metadata.get('actual_fill_group')
         if policy is not None:
             policy=ActualFillGroupV1.from_metadata(policy)
             metadata['actual_fill_group']=policy.to_metadata()
-        order_id = order.order_id or order.tag or f"order-{idx}"
+        order_id = order_ids[index]
         parent_id = None
         oco_group_id = None
         activation = OrderActivationPolicy.IMMEDIATE
         group_id = None
         if linked_metadata:
-            group_id = metadata.get("group_id") or metadata.get("package_id") or metadata.get("arb_id")
-            leg_role = str(metadata.get("leg_role", "")).lower().strip()
-            if order.reduce_only or leg_role in {"take_profit", "stop_loss", "exit"}:
-                oco_group_id = metadata.get("oco_group_id")
-            parent_ref = metadata.get("parent_order_id") or metadata.get("parent_tag")
-            if parent_ref is not None:
-                parent_id = tag_to_id.get(parent_ref, str(parent_ref))
+            group_id = _intent_group_id(metadata)
+            oco_group_id = oco_ids[index]
+            parent_id = metadata.get("parent_order_id")
+            parent_tag = metadata.get("parent_tag")
+            if parent_id is None and parent_tag is not None:
+                matches = scoped_tags.get((scopes[index], parent_tag), ())
+                if len(matches) != 1 or matches[0] == index:
+                    raise ValueError(f"parent_tag {parent_tag!r} requires one parent in the order scope")
+                parent_id = order_ids[matches[0]]
+            if parent_id is not None:
                 activation = OrderActivationPolicy.ON_PARENT_FIRST_FILL
         commands.append(
             OrderCommand(
@@ -339,9 +434,9 @@ def order_intents_to_lifecycle_commands(
                 tif=order.tif,
                 reduce_only=order.reduce_only,
                 order_id=order_id,
-                parent_order_id=parent_id,
+                parent_order_id=None if parent_id is None else str(parent_id),
                 group_id=None if group_id is None else str(group_id),
-                oco_group_id=None if oco_group_id is None else str(oco_group_id),
+                oco_group_id=oco_group_id,
                 activation_policy=activation,
                 tag=order.tag,
                 metadata=metadata,

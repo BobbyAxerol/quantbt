@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace
-from types import SimpleNamespace
+from types import MethodType, SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -119,6 +119,21 @@ def test_scalar_and_public_share_binding_and_static_driver():
     assert scalar.bind_commands is public.bind_commands is bind_commands
     assert scalar.advance_static is public.advance_static
     assert scalar.validate_native_scopes is public.validate_native_scopes is validate_native_scopes
+
+
+@pytest.mark.parametrize("action", (OrderAction.PLACE, OrderAction.AMEND, OrderAction.CANCEL))
+def test_scalar_v4_compiled_tape_rejects_non_label_source_clock(prepared, action):
+    for offset in (-1, 1):
+        at = prepared.idx[2] + pd.Timedelta(offset, unit="ns")
+        if action is OrderAction.PLACE:
+            command = OrderCommand(timestamp=at, symbol="A", order_id="market",
+                                   side=OrderSide.BUY, order_type=OrderType.MARKET, qty=1.)
+        else:
+            command = OrderCommand(timestamp=at, order_id=action.value, action=action,
+                                   target_order_id="working", price=110. if action is OrderAction.AMEND else None)
+        compiled = compile_order_commands(prepared.idx, (command,), {"A": 0})
+        with pytest.raises(ValueError, match="exact effective close label"):
+            score(backend(prepared), prepared, compiled_commands=compiled)
 
 
 def test_declared_lot_rules_reach_the_scalar_owner_before_account_construction(prepared,monkeypatch):
@@ -326,8 +341,16 @@ def test_binding_rejects_changed_source_even_when_primitive_digest_is_intact(pre
 
 @pytest.mark.parametrize("field", ("qty", "price", "trigger_price"))
 def test_binding_rejects_nan_even_when_source_and_primitive_hashes_agree(prepared, field):
-    command = replace(prepared.commands[1], **{field: np.nan})
+    command = replace(prepared.commands[1])
     compiled = compile_order_commands(prepared.idx, (command,), {"A": 0})
+    # A restored source and primitive tape can predate typed numeric validation.
+    object.__setattr__(command, field, np.nan)
+    name = f"command_{field}"
+    values = getattr(compiled, name).copy()
+    values[0] = np.nan
+    values.setflags(write=False)
+    compiled = replace(compiled, **{name: values})
+    compiled = replace(compiled, tape_fingerprint=command_tape_fingerprint(compiled))
     assert command_tape_fingerprint(compiled) == compiled.tape_fingerprint
     with pytest.raises(ValueError, match="prices/quantities must be finite"):
         bind_commands(chronology=prepared.profile, compiled=compiled, idx=prepared.idx)
@@ -431,11 +454,14 @@ def test_scalar_rejects_invalid_window_clocks_before_owner_creation(prepared, da
         score(backend(prepared, profile=profile), prepared)
 
 
-def test_scalar_rejects_interior_calendar_alias_even_with_same_legacy_signature(prepared):
+def test_scalar_rejects_interior_calendar_alias_with_unchanged_outer_timestamps(prepared):
     calendar = list(prepared.idx)
     calendar[2] += pd.Timedelta(nanoseconds=1)
     different = pd.DatetimeIndex(calendar)
-    assert market_data_signature(different, ["A"]) == prepared.market.signature
+    signature = market_data_signature(different, ["A"])
+    original = prepared.market.signature
+    assert signature != original
+    assert replace(signature, calendar_sha256=None) == replace(original, calendar_sha256=None)
     market = replace(prepared.market, idx=different)
     with pytest.raises(ValueError, match="full exact reporting calendar"):
         score(backend(prepared), prepared, market_arrays=market)
@@ -600,22 +626,24 @@ def test_fake_scalar_owner_is_advanced_once_and_retained_exactly_on_failure(
 @pytest.mark.parametrize("chronological", (False, True))
 @pytest.mark.parametrize("compact", (False, True))
 def test_storage_only_preserves_v4_cancel_scope_metadata_without_an_account(prepared, chronological, compact):
-    command = replace(prepared.commands[1], metadata={
+    command = replace(prepared.commands[1], oco_group_id="protection", metadata={
         "campaign_id": "campaign", "cycle_id": "cycle", "level_id": "level"})
     events = []
     holder = SimpleNamespace(
         chronology=prepared.profile if chronological else None, compact_score_state=compact,
         symbol_to_col={"A": 0}, parent_outcomes=ParentOutcomeStore(), command_seq=0,
         pending=[], orders=[], retain_terminal_orders=False, id_to_order={},
-        closed_order_groups=set(), actual_fill_groups={},
+        closed_order_groups=set(), actual_fill_groups={}, members_by_oco_group={},
         strategy_inventory=SimpleNamespace(enabled=False) if chronological else None,
         _parent_attachment_rejected=lambda command, aliases: False,
         _event=lambda *args, **kwargs: events.append((args, kwargs)))
+    holder._oco_key = MethodType(routing._NativeEventReactiveSession._oco_key, holder)
     # Invoke storage only on this holder: no session initialization, matching, or bar processing.
     state = routing._NativeEventReactiveSession._place_order(holder, 1, command, "place")
     assert isinstance(state, routing._ReactiveOrderState)
     assert holder.pending == [state]
     assert holder.id_to_order[command.order_id] is state
+    assert holder.members_by_oco_group == {(None, "protection"): [state]}
     assert holder.command_seq == 1 and len(events) == 1
     assert holder.orders == []
     if chronological or not compact:

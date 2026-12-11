@@ -130,8 +130,10 @@ impl FinancialFeedbackOwner {
         }
         self.session
             .pending_order_decision_v1()
-            .map(|view| view.map(|v| OrderDecisionCore::adapt(&v)))
-            .map_err(error)
+            .map_err(error)?
+            .as_ref()
+            .map(OrderDecisionCore::adapt)
+            .transpose()
     }
     pub(crate) fn continuation_work_v1<'py>(
         &self,

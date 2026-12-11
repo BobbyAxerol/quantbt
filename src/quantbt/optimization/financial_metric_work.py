@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 import json
 
 from ..metrics.work_capture import MetricWorkSnapshotV1
+from .work_lineage import PhysicalAccount
 
 SCHEMA = "quantbt.actual_work.financial_ledger.v2"
 _MAX = (1 << 64) - 1
@@ -79,6 +80,9 @@ def _join(base, metric):
     tasks = {t.id:t for t in lineage.logical_tasks}
     sources = {s.id:s for s in lineage.source_spans}
     rows = {} if financial is None else {r.invocation:r for r in financial.records}
+    accounts = {account.invocation: account for account in lineage.physical_accounts}
+    verified_accounts = (financial is not None and financial.identity_status == "VERIFIED_CLOSED"
+                         and len(accounts) == len(lineage.physical_accounts))
     request_ids = ({r.request_contract for r in rows.values()}
                    | {t.request_contract for t in tasks.values() if t.request_contract is not None}
                    | {s.request_contract for s in sources.values() if s.request_contract is not None})
@@ -113,8 +117,16 @@ def _join(base, metric):
                 bound = (source is not None and source_request is not None
                          and source_request == origin.request_contract == row.request_contract
                          and row.source_span_id == origin.financial_span_id)
-                status = (("BOUND_PHYSICAL_TASK" if task is origin else "BOUND_REUSED_TASK_READ")
-                          if bound else "UNRESOLVED_FINANCIAL_SOURCE_REQUEST")
+                if not bound:
+                    status = "UNRESOLVED_FINANCIAL_SOURCE_REQUEST"
+                elif (verified_accounts and row.capture_complete
+                      and accounts.get(row.invocation) == PhysicalAccount(
+                          row.invocation, row.source_span_id, origin.id, row.request_contract,
+                          row.outcome, row.exception_type, row.capture_complete,
+                          row.capture_error_type, row.cleanup_error_type)):
+                    status = "BOUND_PHYSICAL_TASK" if task is origin else "BOUND_REUSED_TASK_READ"
+                else:
+                    status = "UNRESOLVED_NATIVE_CUSTODY"
             else:
                 status = "BOUND_TASK_NO_NATIVE_CUSTODY"
         _metric_parent(record, context, ancestors, origin_id, earlier)

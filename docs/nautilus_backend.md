@@ -131,6 +131,30 @@ Scope:
 - account, orders, fills, and positions reports converted to
   `BacktestResultV2`.
 
+Package and portfolio inputs use one market tape per canonical Binance
+perpetual. A single alias such as `BTC` is supported. Supplying both
+`BTC` and `BTCUSDT-PERP.BINANCE` in the same universe raises at
+admission. Structured brackets and DCA plans scope their OCO group to the
+instrument and package. Distinct instruments can therefore reuse a plan's
+default ID and retain independent entry and exit receipts.
+
+For a bracket with a resting limit or triggered entry, select
+`NautilusCandleExecutionV1` or `NautilusCandleExecutionV2` with explicit
+opening clocks and an OHLC or OLHC path. The vertex owner activates
+protection from actual parent fills. The legacy package adapter rejects this
+bracket before starting Nautilus, including requests with legacy depth
+preflight. The native fee, quote and fill clocks remain visible in the typed
+profile's reports.
+Legacy MARKET brackets activate each exit after a committed fill of its
+declared parent, including legs admitted by depth preflight. At submission,
+an exit is bounded by its parent's remaining actual fill even when
+`reduce_only_exits=False`. Immediate exits also respect the current opposite
+position. IOC can submit the smaller eligible quantity. FOK requires its
+whole requested quantity. Refusal receipts identify the submission clock
+and the quantity where applicable. The package order map links submitted
+legs to native client order IDs and records `native_submitted_quantity`
+alongside the prepared `native_lot_quantity`.
+
 Report bundle:
 
 - `export_nautilus_report_bundle(...)` writes a self-contained evidence folder
@@ -160,6 +184,20 @@ PYTHONPATH=/root/bobby/pool_alpha poetry run python3 \
   --include-nautilus \
   --rows 96
 ```
+
+Close-bar basis and stat-arb validation require an explicit
+`ArbExecutionPolicy(kind="best_effort")`. The adapter submits each leg
+independently. Atomic package requests return
+`NAUTILUS_PACKAGE_EXECUTION_UNSUPPORTED` before execution. Use the native
+package owner for an all-or-none simulation.
+
+Close-bar portfolio validation applies requested quantity grids and minimum
+opening order sizes at the observed close. The lot grid must be compatible
+with the native instrument. Nonzero or explicitly scheduled funding on this
+route returns `NAUTILUS_PORTFOLIO_FUNDING_UNSUPPORTED`. Native portfolio
+routes support their documented funding profiles. The report records the
+applied instrument maker/taker fees and preserves requested generic fees
+separately, including on the V1 and V2 candle routes.
 
 Phase 15A exports representative stakeholder bundles for:
 
@@ -204,10 +242,18 @@ Parity audit:
 - `summarize_native_nautilus_parity_report(...)` returns compact max-diff and
   pass/fail diagnostics for stakeholder review.
 - `build_nautilus_depth_parity_summary(result)` summarizes optional preflight
-  depth diagnostics versus the submitted Nautilus package counts.
+  depth diagnostics versus submitted Nautilus orders and committed executions.
 - `build_nautilus_depth_execution_report(result)` returns row-level depth
   fill-price / quantity versus Nautilus fill-price / quantity comparison for
-  package workflows.
+  package workflows. It links the preflight row to the native client order ID
+  and aggregates partial receipts by that ID. Missing and extra executions,
+  wrong instruments or sides, and clock mismatches fail the comparison.
+  Archives require a unique symbol, side and clock when native IDs are absent.
+  Ambiguous or incomplete receipts report `insufficient_evidence`.
+  A fill above the recorded native submission or a partial FOK receipt reports
+  `quantity_diff` when the requested quantity is available.
+  Deferred orders with no preflight fill projection report
+  `native_lifecycle_unmodeled`; the row still carries its actual receipts.
 - The table includes requested quantity/price, fill price, fee, position after
   fill, equity and diffs.
 - Use this report to make native-vs-Nautilus differences visible during
@@ -257,6 +303,89 @@ preflight.order_report
 preflight.package_report
 preflight.orders  # accepted / adjusted orders
 ```
+
+Participation is a gross quantity budget shared by orders for the same
+symbol and effective bar, including opposite sides. The preflight compares
+declared decimal quantities and tracks their consumption across each
+transaction. FOK requires the full requested quantity through conversion to
+the public float quantity. A request that loses quantity at conversion is
+rejected. Rejected orders and rolled-back groups leave the budget available
+to subsequent orders.
+
+The standalone preflight projects the effective bar. In the legacy Nautilus
+package endpoints, conditional GTC orders are submitted at their effective
+time and kept by Nautilus through later bars. The first scheduled IOC/FOK
+bracket exit starts native-time capacity checks for immediate orders on that
+instrument, including unrelated orders at the same clock. The depth report
+marks delegated rows `native_lifecycle`. At the effective bar, modeled
+volume, queue and synthetic book limits bound submission on the native lot
+lattice. Actual fills consume gross participation across both directions and
+synthetic depth on the executed side. An unfilled or denied IOC/FOK leaves
+capacity available at that clock. The first actual exit fill cancels its
+sibling. Nautilus supplies the execution price, fill quantity, fee and time.
+Orders that share an active native-time depth budget must go through a common
+package preflight. The adapter verifies the admitted roster and observed
+OHLCV at the shared clocks before starting Nautilus. Re-run preflight from
+the original intents when composing the roster or changing one of those bars.
+A projected conditional IOC/FOK must terminate at its
+effective bar, including a stop whose prior wick gave it modeled eligibility.
+Direct standalone stops use the native trigger and TIF contract.
+
+Legacy resting orders require OHLCV depth with zero queue ahead. With a
+participation rate, a gross bound of eligible requests must fit every bar
+where the resting orders can execute. The bound uses requested quantity and
+observed bar volume. The adapter repeats the bound with the native lot
+quantities before creating the engine, including both sides. A projected
+effective-bar fill is floored to a whole lot within its approved quantity.
+The gross participation check compares the declared decimal quantities
+and volume limit, including equality at the cap.
+Requests that require binding capacity, a synthetic book or queue ahead for
+resting orders raise before the legacy engine starts. Use the explicit
+`NautilusCandleExecutionV2` profile with vertex liquidity for supported
+resting depth and partial fills. IOC/FOK and the standalone stress helper
+keep their existing effective-bar scope.
+
+Legacy reduce-only MARKET and LIMIT FOK orders require the full original
+lot quantity in the actual native position at submission. An earlier fill
+at the same clock updates the available position. An adapter refusal records
+the requested and eligible quantities and the submission clock in
+`nautilus_order_refusals`. Conditional reduce-only FOK on this legacy path
+requires trigger-time authority and raises before the engine starts.
+
+Candle V1/V2 check the complete reduce-only MARKET or LIMIT FOK quantity
+on the native lot lattice against actual strategy inventory at submission.
+An insufficient request produces a lifecycle refusal with both quantities.
+Conditional reduce-only FOK requires trigger-time inventory authority and
+is refused at admission. A replacement with invalid parent ownership, a
+cycle through waiting children, an elapsed GTD deadline, insufficient
+actual quantity for an immediately eligible reduce-only FOK, or a known
+owned-cycle refusal is rejected before requesting cancellation of the working
+order. Canceling the last entry of an unentered cycle can release its
+policy for a valid replacement. If a replacement waits for an independent
+parent, its reduce-only quantity is checked at actual activation. Valid
+revisions use the native cancel acknowledgment before submission of the
+replacement.
+
+The all-or-none preflight keeps a package together across latency. Every
+leg must have the same effective timestamp and full modeled capacity
+before the package is submitted to Nautilus. At the same effective time,
+all-or-none groups are evaluated before standalone orders. When a group
+shares a native-time depth clock with a bracket, committed group fills
+consume the same capacity. The initial synthetic book for an admitted group
+comes from its preflight, including when the first projected candidate is
+denied by native risk. Projected all-or-none reduce-only sizing requires
+inventory independent of that native-time route.
+
+The preflight requires a positive finite price for each observation it
+uses. When partial fills are disabled, a reduce-only order must have
+liquidity for the entire executable quantity after applying its position cap.
+
+The synthetic book shares each price level across orders on the same
+symbol, side and effective bar. Queue ahead consumes the initial book
+once. With no explicit base depth, the first accepted order supplies the
+base quantity for that side. A rejected FOK or rolled-back group leaves
+the book available at its prior quantities. Each new bar starts with a
+fresh modeled book.
 
 Synthetic book stress:
 

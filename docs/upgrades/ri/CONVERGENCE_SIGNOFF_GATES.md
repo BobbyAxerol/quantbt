@@ -204,3 +204,164 @@ giữ điều kiện theo từng owner. RI-10 production là
 Biên nhận hợp nhất sau khi RC đạt có SHA-256
 `96d820b5a5a0c2a65f4eec06461686f81f829693efb16d82d480e48f337ff0a1`.
 [Exit NEXT-01–05](../../../upgrade/implement.md#next-01-05-qualification-exit)
+
+### NEXT-07 · Exact candidate and claim scope
+
+The successor intake matches all 29 Step 58 rows to the existing guide
+lines and owners. The hosted technical attachments for #01, #11, #12,
+#19, #27, #28 and #29 remain available on their pinned candidate.
+The current candidate needs those attachments on its own hosted run when
+the row applies. Scoped local rows cover receipt cutoff, native cash,
+archive membership, funding vintage, and detached expiry/correction through
+the RI/APF readers. The V11-01 readback scope adopted in B4 remains the
+reference for the four native cases and five no-native preflight refusals.
+[Exact V11-01 IDs](convergence-a198-v11-01-rebind.json) ·
+[Unified plan](../../../upgrade/implement.md#next-07-debt-closure)
+
+Original A01/A04/A06 and Regime Lab keep the B7 modeled disposition with
+separate Original authority. The signed cash/FX, membership and archive
+claims retain the requirements of their own source. RI-10 production remains
+`PLAN_ONLY` pending the same-capital native pair and qualification by its
+portfolio owner. RI-F retains zero reads of protected outcomes and zero
+looks. Each release decision continues on its exact owner, profile and
+candidate. [Intake](convergence-int02-source-intake.json) ·
+[RI-F protocol](ri-confirmation-protocol.json)
+
+On the integrated runtime `d84ee04`, both installed core roles passed
+120 RI/APF selectors. Rebound V11-01 included all four exact native cases
+and five separate refusal cases that ran without importing native. Both
+restores read the older QMS revision chain and kept zero training rows
+after insufficient custody. Both read the older confirmation checkpoint
+as `EFFICIENT` when it carried complete support. Typed refusal and raw
+replay covered its predecessor with incomplete support. The seven current
+hosted attachments and 29 release decisions follow the existing register.
+[Exact local candidate](../../../upgrade/implement.md#next-07-debt-runtime)
+
+### NEXT-07 · Biên nhận pre-CI theo hàng Step 58
+
+Đối chiếu 29 hàng theo line của guide, owner và node đã chạy trên
+hai role 005 cùng ELF 007. Bổ sung direct 007 cho #10, #20 và #28
+theo đúng phạm vi thực chạy. Ví dụ Quick tổng hợp tạo cùng dossier
+từ SDK và CLI, export khớp từng byte. Reader APF V1 giữ archive và
+manifest ID, cutoff và số tiền cũ. Report mới thêm 12 field về clock
+availability. Report đã lưu có identity riêng. [Chi tiết migration](../q121-16/CONVERGENCE_B6_APPLICABILITY.md#next-07--đối-chiếu-trước-ci-trên-runtime-007) ·
+Roster, nguồn và obligation mỗi hàng được lưu ở
+`.maturin/next-07/pre-ci-work/evidence/pre-ci-profile-readback.json`,
+SHA-256 `072e0118bf2f43a2e5928324f67b30069787234b5423fd84be846220335be320`.
+
+| Hàng chờ đính kỹ thuật | Phần kiểm trên ứng viên hosted |
+| --- | --- |
+| 01 | Checkout SHA/tree, parity source/package và clean native/core ABI. Đính V11-01 theo roster thực tế. |
+| 11 | Native trên ba phiên bản CPython, ELF/wheel đã ghim, restore và refusal đã chạy trên predecessor. |
+| 12 | Core và Native đủ matrix trên cùng pin, gồm kiểm 268 ID archive mỗi job Core. |
+| 19 | Canonical native package và delayed BAR receipt vào APF/Quick. Ghim native cash, FX, membership và cutoff đúng fixture. |
+| 27 | Provider-vintage, budget, chunk/resume, cache và cold checkpoint theo job/selector lưu trong hosted. |
+| 28 | Quick/Research/Forward/APF qua route và transport có trong roster, cùng exact installed wheel/sdist. |
+| 29 | Đối chiếu 216 requirements và 64 dispositions, artifact/rollback và RC cho scope được phê duyệt. |
+
+Bảy biên nhận hosted lịch sử vẫn gắn SHA/tree `c79f776`. Các hàng
+còn lại dùng đúng receipt kỹ thuật và điều kiện owner tương ứng.
+Tất cả 29 signoff phát hành giữ `OPEN`. RI-10 production giữ
+`PLAN_ONLY`, RI-F giữ zero protected looks và zero outcomes.
+[Quyền Original và Step 58](#next-07--exact-candidate-and-claim-scope)
+
+### NEXT-07 · Nghiệm thu lại RI trên release wheel
+
+Checkout `e9a87f2`, tree `60319306047bbeb5ae04241e0fb37b17eb866c23`,
+dùng runtime release `c579f71`. Hai core wheel cùng SHA-256 `118b0fcc9…`,
+native wheel `5a27eaa4…`, ELF `6b09a681…`. Mỗi vai trò đạt 28 ca
+RI, provider, archive và native slot. Trong đó có bốn ID native V11-01.
+Năm ca V11-01 còn lại chạy trong tiến trình riêng và chứng minh không
+nạp native. Bản thử local của chính CI runner đạt 21 ca `ri-readback`
+và năm ca `ri-preflight` trên mỗi vai trò. Hai lượt có JUnit, node ID
+và import origin riêng. Receipt và ánh xạ 29 hàng nằm ở
+`.maturin/next-07/ri-rebind-e9a87f2/step58-technical-rebind.json`,
+SHA-256 `25a294963758a78b2ecdb8ffd746b89e9b5929b13fdb48c0b10cd07588428cbd`.
+[Register Step 58](ri-full-closure-p12-review-register-145-native-lifecycle.json) ·
+[Native CPython 3.12](../../../.github/workflows/native.yml#L164)
+
+| Step 58 | Bằng chứng cục bộ và phần cần gắn sau khi hosted chạy đúng SHA/tree |
+| --- | --- |
+| 01 | Gắn Core source/package parity, Native ABI và roster V11-01 của hai role. Scope adoption hiện có là readback. Active migration vẫn theo V11-31. |
+| 11 | Gắn wheel/ELF native của ba bản CPython, exact installed roles 3.12 và các ca restore thực chạy. Giữ rollback và performance theo profile của receipt tương ứng. |
+| 12 | Gắn sáu job Core/Native và xác minh 268 ID archive mỗi job Core. Review duyệt chạy và quyết định release theo cổng riêng. |
+| 19 | Gắn Quick cash, canonical package và BAR đến muộn từ `ri-readback`. Các ca synthetic kiểm native postings và cutoff. Actual cash/FX và census membership vẫn cần chứng từ owner. |
+| 27 | Gắn đúng job/selector cho provider vintage, budget, chunk và cold checkpoint. Tuple production và concurrency theo phạm vi đã rà. |
+| 28 | Gắn Quick/Research/Forward/API và APF CLI từ JUnit đã tuyển. Production transport và pilot giữ claim riêng. Bằng chứng installed QMS nếu áp dụng lấy từ workflow QMS riêng. |
+| 29 | Gắn tổng hợp Core/Native, exact artifact, rollback, 216 yêu cầu và 64 disposition. Registry ghim và biên nhận kỹ thuật cần quyết định owner trước release. |
+
+**RI-10 · #09, #17, #26.** Chạy lại đúng cặp tổng hợp
+`RI12-DEV-SLOT-122` thông qua native owner trên cả hai role.
+Bốn tệp đầu ra mỗi role khớp từng byte với lần OMA /122. Cùng vốn
+2.000, fee 0, horizon 25 và bảy origin. Chỉ cap đổi 2 → 1.
+Origin 20 hết hạn tại 21, báo tại 24 khi cap 2, và bị từ chối
+tại 2, báo tại 5 khi cap 1. Hai nhánh giữ fill giảm vị thế 10 lot
+nhận tại 14, kết thúc cash/NAV 2.000, vị thế 0. [Bằng chứng đã đăng ký](../oma/oma-12-ri-slot-and-q121-145-readback.json)
+
+Tám book Original đã có quyền đọc theo phạm vi lưu trữ, cùng
+opening 2.000 counts. Các book khác roster, horizon hoặc profile
+nên chưa có cặp production đủ điều kiện. `RI8-SLOT-PAIR` cần
+portfolio producer và Q121 account owner cung cấp hai arm dưới
+cùng source, opening account, horizon, fee, risk và protection,
+cùng opportunity census, revision chính sách, quyền và budget.
+Đối chứng theo origin giữ denied/missed/expired/partial, release,
+displacement và protective fill tại clock thực. RI-10 production
+giữ `PLAN_ONLY`; ALC-05 vẫn mở. [Tám book đã kiểm](ri-full-closure-p07-resources.md) ·
+[Đề xuất cặp và quyền cần xác nhận](ri-full-closure-p08-admission.md)
+
+**Authority.** INT-02 còn 0/4 manifest có grant hoặc disposition
+theo nguồn đã được chấp nhận. RI-F giữ 10 trường chưa được cấp,
+0 outcome đã đọc và 0 look đã ghi. Tiếp tục cổng first-look riêng
+sau khi xác nhận manifest, quyền, cutoff và reviewer theo protocol.
+Cả 29 quyết định phát hành giữ `OPEN`. [Intake](convergence-int02-source-intake.json) ·
+[Protocol](ri-confirmation-protocol.json) · [Step 58](ri-full-closure-p12-review-register-145-native-lifecycle.json)
+
+**Cleanup.** Một worker offline, dùng lại wheel đã ghim. Dọn đúng
+scratch sau khi kiểm file đang mở. Đo trên ổ đĩa ghi nhận thêm
+55.095.296 byte trống và 3.112 inode. Giữ log của lượt refusal đầu
+cùng kết quả lần chạy lại ghi JUnit riêng. Cleanup nằm trong
+`step58-technical-rebind.json` đã ghim ở trên.
+
+### NEXT-07 · Nghiệm thu RI trên ứng viên 74713d6
+
+Checkout `74713d6a4c0e315a2a2faef1261f441ab4211c84`, tree
+`5a9ae2478407924c4655f5ea1962eca2a3482308`. Lượt installed
+CPython 3.12 đạt 829 ID trên mỗi core role. Trong đó có 21
+`ri-readback` và 5 `ri-preflight` mỗi role. Guard preflight
+xác nhận zero import native. Readback kiểm late receipt, committed
+cash, provider vintage, cold checkpoint, membership và archive
+qua API/CLI trong fixture đã ghim. Cả hai vai trò dùng ELF
+`f92fc00561d9d181fa8a3647a4b23ae072524aae920fb67e57a55f8fb5c84a47`.
+Receipt `qualification.json` có SHA-256
+`87d7d3cab090e4165bdd70f82acbd9eac76f589f9b78d5c1e59525622657b328`.
+[Artifact và cleanup](../../../upgrade/implement.md#next-07-debt-goal-local-exit).
+
+Bảy mục #01, #11, #12, #19, #27, #28 và #29 có binding local và
+tiếp tục chờ hosted joins khi áp dụng. Cả 29 release signoff vẫn
+`OPEN`. Cặp production cùng vốn, quyền Original, signed cash/FX,
+membership và archive thực giữ theo từng claim. RI-F có zero look.
+
+### Kiểm lại khả năng ghép Original cho RI-10
+
+Đối chiếu metadata đã cấp của tám sổ Original cho 28 cách ghép.
+Bốn cặp cùng horizon gồm một cặp ở 24 và ba cặp ở 31. Hai cặp
+static/stream giữ cùng kết quả kinh tế. Hai cặp còn lại thay đổi
+quyền mua bằng vốn vay. Các sổ có tám source hash riêng. Cặp dùng
+cho #09, #17 và #26 cần incumbent và challenger trên cùng
+opportunity census, profile, vốn, chi phí và clocks, với slot policy
+là biến can thiệp. `RI8-SLOT-PAIR` hiện là đề xuất chờ producer và
+custodian cấp phạm vi chạy. Quyền readback của sổ đã niêm phong vẫn
+áp dụng cho lifecycle và audit đã đăng ký.
+[Biên nhận tám sổ](ri-goal-p08-native-slot-readback.md) ·
+[Đăng ký cặp và quyền](ri-full-closure-p08-admission.md).
+
+### NEXT-07 · Readback sau khi sửa clock fixing BAR1M
+
+Trên runtime `cabb6ae`, mỗi core role đạt 21 ca RI readback và
+5 preflight. Lượt preflight giữ zero native import. Kiểm thêm APF
+đọc fill ở đúng receipt và funding episode qua cutoff và restore.
+ELF `3719d91d…` giữ cash booking tại seal và delivery sau source
+fixing đến muộn. Các kết quả này bổ sung bằng chứng local cho
+ứng viên. Bảy hàng hosted và 29 signoff giữ cổng tương ứng,
+cùng quyền Original và RI-F.
+[Roster và SHA/tree](../../../upgrade/implement.md#next-07-bar1m-fixing-receipt).

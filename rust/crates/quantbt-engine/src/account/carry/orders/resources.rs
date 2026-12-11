@@ -34,7 +34,7 @@ impl CarrySessionV1 {
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
         self.order_required_resources_at_prefix(
             order,
-            event,
+            (event.economic_at, event.available_at),
             prefix,
             ReservationProjectionV1::Ordinary,
         )
@@ -49,7 +49,7 @@ impl CarrySessionV1 {
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
         self.order_required_resources_at_prefix(
             order,
-            event,
+            (event.economic_at, event.available_at),
             corrections,
             ReservationProjectionV1::CorrectionGroup(batch_adjustments),
         )
@@ -63,16 +63,30 @@ impl CarrySessionV1 {
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
         self.order_required_resources_at_prefix(
             order,
-            event,
+            (event.economic_at, event.available_at),
             std::slice::from_ref(correction),
             ReservationProjectionV1::SpotReductionCorrection,
+        )
+    }
+
+    pub(super) fn order_required_resources_at(
+        &self,
+        order: &NativeOrderV1,
+        at: i64,
+        prefix: &[FinancialOperationV1],
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_at_prefix(
+            order,
+            (at, at),
+            prefix,
+            ReservationProjectionV1::Ordinary,
         )
     }
 
     fn order_required_resources_at_prefix(
         &self,
         order: &NativeOrderV1,
-        event: &CarryEventV1,
+        (economic_at, available_at): (i64, i64),
         prefix: &[FinancialOperationV1],
         projection: ReservationProjectionV1<'_>,
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
@@ -134,7 +148,8 @@ impl CarrySessionV1 {
         }
         let projected_position = match binding.kind {
             OrderInstrumentKindV1::Position { instrument } => {
-                let key = (order.place.account, instrument);
+                let side = self.hedge_order_side(order.place.order_id)?;
+                let key = position_key_v1(order.place.account, instrument, side)?;
                 let position = before
                     .positions
                     .iter()
@@ -146,12 +161,14 @@ impl CarrySessionV1 {
             }
             OrderInstrumentKindV1::Spot { .. } => None,
         };
-        let linear_close = match projected_position {
+        let futures_close = match projected_position {
             Some((instrument, position))
                 if self.mode == FinancialAdmissionV1::ModelProposal
                     && position.lots.signum() == -i64::from(order.place.side)
-                    && self.account.plan.instruments[instrument.0 as usize].product
-                        == FinancialProductV1::Linear =>
+                    && matches!(
+                        self.account.plan.instruments[instrument.0 as usize].product,
+                        FinancialProductV1::Linear | FinancialProductV1::Inverse
+                    ) =>
             {
                 let cash_ticks = if order.place.side == -1 {
                     self.lowest_sell_ticks(order, &binding)?
@@ -159,7 +176,7 @@ impl CarrySessionV1 {
                     ticks
                 };
                 let definition = &self.account.plan.instruments[instrument.0 as usize];
-                Some(linear::LinearCloseCashBound {
+                Some(linear::FuturesCloseCashBound {
                     definition,
                     position,
                     price: binding.price_quantum.amount(cash_ticks)?,
@@ -182,7 +199,14 @@ impl CarrySessionV1 {
         } else {
             binding.maximum_lots
         };
-        for role in [OrderLiquidityRoleV1::Maker, OrderLiquidityRoleV1::Taker] {
+        let roles: &[_] = if matches!(projection, ReservationProjectionV1::Ordinary)
+            && self.reserves_as_working_maker(order)?
+        {
+            &[OrderLiquidityRoleV1::Maker]
+        } else {
+            &[OrderLiquidityRoleV1::Maker, OrderLiquidityRoleV1::Taker]
+        };
+        for &role in roles {
             let math = crate::orders::execution_v1::financial::fill_math(
                 &binding,
                 role,
@@ -217,7 +241,14 @@ impl CarrySessionV1 {
             if lots == 0 {
                 continue;
             }
-            let fee_bounds = math.split_fee_debit_bounds(lots, price)?;
+            let fee_price = if math.inverse_notional {
+                binding
+                    .price_quantum
+                    .amount(self.inverse_fee_ticks(order, &binding)?)?
+            } else {
+                price
+            };
+            let fee_bounds = math.split_fee_debit_bounds(lots, fee_price)?;
             let mut op = crate::orders::execution_v1::financial::fill_operation(
                 &binding,
                 role,
@@ -231,13 +262,17 @@ impl CarrySessionV1 {
                     .next_operation
                     .checked_add((prefix.len() + prior.len()) as u64)
                     .ok_or(FinancialErrorV1::Overflow)?,
-                event.economic_at,
+                economic_at,
             )?;
-            op.available_at = event.available_at;
-            // Project linear settlement at the adverse eligible price.
+            self.bind_order_position_fill(order, &mut op)?;
+            op.available_at = available_at;
+            // Project futures settlement at its adverse eligible price.
             // Fees retain their independent upper price and split bound.
-            if let (Some(close), FinancialOperationKindV1::PositionFill { price, .. }) =
-                (&linear_close, &mut op.kind)
+            if let (
+                Some(close),
+                FinancialOperationKindV1::PositionFill { price, .. }
+                | FinancialOperationKindV1::PositionFillBySide { price, .. },
+            ) = (&futures_close, &mut op.kind)
             {
                 *price = close.price;
             }
@@ -274,7 +309,7 @@ impl CarrySessionV1 {
                 }
             }
             let mut spending = required_spending(&effects)?;
-            if let Some(close) = &linear_close {
+            if let Some(close) = &futures_close {
                 let correction = close.extra_for_partitions(lots)?;
                 if correction > 0 {
                     let currency = close.definition.settlement;
@@ -342,6 +377,39 @@ impl CarrySessionV1 {
             .collect())
     }
 
+    fn reserves_as_working_maker(&self, order: &NativeOrderV1) -> FinancialResult<bool> {
+        let Some(state) = self
+            .order_execution
+            .as_ref()
+            .filter(|state| state.liquidity.is_some())
+        else {
+            return Ok(false);
+        };
+        if order.place.tif != OrderTimeInForceV1::Gtc
+            || self.okx_derivative_credit_order(order)?.is_none()
+        {
+            return Ok(false);
+        }
+        if order.place.post_only {
+            return Ok(true);
+        }
+        if state.liquidity_arrivals.contains(&order.place.order_id) {
+            return Ok(false);
+        }
+        // A retaining amendment has the same priority as the installed
+        // revision. A new arrival or a replacement can still take at entry.
+        let id = i64::try_from(order.place.order_id)
+            .map_err(|_| FinancialErrorV1::InvalidInput("order ID"))?;
+        let installed = state
+            .aliases
+            .resolve(id)
+            .and_then(|handle| state.orders.get(handle))
+            .and_then(|old| old.lifecycle.current_revision());
+        Ok(installed
+            .zip(order.lifecycle.current_revision())
+            .is_some_and(|(old, next)| old.priority == next.priority))
+    }
+
     /// Release/re-reserve is one financial journal. Failed amendment therefore
     /// retains its original reserve and working revision in the live owner.
     pub(super) fn prepare_order_reservation(
@@ -369,6 +437,17 @@ impl CarrySessionV1 {
                     0,
                     event.available_at,
                 )?
+            } else if let Some(key) = self.okx_derivative_credit_order(new)? {
+                let available = self.okx_derivative_reservable(old, key)?;
+                required
+                    .into_iter()
+                    .filter_map(|mut amount| {
+                        if amount.currency == key.1 {
+                            amount.count = amount.count.min(available.max(0));
+                        }
+                        (amount.count > 0).then_some(amount)
+                    })
+                    .collect()
             } else {
                 required
             }

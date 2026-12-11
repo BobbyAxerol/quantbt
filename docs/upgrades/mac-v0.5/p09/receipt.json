@@ -1,0 +1,341 @@
+{
+  "schema": "qbt-mac-local-phase-receipt/v1",
+  "phase": "P09",
+  "status": "LOCAL_PASS_SCOPED",
+  "source_sha": "16af3e773394b7c02af683b77551974283d8507b",
+  "source_tree": "cdfcf31a65f796343914dc187663f5f0753c94a5",
+  "scope_id": "mac-v05-p00-d05872d",
+  "scope": {
+    "path": "docs/upgrades/mac-v0.5/p00/scope.json",
+    "sha256": "67b29abae6034bd79900a15b7aee1dca7e92ca2ae0127bedeba91265d6718e16",
+    "bytes": 180805
+  },
+  "artifact_manifest": ".maturin/mac-v05/gate-s/p09/candidate/artifacts.sha256",
+  "core_source_manifest": ".maturin/mac-v05/gate-s/p09/candidate/core-source.sha256",
+  "artifact_manifest_sha256": "ebf32fc0f32a259c907a0f193cb7b5f21835e9ba8395b5c284a6f20233726410",
+  "core_source_manifest_sha256": "2eac4d5f01b12149bb8ff7680516e62ce8f86b630736a27bf15ba4eb0bb7a2c0",
+  "sdist": {
+    "path": ".maturin/mac-v05/gate-s/p09/candidate/direct/quantbt_engine-1.3.0.tar.gz",
+    "sha256": "34d77591d480eb3613695b88d8b45dfeb23e8885e1a1d04fbb230ca5c446dc6a",
+    "bytes": 2377941
+  },
+  "branch_overlap": {
+    "dev": {
+      "branch_sha": "a4431380ba149809d16e29bfc78ece0707d5a137",
+      "start_branch_sha": "a4431380ba149809d16e29bfc78ece0707d5a137",
+      "common_ancestor": "a4431380ba149809d16e29bfc78ece0707d5a137",
+      "overlap": []
+    },
+    "feat/v1.2.1-economics-apf": {
+      "branch_sha": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+      "start_branch_sha": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+      "common_ancestor": "95d467914721b0887dee7b7c2bc7e8ccb8298007",
+      "overlap": []
+    },
+    "feat/regime-intelligence-v1.2": {
+      "branch_sha": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+      "start_branch_sha": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+      "common_ancestor": "30009583637c4f3cf89c252e0e8a3cbc9f5808f4",
+      "overlap": []
+    },
+    "feat/oma-institutional-simulation-v1.2": {
+      "branch_sha": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+      "start_branch_sha": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+      "common_ancestor": "26aaa56b7b255959d66ad6f214b5994dd6e8f61e",
+      "overlap": []
+    },
+    "integration/q121-ri-oma-convergence": {
+      "branch_sha": "b9909e2cda053617b0f2d1f83280894fb4d991f1",
+      "start_branch_sha": "b9909e2cda053617b0f2d1f83280894fb4d991f1",
+      "common_ancestor": "46b870ef8ac65e19ec2145403788625ebe210e9c",
+      "overlap": []
+    },
+    "feat/next-07-bar1m-cross-pool-delay": {
+      "branch_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "start_branch_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "common_ancestor": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "overlap": []
+    }
+  },
+  "resource_inventory": {
+    "path": ".maturin/mac-v05/gate-s/p09/inventory.json",
+    "sha256": "dac282fd98caec7597a57cece61548f025af6f781da9d1eb253db07aff78694c",
+    "bytes": 1231
+  },
+  "installed_roles": {
+    "direct": {
+      "binding": {
+        "core": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p09/scratch/final-direct/venv/lib/python3.12/site-packages/quantbt/__init__.py",
+          "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p09/candidate/direct/quantbt_engine-1.3.0-py3-none-any.whl",
+          "wheel_sha256": "b79f6a0e019a77dd871df23db13dcc4ca8ba405eacdcce3b9bce15fb2ea84b4b"
+        },
+        "native": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p09/scratch/final-direct/venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p09/candidate/direct/quantbt_native-0.4.5-cp312-cp312-linux_x86_64.whl",
+          "wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680"
+        }
+      },
+      "environment": {
+        "quantbt-engine": "1.3.0",
+        "quantbt-native": "0.4.5",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pytest": "9.1.1"
+      },
+      "unique_installed_cases": 177,
+      "total_case_executions": 177,
+      "groups": [
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-direct-seam.json",
+            "sha256": "0f12ca08a249ba13706677371308cbf8896c9eb91fc1e7bb66074e4bac8d1f94",
+            "bytes": 1778
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-direct-seam.xml",
+            "sha256": "90658985fd27c0f2f6074648979bc785ce9154f12e7bdc85c15131be0fb229b6",
+            "bytes": 2925
+          },
+          "cases": 20,
+          "input_sha256": {
+            "tests/test_mac_p09_native_reference.py": "cd95f8cb5597444d549c272bb44dadca24e4b84845276d2b18cc69d4564513bc",
+            "tests/test_mac_p09_session.py": "129625dd0b17560a15a96376bb2fa50a0d35e81dedd52694219e29c44ec14c30"
+          },
+          "selectors": [
+            "tests/test_mac_p09_native_reference.py",
+            "tests/test_mac_p09_session.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-direct-native-receipts.json",
+            "sha256": "764dafd824fb708742e28f0fc1a65277fa12d5ae58d68be235f70ed496e55315",
+            "bytes": 2733
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-direct-native-receipts.xml",
+            "sha256": "e8629d5616426617af2ff2d88b163c1df30fad0dfcd417893012c1726098bf06",
+            "bytes": 18980
+          },
+          "cases": 114,
+          "input_sha256": {
+            "tests/orders_q12108/test_public_account_receipts.py": "97d71664168205ca4e79c39492e8a6d1e38f550aa28105fed28c1bd294950047",
+            "tests/orders_q12108/test_public_financial_orders.py": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350",
+            "tests/q12116/test_financial_stream_binding.py": "7ae3bdb2ee733a1660e32ec1935e6b1b192d1e5eb81680458dea041c06cdab81",
+            "tests/q12116/test_funding_clock_and_identity.py": "df6e1d615f9f1bb617b05ff80c31cb5fe86a883220cc190f9c8325369952d9fa",
+            "tests/q12116/test_oma_dynamic_grid_ladder.py": "8c827564daa6235441c8714a772827c79b53444a8ce9bfd0fc7359b2c9565dd1",
+            "tests/q12116/test_oma_qualified_point_risk.py": "c57bf4ac3ead0e5059fb8711b947f03c3997c217f6f20b12a2e47018b55736ff",
+            "tests/q12116/test_physical_action_partial_cancel.py": "d473ea51bef6b4960931bedd21bd9f62f62f21073fd4757e6c80f47274795973"
+          },
+          "selectors": [
+            "tests/orders_q12108/test_public_financial_orders.py",
+            "tests/orders_q12108/test_public_account_receipts.py",
+            "tests/q12116/test_oma_qualified_point_risk.py",
+            "tests/q12116/test_oma_dynamic_grid_ladder.py",
+            "tests/q12116/test_funding_clock_and_identity.py",
+            "tests/q12116/test_physical_action_partial_cancel.py",
+            "tests/q12116/test_financial_stream_binding.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-direct-source-binding.json",
+            "sha256": "89025dc072cdf36d930c28d6712c27ca371f240e9b832c3d0247622c8200ff18",
+            "bytes": 1818
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-direct-source-binding.xml",
+            "sha256": "142b5eaddf595ec0b33821563a73532887b11ef6af5cdc0c3ce7d180cec604ac",
+            "bytes": 6936
+          },
+          "cases": 43,
+          "input_sha256": {
+            "tests/q121161/test_current_source.py": "9006add6c84ae9916001295e8d3b2a7b8541605097087e2e858dfdf2140ab31c",
+            "tests/test_portfolio_guard_current_qualification.py": "c6f46e8864069f3fad4f1ceaa61c8a46b1de0656ce08bf02a66accfe839af5f6"
+          },
+          "selectors": [
+            "tests/q121161/test_current_source.py",
+            "tests/test_portfolio_guard_current_qualification.py"
+          ]
+        }
+      ]
+    },
+    "rebuilt": {
+      "binding": {
+        "core": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p09/scratch/final-rebuilt/venv/lib/python3.12/site-packages/quantbt/__init__.py",
+          "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p09/candidate/rebuilt/quantbt_engine-1.3.0-py3-none-any.whl",
+          "wheel_sha256": "b79f6a0e019a77dd871df23db13dcc4ca8ba405eacdcce3b9bce15fb2ea84b4b"
+        },
+        "native": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p09/scratch/final-rebuilt/venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p09/candidate/direct/quantbt_native-0.4.5-cp312-cp312-linux_x86_64.whl",
+          "wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680"
+        }
+      },
+      "environment": {
+        "quantbt-engine": "1.3.0",
+        "quantbt-native": "0.4.5",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pytest": "9.1.1"
+      },
+      "unique_installed_cases": 177,
+      "total_case_executions": 177,
+      "groups": [
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-rebuilt-seam.json",
+            "sha256": "ce544279c392f6410f25007aecc37cbac07720bbd6b84ce525e65e4f48aadc5d",
+            "bytes": 1781
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-rebuilt-seam.xml",
+            "sha256": "51cb0392dec0f81a6edb6910fb586441778b0930c4d0270ef2f5d809e05a12df",
+            "bytes": 2925
+          },
+          "cases": 20,
+          "input_sha256": {
+            "tests/test_mac_p09_native_reference.py": "cd95f8cb5597444d549c272bb44dadca24e4b84845276d2b18cc69d4564513bc",
+            "tests/test_mac_p09_session.py": "129625dd0b17560a15a96376bb2fa50a0d35e81dedd52694219e29c44ec14c30"
+          },
+          "selectors": [
+            "tests/test_mac_p09_native_reference.py",
+            "tests/test_mac_p09_session.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-rebuilt-native-receipts.json",
+            "sha256": "cd2b57310c57a8a35d29b3d6baf1ad5c21b855b800086c0ec297ed603e4b1d89",
+            "bytes": 2736
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-rebuilt-native-receipts.xml",
+            "sha256": "ebb8dbb3d5bcd203cf7aa143067580d9f61ff20375ab5b0eac095c35b27f58d3",
+            "bytes": 18980
+          },
+          "cases": 114,
+          "input_sha256": {
+            "tests/orders_q12108/test_public_account_receipts.py": "97d71664168205ca4e79c39492e8a6d1e38f550aa28105fed28c1bd294950047",
+            "tests/orders_q12108/test_public_financial_orders.py": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350",
+            "tests/q12116/test_financial_stream_binding.py": "7ae3bdb2ee733a1660e32ec1935e6b1b192d1e5eb81680458dea041c06cdab81",
+            "tests/q12116/test_funding_clock_and_identity.py": "df6e1d615f9f1bb617b05ff80c31cb5fe86a883220cc190f9c8325369952d9fa",
+            "tests/q12116/test_oma_dynamic_grid_ladder.py": "8c827564daa6235441c8714a772827c79b53444a8ce9bfd0fc7359b2c9565dd1",
+            "tests/q12116/test_oma_qualified_point_risk.py": "c57bf4ac3ead0e5059fb8711b947f03c3997c217f6f20b12a2e47018b55736ff",
+            "tests/q12116/test_physical_action_partial_cancel.py": "d473ea51bef6b4960931bedd21bd9f62f62f21073fd4757e6c80f47274795973"
+          },
+          "selectors": [
+            "tests/orders_q12108/test_public_financial_orders.py",
+            "tests/orders_q12108/test_public_account_receipts.py",
+            "tests/q12116/test_oma_qualified_point_risk.py",
+            "tests/q12116/test_oma_dynamic_grid_ladder.py",
+            "tests/q12116/test_funding_clock_and_identity.py",
+            "tests/q12116/test_physical_action_partial_cancel.py",
+            "tests/q12116/test_financial_stream_binding.py"
+          ]
+        },
+        {
+          "report": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-rebuilt-source-binding.json",
+            "sha256": "44ceaddf2ee001f8fc290a7b6844d52290ae32364f8bc54150ee77851fff0b30",
+            "bytes": 1821
+          },
+          "junit": {
+            "path": ".maturin/mac-v05/gate-s/p09/final-rebuilt-source-binding.xml",
+            "sha256": "2da9bfa6aae28581c5fdc416769fdf9f07311b88ba42309fc7ddbcf2aa470e9a",
+            "bytes": 6936
+          },
+          "cases": 43,
+          "input_sha256": {
+            "tests/q121161/test_current_source.py": "9006add6c84ae9916001295e8d3b2a7b8541605097087e2e858dfdf2140ab31c",
+            "tests/test_portfolio_guard_current_qualification.py": "c6f46e8864069f3fad4f1ceaa61c8a46b1de0656ce08bf02a66accfe839af5f6"
+          },
+          "selectors": [
+            "tests/q121161/test_current_source.py",
+            "tests/test_portfolio_guard_current_qualification.py"
+          ]
+        }
+      ]
+    }
+  },
+  "gates": {
+    "MAC:P09-01:gate": {
+      "wp": "P09-01",
+      "oracle": "One authority per account, with a source-bound private seam and one-alpha standalone comparison.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "tests/test_mac_p09_native_reference.py",
+        "tests/test_mac_p09_session.py::test_single_alpha_matches_actual_standalone_per_receipt_and_recreates_state",
+        "docs/upgrades/mac-v0.5/p09/session_capability_matrix.csv"
+      ]
+    },
+    "MAC:P09-02:gate": {
+      "wp": "P09-02",
+      "oracle": "Unsupported backend, clock, slot, duplicate or untrusted component fails before changing account state.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "tests/test_mac_p09_session.py",
+        "SDK03-18 normalization, errors, registry and native plan binding on same artifact"
+      ]
+    },
+    "MAC:P09-03:gate": {
+      "wp": "P09-03",
+      "oracle": "Adapt only supported target/order/package intents at legal ingress and emit the underlying actual receipts.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "tests/test_mac_p09_session.py::test_preflight_owner_and_clock_failures_before_factory",
+        "tests/test_mac_p09_session.py::test_single_alpha_matches_actual_standalone_per_receipt_and_recreates_state",
+        "Exact order intent and receipt; target/package lowering disposition for this tuple"
+      ]
+    },
+    "MAC:P09-04:gate": {
+      "wp": "P09-04",
+      "oracle": "Views see delivered receipts and condition versions; resume binds parent/fingerprint and restores exact account state.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "tests/test_mac_p09_session.py::test_checkpoint_restores_pending_frontier_ownership_and_exact_native_ledger",
+        "tests/q12116/test_financial_stream_binding.py",
+        "tests/q12116/test_oma_qualified_point_risk.py"
+      ]
+    },
+    "MAC:P09-05:gate": {
+      "wp": "P09-05",
+      "oracle": "Typed standalone and private adapted run match actual timing, fills, fees, cash, outcome and reject trace.",
+      "result": "LOCAL_ECONOMIC_AND_GUARD_MATCH_SCOPE",
+      "binding": [
+        "tests/test_mac_p09_native_reference.py",
+        "tests/test_mac_p09_session.py::test_single_alpha_matches_actual_standalone_per_receipt_and_recreates_state",
+        "tests/test_mac_p09_session.py::test_future_executable_quote_change_cannot_change_received_prefix",
+        "tests/test_mac_p09_session.py::test_callback_failure_discards_staged_cancel_without_rewinding_actual_fill"
+      ]
+    }
+  },
+  "cleanup": {
+    "status": "PASS",
+    "source_sha": "16af3e773394b7c02af683b77551974283d8507b",
+    "source_tree": "cdfcf31a65f796343914dc187663f5f0753c94a5",
+    "before": {
+      "free_bytes": 559656001536,
+      "free_inodes": 81081401
+    },
+    "after": {
+      "free_bytes": 559798030336,
+      "free_inodes": 81089299
+    },
+    "gained_bytes": 142028800,
+    "gained_inodes": 7898,
+    "removed": [
+      ".maturin/mac-v05/gate-s/p09/scratch",
+      ".maturin/mac-v05/gate-s/p09/candidate/scratch"
+    ],
+    "retained_count": 82,
+    "retained_sha256": "346a73dfd3b4c8466efe27a08961433b79f32ad75722750b5804c849003a0b9c",
+    "requires_fresh_offline_install": true
+  }
+}

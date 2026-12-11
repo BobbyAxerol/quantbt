@@ -33,6 +33,12 @@ from .generated_native_event_contracts import (
 EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE = "event_lifecycle_v2_next_bar_close"
 EVENT_LIFECYCLE_V3_NEXT_OPEN = "event_lifecycle_v3_next_open"
 
+# Primitive row tags shared by the native chronology reader and event kernel.
+COMMAND_ACTION_REPLACE = 2
+ORDER_EVENT_REJECT = 7
+ORDER_STATUS_REJECTED = 3
+REJECT_FOK_INSUFFICIENT_QUANTITY = 15
+
 
 class CommandOutcome(IntEnum):
     ACCEPTED = COMMAND_OUTCOME_CODES["ACCEPTED"]

@@ -1,6 +1,7 @@
 //! Read-only full-value valuation. Missing/stale prices are not zero, and risk
 //! haircuts never mutate the economic ledger or its PnL.
 use super::{transaction::FinancialAccountV1, types::*};
+use crate::account::finite_sum::FiniteSum;
 use quantbt_domain::ids::{AccountId, CurrencyId, InstrumentId};
 use std::collections::BTreeMap;
 
@@ -107,8 +108,32 @@ impl FinancialAccountV1 {
         frame: &FinancialValuationFrameV1,
         cache: &mut FinancialValuationCacheV1,
     ) -> FinancialResult<FinancialValuationV1> {
+        self.value_with_ledger_frontier(frame, cache, frame.as_of)
+    }
+
+    pub(crate) fn value_on_modeled_bar(
+        &self,
+        frame: &FinancialValuationFrameV1,
+        seal_at: i64,
+    ) -> FinancialResult<FinancialValuationV1> {
+        if frame.as_of > seal_at {
+            return Err(FinancialErrorV1::InvalidInput(
+                "modeled valuation after seal",
+            ));
+        }
+        // The agenda installs facts in cursor order. Operations it executes can
+        // already carry the close clock while prices still use the cursor clock.
+        self.value_with_ledger_frontier(frame, &mut FinancialValuationCacheV1::default(), seal_at)
+    }
+
+    fn value_with_ledger_frontier(
+        &self,
+        frame: &FinancialValuationFrameV1,
+        cache: &mut FinancialValuationCacheV1,
+        ledger_through: i64,
+    ) -> FinancialResult<FinancialValuationV1> {
         let n = self.plan.currencies.len();
-        if self.last_available_at.is_some_and(|ts| ts > frame.as_of) {
+        if self.last_available_at.is_some_and(|ts| ts > ledger_through) {
             return Err(FinancialErrorV1::InvalidInput(
                 "valuation before committed knowledge frontier",
             ));
@@ -157,9 +182,9 @@ impl FinancialAccountV1 {
             .plan
             .accounts
             .iter()
-            .map(|id| (*id, Some(0.0)))
+            .map(|id| (*id, Some(FiniteSum::default())))
             .collect();
-        let mut collateral = 0.0;
+        let mut collateral = FiniteSum::default();
         let mut exposures = Vec::new();
         let mut positions = Vec::new();
         for (&key, &balance) in &self.state.balances {
@@ -229,21 +254,22 @@ impl FinancialAccountV1 {
                 values
             };
             add_account(&mut accounts, key.0, amounts.0)?;
-            collateral += amounts.1;
+            collateral.add(amounts.1)?;
         }
         for (&key, &position) in &self.state.positions {
             if position.lots == 0 {
                 continue;
             }
-            let definition = &self.plan.instruments[key.1.0 as usize];
+            let (_, instrument, _) = split_position_key_v1(key)?;
+            let definition = &self.plan.instruments[instrument.0 as usize];
             let quantity = decimal_float(definition.quantity_quantum.amount(position.lots)?)?;
             let multiplier = decimal_float(definition.multiplier)?;
             let mark = eligible(
-                frame.instrument_marks[key.1.0 as usize],
+                frame.instrument_marks[instrument.0 as usize],
                 frame.as_of,
-                FinancialValuationIssueV1::MissingMark(key.1),
-                FinancialValuationIssueV1::StaleMark(key.1),
-                FinancialValuationIssueV1::UnavailableMark(key.1),
+                FinancialValuationIssueV1::MissingMark(instrument),
+                FinancialValuationIssueV1::StaleMark(instrument),
+                FinancialValuationIssueV1::UnavailableMark(instrument),
                 &mut issues,
             );
             let currency = definition.settlement;
@@ -301,14 +327,22 @@ impl FinancialAccountV1 {
                 value
             };
             add_account(&mut accounts, key.0, value)?;
-            collateral += value;
+            collateral.add(value)?;
         }
-        let nav = accounts
-            .values()
-            .try_fold(0.0, |sum, value| value.map(|value| sum + value));
-        if nav.is_some_and(|v| !v.is_finite()) || !collateral.is_finite() {
-            return Err(FinancialErrorV1::Overflow);
-        }
+        let nav = if accounts.values().all(Option::is_some) {
+            let mut total = FiniteSum::default();
+            for value in accounts.values().copied().flatten() {
+                total.merge(value)?;
+            }
+            Some(total.value()?)
+        } else {
+            None
+        };
+        let collateral = collateral.value()?;
+        let accounts = accounts
+            .into_iter()
+            .map(|(id, value)| Ok((id, value.map(FiniteSum::value).transpose()?)))
+            .collect::<FinancialResult<_>>()?;
         Ok(FinancialValuationV1 {
             as_of: frame.as_of,
             reporting_currency: frame.reporting_currency,
@@ -345,7 +379,7 @@ fn eligible(
     Some(price)
 }
 fn add_account(
-    accounts: &mut BTreeMap<AccountId, Option<f64>>,
+    accounts: &mut BTreeMap<AccountId, Option<FiniteSum>>,
     account: AccountId,
     value: f64,
 ) -> FinancialResult<()> {
@@ -353,7 +387,7 @@ fn add_account(
         return Err(FinancialErrorV1::Overflow);
     }
     if let Some(Some(total)) = accounts.get_mut(&account) {
-        *total += value;
+        total.add(value)?;
     }
     Ok(())
 }

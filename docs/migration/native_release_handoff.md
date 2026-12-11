@@ -7,11 +7,11 @@ generated registry remains the executable source of truth.
 
 ## Current Candidate
 
-The release candidate is `quantbt-engine==1.3.0` with
-`quantbt-native==0.4.5`, native API 0.4 and core ABI 0.5. Its fresh staged,
-installed and public-index gates are recorded in
-[NEXT-06](../../upgrade/QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet).
-Use the published `1.2.1/0.4.4` pair for rollback. The
+The release candidate is `quantbt-engine==1.4.0` with
+`quantbt-native==0.4.6`, native API 0.4 and core ABI 0.5. The staged, installed
+and public-index gates are in the [MAC release plan](../upgrades/mac-v0.5/p14/pre_release_audit.md).
+Use the published `1.3.0/0.4.5` pair for rollback. The previous release scope is
+recorded in [NEXT-06](../../upgrade/QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet). The
 [Q121 acceptance report](../upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
 and [migration](../upgrades/q121-16/migration.md) preserve earlier evidence.
 CI, merge, tags, publication and default promotion require separate authority;

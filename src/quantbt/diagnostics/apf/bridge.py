@@ -37,7 +37,12 @@ class ExecutionEvidence:
             raise EvidenceError("bounded explicit event list required")
         seen = set()
         for row in d["events"]:
-            if set(row) != {"event_id","instrument_id","quantity_unit","economic_at_ns","available_at_ns","decision",*MEASURES}:
+            fields = {"event_id","instrument_id","quantity_unit","economic_at_ns","available_at_ns","decision",*MEASURES}
+            if "position_side" in row:
+                fields.add("position_side")
+                if type(row["position_side"]) is not str or row["position_side"] not in ("long", "short"):
+                    raise EvidenceError("explicit long or short position side required")
+            if set(row) != fields:
                 raise EvidenceError("exact discrepancy-event fields required; do not guess units")
             text(row["event_id"])
             text(row["instrument_id"])
@@ -89,6 +94,9 @@ def reconcile_execution(expected, observed, *, mode, asof_ns, stage_review=None)
         if x and y and (x["instrument_id"],x["quantity_unit"]) != (y["instrument_id"],y["quantity_unit"]):
             blockers.append("EVENT_INSTRUMENT_OR_QUANTITY_UNIT_MISMATCH")
             incompatible = incompatible_money | {"quantity", "fill_price"}
+        if x and y and x.get("position_side") != y.get("position_side"):
+            blockers.append("EVENT_POSITION_SIDE_MISMATCH")
+            incompatible = set(MEASURES)
         delta = {
             name: y[name] - x[name]
             if name not in incompatible and x and y and x[name] is not None and y[name] is not None else None

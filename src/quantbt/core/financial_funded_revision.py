@@ -105,10 +105,11 @@ def _entitled_owner(operations, boundary, account, instrument):
     return _lot_owner(effective,sequence,boundary,account,instrument)
 
 
-def _lot_owner(effective,sequence,boundary,account,instrument):
+def _lot_owner(effective,sequence,boundary,account,instrument,*,include_tick=False):
     """Shared integer lot/episode ownership, without financial valuation."""
     selected=sorted((op for op in effective.values() if op['account']==account
-        and op['instrument']==instrument and op['economic_at']<boundary['economic_at']),
+        and op['instrument']==instrument and (op['economic_at']<boundary['economic_at']
+            or include_tick and op['economic_at']==boundary['economic_at'])),
         key=lambda op:(op['economic_at'],sequence[op['operation_id']]))
     lots,owner=0,None
     for op in selected:

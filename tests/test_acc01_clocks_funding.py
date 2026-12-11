@@ -123,6 +123,19 @@ def test_f09_f16_clock_validation_is_strict_at_each_boundary(boundary, defect):
         index, message = index[[1, 0, 2]], "strictly increasing"
     else:
         index, message = index[:0], "empty|nonempty"
+    if boundary == "events" and defect == "empty":
+        tape = prepare_market_tape(
+            data=_frame(_clock()), symbols=["BTC"],
+            funding_event_timestamps=index, funding_event_rates=np.zeros(0),
+        )
+        np.testing.assert_array_equal(tape.funding_rates[:, 0], [0.0, 0.0, 0.0])
+        np.testing.assert_array_equal(tape.funding_event_mask, [False, False, False])
+        with pytest.raises(ValueError, match="length must match"):
+            prepare_market_tape(
+                data=_frame(_clock()), symbols=["BTC"],
+                funding_event_timestamps=index, funding_event_rates=[0.01],
+            )
+        return
     with pytest.raises(ValueError, match=message):
         if boundary == "result":
             NativeAccountingArrays.from_result(_result(index))

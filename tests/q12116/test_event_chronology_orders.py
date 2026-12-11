@@ -109,6 +109,19 @@ def test_missing_rows_and_crossed_command_spans_reject():
     with pytest.raises(ValueError,match="command spans"):decode(raw,command_count=2)
 
 
+def test_replace_disposition_keeps_input_row_with_later_matching_evidence():
+    raw = payload()
+    raw["command_dispositions"] = (
+        (0, 12, 2, ID + 1, ID, False, 15, 0, 2, 3),
+        (1, 13, 0, ID + 2, -1, True, 0, 0, 0, 1),
+    )
+    result = decode(raw, command_count=2, legacy_event_count=3)
+    assert result.command_dispositions == raw["command_dispositions"]
+    change(raw, "command_dispositions", 8, 0)
+    with pytest.raises(ValueError, match="non-overlapping command spans"):
+        decode(raw, command_count=2, legacy_event_count=3)
+
+
 @pytest.mark.parametrize("name",["active_orders","command_dispositions"])
 def test_row_width_never_falls_back_to_legacy_float_rows(name):
     raw=payload();raw[name]=(raw[name][0][:-1],)

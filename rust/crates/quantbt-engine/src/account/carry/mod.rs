@@ -15,7 +15,10 @@ mod math;
 mod modeled_authority;
 mod observations;
 mod orders;
-pub use orders::ModeledBarPathFillV1;
+pub use orders::{
+    CapitalResourceSnapshotV1, CapitalWorkingOrderResourceV1, ModeledBarFundingEpisodeV1,
+    ModeledBarFundingVisitV1, ModeledBarPathFillV1,
+};
 mod runtime;
 mod stream;
 mod transfers;
@@ -29,7 +32,8 @@ mod imported_fx_boundary;
 pub use imported_fx_boundary::ImportedFxBoundaryV1;
 mod imported_funding;
 pub use imported_funding::{
-    IMPORTED_FUNDING_SETUP_ID, ImportedFundingBoundaryV2, ImportedFundingHandoffV1,
+    IMPORTED_FUNDING_SETUP_ID, ImportedFundingBoundaryV2, ImportedFundingBoundaryV3,
+    ImportedFundingHandoffV1,
 };
 mod imported_opening_frontier;
 pub use imported_opening_frontier::validate_imported_opening_frontier;

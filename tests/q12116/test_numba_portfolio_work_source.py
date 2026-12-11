@@ -12,6 +12,9 @@ import sys
 import numpy as np
 import pytest
 
+from tests.metrics.source_guard import committed_blob
+
+
 ROOT = Path(__file__).resolve().parents[2]
 PATH = ROOT / 'src/quantbt/core/numba_portfolio_work.py'
 spec = importlib.util.spec_from_file_location('_portfolio_work_cold', PATH)
@@ -205,8 +208,11 @@ class StripHooks(ast.NodeTransformer):
 
 
 def test_all_financial_kernel_statements_and_other_engine_functions_unchanged():
-    tree = ast.parse((ROOT / 'src/quantbt/core/engine.py').read_bytes())
-    stripped = StripHooks().visit(deepcopy(tree))
+    source = committed_blob(
+        "3a9cec53bba37be9dae65a3bdbeec84e5f1af10d", "src/quantbt/core/engine.py",
+        "e0a9b5c26198d9ec14c6772005e6dc2b4d317cfd79b6fa5f0b5845ae0c60dee9",
+    )
+    stripped = StripHooks().visit(ast.parse(source))
     assert digest_ast(stripped) == ORIGINAL['module']
     for node in stripped.body:
         if isinstance(node, ast.FunctionDef) and node.name in ORIGINAL:

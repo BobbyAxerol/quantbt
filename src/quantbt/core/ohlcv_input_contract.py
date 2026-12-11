@@ -1,18 +1,25 @@
 """Reject execution inputs a public bar route cannot consume."""
 from collections.abc import Mapping
 
-_SIGNAL=frozenset(('signal','signal_col'))
-_BRACKET=_SIGNAL | {'intent','intent_cols','session_tape','funding_event_timestamps','funding_event_rates'}
-_CONSUMED={
-    **dict.fromkeys(('single_signal','pct_equity','signal_notional','dca_ladder','nautilus_validation'),_SIGNAL),
-    'portfolio':frozenset(('positions',)),
-    'orders':frozenset(('orders','order_commands')),
-    'native_event_strategy':frozenset(('strategy',)),
-    **dict.fromkeys(('intrabar_bracket_reference','intrabar_bracket','intrabar_bracket_rust'),_BRACKET),
-    **dict.fromkeys(('native_event_dca_grid','native_event_bracket_orders','nautilus_dca_grid','nautilus_bracket_orders'),frozenset()),
-    'fill_replay':frozenset(('fill_replay','funding_replay')),
-    'basket':_SIGNAL | {'basket'},'arbitrage':_SIGNAL | {'hedge_ratios'},
-    'walk_forward':_SIGNAL | {'positions','hedge_ratios'},
+_SIGNAL = frozenset(("signal", "signal_col"))
+_BAR_CONTEXT = frozenset(("datetime_index", "symbols"))
+_PRICE_MAPS = frozenset(("closes", "highs", "lows"))
+_SINGLE = _SIGNAL | _BAR_CONTEXT
+_BRACKET = _SINGLE | {"intent", "intent_cols", "session_tape", "funding_event_timestamps", "funding_event_rates"}
+_CONSUMED = {
+    **dict.fromkeys(("single_signal", "pct_equity", "signal_notional", "dca_ladder", "nautilus_validation"), _SINGLE),
+    "portfolio": _BAR_CONTEXT | _PRICE_MAPS | {"positions"},
+    "orders": _BAR_CONTEXT | {"orders", "order_commands", "prepared_market", "prepared_instruments"},
+    "native_event_strategy": _BAR_CONTEXT | {"strategy"},
+    **dict.fromkeys(("intrabar_bracket_reference", "intrabar_bracket", "intrabar_bracket_rust"), _BRACKET),
+    **dict.fromkeys(("native_event_dca_grid", "native_event_bracket_orders", "nautilus_dca_grid",
+                     "nautilus_bracket_orders"), _BAR_CONTEXT),
+    "fill_replay": _BAR_CONTEXT | {"fill_replay", "funding_replay"},
+    "basket": _SINGLE | _PRICE_MAPS | {"basket"},
+    "arbitrage": _SINGLE | _PRICE_MAPS | {"hedge_ratios"},
+    "walk_forward": _SINGLE | _PRICE_MAPS | {"positions", "hedge_ratios", "params", "param_ranges"},
+    "options": frozenset({"chain", "instruments", "packages", "strategy_run", "underlying", "hedge_policy",
+                          "net_option_delta", "settlement_events", "conversion_rates", "prepared_cache"}),
 }
 _CLOSE_TARGETS=frozenset(('portfolio','single_signal','pct_equity','signal_notional','dca_ladder','nautilus_validation'))
 _INTRABAR_ROLES=frozenset(('entry_signal','signal','entry_side','entry_size','stop_value',

@@ -84,12 +84,19 @@ def test_protective_stop_can_release_locked_margin(kind):
     assert result.equity.iloc[-1]==pytest.approx(18084.04)
 
 
-@pytest.mark.parametrize('compiled',[False,True])
+@pytest.mark.parametrize("compiled", [False, True])
 def test_insolvent_fee_and_reversal_do_not_receive_a_reduction_exemption(compiled):
-    check=_event_margin_allows_fill if compiled else _event_margin_allows_fill.py_func
-    assert not check(True,-190.,190.,1.,20900.,8.36,110.,110.,1.,8.36)
-    assert not check(True,-190.,300.,18092.4,20900.,13.2,110.,110.,1.,13.2)
-    assert check(True,-190.,10.,18092.4,20900.,.44,110.,110.,1.,.44)
+    check = _event_margin_allows_fill if compiled else _event_margin_allows_fill.py_func
+    account = AccountConfig(initial_capital=20_000.0, leverage=1.0)
+    short_notional = 190.0 * 110.0
+    position = dict(
+        reduce_only=True, current=-190.0, current_initial_margin=short_notional / account.leverage,
+        close=110.0, exec_price=110.0, contract_size=1.0,
+        maintenance=short_notional * account.maintenance_ratio, maint_ratio=account.maintenance_ratio,
+    )
+    assert not check(delta=190.0, equity=1.0, required=8.36, fee_cost=8.36, **position)
+    assert not check(delta=300.0, equity=18_092.4, required=13.2, fee_cost=13.2, **position)
+    assert check(delta=10.0, equity=18_092.4, required=0.44, fee_cost=0.44, **position)
 
 
 def test_numba_python_and_rust_account_paths_match():

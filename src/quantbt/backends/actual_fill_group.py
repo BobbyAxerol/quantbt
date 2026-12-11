@@ -23,16 +23,22 @@ def _release_inactive(owner):
             del owner.actual_fill_groups[symbol]
 
 
-def admits_place(owner,command,*,commit=False):
+def admits_place(owner,command,*,commit=False,retiring=None):
     """Read/validate before mutation; commit a lease only after parent admission."""
-    _release_inactive(owner)
-    if command.oco_group_id and any(owner._is_pending(s) and
+    if retiring is None:
+        _release_inactive(owner)
+    if command.oco_group_id and any(s is not retiring and owner._is_pending(s) and
             s.command.oco_group_id==command.oco_group_id and
             (s.command.symbol,s.command.group_id)!=(command.symbol,command.group_id) and
             (s.command.actual_fill_group is not None or command.actual_fill_group is not None)
             for s in owner.pending):
         return False
     lease=owner.actual_fill_groups.get(command.symbol)
+    if retiring is not None and lease is not None and lease.quantity == 0 and not any(
+        s is not retiring and owner._is_pending(s) and s.command.symbol == command.symbol
+        and s.command.group_id == lease.group_id for s in owner.pending
+    ):
+        lease = None
     policy=command.actual_fill_group
     if lease is not None:
         return (command.group_id==lease.group_id and policy==lease.policy
@@ -40,7 +46,7 @@ def admits_place(owner,command,*,commit=False):
     if policy is None:
         return True
     column=owner.symbol_to_col[command.symbol]
-    if (command.reduce_only or owner.current_pos[column]!=0 or any(owner._is_pending(s)
+    if (command.reduce_only or owner.current_pos[column]!=0 or any(s is not retiring and owner._is_pending(s)
             and s.command.symbol==command.symbol for s in owner.pending)):
         return False
     if commit:

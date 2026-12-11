@@ -54,6 +54,15 @@ not assigned current/future quantities. Funding entitlement is captured on actua
 inventory at its declared boundary. Boundary-first and explicit causal/source
 ordering come from Q121-03; an after-fill snapshot uses a later logical microstep
 or a declared cause. Raw list insertion order is not an entitlement policy.
+When a fixing is published late and names a cause at its economic timestamp
+in the stream's dispatch history, its position history uses the proved
+prefix through that cause. Stream restore retains the dispatch history and
+the booked entitlement. A missing causal frontier rejects the fixing.
+Uncaused historical fixings keep the boundary-first rule. A detached owner's
+funding custody records retain the prior position history. A pending fixing
+with a verified same-clock cause carries the lots and the original dispatch
+anchor in its sealed handoff. A historical handoff missing the causal proof
+refuses that fixing before it creates an entitlement.
 
 Terms become effective when known in this initial borrow profile. Late revised
 terms and forward-announcement activation are not silently backfilled. They
@@ -78,7 +87,16 @@ Rate strings are decimal fractions, not percentages. Supported laws:
 - `nominal_apr`: the same exact rational law with an explicit annual day-count
   denominator; it is not a universal APR/8760 convention.
 - `effective_apy`: `(1 + APY) ** (elapsed_ns / declared_year_ns) - 1`, under the
-  declared binary exponentiation/quantum booking boundary, not simple APR.
+  binary exponentiation and quantum booking policy. The kernel evaluates the
+  equivalent `expm1(log1p(APY) * elapsed_ns / declared_year_ns)` to preserve
+  small growth until booking. The exact ratio path reduces a full period
+  to the declared rate and handles other rational powers within checked
+  integer bounds. When the powers on each side of a quantum boundary fit
+  in unsigned 128-bit integers, the kernel can compare their ratios using
+  integer quotients and remainders even if cross multiplication overflows.
+  Irrational growth is off-grid in `exact` mode. Rounded cases outside
+  the checked proof range use the binary booking policy.
+  Checkpointed interest keeps its posted value.
 
 Rates, free quota, capacity, grace, freshness and an optional per-accrual-event
 minimum are explicit. Positive eligible accrual may be raised to that minimum;
@@ -110,10 +128,24 @@ reference_price * final_decimal_rate`, rounded in the settlement currency. The
 entitlement stores actual lots and requested lots separately. A later fill,
 predicted rate or final target cannot rewrite that snapshot.
 
-`FundingEstimate` does not pay. `FundingPayment` consumes its entitlement once.
-`FundingCorrection` identifies the original payment and advances its revision;
-it appends only corrected-minus-old cash at the new frontier. Original trace and
-source references remain. The policy ID is
+`FundingEstimate` records an observation. `FundingPayment` consumes its entitlement
+once, with an economic clock at or after the fixing. A regular fixing is tied
+to the native account, instrument, physical side and timestamp. A distinct Net
+snapshot at the same tick must cite a same-instrument position change to prove
+its own cutoff. Exact retransmissions keep their existing identity. A second ID
+for the same fixing is rejected. A sealed handoff retains original fixing clocks for
+unpaid entitlements first and for paid entitlements within the audit budget.
+Adding a fixing at or before the predecessor seal requires proof of prior
+fixing clocks for the same account and instrument. A detached V6 owner
+requires the bill's economic clock to fall within its physical lifetime.
+Availability and client receipt clocks can follow the bill's economic clock.
+`FundingCorrection` identifies the original payment and advances its revision.
+Its economic clock must be at or after the original payment and within the
+physical owner lifetime for a detached V6 owner. It appends only corrected-minus-old
+cash at the new frontier. Original trace and source references remain. Outcome
+readback uses the original native dispatch and the optional
+`financial_funding_fixing_anchors_v1` evidence for late same-tick fixings.
+Archives lacking the required order evidence report unavailable. The policy ID is
 `retain_observed_entitlement_v1`: historical fill corrections do not silently
 recompute the already-observed entitlement. Recomputing entitlements from restated
 holdings requires a different approved policy. No strategy/RNG/matcher replay is

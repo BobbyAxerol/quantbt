@@ -5,6 +5,7 @@ use super::{
     metadata::event_times,
     modeled_path_execution::{ModeledProtectionFillV1, limit_touch_from},
     modeled_path_suffix::Source,
+    risk::OrderRiskClocks,
     scheduling::ModeledProtectionCommandPhase,
 };
 use crate::{
@@ -21,11 +22,12 @@ pub(super) fn valid_modeled_protection(
     symbol: u32,
     account: AccountId,
     end: i64,
+    allow_short: bool,
 ) -> bool {
     owner.locus == AlgorithmLocusV1::Native
         && owner.template.symbol == symbol
         && owner.template.account == account
-        && owner.template.side == 1
+        && (owner.template.side == 1 || (allow_short && owner.template.side == -1))
         && matches!(owner.template.style, OrderStyleV1::Limit { .. })
         && matches!(owner.template.demand, OrderDemandV1::Lots(_))
         && owner.template.tif == OrderTimeInForceV1::Gtc
@@ -43,7 +45,7 @@ pub(super) fn valid_modeled_protection(
 
 impl OrderExecutionStateV1 {
     pub(super) fn modeled_path_protection_enabled(&self) -> bool {
-        self.algorithms.len() == 1
+        !self.algorithms.is_empty()
             && self
                 .liquidity
                 .as_ref()
@@ -68,19 +70,27 @@ fn after(cursor: BarPathCursor) -> BarPathBoundary {
 }
 
 impl CarrySessionV1 {
-    fn protection_owner(&self) -> FinancialResult<&AlgorithmStateV1> {
+    pub(super) fn protection_owner_for_order(
+        &self,
+        order_id: u64,
+    ) -> FinancialResult<&AlgorithmStateV1> {
         let order = self.order_execution.as_ref().ok_or(SCOPE)?;
         if !order.modeled_path_protection_enabled() {
             return Err(SCOPE);
         }
-        order.algorithms.values().next().ok_or(SCOPE)
+        order
+            .algorithms
+            .values()
+            .find(|owner| owner.owns_order(order_id))
+            .ok_or(SCOPE)
     }
 
     pub(super) fn modeled_protection_deadline_wake(&self, event: &CarryEventV1) -> bool {
         matches!(event.action, CarryActionV1::Order(OrderActionV1::AlgorithmWake {
             policy_id, locus: AlgorithmLocusV1::Native,
-        }) if self.protection_owner().is_ok_and(|owner| {
-            owner.spec().policy_id == policy_id && owner.spec().deadline_at == event.available_at
+        }) if self.order_execution.as_ref().is_some_and(|order| {
+            order.modeled_path_protection_enabled() && order.algorithms.get(&policy_id)
+                .is_some_and(|owner| owner.spec().deadline_at == event.available_at)
         }))
     }
 
@@ -89,10 +99,15 @@ impl CarrySessionV1 {
         cause: u64,
         commands: &[OrderCommandV1],
     ) -> bool {
-        self.economic.get(&cause).is_some_and(|event| self.modeled_protection_deadline_wake(event))
-            && self.protection_owner().is_ok_and(|owner| commands.iter().all(|row| {
-                matches!(row.kind, OrderCommandKindV1::Cancel { order_id } if owner.owns_order(order_id))
-            }))
+        self.economic.get(&cause).is_some_and(|event| {
+            let CarryActionV1::Order(OrderActionV1::AlgorithmWake { policy_id, .. }) = event.action else {
+                return false;
+            };
+            self.modeled_protection_deadline_wake(event) && commands.iter().all(|row| {
+                matches!(row.kind, OrderCommandKindV1::Cancel { order_id }
+                    if self.protection_owner_for_order(order_id).is_ok_and(|owner| owner.spec().policy_id == policy_id))
+            })
+        })
     }
 
     fn protection_agenda(&self, id: u64, symbol: u32) -> FinancialResult<(Source, &Agenda)> {
@@ -111,6 +126,109 @@ impl CarrySessionV1 {
         Ok((self.modeled_suffix_source(agenda, symbol)?, steps))
     }
 
+    pub(super) fn modeled_order_risk_clocks(
+        &self,
+        event: &CarryEventV1,
+    ) -> FinancialResult<OrderRiskClocks> {
+        use ModeledBarPathSuffixStepV1::{
+            Admit, Funding, Maintenance, RevisionTouch, RiskObservation, Touch,
+        };
+        use ModeledBarProtectionActionV1::{Command, Plain};
+        let posting_at = event.available_at;
+        // An auxiliary market's scheduled entries have plain touches on its
+        // own path. Ingress binds them to its first opening.
+        if let CarryActionV1::Order(OrderActionV1::ModeledBarPathSuffixStepV1 {
+            symbol,
+            step:
+                Touch {
+                    segment,
+                    distance_ticks,
+                    ..
+                }
+                | RevisionTouch {
+                    segment,
+                    distance_ticks,
+                    ..
+                },
+            failed: false,
+        }) = &event.action
+            && self.modeled_cross_markets().is_some_and(|markets| {
+                *symbol != markets.primary_symbol
+                    && markets.symbols().any(|market| market == *symbol)
+            })
+        {
+            let source = self.modeled_suffix_source(event, *symbol)?;
+            let assessment_at = source
+                .geometry
+                .cursor_at(
+                    source.open_at,
+                    source.close_at,
+                    BarPathCursor {
+                        segment: *segment,
+                        distance_ticks: *distance_ticks,
+                    },
+                )
+                .ok_or(SCOPE)?;
+            return Ok(OrderRiskClocks {
+                assessment_at,
+                posting_at,
+            });
+        }
+        let CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+            symbol,
+            agenda,
+            cursor,
+            action,
+            ..
+        }) = &event.action
+        else {
+            return Ok(posting_at.into());
+        };
+        if !self.modeled_maintenance_enabled() {
+            return Ok(posting_at.into());
+        }
+        let (source, _) = self.protection_agenda(*agenda, *symbol)?;
+        // A child command generated by a visit uses that visit's risk
+        // cutoff, including the exact source clock for a point or arrival.
+        let action = if matches!(action, Command(_)) {
+            let [cause] = event.causes.as_slice() else {
+                return Err(SCOPE);
+            };
+            let parent = self.economic.get(cause).ok_or(SCOPE)?;
+            let CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
+                agenda: parent_agenda,
+                cursor: parent_cursor,
+                action,
+                ..
+            }) = &parent.action
+            else {
+                return Err(SCOPE);
+            };
+            if parent_agenda != agenda || parent_cursor != cursor {
+                return Err(SCOPE);
+            }
+            action
+        } else {
+            action
+        };
+        let assessment_at = match *action {
+            Plain(Admit { arrival_event }) => self.modeled_suffix_arrival(arrival_event)?.0,
+            Plain(
+                RiskObservation { source_event }
+                | Funding { source_event }
+                | Maintenance { source_event },
+            ) => self.modeled_risk_input(&source, source_event)?.available_at,
+            _ => source
+                .geometry
+                .cursor_at(source.open_at, source.close_at, *cursor)
+                .ok_or(SCOPE)?,
+        };
+        Ok(OrderRiskClocks {
+            assessment_at,
+            posting_at,
+        })
+    }
+
     /// Only dispatch one cursor visit at a time. Native child commands run
     /// before the sibling continuation generated by the same visit.
     pub(super) fn advance_modeled_protection(
@@ -123,38 +241,45 @@ impl CarrySessionV1 {
     ) -> FinancialResult<()> {
         use ModeledBarProtectionActionV1::{ChildTouch, Observe, Plain};
         let (source, steps) = self.protection_agenda(agenda, symbol)?;
-        let owner = self.protection_owner()?;
+        let order = self.order_execution.as_ref().ok_or(SCOPE)?;
         let boundary = previous.map_or_else(start, after);
         let mut picked = steps
             .get(next as usize)
             .map(|(at, step)| (*at, Plain(step.clone())));
-        for (role, ticks) in owner.modeled_path_trigger_levels(source.close_at)? {
-            let goal = match role {
-                AlgorithmChildRoleV1::Stop => BarPathCondition::AtOrBelow(ticks),
-                AlgorithmChildRoleV1::TakeProfit { .. } => BarPathCondition::AtOrAbove(ticks),
-                _ => return Err(SCOPE),
-            };
-            if let Some(hit) = source.geometry.first_crossing(boundary, goal)
-                && picked.as_ref().is_none_or(|(at, action)| {
-                    hit.cursor < *at || (hit.cursor == *at && matches!(action, Plain(_)))
-                })
-            {
-                picked = Some((
-                    hit.cursor,
-                    Observe {
-                        price_ticks: hit.price_ticks,
-                    },
-                ));
+        for owner in order.algorithms.values() {
+            for (role, ticks) in owner.modeled_path_trigger_levels(source.close_at)? {
+                let long = owner.spec().template.side == 1;
+                let below = match role {
+                    AlgorithmChildRoleV1::Stop => long,
+                    AlgorithmChildRoleV1::TakeProfit { .. } => !long,
+                    _ => return Err(SCOPE),
+                };
+                let goal = if below {
+                    BarPathCondition::AtOrBelow(ticks)
+                } else {
+                    BarPathCondition::AtOrAbove(ticks)
+                };
+                if let Some(hit) = source.geometry.first_crossing(boundary, goal)
+                    && picked.as_ref().is_none_or(|(at, action)| {
+                        hit.cursor < *at || (hit.cursor == *at && matches!(action, Plain(_)))
+                    })
+                {
+                    picked = Some((
+                        hit.cursor,
+                        Observe {
+                            price_ticks: hit.price_ticks,
+                        },
+                    ));
+                }
             }
         }
 
-        let order = self.order_execution.as_ref().ok_or(SCOPE)?;
         if self.modeled_suffix_capacity(&source, symbol)? > 0 {
             for handle in order.indexes.active_priority_iter() {
                 let item = order.orders.get(handle).ok_or(SCOPE)?;
                 let id = item.place.order_id;
                 if !item.place.reduce_only
-                    || !owner.owns_order(id)
+                    || self.protection_owner_for_order(id).is_err()
                     || self.economic.values().any(|event| {
                         matches!(event.action,
                         CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
@@ -279,7 +404,7 @@ impl CarrySessionV1 {
             || !order.place.reduce_only
             || order.place.symbol != *symbol
             || order.place.order_id != *order_id
-            || !self.protection_owner()?.owns_order(*order_id)
+            || self.protection_owner_for_order(*order_id).is_err()
         {
             return Err(SCOPE);
         }
@@ -320,7 +445,7 @@ impl CarrySessionV1 {
         use ModeledBarProtectionActionV1::{Command, Observe};
         let revision = child.lifecycle.current_revision().ok_or(SCOPE)?;
         let authorization_report_id = self
-            .protection_owner()?
+            .protection_owner_for_order(child.place.order_id)?
             .modeled_path_activation_report_id()
             .ok_or(SCOPE)?;
         let state = self.order_execution.as_ref().ok_or(SCOPE)?;
@@ -419,6 +544,7 @@ impl CarrySessionV1 {
                                     ModeledBarPathSuffixStepV1::Maintenance { .. },
                                     CarryActionV1::Order(
                                         OrderActionV1::MaintenanceCheck(_)
+                                            | OrderActionV1::MaintenanceCheckBySide { .. }
                                             | OrderActionV1::ModeledBarMaintenanceDetectionV1 { .. }
                                     )
                                 ) | (
@@ -428,7 +554,9 @@ impl CarrySessionV1 {
                                 ) | (
                                     ModeledBarPathSuffixStepV1::Funding { .. },
                                     CarryActionV1::FundingEntitlement { .. }
+                                        | CarryActionV1::FundingEntitlementBySide { .. }
                                         | CarryActionV1::FundingPayment { .. }
+                                        | CarryActionV1::FundingCorrection { .. }
                                 )
                             )
                         {
@@ -591,14 +719,12 @@ impl CarrySessionV1 {
                 if source.geometry.ticks_at(cursor) != Some(*price_ticks) {
                     return Err(SCOPE);
                 }
-                self.order_execution
-                    .as_mut()
-                    .ok_or(SCOPE)?
-                    .algorithms
-                    .values_mut()
-                    .next()
-                    .ok_or(SCOPE)?
-                    .on_modeled_path_price(*price_ticks, source.close_at)?;
+                let orders = self.order_execution.as_mut().ok_or(SCOPE)?;
+                let mut staged = orders.algorithms.clone();
+                for owner in staged.values_mut() {
+                    owner.on_modeled_path_price(*price_ticks, source.close_at)?;
+                }
+                orders.algorithms = staged;
             }
             Command(command) => return self.order_command_arrival(event, command),
             MaintenanceOrder { command, .. } => {
@@ -639,10 +765,13 @@ impl CarrySessionV1 {
         self.reconcile_modeled_protection_reports(event)?;
 
         let order = self.order_execution.as_ref().ok_or(SCOPE)?;
-        let mut owner = self.protection_owner()?.clone();
+        let mut staged = order.algorithms.clone();
         let multiple = *order.price_tick_multiples.get(&symbol).ok_or(SCOPE)?;
-        let decision = owner.decide(source.close_at, &[], multiple)?;
-        if !decision.commands.is_empty() {
+        let mut commands = Vec::new();
+        for owner in staged.values_mut() {
+            commands.extend(owner.decide(source.close_at, &[], multiple)?.commands);
+        }
+        if !commands.is_empty() {
             let phase = ModeledProtectionCommandPhase {
                 symbol,
                 agenda,
@@ -650,14 +779,13 @@ impl CarrySessionV1 {
                 cursor,
                 times: event_times(event),
             };
-            self.stage_modeled_protection_commands(event.event_id, &decision.commands, phase)?;
+            self.stage_modeled_protection_commands(event.event_id, &commands, phase)?;
         }
         self.order_execution
             .as_mut()
             .expect("order owner")
-            .algorithms
-            .insert(owner.spec().policy_id, owner);
-        if decision.commands.is_empty() {
+            .algorithms = staged;
+        if commands.is_empty() {
             self.advance_modeled_protection(event, symbol, agenda, next, Some(cursor))?;
         }
         Ok(())

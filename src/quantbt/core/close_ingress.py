@@ -44,7 +44,7 @@ class LegacyOrderMigrationV1:
 
 
 def migrate_legacy_order_commands(commands,calendar,*,source_contract,timestamp_role,opening_ns,path):
-    """Retain explicit source roles and non-executable rows; never run an account."""
+    """Migrate exact close labels and retain non-executable rows with their source clocks."""
     import pandas as pd
     from .orders import OrderCommand
     if source_contract not in ('event_lifecycle_v2_next_bar_close','event_lifecycle_v3_next_open'):
@@ -58,6 +58,7 @@ def migrate_legacy_order_commands(commands,calendar,*,source_contract,timestamp_
     profile_type=CloseIngressOHLCV1 if source_contract=='event_lifecycle_v2_next_bar_close' else ChronologicalOHLCV1
     profile=profile_type(tuple(opening_ns),path)
     if len(profile.opening_ns)!=len(idx):raise ValueError('migration opening clocks must align with reporting closes')
+    profile.validate_calendar(idx)
     source_commands=tuple(commands)
     migrated=[];dispositions=[]
     for original,command in enumerate(source_commands):
@@ -65,9 +66,22 @@ def migrate_legacy_order_commands(commands,calendar,*,source_contract,timestamp_
         clock=pd.Timestamp(command.timestamp)
         if clock.tz is None:raise ValueError('migration timestamps require explicit timezone; no implicit localization')
         clock=clock.tz_convert('UTC')
-        bar=int(idx.searchsorted(clock,side='left' if timestamp_role=='effective_bar_label' else 'right'))
-        reason='INITIAL_SNAPSHOT_NOT_EXECUTABLE' if bar==0 else 'OUTSIDE_TAPE' if bar>=len(idx) else 'MIGRATED'
-        dispositions.append((original,int(clock.value),bar,reason))
-        if reason=='MIGRATED':migrated.append(replace(command,timestamp=idx[bar]))
+        bar = int(idx.searchsorted(clock, side="left"))
+        if bar == len(idx):
+            reason = "OUTSIDE_TAPE"
+        elif idx[bar] != clock:
+            reason = "INITIAL_SNAPSHOT_NOT_EXECUTABLE" if bar == 0 else "SOURCE_CLOCK_NOT_ON_CALENDAR"
+        else:
+            # A validated calendar places the next opening at or after the
+            # observed close, including adjacent bars that share a boundary.
+            bar += int(timestamp_role == "observed_close")
+            if bar == len(idx):
+                reason = "OUTSIDE_TAPE"
+            elif bar == 0:
+                reason = "INITIAL_SNAPSHOT_NOT_EXECUTABLE"
+            else:
+                reason = "MIGRATED"
+                migrated.append(replace(command, timestamp=idx[bar]))
+        dispositions.append((original, int(clock.value), bar, reason))
     return LegacyOrderMigrationV1(tuple(migrated),tuple(dispositions),profile,source_contract,timestamp_role,
         source_commands,tuple(map(int,idx.asi8)))

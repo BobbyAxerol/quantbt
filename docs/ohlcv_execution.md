@@ -139,6 +139,11 @@ Compare both paths when both legs are touched and the actual order is unknown.
 A maintenance failure already present at the V4 open still takes precedence over
 a scheduled market exit.
 
+For a legacy order tape, provide the observation or effective-label role to
+`migrate_legacy_order_commands`. Migration validates the UTC close calendar and
+opening clocks. Rows between calendar closes keep their original timestamps
+with `SOURCE_CLOCK_NOT_ON_CALENDAR`.
+
 Active legacy V2 event configurations emit `UnorderedOHLCVWarning` before
 execution. To refuse this model in a research process:
 
@@ -148,6 +153,12 @@ from quantbt import UnorderedOHLCVWarning
 
 warnings.simplefilter("error", UnorderedOHLCVWarning)
 ```
+
+For SDK order tapes and object callbacks, parent-linked limit or stop OCO
+protection requires an explicit execution model. Select V4 or V5 for a new
+bracket with an ordered path. Historical V2 study reproduction uses
+`execution_contract="event_lifecycle_v2_next_bar_close"` explicitly and
+retains the unordered assumption in the report.
 
 Select V4 below and supply actual opening clocks and close-labeled data. Its
 OHLC/OLHC path is still an explicit scenario. Smaller bars/trade prints can
@@ -167,6 +178,13 @@ A marketable reduce-only order can be canceled while the account is flat.
 For a fixed-size bracket, link both protective commands to the actual entry
 and give them the same OCO group. The full-fill activation policy starts
 protection at the committed entry, including during the same candle.
+
+For tapes built from `OrderIntent`, a metadata `parent_order_id` names the
+actual lifecycle order ID. A `parent_tag` resolves within the instrument,
+strategy and package of the child. A tag must identify one parent in
+that scope. Structured packages can reuse display tags across scopes.
+The converter assigns distinct lifecycle IDs and OCO memberships where
+those tags or group names collide.
 
 ```python
 from quantbt.core.orders import OrderCommand
@@ -226,6 +244,41 @@ when sequence uncertainty matters. Event chronology currently uses last-price
 risk, gross-cross/net inventory and full eligible quantity, not venue mark tiers
 or an available-volume/queue model. Funding remains at its declared boundary.
 
+Chronological orders and callbacks require an observed Open, High, Low and
+Close for each timestamp and instrument. Raw frames keep each complete row
+bound to its timestamp when sorted. Duplicate timestamps and conflicting
+calendars are rejected before execution. A prepared market requires its
+canonical calendar to be ordered on input.
+
+Raw frames and prepared order replay accept `funding_rate` with an
+explicit `funding_event_mask`. The event mask uses the exact bar calendar
+and must be shared across instruments. An endpoint rate can supply the
+schedule when the market has no funding source. `FundingEventRates` supplies
+only the timestamps in its settled series, including explicitly supplied zero
+rates. When both an event mask and that series are supplied, the event clocks
+and effective rates must agree. An explicitly empty mask declares zero
+events. V4/V5 require the same event clock across symbols. The prepared intrabar route preserves explicit zero-rate
+events as part of the market signature. An explicitly empty intrabar tape
+has zero events. Scalar rates and
+observation series keep their recurring UTC settlement schedule. A disabled
+funding policy produces zero postings. Event flags accept booleans or exact 0/1
+values.
+
+A due FOK replacement is checked at its own matching priority, after
+any earlier fills, against full executable quantity, size minima, fees
+and post-fill margin. The working order retains its standing priority and
+aliases until the replacement passes those checks. A standing fill or
+cancel can retire the target first, making the replacement ineligible.
+Waiting children and untriggered stops keep their existing activation rules.
+Rust requires `native_event_chronological_fok_replace_v2` for this command.
+
+Chronological linear orders check margin and fees when a fill is feasible.
+For scheduled native-currency orders with ordinary Gross margin, admission
+also checks the projected exposure from working orders. A pending order
+can consume that admission capacity while cash, NAV and held-position
+margin stay on the actual ledger. Fills transfer exposure into the held
+position and an effective cancel frees the unfilled commitment.
+
 The bracket constructor uses post-entry-fee initial-margin admission and checks
 maintenance/protection in path order. It does not force a terminal exit by
 default; request `close_on_last_bar=True` only when that is your experiment.
@@ -239,6 +292,49 @@ including the declared adverse-slippage model; gap improvement stays explicit.
 The event constructor defaults to Python; Rust is an explicit capability-gated
 choice, not a speed promise. Existing legacy constructors/contract IDs retain
 their historical financial conventions.
+
+The V4/V5 compiled timing fingerprint uses the complete UTC open and close
+calendars, the exact source submission and expiry timestamps, and the ordered
+primitive tape. A direct V4 static command must use an exact close label from
+that calendar, including for amendments and cancellations. V4 rejects an
+off-calendar command before opening the account. Compatibility callback runs
+with audit retention also expose
+`chronological_command_provenance_v1`. Each batch names the callback, its
+context cutoff, the effective bar close label and its row range in the
+scheduled tape before quantity preflight. This evidence covers the engine's
+callback boundary. A static tape or an external feature producer needs its
+own source and data-access evidence for a causal claim.
+
+A V4 static producer can record its actual delivered input window using
+`chronology.prepare_order_tape`. Pass the exact OHLCV frame or aligned
+symbol-to-frame mapping with aware close times in the index and only lowercase
+`open`, `high`, `low`, `close` and optional `volume` columns. Declare the ordered
+symbol roster, lookback bars, producer manifest SHA-256, and
+`(effective_close, cutoff)` schedule. The entire schedule is validated before
+the first producer call.
+For each decision, the producer receives a detached immutable window of
+completed bars, with the cutoff at or before the Open that can execute the
+command. The producer returns an immutable tuple of ordinary
+`OrderCommand` rows at that decision's close label. The row ordering,
+window contents, calendar and market are bound before account creation.
+
+```python
+tape = chronology.prepare_order_tape(
+    frame, symbols=("BTCUSDT",), schedule=((closes[2], closes[1]),),
+    lookback_bars=2, producer=produce_orders, producer_sha256=producer_manifest_sha256,
+)
+result = event.simulate(data=frame, symbols=("BTCUSDT",), order_commands=tape)
+```
+
+Save `tape.payload` and retain `tape.identity` in an independent custody
+manifest. Read the sealed JSON with
+`CausalOrderTapeV1.from_json(payload, expected_sha256=...)` from
+`quantbt.core.causal_order_tape`. Result metadata
+`chronological_static_tape_provenance_v1` records the bound tape and
+decision windows. Raw V4 command sequences identify their source as
+`caller_supplied`. The evidence describes data delivered through this
+route. A producer's closure, external reads, fit inputs and data ownership
+still require its own review.
 
 Audit retention now supplies automatic closed-position net reporting on the
 qualified Python event, reference/Numba bracket and Rust routes. For example:
@@ -296,6 +392,8 @@ result's order/fill clocks and source fingerprints.
 | --- | --- |
 | Cash-spot GTC limits with minute-close matching and shared participation | [Rust native-currency strategy endpoint with BAR1M close inputs](#modeled-bar1m-cash-spot-close) |
 | Cash-spot GTC limits and supported amend/cancel or one `ActualFillBracket` with finer modeled order | Same endpoint with explicit `modeled_path` (`OHLC` or `OLHC`), and the arrival and lifecycle options documented below. Run both paths when the within-minute order can change the outcome. |
+| Trailing stop updated at the strategy's bar close | [Intrabar bracket](fast_intrabar.md#execution-semantics) with a declared trailing value. The updated stop first applies in the next bar. |
+| Trailing triggered by ordered Last, Mark or Index observations | [Native order algorithms](upgrades/q121-10/policy_examples.md#timing-and-budget-rules) with `AlgorithmTrailing` and independent executable liquidity. |
 | Isolated linear with modeled maintenance, partial IOC and qualified mark, FX and quote depth | Same endpoint with [active maintenance](#modeled-bar1m-active-maintenance), including same-minute delayed action and scheduled funding. |
 | One linear market and one trading campaign with a collateral-only account | Same endpoint with an explicit [gross collateral pool](#modeled-bar1m-cross-gross-pool). |
 | Next-open execution with only parent OHLC data | [Explicit V4 chronology](#explicit-chronological-selection) on supported routes. |
@@ -380,8 +478,11 @@ With `modeled_arrival_policy="equal_thirds_v1"`, the specified minute
 interval also accepts plain GTC limit arrivals during execution. The
 policy assigns each of the three OHLC or OLHC segments one third of
 the minute. An arriving order can first use the next distinct modeled
-tick. At the close the native ledger applies admission and funds checks in
-modeled order, and the usual feedback frontier governs publication.
+tick. A flat OHLC minute supplies the opening price for resting orders
+and has no later modeled tick, even with positive volume. The close-only
+profile can match an eligible order arriving inside that minute at the close.
+The equal-thirds path applies admission and funds checks in modeled order
+at the close, and the usual feedback frontier governs publication.
 The audit exposes `modeled_arrival_at` for a fill from an order admitted
 in that minute. Source checks cover this route and checkpoint cuts.
 Installed qualification and native protection are tracked in the guide.
@@ -395,6 +496,9 @@ A touch already eligible at the effective tick executes first. Valid
 amendments use the remaining path and native priority rules. The audit
 retains the accepted revision of earlier fills. Commands, ledger effects
 and client receipts keep their existing close/publication boundaries.
+An order takes one pending lifecycle action. A second amend or cancel
+submitted while the first action is pending gets `ORDER_ACTION_ALREADY_PENDING`
+at the receipt frontier. Submit the next revision after the earlier response.
 The qualified scope and artifact evidence are recorded with the option.
 [A198 lifecycle source receipt](upgrades/oma/convergence-a198-native-lifecycle-source.json) ·
 [A198 lifecycle installed receipt](upgrades/oma/convergence-a198-native-lifecycle-installed.json)
@@ -408,6 +512,14 @@ committed at its path cursor. Publication to the strategy still follows
 the receipt frontier. The combined request requires the native
 `modeled_bar_path_lifecycle_protection_v1` capability. This cash-spot
 route rejects active derivatives maintenance before starting the owner.
+
+BAR1M protection accepts the native `ActualFillBracket` profile. The planner
+rejects `AlgorithmTrailing`, client-managed brackets and separate trigger
+observations on that profile. Preserve the parent strategy's declared trailing
+clock when adding minute data. A triggered sell stop-limit remains working
+through a gap below its limit. It can execute on a later eligible touch with
+remaining minute capacity. Posting follows the modeled close and client
+feedback follows the receipt clock.
 
 ## Independently timed marks and FX for native orders
 
@@ -454,7 +566,9 @@ the mandate without additional order latency.
 
 The native agenda applies already eligible touches before point updates
 at the same modeled cursor, then evaluates the declared maintenance
-mandate. On breach it cancels accepted protection before the IOC.
+mandate. For ordinary and bracket orders, it assesses margin using
+the mark and FX information already committed and still valid at the
+admission or touch cursor. On breach it cancels accepted protection before the IOC.
 Outstanding unrelated or pending exposure fails closed at the feedback
 frontier. The IOC can use only the declared quote depth. Any unfilled
 position and liabilities stay in the native account. The modeled
@@ -514,8 +628,9 @@ actual lots at its own cursor, including any earlier partial reductions.
 A pending funding receipt also holds dependent feedback from a later
 modeled close, including a minute with no funding pair. The extended
 schedule or cross-close receipt requires `bar1m_multi_minute_funding_v1`.
-The native cash and carry audit cover these payments. Multi-currency
-funded episode attribution remains unavailable.
+The native cash and carry audit cover these payments.
+[Funding corrections and episode custody](#bar1m-funding-corrections-and-episode-custody)
+describe the funded output for the opt-in active maintenance profiles.
 
 [Installed A201 active maintenance](upgrades/oma/convergence-a201-active-bar-maintenance-installed.json) ·
 [Installed A203 repeated checks](upgrades/oma/convergence-a203-repeated-bar-maintenance-installed.json) ·
@@ -526,9 +641,9 @@ funded episode attribution remains unavailable.
 
 Set `Bar1MCloseInputsV1.cross_margin_pool_id` on the active maintenance
 route to bind two declared gross accounts to one modeled collateral
-pool. The first account in the roster holds the linear trading campaign
-and its orders. The second contributes eligible settlement cash and
-cannot trade on this route. The native risk engine assesses the pool
+pool. In the collateral-only profile, the first account holds the linear
+trading campaign and its orders. The second contributes eligible settlement
+cash. The native risk engine assesses the pool
 before an immediate maintenance IOC and books actual fills, fees and
 positions to the trading account. Audit output preserves both accounts.
 
@@ -537,7 +652,208 @@ maintenance check. Where the installed native declares
 `modeled_bar_path_cross_market_maintenance_v1`, use
 `Bar1MCrossMarketInputsV1` for the separate two-market, same-settlement
 profile with a prior-seal hedge entry. Use its independent mark inputs
-and executable primary-side quotes. Physical hedge sides, pooled
-funding, and delayed pooled maintenance have separate acceptance gates.
+and executable primary-side quotes. Risk for the hedge entry uses the mark
+and FX at its first Open touch. Journal posting stays at that minute's
+seal and client feedback follows the receipt clock. Physical hedge sides and
+pooled
+funding have separate acceptance gates.
 [Two-market profile](upgrades/oma/NEXT03_MODELED_ACCOUNT_PROFILES.md#bar1m-coherent-cross-market-maintenance) ·
 [Unified plan and tests](../upgrade/implement.md#a206r--cross-gross-mô-phỏng-và-thanh-lý-có-arrival-riêng)
+
+### Delayed maintenance on the two-market pool
+
+An installed native descriptor with
+`bar1m_cross_pool_delayed_maintenance_v1` accepts one
+`bar1m_maintenance_detection` and its linked arrival inside the next
+execution minute. Use the same optional BAR1M route and cross-market
+inputs. The quote-free check records breach using the marks and FX
+available at detection. At arrival, the native ledger reassesses risk
+and uses the eligible primary-side quote. A recovery retains working
+protection. A remaining breach can retire that protection and place
+one reduce-only IOC. Fees, realized PnL and cash follow actual fills at
+the close. Client feedback waits for the declared receipt clock.
+Both pool members need a margin policy valid from detection through
+the arrival seal. The planner reports `BAR1M_RISK_POLICY_COVERAGE`
+before it opens a session if that coverage is missing.
+
+Use this profile for one trading account and one collateral-only
+account with two one-way linear instruments in the same settlement
+currency. The public `1.3.0` core rejects this combination at planning.
+A NEXT-07 core paired with the public `0.4.5` companion rejects it at
+capability negotiation before opening a session. [Profile, examples and
+limits](../upgrade/QUANTBT_NEXT07_BAR1M_CROSS_POOL_DELAY_GUIDE_VI.md) ·
+[Installed phase evidence](../upgrade/implement.md#next-07-delayed-cross-pool-exit)
+
+### Multiple delayed mandates with separate settlement wallets
+
+Use `bar1m_cross_pool_multi_delay_v1` with the optional two-market
+pool. It accepts up to four distinct detection/arrival pairs across
+seals. With default admission, each quote serves one mandate. A later IOC reassesses the
+same pool after earlier fills and fees. For separate wallets, declare
+the second quote asset and bind the FX source for each settlement at
+each cursor. A qualified funding pair can settle before the first
+arrival. A later arrival reads that same payment from the ledger.
+[Profile and deterministic examples](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--chạy-chung-settlement-mandate-và-mở-rộng-venue-risk).
+
+Use `Bar1MPooledMaintenancePriorityV1(arrival_event_ids=(...))` in
+`active_maintenance.pooled_priority` on a qualified two-market or two-trader
+hedge pool to rank two to four explicitly linked delayed arrivals. Arrivals
+at the same clock run in that order. They may cite the same executable quote.
+Each reassesses the pool after earlier postings and may spend only the quote
+lots still available after earlier actual fills. A zero-depth remainder skips
+the arrival. The native fill proof records the quote and priority. This
+profile requires `bar1m_pooled_maintenance_priority_v1`.
+
+On the original one-trader, two-market profile, `additional_collateral_accounts` can declare
+one or two additional collateral-only members in request account order.
+Use matching gross risk policies and existing settlement wallets. Only
+the primary account places orders. This profile requires
+`bar1m_expanded_collateral_pool_v1`.
+
+With two traded settlement currencies, `Bar1MCollateralFXInputsV1` can
+bind a third funded denomination to one collateral-only donor. Supply the
+donor's haircut schedule and a qualified `asset_id/reporting_asset_id`
+FX point source. The bootstrap point must be available before the
+scheduled hedge entry and remain valid through the first seal.
+Later maintenance mandates cite the latest eligible
+point and carry its valuation through the required decision or seal.
+The donor keeps the native balance. Matching, fees and funding use the
+original instruments' settlement wallets. This profile requires
+`bar1m_cross_pool_collateral_fx_v1`.
+
+The two-market funding schedule accepts up to four authored pairs in
+distinct execution minutes through `funding` and `additional_funding`.
+The first pair follows the first detection and pays before the first
+arrival. The native ledger posts each signed payment at its own minute
+seal to the primary instrument's trading wallet. Its client receipt
+retains the source availability barrier. Extended schedules require
+`bar1m_cross_pool_funding_schedule_v1`.
+
+### Two trading accounts and a third traded settlement
+
+Set `Bar1MCloseInputsV1.trading_accounts` to the first two accounts in
+request order on the modeled cross-market route. Both accounts can
+submit a fixed-lot GTC limit on each market before the first Open.
+Each additional market has a qualified opening price and shared
+participation budget. The primary retains its native bracket on the
+first account and can process explicitly ranked maintenance IOCs for
+either trader using the remaining eligible quote depth.
+
+Declare `third_market` with an independent trade tape, mark binding and
+settlement FX. All three markets then use distinct traded settlement
+currencies. The FX rates price the pool at each required cursor while
+fills, fees and funding post to the instrument's own currency.
+Additional pool members can contribute collateral in the traded
+currencies.
+
+Provide up to four predeclared funding pairs in `funding` and
+`additional_funding`. Distinct wallets may fund at the same minute.
+The native ledger uses actual position size at fixing and posts each
+payment once at seal. The audit retains account, instrument, lot,
+entitlement, signed posting and source clocks.
+
+This is an optional BAR1M profile for a modeled execution path. It uses
+`modeled_bar_path_pooled_market_v1` and
+`bar1m_two_trader_cross_pool_v1`. The third market and owned funding
+require `bar1m_three_traded_settlement_v1` and
+`bar1m_owned_funding_schedule_v1`, respectively. Additional markets
+take their declared entries at the first Open and contribute to pool
+risk thereafter. The path models price touches under declared
+assumptions. [Guide and oracles](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp10--bar1m-hai-trader-và-ba-settlement-giao-dịch).
+
+### Physical hedge traders and delayed maintenance on one market
+
+Use a qualified native companion with
+`bar1m_physical_hedge_pool_roster_v1` for two declared traders in a
+shared gross pool, one linear instrument and one settlement currency.
+Bind Long and Short order IDs to their physical accounts with
+`hedge_order_sides`. The primary account owns native protection.
+GTC orders from both traders compete for the same modeled minute
+volume. Fees and realized cash post to the account that trades.
+
+`bar1m_physical_hedge_pool_delayed_maintenance_v1` supports one linked
+detection and reduce-only IOC targeting a bound side. The quote must
+belong to the arrival minute. The engine checks the pool again at
+arrival and applies actual depth and native cash limits. A recovery
+retains protection and a continuing breach can reduce the named
+side. The other trader's reserves and bracket stay under their own
+order owner. Modeled fills post at the close and are delivered at the
+configured receipt clock. [Qualification scope and tests](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp7--mô-phỏng-theo-dữ-liệu-đã-có)
+
+For overlapping delayed mandates on the two-trader hedge pool, use
+`bar1m_physical_hedge_pool_multi_delay_v1`. Each detection cites one
+distinct arrival. Default admission requires distinct arrival clocks and
+quotes. Use pooled maintenance priority to authorize a shared clock and quote.
+The agenda checks the pool at each
+arrival after all earlier postings. A recovered pool skips the later
+IOC. Checkpoints retain each detection by its original event identity.
+
+For two linear markets in different settlement currencies, set
+`cross_market.quote_asset_id` and bind both a mark and settlement FX
+to `cross_market.mark_points`. The cross-market plan requires the two
+settlement FX sources at each maintenance assessment. Fees and realized
+cash use their instrument's native wallet, while pool requirements use
+the reporting currency. The capability is `bar1m_cross_pool_multi_settlement_v1`.
+[Composition scope](../upgrade/QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md#hp9--composition-bar1m-và-portfolio-margin-cấp-tài-khoản)
+
+### Physical hedge and auxiliary-market maintenance
+
+On the two- or three-market shared gross pool, use
+`bar1m_physical_hedge_cross_market_v1` with scoped `hedge_order_sides`
+for each order-owning account and instrument. Each side can own one
+scheduled fixed-lot entry per auxiliary market, strictly before the
+first Open. The entries share that market's opening participation
+budget. The primary market retains its configured bracket. A pool
+advance exposes the original instrument and physical side in the
+position view, including after restore.
+
+A linked detection and reduce-only IOC may target an auxiliary market
+under `bar1m_cross_pool_secondary_ioc_v1`. Cite a timely executable
+quote on that market, its minute and the declared mark/FX frontier.
+The common agenda reevaluates the pool and uses the quoted market's
+depth. The native fill proof identifies that market's bar, quote and
+modeled cursor. Join its operation ID to the financial audit for
+position and currency. Cash and fees post at seal and the client
+receives the native report at the declared clock.
+
+When a breached mandate has room to submit the IOC, the engine
+retires standing ordinary GTC limits and protection on the target
+account, instrument and side before the attempt. Cancellation and
+reserve release use the existing native lifecycle with explicit
+receipts. A zero-depth attempt can retire those orders and leave
+positions and fees unchanged. Ranked arrivals skip when earlier
+IOCs have exhausted their shared quote. Other sides and instruments
+keep their orders. A pending lifecycle revision on the target
+position still exits through the working-exposure guard.
+
+### BAR1M funding corrections and episode custody
+
+In a funded active maintenance plan, use
+`Bar1MFundingInputsV1.corrections` to declare up to four successive
+revisions in later covered minutes. Each revision cites the original payment
+and, from revision two onward, its predecessor. The native owner
+reprices the original entitlement, posts the signed difference once
+in the original settlement wallet at the revision's minute seal and
+preserves the source and report clocks. The request requires
+`bar1m_funding_correction_v1`.
+
+With the companion capability `bar1m_funding_episode_custody_v1`,
+`result.native.modeled_bar_funding_episodes_v1()` exposes the native
+audit rows delivered at the result horizon. Each original payment and
+revision identifies the account, instrument, side, settlement wallet,
+opening position operation, native fixing visit and signed cash
+posting. A zero-lot fixing emits a row with no cash operation. The
+rows keep amounts in their original currencies. The getter raises a
+custody error when the retained data cannot prove a required link.
+The result declares `funded_episode_attribution=NATIVE_POSITION_EPISODE`
+when the native reader is available. This reports the reader's
+capability. The returned rows keep their own release clocks.
+
+If a fixing source arrives after the previous publication frontier,
+the affected bar and later dependent feedback wait for that fixing.
+Economic booking remains at seal, with funds and fills delivered at
+the latest required receipt. This input needs
+`bar1m_funding_fixing_receipt_v1`. A checkpoint using the older
+publication contract for those inputs requires a fresh run from its
+original source. Other funded plans retain their existing contract.
+Use episode rows alongside the existing financial outcome APIs.

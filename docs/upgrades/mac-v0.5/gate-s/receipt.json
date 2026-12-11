@@ -1,0 +1,286 @@
+{
+  "schema": "qbt-mac-gate-s-review/v1",
+  "status": "READY_FOR_GATE_S_MAINTAINER_REVIEW",
+  "source_sha": "de3a63dcc5967de3c4285d988f0858b85d97c09e",
+  "source_tree": "f211c2445699c02afc1b5f599751f4862fb06804",
+  "scope": {
+    "path": "docs/upgrades/mac-v0.5/p00/scope.json",
+    "sha256": "67b29abae6034bd79900a15b7aee1dca7e92ca2ae0127bedeba91265d6718e16",
+    "bytes": 180805
+  },
+  "registered_work_packages": {
+    "P00": 5,
+    "P01": 5,
+    "P02": 5,
+    "P03": 5,
+    "P04": 6,
+    "P05": 6,
+    "P06": 5
+  },
+  "artifact_manifest": ".maturin/mac-v05/gate-s/p05/candidate/artifacts.sha256",
+  "artifact_manifest_sha256": "d9acf60db4381c51e8f93947729c1fa473128093a0069f6a85e5faf1abbc0c2a",
+  "core_source_manifest": ".maturin/mac-v05/gate-s/p05/candidate/core-source.sha256",
+  "core_source_manifest_sha256": "a992d5e9c3c6700da46b2c1483fc4dca03ff3c9f1e2184117deb9b4e2619e211",
+  "sdist": {
+    "path": ".maturin/mac-v05/gate-s/p05/candidate/direct/quantbt_engine-1.3.0.tar.gz",
+    "sha256": "528a43602d0298efb9766d202fc3b40d5d85e81df7a0b185513319b7c6806600",
+    "bytes": 2365213
+  },
+  "source_public_endpoint_methods": 50,
+  "phase_evidence": {
+    "P00": {
+      "evidence": {
+        "path": "docs/upgrades/mac-v0.5/p00/intake.json",
+        "sha256": "f7318b8a60bab5d4da50bc3bad025933cde7e29cdb73212955c4abcaa095d5a3",
+        "bytes": 9750
+      },
+      "status": "P00_REVIEWED_EXIT",
+      "artifact_relation": "reviewed intake + final package/import/ABI/PF01"
+    },
+    "P01": {
+      "evidence": {
+        "path": "docs/upgrades/mac-v0.5/p01/receipt.json",
+        "sha256": "ba252473c278f667f97780d60cc1b1b6a2bd50c4331d62c6b689aabd09c74ff8",
+        "bytes": 12992
+      },
+      "status": "P01_LOCAL_PASS_SCOPED",
+      "artifact_relation": "phase receipt + final installed rerun"
+    },
+    "P02": {
+      "evidence": {
+        "path": "docs/upgrades/mac-v0.5/p02/receipt.json",
+        "sha256": "4c05bab675b05d61ccb9be6349b5715d856903b594e1d118e6bf77bf25a3213f",
+        "bytes": 17450
+      },
+      "status": "LOCAL_PASS_SCOPED",
+      "artifact_relation": "phase receipt + final installed rerun"
+    },
+    "P03": {
+      "evidence": {
+        "path": "docs/upgrades/mac-v0.5/p03/receipt.json",
+        "sha256": "ec366ebb5ef6b0a4b06dc436be32345d9f8474fd33b90db2be4db8f0f3064ee8",
+        "bytes": 18471
+      },
+      "status": "LOCAL_PASS_SCOPED",
+      "artifact_relation": "phase receipt + final installed rerun"
+    },
+    "P04": {
+      "evidence": {
+        "path": "docs/upgrades/mac-v0.5/p04/receipt.json",
+        "sha256": "cef2cff092530c5988dd7040464543abc309858b2d5037bd0e93101d3beed65b",
+        "bytes": 17065
+      },
+      "status": "LOCAL_PASS_SCOPED",
+      "artifact_relation": "phase receipt + final installed rerun"
+    },
+    "P05": {
+      "evidence": {
+        "path": "docs/upgrades/mac-v0.5/p05/receipt.json",
+        "sha256": "349102a3c91f7ecbe8950d24cf42a4f7928ce94d5990ea47e98b713a70f338a3",
+        "bytes": 22880
+      },
+      "status": "LOCAL_PASS_SCOPED",
+      "artifact_relation": "exact final artifact role"
+    },
+    "P06": {
+      "evidence": {
+        "path": "docs/upgrades/mac-v0.5/p06/receipt.json",
+        "sha256": "e642c5597051aac010ea4d273ae23d0ce0f5936f2d08fb0bc6d096b806739c43",
+        "bytes": 20763
+      },
+      "status": "LOCAL_PASS_SCOPED",
+      "artifact_relation": "exact final artifact role"
+    }
+  },
+  "observed_external_authority": "Fixture/policy scopes only. Venue observed and production claims follow their own register.",
+  "next_approval": "Maintainer reviews exact Gate S candidate before P07; hosted CI and release separately governed.",
+  "runtime_source_sha": "40294e5194c15dce0e1833f8c19d61aee4c82cec",
+  "review_state": "PENDING_BOBBY_GATE_S_REVIEW",
+  "total_bound_groups": 37,
+  "actual_per_case_bindings": {
+    "path": ".maturin/mac-v05/gate-s/final/qualification.json",
+    "sha256": "cc89bb5dba07685f30a3129871296241087dae506ab7eeae4fd689d1841d1b04",
+    "bytes": 175556
+  },
+  "archived_structural_gate": {
+    "evidence": {
+      "path": ".maturin/mac-v05/gate-s/final/archived-gate-structural.json",
+      "sha256": "7be2ef82043e8372b40f78619fa022951d452cec0a52ed4a80557a09ad025279",
+      "bytes": 530
+    },
+    "status": "STRUCTURAL_CHECK_OK_NOT_CERTIFICATION",
+    "through_phase": "P06",
+    "case_count": 37,
+    "candidate": {
+      "source_sha": "de3a63dcc5967de3c4285d988f0858b85d97c09e",
+      "source_tree": "f211c2445699c02afc1b5f599751f4862fb06804",
+      "core_wheel_sha256": "6a0bbb49e3e96917a9f76260ff3c19cde15cec3078dc11c47f79e5da253470fb",
+      "native_wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680",
+      "environment_sha256": "d1cf7cd833e3b14cdf8244f0a45615f7cc6dc34d7ed93ed9f4d1a43d707d5c70"
+    }
+  },
+  "actual_archived_order_vectors_per_role": 72,
+  "actual_archived_btc_chronology_per_role": 8,
+  "r4_fill_identity_cases_per_role": 10,
+  "r4_triangle_cases_per_role": 2,
+  "quantlib_cases_per_role": 4,
+  "installed_roles": {
+    "direct": {
+      "binding": {
+        "core": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/final/scratch/final-direct/venv/lib/python3.12/site-packages/quantbt/__init__.py",
+          "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p05/candidate/direct/quantbt_engine-1.3.0-py3-none-any.whl",
+          "wheel_sha256": "6a0bbb49e3e96917a9f76260ff3c19cde15cec3078dc11c47f79e5da253470fb"
+        },
+        "native": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/final/scratch/final-direct/venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p05/candidate/direct/quantbt_native-0.4.5-cp312-cp312-linux_x86_64.whl",
+          "wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680"
+        }
+      },
+      "gate_s_unique_pytest_cases": 2003,
+      "fresh_rebind_cases": 1201,
+      "descriptor_and_abi": {
+        "path": ".maturin/mac-v05/gate-s/final/final-direct-pair.log",
+        "sha256": "36e7371f93883083982479922e857d0d3af231d2f663117e1e44e75ef8a0af35",
+        "bytes": 3763
+      },
+      "r4_exact": {
+        "path": ".maturin/mac-v05/gate-s/final/final-direct-r4-exact.log",
+        "sha256": "1bf34fd3cd2570e466bb5c37475e0594d8d88ba538ff3cd923a4a99e4ff147a5",
+        "bytes": 8489
+      },
+      "r4_extended": {
+        "path": ".maturin/mac-v05/gate-s/final/final-direct-r4-extended.json",
+        "sha256": "37108dc19d65cdb6bd857ee7158b74217e5e2d8877e35be826053e32c0f4b8d5",
+        "bytes": 41792
+      },
+      "archived_btc_chronology": {
+        "path": ".maturin/mac-v05/gate-s/final/final-direct-r3-btc.log",
+        "sha256": "f7f878027a9aff1f1b9fe4086ed508df2886b4b5d505e29285b4d860fc77c908",
+        "bytes": 9172
+      },
+      "archived_standalone_order_vectors": {
+        "path": ".maturin/mac-v05/gate-s/final/final-direct-r3-event-vectors.log",
+        "sha256": "28f05073900cbdcf3c0379f0d207a686353b782a473766e98511fb13141946bc",
+        "bytes": 66541
+      },
+      "pf01": {
+        "path": ".maturin/mac-v05/gate-s/final/final-direct-pf01.log",
+        "sha256": "323cf0b55096a1bdd28c76402d986dcc5bd14125e8f31853b47fbc847ac24b17",
+        "bytes": 213
+      }
+    },
+    "rebuilt": {
+      "binding": {
+        "core": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/final/scratch/final-rebuilt/venv/lib/python3.12/site-packages/quantbt/__init__.py",
+          "sha256": "c85216e5b6b80f26fd2b441f37577f38fc1ec3c31a02e51a2b5b57fda7817541",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p05/candidate/rebuilt/quantbt_engine-1.3.0-py3-none-any.whl",
+          "wheel_sha256": "6a0bbb49e3e96917a9f76260ff3c19cde15cec3078dc11c47f79e5da253470fb"
+        },
+        "native": {
+          "path": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/final/scratch/final-rebuilt/venv/lib/python3.12/site-packages/_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "493d7c5015257ccb2a3d6e18d0ca76484a14b862eeb7c637e874fc3bf7009921",
+          "wheel": "/home/bobby/pool_alpha/quantbt/upgrade/local/mac-v0.5/.maturin/mac-v05/gate-s/p05/candidate/direct/quantbt_native-0.4.5-cp312-cp312-linux_x86_64.whl",
+          "wheel_sha256": "93f41e9803dba08693d6c7211dd998e6f880e77396e7a7f087be12e097d0f680"
+        }
+      },
+      "gate_s_unique_pytest_cases": 2003,
+      "fresh_rebind_cases": 1201,
+      "descriptor_and_abi": {
+        "path": ".maturin/mac-v05/gate-s/final/final-rebuilt-pair.log",
+        "sha256": "85b87995be55852b6c0e50978df00312542351e8c4bf8c5b2835519c503b2d0f",
+        "bytes": 3769
+      },
+      "r4_exact": {
+        "path": ".maturin/mac-v05/gate-s/final/final-rebuilt-r4-exact.log",
+        "sha256": "1bf34fd3cd2570e466bb5c37475e0594d8d88ba538ff3cd923a4a99e4ff147a5",
+        "bytes": 8489
+      },
+      "r4_extended": {
+        "path": ".maturin/mac-v05/gate-s/final/final-rebuilt-r4-extended.json",
+        "sha256": "4e3cd5fc63df653ddf49d12f8deba0f117f6ad02d2e66d39efe780a8528b17bb",
+        "bytes": 41795
+      },
+      "archived_btc_chronology": {
+        "path": ".maturin/mac-v05/gate-s/final/final-rebuilt-r3-btc.log",
+        "sha256": "b076875c385d57a67529fa71eba40b5f1f727fa146ee04da9650803e48d8ca99",
+        "bytes": 9174
+      },
+      "archived_standalone_order_vectors": {
+        "path": ".maturin/mac-v05/gate-s/final/final-rebuilt-r3-event-vectors.log",
+        "sha256": "14bb1b168946b0ff602b726659538f9da6595526e9ce1f474460fa51138a7edb",
+        "bytes": 66543
+      },
+      "pf01": {
+        "path": ".maturin/mac-v05/gate-s/final/final-rebuilt-pf01.log",
+        "sha256": "aa656c8941f5f111d9b8ec0cb91a2186afb34a063b79bd1a273abb640cb3fc74",
+        "bytes": 214
+      }
+    }
+  },
+  "resources": {
+    "summary": {
+      "path": ".maturin/mac-v05/gate-s/final/resource-summary.json",
+      "sha256": "a7812ea10ee73c5eaa94033eb3d379ed6f0743aae5e8163c7a55df9d54d53e8f",
+      "bytes": 213
+    },
+    "cleanup": {
+      "p02": {
+        "path": ".maturin/mac-v05/gate-s/p02/cleanup.json",
+        "sha256": "818ca065cd1fb608e3091eeff30210155181804f6ecacb0745e9fa3417b02c0f",
+        "bytes": 686
+      },
+      "p03": {
+        "path": ".maturin/mac-v05/gate-s/p03/cleanup.json",
+        "sha256": "b2d5e010c353ac215ecae580454eaa53e874f39147ebb906528de6d4c7964ba0",
+        "bytes": 571
+      },
+      "p04": {
+        "path": ".maturin/mac-v05/gate-s/p04/cleanup.json",
+        "sha256": "a003093b4294f661b1953fbdfb0c30d8ccebdd097d09c24bc89c7a341dc867fe",
+        "bytes": 571
+      },
+      "p05": {
+        "path": ".maturin/mac-v05/gate-s/p05/cleanup.json",
+        "sha256": "5cea0a2d7b3969df61d7897fee79aabe33aa6ecc96f2408efe2b3696562c52fe",
+        "bytes": 625
+      },
+      "p06": {
+        "path": ".maturin/mac-v05/gate-s/p06/cleanup.json",
+        "sha256": "18ec19802d619a474c4468833d44326c00b026953e5a51141f0f33773c803feb",
+        "bytes": 572
+      },
+      "final": {
+        "path": ".maturin/mac-v05/gate-s/final/cleanup.json",
+        "sha256": "d0f0c660c122ef2344d1e9ee53be2bea8a2419a1bdc7c3e6336cdfa2f585f1e8",
+        "bytes": 574
+      }
+    },
+    "total_free_bytes_recovered": 833470464,
+    "final_cleanup": {
+      "status": "PASS",
+      "source_sha": "de3a63dcc5967de3c4285d988f0858b85d97c09e",
+      "source_tree": "f211c2445699c02afc1b5f599751f4862fb06804",
+      "before": {
+        "free_bytes": 560037728256,
+        "free_inodes": 81087892
+      },
+      "after": {
+        "free_bytes": 560109715456,
+        "free_inodes": 81090397
+      },
+      "gained_bytes": 71987200,
+      "gained_inodes": 2505,
+      "removed": [
+        ".maturin/mac-v05/gate-s/final/scratch"
+      ],
+      "retained_count": 119,
+      "retained_sha256": "4e80cdb2e15b2bd6dc3a1e053466a60a2a27714f4405ae902003a9499b469578",
+      "requires_fresh_offline_install": true
+    }
+  }
+}

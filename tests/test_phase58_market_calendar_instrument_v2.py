@@ -27,7 +27,7 @@ from quantbt.backends.native_portfolio_package import (
     run_portfolio_target_market,
     run_portfolio_target_market_v2,
 )
-from quantbt.core.market_calendar_v2 import prepare_market_handle_v2
+from quantbt.core.market_calendar_v2 import prepare_calendar_plan_v2, prepare_market_handle_v2
 from quantbt.walkforward import (
     WalkForwardConfig,
     WalkForwardEngine,
@@ -232,6 +232,37 @@ def test_phase58_reorder_future_cutoff_cache_and_close_are_deterministic() -> No
     cut_a.close()
     with pytest.raises(RuntimeError, match="closed"):
         cut_a.execution_view()
+
+
+def test_prepared_calendar_normalizes_timestamp_units_before_mapping_and_cache_lookup() -> None:
+    nanos = _index(0, 1, 2).as_unit("ns")
+    millis = nanos.as_unit("ms")
+    different = pd.to_datetime(millis.asi8, unit="ns", utc=True)
+    cache = PreparedMarketCacheV2(max_entries=3, max_bytes=10_000_000)
+    base = QuantBTEndpoint.prepare_market(_frame(nanos, 100.0), cache=cache)
+    same = QuantBTEndpoint.prepare_market(_frame(millis, 100.0), cache=cache)
+    other = QuantBTEndpoint.prepare_market(_frame(different, 100.0), cache=cache)
+    assert same is base
+    assert other.fingerprint != base.fingerprint
+    assert other.datetime_index.equals(different)
+
+    plan = prepare_calendar_plan_v2({"A": millis, "B": nanos})
+    assert plan.datetime_index.equals(nanos)
+    assert plan.map_for("A").canonical_to_local.tolist() == [0, 1, 2]
+    assert plan.map_for("B").canonical_to_local.tolist() == [0, 1, 2]
+
+
+def test_prepared_calendar_refuses_colliding_normalized_input_names() -> None:
+    index = _index(0, 1)
+    frame = _frame(index, 100.0)
+    with pytest.raises(ValueError, match="unique normalized symbols"):
+        prepare_calendar_plan_v2({1: index, "1": index})
+    with pytest.raises(ValueError, match="unique normalized symbols"):
+        QuantBTEndpoint.prepare_market({1: frame, "1": _frame(index, 120.0)})
+    with pytest.raises(ValueError, match="match the supplied market-data mapping exactly"):
+        QuantBTEndpoint.prepare_market({"AAA": frame}, symbols=["AAA", "AAA"])
+    with pytest.raises(ValueError, match="unique case-insensitive columns"):
+        QuantBTEndpoint.prepare_market(frame.assign(CLOSE=frame["open"]))
 
 
 def test_phase58_market_fingerprint_covers_volume_funding_and_event_clock() -> None:

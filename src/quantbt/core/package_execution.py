@@ -32,13 +32,17 @@ __all__ = [
 
 SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY = "sim_account_atomic_multi_currency"
 PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY = "order_package_atomic_multi_currency_v1"
+SIM_ACCOUNT_ATOMIC_NET_OUTPUT = "sim_account_atomic_net_output"
+PACKAGE_ATOMIC_NET_OUTPUT_CAPABILITY = "order_package_atomic_net_output_v1"
 
 _POLICIES = (
     "sequential", "concurrent", "hedge_after_primary", "sim_account_atomic",
     "modeled_native_spread", "modeled_rfq", SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY,
+    SIM_ACCOUNT_ATOMIC_NET_OUTPUT,
 )
 _ATOMIC_POLICIES = (
     "sim_account_atomic", "modeled_native_spread", "modeled_rfq", SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY,
+    SIM_ACCOUNT_ATOMIC_NET_OUTPUT,
 )
 _RECOVERY_POLICIES = ("abandon", "retry", "hedge", "unwind")
 _CARRY_PAYLOADS = {
@@ -402,10 +406,11 @@ class PackagePlan:
             raise ValueError("hedge policy requires an explicit hedge mandate")
         if self.policy in _ATOMIC_POLICIES:
             if self.hedge is not None or any(
-                type(node) is not PackageTrade or node.resource is not None
+                type(node) is not PackageTrade
+                or (node.resource is not None and self.policy != SIM_ACCOUNT_ATOMIC_NET_OUTPUT)
                 or node.command.demand_unit != "lots" for node in self.nodes
             ):
-                raise ValueError("atomic policies require fixed lots trades only, no resource/hedge/financial nodes")
+                raise ValueError("atomic policies require lot-based trades without hedge or financial nodes")
         if self.policy == SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY and (
                 len(self.nodes) != 3
                 or self.net_currency is not None
@@ -416,7 +421,37 @@ class PackagePlan:
                        for node in self.nodes)
         ):
             raise ValueError("multi-currency atomic requires three independent fixed-lot trades and no scalar net or sweep")
+        if self.policy == SIM_ACCOUNT_ATOMIC_NET_OUTPUT:
+            _validate_atomic_net_output(self, ancestors)
         _identities((self,))
+
+
+def _validate_atomic_net_output(plan: PackagePlan, ancestors: dict[int, set[int]]) -> None:
+    if (
+        len(plan.nodes) != 3 or plan.locus != "native"
+        or plan.target_units != 1 or plan.maximum_attempts != 1 or plan.maximum_steps < 3
+        or plan.recovery_policy != "abandon" or plan.risk_recovery
+        or plan.net_currency is not None or plan.sweep_currency is not None or plan.fees_included
+    ):
+        raise ValueError("atomic net output requires one native attempt at a three-leg cycle")
+    chain = sorted(plan.nodes, key=lambda node: len(ancestors[node.node_id]))
+    for index, node in enumerate(chain):
+        if (
+            node.recovery or node.command.style != "limit"
+            or node.command.reduce_only or node.command.post_only
+        ):
+            raise ValueError("atomic net output requires ordinary lot-based limit trades")
+        resource = node.resource
+        if index == 0:
+            if node.after or resource is not None:
+                raise ValueError("atomic net output must start from a fixed-lot entry")
+            continue
+        previous = chain[index - 1].node_id
+        if (
+            node.after != (previous,) or resource is None or resource.from_node != previous
+            or (resource.numerator, resource.denominator) != (1, 1)
+        ):
+            raise ValueError("atomic net output must consume the previous leg's net output")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -516,7 +551,7 @@ class PackageExecutionBundleV2(PackageExecutionBundle):
         for command in commands:
             plan = by_id.get(command.package_id)
             if (plan is None or plan.policy not in _ATOMIC_POLICIES
-                    or plan.policy == SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY):
+                    or plan.policy in (SIM_ACCOUNT_ATOMIC_MULTI_CURRENCY, SIM_ACCOUNT_ATOMIC_NET_OUTPUT)):
                 raise ValueError("parent control must bind a known atomic package plan")
             if command.account != plan.account:
                 raise ValueError("parent control account must match package plan")

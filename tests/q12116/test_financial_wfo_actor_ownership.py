@@ -184,7 +184,7 @@ def runtime(ownership, monkeypatch):
 
         def prepare(retention):
             assert retention == "score"
-            return SimpleNamespace(request=request, strategy_factory=factory)
+            return SimpleNamespace(request=request, strategy_factory=factory, portfolio=None)
 
         return SimpleNamespace(prepare=prepare, parts=parts, period=period, provider=provider)
 

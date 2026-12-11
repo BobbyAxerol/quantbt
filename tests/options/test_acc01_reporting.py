@@ -160,9 +160,11 @@ def test_f04_multiple_currencies_and_events_are_not_dumped_at_final_row(market):
 def test_f06_supported_option_buffer_still_controls_admission(market):
     chain, registry, spec = market
     package = _package(spec, int(chain["timestamp_ns"].min()))
-    admitted = NativeOptionBackend(_config(account=AccountConfig(initial_capital=20_000.0, margin_buffer=2_000.0))).run(
+    # Paying 0.021 BTC at USD 100,000 leaves USD 17,900 before
+    # the buffer. The mark contributes equally to equity and long margin.
+    admitted = NativeOptionBackend(_config(account=AccountConfig(initial_capital=20_000.0, margin_buffer=17_899.0))).run(
         chain=chain, instruments=registry, packages=[package])
-    rejected = NativeOptionBackend(_config(account=AccountConfig(initial_capital=20_000.0, margin_buffer=3_000.0))).run(
+    rejected = NativeOptionBackend(_config(account=AccountConfig(initial_capital=20_000.0, margin_buffer=17_901.0))).run(
         chain=chain, instruments=registry, packages=[package])
     assert len(admitted.fills) == 1
     assert len(rejected.fills) == 0

@@ -1,0 +1,1066 @@
+{
+  "schema": "qbt-mac-p00-findings/1",
+  "status": "SCOPE_REVIEW",
+  "release_baseline": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+  "candidate_revision": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+  "register_counts": {
+    "guide": 714,
+    "portfolio": 301,
+    "r3": 52,
+    "mac_v02": 40,
+    "family": 26,
+    "venue": 192,
+    "sdk": 60,
+    "wp": 82
+  },
+  "interpretation": "P00 captures baseline mismatches, scoped evidence, explicit refusals and remaining gates. A route family or candidate receipt does not imply every registered profile is supported.",
+  "classification": {
+    "MANDATORY_BINDING": "Every row needs an explicit source/profile disposition. Runtime gates use the approved scope cases.",
+    "VENUE_AUTHORITY_AND_PROFILE_REVIEW": "Need exact venue authority if selected. Existing synthetic vectors keep design status.",
+    "RI_CLAIM_GATE_REQUIRED": "RI release and source-dependent claims require their separate owner and evidence.",
+    "P12_PROFILE_SELECTION_OR_REFUSAL": "Optional advanced work requires profile approval or reviewed exclusion."
+  },
+  "scope_and_route_join": {
+    "method": "Direct WP identity for designated WPs and explicit owner gates for P00 rows. Later rows map to owner phase and strongest shared family. Multiple or phase-only matches require refinement.",
+    "route_rule": "Route candidates are source/disposition anchors, including expected refusals. A cross-phase or authority-gated reference is never a confirmed runtime tuple.",
+    "scope_cases": 82,
+    "route_profiles": 63,
+    "scope_join_counts": {
+      "MULTIPLE_PHASE_FAMILY_REFINE": 1007,
+      "PHASE_FAMILY_CANDIDATE": 297,
+      "P00_EXPLICIT_OWNER_GATE": 12,
+      "PHASE_ONLY_REFINE_ROUTE": 69,
+      "WORK_PACKAGE_ID": 82
+    },
+    "route_join_counts": {
+      "PHASE_FAMILY_CANDIDATE:MULTIPLE_REFINE": 478,
+      "FAMILY_CROSS_PHASE_REFINEMENT:MULTIPLE_REFINE": 165,
+      "PHASE_FAMILY_CANDIDATE": 94,
+      "RI_CLAIM_AUTHORITY_REQUIRED": 216,
+      "BACKEND_CLOCK_CANDIDATE:MULTIPLE_REFINE": 128,
+      "DECLARED_BACKEND_CANDIDATE": 96,
+      "PROPOSED_ADAPTER_PREDECESSOR_CANDIDATES": 97,
+      "FAMILY_CROSS_PHASE_REFINEMENT": 1,
+      "VENUE_PROFILE_AUTHORITY_REQUIRED": 192
+    }
+  },
+  "findings": [
+    {
+      "id": "PF:PF01",
+      "owner": "Q121 sizing/MAC",
+      "owning_phase": "P07",
+      "route_families": [
+        "PFAM:01",
+        "PFAM:11"
+      ],
+      "status": "HISTORICAL_FAIL_CURRENT_SCOPED_CONTROL",
+      "expected": {
+        "open_qty": 0.1,
+        "fees": 0.0,
+        "terminal_equity": 2001.0
+      },
+      "historical_actual": {
+        "backend": "native_portfolio",
+        "target": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "accepted": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "fees": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equity": [
+          2000.0,
+          2000.0,
+          2010.0,
+          2010.0
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "worktree(next-07):.maturin/mac-v05/p00-review-001/release-observations.json",
+          "sha256": "647d9a4ca5c601fa7c4bac88a1832e3c49e59ccb35e8a0ef3cccd0c8c0c34562",
+          "selector": "portfolio.default_signal_mult_10"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/mac-v05/p00-review-001/candidate-observations.json",
+          "sha256": "715117f3a273d62cbbe494f94a87b5215471fda46f30c70b6f691e1586821b22",
+          "selector": "portfolio.default_signal_alias_mult_10_fee_1pct"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-controls.xml",
+          "sha256": "464b7c1aaf0ae190f8516f064bf979ab93e4f60be3675ef20e5b8dd0233a1cb5",
+          "selector": "test_portfolio_multiplier_is_resolved_identically_for_direct_prepared_and_wfo"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/next-07/domain-hmd-fixes-001/candidate/qualification.json",
+          "sha256": "48d12c036816d71322a8dc4d242fbdb90b19334aeccf3f633eab383f967d2f6c"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/next-07/domain-hmd-fixes-001/candidate/installed/direct-literal.json",
+          "sha256": "860ac2a6dae88c046adff2d9825540d5534263c3e442819148cc2ef71eb785b9",
+          "selector": "portfolio.default"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/next-07/domain-hmd-fixes-001/candidate/installed/rebuilt-literal.json",
+          "sha256": "357aff0c3b39cc7fce51e2f41df59d16910532db571dc4ea7bea6f4f46ae500a",
+          "selector": "portfolio.default"
+        }
+      ],
+      "candidate_acceptance_next": "Reuse exact roles for the two-symbol alias controls. Keep the older single-symbol release failure and correction as separate evidence. P02/P07 cover remaining product/lot and profile dimensions on the selected artifact.",
+      "severity": "P0",
+      "impact": "Wrong accepted notional and monetary PnL when contract multiplier differs from one.",
+      "baseline_revision": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+      "successor_to_qualify": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "candidate_scoped_control": {
+        "candidate_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+        "status": "SCOPED_SUCCESSOR_EVIDENCE",
+        "observed_assertions": {
+          "direct_prepared_accepted": [
+            0.1,
+            -0.5
+          ],
+          "notional": [
+            100,
+            -100
+          ],
+          "fees": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "equity_with_fees": [
+            2000,
+            1998,
+            1998,
+            1998
+          ]
+        },
+        "retained_by_role": [
+          {
+            "role": "direct",
+            "evidence_ref": ".maturin/mac-v05/p00/approved/direct-controls.json",
+            "sha256": "5be3a5204b02f2502573e9639d325ced7faf5795bc4e07ecc9228babb6845d43",
+            "junit_ref": ".maturin/mac-v05/p00/approved/direct-controls.xml",
+            "junit_sha256": "07db73fd8127d61e9d9a7f4079532f3133911ee80c4629829dbf918d1b18d3a2",
+            "selected_green_nodes": {
+              "test_portfolio_signal_sizing_preserves_per_symbol_notional_through_prepared_context": 2,
+              "test_series_sizing_uses_contract_multiplier": 8
+            }
+          },
+          {
+            "role": "rebuilt",
+            "evidence_ref": ".maturin/mac-v05/p00/approved/rebuilt-controls.json",
+            "sha256": "d6902be0822939f685df4ad1a9c2e65e9e6a911816e7389690ba6c33dac2f3c9",
+            "junit_ref": ".maturin/mac-v05/p00/approved/rebuilt-controls.xml",
+            "junit_sha256": "59e21537112b654b33c813310bfe925a84b7089dbbadaf67ae8d290780f1c0e6",
+            "selected_green_nodes": {
+              "test_portfolio_signal_sizing_preserves_per_symbol_notional_through_prepared_context": 2,
+              "test_series_sizing_uses_contract_multiplier": 8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "PF:PF09",
+      "owner": "Q121 portfolio result/APF",
+      "owning_phase": "P07",
+      "route_families": [
+        "PFAM:11",
+        "PFAM:21",
+        "PFAM:25"
+      ],
+      "status": "HISTORICAL_REPORT_MISMATCH_REBIND",
+      "expected": {
+        "open_qty": 0.1,
+        "fees": 2.0100000000000002,
+        "terminal_equity": 1998.99
+      },
+      "historical_actual": {
+        "backend": "legacy_portfolio",
+        "target": [
+          0.0,
+          0.1,
+          0.0,
+          0.0
+        ],
+        "accepted": [
+          0.0,
+          0.1,
+          0.0,
+          0.0
+        ],
+        "fees": [],
+        "equity": [
+          2000.0,
+          1999.0,
+          1998.99,
+          1998.99
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "worktree(next-07):.maturin/mac-v05/p00-review-001/release-observations.json",
+          "sha256": "647d9a4ca5c601fa7c4bac88a1832e3c49e59ccb35e8a0ef3cccd0c8c0c34562",
+          "selector": "portfolio.legacy_signal_mult_10_fee_1pct_control"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/mac-v05/p00-review-001/legacy-readback.json",
+          "sha256": "5e3bf13c4c21ffe3d7b4f017c95020f77ecaaa51e8741c6704fe0b703a4efeb7"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/next-07/domain-hmd-fixes-001/candidate/qualification.json",
+          "sha256": "48d12c036816d71322a8dc4d242fbdb90b19334aeccf3f633eab383f967d2f6c"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/next-07/domain-hmd-fixes-001/candidate/installed/direct-literal.json",
+          "sha256": "860ac2a6dae88c046adff2d9825540d5534263c3e442819148cc2ef71eb785b9",
+          "selector": "portfolio.legacy_with_fees"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/next-07/domain-hmd-fixes-001/candidate/installed/rebuilt-literal.json",
+          "sha256": "357aff0c3b39cc7fce51e2f41df59d16910532db571dc4ea7bea6f4f46ae500a",
+          "selector": "portfolio.legacy_with_fees"
+        },
+        {
+          "ref": "worktree(next-07):upgrade/implement.md#next-07-portfolio-hmd-fixes"
+        }
+      ],
+      "candidate_acceptance_next": "Reuse the exact installed two-leg attribution. Historical release empty standard fee is a distinct one-symbol fixture. P07 covers remaining public mode/retention dimensions and one-way alias controls.",
+      "severity": "P0",
+      "impact": "Correct cash postings appear as missing fees to reporting/API consumers.",
+      "baseline_revision": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+      "successor_to_qualify": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "candidate_scoped_control": {
+        "candidate_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+        "status": "SCOPED_SUCCESSOR_EVIDENCE",
+        "observed_assertions": {
+          "facade": "PortfolioBacktestEngine legacy, two legs",
+          "fee_series": [
+            0,
+            2,
+            0,
+            2
+          ],
+          "terminal_equity": 992,
+          "fee_equals_metadata": true,
+          "slippage_total": 4
+        },
+        "retained_by_role": [
+          {
+            "role": "direct",
+            "evidence_ref": ".maturin/mac-v05/p00/approved/direct-controls.json",
+            "sha256": "5be3a5204b02f2502573e9639d325ced7faf5795bc4e07ecc9228babb6845d43",
+            "junit_ref": ".maturin/mac-v05/p00/approved/direct-controls.xml",
+            "junit_sha256": "07db73fd8127d61e9d9a7f4079532f3133911ee80c4629829dbf918d1b18d3a2",
+            "selected_green_nodes": {
+              "test_legacy_facade_slippage_and_per_leg_fee_attribution_are_exact": 1
+            }
+          },
+          {
+            "role": "rebuilt",
+            "evidence_ref": ".maturin/mac-v05/p00/approved/rebuilt-controls.json",
+            "sha256": "d6902be0822939f685df4ad1a9c2e65e9e6a911816e7389690ba6c33dac2f3c9",
+            "junit_ref": ".maturin/mac-v05/p00/approved/rebuilt-controls.xml",
+            "junit_sha256": "59e21537112b654b33c813310bfe925a84b7089dbbadaf67ae8d290780f1c0e6",
+            "selected_green_nodes": {
+              "test_legacy_facade_slippage_and_per_leg_fee_attribution_are_exact": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "R4:FillReplay-identity",
+      "owner": "Q121 schema/ledger",
+      "owning_phase": "P01",
+      "route_families": [
+        "PFAM:10",
+        "PFAM:19"
+      ],
+      "status": "HISTORICAL_FAIL_CANDIDATE_R3_SCOPED_REBIND",
+      "expected": {
+        "ids": [
+          9007199254740992,
+          9007199254740993
+        ],
+        "fees": 0.75,
+        "accepted_funding_count": 2,
+        "funding_debit": 9.0,
+        "terminal_equity": 990.25,
+        "refusal": "Fractional or boolean symbols reject before mutation"
+      },
+      "historical_actual": {
+        "large-distinct-ids": {
+          "raw_ids": [
+            9007199254740992,
+            9007199254740993
+          ],
+          "norm_ids": [
+            9007199254740992,
+            9007199254740992
+          ],
+          "raw_seq": [
+            0,
+            1
+          ],
+          "norm_seq": [
+            0,
+            1
+          ],
+          "raw_symbol": [
+            "AAA",
+            "AAA"
+          ],
+          "norm_symbol": [
+            "AAA",
+            "AAA"
+          ],
+          "endpoint_error": "ValueError('invalid FillReplay V2 fill row')",
+          "warnings": []
+        },
+        "large-distinct-sequences": {
+          "raw_ids": [
+            11,
+            12
+          ],
+          "norm_ids": [
+            11,
+            12
+          ],
+          "raw_seq": [
+            9007199254740992,
+            9007199254740993
+          ],
+          "norm_seq": [
+            9007199254740992,
+            9007199254740992
+          ],
+          "raw_symbol": [
+            "AAA",
+            "AAA"
+          ],
+          "norm_symbol": [
+            "AAA",
+            "AAA"
+          ],
+          "endpoint_error": "ValueError('FillReplay V2 fill rows must be strictly sorted by bar_index then sequence')",
+          "warnings": []
+        },
+        "funding-large-ids": {
+          "raw_ids": [
+            11,
+            12
+          ],
+          "norm_ids": [
+            11,
+            12
+          ],
+          "raw_seq": [
+            0,
+            1
+          ],
+          "norm_seq": [
+            0,
+            1
+          ],
+          "raw_symbol": [
+            "AAA",
+            "AAA"
+          ],
+          "norm_symbol": [
+            "AAA",
+            "AAA"
+          ],
+          "funding_ids": [
+            9007199254740992,
+            9007199254740993
+          ],
+          "norm_funding_ids": [
+            9007199254740992,
+            9007199254740992
+          ],
+          "endpoint": {
+            "positions": [
+              [
+                3.0,
+                0.0
+              ],
+              [
+                3.0,
+                0.0
+              ],
+              [
+                3.0,
+                0.0
+              ]
+            ],
+            "equity": [
+              999.25,
+              996.25,
+              996.25
+            ],
+            "fees": [
+              0.75,
+              0.0,
+              0.0
+            ],
+            "funding": [
+              0.0,
+              3.0,
+              0.0
+            ],
+            "receipts": {
+              "accepted_fill_count": 2,
+              "rejected_fill_count": 0,
+              "accepted_funding_count": 1,
+              "rejected_funding_count": 1,
+              "trace_fingerprint": "150c6988b547b02754ebec828648b507",
+              "fill_replay_accounting_backend": "rust_v2"
+            }
+          },
+          "typed_funding_control": {
+            "positions": [
+              [
+                3.0,
+                0.0
+              ],
+              [
+                3.0,
+                0.0
+              ],
+              [
+                3.0,
+                0.0
+              ]
+            ],
+            "equity": [
+              999.25,
+              990.25,
+              990.25
+            ],
+            "fees": [
+              0.75,
+              0.0,
+              0.0
+            ],
+            "funding": [
+              0.0,
+              9.0,
+              0.0
+            ],
+            "receipts": {
+              "accepted_fill_count": 2,
+              "rejected_fill_count": 0,
+              "accepted_funding_count": 2,
+              "rejected_funding_count": 0,
+              "trace_fingerprint": "a7f0ee53eeb508ae49649113f1c89ea2",
+              "fill_replay_accounting_backend": "rust_v2"
+            }
+          },
+          "warnings": []
+        },
+        "fractional-symbols": {
+          "raw_ids": [
+            11,
+            12
+          ],
+          "norm_ids": [
+            11,
+            12
+          ],
+          "raw_seq": [
+            0,
+            1
+          ],
+          "norm_seq": [
+            0,
+            1
+          ],
+          "raw_symbol": [
+            -0.2,
+            1.9
+          ],
+          "norm_symbol": [
+            "AAA",
+            "BBB"
+          ],
+          "endpoint": {
+            "positions": [
+              [
+                1.0,
+                2.0
+              ],
+              [
+                1.0,
+                2.0
+              ],
+              [
+                1.0,
+                2.0
+              ]
+            ],
+            "equity": [
+              999.25,
+              999.25,
+              999.25
+            ],
+            "fees": [
+              0.75,
+              0.0,
+              0.0
+            ],
+            "funding": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "receipts": {
+              "accepted_fill_count": 2,
+              "rejected_fill_count": 0,
+              "accepted_funding_count": 0,
+              "rejected_funding_count": 0,
+              "trace_fingerprint": "a585ae18e7ac1860cf696b5f8491287a",
+              "fill_replay_accounting_backend": "rust_v2"
+            }
+          },
+          "warnings": []
+        },
+        "boolean-symbol": {
+          "raw_ids": [
+            11,
+            12
+          ],
+          "norm_ids": [
+            11,
+            12
+          ],
+          "raw_seq": [
+            0,
+            1
+          ],
+          "norm_seq": [
+            0,
+            1
+          ],
+          "raw_symbol": [
+            true,
+            "AAA"
+          ],
+          "norm_symbol": [
+            "BBB",
+            "AAA"
+          ],
+          "endpoint": {
+            "positions": [
+              [
+                2.0,
+                1.0
+              ],
+              [
+                2.0,
+                1.0
+              ],
+              [
+                2.0,
+                1.0
+              ]
+            ],
+            "equity": [
+              999.25,
+              999.25,
+              999.25
+            ],
+            "fees": [
+              0.75,
+              0.0,
+              0.0
+            ],
+            "funding": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "receipts": {
+              "accepted_fill_count": 2,
+              "rejected_fill_count": 0,
+              "accepted_funding_count": 0,
+              "rejected_funding_count": 0,
+              "trace_fingerprint": "a80d6f76ad89c5f7eeea7230d9be7b39",
+              "fill_replay_accounting_backend": "rust_v2"
+            }
+          },
+          "warnings": []
+        }
+      },
+      "evidence": [
+        {
+          "ref": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_4.zip!/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_3.zip!/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_2.zip!/previous/QUANTBT_1_3_0_ENGINEERING_EVIDENCE_R4.zip!/identity_probe.json",
+          "sha256": "20c2b94597f4abaf58ccd6b5be96f6bf36062a7b353f6d73b3bf6b608052a18f"
+        },
+        {
+          "ref": "worktree(next-07):tests/test_fill_replay_v2_identity.py",
+          "selector": "test_installed_facade_binds_exact_ids_to_actual_acceptance_and_rejection"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/next-07/audit-r3-package-a/qualification.json",
+          "sha256": "6d86b886de6da6d5e098a2bf9f2b849f2e5f86f230e95c0703faef902471a34f"
+        },
+        {
+          "ref": "worktree(next-07):upgrade/implement.md#next-07-independent-audit-r3-a-exit",
+          "role": "earlier exact receipt; confirm tuple"
+        }
+      ],
+      "candidate_acceptance_next": "Reuse exact R3 A fixture cells for P01 if candidate tuple remains fixed. R4 original $990.25 and its raw ID data stay separate from the R3 A $985 check.",
+      "severity": "P0",
+      "impact": "Lossy identity can discard executions/funding or address the wrong instrument.",
+      "baseline_revision": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+      "successor_to_qualify": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "candidate_scoped_control": {
+        "candidate_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+        "status": "SCOPED_SUCCESSOR_EVIDENCE",
+        "observed_assertions": {
+          "fixture": "R3 A typed/frame with symbol-axis permutations",
+          "terminal_equity": 985,
+          "funding_debits": [
+            1,
+            6,
+            2
+          ],
+          "fees": [
+            1,
+            2,
+            3
+          ],
+          "receipt_status": "retained"
+        },
+        "retained_by_role": [
+          {
+            "role": "direct",
+            "evidence_ref": ".maturin/mac-v05/p00/approved/direct-controls.json",
+            "sha256": "5be3a5204b02f2502573e9639d325ced7faf5795bc4e07ecc9228babb6845d43",
+            "junit_ref": ".maturin/mac-v05/p00/approved/direct-controls.xml",
+            "junit_sha256": "07db73fd8127d61e9d9a7f4079532f3133911ee80c4629829dbf918d1b18d3a2",
+            "selected_green_nodes": {
+              "test_installed_facade_binds_exact_ids_to_actual_acceptance_and_rejection": 4,
+              "test_frame_symbol_codes_require_an_exact_name_or_integer": 16,
+              "test_frame_bounds_allow_exact_signed_limit_and_uint64_without_float_cast": 1
+            }
+          },
+          {
+            "role": "rebuilt",
+            "evidence_ref": ".maturin/mac-v05/p00/approved/rebuilt-controls.json",
+            "sha256": "d6902be0822939f685df4ad1a9c2e65e9e6a911816e7389690ba6c33dac2f3c9",
+            "junit_ref": ".maturin/mac-v05/p00/approved/rebuilt-controls.xml",
+            "junit_sha256": "59e21537112b654b33c813310bfe925a84b7089dbbadaf67ae8d290780f1c0e6",
+            "selected_green_nodes": {
+              "test_installed_facade_binds_exact_ids_to_actual_acceptance_and_rejection": 4,
+              "test_frame_symbol_codes_require_an_exact_name_or_integer": 16,
+              "test_frame_bounds_allow_exact_signed_limit_and_uint64_without_float_cast": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "R4:Canonical-cost",
+      "owner": "Q121 sizing/cost",
+      "owning_phase": "P01",
+      "route_families": [
+        "PFAM:02"
+      ],
+      "status": "HISTORICAL_SCOPE_CANDIDATE_R3_SCOPED_REBIND",
+      "expected": {
+        "profile": "pct_equity linear, 5 lots, 100→110, fee_rate=0.01, slippage_bps=0",
+        "fee_postings": [
+          0.0,
+          5.0,
+          0.0,
+          5.5
+        ],
+        "terminal_equity": 1039.5,
+        "refusal": "Conflict fee or slippage aliases fail before account."
+      },
+      "historical_actual": {
+        "status": "Archived R4 prose and independent literal cost vector",
+        "control": "100 bps alone on flat 100 price yields terminal NAV 990 for 5 lots."
+      },
+      "evidence": [
+        {
+          "ref": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_4.zip!/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_3.zip!/prior/QUANTBT_1_3_0_ENGINEERING_HANDOFF_R4_VI.md",
+          "sha256": "c78476556e23ad1e91c1da7f1642c7e45689fc952725120195fb9053a89d1b5a"
+        },
+        {
+          "ref": "worktree(next-07):tests/test_r3_order_validation_and_pct_equity_cost.py",
+          "selector": "test_pct_equity_applies_one_way_and_round_trip_aliases_once"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/next-07/audit-r3-package-a/qualification.json",
+          "sha256": "6d86b886de6da6d5e098a2bf9f2b849f2e5f86f230e95c0703faef902471a34f"
+        },
+        {
+          "ref": "worktree(next-07):upgrade/implement.md#next-07-independent-audit-r3-a-exit",
+          "role": "earlier exact receipt; confirm tuple"
+        }
+      ],
+      "candidate_acceptance_next": "Reuse exact successor evidence for these pinned scalar routes. Keep portfolio and any changed backend or costs as separate P01/P07 cases.",
+      "severity": "P0",
+      "impact": "Incorrect public costs change net PnL and the optimizer ranking.",
+      "baseline_revision": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+      "successor_to_qualify": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+      "candidate_scoped_control": {
+        "candidate_sha": "d05872ddf5308893ba324caec8f381c9122dd4f3",
+        "status": "SCOPED_SUCCESSOR_EVIDENCE",
+        "observed_assertions": {
+          "runtimes": [
+            "numba",
+            "rust"
+          ],
+          "fees": [
+            0,
+            5,
+            0,
+            5.5
+          ],
+          "canonical_fee_terminal_equity": 1039.5,
+          "slippage_100bps_terminal_equity": 990,
+          "conflicting_aliases": "expected refusal"
+        },
+        "retained_by_role": [
+          {
+            "role": "direct",
+            "evidence_ref": ".maturin/mac-v05/p00/approved/direct-controls.json",
+            "sha256": "5be3a5204b02f2502573e9639d325ced7faf5795bc4e07ecc9228babb6845d43",
+            "junit_ref": ".maturin/mac-v05/p00/approved/direct-controls.xml",
+            "junit_sha256": "07db73fd8127d61e9d9a7f4079532f3133911ee80c4629829dbf918d1b18d3a2",
+            "selected_green_nodes": {
+              "test_pct_equity_applies_one_way_and_round_trip_aliases_once": 6,
+              "test_pct_equity_slippage_aliases_drive_cash_and_applied_metadata": 6,
+              "test_pct_equity_refuses_conflicting_cost_fields": 2
+            }
+          },
+          {
+            "role": "rebuilt",
+            "evidence_ref": ".maturin/mac-v05/p00/approved/rebuilt-controls.json",
+            "sha256": "d6902be0822939f685df4ad1a9c2e65e9e6a911816e7389690ba6c33dac2f3c9",
+            "junit_ref": ".maturin/mac-v05/p00/approved/rebuilt-controls.xml",
+            "junit_sha256": "59e21537112b654b33c813310bfe925a84b7089dbbadaf67ae8d290780f1c0e6",
+            "selected_green_nodes": {
+              "test_pct_equity_applies_one_way_and_round_trip_aliases_once": 6,
+              "test_pct_equity_slippage_aliases_drive_cash_and_applied_metadata": 6,
+              "test_pct_equity_refuses_conflicting_cost_fields": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "R4:Triangle-final-leg",
+      "owner": "Q121 packages",
+      "owning_phase": "P06",
+      "route_families": [
+        "PFAM:16",
+        "PFAM:17",
+        "PFAM:19"
+      ],
+      "status": "HISTORICAL_EXECUTION_ORACLE",
+      "expected": {
+        "full": [
+          100098,
+          0,
+          0
+        ],
+        "missing_third_leg": [
+          90000,
+          0,
+          9900
+        ],
+        "currency_minor_units": "USDT/A/B"
+      },
+      "historical_actual": {
+        "full": {
+          "balances_minor_units": [
+            100098,
+            0,
+            0
+          ],
+          "oracle": [
+            100098,
+            0,
+            0
+          ],
+          "original_fills": 3,
+          "family": "EXECUTED_ON_SHARED_NATIVE_OWNER",
+          "flags": [
+            {
+              "quantity_complete": true,
+              "lifecycle_complete": true,
+              "sweep_complete": true,
+              "sweep_specified": true,
+              "stopped": true,
+              "failed": false,
+              "pending_atomic": false,
+              "actor_at_valid": true,
+              "physical_observed_at_valid": false
+            }
+          ]
+        },
+        "no_third": {
+          "balances_minor_units": [
+            90000,
+            0,
+            9900
+          ],
+          "oracle": [
+            90000,
+            0,
+            9900
+          ],
+          "original_fills": 2,
+          "family": "EXECUTED_ON_SHARED_NATIVE_OWNER",
+          "flags": [
+            {
+              "quantity_complete": false,
+              "lifecycle_complete": false,
+              "sweep_complete": false,
+              "sweep_specified": true,
+              "stopped": true,
+              "failed": false,
+              "pending_atomic": false,
+              "actor_at_valid": true,
+              "physical_observed_at_valid": false
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "ref": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_4.zip!/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_3.zip!/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_2.zip!/previous/QUANTBT_1_3_0_ENGINEERING_EVIDENCE_R4.zip!/triangle_probe.json",
+          "sha256": "1d3ffbfd332c19b34a917749156d94689fa23a4cf5024736f15733df13c0ec1f"
+        },
+        {
+          "ref": "worktree(next-07):tests/families_q12112/test_triangle_venues.py"
+        }
+      ],
+      "candidate_acceptance_next": "Distinguish actual committed serial-leg residuals from a modeled FOK atomic rollback/no-fill proof. Pin products, clocks, prefunding, fees, depth and leg receipt before acceptance.",
+      "severity": "P0",
+      "impact": "Missing intermediate cash or inventory would misstate the committed residual.",
+      "baseline_revision": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+      "successor_to_qualify": "d05872ddf5308893ba324caec8f381c9122dd4f3"
+    },
+    {
+      "id": "PF:REFUSE_CLOSE_TARGET_ORDERS",
+      "owner": "MAC portfolio/Q121",
+      "owning_phase": "P07",
+      "route_families": [
+        "PFAM:11",
+        "PFAM:12"
+      ],
+      "status": "EXPLICIT_REFUSAL_CANDIDATE_SCOPED",
+      "expected": {
+        "forbidden_inputs": [
+          "working GTC/IOC/FOK order tape",
+          "stop/trigger/trailing order",
+          "unsupported portfolio margin policy"
+        ],
+        "expected": "Reject before account mutation or route on separately qualified explicit order API"
+      },
+      "historical_actual": {
+        "case_ids": [
+          "PF_R1:P08",
+          "PF_R1:P09",
+          "PF_R1:P10"
+        ],
+        "authority": "existing close-target owner"
+      },
+      "evidence": [
+        {
+          "ref": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_4.zip!/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_3.zip!/registers/portfolio_coverage_phase_triage.csv#P08/P09/P10"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-probe_confirmed.json",
+          "sha256": "317b6205e7a1d8277f5a1c8dbe6b2d1b45b4db15252750c55209ee6cb1a498ee",
+          "selector": "endpoint_ownership"
+        }
+      ],
+      "candidate_acceptance_next": "Retain direct and prepared malformed-input refusal; CAPABILITY_MISSING on unknown native descriptor, no fallback semantics.",
+      "severity": "P0",
+      "impact": "Accepting an order tape on a close-target route implies unsupported order semantics.",
+      "baseline_revision": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+      "successor_to_qualify": "d05872ddf5308893ba324caec8f381c9122dd4f3"
+    },
+    {
+      "id": "MAC:REFUSE_OVERLAP_MVP",
+      "owner": "MAC execution/Q121 ledger",
+      "owning_phase": "P11",
+      "route_families": [
+        "PFAM:12",
+        "PFAM:13",
+        "PFAM:19"
+      ],
+      "status": "EXPECTED_REFUSAL_DESIGN_ONLY",
+      "expected": {
+        "profile": "one shared linear quote-settled account, disjoint universes",
+        "cases": [
+          "same-symbol overlap",
+          "multiple settlement currencies",
+          "independent-alpha NAV or margin used as shared cash",
+          "unsupported route capability",
+          "missing actual owner or receipt"
+        ]
+      },
+      "historical_actual": {
+        "status": "MAC public factory and joint MVP adapter are proposed at P00"
+      },
+      "evidence": [
+        {
+          "ref": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/registers/sdk_acceptance.csv#SDK48"
+        },
+        {
+          "ref": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_4.zip!/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_3.zip!/registers/mac_gate_phase_map.csv#MC-G22"
+        }
+      ],
+      "candidate_acceptance_next": "Review P11 refusal before any ledger or strategy mutation. Review overlap/currency topology separately at P12.",
+      "severity": "P0",
+      "impact": "Unqualified owner overlap may give two alphas authority over one balance or order.",
+      "baseline_revision": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+      "successor_to_qualify": "d05872ddf5308893ba324caec8f381c9122dd4f3"
+    },
+    {
+      "id": "P00:HMD-completeness",
+      "owner": "Data/OMA",
+      "owning_phase": "P00",
+      "route_families": [
+        "PFAM:18",
+        "PFAM:24"
+      ],
+      "status": "HISTORICAL_FAIL_CURRENT_FIXTURE_SCOPE",
+      "expected": {
+        "observations_per_hour": 60,
+        "on_gap": "refuse or preserve unavailable, never invent a trade price",
+        "product": "reject dated delivery symbol presented as perpetual"
+      },
+      "historical_actual": {
+        "baseline_59_of_60": "produced one hour close",
+        "baseline_wrong_product": "dated symbol labeled perpetual"
+      },
+      "evidence": [
+        {
+          "ref": "worktree(next-07):.maturin/mac-v05/p00-review-001/candidate-observations.json",
+          "sha256": "715117f3a273d62cbbe494f94a87b5215471fda46f30c70b6f691e1586821b22",
+          "selector": "hmd"
+        },
+        {
+          "ref": "worktree(next-07):.maturin/next-07/public-endpoint-companion-fixes-007/candidate/direct-hmd_control.json",
+          "sha256": "01f74036bd9e8a83c9593b1670787c99917fb16b90e53928976f82cbdfa06980"
+        }
+      ],
+      "candidate_acceptance_next": "Only authorized HMD SDK/manifest reads and captured temporal fixtures qualify each clock/venue. Rebind future sources with new manifest and product ID, preserve missing minute control.",
+      "severity": "P1",
+      "impact": "Incomplete data can create a false closed-bar price and hedge execution.",
+      "baseline_revision": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+      "successor_to_qualify": "d05872ddf5308893ba324caec8f381c9122dd4f3"
+    },
+    {
+      "id": "P00:VENUE-AUTHORITY",
+      "owner": "OMA venue authority",
+      "owning_phase": "P00",
+      "route_families": [
+        "PFAM:13",
+        "PFAM:14",
+        "PFAM:18",
+        "PFAM:19",
+        "PFAM:24"
+      ],
+      "status": "PROFILE_AUTHORITY_OPEN",
+      "expected": {
+        "proof": "profile-specific venue or justified scoped simulator label; clock, precision, currency and eligibility pinned"
+      },
+      "historical_actual": {
+        "status": "192 synthetic venue obligations remain design rows"
+      },
+      "evidence": [
+        {
+          "ref": "upgrade/local/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_5/prior/QUANTBT_PORTFOLIO_AND_MULTI_ALPHA_CAPITAL_EVIDENCE_V0_4.zip!/registers/venue_cases.csv#VP-001..VP-192"
+        }
+      ],
+      "candidate_acceptance_next": "Disjoint shared linear MVP can use synthetic oracle if labeled. Account, venue/paper/live and optional topologies keep separate gates.",
+      "severity": "P1",
+      "impact": "Venue account outcomes need matching data and account rules before external claims.",
+      "baseline_revision": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+      "successor_to_qualify": "d05872ddf5308893ba324caec8f381c9122dd4f3"
+    },
+    {
+      "id": "P00:RI-RELEASE-SIGNOFF",
+      "owner": "RI/APF release reviewers",
+      "owning_phase": "P00",
+      "route_families": [
+        "PFAM:21",
+        "PFAM:22",
+        "PFAM:23",
+        "PFAM:25"
+      ],
+      "status": "DOWNSTREAM_CLAIM_OPEN",
+      "expected": {
+        "proof": "causal Original or authorized same-tuple equivalent; cash/FX and archive scope when claimed"
+      },
+      "historical_actual": {
+        "status": "Readback receipts exist; 29 release signoffs and production claim remain separately owned."
+      },
+      "evidence": [
+        {
+          "ref": "worktree(next-07):docs/upgrades/ri/CONVERGENCE_SIGNOFF_GATES.md"
+        }
+      ],
+      "candidate_acceptance_next": "Do not inherit research or venue acceptance from source/JSON shape. Holdout first-look and production policy need separate approvals.",
+      "severity": "P1",
+      "impact": "A replay result by itself cannot substantiate unrelated market or production claims.",
+      "baseline_revision": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+      "successor_to_qualify": "d05872ddf5308893ba324caec8f381c9122dd4f3"
+    },
+    {
+      "id": "P00:Q121-WFO-CUSTODY",
+      "owner": "Q121 WFO/APF",
+      "owning_phase": "P13",
+      "route_families": [
+        "PFAM:21",
+        "PFAM:23",
+        "PFAM:25",
+        "PFAM:26"
+      ],
+      "status": "DOWNSTREAM_PERFORMANCE_CLAIM_OPEN",
+      "expected": {
+        "proof": "Same-work exact installed qualification with measured counters, score parity and representative workload"
+      },
+      "historical_actual": {
+        "status": "R05 whole-work support remains INCONCLUSIVE; final scoped 16.7/16.8 coverage is separately owned."
+      },
+      "evidence": [
+        {
+          "ref": "worktree(next-07):docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+          "locator": "R05 /16.7"
+        },
+        {
+          "ref": "worktree(next-07):docs/upgrades/q121-16/CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md"
+        }
+      ],
+      "candidate_acceptance_next": "Preserve prior timing and counter support. Retain scope-specific evidence and verify permitted fold ancestry, data roles and receipt cutoffs.",
+      "severity": "P1",
+      "impact": "Cross-workload timing cannot close a same-work performance gate.",
+      "baseline_revision": "9604f11ab6e327fa956bffac5a094eaefb986a54",
+      "successor_to_qualify": "d05872ddf5308893ba324caec8f381c9122dd4f3"
+    }
+  ]
+}

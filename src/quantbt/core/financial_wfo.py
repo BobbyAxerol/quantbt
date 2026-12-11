@@ -82,12 +82,19 @@ class FinancialWfoBuildRequestV1:
 class FinancialWfoExecutionV1:
     request: object
     strategy_factory: Callable | None = None
+    portfolio: object | None = None
 
     def __post_init__(self):
         from .financial_transport import financial_component
         financial_component(self.request)
         if self.strategy_factory is not None and not callable(self.strategy_factory):
             raise TypeError("financial WFO callback requires a fresh strategy factory")
+        if self.portfolio is not None:
+            from ..alpha_portfolio._runner import AlphaPortfolioEndpoint
+
+            if (type(self.portfolio) is not AlphaPortfolioEndpoint or self.strategy_factory is not None
+                    or self.request is not self.portfolio.market.request):
+                raise TypeError("financial WFO requires the exact typed portfolio endpoint and its request")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -102,12 +109,15 @@ class FinancialWfoProviderV1:
     provider_id: str
     economics_id: str
     build: Callable[[FinancialWfoBuildRequestV1], FinancialWfoExecutionV1] = field(repr=False)
+    trial_retention: str = "score"
     schema_version: int = field(default=1, init=False)
 
     def __post_init__(self):
         if type(self.provider_id) is not str or not self.provider_id.strip() or not callable(self.build):
             raise ValueError("financial WFO provider requires a versioned identity and builder")
         require_digest(self.economics_id, "economics_id")
+        if self.trial_retention not in ("score", "audit"):
+            raise ValueError("financial WFO trials require score or audit retention")
 
     def prepare(self, value):
         if type(value) is not FinancialWfoBuildRequestV1 or value.economics_id != self.economics_id:
@@ -115,6 +125,8 @@ class FinancialWfoProviderV1:
         output = self.build(value)
         if type(output) is not FinancialWfoExecutionV1:
             raise TypeError("financial WFO builder must return one typed execution, not account outputs")
+        if output.portfolio is not None and (self.trial_retention != "audit" or value.retention != "audit"):
+            raise ValueError("MAC financial WFO requires explicit audit retention in trials and execution")
         from .financial_transport import financial_component
         request = financial_component(output.request)
         from .financial_wfo_economics import financial_wfo_economics_identity

@@ -1,4 +1,5 @@
 pub mod carry;
+mod finite_sum;
 mod linear_v1;
 pub mod native_currency;
 mod positions;

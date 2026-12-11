@@ -16,15 +16,23 @@ import pandas as pd
 
 from ..core.preprocessor import (
     PreparedMarketArrays,
+    align_portfolio_prices,
     align_series,
     build_arrays,
     build_market_arrays,
     build_signal_matrix,
+    build_tradable_matrix,
     market_data_signature,
     prepare_funding,
+    require_matching_prepared_market,
+    require_matching_prepared_overlay,
     validate_datetime,
 )
 from ..core.constraints import build_quantity_constraints, quantize_target_units_matrix
+from ..core.capital_returns import (
+    POSITIVE_CAPITAL_PREFIX, capital_prefix_returns, retain_capital_prefix_on_deficit,
+)
+from .linear_package_preflight import apply_package_margin_policy
 from ..core.results import BacktestResultV2, BacktestScalarScoreResult
 from ..core.schema import (
     AccountConfig,
@@ -46,8 +54,6 @@ from ..core.arbitrage import (
     FundingArbitrageSpec,
     IndexBasketArbSpec,
     OptionsVolArbSpec,
-    PackageExecutionKind,
-    PackageRejection,
     SizingPolicyKind,
     SpotPerpCashCarrySpec,
     StatArbPairSpec,
@@ -55,8 +61,6 @@ from ..core.arbitrage import (
     build_arbitrage_order_plan,
 )
 from ..core.basket import build_frozen_basket_orders
-from ..core.orders import OrderIntent
-from ..core.preprocessor import build_tradable_matrix
 from ..core.schema import OrderSide
 from ..core.target_intents import StaticDcaTargetStepV1, StaticTargetTapeV1, compile_static_dca_target_tape
 from ..preparation.native_execution import NativeExecutionPreparationCache
@@ -391,21 +395,23 @@ class NativeVectorizedBackend:
         """
         idx = validate_datetime(datetime_index)
         symbol_list = symbols or list(closes.keys())
-        close_dict = align_series(closes, symbol_list, idx)
         high_low_source = self._high_low_source(highs, lows)
         self._warn_high_low_fallback(high_low_source)
-        high_dict = align_series(highs, symbol_list, idx, fallback=close_dict)
-        low_dict = align_series(lows, symbol_list, idx, fallback=close_dict)
+        return self._build_market_arrays(idx, symbol_list, closes, highs, lows, funding_rate)
+
+    def _build_market_arrays(self, idx, symbol_list, closes, highs, lows, funding_rate):
+        close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
         funding_dict = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbol_list, idx)
-        market = build_market_arrays(
+        return build_market_arrays(
             symbols=symbol_list,
             idx=idx,
             closes_dict=close_dict,
             highs_dict=high_dict,
             lows_dict=low_dict,
             funding_dict=funding_dict,
+            observed_closes=observed,
+            sanitize_ranges=self.config.target_runtime != "rust",
         )
-        return market
 
     def run_target_units(
         self,
@@ -446,11 +452,9 @@ class NativeVectorizedBackend:
                 "Numba remains the frozen target-units compatibility route"
             )
 
-        close_dict = align_series(closes, symbol_list, idx)
         high_low_source = self._high_low_source(highs, lows)
         self._warn_high_low_fallback(high_low_source)
-        high_dict = align_series(highs, symbol_list, idx, fallback=close_dict)
-        low_dict = align_series(lows, symbol_list, idx, fallback=close_dict)
+        close_dict, high_dict, low_dict, observed = align_portfolio_prices(closes, highs, lows, symbol_list, idx)
         target_dict = align_series(
             target_units,
             symbol_list,
@@ -468,6 +472,7 @@ class NativeVectorizedBackend:
             signals_dict=target_dict,
             funding_dict=funding_dict,
             preserve_signal_nan=rust_target_requested,
+            observed_closes=None if rust_target_requested else observed,
         )
 
         return self._run_target_arrays(
@@ -492,7 +497,7 @@ class NativeVectorizedBackend:
             _target_kind=_target_kind,
             _equity_fraction=_equity_fraction,
             _retain_account_attribution=_retain_account_attribution,
-            tradable_mask=build_tradable_matrix(closes, idx, symbol_list, closes_m),
+            tradable_mask=build_tradable_matrix(observed, idx, symbol_list, closes_m),
         )
 
     def run_target_notionals(
@@ -801,14 +806,19 @@ class NativeVectorizedBackend:
         if _scalar_score_trading_days is not None:
             from ..metrics.performance import compute_performance_metrics
 
-            returns_arr = np.zeros_like(equity_arr, dtype=np.float64)
-            if len(equity_arr) > 1:
-                returns_arr[1:] = np.divide(
-                    equity_arr[1:] - equity_arr[:-1],
-                    equity_arr[:-1],
-                    out=np.zeros(len(equity_arr) - 1, dtype=np.float64),
-                    where=equity_arr[:-1] != 0.0,
-                )
+            return_contract = None
+            if target_kind != "pct_equity_transition" and self.config.account.maintenance_ratio == 0.0 and np.any(equity_arr <= 0.0):
+                return_contract = POSITIVE_CAPITAL_PREFIX
+                returns_arr = capital_prefix_returns(equity_arr)
+            else:
+                returns_arr = np.zeros_like(equity_arr, dtype=np.float64)
+                if len(equity_arr) > 1:
+                    returns_arr[1:] = np.divide(
+                        equity_arr[1:] - equity_arr[:-1],
+                        equity_arr[:-1],
+                        out=np.zeros(len(equity_arr) - 1, dtype=np.float64),
+                        where=equity_arr[:-1] != 0.0,
+                    )
             metrics = compute_performance_metrics(
                 timestamps=idx,
                 equity=equity_arr,
@@ -818,6 +828,7 @@ class NativeVectorizedBackend:
                 initial_capital=float(self.config.account.initial_capital),
                 liquidated=bool(liq_flag),
                 trading_days=int(_scalar_score_trading_days),
+                return_contract=return_contract,
             )
             final_positions = (
                 np.asarray(pos_arr[-1], dtype=np.float64).copy()
@@ -838,6 +849,7 @@ class NativeVectorizedBackend:
                     "target_runtime": "rust_direct_target_v1" if rust_payload is not None else "numba_units_v2",
                     "target_intent_kind": target_kind,
                     "native_target_execution": rust_execution_metadata,
+                    **({"return_contract": return_contract} if return_contract else {}),
                 },
             )
 
@@ -897,7 +909,7 @@ class NativeVectorizedBackend:
             metadata["_executed_account_attribution"] = attribution
             metadata["leg_pnl_authority"] = "executed_account_buffers_v1"
 
-        return BacktestResultV2(
+        result = BacktestResultV2(
             equity=equity,
             returns=returns,
             positions=positions,
@@ -913,15 +925,18 @@ class NativeVectorizedBackend:
             diagnostics=diagnostics,
             metadata=metadata,
         )
+        if target_kind != "pct_equity_transition":
+            return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
+        return result
 
     def run_signals(
         self,
         datetime_index: Union[pd.DatetimeIndex, pd.Series],
         positions: Dict[str, pd.Series],
-        closes: Dict[str, pd.Series],
+        closes: Optional[Dict[str, pd.Series]],
         highs: Optional[Dict[str, pd.Series]] = None,
         lows: Optional[Dict[str, pd.Series]] = None,
-        funding_rate: Union[float, pd.Series, Dict] = 0.0,
+        funding_rate: Optional[Union[float, pd.Series, Dict]] = None,
         contract_size: Union[float, Dict[str, float]] = 1.0,
         leverage: Optional[Union[float, Dict[str, float]]] = None,
         alloc_per_trade: Union[float, Dict[str, float]] = 100_000.0,
@@ -938,6 +953,7 @@ class NativeVectorizedBackend:
         raw_signal_matrix: Optional[np.ndarray] = None,
         _scalar_score_trading_days: Optional[int] = None,
         _validated_prepared_market: bool = False,
+        _first_signal_execution_bar: int = 0,
     ) -> Union[BacktestResultV2, BacktestScalarScoreResult]:
         """
         Scale raw position signals into target units, then run the V2 kernel.
@@ -967,109 +983,99 @@ class NativeVectorizedBackend:
         else:
             idx = validate_datetime(datetime_index)
         symbol_list = symbols or list(positions.keys())
-        pos_dict = None if raw_signal_matrix is not None else align_series(positions, symbol_list, idx, fill_val=0.0)
-        close_dict = None if market_arrays is not None else align_series(closes, symbol_list, idx)
-        high_low_source = "prepared_market_arrays" if market_arrays is not None else self._high_low_source(highs, lows)
-        if market_arrays is None:
-            self._warn_high_low_fallback(high_low_source)
-        alloc = self._per_symbol_mapping(alloc_per_trade, symbol_list, default=100_000.0)
+        signal_notional = ht in ("signal_notional", "signal")
+        if not signal_notional and (closes or market_arrays is None) and set(closes or {}) != set(symbol_list):
+            raise ValueError("symbols and closes must contain the same keys")
 
-        if ht in ("signal_notional", "signal"):
-            if market_arrays is None:
-                high_dict = align_series(highs, symbol_list, idx, fallback=close_dict)
-                low_dict = align_series(lows, symbol_list, idx, fallback=close_dict)
-                funding_dict = prepare_funding(funding_rate if self.config.use_funding else 0.0, symbol_list, idx)
-                closes_m, highs_m, lows_m, signals_m, funding_m, is_funding = build_arrays(
-                    symbols=symbol_list,
-                    idx=idx,
-                    closes_dict=close_dict,
-                    highs_dict=high_dict,
-                    lows_dict=low_dict,
-                    signals_dict=pos_dict,
-                    funding_dict=funding_dict,
-                )
-            else:
-                if market_arrays.signature != market_data_signature(idx, symbol_list):
-                    raise ValueError("prepared market arrays do not match datetime_index/symbols")
-                closes_m = market_arrays.closes
-                highs_m = market_arrays.highs
-                lows_m = market_arrays.lows
-                funding_m = market_arrays.funding
-                is_funding = market_arrays.is_funding_bar
-                if raw_signal_matrix is None:
-                    signals_m = build_signal_matrix(symbol_list, idx, pos_dict)
+        high_low_source = "prepared_market_arrays" if market_arrays is not None else self._high_low_source(highs, lows)
+        effective_funding = 0.0 if funding_rate is None else funding_rate
+        if market_arrays is None:
+            if closes is None:
+                raise ValueError("run_signals requires closes or prepared market arrays")
+            self._warn_high_low_fallback(high_low_source)
+            market_arrays = self._build_market_arrays(idx, symbol_list, closes, highs, lows, effective_funding)
+        else:
+            if market_arrays.signature != market_data_signature(idx, symbol_list):
+                raise ValueError("prepared market arrays do not match datetime_index/symbols")
+            if not _validated_prepared_market:
+                if closes:
+                    supplied = self._build_market_arrays(idx, symbol_list, closes, highs, lows, effective_funding)
+                    require_matching_prepared_market(
+                        market_arrays, supplied,
+                        highs=highs is not None, lows=lows is not None, funding=funding_rate is not None,
+                    )
                 else:
-                    signals_m = np.ascontiguousarray(raw_signal_matrix, dtype=np.float64)
-                    if signals_m.shape != closes_m.shape:
-                        raise ValueError("raw_signal_matrix shape does not match prepared market arrays")
-            allocs = np.array([alloc[s] for s in symbol_list], dtype=np.float64)
+                    funding = None
+                    if funding_rate is not None:
+                        funding = prepare_funding(
+                            funding_rate if self.config.use_funding else 0.0, symbol_list, idx,
+                        )
+                    require_matching_prepared_overlay(
+                        market_arrays, highs=highs, lows=lows, funding=funding,
+                        sanitize_ranges=self.config.target_runtime != "rust",
+                    )
+
+        closes_m = market_arrays.closes
+        tradable = build_tradable_matrix(
+            closes if _validated_prepared_market and closes else None, idx, symbol_list, closes_m,
+        )
+        if market_arrays.observed_close is not None:
+            tradable &= market_arrays.observed_close
+
+        if raw_signal_matrix is None:
+            pos_dict = align_series(positions, symbol_list, idx, fill_val=0.0)
+            signals_m = build_signal_matrix(symbol_list, idx, pos_dict, preserve_nan=not signal_notional)
+        else:
+            signals_m = np.ascontiguousarray(raw_signal_matrix, dtype=np.float64)
+            if signals_m.shape != closes_m.shape:
+                raise ValueError("raw_signal_matrix shape does not match prepared market arrays")
+        alloc = self._per_symbol_mapping(alloc_per_trade, symbol_list, default=100_000.0)
+        if signal_notional:
             target_m = scale_signal_notional_matrix(
                 signals=signals_m,
                 closes=closes_m,
-                allocs=allocs,
+                allocs=np.array([alloc[symbol] for symbol in symbol_list], dtype=np.float64),
                 use_pyramiding=use_pyramiding,
                 contract_sizes=self._per_symbol_array(contract_size, symbol_list, default=1.0),
+                tradable=tradable,
+                first_executable_bar=_first_signal_execution_bar,
             )
-            return self._run_target_arrays(
-                idx=idx,
-                symbol_list=symbol_list,
-                closes_m=closes_m,
-                highs_m=highs_m,
-                lows_m=lows_m,
-                target_m=target_m,
-                funding_m=funding_m,
-                is_funding=is_funding,
-                contract_size=contract_size,
-                leverage=leverage,
-                instruments=instruments,
-                qty_step=qty_step,
-                lot_size=lot_size,
-                slot_size=slot_size,
-                min_qty=min_qty,
-                min_notional=min_notional,
-                high_low_source=high_low_source,
-                _scalar_score_trading_days=_scalar_score_trading_days,
-                tradable_mask=build_tradable_matrix(closes, idx, symbol_list, closes_m),
-            )
-
-        if close_dict is None:
-            close_dict = {
-                symbol: pd.Series(market_arrays.closes[:, j], index=idx, name=symbol)
+        else:
+            target_units = {
+                symbol: compute_target_units(
+                    hedge_type=hedge_type,
+                    signal=pd.Series(signals_m[:, j], index=idx, name=symbol),
+                    close=pd.Series(closes_m[:, j], index=idx, name=symbol),
+                    alloc=alloc[symbol],
+                    use_pyramiding=use_pyramiding,
+                    contract_size=(contract_size.get(symbol, 1.0) if isinstance(contract_size, dict) else contract_size),
+                )
                 for j, symbol in enumerate(symbol_list)
             }
-        if pos_dict is None:
-            pos_dict = {
-                symbol: pd.Series(raw_signal_matrix[:, j], index=idx, name=symbol)
-                for j, symbol in enumerate(symbol_list)
-            }
-        target_units = {
-            s: compute_target_units(
-                hedge_type=hedge_type,
-                signal=pos_dict[s],
-                close=close_dict[s],
-                alloc=alloc[s],
-                use_pyramiding=use_pyramiding,
-                contract_size=(contract_size.get(s, 1.0) if isinstance(contract_size, dict) else contract_size),
+            target_m = build_signal_matrix(
+                symbol_list, idx, target_units, preserve_nan=self.config.target_runtime == "rust",
             )
-            for s in symbol_list
-        }
 
-        return self.run_target_units(
-            datetime_index=idx,
-            target_units=target_units,
-            closes=close_dict,
-            highs=highs,
-            lows=lows,
-            funding_rate=funding_rate,
+        return self._run_target_arrays(
+            idx=idx,
+            symbol_list=symbol_list,
+            closes_m=closes_m,
+            highs_m=market_arrays.highs,
+            lows_m=market_arrays.lows,
+            target_m=target_m,
+            funding_m=market_arrays.funding,
+            is_funding=market_arrays.is_funding_bar,
             contract_size=contract_size,
             leverage=leverage,
-            symbols=symbol_list,
             instruments=instruments,
             qty_step=qty_step,
             lot_size=lot_size,
             slot_size=slot_size,
             min_qty=min_qty,
             min_notional=min_notional,
+            high_low_source=high_low_source,
+            _scalar_score_trading_days=_scalar_score_trading_days,
+            tradable_mask=tradable,
         )
 
     def score_signals(self, *, trading_days: int = 365, **kwargs) -> BacktestScalarScoreResult:
@@ -1104,24 +1110,30 @@ class NativeVectorizedBackend:
             raise TypeError("run_basis_arbitrage requires a BasisArbitrageSpec")
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
-        close_dict = align_series(closes, symbols, idx)
+        close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
             spec=spec,
             signal=signal,
-            closes=close_dict,
+            closes=observed,
             hedge_ratios=hedge_ratios,
+            defer_missing_closes=True,
+            first_executable_bar=1,
         )
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
-        plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
         basis_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
+        funding_dict = prepare_funding(basis_funding, symbols, idx)
+        plan = self._apply_atomic_package_margin_policy(
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage,
+            funding_rates=funding_dict, observed_closes=observed,
+        )
         target_units = {symbol: plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
             datetime_index=idx,
             target_units=target_units,
-            closes=close_dict,
+            closes=closes,
             highs=highs,
             lows=lows,
             funding_rate=basis_funding,
@@ -1131,7 +1143,6 @@ class NativeVectorizedBackend:
             symbols=symbols,
             _retain_account_attribution=True,
         )
-        funding_dict = prepare_funding(basis_funding if self.config.use_funding else 0.0, symbols, idx)
         leg_pnl_report = self._leg_pnl_report(
             idx=idx,
             symbols=symbols,
@@ -1178,8 +1189,9 @@ class NativeVectorizedBackend:
             raise TypeError("run_stat_arb_pair_arbitrage requires a StatArbPairSpec")
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
-        close_dict = align_series(closes, symbols, idx)
+        close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         basket = self._stat_arb_basket_from_spec(spec)
+        contract_sizes = self._contract_size_for_spec(spec, contract_size)
         rebalance_threshold = spec.hedge_policy.rebalance_threshold
         if not spec.hedge_policy.freeze_on_entry and rebalance_threshold is None:
             rebalance_threshold = 0.0
@@ -1187,13 +1199,15 @@ class NativeVectorizedBackend:
             datetime_index=idx,
             basket=basket,
             signal=signal,
-            closes=close_dict,
+            closes=observed,
             hedge_ratios=hedge_ratios,
             rebalance_threshold=rebalance_threshold,
+            contract_size=contract_sizes,
+            first_executable_bar=1,
         )
-        contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         stat_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
+        funding_dict = prepare_funding(stat_funding, symbols, idx)
         arb_plan = self._apply_atomic_package_margin_policy(
             idx=idx,
             plan=ArbitragePlan(
@@ -1209,13 +1223,15 @@ class NativeVectorizedBackend:
             contract_sizes=contract_sizes,
             fee_rates=fee_rates,
             leverage=leverage,
+            funding_rates=funding_dict,
+            observed_closes=observed,
         )
         target_units = {symbol: arb_plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
             datetime_index=idx,
             target_units=target_units,
-            closes=close_dict,
+            closes=closes,
             highs=highs,
             lows=lows,
             funding_rate=stat_funding,
@@ -1225,7 +1241,6 @@ class NativeVectorizedBackend:
             symbols=symbols,
             _retain_account_attribution=True,
         )
-        funding_dict = prepare_funding(stat_funding if self.config.use_funding else 0.0, symbols, idx)
         leg_pnl_report = self._leg_pnl_report(
             idx=idx,
             symbols=symbols,
@@ -1285,24 +1300,30 @@ class NativeVectorizedBackend:
 
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
-        close_dict = align_series(closes, symbols, idx)
+        close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
             spec=spec,
             signal=signal,
-            closes=close_dict,
+            closes=observed,
             hedge_ratios=hedge_ratios,
+            defer_missing_closes=True,
+            first_executable_bar=1,
         )
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
-        plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
         package_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
+        funding_dict = prepare_funding(package_funding, symbols, idx)
+        plan = self._apply_atomic_package_margin_policy(
+            idx, plan, close_dict, contract_sizes, fee_rates, leverage,
+            funding_rates=funding_dict, observed_closes=observed,
+        )
         target_units = {symbol: plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
             datetime_index=idx,
             target_units=target_units,
-            closes=close_dict,
+            closes=closes,
             highs=highs,
             lows=lows,
             funding_rate=package_funding,
@@ -1312,7 +1333,6 @@ class NativeVectorizedBackend:
             symbols=symbols,
             _retain_account_attribution=True,
         )
-        funding_dict = prepare_funding(package_funding if self.config.use_funding else 0.0, symbols, idx)
         leg_pnl_report = self._leg_pnl_report(
             idx=idx,
             symbols=symbols,
@@ -1364,192 +1384,16 @@ class NativeVectorizedBackend:
         return out
 
     def _apply_atomic_package_margin_policy(
-        self,
-        idx: pd.DatetimeIndex,
-        plan: ArbitragePlan,
-        closes: Dict[str, pd.Series],
-        contract_sizes: Dict[str, float],
-        fee_rates: Dict[str, float],
-        leverage: Optional[Union[float, Dict[str, float]]],
+        self, idx, plan, closes, contract_sizes, fee_rates, leverage,
+        *, funding_rates=None, observed_closes=None,
     ) -> ArbitragePlan:
-        spec = plan.spec
-        if spec.execution_policy.kind not in (PackageExecutionKind.ATOMIC_ALL_OR_NONE, PackageExecutionKind.BEST_EFFORT):
-            return plan
-
-        symbols = [leg.symbol for leg in spec.legs]
-        current_units = {symbol: 0.0 for symbol in symbols}
-        equity = float(self.config.account.initial_capital)
-        target_rows = []
-        orders = []
-        rejections = list(plan.rejections)
-        leverages = self._leverage_mapping(leverage, symbols)
-        slippage = self.config.execution.slippage_rate
-
-        for i, ts in enumerate(idx):
-            if i > 0:
-                prev_ts = idx[i - 1]
-                for symbol in symbols:
-                    units = current_units[symbol]
-                    if units != 0.0:
-                        equity += units * (
-                            float(closes[symbol].loc[ts]) - float(closes[symbol].loc[prev_ts])
-                        ) * float(contract_sizes[symbol])
-
-            original_desired = {symbol: float(plan.target_units.loc[ts, symbol]) for symbol in symbols}
-            changed_symbols = [
-                symbol for symbol in symbols
-                if abs(original_desired[symbol] - current_units[symbol]) > 1e-12
-            ]
-            if changed_symbols:
-                if spec.execution_policy.kind is PackageExecutionKind.ATOMIC_ALL_OR_NONE:
-                    allowed, details = self._atomic_package_has_margin(
-                        ts=ts,
-                        symbols=symbols,
-                        current_units=current_units,
-                        desired_units=original_desired,
-                        closes=closes,
-                        contract_sizes=contract_sizes,
-                        fee_rates=fee_rates,
-                        leverages=leverages,
-                        equity=equity,
-                        slippage=slippage,
-                    )
-                    if not allowed:
-                        rejections.append(
-                            PackageRejection(
-                                timestamp=ts,
-                                arb_id=spec.arb_id,
-                                reason="insufficient_margin_atomic",
-                                failed_legs=tuple(changed_symbols),
-                                metadata={"details": details, "policy": spec.execution_policy.kind.value},
-                            )
-                        )
-                    else:
-                        self._append_package_orders(orders, ts, spec, symbols, current_units, original_desired)
-                        equity -= float(details.get("cost", 0.0))
-                        current_units = original_desired
-                else:
-                    for symbol in symbols:
-                        if abs(original_desired[symbol] - current_units[symbol]) <= 1e-12:
-                            continue
-                        candidate_units = dict(current_units)
-                        candidate_units[symbol] = original_desired[symbol]
-                        allowed, details = self._atomic_package_has_margin(
-                            ts=ts,
-                            symbols=symbols,
-                            current_units=current_units,
-                            desired_units=candidate_units,
-                            closes=closes,
-                            contract_sizes=contract_sizes,
-                            fee_rates=fee_rates,
-                            leverages=leverages,
-                            equity=equity,
-                            slippage=slippage,
-                        )
-                        if not allowed:
-                            rejections.append(
-                                PackageRejection(
-                                    timestamp=ts,
-                                    arb_id=spec.arb_id,
-                                    reason="insufficient_margin_best_effort",
-                                    failed_legs=(symbol,),
-                                    metadata={"details": details, "policy": spec.execution_policy.kind.value},
-                                )
-                            )
-                            continue
-                        self._append_package_orders(orders, ts, spec, [symbol], current_units, candidate_units)
-                        equity -= float(details.get("cost", 0.0))
-                        current_units = candidate_units
-
-            target_rows.append({symbol: current_units[symbol] for symbol in symbols})
-
-        return ArbitragePlan(
-            spec=spec,
-            orders=tuple(orders),
-            target_units=pd.DataFrame(target_rows, index=idx),
-            signals=plan.signals,
-            entry_ratios=plan.entry_ratios,
-            rejections=tuple(rejections),
-            metadata={**plan.metadata, "execution_margin_policy": "package_preflight"},
+        return apply_package_margin_policy(
+            idx, plan, closes, contract_sizes, fee_rates,
+            self._leverage_mapping(leverage, [leg.symbol for leg in plan.spec.legs]),
+            float(self.config.account.initial_capital), self.config.execution.slippage_rate,
+            funding_rates=funding_rates, observed_closes=observed_closes,
+            maintenance_ratio=self.config.account.maintenance_ratio,
         )
-
-    @staticmethod
-    def _append_package_orders(
-        orders: List[OrderIntent],
-        ts,
-        spec: ArbitrageSpec,
-        symbols: List[str],
-        current_units: Dict[str, float],
-        desired_units: Dict[str, float],
-    ) -> None:
-        for symbol in symbols:
-            delta = desired_units[symbol] - current_units[symbol]
-            if abs(delta) <= 1e-12:
-                continue
-            side = OrderSide.BUY if delta > 0.0 else OrderSide.SELL
-            orders.append(
-                OrderIntent(
-                    timestamp=ts,
-                    symbol=symbol,
-                    side=side,
-                    order_type=spec.execution_policy.order_type,
-                    qty=abs(delta),
-                    tif=spec.execution_policy.tif,
-                    tag=spec.arb_id,
-                    metadata={
-                        "arb_id": spec.arb_id,
-                        "arb_type": spec.arb_type.value,
-                        "package_policy": spec.execution_policy.kind.value,
-                        "hedge_policy": spec.hedge_policy.kind.value,
-                        "sizing_policy": spec.sizing_policy.kind.value,
-                        "target_units": desired_units[symbol],
-                        "previous_units": current_units[symbol],
-                    },
-                )
-            )
-
-    def _atomic_package_has_margin(
-        self,
-        ts,
-        symbols: List[str],
-        current_units: Dict[str, float],
-        desired_units: Dict[str, float],
-        closes: Dict[str, pd.Series],
-        contract_sizes: Dict[str, float],
-        fee_rates: Dict[str, float],
-        leverages: Dict[str, float],
-        equity: float,
-        slippage: float,
-    ) -> tuple[bool, Dict[str, float]]:
-        cur_im = 0.0
-        margin_delta_sum = 0.0
-        cost_sum = 0.0
-        for symbol in symbols:
-            close_price = float(closes[symbol].loc[ts])
-            cs = float(contract_sizes[symbol])
-            lev = float(leverages[symbol])
-            current = float(current_units[symbol])
-            target = float(desired_units[symbol])
-            cur_im += abs(current) * close_price * cs / lev
-            delta = target - current
-            if abs(delta) <= 1e-12:
-                continue
-            exec_price = close_price * (1.0 + slippage if delta > 0.0 else 1.0 - slippage)
-            old_im = abs(current) * close_price * cs / lev
-            new_im = abs(target) * exec_price * cs / lev
-            margin_delta_sum += new_im - old_im
-            cost_sum += abs(delta) * exec_price * cs * float(fee_rates[symbol])
-            cost_sum += abs(delta) * abs(exec_price - close_price) * cs
-
-        available = max(0.0, float(equity) - cur_im)
-        required = cost_sum + max(0.0, margin_delta_sum)
-        return required <= available + 1e-12, {
-            "available": available,
-            "required": required,
-            "current_initial_margin": cur_im,
-            "margin_delta": margin_delta_sum,
-            "cost": cost_sum,
-        }
 
     def _leverage_mapping(self, leverage, symbols: List[str]) -> Dict[str, float]:
         default = float(self.config.account.leverage)

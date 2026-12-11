@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
 import json
 from typing import Mapping
 
@@ -47,7 +46,7 @@ def _unique_object(pairs):
 
 
 def dumps_revision(revision):
-    payload = wire(revision)
+    payload = revision._archive_payload()
     return canonical(
         {
             "schema": "qms-history-checkpoint-v1",
@@ -113,7 +112,7 @@ def loads_revision(
             and revision.revision_id in set(reviewed_revision_ids)
             and revision.verification != "unverified"
         )
-        return revision if verified else replace(revision, verification="unverified")
+        return revision if verified else revision._without_archive_review()
     except MetaRecordError:
         raise
     except (ValueError, TypeError, KeyError, AttributeError) as exc:
@@ -180,6 +179,7 @@ def restore_chunk(
             or row["family_id"] != revision.task.family.family_id
             or row["revision_id"]
             != digest({"schema": "qms-revision-v1", "record": source})
+            or row["revision_id"] != revision.revision_id
             or row["available_at"] != revision.revision_available_at.isoformat()
         ):
             raise MetaRecordError("retained revision references mismatch")

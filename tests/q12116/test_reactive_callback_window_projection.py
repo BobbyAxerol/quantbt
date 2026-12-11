@@ -37,7 +37,7 @@ def owner(start, end, *, legacy=False, liquidation_local=-1):
     )
     size = end - start
     session = SimpleNamespace(
-        idx=idx, initial_capital=1000.0, processed_bar=end-1,
+        idx=idx, initial_capital=1000.0, maintenance_ratio=0.005, processed_bar=end-1,
         event_contract=EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
         equity_path=1000.0 + np.arange(size, dtype=np.float64),
         pos_path=np.zeros((size, 1)), fee_path=np.zeros(size), funding_path=np.zeros(size),

@@ -8,7 +8,7 @@ kernel semantics.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 import hashlib
 from typing import Dict, Sequence, Tuple
 
@@ -41,6 +41,34 @@ ACTIVATION_ON_PARENT_FIRST_FILL = 1
 ACTIVATION_ON_PARENT_FULL_FILL = 2
 
 
+_ORDER_BUFFERS = (
+    "order_ptr", "order_symbol", "order_side", "order_type", "order_qty", "order_price",
+    "order_tif", "original_index",
+)
+_COMMAND_BUFFERS = (
+    "command_ptr",
+    "command_bar",
+    "command_action",
+    "command_symbol",
+    "command_side",
+    "command_type",
+    "command_qty",
+    "command_price",
+    "command_trigger_price",
+    "command_tif",
+    "command_reduce_only",
+    "command_order_id",
+    "command_target_order_id",
+    "command_parent_order_id",
+    "command_group_id",
+    "command_oco_group_id",
+    "command_activation",
+    "command_expires_bar",
+    "original_index",
+)
+_BufferLayout = tuple[tuple[np.dtype, tuple[int, ...], tuple[int, ...]], ...]
+
+
 @dataclass(frozen=True)
 class CompiledOrderArrays:
     index_signature: MarketDataSignature
@@ -54,6 +82,7 @@ class CompiledOrderArrays:
     order_price: np.ndarray
     order_tif: np.ndarray
     original_index: np.ndarray
+    _compiler_layout: _BufferLayout = field(init=False, default=(), repr=False, compare=False)
 
     @property
     def n_orders(self) -> int:
@@ -93,6 +122,7 @@ class CompiledOrderCommandArrays:
     original_index: np.ndarray
     id_values: Tuple[str, ...]
     tape_fingerprint: str = ""
+    _compiler_layout: _BufferLayout = field(init=False, default=(), repr=False, compare=False)
 
     @property
     def n_commands(self) -> int:
@@ -135,27 +165,7 @@ def command_tape_fingerprint(compiled: CompiledOrderCommandArrays) -> str:
     if adaptive_rows:
         digest.update(b'actual_fill_group_v1')
         digest.update(repr(adaptive_rows).encode('ascii'))
-    for name in (
-        "command_ptr",
-        "command_bar",
-        "command_action",
-        "command_symbol",
-        "command_side",
-        "command_type",
-        "command_qty",
-        "command_price",
-        "command_trigger_price",
-        "command_tif",
-        "command_reduce_only",
-        "command_order_id",
-        "command_target_order_id",
-        "command_parent_order_id",
-        "command_group_id",
-        "command_oco_group_id",
-        "command_activation",
-        "command_expires_bar",
-        "original_index",
-    ):
+    for name in _COMMAND_BUFFERS:
         array = np.ascontiguousarray(getattr(compiled, name))
         digest.update(name.encode("ascii"))
         digest.update(str(array.dtype).encode("ascii"))
@@ -188,6 +198,7 @@ def compile_order_intents(
     idx_ns = idx.view("int64")
     ts_ns = np.zeros(n_orders, dtype=np.int64)
     for k, order in enumerate(orders):
+        order._validate_numeric_fields()
         if order.symbol not in symbol_to_col:
             raise ValueError(f"order symbol {order.symbol!r} is not in symbols")
         ts = pd.Timestamp(order.timestamp)
@@ -223,7 +234,7 @@ def compile_order_intents(
         order_ptr[:] = np.cumsum(counts, dtype=np.int64)
 
     sorted_orders = tuple((int(orig_idx), orders[int(orig_idx)]) for orig_idx in original_index)
-    return CompiledOrderArrays(
+    compiled = CompiledOrderArrays(
         index_signature=market_data_signature(idx, list(symbol_to_col.keys())),
         symbols=tuple(symbol_to_col.keys()),
         sorted_orders=sorted_orders,
@@ -236,6 +247,7 @@ def compile_order_intents(
         order_tif=order_tif,
         original_index=original_index,
     )
+    return _seal_compiled_tape(compiled, _ORDER_BUFFERS)
 
 
 def compile_order_commands(
@@ -275,6 +287,7 @@ def compile_order_commands(
     idx_ns = idx.view("int64")
     ts_ns = np.zeros(n_commands, dtype=np.int64)
     for k, command in enumerate(commands):
+        command._validate_numeric_fields()
         ts_ns[k] = _timestamp_ns(command.timestamp)
         action_unsorted[k] = _action_code(command.action)
         if command.symbol is not None:
@@ -339,29 +352,85 @@ def compile_order_commands(
         original_index=original_index,
         id_values=id_values,
     )
-    for name in (
-        "command_ptr",
-        "command_bar",
-        "command_action",
-        "command_symbol",
-        "command_side",
-        "command_type",
-        "command_qty",
-        "command_price",
-        "command_trigger_price",
-        "command_tif",
-        "command_reduce_only",
-        "command_order_id",
-        "command_target_order_id",
-        "command_parent_order_id",
-        "command_group_id",
-        "command_oco_group_id",
-        "command_activation",
-        "command_expires_bar",
-        "original_index",
+    return _seal_compiled_tape(compiled, _COMMAND_BUFFERS)
+
+
+def _seal_compiled_tape(compiled, names):
+    buffers = {}
+    for name in names:
+        array = getattr(compiled, name)
+        buffers[name] = np.frombuffer(array.tobytes(), dtype=array.dtype)
+    compiled = replace(compiled, **buffers)
+    if isinstance(compiled, CompiledOrderCommandArrays):
+        compiled = replace(compiled, tape_fingerprint=command_tape_fingerprint(compiled))
+    object.__setattr__(compiled, "_compiler_layout", _buffer_layout(buffers.values()))
+    return compiled
+
+
+def _buffer_layout(buffers) -> _BufferLayout:
+    return tuple((array.dtype, array.shape, array.strides) for array in buffers)
+
+
+def _has_compiler_layout(compiled, buffers) -> bool:
+    return (compiled._compiler_layout == _buffer_layout(buffers)
+            and all(isinstance(array.base, bytes) and not array.flags.writeable for array in buffers))
+
+
+def bind_compiled_command_tape(compiled, idx, market_signature, symbols) -> CompiledOrderCommandArrays:
+    """Validate the tape's own source and layout before a prepared owner uses it."""
+    if not isinstance(compiled, CompiledOrderCommandArrays):
+        raise TypeError("compiled commands require CompiledOrderCommandArrays")
+    if compiled.symbols != tuple(symbols) or compiled.index_signature != market_signature:
+        raise ValueError("compiled commands do not match prepared market arrays")
+    buffers = tuple(getattr(compiled, name) for name in _COMMAND_BUFFERS)
+    if _has_compiler_layout(compiled, buffers):
+        return compiled
+    # Imported tapes carry the rows in execution order. Recover their original
+    # source order and use the same binding as the dual-input API.
+    rows = sorted(compiled.sorted_commands, key=lambda pair: pair[0])
+    if any(index != original for index, (original, _) in enumerate(rows)):
+        raise ValueError("compiled tape contradicts the supplied source orders or commands")
+    return require_compiled_tape_source(compiled, tuple(row for _, row in rows), idx, symbols)
+
+
+def require_compiled_tape_source(compiled, source, idx, symbols):
+    """Bind a legacy dual-input call to its declared orders and primitive tape."""
+    if isinstance(compiled, CompiledOrderCommandArrays):
+        rows, names, tape_kind = compiled.sorted_commands, _COMMAND_BUFFERS, "commands"
+        compiler = compile_order_commands
+    elif isinstance(compiled, CompiledOrderArrays):
+        rows, names, tape_kind = compiled.sorted_orders, _ORDER_BUFFERS, "orders"
+        compiler = compile_order_intents
+    else:
+        raise TypeError("compiled tape requires typed order or command arrays")
+    if compiled.symbols != tuple(symbols) or compiled.index_signature != market_data_signature(idx, symbols):
+        raise ValueError(f"compiled {tape_kind} do not match prepared market arrays")
+    error = "compiled tape contradicts the supplied source orders or commands"
+    if len(source) != len(rows):
+        raise ValueError(error)
+    try:
+        if any(original < 0 or original >= len(source)
+               or (row is not source[original] and row != source[original]) for original, row in rows):
+            raise ValueError(error)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(error) from exc
+    buffers = tuple(getattr(compiled, name) for name in names)
+    if _has_compiler_layout(compiled, buffers):
+        return compiled
+
+    # Caches created outside the compiler can still be used after a complete
+    # check. Execute the verified copy so mutable caller arrays cannot drift.
+    expected = compiler(idx, source, {symbol: col for col, symbol in enumerate(symbols)})
+    if (tuple(original for original, _ in rows) != tuple(expected.original_index)
+            or any(actual.dtype != verified.dtype or not np.array_equal(actual, verified)
+                   for actual, verified in zip(buffers, (getattr(expected, name) for name in names), strict=True))):
+        raise ValueError(error)
+    if isinstance(compiled, CompiledOrderCommandArrays) and (
+        compiled.id_values != expected.id_values
+        or (compiled.tape_fingerprint and compiled.tape_fingerprint != expected.tape_fingerprint)
     ):
-        getattr(compiled, name).flags.writeable = False
-    return replace(compiled, tape_fingerprint=command_tape_fingerprint(compiled))
+        raise ValueError(error)
+    return expected
 
 
 def order_intents_to_commands(orders: Sequence[OrderIntent]) -> Tuple[OrderCommand, ...]:
@@ -435,6 +504,20 @@ def _id_code(value: str | None, id_map: Dict[str, int]) -> int:
     if value not in id_map:
         id_map[value] = len(id_map)
     return id_map[value]
+
+
+def validate_v4_effective_labels(chronology, idx, commands):
+    """Require raw V4 command clocks to be actual labels on the close calendar."""
+    from .close_ingress import CloseIngressOHLCV1
+
+    if chronology is None or isinstance(chronology, CloseIngressOHLCV1) or len(commands) == 0:
+        return
+    closes = idx.as_unit("ns").asi8
+    submitted = np.fromiter((_timestamp_ns(command.timestamp) for command in commands),
+                            dtype=np.int64, count=len(commands))
+    bars = np.searchsorted(closes, submitted)
+    if np.any(bars >= len(closes)) or not np.array_equal(closes[bars], submitted):
+        raise ValueError("V4 command timestamp must be an exact effective close label")
 
 
 def _timestamp_ns(value: object) -> int:

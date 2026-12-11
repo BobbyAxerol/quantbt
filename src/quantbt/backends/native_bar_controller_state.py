@@ -13,7 +13,8 @@ _CONFIG = set("""symbols symbols_tuple constraints contract_sizes leverages fee_
  retain_fill_ledger retain_event_ledger emit_context_fills emit_context_events emit_context_active_orders
  emit_context_positions emit_context_margin compact_score_state liquidation_execution native_order_ambiguity_capture_limit
  _full_contract _batch_chronology_capable _owned_capable _native_owned_configured _command_ingress_capable
- _parent_outcomes_capable _r2_capable _prepared_market_core_capable _bar_input_configuration_identity _bar_input_uses_native_window""".split())
+ _parent_outcomes_capable _r2_capable _prepared_market_core_capable _fok_replace_capable
+ _bar_input_configuration_identity _bar_input_uses_native_window""".split())
 _REBUILT = set("""_module _core _bar_input_controller _chronology_projection _owned_projection strategy_inventory
  size_helper _command_buffer _full_command_buffer idx result_idx market_arrays opens_arr volumes_arr chronology
  window prepared_market_core online_score _chronology_last_payload _chronology_last_ingress_witness

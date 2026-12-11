@@ -74,12 +74,29 @@ either `before_fills_at_close` or `after_fills_at_close`; it is recorded in
 result metadata. Bar timestamps must mean **bar close**. A source whose
 timestamps mean bar open is rejected rather than silently shifting funding.
 
-After each mark, funding phase, and supplied-fill phase, the account checks the
-maintenance condition. A breach enters deterministic liquidation state,
+FillReplay rejects a funding event whose calculated charge or projected
+balances cannot be represented as finite values. Its audit receipt uses
+`INVARIANT_VIOLATION` (13) and records the pre-event state on both sides of the
+rejection. Rejected funding leaves its ID available for a corrected input
+later in the tape. After successful settlement, another use of the same ID
+is rejected as `DUPLICATE_FUNDING_EVENT` (12).
+
+The account checks maintenance on each new mark, again after any pre-fill
+funding, and on the final close state after supplied fills and any post-fill
+funding. Supplied fills also undergo post-cost margin admission. A breach enters
+deterministic liquidation state,
 cancels/reserves no hidden exposure, and emits ordinary executable close fills
 in ascending symbol order at the observed mark. The terminal state is
 `LIQUIDATED` or `BANKRUPT`; subsequent user fills reject with
 `TERMINAL_LIQUIDATION`.
+
+At a close, maintenance on the newly observed mark runs before either
+funding phase. The phase selects entitlement relative to supplied fills.
+Funding booked before fills can itself cause liquidation before admission.
+`before_fills_at_close` requires a native companion advertising
+`fill_replay_mark_maintenance_first_v1`. Older companions used
+funding before the first maintenance check for that phase. Historical
+receipts retain their original ordering.
 
 ## Audit And Parity Evidence
 
@@ -95,7 +112,23 @@ for in-process transaction staleness. That raw fingerprint is intentionally not
 a cross-language equality claim. Trace checkpoints use a separate normalized
 state hash with a `1e-6` financial quantum, avoiding false divergences from a
 last-bit addition-order difference while still making material state changes
-visible.
+visible. Its signed projection can saturate at `i64::MAX`. Use the linked
+native account fingerprint for account identity.
+
+A matching native companion advertises `fill_replay_event_receipts_v1`. In an
+audit result, `result.metadata["fill_replay_event_receipts_v1"].rows` joins
+each supplied fill or funding decision to the canonical trace sequence.
+Each row retains the exact input event ID and sequence, economic timestamp,
+symbol, disposition and reason code. Generated marks and liquidation rows
+have their own canonical trace entries. The receipt bundle binds the account
+fingerprint and outcome identity. Its `to_metadata()` representation retains
+large IDs, sequences and nanosecond timestamps as decimal strings.
+
+`fill_replay_event_receipt_status` reports `retained` for the audit sidecar,
+`unavailable_native` with an older compatible companion, and `not_retained`
+on compact and score. Canonical trace V2 and its fingerprint keep their
+existing meaning. This is a whole-run reconciliation record. Restore and
+venue execution authority belong to other contracts.
 
 Certification compares the Rust trace with the standard-library-only
 `reference/python/fill_replay_v2_oracle.py`, uses FillReplay V1/Numba as a
@@ -129,7 +162,20 @@ result = bt.backtest(
 `signed_qty`, `price`, and `fee`. `funding_df` must have `bar_index`,
 `sequence`, `event_id`, `symbol`, and `rate`. Rows are never sorted by the
 facade: invalid ordering is rejected by the authority. Empty pandas frames are
-valid zero-event tapes.
+valid zero-event tapes. Event IDs use `uint64`. Bar indices and source
+sequences use nonnegative `int64`. DataFrames accept integers, canonical
+unsigned ASCII decimal text, and integral floating values strictly within
+their dtype's consecutive integer precision. Supply large values as integer
+or text when constructing the frame. Symbol codes must be actual integer
+indices in the requested symbol order, or names from the same symbol universe.
+Boolean and floating symbol codes are rejected.
+
+The DataFrame factories require unique column names on nonempty tapes.
+`FillReplayTapeV2.from_frame` and `FundingReplayTapeV2.from_frame` take
+an owned snapshot of the event columns. Mutating the source DataFrame
+afterward has no effect on the tape. Build a new tape to submit a revised
+input. The lower-level typed array constructors still accept caller-supplied
+arrays under the explicit typed tape contract.
 
 The historical default remains `accounting_backend="numba_v1"` for backward
 compatibility. It is a single-symbol, no-funding, no-margin/liquidation

@@ -46,6 +46,14 @@ def prepare_commands(orders,index,symbols,instruments,profile):
         if ts not in index or index.get_loc(ts)==0:raise ValueError('commands require an executable exact close label after the initial snapshot')
         if c.action in (OrderAction.PLACE,OrderAction.REPLACE):
             validate_partial_command(c,profile)
+            if c.reduce_only and c.tif is TimeInForce.FOK and c.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT):
+                error = NotImplementedError(
+                    'native vertex reduce-only FOK requires MARKET or LIMIT at the submission clock'
+                )
+                error.quantbt_preflight_refusal_v1 = {
+                    'native_owner_started': False, 'reason': 'reduce_only_fok_trigger_authority_required',
+                }
+                raise error
             if c.symbol not in instruments:raise ValueError('command symbol outside immutable native universe')
             identifier=c.order_id or c.tag or f'nautilus-source-{i}'
             if identifier in seen:raise ValueError('native client IDs must be unique across accepted revisions')

@@ -7,7 +7,7 @@ import json
 
 from .artifacts import dumps_decision, dumps_model, loads_decision, loads_model
 from .common import MetaRecordError, canonical, digest, freeze, strict_fields, utc, wire
-from .history import HistorySnapshot
+from .history import HistorySnapshot, ProtectedHistorySnapshot
 from .model import MetaModelArtifact
 from .persistence import (
     _unique_object,
@@ -82,12 +82,7 @@ class DecisionHandoff:
             )
             or model.schema["schema_id"] != task.family.descriptor_schema_id
             or dict(model.history_permissions)
-            != {
-                "corpora": snapshot.authorized_corpora,
-                "cohorts": snapshot.outcome_origins,
-                "exposures": snapshot.research_exposures,
-                "snapshot_order": snapshot.snapshot_order,
-            }
+            != snapshot.history_permissions
         ):
             raise MetaRecordError("META_HANDOFF_MODEL_FRONTIER_OR_BASIS_INVALID")
 
@@ -200,7 +195,13 @@ def loads_handoff(
             raise MetaRecordError("META_ARTIFACT_REVIEW_ID_REQUIRED_OR_MISMATCH")
         fields = strict_fields(DecisionHandoff, doc["payload"])
         task = task_from_payload(fields["task"])
-        snapshot_fields = strict_fields(HistorySnapshot, fields["snapshot"])
+        raw_snapshot = fields["snapshot"]
+        snapshot_type = (ProtectedHistorySnapshot if "protected_target_intervals" in raw_snapshot
+                         else HistorySnapshot)
+        snapshot_fields = strict_fields(snapshot_type, raw_snapshot)
+        if snapshot_type is ProtectedHistorySnapshot:
+            snapshot_fields["protected_target_intervals"] = tuple(
+                tuple(interval) for interval in snapshot_fields["protected_target_intervals"])
         if (
             task.family.family_id != expected_family_id
             or task.corpus_id not in authorized_corpora
@@ -224,7 +225,7 @@ def loads_handoff(
             for r in snapshot_fields["revisions"]
         )
         fields["task"] = task
-        fields["snapshot"] = HistorySnapshot(**snapshot_fields)
+        fields["snapshot"] = snapshot_type(**snapshot_fields)
         decision_doc = json.loads(fields["decision"])
         decision_id = digest(
             {"schema": "qms-selection-decision-v1", "decision": decision_doc["payload"]}

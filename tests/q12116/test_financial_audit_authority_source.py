@@ -56,7 +56,10 @@ def test_snapshot_capture_is_confined_to_explicit_owner_and_test_only_fixtures()
     revised = "rust/crates/quantbt-engine/src/account/native_currency/revised_audit.rs"
     checkpoint = "rust/crates/quantbt-engine/src/account/native_currency/transaction/checkpoint.rs"
     production = {owner: 1, revised: 1, checkpoint: 1}
-    allowed = {fixture, *test_modules, *production,
+    preview = "rust/crates/quantbt-engine/src/account/native_currency/observed_preview_tests.rs"
+    module_root = "rust/crates/quantbt-engine/src/account/native_currency/mod.rs"
+    assert '#[cfg(test)]\nmod observed_preview_tests;' in text(ROOT / module_root)
+    allowed = {fixture, preview, *test_modules, *production,
                "rust/crates/quantbt-engine/tests/modeled_settlement_reprice/mod.rs",
                "rust/crates/quantbt-engine/tests/pending_claim_revision/mod.rs"}
     calls = {}
@@ -96,7 +99,8 @@ def test_public_capture_requires_opt_in_and_feedback_requires_a_terminal_owner()
     assert "if!request_v2(request)?{returnOk(None);}" in re.sub(r"\s+", "", request)
     replay = re.sub(r"\s+", "", text(ROOT / "rust/native_event/src/financial_replay.rs"))
     assert "letmutaudit=crate::financial_audit_request::lower(request)?;" in replay
-    assert ("ifaudit.is_some()||recorded_order_risk{run_financial_carry_with_final_observer_v1("
+    assert "letlive_risk_report=recorded_order_risk||joint_order_risk;" in replay
+    assert ("ifaudit.is_some()||live_risk_report{run_financial_carry_with_final_observer_v1("
             "request,bundle,observations,|session|{"
             "letcaptured=audit.map(|plan|plan.observe_session(session,false));" in replay)
     assert "(run_budgeted_financial_carry_v1(request,bundle,observations),None,)" in replay

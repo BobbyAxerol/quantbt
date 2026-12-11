@@ -37,6 +37,7 @@ mod orders;
 mod package_membership;
 mod package_parent;
 mod packages;
+mod positions;
 mod reports;
 mod rules;
 

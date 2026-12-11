@@ -28,6 +28,7 @@ pub(crate) type WorkingOrderHandoffTuple<'py> = (
 );
 pub(crate) type FundingHandoffTuple<'py> = (Bound<'py, PyBytes>, Vec<(u64, u32)>);
 pub(crate) type ProductLifecycleHandoffTuple<'py> = (Bound<'py, PyBytes>, Vec<(u64, Vec<u32>)>);
+pub(crate) type FundingFixingAnchorsV1 = (u64, u64, i64, Vec<(u64, u64)>);
 
 #[derive(Clone)]
 pub(crate) struct FinancialAuditObservationV1 {
@@ -286,6 +287,16 @@ impl FinancialAuditOutputV1 {
         Some((
             pyo3::types::PyBytes::new(py, &handoff.encode()?),
             handoff.scheduled_owners()?,
+        ))
+    }
+
+    pub(crate) fn funding_fixing_anchors_v1(&self) -> Option<FundingFixingAnchorsV1> {
+        let clock = self.action_clock()?;
+        Some((
+            clock.account_owner,
+            clock.account_generation,
+            clock.observed_at,
+            clock.funding_fixing_anchors.clone()?,
         ))
     }
 

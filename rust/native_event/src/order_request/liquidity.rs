@@ -1,6 +1,8 @@
 //! Exact, cold lowering. Reconstruction/matching live in the native owner.
 use super::parse::*;
 use pyo3::prelude::*;
+use pyo3::types::PyTuple;
+use quantbt_domain::ids::AccountId;
 use quantbt_engine::orders::{execution_v1::OrderActionV1, liquidity_v1::*};
 use quantbt_engine::session::ModeledPathV1;
 
@@ -15,7 +17,8 @@ pub(super) fn spec(row: &Bound<'_, PyAny>) -> PyResult<LiquiditySpecV1> {
         "modeled_bar_path_suffix_v1"
         | "modeled_bar_path_lifecycle_v1"
         | crate::financial_transport::MODELED_BAR_ACTIVE_MAINTENANCE
-        | crate::financial_transport::MODELED_BAR_CROSS_MARKET => {
+        | crate::financial_transport::MODELED_BAR_CROSS_MARKET
+        | crate::financial_transport::MODELED_BAR_POOLED_MARKET => {
             let execution_open_at = signed(row, "execution_open_at")?;
             let execution_end_at = signed(row, "execution_end_at")?;
             let lifecycle = fidelity_name == "modeled_bar_path_lifecycle_v1";
@@ -29,7 +32,30 @@ pub(super) fn spec(row: &Bound<'_, PyAny>) -> PyResult<LiquiditySpecV1> {
                     "modeled bar path suffix whole-minute execution interval"
                 }));
             }
-            if fidelity_name == crate::financial_transport::MODELED_BAR_CROSS_MARKET {
+            if fidelity_name == crate::financial_transport::MODELED_BAR_POOLED_MARKET {
+                let accounts = row.getattr("trading_accounts")?;
+                let accounts = accounts.cast_exact::<PyTuple>()?;
+                if accounts.len() != 2 {
+                    return Err(error("modeled pool requires two ordered trading accounts"));
+                }
+                let trader = |index| {
+                    u32::try_from(integer(&accounts.get_item(index)?, "trading_accounts")?)
+                        .map(AccountId)
+                        .map_err(error)
+                };
+                let third_symbol = optional_count(row, "third_symbol", 0)?
+                    .map(u32::try_from)
+                    .transpose()
+                    .map_err(|_| error("third modeled market symbol"))?;
+                LiquidityFidelityV1::ModeledBarPathPooledMarketV1 {
+                    execution_open_at,
+                    execution_end_at,
+                    primary_symbol: bounded(row, "primary_symbol", 0, u32::MAX as u64)? as u32,
+                    hedge_symbol: bounded(row, "hedge_symbol", 0, u32::MAX as u64)? as u32,
+                    third_symbol,
+                    trading_accounts: [trader(0)?, trader(1)?],
+                }
+            } else if fidelity_name == crate::financial_transport::MODELED_BAR_CROSS_MARKET {
                 LiquidityFidelityV1::ModeledBarPathCrossMarketV1 {
                     execution_open_at,
                     execution_end_at,

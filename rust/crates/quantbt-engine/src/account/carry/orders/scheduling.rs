@@ -278,6 +278,7 @@ impl CarrySessionV1 {
         }) {
             self.guard_imported_terminal_order_ids(commands)?;
         }
+        self.guard_hedge_order_commands(commands)?;
         self.observe_submitted_commands(work_origin, commands.len());
         let order = self
             .order_execution

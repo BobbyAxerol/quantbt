@@ -192,20 +192,35 @@ def test_compact_parent_store_has_no_report_or_account_owner():
     assert store.lookup('a') is None
 
 
-def test_old_wheel_parent_guard_precedes_tape_or_schedule_mutation():
+def test_old_wheel_parent_guard_precedes_tape_or_schedule_mutation(monkeypatch):
     from types import SimpleNamespace
     import numpy as np
+    import quantbt.backends._native_event_rust as adapter
     from quantbt.backends._native_event_rust import (
         NativeEventRustBackendError, RustFullRunner, RustReactiveSessionAdapter,
     )
     from quantbt.backends.native_reactive_window import ReactiveWindowV1
+    from quantbt.core.order_compiler import compile_order_commands
+    from quantbt.core.preprocessor import market_data_signature
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("missing parent capability must reject before native tape compilation")
+
+    monkeypatch.setattr(adapter, "compile_rust_full_tape", forbidden)
+    frame, schedule = fixture('late_full')
+    commands = tuple(command for batch in schedule.values() for command in batch)
     full = object.__new__(RustFullRunner)
     full._parent_outcomes_capable = False
+    full.idx = frame.index
+    full.symbols = ('BTC',)
+    full.market_arrays = SimpleNamespace(signature=market_data_signature(full.idx, list(full.symbols)))
+    previous_tape = full._cached_tape_arrays = object()
+    compiled = compile_order_commands(full.idx, commands, {'BTC': 0})
     with pytest.raises(NativeEventRustBackendError, match='native_event_parent_outcomes_v1'):
-        full._tape_arrays(SimpleNamespace(command_activation=np.array([2], dtype=np.int64)))
+        full._tape_arrays(compiled)
+    assert full._cached_tape_arrays is previous_tape
     reactive = object.__new__(RustReactiveSessionAdapter)
     reactive._parent_outcomes_capable = False
-    frame, schedule = fixture('late_full')
     reactive.window = ReactiveWindowV1.resolve(len(frame))
     reactive.chronology = None
     with pytest.raises(NativeEventRustBackendError, match='native_event_parent_outcomes_v1'):

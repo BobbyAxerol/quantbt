@@ -10,12 +10,14 @@ scaling (crypto); pass trading_days=252 for equities.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Dict, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
 
 from ..core.types import BacktestResult
+from ..core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_return_sample_end
 
 
 # ── helpers ──────────────────────────────────────────────────────────────────
@@ -46,7 +48,7 @@ def _returns_for_stats(result: BacktestResult) -> pd.Series:
     if len(daily) > 0:
         return daily
     bar = _finite_returns(result.returns)
-    if len(bar) > 0:
+    if len(bar) > 0 or result.metadata.get("return_contract") == POSITIVE_CAPITAL_PREFIX:
         return bar
     return _finite_returns(result.equity.pct_change().fillna(0.0))
 
@@ -56,6 +58,8 @@ def _annualization_periods(result: BacktestResult, trading_days: int) -> float:
     if len(daily) > 0:
         return float(trading_days)
     idx = result.equity.index
+    if result.metadata.get("return_contract") == POSITIVE_CAPITAL_PREFIX:
+        idx = idx[:capital_return_sample_end(result.returns.to_numpy(dtype=np.float64))]
     if len(idx) >= 2 and isinstance(idx, pd.DatetimeIndex):
         deltas = idx.to_series().diff().dropna().dt.total_seconds()
         deltas = deltas[deltas > 0.0]
@@ -91,6 +95,10 @@ def total_return(result: BacktestResult) -> float:
 
 def cagr(result: BacktestResult, trading_days: int = 365) -> float:
     """Compound annual growth rate."""
+    if result.metadata.get("return_contract") == POSITIVE_CAPITAL_PREFIX:
+        end = capital_return_sample_end(result.returns.to_numpy(dtype=np.float64))
+        equity = result.equity.to_numpy(dtype=np.float64)[:end]
+        return _capital_curve_cagr(result.equity.index[:end], equity, result.initial_capital, trading_days)
     eq = result.equity.dropna()
     if len(eq) >= 2 and isinstance(eq.index, pd.DatetimeIndex):
         elapsed_days = (eq.index[-1] - eq.index[0]).total_seconds() / 86_400.0
@@ -193,6 +201,10 @@ def hitrate(result: BacktestResult) -> Tuple[float, float]:
     then averaged across symbols (inactive sides contribute zero). Not trade wins.
     """
     eq_ret   = result.returns
+    if result.metadata.get("return_contract") == POSITIVE_CAPITAL_PREFIX:
+        end = capital_return_sample_end(eq_ret.to_numpy(dtype=np.float64))
+        pos = result.positions[[f"Position_{sym}" for sym in result.symbols]].to_numpy(dtype=np.float64)
+        return _array_hitrate(eq_ret.to_numpy(dtype=np.float64)[:end], pos[:end])
     long_hr  = []
     short_hr = []
 
@@ -283,6 +295,7 @@ def compute_performance_metrics(
     initial_capital: float,
     liquidated: bool = False,
     trading_days: int = 365,
+    return_contract: str | None = None,
 ) -> Dict:
     """
     Shared array-first metric contract.
@@ -307,9 +320,11 @@ def compute_performance_metrics(
     if pos_arr.shape[0] != len(equity_arr):
         raise ValueError("positions must have the same number of rows as equity")
 
-    stats_returns, stats_population = _array_return_sample(idx, equity_arr, returns_arr)
-    annual_periods = _array_annualization_periods(idx, stats_returns, trading_days)
-    elapsed_years = _array_elapsed_years(idx, equity_arr, trading_days)
+    end = (capital_return_sample_end(returns_arr)
+           if return_contract == POSITIVE_CAPITAL_PREFIX else len(equity_arr))
+    stats_idx = idx[:end]
+    stats_returns, stats_population = _array_return_sample(stats_idx, equity_arr[:end], returns_arr[:end])
+    annual_periods = _array_annualization_periods(stats_idx, stats_returns, trading_days)
     drawdown = _array_drawdown(equity_arr)
     max_dd = float(np.nanmax(drawdown)) if len(drawdown) else 0.0
     avg_dd = float(np.nanmean(drawdown[drawdown > 0.0])) if np.any(drawdown > 0.0) else 0.0
@@ -317,12 +332,12 @@ def compute_performance_metrics(
 
     final_equity = float(equity_arr[-1])
     total_ret = (final_equity - float(initial_capital)) / float(initial_capital)
-    cagr_value = _array_cagr(equity_arr, total_ret, elapsed_years)
+    cagr_value = _capital_curve_cagr(stats_idx, equity_arr[:end], initial_capital, trading_days)
     sharpe_value = _array_sharpe(stats_returns, annual_periods)
     sortino_value = _array_sortino(stats_returns, annual_periods)
     omega_value = _array_omega(stats_returns)
     pf_value = _array_profit_factor(stats_returns)
-    long_hr, short_hr = _array_hitrate(returns_arr, pos_arr)
+    long_hr, short_hr = _array_hitrate(returns_arr[:end], pos_arr[:end])
     avg_win, avg_loss = _array_avg_win_loss(stats_returns)
     hr = (long_hr + short_hr) / 200.0
     expectancy_value = hr * avg_win + (1.0 - hr) * avg_loss
@@ -436,7 +451,12 @@ def _array_daily_equity(idx: pd.DatetimeIndex, equity: np.ndarray) -> np.ndarray
     return np.asarray(equity, dtype=np.float64)[last_idx]
 
 
-def _array_returns_for_stats(idx: pd.DatetimeIndex, equity: np.ndarray, returns: np.ndarray) -> np.ndarray:
+def _array_returns_for_stats(
+    idx: pd.DatetimeIndex, equity: np.ndarray, returns: np.ndarray, *, return_contract: str | None = None,
+) -> np.ndarray:
+    if return_contract == POSITIVE_CAPITAL_PREFIX:
+        end = capital_return_sample_end(returns)
+        return _array_return_sample(idx[:end], equity[:end], returns[:end])[0]
     return _array_return_sample(idx, equity, returns)[0]
 
 
@@ -454,7 +474,7 @@ def _array_return_sample(idx: pd.DatetimeIndex, equity: np.ndarray, returns: np.
         if len(daily_returns) > 0:
             return daily_returns, "observed_daily_equity_returns"
     bar = _array_finite_returns(returns)
-    if len(bar) > 0:
+    if len(bar) > 0 or len(equity) == 0:
         return bar, "finite_bar_returns"
     if len(equity) < 2:
         return np.zeros(1, dtype=np.float64), "equity_return_fallback"
@@ -491,6 +511,16 @@ def _array_elapsed_years(idx: pd.DatetimeIndex, equity: np.ndarray, trading_days
     if len(daily_equity) >= 2:
         return float(len(daily_equity) / float(trading_days))
     return float(len(equity) / float(trading_days))
+
+
+def _capital_curve_cagr(
+    idx: pd.DatetimeIndex, equity: np.ndarray, initial_capital: float, trading_days: int,
+) -> float:
+    if len(equity) < 2:
+        return 0.0
+    years = _array_elapsed_years(idx, equity, trading_days)
+    total_ret = (float(equity[-1]) - float(initial_capital)) / float(initial_capital)
+    return _array_cagr(equity, total_ret, years)
 
 
 def _array_cagr(equity: np.ndarray, total_ret: float, years: float) -> float:
@@ -608,6 +638,9 @@ def full_report(result: BacktestResult, trading_days: int = 365) -> Dict:
     from .reporting.completed_outcomes import completed_outcome_metrics
 
     positions = result.positions[[f"Position_{sym}" for sym in result.symbols]].to_numpy(dtype=np.float64)
+    metadata = getattr(result, "metadata", None)
+    if isinstance(metadata, Mapping) and metadata.get("option_valuation_path_complete") is False and result.equity.hasnans:
+        raise ValueError("performance metrics require a complete valuation path; see valuation_status_report")
     report = compute_performance_metrics(
         timestamps=result.equity.index,
         equity=result.equity.to_numpy(dtype=np.float64),
@@ -617,14 +650,13 @@ def full_report(result: BacktestResult, trading_days: int = 365) -> Dict:
         initial_capital=float(result.initial_capital),
         liquidated=bool(result.liquidated),
         trading_days=trading_days,
+        return_contract=metadata.get("return_contract") if isinstance(metadata, Mapping) else None,
     )
     report["closed_outcomes_v1"] = completed_outcome_metrics(result)
     from ..core.ohlcv_sequence_notice import assumptions_from_result
     assumptions = assumptions_from_result(result)
     if assumptions is not None:
         report["ohlcv_execution_assumptions_v1"] = assumptions
-    from collections.abc import Mapping
-    metadata=getattr(result,'metadata',None)
     protection=metadata.get('conditional_protection_assumptions_v1') if isinstance(metadata,Mapping) else None
     if isinstance(protection,Mapping) and protection.get('schema')=='quantbt.static-dca.protection-assumptions.v1':
         report['conditional_protection_assumptions_v1']=dict(protection)

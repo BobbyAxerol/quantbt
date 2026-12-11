@@ -5,6 +5,7 @@ use crate::chronology::{first_passage_fraction, mark_boundary, risk_crossing_fra
 mod capacity_closeout;
 mod forced_closeout;
 mod input_extension;
+mod replacement;
 pub use capacity_closeout::{
     CAPACITY_CLOSEOUT_SCHEMA_V2, CapacityCloseoutOrderV2, CapacityCloseoutProgressV2,
     CapacityCloseoutWitnessV2, REJECT_LATCHED_LIQUIDATION_V2,
@@ -13,6 +14,8 @@ pub use forced_closeout::{
     FORCED_CLOSEOUT_SCHEMA_V1, ForcedCloseoutOrderV1, ForcedCloseoutWitnessV1,
     SYSTEM_ORDER_ID_BASE_V1,
 };
+pub(super) use replacement::DeferredFokReplacement;
+use std::collections::VecDeque;
 
 pub const CHRONOLOGICAL_CONTRACT_CODE_V1: i64 =
     quantbt_domain::generated_chronology_contracts::CONTRACT_CODE;
@@ -160,6 +163,9 @@ pub fn validate_chronological_preparation_v1(
         .n_bars
         .checked_mul(market.n_symbols)
         .ok_or_else(|| "market dimensions overflow".to_owned())?;
+    if market.observed_close.is_some() {
+        return Err("chronology requires an all-observed market tape".into());
+    }
     if market.timestamps_ns.len() != market.n_bars
         || market.opens.len() != width
         || market.highs.len() != width
@@ -831,10 +837,12 @@ impl FullSession {
         else {
             return Ok(());
         };
+        let valid_reject = (1..=max_reject).contains(&reject_code)
+            || (code[0] == ACTION_REPLACE && reject_code == REJECT_FOK_INSUFFICIENT_QUANTITY);
         if legacy_event_start < 0
             || legacy_event_end <= legacy_event_start
             || canceled_count < 0
-            || (!accepted && !(1..=max_reject).contains(&reject_code))
+            || (!accepted && !valid_reject)
         {
             return Err(
                 "chronology command completion is missing valid legacy event evidence".to_owned(),
@@ -996,6 +1004,7 @@ impl FullSession {
         execution: f64,
         fee: f64,
         initial: f64,
+        maintenance: f64,
     ) -> Result<i64, String> {
         let state = self.chronology.as_ref().expect("chronological owner");
         let symbol = order.symbol as usize;
@@ -1008,24 +1017,24 @@ impl FullSession {
         let current = self.positions[symbol];
         let point = state.prices[symbol];
         let equity = self.equity + delta * (point - execution) * multiplier - fee;
-        let projected_im = initial
-            + ((current + delta).abs() - current.abs()) * point * multiplier
-                / self.leverages[symbol];
-        if !equity.is_finite() || !projected_im.is_finite() {
+        let notional_change = ((current + delta).abs() - current.abs()) * point * multiplier;
+        let projected_im = initial + notional_change / self.leverages[symbol];
+        let projected_maintenance = maintenance + notional_change * self.maintenance_ratio;
+        if !equity.is_finite() || !projected_im.is_finite() || !projected_maintenance.is_finite() {
             return Err("chronological post-fill equity/margin arithmetic overflow".to_owned());
         }
-        let pure_reduction = order.reduce_only()
-            && current != 0.0
-            && delta != 0.0
-            && current.signum() != delta.signum()
-            && delta.abs() <= current.abs();
-        Ok(
-            if equity >= if pure_reduction { 0.0 } else { projected_im } {
-                0
-            } else {
-                REJECT_INSUFFICIENT_MARGIN
-            },
-        )
+        let reduction = current * delta < 0.0 && delta.abs() <= current.abs();
+        let allowed = if order.reduce_only() && reduction {
+            equity >= 0.0
+        } else {
+            equity >= projected_im
+                && (reduction || projected_maintenance <= 0.0 || equity > projected_maintenance)
+        };
+        Ok(if allowed {
+            0
+        } else {
+            REJECT_INSUFFICIENT_MARGIN
+        })
     }
 
     pub(super) fn record_chronological_trigger(&mut self, order_id: i64, offsets: (i64, i64)) {
@@ -1327,11 +1336,22 @@ impl FullSession {
         sink: &mut DetailSink<'_>,
         totals: &mut (f64, f64, i64, i64),
     ) -> Result<(), String> {
-        if self.capacity_closeout_pending_v2() {
+        self.chronological_match_with_replacements(bar, sink, totals, &mut VecDeque::new())
+    }
+
+    fn chronological_match_with_replacements(
+        &mut self,
+        bar: usize,
+        sink: &mut DetailSink<'_>,
+        totals: &mut (f64, f64, i64, i64),
+        replacements: &mut VecDeque<DeferredFokReplacement>,
+    ) -> Result<(), String> {
+        if self.capacity_closeout_pending_v2() && replacements.is_empty() {
             return Ok(());
         }
         let start = counts(sink);
-        let (fee, turnover, rejected, canceled) = self.match_pending_orders(bar, sink)?;
+        let (fee, turnover, rejected, canceled) =
+            self.match_pending_orders(bar, sink, replacements)?;
         totals.0 += fee;
         totals.1 += turnover;
         totals.2 += rejected;
@@ -1434,6 +1454,7 @@ impl FullSession {
         sink: &mut DetailSink<'_>,
         cancel_scopes: Option<&CancelCreatorScopeV1>,
         totals: &mut (f64, f64, i64, i64),
+        replacements: &mut VecDeque<DeferredFokReplacement>,
     ) -> Result<(), String> {
         let start = counts(sink);
         let (targets, canceled) = if self.capacity_closeout_latched_v2() {
@@ -1458,6 +1479,7 @@ impl FullSession {
             command_count,
             sink,
             cancel_scopes,
+            replacements,
         )?;
         totals.2 += rejected;
         totals.3 += canceled;
@@ -1541,6 +1563,7 @@ impl FullSession {
             DetailSink::CountOnly(&mut counters)
         };
         let mut totals = (0.0, 0.0, 0, 0);
+        let mut replacements = VecDeque::new();
         let mut funding = 0.0;
         if !opening_observation && !self.liquidated {
             let open: Vec<_> = (0..self.market.n_symbols)
@@ -1568,6 +1591,7 @@ impl FullSession {
                         &mut sink,
                         cancel_scopes,
                         &mut totals,
+                        &mut replacements,
                     )?;
                 }
                 let start = counts(&sink);
@@ -1581,7 +1605,12 @@ impl FullSession {
                 self.bar_volumes.fill(0.0);
                 self.execution_model
                     .begin_bar(&self.bar_volumes, &mut self.liquidity_ledger)?;
-                self.chronological_match(bar, &mut sink, &mut totals)?;
+                self.chronological_match_with_replacements(
+                    bar,
+                    &mut sink,
+                    &mut totals,
+                    &mut replacements,
+                )?;
                 let path = self.chronology.as_ref().unwrap().identity.profile.path;
                 for segment in 0..3 {
                     if self.liquidated {
@@ -1609,6 +1638,7 @@ impl FullSession {
                 let start = counts(&sink);
                 self.chronological_expire(bar, self.timestamp_ns(bar), &mut sink, &mut totals.3)?;
                 if self.use_funding && self.has_funding_event(bar) {
+                    let mut costs = Vec::with_capacity(self.market.n_symbols);
                     for symbol in 0..self.market.n_symbols {
                         let position = self.positions[symbol];
                         let cost = position
@@ -1616,11 +1646,16 @@ impl FullSession {
                             * self.contract_sizes[symbol]
                             * self.funding(bar, symbol);
                         funding += cost;
-                        self.observe_executed_funding(bar, symbol, position, cost);
-                        self.owned_observe_funding(symbol, cost)?;
+                        costs.push(cost);
                     }
                     if !funding.is_finite() || !(self.equity - funding).is_finite() {
                         return Err("chronological funding arithmetic overflow".to_owned());
+                    }
+                    for (symbol, &cost) in costs.iter().enumerate() {
+                        self.owned_observe_funding(symbol, cost)?;
+                    }
+                    for (symbol, cost) in costs.into_iter().enumerate() {
+                        self.observe_executed_funding(bar, symbol, self.positions[symbol], cost);
                     }
                     self.equity -= funding;
                     let state = self.chronology.as_mut().unwrap();
@@ -1654,6 +1689,7 @@ impl FullSession {
                             &mut sink,
                             cancel_scopes,
                             &mut totals,
+                            &mut replacements,
                         )?;
                         let start = counts(&sink);
                         self.chronological_expire(
@@ -1663,10 +1699,25 @@ impl FullSession {
                             &mut totals.3,
                         )?;
                         self.chronological_span(&sink, start);
-                        self.chronological_match(bar, &mut sink, &mut totals)?;
+                        self.chronological_match_with_replacements(
+                            bar,
+                            &mut sink,
+                            &mut totals,
+                            &mut replacements,
+                        )?;
                     }
                 }
             }
+        }
+        debug_assert!(replacements.is_empty());
+        let dispositions = &mut self.chronology.as_mut().unwrap().command_dispositions;
+        // Tape rows and actual event order have separate clocks. Publish
+        // dispositions in input order after all due matching has completed.
+        if !dispositions
+            .windows(2)
+            .all(|rows| rows[0].local_row < rows[1].local_row)
+        {
+            dispositions.sort_unstable_by_key(|row| row.local_row);
         }
         if let Some(closeout) = self.forced_closeout_witness_v1().filter(|w| w.bar == bar) {
             for order in &closeout.orders {

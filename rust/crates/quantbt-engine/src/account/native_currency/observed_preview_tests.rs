@@ -150,3 +150,133 @@ fn rejected_observer_and_injected_fault_leave_owner_and_history_unmodified() {
     assert!(matches!(failed, Err(FinancialErrorV1::InjectedPrecommit)));
     assert_eq!(owner.state(), &original);
 }
+
+#[test]
+fn same_instrument_hedge_posts_and_restores_each_leg_against_one_cash_balance() {
+    let mut owner = account(FinancialRetentionV1::Audit);
+    let physical = AccountId(0);
+    let instrument = InstrumentId(0);
+    let currency = CurrencyId(0);
+    let long = PositionSideV1::Long;
+    let short = PositionSideV1::Short;
+    let hedge_fill = |id, position_side, lots, price: &str| {
+        let mut operation = fill(id, lots, price);
+        operation.economic_at = id as i64;
+        operation.available_at = id as i64;
+        operation.kind = FinancialOperationKindV1::PositionFillBySide {
+            account: physical,
+            instrument,
+            position_side,
+            lots,
+            price: price.parse().unwrap(),
+        };
+        operation
+    };
+    let operations = [
+        hedge_fill(1, long, 3, "100"),
+        hedge_fill(2, short, -2, "105"),
+        hedge_fill(3, long, -1, "110"),
+        hedge_fill(4, short, 1, "90"),
+    ];
+    owner
+        .apply(
+            &operations,
+            FinancialAdmissionV1::RecordedFact,
+            FinancialFaultV1::None,
+        )
+        .unwrap();
+    let position = |side| owner.position(physical, instrument, side).unwrap();
+    assert_eq!(
+        (position(long).lots, position(long).realized_native_count),
+        (2, 10)
+    );
+    assert_eq!(
+        (position(short).lots, position(short).realized_native_count),
+        (-1, 15)
+    );
+    assert_eq!(owner.state().balances.len(), 1);
+    assert_eq!(
+        owner.state().balances[&(physical, currency)].available,
+        20021
+    );
+    let price = |value| {
+        Some(FinancialPriceV1 {
+            value,
+            economic_at: 4,
+            available_at: 4,
+            revision: 1,
+            maximum_age_ns: 1,
+        })
+    };
+    let frame = FinancialValuationFrameV1 {
+        as_of: 4,
+        reporting_currency: currency,
+        fx_to_reporting: vec![price(1.0)],
+        instrument_marks: vec![price(110.0)],
+        collateral_haircuts: vec![1.0],
+        locked_collateral_eligible: vec![false],
+        profile_revision: 1,
+    };
+    let valuation = owner.full_valuation(&frame).unwrap();
+    assert_eq!(valuation.nav, Some(20036.0));
+    assert_eq!(valuation.positions.len(), 2);
+    let history_lots = |side| {
+        owner.position_lots_before_by_side_with_history(physical, instrument, side, 3, 4, None)
+    };
+    assert_eq!(history_lots(long), Ok(3));
+    assert_eq!(history_lots(short), Ok(-2));
+    assert!(history_lots(PositionSideV1::Net).is_err());
+
+    let budget = FinancialAuditBudgetV1::new(32, 64, 32, 128).unwrap();
+    let FinancialAuditCaptureV1::Complete(audit) = owner.capture_audit_snapshot(4, budget).unwrap()
+    else {
+        panic!("expected complete hedge audit");
+    };
+    assert_eq!(audit.original_nonzero_fill_count(), Some(4));
+    let sides: Vec<_> = audit
+        .position_postings()
+        .iter()
+        .map(|posting| split_position_key_v1(posting.key).unwrap())
+        .collect();
+    assert_eq!(
+        sides,
+        [
+            (physical, instrument, long),
+            (physical, instrument, short),
+            (physical, instrument, long),
+            (physical, instrument, short)
+        ]
+    );
+    let restored = owner.fork_checkpoint().unwrap();
+    restored.validate_durable_checkpoint().unwrap();
+    assert_eq!(restored.state(), owner.state());
+    assert_eq!(restored.full_valuation(&frame).unwrap(), valuation);
+
+    let original = owner.state().clone();
+    for invalid in [
+        hedge_fill(5, long, -3, "110"),
+        hedge_fill(5, short, 2, "90"),
+        hedge_fill(5, PositionSideV1::Net, 1, "100"),
+        FinancialOperationV1 {
+            economic_at: 5,
+            available_at: 5,
+            ..fill(5, 1, "100")
+        },
+    ] {
+        assert!(
+            owner
+                .apply(
+                    &[invalid],
+                    FinancialAdmissionV1::RecordedFact,
+                    FinancialFaultV1::None
+                )
+                .is_err()
+        );
+        assert_eq!(owner.state(), &original);
+        assert_eq!(owner.operation_count(), 4);
+    }
+    assert_eq!(
+        position_key_v1(physical, instrument, PositionSideV1::Net).unwrap(),
+        (physical, instrument)
+    );
+}

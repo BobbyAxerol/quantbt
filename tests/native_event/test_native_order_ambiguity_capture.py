@@ -1,13 +1,16 @@
 """Consumer preflight/ownership only, never a native financial certificate."""
 from copy import deepcopy
+from threading import RLock
 from types import SimpleNamespace
 
 import numpy as np
+import pandas as pd
 import pytest
 
+from quantbt import AccountConfig, OrderCommand, OrderSide, OrderType
 from quantbt.backends import native_order_ambiguity_capture as capture
 from quantbt.backends._native_event_rust import RustFullRunner, RustReactiveSessionAdapter
-from quantbt.backends.native_event import NativeEventBackend
+from quantbt.backends.native_event import NativeEventBackend, NativeEventConfig
 from quantbt.backends.native_order_ambiguity import native_history_from_snapshot
 
 
@@ -164,6 +167,7 @@ def test_requested_history_survives_all_retention_while_default_stays_unavailabl
 @pytest.mark.parametrize("method", ["run_tape_typed", "run_tape_score", "run_tape_compact", "run_tape_audit"])
 def test_request_preflight_failure_clears_previous_cold_sidecar_without_running_account(method):
     runner = object.__new__(RustFullRunner)
+    runner._run_lock = RLock()
     runner.order_ambiguity = parsed()
     runner.native_static_abi = "0.5" if method == "run_tape_typed" else "0.4_compat"
 
@@ -172,19 +176,42 @@ def test_request_preflight_failure_clears_previous_cold_sidecar_without_running_
 
     runner._typed_request = fail
     runner._tape_arrays = fail
+    runner._new_session = lambda: pytest.fail("request preflight opened the account")
     with pytest.raises(ValueError, match="request preflight"):
         kwargs = {"profile": "score"} if method == "run_tape_typed" else {}
         getattr(runner, method)(object(), **kwargs)
     assert runner.order_ambiguity is None
 
 
-def test_typed_abi_rejection_also_invalidates_old_sidecar():
-    runner = object.__new__(RustFullRunner)
-    runner.order_ambiguity = parsed()
-    runner.native_static_abi = "0.4_compat"
-    with pytest.raises(RuntimeError, match="requires native_static_abi"):
-        runner.run_tape_typed(object(), profile="score")
+def test_typed_abi_rejection_also_invalidates_old_sidecar(monkeypatch):
+    pytest.importorskip("_quantbt_native")
+    calendar = pd.date_range("2026-02-01T06:00Z", periods=4, freq="h")
+    backend = NativeEventBackend(NativeEventConfig(
+        account=AccountConfig(initial_capital=1000., leverage=10.),
+        native_backend="rust", native_static_abi="0.4_compat", native_order_ambiguity_capture_limit=8,
+    ))
+    runner = backend.prepare_rust_batched_runner(calendar, {"A": pd.Series(100., index=calendar)})
+    entry = OrderCommand(
+        calendar[1], symbol="A", side=OrderSide.BUY, qty=1., order_id="entry", order_type=OrderType.MARKET,
+    )
+    tape = backend.compile_order_commands(calendar, (entry,), symbols=["A"])
+    result = runner.run_tape_score(tape)
+    previous = runner.order_ambiguity
+    assert (result["fill_count"], result["final_equity"]) == (1, 1000.)
+    assert previous.complete and [row.order_id for row in previous.history.records] == ["entry"]
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("ABI preflight entered request or account work")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(runner, "_typed_request", unexpected)
+        patch.setattr(runner, "_new_session", unexpected)
+        with pytest.raises(RuntimeError, match="requires native_static_abi"):
+            runner.run_tape_typed(tape, profile="score")
     assert runner.order_ambiguity is None
+    replay = runner.run_tape_score(tape)
+    assert (replay["fill_count"], replay["final_equity"]) == (1, 1000.)
+    assert runner.order_ambiguity == previous
 
 
 def test_reactive_owner_reads_only_its_exact_committed_window(monkeypatch):

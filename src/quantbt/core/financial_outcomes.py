@@ -74,7 +74,7 @@ def produce_financial_outcomes(result, source):
         from .financial_funded_outcome_projection import project_funded_financial_pages
 
         recorded = project_funded_financial_pages(
-            source.pages, source.chronology, reporting_currency=source.currency_id
+            source.pages, source.chronology, reporting_currency=source.currency_id, clock=source.clock
         )
         funding = dict(recorded.funding.episode_amounts)
     else:

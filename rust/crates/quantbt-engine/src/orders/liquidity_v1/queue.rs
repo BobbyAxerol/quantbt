@@ -87,11 +87,28 @@ impl QueueStateV1 {
     /// New external increments go behind older own orders but ahead of this new
     /// order. This preserves own FIFO without moving additions ahead of seniors.
     pub fn rest(&mut self, order: QueueRestV1) -> FinancialResult<()> {
+        self.rest_at_back(order, false)
+    }
+
+    /// The order owner verified a live revision. Enter with fresh priority
+    /// even if an earlier projection used the same order ID or maker lots.
+    pub(crate) fn rest_admitted_order(&mut self, order: QueueRestV1) -> FinancialResult<()> {
+        self.rest_at_back(order, true)
+    }
+
+    fn rest_at_back(&mut self, order: QueueRestV1, admitted: bool) -> FinancialResult<()> {
         if self.active_cursor.is_some() {
             return invalid("finish active print before resting another order");
         }
         let mut next = self.clone();
-        next.rest_inner(order, false)?;
+        let reinsert = admitted && next.seen_orders.contains(&order.order_id);
+        if reinsert && let Some(&(symbol, side, _)) = next.active.get(&order.order_id) {
+            if (symbol, side) != (order.symbol, order.side) {
+                return Err(FinancialErrorV1::DuplicateConflict);
+            }
+            next.remove_order(order.order_id)?;
+        }
+        next.rest_inner(order, reinsert)?;
         increment(&mut next.generation, 1)?;
         *self = next;
         Ok(())

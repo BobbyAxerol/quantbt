@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 
 pub const FINANCIAL_CHECKPOINT_SCHEMA_V2: &str = "quantbt.financial_owner_checkpoint.v2";
 const MAGIC: &[u8; 8] = b"QBTFC002";
+const HEDGE_MAGIC: &[u8; 8] = b"QBTFC003";
 const HEADER: usize = 48;
 // Owner metadata has its own budget; it cannot consume the caller's 1MiB.
 const MAX_OWNER_METADATA: usize = 4 * 1024 * 1024;
@@ -120,7 +121,31 @@ impl FinancialStreamCheckpointV2 {
     }
 }
 
+pub(super) fn hedge_root(events: &std::collections::BTreeMap<u64, CarryEventV1>) -> bool {
+    use crate::orders::execution_v1::{HEDGE_ORDER_SIDES_SETUP_EVENT_ID, OrderActionV1};
+    events
+        .get(&HEDGE_ORDER_SIDES_SETUP_EVENT_ID)
+        .is_some_and(|event| {
+            matches!(
+                event.action,
+                CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
+            )
+        })
+}
+
 impl CarrySessionV1 {
+    pub(super) fn hedge_checkpoint_root(&self) -> bool {
+        hedge_root(&self.economic)
+    }
+
+    fn stream_checkpoint_magic(&self) -> &'static [u8; 8] {
+        if self.hedge_checkpoint_root() {
+            HEDGE_MAGIC
+        } else {
+            MAGIC
+        }
+    }
+
     fn validate_stream_checkpoint_root_v2(
         &self,
         root: &FinancialInputStreamV2,
@@ -143,6 +168,7 @@ impl CarrySessionV1 {
         let source = &packet.session;
         if !packet.stream.has_root(root)
             || source.durable_identity != Some(root.root_identity())
+            || source.hedge_checkpoint_root() != self.hedge_checkpoint_root()
             || codec::encode(&self.account.plan).map_err(|_| invalid())?
                 != codec::encode(&source.account.plan).map_err(|_| invalid())?
             || self.account.opening != source.account.opening
@@ -206,7 +232,7 @@ impl CarrySessionV1 {
         })
         .map_err(|_| invalid())?;
         let mut packet = Vec::with_capacity(HEADER + body.len() + 32);
-        packet.extend_from_slice(MAGIC);
+        packet.extend_from_slice(self.stream_checkpoint_magic());
         packet.extend_from_slice(&(body.len() as u64).to_le_bytes());
         packet.extend_from_slice(&stream.root_identity());
         packet.extend_from_slice(&body);
@@ -228,7 +254,7 @@ impl CarrySessionV1 {
         self.validate_stream_checkpoint_root_v2(root)?;
         if bytes.len() < HEADER + 32
             || bytes.len() > codec::MAX_BYTES + HEADER + 32
-            || &bytes[..8] != MAGIC
+            || &bytes[..8] != self.stream_checkpoint_magic()
             || bytes[16..48] != root.root_identity()
             || u64::from_le_bytes(bytes[8..16].try_into().unwrap())
                 != (bytes.len() - HEADER - 32) as u64

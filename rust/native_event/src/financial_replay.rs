@@ -5,7 +5,11 @@ use quantbt_engine::account::carry::{
     run_financial_carry_with_final_observer_v1,
 };
 use quantbt_engine::account::native_currency::{
-    FinancialObservationPlan, run_budgeted_financial_replay_v1,
+    FinancialObservationPlan, FinancialOperationKindV1, FinancialProductV1,
+    run_budgeted_financial_replay_v1,
+};
+use quantbt_engine::account::risk::{
+    RiskMethodV1, declared_binance_inverse_hedge, declared_hedge_pool,
 };
 use quantbt_engine::orders::execution_v1::{OrderActionV1, WorkingOrderHandoffV1};
 
@@ -15,6 +19,7 @@ pub(crate) struct LoweredFinancialRequestV1 {
     pub risk: Option<quantbt_engine::account::risk::RiskRequestV1>,
     pub committed_stream_risk: bool,
     pub recorded_order_risk: bool,
+    pub joint_order_risk: bool,
     pub has_orders: bool,
     pub observations: Option<FinancialObservationPlan>,
     pub audit: Option<crate::financial_audit_request::FinancialAuditPlanV1>,
@@ -34,6 +39,218 @@ pub(crate) fn lower_request(
     crate::product_request::merge(request, &native.valuation, &mut carry)?;
     let mut risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
     let initial = crate::order_request::initial_risk(request, &native)?;
+    let binance_account = [&initial, &risk]
+        .into_iter()
+        .flatten()
+        .any(|r| r.profiles.iter().any(|p| p.method.is_binance_account()));
+    let coin_hedge = initial
+        .as_ref()
+        .is_some_and(|request| declared_binance_inverse_hedge(request, &native.plan))
+        && carry.iter().flat_map(|bundle| &bundle.events).any(|row| {
+            matches!(
+                row.action,
+                CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_))
+            )
+        });
+    let binance_takeover = carry.iter().flat_map(|bundle| &bundle.events).any(|event| {
+        matches!(
+            event.action,
+            CarryActionV1::Order(OrderActionV1::BinanceTakeoverScopeV1(_))
+        )
+    });
+    if (binance_takeover && !binance_account)
+        || (binance_account && !binance_takeover && native.plan.accounts.len() != 1)
+    {
+        return Err(PyValueError::new_err(
+            "Binance passive closeout accounts require their own auditable takeover scope",
+        ));
+    }
+    let okx_account = [&initial, &risk]
+        .into_iter()
+        .flatten()
+        .any(|r| r.profiles.iter().any(|p| p.method.is_okx_account()));
+    let loan_authority = binance_account || okx_account;
+    let okx_options = [&initial, &risk]
+        .into_iter()
+        .flatten()
+        .any(|r| r.profiles.iter().any(|p| p.method.is_okx_options()));
+    let venue = [&initial, &risk]
+        .into_iter()
+        .flatten()
+        .any(|r| r.profiles.iter().any(|p| p.method.is_venue_admission()));
+    if venue {
+        let matching = initial.as_ref().zip(risk.as_ref()).is_some_and(|(a, b)| {
+            a.profiles.len() == 1
+                && a.profiles == b.profiles
+                && b.frame.as_of == native.valuation.as_of
+                && a.profiles[0].method.is_venue_admission()
+                && a.scenarios.len() == b.scenarios.len()
+                && a.scenarios.iter().zip(&b.scenarios).all(|(a, b)| {
+                    let mut a = a.clone();
+                    a.frame.as_of = b.frame.as_of;
+                    a == *b
+                })
+        });
+        if !matching
+            || !committed_stream_risk
+            || audit.is_none()
+            || !native.operations.is_empty()
+            || working.is_some()
+            || carry
+                .iter()
+                .flat_map(|bundle| &bundle.events)
+                .any(|event| match &event.action {
+                    CarryActionV1::MarkObservation { .. } | CarryActionV1::FxObservation { .. } => {
+                        false
+                    }
+                    CarryActionV1::BorrowTerms { terms, .. } => {
+                        !loan_authority || (terms.law.order_quota().is_some() && !okx_account)
+                    }
+                    CarryActionV1::OkxForcedRepayV1 { .. }
+                    | CarryActionV1::OkxForcedRepayUplV1 { .. } => !okx_account,
+                    CarryActionV1::Borrow { .. }
+                    | CarryActionV1::Repay { .. }
+                    | CarryActionV1::Accrue { .. } => !loan_authority,
+                    CarryActionV1::FundingEntitlement { instrument, .. } => {
+                        !binance_account
+                            || binance_takeover
+                            || native
+                                .plan
+                                .instruments
+                                .get(instrument.0 as usize)
+                                .is_none_or(|definition| {
+                                    definition.product != FinancialProductV1::Inverse
+                                })
+                    }
+                    CarryActionV1::FundingEntitlementBySide { .. }
+                    | CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(_)) => {
+                        !coin_hedge
+                    }
+                    CarryActionV1::FundingPayment { .. }
+                    | CarryActionV1::FundingCorrection { .. } => {
+                        !binance_account || binance_takeover
+                    }
+                    CarryActionV1::Recall { account, currency } => {
+                        !initial.as_ref().is_some_and(|request| {
+                            request.profiles.iter().any(|owner| {
+                                owner.account == *account
+                                    && owner.method.uses_okx_working_credit()
+                                    && owner.method.okx_account_policy().is_some_and(|policy| {
+                                        policy.loans.iter().any(|loan| loan.currency == *currency)
+                                    })
+                            })
+                        })
+                    }
+                    CarryActionV1::Order(OrderActionV1::MaintenanceCheck(_)) => {
+                        !binance_account && !okx_options
+                    }
+                    CarryActionV1::Order(
+                        OrderActionV1::BinanceTakeoverScopeV1(_)
+                        | OrderActionV1::BinanceTakeoverV1(_)
+                        | OrderActionV1::BinanceTakeoverNativeIocV1 { .. },
+                    ) => !binance_takeover,
+                    CarryActionV1::Order(
+                        OrderActionV1::OkxLiquidationCheckV1(_)
+                        | OrderActionV1::OkxLiquidationSearchV1(_),
+                    ) => !okx_options,
+                    CarryActionV1::Product(action) => {
+                        !okx_options
+                            || !action.supports_modeled_okx_expiry()
+                            || (!matches!(
+                                action,
+                                quantbt_engine::account::products::ProductActionV1::Payment { .. }
+                            ) && !event.fees.is_empty())
+                    }
+                    _ => true,
+                })
+        {
+            return Err(PyValueError::new_err(
+                "venue margin requires one immutable audited V2 policy with qualified actions and prices",
+            ));
+        }
+    }
+    let hedge_scope: Vec<_> = carry
+        .iter()
+        .flat_map(|bundle| &bundle.events)
+        .filter_map(|event| match &event.action {
+            CarryActionV1::Order(OrderActionV1::ConfigureHedgeOrderSidesV1(binding)) => {
+                Some(binding)
+            }
+            _ => None,
+        })
+        .collect();
+    if !hedge_scope.is_empty() {
+        let (_, protection, maintenance, cross_market) =
+            crate::financial_transport::modeled_bar_features(request)?;
+        let modeled = protection && maintenance;
+        let single_market = native.plan.instruments.len() == 1
+            && native.plan.currencies.len() == if modeled || coin_hedge { 2 } else { 1 };
+        let invalid_scope = if modeled && cross_market {
+            !(2..=3).contains(&native.plan.instruments.len())
+                || native.plan.accounts.len() < 2
+                || hedge_scope.len() > native.plan.accounts.len() * native.plan.instruments.len()
+        } else if modeled {
+            !single_market || hedge_scope.len() > native.plan.accounts.len()
+        } else {
+            (!single_market || hedge_scope.len() > 1)
+                && (maintenance || native.plan.accounts.len() < 2)
+        };
+        if invalid_scope
+            || hedge_scope
+                .iter()
+                .any(|binding| !native.plan.accounts.contains(&binding.account))
+        {
+            return Err(PyValueError::new_err(
+                "UNSUPPORTED_FINANCIAL_HEDGE: reporting FX requires a qualified active BAR1M plan",
+            ));
+        }
+        if native.operations.iter().any(|row| {
+            matches!(row.kind,
+            FinancialOperationKindV1::PositionFillBySide { account, instrument, .. }
+            if !hedge_scope.iter().any(|binding| (binding.account, binding.symbol) == (account, instrument.0)))
+        }) {
+            return Err(PyValueError::new_err(
+                "UNSUPPORTED_FINANCIAL_HEDGE: fill is outside the trader scope",
+            ));
+        }
+        let accounts = &native.plan.accounts;
+        if accounts.len() > 1 {
+            let owner_risk = if request.getattr("order_bundle")?.is_none() {
+                risk.as_ref()
+            } else {
+                initial.as_ref()
+            };
+            let pool = owner_risk.and_then(|request| declared_hedge_pool(request, accounts));
+            if pool.is_none()
+                || risk
+                    .as_ref()
+                    .is_some_and(|request| declared_hedge_pool(request, accounts) != pool)
+            {
+                return Err(PyValueError::new_err(
+                    "UNSUPPORTED_FINANCIAL_HEDGE: cross-pool hedge requires matching shared gross profiles",
+                ));
+            }
+        } else if [risk.as_ref(), initial.as_ref()]
+            .into_iter()
+            .flatten()
+            .any(|request| {
+                let [profile] = request.profiles.as_slice() else {
+                    return true;
+                };
+                native.plan.accounts.as_slice() != [profile.account]
+                    || if coin_hedge {
+                        !declared_binance_inverse_hedge(request, &native.plan)
+                    } else {
+                        profile.method != RiskMethodV1::Gross
+                    }
+                    || !request.scenarios.is_empty()
+            })
+        {
+            return Err(PyValueError::new_err(
+                "UNSUPPORTED_FINANCIAL_HEDGE: hedge risk requires the single-account gross profile",
+            ));
+        }
+    }
     let has_orders = crate::order_request::merge(
         request,
         &native,
@@ -43,6 +260,9 @@ pub(crate) fn lower_request(
         streaming,
     )?;
     let recorded_order_risk = crate::order_request::has_recorded_risk(carry.as_ref());
+    let joint_order_risk = initial
+        .as_ref()
+        .is_some_and(|risk| risk.uses_joint_portfolio_margin());
     if modeled_receipts {
         let Some(plan) = audit
             .as_mut()
@@ -74,6 +294,7 @@ pub(crate) fn lower_request(
         risk,
         committed_stream_risk,
         recorded_order_risk,
+        joint_order_risk,
         has_orders,
         observations,
         audit,
@@ -100,6 +321,7 @@ pub(crate) fn run_financial_account_v1(
         risk: risk_request,
         committed_stream_risk,
         recorded_order_risk,
+        joint_order_risk,
         observations,
         audit,
         ..
@@ -114,16 +336,17 @@ pub(crate) fn run_financial_account_v1(
             "modeled BAR path lifecycle requires explicit causal feedback delivery",
         ));
     }
+    let live_risk_report = recorded_order_risk || joint_order_risk;
     let (output, captured) = py.detach(|| {
         let (executed, captured, observed_risk) = if let Some(bundle) = carry {
-            let (executed, observed) = if audit.is_some() || recorded_order_risk {
+            let (executed, observed) = if audit.is_some() || live_risk_report {
                 run_financial_carry_with_final_observer_v1(
                     request,
                     bundle,
                     observations,
                     |session| {
                         let captured = audit.map(|plan| plan.observe_session(session, false));
-                        let risk = if recorded_order_risk {
+                        let risk = if live_risk_report {
                             risk_request
                                 .as_ref()
                                 .map(|risk| session.assess_committed_order_risk_v2(risk))
@@ -169,7 +392,7 @@ pub(crate) fn run_financial_account_v1(
                 let ladder = carry
                     .as_ref()
                     .map_or(&[][..], |(_, ladder)| ladder.as_slice());
-                let risk = if recorded_order_risk {
+                let risk = if live_risk_report {
                     observed_risk
                 } else {
                     risk_request.as_ref().map(|request| {
@@ -212,7 +435,7 @@ pub(crate) fn run_financial_account_v1(
             match risk {
                 Some(Ok(risk)) => {
                     result.financial_risk = Some(risk);
-                    result.financial_risk_uses_committed_prices = recorded_order_risk;
+                    result.financial_risk_uses_committed_prices = live_risk_report;
                 }
                 Some(Err(error)) => {
                     let error = PyValueError::new_err(format!(

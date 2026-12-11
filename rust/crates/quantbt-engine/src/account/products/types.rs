@@ -133,6 +133,19 @@ impl ProductActionV1 {
             _ => false,
         }
     }
+
+    pub fn supports_modeled_okx_expiry(&self) -> bool {
+        match self {
+            Self::Define(profile) => {
+                profile.kind.native_product() == FinancialProductV1::Premium
+                    && !profile.allow_early_termination
+            }
+            Self::Fixing { final_fixing, .. } => *final_fixing,
+            Self::ExpiryRetireOrdersV1 { pending, .. } => *pending,
+            Self::Payment { .. } => true,
+            _ => false,
+        }
+    }
 }
 
 use super::risk;

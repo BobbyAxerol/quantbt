@@ -53,7 +53,9 @@ def build_nautilus_pct_equity_diagnostic(
     fills_count = int(metadata.get("fills_count", len(_frame(metadata.get("fills_report")))))
     sizing_mode = str(metadata.get("sizing_mode", _nested(metadata, "run_config", "sizing", "hedge_type", default=""))).lower()
     requested_fee = _safe_float(metadata.get("fee_rate"))
-    requested_slippage = _safe_float(metadata.get("slippage"))
+    requested_slippage = _safe_float(_nested(
+        metadata, "run_config", "requested_execution", "legacy_slippage_rate", default=metadata.get("slippage"),
+    ))
     expected_fee = native_fee_one_way
     if expected_fee is None and native_fee_round_trip is not None:
         expected_fee = float(native_fee_round_trip) / 2.0

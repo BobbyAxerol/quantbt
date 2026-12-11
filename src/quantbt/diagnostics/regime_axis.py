@@ -15,7 +15,8 @@ from .regime_catalog import _is_sha256
 
 
 _ALGORITHM = "quantbt.ri.consecutive_confirmation.v1"
-_CHECKPOINT = "quantbt.ri.consecutive_confirmation_checkpoint.v1"
+_LEGACY_CHECKPOINT = "quantbt.ri.consecutive_confirmation_checkpoint.v1"
+_CHECKPOINT = "quantbt.ri.consecutive_confirmation_checkpoint.v2"
 _TAPE = "quantbt.ri.axis_tape.v1"
 
 
@@ -179,17 +180,24 @@ class RegimeConfirmationSession:
                 raise ResourceLimit("confirmation session exceeds the evidence row budget")
             added[row.end_ns] = witness.manifest_id
             gap = last is not None and last.end_ns != row.start_ns
-            expired = tuple(item for item in pending if item.expires_ns <= row.available_ns)
-            provenance = (*expired, last) if gap else expired
-            if gap or expired:
+            provenance = (last,) if gap else ()
+            if gap:
                 pending.clear()
             last = row
+            expired = ()
             if row.label == "UNKNOWN" or row.expires_ns <= row.available_ns:
                 pending.clear()
             else:
                 if pending and pending[-1].label != row.label:
                     pending.clear()
                 pending.append(row)
+                # The bounded deque discards observations outside the new window.
+                # A stale observation inside it can only break the earlier prefix.
+                expired = tuple(item for item in pending if item.expires_ns <= row.available_ns)
+                if expired:
+                    discard = pending.index(expired[-1]) + 1
+                    for _ in range(discard):
+                        pending.popleft()
             if row.available_ns < self._rule_witness.ready_ns:
                 continue
             label = row.label if len(pending) == self._rule.confirmations else "UNKNOWN"
@@ -198,7 +206,7 @@ class RegimeConfirmationSession:
                       else "STALE_PENDING_RESET" if expired else "CONFIRMATION_WARMUP")
             support = tuple(pending) or (row,)
             refs = [self._rule_witness]
-            for item in (*support, *provenance):
+            for item in (*support, *expired, *provenance):
                 refs.extend((self._source.witness(item), *item.dependencies))
             dependencies = tuple(dict.fromkeys(refs))
             revision = digest(dict(rule=self._rule.identity, dependencies=[ref.identity for ref in dependencies],
@@ -255,7 +263,7 @@ class RegimeConfirmationSession:
         if len(checkpoint.payload.encode()) > session._budget.max_total_bytes:
             raise ResourceLimit("confirmation checkpoint exceeds the evidence byte budget")
         data = checkpoint.data
-        if (data.get("schema") != _CHECKPOINT or data.get("rule_id") != rule.identity
+        if (data.get("schema") not in (_CHECKPOINT, _LEGACY_CHECKPOINT) or data.get("rule_id") != rule.identity
                 or data.get("rule_witness_id") != rule_witness.identity
                 or data.get("access_id") != access.identity or data.get("budget") != asdict(session._budget)):
             raise EvidenceError("incompatible rule, source authority or cutoff for confirmation checkpoint")
@@ -270,6 +278,9 @@ class RegimeConfirmationSession:
         session._reasons = data["reasons"]
         if type(session._reasons) is not list or len(session._reasons) != len(session._output):
             raise EvidenceError("confirmation checkpoint status rows do not match emissions")
+        if (data["schema"] == _LEGACY_CHECKPOINT and rule.confirmations > 1
+                and (len(data["output"]) != len(seen) or "STALE_PENDING_RESET" in session._reasons)):
+            raise EvidenceError("legacy confirmation checkpoint requires replay of the original raw state source")
         if bool(seen) != (session._last is not None):
             raise EvidenceError("checkpoint frontier differs from consumed raw identities")
         frontier = (session._last,) if session._last is not None else ()

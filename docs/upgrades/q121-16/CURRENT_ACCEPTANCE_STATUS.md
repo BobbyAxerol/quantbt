@@ -5890,7 +5890,7 @@ No requirement is added to the guide's310records/96WPs.
 |R05 /16.7 |Historical1.106559p50finding stays; current matched latency subgate PASS but strict overall INCONCLUSIVE for whole-work support; cold median remains slower |Use current matched report and Mode1 authority review. Two inspected legacy prefixes support source-derived successful starts,not scoring progress/all timing calls. Preserve locked p50/p95/RSS gates and every failure;do not rerun a study solely to manufacture missing old counters. |
 |R06 /16.7 |SCOPED_CURRENT_BOUNDARY_QUALIFIED: original28origins/3,584attempts/typed28/MET/fouraccounts adopted with provenance; all50source dispositions,37new/74existing source tests and eight current-native controls/four retention pairs now qualified |No optimizer rerun required by identified changes. Preserve original public-returnFAIL/lostwork/112abandoned/oneUNKNOWN; do not retag old accounts as current-binary executions. Actual descriptor/fee/funding/partial/terminal/callback boundaries passed on exactc02dc97b. Final installed-core/native proof is R08; other owner lifetimes remain R07, not closed by eight controls. |
 |R07 /16.7 |Named RC01--RC12 resource scopes, explicit snapshot clone policy, native/SDK census and later prepared/WFO/static/R1/default-process/routed boundary joins have receipts |Reconcile final source/artifact applicability using the existing joins, not a stale missing-runtime list. Preserve finite/segmented scopes, historical ownership INCONCLUSIVE, constructor null and killed-worker UNKNOWN. No blanket144cycle/optimizer replay or new scope exclusion. See the current requirement-level register. |
-|R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
+|R08 /16.8 |OPEN for the broader R01–R07 disposition and release-scope matrix. The scoped 1.3.0/0.4.5 pair has tag, PyPI, installed-consumer and rollback receipts. [Production evidence](../../../upgrade/implement.md#next-06-production-exit) |Join the applicable mandatory rows to exact evidence, errors, issues and rollback. Requalify changed dependencies after future patches. |
 
 Performance verdicts remain6PASS/28INCONCLUSIVE; the historical27Q121-15 rows
 are separate. Slower Mode2/Mode5/package/report points are not hidden, and no
@@ -5983,3 +5983,21 @@ cleanup and aggregate counts reconcile. Scoped links/anchors on six Markdown
 files and diff hygiene PASS. No runtime/domain suite was executed. Final bounded
 read-only document review found no concrete status/authority contradiction;
 reviewer closed. The owner's unrelated plan hunk remains outside this commit.
+
+## NEXT-07 readiness and remaining claims
+
+The current intake reconciles 310 requirement IDs, 734 fields, 96 work
+packages and five manifest families. It rehashed 196 distinct references.
+183 matched at their current paths. The other 13 matched exact Git
+preimages and retain a dependency review on the successor. The register
+keeps 127 historical join groups, 50 named scope groups and two missing
+witness groups. These counts describe the readback and preserve each field's
+original decision. [Unified plan](../../../upgrade/implement.md#next-07-debt-closure)
+
+| Gate | Successor evidence and remaining scope |
+| --- | --- |
+| 16.7 P0 and P1 | Bind the V4 cutoff, protection, working amendments and cancels, order receipt, exact fill and fees to the applicable installed cases. Retain A163B and the named ATM-10 public and native parent cases within their original profiles. Other compositions follow the specific public oracle and adverse case in the field register. |
+| 16.7 P2 | Preserve the candidate's wallet, lot, margin, funding, dated policy and product clocks. OKX working credit, COIN-M inverse funding and explicit sides, and OKX option expiry qualify as modeled profiles with their documented enablement. Venue/account observed integration follows the named authority rows. |
+| 16.7 P3 | Mode 1 has a captured whole-study work census. The prepared Mode 4 path now records completed, cancelled and unreturned metric tasks with native row evidence. Full retained output and finite close/failure evidence apply to the documented Mode 4 scorer. The historical missing counter rows remain `UNKNOWN`. [R04–R07 receipts](NEXT07_R06_R07_MODE4_EVIDENCE.md) · [R05 comparator](CONVERGENCE_R05_PROSPECTIVE_COMPARATOR.md) |
+| 16.8 and R08 | Record the exact core wheel, sdist, rebuilt role and native ABI with current test owners, dated input scope, migration and rollback. Whole-scope status remains open for outstanding field witnesses, exact hosted CI and final cross-owner review. The released v1.3.0 tuple and its scope are retained. [Production receipt](../../../upgrade/implement.md#next-06-production-exit) |
+| ACC-12 | Contract conformance is available within the tested profiles. Observed data integration retains separate qualifying data and authority by profile. Empirical calibration of queue, latency, cost and fill behavior retains measured trace requirements. Preserve failed runs, historical unknowns and the three distinct axes. [A158 and claim axes](CONVERGENCE_PRE_CI_Q121_REVIEW.md) |

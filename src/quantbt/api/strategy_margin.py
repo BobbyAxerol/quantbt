@@ -1,6 +1,5 @@
 """Finite margin-model orchestration through existing prepared orders execution."""
 from dataclasses import replace
-from types import SimpleNamespace
 import copy
 import json
 import math
@@ -99,8 +98,14 @@ def prepare_inputs(endpoint, data, symbols, account_count):
         raise ValueError('strategy margin complete-retention envelope exceeds2million account-symbol-bars')
     if len(names) != len(set(names)) or any(not isinstance(f, pd.DataFrame) or not f.index.equals(idx) for f in frames.values()):
         raise ValueError('one identical unique market clock required for every symbol')
+    config = endpoint.config
+    funding_columns = {"funding", "funding_rate", "funding_event_mask", "funding_event"}
+    if (config.funding_rate is None or not config.use_funding
+            or any(funding_columns.intersection(str(column).lower() for column in frame.columns)
+                   for frame in frames.values())):
+        return endpoint.prepare_market(frames, symbols=names)
     from ..core.preprocessor import prepare_funding, make_funding_mask
-    rates = prepare_funding(endpoint.config.funding_rate if endpoint.config.use_funding else 0., list(names), idx)
+    rates = prepare_funding(config.funding_rate, list(names), idx)
     mask = make_funding_mask(idx)
     prepared = {}
     for name in names:
@@ -132,11 +137,11 @@ def run_comparison(endpoint, *, plan, data, commands, symbols):
         children = []
         from ..core.order_compiler import compile_order_commands
         from ..backends.native_event_chronological_tape import bind_commands
+        from ..preparation.native_event import lower_event_market_view
         view = market.execution_view()
-        cfg.execution_contract.validate_market(market.datetime_index,
-            SimpleNamespace(idx=market.datetime_index, symbols=market.symbols, highs=view.highs,
-                lows=view.lows, closes=view.closes, funding=view.funding_rates,
-                is_funding_bar=view.funding_event_mask), view.opens)
+        arrays = lower_event_market_view(view, market.datetime_index, chronology=cfg.execution_contract,
+                                        funding_rate=cfg.funding_rate, use_funding=cfg.use_funding)
+        cfg.execution_contract.validate_market(market.datetime_index, arrays, view.opens)
         for identity, mode, strategies, capital in specifications:
             tape = tuple(copy.deepcopy(c) for c in commands if c.strategy_id in strategies)
             compiled = compile_order_commands(market.datetime_index, tape, {s:j for j,s in enumerate(market.symbols)})

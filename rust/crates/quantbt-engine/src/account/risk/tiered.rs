@@ -28,8 +28,17 @@ pub(super) fn validate(
         .instruments
         .get(schedule.instrument.0 as usize)
         .ok_or(FinancialErrorV1::UnknownInstrument)?;
-    if definition.product != FinancialProductV1::Linear {
-        return invalid("tiered maintenance requires a linear instrument");
+    if !matches!(
+        (&schedule.basis, definition.product),
+        (
+            RiskMaintenanceBasisV1::InverseSettlementNotional,
+            FinancialProductV1::Inverse
+        ) | (
+            RiskMaintenanceBasisV1::Lots { .. } | RiskMaintenanceBasisV1::SettlementNotional,
+            FinancialProductV1::Linear
+        )
+    ) {
+        return invalid("tiered maintenance basis does not match instrument product");
     }
     let lot_basis = matches!(&schedule.basis, RiskMaintenanceBasisV1::Lots { .. });
     if let RiskMaintenanceBasisV1::Lots {
@@ -79,16 +88,50 @@ pub(super) fn maintenance(
     physical: AccountId,
     schedule: &RiskMaintenanceScheduleV1,
 ) -> FinancialResult<Option<f64>> {
-    let mut positions = valuation
+    Ok(maintenance_terms(account, valuation, frame, physical, schedule)?.map(|(amount, _)| amount))
+}
+
+pub(super) fn maintenance_terms<'a>(
+    account: &FinancialAccountV1,
+    valuation: &FinancialValuationV1,
+    frame: &FinancialValuationFrameV1,
+    physical: AccountId,
+    schedule: &'a RiskMaintenanceScheduleV1,
+) -> FinancialResult<Option<(f64, Option<&'a RiskMaintenanceTierV1>)>> {
+    maintenance_for_instrument(account, valuation, frame, physical, schedule, true)
+}
+
+pub(super) fn maintenance_for_instrument<'a>(
+    account: &FinancialAccountV1,
+    valuation: &FinancialValuationV1,
+    frame: &FinancialValuationFrameV1,
+    physical: AccountId,
+    schedule: &'a RiskMaintenanceScheduleV1,
+    strict_scope: bool,
+) -> FinancialResult<Option<(f64, Option<&'a RiskMaintenanceTierV1>)>> {
+    let mut gross_lots = 0_i64;
+    let mut gross_units = 0.0;
+    for position in valuation
         .positions
         .iter()
-        .filter(|row| row.key.0 == physical);
-    let Some(position) = positions.next() else {
-        return Ok(Some(0.0));
-    };
-    if position.key.1 != schedule.instrument || positions.next().is_some() {
-        return invalid("position outside the tiered maintenance scope");
+        .filter(|row| row.key.0 == physical)
+    {
+        let (_, instrument, _) = split_position_key_v1(position.key)?;
+        if instrument != schedule.instrument {
+            if strict_scope {
+                return invalid("position outside the tiered maintenance scope");
+            }
+            continue;
+        }
+        gross_lots = gross_lots
+            .checked_add(account.state.positions[&position.key].lots.abs())
+            .ok_or(FinancialErrorV1::Overflow)?;
+        gross_units = finite(gross_units + position.multiplier_units.abs())?;
     }
+    if gross_lots == 0 {
+        return Ok(Some((0.0, None)));
+    }
+    let definition = &account.plan.instruments[schedule.instrument.0 as usize];
     let Some(mark) = current_price(
         frame.instrument_marks[schedule.instrument.0 as usize],
         frame.as_of,
@@ -96,35 +139,48 @@ pub(super) fn maintenance(
         return Ok(None);
     };
     let Some(fx) = current_price(
-        frame.fx_to_reporting[position.settlement.0 as usize],
+        frame.fx_to_reporting[definition.settlement.0 as usize],
         frame.as_of,
     ) else {
         return Ok(None);
     };
-    let notional = finite(position.multiplier_units.abs() * mark)?;
-    let definition = &account.plan.instruments[schedule.instrument.0 as usize];
-    let lots = account.state.positions[&position.key].lots;
+    let inverse = matches!(
+        &schedule.basis,
+        RiskMaintenanceBasisV1::InverseSettlementNotional
+    );
+    let notional = settlement_notional(gross_units, mark, inverse)?;
     for tier in &schedule.tiers {
         let notional = match &schedule.basis {
             RiskMaintenanceBasisV1::Lots { .. } => {
-                if lots.unsigned_abs() > tier.upper_bound as u64 {
+                if gross_lots as u64 > tier.upper_bound as u64 {
                     continue;
                 }
                 notional
             }
-            RiskMaintenanceBasisV1::SettlementNotional => {
-                match notional_order(notional, tier.upper_bound, definition, lots, mark) {
+            RiskMaintenanceBasisV1::SettlementNotional
+            | RiskMaintenanceBasisV1::InverseSettlementNotional => {
+                match notional_order(
+                    notional,
+                    tier.upper_bound,
+                    definition,
+                    gross_lots,
+                    mark,
+                    inverse,
+                ) {
                     Ordering::Greater => continue,
                     Ordering::Equal => tier.upper_bound,
                     Ordering::Less => notional,
                 }
             }
         };
-        return Ok(Some(finite(
-            finite(notional * tier.rate - tier.deduction)?.max(0.0) * fx,
-        )?));
+        let maintenance = finite(finite(notional * tier.rate - tier.deduction)?.max(0.0) * fx)?;
+        return Ok(Some((maintenance, Some(tier))));
     }
     invalid("position exceeds declared maintenance tiers")
+}
+
+pub(super) fn settlement_notional(units: f64, mark: f64, inverse: bool) -> FinancialResult<f64> {
+    finite(if inverse { units / mark } else { units * mark })
 }
 
 fn notional_order(
@@ -133,6 +189,7 @@ fn notional_order(
     definition: &FinancialInstrumentV1,
     lots: i64,
     mark: f64,
+    inverse: bool,
 ) -> Ordering {
     let binary_order = notional.total_cmp(&boundary);
     // At most two binary conversions and two multiplications can obscure an
@@ -141,7 +198,7 @@ fn notional_order(
     if (notional - boundary).abs() > boundary * 4.0 * f64::EPSILON {
         return binary_order;
     }
-    exact_notional_order(boundary, definition, lots, mark).unwrap_or(binary_order)
+    exact_notional_order(boundary, definition, lots, mark, inverse).unwrap_or(binary_order)
 }
 
 fn exact_notional_order(
@@ -149,15 +206,21 @@ fn exact_notional_order(
     definition: &FinancialInstrumentV1,
     lots: i64,
     mark: f64,
+    inverse: bool,
 ) -> NumericResult<Ordering> {
     let quantity = definition.quantity_quantum.amount(lots)?;
     let quantity = ExactDecimalV1::new(quantity.coefficient().abs(), quantity.scale())?;
-    let factors = [quantity, definition.multiplier, mark.to_string().parse()?];
+    let mark = mark.to_string().parse()?;
     let threshold = DecimalQuantumV1::new(boundary.to_string().parse()?)?;
-    let ceiling = threshold.product_ratio_count(&factors, 1, 1, RoundingMode::Ceiling)?;
-    if ceiling > 1 {
+    let count = |mode| {
+        if inverse {
+            threshold.product_divided_count(&[quantity, definition.multiplier], 1, mark, mode)
+        } else {
+            threshold.product_ratio_count(&[quantity, definition.multiplier, mark], 1, 1, mode)
+        }
+    };
+    if count(RoundingMode::Ceiling)? > 1 {
         return Ok(Ordering::Greater);
     }
-    let floor = threshold.product_ratio_count(&factors, 1, 1, RoundingMode::Floor)?;
-    Ok(floor.cmp(&1))
+    Ok(count(RoundingMode::Floor)?.cmp(&1))
 }

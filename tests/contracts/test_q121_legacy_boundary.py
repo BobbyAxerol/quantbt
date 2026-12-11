@@ -223,7 +223,12 @@ def test_q121_raw_invalid_scalar_errors_are_actionable(value, code):
 ])
 def test_q121_canonical_command_supplied_values_fail_before_any_rounding(field, value, code):
     registry = _registry()
-    command = _place(**{field: value})
+    if code == "NONFINITE_NUMBER":
+        command = _place()
+        # Exercise the catalog guard on an order restored from before typed validation.
+        object.__setattr__(command, field, value)
+    else:
+        command = _place(**{field: value})
     _assert_error(code, lambda: validate_canonical_commands((command,), registry),
                   field=f"commands[0].{field}")
 
@@ -231,7 +236,8 @@ def test_q121_canonical_command_supplied_values_fail_before_any_rounding(field, 
 def test_q121_amend_nonfinite_price_reaches_the_canonical_guard():
     registry = _registry()
     command = OrderCommand(START, action=OrderAction.AMEND, target_order_id="prior-run",
-                           symbol="PAIR", price=float("nan"))
+                           symbol="PAIR", price=100.05)
+    object.__setattr__(command, "price", float("nan"))
     _assert_error("NONFINITE_NUMBER", lambda: validate_canonical_commands((command,), registry),
                   field="commands[0].price")
 

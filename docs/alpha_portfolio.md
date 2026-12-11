@@ -1,0 +1,134 @@
+# Shared-capital alpha portfolios
+
+`QuantBTEndpoint.alpha_portfolio()` runs order-driven alphas against one
+native account. Each alpha owns a disjoint instrument set and has a capital
+claim, mandate and receipt history. The native account owns admission, fills,
+fees, funding, positions and cash. [Execution ownership](architecture/execution-plan.md)
+
+## Supported configuration
+
+| Input | Supported contract |
+| --- | --- |
+| Account | One initially flat physical account, one quote and reporting currency, positive opening cash. Linear instruments in net position mode with native gross cross margin. |
+| Strategy | At least two registered `on_order_event` callbacks. Each native instrument has one owner after alias resolution. Submit typed `OrderExecutionCommand` instructions in native lots. |
+| Market | Typed `PortfolioMarket` with an audited native order request, a complete identity registry, explicit per-alpha decision slots, causal marks and unit FX. Quotes, fixed price bands and fee rules are declared inputs. |
+| Capital | Static allocation or a registered capital policy. Grant and recall move claims inside the account. External quote deposits and withdrawals use the explicit native operation tape. |
+| Runtime | Rust with sequential feedback, retained native valuations and `audit` retention. The core and companion wheel must support the committed-risk and capital-resource readers. Local qualification uses CPython 3.12 on Linux x86-64. |
+
+Use the core and companion artifacts named in the [qualification
+plan](../upgrade/implement.md#mac-v05-p14). Verify import and pairing with
+the [native installation guide](native/install.md).
+
+## Run the two-alpha example
+
+```bash
+python examples/mac_shared_capital.py
+```
+
+The example uses synthetic prices and initially funds the account with
+1,000 quote units. The trend and reversion alphas decide at different
+nanosecond slots. The policy grants 360 and 240 units and rejects an
+oversized request. Two native fills cost two units each. Final cash is 996,
+treasury claim is 400 and NAV is 1,026. [Runnable example](../examples/mac_shared_capital.py)
+
+The example uses the simple configuration with `account`, `initial_capital`,
+`alphas` and `capital_policy`. An advanced configuration passes a typed
+`AlphaPortfolioSpec` through `spec=`. Both forms take the same trusted
+`ComponentRegistry` and `PortfolioMarket`. `validate()` checks the manifest,
+native capabilities, ownership and clocks before it starts factories.
+`backtest()` creates fresh strategy, policy and account state.
+
+Register each strategy or policy with its kind, reference, version, code
+digest and typed parameter schema. Pass the same identity in a
+`ComponentRef`. Keep money quantities in integer native counts or decimal
+text where the contract asks for amounts. Bind research overrides with
+`with_parameters()` using paths `("alpha", alpha_id, parameter)` and
+`("capital", parameter)`. The registry validates each value against its
+declared type before a candidate runs. Strategy and capital policy
+factories must return a fresh instance for each run, including a
+restored run. Slotted instances need weak-reference support
+(`weakref_slot=True` on a slotted dataclass where available, or
+`__weakref__` in explicit slots).
+
+## Decision and receipt clocks
+
+An alpha wakes at a declared native decision slot or when an order or
+funding receipt for that alpha is delivered. Native order reports carry
+`economic_at`, `available_at` and `received_at` in UTC nanoseconds.
+A fill can change the physical ledger before the callback observes it.
+The callback's `decision_id` is local to the alpha and follows its delivery
+sequence. Use stable order and report IDs for reconciliation.
+
+Use `context.known_position_count(account, instrument)` for received lots
+on an owned instrument. Size new exposure from eligible capital in
+`context.capital`. The physical wallet is shared and its balance lookup
+raises `SHARED_BALANCE_UNAVAILABLE` in an alpha callback. A foreign position
+lookup raises `POSITION_OWNERSHIP`. A cancel or amend must address an order
+owned by the submitting alpha.
+
+A working order can hold capital until its cancel or fill receipt arrives.
+When committed native state is ahead of the delivered owner state, the
+recall decision records `WAIT` with `PENDING_OWNER_RECEIPT`. A policy can
+use the next frontier's delivered holds to retry with a new action key.
+The policy resource view uses cash, position effects and prices received
+at its decision clock. Headroom describes the received positions under
+gross margin. Native admission separately checks working-order
+completion on the committed account. The pending owners in the policy
+view have submitted commands awaiting their delivered response.
+The joint acceptance example waits for the cancel receipt before
+transferring the released claim.
+[Receipt and restore example](../tests/test_mac_p11_joint.py)
+
+## Read retained results
+
+- `result.nav` is native account NAV. `result.account(account_id)` returns the
+  same retained account result for the physical account ID.
+- `result.alpha(alpha_id)` exposes attributed positions, realized amounts,
+  fees, funding, unrealized value and exact operation and order IDs.
+  `result.alpha_returns[alpha_id]` publishes a flow-adjusted return when the
+  required valuations are retained. `FLOW_BOUNDARY_UNAVAILABLE` means a
+  capital boundary lacks its native valuation.
+- Use `result.native_result.financial_audit_page(section, start)` to read
+  account postings. Sections include `account.operations`, `account.fees`
+  and `account.position_postings`. Follow each page's `next_start` to its end.
+- `result.export_attribution(path)` writes run and report digests, exact
+  native IDs and integer cash counts as decimal strings, the cash quantum,
+  and the signed attribution residual. These views use the retained run.
+- For APF and RI readback, use `result.account_observation_digest` as the
+  valuation source revision in the typed evidence manifest. Call
+  `result.to_account_evidence(spec=endpoint.spec, manifest=manifest)` to
+  produce the full-account bundle from native observations and receipts.
+  The evidence carries the delivered clocks for fills, external principal
+  and fees. [P13 account evidence](upgrades/mac-v0.5/p13/phase_review.md)
+
+Use `endpoint.begin()` to advance a session explicitly. Checkpointable
+strategies and policies implement `snapshot_state()` and `restore_state()`.
+Resume with `endpoint.begin(checkpoint=checkpoint)` and the same bound
+inputs. Use the session as a context manager to release the native owner.
+[Native checkpoint contract](native_session_checkpoint.md)
+
+For walk-forward, return
+`FinancialWfoExecutionV1(request=joint.market.request, portfolio=joint)`
+from the bound financial provider. Use audit retention in both provider
+and execution. The provider supplies the frozen policies for each action
+window. Roll forward within the declared account role and request
+observations for every scoring boundary. [Financial WFO ownership](financial_wfo_ownership.md)
+
+## Scope and migration
+
+This route supports declared modeled quotes, fixed fees and linear net
+funding. Joint observed depth, BAR1M, same-instrument ownership, hedge mode,
+options, inverse contracts, shared packages, physical inter-account
+transfers, multi-currency valuation, segregated and hybrid topology, and
+venue portfolio margin require other qualified endpoints or profiles.
+Modeled quotes use input prices and declare their availability and size.
+Venue execution and paper or live parity require their corresponding
+evidence. [Profile and refusal evidence](upgrades/mac-v0.5/p12/phase_review.md)
+
+Use `QuantBTEndpoint.portfolio()` for existing position-matrix workflows
+and the existing financial event endpoint for a single callback. The
+shared-capital factory is an explicit opt-in. For rollback, install the
+exact prior core and companion pair together and use that release's
+endpoint and checkpoint contract. Keep the source market inputs and
+recorded run identifiers to reproduce results across versions.
+[Release and rollback plan](../upgrade/implement.md#mac-v05-p14)
