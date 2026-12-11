@@ -92002,3 +92002,31 @@ unified plan của MAC.
   [Inventory](../.maturin/causal-execution-v19/inventory.json)
   · [Cleanup replay](../.maturin/causal-execution-v19/cleanup.json)
   · [Cleanup amend](../.maturin/causal-execution-v19/amend-authority/cleanup.json).
+
+## Goal · Rà soát backtest và matching core · 2026-12-11
+
+Goal `quantbt-backtest-execution-audit` thực hiện AUD-00–AUD-06
+trên worktree `feat/causal-execution-conformance` từ `ce61ec9`.
+Nghiệm thu công khai theo census 51 phương thức cùng các entry
+point engine được export. Đối chiếu capability và mỗi biến thể
+backend/profile có kinh tế riêng. Sửa lỗi có oracle, kiểm caller
+chịu ảnh hưởng, lưu evidence, cleanup và commit local theo phase.
+[Guide chi tiết, ownership và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md).
+
+| Phase | Exit local còn phải ghi |
+|---|---|
+| AUD-00 | `PASS_LOCAL_SCOPED` cho census source và scope. **51 phương thức**, **7 engine tương thích** và **18 hàng product registry** đã ghi source, owner và phase kiểm. Từng hàng giữ trạng thái kiểm runtime theo phase tương ứng. [Census](../.maturin/backtest-execution-audit/intake/census.json) |
+| AUD-01 | Causal prefix và calendar. Dữ liệu thưa, thay thứ tự, dấu thời gian, direct/prepared và nguồn thực thi. |
+| AUD-02 | Matching/lifecycle, wick và protection. Quyền depth, partial, cancel/amend, TIF và clock. |
+| AUD-03 | Ledger, phí, funding, FX, margin, thanh lý và replay/restore. |
+| AUD-04 | Các endpoint chiến lược, package, portfolio, alpha chung account và options. |
+| AUD-05 | WFO, cutoff, report, APF/RI, archive và export. |
+| AUD-06 | Hồ sơ ứng viên local cuối, các lượt phản chứng khác nhau, disposition từng hàng và tài nguyên sau cleanup. |
+
+Mốc peer Q121 `95d4679`, RI `3000958`, OMA `26aaa56`, NEXT-07
+`d05872d` là ancestor của nền. MAC `bcf5a33` tách từ `c4e5169`
+và có mục riêng trong plan. AUD-01 bắt đầu bằng kiểm tra
+forward-fill khi tín hiệu, target hoặc hedge ratio thưa được đưa
+vào theo thứ tự ngược. Trạng thái tại intake là `ACTIVE`.
+Mỗi lượt ghi phạm vi test và hợp đồng sau sửa. Hosted CI và phát
+hành tiếp tục tạm dừng.
