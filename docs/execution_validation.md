@@ -97,8 +97,10 @@ each lane and the exact raw bytes referenced by its `raw_sha256`. The tool
 requires the same profile, market, instrument and intent digests. Use a
 single instrument per capture with a stable logical event `key` and
 `facts.order_key` across lanes. Keep original
-IDs as text in `source_id`, `order_id`, `trade_id` and `bill_id`. Provide
-economic, availability, receive and delivery sequence fields. Amounts, lots
+IDs as text in `source_id`, `order_id`, `trade_id` and `bill_id`. Each funding
+bill and revision identifies one posting in the capture. Preserve the
+original `source_id` for an exact redelivery. Use a distinct revision for
+a correction. Provide economic, availability, receive and delivery sequence fields. Amounts, lots
 and price ticks are integers in the declared units. Put opening, reconnect
 and terminal `cash_counts`, `position_lots` and `working_orders` into their
 own snapshots. [Runnable fixture](../tests/q12116/test_execution_receipt_comparison.py)

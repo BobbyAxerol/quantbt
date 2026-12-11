@@ -62,7 +62,7 @@ def _capture(value, raw_hash):
     if type(value["events"]) is not list or not value["events"]:
         raise ValueError("missing lifecycle event population")
     timeline, sources, seen_keys = [], {}, set()
-    native_orders, logical_orders, trades = {}, {}, set()
+    native_orders, logical_orders, trades, funding_revisions = {}, {}, set(), set()
     previous = None
     for event in value["events"]:
         if (type(event) is not dict or event.keys() != EVENT or not _nonempty(event["kind"]) or event["kind"] not in KINDS
@@ -101,11 +101,16 @@ def _capture(value, raw_hash):
             raise ValueError("fill requires exact trade linkage, executable price, lots and fees")
         if event["kind"] in {"fill", "liquidation"}:
             trades.add(facts["trade_id"])
-        if event["kind"] == "funding" and not (_nonempty(facts.get("bill_id"))
-                and type(facts.get("eligible_lots")) is int and _counts(facts.get("amount_counts"))
-                and type(facts.get("fixing_at")) is int and 0 <= facts["fixing_at"] <= eo
-                and type(facts.get("revision")) is int and facts["revision"] >= 0):
-            raise ValueError("funding requires an exact bill, fixing, eligible lots and settlement amounts")
+        if event["kind"] == "funding":
+            if not (_nonempty(facts.get("bill_id"))
+                    and type(facts.get("eligible_lots")) is int and _counts(facts.get("amount_counts"))
+                    and type(facts.get("fixing_at")) is int and 0 <= facts["fixing_at"] <= eo
+                    and type(facts.get("revision")) is int and facts["revision"] >= 0):
+                raise ValueError("funding requires an exact bill, fixing, eligible lots and settlement amounts")
+            revision = (facts["bill_id"], facts["revision"])
+            if revision in funding_revisions:
+                raise ValueError("duplicate funding bill revision at " + event["key"])
+            funding_revisions.add(revision)
         if event["key"] in seen_keys:
             raise ValueError("duplicate logical event key " + event["key"])
         seen_keys.add(event["key"])

@@ -88,3 +88,27 @@ def test_explicit_profile_diff_cannot_be_certified_by_same_economics():
     observed = _capture("venue_demo")
     observed["profile"]["policy_sha256"] = "f" * 64
     assert _compare(_capture(), observed) == {"status": "PROFILE_MISMATCH", "fields": ["policy_sha256"]}
+
+
+def test_matching_captures_cannot_book_the_same_funding_bill_revision_twice():
+    model = _capture()
+    bill = model["events"][-2]
+    repeated = deepcopy(bill)
+    repeated.update(source_id="bill-reingested", key="funding-again", receive_sequence=bill["receive_sequence"] + 1)
+    model["events"].insert(-1, repeated)
+    model["events"][-1]["receive_sequence"] += 1
+    with pytest.raises(ValueError, match="duplicate funding bill revision"):
+        _compare(model, deepcopy(model))
+
+    # A distinct correction is a different economic fact. Redelivery of that
+    # same source receipt does not create another economic row.
+    repeated["facts"]["revision"] = 1
+    repeated["facts"]["amount_counts"]["USDT"] = -2
+    observed = deepcopy(model)
+    redelivery = deepcopy(repeated)
+    redelivery["receive_sequence"] += 1
+    observed["events"].insert(-1, redelivery)
+    observed["events"][-1]["receive_sequence"] += 1
+    report = _compare(model, observed)
+    assert report["status"] == "MATCH_NORMALIZED_CAPTURE"
+    assert (report["expected_events"], report["observed_events"]) == (9, 9)
