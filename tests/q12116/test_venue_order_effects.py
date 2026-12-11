@@ -3,6 +3,7 @@ from dataclasses import replace
 from fractions import Fraction
 from itertools import permutations
 
+import numpy as np
 import pytest
 
 from quantbt.adapters.binance_usdm_execution import BinanceUsdMExecutionAdapter
@@ -11,7 +12,7 @@ from quantbt.adapters.okx_swap_execution import OKXSwapExecutionAdapter
 from quantbt.adapters.venue_execution import VenueOrderSpecV1
 from quantbt.adapters.venue_order_effects import (
     VenueOrderEffectV1, VenueWorkingLimitV1, modeled_amend_quantity, observed_amend_effect,
-    protection_pair_state,
+    protection_pair_state, read_protection_pair_v1,
 )
 from quantbt.contracts._shared import ContractError
 from quantbt.contracts.numeric import DecimalQuantumV1
@@ -97,6 +98,47 @@ def test_protection_refusal_does_not_retire_its_sibling_before_ack():
         protection_pair_state((tp, stop, replace(late_fill, filled_lots=759)), cutoff_ns=23, **binding)
     with pytest.raises(ContractError, match="PROTECTION_EFFECT_CONFLICT"):
         protection_pair_state((tp, stop, late_fill, cancel), cutoff_ns=23, **binding)
+
+
+def test_partial_protection_preserves_the_doge_leg_and_its_working_order():
+    ctx = unit_context()
+    tp = effect(ctx, event_id="tp", venue_order_id="leg89TP", revision=1,
+                filled_lots=0, working_lots=758, received_at_ns=13)
+    stop = replace(tp, event_id="sl", venue_order_id="leg89SL")
+    partial = replace(tp, event_id="partial", revision=2, filled_lots=200, working_lots=558,
+                      economic_at_ns=15, available_at_ns=15, received_at_ns=20)
+    completed = replace(partial, event_id="full", revision=3, state="FILLED", filled_lots=758,
+                        working_lots=0, economic_at_ns=22, available_at_ns=22, received_at_ns=26)
+    cancel_request = replace(stop, event_id="cancel", state="REQUEST_ACCEPTED",
+                             economic_at_ns=26, available_at_ns=26, received_at_ns=27)
+    canceled = replace(stop, event_id="canceled", state="CANCELED", revision=2,
+                       working_lots=0, economic_at_ns=28, available_at_ns=28, received_at_ns=30)
+    binding = dict(account_id=ctx.account_id, venue_symbol=ctx.venue_symbol,
+                   order_ids=(tp.venue_order_id, stop.venue_order_id), authorized_lots=758)
+    tape = (tp, stop, partial, completed, cancel_request, canceled)
+    for at, state, filled, remaining, tp_effect, sl_effect in (
+        (19, "WORKING", 0, 758, tp, stop),
+        (20, "WORKING", 200, 558, partial, stop),
+        (29, "AWAITING_SIBLING_EFFECT", 758, 0, completed, stop),
+        (30, "TERMINAL", 758, 0, completed, canceled),
+    ):
+        # The original frozen leg 90 still owns 10.30 contracts.
+        view = read_protection_pair_v1(tape, cutoff_ns=at, **binding)
+        assert (view.state, view.filled_lots, view.remaining_lots) == (state, filled, remaining)
+        assert (view.remaining_lots + 1030) == (1788 - filled)
+        assert view.effects == (tp_effect, sl_effect)
+        assert read_protection_pair_v1(reversed((*tape, partial)), cutoff_ns=at, **binding) == view
+        assert protection_pair_state(tape, cutoff_ns=at, **binding) == (state, filled)
+
+
+def test_protection_overfill_checks_the_exact_sum_at_int64_limits():
+    ctx = unit_context()
+    tp = effect(ctx, event_id="tp", venue_order_id="tp", state="FILLED",
+                filled_lots=np.int64(2**62), working_lots=0)
+    stop = replace(tp, event_id="sl", venue_order_id="sl")
+    with pytest.raises(ContractError, match="PROTECTION_OVERFILL"):
+        read_protection_pair_v1((tp, stop), account_id=ctx.account_id, venue_symbol=ctx.venue_symbol,
+                                order_ids=("tp", "sl"), authorized_lots=2**63 - 1, cutoff_ns=20)
 
 
 def snapshot(ctx, **kwargs):

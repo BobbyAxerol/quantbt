@@ -47,6 +47,25 @@ each result so it can be reproduced on the same contract.
   cumulative fills. When exiting a partially filled bracket, inspect its
   residual protection and any sibling state. Classify a stop trigger, an
   accepted child and the actual fill as distinct receipts.
+- Use Chronological V4's atomic OCO when the research contract closes the
+  group on its first modeled fill. For two independently admitted limits, pass
+  `ClientCoordinatedOcoV1` from `quantbt.adapters.client_coordinated_oco` as
+  the native currency order strategy. Bind one cancellation command to each
+  order in the pair. The first positive fill received by the client triggers
+  cancellation of the sibling. Include both orders in the account's pending
+  risk. The native owner posts fills that execute before cancellation takes
+  effect and retains their fees and positions. Save the actor's `checkpoint()`
+  bytes under its `caller_schema` in the native checkpoint.
+  [Modeled BNB fixture](../tests/q12116/test_g97_coordinated_orders.py)
+- On a venue effect feed, use `read_protection_pair_v1` from
+  `quantbt.adapters.venue_order_effects` with the original authorized lot
+  count, the exact TP/SL IDs and the received cutoff. The resulting
+  `remaining_lots` gives the owned quantity after cumulative fills.
+  Keep each leg's reported working quantity and revision in `effects`.
+  For a TP protecting 758 lots with 200 filled, keep 558 lots of the held
+  leg and retain the TP while its effect shows 558 working lots.
+  Wait for a terminal order effect before retiring its order ID.
+  [DOGE partial-fill control](../tests/q12116/test_venue_order_effects.py)
 - Use complete eligible funding data when claiming funded economics. An
   explicit empty schedule in an otherwise complete interval, disabled
   funding and missing coverage have different meanings. Attribute booked

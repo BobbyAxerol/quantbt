@@ -185,11 +185,22 @@ def observed_amend_effect(amendment, effect, *, cutoff_ns):
     return effect
 
 
-def protection_pair_state(effects, *, account_id, venue_symbol, order_ids, authorized_lots, cutoff_ns):
-    """Read two order effects at a receipt frontier and preserve an unacknowledged sibling."""
+@dataclass(frozen=True, slots=True)
+class ProtectionPairReadbackV1:
+    """Cumulative protection effects ordered as the supplied TP and SL IDs."""
+
+    state: str
+    filled_lots: int
+    remaining_lots: int
+    effects: tuple[VenueOrderEffectV1 | None, VenueOrderEffectV1 | None]
+
+
+def read_protection_pair_v1(effects, *, account_id, venue_symbol, order_ids, authorized_lots, cutoff_ns):
+    """Project owned residual size and per-order working leaves at a received cutoff."""
     if not isinstance(order_ids, tuple) or len(order_ids) != 2 or len(set(order_ids)) != 2:
         raise ValueError("an exact TP and SL order ID must be declared")
-    if checked_count(authorized_lots) <= 0:
+    authorized_lots = checked_count(authorized_lots)
+    if authorized_lots <= 0:
         raise ValueError("a protection pair requires positive authorized lots")
     cutoff = timestamp_ns(cutoff_ns, "cutoff_ns")
     known, identities = {}, {}
@@ -215,13 +226,24 @@ def protection_pair_state(effects, *, account_id, venue_symbol, order_ids, autho
         if previous is not None and previous.state in terminal and row.state != previous.state:
             raise ContractError("PROTECTION_TERMINAL_REGRESSION", "effects", "terminal leg cannot change venue state")
         known[row.venue_order_id] = row
-    filled = sum(row.filled_lots for row in known.values())
+    filled = sum(int(row.filled_lots) for row in known.values())
     if filled > authorized_lots:
         raise ContractError("PROTECTION_OVERFILL", "effects", "paired cumulative fills exceed authorized position")
+    terminal_count = sum(row.state in terminal for row in known.values())
     if len(known) != 2:
-        return "AWAITING_EFFECT", filled
-    if all(row.state in terminal for row in known.values()):
-        return "TERMINAL", filled
-    if any(row.state in terminal for row in known.values()):
-        return "AWAITING_SIBLING_EFFECT", filled
-    return "WORKING", filled
+        state = "AWAITING_EFFECT"
+    elif terminal_count == 2:
+        state = "TERMINAL"
+    elif terminal_count:
+        state = "AWAITING_SIBLING_EFFECT"
+    else:
+        state = "WORKING"
+    return ProtectionPairReadbackV1(state, filled, authorized_lots - filled,
+                                    (known.get(order_ids[0]), known.get(order_ids[1])))
+
+
+def protection_pair_state(effects, *, account_id, venue_symbol, order_ids, authorized_lots, cutoff_ns):
+    """Read the existing state-and-cumulative-fill projection."""
+    readback = read_protection_pair_v1(effects, account_id=account_id, venue_symbol=venue_symbol,
+                                      order_ids=order_ids, authorized_lots=authorized_lots, cutoff_ns=cutoff_ns)
+    return readback.state, readback.filled_lots
