@@ -256,3 +256,79 @@ roster cài mới. Thu hồi **55.275.520 byte**.
 [Biên nhận](../.maturin/backtest-execution-audit/aud-05-wfo/review.json)
 · [Hồi quy tập trung](../.maturin/backtest-execution-audit/aud-05-wfo/receipts/focused.xml)
 · [Cleanup](../.maturin/backtest-execution-audit/aud-05-wfo/cleanup.json).
+
+## AUD-06 · Nghiệm thu ứng viên cài local
+
+**Trạng thái `PASS_LOCAL_SCOPED` ngày 2026-12-11.** Core ứng viên
+`1.4.0` dựng từ `d1b476946dc15efec46ce4c4950a2888a028ae10`,
+tree `f4ec0d35a2cce955c710893b62e24ef9152b6490`. Wheel trực tiếp
+và wheel dựng riêng từ sdist có cùng SHA-256
+`a53497c3776f8358d7e36e4358091550f215610a34a7f2f7559b5369e6ec02b9`.
+Hai bản cài độc lập dùng chung wheel native `0.4.6`, với ELF
+`19792fc2926f8bb42561b96ab3d9a4b4d8e09cd5ee1d97166f66e54430ff5866`.
+Đã đối chiếu **889** tệp core trên từng bản cài. Commit kết sổ
+cập nhật test W3, guide và plan. Source đóng gói và native giữ
+đúng nội dung đã chạy. [Artifact core](../.maturin/backtest-execution-audit/aud-06-installed/receipts/artifacts.sha256)
+· [Artifact native](../.maturin/backtest-execution-audit/aud-06-installed/receipts/native-artifact.sha256)
+· [Biên nhận nguồn và cài đặt](../.maturin/backtest-execution-audit/aud-06-installed/review.json).
+
+| Lượt kiểm | Wheel trực tiếp | Wheel từ sdist | Kinh tế và hợp đồng đã kiểm |
+|---|---:|---:|---|
+| Hồi quy cuối | 496/496 | 496/496 | Clock direct/prepared và causal prefix. OCO, bracket, order effects, hedge, BAR1M, funding, margin, restore. CSV giữ nguyên ID lớn hơn `2^53`, phí và NAV đối chiếu Decimal. |
+| Bổ sung profile | 70/70 | 70/70 | R1/R2/R3 ở V2 trên minimal, standard và audit. IR Python/Rust, shared target, package V2, options, WFO W1/W2, Nautilus DCA và cửa từ chối V3. |
+| W3 một luồng | 20/20 | 20/20 | Kinh tế reset-flat, R3B batched/scalar, vòng đời COW, reset và hủy worker trên profile dependency đủ điều kiện. |
+
+Mỗi bản cài có **583 tên ca khác nhau**. Mỗi phương thức trong
+**51/51** phương thức của facade và cả **7** engine tương thích
+có vết trả kết quả gắn với ca đạt trên từng bản cài. Trong **18**
+hàng registry native, 16 hàng có bằng chứng local theo hợp đồng
+đã đóng băng. Hai hàng preflight chỉ có clock V3 được chấm theo
+ca bác fresh V3 trước khi tạo tape. Registry còn giữ định danh
+V3 để đọc hồ sơ lịch sử. [Census đã gắn ca kiểm](../.maturin/backtest-execution-audit/aud-06-installed/receipts/verified-census.json)
+· [Chứng cứ profile public](../.maturin/backtest-execution-audit/aud-06-installed/receipts/direct-variant.xml)
+· [Hồi quy wheel từ sdist](../.maturin/backtest-execution-audit/aud-06-installed/receipts/rebuilt.xml).
+
+Q121 cập nhật fixture W3 từ V3 đã retire sang V2 next-close đã
+công bố. Sửa phép kiểm subprocess để kiểm import origin của cả
+core và native trên đúng bản cài của tiến trình cha. Môi trường
+có PyArrow 24.0.0 tạo thêm luồng nền khi import pandas. Engine
+từ chối fork trước khi mở worker. Profile W3 dùng các dependency
+cần thiết cho ca kiểm và chạy được trong tiến trình một luồng.
+Cùng phép kiểm đo được tái sử dụng worker và hai lần chạy scalar.
+Giữ biên nhận của lượt test lỗi trước khi sửa fixture.
+[Hợp đồng W3](../docs/reactive_wfo.md)
+· [Probe tiến trình](../.maturin/backtest-execution-audit/aud-06-installed/receipts/pandas-thread-source.txt)
+· [Lượt W3 một luồng](../.maturin/backtest-execution-audit/aud-06-installed/receipts/direct-w3-cow.xml)
+· [Apache Arrow về luồng allocator](https://arrow.apache.org/docs/23.0/cpp/threading.html#jemalloc-background-threads).
+
+### Phản chứng cuối và phạm vi áp dụng
+
+Đổi hai seed hoán vị bar và target thưa, rồi đổi các mark ở
+tương lai của Mode 4. Các ca giữ đúng prefix, giờ thực thi và
+economics. WFO standard/audit giữ cùng kết quả scorer và ledger
+theo retention đã khai báo. Vòng cuối không còn phát hiện đã
+xác nhận nào mở trong ma trận. Cả ba lỗi runtime tại AUD-01
+đều có trace trước sửa, owner, kiểm sau sửa và hồi quy các
+caller dùng chung.
+[Oracle và ca cài mới](../.maturin/backtest-execution-audit/aud-06-installed/test_final_public.py)
+· [Ghim các đầu vào test](../.maturin/backtest-execution-audit/aud-06-installed/receipts/final-inputs.sha256).
+
+Với dữ liệu OHLC, thứ tự trong bar vẫn theo đường giá đã chọn.
+Hai đường OHLC/OLHC là kịch bản. Dùng event tape có clock khi cần
+tái hiện đúng thứ tự quan sát, và lưu dấu kết quả theo đường giá
+khi dùng BAR1M opt-in. DCA tĩnh có cảnh báo về safety order còn
+chờ sau khi thoát. Route cycle theo actual fill có hợp đồng riêng.
+Parity với môi trường quan sát và tái lập nghiên cứu lịch sử giữ
+bằng chứng theo claim. Hosted CI và phát hành đang tạm dừng.
+[Giả định OHLC và BAR1M](../docs/ohlcv_execution.md)
+· [DCA cycle](../docs/upgrades/q121-16/DCA_CYCLE_PORTFOLIO_REPORT.md)
+· [Đối chiếu event-driven](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md).
+
+Một worker trong `primus-build`, 3 CPU, 8 GiB RAM, trần 1 GiB
+tăng thêm, dự phòng 5 GiB và 100.000 inode theo inventory. Chỉ
+thu hồi `aud-06-installed/scratch` sau kiểm process mở file.
+Dung lượng trống tăng **428.523.520 byte**, thêm **16.574 inode**.
+Giữ **72 tệp** artifact, log và chứng cứ, kiểm lại hash cùng
+sáu manifest phase trước. Khi chạy lại cần cài mới từ artifact.
+[Biên nhận cleanup](../.maturin/backtest-execution-audit/aud-06-installed/cleanup.json)
+· [Manifest bằng chứng](../.maturin/backtest-execution-audit/aud-06-installed/retained.sha256).

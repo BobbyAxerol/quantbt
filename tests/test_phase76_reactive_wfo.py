@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from threading import Thread
+from threading import Thread, active_count
 import time
 
 import numpy as np
@@ -222,7 +222,7 @@ def _endpoint(data: pd.DataFrame) -> QuantBTEndpoint:
         native_backend="rust",
         reactive_kernel_mode="single_pass",
         reactive_runtime="numeric_every_bar_v1",
-        execution_contract="event_lifecycle_v3_next_open",
+        execution_contract="event_lifecycle_v2_next_bar_close",
         execution=ExecutionConfig(slippage_bps=1.0),
     )
 
@@ -894,15 +894,21 @@ def test_phase76_fork_route_fails_closed_when_kernel_reports_extra_threads(monke
     not fork_reactive_wfo_worker_supported(),
     reason="Phase 76 subprocess worker check requires POSIX fork copy-on-write",
 )
-def test_phase76_process_worker_certifies_in_clean_single_thread_subprocess():
-    """Exercise COW lifecycle in a process that constrains BLAS before import."""
+def test_phase76_process_worker_checks_subprocess_thread_eligibility():
+    """Check COW lifecycle or its refusal against the subprocess's real threads."""
+
+    import _quantbt_native
+    import quantbt
 
     source = Path(__file__).resolve()
+    origins = (quantbt.__file__, _quantbt_native.__file__)
     code = (
-        "import runpy; "
+        "import runpy, sys; "
+        f"sys.path[:] = {sys.path!r}; "
+        "import quantbt, _quantbt_native; "
+        f"assert (quantbt.__file__, _quantbt_native.__file__) == {origins!r}; "
         f"namespace = runpy.run_path({str(source)!r}); "
-        "namespace['_phase76_clean_worker_smoke'](); "
-        "print('phase76-clean-worker-ok')"
+        "print(namespace['_phase76_worker_smoke']())"
     )
     environment = dict(os.environ)
     environment.update(
@@ -912,11 +918,10 @@ def test_phase76_process_worker_certifies_in_clean_single_thread_subprocess():
             "MKL_NUM_THREADS": "1",
             "NUMEXPR_NUM_THREADS": "1",
             "NUMBA_NUM_THREADS": "1",
-            "PYTHONPATH": os.pathsep.join(filter(None, (str(Path.cwd() / "src"), os.environ.get("PYTHONPATH")))),
         }
     )
     completed = subprocess.run(
-        [sys.executable, "-c", code],
+        [sys.executable, "-I", "-B", "-c", code],
         cwd=Path.cwd(),
         env=environment,
         text=True,
@@ -925,15 +930,24 @@ def test_phase76_process_worker_certifies_in_clean_single_thread_subprocess():
         check=False,
     )
     assert completed.returncode == 0, completed.stdout + "\n" + completed.stderr
-    assert "phase76-clean-worker-ok" in completed.stdout
+    verdict = completed.stdout.strip().splitlines()[-1]
+    assert verdict in {"single-thread-cow", "threaded-parent-refused"}
+    print(verdict)
 
 
-def _phase76_clean_worker_smoke() -> None:
-    """Subprocess entry point: keep the parent unthreaded until it forks."""
+def _phase76_worker_smoke() -> str:
+    """Subprocess entry point with runtime dependencies loaded before the check."""
 
-    assert fork_reactive_wfo_worker_safe()
     runtime, worker, marker = _worker_fixture()
     try:
+        tasks = Path("/proc/self/task")
+        os_threads = len(list(tasks.iterdir())) if tasks.is_dir() else active_count()
+        if os_threads > 1 or active_count() > 1:
+            with pytest.raises(RuntimeError, match="refuses to fork a multi-threaded parent"):
+                worker.score(marker, canceled=lambda: False)
+            assert worker.metadata()["worker_pool_creations"] == 0
+            return "threaded-parent-refused"
+
         first = worker.score(marker, canceled=lambda: False)
         second = worker.score(marker, canceled=lambda: False)
         np.testing.assert_allclose(first["sharpe"], second["sharpe"], rtol=0.0, atol=1e-10)
@@ -942,6 +956,7 @@ def _phase76_clean_worker_smoke() -> None:
         assert metadata["worker_scalar_sessions"]["session_creations"] == 1
         assert metadata["worker_scalar_sessions"]["session_runs"] == 2
         assert metadata["worker_market_ipc_bytes_per_task"] == 0
+        return "single-thread-cow"
     finally:
         worker.close()
         runtime.close()

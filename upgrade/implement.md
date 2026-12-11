@@ -92150,3 +92150,40 @@ và 100.000 inode dự phòng. Thu hồi **55.275.520 byte**.
 **36/51** method đã có vết gọi ở AUD-04/AUD-05. AUD-06
 đóng các hàng còn lại trên ứng viên cài local.
 [Cleanup](../.maturin/backtest-execution-audit/aud-05-wfo/cleanup.json).
+
+### AUD-06 · Exit local của Goal
+
+Goal `quantbt-backtest-execution-audit` đạt `PASS_LOCAL_SCOPED`.
+Ứng viên core `d1b476946dc15efec46ce4c4950a2888a028ae10`,
+tree `f4ec0d35a2cce955c710893b62e24ef9152b6490`, với native
+ELF `19792fc2926f`. Wheel trực tiếp và wheel từ sdist có cùng
+SHA-256 và được cài độc lập. Trên mỗi vai trò, **496/496** hồi
+quy, **70/70** ca theo profile và **20/20** ca W3 một luồng đạt.
+Cả **51** phương thức public và **7** engine tương thích có vết
+trả kết quả qua cùng roster kinh tế. **18** hàng registry có
+disposition và nguồn bằng chứng theo từng hợp đồng, gồm hai
+hàng preflight chỉ hỗ trợ V3 đã retire ở fresh public ingress.
+[Guide AUD-06](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-06--nghiệm-thu-ứng-viên-cài-local)
+· [Biên nhận và artifact](../.maturin/backtest-execution-audit/aud-06-installed/review.json)
+· [Census theo phương thức](../.maturin/backtest-execution-audit/aud-06-installed/receipts/verified-census.json).
+
+Q121 chốt ba lỗi clock ở bộ căn chỉnh dùng chung, với rerun
+direct/prepared, Python/Rust, target/NAV và source data có nhãn
+xung đột. OMA giữ đường giá và thứ tự lệnh công bố. MAC giữ
+phân bổ trong ledger chung. RI giữ cutoff và retention qua
+readback. Ca phản chứng cuối đổi seed, clock và dữ liệu tương
+lai, giữ đúng ledger và prefix. W3 có một lượt lỗi fixture V3
+được lưu nguyên trạng. Fixture hiện dùng V2 next-close và chung
+import origin giữa cha/con. Có ca thực thi một luồng và ca
+engine từ chối fork khi thấy luồng nền.
+[Phản chứng, giới hạn và hồ sơ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#phản-chứng-cuối-và-phạm-vi-áp-dụng).
+
+Không còn lỗi đã xác nhận mở trong ma trận local của Goal.
+Các claim parity paper/live và tái lập nghiên cứu lịch sử dùng
+bằng chứng riêng theo đúng phạm vi đã duyệt. Hosted CI và phát
+hành đang tạm dừng. Ngân sách một worker, 3 CPU, 8 GiB RAM, trần
+1 GiB tăng thêm và 5 GiB/100.000 inode dự phòng. Thu hồi
+**428.523.520 byte** quan sát được và **16.574 inode**. Giữ
+artifact, log cả lượt không đạt, và sáu manifest phase trước.
+[Cleanup](../.maturin/backtest-execution-audit/aud-06-installed/cleanup.json)
+· [Các tệp giữ lại](../.maturin/backtest-execution-audit/aud-06-installed/retained.sha256).
