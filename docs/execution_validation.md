@@ -46,6 +46,14 @@ each result so it can be reproduced on the same contract.
   opportunity model, provide the eligible price, capacity and fee role at
   arrival. Verify fees, reserve and margin when multiple orders arrive
   together. [Shared-account IOC/FOK fixture](../tests/q12116/test_bb_native_causal_session.py)
+- For NAV-based sizing with observed L2, the sequential native stream can
+  read delivered quote NAV for a single linear NET account through
+  `received_nav_at_pending_decision`. Bind the current decision and event
+  IDs, and keep mark availability distinct from book availability. Specify
+  contract factors, book age, arrival latency and fee rounding in the
+  result. Archive push timestamps qualify displayed depth at the archived
+  observation. Passive fills and queue rank require their own evidence.
+  [Clock and observed-L2 test](../tests/q12116/test_bb_native_causal_session.py)
 - Treat an amend or cancel request as pending until its effective receipt.
   Compare total size and leaves using the active revision and actual
   cumulative fills. When exiting a partially filled bracket, inspect its

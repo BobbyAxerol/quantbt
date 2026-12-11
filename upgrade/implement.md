@@ -91701,3 +91701,29 @@ phát hành tạm dừng.
 · [Inventory native](../.maturin/causal-execution-v6/inventory.json)
 · [Cleanup nguồn](../.maturin/causal-execution-v5/cleanup.json)
 · [Cleanup native](../.maturin/causal-execution-v6/cleanup.json).
+
+#### C6/C7 · Native L2 cho BB và truy nguồn receipt TS · 2026-12-11
+
+Tiếp tục G4/G5 theo [guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6c7--sổ-lệnh-eth-và-nguồn-receipt-g97--2026-12-11).
+Q121 và MAC giữ owner phần công bố NAV, Q121/OMA giữ matcher và
+ledger, alpha/data bind depth và clock. Đã so phạm vi với Q121, RI,
+OMA, MAC local, MAC remote và `origin/dev`.
+[Biên nhận overlap](../.maturin/causal-execution-v9/receipts/owner-overlap.txt).
+
+| Phần việc | Trạng thái, bằng chứng và exit |
+|---|---|
+| C6 · Sizing native L2 | `PASS_LOCAL_SCOPED`. `909505d` tách phép đọc NAV đã nhận qua cùng owner, khóa ID decision/event và giữ cổng riêng cho buying power MAC. Biến đổi mark tới muộn giữ size trước receipt. [Kiểm clock](../.maturin/causal-execution-v9/receipts/direct/nav.log) |
+| C6 · BB và depth HMD | `PASS_SCOPED` cho hai lần IOC của ETH. Đọc 58.240 trạng thái, khớp một ca partial và một ca full, kiểm hết hạn depth và cold restore. Nautilus đồng ý giá, lượng và role, ghi hai điểm giữa làm tròn phí. [Replay](../.maturin/causal-execution-v9/receipts/direct/observed-depth.json) · [Nautilus](../.maturin/causal-execution-v9/receipts/nautilus-depth.json) |
+| C7 · Truy nguồn G97 | `PASS_SCOPED` cho inventory. Gói nghiên cứu chứa ba bảng metrics theo candidate có tên ledger. Chín hash phần gốc của TS vẫn cần hiện vật. [SHA và schema](../.maturin/causal-execution-v8/receipts/source-ownership.json) |
+| G4 / G5 | `OPEN`. Alpha/data cần mark, instrument, liquidity và funding đủ kỳ cùng hồ sơ H01/H02. TS/OMA cần chuỗi receipt có thẩm quyền và snapshot reconnect đối với từng preset. |
+
+**Exit local.** Commit `909505d0c6b39e8be5a6427bba849a5a647d47cb`,
+tree `8ed5e6acd79e776d529fb814a1bd3c3ebe51cd3e`. Hai vai trò wheel
+đạt 133 ca mỗi bên, 95 ca Rust, tương thích ELF cũ một ca. Replay có
+funding đã ghim trùng từng byte trên hai vai trò. Budget 768 MiB cho
+nguồn, 4 GiB cho build/test, một worker primus-build, dự phòng 5 GiB
+và 100.000 inode. Hai cleanup tăng **1.045.032.960 byte** và **21.642
+inode**, kiểm hash 111 tệp giữ lại. CI và phát hành tạm dừng.
+[Qualification](../.maturin/causal-execution-v9/qualification.json)
+· [Cleanup nguồn](../.maturin/causal-execution-v8/cleanup.json)
+· [Cleanup native](../.maturin/causal-execution-v9/cleanup.json).

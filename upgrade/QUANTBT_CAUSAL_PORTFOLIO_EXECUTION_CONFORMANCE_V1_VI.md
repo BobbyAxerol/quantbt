@@ -245,3 +245,54 @@ CI và phát hành vẫn tạm dừng.
 [Qualification](../.maturin/causal-execution-v6/qualification.json)
 · [Cleanup nguồn](../.maturin/causal-execution-v5/cleanup.json)
 · [Cleanup native và installed](../.maturin/causal-execution-v6/cleanup.json).
+
+### C6/C7 · Sổ lệnh ETH và nguồn receipt G97 · 2026-12-11
+
+**NAV cho BB trên native L2.** `909505d` đọc NAV riêng từ cash, vị
+thế, mark và FX client đã nhận, dùng đúng ID của callback đang giữ.
+Tài khoản trong scope là một tài khoản linear NET và một đồng quote.
+Đối chứng đổi mark của mã có vị thế từ 100 lên 200 trước receipt giữ
+NAV dùng để sizing ở 20.000. Sau receipt, giá trị đi lên 22.000.
+Kiểm tương tự trên route cơ hội khớp mô hình. Bảng tài nguyên MAC đi
+qua cổng qualification của MAC. Core mới với ELF cũ đạt ca đọc NAV
+trên route cơ hội mô hình. [Ca clock](../tests/q12116/test_bb_native_causal_session.py)
+· [Tái hiện trên ELF cũ](../.maturin/causal-execution-v9/receipts/baseline.log).
+
+**Depth đã quan sát cho hai tín hiệu frozen.** Trong tháng book CORE30,
+reader HMD trả hai cửa sổ ETH từ 14 thời điểm entry của năm mã. Đọc
+58.240 trạng thái gốc và ghim hai trạng thái có hai phía giá ở từng
+cửa sổ trước entry và trước cancel. Native dùng năm mức của sổ lệnh
+và BB `mode5_sobol_032` với maker timeout 5 phút. Đối chứng IOC dùng
+sổ lệnh đã nhận, lần lượt khớp **922/2.484 lot ở 5 mức giá** và
+**1.485/1.485 lot ở một mức**. Dời depth sau arrival cho 0 fill.
+Ledger đạt phí, cash, NAV, trả reserve và cold restore. Clock của
+book là archive push time. Lịch arrival/receipt, định giá từ completed
+trade close, phí và quy đổi hợp đồng theo frozen research là giả định
+của kịch bản. Ca này kiểm taker IOC trên depth hiển thị.
+[HMD depth](../.maturin/causal-execution-v8/receipts/source-books.json)
+· [Replay và đối chứng causal](../.maturin/causal-execution-v9/receipts/direct/observed-depth.json).
+
+**Đối chiếu độc lập.** Nautilus 1.230.0 giữ đúng lượng, giá và vai
+trò taker ở cả hai IOC. Hai bút toán có phí chính xác `1,029132525`
+và `0,001124705 USDT` nằm giữa hai đơn vị hạch toán. QuantBT theo
+half-even đã khai báo, Nautilus ghi cao hơn `0,00000001 USDT` ở từng
+bút toán. Xác nhận quy tắc fee rounding của profile khi có bill venue.
+[Giá, lượng và phí từng fill](../.maturin/causal-execution-v9/receipts/nautilus-depth.json).
+
+**G97 · Truy nguồn.** Đối chiếu SHA gói 16 tệp, hai ZIP và archive
+lồng bên trong với chín hash gốc mà G97 trỏ đến. Ba Parquet có tên
+`l0_ledger` chứa schema trial, candidate và chỉ số hiệu năng. Chín
+hash nguồn TS đều thiếu tệp tương ứng trong archive, gồm manifest,
+cuts, ledger, matching và các receipt Demo/refusal. TS có thể dùng export gốc để đối
+chiếu prefix hoặc cung cấp một cặp capture đủ vòng đời và provenance
+trên lần replay mới. [Đối chiếu tên, schema và SHA](../.maturin/causal-execution-v8/receipts/source-ownership.json).
+
+**Exit local `PASS_SCOPED`.** Đạt 133 ca trên mỗi vai trò wheel,
+95 ca Rust và một ca tương thích ELF cũ. Replay BB có funding trước đó
+trùng từng byte trên ELF mới. Giữ 111 tệp bằng chứng và thu hồi
+**1.045.032.960 byte**, **21.642 inode**. G4 đủ kỳ còn theo cổng H01/H02
+và dữ liệu point-in-time. G5 còn chuỗi receipt Paper/venue và reconnect
+theo từng preset. CI và phát hành tạm dừng.
+[Qualification](../.maturin/causal-execution-v9/qualification.json)
+· [Cleanup nguồn](../.maturin/causal-execution-v8/cleanup.json)
+· [Cleanup native](../.maturin/causal-execution-v9/cleanup.json).
