@@ -387,6 +387,12 @@ financial parity checks are required before choosing this policy for a binding.
 Sampled-oracle mode is rejected because omitting its RNG draws is not equivalent.
 This policy is not a scalar placeholder and is not certified for other routes.
 
+For V4, the standard trial retains account paths, fills and account
+statistics. The final audit can also expose closed-position episodes
+from its retained execution authority. Compare the shared account and
+scoring fields across the two profiles. Read closed episodes from the
+selected audit result.
+
 `no_rng_v1` is an explicit qualification by the caller: scoring the same output
 on the same calendar must be pure, context-independent, deterministic and consume
 no RNG or externally visible mutable state. Do not declare it for an arbitrary

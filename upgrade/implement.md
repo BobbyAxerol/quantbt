@@ -92131,3 +92131,22 @@ và dự phòng 5 GiB/100.000 inode. Thu hồi **50.974.720 byte**
 sau khi giữ log và source binding. Tiếp tục AUD-05 cho WFO
 và readback, rồi đóng census trên ứng viên local cuối.
 [Cleanup](../.maturin/backtest-execution-audit/aud-04-products/cleanup.json).
+
+### AUD-05 · WFO, cutoff và đọc lại
+
+Q121/RI giữ oracle kinh tế và cutoff khi đổi retention trên
+nền `e1a686e`. **171** ca đạt theo JUnit, hai ca gọi V3
+chuyển sang V4 và một ca pin cả file được ràng lại đúng
+**6 accessor** đã review. Lượt kiểm tập trung **5/5** đạt.
+V4 audit giữ closed episodes. Standard giữ đúng account
+paths, metric chung và input scorer. Gói chứng cứ lưu cả
+lượt rộng chạm budget cùng các lượt đối chứng.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-05--wfo-và-đọc-kết-quả)
+· [Biên nhận](../.maturin/backtest-execution-audit/aud-05-wfo/review.json).
+
+Trạng thái `PASS_LOCAL_SCOPED` cho các route đã kiểm.
+Một worker, 3 CPU/8 GiB RAM, 512 MiB tăng thêm, 5 GiB
+và 100.000 inode dự phòng. Thu hồi **55.275.520 byte**.
+**36/51** method đã có vết gọi ở AUD-04/AUD-05. AUD-06
+đóng các hàng còn lại trên ứng viên cài local.
+[Cleanup](../.maturin/backtest-execution-audit/aud-05-wfo/cleanup.json).

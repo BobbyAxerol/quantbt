@@ -226,3 +226,33 @@ sửa runtime. Giới hạn của static DCA và các đường
 compatibility giữ theo contract công bố. Thu hồi
 **50.974.720 byte**. [Biên nhận](../.maturin/backtest-execution-audit/aud-04-products/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit/aud-04-products/cleanup.json).
+
+## AUD-05 · WFO và đọc kết quả
+
+Kiểm cutoff của fold, WFO scalar và tài khoản alpha chung.
+Oracle giữ tài sản, vị thế, phí, funding, fills, margin,
+metric và input quan sát của scorer khi đổi retention.
+Hai ca WFO còn chọn V3 đã chuyển sang V4 có Open và path
+riêng. Hai ca V2 vẫn dùng đồng hồ được khai báo. V4 standard
+giữ account paths và kết quả scoring, còn hồ sơ closed
+episodes lấy từ audit. Đối chiếu trạng thái cụ thể
+`available` và `unavailable` của hai profile.
+[WFO và retention](../docs/meta_selection/EXECUTION_WFO.md#trial-output-and-exact-full-is-reuse).
+
+Ba file của readback có **6** accessor `research_report` được
+so từng AST giữa module đang chạy và blob đã ghim của Q121/MAC.
+Kiểm SHA blob và lineage như trước. Biên nhận lịch sử vẫn
+ghim nguồn toàn file riêng. Q121 giữ WFO economics, RI giữ
+cutoff và quyền đọc kết quả.
+[Test accessor](../tests/diagnostics/test_completed_research_reporting.py).
+
+**Lượt AUD-05 `PASS_LOCAL_SCOPED`.** Giữ **171 ca đạt**
+từ roster trong scope cùng ba lỗi probe cần sửa. Chạy lại
+**5/5** ca tập trung sau hiệu chỉnh. Roster rộng đầu chạm
+trần 265 giây, giữ log và dùng bộ đối chứng có giới hạn cho
+cutoff, accounting, archive và readback. AUD-04/AUD-05 đã
+quan sát **36/51** phương thức public. Phần còn lại đi qua
+roster cài mới. Thu hồi **55.275.520 byte**.
+[Biên nhận](../.maturin/backtest-execution-audit/aud-05-wfo/review.json)
+· [Hồi quy tập trung](../.maturin/backtest-execution-audit/aud-05-wfo/receipts/focused.xml)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-05-wfo/cleanup.json).
