@@ -92072,3 +92072,23 @@ AUD-05 và cài mới ở AUD-06.
 [Guide và trace](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#lượt-phản-chứng-định-dạng-clock)
 · [Biên nhận](../.maturin/backtest-execution-audit/aud-01-market-axis/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit/aud-01-market-axis/cleanup.json).
+
+### AUD-02 · Oracle đường giá và hồi quy matching
+
+Trên `af15330`, Q121/OMA đối chiếu activation, limit, thời
+hạn khớp và bút toán theo cùng đường giá. **96/96** ca
+stop-limit long/short, OHLC/OLHC và GTC/IOC/FOK trên V4/V5
+Python/Rust đúng oracle. Chạy lại **12** ca L2 với NautilusTrader
+1.230.0 và giữ **8** kết quả chung, **4** khác biệt đã mô tả
+trong guide.
+[Guide và phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-02--stop-limit-trên-các-đường-giá-và-replay-l2).
+
+Lượt đầu đạt `PASS_LOCAL_SCOPED`. **594/594** ca với ELF và
+**100/100** ca Python thuần, cùng thanh ghi V4/V5, BAR1M và kết
+quả từng effect. Thu hồi **48.828.416 byte** sau khi giữ đủ
+biên nhận. Một worker, 3 CPU, 8 GiB RAM, 384 MiB tăng thêm,
+dự phòng 5 GiB và 100.000 inode. Tiếp tục các tổ hợp trailing,
+algo và structured qua AUD-04. Mở lại hàng matching tương ứng
+khi oracle ledger ở AUD-03 hoặc kết quả cài mới thay đổi.
+[Biên nhận](../.maturin/backtest-execution-audit/aud-02-stop-path/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-02-stop-path/cleanup.json).

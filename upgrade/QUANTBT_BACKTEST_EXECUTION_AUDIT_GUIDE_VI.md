@@ -133,3 +133,39 @@ theo đúng provenance của capture P0. Đã thu hồi **55.586.816
 byte**. Mở lại hàng clock chịu ảnh hưởng nếu các phase sau có
 phản chứng mới. [JUnit](../.maturin/backtest-execution-audit/aud-01-market-axis/receipts/qualified.xml)
 · [Cleanup](../.maturin/backtest-execution-audit/aud-01-market-axis/cleanup.json).
+
+## AUD-02 · Stop-limit trên các đường giá và replay L2
+
+Đối chiếu **96 ca** trên V4/V5 Python/Rust, long và short đối
+xứng, OHLC/OLHC, GTC/IOC/FOK, và hai mức limit quanh trigger.
+Oracle Decimal ghim điểm kích hoạt, giá đủ điều kiện, fill, phí
+và NAV. Với BUY trigger **104**, limit **102** và nến
+**100/106/97/103**, GTC trên OHLC quay về **102** sau trigger
+và khớp. OLHC đi qua 102 trước trigger và giữ lệnh chờ. IOC/FOK
+hủy tại trigger khi limit chưa đủ điều kiện. Khi limit **105**,
+cả ba TIF khớp tại trigger **104**. V4 dùng nhãn hiệu lực của
+nến thực thi, V5 đưa lệnh vào từ close trước đó.
+[Oracle và journal](../.maturin/backtest-execution-audit/aud-02-stop-path/receipts/bound-clock.json)
+· [Hợp đồng V4/V5](../docs/ohlcv_execution.md)
+· [OKX IOC và FOK](https://www.okx.com/en-gb/help/x-basic-order-types).
+
+Phát lại **12 ca L2** của NautilusTrader 1.230.0 trên source
+hiện tại và đúng ELF đã ghim. **8 ca** giữ cùng fill, tiền,
+phí và vị thế. Bốn khác biệt về FOK hụt, tie cancel hai phía
+và snapshot lặp giữ nguyên kết quả đã giải thích ở P0. Khi
+chấm giả định của QuantBT, dùng lượng thực thi và sổ cố định
+cho FOK hụt, cùng thứ tự agenda đã khai báo cho clock hòa.
+[Replay L2](../.maturin/backtest-execution-audit/aud-02-stop-path/receipts/event-l2.json)
+· [NautilusTrader matching](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/)
+· [P0 event-driven](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#đối-chiếu-event-driven-với-okx-và-nautilustrader--2026-12-11).
+
+**Lượt đầu AUD-02 `PASS_LOCAL_SCOPED`.** **594/594** ca trên
+source với ELF đã ghim và **100/100** ca Python thuần cô lập.
+Roster gồm vòng đời order và BAR1M, entry/protection cùng
+nến, OCO, chase FOK, reduce-only, partial và các ca replay
+chịu ảnh hưởng. Giữ biên nhận của lượt fixture dùng nhãn chưa
+đủ điều kiện và lượt trước khi tách hai roster. Đã thu hồi
+**48.828.416 byte**, kiểm hash **492** tệp giữ lại.
+[JUnit với ELF](../.maturin/backtest-execution-audit/aud-02-stop-path/receipts/matching-installed-elf.xml)
+· [JUnit Python thuần](../.maturin/backtest-execution-audit/aud-02-stop-path/receipts/matching-python.xml)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-02-stop-path/cleanup.json).
