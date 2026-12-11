@@ -91668,3 +91668,32 @@ ba lượt trước. CI và phát hành vẫn tạm dừng.
 [Inventory](../.maturin/causal-execution-v4/inventory.json)
 · [Qualification](../.maturin/causal-execution-v4/qualification.json)
 · [Cleanup](../.maturin/causal-execution-v4/cleanup.json).
+
+#### C6/C7 · Tín hiệu BB lịch sử và nghiệm thu IOC/FOK · 2026-12-11
+
+Goal G4/G5 tiếp tục theo [guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6c7--tín-hiệu-bb-lịch-sử-và-khớp-cùng-clock--2026-12-11).
+Q121 giữ owner risk, matcher và ledger native. Alpha/data giữ clock và
+manifest của BB. OMA/TS giữ hợp đồng venue và lịch sử order/effect.
+Đối chiếu overlap ở các ref Q121, RI, OMA, MAC và `origin/dev` ghi trong
+[biên nhận](../.maturin/causal-execution-v6/receipts/owner-overlap.txt).
+
+| Phần việc | Trạng thái và biên nhận |
+|---|---|
+| C6 · Nguồn tín hiệu BB | `PASS_SCOPED`. Kiểm 5 chuỗi OKX 1m, **15.846.120 phút**, **264.102 giờ theo mã** và **1.429 tín hiệu** trên preset frozen, gồm đối chứng prefix và giờ mở/đóng. [Calendar](../.maturin/causal-execution-v5/receipts/historical-input/coverage-and-signals.json) · [Lưới frozen](../.maturin/causal-execution-v5/receipts/bb-full-grid.json) |
+| C6 · Native risk và ledger | `PASS_LOCAL_SCOPED`. Hai IOC tới cùng clock có role phí xác định từng mã. Ứng viên giữ hai fill DOGE/BNB và bốn bút toán funding khác 0. Mô phỏng dùng quote từ nến đã nhận, mark tham chiếu và depth khai báo. Kiểm phí, cash, NAV và cold restore bằng oracle riêng. [Funding và checkpoint](../.maturin/causal-execution-v6/receipts/direct/bb-funded.json) |
+| C7 · Đối chiếu G97 | `PASS_SCOPED`. Chặn trùng bill/revision, phát hiện lệch kiểu trường lệnh. Bốn ca Nautilus trùng economics và hai ca partial ghi rõ khác biệt chính sách price eligibility. [Receipt comparator](../.maturin/causal-execution-v6/receipts/g5-types.log) · [Nautilus](../.maturin/causal-execution-v5/receipts/g97-nautilus-differential.json) |
+| G4 · H01/H02 | `OPEN_FULL_PERIOD`. Alpha/data còn phải ghim mark 1m, lịch instrument và liquidity theo profile, coverage funding, các cấu hình/biên nhận frozen còn thiếu và lịch mẫu hợp lệ cho từng mode. [Coverage](../.maturin/causal-execution-v5/receipts/hmd-current-gates.json) |
+| G5 · Tự khớp Paper/venue | `OPEN_RAW_LIFECYCLE`. TS/alpha/OMA cần bản gốc nối đúng hash G97, lịch sử hiệu lực lệnh cùng fill/fee/bill và snapshot khi reconnect của hai preset. Ghi riêng kết quả cùng facts và kết quả tự khớp. [Hồ sơ G97](../.maturin/causal-execution-v4/receipts/installed/direct/bound-evidence-v2.json) |
+
+**Exit local và cleanup.** Runtime `2037350e37f97a501714f085f97044abf4ffdc97`,
+tree `f44249b58688282925786aa72fda356021be194d`. Wheel trực tiếp và
+wheel từ sdist đạt **476 ca mỗi vai trò**, Rust risk đạt **95 ca**.
+Trần đĩa lần lượt 640 MiB và 4 GiB, một worker `primus-build`, dự
+phòng 5 GiB và 100.000 inode. Thu hồi **651.026.432 byte** và **6.482
+inode**, kiểm hash 151 tệp giữ lại cùng bốn manifest trước. CI và
+phát hành tạm dừng.
+[Qualification](../.maturin/causal-execution-v6/qualification.json)
+· [Inventory nguồn](../.maturin/causal-execution-v5/inventory.json)
+· [Inventory native](../.maturin/causal-execution-v6/inventory.json)
+· [Cleanup nguồn](../.maturin/causal-execution-v5/cleanup.json)
+· [Cleanup native](../.maturin/causal-execution-v6/cleanup.json).

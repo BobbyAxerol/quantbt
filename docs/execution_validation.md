@@ -42,6 +42,10 @@ each result so it can be reproduced on the same contract.
   for a marketable order at arrival. Capacity used by one order is gone for
   the others. Queue rank and maker fees on a venue require evidence of
   resting priority and the account's liquidity role at each fill.
+  IOC and FOK specify how long the order can work. In the native fixed-lot
+  opportunity model, provide the eligible price, capacity and fee role at
+  arrival. Verify fees, reserve and margin when multiple orders arrive
+  together. [Shared-account IOC/FOK fixture](../tests/q12116/test_bb_native_causal_session.py)
 - Treat an amend or cancel request as pending until its effective receipt.
   Compare total size and leaves using the active revision and actual
   cumulative fills. When exiting a partially filled bracket, inspect its

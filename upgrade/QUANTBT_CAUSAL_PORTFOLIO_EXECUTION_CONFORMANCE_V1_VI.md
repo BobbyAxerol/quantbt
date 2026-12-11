@@ -181,3 +181,59 @@ ELF và hai core wheel trùng byte. Thu hồi **583.532.544 byte** và
 **20.873 inode**, giữ **1.017 tệp** đã đối chiếu cùng các manifest trước.
 Hosted CI và phát hành vẫn tạm dừng. [Qualification](../.maturin/causal-execution-v4/qualification.json)
 · [Cleanup](../.maturin/causal-execution-v4/cleanup.json).
+
+### C6/C7 · Tín hiệu BB lịch sử và khớp cùng clock · 2026-12-11
+
+**Nguồn tín hiệu G4 đạt trong phạm vi dữ liệu đã xuất bản.** Reader HMD
+`0.1.0rc13`, snapshot nến `eea9c6d68f79`, kiểm **15.846.120 phút** và
+**264.102 giờ theo instrument** cho 5 OKX SWAP đến hết 2026-12-08 UTC.
+Mỗi mã bắt đầu từ giờ đầy đủ đầu tiên trong phạm vi nguồn và cửa sổ yêu
+cầu. Bỏ 41 phút đầu chưa đủ giờ của DOGE và 2 phút của BNB. Kiểm đủ 60
+phút mỗi giờ, giờ mở/đóng tương đương và prefix bất biến khi đổi dữ liệu
+tương lai. Gắn lại lưới giá trong `params.py` frozen cho đúng **1.429 tín
+hiệu vào lệnh** của `mode5_sobol_032`. Preset đã dùng mẫu này để tuyển
+chọn. Bằng chứng bao phủ tín hiệu và clock của nguồn, với sáu hồ sơ
+nghiên cứu ngoài gói còn thiếu để kiểm H01/H02.
+[Calendar và tín hiệu](../.maturin/causal-execution-v5/receipts/historical-input/coverage-and-signals.json)
+· [Lưới frozen và hồ sơ thiếu](../.maturin/causal-execution-v5/receipts/bb-full-grid.json).
+
+**Native IOC/FOK đạt trên cùng tài khoản.** Wheel cũ bỏ lệnh thứ hai
+khi hai lệnh đến cùng lúc với phí maker/taker khác nhau. Bản sửa
+`2037350` dùng role từ cơ hội đúng mã, side, giá và tuổi tại lần
+kiểm risk. Matcher kiểm lại cơ hội thực thi. Sáu ca kiểm có cả
+hai thứ tự maker/taker và trường hợp thiếu margin. Replay BB từ
+20:00 UTC ngày 18-10 đến 08:01 ngày 19-10-2026 mở một lot short
+DOGE và BNB tại cùng clock. Oracle Fraction khớp phí, vị thế, cash,
+NAV và **0,00010562 USDT** funding từ bốn bút toán có số tiền khác
+0. Cả hai vai trò wheel cho biên nhận giống từng byte sau khi kiểm
+cold restore. Kịch bản dùng nến HMD đã nhận và rate settlement đã
+công bố, với mark tham chiếu từ trade close đã hoàn tất, depth một
+lot và lịch phí khai báo. Clock nhận bill dùng độ trễ của kịch bản
+sau mốc fixing lịch sử. [Thất bại trên ELF cũ](../.maturin/causal-execution-v6/receipts/control.log)
+· [Replay cùng tài khoản](../.maturin/causal-execution-v6/receipts/direct/bb-funded.json)
+· [Cách kiểm giả định](../docs/execution_validation.md#check-orders-and-the-account).
+
+**Đối chiếu G5 đạt theo fixture.** `b567cd4` phát hiện funding bill
+trùng revision dưới source ID khác. `6ae1e5f` đối chiếu kiểu dữ liệu
+JSON, gồm cờ reduce-only. Bộ so receipt đạt **15 ca**. Với Nautilus
+1.230.0 và hai preset G97, bốn ca BNB trước/sau cancel trùng giá, lượng,
+role và phí. Hai ca partial có cùng fill đầu `0,20`. Mô hình Nautilus
+L1 khớp phần còn lại của rung gần ở một print đi qua giá limit. Mô hình
+QuantBT ràng buộc capacity của print vào đúng mức giá nên giữ phần dư
+đang chờ. Ghi riêng khác biệt về liquidity và clock khi so từng fill.
+[Đối chiếu Nautilus](../.maturin/causal-execution-v5/receipts/g97-nautilus-differential.json)
+· [Kiểm công cụ receipt](../.maturin/causal-execution-v6/receipts/g5-types.log).
+
+| Cổng | Owner và exit còn lại |
+|---|---|
+| G4 `OPEN_FULL_PERIOD` | Alpha và data ghim mark 1m, instrument as-of, liquidity và coverage funding đúng profile. Manifest HMD đang dùng trả 0 đoạn mark 1m cả năm mã, báo thiếu định nghĩa as-of và công bố rate settlement từ năm 2022. Các preset và phân chia mẫu H01/H02 giữ điều kiện riêng theo frozen manifest. [Coverage hiện hành](../.maturin/causal-execution-v5/receipts/hmd-current-gates.json) |
+| G5 `OPEN_RAW_LIFECYCLE` | TS, alpha và OMA đối chiếu cùng intent/profile cho Standalone và Tier-2. G97 đã bàn giao báo cáo và hash của nguồn. Cần chuỗi gốc order/effect/ACK/amend/cancel/fill/fee/bill, snapshot đầu/reconnect/cuối và kết quả producer sau cutover. Sai số NAV `3,09e−11 USDT` trên 2.265 mốc là bằng chứng kế toán khi dùng chung fills và funding. [Hồ sơ G97](../.maturin/causal-execution-v4/receipts/installed/direct/bound-evidence-v2.json) |
+
+**Exit local `PASS_SCOPED`.** Hai vai trò wheel đạt **476 ca mỗi bên**,
+gồm sáu ca IOC/FOK mới, và Rust đạt **95 ca**. ELF ứng viên
+`ee08bec89504`. Kiểm lại manifest và giữ 151 tệp ở hai lượt sau khi
+thu hồi scratch. Tăng **651.026.432 byte** và **6.482 inode** trống.
+CI và phát hành vẫn tạm dừng.
+[Qualification](../.maturin/causal-execution-v6/qualification.json)
+· [Cleanup nguồn](../.maturin/causal-execution-v5/cleanup.json)
+· [Cleanup native và installed](../.maturin/causal-execution-v6/cleanup.json).
