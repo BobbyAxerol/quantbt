@@ -163,6 +163,10 @@ retains the unordered assumption in the report.
 Select V4 below and supply actual opening clocks and close-labeled data. Its
 OHLC/OLHC path is still an explicit scenario. Smaller bars/trade prints can
 resolve ordering only where their coverage and remaining ambiguity permit it.
+The range across tested paths describes those runs. Even when OHLC and
+OLHC agree, another sequence with the same candle can change whether a
+limit entry reaches its TP before a stop. Declared-path reports expose
+`pnl_bounds_established=False`.
 Missing finer data is not permission to call a chart-level slot outcome an
 observed fill. A per-fill ambiguity code of NONE does not certify the joint
 entry/exit sequence.

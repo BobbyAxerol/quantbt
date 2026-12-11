@@ -9,6 +9,7 @@ from ...core.orders import OrderCommand,OrderAction,OrderActivationPolicy
 from ...core.schema import OrderSide,OrderType,TimeInForce
 from ...core.owned_protection import protection_ids
 from ...core.parent_outcomes import ParentOutcomeStore
+from .price_grid import native_grid_price
 
 def number(value):return float(value.as_double() if hasattr(value,'as_double') else value)
 def identity(c):return c.symbol,c.strategy_id
@@ -39,7 +40,8 @@ class _Cycle:
     sign: int=0
 
 class NautilusOwnedCycles:
-    def __init__(self,strategy,nt,instruments,symbol_ids,inventory,*,limit=16384,stop_price_ceiling=None):
+    def __init__(self,strategy,nt,instruments,symbol_ids,inventory,*,limit=16384,stop_price_ceiling=None,
+                 price_grid_policy="strict"):
         self.strategy=strategy;self.nt=nt;self.instruments=instruments;self.symbol_ids=symbol_ids
         self.columns={s:i for i,s in enumerate(instruments)};self.inventory=inventory;self.limit=limit
         self.parents=ParentOutcomeStore();self.aliases={};self.native_states={};self.states=[]
@@ -50,6 +52,7 @@ class NautilusOwnedCycles:
         self.ending=False
         self.replacing=set()
         self.stop_price_ceiling=stop_price_ceiling
+        self.price_grid_policy=price_grid_policy
 
     def event(self,c,kind,status,**detail):
         if len(self.events)>=self.limit:raise ValueError('native owned lifecycle event cap exceeded')
@@ -62,6 +65,39 @@ class NautilusOwnedCycles:
 
     def _reject(self, c, reason, **detail):
         self.event(c, 'command', 'REJECTED', reason=reason, **detail)
+
+    def _bind_supplied_prices(self, command, symbol):
+        changes, projections = {}, {}
+        instrument = self.instruments[symbol]
+        for name in ("price", "trigger_price"):
+            value = getattr(command, name)
+            if value is None:
+                continue
+            try:
+                requested, native = native_grid_price(instrument, value)
+            except (ArithmeticError, ValueError):
+                self._reject(command, "ORDER_PRICE_INVALID_TICK", field=name, requested_price=str(value),
+                             target_order_id=command.target_order_id)
+                return None
+            effective = native.as_decimal()
+            if requested == effective:
+                continue
+            detail = {
+                "requested_price": str(requested), "effective_price": str(effective),
+                "tick_size": str(instrument.price_increment.as_decimal()),
+            }
+            if self.price_grid_policy == "strict":
+                self._reject(command, "ORDER_PRICE_OFF_TICK", field=name, target_order_id=command.target_order_id,
+                             **detail)
+                return None
+            changes[name] = float(effective)
+            projections[name] = detail
+        if changes:
+            bound = replace(command, **changes)
+            self.event(command, "price_projection", "MODELED", target_order_id=command.target_order_id,
+                       prices=projections)
+            return bound
+        return command
 
     @staticmethod
     def _cancel_scope(c,s):
@@ -77,7 +113,11 @@ class NautilusOwnedCycles:
         key=identity(c);target=self.aliases.get(c.target_order_id)
         if target is not None and target.command.strategy_id!=c.strategy_id:
             self._reject(c,'FOREIGN_OWNER');return
-        if c.action is OrderAction.PLACE:self._place(c);return
+        if c.action is OrderAction.PLACE:
+            bound = self._bind_supplied_prices(c, c.symbol)
+            if bound is not None:
+                self._place(bound)
+            return
         if c.action is OrderAction.CANCEL_ALL:
             if any(s.stop_market_pending and self._cancel_scope(c,s.command) for s in self.states):
                 self._reject(c,'LATCHED_STOP_REQUIRES_OWNER_FLATTEN');return
@@ -100,11 +140,17 @@ class NautilusOwnedCycles:
         if target.role:self._reject(c,'PROTECTION_MUTATION_REQUIRES_TYPED_POLICY');return
         if c.action is OrderAction.CANCEL:self.cancel(target,c);return
         if c.action is OrderAction.REPLACE:
-            aliases=tuple(dict.fromkeys((*target.aliases,c.order_id)))
-            self.replace_native(target,c,aliases);return
+            bound = self._bind_supplied_prices(c, c.symbol)
+            if bound is not None:
+                aliases=tuple(dict.fromkeys((*target.aliases,bound.order_id)))
+                self.replace_native(target,bound,aliases)
+            return
         if c.action is OrderAction.AMEND:
             if target.stop_latched and c.trigger_price is not None:
                 self._reject(c,'TRIGGER_ALREADY_COMMITTED_USE_REPLACE_TO_REARM');return
+            c = self._bind_supplied_prices(c, target.command.symbol)
+            if c is None:
+                return
             if target.order is None:
                 changes={k:getattr(c,k) for k in ('qty','price','trigger_price') if getattr(c,k) is not None}
                 target.command=replace(target.command,**changes);self.event(c,'amend_waiting','ACCEPTED');return
@@ -319,7 +365,11 @@ class NautilusOwnedCycles:
         elif c.order_type is OrderType.STOP_LIMIT:order=self.strategy.order_factory.stop_limit(price=instrument.make_price(Decimal(str(c.price))),trigger_price=instrument.make_price(Decimal(str(c.trigger_price))),trigger_type=nt.TriggerType.BID_ASK,**kw)
         else:raise NotImplementedError('unsupported native order type')
         state.order=order;state.status='SUBMIT_REQUESTED'
-        self.event(c,'submit','REQUESTED',native_client_order_id=native_id)
+        pricing = c.metadata.get("generated_protection_price") if state.role else None
+        if pricing is not None:
+            self.event(c,'submit','REQUESTED',native_client_order_id=native_id,generated_protection_price=pricing)
+        else:
+            self.event(c,'submit','REQUESTED',native_client_order_id=native_id)
         self.strategy.submit_order(order)
         if c.tif is TimeInForce.GTD and not order.is_closed:
             expiry=int(__import__('pandas').Timestamp(c.expires_at).value)
@@ -620,7 +670,11 @@ class NautilusOwnedCycles:
                             group_id=root.group_id,oco_group_id=oco,
                             activation_policy=OrderActivationPolicy.ON_PARENT_FIRST_FILL,
                             strategy_id=owner,owned_protection=lease.policy,close_group_on_flat_fill=True,
-                            metadata={'activation_authority':'actual_owned_native_fill_or_explicit_adoption'})
+                            metadata={'activation_authority':'actual_owned_native_fill_or_explicit_adoption',
+                                      'generated_protection_price': {
+                                          'requested_price': str(raw), 'effective_price': str(price.as_decimal()),
+                                          'tick_size': str(instrument.price_increment.as_decimal()),
+                                      }})
                         state=self._place(c,role=role);self.protection[(key,role)]=state
                 if self.inventory.fill_count==before:return
             raise RuntimeError('native protection reentrant convergence cap exceeded')

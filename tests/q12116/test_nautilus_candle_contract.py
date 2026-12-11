@@ -31,6 +31,15 @@ def test_vertex_budget_and_invalid_geometry_refuse_before_an_engine_exists():
     data['A'].iloc[1,1]=90.
     with pytest.raises(ValueError,match='geometry'):plan_vertex_quotes(data,['A'],profile)
 
+
+def test_vertex_clock_binds_equivalent_utc_resolutions_without_shifting_quotes():
+    index, data, profile = fixture()
+    _, expected = plan_vertex_quotes(data, ["A"], profile)
+    milliseconds = {"A": data["A"].set_axis(index.as_unit("ms"))}
+    actual_index, actual = plan_vertex_quotes(milliseconds, ["A"], profile)
+    assert actual_index.equals(index)
+    assert actual == expected
+
 def test_native_lot_units_retire_fractional_inventory_without_floating_ghosts():
     book=StrategyInventoryBook(['A'],[1.],quantity_steps=[.1]);book.enable()
     for i,q in enumerate([.1,.2,-.3]):

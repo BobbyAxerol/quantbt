@@ -57,15 +57,15 @@ def test_paired_cash_spot_paths_retain_independent_native_ledgers(tmp_path, feed
     lower, upper = sorted(outcome.nav for outcome in outcomes.values())
     assert upper-lower == 60 and (lower-20_000, upper-20_000) == (-40, 20)
     receipt = {
-        "schema": "quantbt.oma.modeled_bar_path_scenarios.v1",
+        "schema": "quantbt.oma.modeled_bar_path_scenarios.v2",
         "evidence": "declared_synthetic_paths",
+        "pnl_bounds_established": False,
         "feedback": feedback,
         "scenario_ids": list(arms),
         "first_fill_divergence_index": fill_delta,
         "initial_quote": 20_000,
-        "terminal_nav_bounds": [lower, upper],
-        "quote_pnl_bounds": [lower-20_000, upper-20_000],
-        "terminal_nav_width": upper-lower,
+        "terminal_nav_range_in_tested_paths": [lower, upper],
+        "quote_pnl_range_in_tested_paths": [lower-20_000, upper-20_000],
         "arm_sha256": {
             path: sha256(json.dumps(arm, sort_keys=True, allow_nan=False).encode()).hexdigest()
             for path, arm in arms.items()

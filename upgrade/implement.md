@@ -91925,3 +91925,38 @@ adapter chịu ảnh hưởng đã được kiểm với mốc bàn giao của t
   log đã kiểm hash. CI và phát hành tạm dừng.
   [Inventory](../.maturin/causal-execution-v17/inventory.json)
   · [Cleanup](../.maturin/causal-execution-v17/cleanup.json).
+
+#### P0 · Ràng buộc giá theo tick và ghi đúng phạm vi kịch bản · 2026-12-11
+
+Tiếp tục hai phát hiện của lượt rà `21147a9`. Q121 giữ adapter giá
+và quyền khớp. OMA giữ nghĩa của receipt kịch bản BAR1M. Các mốc
+RI, Q121, OMA, MAC và NEXT-07 đã đối chiếu. Phần giao ở cấp file là
+mục khác trong unified plan của MAC.
+[Guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#ràng-buộc-tick-và-kiểm-đường-giá-khả-dĩ--2026-12-11)
+· [Mốc nhánh](../.maturin/causal-execution-v18/receipts/owner-checkpoints.txt).
+
+- **Đường giá.** Duyệt tập trạng thái của fixture limit/bracket trên
+  lưới hữu hạn, kể cả khi High đã biết xảy ra trước Low. Chạy V4/V5
+  Python/Rust, kiểm hai chế độ BAR1M và đối chứng quote trong
+  NautilusTrader. Report chỉ gắn kết quả với đường đã chạy. Receipt
+  BAR1M ghi khoảng NAV/PnL trong các kịch bản được thử.
+- **Giá thực thi.** Mặc định V1/V2 kiểm tick của từng symbol trước khi
+  tạo account. Giá của limit và trigger ngoài lưới bị từ chối ở đúng
+  command. Kiểm PLACE, AMEND, REPLACE, trạng thái lệnh đang chờ, cùng
+  ca miss/touch/through/gap long và short. Chế độ `round_to_tick`
+  được chọn tường minh và có giá nguồn/giá hiệu lực để đối chiếu
+  quote, book, fill, phí, mark và NAV. Giữ nguồn của 12 lượt tái hiện
+  trên bản cũ. [Tái hiện giá lệnh](../.maturin/causal-execution-v18/receipts/original-command-price.json).
+- **Exit `PASS_LOCAL_SCOPED`.** Đạt **1.071 ca mỗi vai trò** và
+  tám kịch bản quote NautilusTrader mỗi wheel. Wheel trực tiếp và
+  wheel dựng từ sdist trùng byte. Cùng dùng ELF `19792fc2926f`.
+  Q121/OMA đã có phép thử đóng hai vấn đề về tick và cách đọc
+  kết quả hai kịch bản trong phạm vi trên. Mỗi kết quả giữ path và
+  nguồn giá thực thi đã khai báo.
+  [Qualification](../.maturin/causal-execution-v18/qualification.json).
+- Một worker, 3 CPU/8 GiB RAM, 600 giây và 768 MiB. Dự phòng
+  5 GiB và 100.000 inode. Đã thu hồi scratch bất hoạt, tăng
+  **392.527.872 byte** trống. Giữ 67 tệp gồm JUnit, gói đã ghim,
+  bằng chứng trước sửa và oracle.
+  [Inventory](../.maturin/causal-execution-v18/inventory.json)
+  · [Cleanup](../.maturin/causal-execution-v18/cleanup.json).

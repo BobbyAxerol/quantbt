@@ -146,12 +146,20 @@ bracket before starting Nautilus, including requests with legacy depth
 preflight. The native fee, quote and fill clocks remain visible in the typed
 profile's reports.
 
-The candle adapter encodes modeled quotes on the native instrument's
-price grid. On a 0.1 grid, a raw high of 104.99 becomes 105.0 and can
-fill a TP at 105.0. A raw low of 98.01 likewise becomes an executable
-quote at 98.0. Use tick-valid prices from the applicable instrument
-definition for raw-price comparisons. When using a modeled price
-projection, account for the projected touch sequence when reading fills.
+With the default `price_grid_policy="strict"`, the candle adapter checks
+executable vertices against each instrument's tick before opening the
+native account. A supplied limit or trigger off that grid is rejected at
+command processing. An invalid amend or replace leaves the working order
+in force.
+
+Choose `price_grid_policy="round_to_tick"` for an explicit modeled
+projection. On a 0.1 grid, High 104.99 becomes 105.0 and can fill a TP
+at 105.0. The quote, book and closing mark use the same encoded price.
+The price-grid receipt records projected vertices and their source and
+effective prices in audit and standard results. Lifecycle events show
+the requested and effective limit or trigger on projected commands.
+Score results keep projection counts. Generated protection uses the
+native tick on the actual owned VWAP and records both prices on submit.
 [Execution validation](execution_validation.md#check-the-clocks-and-path).
 
 Legacy MARKET brackets activate each exit after a committed fill of its

@@ -122,11 +122,13 @@ def sequence_assumptions(contract_id, *, path=None):
         return None
     if contract_id == 'close_target_v2':
         summary += ' Targets use sequential symbol-order admission; partial rebalance acceptance is possible.'
+    if path in ('OHLC', 'OLHC', 'ohlc_path', 'olhc_path'):
+        summary += ' PnL applies to the selected path. Comparing OHLC and OLHC does not establish PnL bounds.'
     result = dict(schema='quantbt.ohlcv.execution-assumptions.v1', contract_id=contract_id,
         sequence_basis=basis, path=path, observed_intrabar_order=False,
         joint_sequence_certified=contract_id in (V4,'event_lifecycle_v5_close_chronological', 'intrabar_bracket_chronological_v1','nautilus_candle_vertices_v1','nautilus_candle_liquidity_v2'),
         certification_scope='DECLARED_MODEL_ONLY', supports_limit_entry=limit_entry,
-        individual_fill_ambiguity_is_joint_sequence_proof=False, summary=summary)
+        individual_fill_ambiguity_is_joint_sequence_proof=False, pnl_bounds_established=False, summary=summary)
     if contract_id == 'close_target_v2':
         result['target_admission'] = 'sequential_symbol_order'
     return result
@@ -149,6 +151,13 @@ def assumptions_from_result(result):
         native=metadata.get('nautilus_candle_execution_v2' if contract_id=='nautilus_candle_liquidity_v2' else 'nautilus_candle_execution_v1',{})
         path=native.get('profile',{}).get('path')
     result=sequence_assumptions(contract_id, path=path)
+    if contract_id in ('nautilus_candle_vertices_v1','nautilus_candle_liquidity_v2'):
+        price_grid = native.get('price_grid')
+        if isinstance(price_grid, Mapping):
+            result.update(price_grid_policy=price_grid['policy'], projected_vertex_count=price_grid['projected_vertex_count'],
+                          projected_command_count=price_grid['projected_command_count'])
+            if price_grid['policy'] == 'round_to_tick':
+                result['summary'] += ' Candle and supplied order prices use the declared native tick projection.'
     if (result is not None and contract_id=='nautilus_candle_liquidity_v2'
             and native.get('profile',{}).get('stop_market_activation')=='persistent_native_market_v1'):
         result.update(stop_market_activation='persistent_native_market_v1',

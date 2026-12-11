@@ -20,6 +20,7 @@ from ._dependency import require_nautilus
 from .instruments import make_binance_perpetual
 from .execution_facts import NautilusExecutionRecorder,attach_error_prefix,finish_native_engine
 from .owned_cycles import NautilusOwnedCycles,number
+from .price_grid import bind_vertex_prices
 
 def prepare_commands(orders,index,symbols,instruments,profile):
     rows=tuple(orders)
@@ -109,18 +110,16 @@ def run_owned_candle(config,data,orders,symbols,params):
             raise NotImplementedError('native vertex journal requires linear multiplier1 USDT settlement')
         if float(instrument.maker_fee)<0. or float(instrument.taker_fee)<0.:
             raise NotImplementedError('native vertex fee-credit authority is not admitted')
+    level=config.metadata.get('report_level','audit');details=level!='score'
+    plan,books,native_prices,price_grid=bind_vertex_prices(
+        raw_plan,raw_books,instruments,policy=profile.price_grid_policy,retain_details=details)
     commands,by_bar=prepare_commands(orders,index,symbols,instruments,profile)
-    plan=tuple((ts,bar,s,phase,number(instruments[s].make_price(Decimal(str(price)))))
-               for ts,bar,s,phase,price in raw_plan)
-    books=tuple((ts,bar,s,phase,number(instruments[s].make_price(Decimal(str(price)))),bid,ask)
-                for ts,bar,s,phase,price,bid,ask in raw_books)
     liquidity=NautilusLiquidityObserverV1(books,ids,{s:number(instruments[s].size_increment) for s in symbols},
         int(index.asi8[-1])) if partial else None
     if any(c.tif is TimeInForce.GTD and pd.Timestamp(c.expires_at).value in {row[0] for row in (*plan,*books)} for c in commands):
         error=NotImplementedError('native GTD deadline coincident with a quote needs pre-market timer authority')
         error.quantbt_preflight_refusal_v1=dict(native_owner_started=False,contract='nautilus_candle_vertices_v1')
         raise error
-    if any(row[4]<=0. for row in plan):raise ValueError('native quote rounds below a positive tick')
     from nautilus_trader.accounting.margin_models import LeveragedMarginModel
     from .risk_envelope import financed_envelope
     risk=financed_envelope(config,commands,instruments,plan,LeveragedMarginModel(),nt.PositionSide.LONG)
@@ -133,7 +132,6 @@ def run_owned_candle(config,data,orders,symbols,params):
     close_lookup={(b,s):price for _,b,s,phase,price in plan if phase=='CLOSE'}
     close_values=np.array([[close_lookup[(b,s)] for s in symbols] for b in range(len(index))])
     close_frame=pd.DataFrame(close_values,index=index,columns=['Close_'+s for s in native_symbols])
-    level=config.metadata.get('report_level','audit');details=level!='score'
     inventory=StrategyInventoryBook(native_symbols,[1.]*len(symbols),retain_details=details,
         quantity_steps=[number(instruments[s].size_increment) for s in symbols]);inventory.enable()
     engine=nt.BacktestEngine(config=nt.BacktestEngineConfig(trader_id=nt.TraderId(config.trader_id),
@@ -149,7 +147,7 @@ def run_owned_candle(config,data,orders,symbols,params):
             **({'book_type':nt.BookType.L2_MBP} if partial else {}))
         for instrument in instruments.values():engine.add_instrument(instrument)
         from .liquidity_feed import native_feed
-        native_feed(engine,nt,instruments,plan,profile,books)
+        native_feed(engine,nt,instruments,plan,profile,books,native_prices)
         expected={(ts,ids[s]):(bar,s,phase,price) for ts,bar,s,phase,price in plan}
         expected_order={(ts,ids[s]):i for i,(ts,bar,s,phase,price) in enumerate(plan)}
         expected_books={(row[0],ids[row[2]]) for row in books}
@@ -166,7 +164,8 @@ def run_owned_candle(config,data,orders,symbols,params):
                     [number(instruments[s].size_increment) for s in symbols],currency_precision)
                 self.last_native_wallet=None
                 self.controller=NautilusOwnedCycles(self,nt,instruments,ids,inventory,
-                    stop_price_ceiling=profile.price_ceiling if persistent else None)
+                    stop_price_ceiling=profile.price_ceiling if persistent else None,
+                    price_grid_policy=profile.price_grid_policy)
                 self.seen_frontiers=set();self.seen_books=set()
             def on_start(self):
                 self.last_native_wallet=self.portfolio.account(nt.BINANCE_VENUE).balance_total(nt.USDT).as_decimal()
@@ -207,7 +206,8 @@ def run_owned_candle(config,data,orders,symbols,params):
                     positions=self.cache.positions_open(instrument_id=instruments[s].id)
                     qty=sum(number(p.quantity)*(1. if p.side==nt.PositionSide.LONG else -1.) for p in positions)
                     quantities.append(qty)
-                    amount=sum(number(p.unrealized_pnl(instruments[s].make_price(Decimal(str(close_values[bar,j]))))) for p in positions)
+                    price = native_prices[s, close_values[bar, j]]
+                    amount=sum(number(p.unrealized_pnl(price)) for p in positions)
                     unrealized_by_symbol.append(amount);unrealized+=amount
                 money=self.portfolio.account(nt.BINANCE_VENUE).balance_total(nt.USDT)
                 wallet=number(money);nav=wallet+unrealized
@@ -264,6 +264,7 @@ def run_owned_candle(config,data,orders,symbols,params):
         if any(controller.live(state) for state in controller.states):raise RuntimeError('native order cleanup left active submitted/deferred state')
         if any(v!='ACK_CANCELED' for v in controller.cancel_requests.values()):raise RuntimeError('native terminal cancellation is incomplete')
         facts=strategy.execution_recorder.freeze()
+        price_grid["projected_command_count"] = sum(row["kind"] == "price_projection" for row in controller.events)
         equity=pd.Series([r[3] for r in marks],index=index,name='equity')
         positions=pd.DataFrame([r[4] for r in marks],index=index,columns=['Position_'+s for s in native_symbols])
         fills=facts.fills(index,native_symbols) if details else []
@@ -272,7 +273,7 @@ def run_owned_candle(config,data,orders,symbols,params):
             native_fees={ids[s]:dict(maker=float(instruments[s].maker_fee),taker=float(instruments[s].taker_fee)) for s in symbols},
             native_quantity_steps=tuple(number(instruments[s].size_increment) for s in symbols),
             native_money_precision=currency_precision,native_cash_witness='actual_wallet_delta_per_execution_v1',
-            risk_envelope=risk,
+            risk_envelope=risk,price_grid=price_grid,
             encoded_quote_plan_sha256=hashlib.sha256(json.dumps(plan,separators=(',',':')).encode()).hexdigest(),symbol_aliases=ids)
         if partial:source['native_liquidity_v1']=liquidity.proof()
         metadata=dict(backend='nautilus',engine='nautilus_owned_candle',primary_engine_runs=1,oracle_engine_runs=0,

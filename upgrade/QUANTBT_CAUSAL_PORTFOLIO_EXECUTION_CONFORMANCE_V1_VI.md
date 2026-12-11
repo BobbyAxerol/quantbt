@@ -540,7 +540,7 @@ engine chạy cùng mã và khung thời gian.
 | Phạm vi | Cách chấm và kết quả |
 |---|---|
 | Giá, khoảng gap và quyền khớp | TradingView mặc định giả lập đường theo khoảng cách từ Open đến hai cực trị và có thể dùng dữ liệu nhỏ hơn với Bar Magnifier. NautilusTrader hỗ trợ bar giả lập và tape quote/trade theo thứ tự. Chỉ ghép từng fill khi hai bên có cùng giả định về event, loại book, tick, depth, latency, vai trò phí và TIF. Trong **sáu ca chung** dùng cùng geometry, quote đủ depth và phí hằng, QuantBT và NautilusTrader 1.230.0 đều khớp oracle Decimal về fill, lượng, phí và số dư khi phẳng. Gap qua stop 98 khớp 95 trong ca long. Một stop cắt tại 98 trên đoạn giá liên tục có thể khớp 97 trên tape rời rạc có quote đầu tiên sau trigger tại 97. [TradingView Strategies](https://www.tradingview.com/pine-script-docs/concepts/strategies/#broker-emulator) · [NautilusTrader Matching](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/) · [Biên nhận](../.maturin/causal-execution-v17/receipts/path-oracle.json) |
-| Tick và nguồn giá ở adapter Nautilus V1/V2 | **OPEN.** Cả hai dựng quote **105,0** từ High **104,99** với tick **0,1**, làm TP khớp và đưa NAV từ **1.000,982** (ca miss trên lưới) lên **1.004,961**. Low **98,01** dựng quote **98,0** làm SL khớp và NAV còn **997,96436**. V4 Python/Rust giữ vị thế ở cả hai giá raw chưa chạm. Mốc giờ tương đương UTC/ms và US/Eastern/ms qua endpoint công khai cho cùng fill. Q121/OMA cần chốt validation giá trên lưới theo instrument trước khi dựng quote, hoặc công bố và ghi giá raw lẫn giá đã chiếu cho profile mô hình. Exit kỹ thuật của sửa đổi là ca long/short, miss/touch/through và gap trên V1/V2, đối chiếu cash/phí và fill thực. [Source](../src/quantbt/adapters/nautilus/owned_candle.py) · [Đối chứng tick và clock](../.maturin/causal-execution-v17/receipts/edge-oracle.json) |
+| Tick và nguồn giá ở adapter Nautilus V1/V2 | **Tái hiện trước sửa.** Cả hai dựng quote **105,0** từ High **104,99** với tick **0,1**, làm TP khớp và đưa NAV từ **1.000,982** ở ca miss trên lưới lên **1.004,961**. Low **98,01** dựng quote **98,0** làm SL khớp và NAV còn **997,96436**. V4 Python/Rust giữ vị thế ở cả hai giá raw chưa chạm. Mốc giờ tương đương UTC/ms và US/Eastern/ms qua endpoint công khai cho cùng fill. [Đối chứng tick và clock](../.maturin/causal-execution-v17/receipts/edge-oracle.json) · [Kết quả sửa](#ràng-buộc-tick-và-kiểm-đường-giá-khả-dĩ--2026-12-11) |
 | Lifecycle và hạch toán | **266 ca** ở nhóm khớp lệnh, bracket, partial, TIF, amend/cancel, receipt và basket. **404 ca** ở nhóm risk, sizing, portfolio, ledger, cutoff feature và cách đọc kết quả. **230 ca** ở nhóm trailing, TWAP/chase, grid, funding, margin và deadline WFO. Khóa giá trigger theo nguồn Last/Mark/Index và clock riêng. Tách giá khớp từ depth, phí theo vai trò, còn lại sau partial và cash sau posting. Kết luận về queue hoặc margin venue cần bằng chứng của đúng profile. [NautilusTrader Execution Flow](https://nautilustrader.io/docs/latest/concepts/backtesting/execution-flow/) · [Accounts and Margin](https://nautilustrader.io/docs/latest/concepts/backtesting/accounts-and-margin/) · [Tổng hợp](../.maturin/causal-execution-v17/review.json) |
 | HTF, regime và vĩ mô | Dùng bar đã FINAL và nhận đúng cutoff cùng vintage chỉ báo. Phân biệt kỳ quan sát, lần công bố, revision, clock nhận, lịch phiên và universe theo thời điểm. Trên native session, dời receipt của HTF hoặc revision vĩ mô **1 ns** qua quyết định t14 làm lệnh chuyển sang t18. Đổi giá trị revision chưa nhận giữ nguyên toàn bộ prefix đến t14. Ba ca mở 1 lot cho NAV **19.999,90**, ca điều kiện không đạt giữ **20.000**. Fold WFO giữ train/selection trước OOS và được kiểm khi nối hậu đoạn. [TradingView HTF](https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/#avoiding-repainting) · [ALFRED vintages](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html) · [Đối chứng native](../.maturin/causal-execution-v17/receipts/macro-oracle.json) |
 
@@ -548,7 +548,49 @@ Nghiệm thu local hoàn tất trên `1391caa` với đúng wheel và ELF đã
 ghim. Hai lượt probe đầu cho thấy lỗi ở harness do tên thuộc tính
 trùng phương thức NautilusTrader và do giả định vị thế rỗng phải có
 một ô zero. Các lượt sửa harness đã đạt và giữ bằng chứng trước sửa.
-Lượt này cập nhật hướng dẫn theo kết quả. Điều chỉnh hành vi chiếu
-giá ở adapter theo quyết định của owner, với ca đối chứng đã ghim.
+Lượt này cập nhật hướng dẫn theo kết quả và làm cơ sở cho phép sửa
+giá thực thi ở mục tiếp theo.
 [Artifact và test](../.maturin/causal-execution-v17/review.json)
 · [Cleanup](../.maturin/causal-execution-v17/cleanup.json).
+
+### Ràng buộc tick và kiểm đường giá khả dĩ · 2026-12-11
+
+**Giá gốc V1/V2.** Profile mặc định `price_grid_policy="strict"`
+từ chối đỉnh giá thực thi ngoài tick trước khi tạo native account.
+Giá limit/trigger sai tick bị từ chối ở đúng command. Trước sửa, cả
+12 ca long/short và PLACE/AMEND/REPLACE đổi giá yêu cầu **99,99** hoặc
+**100,01** thành **100**, rồi khớp ở giá đó. Sau sửa, AMEND/REPLACE
+bị từ chối vẫn để lệnh trước khớp ở **90/110** khi giá chạm. Phiên
+kiểm có cả miss một tick, touch, xuyên mức, gap stop và UTC tương
+đương dưới hai độ phân giải. [Đối chứng trước sửa](../.maturin/causal-execution-v18/receipts/original-command-price.json)
+· [Roster hồi quy giá](../tests/q12116/test_nautilus_price_grid.py).
+
+**Chiếu giá có khai báo.** `price_grid_policy="round_to_tick"` dùng
+chung một giá native đã mã hóa cho quote, book, mark và replay.
+Audit/standard giữ từng đỉnh giá đổi cùng giá nguồn, giá hiệu lực
+và tick. Lifecycle lưu giá yêu cầu và giá hiệu lực của lệnh đã
+chiếu. Score giữ bộ đếm. TP/SL sinh từ VWAP của actual fills giữ
+giá tính và giá native trong receipt submit.
+[Cách dùng profile](../docs/nautilus_backend.md)
+· [Source binding](../src/quantbt/adapters/nautilus/price_grid.py).
+
+**Giới hạn của bằng chứng đường giá.** Oracle đã duyệt **97 trạng
+thái** bước một tick của fixture một limit đang chờ, một lot và bracket
+kích hoạt ngay. Khi ép High trước Low vẫn có **79 trạng thái**, và
+cả hai lối thoát TP/SL vẫn khả dĩ. V4/V5 Python/Rust cho cùng SL ở
+hai đường chuẩn. Biên nhận so sánh BAR1M ghi khoảng NAV/PnL trong
+các đường đã thử và `pnl_bounds_established=False` ở cả hai chế độ
+feedback. Report OHLCV cũng gắn cờ này. Kiểm lại tám tape quote
+độc lập bằng NautilusTrader 1.230.0, gồm hai đường có lần đổi hướng
+trước khi chạm cực trị và các ca stop qua gap.
+[Đối chứng hữu hạn](../.maturin/causal-execution-v18/qualification.json)
+· [Quote replay](../.maturin/causal-execution-v18/receipts/direct/ordered-quote-oracle.json).
+
+**Exit `PASS_LOCAL_SCOPED`.** 1.071 ca mỗi wheel, hai core wheel
+trùng byte và cùng ELF. Lượt thử source đầu bắt lỗi ở phép cộng
+Decimal với float và kiểm chuỗi hiển thị giá trong oracle. Đã sửa
+oracle, chạy source đạt 129 ca, rồi chạy lại cả hai vai trò.
+Thu hồi **392.527.872 byte** và **17.460 inode**, giữ 67 tệp.
+[Trước sửa oracle](../.maturin/causal-execution-v18/receipts/initial.xml)
+· [Sau sửa oracle](../.maturin/causal-execution-v18/receipts/corrected.xml)
+· [Cleanup](../.maturin/causal-execution-v18/cleanup.json).
