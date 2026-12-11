@@ -1,13 +1,15 @@
 """Versioned venue translation, not matching or a second account owner."""
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 import hashlib
+from typing import ClassVar
 from urllib.parse import urlsplit
 
 from ..contracts._shared import ContractError, canonical_json, require_identifier, strict_json, timestamp_ns
 from ..contracts.numeric import checked_count, PriceDomain, QuantityUnit, validate_rate
 from ..contracts.profiles import InstrumentDefinitionV1, RevisionWindowV1
+from .venue_conditional_placement import VenuePlacementReferenceV1, validate_okx_placement
 from .venue_policy import VenuePolicyRevisionV1
 
 
@@ -264,6 +266,7 @@ class VenueOrderMappingV1:
     route: str
     payload_json: str
     attached: tuple[VenueAttachedExitV1, ...] = ()
+    placement_reference: ClassVar[VenuePlacementReferenceV1 | None] = None
 
     def __post_init__(self):
         if type(self.context) is not VenueExecutionContextV1 or type(self.order) is not VenueOrderSpecV1:
@@ -324,6 +327,11 @@ class VenueOrderMappingV1:
             attached_activation="NOT_QUALIFIED" if self.attached else "not_applicable")
         if self.context.profile.policy is not None:
             result["venue_policy_v1"] = asdict(self.context.profile.policy)
+        if self.placement_reference is not None:
+            result["conditional_placement_v1"] = {
+                "status": "DIRECTION_RULE_PASSED", "placement_ns": self.context.decision_ns,
+                "reference": asdict(self.placement_reference), "source_authentication": "CALLER_DECLARED",
+            }
         return result
 
     def _validate_binding(self):
@@ -331,7 +339,11 @@ class VenueOrderMappingV1:
             from .binance_usdm_execution import BinanceUsdMExecutionAdapter as Adapter
         else:
             from .okx_swap_execution import OKXSwapExecutionAdapter as Adapter
-        expected = Adapter(self.context).translate(self.order, attached=self.attached)
+        if self.placement_reference is not None:
+            expected = Adapter(self.context).translate(self.order, attached=self.attached,
+                                                       placement_reference=self.placement_reference)
+        else:
+            expected = Adapter(self.context).translate(self.order, attached=self.attached)
         if (expected.route, expected.payload_json) != (self.route, self.payload_json):
             raise ValueError("venue mapping payload/route differs from its exact typed inputs")
 
@@ -393,6 +405,8 @@ class VenueOrderMappingV1:
         if row==0:
             raise ValueError("initial snapshot bar cannot execute a venue command")
         opening=int(profile.opening_ns[row])
+        if self.placement_reference is not None and opening != self.context.decision_ns:
+            raise ValueError("conditional placement reference is bound to another opening frontier")
         if opening<self.context.decision_ns:
             raise ValueError("mapped decision is after the actual opening; command cannot be backdated")
         context = self.context
@@ -461,5 +475,22 @@ class VenueOrderMappingV1:
             execution_policy_fingerprint=config.execution_contract.fingerprint)
 
 
-def mapping(context, order, route, payload, attached=()):
-    return VenueOrderMappingV1(context, order, route, canonical_json(payload), attached)
+@dataclass(frozen=True, slots=True, kw_only=True)
+class VenueConditionalOrderMappingV1(VenueOrderMappingV1):
+    """A mapping with direction evidence for a new independent conditional."""
+
+    placement_reference: VenuePlacementReferenceV1 = field()
+
+    def __post_init__(self):
+        VenueOrderMappingV1.__post_init__(self)
+        if self.context.profile.venue != "okx_swap":
+            raise ValueError("conditional placement references require the OKX SWAP adapter")
+        validate_okx_placement(self.context, self.order, self.placement_reference, self.attached)
+
+
+def mapping(context, order, route, payload, attached=(), *, placement_reference=None):
+    payload_json = canonical_json(payload)
+    if placement_reference is None:
+        return VenueOrderMappingV1(context, order, route, payload_json, attached)
+    return VenueConditionalOrderMappingV1(context, order, route, payload_json, attached,
+                                          placement_reference=placement_reference)

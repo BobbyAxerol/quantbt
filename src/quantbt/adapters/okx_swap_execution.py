@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
+from .venue_conditional_placement import VenuePlacementReferenceV1
 from .venue_execution import (
     VenueAttachedExitV1,
     VenueExecutionContextV1,
@@ -35,6 +36,7 @@ class OKXSwapExecutionAdapter:
 
     def translate(
         self, order: VenueOrderSpecV1, *, attached: tuple[VenueAttachedExitV1, ...] = (),
+        placement_reference: VenuePlacementReferenceV1 | None = None,
     ) -> VenueOrderMappingV1:
         validate_order(self.context, order)
         if (type(attached) is not tuple
@@ -49,7 +51,6 @@ class OKXSwapExecutionAdapter:
             raise NotImplementedError("OKX Close-All is not supported by this source profile")
         if order.tif == "gtd":
             raise NotImplementedError("OKX GTD is not supported by this source profile")
-
         payload = {
             "instId": self.context.venue_symbol,
             "tdMode": "cross",
@@ -71,7 +72,8 @@ class OKXSwapExecutionAdapter:
                 payload["clOrdId"] = order.client_id
             if attached:
                 payload["attachAlgoOrds"] = self._attached_payload(order, attached)
-            return mapping(self.context, order, "/api/v5/trade/order", payload, attached)
+            return mapping(self.context, order, "/api/v5/trade/order", payload, attached,
+                           placement_reference=placement_reference)
 
         if attached:
             raise NotImplementedError("attached exits require an ordinary GTC market/limit parent")
@@ -86,7 +88,8 @@ class OKXSwapExecutionAdapter:
         })
         if order.client_id is not None:
             payload["algoClOrdId"] = order.client_id
-        return mapping(self.context, order, "/api/v5/trade/order-algo", payload)
+        return mapping(self.context, order, "/api/v5/trade/order-algo", payload,
+                       placement_reference=placement_reference)
 
     def _order_price(self, ticks):
         return "-1" if ticks is None or ticks == -1 else amount(self.context.definition.price_tick, ticks)

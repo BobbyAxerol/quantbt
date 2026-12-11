@@ -345,6 +345,34 @@ remains available explicitly.
 
 ## Matching and outcome accounting are separate gates
 
+### Normalize an open-labeled market for FillReplay V2
+
+Use `QuantBTEndpoint.fill_replay(accounting_backend="rust_v2",
+bar_timestamp_semantics="open")` with `backtest(data=bars,
+datetime_index=close_times, fill_replay=fills)`. Supply one aware close per
+source Open in the same row order. Intervals must have positive duration and
+may have gaps. A run with funding supplies `funding_replay` at the declared
+Close boundaries. The replay retains both market signatures and applies its
+declared same-close funding phase. The clock binding certifies the accounting
+axis for supplied fills. It provides no lifecycle or order-placement evidence.
+
+### Check a new OKX SWAP conditional at placement
+
+Pass an optional `VenuePlacementReferenceV1` to
+`OKXSwapExecutionAdapter.translate(..., placement_reference=reference)`. Use
+the same instrument definition and trigger source as the order. Supply integer
+ticks and the economic, available and received clocks for the observed
+reference. An expired or later-received reference fails before translation.
+An already crossed stop or TP raises `TRIGGER_PRICE_ALREADY_CROSSED` with the
+source-specific OKX code. Equality requires the actual venue verdict. A
+working stop may trigger at a subsequent eligible market event. The optional
+check records caller-declared reference evidence. For a supported V4 lowering,
+the placement check is bound to the declared Open frontier and the matcher
+uses its own modeled prices. Venue ACK, attached OCO activation and execution
+parity require their own evidence. [OKX API v5 error codes](https://app.okx.com/docs-v5/en/#error-code)
+
+### Ledger and outcome readback
+
 The V4/V5 bar owner advances its processed-bar frontier only after the bar
 has finished. A matching, funding or projection failure aborts the endpoint
 call. The failed owner retained on the exception is for diagnostics. Recover

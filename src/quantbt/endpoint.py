@@ -1523,6 +1523,9 @@ class QuantBTEndpoint:
         fills were generated. `accounting_backend="numba_v1"` preserves the
         historical single-symbol comparator. `"rust_v2"` selects the typed
         linear gross-cross authority with explicit funding replay support.
+        For ``bar_timestamp_semantics="open"``, pass the explicit close clock
+        in ``backtest(datetime_index=...)``. Row order and the declared
+        ``funding_phase`` are preserved at the explicit close boundaries.
         ``"native_currency_v1"`` accepts only ``financial_request=`` with the
         typed native-currency/carry contract, not a candle replay or matcher.
         """
@@ -3558,20 +3561,38 @@ class QuantBTEndpoint:
         return self.result
 
     def _run_fill_replay_v2(self, data, datetime_index, symbols, fill_replay, funding_replay):
-        if str(self.config.metadata.get("bar_timestamp_semantics", "close")).lower().strip() != "close":
+        semantics = str(self.config.metadata.get("bar_timestamp_semantics", "close")).lower().strip()
+        open_labeled = semantics == "open"
+        if open_labeled and datetime_index is None:
             raise NotImplementedError(
-                "fill_replay rust_v2 is certified for close-timestamp bars only"
+                "fill_replay rust_v2 requires close-timestamp bars or an explicit close datetime_index"
             )
+        source_timezone = self.config.metadata.get("source_timezone")
         tape = prepare_market_tape(
             data=data,
-            datetime_index=datetime_index,
+            datetime_index=None if open_labeled else datetime_index,
             symbols=symbols,
             funding_rate=0.0,
             use_funding=False,
             validation_mode="strict",
-            source_timezone=self.config.metadata.get("source_timezone"),
-            bar_timestamp_semantics="close",
+            source_timezone=source_timezone,
+            bar_timestamp_semantics=semantics,
         )
+        clock_metadata = {}
+        if open_labeled:
+            from .core.market_tape import bind_replay_close_axis
+
+            source_signature = tape.signature
+            tape = bind_replay_close_axis(tape, datetime_index, source_timezone=source_timezone)
+            clock_metadata = {
+                "bar_timestamp_semantics": "close",
+                "fill_replay_clock_normalization_v1": {
+                    "source_bar_timestamp_semantics": "open",
+                    "source_signature": source_signature,
+                    "canonical_close_signature": tape.signature,
+                    "row_order": "unchanged",
+                },
+            }
         contract_sizes = [_scalar_for_symbol(self.config.contract_size, symbol) for symbol in tape.symbols]
         if isinstance(fill_replay, FillReplayTapeV2):
             fill_tape = fill_replay
@@ -3626,6 +3647,7 @@ class QuantBTEndpoint:
         metadata = {
             **dict(self.config.metadata),
             **dict(replay.metadata),
+            **clock_metadata,
             "symbol": tape.symbols[0] if len(tape.symbols) == 1 else None,
             "symbols": list(tape.symbols),
             "phase": "59_linear_accounting_fill_replay_v2",
@@ -6837,6 +6859,11 @@ def _normalize_symbol_data(data, closes, highs, lows, datetime_index, symbols, *
     if closes is None:
         if not isinstance(data, dict):
             raise ValueError("multi-symbol endpoint requires data dict or explicit closes")
+        if preserve_observations:
+            from .core.ohlcv_observations import require_executable_candles
+
+            for symbol in symbols or data:
+                require_executable_candles(data[symbol], source=f"market data for {symbol!r}")
         frames = {s: _standardize_frame(data[s], datetime_index=None) for s in (symbols or data)}
         closes = {s: frame["close"] for s, frame in frames.items()}
         highs = {s: frame.get("high", frame["close"]) for s, frame in frames.items()}

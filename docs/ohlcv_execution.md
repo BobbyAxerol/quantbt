@@ -250,6 +250,21 @@ bound to its timestamp when sorted. Duplicate timestamps and conflicting
 calendars are rejected before execution. A prepared market requires its
 canonical calendar to be ordered on input.
 
+Keep source eligibility columns through candle preparation. Where supplied,
+`observed`, `tradable` and `is_final` must be true, and `synthetic` must be
+false on executable rows. The strict candle tape, chronological events and
+prepared market paths reject a flagged row before matching. A zero-volume
+observed row is still eligible under its declared execution model. If an
+upstream loader removes the flags, QuantBT receives the row as an observation.
+Retain the producer's gap metadata and rebuild prepared data if it came from
+a padded feed.
+
+An explicit `datetime_index` binds positional candle rows. Where the strict
+candle tape already has a timestamp column or a time index, all declared
+clocks must identify the same instants in row order. On an already prepared
+tape, any explicitly supplied funding events must match the sealed event
+times and rates.
+
 Raw frames and prepared order replay accept `funding_rate` with an
 explicit `funding_event_mask`. The event mask uses the exact bar calendar
 and must be shared across instruments. An endpoint rate can supply the

@@ -9,6 +9,8 @@ from numbers import Integral
 
 import numpy as np
 import pandas as pd
+
+from .ohlcv_observations import require_executable_candles
 from .generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT, CHRONOLOGY_CLOCK_SPEC_JSON
 
 
@@ -172,6 +174,7 @@ def chronological_market_frames(data, *, symbols=None, datetime_index=None):
         if missing:
             raise ValueError(f"chronology missing required OHLC columns for {symbol!r}: {sorted(missing)}")
 
+        require_executable_candles(frame, source=f"chronology {symbol!r}")
         item = frame.copy(deep=False)
         item.columns = columns
         clock = next((name for name in ("timestamp", "datetime", "date") if name in columns), None)

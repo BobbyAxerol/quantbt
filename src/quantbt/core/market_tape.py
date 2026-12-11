@@ -8,12 +8,14 @@ explicit validation and a certificate before kernels run.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 from typing import Dict, Optional, Sequence, Union
 
 import numpy as np
 import pandas as pd
+
+from .ohlcv_observations import require_executable_candles
 
 
 SeriesMap = Dict[str, pd.Series]
@@ -102,6 +104,24 @@ def prepare_market_tape(
             raise ValueError(
                 "prepared market tape bar_timestamp_semantics does not match requested semantics"
             )
+        if symbols is not None and tuple(symbols) != data.symbols:
+            raise ValueError("prepared market tape symbols must match the requested order")
+        check_funding = use_funding and (funding_event_timestamps is not None or funding_event_rates is not None)
+        if datetime_index is not None or check_funding:
+            index = pd.to_datetime(data.timestamps_ns, utc=True)
+            if datetime_index is not None:
+                _require_same_clock(index, _strict_index(
+                    datetime_index, name="datetime_index", source_timezone=source_timezone,
+                ))
+            if check_funding:
+                rates, events = _prepare_funding_matrix(
+                    funding_rate=funding_rate, funding_event_timestamps=funding_event_timestamps,
+                    funding_event_rates=funding_event_rates, use_funding=True, symbols=list(data.symbols),
+                    idx=index, missing_funding_policy=missing_funding_policy, source_timezone=source_timezone,
+                )
+                if (not np.array_equal(events, data.funding_event_mask)
+                        or not np.array_equal(rates[events], data.funding_rates[events])):
+                    raise ValueError("explicit funding events conflict with prepared funding")
         return data
 
     frames, symbol_list = _frames_from_inputs(
@@ -219,6 +239,35 @@ def prepare_market_tape(
     )
 
 
+def bind_replay_close_axis(tape: PreparedMarketTape, close_timestamps, *,
+                           source_timezone: Optional[str] = None) -> PreparedMarketTape:
+    """Give an open-labeled tape explicit close boundaries without reordering rows."""
+    if tape.bar_timestamp_semantics != "open":
+        raise ValueError("replay close axis binding requires open-labeled bars")
+    if np.any(tape.funding_event_mask):
+        raise ValueError("open-labeled replay requires funding_replay at the declared close boundaries")
+    close_ns = _strict_index(
+        close_timestamps, name="replay close datetime_index", source_timezone=source_timezone,
+    ).asi8
+    if len(close_ns) != tape.n_bars:
+        raise ValueError("replay close datetime_index must supply one close per source open")
+    open_ns = tape.timestamps_ns
+    if np.any(close_ns <= open_ns) or np.any(open_ns[1:] < close_ns[:-1]):
+        raise ValueError("replay open/close intervals overlap or do not have positive duration")
+    timestamps_ns = np.frombuffer(close_ns.tobytes(), dtype=np.int64)
+    signature = _signature(
+        timestamps_ns, list(tape.symbols), tape.opens, tape.highs, tape.lows, tape.closes, tape.volumes,
+        tape.funding_rates, tape.funding_event_mask.astype(np.float64),
+        metadata=f"validator={_MARKET_TAPE_VALIDATOR_VERSION};bar_timestamp_semantics=close",
+    )
+    certificate = replace(
+        tape.validation_certificate, signature=signature, bar_timestamp_semantics="close",
+        first_timestamp_ns=int(timestamps_ns[0]), last_timestamp_ns=int(timestamps_ns[-1]),
+    )
+    return replace(tape, timestamps_ns=timestamps_ns, bar_timestamp_semantics="close",
+                   signature=signature, validation_certificate=certificate)
+
+
 def _frames_from_inputs(
     *,
     data,
@@ -238,7 +287,8 @@ def _frames_from_inputs(
                 raise ValueError("single DataFrame market tape requires one symbol")
             return {symbol_list[0]: _standard_frame(data, datetime_index, source_timezone=source_timezone)}, symbol_list
         symbol_list = list(symbols or data.keys())
-        return {symbol: _standard_frame(data[symbol], datetime_index=None, source_timezone=source_timezone) for symbol in symbol_list}, symbol_list
+        return {symbol: _standard_frame(data[symbol], datetime_index, source_timezone=source_timezone)
+                for symbol in symbol_list}, symbol_list
 
     if closes is None:
         raise ValueError("closes or data is required")
@@ -290,12 +340,24 @@ def _standard_frame(data: pd.DataFrame, datetime_index=None, *, source_timezone:
             "Volume": "volume",
         }
     )
-    if datetime_index is not None:
-        frame.index = _strict_index(datetime_index, name="datetime_index", source_timezone=source_timezone)
-    elif "timestamp" in frame.columns:
-        frame = frame.set_index(_strict_index(frame["timestamp"], name="timestamp", source_timezone=source_timezone))
+    require_executable_candles(frame, source="strict market tape")
+    positional_index = pd.api.types.is_numeric_dtype(frame.index.dtype)
+    if "timestamp" in frame.columns:
+        source = _strict_index(frame["timestamp"], name="timestamp", source_timezone=source_timezone)
+        if not positional_index:
+            _require_same_clock(source, _strict_index(frame.index, name="source market index",
+                                                     source_timezone=source_timezone))
+    elif datetime_index is None or not positional_index:
+        source = _strict_index(frame.index, name="source market", source_timezone=source_timezone)
     else:
-        frame.index = _strict_index(frame.index, name="data", source_timezone=source_timezone)
+        source = None
+    if datetime_index is not None:
+        explicit = _strict_index(datetime_index, name="datetime_index", source_timezone=source_timezone)
+        if source is not None:
+            _require_same_clock(source, explicit)
+        frame.index = explicit
+    else:
+        frame.index = source
     required = {"open", "high", "low", "close"}
     missing = sorted(required - set(frame.columns))
     if missing:
@@ -305,6 +367,11 @@ def _standard_frame(data: pd.DataFrame, datetime_index=None, *, source_timezone:
     frame = frame[["open", "high", "low", "close", "volume"]].copy()
     frame.index = _strict_index(frame.index, name="data", source_timezone=source_timezone)
     return frame
+
+
+def _require_same_clock(source: pd.DatetimeIndex, explicit: pd.DatetimeIndex) -> None:
+    if not source.equals(explicit):
+        raise ValueError("datetime_index must exactly match the source market calendar")
 
 
 def _strict_index(value, *, name: str, source_timezone: Optional[str] = None, allow_empty: bool = False) -> pd.DatetimeIndex:

@@ -18,6 +18,8 @@ from typing import Mapping, Optional, Sequence
 import numpy as np
 import pandas as pd
 
+from .ohlcv_observations import require_executable_candles
+
 
 MARKET_CALENDAR_V2_SCHEMA = "market-calendar-v2"
 
@@ -664,6 +666,7 @@ def _validate_frame(frame: pd.DataFrame, symbol: str) -> None:
     missing = [name for name in required if name not in lookup]
     if missing:
         raise ValueError(f"market data for {symbol!r} is missing required OHLC columns: {missing}")
+    require_executable_candles(frame, source=f"market data for {symbol!r}")
     ohlc = np.column_stack([pd.to_numeric(frame[lookup[name]], errors="raise").to_numpy(dtype=np.float64) for name in required])
     if not bool(np.isfinite(ohlc).all()):
         raise ValueError(f"market data for {symbol!r} has non-finite observed OHLC")

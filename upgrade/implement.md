@@ -91406,3 +91406,27 @@ Mốc này làm đầu vào P00 cho route map và việc chọn base. Nautilus w
 giữ scope reference target, còn venue/paper/live và quyết định phát hành
 theo evidence riêng. CI và exit P00 giữ trạng thái chờ.
 [Cleanup receipt](../.maturin/next-07/public-endpoint-companion-fixes-007/cleanup.json).
+
+## P0 · Causal Portfolio Execution và đối soát Dynamic Grid
+
+**Goal `qbt-p0-causal-execution-local`.** Đọc guide v1.0, source BB frozen
+và hai gói audit được giao. Chốt khác biệt giữa sửa lỗi engine, sửa binding
+phía alpha và parity venue. Nền so sánh là `v1.3.0`, nền phát triển
+`origin/dev` `0f84d585daf09ae5269f780279e32ace08ac2e38` cùng tree với tag
+1.4.0. Worktree riêng `feat/causal-execution-conformance`. Hosted CI và
+công bố ở trạng thái tạm dừng.
+[Guide chi tiết và exit G0–G5](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md).
+
+| Phase | Exit và owner |
+|---|---|
+| P0-00 · Intake | Hai bản installed exact và hash source/data. Giữ kết quả 21 ca TS, 18 oracle V4 trên fast/audit và ba đối chứng BB. Q121/OMA/MAC ghim route, artifact và clock. |
+| P0-01 · Candle/clock/replay | Q121/OMA chặn nến điền ở đường đã khai báo eligibility, từ chối lịch mâu thuẫn và giữ funding khi dùng prepared. Bind Close tường minh cho FillReplay V2, giữ row/identity và kiểm cả đầu vào sai. |
+| P0-02 · Conditional và accounting | OMA kiểm opt-in OKX với LAST/MARK/INDEX tại placement, tách lệnh mới với stop working. Q121 đối chiếu V4/V5, BAR1M, TIF, ledger fact/rebate, shared account ở route tương ứng. |
+| P0-03 · Installed và debt | Ghim SHA/tree, hai vai trò core với cùng ELF, test/literal oracle, regressions theo scope và cleanup. G4/G5 theo phạm vi có dữ liệu và owner phụ trách, tôn trọng các exit riêng của guide. |
+
+Mỗi debt ghi ID audit, route, owner, tình trạng, nguyên nhân và ca đóng.
+G4 giữ source freeze và cần migration alpha qua clock/session. G5 giữ điều
+kiện về hồ sơ TS, funding và đối chứng đúng profile. Lượt local dùng một
+worker, tối đa 2 GiB tăng thêm, dự phòng 5 GiB và 100.000 inode.
+[Hash đầu vào](../.maturin/causal-execution/intake/input-sha.json)
+· [Đối chứng BB](../.maturin/causal-execution/audits/bb-frozen-witness.json).
