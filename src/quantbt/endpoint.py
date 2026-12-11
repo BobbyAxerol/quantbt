@@ -69,7 +69,8 @@ from .core.fill_replay_v2 import (
     FundingReplayTapeV2,
     run_fill_replay_v2_native,
 )
-from .core.market_tape import PreparedMarketTape, prepare_market_tape
+from .core.market_tape import PreparedMarketTape, _require_same_clock, prepare_market_tape
+from .core.ohlcv_observations import require_executable_candles
 from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
 from .core.preprocessor import PreparedMarketArrays, align_portfolio_prices, slice_prepared_market_arrays, validate_datetime
 from .core.market_calendar_v2 import (
@@ -1178,6 +1179,7 @@ class QuantBTEndpoint:
                 # The caller owns an isolated frame and has already proven the
                 # no-reindex/no-rename contract.  Avoid a second pandas deep
                 # copy before immediately packing immutable native arrays.
+                require_executable_candles(data, source="canonical native-event market")
                 frame = data
             else:
                 frame = _standardize_frame(data, datetime_index=datetime_index)
@@ -3567,6 +3569,8 @@ class QuantBTEndpoint:
             raise NotImplementedError(
                 "fill_replay rust_v2 requires close-timestamp bars or an explicit close datetime_index"
             )
+        if open_labeled and isinstance(data, PreparedMarketTape) and np.any(data.funding_event_mask):
+            raise ValueError("open-labeled replay requires funding_replay at the declared close boundaries")
         source_timezone = self.config.metadata.get("source_timezone")
         tape = prepare_market_tape(
             data=data,
@@ -6859,11 +6863,6 @@ def _normalize_symbol_data(data, closes, highs, lows, datetime_index, symbols, *
     if closes is None:
         if not isinstance(data, dict):
             raise ValueError("multi-symbol endpoint requires data dict or explicit closes")
-        if preserve_observations:
-            from .core.ohlcv_observations import require_executable_candles
-
-            for symbol in symbols or data:
-                require_executable_candles(data[symbol], source=f"market data for {symbol!r}")
         frames = {s: _standardize_frame(data[s], datetime_index=None) for s in (symbols or data)}
         closes = {s: frame["close"] for s, frame in frames.items()}
         highs = {s: frame.get("high", frame["close"]) for s, frame in frames.items()}
@@ -7000,6 +6999,7 @@ def _annotate_orders_for_depth(orders: Sequence[OrderIntent], params: Dict) -> t
 def _standardize_frame(data, datetime_index=None) -> pd.DataFrame:
     if not isinstance(data, pd.DataFrame):
         raise ValueError("data must be a pandas DataFrame")
+    require_executable_candles(data, source="execution market")
     frame = data.copy()
     frame = frame.rename(
         columns={
@@ -7014,9 +7014,17 @@ def _standardize_frame(data, datetime_index=None) -> pd.DataFrame:
         }
     )
     if datetime_index is not None:
-        frame.index = _ensure_utc_index(datetime_index)
+        explicit = _ensure_utc_index(datetime_index).as_unit("ns")
+        if "timestamp" in frame.columns:
+            _require_same_clock(_ensure_utc_index(frame["timestamp"]).as_unit("ns"), explicit)
+        if isinstance(frame.index, pd.DatetimeIndex):
+            _require_same_clock(_ensure_utc_index(frame.index).as_unit("ns"), explicit)
+        frame.index = explicit
     elif "timestamp" in frame.columns:
         frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, errors="coerce")
+        if isinstance(frame.index, pd.DatetimeIndex):
+            _require_same_clock(_ensure_utc_index(frame.index).as_unit("ns"),
+                                _ensure_utc_index(frame["timestamp"]).as_unit("ns"))
         frame = frame.dropna(subset=["timestamp"]).set_index("timestamp")
     else:
         frame.index = _ensure_utc_index(frame.index)

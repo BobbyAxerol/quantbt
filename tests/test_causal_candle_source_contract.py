@@ -97,3 +97,46 @@ def test_prepared_funding_cannot_shadow_a_different_explicit_schedule():
     with pytest.raises(ValueError, match="conflict with prepared funding"):
         prepare_market_tape(data=tape, symbols=[SYMBOL],
                             funding_event_timestamps=INDEX[2:3], funding_event_rates=[.02])
+
+
+@pytest.mark.parametrize("route", ("legacy-orders", "event-v2", "signal", "dca", "nautilus"))
+def test_compatibility_routes_do_not_consume_flagged_market_rows(route):
+    raw = market().assign(synthetic=[False, False, True, False], signal=[0., 0., 1., 0.])
+    if route in ("legacy-orders", "event-v2"):
+        endpoint = (QuantBTEndpoint.orders() if route == "legacy-orders"
+                    else QuantBTEndpoint.event_driven(input_mode="orders", backend="python"))
+        fields = {"order_commands": [OrderCommand(timestamp=INDEX[1], order_id="waiting", symbol=SYMBOL,
+                                                  side=OrderSide.BUY, order_type=OrderType.LIMIT, qty=1., price=95.)]}
+    else:
+        factory = {"signal": QuantBTEndpoint.signal_notional, "dca": QuantBTEndpoint.dca_ladder,
+                   "nautilus": QuantBTEndpoint.nautilus_validation}[route]
+        endpoint = factory()
+        fields = {"signal_col": "signal"}
+    with pytest.raises(ValueError, match="synthetic.*observed FINAL"):
+        endpoint.simulate(data=raw, symbols=[SYMBOL], **fields)
+    assert endpoint.engine is None and endpoint.result is None
+
+
+def test_compatibility_market_calendar_cannot_be_relabelled_by_an_explicit_date_index():
+    endpoint = QuantBTEndpoint.signal_notional()
+    raw = market().assign(signal=[0., 0., 1., 0.])
+    with pytest.raises(ValueError, match="exactly match the source market calendar"):
+        endpoint.simulate(data=raw, signal_col="signal", datetime_index=INDEX - pd.Timedelta("1min"))
+
+
+@pytest.mark.parametrize("backend", ("reference", "numba", "rust"))
+def test_disabling_funding_on_a_prepared_tape_does_not_post_its_sealed_bill(backend):
+    from quantbt import IntrabarIntentTape
+
+    raw = market()
+    prepared = prepare_market_tape(data=raw, symbols=[SYMBOL], funding_event_timestamps=INDEX[2:3],
+                                   funding_event_rates=[.01])
+    intent = IntrabarIntentTape.from_arrays(entry_side=[1, 0, 0, 0], entry_size=[1., 0., 0., 0.])
+    settings = dict(path="OHLC", backend=backend, initial_capital=1000., fee_rate=0., slippage_bps=0.)
+    disabled = QuantBTEndpoint.intrabar_bracket_chronological(**settings, use_funding=False)
+    funded = QuantBTEndpoint.intrabar_bracket_chronological(**settings, use_funding=True)
+    actual = disabled.simulate(data=prepared, symbols=[SYMBOL], intent=intent)
+    observed = funded.simulate(data=prepared, symbols=[SYMBOL], intent=intent)
+    assert actual.funding.sum() == 0. and actual.equity.iloc[-1] == 1000.
+    assert observed.funding.sum() == 1. and observed.equity.iloc[-1] == 999.
+    assert prepared.funding_event_mask.tolist() == [False, False, True, False]

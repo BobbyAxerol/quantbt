@@ -252,8 +252,9 @@ canonical calendar to be ordered on input.
 
 Keep source eligibility columns through candle preparation. Where supplied,
 `observed`, `tradable` and `is_final` must be true, and `synthetic` must be
-false on executable rows. The strict candle tape, chronological events and
-prepared market paths reject a flagged row before matching. A zero-volume
+false on executable rows. The strict candle tape, chronological events,
+prepared markets and compatibility candle routes reject a flagged row before
+matching. A zero-volume
 observed row is still eligible under its declared execution model. If an
 upstream loader removes the flags, QuantBT receives the row as an observation.
 Retain the producer's gap metadata and rebuild prepared data if it came from
@@ -263,7 +264,8 @@ An explicit `datetime_index` binds positional candle rows. Where the strict
 candle tape already has a timestamp column or a time index, all declared
 clocks must identify the same instants in row order. On an already prepared
 tape, any explicitly supplied funding events must match the sealed event
-times and rates.
+times and rates. A run that sets `use_funding=False` uses an immutable
+funding-disabled view, including when the prepared tape has a settled schedule.
 
 Raw frames and prepared order replay accept `funding_rate` with an
 explicit `funding_event_mask`. The event mask uses the exact bar calendar

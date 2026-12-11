@@ -122,6 +122,12 @@ def prepare_market_tape(
                 if (not np.array_equal(events, data.funding_event_mask)
                         or not np.array_equal(rates[events], data.funding_rates[events])):
                     raise ValueError("explicit funding events conflict with prepared funding")
+        if not use_funding and (np.any(data.funding_event_mask) or np.any(data.funding_rates)):
+            rates = np.zeros_like(data.funding_rates)
+            mask = np.zeros_like(data.funding_event_mask)
+            rates.setflags(write=False)
+            mask.setflags(write=False)
+            return _bind_market_tape(data, data.timestamps_ns, timestamp_semantics, rates, mask)
         return data
 
     frames, symbol_list = _frames_from_inputs(
@@ -255,16 +261,21 @@ def bind_replay_close_axis(tape: PreparedMarketTape, close_timestamps, *,
     if np.any(close_ns <= open_ns) or np.any(open_ns[1:] < close_ns[:-1]):
         raise ValueError("replay open/close intervals overlap or do not have positive duration")
     timestamps_ns = np.frombuffer(close_ns.tobytes(), dtype=np.int64)
+    return _bind_market_tape(tape, timestamps_ns, "close", tape.funding_rates, tape.funding_event_mask)
+
+
+def _bind_market_tape(tape, timestamps_ns, semantics, rates, mask):
     signature = _signature(
         timestamps_ns, list(tape.symbols), tape.opens, tape.highs, tape.lows, tape.closes, tape.volumes,
-        tape.funding_rates, tape.funding_event_mask.astype(np.float64),
-        metadata=f"validator={_MARKET_TAPE_VALIDATOR_VERSION};bar_timestamp_semantics=close",
+        rates, mask.astype(np.float64),
+        metadata=f"validator={_MARKET_TAPE_VALIDATOR_VERSION};bar_timestamp_semantics={semantics}",
     )
     certificate = replace(
-        tape.validation_certificate, signature=signature, bar_timestamp_semantics="close",
+        tape.validation_certificate, signature=signature, bar_timestamp_semantics=semantics,
         first_timestamp_ns=int(timestamps_ns[0]), last_timestamp_ns=int(timestamps_ns[-1]),
     )
-    return replace(tape, timestamps_ns=timestamps_ns, bar_timestamp_semantics="close",
+    return replace(tape, timestamps_ns=timestamps_ns, bar_timestamp_semantics=semantics,
+                   funding_rates=rates, funding_event_mask=mask,
                    signature=signature, validation_certificate=certificate)
 
 
