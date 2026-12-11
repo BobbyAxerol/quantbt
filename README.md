@@ -49,6 +49,9 @@ Portfolio targets do not execute conditional orders, and default legacy static
 DCA exits do not automatically cancel pending safety orders. QuantBT exposes
 warnings, input refusals and report assumptions. Keep the selected execution
 model and declared price path with the result.
+Use the [execution validation checklist](docs/execution_validation.md) to
+design alpha inputs, test minute-level assumptions and compare observed
+order receipts before interpreting backtest results.
 
 ### APF Evidence And Returns
 

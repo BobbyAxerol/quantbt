@@ -2,6 +2,15 @@
 
 All notable changes to `quantbt-engine` are documented here.
 
+## Unreleased
+
+- Document endpoint selection, causal minute inputs, path ambiguity, reserve
+  and order-effect assumptions, with a read-only normalized Paper/venue
+  receipt comparison. [Execution validation](docs/execution_validation.md)
+- Attribute paid funding revisions and actual native maintenance fills to
+  virtual sleeves of a linear quote NET cohort using native clocks and postings.
+  [Scope and checkpoint](docs/alpha_portfolio.md#allocate-virtual-targets-on-one-instrument)
+
 ## [1.4.0]
 
 ### Core 1.4.0 / Native 0.4.6

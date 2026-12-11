@@ -60,6 +60,9 @@
   minute data is available. Keep the parent signal and execution-minute sources
   separate. Label the modeled path and use registered OHLC and OLHC scenarios
   when their order could change the result. See [BAR1M route selection](docs/ohlcv_execution.md#when-to-use-bar1m).
+- When binding a new alpha or comparing Paper/venue execution, follow the
+  [execution validation checklist](docs/execution_validation.md) for data
+  availability, order effects, actual quantities and account reconciliation.
 
 ## Shared Architecture And Future WFO Methodology
 

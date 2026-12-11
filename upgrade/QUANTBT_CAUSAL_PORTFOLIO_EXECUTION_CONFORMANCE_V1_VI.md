@@ -50,7 +50,7 @@ Chạy nguyên script ngoài thu **21 ca** trên hai bản cài. Giá trị theo
 | **G0 · Freeze** | **PASS_SCOPED.** Hash đầu vào, baseline và ứng viên, exact wheel/ELF, import origin, kết quả external nguyên trạng và bản chuẩn hóa đã lưu. Mốc lịch sử đủ kỳ tiếp tục theo G4. |
 | **G1 · Clock và causal prefix** | **LOCAL_PASS_SCOPED.** BB mới đạt S01/E04 trên dữ liệu cutoff và hàm tín hiệu frozen. F01 đạt reference/Numba/Rust. `FillReplayV2` nhận Close tường minh cho market gắn nhãn Open, giữ thứ tự/identity và từ chối interval chồng lấn hoặc lịch mâu thuẫn. Producer của mỗi tape tĩnh vẫn cần chứng cứ cutoff riêng. |
 | **G2 · Lifecycle** | **LOCAL_PASS_SCOPED.** E01–E06, dual touch, trailing, GTC/IOC/FOK, post-only và order ownership qua ca public đã khai báo. Timeout parent và child của BB dùng lượng khớp được nhận, cả qua cold restore. Đã kiểm thêm entry/protection trước và sau touch trên appended bar. R02–R04 external lifecycle cần sequence và effect theo G5. |
-| **G3 · Capital và ledger** | **LOCAL_PASS_SCOPED.** Shared account trên instrument rời giữ ledger hiện có. Actor N01/N02 hỗ trợ nhiều alpha virtual trên **một** instrument, một vị thế NETTING và ledger native, có internal transfer, partial receipts và netting qua checkpoint. Quyền dùng trùng mã giữa các actor `alpha_portfolio` độc lập và attribution funding/liquidation theo sleeve vẫn mở. |
+| **G3 · Capital và ledger** | **LOCAL_PASS_SCOPED.** Shared account trên instrument rời giữ ledger hiện có. Actor N01/N02 hỗ trợ nhiều alpha virtual trên **một** instrument, một vị thế NETTING và ledger native, có internal transfer, funding, liquidation, partial receipts và netting qua checkpoint. Quyền dùng trùng mã giữa các actor `alpha_portfolio` độc lập tiếp tục theo hợp đồng phân bổ chung. |
 | **G4 · Rerun alpha** | **OPEN.** S01/E01/E04 đã sửa trên BB native intents và đạt oracle. Owner alpha cần replay đủ kỳ và kiểm các preset theo H01/H02, với manifest point-in-time, phí/funding/risk cùng profile và phạm vi holdout được ghi nhận. |
 | **G5 · Venue** | **OPEN.** Có preflight OKX net cross, total/leaves theo OKX/Binance, đọc ACK từng leg, các fixture venue và đối chiếu tóm tắt Paper. Owner TS và venue/data cần bản ghi theo instrument/profile và clock cho A06/A09/A10/A13/A14/A16. So on-wire request, revision, effect, fill, liquidity/fee, funding, ledger và reconnect cho Standalone và Tier-2. Nautilus bao phủ giá/path và thanh khoản trong fixture đã kiểm. |
 
@@ -113,5 +113,40 @@ Lịch 1m, cơ hội khớp và data HMD/venue cần riêng cho lần replay tà
 G5 còn cần export gốc có channel, exact revision, economics và receipt của
 từng order/fill, fee, balance, funding, trạng thái reconnect và provenance
 profile. Chứng nhận live/paper cần so đúng quyền khớp, margin và posting trên
-cùng input. Native transfer dùng giá tham chiếu khai báo. Funding và thanh
-lý theo từng virtual sleeve cùng instrument còn điều kiện nghiệm thu riêng.
+cùng input. Native transfer dùng giá tham chiếu khai báo. Phạm vi funding
+và thanh lý theo virtual sleeve nằm ở phần audit tiếp theo.
+
+## Audit Execution Trust · đối chiếu X01–X10
+
+Biên bản ngày 2026-12-11 mô tả release 1.3.0 trên CPython 3.13.5 với
+dependency lệch dải. Lượt này dùng baseline CPython 3.12 với tổ hợp đã ghim,
+test từ hai core wheel của ứng viên và ELF dùng chung. Dùng audit để chọn
+đối chứng; mỗi claim đi theo route/owner hiện tại và bằng chứng tương ứng.
+Sổ C0–C7 nằm trong [unified plan](implement.md#p0--audit-execution-trust-và-đóng-nợ-g4g5).
+
+| ID | Nơi kiểm và giới hạn |
+|---|---|
+| X01 · Multiplier | `NativePortfolioBackend._scale_target_units` và `scale_signal_notional_matrix` nhận contract sizes. Kiểm cả hai alias, năm multiplier, long/short, direct/prepared/legacy và binding WFO qua roster đã có. |
+| X02 · ID | `FillReplayTapeV2.from_frame` dùng số nguyên/text chính xác. Kiểm biên `2^53`, uint64, từ chối float mơ hồ và đối chiếu typed/native receipts. ID order và trade được giữ theo hai vai trò. Hai cohort Demo nguyên bản trong báo cáo cần artifact riêng để tái chạy. |
+| X03/X08 · Clock | Market tape tách funding rỗng đã khai báo, thiếu và tắt. `FillReplayV2` binding `datetime_index` đóng tường minh cho dữ liệu gắn nhãn Open. Guard minute chặn nến synthetic hoặc thiếu điều kiện trước matcher. |
+| X04/X05 · Reserve, role và lifecycle | Native V2 gross/model để kiểm pending, release, phí, partial, OCO/TP/SL, STP và amendment. Adapter OKX preflight và effect theo receipt có oracle riêng. Các route OHLC V4/V5 giữ scope priority/capacity mô hình đã khai báo. |
+| X06/X09 · Neutral và report | Kiểm neutral sau round, legacy/native và WFO/direct/prepared theo policy của route. Kiểm tài khoản qua fields có nguồn, gồm fees/funding và vị thế; report phải để rõ unavailable nếu profile thiếu capture. Bảng 274 ca và 37 hàng field gap cần pack có từng row để đối chiếu lại theo cùng manifest. |
+| X07 · BB và Dynamic Grid | BB có adapter causal. Dynamic Grid frozen ghi các ca partial exit 10 → 3, râu trước entry, cặp bảo vệ bị từ chối, warmup macro 720h, nến stale, fixing và cap mark. Khi tích hợp, alpha owner bind phần tồn `7` vào receipt của lệnh giảm, lưu trạng thái khi bảo vệ bị từ chối, đợi warmup thật và lấy reserve/mark từ native. Guard và fixture engine bao phủ từng hành vi trong scope. Chạy lại producer DG trên một account/session với source đã ghim trước khi đổi claim chiến lược. |
+| X10 · Evidence | Ghim HMD snapshot qua SDK, so market data và cash fact theo đúng profile. Dùng [receipt comparator](../tools/compare_execution_receipts.py) để thử cả ca khớp, thiếu reconnect, sai ID, cùng NAV nhưng lệch fill/fee và receipt đến muộn. Chạy Nautilus có dependency trên phần semantics đã binding. |
+
+Attribution bổ sung đi qua cùng native ledger của N01/N02. Trong ca một
+native net `+80` từ `+120/−80/+40` virtual, bill `−8` phân `−12/+8/−4` theo
+fixing. Khi native liquidation bán `32 @82`, hai sleeve cùng dấu giảm
+`24/8` và mỗi sleeve nhận một đơn vị phí. Native thực hiện giảm, định giá,
+ghi cash và tính phí. Allocation chỉ đọc các khoản đó và dùng đúng
+dispatch để gắn eligibility. Sau full close, các sleeve có thể giữ hai
+phần virtual đối ứng có tổng 0. Dừng cấp target mới nếu mandate đã đến
+và còn thiếu terminal receipt. [Quy tắc và usage](../docs/alpha_portfolio.md#allocate-virtual-targets-on-one-instrument).
+
+G4 yêu cầu replay trên cửa sổ đầy đủ với lịch listing/instrument, mark,
+fee, nguồn liquidity và funding đầy đủ theo profile. Nến thật + dung
+lượng khớp giả lập chỉ xác minh cơ chế. Các khoảng dùng funding proxy
+trong frozen report phải mang provenance mô hình khi đối chiếu. G5 yêu
+cầu source lifecycle đúng account/profile và snapshot reconnect. Lưu
+riêng báo cáo tổng hợp và exact source receipts để việc đọc lại cash
+không gán quyền khớp ngoài phạm vi. [Hướng dẫn cho alpha và TS](../docs/execution_validation.md).

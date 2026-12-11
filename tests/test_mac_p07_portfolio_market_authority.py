@@ -120,6 +120,20 @@ def test_portfolio_uses_instrument_multiplier_unless_explicitly_overridden(route
 
 
 @pytest.mark.parametrize("route", ["direct", "prepared", "legacy"])
+@pytest.mark.parametrize("sizing", ["signal_notional", "signal"])
+@pytest.mark.parametrize("multiplier", [.01, .1, 2., 10., 100.])
+def test_trust_audit_multiplier_scale_preserves_signed_notional(route, sizing, multiplier):
+    index = _calendar()
+    spec = {symbol: InstrumentSpec(symbol, contract_size=multiplier) for symbol in ("L", "S")}
+    data = {"L": _market(index, [100., 100., 101., 101.]),
+            "S": _market(index, [100., 100., 99., 99.])}
+    target = pd.DataFrame({"L": [0., 1., 1., 0.], "S": [0., -1., -1., 0.]}, index=index)
+    result = _run(data, target, route, hedge_type=sizing, alloc_per_trade=100., initial_capital=2000., instruments=spec)
+    np.testing.assert_allclose(result.positions.iloc[1], [1. / multiplier, -1. / multiplier], rtol=0, atol=1e-12)
+    assert result.equity.iloc[-1] == pytest.approx(2002., rel=0, abs=1e-10)
+
+
+@pytest.mark.parametrize("route", ["direct", "prepared", "legacy"])
 @pytest.mark.parametrize("has_spec,expected_a", [(False, 1.), (True, .1)])
 def test_stock_portfolio_keeps_default_multiplier_for_unconfigured_symbol(route, has_spec, expected_a):
     index = _calendar()

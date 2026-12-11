@@ -6,6 +6,7 @@ from hashlib import sha256
 from ..contracts._shared import ContractError, canonical_json, require_identifier, strict_json, timestamp_ns
 from ..contracts.numeric import checked_count
 from ..core.order_execution import OrderExecutionCommand
+from .netted_risk_attribution import NettedFillAllocationV1, funding_and_closeout_attribution, split_counts
 from .order_feedback import received_order_reports
 
 
@@ -47,6 +48,7 @@ class InternalLotTransferV1:
     lots: int
     price_ticks: int
     decision_at: int
+    decision_event_id: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -85,10 +87,27 @@ class NettedAlphaIntentsV1:
                 or orders.package_bundle is not None or orders.recorded_reports or orders.definition_events):
             raise ValueError("bind a static native linear definition and explicit target cohort")
         self._instrument = binding.instrument
+        if sum(row.instrument == self._instrument and row.kind == "position" for row in orders.instruments) != 1:
+            raise ValueError("bind exactly one order symbol to the netted native instrument")
         definition = component.instruments[self._instrument]
         if definition.product != "linear" or definition.settlement != 0:
             raise ValueError("virtual allocation uses one linear quote-settled physical position")
         self._base = self._next = checked_count(first_order_id)
+        self._request = financial_request
+        events = () if component.carry_bundle is None else component.carry_bundle.events
+        self._maintenance = self._bind_maintenance(events)
+        fixings = {row.event_id for row in events if row.kind == "funding_entitlement"
+                   and row.payload[:2] == (self._account, self._instrument)}
+        payments = {row.event_id: row for row in events if row.kind == "funding_payment" and row.payload[0] in fixings}
+        declared_wakes = set(orders.decision_times)
+        if self._maintenance:
+            declared_wakes.update(row.received_at for row in payments.values() if row.received_at is not None)
+            declared_wakes.update(row.received_at for row in events if row.kind == "funding_correction"
+                                  and row.payload[0] in payments and row.received_at is not None)
+        self._retain_lots = bool(self._maintenance or fixings)
+        self._allocations = {}
+        self._risk_interrupted = False
+        self._maintenance_terminal = set()
         if any(row.command.symbol == self._symbol or row.command.order_id >= self._base
                or row.command.command_id >= self._base for row in orders.scheduled_commands):
             raise ValueError("scheduled commands overlap the netting symbol or order namespace")
@@ -99,10 +118,11 @@ class NettedAlphaIntentsV1:
         self._owners = tuple(sorted(opening))
         if not self._owners:
             raise ValueError("netting requires owners")
+        self._opening = {owner: checked_count(opening[owner]) for owner in self._owners}
         self._books = {}
         for owner in self._owners:
             require_identifier(owner, "owner")
-            lots = checked_count(opening[owner])
+            lots = self._opening[owner]
             self._books[owner] = NettedOwnerLotsV1(lots, -lots * opening_mark, 0)
         physical_opening = sum(row[2] for row in component.opening_positions
                                if row[:2] == (self._account, self._instrument))
@@ -113,7 +133,7 @@ class NettedAlphaIntentsV1:
         for batch in self._schedules:
             if type(batch) is not NettedTargetBatchV1:
                 raise TypeError("exact NettedTargetBatchV1 required")
-            if (batch.decision_at in self._at or batch.decision_at not in orders.decision_times
+            if (batch.decision_at in self._at or batch.decision_at not in declared_wakes
                     or set(dict(batch.targets)) != set(self._owners)):
                 raise ValueError("each native decision must identify every bound virtual book")
             if sum(abs(lots) for _, lots in batch.targets) > self._cap:
@@ -126,6 +146,7 @@ class NettedAlphaIntentsV1:
             "instrument": asdict(binding), "product": asdict(definition), "opening": opening,
             "opening_mark": opening_mark, "gross_cap": self._cap,
             "batches": [asdict(row) for row in self._schedules], "first_order_id": first_order_id,
+            **({"risk_attribution": [asdict(event) for event in events]} if self._retain_lots else {}),
         }).encode("ascii")).hexdigest()
         self._completed = set()
         self._batch = None
@@ -144,6 +165,34 @@ class NettedAlphaIntentsV1:
     def internal_transfers(self):
         return tuple(self._transfers)
 
+    @property
+    def outstanding_target_times(self):
+        """Target slots that have yet to reach a native terminal disposition."""
+        return tuple(sorted(self._at.keys() - self._completed))
+
+    def _bind_maintenance(self, events):
+        from ..core.order_maintenance import BAR1M_DETECTION_KIND, KIND, validate_maintenance_check
+
+        mandates = {}
+        for event in events:
+            if event.kind not in (KIND, BAR1M_DETECTION_KIND) or event.payload[:2] != (self._account, self._symbol):
+                continue
+            validate_maintenance_check(event)
+            _, _, order, _, command, _, _ = event.payload[:7]
+            existing = mandates.setdefault(order, (command, event.economic_at))
+            if max(order, command) >= self._base or existing[0] != command:
+                raise ValueError("maintenance uses its own order and command IDs below the actor namespace")
+            mandates[order] = (command, min(existing[1], event.economic_at))
+        return mandates
+
+    def financial_attribution(self, result):
+        """Project received virtual ownership onto the exact completed native audit."""
+        if not self._retain_lots:
+            raise ValueError("financial attribution requires a bound funding or maintenance source")
+        return funding_and_closeout_attribution(self._request, result, account=self._account,
+            instrument=self._instrument, opening=self._opening, closing=self.accounts,
+            fills=tuple(self._allocations.values()), transfers=self.internal_transfers)
+
     def _post(self, owner, signed_lots, price, fee=0):
         row = self._books[owner]
         self._books[owner] = NettedOwnerLotsV1(
@@ -152,7 +201,7 @@ class NettedAlphaIntentsV1:
             checked_count(row.quote_fee_counts + fee),
         )
 
-    def _plan(self, batch):
+    def _plan(self, batch, decision_event_id):
         targets = dict(batch.targets)
         pending = {owner: checked_count(targets[owner] - self._books[owner].lots) for owner in self._owners}
         positions = {owner: self._books[owner].lots for owner in self._owners}
@@ -167,7 +216,8 @@ class NettedAlphaIntentsV1:
             pending[seller] += amount
             positions[buyer] += amount
             positions[seller] -= amount
-            transfers.append(InternalLotTransferV1(seller, buyer, amount, batch.reference_ticks, batch.decision_at))
+            transfers.append(InternalLotTransferV1(seller, buyer, amount, batch.reference_ticks, batch.decision_at,
+                                                   decision_event_id if self._retain_lots else None))
             buy_idx += int(pending[buyer] == 0)
             sell_idx += int(pending[seller] == 0)
         gross = sum(map(abs, positions.values()))
@@ -183,64 +233,107 @@ class NettedAlphaIntentsV1:
         self._transfers.extend(transfers)
         self._batch, self._pending = batch.decision_at, pending
 
-    def _apply_fill(self, report, side, remaining):
-        quantity, price = report.fill_delta, report.fill_price_ticks
-        if not 0 < quantity <= remaining or price is None or any(asset != 0 for asset, _ in report.fees):
+    def _book_fill(self, order, report, side, portions, *, forced=False):
+        quantity, price, fee = report.fill_delta, report.fill_price_ticks, sum(value for _, value in report.fees)
+        if (report.account != self._account or report.symbol != self._symbol or report.side != side
+                or side not in (-1, 1) or not quantity or price is None or any(asset != 0 for asset, _ in report.fees)
+                or any(lots < 0 for _, lots in portions) or sum(lots for _, lots in portions) != quantity):
             raise ContractError("NETTING_RECEIPT_MISMATCH", "report", "fill or fee cannot be attributed to the declared child")
-        fee = sum(value for _, value in report.fees)
-        if any(side * lots < 0 for lots in self._pending.values()) or sum(abs(lots) for lots in self._pending.values()) < quantity:
+        allocated = tuple((owner, side * lots, count) for (owner, lots), (_, count) in zip(
+            portions, split_counts(fee, portions, quantity), strict=True) if lots)
+        for owner, lots, count in allocated:
+            self._post(owner, lots, price, count)
+        if self._retain_lots:
+            self._allocations[report.report_id] = NettedFillAllocationV1(
+                report.report_id, order, report.economic_at, report.available_at, report.received_at,
+                price, allocated, forced)
+        return allocated
+
+    def _apply_fill(self, order, report, side, remaining):
+        quantity = report.fill_delta
+        if not 0 < quantity <= remaining or any(side * lots < 0 for lots in self._pending.values()):
             raise ContractError("NETTING_RECEIPT_MISMATCH", "report", "fill exceeds its same-side allocation")
         allocated = 0
+        portions = []
         for owner, pending in self._pending.items():
             portion = min(quantity - allocated, side * pending)
-            if portion == 0:
-                continue
-            before = allocated
             allocated += portion
-            fee_portion = int(Fraction(fee * allocated, quantity)) - int(Fraction(fee * before, quantity))
-            self._post(owner, side * portion, price, fee_portion)
-            self._pending[owner] -= side * portion
-            if allocated == quantity:
-                break
-        if allocated != quantity:
-            raise ContractError("NETTING_RECEIPT_MISMATCH", "report", "fill exceeds the unallocated virtual delta")
+            portions.append((owner, portion))
+        for owner, lots, _ in self._book_fill(order, report, side, tuple(portions)):
+            self._pending[owner] -= lots
         self._filled += quantity
+
+    def _apply_maintenance(self, order, report):
+        # A transfer after an unseen closeout can consume another sleeve's
+        # inventory. Refuse that ambiguous ownership instead of rewriting it.
+        if any(row.decision_at >= report.economic_at for row in self._transfers):
+            raise ContractError("NETTING_LATE_MAINTENANCE", "report", "closeout overlaps a virtual transfer")
+        side = report.side
+        physical = sum(row.lots for row in self._books.values())
+        if (report.command_id != self._maintenance[order][0] or side not in (-1, 1)
+                or not 0 < report.fill_delta <= -side * physical):
+            raise ContractError("NETTING_MAINTENANCE_MISMATCH", "report", "closeout must reduce actual net exposure")
+        eligible = tuple((owner, max(0, -side * row.lots)) for owner, row in self._books.items())
+        allocated = split_counts(report.fill_delta, eligible, sum(lots for _, lots in eligible))
+        self._book_fill(order, report, side, allocated, forced=True)
+        self._risk_interrupted = self._batch is not None
 
     def _complete(self):
         self._completed.add(self._batch)
         self._batch, self._pending = None, {}
 
-    def _sync(self, view):
+    def _sync(self, reports):
         order, side, requested, reducing = self._outstanding
-        reports = received_order_reports(view, (order,), include_fees=True)[order]
-        for report in reports:
-            if report.kind == "Corrected":
-                raise ContractError("NETTING_CORRECTION_REQUIRED", "report", "reconcile corrected virtual allocations")
-            if report.kind == "Filled" and report.fill_delta and report.report_id not in self._receipts:
-                self._apply_fill(report, side, requested - self._filled)
-                self._receipts.add(report.report_id)
         last = max(reports, key=lambda item: item.report_id, default=None)
         if last is None or not (last.terminal or last.kind == "Rejected"):
             return False
         if last.kind != "Rejected" and last.filled != self._filled:
             return False
         self._outstanding = None
-        if not reducing or self._filled < requested:
+        if not reducing or self._filled < requested or self._risk_interrupted:
             self._complete()
         return True
 
+    def _receive(self, view):
+        outstanding = self._outstanding
+        order_ids = tuple(self._maintenance) + (() if outstanding is None else (outstanding[0],))
+        reports = received_order_reports(view, order_ids, include_fees=True)
+        timeline = sorted((report.report_id, order, report) for order, rows in reports.items() for report in rows)
+        for key, order, report in timeline:
+            if report.kind == "Corrected":
+                raise ContractError("NETTING_CORRECTION_REQUIRED", "report", "reconcile corrected virtual allocations")
+            if order in self._maintenance and (report.terminal or report.kind == "Rejected"):
+                self._maintenance_terminal.add(order)
+            if report.kind != "Filled" or not report.fill_delta or key in self._allocations or key in self._receipts:
+                continue
+            if order in self._maintenance:
+                self._apply_maintenance(order, report)
+            else:
+                _, side, requested, _ = outstanding
+                self._apply_fill(order, report, side, requested - self._filled)
+                self._receipts.add(key)
+        return outstanding is None or self._sync(reports[outstanding[0]])
+
     def on_order_event(self, context):
         """Submit a physical delta only after observing its predecessor's effect."""
-        if self._outstanding is not None and not self._sync(context.observations):
+        if not self._receive(context.observations):
             return
         physical = context.known_position_count(self._account, self._instrument)
         if physical != sum(row.lots for row in self._books.values()):
             raise ContractError("NETTING_POSITION_MISMATCH", "position", "native inventory differs from allocated actual lots")
+        if self._risk_interrupted:
+            if self._batch is not None:
+                self._complete()
+            self._risk_interrupted = False
+            return
         if self._batch is None:
             batch = self._at.get(context.received_at)
             if batch is None or batch.decision_at in self._completed:
                 return
-            self._plan(batch)
+            if any(due <= context.received_at and order not in self._maintenance_terminal
+                   for order, (_, due) in self._maintenance.items()):
+                return
+            self._plan(batch, context.observations.event_id)
         batch = self._at[self._batch]
         delta = sum(self._pending.values())
         if not delta or context.received_at >= batch.expires_at:
@@ -266,6 +359,9 @@ class NettedAlphaIntentsV1:
             "transfers": [asdict(row) for row in self._transfers],
             "outstanding": self._outstanding, "filled": self._filled, "receipts": sorted(self._receipts),
             "completed": sorted(self._completed), "batch": self._batch, "pending": self._pending,
+            **({"allocations": [asdict(row) for row in self._allocations.values()],
+                "risk_interrupted": self._risk_interrupted,
+                "maintenance_terminal": sorted(self._maintenance_terminal)} if self._retain_lots else {}),
         }).encode("ascii")
 
     def restore_state(self, packet):
@@ -277,6 +373,16 @@ class NettedAlphaIntentsV1:
         self._books = {owner: NettedOwnerLotsV1(**data["books"][owner]) for owner in self._owners}
         self._transfers = [InternalLotTransferV1(**row) for row in data["transfers"]]
         self._outstanding = data["outstanding"]
+        if self._retain_lots:
+            restored = tuple(NettedFillAllocationV1(**(row | {"portions":tuple(map(tuple, row["portions"])),
+                "realized_quote_counts":tuple(map(tuple, row["realized_quote_counts"]))}))
+                             for row in data["allocations"])
+            self._allocations = {row.report_id: row for row in restored}
+            self._risk_interrupted = data["risk_interrupted"]
+            self._maintenance_terminal = set(data["maintenance_terminal"])
+            if (len(self._allocations) != len(restored) or type(self._risk_interrupted) is not bool
+                    or self._maintenance_terminal - self._maintenance.keys()):
+                raise ContractError("NETTING_CHECKPOINT_MISMATCH", "checkpoint", "invalid retained allocation state")
         self._receipts, self._completed = set(data["receipts"]), set(data["completed"])
         self._next, self._filled, self._batch = data["next"], data["filled"], data["batch"]
         self._pending = {owner: data["pending"][owner] for owner in self._owners if owner in data["pending"]}

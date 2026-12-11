@@ -11,7 +11,11 @@ class ReceivedOrderReport:
     revision_id: int
     kind: str
     economic_at: int
+    available_at: int
     received_at: int
+    account: int | None
+    symbol: int | None
+    side: int | None
     filled: int | None
     working: int | None
     fill_delta: int
@@ -37,10 +41,14 @@ def received_order_reports(view, order_ids, *, include_fees=False):
                                         view.received_report_fee_counts, strict=True):
             fees.setdefault(int(key), []).append((int(currency), int(count)))
     kinds = dict(dict(view.enum_schema)["report_kind"])
-    for ids, codes, times, lots, valid, delta, price, price_valid in zip(
+    for ids, codes, times, keys, keys_valid, side, side_valid, lots, valid, delta, price, price_valid in zip(
         view.received_report_ids.reshape(-1, 6),
         view.received_report_codes.reshape(-1, 2),
         view.received_report_times.reshape(-1, 3),
+        view.received_report_keys.reshape(-1, 2),
+        view.received_report_keys_valid.reshape(-1, 2),
+        view.received_report_sides,
+        view.received_report_sides_valid,
         view.received_report_quantities.reshape(-1, 5),
         view.received_report_quantities_valid.reshape(-1, 5),
         view.received_report_fill_delta_lots,
@@ -55,7 +63,9 @@ def received_order_reports(view, order_ids, *, include_fees=False):
         if not economic_at <= available_at <= received_at <= view.received_at:
             raise ContractError("INVALID_NATIVE_RECEIPT", "frontier", "order report clock exceeds receipt cutoff")
         reports[order_id].append(ReceivedOrderReport(
-            report_id, command_id, revision_id, kinds[int(codes[0])], economic_at, received_at,
+            report_id, command_id, revision_id, kinds[int(codes[0])], economic_at, available_at, received_at,
+            int(keys[1]) if keys_valid[1] else None, int(keys[0]) if keys_valid[0] else None,
+            int(side) if side_valid else None,
             int(lots[1]) if valid[1] else None, int(lots[2]) if valid[2] else None,
             int(delta), int(price) if price_valid else None, tuple(fees.get(report_id, ())),
         ))

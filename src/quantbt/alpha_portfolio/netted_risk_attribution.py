@@ -1,0 +1,220 @@
+"""Attribute existing native payments and maintenance fills to virtual sleeves."""
+
+from collections import defaultdict
+from dataclasses import dataclass, replace
+from fractions import Fraction
+
+from ..core.financial_actual_clock import collect_actual_clock
+from ..core.financial_execution_binding import executed_financial_binding, prepare_financial_binding
+from ..core.financial_funding_dispatch import FundingDispatch
+from ..core.financial_outcome_pages import collect_financial_audit_pages
+from ..core.financial_transport import financial_component
+from ..core.outcome_source import OutcomeInvalid, OutcomeUnavailable
+
+
+def split_counts(count, weights, total):
+    """Prefix rounding preserves the source total, also for signed offsets."""
+    if sum(weight for _, weight in weights) != total or (not total and count):
+        raise OutcomeInvalid("allocation weights do not match the native source count")
+    cumulative, last = 0, 0
+    output = []
+    for owner, weight in weights:
+        cumulative += weight
+        allocated = int(Fraction(count * cumulative, total)) if total else 0
+        output.append((owner, allocated - last))
+        last = allocated
+    return tuple(output)
+
+
+@dataclass(frozen=True, slots=True)
+class NettedFillAllocationV1:
+    report_id: int
+    order_id: int
+    economic_at: int
+    available_at: int
+    received_at: int
+    price_ticks: int
+    portions: tuple[tuple[str, int, int], ...]
+    forced: bool
+    realized_quote_counts: tuple[tuple[str, int], ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class NettedFundingAllocationV1:
+    payment_id: int
+    entitlement_id: int
+    fixing_at: int
+    economic_at: int
+    received_at: int
+    revision: int
+    entitled_lots: tuple[tuple[str, int], ...]
+    amount_counts: tuple[tuple[str, int], ...]
+    fee_counts: tuple[tuple[str, int], ...]
+
+
+@dataclass(frozen=True, slots=True)
+class NettedRiskAttributionV1:
+    execution_identity: str
+    audit_identity: str
+    clock_identity: str
+    funding: tuple[NettedFundingAllocationV1, ...]
+    liquidation_fills: tuple[NettedFillAllocationV1, ...]
+
+
+def _audit(result, request):
+    binding = executed_financial_binding(result.metadata)
+    planned = prepare_financial_binding(request)
+    if binding is None or planned is None:
+        raise OutcomeUnavailable("netted attribution requires a completed native audit")
+    binding.validate_native(result.native)
+    if (binding.request.request_identity, binding.request.transport_identity) != (
+        planned.request_identity, planned.transport_identity,
+    ):
+        raise OutcomeInvalid("native audit does not bind the netted request")
+    header = result.financial_audit_metadata()
+    if header["financial_status"] != "COMPLETE" or header["groups"]["carry_package"]["status"] != "COMPLETE":
+        raise OutcomeUnavailable("netted attribution needs complete native financial and carry pages")
+    pages = collect_financial_audit_pages(header, result.financial_audit_page,
+        maximum_pages=1024, maximum_rows=200_000, maximum_bytes=4 * 1024**2)
+    clock = collect_actual_clock(result.native, binding)
+    if clock is None:
+        raise OutcomeUnavailable("netted attribution requires the native dispatch sidecar")
+    clock.bind_pages(pages)
+    return binding.result_identity, pages, clock
+
+
+def _native_movements(pages, clock, fills, transfers, *, account, instrument, price_quantum):
+    known = {row.report_id: row for row in fills}
+    links = {row["operation_id"]: (row["order_id"], row["report_id"])
+             for row in pages.rows("carry.execution_links") if row["operation_id"] is not None}
+    fees = defaultdict(list)
+    for row in pages.rows("account.fees"):
+        fees[row["operation_row"]].append((row["currency"], row["count"]))
+    dispatch = FundingDispatch(clock)
+    positions = {row["operation_id"]: row for row in pages.rows("account.position_postings")
+                 if (row["account"], row["instrument"]) == (account, instrument)}
+    used = set()
+    movements = []
+    closeouts = []
+    for row in pages.rows("account.operations"):
+        if row.get("account") != account or row.get("instrument") != instrument:
+            continue
+        if row["kind"] != "PositionFill" or row["parent_row"] is not None:
+            raise OutcomeUnavailable("netted attribution needs original fills on the bound NET instrument")
+        order, report_id = links.get(row["operation_id"], (None, None))
+        allocation = known.get(report_id)
+        actual_fees = fees[row["row"]]
+        if (allocation is None or allocation.order_id != order or report_id in used
+                or sum(lots for _, lots, _ in allocation.portions) != row["lots"]
+                or any(currency != 0 for currency, _ in actual_fees)
+                or sum(count for _, _, count in allocation.portions) != sum(count for _, count in actual_fees)
+                or Fraction(row["price"]) != allocation.price_ticks * price_quantum
+                or (allocation.economic_at, allocation.available_at) != (row["economic_at"], row["available_at"])):
+            raise OutcomeInvalid("virtual fills differ from the native operation, clock or fee")
+        movements.append((row["economic_at"], row["available_at"], dispatch.ordinals[row["operation_id"]],
+                          tuple((owner, lots) for owner, lots, _ in allocation.portions)))
+        if allocation.forced:
+            posting = positions.get(row["operation_id"])
+            if posting is None or posting["after_lots"] - posting["before_lots"] != row["lots"]:
+                raise OutcomeInvalid("native closeout has no matching realized posting")
+            realized = posting["after_realized_native_count"] - posting["before_realized_native_count"]
+            weights = tuple((owner, abs(lots)) for owner, lots, _ in allocation.portions)
+            closeouts.append(replace(allocation, realized_quote_counts=split_counts(realized, weights, abs(row["lots"]))))
+        used.add(report_id)
+    if used != known.keys():
+        raise OutcomeInvalid("the native result is missing an allocated fill")
+    for transfer in transfers:
+        decision = dispatch.events.get(transfer.decision_event_id)
+        if (decision is None or decision["actor"] != "Client"
+                or decision["at_ns"] != transfer.decision_at or decision["phase"] != "Decision"):
+            raise OutcomeInvalid("internal transfer lacks its native decision clock")
+        movements.append((transfer.decision_at, transfer.decision_at, decision["dispatch_ordinal"],
+                          ((transfer.seller, -transfer.lots), (transfer.buyer, transfer.lots))))
+    return dispatch, movements, fees, closeouts
+
+
+def _funding_roots(pages, fees, bill_by_event, account):
+    posts = defaultdict(list)
+    for row in pages.rows("account.cash_postings"):
+        if row["account"] == account and row["currency"] == 0 and row["bucket"] == "Available":
+            posts[row["operation_id"]].append(row["after_count"] - row["before_count"])
+    amount_by_bill, fees_by_bill = defaultdict(int), defaultdict(int)
+    for row in pages.rows("account.operations"):
+        bill_id = bill_by_event.get(row["correlation_id"])
+        if bill_id is None or row.get("account") != account:
+            continue
+        posting = posts[row["operation_id"]]
+        if row["kind"] == "SettledCashflow" and row["channel"] == "Funding":
+            if row["currency"] != 0 or posting != [row["count"]]:
+                raise OutcomeInvalid("native funding cash does not reconcile to its posting")
+            amount_by_bill[bill_id] += row["count"]
+        elif row["kind"] == "Fee":
+            costs = fees[row["row"]]
+            count = sum(value for _, value in costs)
+            if any(currency != 0 for currency, _ in costs) or sum(posting) != -count:
+                raise OutcomeInvalid("native funding fee does not reconcile to its posting")
+            fees_by_bill[bill_id] += count
+    return amount_by_bill, fees_by_bill
+
+
+def _payments(pages, dispatch, moves, fees, source, *, account, instrument, opening):
+    entitlements = {row["entitlement_id"]:row for row in pages.rows("carry.entitlements")
+                    if (row["account"], row["instrument"]) == (account, instrument)}
+    payments = tuple(row for row in pages.rows("carry.funding_payments") if row["entitlement"] in entitlements)
+    payment_ids = {row["payment_id"] for row in payments}
+    original_bills = {event.event_id for event in source if event.kind == "funding_payment"
+                      and event.event_id in payment_ids}
+    corrections = {(event.payload[0], event.revision): event.event_id for event in source
+                   if event.kind == "funding_correction" and event.payload[0] in payment_ids}
+    bill_by_event = {**{item: item for item in original_bills},
+                     **{correction: bill for (bill, _), correction in corrections.items()}}
+    amounts, fee_counts = _funding_roots(pages, fees, bill_by_event, account)
+    allocations = []
+    for bill in payments:
+        event_id, fixing_id = bill["payment_id"], bill["entitlement"]
+        event, boundary = dispatch.events.get(event_id), dispatch.events.get(fixing_id)
+        entitlement = entitlements[fixing_id]
+        if event_id not in original_bills or event is None or boundary is None or not entitlement["paid"]:
+            raise OutcomeUnavailable("native funding bill and fixing need their complete source clocks")
+        same_tick = any(economic == boundary["economic_at"] for economic, _, _, _ in moves)
+        fix = dispatch.fixing(boundary, same_tick=same_tick)
+        held = dict(opening)
+        for economic, available, ordinal, lots in moves:
+            if (economic < fix.economic_at or (economic == fix.economic_at and fix.includes_economic_tick)) and (
+                available <= fix.available_at and fix.observed(available, ordinal)
+            ):
+                for owner, delta in lots:
+                    held[owner] += delta
+        native_lots = entitlement["lots"]
+        if sum(held.values()) != native_lots or amounts[event_id] != bill["amount"]:
+            raise OutcomeInvalid("virtual fixing exposure or payment differs from the native ledger")
+        # The effective funding vintage retains its own report clock.
+        latest = (event if bill["revision"] == 0 else
+                  dispatch.events.get(corrections.get((event_id, bill["revision"]))))
+        if latest is None:
+            raise OutcomeUnavailable("latest booked funding revision has no native dispatch")
+        weights = tuple(sorted(held.items()))
+        allocations.append(NettedFundingAllocationV1(event_id, fixing_id, fix.economic_at, latest["economic_at"],
+            latest["received_at"], bill["revision"], weights, split_counts(amounts[event_id], weights, native_lots),
+            split_counts(fee_counts[event_id], weights, native_lots)))
+    return tuple(allocations)
+
+
+def funding_and_closeout_attribution(request, result, *, account, instrument, opening, closing, fills, transfers):
+    """Read the ledger once. All resulting amounts are virtual attribution."""
+    identity, pages, clock = _audit(result, request)
+    component = financial_component(request)
+    source = () if component.carry_bundle is None else component.carry_bundle.events
+    binding = next(row for row in component.order_bundle.instruments if row.instrument == instrument)
+    dispatch, moves, fees, closeouts = _native_movements(pages, clock, fills, transfers, account=account,
+        instrument=instrument, price_quantum=Fraction(binding.price_quantum))
+    held = dict(opening)
+    for _, _, _, lots in moves:
+        for owner, delta in lots:
+            held[owner] += delta
+    native_close = sum(row["lots"] for row in pages.rows("account.terminal_positions")
+                       if (row["account"], row["instrument"]) == (account, instrument))
+    if held != {owner: row.lots for owner, row in closing.items()} or sum(held.values()) != native_close:
+        raise OutcomeInvalid("attributed terminal lots do not reconcile to the physical position")
+    funding = _payments(pages, dispatch, moves, fees, source, account=account, instrument=instrument, opening=opening)
+    return NettedRiskAttributionV1(identity, pages.identity, clock.identity, funding, tuple(closeouts))

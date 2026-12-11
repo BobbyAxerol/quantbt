@@ -154,5 +154,29 @@ fees. The native result owns cash, margin and portfolio NAV. The actor's
 explicit checkpoint state pairs with the existing native stream. This scope
 covers one cohort, fixed instrument units and one settlement currency.
 Overlapping ownership by independent actors in `alpha_portfolio()` requires
-a joint allocation contract. Virtual funding and liquidation attribution have
-their own evidence gates.
+a joint allocation contract.
+
+For the linear quote NET cohort, bind the funding schedule and any native
+maintenance IOC mandate in the original financial request. Run with retained
+financial audit and actual-clock pages, then call
+`actor.financial_attribution(result)` on the completed result. It returns
+the retained native result identity, paid funding at each original fixing
+with its latest revision and receipt clock, and each actual liquidation fill.
+
+Funding is apportioned by signed virtual lots at the native fixing. A net
+long position can include a short sleeve with an offsetting credit. The
+deterministic integer split preserves every paid native count, including
+rounding and corrections. A zero native bill at zero net exposure yields
+zero attributed cash. Opt-in maintenance reduces sleeves on the affected
+side pro rata, using the actual filled lots. Opposite virtual lots keep
+their ownership. The closeout record apportions the physical realized
+quote counts and actual fees. Virtual mark PnL already incorporates trade
+prices, so the allocated physical realization is a cash attribution view.
+
+Maintenance and strategy orders use separate IDs. If a due mandate still
+lacks a terminal receipt, the actor holds new targets and exposes their
+slots in `outstanding_target_times`. A target may bind a declared funding
+receipt wake after a maintenance order has finished. These rules preserve
+scope through an explicit caller checkpoint alongside the native stream.
+See the [execution validation checklist](execution_validation.md) for
+market, account and venue evidence requirements.

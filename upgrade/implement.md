@@ -91542,3 +91542,26 @@ Lượt 12 đối chứng dùng lại executable trong budget, giữ checkpoint 
 cho từng tiến trình. Đã xác nhận scratch bất hoạt rồi thu hồi, tăng
 985.427.968 byte và 19.453 inode trống. Đọc lại SHA của 862 file được giữ
 và manifest lượt trước sau cleanup. [Cleanup](../.maturin/causal-execution-v2/cleanup.json).
+
+### P0 · Audit Execution Trust và đóng nợ G4/G5
+
+**Goal `qbt-p0-execution-trust-closeout-local`.** Khóa nền `440b4bf`, tree
+`a4c71ad5675bc22ee1b3eeef8a35d4a9f3a71aca`. Đọc báo cáo độc lập
+`upgrade/QUANTBT_P0_EXECUTION_TRUST_AUDIT_2026_12_11_VI.md` tại repo gốc,
+SHA-256 `4778e058b0216650f6697bdc199b67c02a53cdf0e128360550a3bf0bbdb05ede`.
+Giữ nguyên G0–G5 và các phase MAC hiện có. Đối chiếu Q121 `95d4679`, RI
+`3000958`, OMA `26aaa56`, MAC `bcf5a33` và `origin/dev` `0f84d58`.
+Q121 giữ sổ physical và calendar, OMA giữ lifecycle/risk, MAC giữ
+allocation, TS giữ biên nhận ngoài engine. [Guide và tiêu chí chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md).
+
+| Gói | Phạm vi, phép đối chiếu và exit |
+|---|---|
+| C0–C2 · X01–X03/X08 | So release 1.3.0 và ứng viên bằng core/native đã ghim. Sizing multiplier qua direct/prepared và WFO chung, ID nguyên qua typed/DataFrame và cutoff duy nhất cho label, funding rỗng, tắt và thiếu. Sửa mọi sai khác còn tái hiện được trong route công bố. |
+| C3–C5 · X04–X06/X09 | Phân biệt V4/V5 mô hình với account native có reserve. Đối chiếu exact lifecycle, cash, fees, trạng thái và capability. MAC dùng đúng native mandate và fill để phân bổ thanh lý; dùng eligibility/lots từ fixing, cash posting và revision cho funding. Có oracle signed counts, late receipt, pending, checkpoint và fee conservation. |
+| C6 · X07, G4 | Dùng source và params BB frozen, HMD SDK và release manifest để kiểm exact universe, khoảng, continuity, mark/funding và nguồn execution. Giữ đối chứng suffix, đổi label, dual path và nến thực. Chạy phần dữ liệu có thẩm quyền; report phần thiếu theo symbol và nguồn để phân biệt chạy đủ kỳ với phép kiểm từng đoạn. Đối chiếu phát hiện Dynamic Grid với source binding của adapter, giữ riêng hành vi chiến lược frozen. |
+| C7 · X10, G5 | Đối chiếu provenance, request/effect/fill, fee, funding và reconnect theo cùng profile. Dùng ledger replay cho facts giống nhau, fixture độc lập cho tự khớp, Nautilus phiên bản ghim trên giao semantics và receipt venue khi đủ điều kiện. Giữ mẫu active vs thiếu evidence, hash artifacts, cleanup và tài liệu cho agent chọn route. CI và phát hành đang tạm dừng. |
+
+Một worker `primus-build` 3 CPU, giới hạn 6–8 GiB RAM. Trần tăng 3 GiB,
+dự phòng 5 GiB và 100.000 inode. Chỉ thu hồi scratch đã đăng ký. Giữ
+source/manifest, exact artifacts, failed controls, JUnit và receipts.
+[Inventory](../.maturin/causal-execution-v3/inventory.json).

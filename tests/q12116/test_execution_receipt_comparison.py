@@ -1,0 +1,90 @@
+"""Exercise the offline receipt gate with independently named source IDs."""
+
+from copy import deepcopy
+
+import pytest
+
+from tools.compare_execution_receipts import PROFILE, SCHEMA, compare
+
+
+RAW = "b" * 64
+
+
+def _capture(source="modeled", order="4046638291302936577", trade="9007199254740993"):
+    def row(key, kind, at, received, seq, facts):
+        return dict(source_id=f"{source}-{key}", key=key, kind=kind, economic_at=at, available_at=at,
+                    received_at=received, receive_sequence=seq, facts=facts)
+    opening = dict(cash_counts={"USDT": 1000}, position_lots={"BTC": 0}, working_orders={})
+    closing = dict(cash_counts={"USDT": 998}, position_lots={"BTC": 1}, working_orders={})
+    lineage = dict(order_key="entry", order_id=order)
+    return dict(schema=SCHEMA, source=source, raw_sha256=RAW,
+        profile={key: "a" * 64 if key.endswith("_sha256") else "fixture" for key in PROFILE},
+        events=[row("open", "opening", 1, 1, 1, opening), row("submit", "submit", 2, 2, 2, lineage),
+                row("ack", "accept", 3, 3, 3, lineage),
+                row("disconnect", "disconnect", 4, 4, 4, {"session": "a"}),
+                row("reconnect", "reconnect", 6, 6, 5, opening),
+                row("trade", "fill", 5, 7, 6, lineage | dict(trade_id=trade, side="buy", lots=1,
+                    price_ticks=100, liquidity_role="taker", fee_counts={"USDT": 1})),
+                row("funding", "funding", 8, 8, 7, dict(bill_id="500", eligible_lots=1, fixing_at=7,
+                                                       revision=0, amount_counts={"USDT": -1})),
+                row("end", "terminal", 9, 9, 8, closing)])
+
+
+def _compare(expected, observed):
+    return compare(expected, observed, expected_raw_sha256=RAW, observed_raw_sha256=RAW)
+
+
+def test_logical_lineage_and_late_fill_join_across_different_venue_ids():
+    model = _capture()
+    observed = _capture("venue_demo", order="4056638291302936577", trade="9007199254740995")
+    duplicate = deepcopy(observed["events"][5])
+    duplicate["receive_sequence"] = 7
+    observed["events"].insert(6, duplicate)
+    for i in (7, 8):
+        observed["events"][i]["receive_sequence"] += 1
+    result = _compare(model, observed)
+    assert result["status"] == "MATCH_NORMALIZED_CAPTURE"
+    assert (result["reconnects"], result["expected_events"], result["observed_events"]) == (1, 8, 8)
+
+
+@pytest.mark.parametrize("changed", ("lots", "price_ticks", "liquidity_role", "fee_counts", "received_at"))
+def test_same_nav_does_not_mask_first_execution_divergence(changed):
+    other = _capture("paper")
+    replacement = {"lots": 2, "price_ticks": 101, "liquidity_role": "maker", "fee_counts": {"USDT": -1}}
+    row = other["events"][5]
+    if changed == "received_at":
+        row[changed] = 8
+    else:
+        row["facts"][changed] = replacement[changed]
+    result = _compare(_capture(), other)
+    assert result["status"] == "DIVERGENCE" and result["index"] == 5
+    assert result["expected"]["key"] == result["observed"]["key"] == "trade"
+
+
+@pytest.mark.parametrize("failure", ("raw", "float_id", "misbound_order", "missing_reconnect", "conflict", "future_quote"))
+def test_capture_rejects_unqualified_ownership_and_provenance(failure):
+    other = _capture()
+    trade = other["events"][5]
+    if failure == "raw":
+        other["raw_sha256"] = "d" * 64
+    elif failure == "float_id":
+        trade["facts"]["trade_id"] = float(2**53 + 1)
+    elif failure == "misbound_order":
+        trade["facts"]["order_id"] = "8300001"
+    elif failure == "missing_reconnect":
+        other["events"].pop(4)
+    elif failure == "conflict":
+        duplicate = deepcopy(trade)
+        duplicate["receive_sequence"] = 7
+        duplicate["facts"]["lots"] = 2
+        other["events"].insert(6, duplicate)
+    else:
+        trade["available_at"] = 8
+    with pytest.raises(ValueError):
+        _compare(_capture(), other)
+
+
+def test_explicit_profile_diff_cannot_be_certified_by_same_economics():
+    observed = _capture("venue_demo")
+    observed["profile"]["policy_sha256"] = "f" * 64
+    assert _compare(_capture(), observed) == {"status": "PROFILE_MISMATCH", "fields": ["policy_sha256"]}
