@@ -91430,3 +91430,36 @@ kiện về hồ sơ TS, funding và đối chứng đúng profile. Lượt loca
 worker, tối đa 2 GiB tăng thêm, dự phòng 5 GiB và 100.000 inode.
 [Hash đầu vào](../.maturin/causal-execution/intake/input-sha.json)
 · [Đối chứng BB](../.maturin/causal-execution/audits/bb-frozen-witness.json).
+
+### Biên nhận local trên ứng viên P0
+
+Source `e9add42005abd895f136ed9098b598ee559596c2`, tree
+`ade0c3b0c9a3fde34f342ce7e4106bb4f9be8251`. Hai wheel core 1.4.0
+trùng byte, SHA-256 `f811bca59a09b2ea6c232c830bd3fe700a8751e722e1b4a9c5da7d1900439de0`,
+chạy cùng ELF 0.4.6 `c7a9b4cb48ed78e244b2a30079d11f99017dcb81bba8131c80a337e365f27f43`.
+Đã kiểm nội dung nguồn trong wheel, RECORD của cả hai bản cài và allowlist
+gói. So lại import origin trong tiến trình mới cho từng vai trò.
+
+- **P0-00–03 đạt theo phạm vi local.** Wheel trực tiếp đạt 1.624 ca
+  regression, 100 ca V4 reference trong tiến trình riêng và tám ca
+  Nautilus 1.230.0. Wheel từ sdist đạt 82 ca nhắm đúng đường thay đổi.
+  Hai vai trò có cùng kết quả literal E01/E02/E04/F01 và A14.
+- **Biên nhận bên ngoài.** Tái hiện đủ 21 ca TS, giữ rõ các sai khác còn lại
+  của model. Tất cả 72 lượt oracle V4 đã binding đạt, gồm fast/audit
+  của Python/Rust. Lượt đầu chạy chung 100 ca reference bị chặn bởi
+  fixture setup. Lượt reference riêng mở đúng contract và xác nhận hết.
+- **Debt theo guide.** G1–G3 giữ phạm vi kiểm đã ghi. S01/E01/E04 phía alpha
+  cần migration từ tape được sinh sẵn sang intent/session. N01/N02 cần
+  phân bổ virtual cùng instrument và đối chiếu net ledger. A09/A10/A13 và
+  A06 attached cần fixture/lifecycle đúng profile, kể cả effect của amend
+  và ACK của sibling. G4/G5 giữ OPEN theo phạm vi lịch sử và venue.
+- **Cleanup.** Bỏ đúng scratch không có process dùng, quan sát tăng
+  507.236.352 byte và 22.424 inode trống. Đã kiểm lại hash 587 file của
+  lượt kiểm và 12 đầu vào ngoài lane sau khi thu hồi. Exact wheel/sdist,
+  JUnit, traces, log lỗi và source được giữ. Baseline và ứng viên có thể
+  phục vụ lượt kiểm sau bằng cài lại artifact đã ghim.
+
+[Qualification](../.maturin/causal-execution/qualification.json)
+· [Cleanup](../.maturin/causal-execution/cleanup.json)
+· [TS 21 ca](../.maturin/causal-execution/audits/installed-direct/ts.json)
+· [Oracle tại engine](../.maturin/causal-execution/audits/installed-direct/engine-witness.json).
