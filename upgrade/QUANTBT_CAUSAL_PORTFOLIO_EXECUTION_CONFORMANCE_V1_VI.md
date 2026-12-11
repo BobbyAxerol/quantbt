@@ -115,14 +115,14 @@ mở không tham gia. Giá khớp thực do native opportunity quyết định.
 | A06 | Bộ đọc effect của hai leg giữ `AWAITING_SIBLING_EFFECT` cho tới khi nhận effect terminal của sibling. Tóm tắt exact-ID g97 trong gói TS ghi refusal 51280, ACK hủy TP và nhả reserve. Fixture có kiểm late fill, cumulative overfill, retry, source revision và các thứ tự nạp input. Receipt g97 đầy đủ vẫn cần để đối chiếu clock từng leg và reconnect. |
 | A16/T04/F01 | Guard cờ dữ liệu và xung đột lịch đã được mở rộng ra đường compatibility. Intrabar reference/Numba/Rust với `use_funding=False` và tape đã chứa funding giữ NAV 1.000. Lượt funding bật đúng fixture trừ 1 và để NAV 999. Tape đầu vào giữ nguyên schedule cho các lượt bật. |
 
-G4 mở đối với replay BB đủ kỳ và parity các preset. Thành phần execution mới
-dùng passive GTC, fallback giới hạn IOC, phí và khả năng khớp từ native.
-Lịch 1m, cơ hội khớp và data HMD/venue cần riêng cho lần replay tài chính.
-G5 còn cần export gốc có channel, exact revision, economics và receipt của
-từng order/fill, fee, balance, funding, trạng thái reconnect và provenance
-profile. Chứng nhận live/paper cần so đúng quyền khớp, margin và posting trên
-cùng input. Native transfer dùng giá tham chiếu khai báo. Phạm vi funding
-và thanh lý theo virtual sleeve nằm ở phần audit tiếp theo.
+G4 giữ phạm vi tái lập BB đủ kỳ. Thành phần execution mới dùng passive
+GTC, fallback giới hạn IOC, phí và cơ hội khớp từ native. Dữ liệu backtest
+giữ lịch, liquidity và nguồn giá theo profile cần kiểm. G5 dùng ordered
+trace có order effect, fill, fee, funding và snapshot reconnect để so
+quyền khớp, margin và posting giữa các môi trường. Export gốc dùng cho
+việc tái lập đúng báo cáo G97. Native transfer dùng giá tham chiếu khai
+báo. Phạm vi funding và thanh lý theo virtual sleeve nằm trong audit
+tiếp theo.
 
 ## Audit Execution Trust · đối chiếu X01–X10
 
@@ -514,3 +514,41 @@ coverage HMD đủ kỳ thuộc kết quả nghiên cứu G4. Trace thực thu�
 claim parity G5 tương ứng. Hướng dẫn chấm hành vi đã cập nhật cho
 agent và người dùng. [Hai vai trò installed](../.maturin/causal-execution-v9/qualification.json)
 · [Hướng dẫn kiểm hành vi](../docs/execution_validation.md#compare-a-simulation-with-paper-demo-or-live-evidence).
+
+### Kiểm định giả định từ intrabar đến dữ liệu vĩ mô · 2026-12-11
+
+**OHLC và OLHC là hai kịch bản.** Cách đọc “bounds” ở §4.3 của yêu
+cầu gốc dễ dẫn đến kết luận sai cho limit, bracket, trailing và các
+lệnh phụ thuộc đường giá. Với BUY LIMIT 99, TP 105, SL 98 và nến
+`100/106/97/101`, V4 Python và Rust đều vào 99 rồi thoát SL 98 trên
+cả hai đường, NAV **998,803** sau phí. NautilusTrader replay quote
+`100 → 99 → 105 → 106 → 97 → 101` khớp TP 105, NAV **1.005,796** với
+cùng phí. Đường này cũng đạt High trước Low. Khi cần chấm mức độ
+nhạy, giữ kết quả theo từng kịch bản và kiểm thêm các lần đổi hướng
+có thể làm đổi hiệu lực lệnh. Muốn công bố biên PnL, phải định nghĩa
+tập đường giá và chứng minh biên trong tập đó.
+[Yêu cầu gốc §4.3](../../../QuantBT_P0_Causal_Portfolio_Execution_Upgrade_Request_v1.0.md#43-resolution-and-ambiguity-policies)
+· [Đối chứng long/short](../.maturin/causal-execution-v17/receipts/path-oracle.json).
+
+Khi chuyển chiến lược từ TradingView, ghi lại chế độ tính lại, thời
+điểm lệnh đủ điều kiện, kiểm limit theo touch hay xuyên một số tick,
+và phần vị thế mà từng exit đã giữ. Tách tín hiệu dùng nến tổng hợp
+khỏi giá thực thi. Các lựa chọn đó có thể đổi fill ngay cả khi hai
+engine chạy cùng mã và khung thời gian.
+[TradingView Strategies](https://www.tradingview.com/pine-script-docs/concepts/strategies/).
+
+| Phạm vi | Cách chấm và kết quả |
+|---|---|
+| Giá, khoảng gap và quyền khớp | TradingView mặc định giả lập đường theo khoảng cách từ Open đến hai cực trị và có thể dùng dữ liệu nhỏ hơn với Bar Magnifier. NautilusTrader hỗ trợ bar giả lập và tape quote/trade theo thứ tự. Chỉ ghép từng fill khi hai bên có cùng giả định về event, loại book, tick, depth, latency, vai trò phí và TIF. Trong **sáu ca chung** dùng cùng geometry, quote đủ depth và phí hằng, QuantBT và NautilusTrader 1.230.0 đều khớp oracle Decimal về fill, lượng, phí và số dư khi phẳng. Gap qua stop 98 khớp 95 trong ca long. Một stop cắt tại 98 trên đoạn giá liên tục có thể khớp 97 trên tape rời rạc có quote đầu tiên sau trigger tại 97. [TradingView Strategies](https://www.tradingview.com/pine-script-docs/concepts/strategies/#broker-emulator) · [NautilusTrader Matching](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/) · [Biên nhận](../.maturin/causal-execution-v17/receipts/path-oracle.json) |
+| Tick và nguồn giá ở adapter Nautilus V1/V2 | **OPEN.** Cả hai dựng quote **105,0** từ High **104,99** với tick **0,1**, làm TP khớp và đưa NAV từ **1.000,982** (ca miss trên lưới) lên **1.004,961**. Low **98,01** dựng quote **98,0** làm SL khớp và NAV còn **997,96436**. V4 Python/Rust giữ vị thế ở cả hai giá raw chưa chạm. Mốc giờ tương đương UTC/ms và US/Eastern/ms qua endpoint công khai cho cùng fill. Q121/OMA cần chốt validation giá trên lưới theo instrument trước khi dựng quote, hoặc công bố và ghi giá raw lẫn giá đã chiếu cho profile mô hình. Exit kỹ thuật của sửa đổi là ca long/short, miss/touch/through và gap trên V1/V2, đối chiếu cash/phí và fill thực. [Source](../src/quantbt/adapters/nautilus/owned_candle.py) · [Đối chứng tick và clock](../.maturin/causal-execution-v17/receipts/edge-oracle.json) |
+| Lifecycle và hạch toán | **266 ca** ở nhóm khớp lệnh, bracket, partial, TIF, amend/cancel, receipt và basket. **404 ca** ở nhóm risk, sizing, portfolio, ledger, cutoff feature và cách đọc kết quả. **230 ca** ở nhóm trailing, TWAP/chase, grid, funding, margin và deadline WFO. Khóa giá trigger theo nguồn Last/Mark/Index và clock riêng. Tách giá khớp từ depth, phí theo vai trò, còn lại sau partial và cash sau posting. Kết luận về queue hoặc margin venue cần bằng chứng của đúng profile. [NautilusTrader Execution Flow](https://nautilustrader.io/docs/latest/concepts/backtesting/execution-flow/) · [Accounts and Margin](https://nautilustrader.io/docs/latest/concepts/backtesting/accounts-and-margin/) · [Tổng hợp](../.maturin/causal-execution-v17/review.json) |
+| HTF, regime và vĩ mô | Dùng bar đã FINAL và nhận đúng cutoff cùng vintage chỉ báo. Phân biệt kỳ quan sát, lần công bố, revision, clock nhận, lịch phiên và universe theo thời điểm. Trên native session, dời receipt của HTF hoặc revision vĩ mô **1 ns** qua quyết định t14 làm lệnh chuyển sang t18. Đổi giá trị revision chưa nhận giữ nguyên toàn bộ prefix đến t14. Ba ca mở 1 lot cho NAV **19.999,90**, ca điều kiện không đạt giữ **20.000**. Fold WFO giữ train/selection trước OOS và được kiểm khi nối hậu đoạn. [TradingView HTF](https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/#avoiding-repainting) · [ALFRED vintages](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html) · [Đối chứng native](../.maturin/causal-execution-v17/receipts/macro-oracle.json) |
+
+Nghiệm thu local hoàn tất trên `1391caa` với đúng wheel và ELF đã
+ghim. Hai lượt probe đầu cho thấy lỗi ở harness do tên thuộc tính
+trùng phương thức NautilusTrader và do giả định vị thế rỗng phải có
+một ô zero. Các lượt sửa harness đã đạt và giữ bằng chứng trước sửa.
+Lượt này cập nhật hướng dẫn theo kết quả. Điều chỉnh hành vi chiếu
+giá ở adapter theo quyết định của owner, với ca đối chứng đã ghim.
+[Artifact và test](../.maturin/causal-execution-v17/review.json)
+· [Cleanup](../.maturin/causal-execution-v17/cleanup.json).

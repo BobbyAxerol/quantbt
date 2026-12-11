@@ -29,12 +29,33 @@ each result so it can be reproduced on the same contract.
    Activate protection only against received or simulated actual parent
    lots as required by the execution owner. A gap stop can execute at a
    later available price after it triggers.
+
+   Treat the two paths as scenarios. With a resting BUY LIMIT at 99 and
+   the same TP and SL, both paths stop out at 98. The sequence
+   `100 → 99 → 105 → 106 → 97 → 101` reaches the TP after entry and has
+   the same OHLC. Even agreement between the two paths can hide material
+   sensitivity to the sequence. A PnL bound requires a defined set of
+   admissible sequences and a bound over that set. TradingView's emulator
+   selects an assumed path by distance from the open. Its Bar Magnifier
+   adds detail wherever lower-timeframe data is available.
+   [TradingView broker emulator](https://www.tradingview.com/pine-script-docs/concepts/strategies/#broker-emulator)
+   · [NautilusTrader bar execution](https://nautilustrader.io/docs/latest/concepts/backtesting/bar-execution/).
 3. Compare decisions and their complete audit prefix after changing future
    quotes, marks, volume, delays and the unobserved part of the same bar.
    Run label-equivalence checks, exact touch and one-tick-miss controls,
    repeat against both modeled paths and cold restore around a working
    order. Compare fill identities, position, fees, cash, working remainder
    and reservation at each cutoff.
+4. For higher-timeframe signals, bind the finalized bar and its receipt
+   before evaluating a decision. For macro and regime signals, bind the
+   observation period, published revision, release time and receipt time.
+   Inspect the trade prefix after delaying the release across a decision
+   or replacing a later revision. A provider's daily vintage identifies
+   an as-of date. Intraday decisions also need the release and receipt
+   clocks. Use point-in-time universe membership and keep synthetic chart
+   prices and adjusted signal inputs distinct from executable prices.
+   [TradingView higher-timeframe data](https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/#avoiding-repainting)
+   · [ALFRED real-time periods](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html).
 
 ## Check orders and the account
 
@@ -99,6 +120,15 @@ oracle. A deterministic fixture or a trace with equivalent inputs can
 exercise the contract. Require the historical configuration and artifacts
 when reproducing a specific study. Use observed receipts from the declared
 environment when claiming execution parity with that environment.
+
+For a NautilusTrader differential, bind book type, bid and ask, tick and
+lot, order eligibility, latency, before/after fill callbacks, depth use and
+fee rounding. Compare order effects and fills before account totals. A
+stop on a continuous OHLC path can cross at 98 while a discrete quote
+sequence first exposes 97. Test both engines on the same event sequence or
+record the difference in the modeled quote tapes.
+[NautilusTrader execution flow](https://nautilustrader.io/docs/latest/concepts/backtesting/execution-flow/)
+· [Fill prices and matching](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/).
 
 Use the same intent, profile and entitlement cutoffs. Preserve source
 market data, order effects and execution receipts separately. Compare the

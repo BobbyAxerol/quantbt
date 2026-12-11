@@ -91887,3 +91887,41 @@ chứng tương đương được dùng cho phép kiểm mới đúng profile.
   cleanup. CI và phát hành tạm dừng.
   [Inventory](../.maturin/causal-execution-v16/inventory.json)
   · [Cleanup](../.maturin/causal-execution-v16/cleanup.json).
+
+#### P0 · Rà soát giả định backtest và đối chứng hành vi · 2026-12-11
+
+Đã rà guide, docs và route theo yêu cầu Bobby trên `1391caa`. Kế
+thừa bằng chứng BB/DOGE/BNB và hai vai trò wheel cùng ELF ở các lượt
+đã ghim. Phạm vi mới của phép rà gồm order/capacity/cash, danh mục,
+bar nhiều timeframe, dữ liệu revision vĩ mô và lịch train/OOS. Q121
+giữ execution và ledger. OMA giữ các giả định path, trigger và
+profile. MAC giữ sizing danh mục và RI giữ cutoff dữ liệu/feature.
+Mốc nhánh và hợp đồng giao nhau đã đối chiếu. MAC cập nhật mục
+release hold ở phần khác của `implement.md`. Các tài liệu và mã
+adapter chịu ảnh hưởng đã được kiểm với mốc bàn giao của từng owner.
+[Guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#kiểm-định-giả-định-từ-intrabar-đến-dữ-liệu-vĩ-mô--2026-12-11)
+· [Mốc nhánh](../.maturin/causal-execution-v17/receipts/owner-checkpoints.txt).
+
+- **Exit rà soát đạt.** 900 ca pytest trên exact wheel và ELF.
+  NautilusTrader 1.230.0 chạy tám tape quote độc lập, trong đó sáu
+  ca có chung hợp đồng với V4 Python/Rust. Đối chứng native t14/t18
+  kiểm cả phiên bản HTF, revision đến muộn và thay đổi giá trị suffix.
+  TradingView dùng làm tham chiếu hợp đồng mô phỏng theo tài liệu.
+  [Biên nhận](../.maturin/causal-execution-v17/review.json).
+- **Giả định hai đường giá đã sửa trong guide.** OHLC/OLHC có thể
+  cùng khớp SL khi một đường giá hợp lệ khác trong chính nến đó khớp
+  TP. Cách đọc kết quả và chọn dữ liệu đã cập nhật ở docs.
+  [Ca tái hiện](../.maturin/causal-execution-v17/receipts/path-oracle.json)
+  · [Hướng dẫn cho agent](../docs/execution_validation.md#check-the-clocks-and-path).
+- **Debt kỹ thuật còn mở ở adapter Nautilus V1/V2.** Chiếu râu nến
+  lên lưới tick làm đổi TP/SL, vị thế, phí và NAV. Q121/OMA chốt
+  policy của giá thực thi và phép đọc giá chiếu đã ghi trong guide.
+  Ca sửa phải giữ touch đúng giá, miss đúng một tick và gap, cùng
+  đối chiếu long/short, state và ledger ở cả hai profile.
+  [Probe](../.maturin/causal-execution-v17/receipts/edge-oracle.json).
+- Một worker, 3 CPU/8 GiB RAM, ngân sách 600 giây và 384 MiB,
+  dự phòng 5 GiB và 100.000 inode. Giữ 58 tệp evidence, thu hồi
+  scratch bất hoạt và tăng 52.273.152 byte trống. Artifact, nguồn và
+  log đã kiểm hash. CI và phát hành tạm dừng.
+  [Inventory](../.maturin/causal-execution-v17/inventory.json)
+  · [Cleanup](../.maturin/causal-execution-v17/cleanup.json).

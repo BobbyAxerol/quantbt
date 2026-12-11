@@ -145,6 +145,15 @@ protection from actual parent fills. The legacy package adapter rejects this
 bracket before starting Nautilus, including requests with legacy depth
 preflight. The native fee, quote and fill clocks remain visible in the typed
 profile's reports.
+
+The candle adapter encodes modeled quotes on the native instrument's
+price grid. On a 0.1 grid, a raw high of 104.99 becomes 105.0 and can
+fill a TP at 105.0. A raw low of 98.01 likewise becomes an executable
+quote at 98.0. Use tick-valid prices from the applicable instrument
+definition for raw-price comparisons. When using a modeled price
+projection, account for the projected touch sequence when reading fills.
+[Execution validation](execution_validation.md#check-the-clocks-and-path).
+
 Legacy MARKET brackets activate each exit after a committed fill of its
 declared parent, including legs admitted by depth preflight. At submission,
 an exit is bounded by its parent's remaining actual fill even when
