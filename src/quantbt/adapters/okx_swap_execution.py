@@ -91,6 +91,46 @@ class OKXSwapExecutionAdapter:
         return mapping(self.context, order, "/api/v5/trade/order-algo", payload,
                        placement_reference=placement_reference)
 
+    def amend(self, working, *, request_id, quantity_basis, quantity_lots,
+              new_price_ticks=None, cancel_on_failure=False):
+        """Compile one ordinary limit amendment against a received revision."""
+        from .venue_order_effects import compile_venue_amendment
+
+        return compile_venue_amendment(self.context, working, request_id=request_id,
+            quantity_basis=quantity_basis, quantity_lots=quantity_lots, new_price_ticks=new_price_ticks,
+            cancel_on_failure=cancel_on_failure)
+
+    def limit_with_pending_margin(self, order, snapshot):
+        """Bind ordinary placement to the supplied OKX net margin preflight."""
+        from .okx_pending_margin import quote_okx_net_pending_margin
+        from ..contracts._shared import ContractError
+
+        reserve = quote_okx_net_pending_margin(self.context, snapshot, order)
+        if not reserve.passes:
+            raise ContractError("INSUFFICIENT_PENDING_MARGIN", "quantity",
+                "position, working limit orders and candidate exceed modeled quote equity",
+                details={"snapshot_id": reserve.snapshot_id, "required_cash_counts": reserve.required_cash_counts})
+        return self.translate(order), reserve
+
+    def limit_batch_with_pending_margin(self, orders, snapshot):
+        """Reserve provisional holds in the caller's published batch order."""
+        from .okx_pending_margin import quote_okx_net_pending_margin
+
+        if type(orders) is not tuple or not 1 <= len(orders) <= 20:
+            raise ValueError("declare one to twenty ordinary limits in deterministic batch order")
+        identifiers = [row.client_id for row in orders if type(row) is VenueOrderSpecV1]
+        if any(not value for value in identifiers) or len(set(identifiers)) != len(orders):
+            raise ValueError("every proposed limit requires a distinct client ID")
+        accepted, results = [], []
+        for order in orders:
+            reserve = quote_okx_net_pending_margin(self.context, snapshot, order, earlier_limits=accepted)
+            mapping = None
+            if reserve.passes:
+                mapping = self.translate(order)
+                accepted.append(order)
+            results.append((mapping, reserve))
+        return tuple(results)
+
     def _order_price(self, ticks):
         return "-1" if ticks is None or ticks == -1 else amount(self.context.definition.price_tick, ticks)
 

@@ -91,3 +91,10 @@ class BinanceUsdMExecutionAdapter:
             payload["clientAlgoId" if conditional else "newClientOrderId"] = order.client_id
         route = "/fapi/v1/algoOrder" if conditional else "/fapi/v1/order"
         return mapping(self.context, order, route, payload)
+
+    def amend(self, working, *, request_id, quantity_basis, quantity_lots, new_price_ticks=None):
+        """Compile a LIMIT modify request with Binance's total quantity."""
+        from .venue_order_effects import compile_venue_amendment
+
+        return compile_venue_amendment(self.context, working, request_id=request_id,
+            quantity_basis=quantity_basis, quantity_lots=quantity_lots, new_price_ticks=new_price_ticks)

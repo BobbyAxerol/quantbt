@@ -371,6 +371,26 @@ the placement check is bound to the declared Open frontier and the matcher
 uses its own modeled prices. Venue ACK, attached OCO activation and execution
 parity require their own evidence. [OKX API v5 error codes](https://app.okx.com/docs-v5/en/#error-code)
 
+### Place and amend venue limits with declared state
+
+The OKX adapter's `limit_with_pending_margin` and
+`limit_batch_with_pending_margin` bind a single-instrument USDT SWAP net cross
+view. The result includes initial margin, adverse order loss and the declared
+positive fee allowance. The batch projects prior accepted limits before
+checking the next one in the given priority order. Native admission still
+checks live modeled funds, position and order eligibility when it executes.
+[OKX cross margin and order loss](https://www.okx.com/en-ae/help/futures-margin-calculation-rules)
+
+OKX and Binance USD-M adapters accept a `VenueWorkingLimitV1` and explicit
+`quantity_basis` in `amend`. Use the working revision's received cumulative
+fills to translate leaves to the wire total. Match the requested amendment
+against an observed terminal or working effect with the same order, request
+and clock. The quantity oracle accounts for fills arriving before the
+effect. A protective pair remains pending until both leg effects are known
+and both legs' cumulative fills reconcile to the authorized position.
+[OKX amend](https://app.okx.com/docs-v5/en/#order-book-trading-trade-post-amend-order)
+· [Binance Modify Order](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-order-trade)
+
 ### Ledger and outcome readback
 
 The V4/V5 bar owner advances its processed-bar frontier only after the bar
