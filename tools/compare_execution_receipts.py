@@ -15,6 +15,8 @@ KINDS = {"opening", "submit", "accept", "reject", "trigger", "amend", "cancel",
          "expire", "fill", "funding", "liquidation", "disconnect", "reconnect", "terminal"}
 SNAPSHOTS = {"opening", "reconnect", "terminal"}
 ORDER_EVENTS = {"submit", "accept", "reject", "trigger", "amend", "cancel", "expire", "fill", "liquidation"}
+ORDER_EFFECTS = {"accept", "trigger", "amend", "cancel", "expire"}
+INSTRUMENT_EVENTS = ORDER_EVENTS | {"funding"}
 SOURCES = {"modeled", "paper", "venue_demo", "venue_live"}
 EVENT = {"source_id", "key", "kind", "economic_at", "available_at", "received_at", "receive_sequence", "facts"}
 
@@ -62,7 +64,8 @@ def _capture(value, raw_hash):
     if type(value["events"]) is not list or not value["events"]:
         raise ValueError("missing lifecycle event population")
     timeline, sources, seen_keys = [], {}, set()
-    native_orders, logical_orders, trades, funding_revisions = {}, {}, set(), set()
+    native_orders, logical_orders, order_instruments = {}, {}, {}
+    trades, funding_revisions, instrument_presence = set(), set(), set()
     previous = None
     for event in value["events"]:
         if (type(event) is not dict or event.keys() != EVENT or not _nonempty(event["kind"]) or event["kind"] not in KINDS
@@ -76,38 +79,51 @@ def _capture(value, raw_hash):
         facts = event["facts"]
         if type(facts) is not dict or not facts or not _facts(facts):
             raise ValueError("receipt facts require exact counts, text identifiers and named fields")
-        if event["kind"] in SNAPSHOTS and not (_counts(facts.get("cash_counts"))
+        kind = event["kind"]
+        if kind in SNAPSHOTS and not (_counts(facts.get("cash_counts"))
                 and _counts(facts.get("position_lots")) and _counts(facts.get("working_orders"))):
             raise ValueError("snapshot requires cash, positions and working orders")
-        value_key = (event["key"], event["kind"], eo, av, json.dumps(facts, sort_keys=True))
+        value_key = (event["key"], kind, eo, av, json.dumps(facts, sort_keys=True))
         if event["source_id"] in sources:
             if sources[event["source_id"]] != value_key:
                 raise ValueError("conflicting duplicate source receipt at " + event["key"])
             continue
         sources[event["source_id"]] = value_key
-        if event["kind"] in ORDER_EVENTS:
+        instrument = None
+        if kind in INSTRUMENT_EVENTS:
+            declared = "instrument" in facts
+            instrument = facts.get("instrument")
+            if declared and not _nonempty(instrument):
+                raise ValueError("instrument must be a nonempty text identifier")
+            instrument_presence.add(declared)
+            if len(instrument_presence) > 1:
+                raise ValueError("instrument is required on every order and funding receipt in this capture")
+        if kind in ORDER_EVENTS:
             key, native = facts.get("order_key"), facts.get("order_id")
-            if (not _nonempty(key) or native is not None and (not _nonempty(native)
-                    or native_orders.setdefault(native, key) != key or logical_orders.setdefault(key, native) != native)):
+            if not _nonempty(key) or order_instruments.setdefault(key, instrument) != instrument:
+                raise ValueError("order must bind to one instrument and logical lifecycle in the capture")
+            if native is not None and (not _nonempty(native) or native_orders.setdefault((instrument, native), key) != key
+                                       or logical_orders.setdefault(key, native) != native):
                 raise ValueError("order must bind to one logical lifecycle in the capture")
-        if event["kind"] in {"fill", "liquidation"} and not (
+        trade_identity = (instrument, facts.get("trade_id"))
+        if kind in {"fill", "liquidation"} and not (
             {"order_id", "trade_id", "side", "lots", "price_ticks", "liquidity_role", "fee_counts"} <= facts.keys()
             and all(_nonempty(facts[key]) for key in ("order_id", "trade_id"))
             and type(facts["lots"]) is int and facts["lots"] > 0
             and type(facts["price_ticks"]) is int and facts["price_ticks"] > 0
             and facts["side"] in ("buy", "sell") and facts["liquidity_role"] in ("maker", "taker")
-            and _counts(facts["fee_counts"]) and facts["trade_id"] not in trades
+            and _counts(facts["fee_counts"]) and trade_identity not in trades
         ):
             raise ValueError("fill requires exact trade linkage, executable price, lots and fees")
-        if event["kind"] in {"fill", "liquidation"}:
-            trades.add(facts["trade_id"])
-        if event["kind"] == "funding":
+        if kind in {"fill", "liquidation"}:
+            trades.add(trade_identity)
+        if kind == "funding":
             if not (_nonempty(facts.get("bill_id"))
                     and type(facts.get("eligible_lots")) is int and _counts(facts.get("amount_counts"))
                     and type(facts.get("fixing_at")) is int and 0 <= facts["fixing_at"] <= eo
                     and type(facts.get("revision")) is int and facts["revision"] >= 0):
                 raise ValueError("funding requires an exact bill, fixing, eligible lots and settlement amounts")
-            revision = (facts["bill_id"], facts["revision"])
+            revision = (instrument, facts["bill_id"], facts["revision"])
             if revision in funding_revisions:
                 raise ValueError("duplicate funding bill revision at " + event["key"])
             funding_revisions.add(revision)
@@ -138,9 +154,12 @@ def _normalized(row, funding_bill_keys):
     # identity across runs, with chronological and economic fields intact.
     output = {name: row[name] for name in ("key", "kind", "economic_at", "available_at", "received_at")}
     output["facts"] = {key: val for key, val in row["facts"].items() if key not in ("order_id", "trade_id", "bill_id")}
+    if row["kind"] in ORDER_EFFECTS:
+        output["order_id_present"] = row["facts"].get("order_id") is not None
     if row["kind"] == "funding":
         # Link every revision to the same logical first receipt across physical IDs.
-        output["funding_bill_key"] = funding_bill_keys.setdefault(row["facts"]["bill_id"], row["key"])
+        bill = (row["facts"].get("instrument"), row["facts"]["bill_id"])
+        output["funding_bill_key"] = funding_bill_keys.setdefault(bill, row["key"])
     return output
 
 

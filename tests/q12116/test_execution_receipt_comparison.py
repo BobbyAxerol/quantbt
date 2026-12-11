@@ -152,3 +152,101 @@ def test_funding_correction_must_refer_to_the_same_logical_bill():
     assert result["status"] == "DIVERGENCE"
     assert result["expected"]["funding_bill_key"] == "funding"
     assert result["observed"]["funding_bill_key"] == "next-fixing"
+
+
+def _account_capture(source="modeled", *, local_ids=False):
+    capture = _capture(source)
+    events = []
+
+    def add(key, kind, economic, received, facts):
+        events.append(dict(source_id=f"{source}-{key}", key=key, kind=kind, economic_at=economic,
+            available_at=economic, received_at=received, receive_sequence=len(events) + 1, facts=facts))
+
+    instruments = {"btc": "BTC-USDT-SWAP", "eth": "ETH-USDT-SWAP"}
+
+    def identity(kind, market):
+        return f"{source}-{kind}" if local_ids else f"{source}-{market}-{kind}"
+
+    def order(market):
+        return dict(instrument=instruments[market], order_key=market, order_id=identity("order", market))
+
+    def funding(market):
+        return dict(instrument=instruments[market], bill_id=identity("bill", market),
+                    eligible_lots=1, fixing_at=9, revision=0, amount_counts={"USDT": -1})
+
+    add("open", "opening", 0, 0, dict(cash_counts={"USDT": 1000}, position_lots={}, working_orders={}))
+    for market in instruments:
+        add(f"submit-{market}", "submit", 1, 1, order(market) | dict(order_id=None))
+    for market in instruments:
+        add(f"ack-{market}", "accept", 3, 3, order(market) | dict(revision=1, working=2))
+    add("disconnect", "disconnect", 4, 4, {"session": "account"})
+    positions = dict.fromkeys(instruments.values(), 1)
+    add("reconnect", "reconnect", 6, 6,
+        dict(cash_counts={"USDT": 998}, position_lots=positions, working_orders={"btc": 1, "eth": 1}))
+    for market in instruments:
+        add(f"fill-{market}", "fill", 5, 7, order(market) | dict(trade_id=identity("trade", market),
+            side="buy", lots=1, price_ticks=100, liquidity_role="maker", fee_counts={"USDT": 1}))
+    add("amend-eth", "amend", 8, 8, order("eth") | dict(revision=2, working=1, price_ticks=99))
+    add("cancel-eth", "cancel", 9, 9, order("eth") | dict(revision=2, working=0))
+    for market in instruments:
+        add(f"funding-{market}", "funding", 10, 10, funding(market))
+    add("correct-eth", "funding", 11, 11, funding("eth") | dict(revision=1, amount_counts={"USDT": 1}))
+    add("end", "terminal", 13, 13,
+        dict(cash_counts={"USDT": 997}, position_lots=positions, working_orders={"btc": 1}))
+    return capture | {"events": events}
+
+
+def test_account_capture_matches_across_local_or_global_physical_id_namespaces():
+    expected = _account_capture(local_ids=True)
+    observed = _account_capture("paper")
+    # The scopes cover the order, the trade, and the bill that the correction revises.
+    result = _compare(expected, observed)
+    assert result["status"] == "MATCH_NORMALIZED_CAPTURE"
+    assert (result["expected_events"], result["observed_events"], result["reconnects"]) == (15, 15, 1)
+
+
+def test_account_capture_keeps_receive_order_across_instruments():
+    expected = _account_capture()
+    observed = _account_capture("paper")
+    fills = [i for i, event in enumerate(observed["events"]) if event["kind"] == "fill"]
+    first, second = fills
+    for i, j in ((first, second), (second, first)):
+        observed["events"][i]["receive_sequence"] = j + 1
+    observed["events"][first], observed["events"][second] = observed["events"][second], observed["events"][first]
+    result = _compare(expected, observed)
+    assert result["status"] == "DIVERGENCE" and result["index"] == first
+    assert result["expected"]["key"] == "fill-btc" and result["observed"]["key"] == "fill-eth"
+
+
+@pytest.mark.parametrize("invalid_instrument", [None, "", 1, "BTC-USDT-SWAP"])
+def test_account_capture_refuses_an_unbound_or_misrouted_amend(invalid_instrument):
+    capture = _account_capture("paper")
+    amend, = [row for row in capture["events"] if row["kind"] == "amend"]
+    if invalid_instrument is None:
+        del amend["facts"]["instrument"]
+    else:
+        amend["facts"]["instrument"] = invalid_instrument
+    with pytest.raises(ValueError, match="instrument"):
+        _compare(capture, deepcopy(capture))
+
+
+def test_missing_native_order_identity_does_not_match_an_amend_effect():
+    expected = _account_capture()
+    observed = _account_capture("paper")
+    amend, = [row for row in observed["events"] if row["kind"] == "amend"]
+    del amend["facts"]["order_id"]
+    result = _compare(expected, observed)
+    assert result["status"] == "DIVERGENCE"
+    assert result["expected"]["key"] == result["observed"]["key"] == "amend-eth"
+
+
+def test_account_capture_still_rejects_reissued_trade_in_one_instrument():
+    capture = _account_capture("paper")
+    original, = [row for row in capture["events"] if row["key"] == "fill-eth"]
+    reissued = deepcopy(original)
+    reissued.update(source_id="reissued", key="extra-fill")
+    capture["events"].insert(original["receive_sequence"], reissued)
+    for sequence, row in enumerate(capture["events"], 1):
+        row["receive_sequence"] = sequence
+    with pytest.raises(ValueError, match="fill requires exact trade linkage"):
+        _compare(capture, deepcopy(capture))

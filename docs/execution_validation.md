@@ -106,20 +106,26 @@ production fee and funding profile for the observed account and product.
 The read-only [receipt comparator](../tools/compare_execution_receipts.py)
 reports the first normalized difference. Supply the normalized capture for
 each lane and the exact raw bytes referenced by its `raw_sha256`. The tool
-requires the same profile, market, instrument and intent digests. Use a
-single instrument per capture with a stable logical event `key` and
-`facts.order_key` across lanes. Keep original
-IDs as text in `source_id`, `order_id`, `trade_id` and `bill_id`. Each funding
-bill and revision identifies one posting in the capture. Preserve the
-original `source_id` for an exact redelivery. Use a distinct revision for
-a correction. The comparator binds funding revisions to the first
-captured logical event for their bill. Include the original bill when the
-qualification covers corrections to funding booked before the capture.
+requires the same profile, market, instrument and intent digests. Use
+one receive sequence per account and a stable logical event `key` and
+`facts.order_key` across lanes. For an account with multiple instruments,
+put the agreed `facts.instrument` on every order and funding receipt.
+Keep logical order keys unique across the account. A single-instrument
+v1 capture can use its implicit instrument scope.
+
+Preserve the envelope `source_id` as text and reuse it for an exact
+redelivery. Keep original native `order_id`, `trade_id` and `bill_id`
+as text within their instrument. The comparator preserves whether an
+order ID is present on acceptance, trigger, amend, cancel and expiry
+effects. A submit can precede assignment of a native ID. Use a distinct
+revision for a funding correction. The comparator binds revisions to
+the first captured logical event for that instrument and bill. Include
+the original bill when qualifying corrections to a posting before the capture.
 Provide economic, availability, receive and delivery sequence fields. Amounts, lots
 and price ticks are integers in the declared units. Keep order flags such as reduce-only
 as JSON booleans. Put opening, reconnect
 and terminal `cash_counts`, `position_lots` and `working_orders` into their
-own snapshots. Include the active revision, cumulative fill and pending
+own snapshots for the account. Include the active revision, cumulative fill and pending
 amend or cancel status for each working order when qualifying recovery.
 [Runnable fixture](../tests/q12116/test_execution_receipt_comparison.py)
 

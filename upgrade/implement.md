@@ -91835,3 +91835,26 @@ cutoff cần nguồn chi tiết, kiểm native trước/sau fixing và cold rest
 G4 `OPEN_FULL_PERIOD` theo nguồn point-in-time và H01/H02. G5
 `OPEN_RAW_LIFECYCLE` theo export gốc TS cho hai preset. CI và phát
 hành đang tạm dừng. [Checkpoint nhánh](../.maturin/causal-execution-v14/receipts/owner-checkpoints.txt).
+
+#### G5 · Đối chiếu receipt theo tài khoản nhiều instrument · 2026-12-11
+
+Goal G4/G5, C7 theo [guide G97](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c7--receipt-nhiều-instrument-trên-cùng-tài-khoản--2026-12-11).
+TS/OMA giữ nguồn order/effect và ledger gốc. QuantBT giữ công cụ
+đối chiếu offline. Kịch bản thử dùng cùng cash và snapshot cho hai
+mã với receipt đến xen kẽ quanh reconnect. Exit gồm ID cục bộ theo
+mã, thứ tự nhận toàn tài khoản, amendment, cancel, funding correction
+và readback tương thích bốn capture đã niêm phong.
+
+- **Exit local đạt.** Trước sửa 6 lỗi, 18 đạt. Sau sửa 24/24 đạt.
+  Ca amend nhầm mã, receipt thiếu instrument và mất ID của amend
+  bị phát hiện. Capture gộp phân định ID theo mã và giữ đúng thứ tự
+  hai fill cùng mốc nhận. [Hồi quy](../.maturin/causal-execution-v15/receipts/after.log)
+  · [Readback G97](../.maturin/causal-execution-v15/receipts/retained-g97-readback.json).
+- Budget một worker, 45 giây, 64 MiB, dự phòng 5 GiB và 100.000
+  inode. Giữ 15 tệp, thu hồi hai thư mục scratch rỗng, kiểm lại
+  manifest của G97 và funding. [Cleanup](../.maturin/causal-execution-v15/cleanup.json)
+  · [Checkpoint nhánh](../.maturin/causal-execution-v15/receipts/owner-overlap.txt).
+
+G5 `OPEN_RAW_LIFECYCLE` theo export gốc cho hai preset. G4
+`OPEN_FULL_PERIOD` theo điều kiện dữ liệu và H01/H02 đã ghi. CI
+và phát hành đang tạm dừng.

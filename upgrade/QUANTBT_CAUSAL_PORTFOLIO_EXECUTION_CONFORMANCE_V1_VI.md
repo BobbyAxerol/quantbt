@@ -458,3 +458,31 @@ fill/fixing theo nguồn, coverage funding còn thiếu và hồ sơ H01/H02.
 G5 còn export TS gốc. Giữ 53 tệp và thu hồi **94.404.608 byte**,
 **1.929 inode**. CI và phát hành đang tạm dừng.
 [Cleanup](../.maturin/causal-execution-v14/cleanup.json).
+
+### C7 · Receipt nhiều instrument trên cùng tài khoản · 2026-12-11
+
+Standalone và Tier-2 trong báo cáo G97 có giao dịch trên năm mã.
+So theo một capture của tài khoản giữ được trật tự nhận fill giữa
+các mã và snapshot cash chung qua reconnect. `facts.instrument` giữ
+phạm vi ID lệnh, trade và bill. `facts.order_key` giữ định danh
+logic của lệnh trong cả tài khoản. Phiên bản capture v1 vẫn đọc
+được các tape một mã dùng phạm vi ngầm định.
+[Hướng dẫn chuẩn hóa](../docs/execution_validation.md#compare-a-simulation-with-paper-demo-or-live-evidence).
+
+**Exit local.** Lượt trước sửa có 6 ca lỗi và 18 ca đạt. Bản sửa
+đạt **24/24 ca** và đọc lại **4 cặp G97** một mã đã niêm phong.
+Capture hai mã có thể dùng lại ID cục bộ giữa hai phạm vi, vẫn
+phân định duplicate trade trong cùng mã và nối correction vào đúng
+bill. Ca đổi thứ tự hai fill ở cùng mốc nhận báo sai tại fill đầu.
+Ca amend thiếu `order_id` báo sai so với receipt có ID, dù trạng thái
+tài khoản trùng. Amend gắn nhầm mã hoặc trộn receipt thiếu instrument
+trong capture đã khai phạm vi bị từ chối.
+[Trước sửa](../.maturin/causal-execution-v15/receipts/before.log)
+· [Sau sửa](../.maturin/causal-execution-v15/receipts/after.log)
+· [Readback G97](../.maturin/causal-execution-v15/receipts/retained-g97-readback.json).
+
+G5 giữ `OPEN_RAW_LIFECYCLE`. TS/OMA còn cần export nguồn theo tài
+khoản cho hai preset, cùng profile, order/effect, fill, fee, bill
+và snapshot đầu/reconnect/cuối. Lượt này giữ 15 tệp và thu hồi hai
+thư mục scratch rỗng. CI và phát hành đang tạm dừng.
+[Cleanup](../.maturin/causal-execution-v15/cleanup.json).
