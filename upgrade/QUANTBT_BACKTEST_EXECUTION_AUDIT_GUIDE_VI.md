@@ -112,3 +112,24 @@ Các hàng calendar và hồ sơ dữ liệu còn lại tiếp tục theo census
 Kiểm hồi quy engines nhận cùng clock trong AUD-02, rồi đối chiếu
 data cutoff của scorer trong AUD-05 và chạy lại trên artifact
 cài mới tại AUD-06.
+
+### Lượt phản chứng định dạng clock
+
+**AUD-01.3 · Q121.** Cùng nến, index `DatetimeIndex` từ chối
+calendar lệch còn index ISO dạng chuỗi từng nhận. Một cột
+`timestamp` mâu thuẫn với nhãn ISO cũng qua. Cả endpoint và
+`BacktestEngineV2` trực tiếp vì vậy đưa NAV từ **980** lên
+**1.048,75** khi chỉ đổi nguồn chọn nhãn. Chuẩn hóa so instant
+của các nguồn thời gian đã có. Row ID gốc và index vị trí vẫn
+nhận calendar được cấp cho hàng đó. Hai route giờ từ chối cả
+hai ca mâu thuẫn và giữ đúng NAV đối chứng khi nhãn trùng.
+[Trước sửa](../.maturin/backtest-execution-audit/aud-01-market-axis/receipts/before.json)
+· [Sau sửa](../.maturin/backtest-execution-audit/aud-01-market-axis/receipts/after.json).
+
+**Exit AUD-01 `PASS_LOCAL_SCOPED`.** **215/215** ca bổ sung
+kiểm clock, prepared, reader HMD và 29 ca hoán vị. Các phép
+thử reader dùng fixture của SDK, còn dữ liệu quan sát kế thừa
+theo đúng provenance của capture P0. Đã thu hồi **55.586.816
+byte**. Mở lại hàng clock chịu ảnh hưởng nếu các phase sau có
+phản chứng mới. [JUnit](../.maturin/backtest-execution-audit/aud-01-market-axis/receipts/qualified.xml)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-01-market-axis/cleanup.json).

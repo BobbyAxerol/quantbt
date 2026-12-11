@@ -355,19 +355,20 @@ def standardize_compatibility_frame(data, datetime_index=None) -> pd.DataFrame:
             "Volume": "volume",
         }
     )
+    has_column_clock = "timestamp" in frame.columns
+    index_clock = (_compatibility_index_clock(frame.index)
+                   if datetime_index is not None or has_column_clock else None)
     if datetime_index is not None:
         explicit = pd.DatetimeIndex(pd.to_datetime(datetime_index, utc=True)).as_unit("ns")
-        if "timestamp" in frame.columns:
+        if has_column_clock:
             column_clock = pd.DatetimeIndex(pd.to_datetime(frame["timestamp"], utc=True)).as_unit("ns")
             _require_same_clock(column_clock, explicit)
-        if isinstance(frame.index, pd.DatetimeIndex):
-            index_clock = pd.to_datetime(frame.index, utc=True).as_unit("ns")
+        if index_clock is not None:
             _require_same_clock(index_clock, explicit)
         frame.index = explicit
-    elif "timestamp" in frame.columns:
+    elif has_column_clock:
         frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, errors="coerce")
-        if isinstance(frame.index, pd.DatetimeIndex):
-            index_clock = pd.to_datetime(frame.index, utc=True).as_unit("ns")
+        if index_clock is not None:
             _require_same_clock(index_clock, pd.DatetimeIndex(frame["timestamp"]).as_unit("ns"))
         frame = frame.dropna(subset=["timestamp"]).set_index("timestamp")
     else:
@@ -383,6 +384,23 @@ def standardize_compatibility_frame(data, datetime_index=None) -> pd.DataFrame:
     if "volume" not in frame.columns:
         frame["volume"] = 0.0
     return frame
+
+
+def _compatibility_index_clock(index: pd.Index) -> Optional[pd.DatetimeIndex]:
+    """Recognize a market clock stored as timestamp labels, including text."""
+    if isinstance(index, pd.DatetimeIndex):
+        return pd.to_datetime(index, utc=True).as_unit("ns")
+    if pd.api.types.is_numeric_dtype(index.dtype):
+        return None
+    try:
+        parsed = pd.to_datetime(index, utc=True, errors="coerce", format="mixed")
+    except TypeError:
+        return None
+    if parsed.isna().all():
+        return None
+    if parsed.hasnans:
+        raise ValueError("source market index has invalid timestamp labels")
+    return parsed.as_unit("ns")
 
 
 def _standard_frame(data: pd.DataFrame, datetime_index=None, *, source_timezone: Optional[str] = None) -> pd.DataFrame:

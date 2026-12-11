@@ -92056,3 +92056,19 @@ byte** và kiểm hash các bằng chứng giữ lại.
 
 Tiếp tục các hàng calendar và data theo scope AUD-01, rồi đối
 chiếu kế thừa V4/V5, BAR1M và native order lifecycle tại AUD-02.
+
+#### AUD-01.3 · Clock dạng chuỗi · Exit AUD-01
+
+Chặn bốn lần binding sai trên hai đường public khi calendar hay
+cột timestamp xung đột với index ISO dạng chuỗi. Oracle giữ
+NAV **980** cho nhãn thật. Input vị trí và row ID vẫn cho phép
+caller cấp đúng clock. Q121 sửa tại chuẩn hóa shared. Các ca
+calendar V2, chuẩn bị market và consumer HMD qua **215/215** trên
+source với ELF `19792fc2926f`. Golden capture HMD giữ phạm vi
+đã ghim. Một worker, 3 CPU, 8 GiB, trần 256 MiB và dự phòng
+5 GiB/100.000 inode. Thu hồi **55.586.816 byte** và **1.177 inode**.
+AUD-01 đạt `PASS_LOCAL_SCOPED` và có regression cho AUD-02,
+AUD-05 và cài mới ở AUD-06.
+[Guide và trace](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#lượt-phản-chứng-định-dạng-clock)
+· [Biên nhận](../.maturin/backtest-execution-audit/aud-01-market-axis/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-01-market-axis/cleanup.json).

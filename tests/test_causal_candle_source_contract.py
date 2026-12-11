@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from quantbt import ChronologicalOHLCV1, CloseIngressOHLCV1, QuantBTEndpoint
+from quantbt import BacktestEngineV2, ChronologicalOHLCV1, CloseIngressOHLCV1, QuantBTEndpoint
 from quantbt.core.market_tape import prepare_market_tape
 from quantbt.core.orders import OrderCommand, OrderSide, OrderType
 
@@ -122,6 +122,36 @@ def test_compatibility_market_calendar_cannot_be_relabelled_by_an_explicit_date_
     raw = market().assign(signal=[0., 0., 1., 0.])
     with pytest.raises(ValueError, match="exactly match the source market calendar"):
         endpoint.simulate(data=raw, signal_col="signal", datetime_index=INDEX - pd.Timedelta("1min"))
+
+
+@pytest.mark.parametrize("direct_engine", (False, True))
+@pytest.mark.parametrize("clock_source", ("argument", "column"))
+def test_compatibility_market_preserves_iso_string_clock_labels(direct_engine, clock_source):
+    raw = market().set_axis([ts.isoformat() for ts in INDEX], axis="index")
+    signal = pd.Series([0., 0., 1., 0.], index=INDEX)
+
+    def run(data, clock):
+        if direct_engine:
+            return BacktestEngineV2(data=data, signals=signal, use_funding=False,
+                                    datetime_index=clock).result
+        return QuantBTEndpoint.signal_notional(use_funding=False).simulate(
+            data=data, signal=signal, datetime_index=clock,
+        )
+
+    def bind(data, clock):
+        if clock_source == "column":
+            return run(data.assign(timestamp=clock), None)
+        return run(data, clock)
+
+    shifted = INDEX - pd.Timedelta("1min")
+    with pytest.raises(ValueError, match="exactly match the source market calendar"):
+        bind(raw, shifted)
+    pd.testing.assert_index_equal(bind(raw, INDEX).equity.index, INDEX, check_names=False)
+    # Numeric and opaque row IDs can receive their event times from the caller.
+    for index in (pd.RangeIndex(len(raw)), [f"row-{i}" for i in range(len(raw))]):
+        pd.testing.assert_index_equal(
+            bind(raw.set_axis(index), shifted).equity.index, shifted, check_names=False,
+        )
 
 
 @pytest.mark.parametrize("backend", ("reference", "numba", "rust"))
