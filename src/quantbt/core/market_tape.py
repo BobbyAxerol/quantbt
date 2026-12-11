@@ -1,9 +1,8 @@
 """
-Strict market tape preparation for execution-certified engines.
+Market frame normalization and strict tape preparation for execution-certified engines.
 
-This module intentionally does not reuse the compatibility preprocessor. The
-existing preprocessor is permissive for legacy notebooks; Phase 31 engines need
-explicit validation and a certificate before kernels run.
+Compatibility routes normalize labeled bars for legacy inputs. Phase 31 engines
+require strict validation and a certificate before kernels run.
 """
 
 from __future__ import annotations
@@ -336,6 +335,54 @@ def _frames_from_inputs(
             index=idx,
         )
     return frames, symbol_list
+
+
+def standardize_compatibility_frame(data, datetime_index=None) -> pd.DataFrame:
+    """Normalize labeled bar rows, including compatibility close-only inputs."""
+    if not isinstance(data, pd.DataFrame):
+        raise ValueError("data must be a pandas DataFrame")
+    require_executable_candles(data, source="execution market")
+    frame = data.copy()
+    frame = frame.rename(
+        columns={
+            "Datetime": "timestamp",
+            "Date": "timestamp",
+            "Timestamp": "timestamp",
+            "Open": "open",
+            "High": "high",
+            "Low": "low",
+            "Close": "close",
+            "Volume": "volume",
+        }
+    )
+    if datetime_index is not None:
+        explicit = pd.DatetimeIndex(pd.to_datetime(datetime_index, utc=True)).as_unit("ns")
+        if "timestamp" in frame.columns:
+            column_clock = pd.DatetimeIndex(pd.to_datetime(frame["timestamp"], utc=True)).as_unit("ns")
+            _require_same_clock(column_clock, explicit)
+        if isinstance(frame.index, pd.DatetimeIndex):
+            index_clock = pd.to_datetime(frame.index, utc=True).as_unit("ns")
+            _require_same_clock(index_clock, explicit)
+        frame.index = explicit
+    elif "timestamp" in frame.columns:
+        frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, errors="coerce")
+        if isinstance(frame.index, pd.DatetimeIndex):
+            index_clock = pd.to_datetime(frame.index, utc=True).as_unit("ns")
+            _require_same_clock(index_clock, pd.DatetimeIndex(frame["timestamp"]).as_unit("ns"))
+        frame = frame.dropna(subset=["timestamp"]).set_index("timestamp")
+    else:
+        frame.index = pd.DatetimeIndex(pd.to_datetime(frame.index, utc=True))
+    frame = frame[~frame.index.duplicated(keep="first")].sort_index()
+    if "close" not in frame.columns:
+        raise ValueError("data must contain close/Close")
+    for col in ("high", "low"):
+        if col not in frame.columns:
+            frame[col] = frame["close"]
+    if "open" not in frame.columns:
+        frame["open"] = frame["close"]
+    if "volume" not in frame.columns:
+        frame["volume"] = 0.0
+    return frame
 
 
 def _standard_frame(data: pd.DataFrame, datetime_index=None, *, source_timezone: Optional[str] = None) -> pd.DataFrame:

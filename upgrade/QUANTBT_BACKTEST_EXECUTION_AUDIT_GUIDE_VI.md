@@ -87,3 +87,28 @@ hash và số byte/inode trước khi loại scratch riêng đã ngừng dùng.
 Đối với HMD, dùng SDK với manifest và truy vấn giới hạn theo lát cắt
 đã ghim. [Runbook cleanup](../docs/BUILD_TEST_CLEANUP.md)
 · [Hướng dẫn kiểm giả định](../docs/execution_validation.md).
+
+## AUD-01 · Chuỗi thưa và đồng hồ của từng hàng nến
+
+| Phát hiện | Trace và cách đóng |
+|---|---|
+| **AUD-01.1 · Q121/MAC** | Chỉ đảo thứ tự tín hiệu thưa đã đưa fill từ **1 @120** sang **1,2 @100**, NAV từ **1.000** lên **1.024**. Tái hiện ở signal, prepared, native event, pct_equity, portfolio, basket, stat-arb và các đường Nautilus đã thử. Hedge ratio tương lai làm chân short của stat-arb đổi từ **−1,125** sang **−1,63636** trước giờ hiệu lực. Chủ căn chỉnh as-of sắp xếp theo instant trước khi giữ mẫu gần nhất. Kiểm cả chuỗi giảm dần và thứ tự không đơn điệu. |
+| **AUD-01.2 · Q121** | Đảo cả hàng nến tại `BacktestEngineV2` trực tiếp làm NAV **1.000 → 980** trên native vectorized và native event. Nến đã giữ timestamp riêng bị gán lại theo lịch được sắp trước. Dùng cùng chuẩn hóa OHLCV với facade, sắp hàng đính kèm clock, giữ Open và volume của đúng nến, rồi kiểm calendar tường minh và ca timezone tương đương. Kiểm làm việc với index vị trí, index có nhãn và từ chối override lệch **1 ns**. |
+
+**Kết quả `PASS_LOCAL_SCOPED` cho hai phát hiện.** 19 đường chạy
+cho kết quả sai trên wheel nền. Sau sửa **21/21** ca thay thứ tự
+khớp oracle, gồm hai ca Nautilus vốn đã bất biến. Public basket
+vẫn từ chối hedge ratio theo hợp đồng factory. **589/589** hồi
+quy, trong đó có 29 ca literal mới, trên source hiện tại và cùng
+native ELF `19792fc2926f`. Giữ các lượt fixture lỗi về cấu hình
+stat-arb, tham số factory và tên cột vị thế trước khi sửa fixture.
+Đã thu hồi **58.662.912 byte** và **1.166 inode**.
+[Trace trước sửa](../.maturin/backtest-execution-audit/aud-01-clock/receipts/baseline.json)
+· [Trace sau sửa](../.maturin/backtest-execution-audit/aud-01-clock/receipts/source-probe.json)
+· [JUnit](../.maturin/backtest-execution-audit/aud-01-clock/receipts/source-qualified.xml)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-01-clock/cleanup.json).
+
+Các hàng calendar và hồ sơ dữ liệu còn lại tiếp tục theo census.
+Kiểm hồi quy engines nhận cùng clock trong AUD-02, rồi đối chiếu
+data cutoff của scorer trong AUD-05 và chạy lại trên artifact
+cài mới tại AUD-06.

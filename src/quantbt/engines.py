@@ -30,7 +30,8 @@ from .core.event_contracts import reject_retired_event_contract
 from .core.orders import OrderAction, OrderCommand, OrderIntent, order_intents_to_lifecycle_commands
 from .core.instrument_registry_v2 import InstrumentRegistryV2
 from .core.market_calendar_v2 import PreparedMarketHandleV2
-from .core.preprocessor import validate_datetime
+from .core.market_tape import standardize_compatibility_frame
+from .core.preprocessor import align_series, reindex_series_asof, validate_datetime
 from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
 from .core.portfolio_validation import validate_portfolio_configuration, validate_portfolio_backend_mode
 from .core.results import BacktestResultV2, OptionBacktestResult
@@ -366,6 +367,7 @@ class BacktestEngineV2:
                     datetime_index=idx,
                     closes=closes,
                     symbols=symbols,
+                    source_index=self.datetime_index,
                 )
             return backend.run_strategy(
                 datetime_index=idx,
@@ -459,6 +461,7 @@ class BacktestEngineV2:
                     datetime_index=idx,
                     closes=closes,
                     symbols=symbols,
+                    source_index=self.datetime_index,
                 )
             outcome = execute_native_event_lifecycle(
                 datetime_index=idx,
@@ -577,6 +580,7 @@ class BacktestEngineV2:
                 highs=highs,
                 lows=lows,
                 symbols=symbols,
+                source_index=self.datetime_index,
             )
             config = self.nautilus_config
             updates = {
@@ -611,6 +615,8 @@ class BacktestEngineV2:
 
         require_no_close_funding(self.data, use_funding=self.use_funding, rate=self.funding_rate, route="signal")
         data = _single_frame(self.data)
+        if data is not None and self.datetime_index is not None:
+            data = standardize_compatibility_frame(data, self.datetime_index)
         if data is None:
             idx, closes, highs, lows, symbols = self._market_data()
             symbol = symbols[0]
@@ -1000,13 +1006,15 @@ def _market_open_volume(
     datetime_index: pd.DatetimeIndex,
     closes: SeriesMap,
     symbols: List[str],
+    *,
+    source_index=None,
 ) -> Tuple[SeriesMap, SeriesMap]:
     opens: SeriesMap = {}
     volumes: SeriesMap = {}
     if isinstance(data, pd.DataFrame):
         if len(symbols) != 1:
             raise ValueError("single DataFrame reactive run requires one symbol")
-        frame = _extract_frame_ohlcv(data, datetime_index)
+        frame = _extract_frame_ohlcv(data, datetime_index, source_index=source_index)
         opens[symbols[0]] = frame["open"]
         volumes[symbols[0]] = frame["volume"]
         return opens, volumes
@@ -1014,7 +1022,7 @@ def _market_open_volume(
         for symbol in symbols:
             value = data[symbol]
             if isinstance(value, pd.DataFrame):
-                frame = _extract_frame_ohlcv(value, datetime_index)
+                frame = _extract_frame_ohlcv(value, datetime_index, source_index=source_index)
                 opens[symbol] = frame["open"]
                 volumes[symbol] = frame["volume"]
             else:
@@ -1033,33 +1041,9 @@ def _extract_frame_ohlc(
     data: pd.DataFrame,
     datetime_index: Optional[Union[pd.DatetimeIndex, pd.Series]],
 ) -> Tuple[pd.DatetimeIndex, pd.Series, pd.Series, pd.Series]:
-    frame = data.copy()
-    rename = {
-        "Datetime": "timestamp",
-        "Date": "timestamp",
-        "Timestamp": "timestamp",
-        "Open": "open",
-        "High": "high",
-        "Low": "low",
-        "Close": "close",
-        "Volume": "volume",
-    }
-    frame = frame.rename(columns=rename)
-    if datetime_index is not None:
-        frame.index = validate_datetime(datetime_index)
-    elif "timestamp" in frame.columns:
-        frame["timestamp"] = pd.to_datetime(frame["timestamp"], errors="coerce", utc=True)
-        frame = frame.dropna(subset=["timestamp"]).set_index("timestamp")
-    else:
-        frame.index = validate_datetime(frame.index)
-    frame = frame[~frame.index.duplicated(keep="first")].sort_index()
-    idx = validate_datetime(frame.index)
-    if "close" not in frame.columns:
-        raise ValueError("data frame must contain close/Close")
-    close = pd.Series(frame["close"].to_numpy(), index=idx, name="close")
-    high = pd.Series(frame["high"].to_numpy(), index=idx, name="high") if "high" in frame.columns else close
-    low = pd.Series(frame["low"].to_numpy(), index=idx, name="low") if "low" in frame.columns else close
-    return idx, close, high, low
+    frame = standardize_compatibility_frame(data, datetime_index)
+    frame.index = frame.index.as_unit("ns")
+    return frame.index, frame["close"], frame["high"], frame["low"]
 
 
 def _frames_for_nautilus(
@@ -1069,47 +1053,29 @@ def _frames_for_nautilus(
     highs: SeriesMap,
     lows: SeriesMap,
     symbols: List[str],
+    *,
+    source_index=None,
 ) -> Dict[str, pd.DataFrame]:
     if isinstance(data, pd.DataFrame):
         if len(symbols) != 1:
             raise ValueError("single DataFrame Nautilus order replay requires one symbol")
-        return {symbols[0]: _extract_frame_ohlcv(data, datetime_index)}
+        return {symbols[0]: _extract_frame_ohlcv(data, datetime_index, source_index=source_index)}
     if isinstance(data, dict):
         frames = {}
         for symbol in symbols:
             value = data[symbol]
             if isinstance(value, pd.DataFrame):
-                frames[symbol] = _extract_frame_ohlcv(value, datetime_index)
+                frames[symbol] = _extract_frame_ohlcv(value, datetime_index, source_index=source_index)
             else:
-                close = pd.Series(value.to_numpy(), index=datetime_index, name="close")
+                close = align_series({symbol: value}, [symbol], datetime_index, forward_fill=False)[symbol]
                 frames[symbol] = _frame_from_ohlc(close, close, close)
         return frames
     return {symbol: _frame_from_ohlc(closes[symbol], highs[symbol], lows[symbol]) for symbol in symbols}
 
 
-def _extract_frame_ohlcv(data: pd.DataFrame, datetime_index: pd.DatetimeIndex) -> pd.DataFrame:
-    frame = data.copy()
-    frame = frame.rename(
-        columns={
-            "Datetime": "timestamp",
-            "Date": "timestamp",
-            "Timestamp": "timestamp",
-            "Open": "open",
-            "High": "high",
-            "Low": "low",
-            "Close": "close",
-            "Volume": "volume",
-        }
-    )
-    frame.index = datetime_index
-    if "close" not in frame.columns:
-        raise ValueError("data frame must contain close/Close")
-    for col in ("open", "high", "low"):
-        if col not in frame.columns:
-            frame[col] = frame["close"]
-    if "volume" not in frame.columns:
-        frame["volume"] = 0.0
-    return frame[["open", "high", "low", "close", "volume"]].copy()
+def _extract_frame_ohlcv(data: pd.DataFrame, datetime_index: pd.DatetimeIndex, *, source_index=None) -> pd.DataFrame:
+    frame = standardize_compatibility_frame(data, source_index)
+    return frame[["open", "high", "low", "close", "volume"]].reindex(datetime_index)
 
 
 def _frame_from_ohlc(close: pd.Series, high: pd.Series, low: pd.Series) -> pd.DataFrame:
@@ -1161,8 +1127,8 @@ def _build_market_rebalance_orders(
             signal.index = signal.index.tz_localize("UTC") if signal.index.tz is None else signal.index.tz_convert("UTC")
         if isinstance(close.index, pd.DatetimeIndex):
             close.index = close.index.tz_localize("UTC") if close.index.tz is None else close.index.tz_convert("UTC")
-        signal = signal[~signal.index.duplicated(keep="first")].reindex(datetime_index, method="ffill").fillna(0.0)
-        close = close[~close.index.duplicated(keep="first")].reindex(datetime_index, method="ffill")
+        signal = reindex_series_asof(signal[~signal.index.duplicated(keep="first")], datetime_index).fillna(0.0)
+        close = reindex_series_asof(close[~close.index.duplicated(keep="first")], datetime_index)
         target_units = compute_target_units(
             hedge_type=hedge_type,
             signal=signal,

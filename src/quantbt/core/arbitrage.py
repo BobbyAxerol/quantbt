@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 from .orders import OrderIntent
-from .preprocessor import align_series, validate_datetime
+from .preprocessor import align_series, reindex_series_asof, validate_datetime
 from .schema import OrderSide, OrderType, TimeInForce
 
 
@@ -656,7 +656,7 @@ def _align_signal(signal: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
         signal = signal.copy()
         if isinstance(signal.index, pd.DatetimeIndex):
             signal.index = signal.index.tz_localize("UTC") if signal.index.tz is None else signal.index.tz_convert("UTC")
-    return signal.reindex(idx, method="ffill").fillna(0.0).astype(float)
+    return reindex_series_asof(signal, idx).fillna(0.0).astype(float)
 
 
 def _build_ratio_series(
@@ -676,7 +676,7 @@ def _build_ratio_series(
             series = value.copy()
             if isinstance(series.index, pd.DatetimeIndex):
                 series.index = series.index.tz_localize("UTC") if series.index.tz is None else series.index.tz_convert("UTC")
-            out[symbol] = series.reindex(idx, method="ffill").fillna(defaults[symbol]).astype(float)
+            out[symbol] = reindex_series_asof(series, idx).fillna(defaults[symbol]).astype(float)
         else:
             out[symbol] = pd.Series(float(value), index=idx, dtype=float)
     return out

@@ -92,6 +92,14 @@ def validate_datetime(dt_input) -> pd.DatetimeIndex:
     return idx.as_unit("ns")
 
 
+def reindex_series_asof(series: pd.Series, index: pd.DatetimeIndex) -> pd.Series:
+    """Carry a value from the latest observation at or before each instant."""
+    if not series.index.is_monotonic_increasing:
+        # Pandas forward-fills in index order, including on a descending index.
+        series = series.sort_index(kind="stable")
+    return series.reindex(index, method="ffill")
+
+
 def align_series(
     data: Union[pd.Series, Dict[str, pd.Series]],
     symbols: list,
@@ -134,7 +142,7 @@ def align_series(
                 else:
                     s.index = s.index.tz_convert("UTC")
             s = s[~s.index.duplicated(keep="first")]
-            s = s.reindex(idx, method="ffill" if forward_fill else None)
+            s = reindex_series_asof(s, idx) if forward_fill else s.reindex(idx)
 
         out[sym] = s
 

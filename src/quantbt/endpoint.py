@@ -69,10 +69,12 @@ from .core.fill_replay_v2 import (
     FundingReplayTapeV2,
     run_fill_replay_v2_native,
 )
-from .core.market_tape import PreparedMarketTape, _require_same_clock, prepare_market_tape
+from .core.market_tape import PreparedMarketTape, prepare_market_tape
+from .core.market_tape import standardize_compatibility_frame as _standardize_frame
 from .core.ohlcv_observations import require_executable_candles
 from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
-from .core.preprocessor import PreparedMarketArrays, align_portfolio_prices, slice_prepared_market_arrays, validate_datetime
+from .core.preprocessor import (PreparedMarketArrays, align_portfolio_prices, reindex_series_asof,
+                                slice_prepared_market_arrays, validate_datetime)
 from .core.market_calendar_v2 import (
     CalendarPolicyV2,
     MissingObservationPolicyV1,
@@ -6791,10 +6793,7 @@ def _normalize_single_data(data, signal, signal_col, datetime_index):
     sig = signal if signal is not None else _signal_from_data(frame, signal_col)
     if sig is None:
         raise ValueError("single-symbol endpoint requires signal or signal_col")
-    sig = sig.copy()
-    if isinstance(sig.index, pd.DatetimeIndex):
-        sig.index = sig.index.tz_localize("UTC") if sig.index.tz is None else sig.index.tz_convert("UTC")
-    sig = sig[~sig.index.duplicated(keep="first")].reindex(frame.index, method="ffill").fillna(0.0)
+    sig = _align_series(sig, frame.index).fillna(0.0)
     return frame, frame.index, sig
 
 
@@ -6994,51 +6993,6 @@ def _annotate_orders_for_depth(orders: Sequence[OrderIntent], params: Dict) -> t
             metadata.setdefault("package_id", str(package_id))
         out.append(replace(order, metadata=metadata))
     return tuple(out)
-
-
-def _standardize_frame(data, datetime_index=None) -> pd.DataFrame:
-    if not isinstance(data, pd.DataFrame):
-        raise ValueError("data must be a pandas DataFrame")
-    require_executable_candles(data, source="execution market")
-    frame = data.copy()
-    frame = frame.rename(
-        columns={
-            "Datetime": "timestamp",
-            "Date": "timestamp",
-            "Timestamp": "timestamp",
-            "Open": "open",
-            "High": "high",
-            "Low": "low",
-            "Close": "close",
-            "Volume": "volume",
-        }
-    )
-    if datetime_index is not None:
-        explicit = _ensure_utc_index(datetime_index).as_unit("ns")
-        if "timestamp" in frame.columns:
-            _require_same_clock(_ensure_utc_index(frame["timestamp"]).as_unit("ns"), explicit)
-        if isinstance(frame.index, pd.DatetimeIndex):
-            _require_same_clock(_ensure_utc_index(frame.index).as_unit("ns"), explicit)
-        frame.index = explicit
-    elif "timestamp" in frame.columns:
-        frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, errors="coerce")
-        if isinstance(frame.index, pd.DatetimeIndex):
-            _require_same_clock(_ensure_utc_index(frame.index).as_unit("ns"),
-                                _ensure_utc_index(frame["timestamp"]).as_unit("ns"))
-        frame = frame.dropna(subset=["timestamp"]).set_index("timestamp")
-    else:
-        frame.index = _ensure_utc_index(frame.index)
-    frame = frame[~frame.index.duplicated(keep="first")].sort_index()
-    if "close" not in frame.columns:
-        raise ValueError("data must contain close/Close")
-    for col in ("high", "low"):
-        if col not in frame.columns:
-            frame[col] = frame["close"]
-    if "open" not in frame.columns:
-        frame["open"] = frame["close"]
-    if "volume" not in frame.columns:
-        frame["volume"] = 0.0
-    return frame
 
 
 def _is_native_event_canonical_frame(data) -> bool:
@@ -7310,4 +7264,4 @@ def _align_series(series: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
     ser = series.copy()
     if isinstance(ser.index, pd.DatetimeIndex):
         ser.index = ser.index.tz_localize("UTC") if ser.index.tz is None else ser.index.tz_convert("UTC")
-    return ser[~ser.index.duplicated(keep="first")].reindex(idx, method="ffill")
+    return reindex_series_asof(ser[~ser.index.duplicated(keep="first")], idx)

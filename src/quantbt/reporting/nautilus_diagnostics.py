@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from ..adapters.nautilus.instruments import SUPPORTED_BINANCE_PERP_SPECS, normalize_binance_perp_symbol
+from ..core.preprocessor import reindex_series_asof
 from ..core.results import BacktestResultV2
 
 
@@ -193,7 +194,7 @@ def _align_signal(signal: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
         sig.index = sig.index.tz_localize("UTC")
     else:
         sig.index = sig.index.tz_convert("UTC")
-    return sig.reindex(idx, method="ffill").fillna(0.0)
+    return reindex_series_asof(sig, idx).fillna(0.0)
 
 
 def _utc_index(index) -> pd.DatetimeIndex:

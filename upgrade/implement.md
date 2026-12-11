@@ -92030,3 +92030,29 @@ forward-fill khi tín hiệu, target hoặc hedge ratio thưa được đưa
 vào theo thứ tự ngược. Trạng thái tại intake là `ACTIVE`.
 Mỗi lượt ghi phạm vi test và hợp đồng sau sửa. Hosted CI và phát
 hành tiếp tục tạm dừng.
+
+### AUD-01 · Kết quả vòng đầu về data và clock
+
+Hai lỗi đã tái hiện và sửa trong lớp căn chỉnh chung. Trên wheel
+nền, forward-fill theo thứ tự dòng làm tín hiệu, target hoặc hedge
+ratio thưa đi trước timestamp. `BacktestEngineV2` trực tiếp còn
+gán Close, Open hoặc volume vào nhãn khác khi đảo hàng nến. Q121
+giữ chuẩn hóa và MAC dùng cùng logic target. Các branch Q121,
+RI, OMA và NEXT-07 là ancestor của nền. Phần riêng của MAC giao
+nhau ở file plan.
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-01--chuỗi-thưa-và-đồng-hồ-của-từng-hàng-nến).
+
+Trạng thái `PASS_LOCAL_SCOPED` cho **AUD-01.1–AUD-01.2**.
+**589/589** hồi quy và **21/21** phép hoán vị trên source với
+ELF `19792fc2926f`. Hai sai lệch cho NAV **1.024** và **980** nay
+cho **1.000** với cùng fixture. Kiểm cả direct, prepared, package
+và callback. Một worker, 3 CPU, 8 GiB RAM, 512 MiB tối đa cho
+scratch và 5 GiB cùng 100.000 inode dự phòng. Thu hồi **58.662.912
+byte** và kiểm hash các bằng chứng giữ lại.
+[Biên nhận](../.maturin/backtest-execution-audit/aud-01-clock/review.json)
+· [JUnit](../.maturin/backtest-execution-audit/aud-01-clock/receipts/source-qualified.xml)
+· [Inventory](../.maturin/backtest-execution-audit/aud-01-clock/inventory.json)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-01-clock/cleanup.json).
+
+Tiếp tục các hàng calendar và data theo scope AUD-01, rồi đối
+chiếu kế thừa V4/V5, BAR1M và native order lifecycle tại AUD-02.

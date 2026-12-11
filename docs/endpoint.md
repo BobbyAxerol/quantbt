@@ -630,7 +630,16 @@ highs = {"BTCUSDT": btc_high, "ETHUSDT": eth_high}
 lows = {"BTCUSDT": btc_low, "ETHUSDT": eth_low}
 ```
 
-All time indexes are normalized to UTC and aligned to the run index.
+Time indexes are normalized to UTC. Compatibility routes keep each OHLCV
+row bound to its timestamp when sorting. An explicit `datetime_index`
+must agree with the time labels already carried by the frame.
+
+When a route carries a sparse signal, target, or hedge ratio forward, it
+uses the latest observation at or before the eligible timestamp. This
+also applies when the same observations arrive in descending row order.
+Supply availability-based timestamps for inputs learned after their
+economic period and choose the execution contract for the actual decision
+clock. [Execution validation](execution_validation.md#check-the-clocks-and-path).
 
 ## Helper Methods
 
