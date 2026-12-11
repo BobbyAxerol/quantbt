@@ -92112,3 +92112,22 @@ Lượt đầu đạt `PASS_LOCAL_SCOPED`. Một worker, 3 CPU,
 Thu hồi **48.848.896 byte**, kiểm hash 33 tệp. Kinh tế
 của các sản phẩm và portfolio kết hợp tiếp tục ở AUD-04.
 [Cleanup](../.maturin/backtest-execution-audit/aud-03-funding-ledger/cleanup.json).
+
+### AUD-04 · Chiến lược, shared capital và sản phẩm
+
+Lượt đầu `PASS_LOCAL_SCOPED` trên `e558179`. **500/500**
+ca gồm options, basket/stat-arb, native/legacy portfolio,
+DCA/grid, BB native intent và hai alpha dùng một account.
+Theo dõi **25** phương thức facade và **7** engine tương
+thích đã gọi trong lượt này. Ghi riêng các hàng còn chờ
+roster WFO, readback và cài mới để cộng bằng chứng theo
+route. Q121 giữ routing và economics. OMA giữ lifecycle.
+MAC giữ quyền vốn và attribution theo alpha.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-04--chiến-lược-portfolio-và-sản-phẩm)
+· [Biên nhận](../.maturin/backtest-execution-audit/aud-04-products/review.json).
+
+Ngân sách một worker, 3 CPU/8 GiB RAM, 512 MiB tăng thêm
+và dự phòng 5 GiB/100.000 inode. Thu hồi **50.974.720 byte**
+sau khi giữ log và source binding. Tiếp tục AUD-05 cho WFO
+và readback, rồi đóng census trên ứng viên local cuối.
+[Cleanup](../.maturin/backtest-execution-audit/aud-04-products/cleanup.json).

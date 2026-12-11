@@ -203,3 +203,26 @@ kết hợp package và options tiếp tục ở AUD-04. Thu hồi
 **48.848.896 byte**. [Biên nhận](../.maturin/backtest-execution-audit/aud-03-funding-ledger/review.json)
 · [Log nguyên trạng](../.maturin/backtest-execution-audit/aud-03-funding-ledger/receipts/financial-regression.xml)
 · [Cleanup](../.maturin/backtest-execution-audit/aud-03-funding-ledger/cleanup.json).
+
+## AUD-04 · Chiến lược, portfolio và sản phẩm
+
+**500/500** ca trên source với native đã ghim. Có dấu method
+đã chạy cho **25** phương thức của facade và cả **7** engine
+tương thích trong lát cắt này. Dấu gọi tách khỏi oracle
+kinh tế của từng test. Chạy portfolio direct/prepared, hai
+alpha dùng một ledger, chuyển vốn qua receipt, netting
+theo instrument, grid và DCA theo actual fill, basis/stat-arb,
+basket và options. Giữ bằng chứng về giá bid/ask, rollback
+package, phí, margin và settlement options. Chữ ký public
+và profile từ chối đúng được kiểm cùng các ca dương.
+[JUnit](../.maturin/backtest-execution-audit/aud-04-products/receipts/product-qualified.xml)
+· [Method theo test](../.maturin/backtest-execution-audit/aud-04-products/receipts/method-calls.json)
+· [Profile options](../docs/options_p0_containment.md)
+· [Shared capital](../docs/alpha_portfolio.md).
+
+Lượt setup đầu thiếu fixture options của repo. Bằng chứng
+giữ lượt đó và lượt có fixture đầy đủ. Lượt đạt không cần
+sửa runtime. Giới hạn của static DCA và các đường
+compatibility giữ theo contract công bố. Thu hồi
+**50.974.720 byte**. [Biên nhận](../.maturin/backtest-execution-audit/aud-04-products/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-04-products/cleanup.json).
