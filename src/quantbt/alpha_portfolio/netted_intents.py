@@ -72,6 +72,7 @@ class NettedAlphaIntentsV1:
 
     def __init__(self, *, financial_request, account, symbol, opening, opening_mark_ticks,
                  gross_lot_cap, batches, first_order_id=200_000):
+        from ..core.financial_hedge import hedge_setup
         from ..core.financial_transport import financial_component
 
         self._account, self._symbol = map(checked_count, (account, symbol))
@@ -79,7 +80,7 @@ class NettedAlphaIntentsV1:
         orders = component.order_bundle
         if (component.accounts != (self._account,) or component.admission != "model_proposal"
                 or component.reporting_currency != 0 or len(component.currencies) != 1
-                or orders is None or orders.initial_risk is None
+                or orders is None or orders.initial_risk is None or hedge_setup(component)
                 or tuple(row.method for row in orders.initial_risk.profiles) != ("gross",)):
             raise ValueError("same-instrument allocation requires one native linear quote NET account")
         binding = next((row for row in orders.instruments if row.symbol == self._symbol), None)

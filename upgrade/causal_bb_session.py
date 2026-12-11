@@ -215,14 +215,15 @@ class BBNativeIntents:
         }).encode("ascii")).hexdigest()
 
     def _validate_request(self, request):
+        from quantbt.core.financial_hedge import hedge_setup
         from quantbt.core.financial_transport import financial_component
 
         raw = financial_component(request)
         orders = raw.order_bundle
         if (raw.accounts != (self.account,) or raw.reporting_currency != 0 or len(raw.currencies) != 1
-                or orders is None or len(self.markets) > orders.profile.maximum_commands_per_callback
+                or orders is None or hedge_setup(raw) or len(self.markets) > orders.profile.maximum_commands_per_callback
                 or "financial_stream_committed_risk_report_v1" not in request.handshake.required_capabilities):
-            raise ValueError("BB requires one native quote account and sufficient callback capacity")
+            raise ValueError("BB requires one native quote NET account and sufficient callback capacity")
         by_symbol = {symbol.symbol: symbol for symbol in orders.instruments}
         for market in self.markets:
             symbol = by_symbol.get(market.symbol)

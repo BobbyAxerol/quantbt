@@ -175,3 +175,22 @@ def test_funding_wake_cannot_transfer_lots_before_closeout_receipt():
     assert actor.outstanding_target_times == (12,)
     assert actor.internal_transfers == ()
     assert actor.financial_attribution(result).liquidation_fills[0].portions == (("1h", -24, 1), ("6h", -8, 1))
+
+
+def test_netting_and_bb_refuse_a_physical_hedge_binding_at_ingress(monkeypatch):
+    from tests.q12116.test_hedge_order_lifecycle import hedge_case
+    from upgrade.causal_bb_session import BBMarket, BBNativeIntents
+
+    request = hedge_case(horizon=0)
+    with pytest.raises(ValueError, match="NET account"):
+        _actor(request, opening=(("a", 0), ("b", 0)))
+    caps = tuple(sorted((*request.handshake.required_capabilities, "financial_stream_committed_risk_report_v1")))
+    request = replace(request, handshake=replace(request.handshake, required_capabilities=caps))
+    actor = BBNativeIntents((BBMarket(0, 0, "1", "1", "1", (), (), maximum_lots=100),))
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("physical HEDGE must be refused before native session creation")
+
+    monkeypatch.setattr(NativeFinancialStreamSessionV2, "__init__", forbidden)
+    with pytest.raises(ValueError, match="NET account"):
+        actor.open(request)
