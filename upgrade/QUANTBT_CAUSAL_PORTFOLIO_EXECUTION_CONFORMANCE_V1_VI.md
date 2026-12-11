@@ -420,3 +420,41 @@ profile và snapshot reconnect. G5 giữ `OPEN_RAW_LIFECYCLE`.
 **1.929 inode**. Candidate thực thi giữ cùng source và exact artifact
 của lượt depth. CI và phát hành đang tạm dừng.
 [Cleanup](../.maturin/causal-execution-v13/cleanup.json).
+
+### C6 · Funding settlement và lượng tại fixing của BB 1h · 2026-12-11
+
+Đọc **25.766 rate settlement** HMD cho năm mã trong các khoảng
+baseline 1h và đối chiếu lại toàn bộ dòng với manifest **15:55:32
+UTC**. Rate, event key, clock và provenance giữ nguyên. Có **5.611**
+mốc nguồn lệch mốc đầu giờ. HMD phân loại các dòng là settlement đã
+quan sát và timestamp khả dụng là giả định theo thời điểm sự kiện.
+Truy vấn vượt lịch dữ liệu bị từ chối trên cả năm mã. Mark 1m vẫn
+thiếu và truy vấn instrument as-of vẫn trả thiếu định nghĩa.
+[Từng rate và coverage](../.maturin/causal-execution-v14/receipts/settlement-2.json)
+· [Đối chiếu manifest mới](../.maturin/causal-execution-v14/receipts/rebound-1555.json).
+
+Ghép đúng hash 10 fill tape baseline, dùng lot grid frozen. Trong
+**51.532** cặp rate và tape, xác định được **48.906** mốc flat và
+**2.315** mốc có vị thế ổn định suốt phút fixing. Còn **311** cặp
+có fill trong phút fixing, tương ứng **177** sự kiện theo mã và
+clock. Rate của cả 311 cặp này khác 0. Biên nhận giữ lượng trước
+phút và lượng sau từng fill theo thứ tự tape để đối chiếu khi có
+clock chi tiết. [Bảng cutoff và hash fill tape](../.maturin/causal-execution-v14/receipts/settlement-2.json).
+
+**Đối chứng native BNB.** Dùng rate HMD tại **2023-01-12 00:00:13
+UTC** và fill mua **53,655 BNB** từ tape baseline. Hai kịch bản
+đặt cùng fill trước và sau fixing 1 ns, với giá đóng nến giao dịch
+trước đó **284,79** làm tham chiếu cho oracle. Native giữ cùng vị
+thế cuối. Lượng chịu funding lần lượt là **53,655 BNB** và **0**,
+bút toán **+3,43128751 USDT** và **0**. Cả hai giữ kết quả khi gửi
+lại đúng ID và cold restore trước lúc booking. Lượt đầu ghi nhận
+manifest vừa đổi. Lượt đạt ghim snapshot nến gốc bằng SDK.
+[Native receipt](../.maturin/causal-execution-v14/receipts/native-2.json)
+· [Log lượt đầu](../.maturin/causal-execution-v14/receipts/native-1.log).
+
+**Exit local.** Đã ghim rate và điều kiện xác định entitlement.
+G4 đủ kỳ vẫn cần mark, instrument và liquidity theo profile, clock
+fill/fixing theo nguồn, coverage funding còn thiếu và hồ sơ H01/H02.
+G5 còn export TS gốc. Giữ 53 tệp và thu hồi **94.404.608 byte**,
+**1.929 inode**. CI và phát hành đang tạm dừng.
+[Cleanup](../.maturin/causal-execution-v14/cleanup.json).

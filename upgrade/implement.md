@@ -91807,3 +91807,31 @@ workspace. Mốc nhánh được ghi cùng receipt. [Guide chi tiết](QUANTBT_C
 - Budget một worker, 3 CPU/8 GiB RAM, 120 giây, 256 MiB đĩa tăng thêm,
   dự phòng 5 GiB và 100.000 inode. Giữ 29 tệp và thu hồi 94.408.704 byte,
   1.929 inode. CI và phát hành tạm dừng. [Cleanup](../.maturin/causal-execution-v13/cleanup.json).
+
+#### G4 · Ghép settlement HMD với cutoff vị thế baseline · 2026-12-11
+
+Goal G4/G5, C6 theo [guide BB](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6--funding-settlement-và-lượng-tại-fixing-của-bb-1h--2026-12-11).
+Alpha/data giữ rate, mark, instrument, liquidity và thông tin đủ kỳ.
+Q121/OMA giữ entitlement native. Exit local là xác minh rate đã công
+bố cùng 10 tape baseline, giữ dấu và clock gốc, ghi bằng chứng các
+cutoff cần nguồn chi tiết, kiểm native trước/sau fixing và cold restore.
+
+- **Rate readback đạt.** 25.766 dòng trong khoảng baseline 1h khớp
+  từng trường khi chuyển sang manifest HMD 15:55:32 UTC. Có 5.611
+  mốc lệch đầu giờ. Trong 51.532 cặp rate và tape có 311 cặp với
+  fill và rate khác 0 trong cùng phút fixing, tương ứng 177 sự kiện
+  riêng. Bản đối chiếu giữ trạng thái khả dĩ và vị trí dòng fill.
+  [Rate, cutoff và SHA](../.maturin/causal-execution-v14/receipts/settlement-2.json)
+  · [Manifest mới](../.maturin/causal-execution-v14/receipts/rebound-1555.json).
+- **Native đạt theo kịch bản BNB.** Cùng fill 53,655 BNB ở trước
+  fixing 1 ns nhận funding +3,43128751 USDT. Đặt fill sau fixing
+  1 ns cho bút toán 0. Dùng cùng trade close trước fixing làm proxy
+  trong oracle. Kết quả qua cold restore và lần gửi lại cùng ID.
+  [Native và nguồn oracle](../.maturin/causal-execution-v14/receipts/native-2.json).
+- Budget một worker, 3 CPU/8 GiB, 200 giây, 256 MiB, dự phòng 5 GiB
+  và 100.000 inode. Giữ 53 tệp, thu hồi 94.404.608 byte và 1.929 inode.
+  [Cleanup](../.maturin/causal-execution-v14/cleanup.json).
+
+G4 `OPEN_FULL_PERIOD` theo nguồn point-in-time và H01/H02. G5
+`OPEN_RAW_LIFECYCLE` theo export gốc TS cho hai preset. CI và phát
+hành đang tạm dừng. [Checkpoint nhánh](../.maturin/causal-execution-v14/receipts/owner-checkpoints.txt).
