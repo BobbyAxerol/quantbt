@@ -91784,3 +91784,26 @@ G4 `OPEN_FULL_PERIOD`. Alpha/data còn 4h/6h TriCore, tám biến thể
 portfolio H01, hồ sơ H02 và nguồn mark/luật instrument/L2/funding
 point-in-time cho ứng viên causal đủ kỳ. Manifest 15:00 giữ cùng
 thiếu hụt. CI và phát hành tạm dừng. [Coverage đã kiểm](../.maturin/causal-execution-v10/receipts/hmd-current/coverage.json).
+
+#### G4/G5 · Ứng viên trên cùng nến DOGE/BNB và truy tìm receipt TS · 2026-12-11
+
+Goal G4/G5. Phase C6 giữ baseline vừa chốt và chạy native BB intents
+trên đúng nến lịch sử, đồ thị tín hiệu và clock nguồn đã ghim. Q121/OMA
+giữ native ledger và lifecycle. Alpha/data chịu trách nhiệm mark,
+instrument, liquidity và funding đủ kỳ. C7 đối chiếu SHA từ TS trong
+workspace. Mốc nhánh được ghi cùng receipt. [Guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6c7--so-ứng-viên-trên-hai-nến-lịch-sử-và-rà-receipt-ts--2026-12-11)
+· [Checkpoint nhánh](../.maturin/causal-execution-v13/receipts/owner-checkpoints.txt).
+
+- **Exit C6 theo mô hình.** DOGE và BNB đạt OHLC/OLHC, cold checkpoint
+  sau receipt entry và giữ prefix khi đổi turnover ở seal. Kiểm DOGE
+  thiếu maker và BNB chạm đúng stop trên cả hai đường. Oracle Fraction
+  khớp phí, cash, vị thế và NAV. Tín hiệu tính lại khớp đúng preset.
+  [Qualification](../.maturin/causal-execution-v13/receipts/paired-2.json).
+- **Exit truy nguồn C7.** 0/9 SHA gốc trùng trong 3.985 tệp evidence
+  có tên phù hợp trong workspace. TS/OMA cần bàn giao raw order,
+  ACK/effect, fill, fee/bill và snapshot của đúng profile. H01/H02
+  và G5 giữ các điều kiện mở đã ghi ở trên.
+  [Receipt truy tìm](../.maturin/causal-execution-v13/receipts/g97-lookup.json).
+- Budget một worker, 3 CPU/8 GiB RAM, 120 giây, 256 MiB đĩa tăng thêm,
+  dự phòng 5 GiB và 100.000 inode. Giữ 29 tệp và thu hồi 94.408.704 byte,
+  1.929 inode. CI và phát hành tạm dừng. [Cleanup](../.maturin/causal-execution-v13/cleanup.json).

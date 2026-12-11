@@ -381,3 +381,42 @@ time 32 phút 12 giây, RSS tối đa 2.445.356 KiB. Thu hồi **679.796.736
 byte** và **1.865 inode**, giữ 87 tệp cùng wheel/ELF đã ghim. CI và
 phát hành đang tạm dừng. [Timing](../.maturin/causal-execution-v10/receipts/full.time)
 · [Cleanup](../.maturin/causal-execution-v10/cleanup.json).
+
+### C6/C7 · So ứng viên trên hai nến lịch sử và rà receipt TS · 2026-12-11
+
+**Ứng viên BB native intents.** Ghim wheel core 1.4.0/native 0.4.6
+và ELF đã kiểm ở lượt depth. Tính lại tín hiệu đóng băng từ prefix
+1h và khớp event source của cả hai cửa sổ. Mỗi cửa sổ giữ 65 nến HMD
+đã quan sát và receipt khi nến hoàn tất. Dùng tài khoản khởi động
+20.000 USDT, risk 0,8%, cùng đơn vị đã ghi trong nghiên cứu cũ.
+Khả năng maker, quote nội phút và IOC là kịch bản mô hình có clock
+riêng. Mark là giá đóng của nến giao dịch đã nhận. Funding tắt.
+Lượt đầu gặp guard phiên bản 1.3.0 của alpha gốc. Lượt đạt dùng bộ
+đọc đồ thị tín hiệu đã ghim, config và tham số lot/giá frozen.
+[Qualification và các input](../.maturin/causal-execution-v13/receipts/paired-2.json)
+· [Biên nhận guard](../.maturin/causal-execution-v13/receipts/paired-1.log).
+
+| Ca và đối chứng | Kết quả trên hai đường giá |
+|---|---|
+| DOGE 2022-12-05 09:00 UTC | Fill maker **95.808 lot tại 0,10883**. Sau khi nhận quote Low, IOC reduce-only khớp **0,10705** ở clock mô hình tương ứng. Thay tổng turnover tại seal giữ nguyên lệnh, giá collar, receipt, phí, cash và NAV. Bỏ cơ hội maker cho 0 fill và 0 lệnh thoát, với reserve của GTC đang chờ. |
+| BNB 2026-11-08 22:00 UTC | Lệnh passive mở short **49,23 BNB tại 679,89**, đặt mốc stop **683,14**. High lịch sử **683,00** giữ vị thế. Nâng riêng High đến **683,14** khớp giảm toàn bộ ở quote bảo vệ. Baseline native vào short taker tại **679,75**, nên có mốc stop **683,00**. |
+
+Cả bốn ca gốc khớp toàn bộ command, fill, fee, snapshot và NAV khi
+cold restore sau receipt entry. Oracle Fraction kiểm phí theo role,
+cash, số lot và định giá cuối. Kết quả dùng cùng nến và tín hiệu với
+baseline. Clock, thanh khoản mô hình và cách vào passive là các giả
+định của ứng viên. Phần H01/H02 đủ kỳ vẫn `OPEN_FULL_PERIOD`.
+[Checkpoint và đối chứng](../.maturin/causal-execution-v13/receipts/paired-2.json).
+
+**G5 · Truy tìm bản nguồn trong repo.** So chín SHA gốc với 3.985
+tệp có tên phù hợp ở repo, gồm evidence ignored và các worktree
+nằm trong workspace. Xử lý đủ danh sách ứng viên, đọc 11.501.349
+byte. Kết quả 0/9 hash trùng. Kế thừa phép đọc thành viên bên trong
+ZIP của lượt trước. TS/OMA còn cần export gốc của hai preset cùng
+profile và snapshot reconnect. G5 giữ `OPEN_RAW_LIFECYCLE`.
+[Phạm vi truy tìm và SHA](../.maturin/causal-execution-v13/receipts/g97-lookup.json).
+
+**Exit local.** Giữ 29 tệp và thu hồi **94.408.704 byte** và
+**1.929 inode**. Candidate thực thi giữ cùng source và exact artifact
+của lượt depth. CI và phát hành đang tạm dừng.
+[Cleanup](../.maturin/causal-execution-v13/cleanup.json).
