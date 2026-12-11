@@ -91565,3 +91565,68 @@ Một worker `primus-build` 3 CPU, giới hạn 6–8 GiB RAM. Trần tăng 3 Gi
 dự phòng 5 GiB và 100.000 inode. Chỉ thu hồi scratch đã đăng ký. Giữ
 source/manifest, exact artifacts, failed controls, JUnit và receipts.
 [Inventory](../.maturin/causal-execution-v3/inventory.json).
+
+#### Biên nhận Execution Trust · 2026-12-11
+
+**G0–G3 `PASS_LOCAL_SCOPED`.** Bộ hồi quy rộng trên
+`c0ab8ecc25e9a08c6669b077c8dc8025c6d65202`, tree
+`6ff0f7709dcab0d785ec00495bba69b5932f65e5`, đạt **1.987** ca wheel trực tiếp
+và **266** ca wheel dựng từ sdist. Ứng viên sau guard NET/HEDGE
+`83576c38522c4308358718617d85629abecdea18`, tree
+`7b6d29e388c2082b4e8fdf4eecd3524d76e27fee`, đạt **55 ca mỗi vai trò**.
+Core wheel cuối trùng byte, SHA-256
+`6c018edfa46ccd40e4258816b7048242d8a09e0b142c16cc951e94e70be2848e`.
+Cả hai lượt dùng ELF `128a8dc4c27449aa5a17b99f9b55397ef26d9b2908809a3cf7bfe4812b29e93a`
+đã được kiểm ở lượt trước. Đối chiếu bytes source/wheel, RECORD và import
+origin từng vai trò. Có **29 ca Nautilus 1.230.0** chạy riêng, gồm đủ 15
+ca bị bỏ qua theo dependency trong roster chính. Lượt chéo có **21 ca TS**
+tổng hợp và **72 lượt Dynamic Grid** Python/Rust fast/audit. Giữ log hai
+lỗi harness về tên member ZIP và trường mask. Probe đã sửa chạy lại trên
+cùng artifact. [Qualification](../.maturin/causal-execution-v3/qualification.json).
+
+- **X01–X03 và X08.** Baseline exact 1.3.0/0.4.5 tái hiện đủ năm
+  multiplier lệch sizing. Với multiplier 10, 1 lot và NAV 2.010 trở thành
+  0,1 lot và NAV 2.001 trên ứng viên. Hai ID lớn từng gộp nay tách đúng.
+  Lịch funding rỗng hợp lệ có 0 event. Ca tắt, thiếu, Open/Close, direct,
+  prepared, legacy và phần sizing WFO được kiểm theo roster tương ứng.
+  [Probe 1.3.0](../.maturin/causal-execution-v3/receipts/release130/probe.json)
+  · [Probe ứng viên](../.maturin/causal-execution-v3/receipts/cross-check-verified/direct-probe.json).
+- **X04–X06/X09 và N01/N02.** Ghim preflight reserve và effect theo profile;
+  kiểm lifecycle, partial, fee, signed cash, báo cáo và neutral quanh lot
+  rounding. Với cùng mã, bill `−8` chia `−12/+8/−4` theo fixing dù receipt
+  đến sau transfer. Native IOC bán `32 @82`, giảm `24/8` lot theo sleeve,
+  chia realized `−432/−144` và phí `1/1`. Cash native kết thúc `1.064`,
+  NAV `104`. Kiểm dấu đảo, no-depth, full close, bill correction,
+  net zero, target đến trước/sau receipt, cold resume và hoán vị owner.
+  Hai adapter NET từ chối binding physical HEDGE trước khi tạo native.
+  [Allocation và usage](../docs/alpha_portfolio.md#allocate-virtual-targets-on-one-instrument).
+- **X07, G4 từng đoạn.** Dùng HMD `0.1.0rc13` với snapshot 1m `ee0b5e949b98`
+  và funding `af92d36ed613`. Giữ **108.000 nến 1m** và **225 dòng funding**
+  từ 2026-10-05 đến 2026-10-20 UTC, năm SWAP trong universe frozen. Tổng hợp
+  60 phút thật mỗi giờ và đổi nhãn Open/Close. Ba tín hiệu thật đi qua
+  native, passive timeout → cancel effect → IOC có giá Open HMD và cap
+  một lot mô phỏng. Kết quả qua cold restore, đổi volume chưa FINAL và
+  dời thanh khoản sau arrival. Lượt execution ngắn tắt funding. Lưu exact
+  mẫu nén, giá, phí, NAV và hash. [Signal](../.maturin/causal-execution-v3/receipts/hmd-signal-witness.json)
+  · [Native installed](../.maturin/causal-execution-v3/receipts/hmd-native-guard-direct.json).
+- **X10 và G5.** Có comparator read-only cho exact IDs, clocks, profile,
+  reconnect, orders và ledger. Thử kiểm case cùng NAV lệch fill, giá hoặc
+  phí, late receipt, source duplicate và thiếu reconnect. TS summary giữ
+  đối chiếu cùng fills/funding trên 2.265 cutoff và sai số NAV tối đa
+  `3,09e−11 USDT`. Khoảng này còn cần source order/effect để chứng nhận
+  tự khớp Paper/Demo/live. [Cấu trúc bàn giao](../.maturin/causal-execution-v3/receipts/intake.json)
+  · [Checklist công bố](../docs/execution_validation.md).
+
+| Debt còn mở | Owner và điều kiện đóng |
+|---|---|
+| G4 BB đủ kỳ và các preset | Alpha/data. HMD có nến từ các mốc bắt đầu khác nhau theo mã. Funding settlement đầu tiên từ 2022-01-16 cho bốn mã và 2022-12-23 cho BNB. SDK chưa có các khoảng mark 1m trong bộ core history cho năm mã, và từ chối book replay tại ba cửa sổ có tín hiệu. Ghim nguồn/fallback theo role, volume, instrument, lịch listing và clock cho cả cửa sổ nghiên cứu, rồi đối chiếu replay đủ kỳ. [Coverage](../.maturin/causal-execution-v3/receipts/hmd-coverage.json) · [Mark/trade](../.maturin/causal-execution-v3/receipts/hmd-market-authority.json) · [Book](../.maturin/causal-execution-v3/receipts/hmd-book-coverage.json) |
+| X07 Dynamic Grid producer | Alpha/MAC. Dùng observed position, warmup và receipt theo C6 cho partial exit, protection, stale mark và sizing cap. Tạo replay của đúng producer và các preset frozen để nghiệm thu hành vi chiến lược. |
+| G5 Paper/Demo/live và các hàng audit ngoài | TS/OMA và custodian. Cần chuỗi raw order/ACK/fill/bill và snapshot reconnect theo cùng intent, tài khoản và profile. Hai cohort Demo, bảng 274 ca và matrix 79 hàng được mô tả trong báo cáo. Khi có bundle gốc đúng hash, dùng quy trình C0–C7 để ghép từng hàng với oracle và artifact. |
+
+**Cleanup và bàn giao.** Thu hồi đúng thư mục scratch sau xác minh
+bất hoạt. Tăng **1.013.194.752 byte** và **38.028 inode** trống. Giữ và
+kiểm lại **134 tệp**, hash của hai lượt trước và exact native artifacts.
+Lượt installed rộng mất 5m32s và lượt guard mất 1m16s trong cùng cấu hình
+`primus-build`. Checklist đã gắn ở `README.md`, `AGENTS.md` và mục
+Unreleased. CI và công bố tiếp tục tạm dừng.
+[Cleanup](../.maturin/causal-execution-v3/cleanup.json).
