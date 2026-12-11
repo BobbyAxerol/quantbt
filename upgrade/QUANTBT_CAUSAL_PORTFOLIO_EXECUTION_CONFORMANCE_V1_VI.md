@@ -296,3 +296,31 @@ theo từng preset. CI và phát hành tạm dừng.
 [Qualification](../.maturin/causal-execution-v9/qualification.json)
 · [Cleanup nguồn](../.maturin/causal-execution-v8/cleanup.json)
 · [Cleanup native](../.maturin/causal-execution-v9/cleanup.json).
+
+### C7 · G97 từ receipt native qua khôi phục · 2026-12-11
+
+**Định danh funding correction.** `f6823d2` nối mỗi revision với
+receipt logic đầu tiên của bill. Ca hai bill có cùng lượng, clock và
+cash bắt được correction trỏ sang bill khác. Hai lane đổi mã bill
+vật lý nhưng giữ liên kết logic vẫn khớp. Bản trước lỗi một ca, bản
+sửa đạt 16/16. [Trước sửa](../.maturin/causal-execution-v11/receipts/baseline.log)
+· [Sau sửa](../.maturin/causal-execution-v11/receipts/qualified.log).
+
+**Ledger và lifecycle trên G97 mô phỏng.** Trên core và ELF của lượt
+C6/C7, trích command, effect, fee, clock callback, ledger posting và
+snapshot từ native cho Standalone và Tier-2. Mỗi preset được kiểm ở
+cả hai chế độ feedback. Chạy liên tục và qua cold checkpoint khớp 11
+receipt trong mỗi cặp, gồm snapshot giữa lúc lệnh sibling đang chờ
+hủy. Cả hai giữ vị thế short 20 lot. Cancel có hiệu lực ở t15 và
+được nhận ở t17. Sổ nhả reserve **0,88/0,63 USDT** và khớp phí maker
+**0,04506640/0,04506960 USDT**. Đối chứng chỉ làm mất trạng thái
+chờ hủy, giữ nguyên tiền và lượng, báo lệch ngay ở snapshot reconnect.
+[Raw capture, checkpoint và oracle](../.maturin/causal-execution-v12/receipts/verified/qualification.json)
+· [Import và ELF](../.maturin/causal-execution-v12/receipts/import.json).
+
+**Exit C7 local.** Hai preset và hai chế độ đạt phạm vi mô phỏng.
+Lưu 44 tệp và thu hồi **94.404.608 byte** và **1.929 inode**. TS/OMA
+còn phải đối chiếu chuỗi gốc của đúng profile, gồm order/effect,
+ACK/amend/cancel, fill, fee/bill và snapshot đầu/reconnect/cuối.
+G5 vẫn `OPEN_RAW_LIFECYCLE`. [Cleanup](../.maturin/causal-execution-v12/cleanup.json)
+· [Đối chiếu hồ sơ nguồn TS](../.maturin/causal-execution-v8/receipts/source-ownership.json).

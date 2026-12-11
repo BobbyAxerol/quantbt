@@ -91727,3 +91727,29 @@ inode**, kiểm hash 111 tệp giữ lại. CI và phát hành tạm dừng.
 [Qualification](../.maturin/causal-execution-v9/qualification.json)
 · [Cleanup nguồn](../.maturin/causal-execution-v8/cleanup.json)
 · [Cleanup native](../.maturin/causal-execution-v9/cleanup.json).
+
+#### G5 · Funding bill và snapshot khi sibling chờ hủy · 2026-12-11
+
+Goal G4/G5, phạm vi G97 Standalone và Tier-2 theo [guide G5](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c7--g97-từ-receipt-native-qua-khôi-phục--2026-12-11).
+Owner Q121/OMA giữ lifecycle và ledger native. TS giữ authority
+của Paper/Demo/live. Exit local là đối chiếu hai chế độ feedback,
+hai preset, chạy liên tục và cold checkpoint. Chấm cùng event/receipt
+clock, revision, reserve, phí, cash và lots. Đối chứng thay riêng
+rebinding bill hoặc mất `pending=Cancel` phải báo sai lệch.
+
+- `f6823d2` đạt 16/16 ca comparator sau khi sửa liên kết funding
+  correction vào bill logic. [Regression](../.maturin/causal-execution-v11/receipts/qualified.log).
+- `PASS_NATIVE_QUANTBT_CAPTURE`. Bốn cặp có cùng 11 receipt, cùng
+  ledger và một snapshot reconnect mỗi cặp. Bốn ca thay trạng thái
+  chờ hủy báo lệch ở reconnect. Đây là BNB G97 trên book mô hình.
+  [Qualification](../.maturin/causal-execution-v12/receipts/verified/qualification.json).
+- Budget một worker, 45 giây, 288 MiB tăng thêm, dự phòng 5 GiB
+  và 100.000 inode. Giữ 44 tệp và thu hồi 94.404.608 byte, 1.929
+  inode. CI và phát hành tạm dừng.
+  [Cleanup](../.maturin/causal-execution-v12/cleanup.json).
+
+G5 `OPEN_RAW_LIFECYCLE`. TS/OMA cần đối chiếu raw order/effect,
+ACK/amend/cancel/fill/bill và snapshot reconnect của hai preset theo
+profile thật. Gói G97 bàn giao hash và tóm tắt. Cả chín file gốc
+được dẫn vẫn thiếu trong gói đã nhận.
+[Đối chiếu SHA nguồn](../.maturin/causal-execution-v8/receipts/source-ownership.json).

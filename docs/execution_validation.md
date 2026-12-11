@@ -119,7 +119,9 @@ Provide economic, availability, receive and delivery sequence fields. Amounts, l
 and price ticks are integers in the declared units. Keep order flags such as reduce-only
 as JSON booleans. Put opening, reconnect
 and terminal `cash_counts`, `position_lots` and `working_orders` into their
-own snapshots. [Runnable fixture](../tests/q12116/test_execution_receipt_comparison.py)
+own snapshots. Include the active revision, cumulative fill and pending
+amend or cancel status for each working order when qualifying recovery.
+[Runnable fixture](../tests/q12116/test_execution_receipt_comparison.py)
 
 ```bash
 python tools/compare_execution_receipts.py modeled.json observed.json \
