@@ -405,6 +405,8 @@ impl CarrySessionV1 {
                 credit_book && !orders.liquidity_arrivals.contains(&pending.place.order_id);
             let role = if pending.place.post_only || resting_book {
                 OrderLiquidityRoleV1::Maker
+            } else if let Some(role) = self.modeled_immediate_fee_role(pending, at) {
+                role
             } else if credit_book || binding.maker_fees == binding.taker_fees {
                 OrderLiquidityRoleV1::Taker
             } else {

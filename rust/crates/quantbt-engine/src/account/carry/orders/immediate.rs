@@ -1,5 +1,6 @@
 //! An ordinary modeled IOC or FOK owns one match attempt at arrival.
 
+use super::quantities::price_eligible;
 use crate::{
     account::{carry::*, native_currency::*},
     orders::execution_v1::*,
@@ -11,6 +12,33 @@ pub(super) fn is_immediate(tif: OrderTimeInForceV1) -> bool {
 }
 
 impl CarrySessionV1 {
+    pub(super) fn modeled_immediate_fee_role(
+        &self,
+        order: &NativeOrderV1,
+        at: i64,
+    ) -> Option<OrderLiquidityRoleV1> {
+        let state = self.order_execution.as_ref()?;
+        if self.mode != FinancialAdmissionV1::ModelProposal
+            || state.liquidity.is_some()
+            || state.business_plan.is_some()
+            || !is_immediate(order.place.tif)
+            || !matches!(order.place.demand, OrderDemandV1::Lots(_))
+        {
+            return None;
+        }
+        // The arrival attempt can only use the currently selected side.
+        // Execution still revalidates that opportunity and its fee schedule.
+        state
+            .current_liquidity
+            .get(&(order.place.symbol, order.place.side))
+            .filter(|row| {
+                row.remaining_lots > 0
+                    && row.is_fresh_at(at)
+                    && price_eligible(order, &row.opportunity)
+            })
+            .map(|row| row.opportunity.role)
+    }
+
     pub(super) fn immediate_match_arrival(
         &self,
         state: &OrderExecutionStateV1,

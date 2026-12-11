@@ -122,7 +122,8 @@ impl CarrySessionV1 {
                 let role = if next.place.post_only || retained_maker {
                     OrderLiquidityRoleV1::Maker
                 } else {
-                    OrderLiquidityRoleV1::Taker
+                    self.modeled_immediate_fee_role(&next, event.available_at)
+                        .unwrap_or(OrderLiquidityRoleV1::Taker)
                 };
                 reason = self.validate_working_order(&mut next, event, role)?;
                 if reason.is_none() {

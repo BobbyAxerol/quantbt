@@ -7,8 +7,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.carry import CarryBundle, CarryEvent
-from quantbt.core.order_execution import OrderExecutionScheduledCommand
+from quantbt.core.order_execution import OrderExecutionFee, OrderExecutionScheduledCommand
 from tests.test_mac_p09_native_reference import _limit, request
 from tests.test_mac_p11_joint import _opportunity, _qualified_request
 from upgrade.causal_bb_session import (
@@ -49,6 +50,41 @@ def fill_rows(result):
     return [(row["correlation_id"], row["economic_at"], row["lots"], Fraction(row["price"]))
             for row in book_rows(result, "account.operations")
             if row["kind"] == "PositionFill" and row["parent_row"] is None]
+
+
+@pytest.mark.parametrize("tif", ("ioc", "fok"))
+@pytest.mark.parametrize("roles,cash,expected_fees", (
+    (("maker", "taker"), 45, (1, 3)),
+    (("taker", "maker"), 45, (3, 1)),
+    (("taker", "taker"), 45, (3,)),
+))
+def test_simultaneous_immediate_orders_use_their_own_fee_roles(tif, roles, cash, expected_fees):
+    commands = tuple(
+        replace(_limit(10_000 + symbol, side=side, lots=1, price=PX), symbol=symbol, tif=tif)
+        for symbol, side in enumerate((1, -1))
+    )
+    opportunities = tuple(
+        replace(_opportunity(1 + symbol, at=3, symbol=symbol, side=command.side, price=PX, lots=1),
+                maximum_age_ns=1, role=role)
+        for symbol, (command, role) in enumerate(zip(commands, roles, strict=True))
+    )
+    financial = native_request(markets=2, times=(2, 8), opportunities=opportunities).financial
+    orders = financial.order_bundle
+    fee = OrderExecutionFee(currency=0, basis="quote_notional", rate="0", minimum_count=1)
+    priced = tuple(replace(binding, maker_fees=(fee,), taker_fees=(replace(fee, minimum_count=3),))
+                   for binding in orders.instruments)
+    envelope = _qualified_request(replace(financial, order_bundle=replace(orders, instruments=priced),
+                                          opening_balances=((0, 0, (cash, 0, 0, 0, 0, 0, 0)),)))
+    with NativeFinancialStreamSessionV2(envelope) as owner:
+        while (view := owner.advance_orders()) is not None:
+            owner.submit_orders(commands if view.received_at == 2 else ())
+        result = owner.result(finalize=True)
+    expected = [(command.order_id, 4, command.side, Fraction(100))
+                for command in commands[:len(expected_fees)]]
+    assert fill_rows(result) == expected, result.native.order_execution.report_reasons
+    assert [row["count"] for row in book_rows(result, "account.fees")] == list(expected_fees)
+    balance, = book_rows(result, "account.terminal_balances")
+    assert (balance["available"], balance["reserved"]) == (cash - sum(expected_fees), 0)
 
 
 def run(request, market, *, resume=False, slices=1):
