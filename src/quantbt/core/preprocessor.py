@@ -21,6 +21,7 @@ from .funding_clock import (
     funding_index,
     funding_mask,
 )
+from .market_tape import labeled_market_index, market_utc_index
 
 
 @dataclass(frozen=True)
@@ -79,21 +80,26 @@ def native_market_core_key(market: PreparedMarketArrays, opens: np.ndarray, volu
 
 
 def validate_datetime(dt_input) -> pd.DatetimeIndex:
-    """Return a sorted, unique, UTC DatetimeIndex from any sensible input."""
-    if isinstance(dt_input, pd.DatetimeIndex):
-        idx = dt_input
-    else:
-        idx = pd.to_datetime(pd.Series(dt_input), errors="coerce", utc=True)
-    idx = pd.DatetimeIndex(idx).drop_duplicates().sort_values()
-    if idx.tz is None:
-        idx = idx.tz_localize("UTC")
-    else:
-        idx = idx.tz_convert("UTC")
-    return idx.as_unit("ns")
+    """Return a sorted, unique market calendar using UTC nanoseconds."""
+    return market_utc_index(dt_input).drop_duplicates().sort_values()
+
+
+def normalize_series_clock(series: pd.Series) -> pd.Series:
+    """Normalize a labeled clock without assigning times to positional IDs."""
+    index = series.index
+    if isinstance(index, pd.DatetimeIndex) and str(index.tz) == "UTC" and index.unit == "ns":
+        return series
+    clock = labeled_market_index(index)
+    if clock is None:
+        return series
+    normalized = series.copy(deep=False)
+    normalized.index = clock
+    return normalized
 
 
 def reindex_series_asof(series: pd.Series, index: pd.DatetimeIndex) -> pd.Series:
     """Carry a value from the latest observation at or before each instant."""
+    series = normalize_series_clock(series)
     if not series.index.is_monotonic_increasing:
         # Pandas forward-fills in index order, including on a descending index.
         series = series.sort_index(kind="stable")
@@ -134,13 +140,7 @@ def align_series(
         if not isinstance(s, pd.Series):
             s = pd.Series(s, index=idx)
         else:
-            # ensure UTC
-            s = s.copy(deep=False)
-            if isinstance(s.index, pd.DatetimeIndex):
-                if s.index.tz is None:
-                    s.index = s.index.tz_localize("UTC")
-                else:
-                    s.index = s.index.tz_convert("UTC")
+            s = normalize_series_clock(s)
             s = s[~s.index.duplicated(keep="first")]
             s = reindex_series_asof(s, idx) if forward_fill else s.reindex(idx)
 
@@ -150,10 +150,14 @@ def align_series(
 
 
 def align_portfolio_targets(positions, symbols, idx):
-    for target in positions.values():
-        if isinstance(target, pd.Series) and not target.index.is_unique:
-            raise ValueError("portfolio target timestamps must be unique")
-    return align_series(positions, symbols, idx, fill_val=0.0)
+    normalized = {}
+    for symbol, target in positions.items():
+        if isinstance(target, pd.Series):
+            target = normalize_series_clock(target)
+            if not target.index.is_unique:
+                raise ValueError("portfolio target timestamps must be unique")
+        normalized[symbol] = target
+    return align_series(normalized, symbols, idx, fill_val=0.0)
 
 
 def align_portfolio_prices(closes, highs, lows, symbols, idx, *, sanitize_ranges=False):
@@ -168,6 +172,7 @@ def align_portfolio_prices(closes, highs, lows, symbols, idx, *, sanitize_ranges
             source = observed[symbol]
         if not isinstance(source, pd.Series):
             source = pd.Series(source, index=idx)
+        source = normalize_series_clock(source)
         source = source[~source.index.duplicated(keep="first")]
         valid_closes[symbol] = source.where(np.isfinite(source) & (source > 0.)).dropna().sort_index()
         observed_close = observed[symbol]

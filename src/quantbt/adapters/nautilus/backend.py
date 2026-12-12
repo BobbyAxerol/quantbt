@@ -447,12 +447,7 @@ class NautilusBacktestEngine:
 
     @staticmethod
     def _align_signal(signal: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
-        sig = signal.copy()
-        if sig.index.tz is None:
-            sig.index = sig.index.tz_localize("UTC")
-        else:
-            sig.index = sig.index.tz_convert("UTC")
-        return reindex_series_asof(sig, idx).fillna(0.0)
+        return reindex_series_asof(signal, idx).fillna(0.0)
 
     @staticmethod
     def _make_signal_strategy_classes(nt):

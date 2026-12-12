@@ -14,6 +14,7 @@ from .generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT, CHRON
 from .market_tape import (
     is_positional_market_index,
     labeled_market_index,
+    market_clock_column,
     market_utc_index,
     require_same_market_clock,
 )
@@ -183,7 +184,7 @@ def chronological_market_frames(data, *, symbols=None, datetime_index=None):
         require_executable_candles(frame, source=f"chronology {symbol!r}")
         item = frame.copy(deep=False)
         item.columns = columns
-        clock = next((name for name in ("timestamp", "datetime", "date") if name in columns), None)
+        clock = market_clock_column(columns)
         if clock is not None:
             index = _chronological_index(item[clock])
             labeled = labeled_market_index(item.index)

@@ -355,22 +355,22 @@ def standardize_compatibility_frame(data, datetime_index=None) -> pd.DataFrame:
             "Volume": "volume",
         }
     )
-    has_column_clock = "timestamp" in frame.columns
+    clock_column = market_clock_column(frame.columns)
     index_clock = (labeled_market_index(frame.index)
-                   if datetime_index is not None or has_column_clock else None)
+                   if datetime_index is not None or clock_column is not None else None)
     if datetime_index is not None:
         explicit = market_utc_index(datetime_index)
-        if has_column_clock:
-            require_same_market_clock(market_utc_index(frame["timestamp"]), explicit)
+        if clock_column is not None:
+            require_same_market_clock(market_utc_index(frame[clock_column]), explicit)
         if index_clock is not None:
             require_same_market_clock(index_clock, explicit)
         frame.index = explicit
-    elif has_column_clock:
-        column_clock = market_utc_index(frame["timestamp"], allow_missing=index_clock is None)
+    elif clock_column is not None:
+        column_clock = market_utc_index(frame[clock_column], allow_missing=index_clock is None)
         if index_clock is not None:
             require_same_market_clock(index_clock, column_clock)
-        frame["timestamp"] = column_clock
-        frame = frame.dropna(subset=["timestamp"]).set_index("timestamp")
+        frame[clock_column] = column_clock
+        frame = frame.dropna(subset=[clock_column]).set_index(clock_column).rename_axis("timestamp")
     else:
         frame.index = market_utc_index(frame.index)
     frame = frame[~frame.index.duplicated(keep="first")].sort_index()
@@ -384,6 +384,14 @@ def standardize_compatibility_frame(data, datetime_index=None) -> pd.DataFrame:
     if "volume" not in frame.columns:
         frame["volume"] = 0.0
     return frame
+
+
+def market_clock_column(columns):
+    """Find the candle's single timestamp column across supported aliases."""
+    clocks = [name for name in columns if str(name).lower() in {"timestamp", "datetime", "date"}]
+    if len(clocks) > 1:
+        raise ValueError("market data has multiple timestamp columns")
+    return clocks[0] if clocks else None
 
 
 def market_utc_index(values, *, allow_missing: bool = False) -> pd.DatetimeIndex:
@@ -435,8 +443,9 @@ def _standard_frame(data: pd.DataFrame, datetime_index=None, *, source_timezone:
     )
     require_executable_candles(frame, source="strict market tape")
     positional_index = is_positional_market_index(frame.index)
-    if "timestamp" in frame.columns:
-        source = _strict_index(frame["timestamp"], name="timestamp", source_timezone=source_timezone)
+    clock_column = market_clock_column(frame.columns)
+    if clock_column is not None:
+        source = _strict_index(frame[clock_column], name="timestamp", source_timezone=source_timezone)
         if not positional_index:
             require_same_market_clock(source, _strict_index(frame.index, name="source market index",
                                                            source_timezone=source_timezone))
@@ -468,7 +477,16 @@ def require_same_market_clock(source: pd.DatetimeIndex, explicit: pd.DatetimeInd
 
 
 def _strict_index(value, *, name: str, source_timezone: Optional[str] = None, allow_empty: bool = False) -> pd.DatetimeIndex:
-    raw = pd.DatetimeIndex(pd.to_datetime(value, errors="raise"))
+    values = pd.Index(value)
+    if values.dtype.kind in "OU":
+        parsed = [pd.Timestamp(item) for item in values]
+        awareness = {item.tz is not None for item in parsed if not pd.isna(item)}
+        if len(awareness) > 1:
+            raise ValueError(f"{name} index mixes timezone-aware and timezone-naive timestamps")
+        # Parse explicitly offset-aware rows directly to UTC, including a DST transition.
+        raw = pd.DatetimeIndex(pd.to_datetime(parsed, utc=True)) if True in awareness else pd.DatetimeIndex(parsed)
+    else:
+        raw = pd.DatetimeIndex(pd.to_datetime(values, errors="raise"))
     if allow_empty and raw.empty:
         return pd.DatetimeIndex([], tz="UTC").as_unit("ns")
     if raw.tz is None:

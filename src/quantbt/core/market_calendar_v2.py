@@ -18,7 +18,7 @@ from typing import Mapping, Optional, Sequence
 import numpy as np
 import pandas as pd
 
-from .market_tape import labeled_market_index, market_utc_index, require_same_market_clock
+from .market_tape import labeled_market_index, market_clock_column, market_utc_index, require_same_market_clock
 from .ohlcv_observations import require_executable_candles
 
 
@@ -642,7 +642,7 @@ def _normalize_frames(data, *, symbols, cutoff_timestamp) -> dict[str, pd.DataFr
     for symbol, frame in values.items():
         if not isinstance(frame, pd.DataFrame):
             raise TypeError(f"market data for {symbol!r} must be a DataFrame")
-        timestamp = next((name for name in frame.columns if str(name).lower() == "timestamp"), None)
+        timestamp = market_clock_column(frame.columns)
         clock = frame.index
         if timestamp is not None:
             clock = market_utc_index(frame[timestamp])

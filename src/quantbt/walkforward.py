@@ -21,7 +21,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
-from .core.market_tape import labeled_market_index, market_utc_index, require_same_market_clock
+from .core.market_tape import labeled_market_index, market_clock_column, market_utc_index, require_same_market_clock
 from .core.preprocessor import validate_datetime
 from .core.performance_contracts import (
     ExclusiveWorkProfilerV1,
@@ -5166,11 +5166,9 @@ def _walkforward_market_index(
     """Resolve the row clock shared by calendar validation and strategy slicing."""
     labeled = labeled_market_index(data.index)
     if isinstance(data, pd.DataFrame):
-        columns = data.columns[data.columns.isin(("timestamp", "Timestamp", "Datetime", "Date"))]
-        if len(columns) > 1:
-            raise ValueError(f"walk-forward {label} has multiple timestamp columns")
-        if len(columns):
-            clock = _strict_wfo_datetime_index(data[columns[0]], label=label)
+        column = market_clock_column(data.columns)
+        if column is not None:
+            clock = _strict_wfo_datetime_index(data[column], label=label)
             if labeled is not None:
                 require_same_market_clock(labeled, clock)
             return clock

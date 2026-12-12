@@ -640,6 +640,9 @@ lows = {"BTCUSDT": btc_low, "ETHUSDT": eth_low}
 Time indexes are normalized to UTC. Compatibility routes keep each OHLCV
 row bound to its timestamp when sorting. An explicit `datetime_index`
 must agree with the time labels already carried by the frame.
+A frame can carry one timestamp column, using `timestamp`, `datetime`,
+or `date` regardless of case. Competing columns are rejected. Separate
+price and target series normalize their labeled clocks before alignment.
 
 When a route carries a sparse signal, target, or hedge ratio forward, it
 uses the latest observation at or before the eligible timestamp. This

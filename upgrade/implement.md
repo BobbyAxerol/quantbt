@@ -92369,3 +92369,20 @@ worker 3 CPU và 8 GiB trong `primus-build`, ngân sách 512
 MiB, dự phòng 5 GiB/100.000 inode. Thử trên source và đúng
 ELF đã ghim, giữ trước/sau cùng cleanup. Hosted CI và phát
 hành tiếp tục tạm dừng.
+
+#### AUD-13 · Exit clock và nến nguồn
+
+Q121/OMA/MAC đạt `PASS_LOCAL_SCOPED` cho sáu nhóm lỗi.
+Canonical market giữ cutoff đúng với `Date`/`Datetime`.
+Từ chối hai nguồn clock cột trước thực thi. Strict tape
+giữ instant qua đổi múi giờ. Nautilus trực tiếp từ chối
+nến synthetic hoặc chưa final. Split-field và lịch explicit
+qua scalar, portfolio và prepared giữ cùng time và NAV.
+**127 + 322** lượt kiểm đạt. Thu hồi **56.619.008 byte**
+giữ trace nền, oracle và các JUnit chưa đạt cùng lần sửa.
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-13--clock-nguồn-cutoff-và-nến-đủ-điều-kiện)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-13-input/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-13-input/cleanup.json).
+
+AUD-14 tiếp tục kiểm partial theo capacity, quyền ưu tiên
+và protection OCO trong V4/V5, BAR1M và book đối chứng.

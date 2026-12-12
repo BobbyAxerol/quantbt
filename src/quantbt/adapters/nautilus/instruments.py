@@ -10,7 +10,8 @@ from typing import Sequence
 
 import pandas as pd
 
-from ...core.market_tape import labeled_market_index, market_utc_index, require_same_market_clock
+from ...core.market_tape import labeled_market_index, market_clock_column, market_utc_index, require_same_market_clock
+from ...core.ohlcv_observations import require_executable_candles
 
 
 @dataclass(frozen=True)
@@ -263,6 +264,7 @@ def ensure_utc_ohlcv(data: pd.DataFrame) -> pd.DataFrame:
     Required output columns are lowercase: open, high, low, close, volume.
     Index is a UTC DatetimeIndex.
     """
+    require_executable_candles(data, source="Nautilus candles")
     df = data.copy()
     rename = {
         "Date": "timestamp",
@@ -276,8 +278,9 @@ def ensure_utc_ohlcv(data: pd.DataFrame) -> pd.DataFrame:
     }
     df = df.rename(columns=rename)
     labeled = labeled_market_index(df.index)
-    if "timestamp" in df.columns:
-        clock = market_utc_index(df["timestamp"])
+    clock_column = market_clock_column(df.columns)
+    if clock_column is not None:
+        clock = market_utc_index(df[clock_column])
         if labeled is not None:
             require_same_market_clock(labeled, clock)
         df.index = clock

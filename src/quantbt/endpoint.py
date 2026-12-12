@@ -73,7 +73,7 @@ from .core.market_tape import PreparedMarketTape, market_utc_index, prepare_mark
 from .core.market_tape import standardize_compatibility_frame as _standardize_frame
 from .core.ohlcv_observations import require_executable_candles
 from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
-from .core.preprocessor import (PreparedMarketArrays, align_portfolio_prices, reindex_series_asof,
+from .core.preprocessor import (PreparedMarketArrays, align_portfolio_prices, normalize_series_clock, reindex_series_asof,
                                 slice_prepared_market_arrays, validate_datetime)
 from .core.market_calendar_v2 import (
     CalendarPolicyV2,
@@ -7315,7 +7315,5 @@ def _ensure_utc_index(index) -> pd.DatetimeIndex:
 
 
 def _align_series(series: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
-    ser = series.copy()
-    if isinstance(ser.index, pd.DatetimeIndex):
-        ser.index = ser.index.tz_localize("UTC") if ser.index.tz is None else ser.index.tz_convert("UTC")
+    ser = normalize_series_clock(series)
     return reindex_series_asof(ser[~ser.index.duplicated(keep="first")], idx)

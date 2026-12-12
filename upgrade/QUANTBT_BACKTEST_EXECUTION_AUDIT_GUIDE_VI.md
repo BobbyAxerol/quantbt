@@ -630,3 +630,26 @@ Hosted CI và phát hành tiếp tục tạm dừng.
 · [Quy tắc OKX cho lệnh limit](https://www.okx.com/en-us/help/x-basic-order-types)
 · [OKX funding](https://www.okx.com/en-us/help/perps-funding-fee-mechanism)
 · [Nautilus matching](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/).
+
+### AUD-13 · Clock nguồn, cutoff và nến đủ điều kiện
+
+| Phát hiện | Bằng chứng và sửa tại owner |
+|---|---|
+| Q121 · Alias và cutoff | `Date` và `Datetime` trên index vị trí bị ghi thành **0–5 ns**. Lượt cắt tại 06:00 UTC giữ nhầm cả sáu nến. Dùng chung nhận diện alias. Sau sửa endpoint giữ đúng ba nến **100/103/120**. |
+| Q121/OMA · Hai cột clock | V4/V5 và prepared dùng một cột và bỏ qua alias mâu thuẫn khai báo. Strict/Nautilus trả lỗi pandas khi tên cột chồng nhau. Dùng cùng phép từ chối rõ ràng ở các ingress. |
+| Q121 · Offset nguồn | Strict tape từ chối nhiều offset tường minh đi qua DST. Hai biểu diễn nay cho cùng signature và UTC-ns. Ca trộn nhãn naive và aware bị từ chối. |
+| OMA · Nến Nautilus trực tiếp | Nến gắn `synthetic` hoặc thiếu final vẫn được khớp. Trace cũ có **1 @120** từ nến synthetic và NAV **1.016,8972**. Adapter nay kiểm flags trước khi dựng bar. |
+| Q121/MAC · Series giá và target tách riêng | ISO với offset xen kẽ làm scalar hoặc portfolio lỗi reindex. Chuẩn hóa clock trước khi so exact hoặc carry as-of. Direct và prepared giữ vị thế **0/0/1/1/0/0** và NAV **1.017**. Hai target cùng instant bị từ chối sau chuẩn hóa. |
+| Q121 · Lịch engine tường minh | Native portfolio và legacy biến mốc có phần lẻ **1 ns** thành `NaT` khi trộn định dạng. Cùng parser UTC-ns cho hai engine cho NAV **1.017** và lịch đúng oracle. |
+
+**Exit `PASS_LOCAL_SCOPED`.** **127** ca clock/prepared
+và **322** ca caller đạt trên source với ELF đã ghim. Lượt
+nền có **18** ca chưa đạt và hai ca lịch engine tách riêng.
+Hai control nền xác nhận trace actual fill và oracle price
+trước khi so biến hình dữ liệu. Thu hồi **56.619.008 byte**
+và **1.150 inode**, giữ **36** tệp. Budget 512 MiB, một
+worker 3 CPU và 8 GiB RAM, dự phòng 5 GiB/100.000 inode.
+[Trace nền](../.maturin/backtest-execution-audit-r3/aud-13-input/receipts/old-artifact-economics.json)
+· [JUnit clock](../.maturin/backtest-execution-audit-r3/aud-13-input/receipts/clock-qualified.xml)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-13-input/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-13-input/cleanup.json).

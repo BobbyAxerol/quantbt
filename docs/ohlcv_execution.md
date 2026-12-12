@@ -270,6 +270,9 @@ clocks must identify the same instants in row order. On an already prepared
 tape, any explicitly supplied funding events must match the sealed event
 times and rates. A run that sets `use_funding=False` uses an immutable
 funding-disabled view, including when the prepared tape has a settled schedule.
+Explicit offsets can vary from row to row. Strict tapes require a consistent
+source timezone for naive clock labels and reject a clock that mixes naive
+and offset-aware rows.
 
 Raw frames and prepared order replay accept `funding_rate` with an
 explicit `funding_event_mask`. The event mask uses the exact bar calendar
