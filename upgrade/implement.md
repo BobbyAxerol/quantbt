@@ -92728,3 +92728,9 @@ phân bổ và RI đọc. Không ghép nhánh hay khởi động CI.
 sửa runtime. [Cleanup](../.maturin/backtest-execution-audit-r12/aud-38/cleanup.json)
 đã giữ log và hash. AUD-39 dùng lại artifact df5b12b, cài mới từng
 vai trò và kiểm lại roster theo đúng quyền đã duyệt.
+
+**AUD-39 PASS_LOCAL_SCOPED**. [Biên nhận, owner và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-39--pass_local_scoped).
+Chốt kiểm thử 5b90138, runtime df5b12b. Wheel trực tiếp và wheel từ
+sdist cùng đạt 346/346. Đã [thu hồi môi trường tạm](../.maturin/backtest-execution-audit-r12/aud-39/cleanup.json)
+và xác minh lại hash. Hai pha tăng tổng 141.979.648 byte trống.
+Không mở thêm phase, CI hoặc phát hành.

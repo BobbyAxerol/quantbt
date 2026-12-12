@@ -1628,3 +1628,23 @@ khi append và phép so sánh ID xuyên hai lịch lệnh. Dùng cùng root khi
 restore. ID báo cáo thay đổi theo vị trí phản hồi trong dòng chung,
 kiểm riêng với giá, lượng và clock. [Cleanup](../.maturin/backtest-execution-audit-r12/aud-38/cleanup.json)
 tăng 47.333.376 byte. Chuyển AUD-39 trên đúng bộ AUD-37.
+
+### AUD-39 · PASS_LOCAL_SCOPED
+
+Commit kiểm thử 5b90138dec36df91c4694eefc22f5b9fe39ef857, tree
+9a4257a9f69afc7844f3d7ec4e3c7823be91d8cc. Runtime df5b12b không đổi.
+[Biên nhận installed](../.maturin/backtest-execution-audit-r12/aud-39/review.json).
+Cài mới từ hai wheel AUD-37 trùng hash, dùng chung ELF 6ef2ad4b.
+Mỗi vai trò đạt 346/346 ca, không skip. Cùng 896 tệp khớp source,
+cùng ID kiểm thử và lượt gọi API theo từng ca. Danh mục 51 phương
+thức và 18 workload giữ nguyên. Không suy rộng từ roster này ra
+toàn bộ các tổ hợp endpoint. [Cleanup](../.maturin/backtest-execution-audit-r12/aud-39/cleanup.json)
+tăng 94.646.272 byte, giữ 30 tệp. Muốn chạy lại cần cài mới.
+
+Không có lỗi mới cần quyết định trong vòng 12. Phạm vi chứng minh
+là fixture gross NET và IOC hai mã. Q121 giữ giới hạn một lần thử
+cho mỗi mandate. Ở gross thông thường, hủy hiệu lực t20 cho phép
+lượt kiểm t20, hủy t21 không cấp lại quyền dùng quote t22. MAC giữ
+kiểm quyền giảm động ở replay. OMA giữ phạm vi BAR1M và stress riêng.
+Không bổ sung bằng chứng BB, parity TS hoặc thay đổi kết luận FOK
+Nautilus. CI và phát hành tiếp tục tạm dừng.
