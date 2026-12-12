@@ -828,3 +828,30 @@ sau cleanup. Ngân sách cuối 1 GiB, một worker 3 CPU/8 GiB,
 Hosted CI và phát hành ở trạng thái tạm dừng.
 [Cleanup](../.maturin/backtest-execution-audit-r3/aud-18-installed/cleanup.json)
 · [Manifest giữ lại](../.maturin/backtest-execution-audit-r3/aud-18-installed/retained.sha256).
+
+## Vòng phản chứng thứ tư · 2026-12-12
+
+Goal `quantbt-backtest-execution-audit-round-4` từ
+`1813bdbcda6f17ae78c624f7adf6980c0d726c1b`. Dùng
+[census AUD-18](../.maturin/backtest-execution-audit-r3/aud-18-installed/receipts/verified-census.json)
+để giữ toàn bộ route. Mỗi phát hiện phải có đối chứng trên nền,
+sửa tại owner và một cách kiểm khác sau sửa. Ghi lại giới hạn
+và sai khác giữa các mô hình.
+
+| Phase | Owner và phép phản chứng | Exit |
+|---|---|---|
+| AUD-19 | Q121/OMA kiểm điểm chạm, gap, lệnh có điều kiện, quyền khớp phần dư, hiệu lực lệnh V4/V5, nội nến và giới hạn margin. | Hai phía, hai path, Python/Rust, oracle độc lập cho giá, thời điểm, phí và vị thế. |
+| AUD-20 | Q121/OMA/MAC kiểm BAR1M theo prefix, bracket, nhiều lệnh, book, portfolio và tài khoản. | So order, cash và NAV, đối chiếu Nautilus trong phần trùng hợp đồng, kiểm receipt và cold restore. |
+| AUD-21 | Q121/RI/MAC/OMA kiểm toàn census, caller, scorer, chiến lược và archive trên hai bản cài. | Ghim artifact, từng route có test hoặc refusal đúng phạm vi, không còn lỗi xác nhận trong ma trận. |
+
+Một worker qua primus-build, 3 CPU, tối đa 8 GiB RAM.
+Ngân sách đĩa 512 MiB mỗi lượt probe, 1 GiB cho core
+installed, thêm 8 GiB nếu thay Rust cần build lại. Giữ 5 GiB
+và 100.000 inode trống. Mỗi phase chỉ thu hồi scratch đã
+ghi inventory và kiểm inactive. Giữ log, JUnit, SHA và các gói.
+[OKX limit và TIF](https://www.okx.com/en-us/help/x-basic-order-types)
+và [Binance Spot TIF](https://developers.binance.com/docs/binance-spot-api-docs/enums)
+cho phép kiểm tính tức thời của IOC, toàn bộ lượng FOK và
+hiệu lực GTC. [Nautilus matching](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/)
+cần cùng kiểu book và chính sách tiêu thụ depth. OHLC/OLHC
+là kịch bản đã khai báo. Không suy ra queue từ nến.

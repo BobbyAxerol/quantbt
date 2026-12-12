@@ -92462,3 +92462,15 @@ Giữ chứng cứ, hosted CI và phát hành tạm dừng.
 · [Review](../.maturin/backtest-execution-audit-r3/aud-18-installed/review.json)
 · [Census](../.maturin/backtest-execution-audit-r3/aud-18-installed/receipts/verified-census.json)
 · [Cleanup](../.maturin/backtest-execution-audit-r3/aud-18-installed/cleanup.json).
+
+### Goal quantbt-backtest-execution-audit-round-4
+
+Bobby duyệt trọn vòng local từ `1813bdb` tại
+`feat/causal-execution-conformance`. Giữ pause CI và public.
+[Guide, oracle, budget và exit AUD-19–21](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-phản-chứng-thứ-tư--2026-12-12).
+Đã kiểm Q121 95d4679, OMA 26aaa56, RI 3000958 và NEXT-07
+d05872d trong lịch sử. MAC bcf5a33 chỉ giao tại unified plan.
+Q121 chốt chronology và ledger trước, OMA kiểm BAR1M và TIF,
+MAC và RI kiểm portfolio, caller và readback sau cùng. Tái hiện
+trước sửa, kiểm lại biến thể khác, lưu debt theo owner và chỉ
+đóng sau cleanup cùng kiểm chứng hai vai trò cài đặt.
