@@ -2083,3 +2083,72 @@ kiểm thuần dùng source trực tiếp. Phạm vi theo AUD-48.
 [Cleanup](../.maturin/backtest-execution-audit-r17/aud-49/cleanup.json)
 tăng 417.128.448 byte trống, giữ 37 tệp, đã kiểm hash. Cần cài
 lại trước khi chạy lại. Đóng vòng 17 local. CI và phát hành tạm dừng.
+
+## Vòng 18 · Thanh khoản và số dư từng lệnh
+
+Bobby duyệt AUD-50 từ b471014 trên nhánh causal. Q121 giữ matching
+và reserve, OMA giữ profile, MAC phân bổ sau fill, RI đọc receipt.
+Kiểm giao giữa giá giới hạn và giá thực, nhiều partial, đổi giá
+và lượng, cancel/replace, post-only, IOC/FOK, OCO, trailing, bracket
+nhiều tầng và tranh chấp depth. Đối chiếu từng bước bằng sổ độc lập
+theo số nguyên hoặc số biểu diễn chính xác, thử đảo thứ tự, thay
+tương lai, cắt phiên hợp lệ, kiểm absence của bút toán thừa.
+Ràng buộc theo route hiện có. Sửa lỗi tái hiện và chạy hồi quy.
+
+AUD-51 kiểm hai bản cài và SHA/tree sau AUD-50. Tái dùng artifact
+nếu nguồn và hợp đồng đóng gói không đổi. Một worker primus-build
+3 CPU và 8 GiB. AUD-50 tối đa 6 GiB, AUD-51 tối đa 1 GiB tăng
+thêm, duy trì 5 GiB và 100.000 inode. Chỉ dọn scratch đã kiểm kê
+của từng phase trong .maturin/backtest-execution-audit-r18, giữ
+artifact, log, lỗi, oracle và biên nhận. CI và phát hành vẫn dừng.
+
+### AUD-50 · Biên nhận theo giá và số dư
+
+**PASS_LOCAL_SCOPED** từ b471014, runtime b477733. [Lịch sử 17 vòng](QUANTBT_EXECUTION_AUDIT_CHANGELOG_R01_R17_VI.md)
+đối chiếu 58 commit và 181 path. Không phát hiện sai lệch runtime
+mới từ 246 ca dưới đây. Giữ mã thực thi và mặc định hiện hành.
+
+- **Q121 và MAC** · [76 ca depth và reserve](../tests/q12116/test_order_depth_cash_path.py).
+  Mỗi prefix kiểm quote khả dụng, quote giữ, base nhận, lệnh và
+  chi phí theo fill. Partial 2 lot tốn một phí, còn bốn lot có thể
+  tốn bốn phí. Dịch một đơn vị quanh cận vốn khi đổi giá sang 104,
+  khớp ở 103 và 104, kiểm lại cancel và quyền dùng depth còn lại.
+  Kiểm priority khi giảm, tăng, sai giá post-only và thiếu tiền.
+  Hai alpha chia 7 lot tại ba mức. Đảo tên trong bảng ánh xạ,
+  đổi chiều, so IOC/FOK/GTC/post-only, kiểm từng cash posting và
+  position posting, ngắt sau từng callback ở nhánh đảo thứ tự.
+- **OMA và Q121** · [90 ca bảo vệ](../tests/q12116/test_protection_cash_partition.py).
+  Bracket bốn TP dựa trên 40 lot thực khớp. Khi TP1 nhận 3 ở 110
+  rồi 7 ở 120, TP2 chỉ nhận 3 ở 120. Stop thoát 20 và 7 tại 90
+  sau khi phần giữ được giải phóng. Kiểm phí từng fill, trailing
+  quanh 105 khi hồi giá. BAR1M kiểm volume 10–23, lệnh thường và
+  TP cùng giá 106. Đảo priority qua thời điểm trigger, so giá từng
+  fill, số dư khả dụng và reserve sau khi chuyển sang phút thứ hai.
+  Kiểm hai chế độ feedback, cold restore sau seal trước receipt ở
+  volume 11, 15 và 21.
+- **Q121 và RI** · [80 ca thay lệnh](../tests/q12116/test_oco_capacity_replacement.py).
+  Python và Rust V4/V5, hai chiều, hai hướng gap, capacity 0–4.
+  FOK thay TP cần đủ 3 lot ở lượt của mình. Khi thất bại, IOC sau
+  vẫn dùng phần đủ quyền, OCO cũ giữ đường thoát cho số còn lại.
+  Đối chiếu trạng thái lệnh, giá thực, phí, vị thế và NAV.
+
+[Biên nhận](../.maturin/backtest-execution-audit-r18/aud-50/review.json)
+và [JUnit](../.maturin/backtest-execution-audit-r18/aud-50/receipts/candidate.xml)
+ghi 931/931, gồm 246 mới và 685 hồi quy. Ruff đạt trên ba module.
+Hai cảnh báo OHLC retired và một cảnh báo record_property trong
+xunit2, thuộc tính depth_ledger vẫn có trong XML. Giữ lần probe lỗi
+do thêm book vào request mà chưa cập nhật capability. Tạo lại
+FinancialExecutionRequestV1 để handshake phản ánh book thực.
+[Bảy đối chứng âm](../.maturin/backtest-execution-audit-r18/aud-50/receipts/mutations.xml)
+phát hiện nhả tiền sớm, nhầm owner, ghi trùng reserve, tăng depth,
+bỏ phí, trailing sớm và nhân đôi stop.
+[Cleanup](../.maturin/backtest-execution-audit-r18/aud-50/cleanup.json)
+tăng 49.078.272 byte trống, giữ 65 tệp.
+
+**Giới hạn.** Q121 dùng [queue bảo thủ](../docs/upgrades/q121-09/queue_latency_limits.md).
+Khi tăng size phải xếp lại theo lượng hiển thị, có thể khớp ít hơn.
+OMA giữ [fill-OCO](../docs/upgrades/q121-10/policy_examples.md) với
+khoảng chờ giải phóng TP trước khi dùng lại inventory cho stop.
+Đối chiếu venue cần trace đúng profile. BAR1M chỉ theo đường giá
+đã khai báo. MAC dùng tài khoản linear và phí cố định trong ca
+tranh chấp. Không mở rộng sang parity thật hoặc mọi profile risk.

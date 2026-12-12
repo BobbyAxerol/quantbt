@@ -92853,3 +92853,18 @@ Mỗi vai trò đạt 1.856/1.856, cùng ID, wheel 55c915fe54c9, ELF
 d26bc3cf3775, 897 tệp khớp source. Cleanup tăng 417.128.448 byte
 trống. Đóng vòng 17 local theo giới hạn AUD-48. Giữ CI và phát
 hành tạm dừng theo yêu cầu.
+
+#### AUD-50–51 · Vòng mười tám
+
+[Guide, budget và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-18--thanh-khoản-và-số-dư-từng-lệnh).
+Bobby duyệt từ b471014. Rà refs Q121 95d4679, OMA 26aaa56, RI
+3000958, NEXT d05872d và MAC bcf5a33. Giao tại matching, phí,
+reserve và quyền owner. Kiểm Q121 và OMA trước, MAC và RI theo
+fill và receipt. Tạo ca mới, sửa sai lệch, đối chiếu Git từng vòng,
+chạy lại roster chịu ảnh hưởng và kiểm hai vai trò cài offline.
+
+**AUD-50 PASS_LOCAL_SCOPED.** [Ca mới và phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-50--biên-nhận-theo-giá-và-số-dư)
+và [tra cứu 58 commit, 181 file vòng 1–17](QUANTBT_EXECUTION_AUDIT_CHANGELOG_R01_R17_VI.md).
+246 mới, 685 hồi quy, 7 đối chứng âm đạt. Không đổi runtime b477733.
+Giữ giới hạn queue mô phỏng và khoảng chờ fill-OCO. Cleanup tăng
+49.078.272 byte trống. AUD-51 kiểm lại hai vai trò bằng artifact đã ghim.
