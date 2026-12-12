@@ -92516,3 +92516,17 @@ sửa đạt. MAC/OMA đối soát năm mã gap, BB native và TWAP spot.
 RI giữ drawdown theo mẫu. BB frozen giữ bằng chứng lỗi, loại
 khỏi claim rủi ro, participation và pilot. Cleanup tăng trống
 39.120.896 byte. Chuyển AUD-23, kiểm lại hai vai trò đầy đủ.
+
+#### AUD-23 · PASS_LOCAL_SCOPED, kết thúc vòng 4
+
+[Chốt ứng viên, JUnit, census, cleanup và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-23--nghiệm-thu-hai-bản-cài-sau-sửa-listed_mask).
+Source/test `459574f1ac12bc3daabb52d62e804429be30fe75`,
+tree `384b09ee4fb4bdcd62de1e25a3f8b2105f358145`.
+Trên mỗi wheel 2.263 + 70 + 20 lượt đạt, 2.350 tên riêng,
+0 skip, 51 method, 7 engine và 18 workload gồm hai refusal V3.
+Bảy nhóm sai lệch engine đã sửa trong ma trận. Alpha BB frozen
+giữ nguyên để đối chứng, không đủ cho claim pilot, cap hoặc
+intrabar MDD. Q121/Data giữ cờ quan sát, OMA/MAC giữ phạm vi
+lifecycle và tài khoản, RI giữ clock báo cáo. Cleanup AUD-23
+tăng trống 433.770.496 byte, xác minh lại các manifest. Commit
+bàn giao chỉ thay guide và unified plan. CI/public vẫn tạm dừng.

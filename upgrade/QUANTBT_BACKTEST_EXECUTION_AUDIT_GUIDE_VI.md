@@ -979,3 +979,39 @@ cho cùng kết quả theo từng fixture.
 · [Hướng dẫn cho người dùng](../docs/conditional_execution.md#minute-risk-and-scheduled-entries)
 · [Cleanup](../.maturin/backtest-execution-audit-r4/aud-22/cleanup.json).
 Tăng trống 39.120.896 byte. Chạy lại census AUD-23 trên SHA mới.
+
+### AUD-23 · Nghiệm thu hai bản cài sau sửa listed_mask
+
+**PASS_LOCAL_SCOPED** trên source/test
+`459574f1ac12bc3daabb52d62e804429be30fe75`, tree
+`384b09ee4fb4bdcd62de1e25a3f8b2105f358145`. Python 3.12.13.
+Core 1.4.0 và native 0.4.6 là ứng viên local, native dùng profile dev.
+[Review, hash, import origin](../.maturin/backtest-execution-audit-r4/aud-23/review.json)
+· [Census và đối chứng từng method](../.maturin/backtest-execution-audit-r4/aud-23/receipts/verified-census.json)
+· [Manifest artifact](../.maturin/backtest-execution-audit-r4/aud-23/receipts/artifacts.sha256).
+
+| Vai trò | Chính | Biến thể | W3 một luồng | Tên ca riêng | Skip/lỗi |
+|---|---:|---:|---:|---:|---:|
+| [Wheel trực tiếp](../.maturin/backtest-execution-audit-r4/aud-23/receipts/direct.xml) | 2.263 | 70 | 20 | 2.350 | 0 |
+| [Wheel từ sdist](../.maturin/backtest-execution-audit-r4/aud-23/receipts/rebuilt.xml) | 2.263 | 70 | 20 | 2.350 | 0 |
+
+Danh sách ca trùng nhau giữa hai vai trò, có ba tên trùng giữa
+các suite trong một vai trò. Cả 890 member của quantbt đã đối chiếu
+với source và tệp cài. Hai wheel giống nhau từng byte, SHA-256
+`0398e0236b77cd015fe12054008b2da976460a32934ba4552c2dfea4905f7cdd`,
+cùng ELF AUD-20b. Ghi nhận 51/51 method public trả kết quả,
+7 engine tương thích, 16 workload có bằng chứng theo phạm vi
+và 2 đường V3 từ chối đúng.
+
+Q121/Data, OMA, MAC và RI giữ phạm vi của từng fixture. Bảy nhóm
+lỗi engine đã có phản chứng sau sửa. Không suy ra từ độ phủ
+method rằng mọi tổ hợp profile đều đạt. Giữ cảnh báo unordered
+OHLC và DCA tĩnh, giới hạn số học AUD-19, sample drawdown và
+rủi ro của alpha frozen ở AUD-22. Dữ liệu nến không xác lập
+queue, thứ tự giao dịch thật hay parity paper/live. Không thay đổi
+claim CI, release hoặc hiệu suất.
+[Cleanup cuối](../.maturin/backtest-execution-audit-r4/aud-23/cleanup.json)
+tăng trống 433.770.496 byte. Sáu lần thu hồi ghi tổng biến động
+trống +2.458.615.808 byte và +44.275 inode tại các thời điểm đo.
+Giữ manifest, log, thất bại đầu, wheel và sdist. Cần cài lại
+khi chạy tiếp.
