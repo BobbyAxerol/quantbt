@@ -92706,3 +92706,10 @@ theo số lot sau định cỡ. [Biên nhận và đối chứng](QUANTBT_BACKTE
 gồm 160 ca mới, 518 hồi quy và 1.258 ca Rust. Giữ 12 lỗi native
 trên bản cũ để đối chiếu. [Cleanup](../.maturin/backtest-execution-audit-r11/aud-36/cleanup.json)
 đã kiểm hash. AUD-37 kiểm lại cùng roster trên hai vai trò installed.
+
+**AUD-37 PASS_LOCAL_SCOPED**. [Ứng viên, hash và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-37--pass_local_scoped).
+Đã kiểm df5b12b trên hai bản cài độc lập. Mỗi bản đạt 678/678 ca,
+cùng ELF và 896 tệp khớp source. [Cleanup](../.maturin/backtest-execution-audit-r11/aud-37/cleanup.json)
+đạt. Duy trì phạm vi chứng minh riêng theo clock, thanh khoản và
+valuation FX. Không thay đổi các giới hạn của vòng 10. CI và phát
+hành tiếp tục tạm dừng.

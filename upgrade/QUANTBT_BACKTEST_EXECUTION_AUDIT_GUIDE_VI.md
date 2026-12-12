@@ -1560,3 +1560,23 @@ Clippy đạt. Giữ log lần biên dịch lỗi borrow, các lần sửa phép
 cột vị thế, dấu chi phí funding và điều kiện STP.
 [Cleanup](../.maturin/backtest-execution-audit-r11/aud-36/cleanup.json)
 thu hồi quan sát 683.732.992 byte. Chuyển AUD-37 để kiểm hai bản cài.
+
+### AUD-37 · PASS_LOCAL_SCOPED
+
+Ứng viên df5b12beb339669064d1d46655d5003e5a865c6e, tree
+5343776c3bb6ddc8e0b9af7d45886edfd2ad1362, core 1.4.0 và native
+0.4.6 local. [Hai vai trò](../.maturin/backtest-execution-audit-r11/aud-37/review.json)
+đạt cùng 678/678 ca, không skip. Mỗi vai trò có 30 cảnh báo từ
+đối chứng portfolio legacy và DCA tĩnh đã retired. Wheel trực tiếp
+và wheel từ sdist trùng SHA-256 83aa35075667c5812638927a7459d8c7be7ba7f3685c234c343e429bd3b6fefd.
+Cả hai nạp ELF 6ef2ad4bf4ea6fd2a1ffbda2af6c6f05b9687f0fd5ad4371c51ccbd595bdb4e0.
+So khớp 896 tệp với source, từng ID kiểm và số lần gọi endpoint.
+Danh mục 51 method và 18 workload không đổi. Phạm vi kiểm kinh tế
+là các route ở AUD-36. Các facade dùng chung matcher nên oracle
+Decimal và các đối chứng khác clock vẫn cần thiết.
+
+[Cleanup](../.maturin/backtest-execution-audit-r11/aud-37/cleanup.json)
+tăng 414.478.336 byte trống, bảo toàn 37 tệp. Muốn chạy lại cần cài
+mới. Không đổi điều kiện về quyền giảm động của MAC, stress BAR1M
+của OMA, sáu sai khác FOK Nautilus của Q121 hay bằng chứng BB và TS.
+Không suy ra parity venue hoặc chuyển chứng nhận từ local sang CI.
