@@ -92688,3 +92688,21 @@ trên bộ kiểm 011c8b4, runtime 49de2ff. Mỗi vai trò 190/190 ca,
 trong đó 136 mới. Thu hồi scratch hai pha, tăng tổng cộng
 141.971.456 byte. Giữ giới hạn Q121, OMA, MAC và Data/TS theo
 guide. Không mở CI hoặc phát hành.
+
+#### AUD-36–37 · Vòng mười một
+
+[Owner, phạm vi, đối chứng và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-11--đối-chiếu-kinh-tế-giữa-các-endpoint).
+Đã đối chiếu 55aa36f với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d và MAC bcf5a33. Chỉ MAC có commit riêng trong plan
+về giữ phát hành. Q121 giữ khớp và ledger, OMA giữ clock BAR1M,
+MAC target portfolio rồi RI đọc receipt. Duy trì dừng CI và public.
+
+AUD-36 giữ lỗi [journal trên wheel cũ](../.maturin/backtest-execution-audit-r11/aud-36/receipts/cond0.log).
+Dựng lại native, tăng budget AUD-36 lên 6 GiB theo guide. Không thay
+ABI hay điều kiện cấp lot cho lệnh gửi trực tiếp.
+
+**AUD-36 PASS_LOCAL_SCOPED**. MAC/Q121 sửa chênh lệch mục tiêu
+theo số lot sau định cỡ. [Biên nhận và đối chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-36--pass_local_scoped)
+gồm 160 ca mới, 518 hồi quy và 1.258 ca Rust. Giữ 12 lỗi native
+trên bản cũ để đối chiếu. [Cleanup](../.maturin/backtest-execution-audit-r11/aud-36/cleanup.json)
+đã kiểm hash. AUD-37 kiểm lại cùng roster trên hai vai trò installed.

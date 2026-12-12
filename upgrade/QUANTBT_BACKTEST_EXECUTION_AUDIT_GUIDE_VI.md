@@ -1507,3 +1507,56 @@ không xác nhận tự khớp paper/live. [Cleanup](../.maturin/backtest-execut
 tăng 94.642.176 byte, giữ 30 tệp. Đã dừng hai bản cài tạm.
 Không cần quyết định xử lý lỗi runtime trong tập này. Duy trì
 tạm dừng CI và phát hành theo quyết định của Bobby.
+
+## Vòng 11 · Đối chiếu kinh tế giữa các endpoint
+
+Bobby duyệt AUD-36–37 từ 55aa36f. Q121 đối chiếu event-driven
+chronological V4/V5 Python/Rust và native event, MAC đối chiếu
+native_portfolio, OMA kiểm BAR1M, RI giữ cutoff. Đóng băng intent
+và dữ liệu tổng hợp trước khi chạy. So giá trị kinh tế tại các mốc
+cùng điều kiện thực thi. Phân biệt giờ lệnh đủ điều kiện, ghi sổ,
+nhận báo cáo và sự khác nhau của tài khoản spot và linear. Kiểm
+phí, vị thế, tiền và NAV theo phép tính độc lập, có ca lệch clock
+chủ ý. Lưu phản ví dụ nhỏ nhất và sửa lỗi trong phạm vi khi có.
+AUD-37 kiểm installed hai vai trò, dùng lại artifact nếu không đổi
+đầu vào. Mỗi pha một worker primus-build, 3 CPU, 8 GiB, tăng tối
+đa 1 GiB, dự phòng 5 GiB và 100.000 inode. Chỉ dọn scratch khi đã
+bảo toàn hash nguồn, artifact và bằng chứng. Không CI và phát hành.
+
+AUD-36 tái hiện lỗi journal trên native AUD-33. Cập nhật inventory
+trước build Rust offline lên 6 GiB tăng thêm như AUD-30. Giữ dự phòng,
+worker và giới hạn RAM. Scratch gồm cả Cargo target riêng.
+
+### AUD-36 · PASS_LOCAL_SCOPED
+
+MAC và Q121 đã tái hiện lỗi trên wheel AUD-33. Trong 32 ca đối chứng,
+[12 ca Rust V4/V5](../.maturin/backtest-execution-audit-r11/aud-36/receipts/before2.log)
+dừng khi ghi journal. Ví dụ, hiệu hai số thực 0,18 và 0,17 nhỏ hơn
+lượng khớp một lot 0,01. Sau khi định cỡ, Python và Rust lấy hiệu số lot
+của mục tiêu và tồn kho thực rồi đổi về đơn vị giao dịch một lần.
+Giữ quy tắc cho lệnh trực tiếp, bước 0, giới hạn đếm chính xác và kiểm
+journal. [Hướng dẫn](../docs/conditional_execution.md#portfolio-sizing-and-risk).
+
+- [142 ca linear](../tests/q12116/test_endpoint_target_equivalence.py).
+  32 ca trên đã đạt. Kiểm phần khớp còn lại, thay mục tiêu và định cỡ
+  theo units, notional, weight. 80 seed dùng chung tape định trước và
+  nến một phút có giá mở bằng giá đóng. So từng mốc với Decimal cho V4
+  và V5 Python/Rust, native_portfolio trực tiếp và prepared. Giữ vị thế
+  qua fixing, kiểm phí, trượt giá, multiplier, funding, IM, MM và NAV.
+  Đối chứng đảo long 1 sang short 1 ở 08:00 UTC với Open 110, Close 100
+  cho NAV V4 10.021 và V5/portfolio 9.999. V4 nhận funding 1 sau khi
+  đảo, V5/portfolio trả 1 trước khi đảo. Không ép đồng nhất clock.
+- [18 ca round trip và đối chứng](../tests/q12116/test_endpoint_roundtrip_equivalence.py).
+  Native event lifecycle V4/V5, portfolio và BAR1M spot ở hai chế độ
+  feedback trả cùng giá trị cuối khi đủ thanh khoản và phí trùng nhau.
+  Mua 5 ở 100 rồi bán 120, phí 5 và 6 cho NAV 20.089. Kiểm cả reserve
+  và receipt trễ 20 ns. Khi còn bid 100, sell limit 100 bị STP hủy,
+  sell limit 101 khớp ở 120. FX định giá spot cố định 100.
+  Đây là chính sách mô phỏng đã khai báo cho fixture.
+
+[Biên nhận](../.maturin/backtest-execution-audit-r11/aud-36/review.json)
+gồm 678 ca Python và 1.258 ca Rust tính cả 12 control chạy riêng.
+Clippy đạt. Giữ log lần biên dịch lỗi borrow, các lần sửa phép kiểm
+cột vị thế, dấu chi phí funding và điều kiện STP.
+[Cleanup](../.maturin/backtest-execution-audit-r11/aud-36/cleanup.json)
+thu hồi quan sát 683.732.992 byte. Chuyển AUD-37 để kiểm hai bản cài.

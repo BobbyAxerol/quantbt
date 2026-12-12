@@ -277,6 +277,22 @@ symbol order takes precedence over column order. Every target cell must be a
 finite real number, including the final close observation. Boolean and string
 values fail before account creation.
 
+For a positive quantity step, the conditional target owner computes the
+difference between the sized target and the actual inventory in whole lots.
+For example, moving from 0.17 to 0.18 at step 0.01 requests one lot. When
+building a static order tape, subtract lot counts before converting to units.
+A raw floating-point subtraction can fall below the minimum and is still
+subject to the ordinary order quantity rule.
+
+Compare predeclared close targets with V4 or V5 only after aligning the
+eligible bar, price and funding entitlement. A reversal at the funding bar
+can change which side pays. V4 can trade at the open before fixing. V5
+processes the close command after funding. The result records a positive
+funding cost for a debit. Subtract this cost once when reconstructing NAV.
+A spot BAR1M round trip can share the same terminal quote balance as an
+unleveraged linear simulation when prices, quantities and fees coincide.
+Reserved balances and client receipt times must be checked separately.
+
 With candle capacity, the command report's `working_qty` is the remaining
 executable quantity. Fully filled orders have zero working quantity on both
 backends. Superseding a partially filled entry retires its leaves and keeps

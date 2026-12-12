@@ -727,6 +727,7 @@ impl FullSession {
         let price = self.valuation_price(bar, symbol);
         let state = self.owned_execution.as_ref().unwrap();
         let current = state.book.quantity(meta.owner, symbol);
+        let step = state.quantity_steps()[symbol];
         let closing = state
             .cycles
             .iter()
@@ -757,7 +758,20 @@ impl FullSession {
                 })?;
             self.orders.get_mut(handle).unwrap().target_units = Some(desired);
         }
-        let delta = desired - current;
+        // Both endpoints are already on the lot grid. Subtracting raw
+        // floats can leave the journal request smaller than its own fill.
+        let delta = if step > 0.0 {
+            let lots = (desired / step).round_ties_even() - (current / step).round_ties_even();
+            if lots.abs() > 9_007_199_254_740_991.0 {
+                return Err("target delta exceeds exact lot count".to_owned());
+            }
+            lots * step
+        } else {
+            desired - current
+        };
+        if !delta.is_finite() {
+            return Err("native target delta overflow".to_owned());
+        }
         if delta == 0.0 {
             self.owned_cancel_handle(handle, sink)?;
             return Ok(false);

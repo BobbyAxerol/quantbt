@@ -1,5 +1,6 @@
 """Targets reuse the actual account, lot book, margin and fill ledger."""
 from ..core.price_offset import offset_price
+from ..core.capacity_quantity import MAX_QUANTIZED_CAPACITY_COUNT
 from dataclasses import replace
 import math
 from ..core.schema import OrderSide,OrderType
@@ -46,7 +47,18 @@ def resolve(owner,bar,state):
             owner._cancel_state(bar,state,'closing_target_increase',ORDER_STATUS_CANCELED,c)
             return False
         state.target_reducing=True
-    delta=desired-current
+    # Both amounts have already been quantized by the target and inventory
+    # owners. Subtract lot counts, without rounding arbitrary order requests.
+    step = float(owner.constraints.qty_step[col])
+    if step > 0.:
+        lots = round(desired / step) - round(current / step)
+        if abs(lots) > MAX_QUANTIZED_CAPACITY_COUNT:
+            raise ValueError("target delta exceeds exact lot count")
+        delta = lots * step
+    else:
+        delta = desired - current
+    if not math.isfinite(delta):
+        raise ValueError("target delta overflow")
     if delta==0.:
         owner._cancel_state(bar,state,'target_satisfied',ORDER_STATUS_CANCELED,c)
         return False
