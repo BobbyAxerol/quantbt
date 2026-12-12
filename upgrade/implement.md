@@ -92770,3 +92770,10 @@ Sau sửa đạt 196 mới, 1.720 hồi quy, tám đối chứng và 1.258 ca Ru
 Q121 sửa tick và giá trị lot, OMA đối soát phí và thanh lý từng phần.
 MAC giữ chính sách reserve cũ. Cần AUD-43 trên cùng ELF 2b2536ff…,
 không suy rộng quá giới hạn binary64 hoặc parity với sàn.
+
+**AUD-43 PASS_LOCAL_SCOPED** trên 01aab54, tree d4e70a0.
+[Đối chiếu hai bản cài](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-43--đối-chiếu-hai-bản-cài).
+Wheel trực tiếp và wheel dựng lại từ sdist giống từng byte. Đạt cùng
+1.916 ID mỗi vai trò trên native 2b2536ff…. Hai lần dọn tăng tổng
+1.103.577.088 byte trống tại thời điểm đo. Giữ nguyên giới hạn
+AUD-42 và các điều kiện dữ liệu trước đó. CI và phát hành vẫn dừng.

@@ -1769,3 +1769,19 @@ xác nhận đúng từng ID và mã lỗi pytest 1. Các biến thể cùng ngu
 [Cleanup](../.maturin/backtest-execution-audit-r14/aud-42/cleanup.json)
 tăng 686.026.752 byte trống, giữ 390 tệp và xác minh hash.
 AUD-43 cài mới hai vai trò từ commit đã kiểm.
+
+### AUD-43 · Đối chiếu hai bản cài
+
+**PASS_LOCAL_SCOPED** trên 01aab54e407f7ee2511bf42e5d0084c2a518f437,
+tree d4e70a0f6ae89940dc58849f1615daa198bd93c8. [Biên nhận](../.maturin/backtest-execution-audit-r14/aud-43/review.json)
+ghi core 1.4.0 trực tiếp và dựng lại từ sdist có wheel giống từng byte
+ddfe9491…, cùng ELF native 0.4.6 2b2536ff…. Đã so đủ 896 tệp package
+với source và kiểm import từ đúng bản cài. [Wheel trực tiếp](../.maturin/backtest-execution-audit-r14/aud-43/receipts/direct.xml)
+và [wheel từ sdist](../.maturin/backtest-execution-audit-r14/aud-43/receipts/rebuilt.xml)
+đều đạt cùng 1.916 ID trong [40 module](../.maturin/backtest-execution-audit-r14/aud-43/receipts/roster.txt).
+Mỗi vai trò có 196 ca mới và 1.720 ca hồi quy. Hai bản ghi lời gọi
+giống nhau ở 1.077 ca có đi qua điểm đo. 51 method và 18 workload
+là số khai báo được đối chiếu. Giới hạn bằng chứng theo AUD-42.
+[Cleanup](../.maturin/backtest-execution-audit-r14/aud-43/cleanup.json)
+tăng 417.550.336 byte trống, giữ 37 tệp và kiểm lại hash. Cần cài
+lại cho lần chạy sau. Giữ CI và phát hành ở trạng thái tạm dừng.
